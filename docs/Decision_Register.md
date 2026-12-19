@@ -26,11 +26,11 @@ Claude’s supplied questions with Aristotle’s answers (project-only; 18 Decem
 - [ ] Noxys: Once it runs, send screenshots of the J menu (Anatomy, Skill Tree, Resistances, Stats), the HUD, and a dungeon key in hand.
   - **OPEN:** User screenshots needed after the graphical client launches.
 
-- [ ] Noxys + Aristotle: Who edits which files while both assistants work on the code? Simplest rule: Claude owns code and builds; Aristotle owns lore and design docs; changes go through the changelog.
-  - **PROPOSAL:** One integration owner at a time (Claude for Java/builds initially; Aristotle for canon, mechanics and design specs), Noxys approves scope and release. If either assistant works on code, hand off the exact revision before edits. No parallel edits to the same base; one changelog, one release artifact and one authoritative source snapshot.
+- [x] Noxys + Aristotle: Who edits which files while both assistants work on the code?
+  - **CONFIRMED (19 Dec):** Claude leads coding/builds; Aristotle leads canon, lore, world/realm design, GUI design and isolated implementation when coordinated. Noxys approves PRs. See docs/COLLABORATION.md and backlog #3. No direct main edits or shared-file conflicts.
 
-- [ ] Noxys: Do you want a private GitHub repo as the single source of truth? Claude can walk you through it; it’s private storage, not publishing.
-  - **PROPOSAL:** Yes, I recommend a private repository, but Noxys must authorize/create it. Keep source/resources, tests, decisions and changelog in Git; do not commit game binaries, secrets, private world/player data or third-party assets without rights.
+- [x] Noxys: Do you want a private GitHub repo as the single source of truth?
+  - **CONFIRMED (19 Dec):** Noxys-Black/Eternia is private, created and accessible. GitHub is the shared source of truth; tests and code are tracked in PRs. No game binaries, secrets, private world/player data or unauthorized assets.
 
 
 ## 2. Laws of existence
@@ -50,10 +50,10 @@ These are the four rules Aristotle flagged. Everything about scaling sits on top
 ### Creature souls and kills
 
 - [ ] Noxys + Aristotle: What sets a creature’s Tao: species, size, age, what it has eaten, its rank? Should a cow, a zombie and a dragon each have a fixed range?
-  - **PROPOSAL:** Give creatures individual persistent souls. Species/lineage defines base range and aptitude; age/maturity, growth through food or prey, rank and explicit mutations modify it. Size and health are outcomes or loose clues, not the reward formula. A newborn and elder of the same species need not have identical Tao. Soul state should be lazily created, server-authoritative and compact.
+  - **PARTIAL (19 Dec author clarification):** Everything has a soul, including trees and mountains. Capacity varies almost randomly; size is a loose indicator and there are exceptions with infinite Tao capacity. Do not use HP/species/size as a deterministic capacity formula. Finite versus infinite capacity does not establish the available Tao at a particular time. Numerical distributions, starting reserve, growth law and individual/terrain boundaries remain open. A compact persistent record is an implementation proposal.
 
 - [ ] Noxys + Aristotle: When you kill something, how much of its Tao do you get: all, a share, or a share that depends on your sensitivity? Where does the rest go (back to the area, lost)?
-  - **PARTIAL:** Canon: creatures consume prey Tao; humans can meditate over their kills, represented by automatic kill absorption for gameplay. Exact capture fraction is undecided. Proposal: grant part of the victim’s available Tao to eligible contributors, mediated by sensitivity and anti-farm factors; distribute once, then transfer residual into environmental/reincarnation channels, not a second reward. Max capacity is not an additional reservoir to loot.
+  - **PARTIAL (19 Dec author clarification):** Ordinary kills grant only a portion; different methods can gain more. Dragons' Soul Devouring consumes body and soul for maximum extraction; most creatures cannot innately touch/eat souls. Exact fraction, triggers and fate of the remainder are unknown. Keep normal automatic kill reward distinct from direct soul consumption; max capacity is not an extra reward. Proposed energy conservation/deduplication still needs technical design; do not invent residual destination.
 
 - [ ] Noxys + Aristotle: Do mobs from spawners, eggs or breeding farms have real souls, weak souls or none?
   - **PROPOSAL:** Living creatures should have real souls regardless of source, unless their lore explicitly calls them constructs or soulless. Artificial/spawner and breeder sources must not mint endless rewards: record provenance and give newly created creatures a constrained initial Tao endowment, with farmed rewards heavily reduced. Breeding has a real parental/environmental energy cost. No infant farming loophole.
@@ -348,3 +348,16 @@ Proposal: Eternia gets its own accessory slots built in (no Curios needed), with
 ## Safe implementation queue (recommendation, not a new approved release)
 
 After client stability: audit existing state and data storage; move toward server-authoritative persistent soul/creature identity and conservation-ledger events. Use a versioned player store with atomic writes/backups and safe migration; do not wipe existing saves blindly. Remove passive time growth and add anti-farm accounting according to the decisions above. Validate spawn provenance, duplicate kill events, death/recovery idempotency, reserve bounds and native/Monarch separation. Make arbitrary tuning constants configurable. Do not extend the rollable Word pool, create character creation, or implement conceptual/Nth abilities until their actual rules have been approved.
+
+## 14. Author decisions — 19 December 2026 (supersedes conflicting earlier proposals)
+
+- [x] **CONFIRMED:** The Nether is the Underworld; it is treated as below the Overworld, with bedrock separating the layers. Spiritkind occupy the below-surface environment. This does not make historical Hell/Tartarus kingdoms present in the primordial era. Actual traversal and rules are open.
+- [ ] **PARTIAL:** The End is Noxys's current suggested Ascended Realm mapping. Confirm when elaborating its cosmology and access. No automatic travel or Ascension trigger is yet approved.
+- [x] **CONFIRMED:** Start fresh worlds primordial; players build civilizations themselves. Each multiplayer server creates its own timeline/history. No default generation of already-built later settlements. Exact natural structures and primitive terrain details remain design questions.
+- [x] **CONFIRMED:** All existence has a soul, including mountains/trees. Soul taxonomy: Ego (personality, memories), Spirituality (will, desires, alignments), Body (abilities, Words, powers and the form the soul takes). Body as soul aspect is not the same as flesh. Canon does not specify how aware nonliving souls are or the per-object boundaries; no per-block reward implied.
+- [ ] **PARTIAL:** Size is an approximate capacity clue, not a formula. Individual capacity is highly variable; some trees/mountains/creatures can have infinite capacity. Infinite max is not confirmed infinite current, health or loot. Decide initial current and finite/exceptional generation policy, possible soul sensitivity, and energy replenishment before implementing production creature/terrain soul economy.
+- [ ] **PARTIAL:** Ordinary kills give a portion of Tao, specialized methods give more. Dragon Soul Devouring consumes physical body and soul for maximal energy recovery; most creatures cannot innately consume/touch souls. Exact share, remainder destination and survival of a devoured soul remain unresolved; no automatic ability theft or unrestricted devouring.
+- [ ] **OPEN next:** What happens to a soul and its remaining Tao on ordinary physical death? Does Ego/spirituality persist, dissipate, reincarnate or go elsewhere? How is dragon Soul Devouring different for the victim, not simply the killer?
+- [ ] **OPEN next:** Does an infinite-capacity tree/mountain/etc. still contain a finite, changing Tao reserve? How does an ordinary creature's body health scale with such a capacity?
+
+See the dated section in Eternia_Foundations.md for full wording and design boundaries. World task #4 and engineering backlog #3. The answers are author-confirmed where indicated; no source-code implementation or balance formula is approved by this documentation change.
