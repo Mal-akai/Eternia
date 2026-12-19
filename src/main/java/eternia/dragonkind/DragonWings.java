@@ -16,7 +16,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-@EventBusSubscriber(modid=Dragonkind.ID)
+@EventBusSubscriber(modid = "eternia")
 public final class DragonWings extends Item {
     private static final Identifier LIFT=Identifier.fromNamespaceAndPath(Dragonkind.ID,"wing_lift");
     // Synced, zero-value flag for observers. Never contributes flight permission.
@@ -29,7 +29,7 @@ public final class DragonWings extends Item {
         super(p.durability(432).component(DataComponents.GLIDER,net.minecraft.util.Unit.INSTANCE).equippable(EquipmentSlot.CHEST).fireResistant().rarity(Rarity.EPIC)
             .component(DataComponents.UNBREAKABLE,net.minecraft.util.Unit.INSTANCE)
             .attributes(ItemAttributeModifiers.builder().add(NeoForgeMod.CREATIVE_FLIGHT,
-                new AttributeModifier(LIFT,1,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.CHEST).build().withTooltip(false)));
+                new AttributeModifier(LIFT,1,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.CHEST).build()));
         this.affinity=affinity;
     }
     static String affinity(Player p){
@@ -39,7 +39,7 @@ public final class DragonWings extends Item {
         return WingSlot.equipped(p).getItem() instanceof DragonWings;
     }
     @Override public Component getName(ItemStack stack){return WingPresentation.tint(Component.translatable("wing.eternia_dragonkind."+affinity+".name"),affinity);}
-    @Override public void appendHoverText(ItemStack s,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
+    @Override public void appendHoverText(ItemStack s,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Lines(tooltipOut);
         String key="wing.eternia_dragonkind."+affinity;
         lines.add(WingPresentation.muted(Component.translatable(key+".lore")).withStyle(ChatFormatting.ITALIC));
         lines.add(Component.empty());

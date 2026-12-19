@@ -16,7 +16,7 @@ final class Armory {
     static final class Guard extends ShieldItem {
         final String species;
         Guard(String id){super(new Item.Properties().durability(3600).fireResistant().rarity(Rarity.EPIC));species=id;}
-        @Override public void appendHoverText(ItemStack stack,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
+        @Override public void appendHoverText(ItemStack stack,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Lines(tooltipOut);
             Resonance.describe(species,lines);
             lines.add(Component.literal("On block • 8s shared recharge • "+switch(species){
                 case "light" -> "Restore 4% health";
@@ -29,7 +29,7 @@ final class Armory {
         }
     }
     static boolean ready(Player p,String key,int ticks){
-        long now=p.level().getGameTime(),left=p.getPersistentData().getLong(key)-now;
+        long now=p.level().getGameTime(),left=p.getPersistentData().getLongOr(key,0L)-now;
         if(left>0&&left<=ticks)return false;
         p.getPersistentData().putLong(key,now+ticks);return true;
     }

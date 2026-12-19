@@ -46,13 +46,13 @@ final class Resonance {
                 p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION,300));
             }
         }
-        var fx=switch(id){
+        net.minecraft.core.particles.SimpleParticleType fx=switch(id){
             case "inferno" -> ParticleTypes.SMALL_FLAME;
             case "earth" -> ParticleTypes.CRIT;
             case "glacial" -> ParticleTypes.SNOWFLAKE;
             case "light" -> ParticleTypes.END_ROD;
             case "tempest" -> ParticleTypes.CLOUD;
-            default -> ParticleTypes.DRAGON_BREATH;
+            default -> ParticleTypes.REVERSE_PORTAL;
         };
         for(int i=0;i<12;i++){
             double angle=i*Math.PI/6;

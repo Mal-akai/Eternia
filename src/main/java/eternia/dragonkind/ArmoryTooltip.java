@@ -4,16 +4,13 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.DiggerItem;
-import net.minecraft.world.item.SwordItem;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /** Presentation only; preserves existing effect descriptions and actual attribute values. */
-@EventBusSubscriber(modid=Dragonkind.ID, value=Dist.CLIENT)
+@EventBusSubscriber(modid = "eternia", value=Dist.CLIENT)
 public final class ArmoryTooltip {
     private static Component text(String key) {return Component.translatable("tooltip.eternia_dragonkind."+key);}
     private static int color(String s) {return switch(s){case "inferno"->0xFF8573;case "glacial"->0x92DDF6;case "tempest"->0xADA0FF;case "withered"->0xD595EE;case "earth"->0xB7BF89;default->0xF5DCA2;};}
@@ -27,10 +24,10 @@ public final class ArmoryTooltip {
         boolean heart=kind.equals("heart");
         if(!stack.has(DataComponents.CUSTOM_NAME))
             lines.set(0,lines.get(0).copy().withStyle(style->style.withColor(c)));
-        if(item instanceof ArmorItem){
+        if(item instanceof DragonArmor){
             String weight=kind.startsWith("heavy_")?"heavy":kind.startsWith("light_")?"light":"standard";
             int count=0;
-            if(event.getEntity()!=null) for(var equipped:event.getEntity().getArmorSlots()){
+            if(event.getEntity()!=null) for(var armorSlot:net.minecraft.world.entity.EquipmentSlot.values()){if(!armorSlot.isArmor())continue;var equipped=event.getEntity().getItemBySlot(armorSlot);
                 if(equipped.getItem() instanceof DragonArmor plate && plate.armorDesign.split("_")[0].equals(s)) count++;
             }
             lines.add(1,text("weight."+weight).copy().withStyle(ChatFormatting.GRAY));

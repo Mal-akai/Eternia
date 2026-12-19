@@ -17,7 +17,7 @@ final class FieldGuide {
     static final java.util.List<String[]> entries=new java.util.ArrayList<>();
     private static MutableComponent link(String label,int target){
         return Component.literal(label).withStyle(s->s.withColor(0x385059).withUnderlined(true)
-            .withClickEvent(new ClickEvent(ClickEvent.Action.CHANGE_PAGE,Integer.toString(target))));
+            .withClickEvent(new ClickEvent.ChangePage(target)));
     }
     private static MutableComponent heading(String title){
         return Component.literal(title).withStyle(s->s.withBold(true).withColor(0x842e21));

@@ -1,7 +1,7 @@
 package eternia.dragonkind;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -13,7 +13,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
-@EventBusSubscriber(modid=Dragonkind.ID,value=Dist.CLIENT)
+@EventBusSubscriber(modid = "eternia",value=Dist.CLIENT)
 public final class AtlasScreen extends Screen {
  static final String[] ID="inferno glacial earth tempest light withered water lightning thunder acid psychic poison".split(" ");
  static final int INK=0xff392622,RED=0xff873a29,GOLD=0xffae7738;
@@ -27,19 +27,19 @@ public final class AtlasScreen extends Screen {
   var book=event.getItemStack().get(DataComponents.WRITTEN_BOOK_CONTENT);
   if(book==null||!book.author().equals("Eternia")||!book.title().raw().equals("Dragonkind Field Guide"))return;
   event.setCanceled(true);event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-  Minecraft.getInstance().setScreen(new AtlasScreen());
+  Minecraft.getInstance().gui.setScreen(new AtlasScreen());
  }
  @Override protected void init(){left=(width-308)/2;top=(height-216)/2;}
- private void text(GuiGraphics g,String s,int x,int y,int c){g.drawString(font,s,left+x,top+y,c,false);}
- private void mid(GuiGraphics g,String s,int x,int y,int c){text(g,s,x-font.width(s)/2,y,c);}
- private void rect(GuiGraphics g,int x,int y,int w,int h,int c){g.fill(left+x,top+y,left+x+w,top+y+h,c);}
- private void icon(GuiGraphics g,String id,int x,int y,int size){
-  g.blit(Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/item/"+id+".png"),left+x,top+y,size,size,0f,0f,16,16,16,16);
+ private void text(GuiGraphicsExtractor g,String s,int x,int y,int c){g.text(font,s,left+x,top+y,c,false);}
+ private void mid(GuiGraphicsExtractor g,String s,int x,int y,int c){text(g,s,x-font.width(s)/2,y,c);}
+ private void rect(GuiGraphicsExtractor g,int x,int y,int w,int h,int c){g.fill(left+x,top+y,left+x+w,top+y+h,c);}
+ private void icon(GuiGraphicsExtractor g,String id,int x,int y,int size){
+  eternia.port.PortGui.blit(g,Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/item/"+id+".png"),left+x,top+y,size,size,0f,0f,16,16,16,16);
  }
- private void line(GuiGraphics g,int x,int y){
+ private void line(GuiGraphicsExtractor g,int x,int y){
   rect(g,x-58,y,116,1,GOLD);rect(g,x-4,y-1,9,3,RED);rect(g,x-1,y-2,3,5,RED);rect(g,x,y,1,1,0xffffcb65);
  }
- private void binding(GuiGraphics g){
+ private void binding(GuiGraphicsExtractor g){
   rect(g,0,4,308,212,0x99000000);rect(g,0,0,308,212,0xff28151c);
   rect(g,2,2,304,208,0xff753324);rect(g,4,4,300,204,0xffbf7a38);
   for(int side=0;side<2;side++){
@@ -60,8 +60,8 @@ public final class AtlasScreen extends Screen {
   int i=(y-34)/10+(x>=160?14:0);
   return i<ORDER.length?i:-2;
  }
- @Override public void render(GuiGraphics g,int mx,int my,float partial){
-  super.render(g,mx,my,partial);
+ @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float partial){
+  super.extractRenderState(g,mx,my,partial);
   binding(g);
   int hover=select(mx-left,my-top);
   if(page<0){
@@ -115,17 +115,17 @@ public final class AtlasScreen extends Screen {
     for(int i=0;i<9;i++){
      int x=45+i%3*24,y=45+i/3*24;
      rect(g,x,y,22,22,0xffa07a50);rect(g,x+1,y+1,20,20,0xffdfc38e);
-     if(i==4)g.renderItem(new ItemStack(Items.ELYTRA),left+x+3,top+y+3);
+     if(i==4)g.item(new ItemStack(Items.ELYTRA),left+x+3,top+y+3);
      else icon(g,"inferno_"+parts[i],x+3,y+3,16);
     }
    }else{
-    g.blit(Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/atlas/"+id+".png"),left+21,top+39,118,78,0f,0f,118,78,118,78);
+    eternia.port.PortGui.blit(g,Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/atlas/"+id+".png"),left+21,top+39,118,78,0f,0f,118,78,118,78);
    }
    mid(g,beast?"Hoard of "+entry[0]:k<12?notes[k]:entry[0],80,124,RED);
    if(beast){
     var h=Hoard.of(id);int x=38;
     for(var block:java.util.List.of(h.stone(),h.vein(),h.light(),h.prize())){
-     g.renderItem(new ItemStack(block),left+x,top+141);x+=23;
+     g.item(new ItemStack(block),left+x,top+141);x+=23;
     }
    }else{
     if(k==7)id="inferno";
@@ -135,7 +135,7 @@ public final class AtlasScreen extends Screen {
    for(String paragraph:entry[1].split("\n")){
     if(paragraph.isEmpty()){y+=4;continue;}
     for(var row:font.split(Component.literal(paragraph),119)){
-     g.drawString(font,row,left+168,top+y,paragraph.equals("Wings")?RED:INK,false);y+=9;
+     g.text(font,row,left+168,top+y,paragraph.equals("Wings")?RED:INK,false);y+=9;
     }
    }
    mid(g,"- "+(page+1)+" -",228,163,GOLD);
@@ -149,13 +149,14 @@ public final class AtlasScreen extends Screen {
   page=n;
   if(minecraft.player!=null)minecraft.player.playSound(net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN,.55f,1f);
  }
- @Override public boolean mouseClicked(double x,double y,int button){
+ @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event,boolean doubleClick){double x=event.x(),y=event.y();int button=event.button();
   if(button!=0||x<left||x>=left+308)return false;
   if(page<0&&y-top>=178&&y-top<=198&&x-left<94){onClose();return true;}
   int n=select((int)x-left,(int)y-top);if(n< -1)return false;go(n);return true;
  }
- @Override public boolean keyPressed(int code,int scan,int mods){
+ @Override public boolean keyPressed(net.minecraft.client.input.KeyEvent event){
+  int code=event.key();
   if(code==262||code==263||code==268){go(code==268?-1:code==262?(page+1)%ORDER.length:Math.max(-1,page-1));return true;}
-  return super.keyPressed(code,scan,mods);
+  return super.keyPressed(event);
  }
 }

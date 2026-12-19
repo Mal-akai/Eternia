@@ -1,23 +1,9 @@
 package eternia.dragonkind;
 
-import net.minecraft.client.renderer.item.ItemProperties;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-
-/** Client only. Humanoid skeleton preserves vanilla player pose and equipment slots. */
-@EventBusSubscriber(modid=Dragonkind.ID, value=Dist.CLIENT)
-public final class ArmoryClient {
-    @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
-            for (String s : Profiles.LEGACY) {
-                var shield=BuiltInRegistries.ITEM.get(Identifier.fromNamespaceAndPath(Dragonkind.ID,s+"_shield"));
-                ItemProperties.register(shield, Identifier.withDefaultNamespace("blocking"),
-                    (stack,level,entity,seed) -> entity!=null && entity.isUsingItem() && entity.getUseItem()==stack ? 1f:0f);
-            }
-        });
-    }
+/**
+ * Client only. The dragon shield's "blocking" pose used the removed ItemProperties registry; in 26.3 it is an
+ * item model definition (minecraft:condition on using_item). To be added with the shield's item model.
+ */
+final class ArmoryClient {
+    private ArmoryClient() {}
 }

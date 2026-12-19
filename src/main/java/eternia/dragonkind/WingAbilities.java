@@ -21,7 +21,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 /** Server-authoritative passive abilities. No extra client inputs or packets. */
-@EventBusSubscriber(modid=Dragonkind.ID)
+@EventBusSubscriber(modid = "eternia")
 final class WingAbilities {
     static final net.minecraft.resources.Identifier POSE=net.minecraft.resources.Identifier.fromNamespaceAndPath(Dragonkind.ID,"wing_pose");
     private static final AttributeModifier ACTIVE=new AttributeModifier(POSE,0,AttributeModifier.Operation.ADD_VALUE);
@@ -70,7 +70,7 @@ final class WingAbilities {
     private static boolean hostile(ServerPlayer p,Mob m){
         return (wildEnemy(m)||m.getTarget()==p)&&m.isAlive()&&!m.isSpectator()&&!p.isAlliedTo(m)&&!m.isAlliedTo(p)
             &&!m.isVehicle()&&!(m instanceof net.minecraft.world.entity.TamableAnimal tame&&tame.isTame())
-            &&!(m instanceof net.minecraft.world.entity.OwnableEntity pet&&pet.getOwnerUUID()!=null)&&p.hasLineOfSight(m);
+            &&!(m instanceof net.minecraft.world.entity.OwnableEntity pet&&pet.getOwnerReference()!=null)&&p.hasLineOfSight(m);
     }
     private static java.util.List<Mob> near(ServerPlayer p,Vec3 center,double radius){
         return p.level().getEntitiesOfClass(Mob.class,new AABB(center,center).inflate(radius),
@@ -102,7 +102,7 @@ final class WingAbilities {
     private static void descent(ServerPlayer p,State s){
         boolean fire=s.affinity.equals("inferno");
         Impact.send(p.level(),p.position(),50,fire?Signature.PYRE:Signature.WHITEOUT);
-        p.playSound(fire?SoundEvents.GENERIC_EXPLODE.value():SoundEvents.GLASS_BREAK,1.1f,fire?.83f:.58f);
+        p.playSound(fire?SoundEvents.GENERIC_EXPLODE:SoundEvents.GLASS_BREAK,1.1f,fire?.83f:.58f);
         int n=0;
         var victims=near(p,p.position(),50);
         if(victims.isEmpty()&&p.entityTags().contains("wingdebug"))
@@ -143,7 +143,7 @@ final class WingAbilities {
         }
         float amount=power(p,target)*strength;
         float before=target.getHealth();
-        boolean accepted=target.hurt(source,amount);
+        boolean accepted=Kit.hurt(target,source,amount);
         if(p.entityTags().contains("wingdebug")){
             p.sendSystemMessage(net.minecraft.network.chat.Component.literal(art+" "+target.getName().getString()
                 +" | sent "+amount+" | accepted "+accepted+" | HP "+before+" -> "+target.getHealth()));
@@ -210,7 +210,7 @@ final class WingAbilities {
         Impact.send(w,p.position(),10*(3+radius),Signature.FAULT);
         var center=net.minecraft.core.BlockPos.containing(p.getX(),p.getY()-.1,p.getZ());
         
-        w.playSound(null,center,SoundEvents.GENERIC_EXPLODE.value(),net.minecraft.sounds.SoundSource.PLAYERS,1.4f,.59f);
+        w.playSound(null,center,SoundEvents.GENERIC_EXPLODE,net.minecraft.sounds.SoundSource.PLAYERS,1.4f,.59f);
         w.sendParticles(ParticleTypes.POOF,p.getX(),p.getY()+.15,p.getZ(),24,1.2,.12,1.2,.13);
         for(var m:near(p,p.position(),10*(3+radius))){
             if(hit(p,m,Signature.FAULT,radius*.5f)){
@@ -233,7 +233,7 @@ final class WingAbilities {
         boolean done(ServerPlayer p,int[] budget){
             if(p==null||p.isRemoved()||!p.isAlive()||!p.mayBuild()||p.isSpectator()||p.level().dimension()!=dimension)return true;
             var w=p.level();
-            if(!w.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING))return true;
+            if(!w.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.MOB_GRIEFING))return true;
             while(i<end&&budget[0]>0&&budget[1]>0){
                 int x=i%span-r,z=i/span%span-r,y=i/(span*span);
                 i++;budget[0]--;
@@ -289,7 +289,7 @@ final class WingAbilities {
             for(var e:allies.subList(0,Math.min(48,allies.size()))){
                 e.removeEffect(MobEffects.WITHER);e.removeEffect(MobEffects.POISON);e.removeEffect(MobEffects.WEAKNESS);
                 e.heal(e.getMaxHealth()*.6f);
-                boon(e,finish?MAGICULE_REGENERATION:MAGIC_BARRIER,160,1,p);
+                boon(e,finish?MANA_REGENERATION:MAGIC_BARRIER,160,1,p);
                 if(finish)e.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,200,5),p);
             }
             return;
@@ -299,7 +299,7 @@ final class WingAbilities {
             case WINTER->boon(p,MAGIC_BARRIER,200,2,p);
             case ROAR,SUN->boon(p,STRENGTHEN,180,2,p);
             case BOLT,SKY->p.addEffect(new MobEffectInstance(MobEffects.SPEED,160,2),p);
-            case MIND,TIDE->boon(p,MAGICULE_REGENERATION,160,1,p);
+            case MIND,TIDE->boon(p,MANA_REGENERATION,160,1,p);
             default->{}
         }
         var foes=near(p,o,a.radius);
@@ -326,7 +326,7 @@ final class WingAbilities {
                         m.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,180,4),p);
                     }
                     case MIND -> {boon(m,PARALYSIS,80,0,p);m.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,100,0),p);}
-                    case PLAGUE -> {boon(m,MAGICULE_POISON,180,0,p);boon(m,FATAL_POISON,120,0,p);}
+                    case PLAGUE -> {boon(m,MANA_POISON,180,0,p);boon(m,FATAL_POISON,120,0,p);}
                     default->{}
                 }
             }
@@ -479,13 +479,13 @@ final class WingAbilities {
             if(wrapped(p)&&!src.is(DamageTypes.FELL_OUT_OF_WORLD)&&!src.is(DamageTypes.GENERIC_KILL)&&e.getNewDamage()>0){
                 float incoming=e.getNewDamage();
                 e.setNewDamage(incoming*WingBalance.taken(a));
-                p.playSound(SoundEvents.SHIELD_BLOCK,.42f,.78f);
+                p.playSound(SoundEvents.SHIELD_BLOCK.value(),.42f,.78f);
                 if(p.entityTags().contains("wingdebug"))p.sendSystemMessage(net.minecraft.network.chat.Component.literal(
                     "Wrap "+incoming+" -> "+e.getNewDamage()));
             }
         }
         if(e.getNewDamage()>0&&e.getEntity() instanceof Mob m&&e.getSource().is(DamageTypes.PLAYER_ATTACK)&&e.getSource().getDirectEntity() instanceof ServerPlayer p&&active(p)&&hostile(p,m)&&DragonWings.affinity(p).equals("lightning")){
-            State s=state(p);if(s.charge>=40&&ready(p,80)){s.charge=0;pose(p,s.braced);Impact.send(p.level(),m.position(),5,Signature.ARC);p.level().sendParticles(ParticleTypes.ELECTRIC_SPARK,m.getX(),m.getEyeY(),m.getZ(),42,.8,1,.8,.24);e.setNewDamage(e.getNewDamage()+power(p,m));p.playSound(SoundEvents.TRIDENT_THUNDER.value(),.53f,1.55f);}
+            State s=state(p);if(s.charge>=40&&ready(p,80)){s.charge=0;pose(p,s.braced);Impact.send(p.level(),m.position(),5,Signature.ARC);p.level().sendParticles(ParticleTypes.ELECTRIC_SPARK,m.getX(),m.getEyeY(),m.getZ(),42,.8,1,.8,.24);e.setNewDamage(e.getNewDamage()+power(p,m));p.playSound(SoundEvents.TRIDENT_THUNDER,.53f,1.55f);}
         }
     }
 }

@@ -18,8 +18,8 @@ final class FormEgg extends Item {
         for(String species:Profiles.SPECIES){
             Engine.eggs.put(species+"_nest",Engine.ITEMS.register(species+"_nest_egg",()->new Item(new Item.Properties().stacksTo(1)){
                 @Override public InteractionResult useOn(UseOnContext c){return Ecology.placeEgg(c,species);}
-                @Override public Component getName(ItemStack s){return WingPresentation.tint(Component.translatable(getDescriptionId(s)),species); }
-                @Override public void appendHoverText(ItemStack s,Item.TooltipContext t,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag f){java.util.List<Component> l=new Sink(tooltipOut);
+                @Override public Component getName(ItemStack s){return WingPresentation.tint(Component.translatable(getDescriptionId()),species); }
+                @Override public void appendHoverText(ItemStack s,Item.TooltipContext t,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag f){java.util.List<Component> l=new Lines(tooltipOut);
                     l.add(WingPresentation.muted(Component.translatable("egg.eternia_dragonkind."+species+".lore")).withStyle(net.minecraft.ChatFormatting.ITALIC));
                 }
             }));
@@ -30,8 +30,8 @@ final class FormEgg extends Item {
             Engine.eggs.put(key,Engine.ITEMS.register(key+"_egg",()->new FormEgg(type,stage,female)));
         }
     }
-    @Override public Component getName(ItemStack stack){return WingPresentation.tint(Component.translatable(getDescriptionId(stack)),type);}
-    @Override public void appendHoverText(ItemStack stack,Item.TooltipContext ctx,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
+    @Override public Component getName(ItemStack stack){return WingPresentation.tint(Component.translatable(getDescriptionId()),type);}
+    @Override public void appendHoverText(ItemStack stack,Item.TooltipContext ctx,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Lines(tooltipOut);
         
     }
     @Override public InteractionResult useOn(UseOnContext ctx){

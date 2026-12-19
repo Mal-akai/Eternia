@@ -97,9 +97,9 @@ final class Ecology {
                 String when=left>0?String.format(Locale.ROOT,"%d:%02d",left/60,left%60):"ready • needs space and population room";
                 player.sendOverlayMessage(Component.literal(egg.getStringOr("type","")+" • "+sex+" • "+TaoRank.WYRMLING.label+" • "+when));
             }
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
-        Shell(){super(BlockBehaviour.Properties.of().strength(3,8).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK));}
+        Shell(){super(BlockBehaviour.Properties.of().strength(3,8).noOcclusion().noLootTable().pushReaction(PushReaction.IMMOVEABLE));}
         @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos p,CollisionContext ctx){
             return Block.box(1,0,1,15,16,15);
         }
@@ -113,15 +113,15 @@ final class Ecology {
                 }
             }
         }
-        @Override protected void onRemove(BlockState old,Level level,BlockPos pos,BlockState next,boolean piston){
-            if(level instanceof ServerLevel w&&!next.is(this)){
+        @Override protected void affectNeighborsAfterRemoval(BlockState old,ServerLevel w,BlockPos pos,boolean piston){
+            {
                 var db=Territories.of(w);var tag=db.eggs.get(pos);
                 if(tag!=null){
                     tag.putBoolean("broken",true);tag.putInt("left",0);db.setDirty();
                     hatch(w,db,pos,tag,false);
                 }
             }
-            super.onRemove(old,level,pos,next,piston);
+            super.affectNeighborsAfterRemoval(old,w,pos,piston);
         }
     }
     static boolean loaded(ServerLevel w,BlockPos p){
@@ -142,7 +142,7 @@ final class Ecology {
     static InfernoDragon born(ServerLevel w,BlockPos p,String id,int age,CompoundTag egg){
         if(!loaded(w,p)||!loaded(w,p.above(4)))return null;
         for(int x:new int[]{-4,4})for(int z:new int[]{-4,4})if(!loaded(w,p.offset(x,0,z)))return null;
-        var d=Dragonkind.INFERNO.get().create(w);
+        var d=Dragonkind.INFERNO.get().create(w,net.minecraft.world.entity.EntitySpawnReason.EVENT);
         if(d==null)return null;
         d.moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,w.getRandom().nextFloat()*360,0);
         d.noReward=egg!=null&&egg.getBooleanOr("test",false);
@@ -172,7 +172,7 @@ final class Ecology {
         for(int i=0;i<10;i++){
             double a=w.getRandom().nextDouble()*Math.PI*2;int dist=56+w.getRandom().nextInt(41);
             var p=surface(w,player.blockPosition().offset((int)(dist*Math.cos(a)),0,(int)(dist*Math.sin(a))));
-            if(p==null||!w.getBlockState(p.below()).isSolidRender(w,p.below())||!w.isPositionEntityTicking(p)||db.near(p,Math.max(160,cfg.denDistance))||local(w,p,192)>=cfg.localWildLimit||
+            if(p==null||!w.getBlockState(p.below()).isSolidRender()||!w.isPositionEntityTicking(p)||db.near(p,Math.max(160,cfg.denDistance))||local(w,p,192)>=cfg.localWildLimit||
                local(w,p,96)>0||w.players().stream().anyMatch(q->p.closerToCenterThan(q.position(),48)))continue;
             var pool=cfg.experimentalAffinities?Profiles.SPECIES:Profiles.LEGACY;
             String id=pool.get(w.getRandom().nextInt(pool.size()));
@@ -290,7 +290,7 @@ final class Ecology {
         if(d.age<4)d.elapsed=(int)Math.min(Integer.MAX_VALUE-1L,(long)d.elapsed+Math.clamp(cfg.mealTicks,0,72000)*food);
         if(prior!=d.life.meals)d.configure(d.profile,d.age);
         if(restore)d.heal(d.getMaxHealth()*(d.fleeing()?.12f:.02f));
-        d.playSound(net.minecraft.sounds.SoundEvents.GENERIC_EAT,1,.65f);
+        d.playSound(net.minecraft.sounds.SoundEvents.GENERIC_EAT.value(),1,.65f);
     }
     static boolean meat(ItemEntity item){
         var stack=item.getItem();
@@ -352,7 +352,7 @@ final class Ecology {
         double min=25*25;LivingEntity best=null;
         for(var v:w.getEntitiesOfClass(LivingEntity.class,d.getBoundingBox().inflate(24),x->x instanceof Mob||x instanceof Player)){
             double ds=d.distanceToSqr(v);
-            if(d.age>=2&&!(v instanceof Player||v instanceof InfernoDragon||v instanceof net.minecraft.world.entity.animal.Animal||v instanceof net.minecraft.world.entity.npc.AbstractVillager))continue;
+            if(d.age>=2&&!(v instanceof Player||v instanceof InfernoDragon||v instanceof net.minecraft.world.entity.animal.Animal||v instanceof net.minecraft.world.entity.npc.villager.AbstractVillager))continue;
             if(ds<min&&d.eligible(v)&&d.canAttack(v)&&d.hasLineOfSight(v)){best=v;min=ds;}
         }
         if(best!=null)d.setTarget(best);
@@ -542,7 +542,7 @@ final class Ecology {
             case "radiance" -> Blocks.QUARTZ_BLOCK;
             case "quake" -> Blocks.TUFF;
             case "water" -> Blocks.PRISMARINE;
-            case "lightning" -> Blocks.COPPER_BLOCK;
+            case "lightning" -> Kit.COPPER;
             case "thunder" -> Blocks.DEEPSLATE;
             case "acid","poison" -> Blocks.MOSS_BLOCK;
             case "psychic" -> Blocks.AMETHYST_BLOCK;
@@ -585,7 +585,7 @@ final class Ecology {
         }
     }
     static boolean metal(Block b){
-        return b==Blocks.GOLD_BLOCK||b==Blocks.IRON_BLOCK||b==Blocks.COPPER_BLOCK||
+        return b==Blocks.GOLD_BLOCK||b==Blocks.IRON_BLOCK||b==Kit.COPPER||
             b==Blocks.RAW_GOLD_BLOCK||b==Blocks.RAW_IRON_BLOCK||b==Blocks.RAW_COPPER_BLOCK;
     }
     static void scan(ServerLevel w,InfernoDragon d){

@@ -7,7 +7,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
 /** Passive, server-only observations. Do not credit self-buffs or guess a missing source. */
-@EventBusSubscriber(modid=Dragonkind.ID)
+@EventBusSubscriber(modid = "eternia")
 public final class Aid {
     private static final java.util.Map<Player,Aid> recent=new java.util.WeakHashMap<>();
     private final java.util.UUID receiver;

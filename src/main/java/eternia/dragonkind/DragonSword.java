@@ -76,8 +76,8 @@ final class DragonSword extends Item {
         if(!p.isCreative()&&!eternia.power.Vitals.of(p).spendMana(Combat.cost(full)))
             return InteractionResult.FAIL;
         p.getPersistentData().putLong("DragonkindCastUntil",now+(full?160:240));
-        for(var item:Engine.materials)if(item.get() instanceof DragonSword sword)p.getCooldowns().addCooldown(sword,full?160:240);
-        var particle=sun?ParticleTypes.END_ROD:rock?ParticleTypes.CRIT:fire?ParticleTypes.FLAME:ice?ParticleTypes.SNOWFLAKE:storm?ParticleTypes.CLOUD:ParticleTypes.DRAGON_BREATH;
+        for(var item:Engine.materials)if(item.get() instanceof DragonSword sword)p.getCooldowns().addCooldown(new ItemStack(sword),full?160:240);
+        net.minecraft.core.particles.SimpleParticleType particle=sun?ParticleTypes.END_ROD:rock?ParticleTypes.CRIT:fire?ParticleTypes.FLAME:ice?ParticleTypes.SNOWFLAKE:storm?ParticleTypes.CLOUD:ParticleTypes.REVERSE_PORTAL;
         Vec3 start=origin;
         int n=0;
         for(var e:hits){
@@ -97,7 +97,7 @@ final class DragonSword extends Item {
             }
             float damage=(sun?380:rock?240:fire?330:ice?220:storm?320-n*35:480)*(full?1.25F:1);
             n++;
-            if(!e.hurt(src,damage*Resonance.contact(species,e)))continue;
+            if(!Kit.hurt(e,src,damage*Resonance.contact(species,e)))continue;
             if(fire){
                 e.setRemainingFireTicks(Math.max(180,e.getRemainingFireTicks()));
                 Kit.knock(e,1.65,p.getX()-e.getX(),p.getZ()-e.getZ());
@@ -123,8 +123,8 @@ final class DragonSword extends Item {
     static String suit(LivingEntity user){
         String set=null;
         int count=0;
-        for(ItemStack stack:user.getArmorSlots()){
-            if(!(stack.getItem() instanceof ArmorItem armor))return null;
+        for(var armorSlot:net.minecraft.world.entity.EquipmentSlot.values()){if(!armorSlot.isArmor())continue;ItemStack stack=user.getItemBySlot(armorSlot);
+            if(!(stack.getItem() instanceof DragonArmor armor))return null;
             var key=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(armor);
             if(!key.getNamespace().equals(Dragonkind.ID))return null;
             String part=key.getPath().split("_",2)[0];
@@ -157,7 +157,7 @@ final class DragonSword extends Item {
             }
         }
     }
-    @Override public void appendHoverText(ItemStack stack,Item.TooltipContext ctx,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
+    @Override public void appendHoverText(ItemStack stack,Item.TooltipContext ctx,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Lines(tooltipOut);
         lines.add(Component.literal("Use • "+switch(species){
             case "light" -> "Radiance • three targets, 22 blocks";case "earth" -> "Grounding wave • 10 blocks";
             case "inferno" -> "Fire cone and knockback (16 blocks)";

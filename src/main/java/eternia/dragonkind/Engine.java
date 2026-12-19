@@ -74,7 +74,7 @@ final class Engine {
         try{load(DIR,true);}catch(Exception ex){System.err.println("[Dragonkind] using defaults: "+ex);}
     }
     static InfernoDragon spawn(ServerLevel level,Vec3 pos,Species p,int age){
-        var d=Dragonkind.INFERNO.get().create(level);
+        var d=Dragonkind.INFERNO.get().create(level,net.minecraft.world.entity.EntitySpawnReason.EVENT);
         if(d==null)return null;
         d.moveTo(pos.x,pos.y,pos.z,0,0);
         d.configure(p,age);
@@ -92,7 +92,7 @@ final class Engine {
         @Override public Component getName(ItemStack stack){
             return WingPresentation.tint(Component.literal(Profiles.displayName(id(stack))+" • "+TaoRank.forBand(age).label+" Spawn Egg"),TaoAffinity.profileId(id(stack)));
         }
-        @Override public void appendHoverText(ItemStack stack,Item.TooltipContext ctx,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
+        @Override public void appendHoverText(ItemStack stack,Item.TooltipContext ctx,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Lines(tooltipOut);
 
         }
         @Override public InteractionResult useOn(UseOnContext ctx){
@@ -103,7 +103,7 @@ final class Engine {
     static int fail(CommandSourceStack s,String text){s.sendFailure(Component.literal(text));return 0;}
     static void commands(RegisterCommandsEvent e){
         e.getDispatcher().register(literal("dragonbook").executes(c->FieldGuide.issue(c.getSource().getPlayerOrException())));
-        var root=literal("dragonkind").requires(s->s.hasPermission(2));
+        var root=literal("dragonkind").requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS));
         root.then(literal("list").executes(c->msg(c.getSource(),String.join(", ",Profiles.commandSpecies()))));
         for(String op:List.of("reload","validate"))root.then(literal(op).executes(c->{
             try{return msg(c.getSource(),op+" OK • "+load(DIR,op.equals("reload")));}

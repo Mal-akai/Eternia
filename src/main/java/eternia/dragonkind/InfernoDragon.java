@@ -370,7 +370,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     // Action IDs double as compact network state. All hit windows run on the server.
     static final java.util.List<String> MOVES=java.util.List.of("look","bite","breath","rage","tail","rake","snatch","maul","dive","sweep","carry","clamp");
     private static final int[] LENGTH={0,20,52,30,28,22,24,22,30,54,54,32};
-    private static final EntityDataAccessor<org.joml.Vector3f> BEAM=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.VECTOR3);
+    private static final EntityDataAccessor<org.joml.Vector3fc> BEAM=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.VECTOR3);
     private static final EntityDataAccessor<Integer> COLOR=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.INT);
     int beamColor(){return entityData.get(COLOR);}
     Vec3 beamVector(){var v=entityData.get(BEAM);return new Vec3(v.x,v.y,v.z);}
@@ -618,7 +618,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         LivingEntity previous=biting;
         try{
             if(crush)biting=target;
-            landed=target.hurt(source,amount);
+            landed=Kit.hurt(target,source,amount);
         }finally{biting=previous;}
         if(target instanceof Player p&&before>0){
             var r=intel(p);
@@ -696,7 +696,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         return switch(profile.power()){
             case "radiance" -> ParticleTypes.END_ROD;
             case "quake" -> ParticleTypes.CRIT;
-            case "decay" -> ParticleTypes.DRAGON_BREATH;
+            case "decay" -> ParticleTypes.REVERSE_PORTAL;
             case "frost" -> ParticleTypes.SNOWFLAKE;
             case "gust" -> ParticleTypes.CLOUD;
             case "water" -> ParticleTypes.SPLASH;
@@ -784,7 +784,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     private final java.util.Set<java.util.UUID> swept=new java.util.HashSet<>();
     private void slam(ServerLevel w,int kind){
         double radius=(kind==5?3:5)*getScale()+2;
-        playSound(kind==4?SoundEvents.ENDER_DRAGON_FLAP:SoundEvents.GENERIC_EXPLODE.value(),2,.72F);
+        playSound(kind==4?SoundEvents.ENDER_DRAGON_FLAP:SoundEvents.GENERIC_EXPLODE,2,.72F);
         if(profile.particles()>0)w.sendParticles(ParticleTypes.POOF,getX(),getY()+.4,getZ(),profile.particles()*5,radius*.42,.22,radius*.42,.09);
         for(var e:w.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(radius),this::eligible)){
             if(distanceToSqr(e)>radius*radius||!hasLineOfSight(e))continue;
@@ -815,7 +815,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         if(soaring>=20&&age>=2&&landingCooldown==0&&!isInWater()){
             landingCooldown=45;
             w.broadcastEntityEvent(this,(byte)110);
-            playSound(SoundEvents.GENERIC_EXPLODE.value(),1.6F,.65F);
+            playSound(SoundEvents.GENERIC_EXPLODE,1.6F,.65F);
             if(profile.particles()>0)w.sendParticles(ParticleTypes.POOF,getX(),getY()+.15,getZ(),18,2*getScale(),.15,2*getScale(),.06);
         }
         soaring=0;
@@ -1116,7 +1116,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         if(stalkingUntil==0){
             if(tickCount<nextStalk||dist<reach+5||dist>52||data.getLongOr("DKHuntUntil",0L)>now)return false;
             nextStalk=tickCount+1200;
-            if(rivals.get(p.getUUID(),now)==null&&random.nextInt(100)>=(w.isNight()?80:40))return false;
+            if(rivals.get(p.getUUID(),now)==null&&random.nextInt(100)>=(w.isDarkOutside()?80:40))return false;
             stalkingUntil=tickCount+80+random.nextInt(61);
             data.putLong("DKHuntUntil",now+1200);
             nextRoute=0;

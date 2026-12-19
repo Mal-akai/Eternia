@@ -81,7 +81,7 @@ final class Arsenal {
                 default -> m;
             };
         }
-        @Override public void appendHoverText(ItemStack s,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
+        @Override public void appendHoverText(ItemStack s,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Lines(tooltipOut);
             lines.add(Component.literal(heavy?"3,600 durability • −4.5% base speed":"1,800 durability • +4% base speed").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
     }
@@ -91,7 +91,7 @@ final class Arsenal {
         Charm(Item.Properties p,String id,boolean eye){
             super(p.stacksTo(1).fireResistant().rarity(Rarity.EPIC).attributes(charmStats(id,eye)));lens=eye;affinity=id;
         }
-        @Override public void appendHoverText(ItemStack stack,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
+        @Override public void appendHoverText(ItemStack stack,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Lines(tooltipOut);
             if(lens)lines.add(Component.literal("Matching tools and blades • pulses recharge 1s faster").withStyle(net.minecraft.ChatFormatting.AQUA));
             else Resonance.describe(affinity,lines);
             lines.add(Component.literal(lens?"Offhand • reveal nearby visible monsters every 3s":"Offhand • below 30% HP, cleanse and heal 10% • 60s").withStyle(net.minecraft.ChatFormatting.GRAY));
@@ -160,7 +160,7 @@ final class Arsenal {
         };
         // Axe stripping and sickle tilling were behaviours of the removed AxeItem/HoeItem classes: to restore natively.
         Item item=new Item(tool.attributes(m).fireResistant().rarity(Rarity.EPIC)){
-            @Override public void appendHoverText(ItemStack s,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag t){describe(gear,new Sink(tooltipOut));}
+            @Override public void appendHoverText(ItemStack s,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag t){describe(gear,new Lines(tooltipOut));}
         };
         weapons.put(item,gear);
         return item;
@@ -234,7 +234,7 @@ final class Arsenal {
             case "light" -> ParticleTypes.END_ROD;case "earth" -> ParticleTypes.CRIT;case "inferno" -> ParticleTypes.FLAME;
             case "glacial" -> ParticleTypes.SNOWFLAKE;
             case "tempest" -> ParticleTypes.CLOUD;
-            default -> ParticleTypes.DRAGON_BREATH;
+            default -> ParticleTypes.REVERSE_PORTAL;
         },v.getX(),v.getY()+v.getBbHeight()*.5,v.getZ(),18,.45,.45,.45,.06);
     }
 }

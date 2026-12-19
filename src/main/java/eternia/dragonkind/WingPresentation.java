@@ -13,6 +13,6 @@ final class WingPresentation {
     static final class Part extends Item {
         private final String affinity;
         Part(Item.Properties p,String affinity){super(p);this.affinity=affinity;}
-        @Override public Component getName(ItemStack stack){return tint(Component.translatable(getDescriptionId(stack)),affinity);}
+        @Override public Component getName(ItemStack stack){return tint(Component.translatable(getDescriptionId()),affinity);}
     }
 }

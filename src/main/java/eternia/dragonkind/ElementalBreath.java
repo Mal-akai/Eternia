@@ -79,14 +79,14 @@ final class ElementalBreath {
             int cost=0;
             if(sun&&(s.is(Blocks.GLASS)||s.is(Blocks.GLASS_PANE)))cost=1;
             if(storm){
-                if(s.is(Blocks.COPPER_BLOCK)||s.getBlock() instanceof WeatheringCopper
+                if(s.is(BlockTags.COPPER)||s.getBlock() instanceof WeatheringCopper
                     ||net.minecraft.world.item.HoneycombItem.WAX_OFF_BY_BLOCK.get().get(s.getBlock()) instanceof WeatheringCopper
-                    ||s.is(Blocks.LIGHTNING_ROD))cost=1;
+                    ||s.getBlock()==Kit.block("lightning_rod"))cost=1;
                 else if(s.is(Blocks.STONE)||s.is(Blocks.COBBLESTONE)||s.is(Blocks.STONE_BRICKS))cost=3;
             }else if(rot&&(plants||s.is(BlockTags.LOGS)||s.is(BlockTags.PLANKS)||s.is(BlockTags.DIRT)))cost=1;
             boolean ice=cold&&s.is(Blocks.WATER)&&s.getFluidState().isSource()
                 &&Ecology.loaded(world,p.above())&&world.isEmptyBlock(p.above());
-            boolean burn=edit&&edits>0&&power.equals("fire")&&(s.is(BlockTags.LOGS_THAT_BURN)
+            boolean burn=edit&&edits>0&&power.equals("fire")&&(s.is(BlockTags.LOGS)
                 ||s.isFlammable(world,p,hit==null?Direction.UP:hit.getDirection()));
             if(edit&&edits>0&&(breakable||burn||rot&&plants||ice||cold&&s.is(BlockTags.FIRE))){
                 var at=p.immutable();

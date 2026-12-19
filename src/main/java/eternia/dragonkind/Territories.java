@@ -10,17 +10,19 @@ final class Territories extends SavedData {
     final Map<UUID,BlockPos> claims=new HashMap<>();
     final Map<BlockPos,CompoundTag> eggs=new HashMap<>();
     static Territories of(ServerLevel world){
-        return world.getDataStorage().computeIfAbsent(new SavedData.Factory<Territories>(
-            Territories::new,(tag,provider)->new Territories(tag)),"eternia_dragonkind_homes");
+        return world.getDataStorage().computeIfAbsent(TYPE);
     }
+    private static final net.minecraft.world.level.saveddata.SavedDataType<Territories> TYPE=new net.minecraft.world.level.saveddata.SavedDataType<>(
+        net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia","dragonkind_homes"),Territories::new,
+        CompoundTag.CODEC.xmap(Territories::new,t->t.save(new CompoundTag())),null);
     Territories(){}
     Territories(CompoundTag tag){
         var homes=tag.getCompoundOrEmpty("homes");
-        for(String key:homes.keySet())claims.put(UUID.fromString(key),BlockPos.of(homes.getLong(key)));
+        for(String key:homes.keySet())claims.put(UUID.fromString(key),BlockPos.of(homes.getLongOr(key,0L)));
         var nests=tag.getCompoundOrEmpty("eggs");
-        for(String key:nests.keySet())eggs.put(BlockPos.of(Long.parseLong(key)),nests.getCompound(key));
+        for(String key:nests.keySet())eggs.put(BlockPos.of(Long.parseLong(key)),nests.getCompoundOrEmpty(key));
     }
-    @Override public CompoundTag save(CompoundTag t,HolderLookup.Provider provider){
+    CompoundTag save(CompoundTag t){
         var homes=new CompoundTag();var nests=new CompoundTag();
         claims.forEach((id,p)->homes.putLong(id.toString(),p.asLong()));
         eggs.forEach((p,egg)->nests.put(Long.toString(p.asLong()),egg));

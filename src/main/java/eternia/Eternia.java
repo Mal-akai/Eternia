@@ -13,6 +13,7 @@ public final class Eternia {
         eternia.life.Souls.register(bus);
         eternia.power.Power.register(bus);
         new eternia.creature.Creatures(bus);
+        new eternia.dragonkind.Dragonkind(bus);
         eternia.dev.Smoke.install();
         NeoForge.EVENT_BUS.addListener(eternia.artisans.Pathways::register);
     }

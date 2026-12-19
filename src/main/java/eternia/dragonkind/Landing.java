@@ -6,12 +6,12 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 
-@EventBusSubscriber(modid=Dragonkind.ID,value=Dist.CLIENT)
+@EventBusSubscriber(modid = "eternia",value=Dist.CLIENT)
 public final class Landing {
     private static long sampled=Long.MIN_VALUE;
     private static double strength;
     @SubscribeEvent public static void camera(ViewportEvent.ComputeCameraAngles event){
-        var viewer=event.getCamera().getEntity();
+        var viewer=event.getCamera().entity();
         if(viewer==null)return;
         double option=Minecraft.getInstance().options.damageTiltStrength().get();
         if(option<=0)return;

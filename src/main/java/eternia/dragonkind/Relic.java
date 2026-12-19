@@ -8,13 +8,14 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.Level;
 import java.util.List;
 
 final class Relic extends Item {
     final String type;
     Relic(Item.Properties p,String type){super(p.stacksTo(1).rarity(Rarity.EPIC));this.type=type;}
-    @Override public void appendHoverText(ItemStack stack,Item.TooltipContext context,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
+    @Override public void appendHoverText(ItemStack stack,Item.TooltipContext context,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Lines(tooltipOut);
         lines.add(Component.literal(switch(type){
             case "light" -> "Cleanse and restore 12% health to self and nearby allies";
             case "earth" -> "Resistance III and Haste III for 12s";
@@ -60,7 +61,7 @@ final class Relic extends Item {
                 }
             }
             Resonance.defend(p,type);
-            for(var token:Engine.relics)p.getCooldowns().addCooldown(token.get(),1800);
+            for(var token:Engine.relics)p.getCooldowns().addCooldown(new ItemStack(token.get()),1800);
             level.playSound(null,p.blockPosition(),SoundEvents.AMETHYST_BLOCK_CHIME,p.getSoundSource(),1.4F,.65F);
         }
         return InteractionResult.SUCCESS;

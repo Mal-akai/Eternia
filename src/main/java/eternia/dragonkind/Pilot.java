@@ -9,11 +9,11 @@ final class Pilot {
     private static int duration;
     static void tick(LocalPlayer p){
         var mc=Minecraft.getInstance();var o=mc.options;
-        if(!WingFlap.eligible(p)||mc.screen!=null||p.isShiftKeyDown()){
+        if(!WingFlap.eligible(p)||mc.gui.screen()!=null||p.isShiftKeyDown()){
             braking=false;return;
         }
         boolean slow=o.keyDown.isDown();
-        if(slow&&(!braking||p.tickCount%3==0))PacketDistributor.sendToServer(new WingFlap.Brake());
+        if(slow&&(!braking||p.tickCount%3==0))net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new WingFlap.Brake());
         duration=slow?(braking?Math.min(60,duration+1):1):0;
         braking=slow;
         if(slow){

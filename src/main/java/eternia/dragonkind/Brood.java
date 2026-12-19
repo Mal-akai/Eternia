@@ -50,7 +50,7 @@ final class Brood {
         cargo=null;
         if(t.contains("DKCargo")){
             var id=Identifier.tryParse(t.getStringOr("DKCargo",""));
-            if(id!=null){Block b=BuiltInRegistries.BLOCK.get(id);if(Ecology.metal(b))cargo=b;}
+            if(id!=null){Block b=BuiltInRegistries.BLOCK.getValue(id);if(Ecology.metal(b))cargo=b;}
         }
         clutch=Math.clamp(t.getIntOr("DKClutch",0),0,6);meals=Math.clamp(t.getIntOr("DKMeals",0),0,40);
         feedDelay=t.getIntOr("DKFeedDelay",0);rest=t.getIntOr("DKBreedWait",0);laid=t.getIntOr("DKLaid",0);

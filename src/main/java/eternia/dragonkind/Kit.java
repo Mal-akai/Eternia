@@ -48,4 +48,15 @@ final class Kit {
         e.setDeltaMovement(v.x / 2 - d.x, e.onGround() ? Math.min(0.4, v.y / 2 + strength) : v.y, v.z / 2 - d.z);
         e.needsSync = true;
     }
+
+    /** Server-side damage that reports whether it landed (26.3's plain hurt() returns nothing). */
+    static boolean hurt(net.minecraft.world.entity.Entity e, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        return e.level() instanceof net.minecraft.server.level.ServerLevel w && e.hurtServer(w, source, amount);
+    }
+
+    /** A vanilla block by id; used for blocks 26.3 groups into collections (copper and its oxidised forms). */
+    static net.minecraft.world.level.block.Block block(String id) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(id));
+    }
+    static final net.minecraft.world.level.block.Block COPPER = block("copper_block"), CUT_COPPER = block("cut_copper"), OXIDIZED_COPPER = block("oxidized_copper");
 }

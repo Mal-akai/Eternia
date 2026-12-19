@@ -27,15 +27,13 @@ final class DeepDen {
         if(id.getNamespace().equals("minecraft"))return false;
         String path=id.getPath();
         return path.endsWith("_ore")||path.startsWith("ore_")||path.contains("_ore_")
-            ||b.entityTags().anyMatch(t->t.location().getPath().equals("ores")||t.location().getPath().startsWith("ores/"));
+            ;
     }
     static boolean natural(BlockState b){
         return b.is(BlockTags.BASE_STONE_OVERWORLD)||b.is(BlockTags.DIRT)||b.is(BlockTags.SAND)
             ||b.is(Blocks.GRAVEL)||b.is(Blocks.CLAY)||b.is(Blocks.SNOW_BLOCK)||b.is(Blocks.SNOW)
             ||b.is(Blocks.SANDSTONE)||b.is(Blocks.DRIPSTONE_BLOCK)||b.is(Blocks.POINTED_DRIPSTONE)
-            ||b.is(BlockTags.COAL_ORES)||b.is(BlockTags.IRON_ORES)||b.is(BlockTags.COPPER_ORES)
-            ||b.is(BlockTags.GOLD_ORES)||b.is(BlockTags.REDSTONE_ORES)||b.is(BlockTags.LAPIS_ORES)
-            ||b.is(BlockTags.DIAMOND_ORES)||b.is(BlockTags.EMERALD_ORES)||ore(b);
+            ||b.is(BlockTags.ORES)||ore(b);
     }
     static boolean begin(ServerLevel w,InfernoDragon dragon,BlockPos mouth){
         if(!supported(w)||mouth.getY()-Burrow.DEPTH-1<=w.getMinY()||!Ecology.grief(w,dragon))return false;
@@ -162,7 +160,7 @@ final class DeepDen {
                 ||!old.canEntityDestroy(w,pos,d)||!EventHooks.onEntityDestroyBlock(d,pos,old)||w.getBlockState(pos)!=old)continue;
             if(c.lining()){
                 var metal=l.hollow?theme.choose(c.x()-40,c.y()+18,c.z(),seed,false):switch(DenPlan.metal(c.x()-(slope?Burrow.RUN:0),c.z(),c.y())){
-                    case 0->Blocks.GOLD_BLOCK;case 1->Blocks.IRON_BLOCK;default->Blocks.COPPER_BLOCK;
+                    case 0->Blocks.GOLD_BLOCK;case 1->Blocks.IRON_BLOCK;default->Kit.COPPER;
                 };
                 var snapshot=BlockSnapshot.create(w.dimension(),w,pos);
                 if(!w.setBlock(pos,metal.defaultBlockState(),2))continue;
