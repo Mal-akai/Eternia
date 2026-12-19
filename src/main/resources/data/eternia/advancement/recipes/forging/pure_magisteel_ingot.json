@@ -10,18 +10,11 @@
           }
         ]
       }
-    },
-    "has_recipe": {
-      "trigger": "minecraft:recipe_unlocked",
-      "conditions": {
-        "recipe": "eternia:forging/pure_magisteel_ingot"
-      }
     }
   },
   "requirements": [
     [
-      "has_material",
-      "has_recipe"
+      "has_material"
     ]
   ],
   "rewards": {

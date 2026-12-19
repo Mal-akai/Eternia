@@ -176,6 +176,10 @@ Status: IMPLEMENTED BUT NEEDS PLAYTEST for visuals (face orientation and sign co
 - Validation: resource references and recipe graph checked against the supplied JAR; Minecraft compile/launch and human gameplay tests via Actions/Claude required. Tests: make all 8 craftables, hold/fight with both blades, confirm reciprocal Dap and cooldown/persistence, normal/reroll/decline/distance conditions.
 Initial CI caught the 26.3 change to LivingEntity.swing; removed the incompatible call pending the native animation port. Candidate version bumped to V0.10.2 so the cumulative playtest JAR is distinguishable from the user's V0.10.1.
 
+# 2026-12-19 · Aristotle · V0.10.3 recipe unlock launch fix
+
+Actions run 50536640567 compiled V0.10.2 but both smoke jobs failed before world startup because Minecraft 26.3 changed the recipe_unlocked advancement trigger schema (missing `recipes` key). Removed the redundant recipe-unlocked criterion from all eight forging recipe-advancements, keeping the inventory_changed criterion and original recipe rewards. Crafting items/recipes, balance, art, Dap code and normal player progression unchanged. Bump candidate to 0.10.3 to distinguish from the failed 0.10.2. Full smoke rerun required before any release; Noxys notified not to use the old candidate on the live server.
+
 # 2026-12-19 · Aristotle · Art track: held forging blade models (#19)
 
 - Original Adamantite and Hihiirokane 3D held model geometry (42 and 44 cuboids) and 64px original texture atlases, under `assets/eternia/models/item/forging` and `textures/item/forging`.
