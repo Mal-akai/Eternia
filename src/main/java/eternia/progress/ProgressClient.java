@@ -33,12 +33,9 @@ public final class ProgressClient {
 
     static void receive(ProgressSync s) { state = s; receivedAt = System.currentTimeMillis(); }
 
-    private static int smokeTicks;
     private static void keys(ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
         if (mc.player == null) return;
-        // Launch test: show the skill tree for the later screenshots.
-        if (Boolean.getBoolean("eternia.smoke") && ++smokeTicks == 500 && mc.gui.screen() == null) mc.gui.setScreen(new TreeScreen());
         while (TREE.consumeClick()) if (mc.gui.screen() == null) mc.gui.setScreen(new TreeScreen());
         for (int i = 0; i < CAST.length; i++)
             while (CAST[i].consumeClick()) if (mc.gui.screen() == null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.CAST, "", i));

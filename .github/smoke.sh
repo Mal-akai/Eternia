@@ -33,9 +33,45 @@ export DISPLAY=:99
 mkdir -p screens
 ( for i in $(seq -w 1 40); do sleep 20; import -display :99 -window root "screens/shot-$i.png" 2>/dev/null; done ) &
 shooter=$!
+# Real-input UI test: presses keys and clicks like a player would, screenshotting each step (ui-*.png).
+ui() {
+  for i in $(seq 1 120); do grep -q "Eternia smoke: placed creatures" smoke-client.log 2>/dev/null && break; sleep 2; done
+  sleep 25
+  win=$(xdotool search --name "Minecraft" 2>/dev/null | head -1); [ -z "$win" ] && { echo "UI: no window"; return; }
+  xdotool windowactivate "$win" 2>/dev/null; xdotool windowfocus "$win" 2>/dev/null
+  eval "$(xdotool getwindowgeometry --shell "$win")"
+  # Minecraft's automatic GUI scale: the largest s with width/s >= 320 and height/s >= 240.
+  scale=$(python3 -c "w,h=$WIDTH,$HEIGHT;s=1
+while w//(s+1)>=320 and h//(s+1)>=240: s+=1
+print(s)")
+  gw=$(( (WIDTH + scale - 1) / scale )); gh=$(( (HEIGHT + scale - 1) / scale ))
+  echo "UI: window ${WIDTH}x${HEIGHT} at $X,$Y gui scale $scale (${gw}x${gh})"
+  shot() { sleep 2; import -display :99 -window root "screens/ui-$1.png" 2>/dev/null; echo "UI: shot $1"; }
+  click() { xdotool mousemove --window "$win" $(( $1 * scale )) $(( $2 * scale )) click 1; sleep 1; }
+  key() { xdotool key --window "$win" "$1"; sleep 1; }
+  shot 01-world
+  # Character screen (J): click each tab. Layout from CharacterScreen: 358x230 panel centred, tabs at y 24.
+  key j; shot 02-character
+  cs=$(python3 -c "print(min(1,($gw-8)/358,($gh-8)/230))")
+  for t in 1 2 3 0; do
+    tx=$(python3 -c "print(int(($gw-358*$cs)/2+(10+$t*84+41)*$cs))"); ty=$(python3 -c "print(int(($gh-230*$cs)/2+33*$cs))")
+    click "$tx" "$ty"; shot "03-character-tab$t"
+  done
+  key Escape
+  # Skill tree (K): click Vigor II (column 0, row 1), which needs Vigor I (bought by the smoke hook).
+  key k; shot 04-tree
+  cw=$(( (gw - 60) / 8 )); [ $cw -lt 30 ] && cw=30; ch=$(( (gh - 100) / 4 )); [ $ch -lt 32 ] && ch=32
+  vx=$(( 30 + (cw - 22) / 2 + 11 )); vy=$(( 44 + ch + (ch - 22) / 2 + 11 ))
+  xdotool mousemove --window "$win" $(( vx * scale )) $(( vy * scale )); shot 05-tree-hover
+  click "$vx" "$vy"; shot 06-tree-bought
+  key Escape
+}
+ui > ui.log 2>&1 &
+uidriver=$!
 LIBGL_ALWAYS_SOFTWARE=1 timeout --signal=TERM "$limit" ./gradlew runClient -Psmoke --no-daemon > smoke-client.log 2>&1
 code=$?
-kill $shooter 2>/dev/null
+kill $shooter $uidriver 2>/dev/null
+echo "--- UI driver"; cat ui.log 2>/dev/null
 echo "--- client run arguments"; grep -i "quickplay" build/moddev/clientRunProgramArgs.txt || echo "(no quickPlay argument found)"
 echo "--- client (exit $code)"; show smoke-client.log
 check_crash smoke-client.log
