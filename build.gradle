@@ -12,6 +12,8 @@ neoForge {
         server { server(); programArgument '--nogui' }
     }
     mods { eternia { sourceSet(sourceSets.main) } }
+    // Tests use Minecraft classes (CompoundTag, ServerPlayer...): give the test source set the same libraries.
+    addModdingDependenciesTo(sourceSets.test)
 }
 jar { archiveFileName = "Eternia_V${version}.jar" }
 sourceSets.test.java {
