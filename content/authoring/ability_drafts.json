@@ -1,0 +1,3626 @@
+{
+  "schema_version": 1,
+  "kind": "ETERNIA_AUTHORING_DRAFT_ONLY",
+  "title": "Eternia native ability authoring batch 2",
+  "date": "2026-12-19",
+  "status": "PROPOSAL_ONLY",
+  "runtime_import": false,
+  "policy": "All mechanics in this pack are proposals. No live registry, guaranteed eligibility, affinity grant, player roll, or executable operation is added. Numeric tuning is delegated; null values must be supplied and reviewed before implementation.",
+  "operation_contracts": {
+    "DAMAGE": "Typed damage through the shared combat / animation-hit system.",
+    "SHIELD": "Bounded mitigation with its own applicable types and duration.",
+    "STATUS": "Source-tracked status, stacking, resistance and expiry.",
+    "DISPLACE": "Server-validated movement or directional force and collision.",
+    "VISIBILITY": "Temporary perception or illumination/obscuration without identity leakage.",
+    "HEAL": "Restore only the explicitly specified eligible injury or ailment.",
+    "GROW": "Advance an existing eligible organism with budget and protection checks.",
+    "PERCEIVE": "Authorized observation; never implicit Word or private-data disclosure.",
+    "TRANSFORM": "Validate paid input, target and resulting state; conserve matter/resources.",
+    "BLOCK_CHANGE": "Server-authorized bounded terrain action respecting protection.",
+    "RESOURCE_TRANSFER": "Debit real available source and credit accepted amount exactly once.",
+    "CREATE_ITEM": "Privileged typed creation with explicit source, limits, ownership and inventory checks.",
+    "MONARCH_CONNECTION": "Capability-authorized attachment state operation with ownership and provenance."
+  },
+  "abilities": [
+    {
+      "id": "spell_ember_dart",
+      "name": "Ember Dart",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Fire",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Launch a small paid heat bolt at a visible target.",
+      "limits": [
+        "Fire resistance applies; no unattended block ignition."
+      ],
+      "acceptance": {
+        "positive": "A valid resistant target takes reduced heat damage.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_hearth_veil",
+      "name": "Hearth Veil",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Fire",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "SELF",
+      "intent": "Raise a brief directional heat barrier.",
+      "limits": [
+        "No immunity to all damage; expires."
+      ],
+      "acceptance": {
+        "positive": "Barrier absorbs its specified damage only.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_cinder_trail",
+      "name": "Cinder Trail",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Fire",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "HOSTILE",
+      "intent": "Leave a short hot wake that applies a bounded burn to a pursuer.",
+      "limits": [
+        "No lasting fire spread or friendly damage by default."
+      ],
+      "acceptance": {
+        "positive": "Wake expires and does not ignite protected terrain.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_thermal_lift",
+      "name": "Thermal Lift",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Fire",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DISPLACE"
+      ],
+      "target": "SELF",
+      "intent": "Use a brief hot updraft to assist a jump.",
+      "limits": [
+        "No creative flight or fall immunity."
+      ],
+      "acceptance": {
+        "positive": "Lift ends after its duration and cannot be spammed for infinite airtime.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_flowbind",
+      "name": "Flowbind",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Water",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "HOSTILE",
+      "intent": "Wrap a target in a slowing stream.",
+      "limits": [
+        "No hard stun; movement resistance applies."
+      ],
+      "acceptance": {
+        "positive": "Target can move and recovers at expiry.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_current_step",
+      "name": "Current Step",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Water",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DISPLACE"
+      ],
+      "target": "SELF",
+      "intent": "Ride a short current forward while in water.",
+      "limits": [
+        "No teleport or movement through solids."
+      ],
+      "acceptance": {
+        "positive": "Fails without the water context.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_ripple_ward",
+      "name": "Ripple Ward",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Water",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "SELF",
+      "intent": "Briefly deflect part of an incoming projectile with a water curtain.",
+      "limits": [
+        "No universal projectile invulnerability."
+      ],
+      "acceptance": {
+        "positive": "Only eligible incoming projectile damage is mitigated.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_mist_curtain",
+      "name": "Mist Curtain",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Water",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "VISIBILITY"
+      ],
+      "target": "AREA",
+      "intent": "Form a localized temporary water mist that reduces visibility.",
+      "limits": [
+        "No guaranteed invisibility or permanent blocks."
+      ],
+      "acceptance": {
+        "positive": "Mist fades and does not reveal hidden Words.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_stone_brace",
+      "name": "Stone Brace",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Earth",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "SELF",
+      "intent": "Temporarily reinforce the body against physical strikes.",
+      "limits": [
+        "Not invulnerability or permanent armor."
+      ],
+      "acceptance": {
+        "positive": "Physical hit mitigation expires.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_shard_rise",
+      "name": "Shard Rise",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Earth",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Form a short-range paid shardlike projectile.",
+      "limits": [
+        "No persistent matter creation or griefing."
+      ],
+      "acceptance": {
+        "positive": "Projectile despawns on impact or timeout.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_silt_grip",
+      "name": "Silt Grip",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Earth",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "HOSTILE",
+      "intent": "Temporarily hinder a grounded target's movement.",
+      "limits": [
+        "No indefinite immobilization or flying-target capture."
+      ],
+      "acceptance": {
+        "positive": "Grounded creature is hindered; airborne target is not.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_ground_anchor",
+      "name": "Ground Anchor",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Earth",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "SELF",
+      "intent": "Reduce stagger while standing on stable ground.",
+      "limits": [
+        "Cannot grant permanent knockback nullification."
+      ],
+      "acceptance": {
+        "positive": "Effect ends on leaving ground or expiry.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_slipstream",
+      "name": "Slipstream",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Air",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DISPLACE"
+      ],
+      "target": "SELF",
+      "intent": "Create a short directional movement burst.",
+      "limits": [
+        "No unrestricted flight, wall clipping or fall immunity."
+      ],
+      "acceptance": {
+        "positive": "Motion stops at protected collision.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_crosswind",
+      "name": "Crosswind",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Air",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DISPLACE"
+      ],
+      "target": "PROJECTILE",
+      "intent": "Push an eligible incoming projectile sideways.",
+      "limits": [
+        "Not blanket projectile or spell reflection."
+      ],
+      "acceptance": {
+        "positive": "Eligible projectile deflects, immune effects do not.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_wind_shear",
+      "name": "Wind Shear",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Air",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Strike with a narrow burst of compressed air.",
+      "limits": [
+        "Not an unavoidable hit or armor bypass."
+      ],
+      "acceptance": {
+        "positive": "Misses if target leaves the hit path.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_soft_landing",
+      "name": "Soft Landing",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Air",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "SELF",
+      "intent": "Moderate a single eligible fall using controlled airflow.",
+      "limits": [
+        "No permanent flight or total immunity."
+      ],
+      "acceptance": {
+        "positive": "Protection ends after one landing or expiry.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_lantern_thread",
+      "name": "Lantern Thread",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Light",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "VISIBILITY"
+      ],
+      "target": "AREA",
+      "intent": "Create temporary illumination at a valid point.",
+      "limits": [
+        "No permanent light-producing item or free energy."
+      ],
+      "acceptance": {
+        "positive": "Light fades naturally and does not alter claims.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_radiant_screen",
+      "name": "Radiant Screen",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Light",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "VISIBILITY"
+      ],
+      "target": "ALLY",
+      "intent": "Improve observation in a small obscured area.",
+      "limits": [
+        "Cannot reveal latent Word or hidden private data."
+      ],
+      "acceptance": {
+        "positive": "Visibility improves only for authorized target.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_dawn_mend",
+      "name": "Dawn Mend",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Light",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "HEAL"
+      ],
+      "target": "ALLY",
+      "intent": "Restore a bounded amount of physical health.",
+      "limits": [
+        "No spiritual repair, resurrection or free Tao."
+      ],
+      "acceptance": {
+        "positive": "Healing is limited to existing physical wounds.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_verdant_gleam",
+      "name": "Verdant Gleam",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Light",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "GROW"
+      ],
+      "target": "PLANT",
+      "intent": "Encourage an eligible existing plant's growth.",
+      "limits": [
+        "No new matter from nothing or automatic harvest duplication."
+      ],
+      "acceptance": {
+        "positive": "Eligible plant advances once; protected plot rejects.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_rime_pin",
+      "name": "Rime Pin",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Ice",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "HOSTILE",
+      "intent": "Apply brief localized chill and movement hindrance.",
+      "limits": [
+        "No time stop or indefinite frozen target."
+      ],
+      "acceptance": {
+        "positive": "Chill ends and cold resistance applies.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_frost_guard",
+      "name": "Frost Guard",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Ice",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "SELF",
+      "intent": "Shape a momentary cold protective shell.",
+      "limits": [
+        "No invulnerability or permanent ice structure."
+      ],
+      "acceptance": {
+        "positive": "Shell expires and respects typed incoming effects.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_glaze_step",
+      "name": "Glaze Step",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Ice",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DISPLACE"
+      ],
+      "target": "SELF",
+      "intent": "Use brief controlled sliding over a valid surface.",
+      "limits": [
+        "Cannot ignore walls or generate permanent ice."
+      ],
+      "acceptance": {
+        "positive": "Ends at obstacle or expiry.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_shard_flurry",
+      "name": "Shard Flurry",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Ice",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Emit a bounded cone of cold shards.",
+      "limits": [
+        "No unavoidable multi-hit stacking."
+      ],
+      "acceptance": {
+        "positive": "Each target is affected at most once per cast.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_echo_pulse",
+      "name": "Echo Pulse",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Sound",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Emit a short sonic shock at a visible target.",
+      "limits": [
+        "No mind control or automatic armor bypass."
+      ],
+      "acceptance": {
+        "positive": "Sound resistance and valid range affect outcome.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_resonant_marker",
+      "name": "Resonant Marker",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Sound",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "PERCEIVE"
+      ],
+      "target": "ENTITY",
+      "intent": "Apply a temporary audible marker to an eligible target.",
+      "limits": [
+        "No tracking through dimensions or private identity reveals."
+      ],
+      "acceptance": {
+        "positive": "Marker expires and respects visibility/access.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_hush_field",
+      "name": "Hush Field",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Sound",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "AREA",
+      "intent": "Reduce the propagation of eligible sound in a small area.",
+      "limits": [
+        "No universal spell suppression or client audio takeover."
+      ],
+      "acceptance": {
+        "positive": "Only authored sound effects are dampened.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_harmonic_guard",
+      "name": "Harmonic Guard",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Sound",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "SELF",
+      "intent": "Disrupt a bounded incoming resonance effect.",
+      "limits": [
+        "No all-element nullification."
+      ],
+      "acceptance": {
+        "positive": "Non-resonant attacks remain unaffected.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_arc_needle",
+      "name": "Arc Needle",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Lightning",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Direct a narrow electrical strike along a valid line.",
+      "limits": [
+        "Distinct from Thunder; no guaranteed dodge bypass."
+      ],
+      "acceptance": {
+        "positive": "Electrical resistance affects target damage.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_static_thread",
+      "name": "Static Thread",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Lightning",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "HOSTILE",
+      "intent": "Apply a short static mark that impedes eligible movement slightly.",
+      "limits": [
+        "No indefinite paralysis or free energy."
+      ],
+      "acceptance": {
+        "positive": "Mark expires, resistance shortens or counters it.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_conduit_step",
+      "name": "Conduit Step",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Lightning",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DISPLACE"
+      ],
+      "target": "SELF",
+      "intent": "Use a brief electric impulse to assist a direction change.",
+      "limits": [
+        "No teleport or movement through blocks."
+      ],
+      "acceptance": {
+        "positive": "Ends on collision and consumes paid Mana.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_grounding_field",
+      "name": "Grounding Field",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Lightning",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "ALLY",
+      "intent": "Reduce a bounded incoming electrical effect.",
+      "limits": [
+        "No general storm immunity."
+      ],
+      "acceptance": {
+        "positive": "Only eligible electrical damage/status is reduced.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_pressure_clap",
+      "name": "Pressure Clap",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Thunder",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Release a brief concussive thunder shock.",
+      "limits": [
+        "Distinct from Lightning and not universal sonic damage."
+      ],
+      "acceptance": {
+        "positive": "Targets outside the cone are unaffected.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_stagger_burst",
+      "name": "Stagger Burst",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Thunder",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "HOSTILE",
+      "intent": "Create a momentary balance-disrupting shock.",
+      "limits": [
+        "No guaranteed hard stun; recovery window required."
+      ],
+      "acceptance": {
+        "positive": "Target recovers and repeated effects respect limits.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_storm_shelter",
+      "name": "Storm Shelter",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Thunder",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "ALLY",
+      "intent": "Mitigate part of a concussive or thunder effect.",
+      "limits": [
+        "No global damage immunity."
+      ],
+      "acceptance": {
+        "positive": "Only eligible hit type is mitigated.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_far_rumble",
+      "name": "Far Rumble",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Thunder",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "PERCEIVE"
+      ],
+      "target": "AREA",
+      "intent": "Send a bounded pulse to sense eligible nearby solid obstacles.",
+      "limits": [
+        "No detection of hidden identities or all entities."
+      ],
+      "acceptance": {
+        "positive": "Only intended obstacle returns are exposed.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_etching_spray",
+      "name": "Etching Spray",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Acid",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Spray a small burst of paid corrosive energy.",
+      "limits": [
+        "No automatic protection erosion or terrain grief."
+      ],
+      "acceptance": {
+        "positive": "Corrosion-resistant target receives reduced effect.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_corrosive_mark",
+      "name": "Corrosive Mark",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Acid",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "HOSTILE",
+      "intent": "Mark one target for limited sustained corrosion.",
+      "limits": [
+        "No permanent stat deletion; no stacked unbounded debuffs."
+      ],
+      "acceptance": {
+        "positive": "Repeated casts respect stack limit.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_solvent_touch",
+      "name": "Solvent Touch",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Acid",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "TRANSFORM"
+      ],
+      "target": "BLOCK",
+      "intent": "Gradually treat an eligible material within a defined recipe.",
+      "limits": [
+        "No unrestricted disintegration or resource multiplication."
+      ],
+      "acceptance": {
+        "positive": "Unsupported material and protected block reject.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_neutralizing_film",
+      "name": "Neutralizing Film",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Acid",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "SELF",
+      "intent": "Apply temporary protection from eligible corrosive exposure.",
+      "limits": [
+        "No universal poison or Earth immunity."
+      ],
+      "acceptance": {
+        "positive": "Only defined corrosion effects are mitigated.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_focused_glimpse",
+      "name": "Focused Glimpse",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Psychic",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "PERCEIVE"
+      ],
+      "target": "ENTITY",
+      "intent": "Sense a bounded observable mental or intent signal.",
+      "limits": [
+        "No reading private messages, memories or latent Words."
+      ],
+      "acceptance": {
+        "positive": "Only permitted gameplay signal is returned.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_disquiet",
+      "name": "Disquiet",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Psychic",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "HOSTILE",
+      "intent": "Temporarily distract a target's eligible action.",
+      "limits": [
+        "No control of a player's inputs or guaranteed mind domination."
+      ],
+      "acceptance": {
+        "positive": "Resistance can prevent distraction.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_clarity_guard",
+      "name": "Clarity Guard",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Psychic",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "ALLY",
+      "intent": "Provide limited resistance to authored confusion effects.",
+      "limits": [
+        "No total immunity to all mind or spiritual powers."
+      ],
+      "acceptance": {
+        "positive": "Only configured mental effects are countered.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_attention_thread",
+      "name": "Attention Thread",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Psychic",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "PERCEIVE"
+      ],
+      "target": "ENTITY",
+      "intent": "Maintain a short-lived awareness of a previously observed target.",
+      "limits": [
+        "No through-world omniscience or hidden identity access."
+      ],
+      "acceptance": {
+        "positive": "Link breaks outside authorized range/context.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_bitter_dart",
+      "name": "Bitter Dart",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Poison",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Launch a bounded toxic effect at a valid target.",
+      "limits": [
+        "No instant kill or unbounded poison stacks."
+      ],
+      "acceptance": {
+        "positive": "Resistance reduces damage and expiry ends effect.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_miasma_patch",
+      "name": "Miasma Patch",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Poison",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "AREA",
+      "intent": "Create a temporary localized toxic cloud.",
+      "limits": [
+        "No permanent environmental contamination or PvP bypass."
+      ],
+      "acceptance": {
+        "positive": "Cloud expires and protected contexts reject.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_antidote_veil",
+      "name": "Antidote Veil",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Poison",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "HEAL"
+      ],
+      "target": "ALLY",
+      "intent": "Mitigate a defined poison ailment.",
+      "limits": [
+        "No universal restoration or spiritual repair."
+      ],
+      "acceptance": {
+        "positive": "Only eligible ailment is reduced.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_numbing_thorn",
+      "name": "Numbing Thorn",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Poison",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "HOSTILE",
+      "intent": "Apply a short impairment to eligible physical actions.",
+      "limits": [
+        "No guaranteed paralysis or loss of control."
+      ],
+      "acceptance": {
+        "positive": "Effect expires and status immunity applies.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_umbral_veil",
+      "name": "Umbral Veil",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Darkness",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "VISIBILITY"
+      ],
+      "target": "SELF",
+      "intent": "Reduce observation in a bounded darkened context.",
+      "limits": [
+        "No guaranteed invisibility or bypass of detection powers."
+      ],
+      "acceptance": {
+        "positive": "Author-defined detection can still reveal the caster.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_shadow_press",
+      "name": "Shadow Press",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Darkness",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Deliver a brief darkness-aligned attack.",
+      "limits": [
+        "No automatic spiritual injury or soul deletion."
+      ],
+      "acceptance": {
+        "positive": "Typed resistance is applied.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_dimming_field",
+      "name": "Dimming Field",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Darkness",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "VISIBILITY"
+      ],
+      "target": "AREA",
+      "intent": "Produce a temporary patch of obscuring darkness.",
+      "limits": [
+        "No permanent terrain conversion or forced blackout."
+      ],
+      "acceptance": {
+        "positive": "Area returns to baseline at expiry.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "spell_grasping_shade",
+      "name": "Grasping Shade",
+      "scope": "MAGIKA_SPELL",
+      "affinity": "Darkness",
+      "affinity_status": "HISTORICAL_AFFINITY_REVIEW",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_MONARCH_SPELL",
+      "fuel": "MANA",
+      "ambient_rule": "SUPPLEMENT_FOREIGN_AFFINITY",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "HOSTILE",
+      "intent": "Use darkness to hinder an eligible target briefly.",
+      "limits": [
+        "No indefinite immobilization or automatic fear."
+      ],
+      "acceptance": {
+        "positive": "Target can recover and control resistance applies.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#6",
+        "#12",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_passing_step",
+      "name": "Passing Step",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "DISPLACE"
+      ],
+      "target": "SELF",
+      "intent": "Reposition a short distance while grounded during a timed evasive step.",
+      "limits": [
+        "No teleport or free invulnerability."
+      ],
+      "acceptance": {
+        "positive": "Collision blocks the step and Stamina is charged once.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_rooted_stance",
+      "name": "Rooted Stance",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "SELF",
+      "intent": "Brace to resist a bounded stagger while holding a stance.",
+      "limits": [
+        "No permanent knockback nullification."
+      ],
+      "acceptance": {
+        "positive": "Brace expires or ends when stance breaks.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_driving_blow",
+      "name": "Driving Blow",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Time a strong melee followthrough through body or weapon.",
+      "limits": [
+        "No duplicate weapon damage; hit window authoritative."
+      ],
+      "acceptance": {
+        "positive": "Outside the animation hit window no bonus lands.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_returning_palm",
+      "name": "Returning Palm",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "SELF",
+      "intent": "Deflect a permitted close-range blow through timing.",
+      "limits": [
+        "No blanket reflection of spells or conceptual authority."
+      ],
+      "acceptance": {
+        "positive": "Missed timing fails mitigation.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_edge_alignment",
+      "name": "Edge Alignment",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Direct a weapon followthrough along the actual blade path.",
+      "limits": [
+        "Weapon rules still apply; no conjured blade."
+      ],
+      "acceptance": {
+        "positive": "Wrong weapon or missed contact fails.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_fault_strike",
+      "name": "Fault Strike",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "BLOCK_CHANGE"
+      ],
+      "target": "BLOCK",
+      "intent": "Concentrate Force on an eligible structural target.",
+      "limits": [
+        "No permission bypass or mass grief."
+      ],
+      "acceptance": {
+        "positive": "Protected blocks reject without charge.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_breath_recovery",
+      "name": "Breath Recovery",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "SELF",
+      "intent": "Adopt a rest stance that supports ordinary Stamina recovery.",
+      "limits": [
+        "No free permanent PP, Tao or perpetual combat loop."
+      ],
+      "acceptance": {
+        "positive": "Combat interrupts the recovery stance.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_interpose",
+      "name": "Interpose",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "DISPLACE"
+      ],
+      "target": "ALLY",
+      "intent": "Move into a nearby ally's defensive position.",
+      "limits": [
+        "No forced ally movement or teleport."
+      ],
+      "acceptance": {
+        "positive": "Valid position and permission required.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_measured_feint",
+      "name": "Measured Feint",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "HOSTILE",
+      "intent": "Use a timed deceptive motion to create a short opening.",
+      "limits": [
+        "No control of another player's actions."
+      ],
+      "acceptance": {
+        "positive": "Only a successful authored feint grants the opening.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_rising_guard",
+      "name": "Rising Guard",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "SELF",
+      "intent": "Raise a directional guard at the right moment.",
+      "limits": [
+        "Not full-circle damage immunity."
+      ],
+      "acceptance": {
+        "positive": "Attacks outside guard direction are not mitigated.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_sweeping_step",
+      "name": "Sweeping Step",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "AREA",
+      "intent": "Sweep a short arc with a compatible weapon and footwork.",
+      "limits": [
+        "One hit per target per swing; no magic duplication."
+      ],
+      "acceptance": {
+        "positive": "An out-of-arc target is not struck.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_warding_reach",
+      "name": "Warding Reach",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "ALLY",
+      "intent": "Use a polearm stance to cover a valid ally from a specified attack angle.",
+      "limits": [
+        "No attack cancellation outside reach."
+      ],
+      "acceptance": {
+        "positive": "Only the eligible directional hit is mitigated.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_shoulder_drive",
+      "name": "Shoulder Drive",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "DISPLACE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Use body movement to stagger an eligible adjacent target.",
+      "limits": [
+        "No displacement through blocks or terrain claims."
+      ],
+      "acceptance": {
+        "positive": "Heavy or resistant targets counter the shove.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_falling_form",
+      "name": "Falling Form",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Convert a controlled descending strike into a timed physical hit.",
+      "limits": [
+        "No intentional infinite fall-damage multiplier."
+      ],
+      "acceptance": {
+        "positive": "Damage is bounded and requires actual contact.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_steady_grip",
+      "name": "Steady Grip",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "SELF",
+      "intent": "Commit to a brief stable weapon stance during an eligible action.",
+      "limits": [
+        "No permanent equipment or disarm immunity."
+      ],
+      "acceptance": {
+        "positive": "Stance ends on weapon swap or expiry.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "technique_turning_parry",
+      "name": "Turning Parry",
+      "scope": "TECHNIQUE",
+      "affinity": "Force",
+      "affinity_status": "TECHNIQUE_FORCE",
+      "word": null,
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "LEARNED_FORCE_TECHNIQUE",
+      "fuel": "STAMINA",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "SELF",
+      "intent": "Use a timed weapon turn to reduce a directional strike.",
+      "limits": [
+        "No automatic high-order reflection or full immunity."
+      ],
+      "acceptance": {
+        "positive": "Wrong angle and late timing fail.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#12",
+        "#14",
+        "Eternia_Foundations.md"
+      ],
+      "notes": "Original skill proposal; tune and validate against the shared engine before promoting."
+    },
+    {
+      "id": "dragon_light_gentle_radiance",
+      "name": "Gentle Radiance",
+      "scope": "RACIAL_ACTIVE",
+      "affinity": "Light",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": "light_dragon",
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "AUTHORED_LINEAGE_TRAIT",
+      "fuel": "TAO",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "HEAL"
+      ],
+      "target": "ALLY",
+      "intent": "A Light dragon restores bounded physical wounds of its chosen ally with native energy.",
+      "limits": [
+        "No healing every entity indiscriminately or spiritual resurrection."
+      ],
+      "acceptance": {
+        "positive": "Only a selected eligible ally heals once per cast.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#11",
+        "#13",
+        "#5"
+      ],
+      "notes": "Original proposal based on lineage themes, not a confirmed attack or innate entitlement."
+    },
+    {
+      "id": "dragon_light_living_breath",
+      "name": "Living Breath",
+      "scope": "RACIAL_ACTIVE",
+      "affinity": "Light",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": "light_dragon",
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "AUTHORED_LINEAGE_TRAIT",
+      "fuel": "TAO",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "GROW"
+      ],
+      "target": "PLANT",
+      "intent": "A Light dragon breathes restorative energy on existing eligible vegetation.",
+      "limits": [
+        "No unrestricted creation or duplicated harvest; respect claims."
+      ],
+      "acceptance": {
+        "positive": "A valid plant grows, protected or invalid targets reject.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#11",
+        "#13",
+        "#5"
+      ],
+      "notes": "Original proposal based on lineage themes, not a confirmed attack or innate entitlement."
+    },
+    {
+      "id": "dragon_light_sheltering_wings",
+      "name": "Sheltering Wings",
+      "scope": "RACIAL_ACTIVE",
+      "affinity": "Light",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": "light_dragon",
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "AUTHORED_LINEAGE_TRAIT",
+      "fuel": "TAO",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "SHIELD"
+      ],
+      "target": "ALLY",
+      "intent": "A protective wing gesture reduces an eligible nearby threat to its family.",
+      "limits": [
+        "No blanket invulnerability or free permanent buffs."
+      ],
+      "acceptance": {
+        "positive": "Protection is directional, bounded and expires.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#11",
+        "#13",
+        "#5"
+      ],
+      "notes": "Original proposal based on lineage themes, not a confirmed attack or innate entitlement."
+    },
+    {
+      "id": "dragon_light_radiant_warning",
+      "name": "Radiant Warning",
+      "scope": "RACIAL_ACTIVE",
+      "affinity": "Light",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": "light_dragon",
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "AUTHORED_LINEAGE_TRAIT",
+      "fuel": "TAO",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "DISPLACE"
+      ],
+      "target": "HOSTILE",
+      "intent": "A nonlethal warning pulse encourages an approaching threat to back away.",
+      "limits": [
+        "No automatic fear immunity bypass or mandatory aggression."
+      ],
+      "acceptance": {
+        "positive": "Unthreatening neutral creatures are not targeted.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#11",
+        "#13",
+        "#5"
+      ],
+      "notes": "Original proposal based on lineage themes, not a confirmed attack or innate entitlement."
+    },
+    {
+      "id": "dragon_light_calming_presence",
+      "name": "Calming Presence",
+      "scope": "RACIAL_ACTIVE",
+      "affinity": "Light",
+      "affinity_status": "EXISTING_PROTOTYPE",
+      "word": null,
+      "lineage": "light_dragon",
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "AUTHORED_LINEAGE_TRAIT",
+      "fuel": "TAO",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "ALLY",
+      "intent": "A Light dragon gives a temporary supportive restorative presence to its own allies.",
+      "limits": [
+        "No forced charm, player input control or guaranteed pacification."
+      ],
+      "acceptance": {
+        "positive": "Only eligible allied recipients receive a limited effect.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#11",
+        "#13",
+        "#5"
+      ],
+      "notes": "Original proposal based on lineage themes, not a confirmed attack or innate entitlement."
+    },
+    {
+      "id": "dragon_darkness_umbral_breath",
+      "name": "Umbral Breath",
+      "scope": "RACIAL_ACTIVE",
+      "affinity": "Darkness",
+      "affinity_status": "ANCESTRAL_CONFIRMED",
+      "word": null,
+      "lineage": "darkness_dragon",
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "AUTHORED_LINEAGE_TRAIT",
+      "fuel": "TAO",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "A Darkness dragon emits a bounded darkness-aligned breath at prey or threat.",
+      "limits": [
+        "No automatic true damage, soul deletion or uncontrolled terrain spread."
+      ],
+      "acceptance": {
+        "positive": "Cone targets are hit in the authored window once per pulse.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#11",
+        "#13",
+        "#5"
+      ],
+      "notes": "Original proposal based on lineage themes, not a confirmed attack or innate entitlement."
+    },
+    {
+      "id": "dragon_darkness_consuming_maw",
+      "name": "Consuming Maw",
+      "scope": "RACIAL_ACTIVE",
+      "affinity": "Darkness",
+      "affinity_status": "ANCESTRAL_CONFIRMED",
+      "word": null,
+      "lineage": "darkness_dragon",
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "AUTHORED_LINEAGE_TRAIT",
+      "fuel": "SOURCE_RESERVE",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "RESOURCE_TRANSFER"
+      ],
+      "target": "ENTITY",
+      "intent": "An eligible Darkness dragon uses the native Soul Devouring extraction policy on a valid dead prey soul.",
+      "limits": [
+        "No duplicate extraction, Word theft or metaphysical destruction; exact contribution delegated."
+      ],
+      "acceptance": {
+        "positive": "A finalized death transfers once and soul identity survives.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#11",
+        "#13",
+        "#5"
+      ],
+      "notes": "Original proposal based on lineage themes, not a confirmed attack or innate entitlement. Darkness is a proposed use case, not exclusive ownership; the established dragon Soul Devouring method is shared and other dragons may use it under their authored permissions."
+    },
+    {
+      "id": "dragon_darkness_creeping_shade",
+      "name": "Creeping Shade",
+      "scope": "RACIAL_ACTIVE",
+      "affinity": "Darkness",
+      "affinity_status": "ANCESTRAL_CONFIRMED",
+      "word": null,
+      "lineage": "darkness_dragon",
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "AUTHORED_LINEAGE_TRAIT",
+      "fuel": "TAO",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "VISIBILITY"
+      ],
+      "target": "AREA",
+      "intent": "A Darkness dragon spreads a temporary bounded dark influence in its habitat.",
+      "limits": [
+        "No permanent conversion or claim bypass; visual proposal only."
+      ],
+      "acceptance": {
+        "positive": "Area influence expires and protected context rejects.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#11",
+        "#13",
+        "#5"
+      ],
+      "notes": "Original proposal based on lineage themes, not a confirmed attack or innate entitlement."
+    },
+    {
+      "id": "dragon_darkness_hunger_surge",
+      "name": "Hunger Surge",
+      "scope": "RACIAL_ACTIVE",
+      "affinity": "Darkness",
+      "affinity_status": "ANCESTRAL_CONFIRMED",
+      "word": null,
+      "lineage": "darkness_dragon",
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "AUTHORED_LINEAGE_TRAIT",
+      "fuel": "TAO",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "STATUS"
+      ],
+      "target": "SELF",
+      "intent": "A Darkness dragon briefly channels its available Tao into a predatory pursuit.",
+      "limits": [
+        "No automatic extra energy, guaranteed capture or infinite speed."
+      ],
+      "acceptance": {
+        "positive": "Only paid duration gains the bounded effect.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#11",
+        "#13",
+        "#5"
+      ],
+      "notes": "Original proposal based on lineage themes, not a confirmed attack or innate entitlement."
+    },
+    {
+      "id": "dragon_darkness_shadow_tail",
+      "name": "Shadow Tail",
+      "scope": "RACIAL_ACTIVE",
+      "affinity": "Darkness",
+      "affinity_status": "ANCESTRAL_CONFIRMED",
+      "word": null,
+      "lineage": "darkness_dragon",
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "AUTHORED_LINEAGE_TRAIT",
+      "fuel": "UNRESOLVED_PHYSIOLOGY",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "A Darkness dragon performs a timed, bone-aligned tail attack with a dark visual effect.",
+      "limits": [
+        "No spiritual bypass by default; actual contact required."
+      ],
+      "acceptance": {
+        "positive": "Damage occurs only during valid animation strike windows.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#11",
+        "#13",
+        "#5"
+      ],
+      "notes": "Original proposal based on lineage themes, not a confirmed attack or innate entitlement."
+    },
+    {
+      "id": "word_manifest_object",
+      "name": "Manifest Object",
+      "scope": "WORD_AUTHORITY",
+      "affinity": null,
+      "affinity_status": "UNASSIGNED",
+      "word": "CREATE",
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "TRUE_SOUL",
+      "fuel": "UNRESOLVED_WORD_FUEL",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "CREATE_ITEM"
+      ],
+      "target": "INVENTORY",
+      "intent": "Propose a constrained creation operation producing an explicitly approved registered object.",
+      "limits": [
+        "No admin commands, arbitrary code, free unlimited items, duplicate soul or Word; The One is special."
+      ],
+      "acceptance": {
+        "positive": "An authorized test owner creates one approved paid object; the cost and resulting item are recorded once.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#7",
+        "#14",
+        "Eternia_Word_Catalog.md"
+      ],
+      "notes": "Operation example only; named owner/era, Nth and mastery must be approved."
+    },
+    {
+      "id": "word_break_connection",
+      "name": "Break Connection",
+      "scope": "WORD_AUTHORITY",
+      "affinity": null,
+      "affinity_status": "UNASSIGNED",
+      "word": "BREAK",
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "TRUE_SOUL",
+      "fuel": "UNRESOLVED_WORD_FUEL",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "MONARCH_CONNECTION"
+      ],
+      "target": "CONNECTION",
+      "intent": "Propose a typed operation separating an eligible existing connection, including a specifically authorized historical Monarch case.",
+      "limits": [
+        "No universal deletion, blanket permission for every BREAK holder, or unrelated destruction."
+      ],
+      "acceptance": {
+        "positive": "An authorized awakened holder breaks one explicitly eligible existing connection and the transition records its cause.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#7",
+        "#14",
+        "Eternia_Word_Catalog.md"
+      ],
+      "notes": "Operation example only; named owner/era, Nth and mastery must be approved."
+    },
+    {
+      "id": "word_fragment_connection",
+      "name": "Fragment Connection",
+      "scope": "WORD_AUTHORITY",
+      "affinity": null,
+      "affinity_status": "UNASSIGNED",
+      "word": "SHATTER",
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "TRUE_SOUL",
+      "fuel": "UNRESOLVED_WORD_FUEL",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "MONARCH_CONNECTION"
+      ],
+      "target": "CONNECTION",
+      "intent": "Propose a separate operation shattering an eligible existing link in a specifically authored historical case.",
+      "limits": [
+        "No automatic destruction of the entire soul or every attached Monarch."
+      ],
+      "acceptance": {
+        "positive": "An authorized awakened historical test case shatters an eligible link without automatically destroying the soul.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#7",
+        "#14",
+        "Eternia_Word_Catalog.md"
+      ],
+      "notes": "Operation example only; named owner/era, Nth and mastery must be approved."
+    },
+    {
+      "id": "word_move_reserve",
+      "name": "Move Reserve",
+      "scope": "WORD_AUTHORITY",
+      "affinity": null,
+      "affinity_status": "UNASSIGNED",
+      "word": "TRANSFER",
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "TRUE_SOUL",
+      "fuel": "UNRESOLVED_WORD_FUEL",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "RESOURCE_TRANSFER"
+      ],
+      "target": "ENTITY",
+      "intent": "Propose moving a defined available resource between eligible holders with a conserved transfer.",
+      "limits": [
+        "No duplicate Tao, unauthorized target or automatic Monarch transfer entitlement."
+      ],
+      "acceptance": {
+        "positive": "Paid source debit equals accepted destination credit.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#7",
+        "#14",
+        "Eternia_Word_Catalog.md"
+      ],
+      "notes": "Operation example only; named owner/era, Nth and mastery must be approved."
+    },
+    {
+      "id": "word_join_materials",
+      "name": "Join Materials",
+      "scope": "WORD_AUTHORITY",
+      "affinity": null,
+      "affinity_status": "UNASSIGNED",
+      "word": "FUSE",
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "TRUE_SOUL",
+      "fuel": "UNRESOLVED_WORD_FUEL",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "TRANSFORM"
+      ],
+      "target": "INVENTORY",
+      "intent": "Propose joining two eligible supplied materials according to an authored result.",
+      "limits": [
+        "No free matter, merging of unique Words, or implicit soul ownership."
+      ],
+      "acceptance": {
+        "positive": "Both inputs are consumed exactly once on valid outcome.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#7",
+        "#14",
+        "Eternia_Word_Catalog.md"
+      ],
+      "notes": "Operation example only; named owner/era, Nth and mastery must be approved."
+    },
+    {
+      "id": "word_consume_reserve",
+      "name": "Consume Reserve",
+      "scope": "WORD_AUTHORITY",
+      "affinity": null,
+      "affinity_status": "UNASSIGNED",
+      "word": "DEVOUR",
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "TRUE_SOUL",
+      "fuel": "UNRESOLVED_WORD_FUEL",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "RESOURCE_TRANSFER"
+      ],
+      "target": "ENTITY",
+      "intent": "Propose taking eligible available energy by an authored consumption rule.",
+      "limits": [
+        "No metaphysical soul erasure or automatic skill/Word theft; distinct from innate dragon Soul Devouring."
+      ],
+      "acceptance": {
+        "positive": "A finalized source cannot be consumed twice.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#7",
+        "#14",
+        "Eternia_Word_Catalog.md"
+      ],
+      "notes": "Operation example only; named owner/era, Nth and mastery must be approved."
+    },
+    {
+      "id": "word_reproduce_pattern",
+      "name": "Reproduce Pattern",
+      "scope": "WORD_AUTHORITY",
+      "affinity": null,
+      "affinity_status": "UNASSIGNED",
+      "word": "REPLICATE",
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "TRUE_SOUL",
+      "fuel": "UNRESOLVED_WORD_FUEL",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "TRANSFORM"
+      ],
+      "target": "INVENTORY",
+      "intent": "Propose reproducing an explicitly permitted pattern using paid material or energy.",
+      "limits": [
+        "No duplicating unique Word, soul, arbitrary gear or resources without cost."
+      ],
+      "acceptance": {
+        "positive": "An unsupported or unpaid pattern is denied.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#7",
+        "#14",
+        "Eternia_Word_Catalog.md"
+      ],
+      "notes": "Operation example only; named owner/era, Nth and mastery must be approved."
+    },
+    {
+      "id": "word_kindling_spark",
+      "name": "Kindling Spark",
+      "scope": "WORD_AUTHORITY",
+      "affinity": null,
+      "affinity_status": "UNASSIGNED",
+      "word": "IGNITE",
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "TRUE_SOUL",
+      "fuel": "UNRESOLVED_WORD_FUEL",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "BLOCK_CHANGE"
+      ],
+      "target": "BLOCK",
+      "intent": "Propose generating a local bounded paid flame on an eligible surface.",
+      "limits": [
+        "Does not control any existing fire automatically; claims respected."
+      ],
+      "acceptance": {
+        "positive": "An authorized awakened holder generates a bounded paid flame on a permitted eligible surface.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#7",
+        "#14",
+        "Eternia_Word_Catalog.md"
+      ],
+      "notes": "Operation example only; named owner/era, Nth and mastery must be approved."
+    },
+    {
+      "id": "word_flame_guidance",
+      "name": "Flame Guidance",
+      "scope": "WORD_AUTHORITY",
+      "affinity": null,
+      "affinity_status": "UNASSIGNED",
+      "word": "FIRE",
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "TRUE_SOUL",
+      "fuel": "UNRESOLVED_WORD_FUEL",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "DISPLACE"
+      ],
+      "target": "PROJECTILE",
+      "intent": "Propose redirecting a valid existing flame manifestation.",
+      "limits": [
+        "No generation of new flame or generic telekinesis."
+      ],
+      "acceptance": {
+        "positive": "Fails when no existing eligible flame is present.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#7",
+        "#14",
+        "Eternia_Word_Catalog.md"
+      ],
+      "notes": "Operation example only; named owner/era, Nth and mastery must be approved."
+    },
+    {
+      "id": "word_cinder_mark",
+      "name": "Cinder Mark",
+      "scope": "WORD_AUTHORITY",
+      "affinity": null,
+      "affinity_status": "UNASSIGNED",
+      "word": "BURN",
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "TRUE_SOUL",
+      "fuel": "UNRESOLVED_WORD_FUEL",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "DAMAGE"
+      ],
+      "target": "HOSTILE",
+      "intent": "Propose destruction through burning of an eligible combustible target.",
+      "limits": [
+        "No unrelated transformation, creation or soul destruction."
+      ],
+      "acceptance": {
+        "positive": "An authorized awakened holder burns an eligible target using the authored damage and counterplay policy.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#7",
+        "#14",
+        "Eternia_Word_Catalog.md"
+      ],
+      "notes": "Operation example only; named owner/era, Nth and mastery must be approved."
+    },
+    {
+      "id": "word_mending_touch",
+      "name": "Mending Touch",
+      "scope": "WORD_AUTHORITY",
+      "affinity": null,
+      "affinity_status": "UNASSIGNED",
+      "word": "MEND",
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "TRUE_SOUL",
+      "fuel": "UNRESOLVED_WORD_FUEL",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "TRANSFORM"
+      ],
+      "target": "INVENTORY",
+      "intent": "Propose repair of an existing break using a supplied material and eligible object.",
+      "limits": [
+        "No new missing matter without source or resurrection."
+      ],
+      "acceptance": {
+        "positive": "An authorized awakened holder repairs an eligible damaged item by consuming exactly the specified supplied material.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#7",
+        "#14",
+        "Eternia_Word_Catalog.md"
+      ],
+      "notes": "Operation example only; named owner/era, Nth and mastery must be approved."
+    },
+    {
+      "id": "word_tao_perception",
+      "name": "Tao Perception",
+      "scope": "WORD_AUTHORITY",
+      "affinity": null,
+      "affinity_status": "UNASSIGNED",
+      "word": "SENSE",
+      "lineage": null,
+      "status": "PROPOSAL",
+      "enabled": false,
+      "rollable": false,
+      "gate": "TRUE_SOUL",
+      "fuel": "UNRESOLVED_WORD_FUEL",
+      "ambient_rule": "NOT_APPLICABLE",
+      "operations": [
+        "PERCEIVE"
+      ],
+      "target": "AREA",
+      "intent": "Propose detecting defined nearby Tao gradients without draining them.",
+      "limits": [
+        "No omniscience, hidden Word revelation or private identity disclosure."
+      ],
+      "acceptance": {
+        "positive": "An authorized awakened holder reads only approved nearby Tao observations without draining any reserve.",
+        "negative": "Reject disabled/ungranted ability, invalid target, wrong source, or insufficient resources; never debit or apply twice."
+      },
+      "tuning": {
+        "cost": null,
+        "cooldown_ticks": null,
+        "range_blocks": null,
+        "duration_ticks": null,
+        "power": null
+      },
+      "lore_refs": [
+        "#7",
+        "#14",
+        "Eternia_Word_Catalog.md"
+      ],
+      "notes": "Operation example only; named owner/era, Nth and mastery must be approved."
+    }
+  ]
+}
