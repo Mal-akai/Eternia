@@ -216,6 +216,7 @@ public class TaoTest {
   assert h.getCompoundOrEmpty("harvest").keySet().size()<=Harvest.MAX_TYPES:"ledger stays small";
   assert Harvest.reward(h,"x",now,0)==0&&Harvest.reward(h,"x",now,1)==1;
   System.out.println("Anti-farm kill ledger: full first kills, diminishing repeats, per-type, gradual recovery, bounded size OK.");
+  {
   // Native creature souls: reproducible individual variation, rare anomalies, constructed reserves, conserved kill split.
   var a=eternia.life.CreatureSoul.roll(100,eternia.life.CreatureSoul.Origin.NATURAL,42L);
   var b=eternia.life.CreatureSoul.roll(100,eternia.life.CreatureSoul.Origin.NATURAL,42L);
@@ -236,5 +237,6 @@ public class TaoTest {
   assert eternia.life.CreatureSoul.CODEC.codec().parse(com.mojang.serialization.JsonOps.INSTANCE,json).getOrThrow().equals(a):"soul save round-trip";
   assert eternia.life.SoulProfiles.typical("minecraft:zombie",20)==100&&eternia.life.SoulProfiles.typical("modded:thing",30)==150;
   System.out.println("Creature souls: variation (anomalies "+anomalies+"/"+n+"), constructed reserve, conserved kill split, save round-trip, species table OK.");
+  }
  }
 }
