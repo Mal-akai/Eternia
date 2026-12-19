@@ -1,0 +1,428 @@
+{
+ "_note": "PROVISIONAL. Costs are in points (50 = one Anatomy rank). Branches are columns; x/y place nodes on the grid. Anyone can add nodes here: no code needed. 'ability' must name an ability in eternia.progress.Abilities.",
+ "branches": [
+  {
+   "id": "body",
+   "name": "Body",
+   "color": "#e07a5f"
+  },
+  {
+   "id": "force",
+   "name": "Force",
+   "color": "#ddae59"
+  },
+  {
+   "id": "magika",
+   "name": "Magika",
+   "color": "#8aa6ff"
+  },
+  {
+   "id": "soul",
+   "name": "Soul",
+   "color": "#4cbcb0"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "vigor_1",
+   "name": "Vigor I",
+   "description": "+2 max health.",
+   "branch": "body",
+   "cost": 50,
+   "x": 0,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vigor_2",
+   "name": "Vigor II",
+   "description": "+4 max health.",
+   "branch": "body",
+   "cost": 100,
+   "x": 0,
+   "y": 1,
+   "requires": [
+    "vigor_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 4,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "hardened",
+   "name": "Hardened Skin",
+   "description": "+2 armor.",
+   "branch": "body",
+   "cost": 75,
+   "x": 1,
+   "y": 1,
+   "requires": [
+    "vigor_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:armor",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vigor_3",
+   "name": "Vigor III",
+   "description": "+6 max health.",
+   "branch": "body",
+   "cost": 150,
+   "x": 0,
+   "y": 2,
+   "requires": [
+    "vigor_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 6,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "ironhide",
+   "name": "Ironhide",
+   "description": "+2 armor and +1 armor toughness.",
+   "branch": "body",
+   "cost": 150,
+   "x": 1,
+   "y": 2,
+   "requires": [
+    "hardened"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:armor",
+     "amount": 2,
+     "operation": "add_value"
+    },
+    {
+     "attribute": "minecraft:armor_toughness",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "titan",
+   "name": "Titan's Frame",
+   "description": "+4 max health and 20% knockback resistance.",
+   "branch": "body",
+   "cost": 250,
+   "x": 0,
+   "y": 3,
+   "requires": [
+    "vigor_3",
+    "ironhide"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 4,
+     "operation": "add_value"
+    },
+    {
+     "attribute": "minecraft:knockback_resistance",
+     "amount": 0.2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "swift_feet",
+   "name": "Swift Feet",
+   "description": "+5% movement speed.",
+   "branch": "force",
+   "cost": 50,
+   "x": 2,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:movement_speed",
+     "amount": 0.05,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "heavy_hand",
+   "name": "Heavy Hand",
+   "description": "+1 melee damage.",
+   "branch": "force",
+   "cost": 50,
+   "x": 3,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_damage",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "passing_step",
+   "name": "Passing Step",
+   "description": "Unlocks the Passing Step dash.",
+   "branch": "force",
+   "cost": 75,
+   "x": 2,
+   "y": 1,
+   "requires": [
+    "swift_feet"
+   ],
+   "ability": "dash"
+  },
+  {
+   "id": "quick_hands",
+   "name": "Quick Hands",
+   "description": "+0.3 attack speed.",
+   "branch": "force",
+   "cost": 100,
+   "x": 3,
+   "y": 1,
+   "requires": [
+    "heavy_hand"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_speed",
+     "amount": 0.3,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "rooted_stance",
+   "name": "Rooted Stance",
+   "description": "Unlocks Rooted Stance, a short physical barrier.",
+   "branch": "force",
+   "cost": 150,
+   "x": 2,
+   "y": 2,
+   "requires": [
+    "passing_step"
+   ],
+   "ability": "iron_skin"
+  },
+  {
+   "id": "fault_strike",
+   "name": "Fault Strike",
+   "description": "Unlocks Fault Strike, a ground slam.",
+   "branch": "force",
+   "cost": 150,
+   "x": 3,
+   "y": 2,
+   "requires": [
+    "quick_hands"
+   ],
+   "ability": "ground_slam"
+  },
+  {
+   "id": "long_reach",
+   "name": "Long Reach",
+   "description": "+0.5 attack reach.",
+   "branch": "force",
+   "cost": 200,
+   "x": 2,
+   "y": 3,
+   "requires": [
+    "rooted_stance"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:entity_interaction_range",
+     "amount": 0.5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "warpath",
+   "name": "Warpath",
+   "description": "+2 melee damage.",
+   "branch": "force",
+   "cost": 250,
+   "x": 3,
+   "y": 3,
+   "requires": [
+    "fault_strike"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_damage",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "attunement",
+   "name": "Attunement",
+   "description": "+1 armor toughness. Magika abilities use Mana (Monarch path).",
+   "branch": "magika",
+   "cost": 50,
+   "x": 4,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:armor_toughness",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "ember_dart",
+   "name": "Ember Dart",
+   "description": "Unlocks Ember Dart, a fire bolt.",
+   "branch": "magika",
+   "cost": 100,
+   "x": 4,
+   "y": 1,
+   "requires": [
+    "attunement"
+   ],
+   "ability": "ember_dart"
+  },
+  {
+   "id": "frost_guard",
+   "name": "Frost Guard",
+   "description": "Unlocks Frost Guard, a short magical barrier.",
+   "branch": "magika",
+   "cost": 100,
+   "x": 5,
+   "y": 1,
+   "requires": [
+    "attunement"
+   ],
+   "ability": "frost_guard"
+  },
+  {
+   "id": "arcane_reach",
+   "name": "Arcane Reach",
+   "description": "+1 block reach.",
+   "branch": "magika",
+   "cost": 150,
+   "x": 4,
+   "y": 2,
+   "requires": [
+    "ember_dart"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_interaction_range",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "tao_sense",
+   "name": "Tao Sense",
+   "description": "+1 luck.",
+   "branch": "soul",
+   "cost": 50,
+   "x": 6,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:luck",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "tao_pulse",
+   "name": "Tao Pulse",
+   "description": "Unlocks Tao Pulse, a repelling wave.",
+   "branch": "soul",
+   "cost": 100,
+   "x": 6,
+   "y": 1,
+   "requires": [
+    "tao_sense"
+   ],
+   "ability": "tao_pulse"
+  },
+  {
+   "id": "second_wind",
+   "name": "Second Wind",
+   "description": "Unlocks Second Wind: Tao refills your Stamina.",
+   "branch": "soul",
+   "cost": 100,
+   "x": 7,
+   "y": 1,
+   "requires": [
+    "tao_sense"
+   ],
+   "ability": "second_wind"
+  },
+  {
+   "id": "featherfall",
+   "name": "Featherfall",
+   "description": "+3 safe fall distance and higher jumps.",
+   "branch": "soul",
+   "cost": 150,
+   "x": 6,
+   "y": 2,
+   "requires": [
+    "tao_pulse"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:safe_fall_distance",
+     "amount": 3,
+     "operation": "add_value"
+    },
+    {
+     "attribute": "minecraft:jump_strength",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "mountain_soul",
+   "name": "Mountain Soul",
+   "description": "+4 max health.",
+   "branch": "soul",
+   "cost": 150,
+   "x": 7,
+   "y": 2,
+   "requires": [
+    "second_wind"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 4,
+     "operation": "add_value"
+    }
+   ]
+  }
+ ]
+}

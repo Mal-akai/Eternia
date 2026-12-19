@@ -1,0 +1,135 @@
+package eternia.progress;
+
+import eternia.power.Element;
+import eternia.power.Hit;
+import eternia.power.Status;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * The ability registry. First set, all PROVISIONAL (costs, cooldowns and strength are playtest values):
+ * three Force techniques (Stamina), two Magika spells (Mana, Monarch route) and two native expressions (Tao).
+ */
+public final class Abilities {
+    private Abilities() {}
+    public static final Map<String, Ability> ALL = new LinkedHashMap<>();
+
+    private static void add(Ability a) { ALL.put(a.id(), a); }
+
+    static {
+        add(new Ability("dash", "Passing Step", "Burst forward a few blocks.", Ability.Fuel.STAMINA, 20, 60, p -> {
+            Vec3 look = p.getLookAngle().multiply(1, 0, 1);
+            if (look.lengthSqr() < 1e-4) return false;
+            look = look.normalize().scale(1.6);
+            p.setDeltaMovement(look.x, Math.max(0.25, p.getDeltaMovement().y), look.z);
+            p.needsSync = true;
+            sound(p, SoundEvents.ENDER_DRAGON_FLAP, 0.6f, 1.6f);
+            burst(p, ParticleTypes.CLOUD, 10);
+            return true;
+        }));
+        add(new Ability("ground_slam", "Fault Strike", "Strike the ground: damage and throw back nearby enemies.", Ability.Fuel.STAMINA, 35, 160, p -> {
+            float damage = 4f + 0.5f * (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE);
+            int hit = 0;
+            for (LivingEntity e : foes(p, 4.5)) {
+                if (e.hurtServer(level(p), p.damageSources().playerAttack(p), damage)) hit++;
+                push(e, p.position(), 0.9, 0.55);
+            }
+            level(p).playSound(null, p.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.7f, 1.3f);
+            burst(p, ParticleTypes.EXPLOSION, 3);
+            return true;
+        }));
+        add(new Ability("iron_skin", "Rooted Stance", "Harden your body: physical damage taken is reduced for 8 seconds.", Ability.Fuel.STAMINA, 30, 400, p -> {
+            p.addEffect(new MobEffectInstance(Status.PHYSICAL_BARRIER, 160, 1));
+            sound(p, SoundEvents.ANVIL_LAND, 0.4f, 1.4f);
+            return true;
+        }));
+        add(new Ability("ember_dart", "Ember Dart", "A quick bolt of fire at what you are looking at.", Ability.Fuel.MANA, 25, 40, p -> {
+            LivingEntity target = aimed(p, 18);
+            Vec3 eye = p.getEyePosition(), end = target != null ? target.getBoundingBox().getCenter() : eye.add(p.getLookAngle().scale(18));
+            for (int i = 1; i <= 12; i++) {
+                Vec3 q = eye.lerp(end, i / 12.0);
+                level(p).sendParticles(ParticleTypes.FLAME, q.x, q.y, q.z, 2, 0.05, 0.05, 0.05, 0.01);
+            }
+            sound(p, SoundEvents.FIRECHARGE_USE, 0.7f, 1.2f);
+            if (target == null) return true;
+            var src = p.damageSources().playerAttack(p);
+            Hit.of(src).element(Element.FIRE);
+            if (target.hurtServer(level(p), src, 6f)) target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), 60));
+            return true;
+        }));
+        add(new Ability("frost_guard", "Frost Guard", "A shell of ice: magical damage taken is reduced for 8 seconds.", Ability.Fuel.MANA, 40, 400, p -> {
+            p.addEffect(new MobEffectInstance(Status.MAGIC_BARRIER, 160, 1));
+            burst(p, ParticleTypes.SNOWFLAKE, 20);
+            sound(p, SoundEvents.GLASS_BREAK, 0.6f, 1.5f);
+            return true;
+        }));
+        add(new Ability("tao_pulse", "Tao Pulse", "Release a wave of Tao that hurts and repels everything near you.", Ability.Fuel.TAO, 25, 200, p -> {
+            for (LivingEntity e : foes(p, 5)) {
+                var src = p.damageSources().magic();
+                e.hurtServer(level(p), src, 3f);
+                push(e, p.position(), 1.3, 0.3);
+            }
+            burst(p, ParticleTypes.END_ROD, 30);
+            sound(p, SoundEvents.ENDER_DRAGON_FLAP, 0.8f, 0.7f);
+            return true;
+        }));
+        add(new Ability("second_wind", "Second Wind", "Draw on your Tao to restore your Stamina at once.", Ability.Fuel.TAO, 15, 600, p -> {
+            eternia.artisans.PlayerPoints.restoreStamina(p, eternia.artisans.PlayerPoints.staminaMax(p));
+            burst(p, ParticleTypes.HAPPY_VILLAGER, 12);
+            return true;
+        }));
+    }
+
+    static ServerLevel level(ServerPlayer p) { return (ServerLevel) p.level(); }
+
+    static void sound(ServerPlayer p, net.minecraft.sounds.SoundEvent s, float volume, float pitch) {
+        level(p).playSound(null, p.blockPosition(), s, SoundSource.PLAYERS, volume, pitch);
+    }
+
+    static void burst(ServerPlayer p, net.minecraft.core.particles.SimpleParticleType type, int n) {
+        level(p).sendParticles(type, p.getX(), p.getY() + 1, p.getZ(), n, 0.6, 0.4, 0.6, 0.05);
+    }
+
+    /** Living things near the player that the player may hurt. */
+    static java.util.List<LivingEntity> foes(ServerPlayer p, double radius) {
+        return level(p).getEntitiesOfClass(LivingEntity.class, new AABB(p.blockPosition()).inflate(radius),
+            e -> e != p && e.isAlive() && !e.isSpectator() && !p.isAlliedTo(e) && e.distanceToSqr(p) <= radius * radius
+                && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand)
+                && !(e instanceof ServerPlayer other && !p.canHarmPlayer(other)));
+    }
+
+    /** First living thing along the player's line of sight, stopping at blocks. */
+    static LivingEntity aimed(ServerPlayer p, double range) {
+        Vec3 eye = p.getEyePosition(), end = eye.add(p.getLookAngle().scale(range));
+        var block = p.level().clip(new net.minecraft.world.level.ClipContext(eye, end, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+            net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+        end = block.getLocation();
+        LivingEntity best = null; double bestDist = Double.MAX_VALUE;
+        for (LivingEntity e : level(p).getEntitiesOfClass(LivingEntity.class, new AABB(eye, end).inflate(1), e -> e != p && e.isAlive())) {
+            var hit = e.getBoundingBox().inflate(0.3).clip(eye, end);
+            if (hit.isPresent() && eye.distanceToSqr(hit.get()) < bestDist) { bestDist = eye.distanceToSqr(hit.get()); best = e; }
+        }
+        return best;
+    }
+
+    /** Pushes {@code e} away from {@code from}, respecting knockback resistance. */
+    static void push(LivingEntity e, Vec3 from, double strength, double lift) {
+        strength *= 1 - e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
+        if (strength <= 0) return;
+        Vec3 d = e.position().subtract(from).multiply(1, 0, 1);
+        if (d.lengthSqr() < 1e-4) d = new Vec3(0, 0, 1);
+        d = d.normalize().scale(strength);
+        e.setDeltaMovement(e.getDeltaMovement().add(d.x, lift, d.z));
+        e.needsSync = true;
+    }
+}

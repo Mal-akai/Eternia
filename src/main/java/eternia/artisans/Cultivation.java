@@ -42,10 +42,10 @@ final class Cultivation {
     static int physicalSkill(int skills){return Soul.rank(skills,0);}
     static int magicalSkills(int skills){return Soul.rank(skills,1)+Soul.rank(skills,2);}
     static int naturalSpent(CompoundTag d){
-        return RANK_COST*(Body.used(d.getIntOr("naturalBody",0))+d.getIntOr("naturalStride",0)+naturalExpression(d));
+        return RANK_COST*(Body.used(d.getIntOr("naturalBody",0))+d.getIntOr("naturalStride",0)+naturalExpression(d))+d.getIntOr("treeNatural",0);
     }
     static int physicalSpent(CompoundTag d){
-        return RANK_COST*(Body.used(d.getIntOr("body",0))+physicalSkill(d.getIntOr("allocation",0))+naturalExpression(d));
+        return RANK_COST*(Body.used(d.getIntOr("body",0))+physicalSkill(d.getIntOr("allocation",0))+naturalExpression(d))+d.getIntOr("treeNatural",0)+d.getIntOr("treeFused",0);
     }
     static int naturalFree(CompoundTag d){return Math.max(0,natural(d)-naturalSpent(d));}
     static int fusedFree(CompoundTag d){return Math.max(0,fused(d)-Math.max(0,physicalSpent(d)-naturalSpent(d)));}
@@ -133,6 +133,7 @@ final class Cultivation {
     static boolean sever(CompoundTag d){
         if(!monarch(d))return false;
         d.putBoolean("monarch",false);d.putBoolean("monarchDestroyed",true);
+        PlayerPoints.dropFusedNodes(d);
         d.putInt("workers",0);d.putInt("fusedPP",0);d.putInt("manaBalance",0);d.putInt("circuits",0);
         d.putInt("body",d.getIntOr("naturalBody",0));
         d.putInt("allocation",d.getIntOr("naturalStride",0)|(naturalExpression(d)<<2));
@@ -143,6 +144,7 @@ final class Cultivation {
         long now=Meditation.clock(p);
         if(now>=d.getLongOr("nextWorkout",0L)){
             d.putInt("naturalPP",Math.min(POINT_CAP,natural(d)+workoutGain(d)));
+            eternia.progress.Progress.earned(p,workoutGain(d),naturalFree(d)+fusedFree(d));
             d.putLong("nextWorkout",now+100);
         }
         d.putLong("lastExertion",now);Meditation.get(p).setDirty();

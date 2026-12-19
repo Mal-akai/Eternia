@@ -1,0 +1,187 @@
+package eternia.progress;
+
+import com.mojang.serialization.Codec;
+import eternia.artisans.PlayerPoints;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+/**
+ * Skill tree and ability rules (server side). Points come from the core ledger ({@link PlayerPoints}); nodes add
+ * attribute bonuses and unlock abilities; up to {@link #SLOTS} abilities sit on keys. Everything is checked here,
+ * never trusted from the client.
+ */
+public final class Progress {
+    private Progress() {}
+    public static final int SLOTS = 3;
+
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "eternia");
+    /** The abilities a player has put on their keys. Saved with the player and kept on death. */
+    public static final Supplier<AttachmentType<List<String>>> SLOTTED = ATTACHMENTS.register("ability_slots",
+        () -> AttachmentType.<List<String>>builder(() -> new ArrayList<>(List.of("", "", ""))).serialize(Codec.STRING.listOf().fieldOf("slots")).copyOnDeath().build());
+
+    /** Recharge end times (game ticks) per player and ability. Not saved: a restart clears cooldowns. */
+    private static final Map<UUID, Map<String, long[]>> COOLDOWNS = new HashMap<>();
+
+    public static void register(IEventBus bus) {
+        ATTACHMENTS.register(bus);
+        bus.addListener(Progress::network);
+        NeoForge.EVENT_BUS.addListener(Progress::tick);
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { apply(p); sync(p); } });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> COOLDOWNS.remove(e.getEntity().getUUID()));
+        if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) ProgressClient.install(bus);
+    }
+
+    private static void network(RegisterPayloadHandlersEvent event) {
+        var r = event.registrar("1");
+        r.playToClient(ProgressSync.TYPE, ProgressSync.CODEC, (msg, ctx) -> ProgressClient.receive(msg));
+        r.playToServer(ProgressAction.TYPE, ProgressAction.CODEC, Progress::action);
+    }
+
+    private static void tick(PlayerTickEvent.Post e) {
+        if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) { apply(p); sync(p); }
+    }
+
+    private static void action(ProgressAction a, IPayloadContext ctx) {
+        if (!(ctx.player() instanceof ServerPlayer p)) return;
+        switch (a.kind()) {
+            case ProgressAction.BUY -> buy(p, a.id());
+            case ProgressAction.CAST -> cast(p, a.slot());
+            case ProgressAction.ASSIGN -> assign(p, a.id(), a.slot());
+            default -> {}
+        }
+        sync(p);
+    }
+
+    /** Learns a node if its prerequisites are owned and the points are there. */
+    static void buy(ServerPlayer p, String id) {
+        var node = TreeData.NODES.get(id);
+        if (node == null) return;
+        var owned = PlayerPoints.nodes(p);
+        if (owned.contains(id)) return;
+        if (!TreeData.available(node, owned)) { p.sendOverlayMessage(Component.literal("Learn the connected skills first")); return; }
+        if (!PlayerPoints.buy(p, id, node.cost())) { p.sendOverlayMessage(Component.literal("Not enough points (" + node.cost() + " needed)")); return; }
+        p.sendOverlayMessage(Component.literal("Learned " + node.name()).withColor(0xffeac27c));
+        if (node.ability() != null) {
+            var slots = new ArrayList<>(p.getData(SLOTTED));
+            int empty = slots.indexOf("");
+            if (empty >= 0 && !slots.contains(node.ability())) { slots.set(empty, node.ability()); p.setData(SLOTTED, slots); }
+        }
+        apply(p);
+    }
+
+    /** Owned abilities: those unlocked by owned nodes. */
+    static List<String> abilities(List<String> owned) {
+        var out = new ArrayList<String>();
+        for (String id : owned) { var n = TreeData.NODES.get(id); if (n != null && n.ability() != null) out.add(n.ability()); }
+        return out;
+    }
+
+    static void assign(ServerPlayer p, String ability, int slot) {
+        if (slot < 0 || slot >= SLOTS || !abilities(PlayerPoints.nodes(p)).contains(ability)) return;
+        var slots = new ArrayList<>(p.getData(SLOTTED));
+        while (slots.size() < SLOTS) slots.add("");
+        int was = slots.indexOf(ability);
+        if (was >= 0) slots.set(was, slots.get(slot));
+        slots.set(slot, ability);
+        p.setData(SLOTTED, slots);
+    }
+
+    static void cast(ServerPlayer p, int slot) {
+        var slots = p.getData(SLOTTED);
+        if (slot < 0 || slot >= slots.size() || p.isSpectator() || !p.isAlive()) return;
+        var ability = Abilities.ALL.get(slots.get(slot));
+        if (ability == null || !abilities(PlayerPoints.nodes(p)).contains(ability.id())) return;
+        long now = p.level().getGameTime();
+        var mine = COOLDOWNS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
+        long[] cd = mine.get(ability.id());
+        if (cd != null && cd[0] > now) return;
+        if (!canPay(p, ability)) {
+            p.sendOverlayMessage(Component.literal(switch (ability.fuel()) {
+                case STAMINA -> "Not enough Stamina";
+                case MANA -> PlayerPoints.monarch(p) ? "Not enough Mana" : "Magika needs the Monarch path";
+                case TAO -> "Not enough Tao";
+            }));
+            return;
+        }
+        if (!ability.cast().apply(p)) return;
+        pay(p, ability);
+        mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
+    }
+
+    static boolean canPay(ServerPlayer p, Ability a) {
+        if (p.isCreative()) return true;
+        return switch (a.fuel()) {
+            case STAMINA -> PlayerPoints.stamina(p) >= a.cost();
+            case MANA -> PlayerPoints.mana(p) >= a.cost();
+            case TAO -> eternia.life.Souls.of(p).current() >= a.cost();
+        };
+    }
+
+    static void pay(ServerPlayer p, Ability a) {
+        if (p.isCreative()) return;
+        switch (a.fuel()) {
+            case STAMINA -> PlayerPoints.payStamina(p, a.cost());
+            case MANA -> PlayerPoints.payMana(p, a.cost());
+            case TAO -> eternia.life.Souls.of(p).drain(a.cost());
+        }
+    }
+
+    /** Keeps each owned node's attribute bonuses on the player (and removes bonuses of nodes no longer owned). */
+    static void apply(ServerPlayer p) {
+        var owned = PlayerPoints.nodes(p);
+        for (var node : TreeData.NODES.values()) {
+            for (int i = 0; i < node.modifiers().size(); i++) {
+                var mod = node.modifiers().get(i);
+                var attr = BuiltInRegistries.ATTRIBUTE.get(mod.attribute()).orElse(null);
+                if (attr == null) continue;
+                var inst = p.getAttribute(attr);
+                if (inst == null) continue;
+                var id = Identifier.fromNamespaceAndPath("eternia", "tree/" + node.id() + "/" + i);
+                boolean has = owned.contains(node.id());
+                var existing = inst.getModifier(id);
+                if (has && existing == null) inst.addOrUpdateTransientModifier(new AttributeModifier(id, mod.amount(), mod.operation()));
+                else if (!has && existing != null) inst.removeModifier(id);
+            }
+        }
+        if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
+    }
+
+    static void sync(ServerPlayer p) {
+        long now = p.level().getGameTime();
+        var slots = new ArrayList<>(p.getData(SLOTTED));
+        while (slots.size() < SLOTS) slots.add("");
+        var left = new ArrayList<Integer>(); var total = new ArrayList<Integer>();
+        var mine = COOLDOWNS.getOrDefault(p.getUUID(), Map.of());
+        for (String s : slots) {
+            long[] cd = mine.get(s);
+            left.add(cd == null ? 0 : (int) Math.max(0, cd[0] - now));
+            total.add(cd == null ? 0 : (int) cd[1]);
+        }
+        PacketDistributor.sendToPlayer(p, new ProgressSync(PlayerPoints.free(p), PlayerPoints.nodes(p), slots, left, total,
+            PlayerPoints.stamina(p), PlayerPoints.mana(p), eternia.life.Souls.of(p).current(), PlayerPoints.monarch(p)));
+    }
+
+    /** Called by the core when training earns points, to show the player the loop working. */
+    public static void earned(ServerPlayer p, int amount, int free) {
+        if (amount > 0) p.sendOverlayMessage(Component.literal("+" + amount + " points  •  " + free + " to spend  •  K: skill tree").withColor(0xff9fe3a8));
+    }
+}
