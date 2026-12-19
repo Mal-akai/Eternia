@@ -1,10 +1,10 @@
 {
   "block.eternia_artisans.deposit": "Mana Crystal Deposit",
   "block.eternia_artisans.dormant": "Dormant Mana Crystal Deposit",
-  "item.eternia_artisans.handbook": "The Artisan\u2019s Handbook",
+  "item.eternia_artisans.handbook": "Eternia Guidebook",
   "item.eternia_artisans.gem": "Cut Gem",
   "item.eternia_artisans.uncut": "Uncut Crystal",
-  "itemGroup.eternia_artisans": "Eternia Artisans",
+  "itemGroup.eternia_artisans": "Eternia",
   "block.eternia_artisans.obsidian_grindstone": "Obsidian Grindstone",
   "item.eternia_artisans.diamond_dust": "Diamond Dust",
   "item.eternia_artisans.common_mana_crystal_dust": "Common Mana Crystal Dust",

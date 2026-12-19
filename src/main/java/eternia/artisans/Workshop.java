@@ -37,8 +37,15 @@ final class Workshop {
             .title(Component.translatable("itemGroup.eternia_artisans"))
             .icon(()->sample(5,false))
             .displayItems((params,out)->{
-                out.accept(BOOK.get());out.accept(WHEEL_ITEM.get());out.accept(DUST.get());
-                out.accept(Runes.INK.get());
+                out.accept(BOOK.get());
+                out.accept(com.eternia.glory.GloryMod.GOD_COIN.get());
+                out.accept(com.eternia.dungeons.DungeonItems.COMMON.get());
+                out.accept(com.eternia.dungeons.DungeonItems.UNCOMMON.get());
+                out.accept(com.eternia.dungeons.DungeonItems.RARE.get());
+                out.accept(com.eternia.dungeons.DungeonItems.EPIC.get());
+                out.accept(com.eternia.dungeons.DungeonItems.LEGENDARY.get());
+                out.accept(WHEEL_ITEM.get());out.accept(DUST.get());
+                out.accept(Runes.INK.get());out.accept(Runes.BOOKLET.get());out.accept(Runes.SCROLL.get());
                 out.accept(BLOCK.get());
                 for(int i=0;i<6;i++){
                     ItemStack stack=new ItemStack(BLOCK.get());

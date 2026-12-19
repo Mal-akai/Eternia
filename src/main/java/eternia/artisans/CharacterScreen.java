@@ -88,7 +88,7 @@ final class CharacterScreen extends Screen {
         g.fill(0,0,W,H,0xffbb986c);g.fill(1,1,W-1,H-1,0xff0b1722);
         label(g,"E T E R N I A",10,9,GOLD);
         label(g,"TAO "+(RuneScreen.max>0?RuneScreen.tao:initialTao)+"/"+max(),109,9,CREAM);
-        String free=points()+" ranks "+(monarch()?" • "+workerBudget()+" W":" • Native");label(g,free,W-10-font.width(free),9,SKY);
+        String free=Math.max(0,points())+" free ranks "+(monarch()?" • "+workerBudget()+" W":" • Native");label(g,free,W-10-font.width(free),9,SKY);
         for(int i=0;i<4;i++)button(g,10+i*84,24,83,18,TABS[i],true,tab==i,mx,my);
         if(tab==0)anatomy(g,mx,my);else if(tab==1)tree(g,mx,my);else if(tab==2)resist(g,mx,my);else stats(g);
         g.fill(10,204,348,205,EDGE);
@@ -96,7 +96,8 @@ final class CharacterScreen extends Screen {
             label(g,"Learned resistance is capped at 50%.",10,212,MUTED);
             button(g,286,209,62,16,"Refresh",true,false,mx,my);
         } else{
-            label(g,dirty()?"Permanent on Apply":"Committed ranks are permanent",10,212,dirty()?GOLD:MUTED);
+            String tip=dirty()?"Permanent on Apply":points()<=0?"No free ranks: see /eternia guide":"Select a body part or skill.";
+            label(g,tip,10,212,dirty()?GOLD:MUTED);
             button(g,185,209,77,16,"Clear draft",dirty(),false,mx,my);
             button(g,267,209,81,16,"Apply",dirty(),false,mx,my);
         }

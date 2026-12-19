@@ -156,3 +156,14 @@ Approved by Noxys (18 Dec 2026): remove time-based growth; repeated kills of the
 **Known issue found by the launch test:** opening an Eternia world in singleplayer shows Minecraft's "Worlds using Experimental Settings are not supported" prompt once per world, probably because of the custom Dungeon/Labyrinth dimensions. NeoForge remembers the answer per world. Dedicated servers are unaffected. Not fixed yet.
 
 Status: IMPLEMENTED BUT NEEDS PLAYTEST for visuals (face orientation and sign conventions are checked offline and by the launch test, not yet by a person).
+
+# 2026-12-19 · Aristotle · Player-facing playability pass (#16)
+
+- `RuneScreen.java`: redesigned the energy HUD with clear Tao, Mana and Stamina rows, distinct symbols, native-Mana indication and over-saturation colour. Mana is the fuel, not the worker count. Meters are now top-left to preserve hotbar space.
+- `Client.java`, `Pathways.java`, language: existing Artisan's Handbook becomes the Eternia Guidebook, with eight new starter pages, GUI-scale fit, and `/eternia guide` access. Original artisan pages remain.
+- `Workshop.java`: one consolidated Eternia creative tab includes God Coin, keys, guidebook, grimoire, scrolls, crystals and the existing artisan tools. Original Glory and dungeon tabs remain available.
+- `AdminCore.java`: explicit operator-only additive testing grants for natural PP and free Monarch workers; capped, no normal progression or refund changes. `CharacterScreen.java` explains empty rank budget.
+- `CoinFlipManager.java` and coin model definitions: reveal the actual server-selected face on the temporary item display after the roll. Dropped/inventory coins and the RNG remain unchanged. Eight heads in a row can occur fairly; check `/glory flipstats`.
+- Original crown-shaped key geometry shares one parent model across all 30 existing item models, preserving rarity/theme texture references, custom model data dispatch, key identity and behavior.
+- Validation: source/resource consistency and supplied JAR model/texture reference checks; full Minecraft 26.3 Java 25 compile and in-client interaction pending GitHub CI and Claude review. Unresolved: user's reported mouse/tab failure must be reproduced in a real client; no claim that the input bug has been fixed. No production dragon or full relic port in this PR.
+- Coordinate append-only changelog with open #15 before merge.
