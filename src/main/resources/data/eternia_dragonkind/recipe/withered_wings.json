@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SHS",
+    "CEC",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "item": "eternia_dragonkind:withered_scale"
+    },
+    "H": {
+      "item": "eternia_dragonkind:withered_heart"
+    },
+    "C": {
+      "item": "eternia_dragonkind:withered_claw"
+    },
+    "E": {
+      "item": "minecraft:elytra"
+    },
+    "B": {
+      "item": "eternia_dragonkind:withered_blood"
+    }
+  },
+  "result": {
+    "id": "eternia_dragonkind:withered_wings",
+    "count": 1
+  }
+}

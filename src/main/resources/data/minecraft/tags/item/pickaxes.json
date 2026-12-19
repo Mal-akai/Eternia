@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "eternia_dragonkind:inferno_pickaxe",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:withered_pickaxe",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:glacial_pickaxe",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:tempest_pickaxe",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:light_pickaxe",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:earth_pickaxe",
+   "required": false
+  }
+ ]
+}

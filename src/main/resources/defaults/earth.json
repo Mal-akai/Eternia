@@ -1,0 +1,122 @@
+{
+  "id": "earth",
+  "name": "Earth Dragon",
+  "art": "earth",
+  "power": "quake",
+  "flight": 0.43,
+  "cooldown": 68,
+  "range": 21,
+  "multiplier": 1.55,
+  "pierce": 1.5,
+  "barrier": 1,
+  "hitCap": 0.12,
+  "regen": 0.002,
+  "particles": 4,
+  "stages": [
+    {
+      "hp": 11299,
+      "soul": 5000,
+      "mp": 1500000,
+      "ap": 500000,
+      "armor": 26,
+      "attack": 150,
+      "reduction": 0.5,
+      "scale": 1,
+      "growTicks": 72000
+    },
+    {
+      "hp": 28249,
+      "soul": 15000,
+      "mp": 7500000,
+      "ap": 2500000,
+      "armor": 30,
+      "attack": 250,
+      "reduction": 0.6,
+      "scale": 1.25,
+      "growTicks": 144000
+    },
+    {
+      "hp": 56499,
+      "soul": 35000,
+      "mp": 37500000,
+      "ap": 12500000,
+      "armor": 34,
+      "attack": 500,
+      "reduction": 0.7,
+      "scale": 1.65,
+      "growTicks": 288000
+    },
+    {
+      "hp": 112999,
+      "soul": 75000,
+      "mp": 187500000,
+      "ap": 62500000,
+      "armor": 42,
+      "attack": 750,
+      "reduction": 0.8,
+      "scale": 2.1,
+      "growTicks": 576000
+    },
+    {
+      "hp": 282500,
+      "soul": 200000,
+      "mp": 750000000,
+      "ap": 250000000,
+      "armor": 50,
+      "attack": 1000,
+      "reduction": 0.85,
+      "scale": 2.7,
+      "growTicks": 0
+    }
+  ],
+  "drops": [
+    {
+      "item": "minecraft:raw_gold",
+      "min": 1,
+      "max": 6,
+      "chance": 1
+    },
+    {
+      "item": "minecraft:emerald",
+      "min": 1,
+      "max": 4,
+      "chance": 0.8
+    },
+    {
+      "item": "minecraft:diamond",
+      "min": 1,
+      "max": 2,
+      "chance": 0.45
+    },
+    {
+      "item": "eternia_dragonkind:earth_heart",
+      "min": 1,
+      "max": 1,
+      "chance": 0.25
+    },
+    {
+      "item": "eternia_dragonkind:earth_eye",
+      "min": 1,
+      "max": 1,
+      "chance": 0.35
+    },
+    {
+      "item": "eternia_dragonkind:earth_scale",
+      "min": 1,
+      "max": 2,
+      "chance": 1
+    },
+    {
+      "item": "eternia_dragonkind:earth_claw",
+      "min": 1,
+      "max": 2,
+      "chance": 0.7
+    },
+    {
+      "item": "eternia_dragonkind:earth_blood",
+      "min": 1,
+      "max": 1,
+      "chance": 0.5
+    }
+  ]
+}

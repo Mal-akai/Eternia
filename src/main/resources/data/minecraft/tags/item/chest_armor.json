@@ -1,0 +1,77 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "eternia_dragonkind:inferno_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:glacial_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:tempest_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:withered_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:inferno_light_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:inferno_heavy_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:withered_light_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:withered_heavy_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:glacial_light_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:glacial_heavy_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:tempest_light_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:tempest_heavy_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:light_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:light_light_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:light_heavy_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:earth_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:earth_light_chestplate",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:earth_heavy_chestplate",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SHS",
+    "CEC",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "item": "eternia_dragonkind:inferno_scale"
+    },
+    "H": {
+      "item": "eternia_dragonkind:inferno_heart"
+    },
+    "C": {
+      "item": "eternia_dragonkind:inferno_claw"
+    },
+    "E": {
+      "item": "minecraft:elytra"
+    },
+    "B": {
+      "item": "eternia_dragonkind:inferno_blood"
+    }
+  },
+  "result": {
+    "id": "eternia_dragonkind:inferno_wings",
+    "count": 1
+  }
+}

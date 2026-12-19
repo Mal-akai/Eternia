@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "eternia_dragonkind:inferno_shield",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:glacial_shield",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:tempest_shield",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:withered_shield",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:light_shield",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:earth_shield",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SHS",
+    "CEC",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "item": "eternia_dragonkind:poison_scale"
+    },
+    "H": {
+      "item": "eternia_dragonkind:poison_heart"
+    },
+    "C": {
+      "item": "eternia_dragonkind:poison_claw"
+    },
+    "E": {
+      "item": "minecraft:elytra"
+    },
+    "B": {
+      "item": "eternia_dragonkind:poison_blood"
+    }
+  },
+  "result": {
+    "id": "eternia_dragonkind:poison_wings",
+    "count": 1
+  }
+}
