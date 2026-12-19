@@ -37,12 +37,15 @@ shooter=$!
 ui() {
   for i in $(seq 1 120); do grep -q "Eternia smoke: placed creatures" smoke-client.log 2>/dev/null && break; sleep 2; done
   sleep 25
-  win=""; best=0
-  for w in $(xdotool search --onlyvisible --name '.*' 2>/dev/null; xdotool search --name '.*' 2>/dev/null); do
-    eval "$(xdotool getwindowgeometry --shell "$w" 2>/dev/null)"
-    echo "UI: window $w '$(xdotool getwindowname "$w" 2>/dev/null)' ${WIDTH:-0}x${HEIGHT:-0} at ${X:-?},${Y:-?}"
-    a=$(( ${WIDTH:-0} * ${HEIGHT:-0} )); if [ "$a" -gt "$best" ] && [ "${WIDTH:-0}" -lt 1280 ]; then best=$a; win=$w; fi
-  done
+  xwininfo -root -tree | grep -E "[0-9]+x[0-9]+\+" | head -20 | sed 's/^/UI tree: /'
+  # The game window: the largest window smaller than the screen.
+  win=$(xwininfo -root -tree | python3 -c "
+import re,sys
+best=(0,'')
+for l in sys.stdin:
+    m=re.search(r'(0x[0-9a-f]+).*?(\\d+)x(\\d+)\\+',l)
+    if m and int(m.group(2))<1280 and int(m.group(2))*int(m.group(3))>best[0]: best=(int(m.group(2))*int(m.group(3)),m.group(1))
+print(best[1])")
   [ -z "$win" ] && { echo "UI: no window"; return; }
   xdotool windowactivate "$win" 2>/dev/null; xdotool windowfocus "$win" 2>/dev/null
   eval "$(xdotool getwindowgeometry --shell "$win")"

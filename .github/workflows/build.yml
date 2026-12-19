@@ -49,7 +49,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
       - name: Virtual screen and software OpenGL
         if: matrix.side == 'client'
-        run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libgles2 mesa-utils mesa-vulkan-drivers imagemagick xdotool
+        run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libgles2 mesa-utils mesa-vulkan-drivers imagemagick xdotool x11-utils
       - name: Prepare run files
         run: ./gradlew prepareClientRun prepareServerRun --no-daemon -q || ./gradlew classes --no-daemon -q
       - name: Launch ${{ matrix.side }}
