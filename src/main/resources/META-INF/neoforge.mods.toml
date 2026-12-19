@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="eternia"
-version="0.10.2"
+version="0.10.3"
 displayName="Eternia"
 description="Trace runes and shape your Tao. Explore dungeons and collect Glory."
 [[mixins]]
