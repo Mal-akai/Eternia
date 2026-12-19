@@ -36,6 +36,8 @@ public final class Smoke {
         run(e.getServer(), "forceload add ~ ~");
         run(e.getServer(), "summon eternia:rig_test ~ ~1 ~2");
         run(e.getServer(), "summon eternia:graybox_dragon ~6 ~1 ~6");
+        // A live Dragonkind dragon with its full AI, so its server logic runs during the test.
+        run(e.getServer(), "summon eternia_dragonkind:inferno_dragon ~-12 ~2 ~-12");
         run(e.getServer(), "save-all flush");
         LOG.info("Eternia smoke: summoned rig_test at spawn");
     }
@@ -53,6 +55,7 @@ public final class Smoke {
         run(server, "execute at " + who + " run fill ~-10 ~20 ~-16 ~10 ~20 ~4 minecraft:smooth_stone");
         run(server, "execute at " + who + " run summon eternia:rig_test ~-3 ~21 ~");
         run(server, "execute at " + who + " run summon eternia:graybox_dragon ~3 ~21 ~-6");
+        run(server, "execute at " + who + " run summon eternia_dragonkind:inferno_dragon ~-5 ~21 ~-10 {NoAI:1b}");
         run(server, "gamemode spectator " + who);
         run(server, "execute at " + who + " run tp " + who + " ~ ~27 ~9 180 35");
         LOG.info("Eternia smoke: placed creatures in front of {}", who);
