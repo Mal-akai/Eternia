@@ -56,8 +56,9 @@ print(s)")
   gw=$(( (WIDTH + scale - 1) / scale )); gh=$(( (HEIGHT + scale - 1) / scale ))
   echo "UI: window ${WIDTH}x${HEIGHT} at $X,$Y gui scale $scale (${gw}x${gh})"
   shot() { sleep 2; import -display :99 -window root "screens/ui-$1.png" 2>/dev/null; echo "UI: shot $1"; }
-  click() { xdotool mousemove --window "$win" $(( $1 * scale )) $(( $2 * scale )) click 1; sleep 1; }
-  key() { xdotool key --window "$win" "$1"; sleep 1; }
+  # XTEST input (like a real keyboard and mouse), not synthetic window events, which games may ignore.
+  click() { xdotool mousemove $(( X + $1 * scale )) $(( Y + $2 * scale )); sleep 0.3; xdotool mousedown 1; sleep 0.15; xdotool mouseup 1; sleep 1; }
+  key() { xdotool keydown "$1"; sleep 0.15; xdotool keyup "$1"; sleep 1.5; }
   shot 01-world
   # Character screen (J): click each tab. Layout from CharacterScreen: 358x230 panel centred, tabs at y 24.
   key j; shot 02-character
@@ -71,7 +72,7 @@ print(s)")
   key k; shot 04-tree
   cw=$(( (gw - 60) / 8 )); [ $cw -lt 30 ] && cw=30; ch=$(( (gh - 100) / 4 )); [ $ch -lt 32 ] && ch=32
   vx=$(( 30 + (cw - 22) / 2 + 11 )); vy=$(( 44 + ch + (ch - 22) / 2 + 11 ))
-  xdotool mousemove --window "$win" $(( vx * scale )) $(( vy * scale )); shot 05-tree-hover
+  xdotool mousemove $(( X + vx * scale )) $(( Y + vy * scale )); shot 05-tree-hover
   click "$vx" "$vy"; shot 06-tree-bought
   key Escape
 }

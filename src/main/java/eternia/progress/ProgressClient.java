@@ -36,7 +36,10 @@ public final class ProgressClient {
     private static void keys(ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
         if (mc.player == null) return;
-        while (TREE.consumeClick()) if (mc.gui.screen() == null) mc.gui.setScreen(new TreeScreen());
+        while (TREE.consumeClick()) {
+            if (Boolean.getBoolean("eternia.smoke")) org.slf4j.LoggerFactory.getLogger("EterniaSmoke").info("Eternia smoke: skill tree key pressed (screen open: {})", mc.gui.screen() != null);
+            if (mc.gui.screen() == null) mc.gui.setScreen(new TreeScreen());
+        }
         for (int i = 0; i < CAST.length; i++)
             while (CAST[i].consumeClick()) if (mc.gui.screen() == null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.CAST, "", i));
     }
