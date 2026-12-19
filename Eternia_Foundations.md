@@ -173,3 +173,37 @@ The new Eternia standalone mod and future new-world modpack target Minecraft Jav
 V0.10 is a platform port, not a gameplay expansion. Rebuilt 89 Java sources against exact 26.3 patched game and loader API (including recovered sources for the formerly binary-only Glory, dungeons and menu modules); migrated registries, NBT and SavedData, networking, input/extract-render APIs, item components/models, custom recipes, advancement components, worldgen and dimension definitions. The 108 Word records and 22 ability descriptors are retained; Java regression assertions pass. Updated coin cooldown frame mapping and SDL cursor handling are compile-verified, not visually verified. No race creation, Crown/conceptual system, new ability engine or legacy Dragonkind/Sacred Relics/Dap consolidation added in this release.
 
 Verified production dedicated-server boot with exactly Eternia, Minecraft and NeoForge in a fresh sandbox world: all five dimensions loaded, 1,875 advancements, startup Done (4.418s), chunk saves. This is not a full client/multiplayer gameplay test. Mojang service resolution and native Netty logging emitted nonfatal sandbox warnings. The standard Gradle wrapper is included but full Gradle build resolution was unavailable locally; the delivered artifact was compiled directly against the official patched Minecraft distribution and exact NeoForge libraries. Next: fresh isolated graphical-client playtest of J GUI, Tao, Monarch, affinity, runes, crafting and dungeon/Glory flow before further expansions. No old 1.21.1 world conversion attempted.
+
+## Author clarification — 19 December 2026: realms, primordial history and the anatomy of souls
+
+This section records Noxys's direct answers. It supersedes incompatible provisional interpretations above; it does not settle previously unspecified numerical mechanics.
+
+### Physical world and timeline
+
+- The Overworld and Underworld are treated like Minecraft's Overworld and Nether: vertically conceived layers separated by bedrock. The Nether is the Underworld, not automatically the later historical Hell kingdom. Spiritkind inhabit the below-surface environment. The exact travel mechanics and final rules for access remain open.
+- Noxys suggested the End as the Ascended Realm ("I guess the end would be the acsended realm"). Use this as the current working mapping for design; its origin, inhabitants, access restrictions, relationship to Ascension and final cosmological details are not yet specified. Do not equate the Ascension soul mechanic with automatically entering this realm.
+- A fresh Eternia world is primordial. Players are meant to build civilization themselves. Each server grows its own history and timeline through player actions. Do not spawn already-established Avalon, El Dorado, future kingdoms or other later-era story settlements by default. Historical names/events are references for player-created civilization, not mandatory worldgen.
+- Worldgen should support settlement opportunities and a living ecology without prescribing a finished civilization. Specific terrain, structures, resource frequencies and portal behavior are design/playtest choices, not fixed canon.
+
+### The three parts of a soul
+
+Everything has a soul, not merely humanoids or living organisms; Noxys explicitly includes a mountain and a tree. A soul is composed of three parts:
+
+| Part | Meaning |
+| --- | --- |
+| Ego | Personality and memories. |
+| Spirituality | Will, desires and alignments. |
+| Body | Abilities, Words and powers; how the soul elects to take shape, whether as a living being, tree, mountain or other form. |
+
+The Body in this taxonomy is an aspect of the soul, not simply the physical flesh or Minecraft entity. This is a universal metaphysical structure, not an assertion that every rock possesses a human-like mind, an awakened Word or a usable ability. The distinction between soul-bearing existence and an independently aware/sensitive soul is not yet defined. The extent and boundaries of a terrain soul also remain to be specified; do not equate every block with a separate harvestable individual by default.
+
+Tao capacity varies greatly between individual beings and objects, and Noxys describes the distribution as nearly random. Size can be a rough indication of capacity, but is not a universal formula; current health, mass, species or age alone must not define capacity. Some trees, mountains and creatures can have infinite Tao capacity. Infinite capacity is not a declaration of infinitely available current Tao, infinite health, or an unlimited harvest reward; those relationships and the behavior of such exceptional souls still require author clarification. The existing maximum-Tao/health statement principally governs bodily living souls; how to generalize it to terrain or infinite-capacity entities is open.
+
+### Death, consumption and energy transfer
+
+An ordinary kill yields only a portion of the victim's Tao. Different methods can increase the efficiency of extraction. Dragons have a Soul Devouring method that consumes both body and soul to maximize energy gains. Most creatures cannot innately touch or eat souls; do not grant every creature a soul-devouring ability merely because ordinary kills give automatic Tao in gameplay. Soul Devouring is not established as a blanket 100% conversion or automatic grant of the victim's Words/memories/abilities.
+
+The exact captured percentage, available-energy definition at death, sensitivity/participation rules, distinction between consuming physical and spiritual energy, remainder's destination, spawner/breeding/construct provenance, and whether a devoured soul can persist or be restored all remain open. Do not invent a final answer for these. Existing anti-farm numbers are provisional and health-based kill rewards are a temporary bridge. Any future implementation must prevent double harvesting and count actual transferred energy, not capacity itself.
+
+**Implementation guidance (proposed, not canon):** design a compact server-authoritative soul record with separate identity/aspects, capacity and available energy; distinguish finite and exceptional unbounded capacity without an overflow-prone numerical sentinel; treat physical size/species as optional weak priors for procedural generation, not deterministic soul-power rules. Represent nonliving souls at suitable authored feature/region granularity rather than one ticking record per block. Use separate extraction policies for ordinary kill reward and explicitly granted Soul Devouring. Test duplicate events, energy conservation, persistence, and non-infinite output from infinite-capacity sources. No formula or final spawn distribution approved here.
+
