@@ -156,3 +156,12 @@ Approved by Noxys (18 Dec 2026): remove time-based growth; repeated kills of the
 **Known issue found by the launch test:** opening an Eternia world in singleplayer shows Minecraft's "Worlds using Experimental Settings are not supported" prompt once per world, probably because of the custom Dungeon/Labyrinth dimensions. NeoForge remembers the answer per world. Dedicated servers are unaffected. Not fixed yet.
 
 Status: IMPLEMENTED BUT NEEDS PLAYTEST for visuals (face orientation and sign conventions are checked offline and by the launch test, not yet by a person).
+
+---
+
+# 2026-12-19 · Aristotle · Isolated native content draft and validator
+
+- Added `content/authoring/ability_drafts.json`: 90 structured original proposals (52 Magika spells, 16 Force techniques, 10 Light/Darkness dragon abilities, 12 Word authority operation examples). Includes the earlier workshop proposals, all disabled and unrollable. Thirteen shared operation primitives; 24 historical-affinity spell proposals require explicit affinity review. No fixed tuning values, new lore grants or runtime registration.
+- Added `tools/validate_content_drafts.py`, `tools/test_validate_content_drafts.py` and `docs/CONTENT_DRAFT_SCHEMA.md`. Standalone Python standard-library tool validates the proposal contract and reports operation coverage. No edits to game Java, registries, build, assets, or Claude's active subsystem files; this changelog entry is the sole existing file changed.
+- Local Python 3.12 validation: 90 records passed, zero enabled; read-only ID collision and Word-key checks against main's 22 ability descriptors and 108 Word records both passed. 16 regression tests passed. No local Minecraft build or playtest for this non-runtime work; CI and Claude technical review still required.
+- Remaining: review scope, select a small playable slice with the native shared engine, supply provisional costs and gameplay tests, check exact affinity/Word/lineage eligibility, and obtain Noxys's approval before promotion. No bulk import of proposals. Related #5, #6, #7 and #11–#14. 
