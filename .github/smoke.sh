@@ -10,7 +10,7 @@ mkdir -p run
 echo "eula=true" > run/eula.txt   # CI-only test environment; the developer owns Minecraft.
 printf 'online-mode=false\nlevel-seed=eternia\nspawn-protection=0\n' > run/server.properties
 
-show() { grep -E "Mod List|Eternia [0-9]|Done \(|Eternia smoke|FATAL|ERROR|Exception|Caused by|crash report|blocks.png-atlas|Using graphics backend|integrated|Loading|Preparing|joined|logged in|Saving|Stopping|Screen" "$1" | grep -v DEBUG | cut -c1-220 | head -60; }
+show() { grep -E "Mod List|Eternia [0-9]|Done \(|Eternia smoke|FATAL|ERROR|Exception|Caused by|crash report|blocks.png-atlas|Using graphics backend|integrated|quick|Quick|ignored arguments|Setting user|Loading|Preparing|joined|logged in|Saving|Stopping|Screen" "$1" | grep -v DEBUG | cut -c1-220 | head -60; }
 fail() { echo "SMOKE $side FAILED: $1"; grep -v "ALSA lib" "$2" | tail -80 | cut -c1-220; exit 1; }
 check_crash() {
   if [ -n "$(ls run/crash-reports 2>/dev/null)" ]; then echo "CRASH REPORT:"; cat run/crash-reports/* | head -150; exit 1; fi
@@ -27,7 +27,7 @@ grep -q "Eternia smoke: summoned rig_test" smoke-server.log || fail "Rig Test wa
 mkdir -p run/saves && rm -rf run/saves/smoke && cp -r run/world run/saves/smoke
 # Skip first-launch screens that would wait for a click (accessibility onboarding, narrator, tutorials).
 printf 'onboardAccessibility:false\nnarrator:0\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nsoundDevice:""\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\n' > run/options.txt
-echo "--- client launch arguments"; cat build/moddev/clientRunProgramArgs.txt 2>/dev/null | tr '\n' ' '; echo
+echo "--- client run files"; for f in $(find build/moddev -maxdepth 2 -type f -iname "*client*" 2>/dev/null | head -8); do echo "# $f"; grep -i "quickplay\|smoke" "$f" | head -5; done
 LIBGL_ALWAYS_SOFTWARE=1 timeout --signal=TERM "$limit" xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" ./gradlew runClient -Psmoke --no-daemon > smoke-client.log 2>&1
 code=$?
 echo "--- client (exit $code)"; show smoke-client.log
