@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="eternia"
+version="0.10.1"
+displayName="Eternia"
+description="Trace runes and shape your Tao. Explore dungeons and collect Glory."
+[[mixins]]
+config="eternia_menu.mixins.json"
+[[dependencies.eternia]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.119,26.4)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.eternia]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+ordering="NONE"
+side="BOTH"

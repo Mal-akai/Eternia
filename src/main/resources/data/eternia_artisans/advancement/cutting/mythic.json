@@ -1,0 +1,42 @@
+{
+  "display": {
+    "title": {
+      "text": "Heart of the Mountain"
+    },
+    "description": {
+      "text": "Cut a Mythic crystal to 100% yield."
+    },
+    "icon": {
+      "id": "eternia_artisans:gem",
+      "count": 1,
+      "components": {
+        "minecraft:custom_model_data": {
+          "floats": [
+            54
+          ]
+        }
+      }
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "perfect": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "perfect"
+    ]
+  ],
+  "rewards": {
+    "experience": 250,
+    "loot": [
+      "eternia_artisans:cutting/mythic"
+    ]
+  },
+  "parent": "eternia_artisans:cutting/first"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IDI",
+    "LHL",
+    " C "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "D": "eternia_artisans:rare_mana_crystal_dust",
+    "L": "minecraft:leather",
+    "H": "minecraft:golden_helmet",
+    "C": "minecraft:lantern"
+  },
+  "result": {
+    "id": "eternia_artisans:miners_helmet",
+    "count": 1
+  }
+}

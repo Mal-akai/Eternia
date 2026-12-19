@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "key": {
+    "A": "minecraft:gold_ingot",
+    "B": "eternia_dungeons:dungeon_key_common"
+  },
+  "result": {
+    "id": "eternia_dungeons:dungeon_key_uncommon",
+    "count": 1
+  }
+}

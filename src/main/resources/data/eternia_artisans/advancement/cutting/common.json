@@ -1,0 +1,42 @@
+{
+  "display": {
+    "title": {
+      "text": "Steady Hands"
+    },
+    "description": {
+      "text": "Cut a Common crystal to 100% yield."
+    },
+    "icon": {
+      "id": "eternia_artisans:gem",
+      "count": 1,
+      "components": {
+        "minecraft:custom_model_data": {
+          "floats": [
+            9
+          ]
+        }
+      }
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "perfect": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "perfect"
+    ]
+  ],
+  "rewards": {
+    "experience": 25,
+    "loot": [
+      "eternia_artisans:cutting/common"
+    ]
+  },
+  "parent": "eternia_artisans:cutting/first"
+}

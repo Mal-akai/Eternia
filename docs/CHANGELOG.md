@@ -1,0 +1,106 @@
+# Eternia V0.10.1 — client startup hotfix
+
+Base: Eternia V0.10 (JAR sha256 1035b64a…e81). Author of this change: Claude. Scope: one networking bug; no gameplay, balance, lore or save-format changes.
+
+## Bug
+
+The graphical client crashed during mod loading on NeoForge 26.3.0.119:
+
+`IllegalStateException: Some clientbound payloads are missing client-side handlers: [eternia_artisans:work]`
+
+Cause: the main packet (`Signal`, id `eternia_artisans:work`) was registered with the 3-argument `PayloadRegistrar.playBidirectional(type, codec, handler)`. In 1.21.1 that one handler served both sides. In NeoForge 26.3 the 3-argument form registers **only the server handler**; the client handler must be given as a 4th argument or through `RegisterClientPayloadHandlersEvent`. The dedicated server boot in V0.10 could not catch this because the check runs only on the client. Verified against NeoForge's own source on the `26.3.x` branch (`PayloadRegistrar`, `ClientNetworkRegistry.setup`).
+
+## Fix
+
+- `src/main/java/eternia/artisans/Artisans.java`: `network()` now calls `playBidirectional(TYPE, CODEC, Artisans::serverReceive, Artisans::clientReceive)`. The old lambda is split into the two methods with the same dispatch by `mode()` as before. Client-only classes are referenced only from `clientReceive`.
+- `build.gradle`, `META-INF/neoforge.mods.toml`: version 0.10 → 0.10.1.
+- Dungeon HUD payload (`DungeonNetworking`) already used the 4-argument `playToClient(type, codec, handler)`, so it was unaffected.
+
+## How the JAR was produced (read this before the next build)
+
+The Minecraft 26.3 / NeoForge Maven servers were not reachable from Claude's environment, so the source above was **not compiled**. To give Noxys a testable build, `Eternia_V0.10.1.jar` is the V0.10 JAR with exactly two entries replaced:
+
+1. `eternia/artisans/Artisans.class`: bytecode patch of `network()` only: inserted `dup` and switched the call to the 4-argument `playBidirectional` (the same handler, which already checks `c.player() instanceof ServerPlayer`, is passed for both sides). Max stack 4 → 5, one line-number entry shifted. Checked by disassembly.
+2. `META-INF/neoforge.mods.toml`: version string only.
+
+JAR sha256: 737601907d08baae7f9872643f335037fe18e36ea52236a1de7b23f37b7e3af7
+
+The next real build from source supersedes this patched JAR; the source change produces equivalent behaviour.
+
+## Status
+
+- IMPLEMENTED BUT NEEDS PLAYTEST. Not compiled from source; not launched. Expected result: the client passes the network-registration stage. Later client-only crashes (screens, key bindings, rendering) are possible because V0.10 was never client-tested.
+- Unchanged: TaoTest suite not rerun (no logic touched).
+
+## Approved decisions recorded this session (Noxys, 18 Dec 2026). Not implemented yet.
+
+- Remove passive time-based soul growth ("Your soul matures", +1 max Tao per 15 min).
+- Kill rewards need anti-farm: repeated kills of the same mob type give diminishing Tao.
+- Vanilla enchanting stays replaced by rune writing (intended).
+- Optimisation is a priority throughout; player data should move out of the single world save (design to be proposed).
+- Death should cost energy, with some way to recover it (for example buying it back from Tiff with God Coins). Exact design pending.
+
+---
+
+# Work in progress after V0.10.1: Dragonkind port, step 1 (Claude)
+
+Noxys's priority (18 Dec 2026): get the missing content into Eternia, starting with Dragonkind. Not a release; no JAR.
+
+## Scope of the Dragonkind port (from V0.55 source, 1.21.1)
+
+- 96 Java classes (~8,500 lines), 240 Bedrock geometry files (12 species × male/female/rare × growth stages), 12 animation files (47 animations each), 421 item models, recipes, tags.
+- Required Tensura, GeckoLib and Architectury; Curios optional. Eternia's standalone rule forbids all of these, so:
+  - GeckoLib → **Eternia's own model engine** (this step).
+  - Tensura hooks (7 files: Arsenal, WingAbilities, Dragonkind, DragonArts, DragonSword, Ecology, InfernoDragon) → native Tao/rank rules.
+  - Curios → native accessory slots (planned).
+- **Textures are not in the legacy source archive.** They are needed from the Dragonkind V0.55 JAR, with an ownership check before reuse.
+
+## Step 1: native model engine (`src/main/java/eternia/model/`)
+
+- `GeoModel`: Bedrock geometry 1.12.0 loader (box and per-face UV, pivots, rotations, inflate, mirror); bones ordered parent-first; rejects duplicate bones, missing parents and cycles.
+- `GeoAnimation`: keyframe animations (rotation/position/scale, linear interpolation, loop or hold-last-frame).
+- `Pose`: flat per-bone arrays, no per-frame allocation. Uses GeckoLib 4's sign convention (radians, Bedrock X/Y negated) so Dragonkind's procedural head-look/bank/sleep code ports with the same numbers. **Sign convention not yet verified in game.**
+- `Animator`: ordered layers (body, head), later layer overrides its bones, blended transitions like GeckoLib's transition ticks.
+- No Minecraft classes, so it is testable offline. The renderer that draws the pose (26.3 render API) is the next step and needs compile access.
+
+## Test run (Java 21, Gson 2.13.1, outside Minecraft)
+
+`src/test/java/eternia/model/ModelEngineTest.java` on the V0.55 assets: 240 models, 24,100 bones, 34,864 cubes loaded; 564 animations played, 67,680 frames sampled, all values finite; switching animation never pops (pose identical at the switch); loop wraps and non-loop holds. All animated bones exist in their base models.
+
+**Finding:** ~1,780 box-UV cubes in the source models (flat wing-membrane cubes, e.g. `withered_female_4` `leftarm`, uv [-14, 549]) start at negative texture coordinates. Authored that way; check against the real textures before fixing.
+
+## Blocked
+
+The workspace can't reach maven.neoforged.net / Mojang / Gradle, so nothing touching Minecraft classes can be compiled here. Noxys is asked to allow those hosts (or build locally).
+
+---
+
+# Asset provenance audit: Dragonkind (Claude, 18 Dec 2026)
+
+Noxys's decision: Eternia must be safe to publish. Use only art we own; redraw everything else from scratch. Lightly edited third-party art does not count as ours.
+
+Source: Dragonkind V0.51 source ZIP (1,005 PNG, 24 OGG; geometry identical to V0.55). Evidence from HISTORY.md, V0.20_CHANGES.md and tools/*.py.
+
+| Asset group | Origin | Status |
+|---|---|---|
+| Dragon models, 47-clip animation sets, dragon skins and glow masks (all 12 species, every age/sex/rare form) | Adapted from **Saint's Dragons 0.9.88** (tools/saints20.py: Inferno←Ignivorus, Glacial←Cindervane, Withered←Volitans, Tempest←Raevyx; Light/Earth adapt the same rigs; later species built on them) | **Replace with original art** |
+| Gear and item sprites, armour layers, egg sprites, nest egg (tools/forge18.py, forge19.py) | Recoloured from **Excalibur**, **Gator's Fresh Tools**, **ArmorsN**, **BetterVanilla** packs | **Replace with original art** |
+| Dragonkind Java code (AI, ecology, flight, breath, families) | Written for this project | Keep (port) |
+| Sounds | Notes call several "original synthetic sounds"; not every file is accounted for | Check each file before shipping |
+| Eternia core and other legacy modules | No notes of third-party packs found | Assumed original; spot-check during port |
+
+Saint's Dragons is published with code under LGPL-3.0 and art/audio under a separate asset licence that has not been read here; treat it as not ours.
+
+Consequence: Claude's model engine (`eternia.model`) stays. It is format-neutral and will play the new original dragons. The 240 Saint's-derived model files were only used to test it and must not ship.
+
+---
+
+# Combat framework step 2: animation-driven hits (Claude, 18 Dec 2026)
+
+Noxys's priority: art can come later; combat animations must line up with hits.
+
+- `eternia.model.Rig`: forward kinematics. Turns a pose into per-bone transforms (blocks, Minecraft axes, GeckoLib 4 transform order). Deterministic, no allocation per frame, runs on server and client.
+- `eternia.model.Strike`: an attack = animation + hit spheres attached to bones (e.g. the lower jaw), live only during a tick window. The server plays the same animation on its own rig and tests the sphere where the bone really is; the client starts the animation from the same server tick. Each target is hit once per volume per strike. `Strike.suggestWindow` proposes the hit window from the frames where the bone moves outward fastest; a designer confirms it.
+- Test `StrikeTest` (12 species): rest-pose pivots exact; server and client hit spheres bit-identical on every tick; each bite moves the jaw and gets a proposed window (e.g. inferno ticks 2–5, light ticks 7–10). `ModelEngineTest` still passes.
+- Still to build (needs Minecraft compile): network message "strike started at tick T", latency catch-up on the client, applying damage against entity boxes, and dragon hitboxes that follow bones so players' hits land where the dragon visibly is.
+- Note: the test models are the Saint's-derived ones (testing only, never shipped). The framework is art-independent.

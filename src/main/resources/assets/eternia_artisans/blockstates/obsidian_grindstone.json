@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia_artisans:block/obsidian_grindstone",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "eternia_artisans:block/obsidian_grindstone",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia_artisans:block/obsidian_grindstone",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia_artisans:block/obsidian_grindstone",
+      "y": 270
+    }
+  }
+}

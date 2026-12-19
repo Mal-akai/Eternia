@@ -1,0 +1,71 @@
+{
+  "display": {
+    "title": {
+      "text": "Master Lapidary"
+    },
+    "description": {
+      "text": "Achieve a flawless cut at every rarity."
+    },
+    "icon": {
+      "id": "minecraft:nether_star",
+      "count": 1
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "common": {
+      "trigger": "minecraft:impossible"
+    },
+    "uncommon": {
+      "trigger": "minecraft:impossible"
+    },
+    "rare": {
+      "trigger": "minecraft:impossible"
+    },
+    "epic": {
+      "trigger": "minecraft:impossible"
+    },
+    "legendary": {
+      "trigger": "minecraft:impossible"
+    },
+    "mythic": {
+      "trigger": "minecraft:impossible"
+    },
+    "transcendent": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "common"
+    ],
+    [
+      "uncommon"
+    ],
+    [
+      "rare"
+    ],
+    [
+      "epic"
+    ],
+    [
+      "legendary"
+    ],
+    [
+      "mythic"
+    ],
+    [
+      "transcendent"
+    ]
+  ],
+  "rewards": {
+    "experience": 1000,
+    "loot": [
+      "eternia_artisans:cutting/master"
+    ]
+  },
+  "parent": "eternia_artisans:cutting/first"
+}

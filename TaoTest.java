@@ -1,0 +1,198 @@
+package eternia.artisans;
+import java.util.*;
+import net.minecraft.nbt.CompoundTag;
+public class TaoTest {
+ public static void main(String[] args) {
+  var d=new CompoundTag();
+  assert Tao.migrate(d,100);
+  var m=new Pathways.Pool(d,100);
+  assert m.max()==200&&m.current()==200;
+  m.pay(20);m.pay(24);
+  assert m.current()==156;
+  assert !Tao.migrate(d,100)&&new Pathways.Pool(d.copy(),139).current()==156;
+  try{m.pay(157);throw new AssertionError();}catch(IllegalArgumentException ok){}
+  var old=new CompoundTag();
+  old.putInt("mana",250);old.putInt("manaLeft",12);old.putLong("manaTime",100);
+  old.putInt("aura",140);old.putInt("auraLeft",32);old.putLong("auraTime",80);
+  Tao.migrate(old,140);
+  var converted=new Pathways.Pool(old,140);
+  assert converted.max()==390&&converted.current()==49;
+  assert !old.contains("aura")&&!old.contains("mana");
+  var stat=new Meditation.Stat(d,"tao");
+  stat.grow(5);
+  assert m.max()==205&&m.current()==156;
+  assert Focus.allowance(205,5,50)==0&&Focus.amount(50,60000)==5;
+  assert Tao.capacity(Integer.MAX_VALUE)==10000;
+  for(int cap=200;cap<=400;cap+=50)
+   for(int a=-1;a<=64;a++){
+    boolean valid=a>=0&&a<64&&a%4<3&&(a/4)%4<3&&a/16<3&&(a%4+(a/4)%4+a/16)<=2+(cap-200)/50;
+    assert Soul.valid(a,cap)==valid;
+   }
+  assert !Soul.allowed(Soul.MUSIC,Formula.FROST);
+  assert Soul.allowed(Soul.MUSIC,Formula.CHORD);
+  for(var soul:Soul.values())for(var f:Formula.values()){
+    if(Soul.allowed(soul,f))assert Soul.aligned(soul,f);
+    var r=new CompoundTag();
+    r.putIntArray("writer",new int[]{1,2,3,4});r.putInt("paid",f.cost);
+    r.putString("word",soul.name());r.putString("formula",f.name());
+    assert Soul.authorises(r,f)==Soul.allowed(soul,f);
+    r.putInt("paid",f.cost-1);assert !Soul.authorises(r,f);
+  }
+  var ledger=new CompoundTag();
+  var seal=new CompoundTag();seal.putIntArray("writer",new int[]{1,2,3,4});seal.putString("word","STILLNESS");
+  seal.putString("formula","FROST");seal.putInt("paid",24);
+  ledger.put("id",seal);ledger=ledger.copy();
+  assert Soul.authorises(ledger.getCompoundOrEmpty("id"),Formula.FROST);
+  ledger.remove("id");assert !Soul.authorises(ledger.getCompoundOrEmpty("id"),Formula.FROST);
+  for(int mask=1;mask<128;mask++)for(int page=0;page<7;page++){
+   int i=(page+1)%7;
+   while((mask&(1<<i))==0)i=(i+1)%7;
+   assert Formula.next(mask,page).ordinal()==i;
+  }
+  int packed=0;
+  for(int i=0;i<11;i++)packed|=(1+i%5)<<(3*i);
+  for(int i=0;i<11;i++)assert ((packed>>>(3*i))&7)==1+i%5;
+  Random rng=new Random(93);int passed=0;
+  for(int i=0;i<Glyph.lines.length;i++){
+    var shape=Glyph.guide(i);var exact=Glyph.pack(shape);
+    for(int j=0;j<Glyph.lines.length;j++)assert Glyph.matches(j,exact)==(i==j):i+"/"+j;
+    assert !Glyph.matches(i,Glyph.pack(shape.reversed())):i;
+    assert !Glyph.matches(i,new int[6]);
+    assert !Glyph.matches(i,Glyph.pack(shape.subList(0,shape.size()/2)));
+    for(int attempt=0;attempt<100;attempt++){
+      var trace=new ArrayList<Glyph.P>();
+      for(int k=1;k<shape.size();k++){
+        var p=shape.get(k-1);var q=shape.get(k);
+        for(int j=0;j<p.dist(q)/5;j++){
+          var at=p.along(q,5*j/p.dist(q));
+          trace.add(new Glyph.P(at.x()+rng.nextDouble(-2,2),at.y()+rng.nextDouble(-2,2)));
+        }
+      }
+      trace.add(shape.getLast());
+      if(Glyph.matches(i,Glyph.pack(trace)))passed++;
+    }
+  }
+  var overflow=new CompoundTag();Tao.migrate(overflow,0);
+  assert Tao.kill(overflow,100)==100 && Tao.current(overflow)==300;
+  int previous=Tao.current(overflow);
+  for(int i=0;i<5;i++){
+    assert Tao.settle(overflow);
+    assert Tao.current(overflow)<previous;
+    previous=Tao.current(overflow);
+  }
+  assert overflow.getIntOr("tao",0)==201;
+  int loops=0;
+  while(Tao.current(overflow)>Tao.capacity(overflow.getIntOr("tao",0)) && loops++<100){
+    Tao.settle(overflow);
+  }
+  assert loops<100 && overflow.getIntOr("tao",0)>201;
+  assert Tao.current(overflow)==overflow.getIntOr("tao",0);
+  var steady=new CompoundTag();Tao.migrate(steady,0);new Pathways.Pool(steady,0).pay(40);
+  assert Tao.kill(steady,40)==40 && steady.getIntOr("assimilation",0)==40;
+  for(int i=0;i<10;i++)Tao.settle(steady);
+  assert steady.getIntOr("tao",0)==202 && Tao.current(steady)==200;
+  var r=new CompoundTag();
+  assert Ambient.draw(r,0,1000)==160 && Ambient.density(r,0)==0;
+  assert Ambient.draw(r,199,4)==0 && Ambient.draw(r,200,4)==1;
+  assert Ambient.density(r,400)==1;
+  assert Ambient.density(r.copy(),40000)==160;
+  assert Body.valid(2,0,200)&&!Body.valid(0x12,0,200)&&!Body.valid(2,1,200);
+  assert Body.rank(2,1)==0 && Body.used(2)==2;
+  assert !Body.valid(0xb,0,10000) && !Body.valid(11<<28,0,10000);
+  assert Body.healthBonus(200)==0&&Body.healthBonus(300)==2;
+  int all=0;
+  for(int i=0;i<6;i++)all=Circuits.replace(all,i,Circuits.cap(i));
+  assert Circuits.valid(all)&&Circuits.used(all)*5==200;
+  assert !Circuits.valid(Circuits.replace(all,1,7));
+  assert !Circuits.allocation(2,0,1,200);
+  assert Circuits.allocation(1,0,1,200);
+  assert Circuits.allocation(0,0,all,10000);
+  assert Body.valid(10<<28,0,10000);
+  assert Resistance.tier(499)==0 && Resistance.tier(500)==1;
+  assert Resistance.tier(250000)==5&&Resistance.tier(Integer.MAX_VALUE)==5;
+  assert Resistance.multiplier(250000,false)==.5f && Resistance.multiplier(0,true)==0f;
+  assert Resistance.next(500)==2500;
+  var host=new CompoundTag();Tao.migrate(host,0);assert Cultivation.init(host);
+  assert !Cultivation.monarch(host)&&Cultivation.manaMax(host)==0&&Cultivation.staminaMax(host)==40;
+  assert !Cultivation.convert(host,1)&&!Cultivation.invest(host,0,0,1);
+  host.putInt("naturalPP",100);
+  assert Cultivation.invest(host,1,1,0); // natural physical rank + Stride
+  assert !Cultivation.invest(host,0,1,0)&&!Cultivation.invest(host,1,0,0);
+  assert Cultivation.join(host)&&!Cultivation.join(host);
+  assert Cultivation.convert(host,20);
+  assert Tao.capacity(host.getIntOr("tao",0))==180&&Tao.current(host)==180;
+  assert Cultivation.workers(host)==200&&Cultivation.manaMax(host)==200&&Cultivation.mana(host)==0;
+  assert !Cultivation.convert(host,180);
+  assert Cultivation.fuse(host,50)&&Cultivation.workers(host)==150;
+  assert Cultivation.invest(host,2,1,1);
+  assert Cultivation.workers(host)==100&&Cultivation.fused(host)==50;
+  assert !Cultivation.invest(host,1,1,1)&&!Cultivation.invest(host,2,1,0);
+  assert !Cultivation.fuse(host,101)&&!Cultivation.payMana(host,1);
+  host.putInt("manaBalance",100);assert Cultivation.payMana(host,20)&&Cultivation.mana(host)==80;
+  int oldStamina=Cultivation.stamina(host);assert Cultivation.payStamina(host,10);
+  assert Cultivation.stamina(host)==oldStamina-10;
+  assert Cultivation.sever(host)&&!Cultivation.monarch(host);
+  assert host.getIntOr("body",0)==1&&host.getIntOr("allocation",0)==1&&host.getIntOr("circuits",0)==0;
+  assert Cultivation.natural(host)==100&&Cultivation.fused(host)==0&&Cultivation.workers(host)==0;
+  assert Tao.capacity(host.getIntOr("tao",0))==180; // burned capacity never refunded
+  var foreign=new CompoundTag();foreign.putIntArray("writer",new int[]{1,2,3,4});
+  foreign.putString("word","MUSIC");foreign.putString("formula","FROST");foreign.putInt("paid",Formula.FROST.cost);
+  assert !Soul.authorises(foreign,Formula.FROST);
+  foreign.putString("source","magika");assert Soul.authorises(foreign,Formula.FROST);
+  var ordinary=new CompoundTag();Tao.migrate(ordinary,0);Cultivation.init(ordinary);
+  assert !Cultivation.enforce(ordinary,false)&&!Cultivation.monarch(ordinary);
+  assert Cultivation.enforce(ordinary,true)&&Cultivation.monarch(ordinary)&&Soul.read(ordinary)!=null;
+  assert !Cultivation.enforce(ordinary,true)&&!Cultivation.shatter(ordinary); // no voluntary bypass
+  assert Cultivation.convert(ordinary,10);
+  assert ordinary.getIntOr("tao",0)==190&&ordinary.getIntOr("workers",0)==100;
+  assert Cultivation.sever(ordinary)&&Cultivation.destroyed(ordinary);
+  assert !Cultivation.enforce(ordinary,true)&&!Cultivation.join(ordinary);
+  var blocked=new CompoundTag();Tao.migrate(blocked,0);Cultivation.init(blocked);
+  blocked.putString("word","MUSIC");blocked.putString("monarchPolicy","BLOCKED");
+  assert !Cultivation.enforce(blocked,true)&&!Cultivation.monarch(blocked)&&!Cultivation.join(blocked);
+  var special=new CompoundTag();Tao.migrate(special,0);Cultivation.init(special);
+  special.putString("word","MUSIC");special.putString("monarchPolicy","DESTROYABLE");
+  assert Cultivation.enforce(special,true)&&Cultivation.shatter(special);
+  assert !Cultivation.enforce(special,true)&&Cultivation.destroyed(special)&&!Cultivation.monarch(special);
+  special.putInt("naturalPP",500);special.putInt("exposure_FIRE",700);
+  var reset=AdminCore.resetData(special,false,123);
+  assert reset.getIntOr("tao",0)==200&&Cultivation.natural(reset)==0&&!reset.contains("exposure_FIRE");
+  assert Soul.read(reset)==Soul.MUSIC&&Cultivation.destroyed(reset)&&Cultivation.policy(reset)==Cultivation.MonarchPolicy.DESTROYABLE;
+  assert !Cultivation.enforce(reset,true);
+  var reroll=AdminCore.resetData(special,true,123);
+  assert Soul.read(reroll)!=Soul.MUSIC&&!Cultivation.destroyed(reroll)&&Cultivation.policy(reroll)==Cultivation.MonarchPolicy.STANDARD;
+  assert Cultivation.enforce(reroll,true)&&Cultivation.workers(reroll)==0&&Cultivation.natural(reroll)==0;
+  var registry=WordRegistry.DATA;
+  assert registry.words().size()>=108&&registry.rollingPool().size()>=7&&registry.abilities().size()>=22;
+  assert Soul.byName("CREATE")!=null&&!Soul.byName("CREATE").definition.rollable();
+  assert Soul.byName("BURN").definition.meaning().contains("not transformation");
+  assert Soul.byName("TRANSFER").definition.owner().equals("Mahō");
+  assert Soul.byName("PROMOTE")==null;
+  for(var w:registry.words().values())if(!w.status().equals("prototype"))assert !w.rollable();
+  var identity=new CompoundTag();identity.putString("word","KINDLE");
+  assert Soul.stage(identity)==WordRegistry.Stage.LATENT;
+  assert Soul.KINDLE.displayId(identity)<0&&Soul.uiLabel(Soul.KINDLE.displayId(identity)).equals("Hidden Word / Fire");
+  identity.putString("wordStage","TRUE_SOUL");
+  assert Soul.KINDLE.displayId(identity)==Soul.KINDLE.id()&&Soul.uiLabel(Soul.KINDLE.displayId(identity)).contains("KINDLE");
+  assert Soul.KINDLE.canExpress(identity)&&!Soul.allowed(Soul.KINDLE,Formula.FROST);
+  assert WordRegistry.spellEnabled(Formula.FROST)&&Soul.aligned(Soul.STILLNESS,Formula.FROST)&&!Soul.aligned(Soul.KINDLE,Formula.FROST);
+  assert !WordRegistry.nativeAllowed(Soul.byName("CREATE").definition,registry.abilities().get("authority_create"),WordRegistry.Stage.ENLIGHTENED);
+  var unresolved=new CompoundTag();unresolved.putString("word","FUTURE_WORD");
+  assert Soul.assign(unresolved).name().equals("UNKNOWN")&&unresolved.getStringOr("word","").equals("FUTURE_WORD");
+  assert AdminCore.resetData(unresolved,false,0).getStringOr("word","").equals("FUTURE_WORD");
+  var bad=new WordRegistry.Word(99999,"BAD","prototype","","bad","Fire",List.of("fire"),true,"STANDARD",List.of("native_frost"),"native_frost");
+  var ws=new ArrayList<>(registry.words().values());ws.add(bad);
+  try {WordRegistry.validate(ws.toArray(WordRegistry.Word[]::new),registry.abilities().values().toArray(WordRegistry.Ability[]::new));throw new AssertionError("wrong elemental link accepted");}
+  catch(IllegalStateException expected){}
+  ws.removeLast();ws.add(registry.words().get("KINDLE"));
+  try {WordRegistry.validate(ws.toArray(WordRegistry.Word[]::new),registry.abilities().values().toArray(WordRegistry.Ability[]::new));throw new AssertionError("duplicate identity accepted");}
+  catch(IllegalStateException expected){}
+  System.out.println("108 Word records, 22 ability descriptors, stable identity, concealed Word, affinity validation and authority isolation OK.");
+  System.out.println("Forced attachment, blocked and destroyable policy, permanent loss, progression reset and different Word reroll OK.");
+  System.out.println("Permanent Tao conversion, native and bound investments, separate reserves, severance, external seals OK.");
+  System.out.println("200 circuits and resistance caps OK.");
+  System.out.println("Overflow settles, capacity adapts, ambient reservoir conserves transfers and attributes share budget.");
+  System.out.println("Tao migration, 330 allocation cases, 49 affinity pairs, seals, 889 page selections, 18 patterns OK. Jitter accepted "+passed+"/1800.");
+  assert passed>=1750;
+ }
+}

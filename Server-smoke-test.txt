@@ -1,0 +1,11 @@
+		Eternia 0.10 (eternia)
+		Minecraft 26.3 (minecraft)
+		NeoForge 26.3.0.119 (neoforge)
+[21:09:55] [Worker-Main-4/INFO] [minecraft/AdvancementTree]: Loaded 1875 advancements
+[21:10:01] [Server thread/INFO] [minecraft/DedicatedServer]: Done (4.418s)! For help, type "help"
+[21:10:01] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[port-test]'/minecraft:overworld
+[21:10:01] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[port-test]'/eternia_dungeons:dungeon
+[21:10:01] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[port-test]'/eternia_dungeons:labyrinth
+[21:10:01] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[port-test]'/minecraft:the_end
+[21:10:01] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[port-test]'/minecraft:the_nether
+[21:10:01] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler

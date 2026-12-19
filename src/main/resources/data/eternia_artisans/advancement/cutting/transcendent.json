@@ -1,0 +1,42 @@
+{
+  "display": {
+    "title": {
+      "text": "How Did You Even Do That..."
+    },
+    "description": {
+      "text": "Cut a Transcendent crystal to 100% yield."
+    },
+    "icon": {
+      "id": "eternia_artisans:gem",
+      "count": 1,
+      "components": {
+        "minecraft:custom_model_data": {
+          "floats": [
+            63
+          ]
+        }
+      }
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "perfect": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "perfect"
+    ]
+  ],
+  "rewards": {
+    "experience": 500,
+    "loot": [
+      "eternia_artisans:cutting/transcendent"
+    ]
+  },
+  "parent": "eternia_artisans:cutting/first"
+}

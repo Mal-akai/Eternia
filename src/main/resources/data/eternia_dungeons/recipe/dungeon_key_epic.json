@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "key": {
+    "A": "minecraft:echo_shard",
+    "B": "eternia_dungeons:dungeon_key_rare"
+  },
+  "result": {
+    "id": "eternia_dungeons:dungeon_key_epic",
+    "count": 1
+  }
+}

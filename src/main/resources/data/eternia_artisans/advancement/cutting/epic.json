@@ -1,0 +1,42 @@
+{
+  "display": {
+    "title": {
+      "text": "Violet Precision"
+    },
+    "description": {
+      "text": "Cut a Epic crystal to 100% yield."
+    },
+    "icon": {
+      "id": "eternia_artisans:gem",
+      "count": 1,
+      "components": {
+        "minecraft:custom_model_data": {
+          "floats": [
+            36
+          ]
+        }
+      }
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "perfect": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "perfect"
+    ]
+  ],
+  "rewards": {
+    "experience": 100,
+    "loot": [
+      "eternia_artisans:cutting/epic"
+    ]
+  },
+  "parent": "eternia_artisans:cutting/first"
+}

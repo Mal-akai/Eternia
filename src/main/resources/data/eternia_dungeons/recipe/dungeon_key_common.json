@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "key": {
+    "A": "minecraft:iron_ingot",
+    "B": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "eternia_dungeons:dungeon_key_common",
+    "count": 1
+  }
+}

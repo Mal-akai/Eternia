@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/grindstone",
+  "textures": {
+    "leg": "minecraft:block/polished_blackstone",
+    "pivot": "minecraft:block/copper_block",
+    "round": "eternia_artisans:block/diamond_rim",
+    "side": "eternia_artisans:block/obsidian_wheel",
+    "particle": "minecraft:block/obsidian"
+  }
+}

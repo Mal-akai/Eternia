@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eternia_artisans:item/cuts/gem_13"
+  }
+}

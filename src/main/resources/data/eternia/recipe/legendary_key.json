@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "MGM",
+    " K "
+  ],
+  "key": {
+    "M": "minecraft:netherite_ingot",
+    "G": {
+      "tier": 4,
+      "neoforge:ingredient_type": "eternia_artisans:cut_gem"
+    },
+    "K": "eternia_dungeons:dungeon_key_epic"
+  },
+  "result": {
+    "id": "eternia_dungeons:dungeon_key_legendary",
+    "count": 1
+  }
+}

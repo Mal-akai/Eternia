@@ -1,0 +1,24 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.dragon.idle": {
+      "loop": true, "animation_length": 2.0,
+      "bones": {
+        "neck": {"rotation": {"0.0": [0, 0, 0], "1.0": [-4, 0, 0], "2.0": [0, 0, 0]}},
+        "tail1": {"rotation": {"0.0": [0, -6, 0], "1.0": [0, 6, 0], "2.0": [0, -6, 0]}}
+      }
+    },
+    "animation.dragon.bite": {
+      "loop": false, "animation_length": 1.0,
+      "bones": {
+        "neck": {"rotation": {"0.0": [0, 0, 0], "0.2": [-25, 0, 0], "0.35": [30, 0, 0], "1.0": [0, 0, 0]}, "position": {"0.0": [0, 0, 0], "0.35": [0, 0, -3], "1.0": [0, 0, 0]}},
+        "lowerjaw": {"rotation": {"0.0": [0, 0, 0], "0.2": [35, 0, 0], "0.35": [0, 0, 0]}},
+        "head": {"scale": {"0.0": [1, 1, 1], "0.35": [1.05], "1.0": [1, 1, 1]}}
+      }
+    },
+    "animation.dragon.roar": {
+      "loop": "hold_on_last_frame", "animation_length": 1.5,
+      "bones": {"head": {"rotation": [-15, 0, 0]}, "lowerjaw": {"rotation": {"0.0": {"post": [0, 0, 0]}, "0.5": {"pre": [40, 0, 0], "post": [40, 0, 0]}}}}
+    }
+  }
+}

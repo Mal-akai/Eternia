@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "MGM",
+    " K "
+  ],
+  "key": {
+    "M": "minecraft:diamond",
+    "G": {
+      "tier": 2,
+      "neoforge:ingredient_type": "eternia_artisans:cut_gem"
+    },
+    "K": "eternia_dungeons:dungeon_key_uncommon"
+  },
+  "result": {
+    "id": "eternia_dungeons:dungeon_key_rare",
+    "count": 1
+  }
+}

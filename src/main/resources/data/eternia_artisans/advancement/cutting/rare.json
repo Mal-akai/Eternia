@@ -1,0 +1,42 @@
+{
+  "display": {
+    "title": {
+      "text": "Blue Fire"
+    },
+    "description": {
+      "text": "Cut a Rare crystal to 100% yield."
+    },
+    "icon": {
+      "id": "eternia_artisans:gem",
+      "count": 1,
+      "components": {
+        "minecraft:custom_model_data": {
+          "floats": [
+            27
+          ]
+        }
+      }
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "perfect": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "perfect"
+    ]
+  ],
+  "rewards": {
+    "experience": 75,
+    "loot": [
+      "eternia_artisans:cutting/rare"
+    ]
+  },
+  "parent": "eternia_artisans:cutting/first"
+}

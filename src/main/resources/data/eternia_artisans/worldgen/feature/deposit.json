@@ -1,0 +1,152 @@
+{
+  "type": "minecraft:random_selector",
+  "features": [
+    {
+      "feature": {
+        "placement": [],
+        "feature": {
+          "type": "minecraft:ore",
+          "size": 3,
+          "discard_chance_on_air_exposure": 0.0,
+          "targets": [
+            {
+              "target": {
+                "predicate_type": "minecraft:tag_match",
+                "tag": "minecraft:deepslate_ore_replaceables"
+              },
+              "state": {
+                "id": "eternia_artisans:deposit",
+                "properties": {
+                  "vein": "0"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "chance": 0.5
+    },
+    {
+      "feature": {
+        "placement": [],
+        "feature": {
+          "type": "minecraft:ore",
+          "size": 3,
+          "discard_chance_on_air_exposure": 0.0,
+          "targets": [
+            {
+              "target": {
+                "predicate_type": "minecraft:tag_match",
+                "tag": "minecraft:deepslate_ore_replaceables"
+              },
+              "state": {
+                "id": "eternia_artisans:deposit",
+                "properties": {
+                  "vein": "1"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "chance": 0.6
+    },
+    {
+      "feature": {
+        "placement": [],
+        "feature": {
+          "type": "minecraft:ore",
+          "size": 3,
+          "discard_chance_on_air_exposure": 0.0,
+          "targets": [
+            {
+              "target": {
+                "predicate_type": "minecraft:tag_match",
+                "tag": "minecraft:deepslate_ore_replaceables"
+              },
+              "state": {
+                "id": "eternia_artisans:deposit",
+                "properties": {
+                  "vein": "2"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "chance": 0.7
+    },
+    {
+      "feature": {
+        "placement": [],
+        "feature": {
+          "type": "minecraft:ore",
+          "size": 3,
+          "discard_chance_on_air_exposure": 0.0,
+          "targets": [
+            {
+              "target": {
+                "predicate_type": "minecraft:tag_match",
+                "tag": "minecraft:deepslate_ore_replaceables"
+              },
+              "state": {
+                "id": "eternia_artisans:deposit",
+                "properties": {
+                  "vein": "3"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "chance": 0.8333333333333334
+    },
+    {
+      "feature": {
+        "placement": [],
+        "feature": {
+          "type": "minecraft:ore",
+          "size": 3,
+          "discard_chance_on_air_exposure": 0.0,
+          "targets": [
+            {
+              "target": {
+                "predicate_type": "minecraft:tag_match",
+                "tag": "minecraft:deepslate_ore_replaceables"
+              },
+              "state": {
+                "id": "eternia_artisans:deposit",
+                "properties": {
+                  "vein": "4"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "chance": 0.9
+    }
+  ],
+  "default": {
+    "placement": [],
+    "feature": {
+      "type": "minecraft:ore",
+      "size": 3,
+      "discard_chance_on_air_exposure": 0.0,
+      "targets": [
+        {
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "minecraft:deepslate_ore_replaceables"
+          },
+          "state": {
+            "id": "eternia_artisans:deposit",
+            "properties": {
+              "vein": "5"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

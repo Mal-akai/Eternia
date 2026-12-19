@@ -1,0 +1,41 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "entries": [
+      {
+        "threshold": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "eternia_dungeons:item/dungeon_key_legendary_crypt"
+        }
+      },
+      {
+        "threshold": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "eternia_dungeons:item/dungeon_key_legendary_ossuary"
+        }
+      },
+      {
+        "threshold": 3,
+        "model": {
+          "type": "minecraft:model",
+          "model": "eternia_dungeons:item/dungeon_key_legendary_webbed_depths"
+        }
+      },
+      {
+        "threshold": 4,
+        "model": {
+          "type": "minecraft:model",
+          "model": "eternia_dungeons:item/dungeon_key_legendary_lush_grotto"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "eternia_dungeons:item/dungeon_key_legendary"
+    }
+  }
+}

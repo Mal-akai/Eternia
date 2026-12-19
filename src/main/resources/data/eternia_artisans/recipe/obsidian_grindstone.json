@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "DGD",
+    "OBO"
+  ],
+  "key": {
+    "D": "eternia_artisans:diamond_dust",
+    "G": "minecraft:grindstone",
+    "O": "minecraft:obsidian",
+    "B": "minecraft:polished_blackstone"
+  },
+  "result": {
+    "id": "eternia_artisans:obsidian_grindstone",
+    "count": 1
+  }
+}

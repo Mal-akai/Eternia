@@ -1,0 +1,32 @@
+{
+  "display": {
+    "title": {
+      "text": "First Flawless Cut"
+    },
+    "description": {
+      "text": "Finish a crystal of any rarity at 100% yield."
+    },
+    "icon": {
+      "id": "eternia_artisans:obsidian_grindstone",
+      "count": 1
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png"
+  },
+  "criteria": {
+    "perfect": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "perfect"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

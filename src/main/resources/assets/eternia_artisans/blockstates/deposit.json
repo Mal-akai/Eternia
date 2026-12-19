@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "vein=0": {
+      "model": "eternia_artisans:block/vein_0"
+    },
+    "vein=1": {
+      "model": "eternia_artisans:block/vein_1"
+    },
+    "vein=2": {
+      "model": "eternia_artisans:block/vein_2"
+    },
+    "vein=3": {
+      "model": "eternia_artisans:block/vein_3"
+    },
+    "vein=4": {
+      "model": "eternia_artisans:block/vein_4"
+    },
+    "vein=5": {
+      "model": "eternia_artisans:block/vein_5"
+    },
+    "vein=6": {
+      "model": "eternia_artisans:block/vein_6"
+    },
+    "vein=7": {
+      "model": "eternia_artisans:block/deposit"
+    }
+  }
+}

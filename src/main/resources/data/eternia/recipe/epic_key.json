@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "MGM",
+    " K "
+  ],
+  "key": {
+    "M": "minecraft:echo_shard",
+    "G": {
+      "tier": 3,
+      "neoforge:ingredient_type": "eternia_artisans:cut_gem"
+    },
+    "K": "eternia_dungeons:dungeon_key_rare"
+  },
+  "result": {
+    "id": "eternia_dungeons:dungeon_key_epic",
+    "count": 1
+  }
+}

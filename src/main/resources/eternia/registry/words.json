@@ -1,0 +1,1655 @@
+[
+  {
+    "id": 0,
+    "key": "KINDLE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Ignite local flame",
+    "affinity": "Fire",
+    "domains": [
+      "fire",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_ember"
+    ],
+    "primaryNative": "native_ember"
+  },
+  {
+    "id": 1,
+    "key": "BREATH",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Sustain breath in water",
+    "affinity": "Water",
+    "domains": [
+      "water",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_tide"
+    ],
+    "primaryNative": "native_tide"
+  },
+  {
+    "id": 2,
+    "key": "SHELTER",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Reinforce the body with earth",
+    "affinity": "Earth",
+    "domains": [
+      "earth",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
+  },
+  {
+    "id": 3,
+    "key": "MOTION",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Propel movement",
+    "affinity": "Air",
+    "domains": [
+      "air",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
+  },
+  {
+    "id": 4,
+    "key": "REVELATION",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Reveal surroundings",
+    "affinity": "Light",
+    "domains": [
+      "light",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_lamp"
+    ],
+    "primaryNative": "native_lamp"
+  },
+  {
+    "id": 5,
+    "key": "STILLNESS",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Chill and hinder",
+    "affinity": "Ice",
+    "domains": [
+      "ice",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_frost"
+    ],
+    "primaryNative": "native_frost"
+  },
+  {
+    "id": 6,
+    "key": "MUSIC",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Emit a sound pulse",
+    "affinity": "Sound",
+    "domains": [
+      "sound",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_chord"
+    ],
+    "primaryNative": "native_chord"
+  },
+  {
+    "id": 100,
+    "key": "CREATE",
+    "status": "confirmed",
+    "owner": "The One (divine name Adam); distinct from human Adam",
+    "meaning": "Creation; I create ___. The One\u2019s complete authority is not an ordinary player skill.",
+    "affinity": "Unknown",
+    "domains": [
+      "creation"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "authority_create"
+    ],
+    "primaryNative": ""
+  },
+  {
+    "id": 101,
+    "key": "ERASE",
+    "status": "historical",
+    "owner": "Darkness",
+    "meaning": "Removal or deletion; distinguish destruction from deletion of existence.",
+    "affinity": "Unknown",
+    "domains": [
+      "removal"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 102,
+    "key": "REVISE",
+    "status": "confirmed",
+    "owner": "Retconatron",
+    "meaning": "Revision is the confirmed Word; exact gameplay scope is not established.",
+    "affinity": "Unknown",
+    "domains": [
+      "revision"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 103,
+    "key": "OVERCOME",
+    "status": "confirmed",
+    "owner": "Adam (human)",
+    "meaning": "Surmount an obstacle; not blanket immunity or guaranteed victory.",
+    "affinity": "Unknown",
+    "domains": [
+      "adaptation"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 104,
+    "key": "NURTURE",
+    "status": "confirmed",
+    "owner": "Eve",
+    "meaning": "Support growth or development.",
+    "affinity": "Unknown",
+    "domains": [
+      "life"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 105,
+    "key": "SIMULATE",
+    "status": "historical",
+    "owner": "Enos",
+    "meaning": "Represent or model an existing phenomenon; not automatic creation.",
+    "affinity": "Unknown",
+    "domains": [
+      "modeling"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 106,
+    "key": "FLOURISH",
+    "status": "historical",
+    "owner": "Elizabeth",
+    "meaning": "Thrive or develop successfully.",
+    "affinity": "Unknown",
+    "domains": [
+      "life"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 107,
+    "key": "SPACE",
+    "status": "historical",
+    "owner": "Apotheosis",
+    "meaning": "Spatial relations and volume.",
+    "affinity": "Unknown",
+    "domains": [
+      "space"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 108,
+    "key": "MOMENT",
+    "status": "historical",
+    "owner": "Chronos",
+    "meaning": "A bounded instant or interval.",
+    "affinity": "Unknown",
+    "domains": [
+      "time"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 109,
+    "key": "DISCERN",
+    "status": "historical",
+    "owner": "Lilith",
+    "meaning": "Recognize distinctions or observe truth.",
+    "affinity": "Unknown",
+    "domains": [
+      "perception"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 110,
+    "key": "DESTROY",
+    "status": "confirmed",
+    "owner": "Original Cain",
+    "meaning": "Ruin or end the integrity of a target.",
+    "affinity": "Unknown",
+    "domains": [
+      "destruction"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 111,
+    "key": "UNDERSTAND",
+    "status": "historical",
+    "owner": "Abel",
+    "meaning": "Comprehend meaning or mechanism.",
+    "affinity": "Unknown",
+    "domains": [
+      "cognition"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 112,
+    "key": "HOLD",
+    "status": "historical",
+    "owner": "Atlas",
+    "meaning": "Retain or restrain.",
+    "affinity": "Unknown",
+    "domains": [
+      "restraint"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 113,
+    "key": "ANCHOR",
+    "status": "historical",
+    "owner": "Mathias",
+    "meaning": "Fix something relative to a reference.",
+    "affinity": "Unknown",
+    "domains": [
+      "stability"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 114,
+    "key": "PERSEVERE",
+    "status": "historical",
+    "owner": "Perseus",
+    "meaning": "Continue despite adversity.",
+    "affinity": "Unknown",
+    "domains": [
+      "endurance"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 115,
+    "key": "DEFY",
+    "status": "confirmed",
+    "owner": "Theseus",
+    "meaning": "Resist an imposed command or limitation.",
+    "affinity": "Unknown",
+    "domains": [
+      "opposition"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 116,
+    "key": "BREAK",
+    "status": "confirmed",
+    "owner": "Origin Ketsu / usual Ketsu incarnations",
+    "meaning": "BREAK is confirmed. Precise conceptual operations, limits and costs require approval.",
+    "affinity": "Unknown",
+    "domains": [
+      "breaking"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "authority_break"
+    ],
+    "primaryNative": ""
+  },
+  {
+    "id": 117,
+    "key": "SHATTER",
+    "status": "historical",
+    "owner": "Cain Ketsu",
+    "meaning": "Break into fragments; do not assume Monarch destruction.",
+    "affinity": "Unknown",
+    "domains": [
+      "breaking"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 118,
+    "key": "FREEDOM",
+    "status": "confirmed",
+    "owner": "Fatebreaker Ketsu",
+    "meaning": "Absence of restraint or confinement.",
+    "affinity": "Unknown",
+    "domains": [
+      "freedom"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 119,
+    "key": "IGNITE",
+    "status": "confirmed",
+    "owner": "Sol / Helios",
+    "meaning": "Confirmed to generate fire; distinguish generating fire from manipulating existing fire.",
+    "affinity": "Unknown",
+    "domains": [
+      "fire"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 120,
+    "key": "FIRE",
+    "status": "confirmed",
+    "owner": "Prometheus",
+    "meaning": "Prometheus controls existing fire and maintains the Sun; distinguish this from Sol/Helios generating fire through IGNITE.",
+    "affinity": "Unknown",
+    "domains": [
+      "fire"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 121,
+    "key": "COMBUST",
+    "status": "historical",
+    "owner": "Solaris Prometheus",
+    "meaning": "Undergo burning; distinguish ignition from sustained burning.",
+    "affinity": "Unknown",
+    "domains": [
+      "fire"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 122,
+    "key": "SCORCH",
+    "status": "historical",
+    "owner": "Solaron",
+    "meaning": "Damage or mark by heat.",
+    "affinity": "Unknown",
+    "domains": [
+      "fire"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 123,
+    "key": "BURN",
+    "status": "confirmed",
+    "owner": "Orpheus",
+    "meaning": "Destruction through burning, as collectively understood; not transformation or creation.",
+    "affinity": "Unknown",
+    "domains": [
+      "fire"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "authority_burn"
+    ],
+    "primaryNative": ""
+  },
+  {
+    "id": 124,
+    "key": "ENLIGHTEN",
+    "status": "confirmed",
+    "owner": "Arthur Pendragon",
+    "meaning": "Provide understanding or illumination; conceptual and visual readings differ.",
+    "affinity": "Unknown",
+    "domains": [
+      "cognition"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 125,
+    "key": "ILLUMINATE",
+    "status": "historical",
+    "owner": "Raphael Pendragon",
+    "meaning": "Make something visible or clear.",
+    "affinity": "Unknown",
+    "domains": [
+      "light"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 126,
+    "key": "OBSCURE",
+    "status": "confirmed",
+    "owner": "Uriel Pendragon",
+    "meaning": "Hide or render unclear.",
+    "affinity": "Unknown",
+    "domains": [
+      "concealment"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 127,
+    "key": "POWER",
+    "status": "confirmed",
+    "owner": "Arthur Morgan",
+    "meaning": "Confirmed Word assignment; exact interpretation requires definition.",
+    "affinity": "Unknown",
+    "domains": [
+      "power"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 128,
+    "key": "CONFUSE",
+    "status": "confirmed",
+    "owner": "Alfred Morgan",
+    "meaning": "Confirmed Word assignment; implementation scope requires definition.",
+    "affinity": "Unknown",
+    "domains": [
+      "cognition"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 129,
+    "key": "REPLICATE",
+    "status": "confirmed",
+    "owner": "Merlin",
+    "meaning": "Confirmed Word assignment; scope, cost and limits require definition.",
+    "affinity": "Unknown",
+    "domains": [
+      "replication"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "authority_replicate"
+    ],
+    "primaryNative": ""
+  },
+  {
+    "id": 130,
+    "key": "TRANSFER",
+    "status": "confirmed",
+    "owner": "Mah\u014d",
+    "meaning": "Move a defined property or resource between holders.",
+    "affinity": "Unknown",
+    "domains": [
+      "transfer"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 131,
+    "key": "ACTUALIZE",
+    "status": "historical",
+    "owner": "Jinrui",
+    "meaning": "Make a possibility actual; scope unconfirmed.",
+    "affinity": "Unknown",
+    "domains": [
+      "actualization"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 132,
+    "key": "REVERSE",
+    "status": "historical",
+    "owner": "Baba Yaga",
+    "meaning": "Change direction or order; do not equate with time travel.",
+    "affinity": "Unknown",
+    "domains": [
+      "reversal"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 133,
+    "key": "INVERSE",
+    "status": "confirmed",
+    "owner": "Abaddon",
+    "meaning": "Reverse relation or operation; distinguish from REVERSE.",
+    "affinity": "Unknown",
+    "domains": [
+      "reversal"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 134,
+    "key": "CHRONATE",
+    "status": "confirmed",
+    "owner": "Julius Chronos",
+    "meaning": "Julius\u2019s self-made Word; definition and operations require original author clarification.",
+    "affinity": "Unknown",
+    "domains": [
+      "time"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 135,
+    "key": "FUSE",
+    "status": "confirmed",
+    "owner": "Maramusa Masamune",
+    "meaning": "Fusion is confirmed; preserves the distinct implications of fusion rather than unrestricted copying.",
+    "affinity": "Unknown",
+    "domains": [
+      "fusion"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "authority_fuse"
+    ],
+    "primaryNative": ""
+  },
+  {
+    "id": 136,
+    "key": "DEVOUR",
+    "status": "confirmed",
+    "owner": "Noxys",
+    "meaning": "Confirmed Word assignment; mechanical consumption limits remain to be authored.",
+    "affinity": "Unknown",
+    "domains": [
+      "consumption"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "authority_devour"
+    ],
+    "primaryNative": ""
+  },
+  {
+    "id": 137,
+    "key": "CONSUME",
+    "status": "historical",
+    "owner": "Noxym",
+    "meaning": "Use up or ingest a resource; distinguish DEVOUR.",
+    "affinity": "Unknown",
+    "domains": [
+      "consumption"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 138,
+    "key": "REMEMBER",
+    "status": "confirmed",
+    "owner": "Systera",
+    "meaning": "Confirmed Word assignment; what can be remembered and acted on requires definition.",
+    "affinity": "Unknown",
+    "domains": [
+      "memory"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 139,
+    "key": "LIMITLESS",
+    "status": "confirmed",
+    "owner": "Terron",
+    "meaning": "Confirmed Word assignment; do not infer infinite gameplay stats from the word alone.",
+    "affinity": "Unknown",
+    "domains": [
+      "limits"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 140,
+    "key": "OPEN",
+    "status": "historical",
+    "owner": "Unnamed former player",
+    "meaning": "Make an entrance, passage or access available.",
+    "affinity": "Unknown",
+    "domains": [
+      "access"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1000,
+    "key": "PROTECT",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Shield or preserve a target from harm.",
+    "affinity": "Unknown",
+    "domains": [
+      "defense"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1001,
+    "key": "HEAL",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Repair damage to a living target; distinguish restoration from resurrection.",
+    "affinity": "Unknown",
+    "domains": [
+      "restoration"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1002,
+    "key": "MEND",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Repair an existing break or tear, not create missing matter without a source.",
+    "affinity": "Unknown",
+    "domains": [
+      "restoration"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1003,
+    "key": "FORTIFY",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Strengthen existing structure or defense.",
+    "affinity": "Unknown",
+    "domains": [
+      "defense"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1004,
+    "key": "WEAKEN",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Reduce a specified strength or resistance.",
+    "affinity": "Unknown",
+    "domains": [
+      "debuff"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1005,
+    "key": "SLOW",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Reduce movement or rate; not remove time.",
+    "affinity": "Unknown",
+    "domains": [
+      "motion"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1006,
+    "key": "HASTEN",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Increase the rate of a defined activity.",
+    "affinity": "Unknown",
+    "domains": [
+      "motion"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1007,
+    "key": "GUIDE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Direct a trajectory or behavior without automatic domination.",
+    "affinity": "Unknown",
+    "domains": [
+      "motion"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1008,
+    "key": "PUSH",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Apply force away from an origin.",
+    "affinity": "Unknown",
+    "domains": [
+      "force"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1009,
+    "key": "PULL",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Apply force toward an origin.",
+    "affinity": "Unknown",
+    "domains": [
+      "force"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1010,
+    "key": "LIFT",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Move a target upward against a load.",
+    "affinity": "Unknown",
+    "domains": [
+      "force"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1011,
+    "key": "BIND",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Constrain or join within defined conditions.",
+    "affinity": "Unknown",
+    "domains": [
+      "restraint"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1012,
+    "key": "SEVER",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Separate an existing connection; what qualifies is limited.",
+    "affinity": "Unknown",
+    "domains": [
+      "separation"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1013,
+    "key": "RELEASE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "End a restraint or stored state; not unrestricted creation.",
+    "affinity": "Unknown",
+    "domains": [
+      "freedom"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1014,
+    "key": "SEAL",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Close or confine a target or opening.",
+    "affinity": "Unknown",
+    "domains": [
+      "restraint"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1015,
+    "key": "HIDE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Reduce visibility or detection.",
+    "affinity": "Unknown",
+    "domains": [
+      "concealment"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1016,
+    "key": "REVEAL",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Expose information already present.",
+    "affinity": "Unknown",
+    "domains": [
+      "perception"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1017,
+    "key": "TRACE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Follow a detectable trail or pattern.",
+    "affinity": "Unknown",
+    "domains": [
+      "perception"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1018,
+    "key": "SENSE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Detect a defined class of phenomena.",
+    "affinity": "Unknown",
+    "domains": [
+      "perception"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1019,
+    "key": "LISTEN",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Attend to sound or communicated signals.",
+    "affinity": "Unknown",
+    "domains": [
+      "perception"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1020,
+    "key": "ECHO",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Repeat a received sound or pattern.",
+    "affinity": "Unknown",
+    "domains": [
+      "sound"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1021,
+    "key": "RESONATE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Reinforce vibration at a matching frequency.",
+    "affinity": "Unknown",
+    "domains": [
+      "sound"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1022,
+    "key": "FREEZE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Freeze a substance or cool within an authored domain; no automatic time stop.",
+    "affinity": "Unknown",
+    "domains": [
+      "cold"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1023,
+    "key": "THAW",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Reverse ordinary freezing.",
+    "affinity": "Unknown",
+    "domains": [
+      "heat"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1024,
+    "key": "HEAT",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Increase thermal energy from a supplied source.",
+    "affinity": "Unknown",
+    "domains": [
+      "heat"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1025,
+    "key": "COOL",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Reduce heat; account for displaced energy.",
+    "affinity": "Unknown",
+    "domains": [
+      "cold"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1026,
+    "key": "SPREAD",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Extend an existing influence or material over an area.",
+    "affinity": "Unknown",
+    "domains": [
+      "distribution"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1027,
+    "key": "GATHER",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Concentrate available entities or material.",
+    "affinity": "Unknown",
+    "domains": [
+      "distribution"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1028,
+    "key": "SHAPE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Alter the form of existing matter or energy.",
+    "affinity": "Unknown",
+    "domains": [
+      "formation"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1029,
+    "key": "MOLD",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Shape susceptible material.",
+    "affinity": "Unknown",
+    "domains": [
+      "formation"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1030,
+    "key": "WEAVE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Join strands or patterns into a structure.",
+    "affinity": "Unknown",
+    "domains": [
+      "formation"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1031,
+    "key": "CARVE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Remove material to produce a shape.",
+    "affinity": "Unknown",
+    "domains": [
+      "formation"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1032,
+    "key": "TEMPER",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Improve resilience by controlled treatment.",
+    "affinity": "Unknown",
+    "domains": [
+      "development"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1033,
+    "key": "GROW",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Develop an existing organism or structure.",
+    "affinity": "Unknown",
+    "domains": [
+      "development"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1034,
+    "key": "SHRINK",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Reduce size within a defined domain.",
+    "affinity": "Unknown",
+    "domains": [
+      "scale"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1035,
+    "key": "ADAPT",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Change in response to a specific environment or exposure.",
+    "affinity": "Unknown",
+    "domains": [
+      "adaptation"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1036,
+    "key": "ENDURE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Withstand a continuing condition.",
+    "affinity": "Unknown",
+    "domains": [
+      "endurance"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1037,
+    "key": "GUARD",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Maintain protection against a defined threat.",
+    "affinity": "Unknown",
+    "domains": [
+      "defense"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1038,
+    "key": "REFLECT",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Redirect a specified incoming influence.",
+    "affinity": "Unknown",
+    "domains": [
+      "reflection"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1039,
+    "key": "ABSORB",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Take in available energy or matter within capacity.",
+    "affinity": "Unknown",
+    "domains": [
+      "consumption"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1040,
+    "key": "EMIT",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Release energy or material from a supplied source.",
+    "affinity": "Unknown",
+    "domains": [
+      "emission"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1041,
+    "key": "CONDENSE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Concentrate existing material or energy.",
+    "affinity": "Unknown",
+    "domains": [
+      "energy"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1042,
+    "key": "DISPERSE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Spread or dissipate an existing concentration.",
+    "affinity": "Unknown",
+    "domains": [
+      "energy"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1043,
+    "key": "PURIFY",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Remove defined impurities or contaminants.",
+    "affinity": "Unknown",
+    "domains": [
+      "restoration"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1044,
+    "key": "CORRODE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Gradually degrade susceptible matter.",
+    "affinity": "Unknown",
+    "domains": [
+      "destruction"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1045,
+    "key": "SPLIT",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Divide an eligible target; not divide indivisible authority.",
+    "affinity": "Unknown",
+    "domains": [
+      "separation"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1046,
+    "key": "CONNECT",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Establish a defined connection.",
+    "affinity": "Unknown",
+    "domains": [
+      "connection"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1047,
+    "key": "MARK",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Attach a detectable sign or identifier.",
+    "affinity": "Unknown",
+    "domains": [
+      "information"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1048,
+    "key": "TRACK",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Follow a marked or detectable target.",
+    "affinity": "Unknown",
+    "domains": [
+      "information"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1049,
+    "key": "COPY",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Reproduce a specified pattern; do not duplicate unique soul authority.",
+    "affinity": "Unknown",
+    "domains": [
+      "replication"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1050,
+    "key": "FORGE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Shape or make equipment from paid inputs.",
+    "affinity": "Unknown",
+    "domains": [
+      "craft"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1051,
+    "key": "REPAIR",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Restore a damaged item within its material constraints.",
+    "affinity": "Unknown",
+    "domains": [
+      "craft"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1052,
+    "key": "RESTORE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Return an eligible target to an established condition.",
+    "affinity": "Unknown",
+    "domains": [
+      "restoration"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1053,
+    "key": "STABILIZE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Reduce instability in an existing system.",
+    "affinity": "Unknown",
+    "domains": [
+      "stability"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1054,
+    "key": "DISRUPT",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Interfere with an existing process.",
+    "affinity": "Unknown",
+    "domains": [
+      "opposition"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1055,
+    "key": "SILENCE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Suppress sound in an authored scope.",
+    "affinity": "Unknown",
+    "domains": [
+      "sound"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1056,
+    "key": "TRANSLATE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Convert between understood representations.",
+    "affinity": "Unknown",
+    "domains": [
+      "language"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1057,
+    "key": "FORGET",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Remove or suppress defined memory; use explicit constraints.",
+    "affinity": "Unknown",
+    "domains": [
+      "memory"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1058,
+    "key": "IMBUE",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Place sourced energy into an eligible object.",
+    "affinity": "Unknown",
+    "domains": [
+      "enhancement"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1059,
+    "key": "WARD",
+    "status": "candidate",
+    "owner": "",
+    "meaning": "Establish a bounded protective effect.",
+    "affinity": "Unknown",
+    "domains": [
+      "defense"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  }
+]

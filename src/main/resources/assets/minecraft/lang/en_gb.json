@@ -1,0 +1,21 @@
+{
+  "block.minecraft.enchanting_table": "Rune Writing Table",
+  "container.enchant": "Rune Writing",
+  "container.repair.cost": "Tao cost %1$s",
+  "container.grindstone_title": "Repair & Erase Runes",
+  "item.minecraft.enchanted_book": "Rune Manuscript",
+  "advancements.story.enchant_item.title": "First Inscription",
+  "advancements.story.enchant_item.description": "Write a rune on equipment at a Rune Writing Table",
+  "stat.minecraft.enchant_item": "Runes written",
+  "subtitles.block.enchantment_table.use": "Rune inscribed",
+  "enchantment.minecraft.sharpness": "Rune of Edge",
+  "enchantment.minecraft.efficiency": "Rune of Excavation",
+  "enchantment.minecraft.protection": "Rune of Ward",
+  "enchantment.minecraft.power": "Rune of Draw",
+  "enchantment.minecraft.unbreaking": "Rune of Endurance",
+  "enchantment.minecraft.fortune": "Rune of Prosperity",
+  "enchantment.minecraft.silk_touch": "Rune of Preservation",
+  "enchantment.minecraft.feather_falling": "Rune of Feather",
+  "enchantment.minecraft.fire_aspect": "Rune of Flame",
+  "enchantment.minecraft.looting": "Rune of Plunder"
+}

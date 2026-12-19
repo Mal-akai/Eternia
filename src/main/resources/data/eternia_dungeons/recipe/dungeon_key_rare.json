@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "key": {
+    "A": "minecraft:diamond",
+    "B": "eternia_dungeons:dungeon_key_uncommon"
+  },
+  "result": {
+    "id": "eternia_dungeons:dungeon_key_rare",
+    "count": 1
+  }
+}

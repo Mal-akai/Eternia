@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "MGM",
+    " K "
+  ],
+  "key": {
+    "M": "minecraft:iron_ingot",
+    "G": {
+      "tier": 0,
+      "neoforge:ingredient_type": "eternia_artisans:cut_gem"
+    },
+    "K": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "eternia_dungeons:dungeon_key_common",
+    "count": 1
+  }
+}

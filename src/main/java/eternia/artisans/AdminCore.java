@@ -1,0 +1,103 @@
+package eternia.artisans;
+
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import static net.minecraft.commands.Commands.*;
+
+// Fundamentals-only operator tools. No character creator, item editor, or public respec.
+final class AdminCore {
+    static LiteralArgumentBuilder<CommandSourceStack> commands(){
+        return literal("admin").requires(src->src.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
+            .then(literal("words").executes(c->{
+                var cat=WordRegistry.DATA; c.getSource().sendSuccess(()->Component.literal("Word registry: "+cat.words().size()+" records • "+cat.rollingPool().size()+" test Words • "+cat.abilities().size()+" abilities"),false);return 1;
+            }))
+            .then(literal("wordinfo").then(argument("word",com.mojang.brigadier.arguments.StringArgumentType.word()).suggests((c,b)->{
+                for(String key:WordRegistry.DATA.words().keySet())if(key.toLowerCase(java.util.Locale.ROOT).startsWith(b.getRemainingLowerCase()))b.suggest(key);return b.buildFuture();
+            }).executes(c->wordInfo(c.getSource(),com.mojang.brigadier.arguments.StringArgumentType.getString(c,"word")))))
+            .then(literal("wordstage").then(argument("player",EntityArgument.player())
+                .then(literal("latent").executes(c->stage(c.getSource(),EntityArgument.getPlayer(c,"player"),WordRegistry.Stage.LATENT)))
+                .then(literal("true_soul").executes(c->stage(c.getSource(),EntityArgument.getPlayer(c,"player"),WordRegistry.Stage.TRUE_SOUL)))
+                .then(literal("enlightened").executes(c->stage(c.getSource(),EntityArgument.getPlayer(c,"player"),WordRegistry.Stage.ENLIGHTENED)))))
+
+            .then(literal("inspect").then(argument("player",EntityArgument.player()).executes(c->inspect(c.getSource(),EntityArgument.getPlayer(c,"player")))))
+            .then(literal("reset").then(argument("player",EntityArgument.player())
+                .then(literal("progression").then(literal("confirm").executes(c->reset(c.getSource(),EntityArgument.getPlayer(c,"player"),false))))
+                .then(literal("character").then(literal("confirm").executes(c->reset(c.getSource(),EntityArgument.getPlayer(c,"player"),true))))))
+            .then(literal("reroll").then(argument("player",EntityArgument.player()).then(literal("confirm").executes(c->reset(c.getSource(),EntityArgument.getPlayer(c,"player"),true)))))
+            .then(literal("tao").then(argument("player",EntityArgument.player())
+                .then(argument("maximum",IntegerArgumentType.integer(1,Tao.CAP)).then(argument("current",IntegerArgumentType.integer(0,Tao.STORE)).executes(c->{
+                    var p=EntityArgument.getPlayer(c,"player");var d=Meditation.journal(p);
+                    d.putInt("tao",IntegerArgumentType.getInteger(c,"maximum"));d.putInt("taoLeft",IntegerArgumentType.getInteger(c,"current"));
+                    d.remove("overAge");d.remove("assimilation");d.remove("assimilateAge");
+                    Meditation.get(p).setDirty();Body.apply(p,d);Energy.sync(p);return inspect(c.getSource(),p);
+                })))))
+            .then(literal("monarch").then(argument("player",EntityArgument.player())
+                .then(literal("standard").then(literal("confirm").executes(c->policy(c.getSource(),EntityArgument.getPlayer(c,"player"),Cultivation.MonarchPolicy.STANDARD))))
+                .then(literal("blocked").then(literal("confirm").executes(c->policy(c.getSource(),EntityArgument.getPlayer(c,"player"),Cultivation.MonarchPolicy.BLOCKED))))
+                .then(literal("destroyable").then(literal("confirm").executes(c->policy(c.getSource(),EntityArgument.getPlayer(c,"player"),Cultivation.MonarchPolicy.DESTROYABLE))))));
+    }
+    static CompoundTag resetData(CompoundTag old,boolean reroll,long now){
+        var next=new CompoundTag();
+        var previous=Soul.read(old);
+        if(reroll){
+            next.putString("word",Soul.reroll(previous).name());
+            // New provisional incarnation can have another aptitude.
+            int prior=Cultivation.aptitude(old);
+            next.putInt("aptitude",(prior+1+java.util.concurrent.ThreadLocalRandom.current().nextInt(2))%3);
+        }else{
+            next.putString("word",previous==null?Soul.assign(old).name():old.getStringOr("word",""));
+            next.putInt("aptitude",Cultivation.aptitude(old));
+            if(old.contains("monarchPolicy"))next.putString("monarchPolicy",Cultivation.policy(old).name());
+            next.putBoolean("monarchDestroyed",Cultivation.destroyed(old));
+        }
+        Tao.migrate(next,now);Cultivation.init(next);
+        return next;
+    }
+    static int reset(CommandSourceStack source,ServerPlayer p,boolean reroll){
+        var next=resetData(Meditation.journal(p),reroll,Meditation.clock(p));
+        Meditation.cancel(p);Runes.drafts.remove(p.getUUID());Artisans.sessions.remove(p.getUUID());Cultivation.positions.remove(p);
+        Meditation.replaceJournal(p,next);
+        // Journal reconciles SYSTEMUS immediately. No onboarding GUI or character-selection state.
+        var d=Meditation.journal(p);Body.apply(p,d);Energy.sync(p);Resistance.sync(p);
+        source.sendSuccess(()->Component.literal("Eternia "+(reroll?"character rerolled":"core progression reset")+" for "+p.getScoreboardName()+". Inventory and external seals were left intact."),true);
+        Artisans.tell(p,"An administrator reset your Eternia "+(reroll?"identity and progression.":"progression; identity was preserved."));
+        return 1;
+    }
+    static int policy(CommandSourceStack source,ServerPlayer p,Cultivation.MonarchPolicy policy){
+        var d=Meditation.journal(p);
+        d.putString("monarchPolicy",policy.name());
+        if(policy==Cultivation.MonarchPolicy.BLOCKED&&Cultivation.monarch(d))Cultivation.sever(d);
+        if(policy==Cultivation.MonarchPolicy.STANDARD)d.putBoolean("monarchDestroyed",false);
+        Meditation.get(p).setDirty();Runes.drafts.remove(p.getUUID());
+        Body.apply(p,Meditation.journal(p));Energy.sync(p);Resistance.sync(p);
+        source.sendSuccess(()->Component.literal(p.getScoreboardName()+" • Monarch policy "+policy),true);
+        return inspect(source,p);
+    }
+    static int wordInfo(CommandSourceStack source,String key){
+        var s=Soul.byName(key);
+        if(s==null){source.sendFailure(Component.literal("Unknown Word record"));return 0;}
+        var w=s.definition;
+        source.sendSuccess(()->Component.literal(w.key()+" • "+w.status()+" • "+(w.rollable()?"TEST ROLL":"NOT ROLLABLE")),false);
+        source.sendSuccess(()->Component.literal("Owner: "+(w.owner().isBlank()?"Unconfirmed / unassigned":w.owner())+" • Affinity: "+w.affinity()),false);
+        source.sendSuccess(()->Component.literal(w.meaning()),false);
+        source.sendSuccess(()->Component.literal("Domains: "+w.domains()+" • ability links: "+w.nativeAbilities()),false);return 1;
+    }
+    static int stage(CommandSourceStack source,ServerPlayer p,WordRegistry.Stage stage){
+        var d=Meditation.journal(p);Soul.of(p);d.putString("wordStage",stage.name());Meditation.get(p).setDirty();
+        source.sendSuccess(()->Component.literal(p.getScoreboardName()+" • test Word stage "+stage+"; no conceptual power or spirit form granted"),true);
+        return 1;
+    }
+    static int inspect(CommandSourceStack source,ServerPlayer p){
+        var d=Meditation.journal(p);var word=Soul.of(p);
+        source.sendSuccess(()->Component.literal(p.getScoreboardName()+" • Word "+word+" • stage "+Soul.stage(d)+" • affinity "+word.affinity+" • "+Cultivation.aptitudeName(d)+" aptitude"),false);
+        source.sendSuccess(()->Component.literal("Systemus "+(Meditation.get(p).systemus?"ACTIVE":"DORMANT")+" • "+(Cultivation.monarch(d)?"ATTACHED":"ABSENT")+" • policy "+Cultivation.policy(d)+" • destroyed "+Cultivation.destroyed(d)),false);
+        source.sendSuccess(()->Component.literal("Tao "+Tao.current(d)+"/"+Tao.capacity(d.getIntOr("tao",0))+" • Mana "+Cultivation.mana(d)+"/"+Cultivation.manaMax(d)+" • Stamina "+Cultivation.stamina(d)+"/"+Cultivation.staminaMax(d)),false);
+        source.sendSuccess(()->Component.literal("Natural PP "+Cultivation.natural(d)+" • fused PP "+Cultivation.fused(d)+" • free workers "+Cultivation.workers(d)+" • circuits "+(5*Circuits.used(d.getIntOr("circuits",0)))+"/200"),false);
+        return 1;
+    }
+}

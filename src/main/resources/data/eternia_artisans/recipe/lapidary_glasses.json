@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "GIG",
+    "A A"
+  ],
+  "key": {
+    "D": "eternia_artisans:epic_mana_crystal_dust",
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:gold_ingot",
+    "A": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "eternia_artisans:lapidary_glasses",
+    "count": 1
+  }
+}

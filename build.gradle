@@ -1,0 +1,39 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+group = 'eternia'
+version = '0.10.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+neoForge {
+    version = '26.3.0.119'
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+    }
+    mods { eternia { sourceSet(sourceSets.main) } }
+}
+jar { archiveFileName = "Eternia_V${version}.jar" }
+sourceSets.test.java {
+    setSrcDirs([projectDir, 'src/test/java'])
+    include 'TaoTest.java'
+    include 'eternia/model/**'
+}
+tasks.register('taoTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'eternia.artisans.TaoTest'
+    enableAssertions = true
+}
+
+// Model engine tests run on an original fixture model (no third-party art in the repository).
+['ModelEngineTest', 'StrikeTest'].each { name ->
+    tasks.register("model${name}", JavaExec) {
+        dependsOn testClasses
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = "eternia.model.${name}"
+        enableAssertions = true
+        args file('src/test/resources/model-fixture').absolutePath
+    }
+}
+tasks.register('modelTest') { dependsOn 'modelModelEngineTest', 'modelStrikeTest' }

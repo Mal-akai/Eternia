@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:diamond",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "eternia_artisans:diamond_dust",
+    "count": 2
+  }
+}

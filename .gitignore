@@ -1,0 +1,20 @@
+# Build output
+build/
+.gradle/
+out/
+run/
+runs/
+*.log
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+# OS
+.DS_Store
+Thumbs.db
+# Never commit third-party or unlicensed art dumps
+reference-assets/

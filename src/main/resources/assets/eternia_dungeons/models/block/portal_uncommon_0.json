@@ -1,0 +1,1 @@
+{"ambientocclusion":false,"render_type":"minecraft:cutout","textures":{"face":"eternia_dungeons:block/portal_uncommon_0","particle":"eternia_dungeons:block/portal_uncommon_0"},"elements":[{"from":[0,0,7.75],"to":[16,16,8.25],"shade":false,"faces":{"north":{"uv":[0,0,16,16],"texture":"#face"},"south":{"uv":[16,0,0,16],"texture":"#face"}}}]}

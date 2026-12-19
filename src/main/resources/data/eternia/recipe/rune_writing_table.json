@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "DAD",
+    "SSS"
+  ],
+  "key": {
+    "B": "minecraft:book",
+    "D": "eternia_artisans:common_mana_crystal_dust",
+    "A": "minecraft:amethyst_shard",
+    "S": "minecraft:smooth_stone"
+  },
+  "result": {
+    "id": "minecraft:enchanting_table",
+    "count": 1
+  }
+}

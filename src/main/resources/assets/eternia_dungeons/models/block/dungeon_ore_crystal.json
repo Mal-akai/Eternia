@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cross", "render_type": "minecraft:cutout", "textures": {"cross": "eternia_dungeons:block/ore_crystal", "particle": "eternia_dungeons:block/ore_crystal"}}
