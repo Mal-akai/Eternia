@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.150'
 }
 group = 'eternia'
-version = '0.10.1'
+version = '0.10.2'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 neoForge {
     version = '26.3.0.119'

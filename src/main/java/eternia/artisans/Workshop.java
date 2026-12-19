@@ -59,6 +59,10 @@ final class Workshop {
                     out.accept(Lapidary.cut(t,LIMIT[t+1],bp));
                 for(var dust:Lapidary.POWDER)out.accept(dust.get());
                 out.accept(Lapidary.HELM.get());out.accept(Lapidary.LENS.get());
+                out.accept(eternia.forging.Forging.MAGISTEEL.get());out.accept(eternia.forging.Forging.PURE.get());
+                out.accept(eternia.forging.Forging.ORICHALCUM.get());out.accept(eternia.forging.Forging.ADAMANTITE.get());
+                out.accept(eternia.forging.Forging.HIIHIIROKANE.get());out.accept(eternia.forging.Forging.HILT.get());
+                out.accept(eternia.forging.Forging.ADAMANTITE_BLADE.get());out.accept(eternia.forging.Forging.HIIHIIROKANE_BLADE.get());
             }).build());
         TYPES.register(bus);TABS.register(bus);
     }

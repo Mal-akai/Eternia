@@ -12,6 +12,8 @@ public final class Eternia {
         new com.eternia.dungeons.EterniaDungeons(bus);
         eternia.life.Souls.register(bus);
         new eternia.creature.Creatures(bus);
+        eternia.forging.Forging.register(bus);
+        eternia.artisans.Daps.install();
         eternia.dev.Smoke.install();
         NeoForge.EVENT_BUS.addListener(eternia.artisans.Pathways::register);
     }

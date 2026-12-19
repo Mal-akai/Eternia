@@ -4,5 +4,14 @@
   "key.eternia.character": "Character menu",
   "key.categories.eternia": "Eternia",
   "entity.eternia.rig_test": "Rig Test",
-  "entity.eternia.graybox_dragon": "Graybox Dragon (placeholder)"
+  "entity.eternia.graybox_dragon": "Graybox Dragon (placeholder)",
+  "itemGroup.eternia.forging": "Eternia Forging",
+  "item.eternia.magisteel_ingot": "Magisteel Ingot",
+  "item.eternia.pure_magisteel_ingot": "Pure Magisteel Ingot",
+  "item.eternia.orichalcum_ingot": "Orichalcum Ingot",
+  "item.eternia.adamantite_ingot": "Adamantite Ingot",
+  "item.eternia.hihiirokane_ingot": "Hihiirokane Ingot",
+  "item.eternia.relic_hilt": "Relic Hilt",
+  "item.eternia.adamantite_blade": "Adamantite Blade",
+  "item.eternia.hihiirokane_blade": "Hihiirokane Blade"
 }

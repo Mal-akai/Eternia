@@ -160,7 +160,7 @@ final class Client extends Screen {
             if(down<0){frame=0;down=System.nanoTime();send(13,button);}
             return true;
         }
-        if(state.mode()==3){page=Math.clamp(page+(x>width/2?1:-1),0,14);return true;}
+        if(state.mode()==3){page=Math.clamp(page+(x>width/2?1:-1),0,15);return true;}
         if(state.mode()==2){
             if(frame<0)return true;
             int value=Technique.strike(state.tier(),state.y(),frame,(state.details()&1)!=0,(state.details()&2)!=0);
@@ -229,7 +229,7 @@ final class Client extends Screen {
     }
     static final String[] START_HEADINGS={
         "Welcome to Eternia","Your character","Tao & the soul","Physical training",
-        "Systemus & Magikas","Runes & spells","Keys & Glory","Playtest tools"
+        "Systemus & Magikas","Runes & spells","Keys & Glory","Playtest tools","Native forging","Dap your allies"
     };
     static final String[][] START_LINES={
         {"Begin in a primordial","world. Build its history.","","Everything has a soul.","Your Word is hidden.","Its affinity may be","visible in the menu.","","Press J to begin."},
@@ -239,12 +239,14 @@ final class Client extends Screen {
         {"Systemus starts dormant.","When returned, eligible","souls gain a Monarch.","/eternia cultivate 5","converts Tao into workers.","/eternia fuse 50","binds free workers as PP.","Workers sustain Mana.","Native souls use Tao."},
         {"Monarchs use Mana","and Magika circuits.","Native expression:","/eternia express","when unlocked.","/eternia runes lists","available formulas.","/eternia practice","opens rune tracing."},
         {"Right-click a blank","dungeon key to awaken.","Right-click again to","open a portal. The","key is consumed.","Right-click a God Coin","to toss it; read chat.","/glory flipstats","counts both faces."},
-        {"Creative: find Eternia","in the inventory tabs.","Cheats/operator only:","/eternia admin points","@s 500","grants 10 test ranks.","/eternia admin workers","@s 500 (Monarch only).","Use /eternia status."}
+        {"Creative: find Eternia","in the inventory tabs.","Cheats/operator only:","/eternia admin points","@s 500","grants 10 test ranks.","/eternia admin workers","@s 500 (Monarch only).","Use /eternia status."},
+        {"Crystal dust upgrades","iron into Magisteel.","Refine more metals","into Adamantite, then","Hihiirokane. Craft a","Relic Hilt for blades.","Find the recipes in","Eternia Forging.","Blade powers are WIP."},
+        {"Crouch + right-click","another player empty-","handed. They must","return the offer.","Or /dap <player>.","A clean dap restores","stamina; rare resonance","gives a bigger boost.","/dap profile"}
     };
     void manual(GuiGraphicsExtractor g,int x,int y){
         float scale=(float)Math.min(1,Math.min((width-8.0)/298,(height-8.0)/186));
         var pose=g.pose();pose.pushMatrix();pose.translate(x,y);pose.scale(scale,scale);
-        if(page<4)starterPages(g);else artisanPages(g,0,0);
+        if(page<5)starterPages(g);else artisanPages(g,0,0);
         pose.popMatrix();
     }
     void starterPages(GuiGraphicsExtractor g){
@@ -286,9 +288,9 @@ final class Client extends Screen {
             {"Better picks clear","more rock per hit.","Watch the shorter","sequence. Each","stage still has a","mineral roll."}
         };
         for(int side=0;side<2;side++){
-            int cx=x+(side==0?-74:74),i=(page-4)*2+side;
+            int cx=x+(side==0?-74:74),i=(page-5)*2+side;
             paper(g,cx,y);
-            text(g,cx,y-80,"ETERNIA  /  "+(i+9),RUST);
+            text(g,cx,y-80,"ETERNIA  /  "+(i+11),RUST);
             text(g,cx,y-64,headings[i],INK);
             g.fill(cx-51,y-52,cx+51,y-51,0xffc19974);
             int cy=y-24;
@@ -315,7 +317,7 @@ final class Client extends Screen {
                 default -> sprite(g,"gem",45,cx,cy,40);
             }
             for(int k=0;k<lines[i].length;k++)text(g,cx,y+3+k*10,lines[i][k],INK);
-            text(g,cx,y+74,side==0?"<  Back":(page==14?"End":"Next  >"),RUST);
+            text(g,cx,y+74,side==0?"<  Back":(page==15?"End":"Next  >"),RUST);
         }
     }
     public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float partial){

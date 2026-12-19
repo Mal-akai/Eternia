@@ -167,3 +167,11 @@ Status: IMPLEMENTED BUT NEEDS PLAYTEST for visuals (face orientation and sign co
 - Original crown-shaped key geometry shares one parent model across all 30 existing item models, preserving rarity/theme texture references, custom model data dispatch, key identity and behavior.
 - Validation: source/resource consistency and supplied JAR model/texture reference checks; full Minecraft 26.3 Java 25 compile and in-client interaction pending GitHub CI and Claude review. Unresolved: user's reported mouse/tab failure must be reproduced in a real client; no claim that the input bug has been fixed. No production dragon or full relic port in this PR.
 - Coordinate append-only changelog with open #15 before merge.
+
+# 2026-12-19 · Aristotle · First native gameplay content slice (stacked on #17)
+
+- Native metallurgy follows the existing historical Adamantite/Hihiirokane progression without Tensura ingredients. Five metals, one hilt and two actual melee weapons registered under `eternia`; all have original 32px item art, crafting recipes and recipe-book unlocks. Materials and weapons appear in Eternia and Eternia Forging tabs. Recipe costs and blade stats are provisional for playtest; not final lore or Sacred Relic powers.
+- Standalone DapYourBrothers starter loop: mutual nearby survival-player crouch/right-click or `/dap <player>`, visible particles/sound/arm swing, capped stamina reward, rare resonant outcome, persistent per-player cooldown, and `/dap profile`. No damage or Tao/PP creation. The legacy custom animations, complex moves, NPC and group support are not yet ported.
+- Two guidebook pages explain these additions. No modified third-party source, binary or art. Textures generated from original deterministic pixel polygons (`tools/generate_forging_textures.py`).
+- Validation: resource references and recipe graph checked against the supplied JAR; Minecraft compile/launch and human gameplay tests via Actions/Claude required. Tests: make all 8 craftables, hold/fight with both blades, confirm reciprocal Dap and cooldown/persistence, normal/reroll/decline/distance conditions.
+Candidate version bumped to V0.10.2 so the cumulative playtest JAR is distinguishable from the user's V0.10.1.

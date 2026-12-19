@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ADA",
+    "NSN",
+    "AEA"
+  ],
+  "key": {
+    "A": "eternia:adamantite_ingot",
+    "D": "minecraft:diamond_block",
+    "N": "minecraft:netherite_ingot",
+    "S": "minecraft:nether_star",
+    "E": "minecraft:echo_shard"
+  },
+  "result": {
+    "id": "eternia:hihiirokane_ingot",
+    "count": 1
+  }
+}
