@@ -175,3 +175,10 @@ Status: IMPLEMENTED BUT NEEDS PLAYTEST for visuals (face orientation and sign co
 - Two guidebook pages explain these additions. No modified third-party source, binary or art. Textures generated from original deterministic pixel polygons (`tools/generate_forging_textures.py`).
 - Validation: resource references and recipe graph checked against the supplied JAR; Minecraft compile/launch and human gameplay tests via Actions/Claude required. Tests: make all 8 craftables, hold/fight with both blades, confirm reciprocal Dap and cooldown/persistence, normal/reroll/decline/distance conditions.
 Initial CI caught the 26.3 change to LivingEntity.swing; removed the incompatible call pending the native animation port. Candidate version bumped to V0.10.2 so the cumulative playtest JAR is distinguishable from the user's V0.10.1.
+
+# 2026-12-19 · Aristotle · Art track: held forging blade models (#19)
+
+- Original Adamantite and Hihiirokane 3D held model geometry (42 and 44 cuboids) and 64px original texture atlases, under `assets/eternia/models/item/forging` and `textures/item/forging`.
+- Item-model dispatch selects the existing sprite in GUI and 3D model otherwise; no icon PNG, item ID, recipes, stats, Java or gameplay modifications. Existing original icon/model references checked against V0.10.2. Preview: `docs/art/forged_blades_preview.png`. Reproducible source: `tools/generate_forged_blades.py`.
+- Noxys requested clearer role split: Aristotle art and canon review, Claude gameplay, rendering/animation integration and testing; updated collaboration document. Art backlog #19. Production dragon art awaits a confirmed rig/UV/animation contract; no overwriting graybox/active branch.
+- Validation: parsed all four new/changed model JSONs, texture dimensions and referenced sprites, model extents, face UVs and legal rotations. Offline visualization only; confirm first-/third-person hand orientation, scale, ground/item frames and GUI icons in actual 26.3 client before merging. No invented relic powers, imported third-party art or balance changes.

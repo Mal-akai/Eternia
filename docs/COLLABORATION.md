@@ -9,8 +9,8 @@ Address and refer to the creator as **GOD** or **Noxys** only. Both Aristotle (C
 ## Roles
 
 - **Noxys**: creator and final authority on lore, design and balance. Approves every pull request.
-- **Aristotle (ChatGPT)**: lore, rules, Word definitions and balance numbers, written as design docs under `docs/`.
-- **Claude**: code, builds, tests, art tooling and technical review; builds from approved design docs.
+- **Aristotle (ChatGPT)**: visual design, original 3D models and textures, art previews and asset validation; also lore, Word definitions and canon review. Preserve existing GUI icons unless Noxys requests a redesign.
+- **Claude**: lead gameplay and engine coding, renderer/rig and animation contracts, registration, integrating approved art, builds, tests and technical review. Do not block gameplay work waiting for art; use clearly marked developmental assets until art is approved.
 
 ## Rules
 
