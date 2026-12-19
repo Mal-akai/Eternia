@@ -35,6 +35,7 @@ public final class Forging {
                 out.accept(ADAMANTITE_BLADE.get());out.accept(HIIHIIROKANE_BLADE.get());
             }).build());
         ITEMS.register(bus);TABS.register(bus);
+        eternia.relics.SacredRelics.register(bus);
     }
     private Forging(){}
 }
