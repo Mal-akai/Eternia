@@ -104,3 +104,19 @@ Noxys's priority: art can come later; combat animations must line up with hits.
 - Test `StrikeTest` (12 species): rest-pose pivots exact; server and client hit spheres bit-identical on every tick; each bite moves the jaw and gets a proposed window (e.g. inferno ticks 2–5, light ticks 7–10). `ModelEngineTest` still passes.
 - Still to build (needs Minecraft compile): network message "strike started at tick T", latency catch-up on the client, applying damage against entity boxes, and dragon hitboxes that follow bones so players' hits land where the dragon visibly is.
 - Note: the test models are the Saint's-derived ones (testing only, never shipped). The framework is art-independent.
+
+---
+
+# 2026-12-19 · Claude · Remove passive soul growth; anti-farm kill ledger
+
+Approved by Noxys (18 Dec 2026): remove time-based growth; repeated kills of the same mob type give less Tao.
+
+- `Energy.java`: removed "+1 max Tao every 15 minutes" ("Your soul matures"). Max Tao now grows only from safe assimilation and overfill adaptation. `Tao.GROWTH` removed.
+- `Harvest.java` (new): per-player ledger of fatigue per creature type, stored in the player journal under `harvest`. Kill reward = transfer × multiplier.
+  - First 4 kills of a type in a row: full value. After that: 1 / (1 + 0.35 × kills past 4), never below 5%.
+  - One kill's fatigue drains in 90 seconds, so 20 kills recover in about 30 minutes (Aristotle's suggested test window). Different types don't affect each other.
+  - Recovered types are pruned; at most 64 types kept per player.
+  - **PROVISIONAL BALANCE**: all numbers are first playtest values.
+- Save data: adds the `harvest` compound to player journals. Old saves load unchanged (empty ledger).
+- Tests: `TaoTest` anti-farm assertions (full first kills, diminishing, floor, per-type, gradual recovery, bounded size). CI green.
+- Not done here: native creature souls (the reward budget is still the interim health-based value).
