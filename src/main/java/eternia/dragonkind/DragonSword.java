@@ -17,15 +17,15 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.particles.ParticleTypes;
 import eternia.power.Element;
-final class DragonSword extends SwordItem {
+final class DragonSword extends Item {
     private final String species;
-    DragonSword(String species) {
-        super(Tiers.NETHERITE,new Item.Properties().rarity(Rarity.EPIC).fireResistant()
+    DragonSword(Item.Properties p,String species) {
+        super(p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE,102,-2.8F).rarity(Rarity.EPIC).fireResistant()
             .attributes(stats(species)));
         this.species=species;
     }
     private static net.minecraft.world.item.component.ItemAttributeModifiers stats(String id){
-        return SwordItem.createAttributes(Tiers.NETHERITE, 102, -2.8F)
+        return Kit.melee(102, -2.8F)
             .withModifierAdded(eternia.power.Stats.CRIT_CHANCE,
                 new AttributeModifier(Identifier.fromNamespaceAndPath(Dragonkind.ID,"fang_crit"),id.equals("inferno")?18:12,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND)
             .withModifierAdded(eternia.power.Stats.ACCURACY,
@@ -39,7 +39,7 @@ final class DragonSword extends SwordItem {
     @Override public InteractionResult use(Level level,Player p,InteractionHand hand){
         var stack=p.getItemInHand(hand);
         if(p.getOffhandItem().getItem() instanceof Armory.Guard&&!p.isShiftKeyDown())return InteractionResult.PASS;
-        if(hand!=InteractionHand.MAIN_HAND||p.isSpectator()||p.getCooldowns().isOnCooldown(this))return InteractionResult.FAIL;
+        if(hand!=InteractionHand.MAIN_HAND||p.isSpectator()||p.getCooldowns().isOnCooldown(new ItemStack(this)))return InteractionResult.FAIL;
         if(!(level instanceof ServerLevel world))return InteractionResult.SUCCESS;
         long now=world.getGameTime();
         long remaining=p.getPersistentData().getLongOr("DragonkindCastUntil",0L)-now;
@@ -100,7 +100,7 @@ final class DragonSword extends SwordItem {
             if(!e.hurt(src,damage*Resonance.contact(species,e)))continue;
             if(fire){
                 e.setRemainingFireTicks(Math.max(180,e.getRemainingFireTicks()));
-                e.knockback(1.65,p.getX()-e.getX(),p.getZ()-e.getZ());
+                Kit.knock(e,1.65,p.getX()-e.getX(),p.getZ()-e.getZ());
             }else if(ice){
                 e.setTicksFrozen(Math.max(250,e.getTicksFrozen()));
                 e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,65,4),p);
@@ -109,7 +109,7 @@ final class DragonSword extends SwordItem {
             }else if(rock){
                 e.push(0,-1,0);e.needsSync=true;e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,80,3),p);
             }else if(storm){
-                e.knockback(.65,p.getX()-e.getX(),p.getZ()-e.getZ());e.needsSync=true;
+                Kit.knock(e,.65,p.getX()-e.getX(),p.getZ()-e.getZ());e.needsSync=true;
             }else{
                 e.addEffect(new MobEffectInstance(MobEffects.WITHER,120,3),p);
                 e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,100,2),p);
@@ -134,9 +134,9 @@ final class DragonSword extends SwordItem {
         }
         return count==4?set:null;
     }
-    @Override public boolean hurtEnemy(ItemStack stack,LivingEntity target,LivingEntity attacker){
-        boolean result=super.hurtEnemy(stack,target,attacker);
-        if(result&&!attacker.level().isClientSide()&&Resonance.contact(species,target)>0){
+    @Override public void hurtEnemy(ItemStack stack,LivingEntity target,LivingEntity attacker){
+        super.hurtEnemy(stack,target,attacker);
+        if(!attacker.level().isClientSide()&&Resonance.contact(species,target)>0){
             if(equipped(attacker)){
                 switch(species){
                     case "light" -> {if(attacker instanceof Player p)Armory.cleanse(p);}
@@ -156,10 +156,8 @@ final class DragonSword extends SwordItem {
                 default -> attacker.addEffect(new MobEffectInstance(MobEffects.SPEED,80,1));
             }
         }
-        return result;
     }
-    @Override public void appendHoverText(ItemStack stack,Item.TooltipContext ctx,List<Component> lines,TooltipFlag flag){
-        super.appendHoverText(stack,ctx,lines,flag);
+    @Override public void appendHoverText(ItemStack stack,Item.TooltipContext ctx,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
         lines.add(Component.literal("Use • "+switch(species){
             case "light" -> "Radiance • three targets, 22 blocks";case "earth" -> "Grounding wave • 10 blocks";
             case "inferno" -> "Fire cone and knockback (16 blocks)";

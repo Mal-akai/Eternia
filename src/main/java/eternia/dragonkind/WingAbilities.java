@@ -111,7 +111,7 @@ final class WingAbilities {
             if(fire){
                 if(hit(p,m,Signature.PYRE,1)){
                     m.setRemainingFireTicks(Math.max(m.getRemainingFireTicks(),140));
-                    m.knockback(.7,p.getX()-m.getX(),p.getZ()-m.getZ());
+                    Kit.knock(m,.7,p.getX()-m.getX(),p.getZ()-m.getZ());
                 }
             }else {
                 hit(p,m,Signature.WHITEOUT,.8f);
@@ -214,7 +214,7 @@ final class WingAbilities {
         w.sendParticles(ParticleTypes.POOF,p.getX(),p.getY()+.15,p.getZ(),24,1.2,.12,1.2,.13);
         for(var m:near(p,p.position(),10*(3+radius))){
             if(hit(p,m,Signature.FAULT,radius*.5f)){
-                m.knockback(.55+.32*radius,p.getX()-m.getX(),p.getZ()-m.getZ());
+                Kit.knock(m,.55+.32*radius,p.getX()-m.getX(),p.getZ()-m.getZ());
                 m.push(0,.26*radius,0);
             }
         }

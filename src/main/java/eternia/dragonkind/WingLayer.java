@@ -17,7 +17,7 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import eternia.dragonkind.WingRig.P;
 
-@EventBusSubscriber(modid=Dragonkind.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+@EventBusSubscriber(modid=Dragonkind.ID,value=Dist.CLIENT)
 public final class WingLayer extends RenderLayer<AbstractClientPlayer,PlayerModel<AbstractClientPlayer>> {
     private static final WeakHashMap<AbstractClientPlayer,WingRig.Motion> STATES=new WeakHashMap<>();
     static double flare(AbstractClientPlayer p,double t){

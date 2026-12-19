@@ -24,38 +24,33 @@ import static com.mojang.brigadier.arguments.StringArgumentType.*;
 import static eternia.dragonkind.Profiles.*;
 
 final class Engine {
-    static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,Dragonkind.ID);
-    static final DeferredRegister<ArmorMaterial> ARMOR = DeferredRegister.create(Registries.ARMOR_MATERIAL,Dragonkind.ID);
+    static final DeferredRegister.Items ITEMS=DeferredRegister.createItems(Dragonkind.ID);
     static final DeferredRegister<CreativeModeTab> TABS=DeferredRegister.create(Registries.CREATIVE_MODE_TAB,Dragonkind.ID);
     static final Map<String,Supplier<? extends Item>> eggs=new LinkedHashMap<>();
     static final List<Supplier<? extends Item>> materials=new ArrayList<>();
     static final List<Supplier<? extends Item>> relics=new ArrayList<>();
     static void register(IEventBus bus){
         Armory.register();
-        ITEMS.register("dragon_wings", () -> new DragonWings());
-        for(String affinity:TYPES)materials.add(ITEMS.register(affinity+"_wings",()->new DragonWings(affinity)));
+        ITEMS.registerItem("dragon_wings", p -> new DragonWings(p,"inferno"));
+        for(String affinity:TYPES)materials.add(ITEMS.registerItem(affinity+"_wings",p->new DragonWings(p,affinity)));
         for(String id:LEGACY){
-            relics.add(ITEMS.register(id+"_talisman",()->new Relic(id)));
-            materials.add(ITEMS.register(id+"_greatsword",()->new DragonSword(id)));
-            var armor=ARMOR.register(id,()->new ArmorMaterial(Map.of(
-                ArmorItem.Type.HELMET,14,ArmorItem.Type.CHESTPLATE,22,ArmorItem.Type.LEGGINGS,18,
-                ArmorItem.Type.BOOTS,10,ArmorItem.Type.BODY,22),25,net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE,
-                ()->net.minecraft.world.item.crafting.Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.Identifier.fromNamespaceAndPath(Dragonkind.ID,id+"_scale"))),
-                List.of(new ArmorMaterial.Layer(net.minecraft.resources.Identifier.fromNamespaceAndPath(Dragonkind.ID,id))),8F,.15F));
-            for(ArmorItem.Type slot:List.of(ArmorItem.Type.HELMET,ArmorItem.Type.CHESTPLATE,ArmorItem.Type.LEGGINGS,ArmorItem.Type.BOOTS)){
+            relics.add(ITEMS.registerItem(id+"_talisman",p->new Relic(p,id)));
+            materials.add(ITEMS.registerItem(id+"_greatsword",p->new DragonSword(p,id)));
+            var armor=Kit.armor(id,14,22,18,10,8F,.15F,true);
+            for(var slot:List.of(net.minecraft.world.item.equipment.ArmorType.HELMET,net.minecraft.world.item.equipment.ArmorType.CHESTPLATE,net.minecraft.world.item.equipment.ArmorType.LEGGINGS,net.minecraft.world.item.equipment.ArmorType.BOOTS)){
                 String name=slot.name().toLowerCase(Locale.ROOT);
-                materials.add(ITEMS.register(id+"_"+name,()->new DragonArmor(armor,slot,new Item.Properties().durability(2400).fireResistant().rarity(Rarity.EPIC),id)));
+                materials.add(ITEMS.registerItem(id+"_"+name,p->new DragonArmor(p,armor,slot,id,q->q.durability(2400).fireResistant().rarity(Rarity.EPIC))));
             }
             for(String part:List.of("heart","eye","scale","claw","blood"))
-                materials.add(ITEMS.register(id+"_"+part,()->new WingPresentation.Part(id)));
+                materials.add(ITEMS.registerItem(id+"_"+part,p->new WingPresentation.Part(p,id)));
         }
 
         for(String id:TYPES){
-            if(!LEGACY.contains(id))for(String part:List.of("heart","eye","scale","claw","blood"))materials.add(ITEMS.register(id+"_"+part,()->new WingPresentation.Part(id)));
+            if(!LEGACY.contains(id))for(String part:List.of("heart","eye","scale","claw","blood"))materials.add(ITEMS.registerItem(id+"_"+part,p->new WingPresentation.Part(p,id)));
             for(int age=0;age<5;age++){
                 int n=age;
                 String key=id+"_"+AGES.get(n);
-                eggs.put(key,ITEMS.register(key+"_egg",()->new Egg(id,n)));
+                eggs.put(key,ITEMS.registerItem(key+"_egg",p->new Egg(p,id,n)));
             }
         }
         TABS.register("dragons",()->CreativeModeTab.builder()
@@ -65,7 +60,7 @@ final class Engine {
                 for(String affinity:TYPES) materials.forEach(m->{var item=m.get();String path=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath();if(path.startsWith(affinity+"_")&&(item instanceof DragonWings || isDragonPart(item)))out.accept(item);});
                 if(params.hasPermissions()) eggs.values().forEach(e->out.accept(e.get()));
             }).build());
-        ARMOR.register(bus); ITEMS.register(bus); TABS.register(bus);
+        ITEMS.register(bus); TABS.register(bus);
         NeoForge.EVENT_BUS.addListener(Engine::start);
         NeoForge.EVENT_BUS.addListener(Engine::commands);
         NeoForge.EVENT_BUS.addListener(FieldGuide::login);
@@ -89,7 +84,7 @@ final class Engine {
     static final class Egg extends Item {
         final String type;
         final int age;
-        Egg(String type,int age){super(new Properties().stacksTo(1));this.type=type;this.age=age;}
+        Egg(Item.Properties p,String type,int age){super(p.stacksTo(1));this.type=type;this.age=age;}
         String id(ItemStack stack){
             var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
             return tag.contains("species")?tag.getStringOr("species",""):type;
@@ -97,7 +92,7 @@ final class Engine {
         @Override public Component getName(ItemStack stack){
             return WingPresentation.tint(Component.literal(Profiles.displayName(id(stack))+" • "+TaoRank.forBand(age).label+" Spawn Egg"),TaoAffinity.profileId(id(stack)));
         }
-        @Override public void appendHoverText(ItemStack stack,Item.TooltipContext ctx,List<Component> lines,TooltipFlag flag){
+        @Override public void appendHoverText(ItemStack stack,Item.TooltipContext ctx,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
 
         }
         @Override public InteractionResult useOn(UseOnContext ctx){

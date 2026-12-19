@@ -13,7 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /** Presentation only; preserves existing effect descriptions and actual attribute values. */
-@EventBusSubscriber(modid=Dragonkind.ID, bus=EventBusSubscriber.Bus.GAME, value=Dist.CLIENT)
+@EventBusSubscriber(modid=Dragonkind.ID, value=Dist.CLIENT)
 public final class ArmoryTooltip {
     private static Component text(String key) {return Component.translatable("tooltip.eternia_dragonkind."+key);}
     private static int color(String s) {return switch(s){case "inferno"->0xFF8573;case "glacial"->0x92DDF6;case "tempest"->0xADA0FF;case "withered"->0xD595EE;case "earth"->0xB7BF89;default->0xF5DCA2;};}

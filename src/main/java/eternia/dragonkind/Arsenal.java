@@ -9,6 +9,8 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.effect.*;
@@ -42,23 +44,18 @@ final class Arsenal {
     private static final Map<Item,Gear> weapons=new IdentityHashMap<>();
     static void register(String species){
         for(Form f:Form.values()){
-            Engine.materials.add(Engine.ITEMS.register(species+"_"+f.id(),()->weapon(new Gear(species,f))));
+            Engine.materials.add(Engine.ITEMS.registerItem(species+"_"+f.id(),p->weapon(p,new Gear(species,f))));
         }
         for(boolean heavy:new boolean[]{false,true}){
             String id=species+(heavy?"_heavy":"_light");
-            var material=Engine.ARMOR.register(id,()->new ArmorMaterial(Map.of(
-                ArmorItem.Type.HELMET,heavy?18:9, ArmorItem.Type.CHESTPLATE,heavy?29:15,
-                ArmorItem.Type.LEGGINGS,heavy?23:12, ArmorItem.Type.BOOTS,heavy?14:8,
-                ArmorItem.Type.BODY,heavy?29:15),heavy?21:29,net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE,
-                ()->Ingredient.of(BuiltInRegistries.ITEM.get(key(species+"_scale"))),
-                List.of(new ArmorMaterial.Layer(key(id))),heavy?11:5,heavy?.22f:.06f));
-            for(var slot:List.of(ArmorItem.Type.HELMET,ArmorItem.Type.CHESTPLATE,ArmorItem.Type.LEGGINGS,ArmorItem.Type.BOOTS)){
-                Engine.materials.add(Engine.ITEMS.register(id+"_"+slot.name().toLowerCase(Locale.ROOT),
-                    ()->new Plate(material,slot,heavy,id)));
+            var material=Kit.armor(id,heavy?18:9,heavy?29:15,heavy?23:12,heavy?14:8,heavy?11:5,heavy?.22f:.06f,heavy);
+            for(var slot:List.of(ArmorType.HELMET,ArmorType.CHESTPLATE,ArmorType.LEGGINGS,ArmorType.BOOTS)){
+                Engine.materials.add(Engine.ITEMS.registerItem(id+"_"+slot.name().toLowerCase(Locale.ROOT),
+                    p->new Plate(p,material,slot,heavy,id)));
             }
         }
         for(boolean eye:new boolean[]{true,false})
-            Engine.materials.add(Engine.ITEMS.register(species+(eye?"_lens":"_brooch"),()->new Charm(species,eye)));
+            Engine.materials.add(Engine.ITEMS.registerItem(species+(eye?"_lens":"_brooch"),p->new Charm(p,species,eye)));
     }
     static ItemAttributeModifiers add(ItemAttributeModifiers m,Holder<Attribute> a,String name,double amount,EquipmentSlotGroup group){
         return m.withModifierAdded(a,new AttributeModifier(key(name),amount,ADD_VALUE),group);
@@ -68,14 +65,14 @@ final class Arsenal {
     }
     static final class Plate extends DragonArmor {
         final boolean heavy;
-        Plate(Holder<ArmorMaterial> material,Type slot,boolean heavy,String id){
-            super(material,slot,new Properties().durability(heavy?3600:1800).fireResistant().rarity(Rarity.EPIC),id);
+        Plate(Item.Properties p,ArmorMaterial material,ArmorType slot,boolean heavy,String id){
+            super(p,material,slot,id,q->q.durability(heavy?3600:1800).fireResistant().rarity(Rarity.EPIC).attributes(stats(material,slot,heavy)));
             this.heavy=heavy;
         }
-        @Override public ItemAttributeModifiers getDefaultAttributeModifiers(){
+        static ItemAttributeModifiers stats(ArmorMaterial material,ArmorType type,boolean heavy){
             var group=EquipmentSlotGroup.bySlot(type.getSlot());
             String id="weight_"+type.getName();
-            var m=speed(super.getDefaultAttributeModifiers(),id,heavy?-.045:.04,group);
+            var m=speed(material.createAttributes(type),id,heavy?-.045:.04,group);
             return switch(type){
                 case HELMET -> add(m,heavy?Attributes.ARMOR_TOUGHNESS:eternia.power.Stats.ACCURACY,id+"_focus",heavy?2:12,group);
                 case CHESTPLATE -> add(m,heavy?Attributes.MAX_HEALTH:Attributes.ATTACK_SPEED,id+"_core",heavy?60:.15,group);
@@ -84,23 +81,23 @@ final class Arsenal {
                 default -> m;
             };
         }
-        @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag flag){
+        @Override public void appendHoverText(ItemStack s,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
             lines.add(Component.literal(heavy?"3,600 durability • −4.5% base speed":"1,800 durability • +4% base speed").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
     }
     static final class Charm extends Item {
         final boolean lens;
         final String affinity;
-        Charm(String id,boolean eye){
-            super(new Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC).attributes(charmStats(id,eye)));lens=eye;affinity=id;
+        Charm(Item.Properties p,String id,boolean eye){
+            super(p.stacksTo(1).fireResistant().rarity(Rarity.EPIC).attributes(charmStats(id,eye)));lens=eye;affinity=id;
         }
-        @Override public void appendHoverText(ItemStack stack,TooltipContext c,List<Component> lines,TooltipFlag flag){
+        @Override public void appendHoverText(ItemStack stack,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
             if(lens)lines.add(Component.literal("Matching tools and blades • pulses recharge 1s faster").withStyle(net.minecraft.ChatFormatting.AQUA));
             else Resonance.describe(affinity,lines);
             lines.add(Component.literal(lens?"Offhand • reveal nearby visible monsters every 3s":"Offhand • below 30% HP, cleanse and heal 10% • 60s").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
-        @Override public void inventoryTick(ItemStack stack,net.minecraft.world.level.Level world,Entity entity,int slot,boolean selected){
-            if(!(world instanceof ServerLevel w)||!(entity instanceof Player p)||p.getOffhandItem()!=stack||!p.isAlive()||p.isSpectator())return;
+        @Override public void inventoryTick(ItemStack stack,ServerLevel w,Entity entity,EquipmentSlot slot){
+            if(!(entity instanceof Player p)||p.getOffhandItem()!=stack||!p.isAlive()||p.isSpectator())return;
             if(lens&&p.tickCount%60==0){
                 int count=0;
                 for(var mob:w.getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class,p.getBoundingBox().inflate(24))){
@@ -121,7 +118,7 @@ final class Arsenal {
             return switch(id){
                 case "light" -> add(m,Attributes.ATTACK_SPEED,"solar",.35,OFFHAND);
                 case "earth" -> add(m,Attributes.BLOCK_INTERACTION_RANGE,"quarry",1.5,OFFHAND);
-                case "inferno" -> add(m,CRITICAL_ATTACK_CHANCE,"ember",16,OFFHAND);
+                case "inferno" -> add(m,CRIT_CHANCE,"ember",16,OFFHAND);
                 case "glacial" -> add(m,Attributes.ENTITY_INTERACTION_RANGE,"rime",.75,OFFHAND);
                 case "tempest" -> add(m,eternia.power.Stats.ACCURACY,"gale",28,OFFHAND);
                 default -> add(m,Attributes.ATTACK_DAMAGE,"hollow",14,OFFHAND);
@@ -137,10 +134,10 @@ final class Arsenal {
             default -> add(m,Attributes.MAX_HEALTH,"bone",80,OFFHAND);
         };
     }
-    static Item weapon(Gear gear){
+    static Item weapon(Item.Properties base,Gear gear){
         Form f=gear.form();
-        var m=DiggerItem.createAttributes(Tiers.NETHERITE,f.damage,f.speed-4);
-        m=add(m,CRITICAL_ATTACK_CHANCE,"edge",f.crit,MAINHAND);
+        var m=Kit.melee(f.damage,f.speed-4);
+        m=add(m,CRIT_CHANCE,"edge",f.crit,MAINHAND);
         m=add(m,eternia.power.Stats.ACCURACY,"aim",f.precision,MAINHAND);
         switch(f){
             case LONGSWORD -> m=add(m,Attributes.ENTITY_INTERACTION_RANGE,"long",.6,MAINHAND);
@@ -154,20 +151,16 @@ final class Arsenal {
             case SICKLE -> m=add(m,Attributes.MINING_EFFICIENCY,"harvest",10,MAINHAND);
             default -> {}
         }
-        var props=new Item.Properties().attributes(m).fireResistant().rarity(Rarity.EPIC);
-        Item item=switch(f){
-            case AXE -> new AxeItem(Tiers.NETHERITE,props){
-                @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> l,TooltipFlag t){describe(gear,l);}
-            };
-            case PICKAXE -> new PickaxeItem(Tiers.NETHERITE,props){
-                @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> l,TooltipFlag t){describe(gear,l);}
-            };
-            case SICKLE -> new HoeItem(Tiers.NETHERITE,props){
-                @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> l,TooltipFlag t){describe(gear,l);}
-            };
-            default -> new SwordItem(Tiers.NETHERITE,props){
-                @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> l,TooltipFlag t){describe(gear,l);}
-            };
+        var netherite=net.minecraft.world.item.ToolMaterial.NETHERITE;
+        var tool=switch(f){
+            case AXE -> base.axe(netherite,f.damage,f.speed-4);
+            case PICKAXE -> base.pickaxe(netherite,f.damage,f.speed-4);
+            case SICKLE -> base.hoe(netherite,f.damage,f.speed-4);
+            default -> base.sword(netherite,f.damage,f.speed-4);
+        };
+        // Axe stripping and sickle tilling were behaviours of the removed AxeItem/HoeItem classes: to restore natively.
+        Item item=new Item(tool.attributes(m).fireResistant().rarity(Rarity.EPIC)){
+            @Override public void appendHoverText(ItemStack s,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag t){describe(gear,new Sink(tooltipOut));}
         };
         weapons.put(item,gear);
         return item;
@@ -208,7 +201,7 @@ final class Arsenal {
     static void awaken(LivingDamageEvent.Post e){
         LivingEntity v=e.getEntity();
         Gear g=held(v,e.getSource());
-        if(g==null||e.getNewDamage()<=0)return;
+        if(g==null||e.getInflictedDamage()<=0)return;
         Player p=(Player)e.getSource().getEntity();
         ServerLevel level=(ServerLevel)v.level();
         long now=level.getGameTime(),remaining=p.getPersistentData().getLongOr("DragonkindPulseUntil",0L)-now;
@@ -221,7 +214,7 @@ final class Arsenal {
             case "earth" -> {v.push(0,-.75,0);v.needsSync=true;v.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,80,3),p);}
             case "inferno" -> {
                 v.setRemainingFireTicks(Math.max(v.getRemainingFireTicks(),100));
-                v.knockback(1.7,p.getX()-v.getX(),p.getZ()-v.getZ());v.needsSync=true;
+                Kit.knock(v,1.7,p.getX()-v.getX(),p.getZ()-v.getZ());v.needsSync=true;
             }
             case "glacial" -> {
                 v.setTicksFrozen(Math.max(v.getTicksFrozen(),200));

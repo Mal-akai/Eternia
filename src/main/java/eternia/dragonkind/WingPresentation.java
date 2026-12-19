@@ -12,7 +12,7 @@ final class WingPresentation {
     static BossEvent.BossBarColor bar(String id){return switch(id){case "inferno"->BossEvent.BossBarColor.RED;case "glacial","water","thunder"->BossEvent.BossBarColor.BLUE;case "earth","acid","poison"->BossEvent.BossBarColor.GREEN;case "light","lightning"->BossEvent.BossBarColor.YELLOW;case "withered"->BossEvent.BossBarColor.PURPLE;case "psychic"->BossEvent.BossBarColor.PINK;default->BossEvent.BossBarColor.WHITE;};}
     static final class Part extends Item {
         private final String affinity;
-        Part(String affinity){super(new Properties());this.affinity=affinity;}
+        Part(Item.Properties p,String affinity){super(p);this.affinity=affinity;}
         @Override public Component getName(ItemStack stack){return tint(Component.translatable(getDescriptionId(stack)),affinity);}
     }
 }

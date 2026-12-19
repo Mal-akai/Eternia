@@ -13,8 +13,8 @@ import java.util.List;
 
 final class Relic extends Item {
     final String type;
-    Relic(String type){super(new Properties().stacksTo(1).rarity(Rarity.EPIC));this.type=type;}
-    @Override public void appendHoverText(ItemStack stack,Item.TooltipContext context,List<Component> lines,TooltipFlag flag){
+    Relic(Item.Properties p,String type){super(p.stacksTo(1).rarity(Rarity.EPIC));this.type=type;}
+    @Override public void appendHoverText(ItemStack stack,Item.TooltipContext context,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
         lines.add(Component.literal(switch(type){
             case "light" -> "Cleanse and restore 12% health to self and nearby allies";
             case "earth" -> "Resistance III and Haste III for 12s";
@@ -28,7 +28,7 @@ final class Relic extends Item {
     }
     @Override public InteractionResult use(Level level,Player p,InteractionHand hand){
         var stack=p.getItemInHand(hand);
-        if(p.getCooldowns().isOnCooldown(this))return InteractionResult.FAIL;
+        if(p.getCooldowns().isOnCooldown(new ItemStack(this)))return InteractionResult.FAIL;
         if(!level.isClientSide()){
             switch(type){
                 case "light" -> {

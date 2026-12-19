@@ -17,7 +17,7 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(modid=Dragonkind.ID)
-public final class DragonWings extends ElytraItem {
+public final class DragonWings extends Item {
     private static final Identifier LIFT=Identifier.fromNamespaceAndPath(Dragonkind.ID,"wing_lift");
     // Synced, zero-value flag for observers. Never contributes flight permission.
     static final Identifier BEATING=Identifier.fromNamespaceAndPath(Dragonkind.ID,"wing_motion");
@@ -25,10 +25,9 @@ public final class DragonWings extends ElytraItem {
     private static final Identifier BACK=Identifier.fromNamespaceAndPath(Dragonkind.ID,"back_lift");
     private static final AttributeModifier BACK_LIFT=new AttributeModifier(BACK,1,AttributeModifier.Operation.ADD_VALUE);
     final String affinity;
-    public DragonWings(){this("inferno");}
-    public DragonWings(String affinity){
-        super(new Item.Properties().durability(432).fireResistant().rarity(Rarity.EPIC)
-            .component(DataComponents.UNBREAKABLE,new Unbreakable(false))
+    public DragonWings(Item.Properties p,String affinity){
+        super(p.durability(432).component(DataComponents.GLIDER,net.minecraft.util.Unit.INSTANCE).equippable(EquipmentSlot.CHEST).fireResistant().rarity(Rarity.EPIC)
+            .component(DataComponents.UNBREAKABLE,net.minecraft.util.Unit.INSTANCE)
             .attributes(ItemAttributeModifiers.builder().add(NeoForgeMod.CREATIVE_FLIGHT,
                 new AttributeModifier(LIFT,1,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.CHEST).build().withTooltip(false)));
         this.affinity=affinity;
@@ -39,11 +38,8 @@ public final class DragonWings extends ElytraItem {
     static boolean equipped(Player p){
         return WingSlot.equipped(p).getItem() instanceof DragonWings;
     }
-    @Override public boolean canElytraFly(ItemStack s, LivingEntity e){
-        return (!(e instanceof Player p) || (!p.getAbilities().flying && !p.isShiftKeyDown())) && super.canElytraFly(s,e);
-    }
     @Override public Component getName(ItemStack stack){return WingPresentation.tint(Component.translatable("wing.eternia_dragonkind."+affinity+".name"),affinity);}
-    @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag flag){
+    @Override public void appendHoverText(ItemStack s,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
         String key="wing.eternia_dragonkind."+affinity;
         lines.add(WingPresentation.muted(Component.translatable(key+".lore")).withStyle(ChatFormatting.ITALIC));
         lines.add(Component.empty());

@@ -314,7 +314,7 @@ final class Ecology {
         nourish(d,1,true);d.life.task="eat";return true;
     }
     static void death(ServerLevel w,InfernoDragon d){
-        if(d.life.recoveredEgg!=null){var egg=d.life.recoveredEgg;d.life.recoveredEgg=null;var item=Engine.eggs.get(egg.getStringOr("type","")+"_nest");if(item!=null){var stack=new net.minecraft.world.item.ItemStack(item.get());stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(egg));d.spawnAtLocation(stack);}}
+        if(d.life.recoveredEgg!=null){var egg=d.life.recoveredEgg;d.life.recoveredEgg=null;var item=Engine.eggs.get(egg.getStringOr("type","")+"_nest");if(item!=null){var stack=new net.minecraft.world.item.ItemStack(item.get());stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(egg));d.spawnAtLocation((net.minecraft.server.level.ServerLevel)d.level(),stack);}}
         var db=Territories.of(w);
         if(db.claims.remove(d.getUUID())!=null)db.setDirty();
         if(d.life.mate!=null&&w.getEntity(d.life.mate) instanceof InfernoDragon other&&d.getUUID().equals(other.life.mate)){
@@ -624,7 +624,7 @@ final class Ecology {
                     if(q!=null&&put(w,d,q,l.cargo)){l.cargo=null;l.deposit=seconds(cfg.raidSeconds);return false;}
                 }
             }
-            d.spawnAtLocation(l.cargo);l.cargo=null;return false;
+            d.spawnAtLocation((net.minecraft.server.level.ServerLevel)d.level(),l.cargo);l.cargo=null;return false;
         }
         var p=l.ore;
         if(!cfg.steal||--l.oreTime<=0||!loaded(w,p)||!metal(w.getBlockState(p).getBlock())){l.ore=null;return false;}

@@ -19,7 +19,7 @@ final class FormEgg extends Item {
             Engine.eggs.put(species+"_nest",Engine.ITEMS.register(species+"_nest_egg",()->new Item(new Item.Properties().stacksTo(1)){
                 @Override public InteractionResult useOn(UseOnContext c){return Ecology.placeEgg(c,species);}
                 @Override public Component getName(ItemStack s){return WingPresentation.tint(Component.translatable(getDescriptionId(s)),species); }
-                @Override public void appendHoverText(ItemStack s,TooltipContext t,List<Component> l,TooltipFlag f){
+                @Override public void appendHoverText(ItemStack s,Item.TooltipContext t,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag f){java.util.List<Component> l=new Sink(tooltipOut);
                     l.add(WingPresentation.muted(Component.translatable("egg.eternia_dragonkind."+species+".lore")).withStyle(net.minecraft.ChatFormatting.ITALIC));
                 }
             }));
@@ -31,7 +31,7 @@ final class FormEgg extends Item {
         }
     }
     @Override public Component getName(ItemStack stack){return WingPresentation.tint(Component.translatable(getDescriptionId(stack)),type);}
-    @Override public void appendHoverText(ItemStack stack,Item.TooltipContext ctx,List<Component> lines,TooltipFlag flag){
+    @Override public void appendHoverText(ItemStack stack,Item.TooltipContext ctx,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Sink(tooltipOut);
         
     }
     @Override public InteractionResult useOn(UseOnContext ctx){

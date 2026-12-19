@@ -38,7 +38,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     boolean femaleForm(){return entityData.get(FEMALE)&&SPECIES.contains(art());}
     private static final float HP = 10000;
     private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(InfernoDragon.class, EntityDataSerializers.INT);
-    private final ServerBossEvent boss = new ServerBossEvent(getDisplayName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
+    private final ServerBossEvent boss = new ServerBossEvent(java.util.UUID.randomUUID(),getDisplayName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
     private int cooldown = 40, actionTicks;
     boolean initialized, noReward = true;
     public InfernoDragon(EntityType<? extends Monster> type, Level level) {
@@ -87,8 +87,8 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         nextVisit=tickCount+4800;
         return Ecology.fly(w,this,BlockPos.of(best.site()).above(5),"revisit");
     }
-    @Override public boolean killedEntity(ServerLevel w,LivingEntity prey){
-        boolean result=super.killedEntity(w,prey);
+    @Override public boolean killedEntity(ServerLevel w,LivingEntity prey,DamageSource source){
+        boolean result=super.killedEntity(w,prey,source);
         if(result&&prey.isDeadOrDying()){
             if(prey instanceof Player p)remember(p,true);
             Ecology.eat(this,prey);
@@ -218,8 +218,11 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         }
         applied=true;
     }
-    @Override public void addAdditionalSaveData(CompoundTag t){
-        super.addAdditionalSaveData(t);life.save(t);if(premature!=null)t.store("DKPremature",net.minecraft.core.UUIDUtil.CODEC,premature);
+    @Override protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out){
+        super.addAdditionalSaveData(out);var t=new CompoundTag();save(t);out.store("Dragonkind",CompoundTag.CODEC,t);
+    }
+    private void save(CompoundTag t){
+        life.save(t);if(premature!=null)t.store("DKPremature",net.minecraft.core.UUIDUtil.CODEC,premature);
         t.putInt("DKFull",sated);
         int n=0;
         for(var r:rivals.book.values()){
@@ -249,8 +252,11 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         if(victim!=null)t.store("DKRelease",net.minecraft.core.UUIDUtil.CODEC,victim);
     }
     private String savedId="inferno";
-    @Override public void readAdditionalSaveData(CompoundTag t){
-        super.readAdditionalSaveData(t);life.load(t);premature=t.read("DKPremature",net.minecraft.core.UUIDUtil.CODEC).isPresent()?t.read("DKPremature",net.minecraft.core.UUIDUtil.CODEC).orElseThrow():null;
+    @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in){
+        super.readAdditionalSaveData(in);load(in.read("Dragonkind",CompoundTag.CODEC).orElseGet(CompoundTag::new));
+    }
+    private void load(CompoundTag t){
+        life.load(t);premature=t.read("DKPremature",net.minecraft.core.UUIDUtil.CODEC).isPresent()?t.read("DKPremature",net.minecraft.core.UUIDUtil.CODEC).orElseThrow():null;
         sated=Math.clamp(t.getIntOr("DKFull",0),0,2400);
         rivals.book.clear();
         for(int n=0;n<4;n++){
@@ -314,7 +320,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     }
     @Override protected void dropCustomDeathLoot(ServerLevel world,DamageSource src,boolean playerKill){
         super.dropCustomDeathLoot(world,src,playerKill);
-        if(life.cargo!=null){spawnAtLocation(life.cargo);life.cargo=null;}
+        if(life.cargo!=null){spawnAtLocation((ServerLevel)level(),life.cargo);life.cargo=null;}
         if((noReward&&!hunt)||!playerKill)return;
         if(hunt&&!(src.getEntity() instanceof Player))return;
         hunt=false;
@@ -327,7 +333,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             while(count>0){
                 var stack=new ItemStack(item);
                 int batch=Math.min(count,Math.max(1,stack.getMaxStackSize()));
-                stack.setCount(batch);spawnAtLocation(stack);count-=batch;
+                stack.setCount(batch);spawnAtLocation((ServerLevel)level(),stack);count-=batch;
             }
         }
     }
@@ -337,11 +343,11 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             remove(net.minecraft.world.entity.Entity.RemovalReason.KILLED);
         }
     }
-    @Override public boolean hurt(DamageSource src,float amount){
+    @Override public boolean hurtServer(ServerLevel hurtLevel,DamageSource src,float amount){
         if(src.getEntity() instanceof InfernoDragon dragon&&kin(dragon))return false;
         if(src.getEntity()!=null)amount=Math.min(amount*(1-stats().reduction())*(eggThief!=null?.8f:1f),getMaxHealth()*profile.hitCap());
         float hpBefore=getHealth();
-        boolean result=super.hurt(src,amount);
+        boolean result=super.hurtServer(hurtLevel,src,amount);
         if(result&&src.getEntity() instanceof Player hitter&&level() instanceof ServerLevel&&eligible(hitter)){
             if(hpBefore>getHealth())remember(hitter,false);
             intel(hitter).incoming(Math.max(0,hpBefore-getHealth())/Math.max(1,getMaxHealth()),distanceToSqr(hitter)<64);
@@ -639,7 +645,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         if(crush)lastHit+=" crushWear="+wear;
         if(landed&&push>0&&target.isAlive()){
             Vec3 v=towards(target.position());
-            target.knockback(push,v.x*-1,v.z*-1);target.needsSync=true;
+            Kit.knock(target,push,v.x*-1,v.z*-1);target.needsSync=true;
         }
         try{
             if(art!=null){
@@ -806,7 +812,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             if(isNoGravity())soaring=Math.min(60,soaring+1);
             return;
         }
-        if(soaring>=20&&age>=2&&landingCooldown==0&&!isInWaterOrBubble()){
+        if(soaring>=20&&age>=2&&landingCooldown==0&&!isInWater()){
             landingCooldown=45;
             w.broadcastEntityEvent(this,(byte)110);
             playSound(SoundEvents.GENERIC_EXPLODE.value(),1.6F,.65F);
@@ -823,7 +829,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         gripReport="attempt@"+tickCount;
         gripDelay=180;
         if(t.isPassenger()||t.isVehicle()||t instanceof InfernoDragon||t.getBbWidth()>1.8*getScale()||!getPassengers().isEmpty()
-                ||!t.startRiding(this,true)){
+                ||!t.startRiding(this,true,true)){
             gripDelay=50;gripReport="mount denied, bite fallback@"+tickCount;
             bite(t,.8F,1.2);lastHit="grab rejected: passenger/size/mount restriction; "+lastHit;return;
         }
@@ -910,7 +916,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             }
         }else if(id==3&&time==18){
             if(profile.particles()>0)w.sendParticles(effect(),getX(),getEyeY(),getZ(),profile.particles()*6,2,1,2,.13);
-            if(distanceTo(t)<reach+2&&hasLineOfSight(t))t.knockback(1.4,getX()-t.getX(),getZ()-t.getZ());
+            if(distanceTo(t)<reach+2&&hasLineOfSight(t))Kit.knock(t,1.4,getX()-t.getX(),getZ()-t.getZ());
         }else if(id==4&&time==15||id==5&&time==10)slam(w,id);
         else if((id==1&&time==10||id==6&&time==12||id==7&&time==11)&&distanceTo(t)<=reach&&hasLineOfSight(t)&&heading.dot(towards(t.position()))>0){
             if(id==1)bite(t,.8F,.95);
@@ -1323,7 +1329,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     }
     private boolean roost(ServerLevel w){
         if(!nearBed()||tickCount<awakeUntil||hurtTime>0||tickCount-lastBlow<60||action()!=0||
-            life.cargo!=null||life.recoveredEgg!=null||chewing>0||isInWaterOrBubble()||isInLava()||isPassenger()){
+            life.cargo!=null||life.recoveredEgg!=null||chewing>0||isInWater()||isInLava()||isPassenger()){
             if(berth!=null)leaveBed(40);
             return false;
         }
@@ -1370,7 +1376,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         if(berth!=null)return;
         if(isNoAi()||!isAlive()||escape>0)return;
         var prey=getTarget();
-        boolean climb=isInWaterOrBubble()||isInLava()||(prey!=null&&prey.getY()>getY()+3&&hasLineOfSight(prey));
+        boolean climb=isInWater()||isInLava()||(prey!=null&&prey.getY()>getY()+3&&hasLineOfSight(prey));
         if(airLock>0)airLock--;
         if(navigation==landPath){
             groundTime++;

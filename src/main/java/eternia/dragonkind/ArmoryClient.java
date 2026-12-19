@@ -9,7 +9,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 /** Client only. Humanoid skeleton preserves vanilla player pose and equipment slots. */
-@EventBusSubscriber(modid=Dragonkind.ID, bus=EventBusSubscriber.Bus.MOD, value=Dist.CLIENT)
+@EventBusSubscriber(modid=Dragonkind.ID, value=Dist.CLIENT)
 public final class ArmoryClient {
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
