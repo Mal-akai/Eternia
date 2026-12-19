@@ -37,7 +37,13 @@ shooter=$!
 ui() {
   for i in $(seq 1 120); do grep -q "Eternia smoke: placed creatures" smoke-client.log 2>/dev/null && break; sleep 2; done
   sleep 25
-  win=$(xdotool search --name "Minecraft" 2>/dev/null | head -1); [ -z "$win" ] && { echo "UI: no window"; return; }
+  win=""; best=0
+  for w in $(xdotool search --onlyvisible --name '.*' 2>/dev/null; xdotool search --name '.*' 2>/dev/null); do
+    eval "$(xdotool getwindowgeometry --shell "$w" 2>/dev/null)"
+    echo "UI: window $w '$(xdotool getwindowname "$w" 2>/dev/null)' ${WIDTH:-0}x${HEIGHT:-0} at ${X:-?},${Y:-?}"
+    a=$(( ${WIDTH:-0} * ${HEIGHT:-0} )); if [ "$a" -gt "$best" ] && [ "${WIDTH:-0}" -lt 1280 ]; then best=$a; win=$w; fi
+  done
+  [ -z "$win" ] && { echo "UI: no window"; return; }
   xdotool windowactivate "$win" 2>/dev/null; xdotool windowfocus "$win" 2>/dev/null
   eval "$(xdotool getwindowgeometry --shell "$win")"
   # Minecraft's automatic GUI scale: the largest s with width/s >= 320 and height/s >= 240.
