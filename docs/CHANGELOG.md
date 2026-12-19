@@ -1,3 +1,17 @@
+# Native creature souls (branch claude/native-souls)
+
+Author: Claude. Replaces the health-based kill budget with a soul for every creature, following the #5 canon. All numbers are **provisional balance**.
+
+- **Every creature has its own soul** (`eternia.life.CreatureSoul`, saved on the entity): a persistent soul identity, kept apart from its energy (capacity and current Tao). The Ego/Spirituality/Body aspects will attach to that identity later.
+- **Capacity is nearly random per individual.** A species gives only a loose prior (`eternia/registry/creature_souls.json`, falling back to max health × 5); individuals spread widely around it (log-normal, potential 0.1–5×), and about 0.3% are born anomalies 3–8× stronger. Unbounded capacity exists as a flag that only authored content can grant; it is never rolled.
+- **Origin matters.** Natural, bred and egg-born creatures start full; spawner- and command-made creatures start with 20% of capacity, which removes the spawner-farm incentive.
+- **One shared extraction policy** (`eternia.life.Extraction`): an ordinary kill takes 35% of the soul's current Tao; Soul Devouring (for dragons) takes 85%. The anti-farm ledger applies to both. Every creature, ability and weapon will use this instead of its own rule.
+- **Unclaimed Tao leaves with the soul** to Gaia's artificial sun, recorded on a world ledger (`eternia:gaia_sun`). Nothing is created or destroyed; what the sun does with it stays open until the reincarnation rules are written. The soul's reserve is emptied on extraction, so no soul can be harvested twice.
+- The removed ambient deposit (`Ambient.deposit`) is gone; dead creatures no longer refill the area around them.
+- Tests: `TaoTest` checks reproducible rolls, the spread and anomaly rate, origins, conservation of every split, the save format and the species table.
+
+Crosswalk #12 rows touched: *EP/existence and power appraisal* (per-creature capacity/current now exists; appraisal still missing) and *Intrinsic/racial skills* (species prior only; the profile registry is still missing).
+
 # Eternia V0.10.1 — client startup hotfix
 
 Base: Eternia V0.10 (JAR sha256 1035b64a…e81). Author of this change: Claude. Scope: one networking bug; no gameplay, balance, lore or save-format changes.
