@@ -84,7 +84,6 @@ public final class Daps {
         int before=Cultivation.stamina(d);
         int after=Math.min(Cultivation.staminaMax(d),before+(resonance?20:8));
         d.putInt("stamina",after);Meditation.get(p).setDirty();Energy.sync(p);
-        p.swing(InteractionHand.MAIN_HAND);
         if(resonance)p.addEffect(new MobEffectInstance(MobEffects.SPEED,200,0,false,true,true));
         Artisans.tell(p,(resonance?"RESONANT DAP":"Clean dap")+" • +"+(after-before)+" stamina");
     }
