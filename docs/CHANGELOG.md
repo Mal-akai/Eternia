@@ -173,3 +173,5 @@ Status: IMPLEMENTED BUT NEEDS PLAYTEST for visuals (face orientation and sign co
 # Original Dragonkind gear art (branch aristotle/dragon-gear-art, 19 Dec 2026)
 
 Author: Aristotle. 73 original held gear models for the ported item IDs, 12 original paletted atlases, 12 interim worn glider textures/equipment assets plus 12 WingRig atlas textures. Existing GUI model payloads unchanged. DragonWings binds the chest-slot equipment asset; no flight, combat, recipe or balance changes. See docs/art/DRAGON_GEAR.md and the offline preview. Local validation 73/73 existing GUI models preserved, all generated references and UV bounds checked; 26.3 CI/equip test pending. Full WingRig render-layer restoration is separate Claude integration work.
+
+- Creative inventory: expose all registered Dragonkind weapons, armor, shields and talismans (not just wings and parts), preserve operator egg policy. First CI identified missing Equippable package import; corrected to the current equipment namespace.

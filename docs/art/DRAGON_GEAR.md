@@ -9,3 +9,5 @@ Stacked on Claude's #22. Preserve existing registered IDs, GUI item-model payloa
 - Generate: `python tools/generate_dragon_gear.py docs/art/dragon_gear_gui_models.json` (Pillow).
 - Offline validation: 73/73 old GUI model objects equal; all model parent/texture references resolve to generated files, geometry bounds validated, 12 distinct equipped textures and 12 rig atlases. No local Java 25 or Minecraft runtime; Actions must compile and launch. Human: equip light/dark/fire wing chest items, examine third-person/glide plus original visual, swap/remove/relobby, check ordinary elytra unaffected; test actual held grips, drops, shields and GUI. Full player-model pose restoration remains Claude's integration task.
 - The six greatsword palettes and shield looks are visual proposals, not new lore or permissions.
+
+- Creative inventory filter now also exposes registered armory and talismans. First compile found missing Equippable import; corrected to net.minecraft.world.item.equipment.Equippable. Latest CI must pass before review.
