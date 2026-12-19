@@ -8,8 +8,15 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 neoForge {
     version = '26.3.0.119'
     runs {
-        client { client() }
-        server { server(); programArgument '--nogui' }
+        client {
+            client()
+            // CI smoke run: -Psmoke loads the 'smoke' world and turns on Eternia's test hooks.
+            if (project.hasProperty('smoke')) { programArguments.addAll('--quickPlaySingleplayer', 'smoke'); systemProperty 'eternia.smoke', 'true' }
+        }
+        server {
+            server(); programArgument '--nogui'
+            if (project.hasProperty('smoke')) systemProperty 'eternia.smoke', 'true'
+        }
     }
     mods { eternia { sourceSet(sourceSets.main) } }
     // Tests use Minecraft classes (CompoundTag, ServerPlayer...): give the test source set the same libraries.

@@ -57,7 +57,7 @@ jobs:
         with:
           name: smoke-${{ matrix.side }}-log
           path: |
-            smoke-${{ matrix.side }}.log
+            smoke-*.log
             run/crash-reports/
             run/logs/latest.log
           if-no-files-found: ignore

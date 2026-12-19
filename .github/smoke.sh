@@ -1,26 +1,35 @@
 #!/usr/bin/env bash
-# Launches Minecraft with Eternia and fails if it crashes before the deadline.
+# Launches Minecraft with Eternia and fails if it crashes or never reaches the expected point.
+#   server: boots a dedicated server; Eternia's smoke hook summons the Rig Test creature.
+#   client: makes a world with the server, opens it in a client on a virtual screen, and requires
+#           the model renderer to report that it drew the creature.
 # Usage: smoke.sh server|client <seconds>
 set -u
 side=$1; limit=$2
-mkdir -p run && cd run
-# CI-only test environment; the developer owns Minecraft.
-echo "eula=true" > eula.txt
-printf 'online-mode=false\nlevel-seed=eternia\nspawn-protection=0\n' > server.properties
-cd ..
-log=smoke-$side.log
-if [ "$side" = client ]; then
-  LIBGL_ALWAYS_SOFTWARE=1 timeout --signal=TERM "$limit" xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" ./gradlew runClient --no-daemon > "$log" 2>&1
-else
-  timeout --signal=TERM "$limit" ./gradlew runServer --no-daemon > "$log" 2>&1
-fi
+mkdir -p run
+echo "eula=true" > run/eula.txt   # CI-only test environment; the developer owns Minecraft.
+printf 'online-mode=false\nlevel-seed=eternia\nspawn-protection=0\n' > run/server.properties
+
+show() { grep -E "Mod List|Eternia [0-9]|Done \(|Eternia smoke|FATAL|ERROR|Exception|Caused by|crash report|-atlas|backend|Vulkan|GLX" "$1" | grep -v DEBUG | cut -c1-220 | head -60; }
+fail() { echo "SMOKE $side FAILED: $1"; tail -80 "$2" | cut -c1-220; exit 1; }
+check_crash() {
+  if [ -n "$(ls run/crash-reports 2>/dev/null)" ]; then echo "CRASH REPORT:"; cat run/crash-reports/* | head -150; exit 1; fi
+  if grep -q "FATAL\|ModLoadingException\|Failed to start the minecraft server\|Exception in thread \"main\"" "$1"; then fail "fatal error in log" "$1"; fi
+}
+
+timeout --signal=TERM 240 ./gradlew runServer -Psmoke --no-daemon > smoke-server.log 2>&1
+echo "--- server (exit $?; 124 = still running at the deadline, as intended)"; show smoke-server.log
+check_crash smoke-server.log
+grep -q "Done (" smoke-server.log || fail "server did not finish starting" smoke-server.log
+grep -q "Eternia smoke: summoned rig_test" smoke-server.log || fail "Rig Test was not summoned" smoke-server.log
+[ "$side" = server ] && { echo "SMOKE server OK"; exit 0; }
+
+mkdir -p run/saves && rm -rf run/saves/smoke && cp -r run/world run/saves/smoke
+LIBGL_ALWAYS_SOFTWARE=1 timeout --signal=TERM "$limit" xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" ./gradlew runClient -Psmoke --no-daemon > smoke-client.log 2>&1
 code=$?
-echo "exit code $code (124 = still running at the deadline, which is what we want)"
-grep -E "Mod List|Done \(|Eternia|Glory|FATAL|ERROR|Exception|Caused by|Crash|crash report|Created: .* atlas|Sound engine|Reloading ResourceManager" "$log" | grep -v "DEBUG" | head -80
-reports=$(ls run/crash-reports 2>/dev/null | wc -l)
-if [ "$reports" -gt 0 ]; then echo "CRASH REPORT FOUND"; cat run/crash-reports/* | head -120; exit 1; fi
-if grep -q "FATAL\|Exception in thread \"main\"\|Failed to start the minecraft server\|ModLoadingException\|No working graphics backend\|Could not create any graphics" "$log"; then echo "FATAL ERROR IN LOG"; exit 1; fi
-if [ "$side" = server ] && ! grep -q "Done (" "$log"; then echo "SERVER DID NOT FINISH STARTING"; tail -60 "$log"; exit 1; fi
-if [ "$side" = client ] && ! grep -q "Created: .*atlas" "$log"; then echo "CLIENT NEVER LOADED TEXTURES (graphics did not start)"; grep -E "backend|GLX|Vulkan|OpenGL" "$log" | head; exit 1; fi
-if [ "$code" -ne 124 ]; then echo "GAME EXITED EARLY"; tail -60 "$log"; exit 1; fi
-echo "SMOKE $side OK"
+echo "--- client (exit $code)"; show smoke-client.log
+check_crash smoke-client.log
+grep -q "\-atlas" smoke-client.log || fail "client never loaded textures (graphics did not start)" smoke-client.log
+grep -q "Eternia smoke: drew" smoke-client.log || fail "model renderer never drew the Rig Test creature" smoke-client.log
+[ "$code" -eq 124 ] || fail "client exited early" smoke-client.log
+echo "SMOKE client OK"

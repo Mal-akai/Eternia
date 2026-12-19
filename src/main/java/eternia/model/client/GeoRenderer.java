@@ -41,6 +41,7 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
     }
 
     private final Map<E, Instance> instances = new WeakHashMap<>();
+    private int smokeFrames;
 
     public GeoRenderer(EntityRendererProvider.Context context, float shadowRadius) {
         super(context);
@@ -86,6 +87,8 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
         final float[] m = state.bones;
         final int light = state.lightCoords;
         final int overlay = OverlayTexture.pack(0f, state.hasRedOverlay);
+        if (eternia.dev.Smoke.ACTIVE && ++smokeFrames == 60)
+            eternia.dev.Smoke.LOG.info("Eternia smoke: drew {} for 60 frames ({} quads)", state.texture, mesh.quads());
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(state.texture), (pose, buffer) -> draw(mesh, m, pose, buffer, light, overlay));
         poseStack.popPose();
         super.submit(state, poseStack, collector, camera);
