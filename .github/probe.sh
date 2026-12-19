@@ -1,17 +1,48 @@
 set -u
 JAR=build/moddev/artifacts/minecraft-patched-26.3.0.119.jar
 NEO=$(find ~/.gradle -name 'neoforge-26.3.0.119-universal.jar' | head -1)
-for c in net.minecraft.world.entity.Entity net.minecraft.world.entity.LivingEntity net.minecraft.world.entity.Mob net.minecraft.world.entity.player.Player \
-  net.minecraft.server.level.ServerPlayer net.minecraft.world.level.Level net.minecraft.server.level.ServerLevel net.minecraft.resources.ResourceKey \
-  net.minecraft.world.level.gamerules.GameRules net.minecraft.world.level.GameRules net.minecraft.world.item.Item 'net.minecraft.world.item.Item$Properties' \
-  net.minecraft.world.effect.MobEffects net.minecraft.world.InteractionResult net.minecraft.world.entity.EntitySpawnReason net.minecraft.nbt.CompoundTag \
-  net.minecraft.world.item.ItemStack net.minecraft.world.item.equipment.ArmorMaterial net.minecraft.world.item.equipment.ArmorMaterials net.minecraft.world.item.equipment.ArmorType \
-  net.minecraft.world.item.ToolMaterial net.minecraft.world.entity.ai.attributes.Attributes net.minecraft.world.level.levelgen.Heightmap net.minecraft.world.entity.EntityType \
-  net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.world.item.component.TooltipDisplay 'net.minecraft.world.item.Item$TooltipContext' net.minecraft.world.entity.monster.Monster; do
-  echo "##### $c"; javap -p -cp "$JAR:$NEO" "$c" 2>&1 | grep -E "public|protected" | grep -v "lambda\$" | sed 's/^ *//' | cut -c1-200
+echo "##### FIND"
+for n in AbstractVillager PlayerRenderer AvatarRenderer PlayerModel ClientPacketDistributor ItemProperties WeatheringCopper ArmorType Equippable ToolMaterial MultiBufferSource RenderType RenderTypes SubmitNodeCollector; do
+  echo "== $n"; (unzip -l "$JAR"; unzip -l "$NEO") | awk '{print $4}' | grep -E "/$n(\\\$[A-Za-z]+)?\.class$" | head -6
 done
-for c in net.neoforged.neoforge.event.entity.living.LivingDamageEvent 'net.neoforged.neoforge.event.entity.living.LivingDamageEvent$Pre' 'net.neoforged.neoforge.event.entity.living.LivingDamageEvent$Post' \
-  net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent net.neoforged.neoforge.event.tick.EntityTickEvent 'net.neoforged.neoforge.event.tick.PlayerTickEvent$Post' \
-  net.neoforged.fml.common.EventBusSubscriber 'net.neoforged.neoforge.client.event.RenderLivingEvent$Post' net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent; do
-  echo "##### $c"; javap -p -cp "$JAR:$NEO" "$c" 2>&1 | grep -E "public|protected" | sed 's/^ *//' | cut -c1-200
-done
+P(){ echo "##### $1"; javap -p -cp "$JAR:$NEO" "$1" 2>&1 | grep -E "public|protected" | grep -v 'lambda\$' | sed 's/^ *//' | grep -E "${2:-.}" | cut -c1-230; }
+P net.minecraft.client.gui.GuiGraphicsExtractor
+P net.minecraft.client.gui.screens.Screen "render|extract|keyPressed|hasControl|hasShift|isPauseScreen|init|onClose|mouseClicked"
+P net.minecraft.client.Minecraft "screen|Screen|gameRenderer|player |level "
+P net.minecraft.client.Camera "Entity|position|entity"
+P net.minecraft.client.renderer.GameRenderer "Camera|camera"
+P net.minecraft.world.item.equipment.ArmorMaterial
+P net.minecraft.world.item.equipment.ArmorMaterials
+P net.minecraft.world.item.equipment.ArmorType
+P net.minecraft.world.item.equipment.Equippable
+P 'net.minecraft.world.item.Item$Properties'
+P net.minecraft.world.item.ToolMaterial
+P net.minecraft.world.item.Item "appendHoverText|getDescriptionId|getDefaultAttributeModifiers|use\(|useOn|inventoryTick|isFoil|getName|Item\("
+P 'net.minecraft.world.item.Item$TooltipContext'
+P net.minecraft.world.InteractionResult
+P net.minecraft.world.entity.Entity "isInWater|spawnAtLocation|startRiding|killedEntity|hurt|getArmorSlots|isOnFire|getControllingPassenger"
+P net.minecraft.world.entity.LivingEntity "knockback|getArmorSlots|ArmorSlots|EquipmentSlot|hurtServer|Equipment"
+P net.minecraft.world.entity.OwnableEntity
+P net.minecraft.world.entity.TamableAnimal "Owner"
+P net.minecraft.server.level.ServerBossEvent "ServerBossEvent\("
+P net.minecraft.server.level.ServerLevel "Night|Day|Dark|sendParticles"
+P net.minecraft.world.level.saveddata.SavedData
+P net.minecraft.commands.CommandSourceStack "ermission"
+P net.minecraft.world.item.ItemCooldowns
+P net.minecraft.world.level.block.state.BlockBehaviour "onRemove|affectNeighbors|isSolidRender|onPlace"
+P 'net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase' "isSolidRender|is\("
+P net.minecraft.network.chat.ClickEvent
+P net.minecraft.tags.BlockTags "LOGS"
+P net.minecraft.world.level.material.PushReaction
+P net.minecraft.client.renderer.entity.layers.RenderLayer
+P net.neoforged.neoforge.client.event.RenderLevelStageEvent
+P 'net.neoforged.neoforge.client.event.RenderLevelStageEvent$AfterParticles'
+P net.neoforged.fml.common.EventBusSubscriber
+P 'net.neoforged.neoforge.event.entity.living.LivingDamageEvent$Post'
+P net.neoforged.neoforge.network.PacketDistributor
+P 'net.neoforged.neoforge.client.event.EntityRenderersEvent$AddLayers'
+P net.neoforged.neoforge.client.event.RegisterColorHandlersEvent
+P 'net.minecraft.world.entity.Entity$RemovalReason'
+P net.minecraft.world.entity.player.Player "getArmor|Inventory|getCooldowns|Equipment"
+P net.minecraft.core.registries.Registries "ARMOR|TRIM|EQUIPMENT"
+P net.minecraft.world.item.component.TooltipDisplay
