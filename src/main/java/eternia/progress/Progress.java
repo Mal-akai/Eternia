@@ -88,6 +88,9 @@ public final class Progress {
         apply(p);
     }
 
+    /** Test hook for the launch test (same rules as a player click). */
+    public static void smokeBuy(ServerPlayer p, String id) { buy(p, id); sync(p); }
+
     /** Owned abilities: those unlocked by owned nodes. */
     static List<String> abilities(List<String> owned) {
         var out = new ArrayList<String>();

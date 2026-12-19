@@ -58,6 +58,14 @@ public final class Smoke {
         run(server, "execute at " + who + " run summon eternia_dragonkind:inferno_dragon ~-5 ~21 ~-10 {NoAI:1b}");
         run(server, "gamemode spectator " + who);
         run(server, "execute at " + who + " run tp " + who + " ~ ~27 ~9 180 35");
+        // Exercise the skill tree through the real server rules: points, purchases, prerequisites and abilities.
+        var player = server.getPlayerList().getPlayerByName(who);
+        if (player != null) {
+            eternia.artisans.PlayerPoints.grant(player, 400);
+            for (String node : new String[]{"vigor_1", "swift_feet", "passing_step", "heavy_hand", "warpath"})
+                eternia.progress.Progress.smokeBuy(player, node);
+            LOG.info("Eternia smoke: skill tree nodes {} , {} points left", eternia.artisans.PlayerPoints.nodes(player), eternia.artisans.PlayerPoints.free(player));
+        }
         LOG.info("Eternia smoke: placed creatures in front of {}", who);
     }
 

@@ -20,6 +20,11 @@ public final class PlayerPoints {
     /** Spendable points (natural + fused). */
     public static int free(ServerPlayer p) { var d = d(p); return Cultivation.naturalFree(d) + Cultivation.fusedFree(d); }
 
+    /** Adds natural points (admin and test use). */
+    public static void grant(ServerPlayer p, int amount) {
+        var d = d(p); d.putInt("naturalPP", Math.min(Cultivation.POINT_CAP, Cultivation.natural(d) + Math.max(0, amount))); dirty(p);
+    }
+
     /** Learned tree nodes, in purchase order. */
     public static List<String> nodes(ServerPlayer p) {
         var out = new ArrayList<String>();
