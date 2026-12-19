@@ -1,0 +1,19 @@
+name: API probe (temporary, not for merging)
+on:
+  push:
+    branches: [claude/api-probe]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v5
+      - run: ./gradlew compileJava --no-daemon -q
+      - name: Locate Minecraft jars
+        run: |
+          cat build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties | head -5
+          find build ~/.gradle -name '*.jar' \( -iname '*minecraft*' -o -iname '*neoforge*' \) 2>/dev/null | grep -v -i "loader\|coremods\|mixin" | head -20
+      - name: Print API
+        run: bash .github/probe.sh
