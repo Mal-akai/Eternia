@@ -1,3 +1,16 @@
+# Dragonkind inside Eternia, and the shared power layer (branch claude/dragonkind-port)
+
+Author: Claude. Dragonkind now runs inside the one Eternia JAR on Minecraft 26.3. All new numbers are **provisional balance**.
+
+- **Dragonkind is a module of Eternia**, not a separate mod: dragons, eggs, nests, territories, wings, greatswords, the 8 weapon forms, light and heavy armour, shields, talismans, lenses, brooches, dragon parts, the field guide and the `/dragonkind` and `/dragonbook` commands. Its creative tab is "Eternia • Dragonkind".
+- **No third-party art**: every dragon uses the original placeholder dragon model; items and worn armour borrow vanilla looks until original art exists; nest eggs look like the vanilla dragon egg.
+- **Shared power layer** (`eternia.power`) replaces Tensura for everything, not just dragons: Mana / Stamina / Spirit pools and attributes, accuracy, dodge and critical stats, elemental damage tags, per-element resistances, spirit damage, and native status effects (paralysis, fear, black burn, fatal poison, mana poison, mana regeneration, magic and physical barriers, strengthen).
+- **Model engine**: a second animation layer (head/attacks over the body), used by the dragons.
+- **Set aside, listed in `docs/ports/Dragonkind_Port.md`**: wing drawing on players and wing trails, the breath beam visual, egg colours, shield blocking pose, the back slot (wings go in the chest slot), the four flight mixins, axe stripping and sickle tilling.
+- Launch test now also spawns a Dragonkind dragon with live AI.
+
+Crosswalk #12 rows touched: EP/existence appraisal, magicule pool, resist skills, status effects (native replacements as listed in the port notes).
+
 # Native creature souls (branch claude/native-souls)
 
 Author: Claude. Replaces the health-based kill budget with a soul for every creature, following the #5 canon. All numbers are **provisional balance**.
