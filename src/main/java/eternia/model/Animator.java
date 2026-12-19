@@ -36,7 +36,9 @@ public final class Animator {
         public final String name;
         private final int transition;
         private GeoAnimation current;
-        private float started;
+        private float started;          // tick the animation began (for blending)
+        private float base, baseAt;     // animation-time seconds reached at tick baseAt (speed rebasing)
+        private float speed = 1f;
         // Bones this layer drives, as resolved indices per channel, cached per animation.
         private int[][] driven = new int[3][0];
         private Pose snapshot;            // this layer's last output, for blending into a new animation
@@ -60,11 +62,24 @@ public final class Animator {
             } else snapshotDriven = new int[3][0];
             current = next;
             started = ticks;
+            base = 0; baseAt = ticks;
             driven = resolve(next);
         }
 
+        /**
+         * Playback speed multiplier (1 = authored speed). Changing speed rebases the timeline at {@code ticks},
+         * so the animation continues from the same frame at the new rate: a slowing walk never jumps or runs backwards.
+         */
+        public void speed(float newSpeed, float ticks) {
+            newSpeed = Math.max(0f, newSpeed);
+            if (newSpeed == speed) return;
+            base = elapsedAt(ticks); baseAt = ticks; speed = newSpeed;
+        }
+
+        private float elapsedAt(float ticks) { return base + (ticks - baseAt) / 20f * speed; }
+
         public String playing() { return current == null ? null : current.name; }
-        public boolean finished(float ticks) { return current == null || current.finished((ticks - started) / 20f); }
+        public boolean finished(float ticks) { return current == null || current.finished(elapsedAt(ticks)); }
 
         private int[][] resolve(GeoAnimation a) {
             int[][] out = new int[3][];
@@ -80,7 +95,7 @@ public final class Animator {
         }
 
         private void apply(Pose out, float ticks) {
-            float elapsed = (ticks - started) / 20f;
+            float elapsed = elapsedAt(ticks);
             if (current != null) for (int c = 0; c < 3; c++) for (int b : driven[c]) {
                 current.sample(model.bones.get(b).name(), c, elapsed, tmp);
                 out.apply(b, c, tmp);

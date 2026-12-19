@@ -28,3 +28,46 @@ jobs:
           name: Eternia-jar
           path: build/libs/Eternia_V*.jar
           if-no-files-found: error
+
+  smoke:
+    # Launches the game for real: a dedicated server and a client on a virtual screen.
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # only to publish client screenshots to the ci-screens branch
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [server, client]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Virtual screen and software OpenGL
+        if: matrix.side == 'client'
+        run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libgles2 mesa-utils mesa-vulkan-drivers imagemagick
+      - name: Prepare run files
+        run: ./gradlew prepareClientRun prepareServerRun --no-daemon -q || ./gradlew classes --no-daemon -q
+      - name: Launch ${{ matrix.side }}
+        run: bash .github/smoke.sh ${{ matrix.side }} ${{ matrix.side == 'client' && 420 || 300 }}
+      - name: Publish client screenshots to the ci-screens branch
+        if: always() && matrix.side == 'client'
+        run: |
+          [ -d screens ] && [ -n "$(ls screens)" ] || exit 0
+          mkdir /tmp/pub && cp screens/*.png /tmp/pub/ && cp smoke-client.log /tmp/pub/ 2>/dev/null; cd /tmp/pub
+          git init -q && git checkout -q -b ci-screens
+          git -c user.name=ci -c user.email=ci@localhost add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm "Smoke screenshots ${GITHUB_SHA::7} run ${GITHUB_RUN_ID}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-screens
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-${{ matrix.side }}-log
+          path: |
+            smoke-*.log
+            run/crash-reports/
+            run/logs/latest.log
+          if-no-files-found: ignore

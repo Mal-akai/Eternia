@@ -1,0 +1,120 @@
+package eternia.model.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import eternia.model.*;
+import java.util.Map;
+import java.util.WeakHashMap;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
+
+/**
+ * Draws any {@link Animated} living entity with Eternia's model engine (replaces GeckoLib's renderer).
+ *
+ * Each frame: the entity picks its animation, the animator builds the pose, the rig solves bone matrices,
+ * and the baked mesh is submitted as custom geometry with the entity texture. One animator per entity,
+ * kept only while the entity is loaded on this client.
+ */
+public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRenderer<E, GeoRenderer.State> {
+
+    public static class State extends LivingEntityRenderState {
+        Mesh mesh;
+        float[] bones;          // 12 floats per bone, copied this frame (rendering may run later)
+        Identifier texture;
+        float modelScale = 1f;
+    }
+
+    private static final class Instance {
+        final Animator animator; final Animator.Layer body; final Pose pose; final Rig rig;
+        Instance(GeoModel model, Map<String, GeoAnimation> anims) {
+            animator = new Animator(model, anims); body = animator.layer("body", 5); pose = new Pose(model); rig = new Rig(model);
+        }
+    }
+
+    private final Map<E, Instance> instances = new WeakHashMap<>();
+    private int smokeFrames;
+
+    public GeoRenderer(EntityRendererProvider.Context context, float shadowRadius) {
+        super(context);
+        this.shadowRadius = shadowRadius;
+    }
+
+    @Override
+    public State createRenderState() { return new State(); }
+
+    @Override
+    public void extractRenderState(E entity, State state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
+        String ns = entity.modelNamespace(), name = entity.modelName();
+        GeoModel model = Assets.model(ns, name);
+        Instance in = instances.computeIfAbsent(entity, e -> new Instance(model, Assets.animations(ns, name)));
+        float ticks = entity.tickCount + partialTicks;
+        entity.animate(in.body, ticks);
+        in.animator.pose(in.pose, ticks);
+        in.rig.solve(in.pose);
+        int n = model.bones.size();
+        float[] bones = new float[n * 12];
+        for (int b = 0; b < n; b++) in.rig.matrix(b, bones, b * 12);
+        state.bones = bones;
+        state.mesh = Assets.mesh(ns, name);
+        state.texture = Identifier.fromNamespaceAndPath(ns, entity.texturePath());
+        state.modelScale = entity.modelScale();
+        state.bodyRot = Mth.rotLerp(partialTicks, entity.yBodyRotO, entity.yBodyRot);
+        state.deathTime = entity.deathTime > 0 ? entity.deathTime + partialTicks : 0;
+        state.hasRedOverlay = entity.hurtTime > 0 || entity.deathTime > 0;
+    }
+
+    @Override
+    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (state.mesh == null) return;
+        poseStack.pushPose();
+        poseStack.rotate(Axis.YP, (float) Math.toRadians(180f - state.bodyRot));
+        if (state.deathTime > 0) {
+            float fall = Math.min(1f, (float) Math.sqrt((state.deathTime - 1f) / 20f * 1.6f));
+            poseStack.rotate(Axis.ZP, (float) Math.toRadians(fall * 90f));
+        }
+        poseStack.scale(state.modelScale, state.modelScale, state.modelScale);
+        final Mesh mesh = state.mesh;
+        final float[] m = state.bones;
+        final int light = state.lightCoords;
+        final int overlay = OverlayTexture.pack(0f, state.hasRedOverlay);
+        if (eternia.dev.Smoke.ACTIVE && ++smokeFrames == 60)
+            eternia.dev.Smoke.LOG.info("Eternia smoke: drew {} for 60 frames ({} quads)", state.texture, mesh.quads());
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(state.texture), (pose, buffer) -> draw(mesh, m, pose, buffer, light, overlay));
+        poseStack.popPose();
+        super.submit(state, poseStack, collector, camera);
+    }
+
+    private static void draw(Mesh mesh, float[] m, PoseStack.Pose pose, VertexConsumer buffer, int light, int overlay) {
+        float[] d = mesh.data;
+        int bones = mesh.start.length - 1;
+        for (int b = 0; b < bones; b++) {
+            int o = b * 12;
+            float m00 = m[o], m01 = m[o + 1], m02 = m[o + 2], m03 = m[o + 3];
+            float m10 = m[o + 4], m11 = m[o + 5], m12 = m[o + 6], m13 = m[o + 7];
+            float m20 = m[o + 8], m21 = m[o + 9], m22 = m[o + 10], m23 = m[o + 11];
+            for (int q = mesh.start[b]; q < mesh.start[b + 1]; q++) {
+                int p = q * Mesh.QUAD;
+                float nx = d[p + 20], ny = d[p + 21], nz = d[p + 22];
+                float tx = m00 * nx + m01 * ny + m02 * nz, ty = m10 * nx + m11 * ny + m12 * nz, tz = m20 * nx + m21 * ny + m22 * nz;
+                float len = (float) Math.sqrt(tx * tx + ty * ty + tz * tz);
+                if (len > 1e-6f) { tx /= len; ty /= len; tz /= len; }
+                for (int k = 0; k < 4; k++) {
+                    int v = p + k * 5;
+                    float x = d[v], y = d[v + 1], z = d[v + 2];
+                    buffer.addVertex(pose, m00 * x + m01 * y + m02 * z + m03, m10 * x + m11 * y + m12 * z + m13, m20 * x + m21 * y + m22 * z + m23)
+                        .setColor(-1).setUv(d[v + 3], d[v + 4]).setOverlay(overlay).setLight(light).setNormal(pose, tx, ty, tz);
+                }
+            }
+        }
+    }
+}

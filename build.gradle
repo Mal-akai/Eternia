@@ -8,8 +8,15 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 neoForge {
     version = '26.3.0.119'
     runs {
-        client { client() }
-        server { server(); programArgument '--nogui' }
+        client {
+            client()
+            // CI smoke run: -Psmoke loads the 'smoke' world and turns on Eternia's test hooks.
+            if (project.hasProperty('smoke')) { programArguments.addAll('--quickPlaySingleplayer', 'smoke'); systemProperty 'eternia.smoke', 'true' }
+        }
+        server {
+            server(); programArgument '--nogui'
+            if (project.hasProperty('smoke')) systemProperty 'eternia.smoke', 'true'
+        }
     }
     mods { eternia { sourceSet(sourceSets.main) } }
     // Tests use Minecraft classes (CompoundTag, ServerPlayer...): give the test source set the same libraries.
@@ -29,7 +36,7 @@ tasks.register('taoTest', JavaExec) {
 }
 
 // Model engine tests run on an original fixture model (no third-party art in the repository).
-['ModelEngineTest', 'StrikeTest'].each { name ->
+['ModelEngineTest', 'StrikeTest', 'MeshTest'].each { name ->
     tasks.register("model${name}", JavaExec) {
         dependsOn testClasses
         classpath = sourceSets.test.runtimeClasspath
@@ -38,7 +45,7 @@ tasks.register('taoTest', JavaExec) {
         args file('src/test/resources/model-fixture').absolutePath
     }
 }
-tasks.register('modelTest') { dependsOn 'modelModelEngineTest', 'modelStrikeTest' }
+tasks.register('modelTest') { dependsOn 'modelModelEngineTest', 'modelStrikeTest', 'modelMeshTest' }
 
 // Eternia's tests are runnable programs (taoTest, modelTest), not JUnit classes.
 tasks.named('test') { failOnNoDiscoveredTests = false }
