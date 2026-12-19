@@ -1,14 +1,12 @@
 package eternia.artisans;
 
 import eternia.life.SoulView;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
  * Public bridge from the core's player Tao ledger (the player journal) to the shared {@link SoulView} contract,
- * so creature, ability and dragon code can treat players and creatures the same way. Also exposes the regional
- * ambient reservoir and the anti-farm ledger to other packages.
+ * so creature, ability and dragon code can treat players and creatures the same way. Also exposes the anti-farm
+ * ledger to other packages.
  */
 public final class PlayerSouls {
     private PlayerSouls() {}
@@ -38,9 +36,6 @@ public final class PlayerSouls {
         Meditation.get(p).setDirty();
         return out;
     }
-
-    /** Returns Tao to the area's ambient reservoir. Returns what the area accepted (it may already be full). */
-    public static int depositAmbient(ServerLevel level, BlockPos at, int amount) { return Ambient.deposit(level, at, amount); }
 
     public static void tell(ServerPlayer p, String message) { Artisans.tell(p, message); }
 }

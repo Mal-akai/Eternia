@@ -23,12 +23,6 @@ public final class Souls {
     public static final Supplier<AttachmentType<CreatureSoul>> CREATURE = ATTACHMENTS.register("creature_soul",
         () -> AttachmentType.builder(() -> CreatureSoul.UNBORN).serialize(CreatureSoul.CODEC, s -> !s.unborn()).build());
 
-    /**
-     * Share of a dead creature's current Tao its killer captures; the rest returns to the area's ambient reservoir.
-     * PROVISIONAL BALANCE. Canon: kills transfer existing energy; spent energy is never created from nothing.
-     */
-    public static final double KILL_CAPTURE = 0.35;
-
     public static void register(IEventBus bus) {
         ATTACHMENTS.register(bus);
         NeoForge.EVENT_BUS.addListener(Souls::spawned);
@@ -92,29 +86,34 @@ public final class Souls {
         };
     }
 
-    /** How a dead soul's current Tao divides: {killer, area}. Always sums to {@code current}. */
-    public static int[] split(int current, double capture, double antiFarm) {
+    /** How a dead soul's current Tao divides: {taker, leaves with the soul}. Always sums to {@code current}. */
+    public static int[] split(int current, double efficiency, double antiFarm) {
         int total = Math.max(0, current);
-        int killer = (int) Math.floor(total * Math.max(0, Math.min(1, capture)) * Math.max(0, Math.min(1, antiFarm)));
-        return new int[]{killer, total - killer};
+        int taker = (int) Math.floor(total * Math.max(0, Math.min(1, efficiency)) * Math.max(0, Math.min(1, antiFarm)));
+        return new int[]{taker, total - taker};
     }
 
     /**
-     * Death of a creature killed by a player: the player captures part of the creature's actual current Tao
-     * (reduced by the anti-farm ledger), the rest returns to the area. The creature's reserve is emptied, so a
-     * soul cannot be harvested twice. Returns the Tao the player received.
+     * Extracts energy from a dying creature for {@code taker} using {@code method}. The taker gains the extracted
+     * part (anti-farm applied for players); everything else, including anything the taker could not hold, leaves
+     * with the soul to Gaia's artificial sun. The creature's reserve is emptied so it can never be harvested twice;
+     * its identity is untouched. Returns the Tao the taker received.
      */
-    public static int harvestKill(LivingEntity victim, ServerPlayer killer) {
+    public static int extract(LivingEntity victim, LivingEntity taker, Extraction method) {
         CreatureSoul s = creature(victim);
-        if (s.current() <= 0) return 0;
-        String type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType()).toString();
-        int offered = (int) Math.floor(s.current() * KILL_CAPTURE);
-        int afterFarm = offered <= 0 ? 0 : eternia.artisans.PlayerSouls.harvest(killer, type, offered);
-        int[] parts = new int[]{afterFarm, s.current() - afterFarm};
+        int available = s.current();
+        if (available <= 0) return 0;
+        int offered = (int) Math.floor(available * method.efficiency);
+        if (offered > 0 && method.antiFarm && taker instanceof ServerPlayer p) {
+            String type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType()).toString();
+            offered = eternia.artisans.PlayerSouls.harvest(p, type, offered);
+        }
         victim.setData(CREATURE, s.withCurrent(0));
-        int got = of(killer).receive(parts[0], true);
-        int unplaced = parts[0] - got;
-        if (victim.level() instanceof ServerLevel level) eternia.artisans.PlayerSouls.depositAmbient(level, victim.blockPosition(), parts[1] + unplaced);
+        int got = offered > 0 ? of(taker).receive(offered, true) : 0;
+        if (victim.level() instanceof ServerLevel level) GaiaSun.get(level.getServer()).receive(available - got);
         return got;
     }
+
+    /** Ordinary kill by a player: the automatic partial Tao gain. */
+    public static int harvestKill(LivingEntity victim, ServerPlayer killer) { return extract(victim, killer, Extraction.ORDINARY_KILL); }
 }

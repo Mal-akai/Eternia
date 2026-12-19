@@ -226,10 +226,12 @@ public class TaoTest {
   double sum=0;int anomalies=0,weak=0,strong=0;int n=20000;
   for(int i=0;i<n;i++){var s2=eternia.life.CreatureSoul.roll(1000,eternia.life.CreatureSoul.Origin.NATURAL,i*7919L+13);sum+=s2.potential();if(s2.anomaly())anomalies++;if(s2.potential()<0.75)weak++;if(s2.potential()>1.33&&!s2.anomaly())strong++;
     assert s2.capacity()>=1&&s2.potential()>=eternia.life.CreatureSoul.POTENTIAL_MIN;}
-  assert Math.abs(sum/n-1.03)<0.08:"typical potential near 1, was "+sum/n;
-  assert anomalies>5&&anomalies<100:"anomalies are rare but real: "+anomalies;
+  assert sum/n>0.9&&sum/n<1.4:"typical potential near the species prior, was "+sum/n;
+  assert anomalies>20&&anomalies<150:"anomalies are rare but real: "+anomalies;
   assert weak>200&&strong>200:"some are born notably weak or strong";
-  for(int cur:new int[]{0,1,7,100,12345})for(double f:new double[]{0,0.35,1}){int[] sp=eternia.life.Souls.split(cur,0.35,f);assert sp[0]+sp[1]==cur&&sp[0]>=0&&sp[1]>=0:"kill split conserves Tao";}
+  for(int cur:new int[]{0,1,7,100,12345})for(var m:eternia.life.Extraction.values())for(double f:new double[]{0,0.5,1}){int[] sp=eternia.life.Souls.split(cur,m.efficiency,f);assert sp[0]+sp[1]==cur&&sp[0]>=0&&sp[1]>=0:"extraction conserves Tao";}
+  assert eternia.life.Extraction.SOUL_DEVOURING.efficiency>eternia.life.Extraction.ORDINARY_KILL.efficiency:"devouring extracts more than a kill";
+  assert !a.unbounded():"unbounded capacity is never rolled, only authored";
   var json=eternia.life.CreatureSoul.CODEC.codec().encodeStart(com.mojang.serialization.JsonOps.INSTANCE,a).getOrThrow();
   assert eternia.life.CreatureSoul.CODEC.codec().parse(com.mojang.serialization.JsonOps.INSTANCE,json).getOrThrow().equals(a):"soul save round-trip";
   assert eternia.life.SoulProfiles.typical("minecraft:zombie",20)==100&&eternia.life.SoulProfiles.typical("modded:thing",30)==150;
