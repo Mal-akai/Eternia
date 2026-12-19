@@ -76,7 +76,7 @@ final class Engine {
     static InfernoDragon spawn(ServerLevel level,Vec3 pos,Species p,int age){
         var d=Dragonkind.INFERNO.get().create(level,net.minecraft.world.entity.EntitySpawnReason.EVENT);
         if(d==null)return null;
-        d.moveTo(pos.x,pos.y,pos.z,0,0);
+        d.snapTo(pos.x,pos.y,pos.z,0,0);
         d.configure(p,age);
         if(!level.getWorldBorder().isWithinBounds(d.blockPosition())||!level.noCollision(d)||!level.addFreshEntity(d))return null;
         d.configure(p,age);d.maintainExistence();return d;

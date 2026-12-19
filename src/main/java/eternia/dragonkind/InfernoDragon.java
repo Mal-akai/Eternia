@@ -171,7 +171,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             goal=home.offset(random.nextInt(n*2+1)-n,random.nextInt(5),random.nextInt(n*2+1)-n);
         }
         if(world.hasChunkAt(goal)&&world.isEmptyBlock(goal))
-            getNavigation().moveTo(goal.getX()+.5,goal.getY(),goal.getZ()+.5,.8);
+            getNavigation().snapTo(goal.getX()+.5,goal.getY(),goal.getZ()+.5,.8);
     }
     String art(){return entityData.get(ART);}
     int renderTier(){return entityData.get(TIER);}
@@ -373,7 +373,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     private static final EntityDataAccessor<org.joml.Vector3fc> BEAM=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.VECTOR3);
     private static final EntityDataAccessor<Integer> COLOR=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.INT);
     int beamColor(){return entityData.get(COLOR);}
-    Vec3 beamVector(){var v=entityData.get(BEAM);return new Vec3(v.x,v.y,v.z);}
+    Vec3 beamVector(){var v=entityData.get(BEAM);return new Vec3(v.x(),v.y(),v.z());}
     private static final EntityDataAccessor<Integer> PACE=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.INT);
     private boolean desperate,retreated;
     private int escape,avoid,gripDelay,lastMove,forced,step,pressure,lastBlow=-100,activeTime;
@@ -459,7 +459,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     private void steer(ServerLevel w,Vec3 dest,double speed){
         var block=net.minecraft.core.BlockPos.containing(dest);
         if(!w.hasChunkAt(block)||!w.getWorldBorder().isWithinBounds(block)||w.isOutsideBuildHeight(block))return;
-        if(!getNavigation().moveTo(dest.x,dest.y,dest.z,speed)&&isNoGravity())
+        if(!getNavigation().snapTo(dest.x,dest.y,dest.z,speed)&&isNoGravity())
             getMoveControl().setWantedPosition(dest.x,dest.y,dest.z,speed);
     }
     private int foodRoute;
@@ -784,7 +784,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     private final java.util.Set<java.util.UUID> swept=new java.util.HashSet<>();
     private void slam(ServerLevel w,int kind){
         double radius=(kind==5?3:5)*getScale()+2;
-        playSound(kind==4?SoundEvents.ENDER_DRAGON_FLAP:SoundEvents.GENERIC_EXPLODE,2,.72F);
+        playSound(kind==4?SoundEvents.ENDER_DRAGON_FLAP:SoundEvents.GENERIC_EXPLODE.value(),2,.72F);
         if(profile.particles()>0)w.sendParticles(ParticleTypes.POOF,getX(),getY()+.4,getZ(),profile.particles()*5,radius*.42,.22,radius*.42,.09);
         for(var e:w.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(radius),this::eligible)){
             if(distanceToSqr(e)>radius*radius||!hasLineOfSight(e))continue;
@@ -815,7 +815,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         if(soaring>=20&&age>=2&&landingCooldown==0&&!isInWater()){
             landingCooldown=45;
             w.broadcastEntityEvent(this,(byte)110);
-            playSound(SoundEvents.GENERIC_EXPLODE,1.6F,.65F);
+            playSound(SoundEvents.GENERIC_EXPLODE.value(),1.6F,.65F);
             if(profile.particles()>0)w.sendParticles(ParticleTypes.POOF,getX(),getY()+.15,getZ(),18,2*getScale(),.15,2*getScale(),.06);
         }
         soaring=0;
@@ -1259,7 +1259,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         navigation.stop();navigation=airPath;moveControl=airControl;
         setNoGravity(true);airLock=120;groundTime=0;
         setDeltaMovement(getDeltaMovement().add(0,.50,0));
-        getNavigation().moveTo(getX(),getY()+6,getZ(),1.05);
+        getNavigation().snapTo(getX(),getY()+6,getZ(),1.05);
     }
     private static final String[] HABITS={"scent","yawn","listen","shake","watch","doze","gnash"};
     private int habitTicks,restTicks;

@@ -144,7 +144,7 @@ final class Ecology {
         for(int x:new int[]{-4,4})for(int z:new int[]{-4,4})if(!loaded(w,p.offset(x,0,z)))return null;
         var d=Dragonkind.INFERNO.get().create(w,net.minecraft.world.entity.EntitySpawnReason.EVENT);
         if(d==null)return null;
-        d.moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,w.getRandom().nextFloat()*360,0);
+        d.snapTo(p.getX()+.5,p.getY(),p.getZ()+.5,w.getRandom().nextFloat()*360,0);
         d.noReward=egg!=null&&egg.getBooleanOr("test",false);
         if(egg!=null&&egg.contains("female")){d.life.known=true;d.life.female=egg.getBooleanOr("female",false);}
         if(egg!=null&&egg.read("mother",net.minecraft.core.UUIDUtil.CODEC).isPresent()&&egg.read("father",net.minecraft.core.UUIDUtil.CODEC).isPresent()){
@@ -306,7 +306,7 @@ final class Ecology {
         if(food==null)return false;
         d.getLookControl().setLookAt(food,35,40);
         if(d.distanceTo(food)>2+d.getBbWidth()*.6){
-            if(!d.isNoGravity()&&d.getNavigation().moveTo(food,1.08)){d.life.task="feed";return true;}
+            if(!d.isNoGravity()&&d.getNavigation().snapTo(food,1.08)){d.life.task="feed";return true;}
             return fly(w,d,food.blockPosition(),"feed");
         }
         var stack=food.getItem().copy();stack.shrink(1);
@@ -410,7 +410,7 @@ final class Ecology {
         if(!d.isNoGravity())d.launch();
         var dest=d.getNavigation().getTargetPos();
         if(!d.getNavigation().isDone()&&dest!=null&&dest.distSqr(to)<25)return true;
-        if(!d.getNavigation().moveTo(to.getX()+.5,to.getY()+.5,to.getZ()+.5,1.12)
+        if(!d.getNavigation().snapTo(to.getX()+.5,to.getY()+.5,to.getZ()+.5,1.12)
             &&(task.equals("excavate")||task.equals("court")||d.life.mouth!=null))
             d.getMoveControl().setWantedPosition(to.getX()+.5,to.getY()+.5,to.getZ()+.5,1.12);
         return true;

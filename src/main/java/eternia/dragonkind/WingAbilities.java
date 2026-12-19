@@ -102,7 +102,7 @@ final class WingAbilities {
     private static void descent(ServerPlayer p,State s){
         boolean fire=s.affinity.equals("inferno");
         Impact.send(p.level(),p.position(),50,fire?Signature.PYRE:Signature.WHITEOUT);
-        p.playSound(fire?SoundEvents.GENERIC_EXPLODE:SoundEvents.GLASS_BREAK,1.1f,fire?.83f:.58f);
+        p.playSound(fire?SoundEvents.GENERIC_EXPLODE.value():SoundEvents.GLASS_BREAK,1.1f,fire?.83f:.58f);
         int n=0;
         var victims=near(p,p.position(),50);
         if(victims.isEmpty()&&p.entityTags().contains("wingdebug"))
@@ -210,7 +210,7 @@ final class WingAbilities {
         Impact.send(w,p.position(),10*(3+radius),Signature.FAULT);
         var center=net.minecraft.core.BlockPos.containing(p.getX(),p.getY()-.1,p.getZ());
         
-        w.playSound(null,center,SoundEvents.GENERIC_EXPLODE,net.minecraft.sounds.SoundSource.PLAYERS,1.4f,.59f);
+        w.playSound(null,center,SoundEvents.GENERIC_EXPLODE.value(),net.minecraft.sounds.SoundSource.PLAYERS,1.4f,.59f);
         w.sendParticles(ParticleTypes.POOF,p.getX(),p.getY()+.15,p.getZ(),24,1.2,.12,1.2,.13);
         for(var m:near(p,p.position(),10*(3+radius))){
             if(hit(p,m,Signature.FAULT,radius*.5f)){
@@ -448,7 +448,7 @@ final class WingAbilities {
         });
     }
     @SubscribeEvent public static void contact(LivingDamageEvent.Post e){
-        if(e.getNewDamage()<=0||!(e.getEntity() instanceof ServerPlayer p)||!active(p)
+        if(e.getInflictedDamage()<=0||!(e.getEntity() instanceof ServerPlayer p)||!active(p)
             ||!DragonWings.affinity(p).equals("acid")||!(e.getSource().getDirectEntity() instanceof Mob m)
             ||!hostile(p,m))return;
         State acid=state(p);
@@ -485,7 +485,7 @@ final class WingAbilities {
             }
         }
         if(e.getNewDamage()>0&&e.getEntity() instanceof Mob m&&e.getSource().is(DamageTypes.PLAYER_ATTACK)&&e.getSource().getDirectEntity() instanceof ServerPlayer p&&active(p)&&hostile(p,m)&&DragonWings.affinity(p).equals("lightning")){
-            State s=state(p);if(s.charge>=40&&ready(p,80)){s.charge=0;pose(p,s.braced);Impact.send(p.level(),m.position(),5,Signature.ARC);p.level().sendParticles(ParticleTypes.ELECTRIC_SPARK,m.getX(),m.getEyeY(),m.getZ(),42,.8,1,.8,.24);e.setNewDamage(e.getNewDamage()+power(p,m));p.playSound(SoundEvents.TRIDENT_THUNDER,.53f,1.55f);}
+            State s=state(p);if(s.charge>=40&&ready(p,80)){s.charge=0;pose(p,s.braced);Impact.send(p.level(),m.position(),5,Signature.ARC);p.level().sendParticles(ParticleTypes.ELECTRIC_SPARK,m.getX(),m.getEyeY(),m.getZ(),42,.8,1,.8,.24);e.setNewDamage(e.getNewDamage()+power(p,m));p.playSound(SoundEvents.TRIDENT_THUNDER.value(),.53f,1.55f);}
         }
     }
 }

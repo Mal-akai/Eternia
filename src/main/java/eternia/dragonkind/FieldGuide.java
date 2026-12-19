@@ -50,8 +50,8 @@ final class FieldGuide {
     static void login(PlayerEvent.PlayerLoggedInEvent event){
         if(!(event.getEntity() instanceof ServerPlayer p)||p.isSpectator())return;
         var data=p.getPersistentData();
-        var persisted=data.getCompound(Player.PERSISTED_NBT_TAG);
-        if(persisted.getBoolean(MARK))return;
+        var persisted=data.getCompoundOrEmpty(Player.PERSISTED_NBT_TAG);
+        if(persisted.getBooleanOr(MARK,false))return;
         if(p.getInventory().getFreeSlot()<0){
             p.sendSystemMessage(Component.literal("Make room and use /dragonbook for your field guide."));
             return;
@@ -60,8 +60,8 @@ final class FieldGuide {
     }
     static int issue(ServerPlayer p){
         var data=p.getPersistentData();
-        var persisted=data.getCompound(Player.PERSISTED_NBT_TAG);
-        boolean paid=persisted.getBoolean(MARK)&&!p.isCreative();
+        var persisted=data.getCompoundOrEmpty(Player.PERSISTED_NBT_TAG);
+        boolean paid=persisted.getBooleanOr(MARK,false)&&!p.isCreative();
         var hand=p.getMainHandItem();
         if(p.isSpectator()||paid&&!hand.is(Items.BOOK)){
             p.sendSystemMessage(Component.literal("Hold a plain book to bind a replacement."));return 0;

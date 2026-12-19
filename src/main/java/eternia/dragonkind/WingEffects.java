@@ -27,7 +27,7 @@ public final class WingEffects {
         if(state==null||state.intensity<=0||!WingFlap.eligible(player))return;
         var mc=Minecraft.getInstance();
         if(mc.level!=player.level()||mc.gui.screen()!=null||mc.player==player&&mc.options.getCameraType().isFirstPerson())return;
-        var camera=mc.gameRenderer.getMainCamera().getPosition();
+        var camera=mc.gameRenderer.mainCamera().position();
         Vec3 l=world(matrix,end,1,camera),r=world(matrix,end,-1,camera);
         if(!(l.distanceToSqr(player.position())<49&&r.distanceToSqr(player.position())<49))return;
         if(player.tickCount-state.sample>2){state.left.clear();state.right.clear();}
@@ -39,7 +39,7 @@ public final class WingEffects {
     }
     static void clear(AbstractClientPlayer p){states.remove(p);}
     static void tick(AbstractClientPlayer p,WingRig.Motion rig,Vec3 motion){
-        if(!WingFlap.eligible(p)||p.isInvisible()||!p.isAlive()||Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(p.position())>80*80){clear(p);return;}
+        if(!WingFlap.eligible(p)||p.isInvisible()||!p.isAlive()||Minecraft.getInstance().gameRenderer.mainCamera().position().distanceToSqr(p.position())>80*80){clear(p);return;}
         boolean powered=rig.sail<.98||rig.drive>.04||p instanceof net.minecraft.client.player.LocalPlayer&&Minecraft.getInstance().options.keyJump.isDown();
         if(powered||rig.catchAir>.05||rig.guard>.05){clear(p);return;}
         var state=states.computeIfAbsent(p,k->new WingEffects());
