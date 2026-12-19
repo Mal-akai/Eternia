@@ -306,7 +306,7 @@ final class Ecology {
         if(food==null)return false;
         d.getLookControl().setLookAt(food,35,40);
         if(d.distanceTo(food)>2+d.getBbWidth()*.6){
-            if(!d.isNoGravity()&&d.getNavigation().snapTo(food,1.08)){d.life.task="feed";return true;}
+            if(!d.isNoGravity()&&d.getNavigation().moveTo(food,1.08)){d.life.task="feed";return true;}
             return fly(w,d,food.blockPosition(),"feed");
         }
         var stack=food.getItem().copy();stack.shrink(1);
@@ -410,7 +410,7 @@ final class Ecology {
         if(!d.isNoGravity())d.launch();
         var dest=d.getNavigation().getTargetPos();
         if(!d.getNavigation().isDone()&&dest!=null&&dest.distSqr(to)<25)return true;
-        if(!d.getNavigation().snapTo(to.getX()+.5,to.getY()+.5,to.getZ()+.5,1.12)
+        if(!d.getNavigation().moveTo(to.getX()+.5,to.getY()+.5,to.getZ()+.5,1.12)
             &&(task.equals("excavate")||task.equals("court")||d.life.mouth!=null))
             d.getMoveControl().setWantedPosition(to.getX()+.5,to.getY()+.5,to.getZ()+.5,1.12);
         return true;

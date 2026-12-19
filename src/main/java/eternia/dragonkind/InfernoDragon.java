@@ -171,7 +171,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             goal=home.offset(random.nextInt(n*2+1)-n,random.nextInt(5),random.nextInt(n*2+1)-n);
         }
         if(world.hasChunkAt(goal)&&world.isEmptyBlock(goal))
-            getNavigation().snapTo(goal.getX()+.5,goal.getY(),goal.getZ()+.5,.8);
+            getNavigation().moveTo(goal.getX()+.5,goal.getY(),goal.getZ()+.5,.8);
     }
     String art(){return entityData.get(ART);}
     int renderTier(){return entityData.get(TIER);}
@@ -459,7 +459,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     private void steer(ServerLevel w,Vec3 dest,double speed){
         var block=net.minecraft.core.BlockPos.containing(dest);
         if(!w.hasChunkAt(block)||!w.getWorldBorder().isWithinBounds(block)||w.isOutsideBuildHeight(block))return;
-        if(!getNavigation().snapTo(dest.x,dest.y,dest.z,speed)&&isNoGravity())
+        if(!getNavigation().moveTo(dest.x,dest.y,dest.z,speed)&&isNoGravity())
             getMoveControl().setWantedPosition(dest.x,dest.y,dest.z,speed);
     }
     private int foodRoute;
@@ -1259,7 +1259,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         navigation.stop();navigation=airPath;moveControl=airControl;
         setNoGravity(true);airLock=120;groundTime=0;
         setDeltaMovement(getDeltaMovement().add(0,.50,0));
-        getNavigation().snapTo(getX(),getY()+6,getZ(),1.05);
+        getNavigation().moveTo(getX(),getY()+6,getZ(),1.05);
     }
     private static final String[] HABITS={"scent","yawn","listen","shake","watch","doze","gnash"};
     private int habitTicks,restTicks;
