@@ -1580,10 +1580,10 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             default -> 1;
         };
     }
-    // Drawn with Eternia's model engine. Until original dragon art exists every species uses the placeholder dragon.
+    // Original Dragonkind art is selected from the synced species art key; unknown custom profiles retain the debug fallback.
     @Override public String modelNamespace(){return "eternia";}
-    @Override public String modelName(){return "graybox_dragon";}
-    @Override public String texturePath(){return "textures/entity/graybox_dragon.png";}
+    @Override public String modelName(){return DragonArt.model(art());}
+    @Override public String texturePath(){return DragonArt.texture(art());}
     @Override public float modelScale(){return getScale();}
     @Override public void animate(eternia.model.Animator.Layer body,float ticks){
         String n=poseClip();

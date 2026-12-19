@@ -1,3 +1,10 @@
+# Original Dragonkind creature art (branch aristotle/dragon-model-art)
+
+- Replaces the shared graybox art on all twelve built-in Dragonkind species with original plated, crested and streamlined meshes and dedicated pixel textures.
+- Native synced species selection, preserved 28-bone skeleton/animation clips, safe unknown-art fallback. No health, behavior, loot, stat, progression or species changes.
+- Original recessed side eyes, articulated ribbed cutout wings, claws, horns, scutes and tail silhouettes. Age scale remains; rare/female and individual age-stage models await another pass.
+- Includes reproducible generator, static validation and offline model preview; live in-game visual verification remains necessary.
+
 # Dragonkind inside Eternia, and the shared power layer (branch claude/dragonkind-port)
 
 Author: Claude. Dragonkind now runs inside the one Eternia JAR on Minecraft 26.3. All new numbers are **provisional balance**.
