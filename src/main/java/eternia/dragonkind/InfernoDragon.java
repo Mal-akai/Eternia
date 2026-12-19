@@ -2,15 +2,11 @@ package eternia.dragonkind;
 import net.minecraft.core.BlockPos;
 
 import static eternia.dragonkind.Profiles.*;
-import static io.github.manasmods.tensura.registry.attribute.TensuraAttributes.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.effect.*;
-import io.github.manasmods.tensura.damage.TensuraDamageSource;
-import io.github.manasmods.tensura.storage.TensuraStorages;
-import io.github.manasmods.tensura.storage.ep.IExistence;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -34,19 +30,14 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.*;
-import software.bernie.geckolib.util.GeckoLibUtil;
 
-public final class InfernoDragon extends Monster implements GeoEntity {
+public final class InfernoDragon extends Monster implements eternia.model.Animated {
     private static final EntityDataAccessor<Integer> CARGO=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.INT);
     int cargoId(){return entityData.get(CARGO);}
     private static final EntityDataAccessor<Boolean> FEMALE=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.BOOLEAN);
     boolean femaleForm(){return entityData.get(FEMALE)&&SPECIES.contains(art());}
     private static final float HP = 10000;
     private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(InfernoDragon.class, EntityDataSerializers.INT);
-    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final ServerBossEvent boss = new ServerBossEvent(getDisplayName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
     private int cooldown = 40, actionTicks;
     boolean initialized, noReward = true;
@@ -201,14 +192,14 @@ public final class InfernoDragon extends Monster implements GeoEntity {
         profile=p;age=stage;savedId=p.id();establish();
         Stage a=stats();
         // Tensura's capacity callbacks award combat attributes. Apply the profile last.
-        base(MAX_MAGICULE,a.mp());base(MAX_AURA,a.ap());
+        base(eternia.power.Stats.MAX_MANA,a.mp());base(eternia.power.Stats.MAX_STAMINA,a.ap());
         base(Attributes.MAX_HEALTH,a.hp()*life.vigor());base(Attributes.ARMOR,a.armor()*Math.sqrt(life.vigor()));
-        base(DODGE_NEGATE_CHANCE,20+12*age);
-        base(io.github.manasmods.manascore.attribute.api.ManasCoreAttributes.CRITICAL_ATTACK_CHANCE,5+3*age);
+        base(eternia.power.Stats.ACCURACY,20+12*age);
+        base(eternia.power.Stats.CRIT_CHANCE,5+3*age);
         base(Attributes.ATTACK_DAMAGE,a.attack()*life.vigor());base(Attributes.SCALE,a.scale());
         base(Attributes.FLYING_SPEED,Math.min(2,p.flight()*1.15));
         base(Attributes.MOVEMENT_SPEED,.36 + .018*age);
-        base(MAX_SPIRITUAL_HEALTH,a.soul());
+        base(eternia.power.Stats.MAX_SPIRIT,a.soul());
         entityData.set(ART,p.art());entityData.set(TIER,age);
         setCustomName(WingPresentation.tint(Component.literal(p.name()+" • "+TaoRank.forBand(age).label),p.art()));
         boss.setColor(WingPresentation.bar(p.art()));
@@ -217,11 +208,11 @@ public final class InfernoDragon extends Monster implements GeoEntity {
         if(initialized)setHealth(getMaxHealth()*ratio);
         else setHealth(getMaxHealth());
         if(changing && initialized){
-            var e=TensuraStorages.getExistenceFrom(this);
+            var e=eternia.power.Vitals.of(this);
             if(e!=null){
-                e.setMagicule(Math.min(a.mp(),e.getMagicule()/previous.mp()*a.mp()));
-                e.setAura(Math.min(a.ap(),e.getAura()/previous.ap()*a.ap()));
-                e.setSpiritualHealth(Math.min(a.soul(),e.getSpiritualHealth()/previous.soul()*a.soul()));
+                e.setMana(Math.min(a.mp(),e.mana()/previous.mp()*a.mp()));
+                e.setStamina(Math.min(a.ap(),e.stamina()/previous.ap()*a.ap()));
+                e.setSpirit(Math.min(a.soul(),e.spirit()/previous.soul()*a.soul()));
                 e.markDirty();
             }
         }
@@ -237,11 +228,11 @@ public final class InfernoDragon extends Monster implements GeoEntity {
             t.put("DKRival"+n++,v);
         }
         if(initialized && !level().isClientSide()){
-            var e=TensuraStorages.getExistenceFrom(this);
+            var e=eternia.power.Vitals.of(this);
             if(e!=null){
-                t.putDouble("DKSoul",restored==null?e.getSpiritualHealth():restored[0]);
-                t.putDouble("DKMP",restored==null?e.getMagicule():restored[1]);
-                t.putDouble("DKAP",restored==null?e.getAura():restored[2]);
+                t.putDouble("DKSoul",restored==null?e.spirit():restored[0]);
+                t.putDouble("DKMP",restored==null?e.mana():restored[1]);
+                t.putDouble("DKAP",restored==null?e.stamina():restored[2]);
                 t.putFloat("DKHealthFraction",savedFraction>=0?savedFraction:getHealth()/Math.max(1,getMaxHealth()));
             }
         }
@@ -297,29 +288,29 @@ public final class InfernoDragon extends Monster implements GeoEntity {
         return super.finalizeSpawn(level,difficulty,reason,data);
     }
     void maintainExistence(){
-        var e=TensuraStorages.getExistenceFrom(this);
+        var e=eternia.power.Vitals.of(this);
         if(e==null)return;
         if(restored!=null){
-            e.setSpiritualHealth(Math.min(stats().soul(),restored[0]));
-            e.setMagicule(Math.min(stats().mp(),restored[1]));
-            e.setAura(Math.min(stats().ap(),restored[2]));
+            e.setSpirit(Math.min(stats().soul(),restored[0]));
+            e.setMana(Math.min(stats().mp(),restored[1]));
+            e.setStamina(Math.min(stats().ap(),restored[2]));
             restored=null;e.markDirty();initialized=true;
         }
         if(!initialized){
-            e.setSpiritualHealth(stats().soul());e.setMagicule(stats().mp());e.setAura(stats().ap());
+            e.setSpirit(stats().soul());e.setMana(stats().mp());e.setStamina(stats().ap());
             initialized=true;e.markDirty();
         }
-        if(e.isSkippingEPDrop()!=noReward){e.setSkippingEPDrop(noReward);e.markDirty();}
+        if(e.noRewards()!=noReward){e.setNoRewards(noReward);e.markDirty();}
     }
     private String lastHit="none";
     String inspect(){
-        var e=TensuraStorages.getExistenceFrom(this);
+        var e=eternia.power.Vitals.of(this);
         var h=getAttribute(Attributes.MAX_HEALTH);
         return profile.name()+" "+TaoRank.forBand(age).label+" (Tao minimum "+TaoRank.forBand(age).minimumTao+")"+life.report()+" rivals="+rivals.book.size()+" full="+sated+" mood="+mood()+" ticks="+elapsed+" HP="+getHealth()+"/"+getMaxHealth()
             +" base="+h.getBaseValue()+" modifiers="+h.getModifiers()+" armor="+getArmorValue()
-            +" soulMax="+getAttributeValue(MAX_SPIRITUAL_HEALTH)+" mpMax="+getAttributeValue(MAX_MAGICULE)+" apMax="+getAttributeValue(MAX_AURA)+" attack="+getAttributeValue(Attributes.ATTACK_DAMAGE)+" scale="+getScale()
-            +(e==null?" no existence":" soul="+e.getSpiritualHealth()+" EP="+e.getEP()+" MP="+e.getMagicule()+" AP="+e.getAura())
-            +" rank="+Math.round(rank()*100)/100.0+" yielding="+avoid+" fleeing="+escape+" final="+desperate+" travel="+(navigation==landPath?"ground":"air")+" home="+home+" family="+family+" radius="+radius()+" morph="+variant+" enraged="+enraged+" action="+entityData.get(ACTION)+" remaining="+actionTicks+" cooldown="+cooldown+" rewards="+(!noReward||hunt)+" skipEP="+noReward+" analysis="+analysis+" crit="+readCombat(io.github.manasmods.manascore.attribute.api.ManasCoreAttributes.CRITICAL_ATTACK_CHANCE)+" dodgeNegate="+readCombat(DODGE_NEGATE_CHANCE)+" tactic="+tactic+" misses="+misses+" nearbyPrey="+allies+" quarry="+(getTarget()==null?"none":getTarget().getName().getString())+" grip="+gripReport+" lastHit="+lastHit;
+            +" soulMax="+getAttributeValue(eternia.power.Stats.MAX_SPIRIT)+" mpMax="+getAttributeValue(eternia.power.Stats.MAX_MANA)+" apMax="+getAttributeValue(eternia.power.Stats.MAX_STAMINA)+" attack="+getAttributeValue(Attributes.ATTACK_DAMAGE)+" scale="+getScale()
+            +(e==null?" no existence":" soul="+e.spirit()+" EP="+e.appraisal()+" MP="+e.mana()+" AP="+e.stamina())
+            +" rank="+Math.round(rank()*100)/100.0+" yielding="+avoid+" fleeing="+escape+" final="+desperate+" travel="+(navigation==landPath?"ground":"air")+" home="+home+" family="+family+" radius="+radius()+" morph="+variant+" enraged="+enraged+" action="+entityData.get(ACTION)+" remaining="+actionTicks+" cooldown="+cooldown+" rewards="+(!noReward||hunt)+" skipEP="+noReward+" analysis="+analysis+" crit="+readCombat(eternia.power.Stats.CRIT_CHANCE)+" dodgeNegate="+readCombat(eternia.power.Stats.ACCURACY)+" tactic="+tactic+" misses="+misses+" nearbyPrey="+allies+" quarry="+(getTarget()==null?"none":getTarget().getName().getString())+" grip="+gripReport+" lastHit="+lastHit;
     }
     @Override protected void dropCustomDeathLoot(ServerLevel world,DamageSource src,boolean playerKill){
         super.dropCustomDeathLoot(world,src,playerKill);
@@ -393,8 +384,8 @@ public final class InfernoDragon extends Monster implements GeoEntity {
     void requestBreath(){queue(2);}
     private double vitality(){return (double)getHealth()/Math.max(1,getMaxHealth());}
     double rank(){
-        var e=TensuraStorages.getExistenceFrom(this);
-        double ep=e==null?(double)stats().mp()+stats().ap():Math.max(0,e.getEP());
+        var e=eternia.power.Vitals.of(this);
+        double ep=e==null?(double)stats().mp()+stats().ap():Math.max(0,e.appraisal());
         return (1+age*.55+getScale()*.45+Math.sqrt(getAttributeValue(Attributes.ATTACK_DAMAGE)/150)
             +Math.sqrt(getMaxHealth()/10000.)+Math.log1p(ep/2000000.))*(.55+.45*vitality());
     }
@@ -592,25 +583,16 @@ public final class InfernoDragon extends Monster implements GeoEntity {
     private void impact(LivingEntity target,float factor,boolean breath,double push,boolean crush,Signature art){
         if(!eligible(target))return;
         DamageSource source=crush?damageSources().source(CRUSH,this):damageSources().mobAttack(this);
-        if((Object)source instanceof TensuraDamageSource t){
-            if(breath)t.tensura$setElement(DragonArts.element(art==null?Signature.of(profile.power()):art));
-            t.tensura$setResistanceBypassLevel(2F);
+        {var t=eternia.power.Hit.of(source);
+            if(breath)t.element(DragonArts.element(art==null?Signature.of(profile.power()):art));
+            t.resistBypass(2F);
             boolean breaker=resistant&&target.getUUID().equals(quarry);
-            t.tensura$setBarrierBypassLevel(breaker?2F:breath?profile.barrier():0);
-            if(breaker&&(action()==6||action()==7||action()==10||action()==11||action()==8))t.tensura$setDodgeBypass();
+            t.barrierBypass(breaker?2F:breath?profile.barrier():0);
+            if(breaker&&(action()==6||action()==7||action()==10||action()==11||action()==8))t.undodgeable();
         }
         float amount=(float)getAttributeValue(Attributes.ATTACK_DAMAGE)*factor;
-        // Tensura level 1 can cancel small hits outright. Apply matching nullification once.
-        var skills=io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(target);
-        if(skills!=null) for(var instance:skills.getLearnedSkills()){
-            if(instance.isToggled()&&instance.getMastery()>=0
-                &&instance.getSkill() instanceof io.github.manasmods.tensura.ability.skill.resist.ResistSkill resist
-                &&resist.getResistType()==io.github.manasmods.tensura.ability.skill.resist.ResistSkill.ResistType.NULLIFICATION
-                &&resist.isDamageResisted(target,source,instance)){
-                amount*=.5F;
-                break;
-            }
-        }
+        // A target that nullifies this element still takes half from a dragon (provisional).
+        if(eternia.power.Resistances.nullifies(target,source))amount*=.5F;
         if(breath&&target instanceof Player wearer&&DragonWings.equipped(wearer)){
             var attack=TaoAffinity.find(profile.id());
             if(attack!=null){
@@ -686,7 +668,7 @@ public final class InfernoDragon extends Monster implements GeoEntity {
                 case "acid" -> target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,100,2),this);
                 case "psychic" -> target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,65,0),this);
                 case "poison" -> target.addEffect(new MobEffectInstance(MobEffects.POISON,140,2),this);
-                case "decay" -> {target.addEffect(new MobEffectInstance(MobEffects.WITHER,80+20*age,1),this);BuiltInRegistries.MOB_EFFECT.getHolder(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.MOB_EFFECT,Identifier.fromNamespaceAndPath("tensura","anti_skill"))).ifPresent(effect->target.addEffect(new MobEffectInstance(effect,100+20*age,0),this));}
+                case "decay" -> {target.addEffect(new MobEffectInstance(MobEffects.WITHER,80+20*age,1),this);target.addEffect(new MobEffectInstance(eternia.power.Status.MANA_POISON,100+20*age,0),this);}
                 case "frost" -> {
                     target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,60+age*10,2),this);
                     target.setTicksFrozen(Math.max(target.getTicksFrozen(),120));
@@ -995,31 +977,9 @@ public final class InfernoDragon extends Monster implements GeoEntity {
             r.readAt=tickCount;
             r.guard=Math.min(14,p.getArmorValue()*.25);
             r.medic=false;r.buffer=false;
-            var skills=io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p);
-            var abilities=TensuraStorages.getAbilityFrom(p);
-            if(skills==null)continue;
             boolean healerCast=false,shieldCast=false;
-            for(var instance:skills.getLearnedSkills()){
-                if(instance.getMastery()<0)continue;
-                var ability=instance.getSkill();
-                if(instance.isToggled()&&ability instanceof io.github.manasmods.tensura.ability.skill.resist.ResistSkill resist
-                        &&resist.getResistType()==io.github.manasmods.tensura.ability.skill.resist.ResistSkill.ResistType.NULLIFICATION
-                        &&resist.isDamageResisted(p,damageSources().mobAttack(this),instance))
-                    r.guard=Math.max(24,r.guard);
-                var id=instance.getSkillId();
-                if(id==null||!id.getNamespace().equals("tensura"))continue;
-                int kind=Encounter.capability(id.getPath());
-                if(kind==0)continue;
-                boolean equipped=abilities!=null&&abilities.isAbilityInActivePreset(ability);
-                if(kind==2)r.medic|=equipped;else r.buffer|=equipped;
-                int slot=0;
-                var timers=instance.getCooldownList();
-                if(timers!=null)for(Integer delay:timers){
-                    if(r.cast(id.getPath()+"/"+slot++,delay==null?0:delay)){
-                        if(kind==2)healerCast=true;else shieldCast=true;
-                    }
-                }
-            }
+            if(eternia.power.Resistances.nullifies(p,damageSources().mobAttack(this)))r.guard=Math.max(24,r.guard);
+            // Reading healer/shield abilities waits for the shared ability engine (crosswalk #12, step 3).
             // Cooldown plus another player's recovery is evidence, not proof of ownership.
             if(Combat.inferHeal(healerCast,restored,r.recoveredAt==tickCount)){
                 for(Player other:visible)if(other!=p&&intel(other).recoveredAt==tickCount&&p.distanceToSqr(other)<=24*24){
@@ -1583,28 +1543,6 @@ public final class InfernoDragon extends Monster implements GeoEntity {
         }
         fight(server,target);
     }
-    private static final java.util.Map<String,RawAnimation> MOTIONS=new java.util.HashMap<>();
-    static {
-        for(String n:HABITS)MOTIONS.put(n,RawAnimation.begin().thenPlayAndHold("animation.dragon."+n));
-        for(String n:java.util.List.of("feed","takeoff","brake","death","fallen","bite","breath","rage","tail","rake","snatch","maul","dive","sweep","carry","clamp","spin","swipe","pounce","plunge","lift","wrench","brace","cast","coil","spin_air","swipe_air","wrench_air"))MOTIONS.put(n,RawAnimation.begin().thenPlayAndHold("animation.dragon."+n));
-        for(String n:java.util.List.of("alert","look","hover","fly","walk","idle","glide","stalk","run","sprint","bank"))MOTIONS.put(n,RawAnimation.begin().thenLoop("animation.dragon."+n));
-    }
-    // GeckoLib 4.9.6 multiplies time since tickOffset by the current speed.
-    // Rebase at each tempo change so a slowing foot cannot run backwards.
-    private static final class Stride extends AnimationController<InfernoDragon> {
-        private double previous=1;
-        Stride(InfernoDragon d,AnimationStateHandler<InfernoDragon> handler){
-            super(d,"locomotion",4,handler);
-            setAnimationSpeedHandler(InfernoDragon::tempo);
-        }
-        @Override protected double adjustTick(double now){
-            double speed=getAnimationSpeed();
-            if(!shouldResetTick&&speed!=previous&&now>=tickOffset)
-                tickOffset=now-(now-tickOffset)*previous/speed;
-            previous=speed;
-            return super.adjustTick(now);
-        }
-    }
     private String poseClip(){
         if(isDeadOrDying())return "death";
         if(mood()==6)return "idle";
@@ -1636,20 +1574,22 @@ public final class InfernoDragon extends Monster implements GeoEntity {
             default -> 1;
         };
     }
-    @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new Stride(this,state->{
-            String n=poseClip();
-            if(!SPECIES.contains(art())&&n.equals("hover"))n="fly";
-            return state.setAndContinue(MOTIONS.get(n));
-        }));
-        controllers.add(new AnimationController<>(this,"head",5,state->{
-            int action=entityData.get(ACTION);
-            if(isDeadOrDying()||!SPECIES.contains(art())&&action==0)return software.bernie.geckolib.animation.PlayState.STOP;
-            if(mood()==6||action==0&&!isDeadOrDying()&&mood()!=1&&habit==null)return software.bernie.geckolib.animation.PlayState.STOP;
-            String n=isDeadOrDying()?"fallen":action==0&&mood()==1?"feed":action==0&&habit!=null?habit:MOVES.get(action);
-            if(!SPECIES.contains(art())&&action>3)n=action==9?"breath":"bite";
-            return state.setAndContinue(MOTIONS.get(n));
-        }));
+    // Drawn with Eternia's model engine. Until original dragon art exists every species uses the placeholder dragon.
+    @Override public String modelNamespace(){return "eternia";}
+    @Override public String modelName(){return "graybox_dragon";}
+    @Override public String texturePath(){return "textures/entity/graybox_dragon.png";}
+    @Override public float modelScale(){return getScale();}
+    @Override public void animate(eternia.model.Animator.Layer body,float ticks){
+        String n=poseClip();
+        if(!SPECIES.contains(art())&&n.equals("hover"))n="fly";
+        body.play("animation.dragon."+n,ticks);
+        body.speed((float)tempo(),ticks);
     }
-    @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
+    @Override public void animateHead(eternia.model.Animator.Layer head,float ticks){
+        int action=entityData.get(ACTION);
+        if(isDeadOrDying()||!SPECIES.contains(art())&&action==0||mood()==6||action==0&&mood()!=1&&habit==null){head.play(null,ticks);return;}
+        String n=action==0&&mood()==1?"feed":action==0&&habit!=null?habit:MOVES.get(action);
+        if(!SPECIES.contains(art())&&action>3)n=action==9?"breath":"bite";
+        head.play("animation.dragon."+n,ticks);
+    }
 }

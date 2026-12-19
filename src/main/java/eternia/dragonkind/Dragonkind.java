@@ -28,12 +28,11 @@ public final class Dragonkind {
     }
     private void common(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            io.github.manasmods.tensura.event.TensuraEntityEvents.SPIRITUAL_HURT_EVENT.register((victim,attacker,raw,pierce,damage,source) -> {
-                if(victim instanceof InfernoDragon dragon && damage.isPresent() && damage.get()>0)
-                    damage.set(dragon.limitSoulDamage(damage.get()));
-                if(victim instanceof net.minecraft.server.level.ServerPlayer player&&damage.isPresent()&&damage.get()>0&&WingAbilities.wrapped(player))
-                    damage.set(damage.get()*WingBalance.taken(DragonWings.affinity(player)));
-                return dev.architectury.event.EventResult.pass();
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((eternia.power.SpiritDamageEvent e) -> {
+                if(e.victim() instanceof InfernoDragon dragon && e.amount()>0)
+                    e.setAmount(dragon.limitSoulDamage((float)e.amount()));
+                if(e.victim() instanceof net.minecraft.server.level.ServerPlayer player&&e.amount()>0&&WingAbilities.wrapped(player))
+                    e.setAmount(e.amount()*WingBalance.taken(DragonWings.affinity(player)));
             });
         });
     }

@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.particles.ParticleTypes;
-import io.github.manasmods.tensura.ability.magic.Element;
+import eternia.power.Element;
 final class DragonSword extends SwordItem {
     private final String species;
     DragonSword(String species) {
@@ -26,9 +26,9 @@ final class DragonSword extends SwordItem {
     }
     private static net.minecraft.world.item.component.ItemAttributeModifiers stats(String id){
         return SwordItem.createAttributes(Tiers.NETHERITE, 102, -2.8F)
-            .withModifierAdded(io.github.manasmods.manascore.attribute.api.ManasCoreAttributes.CRITICAL_ATTACK_CHANCE,
+            .withModifierAdded(eternia.power.Stats.CRIT_CHANCE,
                 new AttributeModifier(Identifier.fromNamespaceAndPath(Dragonkind.ID,"fang_crit"),id.equals("inferno")?18:12,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND)
-            .withModifierAdded(io.github.manasmods.tensura.registry.attribute.TensuraAttributes.DODGE_NEGATE_CHANCE,
+            .withModifierAdded(eternia.power.Stats.ACCURACY,
                 new AttributeModifier(Identifier.fromNamespaceAndPath(Dragonkind.ID,"fang_precision"),id.equals("tempest")?36:18,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND);
     }
     private static boolean foe(Player p,LivingEntity target){
@@ -45,8 +45,8 @@ final class DragonSword extends SwordItem {
         long remaining=p.getPersistentData().getLongOr("DragonkindCastUntil",0L)-now;
         if(remaining>0&&remaining<=240)return InteractionResult.FAIL;
         boolean full=equipped(p);
-        var existence=io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(p);
-        if(!p.isCreative()&&(existence==null||!Combat.affordable(existence.getMagicule(),full))){
+        var existence=eternia.power.Vitals.of(p);
+        if(!p.isCreative()&&(existence==null||!Combat.affordable(existence.mana(),full))){
             p.sendOverlayMessage(Component.literal("Requires "+Combat.cost(full)+" MP"));
             return InteractionResult.FAIL;
         }
@@ -73,7 +73,7 @@ final class DragonSword extends SwordItem {
             }
         }
         if(hits.isEmpty())return InteractionResult.FAIL;
-        if(!p.isCreative()&&io.github.manasmods.tensura.util.EnergyHelper.isOutOfMagiculeConsuming(p,Combat.cost(full))>0)
+        if(!p.isCreative()&&!eternia.power.Vitals.of(p).spendMana(Combat.cost(full)))
             return InteractionResult.FAIL;
         p.getPersistentData().putLong("DragonkindCastUntil",now+(full?160:240));
         for(var item:Engine.materials)if(item.get() instanceof DragonSword sword)p.getCooldowns().addCooldown(sword,full?160:240);
@@ -88,12 +88,12 @@ final class DragonSword extends SwordItem {
             }
             if(storm)start=end;
             var src=p.damageSources().playerAttack(p);
-            if((Object)src instanceof io.github.manasmods.tensura.damage.TensuraDamageSource t){
-                t.tensura$setResistanceBypassLevel(1);
-                t.tensura$setBarrierBypassLevel(species.equals("withered")?2:1);
-                t.tensura$setElement(sun?Element.LIGHT:rock?Element.EARTH:fire?Element.FLAME:ice?Element.WATER:storm?Element.WIND:Element.DARKNESS);
-                if(storm)t.tensura$setDodgeBypass();
-                if(species.equals("withered"))t.tensura$setSpiritual();
+            {var t=eternia.power.Hit.of(src);
+                t.resistBypass(1);
+                t.barrierBypass(species.equals("withered")?2:1);
+                t.element(sun?Element.LIGHT:rock?Element.EARTH:fire?Element.FIRE:ice?Element.WATER:storm?Element.WIND:Element.DARKNESS);
+                if(storm)t.undodgeable();
+                if(species.equals("withered"))t.spiritual();
             }
             float damage=(sun?380:rock?240:fire?330:ice?220:storm?320-n*35:480)*(full?1.25F:1);
             n++;

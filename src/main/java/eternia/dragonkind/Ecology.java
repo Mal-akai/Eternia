@@ -185,7 +185,7 @@ final class Ecology {
         for(int i=intact?1:0;i<=5;i++){
             var child=born(w,p.above(i),egg.getStringOr("type",""),0,egg);
             if(child==null)continue;
-            if(egg.getBooleanOr("forced",false)){child.setHealth(child.getMaxHealth()*.5f);var existence=io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(child);if(existence!=null){existence.setSpiritualHealth(existence.getSpiritualHealth()*.5);existence.markDirty();}child.premature=egg.read("breaker",net.minecraft.core.UUIDUtil.CODEC).isPresent()?egg.read("breaker",net.minecraft.core.UUIDUtil.CODEC).orElseThrow():null;child.sated=0; if(child.premature!=null&&w.getEntity(child.premature) instanceof LivingEntity enemy&&child.eligible(enemy))child.setTarget(enemy);}
+            if(egg.getBooleanOr("forced",false)){child.setHealth(child.getMaxHealth()*.5f);var existence=eternia.power.Vitals.of(child);if(existence!=null){existence.setSpirit(existence.spirit()*.5);existence.markDirty();}child.premature=egg.read("breaker",net.minecraft.core.UUIDUtil.CODEC).isPresent()?egg.read("breaker",net.minecraft.core.UUIDUtil.CODEC).orElseThrow():null;child.sated=0; if(child.premature!=null&&w.getEntity(child.premature) instanceof LivingEntity enemy&&child.eligible(enemy))child.setTarget(enemy);}
             db.forget(p);
             if(intact)w.destroyBlock(p,false);
             w.playSound(null,p,SoundEvents.TURTLE_EGG_HATCH,SoundSource.BLOCKS,1,egg.getBooleanOr("forced",false)?1.35f:.8f);

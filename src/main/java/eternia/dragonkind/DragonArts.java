@@ -1,6 +1,6 @@
 package eternia.dragonkind;
 
-import io.github.manasmods.tensura.ability.magic.Element;
+import eternia.power.Element;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -9,14 +9,14 @@ import net.minecraft.core.Holder;
 final class DragonArts {
     static Element element(Signature art){
         return switch(art){
-            case PYRE -> Element.FLAME;
+            case PYRE -> Element.FIRE;
             case WHITEOUT,UNDERTOW -> Element.WATER;
             case CYCLONE,CLAP -> Element.WIND;
             case DAWN -> Element.LIGHT;
             case ECLIPSE -> Element.DARKNESS;
             case FAULT -> Element.EARTH;
             // No exact element in the installed Tensura API.
-            default -> Element.UNIDENTIFIED;
+            default -> Element.NONE;
         };
     }
     static void apply(Signature art,InfernoDragon d,LivingEntity t,Vec3 center,float lost){

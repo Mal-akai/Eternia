@@ -1,5 +1,5 @@
 package eternia.dragonkind;
-import static io.github.manasmods.tensura.registry.effect.TensuraMobEffects.*;
+import static eternia.power.Status.*;
 
 import java.util.WeakHashMap;
 import net.minecraft.world.entity.Mob;
@@ -134,12 +134,12 @@ final class WingAbilities {
     }
     private static boolean hit(ServerPlayer p,Mob target,Signature art,float strength,boolean ultimate){
         var source=p.damageSources().source(IMPACT,p);
-        if((Object)source instanceof io.github.manasmods.tensura.damage.TensuraDamageSource magic){
-            magic.tensura$setElement(DragonArts.element(art));
-            if(ultimate)magic.tensura$setSkillType(io.github.manasmods.tensura.ability.skill.Skill.SkillType.ULTIMATE);
-            magic.tensura$setResistanceBypassLevel(2F);
-            magic.tensura$setBarrierBypassLevel(2F);
-            magic.tensura$setDodgeBypass();
+        {var magic=eternia.power.Hit.of(source);
+            magic.element(DragonArts.element(art));
+            if(ultimate)magic.order(eternia.power.Hit.Order.ULTIMATE);
+            magic.resistBypass(2F);
+            magic.barrierBypass(2F);
+            magic.undodgeable();
         }
         float amount=power(p,target)*strength;
         float before=target.getHealth();

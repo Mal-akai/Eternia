@@ -18,8 +18,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.*;
 import static net.minecraft.world.entity.EquipmentSlotGroup.*;
-import static io.github.manasmods.manascore.attribute.api.ManasCoreAttributes.CRITICAL_ATTACK_CHANCE;
-import static io.github.manasmods.tensura.registry.attribute.TensuraAttributes.DODGE_NEGATE_CHANCE;
+import static eternia.power.Stats.CRIT_CHANCE;
+import static eternia.power.Stats.ACCURACY;
 
 final class Arsenal {
     static Identifier key(String path){return Identifier.fromNamespaceAndPath(Dragonkind.ID,path);}
@@ -77,7 +77,7 @@ final class Arsenal {
             String id="weight_"+type.getName();
             var m=speed(super.getDefaultAttributeModifiers(),id,heavy?-.045:.04,group);
             return switch(type){
-                case HELMET -> add(m,heavy?Attributes.ARMOR_TOUGHNESS:DODGE_NEGATE_CHANCE,id+"_focus",heavy?2:12,group);
+                case HELMET -> add(m,heavy?Attributes.ARMOR_TOUGHNESS:eternia.power.Stats.ACCURACY,id+"_focus",heavy?2:12,group);
                 case CHESTPLATE -> add(m,heavy?Attributes.MAX_HEALTH:Attributes.ATTACK_SPEED,id+"_core",heavy?60:.15,group);
                 case LEGGINGS -> add(m,heavy?Attributes.ATTACK_DAMAGE:Attributes.SNEAKING_SPEED,id+"_stance",heavy?8:.25,group);
                 case BOOTS -> add(m,heavy?Attributes.STEP_HEIGHT:Attributes.SAFE_FALL_DISTANCE,id+"_stride",heavy?.5:5,group);
@@ -123,7 +123,7 @@ final class Arsenal {
                 case "earth" -> add(m,Attributes.BLOCK_INTERACTION_RANGE,"quarry",1.5,OFFHAND);
                 case "inferno" -> add(m,CRITICAL_ATTACK_CHANCE,"ember",16,OFFHAND);
                 case "glacial" -> add(m,Attributes.ENTITY_INTERACTION_RANGE,"rime",.75,OFFHAND);
-                case "tempest" -> add(m,DODGE_NEGATE_CHANCE,"gale",28,OFFHAND);
+                case "tempest" -> add(m,eternia.power.Stats.ACCURACY,"gale",28,OFFHAND);
                 default -> add(m,Attributes.ATTACK_DAMAGE,"hollow",14,OFFHAND);
             };
         }
@@ -141,7 +141,7 @@ final class Arsenal {
         Form f=gear.form();
         var m=DiggerItem.createAttributes(Tiers.NETHERITE,f.damage,f.speed-4);
         m=add(m,CRITICAL_ATTACK_CHANCE,"edge",f.crit,MAINHAND);
-        m=add(m,DODGE_NEGATE_CHANCE,"aim",f.precision,MAINHAND);
+        m=add(m,eternia.power.Stats.ACCURACY,"aim",f.precision,MAINHAND);
         switch(f){
             case LONGSWORD -> m=add(m,Attributes.ENTITY_INTERACTION_RANGE,"long",.6,MAINHAND);
             case DAGGER -> m=add(m,Attributes.ENTITY_INTERACTION_RANGE,"short",-.55,MAINHAND);
