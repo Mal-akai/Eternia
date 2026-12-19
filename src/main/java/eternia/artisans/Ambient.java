@@ -7,7 +7,10 @@ final class Ambient {
     static final int CAP=160, TICKS=200;
     static String key(ServerPlayer p){
         var pos=p.chunkPosition();
-        return p.level().dimension().identifier()+"/"+Math.floorDiv(pos.x(),4)+"/"+Math.floorDiv(pos.z(),4);
+        return key(p.level(),pos.x(),pos.z());
+    }
+    static String key(net.minecraft.world.level.Level level,int chunkX,int chunkZ){
+        return level.dimension().identifier()+"/"+Math.floorDiv(chunkX,4)+"/"+Math.floorDiv(chunkZ,4);
     }
     static int density(CompoundTag r,long now){
         if(!r.contains("left"))return CAP;
