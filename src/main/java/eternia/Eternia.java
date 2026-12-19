@@ -10,6 +10,7 @@ public final class Eternia {
         new eternia.artisans.Artisans(bus);
         new com.eternia.glory.GloryMod(bus);
         new com.eternia.dungeons.EterniaDungeons(bus);
+        eternia.life.Souls.register(bus);
         new eternia.creature.Creatures(bus);
         eternia.dev.Smoke.install();
         NeoForge.EVENT_BUS.addListener(eternia.artisans.Pathways::register);
