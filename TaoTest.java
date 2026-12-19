@@ -194,5 +194,27 @@ public class TaoTest {
   System.out.println("Overflow settles, capacity adapts, ambient reservoir conserves transfers and attributes share budget.");
   System.out.println("Tao migration, 330 allocation cases, 49 affinity pairs, seals, 889 page selections, 18 patterns OK. Jitter accepted "+passed+"/1800.");
   assert passed>=1750;
+  // Anti-farm (Harvest): full value for the first kills, diminishing after, recovering over time, per type.
+  var h=new CompoundTag();long now=1000;
+  for(int i=0;i<Harvest.FREE_KILLS;i++)assert Harvest.reward(h,"entity.minecraft.zombie",now,100)==100;
+  int fifth=Harvest.reward(h,"entity.minecraft.zombie",now,100);
+  assert fifth<100:"the kill after FREE_KILLS full-value kills is the first reduced one (reported by Aristotle, PR #2)";
+  int prev=fifth,drops=0;
+  for(int i=0;i<30;i++){int got=Harvest.reward(h,"entity.minecraft.zombie",now,100);assert got<=prev&&got>=1;if(got<prev)drops++;prev=got;}
+  assert drops>0&&prev<=(int)Math.ceil(100*Math.max(Harvest.FLOOR,1/(1+Harvest.STEP*30)))+1:"value falls with repeated kills";
+  assert prev>=(int)Math.floor(100*Harvest.FLOOR):"never below the floor";
+  assert Harvest.reward(h,"entity.minecraft.skeleton",now,100)==100:"other types unaffected";
+  long later=now+(long)Harvest.RECOVER_TICKS_PER_KILL*40;
+  assert Harvest.preview(h,"entity.minecraft.zombie",later)==1.0:"fully recovered after enough time";
+  assert Harvest.reward(h,"entity.minecraft.zombie",later,100)==100;
+  for(int i=1;i<Harvest.FREE_KILLS;i++)assert Harvest.reward(h,"entity.minecraft.zombie",later,100)==100:"exactly FREE_KILLS full-value kills";
+  long partial=later+(long)Harvest.RECOVER_TICKS_PER_KILL*2;
+  for(int i=0;i<12;i++)Harvest.reward(h,"entity.minecraft.cow",partial,100);
+  double mid=Harvest.preview(h,"entity.minecraft.cow",partial+(long)Harvest.RECOVER_TICKS_PER_KILL*4);
+  assert mid>Harvest.preview(h,"entity.minecraft.cow",partial)&&mid<1.0:"recovery is gradual, not a reset";
+  for(int i=0;i<200;i++)Harvest.reward(h,"entity.test."+i,partial+i,10);
+  assert h.getCompoundOrEmpty("harvest").keySet().size()<=Harvest.MAX_TYPES:"ledger stays small";
+  assert Harvest.reward(h,"x",now,0)==0&&Harvest.reward(h,"x",now,1)==1;
+  System.out.println("Anti-farm kill ledger: full first kills, diminishing repeats, per-type, gradual recovery, bounded size OK.");
  }
 }
