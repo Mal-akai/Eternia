@@ -60,6 +60,21 @@ public final class StrikeTest {
                 assert max - min > 0.05f : "bite does not move the " + jaw;
             }
         }
-        System.out.println("StrikeTest OK (" + species + " species)");
+        // Playback speed: changing speed mid-animation never jumps the pose, and time keeps moving forward.
+        try (var r = new FileReader(assets.resolve("geo").toFile().listFiles()[0])) {
+            GeoModel model = GeoModel.read(r);
+            String file = model.id.replace("geometry.eternia.", "");
+            Map<String, GeoAnimation> lib;
+            Path ap = Files.list(assets.resolve("animations")).findFirst().orElseThrow();
+            try (var r2 = new FileReader(ap.toFile())) { lib = GeoAnimation.read(r2); }
+            String loopName = lib.values().stream().filter(a -> a.loop).findFirst().orElseThrow().name;
+            var an = new Animator(model, lib); var layer = an.layer("body", 0); layer.play(loopName, 0);
+            Pose a = new Pose(model), b = new Pose(model);
+            an.pose(a, 17f); layer.speed(2.5f, 17f); an.pose(b, 17f);
+            for (int i = 0; i < a.rot.length; i++) assert Math.abs(a.rot[i] - b.rot[i]) < 1e-5f : "speed change jumped the pose";
+            layer.speed(0f, 20f); an.pose(a, 20f); an.pose(b, 60f);
+            for (int i = 0; i < a.rot.length; i++) assert Math.abs(a.rot[i] - b.rot[i]) < 1e-5f : "speed 0 must freeze";
+        }
+        System.out.println("StrikeTest OK (" + species + " species, playback speed rebasing)");
     }
 }

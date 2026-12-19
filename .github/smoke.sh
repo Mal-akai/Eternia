@@ -27,9 +27,16 @@ grep -q "Eternia smoke: summoned rig_test" smoke-server.log || fail "Rig Test wa
 mkdir -p run/saves && rm -rf run/saves/smoke && cp -r run/world run/saves/smoke
 # Skip first-launch screens that would wait for a click (accessibility onboarding, narrator, tutorials).
 printf 'onboardAccessibility:false\nnarrator:0\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nsoundDevice:""\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\n' > run/options.txt
-echo "--- client run files"; for f in $(find build/moddev -maxdepth 2 -type f -iname "*client*" 2>/dev/null | head -8); do echo "# $f"; grep -i "quickplay\|smoke" "$f" | head -5; done
-LIBGL_ALWAYS_SOFTWARE=1 timeout --signal=TERM "$limit" xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" ./gradlew runClient -Psmoke --no-daemon > smoke-client.log 2>&1
+# Own virtual screen so we can take screenshots of it.
+Xvfb :99 -screen 0 1280x720x24 +extension GLX +render -noreset >/dev/null 2>&1 &
+export DISPLAY=:99
+mkdir -p screens
+( for i in $(seq -w 1 40); do sleep 20; import -display :99 -window root "screens/shot-$i.png" 2>/dev/null; done ) &
+shooter=$!
+LIBGL_ALWAYS_SOFTWARE=1 timeout --signal=TERM "$limit" ./gradlew runClient -Psmoke --no-daemon > smoke-client.log 2>&1
 code=$?
+kill $shooter 2>/dev/null
+echo "--- client run arguments"; grep -i "quickplay" build/moddev/clientRunProgramArgs.txt || echo "(no quickPlay argument found)"
 echo "--- client (exit $code)"; show smoke-client.log
 check_crash smoke-client.log
 grep -q "\-atlas" smoke-client.log || fail "client never loaded textures (graphics did not start)" smoke-client.log
