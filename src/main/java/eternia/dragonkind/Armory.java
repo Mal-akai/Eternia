@@ -10,12 +10,12 @@ import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 final class Armory {
     static void register(){
         for(String type:Profiles.LEGACY)
-            Engine.materials.add(Engine.ITEMS.register(type+"_shield",()->new Guard(type)));
+            Engine.materials.add(Engine.ITEMS.registerItem(type+"_shield",p->new Guard(p,type)));
         NeoForge.EVENT_BUS.addListener(Armory::block);
     }
     static final class Guard extends ShieldItem {
         final String species;
-        Guard(String id){super(new Item.Properties().durability(3600).fireResistant().rarity(Rarity.EPIC));species=id;}
+        Guard(Item.Properties p,String id){super(p.durability(3600).fireResistant().rarity(Rarity.EPIC));species=id;}
         @Override public void appendHoverText(ItemStack stack,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Lines(tooltipOut);
             Resonance.describe(species,lines);
             lines.add(Component.literal("On block • 8s shared recharge • "+switch(species){

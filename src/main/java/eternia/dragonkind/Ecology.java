@@ -42,7 +42,7 @@ final class Ecology {
     static final DeferredRegister<Block> blocks=DeferredRegister.create(Registries.BLOCK,Dragonkind.ID);
     static void register(IEventBus bus){
         FormEgg.register();
-        for(String id:Profiles.SPECIES)shells.put(id,blocks.register(id+"_nest_egg",Shell::new));
+        for(String id:Profiles.SPECIES)shells.put(id,blocks.register(id+"_nest_egg",key->new Shell(BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(Registries.BLOCK,key)))));
         blocks.register(bus);
         NeoForge.EVENT_BUS.addListener(Ecology::tick);
         NeoForge.EVENT_BUS.addListener(Ecology::start);
@@ -99,7 +99,7 @@ final class Ecology {
             }
             return InteractionResult.SUCCESS;
         }
-        Shell(){super(BlockBehaviour.Properties.of().strength(3,8).noOcclusion().noLootTable().pushReaction(PushReaction.IMMOVEABLE));}
+        Shell(BlockBehaviour.Properties p){super(p.strength(3,8).noOcclusion().noLootTable().pushReaction(PushReaction.IMMOVEABLE));}
         @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos p,CollisionContext ctx){
             return Block.box(1,0,1,15,16,15);
         }

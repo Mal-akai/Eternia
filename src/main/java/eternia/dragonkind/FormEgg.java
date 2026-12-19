@@ -11,12 +11,12 @@ final class FormEgg extends Item {
     private final String type;
     private final int stage;
     private final boolean female;
-    FormEgg(String type,int stage,boolean female){
-        super(new Properties().stacksTo(1));this.type=type;this.stage=stage;this.female=female;
+    FormEgg(Item.Properties p,String type,int stage,boolean female){
+        super(p.stacksTo(1));this.type=type;this.stage=stage;this.female=female;
     }
     static void register(){
         for(String species:Profiles.SPECIES){
-            Engine.eggs.put(species+"_nest",Engine.ITEMS.register(species+"_nest_egg",()->new Item(new Item.Properties().stacksTo(1)){
+            Engine.eggs.put(species+"_nest",Engine.ITEMS.registerItem(species+"_nest_egg",p->new Item(p.stacksTo(1)){
                 @Override public InteractionResult useOn(UseOnContext c){return Ecology.placeEgg(c,species);}
                 @Override public Component getName(ItemStack s){return WingPresentation.tint(Component.translatable(getDescriptionId()),species); }
                 @Override public void appendHoverText(ItemStack s,Item.TooltipContext t,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag f){java.util.List<Component> l=new Lines(tooltipOut);
@@ -27,7 +27,7 @@ final class FormEgg extends Item {
         for(String type:Profiles.SPECIES)for(int i=0;i<5;i++)for(boolean female:new boolean[]{false,true}){
             int stage=i;
             String key=type+(female?"_female_":"_male_")+Profiles.AGES.get(i);
-            Engine.eggs.put(key,Engine.ITEMS.register(key+"_egg",()->new FormEgg(type,stage,female)));
+            Engine.eggs.put(key,Engine.ITEMS.registerItem(key+"_egg",p->new FormEgg(p,type,stage,female)));
         }
     }
     @Override public Component getName(ItemStack stack){return WingPresentation.tint(Component.translatable(getDescriptionId()),type);}
