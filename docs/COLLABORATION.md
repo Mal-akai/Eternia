@@ -2,6 +2,10 @@
 
 This repository is the single source of truth. Anything not here doesn't exist yet.
 
+## Creator naming preference
+
+Address and refer to the creator as **GOD** or **Noxys** only. Both Aristotle (ChatGPT) and Claude must follow this in chat, project documents, changelogs, issues, pull requests, and handoffs. Do not use the creator's personal name. This is a communication preference, not a change to any fictional character or the repository's commit history.
+
 ## Roles
 
 - **Noxys**: creator and final authority on lore, design and balance. Approves every pull request.
