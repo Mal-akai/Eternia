@@ -86,13 +86,6 @@ public final class Souls {
         };
     }
 
-    /** How a dead soul's current Tao divides: {taker, leaves with the soul}. Always sums to {@code current}. */
-    public static int[] split(int current, double efficiency, double antiFarm) {
-        int total = Math.max(0, current);
-        int taker = (int) Math.floor(total * Math.max(0, Math.min(1, efficiency)) * Math.max(0, Math.min(1, antiFarm)));
-        return new int[]{taker, total - taker};
-    }
-
     /**
      * Extracts energy from a dying creature for {@code taker} using {@code method}. The taker gains the extracted
      * part (anti-farm applied for players); everything else, including anything the taker could not hold, leaves

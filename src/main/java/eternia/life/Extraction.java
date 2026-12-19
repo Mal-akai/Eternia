@@ -19,5 +19,12 @@ public enum Extraction {
     public final double efficiency;
     public final boolean antiFarm;
 
+    /** How a dead soul's current Tao divides under this method: {taker, leaves with the soul}. Always sums to {@code current}. */
+    public int[] split(int current, double antiFarm) {
+        int total = Math.max(0, current);
+        int taker = (int) Math.floor(total * Math.max(0, Math.min(1, efficiency)) * Math.max(0, Math.min(1, antiFarm)));
+        return new int[]{taker, total - taker};
+    }
+
     Extraction(double efficiency, boolean antiFarm) { this.efficiency = efficiency; this.antiFarm = antiFarm; }
 }

@@ -230,7 +230,7 @@ public class TaoTest {
   assert sum/n>0.9&&sum/n<1.4:"typical potential near the species prior, was "+sum/n;
   assert anomalies>20&&anomalies<150:"anomalies are rare but real: "+anomalies;
   assert weak>200&&strong>200:"some are born notably weak or strong";
-  for(int cur:new int[]{0,1,7,100,12345})for(var how:eternia.life.Extraction.values())for(double f:new double[]{0,0.5,1}){int[] sp=eternia.life.Souls.split(cur,how.efficiency,f);assert sp[0]+sp[1]==cur&&sp[0]>=0&&sp[1]>=0:"extraction conserves Tao";}
+  for(int cur:new int[]{0,1,7,100,12345})for(var how:eternia.life.Extraction.values())for(double f:new double[]{0,0.5,1}){int[] sp=how.split(cur,f);assert sp[0]+sp[1]==cur&&sp[0]>=0&&sp[1]>=0:"extraction conserves Tao";}
   assert eternia.life.Extraction.SOUL_DEVOURING.efficiency>eternia.life.Extraction.ORDINARY_KILL.efficiency:"devouring extracts more than a kill";
   assert !a.unbounded():"unbounded capacity is never rolled, only authored";
   var json=eternia.life.CreatureSoul.CODEC.codec().encodeStart(com.mojang.serialization.JsonOps.INSTANCE,a).getOrThrow();
