@@ -2,7 +2,7 @@ package eternia.artisans;
 import net.minecraft.nbt.CompoundTag;
 
 final class Tao {
-    static final int GROWTH=900, CAP=10000, START=200, STORE=100000;
+    static final int CAP=10000, START=200, STORE=100000;
     static int capacity(int saved){return Math.clamp(saved,1,CAP);}
     // Stored balance deliberately may exceed capacity. Recovery is credited by explicit sources.
     static int current(CompoundTag d){return Math.clamp(d.getIntOr("taoLeft",0),0,STORE);}
