@@ -10,6 +10,7 @@ public final class Eternia {
         new eternia.artisans.Artisans(bus);
         new com.eternia.glory.GloryMod(bus);
         new com.eternia.dungeons.EterniaDungeons(bus);
+        new eternia.creature.Creatures(bus);
         NeoForge.EVENT_BUS.addListener(eternia.artisans.Pathways::register);
     }
 }

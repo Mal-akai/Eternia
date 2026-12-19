@@ -29,7 +29,7 @@ tasks.register('taoTest', JavaExec) {
 }
 
 // Model engine tests run on an original fixture model (no third-party art in the repository).
-['ModelEngineTest', 'StrikeTest'].each { name ->
+['ModelEngineTest', 'StrikeTest', 'MeshTest'].each { name ->
     tasks.register("model${name}", JavaExec) {
         dependsOn testClasses
         classpath = sourceSets.test.runtimeClasspath
@@ -38,7 +38,7 @@ tasks.register('taoTest', JavaExec) {
         args file('src/test/resources/model-fixture').absolutePath
     }
 }
-tasks.register('modelTest') { dependsOn 'modelModelEngineTest', 'modelStrikeTest' }
+tasks.register('modelTest') { dependsOn 'modelModelEngineTest', 'modelStrikeTest', 'modelMeshTest' }
 
 // Eternia's tests are runnable programs (taoTest, modelTest), not JUnit classes.
 tasks.named('test') { failOnNoDiscoveredTests = false }

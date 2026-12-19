@@ -2,5 +2,6 @@
   "death.attack.eternia.tao_poisoning": "%1$s was overwhelmed by Tao",
   "death.attack.eternia.tao_poisoning.player": "%1$s was overwhelmed by Tao while fighting %2$s",
   "key.eternia.character": "Character menu",
-  "key.categories.eternia": "Eternia"
+  "key.categories.eternia": "Eternia",
+  "entity.eternia.rig_test": "Rig Test"
 }

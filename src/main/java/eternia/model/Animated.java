@@ -1,0 +1,16 @@
+package eternia.model;
+
+/**
+ * Implemented by entities drawn with Eternia's model engine. The model, animations and texture are looked up
+ * by name under the given namespace (see {@link Assets}).
+ */
+public interface Animated {
+    String modelNamespace();
+    String modelName();
+    /** Texture path inside the namespace, e.g. "textures/entity/rig_test.png". */
+    String texturePath();
+    /** Overall size multiplier applied when drawing (growth stages, variants). */
+    default float modelScale() { return 1f; }
+    /** Chooses what the body layer plays this frame. Client-side visuals only. */
+    void animate(Animator.Layer body, float ageInTicks);
+}
