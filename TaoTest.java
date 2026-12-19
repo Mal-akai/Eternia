@@ -200,7 +200,7 @@ public class TaoTest {
   int fifth=Harvest.reward(h,"entity.minecraft.zombie",now,100);
   assert fifth==100:"kill at exactly FREE_KILLS fatigue is still full value";
   int prev=fifth,drops=0;
-  for(int i=0;i<30;i++){int r=Harvest.reward(h,"entity.minecraft.zombie",now,100);assert r<=prev&&r>=1;if(r<prev)drops++;prev=r;}
+  for(int i=0;i<30;i++){int got=Harvest.reward(h,"entity.minecraft.zombie",now,100);assert got<=prev&&got>=1;if(got<prev)drops++;prev=got;}
   assert drops>0&&prev<=(int)Math.ceil(100*Math.max(Harvest.FLOOR,1/(1+Harvest.STEP*30)))+1:"value falls with repeated kills";
   assert prev>=(int)Math.floor(100*Harvest.FLOOR):"never below the floor";
   assert Harvest.reward(h,"entity.minecraft.skeleton",now,100)==100:"other types unaffected";
