@@ -198,7 +198,7 @@ public class TaoTest {
   var h=new CompoundTag();long now=1000;
   for(int i=0;i<Harvest.FREE_KILLS;i++)assert Harvest.reward(h,"entity.minecraft.zombie",now,100)==100;
   int fifth=Harvest.reward(h,"entity.minecraft.zombie",now,100);
-  assert fifth==100:"kill at exactly FREE_KILLS fatigue is still full value";
+  assert fifth<100:"the kill after FREE_KILLS full-value kills is the first reduced one (reported by Aristotle, PR #2)";
   int prev=fifth,drops=0;
   for(int i=0;i<30;i++){int got=Harvest.reward(h,"entity.minecraft.zombie",now,100);assert got<=prev&&got>=1;if(got<prev)drops++;prev=got;}
   assert drops>0&&prev<=(int)Math.ceil(100*Math.max(Harvest.FLOOR,1/(1+Harvest.STEP*30)))+1:"value falls with repeated kills";
@@ -207,6 +207,7 @@ public class TaoTest {
   long later=now+(long)Harvest.RECOVER_TICKS_PER_KILL*40;
   assert Harvest.preview(h,"entity.minecraft.zombie",later)==1.0:"fully recovered after enough time";
   assert Harvest.reward(h,"entity.minecraft.zombie",later,100)==100;
+  for(int i=1;i<Harvest.FREE_KILLS;i++)assert Harvest.reward(h,"entity.minecraft.zombie",later,100)==100:"exactly FREE_KILLS full-value kills";
   long partial=later+(long)Harvest.RECOVER_TICKS_PER_KILL*2;
   for(int i=0;i<12;i++)Harvest.reward(h,"entity.minecraft.cow",partial,100);
   double mid=Harvest.preview(h,"entity.minecraft.cow",partial+(long)Harvest.RECOVER_TICKS_PER_KILL*4);

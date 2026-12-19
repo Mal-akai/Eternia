@@ -52,8 +52,9 @@ final class Harvest {
         return multiplier(drained(journal.getCompoundOrEmpty("harvest").getCompoundOrEmpty(type), now));
     }
 
+    /** {@code fatigue} is measured before the kill being priced, so the (FREE_KILLS + 1)th kill is the first reduced one. */
     static double multiplier(int fatigue) {
-        double excess = Math.max(0.0, fatigue / (double) UNIT - FREE_KILLS);
+        double excess = Math.max(0.0, fatigue / (double) UNIT - (FREE_KILLS - 1));
         return Math.max(FLOOR, 1.0 / (1.0 + STEP * excess));
     }
 
