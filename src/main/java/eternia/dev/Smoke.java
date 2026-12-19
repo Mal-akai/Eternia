@@ -45,10 +45,16 @@ public final class Smoke {
         var server = e.getEntity().level().getServer();
         if (server == null) return;
         String who = e.getEntity().getScoreboardName();
-        run(server, "tp " + who + " ~ ~ ~ 180 25");
-        run(server, "execute as " + who + " at @s run summon eternia:rig_test ^-2 ^ ^5");
-        run(server, "execute as " + who + " at @s run summon eternia:graybox_dragon ^3 ^ ^9");
         run(server, "time set noon");
+        run(server, "gamerule advance_time false");
+        run(server, "gamerule doDaylightCycle false");
+        run(server, "weather clear");
+        run(server, "tp " + who + " ~ ~ ~ 180 0");
+        run(server, "execute as " + who + " at @s run summon eternia:rig_test ^-2 ^1 ^6");
+        run(server, "execute as " + who + " at @s run summon eternia:graybox_dragon ^3 ^1 ^10");
+        // Float above and behind, looking down at both, so screenshots show them clearly.
+        run(server, "gamemode spectator " + who);
+        run(server, "execute as " + who + " at @s run tp @s ^ ^6 ^-4 180 30");
         LOG.info("Eternia smoke: placed creatures in front of {}", who);
     }
 
