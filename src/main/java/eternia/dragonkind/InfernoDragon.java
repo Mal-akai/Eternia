@@ -3,7 +3,7 @@ import net.minecraft.core.BlockPos;
 
 import static eternia.dragonkind.Profiles.*;
 import static io.github.manasmods.tensura.registry.attribute.TensuraAttributes.*;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -78,7 +78,7 @@ public final class InfernoDragon extends Monster implements GeoEntity {
     int chewing, settleTicks, sated,searchFood;
     private int nextVisit;
     private void remember(Player p,boolean win){
-        rivals.encounter(p.getUUID(),level().getGameTime(),p.blockPosition().asLong(),level().dimension().location().toString(),win);
+        rivals.encounter(p.getUUID(),level().getGameTime(),p.blockPosition().asLong(),level().dimension().identifier().toString(),win);
     }
     boolean revisit(ServerLevel w){
         if(age<2||tickCount<nextVisit||life.ore!=null||life.cargo!=null||life.den!=null&&life.build<12)return false;
@@ -86,7 +86,7 @@ public final class InfernoDragon extends Monster implements GeoEntity {
         Rivals.Record best=null;
         for(var r:rivals.book.values()){
             if(rivals.get(r.id(),w.getGameTime())==null||r.wounds()==0||w.getGameTime()-r.seen()<400||
-                !w.dimension().location().toString().equals(r.realm()))continue;
+                !w.dimension().identifier().toString().equals(r.realm()))continue;
             BlockPos site=BlockPos.of(r.site());
             if(!site.closerToCenterThan(position(),56)||site.closerToCenterThan(position(),9)||
                 !home.closerToCenterThan(Vec3.atCenterOf(site),radius())||!w.hasChunkAt(site))continue;
@@ -228,15 +228,15 @@ public final class InfernoDragon extends Monster implements GeoEntity {
         applied=true;
     }
     @Override public void addAdditionalSaveData(CompoundTag t){
-        super.addAdditionalSaveData(t);life.save(t);if(premature!=null)t.putUUID("DKPremature",premature);
+        super.addAdditionalSaveData(t);life.save(t);if(premature!=null)t.store("DKPremature",net.minecraft.core.UUIDUtil.CODEC,premature);
         t.putInt("DKFull",sated);
         int n=0;
         for(var r:rivals.book.values()){
-            var v=new CompoundTag();v.putUUID("id",r.id());v.putLong("time",r.seen());v.putLong("site",r.site());
+            var v=new CompoundTag();v.store("id",net.minecraft.core.UUIDUtil.CODEC,r.id());v.putLong("time",r.seen());v.putLong("site",r.site());
             v.putString("realm",r.realm());v.putInt("wounds",r.wounds());v.putInt("wins",r.victories());
             t.put("DKRival"+n++,v);
         }
-        if(initialized && !level().isClientSide){
+        if(initialized && !level().isClientSide()){
             var e=TensuraStorages.getExistenceFrom(this);
             if(e!=null){
                 t.putDouble("DKSoul",restored==null?e.getSpiritualHealth():restored[0]);
@@ -246,54 +246,54 @@ public final class InfernoDragon extends Monster implements GeoEntity {
             }
         }
         if(home!=null)t.putLong("DKHome",home.asLong());
-        if(family!=null)t.putUUID("DKFamily",family);
+        if(family!=null)t.store("DKFamily",net.minecraft.core.UUIDUtil.CODEC,family);
         t.putInt("DKMood",temperament);t.putInt("DKVariant",variant);
         t.putBoolean("DKHunt",hunt);t.putBoolean("DragonkindInitialized",initialized);t.putBoolean("DragonkindNoReward",noReward);
         t.putString("DKType",savedId);t.putInt("DKStage",age);t.putInt("DKTime",elapsed);
         t.putInt("DKCooldown",cooldown);t.putBoolean("DKRage",enraged);
         if(escape>0&&escapeThreat!=null&&retreatOrigin!=null){
-            t.putUUID("DKPursuer",escapeThreat);t.putLong("DKThreatPoint",BlockPos.containing(retreatOrigin).asLong());
+            t.store("DKPursuer",net.minecraft.core.UUIDUtil.CODEC,escapeThreat);t.putLong("DKThreatPoint",BlockPos.containing(retreatOrigin).asLong());
         }
         t.putBoolean("DKFinal",desperate);t.putBoolean("DKRetreated",retreated);t.putInt("DKGrip",gripDelay);
-        if(victim!=null)t.putUUID("DKRelease",victim);
+        if(victim!=null)t.store("DKRelease",net.minecraft.core.UUIDUtil.CODEC,victim);
     }
     private String savedId="inferno";
     @Override public void readAdditionalSaveData(CompoundTag t){
-        super.readAdditionalSaveData(t);life.load(t);premature=t.hasUUID("DKPremature")?t.getUUID("DKPremature"):null;
-        sated=Math.clamp(t.getInt("DKFull"),0,2400);
+        super.readAdditionalSaveData(t);life.load(t);premature=t.read("DKPremature",net.minecraft.core.UUIDUtil.CODEC).isPresent()?t.read("DKPremature",net.minecraft.core.UUIDUtil.CODEC).orElseThrow():null;
+        sated=Math.clamp(t.getIntOr("DKFull",0),0,2400);
         rivals.book.clear();
         for(int n=0;n<4;n++){
-            var v=t.getCompound("DKRival"+n);
-            if(!v.hasUUID("id"))continue;
-            var id=v.getUUID("id");
-            rivals.book.put(id,new Rivals.Record(id,Math.clamp(v.getInt("wounds"),0,6),Math.clamp(v.getInt("wins"),0,6),
-                v.getLong("time"),v.getLong("site"),v.getString("realm")));
+            var v=t.getCompoundOrEmpty("DKRival"+n);
+            if(!v.read("id",net.minecraft.core.UUIDUtil.CODEC).isPresent())continue;
+            var id=v.read("id",net.minecraft.core.UUIDUtil.CODEC).orElseThrow();
+            rivals.book.put(id,new Rivals.Record(id,Math.clamp(v.getIntOr("wounds",0),0,6),Math.clamp(v.getIntOr("wins",0),0,6),
+                v.getLongOr("time",0L),v.getLongOr("site",0L),v.getStringOr("realm","")));
         }
         if(t.contains("DKMP")&&t.contains("DKAP")&&t.contains("DKSoul")){
-            restored=new double[]{t.getDouble("DKSoul"),t.getDouble("DKMP"),t.getDouble("DKAP")};
-            if(t.contains("DKHealthFraction"))savedFraction=Math.clamp(t.getFloat("DKHealthFraction"),0,1);
+            restored=new double[]{t.getDoubleOr("DKSoul",0D),t.getDoubleOr("DKMP",0D),t.getDoubleOr("DKAP",0D)};
+            if(t.contains("DKHealthFraction"))savedFraction=Math.clamp(t.getFloatOr("DKHealthFraction",0F),0,1);
         }
-        home=t.contains("DKHome")?net.minecraft.core.BlockPos.of(t.getLong("DKHome")):null;
-        family=t.hasUUID("DKFamily")?t.getUUID("DKFamily"):null;
-        temperament=t.contains("DKMood")?Math.clamp(t.getInt("DKMood"),-1,2):-1;
-        variant=t.getInt("DKVariant")==1?1:0;
-        hunt=t.getBoolean("DKHunt");initialized=t.getBoolean("DragonkindInitialized");
-        noReward=!t.contains("DragonkindNoReward")||t.getBoolean("DragonkindNoReward");
-        savedId=t.contains("DKType")?t.getString("DKType"):"inferno";
-        age=Math.clamp(t.getInt("DKStage"),0,4);elapsed=Math.max(0,t.getInt("DKTime"));
-        cooldown=Math.clamp(t.getInt("DKCooldown"),20,1200);
-        desperate=false;retreated=t.getBoolean("DKRetreated");
-        if(retreated&&(!t.hasUUID("DKPursuer")||!t.contains("DKThreatPoint")))retreated=false;
-        if(retreated&&t.hasUUID("DKPursuer")&&t.contains("DKThreatPoint")){
-            escapeThreat=t.getUUID("DKPursuer");retreatOrigin=Vec3.atCenterOf(BlockPos.of(t.getLong("DKThreatPoint")));
+        home=t.contains("DKHome")?net.minecraft.core.BlockPos.of(t.getLongOr("DKHome",0L)):null;
+        family=t.read("DKFamily",net.minecraft.core.UUIDUtil.CODEC).isPresent()?t.read("DKFamily",net.minecraft.core.UUIDUtil.CODEC).orElseThrow():null;
+        temperament=t.contains("DKMood")?Math.clamp(t.getIntOr("DKMood",0),-1,2):-1;
+        variant=t.getIntOr("DKVariant",0)==1?1:0;
+        hunt=t.getBooleanOr("DKHunt",false);initialized=t.getBooleanOr("DragonkindInitialized",false);
+        noReward=!t.contains("DragonkindNoReward")||t.getBooleanOr("DragonkindNoReward",false);
+        savedId=t.contains("DKType")?t.getStringOr("DKType",""):"inferno";
+        age=Math.clamp(t.getIntOr("DKStage",0),0,4);elapsed=Math.max(0,t.getIntOr("DKTime",0));
+        cooldown=Math.clamp(t.getIntOr("DKCooldown",0),20,1200);
+        desperate=false;retreated=t.getBooleanOr("DKRetreated",false);
+        if(retreated&&(!t.read("DKPursuer",net.minecraft.core.UUIDUtil.CODEC).isPresent()||!t.contains("DKThreatPoint")))retreated=false;
+        if(retreated&&t.read("DKPursuer",net.minecraft.core.UUIDUtil.CODEC).isPresent()&&t.contains("DKThreatPoint")){
+            escapeThreat=t.read("DKPursuer",net.minecraft.core.UUIDUtil.CODEC).orElseThrow();retreatOrigin=Vec3.atCenterOf(BlockPos.of(t.getLongOr("DKThreatPoint",0L)));
             escape=320;lastBlow=tickCount;
         }
-        gripDelay=Math.clamp(t.getInt("DKGrip"),0,180);
-        if(t.hasUUID("DKRelease"))victim=t.getUUID("DKRelease");
-        enraged=t.getBoolean("DKRage");applied=false;
+        gripDelay=Math.clamp(t.getIntOr("DKGrip",0),0,180);
+        if(t.read("DKRelease",net.minecraft.core.UUIDUtil.CODEC).isPresent())victim=t.read("DKRelease",net.minecraft.core.UUIDUtil.CODEC).orElseThrow();
+        enraged=t.getBooleanOr("DKRage",false);applied=false;
     }
-    @Override public SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData data){
-        noReward=reason!=MobSpawnType.NATURAL;
+    @Override public SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData data){
+        noReward=reason!=EntitySpawnReason.NATURAL;
         return super.finalizeSpawn(level,difficulty,reason,data);
     }
     void maintainExistence(){
@@ -330,7 +330,7 @@ public final class InfernoDragon extends Monster implements GeoEntity {
         noReward=true;
         for(var d:profile.drops())if(random.nextFloat()<d.chance()){
             if(age<2&&d.item().equals(Dragonkind.ID+":"+profile.id()+"_heart"))continue;
-            var item=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(d.item())).orElse(null);
+            var item=BuiltInRegistries.ITEM.getOptional(Identifier.parse(d.item())).orElse(null);
             if(item==null)continue;
             int count=(d.min()+random.nextInt(d.max()-d.min()+1))<<age;
             while(count>0){
@@ -341,7 +341,7 @@ public final class InfernoDragon extends Monster implements GeoEntity {
         }
     }
     @Override protected void tickDeath(){
-        if(++deathTime>=74&&!level().isClientSide&&!isRemoved()){
+        if(++deathTime>=74&&!level().isClientSide()&&!isRemoved()){
             level().broadcastEntityEvent(this,(byte)60);
             remove(net.minecraft.world.entity.Entity.RemovalReason.KILLED);
         }
@@ -499,7 +499,7 @@ public final class InfernoDragon extends Monster implements GeoEntity {
         }
         // A vertical exit lets a large dragon clear trees or a ravine before turning.
         var up=getBoundingBox().expandTowards(0,1.8,0);
-        if(up.maxY<w.getMaxBuildHeight()&&w.hasChunksAt(BlockPos.containing(up.minX,up.minY,up.minZ),BlockPos.containing(up.maxX,up.maxY,up.maxZ))&&w.noCollision(this,up)){
+        if(up.maxY<w.getMaxY()&&w.hasChunksAt(BlockPos.containing(up.minX,up.minY,up.minZ),BlockPos.containing(up.maxX,up.maxY,up.maxZ))&&w.noCollision(this,up)){
             navigation.stop();navigation=airPath;moveControl=airControl;airLock=40;
             setNoGravity(true);setDeltaMovement(0,.864,0);return;
         }
@@ -578,7 +578,7 @@ public final class InfernoDragon extends Monster implements GeoEntity {
     }
     private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> CRUSH=
         net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE,
-            ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"crush"));
+            Identifier.fromNamespaceAndPath(Dragonkind.ID,"crush"));
     LivingEntity biting;
     private void bite(LivingEntity target,float factor,double push){
         impact(target,factor,false,push,true);
@@ -657,7 +657,7 @@ public final class InfernoDragon extends Monster implements GeoEntity {
         if(crush)lastHit+=" crushWear="+wear;
         if(landed&&push>0&&target.isAlive()){
             Vec3 v=towards(target.position());
-            target.knockback(push,v.x*-1,v.z*-1);target.hurtMarked=true;
+            target.knockback(push,v.x*-1,v.z*-1);target.needsSync=true;
         }
         try{
             if(art!=null){
@@ -675,25 +675,25 @@ public final class InfernoDragon extends Monster implements GeoEntity {
                     removeEffect(MobEffects.WITHER);
                 }
                 case "quake" -> {
-                    target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,50+10*age,2),this);
+                    target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,50+10*age,2),this);
                     var v=target.getDeltaMovement();
                     target.setDeltaMovement(v.x*.55,Math.max(-1.2,Math.min(v.y,-.35-.1*age)),v.z*.55);
-                    target.hurtMarked=true;
+                    target.needsSync=true;
                 }
-                case "water" -> {target.clearFire();target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,1),this);}
-                case "lightning" -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,35,3),this);
-                case "thunder" -> {var v=towards(target.position()).scale(1.4);target.push(v.x,.3,v.z);target.hurtMarked=true;}
+                case "water" -> {target.clearFire();target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,80,1),this);}
+                case "lightning" -> target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,35,3),this);
+                case "thunder" -> {var v=towards(target.position()).scale(1.4);target.push(v.x,.3,v.z);target.needsSync=true;}
                 case "acid" -> target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,100,2),this);
                 case "psychic" -> target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,65,0),this);
                 case "poison" -> target.addEffect(new MobEffectInstance(MobEffects.POISON,140,2),this);
-                case "decay" -> {target.addEffect(new MobEffectInstance(MobEffects.WITHER,80+20*age,1),this);BuiltInRegistries.MOB_EFFECT.getHolder(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.MOB_EFFECT,ResourceLocation.fromNamespaceAndPath("tensura","anti_skill"))).ifPresent(effect->target.addEffect(new MobEffectInstance(effect,100+20*age,0),this));}
+                case "decay" -> {target.addEffect(new MobEffectInstance(MobEffects.WITHER,80+20*age,1),this);BuiltInRegistries.MOB_EFFECT.getHolder(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.MOB_EFFECT,Identifier.fromNamespaceAndPath("tensura","anti_skill"))).ifPresent(effect->target.addEffect(new MobEffectInstance(effect,100+20*age,0),this));}
                 case "frost" -> {
-                    target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,60+age*10,2),this);
+                    target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,60+age*10,2),this);
                     target.setTicksFrozen(Math.max(target.getTicksFrozen(),120));
                 }
                 case "gust" -> {
                     var wind=towards(target.position()).scale(1.2+.2*age);
-                    target.push(wind.x,.42,wind.z);target.hurtMarked=true;
+                    target.push(wind.x,.42,wind.z);target.needsSync=true;
                 }
                 default -> target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(),80+age*20));
             }
@@ -724,7 +724,7 @@ public final class InfernoDragon extends Monster implements GeoEntity {
             net.minecraft.world.level.ClipContext.Fluid.NONE,this)).getLocation();
     }
     private void voice(String sound,float volume){
-        playSound(net.minecraft.sounds.SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,sound)),
+        playSound(net.minecraft.sounds.SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Dragonkind.ID,sound)),
             volume,1.13F-.083F*age+random.nextFloat()*.055F);
     }
     private void stream(ServerLevel w,int t,boolean sweep){
@@ -870,7 +870,7 @@ public final class InfernoDragon extends Monster implements GeoEntity {
             stopAttack();
             gripReport=(jaws?"maul":"drop")+" released@"+tickCount;
             if(jaws)bite(t,1.05F,2.2);
-            else {t.fallDistance=0;t.setDeltaMovement(0,-.35,0);t.hurtMarked=true;setDeltaMovement(Vec3.ZERO);}
+            else {t.fallDistance=0;t.setDeltaMovement(0,-.35,0);t.needsSync=true;setDeltaMovement(Vec3.ZERO);}
             cooldown=desperate?6:14;
             if(!jaws&&t instanceof Player&&getTarget()==t&&hasLineOfSight(t)){
                 // Reacquire the falling player rather than firing at the old carry position.
@@ -1148,7 +1148,7 @@ public final class InfernoDragon extends Monster implements GeoEntity {
         long now=w.getGameTime();
         var data=p.getPersistentData();
         if(stalkingUntil==0){
-            if(tickCount<nextStalk||dist<reach+5||dist>52||data.getLong("DKHuntUntil")>now)return false;
+            if(tickCount<nextStalk||dist<reach+5||dist>52||data.getLongOr("DKHuntUntil",0L)>now)return false;
             nextStalk=tickCount+1200;
             if(rivals.get(p.getUUID(),now)==null&&random.nextInt(100)>=(w.isNight()?80:40))return false;
             stalkingUntil=tickCount+80+random.nextInt(61);
@@ -1158,10 +1158,10 @@ public final class InfernoDragon extends Monster implements GeoEntity {
         boolean spotted=p.getLookAngle().dot(getEyePosition().subtract(p.getEyePosition()).normalize())>.94;
         if(spotted||tickCount>=stalkingUntil||dist<reach+3||horizontalCollision){
             stalkingUntil=0;nextRoute=0;cooldown=0;
-            if(dist<=52&&data.getLong("DKDreadUntil")<=now){
+            if(dist<=52&&data.getLongOr("DKDreadUntil",0L)<=now){
                 data.putLong("DKDreadUntil",now+1800);
                 p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,42,0,false,false),this);
-                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,28,0,false,false),this);
+                p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,28,0,false,false),this);
                 playSound(SoundEvents.ENDER_DRAGON_GROWL,2,.55F);
                 var rival=rivals.get(p.getUUID(),now);
                 String warning=rival!=null&&rival.victories()>0?"I remember how still you went.":
@@ -1308,7 +1308,7 @@ public final class InfernoDragon extends Monster implements GeoEntity {
         int count=0;
         for(int i=0;i<4;i++){
             double maturity=Math.min(1,.32+.34*age);
-            if(level().isClientSide)maturity=Math.min(1,.32+.34*entityData.get(TIER));
+            if(level().isClientSide())maturity=Math.min(1,.32+.34*entityData.get(TIER));
             double stance=1+maturity*(i<2?(femaleForm()?-.19:.27):(femaleForm()?-.12:.045));
             double x=(i%2==0?1:-1)*width*stance*unit,z=(i<2?10:-10)*unit;
             Vec3 top=new Vec3(getX()+forward.x*z+forward.z*x,base+1.24,getZ()+forward.z*z-forward.x*x);
@@ -1516,9 +1516,9 @@ public final class InfernoDragon extends Monster implements GeoEntity {
         }
     }
     @Override public void aiStep(){
-        if(!level().isClientSide)terrain();
+        if(!level().isClientSide())terrain();
         super.aiStep();
-        if(level().isClientSide)observeMotion();
+        if(level().isClientSide())observeMotion();
         if(!(level() instanceof ServerLevel server)||!isAlive())return;
         if(!applied){String id=savedId;configure(live.getOrDefault(id,live.get("inferno")),age);savedId=id;}
         if((tickCount+getId())%100==0)opponents.values().removeIf(r->tickCount-r.updated>300);

@@ -4,7 +4,7 @@ import java.util.*;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.player.Player;
@@ -22,7 +22,7 @@ import static io.github.manasmods.manascore.attribute.api.ManasCoreAttributes.CR
 import static io.github.manasmods.tensura.registry.attribute.TensuraAttributes.DODGE_NEGATE_CHANCE;
 
 final class Arsenal {
-    static ResourceLocation key(String path){return ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,path);}
+    static Identifier key(String path){return Identifier.fromNamespaceAndPath(Dragonkind.ID,path);}
     enum Form {
         SHORTSWORD(63,1.95f,12,25,"Duel • +18% damage while the offhand is empty"),
         LONGSWORD(89,1.55f,15,28,"Longsword • extended reach (+0.6 blocks)"),
@@ -211,26 +211,26 @@ final class Arsenal {
         if(g==null||e.getNewDamage()<=0)return;
         Player p=(Player)e.getSource().getEntity();
         ServerLevel level=(ServerLevel)v.level();
-        long now=level.getGameTime(),remaining=p.getPersistentData().getLong("DragonkindPulseUntil")-now;
+        long now=level.getGameTime(),remaining=p.getPersistentData().getLongOr("DragonkindPulseUntil",0L)-now;
         if(remaining>0&&remaining<=160)return;
         if(Resonance.contact(g.species(),v)==0)return;
         boolean lens=p.getOffhandItem().getItem() instanceof Charm c&&c.lens&&c.affinity.equals(g.species());
         p.getPersistentData().putLong("DragonkindPulseUntil",now+Pulse.delay(g.species().equals(DragonSword.suit(p)),lens));
         switch(g.species()){
             case "light" -> {Armory.cleanse(p);v.addEffect(new MobEffectInstance(MobEffects.GLOWING,140,0),p);}
-            case "earth" -> {v.push(0,-.75,0);v.hurtMarked=true;v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,3),p);}
+            case "earth" -> {v.push(0,-.75,0);v.needsSync=true;v.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,80,3),p);}
             case "inferno" -> {
                 v.setRemainingFireTicks(Math.max(v.getRemainingFireTicks(),100));
-                v.knockback(1.7,p.getX()-v.getX(),p.getZ()-v.getZ());v.hurtMarked=true;
+                v.knockback(1.7,p.getX()-v.getX(),p.getZ()-v.getZ());v.needsSync=true;
             }
             case "glacial" -> {
                 v.setTicksFrozen(Math.max(v.getTicksFrozen(),200));
-                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,60,2),p);
+                v.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,60,2),p);
                 p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,100,3));
             }
             case "tempest" -> {
-                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,80,2));
-                p.addEffect(new MobEffectInstance(MobEffects.JUMP,80,1));
+                p.addEffect(new MobEffectInstance(MobEffects.SPEED,80,2));
+                p.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST,80,1));
             }
             default -> {
                 v.addEffect(new MobEffectInstance(MobEffects.GLOWING,120,0),p);

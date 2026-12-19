@@ -3,7 +3,7 @@ import java.util.WeakHashMap;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -12,20 +12,20 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 
 final class WingFlap {
-    static final ResourceLocation FLAG=ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"wing_thrust");
+    static final Identifier FLAG=Identifier.fromNamespaceAndPath(Dragonkind.ID,"wing_thrust");
     private static final AttributeModifier ACTIVE=new AttributeModifier(FLAG,0,AttributeModifier.Operation.ADD_VALUE);
     private static final WeakHashMap<ServerPlayer,Long> LAST=new WeakHashMap<>();
     private static final WeakHashMap<ServerPlayer,Long> PENDING=new WeakHashMap<>();
     record Request() implements CustomPacketPayload {
-        static final Type<Request> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"wing_flap"));
+        static final Type<Request> TYPE=new Type<>(Identifier.fromNamespaceAndPath(Dragonkind.ID,"wing_flap"));
         static final StreamCodec<RegistryFriendlyByteBuf,Request> CODEC=StreamCodec.unit(new Request());
         @Override public Type<Request> type(){return TYPE;}
     }
-    static final ResourceLocation BRAKING=ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"air_brake");
+    static final Identifier BRAKING=Identifier.fromNamespaceAndPath(Dragonkind.ID,"air_brake");
     private static final AttributeModifier BRAKE=new AttributeModifier(BRAKING,0,AttributeModifier.Operation.ADD_VALUE);
     private static final WeakHashMap<ServerPlayer,Integer> AIR=new WeakHashMap<>();
     record Brake() implements CustomPacketPayload{
-        static final Type<Brake> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"air_brake"));
+        static final Type<Brake> TYPE=new Type<>(Identifier.fromNamespaceAndPath(Dragonkind.ID,"air_brake"));
         public Type<Brake> type(){return TYPE;}
     }
     private static final WeakHashMap<ServerPlayer,Integer> since=new WeakHashMap<>();
@@ -42,7 +42,7 @@ final class WingFlap {
         int held=p.tickCount-since.computeIfAbsent(p,k->p.tickCount);
         if(Aerobatics.hover(held,v.horizontalDistanceSqr(),v.y)&&p.mayFly()){
             p.stopFallFlying();p.getAbilities().flying=true;p.onUpdateAbilities();
-            p.setDeltaMovement(v.scale(.85));p.hurtMarked=true;
+            p.setDeltaMovement(v.scale(.85));p.needsSync=true;
         }
     }
     static void register(RegisterPayloadHandlersEvent event){
@@ -66,7 +66,7 @@ final class WingFlap {
         if(braking(p)||p.isShiftKeyDown()&&!surf(p))return;
         boolean swimming=surf(p);
         if(!swimming&&!eligible(p))return;
-        long now=p.serverLevel().getGameTime();
+        long now=p.level().getGameTime();
         Long last=LAST.get(p);
         if(last!=null&&now>=last&&now-last<WingThrust.PERIOD){
             // Absorb small variations in packet arrival without allowing extra thrust.
@@ -81,11 +81,11 @@ final class WingFlap {
         var prev=new WingRig.P(v.x,v.y,v.z);var aim=new WingRig.P(d.x,d.y,d.z);
         var next=swimming?WingThrust.swim(prev,aim):WingThrust.apply(prev,aim,DragonWings.affinity(p));
         if(next==prev)return;
-        if(swimming)p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.BUBBLE,p.getX(),p.getY()+.3,p.getZ(),7,.38,.18,.38,.06);
+        if(swimming)p.level().sendParticles(net.minecraft.core.particles.ParticleTypes.BUBBLE,p.getX(),p.getY()+.3,p.getZ(),7,.38,.18,.38,.06);
         if(last==null||now-last>=20||p.getRandom().nextInt(3)==0)
             p.playSound(swimming?net.minecraft.sounds.SoundEvents.PLAYER_SWIM:net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP,.43f,swimming?1.3f:1.6f);
         p.setDeltaMovement(next.x(),next.y(),next.z());
-        p.hurtMarked=true;
+        p.needsSync=true;
         var attr=p.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
         if(attr!=null&&!attr.hasModifier(FLAG))attr.addTransientModifier(ACTIVE);
     }
@@ -95,14 +95,14 @@ final class WingFlap {
         slow(p);
         Long pending=PENDING.get(p);
         if(pending!=null){
-            long tick=p.serverLevel().getGameTime();
+            long tick=p.level().getGameTime();
             if((!eligible(p)&&!surf(p))||tick>pending+1||tick<pending-2)PENDING.remove(p);
             else if(tick>=pending)flap(p);
         }
         var attr=p.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
         if(attr==null||!attr.hasModifier(FLAG))return;
         Long last=LAST.get(p);
-        long now=p.serverLevel().getGameTime();
+        long now=p.level().getGameTime();
         if((!eligible(p)&&!surf(p))||last==null||now<last||now-last>=WingThrust.PERIOD)attr.removeModifier(FLAG);
     }
 }

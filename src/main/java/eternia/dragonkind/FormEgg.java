@@ -46,7 +46,7 @@ final class FormEgg extends Item {
         var tag=new net.minecraft.nbt.CompoundTag();tag.putBoolean("test",true);
         if(sex!=null)tag.putBoolean("female",sex);
         if(Ecology.born(w,pos,id,stage,tag)==null){
-            player.displayClientMessage(Component.literal("Clear more space for this dragon."),true);
+            player.sendOverlayMessage(Component.literal("Clear more space for this dragon."));
             return InteractionResult.FAIL;
         }
         return InteractionResult.CONSUME;

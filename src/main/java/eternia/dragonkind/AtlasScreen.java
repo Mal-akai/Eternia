@@ -5,7 +5,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.api.distmarker.Dist;
@@ -34,7 +34,7 @@ public final class AtlasScreen extends Screen {
  private void mid(GuiGraphics g,String s,int x,int y,int c){text(g,s,x-font.width(s)/2,y,c);}
  private void rect(GuiGraphics g,int x,int y,int w,int h,int c){g.fill(left+x,top+y,left+x+w,top+y+h,c);}
  private void icon(GuiGraphics g,String id,int x,int y,int size){
-  g.blit(ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"textures/item/"+id+".png"),left+x,top+y,size,size,0f,0f,16,16,16,16);
+  g.blit(Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/item/"+id+".png"),left+x,top+y,size,size,0f,0f,16,16,16,16);
  }
  private void line(GuiGraphics g,int x,int y){
   rect(g,x-58,y,116,1,GOLD);rect(g,x-4,y-1,9,3,RED);rect(g,x-1,y-2,3,5,RED);rect(g,x,y,1,1,0xffffcb65);
@@ -119,7 +119,7 @@ public final class AtlasScreen extends Screen {
      else icon(g,"inferno_"+parts[i],x+3,y+3,16);
     }
    }else{
-    g.blit(ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"textures/atlas/"+id+".png"),left+21,top+39,118,78,0f,0f,118,78,118,78);
+    g.blit(Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/atlas/"+id+".png"),left+21,top+39,118,78,0f,0f,118,78,118,78);
    }
    mid(g,beast?"Hoard of "+entry[0]:k<12?notes[k]:entry[0],80,124,RED);
    if(beast){

@@ -80,7 +80,7 @@ final class Ecology {
         tag.putString("type",id);tag.putString("shell",shell);if(!tag.contains("test"))tag.putBoolean("test",player.isCreative());
         tag.putInt("stage",0);
         if(!tag.contains("left"))tag.putInt("left",seconds(cfg.incubationSeconds)/20);
-        if(!player.isCreative()||tag.hasUUID("mother"))ctx.getItemInHand().shrink(1);
+        if(!player.isCreative()||tag.read("mother",net.minecraft.core.UUIDUtil.CODEC).isPresent())ctx.getItemInHand().shrink(1);
         var db=Territories.of(w);db.eggs.put(pos,tag);db.setDirty();
         w.playSound(null,pos,SoundEvents.STONE_PLACE,SoundSource.BLOCKS,.8f,.75f);
         return InteractionResult.CONSUME;
@@ -92,12 +92,12 @@ final class Ecology {
             if(level instanceof ServerLevel w){
                 var egg=Territories.of(w).eggs.get(pos);
                 if(egg==null)return InteractionResult.PASS;
-                int left=egg.getInt("left");
-                String sex=egg.contains("female")?(egg.getBoolean("female")?"female":"male"):"unknown sex";
+                int left=egg.getIntOr("left",0);
+                String sex=egg.contains("female")?(egg.getBooleanOr("female",false)?"female":"male"):"unknown sex";
                 String when=left>0?String.format(Locale.ROOT,"%d:%02d",left/60,left%60):"ready • needs space and population room";
-                player.displayClientMessage(Component.literal(egg.getString("type")+" • "+sex+" • "+TaoRank.WYRMLING.label+" • "+when),true);
+                player.sendOverlayMessage(Component.literal(egg.getStringOr("type","")+" • "+sex+" • "+TaoRank.WYRMLING.label+" • "+when));
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
         Shell(){super(BlockBehaviour.Properties.of().strength(3,8).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK));}
         @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos p,CollisionContext ctx){
@@ -108,7 +108,7 @@ final class Ecology {
                 var db=Territories.of(w);
                 var tag=db.eggs.get(pos);
                 if(tag!=null){
-                    tag.putBoolean("forced",true);tag.putUUID("breaker",who.getUUID());tag.putInt("left",0);db.setDirty();
+                    tag.putBoolean("forced",true);tag.store("breaker",net.minecraft.core.UUIDUtil.CODEC,who.getUUID());tag.putInt("left",0);db.setDirty();
                     hatch(w,db,pos,tag,true);
                 }
             }
@@ -144,12 +144,12 @@ final class Ecology {
         for(int x:new int[]{-4,4})for(int z:new int[]{-4,4})if(!loaded(w,p.offset(x,0,z)))return null;
         var d=Dragonkind.INFERNO.get().create(w);
         if(d==null)return null;
-        d.moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,w.random.nextFloat()*360,0);
-        d.noReward=egg!=null&&egg.getBoolean("test");
-        if(egg!=null&&egg.contains("female")){d.life.known=true;d.life.female=egg.getBoolean("female");}
-        if(egg!=null&&egg.hasUUID("mother")&&egg.hasUUID("father")){
-            d.life.mother=egg.getUUID("mother");d.life.father=egg.getUUID("father");
-            d.life.clutch=egg.getInt("size");d.family=d.life.mother;
+        d.moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,w.getRandom().nextFloat()*360,0);
+        d.noReward=egg!=null&&egg.getBooleanOr("test",false);
+        if(egg!=null&&egg.contains("female")){d.life.known=true;d.life.female=egg.getBooleanOr("female",false);}
+        if(egg!=null&&egg.read("mother",net.minecraft.core.UUIDUtil.CODEC).isPresent()&&egg.read("father",net.minecraft.core.UUIDUtil.CODEC).isPresent()){
+            d.life.mother=egg.read("mother",net.minecraft.core.UUIDUtil.CODEC).orElseThrow();d.life.father=egg.read("father",net.minecraft.core.UUIDUtil.CODEC).orElseThrow();
+            d.life.clutch=egg.getIntOr("size",0);d.family=d.life.mother;
         }
         d.configure(Profiles.live.get(id),age);
         if(!w.noCollision(d)||w.containsAnyLiquid(d.getBoundingBox())||!w.addFreshEntity(d))return null;
@@ -165,30 +165,30 @@ final class Ecology {
         var db=Territories.of(w);
         if(!db.eggs.isEmpty())incubate(w,db);
         if(!cfg.natural||!w.dimension().equals(Level.OVERWORLD)||w.getGameTime()%seconds(cfg.spawnSeconds)!=0
-            ||!w.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)||w.players().isEmpty()||population(w)+activeEggs(w,db)>=cfg.loadedLimit)return;
+            ||!w.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.SPAWN_MOBS)||w.players().isEmpty()||population(w)+activeEggs(w,db)>=cfg.loadedLimit)return;
         var players=w.players().stream().filter(p->!p.isSpectator()&&!p.isCreative()).toList();
         if(players.isEmpty())return;
-        var player=players.get(w.random.nextInt(players.size()));
+        var player=players.get(w.getRandom().nextInt(players.size()));
         for(int i=0;i<10;i++){
-            double a=w.random.nextDouble()*Math.PI*2;int dist=56+w.random.nextInt(41);
+            double a=w.getRandom().nextDouble()*Math.PI*2;int dist=56+w.getRandom().nextInt(41);
             var p=surface(w,player.blockPosition().offset((int)(dist*Math.cos(a)),0,(int)(dist*Math.sin(a))));
             if(p==null||!w.getBlockState(p.below()).isSolidRender(w,p.below())||!w.isPositionEntityTicking(p)||db.near(p,Math.max(160,cfg.denDistance))||local(w,p,192)>=cfg.localWildLimit||
                local(w,p,96)>0||w.players().stream().anyMatch(q->p.closerToCenterThan(q.position(),48)))continue;
             var pool=cfg.experimentalAffinities?Profiles.SPECIES:Profiles.LEGACY;
-            String id=pool.get(w.random.nextInt(pool.size()));
+            String id=pool.get(w.getRandom().nextInt(pool.size()));
             if(born(w,p.above(3),id,1,null)!=null)break;
         }
     }
     static boolean hatch(ServerLevel w,Territories db,BlockPos p,CompoundTag egg,boolean intact){
-        if(w.getDifficulty()==Difficulty.PEACEFUL||!Profiles.live.containsKey(egg.getString("type"))
+        if(w.getDifficulty()==Difficulty.PEACEFUL||!Profiles.live.containsKey(egg.getStringOr("type",""))
            ||!loaded(w,p)||!w.isPositionEntityTicking(p)||db.eggs.get(p)!=egg)return false;
         for(int i=intact?1:0;i<=5;i++){
-            var child=born(w,p.above(i),egg.getString("type"),0,egg);
+            var child=born(w,p.above(i),egg.getStringOr("type",""),0,egg);
             if(child==null)continue;
-            if(egg.getBoolean("forced")){child.setHealth(child.getMaxHealth()*.5f);var existence=io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(child);if(existence!=null){existence.setSpiritualHealth(existence.getSpiritualHealth()*.5);existence.markDirty();}child.premature=egg.hasUUID("breaker")?egg.getUUID("breaker"):null;child.sated=0; if(child.premature!=null&&w.getEntity(child.premature) instanceof LivingEntity enemy&&child.eligible(enemy))child.setTarget(enemy);}
+            if(egg.getBooleanOr("forced",false)){child.setHealth(child.getMaxHealth()*.5f);var existence=io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(child);if(existence!=null){existence.setSpiritualHealth(existence.getSpiritualHealth()*.5);existence.markDirty();}child.premature=egg.read("breaker",net.minecraft.core.UUIDUtil.CODEC).isPresent()?egg.read("breaker",net.minecraft.core.UUIDUtil.CODEC).orElseThrow():null;child.sated=0; if(child.premature!=null&&w.getEntity(child.premature) instanceof LivingEntity enemy&&child.eligible(enemy))child.setTarget(enemy);}
             db.forget(p);
             if(intact)w.destroyBlock(p,false);
-            w.playSound(null,p,SoundEvents.TURTLE_EGG_HATCH,SoundSource.BLOCKS,1,egg.getBoolean("forced")?1.35f:.8f);
+            w.playSound(null,p,SoundEvents.TURTLE_EGG_HATCH,SoundSource.BLOCKS,1,egg.getBooleanOr("forced",false)?1.35f:.8f);
             return true;
         }
         return false;
@@ -199,18 +199,18 @@ final class Ecology {
             if(!w.isPositionEntityTicking(p)||!loaded(w,p))continue;
             var egg=db.eggs.get(p);
             if(egg==null)continue;
-            String id=egg.getString("type");
-            if(egg.getBoolean("broken")){
+            String id=egg.getStringOr("type","");
+            if(egg.getBooleanOr("broken",false)){
                 if(w.getGameTime()%100==0&&hatch(w,db,p,egg,false)&&count>=0)count++;
                 continue;
             }
-            String shell=egg.contains("shell")?egg.getString("shell"):id;
+            String shell=egg.contains("shell")?egg.getStringOr("shell",""):id;
             if(!shells.containsKey(shell)||!w.getBlockState(p).is(shells.get(shell).get())){db.forget(p);continue;}
-            if(!egg.getBoolean("forced")&&fallEgg(w,db,p,egg))continue;
+            if(!egg.getBooleanOr("forced",false)&&fallEgg(w,db,p,egg))continue;
             if(!Profiles.live.containsKey(id))continue;
-            int left=egg.getInt("left");
+            int left=egg.getIntOr("left",0);
             if(left==30||left==10||left==3||left==1)
-                w.playSound(null,p,SoundEvents.TURTLE_EGG_CRACK,SoundSource.BLOCKS,.65f,.7f+w.random.nextFloat()*.22f);
+                w.playSound(null,p,SoundEvents.TURTLE_EGG_CRACK,SoundSource.BLOCKS,.65f,.7f+w.getRandom().nextFloat()*.22f);
             if(left>0){
                 egg.putInt("left",left-1);db.setDirty();
                 if(left>1)continue;
@@ -230,7 +230,7 @@ final class Ecology {
         var state=w.getBlockState(p);
         db.forget(p);
         if(torch){
-            var item=Engine.eggs.get(egg.getString("type")+"_nest");
+            var item=Engine.eggs.get(egg.getStringOr("type","")+"_nest");
             if(item==null){db.eggs.put(p,egg);db.setDirty();return false;}
             var stack=new net.minecraft.world.item.ItemStack(item.get());
             stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(egg.copy()));
@@ -243,7 +243,7 @@ final class Ecology {
     static CompoundTag ownedEgg(net.minecraft.world.item.ItemStack stack,InfernoDragon d){
         if(stack.isEmpty()||!net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals(Dragonkind.ID)||!net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().endsWith("_nest_egg"))return null;
         var tag=stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
-        return tag.hasUUID("mother")&&tag.getUUID("mother").equals(d.getUUID())?tag:null;
+        return tag.read("mother",net.minecraft.core.UUIDUtil.CODEC).isPresent()&&tag.read("mother",net.minecraft.core.UUIDUtil.CODEC).orElseThrow().equals(d.getUUID())?tag:null;
     }
     static boolean maternal(ServerLevel w,InfernoDragon d){
         if(!d.life.female||d.life.laid<=0||d.life.den==null)return false;
@@ -255,8 +255,8 @@ final class Ecology {
             var egg=d.life.recoveredEgg;
             for(int n=0;n<24;n++){
                 var q=ring(w,d.life.den,3,n);
-                if(q==null||Territories.of(w).eggs.containsKey(q)||!shells.containsKey(egg.getString("type")))continue;
-                if(!put(w,d,q,shells.get(egg.getString("type")).get()))continue;
+                if(q==null||Territories.of(w).eggs.containsKey(q)||!shells.containsKey(egg.getStringOr("type","")))continue;
+                if(!put(w,d,q,shells.get(egg.getStringOr("type","")).get()))continue;
                 egg.remove("broken");egg.remove("forced");egg.remove("breaker");
                 var db=Territories.of(w);db.eggs.put(q,egg);db.setDirty();d.life.recoveredEgg=null;d.life.task="roam";return true;
             }
@@ -314,7 +314,7 @@ final class Ecology {
         nourish(d,1,true);d.life.task="eat";return true;
     }
     static void death(ServerLevel w,InfernoDragon d){
-        if(d.life.recoveredEgg!=null){var egg=d.life.recoveredEgg;d.life.recoveredEgg=null;var item=Engine.eggs.get(egg.getString("type")+"_nest");if(item!=null){var stack=new net.minecraft.world.item.ItemStack(item.get());stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(egg));d.spawnAtLocation(stack);}}
+        if(d.life.recoveredEgg!=null){var egg=d.life.recoveredEgg;d.life.recoveredEgg=null;var item=Engine.eggs.get(egg.getStringOr("type","")+"_nest");if(item!=null){var stack=new net.minecraft.world.item.ItemStack(item.get());stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(egg));d.spawnAtLocation(stack);}}
         var db=Territories.of(w);
         if(db.claims.remove(d.getUUID())!=null)db.setDirty();
         if(d.life.mate!=null&&w.getEntity(d.life.mate) instanceof InfernoDragon other&&d.getUUID().equals(other.life.mate)){
@@ -358,7 +358,7 @@ final class Ecology {
         if(best!=null)d.setTarget(best);
     }
     static boolean grief(ServerLevel w,InfernoDragon d){
-        return w.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)&&EventHooks.canEntityGrief(w,d);
+        return w.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.MOB_GRIEFING)&&EventHooks.canEntityGrief(w,d);
     }
     static boolean put(ServerLevel w,InfernoDragon d,BlockPos p,Block b){
         if(!open(w,p)||!w.getFluidState(p).isEmpty()||!grief(w,d)||!w.getEntities(null,new AABB(p)).isEmpty())return false;
@@ -377,7 +377,7 @@ final class Ecology {
             if(l.den==null&&l.mate==null){
                 var db=Territories.of(w);
                 for(int i=0;i<5;i++){
-                    var p=surface(w,d.blockPosition().offset(w.random.nextInt(17)-8,0,w.random.nextInt(17)-8));
+                    var p=surface(w,d.blockPosition().offset(w.getRandom().nextInt(17)-8,0,w.getRandom().nextInt(17)-8));
                     if(p==null||Math.abs(p.getY()-d.getY())>24||db.near(p,cfg.denDistance))continue;
                     var floor=w.getBlockState(p.below());
                     if(!DeepDen.ore(floor)&&!floor.is(net.minecraft.tags.BlockTags.DIRT)&&!floor.is(net.minecraft.tags.BlockTags.SAND)
@@ -420,11 +420,11 @@ final class Ecology {
         if(l.goal==null||l.goal.closerToCenterThan(d.position(),7)||--l.goalTime<=0||!loaded(w,l.goal)){
             l.goal=null;
             for(int i=0;i<6;i++){
-                double angle=w.random.nextDouble()*Math.PI*2;
+                double angle=w.getRandom().nextDouble()*Math.PI*2;
                 var at=surface(w,d.blockPosition().offset((int)(44*Math.cos(angle)),0,(int)(44*Math.sin(angle))));
                 if(at==null)continue;
                 int canopy=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING,at).getY();
-                int y=Cruise.target(at.getY(),canopy,w.getMaxBuildHeight(),
+                int y=Cruise.target(at.getY(),canopy,w.getMaxY(),
                     (int)Math.ceil(d.getBbHeight()),Cruise.height(d.art(),d.age,l.cruiseLeg));
                 BlockPos next=at.above(y-at.getY());
                 if(y<=canopy||!loaded(w,next)||!w.isEmptyBlock(next))continue;
@@ -492,7 +492,7 @@ final class Ecology {
         if(cfg.breeding&&!l.female&&l.mate!=null&&l.build<8&&w.getGameTime()/20%5==0&&grief(w,d))build(w,d);
         if(cfg.breeding&&l.female&&l.mate!=null&&w.getEntity(l.mate) instanceof InfernoDragon male&&male.isAlive()
             &&d.getUUID().equals(male.life.mate)&&l.den.closerToCenterThan(male.position(),22)&&grief(w,d)){
-            if(l.mouth==null&&l.build<24&&(l.build<12||w.random.nextInt(5)==0))build(w,d);
+            if(l.mouth==null&&l.build<24&&(l.build<12||w.getRandom().nextInt(5)==0))build(w,d);
             if(l.build>=12&&l.rest==0&&w.getGameTime()/20%10==0)lay(w,d,male);
         }
         if(!d.profile.power().equals("radiance")&&cfg.steal&&grief(w,d)&&(d.tickCount+d.getId())%100==0)scan(w,d);
@@ -502,7 +502,7 @@ final class Ecology {
         if(!grief(w,female))return false;
         var db=Territories.of(w);
         for(int i=0;i<10;i++){
-            var p=surface(w,female.blockPosition().offset(w.random.nextInt(17)-8,0,w.random.nextInt(17)-8));
+            var p=surface(w,female.blockPosition().offset(w.getRandom().nextInt(17)-8,0,w.getRandom().nextInt(17)-8));
             if(p==null||Math.abs(female.getY()-p.getY())>24)continue;
             var floor=w.getBlockState(p.below());
             if(!DeepDen.ore(floor)&&!floor.is(net.minecraft.tags.BlockTags.DIRT)&&!floor.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
@@ -549,7 +549,7 @@ final class Ecology {
             default -> Blocks.BLACKSTONE;
         };
         for(int i=0;i<6;i++){
-            var q=ring(w,l.den,7,w.random.nextInt(300));
+            var q=ring(w,l.den,7,w.getRandom().nextInt(300));
             if(q==null||Math.abs(q.getX()-l.den.getX())<=1)continue;
             if(put(w,d,q,l.build%4==0?Blocks.ROOTED_DIRT:material)){
                 if(l.build%8==3){var theme=Hoard.of(d.art());if(put(w,d,q.above(),theme.vein()))put(w,d,q.above(2),theme.prize());}
@@ -559,8 +559,8 @@ final class Ecology {
     static void lay(ServerLevel w,InfernoDragon d,InfernoDragon mate){
         if(!d.profile.id().equals(mate.profile.id()))return;
         var db=Territories.of(w);var l=d.life;
-        if(db.eggs.values().stream().anyMatch(e->e.hasUUID("mother")&&e.getUUID("mother").equals(d.getUUID())))return;
-        int count=1+w.random.nextInt(6);
+        if(db.eggs.values().stream().anyMatch(e->e.read("mother",net.minecraft.core.UUIDUtil.CODEC).isPresent()&&e.read("mother",net.minecraft.core.UUIDUtil.CODEC).orElseThrow().equals(d.getUUID())))return;
+        int count=1+w.getRandom().nextInt(6);
         if(!Life.room(count,population(w),activeEggs(w,db),cfg.loadedLimit)||local(w,l.den,48)+count>12)return;
         var sites=new ArrayList<BlockPos>();
         for(int n=0;n<60&&sites.size()<count;n++){
@@ -570,10 +570,10 @@ final class Ecology {
         if(sites.size()!=count)return;
         int laid=0;
         for(var q:sites){
-            String id=w.random.nextBoolean()?d.profile.id():mate.profile.id();
+            String id=w.getRandom().nextBoolean()?d.profile.id():mate.profile.id();
             if(!shells.containsKey(id)||!put(w,d,q,shells.get(id).get()))continue;
             var egg=new CompoundTag();
-            egg.putUUID("mother",d.getUUID());egg.putUUID("father",mate.getUUID());
+            egg.store("mother",net.minecraft.core.UUIDUtil.CODEC,d.getUUID());egg.store("father",net.minecraft.core.UUIDUtil.CODEC,mate.getUUID());
             egg.putString("type",id);egg.putInt("left",seconds(cfg.incubationSeconds)/20);
             egg.putBoolean("test",d.noReward||mate.noReward);
             db.eggs.put(q,egg);laid++;
@@ -620,7 +620,7 @@ final class Ecology {
             if(!l.den.closerToCenterThan(d.position(),10))return fly(w,d,l.den.above(4),"carry");
             if(grief(w,d)){
                 for(int i=0;i<8;i++){
-                    var q=ring(w,l.den,5,w.random.nextInt(300));
+                    var q=ring(w,l.den,5,w.getRandom().nextInt(300));
                     if(q!=null&&put(w,d,q,l.cargo)){l.cargo=null;l.deposit=seconds(cfg.raidSeconds);return false;}
                 }
             }

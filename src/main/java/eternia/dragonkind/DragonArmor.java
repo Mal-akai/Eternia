@@ -1,7 +1,7 @@
 package eternia.dragonkind;
 
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
@@ -15,9 +15,9 @@ class DragonArmor extends ArmorItem {
         super(material, slot, properties);
         armorDesign = design;
     }
-    @Override public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot,
+    @Override public Identifier getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot,
             ArmorMaterial.Layer layer, boolean innerModel) {
-        return ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,
+        return Identifier.fromNamespaceAndPath(Dragonkind.ID,
             "textures/models/armor/" + armorDesign + "_layer_" + (innerModel ? 2 : 1) + ".png");
     }
 }

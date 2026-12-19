@@ -15,10 +15,10 @@ final class Territories extends SavedData {
     }
     Territories(){}
     Territories(CompoundTag tag){
-        var homes=tag.getCompound("homes");
-        for(String key:homes.getAllKeys())claims.put(UUID.fromString(key),BlockPos.of(homes.getLong(key)));
-        var nests=tag.getCompound("eggs");
-        for(String key:nests.getAllKeys())eggs.put(BlockPos.of(Long.parseLong(key)),nests.getCompound(key));
+        var homes=tag.getCompoundOrEmpty("homes");
+        for(String key:homes.keySet())claims.put(UUID.fromString(key),BlockPos.of(homes.getLong(key)));
+        var nests=tag.getCompoundOrEmpty("eggs");
+        for(String key:nests.keySet())eggs.put(BlockPos.of(Long.parseLong(key)),nests.getCompound(key));
     }
     @Override public CompoundTag save(CompoundTag t,HolderLookup.Provider provider){
         var homes=new CompoundTag();var nests=new CompoundTag();

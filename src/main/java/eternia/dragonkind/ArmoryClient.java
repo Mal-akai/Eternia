@@ -2,7 +2,7 @@ package eternia.dragonkind;
 
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -14,8 +14,8 @@ public final class ArmoryClient {
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             for (String s : Profiles.LEGACY) {
-                var shield=BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,s+"_shield"));
-                ItemProperties.register(shield, ResourceLocation.withDefaultNamespace("blocking"),
+                var shield=BuiltInRegistries.ITEM.get(Identifier.fromNamespaceAndPath(Dragonkind.ID,s+"_shield"));
+                ItemProperties.register(shield, Identifier.withDefaultNamespace("blocking"),
                     (stack,level,entity,seed) -> entity!=null && entity.isUsingItem() && entity.getUseItem()==stack ? 1f:0f);
             }
         });

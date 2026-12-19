@@ -40,8 +40,8 @@ final class Engine {
             var armor=ARMOR.register(id,()->new ArmorMaterial(Map.of(
                 ArmorItem.Type.HELMET,14,ArmorItem.Type.CHESTPLATE,22,ArmorItem.Type.LEGGINGS,18,
                 ArmorItem.Type.BOOTS,10,ArmorItem.Type.BODY,22),25,net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE,
-                ()->net.minecraft.world.item.crafting.Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,id+"_scale"))),
-                List.of(new ArmorMaterial.Layer(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,id))),8F,.15F));
+                ()->net.minecraft.world.item.crafting.Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.Identifier.fromNamespaceAndPath(Dragonkind.ID,id+"_scale"))),
+                List.of(new ArmorMaterial.Layer(net.minecraft.resources.Identifier.fromNamespaceAndPath(Dragonkind.ID,id))),8F,.15F));
             for(ArmorItem.Type slot:List.of(ArmorItem.Type.HELMET,ArmorItem.Type.CHESTPLATE,ArmorItem.Type.LEGGINGS,ArmorItem.Type.BOOTS)){
                 String name=slot.name().toLowerCase(Locale.ROOT);
                 materials.add(ITEMS.register(id+"_"+name,()->new DragonArmor(armor,slot,new Item.Properties().durability(2400).fireResistant().rarity(Rarity.EPIC),id)));
@@ -92,7 +92,7 @@ final class Engine {
         Egg(String type,int age){super(new Properties().stacksTo(1));this.type=type;this.age=age;}
         String id(ItemStack stack){
             var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
-            return tag.contains("species")?tag.getString("species"):type;
+            return tag.contains("species")?tag.getStringOr("species",""):type;
         }
         @Override public Component getName(ItemStack stack){
             return WingPresentation.tint(Component.literal(Profiles.displayName(id(stack))+" • "+TaoRank.forBand(age).label+" Spawn Egg"),TaoAffinity.profileId(id(stack)));
@@ -159,7 +159,7 @@ final class Engine {
                 if(p==null||n<0)return fail(c.getSource(),"Invalid profile");
                 var result=new StringBuilder("Potential drops");
                 for(var d:p.drops()){
-                    var key=net.minecraft.resources.ResourceLocation.parse(d.item());
+                    var key=net.minecraft.resources.Identifier.parse(d.item());
                     result.append("\n").append(key).append(" ").append(d.min()<<n).append("–").append(d.max()<<n)
                         .append(" @ ").append(Math.round(d.chance()*100)).append("%");
                     if(!net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(key))result.append(" (missing)");

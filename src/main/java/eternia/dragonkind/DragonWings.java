@@ -4,7 +4,7 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -18,11 +18,11 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(modid=Dragonkind.ID)
 public final class DragonWings extends ElytraItem {
-    private static final ResourceLocation LIFT=ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"wing_lift");
+    private static final Identifier LIFT=Identifier.fromNamespaceAndPath(Dragonkind.ID,"wing_lift");
     // Synced, zero-value flag for observers. Never contributes flight permission.
-    static final ResourceLocation BEATING=ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"wing_motion");
+    static final Identifier BEATING=Identifier.fromNamespaceAndPath(Dragonkind.ID,"wing_motion");
     private static final AttributeModifier ACTIVE=new AttributeModifier(BEATING,0,AttributeModifier.Operation.ADD_VALUE);
-    private static final ResourceLocation BACK=ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"back_lift");
+    private static final Identifier BACK=Identifier.fromNamespaceAndPath(Dragonkind.ID,"back_lift");
     private static final AttributeModifier BACK_LIFT=new AttributeModifier(BACK,1,AttributeModifier.Operation.ADD_VALUE);
     final String affinity;
     public DragonWings(){this("inferno");}

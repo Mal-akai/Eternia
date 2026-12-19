@@ -32,13 +32,13 @@ final class Resonance {
         switch(id){
             case "inferno" -> {p.clearFire();p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,160));}
             case "glacial" -> {
-                p.setTicksFrozen(0);p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                p.setTicksFrozen(0);p.removeEffect(MobEffects.SLOWNESS);
                 p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,160,1));
             }
-            case "earth" -> p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,100,1));
+            case "earth" -> p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE,100,1));
             case "tempest" -> {
                 p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING,100));
-                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,100,2));
+                p.addEffect(new MobEffectInstance(MobEffects.SPEED,100,2));
             }
             case "light" -> {Armory.cleanse(p);p.heal(p.getMaxHealth()*.03f);}
             case "withered" -> {

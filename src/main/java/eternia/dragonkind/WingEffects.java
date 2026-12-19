@@ -138,7 +138,7 @@ public final class WingEffects {
         "nuclear_burst","prestige_star_2","nuclear_shock","nuclear_ember","sun_mote",
         "nuclear_flare","nuclear_spark","nuclear_fallout","prestige_mote_0","prestige_mote_1","prestige_mote_2","prestige_mote_3",
         "prestige_star_0","prestige_star_1","prestige_star_2","prestige_star_3")
-        .map(n->RenderType.entityTranslucent(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"textures/crest/"+n+".png")))
+        .map(n->RenderType.entityTranslucent(net.minecraft.resources.Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/crest/"+n+".png")))
         .toArray(RenderType[]::new);
     private static void decal(org.joml.Matrix4f matrix,com.mojang.blaze3d.vertex.VertexConsumer out,Vec3 o,float x,float z,float u,float v,int a){
         out.addVertex(matrix,(float)o.x+x,(float)o.y,(float)o.z+z).setColor(255,255,255,a).setUv(u,v)

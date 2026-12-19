@@ -16,18 +16,18 @@ final class DeepDen {
     private static final class Budget {long tick=-1;int edits,checks;}
     private static final WeakHashMap<ServerLevel,Budget> budgets=new WeakHashMap<>();
     static boolean supported(ServerLevel w){
-        return w.dimension().equals(Level.OVERWORLD)&&w.getMinBuildHeight()<DenPlan.FLOOR-1;
+        return w.dimension().equals(Level.OVERWORLD)&&w.getMinY()<DenPlan.FLOOR-1;
     }
     private static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> ORES=
         net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
-            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c","ores"));
+            net.minecraft.resources.Identifier.fromNamespaceAndPath("c","ores"));
     static boolean ore(BlockState b){
         if(b.is(ORES)||b.is(Blocks.ANCIENT_DEBRIS)||b.is(Blocks.NETHER_QUARTZ_ORE)||b.is(Blocks.NETHER_GOLD_ORE))return true;
         var id=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b.getBlock());
         if(id.getNamespace().equals("minecraft"))return false;
         String path=id.getPath();
         return path.endsWith("_ore")||path.startsWith("ore_")||path.contains("_ore_")
-            ||b.getTags().anyMatch(t->t.location().getPath().equals("ores")||t.location().getPath().startsWith("ores/"));
+            ||b.entityTags().anyMatch(t->t.location().getPath().equals("ores")||t.location().getPath().startsWith("ores/"));
     }
     static boolean natural(BlockState b){
         return b.is(BlockTags.BASE_STONE_OVERWORLD)||b.is(BlockTags.DIRT)||b.is(BlockTags.SAND)
@@ -38,9 +38,9 @@ final class DeepDen {
             ||b.is(BlockTags.DIAMOND_ORES)||b.is(BlockTags.EMERALD_ORES)||ore(b);
     }
     static boolean begin(ServerLevel w,InfernoDragon dragon,BlockPos mouth){
-        if(!supported(w)||mouth.getY()-Burrow.DEPTH-1<=w.getMinBuildHeight()||!Ecology.grief(w,dragon))return false;
+        if(!supported(w)||mouth.getY()-Burrow.DEPTH-1<=w.getMinY()||!Ecology.grief(w,dragon))return false;
         var db=Territories.of(w);
-        int first=w.random.nextInt(4);
+        int first=w.getRandom().nextInt(4);
         for(int i=0;i<4;i++){
             var dir=Direction.from2DDataValue((first+i)%4);
             var floor=mouth.relative(dir,Burrow.RUN).below(Burrow.DEPTH);

@@ -24,11 +24,11 @@ public final class Aid {
     }
     @SubscribeEvent
     public static void effect(MobEffectEvent.Added event){
-        if(!(event.getEntity() instanceof Player to)||to.level().isClientSide)return;
+        if(!(event.getEntity() instanceof Player to)||to.level().isClientSide())return;
         if(!(event.getEffectSource() instanceof Player from)||to==from||from.level()!=to.level())return;
         var type=event.getEffectInstance().getEffect();
         if(!type.value().isBeneficial())return;
-        recent.put(from,new Aid(to,from,type.equals(MobEffects.REGENERATION)||type.equals(MobEffects.HEAL)));
+        recent.put(from,new Aid(to,from,type.equals(MobEffects.REGENERATION)||type.equals(MobEffects.INSTANT_HEALTH)));
     }
     static void observe(Player source,java.util.List<Player> visible,Encounter record){
         var aid=recent.get(source);

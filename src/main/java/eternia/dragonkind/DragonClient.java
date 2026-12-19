@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.RenderType;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import software.bernie.geckolib.cache.object.GeoBone;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -49,7 +49,7 @@ public final class DragonClient {
             super(ctx,new Model());
             addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
         }
-        @Override public RenderType getRenderType(InfernoDragon d,net.minecraft.resources.ResourceLocation texture,MultiBufferSource buffers,float partial){
+        @Override public RenderType getRenderType(InfernoDragon d,net.minecraft.resources.Identifier texture,MultiBufferSource buffers,float partial){
             return d.art().equals("water")?RenderType.entityCutoutNoCull(texture):super.getRenderType(d,texture,buffers,partial);
         }
         @Override public void renderRecursively(PoseStack stack,InfernoDragon d,GeoBone bone,RenderType type,
@@ -286,8 +286,8 @@ public final class DragonClient {
         }
     }
     private static final class Model extends GeoModel<InfernoDragon> {
-        @Override public ResourceLocation getModelResource(InfernoDragon dragon) { return ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"geo/"+dragon.geometry()+".geo.json"); }
-        @Override public ResourceLocation getTextureResource(InfernoDragon dragon) { return ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"textures/entity/"+dragon.texture()+".png"); }
-        @Override public ResourceLocation getAnimationResource(InfernoDragon dragon) { return ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"animations/"+dragon.art()+".animation.json"); }
+        @Override public Identifier getModelResource(InfernoDragon dragon) { return Identifier.fromNamespaceAndPath(Dragonkind.ID,"geo/"+dragon.geometry()+".geo.json"); }
+        @Override public Identifier getTextureResource(InfernoDragon dragon) { return Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/entity/"+dragon.texture()+".png"); }
+        @Override public Identifier getAnimationResource(InfernoDragon dragon) { return Identifier.fromNamespaceAndPath(Dragonkind.ID,"animations/"+dragon.art()+".animation.json"); }
     }
 }

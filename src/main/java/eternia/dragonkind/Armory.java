@@ -37,15 +37,15 @@ final class Armory {
         p.removeEffect(MobEffects.WITHER);p.removeEffect(MobEffects.POISON);p.removeEffect(MobEffects.WEAKNESS);
     }
     static void block(LivingShieldBlockEvent e){
-        if(!(e.getEntity() instanceof Player p)||p.level().isClientSide||!e.getBlocked()||e.getBlockedDamage()<=0||
+        if(!(e.getEntity() instanceof Player p)||p.level().isClientSide()||!e.getBlocked()||e.getBlockedDamage()<=0||
             !(p.getUseItem().getItem() instanceof Guard shield)||!ready(p,"DKShieldUntil",160))return;
         Resonance.defend(p,shield.species);
         switch(shield.species){
             case "light" -> p.heal(p.getMaxHealth()*.04f);
-            case "earth" -> p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,80,1));
-            case "inferno" -> p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,100,2));
+            case "earth" -> p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE,80,1));
+            case "inferno" -> p.addEffect(new MobEffectInstance(MobEffects.STRENGTH,100,2));
             case "glacial" -> p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,120,3));
-            case "tempest" -> p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,100,2));
+            case "tempest" -> p.addEffect(new MobEffectInstance(MobEffects.SPEED,100,2));
             default -> cleanse(p);
         }
     }

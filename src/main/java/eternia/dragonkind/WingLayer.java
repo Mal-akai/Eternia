@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -95,7 +95,7 @@ public final class WingLayer extends RenderLayer<AbstractClientPlayer,PlayerMode
         if(!WingSlot.visible(p)||p.isInvisible()||p.isSpectator())return;
         pose.pushPose();
         getParentModel().body.translateAndRotate(pose);
-        var v=buffers.getBuffer(RenderType.entityCutoutNoCull(ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"textures/item/forged/"+DragonWings.affinity(p)+"_wings.png")));
+        var v=buffers.getBuffer(RenderType.entityCutoutNoCull(Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/item/forged/"+DragonWings.affinity(p)+"_wings.png")));
         var state=STATES.computeIfAbsent(p,k->new WingRig.Motion());
         state.affinity=DragonWings.affinity(p);
         state.emit(new Surface(pose.last(),v,light,p),partial,age);

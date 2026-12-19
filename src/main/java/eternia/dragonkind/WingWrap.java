@@ -7,7 +7,7 @@ import net.minecraft.world.effect.MobEffects;
 final class WingWrap {
     static boolean held(Player p){
         return p.isShiftKeyDown()&&p.isAlive()&&!p.isSpectator()&&!p.isPassenger()
-            &&!p.isInWaterOrBubble()&&DragonWings.equipped(p);
+            &&!p.isInWater()&&DragonWings.equipped(p);
     }
     static void stop(Player p){
         if(p.isFallFlying())p.stopFallFlying();
@@ -22,6 +22,6 @@ final class WingWrap {
         var v=p instanceof ServerPlayer server?server.getKnownMovement():p.getDeltaMovement();
         if(!Double.isFinite(v.lengthSqr()))return;
         p.setDeltaMovement(WrapPhysics.drift(v.x),WrapPhysics.descent(v.y),WrapPhysics.drift(v.z));
-        if(p instanceof ServerPlayer)p.hurtMarked=true;
+        if(p instanceof ServerPlayer)p.needsSync=true;
     }
 }

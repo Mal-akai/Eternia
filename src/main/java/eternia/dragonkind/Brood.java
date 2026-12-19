@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 final class Brood {
     UUID mate,mother,father;
@@ -26,9 +26,9 @@ final class Brood {
     void save(CompoundTag t){
         if(recoveredEgg!=null)t.put("DKRecoveredEgg",recoveredEgg.copy());
         if(known)t.putBoolean("DKFemale",female);
-        if(mate!=null)t.putUUID("DKMate",mate);
-        if(mother!=null)t.putUUID("DKMother",mother);
-        if(father!=null)t.putUUID("DKFather",father);
+        if(mate!=null)t.store("DKMate",net.minecraft.core.UUIDUtil.CODEC,mate);
+        if(mother!=null)t.store("DKMother",net.minecraft.core.UUIDUtil.CODEC,mother);
+        if(father!=null)t.store("DKFather",net.minecraft.core.UUIDUtil.CODEC,father);
         if(mouth!=null){t.putBoolean("DKHollow",hollow);t.putLong("DKMouth",mouth.asLong());t.putInt("DKDig",cursor);}
         if(den!=null)t.putLong("DKDen",den.asLong());
         if(cargo!=null)t.putString("DKCargo",BuiltInRegistries.BLOCK.getKey(cargo).toString());
@@ -37,24 +37,24 @@ final class Brood {
         t.putBoolean("DKLeft",dispersed);
     }
     void load(CompoundTag t){
-        recoveredEgg=t.contains("DKRecoveredEgg")?t.getCompound("DKRecoveredEgg"):null;
-        known=t.contains("DKFemale");female=t.getBoolean("DKFemale");
-        mate=t.hasUUID("DKMate")?t.getUUID("DKMate"):null;
-        mother=t.hasUUID("DKMother")?t.getUUID("DKMother"):null;
-        father=t.hasUUID("DKFather")?t.getUUID("DKFather"):null;
-        den=t.contains("DKDen")?BlockPos.of(t.getLong("DKDen")):null;
-        mouth=t.contains("DKMouth")?BlockPos.of(t.getLong("DKMouth")):null;
+        recoveredEgg=t.contains("DKRecoveredEgg")?t.getCompoundOrEmpty("DKRecoveredEgg"):null;
+        known=t.contains("DKFemale");female=t.getBooleanOr("DKFemale",false);
+        mate=t.read("DKMate",net.minecraft.core.UUIDUtil.CODEC).isPresent()?t.read("DKMate",net.minecraft.core.UUIDUtil.CODEC).orElseThrow():null;
+        mother=t.read("DKMother",net.minecraft.core.UUIDUtil.CODEC).isPresent()?t.read("DKMother",net.minecraft.core.UUIDUtil.CODEC).orElseThrow():null;
+        father=t.read("DKFather",net.minecraft.core.UUIDUtil.CODEC).isPresent()?t.read("DKFather",net.minecraft.core.UUIDUtil.CODEC).orElseThrow():null;
+        den=t.contains("DKDen")?BlockPos.of(t.getLongOr("DKDen",0L)):null;
+        mouth=t.contains("DKMouth")?BlockPos.of(t.getLongOr("DKMouth",0L)):null;
         if(mouth!=null&&!DeepDen.slope(this)&&(den==null||!mouth.atY(DenPlan.FLOOR).equals(den)||mouth.getY()<12))mouth=null;
-        hollow=mouth!=null&&DeepDen.slope(this)&&t.getBoolean("DKHollow");
-        cursor=mouth==null?0:Math.clamp(t.getInt("DKDig"),0,DeepDen.total(this));
+        hollow=mouth!=null&&DeepDen.slope(this)&&t.getBooleanOr("DKHollow",false);
+        cursor=mouth==null?0:Math.clamp(t.getIntOr("DKDig",0),0,DeepDen.total(this));
         cargo=null;
         if(t.contains("DKCargo")){
-            var id=ResourceLocation.tryParse(t.getString("DKCargo"));
+            var id=Identifier.tryParse(t.getStringOr("DKCargo",""));
             if(id!=null){Block b=BuiltInRegistries.BLOCK.get(id);if(Ecology.metal(b))cargo=b;}
         }
-        clutch=Math.clamp(t.getInt("DKClutch"),0,6);meals=Math.clamp(t.getInt("DKMeals"),0,40);
-        feedDelay=t.getInt("DKFeedDelay");rest=t.getInt("DKBreedWait");laid=t.getInt("DKLaid");
-        build=t.getInt("DKBuild");dispersed=t.getBoolean("DKLeft");
+        clutch=Math.clamp(t.getIntOr("DKClutch",0),0,6);meals=Math.clamp(t.getIntOr("DKMeals",0),0,40);
+        feedDelay=t.getIntOr("DKFeedDelay",0);rest=t.getIntOr("DKBreedWait",0);laid=t.getIntOr("DKLaid",0);
+        build=t.getIntOr("DKBuild",0);dispersed=t.getBooleanOr("DKLeft",false);
     }
     String report(){
         return " sex="+(female?"female":"male")+" mate="+mate+" mother="+mother+" father="+father+

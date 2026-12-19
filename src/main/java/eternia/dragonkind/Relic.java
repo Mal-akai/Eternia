@@ -3,7 +3,7 @@ package eternia.dragonkind;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
@@ -26,10 +26,10 @@ final class Relic extends Item {
         Resonance.describe(type,lines);
         lines.add(Component.literal("Use • 90s shared cooldown").withStyle(net.minecraft.ChatFormatting.GRAY));
     }
-    @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand hand){
+    @Override public InteractionResult use(Level level,Player p,InteractionHand hand){
         var stack=p.getItemInHand(hand);
-        if(p.getCooldowns().isOnCooldown(this))return InteractionResultHolder.fail(stack);
-        if(!level.isClientSide){
+        if(p.getCooldowns().isOnCooldown(this))return InteractionResult.FAIL;
+        if(!level.isClientSide()){
             switch(type){
                 case "light" -> {
                     for(Player ally:level.getEntitiesOfClass(Player.class,p.getBoundingBox().inflate(12),
@@ -38,15 +38,15 @@ final class Relic extends Item {
                     }
                 }
                 case "earth" -> {
-                    p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,240,2));
-                    p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED,240,2));
+                    p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE,240,2));
+                    p.addEffect(new MobEffectInstance(MobEffects.HASTE,240,2));
                 }
                 case "inferno" -> {
                     p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,600,0));
-                    p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,240,2));
+                    p.addEffect(new MobEffectInstance(MobEffects.STRENGTH,240,2));
                 }
                 case "glacial" -> {
-                    p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,200,1));
+                    p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE,200,1));
                     p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,200,3));
                 }
                 case "withered" -> {
@@ -54,8 +54,8 @@ final class Relic extends Item {
                     p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION,900,0));
                 }
                 default -> {
-                    p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,300,2));
-                    p.addEffect(new MobEffectInstance(MobEffects.JUMP,300,1));
+                    p.addEffect(new MobEffectInstance(MobEffects.SPEED,300,2));
+                    p.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST,300,1));
                     p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING,300,0));
                 }
             }
@@ -63,6 +63,6 @@ final class Relic extends Item {
             for(var token:Engine.relics)p.getCooldowns().addCooldown(token.get(),1800);
             level.playSound(null,p.blockPosition(),SoundEvents.AMETHYST_BLOCK_CHIME,p.getSoundSource(),1.4F,.65F);
         }
-        return InteractionResultHolder.sidedSuccess(stack,level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 }

@@ -38,13 +38,13 @@ final class ElementalBreath {
     void deposit(Vec3 end,Vec3 dir){
         if(edits<=0||!(power.equals("quake")||power.equals("frost")))return;
         for(int n=0;n<2&&edits>0;n++){
-            var p=BlockPos.containing(end.subtract(dir.scale(.7)).add(world.random.nextDouble()*4-2, power.equals("quake")?3:0,world.random.nextDouble()*4-2));
+            var p=BlockPos.containing(end.subtract(dir.scale(.7)).add(world.getRandom().nextDouble()*4-2, power.equals("quake")?3:0,world.getRandom().nextDouble()*4-2));
             if(!Ecology.loaded(world,p)||!world.isEmptyBlock(p)||!world.getFluidState(p).isEmpty())continue;
             if(power.equals("frost")){
                 for(int down=0;down<5&&Ecology.loaded(world,p.below())&&world.isEmptyBlock(p.below());down++)p=p.below();
                 if(!Ecology.loaded(world,p)||!world.isEmptyBlock(p))continue;
             }
-            var state=power.equals("quake")?(world.random.nextBoolean()?Blocks.SAND:Blocks.GRAVEL).defaultBlockState():(world.random.nextBoolean()?Blocks.SNOW_BLOCK:Blocks.SNOW).defaultBlockState();
+            var state=power.equals("quake")?(world.getRandom().nextBoolean()?Blocks.SAND:Blocks.GRAVEL).defaultBlockState():(world.getRandom().nextBoolean()?Blocks.SNOW_BLOCK:Blocks.SNOW).defaultBlockState();
             if(power.equals("frost")&&!state.canSurvive(world,p))continue;
             var snapshot=BlockSnapshot.create(world.dimension(),world,p);
             if(world.setBlock(p,state,2)){
@@ -97,7 +97,7 @@ final class ElementalBreath {
                             if(EventHooks.onBlockPlace(dragon,snap,Direction.UP))snap.restore();
                             else{
                                 edits--;world.updateNeighborsAt(at,Blocks.FROSTED_ICE);
-                                world.scheduleTick(at,Blocks.FROSTED_ICE,80+world.random.nextInt(60));
+                                world.scheduleTick(at,Blocks.FROSTED_ICE,80+world.getRandom().nextInt(60));
                                 return stop;
                             }
                         }

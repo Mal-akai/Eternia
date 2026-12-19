@@ -14,7 +14,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.core.particles.ParticleTypes;
 import io.github.manasmods.tensura.ability.magic.Element;
 final class DragonSword extends SwordItem {
@@ -27,28 +27,28 @@ final class DragonSword extends SwordItem {
     private static net.minecraft.world.item.component.ItemAttributeModifiers stats(String id){
         return SwordItem.createAttributes(Tiers.NETHERITE, 102, -2.8F)
             .withModifierAdded(io.github.manasmods.manascore.attribute.api.ManasCoreAttributes.CRITICAL_ATTACK_CHANCE,
-                new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"fang_crit"),id.equals("inferno")?18:12,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND)
+                new AttributeModifier(Identifier.fromNamespaceAndPath(Dragonkind.ID,"fang_crit"),id.equals("inferno")?18:12,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND)
             .withModifierAdded(io.github.manasmods.tensura.registry.attribute.TensuraAttributes.DODGE_NEGATE_CHANCE,
-                new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,"fang_precision"),id.equals("tempest")?36:18,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND);
+                new AttributeModifier(Identifier.fromNamespaceAndPath(Dragonkind.ID,"fang_precision"),id.equals("tempest")?36:18,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND);
     }
     private static boolean foe(Player p,LivingEntity target){
         return target!=p&&target.isAlive()&&!target.isSpectator()&&!p.isAlliedTo(target)
             &&!(target instanceof net.minecraft.world.entity.TamableAnimal pet&&pet.isOwnedBy(p))
             &&(!(target instanceof Player q)||!q.isCreative()&&p.canHarmPlayer(q))&&p.hasLineOfSight(target);
     }
-    @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand hand){
+    @Override public InteractionResult use(Level level,Player p,InteractionHand hand){
         var stack=p.getItemInHand(hand);
-        if(p.getOffhandItem().getItem() instanceof Armory.Guard&&!p.isShiftKeyDown())return InteractionResultHolder.pass(stack);
-        if(hand!=InteractionHand.MAIN_HAND||p.isSpectator()||p.getCooldowns().isOnCooldown(this))return InteractionResultHolder.fail(stack);
-        if(!(level instanceof ServerLevel world))return InteractionResultHolder.success(stack);
+        if(p.getOffhandItem().getItem() instanceof Armory.Guard&&!p.isShiftKeyDown())return InteractionResult.PASS;
+        if(hand!=InteractionHand.MAIN_HAND||p.isSpectator()||p.getCooldowns().isOnCooldown(this))return InteractionResult.FAIL;
+        if(!(level instanceof ServerLevel world))return InteractionResult.SUCCESS;
         long now=world.getGameTime();
-        long remaining=p.getPersistentData().getLong("DragonkindCastUntil")-now;
-        if(remaining>0&&remaining<=240)return InteractionResultHolder.fail(stack);
+        long remaining=p.getPersistentData().getLongOr("DragonkindCastUntil",0L)-now;
+        if(remaining>0&&remaining<=240)return InteractionResult.FAIL;
         boolean full=equipped(p);
         var existence=io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(p);
         if(!p.isCreative()&&(existence==null||!Combat.affordable(existence.getMagicule(),full))){
-            p.displayClientMessage(Component.literal("Requires "+Combat.cost(full)+" MP"),true);
-            return InteractionResultHolder.fail(stack);
+            p.sendOverlayMessage(Component.literal("Requires "+Combat.cost(full)+" MP"));
+            return InteractionResult.FAIL;
         }
         boolean sun=species.equals("light"),rock=species.equals("earth");
         boolean fire=species.equals("inferno"),storm=species.equals("tempest"),ice=species.equals("glacial");
@@ -72,9 +72,9 @@ final class DragonSword extends SwordItem {
                 hits.add(next);
             }
         }
-        if(hits.isEmpty())return InteractionResultHolder.fail(stack);
+        if(hits.isEmpty())return InteractionResult.FAIL;
         if(!p.isCreative()&&io.github.manasmods.tensura.util.EnergyHelper.isOutOfMagiculeConsuming(p,Combat.cost(full))>0)
-            return InteractionResultHolder.fail(stack);
+            return InteractionResult.FAIL;
         p.getPersistentData().putLong("DragonkindCastUntil",now+(full?160:240));
         for(var item:Engine.materials)if(item.get() instanceof DragonSword sword)p.getCooldowns().addCooldown(sword,full?160:240);
         var particle=sun?ParticleTypes.END_ROD:rock?ParticleTypes.CRIT:fire?ParticleTypes.FLAME:ice?ParticleTypes.SNOWFLAKE:storm?ParticleTypes.CLOUD:ParticleTypes.DRAGON_BREATH;
@@ -103,21 +103,21 @@ final class DragonSword extends SwordItem {
                 e.knockback(1.65,p.getX()-e.getX(),p.getZ()-e.getZ());
             }else if(ice){
                 e.setTicksFrozen(Math.max(250,e.getTicksFrozen()));
-                e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,65,4),p);
+                e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,65,4),p);
             }else if(sun){
                 Armory.cleanse(p);e.addEffect(new MobEffectInstance(MobEffects.GLOWING,160,0),p);
             }else if(rock){
-                e.push(0,-1,0);e.hurtMarked=true;e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,3),p);
+                e.push(0,-1,0);e.needsSync=true;e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,80,3),p);
             }else if(storm){
-                e.knockback(.65,p.getX()-e.getX(),p.getZ()-e.getZ());e.hurtMarked=true;
+                e.knockback(.65,p.getX()-e.getX(),p.getZ()-e.getZ());e.needsSync=true;
             }else{
                 e.addEffect(new MobEffectInstance(MobEffects.WITHER,120,3),p);
                 e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,100,2),p);
             }
         }
-        world.playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(Dragonkind.ID,sun?"frost":rock?"gust":fire?"fire":ice?"frost":storm?"gust":"decay")),p.getSoundSource(),1.6F,1.14F);
+        world.playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Dragonkind.ID,sun?"frost":rock?"gust":fire?"fire":ice?"frost":storm?"gust":"decay")),p.getSoundSource(),1.6F,1.14F);
         stack.hurtAndBreak(5,p,EquipmentSlot.MAINHAND);
-        return InteractionResultHolder.consume(stack);
+        return InteractionResult.CONSUME;
     }
     private boolean equipped(LivingEntity user){return species.equals(suit(user));}
     static String suit(LivingEntity user){
@@ -136,24 +136,24 @@ final class DragonSword extends SwordItem {
     }
     @Override public boolean hurtEnemy(ItemStack stack,LivingEntity target,LivingEntity attacker){
         boolean result=super.hurtEnemy(stack,target,attacker);
-        if(result&&!attacker.level().isClientSide&&Resonance.contact(species,target)>0){
+        if(result&&!attacker.level().isClientSide()&&Resonance.contact(species,target)>0){
             if(equipped(attacker)){
                 switch(species){
                     case "light" -> {if(attacker instanceof Player p)Armory.cleanse(p);}
-                    case "earth" -> attacker.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,50,0));
+                    case "earth" -> attacker.addEffect(new MobEffectInstance(MobEffects.RESISTANCE,50,0));
                     case "inferno" -> attacker.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE,160,0),attacker);
-                    case "glacial" -> attacker.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,60,0),attacker);
+                    case "glacial" -> attacker.addEffect(new MobEffectInstance(MobEffects.RESISTANCE,60,0),attacker);
                     case "tempest" -> attacker.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING,60,0),attacker);
                     case "withered" -> target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,80,1),attacker);
                 }
             }
             switch(species){
-                case "earth" -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,50,2));
+                case "earth" -> target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,50,2));
                 case "light" -> target.addEffect(new MobEffectInstance(MobEffects.GLOWING,100,0));
                 case "inferno" -> target.setRemainingFireTicks(Math.max(160,target.getRemainingFireTicks()));
-                case "glacial" -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,100,2),attacker);
+                case "glacial" -> target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,100,2),attacker);
                 case "withered" -> target.addEffect(new MobEffectInstance(MobEffects.WITHER,100,2),attacker);
-                default -> attacker.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,80,1));
+                default -> attacker.addEffect(new MobEffectInstance(MobEffects.SPEED,80,1));
             }
         }
         return result;
