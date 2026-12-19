@@ -1,29 +1,19 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "SHS",
-    "CEC",
-    "SBS"
-  ],
-  "key": {
-    "S": {
-      "item": "eternia_dragonkind:lightning_scale"
-    },
-    "H": {
-      "item": "eternia_dragonkind:lightning_heart"
-    },
-    "C": {
-      "item": "eternia_dragonkind:lightning_claw"
-    },
-    "E": {
-      "item": "minecraft:elytra"
-    },
-    "B": {
-      "item": "eternia_dragonkind:lightning_blood"
-    }
-  },
-  "result": {
-    "id": "eternia_dragonkind:lightning_wings",
-    "count": 1
-  }
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SHS",
+  "CEC",
+  "SBS"
+ ],
+ "key": {
+  "S": "eternia_dragonkind:lightning_scale",
+  "H": "eternia_dragonkind:lightning_heart",
+  "C": "eternia_dragonkind:lightning_claw",
+  "E": "minecraft:elytra",
+  "B": "eternia_dragonkind:lightning_blood"
+ },
+ "result": {
+  "id": "eternia_dragonkind:lightning_wings",
+  "count": 1
+ }
 }

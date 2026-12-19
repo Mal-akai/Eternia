@@ -1,29 +1,19 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "SHS",
-    "CEC",
-    "SBS"
-  ],
-  "key": {
-    "S": {
-      "item": "eternia_dragonkind:light_scale"
-    },
-    "H": {
-      "item": "eternia_dragonkind:light_heart"
-    },
-    "C": {
-      "item": "eternia_dragonkind:light_claw"
-    },
-    "E": {
-      "item": "minecraft:elytra"
-    },
-    "B": {
-      "item": "eternia_dragonkind:light_blood"
-    }
-  },
-  "result": {
-    "id": "eternia_dragonkind:light_wings",
-    "count": 1
-  }
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SHS",
+  "CEC",
+  "SBS"
+ ],
+ "key": {
+  "S": "eternia_dragonkind:light_scale",
+  "H": "eternia_dragonkind:light_heart",
+  "C": "eternia_dragonkind:light_claw",
+  "E": "minecraft:elytra",
+  "B": "eternia_dragonkind:light_blood"
+ },
+ "result": {
+  "id": "eternia_dragonkind:light_wings",
+  "count": 1
+ }
 }

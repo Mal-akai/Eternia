@@ -1,29 +1,19 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "SHS",
-    "CEC",
-    "SBS"
-  ],
-  "key": {
-    "S": {
-      "item": "eternia_dragonkind:water_scale"
-    },
-    "H": {
-      "item": "eternia_dragonkind:water_heart"
-    },
-    "C": {
-      "item": "eternia_dragonkind:water_claw"
-    },
-    "E": {
-      "item": "minecraft:elytra"
-    },
-    "B": {
-      "item": "eternia_dragonkind:water_blood"
-    }
-  },
-  "result": {
-    "id": "eternia_dragonkind:water_wings",
-    "count": 1
-  }
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SHS",
+  "CEC",
+  "SBS"
+ ],
+ "key": {
+  "S": "eternia_dragonkind:water_scale",
+  "H": "eternia_dragonkind:water_heart",
+  "C": "eternia_dragonkind:water_claw",
+  "E": "minecraft:elytra",
+  "B": "eternia_dragonkind:water_blood"
+ },
+ "result": {
+  "id": "eternia_dragonkind:water_wings",
+  "count": 1
+ }
 }
