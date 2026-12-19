@@ -1,3 +1,17 @@
+# Native creature souls (branch claude/native-souls)
+
+Author: Claude. Replaces the health-based kill budget with a soul for every creature, following the #5 canon. All numbers are **provisional balance**.
+
+- **Every creature has its own soul** (`eternia.life.CreatureSoul`, saved on the entity): a persistent soul identity, kept apart from its energy (capacity and current Tao). The Ego/Spirituality/Body aspects will attach to that identity later.
+- **Capacity is nearly random per individual.** A species gives only a loose prior (`eternia/registry/creature_souls.json`, falling back to max health × 5); individuals spread widely around it (log-normal, potential 0.1–5×), and about 0.3% are born anomalies 3–8× stronger. Unbounded capacity exists as a flag that only authored content can grant; it is never rolled.
+- **Origin matters.** Natural, bred and egg-born creatures start full; spawner- and command-made creatures start with 20% of capacity, which removes the spawner-farm incentive.
+- **One shared extraction policy** (`eternia.life.Extraction`): an ordinary kill takes 35% of the soul's current Tao; Soul Devouring (for dragons) takes 85%. The anti-farm ledger applies to both. Every creature, ability and weapon will use this instead of its own rule.
+- **Unclaimed Tao leaves with the soul** to Gaia's artificial sun, recorded on a world ledger (`eternia:gaia_sun`). Nothing is created or destroyed; what the sun does with it stays open until the reincarnation rules are written. The soul's reserve is emptied on extraction, so no soul can be harvested twice.
+- The removed ambient deposit (`Ambient.deposit`) is gone; dead creatures no longer refill the area around them.
+- Tests: `TaoTest` checks reproducible rolls, the spread and anomaly rate, origins, conservation of every split, the save format and the species table.
+
+Crosswalk #12 rows touched: *EP/existence and power appraisal* (per-creature capacity/current now exists; appraisal still missing) and *Intrinsic/racial skills* (species prior only; the profile registry is still missing).
+
 # Eternia V0.10.1 — client startup hotfix
 
 Base: Eternia V0.10 (JAR sha256 1035b64a…e81). Author of this change: Claude. Scope: one networking bug; no gameplay, balance, lore or save-format changes.
@@ -107,6 +121,19 @@ Noxys's priority: art can come later; combat animations must line up with hits.
 
 ---
 
+# 2026-12-19 · Claude · Remove passive soul growth; anti-farm kill ledger
+
+Approved by Noxys (18 Dec 2026): remove time-based growth; repeated kills of the same mob type give less Tao.
+
+- `Energy.java`: removed "+1 max Tao every 15 minutes" ("Your soul matures"). Max Tao now grows only from safe assimilation and overfill adaptation. `Tao.GROWTH` removed.
+- `Harvest.java` (new): per-player ledger of fatigue per creature type, stored in the player journal under `harvest`. Kill reward = transfer × multiplier.
+  - First 4 kills of a type in a row: full value. After that: 1 / (1 + 0.35 × kills past 4), never below 5%.
+  - One kill's fatigue drains in 90 seconds, so 20 kills recover in about 30 minutes (Aristotle's suggested test window). Different types don't affect each other.
+  - Recovered types are pruned; at most 64 types kept per player.
+  - **PROVISIONAL BALANCE**: all numbers are first playtest values.
+- Save data: adds the `harvest` compound to player journals. Old saves load unchanged (empty ledger).
+- Tests: `TaoTest` anti-farm assertions (full first kills, diminishing, floor, per-type, gradual recovery, bounded size). CI green.
+- Not done here: native creature souls (the reward budget is still the interim health-based value).
 # 2026-12-19 · Claude · Model renderer, placeholder dragon, automatic launch tests
 
 **Model engine in game (GeckoLib replacement).**

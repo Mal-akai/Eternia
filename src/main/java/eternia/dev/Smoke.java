@@ -49,12 +49,12 @@ public final class Smoke {
         run(server, "gamerule advance_time false");
         run(server, "gamerule doDaylightCycle false");
         run(server, "weather clear");
-        run(server, "tp " + who + " ~ ~ ~ 180 0");
-        run(server, "execute as " + who + " at @s run summon eternia:rig_test ^-2 ^1 ^6");
-        run(server, "execute as " + who + " at @s run summon eternia:graybox_dragon ^3 ^1 ^10");
-        // Float above and behind, looking down at both, so screenshots show them clearly.
+        // A stone stage in open sky, so terrain and trees never hide the creatures from the camera.
+        run(server, "execute at " + who + " run fill ~-10 ~20 ~-16 ~10 ~20 ~4 minecraft:smooth_stone");
+        run(server, "execute at " + who + " run summon eternia:rig_test ~-3 ~21 ~");
+        run(server, "execute at " + who + " run summon eternia:graybox_dragon ~3 ~21 ~-6");
         run(server, "gamemode spectator " + who);
-        run(server, "execute as " + who + " at @s run tp @s ^ ^6 ^-4 180 30");
+        run(server, "execute at " + who + " run tp " + who + " ~ ~27 ~9 180 35");
         LOG.info("Eternia smoke: placed creatures in front of {}", who);
     }
 

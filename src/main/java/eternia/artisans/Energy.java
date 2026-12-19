@@ -52,9 +52,8 @@ final class Energy {
         if(!(e.getSource().getEntity() instanceof ServerPlayer p)||!survival(p)||!(e.getEntity() instanceof Mob mob))return;
         if(mob.entityTags().contains("eternia_soul_taken"))return;
         mob.addTag("eternia_soul_taken");
-        // Until native mob souls exist, health supplies the one-time transfer budget.
-        int energy=Math.clamp((int)Math.ceil(mob.getMaxHealth()),1,300);
-        int added=Tao.kill(Meditation.journal(p),energy);
+        // Native creature souls: the killer captures part of the creature's actual Tao, the rest returns to the area.
+        int added=eternia.life.Souls.harvestKill(mob,p);
         Meditation.get(p).setDirty();sync(p);
         if(added>0)Artisans.tell(p,"Absorbed "+added+" Tao"+(Runes.pool(p).current()>Runes.pool(p).max()?" • over-saturation!":""));
     }
@@ -83,9 +82,7 @@ final class Energy {
             }
             poison(p,Tao.current(d)-max,max);
             Tao.settle(d);
-            if(seconds%Tao.GROWTH==0&&max<Tao.CAP&&Tao.current(d)>0&&Tao.current(d)<=Tao.capacity(d.getIntOr("tao",0))){
-                if(max==Tao.capacity(d.getIntOr("tao",0))){d.putInt("tao",max+1);Artisans.tell(p,"Your soul matures • +1 maximum Tao");}
-            }
+            // Passive time-based soul growth removed (Noxys, 18 Dec 2026): capacity grows only from real sources.
             Meditation.get(p).setDirty();
         }
         if(p.tickCount%20==0||!last.containsKey(p))Body.apply(p,d);

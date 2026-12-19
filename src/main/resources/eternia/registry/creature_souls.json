@@ -1,0 +1,25 @@
+{
+  "_comment": "Typical maximum Tao per species. PROVISIONAL placeholders, not canon. Individuals vary around these values (CreatureSoul). Unlisted creatures use 5 x max health.",
+  "typical_tao": {
+    "minecraft:chicken": 15,
+    "minecraft:rabbit": 15,
+    "minecraft:cod": 8,
+    "minecraft:salmon": 8,
+    "minecraft:sheep": 40,
+    "minecraft:pig": 40,
+    "minecraft:cow": 50,
+    "minecraft:horse": 90,
+    "minecraft:wolf": 70,
+    "minecraft:zombie": 100,
+    "minecraft:skeleton": 80,
+    "minecraft:spider": 80,
+    "minecraft:creeper": 90,
+    "minecraft:enderman": 250,
+    "minecraft:blaze": 200,
+    "minecraft:ravager": 600,
+    "minecraft:warden": 4000,
+    "minecraft:wither": 6000,
+    "minecraft:ender_dragon": 10000,
+    "eternia:graybox_dragon": 2500
+  }
+}
