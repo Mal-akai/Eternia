@@ -14,6 +14,9 @@ public final class Creatures {
     public static final DeferredHolder<EntityType<?>, EntityType<RigTest>> RIG_TEST =
         ENTITIES.registerEntityType("rig_test", RigTest::new, MobCategory.CREATURE, b -> b.sized(1.0f, 1.4f));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<GrayboxDragon>> GRAYBOX_DRAGON =
+        ENTITIES.registerEntityType("graybox_dragon", GrayboxDragon::new, MobCategory.CREATURE, b -> b.sized(2.4f, 2.2f));
+
     public Creatures(IEventBus bus) {
         ENTITIES.register(bus);
         bus.addListener(Creatures::attributes);
@@ -22,5 +25,6 @@ public final class Creatures {
 
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(RIG_TEST.get(), RigTest.attributes().build());
+        event.put(GRAYBOX_DRAGON.get(), GrayboxDragon.attributes().build());
     }
 }
