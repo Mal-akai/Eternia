@@ -70,7 +70,7 @@ public final class Souls {
 
     /** Records how a creature came into the world; spawner- and command-made creatures start with a small reserve. */
     private static void spawned(FinalizeSpawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer || event.getEntity().level().isClientSide()) return;
+        if (event.getEntity().level().isClientSide()) return;
         LivingEntity e = event.getEntity();
         if (!e.getData(CREATURE).unborn()) return;
         e.setData(CREATURE, CreatureSoul.roll(typical(e), origin(event.getSpawnType().name()), seed(e)));
