@@ -22,6 +22,7 @@ public final class Smoke {
         LOG.info("Eternia smoke test mode active");
         NeoForge.EVENT_BUS.addListener(Smoke::started);
         NeoForge.EVENT_BUS.addListener(Smoke::tick);
+        NeoForge.EVENT_BUS.addListener(Smoke::joined);
     }
 
     private static void run(MinecraftServer server, String command) {
@@ -37,6 +38,18 @@ public final class Smoke {
         run(e.getServer(), "summon eternia:graybox_dragon ~6 ~1 ~6");
         run(e.getServer(), "save-all flush");
         LOG.info("Eternia smoke: summoned rig_test at spawn");
+    }
+
+    /** When the test player joins: face north, slightly down, and place both creatures in plain view. */
+    private static void joined(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) {
+        var server = e.getEntity().level().getServer();
+        if (server == null) return;
+        String who = e.getEntity().getScoreboardName();
+        run(server, "tp " + who + " ~ ~ ~ 180 25");
+        run(server, "execute as " + who + " at @s run summon eternia:rig_test ^-2 ^ ^5");
+        run(server, "execute as " + who + " at @s run summon eternia:graybox_dragon ^3 ^ ^9");
+        run(server, "time set noon");
+        LOG.info("Eternia smoke: placed creatures in front of {}", who);
     }
 
     private static void tick(ServerTickEvent.Post e) {

@@ -104,3 +104,28 @@ Noxys's priority: art can come later; combat animations must line up with hits.
 - Test `StrikeTest` (12 species): rest-pose pivots exact; server and client hit spheres bit-identical on every tick; each bite moves the jaw and gets a proposed window (e.g. inferno ticks 2–5, light ticks 7–10). `ModelEngineTest` still passes.
 - Still to build (needs Minecraft compile): network message "strike started at tick T", latency catch-up on the client, applying damage against entity boxes, and dragon hitboxes that follow bones so players' hits land where the dragon visibly is.
 - Note: the test models are the Saint's-derived ones (testing only, never shipped). The framework is art-independent.
+
+---
+
+# 2026-12-19 · Claude · Model renderer, placeholder dragon, automatic launch tests
+
+**Model engine in game (GeckoLib replacement).**
+- `eternia.model.Mesh`: bakes cubes into textured quads (Blockbench face layout, mirrored into Minecraft axes, counter-clockwise front faces). `MeshTest` checks winding, normals, UV range and face placement.
+- `eternia.model.Assets`: loads packaged models/animations on both server and client.
+- `eternia.model.client.GeoRenderer`: Minecraft 26.3 renderer (extract → submit custom geometry). One animator per loaded entity; bone matrices copied per frame.
+- `Animator.Layer.speed`: playback speed with rebasing, so speed changes never jump or reverse (needed by Dragonkind's walk cycles).
+
+**Development creatures** (summon only; no spawning, drops or combat):
+- `eternia:rig_test`: debug model with direction-coloured faces (north red, east green, south blue, west yellow, up white, down grey).
+- `eternia:graybox_dragon`: placeholder dragon from `tools/graybox_dragon.py`. 28 bones and all 46 animation names the Dragonkind code uses, with timed strike frames. Original procedural art, to be replaced by final dragon art; bone and animation names are the contract.
+
+**Tools.** `PreviewTool` (test sources) draws any model through the engine offline: side/front/top, any animation over time.
+
+**Automatic launch tests (CI).**
+- `smoke (server)`: boots a dedicated server with Eternia, test hooks summon both creatures. Fails on crash or if startup doesn't finish.
+- `smoke (client)`: opens that world in a real client on a virtual screen (software Vulkan); fails unless the renderer reports drawing both creatures. Screenshots every 20 s are pushed to the `ci-screens` branch.
+- Test hooks (`eternia.dev.Smoke`) are inactive unless the game is launched with `-Psmoke`.
+
+**Known issue found by the launch test:** opening an Eternia world in singleplayer shows Minecraft's "Worlds using Experimental Settings are not supported" prompt once per world, probably because of the custom Dungeon/Labyrinth dimensions. NeoForge remembers the answer per world. Dedicated servers are unaffected. Not fixed yet.
+
+Status: IMPLEMENTED BUT NEEDS PLAYTEST for visuals (face orientation and sign conventions are checked offline and by the launch test, not yet by a person).
