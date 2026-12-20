@@ -1,3 +1,8 @@
+# 2026-12-19 — primordial ancestor dragon data (Aristotle, #27)
+
+- Tuned the two existing native species profiles as a first pass: Light is less offensive, faster, longer-range; Darkness has more aggressive damage/cooldown. Both retain stable IDs/age scaling; Darkness keeps display name, stable `withered` art ID and existing parts. Removed missing external dragonsteel loot from Darkness; provisional vanilla obsidian salvage. Disabled free passive HP regeneration on these two, pending food/paid Light healing. Kept stage HP/spirit/legacy MP/AP fields intact until the shared Tao ledger is reconciled; these are not final lore or stats.
+- Added species behavior and Soul Devouring contract in `docs/ANCESTRAL_DRAGONS.md`. Data-only change: the proposed heal/growth/AI/actual Soul Devouring code belongs to Claude's systems integration; no claim these actions are implemented by JSON. Validated schema, stage count and ranges, ID/part stability, allowed loot namespaces. Build and in-game tests pending.
+
 # Dragonkind inside Eternia, and the shared power layer (branch claude/dragonkind-port)
 
 Author: Claude. Dragonkind now runs inside the one Eternia JAR on Minecraft 26.3. All new numbers are **provisional balance**.
