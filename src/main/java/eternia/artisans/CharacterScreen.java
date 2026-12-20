@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 final class CharacterScreen extends Screen {
-    private static final net.minecraft.client.KeyMapping OPEN=new net.minecraft.client.KeyMapping("key.eternia.character",74,net.minecraft.client.KeyMapping.Category.register(net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia","character")));
+    private static final net.minecraft.client.KeyMapping OPEN=new net.minecraft.client.KeyMapping("key.eternia.character",com.mojang.blaze3d.platform.InputConstants.KEY_J,net.minecraft.client.KeyMapping.Category.register(net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia","character")));
     static void install(net.neoforged.bus.api.IEventBus bus){
         bus.addListener((net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent e)->e.register(OPEN));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(CharacterScreen::keyTick);

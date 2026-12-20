@@ -156,7 +156,8 @@ public final class AtlasScreen extends Screen {
  }
  @Override public boolean keyPressed(net.minecraft.client.input.KeyEvent event){
   int code=event.key();
-  if(code==262||code==263||code==268){go(code==268?-1:code==262?(page+1)%ORDER.length:Math.max(-1,page-1));return true;}
+  int right=com.mojang.blaze3d.platform.InputConstants.KEY_RIGHT,leftKey=com.mojang.blaze3d.platform.InputConstants.KEY_LEFT,home=com.mojang.blaze3d.platform.InputConstants.KEY_HOME;
+  if(code==right||code==leftKey||code==home){go(code==home?-1:code==right?(page+1)%ORDER.length:Math.max(-1,page-1));return true;}
   return super.keyPressed(event);
  }
 }
