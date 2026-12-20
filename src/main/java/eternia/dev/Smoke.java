@@ -67,13 +67,23 @@ public final class Smoke {
             LOG.info("Eternia smoke: skill tree nodes {} , {} points left", eternia.artisans.PlayerPoints.nodes(player), eternia.artisans.PlayerPoints.free(player));
             // Word: the rolled Word, then every verb power once (both forms) so each code path runs.
             LOG.info("Eternia smoke: rolled Word {} (stage {}, capacity {})", eternia.artisans.PlayerWord.key(player), eternia.artisans.PlayerWord.stage(player), eternia.artisans.PlayerWord.capacity(player));
-            int worked = 0;
+            int worked = 0, total = 0;
             for (var power : eternia.word.WordPowers.ALL.values())
-                for (boolean en : new boolean[]{false, true}) {
-                    try { power.cast().apply(player, en); worked++; }
-                    catch (Exception ex) { LOG.error("Eternia smoke: Word power {} failed", power.word(), ex); }
-                }
-            LOG.info("Eternia smoke: ran {} Word power casts without errors out of {}", worked, eternia.word.WordPowers.ALL.size() * 2);
+                for (var ex : power.expressions())
+                    for (boolean en : new boolean[]{false, true}) {
+                        total++;
+                        try { ex.cast().apply(player, en); worked++; }
+                        catch (Exception ex2) { LOG.error("Eternia smoke: Word {} ability {} failed", power.word(), ex.name(), ex2); }
+                    }
+            LOG.info("Eternia smoke: {} Words, ran {} Word ability casts without errors out of {}", eternia.word.WordPowers.ALL.size(), worked, total);
+            // Every Arts ability once.
+            int okA = 0;
+            for (var a : eternia.progress.Abilities.ALL.values()) {
+                try { a.cast().apply(player); okA++; }
+                catch (Exception ex2) { LOG.error("Eternia smoke: ability {} failed", a.id(), ex2); }
+            }
+            LOG.info("Eternia smoke: ran {} Arts abilities without errors out of {}", okA, eternia.progress.Abilities.ALL.size());
+            player.removeAllEffects(); player.setHealth(player.getMaxHealth());
         }
         LOG.info("Eternia smoke: placed creatures in front of {}", who);
     }

@@ -84,6 +84,7 @@ public final class Progress {
             case ProgressAction.CAST -> cast(p, a.slot());
             case ProgressAction.ASSIGN -> assign(p, a.id(), a.slot());
             case ProgressAction.WORD -> eternia.word.Words.speak(p);
+            case ProgressAction.WORD_NEXT -> eternia.word.Words.next(p);
             default -> {}
         }
         sync(p);
@@ -200,7 +201,7 @@ public final class Progress {
         int[] wordCd = eternia.word.Words.cooldown(p);
         PacketDistributor.sendToPlayer(p, new ProgressSync(PlayerPoints.free(p), PlayerPoints.nodes(p), slots, left, total,
             PlayerPoints.stamina(p), PlayerPoints.mana(p), eternia.life.Souls.of(p).current(), PlayerPoints.monarch(p),
-            eternia.word.Words.revealed(p), eternia.artisans.PlayerWord.stage(p), wordCd[0], wordCd[1]));
+            eternia.word.Words.revealed(p), eternia.artisans.PlayerWord.stage(p), wordCd[0], wordCd[1], eternia.word.Words.selectedIndex(p)));
     }
 
     /** Called by the core when training earns points, to show the player the loop working. */

@@ -39,11 +39,26 @@ final class SoulPanel extends Screen {
         g.text(font, stage, x + font.width(s.word()) + 8, y, Codex.CREAM, false);
         y += 13;
         if (power == null) { g.text(font, "This Word has no power yet.", x, y, Codex.MUTED, false); return; }
-        String key = net.minecraft.client.KeyMapping.get("key.eternia.word") == null ? "?" : net.minecraft.client.KeyMapping.get("key.eternia.word").getTranslatedKeyMessage().getString();
-        y = g.textWithWordWrap(font, Component.literal("True Soul: " + power.trueSoul()), x, y, w, Codex.CREAM, false) + 2;
-        boolean en = s.wordStage() >= 2;
-        y = g.textWithWordWrap(font, Component.literal("Enlightened: " + power.enlightened() + (en ? "" : "  (at " + eternia.word.Words.ENLIGHTENED + " Tao)")), x, y, w, en ? Codex.CREAM : 0xff5b6872, false) + 2;
-        g.text(font, "Speak it: " + key + "  ·  " + (en ? power.cost() * 3 / 2 : power.cost()) + " Tao  ·  recharge " + power.cooldownTicks() / 20 + "s", x, y, 0xff9fd0ff, false);
+        String key = keyName("key.eternia.word"), next = keyName("key.eternia.word_next");
+        g.text(font, "Use: " + key + "   Switch: " + next, x, y, 0xff9fd0ff, false); y += 13;
+        int stageNow = s.wordStage();
+        var list = power.expressions();
+        for (int i = 0; i < list.size(); i++) {
+            var ex = list.get(i);
+            boolean open = stageNow >= ex.stage(), sel = i == s.wordSelected();
+            String head = (sel ? "> " : "  ") + ex.name();
+            String tail = open ? eternia.word.Words.cost(ex, stageNow) + " Tao · " + ex.cooldownTicks() / 20 + "s" : "at " + eternia.word.Words.STAGES[ex.stage()];
+            g.text(font, head, x, y, sel ? Codex.GOLD : open ? Codex.CREAM : 0xff5b6872, false);
+            g.text(font, tail, x + w - font.width(tail), y, open ? 0xff9fd0ff : 0xff5b6872, false);
+            y += 10;
+            String about = ex.description() + (stageNow >= 2 && !ex.enlightened().isEmpty() && ex.stage() < 2 ? " Enlightened: " + ex.enlightened() : "");
+            y = g.textWithWordWrap(font, Component.literal(about), x + 8, y, w - 8, open ? 0xff8a9aa6 : 0xff47535c, false) + 4;
+        }
+    }
+
+    private static String keyName(String id) {
+        var k = net.minecraft.client.KeyMapping.get(id);
+        return k == null ? "?" : k.getTranslatedKeyMessage().getString();
     }
 
     private int pool(GuiGraphicsExtractor g, int x, int y, int w, String name, String about, int n, int max, int color) {

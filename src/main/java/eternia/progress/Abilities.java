@@ -90,6 +90,114 @@ public final class Abilities {
         }));
     }
 
+    // Aristotle's batch (#26). Draft IDs are kept as ability ids so Aristotle's tables keep matching.
+    static {
+        add(new Ability("technique_driving_blow", "Driving Blow", "A heavy follow-through strike on the foe in front of you.", Ability.Fuel.STAMINA, 18, 60, p -> {
+            LivingEntity t = target(p, p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE));
+            if (t == null) return false;
+            t.hurtServer(level(p), p.damageSources().playerAttack(p), (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE) + 2f);
+            push(t, p.position(), 0.45, 0.1);
+            sound(p, SoundEvents.ANVIL_LAND, 0.9f, 0.8f);
+            return true;
+        }));
+        add(new Ability("technique_shoulder_drive", "Shoulder Drive", "Drive your shoulder into a close foe and stagger it.", Ability.Fuel.STAMINA, 20, 100, p -> {
+            LivingEntity t = target(p, 3);
+            if (t == null) return false;
+            t.hurtServer(level(p), p.damageSources().playerAttack(p), 2f);
+            push(t, p.position(), 0.9, 0.2);
+            sound(p, SoundEvents.STONE_HIT, 0.9f, 0.9f);
+            return true;
+        }));
+        add(new Ability("technique_sweeping_step", "Sweeping Step", "Step through and cut up to four foes in front of you. Needs a sword or axe.", Ability.Fuel.STAMINA, 30, 160, p -> {
+            var held = p.getMainHandItem();
+            if (!held.is(net.minecraft.tags.ItemTags.SWORDS) && !held.is(net.minecraft.tags.ItemTags.AXES)) return false;
+            Vec3 look = p.getLookAngle().multiply(1, 0, 1).normalize();
+            int hit = 0;
+            for (LivingEntity e : foes(p, 2.5)) {
+                Vec3 d = e.position().subtract(p.position()).multiply(1, 0, 1);
+                if (d.lengthSqr() > 1e-4 && d.normalize().dot(look) < 0.5) continue; // front 120 degrees
+                e.hurtServer(level(p), p.damageSources().playerAttack(p), 4f);
+                push(e, p.position(), 0.3, 0.1);
+                if (++hit >= 4) break;
+            }
+            level(p).sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX() + look.x, p.getY() + 1, p.getZ() + look.z, 1, 0, 0, 0, 0);
+            sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, 1f, 1f);
+            return true;
+        }));
+        add(new Ability("technique_falling_form", "Falling Form", "While falling, drop onto a foe within reach.", Ability.Fuel.STAMINA, 24, 140, p -> {
+            if (p.onGround() || p.fallDistance < 1) return false;
+            LivingEntity t = target(p, p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE) + 1);
+            if (t == null) return false;
+            t.hurtServer(level(p), p.damageSources().playerAttack(p), 6f);
+            push(t, p.position(), 0.3, -0.2);
+            sound(p, SoundEvents.GENERIC_EXPLODE.value(), 0.8f, 1.1f);
+            return true;
+        }));
+        add(new Ability("technique_measured_feint", "Measured Feint", "Feint to throw a close foe off balance (Weakness for 3 seconds).", Ability.Fuel.STAMINA, 15, 140, p -> {
+            LivingEntity t = target(p, 3);
+            if (t == null) return false;
+            t.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 60, 0), p);
+            sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, 0.9f, 1.3f);
+            return true;
+        }));
+        add(bolt("spell_flowbind", "Flowbind", "A stream of water that slows its target.", 22, 100, 14, Element.WATER, 3f, ParticleTypes.SPLASH,
+            SoundEvents.GENERIC_SPLASH, t -> t.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 60, 1))));
+        add(bolt("spell_shard_rise", "Shard Rise", "A shard of stone flung at your target.", 28, 80, 12, Element.EARTH, 7f, ParticleTypes.CRIT,
+            SoundEvents.DEEPSLATE_BREAK, t -> {}));
+        add(bolt("spell_wind_shear", "Wind Shear", "A blade of compressed air that knocks its target back.", 25, 80, 16, Element.WIND, 5f, ParticleTypes.GUST,
+            SoundEvents.ENDER_DRAGON_FLAP, null));
+        add(bolt("spell_rime_pin", "Rime Pin", "A sliver of ice that chills its target.", 25, 120, 12, Element.ICE, 3f, ParticleTypes.SNOWFLAKE,
+            SoundEvents.GLASS_BREAK, t -> t.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 80, 1))));
+        add(bolt("spell_arc_needle", "Arc Needle", "A narrow bolt of lightning that paralyses for a moment.", 32, 100, 18, Element.LIGHTNING, 6f, ParticleTypes.ELECTRIC_SPARK,
+            SoundEvents.TRIDENT_THUNDER.value(), t -> t.addEffect(new MobEffectInstance(Status.PARALYSIS, 20, 0))));
+        add(bolt("spell_bitter_dart", "Bitter Dart", "A toxic sting that poisons its target for 4 seconds.", 30, 160, 12, null, 0f, ParticleTypes.SPORE_BLOSSOM_AIR,
+            SoundEvents.WITHER_SHOOT, t -> t.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 80, 0))));
+        add(bolt("spell_shadow_press", "Shadow Press", "A strike of darkness that blinds its target.", 30, 120, 14, Element.DARKNESS, 6f, ParticleTypes.SMOKE,
+            SoundEvents.WITHER_SHOOT, t -> t.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 40, 0))));
+        add(new Ability("spell_dawn_mend", "Dawn Mend", "Mend your wounds: Regeneration for 6 seconds.", Ability.Fuel.MANA, 35, 240, p -> {
+            if (p.getHealth() >= p.getMaxHealth()) return false;
+            p.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 120, 0));
+            burst(p, ParticleTypes.HAPPY_VILLAGER, 12);
+            sound(p, SoundEvents.AMETHYST_BLOCK_CHIME, 1f, 1.2f);
+            return true;
+        }));
+    }
+
+    /**
+     * A Magika bolt: the first foe in sight takes {@code damage} of {@code element} and, if the hit lands, {@code onHit}.
+     * A null element means no damage (only the effect). A null onHit means a push instead.
+     */
+    static Ability bolt(String id, String name, String desc, int cost, int cooldown, double range, Element element, float damage,
+                        net.minecraft.core.particles.SimpleParticleType trail, net.minecraft.sounds.SoundEvent sfx,
+                        java.util.function.Consumer<LivingEntity> onHit) {
+        return new Ability(id, name, desc, Ability.Fuel.MANA, cost, cooldown, p -> {
+            LivingEntity t = target(p, range);
+            if (t == null) return false;
+            Vec3 eye = p.getEyePosition(), end = t.getBoundingBox().getCenter();
+            for (int i = 1; i <= 12; i++) {
+                Vec3 q = eye.lerp(end, i / 12.0);
+                level(p).sendParticles(trail, q.x, q.y, q.z, 2, 0.05, 0.05, 0.05, 0.01);
+            }
+            sound(p, sfx, 0.7f, 1.2f);
+            boolean landed = true;
+            if (element != null) {
+                var src = p.damageSources().indirectMagic(p, p);
+                Hit.of(src).element(element);
+                landed = t.hurtServer(level(p), src, damage);
+            }
+            if (landed) { if (onHit != null) onHit.accept(t); else push(t, p.position(), 0.6, 0.15); }
+            return true;
+        });
+    }
+
+    /** The foe in the player's line of sight within range, or null if there is none or it may not be hurt. */
+    static LivingEntity target(ServerPlayer p, double range) {
+        LivingEntity t = aimed(p, range);
+        if (t == null || p.isAlliedTo(t) || t instanceof net.minecraft.world.entity.decoration.ArmorStand) return null;
+        if (t instanceof ServerPlayer other && !p.canHarmPlayer(other)) return null;
+        return t;
+    }
+
     static ServerLevel level(ServerPlayer p) { return (ServerLevel) p.level(); }
 
     static void sound(ServerPlayer p, net.minecraft.sounds.SoundEvent s, float volume, float pitch) {

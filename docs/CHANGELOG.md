@@ -1,3 +1,13 @@
+# Words grow into kits, 41 verbs, and 13 more Arts abilities (branch claude/progression)
+
+Author: Claude, for Noxys. All costs, cooldowns and strengths are **provisional balance**.
+
+- **Each Word now gives three abilities** instead of one power: its first two at True Soul and a capstone at Enlightened. Enlightenment also strengthens the first two. The Word key (Z) uses the selected ability; **Next Word ability (B)** switches between them. Each ability has its own Tao cost and recharge. The Codex Soul page lists all three with lock state, cost and recharge.
+- **41 rollable verbs (was 19).** 22 of Aristotle's candidate verbs are promoted to the roll pool: WEAKEN, GUIDE, RELEASE, SEAL, SENSE, ECHO, HEAT, COOL, SHAPE, SHRINK, ABSORB, EMIT, DISPERSE, CORRODE, SPLIT, MARK, DISRUPT, SILENCE, WARD, TEMPER, FORTIFY, RESTORE. Their affinities are provisional and awaiting Aristotle's canon check.
+- **New shared status effects:** Exposed (takes more damage), Shrunk, Corroded (armour loss), Last Stand (cannot drop below 1 health), Foresight (dodges hits), Absorbing (damage turned into Stamina), Echoing (harder blows), Steadfast (no knockback), Doomed (delayed damage), Sanctuary (keeps hostile creatures out).
+- **13 Arts abilities from Aristotle's #26 batch**, each with a node: Driving Blow, Shoulder Drive, Sweeping Step, Falling Form, Measured Feint (Force, deeper in the Force branch), and Flowbind, Shard Rise, Wind Shear, Rime Pin, Arc Needle, Bitter Dart, Shadow Press, Dawn Mend (Magika). The two dragon-only abilities wait for the creature caster. Magika nodes still share the one point ledger for now.
+- Launch test casts every Word ability in both forms and every Arts ability.
+
 # Skill tree, abilities, and the J key fix (branch claude/progression)
 
 Author: Claude. All costs, cooldowns and strengths are **provisional balance**.

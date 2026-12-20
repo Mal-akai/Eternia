@@ -15,7 +15,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 /** Client only: the last state the server sent, the keys, and the ability bar on the HUD. */
 public final class ProgressClient {
     private ProgressClient() {}
-    static volatile ProgressSync state = new ProgressSync(0, List.of(), List.of("", "", ""), List.of(0, 0, 0), List.of(0, 0, 0), 0, 0, 0, false, "", 0, 0, 0);
+    static volatile ProgressSync state = new ProgressSync(0, List.of(), List.of("", "", ""), List.of(0, 0, 0), List.of(0, 0, 0), 0, 0, 0, false, "", 0, 0, 0, -1);
     static long receivedAt;
 
     private static final KeyMapping.Category CATEGORY = eternia.codex.Keys.CATEGORY;
@@ -25,9 +25,10 @@ public final class ProgressClient {
         new KeyMapping("key.eternia.ability_2", com.mojang.blaze3d.platform.InputConstants.KEY_G, CATEGORY),
         new KeyMapping("key.eternia.ability_3", com.mojang.blaze3d.platform.InputConstants.KEY_V, CATEGORY)};
     static final KeyMapping WORD = new KeyMapping("key.eternia.word", com.mojang.blaze3d.platform.InputConstants.KEY_Z, CATEGORY);
+    static final KeyMapping WORD_NEXT = new KeyMapping("key.eternia.word_next", com.mojang.blaze3d.platform.InputConstants.KEY_B, CATEGORY);
 
     static void install(IEventBus bus) {
-        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(TREE); for (var k : CAST) e.register(k); e.register(WORD); });
+        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(TREE); for (var k : CAST) e.register(k); e.register(WORD); e.register(WORD_NEXT); });
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ProgressClient::keys);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ProgressClient::hud);
         if (Boolean.getBoolean("eternia.smoke")) net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(eternia.dev.SmokeClient::tick);
@@ -56,6 +57,7 @@ public final class ProgressClient {
         if (mc.player == null) return;
         while (TREE.consumeClick()) if (mc.gui.screen() == null) eternia.codex.Codex.open(eternia.codex.Codex.ARTS);
         while (WORD.consumeClick()) if (mc.gui.screen() == null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.WORD, "", 0));
+        while (WORD_NEXT.consumeClick()) if (mc.gui.screen() == null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.WORD_NEXT, "", 0));
         for (int i = 0; i < CAST.length; i++)
             while (CAST[i].consumeClick()) if (mc.gui.screen() == null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.CAST, "", i));
     }
@@ -94,7 +96,10 @@ public final class ProgressClient {
             int bx = x + s.slots().size() * 22 + 4;
             g.fill(bx, y, bx + 20, y + 20, 0xcc1d1608);
             g.outline(bx, y, 20, 20, 0xffeac27c);
-            g.centeredText(mc.font, s.word().substring(0, 1), bx + 10, y + 6, 0xffeac27c);
+            var kit = eternia.word.WordPowers.ALL.get(s.word());
+            var sel = kit != null && s.wordSelected() >= 0 && s.wordSelected() < kit.expressions().size() ? kit.expressions().get(s.wordSelected()) : null;
+            g.centeredText(mc.font, (sel != null ? sel.name() : s.word()).substring(0, 1), bx + 10, y + 6, 0xffeac27c);
+            if (sel != null) g.text(mc.font, sel.name(), bx + 24, y + 6, 0xffeac27c, true);
             int left = (int) Math.max(0, s.wordLeft() - elapsed);
             if (s.wordTotal() > 0 && left > 0) g.fill(bx, y + 20 - (int) (20L * left / s.wordTotal()), bx + 20, y + 20, 0xaa000000);
             String key = WORD.getTranslatedKeyMessage().getString();
