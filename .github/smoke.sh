@@ -10,7 +10,7 @@ mkdir -p run
 echo "eula=true" > run/eula.txt   # CI-only test environment; the developer owns Minecraft.
 printf 'online-mode=false\nlevel-seed=eternia\nspawn-protection=0\n' > run/server.properties
 
-show() { grep -E "Mod List|Eternia [0-9]|Done \(|Eternia smoke|FATAL|ERROR|Exception|Caused by|crash report|blocks.png-atlas|Using graphics backend|integrated|quick|Quick|ignored arguments|Setting user|Loading|Preparing|joined|logged in|Saving|Stopping|Screen" "$1" | grep -v DEBUG | cut -c1-220 | head -60; }
+show() { grep -E "Mod List|Eternia [0-9]|Done \(|Eternia smoke|FATAL|ERROR|Exception|Caused by|crash report|blocks.png-atlas|Using graphics backend|integrated|quick|Quick|ignored arguments|Setting user|Loading|Preparing|joined|logged in|Saving|Stopping|Screen" "$1" | grep -v DEBUG | grep -v "Eternia smoke" | cut -c1-220 | head -60; echo "--- Eternia test lines"; grep -E "Eternia smoke|Eternia UI step" "$1" | cut -c1-240; }
 fail() { echo "SMOKE $side FAILED: $1"; grep -v "ALSA lib" "$2" | tail -80 | cut -c1-220; exit 1; }
 check_crash() {
   if [ -n "$(ls run/crash-reports 2>/dev/null)" ]; then echo "CRASH REPORT:"; cat run/crash-reports/* | head -150; exit 1; fi
