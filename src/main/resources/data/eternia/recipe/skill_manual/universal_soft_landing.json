@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:feather",
+    "minecraft:white_wool"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "universal_soft_landing"
+      },
+      "minecraft:custom_name": {
+        "text": "Skill Book: Soft Landing",
+        "color": "gold",
+        "italic": false
+      }
+    }
+  }
+}

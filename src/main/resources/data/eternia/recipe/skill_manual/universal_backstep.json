@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:feather",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "universal_backstep"
+      },
+      "minecraft:custom_name": {
+        "text": "Skill Book: Backstep",
+        "color": "gold",
+        "italic": false
+      }
+    }
+  }
+}

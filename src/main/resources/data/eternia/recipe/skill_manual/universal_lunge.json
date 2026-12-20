@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:rabbit_hide",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "universal_lunge"
+      },
+      "minecraft:custom_name": {
+        "text": "Skill Book: Lunge",
+        "color": "gold",
+        "italic": false
+      }
+    }
+  }
+}

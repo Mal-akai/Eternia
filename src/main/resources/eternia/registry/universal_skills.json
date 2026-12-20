@@ -1,935 +1,449 @@
 {
- "skills": [
-  {
-   "id": "art_whirlwind",
-   "name": "Whirlwind",
-   "desc": "Spin and cut every foe around you.",
-   "fuel": "stamina",
-   "cost": 30,
-   "cd": 8,
-   "target": "area",
-   "theme": "PHYSICAL",
-   "do": [
-    [
-     "damage",
-     5,
-     "NONE",
-     "attack"
-    ],
-    [
-     "push",
-     0.6,
-     0.1
-    ]
-   ],
-   "radius": 4
-  },
-  {
-   "id": "art_lunge",
-   "name": "Lunge",
-   "desc": "Lunge forward and strike.",
-   "fuel": "stamina",
-   "cost": 18,
-   "cd": 4,
-   "target": "self",
-   "theme": "PHYSICAL",
-   "do": [
-    [
-     "dash",
-     2.0,
-     0.2
-    ]
-   ]
-  },
-  {
-   "id": "art_backstep",
-   "name": "Backstep",
-   "desc": "Leap back out of reach.",
-   "fuel": "stamina",
-   "cost": 12,
-   "cd": 3,
-   "target": "self",
-   "theme": "WIND",
-   "do": [
-    [
-     "dash",
-     -1.6,
-     0.4
-    ]
-   ]
-  },
-  {
-   "id": "art_iron_body",
-   "name": "Iron Body",
-   "desc": "Brace your whole body: resistance and steadiness.",
-   "fuel": "stamina",
-   "cost": 25,
-   "cd": 20,
-   "target": "self",
-   "theme": "EARTH",
-   "do": [
-    [
-     "self",
-     "minecraft:resistance",
-     8,
-     1
-    ],
-    [
-     "self",
-     "eternia:steadfast",
-     8,
-     0
-    ]
-   ],
-   "stamina": 60
-  },
-  {
-   "id": "art_battle_cry",
-   "name": "Battle Cry",
-   "desc": "Shout to strengthen yourself and allies.",
-   "fuel": "stamina",
-   "cost": 25,
-   "cd": 30,
-   "target": "allies",
-   "theme": "SOUND",
-   "do": [
-    [
-     "effect",
-     "minecraft:strength",
-     12,
-     0
-    ]
-   ],
-   "radius": 10
-  },
-  {
-   "id": "art_intimidate",
-   "name": "Intimidate",
-   "desc": "Your presence makes foes near you hesitate.",
-   "fuel": "stamina",
-   "cost": 20,
-   "cd": 25,
-   "target": "area",
-   "theme": "DARK",
-   "do": [
-    [
-     "effect",
-     "minecraft:weakness",
-     8,
-     0
-    ],
-    [
-     "effect",
-     "minecraft:slowness",
-     3,
-     0
-    ]
-   ],
-   "radius": 8
-  },
-  {
-   "id": "art_cleave",
-   "name": "Cleave",
-   "desc": "A wide cleave through foes in front of you.",
-   "fuel": "stamina",
-   "cost": 25,
-   "cd": 6,
-   "target": "cone",
-   "theme": "PHYSICAL",
-   "do": [
-    [
-     "damage",
-     6,
-     "NONE",
-     "attack"
-    ]
-   ],
-   "radius": 4
-  },
-  {
-   "id": "art_rising_strike",
-   "name": "Rising Strike",
-   "desc": "An uppercut that throws your target into the air.",
-   "fuel": "stamina",
-   "cost": 22,
-   "cd": 8,
-   "target": "aimed",
-   "theme": "PHYSICAL",
-   "do": [
-    [
-     "damage",
-     4,
-     "NONE",
-     "attack"
-    ],
-    [
-     "lift",
-     0.9
-    ]
-   ],
-   "range": 5
-  },
-  {
-   "id": "art_skull_bash",
-   "name": "Skull Bash",
-   "desc": "A heavy blow that stuns your target.",
-   "fuel": "stamina",
-   "cost": 25,
-   "cd": 12,
-   "target": "aimed",
-   "theme": "PHYSICAL",
-   "do": [
-    [
-     "damage",
-     4,
-     "NONE",
-     "attack"
-    ],
-    [
-     "effect",
-     "eternia:paralysis",
-     1,
-     0
-    ]
-   ],
-   "stamina": 80,
-   "range": 4
-  },
-  {
-   "id": "art_adrenaline",
-   "name": "Adrenaline",
-   "desc": "A rush of adrenaline: speed and Stamina.",
-   "fuel": "stamina",
-   "cost": 10,
-   "cd": 40,
-   "target": "self",
-   "theme": "PHYSICAL",
-   "do": [
-    [
-     "self",
-     "minecraft:speed",
-     10,
-     1
-    ],
-    [
-     "stamina",
-     30
-    ]
-   ]
-  },
-  {
-   "id": "art_leap",
-   "name": "Great Leap",
-   "desc": "Leap high into the air.",
-   "fuel": "stamina",
-   "cost": 15,
-   "cd": 6,
-   "target": "self",
-   "theme": "WIND",
-   "do": [
-    [
-     "dash",
-     0.6,
-     1.1
-    ],
-    [
-     "self",
-     "minecraft:slow_falling",
-     3,
-     0
-    ]
-   ]
-  },
-  {
-   "id": "art_ground_pound",
-   "name": "Ground Pound",
-   "desc": "Slam the ground and stagger foes around you.",
-   "fuel": "stamina",
-   "cost": 30,
-   "cd": 12,
-   "target": "area",
-   "theme": "EARTH",
-   "do": [
-    [
-     "damage",
-     6,
-     "EARTH"
-    ],
-    [
-     "effect",
-     "minecraft:slowness",
-     3,
-     1
-    ],
-    [
-     "lift",
-     0.4
-    ]
-   ],
-   "stamina": 80,
-   "radius": 5
-  },
-  {
-   "id": "art_second_skin",
-   "name": "Second Skin",
-   "desc": "Toughen your skin: a layer of absorption.",
-   "fuel": "stamina",
-   "cost": 20,
-   "cd": 30,
-   "target": "self",
-   "theme": "EARTH",
-   "do": [
-    [
-     "shield",
-     6
-    ]
-   ]
-  },
-  {
-   "id": "art_hamstring",
-   "name": "Hamstring",
-   "desc": "Cut your target's legs: it slows badly.",
-   "fuel": "stamina",
-   "cost": 18,
-   "cd": 10,
-   "target": "aimed",
-   "theme": "PHYSICAL",
-   "do": [
-    [
-     "damage",
-     3,
-     "NONE",
-     "attack"
-    ],
-    [
-     "effect",
-     "minecraft:slowness",
-     6,
-     2
-    ]
-   ],
-   "range": 5
-  },
-  {
-   "id": "art_last_stand",
-   "name": "Last Stand",
-   "desc": "Refuse to fall.",
-   "fuel": "stamina",
-   "cost": 40,
-   "cd": 120,
-   "target": "self",
-   "theme": "PHYSICAL",
-   "do": [
-    [
-     "self",
-     "eternia:last_stand",
-     10,
-     0
-    ],
-    [
-     "selfheal",
-     4
-    ]
-   ],
-   "stamina": 120
-  },
-  {
-   "id": "art_meditate",
-   "name": "Meditate",
-   "desc": "Steady your breath: heal and restore Stamina.",
-   "fuel": "stamina",
-   "cost": 0,
-   "cd": 60,
-   "target": "self",
-   "theme": "TAO",
-   "do": [
-    [
-     "selfheal",
-     6
-    ],
-    [
-     "stamina",
-     40
-    ],
-    [
-     "self",
-     "minecraft:slowness",
-     3,
-     3
-    ]
-   ]
-  },
-  {
-   "id": "spell_fire_bolt",
-   "name": "Fire Bolt",
-   "desc": "A bolt of fire.",
-   "fuel": "mana",
-   "cost": 20,
-   "cd": 4,
-   "target": "aimed",
-   "theme": "FIRE",
-   "do": [
-    [
-     "damage",
-     6,
-     "FIRE"
-    ],
-    [
-     "fire",
-     3
-    ]
-   ],
-   "mana": 20
-  },
-  {
-   "id": "spell_ice_lance",
-   "name": "Ice Lance",
-   "desc": "A lance of ice that slows.",
-   "fuel": "mana",
-   "cost": 22,
-   "cd": 5,
-   "target": "aimed",
-   "theme": "ICE",
-   "do": [
-    [
-     "damage",
-     6,
-     "ICE"
-    ],
-    [
-     "effect",
-     "minecraft:slowness",
-     4,
-     1
-    ]
-   ],
-   "mana": 20
-  },
-  {
-   "id": "spell_lightning_bolt",
-   "name": "Lightning Bolt",
-   "desc": "A bolt of lightning that stuns for a moment.",
-   "fuel": "mana",
-   "cost": 28,
-   "cd": 6,
-   "target": "aimed",
-   "theme": "LIGHTNING",
-   "do": [
-    [
-     "damage",
-     8,
-     "LIGHTNING"
-    ],
-    [
-     "effect",
-     "eternia:paralysis",
-     1,
-     0
-    ]
-   ],
-   "mana": 40,
-   "range": 24
-  },
-  {
-   "id": "spell_water_jet",
-   "name": "Water Jet",
-   "desc": "A jet of water that knocks back.",
-   "fuel": "mana",
-   "cost": 18,
-   "cd": 4,
-   "target": "aimed",
-   "theme": "WATER",
-   "do": [
-    [
-     "damage",
-     4,
-     "WATER"
-    ],
-    [
-     "push",
-     1.4,
-     0.2
-    ]
-   ],
-   "mana": 20
-  },
-  {
-   "id": "spell_stone_bullet",
-   "name": "Stone Bullet",
-   "desc": "A bullet of stone.",
-   "fuel": "mana",
-   "cost": 18,
-   "cd": 3,
-   "target": "aimed",
-   "theme": "EARTH",
-   "do": [
-    [
-     "damage",
-     6,
-     "EARTH"
-    ]
-   ],
-   "mana": 20
-  },
-  {
-   "id": "spell_wind_cutter",
-   "name": "Wind Cutter",
-   "desc": "Blades of wind in front of you.",
-   "fuel": "mana",
-   "cost": 25,
-   "cd": 6,
-   "target": "cone",
-   "theme": "WIND",
-   "do": [
-    [
-     "damage",
-     5,
-     "WIND"
-    ],
-    [
-     "push",
-     0.8,
-     0.2
-    ]
-   ],
-   "mana": 30,
-   "radius": 6
-  },
-  {
-   "id": "spell_flame_wall",
-   "name": "Flame Burst",
-   "desc": "Fire bursts around you.",
-   "fuel": "mana",
-   "cost": 35,
-   "cd": 12,
-   "target": "area",
-   "theme": "FIRE",
-   "do": [
-    [
-     "damage",
-     7,
-     "FIRE"
-    ],
-    [
-     "fire",
-     4
-    ]
-   ],
-   "mana": 60,
-   "radius": 5
-  },
-  {
-   "id": "spell_frost_nova",
-   "name": "Frost Nova",
-   "desc": "Frost bursts around you and freezes foes.",
-   "fuel": "mana",
-   "cost": 35,
-   "cd": 15,
-   "target": "area",
-   "theme": "ICE",
-   "do": [
-    [
-     "damage",
-     5,
-     "ICE"
-    ],
-    [
-     "freeze",
-     3
-    ],
-    [
-     "effect",
-     "minecraft:slowness",
-     4,
-     2
-    ]
-   ],
-   "mana": 60,
-   "radius": 5
-  },
-  {
-   "id": "spell_holy_light",
-   "name": "Holy Light",
-   "desc": "Light that heals you and allies.",
-   "fuel": "mana",
-   "cost": 30,
-   "cd": 12,
-   "target": "allies",
-   "theme": "LIGHT",
-   "do": [
-    [
-     "heal",
-     8
-    ]
-   ],
-   "mana": 40,
-   "radius": 8
-  },
-  {
-   "id": "spell_shadow_bind",
-   "name": "Shadow Bind",
-   "desc": "Shadows bind your target.",
-   "fuel": "mana",
-   "cost": 25,
-   "cd": 10,
-   "target": "aimed",
-   "theme": "DARK",
-   "do": [
-    [
-     "effect",
-     "minecraft:slowness",
-     5,
-     3
-    ],
-    [
-     "effect",
-     "minecraft:blindness",
-     2,
-     0
-    ]
-   ],
-   "mana": 40
-  },
-  {
-   "id": "spell_barrier",
-   "name": "Barrier",
-   "desc": "A magic barrier around you.",
-   "fuel": "mana",
-   "cost": 30,
-   "cd": 20,
-   "target": "self",
-   "theme": "TAO",
-   "do": [
-    [
-     "self",
-     "eternia:magic_barrier",
-     10,
-     1
-    ],
-    [
-     "shield",
-     4
-    ]
-   ],
-   "mana": 40
-  },
-  {
-   "id": "spell_blink",
-   "name": "Blink",
-   "desc": "Teleport a short distance where you look.",
-   "fuel": "mana",
-   "cost": 25,
-   "cd": 6,
-   "target": "self",
-   "theme": "TAO",
-   "do": [
-    [
-     "blink",
-     10
-    ]
-   ],
-   "mana": 50
-  },
-  {
-   "id": "spell_haste",
-   "name": "Haste",
-   "desc": "Quicken your body with mana.",
-   "fuel": "mana",
-   "cost": 20,
-   "cd": 30,
-   "target": "self",
-   "theme": "LIGHTNING",
-   "do": [
-    [
-     "self",
-     "minecraft:speed",
-     15,
-     1
-    ],
-    [
-     "self",
-     "minecraft:haste",
-     15,
-     1
-    ]
-   ],
-   "mana": 30
-  },
-  {
-   "id": "spell_cure",
-   "name": "Cure",
-   "desc": "Remove harmful effects.",
-   "fuel": "mana",
-   "cost": 15,
-   "cd": 15,
-   "target": "self",
-   "theme": "NATURE",
-   "do": [
-    [
-     "cleanse"
-    ],
-    [
-     "selfheal",
-     2
-    ]
-   ],
-   "mana": 20
-  },
-  {
-   "id": "spell_gravity",
-   "name": "Gravity",
-   "desc": "Heavy gravity pins foes around your target.",
-   "fuel": "mana",
-   "cost": 40,
-   "cd": 15,
-   "target": "aimed_area",
-   "theme": "DARK",
-   "do": [
-    [
-     "lift",
-     -1.2
-    ],
-    [
-     "effect",
-     "minecraft:slowness",
-     5,
-     3
-    ],
-    [
-     "damage",
-     6,
-     "EARTH"
-    ]
-   ],
-   "mana": 80,
-   "radius": 4
-  },
-  {
-   "id": "spell_chain_lightning",
-   "name": "Chain Lightning",
-   "desc": "Lightning leaps between foes around you.",
-   "fuel": "mana",
-   "cost": 45,
-   "cd": 15,
-   "target": "area",
-   "theme": "LIGHTNING",
-   "do": [
-    [
-     "damage",
-     9,
-     "LIGHTNING"
-    ],
-    [
-     "effect",
-     "eternia:paralysis",
-     1,
-     0
-    ]
-   ],
-   "mana": 100,
-   "radius": 8
-  },
-  {
-   "id": "spell_meteor",
-   "name": "Meteor",
-   "desc": "A meteor falls on your target.",
-   "fuel": "mana",
-   "cost": 80,
-   "cd": 40,
-   "target": "aimed_area",
-   "theme": "FIRE",
-   "do": [
-    [
-     "damage",
-     18,
-     "FIRE"
-    ],
-    [
-     "fire",
-     6
-    ],
-    [
-     "push",
-     1.4,
-     0.8
-    ]
-   ],
-   "mana": 200,
-   "radius": 5,
-   "range": 30
-  },
-  {
-   "id": "spell_blizzard",
-   "name": "Blizzard",
-   "desc": "A blizzard around you.",
-   "fuel": "mana",
-   "cost": 70,
-   "cd": 40,
-   "target": "area",
-   "theme": "ICE",
-   "do": [
-    [
-     "damage",
-     10,
-     "ICE"
-    ],
-    [
-     "freeze",
-     6
-    ],
-    [
-     "effect",
-     "minecraft:slowness",
-     8,
-     3
-    ]
-   ],
-   "mana": 200,
-   "radius": 9
-  },
-  {
-   "id": "spell_heat_sense",
-   "name": "Heat Sense",
-   "desc": "Sense warm bodies through walls.",
-   "fuel": "mana",
-   "cost": 10,
-   "cd": 15,
-   "target": "area",
-   "theme": "FIRE",
-   "do": [
-    [
-     "effect",
-     "minecraft:glowing",
-     20,
-     0
-    ]
-   ],
-   "mana": 20,
-   "radius": 32
-  },
-  {
-   "id": "spell_danger_sense",
-   "name": "Danger Sense",
-   "desc": "Sense danger before it comes: Foresight.",
-   "fuel": "mana",
-   "cost": 15,
-   "cd": 30,
-   "target": "self",
-   "theme": "TAO",
-   "do": [
-    [
-     "self",
-     "eternia:foresight",
-     15,
-     0
-    ]
-   ],
-   "mana": 30
-  },
-  {
-   "id": "spell_night_eye",
-   "name": "Night Eye",
-   "desc": "See in the dark.",
-   "fuel": "mana",
-   "cost": 5,
-   "cd": 30,
-   "target": "self",
-   "theme": "DARK",
-   "do": [
-    [
-     "self",
-     "minecraft:night_vision",
-     120,
-     0
-    ]
-   ],
-   "mana": 10
-  },
-  {
-   "id": "spell_water_walk",
-   "name": "Aquatic Grace",
-   "desc": "Breathe and swim freely.",
-   "fuel": "mana",
-   "cost": 10,
-   "cd": 30,
-   "target": "self",
-   "theme": "WATER",
-   "do": [
-    [
-     "self",
-     "minecraft:water_breathing",
-     90,
-     0
-    ],
-    [
-     "self",
-     "minecraft:dolphins_grace",
-     30,
-     0
-    ]
-   ],
-   "mana": 20
-  },
-  {
-   "id": "spell_feather_fall",
-   "name": "Feather Fall",
-   "desc": "Fall like a feather.",
-   "fuel": "mana",
-   "cost": 8,
-   "cd": 10,
-   "target": "self",
-   "theme": "WIND",
-   "do": [
-    [
-     "self",
-     "minecraft:slow_falling",
-     15,
-     0
-    ]
-   ],
-   "mana": 10
-  },
-  {
-   "id": "spell_poison_cloud",
-   "name": "Poison Mist",
-   "desc": "A toxic mist around you.",
-   "fuel": "mana",
-   "cost": 30,
-   "cd": 15,
-   "target": "area",
-   "theme": "NATURE",
-   "do": [
-    [
-     "effect",
-     "minecraft:poison",
-     6,
-     1
-    ]
-   ],
-   "mana": 40,
-   "radius": 6
-  },
-  {
-   "id": "spell_soul_drain",
-   "name": "Soul Drain",
-   "desc": "Drain life from your target.",
-   "fuel": "mana",
-   "cost": 30,
-   "cd": 10,
-   "target": "aimed",
-   "theme": "DARK",
-   "do": [
-    [
-     "damage",
-     6,
-     "DARKNESS"
-    ],
-    [
-     "selfheal",
-     4
-    ]
-   ],
-   "mana": 60
-  }
- ]
+  "skills": [
+    {
+      "id": "universal_braced_guard",
+      "name": "Braced Guard",
+      "desc": "Brace your stance before taking a hit.",
+      "fuel": "STAMINA",
+      "cost": 12,
+      "cd": 12,
+      "stamina": 20,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "effect",
+          "minecraft:resistance",
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "universal_lunge",
+      "name": "Lunge",
+      "desc": "Close a short distance with a forward step.",
+      "fuel": "STAMINA",
+      "cost": 10,
+      "cd": 6,
+      "stamina": 20,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "dash",
+          1.2,
+          0.15
+        ]
+      ]
+    },
+    {
+      "id": "universal_palm_strike",
+      "name": "Palm Strike",
+      "desc": "A short-range strike to drive a foe away.",
+      "fuel": "STAMINA",
+      "cost": 14,
+      "cd": 8,
+      "stamina": 25,
+      "target": "aimed",
+      "range": 3,
+      "radius": 3,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "damage",
+          3,
+          "NONE"
+        ],
+        [
+          "push",
+          1,
+          0.15
+        ]
+      ]
+    },
+    {
+      "id": "universal_leg_hook",
+      "name": "Leg Hook",
+      "desc": "Disrupt a nearby enemy's footing.",
+      "fuel": "STAMINA",
+      "cost": 12,
+      "cd": 10,
+      "stamina": 25,
+      "target": "aimed",
+      "range": 3,
+      "radius": 3,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "damage",
+          2,
+          "NONE"
+        ],
+        [
+          "effect",
+          "minecraft:slowness",
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "universal_broad_sweep",
+      "name": "Broad Sweep",
+      "desc": "Push away nearby non-allied living creatures.",
+      "fuel": "STAMINA",
+      "cost": 20,
+      "cd": 14,
+      "stamina": 40,
+      "target": "area",
+      "range": 3,
+      "radius": 3,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "damage",
+          3,
+          "NONE"
+        ],
+        [
+          "push",
+          0.8,
+          0.15
+        ]
+      ]
+    },
+    {
+      "id": "universal_backstep",
+      "name": "Backstep",
+      "desc": "Retreat quickly without turning around.",
+      "fuel": "STAMINA",
+      "cost": 8,
+      "cd": 5,
+      "stamina": 15,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "dash",
+          -0.9,
+          0.15
+        ]
+      ]
+    },
+    {
+      "id": "universal_quickfoot",
+      "name": "Quickfoot",
+      "desc": "Accelerate briefly for repositioning.",
+      "fuel": "STAMINA",
+      "cost": 10,
+      "cd": 12,
+      "stamina": 20,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "effect",
+          "minecraft:speed",
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "universal_leaping_step",
+      "name": "Leaping Step",
+      "desc": "Train a controlled leap.",
+      "fuel": "STAMINA",
+      "cost": 12,
+      "cd": 10,
+      "stamina": 25,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "effect",
+          "minecraft:jump_boost",
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "universal_stone_breath",
+      "name": "Stone Breath",
+      "desc": "Control your breathing and steady your stance.",
+      "fuel": "STAMINA",
+      "cost": 15,
+      "cd": 20,
+      "stamina": 30,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "effect",
+          "minecraft:resistance",
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "universal_patient_hands",
+      "name": "Patient Hands",
+      "desc": "Focus your movements while working.",
+      "fuel": "STAMINA",
+      "cost": 14,
+      "cd": 25,
+      "stamina": 30,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "effect",
+          "minecraft:haste",
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "universal_enduring_stride",
+      "name": "Enduring Stride",
+      "desc": "Maintain a measured pace over difficult ground.",
+      "fuel": "STAMINA",
+      "cost": 18,
+      "cd": 30,
+      "stamina": 35,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "effect",
+          "minecraft:speed",
+          10,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "universal_shield_advance",
+      "name": "Shield Advance",
+      "desc": "Advance while briefly braced.",
+      "fuel": "STAMINA",
+      "cost": 22,
+      "cd": 16,
+      "stamina": 40,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "effect",
+          "minecraft:resistance",
+          3,
+          0
+        ],
+        [
+          "dash",
+          0.7,
+          0.15
+        ]
+      ]
+    },
+    {
+      "id": "universal_measured_counter",
+      "name": "Measured Counter",
+      "desc": "A practiced hit that weakens an opponent's next attack.",
+      "fuel": "STAMINA",
+      "cost": 16,
+      "cd": 14,
+      "stamina": 35,
+      "target": "aimed",
+      "range": 3,
+      "radius": 3,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "damage",
+          4,
+          "NONE"
+        ],
+        [
+          "effect",
+          "minecraft:weakness",
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "universal_hammer_palm",
+      "name": "Hammer Palm",
+      "desc": "A concentrated unarmed blow.",
+      "fuel": "STAMINA",
+      "cost": 24,
+      "cd": 16,
+      "stamina": 45,
+      "target": "aimed",
+      "range": 3,
+      "radius": 3,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "damage",
+          6,
+          "NONE"
+        ],
+        [
+          "push",
+          0.65,
+          0.15
+        ]
+      ]
+    },
+    {
+      "id": "universal_soft_landing",
+      "name": "Soft Landing",
+      "desc": "Practice absorbing the impact of a fall.",
+      "fuel": "STAMINA",
+      "cost": 18,
+      "cd": 18,
+      "stamina": 30,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "effect",
+          "minecraft:slow_falling",
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "universal_heat_sense",
+      "name": "Presence Sense",
+      "desc": "Highlight nearby non-allied living creatures.",
+      "fuel": "MANA",
+      "cost": 14,
+      "cd": 15,
+      "mana": 30,
+      "target": "area",
+      "range": 8,
+      "radius": 8,
+      "theme": "LIGHT",
+      "do": [
+        [
+          "effect",
+          "minecraft:glowing",
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "universal_danger_sense",
+      "name": "Wide Scan",
+      "desc": "Reveal non-allied living creatures within twelve blocks.",
+      "fuel": "MANA",
+      "cost": 18,
+      "cd": 20,
+      "mana": 40,
+      "target": "area",
+      "range": 12,
+      "radius": 12,
+      "theme": "LIGHT",
+      "do": [
+        [
+          "effect",
+          "minecraft:glowing",
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "universal_echo_sense",
+      "name": "Echo Sense",
+      "desc": "Send a short directional pulse that highlights living creatures ahead.",
+      "fuel": "MANA",
+      "cost": 16,
+      "cd": 16,
+      "mana": 35,
+      "target": "cone",
+      "range": 10,
+      "radius": 10,
+      "theme": "SOUND",
+      "do": [
+        [
+          "effect",
+          "minecraft:glowing",
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "universal_night_sense",
+      "name": "Night Sense",
+      "desc": "Use trained magical perception in darkness.",
+      "fuel": "MANA",
+      "cost": 12,
+      "cd": 20,
+      "mana": 25,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "LIGHT",
+      "do": [
+        [
+          "effect",
+          "minecraft:night_vision",
+          11,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "universal_residue_sense",
+      "name": "Distant Sense",
+      "desc": "Reveal the living creature you are looking toward.",
+      "fuel": "MANA",
+      "cost": 25,
+      "cd": 24,
+      "mana": 50,
+      "target": "aimed",
+      "range": 24,
+      "radius": 24,
+      "theme": "LIGHT",
+      "do": [
+        [
+          "effect",
+          "minecraft:glowing",
+          12,
+          0
+        ]
+      ]
+    }
+  ]
 }

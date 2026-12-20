@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:shield",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "universal_shield_advance"
+      },
+      "minecraft:custom_name": {
+        "text": "Skill Book: Shield Advance",
+        "color": "gold",
+        "italic": false
+      }
+    }
+  }
+}

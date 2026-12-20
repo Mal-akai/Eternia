@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:flint",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "universal_measured_counter"
+      },
+      "minecraft:custom_name": {
+        "text": "Skill Book: Measured Counter",
+        "color": "gold",
+        "italic": false
+      }
+    }
+  }
+}
