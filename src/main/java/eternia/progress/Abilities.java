@@ -163,6 +163,8 @@ public final class Abilities {
         }));
     }
 
+    static { ExtraArts.register(ALL); }
+
     /**
      * A Magika bolt: the first foe in sight takes {@code damage} of {@code element} and, if the hit lands, {@code onHit}.
      * A null element means no damage (only the effect). A null onHit means a push instead.

@@ -147,6 +147,7 @@ public final class Progress {
         if (!ability.cast().apply(p)) return;
         pay(p, ability);
         mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
+        AbilityVfx.play(p, ability.id());
     }
 
     static boolean canPay(ServerPlayer p, Ability a) {
