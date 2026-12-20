@@ -20,15 +20,15 @@ final class Kit {
     static Identifier key(String path) { return Identifier.fromNamespaceAndPath(Dragonkind.ID, path); }
 
     /**
-     * Dragon armor material. Worn look: vanilla netherite (heavy) or diamond (light) until original dragon armor
-     * art exists. Repairs with the item tag {@code eternia:dragon_repair/<id>}.
+     * Dragon armor material. Original species- and weight-specific native equipment textures.
+     * Repairs with the local dragon scale tag {@code eternia_dragonkind:dragon_repair/<id>}.
      */
     static ArmorMaterial armor(String id, int helmet, int chest, int legs, int boots, float toughness, float knockback, boolean heavy) {
         return new ArmorMaterial(37, Map.of(ArmorType.HELMET, helmet, ArmorType.CHESTPLATE, chest,
             ArmorType.LEGGINGS, legs, ArmorType.BOOTS, boots, ArmorType.BODY, chest), 25,
             SoundEvents.ARMOR_EQUIP_NETHERITE, toughness, knockback,
             TagKey.create(Registries.ITEM, key("dragon_repair/" + id)),
-            heavy ? EquipmentAssets.NETHERITE : EquipmentAssets.DIAMOND);
+            net.minecraft.resources.ResourceKey.create(EquipmentAssets.ROOT_ID, key("dragon_armor/" + id)));
     }
 
     /** Base melee stats in the old netherite-tier style: damage includes the tier's +4 bonus. */

@@ -93,6 +93,18 @@ Author: Claude. All costs, cooldowns and strengths are **provisional balance**.
 
 # Prototype Word verb correction (aristotle/word-verbs)
 - Converted BREATH→BREATHE, MOTION→PROPEL, REVELATION→UNCOVER, STILLNESS→STILL, MUSIC→RESONATE (Noxys-approved RESONATE), leaving confirmed named/historical Word records unchanged. All seven rollable IDs, native links, affinities and fuel rules preserved. Old keys remain read aliases for journals and runes; server player journals canonicalize without reroll. Disabled RESONATE candidate 1021 is folded into canonical ID 6 and reserved as a numeric read alias; no duplicate roll. Added tests for old names, hidden/revealed identity, old numeric alias and native affinity. No new abilities/authority granted.
+# 2026-12-19 — Dragonkind survival armory and original worn armor (Aristotle)
+
+- Added 150 native shaped recipes and recipe-book unlocks: 72 armor pieces, 54 weapons, 6 shields, 6 talismans, 6 lenses, 6 brooches. Native scales/parts and vanilla reinforcement materials only. Existing 12 wing recipes, items, appearance in inventory, stats, behavior and IDs untouched.
+- Original 18 equipment profiles and 36 original RGBA pixel atlases matching six dragon species and three armor weights; native humanoid and leggings layers. Existing armor material now selects correct equipment asset instead of vanilla diamond/netherite. 18 native species scale repair tags.
+- Provisional art and recipe costs. Static checks passed on noncolliding shaped recipes (including mirrors), registered item IDs, advancement trigger ingredients/rewards, matching texture paths, transparency and repair tags. Real wear rendering, crafting and repair need client/server gameplay testing. Generator and preview included.
+
+# Original Dragonkind creature art (branch aristotle/dragon-model-art)
+
+- Replaces the shared graybox art on all twelve built-in Dragonkind species with original plated, crested and streamlined meshes and dedicated pixel textures.
+- Native synced species selection, preserved 28-bone skeleton/animation clips, safe unknown-art fallback. No health, behavior, loot, stat, progression or species changes.
+- Original recessed side eyes, articulated ribbed cutout wings, claws, horns, scutes and tail silhouettes. Age scale remains; rare/female and individual age-stage models await another pass.
+- Includes reproducible generator, static validation and offline model preview; live in-game visual verification remains necessary.
 
 # Dragonkind inside Eternia, and the shared power layer (branch claude/dragonkind-port)
 
@@ -265,3 +277,9 @@ Approved by Noxys (18 Dec 2026): remove time-based growth; repeated kills of the
 **Known issue found by the launch test:** opening an Eternia world in singleplayer shows Minecraft's "Worlds using Experimental Settings are not supported" prompt once per world, probably because of the custom Dungeon/Labyrinth dimensions. NeoForge remembers the answer per world. Dedicated servers are unaffected. Not fixed yet.
 
 Status: IMPLEMENTED BUT NEEDS PLAYTEST for visuals (face orientation and sign conventions are checked offline and by the launch test, not yet by a person).
+
+# Original Dragonkind gear art (branch aristotle/dragon-gear-art, 19 Dec 2026)
+
+Author: Aristotle. 73 original held gear models for the ported item IDs, 12 original paletted atlases, 12 interim worn glider textures/equipment assets plus 12 WingRig atlas textures. Existing GUI model payloads unchanged. DragonWings binds the chest-slot equipment asset; no flight, combat, recipe or balance changes. See docs/art/DRAGON_GEAR.md and the offline preview. Local validation 73/73 existing GUI models preserved, all generated references and UV bounds checked; 26.3 CI/equip test pending. Full WingRig render-layer restoration is separate Claude integration work.
+
+- Creative inventory: expose all registered Dragonkind weapons, armor, shields and talismans (not just wings and parts), preserve operator egg policy. First CI identified missing Equippable package import; corrected to the current equipment namespace.

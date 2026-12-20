@@ -57,7 +57,8 @@ final class Engine {
             .title(Component.literal("Eternia • Dragonkind"))
             .icon(()->new ItemStack(eggs.values().iterator().next().get()))
             .displayItems((params,out)->{
-                for(String affinity:TYPES) materials.forEach(m->{var item=m.get();String path=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath();if(path.startsWith(affinity+"_")&&(item instanceof DragonWings || isDragonPart(item)))out.accept(item);});
+                for(String affinity:TYPES) materials.forEach(m->{var item=m.get();String path=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath();if(path.startsWith(affinity+"_"))out.accept(item);});
+                relics.forEach(relic->out.accept(relic.get()));
                 if(params.hasPermissions()) eggs.values().forEach(e->out.accept(e.get()));
             }).build());
         ITEMS.register(bus); TABS.register(bus);
