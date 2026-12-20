@@ -35,7 +35,7 @@ public final class PlayerWord {
      */
     public static String reroll(ServerPlayer p) {
         var db = Meditation.get(p); var d = Meditation.journal(p);
-        var taken = new java.util.HashSet<>(Soul.claimed(db.players));
+        var taken = new java.util.HashSet<>(db.claimedWords());
         taken.add(key(p));
         d.remove("word"); d.remove("wordKnown");
         var s = Soul.assign(d, taken);

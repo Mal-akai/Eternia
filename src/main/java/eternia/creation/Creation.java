@@ -112,6 +112,6 @@ public final class Creation {
         var item = BuiltInRegistries.ITEM.getOptional(Identifier.parse(parts[0])).orElse(null);
         if (item == null) return;
         var stack = new ItemStack(item, parts.length > 1 ? Integer.parseInt(parts[1]) : 1);
-        if (!p.getInventory().add(stack)) p.drop(stack, false);
+        if (!p.getInventory().add(stack)) p.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
     }
 }
