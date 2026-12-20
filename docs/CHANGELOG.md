@@ -1,3 +1,13 @@
+# Tao techniques, Tao elements, a hidden Character page before Systemus (branch claude/progression)
+
+Author: Claude, from GOD/Noxys's Tao, Nth, Magika and element rules (saved in `docs/lore/Tao_Nth_Magika_Elements.md`). PROVISIONAL balance.
+
+- **Character page hidden until Systemus returns** (no Physical Points or Magikas exist before then). J opens the Soul page instead.
+- **Soul Tree grows to 40 nodes** with a **Techniques** branch: Tao Enhancement and Tao Armor (500 Tao), Tao Imbuement and Tao Emission (750), Tao Pressure and Tao Suppression (1,200), Soul Sanctum (10,000), following Noxys's Tao Count Rewards. Each technique grows with the soul's maximum Tao. Nodes can now need a minimum maximum Tao (`minTao`). More Vessel, Spirit (Tao Spring, Boundless Soul, Circulation Mastery, Ocean Soul) and Flow (Blade Dance, Ghost Step, Perfect Flow) perks. Open the Nth now needs 1,000 Tao and the deeper perks.
+- **Tao elemental cycles in combat:** every elemental hit is judged against the target's Tao affinity (a player's Word affinity, a dragon's species): x2 if it hinders, x0.5 if hindered, nothing if immune. Uses Aristotle's `TaoAffinity` rules.
+- Soul Sight reaches further as the soul grows; Tao Suppression hides your soul from it.
+- Launch test now allocates a Physical Point on the right arm through the real Character UI and checks the server saves it.
+
 # One Soul Tree, the Systemus seal, Universal Skills and separate limbs (branch claude/progression, #45)
 
 Author: Claude, from GOD/Noxys's design (20 Dec 2026). All numbers are **provisional balance**.

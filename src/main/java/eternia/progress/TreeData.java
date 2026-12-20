@@ -23,7 +23,7 @@ public final class TreeData {
     public record Mod(Identifier attribute, double amount, AttributeModifier.Operation operation) {}
     public record Branch(String id, String name, int color) {}
     public record Node(String id, String name, String description, String branch, int cost, int x, int y,
-                       List<String> requires, List<Mod> modifiers, String ability, String perk, double amount) {}
+                       List<String> requires, List<Mod> modifiers, String ability, String perk, double amount, int minTao) {}
 
     public static final Map<String, Branch> BRANCHES = new LinkedHashMap<>();
     public static final Map<String, Node> NODES = new LinkedHashMap<>();
@@ -58,7 +58,8 @@ public final class TreeData {
                     o.has("description") ? o.get("description").getAsString() : "", o.get("branch").getAsString(),
                     o.get("cost").getAsInt(), o.get("x").getAsInt(), o.get("y").getAsInt(), List.copyOf(req), List.copyOf(mods),
                     o.has("ability") ? o.get("ability").getAsString() : null,
-                    o.has("perk") ? o.get("perk").getAsString() : null, o.has("amount") ? o.get("amount").getAsDouble() : 0);
+                    o.has("perk") ? o.get("perk").getAsString() : null, o.has("amount") ? o.get("amount").getAsDouble() : 0,
+                    o.has("minTao") ? o.get("minTao").getAsInt() : 0);
                 NODES.put(node.id(), node);
                 columns = Math.max(columns, node.x() + 1);
                 rows = Math.max(rows, node.y() + 1);

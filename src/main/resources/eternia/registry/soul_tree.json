@@ -1,5 +1,5 @@
 {
-  "_note": "SOUL TREE (Noxys, 20 Dec 2026). PROVISIONAL balance. One perk tree for the soul itself: costs are SOUL POINTS, earned at maximum-Tao milestones once the Systemus seal is lifted (not Physical Points). Branches: Vessel (the body the soul makes), Spirit (Tao), Flow (fighting finesse), Crown (opens the Word and the Nth). 'perk' is a soul effect handled in code: tao_max, tao_regen, open_nth. 'ability' names an ability in eternia.progress.Abilities.",
+  "_note": "SOUL TREE (Noxys, 20 Dec 2026). PROVISIONAL balance. One perk tree for the soul itself: costs are SOUL POINTS, earned at maximum-Tao milestones once the Systemus seal is lifted (not Physical Points). Branches: Vessel (the body the soul makes), Spirit (Tao), Flow (fighting finesse), Crown (opens the Word and the Nth). 'perk' is a soul effect handled in code: tao_max, tao_regen, open_nth. 'ability' names an ability in eternia.progress.Abilities. 'minTao' is the maximum Tao the soul must have reached (Noxys's Tao Count Rewards).",
   "branches": [
     {
       "id": "vessel",
@@ -15,6 +15,11 @@
       "id": "flow",
       "name": "Flow",
       "color": "#ddae59"
+    },
+    {
+      "id": "techniques",
+      "name": "Techniques",
+      "color": "#9fd0ff"
     },
     {
       "id": "crown",
@@ -428,16 +433,329 @@
       "name": "Open the Nth",
       "description": "The end of the soul tree. Your Word answers you: its powers open, and the Nth beyond.",
       "branch": "crown",
-      "cost": 3,
-      "x": 3,
-      "y": 6,
+      "cost": 5,
+      "x": 4,
+      "y": 9,
       "requires": [
-        "vast_soul",
-        "enduring_vessel",
-        "battle_flow"
+        "boundless_soul",
+        "undying_vessel",
+        "perfect_flow",
+        "tao_emission"
       ],
       "perk": "open_nth",
-      "amount": 1
+      "amount": 1,
+      "minTao": 1000
+    },
+    {
+      "id": "dense_bones",
+      "name": "Dense Bones",
+      "description": "+4 max health and +2 armor toughness.",
+      "branch": "vessel",
+      "cost": 3,
+      "x": 1,
+      "y": 6,
+      "requires": [
+        "enduring_vessel"
+      ],
+      "modifiers": [
+        {
+          "attribute": "minecraft:max_health",
+          "amount": 4,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "minecraft:armor_toughness",
+          "amount": 2,
+          "operation": "add_value"
+        }
+      ],
+      "minTao": 500
+    },
+    {
+      "id": "undying_vessel",
+      "name": "Undying Vessel",
+      "description": "+10 max health.",
+      "branch": "vessel",
+      "cost": 4,
+      "x": 0,
+      "y": 7,
+      "requires": [
+        "dense_bones"
+      ],
+      "modifiers": [
+        {
+          "attribute": "minecraft:max_health",
+          "amount": 10,
+          "operation": "add_value"
+        }
+      ],
+      "minTao": 1000
+    },
+    {
+      "id": "titanic_frame",
+      "name": "Titanic Frame",
+      "description": "+10 max health, +4 armor and full knockback resistance.",
+      "branch": "vessel",
+      "cost": 5,
+      "x": 1,
+      "y": 8,
+      "requires": [
+        "undying_vessel"
+      ],
+      "modifiers": [
+        {
+          "attribute": "minecraft:max_health",
+          "amount": 10,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "minecraft:armor",
+          "amount": 4,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "minecraft:knockback_resistance",
+          "amount": 0.3,
+          "operation": "add_value"
+        }
+      ],
+      "minTao": 3000
+    },
+    {
+      "id": "tao_spring",
+      "name": "Tao Spring",
+      "description": "Recover 30 more Tao a minute.",
+      "branch": "spirit",
+      "cost": 3,
+      "x": 2,
+      "y": 6,
+      "requires": [
+        "still_flow"
+      ],
+      "perk": "tao_regen",
+      "amount": 30,
+      "minTao": 500
+    },
+    {
+      "id": "boundless_soul",
+      "name": "Boundless Soul",
+      "description": "+250 maximum Tao.",
+      "branch": "spirit",
+      "cost": 4,
+      "x": 3,
+      "y": 7,
+      "requires": [
+        "vast_soul"
+      ],
+      "perk": "tao_max",
+      "amount": 250,
+      "minTao": 1000
+    },
+    {
+      "id": "circulation_mastery",
+      "name": "Circulation Mastery",
+      "description": "Recover 60 more Tao a minute.",
+      "branch": "spirit",
+      "cost": 4,
+      "x": 2,
+      "y": 8,
+      "requires": [
+        "tao_spring"
+      ],
+      "perk": "tao_regen",
+      "amount": 60,
+      "minTao": 1000
+    },
+    {
+      "id": "ocean_soul",
+      "name": "Ocean Soul",
+      "description": "+500 maximum Tao.",
+      "branch": "spirit",
+      "cost": 5,
+      "x": 3,
+      "y": 9,
+      "requires": [
+        "boundless_soul"
+      ],
+      "perk": "tao_max",
+      "amount": 500,
+      "minTao": 3000
+    },
+    {
+      "id": "blade_dance",
+      "name": "Blade Dance",
+      "description": "+5% critical hit chance and +0.2 attack speed.",
+      "branch": "flow",
+      "cost": 3,
+      "x": 5,
+      "y": 5,
+      "requires": [
+        "battle_flow"
+      ],
+      "modifiers": [
+        {
+          "attribute": "eternia:crit_chance",
+          "amount": 5,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "minecraft:attack_speed",
+          "amount": 0.2,
+          "operation": "add_value"
+        }
+      ],
+      "minTao": 500
+    },
+    {
+      "id": "ghost_step",
+      "name": "Ghost Step",
+      "description": "+5% dodge and +5% movement speed.",
+      "branch": "flow",
+      "cost": 3,
+      "x": 6,
+      "y": 5,
+      "requires": [
+        "battle_flow"
+      ],
+      "modifiers": [
+        {
+          "attribute": "eternia:dodge",
+          "amount": 5,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "minecraft:movement_speed",
+          "amount": 0.05,
+          "operation": "add_multiplied_base"
+        }
+      ],
+      "minTao": 500
+    },
+    {
+      "id": "perfect_flow",
+      "name": "Perfect Flow",
+      "description": "+5% dodge, stronger critical hits and +2 melee damage.",
+      "branch": "flow",
+      "cost": 4,
+      "x": 5,
+      "y": 6,
+      "requires": [
+        "blade_dance",
+        "ghost_step"
+      ],
+      "modifiers": [
+        {
+          "attribute": "eternia:dodge",
+          "amount": 5,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "eternia:crit_damage",
+          "amount": 0.5,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "minecraft:attack_damage",
+          "amount": 2,
+          "operation": "add_value"
+        }
+      ],
+      "minTao": 1200
+    },
+    {
+      "id": "tao_enhancement",
+      "name": "Tao Enhancement",
+      "description": "Unlocks Tao Enhancement: pool Tao into your body for speed.",
+      "branch": "techniques",
+      "cost": 2,
+      "x": 7,
+      "y": 0,
+      "requires": [],
+      "ability": "tao_enhancement",
+      "minTao": 500
+    },
+    {
+      "id": "tao_armor",
+      "name": "Tao Armor",
+      "description": "Unlocks Tao Armor: Tao hardens over your body.",
+      "branch": "techniques",
+      "cost": 2,
+      "x": 8,
+      "y": 0,
+      "requires": [],
+      "ability": "tao_armor",
+      "minTao": 500
+    },
+    {
+      "id": "tao_imbuement",
+      "name": "Tao Imbuement",
+      "description": "Unlocks Tao Imbuement: Tao in your weapon.",
+      "branch": "techniques",
+      "cost": 2,
+      "x": 7,
+      "y": 2,
+      "requires": [
+        "tao_enhancement"
+      ],
+      "ability": "tao_imbuement",
+      "minTao": 750
+    },
+    {
+      "id": "tao_emission",
+      "name": "Tao Emission",
+      "description": "Unlocks Tao Emission: project Tao as a ranged force.",
+      "branch": "techniques",
+      "cost": 2,
+      "x": 8,
+      "y": 2,
+      "requires": [
+        "tao_armor"
+      ],
+      "ability": "tao_emission",
+      "minTao": 750
+    },
+    {
+      "id": "tao_pressure",
+      "name": "Tao Pressure",
+      "description": "Unlocks Tao Pressure: a crushing field of Tao.",
+      "branch": "techniques",
+      "cost": 3,
+      "x": 7,
+      "y": 4,
+      "requires": [
+        "tao_imbuement"
+      ],
+      "ability": "tao_pressure",
+      "minTao": 1200
+    },
+    {
+      "id": "tao_suppression",
+      "name": "Tao Suppression",
+      "description": "Unlocks Tao Suppression: conceal your Tao.",
+      "branch": "techniques",
+      "cost": 3,
+      "x": 8,
+      "y": 4,
+      "requires": [
+        "tao_emission"
+      ],
+      "ability": "tao_suppression",
+      "minTao": 1200
+    },
+    {
+      "id": "soul_sanctum",
+      "name": "Soul Sanctum",
+      "description": "Unlocks your Soul Sanctum. (More steps to come.)",
+      "branch": "techniques",
+      "cost": 8,
+      "x": 8,
+      "y": 9,
+      "requires": [
+        "tao_pressure",
+        "tao_suppression"
+      ],
+      "ability": "soul_sanctum",
+      "minTao": 10000
     }
   ]
 }

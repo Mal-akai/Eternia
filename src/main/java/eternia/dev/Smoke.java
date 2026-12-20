@@ -63,6 +63,7 @@ public final class Smoke {
         if (player != null) {
             // Systemus seal, then the soul tree: soul points come from maximum-Tao milestones once the seal lifts.
             run(server, "eternia systemus return");
+            eternia.artisans.PlayerPoints.grant(player, 500); // Physical Points for the Character allocation test
             eternia.progress.Progress.smokeBuy(player, "sturdy_vessel");
             LOG.info("Eternia smoke: sealed={} tao max={} (seal holds at 10), soul nodes while sealed {}", eternia.artisans.PlayerPoints.sealed(player),
                 eternia.artisans.PlayerPoints.taoBase(player), eternia.artisans.PlayerPoints.soulNodes(player));

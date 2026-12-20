@@ -55,6 +55,22 @@ public final class Power {
             double dodge = stat(target, Stats.DODGE) - stat(attacker, Stats.ACCURACY);
             if (dodge > 0 && target.getRandom().nextDouble() * 100 < Math.min(75, dodge)) { event.setCanceled(true); return; }
         }
+        // Tao elemental cycles (Noxys's Tao Elemental System; rules in TaoAffinity): an elemental hit against an affinity
+        // is doubled if it hinders it, halved if hindered, nothing if the target is immune. Dragons apply their own.
+        if (hit.element() != Element.NONE && !(attacker instanceof eternia.dragonkind.InfernoDragon)) {
+            var attack = eternia.dragonkind.TaoAffinity.of(hit.element());
+            var defend = eternia.dragonkind.TaoAffinity.of(target);
+            if (attack != null && defend != null) {
+                double f = attack.contactDamageTo(defend);
+                if (f == 0) { event.setCanceled(true); return; }
+                amount *= (float) f;
+            }
+        }
+        if (attacker != null && source.getDirectEntity() == attacker) {
+            var imbued = attacker.getEffect(Status.IMBUED);
+            if (imbued != null) amount += imbued.getAmplifier() + 1;
+        }
+        if (attacker != null && attacker.hasEffect(Status.SOUL_SANCTUM)) amount *= 1.5f;
         if (attacker instanceof net.minecraft.world.entity.player.Player && source.getDirectEntity() == attacker) {
             double crit = stat(attacker, Stats.CRIT_CHANCE);
             if (crit > 0 && attacker.getRandom().nextDouble() * 100 < Math.min(100, crit)) amount *= (float) Math.max(1, stat(attacker, Stats.CRIT_DAMAGE));

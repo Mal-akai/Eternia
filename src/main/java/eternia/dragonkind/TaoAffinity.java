@@ -24,4 +24,18 @@ public enum TaoAffinity {
  public record Contact(TaoAffinity attacking,TaoAffinity defending,double damage,boolean restores,boolean buffs){}
  /** Expose pairwise results rather than invent a composite conflict resolution rule. */
  public static List<Contact> contacts(Set<TaoAffinity> attackers,Set<TaoAffinity> defenders){var result=new ArrayList<Contact>();for(var a:attackers)for(var b:defenders)result.add(new Contact(a,b,a.contactDamageTo(b),a.restores(b),a.buffs(b)));return List.copyOf(result);}
+ /** The Tao affinity of a creature: dragons by species, players by their Word's affinity; null if none. */
+ public static TaoAffinity of(net.minecraft.world.entity.LivingEntity e){
+  if(e instanceof InfernoDragon d)return find(d.profile.id());
+  if(e instanceof net.minecraft.server.level.ServerPlayer p){
+   String a=eternia.artisans.PlayerWord.affinity(eternia.artisans.PlayerWord.held(p));
+   return "sound".equalsIgnoreCase(a)?THUNDER:find(a);
+  }
+  return null;
+ }
+ /** The Tao affinity carried by a damage element (eternia.power.Element), or null. */
+ public static TaoAffinity of(eternia.power.Element e){
+  return switch(e){case FIRE->FIRE;case WATER->WATER;case ICE->ICE;case WIND->AIR;case EARTH->EARTH;case LIGHTNING->LIGHTNING;
+   case LIGHT->LIGHT;case DARKNESS->DARKNESS;case SOUND->THUNDER;default->null;};
+ }
 }

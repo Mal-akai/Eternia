@@ -73,6 +73,8 @@ public final class PlayerPoints {
     // ---- Soul tree ledger (Noxys, 20 Dec 2026): soul points come from maximum-Tao milestones after the seal lifts. ----
 
     public static boolean sealed(ServerPlayer p) { return Tao.sealed(d(p)); }
+    /** True once Systemus has returned to this world (its Character interface only exists then). */
+    public static boolean systemus(ServerPlayer p) { return Meditation.get(p).systemus; }
     /** The soul's own maximum (milestones use this, not perk bonuses). */
     public static int taoBase(ServerPlayer p) { return Tao.max(d(p)); }
 

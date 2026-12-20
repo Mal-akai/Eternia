@@ -111,6 +111,7 @@ public final class Progress {
         if (owned.contains(id)) return;
         if (PlayerPoints.sealed(p)) { p.sendOverlayMessage(Component.literal("Your soul is sealed by Systemus")); return; }
         if (!TreeData.available(node, owned)) { p.sendOverlayMessage(Component.literal("Learn the connected perks first")); return; }
+        if (PlayerPoints.soulPeak(p) < node.minTao()) { p.sendOverlayMessage(Component.literal("Your soul must hold " + node.minTao() + " Tao first")); return; }
         if (!PlayerPoints.buySoul(p, id, node.cost())) { p.sendOverlayMessage(Component.literal("Not enough soul points (" + node.cost() + " needed)")); return; }
         p.sendOverlayMessage(Component.literal("Learned " + node.name()).withColor(0xffeac27c));
         if (node.ability() != null) {
@@ -239,7 +240,7 @@ public final class Progress {
         int[] wordCd = eternia.word.Words.cooldown(p);
         PacketDistributor.sendToPlayer(p, new ProgressSync(PlayerPoints.soulFree(p), PlayerPoints.soulNodes(p), slots, left, total,
             PlayerPoints.stamina(p), PlayerPoints.mana(p), eternia.life.Souls.of(p).current(), PlayerPoints.monarch(p),
-            eternia.word.Words.revealed(p), eternia.word.Words.stage(p), wordCd[0], wordCd[1], eternia.word.Words.selectedIndex(p), skills(p), PlayerPoints.sealed(p), PlayerPoints.soulPeak(p)));
+            eternia.word.Words.revealed(p), eternia.word.Words.stage(p), wordCd[0], wordCd[1], eternia.word.Words.selectedIndex(p), skills(p), PlayerPoints.sealed(p), PlayerPoints.soulPeak(p), PlayerPoints.systemus(p)));
     }
 
     /** Called by the core when training earns points, to show the player the loop working. */

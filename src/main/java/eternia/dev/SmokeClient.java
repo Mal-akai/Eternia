@@ -33,17 +33,20 @@ public final class SmokeClient {
         switch (step++) {
             case 0 -> log(mc, "01-world");
             case 1 -> { key(mc, InputConstants.KEY_J); log(mc, "02-codex-character"); }
-            case 2 -> { click(mc, ox + (10 + 84 + 41) * cs, oy + 33 * cs); log(mc, "03-character-resistances"); }
-            case 3 -> { click(mc, ox + (10 + 2 * 84 + 41) * cs, oy + 33 * cs); log(mc, "04-character-stats"); }
-            case 4 -> { section(mc, eternia.codex.Codex.ARTS); log(mc, "05-soul-tree"); }
-            case 5 -> { move(mc, cx + vigor[0], cy + vigor[1]); log(mc, "06-soul-tree-hover"); }
-            case 6 -> { click(mc, cx + vigor[0], cy + vigor[1]); log(mc, "07-soul-tree-bought"); }
-            case 7 -> { section(mc, eternia.codex.Codex.SOUL); log(mc, "08-soul"); }
-            case 8 -> { section(mc, eternia.codex.Codex.BESTIARY); click(mc, cx + 40, cy + 22 + 2 * 12 + 4); log(mc, "09-bestiary"); }
-            case 9 -> { section(mc, eternia.codex.Codex.GUIDE); log(mc, "10-guide"); }
-            case 10 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); key(mc, InputConstants.KEY_ESCAPE); log(mc, "11-closed"); }
-            case 11 -> { key(mc, InputConstants.KEY_K); log(mc, "12-k-opens-soul-tree"); }
-            case 12 -> { key(mc, InputConstants.KEY_ESCAPE); LOG.info("Eternia UI step done"); }
+            // Allocate a Physical Point on the right arm through the real UI, then save it to the server.
+            case 2 -> { click(mc, ox + 51 * cs, oy + 116 * cs); LOG.info("Eternia smoke: character {}", eternia.artisans.CharacterPanel.testState()); log(mc, "03-right-arm"); }
+            case 3 -> { click(mc, ox + 330 * cs, oy + 144 * cs); LOG.info("Eternia smoke: character after + {}", eternia.artisans.CharacterPanel.testState()); log(mc, "04-arm-plus"); }
+            case 4 -> { click(mc, ox + 307 * cs, oy + 217 * cs); log(mc, "05-arm-saved"); }
+            case 5 -> { LOG.info("Eternia smoke: character after save {}", eternia.artisans.CharacterPanel.testState()); click(mc, ox + (10 + 2 * 84 + 41) * cs, oy + 33 * cs); log(mc, "06-character-stats"); }
+            case 6 -> { section(mc, eternia.codex.Codex.ARTS); log(mc, "07-soul-tree"); }
+            case 7 -> { move(mc, cx + vigor[0], cy + vigor[1]); log(mc, "08-soul-tree-hover"); }
+            case 8 -> { click(mc, cx + vigor[0], cy + vigor[1]); log(mc, "09-soul-tree-bought"); }
+            case 9 -> { section(mc, eternia.codex.Codex.SOUL); log(mc, "10-soul"); }
+            case 10 -> { section(mc, eternia.codex.Codex.BESTIARY); click(mc, cx + 40, cy + 22 + 2 * 12 + 4); log(mc, "11-bestiary"); }
+            case 11 -> { section(mc, eternia.codex.Codex.GUIDE); log(mc, "12-guide"); }
+            case 12 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
+            case 13 -> { key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
+            case 14 -> { key(mc, InputConstants.KEY_ESCAPE); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }

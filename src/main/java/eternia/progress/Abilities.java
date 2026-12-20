@@ -208,6 +208,67 @@ public final class Abilities {
             Ability.Fuel.TAO, 2, 600, p -> Sight.start(p, Sight.Kind.TAO, 600)));
     }
 
+    // Tao techniques (Noxys's Tao system, 20 Dec 2026): learned in the Soul Tree, each needs a minimum maximum Tao, and each
+    // grows with the soul (its maximum Tao). Scaling turned from the tabletop rules into Minecraft terms; PROVISIONAL.
+    static int soul(ServerPlayer p) { return eternia.life.Souls.of(p).capacity(); }
+
+    static {
+        add(new Ability("tao_enhancement", "Tao Enhancement", "Pool Tao into your body: faster and quicker for 15 seconds. Stronger the more Tao your soul holds.",
+            Ability.Fuel.TAO, 15, 600, p -> {
+                int lvl = Math.min(3, soul(p) / 1000);
+                p.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.SPEED, 300, lvl));
+                p.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.HASTE, 300, lvl));
+                p.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.JUMP_BOOST, 300, Math.min(2, lvl)));
+                burst(p, ParticleTypes.END_ROD, 12); sound(p, SoundEvents.BEACON_ACTIVATE, 0.5f, 1.6f); return true; }));
+        add(new Ability("tao_armor", "Tao Armor", "Harden Tao over your body: extra health and a physical barrier. Stronger the more Tao your soul holds.",
+            Ability.Fuel.TAO, 20, 900, p -> {
+                int s = soul(p);
+                p.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.ABSORPTION, 600, Math.min(9, s / 250)));
+                p.addEffect(new MobEffectInstance(Status.PHYSICAL_BARRIER, 400, Math.min(2, s / 2000)));
+                burst(p, ParticleTypes.WAX_ON, 20); sound(p, SoundEvents.ARMOR_EQUIP_NETHERITE.value(), 1f, 0.9f); return true; }));
+        add(new Ability("tao_imbuement", "Tao Imbuement", "Imbue Tao into your weapon: your blows hit harder for 20 seconds. Stronger the more Tao your soul holds.",
+            Ability.Fuel.TAO, 20, 600, p -> {
+                p.addEffect(new MobEffectInstance(Status.IMBUED, 400, Math.min(39, 1 + soul(p) / 250)));
+                burst(p, ParticleTypes.ENCHANT, 25); sound(p, SoundEvents.AMETHYST_BLOCK_CHIME, 1f, 1.2f); return true; }));
+        add(new Ability("tao_emission", "Tao Emission", "Project Tao at what you look at. Range, damage and blast grow with your soul.",
+            Ability.Fuel.TAO, 15, 60, p -> {
+                int s = soul(p);
+                LivingEntity t = target(p, Math.min(48, 16 + s / 100.0));
+                if (t == null) return false;
+                Vec3 eye = p.getEyePosition(), end = t.getBoundingBox().getCenter();
+                for (int i = 1; i <= 16; i++) { Vec3 q = eye.lerp(end, i / 16.0); level(p).sendParticles(ParticleTypes.END_ROD, q.x, q.y, q.z, 1, 0.03, 0.03, 0.03, 0); }
+                float dmg = Math.min(50f, 4f + s / 200f);
+                t.hurtServer(level(p), p.damageSources().indirectMagic(p, p), dmg);
+                double r = Math.min(6, s / 1000.0);
+                if (r >= 1) for (LivingEntity e : level(p).getEntitiesOfClass(LivingEntity.class, t.getBoundingBox().inflate(r),
+                        e -> e != t && e != p && foes(p, 64).contains(e))) e.hurtServer(level(p), p.damageSources().indirectMagic(p, p), dmg / 2);
+                sound(p, SoundEvents.WITHER_SHOOT, 0.4f, 1.6f); return true; }));
+        add(new Ability("tao_pressure", "Tao Pressure", "Your Tao solidifies into a crushing field: everything around you is hurt, slowed and weakened. Wider and heavier with your soul.",
+            Ability.Fuel.TAO, 30, 400, p -> {
+                int s = soul(p);
+                double r = Math.min(12, 3 + s / 500.0);
+                float dmg = Math.min(40f, 3f + s / 300f);
+                for (LivingEntity e : foes(p, r)) {
+                    e.hurtServer(level(p), p.damageSources().indirectMagic(p, p), dmg);
+                    e.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 80, 2), p);
+                    e.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 80, 1), p);
+                }
+                burst(p, ParticleTypes.SONIC_BOOM, 1); sound(p, SoundEvents.WARDEN_SONIC_BOOM, 0.6f, 0.6f); return true; }));
+        add(new Ability("tao_suppression", "Tao Suppression", "Conceal your Tao for 30 seconds: creatures lose track of you and Soul Sight cannot read your soul.",
+            Ability.Fuel.TAO, 10, 600, p -> {
+                p.addEffect(new MobEffectInstance(Status.SUPPRESSED, 600, 0, false, false));
+                for (var m : level(p).getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(24), m -> m.getTarget() == p)) m.setTarget(null);
+                burst(p, ParticleTypes.SMOKE, 15); return true; }));
+        add(new Ability("soul_sanctum", "Soul Sanctum", "Manifest your Soul Sanctum for 10 seconds: your blows strike half again as hard, and foes around you are pinned in its light.",
+            Ability.Fuel.TAO, 200, 6000, p -> {
+                p.addEffect(new MobEffectInstance(Status.SOUL_SANCTUM, 200, 0));
+                for (LivingEntity e : foes(p, 9)) {
+                    e.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 200, 0), p);
+                    e.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 200, 1), p);
+                }
+                burst(p, ParticleTypes.END_ROD, 60); sound(p, SoundEvents.BEACON_ACTIVATE, 1f, 0.6f); return true; }));
+    }
+
     static ServerLevel level(ServerPlayer p) { return (ServerLevel) p.level(); }
 
     static void sound(ServerPlayer p, net.minecraft.sounds.SoundEvent s, float volume, float pitch) {

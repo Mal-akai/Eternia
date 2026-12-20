@@ -19,6 +19,8 @@ public final class CharacterPanel {
 
     /** Current Tao, Tao maximum and ambient values the HUD already received. */
     public static int tao() { return RuneScreen.tao; }
+    /** Launch-test hook. */
+    public static String testState() { return CharacterScreen.testState(); }
     public static int taoMax() { return RuneScreen.max; }
     public static int stamina() { return RuneScreen.stamina; }
     public static int staminaMax() { return RuneScreen.staminaMax; }

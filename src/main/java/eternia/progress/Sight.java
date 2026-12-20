@@ -26,11 +26,13 @@ final class Sight {
     record Active(long until, Kind kind, List<ItemEntity> lit) {}
     static final Map<UUID, Active> ACTIVE = new HashMap<>();
     static final double RANGE = 32;
+    /** Soul Sight reaches further as the soul grows (Tao Sensing: range per 100 Tao). */
+    static double range(ServerPlayer p, Kind kind) { return kind == Kind.TAO ? Math.min(64, RANGE + eternia.life.Souls.of(p).capacity() / 100.0) : RANGE; }
 
     static boolean start(ServerPlayer p, Kind kind, int ticks) {
         stop(p, false);
         var level = Abilities.level(p);
-        var box = new AABB(p.blockPosition()).inflate(RANGE);
+        var box = new AABB(p.blockPosition()).inflate(range(p, kind));
         int auras = 0, items = 0;
         for (var e : level.getEntitiesOfClass(LivingEntity.class, box, e -> e != p && e.isAlive() && !e.isSpectator())) {
             if (strength(e, kind) <= 0) continue;
@@ -66,7 +68,7 @@ final class Sight {
     }
 
     static double strength(LivingEntity e, Kind kind) {
-        if (kind == Kind.TAO) return eternia.life.Souls.of(e).capacity();
+        if (kind == Kind.TAO) return e.hasEffect(eternia.power.Status.SUPPRESSED) ? 0 : eternia.life.Souls.of(e).capacity();
         if (e instanceof ServerPlayer o) return eternia.artisans.PlayerPoints.manaMax(o);
         return eternia.power.Vitals.of(e).maxMana();
     }

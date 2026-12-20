@@ -32,7 +32,11 @@ final class CharacterScreen extends Screen {
     int tab,part=0,body,skills,circuits,baseBody,baseSkills,baseCircuits,cap,word,initialTao,initialAmbient,age,resIndex=-1;
     final int[] xp=new int[Resistance.values().length];
     final boolean[] grants=new boolean[xp.length];
+    static CharacterScreen last;
+    /** Launch-test view: free ranks, the edited body ranks and the server's saved ranks. */
+    static String testState(){var c=last;return c==null?"no character screen":"part="+c.part+" points="+c.points()+" body="+Integer.toHexString(c.body)+" saved="+Integer.toHexString(c.baseBody);}
     CharacterScreen(Signal s){
+        last=this;
         super(Component.literal("Eternia • Character"));
         tab=Math.clamp(s.token(),0,3);if(tab==1)tab=0;baseBody=body=s.tier();cap=s.step();baseSkills=skills=s.misses();baseCircuits=circuits=s.score();word=s.x();initialTao=s.y();initialAmbient=s.details();
     }

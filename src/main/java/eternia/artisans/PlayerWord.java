@@ -29,6 +29,15 @@ public final class PlayerWord {
     /** Maximum Tao (soul capacity), which decides awakening. */
     public static int capacity(ServerPlayer p) { return Tao.max(Meditation.journal(p)); }
 
+    /** The player's Word key without assigning one ("" if they have none yet). */
+    public static String held(ServerPlayer p) { var s = Soul.read(Meditation.journal(p)); return s == null ? "" : s.name(); }
+
+    /** The Word's affinity from the Word registry ("" if none). */
+    public static String affinity(String key) {
+        var w = WordRegistry.DATA.words().get(key);
+        return w == null ? "" : w.affinity();
+    }
+
     /** The meaning line from the Word registry. */
     public static String meaning(String key) {
         var w = WordRegistry.DATA.words().get(key);

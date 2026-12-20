@@ -101,6 +101,18 @@ public final class Status {
         }
     });
 
+    // Tao techniques (Noxys's Tao system, 20 Dec 2026). PROVISIONAL.
+    /** Tao imbued into your weapon: melee hits deal (level + 1) extra damage. */
+    public static final DeferredHolder<MobEffect, MobEffect> IMBUED = EFFECTS.register("imbued", () -> new Plain(MobEffectCategory.BENEFICIAL, 0x4CBCB0));
+    /** Tao concealed: creatures lose track of you and Soul Sight cannot read you. */
+    public static final DeferredHolder<MobEffect, MobEffect> SUPPRESSED = EFFECTS.register("suppressed", () -> new Ticking(MobEffectCategory.BENEFICIAL, 0x2B3A44, 20) {
+        @Override void tick(ServerLevel level, LivingEntity e, int amp) {
+            for (var m : level.getEntitiesOfClass(Mob.class, e.getBoundingBox().inflate(24), m -> m.getTarget() == e)) m.setTarget(null);
+        }
+    });
+    /** Your Soul Sanctum: your damage is multiplied by 1.5. */
+    public static final DeferredHolder<MobEffect, MobEffect> SOUL_SANCTUM = EFFECTS.register("soul_sanctum", () -> new Plain(MobEffectCategory.BENEFICIAL, 0xFFE08A));
+
     /** Barrier strength per level: share of matching damage removed. PROVISIONAL. */
     public static final float BARRIER_PER_LEVEL = 0.25f, BARRIER_MAX = 0.8f;
 

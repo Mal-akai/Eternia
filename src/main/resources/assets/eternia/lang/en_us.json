@@ -39,5 +39,8 @@
   "effect.eternia.sanctuary": "Sanctuary",
   "key.eternia.word_next": "Next Word ability",
   "item.eternia.skill_book": "Skill Book",
-  "itemGroup.eternia_skills": "Eternia • Skills"
+  "itemGroup.eternia_skills": "Eternia • Skills",
+  "effect.eternia.imbued": "Tao Imbuement",
+  "effect.eternia.suppressed": "Tao Suppression",
+  "effect.eternia.soul_sanctum": "Soul Sanctum"
 }

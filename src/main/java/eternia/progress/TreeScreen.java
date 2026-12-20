@@ -74,7 +74,7 @@ final class TreeScreen extends Screen {
         for (var n : TreeData.NODES.values()) {
             int x = nx(n), y = ny(n);
             if (!visible(y)) continue;
-            boolean have = owned.contains(n.id()), ready = !have && TreeData.available(n, owned);
+            boolean have = owned.contains(n.id()), ready = !have && TreeData.available(n, owned) && s.soulPeak() >= n.minTao();
             int branch = TreeData.BRANCHES.containsKey(n.branch()) ? TreeData.BRANCHES.get(n.branch()).color() : CREAM;
             g.fill(x, y, x + NODE, y + NODE, have ? 0xff3b2f17 : ready ? 0xff17331d : 0xff131c24);
             g.outline(x, y, NODE, NODE, have ? GOLD : ready ? (s.free() >= n.cost() ? GREEN : 0xff4f7a55) : 0xff3a4a56);
@@ -141,6 +141,7 @@ final class TreeScreen extends Screen {
             var missing = new ArrayList<String>();
             for (String r : n.requires()) if (!owned.contains(r) && TreeData.NODES.containsKey(r)) missing.add(TreeData.NODES.get(r).name());
             if (!missing.isEmpty()) out.add(Component.literal("Needs: " + String.join(", ", missing)).withColor(0xffd47f7f));
+            if (n.minTao() > 0) out.add(Component.literal("Your soul must hold " + n.minTao() + " Tao").withColor(ProgressClient.state.soulPeak() >= n.minTao() ? GREEN : 0xffd47f7f));
         }
         return out;
     }
