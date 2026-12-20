@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "eternia_dragonkind:inferno_shield",
+    "eternia_dragonkind:glacial_shield",
+    "eternia_dragonkind:tempest_shield",
+    "eternia_dragonkind:withered_shield",
+    "eternia_dragonkind:light_shield",
+    "eternia_dragonkind:earth_shield"
+  ]
+}

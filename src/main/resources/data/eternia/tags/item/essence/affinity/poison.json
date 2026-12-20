@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "eternia_dragonkind:poison_adult_egg",
+    "eternia_dragonkind:poison_ancient_egg",
+    "eternia_dragonkind:poison_blood",
+    "eternia_dragonkind:poison_claw",
+    "eternia_dragonkind:poison_eye",
+    "eternia_dragonkind:poison_hatchling_egg",
+    "eternia_dragonkind:poison_heart",
+    "eternia_dragonkind:poison_juvenile_egg",
+    "eternia_dragonkind:poison_primordial_egg",
+    "eternia_dragonkind:poison_scale",
+    "eternia_dragonkind:poison_wings",
+    "minecraft:poisonous_potato",
+    "minecraft:spider_eye"
+  ]
+}

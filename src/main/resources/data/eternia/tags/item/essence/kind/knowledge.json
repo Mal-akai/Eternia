@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "eternia_artisans:handbook",
+    "minecraft:book",
+    "minecraft:enchanted_book",
+    "minecraft:written_book"
+  ]
+}

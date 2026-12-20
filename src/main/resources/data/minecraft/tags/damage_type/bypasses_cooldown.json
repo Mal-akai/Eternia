@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "eternia_dragonkind:wing_impact",
+   "required": false
+  }
+ ]
+}

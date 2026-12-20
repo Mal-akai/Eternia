@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "eternia_dragonkind:earth_brooch",
+    "eternia_dragonkind:earth_lens",
+    "eternia_dragonkind:glacial_brooch",
+    "eternia_dragonkind:glacial_lens",
+    "eternia_dragonkind:inferno_brooch",
+    "eternia_dragonkind:inferno_lens",
+    "eternia_dragonkind:light_brooch",
+    "eternia_dragonkind:light_lens",
+    "eternia_dragonkind:tempest_brooch",
+    "eternia_dragonkind:tempest_lens",
+    "eternia_dragonkind:withered_brooch",
+    "eternia_dragonkind:withered_lens"
+  ]
+}

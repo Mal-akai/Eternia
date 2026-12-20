@@ -13,4 +13,6 @@ public interface Animated {
     default float modelScale() { return 1f; }
     /** Chooses what the body layer plays this frame. Client-side visuals only. */
     void animate(Animator.Layer body, float ageInTicks);
+    /** Optional second layer played over the body (head, jaw, attacks); it overrides only the bones its animation drives. */
+    default void animateHead(Animator.Layer head, float ageInTicks) {}
 }

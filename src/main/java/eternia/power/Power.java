@@ -1,0 +1,71 @@
+package eternia.power;
+
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.function.Supplier;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+/**
+ * The shared power layer: combat attributes, energy pools, damage tags, resistances and status effects that
+ * every Eternia creature, race, weapon, spell and ability uses. Register once from the main mod class.
+ */
+public final class Power {
+    private Power() {}
+
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "eternia");
+    public static final Supplier<AttachmentType<Vitals>> VITALS = ATTACHMENTS.register("vitals",
+        () -> AttachmentType.builder(Vitals::new).serialize(Vitals.CODEC).build());
+    public static final Supplier<AttachmentType<Map<Element, Integer>>> RESISTANCES = ATTACHMENTS.register("resistances",
+        () -> AttachmentType.<Map<Element, Integer>>builder(() -> new EnumMap<>(Element.class)).serialize(Resistances.CODEC.fieldOf("levels"), m -> !m.isEmpty()).build());
+
+    public static void register(IEventBus bus) {
+        Stats.ATTRIBUTES.register(bus);
+        Status.EFFECTS.register(bus);
+        ATTACHMENTS.register(bus);
+        bus.addListener(Power::attributes);
+        NeoForge.EVENT_BUS.addListener(Power::incoming);
+    }
+
+    /** Every living entity gets the Eternia stats. */
+    private static void attributes(EntityAttributeModificationEvent event) {
+        for (var type : event.getTypes())
+            for (var stat : Stats.ATTRIBUTES.getEntries())
+                if (!event.has(type, stat)) event.add(type, stat);
+    }
+
+    /** Resistances and barriers, applied to all incoming damage. */
+    private static void incoming(LivingIncomingDamageEvent event) {
+        LivingEntity target = event.getEntity();
+        DamageSource source = event.getSource();
+        float amount = event.getAmount() * Resistances.multiplier(target, source);
+        Hit hit = Hit.read(source);
+        var barrier = hit.magical() ? target.getEffect(Status.MAGIC_BARRIER) : target.getEffect(Status.PHYSICAL_BARRIER);
+        if (barrier != null) {
+            int level = Math.max(0, barrier.getAmplifier() + 1 - (int) Math.floor(hit.barrierBypass()));
+            amount *= 1f - Math.min(Status.BARRIER_MAX, Status.BARRIER_PER_LEVEL * level);
+        }
+        if (amount <= 0) event.setCanceled(true); else event.setAmount(amount);
+    }
+
+    /**
+     * Deals spirit (soul) damage, after listeners of {@link SpiritDamageEvent} adjust it.
+     * Returns the damage actually dealt. Spirit reaching zero does not kill on its own yet (PROVISIONAL).
+     */
+    public static double hurtSpirit(LivingEntity victim, Entity attacker, DamageSource source, double amount) {
+        var event = NeoForge.EVENT_BUS.post(new SpiritDamageEvent(victim, attacker, source, amount));
+        if (event.isCanceled() || event.amount() <= 0) return 0;
+        var v = Vitals.of(victim);
+        double before = v.spirit();
+        v.setSpirit(before - event.amount());
+        return before - v.spirit();
+    }
+}

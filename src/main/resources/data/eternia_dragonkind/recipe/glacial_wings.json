@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SHS",
+  "CEC",
+  "SBS"
+ ],
+ "key": {
+  "S": "eternia_dragonkind:glacial_scale",
+  "H": "eternia_dragonkind:glacial_heart",
+  "C": "eternia_dragonkind:glacial_claw",
+  "E": "minecraft:elytra",
+  "B": "eternia_dragonkind:glacial_blood"
+ },
+ "result": {
+  "id": "eternia_dragonkind:glacial_wings",
+  "count": 1
+ }
+}

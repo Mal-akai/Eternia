@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "eternia_dragonkind:water_adult_egg",
+    "eternia_dragonkind:water_ancient_egg",
+    "eternia_dragonkind:water_blood",
+    "eternia_dragonkind:water_claw",
+    "eternia_dragonkind:water_eye",
+    "eternia_dragonkind:water_hatchling_egg",
+    "eternia_dragonkind:water_heart",
+    "eternia_dragonkind:water_juvenile_egg",
+    "eternia_dragonkind:water_primordial_egg",
+    "eternia_dragonkind:water_scale",
+    "eternia_dragonkind:water_wings",
+    "minecraft:heart_of_the_sea",
+    "minecraft:nautilus_shell",
+    "minecraft:prismarine_shard",
+    "minecraft:water_bucket"
+  ]
+}

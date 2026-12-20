@@ -49,3 +49,6 @@ tasks.register('modelTest') { dependsOn 'modelModelEngineTest', 'modelStrikeTest
 
 // Eternia's tests are runnable programs (taoTest, modelTest), not JUnit classes.
 tasks.named('test') { failOnNoDiscoveredTests = false }
+
+// Show every compile error, not just the first 100 (helps large ports).
+tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs', '5000'] }

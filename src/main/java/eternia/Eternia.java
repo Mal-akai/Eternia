@@ -11,8 +11,11 @@ public final class Eternia {
         new com.eternia.glory.GloryMod(bus);
         new com.eternia.dungeons.EterniaDungeons(bus);
         eternia.life.Souls.register(bus);
+        eternia.power.Power.register(bus);
         new eternia.creature.Creatures(bus);
+        new eternia.dragonkind.Dragonkind(bus);
         eternia.dev.Smoke.install();
         NeoForge.EVENT_BUS.addListener(eternia.artisans.Pathways::register);
+        NeoForge.EVENT_BUS.addListener(eternia.item.ItemEssence::commands);
     }
 }

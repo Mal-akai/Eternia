@@ -1,0 +1,34 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#minecraft:axes",
+      "required": false
+    },
+    {
+      "id": "#minecraft:hoes",
+      "required": false
+    },
+    {
+      "id": "#minecraft:pickaxes",
+      "required": false
+    },
+    {
+      "id": "#minecraft:shovels",
+      "required": false
+    },
+    "eternia_artisans:obsidian_grindstone",
+    "eternia_dragonkind:earth_pickaxe",
+    "eternia_dragonkind:earth_sickle",
+    "eternia_dragonkind:glacial_pickaxe",
+    "eternia_dragonkind:glacial_sickle",
+    "eternia_dragonkind:inferno_pickaxe",
+    "eternia_dragonkind:inferno_sickle",
+    "eternia_dragonkind:light_pickaxe",
+    "eternia_dragonkind:light_sickle",
+    "eternia_dragonkind:tempest_pickaxe",
+    "eternia_dragonkind:tempest_sickle",
+    "eternia_dragonkind:withered_pickaxe",
+    "eternia_dragonkind:withered_sickle"
+  ]
+}

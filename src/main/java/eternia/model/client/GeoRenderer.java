@@ -34,9 +34,9 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
     }
 
     private static final class Instance {
-        final Animator animator; final Animator.Layer body; final Pose pose; final Rig rig;
+        final Animator animator; final Animator.Layer body, head; final Pose pose; final Rig rig;
         Instance(GeoModel model, Map<String, GeoAnimation> anims) {
-            animator = new Animator(model, anims); body = animator.layer("body", 5); pose = new Pose(model); rig = new Rig(model);
+            animator = new Animator(model, anims); body = animator.layer("body", 5); head = animator.layer("head", 5); pose = new Pose(model); rig = new Rig(model);
         }
     }
 
@@ -59,6 +59,7 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
         Instance in = instances.computeIfAbsent(entity, e -> new Instance(model, Assets.animations(ns, name)));
         float ticks = entity.tickCount + partialTicks;
         entity.animate(in.body, ticks);
+        entity.animateHead(in.head, ticks);
         in.animator.pose(in.pose, ticks);
         in.rig.solve(in.pose);
         int n = model.bones.size();

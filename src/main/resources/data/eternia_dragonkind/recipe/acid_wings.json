@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SHS",
+  "CEC",
+  "SBS"
+ ],
+ "key": {
+  "S": "eternia_dragonkind:acid_scale",
+  "H": "eternia_dragonkind:acid_heart",
+  "C": "eternia_dragonkind:acid_claw",
+  "E": "minecraft:elytra",
+  "B": "eternia_dragonkind:acid_blood"
+ },
+ "result": {
+  "id": "eternia_dragonkind:acid_wings",
+  "count": 1
+ }
+}
