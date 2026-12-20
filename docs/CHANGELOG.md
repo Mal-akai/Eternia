@@ -1,3 +1,9 @@
+# 2026-12-19 — Dragonkind survival armory and original worn armor (Aristotle)
+
+- Added 150 native shaped recipes and recipe-book unlocks: 72 armor pieces, 54 weapons, 6 shields, 6 talismans, 6 lenses, 6 brooches. Native scales/parts and vanilla reinforcement materials only. Existing 12 wing recipes, items, appearance in inventory, stats, behavior and IDs untouched.
+- Original 18 equipment profiles and 36 original RGBA pixel atlases matching six dragon species and three armor weights; native humanoid and leggings layers. Existing armor material now selects correct equipment asset instead of vanilla diamond/netherite. 18 native species scale repair tags.
+- Provisional art and recipe costs. Static checks passed on noncolliding shaped recipes (including mirrors), registered item IDs, advancement trigger ingredients/rewards, matching texture paths, transparency and repair tags. Real wear rendering, crafting and repair need client/server gameplay testing. Generator and preview included.
+
 # Original Dragonkind creature art (branch aristotle/dragon-model-art)
 
 - Replaces the shared graybox art on all twelve built-in Dragonkind species with original plated, crested and streamlined meshes and dedicated pixel textures.

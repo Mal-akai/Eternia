@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"has_material":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"eternia_dragonkind:earth_claw"}]}}},"requirements":[["has_material"]],"rewards":{"recipes":["eternia_dragonkind:earth_spear"]}}
