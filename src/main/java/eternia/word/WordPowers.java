@@ -37,6 +37,8 @@ public final class WordPowers {
     public static final Map<String, WordPower> ALL = new LinkedHashMap<>();
     /** REFLECT: player → {until (game time), percent}. */
     static final Map<UUID, long[]> REFLECTING = new HashMap<>();
+    /** Last damage each player dealt (for ECHO). */
+    static final Map<UUID, Float> LAST_DEALT = new HashMap<>();
 
     /** A Word's first ability (True Soul). */
     private static void add(String word, String name, String trueSoul, String enlightened, int cost, int cooldownSeconds, WordPower.Cast cast) {
@@ -525,8 +527,6 @@ public final class WordPowers {
                 p.heal(p.getMaxHealth()); cleanse(p); p.clearFire(); fx(p, ParticleTypes.HEART, 12); sound(p, SoundEvents.BEACON_ACTIVATE, 1.4f); return true; });
     }
 
-    /** Last damage each player dealt (for ECHO). */
-    static final Map<UUID, Float> LAST_DEALT = new HashMap<>();
 
     /** Word damage rules: rebound, exposure, last stand, foresight, absorbing, echoing. */
     static void damage(LivingIncomingDamageEvent e) {
@@ -603,7 +603,7 @@ public final class WordPowers {
         bad.forEach(e::removeEffect);
     }
 
-    static boolean undead(LivingEntity e) { return e.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD); }
+    static boolean undead(LivingEntity e) { return e.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.UNDEAD); }
 
     /** Every creature within {@code r} that is hunting the player stops. */
     static void forget(ServerPlayer p, double r) {
