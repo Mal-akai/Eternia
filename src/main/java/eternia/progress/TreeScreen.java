@@ -14,7 +14,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 final class TreeScreen extends Screen {
     static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff7f8f9a, GREEN = 0xff7fd48a, PANEL = 0xf00b1722, EDGE = 0xffbb986c;
     static final int NODE = 22;
-    int slot = 0;
+    int slot = 0, scroll = 0;
     String hovered;
 
     TreeScreen() { super(Component.literal("Arts")); }
@@ -27,16 +27,28 @@ final class TreeScreen extends Screen {
     int cellW() { return Math.max(NODE + 8, (width - 60) / Math.max(1, TreeData.columns)); }
     int cellH() { return Math.max(NODE + 10, (height - 100) / Math.max(1, TreeData.rows)); }
     int nx(TreeData.Node n) { return left() + n.x() * cellW() + (cellW() - NODE) / 2; }
-    int ny(TreeData.Node n) { return top() + n.y() * cellH() + (cellH() - NODE) / 2; }
+    int ny(TreeData.Node n) { return top() + n.y() * cellH() + (cellH() - NODE) / 2 - scroll; }
+    int bottom() { return height - 40; }
+    int maxScroll() { return Math.max(0, top() + (TreeData.rows - 1) * cellH() + (cellH() + NODE) / 2 - bottom()); }
+    boolean visible(int y) { return y >= top() && y + NODE <= bottom(); }
+    int clipY(int y) { return Math.max(top(), Math.min(bottom(), y)); }
+
+    @Override public boolean mouseScrolled(double x, double y, double sx, double sy) {
+        if (y < top() || y > bottom() || maxScroll() == 0 || sy == 0) return false;
+        scroll = Math.max(0, Math.min(maxScroll(), scroll + (sy > 0 ? -cellH() : cellH())));
+        hovered = null;
+        return true;
+    }
 
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
         
+        scroll = Math.max(0, Math.min(scroll, maxScroll()));
         var s = ProgressClient.state;
         var owned = s.nodes();
         g.text(font, "A R T S", 12, 10, GOLD, true);
         String pts = s.free() + " points to spend";
         g.text(font, pts, width - 12 - font.width(pts), 10, GREEN, true);
-        g.text(font, "Sprint and train to earn points. Green: ready to learn. Gold: learned.", 12, 22, MUTED, false);
+        g.text(font, "Train to earn points. Green: available. Gold: learned. Scroll for more.", 12, 22, MUTED, false);
 
         // Branch titles.
         for (var b : TreeData.BRANCHES.values()) {
@@ -51,22 +63,32 @@ final class TreeScreen extends Screen {
             int color = owned.contains(n.id()) ? GOLD : owned.contains(r) ? GREEN : 0xff3a4a56;
             int x1 = nx(p) + NODE / 2, y1 = ny(p) + NODE, x2 = nx(n) + NODE / 2, y2 = ny(n);
             int mid = (y1 + y2) / 2;
-            g.verticalLine(x1, y1, mid, color);
-            g.horizontalLine(Math.min(x1, x2), Math.max(x1, x2), mid, color);
-            g.verticalLine(x2, mid, y2, color);
+            if (Math.max(y1, y2) < top() || Math.min(y1, y2) > bottom()) continue;
+            g.verticalLine(x1, clipY(Math.min(y1, mid)), clipY(Math.max(y1, mid)), color);
+            if (mid >= top() && mid <= bottom()) g.horizontalLine(Math.min(x1, x2), Math.max(x1, x2), mid, color);
+            g.verticalLine(x2, clipY(Math.min(mid, y2)), clipY(Math.max(mid, y2)), color);
         }
         hovered = null;
         for (var n : TreeData.NODES.values()) {
             int x = nx(n), y = ny(n);
+            if (!visible(y)) continue;
             boolean have = owned.contains(n.id()), ready = !have && TreeData.available(n, owned);
             int branch = TreeData.BRANCHES.containsKey(n.branch()) ? TreeData.BRANCHES.get(n.branch()).color() : CREAM;
             g.fill(x, y, x + NODE, y + NODE, have ? 0xff3b2f17 : ready ? 0xff17331d : 0xff131c24);
             g.outline(x, y, NODE, NODE, have ? GOLD : ready ? (s.free() >= n.cost() ? GREEN : 0xff4f7a55) : 0xff3a4a56);
             String mark = n.ability() != null ? "✦" : n.name().substring(0, 1);
-            g.centeredText(font, mark, x + NODE / 2, y + 7, have ? GOLD : ready ? branch : MUTED);
+            if (n.ability() == null || !AbilityIcons.draw(g, n.ability(), x + 3, y + 3, 16))
+                g.centeredText(font, mark, x + NODE / 2, y + 7, have ? GOLD : ready ? branch : MUTED);
+            else if (!have && !ready) g.fill(x + 2, y + 2, x + NODE - 2, y + NODE - 2, 0x8809121b);
             int slotted = s.slots().indexOf(n.ability() == null ? "\u0000" : n.ability());
             if (slotted >= 0) { String k = keyName(slotted).substring(0, 1); g.text(font, k, x + NODE - 2 - font.width(k), y + 2, CREAM, true); }
             if (mx >= x && mx < x + NODE && my >= y && my < y + NODE) hovered = n.id();
+        }
+        if (maxScroll() > 0) {
+            int h = Math.max(12, (bottom() - top()) / 4), track = Math.max(0, bottom() - top() - h);
+            int y = top() + (int)((long)track * scroll / maxScroll());
+            g.fill(width - 10, top(), width - 6, bottom(), 0xff202a35);
+            g.fill(width - 10, y, width - 6, y + h, EDGE);
         }
         // Key slot picker for abilities.
         g.text(font, "Put learned abilities on:", 12, height - 26, MUTED, false);
@@ -115,8 +137,9 @@ final class TreeScreen extends Screen {
             int bx = slotX(i), by = height - 30;
             if (x >= bx && x < bx + SLOT_W && y >= by && y < by + 16) { slot = i; return true; }
         }
-        if (hovered != null) {
-            var n = TreeData.NODES.get(hovered);
+        for (var n : TreeData.NODES.values()) {
+            int nx = nx(n), ny = ny(n);
+            if (!visible(ny) || x < nx || x >= nx + NODE || y < ny || y >= ny + NODE) continue;
             var owned = ProgressClient.state.nodes();
             if (owned.contains(n.id())) {
                 if (n.ability() != null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.ASSIGN, n.ability(), slot));
