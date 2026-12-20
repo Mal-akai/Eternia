@@ -33,48 +33,15 @@ export DISPLAY=:99
 mkdir -p screens
 ( for i in $(seq -w 1 40); do sleep 20; import -display :99 -window root "screens/shot-$i.png" 2>/dev/null; done ) &
 shooter=$!
-# Real-input UI test: presses keys and clicks like a player would, screenshotting each step (ui-*.png).
+# UI test: the client script (eternia.dev.SmokeClient) logs "Eternia UI step NAME"; screenshot each step.
 ui() {
-  for i in $(seq 1 120); do grep -q "Eternia smoke: placed creatures" smoke-client.log 2>/dev/null && break; sleep 2; done
-  sleep 25
-  xwininfo -root -tree | grep -E "[0-9]+x[0-9]+\+" | head -20 | sed 's/^/UI tree: /'
-  # The game window: the largest window smaller than the screen.
-  win=$(xwininfo -root -tree | python3 -c "
-import re,sys
-best=(0,'')
-for l in sys.stdin:
-    m=re.search(r'(0x[0-9a-f]+).*?(\\d+)x(\\d+)\\+',l)
-    if m and int(m.group(2))<1280 and int(m.group(2))*int(m.group(3))>best[0]: best=(int(m.group(2))*int(m.group(3)),m.group(1))
-print(best[1])")
-  [ -z "$win" ] && { echo "UI: no window"; return; }
-  xdotool windowactivate "$win" 2>/dev/null; xdotool windowfocus "$win" 2>/dev/null
-  eval "$(xdotool getwindowgeometry --shell "$win")"
-  # Minecraft's automatic GUI scale: the largest s with width/s >= 320 and height/s >= 240.
-  scale=$(python3 -c "w,h=$WIDTH,$HEIGHT;s=1
-while w//(s+1)>=320 and h//(s+1)>=240: s+=1
-print(s)")
-  gw=$(( (WIDTH + scale - 1) / scale )); gh=$(( (HEIGHT + scale - 1) / scale ))
-  echo "UI: window ${WIDTH}x${HEIGHT} at $X,$Y gui scale $scale (${gw}x${gh})"
-  shot() { sleep 2; import -display :99 -window root "screens/ui-$1.png" 2>/dev/null; echo "UI: shot $1"; }
-  # XTEST input (like a real keyboard and mouse), not synthetic window events, which games may ignore.
-  click() { xdotool mousemove $(( X + $1 * scale )) $(( Y + $2 * scale )); sleep 0.3; xdotool mousedown 1; sleep 0.15; xdotool mouseup 1; sleep 1; }
-  key() { xdotool keydown "$1"; sleep 0.15; xdotool keyup "$1"; sleep 1.5; }
-  shot 01-world
-  # Character screen (J): click each tab. Layout from CharacterScreen: 358x230 panel centred, tabs at y 24.
-  key j; shot 02-character
-  cs=$(python3 -c "print(min(1,($gw-8)/358,($gh-8)/230))")
-  for t in 1 2 3 0; do
-    tx=$(python3 -c "print(int(($gw-358*$cs)/2+(10+$t*84+41)*$cs))"); ty=$(python3 -c "print(int(($gh-230*$cs)/2+33*$cs))")
-    click "$tx" "$ty"; shot "03-character-tab$t"
+  touch smoke-client.log
+  tail -n +1 -F smoke-client.log 2>/dev/null | while read -r line; do
+    case "$line" in *"Eternia UI step "*)
+      name=$(echo "$line" | sed -E 's/.*Eternia UI step ([^ ]+).*/\1/'); sleep 1.5
+      import -display :99 -window root "screens/ui-$name.png" 2>/dev/null; echo "UI: $line" | cut -c1-200;;
+    esac
   done
-  key Escape
-  # Skill tree (K): click Vigor II (column 0, row 1), which needs Vigor I (bought by the smoke hook).
-  key k; shot 04-tree
-  cw=$(( (gw - 60) / 8 )); [ $cw -lt 30 ] && cw=30; ch=$(( (gh - 100) / 4 )); [ $ch -lt 32 ] && ch=32
-  vx=$(( 30 + (cw - 22) / 2 + 11 )); vy=$(( 44 + ch + (ch - 22) / 2 + 11 ))
-  xdotool mousemove $(( X + vx * scale )) $(( Y + vy * scale )); shot 05-tree-hover
-  click "$vx" "$vy"; shot 06-tree-bought
-  key Escape
 }
 ui > ui.log 2>&1 &
 uidriver=$!

@@ -19,17 +19,21 @@ public final class ProgressClient {
     static long receivedAt;
 
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("eternia", "abilities"));
-    static final KeyMapping TREE = new KeyMapping("key.eternia.skill_tree", 75, CATEGORY);           // K
+    static final KeyMapping TREE = new KeyMapping("key.eternia.skill_tree", com.mojang.blaze3d.platform.InputConstants.KEY_K, CATEGORY);
     static final KeyMapping[] CAST = {
-        new KeyMapping("key.eternia.ability_1", 82, CATEGORY),                                          // R
-        new KeyMapping("key.eternia.ability_2", 71, CATEGORY),                                          // G
-        new KeyMapping("key.eternia.ability_3", 86, CATEGORY)};                                         // V
+        new KeyMapping("key.eternia.ability_1", com.mojang.blaze3d.platform.InputConstants.KEY_R, CATEGORY),
+        new KeyMapping("key.eternia.ability_2", com.mojang.blaze3d.platform.InputConstants.KEY_G, CATEGORY),
+        new KeyMapping("key.eternia.ability_3", com.mojang.blaze3d.platform.InputConstants.KEY_V, CATEGORY)};
 
     static void install(IEventBus bus) {
         bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(TREE); for (var k : CAST) e.register(k); });
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ProgressClient::keys);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ProgressClient::hud);
+        if (Boolean.getBoolean("eternia.smoke")) net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(eternia.dev.SmokeClient::tick);
     }
+
+    /** Launch-test view of what the client was told it owns. */
+    public static java.util.List<String> ownedForTest() { return state.nodes(); }
 
     static void receive(ProgressSync s) { state = s; receivedAt = System.currentTimeMillis(); }
 
