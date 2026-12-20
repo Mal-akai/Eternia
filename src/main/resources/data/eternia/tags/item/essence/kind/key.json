@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "eternia_dungeons:dungeon_key_common",
+    "eternia_dungeons:dungeon_key_epic",
+    "eternia_dungeons:dungeon_key_legendary",
+    "eternia_dungeons:dungeon_key_rare",
+    "eternia_dungeons:dungeon_key_uncommon"
+  ]
+}

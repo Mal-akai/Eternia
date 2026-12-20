@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "eternia_dragonkind:lightning_adult_egg",
+    "eternia_dragonkind:lightning_ancient_egg",
+    "eternia_dragonkind:lightning_blood",
+    "eternia_dragonkind:lightning_claw",
+    "eternia_dragonkind:lightning_eye",
+    "eternia_dragonkind:lightning_hatchling_egg",
+    "eternia_dragonkind:lightning_heart",
+    "eternia_dragonkind:lightning_juvenile_egg",
+    "eternia_dragonkind:lightning_primordial_egg",
+    "eternia_dragonkind:lightning_scale",
+    "eternia_dragonkind:lightning_wings",
+    "minecraft:lightning_rod"
+  ]
+}

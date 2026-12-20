@@ -16,5 +16,6 @@ public final class Eternia {
         new eternia.dragonkind.Dragonkind(bus);
         eternia.dev.Smoke.install();
         NeoForge.EVENT_BUS.addListener(eternia.artisans.Pathways::register);
+        NeoForge.EVENT_BUS.addListener(eternia.item.ItemEssence::commands);
     }
 }
