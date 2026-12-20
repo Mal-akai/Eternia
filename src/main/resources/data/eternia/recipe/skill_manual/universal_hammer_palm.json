@@ -3,8 +3,8 @@
   "category": "misc",
   "ingredients": [
     "minecraft:book",
-    "minecraft:iron_ingot",
-    "minecraft:leather"
+    "minecraft:leather",
+    "minecraft:iron_block"
   ],
   "result": {
     "id": "eternia:skill_book",
