@@ -47,7 +47,23 @@ public final class Progress {
         NeoForge.EVENT_BUS.addListener(Progress::tick);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { apply(p); sync(p); } });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> COOLDOWNS.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener(Progress::commands);
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) ProgressClient.install(bus);
+    }
+
+    /** Operator-only test command: /skilltree points <amount> gives points to yourself. */
+    private static void commands(net.neoforged.neoforge.event.RegisterCommandsEvent e) {
+        e.getDispatcher().register(net.minecraft.commands.Commands.literal("skilltree")
+            .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
+            .then(net.minecraft.commands.Commands.literal("points")
+                .then(net.minecraft.commands.Commands.argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 100000))
+                    .executes(c -> {
+                        var p = c.getSource().getPlayerOrException();
+                        int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "amount");
+                        PlayerPoints.grant(p, n); sync(p);
+                        c.getSource().sendSuccess(() -> Component.literal("Gave " + n + " points (" + PlayerPoints.free(p) + " to spend)"), false);
+                        return 1;
+                    }))));
     }
 
     private static void network(RegisterPayloadHandlersEvent event) {
