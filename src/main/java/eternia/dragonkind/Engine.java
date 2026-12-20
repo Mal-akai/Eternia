@@ -63,7 +63,7 @@ final class Engine {
         ITEMS.register(bus); TABS.register(bus);
         NeoForge.EVENT_BUS.addListener(Engine::start);
         NeoForge.EVENT_BUS.addListener(Engine::commands);
-        NeoForge.EVENT_BUS.addListener(FieldGuide::login);
+        // The field notes live in the Codex Bestiary; no book is handed out on join (/dragonbook still gives one).
     }
     private static boolean isDragonPart(Item item){
         String path=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath();

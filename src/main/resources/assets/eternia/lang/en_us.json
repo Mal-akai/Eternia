@@ -6,10 +6,9 @@
  "entity.eternia.rig_test": "Rig Test",
  "entity.eternia.graybox_dragon": "Graybox Dragon (placeholder)",
  "key.eternia.skill_tree": "Codex: Arts",
- "key.eternia.ability_1": "Ability 1",
- "key.eternia.ability_2": "Ability 2",
- "key.eternia.ability_3": "Ability 3",
- "key.category.eternia.abilities": "Eternia: Abilities",
+ "key.eternia.ability_1": "Ability slot 1",
+ "key.eternia.ability_2": "Ability slot 2",
+ "key.eternia.ability_3": "Ability slot 3",
  "effect.eternia.paralysis": "Paralysis",
  "effect.eternia.fear": "Fear",
  "effect.eternia.black_burn": "Black Burn",
@@ -25,5 +24,6 @@
  "attribute.eternia.accuracy": "Accuracy",
  "attribute.eternia.dodge": "Dodge",
  "attribute.eternia.crit_chance": "Crit Chance",
- "attribute.eternia.crit_damage": "Crit Damage"
+ "attribute.eternia.crit_damage": "Crit Damage",
+ "key.category.eternia.main": "Eternia"
 }

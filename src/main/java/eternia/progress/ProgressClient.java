@@ -18,7 +18,7 @@ public final class ProgressClient {
     static volatile ProgressSync state = new ProgressSync(0, List.of(), List.of("", "", ""), List.of(0, 0, 0), List.of(0, 0, 0), 0, 0, 0, false);
     static long receivedAt;
 
-    private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("eternia", "abilities"));
+    private static final KeyMapping.Category CATEGORY = eternia.codex.Keys.CATEGORY;
     static final KeyMapping TREE = new KeyMapping("key.eternia.skill_tree", com.mojang.blaze3d.platform.InputConstants.KEY_K, CATEGORY);
     static final KeyMapping[] CAST = {
         new KeyMapping("key.eternia.ability_1", com.mojang.blaze3d.platform.InputConstants.KEY_R, CATEGORY),

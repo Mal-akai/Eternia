@@ -32,7 +32,7 @@ public final class Abilities {
             if (look.lengthSqr() < 1e-4) return false;
             look = look.normalize().scale(1.6);
             p.setDeltaMovement(look.x, Math.max(0.25, p.getDeltaMovement().y), look.z);
-            p.needsSync = true;
+            launch(p);
             sound(p, SoundEvents.ENDER_DRAGON_FLAP, 0.6f, 1.6f);
             burst(p, ParticleTypes.CLOUD, 10);
             return true;
@@ -122,6 +122,12 @@ public final class Abilities {
         return best;
     }
 
+    /** A player's movement is decided on their own client, so a server-side velocity change must be sent to them. */
+    static void launch(ServerPlayer p) {
+        p.needsSync = true;
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));
+    }
+
     /** Pushes {@code e} away from {@code from}, respecting knockback resistance. */
     static void push(LivingEntity e, Vec3 from, double strength, double lift) {
         strength *= 1 - e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
@@ -130,6 +136,6 @@ public final class Abilities {
         if (d.lengthSqr() < 1e-4) d = new Vec3(0, 0, 1);
         d = d.normalize().scale(strength);
         e.setDeltaMovement(e.getDeltaMovement().add(d.x, lift, d.z));
-        e.needsSync = true;
+        if (e instanceof ServerPlayer target) launch(target); else e.needsSync = true;
     }
 }
