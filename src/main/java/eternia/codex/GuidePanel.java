@@ -17,7 +17,7 @@ final class GuidePanel extends Screen {
         int x = 10, y = 6, w = width - 20;
         String[][] parts = {
             {"Controls", "Codex: " + key("key.eternia.character") + "   ·   Soul tree: " + key("key.eternia.skill_tree")
-                + "   ·   Abilities: " + key("key.eternia.ability_1") + ", " + key("key.eternia.ability_2") + ", " + key("key.eternia.ability_3")
+                + "   ·   Skills: " + key("key.eternia.ability_1") + ", " + key("key.eternia.ability_2") + ", " + key("key.eternia.ability_3") + ", " + key("key.eternia.ability_4") + ", " + key("key.eternia.ability_5") + " (next loadout: " + key("key.eternia.loadout_next") + ")"
                 + "   ·   Word: " + key("key.eternia.word") + " (switch: " + key("key.eternia.word_next") + ")"},
             {"Systemus", "Systemus trains you: sprint and exert yourself to earn Physical and Magika points and spend them on your body in Character. It also seals your soul at 10 Tao. Everything Systemus gives, it takes back when you ascend."},
             {"Soul tree", "Once the seal lifts, your Tao can grow. Every milestone of maximum Tao gives soul points for the soul tree: a stronger body, more Tao, Tao moves. At 100 Tao you gain Soul Sight."},

@@ -15,7 +15,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 /** Client only: the last state the server sent, the keys, and the ability bar on the HUD. */
 public final class ProgressClient {
     private ProgressClient() {}
-    static volatile ProgressSync state = new ProgressSync(0, List.of(), List.of("", "", ""), List.of(0, 0, 0), List.of(0, 0, 0), 0, 0, 0, false, "", 0, 0, 0, -1, List.of(), true, 0, false);
+    static volatile ProgressSync state = new ProgressSync(0, List.of(), List.of("", "", "", "", ""), List.of(0, 0, 0, 0, 0), List.of(0, 0, 0, 0, 0), 0, 0, 0, false, "", 0, 0, 0, -1, List.of(), true, 0, false, 0);
     static long receivedAt;
 
     private static final KeyMapping.Category CATEGORY = eternia.codex.Keys.CATEGORY;
@@ -23,12 +23,15 @@ public final class ProgressClient {
     static final KeyMapping[] CAST = {
         new KeyMapping("key.eternia.ability_1", com.mojang.blaze3d.platform.InputConstants.KEY_R, CATEGORY),
         new KeyMapping("key.eternia.ability_2", com.mojang.blaze3d.platform.InputConstants.KEY_G, CATEGORY),
-        new KeyMapping("key.eternia.ability_3", com.mojang.blaze3d.platform.InputConstants.KEY_V, CATEGORY)};
+        new KeyMapping("key.eternia.ability_3", com.mojang.blaze3d.platform.InputConstants.KEY_V, CATEGORY),
+        new KeyMapping("key.eternia.ability_4", com.mojang.blaze3d.platform.InputConstants.KEY_H, CATEGORY),
+        new KeyMapping("key.eternia.ability_5", com.mojang.blaze3d.platform.InputConstants.KEY_N, CATEGORY)};
+    static final KeyMapping PRESET = new KeyMapping("key.eternia.loadout_next", com.mojang.blaze3d.platform.InputConstants.KEY_Y, CATEGORY);
     static final KeyMapping WORD = new KeyMapping("key.eternia.word", com.mojang.blaze3d.platform.InputConstants.KEY_Z, CATEGORY);
     static final KeyMapping WORD_NEXT = new KeyMapping("key.eternia.word_next", com.mojang.blaze3d.platform.InputConstants.KEY_B, CATEGORY);
 
     static void install(IEventBus bus) {
-        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(TREE); for (var k : CAST) e.register(k); e.register(WORD); e.register(WORD_NEXT); });
+        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(TREE); for (var k : CAST) e.register(k); e.register(WORD); e.register(WORD_NEXT); e.register(PRESET); });
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ProgressClient::keys);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ProgressClient::hud);
         if (Boolean.getBoolean("eternia.smoke")) net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(eternia.dev.SmokeClient::tick);
@@ -62,6 +65,7 @@ public final class ProgressClient {
         while (TREE.consumeClick()) if (mc.gui.screen() == null) eternia.codex.Codex.open(eternia.codex.Codex.ARTS);
         while (WORD.consumeClick()) if (mc.gui.screen() == null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.WORD, "", 0));
         while (WORD_NEXT.consumeClick()) if (mc.gui.screen() == null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.WORD_NEXT, "", 0));
+        while (PRESET.consumeClick()) if (mc.gui.screen() == null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.PRESET, "", -1));
         for (int i = 0; i < CAST.length; i++)
             while (CAST[i].consumeClick()) if (mc.gui.screen() == null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.CAST, "", i));
     }
@@ -77,6 +81,9 @@ public final class ProgressClient {
         if (!any) return;
         GuiGraphicsExtractor g = e.getGuiGraphics();
         int x = g.guiWidth() / 2 + 98, y = g.guiHeight() - 22;
+        int total = s.slots().size() * 22 + (s.word().isEmpty() ? 0 : 26);
+        if (x + total > g.guiWidth() - 2) { x = g.guiWidth() / 2 - total / 2; y = g.guiHeight() - 64; } // narrow screens: above the hotbar
+        g.text(mc.font, "" + (s.preset() + 1), x - 8, y + 6, 0xff7f8f9a, true);
         double elapsed = (System.currentTimeMillis() - receivedAt) / 50.0;
         for (int i = 0; i < s.slots().size(); i++) {
             int bx = x + i * 22;

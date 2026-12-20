@@ -1,3 +1,7 @@
+# Five skill keys and three loadout presets (branch claude/progression)
+
+- **5 skill keys** (R, G, V, H, N by default) and **3 loadout presets**: switch with Y, or the 1/2/3 tabs on the Skills page. Each preset keeps its own 5 skills. Existing slots stay in preset 1. On narrow screens the skill bar moves above the hotbar.
+
 # Abilities work for new characters, Mana vs Stamina, and a celestial Soul Tree (branch claude/progression)
 
 Author: Claude, from GOD/Noxys's playtest (20 Dec 2026). PROVISIONAL balance.

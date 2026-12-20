@@ -42,5 +42,8 @@
   "itemGroup.eternia_skills": "Eternia • Skills",
   "effect.eternia.imbued": "Tao Imbuement",
   "effect.eternia.suppressed": "Tao Suppression",
-  "effect.eternia.soul_sanctum": "Soul Sanctum"
+  "effect.eternia.soul_sanctum": "Soul Sanctum",
+  "key.eternia.ability_4": "Ability slot 4",
+  "key.eternia.ability_5": "Ability slot 5",
+  "key.eternia.loadout_next": "Next loadout preset"
 }

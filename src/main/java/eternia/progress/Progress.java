@@ -31,7 +31,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  */
 public final class Progress {
     private Progress() {}
-    public static final int SLOTS = 3;
+    public static final int SLOTS = 5, PRESETS = 3;
 
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "eternia");
     /** The abilities a player has put on their keys. Saved with the player and kept on death. */
@@ -102,6 +102,7 @@ public final class Progress {
             case ProgressAction.ASSIGN -> assign(p, a.id(), a.slot());
             case ProgressAction.WORD -> eternia.word.Words.speak(p);
             case ProgressAction.WORD_NEXT -> eternia.word.Words.next(p);
+            case ProgressAction.PRESET -> choosePreset(p, a.slot());
             default -> {}
         }
         sync(p);
@@ -123,11 +124,7 @@ public final class Progress {
         level.playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, net.minecraft.sounds.SoundSource.PLAYERS,
             0.8f, 0.9f + Math.min(0.9f, PlayerPoints.soulNodes(p).size() * 0.01f));
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, p.getX(), p.getY() + 1.2, p.getZ(), 6, 0.3, 0.4, 0.3, 0.02);
-        if (node.ability() != null) {
-            var slots = new ArrayList<>(p.getData(SLOTTED));
-            int empty = slots.indexOf("");
-            if (empty >= 0 && !slots.contains(node.ability())) { slots.set(empty, node.ability()); p.setData(SLOTTED, slots); }
-        }
+        if (node.ability() != null) autoSlot(p, node.ability());
         apply(p);
     }
 
@@ -158,30 +155,53 @@ public final class Progress {
         return out;
     }
 
-    /** Puts an ability on the first empty key, if there is one and it is not already on a key. */
+    // Loadouts (Noxys, 20 Dec 2026): 5 key slots, 3 presets to switch between. SLOTTED holds all presets one after
+    // another (preset 0 first); the active preset number lives in the soul journal.
+    public static int preset(ServerPlayer p) { return Math.floorMod(PlayerPoints.journal(p).getIntOr("loadout", 0), PRESETS); }
+
+    /** The active preset's slots (always SLOTS long). */
+    static List<String> slots(ServerPlayer p) {
+        var all = new ArrayList<>(p.getData(SLOTTED));
+        while (all.size() < SLOTS * PRESETS) all.add("");
+        int from = preset(p) * SLOTS;
+        return new ArrayList<>(all.subList(from, from + SLOTS));
+    }
+
+    static void setSlots(ServerPlayer p, List<String> slots) {
+        var all = new ArrayList<>(p.getData(SLOTTED));
+        while (all.size() < SLOTS * PRESETS) all.add("");
+        int from = preset(p) * SLOTS;
+        for (int i = 0; i < SLOTS; i++) all.set(from + i, i < slots.size() ? slots.get(i) : "");
+        p.setData(SLOTTED, all);
+    }
+
+    /** Switches to another preset (or the next one with -1). */
+    static void choosePreset(ServerPlayer p, int which) {
+        int next = which < 0 ? preset(p) + 1 : which;
+        PlayerPoints.journal(p).putInt("loadout", Math.floorMod(next, PRESETS)); PlayerPoints.save(p);
+        p.sendOverlayMessage(Component.literal("Loadout " + (preset(p) + 1)).withColor(0xffeac27c));
+    }
+
+    /** Puts an ability on the first empty key of the active preset, if it is not already on a key. */
     public static void autoSlot(ServerPlayer p, String ability) {
-        var slots = new ArrayList<>(p.getData(SLOTTED));
-        while (slots.size() < SLOTS) slots.add("");
+        var slots = slots(p);
         int empty = slots.indexOf("");
-        if (empty >= 0 && !slots.contains(ability)) { slots.set(empty, ability); p.setData(SLOTTED, slots); }
+        if (empty >= 0 && !slots.contains(ability)) { slots.set(empty, ability); setSlots(p, slots); }
     }
 
     static void assign(ServerPlayer p, String ability, int slot) {
-        if (slot >= 0 && slot < SLOTS && ability.isEmpty()) { // clear the key
-            var slots = new ArrayList<>(p.getData(SLOTTED)); while (slots.size() < SLOTS) slots.add("");
-            slots.set(slot, ""); p.setData(SLOTTED, slots); return;
-        }
-        if (slot < 0 || slot >= SLOTS || !owned(p).contains(ability)) return;
-        var slots = new ArrayList<>(p.getData(SLOTTED));
-        while (slots.size() < SLOTS) slots.add("");
+        if (slot < 0 || slot >= SLOTS) return;
+        var slots = slots(p);
+        if (ability.isEmpty()) { slots.set(slot, ""); setSlots(p, slots); return; } // clear the key
+        if (!owned(p).contains(ability)) return;
         int was = slots.indexOf(ability);
         if (was >= 0) slots.set(was, slots.get(slot));
         slots.set(slot, ability);
-        p.setData(SLOTTED, slots);
+        setSlots(p, slots);
     }
 
     static void cast(ServerPlayer p, int slot) {
-        var slots = p.getData(SLOTTED);
+        var slots = slots(p);
         if (slot < 0 || slot >= slots.size() || p.isSpectator() || !p.isAlive()) return;
         var ability = Abilities.ALL.get(slots.get(slot));
         if (ability == null || !owned(p).contains(ability.id())) return;
@@ -243,8 +263,7 @@ public final class Progress {
 
     public static void sync(ServerPlayer p) {
         long now = p.level().getGameTime();
-        var slots = new ArrayList<>(p.getData(SLOTTED));
-        while (slots.size() < SLOTS) slots.add("");
+        var slots = slots(p);
         var left = new ArrayList<Integer>(); var total = new ArrayList<Integer>();
         var mine = COOLDOWNS.getOrDefault(p.getUUID(), Map.of());
         for (String s : slots) {
@@ -255,7 +274,7 @@ public final class Progress {
         int[] wordCd = eternia.word.Words.cooldown(p);
         PacketDistributor.sendToPlayer(p, new ProgressSync(PlayerPoints.soulFree(p), PlayerPoints.soulNodes(p), slots, left, total,
             PlayerPoints.stamina(p), PlayerPoints.mana(p), eternia.life.Souls.of(p).current(), PlayerPoints.monarch(p),
-            eternia.word.Words.revealed(p), eternia.word.Words.stage(p), wordCd[0], wordCd[1], eternia.word.Words.selectedIndex(p), skills(p), PlayerPoints.sealed(p), PlayerPoints.soulPeak(p), PlayerPoints.systemus(p)));
+            eternia.word.Words.revealed(p), eternia.word.Words.stage(p), wordCd[0], wordCd[1], eternia.word.Words.selectedIndex(p), skills(p), PlayerPoints.sealed(p), PlayerPoints.soulPeak(p), PlayerPoints.systemus(p), preset(p)));
     }
 
     /** Called by the core when training earns points, to show the player the loop working. */

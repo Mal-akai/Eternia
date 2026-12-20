@@ -107,6 +107,13 @@ final class SkillsPanel extends Screen {
         } else g.textWithWordWrap(font, Component.literal("Choose a skill on the left to see what it does, then click a key slot below to put it there. Right-click a slot to clear it. Keys are changed in Options > Controls > Key Binds > Eternia."), dx, TOP + 2, dw, MUTED, false);
         // Key slots.
         g.text(font, "Loadout", 10, slotsY() - 11, GOLD, false);
+        for (int i = 0; i < Progress.PRESETS; i++) {
+            int px = presetX(i), py = slotsY() - 13;
+            boolean on = i == s.preset();
+            g.fill(px, py, px + 12, py + 11, on ? 0xff3b2f17 : 0xff131c24);
+            g.outline(px, py, 12, 11, on ? GOLD : LINE);
+            g.centeredText(font, "" + (i + 1), px + 6, py + 2, on ? GOLD : MUTED);
+        }
         for (int i = 0; i < Progress.SLOTS; i++) {
             int x = slotX(i), w = slotW(), sy = slotsY();
             boolean hover = mx >= x && mx < x + w && my >= sy && my < sy + 22;
@@ -115,12 +122,16 @@ final class SkillsPanel extends Screen {
             String id = i < s.slots().size() ? s.slots().get(i) : "";
             var slotted = Abilities.ALL.get(id);
             if (slotted != null) AbilityIcons.draw(g, id, x + 3, sy + 3, 16);
-            g.text(font, TreeScreen.keyName(i) + ": " + (slotted == null ? "empty" : slotted.name()), x + 22, sy + 7, slotted == null ? MUTED : CREAM, false);
+            String label = TreeScreen.keyName(i) + ": " + (slotted == null ? "empty" : slotted.name());
+            if (font.width(label) > w - 24) label = TreeScreen.keyName(i) + (slotted == null ? ": -" : "");
+            g.text(font, label, x + 22, sy + 7, slotted == null ? MUTED : CREAM, false);
         }
         String keys = "Change keys: Options > Controls > Key Binds > Eternia";
-        if (font.width(keys) + font.width("Loadout") + 30 < width) g.text(font, keys, width - 10 - font.width(keys), slotsY() - 11, MUTED, false);
+        if (font.width(keys) + font.width("Loadout") + 80 < width) g.text(font, keys, width - 10 - font.width(keys), slotsY() - 11, MUTED, false);
         super.extractRenderState(g, mx, my, dt);
     }
+
+    int presetX(int i) { return 10 + font.width("Loadout") + 6 + i * 15; }
 
     @Override public boolean mouseScrolled(double x, double y, double sx, double sy) {
         scroll = Math.max(0, scroll - (int) Math.signum(sy) * ROW);
@@ -138,6 +149,10 @@ final class SkillsPanel extends Screen {
                     ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.ASSIGN, selected, i));
                 return true;
             }
+        }
+        for (int i = 0; i < Progress.PRESETS; i++) {
+            int px = presetX(i), py = slotsY() - 13;
+            if (x >= px && x < px + 12 && y >= py && y < py + 11) { ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.PRESET, "", i)); return true; }
         }
         if (e.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return true;
         int lw = listW(), yy = TOP - scroll; String group = "";
