@@ -3,8 +3,7 @@ name: Build Eternia
 # Builds the mod and runs the tests on every push and pull request.
 # The finished JAR appears under the run's "Artifacts" section on the Actions tab.
 on:
-  push:
-  pull_request:
+  push:              # every branch; pull requests show these results (no duplicate PR run)
   workflow_dispatch:
 
 permissions:
