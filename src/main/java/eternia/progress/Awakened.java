@@ -46,10 +46,10 @@ public final class Awakened {
         if (e.loadedFromDisk() || !(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof Mob m) || !(m instanceof Enemy)) return;
         var data = m.getPersistentData();
         if (data.contains(TAG)) return;
-        int roll = level.random.nextInt(1000), acc = 0;
+        int roll = level.getRandom().nextInt(1000), acc = 0;
         for (int i = RANKS.size() - 1; i >= 0; i--) {
             acc += RANKS.get(i).chance();
-            if (roll < acc) { awaken(m, i, ELEMENTS[level.random.nextInt(ELEMENTS.length)]); return; }
+            if (roll < acc) { awaken(m, i, ELEMENTS[level.getRandom().nextInt(ELEMENTS.length)]); return; }
         }
         data.putInt(TAG, -1);
     }
@@ -95,9 +95,9 @@ public final class Awakened {
         if (r < 0) return;
         var rank = RANKS.get(r);
         var killer = e.getSource().getEntity() instanceof ServerPlayer sp ? sp : null;
-        if (level.random.nextFloat() < rank.book()) {
+        if (level.getRandom().nextFloat() < rank.book()) {
             var pool = Skills.universal();
-            m.spawnAtLocation(level, Skills.book(pool.get(level.random.nextInt(pool.size()))));
+            m.spawnAtLocation(level, Skills.book(pool.get(level.getRandom().nextInt(pool.size()))));
         }
         level.addFreshEntity(new net.minecraft.world.entity.ExperienceOrb(level, m.getX(), m.getY(), m.getZ(), rank.xp()));
         level.sendParticles(ParticleTypes.SOUL, m.getX(), m.getY() + 1, m.getZ(), 20 + r * 20, 0.5, 0.8, 0.5, 0.05);
@@ -108,7 +108,8 @@ public final class Awakened {
     public static String test(ServerLevel level, net.minecraft.core.BlockPos at) {
         var sb = new StringBuilder();
         for (int i = 0; i < RANKS.size(); i++) {
-            var z = net.minecraft.world.entity.EntityType.ZOMBIE.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            var type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.parse("minecraft:zombie")).orElse(null);
+            var z = type == null ? null : type.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND) instanceof Mob mob ? mob : null;
             if (z == null) return "zombie not created";
             z.setPos(at.getX() + 0.5, at.getY() + 60, at.getZ() + 0.5);
             awaken(z, i, ELEMENTS[i]);
