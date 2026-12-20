@@ -1,12 +1,12 @@
 First sight|If the birds go quiet, look up. A dragon can mark one hunter, pass over the rest and come back for the same face. Watch its head. When the jaws part, move across its aim.
-Finding dragons|Younglings hunt in the Overworld. The common six are Fire, Ice, Air, Earth, Light and Darkness. Some worlds also harbour Water, Lightning, Thunder, Poison, Acid and Psychic dragons.
-Age and appetite|Wyrmling, Youngling, Prime, Elder, Titan. These are the five stages you can meet. Time and meat speed growth. A feeding dragon can recover health. Take the meat before it does.
+Finding dragons|Wild younglings currently gather in surface wilderness. The ordinary spawn pool contains Fire, Ice, Air, Earth, Light and Darkness; Water, Lightning, Thunder, Acid, Psychic and Poison appear with the expanded affinity option. The intended realm-specific habitats are not yet fully active.
+Age and appetite|Wyrmling, Youngling, Prime, Elder and Titan are physical ages, not fixed Tao capacities. Time and feeding advance growth; a feeding dragon may recover health. Size alone does not tell you the strength of its soul.
 Dens and eggs|Look for a round opening in the hillside. Three heaps of treasure flank the nest. Strike an egg to hatch it, but leave a clear path back to the entrance.
 The hunt|Stay spread out. A dragon can sweep its tail, lift prey and drop it. Close ranks only to rescue a friend. When the ground starts to glow, get out of the marked area.
 The chase|At half health a dragon may flee. It seeks a gap of 120 blocks and heals in safety. Close the gap and it runs again. At 65% health it may return. Keep an eye on the sky.
 Dragon spoils|Each affinity has a heart, scales, claws, blood and an eye. Gather parts of one affinity for a pair of wings. Keep the eye for your collection. You will need an Elytra.
 Making wings|Put a scale in each corner. Place the heart above the Elytra and blood below it. Put a claw on either side. All parts must match. The heart decides the colour of your flight.
-Wearing wings|Use the Curios back slot to keep your chestplate and set bonuses. Without Curios, wear the wings on your chest. A pair on your chest takes priority over a pair on your back.
+Wearing wings|Place dragon wings in the chestplate slot. They replace your chestplate for now; a separate native back slot is not available in this version. No Curios dependency is needed.
 First flight|Double-tap jump to hover. Tap jump in a fall to glide. Look where you want to go. Hold jump for thrust. Coast to dive. Hold back to brake into hover.
 Earthfall|Hold crouch in flight with Earth or Fire wings. Drop six blocks to strike, sixteen for a deep crater with Earth. Stay clear of homes. Even stone can break.
 Safe landings|Crouching folds your wings and pulls you down fast. Release and tap jump to glide. A wrap halves most hits. Ice blocks 75% and Earth blocks 85%. Brake before a safe landing.
@@ -14,8 +14,8 @@ Fire|Pyre throws prey into the air and sets it alight. Leave the circle before i
 Ice|Whiteout draws prey inward and freezes it. Spread out before the crystals rise.\n\nWings\nDive to chill and slow nearby foes. Freezing damage cannot harm you.
 Earth|Fault pulls prey down and slows it. Keep clear of the mark, even in flight.\n\nWings\nCrouch in place to brace against hits and knockback. Try a dive from sixteen blocks.
 Air|Cyclone draws prey in and hurls it skyward. Watch for a second attack as you fall.\n\nWings\nFalls and gliding impacts cannot hurt you.
-Light|Dawn strips harmful effects from the dragon and marks its prey with a glow.\n\nWings\nFly or crouch to heal yourself, nearby players and peaceful creatures every two seconds.
-Darkness|Eclipse blinds prey and restores the dragon as it deals damage.\n\nWings\nGlide through deep shadow to turn invisible. Worn gear may still give you away.
+Light|Light is associated with healing and growth. Dawn strips harmful effects from the dragon and marks its prey with a glow.\n\nWings\nFly or crouch to heal yourself, nearby players and peaceful creatures every two seconds.
+Darkness|Darkness seeks to consume and spread shadow. Eclipse blinds prey and restores the dragon as it deals damage.\n\nWings\nGlide through deep shadow to turn invisible. Worn gear may still give you away.
 Water|Undertow pulls prey down, puts out flames and slows escape.\n\nWings\nSprint-swim to drive yourself through water. You can breathe beneath the surface.
 Lightning|Arc jumps between targets and leaves them glowing and slowed. Keep your distance from allies.\n\nWings\nGlide fast until the chime. Strike a foe in melee to discharge.
 Thunder|Clap blasts prey away. Keep solid ground behind you.\n\nWings\nCross the speed threshold in a glide for a sonic boom. Slow down to arm it again.

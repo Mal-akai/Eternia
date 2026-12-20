@@ -80,6 +80,9 @@ Author: Claude, for Noxys. All costs, cooldowns and strengths are **provisional 
 - Launch test casts every Word ability in both forms and every Arts ability.
 - Word stages renamed Hidden / Awakened / Attuned (canon #43: True Soul and Enlightenment are late-game milestones, not 350 or 1,500 Tao). These Word kits are the provisional pre-ascension (Systemus) layer of #42.
 - Merged Aristotle's #41: 9 more learned Arts (Backstep, Edge Alignment, Low Sweep, Current Step, Stone Brace, Soft Landing, Antidote Veil, Quench, Lumen Mark), original pixel icons for the HUD and tree, cast effects, and a scrolling tree (45 nodes).
+# Dragonkind field atlas — original brass-bound journal (aristotle/dragon-field-atlas)
+- Replaced missing-image layout with responsive two-page field/brood index, original pixel seals, complete paginated text, visible close/navigation controls and SDL left-click/key constants. Preserves book item recognition and existing guide entry IDs.
+- Corrected inaccurate Curios instructions, clarified physical age vs soul capacity and current spawn-pool restrictions; no claim that the future realm ecology is live. Tested 28 entry IDs and pagination geometry at 320x180, 427x240, 480x270, 640x360 and 960x540; real book-use/GUI playtest pending.
 
 # Skill tree, abilities, and the J key fix (branch claude/progression)
 
