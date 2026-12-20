@@ -3,8 +3,8 @@
   "category": "misc",
   "ingredients": [
     "minecraft:book",
-    "minecraft:feather",
-    "minecraft:rabbit_hide"
+    "minecraft:rabbit_hide",
+    "minecraft:sugar"
   ],
   "result": {
     "id": "eternia:skill_book",
