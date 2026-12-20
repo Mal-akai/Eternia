@@ -81,8 +81,8 @@ public final class ProgressClient {
         if (!any) return;
         GuiGraphicsExtractor g = e.getGuiGraphics();
         int x = g.guiWidth() / 2 + 98, y = g.guiHeight() - 22;
-        int total = s.slots().size() * 22 + (s.word().isEmpty() ? 0 : 26);
-        if (x + total > g.guiWidth() - 2) { x = g.guiWidth() / 2 - total / 2; y = g.guiHeight() - 64; } // narrow screens: above the hotbar
+        int barW = s.slots().size() * 22 + (s.word().isEmpty() ? 0 : 26);
+        if (x + barW > g.guiWidth() - 2) { x = g.guiWidth() / 2 - barW / 2; y = g.guiHeight() - 64; } // narrow screens: above the hotbar
         g.text(mc.font, "" + (s.preset() + 1), x - 8, y + 6, 0xff7f8f9a, true);
         double elapsed = (System.currentTimeMillis() - receivedAt) / 50.0;
         for (int i = 0; i < s.slots().size(); i++) {
