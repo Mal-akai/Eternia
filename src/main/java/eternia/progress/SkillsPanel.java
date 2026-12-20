@@ -32,6 +32,18 @@ final class SkillsPanel extends Screen {
         var ids = new ArrayList<String>(s.skills());
         for (String n : s.nodes()) { var node = TreeData.NODES.get(n); if (node != null && node.ability() != null && !ids.contains(node.ability())) ids.add(node.ability()); }
         var out = new ArrayList<Row>();
+        // The player's Ability package first (#55): its skills, unlocked or still locked.
+        var pack = Packages.ALL.get(s.pack());
+        if (pack != null) {
+            String group = "Ability: " + pack.name() + "  (mastery " + s.mastery() + ")";
+            int tier = Packages.tierAt(s.mastery());
+            for (int i = 0; i < pack.skills().size(); i++) {
+                var sk = pack.skills().get(i);
+                if (!Abilities.ALL.containsKey(sk.cast())) continue;
+                if (sk.tier() <= tier) add(out, group, sk.cast());
+                else out.add(new Row(group, "locked:" + i, sk.name() + "  (locked)"));
+            }
+        }
         for (var fuel : Ability.Fuel.values()) {
             String group = switch (fuel) { case STAMINA -> "Physical (Stamina)"; case MANA -> "Magical (Mana)"; case TAO -> "Soul (Tao)"; };
             for (String id : ids) { var a = Abilities.ALL.get(id); if (a != null && a.fuel() == fuel) add(out, group, id); }
@@ -102,6 +114,17 @@ final class SkillsPanel extends Screen {
             ty = g.textWithWordWrap(font, Component.literal("From: " + source(a.id())), dx, ty, dw, MUTED, false) + 2;
             int key = s.slots().indexOf(a.id());
             g.text(font, key >= 0 ? "On key: " + TreeScreen.keyName(key) : "Not on a key yet", dx, ty, key >= 0 ? GOLD : MUTED, false);
+        } else if (selected != null && selected.startsWith("locked:")) {
+            var pack = Packages.ALL.get(s.pack());
+            int i = Integer.parseInt(selected.substring(7));
+            if (pack != null && i < pack.skills().size()) {
+                var sk = pack.skills().get(i); var la = Abilities.ALL.get(sk.cast());
+                int need = Packages.TIER_AT[Math.min(sk.tier(), Packages.TIER_AT.length - 1)];
+                int ty = TOP + 2;
+                g.text(font, sk.name() + " (locked)", dx, ty, MUTED, true); ty += 12;
+                if (la != null) ty = g.textWithWordWrap(font, Component.literal(la.description()), dx, ty, dw, CREAM, false) + 6;
+                g.textWithWordWrap(font, Component.literal("Unlocks when you have used " + pack.name() + "'s skills " + need + " times (now " + s.mastery() + ")."), dx, ty, dw, SKY, false);
+            }
         } else if (selected != null && selected.startsWith("word:")) {
             g.textWithWordWrap(font, Component.literal(selected.substring(5) + ": a power of your Word. Use it with the Word key and switch with Next Word ability; read it in Soul."), dx, TOP + 2, dw, CREAM, false);
         } else g.textWithWordWrap(font, Component.literal("Choose a skill on the left to see what it does, then click a key slot below to put it there. Right-click a slot to clear it. Keys are changed in Options > Controls > Key Binds > Eternia."), dx, TOP + 2, dw, MUTED, false);

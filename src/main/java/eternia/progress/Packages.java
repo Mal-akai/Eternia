@@ -79,8 +79,11 @@ public final class Packages {
 
     public static int mastery(ServerPlayer p) { return PlayerPoints.journal(p).getIntOr("packageMastery", 0); }
 
-    public static int tier(ServerPlayer p) {
-        int m = mastery(p), t = 0;
+    public static int tier(ServerPlayer p) { return tierAt(mastery(p)); }
+
+    /** The tier reached at a mastery count (also used by the client). */
+    public static int tierAt(int m) {
+        int t = 0;
         for (int i = 0; i < TIER_AT.length; i++) if (m >= TIER_AT[i]) t = i;
         return t;
     }
