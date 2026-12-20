@@ -121,3 +121,49 @@ for f in os.listdir(OUT):
     if f.endswith('.png'):
         im = Image.open(os.path.join(OUT, f)).convert('RGBA'); a = im.getchannel('A')
         Image.merge('RGBA', (a, a, a, a)).save(os.path.join(OUT, f))
+
+# ---- Soul Sanctum sky and mirror floor (Noxys's reference: a black mirror reflecting a galaxy, with ripples) ----
+import numpy as np
+
+def fbm(h, w, octaves, seed, wrap_x=True):
+    g = np.random.default_rng(seed); out = np.zeros((h, w)); amp = 1.0; tot = 0
+    for o in range(octaves):
+        gh, gw = 2 ** (o + 2), 2 ** (o + 3)
+        grid = g.random((gh + 1, gw + 1))
+        if wrap_x: grid[:, -1] = grid[:, 0]
+        ys = np.linspace(0, gh, h, endpoint=False); xs = np.linspace(0, gw, w, endpoint=False)
+        y0 = ys.astype(int); x0 = xs.astype(int); fy = (ys - y0)[:, None]; fx = (xs - x0)[None, :]
+        fy = fy * fy * (3 - 2 * fy); fx = fx * fx * (3 - 2 * fx)
+        a = grid[y0][:, x0]; b = grid[y0][:, x0 + 1]; c = grid[y0 + 1][:, x0]; d = grid[y0 + 1][:, x0 + 1]
+        out += amp * ((a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy); tot += amp; amp *= 0.5
+    return out / tot
+
+def nebula():
+    h, w = 512, 1024
+    n = fbm(h, w, 6, 11); m = fbm(h, w, 5, 12)
+    lat = np.linspace(-1, 1, h)[:, None]; lon = np.linspace(0, 2 * np.pi, w, endpoint=False)[None, :]
+    band = np.exp(-((lat - 0.25 * np.sin(lon * 1.0 + 0.6)) / 0.22) ** 2)          # the galaxy band
+    arc = np.exp(-((lat + 0.15 * np.sin(lon * 2 + 1.3) - 0.05) / 0.035) ** 2)       # a bright blue streak
+    teal = band * np.clip(n * 1.6 - 0.45, 0, 1)
+    blue = band * np.clip(m * 1.4 - 0.35, 0, 1) * 0.8 + arc * (0.5 + 0.5 * m)
+    r = 0.05 * blue + 0.02; gch = 0.75 * teal + 0.25 * blue + 0.02; b = 0.55 * teal + 1.0 * blue + 0.05
+    rng = np.random.default_rng(5); stars = (rng.random((h, w)) > 0.9965) * rng.random((h, w))
+    img = np.stack([r + stars, gch + stars, b + stars], -1)
+    img = (np.clip(img, 0, 1) * 255).astype(np.uint8)
+    Image.fromarray(img, 'RGB').convert('RGBA').save(os.path.join(OUT, 'sanctum_sky.png'))
+
+def mirror():
+    s = 512; y, x = np.mgrid[0:s, 0:s] / (s - 1) * 2 - 1
+    r = np.hypot(x, y); a = np.arctan2(y, x)
+    swirl = 0.5 + 0.5 * np.sin(a * 3 + r * 14)                                         # a slow vortex
+    rings = np.exp(-((np.mod(r * 9, 1) - 0.5) / 0.08) ** 2) * 0.35                    # still ripples
+    n = fbm(s, s, 5, 21, wrap_x=False)
+    teal = np.clip(n * 1.5 - 0.5, 0, 1) * (swirl ** 3)
+    fade = np.clip(1 - r, 0, 1) ** 0.6
+    rng = np.random.default_rng(9); stars = (rng.random((s, s)) > 0.997) * rng.random((s, s)) * 0.8
+    R = (0.03 + 0.05 * rings + stars) * fade; G = (0.35 * teal + 0.25 * rings + stars) * fade; B = (0.3 * teal + 0.6 * rings + 0.12 * swirl ** 4 + stars) * fade
+    img = (np.clip(np.stack([R, G, B], -1), 0, 1) * 255).astype(np.uint8)
+    Image.fromarray(img, 'RGB').convert('RGBA').save(os.path.join(OUT, 'sanctum_mirror.png'))
+
+nebula(); mirror()
+print('sanctum sky and mirror written')

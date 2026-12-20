@@ -76,6 +76,11 @@ public final class Sanctum {
             body.teleportTo(room, x, FLOOR + 1, z, Set.of(), body.getYRot(), body.getXRot(), false);
         }
         p.addEffect(new MobEffectInstance(eternia.power.Status.SOUL_SANCTUM, DURATION, 0));
+        // The look (Noxys's reference): a galaxy all around and a black mirror floor that ripples where you move.
+        var mid = new net.minecraft.world.phys.Vec3(centre.getX() + 0.5, FLOOR + 1, centre.getZ() + 0.5);
+        eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.SKY, 0xffffff, 110f, DURATION + 40, null, 0);
+        eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.MIRROR, 0xffffff, 48f, DURATION + 40, null, 0);
+        eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.RING, eternia.power.Vfx.color(eternia.power.Vfx.theme("", affinity)), RADIUS * 2f, 30, null, 0);
         room.playSound(null, centre, SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.5f, 0.5f);
         p.sendSystemMessage(Component.literal("Your Soul Sanctum opens. " + (inside.size() - 1) + " drawn in with you.").withColor(0xffffe08a));
         return true;
@@ -110,6 +115,11 @@ public final class Sanctum {
                 double dx = e.getX() - (s.centre().getX() + 0.5), dz = e.getZ() - (s.centre().getZ() + 0.5);
                 if (dx * dx + dz * dz > (RADIUS - 1) * (RADIUS - 1) || e.getY() < FLOOR - 3)
                     e.teleportTo(room, s.centre().getX() + 0.5, FLOOR + 1, s.centre().getZ() + 0.5, Set.of(), e.getYRot(), e.getXRot(), false);
+            }
+            if (now % 4 == 0) for (var o : s.inside()) {    // ripples spread from anything moving on the mirror
+                var e = find(room, o.id());
+                if (e == null || !e.isAlive() || e.getDeltaMovement().horizontalDistanceSqr() < 0.0015) continue;
+                eternia.vfx.SpellFx.spawn(room, new net.minecraft.world.phys.Vec3(e.getX(), FLOOR + 1.03, e.getZ()), eternia.vfx.SpellFx.RING, 0x6fb8ff, 2.6f, 22, null, 0);
             }
             if (now % 5 == 0) {
                 var theme = eternia.power.Vfx.theme("", s.affinity());
@@ -165,8 +175,8 @@ public final class Sanctum {
             for (int y = 1; y <= 6; y++) room.setBlock(pos.above(y), Blocks.AIR.defaultBlockState(), 2);
             if (d > RADIUS + 0.5) continue;
             boolean rim = d > RADIUS - 1;
-            room.setBlock(pos, rim ? palette[2] : ((x * 7 + z * 13) & 3) == 0 ? palette[1] : palette[0], 2);
-            if (palette.length > 3 && !rim) room.setBlock(pos.above(), palette[3], 2);
+            // An invisible floor: the mirror is drawn over it (see open). The rim keeps the affinity's blocks as the edge.
+            room.setBlock(pos, rim ? palette[2] : Blocks.BARRIER.defaultBlockState(), 2);
         }
     }
 
@@ -207,6 +217,6 @@ public final class Sanctum {
         var room = server.getLevel(DIMENSION);
         if (room == null) return "Sanctum dimension MISSING";
         build(room, new BlockPos(63 * SPACING, FLOOR, 0), "fire");
-        return "Sanctum loaded: fire arena floor " + room.getBlockState(new BlockPos(63 * SPACING + 3, FLOOR, 2)).getBlock().getDescriptionId();
+        return "Sanctum loaded: floor " + room.getBlockState(new BlockPos(63 * SPACING + 3, FLOOR, 2)).getBlock().getDescriptionId() + ", rim " + room.getBlockState(new BlockPos(63 * SPACING + RADIUS, FLOOR, 0)).getBlock().getDescriptionId();
     }
 }

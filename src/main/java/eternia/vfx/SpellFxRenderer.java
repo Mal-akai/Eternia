@@ -19,7 +19,8 @@ import net.minecraft.resources.Identifier;
  */
 public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.State> {
     static final Identifier CIRCLE = tex("magic_circle"), INNER = tex("magic_circle_inner"), GLOW = tex("glow"), RING = tex("ring"),
-        BEAM = tex("beam"), STAR = tex("star"), SHELL = tex("shell");
+        BEAM = tex("beam"), STAR = tex("star"), SHELL = tex("shell"),
+        SKY = tex("sanctum_sky"), MIRROR = tex("sanctum_mirror");
     static Identifier tex(String n) { return Identifier.fromNamespaceAndPath("eternia", "textures/fx/" + n + ".png"); }
     static final int LIGHT = 0xF000F0;
 
@@ -89,6 +90,15 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                     pose.popPose();
                 }
                 sphere(out, pose, GLOW, r * 0.5f, 0xffffff, alpha, 0);
+            }
+            case SpellFx.SKY -> {     // a galaxy around the whole Sanctum; below the floor it reads as its reflection
+                pose.rotate(Axis.YP, (float) Math.toRadians(s.t * 0.05));
+                sphere(out, pose, SKY, s.size, rgb, alpha, 0);
+            }
+            case SpellFx.MIRROR -> {  // the black mirror floor: a slow vortex of reflected light and still ripples
+                pose.translate(0, 0.02, 0);
+                pose.pushPose(); pose.rotate(Axis.YP, (float) Math.toRadians(s.t * 0.4)); flat(out, pose, MIRROR, s.size, rgb, alpha); pose.popPose();
+                pose.pushPose(); pose.translate(0, 0.01, 0); pose.rotate(Axis.YP, (float) Math.toRadians(-s.t * 0.25)); flat(out, pose, MIRROR, s.size * 0.6f, rgb, alpha * 0.6f); pose.popPose();
             }
             default -> { }
         }
