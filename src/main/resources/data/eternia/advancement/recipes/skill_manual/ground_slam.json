@@ -10,18 +10,11 @@
           }
         ]
       }
-    },
-    "has_recipe": {
-      "trigger": "minecraft:recipe_unlocked",
-      "conditions": {
-        "recipe": "eternia:skill_manual/ground_slam"
-      }
     }
   },
   "requirements": [
     [
-      "has_book",
-      "has_recipe"
+      "has_book"
     ]
   ],
   "rewards": {
