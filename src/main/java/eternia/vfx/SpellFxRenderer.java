@@ -21,12 +21,12 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
     static final Identifier CIRCLE = tex("magic_circle"), INNER = tex("magic_circle_inner"), GLOW = tex("glow"), RING = tex("ring"),
         BEAM = tex("beam"), STAR = tex("star"), SHELL = tex("shell"),
         SKY = tex("sanctum_sky"), MIRROR = tex("sanctum_mirror"),
-        WSKY = tex("white_sky"), WMIRROR = tex("white_mirror"), WRING = tex("white_ring"), ONE = tex("the_one");
+        WSKY = tex("white_sky"), WMIRROR = tex("white_mirror"), WRING = tex("white_ring");
     static Identifier tex(String n) { return Identifier.fromNamespaceAndPath("eternia", "textures/fx/" + n + ".png"); }
     static final int LIGHT = 0xF000F0;
 
     public static class State extends EntityRenderState {
-        int kind, color, life; float size, length, t, yaw, pitch, face;
+        int kind, color, life; float size, length, t, yaw, pitch, face, ex, ey, ez;
     }
 
     public SpellFxRenderer(EntityRendererProvider.Context ctx) { super(ctx); }
@@ -40,7 +40,12 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
         s.kind = e.kind(); s.color = e.color(); s.life = Math.max(1, e.life()); s.size = e.size(); s.length = e.length();
         s.t = e.tickCount + partial; s.yaw = e.getYRot(); s.pitch = e.getXRot();
         var me = net.minecraft.client.Minecraft.getInstance().player;   // billboards turn to face the viewer
-        if (me != null) s.face = (float) Math.toDegrees(Math.atan2(me.getX() - e.getX(), me.getZ() - e.getZ()));
+        if (me != null) {
+            s.face = (float) Math.toDegrees(Math.atan2(me.getX() - e.getX(), me.getZ() - e.getZ()));
+            var eye = me.getEyePosition(partial);
+            double px = net.minecraft.util.Mth.lerp(partial, e.xo, e.getX()), py = net.minecraft.util.Mth.lerp(partial, e.yo, e.getY()), pz = net.minecraft.util.Mth.lerp(partial, e.zo, e.getZ());
+            s.ex = (float) (eye.x - px); s.ey = (float) (eye.y - py); s.ez = (float) (eye.z - pz);
+        }
     }
 
     @Override public void submit(State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
@@ -104,17 +109,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                 pose.pushPose(); pose.translate(0, 0.01, 0); pose.rotate(Axis.YP, (float) Math.toRadians(-s.t * 0.25)); flat(out, pose, MIRROR, s.size * 0.6f, rgb, alpha * 0.6f); pose.popPose();
             }
             // The White Room: the same idea in white, drawn with normal transparency (glow cannot show on white).
-            case SpellFx.THE_ONE -> {  // a vast figure whose body is a galaxy, standing in the lake, with its reflection
-                pose.rotate(Axis.YP, (float) Math.toRadians(s.face));
-                float h = s.size, w = h * 0.5f, sway = (float) Math.sin(s.t * 0.02) * 0.02f * h;
-                soft = true;
-                int c = argb(0xffffff, alpha), r = argb(0xffffff, alpha * 0.45f);
-                out.submitCustomGeometry(pose, RenderTypes.entityTranslucent(ONE), (p, b) -> {
-                    v(b, p, -w + sway, h, 0, 0, 0, c); v(b, p, -w, 0, 0, 0, 1, c); v(b, p, w, 0, 0, 1, 1, c); v(b, p, w + sway, h, 0, 1, 0, c);
-                    v(b, p, -w, 0, 0, 0, 1, r); v(b, p, -w - sway, -h, 0, 0, 0, r); v(b, p, w - sway, -h, 0, 1, 0, r); v(b, p, w, 0, 0, 1, 1, r);
-                });
-                soft = false;
-            }
+            case SpellFx.THE_ONE -> OneModel.draw(out, pose, s.size, alpha, s.ex, s.ey, s.ez, s.t);
             case SpellFx.WHITE_SKY -> { pose.rotate(Axis.YP, (float) Math.toRadians(s.t * 0.03)); soft = true; sphere(out, pose, WSKY, s.size, 0xffffff, alpha, 0); soft = false; }
             case SpellFx.WHITE_MIRROR -> { pose.translate(0, 0.02, 0); soft = true; flat(out, pose, WMIRROR, s.size, 0xffffff, alpha); soft = false; }
             case SpellFx.WHITE_RING -> { pose.translate(0, 0.03, 0); soft = true; flat(out, pose, WRING, s.size * (0.15f + 0.85f * ease(f)), 0xffffff, alpha * (1f - f)); soft = false; }
@@ -143,15 +138,17 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
 
     /** A flat square on the ground plane (both faces), radius r. */
     static void flat(SubmitNodeCollector out, PoseStack pose, Identifier tex, float r, int rgb, float a) {
+        final boolean single = soft;
         int c = argb(rgb, a);
         out.submitCustomGeometry(pose, soft ? RenderTypes.entityTranslucent(tex) : RenderTypes.eyes(tex), (p, b) -> {
             v(b, p, -r, 0, -r, 0, 0, c); v(b, p, -r, 0, r, 0, 1, c); v(b, p, r, 0, r, 1, 1, c); v(b, p, r, 0, -r, 1, 0, c);
-            v(b, p, r, 0, -r, 1, 0, c); v(b, p, r, 0, r, 1, 1, c); v(b, p, -r, 0, r, 0, 1, c); v(b, p, -r, 0, -r, 0, 0, c);
+            if (!single) { v(b, p, r, 0, -r, 1, 0, c); v(b, p, r, 0, r, 1, 1, c); v(b, p, -r, 0, r, 0, 1, c); v(b, p, -r, 0, -r, 0, 0, c); }
         });
     }
 
     /** A UV sphere, texture scrolling with {@code spin}. */
     static void sphere(SubmitNodeCollector out, PoseStack pose, Identifier tex, float r, int rgb, float a, float spin) {
+        final boolean single = soft;
         if (r <= 0.01f) return;
         int c = argb(rgb, a);
         final int LON = 20, LAT = 12;
@@ -163,7 +160,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                     double p0 = 2 * Math.PI * j / LON, p1 = 2 * Math.PI * (j + 1) / LON;
                     float u0 = (float) j / LON + off, u1 = (float) (j + 1) / LON + off, w0 = (float) i / LAT, w1 = (float) (i + 1) / LAT;
                     pt(b, p, r, t0, p0, u0, w0, c); pt(b, p, r, t1, p0, u0, w1, c); pt(b, p, r, t1, p1, u1, w1, c); pt(b, p, r, t0, p1, u1, w0, c);
-                    pt(b, p, r, t0, p1, u1, w0, c); pt(b, p, r, t1, p1, u1, w1, c); pt(b, p, r, t1, p0, u0, w1, c); pt(b, p, r, t0, p0, u0, w0, c);
+                    if (!single) { pt(b, p, r, t0, p1, u1, w0, c); pt(b, p, r, t1, p1, u1, w1, c); pt(b, p, r, t1, p0, u0, w1, c); pt(b, p, r, t0, p0, u0, w0, c); }
                 }
             }
         });
@@ -175,6 +172,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
 
     /** An open cylinder along +Y from 0 to h (both faces), texture scrolling upward. */
     static void cylinder(SubmitNodeCollector out, PoseStack pose, Identifier tex, float r, float h, int rgb, float a, float t) {
+        final boolean single = soft;
         if (r <= 0.005f || h <= 0) return;
         int c = argb(rgb, a);
         final int SIDES = 16;
@@ -185,7 +183,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                 float x0 = (float) (r * Math.cos(a0)), z0 = (float) (r * Math.sin(a0)), x1 = (float) (r * Math.cos(a1)), z1 = (float) (r * Math.sin(a1));
                 float u0 = (float) j / SIDES, u1 = (float) (j + 1) / SIDES;
                 v(b, p, x0, 0, z0, u0, rep - scroll, c); v(b, p, x0, h, z0, u0, -scroll, c); v(b, p, x1, h, z1, u1, -scroll, c); v(b, p, x1, 0, z1, u1, rep - scroll, c);
-                v(b, p, x1, 0, z1, u1, rep - scroll, c); v(b, p, x1, h, z1, u1, -scroll, c); v(b, p, x0, h, z0, u0, -scroll, c); v(b, p, x0, 0, z0, u0, rep - scroll, c);
+                if (!single) { v(b, p, x1, 0, z1, u1, rep - scroll, c); v(b, p, x1, h, z1, u1, -scroll, c); v(b, p, x0, h, z0, u0, -scroll, c); v(b, p, x0, 0, z0, u0, rep - scroll, c); }
             }
         });
     }

@@ -1,3 +1,10 @@
+# The White Room v3: flicker fix and a 3D One (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (20 Dec 2026): the sky was "seizure inducing"; "a 3d model for the one where the galaxy texture of him moves when you move".
+
+- **Flicker fixed:** see-through effects (the White Room sky, its ripples) drew every surface twice, front and back on the same spot, and the two fought every frame in a flashing checker pattern. They now draw once.
+- **The One in 3D:** a tall, slender figure with broad shoulders and a short mantle, built from smooth shapes (original design). His body is a window into deep space: the galaxy texture is taken from the direction you look, so it stays still while his outline moves over it as you walk. His edges glow violet, two stars burn for eyes, he breathes slowly, and his reflection stands in the lake.
+
 # The White Room v2: the lake (branch claude/progression)
 
 Author: Claude, from GOD/Noxys (20 Dec 2026): "more for the scene from thor love and thunder, with the one being a galaxy". PROVISIONAL look.
