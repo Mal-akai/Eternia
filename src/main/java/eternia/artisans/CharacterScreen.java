@@ -131,6 +131,8 @@ final class CharacterScreen extends Screen {
         button(g,317,88,23,14,"+",monarch()&&cr<Circuits.cap(part)&&workerBudget()>=Cultivation.CIRCUIT_COST,false,mx,my);
         label(g,monarch()?Circuits.EFFECT[part]:"Natural affinity and Word only",158,106,MUTED);
         label(g,"Physical attributes",158,122,GOLD);
+        if(points()<=0&&body==baseBody)label(g,"No Physical Points: sprint and train to earn them",158,193,0xffd4a05f);
+        else if(dirty())label(g,"Press Save to keep your changes",158,193,0xffd4a05f);
         int[] attrs=Circuits.PHYSICAL[part];
         for(int k=0;k<attrs.length;k++){
             int a=attrs[k],y=136+21*k,r=Body.rank(body,a);

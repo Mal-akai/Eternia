@@ -73,6 +73,13 @@ public final class PlayerPoints {
     // ---- Soul tree ledger (Noxys, 20 Dec 2026): soul points come from maximum-Tao milestones after the seal lifts. ----
 
     public static boolean sealed(ServerPlayer p) { return Tao.sealed(d(p)); }
+    /** Launch-test hook: spend one Physical Point on a body stat through the real investment rules. */
+    public static String testInvest(ServerPlayer p, int stat) {
+        var d = d(p); int before = d.getIntOr("body", 0);
+        boolean ok = Cultivation.invest(d, Circuits.replace(before, stat, Body.rank(before, stat) + 1), d.getIntOr("allocation", 0), d.getIntOr("circuits", 0));
+        if (ok) { dirty(p); Body.apply(p, d); }
+        return "invest " + (ok ? "accepted" : "rejected") + ", stat " + stat + " rank " + Body.rank(before, stat) + " -> " + Body.rank(d.getIntOr("body", 0), stat) + ", ranks left " + Cultivation.freeRanks(d);
+    }
     /** True once Systemus has returned to this world (its Character interface only exists then). */
     public static boolean systemus(ServerPlayer p) { return Meditation.get(p).systemus; }
     /** The soul's own maximum (milestones use this, not perk bonuses). */
