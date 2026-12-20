@@ -92,6 +92,12 @@ public final class LegendaryProfiles {
     }
 
     private static void commands(RegisterCommandsEvent event) {
+        // Convenience alias for GOD: one command enters the same permission-checked session.
+        event.getDispatcher().register(literal("theone")
+            .requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+            .executes(ctx -> enter(ctx.getSource(), ONE))
+            .then(literal("off").executes(ctx -> exit(ctx.getSource())))
+            .then(literal("keys").executes(ctx -> keys(ctx.getSource()))));
         event.getDispatcher().register(literal("eternia_profile")
             .requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
             .then(literal("list").executes(c -> list(c.getSource())))
