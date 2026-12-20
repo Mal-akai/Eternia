@@ -92,21 +92,40 @@ public final class WhiteRoom {
         figure(room);
         return "White Room loaded: floor " + room.getBlockState(new BlockPos(3, FLOOR - 1, 3)).getBlock().getDescriptionId()
             + " under " + room.getBlockState(new BlockPos(3, FLOOR, 3)).getBlock().getDescriptionId()
-            + ", planet " + room.getBlockState(new BlockPos(-70, 52, 150)).getBlock().getDescriptionId()
-            + ", old statue gone " + !room.getBlockState(new BlockPos(0, FLOOR + 4, 10)).is(Blocks.OBSIDIAN);
+            + ", old planets gone " + room.getBlockState(new BlockPos(-70, 52, 150)).isAir()
+            + ", mirror sky " + !room.getEntitiesOfClass(eternia.vfx.SpellFx.class, new net.minecraft.world.phys.AABB(new BlockPos(0, FLOOR, 0)).inflate(4), e -> e.kind() == eternia.vfx.SpellFx.WHITE_SKY).isEmpty();
     }
 
-    /** Builds the sky (pale planets) once, and clears the old obsidian figure from earlier builds. */
-    static void figure(ServerLevel room) {
-        if (!room.getBlockState(new BlockPos(-70, 52, 150)).isAir()) return; // the largest planet's top: already built
-        for (int y = 0; y <= 4; y++) for (int x = -2; x <= 2; x++) {
-            var old = new BlockPos(x, FLOOR + y, 10);
-            if (room.getBlockState(old).is(Blocks.OBSIDIAN)) room.setBlock(old, y == 0 ? STILL_WATER.get().defaultBlockState() : Blocks.AIR.defaultBlockState(), 3);
+    /**
+     * The look (Noxys: "like Aquilar, a white version"): no visible floor, only a white mirror of still water that
+     * reflects a pale sky band and ripples where you walk. Drawn as rendered effects; kept alive while anyone is here.
+     */
+    static void scenery(ServerLevel room) {
+        var box = new net.minecraft.world.phys.AABB(new BlockPos(0, FLOOR, 0)).inflate(4);
+        if (!room.getEntitiesOfClass(eternia.vfx.SpellFx.class, box, e -> e.kind() == eternia.vfx.SpellFx.WHITE_SKY).isEmpty()) return;
+        var mid = new net.minecraft.world.phys.Vec3(0.5, FLOOR, 0.5);
+        eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.WHITE_SKY, 0xffffff, 90f, 20 * 60 * 20, null, 0);
+        eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.WHITE_MIRROR, 0xffffff, 80f, 20 * 60 * 20, null, 0);
+    }
+
+    /** Rooms made by older builds had a white floor, water carpet and block planets: clear them once, for good. */
+    static void modernize(ServerLevel room) {
+        if (!room.getBlockState(new BlockPos(3, FLOOR, 3)).is(STILL_WATER.get()) && !room.getBlockState(new BlockPos(3, FLOOR - 1, 3)).is(Blocks.WHITE_CONCRETE)) return;
+        var air = Blocks.AIR.defaultBlockState(); var barrier = Blocks.BARRIER.defaultBlockState();
+        for (int x = -96; x <= 96; x++) for (int z = -96; z <= 96; z++) {
+            room.setBlock(new BlockPos(x, FLOOR, z), air, 2);
+            room.setBlock(new BlockPos(x, FLOOR - 1, z), barrier, 2);
         }
-        planet(room, new BlockPos(-70, 30, 150), 22, "minecraft:white_concrete", "minecraft:light_gray_concrete");
-        planet(room, new BlockPos(90, 45, 120), 12, "minecraft:light_blue_concrete", "minecraft:white_concrete");
-        planet(room, new BlockPos(30, 55, 190), 8, "minecraft:pink_concrete", "minecraft:white_concrete");
-        planet(room, new BlockPos(-140, 50, 60), 6, "minecraft:light_gray_concrete", "minecraft:white_concrete");
+        planet(room, new BlockPos(-70, 30, 150), 22, "minecraft:air", "minecraft:air");
+        planet(room, new BlockPos(90, 45, 120), 12, "minecraft:air", "minecraft:air");
+        planet(room, new BlockPos(30, 55, 190), 8, "minecraft:air", "minecraft:air");
+        planet(room, new BlockPos(-140, 50, 60), 6, "minecraft:air", "minecraft:air");
+    }
+
+    /** Clears old builds and raises the scenery. */
+    static void figure(ServerLevel room) {
+        modernize(room);
+        scenery(room);
     }
 
     /** A hollow sphere with a band of a second colour around its middle. */
@@ -154,8 +173,13 @@ public final class WhiteRoom {
         if (last != null) {
             double dx = p.getX() - last[0], dz = p.getZ() - last[1];
             boolean wasAir = last[2] > 0;
-            if (grounded && wasAir) ripple(p.getX(), p.getZ(), 36);                                 // landing from a jump
-            else if (grounded && dx * dx + dz * dz > 0.004 && p.tickCount % 6 == 0) ripple(p.getX(), p.getZ(), 20); // a step
+            var lvl = (ServerLevel) p.level();
+            var at = new net.minecraft.world.phys.Vec3(p.getX(), FLOOR, p.getZ());
+            if (grounded && wasAir) {                                                                // landing from a jump
+                eternia.vfx.SpellFx.spawn(lvl, at, eternia.vfx.SpellFx.WHITE_RING, 0xffffff, 6f, 40, null, 0);
+                eternia.vfx.SpellFx.spawn(lvl, at, eternia.vfx.SpellFx.WHITE_RING, 0xffffff, 3.5f, 30, null, 0);
+            } else if (grounded && dx * dx + dz * dz > 0.004 && p.tickCount % 7 == 0)                 // a step
+                eternia.vfx.SpellFx.spawn(lvl, at, eternia.vfx.SpellFx.WHITE_RING, 0xffffff, 2.8f, 28, null, 0);
         }
         LAST.put(p.getUUID(), new double[]{p.getX(), p.getZ(), grounded ? 0 : 1});
         // Talking to the figure opens the wishes (again, after walking away and coming back).
@@ -179,20 +203,6 @@ public final class WhiteRoom {
     private static void levelTick(LevelTickEvent.Post e) {
         if (!(e.getLevel() instanceof ServerLevel level) || !level.dimension().equals(DIMENSION)) return;
         if (level.getGameTime() % 4 == 0 && !level.players().isEmpty()) silhouette(level, level.getGameTime());
-        synchronized (RIPPLES) {
-            RIPPLES.removeIf(r -> ++r.age()[0] > r.max());
-            for (var r : RIPPLES) {
-                int age = r.age()[0];
-                if (age % 2 != 0) continue;
-                double crest = 0.3 + age * 0.28, trail = crest - 0.7;
-                int n = 10 + (int) (crest * 8);
-                for (int i = 0; i < n; i++) {
-                    double a = i * 2 * Math.PI / n + age * 0.05;
-                    level.sendParticles(ParticleTypes.END_ROD, r.x() + Math.cos(a) * crest, SURFACE, r.z() + Math.sin(a) * crest, 1, 0, 0, 0, 0);
-                    if (trail > 0.2 && i % 2 == 0)
-                        level.sendParticles(ParticleTypes.SPLASH, r.x() + Math.cos(a) * trail, SURFACE, r.z() + Math.sin(a) * trail, 1, 0, 0, 0, 0);
-                }
-            }
-        }
+        if (level.getGameTime() % 100 == 0 && !level.players().isEmpty()) scenery(level);
     }
 }

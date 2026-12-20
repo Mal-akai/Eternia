@@ -167,3 +167,46 @@ def mirror():
 
 nebula(); mirror()
 print('sanctum sky and mirror written')
+
+# ---- The White Room (The One's Soul Sanctum): a white version of the Sanctum look, drawn with normal transparency ----
+def white_sky():
+    h, w = 512, 1024; hh = h // 2
+    n = fbm(hh, w, 6, 31); m = fbm(hh, w, 5, 32)
+    lat = np.linspace(-1, 0, hh)[:, None]                       # upper half: -1 top .. 0 horizon
+    lon = np.linspace(0, 2 * np.pi, w, endpoint=False)[None, :]
+    band = np.exp(-((lat + 0.22 + 0.12 * np.sin(lon + 0.4)) / 0.16) ** 2)
+    arc = np.exp(-((lat + 0.3 + 0.1 * np.sin(lon * 2 + 1.1)) / 0.018) ** 2)
+    wisp = band * np.clip(n * 1.7 - 0.55, 0, 1)
+    gold = band * np.clip(m * 1.6 - 0.6, 0, 1)
+    A = np.clip(wisp * 0.85 + gold * 0.55 + arc * 0.6, 0, 0.85)
+    R = 150 + 90 * gold - 20 * wisp; G = 170 + 50 * gold; B = 230 - 60 * gold
+    rng = np.random.default_rng(33); st = (rng.random((hh, w)) > 0.9975)
+    A = np.where(st, 0.5, A); R = np.where(st, 170, R); G = np.where(st, 185, G); B = np.where(st, 220, B)
+    top = np.stack([R, G, B, A * 255], -1)
+    # Lower half: the reflection, flipped, softer, wobbling like thin water.
+    bot = top[::-1].copy()
+    ys = np.arange(hh)[:, None]; xs = np.arange(w)[None, :]
+    shift = (np.sin(ys * 0.25 + xs * 0.01) * (ys / hh) * 6).astype(int)
+    bot = bot[ys, (xs + shift) % w]
+    bot[..., 3] *= 0.55 * (1 - ys / hh * 0.6)
+    img = np.concatenate([top, bot], 0)
+    Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), 'RGBA').save(os.path.join(OUT, 'white_sky.png'))
+
+def white_mirror():
+    s = 512; y, x = np.mgrid[0:s, 0:s] / (s - 1) * 2 - 1
+    r = np.hypot(x, y)
+    rings = np.exp(-((np.mod(r * 7, 1) - 0.5) / 0.05) ** 2) * 0.10 * np.clip(1 - r, 0, 1)
+    sheen = 0.10 * np.clip(1 - r, 0, 1) ** 2
+    A = np.clip(rings + sheen, 0, 1)
+    img = np.stack([np.full_like(A, 175), np.full_like(A, 195), np.full_like(A, 225), A * 255], -1)
+    Image.fromarray(img.astype(np.uint8), 'RGBA').save(os.path.join(OUT, 'white_mirror.png'))
+
+def white_ring():
+    s = 256; y, x = np.mgrid[0:s, 0:s] / (s - 1) * 2 - 1
+    r = np.hypot(x, y)
+    A = np.exp(-((r - 0.93) / 0.025) ** 2) * 0.9 + np.exp(-((r - 0.8) / 0.04) ** 2) * 0.35 + np.exp(-((r - 0.66) / 0.05) ** 2) * 0.12
+    img = np.stack([np.full_like(A, 120), np.full_like(A, 150), np.full_like(A, 200), np.clip(A, 0, 1) * 255], -1)
+    Image.fromarray(img.astype(np.uint8), 'RGBA').save(os.path.join(OUT, 'white_ring.png'))
+
+white_sky(); white_mirror(); white_ring()
+print('white room textures written')

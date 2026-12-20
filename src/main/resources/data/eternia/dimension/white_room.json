@@ -7,15 +7,7 @@
       "layers": [
         {
           "block": "minecraft:barrier",
-          "height": 1
-        },
-        {
-          "block": "minecraft:white_concrete",
-          "height": 1
-        },
-        {
-          "block": "eternia:still_water",
-          "height": 1
+          "height": 2
         }
       ],
       "lakes": false,

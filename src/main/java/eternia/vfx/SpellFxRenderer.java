@@ -20,7 +20,8 @@ import net.minecraft.resources.Identifier;
 public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.State> {
     static final Identifier CIRCLE = tex("magic_circle"), INNER = tex("magic_circle_inner"), GLOW = tex("glow"), RING = tex("ring"),
         BEAM = tex("beam"), STAR = tex("star"), SHELL = tex("shell"),
-        SKY = tex("sanctum_sky"), MIRROR = tex("sanctum_mirror");
+        SKY = tex("sanctum_sky"), MIRROR = tex("sanctum_mirror"),
+        WSKY = tex("white_sky"), WMIRROR = tex("white_mirror"), WRING = tex("white_ring");
     static Identifier tex(String n) { return Identifier.fromNamespaceAndPath("eternia", "textures/fx/" + n + ".png"); }
     static final int LIGHT = 0xF000F0;
 
@@ -100,16 +101,25 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                 pose.pushPose(); pose.rotate(Axis.YP, (float) Math.toRadians(s.t * 0.4)); flat(out, pose, MIRROR, s.size, rgb, alpha); pose.popPose();
                 pose.pushPose(); pose.translate(0, 0.01, 0); pose.rotate(Axis.YP, (float) Math.toRadians(-s.t * 0.25)); flat(out, pose, MIRROR, s.size * 0.6f, rgb, alpha * 0.6f); pose.popPose();
             }
+            // The White Room: the same idea in white, drawn with normal transparency (glow cannot show on white).
+            case SpellFx.WHITE_SKY -> { pose.rotate(Axis.YP, (float) Math.toRadians(s.t * 0.03)); soft = true; sphere(out, pose, WSKY, s.size, 0xffffff, alpha, 0); soft = false; }
+            case SpellFx.WHITE_MIRROR -> { pose.translate(0, 0.02, 0); soft = true; flat(out, pose, WMIRROR, s.size, 0xffffff, alpha); soft = false; }
+            case SpellFx.WHITE_RING -> { pose.translate(0, 0.03, 0); soft = true; flat(out, pose, WRING, s.size * (0.15f + 0.85f * ease(f)), 0xffffff, alpha * (1f - f)); soft = false; }
             default -> { }
         }
         pose.popPose();
     }
+
+    /** True while drawing White Room pieces: normal alpha blending instead of additive glow. Render thread only. */
+    static boolean soft;
+
 
     static float ease(float x) { return 1f - (1f - x) * (1f - x) * (1f - x); }
 
     /** Additive blending ignores alpha, so fading scales the colour itself. */
     static int argb(int rgb, float a) {
         a = Math.max(0, Math.min(1, a));
+        if (soft) return ((int) (a * 255) << 24) | (rgb & 0xffffff);
         int r = (int) (((rgb >> 16) & 255) * a), g = (int) (((rgb >> 8) & 255) * a), b = (int) ((rgb & 255) * a);
         return 0xff000000 | (r << 16) | (g << 8) | b;
     }
@@ -121,7 +131,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
     /** A flat square on the ground plane (both faces), radius r. */
     static void flat(SubmitNodeCollector out, PoseStack pose, Identifier tex, float r, int rgb, float a) {
         int c = argb(rgb, a);
-        out.submitCustomGeometry(pose, RenderTypes.eyes(tex), (p, b) -> {
+        out.submitCustomGeometry(pose, soft ? RenderTypes.entityTranslucent(tex) : RenderTypes.eyes(tex), (p, b) -> {
             v(b, p, -r, 0, -r, 0, 0, c); v(b, p, -r, 0, r, 0, 1, c); v(b, p, r, 0, r, 1, 1, c); v(b, p, r, 0, -r, 1, 0, c);
             v(b, p, r, 0, -r, 1, 0, c); v(b, p, r, 0, r, 1, 1, c); v(b, p, -r, 0, r, 0, 1, c); v(b, p, -r, 0, -r, 0, 0, c);
         });
@@ -133,7 +143,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
         int c = argb(rgb, a);
         final int LON = 20, LAT = 12;
         float off = spin * 0.01f;
-        out.submitCustomGeometry(pose, RenderTypes.eyes(tex), (p, b) -> {
+        out.submitCustomGeometry(pose, soft ? RenderTypes.entityTranslucent(tex) : RenderTypes.eyes(tex), (p, b) -> {
             for (int i = 0; i < LAT; i++) {
                 double t0 = Math.PI * i / LAT, t1 = Math.PI * (i + 1) / LAT;
                 for (int j = 0; j < LON; j++) {
@@ -156,7 +166,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
         int c = argb(rgb, a);
         final int SIDES = 16;
         float scroll = t * 0.05f, rep = Math.max(1f, h / 4f);
-        out.submitCustomGeometry(pose, RenderTypes.eyes(tex), (p, b) -> {
+        out.submitCustomGeometry(pose, soft ? RenderTypes.entityTranslucent(tex) : RenderTypes.eyes(tex), (p, b) -> {
             for (int j = 0; j < SIDES; j++) {
                 double a0 = 2 * Math.PI * j / SIDES, a1 = 2 * Math.PI * (j + 1) / SIDES;
                 float x0 = (float) (r * Math.cos(a0)), z0 = (float) (r * Math.sin(a0)), x1 = (float) (r * Math.cos(a1)), z1 = (float) (r * Math.sin(a1));

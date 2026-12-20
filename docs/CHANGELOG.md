@@ -1,3 +1,11 @@
+# The White Room, remade (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (20 Dec 2026): "id like it to resemble aquilar alot more like a white version". PROVISIONAL look.
+
+- **No more checkered floor:** the White Room's ground is invisible now. You walk on a white mirror of still water that reflects a pale sky: a soft band of blue, lilac and gold wisps with a thin arc and faint stars, mirrored below the horizon with a gentle wobble like thin water.
+- **Real ripples:** every step sends a thin rendered ring across the water, and landing from a jump sends a wide double ring. Particle ripples are gone.
+- Old rooms are converted automatically: the white floor, water carpet and block planets are cleared.
+
 # Rendered spell effects (branch claude/progression)
 
 Author: Claude, from GOD/Noxys (20 Dec 2026): "i want ability to feel like im in an anime with super awesome visuals". PROVISIONAL look.
