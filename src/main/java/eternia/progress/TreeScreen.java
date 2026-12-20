@@ -78,7 +78,7 @@ final class TreeScreen extends Screen {
             g.centeredText(font, keyName(i) + ": " + (a == null ? "empty" : a.name()), bx + SLOT_W / 2, by + 4, i == slot ? GOLD : CREAM);
         }
         super.extractRenderState(g, mx, my, dt);
-        if (hovered != null) g.setComponentTooltipForNextFrame(font, tooltip(TreeData.NODES.get(hovered), owned, s.free()), mx, my);
+        if (hovered != null) g.setComponentTooltipForNextFrame(font, tooltip(TreeData.NODES.get(hovered), owned, s.free()), mx + eternia.codex.Codex.originX, my + eternia.codex.Codex.originY);
     }
 
     static final int SLOT_W = 92;

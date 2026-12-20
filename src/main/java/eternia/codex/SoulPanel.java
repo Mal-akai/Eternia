@@ -10,7 +10,7 @@ final class SoulPanel extends Screen {
     SoulPanel() { super(Component.literal("Soul")); }
 
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
-        int x = 12, y = 10, w = Math.min(260, width - 24);
+        int x = 12, y = 10, w = Math.min(300, width - 24);
         g.text(font, "Your soul", x, y, Codex.GOLD, true);
         y += 16;
         y = pool(g, x, y, w, "Tao", "Your soul's energy. Spent by native expressions; taken from what you slay.", CharacterPanel.tao(), CharacterPanel.taoMax(), 0xff4cbcb0);
@@ -32,7 +32,6 @@ final class SoulPanel extends Screen {
         g.text(font, v, x + w - font.width(v), y, color, false);
         g.fill(x, y + 11, x + w, y + 15, 0xff1a2732);
         g.fill(x, y + 11, x + (int) ((long) w * Math.clamp(n, 0, Math.max(1, max)) / Math.max(1, max)), y + 15, color);
-        g.text(font, about, x, y + 18, 0xff6f7f8a, false);
-        return y + 34;
+        return g.textWithWordWrap(font, Component.literal(about), x, y + 18, w, 0xff6f7f8a, false) + 8;
     }
 }

@@ -50,7 +50,7 @@ final class BestiaryPanel extends Screen {
         g.text(font, e.title(), px, 6, Codex.GOLD, true);
         int y = 22;
         for (String para : e.text().split("\n")) {
-            y += g.textWithWordWrap(font, Component.literal(para), px, y, pw, Codex.CREAM, false) + 4;
+            y = g.textWithWordWrap(font, Component.literal(para), px, y, pw, Codex.CREAM, false) + 4;
         }
     }
 

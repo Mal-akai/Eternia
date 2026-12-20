@@ -26,7 +26,7 @@ final class GuidePanel extends Screen {
         for (String[] p : parts) {
             g.text(font, p[0], x, y, Codex.GOLD, true);
             y += 12;
-            y += g.textWithWordWrap(font, Component.literal(p[1]), x, y, w, Codex.CREAM, false) + 8;
+            y = g.textWithWordWrap(font, Component.literal(p[1]), x, y, w, Codex.CREAM, false) + 8;
         }
     }
 }

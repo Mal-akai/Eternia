@@ -22,6 +22,9 @@ public final class Codex extends Screen implements CharacterPanel.Host {
     static final int GOLD = 0xffeac27c, CREAM = 0xffeee6cd, MUTED = 0xff8a9aa6, EDGE = 0xffbb986c, NIGHT = 0xf2081019, PANEL = 0xff0c1620;
     static final int SIDEBAR = 104, MARGIN = 10, HEADER = 24;
 
+    /** Where the active panel is drawn: panels add this to tooltip positions (tooltips draw in screen space). */
+    public static int originX, originY;
+
     private int section;
     private final Screen[] panels = new Screen[NAMES.length];
 
@@ -97,6 +100,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
         Screen p = panel(section);
         if (p.width != contentW(width)) layout(p);
         int cx = contentX(), cy = contentY();
+        originX = cx; originY = cy;
         g.enableScissor(cx, cy, cx + contentW(width), cy + contentH(height));
         g.pose().pushMatrix();
         g.pose().translate((float) cx, (float) cy);
