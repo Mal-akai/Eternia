@@ -19,7 +19,7 @@
   },
   {
     "id": 1,
-    "key": "BREATH",
+    "key": "BREATHE",
     "status": "prototype",
     "owner": "",
     "meaning": "Sustain breath in water",
@@ -55,7 +55,7 @@
   },
   {
     "id": 3,
-    "key": "MOTION",
+    "key": "PROPEL",
     "status": "prototype",
     "owner": "",
     "meaning": "Propel movement",
@@ -73,7 +73,7 @@
   },
   {
     "id": 4,
-    "key": "REVELATION",
+    "key": "UNCOVER",
     "status": "prototype",
     "owner": "",
     "meaning": "Reveal surroundings",
@@ -91,7 +91,7 @@
   },
   {
     "id": 5,
-    "key": "STILLNESS",
+    "key": "STILL",
     "status": "prototype",
     "owner": "",
     "meaning": "Chill and hinder",
@@ -109,16 +109,16 @@
   },
   {
     "id": 6,
-    "key": "MUSIC",
+    "key": "RESONATE",
     "status": "prototype",
     "owner": "",
-    "meaning": "Emit a sound pulse",
+    "meaning": "Synchronize or reinforce vibration at a matching frequency; a sound pulse is the current starter expression.",
     "affinity": "Sound",
     "domains": [
       "sound",
       "expression"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
     "nativeAbilities": [
       "native_chord"
@@ -1090,23 +1090,6 @@
     "status": "prototype",
     "owner": "",
     "meaning": "Repeat a received sound or pattern.",
-    "affinity": "Sound",
-    "domains": [
-      "sound"
-    ],
-    "rollable": true,
-    "monarchPolicy": "STANDARD",
-    "nativeAbilities": [
-      "native_chord"
-    ],
-    "primaryNative": "native_chord"
-  },
-  {
-    "id": 1021,
-    "key": "RESONATE",
-    "status": "prototype",
-    "owner": "",
-    "meaning": "Reinforce vibration at a matching frequency.",
     "affinity": "Sound",
     "domains": [
       "sound"

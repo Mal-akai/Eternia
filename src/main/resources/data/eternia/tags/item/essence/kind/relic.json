@@ -1,0 +1,35 @@
+{
+  "replace": false,
+  "values": [
+    "eternia_dragonkind:earth_talisman",
+    "eternia_dragonkind:glacial_talisman",
+    "eternia_dragonkind:inferno_talisman",
+    "eternia_dragonkind:light_talisman",
+    "eternia_dragonkind:tempest_talisman",
+    "eternia_dragonkind:withered_talisman",
+    {
+      "id": "eternia_relics:balmung",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:durandal",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:excalibur",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:fragarach",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:gae_bolg",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:harpe",
+      "required": false
+    }
+  ]
+}

@@ -19,6 +19,9 @@ Author: Claude. All costs, cooldowns and strengths are **provisional balance**.
 - **Fixed: J did nothing.** Minecraft 26.3 reads input through SDL and renumbered keys (J is now 13, not 74). The character key was bound to Home. All Eternia keys now use `InputConstants`; the Dragonkind atlas arrow keys too. Players who ran the broken build may need to reset the Character key in Controls.
 - **Launch test drives the menus:** it presses J, clicks every character tab, presses K, buys a node, and screenshots each step (through Minecraft's own input handlers). It also buys nodes through the server rules and checks prerequisites and costs.
 
+# Prototype Word verb correction (aristotle/word-verbs)
+- Converted BREATH→BREATHE, MOTION→PROPEL, REVELATION→UNCOVER, STILLNESS→STILL, MUSIC→RESONATE (Noxys-approved RESONATE), leaving confirmed named/historical Word records unchanged. All seven rollable IDs, native links, affinities and fuel rules preserved. Old keys remain read aliases for journals and runes; server player journals canonicalize without reroll. Disabled RESONATE candidate 1021 is folded into canonical ID 6 and reserved as a numeric read alias; no duplicate roll. Added tests for old names, hidden/revealed identity, old numeric alias and native affinity. No new abilities/authority granted.
+
 # Dragonkind inside Eternia, and the shared power layer (branch claude/dragonkind-port)
 
 Author: Claude. Dragonkind now runs inside the one Eternia JAR on Minecraft 26.3. All new numbers are **provisional balance**.

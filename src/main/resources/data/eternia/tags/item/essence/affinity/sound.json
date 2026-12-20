@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:echo_shard",
+    "minecraft:goat_horn",
+    "minecraft:note_block"
+  ]
+}

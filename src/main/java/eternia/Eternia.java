@@ -17,5 +17,6 @@ public final class Eternia {
         eternia.progress.Progress.register(bus);
         eternia.dev.Smoke.install();
         NeoForge.EVENT_BUS.addListener(eternia.artisans.Pathways::register);
+        NeoForge.EVENT_BUS.addListener(eternia.item.ItemEssence::commands);
     }
 }

@@ -163,7 +163,19 @@ public class TaoTest {
   assert Soul.read(reroll)!=Soul.MUSIC&&!Cultivation.destroyed(reroll)&&Cultivation.policy(reroll)==Cultivation.MonarchPolicy.STANDARD;
   assert Cultivation.enforce(reroll,true)&&Cultivation.workers(reroll)==0&&Cultivation.natural(reroll)==0;
   var registry=WordRegistry.DATA;
-  assert registry.words().size()>=108&&registry.rollingPool().size()>=7&&registry.abilities().size()>=22;
+  assert registry.words().size()>=107&&registry.byId().size()>=108&&registry.rollingPool().size()>=7&&registry.abilities().size()>=22;
+   var legacyKeys=java.util.Map.of("BREATH","BREATHE","MOTION","PROPEL","REVELATION","UNCOVER","STILLNESS","STILL","MUSIC","RESONATE");
+   for(var entry:legacyKeys.entrySet()){
+     var legacyJournal=new CompoundTag();legacyJournal.putString("word",entry.getKey());legacyJournal.putString("wordStage","TRUE_SOUL");
+     var canonical=Soul.byName(entry.getValue());
+     assert canonical!=null&&Soul.read(legacyJournal)==canonical&&Soul.byName(entry.getKey())==canonical;
+     assert Soul.assign(legacyJournal)==canonical&&Soul.stage(legacyJournal)==WordRegistry.Stage.TRUE_SOUL;
+     assert Soul.uiLabel(canonical.id()).startsWith(entry.getValue());
+     assert !registry.words().containsKey(entry.getKey());
+   }
+   assert Soul.RESONATE.id()==6&&Soul.byId(1021)==Soul.RESONATE&&registry.byId().get(1021)==registry.byId().get(6);
+   assert registry.rollingPool().stream().filter(w->w.key().equals("RESONATE")).count()==1;
+   assert Soul.allowed(Soul.RESONATE,Formula.CHORD)&&!Soul.allowed(Soul.RESONATE,Formula.FROST);
   assert Soul.byName("CREATE")!=null&&!Soul.byName("CREATE").definition.rollable();
   assert Soul.byName("BURN").definition.meaning().contains("not transformation");
   assert Soul.byName("TRANSFER").definition.owner().equals("Mahō");
@@ -187,7 +199,7 @@ public class TaoTest {
   ws.removeLast();ws.add(registry.words().get("KINDLE"));
   try {WordRegistry.validate(ws.toArray(WordRegistry.Word[]::new),registry.abilities().values().toArray(WordRegistry.Ability[]::new));throw new AssertionError("duplicate identity accepted");}
   catch(IllegalStateException expected){}
-  System.out.println("108 Word records, 22 ability descriptors, stable identity, concealed Word, affinity validation and authority isolation OK.");
+  System.out.println("107 canonical Word records + reserved legacy ID, 22 ability descriptors, verb aliases, stable identity, concealed Word, affinity validation and authority isolation OK.");
   System.out.println("Forced attachment, blocked and destroyable policy, permanent loss, progression reset and different Word reroll OK.");
   System.out.println("Permanent Tao conversion, native and bound investments, separate reserves, severance, external seals OK.");
   System.out.println("200 circuits and resistance caps OK.");
