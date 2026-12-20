@@ -1,3 +1,10 @@
+# The White Room v2: the lake (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (20 Dec 2026): "more for the scene from thor love and thunder, with the one being a galaxy". PROVISIONAL look.
+
+- **Sky and lake:** the room no longer relies on the dimension sky (which rendered black at its fixed time). A full sky dome now surrounds it: a pale overcast sky of soft clouds with bright mist at the horizon, and below the horizon the same sky mirrored as a still lake, slightly darker and cooler, smeared like calm water. The ripples are unchanged.
+- **The One is a galaxy:** an original design, not a copy of the film's figure: a vast hooded giant in a long robe with wide sleeves and a thin halo ring, whose body is deep space (purple, blue and orange nebulae, dense stars, a bright heart and one star for an eye). He stands in the lake with his reflection beneath him and always faces you. The smoke-particle figure is gone.
+
 # The White Room, remade (branch claude/progression)
 
 Author: Claude, from GOD/Noxys (20 Dec 2026): "id like it to resemble aquilar alot more like a white version". PROVISIONAL look.

@@ -105,7 +105,7 @@ public final class WhiteRoom {
         if (!room.getEntitiesOfClass(eternia.vfx.SpellFx.class, box, e -> e.kind() == eternia.vfx.SpellFx.WHITE_SKY).isEmpty()) return;
         var mid = new net.minecraft.world.phys.Vec3(0.5, FLOOR, 0.5);
         eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.WHITE_SKY, 0xffffff, 90f, 20 * 60 * 20, null, 0);
-        eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.WHITE_MIRROR, 0xffffff, 80f, 20 * 60 * 20, null, 0);
+        eternia.vfx.SpellFx.spawn(room, new net.minecraft.world.phys.Vec3(FIGURE.getX() + 0.5, FLOOR, FIGURE.getZ() + 0.5), eternia.vfx.SpellFx.THE_ONE, 0xffffff, 34f, 20 * 60 * 20, null, 0);
     }
 
     /** Rooms made by older builds had a white floor, water carpet and block planets: clear them once, for good. */
@@ -202,7 +202,6 @@ public final class WhiteRoom {
      */
     private static void levelTick(LevelTickEvent.Post e) {
         if (!(e.getLevel() instanceof ServerLevel level) || !level.dimension().equals(DIMENSION)) return;
-        if (level.getGameTime() % 4 == 0 && !level.players().isEmpty()) silhouette(level, level.getGameTime());
         if (level.getGameTime() % 100 == 0 && !level.players().isEmpty()) scenery(level);
     }
 }

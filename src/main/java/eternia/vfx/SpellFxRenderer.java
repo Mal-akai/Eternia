@@ -21,12 +21,12 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
     static final Identifier CIRCLE = tex("magic_circle"), INNER = tex("magic_circle_inner"), GLOW = tex("glow"), RING = tex("ring"),
         BEAM = tex("beam"), STAR = tex("star"), SHELL = tex("shell"),
         SKY = tex("sanctum_sky"), MIRROR = tex("sanctum_mirror"),
-        WSKY = tex("white_sky"), WMIRROR = tex("white_mirror"), WRING = tex("white_ring");
+        WSKY = tex("white_sky"), WMIRROR = tex("white_mirror"), WRING = tex("white_ring"), ONE = tex("the_one");
     static Identifier tex(String n) { return Identifier.fromNamespaceAndPath("eternia", "textures/fx/" + n + ".png"); }
     static final int LIGHT = 0xF000F0;
 
     public static class State extends EntityRenderState {
-        int kind, color, life; float size, length, t, yaw, pitch;
+        int kind, color, life; float size, length, t, yaw, pitch, face;
     }
 
     public SpellFxRenderer(EntityRendererProvider.Context ctx) { super(ctx); }
@@ -39,6 +39,8 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
         super.extractRenderState(e, s, partial);
         s.kind = e.kind(); s.color = e.color(); s.life = Math.max(1, e.life()); s.size = e.size(); s.length = e.length();
         s.t = e.tickCount + partial; s.yaw = e.getYRot(); s.pitch = e.getXRot();
+        var me = net.minecraft.client.Minecraft.getInstance().player;   // billboards turn to face the viewer
+        if (me != null) s.face = (float) Math.toDegrees(Math.atan2(me.getX() - e.getX(), me.getZ() - e.getZ()));
     }
 
     @Override public void submit(State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
@@ -102,6 +104,17 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                 pose.pushPose(); pose.translate(0, 0.01, 0); pose.rotate(Axis.YP, (float) Math.toRadians(-s.t * 0.25)); flat(out, pose, MIRROR, s.size * 0.6f, rgb, alpha * 0.6f); pose.popPose();
             }
             // The White Room: the same idea in white, drawn with normal transparency (glow cannot show on white).
+            case SpellFx.THE_ONE -> {  // a vast figure whose body is a galaxy, standing in the lake, with its reflection
+                pose.rotate(Axis.YP, (float) Math.toRadians(s.face));
+                float h = s.size, w = h * 0.5f, sway = (float) Math.sin(s.t * 0.02) * 0.02f * h;
+                soft = true;
+                int c = argb(0xffffff, alpha), r = argb(0xffffff, alpha * 0.45f);
+                out.submitCustomGeometry(pose, RenderTypes.entityTranslucent(ONE), (p, b) -> {
+                    v(b, p, -w + sway, h, 0, 0, 0, c); v(b, p, -w, 0, 0, 0, 1, c); v(b, p, w, 0, 0, 1, 1, c); v(b, p, w + sway, h, 0, 1, 0, c);
+                    v(b, p, -w, 0, 0, 0, 1, r); v(b, p, -w - sway, -h, 0, 0, 0, r); v(b, p, w - sway, -h, 0, 1, 0, r); v(b, p, w, 0, 0, 1, 1, r);
+                });
+                soft = false;
+            }
             case SpellFx.WHITE_SKY -> { pose.rotate(Axis.YP, (float) Math.toRadians(s.t * 0.03)); soft = true; sphere(out, pose, WSKY, s.size, 0xffffff, alpha, 0); soft = false; }
             case SpellFx.WHITE_MIRROR -> { pose.translate(0, 0.02, 0); soft = true; flat(out, pose, WMIRROR, s.size, 0xffffff, alpha); soft = false; }
             case SpellFx.WHITE_RING -> { pose.translate(0, 0.03, 0); soft = true; flat(out, pose, WRING, s.size * (0.15f + 0.85f * ease(f)), 0xffffff, alpha * (1f - f)); soft = false; }

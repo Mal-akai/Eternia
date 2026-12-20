@@ -210,3 +210,64 @@ def white_ring():
 
 white_sky(); white_mirror(); white_ring()
 print('white room textures written')
+
+# ---- White Room v2 (Noxys: the Thor: Love and Thunder lake scene): an overcast sky of soft clouds over a mirror lake,
+# and The One as a vast figure whose body is a galaxy. Original designs.
+def blur_h(a, k):
+    """Horizontal box blur (wraps), for the reflection's streaks."""
+    out = np.zeros_like(a)
+    for d in range(-k, k + 1): out += np.roll(a, d, axis=1)
+    return out / (2 * k + 1)
+
+def white_sky_v2():
+    h, w = 1024, 2048; hh = h // 2
+    lat = np.linspace(0, 1, hh)[:, None]                         # 0 zenith .. 1 horizon
+    base = np.stack([0.72 + 0.22 * lat, 0.76 + 0.19 * lat, 0.81 + 0.15 * lat], -1) * np.ones((1, w, 1))
+    c1 = fbm(hh, w, 7, 41); c2 = fbm(hh, w, 6, 42)
+    band = np.clip(1 - np.abs(lat - 0.55) / 0.45, 0, 1)        # clouds thickest in the middle of the sky
+    cloud = np.clip((c1 - 0.45) * 2.6, 0, 1) * band
+    shade = np.clip((c2 - 0.5) * 2.0, 0, 1) * cloud
+    col = base * (1 - cloud[..., None]) + np.array([0.97, 0.975, 0.98]) * cloud[..., None]
+    col -= 0.16 * shade[..., None] * np.array([1.0, 0.98, 0.92])
+    haze = np.clip((lat - 0.82) / 0.18, 0, 1) ** 1.5             # bright mist at the horizon
+    col = col * (1 - haze[..., None]) + np.array([0.95, 0.96, 0.97]) * haze[..., None]
+    top = np.clip(col, 0, 1)
+    # The lake: the sky mirrored, a touch darker and cooler, smeared sideways like still water.
+    bot = top[::-1].copy()
+    for ch in range(3): bot[..., ch] = blur_h(bot[..., ch], 3)
+    depth = np.linspace(0, 1, hh)[:, None, None]                 # 0 horizon .. 1 straight down
+    bot = bot * (0.97 - 0.22 * depth) + np.array([-0.02, 0.0, 0.03]) * depth
+    lines = 0.006 * np.sin(np.arange(hh)[:, None, None] * (0.9 + 2.5 * depth))
+    bot = np.clip(bot + lines, 0, 1)
+    img = (np.concatenate([top, bot], 0) * 255).astype(np.uint8)
+    Image.fromarray(img, 'RGB').convert('RGBA').save(os.path.join(OUT, 'white_sky.png'))
+
+def the_one():
+    W, H = 512, 1024
+    mask = Image.new('L', (W, H), 0); d = ImageDraw.Draw(mask)
+    cx = W // 2
+    d.ellipse([cx - 230, 40, cx + 230, 500], outline=255, width=14)                    # a halo ring behind the head
+    d.ellipse([cx - 62, 120, cx + 62, 270], fill=255)                                   # hooded head
+    d.polygon([(cx - 70, 200), (cx + 70, 200), (cx + 40, 300), (cx - 40, 300)], fill=255)  # hood falling to the neck
+    d.polygon([(cx - 60, 280), (cx + 60, 280), (cx + 190, 360), (cx + 215, 520), (cx + 200, 1024),
+               (cx - 200, 1024), (cx - 215, 520), (cx - 190, 360)], fill=255)          # shoulders and a long robe
+    d.polygon([(cx - 205, 400), (cx - 250, 640), (cx - 240, 800), (cx - 180, 780), (cx - 170, 560)], fill=255)  # left sleeve
+    d.polygon([(cx + 205, 400), (cx + 250, 640), (cx + 240, 800), (cx + 180, 780), (cx + 170, 560)], fill=255)  # right sleeve
+    m = np.asarray(mask.filter(ImageFilter.GaussianBlur(3)), dtype=float) / 255
+    n1 = fbm(H, 2 * H, 7, 51)[:, :W]; n2 = fbm(H, 2 * H, 7, 52)[:, :W]; n3 = fbm(H, 2 * H, 6, 53)[:, :W]
+    neb_purple = np.clip((n1 - 0.5) * 2.0, 0, 1) ** 1.5; neb_orange = np.clip((n2 - 0.58) * 2.6, 0, 1) ** 1.5; neb_blue = np.clip((n3 - 0.52) * 2.2, 0, 1) ** 1.5
+    R = 0.02 + 0.45 * neb_purple + 0.85 * neb_orange + 0.1 * neb_blue
+    G = 0.03 + 0.12 * neb_purple + 0.45 * neb_orange + 0.35 * neb_blue
+    B = 0.06 + 0.65 * neb_purple + 0.15 * neb_orange + 0.75 * neb_blue
+    rng = np.random.default_rng(54)
+    stars = (rng.random((H, W)) > 0.985) * (0.4 + 0.6 * rng.random((H, W)) ** 3)
+    core = np.exp(-(((np.arange(W)[None, :] - cx) / 70.0) ** 2 + ((np.arange(H)[:, None] - 430) / 110.0) ** 2))  # a bright heart
+    R += stars + 0.7 * core; G += stars + 0.55 * core; B += stars + 0.8 * core
+    eye = np.exp(-(((np.arange(W)[None, :] - cx) / 6.0) ** 2 + ((np.arange(H)[:, None] - 190) / 6.0) ** 2))      # one star for an eye
+    R += 2 * eye; G += 2 * eye; B += 2 * eye
+    rgb = np.clip(np.stack([R, G, B], -1), 0, 1)
+    img = np.concatenate([rgb, m[..., None]], -1)
+    Image.fromarray((img * 255).astype(np.uint8), 'RGBA').save(os.path.join(OUT, 'the_one.png'))
+
+white_sky_v2(); the_one()
+print('white room v2 written')
