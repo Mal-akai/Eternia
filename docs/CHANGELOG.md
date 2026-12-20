@@ -1,3 +1,13 @@
+# Skill tree, abilities, and the J key fix (branch claude/progression)
+
+Author: Claude. All costs, cooldowns and strengths are **provisional balance**.
+
+- **Skill tree (K):** 23 nodes in four branches (Body, Force, Magika, Soul), read from `eternia/registry/skill_tree.json`, so content can be added without code. Nodes give attribute bonuses or unlock abilities, and cost the same points as Anatomy ranks (one shared ledger, `PlayerPoints`). Nodes bought with fused (Monarch) points are lost on severing, like fused ranks.
+- **Shared ability engine** (`eternia.progress.Ability`/`Abilities`): fuel (Stamina for Force, Mana for Magika, Tao for native), cost, cooldown, effect. First seven: Passing Step, Fault Strike, Rooted Stance, Ember Dart, Frost Guard, Tao Pulse, Second Wind. Three slots on R, G and V, with an ability bar beside the hotbar.
+- Earning is visible: "+points" when training pays out.
+- **Fixed: J did nothing.** Minecraft 26.3 reads input through SDL and renumbered keys (J is now 13, not 74). The character key was bound to Home. All Eternia keys now use `InputConstants`; the Dragonkind atlas arrow keys too. Players who ran the broken build may need to reset the Character key in Controls.
+- **Launch test drives the menus:** it presses J, clicks every character tab, presses K, buys a node, and screenshots each step (through Minecraft's own input handlers). It also buys nodes through the server rules and checks prerequisites and costs.
+
 # Dragonkind inside Eternia, and the shared power layer (branch claude/dragonkind-port)
 
 Author: Claude. Dragonkind now runs inside the one Eternia JAR on Minecraft 26.3. All new numbers are **provisional balance**.

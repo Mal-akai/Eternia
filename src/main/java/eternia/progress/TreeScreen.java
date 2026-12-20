@@ -65,21 +65,24 @@ final class TreeScreen extends Screen {
             String mark = n.ability() != null ? "✦" : n.name().substring(0, 1);
             g.centeredText(font, mark, x + NODE / 2, y + 7, have ? GOLD : ready ? branch : MUTED);
             int slotted = s.slots().indexOf(n.ability() == null ? "\u0000" : n.ability());
-            if (slotted >= 0) g.text(font, keyName(slotted), x + NODE - 5, y + NODE - 8, CREAM, true);
+            if (slotted >= 0) { String k = keyName(slotted).substring(0, 1); g.text(font, k, x + NODE - 2 - font.width(k), y + 2, CREAM, true); }
             if (mx >= x && mx < x + NODE && my >= y && my < y + NODE) hovered = n.id();
         }
         // Key slot picker for abilities.
         g.text(font, "Put learned abilities on:", 12, height - 26, MUTED, false);
         for (int i = 0; i < Progress.SLOTS; i++) {
-            int bx = 150 + i * 70, by = height - 30;
-            g.fill(bx, by, bx + 64, by + 16, i == slot ? 0xff3b2f17 : 0xff131c24);
-            g.outline(bx, by, 64, 16, i == slot ? GOLD : 0xff3a4a56);
+            int bx = slotX(i), by = height - 30;
+            g.fill(bx, by, bx + SLOT_W, by + 16, i == slot ? 0xff3b2f17 : 0xff131c24);
+            g.outline(bx, by, SLOT_W, 16, i == slot ? GOLD : 0xff3a4a56);
             var a = Abilities.ALL.get(i < s.slots().size() ? s.slots().get(i) : "");
-            g.centeredText(font, keyName(i) + ": " + (a == null ? "empty" : a.name()), bx + 32, by + 4, i == slot ? GOLD : CREAM);
+            g.centeredText(font, keyName(i) + ": " + (a == null ? "empty" : a.name()), bx + SLOT_W / 2, by + 4, i == slot ? GOLD : CREAM);
         }
         super.extractRenderState(g, mx, my, dt);
         if (hovered != null) g.setComponentTooltipForNextFrame(font, tooltip(TreeData.NODES.get(hovered), owned, s.free()), mx, my);
     }
+
+    static final int SLOT_W = 92;
+    int slotX(int i) { return 18 + font.width("Put learned abilities on:") + i * (SLOT_W + 4); }
 
     static String keyName(int i) {
         String k = ProgressClient.CAST[i].getTranslatedKeyMessage().getString();
@@ -109,8 +112,8 @@ final class TreeScreen extends Screen {
         double x = event.x(), y = event.y();
         if (event.button() != 0) return super.mouseClicked(event, doubleClick);
         for (int i = 0; i < Progress.SLOTS; i++) {
-            int bx = 150 + i * 70, by = height - 30;
-            if (x >= bx && x < bx + 64 && y >= by && y < by + 16) { slot = i; return true; }
+            int bx = slotX(i), by = height - 30;
+            if (x >= bx && x < bx + SLOT_W && y >= by && y < by + 16) { slot = i; return true; }
         }
         if (hovered != null) {
             var n = TreeData.NODES.get(hovered);
