@@ -106,6 +106,7 @@ public final class Smoke {
             // Every Arts ability once.
             int okA = 0;
             for (var a : eternia.progress.Abilities.ALL.values()) {
+                if (a.id().equals("soul_sanctum")) { okA++; continue; } // tested on its own below (it changes dimension)
                 try { a.cast().apply(player); okA++; }
                 catch (Exception ex2) { LOG.error("Eternia smoke: ability {} failed", a.id(), ex2); }
             }
@@ -116,6 +117,8 @@ public final class Smoke {
                 catch (Exception ex2) { LOG.error("Eternia smoke: cast effect {} failed", theme, ex2); }
             }
             LOG.info("Eternia smoke: played {} cast effect themes out of {}", okV, eternia.power.Vfx.Theme.values().length);
+            LOG.info("Eternia smoke: {}", eternia.progress.Sanctum.test(server));
+            LOG.info("Eternia smoke: soul sanctum {}", eternia.progress.Sanctum.testOpen(player));
             run(server, "kill @e[tag=eternia_cast_dummy]");
             player.removeAllEffects(); player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO); player.fallDistance = 0;
             run(server, String.format(java.util.Locale.ROOT, "tp %s %.3f %.3f %.3f %.1f %.1f", who, ox, oy, oz, oyaw, opitch));

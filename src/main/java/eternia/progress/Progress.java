@@ -44,6 +44,7 @@ public final class Progress {
     public static void register(IEventBus bus) {
         Skills.register(bus);
         eternia.creation.WhiteRoom.BLOCKS.register(bus);
+        Sanctum.register();
         eternia.creation.Creation.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Progress::network);

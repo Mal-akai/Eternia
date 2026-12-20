@@ -259,9 +259,10 @@ public final class Abilities {
                 p.addEffect(new MobEffectInstance(Status.SUPPRESSED, 600, 0, false, false));
                 for (var m : level(p).getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(24), m -> m.getTarget() == p)) m.setTarget(null);
                 burst(p, ParticleTypes.SMOKE, 15); return true; }));
-        add(new Ability("soul_sanctum", "Soul Sanctum", "Manifest your Soul Sanctum for 10 seconds: your blows strike half again as hard, and foes around you are pinned in its light.",
+        add(new Ability("soul_sanctum", "Soul Sanctum", "Open your Soul Sanctum: you and up to four foes near you are pulled into your own pocket dimension for 20 seconds, where your blows strike half again as hard.",
             Ability.Fuel.TAO, 200, 6000, p -> {
-                p.addEffect(new MobEffectInstance(Status.SOUL_SANCTUM, 200, 0));
+                if (Sanctum.open(p)) return true;
+                p.addEffect(new MobEffectInstance(Status.SOUL_SANCTUM, 200, 0)); // cannot open here (already inside one): a sanctum aura instead
                 for (LivingEntity e : foes(p, 9)) {
                     e.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 200, 0), p);
                     e.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 200, 1), p);

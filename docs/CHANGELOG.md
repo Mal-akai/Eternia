@@ -1,3 +1,9 @@
+# Soul Sanctum is a pocket dimension (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (20 Dec 2026): "the White Room is The One's Soul Sanctum". PROVISIONAL.
+
+- **Soul Sanctum opens your own pocket dimension** (`eternia:sanctum`): you and up to four foes near you are pulled into a round arena themed by your soul's affinity (fire basalt and magma, ice, still water for light and water, blackstone for darkness, and so on). Inside you strike half again as hard; the edge holds everyone in. After 20 seconds, or once every foe is dead, everyone alive returns exactly where they were. A player who logs out inside is returned when they come back. The Magika Mana Zone will reuse this framework.
+
 # Soul Tree back to a grid, flashy cast effects, a bigger White Room, anatomy views (branch claude/progression)
 
 Author: Claude, from GOD/Noxys's playtest (20 Dec 2026). PROVISIONAL.
