@@ -7,6 +7,7 @@ Author: Claude, for Noxys. All costs, cooldowns and strengths are **provisional 
 - **New shared status effects:** Exposed (takes more damage), Shrunk, Corroded (armour loss), Last Stand (cannot drop below 1 health), Foresight (dodges hits), Absorbing (damage turned into Stamina), Echoing (harder blows), Steadfast (no knockback), Doomed (delayed damage), Sanctuary (keeps hostile creatures out).
 - **13 Arts abilities from Aristotle's #26 batch**, each with a node: Driving Blow, Shoulder Drive, Sweeping Step, Falling Form, Measured Feint (Force, deeper in the Force branch), and Flowbind, Shard Rise, Wind Shear, Rime Pin, Arc Needle, Bitter Dart, Shadow Press, Dawn Mend (Magika). The two dragon-only abilities wait for the creature caster. Magika nodes still share the one point ledger for now.
 - Launch test casts every Word ability in both forms and every Arts ability.
+- Merged Aristotle's #41: 9 more learned Arts (Backstep, Edge Alignment, Low Sweep, Current Step, Stone Brace, Soft Landing, Antidote Veil, Quench, Lumen Mark), original pixel icons for the HUD and tree, cast effects, and a scrolling tree (45 nodes).
 
 # Skill tree, abilities, and the J key fix (branch claude/progression)
 
