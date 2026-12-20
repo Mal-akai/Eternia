@@ -68,7 +68,7 @@ public final class Smoke {
             // Word: the rolled Word, then every verb power once (both forms) so each code path runs.
             LOG.info("Eternia smoke: rolled Word {} (stage {}, capacity {})", eternia.artisans.PlayerWord.key(player), eternia.artisans.PlayerWord.stage(player), eternia.artisans.PlayerWord.capacity(player));
             // Cast everything high above spawn, at a dummy of its own, so the creatures the camera films are untouched.
-            double ox = player.getX(), oy = player.getY(), oz = player.getZ();
+            double ox = player.getX(), oy = player.getY(), oz = player.getZ(); float oyaw = player.getYRot(), opitch = player.getXRot();
             player.teleportTo(ox, oy + 120, oz);
             run(server, "execute at " + who + " run summon minecraft:husk ^ ^ ^3 {NoAI:1b,NoGravity:1b,Tags:[\"eternia_cast_dummy\"]}");
             int worked = 0, total = 0;
@@ -89,7 +89,9 @@ public final class Smoke {
             LOG.info("Eternia smoke: ran {} Arts abilities without errors out of {}", okA, eternia.progress.Abilities.ALL.size());
             run(server, "kill @e[tag=eternia_cast_dummy]");
             player.removeAllEffects(); player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO); player.fallDistance = 0;
-            player.teleportTo(ox, oy, oz); player.setHealth(player.getMaxHealth());
+            run(server, String.format(java.util.Locale.ROOT, "tp %s %.3f %.3f %.3f %.1f %.1f", who, ox, oy, oz, oyaw, opitch));
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(player));
+            player.setHealth(player.getMaxHealth());
         }
         LOG.info("Eternia smoke: placed creatures in front of {}", who);
     }
