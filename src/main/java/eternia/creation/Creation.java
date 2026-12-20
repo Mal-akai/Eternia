@@ -44,19 +44,27 @@ public final class Creation {
     public static void register() {
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && pending(p)) e.setCanceled(true); });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> OPEN.remove(e.getEntity().getUUID()));
+        WhiteRoom.register();
     }
 
     /** True while this player still has to make their wishes (only when Systemus is active). */
     public static boolean pending(ServerPlayer p) { return PlayerPoints.systemus(p) && !PlayerPoints.journal(p).getBooleanOr("created", false); }
 
-    /** Once a second: hold an uncreated soul still and (re)open the White Room for it. */
+    /**
+     * Once a second: an uncreated soul is sent to the walkable White Room (the wishes open when it walks to the
+     * figure). If the room cannot be reached, the wishes open once, in place. A made soul left in the room is sent back.
+     * The wishes are opened once per visit, never re-sent on a timer (that reopened them after confirming).
+     */
     public static void tick(ServerPlayer p) {
-        if (!pending(p)) return;
-        p.addEffect(new MobEffectInstance(eternia.power.Status.PARALYSIS, 40, 0, false, false));
-        if (OPEN.add(p.getUUID()) || p.tickCount % 200 == 0) open(p);
+        if (!pending(p)) { if (WhiteRoom.in(p)) WhiteRoom.back(p); return; }
+        if (WhiteRoom.in(p)) return;
+        if (!WhiteRoom.send(p) && OPEN.add(p.getUUID())) {
+            p.addEffect(new MobEffectInstance(eternia.power.Status.PARALYSIS, 40, 0, false, false));
+            open(p);
+        }
     }
 
-    static void open(ServerPlayer p) {
+    public static void open(ServerPlayer p) {
         var kit = eternia.word.WordPowers.ALL.get(PlayerWord.key(p));
         var names = new ArrayList<String>(); var desc = new ArrayList<String>();
         if (kit != null) for (var x : kit.expressions()) { names.add(x.name()); desc.add(x.description()); }
@@ -100,6 +108,7 @@ public final class Creation {
         eternia.progress.Progress.autoSlot(p, gift);
         p.removeEffect(eternia.power.Status.PARALYSIS);
         OPEN.remove(p.getUUID());
+        if (WhiteRoom.in(p)) WhiteRoom.back(p);
         eternia.progress.Progress.sync(p);
         String power = kit.expressions().get(ability).name();
         p.sendSystemMessage(Component.literal("SYSTEMUS • Your wishes are granted. Human, " + bg.name() + ", and the gift of " + power + ".").withColor(0xffce71));

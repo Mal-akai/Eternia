@@ -162,6 +162,10 @@ public final class Progress {
     }
 
     static void assign(ServerPlayer p, String ability, int slot) {
+        if (slot >= 0 && slot < SLOTS && ability.isEmpty()) { // clear the key
+            var slots = new ArrayList<>(p.getData(SLOTTED)); while (slots.size() < SLOTS) slots.add("");
+            slots.set(slot, ""); p.setData(SLOTTED, slots); return;
+        }
         if (slot < 0 || slot >= SLOTS || !owned(p).contains(ability)) return;
         var slots = new ArrayList<>(p.getData(SLOTTED));
         while (slots.size() < SLOTS) slots.add("");

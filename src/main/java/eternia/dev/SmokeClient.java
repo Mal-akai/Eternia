@@ -58,12 +58,13 @@ public final class SmokeClient {
             case 6 -> { section(mc, eternia.codex.Codex.ARTS); log(mc, "07-soul-tree"); }
             case 7 -> { move(mc, cx + vigor[0], cy + vigor[1]); log(mc, "08-soul-tree-hover"); }
             case 8 -> { click(mc, cx + vigor[0], cy + vigor[1]); log(mc, "09-soul-tree-bought"); }
-            case 9 -> { section(mc, eternia.codex.Codex.SOUL); log(mc, "10-soul"); }
-            case 10 -> { section(mc, eternia.codex.Codex.BESTIARY); click(mc, cx + 40, cy + 22 + 2 * 12 + 4); log(mc, "11-bestiary"); }
-            case 11 -> { section(mc, eternia.codex.Codex.GUIDE); log(mc, "12-guide"); }
-            case 12 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
-            case 13 -> { key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
-            case 14 -> { key(mc, InputConstants.KEY_ESCAPE); LOG.info("Eternia UI step done"); }
+            case 9 -> { section(mc, eternia.codex.Codex.SKILLS); LOG.info("Eternia smoke: skills page lists {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "09b-skills"); }
+            case 10 -> { section(mc, eternia.codex.Codex.SOUL); log(mc, "10-soul"); }
+            case 11 -> { section(mc, eternia.codex.Codex.BESTIARY); click(mc, cx + 40, cy + 22 + 2 * 12 + 4); log(mc, "11-bestiary"); }
+            case 12 -> { section(mc, eternia.codex.Codex.GUIDE); log(mc, "12-guide"); }
+            case 13 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
+            case 14 -> { key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
+            case 15 -> { key(mc, InputConstants.KEY_ESCAPE); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }

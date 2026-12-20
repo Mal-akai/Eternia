@@ -14,10 +14,10 @@ import net.minecraft.network.chat.Component;
  * keep working while their visual redesign happens section by section.
  */
 public final class Codex extends Screen implements CharacterPanel.Host {
-    public static final int CHARACTER = 0, ARTS = 1, SOUL = 2, BESTIARY = 3, GUIDE = 4, WORLD = 5;
-    static final String[] NAMES = {"Character", "Soul Tree", "Soul", "Bestiary", "Guide", "World"};
-    static final String[] GLYPHS = {"♙", "✦", "☯", "❦", "✎", "◎"};
-    static final String[] HINTS = {"Body, stats and resistances", "Soul perks, Tao techniques and skills", "Tao, Word and path",
+    public static final int CHARACTER = 0, SKILLS = 1, ARTS = 2, SOUL = 3, BESTIARY = 4, GUIDE = 5, WORLD = 6;
+    static final String[] NAMES = {"Character", "Skills", "Soul Tree", "Soul", "Bestiary", "Guide", "World"};
+    static final String[] GLYPHS = {"♙", "⚔", "✦", "☯", "❦", "✎", "◎"};
+    static final String[] HINTS = {"Body, stats and resistances", "Your skills and your loadout", "Soul perks and Tao techniques", "Tao, Word and path",
         "Creatures and field notes", "How Eternia works", "Realms and dungeons (coming)"};
     static final int GOLD = 0xffeac27c, CREAM = 0xffeee6cd, MUTED = 0xff8a9aa6, EDGE = 0xffbb986c, NIGHT = 0xf2081019, PANEL = 0xff0c1620;
     static final int SIDEBAR = 104, MARGIN = 10, HEADER = 24;
@@ -64,6 +64,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
     private Screen panel(int i) {
         if (panels[i] == null) panels[i] = switch (i) {
             case ARTS -> eternia.progress.ProgressClient.treePanel();
+            case SKILLS -> eternia.progress.ProgressClient.skillsPanel();
             case SOUL -> new SoulPanel();
             case BESTIARY -> new BestiaryPanel();
             case GUIDE -> new GuidePanel();

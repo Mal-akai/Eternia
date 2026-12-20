@@ -1,0 +1,135 @@
+package eternia.progress;
+
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+
+/**
+ * The skill loadout (Noxys, 20 Dec 2026; in the spirit of Tensura's skill menu, our own layout): every ability the
+ * player has, grouped by where it came from, its details, and the keys it sits on. Select a skill, then click a key
+ * slot to put it there; right-click a slot to clear it. Keys themselves are changed in Options > Controls (Eternia).
+ */
+final class SkillsPanel extends Screen {
+    static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff7f8f9a, SKY = 0xff9fd0ff, PANEL = 0xff0f1a24, LINE = 0xff2a3a48;
+    String selected;
+    int scroll;
+
+    SkillsPanel() { super(Component.literal("Skills")); }
+    @Override public boolean isPauseScreen() { return false; }
+
+    record Row(String group, String id, String name) {}
+
+    /** Every skill the player has, by source. Word abilities are listed (used with the Word key), not slotted. */
+    static List<Row> rows() {
+        var s = ProgressClient.state;
+        var out = new ArrayList<Row>();
+        for (String id : s.skills()) if (id.startsWith("gift_")) add(out, "Systemus gift", id);
+        for (String id : s.skills()) if (!id.startsWith("gift_") && !id.equals("tao_sight")) add(out, "Universal Skills", id);
+        if (s.skills().contains("tao_sight")) add(out, "Soul", "tao_sight");
+        for (String n : s.nodes()) { var node = TreeData.NODES.get(n); if (node != null && node.ability() != null) add(out, "Soul", node.ability()); }
+        var kit = eternia.word.WordPowers.ALL.get(s.word());
+        if (kit != null && s.wordStage() > 0)
+            for (var x : kit.usable(s.wordStage())) out.add(new Row("Word: " + s.word(), "word:" + x.name(), x.name()));
+        return out;
+    }
+
+    static void add(List<Row> out, String group, String id) {
+        var a = Abilities.ALL.get(id);
+        if (a != null && out.stream().noneMatch(r -> r.id().equals(id))) out.add(new Row(group, id, a.name()));
+    }
+
+    int listW() { return Math.min(170, width / 2 - 8); }
+    static final int ROW = 18, TOP = 22;
+    int slotsY() { return height - 34; }
+    int slotW() { return Math.min(110, (width - 20 - 8 * (Progress.SLOTS - 1)) / Progress.SLOTS); }
+    int slotX(int i) { return 10 + i * (slotW() + 8); }
+
+    @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
+        var s = ProgressClient.state;
+        var rows = rows();
+        g.text(font, "S K I L L S", 10, 6, GOLD, true);
+        String hint = "Select a skill, then click a key slot. Right-click a slot to clear it.";
+        g.text(font, hint, width - 10 - font.width(hint), 6, MUTED, false);
+        // Skill list, grouped.
+        int lw = listW(), y = TOP - scroll, bottom = slotsY() - 16;
+        g.fill(8, TOP - 2, 8 + lw + 4, bottom + 2, PANEL);
+        g.enableScissor(8, TOP - 2, 8 + lw + 4, bottom + 2);
+        String group = "";
+        if (rows.isEmpty()) g.textWithWordWrap(font, Component.literal("No skills yet. Your Systemus gift, skill books and the Soul Tree give them."), 12, TOP + 2, lw - 4, MUTED, false);
+        for (var r : rows) {
+            if (!r.group().equals(group)) { group = r.group(); g.text(font, group, 12, y + 4, SKY, false); y += 14; }
+            boolean on = r.id().equals(selected), hover = mx >= 10 && mx < 10 + lw && my >= y && my < y + ROW && my < bottom;
+            if (on || hover) g.fill(10, y, 10 + lw, y + ROW - 1, on ? 0xff3b2f17 : 0xff16212b);
+            if (!r.id().startsWith("word:") && !AbilityIcons.draw(g, r.id(), 12, y + 1, 16)) g.text(font, "✦", 16, y + 5, GOLD, false);
+            int key = s.slots().indexOf(r.id());
+            g.text(font, r.name(), 32, y + 5, on ? GOLD : CREAM, false);
+            if (key >= 0) { String k = TreeScreen.keyName(key); g.text(font, k, 10 + lw - 4 - font.width(k), y + 5, GOLD, false); }
+            if (r.id().startsWith("word:")) { String k = "Word"; g.text(font, k, 10 + lw - 4 - font.width(k), y + 5, 0xff8a7a50, false); }
+            y += ROW;
+        }
+        g.disableScissor();
+        // Details of the selected skill.
+        int dx = 8 + lw + 14, dw = width - dx - 10;
+        g.fill(dx - 4, TOP - 2, width - 8, bottom + 2, PANEL);
+        var a = selected == null ? null : Abilities.ALL.get(selected);
+        if (a != null) {
+            int ty = TOP + 2;
+            if (AbilityIcons.draw(g, a.id(), dx, ty, 24)) ty += 28;
+            g.text(font, a.name(), dx, ty, GOLD, true); ty += 12;
+            ty = g.textWithWordWrap(font, Component.literal(a.description()), dx, ty, dw, CREAM, false) + 6;
+            String fuel = a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase();
+            g.text(font, "Cost: " + a.cost() + " " + fuel, dx, ty, SKY, false); ty += 11;
+            g.text(font, "Recharge: " + a.cooldownTicks() / 20 + " s", dx, ty, SKY, false); ty += 11;
+            int key = s.slots().indexOf(a.id());
+            g.text(font, key >= 0 ? "On key: " + TreeScreen.keyName(key) : "Not on a key yet", dx, ty, key >= 0 ? GOLD : MUTED, false);
+        } else if (selected != null && selected.startsWith("word:")) {
+            g.textWithWordWrap(font, Component.literal(selected.substring(5) + ": a power of your Word. Use it with the Word key and switch with Next Word ability; read it in Soul."), dx, TOP + 2, dw, CREAM, false);
+        } else g.textWithWordWrap(font, Component.literal("Choose a skill on the left to see what it does."), dx, TOP + 2, dw, MUTED, false);
+        // Key slots.
+        g.text(font, "Loadout", 10, slotsY() - 11, GOLD, false);
+        for (int i = 0; i < Progress.SLOTS; i++) {
+            int x = slotX(i), w = slotW(), sy = slotsY();
+            boolean hover = mx >= x && mx < x + w && my >= sy && my < sy + 22;
+            g.fill(x, sy, x + w, sy + 22, hover ? 0xff1d2a36 : 0xff131c24);
+            g.outline(x, sy, w, 22, selected != null && !selected.startsWith("word:") ? GOLD : LINE);
+            String id = i < s.slots().size() ? s.slots().get(i) : "";
+            var slotted = Abilities.ALL.get(id);
+            if (slotted != null) AbilityIcons.draw(g, id, x + 3, sy + 3, 16);
+            g.text(font, TreeScreen.keyName(i) + ": " + (slotted == null ? "empty" : slotted.name()), x + 22, sy + 7, slotted == null ? MUTED : CREAM, false);
+        }
+        String keys = "Change keys: Options > Controls > Key Binds > Eternia";
+        g.text(font, keys, width - 10 - font.width(keys), slotsY() - 11, MUTED, false);
+        super.extractRenderState(g, mx, my, dt);
+    }
+
+    @Override public boolean mouseScrolled(double x, double y, double sx, double sy) {
+        scroll = Math.max(0, scroll - (int) Math.signum(sy) * ROW);
+        return true;
+    }
+
+    @Override public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
+        double x = e.x(), y = e.y();
+        for (int i = 0; i < Progress.SLOTS; i++) {
+            int sx = slotX(i), sy = slotsY();
+            if (x >= sx && x < sx + slotW() && y >= sy && y < sy + 22) {
+                if (e.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT)
+                    ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.ASSIGN, "", i));
+                else if (selected != null && !selected.startsWith("word:"))
+                    ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.ASSIGN, selected, i));
+                return true;
+            }
+        }
+        if (e.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return true;
+        int lw = listW(), yy = TOP - scroll; String group = "";
+        for (var r : rows()) {
+            if (!r.group().equals(group)) { group = r.group(); yy += 14; }
+            if (x >= 10 && x < 10 + lw && y >= yy && y < yy + ROW && y < slotsY() - 16) { selected = r.id(); return true; }
+            yy += ROW;
+        }
+        return true;
+    }
+}

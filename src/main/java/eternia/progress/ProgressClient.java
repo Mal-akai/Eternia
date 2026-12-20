@@ -40,6 +40,12 @@ public final class ProgressClient {
     /** The arts tree as a Codex section. */
     public static net.minecraft.client.gui.screens.Screen treePanel() { return new TreeScreen(); }
 
+    /** Launch-test view of the skills page rows. */
+    public static java.util.List<String> skillRowsForTest() { return SkillsPanel.rows().stream().map(r -> r.group() + "/" + r.name()).toList(); }
+
+    /** The skill loadout as a Codex section. */
+    public static net.minecraft.client.gui.screens.Screen skillsPanel() { return new SkillsPanel(); }
+
     /** Launch-test helper: centre of a tree node, in the panel's own coordinates for a panel of w x h. */
     public static int[] nodeCentre(String id, int w, int h) {
         var n = TreeData.NODES.get(id);

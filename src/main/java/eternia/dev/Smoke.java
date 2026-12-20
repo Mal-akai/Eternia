@@ -62,6 +62,7 @@ public final class Smoke {
         var player = server.getPlayerList().getPlayerByName(who);
         if (player != null) {
             // Character creation (#34): Systemus is on by default, so a new soul waits in the White Room.
+            LOG.info("Eternia smoke: {}", eternia.creation.WhiteRoom.test(server));
             String first = eternia.artisans.PlayerWord.key(player);
             boolean pending = eternia.creation.Creation.pending(player);
             boolean rerolled = eternia.creation.Creation.reroll(player);

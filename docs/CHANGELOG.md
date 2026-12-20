@@ -1,3 +1,12 @@
+# A walkable White Room, a Skills loadout page, and Aristotle's anatomy page (branch claude/progression)
+
+Author: Claude (Aristotle: anatomy redesign, #47). PROVISIONAL.
+
+- **The White Room is a place you walk in** (new dimension `eternia:white_room`): white sky and fog, a shallow water floor over white stone. Every step sends a ripple across the water; landing from a jump sends a bigger one. A man made of shadow (black stone) stands opposite; walking up to him opens the three wishes (Esc to walk away, come back to continue). When creation is done you return to where you arrived. Nothing can be built or broken there; you cannot be hurt.
+- **Fixed: the wishes opened twice.** The server re-sent the White Room every 10 seconds as a safety net; one arrived just after confirming. It now opens once per approach (and after a reroll), and the client ignores a stray open after confirming.
+- **Skills page** (Codex, after Character): every skill you have, grouped by source (Systemus gift, Universal Skills, Soul, Word), its details, and your loadout. Select a skill, click a key slot to put it there, right-click a slot to clear it.
+- **Anatomy page redesign (Aristotle, #47):** original muscle and vein art; click muscle for Physical Points, click the cyan Magika veins for circuits.
+
 # Character creation in the White Room; Systemus on by default (branch claude/progression, #34)
 
 Author: Claude, from GOD/Noxys's choices (20 Dec 2026). PROVISIONAL kits and numbers.

@@ -28,13 +28,14 @@ public final class WhiteRoomScreen extends Screen {
 
     void update(CreationOpen next) { data = next; power = -1; }
 
-    @Override public boolean shouldCloseOnEsc() { return preview; }
+    @Override public boolean shouldCloseOnEsc() { return true; }
     @Override public boolean isPauseScreen() { return false; }
 
     // ---- Drawing ----
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
-        // Sky: white, faintly bluer near the horizon.
         int horizon = height * 3 / 5;
+        if (!preview) { g.fill(0, 0, width, height, 0x70ffffff); stages(g, mx, my); super.extractRenderState(g, mx, my, dt); return; }
+        // Preview: the painted scene. Sky white, faintly bluer near the horizon.
         for (int y = 0; y < height; y += 2) {
             int t = Math.min(255, Math.abs(y - horizon) * 255 / Math.max(1, horizon));
             int c = 0xff000000 | mix(0xe6ecf2, 0xffffff, t);
@@ -43,9 +44,14 @@ public final class WhiteRoomScreen extends Screen {
         g.horizontalLine(0, width, horizon, 0xffdfe5eb);
         ripples(g, horizon);
         silhouette(g, width / 2, horizon);
+        stages(g, mx, my);
+        super.extractRenderState(g, mx, my, dt);
+    }
+
+    void stages(GuiGraphicsExtractor g, int mx, int my) {
         switch (stage) {
-            case 0 -> text(g, "You wake standing on water that has no bottom. Every step you take sends a ripple to the edge of everything.",
-                "Opposite you, a man made of shadow watches. \"You are awake. Before you go, you may ask for three things.\"", "Continue");
+            case 0 -> text(g, "The man made of shadow looks at you. Every step you took here sent a ripple to the edge of everything.",
+                "\"You are awake. Before you go, you may ask for three things.\"  (Press Esc to walk away; come back to continue.)", "Continue");
             case 1 -> { title(g, "The First Wish: what you are");
                 cards(g, mx, my, List.of("Human"), List.of("Adaptable, with no limit to what you can become. The only path open in this age."), 0);
                 button(g, mx, my, "Continue", true); }
@@ -68,7 +74,6 @@ public final class WhiteRoomScreen extends Screen {
                 button(g, mx, my, "Enter the world", true);
             }
         }
-        super.extractRenderState(g, mx, my, dt);
     }
 
     static int mix(int a, int b, int t) {
@@ -176,7 +181,7 @@ public final class WhiteRoomScreen extends Screen {
             }
             default -> {
                 if (onButton) {
-                    if (!preview) ClientPacketDistributor.sendToServer(new CreationChoice(CreationChoice.CONFIRM, power, Creation.BACKGROUNDS.get(past).id()));
+                    if (!preview) { ClientPacketDistributor.sendToServer(new CreationChoice(CreationChoice.CONFIRM, power, Creation.BACKGROUNDS.get(past).id())); confirmedAt = System.currentTimeMillis(); }
                     Minecraft.getInstance().gui.setScreen(null);
                 }
             }
@@ -189,9 +194,12 @@ public final class WhiteRoomScreen extends Screen {
         return -1;
     }
 
-    /** Client entry: open the room, or refresh it after a reroll. */
+    static long confirmedAt;
+
+    /** Client entry: open the wishes, or refresh them after a reroll. Ignores a stray open just after confirming. */
     static void receive(CreationOpen o) {
         var mc = Minecraft.getInstance();
+        if (System.currentTimeMillis() - confirmedAt < 15000) return;
         if (mc.gui.screen() instanceof WhiteRoomScreen w && !w.preview) { w.update(o); return; }
         mc.gui.setScreen(new WhiteRoomScreen(o, false, 0));
     }
