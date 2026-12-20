@@ -28,7 +28,7 @@
       "water",
       "expression"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
     "nativeAbilities": [
       "native_tide"
@@ -46,7 +46,7 @@
       "earth",
       "expression"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
     "nativeAbilities": [
       "native_stone"
@@ -64,7 +64,7 @@
       "air",
       "expression"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
     "nativeAbilities": [
       "native_gale"
@@ -82,7 +82,7 @@
       "light",
       "expression"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
     "nativeAbilities": [
       "native_lamp"
@@ -100,7 +100,7 @@
       "ice",
       "expression"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
     "nativeAbilities": [
       "native_frost"
@@ -1707,6 +1707,163 @@
     "affinity": "Light",
     "domains": [
       "defense"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_lamp"
+    ],
+    "primaryNative": "native_lamp"
+  },
+  {
+    "id": 1060,
+    "key": "SURGE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Release a sudden overwhelming rush.",
+    "affinity": "Water",
+    "domains": [
+      "water",
+      "force"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_tide"
+    ],
+    "primaryNative": "native_tide"
+  },
+  {
+    "id": 1061,
+    "key": "ROAR",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Project overwhelming sound and will.",
+    "affinity": "Sound",
+    "domains": [
+      "sound",
+      "fear"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_chord"
+    ],
+    "primaryNative": "native_chord"
+  },
+  {
+    "id": 1062,
+    "key": "PIERCE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Pass through any defence.",
+    "affinity": "Air",
+    "domains": [
+      "offense"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
+  },
+  {
+    "id": 1063,
+    "key": "THUNDER",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Call down the storm.",
+    "affinity": "Air",
+    "domains": [
+      "lightning"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
+  },
+  {
+    "id": 1064,
+    "key": "QUAKE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Shake the earth.",
+    "affinity": "Earth",
+    "domains": [
+      "earth",
+      "force"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
+  },
+  {
+    "id": 1065,
+    "key": "BLOOM",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Bring life into flower.",
+    "affinity": "Earth",
+    "domains": [
+      "nature",
+      "healing"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
+  },
+  {
+    "id": 1066,
+    "key": "GLIDE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Move freely on the air.",
+    "affinity": "Air",
+    "domains": [
+      "movement"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
+  },
+  {
+    "id": 1067,
+    "key": "HUNT",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Pursue and bring down prey.",
+    "affinity": "Earth",
+    "domains": [
+      "hunting"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
+  },
+  {
+    "id": 1068,
+    "key": "RADIATE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Shine outward without end.",
+    "affinity": "Light",
+    "domains": [
+      "light"
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",

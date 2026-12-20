@@ -4888,6 +4888,5352 @@
    ]
   },
   {
+   "id": "vessel_vigor_1",
+   "name": "Deep Vigor I",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 20,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_vigor_2",
+   "name": "Deep Vigor II",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 20,
+   "y": 1,
+   "requires": [
+    "vessel_vigor_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_vigor_3",
+   "name": "Deep Vigor III",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 20,
+   "y": 2,
+   "requires": [
+    "vessel_vigor_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_vigor_4",
+   "name": "Deep Vigor IV",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 20,
+   "y": 3,
+   "requires": [
+    "vessel_vigor_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_vigor_5",
+   "name": "Deep Vigor V",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 20,
+   "y": 4,
+   "requires": [
+    "vessel_vigor_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_vigor_6",
+   "name": "Deep Vigor VI",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 20,
+   "y": 5,
+   "requires": [
+    "vessel_vigor_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_vigor_7",
+   "name": "Deep Vigor VII",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 20,
+   "y": 6,
+   "requires": [
+    "vessel_vigor_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_vigor_8",
+   "name": "Deep Vigor VIII",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 20,
+   "y": 7,
+   "requires": [
+    "vessel_vigor_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_vigor_9",
+   "name": "Deep Vigor IX",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 20,
+   "y": 8,
+   "requires": [
+    "vessel_vigor_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_vigor_10",
+   "name": "Deep Vigor X",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 20,
+   "y": 9,
+   "requires": [
+    "vessel_vigor_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_vigor_11",
+   "name": "Deep Vigor XI",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 10,
+   "requires": [
+    "vessel_vigor_10"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_vigor_12",
+   "name": "Deep Vigor XII",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 11,
+   "requires": [
+    "vessel_vigor_11"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_vigor_13",
+   "name": "Deep Vigor XIII",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 12,
+   "requires": [
+    "vessel_vigor_12"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_vigor_14",
+   "name": "Deep Vigor XIV",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 13,
+   "requires": [
+    "vessel_vigor_13"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_vigor_15",
+   "name": "Deep Vigor XV",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 14,
+   "requires": [
+    "vessel_vigor_14"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_vigor_16",
+   "name": "Deep Vigor XVI",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 15,
+   "requires": [
+    "vessel_vigor_15"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_vigor_17",
+   "name": "Deep Vigor XVII",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 16,
+   "requires": [
+    "vessel_vigor_16"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_vigor_18",
+   "name": "Deep Vigor XVIII",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 17,
+   "requires": [
+    "vessel_vigor_17"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_vigor_19",
+   "name": "Deep Vigor XIX",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 18,
+   "requires": [
+    "vessel_vigor_18"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_vigor_20",
+   "name": "Deep Vigor XX",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 19,
+   "requires": [
+    "vessel_vigor_19"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_vigor_21",
+   "name": "Deep Vigor XXI",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 20,
+   "requires": [
+    "vessel_vigor_20"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_vigor_22",
+   "name": "Deep Vigor XXII",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 21,
+   "requires": [
+    "vessel_vigor_21"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_vigor_23",
+   "name": "Deep Vigor XXIII",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 22,
+   "requires": [
+    "vessel_vigor_22"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_vigor_24",
+   "name": "Deep Vigor XXIV",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 23,
+   "requires": [
+    "vessel_vigor_23"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_vigor_25",
+   "name": "Deep Vigor XXV",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 24,
+   "requires": [
+    "vessel_vigor_24"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_vigor_26",
+   "name": "Deep Vigor XXVI",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 25,
+   "requires": [
+    "vessel_vigor_25"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_vigor_27",
+   "name": "Deep Vigor XXVII",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 26,
+   "requires": [
+    "vessel_vigor_26"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_vigor_28",
+   "name": "Deep Vigor XXVIII",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 27,
+   "requires": [
+    "vessel_vigor_27"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_vigor_29",
+   "name": "Deep Vigor XXIX",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 28,
+   "requires": [
+    "vessel_vigor_28"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_vigor_30",
+   "name": "Deep Vigor XXX",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 20,
+   "y": 29,
+   "requires": [
+    "vessel_vigor_29"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_vigor_31",
+   "name": "Deep Vigor XXXI",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 3,
+   "x": 20,
+   "y": 30,
+   "requires": [
+    "vessel_vigor_30"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 3000
+  },
+  {
+   "id": "vessel_vigor_32",
+   "name": "Deep Vigor XXXII",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 3,
+   "x": 20,
+   "y": 31,
+   "requires": [
+    "vessel_vigor_31"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 3000
+  },
+  {
+   "id": "vessel_vigor_33",
+   "name": "Deep Vigor XXXIII",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 3,
+   "x": 20,
+   "y": 32,
+   "requires": [
+    "vessel_vigor_32"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 3000
+  },
+  {
+   "id": "vessel_vigor_34",
+   "name": "Deep Vigor XXXIV",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 3,
+   "x": 20,
+   "y": 33,
+   "requires": [
+    "vessel_vigor_33"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 3000
+  },
+  {
+   "id": "vessel_vigor_35",
+   "name": "Deep Vigor XXXV",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 3,
+   "x": 20,
+   "y": 34,
+   "requires": [
+    "vessel_vigor_34"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 3000
+  },
+  {
+   "id": "vessel_vigor_36",
+   "name": "Deep Vigor XXXVI",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 3,
+   "x": 20,
+   "y": 35,
+   "requires": [
+    "vessel_vigor_35"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 3000
+  },
+  {
+   "id": "vessel_vigor_37",
+   "name": "Deep Vigor XXXVII",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 3,
+   "x": 20,
+   "y": 36,
+   "requires": [
+    "vessel_vigor_36"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 3000
+  },
+  {
+   "id": "vessel_vigor_38",
+   "name": "Deep Vigor XXXVIII",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 3,
+   "x": 20,
+   "y": 37,
+   "requires": [
+    "vessel_vigor_37"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 3000
+  },
+  {
+   "id": "vessel_vigor_39",
+   "name": "Deep Vigor XXXIX",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 3,
+   "x": 20,
+   "y": 38,
+   "requires": [
+    "vessel_vigor_38"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 3000
+  },
+  {
+   "id": "vessel_vigor_40",
+   "name": "Deep Vigor XL",
+   "description": "+2 max health.",
+   "branch": "vessel",
+   "cost": 3,
+   "x": 20,
+   "y": 39,
+   "requires": [
+    "vessel_vigor_39"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:max_health",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 3000
+  },
+  {
+   "id": "vessel_stamina_1",
+   "name": "Second Lung I",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_stamina_2",
+   "name": "Second Lung II",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 1,
+   "requires": [
+    "vessel_stamina_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_stamina_3",
+   "name": "Second Lung III",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 2,
+   "requires": [
+    "vessel_stamina_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_stamina_4",
+   "name": "Second Lung IV",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 3,
+   "requires": [
+    "vessel_stamina_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_stamina_5",
+   "name": "Second Lung V",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 4,
+   "requires": [
+    "vessel_stamina_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_stamina_6",
+   "name": "Second Lung VI",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 5,
+   "requires": [
+    "vessel_stamina_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_stamina_7",
+   "name": "Second Lung VII",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 6,
+   "requires": [
+    "vessel_stamina_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_stamina_8",
+   "name": "Second Lung VIII",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 7,
+   "requires": [
+    "vessel_stamina_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_stamina_9",
+   "name": "Second Lung IX",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 8,
+   "requires": [
+    "vessel_stamina_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_stamina_10",
+   "name": "Second Lung X",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 9,
+   "requires": [
+    "vessel_stamina_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_stamina_11",
+   "name": "Second Lung XI",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 10,
+   "requires": [
+    "vessel_stamina_10"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_stamina_12",
+   "name": "Second Lung XII",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 11,
+   "requires": [
+    "vessel_stamina_11"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_stamina_13",
+   "name": "Second Lung XIII",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 12,
+   "requires": [
+    "vessel_stamina_12"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_stamina_14",
+   "name": "Second Lung XIV",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 13,
+   "requires": [
+    "vessel_stamina_13"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_stamina_15",
+   "name": "Second Lung XV",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 14,
+   "requires": [
+    "vessel_stamina_14"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_stamina_16",
+   "name": "Second Lung XVI",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 15,
+   "requires": [
+    "vessel_stamina_15"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_stamina_17",
+   "name": "Second Lung XVII",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 16,
+   "requires": [
+    "vessel_stamina_16"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_stamina_18",
+   "name": "Second Lung XVIII",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 17,
+   "requires": [
+    "vessel_stamina_17"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_stamina_19",
+   "name": "Second Lung XIX",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 18,
+   "requires": [
+    "vessel_stamina_18"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_stamina_20",
+   "name": "Second Lung XX",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 21,
+   "y": 19,
+   "requires": [
+    "vessel_stamina_19"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_stamina_21",
+   "name": "Second Lung XXI",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 21,
+   "y": 20,
+   "requires": [
+    "vessel_stamina_20"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_stamina_22",
+   "name": "Second Lung XXII",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 21,
+   "y": 21,
+   "requires": [
+    "vessel_stamina_21"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_stamina_23",
+   "name": "Second Lung XXIII",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 21,
+   "y": 22,
+   "requires": [
+    "vessel_stamina_22"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_stamina_24",
+   "name": "Second Lung XXIV",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 21,
+   "y": 23,
+   "requires": [
+    "vessel_stamina_23"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_stamina_25",
+   "name": "Second Lung XXV",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 21,
+   "y": 24,
+   "requires": [
+    "vessel_stamina_24"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_stamina_26",
+   "name": "Second Lung XXVI",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 21,
+   "y": 25,
+   "requires": [
+    "vessel_stamina_25"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_stamina_27",
+   "name": "Second Lung XXVII",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 21,
+   "y": 26,
+   "requires": [
+    "vessel_stamina_26"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_stamina_28",
+   "name": "Second Lung XXVIII",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 21,
+   "y": 27,
+   "requires": [
+    "vessel_stamina_27"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_stamina_29",
+   "name": "Second Lung XXIX",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 21,
+   "y": 28,
+   "requires": [
+    "vessel_stamina_28"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_stamina_30",
+   "name": "Second Lung XXX",
+   "description": "+5 max Stamina.",
+   "branch": "vessel",
+   "cost": 2,
+   "x": 21,
+   "y": 29,
+   "requires": [
+    "vessel_stamina_29"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_stamina",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_mana_1",
+   "name": "Mana Vessel I",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_mana_2",
+   "name": "Mana Vessel II",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 1,
+   "requires": [
+    "vessel_mana_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_mana_3",
+   "name": "Mana Vessel III",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 2,
+   "requires": [
+    "vessel_mana_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_mana_4",
+   "name": "Mana Vessel IV",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 3,
+   "requires": [
+    "vessel_mana_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_mana_5",
+   "name": "Mana Vessel V",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 4,
+   "requires": [
+    "vessel_mana_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_mana_6",
+   "name": "Mana Vessel VI",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 5,
+   "requires": [
+    "vessel_mana_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_mana_7",
+   "name": "Mana Vessel VII",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 6,
+   "requires": [
+    "vessel_mana_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_mana_8",
+   "name": "Mana Vessel VIII",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 7,
+   "requires": [
+    "vessel_mana_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_mana_9",
+   "name": "Mana Vessel IX",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 8,
+   "requires": [
+    "vessel_mana_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_mana_10",
+   "name": "Mana Vessel X",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 9,
+   "requires": [
+    "vessel_mana_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_mana_11",
+   "name": "Mana Vessel XI",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 10,
+   "requires": [
+    "vessel_mana_10"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_mana_12",
+   "name": "Mana Vessel XII",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 11,
+   "requires": [
+    "vessel_mana_11"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_mana_13",
+   "name": "Mana Vessel XIII",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 12,
+   "requires": [
+    "vessel_mana_12"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_mana_14",
+   "name": "Mana Vessel XIV",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 13,
+   "requires": [
+    "vessel_mana_13"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_mana_15",
+   "name": "Mana Vessel XV",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 14,
+   "requires": [
+    "vessel_mana_14"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_mana_16",
+   "name": "Mana Vessel XVI",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 15,
+   "requires": [
+    "vessel_mana_15"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_mana_17",
+   "name": "Mana Vessel XVII",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 16,
+   "requires": [
+    "vessel_mana_16"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_mana_18",
+   "name": "Mana Vessel XVIII",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 17,
+   "requires": [
+    "vessel_mana_17"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_mana_19",
+   "name": "Mana Vessel XIX",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 18,
+   "requires": [
+    "vessel_mana_18"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_mana_20",
+   "name": "Mana Vessel XX",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 22,
+   "y": 19,
+   "requires": [
+    "vessel_mana_19"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "vessel_mana_21",
+   "name": "Mana Vessel XXI",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 22,
+   "y": 20,
+   "requires": [
+    "vessel_mana_20"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_mana_22",
+   "name": "Mana Vessel XXII",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 22,
+   "y": 21,
+   "requires": [
+    "vessel_mana_21"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_mana_23",
+   "name": "Mana Vessel XXIII",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 22,
+   "y": 22,
+   "requires": [
+    "vessel_mana_22"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_mana_24",
+   "name": "Mana Vessel XXIV",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 22,
+   "y": 23,
+   "requires": [
+    "vessel_mana_23"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_mana_25",
+   "name": "Mana Vessel XXV",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 22,
+   "y": 24,
+   "requires": [
+    "vessel_mana_24"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_mana_26",
+   "name": "Mana Vessel XXVI",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 22,
+   "y": 25,
+   "requires": [
+    "vessel_mana_25"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_mana_27",
+   "name": "Mana Vessel XXVII",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 22,
+   "y": 26,
+   "requires": [
+    "vessel_mana_26"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_mana_28",
+   "name": "Mana Vessel XXVIII",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 22,
+   "y": 27,
+   "requires": [
+    "vessel_mana_27"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_mana_29",
+   "name": "Mana Vessel XXIX",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 22,
+   "y": 28,
+   "requires": [
+    "vessel_mana_28"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_mana_30",
+   "name": "Mana Vessel XXX",
+   "description": "+5 max Mana.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 22,
+   "y": 29,
+   "requires": [
+    "vessel_mana_29"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:max_mana",
+     "amount": 5,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 1000
+  },
+  {
+   "id": "vessel_breath_1",
+   "name": "Diver's Lungs I",
+   "description": "+1 oxygen.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 23,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:oxygen_bonus",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_breath_2",
+   "name": "Diver's Lungs II",
+   "description": "+1 oxygen.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 23,
+   "y": 1,
+   "requires": [
+    "vessel_breath_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:oxygen_bonus",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_breath_3",
+   "name": "Diver's Lungs III",
+   "description": "+1 oxygen.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 23,
+   "y": 2,
+   "requires": [
+    "vessel_breath_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:oxygen_bonus",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_breath_4",
+   "name": "Diver's Lungs IV",
+   "description": "+1 oxygen.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 23,
+   "y": 3,
+   "requires": [
+    "vessel_breath_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:oxygen_bonus",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_breath_5",
+   "name": "Diver's Lungs V",
+   "description": "+1 oxygen.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 23,
+   "y": 4,
+   "requires": [
+    "vessel_breath_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:oxygen_bonus",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_breath_6",
+   "name": "Diver's Lungs VI",
+   "description": "+1 oxygen.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 23,
+   "y": 5,
+   "requires": [
+    "vessel_breath_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:oxygen_bonus",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_breath_7",
+   "name": "Diver's Lungs VII",
+   "description": "+1 oxygen.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 23,
+   "y": 6,
+   "requires": [
+    "vessel_breath_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:oxygen_bonus",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_breath_8",
+   "name": "Diver's Lungs VIII",
+   "description": "+1 oxygen.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 23,
+   "y": 7,
+   "requires": [
+    "vessel_breath_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:oxygen_bonus",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_breath_9",
+   "name": "Diver's Lungs IX",
+   "description": "+1 oxygen.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 23,
+   "y": 8,
+   "requires": [
+    "vessel_breath_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:oxygen_bonus",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_breath_10",
+   "name": "Diver's Lungs X",
+   "description": "+1 oxygen.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 23,
+   "y": 9,
+   "requires": [
+    "vessel_breath_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:oxygen_bonus",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fall_1",
+   "name": "Cat's Landing I",
+   "description": "+1 safe fall distance.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 24,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:safe_fall_distance",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fall_2",
+   "name": "Cat's Landing II",
+   "description": "+1 safe fall distance.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 24,
+   "y": 1,
+   "requires": [
+    "vessel_fall_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:safe_fall_distance",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fall_3",
+   "name": "Cat's Landing III",
+   "description": "+1 safe fall distance.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 24,
+   "y": 2,
+   "requires": [
+    "vessel_fall_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:safe_fall_distance",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fall_4",
+   "name": "Cat's Landing IV",
+   "description": "+1 safe fall distance.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 24,
+   "y": 3,
+   "requires": [
+    "vessel_fall_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:safe_fall_distance",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fall_5",
+   "name": "Cat's Landing V",
+   "description": "+1 safe fall distance.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 24,
+   "y": 4,
+   "requires": [
+    "vessel_fall_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:safe_fall_distance",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fall_6",
+   "name": "Cat's Landing VI",
+   "description": "+1 safe fall distance.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 24,
+   "y": 5,
+   "requires": [
+    "vessel_fall_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:safe_fall_distance",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fall_7",
+   "name": "Cat's Landing VII",
+   "description": "+1 safe fall distance.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 24,
+   "y": 6,
+   "requires": [
+    "vessel_fall_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:safe_fall_distance",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fall_8",
+   "name": "Cat's Landing VIII",
+   "description": "+1 safe fall distance.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 24,
+   "y": 7,
+   "requires": [
+    "vessel_fall_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:safe_fall_distance",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fall_9",
+   "name": "Cat's Landing IX",
+   "description": "+1 safe fall distance.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 24,
+   "y": 8,
+   "requires": [
+    "vessel_fall_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:safe_fall_distance",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fall_10",
+   "name": "Cat's Landing X",
+   "description": "+1 safe fall distance.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 24,
+   "y": 9,
+   "requires": [
+    "vessel_fall_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:safe_fall_distance",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fireproof_1",
+   "name": "Ember Skin I",
+   "description": "Burn 5% shorter.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 25,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:burning_time",
+     "amount": -0.05,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fireproof_2",
+   "name": "Ember Skin II",
+   "description": "Burn 5% shorter.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 25,
+   "y": 1,
+   "requires": [
+    "vessel_fireproof_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:burning_time",
+     "amount": -0.05,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fireproof_3",
+   "name": "Ember Skin III",
+   "description": "Burn 5% shorter.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 25,
+   "y": 2,
+   "requires": [
+    "vessel_fireproof_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:burning_time",
+     "amount": -0.05,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fireproof_4",
+   "name": "Ember Skin IV",
+   "description": "Burn 5% shorter.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 25,
+   "y": 3,
+   "requires": [
+    "vessel_fireproof_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:burning_time",
+     "amount": -0.05,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fireproof_5",
+   "name": "Ember Skin V",
+   "description": "Burn 5% shorter.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 25,
+   "y": 4,
+   "requires": [
+    "vessel_fireproof_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:burning_time",
+     "amount": -0.05,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fireproof_6",
+   "name": "Ember Skin VI",
+   "description": "Burn 5% shorter.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 25,
+   "y": 5,
+   "requires": [
+    "vessel_fireproof_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:burning_time",
+     "amount": -0.05,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fireproof_7",
+   "name": "Ember Skin VII",
+   "description": "Burn 5% shorter.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 25,
+   "y": 6,
+   "requires": [
+    "vessel_fireproof_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:burning_time",
+     "amount": -0.05,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fireproof_8",
+   "name": "Ember Skin VIII",
+   "description": "Burn 5% shorter.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 25,
+   "y": 7,
+   "requires": [
+    "vessel_fireproof_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:burning_time",
+     "amount": -0.05,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fireproof_9",
+   "name": "Ember Skin IX",
+   "description": "Burn 5% shorter.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 25,
+   "y": 8,
+   "requires": [
+    "vessel_fireproof_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:burning_time",
+     "amount": -0.05,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "vessel_fireproof_10",
+   "name": "Ember Skin X",
+   "description": "Burn 5% shorter.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 25,
+   "y": 9,
+   "requires": [
+    "vessel_fireproof_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:burning_time",
+     "amount": -0.05,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "flow_jump_1",
+   "name": "Spring Legs I",
+   "description": "+3% jump strength.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 26,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:jump_strength",
+     "amount": 0.03,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "flow_jump_2",
+   "name": "Spring Legs II",
+   "description": "+3% jump strength.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 26,
+   "y": 1,
+   "requires": [
+    "flow_jump_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:jump_strength",
+     "amount": 0.03,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "flow_jump_3",
+   "name": "Spring Legs III",
+   "description": "+3% jump strength.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 26,
+   "y": 2,
+   "requires": [
+    "flow_jump_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:jump_strength",
+     "amount": 0.03,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "flow_jump_4",
+   "name": "Spring Legs IV",
+   "description": "+3% jump strength.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 26,
+   "y": 3,
+   "requires": [
+    "flow_jump_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:jump_strength",
+     "amount": 0.03,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "flow_jump_5",
+   "name": "Spring Legs V",
+   "description": "+3% jump strength.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 26,
+   "y": 4,
+   "requires": [
+    "flow_jump_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:jump_strength",
+     "amount": 0.03,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "flow_jump_6",
+   "name": "Spring Legs VI",
+   "description": "+3% jump strength.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 26,
+   "y": 5,
+   "requires": [
+    "flow_jump_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:jump_strength",
+     "amount": 0.03,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "flow_jump_7",
+   "name": "Spring Legs VII",
+   "description": "+3% jump strength.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 26,
+   "y": 6,
+   "requires": [
+    "flow_jump_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:jump_strength",
+     "amount": 0.03,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "flow_jump_8",
+   "name": "Spring Legs VIII",
+   "description": "+3% jump strength.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 26,
+   "y": 7,
+   "requires": [
+    "flow_jump_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:jump_strength",
+     "amount": 0.03,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "flow_jump_9",
+   "name": "Spring Legs IX",
+   "description": "+3% jump strength.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 26,
+   "y": 8,
+   "requires": [
+    "flow_jump_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:jump_strength",
+     "amount": 0.03,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "flow_jump_10",
+   "name": "Spring Legs X",
+   "description": "+3% jump strength.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 26,
+   "y": 9,
+   "requires": [
+    "flow_jump_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:jump_strength",
+     "amount": 0.03,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "flow_reach_1",
+   "name": "Long Arm I",
+   "description": "+0.1 attack reach.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 27,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:entity_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_reach_2",
+   "name": "Long Arm II",
+   "description": "+0.1 attack reach.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 27,
+   "y": 1,
+   "requires": [
+    "flow_reach_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:entity_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_reach_3",
+   "name": "Long Arm III",
+   "description": "+0.1 attack reach.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 27,
+   "y": 2,
+   "requires": [
+    "flow_reach_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:entity_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_reach_4",
+   "name": "Long Arm IV",
+   "description": "+0.1 attack reach.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 27,
+   "y": 3,
+   "requires": [
+    "flow_reach_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:entity_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_reach_5",
+   "name": "Long Arm V",
+   "description": "+0.1 attack reach.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 27,
+   "y": 4,
+   "requires": [
+    "flow_reach_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:entity_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_reach_6",
+   "name": "Long Arm VI",
+   "description": "+0.1 attack reach.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 27,
+   "y": 5,
+   "requires": [
+    "flow_reach_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:entity_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_reach_7",
+   "name": "Long Arm VII",
+   "description": "+0.1 attack reach.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 27,
+   "y": 6,
+   "requires": [
+    "flow_reach_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:entity_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_reach_8",
+   "name": "Long Arm VIII",
+   "description": "+0.1 attack reach.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 27,
+   "y": 7,
+   "requires": [
+    "flow_reach_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:entity_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_reach_9",
+   "name": "Long Arm IX",
+   "description": "+0.1 attack reach.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 27,
+   "y": 8,
+   "requires": [
+    "flow_reach_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:entity_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_reach_10",
+   "name": "Long Arm X",
+   "description": "+0.1 attack reach.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 27,
+   "y": 9,
+   "requires": [
+    "flow_reach_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:entity_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_knock_1",
+   "name": "Heavy Hand I",
+   "description": "+0.1 knockback on hit.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 28,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_knockback",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_knock_2",
+   "name": "Heavy Hand II",
+   "description": "+0.1 knockback on hit.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 28,
+   "y": 1,
+   "requires": [
+    "flow_knock_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_knockback",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_knock_3",
+   "name": "Heavy Hand III",
+   "description": "+0.1 knockback on hit.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 28,
+   "y": 2,
+   "requires": [
+    "flow_knock_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_knockback",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_knock_4",
+   "name": "Heavy Hand IV",
+   "description": "+0.1 knockback on hit.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 28,
+   "y": 3,
+   "requires": [
+    "flow_knock_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_knockback",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_knock_5",
+   "name": "Heavy Hand V",
+   "description": "+0.1 knockback on hit.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 28,
+   "y": 4,
+   "requires": [
+    "flow_knock_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_knockback",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_knock_6",
+   "name": "Heavy Hand VI",
+   "description": "+0.1 knockback on hit.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 28,
+   "y": 5,
+   "requires": [
+    "flow_knock_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_knockback",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_knock_7",
+   "name": "Heavy Hand VII",
+   "description": "+0.1 knockback on hit.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 28,
+   "y": 6,
+   "requires": [
+    "flow_knock_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_knockback",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_knock_8",
+   "name": "Heavy Hand VIII",
+   "description": "+0.1 knockback on hit.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 28,
+   "y": 7,
+   "requires": [
+    "flow_knock_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_knockback",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_knock_9",
+   "name": "Heavy Hand IX",
+   "description": "+0.1 knockback on hit.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 28,
+   "y": 8,
+   "requires": [
+    "flow_knock_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_knockback",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_knock_10",
+   "name": "Heavy Hand X",
+   "description": "+0.1 knockback on hit.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 28,
+   "y": 9,
+   "requires": [
+    "flow_knock_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_knockback",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_sweep_1",
+   "name": "Wide Arc I",
+   "description": "+5% sweep damage.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 29,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:sweeping_damage_ratio",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_sweep_2",
+   "name": "Wide Arc II",
+   "description": "+5% sweep damage.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 29,
+   "y": 1,
+   "requires": [
+    "flow_sweep_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:sweeping_damage_ratio",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_sweep_3",
+   "name": "Wide Arc III",
+   "description": "+5% sweep damage.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 29,
+   "y": 2,
+   "requires": [
+    "flow_sweep_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:sweeping_damage_ratio",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_sweep_4",
+   "name": "Wide Arc IV",
+   "description": "+5% sweep damage.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 29,
+   "y": 3,
+   "requires": [
+    "flow_sweep_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:sweeping_damage_ratio",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_sweep_5",
+   "name": "Wide Arc V",
+   "description": "+5% sweep damage.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 29,
+   "y": 4,
+   "requires": [
+    "flow_sweep_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:sweeping_damage_ratio",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_sweep_6",
+   "name": "Wide Arc VI",
+   "description": "+5% sweep damage.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 29,
+   "y": 5,
+   "requires": [
+    "flow_sweep_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:sweeping_damage_ratio",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_sweep_7",
+   "name": "Wide Arc VII",
+   "description": "+5% sweep damage.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 29,
+   "y": 6,
+   "requires": [
+    "flow_sweep_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:sweeping_damage_ratio",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_sweep_8",
+   "name": "Wide Arc VIII",
+   "description": "+5% sweep damage.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 29,
+   "y": 7,
+   "requires": [
+    "flow_sweep_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:sweeping_damage_ratio",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_sweep_9",
+   "name": "Wide Arc IX",
+   "description": "+5% sweep damage.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 29,
+   "y": 8,
+   "requires": [
+    "flow_sweep_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:sweeping_damage_ratio",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_sweep_10",
+   "name": "Wide Arc X",
+   "description": "+5% sweep damage.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 29,
+   "y": 9,
+   "requires": [
+    "flow_sweep_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:sweeping_damage_ratio",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_accuracy_1",
+   "name": "True Aim I",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_accuracy_2",
+   "name": "True Aim II",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 1,
+   "requires": [
+    "flow_accuracy_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_accuracy_3",
+   "name": "True Aim III",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 2,
+   "requires": [
+    "flow_accuracy_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_accuracy_4",
+   "name": "True Aim IV",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 3,
+   "requires": [
+    "flow_accuracy_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_accuracy_5",
+   "name": "True Aim V",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 4,
+   "requires": [
+    "flow_accuracy_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_accuracy_6",
+   "name": "True Aim VI",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 5,
+   "requires": [
+    "flow_accuracy_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_accuracy_7",
+   "name": "True Aim VII",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 6,
+   "requires": [
+    "flow_accuracy_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_accuracy_8",
+   "name": "True Aim VIII",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 7,
+   "requires": [
+    "flow_accuracy_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_accuracy_9",
+   "name": "True Aim IX",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 8,
+   "requires": [
+    "flow_accuracy_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_accuracy_10",
+   "name": "True Aim X",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 9,
+   "requires": [
+    "flow_accuracy_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "flow_accuracy_11",
+   "name": "True Aim XI",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 10,
+   "requires": [
+    "flow_accuracy_10"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "flow_accuracy_12",
+   "name": "True Aim XII",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 11,
+   "requires": [
+    "flow_accuracy_11"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "flow_accuracy_13",
+   "name": "True Aim XIII",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 12,
+   "requires": [
+    "flow_accuracy_12"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "flow_accuracy_14",
+   "name": "True Aim XIV",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 13,
+   "requires": [
+    "flow_accuracy_13"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "flow_accuracy_15",
+   "name": "True Aim XV",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 14,
+   "requires": [
+    "flow_accuracy_14"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "flow_accuracy_16",
+   "name": "True Aim XVI",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 15,
+   "requires": [
+    "flow_accuracy_15"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "flow_accuracy_17",
+   "name": "True Aim XVII",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 16,
+   "requires": [
+    "flow_accuracy_16"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "flow_accuracy_18",
+   "name": "True Aim XVIII",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 17,
+   "requires": [
+    "flow_accuracy_17"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "flow_accuracy_19",
+   "name": "True Aim XIX",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 18,
+   "requires": [
+    "flow_accuracy_18"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "flow_accuracy_20",
+   "name": "True Aim XX",
+   "description": "+1% accuracy.",
+   "branch": "flow",
+   "cost": 1,
+   "x": 30,
+   "y": 19,
+   "requires": [
+    "flow_accuracy_19"
+   ],
+   "modifiers": [
+    {
+     "attribute": "eternia:accuracy",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "craft_mining_1",
+   "name": "Miner's Soul I",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "craft_mining_2",
+   "name": "Miner's Soul II",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 1,
+   "requires": [
+    "craft_mining_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "craft_mining_3",
+   "name": "Miner's Soul III",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 2,
+   "requires": [
+    "craft_mining_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "craft_mining_4",
+   "name": "Miner's Soul IV",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 3,
+   "requires": [
+    "craft_mining_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "craft_mining_5",
+   "name": "Miner's Soul V",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 4,
+   "requires": [
+    "craft_mining_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "craft_mining_6",
+   "name": "Miner's Soul VI",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 5,
+   "requires": [
+    "craft_mining_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "craft_mining_7",
+   "name": "Miner's Soul VII",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 6,
+   "requires": [
+    "craft_mining_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "craft_mining_8",
+   "name": "Miner's Soul VIII",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 7,
+   "requires": [
+    "craft_mining_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "craft_mining_9",
+   "name": "Miner's Soul IX",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 8,
+   "requires": [
+    "craft_mining_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "craft_mining_10",
+   "name": "Miner's Soul X",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 9,
+   "requires": [
+    "craft_mining_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "craft_mining_11",
+   "name": "Miner's Soul XI",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 10,
+   "requires": [
+    "craft_mining_10"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "craft_mining_12",
+   "name": "Miner's Soul XII",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 11,
+   "requires": [
+    "craft_mining_11"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "craft_mining_13",
+   "name": "Miner's Soul XIII",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 12,
+   "requires": [
+    "craft_mining_12"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "craft_mining_14",
+   "name": "Miner's Soul XIV",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 13,
+   "requires": [
+    "craft_mining_13"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "craft_mining_15",
+   "name": "Miner's Soul XV",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 14,
+   "requires": [
+    "craft_mining_14"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "craft_mining_16",
+   "name": "Miner's Soul XVI",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 15,
+   "requires": [
+    "craft_mining_15"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "craft_mining_17",
+   "name": "Miner's Soul XVII",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 16,
+   "requires": [
+    "craft_mining_16"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "craft_mining_18",
+   "name": "Miner's Soul XVIII",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 17,
+   "requires": [
+    "craft_mining_17"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "craft_mining_19",
+   "name": "Miner's Soul XIX",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 18,
+   "requires": [
+    "craft_mining_18"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "craft_mining_20",
+   "name": "Miner's Soul XX",
+   "description": "+4% mining speed.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 31,
+   "y": 19,
+   "requires": [
+    "craft_mining_19"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ],
+   "minTao": 300
+  },
+  {
+   "id": "craft_reach_1",
+   "name": "Long Reach I",
+   "description": "+0.1 block reach.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 32,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_reach_2",
+   "name": "Long Reach II",
+   "description": "+0.1 block reach.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 32,
+   "y": 1,
+   "requires": [
+    "craft_reach_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_reach_3",
+   "name": "Long Reach III",
+   "description": "+0.1 block reach.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 32,
+   "y": 2,
+   "requires": [
+    "craft_reach_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_reach_4",
+   "name": "Long Reach IV",
+   "description": "+0.1 block reach.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 32,
+   "y": 3,
+   "requires": [
+    "craft_reach_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_reach_5",
+   "name": "Long Reach V",
+   "description": "+0.1 block reach.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 32,
+   "y": 4,
+   "requires": [
+    "craft_reach_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_reach_6",
+   "name": "Long Reach VI",
+   "description": "+0.1 block reach.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 32,
+   "y": 5,
+   "requires": [
+    "craft_reach_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_reach_7",
+   "name": "Long Reach VII",
+   "description": "+0.1 block reach.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 32,
+   "y": 6,
+   "requires": [
+    "craft_reach_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_reach_8",
+   "name": "Long Reach VIII",
+   "description": "+0.1 block reach.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 32,
+   "y": 7,
+   "requires": [
+    "craft_reach_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_reach_9",
+   "name": "Long Reach IX",
+   "description": "+0.1 block reach.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 32,
+   "y": 8,
+   "requires": [
+    "craft_reach_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_reach_10",
+   "name": "Long Reach X",
+   "description": "+0.1 block reach.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 32,
+   "y": 9,
+   "requires": [
+    "craft_reach_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_interaction_range",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_swim_1",
+   "name": "Swimmer I",
+   "description": "+5% water movement.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 33,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:water_movement_efficiency",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_swim_2",
+   "name": "Swimmer II",
+   "description": "+5% water movement.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 33,
+   "y": 1,
+   "requires": [
+    "craft_swim_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:water_movement_efficiency",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_swim_3",
+   "name": "Swimmer III",
+   "description": "+5% water movement.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 33,
+   "y": 2,
+   "requires": [
+    "craft_swim_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:water_movement_efficiency",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_swim_4",
+   "name": "Swimmer IV",
+   "description": "+5% water movement.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 33,
+   "y": 3,
+   "requires": [
+    "craft_swim_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:water_movement_efficiency",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_swim_5",
+   "name": "Swimmer V",
+   "description": "+5% water movement.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 33,
+   "y": 4,
+   "requires": [
+    "craft_swim_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:water_movement_efficiency",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_swim_6",
+   "name": "Swimmer VI",
+   "description": "+5% water movement.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 33,
+   "y": 5,
+   "requires": [
+    "craft_swim_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:water_movement_efficiency",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_swim_7",
+   "name": "Swimmer VII",
+   "description": "+5% water movement.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 33,
+   "y": 6,
+   "requires": [
+    "craft_swim_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:water_movement_efficiency",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_swim_8",
+   "name": "Swimmer VIII",
+   "description": "+5% water movement.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 33,
+   "y": 7,
+   "requires": [
+    "craft_swim_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:water_movement_efficiency",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_swim_9",
+   "name": "Swimmer IX",
+   "description": "+5% water movement.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 33,
+   "y": 8,
+   "requires": [
+    "craft_swim_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:water_movement_efficiency",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_swim_10",
+   "name": "Swimmer X",
+   "description": "+5% water movement.",
+   "branch": "vessel",
+   "cost": 1,
+   "x": 33,
+   "y": 9,
+   "requires": [
+    "craft_swim_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:water_movement_efficiency",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_luck_1",
+   "name": "Fortune's Thread I",
+   "description": "+0.2 luck.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 34,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:luck",
+     "amount": 0.2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_luck_2",
+   "name": "Fortune's Thread II",
+   "description": "+0.2 luck.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 34,
+   "y": 1,
+   "requires": [
+    "craft_luck_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:luck",
+     "amount": 0.2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_luck_3",
+   "name": "Fortune's Thread III",
+   "description": "+0.2 luck.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 34,
+   "y": 2,
+   "requires": [
+    "craft_luck_2"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:luck",
+     "amount": 0.2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_luck_4",
+   "name": "Fortune's Thread IV",
+   "description": "+0.2 luck.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 34,
+   "y": 3,
+   "requires": [
+    "craft_luck_3"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:luck",
+     "amount": 0.2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_luck_5",
+   "name": "Fortune's Thread V",
+   "description": "+0.2 luck.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 34,
+   "y": 4,
+   "requires": [
+    "craft_luck_4"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:luck",
+     "amount": 0.2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_luck_6",
+   "name": "Fortune's Thread VI",
+   "description": "+0.2 luck.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 34,
+   "y": 5,
+   "requires": [
+    "craft_luck_5"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:luck",
+     "amount": 0.2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_luck_7",
+   "name": "Fortune's Thread VII",
+   "description": "+0.2 luck.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 34,
+   "y": 6,
+   "requires": [
+    "craft_luck_6"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:luck",
+     "amount": 0.2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_luck_8",
+   "name": "Fortune's Thread VIII",
+   "description": "+0.2 luck.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 34,
+   "y": 7,
+   "requires": [
+    "craft_luck_7"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:luck",
+     "amount": 0.2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_luck_9",
+   "name": "Fortune's Thread IX",
+   "description": "+0.2 luck.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 34,
+   "y": 8,
+   "requires": [
+    "craft_luck_8"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:luck",
+     "amount": 0.2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "craft_luck_10",
+   "name": "Fortune's Thread X",
+   "description": "+0.2 luck.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 34,
+   "y": 9,
+   "requires": [
+    "craft_luck_9"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:luck",
+     "amount": 0.2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "spirit_tao2_1",
+   "name": "Vast Soul I",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 0,
+   "requires": [],
+   "perk": "tao_max",
+   "amount": 40
+  },
+  {
+   "id": "spirit_tao2_2",
+   "name": "Vast Soul II",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 1,
+   "requires": [
+    "spirit_tao2_1"
+   ],
+   "perk": "tao_max",
+   "amount": 40
+  },
+  {
+   "id": "spirit_tao2_3",
+   "name": "Vast Soul III",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 2,
+   "requires": [
+    "spirit_tao2_2"
+   ],
+   "perk": "tao_max",
+   "amount": 40
+  },
+  {
+   "id": "spirit_tao2_4",
+   "name": "Vast Soul IV",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 3,
+   "requires": [
+    "spirit_tao2_3"
+   ],
+   "perk": "tao_max",
+   "amount": 40
+  },
+  {
+   "id": "spirit_tao2_5",
+   "name": "Vast Soul V",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 4,
+   "requires": [
+    "spirit_tao2_4"
+   ],
+   "perk": "tao_max",
+   "amount": 40
+  },
+  {
+   "id": "spirit_tao2_6",
+   "name": "Vast Soul VI",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 5,
+   "requires": [
+    "spirit_tao2_5"
+   ],
+   "perk": "tao_max",
+   "amount": 40
+  },
+  {
+   "id": "spirit_tao2_7",
+   "name": "Vast Soul VII",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 6,
+   "requires": [
+    "spirit_tao2_6"
+   ],
+   "perk": "tao_max",
+   "amount": 40
+  },
+  {
+   "id": "spirit_tao2_8",
+   "name": "Vast Soul VIII",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 7,
+   "requires": [
+    "spirit_tao2_7"
+   ],
+   "perk": "tao_max",
+   "amount": 40
+  },
+  {
+   "id": "spirit_tao2_9",
+   "name": "Vast Soul IX",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 8,
+   "requires": [
+    "spirit_tao2_8"
+   ],
+   "perk": "tao_max",
+   "amount": 40
+  },
+  {
+   "id": "spirit_tao2_10",
+   "name": "Vast Soul X",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 9,
+   "requires": [
+    "spirit_tao2_9"
+   ],
+   "perk": "tao_max",
+   "amount": 40
+  },
+  {
+   "id": "spirit_tao2_11",
+   "name": "Vast Soul XI",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 10,
+   "requires": [
+    "spirit_tao2_10"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_tao2_12",
+   "name": "Vast Soul XII",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 11,
+   "requires": [
+    "spirit_tao2_11"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_tao2_13",
+   "name": "Vast Soul XIII",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 12,
+   "requires": [
+    "spirit_tao2_12"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_tao2_14",
+   "name": "Vast Soul XIV",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 13,
+   "requires": [
+    "spirit_tao2_13"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_tao2_15",
+   "name": "Vast Soul XV",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 35,
+   "y": 14,
+   "requires": [
+    "spirit_tao2_14"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_tao2_16",
+   "name": "Vast Soul XVI",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 15,
+   "requires": [
+    "spirit_tao2_15"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_tao2_17",
+   "name": "Vast Soul XVII",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 16,
+   "requires": [
+    "spirit_tao2_16"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_tao2_18",
+   "name": "Vast Soul XVIII",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 17,
+   "requires": [
+    "spirit_tao2_17"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_tao2_19",
+   "name": "Vast Soul XIX",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 18,
+   "requires": [
+    "spirit_tao2_18"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_tao2_20",
+   "name": "Vast Soul XX",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 19,
+   "requires": [
+    "spirit_tao2_19"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_tao2_21",
+   "name": "Vast Soul XXI",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 20,
+   "requires": [
+    "spirit_tao2_20"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 1000
+  },
+  {
+   "id": "spirit_tao2_22",
+   "name": "Vast Soul XXII",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 21,
+   "requires": [
+    "spirit_tao2_21"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 1000
+  },
+  {
+   "id": "spirit_tao2_23",
+   "name": "Vast Soul XXIII",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 22,
+   "requires": [
+    "spirit_tao2_22"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 1000
+  },
+  {
+   "id": "spirit_tao2_24",
+   "name": "Vast Soul XXIV",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 23,
+   "requires": [
+    "spirit_tao2_23"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 1000
+  },
+  {
+   "id": "spirit_tao2_25",
+   "name": "Vast Soul XXV",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 24,
+   "requires": [
+    "spirit_tao2_24"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 1000
+  },
+  {
+   "id": "spirit_tao2_26",
+   "name": "Vast Soul XXVI",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 25,
+   "requires": [
+    "spirit_tao2_25"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 1000
+  },
+  {
+   "id": "spirit_tao2_27",
+   "name": "Vast Soul XXVII",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 26,
+   "requires": [
+    "spirit_tao2_26"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 1000
+  },
+  {
+   "id": "spirit_tao2_28",
+   "name": "Vast Soul XXVIII",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 27,
+   "requires": [
+    "spirit_tao2_27"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 1000
+  },
+  {
+   "id": "spirit_tao2_29",
+   "name": "Vast Soul XXIX",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 28,
+   "requires": [
+    "spirit_tao2_28"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 1000
+  },
+  {
+   "id": "spirit_tao2_30",
+   "name": "Vast Soul XXX",
+   "description": "More maximum Tao.",
+   "branch": "spirit",
+   "cost": 3,
+   "x": 35,
+   "y": 29,
+   "requires": [
+    "spirit_tao2_29"
+   ],
+   "perk": "tao_max",
+   "amount": 100,
+   "minTao": 1000
+  },
+  {
+   "id": "spirit_regen2_1",
+   "name": "Tao Torrent I",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 0,
+   "requires": [],
+   "perk": "tao_regen",
+   "amount": 10
+  },
+  {
+   "id": "spirit_regen2_2",
+   "name": "Tao Torrent II",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 1,
+   "requires": [
+    "spirit_regen2_1"
+   ],
+   "perk": "tao_regen",
+   "amount": 10
+  },
+  {
+   "id": "spirit_regen2_3",
+   "name": "Tao Torrent III",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 2,
+   "requires": [
+    "spirit_regen2_2"
+   ],
+   "perk": "tao_regen",
+   "amount": 10
+  },
+  {
+   "id": "spirit_regen2_4",
+   "name": "Tao Torrent IV",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 3,
+   "requires": [
+    "spirit_regen2_3"
+   ],
+   "perk": "tao_regen",
+   "amount": 10
+  },
+  {
+   "id": "spirit_regen2_5",
+   "name": "Tao Torrent V",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 4,
+   "requires": [
+    "spirit_regen2_4"
+   ],
+   "perk": "tao_regen",
+   "amount": 10
+  },
+  {
+   "id": "spirit_regen2_6",
+   "name": "Tao Torrent VI",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 5,
+   "requires": [
+    "spirit_regen2_5"
+   ],
+   "perk": "tao_regen",
+   "amount": 10
+  },
+  {
+   "id": "spirit_regen2_7",
+   "name": "Tao Torrent VII",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 6,
+   "requires": [
+    "spirit_regen2_6"
+   ],
+   "perk": "tao_regen",
+   "amount": 10
+  },
+  {
+   "id": "spirit_regen2_8",
+   "name": "Tao Torrent VIII",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 7,
+   "requires": [
+    "spirit_regen2_7"
+   ],
+   "perk": "tao_regen",
+   "amount": 10
+  },
+  {
+   "id": "spirit_regen2_9",
+   "name": "Tao Torrent IX",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 8,
+   "requires": [
+    "spirit_regen2_8"
+   ],
+   "perk": "tao_regen",
+   "amount": 10
+  },
+  {
+   "id": "spirit_regen2_10",
+   "name": "Tao Torrent X",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 9,
+   "requires": [
+    "spirit_regen2_9"
+   ],
+   "perk": "tao_regen",
+   "amount": 10
+  },
+  {
+   "id": "spirit_regen2_11",
+   "name": "Tao Torrent XI",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 10,
+   "requires": [
+    "spirit_regen2_10"
+   ],
+   "perk": "tao_regen",
+   "amount": 10,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_regen2_12",
+   "name": "Tao Torrent XII",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 11,
+   "requires": [
+    "spirit_regen2_11"
+   ],
+   "perk": "tao_regen",
+   "amount": 10,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_regen2_13",
+   "name": "Tao Torrent XIII",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 12,
+   "requires": [
+    "spirit_regen2_12"
+   ],
+   "perk": "tao_regen",
+   "amount": 10,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_regen2_14",
+   "name": "Tao Torrent XIV",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 13,
+   "requires": [
+    "spirit_regen2_13"
+   ],
+   "perk": "tao_regen",
+   "amount": 10,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_regen2_15",
+   "name": "Tao Torrent XV",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 14,
+   "requires": [
+    "spirit_regen2_14"
+   ],
+   "perk": "tao_regen",
+   "amount": 10,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_regen2_16",
+   "name": "Tao Torrent XVI",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 15,
+   "requires": [
+    "spirit_regen2_15"
+   ],
+   "perk": "tao_regen",
+   "amount": 10,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_regen2_17",
+   "name": "Tao Torrent XVII",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 16,
+   "requires": [
+    "spirit_regen2_16"
+   ],
+   "perk": "tao_regen",
+   "amount": 10,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_regen2_18",
+   "name": "Tao Torrent XVIII",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 17,
+   "requires": [
+    "spirit_regen2_17"
+   ],
+   "perk": "tao_regen",
+   "amount": 10,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_regen2_19",
+   "name": "Tao Torrent XIX",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 18,
+   "requires": [
+    "spirit_regen2_18"
+   ],
+   "perk": "tao_regen",
+   "amount": 10,
+   "minTao": 300
+  },
+  {
+   "id": "spirit_regen2_20",
+   "name": "Tao Torrent XX",
+   "description": "Recover 10 more Tao a minute.",
+   "branch": "spirit",
+   "cost": 2,
+   "x": 36,
+   "y": 19,
+   "requires": [
+    "spirit_regen2_19"
+   ],
+   "perk": "tao_regen",
+   "amount": 10,
+   "minTao": 300
+  },
+  {
    "id": "tao_pulse",
    "name": "Tao Pulse",
    "description": "Unlocks Tao Pulse: a wave of Tao that hurts and repels everything near you.",

@@ -47,13 +47,18 @@ public final class Skills {
     public static List<String> universal() {
         var out = new ArrayList<String>();
         out.add("magic_sense");
-        for (var a : Abilities.ALL.values()) if (a.fuel() == Ability.Fuel.STAMINA && !a.id().startsWith("gift_")) out.add(a.id());
+        for (var a : Abilities.ALL.values()) if ((a.fuel() == Ability.Fuel.STAMINA || Abilities.DATA_SKILLS.containsKey(a.id())) && !a.id().startsWith("gift_")) out.add(a.id());
         return out;
     }
 
     /** What a skill needs before it can be learned; null if nothing. PROVISIONAL. */
     static String requirement(ServerPlayer p, String id) {
         if (id.equals("magic_sense") && eternia.artisans.PlayerPoints.manaMax(p) < 20) return "Magic Sense needs at least 20 maximum Mana (Magikas).";
+        var j = Abilities.DATA_SKILLS.get(id);
+        if (j != null && j.has("mana") && eternia.artisans.PlayerPoints.manaMax(p) < j.get("mana").getAsInt())
+            return "Needs at least " + j.get("mana").getAsInt() + " maximum Mana (Magikas).";
+        if (j != null && j.has("stamina") && eternia.artisans.PlayerPoints.staminaMax(p) < j.get("stamina").getAsInt())
+            return "Needs at least " + j.get("stamina").getAsInt() + " maximum Stamina.";
         return null;
     }
 

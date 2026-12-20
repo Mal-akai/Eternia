@@ -90,6 +90,19 @@ public final class Abilities {
         }));
     }
 
+    /** Universal Skills written as data (universal_skills.json): learned from books by anyone. */
+    public static final java.util.Map<String, com.google.gson.JsonObject> DATA_SKILLS = new java.util.LinkedHashMap<>();
+    static {
+        for (var j : eternia.word.SpecPowers.universal()) {
+            var cast = eternia.word.SpecPowers.cast(j);
+            String id = j.get("id").getAsString();
+            DATA_SKILLS.put(id, j);
+            add(new Ability(id, j.get("name").getAsString(), j.get("desc").getAsString(),
+                Ability.Fuel.valueOf(j.get("fuel").getAsString().toUpperCase(java.util.Locale.ROOT)), j.get("cost").getAsInt(), j.get("cd").getAsInt() * 20,
+                p -> cast.apply(p, false)));
+        }
+    }
+
     // Aristotle's batch (#26). Draft IDs are kept as ability ids so Aristotle's tables keep matching.
     static {
         add(new Ability("technique_driving_blow", "Driving Blow", "A heavy follow-through strike on the foe in front of you.", Ability.Fuel.STAMINA, 18, 60, p -> {
@@ -282,7 +295,7 @@ public final class Abilities {
             var list = power.expressions();
             for (int i = 0; i < list.size(); i++) {
                 var x = list.get(i);
-                boolean body = PHYSICAL_WORDS.contains(power.word());
+                boolean body = PHYSICAL_WORDS.contains(power.word()) || eternia.word.SpecPowers.PHYSICAL.contains(power.word());
                 add(new Ability(giftId(power.word(), i), x.name(), x.description() + (body ? " (Systemus gift: physical, paid with Stamina.)" : " (Systemus gift: magical, paid with Mana.)"),
                     body ? Ability.Fuel.STAMINA : Ability.Fuel.MANA, Math.max(10, x.cost()), Math.max(100, x.cooldownTicks()), p -> x.cast().apply(p, false)));
             }

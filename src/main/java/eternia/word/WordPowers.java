@@ -672,4 +672,7 @@ public final class WordPowers {
         if (any) fx(p, ParticleTypes.PORTAL, 20);
         return any;
     }
+
+    // Data kits last, so every Word written in Java keeps its Java kit.
+    static { SpecPowers.load(); }
 }

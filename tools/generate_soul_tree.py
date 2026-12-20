@@ -75,6 +75,25 @@ line("flow_crit", "Keen Eye", "flow", 13, 20, "+1% critical hit chance.", [("ete
 line("flow_dodge", "Slip", "flow", 14, 20, "+1% chance to dodge a hit.", [("eternia:dodge", 1, A)])
 line("flow_critdmg", "Killing Edge", "flow", 15, 10, "Critical hits strike 5% harder.", [("eternia:crit_damage", 0.05, A)], cost=lambda k: 2)
 
+# Wider body lines (Claude content batch, 20 Dec): many tiny buffs, PROVISIONAL.
+line("vessel_vigor", "Deep Vigor", "vessel", 20, 40, "+2 max health.", [("minecraft:max_health", 2, A)], cost=lambda k: 1 if k < 10 else 2 if k < 30 else 3)
+line("vessel_stamina", "Second Lung", "vessel", 21, 30, "+5 max Stamina.", [("eternia:max_stamina", 5, A)])
+line("vessel_mana", "Mana Vessel", "spirit", 22, 30, "+5 max Mana.", [("eternia:max_mana", 5, A)])
+line("vessel_breath", "Diver's Lungs", "vessel", 23, 10, "+1 oxygen.", [("minecraft:oxygen_bonus", 1, A)])
+line("vessel_fall", "Cat's Landing", "vessel", 24, 10, "+1 safe fall distance.", [("minecraft:safe_fall_distance", 1, A)])
+line("vessel_fireproof", "Ember Skin", "vessel", 25, 10, "Burn 5% shorter.", [("minecraft:burning_time", -0.05, MB)])
+line("flow_jump", "Spring Legs", "flow", 26, 10, "+3% jump strength.", [("minecraft:jump_strength", 0.03, MB)])
+line("flow_reach", "Long Arm", "flow", 27, 10, "+0.1 attack reach.", [("minecraft:entity_interaction_range", 0.1, A)])
+line("flow_knock", "Heavy Hand", "flow", 28, 10, "+0.1 knockback on hit.", [("minecraft:attack_knockback", 0.1, A)])
+line("flow_sweep", "Wide Arc", "flow", 29, 10, "+5% sweep damage.", [("minecraft:sweeping_damage_ratio", 0.05, A)])
+line("flow_accuracy", "True Aim", "flow", 30, 20, "+1% accuracy.", [("eternia:accuracy", 1, A)])
+line("craft_mining", "Miner's Soul", "vessel", 31, 20, "+4% mining speed.", [("minecraft:block_break_speed", 0.04, MB)])
+line("craft_reach", "Long Reach", "vessel", 32, 10, "+0.1 block reach.", [("minecraft:block_interaction_range", 0.1, A)])
+line("craft_swim", "Swimmer", "vessel", 33, 10, "+5% water movement.", [("minecraft:water_movement_efficiency", 0.05, A)])
+line("craft_luck", "Fortune's Thread", "spirit", 34, 10, "+0.2 luck.", [("minecraft:luck", 0.2, A)])
+line("spirit_tao2", "Vast Soul", "spirit", 35, 30, "More maximum Tao.", perk="tao_max", amount=lambda k: 40 if k < 10 else 100, cost=lambda k: 2 if k < 15 else 3)
+line("spirit_regen2", "Tao Torrent", "spirit", 36, 20, "Recover 10 more Tao a minute.", perk="tao_regen", amount=10, cost=lambda k: 2)
+
 # Tao moves and techniques (lower right), with Noxys's Tao Count Reward gates.
 star("tao_pulse", "Tao Pulse", "Unlocks Tao Pulse: a wave of Tao that hurts and repels everything near you.", "spirit", 2, 8, 1, ["deep_breath"], ability="tao_pulse")
 star("second_wind", "Second Wind", "Unlocks Second Wind: Tao refills your Stamina.", "spirit", 2, 8, 3, ["tao_pulse"], ability="second_wind")

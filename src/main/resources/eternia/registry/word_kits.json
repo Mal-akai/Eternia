@@ -1,0 +1,5836 @@
+{
+ "BREATHE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Deep Breath",
+    "desc": "Draw a full breath: Stamina returns and you can breathe underwater.",
+    "cost": 15,
+    "cd": 20,
+    "target": "self",
+    "theme": "WIND",
+    "do": [
+     [
+      "stamina",
+      40
+     ],
+     [
+      "self",
+      "minecraft:water_breathing",
+      30
+     ]
+    ],
+    "stage": 1,
+    "en": "Restores far more."
+   },
+   {
+    "name": "Exhale",
+    "desc": "Breathe out a gale that throws back everything in front of you.",
+    "cost": 20,
+    "cd": 8,
+    "target": "cone",
+    "theme": "WIND",
+    "do": [
+     [
+      "damage",
+      3,
+      "WIND"
+     ],
+     [
+      "push",
+      1.6,
+      0.3
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider and harder.",
+    "radius": 6
+   },
+   {
+    "name": "Breath of Life",
+    "desc": "You and allies near you breathe new life: heal and Regeneration.",
+    "cost": 50,
+    "cd": 60,
+    "target": "allies",
+    "theme": "NATURE",
+    "do": [
+     [
+      "heal",
+      10
+     ],
+     [
+      "effect",
+      "minecraft:regeneration",
+      8,
+      1
+     ]
+    ],
+    "stage": 2,
+    "radius": 8
+   }
+  ]
+ },
+ "SHELTER": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Lean-to",
+    "desc": "Raise a shelter of Tao over yourself: damage reduced.",
+    "cost": 20,
+    "cd": 20,
+    "target": "self",
+    "theme": "EARTH",
+    "do": [
+     [
+      "self",
+      "minecraft:resistance",
+      8,
+      0
+     ],
+     [
+      "shield",
+      6
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger shelter."
+   },
+   {
+    "name": "Harbor",
+    "desc": "Shelter allies near you.",
+    "cost": 30,
+    "cd": 30,
+    "target": "allies",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "effect",
+      "minecraft:resistance",
+      8,
+      0
+     ],
+     [
+      "effect",
+      "eternia:magic_barrier",
+      8,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 8
+   },
+   {
+    "name": "Sanctuary",
+    "desc": "A sanctuary nothing hostile can comfortably stand in.",
+    "cost": 70,
+    "cd": 90,
+    "target": "area",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "effect",
+      "minecraft:slowness",
+      6,
+      2
+     ],
+     [
+      "effect",
+      "minecraft:weakness",
+      6,
+      1
+     ],
+     [
+      "self",
+      "eternia:sanctuary",
+      10,
+      0
+     ],
+     [
+      "push",
+      1.2,
+      0.2
+     ]
+    ],
+    "stage": 2,
+    "radius": 7
+   }
+  ]
+ },
+ "PROPEL": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Launch",
+    "desc": "Propel yourself forward through the air.",
+    "cost": 15,
+    "cd": 5,
+    "target": "self",
+    "theme": "WIND",
+    "do": [
+     [
+      "dash",
+      2.4,
+      0.6
+     ]
+    ],
+    "stage": 1,
+    "en": "Further."
+   },
+   {
+    "name": "Propel",
+    "desc": "Fling what you look at away from you.",
+    "cost": 20,
+    "cd": 6,
+    "target": "aimed",
+    "theme": "WIND",
+    "do": [
+     [
+      "push",
+      2.6,
+      0.6
+     ],
+     [
+      "damage",
+      3,
+      "WIND"
+     ]
+    ],
+    "stage": 1,
+    "en": "Much further."
+   },
+   {
+    "name": "Skybreak",
+    "desc": "Hurl everything around you into the sky.",
+    "cost": 60,
+    "cd": 45,
+    "target": "area",
+    "theme": "WIND",
+    "do": [
+     [
+      "lift",
+      1.4
+     ],
+     [
+      "damage",
+      6,
+      "WIND"
+     ],
+     [
+      "effect",
+      "minecraft:slow_falling",
+      1,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 7
+   }
+  ]
+ },
+ "UNCOVER": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Reveal",
+    "desc": "Everything nearby is revealed through walls.",
+    "cost": 10,
+    "cd": 20,
+    "target": "area",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "effect",
+      "minecraft:glowing",
+      15,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Further and longer.",
+    "radius": 24
+   },
+   {
+    "name": "Expose",
+    "desc": "Uncover a weakness: your target takes more damage.",
+    "cost": 20,
+    "cd": 15,
+    "target": "aimed",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "effect",
+      "eternia:exposed",
+      8,
+      1
+     ],
+     [
+      "effect",
+      "minecraft:glowing",
+      8,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Laid Bare",
+    "desc": "Every foe around you is exposed and cannot hide.",
+    "cost": 50,
+    "cd": 60,
+    "target": "area",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "effect",
+      "eternia:exposed",
+      10,
+      1
+     ],
+     [
+      "effect",
+      "minecraft:glowing",
+      10,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:weakness",
+      10,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 12
+   }
+  ]
+ },
+ "STILL": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Stillness",
+    "desc": "Your target is stilled: it can barely move.",
+    "cost": 20,
+    "cd": 12,
+    "target": "aimed",
+    "theme": "ICE",
+    "do": [
+     [
+      "effect",
+      "minecraft:slowness",
+      4,
+      3
+     ],
+     [
+      "effect",
+      "minecraft:mining_fatigue",
+      4,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Calm",
+    "desc": "Creatures around you stop hunting you.",
+    "cost": 25,
+    "cd": 30,
+    "target": "area",
+    "theme": "WATER",
+    "do": [
+     [
+      "forget",
+      16
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      3,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 12
+   },
+   {
+    "name": "Absolute Stillness",
+    "desc": "Everything around you freezes in place.",
+    "cost": 70,
+    "cd": 90,
+    "target": "area",
+    "theme": "ICE",
+    "do": [
+     [
+      "effect",
+      "eternia:paralysis",
+      3,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      6,
+      4
+     ],
+     [
+      "freeze",
+      4
+     ]
+    ],
+    "stage": 2,
+    "radius": 8
+   }
+  ]
+ },
+ "CREATE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Shape",
+    "desc": "Create a shell of hardened Tao around you.",
+    "cost": 25,
+    "cd": 25,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "shield",
+      8
+     ],
+     [
+      "self",
+      "eternia:physical_barrier",
+      10,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Thicker."
+   },
+   {
+    "name": "Conjure Blade",
+    "desc": "Create a blade of Tao in your hands: hit harder.",
+    "cost": 30,
+    "cd": 30,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "eternia:imbued",
+      20,
+      1
+     ],
+     [
+      "self",
+      "minecraft:strength",
+      20,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Genesis",
+    "desc": "Pure creation floods out: you and allies are restored.",
+    "cost": 90,
+    "cd": 120,
+    "target": "allies",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "heal",
+      20
+     ],
+     [
+      "cleanse"
+     ],
+     [
+      "effect",
+      "minecraft:regeneration",
+      10,
+      2
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "ERASE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Strike Out",
+    "desc": "Erase part of your target: heavy unblockable damage.",
+    "cost": 40,
+    "cd": 20,
+    "target": "aimed",
+    "theme": "DARK",
+    "do": [
+     [
+      "damage",
+      12,
+      "SPACE"
+     ]
+    ],
+    "stage": 1,
+    "en": "Erases more."
+   },
+   {
+    "name": "Unmake",
+    "desc": "Erase all effects from you.",
+    "cost": 20,
+    "cd": 30,
+    "target": "self",
+    "theme": "DARK",
+    "do": [
+     [
+      "cleanse"
+     ],
+     [
+      "selfheal",
+      4
+     ]
+    ],
+    "stage": 1,
+    "en": "Also heals more."
+   },
+   {
+    "name": "Blank Page",
+    "desc": "Erase the presence of everything near you: blinded, forgotten, torn.",
+    "cost": 90,
+    "cd": 120,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "damage",
+      14,
+      "SPACE"
+     ],
+     [
+      "effect",
+      "minecraft:blindness",
+      5,
+      0
+     ],
+     [
+      "forget",
+      24
+     ]
+    ],
+    "stage": 2,
+    "radius": 8
+   }
+  ]
+ },
+ "REVISE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Amend",
+    "desc": "Revise your wounds: heal.",
+    "cost": 25,
+    "cd": 15,
+    "target": "self",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "selfheal",
+      8
+     ],
+     [
+      "cleanse"
+     ]
+    ],
+    "stage": 1,
+    "en": "Heals more."
+   },
+   {
+    "name": "Rewrite",
+    "desc": "Revise your target: it is weakened and exposed.",
+    "cost": 25,
+    "cd": 15,
+    "target": "aimed",
+    "theme": "TAO",
+    "do": [
+     [
+      "effect",
+      "minecraft:weakness",
+      8,
+      1
+     ],
+     [
+      "effect",
+      "eternia:exposed",
+      8,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Second Draft",
+    "desc": "Revise the battle: you are restored and foes near you weakened.",
+    "cost": 80,
+    "cd": 120,
+    "target": "area",
+    "theme": "TAO",
+    "do": [
+     [
+      "effect",
+      "minecraft:weakness",
+      10,
+      2
+     ],
+     [
+      "effect",
+      "eternia:doomed",
+      6,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 8
+   }
+  ]
+ },
+ "OVERCOME": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Grit",
+    "desc": "Overcome pain: Resistance and Stamina.",
+    "cost": 20,
+    "cd": 20,
+    "target": "self",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "self",
+      "minecraft:resistance",
+      10,
+      0
+     ],
+     [
+      "stamina",
+      30
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Break Through",
+    "desc": "Charge through what is in front of you.",
+    "cost": 25,
+    "cd": 10,
+    "target": "cone",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "dash",
+      1.8,
+      0.2
+     ],
+     [
+      "damage",
+      6,
+      "NONE",
+      "attack"
+     ],
+     [
+      "push",
+      1.2,
+      0.3
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder.",
+    "radius": 4
+   },
+   {
+    "name": "Unbowed",
+    "desc": "Nothing can stop you: Last Stand, Strength and cleanse.",
+    "cost": 60,
+    "cd": 120,
+    "target": "self",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "cleanse"
+     ],
+     [
+      "self",
+      "eternia:last_stand",
+      15,
+      0
+     ],
+     [
+      "self",
+      "minecraft:strength",
+      15,
+      1
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "NURTURE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Tend",
+    "desc": "Nurture yourself and allies: Regeneration.",
+    "cost": 20,
+    "cd": 20,
+    "target": "allies",
+    "theme": "NATURE",
+    "do": [
+     [
+      "effect",
+      "minecraft:regeneration",
+      8,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger.",
+    "radius": 6
+   },
+   {
+    "name": "Grow",
+    "desc": "Nurture your body: health and saturation.",
+    "cost": 20,
+    "cd": 30,
+    "target": "self",
+    "theme": "NATURE",
+    "do": [
+     [
+      "selfheal",
+      6
+     ],
+     [
+      "self",
+      "minecraft:saturation",
+      1,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "More."
+   },
+   {
+    "name": "Garden of Life",
+    "desc": "A field of life: allies heal greatly.",
+    "cost": 70,
+    "cd": 90,
+    "target": "allies",
+    "theme": "NATURE",
+    "do": [
+     [
+      "heal",
+      16
+     ],
+     [
+      "effect",
+      "minecraft:regeneration",
+      12,
+      2
+     ],
+     [
+      "cleanse"
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "SIMULATE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Foresee",
+    "desc": "Simulate the fight ahead: Foresight.",
+    "cost": 25,
+    "cd": 30,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "eternia:foresight",
+      15,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Decoy",
+    "desc": "Simulate yourself elsewhere: invisible and forgotten.",
+    "cost": 30,
+    "cd": 40,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "minecraft:invisibility",
+      8,
+      0
+     ],
+     [
+      "forget",
+      16
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Perfect Simulation",
+    "desc": "Every outcome simulated: Foresight, speed and strength.",
+    "cost": 80,
+    "cd": 120,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "eternia:foresight",
+      20,
+      1
+     ],
+     [
+      "self",
+      "minecraft:speed",
+      20,
+      1
+     ],
+     [
+      "self",
+      "minecraft:strength",
+      20,
+      1
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "FLOURISH": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Bloom",
+    "desc": "Flourish: Regeneration and Absorption.",
+    "cost": 20,
+    "cd": 20,
+    "target": "self",
+    "theme": "NATURE",
+    "do": [
+     [
+      "self",
+      "minecraft:regeneration",
+      8,
+      0
+     ],
+     [
+      "shield",
+      4
+     ]
+    ],
+    "stage": 1,
+    "en": "More."
+   },
+   {
+    "name": "Overgrowth",
+    "desc": "Vines burst out around you and slow foes.",
+    "cost": 25,
+    "cd": 15,
+    "target": "area",
+    "theme": "NATURE",
+    "do": [
+     [
+      "effect",
+      "minecraft:slowness",
+      5,
+      2
+     ],
+     [
+      "damage",
+      3,
+      "EARTH"
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 6
+   },
+   {
+    "name": "Golden Age",
+    "desc": "You and allies flourish: strength, speed and healing.",
+    "cost": 80,
+    "cd": 120,
+    "target": "allies",
+    "theme": "NATURE",
+    "do": [
+     [
+      "heal",
+      10
+     ],
+     [
+      "effect",
+      "minecraft:strength",
+      20,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:speed",
+      20,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:regeneration",
+      10,
+      1
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "SPACE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Fold",
+    "desc": "Fold space and step to where you look.",
+    "cost": 20,
+    "cd": 6,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "blink",
+      12
+     ]
+    ],
+    "stage": 1,
+    "en": "Further."
+   },
+   {
+    "name": "Distance",
+    "desc": "Push space between you and everything near you.",
+    "cost": 25,
+    "cd": 10,
+    "target": "area",
+    "theme": "TAO",
+    "do": [
+     [
+      "push",
+      2.2,
+      0.3
+     ]
+    ],
+    "stage": 1,
+    "en": "Further.",
+    "radius": 6
+   },
+   {
+    "name": "Rend Space",
+    "desc": "Space tears around your target.",
+    "cost": 90,
+    "cd": 60,
+    "target": "aimed_area",
+    "theme": "DARK",
+    "do": [
+     [
+      "damage",
+      18,
+      "SPACE"
+     ],
+     [
+      "push",
+      -1.0,
+      0.2
+     ]
+    ],
+    "stage": 2,
+    "radius": 4
+   }
+  ]
+ },
+ "MOMENT": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Seize the Moment",
+    "desc": "Act in a stolen moment: speed and haste.",
+    "cost": 20,
+    "cd": 20,
+    "target": "self",
+    "theme": "LIGHTNING",
+    "do": [
+     [
+      "self",
+      "minecraft:speed",
+      8,
+      2
+     ],
+     [
+      "self",
+      "minecraft:haste",
+      8,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Hold the Moment",
+    "desc": "Your target is caught in the moment.",
+    "cost": 30,
+    "cd": 20,
+    "target": "aimed",
+    "theme": "LIGHTNING",
+    "do": [
+     [
+      "effect",
+      "eternia:paralysis",
+      2,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      4,
+      3
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Eternal Moment",
+    "desc": "Time nearly stops for everything around you.",
+    "cost": 90,
+    "cd": 120,
+    "target": "area",
+    "theme": "LIGHTNING",
+    "do": [
+     [
+      "effect",
+      "eternia:paralysis",
+      4,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      8,
+      5
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "DISCERN": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Discern",
+    "desc": "See everything around you and its weak point.",
+    "cost": 10,
+    "cd": 20,
+    "target": "area",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "effect",
+      "minecraft:glowing",
+      20,
+      0
+     ],
+     [
+      "effect",
+      "eternia:exposed",
+      6,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Further.",
+    "radius": 20
+   },
+   {
+    "name": "True Sight",
+    "desc": "See clearly: night vision and foresight.",
+    "cost": 15,
+    "cd": 30,
+    "target": "self",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "self",
+      "minecraft:night_vision",
+      60,
+      0
+     ],
+     [
+      "self",
+      "eternia:foresight",
+      10,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Judgement",
+    "desc": "Discern every flaw: foes around you are exposed and doomed.",
+    "cost": 70,
+    "cd": 90,
+    "target": "area",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "effect",
+      "eternia:exposed",
+      10,
+      2
+     ],
+     [
+      "effect",
+      "eternia:doomed",
+      6,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:glowing",
+      10,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 12
+   }
+  ]
+ },
+ "DESTROY": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Ruin",
+    "desc": "Destroy what you look at: heavy damage.",
+    "cost": 30,
+    "cd": 10,
+    "target": "aimed",
+    "theme": "DARK",
+    "do": [
+     [
+      "damage",
+      10,
+      "NONE",
+      "attack"
+     ],
+     [
+      "effect",
+      "eternia:corroded",
+      6,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Shatterpoint",
+    "desc": "Destroy your target's defences.",
+    "cost": 25,
+    "cd": 15,
+    "target": "aimed",
+    "theme": "EARTH",
+    "do": [
+     [
+      "effect",
+      "eternia:corroded",
+      10,
+      2
+     ],
+     [
+      "effect",
+      "eternia:exposed",
+      10,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Annihilate",
+    "desc": "Destruction erupts around you.",
+    "cost": 100,
+    "cd": 120,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "damage",
+      22,
+      "DARKNESS"
+     ],
+     [
+      "push",
+      2.0,
+      0.6
+     ],
+     [
+      "effect",
+      "eternia:corroded",
+      10,
+      2
+     ]
+    ],
+    "stage": 2,
+    "radius": 8
+   }
+  ]
+ },
+ "UNDERSTAND": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Comprehend",
+    "desc": "Understand your foe: you take less from it and hit truer.",
+    "cost": 20,
+    "cd": 20,
+    "target": "aimed",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "effect",
+      "eternia:exposed",
+      8,
+      0
+     ],
+     [
+      "self",
+      "eternia:foresight",
+      8,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Insight",
+    "desc": "Understanding calms creatures near you.",
+    "cost": 20,
+    "cd": 30,
+    "target": "area",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "forget",
+      16
+     ],
+     [
+      "effect",
+      "minecraft:weakness",
+      6,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 10
+   },
+   {
+    "name": "Enlightenment",
+    "desc": "Understand all: Foresight, Strength and Regeneration.",
+    "cost": 70,
+    "cd": 120,
+    "target": "self",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "self",
+      "eternia:foresight",
+      20,
+      1
+     ],
+     [
+      "self",
+      "minecraft:strength",
+      20,
+      1
+     ],
+     [
+      "self",
+      "minecraft:regeneration",
+      10,
+      1
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "HOLD": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Grip",
+    "desc": "Hold your target in place.",
+    "cost": 20,
+    "cd": 12,
+    "target": "aimed",
+    "theme": "EARTH",
+    "do": [
+     [
+      "effect",
+      "minecraft:slowness",
+      4,
+      4
+     ],
+     [
+      "push",
+      -0.6,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Hold Fast",
+    "desc": "Hold your ground: knockback immune and harder to hurt.",
+    "cost": 20,
+    "cd": 20,
+    "target": "self",
+    "theme": "EARTH",
+    "do": [
+     [
+      "self",
+      "eternia:steadfast",
+      10,
+      0
+     ],
+     [
+      "self",
+      "minecraft:resistance",
+      10,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Iron Hold",
+    "desc": "Everything around you is held still.",
+    "cost": 70,
+    "cd": 90,
+    "target": "area",
+    "theme": "EARTH",
+    "do": [
+     [
+      "effect",
+      "eternia:paralysis",
+      3,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      8,
+      4
+     ]
+    ],
+    "stage": 2,
+    "radius": 8
+   }
+  ]
+ },
+ "ANCHOR": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Anchor",
+    "desc": "Anchor yourself: no knockback, heavier blows.",
+    "cost": 15,
+    "cd": 20,
+    "target": "self",
+    "theme": "EARTH",
+    "do": [
+     [
+      "self",
+      "eternia:steadfast",
+      12,
+      0
+     ],
+     [
+      "self",
+      "minecraft:strength",
+      12,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Drag Down",
+    "desc": "Anchor your target: it falls and cannot move fast.",
+    "cost": 20,
+    "cd": 12,
+    "target": "aimed",
+    "theme": "EARTH",
+    "do": [
+     [
+      "lift",
+      -1.5
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      5,
+      2
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Gravity Well",
+    "desc": "Everything around you is pulled down and in.",
+    "cost": 70,
+    "cd": 90,
+    "target": "area",
+    "theme": "EARTH",
+    "do": [
+     [
+      "push",
+      -1.4,
+      -0.6
+     ],
+     [
+      "damage",
+      10,
+      "EARTH"
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      6,
+      3
+     ]
+    ],
+    "stage": 2,
+    "radius": 9
+   }
+  ]
+ },
+ "PERSEVERE": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Endure",
+    "desc": "Persevere: Resistance and Regeneration.",
+    "cost": 20,
+    "cd": 20,
+    "target": "self",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "self",
+      "minecraft:resistance",
+      10,
+      0
+     ],
+     [
+      "self",
+      "minecraft:regeneration",
+      8,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Second Breath",
+    "desc": "Your Stamina returns.",
+    "cost": 15,
+    "cd": 30,
+    "target": "self",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "stamina",
+      60
+     ]
+    ],
+    "stage": 1,
+    "en": "More."
+   },
+   {
+    "name": "Unbreakable",
+    "desc": "You will not fall: Last Stand and full Stamina.",
+    "cost": 60,
+    "cd": 150,
+    "target": "self",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "self",
+      "eternia:last_stand",
+      20,
+      0
+     ],
+     [
+      "stamina",
+      200
+     ],
+     [
+      "selfheal",
+      8
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "DEFY": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Defiance",
+    "desc": "Defy what holds you: cleanse and speed.",
+    "cost": 20,
+    "cd": 20,
+    "target": "self",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "cleanse"
+     ],
+     [
+      "self",
+      "minecraft:speed",
+      6,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Faster."
+   },
+   {
+    "name": "Defiant Strike",
+    "desc": "A strike that defies defence.",
+    "cost": 25,
+    "cd": 10,
+    "target": "aimed",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "damage",
+      7,
+      "NONE",
+      "attack"
+     ],
+     [
+      "effect",
+      "eternia:exposed",
+      5,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Defy Fate",
+    "desc": "Defy death itself for a time.",
+    "cost": 80,
+    "cd": 180,
+    "target": "self",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "self",
+      "eternia:last_stand",
+      20,
+      0
+     ],
+     [
+      "self",
+      "minecraft:resistance",
+      20,
+      2
+     ],
+     [
+      "cleanse"
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "BREAK": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Break",
+    "desc": "Break your target's guard and armour.",
+    "cost": 20,
+    "cd": 10,
+    "target": "aimed",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "damage",
+      6,
+      "NONE",
+      "attack"
+     ],
+     [
+      "effect",
+      "eternia:corroded",
+      8,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Breaker Stomp",
+    "desc": "Stomp the ground and break everything around you.",
+    "cost": 30,
+    "cd": 15,
+    "target": "area",
+    "theme": "EARTH",
+    "do": [
+     [
+      "damage",
+      7,
+      "EARTH"
+     ],
+     [
+      "push",
+      1.0,
+      0.5
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 5
+   },
+   {
+    "name": "Limit Break",
+    "desc": "Break your own limits: massive strength and speed.",
+    "cost": 70,
+    "cd": 120,
+    "target": "self",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "self",
+      "minecraft:strength",
+      20,
+      2
+     ],
+     [
+      "self",
+      "minecraft:speed",
+      20,
+      1
+     ],
+     [
+      "self",
+      "minecraft:haste",
+      20,
+      2
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "SHATTER": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Shatter",
+    "desc": "Shatter your target: damage and corrosion.",
+    "cost": 25,
+    "cd": 10,
+    "target": "aimed",
+    "theme": "ICE",
+    "do": [
+     [
+      "damage",
+      8,
+      "ICE"
+     ],
+     [
+      "effect",
+      "eternia:corroded",
+      6,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Shardstorm",
+    "desc": "Shards fly from you in every direction.",
+    "cost": 30,
+    "cd": 15,
+    "target": "area",
+    "theme": "ICE",
+    "do": [
+     [
+      "damage",
+      6,
+      "ICE"
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      4,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 6
+   },
+   {
+    "name": "Shattered World",
+    "desc": "The world around you shatters like glass.",
+    "cost": 90,
+    "cd": 120,
+    "target": "area",
+    "theme": "ICE",
+    "do": [
+     [
+      "damage",
+      20,
+      "ICE"
+     ],
+     [
+      "freeze",
+      5
+     ],
+     [
+      "effect",
+      "eternia:corroded",
+      10,
+      2
+     ]
+    ],
+    "stage": 2,
+    "radius": 9
+   }
+  ]
+ },
+ "FREEDOM": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Unchained",
+    "desc": "Throw off every effect on you.",
+    "cost": 15,
+    "cd": 20,
+    "target": "self",
+    "theme": "WIND",
+    "do": [
+     [
+      "cleanse"
+     ],
+     [
+      "self",
+      "minecraft:speed",
+      8,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Faster."
+   },
+   {
+    "name": "Free Flight",
+    "desc": "Freedom of the sky: leap high and fall softly.",
+    "cost": 20,
+    "cd": 20,
+    "target": "self",
+    "theme": "WIND",
+    "do": [
+     [
+      "dash",
+      1.0,
+      1.2
+     ],
+     [
+      "self",
+      "minecraft:slow_falling",
+      10,
+      0
+     ],
+     [
+      "self",
+      "minecraft:jump_boost",
+      10,
+      2
+     ]
+    ],
+    "stage": 1,
+    "en": "Higher."
+   },
+   {
+    "name": "Liberation",
+    "desc": "You and allies are free of all harm.",
+    "cost": 60,
+    "cd": 120,
+    "target": "allies",
+    "theme": "WIND",
+    "do": [
+     [
+      "cleanse"
+     ],
+     [
+      "heal",
+      10
+     ],
+     [
+      "effect",
+      "minecraft:speed",
+      15,
+      1
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "IGNITE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Ignite",
+    "desc": "Set your target ablaze.",
+    "cost": 15,
+    "cd": 6,
+    "target": "aimed",
+    "theme": "FIRE",
+    "do": [
+     [
+      "damage",
+      4,
+      "FIRE"
+     ],
+     [
+      "fire",
+      6
+     ]
+    ],
+    "stage": 1,
+    "en": "Hotter."
+   },
+   {
+    "name": "Flare Up",
+    "desc": "Ignite the air around you.",
+    "cost": 25,
+    "cd": 12,
+    "target": "area",
+    "theme": "FIRE",
+    "do": [
+     [
+      "damage",
+      5,
+      "FIRE"
+     ],
+     [
+      "fire",
+      4
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 5
+   },
+   {
+    "name": "Wildfire",
+    "desc": "Everything around you ignites at once.",
+    "cost": 70,
+    "cd": 90,
+    "target": "area",
+    "theme": "FIRE",
+    "do": [
+     [
+      "damage",
+      14,
+      "FIRE"
+     ],
+     [
+      "fire",
+      10
+     ],
+     [
+      "effect",
+      "eternia:black_burn",
+      6,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 9
+   }
+  ]
+ },
+ "FIRE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Fireball",
+    "desc": "Hurl a ball of fire that bursts on impact.",
+    "cost": 25,
+    "cd": 6,
+    "target": "aimed_area",
+    "theme": "FIRE",
+    "do": [
+     [
+      "damage",
+      7,
+      "FIRE"
+     ],
+     [
+      "fire",
+      4
+     ],
+     [
+      "push",
+      0.6,
+      0.3
+     ]
+    ],
+    "stage": 1,
+    "en": "Bigger.",
+    "radius": 3
+   },
+   {
+    "name": "Flame Mantle",
+    "desc": "Wreathe yourself in flame: fire resistance and burning blows.",
+    "cost": 20,
+    "cd": 30,
+    "target": "self",
+    "theme": "FIRE",
+    "do": [
+     [
+      "self",
+      "minecraft:fire_resistance",
+      30,
+      0
+     ],
+     [
+      "self",
+      "eternia:imbued",
+      15,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Inferno",
+    "desc": "A pillar of fire erupts beneath your target.",
+    "cost": 90,
+    "cd": 90,
+    "target": "aimed_area",
+    "theme": "FIRE",
+    "do": [
+     [
+      "damage",
+      20,
+      "FIRE"
+     ],
+     [
+      "fire",
+      10
+     ],
+     [
+      "lift",
+      0.8
+     ],
+     [
+      "effect",
+      "eternia:black_burn",
+      8,
+      1
+     ]
+    ],
+    "stage": 2,
+    "radius": 5
+   }
+  ]
+ },
+ "COMBUST": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Combust",
+    "desc": "Your target bursts into flame from within.",
+    "cost": 25,
+    "cd": 10,
+    "target": "aimed",
+    "theme": "FIRE",
+    "do": [
+     [
+      "damage",
+      9,
+      "FIRE"
+     ],
+     [
+      "fire",
+      3
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Blast Step",
+    "desc": "An explosion launches you forward.",
+    "cost": 20,
+    "cd": 8,
+    "target": "self",
+    "theme": "FIRE",
+    "do": [
+     [
+      "dash",
+      2.2,
+      0.5
+     ]
+    ],
+    "stage": 1,
+    "en": "Further."
+   },
+   {
+    "name": "Supernova",
+    "desc": "You explode with fire.",
+    "cost": 100,
+    "cd": 120,
+    "target": "area",
+    "theme": "FIRE",
+    "do": [
+     [
+      "damage",
+      24,
+      "FIRE"
+     ],
+     [
+      "push",
+      2.4,
+      0.8
+     ],
+     [
+      "fire",
+      8
+     ]
+    ],
+    "stage": 2,
+    "radius": 8
+   }
+  ]
+ },
+ "SCORCH": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Scorch",
+    "desc": "Searing heat burns your target.",
+    "cost": 15,
+    "cd": 6,
+    "target": "aimed",
+    "theme": "FIRE",
+    "do": [
+     [
+      "damage",
+      5,
+      "FIRE"
+     ],
+     [
+      "effect",
+      "eternia:black_burn",
+      4,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Hotter."
+   },
+   {
+    "name": "Heatwave",
+    "desc": "A wave of heat sweeps in front of you.",
+    "cost": 25,
+    "cd": 12,
+    "target": "cone",
+    "theme": "FIRE",
+    "do": [
+     [
+      "damage",
+      6,
+      "FIRE"
+     ],
+     [
+      "effect",
+      "minecraft:weakness",
+      5,
+      0
+     ],
+     [
+      "fire",
+      3
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 7
+   },
+   {
+    "name": "Scorched Earth",
+    "desc": "The ground around you is scorched black.",
+    "cost": 80,
+    "cd": 90,
+    "target": "area",
+    "theme": "FIRE",
+    "do": [
+     [
+      "damage",
+      12,
+      "FIRE"
+     ],
+     [
+      "effect",
+      "eternia:black_burn",
+      10,
+      1
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      6,
+      1
+     ]
+    ],
+    "stage": 2,
+    "radius": 9
+   }
+  ]
+ },
+ "BURN": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Burn",
+    "desc": "Black fire clings to your target.",
+    "cost": 20,
+    "cd": 8,
+    "target": "aimed",
+    "theme": "DARK",
+    "do": [
+     [
+      "effect",
+      "eternia:black_burn",
+      6,
+      0
+     ],
+     [
+      "fire",
+      6
+     ]
+    ],
+    "stage": 1,
+    "en": "Hotter."
+   },
+   {
+    "name": "Burning Soul",
+    "desc": "Burn your own Tao: strength now, fire inside.",
+    "cost": 20,
+    "cd": 30,
+    "target": "self",
+    "theme": "FIRE",
+    "do": [
+     [
+      "self",
+      "minecraft:strength",
+      15,
+      1
+     ],
+     [
+      "self",
+      "minecraft:fire_resistance",
+      15,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Pyre",
+    "desc": "Everything around you burns with black fire.",
+    "cost": 80,
+    "cd": 90,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "effect",
+      "eternia:black_burn",
+      12,
+      1
+     ],
+     [
+      "damage",
+      10,
+      "FIRE"
+     ],
+     [
+      "fire",
+      10
+     ]
+    ],
+    "stage": 2,
+    "radius": 8
+   }
+  ]
+ },
+ "ENLIGHTEN": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Enlighten",
+    "desc": "Light floods your mind: Foresight and night vision.",
+    "cost": 15,
+    "cd": 30,
+    "target": "self",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "self",
+      "eternia:foresight",
+      12,
+      0
+     ],
+     [
+      "self",
+      "minecraft:night_vision",
+      60,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Radiant Lesson",
+    "desc": "You and allies gain clarity: Strength.",
+    "cost": 25,
+    "cd": 30,
+    "target": "allies",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "effect",
+      "minecraft:strength",
+      15,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:night_vision",
+      60,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger.",
+    "radius": 8
+   },
+   {
+    "name": "Awakening",
+    "desc": "Enlightenment for all near you: restore and empower.",
+    "cost": 80,
+    "cd": 120,
+    "target": "allies",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "heal",
+      12
+     ],
+     [
+      "effect",
+      "minecraft:strength",
+      20,
+      1
+     ],
+     [
+      "effect",
+      "eternia:foresight",
+      20,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "ILLUMINATE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Illuminate",
+    "desc": "Light reveals and blinds foes near you.",
+    "cost": 15,
+    "cd": 12,
+    "target": "area",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "effect",
+      "minecraft:glowing",
+      15,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:blindness",
+      2,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Brighter.",
+    "radius": 10
+   },
+   {
+    "name": "Lightray",
+    "desc": "A ray of piercing light.",
+    "cost": 25,
+    "cd": 8,
+    "target": "aimed",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "damage",
+      8,
+      "LIGHT"
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder.",
+    "range": 24
+   },
+   {
+    "name": "Dawn",
+    "desc": "A blinding dawn: undead and foes burn in light.",
+    "cost": 80,
+    "cd": 90,
+    "target": "area",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "damage",
+      14,
+      "LIGHT"
+     ],
+     [
+      "effect",
+      "minecraft:blindness",
+      4,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:glowing",
+      10,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 12
+   }
+  ]
+ },
+ "OBSCURE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Obscure",
+    "desc": "Vanish from sight.",
+    "cost": 20,
+    "cd": 30,
+    "target": "self",
+    "theme": "DARK",
+    "do": [
+     [
+      "self",
+      "minecraft:invisibility",
+      10,
+      0
+     ],
+     [
+      "forget",
+      12
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Shroud",
+    "desc": "Darkness blinds foes near you.",
+    "cost": 20,
+    "cd": 15,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "effect",
+      "minecraft:blindness",
+      4,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:darkness",
+      6,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 7
+   },
+   {
+    "name": "Eclipse",
+    "desc": "Total darkness: foes blind, you unseen.",
+    "cost": 70,
+    "cd": 120,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "effect",
+      "minecraft:blindness",
+      8,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:darkness",
+      10,
+      0
+     ],
+     [
+      "forget",
+      24
+     ],
+     [
+      "self",
+      "minecraft:invisibility",
+      10,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 12
+   }
+  ]
+ },
+ "POWER": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Empower",
+    "desc": "Raw power: Strength.",
+    "cost": 20,
+    "cd": 20,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "minecraft:strength",
+      15,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Power Wave",
+    "desc": "A wave of raw power.",
+    "cost": 30,
+    "cd": 12,
+    "target": "area",
+    "theme": "TAO",
+    "do": [
+     [
+      "damage",
+      8,
+      "NONE"
+     ],
+     [
+      "push",
+      1.4,
+      0.4
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder.",
+    "radius": 6
+   },
+   {
+    "name": "Overwhelming Power",
+    "desc": "Power beyond limits.",
+    "cost": 90,
+    "cd": 120,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "minecraft:strength",
+      20,
+      3
+     ],
+     [
+      "self",
+      "minecraft:resistance",
+      20,
+      1
+     ],
+     [
+      "self",
+      "eternia:imbued",
+      20,
+      2
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "CONFUSE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Confuse",
+    "desc": "Your target is confused and loses track of you.",
+    "cost": 15,
+    "cd": 10,
+    "target": "aimed",
+    "theme": "SOUND",
+    "do": [
+     [
+      "effect",
+      "minecraft:nausea",
+      8,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      3,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Bewilder",
+    "desc": "Foes near you are confused and forget you.",
+    "cost": 25,
+    "cd": 20,
+    "target": "area",
+    "theme": "SOUND",
+    "do": [
+     [
+      "effect",
+      "minecraft:nausea",
+      8,
+      0
+     ],
+     [
+      "forget",
+      12
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 8
+   },
+   {
+    "name": "Madness",
+    "desc": "Foes near you are terrified and confused.",
+    "cost": 70,
+    "cd": 90,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "effect",
+      "eternia:fear",
+      6,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:nausea",
+      10,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:weakness",
+      10,
+      1
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "REPLICATE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Mirror Step",
+    "desc": "Replicate yourself and slip away.",
+    "cost": 20,
+    "cd": 15,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "blink",
+      8
+     ],
+     [
+      "self",
+      "minecraft:invisibility",
+      3,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Further."
+   },
+   {
+    "name": "Echo Blow",
+    "desc": "Your next blows are replicated.",
+    "cost": 25,
+    "cd": 30,
+    "target": "self",
+    "theme": "SOUND",
+    "do": [
+     [
+      "self",
+      "eternia:echoing",
+      10,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Legion",
+    "desc": "Replicated strength floods you.",
+    "cost": 80,
+    "cd": 120,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "eternia:echoing",
+      20,
+      1
+     ],
+     [
+      "self",
+      "minecraft:strength",
+      20,
+      1
+     ],
+     [
+      "self",
+      "minecraft:speed",
+      20,
+      1
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "TRANSFER": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Siphon",
+    "desc": "Transfer life from your target to you.",
+    "cost": 25,
+    "cd": 10,
+    "target": "aimed",
+    "theme": "DARK",
+    "do": [
+     [
+      "damage",
+      6,
+      "DARKNESS"
+     ],
+     [
+      "selfheal",
+      5
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Share",
+    "desc": "Transfer your vitality to allies near you.",
+    "cost": 20,
+    "cd": 20,
+    "target": "allies",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "heal",
+      8
+     ]
+    ],
+    "stage": 1,
+    "en": "More.",
+    "radius": 8
+   },
+   {
+    "name": "Exchange",
+    "desc": "Transfer every harm on you to foes near you.",
+    "cost": 70,
+    "cd": 90,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "effect",
+      "minecraft:weakness",
+      10,
+      1
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      10,
+      1
+     ],
+     [
+      "cleanse"
+     ],
+     [
+      "damage",
+      10,
+      "DARKNESS"
+     ]
+    ],
+    "stage": 2,
+    "radius": 8
+   }
+  ]
+ },
+ "ACTUALIZE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Make Real",
+    "desc": "Your intent becomes real: a hardened shell.",
+    "cost": 25,
+    "cd": 25,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "shield",
+      10
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Manifest Blow",
+    "desc": "Your will strikes your target.",
+    "cost": 30,
+    "cd": 10,
+    "target": "aimed",
+    "theme": "TAO",
+    "do": [
+     [
+      "damage",
+      9,
+      "NONE",
+      "attack"
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Actualization",
+    "desc": "You become your true self for a time.",
+    "cost": 100,
+    "cd": 180,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "minecraft:strength",
+      30,
+      2
+     ],
+     [
+      "self",
+      "minecraft:resistance",
+      30,
+      1
+     ],
+     [
+      "self",
+      "minecraft:speed",
+      30,
+      1
+     ],
+     [
+      "self",
+      "minecraft:regeneration",
+      30,
+      1
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "REVERSE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Reverse Wound",
+    "desc": "Reverse your wounds.",
+    "cost": 30,
+    "cd": 20,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "selfheal",
+      10
+     ],
+     [
+      "cleanse"
+     ]
+    ],
+    "stage": 1,
+    "en": "More."
+   },
+   {
+    "name": "Turnabout",
+    "desc": "Reverse your target's momentum.",
+    "cost": 20,
+    "cd": 8,
+    "target": "aimed",
+    "theme": "WIND",
+    "do": [
+     [
+      "push",
+      -2.0,
+      0.2
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      3,
+      2
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Rewind",
+    "desc": "Reverse the fight: full health and foes thrown back.",
+    "cost": 100,
+    "cd": 240,
+    "target": "area",
+    "theme": "TAO",
+    "do": [
+     [
+      "push",
+      2.5,
+      0.4
+     ],
+     [
+      "selfheal",
+      40
+     ]
+    ],
+    "stage": 2,
+    "radius": 8
+   }
+  ]
+ },
+ "INVERSE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Invert",
+    "desc": "Invert your target's strength into weakness.",
+    "cost": 25,
+    "cd": 15,
+    "target": "aimed",
+    "theme": "DARK",
+    "do": [
+     [
+      "effect",
+      "minecraft:weakness",
+      10,
+      2
+     ],
+     [
+      "effect",
+      "eternia:strengthen",
+      1,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Upside Down",
+    "desc": "Foes near you are flung upward.",
+    "cost": 30,
+    "cd": 15,
+    "target": "area",
+    "theme": "WIND",
+    "do": [
+     [
+      "effect",
+      "minecraft:levitation",
+      2,
+      3
+     ]
+    ],
+    "stage": 1,
+    "en": "Higher.",
+    "radius": 6
+   },
+   {
+    "name": "Inversion",
+    "desc": "Everything near you turns against itself.",
+    "cost": 90,
+    "cd": 120,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "effect",
+      "minecraft:weakness",
+      12,
+      2
+     ],
+     [
+      "effect",
+      "minecraft:nausea",
+      12,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:levitation",
+      2,
+      2
+     ],
+     [
+      "damage",
+      12,
+      "DARKNESS"
+     ]
+    ],
+    "stage": 2,
+    "radius": 9
+   }
+  ]
+ },
+ "CHRONATE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Accelerate",
+    "desc": "Speed up your own time.",
+    "cost": 25,
+    "cd": 25,
+    "target": "self",
+    "theme": "LIGHTNING",
+    "do": [
+     [
+      "self",
+      "minecraft:speed",
+      10,
+      2
+     ],
+     [
+      "self",
+      "minecraft:haste",
+      10,
+      2
+     ]
+    ],
+    "stage": 1,
+    "en": "Faster."
+   },
+   {
+    "name": "Decelerate",
+    "desc": "Slow your target's time.",
+    "cost": 25,
+    "cd": 15,
+    "target": "aimed",
+    "theme": "ICE",
+    "do": [
+     [
+      "effect",
+      "minecraft:slowness",
+      8,
+      3
+     ],
+     [
+      "effect",
+      "minecraft:mining_fatigue",
+      8,
+      2
+     ]
+    ],
+    "stage": 1,
+    "en": "Slower."
+   },
+   {
+    "name": "Time Lock",
+    "desc": "Time locks around you.",
+    "cost": 100,
+    "cd": 180,
+    "target": "area",
+    "theme": "TAO",
+    "do": [
+     [
+      "effect",
+      "eternia:paralysis",
+      5,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      10,
+      5
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "FUSE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Fuse",
+    "desc": "Fuse Tao into your weapon.",
+    "cost": 20,
+    "cd": 30,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "eternia:imbued",
+      20,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Bind Together",
+    "desc": "Foes near you are pulled together.",
+    "cost": 25,
+    "cd": 15,
+    "target": "area",
+    "theme": "EARTH",
+    "do": [
+     [
+      "push",
+      -1.4,
+      0.1
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      3,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder.",
+    "radius": 8
+   },
+   {
+    "name": "Fusion",
+    "desc": "Fuse body and soul: everything stronger.",
+    "cost": 80,
+    "cd": 120,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "minecraft:strength",
+      20,
+      2
+     ],
+     [
+      "self",
+      "minecraft:resistance",
+      20,
+      1
+     ],
+     [
+      "self",
+      "eternia:imbued",
+      20,
+      2
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "DEVOUR": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Bite",
+    "desc": "Devour a piece of your target.",
+    "cost": 20,
+    "cd": 8,
+    "target": "aimed",
+    "theme": "DARK",
+    "do": [
+     [
+      "damage",
+      6,
+      "DARKNESS"
+     ],
+     [
+      "selfheal",
+      3
+     ]
+    ],
+    "stage": 1,
+    "en": "Hungrier."
+   },
+   {
+    "name": "Gorge",
+    "desc": "Devour your fill: Saturation and health.",
+    "cost": 15,
+    "cd": 30,
+    "target": "self",
+    "theme": "NATURE",
+    "do": [
+     [
+      "self",
+      "minecraft:saturation",
+      1,
+      2
+     ],
+     [
+      "selfheal",
+      6
+     ]
+    ],
+    "stage": 1,
+    "en": "More."
+   },
+   {
+    "name": "Gluttony",
+    "desc": "Devour everything around you.",
+    "cost": 100,
+    "cd": 120,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "push",
+      -2.0,
+      0.2
+     ],
+     [
+      "damage",
+      18,
+      "DARKNESS"
+     ],
+     [
+      "selfheal",
+      16
+     ]
+    ],
+    "stage": 2,
+    "radius": 8
+   }
+  ]
+ },
+ "CONSUME": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Consume",
+    "desc": "Consume your target's strength.",
+    "cost": 20,
+    "cd": 10,
+    "target": "aimed",
+    "theme": "DARK",
+    "do": [
+     [
+      "effect",
+      "minecraft:weakness",
+      8,
+      1
+     ],
+     [
+      "self",
+      "minecraft:strength",
+      8,
+      0
+     ],
+     [
+      "damage",
+      4,
+      "DARKNESS"
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Absorb",
+    "desc": "Consume incoming harm: Absorbing.",
+    "cost": 25,
+    "cd": 30,
+    "target": "self",
+    "theme": "DARK",
+    "do": [
+     [
+      "self",
+      "eternia:absorbing",
+      10,
+      0
+     ],
+     [
+      "shield",
+      6
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "All-Consuming",
+    "desc": "Consume the life around you.",
+    "cost": 90,
+    "cd": 120,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "damage",
+      14,
+      "DARKNESS"
+     ],
+     [
+      "effect",
+      "minecraft:wither",
+      6,
+      1
+     ],
+     [
+      "selfheal",
+      12
+     ]
+    ],
+    "stage": 2,
+    "radius": 9
+   }
+  ]
+ },
+ "REMEMBER": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Recall",
+    "desc": "Remember your strength: Strength and Resistance.",
+    "cost": 20,
+    "cd": 30,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "minecraft:strength",
+      12,
+      0
+     ],
+     [
+      "self",
+      "minecraft:resistance",
+      12,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Muscle Memory",
+    "desc": "Your body remembers: speed and haste.",
+    "cost": 20,
+    "cd": 30,
+    "target": "self",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "self",
+      "minecraft:speed",
+      15,
+      1
+     ],
+     [
+      "self",
+      "minecraft:haste",
+      15,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Total Recall",
+    "desc": "Remember who you are: restored and empowered.",
+    "cost": 80,
+    "cd": 150,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "selfheal",
+      20
+     ],
+     [
+      "cleanse"
+     ],
+     [
+      "self",
+      "minecraft:strength",
+      20,
+      1
+     ],
+     [
+      "self",
+      "eternia:foresight",
+      20,
+      0
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "LIMITLESS": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "No Limit",
+    "desc": "Your limits fall away: everything stronger.",
+    "cost": 50,
+    "cd": 60,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "minecraft:strength",
+      20,
+      2
+     ],
+     [
+      "self",
+      "minecraft:speed",
+      20,
+      2
+     ],
+     [
+      "self",
+      "minecraft:resistance",
+      20,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Boundless Strike",
+    "desc": "A blow without limit.",
+    "cost": 50,
+    "cd": 20,
+    "target": "aimed",
+    "theme": "TAO",
+    "do": [
+     [
+      "damage",
+      20,
+      "NONE",
+      "attack"
+     ],
+     [
+      "push",
+      2.0,
+      0.5
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Infinity",
+    "desc": "Infinite Tao floods outward.",
+    "cost": 150,
+    "cd": 300,
+    "target": "area",
+    "theme": "TAO",
+    "do": [
+     [
+      "damage",
+      40,
+      "SPACE"
+     ],
+     [
+      "push",
+      3.0,
+      1.0
+     ],
+     [
+      "effect",
+      "eternia:paralysis",
+      3,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 12
+   }
+  ]
+ },
+ "OPEN": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Open Path",
+    "desc": "Open a path and step through.",
+    "cost": 15,
+    "cd": 6,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "blink",
+      10
+     ]
+    ],
+    "stage": 1,
+    "en": "Further."
+   },
+   {
+    "name": "Open Wound",
+    "desc": "Open your target's defences.",
+    "cost": 20,
+    "cd": 10,
+    "target": "aimed",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "effect",
+      "eternia:exposed",
+      8,
+      1
+     ],
+     [
+      "damage",
+      4,
+      "NONE",
+      "attack"
+     ]
+    ],
+    "stage": 1,
+    "en": "Deeper."
+   },
+   {
+    "name": "Open the Gate",
+    "desc": "A gate opens and drags foes through.",
+    "cost": 80,
+    "cd": 120,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "push",
+      -1.6,
+      0.4
+     ],
+     [
+      "damage",
+      14,
+      "SPACE"
+     ],
+     [
+      "effect",
+      "minecraft:darkness",
+      6,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 8
+   }
+  ]
+ },
+ "PROTECT": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Guard",
+    "desc": "Protect yourself: barriers against both kinds of harm.",
+    "cost": 20,
+    "cd": 20,
+    "target": "self",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "self",
+      "eternia:physical_barrier",
+      10,
+      0
+     ],
+     [
+      "self",
+      "eternia:magic_barrier",
+      10,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Protector",
+    "desc": "Protect allies near you.",
+    "cost": 25,
+    "cd": 25,
+    "target": "allies",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "effect",
+      "minecraft:resistance",
+      10,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:absorption",
+      10,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 8
+   },
+   {
+    "name": "Aegis",
+    "desc": "An unbreakable aegis.",
+    "cost": 80,
+    "cd": 150,
+    "target": "allies",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "effect",
+      "minecraft:resistance",
+      10,
+      2
+     ],
+     [
+      "effect",
+      "eternia:physical_barrier",
+      10,
+      1
+     ],
+     [
+      "effect",
+      "eternia:magic_barrier",
+      10,
+      1
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "HEAL": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Heal",
+    "desc": "Heal yourself.",
+    "cost": 20,
+    "cd": 10,
+    "target": "self",
+    "theme": "NATURE",
+    "do": [
+     [
+      "selfheal",
+      8
+     ]
+    ],
+    "stage": 1,
+    "en": "More."
+   },
+   {
+    "name": "Mend Others",
+    "desc": "Heal allies near you.",
+    "cost": 25,
+    "cd": 15,
+    "target": "allies",
+    "theme": "NATURE",
+    "do": [
+     [
+      "heal",
+      8
+     ],
+     [
+      "effect",
+      "minecraft:regeneration",
+      4,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "More.",
+    "radius": 8
+   },
+   {
+    "name": "Restoration",
+    "desc": "Full restoration for you and allies.",
+    "cost": 80,
+    "cd": 120,
+    "target": "allies",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "heal",
+      30
+     ],
+     [
+      "cleanse"
+     ],
+     [
+      "effect",
+      "minecraft:regeneration",
+      10,
+      2
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "TRACE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Trace",
+    "desc": "Trace every creature near you.",
+    "cost": 10,
+    "cd": 15,
+    "target": "area",
+    "theme": "TAO",
+    "do": [
+     [
+      "effect",
+      "minecraft:glowing",
+      30,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Further.",
+    "radius": 32
+   },
+   {
+    "name": "Follow",
+    "desc": "Trace your target's moves: Foresight against it.",
+    "cost": 15,
+    "cd": 20,
+    "target": "aimed",
+    "theme": "TAO",
+    "do": [
+     [
+      "effect",
+      "minecraft:glowing",
+      20,
+      0
+     ],
+     [
+      "self",
+      "eternia:foresight",
+      10,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Mark of Pursuit",
+    "desc": "Every foe around you is marked and slowed.",
+    "cost": 60,
+    "cd": 90,
+    "target": "area",
+    "theme": "TAO",
+    "do": [
+     [
+      "effect",
+      "minecraft:glowing",
+      30,
+      0
+     ],
+     [
+      "effect",
+      "eternia:exposed",
+      15,
+      1
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      6,
+      1
+     ]
+    ],
+    "stage": 2,
+    "radius": 24
+   }
+  ]
+ },
+ "LISTEN": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Listen",
+    "desc": "Hear every heartbeat around you.",
+    "cost": 10,
+    "cd": 15,
+    "target": "area",
+    "theme": "SOUND",
+    "do": [
+     [
+      "effect",
+      "minecraft:glowing",
+      20,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Further.",
+    "radius": 24
+   },
+   {
+    "name": "Attune",
+    "desc": "Listen to the fight: Foresight.",
+    "cost": 20,
+    "cd": 30,
+    "target": "self",
+    "theme": "SOUND",
+    "do": [
+     [
+      "self",
+      "eternia:foresight",
+      12,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Resonance",
+    "desc": "Your listening returns as a shattering echo.",
+    "cost": 70,
+    "cd": 90,
+    "target": "area",
+    "theme": "SOUND",
+    "do": [
+     [
+      "damage",
+      14,
+      "SOUND"
+     ],
+     [
+      "effect",
+      "minecraft:nausea",
+      6,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:glowing",
+      10,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "THAW": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Thaw",
+    "desc": "Thaw yourself: cleanse and fire resistance.",
+    "cost": 15,
+    "cd": 20,
+    "target": "self",
+    "theme": "FIRE",
+    "do": [
+     [
+      "cleanse"
+     ],
+     [
+      "self",
+      "minecraft:fire_resistance",
+      15,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Meltwater",
+    "desc": "A rush of meltwater knocks back your target.",
+    "cost": 20,
+    "cd": 8,
+    "target": "aimed",
+    "theme": "WATER",
+    "do": [
+     [
+      "damage",
+      5,
+      "WATER"
+     ],
+     [
+      "push",
+      1.4,
+      0.3
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Spring Thaw",
+    "desc": "Spring returns: you and allies heal and quicken.",
+    "cost": 60,
+    "cd": 90,
+    "target": "allies",
+    "theme": "WATER",
+    "do": [
+     [
+      "heal",
+      10
+     ],
+     [
+      "cleanse"
+     ],
+     [
+      "effect",
+      "minecraft:speed",
+      10,
+      1
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "SPREAD": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Spread",
+    "desc": "Spread your weakness to foes near you.",
+    "cost": 20,
+    "cd": 15,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "effect",
+      "minecraft:weakness",
+      6,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:poison",
+      4,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 6
+   },
+   {
+    "name": "Contagion",
+    "desc": "Your target is infected.",
+    "cost": 20,
+    "cd": 10,
+    "target": "aimed",
+    "theme": "NATURE",
+    "do": [
+     [
+      "effect",
+      "minecraft:poison",
+      8,
+      1
+     ],
+     [
+      "effect",
+      "eternia:corroded",
+      6,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Plague",
+    "desc": "A plague spreads around you.",
+    "cost": 80,
+    "cd": 120,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "effect",
+      "minecraft:poison",
+      10,
+      2
+     ],
+     [
+      "effect",
+      "minecraft:wither",
+      6,
+      1
+     ],
+     [
+      "effect",
+      "minecraft:weakness",
+      10,
+      1
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "MOLD": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Mold Earth",
+    "desc": "Mold earth into armour around you.",
+    "cost": 20,
+    "cd": 25,
+    "target": "self",
+    "theme": "EARTH",
+    "do": [
+     [
+      "self",
+      "minecraft:resistance",
+      12,
+      0
+     ],
+     [
+      "shield",
+      6
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Earthen Fist",
+    "desc": "A fist of molded earth strikes your target.",
+    "cost": 25,
+    "cd": 8,
+    "target": "aimed",
+    "theme": "EARTH",
+    "do": [
+     [
+      "damage",
+      8,
+      "EARTH"
+     ],
+     [
+      "push",
+      1.0,
+      0.5
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Remold",
+    "desc": "The ground around you is remolded and throws foes.",
+    "cost": 80,
+    "cd": 90,
+    "target": "area",
+    "theme": "EARTH",
+    "do": [
+     [
+      "damage",
+      14,
+      "EARTH"
+     ],
+     [
+      "lift",
+      1.0
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      6,
+      2
+     ]
+    ],
+    "stage": 2,
+    "radius": 8
+   }
+  ]
+ },
+ "WEAVE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Weave",
+    "desc": "Weave a net that slows your target.",
+    "cost": 15,
+    "cd": 8,
+    "target": "aimed",
+    "theme": "NATURE",
+    "do": [
+     [
+      "effect",
+      "minecraft:slowness",
+      6,
+      3
+     ],
+     [
+      "push",
+      -0.5,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Warp and Weft",
+    "desc": "Weave Tao into a protective cloak.",
+    "cost": 20,
+    "cd": 25,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "eternia:magic_barrier",
+      12,
+      0
+     ],
+     [
+      "shield",
+      4
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Tapestry",
+    "desc": "A web of Tao binds everything near you.",
+    "cost": 70,
+    "cd": 90,
+    "target": "area",
+    "theme": "TAO",
+    "do": [
+     [
+      "effect",
+      "minecraft:slowness",
+      8,
+      4
+     ],
+     [
+      "effect",
+      "minecraft:weakness",
+      8,
+      1
+     ],
+     [
+      "push",
+      -1.0,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "CARVE": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Carve",
+    "desc": "Carve deep into your target.",
+    "cost": 20,
+    "cd": 6,
+    "target": "aimed",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "damage",
+      7,
+      "NONE",
+      "attack"
+     ],
+     [
+      "effect",
+      "eternia:exposed",
+      4,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Deeper.",
+    "range": 6
+   },
+   {
+    "name": "Carving Arc",
+    "desc": "Carve through everything in front of you.",
+    "cost": 25,
+    "cd": 10,
+    "target": "cone",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "damage",
+      6,
+      "NONE",
+      "attack"
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 4
+   },
+   {
+    "name": "Sculptor's Edge",
+    "desc": "A thousand cuts around you.",
+    "cost": 70,
+    "cd": 90,
+    "target": "area",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "damage",
+      16,
+      "NONE",
+      "attack"
+     ],
+     [
+      "effect",
+      "eternia:exposed",
+      8,
+      1
+     ]
+    ],
+    "stage": 2,
+    "radius": 6
+   }
+  ]
+ },
+ "ADAPT": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Adapt",
+    "desc": "Adapt to harm: Resistance and fire resistance.",
+    "cost": 20,
+    "cd": 30,
+    "target": "self",
+    "theme": "NATURE",
+    "do": [
+     [
+      "self",
+      "minecraft:resistance",
+      15,
+      0
+     ],
+     [
+      "self",
+      "minecraft:fire_resistance",
+      15,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Amphibious",
+    "desc": "Adapt to water: breath and swim speed.",
+    "cost": 10,
+    "cd": 30,
+    "target": "self",
+    "theme": "WATER",
+    "do": [
+     [
+      "self",
+      "minecraft:water_breathing",
+      60,
+      0
+     ],
+     [
+      "self",
+      "minecraft:dolphins_grace",
+      30,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Evolve",
+    "desc": "You evolve for the fight.",
+    "cost": 80,
+    "cd": 180,
+    "target": "self",
+    "theme": "NATURE",
+    "do": [
+     [
+      "self",
+      "minecraft:resistance",
+      30,
+      1
+     ],
+     [
+      "self",
+      "minecraft:strength",
+      30,
+      1
+     ],
+     [
+      "self",
+      "minecraft:speed",
+      30,
+      1
+     ],
+     [
+      "self",
+      "minecraft:regeneration",
+      15,
+      0
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "CONDENSE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Condense",
+    "desc": "Condense Tao into a dense bolt.",
+    "cost": 20,
+    "cd": 6,
+    "target": "aimed",
+    "theme": "TAO",
+    "do": [
+     [
+      "damage",
+      7,
+      "NONE"
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Dense Body",
+    "desc": "Condense your body: heavy and hard to move.",
+    "cost": 20,
+    "cd": 25,
+    "target": "self",
+    "theme": "EARTH",
+    "do": [
+     [
+      "self",
+      "eternia:steadfast",
+      12,
+      0
+     ],
+     [
+      "self",
+      "minecraft:resistance",
+      12,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Singularity",
+    "desc": "Everything condenses toward your target.",
+    "cost": 90,
+    "cd": 120,
+    "target": "aimed_area",
+    "theme": "DARK",
+    "do": [
+     [
+      "push",
+      -2.0,
+      0.1
+     ],
+     [
+      "damage",
+      18,
+      "SPACE"
+     ]
+    ],
+    "stage": 2,
+    "radius": 6
+   }
+  ]
+ },
+ "CONNECT": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Link",
+    "desc": "Connect to allies: share speed.",
+    "cost": 15,
+    "cd": 20,
+    "target": "allies",
+    "theme": "TAO",
+    "do": [
+     [
+      "effect",
+      "minecraft:speed",
+      10,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Faster.",
+    "radius": 10
+   },
+   {
+    "name": "Tether",
+    "desc": "Connect to your target and pull it in.",
+    "cost": 20,
+    "cd": 8,
+    "target": "aimed",
+    "theme": "TAO",
+    "do": [
+     [
+      "push",
+      -1.8,
+      0.3
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Soul Link",
+    "desc": "You and allies share strength and healing.",
+    "cost": 70,
+    "cd": 120,
+    "target": "allies",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "heal",
+      10
+     ],
+     [
+      "effect",
+      "minecraft:strength",
+      15,
+      1
+     ],
+     [
+      "effect",
+      "minecraft:resistance",
+      15,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 12
+   }
+  ]
+ },
+ "TRACK": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Track",
+    "desc": "Track every creature around you.",
+    "cost": 10,
+    "cd": 15,
+    "target": "area",
+    "theme": "NATURE",
+    "do": [
+     [
+      "effect",
+      "minecraft:glowing",
+      30,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Further.",
+    "radius": 40
+   },
+   {
+    "name": "Hunter's Pace",
+    "desc": "Run down your prey.",
+    "cost": 15,
+    "cd": 20,
+    "target": "self",
+    "theme": "WIND",
+    "do": [
+     [
+      "self",
+      "minecraft:speed",
+      15,
+      1
+     ],
+     [
+      "self",
+      "minecraft:jump_boost",
+      15,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Faster."
+   },
+   {
+    "name": "Apex Hunter",
+    "desc": "Your prey cannot escape you.",
+    "cost": 60,
+    "cd": 90,
+    "target": "area",
+    "theme": "NATURE",
+    "do": [
+     [
+      "effect",
+      "minecraft:glowing",
+      20,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      6,
+      2
+     ],
+     [
+      "effect",
+      "eternia:exposed",
+      10,
+      1
+     ]
+    ],
+    "stage": 2,
+    "radius": 20
+   }
+  ]
+ },
+ "COPY": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Copy Form",
+    "desc": "Copy your target's strength.",
+    "cost": 20,
+    "cd": 20,
+    "target": "aimed",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "minecraft:strength",
+      15,
+      0
+     ],
+     [
+      "self",
+      "minecraft:resistance",
+      15,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Copy Step",
+    "desc": "Copy a step and blink forward.",
+    "cost": 15,
+    "cd": 6,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "blink",
+      8
+     ]
+    ],
+    "stage": 1,
+    "en": "Further."
+   },
+   {
+    "name": "Perfect Copy",
+    "desc": "Copy everything around you.",
+    "cost": 80,
+    "cd": 120,
+    "target": "area",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "minecraft:strength",
+      20,
+      1
+     ],
+     [
+      "self",
+      "minecraft:speed",
+      20,
+      1
+     ],
+     [
+      "self",
+      "minecraft:resistance",
+      20,
+      1
+     ],
+     [
+      "effect",
+      "minecraft:weakness",
+      10,
+      1
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "FORGE": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Temper Steel",
+    "desc": "Forge your weapon in Tao: harder hits.",
+    "cost": 20,
+    "cd": 30,
+    "target": "self",
+    "theme": "FIRE",
+    "do": [
+     [
+      "self",
+      "eternia:imbued",
+      30,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Hammerfall",
+    "desc": "A forging blow on your target.",
+    "cost": 25,
+    "cd": 10,
+    "target": "aimed",
+    "theme": "FIRE",
+    "do": [
+     [
+      "damage",
+      9,
+      "FIRE"
+     ],
+     [
+      "push",
+      0.8,
+      0.4
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Living Forge",
+    "desc": "You become a forge.",
+    "cost": 80,
+    "cd": 120,
+    "target": "area",
+    "theme": "FIRE",
+    "do": [
+     [
+      "damage",
+      14,
+      "FIRE"
+     ],
+     [
+      "fire",
+      6
+     ],
+     [
+      "self",
+      "minecraft:fire_resistance",
+      20,
+      0
+     ],
+     [
+      "self",
+      "eternia:imbued",
+      20,
+      2
+     ]
+    ],
+    "stage": 2,
+    "radius": 7
+   }
+  ]
+ },
+ "REPAIR": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Repair",
+    "desc": "Repair your body.",
+    "cost": 20,
+    "cd": 15,
+    "target": "self",
+    "theme": "EARTH",
+    "do": [
+     [
+      "selfheal",
+      8
+     ]
+    ],
+    "stage": 1,
+    "en": "More."
+   },
+   {
+    "name": "Reinforce",
+    "desc": "Repair and reinforce your armour.",
+    "cost": 20,
+    "cd": 25,
+    "target": "self",
+    "theme": "EARTH",
+    "do": [
+     [
+      "self",
+      "minecraft:resistance",
+      12,
+      0
+     ],
+     [
+      "self",
+      "eternia:physical_barrier",
+      12,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Restore Whole",
+    "desc": "Repair everything broken in you and allies.",
+    "cost": 70,
+    "cd": 120,
+    "target": "allies",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "heal",
+      18
+     ],
+     [
+      "cleanse"
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "STABILIZE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Stabilize",
+    "desc": "Steady yourself.",
+    "cost": 15,
+    "cd": 20,
+    "target": "self",
+    "theme": "EARTH",
+    "do": [
+     [
+      "self",
+      "eternia:steadfast",
+      12,
+      0
+     ],
+     [
+      "cleanse"
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Pin",
+    "desc": "Stabilize your target in place.",
+    "cost": 20,
+    "cd": 12,
+    "target": "aimed",
+    "theme": "EARTH",
+    "do": [
+     [
+      "effect",
+      "minecraft:slowness",
+      5,
+      4
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Equilibrium",
+    "desc": "Perfect balance for you and allies.",
+    "cost": 60,
+    "cd": 120,
+    "target": "allies",
+    "theme": "TAO",
+    "do": [
+     [
+      "effect",
+      "eternia:steadfast",
+      15,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:resistance",
+      15,
+      1
+     ],
+     [
+      "cleanse"
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "TRANSLATE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Translate",
+    "desc": "Understand creatures around you: they stop hunting you.",
+    "cost": 15,
+    "cd": 30,
+    "target": "area",
+    "theme": "SOUND",
+    "do": [
+     [
+      "forget",
+      16
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 12
+   },
+   {
+    "name": "Shift",
+    "desc": "Translate yourself through space.",
+    "cost": 20,
+    "cd": 8,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "blink",
+      12
+     ]
+    ],
+    "stage": 1,
+    "en": "Further."
+   },
+   {
+    "name": "Babel",
+    "desc": "Every tongue confused around you.",
+    "cost": 70,
+    "cd": 90,
+    "target": "area",
+    "theme": "SOUND",
+    "do": [
+     [
+      "effect",
+      "minecraft:nausea",
+      10,
+      0
+     ],
+     [
+      "effect",
+      "eternia:fear",
+      4,
+      0
+     ],
+     [
+      "forget",
+      24
+     ]
+    ],
+    "stage": 2,
+    "radius": 12
+   }
+  ]
+ },
+ "FORGET": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Forget Me",
+    "desc": "Creatures forget you.",
+    "cost": 15,
+    "cd": 20,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "forget",
+      20
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 12
+   },
+   {
+    "name": "Lapse",
+    "desc": "Your target forgets what it was doing.",
+    "cost": 15,
+    "cd": 10,
+    "target": "aimed",
+    "theme": "DARK",
+    "do": [
+     [
+      "effect",
+      "minecraft:slowness",
+      3,
+      2
+     ],
+     [
+      "effect",
+      "minecraft:weakness",
+      6,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Oblivion",
+    "desc": "Everything around you forgets you exist.",
+    "cost": 70,
+    "cd": 120,
+    "target": "area",
+    "theme": "DARK",
+    "do": [
+     [
+      "forget",
+      40
+     ],
+     [
+      "self",
+      "minecraft:invisibility",
+      15,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:blindness",
+      4,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 16
+   }
+  ]
+ },
+ "IMBUE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Imbue",
+    "desc": "Imbue your weapon with Tao.",
+    "cost": 20,
+    "cd": 25,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "eternia:imbued",
+      25,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Imbue Allies",
+    "desc": "Imbue allies near you.",
+    "cost": 30,
+    "cd": 30,
+    "target": "allies",
+    "theme": "TAO",
+    "do": [
+     [
+      "effect",
+      "eternia:imbued",
+      20,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:strength",
+      20,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger.",
+    "radius": 8
+   },
+   {
+    "name": "Total Imbuement",
+    "desc": "Imbue body, soul and weapon.",
+    "cost": 80,
+    "cd": 120,
+    "target": "self",
+    "theme": "TAO",
+    "do": [
+     [
+      "self",
+      "eternia:imbued",
+      30,
+      2
+     ],
+     [
+      "self",
+      "minecraft:resistance",
+      30,
+      1
+     ],
+     [
+      "self",
+      "minecraft:speed",
+      30,
+      1
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "SURGE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Surge",
+    "desc": "A surge of water slams your target.",
+    "cost": 20,
+    "cd": 6,
+    "target": "aimed",
+    "theme": "WATER",
+    "do": [
+     [
+      "damage",
+      7,
+      "WATER"
+     ],
+     [
+      "push",
+      1.6,
+      0.4
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder."
+   },
+   {
+    "name": "Riptide",
+    "desc": "Surge forward on a rush of water.",
+    "cost": 15,
+    "cd": 5,
+    "target": "self",
+    "theme": "WATER",
+    "do": [
+     [
+      "dash",
+      2.4,
+      0.4
+     ]
+    ],
+    "stage": 1,
+    "en": "Further."
+   },
+   {
+    "name": "Tidal Wave",
+    "desc": "A tidal wave crashes out from you.",
+    "cost": 80,
+    "cd": 90,
+    "target": "area",
+    "theme": "WATER",
+    "do": [
+     [
+      "damage",
+      16,
+      "WATER"
+     ],
+     [
+      "push",
+      2.6,
+      0.6
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      5,
+      2
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "ROAR": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Roar",
+    "desc": "A roar that terrifies foes near you.",
+    "cost": 20,
+    "cd": 15,
+    "target": "area",
+    "theme": "SOUND",
+    "do": [
+     [
+      "effect",
+      "eternia:fear",
+      3,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:weakness",
+      6,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Louder.",
+    "radius": 8
+   },
+   {
+    "name": "War Cry",
+    "desc": "A war cry that empowers you and allies.",
+    "cost": 20,
+    "cd": 30,
+    "target": "allies",
+    "theme": "SOUND",
+    "do": [
+     [
+      "effect",
+      "minecraft:strength",
+      15,
+      0
+     ],
+     [
+      "effect",
+      "minecraft:speed",
+      15,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger.",
+    "radius": 10
+   },
+   {
+    "name": "Sonic Roar",
+    "desc": "A roar that shatters everything in front of you.",
+    "cost": 80,
+    "cd": 90,
+    "target": "cone",
+    "theme": "SOUND",
+    "do": [
+     [
+      "damage",
+      18,
+      "SOUND"
+     ],
+     [
+      "push",
+      2.4,
+      0.5
+     ],
+     [
+      "effect",
+      "eternia:fear",
+      4,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "PIERCE": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Pierce",
+    "desc": "A piercing thrust of Tao.",
+    "cost": 20,
+    "cd": 6,
+    "target": "aimed",
+    "theme": "WIND",
+    "do": [
+     [
+      "damage",
+      8,
+      "NONE",
+      "attack"
+     ],
+     [
+      "effect",
+      "eternia:exposed",
+      4,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Deeper.",
+    "range": 20
+   },
+   {
+    "name": "Armor Pierce",
+    "desc": "Pierce your target's armour.",
+    "cost": 20,
+    "cd": 12,
+    "target": "aimed",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "effect",
+      "eternia:corroded",
+      10,
+      2
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Skewer",
+    "desc": "A spear of Tao through everything in a line.",
+    "cost": 70,
+    "cd": 60,
+    "target": "cone",
+    "theme": "WIND",
+    "do": [
+     [
+      "damage",
+      18,
+      "NONE",
+      "attack"
+     ],
+     [
+      "effect",
+      "eternia:exposed",
+      8,
+      1
+     ]
+    ],
+    "stage": 2,
+    "radius": 14
+   }
+  ]
+ },
+ "FREEZE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Frostbite",
+    "desc": "Freeze your target solid.",
+    "cost": 20,
+    "cd": 8,
+    "target": "aimed",
+    "theme": "ICE",
+    "do": [
+     [
+      "damage",
+      5,
+      "ICE"
+     ],
+     [
+      "freeze",
+      4
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      4,
+      2
+     ]
+    ],
+    "stage": 1,
+    "en": "Colder."
+   },
+   {
+    "name": "Frost Nova",
+    "desc": "A ring of frost bursts from you.",
+    "cost": 25,
+    "cd": 15,
+    "target": "area",
+    "theme": "ICE",
+    "do": [
+     [
+      "damage",
+      5,
+      "ICE"
+     ],
+     [
+      "freeze",
+      3
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 6
+   },
+   {
+    "name": "Absolute Zero",
+    "desc": "Everything around you freezes.",
+    "cost": 90,
+    "cd": 120,
+    "target": "area",
+    "theme": "ICE",
+    "do": [
+     [
+      "damage",
+      18,
+      "ICE"
+     ],
+     [
+      "freeze",
+      8
+     ],
+     [
+      "effect",
+      "eternia:paralysis",
+      3,
+      0
+     ]
+    ],
+    "stage": 2,
+    "radius": 10
+   }
+  ]
+ },
+ "THUNDER": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Thunderclap",
+    "desc": "Lightning strikes your target.",
+    "cost": 25,
+    "cd": 6,
+    "target": "aimed",
+    "theme": "LIGHTNING",
+    "do": [
+     [
+      "damage",
+      9,
+      "LIGHTNING"
+     ],
+     [
+      "effect",
+      "eternia:paralysis",
+      1,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Harder.",
+    "range": 24
+   },
+   {
+    "name": "Static Field",
+    "desc": "Lightning crackles around you.",
+    "cost": 25,
+    "cd": 12,
+    "target": "area",
+    "theme": "LIGHTNING",
+    "do": [
+     [
+      "damage",
+      6,
+      "LIGHTNING"
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      3,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 6
+   },
+   {
+    "name": "Storm Lord",
+    "desc": "A storm crashes down around you.",
+    "cost": 100,
+    "cd": 120,
+    "target": "area",
+    "theme": "LIGHTNING",
+    "do": [
+     [
+      "damage",
+      24,
+      "LIGHTNING"
+     ],
+     [
+      "effect",
+      "eternia:paralysis",
+      2,
+      0
+     ],
+     [
+      "self",
+      "minecraft:speed",
+      10,
+      2
+     ]
+    ],
+    "stage": 2,
+    "radius": 12
+   }
+  ]
+ },
+ "QUAKE": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Tremor",
+    "desc": "The ground shakes under your target.",
+    "cost": 20,
+    "cd": 8,
+    "target": "aimed_area",
+    "theme": "EARTH",
+    "do": [
+     [
+      "damage",
+      6,
+      "EARTH"
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      3,
+      2
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 3
+   },
+   {
+    "name": "Stomp",
+    "desc": "A stomp throws foes off their feet.",
+    "cost": 25,
+    "cd": 12,
+    "target": "area",
+    "theme": "EARTH",
+    "do": [
+     [
+      "damage",
+      5,
+      "EARTH"
+     ],
+     [
+      "lift",
+      0.7
+     ]
+    ],
+    "stage": 1,
+    "en": "Higher.",
+    "radius": 6
+   },
+   {
+    "name": "Earthquake",
+    "desc": "An earthquake around you.",
+    "cost": 90,
+    "cd": 120,
+    "target": "area",
+    "theme": "EARTH",
+    "do": [
+     [
+      "damage",
+      20,
+      "EARTH"
+     ],
+     [
+      "lift",
+      1.0
+     ],
+     [
+      "effect",
+      "minecraft:slowness",
+      8,
+      3
+     ]
+    ],
+    "stage": 2,
+    "radius": 12
+   }
+  ]
+ },
+ "BLOOM": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Blossom",
+    "desc": "Flowers heal you.",
+    "cost": 15,
+    "cd": 12,
+    "target": "self",
+    "theme": "NATURE",
+    "do": [
+     [
+      "selfheal",
+      6
+     ],
+     [
+      "self",
+      "minecraft:regeneration",
+      6,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "More."
+   },
+   {
+    "name": "Thornburst",
+    "desc": "Thorns burst around you.",
+    "cost": 25,
+    "cd": 12,
+    "target": "area",
+    "theme": "NATURE",
+    "do": [
+     [
+      "damage",
+      6,
+      "EARTH"
+     ],
+     [
+      "effect",
+      "minecraft:poison",
+      4,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Wider.",
+    "radius": 6
+   },
+   {
+    "name": "Eden",
+    "desc": "A garden of healing blooms for you and allies.",
+    "cost": 80,
+    "cd": 120,
+    "target": "allies",
+    "theme": "NATURE",
+    "do": [
+     [
+      "heal",
+      20
+     ],
+     [
+      "effect",
+      "minecraft:regeneration",
+      15,
+      2
+     ],
+     [
+      "cleanse"
+     ]
+    ],
+    "stage": 2,
+    "radius": 12
+   }
+  ]
+ },
+ "GLIDE": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Glide",
+    "desc": "Glide on the wind.",
+    "cost": 10,
+    "cd": 10,
+    "target": "self",
+    "theme": "WIND",
+    "do": [
+     [
+      "self",
+      "minecraft:slow_falling",
+      15,
+      0
+     ],
+     [
+      "dash",
+      1.2,
+      0.6
+     ]
+    ],
+    "stage": 1,
+    "en": "Longer."
+   },
+   {
+    "name": "Updraft",
+    "desc": "An updraft lifts you high.",
+    "cost": 15,
+    "cd": 10,
+    "target": "self",
+    "theme": "WIND",
+    "do": [
+     [
+      "dash",
+      0.2,
+      1.6
+     ],
+     [
+      "self",
+      "minecraft:slow_falling",
+      8,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Higher."
+   },
+   {
+    "name": "Windwalker",
+    "desc": "You walk on the wind.",
+    "cost": 50,
+    "cd": 90,
+    "target": "self",
+    "theme": "WIND",
+    "do": [
+     [
+      "self",
+      "minecraft:speed",
+      30,
+      2
+     ],
+     [
+      "self",
+      "minecraft:jump_boost",
+      30,
+      3
+     ],
+     [
+      "self",
+      "minecraft:slow_falling",
+      30,
+      0
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "HUNT": {
+  "fuel": "stamina",
+  "abilities": [
+   {
+    "name": "Mark Prey",
+    "desc": "Mark your prey: it glows and takes more damage.",
+    "cost": 15,
+    "cd": 15,
+    "target": "aimed",
+    "theme": "NATURE",
+    "do": [
+     [
+      "effect",
+      "minecraft:glowing",
+      20,
+      0
+     ],
+     [
+      "effect",
+      "eternia:exposed",
+      10,
+      1
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger.",
+    "range": 32
+   },
+   {
+    "name": "Pounce",
+    "desc": "Pounce forward.",
+    "cost": 15,
+    "cd": 6,
+    "target": "self",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "dash",
+      2.0,
+      0.5
+     ]
+    ],
+    "stage": 1,
+    "en": "Further."
+   },
+   {
+    "name": "Killing Blow",
+    "desc": "A finishing blow on your prey.",
+    "cost": 60,
+    "cd": 60,
+    "target": "aimed",
+    "theme": "PHYSICAL",
+    "do": [
+     [
+      "damage",
+      22,
+      "NONE",
+      "attack"
+     ],
+     [
+      "effect",
+      "eternia:doomed",
+      4,
+      0
+     ]
+    ],
+    "stage": 2
+   }
+  ]
+ },
+ "RADIATE": {
+  "fuel": "mana",
+  "abilities": [
+   {
+    "name": "Radiate",
+    "desc": "Radiant light burns foes around you.",
+    "cost": 20,
+    "cd": 10,
+    "target": "area",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "damage",
+      5,
+      "LIGHT"
+     ],
+     [
+      "effect",
+      "minecraft:glowing",
+      8,
+      0
+     ]
+    ],
+    "stage": 1,
+    "en": "Brighter.",
+    "radius": 6
+   },
+   {
+    "name": "Halo",
+    "desc": "A halo heals and shields you.",
+    "cost": 20,
+    "cd": 25,
+    "target": "self",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "selfheal",
+      6
+     ],
+     [
+      "shield",
+      6
+     ]
+    ],
+    "stage": 1,
+    "en": "Stronger."
+   },
+   {
+    "name": "Starburst",
+    "desc": "You burst like a star.",
+    "cost": 90,
+    "cd": 120,
+    "target": "area",
+    "theme": "LIGHT",
+    "do": [
+     [
+      "damage",
+      20,
+      "LIGHT"
+     ],
+     [
+      "effect",
+      "minecraft:blindness",
+      4,
+      0
+     ],
+     [
+      "push",
+      1.6,
+      0.4
+     ]
+    ],
+    "stage": 2,
+    "radius": 12
+   }
+  ]
+ }
+}
