@@ -67,6 +67,10 @@ public final class Smoke {
             LOG.info("Eternia smoke: skill tree nodes {} , {} points left", eternia.artisans.PlayerPoints.nodes(player), eternia.artisans.PlayerPoints.free(player));
             // Word: the rolled Word, then every verb power once (both forms) so each code path runs.
             LOG.info("Eternia smoke: rolled Word {} (stage {}, capacity {})", eternia.artisans.PlayerWord.key(player), eternia.artisans.PlayerWord.stage(player), eternia.artisans.PlayerWord.capacity(player));
+            // Cast everything high above spawn, at a dummy of its own, so the creatures the camera films are untouched.
+            double ox = player.getX(), oy = player.getY(), oz = player.getZ();
+            player.teleportTo(ox, oy + 120, oz);
+            run(server, "execute at " + who + " run summon minecraft:husk ^ ^ ^3 {NoAI:1b,NoGravity:1b,Tags:[\"eternia_cast_dummy\"]}");
             int worked = 0, total = 0;
             for (var power : eternia.word.WordPowers.ALL.values())
                 for (var ex : power.expressions())
@@ -83,7 +87,9 @@ public final class Smoke {
                 catch (Exception ex2) { LOG.error("Eternia smoke: ability {} failed", a.id(), ex2); }
             }
             LOG.info("Eternia smoke: ran {} Arts abilities without errors out of {}", okA, eternia.progress.Abilities.ALL.size());
-            player.removeAllEffects(); player.setHealth(player.getMaxHealth());
+            run(server, "kill @e[tag=eternia_cast_dummy]");
+            player.removeAllEffects(); player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO); player.fallDistance = 0;
+            player.teleportTo(ox, oy, oz); player.setHealth(player.getMaxHealth());
         }
         LOG.info("Eternia smoke: placed creatures in front of {}", who);
     }
