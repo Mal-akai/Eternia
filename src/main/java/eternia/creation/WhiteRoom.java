@@ -110,7 +110,7 @@ public final class WhiteRoom {
 
     /** Rooms made by older builds had a white floor, water carpet and block planets: clear them once, for good. */
     static void modernize(ServerLevel room) {
-        if (!room.getBlockState(new BlockPos(3, FLOOR, 3)).is(STILL_WATER.get()) && !room.getBlockState(new BlockPos(3, FLOOR - 1, 3)).is(Blocks.WHITE_CONCRETE)) return;
+        if (!room.getBlockState(new BlockPos(3, FLOOR, 3)).is(STILL_WATER.get()) && room.getBlockState(new BlockPos(3, FLOOR - 1, 3)).is(Blocks.BARRIER)) return;
         var air = Blocks.AIR.defaultBlockState(); var barrier = Blocks.BARRIER.defaultBlockState();
         for (int x = -96; x <= 96; x++) for (int z = -96; z <= 96; z++) {
             room.setBlock(new BlockPos(x, FLOOR, z), air, 2);
