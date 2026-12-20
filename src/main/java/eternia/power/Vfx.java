@@ -45,6 +45,8 @@ public final class Vfx {
     private static final List<Shape> ACTIVE = new ArrayList<>();
     private static final int RING = 0, PILLAR = 1, SPIRAL = 2;
 
+    public static net.minecraft.core.particles.SimpleParticleType particle(Theme t) { return t.main; }
+
     public static void register() { NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> tick()); }
 
     /**

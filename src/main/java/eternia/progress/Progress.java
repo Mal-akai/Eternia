@@ -45,6 +45,7 @@ public final class Progress {
         Skills.register(bus);
         eternia.creation.WhiteRoom.BLOCKS.register(bus);
         Sanctum.register();
+        Awakened.register();
         eternia.creation.Creation.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Progress::network);

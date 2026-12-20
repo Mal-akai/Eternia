@@ -119,6 +119,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: played {} cast effect themes out of {}", okV, eternia.power.Vfx.Theme.values().length);
             LOG.info("Eternia smoke: {}", eternia.progress.Sanctum.test(server));
             LOG.info("Eternia smoke: {}", eternia.word.SpecPowers.test());
+            LOG.info("Eternia smoke: {}", eternia.progress.Awakened.test(server.overworld(), player.blockPosition()));
             LOG.info("Eternia smoke: soul sanctum {}", eternia.progress.Sanctum.testOpen(player));
             run(server, "kill @e[tag=eternia_cast_dummy]");
             player.removeAllEffects(); player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO); player.fallDistance = 0;

@@ -6,6 +6,7 @@ Author: Claude, from GOD/Noxys (20 Dec 2026): "dump as much content as you can o
 - **Data powers** (`eternia.word.SpecPowers`): abilities written as step lists in JSON, no Java needed. `tools/generate_powers.py` writes them.
 - **Every Word now has powers:** 76 new Word kits (228 abilities): the 66 Words that had none, plus 10 new verbs (SURGE, ROAR, PIERCE, FREEZE, THUNDER, QUAKE, BLOOM, GLIDE, HUNT, RADIATE). Ordinary verbs are now rollable (55 total); legendary Words (LIMITLESS, ERASE, CHRONATE...) stay unrollable. Each also gives a Systemus gift.
 - **41 new Universal Skill books:** 16 martial arts (Stamina) and 25 spells (Mana), with Mana/Stamina requirements.
+- **Awakened creatures:** 6% of hostile spawns are Awakened (1.5× health), 1.5% Ascendant (4×), 0.3% Sovereign (10×), each with an element aura and a name. They drop skill books (25% / 60% / 100%) and extra experience.
 - **Soul Tree: 567 stars** (was 277): 17 new lines (health, Stamina, Mana, breath, safe fall, fire, jump, reach, knockback, sweep, accuracy, mining, swim, luck, more Tao).
 
 # Soul Sanctum is a pocket dimension (branch claude/progression)
