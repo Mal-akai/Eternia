@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:iron_ingot",
+    "minecraft:leather"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "universal_hammer_palm"
+      },
+      "minecraft:custom_name": {
+        "text": "Skill Book: Hammer Palm",
+        "color": "gold",
+        "italic": false
+      }
+    }
+  }
+}

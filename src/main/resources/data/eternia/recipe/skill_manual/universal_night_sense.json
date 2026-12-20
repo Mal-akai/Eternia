@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:glowstone_dust",
+    "minecraft:golden_carrot"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "universal_night_sense"
+      },
+      "minecraft:custom_name": {
+        "text": "Skill Book: Night Sense",
+        "color": "gold",
+        "italic": false
+      }
+    }
+  }
+}
