@@ -1,0 +1,91 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#minecraft:axes",
+      "required": false
+    },
+    {
+      "id": "#minecraft:swords",
+      "required": false
+    },
+    {
+      "id": "#minecraft:tridents",
+      "required": false
+    },
+    "eternia_dragonkind:earth_axe",
+    "eternia_dragonkind:earth_dagger",
+    "eternia_dragonkind:earth_greatsword",
+    "eternia_dragonkind:earth_longsword",
+    "eternia_dragonkind:earth_scythe",
+    "eternia_dragonkind:earth_shortsword",
+    "eternia_dragonkind:earth_spear",
+    "eternia_dragonkind:glacial_axe",
+    "eternia_dragonkind:glacial_dagger",
+    "eternia_dragonkind:glacial_greatsword",
+    "eternia_dragonkind:glacial_longsword",
+    "eternia_dragonkind:glacial_scythe",
+    "eternia_dragonkind:glacial_shortsword",
+    "eternia_dragonkind:glacial_spear",
+    "eternia_dragonkind:inferno_axe",
+    "eternia_dragonkind:inferno_dagger",
+    "eternia_dragonkind:inferno_greatsword",
+    "eternia_dragonkind:inferno_longsword",
+    "eternia_dragonkind:inferno_scythe",
+    "eternia_dragonkind:inferno_shortsword",
+    "eternia_dragonkind:inferno_spear",
+    "eternia_dragonkind:light_axe",
+    "eternia_dragonkind:light_dagger",
+    "eternia_dragonkind:light_greatsword",
+    "eternia_dragonkind:light_longsword",
+    "eternia_dragonkind:light_scythe",
+    "eternia_dragonkind:light_shortsword",
+    "eternia_dragonkind:light_spear",
+    "eternia_dragonkind:tempest_axe",
+    "eternia_dragonkind:tempest_dagger",
+    "eternia_dragonkind:tempest_greatsword",
+    "eternia_dragonkind:tempest_longsword",
+    "eternia_dragonkind:tempest_scythe",
+    "eternia_dragonkind:tempest_shortsword",
+    "eternia_dragonkind:tempest_spear",
+    "eternia_dragonkind:withered_axe",
+    "eternia_dragonkind:withered_dagger",
+    "eternia_dragonkind:withered_greatsword",
+    "eternia_dragonkind:withered_longsword",
+    "eternia_dragonkind:withered_scythe",
+    "eternia_dragonkind:withered_shortsword",
+    "eternia_dragonkind:withered_spear",
+    {
+      "id": "eternia_relics:balmung",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:durandal",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:excalibur",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:fragarach",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:gae_bolg",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:harpe",
+      "required": false
+    },
+    {
+      "id": "eternia:adamantite_blade",
+      "required": false
+    },
+    {
+      "id": "eternia:hihiirokane_blade",
+      "required": false
+    }
+  ]
+}
