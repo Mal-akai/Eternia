@@ -19,7 +19,7 @@
   },
   {
     "id": 1,
-    "key": "BREATH",
+    "key": "BREATHE",
     "status": "prototype",
     "owner": "",
     "meaning": "Sustain breath in water",
@@ -55,7 +55,7 @@
   },
   {
     "id": 3,
-    "key": "MOTION",
+    "key": "PROPEL",
     "status": "prototype",
     "owner": "",
     "meaning": "Propel movement",
@@ -73,7 +73,7 @@
   },
   {
     "id": 4,
-    "key": "REVELATION",
+    "key": "UNCOVER",
     "status": "prototype",
     "owner": "",
     "meaning": "Reveal surroundings",
@@ -91,7 +91,7 @@
   },
   {
     "id": 5,
-    "key": "STILLNESS",
+    "key": "STILL",
     "status": "prototype",
     "owner": "",
     "meaning": "Chill and hinder",
@@ -109,10 +109,10 @@
   },
   {
     "id": 6,
-    "key": "MUSIC",
+    "key": "RESONATE",
     "status": "prototype",
     "owner": "",
-    "meaning": "Emit a sound pulse",
+    "meaning": "Synchronize or reinforce vibration at a matching frequency; a sound pulse is the current starter expression.",
     "affinity": "Sound",
     "domains": [
       "sound",
@@ -130,7 +130,7 @@
     "key": "CREATE",
     "status": "confirmed",
     "owner": "The One (divine name Adam); distinct from human Adam",
-    "meaning": "Creation; I create ___. The One\u2019s complete authority is not an ordinary player skill.",
+    "meaning": "Creation; I create ___. The One’s complete authority is not an ordinary player skill.",
     "affinity": "Unknown",
     "domains": [
       "creation"
@@ -587,7 +587,7 @@
     "id": 130,
     "key": "TRANSFER",
     "status": "confirmed",
-    "owner": "Mah\u014d",
+    "owner": "Mahō",
     "meaning": "Move a defined property or resource between holders.",
     "affinity": "Unknown",
     "domains": [
@@ -648,7 +648,7 @@
     "key": "CHRONATE",
     "status": "confirmed",
     "owner": "Julius Chronos",
-    "meaning": "Julius\u2019s self-made Word; definition and operations require original author clarification.",
+    "meaning": "Julius’s self-made Word; definition and operations require original author clarification.",
     "affinity": "Unknown",
     "domains": [
       "time"
@@ -1058,21 +1058,6 @@
     "status": "candidate",
     "owner": "",
     "meaning": "Repeat a received sound or pattern.",
-    "affinity": "Unknown",
-    "domains": [
-      "sound"
-    ],
-    "rollable": false,
-    "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
-  },
-  {
-    "id": 1021,
-    "key": "RESONATE",
-    "status": "candidate",
-    "owner": "",
-    "meaning": "Reinforce vibration at a matching frequency.",
     "affinity": "Unknown",
     "domains": [
       "sound"
