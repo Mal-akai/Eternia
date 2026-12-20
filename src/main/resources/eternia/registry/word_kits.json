@@ -1,0 +1,1793 @@
+[
+  {
+    "word": "BREATHE",
+    "affinity": "Water",
+    "meaning": "Sustain, restore and command breath.",
+    "giftFuel": "MANA",
+    "expressions": [
+      {
+        "id": "breathe_gill",
+        "name": "Deep Breath",
+        "description": "Hold breath underwater.",
+        "stage": 1,
+        "giftFuel": "MANA",
+        "cost": 5,
+        "cooldownSeconds": 15,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:water_breathing",
+              "durationTicks": 200,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Sustain breath across nearby allies.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 8,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:water_breathing",
+              "durationTicks": 1200,
+              "amplifier": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "breathe_renew",
+        "name": "Renewing Breath",
+        "description": "Recover a small amount of health with a measured breath.",
+        "stage": 1,
+        "giftFuel": "MANA",
+        "cost": 8,
+        "cooldownSeconds": 20,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "heal",
+              "amount": 3
+            }
+          ]
+        },
+        "enlightenedDescription": "Restore vitality by sustaining the breath of allies.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 8,
+          "operations": [
+            {
+              "type": "heal",
+              "amount": 12
+            }
+          ]
+        }
+      },
+      {
+        "id": "breathe_vacuum",
+        "name": "Breathless Ring",
+        "description": "Disrupt breath and slow nearby foes.",
+        "stage": 2,
+        "giftFuel": "MANA",
+        "cost": 18,
+        "cooldownSeconds": 30,
+        "effect": {
+          "target": "area_hostile",
+          "range": 5,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:weakness",
+              "durationTicks": 120,
+              "amplifier": 0
+            },
+            {
+              "type": "status",
+              "id": "minecraft:slowness",
+              "durationTicks": 120,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Command breath itself across a wide area.",
+        "enlightenedEffect": {
+          "target": "area_hostile",
+          "range": 16,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:weakness",
+              "durationTicks": 300,
+              "amplifier": 2
+            },
+            {
+              "type": "status",
+              "id": "minecraft:slowness",
+              "durationTicks": 300,
+              "amplifier": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "SHELTER",
+    "affinity": "Earth",
+    "meaning": "Provide sanctuary against forces and harm.",
+    "giftFuel": "STAMINA",
+    "expressions": [
+      {
+        "id": "shelter_brace",
+        "name": "Earthen Shelter",
+        "description": "Brace against damage.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 8,
+        "cooldownSeconds": 15,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 100,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Shelter a group from direct harm.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 10,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 300,
+              "amplifier": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "shelter_screen",
+        "name": "Sheltering Screen",
+        "description": "Protect an ally from knockback and harm.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 10,
+        "cooldownSeconds": 18,
+        "effect": {
+          "target": "aimed_ally",
+          "range": 8,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 120,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Grant sanctuary to distant allies.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 18,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 240,
+              "amplifier": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "shelter_sanctuary",
+        "name": "Sanctuary Ring",
+        "description": "Protect allies in a small radius.",
+        "stage": 2,
+        "giftFuel": "STAMINA",
+        "cost": 22,
+        "cooldownSeconds": 35,
+        "effect": {
+          "target": "area_allies",
+          "range": 6,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 140,
+              "amplifier": 0
+            },
+            {
+              "type": "status",
+              "id": "minecraft:regeneration",
+              "durationTicks": 60,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Establish a sanctuary with sustained restoration.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 16,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 300,
+              "amplifier": 3
+            },
+            {
+              "type": "status",
+              "id": "minecraft:regeneration",
+              "durationTicks": 160,
+              "amplifier": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "PROPEL",
+    "affinity": "Air",
+    "meaning": "Impart motion to oneself or another thing.",
+    "giftFuel": "STAMINA",
+    "expressions": [
+      {
+        "id": "propel_burst",
+        "name": "Propulsion Step",
+        "description": "Launch forward.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 6,
+        "cooldownSeconds": 5,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "dash",
+              "strength": 1.35,
+              "direction": "forward"
+            }
+          ]
+        },
+        "enlightenedDescription": "Propel yourself with greatly increased force.",
+        "enlightenedEffect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "dash",
+              "strength": 3,
+              "direction": "forward"
+            }
+          ]
+        }
+      },
+      {
+        "id": "propel_thrust",
+        "name": "Directed Thrust",
+        "description": "Push a target away.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 8,
+        "cooldownSeconds": 8,
+        "effect": {
+          "target": "aimed",
+          "range": 7,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 1.7
+            }
+          ]
+        },
+        "enlightenedDescription": "Impart powerful momentum at range.",
+        "enlightenedEffect": {
+          "target": "aimed",
+          "range": 24,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 4
+            }
+          ]
+        }
+      },
+      {
+        "id": "propel_wave",
+        "name": "Propulsive Wave",
+        "description": "Push nearby hostile creatures away.",
+        "stage": 2,
+        "giftFuel": "STAMINA",
+        "cost": 18,
+        "cooldownSeconds": 22,
+        "effect": {
+          "target": "area_hostile",
+          "range": 6,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 2
+            }
+          ]
+        },
+        "enlightenedDescription": "Command momentum over a large region.",
+        "enlightenedEffect": {
+          "target": "area_hostile",
+          "range": 18,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 4.5
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "UNCOVER",
+    "affinity": "Light",
+    "meaning": "Expose that which is obscured or concealed.",
+    "giftFuel": "MANA",
+    "expressions": [
+      {
+        "id": "uncover_seek",
+        "name": "Uncover Presence",
+        "description": "Expose nearby hostile entities.",
+        "stage": 1,
+        "giftFuel": "MANA",
+        "cost": 6,
+        "cooldownSeconds": 18,
+        "effect": {
+          "target": "area_hostile",
+          "range": 10,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:glowing",
+              "durationTicks": 150,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Reveal concealed presences at long range.",
+        "enlightenedEffect": {
+          "target": "area_living",
+          "range": 32,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:glowing",
+              "durationTicks": 500,
+              "amplifier": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "uncover_clarity",
+        "name": "Unveiled Sight",
+        "description": "Clear darkness from your perception.",
+        "stage": 1,
+        "giftFuel": "MANA",
+        "cost": 8,
+        "cooldownSeconds": 20,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:night_vision",
+              "durationTicks": 240,
+              "amplifier": 0
+            },
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:blindness",
+                "minecraft:darkness"
+              ]
+            }
+          ]
+        },
+        "enlightenedDescription": "Extend clarity to allies.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 12,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:night_vision",
+              "durationTicks": 900,
+              "amplifier": 0
+            },
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:blindness",
+                "minecraft:darkness"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "uncover_truth",
+        "name": "Veilbreak",
+        "description": "Reveal an enemy and strip its invisibility.",
+        "stage": 2,
+        "giftFuel": "MANA",
+        "cost": 17,
+        "cooldownSeconds": 28,
+        "effect": {
+          "target": "aimed",
+          "range": 12,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:glowing",
+              "durationTicks": 160,
+              "amplifier": 0
+            },
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:invisibility"
+              ]
+            }
+          ]
+        },
+        "enlightenedDescription": "Expose every concealed presence within your domain.",
+        "enlightenedEffect": {
+          "target": "area_hostile",
+          "range": 24,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:glowing",
+              "durationTicks": 400,
+              "amplifier": 0
+            },
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:invisibility"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "STILL",
+    "affinity": "Ice",
+    "meaning": "Reduce motion and bring activity to rest.",
+    "giftFuel": "MANA",
+    "expressions": [
+      {
+        "id": "still_halt",
+        "name": "Still Step",
+        "description": "Slow a single enemy.",
+        "stage": 1,
+        "giftFuel": "MANA",
+        "cost": 6,
+        "cooldownSeconds": 10,
+        "effect": {
+          "target": "aimed",
+          "range": 8,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:slowness",
+              "durationTicks": 100,
+              "amplifier": 1
+            }
+          ]
+        },
+        "enlightenedDescription": "Bring an enemy nearly to a halt.",
+        "enlightenedEffect": {
+          "target": "aimed",
+          "range": 20,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:slowness",
+              "durationTicks": 200,
+              "amplifier": 5
+            }
+          ]
+        }
+      },
+      {
+        "id": "still_calm",
+        "name": "Still Heart",
+        "description": "Steady your body against disruption.",
+        "stage": 1,
+        "giftFuel": "MANA",
+        "cost": 8,
+        "cooldownSeconds": 15,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 100,
+              "amplifier": 0
+            },
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:nausea"
+              ]
+            }
+          ]
+        },
+        "enlightenedDescription": "Steady allied bodies and perception.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 12,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 240,
+              "amplifier": 2
+            },
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:nausea"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "still_silence",
+        "name": "Stilled Field",
+        "description": "Hinder nearby foes' movement.",
+        "stage": 2,
+        "giftFuel": "MANA",
+        "cost": 20,
+        "cooldownSeconds": 30,
+        "effect": {
+          "target": "area_hostile",
+          "range": 6,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:slowness",
+              "durationTicks": 140,
+              "amplifier": 2
+            },
+            {
+              "type": "status",
+              "id": "minecraft:weakness",
+              "durationTicks": 100,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Suppress motion throughout a wider field.",
+        "enlightenedEffect": {
+          "target": "area_hostile",
+          "range": 18,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:slowness",
+              "durationTicks": 260,
+              "amplifier": 5
+            },
+            {
+              "type": "status",
+              "id": "minecraft:weakness",
+              "durationTicks": 260,
+              "amplifier": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "BALANCE",
+    "affinity": "Earth",
+    "meaning": "Bring forces into equilibrium.",
+    "giftFuel": "STAMINA",
+    "expressions": [
+      {
+        "id": "balance_stance",
+        "name": "Balanced Stance",
+        "description": "Stabilize your stance.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 6,
+        "cooldownSeconds": 10,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 80,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Stabilize allies' bodies.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 8,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 240,
+              "amplifier": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "balance_recover",
+        "name": "Recover Balance",
+        "description": "Remove footing penalties.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 9,
+        "cooldownSeconds": 14,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:slowness"
+              ]
+            },
+            {
+              "type": "status",
+              "id": "minecraft:speed",
+              "durationTicks": 80,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Restore movement to a group.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 10,
+          "operations": [
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:slowness"
+              ]
+            },
+            {
+              "type": "status",
+              "id": "minecraft:speed",
+              "durationTicks": 240,
+              "amplifier": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "balance_equalize",
+        "name": "Equalizing Strike",
+        "description": "Disrupt an accelerating foe.",
+        "stage": 2,
+        "giftFuel": "STAMINA",
+        "cost": 18,
+        "cooldownSeconds": 24,
+        "effect": {
+          "target": "aimed",
+          "range": 6,
+          "operations": [
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:speed",
+                "minecraft:strength"
+              ]
+            },
+            {
+              "type": "status",
+              "id": "minecraft:slowness",
+              "durationTicks": 100,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Bring hostile enhancements toward equilibrium.",
+        "enlightenedEffect": {
+          "target": "area_hostile",
+          "range": 14,
+          "operations": [
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:speed",
+                "minecraft:strength",
+                "minecraft:haste"
+              ]
+            },
+            {
+              "type": "status",
+              "id": "minecraft:slowness",
+              "durationTicks": 180,
+              "amplifier": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "CUSHION",
+    "affinity": "Air",
+    "meaning": "Soften impact and absorb force.",
+    "giftFuel": "STAMINA",
+    "expressions": [
+      {
+        "id": "cushion_fall",
+        "name": "Cushioned Fall",
+        "description": "Soften a fall.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 5,
+        "cooldownSeconds": 12,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:slow_falling",
+              "durationTicks": 100,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Soften falls throughout a group.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 10,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:slow_falling",
+              "durationTicks": 400,
+              "amplifier": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "cushion_impact",
+        "name": "Impact Cushion",
+        "description": "Reduce incoming injury briefly.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 8,
+        "cooldownSeconds": 14,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 80,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Dampen impact for allies.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 12,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 200,
+              "amplifier": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "cushion_buffer",
+        "name": "Buffer Field",
+        "description": "Form a shared cushion around allies.",
+        "stage": 2,
+        "giftFuel": "STAMINA",
+        "cost": 17,
+        "cooldownSeconds": 28,
+        "effect": {
+          "target": "area_allies",
+          "range": 6,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 100,
+              "amplifier": 0
+            },
+            {
+              "type": "status",
+              "id": "minecraft:slow_falling",
+              "durationTicks": 100,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Suppress damaging impacts across a wide field.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 18,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 300,
+              "amplifier": 3
+            },
+            {
+              "type": "status",
+              "id": "minecraft:slow_falling",
+              "durationTicks": 300,
+              "amplifier": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "FOCUS",
+    "affinity": "Light",
+    "meaning": "Concentrate attention or power.",
+    "giftFuel": "MANA",
+    "expressions": [
+      {
+        "id": "focus_attention",
+        "name": "Focused Attention",
+        "description": "Remove visual disruption and haste your work.",
+        "stage": 1,
+        "giftFuel": "MANA",
+        "cost": 6,
+        "cooldownSeconds": 15,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:blindness",
+                "minecraft:nausea"
+              ]
+            },
+            {
+              "type": "status",
+              "id": "minecraft:haste",
+              "durationTicks": 100,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Focus clarity and precision across allies.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 12,
+          "operations": [
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:blindness",
+                "minecraft:nausea"
+              ]
+            },
+            {
+              "type": "status",
+              "id": "minecraft:haste",
+              "durationTicks": 300,
+              "amplifier": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "focus_point",
+        "name": "Focused Point",
+        "description": "Mark a single target for precision.",
+        "stage": 1,
+        "giftFuel": "MANA",
+        "cost": 7,
+        "cooldownSeconds": 12,
+        "effect": {
+          "target": "aimed",
+          "range": 14,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:glowing",
+              "durationTicks": 120,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Fix attention on a distant target.",
+        "enlightenedEffect": {
+          "target": "aimed",
+          "range": 40,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:glowing",
+              "durationTicks": 600,
+              "amplifier": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "focus_concentrate",
+        "name": "Concentrated Ray",
+        "description": "Deliver a focused strike.",
+        "stage": 2,
+        "giftFuel": "MANA",
+        "cost": 18,
+        "cooldownSeconds": 22,
+        "effect": {
+          "target": "aimed",
+          "range": 16,
+          "operations": [
+            {
+              "type": "damage",
+              "amount": 7,
+              "element": "LIGHT"
+            }
+          ]
+        },
+        "enlightenedDescription": "Concentrate mastery into a far-reaching strike.",
+        "enlightenedEffect": {
+          "target": "aimed",
+          "range": 40,
+          "operations": [
+            {
+              "type": "damage",
+              "amount": 22,
+              "element": "LIGHT"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "NOURISH",
+    "affinity": "Earth",
+    "meaning": "Supply what is needed for growth and recovery.",
+    "giftFuel": "MANA",
+    "expressions": [
+      {
+        "id": "nourish_vigor",
+        "name": "Nourishing Touch",
+        "description": "Restore a small amount of health.",
+        "stage": 1,
+        "giftFuel": "MANA",
+        "cost": 7,
+        "cooldownSeconds": 14,
+        "effect": {
+          "target": "aimed_ally",
+          "range": 5,
+          "operations": [
+            {
+              "type": "heal",
+              "amount": 4
+            }
+          ]
+        },
+        "enlightenedDescription": "Sustain the vitality of many allies.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 10,
+          "operations": [
+            {
+              "type": "heal",
+              "amount": 12
+            }
+          ]
+        }
+      },
+      {
+        "id": "nourish_meal",
+        "name": "Natural Sustenance",
+        "description": "Restore hunger through magical nourishment.",
+        "stage": 1,
+        "giftFuel": "MANA",
+        "cost": 10,
+        "cooldownSeconds": 20,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:saturation",
+              "durationTicks": 12,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Nourish nearby companions.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 12,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:saturation",
+              "durationTicks": 40,
+              "amplifier": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "nourish_garden",
+        "name": "Nourishing Aura",
+        "description": "Support nearby allies with regeneration.",
+        "stage": 2,
+        "giftFuel": "MANA",
+        "cost": 20,
+        "cooldownSeconds": 35,
+        "effect": {
+          "target": "area_allies",
+          "range": 6,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:regeneration",
+              "durationTicks": 120,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Sustain prolonged regeneration over a broad area.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 16,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:regeneration",
+              "durationTicks": 400,
+              "amplifier": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "DISSOLVE",
+    "affinity": "Water",
+    "meaning": "Break cohesion and disperse bound substances.",
+    "giftFuel": "MANA",
+    "expressions": [
+      {
+        "id": "dissolve_film",
+        "name": "Dissolving Film",
+        "description": "Weaken a target's attack.",
+        "stage": 1,
+        "giftFuel": "MANA",
+        "cost": 7,
+        "cooldownSeconds": 12,
+        "effect": {
+          "target": "aimed",
+          "range": 8,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:weakness",
+              "durationTicks": 100,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Disperse offensive enhancements.",
+        "enlightenedEffect": {
+          "target": "aimed",
+          "range": 20,
+          "operations": [
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:strength"
+              ]
+            },
+            {
+              "type": "status",
+              "id": "minecraft:weakness",
+              "durationTicks": 200,
+              "amplifier": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "dissolve_rinse",
+        "name": "Dissolving Rinse",
+        "description": "Remove minor harmful effects from yourself.",
+        "stage": 1,
+        "giftFuel": "MANA",
+        "cost": 9,
+        "cooldownSeconds": 16,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:poison",
+                "minecraft:slowness"
+              ]
+            }
+          ]
+        },
+        "enlightenedDescription": "Disperse harmful conditions from allies.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 10,
+          "operations": [
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:poison",
+                "minecraft:slowness",
+                "minecraft:wither"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "dissolve_wash",
+        "name": "Cohesion Break",
+        "description": "Strip defensive buffs from a target.",
+        "stage": 2,
+        "giftFuel": "MANA",
+        "cost": 20,
+        "cooldownSeconds": 30,
+        "effect": {
+          "target": "aimed",
+          "range": 10,
+          "operations": [
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:resistance",
+                "minecraft:absorption"
+              ]
+            },
+            {
+              "type": "damage",
+              "amount": 4,
+              "element": "WATER"
+            }
+          ]
+        },
+        "enlightenedDescription": "Disperse protective enhancements across enemies.",
+        "enlightenedEffect": {
+          "target": "area_hostile",
+          "range": 14,
+          "operations": [
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:resistance",
+                "minecraft:absorption"
+              ]
+            },
+            {
+              "type": "damage",
+              "amount": 12,
+              "element": "WATER"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "PIVOT",
+    "affinity": "Air",
+    "meaning": "Change direction around a point.",
+    "giftFuel": "STAMINA",
+    "expressions": [
+      {
+        "id": "pivot_turn",
+        "name": "Pivot Step",
+        "description": "Step sideways away from a strike.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 5,
+        "cooldownSeconds": 5,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "dash",
+              "strength": 0.9,
+              "direction": "left"
+            }
+          ]
+        },
+        "enlightenedDescription": "Reposition rapidly around your chosen axis.",
+        "enlightenedEffect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "dash",
+              "strength": 2.5,
+              "direction": "left"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pivot_retreat",
+        "name": "Reverse Pivot",
+        "description": "Redirect yourself backward.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 6,
+        "cooldownSeconds": 7,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "dash",
+              "strength": 1.1,
+              "direction": "backward"
+            }
+          ]
+        },
+        "enlightenedDescription": "Rapidly reverse your momentum.",
+        "enlightenedEffect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "dash",
+              "strength": 3,
+              "direction": "backward"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pivot_orbit",
+        "name": "Pivot Sweep",
+        "description": "Redirect surrounding enemies outward.",
+        "stage": 2,
+        "giftFuel": "STAMINA",
+        "cost": 16,
+        "cooldownSeconds": 22,
+        "effect": {
+          "target": "area_hostile",
+          "range": 4,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 1.5
+            },
+            {
+              "type": "status",
+              "id": "minecraft:slowness",
+              "durationTicks": 60,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Redirect momentum in a much wider radius.",
+        "enlightenedEffect": {
+          "target": "area_hostile",
+          "range": 14,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 3.5
+            },
+            {
+              "type": "status",
+              "id": "minecraft:slowness",
+              "durationTicks": 100,
+              "amplifier": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "EXHALE",
+    "affinity": "Air",
+    "meaning": "Expel energy or matter outward.",
+    "giftFuel": "STAMINA",
+    "expressions": [
+      {
+        "id": "exhale_gust",
+        "name": "Exhaled Gust",
+        "description": "Expel a short gust at a foe.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 6,
+        "cooldownSeconds": 7,
+        "effect": {
+          "target": "aimed",
+          "range": 6,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 1.2
+            }
+          ]
+        },
+        "enlightenedDescription": "Expel a powerful directed gust.",
+        "enlightenedEffect": {
+          "target": "aimed",
+          "range": 20,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 4
+            }
+          ]
+        }
+      },
+      {
+        "id": "exhale_purge",
+        "name": "Purging Exhale",
+        "description": "Expel bodily toxins.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 8,
+        "cooldownSeconds": 16,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:poison"
+              ]
+            }
+          ]
+        },
+        "enlightenedDescription": "Expel harmful conditions from nearby allies.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 10,
+          "operations": [
+            {
+              "type": "clear_status",
+              "ids": [
+                "minecraft:poison",
+                "minecraft:wither"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "exhale_storm",
+        "name": "Expulsion Wave",
+        "description": "Expel nearby threats with a gust.",
+        "stage": 2,
+        "giftFuel": "STAMINA",
+        "cost": 17,
+        "cooldownSeconds": 24,
+        "effect": {
+          "target": "area_hostile",
+          "range": 5,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 2
+            },
+            {
+              "type": "damage",
+              "amount": 3,
+              "element": "AIR"
+            }
+          ]
+        },
+        "enlightenedDescription": "Expel opponents across your domain.",
+        "enlightenedEffect": {
+          "target": "area_hostile",
+          "range": 18,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 5
+            },
+            {
+              "type": "damage",
+              "amount": 12,
+              "element": "AIR"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "INSULATE",
+    "affinity": "Earth",
+    "meaning": "Separate a subject from harmful transfer.",
+    "giftFuel": "STAMINA",
+    "expressions": [
+      {
+        "id": "insulate_heat",
+        "name": "Thermal Insulation",
+        "description": "Buffer heat and flame.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 8,
+        "cooldownSeconds": 20,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:fire_resistance",
+              "durationTicks": 140,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Insulate nearby allies against heat.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 10,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:fire_resistance",
+              "durationTicks": 600,
+              "amplifier": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "insulate_force",
+        "name": "Force Insulation",
+        "description": "Buffer physical harm.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 9,
+        "cooldownSeconds": 18,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 100,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Insulate allies against incoming force.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 10,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 240,
+              "amplifier": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "insulate_layer",
+        "name": "Isolating Layer",
+        "description": "Shield nearby allies from heat and damage.",
+        "stage": 2,
+        "giftFuel": "STAMINA",
+        "cost": 20,
+        "cooldownSeconds": 36,
+        "effect": {
+          "target": "area_allies",
+          "range": 6,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:fire_resistance",
+              "durationTicks": 180,
+              "amplifier": 0
+            },
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 120,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Extend sustained insulation across allies.",
+        "enlightenedEffect": {
+          "target": "area_allies",
+          "range": 16,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:fire_resistance",
+              "durationTicks": 800,
+              "amplifier": 0
+            },
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 300,
+              "amplifier": 3
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "LURE",
+    "affinity": "Sound",
+    "meaning": "Draw attention toward a chosen source.",
+    "giftFuel": "MANA",
+    "expressions": [
+      {
+        "id": "lure_signal",
+        "name": "Luring Signal",
+        "description": "Mark a target with an obvious signal.",
+        "stage": 1,
+        "giftFuel": "MANA",
+        "cost": 5,
+        "cooldownSeconds": 10,
+        "effect": {
+          "target": "aimed",
+          "range": 10,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:glowing",
+              "durationTicks": 120,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Make a distant target an unmistakable beacon.",
+        "enlightenedEffect": {
+          "target": "aimed",
+          "range": 30,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:glowing",
+              "durationTicks": 600,
+              "amplifier": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "lure_draw",
+        "name": "Draw Near",
+        "description": "Pull a target toward the caster.",
+        "stage": 1,
+        "giftFuel": "MANA",
+        "cost": 8,
+        "cooldownSeconds": 12,
+        "effect": {
+          "target": "aimed",
+          "range": 8,
+          "operations": [
+            {
+              "type": "pull",
+              "strength": 1.4
+            }
+          ]
+        },
+        "enlightenedDescription": "Draw a creature from far away.",
+        "enlightenedEffect": {
+          "target": "aimed",
+          "range": 24,
+          "operations": [
+            {
+              "type": "pull",
+              "strength": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "lure_gather",
+        "name": "Gathering Call",
+        "description": "Draw nearby hostile creatures toward you.",
+        "stage": 2,
+        "giftFuel": "MANA",
+        "cost": 20,
+        "cooldownSeconds": 28,
+        "effect": {
+          "target": "area_hostile",
+          "range": 7,
+          "operations": [
+            {
+              "type": "pull",
+              "strength": 1.5
+            },
+            {
+              "type": "status",
+              "id": "minecraft:glowing",
+              "durationTicks": 100,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Draw a group toward a single source.",
+        "enlightenedEffect": {
+          "target": "area_hostile",
+          "range": 20,
+          "operations": [
+            {
+              "type": "pull",
+              "strength": 4
+            },
+            {
+              "type": "status",
+              "id": "minecraft:glowing",
+              "durationTicks": 240,
+              "amplifier": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "REPEL",
+    "affinity": "Air",
+    "meaning": "Drive things away from oneself or a chosen point.",
+    "giftFuel": "STAMINA",
+    "expressions": [
+      {
+        "id": "repel_shove",
+        "name": "Repelling Shove",
+        "description": "Drive a close enemy away.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 6,
+        "cooldownSeconds": 8,
+        "effect": {
+          "target": "aimed",
+          "range": 4,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 1.6
+            }
+          ]
+        },
+        "enlightenedDescription": "Repel a distant enemy with great force.",
+        "enlightenedEffect": {
+          "target": "aimed",
+          "range": 22,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 4.2
+            }
+          ]
+        }
+      },
+      {
+        "id": "repel_guard",
+        "name": "Repelling Guard",
+        "description": "Brace against approaching foes.",
+        "stage": 1,
+        "giftFuel": "STAMINA",
+        "cost": 9,
+        "cooldownSeconds": 16,
+        "effect": {
+          "target": "self",
+          "range": 0,
+          "operations": [
+            {
+              "type": "status",
+              "id": "minecraft:resistance",
+              "durationTicks": 80,
+              "amplifier": 0
+            }
+          ]
+        },
+        "enlightenedDescription": "Repel nearby hostile bodies.",
+        "enlightenedEffect": {
+          "target": "area_hostile",
+          "range": 10,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "repel_field",
+        "name": "Repulsion Field",
+        "description": "Push away nearby enemies.",
+        "stage": 2,
+        "giftFuel": "STAMINA",
+        "cost": 18,
+        "cooldownSeconds": 24,
+        "effect": {
+          "target": "area_hostile",
+          "range": 6,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 2.2
+            }
+          ]
+        },
+        "enlightenedDescription": "Repel threats throughout a wide region.",
+        "enlightenedEffect": {
+          "target": "area_hostile",
+          "range": 20,
+          "operations": [
+            {
+              "type": "push",
+              "strength": 5
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

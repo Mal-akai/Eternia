@@ -1714,5 +1714,165 @@
       "native_lamp"
     ],
     "primaryNative": "native_lamp"
+  },
+  {
+    "id": 1060,
+    "key": "BALANCE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Bring forces into equilibrium.",
+    "affinity": "Earth",
+    "domains": [
+      "earth",
+      "expression"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1061,
+    "key": "CUSHION",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Soften impact and absorb force.",
+    "affinity": "Air",
+    "domains": [
+      "air",
+      "expression"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1062,
+    "key": "FOCUS",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Concentrate attention or power.",
+    "affinity": "Light",
+    "domains": [
+      "light",
+      "expression"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1063,
+    "key": "NOURISH",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Supply what is needed for growth and recovery.",
+    "affinity": "Earth",
+    "domains": [
+      "earth",
+      "expression"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1064,
+    "key": "DISSOLVE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Break cohesion and disperse bound substances.",
+    "affinity": "Water",
+    "domains": [
+      "water",
+      "expression"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1065,
+    "key": "PIVOT",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Change direction around a point.",
+    "affinity": "Air",
+    "domains": [
+      "air",
+      "expression"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1066,
+    "key": "EXHALE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Expel energy or matter outward.",
+    "affinity": "Air",
+    "domains": [
+      "air",
+      "expression"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1067,
+    "key": "INSULATE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Separate a subject from harmful transfer.",
+    "affinity": "Earth",
+    "domains": [
+      "earth",
+      "expression"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1068,
+    "key": "LURE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Draw attention toward a chosen source.",
+    "affinity": "Sound",
+    "domains": [
+      "sound",
+      "expression"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1069,
+    "key": "REPEL",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Drive things away from oneself or a chosen point.",
+    "affinity": "Air",
+    "domains": [
+      "air",
+      "expression"
+    ],
+    "rollable": false,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
   }
 ]
