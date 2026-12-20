@@ -7,7 +7,7 @@ Authoritative historical Words are preserved from the recovered Eternia Word reg
 Run in a private test world as a player with the same server gamemaster permission required by Eternia's existing admin commands.
 
 - `/eternia_profile list` — list historical avatars.
-- `/eternia_profile enter the_one` — open The One's temporary master test session. Select `noxys`, `maho`, `origin_ketsu`, `jinrui`, `raphael` etc. to test a specific profile instead.
+- **`/theone`** (or `/eternia_profile enter the_one`) — open The One's temporary master test session. Select `noxys`, `maho`, `origin_ketsu`, `jinrui`, `raphael` etc. to test a specific profile instead.
 - `/eternia_profile skills` — list the current character's ability families, names and cast IDs.
 - `/eternia_profile skills maho` — examine another profile **while The One is active**.
 - `/eternia_profile cast <skill>` — use tab completion. Master access includes every currently registered normal ability, legendary skill and implemented Word expression (`word_<verb>_<zero-based-index>`). Casts skip *ordinary* resource costs and cooldowns, but the transfer operations still transfer actual sourced energy or vitality.
@@ -16,7 +16,7 @@ Run in a private test world as a player with the same server gamemaster permissi
 - `/eternia_profile keys` — generate one key of each of the five existing dungeon rarities. Not a physical universal key or a universal lock-bypass.
 - `/eternia_profile prepare_resources confirm` — **optional persistent change**: unseal and set the player's real Tao to 5000/10000 so Mahō and Noxys transfer prototypes can be tested.
 - `/eternia_profile break_connection confirm` — Origin Ketsu or The One only; explicitly use existing Monarch sever logic **on yourself**. This really removes the Monarch and its investments. Test on a disposable character.
-- `/eternia_profile exit` — exit test access. Logout/server stop also clear the session. Profile selection never replaces the saved Word, grants OP, or changes package ownership; effects of actual casts, generated items and confirmed resource/sever commands stay in the world.
+- `/theone off` (or `/eternia_profile exit`) — exit test access. Logout/server stop also clear the session. Profile selection never replaces the saved Word, grants OP, or changes package ownership; effects of actual casts, generated items and confirmed resource/sever commands stay in the world.
 
 No normal player can get these privileges through name, item possession, skill books, creative tab or character creation. Other game masters have the same authorized test commands. The profile skill selection is command-based for this first pass; a dedicated GUI and key-slot integration are the next engine task.
 
