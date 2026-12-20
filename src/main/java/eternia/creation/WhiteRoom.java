@@ -111,8 +111,8 @@ public final class WhiteRoom {
 
     /** A hollow sphere with a band of a second colour around its middle. */
     static void planet(ServerLevel room, BlockPos c, int r, String body, String band) {
-        var a = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(Identifier.parse(body)).orElse(Blocks.WHITE_CONCRETE).defaultBlockState();
-        var b = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(Identifier.parse(band)).orElse(Blocks.WHITE_CONCRETE).defaultBlockState();
+        var a = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(Identifier.parse(body)).orElse(Blocks.STONE).defaultBlockState();
+        var b = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(Identifier.parse(band)).orElse(Blocks.STONE).defaultBlockState();
         for (int x = -r; x <= r; x++) for (int y = -r; y <= r; y++) for (int z = -r; z <= r; z++) {
             double d = Math.sqrt(x * x + y * y + z * z);
             if (d > r || d < r - 1.6) continue;

@@ -9,8 +9,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
@@ -51,7 +49,7 @@ public final class Vfx {
 
     /**
      * A full cast: an aura flare at the caster, and at the target (what the caster looks at within 24 blocks, else
-     * a spot in front) a beam, a burst, an expanding shockwave and a pillar. Lightning also calls down a harmless bolt.
+     * a spot in front) a beam, a burst, an expanding shockwave and a pillar. Lightning also draws a bolt from the sky.
      */
     public static void cast(ServerPlayer p, Theme theme, double power) {
         var level = (ServerLevel) p.level();
@@ -77,9 +75,15 @@ public final class Vfx {
         level.sendParticles(theme.accent, at.x, at.y + 1, at.z, (int) (15 * size), 0.4 * size, 0.5 * size, 0.4 * size, 0.08);
         add(new Shape(level, at, theme, RING, 3.5 * size, 12, new int[1]));
         add(new Shape(level, at, theme, PILLAR, 3 + 2 * size, 10, new int[1]));
-        if (theme == Theme.LIGHTNING) {
-            var bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
-            if (bolt != null) { bolt.setVisualOnly(true); bolt.snapTo(at.x, at.y, at.z, 0f, 0f); level.addFreshEntity(bolt); }
+        if (theme == Theme.LIGHTNING) { // a jagged bolt from the sky onto the target, drawn in sparks
+            var rnd = level.getRandom();
+            double x = at.x, z = at.z, top = at.y + 14;
+            for (double y = top; y > at.y; y -= 0.5) {
+                x += (rnd.nextDouble() - 0.5) * 0.7; z += (rnd.nextDouble() - 0.5) * 0.7;
+                double fx = at.x + (x - at.x) * (y - at.y) / 14, fz = at.z + (z - at.z) * (y - at.y) / 14;
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, fx, y, fz, 3, 0.05, 0.05, 0.05, 0);
+                level.sendParticles(ParticleTypes.END_ROD, fx, y, fz, 1, 0, 0, 0, 0);
+            }
         }
         if (theme == Theme.FIRE || theme == Theme.EARTH)
             level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 0.5, at.z, (int) size, 0.4, 0.2, 0.4, 0);
