@@ -28,9 +28,9 @@ nodes = []
 START, STEP = 44, 15
 
 
-def line(key, name, branch, col, count, desc, mods=None, perk=None, amount=None, ids=None, cost=lambda k: 1 if k < 20 else 2):
+def line(key, name, branch, col, count, desc, mods=None, perk=None, amount=None, ids=None, cost=lambda k: 1 if k < 20 else 2, root=None, min_tao=0, pending=False):
     """A column `col` of `count` small buffs, one per row."""
-    prev = None
+    prev = root
     for k in range(count):
         x, y = col, k
         nid = ids[k] if ids and k < len(ids) else f"{key}_{k + 1}"
@@ -40,8 +40,12 @@ def line(key, name, branch, col, count, desc, mods=None, perk=None, amount=None,
             o["modifiers"] = [{"attribute": a, "amount": v, "operation": op} for a, v, op in mods]
         if perk:
             o["perk"] = perk; o["amount"] = amount(k) if callable(amount) else amount
-        if gate(k):
-            o["minTao"] = gate(k)
+        threshold = max(gate(k), min_tao)
+        if pending:
+            o["prototypeMinTao"] = threshold
+            threshold = 10001  # visible, but cannot consume permanent points until the hook works
+        if threshold:
+            o["minTao"] = threshold
         nodes.append(o); prev = nid
     return prev
 
@@ -88,6 +92,51 @@ tech = [("tao_enhancement", "Tao Enhancement", "pool Tao into your body for spee
 for nid, name, what, tao, ang, r, req in tech:
     star(nid, name, f"Unlocks {name}: {what}", "techniques", 8 if nid == "soul_sanctum" else 3, ang, r, req, ability=nid, minTao=tao)
 
+# FMI — circulation improvements use already-wired native Tao modifiers, not Systemus points.
+# Five Methods of Immortality remains a training method; these voluntary perks do not replace its trials.
+line("fmi_tanden", "Tanden Foundation", "circulation", 20, 20,
+     "+10 maximum Tao.", perk="tao_max", amount=10, root="deep_breath", min_tao=201)
+line("fmi_mind", "Mind Tempering", "circulation", 21, 16,
+     "Recover 2 more Tao a minute.", perk="tao_regen", amount=2, root="fmi_tanden_3", min_tao=201)
+line("fmi_circulation", "Tao Circulation", "circulation", 22, 20,
+     "Recover 3 more Tao a minute.", perk="tao_regen", amount=3, root="fmi_mind_3", min_tao=201)
+line("fmi_body", "Body Tempering", "circulation", 23, 16,
+     "+1 max health.", [("minecraft:max_health", 1, A)], root="fmi_circulation_3", min_tao=201)
+line("fmi_soul", "Soul Tempering", "circulation", 24, 20,
+     "+15 maximum Tao.", perk="tao_max", amount=15, root="fmi_body_3", min_tao=201)
+# Directional physical vessel refinement. These use existing Minecraft attribute modifiers.
+line("vessel_landing", "Soft Landing", "vessel", 25, 12,
+     "+0.25 blocks of safe fall distance.", [("minecraft:safe_fall_distance", .25, A)], root="sturdy_vessel", min_tao=100)
+line("vessel_leap", "Spring Step", "vessel", 26, 12,
+     "+0.015 jump strength.", [("minecraft:jump_strength", .015, A)], root="light_step", min_tao=100)
+line("vessel_labor", "Patient Hand", "vessel", 27, 15,
+     "+2% block break speed.", [("minecraft:block_break_speed", .02, MB)], root="hale_vessel", min_tao=100)
+line("flow_reach", "Extended Reach", "flow", 28, 12,
+     "+0.05 blocks entity interaction range.", [("minecraft:entity_interaction_range", .05, A)], root="keen_edge", min_tao=100)
+
+# Technique-specific lines requested in #50. These are REAL grid nodes with defined perk data;
+# Claude owns implementing the engine hooks. Until then explicitly mark them as prototype effects.
+line("sense_range", "Far Sight", "techniques", 30, 15,
+     "+0.5 block Tao Sensing range. Prototype: effect hook pending.", perk="tao_sense_range", amount=.5, min_tao=100, pending=True)
+line("sense_duration", "Steady Sight", "techniques", 31, 10,
+     "+1 second Tao Sight duration. Prototype: effect hook pending.", perk="tao_sense_duration", amount=20, min_tao=100, pending=True)
+line("armor_strength", "Tao Plating", "techniques", 32, 12,
+     "+1 temporary health from Tao Armor. Prototype: effect hook pending.", perk="tao_armor_health", amount=1, root="tao_armor", min_tao=500, pending=True)
+line("armor_duration", "Tao Mantle", "techniques", 33, 12,
+     "+1 second Tao Armor duration. Prototype: effect hook pending.", perk="tao_armor_duration", amount=20, root="tao_armor", min_tao=500, pending=True)
+line("emission_range", "Far Emission", "techniques", 34, 15,
+     "+0.5 block Tao Emission range. Prototype: effect hook pending.", perk="tao_emission_range", amount=.5, root="tao_emission", min_tao=750, pending=True)
+line("emission_power", "Focused Emission", "techniques", 35, 15,
+     "+0.25 Tao Emission base damage. Prototype: effect hook pending.", perk="tao_emission_damage", amount=.25, root="tao_emission", min_tao=750, pending=True)
+line("imbuement_duration", "Lasting Imbuement", "techniques", 36, 10,
+     "+1 second Tao Imbuement duration. Prototype: effect hook pending.", perk="tao_imbuement_duration", amount=20, root="tao_imbuement", min_tao=750, pending=True)
+line("pressure_range", "Expansive Pressure", "techniques", 37, 10,
+     "+0.2 block Tao Pressure radius. Prototype: effect hook pending.", perk="tao_pressure_range", amount=.2, root="tao_pressure", min_tao=1200, pending=True)
+line("affinity_strength", "Elemental Resonance", "affinity", 39, 20,
+     "+0.5% damage with your own Tao affinity. Prototype: effect hook pending.", perk="tao_affinity_damage", amount=.005, min_tao=400, pending=True)
+line("affinity_economy", "Elemental Harmony", "affinity", 40, 20,
+     "0.5% less Tao spent on matching-affinity techniques. Prototype: effect hook pending.", perk="tao_affinity_efficiency", amount=.005, root="affinity_strength_3", min_tao=400, pending=True)
+
 # The crown: the end of the soul tree opens the Word and the Nth.
 star("open_nth", "Open the Nth", "The end of the soul tree. Your Word answers you: its powers open, and the Nth beyond.", "crown", 5, 8, 21,
      ["vessel_health_20", "spirit_tao_15", "flow_damage_20", "tao_emission"], perk="open_nth", amount=1, minTao=1000)
@@ -100,12 +149,14 @@ assert len(ids) == len(nodes)
 
 tree = {
     "_note": "SOUL TREE (Noxys, 20 Dec 2026), generated by tools/generate_soul_tree.py: edit the script, not this file. "
-             "Many tiny buffs in rays of stars around the soul; deeper stars need more maximum Tao ('minTao'). Costs are SOUL POINTS "
-             "from maximum-Tao milestones after the Systemus seal lifts. 'perk' is handled in code (tao_max, tao_regen, open_nth); "
+             "Many tiny buffs on a scrollable grid; deeper stars need more maximum Tao ('minTao'). Costs are SOUL POINTS "
+             "from maximum-Tao milestones after the Systemus seal lifts. 'perk' names a server hook; prototype-labeled hooks still need implementation.  "
              "'ability' names an ability in eternia.progress.Abilities. x = column, y = row. PROVISIONAL balance.",
     "branches": [{"id": "vessel", "name": "Vessel", "color": "#e07a5f"}, {"id": "spirit", "name": "Spirit", "color": "#4cbcb0"},
                  {"id": "flow", "name": "Flow", "color": "#ddae59"}, {"id": "techniques", "name": "Techniques", "color": "#9fd0ff"},
-                 {"id": "crown", "name": "Crown", "color": "#eac27c"}],
+                 {"id": "crown", "name": "Crown", "color": "#eac27c"},
+                 {"id":"circulation","name":"FMI Circulation","color":"#80d9c9"},
+                 {"id":"affinity","name":"Tao Affinity","color":"#c6aba0"}],
     "nodes": nodes,
 }
 out = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources", "eternia", "registry", "soul_tree.json")
