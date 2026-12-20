@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:feather",
+    "minecraft:rabbit_hide"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "technique_falling_form"
+      },
+      "minecraft:custom_name": {
+        "text": "Skill Book: Falling Form",
+        "color": "gold",
+        "italic": false
+      }
+    }
+  }
+}

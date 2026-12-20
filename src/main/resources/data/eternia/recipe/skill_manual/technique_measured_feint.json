@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:ink_sac",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "technique_measured_feint"
+      },
+      "minecraft:custom_name": {
+        "text": "Skill Book: Measured Feint",
+        "color": "gold",
+        "italic": false
+      }
+    }
+  }
+}
