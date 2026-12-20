@@ -151,4 +151,21 @@ public final class PlayerPoints {
         if (changed) dirty(p);
         return milestone;
     }
+
+    // ---- Character creation (#34): the player's soul journal, for eternia.creation. ----
+
+    /** The player's soul journal (server-authoritative). Call {@link #save} after changing it. */
+    public static CompoundTag journal(ServerPlayer p) { return d(p); }
+    public static void save(ServerPlayer p) { dirty(p); }
+
+    /** One trained rank in a body stat, earned by a background (natural, not bought with points). */
+    public static void grantRank(ServerPlayer p, int stat) {
+        var d = d(p);
+        int body = d.getIntOr("body", 0), rank = Body.rank(body, stat);
+        if (rank >= 10) return;
+        d.putInt("body", Circuits.replace(body, stat, rank + 1));
+        int nat = d.getIntOr("naturalBody", 0);
+        d.putInt("naturalBody", Circuits.replace(nat, stat, Body.rank(nat, stat) + 1));
+        dirty(p); Body.apply(p, d);
+    }
 }

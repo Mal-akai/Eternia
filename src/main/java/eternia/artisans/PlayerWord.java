@@ -29,6 +29,20 @@ public final class PlayerWord {
     /** Maximum Tao (soul capacity), which decides awakening. */
     public static int capacity(ServerPlayer p) { return Tao.max(Meditation.journal(p)); }
 
+    /**
+     * Rolls a different Word for this soul (character creation rerolls only). Keeps every Word unique in the world:
+     * the current Word and every Word held by anyone else are excluded.
+     */
+    public static String reroll(ServerPlayer p) {
+        var db = Meditation.get(p); var d = Meditation.journal(p);
+        var taken = new java.util.HashSet<>(Soul.claimed(db.players));
+        taken.add(key(p));
+        d.remove("word"); d.remove("wordKnown");
+        var s = Soul.assign(d, taken);
+        db.setDirty();
+        return s.name();
+    }
+
     /** The player's Word key without assigning one ("" if they have none yet). */
     public static String held(ServerPlayer p) { var s = Soul.read(Meditation.journal(p)); return s == null ? "" : s.name(); }
 

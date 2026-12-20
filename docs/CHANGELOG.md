@@ -1,3 +1,15 @@
+# Character creation in the White Room; Systemus on by default (branch claude/progression, #34)
+
+Author: Claude, from GOD/Noxys's choices (20 Dec 2026). PROVISIONAL kits and numbers.
+
+- **Systemus is on by default in new worlds.** `/eternia systemus dormant` turns it off for primordial tests (`return` turns it back on).
+- **The White Room:** a new soul (Systemus active) is held still and safe in an original white-water scene with a shadowed figure until it makes three wishes:
+  - **What you are:** Human (the only race for the first alpha).
+  - **A gift of power:** one of the three abilities of your hidden Word, as a weaker Systemus gift paid with Stamina. The Word is not named. **Two rerolls** (three rolls in all); each reroll gives a different hidden Word, still unique in the world.
+  - **Who you were:** Warrior, Explorer, Crafter or Scholar: starting gear, one trained rank in a matching body stat, and a skill book where it fits.
+- Choices are decided and saved once on the server (no second creation, no client-forged choices). Logging out before finishing reopens the room; death does not.
+- Launch test: reroll, creation, refused second creation, and screenshots of all five White Room steps.
+
 # Tao techniques, Tao elements, a hidden Character page before Systemus (branch claude/progression)
 
 Author: Claude, from GOD/Noxys's Tao, Nth, Magika and element rules (saved in `docs/lore/Tao_Nth_Magika_Elements.md`). PROVISIONAL balance.

@@ -38,6 +38,12 @@ public final class Pathways {
                     server.getPlayerList().broadcastSystemMessage(Component.literal("SYSTEMUS • The One has answered. A new age begins. Monarch attachment is now active.").withColor(0xffce71),false);
                     for(var player:server.getPlayerList().getPlayers()){Meditation.journal(player);Energy.sync(player);}return 1;
                 }))
+                .then(literal("dormant").requires(c->c.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).executes(c->{
+                    var db=Meditation.get(c.getSource().getServer());
+                    if(!db.systemus)return 0;
+                    db.systemus=false;db.setDirty();
+                    c.getSource().sendSuccess(()->Component.literal("Systemus is dormant in this world (primordial test mode). Existing seals stay until lifted."),true);return 1;
+                }))
                 .then(literal("shatter").executes(c->Cultivation.shatter(c.getSource().getPlayerOrException())))
                 .then(literal("sever").requires(c->c.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).then(argument("player",EntityArgument.player()).executes(c->Cultivation.sever(EntityArgument.getPlayer(c,"player"))))))
             .then(literal("cultivate").then(argument("tao",com.mojang.brigadier.arguments.IntegerArgumentType.integer(1,10000)).executes(c->Cultivation.convert(c.getSource().getPlayerOrException(),com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"tao"),false))))

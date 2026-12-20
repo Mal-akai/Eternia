@@ -25,8 +25,9 @@ final class Meditation extends SavedData {
     private final CompoundTag players;
     CompoundTag scrolls=new CompoundTag(),regions=new CompoundTag();
     boolean systemus;
-    private Meditation(){players=new CompoundTag();}
-    private Meditation(CompoundTag root,HolderLookup.Provider lookup){players=root.getCompoundOrEmpty("players");scrolls=root.getCompoundOrEmpty("scrolls");regions=root.getCompoundOrEmpty("regions");systemus=root.getBooleanOr("systemus",false);}
+    /** New worlds start with Systemus active (Noxys, 20 Dec 2026); /eternia systemus dormant turns it off for primordial tests. */
+    private Meditation(){players=new CompoundTag();systemus=true;}
+    private Meditation(CompoundTag root,HolderLookup.Provider lookup){players=root.getCompoundOrEmpty("players");scrolls=root.getCompoundOrEmpty("scrolls");regions=root.getCompoundOrEmpty("regions");systemus=root.getBooleanOr("systemus",true);}
     public CompoundTag save(CompoundTag root,HolderLookup.Provider lookup){root.put("players",players);root.put("scrolls",scrolls);root.put("regions",regions);root.putBoolean("systemus",systemus);return root;}
     static Meditation get(ServerPlayer p){
         return get(p.level().getServer());

@@ -1,0 +1,19 @@
+package eternia.creation;
+
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+
+/** Server → client: open (or refresh) the White Room with the current wish options. */
+public record CreationOpen(List<String> names, List<String> descriptions, int rerollsLeft) implements CustomPacketPayload {
+    public static final Type<CreationOpen> TYPE = new Type<>(Identifier.fromNamespaceAndPath("eternia", "creation_open"));
+    @Override public Type<CreationOpen> type() { return TYPE; }
+    private static void w(RegistryFriendlyByteBuf b, List<String> l) { b.writeVarInt(l.size()); for (String s : l) b.writeUtf(s); }
+    private static List<String> r(RegistryFriendlyByteBuf b) { int n = b.readVarInt(); var l = new ArrayList<String>(n); for (int i = 0; i < n; i++) l.add(b.readUtf()); return l; }
+    public static final StreamCodec<RegistryFriendlyByteBuf, CreationOpen> CODEC = StreamCodec.of(
+        (b, o) -> { w(b, o.names); w(b, o.descriptions); b.writeVarInt(o.rerollsLeft); },
+        b -> new CreationOpen(r(b), r(b), b.readVarInt()));
+}

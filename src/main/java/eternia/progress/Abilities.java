@@ -269,6 +269,21 @@ public final class Abilities {
                 burst(p, ParticleTypes.END_ROD, 60); sound(p, SoundEvents.BEACON_ACTIVATE, 1f, 0.6f); return true; }));
     }
 
+    // Systemus gifts (character creation, #34): every Word ability also exists as a weaker Systemus version, paid with
+    // Stamina, that a new soul can choose in the White Room without being told its Word. PROVISIONAL.
+    public static String giftId(String word, int index) { return "gift_" + word.toLowerCase(java.util.Locale.ROOT) + "_" + index; }
+
+    static {
+        for (var power : eternia.word.WordPowers.ALL.values()) {
+            var list = power.expressions();
+            for (int i = 0; i < list.size(); i++) {
+                var x = list.get(i);
+                add(new Ability(giftId(power.word(), i), x.name(), x.description() + " (Systemus gift: paid with Stamina.)",
+                    Ability.Fuel.STAMINA, Math.max(15, x.cost()), Math.max(100, x.cooldownTicks()), p -> x.cast().apply(p, false)));
+            }
+        }
+    }
+
     static ServerLevel level(ServerPlayer p) { return (ServerLevel) p.level(); }
 
     static void sound(ServerPlayer p, net.minecraft.sounds.SoundEvent s, float volume, float pitch) {

@@ -61,6 +61,16 @@ public final class Smoke {
         // Exercise the skill tree through the real server rules: points, purchases, prerequisites and abilities.
         var player = server.getPlayerList().getPlayerByName(who);
         if (player != null) {
+            // Character creation (#34): Systemus is on by default, so a new soul waits in the White Room.
+            String first = eternia.artisans.PlayerWord.key(player);
+            boolean pending = eternia.creation.Creation.pending(player);
+            boolean rerolled = eternia.creation.Creation.reroll(player);
+            String second = eternia.artisans.PlayerWord.key(player);
+            boolean made = eternia.creation.Creation.complete(player, 1, "warrior");
+            boolean again = eternia.creation.Creation.complete(player, 0, "scholar");
+            LOG.info("Eternia smoke: creation pending={} reroll={} word {} -> {} (different={}), created={}, second attempt refused={}, gift={}, owned={}",
+                pending, rerolled, first, second, !first.equals(second), made, !again,
+                eternia.artisans.PlayerPoints.journal(player).getStringOr("gift", ""), eternia.progress.Progress.owned(player));
             // Systemus seal, then the soul tree: soul points come from maximum-Tao milestones once the seal lifts.
             run(server, "eternia systemus return");
             eternia.artisans.PlayerPoints.grant(player, 500); // Physical Points for the Character allocation test

@@ -43,6 +43,7 @@ public final class Progress {
 
     public static void register(IEventBus bus) {
         Skills.register(bus);
+        eternia.creation.Creation.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Progress::network);
         NeoForge.EVENT_BUS.addListener(Progress::tick);
@@ -72,6 +73,8 @@ public final class Progress {
         var r = event.registrar("1");
         r.playToClient(ProgressSync.TYPE, ProgressSync.CODEC, (msg, ctx) -> ProgressClient.receive(msg));
         r.playToServer(ProgressAction.TYPE, ProgressAction.CODEC, Progress::action);
+        r.playToClient(eternia.creation.CreationOpen.TYPE, eternia.creation.CreationOpen.CODEC, (msg, ctx) -> eternia.creation.CreationClient.receive(msg));
+        r.playToServer(eternia.creation.CreationChoice.TYPE, eternia.creation.CreationChoice.CODEC, eternia.creation.Creation::choice);
     }
 
     private static void tick(PlayerTickEvent.Post e) {
@@ -86,6 +89,7 @@ public final class Progress {
                     autoSlot(p, "tao_sight");
                 }
             }
+            eternia.creation.Creation.tick(p);
             apply(p); eternia.word.Words.check(p); Sight.tick(p); sync(p);
         }
     }
@@ -136,6 +140,8 @@ public final class Progress {
     static List<String> skills(ServerPlayer p) {
         var out = new ArrayList<String>();
         for (String k : PlayerPoints.skills(p)) if (Abilities.ALL.containsKey(k)) out.add(k);
+        String gift = PlayerPoints.journal(p).getStringOr("gift", "");
+        if (Abilities.ALL.containsKey(gift)) out.add(gift);
         if (!PlayerPoints.sealed(p) && PlayerPoints.soulPeak(p) >= 100) out.add("tao_sight");
         return out;
     }

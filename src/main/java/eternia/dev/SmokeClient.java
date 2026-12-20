@@ -30,7 +30,16 @@ public final class SmokeClient {
         double cs = Math.min(1, Math.min((cw - 8.0) / 358, (ch - 8.0) / 230));
         double ox = cx + (cw - 358 * cs) / 2, oy = cy + (ch - 230 * cs) / 2;
         int[] vigor = eternia.progress.ProgressClient.nodeCentre("hale_vessel", cw, ch);
-        switch (step++) {
+        int s = step++;
+        // The White Room, in preview (the server already made this test character): each of its five steps.
+        if (s < 5) {
+            if (s == 0) eternia.creation.WhiteRoomScreen.preview(0, -1, -1);
+            else eternia.creation.WhiteRoomScreen.preview(s, s >= 2 ? 1 : -1, s >= 3 ? 0 : -1);
+            log(mc, "00-white-room-" + s);
+            return;
+        }
+        if (s == 5) { mc.gui.setScreen(null); }
+        switch (s - 5) {
             case 0 -> log(mc, "01-world");
             case 1 -> { key(mc, InputConstants.KEY_J); log(mc, "02-codex-character"); }
             // Allocate a Physical Point on the right arm through the real UI, then save it to the server.
