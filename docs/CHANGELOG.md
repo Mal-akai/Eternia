@@ -1,3 +1,7 @@
+# Dragonkind field atlas — original brass-bound journal (aristotle/dragon-field-atlas)
+- Replaced missing-image layout with responsive two-page field/brood index, original pixel seals, complete paginated text, visible close/navigation controls and SDL left-click/key constants. Preserves book item recognition and existing guide entry IDs.
+- Corrected inaccurate Curios instructions, clarified physical age vs soul capacity and current spawn-pool restrictions; no claim that the future realm ecology is live. Tested 28 entry IDs and pagination geometry at 320x180, 427x240, 480x270, 640x360 and 960x540; real book-use/GUI playtest pending.
+
 # Skill tree, abilities, and the J key fix (branch claude/progression)
 
 Author: Claude. All costs, cooldowns and strengths are **provisional balance**.
