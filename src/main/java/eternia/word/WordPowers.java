@@ -35,6 +35,8 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 public final class WordPowers {
     private WordPowers() {}
     public static final Map<String, WordPower> ALL = new LinkedHashMap<>();
+    /** REFLECT: player → {until (game time), percent}. */
+    static final Map<UUID, long[]> REFLECTING = new HashMap<>();
 
     private static void add(String word, String trueSoul, String enlightened, int cost, int cooldownSeconds, WordPower.Cast cast) {
         ALL.put(word, new WordPower(word, trueSoul, enlightened, cost, cooldownSeconds * 20, cast));
@@ -187,9 +189,6 @@ public final class WordPowers {
             return true;
         });
     }
-
-    // REFLECT: player → {until (game time), percent}.
-    static final Map<UUID, long[]> REFLECTING = new HashMap<>();
 
     static void reflect(LivingIncomingDamageEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
