@@ -53,7 +53,7 @@ final class SkillsPanel extends Screen {
         var rows = rows();
         g.text(font, "S K I L L S", 10, 6, GOLD, true);
         String hint = "Select a skill, then click a key slot. Right-click a slot to clear it.";
-        g.text(font, hint, width - 10 - font.width(hint), 6, MUTED, false);
+        if (font.width(hint) + font.width("S K I L L S") + 30 < width) g.text(font, hint, width - 10 - font.width(hint), 6, MUTED, false);
         // Skill list, grouped.
         int lw = listW(), y = TOP - scroll, bottom = slotsY() - 16;
         g.fill(8, TOP - 2, 8 + lw + 4, bottom + 2, PANEL);
@@ -88,7 +88,7 @@ final class SkillsPanel extends Screen {
             g.text(font, key >= 0 ? "On key: " + TreeScreen.keyName(key) : "Not on a key yet", dx, ty, key >= 0 ? GOLD : MUTED, false);
         } else if (selected != null && selected.startsWith("word:")) {
             g.textWithWordWrap(font, Component.literal(selected.substring(5) + ": a power of your Word. Use it with the Word key and switch with Next Word ability; read it in Soul."), dx, TOP + 2, dw, CREAM, false);
-        } else g.textWithWordWrap(font, Component.literal("Choose a skill on the left to see what it does."), dx, TOP + 2, dw, MUTED, false);
+        } else g.textWithWordWrap(font, Component.literal("Choose a skill on the left to see what it does, then click a key slot below to put it there. Right-click a slot to clear it. Keys are changed in Options > Controls > Key Binds > Eternia."), dx, TOP + 2, dw, MUTED, false);
         // Key slots.
         g.text(font, "Loadout", 10, slotsY() - 11, GOLD, false);
         for (int i = 0; i < Progress.SLOTS; i++) {
@@ -102,7 +102,7 @@ final class SkillsPanel extends Screen {
             g.text(font, TreeScreen.keyName(i) + ": " + (slotted == null ? "empty" : slotted.name()), x + 22, sy + 7, slotted == null ? MUTED : CREAM, false);
         }
         String keys = "Change keys: Options > Controls > Key Binds > Eternia";
-        g.text(font, keys, width - 10 - font.width(keys), slotsY() - 11, MUTED, false);
+        if (font.width(keys) + font.width("Loadout") + 30 < width) g.text(font, keys, width - 10 - font.width(keys), slotsY() - 11, MUTED, false);
         super.extractRenderState(g, mx, my, dt);
     }
 
