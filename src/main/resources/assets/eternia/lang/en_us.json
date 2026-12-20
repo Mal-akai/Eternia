@@ -25,5 +25,6 @@
  "attribute.eternia.dodge": "Dodge",
  "attribute.eternia.crit_chance": "Crit Chance",
  "attribute.eternia.crit_damage": "Crit Damage",
- "key.category.eternia.main": "Eternia"
+ "key.category.eternia.main": "Eternia",
+ "key.eternia.word": "Speak your Word"
 }

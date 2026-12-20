@@ -64,10 +64,24 @@ final class Soul {
         // Unknown saved keys stay intact. Never silently change a soul because a data entry disappeared.
         return BY_NAME.getOrDefault(d.getStringOr("word","").toUpperCase(Locale.ROOT),UNKNOWN);
     }
-    static Soul assign(CompoundTag d){
+    static Soul assign(CompoundTag d){return assign(d,Set.of());}
+    /**
+     * Rolls a Word for a new soul. Every Word has one owner per world (Noxys, 20 Dec 2026): Words already held by
+     * someone in {@code taken} are skipped. If every rollable Word is held, a held one is reused and logged.
+     */
+    static Soul assign(CompoundTag d,Set<String> taken){
         var old=read(d);if(old!=null)return old;
-        var s=ROLLABLE[java.util.concurrent.ThreadLocalRandom.current().nextInt(ROLLABLE.length)];
+        var free=Arrays.stream(ROLLABLE).filter(s->!taken.contains(s.name())).toArray(Soul[]::new);
+        if(free.length==0)org.slf4j.LoggerFactory.getLogger("Eternia").warn("Every rollable Word is already held; reusing one. Add more verbs to the roll pool.");
+        var from=free.length>0?free:ROLLABLE;
+        var s=from[java.util.concurrent.ThreadLocalRandom.current().nextInt(from.length)];
         d.putString("word",s.name());return s;
+    }
+    /** Words held by any soul in this world's journal. */
+    static Set<String> claimed(CompoundTag players){
+        var out=new HashSet<String>();
+        for(String k:players.keySet()){String w=players.getCompoundOrEmpty(k).getStringOr("word","");if(!w.isBlank())out.add(w.toUpperCase(Locale.ROOT));}
+        return out;
     }
     static Soul reroll(Soul previous){
         var list=Arrays.stream(ROLLABLE).filter(s->s!=previous).toArray(Soul[]::new);

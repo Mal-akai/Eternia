@@ -23,7 +23,27 @@ final class SoulPanel extends Screen {
         g.text(font, CharacterPanel.monarch() ? "Monarch: your soul is attached to Magika workers." : "Native: your soul grows through its own Tao and Word.", x, y, Codex.CREAM, false);
         y += 18;
         g.text(font, "Word", x, y, Codex.GOLD, true); y += 13;
-        g.text(font, "Your Word is hidden until it awakens.", x, y, 0xff5b6872, false);
+        var s = eternia.progress.ProgressClient.snapshot();
+        int cap = CharacterPanel.taoMax();
+        if (s.word().isEmpty()) {
+            y = g.textWithWordWrap(font, Component.literal("Your Word is hidden. It awakens when your soul holds "
+                + eternia.word.Words.TRUE_SOUL + " Tao (now " + cap + "). Slay, absorb and grow."), x, y, w, 0xff8a9aa6, false) + 4;
+            int need = eternia.word.Words.TRUE_SOUL;
+            g.fill(x, y, x + w, y + 3, 0xff1a2732);
+            g.fill(x, y, x + (int) ((long) w * Math.min(cap, need) / need), y + 3, 0xffeac27c);
+            return;
+        }
+        var power = eternia.word.WordPowers.ALL.get(s.word());
+        g.text(font, s.word(), x, y, Codex.GOLD, true);
+        String stage = eternia.word.Words.STAGES[Math.clamp(s.wordStage(), 0, 2)];
+        g.text(font, stage, x + font.width(s.word()) + 8, y, Codex.CREAM, false);
+        y += 13;
+        if (power == null) { g.text(font, "This Word has no power yet.", x, y, Codex.MUTED, false); return; }
+        String key = net.minecraft.client.KeyMapping.get("key.eternia.word") == null ? "?" : net.minecraft.client.KeyMapping.get("key.eternia.word").getTranslatedKeyMessage().getString();
+        y = g.textWithWordWrap(font, Component.literal("True Soul: " + power.trueSoul()), x, y, w, Codex.CREAM, false) + 2;
+        boolean en = s.wordStage() >= 2;
+        y = g.textWithWordWrap(font, Component.literal("Enlightened: " + power.enlightened() + (en ? "" : "  (at " + eternia.word.Words.ENLIGHTENED + " Tao)")), x, y, w, en ? Codex.CREAM : 0xff5b6872, false) + 2;
+        g.text(font, "Speak it: " + key + "  ·  " + (en ? power.cost() * 3 / 2 : power.cost()) + " Tao  ·  recharge " + power.cooldownTicks() / 20 + "s", x, y, 0xff9fd0ff, false);
     }
 
     private int pool(GuiGraphicsExtractor g, int x, int y, int w, String name, String about, int n, int max, int color) {

@@ -65,6 +65,15 @@ public final class Smoke {
             for (String node : new String[]{"vigor_1", "swift_feet", "passing_step", "heavy_hand", "warpath"})
                 eternia.progress.Progress.smokeBuy(player, node);
             LOG.info("Eternia smoke: skill tree nodes {} , {} points left", eternia.artisans.PlayerPoints.nodes(player), eternia.artisans.PlayerPoints.free(player));
+            // Word: the rolled Word, then every verb power once (both forms) so each code path runs.
+            LOG.info("Eternia smoke: rolled Word {} (stage {}, capacity {})", eternia.artisans.PlayerWord.key(player), eternia.artisans.PlayerWord.stage(player), eternia.artisans.PlayerWord.capacity(player));
+            int worked = 0;
+            for (var power : eternia.word.WordPowers.ALL.values())
+                for (boolean en : new boolean[]{false, true}) {
+                    try { power.cast().apply(player, en); worked++; }
+                    catch (Exception ex) { LOG.error("Eternia smoke: Word power {} failed", power.word(), ex); }
+                }
+            LOG.info("Eternia smoke: ran {} Word power casts without errors out of {}", worked, eternia.word.WordPowers.ALL.size() * 2);
         }
         LOG.info("Eternia smoke: placed creatures in front of {}", who);
     }

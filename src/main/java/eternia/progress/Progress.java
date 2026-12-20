@@ -48,6 +48,7 @@ public final class Progress {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { apply(p); sync(p); } });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> COOLDOWNS.remove(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener(Progress::commands);
+        eternia.word.Words.register();
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) ProgressClient.install(bus);
     }
 
@@ -73,7 +74,7 @@ public final class Progress {
     }
 
     private static void tick(PlayerTickEvent.Post e) {
-        if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) { apply(p); sync(p); }
+        if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) { apply(p); eternia.word.Words.check(p); sync(p); }
     }
 
     private static void action(ProgressAction a, IPayloadContext ctx) {
@@ -82,6 +83,7 @@ public final class Progress {
             case ProgressAction.BUY -> buy(p, a.id());
             case ProgressAction.CAST -> cast(p, a.slot());
             case ProgressAction.ASSIGN -> assign(p, a.id(), a.slot());
+            case ProgressAction.WORD -> eternia.word.Words.speak(p);
             default -> {}
         }
         sync(p);
@@ -195,8 +197,10 @@ public final class Progress {
             left.add(cd == null ? 0 : (int) Math.max(0, cd[0] - now));
             total.add(cd == null ? 0 : (int) cd[1]);
         }
+        int[] wordCd = eternia.word.Words.cooldown(p);
         PacketDistributor.sendToPlayer(p, new ProgressSync(PlayerPoints.free(p), PlayerPoints.nodes(p), slots, left, total,
-            PlayerPoints.stamina(p), PlayerPoints.mana(p), eternia.life.Souls.of(p).current(), PlayerPoints.monarch(p)));
+            PlayerPoints.stamina(p), PlayerPoints.mana(p), eternia.life.Souls.of(p).current(), PlayerPoints.monarch(p),
+            eternia.word.Words.revealed(p), eternia.artisans.PlayerWord.stage(p), wordCd[0], wordCd[1]));
     }
 
     /** Called by the core when training earns points, to show the player the loop working. */
