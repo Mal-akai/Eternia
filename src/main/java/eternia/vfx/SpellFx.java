@@ -1,0 +1,78 @@
+package eternia.vfx;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * A rendered spell effect (anime-style cast visuals, Noxys 20 Dec): a short-lived, untouchable entity the client draws
+ * as solid glowing geometry (magic circles, energy spheres, shockwave rings, pillars, beams, flashes) instead of
+ * particles. Never saved; removes itself when its life ends.
+ */
+public class SpellFx extends Entity {
+    public static final int CIRCLE = 0, SPHERE = 1, RING = 2, PILLAR = 3, BEAM = 4, FLASH = 5, DOME = 6;
+
+    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, "eternia");
+    public static final DeferredHolder<EntityType<?>, EntityType<SpellFx>> TYPE = ENTITIES.register("spell_fx", () ->
+        EntityType.Builder.<SpellFx>of(SpellFx::new, MobCategory.MISC).sized(0.2f, 0.2f).noSave().fireImmune().clientTrackingRange(10).updateInterval(20)
+            .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("eternia", "spell_fx"))));
+
+    static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(SpellFx.class, EntityDataSerializers.INT);
+    static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(SpellFx.class, EntityDataSerializers.INT);
+    static final EntityDataAccessor<Integer> LIFE = SynchedEntityData.defineId(SpellFx.class, EntityDataSerializers.INT);
+    static final EntityDataAccessor<Float> SIZE = SynchedEntityData.defineId(SpellFx.class, EntityDataSerializers.FLOAT);
+    static final EntityDataAccessor<Float> LENGTH = SynchedEntityData.defineId(SpellFx.class, EntityDataSerializers.FLOAT);
+
+    public SpellFx(EntityType<? extends SpellFx> type, Level level) { super(type, level); noPhysics = true; setNoGravity(true); }
+
+    public static void register(IEventBus bus) { ENTITIES.register(bus); }
+
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { b.define(KIND, 0); b.define(COLOR, 0xffffffff); b.define(LIFE, 20); b.define(SIZE, 1f); b.define(LENGTH, 0f); }
+
+    public int kind() { return entityData.get(KIND); }
+    public int color() { return entityData.get(COLOR); }
+    public int life() { return entityData.get(LIFE); }
+    public float size() { return entityData.get(SIZE); }
+    public float length() { return entityData.get(LENGTH); }
+
+    /** Spawns one effect. {@code dir} (may be null) aims beams; {@code length} is the beam length. */
+    public static void spawn(ServerLevel level, Vec3 at, int kind, int rgb, float size, int life, Vec3 dir, float length) {
+        var fx = new SpellFx(TYPE.get(), level);
+        fx.setPos(at.x, at.y, at.z);
+        fx.entityData.set(KIND, kind);
+        fx.entityData.set(COLOR, 0xff000000 | rgb);
+        fx.entityData.set(SIZE, size);
+        fx.entityData.set(LIFE, life);
+        fx.entityData.set(LENGTH, length);
+        if (dir != null && dir.lengthSqr() > 1e-6) {
+            Vec3 d = dir.normalize();
+            fx.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
+            fx.setXRot((float) Math.toDegrees(-Math.asin(d.y)));
+        }
+        level.addFreshEntity(fx);
+    }
+
+    @Override public void tick() {
+        super.tick();
+        if (!level().isClientSide() && tickCount > life() + 2) discard();
+    }
+
+    @Override public boolean hurtServer(ServerLevel level, DamageSource source, float amount) { return false; }
+    @Override public boolean isPickable() { return false; }
+    @Override public boolean isPushable() { return false; }
+    @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) { }
+    @Override protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) { }
+}
