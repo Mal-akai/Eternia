@@ -25,6 +25,9 @@ public final class Codex extends Screen implements CharacterPanel.Host {
     /** Where the active panel is drawn: panels add this to tooltip positions (tooltips draw in screen space). */
     public static int originX, originY;
 
+    static final String VERSION = "V" + net.neoforged.fml.ModList.get().getModContainerById("eternia")
+        .map(c -> c.getModInfo().getVersion().toString()).orElse("?");
+
     private int section;
     private final Screen[] panels = new Screen[NAMES.length];
 
@@ -83,6 +86,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
         g.fill(MARGIN - 1, MARGIN - 1, width - MARGIN + 1, height - MARGIN + 1, NIGHT);
         stars(g);
         g.text(font, "E T E R N I A   ·   C O D E X", MARGIN + 8, MARGIN + 8, GOLD, true);
+        g.text(font, VERSION, width - MARGIN - 6 - font.width(VERSION), height - MARGIN - 11, 0xff4b5862, false);
         String sub = HINTS[section];
         g.text(font, sub, width - MARGIN - 8 - font.width(sub), MARGIN + 8, MUTED, false);
         g.horizontalLine(MARGIN + 4, width - MARGIN - 5, MARGIN + HEADER - 4, 0xff3d3424);

@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+# One number per build, counting up: the JAR is Eternia_V0.11.<number>.jar.
+env:
+  ETERNIA_BUILD: ${{ github.run_number }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -72,3 +76,25 @@ jobs:
             run/crash-reports/
             run/logs/latest.log
           if-no-files-found: ignore
+
+  release:
+    # A build that passed everything becomes a downloadable plain .jar on the Releases page.
+    needs: [build, smoke]
+    if: github.event_name == 'push' && github.ref != 'refs/heads/ci-screens'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Eternia-jar
+      - name: Publish test build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jar=$(ls Eternia_V*.jar | head -1)
+          branch="${GITHUB_REF_NAME}"
+          gh release create "build-${ETERNIA_BUILD}" "$jar" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Eternia V0.11.${ETERNIA_BUILD} (${branch})" \
+            --notes "Test build ${ETERNIA_BUILD} from branch ${branch}, commit ${GITHUB_SHA::7}. Passed the build, the tests and the server and client launch tests. Download the .jar below and put it in your mods folder."
+
