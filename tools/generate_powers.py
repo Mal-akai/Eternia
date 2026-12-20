@@ -412,6 +412,13 @@ for w in words:
         if n not in w['nativeAbilities']: w['nativeAbilities'] = [n] + [x for x in w['nativeAbilities'] if x != n]
         if not w['primaryNative']: w['primaryNative'] = n
         w['rollable'] = True
+for w in words:  # any rollable Word needs a native expression of its affinity (registry rule)
+    if w['rollable'] and not w['primaryNative']:
+        if w['affinity'] in NATIVE and w['status'] == 'prototype':
+            n = NATIVE[w['affinity']]
+            if n not in w['nativeAbilities']: w['nativeAbilities'] = [n] + w['nativeAbilities']
+            w['primaryNative'] = n
+        else: w['rollable'] = False
 nid = max(w['id'] for w in words) + 1
 for word, (meaning, aff, dom) in NEW.items():
     if word in keys: continue

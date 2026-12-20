@@ -1728,8 +1728,10 @@
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
   },
   {
     "id": 1061,
@@ -1744,8 +1746,10 @@
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
   },
   {
     "id": 1062,
@@ -1760,8 +1764,10 @@
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_lamp"
+    ],
+    "primaryNative": "native_lamp"
   },
   {
     "id": 1063,
@@ -1776,8 +1782,10 @@
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
   },
   {
     "id": 1064,
@@ -1792,8 +1800,10 @@
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_tide"
+    ],
+    "primaryNative": "native_tide"
   },
   {
     "id": 1065,
@@ -1808,8 +1818,10 @@
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
   },
   {
     "id": 1066,
@@ -1824,8 +1836,10 @@
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
   },
   {
     "id": 1067,
@@ -1840,8 +1854,10 @@
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
   },
   {
     "id": 1068,
@@ -1856,8 +1872,10 @@
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_chord"
+    ],
+    "primaryNative": "native_chord"
   },
   {
     "id": 1069,
@@ -1872,8 +1890,10 @@
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
   },
   {
     "id": 1070,
