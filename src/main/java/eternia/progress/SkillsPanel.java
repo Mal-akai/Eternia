@@ -23,18 +23,31 @@ final class SkillsPanel extends Screen {
 
     record Row(String group, String id, String name) {}
 
-    /** Every skill the player has, by source. Word abilities are listed (used with the Word key), not slotted. */
+    /**
+     * Every skill the player has, grouped by what it runs on (Noxys: physical skills use Stamina, magical and
+     * elemental skills use Mana, soul skills use Tao). Word powers are listed apart (used with the Word key).
+     */
     static List<Row> rows() {
         var s = ProgressClient.state;
+        var ids = new ArrayList<String>(s.skills());
+        for (String n : s.nodes()) { var node = TreeData.NODES.get(n); if (node != null && node.ability() != null && !ids.contains(node.ability())) ids.add(node.ability()); }
         var out = new ArrayList<Row>();
-        for (String id : s.skills()) if (id.startsWith("gift_")) add(out, "Systemus gift", id);
-        for (String id : s.skills()) if (!id.startsWith("gift_") && !id.equals("tao_sight")) add(out, "Universal Skills", id);
-        if (s.skills().contains("tao_sight")) add(out, "Soul", "tao_sight");
-        for (String n : s.nodes()) { var node = TreeData.NODES.get(n); if (node != null && node.ability() != null) add(out, "Soul", node.ability()); }
+        for (var fuel : Ability.Fuel.values()) {
+            String group = switch (fuel) { case STAMINA -> "Physical (Stamina)"; case MANA -> "Magical (Mana)"; case TAO -> "Soul (Tao)"; };
+            for (String id : ids) { var a = Abilities.ALL.get(id); if (a != null && a.fuel() == fuel) add(out, group, id); }
+        }
         var kit = eternia.word.WordPowers.ALL.get(s.word());
         if (kit != null && s.wordStage() > 0)
             for (var x : kit.usable(s.wordStage())) out.add(new Row("Word: " + s.word(), "word:" + x.name(), x.name()));
         return out;
+    }
+
+    /** Where a skill came from, for its details. */
+    static String source(String id) {
+        if (id.startsWith("gift_")) return "Systemus gift from the White Room";
+        if (id.equals("tao_sight")) return "Your soul (100 Tao)";
+        for (var n : TreeData.NODES.values()) if (id.equals(n.ability())) return "Soul Tree: " + n.name();
+        return "Learned from a skill book (Universal Skill)";
     }
 
     static void add(List<Row> out, String group, String id) {
@@ -66,6 +79,8 @@ final class SkillsPanel extends Screen {
             if (on || hover) g.fill(10, y, 10 + lw, y + ROW - 1, on ? 0xff3b2f17 : 0xff16212b);
             if (!r.id().startsWith("word:") && !AbilityIcons.draw(g, r.id(), 12, y + 1, 16)) g.text(font, "✦", 16, y + 5, GOLD, false);
             int key = s.slots().indexOf(r.id());
+            int fuelColor = r.id().startsWith("word:") ? GOLD : switch (Abilities.ALL.get(r.id()).fuel()) { case STAMINA -> 0xffddae59; case MANA -> 0xff8aa6ff; case TAO -> 0xff4cbcb0; };
+            g.fill(10, y + 2, 11, y + ROW - 3, fuelColor);
             g.text(font, r.name(), 32, y + 5, on ? GOLD : CREAM, false);
             if (key >= 0) { String k = TreeScreen.keyName(key); g.text(font, k, 10 + lw - 4 - font.width(k), y + 5, GOLD, false); }
             if (r.id().startsWith("word:")) { String k = "Word"; g.text(font, k, 10 + lw - 4 - font.width(k), y + 5, 0xff8a7a50, false); }
@@ -84,6 +99,7 @@ final class SkillsPanel extends Screen {
             String fuel = a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase();
             g.text(font, "Cost: " + a.cost() + " " + fuel, dx, ty, SKY, false); ty += 11;
             g.text(font, "Recharge: " + a.cooldownTicks() / 20 + " s", dx, ty, SKY, false); ty += 11;
+            ty = g.textWithWordWrap(font, Component.literal("From: " + source(a.id())), dx, ty, dw, MUTED, false) + 2;
             int key = s.slots().indexOf(a.id());
             g.text(font, key >= 0 ? "On key: " + TreeScreen.keyName(key) : "Not on a key yet", dx, ty, key >= 0 ? GOLD : MUTED, false);
         } else if (selected != null && selected.startsWith("word:")) {

@@ -48,9 +48,7 @@ public final class ProgressClient {
 
     /** Launch-test helper: centre of a tree node, in the panel's own coordinates for a panel of w x h. */
     public static int[] nodeCentre(String id, int w, int h) {
-        var n = TreeData.NODES.get(id);
-        int cw = Math.max(TreeScreen.NODE + 8, (w - 60) / Math.max(1, TreeData.columns)), ch = Math.max(TreeScreen.NODE + 10, (h - 100) / Math.max(1, TreeData.rows));
-        return new int[]{30 + n.x() * cw + (cw - TreeScreen.NODE) / 2 + TreeScreen.NODE / 2, 44 + n.y() * ch + (ch - TreeScreen.NODE) / 2 + TreeScreen.NODE / 2};
+        return TreeScreen.centre(id, w, h);
     }
 
     /** Launch-test view of what the client was told it owns. */

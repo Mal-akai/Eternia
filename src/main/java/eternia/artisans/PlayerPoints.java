@@ -85,10 +85,10 @@ public final class PlayerPoints {
     /** The soul's own maximum (milestones use this, not perk bonuses). */
     public static int taoBase(ServerPlayer p) { return Tao.max(d(p)); }
 
-    /** Soul points earned by a maximum Tao: 2 per 100 up to 1,000, then 2 per 250. PROVISIONAL. */
+    /** Soul points earned by a maximum Tao: 5 per 100 up to 1,000, then 5 per 250. PROVISIONAL. */
     public static int soulPointsFor(int max) {
         if (max < 100) return 0;
-        return 2 * (Math.min(max, 1000) / 100) + 2 * (Math.max(0, max - 1000) / 250);
+        return 5 * (Math.min(max, 1000) / 100) + 5 * (Math.max(0, max - 1000) / 250);
     }
 
     /** Highest unsealed maximum ever reached (points are not lost when Tao is). Updated by {@link #soulTick}. */

@@ -273,13 +273,17 @@ public final class Abilities {
     // Stamina, that a new soul can choose in the White Room without being told its Word. PROVISIONAL.
     public static String giftId(String word, int index) { return "gift_" + word.toLowerCase(java.util.Locale.ROOT) + "_" + index; }
 
+    /** Words whose gifts are bodily (strength, endurance, speed): paid with Stamina. Every other gift is magical: Mana. */
+    static final java.util.Set<String> PHYSICAL_WORDS = java.util.Set.of("SEVER", "ENDURE", "TEMPER", "HASTEN", "RELEASE", "SPLIT", "FORTIFY");
+
     static {
         for (var power : eternia.word.WordPowers.ALL.values()) {
             var list = power.expressions();
             for (int i = 0; i < list.size(); i++) {
                 var x = list.get(i);
-                add(new Ability(giftId(power.word(), i), x.name(), x.description() + " (Systemus gift: paid with Stamina.)",
-                    Ability.Fuel.STAMINA, Math.max(15, x.cost()), Math.max(100, x.cooldownTicks()), p -> x.cast().apply(p, false)));
+                boolean body = PHYSICAL_WORDS.contains(power.word());
+                add(new Ability(giftId(power.word(), i), x.name(), x.description() + (body ? " (Systemus gift: physical, paid with Stamina.)" : " (Systemus gift: magical, paid with Mana.)"),
+                    body ? Ability.Fuel.STAMINA : Ability.Fuel.MANA, Math.max(10, x.cost()), Math.max(100, x.cooldownTicks()), p -> x.cast().apply(p, false)));
             }
         }
     }

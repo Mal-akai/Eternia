@@ -118,6 +118,11 @@ public final class Progress {
         if (PlayerPoints.soulPeak(p) < node.minTao()) { p.sendOverlayMessage(Component.literal("Your soul must hold " + node.minTao() + " Tao first")); return; }
         if (!PlayerPoints.buySoul(p, id, node.cost())) { p.sendOverlayMessage(Component.literal("Not enough soul points (" + node.cost() + " needed)")); return; }
         p.sendOverlayMessage(Component.literal("Learned " + node.name()).withColor(0xffeac27c));
+        // A small chime and a mote of light: the star lit up (#49). Higher stars ring higher.
+        var level = (net.minecraft.server.level.ServerLevel) p.level();
+        level.playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, net.minecraft.sounds.SoundSource.PLAYERS,
+            0.8f, 0.9f + Math.min(0.9f, PlayerPoints.soulNodes(p).size() * 0.01f));
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, p.getX(), p.getY() + 1.2, p.getZ(), 6, 0.3, 0.4, 0.3, 0.02);
         if (node.ability() != null) {
             var slots = new ArrayList<>(p.getData(SLOTTED));
             int empty = slots.indexOf("");
@@ -183,16 +188,16 @@ public final class Progress {
         long now = p.level().getGameTime();
         var mine = COOLDOWNS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
         long[] cd = mine.get(ability.id());
-        if (cd != null && cd[0] > now) return;
+        if (cd != null && cd[0] > now) { p.sendOverlayMessage(Component.literal(ability.name() + " is recharging (" + ((cd[0] - now) / 20 + 1) + "s)")); return; }
         if (!canPay(p, ability)) {
             p.sendOverlayMessage(Component.literal(switch (ability.fuel()) {
                 case STAMINA -> "Not enough Stamina";
-                case MANA -> PlayerPoints.monarch(p) ? "Not enough Mana" : "Magika needs the Monarch path";
+                case MANA -> "Not enough Mana";
                 case TAO -> "Not enough Tao";
             }));
             return;
         }
-        if (!ability.cast().apply(p)) return;
+        if (!ability.cast().apply(p)) { p.sendOverlayMessage(Component.literal(ability.name() + ": nothing to use it on (look at a target)")); return; }
         pay(p, ability);
         mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
         AbilityVfx.play(p, ability.id());

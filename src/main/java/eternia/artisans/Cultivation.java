@@ -51,9 +51,12 @@ final class Cultivation {
     static int fusedFree(CompoundTag d){return Math.max(0,fused(d)-Math.max(0,physicalSpent(d)-naturalSpent(d)));}
     // A rank comes from a single source. Partial natural/fused balances cannot be combined.
     static int freeRanks(CompoundTag d){return naturalFree(d)/RANK_COST+fusedFree(d)/RANK_COST;}
-    static int staminaMax(CompoundTag d){return Math.min(100000,40+natural(d)+fused(d));}
+    /** Systemus assistance (#42/#45): while it seals a soul it also supplies a base Stamina and Mana pool, so a new
+     *  character can use skills from the first day. PROVISIONAL sizes. Lost with the seal (ascension). */
+    static final int ASSIST_STAMINA=60, ASSIST_MANA=60;
+    static int staminaMax(CompoundTag d){return Math.min(100000,40+natural(d)+fused(d)+(Tao.sealed(d)?ASSIST_STAMINA:0));}
     static int stamina(CompoundTag d){return Math.clamp(d.getIntOr("stamina",0),0,staminaMax(d));}
-    static int manaMax(CompoundTag d){return workers(d);}
+    static int manaMax(CompoundTag d){return workers(d)+(Tao.sealed(d)?ASSIST_MANA:0);}
     static int mana(CompoundTag d){return Math.clamp(d.getIntOr("manaBalance",0),0,manaMax(d));}
     static boolean init(CompoundTag d){
         if(d.getIntOr("cultivationVersion",0)==1)return false;
@@ -156,6 +159,8 @@ final class Cultivation {
         if(mobile){if(stamina(d)>=2)train(p,d,2);else p.setSprinting(false);}
         else if(Meditation.clock(p)-d.getLongOr("lastExertion",0L)>=40&&p.getFoodData().getFoodLevel()>0)
             d.putInt("stamina",Math.min(staminaMax(d),stamina(d)+3));
+        // Systemus-assisted Mana refills slowly on its own (Monarch workers refine their own share below).
+        if(Tao.sealed(d)&&mana(d)<manaMax(d)&&p.tickCount%20==0)d.putInt("manaBalance",Math.min(manaMax(d),mana(d)+2));
         if(monarch(d)&&Tao.max(d)>50&&p.tickCount%(1200>>aptitude(d))==0)convert(d,1);
         if(monarch(d)&&mana(d)<manaMax(d)&&Tao.current(d)>0&&p.tickCount%(aptitude(d)==0?160:aptitude(d)==1?100:60)==0){
             // Existing workers refine SEPARATE spendable fuel from current Tao; no new workers
