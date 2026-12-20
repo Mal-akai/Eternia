@@ -45,7 +45,9 @@ public final class WhiteRoom {
     static void register() {
         NeoForge.EVENT_BUS.addListener(WhiteRoom::playerTick);
         NeoForge.EVENT_BUS.addListener(WhiteRoom::levelTick);
-        NeoForge.EVENT_BUS.addListener((BlockEvent.BreakEvent e) -> { if (in(e.getPlayer()) && !e.getPlayer().isCreative()) e.setCanceled(true); });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.block.BreakBlockEvent e) -> {
+            if (e.getLevel() instanceof ServerLevel level && level.dimension().equals(DIMENSION)) e.setCanceled(true);
+        });
         NeoForge.EVENT_BUS.addListener((BlockEvent.EntityPlaceEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && in(p) && !p.isCreative()) e.setCanceled(true); });
     }
 
@@ -86,10 +88,10 @@ public final class WhiteRoom {
             + ", figure head " + room.getBlockState(FIGURE.above(4)).getBlock().getDescriptionId();
     }
 
-    /** Builds the shadowed figure (black stone, a little taller than a person) if it is not there yet. */
+    /** Builds the shadowed figure (obsidian, a little taller than a person) if it is not there yet. */
     static void figure(ServerLevel room) {
-        var black = Blocks.BLACK_CONCRETE.defaultBlockState();
-        if (room.getBlockState(FIGURE.above(4)).is(Blocks.BLACK_CONCRETE)) return;
+        var black = Blocks.OBSIDIAN.defaultBlockState();
+        if (room.getBlockState(FIGURE.above(4)).is(Blocks.OBSIDIAN)) return;
         int[][] shape = {{-1, 0}, {1, 0}, {-1, 1}, {1, 1}, {-1, 2}, {0, 2}, {1, 2}, {-1, 3}, {0, 3}, {1, 3}, {-2, 2}, {2, 2}, {-2, 3}, {2, 3}, {0, 4}};
         for (int[] s : shape) room.setBlock(FIGURE.offset(s[0], s[1], 0), black, 3);
     }
