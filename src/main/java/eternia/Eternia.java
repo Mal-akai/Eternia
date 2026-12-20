@@ -18,6 +18,7 @@ public final class Eternia {
         eternia.forging.Forging.register(bus);
         eternia.artisans.Daps.install();
         eternia.dev.Smoke.install();
+        eternia.dev.LegendaryProfiles.install();
         NeoForge.EVENT_BUS.addListener(eternia.artisans.Pathways::register);
         NeoForge.EVENT_BUS.addListener(eternia.item.ItemEssence::commands);
     }

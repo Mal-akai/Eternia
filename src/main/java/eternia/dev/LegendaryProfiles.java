@@ -1,0 +1,417 @@
+package eternia.dev;
+
+import com.google.gson.JsonObject;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
+import eternia.artisans.PlayerPoints;
+import eternia.life.SoulView;
+import eternia.life.Souls;
+import eternia.power.Vfx;
+import eternia.progress.Abilities;
+import eternia.vfx.SpellFx;
+import eternia.word.SpecPowers;
+import eternia.word.WordPower;
+import eternia.word.WordPowers;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permissions;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import static net.minecraft.commands.Commands.*;
+
+/**
+ * Server-authorized historical-character playtest profiles. These are NOT ordinary Word grants or saved characters.
+ * Each command checks the existing gamemaster permission. Sessions are self-only, in memory and end on logout.
+ * All named skills are first-pass playable interpretations, not declarations of new canon.
+ */
+public final class LegendaryProfiles {
+    private LegendaryProfiles() {}
+    private record Move(String id, String name, String profile, JsonObject data, WordPower.Cast cast) {}
+    private record Group(String name, List<Move> moves) {}
+    private record Profile(String id, String name, String word, String canon, List<Group> groups) {}
+    private static final Map<String, Profile> PROFILES = new LinkedHashMap<>();
+    private static final Map<String, Move> MOVES = new LinkedHashMap<>();
+    private static final Map<UUID, String> SESSION = new LinkedHashMap<>();
+    private static final Map<UUID, Long> LAST_CAST = new LinkedHashMap<>();
+    private static final String ONE = "the_one";
+
+    public static void install() {
+        NeoForge.EVENT_BUS.addListener(LegendaryProfiles::commands);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> { SESSION.clear(); LAST_CAST.clear(); });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p) {
+                SESSION.remove(p.getUUID());
+                LAST_CAST.remove(p.getUUID());
+            }
+        });
+    }
+
+    /** Lazy load after registries are available. Historical casts never enter ordinary Skills/Word roll registries. */
+    private static void load() {
+        if (!PROFILES.isEmpty()) return;
+        var root = SpecPowers.readPublic("/eternia/registry/legendary_profiles.json").getAsJsonObject("profiles");
+        if (root == null) return;
+        for (var entry : root.entrySet()) {
+            String id = entry.getKey();
+            var data = entry.getValue().getAsJsonObject();
+            var groups = new ArrayList<Group>();
+            for (var pe : data.getAsJsonArray("packages")) {
+                var pack = pe.getAsJsonObject();
+                var moves = new ArrayList<Move>();
+                for (var se : pack.getAsJsonArray("skills")) {
+                    var skill = se.getAsJsonObject();
+                    String sid = skill.get("id").getAsString();
+                    var move = new Move(sid, skill.get("name").getAsString(), id, skill,
+                        skill.has("native") ? null : SpecPowers.cast(skill));
+                    if (MOVES.putIfAbsent(sid, move) != null) throw new IllegalStateException("Duplicate legendary skill: " + sid);
+                    moves.add(move);
+                }
+                groups.add(new Group(pack.get("name").getAsString(), List.copyOf(moves)));
+            }
+            PROFILES.put(id, new Profile(id, data.get("displayName").getAsString(),
+                data.get("sourceWord").getAsString(), data.get("canon").getAsString(), List.copyOf(groups)));
+        }
+    }
+
+    private static void commands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(literal("eternia_profile")
+            .requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+            .then(literal("list").executes(c -> list(c.getSource())))
+            .then(literal("enter").then(argument("profile", StringArgumentType.word())
+                .suggests((c,b) -> { load(); suggest(b, PROFILES.keySet()); return b.buildFuture(); })
+                .executes(c -> enter(c.getSource(), StringArgumentType.getString(c,"profile")))))
+            .then(literal("exit").executes(c -> exit(c.getSource())))
+            .then(literal("status").executes(c -> status(c.getSource())))
+            .then(literal("skills").executes(c -> skills(c.getSource(), null))
+                .then(argument("profile", StringArgumentType.word())
+                    .suggests((c,b) -> { load(); suggest(b, PROFILES.keySet()); return b.buildFuture(); })
+                    .executes(c -> skills(c.getSource(), StringArgumentType.getString(c,"profile")))))
+            .then(literal("cast").then(argument("skill", StringArgumentType.word())
+                .suggests((c,b) -> {
+                    load();
+                    if (c.getSource().getEntity() instanceof ServerPlayer p) suggest(b, accessibleIds(p));
+                    return b.buildFuture();
+                })
+                .executes(c -> cast(c.getSource(), StringArgumentType.getString(c,"skill")))))
+            .then(literal("create").then(argument("item", StringArgumentType.greedyString())
+                .suggests((c,b) -> {
+                    if (c.getSource().getEntity() instanceof ServerPlayer p && ONE.equals(SESSION.get(p.getUUID())))
+                        for (var key : BuiltInRegistries.ITEM.keySet()) if (key.toString().startsWith(b.getRemainingLowerCase())) b.suggest(key.toString());
+                    return b.buildFuture();
+                })
+                .executes(c -> create(c.getSource(), StringArgumentType.getString(c,"item")))))
+            .then(literal("keys").executes(c -> keys(c.getSource())))
+            .then(literal("prepare_resources").then(literal("confirm").executes(c -> prepareResources(c.getSource()))))
+            .then(literal("break_connection").then(literal("confirm").executes(c -> breakConnection(c.getSource()))))
+        );
+    }
+
+    private static void suggest(SuggestionsBuilder b, Iterable<String> ids) {
+        for (String id : ids) if (id.startsWith(b.getRemainingLowerCase())) b.suggest(id);
+    }
+    private static void tell(CommandSourceStack s, String msg) { s.sendSuccess(() -> Component.literal(msg), false); }
+    private static int fail(CommandSourceStack s, String msg) { s.sendFailure(Component.literal(msg)); return 0; }
+    private static String session(ServerPlayer p) { return SESSION.get(p.getUUID()); }
+
+    private static int list(CommandSourceStack src) {
+        load();
+        for (var p : PROFILES.values()) tell(src, p.id() + " — " + p.name() + " (" + p.word() + ")");
+        return PROFILES.size();
+    }
+    private static int enter(CommandSourceStack src, String id) throws CommandSyntaxException {
+        load();
+        ServerPlayer p = src.getPlayerOrException();
+        var profile = PROFILES.get(id);
+        if (profile == null) return fail(src, "Unknown profile. Use /eternia_profile list");
+        SESSION.put(p.getUUID(), id);
+        LAST_CAST.remove(p.getUUID());
+        src.sendSuccess(() -> Component.literal("ETERNIA PLAYTEST • " + p.getGameProfile().name() + " entered " + profile.name() + ". Operator session only."), true);
+        tell(src, "Word: " + profile.word() + " • " + profile.canon());
+        tell(src, "Use /eternia_profile skills and /eternia_profile cast <skill>. Your saved character was not replaced.");
+        if (ONE.equals(id)) tell(src, "MASTER TEST ACCESS: all registered abilities and Word expressions, /eternia_profile create <item>, /eternia_profile keys; optional persistent Tao setup: /eternia_profile prepare_resources confirm.");
+        return 1;
+    }
+    private static int exit(CommandSourceStack src) throws CommandSyntaxException {
+        var p = src.getPlayerOrException();
+        SESSION.remove(p.getUUID());
+        LAST_CAST.remove(p.getUUID());
+        tell(src, "Legendary test access closed. Your normal character is unchanged by profile selection; actual cast/item effects remain.");
+        return 1;
+    }
+    private static int status(CommandSourceStack src) throws CommandSyntaxException {
+        load();
+        var p = src.getPlayerOrException();
+        var profile = PROFILES.get(session(p));
+        if (profile == null) return fail(src, "No active legendary test session.");
+        tell(src, profile.name() + " • " + profile.word() + " • operator test session (ends on exit/logout)");
+        return 1;
+    }
+    private static int skills(CommandSourceStack src, String requested) throws CommandSyntaxException {
+        load();
+        var p = src.getPlayerOrException();
+        String active = session(p);
+        if (active == null) return fail(src, "Enter a profile first.");
+        String id = requested == null ? active : requested;
+        if (!ONE.equals(active) && !active.equals(id)) return fail(src, "This profile cannot access another profile's skills.");
+        var profile = PROFILES.get(id);
+        if (profile == null) return fail(src, "Unknown profile.");
+        for (var group : profile.groups()) {
+            tell(src, "• " + group.name());
+            for (var move : group.moves()) tell(src, "  " + move.name() + " — " + move.id());
+        }
+        if (ONE.equals(active)) tell(src, "The One can also cast every registered normal skill, and word_<verb>_<index> (zero-based). Tab-complete /eternia_profile cast.");
+        return 1;
+    }
+
+    private static List<String> accessibleIds(ServerPlayer p) {
+        var out = new ArrayList<String>();
+        String active = session(p);
+        if (active == null) return out;
+        for (var move : MOVES.values()) if (ONE.equals(active) || move.profile().equals(active)) out.add(move.id());
+        if (ONE.equals(active)) {
+            out.addAll(Abilities.ALL.keySet());
+            for (var word : WordPowers.ALL.values()) for (int i = 0; i < word.expressions().size(); i++)
+                out.add("word_" + word.word().toLowerCase(Locale.ROOT) + "_" + i);
+        }
+        return out;
+    }
+
+    private static int cast(CommandSourceStack src, String id) throws CommandSyntaxException {
+        load();
+        ServerPlayer p = src.getPlayerOrException();
+        String active = session(p);
+        if (active == null) return fail(src, "Enter a legendary profile first.");
+        if (!p.isAlive() || p.isSpectator()) return fail(src, "The caster must be alive and not spectating.");
+        long now = p.level().getGameTime();
+        if (now - LAST_CAST.getOrDefault(p.getUUID(), now - 5L) < 5) return fail(src, "Wait a moment before another playtest cast.");
+        var move = MOVES.get(id);
+        boolean ok;
+        String title;
+        if (move != null && (ONE.equals(active) || move.profile().equals(active))) {
+            JsonObject d = move.data();
+            var target = d.get("target").getAsString().equals("aimed") ? Vfx.aimed(p, d.get("range").getAsDouble()) : null;
+            Vec3 destination = target == null ? null : target.getBoundingBox().getCenter();
+            Vec3 source = p.position();
+            Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
+            ok = move.cast() != null ? move.cast().apply(p, false) : nativeCast(p, target, d);
+            if (ok) visuals(p, d, source, eye, look, destination);
+            title = move.name();
+        } else if (ONE.equals(active)) {
+            var ability = Abilities.ALL.get(id);
+            if (ability != null) {
+                ok = ability.cast().apply(p);
+                title = ability.name();
+                if (ok) genericVisual(p, ability.id(), title, "");
+            } else if (id.startsWith("word_")) {
+                var x = wordExpression(id);
+                if (x == null) return fail(src, "Unknown Word expression.");
+                ok = x.cast().apply(p, true);
+                title = x.name();
+                if (ok) genericVisual(p, id, title, "");
+            } else return fail(src, "Unknown test skill.");
+        } else return fail(src, "That skill is not available to this profile.");
+        if (!ok) return fail(src, "No eligible target or source for " + title + ".");
+        LAST_CAST.put(p.getUUID(), now);
+        p.sendOverlayMessage(Component.literal("PLAYTEST • " + title).withColor(0xffce71));
+        return 1;
+    }
+    private static WordPower.Expression wordExpression(String id) {
+        int split = id.lastIndexOf('_');
+        if (split <= 5 || split == id.length() - 1) return null;
+        try {
+            var power = WordPowers.ALL.get(id.substring(5, split).toUpperCase(Locale.ROOT));
+            int i = Integer.parseInt(id.substring(split + 1));
+            return power == null || i < 0 || i >= power.expressions().size() ? null : power.expressions().get(i);
+        } catch (NumberFormatException ignored) { return null; }
+    }
+    private static void genericVisual(ServerPlayer p, String id, String title, String affinity) {
+        var theme = Vfx.theme(id + " " + title, affinity);
+        if (Vfx.aimed(p,24) != null) Vfx.cast(p,theme,1.5); else Vfx.self(p,theme,1.5);
+    }
+
+    /** Standalone sandbox-only hooks. No PvP soul theft, no automatic Monarch destruction, no resource duplication. */
+    private static boolean nativeCast(ServerPlayer p, LivingEntity target, JsonObject d) {
+        if (target == null || !target.isAlive()) return false;
+        String op = d.get("native").getAsString();
+        int amount = d.has("amount") ? d.get("amount").getAsInt() : 0;
+        if (op.equals("appraise")) {
+            SoulView v = Souls.of(target);
+            p.sendSystemMessage(Component.literal(target.getName().getString() + " • Tao " + v.current() + "/" + v.capacity() + " • potential " + v.potential()));
+            return true;
+        }
+        if (target instanceof ServerPlayer) return false;
+        return switch (op) {
+            case "tao_in" -> transferTao(target, p, amount) > 0;
+            case "tao_out" -> transferTao(p, target, amount) > 0;
+            case "health_in" -> transferHealth(target, p, amount) > 0;
+            case "health_out" -> transferHealth(p, target, amount) > 0;
+            case "break_barrier" -> {
+                if (target.getAbsorptionAmount() <= 0) yield false;
+                target.setAbsorptionAmount(0);
+                yield true;
+            }
+            case "break_effects" -> {
+                var effects = new ArrayList<Holder<MobEffect>>();
+                for (var effect : target.getActiveEffects())
+                    if (effect.getEffect().value().getCategory() == MobEffectCategory.BENEFICIAL) effects.add(effect.getEffect());
+                effects.forEach(target::removeEffect);
+                yield !effects.isEmpty();
+            }
+            case "fire_extend", "fire_intensify" -> {
+                int old = target.getRemainingFireTicks();
+                if (old <= 0 || amount <= 0 || old >= 600) yield false;
+                target.setRemainingFireTicks(Math.min(600, old + amount));
+                yield true;
+            }
+            case "fire_spread" -> spreadFire(p, target, amount);
+            case "fire_quench" -> {
+                if (target.getRemainingFireTicks() <= 0) yield false;
+                target.setRemainingFireTicks(0); yield true;
+            }
+            default -> false;
+        };
+    }
+    /** Redirect an existing fire budget rather than generate fire. No player targets. */
+    private static boolean spreadFire(ServerPlayer p, LivingEntity source, int maximum) {
+        int ticks = source.getRemainingFireTicks();
+        if (ticks < 4 || maximum <= 0) return false;
+        int moved = 0, count = 0;
+        for (var target : p.level().getEntitiesOfClass(LivingEntity.class, source.getBoundingBox().inflate(5),
+                e -> e != source && e != p && e.isAlive() && !(e instanceof ServerPlayer) && e.getRemainingFireTicks() <= 0)) {
+            if (count >= maximum || ticks - moved <= 1) break;
+            int part = Math.min(60, Math.max(1, (ticks - moved) / 2));
+            target.setRemainingFireTicks(part);
+            moved += part; count++;
+        }
+        if (moved == 0) return false;
+        source.setRemainingFireTicks(ticks - moved);
+        return true;
+    }
+    private static int transferTao(LivingEntity from, LivingEntity to, int limit) {
+        SoulView src = Souls.of(from), dst = Souls.of(to);
+        // No over-saturation handling or capacity creation in this prototype; preserve the source ledger.
+        if (src.current() > src.capacity()) return 0;
+        int amount = Math.max(0, Math.min(limit, Math.min(src.current(), dst.capacity() - dst.current())));
+        if (amount == 0) return 0;
+        int removed = src.drain(amount);
+        int accepted = dst.receive(removed, false);
+        if (accepted < removed) src.receive(removed - accepted, false);
+        return accepted;
+    }
+    private static float transferHealth(LivingEntity from, LivingEntity to, int limit) {
+        float n = Math.max(0, Math.min(limit, Math.min(from.getHealth() - 1, to.getMaxHealth() - to.getHealth())));
+        if (n <= 0) return 0;
+        from.setHealth(from.getHealth() - n);
+        to.setHealth(to.getHealth() + n);
+        return n;
+    }
+
+    /** Original character-specific geometry using the existing renderer. No client-authorized packets or permanent entities. */
+    private static void visuals(ServerPlayer p, JsonObject skill, Vec3 source, Vec3 eye, Vec3 look, Vec3 target) {
+        ServerLevel level = (ServerLevel)p.level();
+        for (var e : skill.getAsJsonArray("visuals")) {
+            var v = e.getAsJsonObject();
+            String kind = v.get("kind").getAsString(), anchor = v.get("anchor").getAsString();
+            int type = switch (kind) {
+                case "CIRCLE" -> SpellFx.CIRCLE; case "SPHERE" -> SpellFx.SPHERE; case "RING" -> SpellFx.RING;
+                case "PILLAR" -> SpellFx.PILLAR; case "BEAM" -> SpellFx.BEAM; case "FLASH" -> SpellFx.FLASH;
+                case "DOME" -> SpellFx.DOME; case "SKY" -> SpellFx.SKY; case "MIRROR" -> SpellFx.MIRROR;
+                case "WHITE_SKY" -> SpellFx.WHITE_SKY; case "WHITE_MIRROR" -> SpellFx.WHITE_MIRROR;
+                case "WHITE_RING" -> SpellFx.WHITE_RING; case "THE_ONE" -> SpellFx.THE_ONE; default -> -1;
+            };
+            if (type < 0) continue;
+            int rgb = Integer.parseInt(v.get("color").getAsString().substring(1),16);
+            float size = Math.clamp(v.get("size").getAsFloat(), .1f, 32f);
+            int life = Math.clamp(v.get("life").getAsInt(), 5, 80);
+            float length = Math.clamp(v.get("length").getAsFloat(), 0f, 48f);
+            Vec3 at = source, dir = null;
+            if (type == SpellFx.BEAM) {
+                if (anchor.equals("reverse_beam") && target != null) { at = target; dir = eye.subtract(target); }
+                else { at = eye; dir = target == null ? look.scale(Math.max(1, skill.get("range").getAsDouble())) : target.subtract(eye); }
+                length = (float)Math.min(48, dir.length());
+                if (length < .1f) continue;
+            } else {
+                boolean grounded = type == SpellFx.RING || type == SpellFx.CIRCLE || type == SpellFx.MIRROR || type == SpellFx.WHITE_RING || type == SpellFx.WHITE_MIRROR;
+                if (anchor.equals("ahead")) {
+                    Vec3 horizontal = new Vec3(look.x, 0, look.z);
+                    if (horizontal.lengthSqr() < .0001) horizontal = new Vec3(0,0,1);
+                    at = source.add(horizontal.normalize().scale(10));
+                } else if (anchor.equals("target") && target != null) at = grounded ? target.add(0,-.8,0) : target;
+                else if (!grounded) at = source.add(0, type == SpellFx.WHITE_SKY ? 8 : 1, 0);
+            }
+            SpellFx.spawn(level,at,type,rgb,size,life,dir,length);
+        }
+    }
+
+    /** CREATE is an explicit bounded dev tool: access registry items, not console permission or arbitrary command execution. */
+    private static int create(CommandSourceStack src, String input) throws CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        if (!ONE.equals(session(p))) return fail(src, "Enter The One's test profile first.");
+        try {
+            var id = Identifier.tryParse(input.trim());
+            if (id == null) return fail(src, "Invalid item identifier.");
+            var item = BuiltInRegistries.ITEM.getOptional(id);
+            if (item.isEmpty()) return fail(src, "Unknown registered item: " + id);
+            var stack = new ItemStack(item.get());
+            if (stack.isEmpty() || !p.getInventory().add(stack)) return fail(src, "No room for the created item.");
+            tell(src, "I create " + id + ".");
+            return 1;
+        } catch (IllegalArgumentException ex) { return fail(src, "Invalid item identifier."); }
+    }
+    /** Replenish every currently registered dungeon key tier; not an all-lock item or a permanent access override. */
+    private static int keys(CommandSourceStack src) throws CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        if (!ONE.equals(session(p))) return fail(src, "Enter The One's test profile first.");
+        int given = 0;
+        for (var item : List.of(com.eternia.dungeons.DungeonItems.COMMON.get(), com.eternia.dungeons.DungeonItems.UNCOMMON.get(),
+                com.eternia.dungeons.DungeonItems.RARE.get(), com.eternia.dungeons.DungeonItems.EPIC.get(),
+                com.eternia.dungeons.DungeonItems.LEGENDARY.get())) {
+            if (p.getInventory().add(new ItemStack(item))) given++;
+        }
+        tell(src, "Master test access • created " + given + "/5 dungeon key tiers (clear inventory space if not all fit).");
+        return given;
+    }
+    /** Explicit opt-in persistent Tao test setup, only for the master session. */
+    private static int prepareResources(CommandSourceStack src) throws CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        if (!ONE.equals(session(p))) return fail(src, "Enter The One first.");
+        if (PlayerPoints.sealed(p)) src.getServer().getCommands().performPrefixedCommand(src, "eternia admin unseal @s");
+        src.getServer().getCommands().performPrefixedCommand(src, "eternia admin tao @s 10000 5000");
+        var soul = Souls.of(p);
+        if (PlayerPoints.sealed(p) || soul.capacity() < 10000 || soul.current() < 5000)
+            return fail(src, "Could not set the requested test reserve. Check the existing admin commands.");
+        tell(src, "PLAYTEST • 5000/10000 Tao reserve ready. This explicitly changed your saved progression.");
+        return 1;
+    }
+    /** Explicit, intentional test of Ketsu's break of the existing Monarch connection; only oneself. */
+    private static int breakConnection(CommandSourceStack src) throws CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        String active = session(p);
+        if (!ONE.equals(active) && !"origin_ketsu".equals(active)) return fail(src, "Enter Origin Ketsu or The One first.");
+        if (!PlayerPoints.monarch(p)) return fail(src, "No attached Monarch to sever.");
+        // Reuse the existing authorization and loss/reconciliation path. No user-supplied command text.
+        src.getServer().getCommands().performPrefixedCommand(src, "eternia systemus sever @s");
+        if (PlayerPoints.monarch(p)) return fail(src, "The existing Monarch sever operation did not succeed.");
+        SpellFx.spawn((ServerLevel)p.level(),p.position(),SpellFx.RING,0xe34849,5f,24,null,0);
+        tell(src, "Connection broken. This was a real progression change.");
+        return 1;
+    }
+}
