@@ -20,21 +20,13 @@ final class CharacterScreen extends Screen {
     static final String[] TABS={"Anatomy","Skill tree","Resistances","Stats"};
     /** Tabs shown (#45: the inner skill tree is retired; one perk tree, the Soul Tree, lives in the Codex). */
     static final int[] SHOWN={0,2,3};
-    // Front view, so the character's right side appears on the viewer's left.
-    static final int[][][] SHAPES={
-        {{63,59},{71,54},{84,54},{92,60},{94,72},{89,82},{84,86},{71,86},{65,81},{61,72}},
-        {{64,87},{72,86},{84,86},{93,87},{99,104},{94,132},{91,143},{65,143},{61,132},{56,104}},
-        {{54,89},{64,90},{57,120},{50,146},{42,146},{40,140},{45,116},{46,103}},
-        {{93,90},{103,89},{110,103},{111,116},{116,140},{114,146},{106,146},{99,120}},
-        {{65,145},{77,145},{76,165},{70,192},{57,192},{58,184},{60,160}},
-        {{79,145},{91,145},{96,160},{98,184},{99,192},{86,192},{80,165}}
-    };
     int tab,part=0,body,skills,circuits,baseBody,baseSkills,baseCircuits,cap,word,initialTao,initialAmbient,age,resIndex=-1;
+    boolean circuitView;
     final int[] xp=new int[Resistance.values().length];
     final boolean[] grants=new boolean[xp.length];
     static CharacterScreen last;
     /** Launch-test view: free ranks, the edited body ranks and the server's saved ranks. */
-    static String testState(){var c=last;return c==null?"no character screen":"part="+c.part+" points="+c.points()+" body="+Integer.toHexString(c.body)+" saved="+Integer.toHexString(c.baseBody);}
+    static String testState(){var c=last;return c==null?"no character screen":"part="+c.part+" points="+c.points()+" body="+Integer.toHexString(c.body)+" saved="+Integer.toHexString(c.baseBody)+" layer="+(c.circuitView?"circuits":"physical");}
     CharacterScreen(Signal s){
         super(Component.literal("Eternia • Character"));
         last=this;
@@ -47,7 +39,7 @@ final class CharacterScreen extends Screen {
         var current=host!=null?host.character():mc.gui.screen();
         if(s.mode()==38){
             var screen=new CharacterScreen(s);
-            if(current instanceof CharacterScreen old){screen.part=old.part;screen.resIndex=old.resIndex;}
+            if(current instanceof CharacterScreen old){screen.part=old.part;screen.resIndex=old.resIndex;screen.circuitView=old.circuitView;}
             if(host!=null)host.character(screen);else eternia.codex.Codex.open(eternia.codex.Codex.CHARACTER,screen);
         }else if(current instanceof CharacterScreen c&&s.token()>=0&&s.token()<c.xp.length){
             c.xp[s.token()]=s.tier();c.grants[s.token()]=s.step()!=0;
@@ -63,19 +55,6 @@ final class CharacterScreen extends Screen {
     double ox(){return (width-W*scale())/2;}
     double oy(){return (height-H*scale())/2;}
     static boolean box(double x,double y,int a,int b,int w,int h){return x>=a&&y>=b&&x<a+w&&y<b+h;}
-    static boolean inside(int[][] poly,double x,double y){
-        boolean b=false;for(int i=0,j=poly.length-1;i<poly.length;j=i++){
-            var a=poly[i];var c=poly[j];
-            if((a[1]>y)!=(c[1]>y)&&x<(double)(c[0]-a[0])*(y-a[1])/(c[1]-a[1])+a[0])b=!b;
-        }return b;
-    }
-    static void polygon(GuiGraphicsExtractor g,int[][] poly,int tint){
-        for(int y=52;y<194;y++){int start=-1;for(int x=38;x<118;x++){
-            boolean in=inside(poly,x+.5,y+.5);
-            if(in&&start<0)start=x;
-            if(!in&&start>=0){g.fill(start,y,x,y+1,tint);start=-1;}
-        }if(start>=0)g.fill(start,y,118,y+1,tint);}
-    }
     void label(GuiGraphicsExtractor g,String s,int x,int y,int c){g.text(font,s,x,y,c,false);}
     void center(GuiGraphicsExtractor g,String s,int x,int y,int c){g.centeredText(font,s,x,y,c);}
     void button(GuiGraphicsExtractor g,int x,int y,int w,int h,String s,boolean enabled,boolean selected,int mx,int my){
@@ -107,49 +86,53 @@ final class CharacterScreen extends Screen {
             button(g,185,209,77,16,"Clear draft",dirty(),false,mx,my);
             button(g,267,209,81,16,"Apply",dirty(),false,mx,my);
         }
-        if(monarch()&&tab==0&&box(mx,my,158,78,183,9))g.setTooltipForNextFrame(font,Component.literal("Mastery: "+Circuits.MASTERY[part]+" (planned)"),mx,my);
         p.popMatrix();
     }
     void anatomy(GuiGraphicsExtractor g,int mx,int my){
-        g.fill(10,47,147,200,PANEL);g.fill(152,47,348,200,PANEL);
-        for(int i=0;i<6;i++){
-            int level=Circuits.rank(circuits,i);
-            int tint=part==i?0xff456e69:inside(SHAPES[i],mx,my)?0xff426075:0xff263f50;
-            polygon(g,SHAPES[i],tint);
-            for(int k=0;k<SHAPES[i].length;k++){var a=SHAPES[i][k];var b=SHAPES[i][(k+1)%SHAPES[i].length];RuneScreen.line(g,a[0],a[1],b[0],b[1],.8f,part==i?GOLD:EDGE);}
-            int[][] spots={{78,69},{78,106},{51,116},{105,116},{68,168},{88,168}};
-            var z=spots[i];int n=level>0?SKY:0xff7492a2;
-            g.fill(z[0]-2,z[1]-2,z[0]+2,z[1]+2,n);
+        g.fill(10,47,147,202,PANEL);g.fill(152,47,348,202,PANEL);
+        AnatomyArt.draw(g,part,circuitView,circuits,monarch(),mx,my);
+        String total=circuitView?(monarch()?5*Circuits.used(circuits)+" / 200 circuits":"No Monarch"):"Click muscle or vein";
+        center(g,total,78,193,circuitView?SKY:GOLD);
+        button(g,158,53,89,17,"Physical",true,!circuitView,mx,my);
+        button(g,251,53,89,17,"Circuits",true,circuitView,mx,my);
+        g.fill(158,73,340,74,EDGE);
+        if(circuitView){
+            label(g,Circuits.PARTS[part]+" • "+Circuits.NAMES[part],158,78,SKY);
+            label(g,Circuits.DOMAIN[part]+" pathway",158,90,MUTED);
+            int cr=Circuits.rank(circuits,part),max=Circuits.cap(part);
+            bar(g,158,104,182,5,cr,max,SKY);
+            label(g,monarch()?cr*5+" / "+max*5+" circuits":"No Magika circuits",158,118,CREAM);
+            button(g,289,114,23,14,"−",monarch()&&cr>Circuits.rank(baseCircuits,part),false,mx,my);
+            button(g,317,114,23,14,"+",monarch()&&cr<max&&workerBudget()>=Cultivation.CIRCUIT_COST,false,mx,my);
+            label(g,monarch()?Circuits.EFFECT[part]:"Monarch required to build circuits",158,138,MUTED);
+            if(monarch()){
+                label(g,workerBudget()+" W available • "+Cultivation.CIRCUIT_COST+" W / 5 circuits",158,151,CREAM);
+                label(g,"Mastery (planned)",158,171,GOLD);
+                label(g,Circuits.MASTERY[part],158,184,SKY);
+            }
+        }else{
+            label(g,Circuits.PARTS[part],158,78,GOLD);
+            label(g,points()+" Physical Points available",158,94,CREAM);
+            label(g,"Physical attributes",158,119,GOLD);
+            int[] attrs=Circuits.PHYSICAL[part];
+            for(int k=0;k<attrs.length;k++){
+                int a=attrs[k],y=136+26*k,r=Body.rank(body,a);
+                label(g,Body.NAMES[a],158,y,CREAM);
+                label(g,physicalStep(a),158,y+10,MUTED);
+                button(g,283,y+1,17,15,"−",r>Body.rank(baseBody,a),false,mx,my);
+                center(g,""+r,309,y+5,GOLD);
+                button(g,322,y+1,17,15,"+",r<10&&points()>0,false,mx,my);
+            }
+            if(points()<=0)label(g,"Train to earn Physical Points",158,188,MUTED);
         }
-        String total=monarch()?(5*Circuits.used(circuits))+" / 200 circuits":"Native Tao";center(g,total,78,193,GOLD);
-        label(g,Circuits.PARTS[part]+"  •  "+Circuits.NAMES[part],158,53,GOLD);
-        label(g,monarch()?Circuits.DOMAIN[part]+" pathway":"Tao body tempering",158,66,MUTED);
-        int cr=Circuits.rank(circuits,part);
-        bar(g,158,80,183,5,cr,Circuits.cap(part),SKY);
-        label(g,monarch()?cr*5+" / "+Circuits.cap(part)*5+" circuits":"No Magika circuits",158,90,CREAM);
-        button(g,289,88,23,14,"−",monarch()&&cr>Circuits.rank(baseCircuits,part),false,mx,my);
-        button(g,317,88,23,14,"+",monarch()&&cr<Circuits.cap(part)&&workerBudget()>=Cultivation.CIRCUIT_COST,false,mx,my);
-        label(g,monarch()?Circuits.EFFECT[part]:"Natural affinity and Word only",158,106,MUTED);
-        label(g,"Physical attributes",158,122,GOLD);
-        if(points()<=0&&body==baseBody)label(g,"No Physical Points: sprint and train to earn them",158,193,0xffd4a05f);
-        else if(dirty())label(g,"Press Save to keep your changes",158,193,0xffd4a05f);
-        int[] attrs=Circuits.PHYSICAL[part];
-        for(int k=0;k<attrs.length;k++){
-            int a=attrs[k],y=136+21*k,r=Body.rank(body,a);
-            label(g,Body.NAMES[a],158,y,CREAM);
-            label(g,Body.STEPS[a]+" / rank",158,y+10,MUTED);
-            button(g,283,y+1,17,15,"−",r>Body.rank(baseBody,a),false,mx,my);
-            center(g,""+r,309,y+5,GOLD);
-            button(g,322,y+1,17,15,"+",r<10&&points()>0,false,mx,my);
-        }
-        if(part==0){
-            String soul=Soul.uiLabel(word);
-            label(g,soul,158,166,SKY);
-            label(g,"Word determines natural affinity.",158,180,MUTED);
-        }else if(part==1){
-            var player=Minecraft.getInstance().player;
-            label(g,"Max health "+(player==null?"—":String.format(java.util.Locale.ROOT,"%.1f",player.getMaxHealth())),158,181,SKY);
-        }
+    }
+    private static String physicalStep(int a){
+        return switch(a){
+            case 0 -> "+5% speed, +0.5 dodge";
+            case 1 -> "+0.04 jump, +0.5 fall";
+            case 7 -> "+0.08 attack speed";
+            default -> Body.STEPS[a]+" / rank";
+        };
     }
     void tree(GuiGraphicsExtractor g,int mx,int my){
         String soul=Soul.uiLabel(word);
@@ -220,15 +203,21 @@ final class CharacterScreen extends Screen {
             for(int i=0;i<xp.length;i++)if(box(x,y,10+(i/7)*173,48+(i%7)*21,166,19)){resIndex=i;return true;}
         }
         if(tab==0){
-            for(int i=0;i<6;i++)if(inside(SHAPES[i],x,y)){part=i;return true;}
-            int cr=Circuits.rank(circuits,part);
-            if(box(x,y,289,88,23,14)&&monarch()&&cr>Circuits.rank(baseCircuits,part)){circuits=Circuits.replace(circuits,part,cr-1);return true;}
-            if(box(x,y,317,88,23,14)&&monarch()&&cr<Circuits.cap(part)&&workerBudget()>=Cultivation.CIRCUIT_COST){circuits=Circuits.replace(circuits,part,cr+1);return true;}
-            int[] a=Circuits.PHYSICAL[part];
-            for(int k=0;k<a.length;k++){
-                int n=a[k],r=Body.rank(body,n),cy=137+21*k;
-                if(box(x,y,283,cy,17,15)&&r>Body.rank(baseBody,n)){body=Circuits.replace(body,n,r-1);return true;}
-                if(box(x,y,322,cy,17,15)&&r<10&&points()>0){body=Circuits.replace(body,n,r+1);return true;}
+            if(box(x,y,158,53,89,17)){circuitView=false;return true;}
+            if(box(x,y,251,53,89,17)){circuitView=true;return true;}
+            AnatomyArt.Hit hit=AnatomyArt.hit(x,y);
+            if(hit!=null){part=hit.part();circuitView=hit.circuit();return true;}
+            if(circuitView){
+                int cr=Circuits.rank(circuits,part);
+                if(box(x,y,289,114,23,14)&&monarch()&&cr>Circuits.rank(baseCircuits,part)){circuits=Circuits.replace(circuits,part,cr-1);return true;}
+                if(box(x,y,317,114,23,14)&&monarch()&&cr<Circuits.cap(part)&&workerBudget()>=Cultivation.CIRCUIT_COST){circuits=Circuits.replace(circuits,part,cr+1);return true;}
+            }else{
+                int[] a=Circuits.PHYSICAL[part];
+                for(int k=0;k<a.length;k++){
+                    int n=a[k],r=Body.rank(body,n),cy=137+26*k;
+                    if(box(x,y,283,cy,17,15)&&r>Body.rank(baseBody,n)){body=Circuits.replace(body,n,r-1);return true;}
+                    if(box(x,y,322,cy,17,15)&&r<10&&points()>0){body=Circuits.replace(body,n,r+1);return true;}
+                }
             }
         }else if(tab==1){
             for(int i=0;i<3;i++)for(int k=0;k<2;k++)if(box(x,y,16+115*i,96+30*k,96,22)){

@@ -43,7 +43,15 @@ public final class SmokeClient {
             case 0 -> log(mc, "01-world");
             case 1 -> { key(mc, InputConstants.KEY_J); log(mc, "02-codex-character"); }
             // Allocate a Physical Point on the right arm through the real UI, then save it to the server.
-            case 2 -> { click(mc, ox + 51 * cs, oy + 116 * cs); LOG.info("Eternia smoke: character {}", eternia.artisans.CharacterPanel.testState()); log(mc, "03-right-arm"); }
+            case 2 -> {
+                click(mc, ox + 50 * cs, oy + 111 * cs);
+                String pathway = eternia.artisans.CharacterPanel.testState();
+                if (!pathway.startsWith("part=2 ") || !pathway.contains("layer=circuits")) throw new IllegalStateException("Right arm pathway not selected: " + pathway);
+                click(mc, ox + 44 * cs, oy + 119 * cs);
+                String muscle = eternia.artisans.CharacterPanel.testState();
+                if (!muscle.startsWith("part=2 ") || !muscle.contains("layer=physical")) throw new IllegalStateException("Right arm muscle not selected: " + muscle);
+                LOG.info("Eternia smoke: character {}", muscle); log(mc, "03-right-arm");
+            }
             case 3 -> { click(mc, ox + 330 * cs, oy + 144 * cs); LOG.info("Eternia smoke: character after + {}", eternia.artisans.CharacterPanel.testState()); log(mc, "04-arm-plus"); }
             case 4 -> { click(mc, ox + 307 * cs, oy + 217 * cs); log(mc, "05-arm-saved"); }
             case 5 -> { LOG.info("Eternia smoke: character after save {}", eternia.artisans.CharacterPanel.testState()); click(mc, ox + (10 + 2 * 84 + 41) * cs, oy + 33 * cs); log(mc, "06-character-stats"); }
