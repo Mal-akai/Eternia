@@ -156,7 +156,8 @@ for i,(key,shape,pal) in enumerate(entries):
  if key in markers:
   badge=ImageDraw.Draw(sprite)
   for n in range(markers[key]):
-   badge.rectangle((1+n*3,13,2+n*3,14),fill="#eac27c",outline="#121624")
+   badge.rectangle((n*3,12,n*3+2,15),fill="#121624")
+   badge.line((1+n*3,13,1+n*3,14),fill="#eac27c")
  atlas.alpha_composite(sprite,(i%cols*16,i//cols*16))
 atlas.save(root/"ability_atlas.png",optimize=True)
 preview=Image.new("RGB",(cols*64,rows*64),"#202632")
@@ -169,3 +170,4 @@ for i,(key,shape,pal) in enumerate(entries):
 Path(".validation").mkdir(exist_ok=True)
 preview.save(Path(".validation/ability_atlas_preview.png"))
 print(f"{len(entries)} icons, {atlas.size}, {len(set(entries[i][0] for i in range(len(entries))))} unique IDs")
+
