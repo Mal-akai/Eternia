@@ -45,5 +45,6 @@
   "effect.eternia.soul_sanctum": "Soul Sanctum",
   "key.eternia.ability_4": "Ability slot 4",
   "key.eternia.ability_5": "Ability slot 5",
-  "key.eternia.loadout_next": "Next loadout preset"
+  "key.eternia.loadout_next": "Next loadout preset",
+  "block.eternia.still_water": "Still Water"
 }

@@ -13,10 +13,11 @@ final class AnatomyArt {
     private static final int[][][][] BRANCHES={{{{48,13},{44,16},{46,22}},{{64,13},{68,16},{66,22}},{{56,6},{56,14},{60,18}}},{{{56,42},{65,45},{69,49}},{{49,54},{43,58},{42,63}},{{56,65},{65,64},{69,59}},{{56,80},{45,78},{42,74}}},{{{31,46},{26,48},{25,54}},{{27,61},{33,61},{31,68}},{{24,77},{20,79},{18,85}}},{{{81,46},{86,48},{87,54}},{{85,61},{79,61},{81,68}},{{88,77},{92,79},{94,85}}},{{{46,91},{39,94},{38,101}},{{43,109},{48,111},{47,117}},{{41,128},{37,131},{36,135}}},{{{66,91},{73,94},{74,101}},{{69,109},{64,111},{65,117}},{{71,128},{75,131},{76,135}}}};
     private static final int[][][] JUNCTIONS={{{56,32},{56,35}},{{56,39},{45,40}},{{56,39},{67,40}},{{56,80},{53,85}},{{56,80},{59,85}}};
     record Hit(int part,boolean circuit){}
-    static Hit hit(double x,double y){
+    /** What is under the cursor. In the Physical view the veins are hidden, so only muscle can be picked (Noxys). */
+    static Hit hit(double x,double y,boolean circuitView){
         x-=X;y-=Y;
         int best=-1;double distance=2.6*2.6;
-        for(int i=0;i<PATHS.length;i++){
+        if(circuitView)for(int i=0;i<PATHS.length;i++){
             double d=pathDistance(PATHS[i],x,y);
             for(int[][] branch:BRANCHES[i])d=Math.min(d,pathDistance(branch,x,y));
             if(d<distance){best=i;distance=d;}
@@ -46,11 +47,14 @@ final class AnatomyArt {
         return best;
     }
     static void draw(GuiGraphicsExtractor g,int part,boolean circuitView,int circuits,boolean monarch,int mx,int my){
-        Hit hover=hit(mx,my);
-        PortGui.blitTint(g,ATLAS,X,Y,0f,0f,W,H,W*7,H,circuitView?0xff89939c:0xffffffff);
-        if(!circuitView)PortGui.blit(g,ATLAS,X,Y,(part+1)*W,0f,W,H,W*7,H);
-        if(hover!=null&&!hover.circuit()&&(circuitView||hover.part()!=part))
-            PortGui.blitTint(g,ATLAS,X,Y,(hover.part()+1)*W,0f,W,H,W*7,H,0x88ffffff);
+        Hit hover=hit(mx,my,circuitView);
+        // Physical view: the body only, no veins. Circuit view: the body fades almost away behind the veins (Noxys).
+        PortGui.blitTint(g,ATLAS,X,Y,0f,0f,W,H,W*7,H,circuitView?0xff262c32:0xffffffff);
+        if(!circuitView){
+            PortGui.blit(g,ATLAS,X,Y,(part+1)*W,0f,W,H,W*7,H);
+            if(hover!=null&&hover.part()!=part)PortGui.blitTint(g,ATLAS,X,Y,(hover.part()+1)*W,0f,W,H,W*7,H,0x88ffffff);
+            return;
+        }
         for(int[][] path:JUNCTIONS)trace(g,path,1,0xff456c7a);
         for(int i=0;i<PATHS.length;i++){
             boolean selected=circuitView&&part==i, hovered=hover!=null&&hover.circuit()&&hover.part()==i;

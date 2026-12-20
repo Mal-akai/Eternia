@@ -31,11 +31,18 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  */
 public final class WhiteRoom {
     private WhiteRoom() {}
+    /** The room's floor: a paper-thin layer of still, pale water you stand on (original animated texture). */
+    public static final net.neoforged.neoforge.registries.DeferredRegister.Blocks BLOCKS = net.neoforged.neoforge.registries.DeferredRegister.createBlocks("eternia");
+    public static final net.neoforged.neoforge.registries.DeferredBlock<net.minecraft.world.level.block.CarpetBlock> STILL_WATER = BLOCKS.registerBlock("still_water",
+        net.minecraft.world.level.block.CarpetBlock::new, () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+            .strength(-1f, 3600000f).noOcclusion().sound(net.minecraft.world.level.block.SoundType.WET_GRASS));
     public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("eternia", "white_room"));
-    /** Layers from y=-64: barrier, white concrete (-63), water (-62). You stand in the water on the concrete. */
+    /** Layers from y=-64: barrier, white concrete (-63), the thin water (-62). You stand on the water. */
     static final int FLOOR = -62;
-    static final BlockPos FIGURE = new BlockPos(0, FLOOR, 10);
-    static final double TALK = 4.5;
+    static final double SURFACE = FLOOR + 0.08;
+    /** Where the giant figure stands, and how close you walk to speak with him. */
+    static final BlockPos FIGURE = new BlockPos(0, FLOOR, 26);
+    static final double TALK = 9, HEIGHT = 18;
 
     record Ripple(double x, double z, int max, int[] age) {}
     private static final List<Ripple> RIPPLES = new ArrayList<>();
@@ -62,8 +69,8 @@ public final class WhiteRoom {
         d.putDouble("returnX", p.getX()); d.putDouble("returnY", p.getY()); d.putDouble("returnZ", p.getZ());
         PlayerPoints.save(p);
         figure(room);
-        p.teleportTo(room, 0.5, FLOOR, 0.5, Set.of(), 0f, 0f, false);
-        p.sendSystemMessage(Component.literal("You wake standing on water that has no bottom. Opposite you, a man made of shadow waits. Walk to him.").withColor(0xffeee6cd));
+        p.teleportTo(room, 0.5, FLOOR + 0.1, 0.5, Set.of(), 0f, 0f, false);
+        p.sendSystemMessage(Component.literal("You wake standing on water that has no bottom. Far across it, a vast figure made of shadow waits. Walk to him.").withColor(0xffeee6cd));
         return true;
     }
 
@@ -85,54 +92,105 @@ public final class WhiteRoom {
         figure(room);
         return "White Room loaded: floor " + room.getBlockState(new BlockPos(3, FLOOR - 1, 3)).getBlock().getDescriptionId()
             + " under " + room.getBlockState(new BlockPos(3, FLOOR, 3)).getBlock().getDescriptionId()
-            + ", figure head " + room.getBlockState(FIGURE.above(4)).getBlock().getDescriptionId();
+            + ", planet " + room.getBlockState(new BlockPos(-70, 52, 150)).getBlock().getDescriptionId()
+            + ", old statue gone " + !room.getBlockState(new BlockPos(0, FLOOR + 4, 10)).is(Blocks.OBSIDIAN);
     }
 
-    /** Builds the shadowed figure (obsidian, a little taller than a person) if it is not there yet. */
+    /** Builds the sky (pale planets) once, and clears the old obsidian figure from earlier builds. */
     static void figure(ServerLevel room) {
-        var black = Blocks.OBSIDIAN.defaultBlockState();
-        if (room.getBlockState(FIGURE.above(4)).is(Blocks.OBSIDIAN)) return;
-        int[][] shape = {{-1, 0}, {1, 0}, {-1, 1}, {1, 1}, {-1, 2}, {0, 2}, {1, 2}, {-1, 3}, {0, 3}, {1, 3}, {-2, 2}, {2, 2}, {-2, 3}, {2, 3}, {0, 4}};
-        for (int[] s : shape) room.setBlock(FIGURE.offset(s[0], s[1], 0), black, 3);
+        if (!room.getBlockState(new BlockPos(-70, 52, 150)).isAir()) return; // the largest planet's top: already built
+        for (int y = 0; y <= 4; y++) for (int x = -2; x <= 2; x++) {
+            var old = new BlockPos(x, FLOOR + y, 10);
+            if (room.getBlockState(old).is(Blocks.OBSIDIAN)) room.setBlock(old, y == 0 ? STILL_WATER.get().defaultBlockState() : Blocks.AIR.defaultBlockState(), 3);
+        }
+        planet(room, new BlockPos(-70, 30, 150), 22, "minecraft:white_concrete", "minecraft:light_gray_concrete");
+        planet(room, new BlockPos(90, 45, 120), 12, "minecraft:light_blue_concrete", "minecraft:white_concrete");
+        planet(room, new BlockPos(30, 55, 190), 8, "minecraft:pink_concrete", "minecraft:white_concrete");
+        planet(room, new BlockPos(-140, 50, 60), 6, "minecraft:light_gray_concrete", "minecraft:white_concrete");
+    }
+
+    /** A hollow sphere with a band of a second colour around its middle. */
+    static void planet(ServerLevel room, BlockPos c, int r, String body, String band) {
+        var a = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(Identifier.parse(body)).orElse(Blocks.WHITE_CONCRETE).defaultBlockState();
+        var b = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(Identifier.parse(band)).orElse(Blocks.WHITE_CONCRETE).defaultBlockState();
+        for (int x = -r; x <= r; x++) for (int y = -r; y <= r; y++) for (int z = -r; z <= r; z++) {
+            double d = Math.sqrt(x * x + y * y + z * z);
+            if (d > r || d < r - 1.6) continue;
+            var pos = c.offset(x, y, z);
+            if (pos.getY() < FLOOR + 6 || pos.getY() > 62) continue;
+            room.setBlock(pos, Math.abs(y) <= Math.max(1, r / 7) ? b : a, 2);
+        }
+    }
+
+    /**
+     * The figure: a vast man made of drifting shadow, sampled as particles along his outline every few ticks (head,
+     * shoulders, a long cloak, arms at his sides) so he shimmers rather than standing as blocks. Original design.
+     */
+    static void silhouette(ServerLevel room, long time) {
+        double cx = FIGURE.getX() + 0.5, cz = FIGURE.getZ() + 0.5, base = SURFACE, h = HEIGHT;
+        var rnd = room.getRandom();
+        for (int i = 0; i < 70; i++) {
+            double u = rnd.nextDouble();
+            double y, half;
+            if (u < 0.16) { double a = rnd.nextDouble() * 2 * Math.PI; double r = h * 0.07;     // head
+                room.sendParticles(ParticleTypes.SMOKE, cx + Math.cos(a) * r, base + h * 0.88 + Math.sin(a) * r, cz, 1, 0, 0.02, 0, 0); continue; }
+            y = rnd.nextDouble();                                                                // body and cloak, widening downward
+            half = y > 0.78 ? h * 0.13 : h * (0.09 + 0.07 * (1 - y / 0.78));
+            double side = rnd.nextBoolean() ? 1 : -1;
+            double x = cx + side * half * (0.7 + 0.3 * rnd.nextDouble());
+            room.sendParticles(i % 5 == 0 ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.SMOKE, x, base + y * h * 0.8, cz + (rnd.nextDouble() - 0.5) * 0.8, 1, 0, 0.01, 0, 0);
+        }
+        // His reflection in the still water: a faint pool of light at his feet.
+        for (int i = 0; i < 10; i++) {
+            double a = rnd.nextDouble() * 2 * Math.PI, r = rnd.nextDouble() * h * 0.18;
+            room.sendParticles(ParticleTypes.END_ROD, cx + Math.cos(a) * r, SURFACE, cz + Math.sin(a) * r * 0.5, 1, 0, 0, 0, 0);
+        }
     }
 
     private static void playerTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !in(p)) return;
         double[] last = LAST.get(p.getUUID());
-        boolean grounded = p.onGround() || p.isInWater();
+        boolean grounded = p.onGround();
         if (last != null) {
             double dx = p.getX() - last[0], dz = p.getZ() - last[1];
             boolean wasAir = last[2] > 0;
-            if (grounded && wasAir) ripple(p.getX(), p.getZ(), 26);                                 // landing from a jump
-            else if (grounded && dx * dx + dz * dz > 0.004 && p.tickCount % 6 == 0) ripple(p.getX(), p.getZ(), 14); // a step
+            if (grounded && wasAir) ripple(p.getX(), p.getZ(), 36);                                 // landing from a jump
+            else if (grounded && dx * dx + dz * dz > 0.004 && p.tickCount % 6 == 0) ripple(p.getX(), p.getZ(), 20); // a step
         }
         LAST.put(p.getUUID(), new double[]{p.getX(), p.getZ(), grounded ? 0 : 1});
         // Talking to the figure opens the wishes (again, after walking away and coming back).
-        double dist = Math.sqrt(p.distanceToSqr(FIGURE.getX() + 0.5, FLOOR, FIGURE.getZ() + 0.5));
+        double dist = Math.sqrt(p.distanceToSqr(FIGURE.getX() + 0.5, p.getY(), FIGURE.getZ() + 0.5));
         if (Creation.pending(p)) {
             if (dist < TALK && NEAR.add(p.getUUID())) Creation.open(p);
             else if (dist > TALK + 2) NEAR.remove(p.getUUID());
-            if (p.tickCount % 60 == 0 && !NEAR.contains(p.getUUID())) p.sendOverlayMessage(Component.literal("Walk to the man made of shadow").withColor(0xff7d8792));
+            if (p.tickCount % 60 == 0 && !NEAR.contains(p.getUUID())) p.sendOverlayMessage(Component.literal("Walk to the figure made of shadow").withColor(0xff7d8792));
         }
-        if (p.getY() < FLOOR - 4) p.teleportTo(0.5, FLOOR, 0.5);
+        if (p.getY() < FLOOR - 4) p.teleportTo(0.5, FLOOR + 0.1, 0.5);
     }
 
     private static void ripple(double x, double z, int max) {
         synchronized (RIPPLES) { if (RIPPLES.size() < 64) RIPPLES.add(new Ripple(x, z, max, new int[1])); }
     }
 
-    /** Each ripple is a ring of small splashes on the water that widens and fades. */
+    /**
+     * Each ripple is a pair of rings on the water that widen and fade: a bright crest of light and a fainter trailing
+     * ring of spray, with the spacing growing as it spreads (thin water, not bubbles). The figure shimmers too.
+     */
     private static void levelTick(LevelTickEvent.Post e) {
         if (!(e.getLevel() instanceof ServerLevel level) || !level.dimension().equals(DIMENSION)) return;
+        if (level.getGameTime() % 4 == 0 && !level.players().isEmpty()) silhouette(level, level.getGameTime());
         synchronized (RIPPLES) {
             RIPPLES.removeIf(r -> ++r.age()[0] > r.max());
             for (var r : RIPPLES) {
-                if (r.age()[0] % 2 != 0) continue;
-                double radius = 0.4 + r.age()[0] * 0.32;
-                int points = 8 + (int) (radius * 7);
-                for (int i = 0; i < points; i++) {
-                    double a = i * 2 * Math.PI / points;
-                    level.sendParticles(ParticleTypes.BUBBLE_POP, r.x() + Math.cos(a) * radius, FLOOR + 0.95, r.z() + Math.sin(a) * radius, 1, 0, 0, 0, 0);
+                int age = r.age()[0];
+                if (age % 2 != 0) continue;
+                double crest = 0.3 + age * 0.28, trail = crest - 0.7;
+                int n = 10 + (int) (crest * 8);
+                for (int i = 0; i < n; i++) {
+                    double a = i * 2 * Math.PI / n + age * 0.05;
+                    level.sendParticles(ParticleTypes.END_ROD, r.x() + Math.cos(a) * crest, SURFACE, r.z() + Math.sin(a) * crest, 1, 0, 0, 0, 0);
+                    if (trail > 0.2 && i % 2 == 0)
+                        level.sendParticles(ParticleTypes.SPLASH, r.x() + Math.cos(a) * trail, SURFACE, r.z() + Math.sin(a) * trail, 1, 0, 0, 0, 0);
                 }
             }
         }

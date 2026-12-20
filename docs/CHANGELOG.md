@@ -1,3 +1,13 @@
+# Soul Tree back to a grid, flashy cast effects, a bigger White Room, anatomy views (branch claude/progression)
+
+Author: Claude, from GOD/Noxys's playtest (20 Dec 2026). PROVISIONAL.
+
+- **Soul Tree back to the grid layout** Noxys preferred (the star chart was a mess): the same 277 small buffs, each line a column grouped by branch (Vessel, Spirit, Flow, Techniques, Crown). Drag to move sideways and down, scroll to move down. Assigning keys moved to the Skills page.
+- **Flashy cast effects** (`eternia.power.Vfx`) for every skill, gift and Word power, themed by element: a flare at the caster, a beam to the target, a burst, a widening shockwave and a rising pillar; Lightning calls down a harmless bolt; Fire and Earth explode. Word powers are the biggest.
+- **White Room, bigger and stranger** (Noxys's reference: Eternity's realm): you stand on a paper-thin layer of still pale water (new block, original animated texture) instead of knee-deep water; a vast figure of drifting shadow, 18 blocks tall, replaces the obsidian statue; pale planets hang in the white sky; ripples are widening crests of light with trailing spray. Walk to his feet to make your wishes.
+- **Anatomy views (Noxys):** the Physical view shows no circuit lines at all; the Circuits view fades the body almost away.
+- 5 skill keys and 3 loadout presets (previous entry).
+
 # Five skill keys and three loadout presets (branch claude/progression)
 
 - **5 skill keys** (R, G, V, H, N by default) and **3 loadout presets**: switch with Y, or the 1/2/3 tabs on the Skills page. Each preset keeps its own 5 skills. Existing slots stay in preset 1. On narrow screens the skill bar moves above the hotbar.

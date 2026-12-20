@@ -28,6 +28,7 @@ public final class Power {
         () -> AttachmentType.<Map<Element, Integer>>builder(() -> new EnumMap<>(Element.class)).serialize(Resistances.CODEC.fieldOf("levels"), m -> !m.isEmpty()).build());
 
     public static void register(IEventBus bus) {
+        Vfx.register();
         Stats.ATTRIBUTES.register(bus);
         Status.EFFECTS.register(bus);
         ATTACHMENTS.register(bus);

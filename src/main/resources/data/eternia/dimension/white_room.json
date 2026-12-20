@@ -5,9 +5,18 @@
     "settings": {
       "biome": "minecraft:the_void",
       "layers": [
-        {"block": "minecraft:barrier", "height": 1},
-        {"block": "minecraft:white_concrete", "height": 1},
-        {"block": "minecraft:water", "height": 1}
+        {
+          "block": "minecraft:barrier",
+          "height": 1
+        },
+        {
+          "block": "minecraft:white_concrete",
+          "height": 1
+        },
+        {
+          "block": "eternia:still_water",
+          "height": 1
+        }
       ],
       "lakes": false,
       "features": false,

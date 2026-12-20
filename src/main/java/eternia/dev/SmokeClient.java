@@ -44,9 +44,11 @@ public final class SmokeClient {
             case 1 -> { key(mc, InputConstants.KEY_J); log(mc, "02-codex-character"); }
             // Allocate a Physical Point on the right arm through the real UI, then save it to the server.
             case 2 -> {
+                click(mc, ox + 295 * cs, oy + 61 * cs); // Circuits view: only now are the veins shown and clickable
                 click(mc, ox + 50 * cs, oy + 111 * cs);
                 String pathway = eternia.artisans.CharacterPanel.testState();
                 if (!pathway.startsWith("part=2 ") || !pathway.contains("layer=circuits")) throw new IllegalStateException("Right arm pathway not selected: " + pathway);
+                click(mc, ox + 202 * cs, oy + 61 * cs); // back to the Physical view
                 click(mc, ox + 44 * cs, oy + 119 * cs);
                 String muscle = eternia.artisans.CharacterPanel.testState();
                 if (!muscle.startsWith("part=2 ") || !muscle.contains("layer=physical")) throw new IllegalStateException("Right arm muscle not selected: " + muscle);

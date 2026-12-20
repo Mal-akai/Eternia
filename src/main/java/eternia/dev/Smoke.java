@@ -110,6 +110,12 @@ public final class Smoke {
                 catch (Exception ex2) { LOG.error("Eternia smoke: ability {} failed", a.id(), ex2); }
             }
             LOG.info("Eternia smoke: ran {} Arts abilities without errors out of {}", okA, eternia.progress.Abilities.ALL.size());
+            int okV = 0;
+            for (var theme : eternia.power.Vfx.Theme.values()) {
+                try { eternia.power.Vfx.cast(player, theme, 2); eternia.power.Vfx.self(player, theme, 2); okV++; }
+                catch (Exception ex2) { LOG.error("Eternia smoke: cast effect {} failed", theme, ex2); }
+            }
+            LOG.info("Eternia smoke: played {} cast effect themes out of {}", okV, eternia.power.Vfx.Theme.values().length);
             run(server, "kill @e[tag=eternia_cast_dummy]");
             player.removeAllEffects(); player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO); player.fallDistance = 0;
             run(server, String.format(java.util.Locale.ROOT, "tp %s %.3f %.3f %.3f %.1f %.1f", who, ox, oy, oz, oyaw, opitch));

@@ -43,6 +43,7 @@ public final class Progress {
 
     public static void register(IEventBus bus) {
         Skills.register(bus);
+        eternia.creation.WhiteRoom.BLOCKS.register(bus);
         eternia.creation.Creation.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Progress::network);
@@ -221,6 +222,19 @@ public final class Progress {
         pay(p, ability);
         mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
         AbilityVfx.play(p, ability.id());
+        castVfx(p, ability);
+    }
+
+    /** Big themed cast effects (#49; Noxys wants them flashy). A gift takes the look of its Word's element. */
+    static void castVfx(ServerPlayer p, Ability a) {
+        String affinity = "";
+        if (a.id().startsWith("gift_")) {
+            String word = a.id().substring(5, a.id().lastIndexOf('_')).toUpperCase(java.util.Locale.ROOT);
+            affinity = word + " " + eternia.artisans.PlayerWord.affinity(word);
+        }
+        var theme = eternia.power.Vfx.theme(a.id() + " " + a.name(), affinity);
+        double power = a.fuel() == Ability.Fuel.TAO ? 1.5 + eternia.life.Souls.of(p).capacity() / 2000.0 : 1.3;
+        if (eternia.power.Vfx.aimed(p, 24) != null) eternia.power.Vfx.cast(p, theme, power); else eternia.power.Vfx.self(p, theme, power);
     }
 
     static boolean canPay(ServerPlayer p, Ability a) {

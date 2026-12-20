@@ -205,7 +205,7 @@ final class CharacterScreen extends Screen {
         if(tab==0){
             if(box(x,y,158,53,89,17)){circuitView=false;return true;}
             if(box(x,y,251,53,89,17)){circuitView=true;return true;}
-            AnatomyArt.Hit hit=AnatomyArt.hit(x,y);
+            AnatomyArt.Hit hit=AnatomyArt.hit(x,y,circuitView);
             if(hit!=null){part=hit.part();circuitView=hit.circuit();return true;}
             if(circuitView){
                 int cr=Circuits.rank(circuits,part);
