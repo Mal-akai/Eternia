@@ -55,6 +55,7 @@ jobs:
       - name: Launch ${{ matrix.side }}
         run: bash .github/smoke.sh ${{ matrix.side }} ${{ matrix.side == 'client' && 420 || 300 }}
       - name: Publish client screenshots to the ci-screens branch
+        continue-on-error: true   # screenshots are a convenience; a push race must not fail the build
         if: always() && matrix.side == 'client'
         run: |
           [ -d screens ] && [ -n "$(ls screens)" ] || exit 0
