@@ -1,0 +1,521 @@
+[
+  {
+    "id": "universal_braced_guard",
+    "name": "Braced Guard",
+    "description": "Brace your stance before taking a hit.",
+    "fuel": "STAMINA",
+    "cost": 12,
+    "cooldownSeconds": 12,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 20,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "self",
+      "range": 0,
+      "operations": [
+        {
+          "type": "status",
+          "id": "minecraft:resistance",
+          "durationTicks": 60,
+          "amplifier": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_lunge",
+    "name": "Lunge",
+    "description": "Close a short distance with a forward step.",
+    "fuel": "STAMINA",
+    "cost": 10,
+    "cooldownSeconds": 6,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 20,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "self",
+      "range": 0,
+      "operations": [
+        {
+          "type": "dash",
+          "strength": 1.2,
+          "direction": "forward"
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_palm_strike",
+    "name": "Palm Strike",
+    "description": "A short-range strike to drive a foe away.",
+    "fuel": "STAMINA",
+    "cost": 14,
+    "cooldownSeconds": 8,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 25,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "aimed",
+      "range": 3,
+      "operations": [
+        {
+          "type": "damage",
+          "amount": 3,
+          "element": "PHYSICAL"
+        },
+        {
+          "type": "push",
+          "strength": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_leg_hook",
+    "name": "Leg Hook",
+    "description": "Disrupt a nearby enemy's footing.",
+    "fuel": "STAMINA",
+    "cost": 12,
+    "cooldownSeconds": 10,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 25,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "aimed",
+      "range": 3,
+      "operations": [
+        {
+          "type": "damage",
+          "amount": 2,
+          "element": "PHYSICAL"
+        },
+        {
+          "type": "status",
+          "id": "minecraft:slowness",
+          "durationTicks": 60,
+          "amplifier": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_broad_sweep",
+    "name": "Broad Sweep",
+    "description": "Sweep surrounding threats away.",
+    "fuel": "STAMINA",
+    "cost": 20,
+    "cooldownSeconds": 14,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 40,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "area_hostile",
+      "range": 3,
+      "operations": [
+        {
+          "type": "damage",
+          "amount": 3,
+          "element": "PHYSICAL"
+        },
+        {
+          "type": "push",
+          "strength": 0.8
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_backstep",
+    "name": "Backstep",
+    "description": "Retreat quickly without turning around.",
+    "fuel": "STAMINA",
+    "cost": 8,
+    "cooldownSeconds": 5,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 15,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "self",
+      "range": 0,
+      "operations": [
+        {
+          "type": "dash",
+          "strength": 0.9,
+          "direction": "backward"
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_quickfoot",
+    "name": "Quickfoot",
+    "description": "Accelerate briefly for repositioning.",
+    "fuel": "STAMINA",
+    "cost": 10,
+    "cooldownSeconds": 12,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 20,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "self",
+      "range": 0,
+      "operations": [
+        {
+          "type": "status",
+          "id": "minecraft:speed",
+          "durationTicks": 100,
+          "amplifier": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_leaping_step",
+    "name": "Leaping Step",
+    "description": "Train a controlled leap.",
+    "fuel": "STAMINA",
+    "cost": 12,
+    "cooldownSeconds": 10,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 25,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "self",
+      "range": 0,
+      "operations": [
+        {
+          "type": "status",
+          "id": "minecraft:jump_boost",
+          "durationTicks": 80,
+          "amplifier": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_stone_breath",
+    "name": "Stone Breath",
+    "description": "Control your breathing and steady your stance.",
+    "fuel": "STAMINA",
+    "cost": 15,
+    "cooldownSeconds": 20,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 30,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "self",
+      "range": 0,
+      "operations": [
+        {
+          "type": "status",
+          "id": "minecraft:resistance",
+          "durationTicks": 100,
+          "amplifier": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_patient_hands",
+    "name": "Patient Hands",
+    "description": "Focus your movements while working.",
+    "fuel": "STAMINA",
+    "cost": 14,
+    "cooldownSeconds": 25,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 30,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "self",
+      "range": 0,
+      "operations": [
+        {
+          "type": "status",
+          "id": "minecraft:haste",
+          "durationTicks": 160,
+          "amplifier": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_enduring_stride",
+    "name": "Enduring Stride",
+    "description": "Maintain a measured pace over difficult ground.",
+    "fuel": "STAMINA",
+    "cost": 18,
+    "cooldownSeconds": 30,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 35,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "self",
+      "range": 0,
+      "operations": [
+        {
+          "type": "status",
+          "id": "minecraft:speed",
+          "durationTicks": 200,
+          "amplifier": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_shield_advance",
+    "name": "Shield Advance",
+    "description": "Advance while briefly braced.",
+    "fuel": "STAMINA",
+    "cost": 22,
+    "cooldownSeconds": 16,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 40,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "self",
+      "range": 0,
+      "operations": [
+        {
+          "type": "status",
+          "id": "minecraft:resistance",
+          "durationTicks": 60,
+          "amplifier": 0
+        },
+        {
+          "type": "dash",
+          "strength": 0.7,
+          "direction": "forward"
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_measured_counter",
+    "name": "Measured Counter",
+    "description": "A practiced hit that weakens an opponent's next attack.",
+    "fuel": "STAMINA",
+    "cost": 16,
+    "cooldownSeconds": 14,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 35,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "aimed",
+      "range": 3,
+      "operations": [
+        {
+          "type": "damage",
+          "amount": 4,
+          "element": "PHYSICAL"
+        },
+        {
+          "type": "status",
+          "id": "minecraft:weakness",
+          "durationTicks": 80,
+          "amplifier": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_hammer_palm",
+    "name": "Hammer Palm",
+    "description": "A concentrated unarmed blow.",
+    "fuel": "STAMINA",
+    "cost": 24,
+    "cooldownSeconds": 16,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 45,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "aimed",
+      "range": 3,
+      "operations": [
+        {
+          "type": "damage",
+          "amount": 6,
+          "element": "PHYSICAL"
+        },
+        {
+          "type": "push",
+          "strength": 0.65
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_soft_landing",
+    "name": "Soft Landing",
+    "description": "Practice absorbing the impact of a fall.",
+    "fuel": "STAMINA",
+    "cost": 18,
+    "cooldownSeconds": 18,
+    "requirement": {
+      "resource": "STAMINA",
+      "minimumCapacity": 30,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "self",
+      "range": 0,
+      "operations": [
+        {
+          "type": "status",
+          "id": "minecraft:slow_falling",
+          "durationTicks": 80,
+          "amplifier": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_heat_sense",
+    "name": "Heat Sense",
+    "description": "Detect nearby living heat signatures; no elemental affinity needed.",
+    "fuel": "MANA",
+    "cost": 14,
+    "cooldownSeconds": 15,
+    "requirement": {
+      "resource": "MANA",
+      "minimumCapacity": 30,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "area_living",
+      "range": 12,
+      "operations": [
+        {
+          "type": "reveal",
+          "filter": "living_heat",
+          "durationTicks": 100
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_danger_sense",
+    "name": "Danger Sense",
+    "description": "Reveal nearby hostile creatures.",
+    "fuel": "MANA",
+    "cost": 18,
+    "cooldownSeconds": 20,
+    "requirement": {
+      "resource": "MANA",
+      "minimumCapacity": 40,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "area_hostile",
+      "range": 12,
+      "operations": [
+        {
+          "type": "status",
+          "id": "minecraft:glowing",
+          "durationTicks": 100,
+          "amplifier": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_echo_sense",
+    "name": "Echo Sense",
+    "description": "Find moving living creatures nearby.",
+    "fuel": "MANA",
+    "cost": 16,
+    "cooldownSeconds": 16,
+    "requirement": {
+      "resource": "MANA",
+      "minimumCapacity": 35,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "area_living",
+      "range": 10,
+      "operations": [
+        {
+          "type": "reveal",
+          "filter": "moving_living",
+          "durationTicks": 80
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_night_sense",
+    "name": "Night Sense",
+    "description": "Use trained magical perception in darkness.",
+    "fuel": "MANA",
+    "cost": 12,
+    "cooldownSeconds": 20,
+    "requirement": {
+      "resource": "MANA",
+      "minimumCapacity": 25,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "self",
+      "range": 0,
+      "operations": [
+        {
+          "type": "status",
+          "id": "minecraft:night_vision",
+          "durationTicks": 220,
+          "amplifier": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "universal_residue_sense",
+    "name": "Residue Sense",
+    "description": "Detect nearby magical items or active magical structures.",
+    "fuel": "MANA",
+    "cost": 25,
+    "cooldownSeconds": 24,
+    "requirement": {
+      "resource": "MANA",
+      "minimumCapacity": 50,
+      "affinity": "ANY"
+    },
+    "effect": {
+      "target": "area",
+      "range": 10,
+      "operations": [
+        {
+          "type": "reveal",
+          "filter": "magika_residue",
+          "durationTicks": 120
+        }
+      ]
+    }
+  }
+]
