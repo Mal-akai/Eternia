@@ -15,8 +15,8 @@ import static eternia.artisans.Artisans.*;
 import static eternia.artisans.Rules.*;
 
 final class Lapidary {
-    static final DeferredItem<Item> HELM=ITEMS.registerSimpleItem("miners_helmet",()->new Item.Properties().stacksTo(1));
-    static final DeferredItem<Item> LENS=ITEMS.registerSimpleItem("lapidary_glasses",()->new Item.Properties().stacksTo(1));
+    static final DeferredItem<Item> HELM=ITEMS.registerSimpleItem("miners_helmet",()->new Item.Properties().stacksTo(1).equippable(net.minecraft.world.entity.EquipmentSlot.HEAD));
+    static final DeferredItem<Item> LENS=ITEMS.registerSimpleItem("lapidary_glasses",()->new Item.Properties().stacksTo(1).equippable(net.minecraft.world.entity.EquipmentSlot.HEAD));
     static final List<DeferredItem<Item>> POWDER=Arrays.stream(NAME)
         .map(n->ITEMS.registerSimpleItem(n.toLowerCase(Locale.ROOT)+"_mana_crystal_dust")).toList();
     static final DeferredRegister<RecipeSerializer<?>> RECIPES=DeferredRegister.create(Registries.RECIPE_SERIALIZER,ID);
@@ -24,7 +24,9 @@ final class Lapidary {
         RECIPES.register("reform",()->new RecipeSerializer<>(com.mojang.serialization.MapCodec.unit(Reform::new),net.minecraft.network.codec.StreamCodec.unit(new Reform())));
     static void register(IEventBus bus){RECIPES.register(bus);}
     static boolean equipped(ServerPlayer p,boolean mining){
-        return p.getOffhandItem().is(mining?HELM.get():LENS.get());
+        // Worn on the head, or held in the offhand (until native accessory slots exist).
+        var item=mining?HELM.get():LENS.get();
+        return p.getOffhandItem().is(item)||p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(item);
     }
     static void give(ServerPlayer p,ItemStack stack){
         p.getInventory().add(stack);

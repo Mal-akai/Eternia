@@ -133,7 +133,7 @@ final class Client extends Screen {
         super.onClose();
     }
     long elapsed(){return (System.nanoTime()-start)/1000000;}
-    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event,boolean doubleClick){double x=event.x(),y=event.y();int button=event.button();
+    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event,boolean doubleClick){double x=event.x(),y=event.y();int button=eternia.port.PortGui.legacyButton(event.button());
         if((waiting&&state.mode()!=1)||button!=(state.mode()==11?state.details():0))return false;
         if(state.mode()==1){
             int tier=state.tier(),adv=state.y();
@@ -173,7 +173,7 @@ final class Client extends Screen {
     void send(int mode,int value){
         net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Signal(mode,state.token(),0,0,0,0,value,0));
     }
-    @Override public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event){double x=event.x(),y=event.y();int button=event.button();
+    @Override public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event){double x=event.x(),y=event.y();int button=eternia.port.PortGui.legacyButton(event.button());
         if(state.mode()==11&&button==state.details()&&down>=0&&!waiting){
             waiting=true;send(14,frame);return true;
         }
