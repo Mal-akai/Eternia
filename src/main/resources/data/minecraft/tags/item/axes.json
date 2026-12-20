@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "eternia_dragonkind:inferno_axe",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:withered_axe",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:glacial_axe",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:tempest_axe",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:light_axe",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:earth_axe",
+   "required": false
+  }
+ ]
+}

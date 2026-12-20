@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SHS",
+  "CEC",
+  "SBS"
+ ],
+ "key": {
+  "S": "eternia_dragonkind:psychic_scale",
+  "H": "eternia_dragonkind:psychic_heart",
+  "C": "eternia_dragonkind:psychic_claw",
+  "E": "minecraft:elytra",
+  "B": "eternia_dragonkind:psychic_blood"
+ },
+ "result": {
+  "id": "eternia_dragonkind:psychic_wings",
+  "count": 1
+ }
+}

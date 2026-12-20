@@ -1,0 +1,19 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:dirt",
+  "minecraft:grass_block",
+  "minecraft:coarse_dirt",
+  "minecraft:gravel",
+  "minecraft:sand",
+  "minecraft:red_sand",
+  "minecraft:snow_block",
+  "minecraft:clay",
+  "minecraft:mud",
+  "#minecraft:base_stone_overworld",
+  "#minecraft:base_stone_nether",
+  "minecraft:sandstone",
+  "minecraft:terracotta",
+  "minecraft:rooted_dirt"
+ ]
+}

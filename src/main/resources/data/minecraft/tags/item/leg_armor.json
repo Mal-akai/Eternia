@@ -1,0 +1,77 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "eternia_dragonkind:inferno_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:glacial_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:tempest_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:withered_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:inferno_light_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:inferno_heavy_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:withered_light_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:withered_heavy_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:glacial_light_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:glacial_heavy_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:tempest_light_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:tempest_heavy_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:light_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:light_light_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:light_heavy_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:earth_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:earth_light_leggings",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:earth_heavy_leggings",
+   "required": false
+  }
+ ]
+}
