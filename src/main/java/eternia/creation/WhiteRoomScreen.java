@@ -15,7 +15,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
  * wish of power, wish of the past, confirmation. Esc does not close it: the soul must choose.
  */
 public final class WhiteRoomScreen extends Screen {
-    static final int INK = 0xff2a2f36, SOFT = 0xff7d8792, GOLD = 0xffc89b3c, CARD = 0xfff7f8fa, EDGE = 0xffcfd5dc, PICK = 0xffe9dcc0;
+    static final int INK = 0xff2a2f36, SOFT = 0xff7d8792, GOLD = 0xffc89b3c, CARD = 0xd8f7f8fa, EDGE = 0xffcfd5dc, PICK = 0xe0e9dcc0;
     CreationOpen data;
     final boolean preview;
     int stage, power = -1, past = -1;
@@ -50,12 +50,12 @@ public final class WhiteRoomScreen extends Screen {
                 cards(g, mx, my, List.of("Human"), List.of("Adaptable, with no limit to what you can become. The only path open in this age."), 0);
                 button(g, mx, my, "Continue", true); }
             case 2 -> { title(g, "The Second Wish: a gift of power");
-                g.centeredText(font, "Something in your soul answers. Choose one of its powers. Systemus will teach you its first form.", width / 2, 44, SOFT);
+                sub(g, "Something in your soul answers. Choose one of its powers. Systemus will teach you its first form.");
                 cards(g, mx, my, data.names(), data.descriptions(), power);
                 if (data.rerollsLeft() > 0) smallButton(g, mx, my, width / 2 - 140, height - 30, "Ask again (" + data.rerollsLeft() + " left)");
                 button(g, mx, my, "Continue", power >= 0); }
             case 3 -> { title(g, "The Third Wish: who you were");
-                g.centeredText(font, "What did you spend your life getting good at?", width / 2, 44, SOFT);
+                sub(g, "What did you spend your life getting good at?");
                 var bg = Creation.BACKGROUNDS;
                 cards(g, mx, my, bg.stream().map(Creation.Background::name).toList(), bg.stream().map(Creation.Background::story).toList(), past);
                 button(g, mx, my, "Continue", past >= 0); }
@@ -104,6 +104,13 @@ public final class WhiteRoomScreen extends Screen {
 
     void title(GuiGraphicsExtractor g, String s) { g.centeredText(font, s, width / 2, 26, INK); }
 
+    /** A centred subtitle that wraps on narrow screens. */
+    void sub(GuiGraphicsExtractor g, String s) {
+        var lines = font.split(Component.literal(s), Math.max(100, width - 40));
+        int y = 40;
+        for (var line : lines) { g.centeredText(font, line, width / 2, y, SOFT); y += 10; }
+    }
+
     void text(GuiGraphicsExtractor g, String a, String b, String button) {
         int w = Math.min(320, width - 40), x = (width - w) / 2;
         int y = g.textWithWordWrap(font, Component.literal(a), x, 30, w, INK, false) + 6;
@@ -114,7 +121,7 @@ public final class WhiteRoomScreen extends Screen {
     // Cards: a row of equal boxes across the middle of the screen.
     int cardW(int n) { return Math.min(130, (width - 40 - (n - 1) * 8) / Math.max(1, n)); }
     int cardX(int n, int i) { int w = cardW(n); return (width - (n * w + (n - 1) * 8)) / 2 + i * (w + 8); }
-    int cardY() { return 60; }
+    int cardY() { return 64; }
     int cardH() { return Math.min(110, height - 120); }
 
     void cards(GuiGraphicsExtractor g, int mx, int my, List<String> names, List<String> descs, int picked) {
