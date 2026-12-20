@@ -51,25 +51,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#fffdf5",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
-                },
-                {
-                  "kind": "PILLAR",
-                  "anchor": "target",
-                  "color": "#fff4da",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
                 }
               ],
-              "desc": "18 light damage; glowing for 15s. Affects the aimed creature within 28 blocks."
+              "desc": "18 light damage; glowing for 15s. Affects the aimed creature within 28 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_the_one_i_create_flame",
@@ -92,31 +77,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "BEAM",
                   "anchor": "beam",
                   "color": "#fffdf5",
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 12,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "15 fire damage; ignite for 8s. Affects non-allied living creatures ahead within 14 blocks."
+              "desc": "15 fire damage; ignite for 8s. Affects non-allied living creatures ahead within 14 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_the_one_i_create_force",
@@ -140,14 +110,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "WHITE_RING",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 12,
-                  "life": 48,
-                  "length": 0
-                },
-                {
                   "kind": "RING",
                   "anchor": "caster",
                   "color": "#fffdf5",
@@ -156,7 +118,8 @@
                   "length": 0
                 }
               ],
-              "desc": "14 wind damage; repel creatures. Affects nearby non-allied living creatures within 12 blocks."
+              "desc": "14 wind damage; repel creatures. Affects nearby non-allied living creatures within 12 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_the_one_i_create_life",
@@ -186,31 +149,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "SPHERE",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#fffdf5",
                   "size": 8,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "PILLAR",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
                 }
               ],
-              "desc": "restore 18 health; regeneration for 12s. Affects the caster and nearby players within 12 blocks."
+              "desc": "restore 18 health; regeneration for 12s. Affects the caster and nearby players within 12 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -240,31 +188,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "WHITE_RING",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 5,
-                  "life": 48,
-                  "length": 0
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#fffdf5",
                   "size": 4,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "PILLAR",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
                 }
               ],
-              "desc": "up to 32 absorption health; resistance for 16s. Affects the caster."
+              "desc": "up to 32 absorption health; resistance for 16s. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_the_one_i_create_motion",
@@ -289,14 +222,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "WHITE_RING",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 5,
-                  "life": 48,
-                  "length": 0
-                },
-                {
                   "kind": "RING",
                   "anchor": "caster",
                   "color": "#fffdf5",
@@ -305,7 +230,8 @@
                   "length": 0
                 }
               ],
-              "desc": "forward dash; speed for 12s. Affects the caster."
+              "desc": "forward dash; speed for 12s. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_the_one_i_create_space",
@@ -323,14 +249,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "WHITE_RING",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 5,
-                  "life": 48,
-                  "length": 0
-                },
-                {
                   "kind": "FLASH",
                   "anchor": "caster",
                   "color": "#fffdf5",
@@ -339,7 +257,8 @@
                   "length": 0
                 }
               ],
-              "desc": "short-range teleport. Affects the caster."
+              "desc": "short-range teleport. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_the_one_i_create_a_path",
@@ -377,22 +296,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
-                  "kind": "WHITE_RING",
-                  "anchor": "caster",
-                  "color": "#fffdf5",
-                  "size": 12,
-                  "life": 48,
-                  "length": 0
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#fff4da",
@@ -401,7 +304,8 @@
                   "length": 0
                 }
               ],
-              "desc": "slow falling for 30s; night vision for 60s. Affects the caster and nearby players within 12 blocks."
+              "desc": "slow falling for 30s; night vision for 60s. Affects the caster and nearby players within 12 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -428,14 +332,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "WHITE_RING",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 5,
-                  "life": 48,
-                  "length": 0
-                },
-                {
                   "kind": "FLASH",
                   "anchor": "caster",
                   "color": "#fffdf5",
@@ -444,7 +340,8 @@
                   "length": 0
                 }
               ],
-              "desc": "cleanse harmful conditions; restore 16 health. Affects the caster."
+              "desc": "cleanse harmful conditions; restore 16 health. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_the_one_i_create_renewal",
@@ -465,31 +362,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "WHITE_RING",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 14,
-                  "life": 48,
-                  "length": 0
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#fffdf5",
                   "size": 8,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "PILLAR",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
                 }
               ],
-              "desc": "cleanse harmful conditions; restore 24 health. Affects the caster and nearby players within 16 blocks."
+              "desc": "cleanse harmful conditions; restore 24 health. Affects the caster and nearby players within 16 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_the_one_i_create_a_boundary",
@@ -514,31 +396,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "WHITE_RING",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 14,
-                  "life": 48,
-                  "length": 0
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#fffdf5",
                   "size": 8,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#fff4da",
-                  "size": 12,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "repel creatures; slowness for 12s. Affects nearby non-allied living creatures within 14 blocks."
+              "desc": "repel creatures; slowness for 12s. Affects nearby non-allied living creatures within 14 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_the_one_white_room_echo",
@@ -580,17 +447,10 @@
                   "size": 5,
                   "life": 48,
                   "length": 0
-                },
-                {
-                  "kind": "THE_ONE",
-                  "anchor": "ahead",
-                  "color": "#ffffff",
-                  "size": 12,
-                  "life": 64,
-                  "length": 0
                 }
               ],
-              "desc": "Manifest a temporary White Room visual echo with The One's cosmic silhouette and reflection; brief night vision only, not actual realm creation."
+              "desc": "Manifest a temporary White Room visual echo with The One's cosmic silhouette and reflection; brief night vision only, not actual realm creation.",
+              "visualClass": "ABILITY"
             }
           ]
         }
@@ -629,27 +489,12 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "SPHERE",
-                  "anchor": "target",
-                  "color": "#efabff",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "target",
-                  "color": "#8948d5",
-                  "size": 12,
-                  "life": 26,
-                  "length": 0
                 }
               ],
               "native": "tao_in",
               "amount": 40,
-              "desc": "Move available current Tao from another non-player soul into your available capacity; no overflow."
+              "desc": "Move available current Tao from another non-player soul into your available capacity; no overflow.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_noxys_devour_vitality",
@@ -668,19 +513,12 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "SPHERE",
-                  "anchor": "target",
-                  "color": "#efabff",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
               "native": "health_in",
               "amount": 8,
-              "desc": "Transfer available living vitality into your missing health, leaving the source alive."
+              "desc": "Transfer available living vitality into your missing health, leaving the source alive.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_noxys_devouring_grip",
@@ -711,17 +549,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "target",
-                  "color": "#efabff",
-                  "size": 10,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "pull creatures inward; weakness for 8s. Affects the aimed creature within 10 blocks."
+              "desc": "pull creatures inward; weakness for 8s. Affects the aimed creature within 10 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -751,31 +582,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#8948d5",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "RING",
                   "anchor": "caster",
                   "color": "#efabff",
                   "size": 8,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "SPHERE",
-                  "anchor": "caster",
-                  "color": "#8948d5",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "8 darkness damage; pull creatures inward. Affects nearby non-allied living creatures within 8 blocks."
+              "desc": "8 darkness damage; pull creatures inward. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_noxys_ravenous_maw",
@@ -806,25 +622,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#efabff",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
-                },
-                {
-                  "kind": "SPHERE",
-                  "anchor": "target",
-                  "color": "#8948d5",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "13 darkness damage; weakness for 8s. Affects the aimed creature within 16 blocks."
+              "desc": "13 darkness damage; weakness for 8s. Affects the aimed creature within 16 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_noxys_devouring_vortex",
@@ -854,25 +655,10 @@
                   "size": 10,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#efabff",
-                  "size": 10,
-                  "life": 26,
-                  "length": 0
-                },
-                {
-                  "kind": "DOME",
-                  "anchor": "caster",
-                  "color": "#8948d5",
-                  "size": 8,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "11 darkness damage; pull creatures inward. Affects nearby non-allied living creatures within 10 blocks."
+              "desc": "11 darkness damage; pull creatures inward. Affects nearby non-allied living creatures within 10 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -908,25 +694,10 @@
                   "size": 5,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "SPHERE",
-                  "anchor": "caster",
-                  "color": "#efabff",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
-                  "kind": "DOME",
-                  "anchor": "caster",
-                  "color": "#8948d5",
-                  "size": 4,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "up to 12 absorption health; regeneration for 8s. Affects the caster."
+              "desc": "up to 12 absorption health; regeneration for 8s. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_noxys_hunger_shroud",
@@ -958,17 +729,10 @@
                   "size": 5,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#efabff",
-                  "size": 5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "invisibility for 8s; speed for 8s. Affects the caster."
+              "desc": "invisibility for 8s; speed for 8s. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_noxys_abyssal_release",
@@ -998,25 +762,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "caster",
-                  "color": "#efabff",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#8948d5",
-                  "size": 12,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "15 darkness damage; repel creatures. Affects non-allied living creatures ahead within 12 blocks."
+              "desc": "15 darkness damage; repel creatures. Affects non-allied living creatures ahead within 12 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         }
@@ -1026,14 +775,104 @@
       "displayName": "Mahō",
       "sourceWord": "TRANSFER",
       "wordRecordStatus": "confirmed",
-      "canon": "Moves defined properties between holders; user confirmed Mahō transferred his Monarch away. Prototype Tao/health transfers conserve their source, not permanent soul/Monarch transfer.",
+      "canon": "Confirmed: Mahō's Word is TRANSFER; he transferred his Monarch away. His canonical Ascendant Main Ability is Event Horizon, powered by Aethernexus: absorption and conversion of elemental energies, with Quantum Rain as its spell. The other transfer packages are provisional and are NOT confirmed canonical ability names.",
       "visibility": "OPERATOR_PLAYTEST_ONLY",
       "palette": {
-        "primary": "#2ac7b6",
-        "accent": "#f0cf8c",
-        "provisional": true
+        "primary": "#43dbff",
+        "accent": "#9062ff",
+        "provisional": false
       },
       "packages": [
+        {
+          "id": "legend_maho_event_horizon",
+          "name": "Event Horizon",
+          "skills": [
+            {
+              "id": "legend_maho_energy_absorption",
+              "name": "Energy Absorption",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "native": "horizon_absorb",
+              "do": [],
+              "visualClass": "ABILITY",
+              "visuals": [],
+              "desc": "Arm reactive absorption; external tagged elemental damage fills the finite 60-second charge ledger. Capacity governs full versus partial absorption."
+            },
+            {
+              "id": "legend_maho_recharge",
+              "name": "Recharge",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "native": "horizon_recharge",
+              "do": [],
+              "visualClass": "ABILITY",
+              "visuals": [],
+              "desc": "Convert up to three stored charges into missing Magika; no overflow."
+            },
+            {
+              "id": "legend_maho_refraction",
+              "name": "Refraction",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "native": "horizon_refraction",
+              "do": [],
+              "visualClass": "ABILITY",
+              "visuals": [],
+              "desc": "Spend two charges to empower the next matching-element hit."
+            },
+            {
+              "id": "legend_maho_overclock",
+              "name": "Overclock",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "native": "horizon_overclock",
+              "do": [],
+              "visualClass": "ABILITY",
+              "visuals": [],
+              "desc": "Spend a charge for temporary resistance to the latest stored element."
+            },
+            {
+              "id": "legend_maho_quantum_rain",
+              "name": "Quantum Rain",
+              "target": "self",
+              "range": 48,
+              "radius": 18,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "native": "horizon_rain",
+              "do": [],
+              "visualClass": "SPELL",
+              "visuals": [],
+              "desc": "Spend at least six charges. A prismatic starfield rises for five seconds, then overhead sigils release five elemental waves; nine or more create a delayed Singularity."
+            },
+            {
+              "id": "legend_maho_aethernexus_aura",
+              "name": "Aethernexus Aura (visual test)",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "native": "horizon_aura",
+              "do": [],
+              "visualClass": "ABILITY",
+              "visuals": [],
+              "desc": "Toggle the cyan/violet flowing aura. This is a cosmetic test, not a new canon combat skill."
+            }
+          ]
+        },
         {
           "id": "legend_maho_tao_exchange",
           "name": "Tao Exchange",
@@ -1055,19 +894,12 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "SPHERE",
-                  "anchor": "target",
-                  "color": "#f0cf8c",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
               "native": "tao_in",
               "amount": 30,
-              "desc": "Move available current Tao from another non-player soul into your available capacity; no overflow."
+              "desc": "Move available current Tao from another non-player soul into your available capacity; no overflow.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_maho_bestow_tao",
@@ -1086,19 +918,12 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "PILLAR",
-                  "anchor": "target",
-                  "color": "#f0cf8c",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
                 }
               ],
               "native": "tao_out",
               "amount": 30,
-              "desc": "Move your current Tao into another non-player soul's available capacity; no creation."
+              "desc": "Move your current Tao into another non-player soul's available capacity; no creation.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_maho_greater_exchange",
@@ -1111,33 +936,18 @@
               "do": [],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#2ac7b6",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "BEAM",
                   "anchor": "beam",
                   "color": "#f0cf8c",
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "target",
-                  "color": "#2ac7b6",
-                  "size": 12,
-                  "life": 26,
-                  "length": 0
                 }
               ],
               "native": "tao_out",
               "amount": 75,
-              "desc": "Move your current Tao into another non-player soul's available capacity; no creation."
+              "desc": "Move your current Tao into another non-player soul's available capacity; no creation.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -1162,19 +972,12 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "SPHERE",
-                  "anchor": "target",
-                  "color": "#f0cf8c",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
               "native": "health_in",
               "amount": 6,
-              "desc": "Transfer available living vitality into your missing health, leaving the source alive."
+              "desc": "Transfer available living vitality into your missing health, leaving the source alive.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_maho_bestow_vitality",
@@ -1193,19 +996,12 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "SPHERE",
-                  "anchor": "target",
-                  "color": "#f0cf8c",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
               "native": "health_out",
               "amount": 6,
-              "desc": "Transfer your available living vitality into a non-player target's missing health, leaving yourself alive."
+              "desc": "Transfer your available living vitality into a non-player target's missing health, leaving yourself alive.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_maho_greater_bestowal",
@@ -1218,33 +1014,18 @@
               "do": [],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#2ac7b6",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "BEAM",
                   "anchor": "beam",
                   "color": "#f0cf8c",
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "PILLAR",
-                  "anchor": "target",
-                  "color": "#2ac7b6",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
                 }
               ],
               "native": "health_out",
               "amount": 12,
-              "desc": "Transfer your available living vitality into a non-player target's missing health, leaving yourself alive."
+              "desc": "Transfer your available living vitality into a non-player target's missing health, leaving yourself alive.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -1275,17 +1056,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "target",
-                  "color": "#f0cf8c",
-                  "size": 12,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "repel creatures. Affects the aimed creature within 12 blocks."
+              "desc": "repel creatures. Affects the aimed creature within 12 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_maho_transfer_lift",
@@ -1309,17 +1083,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "PILLAR",
-                  "anchor": "target",
-                  "color": "#f0cf8c",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
                 }
               ],
-              "desc": "lift targets. Affects the aimed creature within 12 blocks."
+              "desc": "lift targets. Affects the aimed creature within 12 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_maho_transfer_momentum",
@@ -1338,14 +1105,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#2ac7b6",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "RING",
                   "anchor": "caster",
                   "color": "#f0cf8c",
@@ -1354,7 +1113,8 @@
                   "length": 0
                 }
               ],
-              "desc": "forward dash. Affects the caster."
+              "desc": "forward dash. Affects the caster.",
+              "visualClass": "ABILITY"
             }
           ]
         }
@@ -1389,31 +1149,16 @@
                 {
                   "kind": "BEAM",
                   "anchor": "beam",
-                  "color": "#e34849",
+                  "color": "#e5e5e5",
                   "size": 0.38,
                   "life": 14,
-                  "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#fff0e1",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "target",
-                  "color": "#e34849",
-                  "size": 8,
-                  "life": 26,
                   "length": 0
                 }
               ],
               "native": "break_barrier",
               "amount": 0,
-              "desc": "Break the aimed non-player creature's existing absorption-health barrier."
+              "desc": "Break the aimed non-player creature's existing absorption-health barrier.",
+              "visualClass": "PHYSICAL"
             },
             {
               "id": "legend_origin_ketsu_break_enhancement",
@@ -1428,23 +1173,16 @@
                 {
                   "kind": "BEAM",
                   "anchor": "beam",
-                  "color": "#e34849",
+                  "color": "#e5e5e5",
                   "size": 0.38,
                   "life": 14,
-                  "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#fff0e1",
-                  "size": 1.7,
-                  "life": 10,
                   "length": 0
                 }
               ],
               "native": "break_effects",
               "amount": 0,
-              "desc": "Remove existing beneficial status effects from the aimed non-player creature."
+              "desc": "Remove existing beneficial status effects from the aimed non-player creature.",
+              "visualClass": "PHYSICAL"
             },
             {
               "id": "legend_origin_ketsu_break_force",
@@ -1468,31 +1206,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#e34849",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "RING",
                   "anchor": "caster",
-                  "color": "#fff0e1",
+                  "color": "#e5e5e5",
                   "size": 8,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "caster",
-                  "color": "#e34849",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "12 physical damage; repel creatures. Affects non-allied living creatures ahead within 8 blocks."
+              "desc": "12 physical damage; repel creatures. Affects non-allied living creatures ahead within 8 blocks.",
+              "visualClass": "PHYSICAL"
             }
           ]
         },
@@ -1515,23 +1238,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "FLASH",
-                  "anchor": "caster",
-                  "color": "#e34849",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
-                },
-                {
                   "kind": "RING",
                   "anchor": "caster",
-                  "color": "#fff0e1",
+                  "color": "#e5e5e5",
                   "size": 5,
                   "life": 26,
                   "length": 0
                 }
               ],
-              "desc": "cleanse harmful conditions. Affects the caster."
+              "desc": "cleanse harmful conditions. Affects the caster.",
+              "visualClass": "PHYSICAL"
             },
             {
               "id": "legend_origin_ketsu_break_restraint",
@@ -1553,23 +1269,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#e34849",
-                  "size": 5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "BEAM",
                   "anchor": "beam",
-                  "color": "#fff0e1",
+                  "color": "#e5e5e5",
                   "size": 0.38,
                   "life": 14,
                   "length": 0
                 }
               ],
-              "desc": "cleanse harmful conditions; forward dash. Affects the caster."
+              "desc": "cleanse harmful conditions; forward dash. Affects the caster.",
+              "visualClass": "PHYSICAL"
             },
             {
               "id": "legend_origin_ketsu_break_pursuit",
@@ -1593,23 +1302,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#e34849",
-                  "size": 5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
-                  "color": "#fff0e1",
+                  "color": "#e5e5e5",
                   "size": 4,
                   "life": 26,
                   "length": 0
                 }
               ],
-              "desc": "make pursuing creatures lose their target; speed for 8s. Affects the caster."
+              "desc": "make pursuing creatures lose their target; speed for 8s. Affects the caster.",
+              "visualClass": "PHYSICAL"
             }
           ]
         },
@@ -1636,21 +1338,14 @@
                 {
                   "kind": "BEAM",
                   "anchor": "beam",
-                  "color": "#e34849",
+                  "color": "#e5e5e5",
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#fff0e1",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "14 physical damage. Affects the aimed creature within 6 blocks."
+              "desc": "14 physical damage. Affects the aimed creature within 6 blocks.",
+              "visualClass": "PHYSICAL"
             },
             {
               "id": "legend_origin_ketsu_break_formation",
@@ -1676,21 +1371,14 @@
                 {
                   "kind": "RING",
                   "anchor": "caster",
-                  "color": "#e34849",
+                  "color": "#e5e5e5",
                   "size": 10,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "caster",
-                  "color": "#fff0e1",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "10 physical damage; repel creatures. Affects non-allied living creatures ahead within 10 blocks."
+              "desc": "10 physical damage; repel creatures. Affects non-allied living creatures ahead within 10 blocks.",
+              "visualClass": "PHYSICAL"
             },
             {
               "id": "legend_origin_ketsu_breaking_point",
@@ -1715,31 +1403,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#e34849",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#fff0e1",
-                  "size": 8,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "PILLAR",
                   "anchor": "caster",
-                  "color": "#e34849",
+                  "color": "#e5e5e5",
                   "size": 1.1,
                   "life": 26,
                   "length": 8
                 }
               ],
-              "desc": "16 earth damage; slowness for 7s. Affects nearby non-allied living creatures within 8 blocks."
+              "desc": "16 earth damage; slowness for 7s. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "PHYSICAL"
             }
           ]
         }
@@ -1784,14 +1457,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#a484f7",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "RING",
                   "anchor": "caster",
                   "color": "#7de6ff",
@@ -1800,7 +1465,8 @@
                   "length": 0
                 }
               ],
-              "desc": "forward dash; speed for 8s. Affects the caster."
+              "desc": "forward dash; speed for 8s. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_jinrui_actualize_protection",
@@ -1830,17 +1496,10 @@
                   "size": 4,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#7de6ff",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "up to 12 absorption health; resistance for 8s. Affects the caster."
+              "desc": "up to 12 absorption health; resistance for 8s. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_jinrui_actualize_recovery",
@@ -1864,14 +1523,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "SPHERE",
-                  "anchor": "caster",
-                  "color": "#a484f7",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "PILLAR",
                   "anchor": "caster",
                   "color": "#7de6ff",
@@ -1880,7 +1531,8 @@
                   "length": 8
                 }
               ],
-              "desc": "restore 9 health; regeneration for 7s. Affects the caster."
+              "desc": "restore 9 health; regeneration for 7s. Affects the caster.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -1911,17 +1563,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#7de6ff",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "repel creatures. Affects the aimed creature within 14 blocks."
+              "desc": "repel creatures. Affects the aimed creature within 14 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_jinrui_actualize_impact",
@@ -1946,25 +1591,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "SPHERE",
-                  "anchor": "target",
-                  "color": "#7de6ff",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#a484f7",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "12 space damage. Affects the aimed creature within 18 blocks."
+              "desc": "12 space damage. Affects the aimed creature within 18 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_jinrui_actualize_a_field",
@@ -1988,31 +1618,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#a484f7",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#7de6ff",
                   "size": 8,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#a484f7",
-                  "size": 9,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "10 space damage; repel creatures. Affects nearby non-allied living creatures within 9 blocks."
+              "desc": "10 space damage; repel creatures. Affects nearby non-allied living creatures within 9 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -2047,14 +1662,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#a484f7",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#7de6ff",
@@ -2063,7 +1670,8 @@
                   "length": 0
                 }
               ],
-              "desc": "night vision for 25s; cleanse harmful conditions. Affects the caster and nearby players within 8 blocks."
+              "desc": "night vision for 25s; cleanse harmful conditions. Affects the caster and nearby players within 8 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_jinrui_actualize_strength",
@@ -2107,17 +1715,10 @@
                   "size": 1.1,
                   "life": 26,
                   "length": 8
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#7de6ff",
-                  "size": 8,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "strength for 12s; speed for 7s. Affects the caster and nearby players within 8 blocks."
+              "desc": "strength for 12s; speed for 7s. Affects the caster and nearby players within 8 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_jinrui_actualize_renewal",
@@ -2147,22 +1748,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#a484f7",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
-                  "kind": "PILLAR",
-                  "anchor": "caster",
-                  "color": "#7de6ff",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#a484f7",
@@ -2171,7 +1756,8 @@
                   "length": 0
                 }
               ],
-              "desc": "restore 10 health; regeneration for 9s. Affects the caster and nearby players within 10 blocks."
+              "desc": "restore 10 health; regeneration for 9s. Affects the caster and nearby players within 10 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         }
@@ -2211,14 +1797,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#ffe083",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "RING",
                   "anchor": "caster",
                   "color": "#fff8de",
@@ -2227,7 +1805,8 @@
                   "length": 0
                 }
               ],
-              "desc": "glowing for 10s. Affects nearby non-allied living creatures within 14 blocks."
+              "desc": "glowing for 10s. Affects nearby non-allied living creatures within 14 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_raphael_illuminate_the_hidden",
@@ -2253,17 +1832,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "SPHERE",
-                  "anchor": "target",
-                  "color": "#fff8de",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "glowing for 20s. Affects the aimed creature within 30 blocks."
+              "desc": "glowing for 20s. Affects the aimed creature within 30 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_raphael_illuminate_the_path",
@@ -2289,14 +1861,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "PILLAR",
-                  "anchor": "caster",
-                  "color": "#ffe083",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#fff8de",
@@ -2305,7 +1869,8 @@
                   "length": 0
                 }
               ],
-              "desc": "night vision for 45s. Affects the caster and nearby players within 10 blocks."
+              "desc": "night vision for 45s. Affects the caster and nearby players within 10 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -2342,17 +1907,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#fff8de",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "8 light damage; glowing for 8s. Affects the aimed creature within 24 blocks."
+              "desc": "8 light damage; glowing for 8s. Affects the aimed creature within 24 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_raphael_radiant_circle",
@@ -2377,14 +1935,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#ffe083",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "RING",
                   "anchor": "caster",
                   "color": "#fff8de",
@@ -2393,7 +1943,8 @@
                   "length": 0
                 }
               ],
-              "desc": "9 light damage; glowing for 10s. Affects nearby non-allied living creatures within 8 blocks."
+              "desc": "9 light damage; glowing for 10s. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_raphael_pillar_of_light",
@@ -2424,25 +1975,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "PILLAR",
-                  "anchor": "target",
-                  "color": "#fff8de",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#ffe083",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "13 light damage; glowing for 12s. Affects the aimed creature within 25 blocks."
+              "desc": "13 light damage; glowing for 12s. Affects the aimed creature within 25 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -2472,17 +2008,10 @@
                   "size": 1.1,
                   "life": 26,
                   "length": 8
-                },
-                {
-                  "kind": "SPHERE",
-                  "anchor": "caster",
-                  "color": "#fff8de",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "restore 6 health. Affects the caster and nearby players within 6 blocks."
+              "desc": "restore 6 health. Affects the caster and nearby players within 6 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_raphael_light_of_clarity",
@@ -2511,14 +2040,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#ffe083",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#fff8de",
@@ -2527,7 +2048,8 @@
                   "length": 0
                 }
               ],
-              "desc": "cleanse harmful conditions; night vision for 20s. Affects the caster and nearby players within 8 blocks."
+              "desc": "cleanse harmful conditions; night vision for 20s. Affects the caster and nearby players within 8 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_raphael_benediction_of_light",
@@ -2557,31 +2079,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "PILLAR",
-                  "anchor": "caster",
-                  "color": "#ffe083",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#fff8de",
                   "size": 8,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#ffe083",
-                  "size": 10,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "restore 10 health; regeneration for 10s. Affects the caster and nearby players within 10 blocks."
+              "desc": "restore 10 health; regeneration for 10s. Affects the caster and nearby players within 10 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         }
@@ -2620,14 +2127,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#dc6b49",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
-                },
-                {
                   "kind": "BEAM",
                   "anchor": "beam",
                   "color": "#ffd6a1",
@@ -2636,7 +2135,8 @@
                   "length": 0
                 }
               ],
-              "desc": "11 earth damage. Affects the aimed creature within 6 blocks."
+              "desc": "11 earth damage. Affects the aimed creature within 6 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_cain_ketsu_shard_burst",
@@ -2666,17 +2166,10 @@
                   "size": 9,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "caster",
-                  "color": "#ffd6a1",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "9 earth damage; repel creatures. Affects non-allied living creatures ahead within 9 blocks."
+              "desc": "9 earth damage; repel creatures. Affects non-allied living creatures ahead within 9 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_cain_ketsu_shattering_field",
@@ -2700,31 +2193,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#dc6b49",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "PILLAR",
                   "anchor": "caster",
                   "color": "#ffd6a1",
                   "size": 1.1,
                   "life": 26,
                   "length": 8
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#dc6b49",
-                  "size": 8,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "14 earth damage; repel creatures. Affects nearby non-allied living creatures within 8 blocks."
+              "desc": "14 earth damage; repel creatures. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -2749,19 +2227,12 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#ffd6a1",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
               "native": "break_barrier",
               "amount": 0,
-              "desc": "Break the aimed non-player creature's existing absorption-health barrier."
+              "desc": "Break the aimed non-player creature's existing absorption-health barrier.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_cain_ketsu_fracture_stance",
@@ -2791,17 +2262,10 @@
                   "size": 4,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#ffd6a1",
-                  "size": 5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "up to 10 absorption health; resistance for 7s. Affects the caster."
+              "desc": "up to 10 absorption health; resistance for 7s. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_cain_ketsu_fragmenting_wave",
@@ -2832,17 +2296,10 @@
                   "size": 8,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "caster",
-                  "color": "#ffd6a1",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "10 earth damage; weakness for 8s. Affects nearby non-allied living creatures within 8 blocks."
+              "desc": "10 earth damage; weakness for 8s. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         }
@@ -2879,14 +2336,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "WHITE_RING",
-                  "anchor": "caster",
-                  "color": "#abdbf5",
-                  "size": 5,
-                  "life": 48,
-                  "length": 0
-                },
-                {
                   "kind": "FLASH",
                   "anchor": "caster",
                   "color": "#ffffff",
@@ -2895,7 +2344,8 @@
                   "length": 0
                 }
               ],
-              "desc": "cleanse harmful conditions. Affects the caster."
+              "desc": "cleanse harmful conditions. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_fatebreaker_ketsu_free_passage",
@@ -2920,14 +2370,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#abdbf5",
-                  "size": 5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "BEAM",
                   "anchor": "beam",
                   "color": "#ffffff",
@@ -2936,7 +2378,8 @@
                   "length": 0
                 }
               ],
-              "desc": "forward dash; slow falling for 10s. Affects the caster."
+              "desc": "forward dash; slow falling for 10s. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_fatebreaker_ketsu_shared_liberation",
@@ -2965,14 +2408,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "WHITE_RING",
-                  "anchor": "caster",
-                  "color": "#abdbf5",
-                  "size": 8,
-                  "life": 48,
-                  "length": 0
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#ffffff",
@@ -2981,7 +2416,8 @@
                   "length": 0
                 }
               ],
-              "desc": "cleanse harmful conditions; speed for 10s. Affects the caster and nearby players within 8 blocks."
+              "desc": "cleanse harmful conditions; speed for 10s. Affects the caster and nearby players within 8 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -3014,7 +2450,8 @@
                   "length": 0
                 }
               ],
-              "desc": "backward dash. Affects the caster."
+              "desc": "backward dash. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_fatebreaker_ketsu_unbound_flight",
@@ -3045,17 +2482,10 @@
                   "size": 1.1,
                   "life": 26,
                   "length": 8
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#ffffff",
-                  "size": 5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "slow falling for 15s; forward dash. Affects the caster."
+              "desc": "slow falling for 15s; forward dash. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_fatebreaker_ketsu_freedoms_wake",
@@ -3080,14 +2510,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "WHITE_RING",
-                  "anchor": "caster",
-                  "color": "#abdbf5",
-                  "size": 9,
-                  "life": 48,
-                  "length": 0
-                },
-                {
                   "kind": "RING",
                   "anchor": "caster",
                   "color": "#ffffff",
@@ -3096,7 +2518,8 @@
                   "length": 0
                 }
               ],
-              "desc": "repel creatures; slowness for 4s. Affects nearby non-allied living creatures within 9 blocks."
+              "desc": "repel creatures; slowness for 4s. Affects nearby non-allied living creatures within 9 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         }
@@ -3135,14 +2558,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#d83c38",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
-                },
-                {
                   "kind": "BEAM",
                   "anchor": "beam",
                   "color": "#ff9a7d",
@@ -3151,7 +2566,8 @@
                   "length": 0
                 }
               ],
-              "desc": "14 physical damage. Affects the aimed creature within 5 blocks."
+              "desc": "14 physical damage. Affects the aimed creature within 5 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_original_cain_destructive_arc",
@@ -3176,17 +2592,10 @@
                   "size": 10,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "caster",
-                  "color": "#ff9a7d",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "15 physical damage. Affects non-allied living creatures ahead within 10 blocks."
+              "desc": "15 physical damage. Affects non-allied living creatures ahead within 10 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_original_cain_ruin_field",
@@ -3210,31 +2619,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#d83c38",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "PILLAR",
                   "anchor": "caster",
                   "color": "#ff9a7d",
                   "size": 1.1,
                   "life": 26,
                   "length": 8
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#d83c38",
-                  "size": 9,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "18 earth damage; repel creatures. Affects nearby non-allied living creatures within 9 blocks."
+              "desc": "18 earth damage; repel creatures. Affects nearby non-allied living creatures within 9 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -3253,14 +2647,6 @@
               "do": [],
               "visuals": [
                 {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#d83c38",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
-                },
-                {
                   "kind": "BEAM",
                   "anchor": "beam",
                   "color": "#ff9a7d",
@@ -3271,7 +2657,8 @@
               ],
               "native": "break_barrier",
               "amount": 0,
-              "desc": "Break the aimed non-player creature's existing absorption-health barrier."
+              "desc": "Break the aimed non-player creature's existing absorption-health barrier.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_original_cain_ruinous_advance",
@@ -3304,7 +2691,8 @@
                   "length": 0
                 }
               ],
-              "desc": "forward dash; strength for 8s. Affects the caster."
+              "desc": "forward dash; strength for 8s. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_original_cain_destructive_pressure",
@@ -3329,31 +2717,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#d83c38",
-                  "size": 8,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#ff9a7d",
                   "size": 8,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "caster",
-                  "color": "#d83c38",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "11 earth damage; weakness for 8s. Affects nearby non-allied living creatures within 8 blocks."
+              "desc": "11 earth damage; weakness for 8s. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         }
@@ -3393,14 +2766,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#65d5c7",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "RING",
                   "anchor": "caster",
                   "color": "#bffdf2",
@@ -3409,7 +2774,8 @@
                   "length": 0
                 }
               ],
-              "desc": "glowing for 8s. Affects nearby non-allied living creatures within 12 blocks."
+              "desc": "glowing for 8s. Affects nearby non-allied living creatures within 12 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_abel_understand_soul",
@@ -3428,19 +2794,12 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#bffdf2",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
               "native": "appraise",
               "amount": 0,
-              "desc": "Read an aimed soul's current and maximum Tao."
+              "desc": "Read an aimed soul's current and maximum Tao.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_abel_focused_understanding",
@@ -3466,14 +2825,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#65d5c7",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "PILLAR",
                   "anchor": "caster",
                   "color": "#bffdf2",
@@ -3482,7 +2833,8 @@
                   "length": 8
                 }
               ],
-              "desc": "haste for 16s; night vision for 20s. Affects the caster."
+              "desc": "haste for 16s; night vision for 20s. Affects the caster.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -3508,14 +2860,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#65d5c7",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "RING",
                   "anchor": "caster",
                   "color": "#bffdf2",
@@ -3524,7 +2868,8 @@
                   "length": 0
                 }
               ],
-              "desc": "glowing for 10s. Affects nearby non-allied living creatures within 14 blocks."
+              "desc": "glowing for 10s. Affects nearby non-allied living creatures within 14 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_abel_recognize_harm",
@@ -3547,17 +2892,10 @@
                   "size": 1.7,
                   "life": 10,
                   "length": 0
-                },
-                {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#bffdf2",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "cleanse harmful conditions. Affects the caster."
+              "desc": "cleanse harmful conditions. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_abel_share_clarity",
@@ -3601,17 +2939,10 @@
                   "size": 8,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "PILLAR",
-                  "anchor": "caster",
-                  "color": "#bffdf2",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
                 }
               ],
-              "desc": "night vision for 30s; haste for 10s. Affects the caster and nearby players within 10 blocks."
+              "desc": "night vision for 30s; haste for 10s. Affects the caster and nearby players within 10 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         }
@@ -3660,17 +2991,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#ffcf62",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "8 fire damage; ignite for 5s. Affects the aimed creature within 8 blocks."
+              "desc": "8 fire damage; ignite for 5s. Affects the aimed creature within 8 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_orpheus_burning_arc",
@@ -3693,14 +3017,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#ff5e20",
-                  "size": 10,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "BEAM",
                   "anchor": "beam",
                   "color": "#ffcf62",
@@ -3709,7 +3025,8 @@
                   "length": 0
                 }
               ],
-              "desc": "10 fire damage; ignite for 6s. Affects non-allied living creatures ahead within 10 blocks."
+              "desc": "10 fire damage; ignite for 6s. Affects non-allied living creatures ahead within 10 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_orpheus_consuming_flame",
@@ -3732,31 +3049,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#ff5e20",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "PILLAR",
                   "anchor": "caster",
                   "color": "#ffcf62",
                   "size": 1.1,
                   "life": 26,
                   "length": 8
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#ff5e20",
-                  "size": 8,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "14 fire damage; ignite for 8s. Affects nearby non-allied living creatures within 8 blocks."
+              "desc": "14 fire damage; ignite for 8s. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -3792,17 +3094,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "PILLAR",
-                  "anchor": "target",
-                  "color": "#ffcf62",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
                 }
               ],
-              "desc": "ignite for 9s; glowing for 8s. Affects the aimed creature within 18 blocks."
+              "desc": "ignite for 9s; glowing for 8s. Affects the aimed creature within 18 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_orpheus_burning_pressure",
@@ -3831,17 +3126,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#ffcf62",
-                  "size": 12,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "9 fire damage; ignite for 7s. Affects non-allied living creatures ahead within 12 blocks."
+              "desc": "9 fire damage; ignite for 7s. Affects non-allied living creatures ahead within 12 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_orpheus_blazing_boundary",
@@ -3864,31 +3152,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#ff5e20",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#ffcf62",
                   "size": 8,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#ff5e20",
-                  "size": 10,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "ignite for 10s; repel creatures. Affects nearby non-allied living creatures within 10 blocks."
+              "desc": "ignite for 10s; repel creatures. Affects nearby non-allied living creatures within 10 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         }
@@ -3934,17 +3207,10 @@
                   "size": 5,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#c0a3f5",
-                  "size": 5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "invisibility for 10s. Affects the caster."
+              "desc": "invisibility for 10s. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_uriel_obscure_pursuit",
@@ -3968,17 +3234,10 @@
                   "size": 5,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "caster",
-                  "color": "#c0a3f5",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "make pursuing creatures lose their target. Affects the caster."
+              "desc": "make pursuing creatures lose their target. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_uriel_shared_obscurity",
@@ -4010,17 +3269,10 @@
                   "size": 8,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "DOME",
-                  "anchor": "caster",
-                  "color": "#c0a3f5",
-                  "size": 8,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "invisibility for 8s. Affects the caster and nearby players within 8 blocks."
+              "desc": "invisibility for 8s. Affects the caster and nearby players within 8 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -4052,17 +3304,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "SPHERE",
-                  "anchor": "target",
-                  "color": "#c0a3f5",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "blindness for 5s. Affects the aimed creature within 12 blocks."
+              "desc": "blindness for 5s. Affects the aimed creature within 12 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_uriel_obscuring_field",
@@ -4094,25 +3339,10 @@
                   "size": 8,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "DOME",
-                  "anchor": "caster",
-                  "color": "#c0a3f5",
-                  "size": 8,
-                  "life": 26,
-                  "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#5c4c9e",
-                  "size": 8,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "blindness for 4s; weakness for 5s. Affects nearby non-allied living creatures within 8 blocks."
+              "desc": "blindness for 4s; weakness for 5s. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_uriel_fade_from_view",
@@ -4143,17 +3373,10 @@
                   "size": 5,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#c0a3f5",
-                  "size": 5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "forward dash; invisibility for 8s. Affects the caster."
+              "desc": "forward dash; invisibility for 8s. Affects the caster.",
+              "visualClass": "ABILITY"
             }
           ]
         }
@@ -4197,17 +3420,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#fff0a0",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "ignite for 5s. Affects the aimed creature within 15 blocks."
+              "desc": "ignite for 5s. Affects the aimed creature within 15 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_sol_helios_ignition_wave",
@@ -4236,17 +3452,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#fff0a0",
-                  "size": 10,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "ignite for 6s; 5 fire damage. Affects non-allied living creatures ahead within 10 blocks."
+              "desc": "ignite for 6s; 5 fire damage. Affects non-allied living creatures ahead within 10 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_sol_helios_mass_ignition",
@@ -4269,31 +3478,16 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#ff8b25",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "PILLAR",
                   "anchor": "caster",
                   "color": "#fff0a0",
                   "size": 1.1,
                   "life": 26,
                   "length": 8
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "caster",
-                  "color": "#ff8b25",
-                  "size": 8,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "ignite for 9s; 8 fire damage. Affects nearby non-allied living creatures within 8 blocks."
+              "desc": "ignite for 9s; 8 fire damage. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -4328,17 +3522,10 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#fff0a0",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
                 }
               ],
-              "desc": "9 fire damage; ignite for 4s. Affects the aimed creature within 24 blocks."
+              "desc": "9 fire damage; ignite for 4s. Affects the aimed creature within 24 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_sol_helios_kindled_body",
@@ -4358,14 +3545,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "PILLAR",
-                  "anchor": "caster",
-                  "color": "#ff8b25",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#fff0a0",
@@ -4374,7 +3553,8 @@
                   "length": 0
                 }
               ],
-              "desc": "fire resistance for 20s. Affects the caster."
+              "desc": "fire resistance for 20s. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_sol_helios_ignition_crown",
@@ -4397,22 +3577,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#ff8b25",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
-                  "kind": "SPHERE",
-                  "anchor": "caster",
-                  "color": "#fff0a0",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "RING",
                   "anchor": "caster",
                   "color": "#ff8b25",
@@ -4421,7 +3585,8 @@
                   "length": 0
                 }
               ],
-              "desc": "ignite for 7s; 10 fire damage. Affects nearby non-allied living creatures within 10 blocks."
+              "desc": "ignite for 7s; 10 fire damage. Affects nearby non-allied living creatures within 10 blocks.",
+              "visualClass": "ABILITY"
             }
           ]
         }
@@ -4460,19 +3625,12 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "PILLAR",
-                  "anchor": "target",
-                  "color": "#fff6bb",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
                 }
               ],
               "native": "fire_extend",
               "amount": 80,
-              "desc": "Extend burning on an already-burning creature only."
+              "desc": "Extend burning on an already-burning creature only.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_prometheus_draw_heat_from_flame",
@@ -4491,19 +3649,12 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "SPHERE",
-                  "anchor": "target",
-                  "color": "#fff6bb",
-                  "size": 1.5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
               "native": "fire_quench",
               "amount": 0,
-              "desc": "Extinguish a creature that is already burning."
+              "desc": "Extinguish a creature that is already burning.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_prometheus_command_existing_flame",
@@ -4516,33 +3667,18 @@
               "do": [],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#f9a139",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "BEAM",
                   "anchor": "beam",
                   "color": "#fff6bb",
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "PILLAR",
-                  "anchor": "target",
-                  "color": "#f9a139",
-                  "size": 1.1,
-                  "life": 26,
-                  "length": 8
                 }
               ],
               "native": "fire_spread",
               "amount": 3,
-              "desc": "Redistribute a portion of an already-burning creature's fire duration to up to three nearby non-player creatures. Does not ignite from nothing."
+              "desc": "Redistribute a portion of an already-burning creature's fire duration to up to three nearby non-player creatures. Does not ignite from nothing.",
+              "visualClass": "ABILITY"
             }
           ]
         },
@@ -4574,17 +3710,10 @@
                   "size": 4,
                   "life": 26,
                   "length": 0
-                },
-                {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#fff6bb",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
                 }
               ],
-              "desc": "fire resistance for 30s. Affects the caster."
+              "desc": "fire resistance for 30s. Affects the caster.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_prometheus_shared_heat_guard",
@@ -4610,14 +3739,6 @@
               ],
               "visuals": [
                 {
-                  "kind": "CIRCLE",
-                  "anchor": "caster",
-                  "color": "#f9a139",
-                  "size": 2.5,
-                  "life": 26,
-                  "length": 0
-                },
-                {
                   "kind": "DOME",
                   "anchor": "caster",
                   "color": "#fff6bb",
@@ -4626,7 +3747,8 @@
                   "length": 0
                 }
               ],
-              "desc": "fire resistance for 25s. Affects the caster and nearby players within 9 blocks."
+              "desc": "fire resistance for 25s. Affects the caster and nearby players within 9 blocks.",
+              "visualClass": "ABILITY"
             },
             {
               "id": "legend_prometheus_end_existing_flame",
@@ -4645,27 +3767,12 @@
                   "size": 0.38,
                   "life": 14,
                   "length": 0
-                },
-                {
-                  "kind": "FLASH",
-                  "anchor": "target",
-                  "color": "#fff6bb",
-                  "size": 1.7,
-                  "life": 10,
-                  "length": 0
-                },
-                {
-                  "kind": "RING",
-                  "anchor": "target",
-                  "color": "#f9a139",
-                  "size": 12,
-                  "life": 26,
-                  "length": 0
                 }
               ],
               "native": "fire_quench",
               "amount": 0,
-              "desc": "Extinguish a creature that is already burning."
+              "desc": "Extinguish a creature that is already burning.",
+              "visualClass": "ABILITY"
             }
           ]
         }

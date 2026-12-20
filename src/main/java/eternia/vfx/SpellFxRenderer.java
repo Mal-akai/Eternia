@@ -94,6 +94,40 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                 }
                 sphere(out, pose, GLOW, r * 0.5f, 0xffffff, alpha, 0);
             }
+            case SpellFx.QUANTUM_CHARGE -> {
+                // Separate ascending chromatic stars: no dense ground explosion during the charge.
+                int[] palette = {0xff69d9, 0x67ffda, 0xd1a1ff, 0xfff3a2, 0x7ddfff};
+                for (int i=0;i<14;i++) {
+                    float start=i%7 * .045f, phase=Math.clamp((f-start)/(.96f-start),0f,1f);
+                    if (f < start) continue;
+                    double angle=i*2.399963 + s.t*.006;
+                    float rad=s.size*(.16f+.69f*((i*7)%14)/14f);
+                    float y=1.4f+18.6f*ease(phase)+(float)Math.sin(i*2.1+s.t*.08)*.6f;
+                    float twinkle=.7f+.3f*(float)Math.sin(s.t*.24+i);
+                    float radius=(.32f+i%4*.21f)*twinkle;
+                    pose.pushPose(); pose.translate(Math.cos(angle)*rad,y,Math.sin(angle)*rad);
+                    // Two intersecting luminous star planes keep the silhouette legible from above and below.
+                    pose.rotate(Axis.YP,(float)Math.toRadians(i*27+s.t*.7));
+                    pose.pushPose(); pose.rotate(Axis.XP,(float)Math.PI/2); flat(out,pose,STAR,radius,palette[i%5],alpha*.9f); pose.popPose();
+                    pose.rotate(Axis.ZP,(float)Math.PI/2); flat(out,pose,STAR,radius*.8f,palette[i%5],alpha*.8f);
+                    pose.popPose();
+                }
+            }
+            case SpellFx.QUANTUM_RAIN -> quantumRain(out,pose,s,alpha);
+            case SpellFx.QUANTUM_AURA -> quantumAura(out,pose,s,alpha);
+            case SpellFx.QUANTUM_AFTERGLOW -> {
+                int[] colors={0xf48eff,0x81ffdf,0x8bd4ff,0xffe2a8,0xb5a3ff};
+                for(int i=0;i<8;i++) {
+                    double a=i*2.399963;
+                    float rad=s.size*(.18f+.75f*i/8f);
+                    pose.pushPose();
+                    pose.translate(Math.cos(a)*rad,1.2f+f*2f+(i%3)*.8f,Math.sin(a)*rad);
+                    pose.rotate(Axis.YP,(float)Math.toRadians(s.face));
+                    pose.rotate(Axis.XP,(float)Math.PI/2);
+                    flat(out,pose,STAR,.22f+(i%3)*.12f,colors[i%5],alpha*(1-f)*.6f);
+                    pose.popPose();
+                }
+            }
             case SpellFx.SKY -> {     // a galaxy around the whole Sanctum; below the floor it reads as its reflection
                 pose.rotate(Axis.YP, (float) Math.toRadians(s.t * 0.05));
                 sphere(out, pose, SKY, s.size, rgb, alpha, 0);
@@ -121,6 +155,66 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
             default -> { }
         }
         pose.popPose();
+    }
+
+    /** A single animated mesh; a dome of individually phased prismatic arc-streams rather than a pile of FX entities. */
+    static void quantumRain(SubmitNodeCollector out, PoseStack pose, State s, float alpha) {
+        final int[] palette={0xff4fbb,0xa66eff,0x5fe9ff,0xfff0b2,0x68ffc9};
+        float radius=s.size, age=s.t;
+        out.submitCustomGeometry(pose,RenderTypes.eyes(BEAM),(p,b)->{
+            for(int strand=0;strand<20;strand++){
+                float start=(strand%5)*8f+(strand/5)*1.5f;
+                float phase=(age-start)/20f;
+                if(phase<0 || phase>1.7f) continue;
+                float head=Math.min(1,phase),tail=Math.max(0,phase-.72f);
+                if(head<=tail) continue;
+                double a=strand*2.3999632297, dx=Math.cos(a), dz=Math.sin(a);
+                float end=radius*(.26f+.72f*((strand*11)%20)/19f);
+                int color=palette[strand%5];
+                for(int j=0;j<16;j++){
+                    float u0=tail+(head-tail)*j/16f,u1=tail+(head-tail)*(j+1)/16f;
+                    // Project outward while falling. The apex is a tight fan, the landing spread is wide.
+                    float r0=2.2f+(end-2.2f)*u0,r1=2.2f+(end-2.2f)*u1;
+                    float y0=20f*(1-u0)+(float)Math.sin(Math.PI*u0)*6f;
+                    float y1=20f*(1-u1)+(float)Math.sin(Math.PI*u1)*6f;
+                    float w=.095f+.045f*(float)Math.sin(Math.PI*j/16f);
+                    float fade=alpha*(.4f+.6f*(float)Math.sin(Math.PI*(j+.5)/16f));
+                    ribbon(b,p,(float)(dx*r0),y0,(float)(dz*r0),(float)(dx*r1),y1,(float)(dz*r1),
+                        (float)-dz*w,(float)dx*w,argb(color,fade),argb(0xffffff,fade*.8f),u0*4,u1*4);
+                }
+            }
+        });
+    }
+
+    /** Cyan/violet streaming energy surrounding the body, not a magic circle or barrier. */
+    static void quantumAura(SubmitNodeCollector out, PoseStack pose, State s, float alpha) {
+        float time=s.t;
+        out.submitCustomGeometry(pose,RenderTypes.eyes(BEAM),(p,b)->{
+            for(int i=0;i<7;i++){
+                double a=i*2.39996+time*.08;
+                int color=i%2==0?0x43dbff:0x9062ff;
+                for(int j=0;j<10;j++){
+                    float u0=j/10f,u1=(j+1)/10f;
+                    double a0=a+u0*.8+Math.sin(time*.17+u0*6+i)*.28;
+                    double a1=a+u1*.8+Math.sin(time*.17+u1*6+i)*.28;
+                    float r0=.48f+.34f*u0,r1=.48f+.34f*u1;
+                    float w=.11f*(float)Math.sin(Math.PI*(j+.5)/10f);
+                    int c=argb(color,alpha*(1-u0*.6f));
+                    ribbon(b,p,(float)Math.cos(a0)*r0,.08f+u0*2.7f,(float)Math.sin(a0)*r0,
+                        (float)Math.cos(a1)*r1,.08f+u1*2.7f,(float)Math.sin(a1)*r1,
+                        (float)-Math.sin(a)*w,(float)Math.cos(a)*w,c,c,u0*2,u1*2);
+                }
+            }
+        });
+    }
+
+    // Both faces of a glowing ribbon. The beam texture provides the soft edge and bright core.
+    static void ribbon(VertexConsumer b,PoseStack.Pose p,float x0,float y0,float z0,float x1,float y1,float z1,
+                       float wx,float wz,int c0,int c1,float t0,float t1) {
+        v(b,p,x0-wx,y0,z0-wz,0,t0,c0); v(b,p,x1-wx,y1,z1-wz,0,t1,c1);
+        v(b,p,x1+wx,y1,z1+wz,1,t1,c1); v(b,p,x0+wx,y0,z0+wz,1,t0,c0);
+        v(b,p,x0+wx,y0,z0+wz,1,t0,c0); v(b,p,x1+wx,y1,z1+wz,1,t1,c1);
+        v(b,p,x1-wx,y1,z1-wz,0,t1,c1); v(b,p,x0-wx,y0,z0-wz,0,t0,c0);
     }
 
     /** True while drawing White Room pieces: normal alpha blending instead of additive glow. Render thread only. */

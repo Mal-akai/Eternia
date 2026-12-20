@@ -108,7 +108,7 @@ public final class Words {
         if (!p.isCreative()) soul.drain(cost);
         mine.put(idx, new long[]{now + x.cooldownTicks(), x.cooldownTicks()});
         String word = PlayerWord.key(p);
-        var theme = eternia.power.Vfx.theme(word + " " + x.name(), PlayerWord.affinity(word));
+        var theme = eternia.word.SpecPowers.PHYSICAL.contains(word) ? eternia.power.Vfx.Theme.PHYSICAL : eternia.power.Vfx.theme(word + " " + x.name(), PlayerWord.affinity(word));
         double power = enlightened ? 2.4 : 1.8; // a Word is the pinnacle: its effects are the biggest
         if (eternia.power.Vfx.aimed(p, 24) != null) eternia.power.Vfx.cast(p, theme, power); else eternia.power.Vfx.self(p, theme, power);
     }

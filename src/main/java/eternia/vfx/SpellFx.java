@@ -23,7 +23,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * particles. Never saved; removes itself when its life ends.
  */
 public class SpellFx extends Entity {
-    public static final int CIRCLE = 0, SPHERE = 1, RING = 2, PILLAR = 3, BEAM = 4, FLASH = 5, DOME = 6, SKY = 7, MIRROR = 8, WHITE_SKY = 9, WHITE_MIRROR = 10, WHITE_RING = 11, THE_ONE = 12;
+    public static final int CIRCLE = 0, SPHERE = 1, RING = 2, PILLAR = 3, BEAM = 4, FLASH = 5, DOME = 6, SKY = 7, MIRROR = 8, WHITE_SKY = 9, WHITE_MIRROR = 10, WHITE_RING = 11, THE_ONE = 12, QUANTUM_CHARGE = 13, QUANTUM_RAIN = 14, QUANTUM_AURA = 15, QUANTUM_AFTERGLOW = 16;
 
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, "eternia");
     public static final DeferredHolder<EntityType<?>, EntityType<SpellFx>> TYPE = ENTITIES.register("spell_fx", () ->

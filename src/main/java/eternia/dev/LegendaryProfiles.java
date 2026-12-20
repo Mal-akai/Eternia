@@ -55,9 +55,11 @@ public final class LegendaryProfiles {
 
     public static void install() {
         NeoForge.EVENT_BUS.addListener(LegendaryProfiles::commands);
+        EventHorizon.install();
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> { SESSION.clear(); LAST_CAST.clear(); });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) {
+                EventHorizon.clear(p);
                 SESSION.remove(p.getUUID());
                 LAST_CAST.remove(p.getUUID());
             }
@@ -80,7 +82,7 @@ public final class LegendaryProfiles {
                     var skill = se.getAsJsonObject();
                     String sid = skill.get("id").getAsString();
                     var move = new Move(sid, skill.get("name").getAsString(), id, skill,
-                        skill.has("native") ? null : SpecPowers.cast(skill));
+                        skill.has("native") ? null : SpecPowers.cast(skill, false));
                     if (MOVES.putIfAbsent(sid, move) != null) throw new IllegalStateException("Duplicate legendary skill: " + sid);
                     moves.add(move);
                 }
@@ -124,6 +126,8 @@ public final class LegendaryProfiles {
                     return b.buildFuture();
                 })
                 .executes(c -> create(c.getSource(), StringArgumentType.getString(c,"item")))))
+            .then(literal("charge_test").then(argument("charges", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1,12))
+                .executes(c -> EventHorizon.testCharges(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"charges")))))
             .then(literal("keys").executes(c -> keys(c.getSource())))
             .then(literal("prepare_resources").then(literal("confirm").executes(c -> prepareResources(c.getSource()))))
             .then(literal("break_connection").then(literal("confirm").executes(c -> breakConnection(c.getSource()))))
@@ -136,6 +140,7 @@ public final class LegendaryProfiles {
     private static void tell(CommandSourceStack s, String msg) { s.sendSuccess(() -> Component.literal(msg), false); }
     private static int fail(CommandSourceStack s, String msg) { s.sendFailure(Component.literal(msg)); return 0; }
     private static String session(ServerPlayer p) { return SESSION.get(p.getUUID()); }
+    static boolean hasMahoAccess(ServerPlayer p) { return ONE.equals(session(p)) || "maho".equals(session(p)); }
 
     private static int list(CommandSourceStack src) {
         load();
@@ -147,6 +152,7 @@ public final class LegendaryProfiles {
         ServerPlayer p = src.getPlayerOrException();
         var profile = PROFILES.get(id);
         if (profile == null) return fail(src, "Unknown profile. Use /eternia_profile list");
+        EventHorizon.clear(p);
         SESSION.put(p.getUUID(), id);
         LAST_CAST.remove(p.getUUID());
         src.sendSuccess(() -> Component.literal("ETERNIA PLAYTEST • " + p.getGameProfile().name() + " entered " + profile.name() + ". Operator session only."), true);
@@ -157,6 +163,7 @@ public final class LegendaryProfiles {
     }
     private static int exit(CommandSourceStack src) throws CommandSyntaxException {
         var p = src.getPlayerOrException();
+        EventHorizon.clear(p);
         SESSION.remove(p.getUUID());
         LAST_CAST.remove(p.getUUID());
         tell(src, "Legendary test access closed. Your normal character is unchanged by profile selection; actual cast/item effects remain.");
@@ -168,6 +175,7 @@ public final class LegendaryProfiles {
         var profile = PROFILES.get(session(p));
         if (profile == null) return fail(src, "No active legendary test session.");
         tell(src, profile.name() + " • " + profile.word() + " • operator test session (ends on exit/logout)");
+        if (hasMahoAccess(p)) tell(src, EventHorizon.status(p));
         return 1;
     }
     private static int skills(CommandSourceStack src, String requested) throws CommandSyntaxException {
@@ -225,7 +233,7 @@ public final class LegendaryProfiles {
             if (ability != null) {
                 ok = ability.cast().apply(p);
                 title = ability.name();
-                if (ok) genericVisual(p, ability.id(), title, "");
+                if (ok) eternia.progress.Progress.playCastVisual(p, ability);
             } else if (id.startsWith("word_")) {
                 var x = wordExpression(id);
                 if (x == null) return fail(src, "Unknown Word expression.");
@@ -236,7 +244,8 @@ public final class LegendaryProfiles {
         } else return fail(src, "That skill is not available to this profile.");
         if (!ok) return fail(src, "No eligible target or source for " + title + ".");
         LAST_CAST.put(p.getUUID(), now);
-        p.sendOverlayMessage(Component.literal("PLAYTEST • " + title).withColor(0xffce71));
+        if (move == null || !move.data().has("native") || !move.data().get("native").getAsString().startsWith("horizon_"))
+            p.sendOverlayMessage(Component.literal("PLAYTEST • " + title).withColor(0xffce71));
         return 1;
     }
     private static WordPower.Expression wordExpression(String id) {
@@ -255,8 +264,9 @@ public final class LegendaryProfiles {
 
     /** Standalone sandbox-only hooks. No PvP soul theft, no automatic Monarch destruction, no resource duplication. */
     private static boolean nativeCast(ServerPlayer p, LivingEntity target, JsonObject d) {
-        if (target == null || !target.isAlive()) return false;
         String op = d.get("native").getAsString();
+        if (op.startsWith("horizon_")) return EventHorizon.cast(p, op);
+        if (target == null || !target.isAlive()) return false;
         int amount = d.has("amount") ? d.get("amount").getAsInt() : 0;
         if (op.equals("appraise")) {
             SoulView v = Souls.of(target);
@@ -343,7 +353,7 @@ public final class LegendaryProfiles {
                 case "WHITE_SKY" -> SpellFx.WHITE_SKY; case "WHITE_MIRROR" -> SpellFx.WHITE_MIRROR;
                 case "WHITE_RING" -> SpellFx.WHITE_RING; case "THE_ONE" -> SpellFx.THE_ONE; default -> -1;
             };
-            if (type < 0) continue;
+            if (type < 0 || (type == SpellFx.CIRCLE && (!skill.has("visualClass") || !skill.get("visualClass").getAsString().equals("SPELL")))) continue;
             int rgb = Integer.parseInt(v.get("color").getAsString().substring(1),16);
             float size = Math.clamp(v.get("size").getAsFloat(), .1f, 32f);
             int life = Math.clamp(v.get("life").getAsInt(), 5, 80);

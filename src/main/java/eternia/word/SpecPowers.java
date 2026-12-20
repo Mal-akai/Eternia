@@ -72,7 +72,10 @@ public final class SpecPowers {
     }
 
     /** Builds a cast from one data ability. */
-    public static WordPower.Cast cast(JsonObject a) {
+    public static WordPower.Cast cast(JsonObject a) { return cast(a, false); }
+
+    /** Profile/ability callers with bespoke visuals can suppress the fallback effect. */
+    public static WordPower.Cast cast(JsonObject a, boolean fallbackVisuals) {
         String target = str(a, "target", "self");
         double range = num(a, "range", 16), radius = num(a, "radius", 5);
         Vfx.Theme theme = Vfx.Theme.valueOf(str(a, "theme", "TAO").toUpperCase(Locale.ROOT));
@@ -95,8 +98,10 @@ public final class SpecPowers {
             };
             if (targets.isEmpty()) return false;
             for (JsonElement s : steps) step(p, s.getAsJsonArray(), targets, m);
-            if (target.equals("self") || target.equals("allies")) Vfx.self(p, theme, m);
-            else Vfx.cast(p, theme, m * (target.equals("area") ? 1.5 : 1));
+            if (fallbackVisuals) {
+                if (target.equals("self") || target.equals("allies")) Vfx.self(p, theme, m);
+                else Vfx.cast(p, theme, m * (target.equals("area") ? 1.5 : 1));
+            }
             return true;
         };
     }
