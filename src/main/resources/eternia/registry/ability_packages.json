@@ -1,0 +1,4567 @@
+{
+  "schemaVersion": 1,
+  "notes": [
+    "Catalog for package ownership (issue #55); do not expose latent sourceWord to players.",
+    "Each package is a single Ability; each child is a distinct skill cast. Foundation castIds point at existing backend gift IDs; specialization skill objects use SpecPowers-compatible do steps but need package-only registration.",
+    "Tiers are provisional unlock order, not final prices or levels. A player initially owns one skill in a package, not one separate ability per cast. A Soul Ability is intentionally narrower/higher potency; full Word authority is never capped by this catalog."
+  ],
+  "packages": [
+    {
+      "id": "ability_push_foundation",
+      "name": "Vector Pressure",
+      "sourceWord": "PUSH",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_push_foundation_skill_1",
+            "name": "Shove",
+            "castId": "gift_push_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_push_foundation_skill_2",
+            "name": "Recoil",
+            "castId": "gift_push_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_push_foundation_skill_3",
+            "name": "Crushing Force",
+            "castId": "gift_push_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "PUSH",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_pull_foundation",
+      "name": "Gravitic Draw",
+      "sourceWord": "PULL",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_pull_foundation_skill_1",
+            "name": "Draw",
+            "castId": "gift_pull_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_pull_foundation_skill_2",
+            "name": "Reel",
+            "castId": "gift_pull_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_pull_foundation_skill_3",
+            "name": "Collapse",
+            "castId": "gift_pull_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "PULL",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_lift_foundation",
+      "name": "Skyward Motion",
+      "sourceWord": "LIFT",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_lift_foundation_skill_1",
+            "name": "Raise",
+            "castId": "gift_lift_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_lift_foundation_skill_2",
+            "name": "Ascend",
+            "castId": "gift_lift_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_lift_foundation_skill_3",
+            "name": "Hurl Skyward",
+            "castId": "gift_lift_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "LIFT",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_sever_foundation",
+      "name": "Severing Discipline",
+      "sourceWord": "SEVER",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_sever_foundation_skill_1",
+            "name": "Cut",
+            "castId": "gift_sever_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_sever_foundation_skill_2",
+            "name": "Sever Ties",
+            "castId": "gift_sever_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_sever_foundation_skill_3",
+            "name": "Severing Arc",
+            "castId": "gift_sever_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "SEVER",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_hasten_foundation",
+      "name": "Accelerated Flow",
+      "sourceWord": "HASTEN",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_hasten_foundation_skill_1",
+            "name": "Quicken",
+            "castId": "gift_hasten_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_hasten_foundation_skill_2",
+            "name": "Blur",
+            "castId": "gift_hasten_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_hasten_foundation_skill_3",
+            "name": "Overdrive",
+            "castId": "gift_hasten_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "HASTEN",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_gather_foundation",
+      "name": "Convergence",
+      "sourceWord": "GATHER",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_gather_foundation_skill_1",
+            "name": "Call",
+            "castId": "gift_gather_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_gather_foundation_skill_2",
+            "name": "Gather Vigor",
+            "castId": "gift_gather_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_gather_foundation_skill_3",
+            "name": "Gathering Storm",
+            "castId": "gift_gather_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "GATHER",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_bind_foundation",
+      "name": "Binding Craft",
+      "sourceWord": "BIND",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_bind_foundation_skill_1",
+            "name": "Hold",
+            "castId": "gift_bind_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_bind_foundation_skill_2",
+            "name": "Tether",
+            "castId": "gift_bind_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_bind_foundation_skill_3",
+            "name": "Chain Binding",
+            "castId": "gift_bind_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "BIND",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_guard_foundation",
+      "name": "Guardian's Stance",
+      "sourceWord": "GUARD",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_guard_foundation_skill_1",
+            "name": "Ward Body",
+            "castId": "gift_guard_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_guard_foundation_skill_2",
+            "name": "Guard Others",
+            "castId": "gift_guard_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_guard_foundation_skill_3",
+            "name": "Bulwark",
+            "castId": "gift_guard_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "GUARD",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_grow_foundation",
+      "name": "Verdant Accord",
+      "sourceWord": "GROW",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_grow_foundation_skill_1",
+            "name": "Bloom",
+            "castId": "gift_grow_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_grow_foundation_skill_2",
+            "name": "Bramble",
+            "castId": "gift_grow_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_grow_foundation_skill_3",
+            "name": "Verdant Surge",
+            "castId": "gift_grow_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "GROW",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_endure_foundation",
+      "name": "Unyielding Body",
+      "sourceWord": "ENDURE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_endure_foundation_skill_1",
+            "name": "Withstand",
+            "castId": "gift_endure_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_endure_foundation_skill_2",
+            "name": "Steel Will",
+            "castId": "gift_endure_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_endure_foundation_skill_3",
+            "name": "Last Stand",
+            "castId": "gift_endure_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "ENDURE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_mend_foundation",
+      "name": "Vital Mending",
+      "sourceWord": "MEND",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_mend_foundation_skill_1",
+            "name": "Close Wounds",
+            "castId": "gift_mend_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_mend_foundation_skill_2",
+            "name": "Mending Touch",
+            "castId": "gift_mend_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_mend_foundation_skill_3",
+            "name": "Renewal",
+            "castId": "gift_mend_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "MEND",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_purify_foundation",
+      "name": "Purifying Rite",
+      "sourceWord": "PURIFY",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_purify_foundation_skill_1",
+            "name": "Cleanse",
+            "castId": "gift_purify_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_purify_foundation_skill_2",
+            "name": "Purge",
+            "castId": "gift_purify_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_purify_foundation_skill_3",
+            "name": "Sanctify",
+            "castId": "gift_purify_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "PURIFY",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_kindle_foundation",
+      "name": "Embercraft",
+      "sourceWord": "KINDLE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_kindle_foundation_skill_1",
+            "name": "Ignite",
+            "castId": "gift_kindle_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_kindle_foundation_skill_2",
+            "name": "Fan the Flames",
+            "castId": "gift_kindle_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_kindle_foundation_skill_3",
+            "name": "Conflagration",
+            "castId": "gift_kindle_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "KINDLE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_freeze_foundation",
+      "name": "Glacial Dominion",
+      "sourceWord": "FREEZE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_freeze_foundation_skill_1",
+            "name": "Freeze Solid",
+            "castId": "gift_freeze_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_freeze_foundation_skill_2",
+            "name": "Frost Mantle",
+            "castId": "gift_freeze_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_freeze_foundation_skill_3",
+            "name": "Glacial Prison",
+            "castId": "gift_freeze_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "FREEZE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_slow_foundation",
+      "name": "Tempo Suppression",
+      "sourceWord": "SLOW",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_slow_foundation_skill_1",
+            "name": "Crawl",
+            "castId": "gift_slow_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_slow_foundation_skill_2",
+            "name": "Drag",
+            "castId": "gift_slow_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_slow_foundation_skill_3",
+            "name": "Stasis Field",
+            "castId": "gift_slow_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "SLOW",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_reflect_foundation",
+      "name": "Mirror Guard",
+      "sourceWord": "REFLECT",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_reflect_foundation_skill_1",
+            "name": "Rebound",
+            "castId": "gift_reflect_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_reflect_foundation_skill_2",
+            "name": "Glare",
+            "castId": "gift_reflect_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_reflect_foundation_skill_3",
+            "name": "Perfect Mirror",
+            "castId": "gift_reflect_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "REFLECT",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_reveal_foundation",
+      "name": "Piercing Perception",
+      "sourceWord": "REVEAL",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_reveal_foundation_skill_1",
+            "name": "Unveil",
+            "castId": "gift_reveal_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_reveal_foundation_skill_2",
+            "name": "Expose",
+            "castId": "gift_reveal_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_reveal_foundation_skill_3",
+            "name": "Truesight",
+            "castId": "gift_reveal_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "REVEAL",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_hide_foundation",
+      "name": "Veilcraft",
+      "sourceWord": "HIDE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_hide_foundation_skill_1",
+            "name": "Unseen",
+            "castId": "gift_hide_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_hide_foundation_skill_2",
+            "name": "Shadowstep",
+            "castId": "gift_hide_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_hide_foundation_skill_3",
+            "name": "Vanish",
+            "castId": "gift_hide_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "HIDE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_resonate_foundation",
+      "name": "Harmonic Attunement",
+      "sourceWord": "RESONATE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_resonate_foundation_skill_1",
+            "name": "Pulse",
+            "castId": "gift_resonate_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_resonate_foundation_skill_2",
+            "name": "Harmony",
+            "castId": "gift_resonate_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_resonate_foundation_skill_3",
+            "name": "Shatterpoint",
+            "castId": "gift_resonate_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "RESONATE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_weaken_foundation",
+      "name": "Withering Touch",
+      "sourceWord": "WEAKEN",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_weaken_foundation_skill_1",
+            "name": "Sap",
+            "castId": "gift_weaken_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_weaken_foundation_skill_2",
+            "name": "Brittle",
+            "castId": "gift_weaken_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_weaken_foundation_skill_3",
+            "name": "Enfeeble",
+            "castId": "gift_weaken_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "WEAKEN",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_guide_foundation",
+      "name": "Pathweaving",
+      "sourceWord": "GUIDE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_guide_foundation_skill_1",
+            "name": "Lead Astray",
+            "castId": "gift_guide_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_guide_foundation_skill_2",
+            "name": "Pathfinder",
+            "castId": "gift_guide_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_guide_foundation_skill_3",
+            "name": "Herd",
+            "castId": "gift_guide_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "GUIDE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_release_foundation",
+      "name": "Unbinding",
+      "sourceWord": "RELEASE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_release_foundation_skill_1",
+            "name": "Break Free",
+            "castId": "gift_release_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_release_foundation_skill_2",
+            "name": "Unleash",
+            "castId": "gift_release_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_release_foundation_skill_3",
+            "name": "Unbound",
+            "castId": "gift_release_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "RELEASE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_seal_foundation",
+      "name": "Sealing Craft",
+      "sourceWord": "SEAL",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_seal_foundation_skill_1",
+            "name": "Seal Strength",
+            "castId": "gift_seal_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_seal_foundation_skill_2",
+            "name": "Seal Wounds",
+            "castId": "gift_seal_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_seal_foundation_skill_3",
+            "name": "Sealed Away",
+            "castId": "gift_seal_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "SEAL",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_sense_foundation",
+      "name": "Analytical Perception",
+      "sourceWord": "SENSE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_sense_foundation_skill_1",
+            "name": "Sense Danger",
+            "castId": "gift_sense_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_sense_foundation_skill_2",
+            "name": "Sense Weakness",
+            "castId": "gift_sense_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_sense_foundation_skill_3",
+            "name": "Foresight",
+            "castId": "gift_sense_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "SENSE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_echo_foundation",
+      "name": "Reverberating Force",
+      "sourceWord": "ECHO",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_echo_foundation_skill_1",
+            "name": "Echo Strike",
+            "castId": "gift_echo_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_echo_foundation_skill_2",
+            "name": "Echolocation",
+            "castId": "gift_echo_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_echo_foundation_skill_3",
+            "name": "Resounding Echo",
+            "castId": "gift_echo_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "ECHO",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_heat_foundation",
+      "name": "Thermal Surge",
+      "sourceWord": "HEAT",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_heat_foundation_skill_1",
+            "name": "Searing Touch",
+            "castId": "gift_heat_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_heat_foundation_skill_2",
+            "name": "Heatwave",
+            "castId": "gift_heat_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_heat_foundation_skill_3",
+            "name": "Melting Point",
+            "castId": "gift_heat_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "HEAT",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_cool_foundation",
+      "name": "Coldcraft",
+      "sourceWord": "COOL",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_cool_foundation_skill_1",
+            "name": "Chill",
+            "castId": "gift_cool_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_cool_foundation_skill_2",
+            "name": "Cool Head",
+            "castId": "gift_cool_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_cool_foundation_skill_3",
+            "name": "Frostfall",
+            "castId": "gift_cool_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "COOL",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_shape_foundation",
+      "name": "Adaptive Form",
+      "sourceWord": "SHAPE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_shape_foundation_skill_1",
+            "name": "Shape Body",
+            "castId": "gift_shape_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_shape_foundation_skill_2",
+            "name": "Stoneform",
+            "castId": "gift_shape_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_shape_foundation_skill_3",
+            "name": "Reshape",
+            "castId": "gift_shape_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "SHAPE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_shrink_foundation",
+      "name": "Compression",
+      "sourceWord": "SHRINK",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_shrink_foundation_skill_1",
+            "name": "Shrink Self",
+            "castId": "gift_shrink_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_shrink_foundation_skill_2",
+            "name": "Shrink Foe",
+            "castId": "gift_shrink_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_shrink_foundation_skill_3",
+            "name": "Diminish",
+            "castId": "gift_shrink_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "SHRINK",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_absorb_foundation",
+      "name": "Energy Assimilation",
+      "sourceWord": "ABSORB",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_absorb_foundation_skill_1",
+            "name": "Absorb Blows",
+            "castId": "gift_absorb_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_absorb_foundation_skill_2",
+            "name": "Absorb Heat",
+            "castId": "gift_absorb_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_absorb_foundation_skill_3",
+            "name": "Absorb Life",
+            "castId": "gift_absorb_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "ABSORB",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_emit_foundation",
+      "name": "Radiant Projection",
+      "sourceWord": "EMIT",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_emit_foundation_skill_1",
+            "name": "Flash",
+            "castId": "gift_emit_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_emit_foundation_skill_2",
+            "name": "Beam",
+            "castId": "gift_emit_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_emit_foundation_skill_3",
+            "name": "Radiance",
+            "castId": "gift_emit_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "EMIT",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_disperse_foundation",
+      "name": "Dissipation",
+      "sourceWord": "DISPERSE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_disperse_foundation_skill_1",
+            "name": "Dispel",
+            "castId": "gift_disperse_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_disperse_foundation_skill_2",
+            "name": "Scatter",
+            "castId": "gift_disperse_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_disperse_foundation_skill_3",
+            "name": "Dissolve",
+            "castId": "gift_disperse_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "DISPERSE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_corrode_foundation",
+      "name": "Corrosive Craft",
+      "sourceWord": "CORRODE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_corrode_foundation_skill_1",
+            "name": "Corrode",
+            "castId": "gift_corrode_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_corrode_foundation_skill_2",
+            "name": "Rust",
+            "castId": "gift_corrode_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_corrode_foundation_skill_3",
+            "name": "Acid Rain",
+            "castId": "gift_corrode_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "CORRODE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_split_foundation",
+      "name": "Fracturing Edge",
+      "sourceWord": "SPLIT",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_split_foundation_skill_1",
+            "name": "Split Strike",
+            "castId": "gift_split_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_split_foundation_skill_2",
+            "name": "Fracture",
+            "castId": "gift_split_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_split_foundation_skill_3",
+            "name": "Splinter",
+            "castId": "gift_split_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "SPLIT",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_mark_foundation",
+      "name": "Pursuer's Mark",
+      "sourceWord": "MARK",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_mark_foundation_skill_1",
+            "name": "Mark",
+            "castId": "gift_mark_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_mark_foundation_skill_2",
+            "name": "Hunt",
+            "castId": "gift_mark_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_mark_foundation_skill_3",
+            "name": "Death Mark",
+            "castId": "gift_mark_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "MARK",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_disrupt_foundation",
+      "name": "Interference",
+      "sourceWord": "DISRUPT",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_disrupt_foundation_skill_1",
+            "name": "Disrupt",
+            "castId": "gift_disrupt_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_disrupt_foundation_skill_2",
+            "name": "Shockwave",
+            "castId": "gift_disrupt_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_disrupt_foundation_skill_3",
+            "name": "Break Focus",
+            "castId": "gift_disrupt_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "DISRUPT",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_silence_foundation",
+      "name": "Quieting Field",
+      "sourceWord": "SILENCE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_silence_foundation_skill_1",
+            "name": "Hush",
+            "castId": "gift_silence_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_silence_foundation_skill_2",
+            "name": "Muffle",
+            "castId": "gift_silence_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_silence_foundation_skill_3",
+            "name": "Dead Silence",
+            "castId": "gift_silence_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "SILENCE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_ward_foundation",
+      "name": "Sanctuary Ward",
+      "sourceWord": "WARD",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_ward_foundation_skill_1",
+            "name": "Ward",
+            "castId": "gift_ward_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_ward_foundation_skill_2",
+            "name": "Ward Others",
+            "castId": "gift_ward_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_ward_foundation_skill_3",
+            "name": "Sanctuary",
+            "castId": "gift_ward_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "WARD",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_temper_foundation",
+      "name": "Forged Constitution",
+      "sourceWord": "TEMPER",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_temper_foundation_skill_1",
+            "name": "Temper Body",
+            "castId": "gift_temper_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_temper_foundation_skill_2",
+            "name": "Tempered Strike",
+            "castId": "gift_temper_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_temper_foundation_skill_3",
+            "name": "Forged in Fire",
+            "castId": "gift_temper_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "TEMPER",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_fortify_foundation",
+      "name": "Bastion",
+      "sourceWord": "FORTIFY",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_fortify_foundation_skill_1",
+            "name": "Fortify",
+            "castId": "gift_fortify_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_fortify_foundation_skill_2",
+            "name": "Fortify Allies",
+            "castId": "gift_fortify_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_fortify_foundation_skill_3",
+            "name": "Fortress",
+            "castId": "gift_fortify_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "FORTIFY",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_restore_foundation",
+      "name": "Restorative Flow",
+      "sourceWord": "RESTORE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "EXISTING_CASTS",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_restore_foundation_skill_1",
+            "name": "Restore",
+            "castId": "gift_restore_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_restore_foundation_skill_2",
+            "name": "Restore Vigor",
+            "castId": "gift_restore_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_restore_foundation_skill_3",
+            "name": "Full Restoration",
+            "castId": "gift_restore_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "RESTORE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_breathe_foundation",
+      "name": "Breathkeeper",
+      "sourceWord": "BREATHE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_breathe_foundation_skill_1",
+            "name": "Deep Breath",
+            "castId": "gift_breathe_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_breathe_foundation_skill_2",
+            "name": "Renewing Breath",
+            "castId": "gift_breathe_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_breathe_foundation_skill_3",
+            "name": "Breathless Ring",
+            "castId": "gift_breathe_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "BREATHE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_shelter_foundation",
+      "name": "Sanctuary Craft",
+      "sourceWord": "SHELTER",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_shelter_foundation_skill_1",
+            "name": "Earthen Shelter",
+            "castId": "gift_shelter_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_shelter_foundation_skill_2",
+            "name": "Sheltering Screen",
+            "castId": "gift_shelter_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_shelter_foundation_skill_3",
+            "name": "Sanctuary Ring",
+            "castId": "gift_shelter_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "SHELTER",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_propel_foundation",
+      "name": "Momentum Drive",
+      "sourceWord": "PROPEL",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_propel_foundation_skill_1",
+            "name": "Propulsion Step",
+            "castId": "gift_propel_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_propel_foundation_skill_2",
+            "name": "Directed Thrust",
+            "castId": "gift_propel_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_propel_foundation_skill_3",
+            "name": "Propulsive Wave",
+            "castId": "gift_propel_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "PROPEL",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_uncover_foundation",
+      "name": "Unveiled Perception",
+      "sourceWord": "UNCOVER",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_uncover_foundation_skill_1",
+            "name": "Uncover Presence",
+            "castId": "gift_uncover_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_uncover_foundation_skill_2",
+            "name": "Unveiled Sight",
+            "castId": "gift_uncover_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_uncover_foundation_skill_3",
+            "name": "Veilbreak",
+            "castId": "gift_uncover_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "UNCOVER",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_still_foundation",
+      "name": "Quiescent Field",
+      "sourceWord": "STILL",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_still_foundation_skill_1",
+            "name": "Still Step",
+            "castId": "gift_still_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_still_foundation_skill_2",
+            "name": "Still Heart",
+            "castId": "gift_still_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_still_foundation_skill_3",
+            "name": "Stilled Field",
+            "castId": "gift_still_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "STILL",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_balance_foundation",
+      "name": "Equilibrium",
+      "sourceWord": "BALANCE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_balance_foundation_skill_1",
+            "name": "Balanced Stance",
+            "castId": "gift_balance_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_balance_foundation_skill_2",
+            "name": "Recover Balance",
+            "castId": "gift_balance_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_balance_foundation_skill_3",
+            "name": "Equalizing Strike",
+            "castId": "gift_balance_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "BALANCE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_cushion_foundation",
+      "name": "Impact Control",
+      "sourceWord": "CUSHION",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_cushion_foundation_skill_1",
+            "name": "Cushioned Fall",
+            "castId": "gift_cushion_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_cushion_foundation_skill_2",
+            "name": "Impact Cushion",
+            "castId": "gift_cushion_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_cushion_foundation_skill_3",
+            "name": "Buffer Field",
+            "castId": "gift_cushion_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "CUSHION",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_focus_foundation",
+      "name": "Precision Mind",
+      "sourceWord": "FOCUS",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_focus_foundation_skill_1",
+            "name": "Focused Attention",
+            "castId": "gift_focus_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_focus_foundation_skill_2",
+            "name": "Focused Point",
+            "castId": "gift_focus_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_focus_foundation_skill_3",
+            "name": "Concentrated Ray",
+            "castId": "gift_focus_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "FOCUS",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_nourish_foundation",
+      "name": "Vital Sustenance",
+      "sourceWord": "NOURISH",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_nourish_foundation_skill_1",
+            "name": "Nourishing Touch",
+            "castId": "gift_nourish_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_nourish_foundation_skill_2",
+            "name": "Natural Sustenance",
+            "castId": "gift_nourish_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_nourish_foundation_skill_3",
+            "name": "Nourishing Aura",
+            "castId": "gift_nourish_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "NOURISH",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_dissolve_foundation",
+      "name": "Cohesion Break",
+      "sourceWord": "DISSOLVE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_dissolve_foundation_skill_1",
+            "name": "Dissolving Film",
+            "castId": "gift_dissolve_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_dissolve_foundation_skill_2",
+            "name": "Dissolving Rinse",
+            "castId": "gift_dissolve_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_dissolve_foundation_skill_3",
+            "name": "Cohesion Break",
+            "castId": "gift_dissolve_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "DISSOLVE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_pivot_foundation",
+      "name": "Redirected Motion",
+      "sourceWord": "PIVOT",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_pivot_foundation_skill_1",
+            "name": "Pivot Step",
+            "castId": "gift_pivot_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_pivot_foundation_skill_2",
+            "name": "Reverse Pivot",
+            "castId": "gift_pivot_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_pivot_foundation_skill_3",
+            "name": "Pivot Sweep",
+            "castId": "gift_pivot_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "PIVOT",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_exhale_foundation",
+      "name": "Expulsive Breath",
+      "sourceWord": "EXHALE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_exhale_foundation_skill_1",
+            "name": "Exhaled Gust",
+            "castId": "gift_exhale_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_exhale_foundation_skill_2",
+            "name": "Purging Exhale",
+            "castId": "gift_exhale_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_exhale_foundation_skill_3",
+            "name": "Expulsion Wave",
+            "castId": "gift_exhale_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "EXHALE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_insulate_foundation",
+      "name": "Isolation Barrier",
+      "sourceWord": "INSULATE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_insulate_foundation_skill_1",
+            "name": "Thermal Insulation",
+            "castId": "gift_insulate_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_insulate_foundation_skill_2",
+            "name": "Force Insulation",
+            "castId": "gift_insulate_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_insulate_foundation_skill_3",
+            "name": "Isolating Layer",
+            "castId": "gift_insulate_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "INSULATE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_lure_foundation",
+      "name": "Attracting Call",
+      "sourceWord": "LURE",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_lure_foundation_skill_1",
+            "name": "Luring Signal",
+            "castId": "gift_lure_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_lure_foundation_skill_2",
+            "name": "Draw Near",
+            "castId": "gift_lure_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_lure_foundation_skill_3",
+            "name": "Gathering Call",
+            "castId": "gift_lure_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "LURE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_repel_foundation",
+      "name": "Repulsion Field",
+      "sourceWord": "REPEL",
+      "kind": "WORD_DERIVED",
+      "path": "foundation",
+      "status": "REQUIRES_WORD_KIT_PR_54",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_repel_foundation_skill_1",
+            "name": "Repelling Shove",
+            "castId": "gift_repel_0",
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_repel_foundation_skill_2",
+            "name": "Repelling Guard",
+            "castId": "gift_repel_1",
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_repel_foundation_skill_3",
+            "name": "Repulsion Field",
+            "castId": "gift_repel_2",
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "REPEL",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "bounded specialization; runtime must provide stronger native effects with unassisted Tao costs; not the full Word",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "unbounded by this package; gated by Word comprehension and mastery"
+      }
+    },
+    {
+      "id": "ability_veilwalker",
+      "name": "Veilwalker",
+      "sourceWord": "HIDE",
+      "kind": "WORD_DERIVED",
+      "path": "specialization",
+      "status": "REQUIRES_PACKAGE_LOADER",
+      "description": "Conceal presence and traces; stealth-oriented, not full authority over concealment.",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_veilwalker_fade",
+            "name": "Fade",
+            "desc": "Become temporarily invisible.",
+            "cost": 9,
+            "cd": 12,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "DARK",
+            "do": [
+              [
+                "effect",
+                "minecraft:invisibility",
+                8,
+                0
+              ]
+            ],
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_veilwalker_shared_veil",
+            "name": "Shared Veil",
+            "desc": "Conceal yourself and nearby players.",
+            "cost": 15,
+            "cd": 24,
+            "target": "allies",
+            "range": 5,
+            "radius": 5,
+            "theme": "DARK",
+            "do": [
+              [
+                "effect",
+                "minecraft:invisibility",
+                6,
+                0
+              ],
+              [
+                "self",
+                "minecraft:invisibility",
+                6,
+                0
+              ]
+            ],
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_veilwalker_lost_trail",
+            "name": "Lost Trail",
+            "desc": "Break nearby creatures' pursuit.",
+            "cost": 18,
+            "cd": 30,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "DARK",
+            "do": [
+              [
+                "forget",
+                14
+              ],
+              [
+                "effect",
+                "minecraft:invisibility",
+                6,
+                0
+              ]
+            ],
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_veilwalker_silent_passage",
+            "name": "Silent Passage",
+            "desc": "Move rapidly while briefly concealed.",
+            "cost": 20,
+            "cd": 35,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "DARK",
+            "do": [
+              [
+                "effect",
+                "minecraft:invisibility",
+                10,
+                0
+              ],
+              [
+                "effect",
+                "minecraft:speed",
+                8,
+                1
+              ]
+            ],
+            "unlock": {
+              "tier": 3,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "HIDE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "native bounded specialization; stronger after Systemus support is stripped; requires authored conversion",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "not limited by package; mastery can extend into unfamiliar domains"
+      }
+    },
+    {
+      "id": "ability_harmonic_bond",
+      "name": "Harmonic Bond",
+      "sourceWord": "RESONATE",
+      "kind": "WORD_DERIVED",
+      "path": "specialization",
+      "status": "REQUIRES_PACKAGE_LOADER",
+      "description": "Support route: sympathetic resonance with nearby players.",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_harmonic_bond_steady_note",
+            "name": "Steady Note",
+            "desc": "Restore nearby players' health.",
+            "cost": 12,
+            "cd": 15,
+            "target": "allies",
+            "range": 5,
+            "radius": 5,
+            "theme": "SOUND",
+            "do": [
+              [
+                "heal",
+                3
+              ]
+            ],
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_harmonic_bond_shared_rhythm",
+            "name": "Shared Rhythm",
+            "desc": "Increase movement speed of nearby players and yourself.",
+            "cost": 16,
+            "cd": 20,
+            "target": "allies",
+            "range": 6,
+            "radius": 6,
+            "theme": "SOUND",
+            "do": [
+              [
+                "effect",
+                "minecraft:speed",
+                8,
+                0
+              ],
+              [
+                "self",
+                "minecraft:speed",
+                8,
+                0
+              ]
+            ],
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_harmonic_bond_harmonic_recovery",
+            "name": "Harmonic Recovery",
+            "desc": "Cleanse harmful effects and restore health.",
+            "cost": 24,
+            "cd": 30,
+            "target": "allies",
+            "range": 6,
+            "radius": 6,
+            "theme": "SOUND",
+            "do": [
+              [
+                "cleanse"
+              ],
+              [
+                "heal",
+                4
+              ]
+            ],
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "RESONATE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "native bounded specialization; stronger after Systemus support is stripped; requires authored conversion",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "not limited by package; mastery can extend into unfamiliar domains"
+      }
+    },
+    {
+      "id": "ability_fracture_frequency",
+      "name": "Fracture Frequency",
+      "sourceWord": "RESONATE",
+      "kind": "WORD_DERIVED",
+      "path": "specialization",
+      "status": "REQUIRES_PACKAGE_LOADER",
+      "description": "Offensive resonance with matter; future structure interactions.",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_fracture_frequency_vibrating_palm",
+            "name": "Vibrating Palm",
+            "desc": "Damage an aimed creature with vibration.",
+            "cost": 12,
+            "cd": 8,
+            "target": "aimed",
+            "range": 5,
+            "radius": 5,
+            "theme": "SOUND",
+            "do": [
+              [
+                "damage",
+                4,
+                "SOUND"
+              ]
+            ],
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_fracture_frequency_material_shock",
+            "name": "Material Shock",
+            "desc": "Emit a short-range cone shock.",
+            "cost": 16,
+            "cd": 14,
+            "target": "cone",
+            "range": 6,
+            "radius": 6,
+            "theme": "SOUND",
+            "do": [
+              [
+                "damage",
+                4,
+                "SOUND"
+              ],
+              [
+                "push",
+                0.8,
+                0.2
+              ]
+            ],
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_fracture_frequency_crescendo_break",
+            "name": "Crescendo Break",
+            "desc": "Disrupt nearby creatures with damaging vibrations.",
+            "cost": 25,
+            "cd": 25,
+            "target": "area",
+            "range": 6,
+            "radius": 6,
+            "theme": "SOUND",
+            "do": [
+              [
+                "damage",
+                7,
+                "SOUND"
+              ],
+              [
+                "effect",
+                "minecraft:weakness",
+                6,
+                0
+              ]
+            ],
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "RESONATE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "native bounded specialization; stronger after Systemus support is stripped; requires authored conversion",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "not limited by package; mastery can extend into unfamiliar domains"
+      }
+    },
+    {
+      "id": "ability_resonant_aegis",
+      "name": "Resonant Aegis",
+      "sourceWord": "RESONATE",
+      "kind": "WORD_DERIVED",
+      "path": "specialization",
+      "status": "REQUIRES_PACKAGE_LOADER",
+      "description": "Defensive synchronization and damping of impact.",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_resonant_aegis_damping_shell",
+            "name": "Damping Shell",
+            "desc": "Dampen damage through a resonance barrier.",
+            "cost": 12,
+            "cd": 16,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "SOUND",
+            "do": [
+              [
+                "shield",
+                5
+              ],
+              [
+                "effect",
+                "minecraft:resistance",
+                5,
+                0
+              ]
+            ],
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_resonant_aegis_interference_ring",
+            "name": "Interference Ring",
+            "desc": "Push nearby creatures away.",
+            "cost": 16,
+            "cd": 18,
+            "target": "area",
+            "range": 5,
+            "radius": 5,
+            "theme": "SOUND",
+            "do": [
+              [
+                "push",
+                1.6,
+                0.25
+              ]
+            ],
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_resonant_aegis_harmonic_guard",
+            "name": "Harmonic Guard",
+            "desc": "Protect nearby players and yourself.",
+            "cost": 22,
+            "cd": 28,
+            "target": "allies",
+            "range": 7,
+            "radius": 7,
+            "theme": "SOUND",
+            "do": [
+              [
+                "effect",
+                "minecraft:resistance",
+                8,
+                0
+              ],
+              [
+                "self",
+                "minecraft:resistance",
+                8,
+                0
+              ]
+            ],
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "RESONATE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "native bounded specialization; stronger after Systemus support is stripped; requires authored conversion",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "not limited by package; mastery can extend into unfamiliar domains"
+      }
+    },
+    {
+      "id": "ability_oracle_lens",
+      "name": "Oracle Lens",
+      "sourceWord": "SENSE",
+      "kind": "WORD_DERIVED",
+      "path": "specialization",
+      "status": "REQUIRES_PACKAGE_LOADER",
+      "description": "Perception and analysis, not omniscience.",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_oracle_lens_life_scan",
+            "name": "Life Scan",
+            "desc": "Highlight nearby non-allied living creatures.",
+            "cost": 12,
+            "cd": 14,
+            "target": "area",
+            "range": 9,
+            "radius": 9,
+            "theme": "LIGHT",
+            "do": [
+              [
+                "effect",
+                "minecraft:glowing",
+                6,
+                0
+              ]
+            ],
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_oracle_lens_focus_read",
+            "name": "Focus Read",
+            "desc": "Mark a distant aimed creature for tracking.",
+            "cost": 9,
+            "cd": 10,
+            "target": "aimed",
+            "range": 24,
+            "radius": 24,
+            "theme": "LIGHT",
+            "do": [
+              [
+                "effect",
+                "minecraft:glowing",
+                10,
+                0
+              ]
+            ],
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_oracle_lens_dark_perception",
+            "name": "Dark Perception",
+            "desc": "Improve perception in darkness.",
+            "cost": 16,
+            "cd": 24,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "LIGHT",
+            "do": [
+              [
+                "effect",
+                "minecraft:night_vision",
+                15,
+                0
+              ]
+            ],
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "SENSE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "native bounded specialization; stronger after Systemus support is stripped; requires authored conversion",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "not limited by package; mastery can extend into unfamiliar domains"
+      }
+    },
+    {
+      "id": "ability_vital_siphon",
+      "name": "Vital Siphon",
+      "sourceWord": "ABSORB",
+      "kind": "WORD_DERIVED",
+      "path": "specialization",
+      "status": "REQUIRES_PACKAGE_LOADER",
+      "description": "Absorb vitality through contact (prototype damage/healing; real proportional absorption pending).",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_vital_siphon_siphoning_touch",
+            "name": "Siphoning Touch",
+            "desc": "Damage an aimed foe and recover a small amount of health.",
+            "cost": 16,
+            "cd": 12,
+            "target": "aimed",
+            "range": 4,
+            "radius": 4,
+            "theme": "WATER",
+            "do": [
+              [
+                "damage",
+                3,
+                "WATER"
+              ],
+              [
+                "selfheal",
+                2
+              ]
+            ],
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_vital_siphon_absorption_shell",
+            "name": "Absorption Shell",
+            "desc": "Create a temporary absorption buffer.",
+            "cost": 13,
+            "cd": 18,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "WATER",
+            "do": [
+              [
+                "shield",
+                5
+              ]
+            ],
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_vital_siphon_feeding_wave",
+            "name": "Feeding Wave",
+            "desc": "Damage surrounding creatures and recover a fixed amount of health.",
+            "cost": 26,
+            "cd": 30,
+            "target": "area",
+            "range": 5,
+            "radius": 5,
+            "theme": "WATER",
+            "do": [
+              [
+                "damage",
+                4,
+                "WATER"
+              ],
+              [
+                "selfheal",
+                4
+              ]
+            ],
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "ABSORB",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "native bounded specialization; stronger after Systemus support is stripped; requires authored conversion",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "not limited by package; mastery can extend into unfamiliar domains"
+      }
+    },
+    {
+      "id": "ability_renewal_art",
+      "name": "Renewal Art",
+      "sourceWord": "RESTORE",
+      "kind": "WORD_DERIVED",
+      "path": "specialization",
+      "status": "REQUIRES_PACKAGE_LOADER",
+      "description": "Self-restoration and party support.",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_renewal_art_minor_renewal",
+            "name": "Minor Renewal",
+            "desc": "Restore a little health.",
+            "cost": 12,
+            "cd": 10,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "LIGHT",
+            "do": [
+              [
+                "selfheal",
+                4
+              ]
+            ],
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_renewal_art_renewing_aura",
+            "name": "Renewing Aura",
+            "desc": "Restore nearby players' health.",
+            "cost": 19,
+            "cd": 18,
+            "target": "allies",
+            "range": 5,
+            "radius": 5,
+            "theme": "LIGHT",
+            "do": [
+              [
+                "heal",
+                5
+              ]
+            ],
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_renewal_art_cleansing_bloom",
+            "name": "Cleansing Bloom",
+            "desc": "Cleanse harmful conditions and regenerate.",
+            "cost": 26,
+            "cd": 30,
+            "target": "allies",
+            "range": 6,
+            "radius": 6,
+            "theme": "LIGHT",
+            "do": [
+              [
+                "cleanse"
+              ],
+              [
+                "effect",
+                "minecraft:regeneration",
+                6,
+                0
+              ],
+              [
+                "self",
+                "minecraft:regeneration",
+                6,
+                0
+              ]
+            ],
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "RESTORE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "native bounded specialization; stronger after Systemus support is stripped; requires authored conversion",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "not limited by package; mastery can extend into unfamiliar domains"
+      }
+    },
+    {
+      "id": "ability_bulwark_keeper",
+      "name": "Bulwark Keeper",
+      "sourceWord": "GUARD",
+      "kind": "WORD_DERIVED",
+      "path": "specialization",
+      "status": "REQUIRES_PACKAGE_LOADER",
+      "description": "Body shielding, ally defense, emergency ward.",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_bulwark_keeper_hold_line",
+            "name": "Hold the Line",
+            "desc": "Brace and gain absorption.",
+            "cost": 14,
+            "cd": 12,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "PHYSICAL",
+            "do": [
+              [
+                "effect",
+                "minecraft:resistance",
+                5,
+                0
+              ],
+              [
+                "shield",
+                4
+              ]
+            ],
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_bulwark_keeper_guard_circle",
+            "name": "Guard Circle",
+            "desc": "Protect nearby players and yourself.",
+            "cost": 20,
+            "cd": 20,
+            "target": "allies",
+            "range": 6,
+            "radius": 6,
+            "theme": "PHYSICAL",
+            "do": [
+              [
+                "effect",
+                "minecraft:resistance",
+                7,
+                0
+              ],
+              [
+                "self",
+                "minecraft:resistance",
+                7,
+                0
+              ]
+            ],
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_bulwark_keeper_stand_firm",
+            "name": "Stand Firm",
+            "desc": "Emergency protective stance.",
+            "cost": 26,
+            "cd": 32,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "PHYSICAL",
+            "do": [
+              [
+                "effect",
+                "minecraft:resistance",
+                8,
+                1
+              ],
+              [
+                "shield",
+                9
+              ]
+            ],
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "GUARD",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "native bounded specialization; stronger after Systemus support is stripped; requires authored conversion",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "not limited by package; mastery can extend into unfamiliar domains"
+      }
+    },
+    {
+      "id": "ability_motion_adept",
+      "name": "Motion Adept",
+      "sourceWord": "HASTEN",
+      "kind": "WORD_DERIVED",
+      "path": "specialization",
+      "status": "REQUIRES_PACKAGE_LOADER",
+      "description": "Speed, rapid repositioning, and short bursts of speed.",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "STAMINA",
+        "skills": [
+          {
+            "id": "ability_motion_adept_quickening",
+            "name": "Quickening",
+            "desc": "Gain a brief movement burst.",
+            "cost": 10,
+            "cd": 10,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "PHYSICAL",
+            "do": [
+              [
+                "effect",
+                "minecraft:speed",
+                6,
+                1
+              ]
+            ],
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_motion_adept_flash_step",
+            "name": "Flash Step",
+            "desc": "Dash forward rapidly.",
+            "cost": 13,
+            "cd": 7,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "PHYSICAL",
+            "do": [
+              [
+                "dash",
+                1.8,
+                0.25
+              ]
+            ],
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_motion_adept_overclock",
+            "name": "Overclock",
+            "desc": "Accelerate movement and work speed.",
+            "cost": 24,
+            "cd": 30,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "PHYSICAL",
+            "do": [
+              [
+                "effect",
+                "minecraft:speed",
+                10,
+                2
+              ],
+              [
+                "effect",
+                "minecraft:haste",
+                10,
+                1
+              ]
+            ],
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "HASTEN",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "native bounded specialization; stronger after Systemus support is stripped; requires authored conversion",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "not limited by package; mastery can extend into unfamiliar domains"
+      }
+    },
+    {
+      "id": "ability_mirror_weaver",
+      "name": "Mirror Weaver",
+      "sourceWord": "REFLECT",
+      "kind": "WORD_DERIVED",
+      "path": "specialization",
+      "status": "REQUIRES_PACKAGE_LOADER",
+      "description": "Deflect and respond to attacks; true reflection requires incoming-hit hook.",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_mirror_weaver_mirror_shell",
+            "name": "Mirror Shell",
+            "desc": "Form a temporary protective buffer.",
+            "cost": 12,
+            "cd": 14,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "LIGHT",
+            "do": [
+              [
+                "shield",
+                5
+              ]
+            ],
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_mirror_weaver_rebounding_pulse",
+            "name": "Rebounding Pulse",
+            "desc": "Repel nearby non-allied creatures.",
+            "cost": 18,
+            "cd": 16,
+            "target": "area",
+            "range": 5,
+            "radius": 5,
+            "theme": "LIGHT",
+            "do": [
+              [
+                "push",
+                1.8,
+                0.3
+              ]
+            ],
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_mirror_weaver_counterflash",
+            "name": "Counterflash",
+            "desc": "Dazzle and drive back an aimed creature.",
+            "cost": 20,
+            "cd": 22,
+            "target": "aimed",
+            "range": 8,
+            "radius": 8,
+            "theme": "LIGHT",
+            "do": [
+              [
+                "effect",
+                "minecraft:blindness",
+                3,
+                0
+              ],
+              [
+                "push",
+                2,
+                0.3
+              ]
+            ],
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "REFLECT",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "native bounded specialization; stronger after Systemus support is stripped; requires authored conversion",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "not limited by package; mastery can extend into unfamiliar domains"
+      }
+    },
+    {
+      "id": "ability_collector",
+      "name": "Collector",
+      "sourceWord": "GATHER",
+      "kind": "WORD_DERIVED",
+      "path": "specialization",
+      "status": "REQUIRES_PACKAGE_LOADER",
+      "description": "Collection and attraction; eventual dimensional storage needs a persistent inventory hook.",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_collector_collect",
+            "name": "Collect",
+            "desc": "Draw dropped items toward you.",
+            "cost": 9,
+            "cd": 8,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "WIND",
+            "do": [
+              [
+                "gather",
+                8
+              ]
+            ],
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_collector_reel_in",
+            "name": "Reel In",
+            "desc": "Draw the aimed creature closer.",
+            "cost": 14,
+            "cd": 10,
+            "target": "aimed",
+            "range": 9,
+            "radius": 9,
+            "theme": "WIND",
+            "do": [
+              [
+                "push",
+                -1.6,
+                0.15
+              ]
+            ],
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_collector_convergence",
+            "name": "Convergence",
+            "desc": "Draw dropped items from a larger area.",
+            "cost": 20,
+            "cd": 20,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "WIND",
+            "do": [
+              [
+                "gather",
+                16
+              ]
+            ],
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "GATHER",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "native bounded specialization; stronger after Systemus support is stripped; requires authored conversion",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "not limited by package; mastery can extend into unfamiliar domains"
+      }
+    },
+    {
+      "id": "ability_living_form",
+      "name": "Living Form",
+      "sourceWord": "SHAPE",
+      "kind": "WORD_DERIVED",
+      "path": "specialization",
+      "status": "REQUIRES_PACKAGE_LOADER",
+      "description": "Alter the physical vessel through limited reinforcement, strength and agility; model transformations require a separate form hook.",
+      "visibility": {
+        "hideSourceWordUntilAwakened": true
+      },
+      "systemus": {
+        "fuel": "MANA",
+        "skills": [
+          {
+            "id": "ability_living_form_reinforced_form",
+            "name": "Reinforced Form",
+            "desc": "Temporarily reinforce your body.",
+            "cost": 15,
+            "cd": 16,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "EARTH",
+            "do": [
+              [
+                "effect",
+                "minecraft:resistance",
+                7,
+                0
+              ],
+              [
+                "shield",
+                4
+              ]
+            ],
+            "unlock": {
+              "tier": 0,
+              "initial": true
+            },
+            "role": "core"
+          },
+          {
+            "id": "ability_living_form_agile_form",
+            "name": "Agile Form",
+            "desc": "Temporarily gain speed and jumping ability.",
+            "cost": 15,
+            "cd": 16,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "EARTH",
+            "do": [
+              [
+                "effect",
+                "minecraft:speed",
+                8,
+                0
+              ],
+              [
+                "effect",
+                "minecraft:jump_boost",
+                8,
+                0
+              ]
+            ],
+            "unlock": {
+              "tier": 1,
+              "initial": false
+            },
+            "role": "extension"
+          },
+          {
+            "id": "ability_living_form_power_form",
+            "name": "Power Form",
+            "desc": "Temporarily strengthen your physical attacks.",
+            "cost": 22,
+            "cd": 28,
+            "target": "self",
+            "range": 0,
+            "radius": 0,
+            "theme": "EARTH",
+            "do": [
+              [
+                "effect",
+                "minecraft:strength",
+                8,
+                1
+              ]
+            ],
+            "unlock": {
+              "tier": 2,
+              "initial": false
+            },
+            "role": "capstone"
+          }
+        ]
+      },
+      "soul": {
+        "sourceWord": "SHAPE",
+        "skillIndices": [
+          0,
+          1
+        ],
+        "scope": "native bounded specialization; stronger after Systemus support is stripped; requires authored conversion",
+        "systemusProgressionRetained": false
+      },
+      "fullWord": {
+        "authority": "not limited by package; mastery can extend into unfamiliar domains"
+      }
+    }
+  ]
+}
