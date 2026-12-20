@@ -128,6 +128,10 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                     pose.popPose();
                 }
             }
+            case SpellFx.DART, SpellFx.LANCE, SpellFx.ARC, SpellFx.JET, SpellFx.STONE, SpellFx.EMBER, SpellFx.RUSH, SpellFx.RESONATE -> directed(out,pose,s,alpha);
+            case SpellFx.FAN, SpellFx.SLASH_FAN, SpellFx.SCAN_FAN -> fan(out,pose,s,alpha);
+            case SpellFx.WAVE, SpellFx.FRACTURE, SpellFx.FROST, SpellFx.FLAME, SpellFx.CLOUD, SpellFx.VORTEX, SpellFx.SCAN, SpellFx.FIELD, SpellFx.STORM, SpellFx.METEOR -> field(out,pose,s,alpha);
+            case SpellFx.MEND, SpellFx.BIND, SpellFx.WARD, SpellFx.DISPEL, SpellFx.AURA, SpellFx.FADE, SpellFx.SHATTER, SpellFx.STRIKE, SpellFx.MARK, SpellFx.IMBUE -> body(out,pose,s,alpha);
             case SpellFx.SKY -> {     // a galaxy around the whole Sanctum; below the floor it reads as its reflection
                 pose.rotate(Axis.YP, (float) Math.toRadians(s.t * 0.05));
                 sphere(out, pose, SKY, s.size, rgb, alpha, 0);
@@ -215,6 +219,268 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
         v(b,p,x1+wx,y1,z1+wz,1,t1,c1); v(b,p,x0+wx,y0,z0+wz,1,t0,c0);
         v(b,p,x0+wx,y0,z0+wz,1,t0,c0); v(b,p,x1+wx,y1,z1+wz,1,t1,c1);
         v(b,p,x1-wx,y1,z1-wz,0,t1,c1); v(b,p,x0-wx,y0,z0-wz,0,t0,c0);
+    }
+
+    // --- Eternia visual grammar. All geometry is local to its immutable cast snapshot. ---
+    // These are not collision volumes; graphics never determine who takes damage.
+    static void directed(SubmitNodeCollector out,PoseStack pose,State s,float alpha) {
+        pose.rotate(Axis.YP,(float)Math.toRadians(-s.yaw));
+        pose.rotate(Axis.XP,(float)Math.toRadians(s.pitch+90));
+        float len=Math.max(.1f,s.length),t=s.t,w=s.size;
+        int rgb=s.color&0xffffff;
+        float head=len*Math.clamp(t/9f,0,1);
+        if(s.kind==SpellFx.ARC){
+            out.submitCustomGeometry(pose,RenderTypes.eyes(BEAM),(p,b)->{
+                float x0=0,z0=0,y0=0;
+                for(int i=1;i<=13;i++){
+                    float u=i/13f,y=len*u;
+                    float bend=(float)Math.sin(Math.PI*u)*Math.min(.85f,len*.065f);
+                    float x=i==13?0:(float)Math.sin(i*5.91+t*.29)*bend;
+                    float z=i==13?0:(float)Math.cos(i*7.2+t*.21)*bend;
+                    segment(b,p,x0,y0,z0,x,y,z,w*.38f,argb(rgb,alpha),argb(0xffffff,alpha));
+                    if(i%4==0)segment(b,p,x0,y0,z0,x+.35f,y+.15f,z-.3f,w*.17f,argb(rgb,alpha*.65f),argb(rgb,0));
+                    x0=x;y0=y;z0=z;
+                }
+            });
+            return;
+        }
+        if(s.kind==SpellFx.JET||s.kind==SpellFx.RUSH){
+            boolean rush=s.kind==SpellFx.RUSH;
+            float length=rush?len:head;
+            out.submitCustomGeometry(pose,RenderTypes.eyes(BEAM),(p,b)->{
+                int streams=rush?4:3;
+                for(int k=0;k<streams;k++)for(int j=0;j<14;j++){
+                    float u0=j/14f,u1=(j+1)/14f;
+                    double a0=k*2.094+u0*7-t*.25,a1=k*2.094+u1*7-t*.25;
+                    float r0=rush?w*.75f:w*(.55f+.9f*u0),r1=rush?w*.75f:w*(.55f+.9f*u1);
+                    int c=argb(rgb,alpha*(rush?1-u0:.8f));
+                    segment(b,p,(float)Math.cos(a0)*r0,length*u0,(float)Math.sin(a0)*r0,
+                            (float)Math.cos(a1)*r1,length*u1,(float)Math.sin(a1)*r1,w*.2f,c,argb(0xffffff,alpha*.52f));
+                }
+            });
+            return;
+        }
+        if(s.kind==SpellFx.RESONATE){
+            for(int i=0;i<4;i++){
+                float d=(head-i*len*.135f);
+                if(d<0)continue;
+                pose.pushPose();pose.translate(0,d,0);
+                flat(out,pose,RING,w*(1.8f+i*.7f),rgb,alpha*(1-i*.2f));pose.popPose();
+            }
+            return;
+        }
+        // Projectiles: one translating silhouette, with a short proportional trail; no beam+pillar+explosion stack.
+        float trail=Math.min(head,Math.min(len*.35f,2.4f));
+        if(s.kind==SpellFx.LANCE)trail=Math.min(head,3.1f);
+        final float trailLength=trail;
+        out.submitCustomGeometry(pose,RenderTypes.eyes(BEAM),(p,b)->{
+            int strands=s.kind==SpellFx.EMBER?3:1;
+            for(int i=0;i<strands;i++){
+                float x=(float)Math.cos(i*2.094+t*.31)*w*.36f,z=(float)Math.sin(i*2.094+t*.31)*w*.36f;
+                segment(b,p,x,head-trailLength,z,0,head,0,w*(s.kind==SpellFx.LANCE?.17f:.35f),argb(rgb,0),argb(rgb,alpha));
+            }
+            float longHead=s.kind==SpellFx.LANCE?w*5.5f:s.kind==SpellFx.STONE?w*2.5f:w*2.1f;
+            jewel(b,p,0,head,0,w*(s.kind==SpellFx.STONE?1.6f:1.15f),longHead,argb(rgb,alpha),argb(0xffffff,alpha*.65f));
+        });
+        if(s.kind==SpellFx.EMBER||s.kind==SpellFx.DART){
+            pose.pushPose();pose.translate(0,head,0);sphere(out,pose,GLOW,w*1.5f,rgb,alpha*.65f,t);pose.popPose();
+        }
+    }
+    /** The present combat cone is a 120-degree horizontal sector; display that, not an imaginary long ray. */
+    static void fan(SubmitNodeCollector out,PoseStack pose,State s,float alpha){
+        pose.rotate(Axis.YP,(float)Math.toRadians(-s.yaw));
+        float reach=s.size*Math.clamp(s.t/13f,0,1);
+        int rgb=s.color&0xffffff;
+        out.submitCustomGeometry(pose,RenderTypes.eyes(BEAM),(p,b)->{
+            int lanes=s.kind==SpellFx.SLASH_FAN?2:s.kind==SpellFx.SCAN_FAN?1:3;
+            for(int k=0;k<lanes;k++){
+                float r=reach*(1-k*.22f),height=s.kind==SpellFx.SLASH_FAN?.65f+k*.47f:.18f+k*.22f;
+                for(int i=0;i<24;i++){
+                    double a=-Math.PI/3+i*Math.PI/36,beta=a+Math.PI/36;
+                    int c=argb(rgb,alpha*(.3f+.7f*(float)Math.sin(Math.PI*(i+.5)/24f)));
+                    segment(b,p,(float)Math.sin(a)*r,height,(float)Math.cos(a)*r,
+                                (float)Math.sin(beta)*r,height,(float)Math.cos(beta)*r,
+                                s.kind==SpellFx.SCAN_FAN?.034f:.09f,c,c);
+                }
+            }
+            if(s.kind!=SpellFx.SLASH_FAN){
+                for(int i=0;i<5;i++){
+                    double a=-Math.PI/3+i*Math.PI/6;
+                    segment(b,p,0,.15f,0,(float)Math.sin(a)*reach,.15f,(float)Math.cos(a)*reach,.027f,argb(rgb,0),argb(rgb,alpha*.47f));
+                }
+            }
+        });
+    }
+    static void field(SubmitNodeCollector out,PoseStack pose,State s,float alpha){
+        float radius=s.size,t=s.t,f=Math.min(1f,t/s.life),extent=radius*ease(Math.min(1f,t/10f));
+        int rgb=s.color&0xffffff;
+        if(s.kind==SpellFx.WAVE||s.kind==SpellFx.SCAN||s.kind==SpellFx.FIELD){
+            pose.pushPose();pose.translate(0,.09,0);flat(out,pose,RING,extent,rgb,alpha*(s.kind==SpellFx.FIELD?.48f:.92f));pose.popPose();
+            if(s.kind==SpellFx.WAVE||s.kind==SpellFx.SCAN)return;
+        }
+        if(s.kind==SpellFx.CLOUD){
+            for(int i=0;i<10;i++){
+                double a=i*2.399963+t*.014;
+                float dist=extent*(.25f+.7f*((i*7)%10)/9f);
+                pose.pushPose();pose.translate(Math.cos(a)*dist,.4+(i%3)*.32,Math.sin(a)*dist);
+                pose.rotate(Axis.YP,(float)Math.toRadians(s.face));pose.rotate(Axis.XP,(float)Math.PI/2);
+                flat(out,pose,GLOW,Math.max(.65f,radius*.28f),rgb,alpha*.23f);pose.popPose();
+            }
+            return;
+        }
+        if(s.kind==SpellFx.METEOR){
+            if(t<15){
+                float u=Math.min(1,t/14f),height=18f*(1-u);
+                pose.pushPose();pose.translate(-7*(1-u),height,3*(1-u));
+                sphere(out,pose,SHELL,Math.min(1.5f,radius*.4f),rgb,alpha,t);
+                sphere(out,pose,GLOW,Math.min(2,radius*.5f),rgb,alpha*.8f,-t);pose.popPose();
+                out.submitCustomGeometry(pose,RenderTypes.eyes(BEAM),(p,b)->{
+                    segment(b,p,-7*(1-u),height,3*(1-u),-7*(1-u)-2.2f,height+5.5f,3*(1-u)+1f,.5f,argb(rgb,alpha),argb(rgb,0));
+                });
+            }else{
+                pose.pushPose();pose.translate(0,.12,0);flat(out,pose,RING,radius*ease(Math.min(1,(t-14)/8)),rgb,alpha);pose.popPose();
+            }
+            return;
+        }
+        out.submitCustomGeometry(pose,RenderTypes.eyes(BEAM),(p,b)->{
+            int count=s.kind==SpellFx.FIELD?9:s.kind==SpellFx.STORM?6:16;
+            for(int i=0;i<count;i++){
+                double a=i*2.399963;
+                float dist=extent*(.24f+.73f*((i*7)%count)/Math.max(1,count-1));
+                float x=(float)Math.cos(a)*dist,z=(float)Math.sin(a)*dist;
+                int c=argb(rgb,alpha*(.6f+.4f*(i%3)/2f)),white=argb(0xffffff,alpha*.65f);
+                switch(s.kind){
+                    case SpellFx.FRACTURE -> {
+                        float x0=0,z0=0;
+                        for(int j=1;j<=6;j++){
+                            float u=j/6f,r=extent*u;
+                            double angle=a+Math.sin(j*7+i)*.12f;
+                            float x1=(float)Math.cos(angle)*r,z1=(float)Math.sin(angle)*r;
+                            segment(b,p,x0,.06f,z0,x1,.06f,z1,.035f,c,argb(rgb,alpha*(1-u)));
+                            if(j==3)segment(b,p,x1,.075f,z1,x1+(float)Math.cos(angle+.7)*extent*.2f,.075f,z1+(float)Math.sin(angle+.7)*extent*.2f,.025f,c,argb(rgb,0));
+                            x0=x1;z0=z1;
+                        }
+                    }
+                    case SpellFx.FROST -> jewel(b,p,x,.12f+(i%4)*.13f,z,.12f+(i%4)*.06f,.6f+(i%4)*.32f,c,white);
+                    case SpellFx.FLAME -> {
+                        float y=.5f+(i%4)*.3f;
+                        segment(b,p,x,.07f,z,x+(float)Math.sin(t*.3+i)*.3f,y,z+.2f,.14f,c,argb(rgb,0));
+                        segment(b,p,x-.13f,.08f,z,x+.14f,y*.72f,z-.1f,.09f,white,argb(rgb,0));
+                    }
+                    case SpellFx.VORTEX -> {
+                        for(int j=0;j<12;j++){
+                            float u0=j/12f,u1=(j+1)/12f;
+                            double a0=a+u0*2.1+t*.1,a1=a+u1*2.1+t*.1;
+                            float r0=extent*(1-u0*.94f),r1=extent*(1-u1*.94f);
+                            segment(b,p,(float)Math.cos(a0)*r0,.12f+u0*.7f,(float)Math.sin(a0)*r0,
+                               (float)Math.cos(a1)*r1,.12f+u1*.7f,(float)Math.sin(a1)*r1,.06f,argb(rgb,alpha*.55f),c);
+                        }
+                    }
+                    case SpellFx.STORM -> {
+                        float lx=x,lz=z,ly=8;
+                        for(int j=1;j<=6;j++){
+                            float y=8*(1-j/6f),nx=x+(j==6?0:(float)Math.sin(j*6+i+t*.5)*.35f),nz=z+(j==6?0:(float)Math.cos(j*4+i)*.35f);
+                            segment(b,p,lx,ly,lz,nx,y,nz,.055f,c,white);lx=nx;ly=y;lz=nz;
+                        }
+                    }
+                    default -> jewel(b,p,x,.25f+(i%3)*.5f,z,.12f,.26f,c,white);
+                }
+            }
+        });
+    }
+    static void body(SubmitNodeCollector out,PoseStack pose,State s,float alpha){
+        int rgb=s.color&0xffffff;float t=s.t,f=Math.min(1,t/s.life),size=s.size;
+        if(s.kind==SpellFx.STRIKE){
+            // Quick, narrow impact shear, not a body-sized sphere.
+            pose.rotate(Axis.YP,(float)Math.toRadians(-s.yaw+35));
+            out.submitCustomGeometry(pose,RenderTypes.eyes(BEAM),(p,b)->{
+                for(int j=0;j<10;j++){
+                    double a=-1.05+j*.21,beta=a+.21;
+                    float r=size*(.7f+f*.5f);
+                    segment(b,p,(float)Math.sin(a)*r,(float)Math.cos(a)*r-.5f,0,
+                        (float)Math.sin(beta)*r,(float)Math.cos(beta)*r-.5f,0,.07f,argb(rgb,alpha),argb(rgb,alpha*.33f));
+                }
+            });return;
+        }
+        if(s.kind==SpellFx.WARD){
+            // Protective curved ribs with breathing space. No runes or magic circle on the ward itself.
+            pose.pushPose();pose.translate(0,1,0);sphere(out,pose,SHELL,size,rgb,alpha*.24f,t*.15f);pose.popPose();
+        }
+        if(s.kind==SpellFx.MARK){
+            pose.rotate(Axis.YP,(float)Math.toRadians(s.face));
+            out.submitCustomGeometry(pose,RenderTypes.eyes(BEAM),(p,b)->{
+                float r=size*(.65f+.35f*ease(f));
+                for(int k=0;k<4;k++){
+                    double a=k*Math.PI/2+t*.025;
+                    float x=(float)Math.cos(a)*r,y=(float)Math.sin(a)*r;
+                    segment(b,p,x,y,0,x*.55f,y*.55f,0,.04f,argb(rgb,alpha*.8f),argb(rgb,alpha*.25f));
+                }
+            });return;
+        }
+        out.submitCustomGeometry(pose,RenderTypes.eyes(BEAM),(p,b)->{
+            for(int i=0;i<8;i++){
+                double a=i*2.399963+t*.055;
+                float x=(float)Math.cos(a)*size*.6f,z=(float)Math.sin(a)*size*.6f;
+                int c=argb(rgb,alpha*.8f),bright=argb(0xffffff,alpha*.66f);
+                switch(s.kind){
+                    case SpellFx.WARD -> {
+                        for(int j=0;j<12;j++){
+                            double b0=Math.PI*j/12,b1=Math.PI*(j+1)/12;
+                            float r0=(float)Math.sin(b0)*size,r1=(float)Math.sin(b1)*size;
+                            segment(b,p,(float)Math.cos(a)*r0,1+(float)Math.cos(b0)*size,(float)Math.sin(a)*r0,
+                                (float)Math.cos(a)*r1,1+(float)Math.cos(b1)*size,(float)Math.sin(a)*r1,.026f,c,bright);
+                        }
+                    }
+                    case SpellFx.BIND -> {
+                        for(int j=0;j<10;j++){
+                            float u0=j/10f,u1=(j+1)/10f;
+                            double a0=a+u0*4,a1=a+u1*4;
+                            segment(b,p,(float)Math.cos(a0)*size*.55f,u0*2.1f,(float)Math.sin(a0)*size*.55f,
+                                (float)Math.cos(a1)*size*.55f,u1*2.1f,(float)Math.sin(a1)*size*.55f,.055f,c,c);
+                        }
+                    }
+                    case SpellFx.MEND -> {
+                        float y=((f+i*.137f)%1f)*2.3f;
+                        jewel(b,p,x,y,z,.09f,.18f,c,bright);
+                        segment(b,p,x,y-.46f,z,x,y,z,.035f,argb(rgb,0),c);
+                    }
+                    case SpellFx.FADE,SpellFx.DISPEL,SpellFx.SHATTER -> {
+                        float d=.22f+f*1.3f,yy=(i%3-1)*.35f+(s.kind==SpellFx.DISPEL?f*.7f:0);
+                        jewel(b,p,x*d,yy,z*d,.12f*(1-f*.65f),.25f,c,bright);
+                    }
+                    case SpellFx.IMBUE -> {
+                        float y=(i-4)*.14f;
+                        jewel(b,p,x*.3f,y,z*.3f,.08f,.2f,c,bright);
+                    }
+                    default -> {
+                        float y=((f+i*.123f)%1f)*2.45f;
+                        segment(b,p,x,y-.38f,z,x+(float)Math.sin(t*.2+i)*.13f,y,z,.05f,argb(rgb,0),c);
+                    }
+                }
+            }
+        });
+    }
+    // Two crossed double-sided ribbons support all viewing angles, with vertex colour fading along each segment.
+    static void segment(VertexConsumer b,PoseStack.Pose p,float x0,float y0,float z0,float x1,float y1,float z1,float w,int c0,int c1){
+        float dx=x1-x0,dy=y1-y0,dz=z1-z0;
+        float h=(float)Math.sqrt(dx*dx+dz*dz),n=(float)Math.sqrt(dx*dx+dy*dy+dz*dz);
+        if(n<.0001f)return;
+        float ax=h<.0001f?w:-dz/h*w,az=h<.0001f?0:dx/h*w;
+        ribbon(b,p,x0,y0,z0,x1,y1,z1,ax,az,c0,c1,0,1);
+        float bx=(dy*az)/n,by=(dz*ax-dx*az)/n,bz=(-dy*ax)/n;
+        v(b,p,x0-bx,y0-by,z0-bz,0,0,c0);v(b,p,x1-bx,y1-by,z1-bz,0,1,c1);
+        v(b,p,x1+bx,y1+by,z1+bz,1,1,c1);v(b,p,x0+bx,y0+by,z0+bz,1,0,c0);
+        v(b,p,x0+bx,y0+by,z0+bz,1,0,c0);v(b,p,x1+bx,y1+by,z1+bz,1,1,c1);
+        v(b,p,x1-bx,y1-by,z1-bz,0,1,c1);v(b,p,x0-bx,y0-by,z0-bz,0,0,c0);
+    }
+    /** Faceted, tapered solid shape built out of degenerate quads (four triangular faces per half). */
+    static void jewel(VertexConsumer b,PoseStack.Pose p,float x,float y,float z,float w,float h,int c,int tip){
+        for(int j=0;j<4;j++){
+            double a=Math.PI*j/2,a1=Math.PI*(j+1)/2;
+            float x0=x+(float)Math.cos(a)*w,z0=z+(float)Math.sin(a)*w,x1=x+(float)Math.cos(a1)*w,z1=z+(float)Math.sin(a1)*w;
+            v(b,p,x0,y,z0,0,1,c);v(b,p,x1,y,z1,1,1,c);v(b,p,x,y+h,z,.5f,0,tip);v(b,p,x,y+h,z,.5f,0,tip);
+            v(b,p,x1,y,z1,0,0,c);v(b,p,x0,y,z0,1,0,c);v(b,p,x,y-h*.45f,z,.5f,1,tip);v(b,p,x,y-h*.45f,z,.5f,1,tip);
+        }
     }
 
     /** True while drawing White Room pieces: normal alpha blending instead of additive glow. Render thread only. */

@@ -45,7 +45,7 @@ import static net.minecraft.commands.Commands.*;
 public final class LegendaryProfiles {
     private LegendaryProfiles() {}
     private record Move(String id, String name, String profile, JsonObject data, WordPower.Cast cast) {}
-    private record Group(String name, List<Move> moves) {}
+    private record Group(String id, String name, List<Move> moves) {}
     private record Profile(String id, String name, String word, String canon, List<Group> groups) {}
     private static final Map<String, Profile> PROFILES = new LinkedHashMap<>();
     private static final Map<String, Move> MOVES = new LinkedHashMap<>();
@@ -82,11 +82,11 @@ public final class LegendaryProfiles {
                     var skill = se.getAsJsonObject();
                     String sid = skill.get("id").getAsString();
                     var move = new Move(sid, skill.get("name").getAsString(), id, skill,
-                        skill.has("native") ? null : SpecPowers.cast(skill, false));
+                        skill.has("native") ? null : SpecPowers.cast(skill, !eternia.vfx.PowerVisuals.authored(sid)));
                     if (MOVES.putIfAbsent(sid, move) != null) throw new IllegalStateException("Duplicate legendary skill: " + sid);
                     moves.add(move);
                 }
-                groups.add(new Group(pack.get("name").getAsString(), List.copyOf(moves)));
+                groups.add(new Group(pack.get("id").getAsString(), pack.get("name").getAsString(), List.copyOf(moves)));
             }
             PROFILES.put(id, new Profile(id, data.get("displayName").getAsString(),
                 data.get("sourceWord").getAsString(), data.get("canon").getAsString(), List.copyOf(groups)));
@@ -126,6 +126,21 @@ public final class LegendaryProfiles {
                     return b.buildFuture();
                 })
                 .executes(c -> create(c.getSource(), StringArgumentType.getString(c,"item")))))
+            .then(literal("rarity").then(argument("id", StringArgumentType.greedyString()).executes(c -> {
+                String id=StringArgumentType.getString(c,"id");
+                var rank=eternia.progress.PowerRarity.ability(id);
+                if(rank==null)rank=eternia.progress.PowerRarity.skill(id);
+                tell(c.getSource(),id+" • Rarity: "+eternia.progress.PowerRarity.label(rank));return rank==null?0:1;
+            })))
+            .then(literal("vfx").then(argument("skill", StringArgumentType.greedyString())
+                .suggests((c,b) -> { suggest(b, eternia.vfx.PowerVisuals.previewIds()); return b.buildFuture(); })
+                .executes(c -> {
+                    var player=c.getSource().getPlayerOrException();
+                    String id=StringArgumentType.getString(c,"skill");
+                    int result=eternia.vfx.PowerVisuals.preview(player,id);
+                    if(result==0) return fail(c.getSource(),"No preview available; try a spell or use its bespoke character test.");
+                    tell(c.getSource(),"Visual preview only: "+id); return result;
+                })))
             .then(literal("charge_test").then(argument("charges", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1,12))
                 .executes(c -> EventHorizon.testCharges(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"charges")))))
             .then(literal("keys").executes(c -> keys(c.getSource())))
@@ -135,7 +150,7 @@ public final class LegendaryProfiles {
     }
 
     private static void suggest(SuggestionsBuilder b, Iterable<String> ids) {
-        for (String id : ids) if (id.startsWith(b.getRemainingLowerCase())) b.suggest(id);
+        for (String id : ids) if (id.toLowerCase(Locale.ROOT).startsWith(b.getRemainingLowerCase())) b.suggest(id);
     }
     private static void tell(CommandSourceStack s, String msg) { s.sendSuccess(() -> Component.literal(msg), false); }
     private static int fail(CommandSourceStack s, String msg) { s.sendFailure(Component.literal(msg)); return 0; }
@@ -188,8 +203,8 @@ public final class LegendaryProfiles {
         var profile = PROFILES.get(id);
         if (profile == null) return fail(src, "Unknown profile.");
         for (var group : profile.groups()) {
-            tell(src, "• " + group.name());
-            for (var move : group.moves()) tell(src, "  " + move.name() + " — " + move.id());
+            tell(src, "• " + group.name() + " [" + eternia.progress.PowerRarity.label(eternia.progress.PowerRarity.ability(group.id())) + "]");
+            for (var move : group.moves()) tell(src, "  " + move.name() + " [" + eternia.progress.PowerRarity.label(eternia.progress.PowerRarity.skill(move.id())) + "] — " + move.id());
         }
         if (ONE.equals(active)) tell(src, "The One can also cast every registered normal skill, and word_<verb>_<index> (zero-based). Tab-complete /eternia_profile cast.");
         return 1;
@@ -216,6 +231,7 @@ public final class LegendaryProfiles {
         if (!p.isAlive() || p.isSpectator()) return fail(src, "The caster must be alive and not spectating.");
         long now = p.level().getGameTime();
         if (now - LAST_CAST.getOrDefault(p.getUUID(), now - 5L) < 5) return fail(src, "Wait a moment before another playtest cast.");
+        eternia.vfx.PowerVisuals.consume(p);
         var move = MOVES.get(id);
         boolean ok;
         String title;
@@ -226,12 +242,14 @@ public final class LegendaryProfiles {
             Vec3 source = p.position();
             Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
             ok = move.cast() != null ? move.cast().apply(p, false) : nativeCast(p, target, d);
-            if (ok) visuals(p, d, source, eye, look, destination);
+            if (ok && !eternia.vfx.PowerVisuals.consume(p)) visuals(p, d, source, eye, look, destination);
             title = move.name();
         } else if (ONE.equals(active)) {
             var ability = Abilities.ALL.get(id);
             if (ability != null) {
+                var visual = eternia.vfx.PowerVisuals.hardcoded(p, ability.id());
                 ok = ability.cast().apply(p);
+                if (ok && visual != null) eternia.vfx.PowerVisuals.play(p, visual);
                 title = ability.name();
                 if (ok) eternia.progress.Progress.playCastVisual(p, ability);
             } else if (id.startsWith("word_")) {
@@ -239,7 +257,7 @@ public final class LegendaryProfiles {
                 if (x == null) return fail(src, "Unknown Word expression.");
                 ok = x.cast().apply(p, true);
                 title = x.name();
-                if (ok) genericVisual(p, id, title, "");
+                if (ok && !eternia.vfx.PowerVisuals.consume(p)) genericVisual(p, id, title, "");
             } else return fail(src, "Unknown test skill.");
         } else return fail(src, "That skill is not available to this profile.");
         if (!ok) return fail(src, "No eligible target or source for " + title + ".");
