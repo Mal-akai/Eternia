@@ -14,8 +14,7 @@ final class CharacterScreen extends Screen {
     }
     static void keyTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e){
         var mc=Minecraft.getInstance();
-        while(OPEN.consumeClick())if(mc.player!=null&&mc.gui.screen()==null)
-            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Signal(42,0,0,0,0,0,0,0));
+        while(OPEN.consumeClick())if(mc.player!=null&&mc.gui.screen()==null)eternia.codex.Codex.open(eternia.codex.Codex.CHARACTER);
     }
     static final int W=358,H=230, CREAM=0xffeee6cd,GOLD=0xffeac27c,SKY=0xff77e1d4,MUTED=0xff9aaebc,EDGE=0xff365466,PANEL=0xff101f2c;
     static final String[] TABS={"Anatomy","Skill tree","Resistances","Stats"};
@@ -37,12 +36,14 @@ final class CharacterScreen extends Screen {
     }
     static void receive(Signal s){
         var mc=Minecraft.getInstance();
+        // Inside the Eternia Codex the character view is a section, not its own screen.
+        var host=mc.gui.screen() instanceof CharacterPanel.Host h?h:null;
+        var current=host!=null?host.character():mc.gui.screen();
         if(s.mode()==38){
-            var previous=mc.gui.screen();
             var screen=new CharacterScreen(s);
-            if(previous instanceof CharacterScreen old){screen.part=old.part;screen.resIndex=old.resIndex;}
-            mc.gui.setScreen(screen);
-        }else if(mc.gui.screen() instanceof CharacterScreen c&&s.token()>=0&&s.token()<c.xp.length){
+            if(current instanceof CharacterScreen old){screen.part=old.part;screen.resIndex=old.resIndex;}
+            if(host!=null)host.character(screen);else eternia.codex.Codex.open(eternia.codex.Codex.CHARACTER,screen);
+        }else if(current instanceof CharacterScreen c&&s.token()>=0&&s.token()<c.xp.length){
             c.xp[s.token()]=s.tier();c.grants[s.token()]=s.step()!=0;
         }
     }

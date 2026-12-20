@@ -1,0 +1,154 @@
+package eternia.codex;
+
+import eternia.artisans.CharacterPanel;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.network.chat.Component;
+
+/**
+ * The Eternia Codex: one menu for everything Eternia. A frame with a section list on the left; each section is a
+ * panel drawn in the content area. Existing views (character, arts tree) are hosted as panels unchanged, so they
+ * keep working while their visual redesign happens section by section.
+ */
+public final class Codex extends Screen implements CharacterPanel.Host {
+    public static final int CHARACTER = 0, ARTS = 1, SOUL = 2, BESTIARY = 3, GUIDE = 4, WORLD = 5;
+    static final String[] NAMES = {"Character", "Arts", "Soul", "Bestiary", "Guide", "World"};
+    static final String[] GLYPHS = {"♙", "✦", "☯", "❦", "✎", "◎"};
+    static final String[] HINTS = {"Body, stats and resistances", "Techniques, spells and expressions", "Tao, Word and path",
+        "Creatures and field notes", "How Eternia works", "Realms and dungeons (coming)"};
+    static final int GOLD = 0xffeac27c, CREAM = 0xffeee6cd, MUTED = 0xff8a9aa6, EDGE = 0xffbb986c, NIGHT = 0xf2081019, PANEL = 0xff0c1620;
+    static final int SIDEBAR = 104, MARGIN = 10, HEADER = 24;
+
+    private int section;
+    private final Screen[] panels = new Screen[NAMES.length];
+
+    private Codex(int section, Screen character) {
+        super(Component.literal("Eternia Codex"));
+        this.section = section;
+        panels[CHARACTER] = character;
+    }
+
+    public static void open(int section) { open(section, null); }
+
+    public static void open(int section, Screen character) {
+        var mc = Minecraft.getInstance();
+        var codex = new Codex(section, character);
+        mc.gui.setScreen(codex);
+        if (character == null) CharacterPanel.request(0);
+    }
+
+    // Layout (GUI units). Static so the launch test can click the same places a player would.
+    public static int contentX() { return MARGIN + SIDEBAR + 6; }
+    public static int contentY() { return MARGIN + HEADER; }
+    public static int contentW(int width) { return width - contentX() - MARGIN; }
+    public static int contentH(int height) { return height - contentY() - MARGIN; }
+    public static int sectionX() { return MARGIN + 4; }
+    public static int sectionY(int i) { return MARGIN + HEADER + 4 + i * 30; }
+    public static final int SECTION_W = SIDEBAR - 8, SECTION_H = 26;
+
+    private Screen panel(int i) {
+        if (panels[i] == null) panels[i] = switch (i) {
+            case ARTS -> eternia.progress.ProgressClient.treePanel();
+            case SOUL -> new SoulPanel();
+            case BESTIARY -> new BestiaryPanel();
+            case GUIDE -> new GuidePanel();
+            case WORLD -> new NoticePanel("World", "Realms, dungeons and keys will appear here.");
+            default -> new NoticePanel("Character", "Gathering your soul's record…");
+        };
+        return panels[i];
+    }
+
+    @Override public Screen character() { return panels[CHARACTER]; }
+    @Override public void character(Screen screen) {
+        panels[CHARACTER] = screen;
+        layout(screen);
+    }
+
+    private void layout(Screen p) { if (p != null && width > 0) p.init(contentW(width), contentH(height)); }
+
+    @Override protected void init() { for (var p : panels) layout(p); }
+
+    @Override public boolean isPauseScreen() { return false; }
+
+    @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
+        g.fill(0, 0, width, height, 0xc0030609);
+        // Frame.
+        g.fill(MARGIN - 2, MARGIN - 2, width - MARGIN + 2, height - MARGIN + 2, EDGE);
+        g.fill(MARGIN - 1, MARGIN - 1, width - MARGIN + 1, height - MARGIN + 1, NIGHT);
+        stars(g);
+        g.text(font, "E T E R N I A   ·   C O D E X", MARGIN + 8, MARGIN + 8, GOLD, true);
+        String sub = HINTS[section];
+        g.text(font, sub, width - MARGIN - 8 - font.width(sub), MARGIN + 8, MUTED, false);
+        g.horizontalLine(MARGIN + 4, width - MARGIN - 5, MARGIN + HEADER - 4, 0xff3d3424);
+        // Sections.
+        for (int i = 0; i < NAMES.length; i++) {
+            int x = sectionX(), y = sectionY(i);
+            boolean on = i == section, hover = inside(mx, my, x, y, SECTION_W, SECTION_H), dim = i == WORLD;
+            g.fill(x, y, x + SECTION_W, y + SECTION_H, on ? 0xff2a2215 : hover ? 0xff16212b : 0xff0e1821);
+            if (on) g.fill(x, y, x + 2, y + SECTION_H, GOLD);
+            g.text(font, GLYPHS[i], x + 7, y + 9, on ? GOLD : dim ? 0xff4b5862 : CREAM, false);
+            g.text(font, NAMES[i], x + 20, y + 9, on ? GOLD : dim ? 0xff4b5862 : CREAM, false);
+        }
+        g.verticalLine(contentX() - 4, contentY(), height - MARGIN - 2, 0xff3d3424);
+        // Active section.
+        Screen p = panel(section);
+        if (p.width != contentW(width)) layout(p);
+        int cx = contentX(), cy = contentY();
+        g.enableScissor(cx, cy, cx + contentW(width), cy + contentH(height));
+        g.pose().pushMatrix();
+        g.pose().translate((float) cx, (float) cy);
+        p.extractRenderState(g, mx - cx, my - cy, dt);
+        g.pose().popMatrix();
+        g.disableScissor();
+    }
+
+    /** A faint fixed starfield behind the frame. */
+    private void stars(GuiGraphicsExtractor g) {
+        long seed = 0x5eed;
+        for (int i = 0; i < 90; i++) {
+            seed = seed * 6364136223846793005L + 1442695040888963407L;
+            int x = MARGIN + (int) ((seed >>> 33) % Math.max(1, width - 2 * MARGIN));
+            int y = MARGIN + (int) ((seed >>> 13) % Math.max(1, height - 2 * MARGIN));
+            int a = 0x30 + (int) ((seed >>> 50) & 0x3f);
+            g.fill(x, y, x + 1, y + 1, (a << 24) | 0xdfe8ff);
+        }
+    }
+
+    static boolean inside(double mx, double my, int x, int y, int w, int h) { return mx >= x && my >= y && mx < x + w && my < y + h; }
+
+    private MouseButtonEvent local(MouseButtonEvent e) {
+        return new MouseButtonEvent(e.x() - contentX(), e.y() - contentY(), e.buttonInfo());
+    }
+
+    @Override public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
+        for (int i = 0; i < NAMES.length; i++)
+            if (inside(e.x(), e.y(), sectionX(), sectionY(i), SECTION_W, SECTION_H)) { select(i); return true; }
+        if (inside(e.x(), e.y(), contentX(), contentY(), contentW(width), contentH(height)))
+            return panel(section).mouseClicked(local(e), doubleClick);
+        return super.mouseClicked(e, doubleClick);
+    }
+
+    @Override public boolean mouseReleased(MouseButtonEvent e) { return panel(section).mouseReleased(local(e)) || super.mouseReleased(e); }
+
+    @Override public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) { return panel(section).mouseDragged(local(e), dx, dy); }
+
+    @Override public boolean mouseScrolled(double x, double y, double sx, double sy) {
+        return panel(section).mouseScrolled(x - contentX(), y - contentY(), sx, sy);
+    }
+
+    @Override public boolean keyPressed(KeyEvent e) {
+        if (panel(section).keyPressed(e)) return true;
+        return super.keyPressed(e);
+    }
+
+    void select(int i) {
+        section = i;
+        if (i == CHARACTER && panels[CHARACTER] == null) CharacterPanel.request(0);
+    }
+
+    /** For the launch test. */
+    public int section() { return section; }
+}

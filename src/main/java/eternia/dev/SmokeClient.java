@@ -25,24 +25,31 @@ public final class SmokeClient {
         if (ticks < 0) { ticks = 0; LOG.info("Eternia smoke: key codes J={} K={} R={} mouse left={} right={}  character key bound to {}", InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_R, InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT,
             keyName("key.eternia.character")); }
         if (++ticks < 700 || ticks % 50 != 0) return;
-        double cs = Math.min(1, Math.min((GW - 8.0) / 358, (GH - 8.0) / 230));
-        double ox = (GW - 358 * cs) / 2, oy = (GH - 230 * cs) / 2;
-        int cw = Math.max(30, (GW - 60) / 8), ch = Math.max(32, (GH - 100) / 4);
-        int vx = 30 + (cw - 22) / 2 + 11, vy = 44 + ch + (ch - 22) / 2 + 11;
+        int cw = eternia.codex.Codex.contentW(GW), ch = eternia.codex.Codex.contentH(GH);
+        int cx = eternia.codex.Codex.contentX(), cy = eternia.codex.Codex.contentY();
+        double cs = Math.min(1, Math.min((cw - 8.0) / 358, (ch - 8.0) / 230));
+        double ox = cx + (cw - 358 * cs) / 2, oy = cy + (ch - 230 * cs) / 2;
+        int[] vigor = eternia.progress.ProgressClient.nodeCentre("vigor_2", cw, ch);
         switch (step++) {
             case 0 -> log(mc, "01-world");
-            case 1 -> { key(mc, InputConstants.KEY_J); log(mc, "02-character"); }
+            case 1 -> { key(mc, InputConstants.KEY_J); log(mc, "02-codex-character"); }
             case 2 -> { click(mc, ox + (10 + 84 + 41) * cs, oy + 33 * cs); log(mc, "03-character-tab1"); }
-            case 3 -> { click(mc, ox + (10 + 2 * 84 + 41) * cs, oy + 33 * cs); log(mc, "03-character-tab2"); }
-            case 4 -> { click(mc, ox + (10 + 3 * 84 + 41) * cs, oy + 33 * cs); log(mc, "03-character-tab3"); }
-            case 5 -> { key(mc, InputConstants.KEY_ESCAPE); log(mc, "04-closed"); }
-            case 6 -> { key(mc, InputConstants.KEY_K); log(mc, "05-tree"); }
-            case 7 -> { move(mc, vx, vy); log(mc, "06-tree-hover"); }
-            case 8 -> { click(mc, vx, vy); log(mc, "07-tree-bought"); }
-            case 9 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); key(mc, InputConstants.KEY_ESCAPE); log(mc, "08-closed"); }
-            case 10 -> LOG.info("Eternia UI step done");
+            case 3 -> { click(mc, ox + (10 + 3 * 84 + 41) * cs, oy + 33 * cs); log(mc, "04-character-tab3"); }
+            case 4 -> { section(mc, eternia.codex.Codex.ARTS); log(mc, "05-arts"); }
+            case 5 -> { move(mc, cx + vigor[0], cy + vigor[1]); log(mc, "06-arts-hover"); }
+            case 6 -> { click(mc, cx + vigor[0], cy + vigor[1]); log(mc, "07-arts-bought"); }
+            case 7 -> { section(mc, eternia.codex.Codex.SOUL); log(mc, "08-soul"); }
+            case 8 -> { section(mc, eternia.codex.Codex.BESTIARY); click(mc, cx + 40, cy + 22 + 2 * 12 + 4); log(mc, "09-bestiary"); }
+            case 9 -> { section(mc, eternia.codex.Codex.GUIDE); log(mc, "10-guide"); }
+            case 10 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); key(mc, InputConstants.KEY_ESCAPE); log(mc, "11-closed"); }
+            case 11 -> { key(mc, InputConstants.KEY_K); log(mc, "12-k-opens-arts"); }
+            case 12 -> { key(mc, InputConstants.KEY_ESCAPE); LOG.info("Eternia UI step done"); }
             default -> {}
         }
+    }
+
+    private static void section(Minecraft mc, int i) {
+        click(mc, eternia.codex.Codex.sectionX() + 20, eternia.codex.Codex.sectionY(i) + 10);
     }
 
     private static String keyName(String id) {
@@ -52,7 +59,8 @@ public final class SmokeClient {
 
     private static void log(Minecraft mc, String name) {
         var s = mc.gui.screen();
-        LOG.info("Eternia UI step {} (screen: {})", name, s == null ? "none" : s.getClass().getSimpleName() + " '" + s.getTitle().getString() + "'");
+        String extra = s instanceof eternia.codex.Codex c ? " section " + c.section() + (c.character() == null ? "" : " with " + c.character().getClass().getSimpleName()) : "";
+        LOG.info("Eternia UI step {} (screen: {}{})", name, s == null ? "none" : s.getClass().getSimpleName() + " '" + s.getTitle().getString() + "'", extra);
     }
 
     private static void key(Minecraft mc, int code) {

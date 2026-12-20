@@ -32,6 +32,16 @@ public final class ProgressClient {
         if (Boolean.getBoolean("eternia.smoke")) net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(eternia.dev.SmokeClient::tick);
     }
 
+    /** The arts tree as a Codex section. */
+    public static net.minecraft.client.gui.screens.Screen treePanel() { return new TreeScreen(); }
+
+    /** Launch-test helper: centre of a tree node, in the panel's own coordinates for a panel of w x h. */
+    public static int[] nodeCentre(String id, int w, int h) {
+        var n = TreeData.NODES.get(id);
+        int cw = Math.max(TreeScreen.NODE + 8, (w - 60) / Math.max(1, TreeData.columns)), ch = Math.max(TreeScreen.NODE + 10, (h - 100) / Math.max(1, TreeData.rows));
+        return new int[]{30 + n.x() * cw + (cw - TreeScreen.NODE) / 2 + TreeScreen.NODE / 2, 44 + n.y() * ch + (ch - TreeScreen.NODE) / 2 + TreeScreen.NODE / 2};
+    }
+
     /** Launch-test view of what the client was told it owns. */
     public static java.util.List<String> ownedForTest() { return state.nodes(); }
 
@@ -40,10 +50,7 @@ public final class ProgressClient {
     private static void keys(ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
         if (mc.player == null) return;
-        while (TREE.consumeClick()) {
-            if (Boolean.getBoolean("eternia.smoke")) org.slf4j.LoggerFactory.getLogger("EterniaSmoke").info("Eternia smoke: skill tree key pressed (screen open: {})", mc.gui.screen() != null);
-            if (mc.gui.screen() == null) mc.gui.setScreen(new TreeScreen());
-        }
+        while (TREE.consumeClick()) if (mc.gui.screen() == null) eternia.codex.Codex.open(eternia.codex.Codex.ARTS);
         for (int i = 0; i < CAST.length; i++)
             while (CAST[i].consumeClick()) if (mc.gui.screen() == null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.CAST, "", i));
     }

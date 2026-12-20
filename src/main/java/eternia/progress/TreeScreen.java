@@ -17,7 +17,7 @@ final class TreeScreen extends Screen {
     int slot = 0;
     String hovered;
 
-    TreeScreen() { super(Component.literal("Skill Tree")); }
+    TreeScreen() { super(Component.literal("Arts")); }
 
     @Override public boolean isPauseScreen() { return false; }
 
@@ -30,10 +30,10 @@ final class TreeScreen extends Screen {
     int ny(TreeData.Node n) { return top() + n.y() * cellH() + (cellH() - NODE) / 2; }
 
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
-        g.fill(0, 0, width, height, 0xd0060d14);
+        
         var s = ProgressClient.state;
         var owned = s.nodes();
-        g.text(font, "S K I L L   T R E E", 12, 10, GOLD, true);
+        g.text(font, "A R T S", 12, 10, GOLD, true);
         String pts = s.free() + " points to spend";
         g.text(font, pts, width - 12 - font.width(pts), 10, GREEN, true);
         g.text(font, "Sprint and train to earn points. Green: ready to learn. Gold: learned.", 12, 22, MUTED, false);
