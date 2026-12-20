@@ -1,3 +1,6 @@
+# Obsidian & Brass interface pass (aristotle/obsidian-ui)
+- Original shared pixel UI theme, four navigable skill tree disciplines with inspector and named nodes, 100-node viewport support, matching resource and cooldown HUD, revised character frames. No changes to saved IDs, costs or gameplay. See docs/UI_THEME.md. Existing smoke click target preserved; actual client verification pending.
+
 # Skill tree, abilities, and the J key fix (branch claude/progression)
 
 Author: Claude. All costs, cooldowns and strengths are **provisional balance**.

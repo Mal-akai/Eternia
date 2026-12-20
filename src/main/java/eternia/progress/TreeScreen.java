@@ -2,127 +2,219 @@ package eternia.progress;
 
 import java.util.ArrayList;
 import java.util.List;
+import eternia.client.EterniaUi;
+import static eternia.client.EterniaUi.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
-/**
- * The skill tree. Branches are columns; lines show what must be learned first. Click a green node to learn it.
- * Click a learned ability to put it on the selected key (pick the key with the buttons at the bottom).
- */
+/** One discipline at a time. The graph and inspector remain usable as the data grows. */
 final class TreeScreen extends Screen {
-    static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff7f8f9a, GREEN = 0xff7fd48a, PANEL = 0xf00b1722, EDGE = 0xffbb986c;
-    static final int NODE = 22;
-    int slot = 0;
-    String hovered;
-
+    private static final int NODE=24, STEP_X=68, STEP_Y=38, LEFT=10, TOP=48;
+    private int slot, panX, panY;
+    private String branch="body", selected, cachedBranch;
+    private List<TreeData.Node> cachedNodes=List.of();
+    private int minGX,minGY,maxGX,maxGY;
     TreeScreen() { super(Component.literal("Skill Tree")); }
 
     @Override public boolean isPauseScreen() { return false; }
 
-    // Layout: the tree fills the screen with margins; cell size follows the number of columns and rows.
-    int left() { return 30; }
-    int top() { return 44; }
-    int cellW() { return Math.max(NODE + 8, (width - 60) / Math.max(1, TreeData.columns)); }
-    int cellH() { return Math.max(NODE + 10, (height - 100) / Math.max(1, TreeData.rows)); }
-    int nx(TreeData.Node n) { return left() + n.x() * cellW() + (cellW() - NODE) / 2; }
-    int ny(TreeData.Node n) { return top() + n.y() * cellH() + (cellH() - NODE) / 2; }
-
-    @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
-        g.fill(0, 0, width, height, 0xd0060d14);
-        var s = ProgressClient.state;
-        var owned = s.nodes();
-        g.text(font, "S K I L L   T R E E", 12, 10, GOLD, true);
-        String pts = s.free() + " points to spend";
-        g.text(font, pts, width - 12 - font.width(pts), 10, GREEN, true);
-        g.text(font, "Sprint and train to earn points. Green: ready to learn. Gold: learned.", 12, 22, MUTED, false);
-
-        // Branch titles.
-        for (var b : TreeData.BRANCHES.values()) {
-            int minX = Integer.MAX_VALUE, maxX = 0;
-            for (var n : TreeData.NODES.values()) if (n.branch().equals(b.id())) { minX = Math.min(minX, nx(n)); maxX = Math.max(maxX, nx(n) + NODE); }
-            if (minX != Integer.MAX_VALUE) g.centeredText(font, b.name(), (minX + maxX) / 2, top() - 10, b.color());
+    private boolean in(double x,double y,int a,int b,int w,int h) { return x>=a && x<a+w && y>=b && y<b+h; }
+    private int inspectW() { return Math.min(180,Math.max(105,width/3)); }
+    private int inspectX() { return width-10-inspectW(); }
+    private int graphRight() { return inspectX()-8; }
+    private int graphBottom() { return height-43; }
+    private int cols() { return Math.max(1,(graphRight()-LEFT-8)/STEP_X); }
+    private int rows() { return Math.max(1,(graphBottom()-TOP-18)/STEP_Y); }
+    private List<TreeData.Node> nodes() {
+        if(!branch.equals(cachedBranch)) {
+            cachedBranch=branch;
+            cachedNodes=TreeData.NODES.values().stream().filter(n->n.branch().equals(branch)).toList();
+            minGX=cachedNodes.stream().mapToInt(TreeData.Node::x).min().orElse(0);
+            minGY=cachedNodes.stream().mapToInt(TreeData.Node::y).min().orElse(0);
+            maxGX=cachedNodes.stream().mapToInt(TreeData.Node::x).max().orElse(0);
+            maxGY=cachedNodes.stream().mapToInt(TreeData.Node::y).max().orElse(0);
         }
-        // Connections first, under the nodes.
-        for (var n : TreeData.NODES.values()) for (String r : n.requires()) {
-            var p = TreeData.NODES.get(r);
-            if (p == null) continue;
-            int color = owned.contains(n.id()) ? GOLD : owned.contains(r) ? GREEN : 0xff3a4a56;
-            int x1 = nx(p) + NODE / 2, y1 = ny(p) + NODE, x2 = nx(n) + NODE / 2, y2 = ny(n);
-            int mid = (y1 + y2) / 2;
-            g.verticalLine(x1, y1, mid, color);
-            g.horizontalLine(Math.min(x1, x2), Math.max(x1, x2), mid, color);
-            g.verticalLine(x2, mid, y2, color);
+        return cachedNodes;
+    }
+    private int minX() { nodes(); return minGX; }
+    private int minY() { nodes(); return minGY; }
+    private int maxPanX() { nodes(); return Math.max(0,maxGX-minGX+1-cols()); }
+    private int maxPanY() { nodes(); return Math.max(0,maxGY-minGY+1-rows()); }
+    private void clampPan() { panX=Math.max(0,Math.min(panX,maxPanX())); panY=Math.max(0,Math.min(panY,maxPanY())); }
+    private int gx(TreeData.Node n) { return n.x()-minX()-panX; }
+    private int gy(TreeData.Node n) { return n.y()-minY()-panY; }
+    private int nx(TreeData.Node n) { return LEFT+42+gx(n)*STEP_X; }
+    private int ny(TreeData.Node n) { return TOP+16+gy(n)*STEP_Y; }
+    private boolean visible(TreeData.Node n) { return n.branch().equals(branch)&&gx(n)>=0&&gx(n)<cols()&&gy(n)>=0&&gy(n)<rows(); }
+    private TreeData.Node at(double x,double y) {
+        for(var n:nodes()) if(visible(n)&&in(x,y,nx(n)-NODE/2,ny(n)-NODE/2,NODE,NODE)) return n;
+        return null;
+    }
+    private int tabW() { return Math.max(36,(width-20)/Math.max(1,TreeData.BRANCHES.size())); }
+    private int slotW() { return Math.max(40,(width-28)/Math.max(1,Progress.SLOTS)); }
+    private int slotX(int i) { return 10+i*(slotW()+4); }
+    private int slotY() { return height-26; }
+    private String trim(String s,int w) {
+        if(font.width(s)<=w) return s;
+        while(s.length()>1&&font.width(s+"…")>w) s=s.substring(0,s.length()-1);
+        return s+"…";
+    }
+    private void text(GuiGraphicsExtractor g,String s,int x,int y,int c,int w) { g.text(font,trim(s,w),x,y,c,false); }
+    private int wrap(GuiGraphicsExtractor g,String s,int x,int y,int w,int bottom,int c) {
+        String line="";
+        for(String word:s.split(" ")) {
+            String next=line.isEmpty()?word:line+" "+word;
+            if(font.width(next)>w&&!line.isEmpty()) {
+                if(y+9>bottom)return y;
+                text(g,line,x,y,c,w); y+=10; line=word;
+            } else line=next;
         }
-        hovered = null;
-        for (var n : TreeData.NODES.values()) {
-            int x = nx(n), y = ny(n);
-            boolean have = owned.contains(n.id()), ready = !have && TreeData.available(n, owned);
-            int branch = TreeData.BRANCHES.containsKey(n.branch()) ? TreeData.BRANCHES.get(n.branch()).color() : CREAM;
-            g.fill(x, y, x + NODE, y + NODE, have ? 0xff3b2f17 : ready ? 0xff17331d : 0xff131c24);
-            g.outline(x, y, NODE, NODE, have ? GOLD : ready ? (s.free() >= n.cost() ? GREEN : 0xff4f7a55) : 0xff3a4a56);
-            String mark = n.ability() != null ? "✦" : n.name().substring(0, 1);
-            g.centeredText(font, mark, x + NODE / 2, y + 7, have ? GOLD : ready ? branch : MUTED);
-            int slotted = s.slots().indexOf(n.ability() == null ? "\u0000" : n.ability());
-            if (slotted >= 0) { String k = keyName(slotted).substring(0, 1); g.text(font, k, x + NODE - 2 - font.width(k), y + 2, CREAM, true); }
-            if (mx >= x && mx < x + NODE && my >= y && my < y + NODE) hovered = n.id();
-        }
-        // Key slot picker for abilities.
-        g.text(font, "Put learned abilities on:", 12, height - 26, MUTED, false);
-        for (int i = 0; i < Progress.SLOTS; i++) {
-            int bx = slotX(i), by = height - 30;
-            g.fill(bx, by, bx + SLOT_W, by + 16, i == slot ? 0xff3b2f17 : 0xff131c24);
-            g.outline(bx, by, SLOT_W, 16, i == slot ? GOLD : 0xff3a4a56);
-            var a = Abilities.ALL.get(i < s.slots().size() ? s.slots().get(i) : "");
-            g.centeredText(font, keyName(i) + ": " + (a == null ? "empty" : a.name()), bx + SLOT_W / 2, by + 4, i == slot ? GOLD : CREAM);
-        }
-        super.extractRenderState(g, mx, my, dt);
-        if (hovered != null) g.setComponentTooltipForNextFrame(font, tooltip(TreeData.NODES.get(hovered), owned, s.free()), mx, my);
+        if(!line.isEmpty()&&y+9<=bottom) { text(g,line,x,y,c,w); y+=10; }
+        return y;
     }
 
-    static final int SLOT_W = 92;
-    int slotX(int i) { return 18 + font.width("Put learned abilities on:") + i * (SLOT_W + 4); }
+    @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float dt) {
+        clampPan();
+        var s=ProgressClient.state;
+        var owned=s.nodes();
+        // Opaque ink and brass frame replace the low-contrast translucent prototype.
+        g.fill(0,0,width,height,0xf4101416);
+        g.horizontalLine(10,width-11,25,EDGE);
+        g.text(font,"Skill tree",12,12,GOLD,true);
+        String pts=s.free()+" points";
+        g.text(font,pts,width-12-font.width(pts),12,READY,true);
+
+        int k=0;
+        for(var b:TreeData.BRANCHES.values()) {
+            int x=10+k++*tabW(), w=tabW()-3, c=accent(b.id());
+            boolean active=b.id().equals(branch);
+            frame(g,x,29,w,16,active?SLATE:WELL,active?c:EDGE);
+            g.centeredText(font,b.name(),x+w/2,33,active?IVORY:MUTED);
+        }
+        frame(g,LEFT,TOP,graphRight()-LEFT,graphBottom()-TOP,WELL,EDGE);
+        frame(g,inspectX(),TOP,inspectW(),graphBottom()-TOP,WELL,EDGE);
+
+        // Tiny grid points provide orientation without obscuring labels.
+        for(int x=LEFT+9;x<graphRight()-5;x+=12)
+            for(int y=TOP+7;y<graphBottom()-18;y+=12) g.fill(x,y,x+1,y+1,0xff26302f);
+
+        // Draw only visible same-branch connections. Cross-branch requirements appear in the inspector.
+        for(var n:nodes()) if(visible(n)) for(String r:n.requires()) {
+            var p=TreeData.NODES.get(r);
+            if(p==null||!visible(p))continue;
+            int x1=nx(p),y1=ny(p),x2=nx(n),y2=ny(n),mid=(y1+y2)/2;
+            int c=owned.contains(n.id())?BRASS:owned.contains(r)?accent(branch):0xff3e4847;
+            if(y1==y2)g.horizontalLine(Math.min(x1,x2),Math.max(x1,x2),y1,c);
+            else {
+                g.verticalLine(x1,Math.min(y1,mid),Math.max(y1,mid),c);
+                g.horizontalLine(Math.min(x1,x2),Math.max(x1,x2),mid,c);
+                g.verticalLine(x2,Math.min(y2,mid),Math.max(y2,mid),c);
+            }
+        }
+        var hover=at(mx,my);
+        for(var n:nodes()) if(visible(n)) {
+            int x=nx(n),y=ny(n);
+            boolean have=owned.contains(n.id()), ready=!have&&TreeData.available(n,owned)&&s.free()>=n.cost();
+            boolean focused=n==hover||n.id().equals(selected);
+            int c=have?GOLD:ready?READY:LOCK;
+            if(focused)g.outline(x-14,y-14,28,28,IVORY);
+            medallion(g,x-12,y-12,branch,c,have?GOLD:ready?accent(branch):LOCK,have||ready);
+            if(n.ability()!=null)g.fill(x+7,y-9,x+10,y-6,have?GOLD:accent(branch));
+            int equipped=n.ability()==null?-1:s.slots().indexOf(n.ability());
+            if(equipped>=0)g.text(font,trim(keyName(equipped),12),x-11,y-11,IVORY,true);
+            g.centeredText(font,trim(n.name(),STEP_X-8),x,y+14,have?GOLD:ready?IVORY:MUTED);
+        }
+
+        // Four navigation buttons allow arbitrarily large rectangular trees, with no off-screen purchases.
+        int navY=graphBottom()-14;
+        nav(g,LEFT+6,navY,"<",panX>0);
+        nav(g,LEFT+23,navY,">",panX<maxPanX());
+        nav(g,LEFT+40,navY,"^",panY>0);
+        nav(g,LEFT+57,navY,"v",panY<maxPanY());
+        String count=nodes().stream().filter(n->owned.contains(n.id())).count()+"/"+nodes().size();
+        g.text(font,count,graphRight()-7-font.width(count),navY+2,MUTED,false);
+        TreeData.Node detail=hover!=null?hover:TreeData.NODES.get(selected);
+        if(detail==null||!detail.branch().equals(branch))detail=nodes().stream().findFirst().orElse(null);
+        inspector(g,detail,owned,s.free());
+
+        for(int i=0;i<Progress.SLOTS;i++) {
+            int x=slotX(i), y=slotY();
+            var a=Abilities.ALL.get(i<s.slots().size()?s.slots().get(i):"");
+            frame(g,x,y,slotW(),17,i==slot?SLATE:WELL,i==slot?GOLD:EDGE);
+            text(g,keyName(i)+": "+(a==null?"Empty":a.name()),x+5,y+4,i==slot?GOLD:IVORY,slotW()-10);
+        }
+        super.extractRenderState(g,mx,my,dt);
+        // Compact GUI scaling cannot always fit the full description in the inspector.
+        if(hover!=null&&height<230) {
+            var lines=new ArrayList<Component>();
+            lines.add(Component.literal(hover.name()).withColor(GOLD));
+            lines.add(Component.literal(hover.description()).withColor(IVORY));
+            var a=hover.ability()==null?null:Abilities.ALL.get(hover.ability());
+            if(a!=null) {
+                lines.add(Component.literal(a.description()).withColor(IVORY));
+                lines.add(Component.literal(a.cost()+" "+a.fuel().name()+" · "+a.cooldownTicks()/20+"s recharge").withColor(accent(hover.branch())));
+            }
+            lines.add(Component.literal(hover.cost()+" points").withColor(READY));
+            for(String id:hover.requires())if(!owned.contains(id)&&TreeData.NODES.containsKey(id))
+                lines.add(Component.literal("Needs: "+TreeData.NODES.get(id).name()).withColor(WARN));
+            g.setComponentTooltipForNextFrame(font,lines,mx,my);
+        }
+    }
+
+    private void nav(GuiGraphicsExtractor g,int x,int y,String label,boolean enabled) {
+        frame(g,x,y,14,12,WELL,enabled?BRASS:LOCK); g.centeredText(font,label,x+7,y+2,enabled?IVORY:LOCK);
+    }
+    private void inspector(GuiGraphicsExtractor g,TreeData.Node n,List<String> owned,int free) {
+        int x=inspectX()+8,y=TOP+8,w=inspectW()-16,bottom=graphBottom()-8;
+        if(n==null) { wrap(g,"No nodes in this discipline yet.",x,y,w,bottom,MUTED);return; }
+        boolean have=owned.contains(n.id()), ready=TreeData.available(n,owned)&&free>=n.cost();
+        var a=n.ability()==null?null:Abilities.ALL.get(n.ability());
+        y=wrap(g,n.name(),x,y,w,bottom,GOLD)+3;
+        y=wrap(g,have?"Learned":ready?"Available":"Locked",x,y,w,bottom,have?GOLD:ready?READY:WARN);
+        if(!have)y=wrap(g,n.cost()+" points",x,y,w,bottom,free>=n.cost()?IVORY:WARN);
+        y+=3;
+        if(y<bottom)g.horizontalLine(x,x+w-1,y,EDGE);
+        y+=5;
+        String hint=have?(a!=null?"Click to equip on "+keyName(slot):"Already learned"):ready?"Click node to learn":"Requires more progress";
+        // Reserve room for the actionable state and prerequisites before the long description.
+        y=wrap(g,hint,x,y,w,bottom,have?GOLD:ready?READY:MUTED)+3;
+        var missing=new ArrayList<String>();
+        for(String id:n.requires())if(!owned.contains(id)&&TreeData.NODES.containsKey(id))missing.add(TreeData.NODES.get(id).name());
+        if(!missing.isEmpty())y=wrap(g,"Needs: "+String.join(", ",missing),x,y,w,bottom,WARN)+3;
+        if(a!=null)y=wrap(g,a.cost()+" "+a.fuel().name().toLowerCase(java.util.Locale.ROOT)+" · "+a.cooldownTicks()/20+"s recharge",x,y,w,bottom,accent(n.branch()))+3;
+        wrap(g,a!=null?a.description():n.description(),x,y,w,bottom,IVORY);
+    }
 
     static String keyName(int i) {
-        String k = ProgressClient.CAST[i].getTranslatedKeyMessage().getString();
-        return k.length() > 3 ? k.substring(0, 3) : k;
+        String k=ProgressClient.CAST[i].getTranslatedKeyMessage().getString();
+        return k.length()>8?k.substring(0,8):k;
     }
 
-    List<Component> tooltip(TreeData.Node n, List<String> owned, int free) {
-        var out = new ArrayList<Component>();
-        out.add(Component.literal(n.name()).withColor(GOLD));
-        if (!n.description().isEmpty()) out.add(Component.literal(n.description()).withColor(CREAM));
-        var a = n.ability() == null ? null : Abilities.ALL.get(n.ability());
-        if (a != null) {
-            out.add(Component.literal("Ability: " + a.description()).withColor(0xff9fd0ff));
-            out.add(Component.literal("Costs " + a.cost() + " " + a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase() + "  •  recharge " + a.cooldownTicks() / 20 + "s").withColor(MUTED));
+    @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event,boolean doubleClick) {
+        double x=event.x(),y=event.y();
+        if(event.button()!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT)return super.mouseClicked(event,doubleClick);
+        int k=0;
+        for(var b:TreeData.BRANCHES.values()) {
+            if(in(x,y,10+k*tabW(),29,tabW()-3,16)) {branch=b.id();panX=panY=0;selected=null;return true;} k++;
         }
-        if (owned.contains(n.id())) out.add(Component.literal(a != null ? "Learned  •  click to put on " + keyName(slot) : "Learned").withColor(GOLD));
-        else {
-            out.add(Component.literal("Cost: " + n.cost() + " points").withColor(free >= n.cost() ? GREEN : 0xffd47f7f));
-            var missing = new ArrayList<String>();
-            for (String r : n.requires()) if (!owned.contains(r) && TreeData.NODES.containsKey(r)) missing.add(TreeData.NODES.get(r).name());
-            if (!missing.isEmpty()) out.add(Component.literal("Needs: " + String.join(", ", missing)).withColor(0xffd47f7f));
-        }
-        return out;
-    }
-
-    @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
-        double x = event.x(), y = event.y();
-        if (event.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(event, doubleClick);
-        for (int i = 0; i < Progress.SLOTS; i++) {
-            int bx = slotX(i), by = height - 30;
-            if (x >= bx && x < bx + SLOT_W && y >= by && y < by + 16) { slot = i; return true; }
-        }
-        if (hovered != null) {
-            var n = TreeData.NODES.get(hovered);
-            var owned = ProgressClient.state.nodes();
-            if (owned.contains(n.id())) {
-                if (n.ability() != null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.ASSIGN, n.ability(), slot));
-            } else ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.BUY, n.id(), 0));
+        for(int i=0;i<Progress.SLOTS;i++)if(in(x,y,slotX(i),slotY(),slotW(),17)){slot=i;return true;}
+        int navY=graphBottom()-14;
+        if(in(x,y,LEFT+6,navY,14,12)){panX--;clampPan();return true;}
+        if(in(x,y,LEFT+23,navY,14,12)){panX++;clampPan();return true;}
+        if(in(x,y,LEFT+40,navY,14,12)){panY--;clampPan();return true;}
+        if(in(x,y,LEFT+57,navY,14,12)){panY++;clampPan();return true;}
+        var n=at(x,y);
+        if(n!=null) {
+            selected=n.id();
+            var s=ProgressClient.state;
+            if(s.nodes().contains(n.id())) {
+                if(n.ability()!=null)ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.ASSIGN,n.ability(),slot));
+            } else if(TreeData.available(n,s.nodes())&&s.free()>=n.cost())
+                ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.BUY,n.id(),0));
             return true;
         }
-        return super.mouseClicked(event, doubleClick);
+        return super.mouseClicked(event,doubleClick);
     }
 }

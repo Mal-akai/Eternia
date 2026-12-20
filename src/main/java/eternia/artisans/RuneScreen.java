@@ -1,6 +1,7 @@
 package eternia.artisans;
 
 import net.minecraft.client.Minecraft;
+import eternia.client.EterniaUi;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -22,17 +23,37 @@ final class RuneScreen extends Screen {
         e.setCanceled(true);
         var mc=Minecraft.getInstance();
         if(max<=0||mc.player==null||mc.gui.hud.isHidden()||mc.player.isSpectator()||mc.player.getJumpRidingScale()>0)return;
-        var g=e.getGuiGraphics();int x=g.guiWidth()/2-91,y=g.guiHeight()-29;
-        meter(g,mc,x,y,60,tao,max,tao>max?0xffb74d69:0xff4cbcb0,"T");
-        meter(g,mc,x+62,y,60,mana,manaMax,0xff637fda,"M");
-        meter(g,mc,x+124,y,58,stamina,staminaMax,0xffddae59,"S");
+        var g=e.getGuiGraphics();
+        int x=8,y=8,w=Math.min(140,g.guiWidth()-16);
+        if(w<88)return;
+        int row=19;
+        EterniaUi.frame(g,x,y,w,3*row+6,EterniaUi.WELL,EterniaUi.BRASS);
+        meter(g,mc,x+5,y+4,w-10,tao,max,tao>max?EterniaUi.WARN:EterniaUi.TAO,"Tao","soul");
+        meter(g,mc,x+5,y+4+row,w-10,mana,manaMax,EterniaUi.MANA,"Mana","magika");
+        meter(g,mc,x+5,y+4+row*2,w-10,stamina,staminaMax,EterniaUi.STAMINA,"Stamina","force");
     }
-    static void meter(GuiGraphicsExtractor g,Minecraft mc,int x,int y,int w,int n,int max,int color,String prefix){
-        g.fill(x,y,x+w,y+5,0xff061622);g.fill(x+1,y+1,x+w-1,y+4,0xff263846);
-        int fill=(int)((long)(w-2)*Math.clamp(n,0,Math.max(1,max))/Math.max(1,max));
-        g.fill(x+1,y+1,x+1+fill,y+4,color);
-        g.pose().pushMatrix();g.pose().translate((float)(x+w/2f),(float)(y-1));g.pose().scale((float)(.67f),(float)(.67f));
-        g.centeredText(mc.font,prefix+" "+n+"/"+max,0,0,0xffffffff);g.pose().popMatrix();
+    static void meter(GuiGraphicsExtractor g,Minecraft mc,int x,int y,int w,int n,int max,int color,String label,String branch){
+        EterniaUi.glyph(g,x+7,y+7,branch,max>0?color:EterniaUi.LOCK);
+        int tx=x+17, tw=w-17;
+        String value=max>0?n+"/"+max:"—";
+        // Full integer amounts whenever they fit; compact numbers only for very large reserves.
+        if(mc.font.width(label)+mc.font.width(value)+4>tw&&max>0)value=compact(n)+"/"+compact(max);
+        if(mc.font.width(label)+mc.font.width(value)+4>tw)value=compact(n);
+        g.text(mc.font,label,tx,y,EterniaUi.IVORY,false);
+        g.text(mc.font,value,tx+tw-mc.font.width(value),y,max>0?color:EterniaUi.MUTED,false);
+        int by=y+10;
+        g.fill(tx,by,tx+tw,by+6,EterniaUi.INK);
+        g.outline(tx,by,tw,6,EterniaUi.EDGE);
+        int fill=max>0?(int)((long)(tw-2)*Math.clamp(n,0,max)/max):0;
+        if(fill>0) {
+            g.fill(tx+1,by+1,tx+1+fill,by+5,color);
+            g.horizontalLine(tx+1,tx+fill,by+1,0xffe1cfac);
+        }
+    }
+    static String compact(int n){
+        if(Math.abs((long)n)>=1_000_000)return String.format(java.util.Locale.ROOT,"%.1fM",n/1_000_000.0);
+        if(Math.abs((long)n)>=1_000)return String.format(java.util.Locale.ROOT,"%.1fk",n/1_000.0);
+        return Integer.toString(n);
     }
     static final int CREAM=0xfff6edd9, GOLD=0xfff6c472, SKY=0xff87ebdf, MUTED=0xffa8bcc8,ROSE=0xffffa393;
     final Signal s;

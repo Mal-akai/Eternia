@@ -1,6 +1,7 @@
 package eternia.artisans;
 
 import net.minecraft.client.Minecraft;
+import eternia.client.EterniaUi;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -17,7 +18,7 @@ final class CharacterScreen extends Screen {
         while(OPEN.consumeClick())if(mc.player!=null&&mc.gui.screen()==null)
             net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Signal(42,0,0,0,0,0,0,0));
     }
-    static final int W=358,H=230, CREAM=0xffeee6cd,GOLD=0xffeac27c,SKY=0xff77e1d4,MUTED=0xff9aaebc,EDGE=0xff365466,PANEL=0xff101f2c;
+    static final int W=358,H=230, CREAM=EterniaUi.IVORY,GOLD=EterniaUi.GOLD,SKY=EterniaUi.TAO,MUTED=EterniaUi.MUTED,EDGE=EterniaUi.EDGE,PANEL=EterniaUi.SLATE;
     static final String[] TABS={"Anatomy","Skill tree","Resistances","Stats"};
     // Front view, so the character's right side appears on the viewer's left.
     static final int[][][] SHAPES={
@@ -73,20 +74,19 @@ final class CharacterScreen extends Screen {
     void center(GuiGraphicsExtractor g,String s,int x,int y,int c){g.centeredText(font,s,x,y,c);}
     void button(GuiGraphicsExtractor g,int x,int y,int w,int h,String s,boolean enabled,boolean selected,int mx,int my){
         boolean hover=enabled&&box(mx,my,x,y,w,h);
-        g.fill(x,y,x+w,y+h,selected?GOLD:hover?SKY:EDGE);
-        g.fill(x+1,y+1,x+w-1,y+h-1,selected?0xff394a47:hover?0xff233f4c:PANEL);
+        EterniaUi.frame(g,x,y,w,h,selected?0xff373126:hover?0xff2b3633:PANEL,selected?GOLD:hover?SKY:EDGE);
         center(g,s,x+w/2,y+(h-8)/2,enabled?(selected?GOLD:SKY):MUTED);
     }
     void bar(GuiGraphicsExtractor g,int x,int y,int w,int h,int n,int d,int color){
-        g.fill(x,y,x+w,y+h,0xff263c4a);
+        g.fill(x,y,x+w,y+h,EterniaUi.WELL);
         g.fill(x,y,x+(int)((long)w*Math.clamp(n,0,Math.max(1,d))/Math.max(1,d)),y+h,color);
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g,int mouseX,int mouseY,float dt){
-        g.fill(0,0,width,height,0xb0060d14);
+        g.fill(0,0,width,height,0xe8101416);
         var p=g.pose();p.pushMatrix();p.translate((float)(ox()),(float)(oy()));p.scale((float)((float)scale()),(float)((float)scale()));
         int mx=(int)((mouseX-ox())/scale()),my=(int)((mouseY-oy())/scale());
-        g.fill(0,0,W,H,0xffbb986c);g.fill(1,1,W-1,H-1,0xff0b1722);
-        label(g,"E T E R N I A",10,9,GOLD);
+        EterniaUi.frame(g,0,0,W,H,EterniaUi.WELL,EterniaUi.BRASS);
+        label(g,"Eternia",10,9,GOLD);
         label(g,"TAO "+(RuneScreen.max>0?RuneScreen.tao:initialTao)+"/"+max(),109,9,CREAM);
         String free=points()+" ranks "+(monarch()?" • "+workerBudget()+" W":" • Native");label(g,free,W-10-font.width(free),9,SKY);
         for(int i=0;i<4;i++)button(g,10+i*84,24,83,18,TABS[i],true,tab==i,mx,my);
@@ -107,11 +107,11 @@ final class CharacterScreen extends Screen {
         g.fill(10,47,147,200,PANEL);g.fill(152,47,348,200,PANEL);
         for(int i=0;i<6;i++){
             int level=Circuits.rank(circuits,i);
-            int tint=part==i?0xff456e69:inside(SHAPES[i],mx,my)?0xff426075:0xff263f50;
+            int tint=part==i?0xff56766a:inside(SHAPES[i],mx,my)?0xff6b5640:0xff322b23;
             polygon(g,SHAPES[i],tint);
             for(int k=0;k<SHAPES[i].length;k++){var a=SHAPES[i][k];var b=SHAPES[i][(k+1)%SHAPES[i].length];RuneScreen.line(g,a[0],a[1],b[0],b[1],.8f,part==i?GOLD:EDGE);}
             int[][] spots={{78,69},{78,106},{51,116},{105,116},{68,168},{88,168}};
-            var z=spots[i];int n=level>0?SKY:0xff7492a2;
+            var z=spots[i];int n=level>0?SKY:0xffb9a784;
             g.fill(z[0]-2,z[1]-2,z[0]+2,z[1]+2,n);
         }
         String total=monarch()?(5*Circuits.used(circuits))+" / 200 circuits":"Native Tao";center(g,total,78,193,GOLD);
@@ -187,7 +187,7 @@ final class CharacterScreen extends Screen {
         for(int i=0;i<xp.length;i++){
             int x=10+(i/7)*173,y=48+(i%7)*21;
             var r=Resistance.values()[i];int tier=Resistance.tier(xp[i]);
-            g.fill(x,y,x+166,y+19,resIndex==i?0xff314858:0xff142734);
+            g.fill(x,y,x+166,y+19,resIndex==i?0xff383831:0xff1c2427);
             label(g,r.title,x+4,y+2,CREAM);
             String v=grants[i]?"NULL":(tier*10)+"%";
             label(g,v,x+161-font.width(v),y+2,grants[i]?GOLD:SKY);
