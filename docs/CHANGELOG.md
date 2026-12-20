@@ -105,6 +105,10 @@ Author: Claude. All costs, cooldowns and strengths are **provisional balance**.
 - Native synced species selection, preserved 28-bone skeleton/animation clips, safe unknown-art fallback. No health, behavior, loot, stat, progression or species changes.
 - Original recessed side eyes, articulated ribbed cutout wings, claws, horns, scutes and tail silhouettes. Age scale remains; rare/female and individual age-stage models await another pass.
 - Includes reproducible generator, static validation and offline model preview; live in-game visual verification remains necessary.
+# 2026-12-19 — primordial ancestor dragon data (Aristotle, #27)
+
+- Tuned the two existing native species profiles as a first pass: Light is less offensive, faster, longer-range; Darkness has more aggressive damage/cooldown. Both retain stable IDs/age scaling; Darkness keeps display name, stable `withered` art ID and existing parts. Removed missing external dragonsteel loot from Darkness; provisional vanilla obsidian salvage. Disabled free passive HP regeneration on these two, pending food/paid Light healing. Kept stage HP/spirit/legacy MP/AP fields intact until the shared Tao ledger is reconciled; these are not final lore or stats.
+- Added species behavior and Soul Devouring contract in `docs/ANCESTRAL_DRAGONS.md`. Data-only change: the proposed heal/growth/AI/actual Soul Devouring code belongs to Claude's systems integration; no claim these actions are implemented by JSON. Validated schema, stage count and ranges, ID/part stability, allowed loot namespaces. Build and in-game tests pending.
 
 # Dragonkind inside Eternia, and the shared power layer (branch claude/dragonkind-port)
 
