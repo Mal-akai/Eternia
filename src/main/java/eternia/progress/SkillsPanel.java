@@ -91,7 +91,7 @@ final class SkillsPanel extends Screen {
             if (on || hover) g.fill(10, y, 10 + lw, y + ROW - 1, on ? 0xff3b2f17 : 0xff16212b);
             if (!r.id().startsWith("word:") && !AbilityIcons.draw(g, r.id(), 12, y + 1, 16)) g.text(font, "✦", 16, y + 5, GOLD, false);
             int key = s.slots().indexOf(r.id());
-            int fuelColor = r.id().startsWith("word:") ? GOLD : switch (Abilities.ALL.get(r.id()).fuel()) { case STAMINA -> 0xffddae59; case MANA -> 0xff8aa6ff; case TAO -> 0xff4cbcb0; };
+            int fuelColor = r.id().startsWith("word:") ? GOLD : r.id().startsWith("locked:") ? MUTED : switch (Abilities.ALL.get(r.id()).fuel()) { case STAMINA -> 0xffddae59; case MANA -> 0xff8aa6ff; case TAO -> 0xff4cbcb0; };
             g.fill(10, y + 2, 11, y + ROW - 3, fuelColor);
             g.text(font, r.name(), 32, y + 5, on ? GOLD : CREAM, false);
             if (key >= 0) { String k = TreeScreen.keyName(key); g.text(font, k, 10 + lw - 4 - font.width(k), y + 5, GOLD, false); }
