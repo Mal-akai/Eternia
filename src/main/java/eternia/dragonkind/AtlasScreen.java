@@ -150,7 +150,7 @@ public final class AtlasScreen extends Screen {
   if(minecraft.player!=null)minecraft.player.playSound(net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN,.55f,1f);
  }
  @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event,boolean doubleClick){double x=event.x(),y=event.y();int button=event.button();
-  if(button!=0||x<left||x>=left+308)return false;
+  if(button!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT||x<left||x>=left+308)return false;
   if(page<0&&y-top>=178&&y-top<=198&&x-left<94){onClose();return true;}
   int n=select((int)x-left,(int)y-top);if(n< -1)return false;go(n);return true;
  }

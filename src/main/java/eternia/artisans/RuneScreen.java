@@ -180,7 +180,7 @@ final class RuneScreen extends Screen {
     @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event,boolean doubleClick){double mx=event.x(),my=event.y();int button=event.button();
         double x=mx-width/2,y=my-height/2;
         if(attributes()){
-            if(button!=0)return false;
+            if(button!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT)return false;
             for(int i=0;i<Body.NAMES.length;i++){
                 if(Math.abs(y+57-i*20)>9)continue;
                 int lv=Body.rank(mask,i);
@@ -196,7 +196,7 @@ final class RuneScreen extends Screen {
             return true;
         }
         if(tree()){
-            if(button!=0)return false;
+            if(button!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT)return false;
             for(int b=0;b<3;b++)for(int k=1;k<=2;k++){
                 if(Math.abs(x-96*(b-1))>43||Math.abs(y+45-34*k)>10)continue;
                 int current=Soul.rank(mask,b),target=current==k?k-1:k;
@@ -209,8 +209,8 @@ final class RuneScreen extends Screen {
             }
             return true;
         }
-        if(button==1){reset();return true;}
-        if(button!=0||count==0)return false;
+        if(button==com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT){reset();return true;}
+        if(button!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT||count==0)return false;
         if(Math.abs(x+74)<=64&&Math.abs(y+8)<=64){
             reset();drawing=true;hint="Follow the line in one stroke";add(mx,my);return true;
         }
@@ -229,11 +229,11 @@ final class RuneScreen extends Screen {
         return false;
     }
     @Override public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event,double dx,double dy){double x=event.x(),y=event.y();int b=event.button();
-        if(b!=0||!drawing)return false;
+        if(b!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT||!drawing)return false;
         add(x,y);return true;
     }
     @Override public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event){double x=event.x(),y=event.y();int b=event.button();
-        if(b!=0||!drawing)return false;
+        if(b!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT||!drawing)return false;
         add(x,y);drawing=false;
         passed=stroke.size()>=4&&Glyph.matches(glyph(),Glyph.pack(stroke));
         hint=passed?(practice()?"Pattern complete • well drawn":"Pattern complete • ready to inscribe"):"Trace again from gold • no ink spent";

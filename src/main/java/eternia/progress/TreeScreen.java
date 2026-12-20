@@ -110,7 +110,7 @@ final class TreeScreen extends Screen {
 
     @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
         double x = event.x(), y = event.y();
-        if (event.button() != 0) return super.mouseClicked(event, doubleClick);
+        if (event.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(event, doubleClick);
         for (int i = 0; i < Progress.SLOTS; i++) {
             int bx = slotX(i), by = height - 30;
             if (x >= bx && x < bx + SLOT_W && y >= by && y < by + 16) { slot = i; return true; }

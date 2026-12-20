@@ -22,7 +22,7 @@ public final class SmokeClient {
     public static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
-        if (ticks < 0) { ticks = 0; LOG.info("Eternia smoke: key codes J={} K={} R={}  character key bound to {}", InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_R,
+        if (ticks < 0) { ticks = 0; LOG.info("Eternia smoke: key codes J={} K={} R={} mouse left={} right={}  character key bound to {}", InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_R, InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT,
             keyName("key.eternia.character")); }
         if (++ticks < 700 || ticks % 50 != 0) return;
         double cs = Math.min(1, Math.min((GW - 8.0) / 358, (GH - 8.0) / 230));
@@ -68,7 +68,7 @@ public final class SmokeClient {
     private static void click(Minecraft mc, double gx, double gy) {
         move(mc, gx, gy);
         long w = mc.getWindow().handle();
-        mc.mouseHandler.onButton(w, new MouseButtonInfo(0, 0), 1);
-        mc.mouseHandler.onButton(w, new MouseButtonInfo(0, 0), 0);
+        mc.mouseHandler.onButton(w, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0), 1);
+        mc.mouseHandler.onButton(w, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0), 0);
     }
 }

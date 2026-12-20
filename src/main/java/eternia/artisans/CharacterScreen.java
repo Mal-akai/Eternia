@@ -199,7 +199,7 @@ final class CharacterScreen extends Screen {
         else label(g,"Select a resistance to inspect exposure.",10,196,MUTED);
     }
     @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event,boolean doubleClick){double originalX=event.x(),originalY=event.y();int b=event.button();
-        if(b!=0)return super.mouseClicked(event,doubleClick);
+        if(b!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT)return super.mouseClicked(event,doubleClick);
         double x=(originalX-ox())/scale(),y=(originalY-oy())/scale();
         for(int i=0;i<4;i++)if(box(x,y,10+i*84,24,83,18)){tab=i;return true;}
         if(tab!=2&&box(x,y,185,209,77,16)){body=baseBody;skills=baseSkills;circuits=baseCircuits;return true;}
