@@ -1717,159 +1717,162 @@
   },
   {
     "id": 1060,
-    "key": "SURGE",
+    "key": "BALANCE",
     "status": "prototype",
     "owner": "",
-    "meaning": "Release a sudden overwhelming rush.",
-    "affinity": "Water",
-    "domains": [
-      "water",
-      "force"
-    ],
-    "rollable": true,
-    "monarchPolicy": "STANDARD",
-    "nativeAbilities": [
-      "native_tide"
-    ],
-    "primaryNative": "native_tide"
-  },
-  {
-    "id": 1061,
-    "key": "ROAR",
-    "status": "prototype",
-    "owner": "",
-    "meaning": "Project overwhelming sound and will.",
-    "affinity": "Sound",
-    "domains": [
-      "sound",
-      "fear"
-    ],
-    "rollable": true,
-    "monarchPolicy": "STANDARD",
-    "nativeAbilities": [
-      "native_chord"
-    ],
-    "primaryNative": "native_chord"
-  },
-  {
-    "id": 1062,
-    "key": "PIERCE",
-    "status": "prototype",
-    "owner": "",
-    "meaning": "Pass through any defence.",
-    "affinity": "Air",
-    "domains": [
-      "offense"
-    ],
-    "rollable": true,
-    "monarchPolicy": "STANDARD",
-    "nativeAbilities": [
-      "native_gale"
-    ],
-    "primaryNative": "native_gale"
-  },
-  {
-    "id": 1063,
-    "key": "THUNDER",
-    "status": "prototype",
-    "owner": "",
-    "meaning": "Call down the storm.",
-    "affinity": "Air",
-    "domains": [
-      "lightning"
-    ],
-    "rollable": true,
-    "monarchPolicy": "STANDARD",
-    "nativeAbilities": [
-      "native_gale"
-    ],
-    "primaryNative": "native_gale"
-  },
-  {
-    "id": 1064,
-    "key": "QUAKE",
-    "status": "prototype",
-    "owner": "",
-    "meaning": "Shake the earth.",
+    "meaning": "Bring forces into equilibrium.",
     "affinity": "Earth",
     "domains": [
       "earth",
-      "force"
+      "expression"
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [
-      "native_stone"
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1061,
+    "key": "CUSHION",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Soften impact and absorb force.",
+    "affinity": "Air",
+    "domains": [
+      "air",
+      "expression"
     ],
-    "primaryNative": "native_stone"
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1062,
+    "key": "FOCUS",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Concentrate attention or power.",
+    "affinity": "Light",
+    "domains": [
+      "light",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1063,
+    "key": "NOURISH",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Supply what is needed for growth and recovery.",
+    "affinity": "Earth",
+    "domains": [
+      "earth",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1064,
+    "key": "DISSOLVE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Break cohesion and disperse bound substances.",
+    "affinity": "Water",
+    "domains": [
+      "water",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
   },
   {
     "id": 1065,
-    "key": "BLOOM",
+    "key": "PIVOT",
     "status": "prototype",
     "owner": "",
-    "meaning": "Bring life into flower.",
-    "affinity": "Earth",
+    "meaning": "Change direction around a point.",
+    "affinity": "Air",
     "domains": [
-      "nature",
-      "healing"
+      "air",
+      "expression"
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [
-      "native_stone"
-    ],
-    "primaryNative": "native_stone"
+    "nativeAbilities": [],
+    "primaryNative": ""
   },
   {
     "id": 1066,
-    "key": "GLIDE",
+    "key": "EXHALE",
     "status": "prototype",
     "owner": "",
-    "meaning": "Move freely on the air.",
+    "meaning": "Expel energy or matter outward.",
     "affinity": "Air",
     "domains": [
-      "movement"
+      "air",
+      "expression"
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [
-      "native_gale"
-    ],
-    "primaryNative": "native_gale"
+    "nativeAbilities": [],
+    "primaryNative": ""
   },
   {
     "id": 1067,
-    "key": "HUNT",
+    "key": "INSULATE",
     "status": "prototype",
     "owner": "",
-    "meaning": "Pursue and bring down prey.",
+    "meaning": "Separate a subject from harmful transfer.",
     "affinity": "Earth",
     "domains": [
-      "hunting"
+      "earth",
+      "expression"
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [
-      "native_stone"
-    ],
-    "primaryNative": "native_stone"
+    "nativeAbilities": [],
+    "primaryNative": ""
   },
   {
     "id": 1068,
-    "key": "RADIATE",
+    "key": "LURE",
     "status": "prototype",
     "owner": "",
-    "meaning": "Shine outward without end.",
-    "affinity": "Light",
+    "meaning": "Draw attention toward a chosen source.",
+    "affinity": "Sound",
     "domains": [
-      "light"
+      "sound",
+      "expression"
     ],
     "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [
-      "native_lamp"
+    "nativeAbilities": [],
+    "primaryNative": ""
+  },
+  {
+    "id": 1069,
+    "key": "REPEL",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Drive things away from oneself or a chosen point.",
+    "affinity": "Air",
+    "domains": [
+      "air",
+      "expression"
     ],
-    "primaryNative": "native_lamp"
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [],
+    "primaryNative": ""
   }
 ]
