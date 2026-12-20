@@ -82,7 +82,8 @@ final class CharacterScreen extends Screen {
             label(g,"Learned resistance is capped at 50%.",10,212,MUTED);
             button(g,286,209,62,16,"Refresh",true,false,mx,my);
         } else{
-            label(g,dirty()?"Permanent on Apply":"Committed ranks are permanent",10,212,dirty()?GOLD:MUTED);
+            String tip=dirty()?"Permanent on Apply":points()<=0?"No free ranks: see /eternia guide":"Select a body part or skill.";
+            label(g,tip,10,212,dirty()?GOLD:MUTED);
             button(g,185,209,77,16,"Clear draft",dirty(),false,mx,my);
             button(g,267,209,81,16,"Apply",dirty(),false,mx,my);
         }

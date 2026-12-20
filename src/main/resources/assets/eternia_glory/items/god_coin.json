@@ -1,96 +1,117 @@
 {
   "model": {
     "type": "minecraft:range_dispatch",
-    "property": "minecraft:cooldown",
-    "fallback": {
-      "type": "minecraft:model",
-      "model": "eternia_glory:item/god_coin"
-    },
+    "property": "minecraft:custom_model_data",
+    "index": 0,
     "entries": [
       {
-        "threshold": 0.0833,
+        "threshold": 1,
         "model": {
           "type": "minecraft:model",
-          "model": "eternia_glory:item/god_coin_flip_11"
+          "model": "eternia_glory:item/god_coin_result_heads"
         }
       },
       {
-        "threshold": 0.1667,
+        "threshold": 2,
         "model": {
           "type": "minecraft:model",
-          "model": "eternia_glory:item/god_coin_flip_10"
-        }
-      },
-      {
-        "threshold": 0.25,
-        "model": {
-          "type": "minecraft:model",
-          "model": "eternia_glory:item/god_coin_flip_09"
-        }
-      },
-      {
-        "threshold": 0.3333,
-        "model": {
-          "type": "minecraft:model",
-          "model": "eternia_glory:item/god_coin_flip_08"
-        }
-      },
-      {
-        "threshold": 0.4167,
-        "model": {
-          "type": "minecraft:model",
-          "model": "eternia_glory:item/god_coin_flip_07"
-        }
-      },
-      {
-        "threshold": 0.5,
-        "model": {
-          "type": "minecraft:model",
-          "model": "eternia_glory:item/god_coin_flip_06"
-        }
-      },
-      {
-        "threshold": 0.5833,
-        "model": {
-          "type": "minecraft:model",
-          "model": "eternia_glory:item/god_coin_flip_05"
-        }
-      },
-      {
-        "threshold": 0.6667,
-        "model": {
-          "type": "minecraft:model",
-          "model": "eternia_glory:item/god_coin_flip_04"
-        }
-      },
-      {
-        "threshold": 0.75,
-        "model": {
-          "type": "minecraft:model",
-          "model": "eternia_glory:item/god_coin_flip_03"
-        }
-      },
-      {
-        "threshold": 0.8333,
-        "model": {
-          "type": "minecraft:model",
-          "model": "eternia_glory:item/god_coin_flip_02"
-        }
-      },
-      {
-        "threshold": 0.9167,
-        "model": {
-          "type": "minecraft:model",
-          "model": "eternia_glory:item/god_coin_flip_01"
-        }
-      },
-      {
-        "threshold": 1.0,
-        "model": {
-          "type": "minecraft:model",
-          "model": "eternia_glory:item/god_coin_flip_00"
+          "model": "eternia_glory:item/god_coin_result_tails"
         }
       }
-    ]
+    ],
+    "fallback": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:cooldown",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "eternia_glory:item/god_coin"
+      },
+      "entries": [
+        {
+          "threshold": 0.0833,
+          "model": {
+            "type": "minecraft:model",
+            "model": "eternia_glory:item/god_coin_flip_11"
+          }
+        },
+        {
+          "threshold": 0.1667,
+          "model": {
+            "type": "minecraft:model",
+            "model": "eternia_glory:item/god_coin_flip_10"
+          }
+        },
+        {
+          "threshold": 0.25,
+          "model": {
+            "type": "minecraft:model",
+            "model": "eternia_glory:item/god_coin_flip_09"
+          }
+        },
+        {
+          "threshold": 0.3333,
+          "model": {
+            "type": "minecraft:model",
+            "model": "eternia_glory:item/god_coin_flip_08"
+          }
+        },
+        {
+          "threshold": 0.4167,
+          "model": {
+            "type": "minecraft:model",
+            "model": "eternia_glory:item/god_coin_flip_07"
+          }
+        },
+        {
+          "threshold": 0.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "eternia_glory:item/god_coin_flip_06"
+          }
+        },
+        {
+          "threshold": 0.5833,
+          "model": {
+            "type": "minecraft:model",
+            "model": "eternia_glory:item/god_coin_flip_05"
+          }
+        },
+        {
+          "threshold": 0.6667,
+          "model": {
+            "type": "minecraft:model",
+            "model": "eternia_glory:item/god_coin_flip_04"
+          }
+        },
+        {
+          "threshold": 0.75,
+          "model": {
+            "type": "minecraft:model",
+            "model": "eternia_glory:item/god_coin_flip_03"
+          }
+        },
+        {
+          "threshold": 0.8333,
+          "model": {
+            "type": "minecraft:model",
+            "model": "eternia_glory:item/god_coin_flip_02"
+          }
+        },
+        {
+          "threshold": 0.9167,
+          "model": {
+            "type": "minecraft:model",
+            "model": "eternia_glory:item/god_coin_flip_01"
+          }
+        },
+        {
+          "threshold": 1,
+          "model": {
+            "type": "minecraft:model",
+            "model": "eternia_glory:item/god_coin_flip_00"
+          }
+        }
+      ]
+    }
   }
 }

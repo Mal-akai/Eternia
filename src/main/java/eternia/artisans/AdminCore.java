@@ -49,10 +49,32 @@ final class AdminCore {
                 d.putBoolean("sealed",true);if(Tao.current(d)>Tao.SEAL)d.putInt("taoLeft",Tao.SEAL);
                 Meditation.get(p).setDirty();Body.apply(p,d);Energy.sync(p);return inspect(c.getSource(),p);
             })))
+            .then(literal("points").then(argument("player",EntityArgument.player())
+                .then(argument("amount",IntegerArgumentType.integer(1,Cultivation.POINT_CAP)).executes(c->
+                    grantTestingBalance(c.getSource(),EntityArgument.getPlayer(c,"player"),IntegerArgumentType.getInteger(c,"amount"),false)))))
+            .then(literal("workers").then(argument("player",EntityArgument.player())
+                .then(argument("amount",IntegerArgumentType.integer(1,Cultivation.POINT_CAP)).executes(c->
+                    grantTestingBalance(c.getSource(),EntityArgument.getPlayer(c,"player"),IntegerArgumentType.getInteger(c,"amount"),true)))))
             .then(literal("monarch").then(argument("player",EntityArgument.player())
                 .then(literal("standard").then(literal("confirm").executes(c->policy(c.getSource(),EntityArgument.getPlayer(c,"player"),Cultivation.MonarchPolicy.STANDARD))))
                 .then(literal("blocked").then(literal("confirm").executes(c->policy(c.getSource(),EntityArgument.getPlayer(c,"player"),Cultivation.MonarchPolicy.BLOCKED))))
                 .then(literal("destroyable").then(literal("confirm").executes(c->policy(c.getSource(),EntityArgument.getPlayer(c,"player"),Cultivation.MonarchPolicy.DESTROYABLE))))));
+    }
+    // Explicit operator-only playtest grants. Normal training and worker conversion remain unchanged.
+    static int grantTestingBalance(CommandSourceStack source,ServerPlayer p,int amount,boolean workers){
+        var d=Meditation.journal(p);
+        if(workers&&!Cultivation.monarch(d)){
+            source.sendFailure(Component.literal("Workers require an attached Monarch. Native souls use natural physical points."));
+            return 0;
+        }
+        int before=workers?Cultivation.workers(d):Cultivation.natural(d);
+        int added=Math.min(amount,Cultivation.POINT_CAP-before);
+        if(added<=0){source.sendFailure(Component.literal("Testing balance is already at the safety cap."));return 0;}
+        d.putInt(workers?"workers":"naturalPP",before+added);
+        Meditation.get(p).setDirty();Body.apply(p,d);Energy.sync(p);
+        source.sendSuccess(()->Component.literal("Playtest grant: "+added+(workers?" free workers":" natural physical points")+" to "+p.getScoreboardName()+". No normal progression cost was charged."),true);
+        if(source.getEntity()!=p)Artisans.tell(p,"An operator granted "+added+(workers?" test workers.":" test physical points."));
+        return 1;
     }
     static CompoundTag resetData(CompoundTag old,boolean reroll,long now){
         var next=new CompoundTag();

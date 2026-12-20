@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    " S ",
+    " L "
+  ],
+  "key": {
+    "P": "eternia:pure_magisteel_ingot",
+    "S": "minecraft:stick",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:relic_hilt",
+    "count": 1
+  }
+}

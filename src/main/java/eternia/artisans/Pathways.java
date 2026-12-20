@@ -29,6 +29,10 @@ public final class Pathways {
         e.getDispatcher().register(literal("eternia")
             .executes(c->character(c.getSource().getPlayerOrException(),0))
             .then(literal("character").executes(c->character(c.getSource().getPlayerOrException(),0)))
+            .then(literal("guide").executes(c->{
+                PacketDistributor.sendToPlayer(c.getSource().getPlayerOrException(),new Signal(3,0,0,0,0,0,0,0));
+                return 1;
+            }))
             .then(AdminCore.commands())
                         .then(literal("systemus")
                 .then(literal("return").requires(c->c.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).executes(c->{

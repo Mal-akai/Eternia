@@ -37,8 +37,15 @@ final class Workshop {
             .title(Component.translatable("itemGroup.eternia_artisans"))
             .icon(()->sample(5,false))
             .displayItems((params,out)->{
-                out.accept(BOOK.get());out.accept(WHEEL_ITEM.get());out.accept(DUST.get());
-                out.accept(Runes.INK.get());
+                out.accept(BOOK.get());
+                out.accept(com.eternia.glory.GloryMod.GOD_COIN.get());
+                out.accept(com.eternia.dungeons.DungeonItems.COMMON.get());
+                out.accept(com.eternia.dungeons.DungeonItems.UNCOMMON.get());
+                out.accept(com.eternia.dungeons.DungeonItems.RARE.get());
+                out.accept(com.eternia.dungeons.DungeonItems.EPIC.get());
+                out.accept(com.eternia.dungeons.DungeonItems.LEGENDARY.get());
+                out.accept(WHEEL_ITEM.get());out.accept(DUST.get());
+                out.accept(Runes.INK.get());out.accept(Runes.BOOKLET.get());out.accept(Runes.SCROLL.get());
                 out.accept(BLOCK.get());
                 for(int i=0;i<6;i++){
                     ItemStack stack=new ItemStack(BLOCK.get());
@@ -52,6 +59,10 @@ final class Workshop {
                     out.accept(Lapidary.cut(t,LIMIT[t+1],bp));
                 for(var dust:Lapidary.POWDER)out.accept(dust.get());
                 out.accept(Lapidary.HELM.get());out.accept(Lapidary.LENS.get());
+                out.accept(eternia.forging.Forging.MAGISTEEL.get());out.accept(eternia.forging.Forging.PURE.get());
+                out.accept(eternia.forging.Forging.ORICHALCUM.get());out.accept(eternia.forging.Forging.ADAMANTITE.get());
+                out.accept(eternia.forging.Forging.HIIHIIROKANE.get());out.accept(eternia.forging.Forging.HILT.get());
+                out.accept(eternia.forging.Forging.ADAMANTITE_BLADE.get());out.accept(eternia.forging.Forging.HIIHIIROKANE_BLADE.get());
             }).build());
         TYPES.register(bus);TABS.register(bus);
     }

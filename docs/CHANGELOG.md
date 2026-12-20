@@ -290,3 +290,36 @@ Status: IMPLEMENTED BUT NEEDS PLAYTEST for visuals (face orientation and sign co
 Author: Aristotle. 73 original held gear models for the ported item IDs, 12 original paletted atlases, 12 interim worn glider textures/equipment assets plus 12 WingRig atlas textures. Existing GUI model payloads unchanged. DragonWings binds the chest-slot equipment asset; no flight, combat, recipe or balance changes. See docs/art/DRAGON_GEAR.md and the offline preview. Local validation 73/73 existing GUI models preserved, all generated references and UV bounds checked; 26.3 CI/equip test pending. Full WingRig render-layer restoration is separate Claude integration work.
 
 - Creative inventory: expose all registered Dragonkind weapons, armor, shields and talismans (not just wings and parts), preserve operator egg policy. First CI identified missing Equippable package import; corrected to the current equipment namespace.
+# 2026-12-19 · Aristotle · Player-facing playability pass (#16)
+
+- `RuneScreen.java`: redesigned the energy HUD with clear Tao, Mana and Stamina rows, distinct symbols, native-Mana indication and over-saturation colour. Mana is the fuel, not the worker count. Meters are now top-left to preserve hotbar space.
+- `Client.java`, `Pathways.java`, language: existing Artisan's Handbook becomes the Eternia Guidebook, with eight new starter pages, GUI-scale fit, and `/eternia guide` access. Original artisan pages remain.
+- `Workshop.java`: one consolidated Eternia creative tab includes God Coin, keys, guidebook, grimoire, scrolls, crystals and the existing artisan tools. Original Glory and dungeon tabs remain available.
+- `AdminCore.java`: explicit operator-only additive testing grants for natural PP and free Monarch workers; capped, no normal progression or refund changes. `CharacterScreen.java` explains empty rank budget.
+- `CoinFlipManager.java` and coin model definitions: reveal the actual server-selected face on the temporary item display after the roll. Dropped/inventory coins and the RNG remain unchanged. Eight heads in a row can occur fairly; check `/glory flipstats`.
+- Original crown-shaped key geometry shares one parent model across all 30 existing item models, preserving rarity/theme texture references, custom model data dispatch, key identity and behavior.
+- Validation: source/resource consistency and supplied JAR model/texture reference checks; full Minecraft 26.3 Java 25 compile and in-client interaction pending GitHub CI and Claude review. Unresolved: user's reported mouse/tab failure must be reproduced in a real client; no claim that the input bug has been fixed. No production dragon or full relic port in this PR.
+- Coordinate append-only changelog with open #15 before merge.
+
+# 2026-12-19 · Aristotle · First native gameplay content slice (stacked on #17)
+
+- Native metallurgy follows the existing historical Adamantite/Hihiirokane progression without Tensura ingredients. Five metals, one hilt and two actual melee weapons registered under `eternia`; all have original 32px item art, crafting recipes and recipe-book unlocks. Materials and weapons appear in Eternia and Eternia Forging tabs. Recipe costs and blade stats are provisional for playtest; not final lore or Sacred Relic powers.
+- Standalone DapYourBrothers starter loop: mutual nearby survival-player crouch/right-click or `/dap <player>`, visible particles/sound, capped stamina reward, rare resonant outcome, persistent per-player cooldown, and `/dap profile`. No damage or Tao/PP creation. The legacy custom animations, complex moves, NPC and group support are not yet ported.
+- Two guidebook pages explain these additions. No modified third-party source, binary or art. Textures generated from original deterministic pixel polygons (`tools/generate_forging_textures.py`).
+- Validation: resource references and recipe graph checked against the supplied JAR; Minecraft compile/launch and human gameplay tests via Actions/Claude required. Tests: make all 8 craftables, hold/fight with both blades, confirm reciprocal Dap and cooldown/persistence, normal/reroll/decline/distance conditions.
+Initial CI caught the 26.3 change to LivingEntity.swing; removed the incompatible call pending the native animation port. Candidate version bumped to V0.10.2 so the cumulative playtest JAR is distinguishable from the user's V0.10.1.
+
+# 2026-12-19 · Aristotle · V0.10.3 recipe unlock launch fix
+
+Actions run 50536640567 compiled V0.10.2 but both smoke jobs failed before world startup because Minecraft 26.3 changed the recipe_unlocked advancement trigger schema (missing `recipes` key). Removed the redundant recipe-unlocked criterion from all eight forging recipe-advancements, keeping the inventory_changed criterion and original recipe rewards. Crafting items/recipes, balance, art, Dap code and normal player progression unchanged. Bump candidate to 0.10.3 to distinguish from the failed 0.10.2. Full smoke rerun required before any release; Noxys notified not to use the old candidate on the live server.
+
+# 2026-12-19 · Aristotle · Art track: held forging blade models (#19)
+
+- Original Adamantite and Hihiirokane 3D held model geometry (42 and 44 cuboids) and 64px original texture atlases, under `assets/eternia/models/item/forging` and `textures/item/forging`.
+- Item-model dispatch selects the existing sprite in GUI and 3D model otherwise; no icon PNG, item ID, recipes, stats, Java or gameplay modifications. Existing original icon/model references checked against V0.10.2. Preview: `docs/art/forged_blades_preview.png`. Reproducible source: `tools/generate_forged_blades.py`.
+- Noxys requested clearer role split: Aristotle art and canon review, Claude gameplay, rendering/animation integration and testing; updated collaboration document. Art backlog #19. Production dragon art awaits a confirmed rig/UV/animation contract; no overwriting graybox/active branch.
+- Validation: parsed all four new/changed model JSONs, texture dimensions and referenced sprites, model extents, face UVs and legal rotations. Offline visualization only; confirm first-/third-person hand orientation, scale, ground/item frames and GUI icons in actual 26.3 client before merging. No invented relic powers, imported third-party art or balance changes.
+
+# Native Sacred Relics first content batch (branch aristotle/sacred-relics, 19 Dec 2026)
+
+Author: Aristotle. Six public-domain mythological relic names retained from the legacy inventory, with original models/icons, physical attack-speed/reach/sweep profiles, capped Balmung Dragonkind and Durandal armored-target damage bonuses. Two craft components, eight native metallurgy recipes and tested-format recipe unlocks, separate Sacred Relics tab. No imported assets or Tensura, no soulbinding/unique engravings yet. All stats, material quantities and art are provisional. Offline validation: registry/recipe/model/texture references, acyclic recipe graph, JSON syntax. CI 26.3 compile + launch and human crafting/combat test pending. See docs/SACRED_RELICS_NATIVE.md.

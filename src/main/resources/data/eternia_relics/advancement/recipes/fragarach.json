@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"has_material":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"eternia_relics:relic_guard"}]}}},"requirements":[["has_material"]],"rewards":{"recipes":["eternia_relics:fragarach"]}}

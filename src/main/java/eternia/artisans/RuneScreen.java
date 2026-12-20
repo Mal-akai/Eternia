@@ -16,23 +16,63 @@ final class RuneScreen extends Screen {
         else if(s.mode()==43){flags=s.token();stamina=s.tier();staminaMax=s.step();mana=s.misses();manaMax=s.score();freeRanks=s.x();workers=s.y();fieldMagika=s.details();}
         else Minecraft.getInstance().gui.setScreen(new RuneScreen(s));
     }
+    // Draw above the playfield instead of squeezing labels between the hotbar and hearts.
+    // Tao, personal mana and stamina are separate reserves; no changes to their server balances.
     static void bar(RenderGuiLayerEvent.Pre e){
-        if(e.getName().equals(VanillaGuiLayers.EXPERIENCE_LEVEL)){e.setCanceled(true);return;}
-        if(!e.getName().equals(VanillaGuiLayers.CONTEXTUAL_INFO_BAR))return;
-        e.setCanceled(true);
         var mc=Minecraft.getInstance();
-        if(max<=0||mc.player==null||mc.gui.hud.isHidden()||mc.player.isSpectator()||mc.player.getJumpRidingScale()>0)return;
-        var g=e.getGuiGraphics();int x=g.guiWidth()/2-91,y=g.guiHeight()-29;
-        meter(g,mc,x,y,60,tao,max,tao>max?0xffb74d69:0xff4cbcb0,"T");
-        meter(g,mc,x+62,y,60,mana,manaMax,0xff637fda,"M");
-        meter(g,mc,x+124,y,58,stamina,staminaMax,0xffddae59,"S");
+        if(e.getName().equals(VanillaGuiLayers.EXPERIENCE_LEVEL)){
+            if(max>0&&mc.player!=null&&!mc.player.isSpectator())e.setCanceled(true);
+            return;
+        }
+        if(!e.getName().equals(VanillaGuiLayers.CONTEXTUAL_INFO_BAR))return;
+        if(max<=0||mc.player==null||mc.gui.hud.isHidden()||mc.player.isSpectator())return;
+        // Leave the mounted jump meter available while charging.
+        if(mc.player.getJumpRidingScale()<=0)e.setCanceled(true);
+        var g=e.getGuiGraphics();
+        int x=8,y=8,w=Math.min(152,g.guiWidth()-16);
+        if(w<106)return;
+        int row=23;
+        g.fill(x-1,y-1,x+w+1,y+3*row+1,0xff56442e);
+        g.fill(x,y,x+w,y+3*row,0xe80a1119);
+        g.fill(x+1,y+1,x+w-1,y+2,0xffbe9b62);
+        meter(g,mc,x+5,y+4,w-10,tao,max,tao>max?0xffe46579:0xff76e0ce,tao>max?"Tao !":"Tao",false,0);
+        meter(g,mc,x+5,y+4+row,w-10,mana,manaMax,0xffa597ff,"Mana",(flags&1)==0,1);
+        meter(g,mc,x+5,y+4+row*2,w-10,stamina,staminaMax,0xffe7b76c,"Stamina",false,2);
     }
-    static void meter(GuiGraphicsExtractor g,Minecraft mc,int x,int y,int w,int n,int max,int color,String prefix){
-        g.fill(x,y,x+w,y+5,0xff061622);g.fill(x+1,y+1,x+w-1,y+4,0xff263846);
-        int fill=(int)((long)(w-2)*Math.clamp(n,0,Math.max(1,max))/Math.max(1,max));
-        g.fill(x+1,y+1,x+1+fill,y+4,color);
-        g.pose().pushMatrix();g.pose().translate((float)(x+w/2f),(float)(y-1));g.pose().scale((float)(.67f),(float)(.67f));
-        g.centeredText(mc.font,prefix+" "+n+"/"+max,0,0,0xffffffff);g.pose().popMatrix();
+    static void meter(GuiGraphicsExtractor g,Minecraft mc,int x,int y,int w,int n,int cap,int color,String label,boolean dormant,int kind){
+        int muted=0xff93a1ae;
+        int glyph=dormant?muted:color;
+        // Each reserve has a distinctive shape, not just a colour.
+        int cx=x+4,cy=y+4;
+        if(kind==0){
+            g.fill(cx-1,cy-3,cx+2,cy+4,glyph);
+            g.fill(cx-3,cy-1,cx+4,cy+2,glyph);
+        }else if(kind==1){
+            g.outline(cx-3,cy-3,7,7,glyph);
+            g.fill(cx-1,cy-1,cx+2,cy+2,glyph);
+        }else{
+            g.fill(cx-3,cy-3,cx+2,cy,glyph);
+            g.fill(cx-1,cy,cx+4,cy+3,glyph);
+        }
+        g.text(mc.font,label,x+12,y,dormant?muted:0xfff4e9d1,false);
+        String value=dormant?"Native":n+"/"+cap;
+        int vw=mc.font.width(value);
+        int room=w-14-mc.font.width(label);
+        float scale=Math.min(1f,Math.max(.55f,(float)room/Math.max(1,vw)));
+        var pose=g.pose();pose.pushMatrix();
+        pose.translate(x+w-vw*scale,y+(1-scale)*4);pose.scale(scale,scale);
+        g.text(mc.font,value,0,0,dormant?muted:glyph,false);
+        pose.popMatrix();
+        int by=y+11;
+        g.fill(x,by,x+w,by+7,0xff443d38);
+        g.fill(x+1,by+1,x+w-1,by+6,0xff151f2a);
+        int fill=cap<=0?0:(int)((long)(w-2)*Math.clamp(n,0,cap)/cap);
+        if(fill>0){
+            g.fill(x+1,by+1,x+1+fill,by+6,glyph);
+            g.fill(x+1,by+4,x+1+fill,by+6,0x44000000);
+            g.fill(x+1,by+1,x+1+fill,by+2,0x55ffffff);
+        }
+        if(dormant)for(int k=3;k<w-2;k+=5)g.fill(x+k,by+2,x+k+1,by+5,0xff2c3640);
     }
     static final int CREAM=0xfff6edd9, GOLD=0xfff6c472, SKY=0xff87ebdf, MUTED=0xffa8bcc8,ROSE=0xffffa393;
     final Signal s;

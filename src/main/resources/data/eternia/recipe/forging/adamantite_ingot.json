@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "POP",
+    "ONO",
+    "POP"
+  ],
+  "key": {
+    "P": "eternia:pure_magisteel_ingot",
+    "O": "eternia:orichalcum_ingot",
+    "N": "minecraft:netherite_ingot"
+  },
+  "result": {
+    "id": "eternia:adamantite_ingot",
+    "count": 1
+  }
+}
