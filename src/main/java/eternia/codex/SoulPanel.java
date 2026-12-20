@@ -26,19 +26,26 @@ final class SoulPanel extends Screen {
         var s = eternia.progress.ProgressClient.snapshot();
         int cap = CharacterPanel.taoMax();
         if (s.word().isEmpty()) {
-            y = g.textWithWordWrap(font, Component.literal("Your Word is hidden. It awakens when your soul holds "
-                + eternia.word.Words.TRUE_SOUL + " Tao (now " + cap + "). Slay, absorb and grow."), x, y, w, 0xff8a9aa6, false) + 4;
-            int need = eternia.word.Words.TRUE_SOUL;
+            if (s.sealed()) {
+                y = g.textWithWordWrap(font, Component.literal("Systemus seals your soul at " + 10 + " Tao. While the seal holds, your Word stays hidden and your Tao cannot grow."), x, y, w, 0xff8a9aa6, false) + 4;
+                return;
+            }
+            int need = eternia.word.Words.REVEAL;
+            y = g.textWithWordWrap(font, Component.literal("Your Word is hidden. You will know it when your soul holds "
+                + need + " Tao (now " + cap + "). Slay, absorb and grow."), x, y, w, 0xff8a9aa6, false) + 4;
             g.fill(x, y, x + w, y + 3, 0xff1a2732);
             g.fill(x, y, x + (int) ((long) w * Math.min(cap, need) / need), y + 3, 0xffeac27c);
             return;
         }
         var power = eternia.word.WordPowers.ALL.get(s.word());
         g.text(font, s.word(), x, y, Codex.GOLD, true);
-        String stage = eternia.word.Words.STAGES[Math.clamp(s.wordStage(), 0, 2)];
+        String stage = s.wordStage() == 0 ? "Known" : eternia.word.Words.STAGES[Math.clamp(s.wordStage(), 0, 2)];
         g.text(font, stage, x + font.width(s.word()) + 8, y, Codex.CREAM, false);
         y += 13;
         if (power == null) { g.text(font, "This Word has no power yet.", x, y, Codex.MUTED, false); return; }
+        if (s.wordStage() == 0) {
+            y = g.textWithWordWrap(font, Component.literal("You know your Word, but it does not answer yet. Finish the soul tree (Open the Nth) to use it."), x, y, w, 0xffd4a05f, false) + 4;
+        }
         String key = keyName("key.eternia.word"), next = keyName("key.eternia.word_next");
         g.text(font, "Use: " + key + "   Switch: " + next, x, y, 0xff9fd0ff, false); y += 13;
         int stageNow = s.wordStage();

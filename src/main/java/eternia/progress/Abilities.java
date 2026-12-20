@@ -200,6 +200,14 @@ public final class Abilities {
         return t;
     }
 
+    // Sensing skills (Noxys, 20 Dec 2026): Magic Sense is a Universal Skill from a book; Tao Sight comes with the soul at 100 Tao.
+    static {
+        add(new Ability("magic_sense", "Magic Sense", "See mana as clouds for 30 seconds: magical creatures and items glow, and the aura you look at shows how strong it is.",
+            Ability.Fuel.MANA, 10, 600, p -> Sight.start(p, Sight.Kind.MANA, 600)));
+        add(new Ability("tao_sight", "Soul Sight", "See Tao for 30 seconds: living souls glow, Tao-rich items shine, and the soul you look at shows how strong it is.",
+            Ability.Fuel.TAO, 2, 600, p -> Sight.start(p, Sight.Kind.TAO, 600)));
+    }
+
     static ServerLevel level(ServerPlayer p) { return (ServerLevel) p.level(); }
 
     static void sound(ServerPlayer p, net.minecraft.sounds.SoundEvent s, float volume, float pitch) {

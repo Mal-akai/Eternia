@@ -36,6 +36,19 @@ final class AdminCore {
                     d.remove("overAge");d.remove("assimilation");d.remove("assimilateAge");
                     Meditation.get(p).setDirty();Body.apply(p,d);Energy.sync(p);return inspect(c.getSource(),p);
                 })))))
+            // Stand-in for ascension (canon #43: real trigger not designed yet): lift or restore the Systemus seal.
+            .then(literal("unseal").then(argument("player",EntityArgument.player()).executes(c->{
+                var p=EntityArgument.getPlayer(c,"player");var d=Meditation.journal(p);
+                if(!Tao.unseal(d)){c.getSource().sendFailure(Component.literal("That soul is not sealed"));return 0;}
+                Meditation.get(p).setDirty();Body.apply(p,d);Energy.sync(p);
+                p.sendSystemMessage(Component.literal("SYSTEMUS • The seal on your soul lifts. Your Tao may grow again.").withColor(0xffce71));
+                return inspect(c.getSource(),p);
+            })))
+            .then(literal("seal").then(argument("player",EntityArgument.player()).executes(c->{
+                var p=EntityArgument.getPlayer(c,"player");var d=Meditation.journal(p);
+                d.putBoolean("sealed",true);if(Tao.current(d)>Tao.SEAL)d.putInt("taoLeft",Tao.SEAL);
+                Meditation.get(p).setDirty();Body.apply(p,d);Energy.sync(p);return inspect(c.getSource(),p);
+            })))
             .then(literal("monarch").then(argument("player",EntityArgument.player())
                 .then(literal("standard").then(literal("confirm").executes(c->policy(c.getSource(),EntityArgument.getPlayer(c,"player"),Cultivation.MonarchPolicy.STANDARD))))
                 .then(literal("blocked").then(literal("confirm").executes(c->policy(c.getSource(),EntityArgument.getPlayer(c,"player"),Cultivation.MonarchPolicy.BLOCKED))))
@@ -96,7 +109,7 @@ final class AdminCore {
         var d=Meditation.journal(p);var word=Soul.of(p);
         source.sendSuccess(()->Component.literal(p.getScoreboardName()+" • Word "+word+" • stage "+Soul.stage(d)+" • affinity "+word.affinity+" • "+Cultivation.aptitudeName(d)+" aptitude"),false);
         source.sendSuccess(()->Component.literal("Systemus "+(Meditation.get(p).systemus?"ACTIVE":"DORMANT")+" • "+(Cultivation.monarch(d)?"ATTACHED":"ABSENT")+" • policy "+Cultivation.policy(d)+" • destroyed "+Cultivation.destroyed(d)),false);
-        source.sendSuccess(()->Component.literal("Tao "+Tao.current(d)+"/"+Tao.capacity(d.getIntOr("tao",0))+" • Mana "+Cultivation.mana(d)+"/"+Cultivation.manaMax(d)+" • Stamina "+Cultivation.stamina(d)+"/"+Cultivation.staminaMax(d)),false);
+        source.sendSuccess(()->Component.literal("Tao "+Tao.current(d)+"/"+Tao.max(d)+(Tao.sealed(d)?" (sealed by Systemus)":"")+" • Mana "+Cultivation.mana(d)+"/"+Cultivation.manaMax(d)+" • Stamina "+Cultivation.stamina(d)+"/"+Cultivation.staminaMax(d)),false);
         source.sendSuccess(()->Component.literal("Natural PP "+Cultivation.natural(d)+" • fused PP "+Cultivation.fused(d)+" • free workers "+Cultivation.workers(d)+" • circuits "+(5*Circuits.used(d.getIntOr("circuits",0)))+"/200"),false);
         return 1;
     }

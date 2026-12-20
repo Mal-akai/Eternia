@@ -45,7 +45,7 @@ final class Energy {
         if(e.isCanceled())return;
         if(e.getEntity() instanceof ServerPlayer dead){
             var d=Meditation.journal(dead);
-            d.putInt("taoLeft",Math.min(Tao.current(d),Tao.capacity(d.getIntOr("tao",0))));d.remove("overAge");d.putInt("absorb",0);
+            d.putInt("taoLeft",Math.min(Tao.current(d),Tao.max(d)));d.remove("overAge");d.putInt("absorb",0);
             Meditation.get(dead).setDirty();
             return;
         }
@@ -70,7 +70,7 @@ final class Energy {
         var d=Meditation.journal(p);
         if(p.tickCount%20==0&&survival(p)){
             Cultivation.tick(p,d);
-            int max=Tao.capacity(d.getIntOr("tao",0));
+            int max=Tao.max(d);
             int seconds=d.getIntOr("soulAgeSeconds",0)+1;d.putInt("soulAgeSeconds",seconds);
             if(Tao.current(d)<=max&&p.level().dimensionType().hasSkyLight()&&p.level().isBrightOutside()
                 &&!p.level().isRaining()&&p.level().canSeeSky(p.blockPosition().above()))Tao.restore(d,1,false);

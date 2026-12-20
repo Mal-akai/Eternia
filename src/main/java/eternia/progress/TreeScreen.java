@@ -8,8 +8,8 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 /**
- * The skill tree. Branches are columns; lines show what must be learned first. Click a green node to learn it.
- * Click a learned ability to put it on the selected key (pick the key with the buttons at the bottom).
+ * The soul tree (Noxys, 20 Dec 2026): one perk tree for the soul, paid with soul points from maximum-Tao milestones.
+ * Click a green node to learn it. Click a learned ability, or a skill in the Skills row, to put it on the selected key.
  */
 final class TreeScreen extends Screen {
     static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff7f8f9a, GREEN = 0xff7fd48a, PANEL = 0xf00b1722, EDGE = 0xffbb986c;
@@ -17,7 +17,7 @@ final class TreeScreen extends Screen {
     int slot = 0, scroll = 0;
     String hovered;
 
-    TreeScreen() { super(Component.literal("Arts")); }
+    TreeScreen() { super(Component.literal("Soul Tree")); }
 
     @Override public boolean isPauseScreen() { return false; }
 
@@ -28,7 +28,7 @@ final class TreeScreen extends Screen {
     int cellH() { return Math.max(NODE + 10, (height - 100) / Math.max(1, TreeData.rows)); }
     int nx(TreeData.Node n) { return left() + n.x() * cellW() + (cellW() - NODE) / 2; }
     int ny(TreeData.Node n) { return top() + n.y() * cellH() + (cellH() - NODE) / 2 - scroll; }
-    int bottom() { return height - 40; }
+    int bottom() { return height - 58; }
     int maxScroll() { return Math.max(0, top() + (TreeData.rows - 1) * cellH() + (cellH() + NODE) / 2 - bottom()); }
     boolean visible(int y) { return y >= top() && y + NODE <= bottom(); }
     int clipY(int y) { return Math.max(top(), Math.min(bottom(), y)); }
@@ -45,10 +45,12 @@ final class TreeScreen extends Screen {
         scroll = Math.max(0, Math.min(scroll, maxScroll()));
         var s = ProgressClient.state;
         var owned = s.nodes();
-        g.text(font, "A R T S", 12, 10, GOLD, true);
-        String pts = s.free() + " points to spend";
+        g.text(font, "S O U L   T R E E", 12, 10, GOLD, true);
+        String pts = s.free() + " soul points";
         g.text(font, pts, width - 12 - font.width(pts), 10, GREEN, true);
-        g.text(font, "Train to earn points. Green: available. Gold: learned. Scroll for more.", 12, 22, MUTED, false);
+        int next = 100; while (next <= s.soulPeak()) next += next < 1000 ? 100 : 250;
+        g.text(font, s.sealed() ? "Your soul is sealed by Systemus at 10 Tao. This tree opens when the seal lifts."
+            : "Soul points come as your maximum Tao grows (next at " + next + "). Green: available. Gold: learned.", 12, 22, s.sealed() ? 0xffd4a05f : MUTED, false);
 
         // Branch titles.
         for (var b : TreeData.BRANCHES.values()) {
@@ -90,6 +92,19 @@ final class TreeScreen extends Screen {
             g.fill(width - 10, top(), width - 6, bottom(), 0xff202a35);
             g.fill(width - 10, y, width - 6, y + h, EDGE);
         }
+        // Skills from books (and Tao Sight): click one to put it on the selected key.
+        g.text(font, "Skills:", 12, height - 48, MUTED, false);
+        int sx = 18 + font.width("Skills:");
+        if (s.skills().isEmpty()) g.text(font, "none yet (learn them from skill books)", sx, height - 48, 0xff5b6872, false);
+        for (String id : s.skills()) {
+            var a = Abilities.ALL.get(id); if (a == null) continue;
+            int w = font.width(a.name()) + 8;
+            boolean on = s.slots().contains(id);
+            g.fill(sx, height - 52, sx + w, height - 38, on ? 0xff3b2f17 : 0xff131c24);
+            g.outline(sx, height - 52, w, 14, on ? GOLD : 0xff3a4a56);
+            g.text(font, a.name(), sx + 4, height - 49, on ? GOLD : CREAM, false);
+            sx += w + 4;
+        }
         // Key slot picker for abilities.
         g.text(font, "Put learned abilities on:", 12, height - 26, MUTED, false);
         for (int i = 0; i < Progress.SLOTS; i++) {
@@ -122,7 +137,7 @@ final class TreeScreen extends Screen {
         }
         if (owned.contains(n.id())) out.add(Component.literal(a != null ? "Learned  •  click to put on " + keyName(slot) : "Learned").withColor(GOLD));
         else {
-            out.add(Component.literal("Cost: " + n.cost() + " points").withColor(free >= n.cost() ? GREEN : 0xffd47f7f));
+            out.add(Component.literal("Cost: " + n.cost() + " soul points").withColor(free >= n.cost() ? GREEN : 0xffd47f7f));
             var missing = new ArrayList<String>();
             for (String r : n.requires()) if (!owned.contains(r) && TreeData.NODES.containsKey(r)) missing.add(TreeData.NODES.get(r).name());
             if (!missing.isEmpty()) out.add(Component.literal("Needs: " + String.join(", ", missing)).withColor(0xffd47f7f));
@@ -136,6 +151,15 @@ final class TreeScreen extends Screen {
         for (int i = 0; i < Progress.SLOTS; i++) {
             int bx = slotX(i), by = height - 30;
             if (x >= bx && x < bx + SLOT_W && y >= by && y < by + 16) { slot = i; return true; }
+        }
+        int sx = 18 + font.width("Skills:");
+        for (String id : ProgressClient.state.skills()) {
+            var a = Abilities.ALL.get(id); if (a == null) continue;
+            int w = font.width(a.name()) + 8;
+            if (x >= sx && x < sx + w && y >= height - 52 && y < height - 38) {
+                ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.ASSIGN, id, slot)); return true;
+            }
+            sx += w + 4;
         }
         for (var n : TreeData.NODES.values()) {
             int nx = nx(n), ny = ny(n);

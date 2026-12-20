@@ -69,4 +69,77 @@ public final class PlayerPoints {
     }
     /** Whether Magika (Mana) is open to this player: canon gates it behind the Monarch route. */
     public static boolean monarch(ServerPlayer p) { return Cultivation.monarch(d(p)); }
+
+    // ---- Soul tree ledger (Noxys, 20 Dec 2026): soul points come from maximum-Tao milestones after the seal lifts. ----
+
+    public static boolean sealed(ServerPlayer p) { return Tao.sealed(d(p)); }
+    /** The soul's own maximum (milestones use this, not perk bonuses). */
+    public static int taoBase(ServerPlayer p) { return Tao.max(d(p)); }
+
+    /** Soul points earned by a maximum Tao: 2 per 100 up to 1,000, then 2 per 250. PROVISIONAL. */
+    public static int soulPointsFor(int max) {
+        if (max < 100) return 0;
+        return 2 * (Math.min(max, 1000) / 100) + 2 * (Math.max(0, max - 1000) / 250);
+    }
+
+    /** Highest unsealed maximum ever reached (points are not lost when Tao is). Updated by {@link #soulTick}. */
+    public static int soulPeak(ServerPlayer p) { return d(p).getIntOr("soulPeak", 0); }
+    public static int soulEarned(ServerPlayer p) { return soulPointsFor(soulPeak(p)); }
+    public static int soulFree(ServerPlayer p) { return soulEarned(p) - d(p).getIntOr("soulSpent", 0); }
+
+    public static List<String> soulNodes(ServerPlayer p) {
+        var out = new ArrayList<String>();
+        for (String e : d(p).getStringOr("soulNodes", "").split(",")) if (!e.isEmpty()) out.add(e);
+        return out;
+    }
+
+    public static boolean buySoul(ServerPlayer p, String id, int cost) {
+        var d = d(p);
+        if (cost < 0 || soulFree(p) < cost || soulNodes(p).contains(id)) return false;
+        String list = d.getStringOr("soulNodes", "");
+        d.putString("soulNodes", (list.isEmpty() ? "" : list + ",") + id);
+        d.putInt("soulSpent", d.getIntOr("soulSpent", 0) + cost);
+        dirty(p);
+        return true;
+    }
+
+    /** Universal skills learned from books. */
+    public static List<String> skills(ServerPlayer p) {
+        var out = new ArrayList<String>();
+        for (String e : d(p).getStringOr("skills", "").split(",")) if (!e.isEmpty()) out.add(e);
+        return out;
+    }
+    public static boolean learn(ServerPlayer p, String skill) {
+        if (skills(p).contains(skill)) return false;
+        var d = d(p); String list = d.getStringOr("skills", "");
+        d.putString("skills", (list.isEmpty() ? "" : list + ",") + skill); dirty(p); return true;
+    }
+
+    /**
+     * Once a second: refund the old Arts tree once (its Physical Points go back), record the soul's peak, apply the
+     * Tao perks of the soul tree. Returns true if a new milestone was reached (so the caller can tell the player).
+     */
+    public static boolean soulTick(ServerPlayer p, double taoMaxBonus, double regenPerMinute) {
+        var d = d(p); boolean changed = false, milestone = false;
+        if (d.getIntOr("treeVersion", 0) < 2) {
+            d.remove("treeNodes"); d.remove("treeNatural"); d.remove("treeFused"); d.putInt("treeVersion", 2); changed = true;
+        }
+        int bonus = Tao.sealed(d) ? 0 : (int) taoMaxBonus;
+        if (d.getIntOr("taoBonus", 0) != bonus) { d.putInt("taoBonus", bonus); changed = true; }
+        if (!Tao.sealed(d)) {
+            int base = Tao.max(d) - bonus;
+            if (base > d.getIntOr("soulPeak", 0)) {
+                milestone = soulPointsFor(base) > soulPointsFor(d.getIntOr("soulPeak", 0)) || (d.getIntOr("soulPeak", 0) < 100 && base >= 100);
+                d.putInt("soulPeak", base); changed = true;
+            }
+            if (regenPerMinute > 0) {
+                double carry = d.getDoubleOr("soulRegenCarry", 0) + regenPerMinute / 60.0;
+                int whole = (int) carry;
+                if (whole > 0 && Tao.restore(d, whole, false) > 0) changed = true;
+                d.putDouble("soulRegenCarry", carry - whole);
+            }
+        }
+        if (changed) dirty(p);
+        return milestone;
+    }
 }

@@ -5,7 +5,7 @@
   "key.categories.eternia": "Eternia",
   "entity.eternia.rig_test": "Rig Test",
   "entity.eternia.graybox_dragon": "Graybox Dragon (placeholder)",
-  "key.eternia.skill_tree": "Codex: Arts",
+  "key.eternia.skill_tree": "Codex: Soul Tree",
   "key.eternia.ability_1": "Ability slot 1",
   "key.eternia.ability_2": "Ability slot 2",
   "key.eternia.ability_3": "Ability slot 3",
@@ -37,5 +37,7 @@
   "effect.eternia.steadfast": "Steadfast",
   "effect.eternia.doomed": "Doomed",
   "effect.eternia.sanctuary": "Sanctuary",
-  "key.eternia.word_next": "Next Word ability"
+  "key.eternia.word_next": "Next Word ability",
+  "item.eternia.skill_book": "Skill Book",
+  "itemGroup.eternia_skills": "Eternia • Skills"
 }

@@ -42,6 +42,7 @@ public final class Progress {
     private static final Map<UUID, Map<String, long[]>> COOLDOWNS = new HashMap<>();
 
     public static void register(IEventBus bus) {
+        Skills.register(bus);
         ATTACHMENTS.register(bus);
         bus.addListener(Progress::network);
         NeoForge.EVENT_BUS.addListener(Progress::tick);
@@ -74,7 +75,19 @@ public final class Progress {
     }
 
     private static void tick(PlayerTickEvent.Post e) {
-        if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) { apply(p); eternia.word.Words.check(p); sync(p); }
+        if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) {
+            var nodes = PlayerPoints.soulNodes(p);
+            int before = PlayerPoints.soulEarned(p);
+            if (PlayerPoints.soulTick(p, TreeData.perk(nodes, "tao_max"), TreeData.perk(nodes, "tao_regen"))) {
+                int gained = PlayerPoints.soulEarned(p) - before;
+                if (gained > 0) p.sendSystemMessage(Component.literal("Your soul deepens: +" + gained + " soul points. Spend them in the soul tree.").withColor(0xff4cbcb0));
+                if (before == 0 && PlayerPoints.soulPeak(p) >= 100) {
+                    p.sendSystemMessage(Component.literal("You can see Tao now: Soul Sight is yours. Put it on a key in the soul tree.").withColor(0xff4cbcb0));
+                    autoSlot(p, "tao_sight");
+                }
+            }
+            apply(p); eternia.word.Words.check(p); Sight.tick(p); sync(p);
+        }
     }
 
     private static void action(ProgressAction a, IPayloadContext ctx) {
@@ -94,10 +107,11 @@ public final class Progress {
     static void buy(ServerPlayer p, String id) {
         var node = TreeData.NODES.get(id);
         if (node == null) return;
-        var owned = PlayerPoints.nodes(p);
+        var owned = PlayerPoints.soulNodes(p);
         if (owned.contains(id)) return;
-        if (!TreeData.available(node, owned)) { p.sendOverlayMessage(Component.literal("Learn the connected skills first")); return; }
-        if (!PlayerPoints.buy(p, id, node.cost())) { p.sendOverlayMessage(Component.literal("Not enough points (" + node.cost() + " needed)")); return; }
+        if (PlayerPoints.sealed(p)) { p.sendOverlayMessage(Component.literal("Your soul is sealed by Systemus")); return; }
+        if (!TreeData.available(node, owned)) { p.sendOverlayMessage(Component.literal("Learn the connected perks first")); return; }
+        if (!PlayerPoints.buySoul(p, id, node.cost())) { p.sendOverlayMessage(Component.literal("Not enough soul points (" + node.cost() + " needed)")); return; }
         p.sendOverlayMessage(Component.literal("Learned " + node.name()).withColor(0xffeac27c));
         if (node.ability() != null) {
             var slots = new ArrayList<>(p.getData(SLOTTED));
@@ -110,15 +124,38 @@ public final class Progress {
     /** Test hook for the launch test (same rules as a player click). */
     public static void smokeBuy(ServerPlayer p, String id) { buy(p, id); sync(p); }
 
-    /** Owned abilities: those unlocked by owned nodes. */
+    /** Abilities unlocked by soul tree nodes. */
     static List<String> abilities(List<String> owned) {
         var out = new ArrayList<String>();
         for (String id : owned) { var n = TreeData.NODES.get(id); if (n != null && n.ability() != null) out.add(n.ability()); }
         return out;
     }
 
+    /** Skills the player has outside the tree: Universal Skills from books, and Tao Sight once the soul reaches 100. */
+    static List<String> skills(ServerPlayer p) {
+        var out = new ArrayList<String>();
+        for (String k : PlayerPoints.skills(p)) if (Abilities.ALL.containsKey(k)) out.add(k);
+        if (!PlayerPoints.sealed(p) && PlayerPoints.soulPeak(p) >= 100) out.add("tao_sight");
+        return out;
+    }
+
+    /** Every ability the player may put on a key and use. */
+    public static List<String> owned(ServerPlayer p) {
+        var out = new ArrayList<>(abilities(PlayerPoints.soulNodes(p)));
+        for (String k : skills(p)) if (!out.contains(k)) out.add(k);
+        return out;
+    }
+
+    /** Puts an ability on the first empty key, if there is one and it is not already on a key. */
+    public static void autoSlot(ServerPlayer p, String ability) {
+        var slots = new ArrayList<>(p.getData(SLOTTED));
+        while (slots.size() < SLOTS) slots.add("");
+        int empty = slots.indexOf("");
+        if (empty >= 0 && !slots.contains(ability)) { slots.set(empty, ability); p.setData(SLOTTED, slots); }
+    }
+
     static void assign(ServerPlayer p, String ability, int slot) {
-        if (slot < 0 || slot >= SLOTS || !abilities(PlayerPoints.nodes(p)).contains(ability)) return;
+        if (slot < 0 || slot >= SLOTS || !owned(p).contains(ability)) return;
         var slots = new ArrayList<>(p.getData(SLOTTED));
         while (slots.size() < SLOTS) slots.add("");
         int was = slots.indexOf(ability);
@@ -131,7 +168,7 @@ public final class Progress {
         var slots = p.getData(SLOTTED);
         if (slot < 0 || slot >= slots.size() || p.isSpectator() || !p.isAlive()) return;
         var ability = Abilities.ALL.get(slots.get(slot));
-        if (ability == null || !abilities(PlayerPoints.nodes(p)).contains(ability.id())) return;
+        if (ability == null || !owned(p).contains(ability.id())) return;
         long now = p.level().getGameTime();
         var mine = COOLDOWNS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
         long[] cd = mine.get(ability.id());
@@ -170,7 +207,7 @@ public final class Progress {
 
     /** Keeps each owned node's attribute bonuses on the player (and removes bonuses of nodes no longer owned). */
     static void apply(ServerPlayer p) {
-        var owned = PlayerPoints.nodes(p);
+        var owned = PlayerPoints.soulNodes(p);
         for (var node : TreeData.NODES.values()) {
             for (int i = 0; i < node.modifiers().size(); i++) {
                 var mod = node.modifiers().get(i);
@@ -188,7 +225,7 @@ public final class Progress {
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
     }
 
-    static void sync(ServerPlayer p) {
+    public static void sync(ServerPlayer p) {
         long now = p.level().getGameTime();
         var slots = new ArrayList<>(p.getData(SLOTTED));
         while (slots.size() < SLOTS) slots.add("");
@@ -200,9 +237,9 @@ public final class Progress {
             total.add(cd == null ? 0 : (int) cd[1]);
         }
         int[] wordCd = eternia.word.Words.cooldown(p);
-        PacketDistributor.sendToPlayer(p, new ProgressSync(PlayerPoints.free(p), PlayerPoints.nodes(p), slots, left, total,
+        PacketDistributor.sendToPlayer(p, new ProgressSync(PlayerPoints.soulFree(p), PlayerPoints.soulNodes(p), slots, left, total,
             PlayerPoints.stamina(p), PlayerPoints.mana(p), eternia.life.Souls.of(p).current(), PlayerPoints.monarch(p),
-            eternia.word.Words.revealed(p), eternia.artisans.PlayerWord.stage(p), wordCd[0], wordCd[1], eternia.word.Words.selectedIndex(p)));
+            eternia.word.Words.revealed(p), eternia.word.Words.stage(p), wordCd[0], wordCd[1], eternia.word.Words.selectedIndex(p), skills(p), PlayerPoints.sealed(p), PlayerPoints.soulPeak(p)));
     }
 
     /** Called by the core when training earns points, to show the player the loop working. */

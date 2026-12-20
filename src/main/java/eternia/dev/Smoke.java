@@ -61,10 +61,20 @@ public final class Smoke {
         // Exercise the skill tree through the real server rules: points, purchases, prerequisites and abilities.
         var player = server.getPlayerList().getPlayerByName(who);
         if (player != null) {
-            eternia.artisans.PlayerPoints.grant(player, 400);
-            for (String node : new String[]{"vigor_1", "swift_feet", "passing_step", "heavy_hand", "warpath"})
+            // Systemus seal, then the soul tree: soul points come from maximum-Tao milestones once the seal lifts.
+            run(server, "eternia systemus return");
+            eternia.progress.Progress.smokeBuy(player, "sturdy_vessel");
+            LOG.info("Eternia smoke: sealed={} tao max={} (seal holds at 10), soul nodes while sealed {}", eternia.artisans.PlayerPoints.sealed(player),
+                eternia.artisans.PlayerPoints.taoBase(player), eternia.artisans.PlayerPoints.soulNodes(player));
+            run(server, "eternia admin unseal " + who);
+            run(server, "eternia admin tao " + who + " 400 400");
+            eternia.artisans.PlayerPoints.soulTick(player, 0, 0);
+            eternia.word.Words.check(player);
+            for (String node : new String[]{"sturdy_vessel", "deep_breath", "keen_edge", "fleet"})
                 eternia.progress.Progress.smokeBuy(player, node);
-            LOG.info("Eternia smoke: skill tree nodes {} , {} points left", eternia.artisans.PlayerPoints.nodes(player), eternia.artisans.PlayerPoints.free(player));
+            LOG.info("Eternia smoke: soul tree nodes {} , {} soul points left (peak {}), word known={} usable stage={}", eternia.artisans.PlayerPoints.soulNodes(player),
+                eternia.artisans.PlayerPoints.soulFree(player), eternia.artisans.PlayerPoints.soulPeak(player), eternia.word.Words.known(player), eternia.word.Words.stage(player));
+            LOG.info("Eternia smoke: owned abilities {}", eternia.progress.Progress.owned(player));
             // Word: the rolled Word, then every verb power once (both forms) so each code path runs.
             LOG.info("Eternia smoke: rolled Word {} (stage {}, capacity {})", eternia.artisans.PlayerWord.key(player), eternia.artisans.PlayerWord.stage(player), eternia.artisans.PlayerWord.capacity(player));
             // Cast everything high above spawn, at a dummy of its own, so the creatures the camera films are untouched.

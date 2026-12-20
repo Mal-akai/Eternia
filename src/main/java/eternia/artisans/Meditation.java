@@ -43,6 +43,7 @@ final class Meditation extends SavedData {
         }
         var d=db.players.getCompoundOrEmpty(key);
         if(Tao.migrate(d,clock(p)))db.setDirty();
+        if(db.systemus&&Tao.seal(d))db.setDirty();
         if(Cultivation.init(d))db.setDirty();
         if(!d.contains("aptitude")){d.putInt("aptitude",Math.floorMod(p.getUUID().hashCode(),3));db.setDirty();}
         if(db.systemus){

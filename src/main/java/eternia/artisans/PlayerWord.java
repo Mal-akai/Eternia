@@ -27,11 +27,18 @@ public final class PlayerWord {
     }
 
     /** Maximum Tao (soul capacity), which decides awakening. */
-    public static int capacity(ServerPlayer p) { return Tao.capacity(Meditation.journal(p).getIntOr("tao", 0)); }
+    public static int capacity(ServerPlayer p) { return Tao.max(Meditation.journal(p)); }
 
     /** The meaning line from the Word registry. */
     public static String meaning(String key) {
         var w = WordRegistry.DATA.words().get(key);
         return w == null ? "" : w.meaning();
+    }
+
+    /** Marks the Word as known to its holder (Noxys: revealed at 100 Tao once the seal lifts). True the first time. */
+    public static boolean markKnown(ServerPlayer p) {
+        var d = Meditation.journal(p);
+        if (d.getBooleanOr("wordKnown", false)) return false;
+        d.putBoolean("wordKnown", true); Meditation.get(p).setDirty(); return true;
     }
 }

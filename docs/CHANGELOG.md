@@ -1,3 +1,15 @@
+# One Soul Tree, the Systemus seal, Universal Skills and separate limbs (branch claude/progression, #45)
+
+Author: Claude, from GOD/Noxys's design (20 Dec 2026). All numbers are **provisional balance**.
+
+- **Systemus seal:** once Systemus has returned (`/eternia systemus return`), a player's soul is sealed at **10 Tao** and cannot grow. Non-destructive: the old maximum is kept (`preSealTao`). Stand-in for the unseal (ascension is not designed yet): `/eternia admin unseal <player>` (and `seal` to restore it).
+- **The Soul Tree replaces the Arts tree** (K, Codex "Soul Tree"): one perk tree, 23 nodes in Vessel (health, armor), Spirit (max Tao, Tao recovery, Tao Pulse, Second Wind), Flow (damage, attack speed, speed, critical hits, dodge) and the crown, **Open the Nth**. Paid with **soul points**, earned once per maximum-Tao milestone after the seal lifts (2 per 100 up to 1,000, then 2 per 250), recorded by peak so they are never re-earned. Physical Points spent in the old Arts tree are refunded once.
+- **Soul Sight** (Tao) is granted at 100 maximum Tao; **Magic Sense** (Mana) is a Universal Skill. Both light up creatures and charged items (using the #44 item essence tags) and read the aura you look at as a comparison with your own.
+- **Your Word:** revealed (you are told it) at 100 maximum Tao after the seal lifts; its abilities only answer once **Open the Nth** is learned. Stage 2 (Attuned) still needs 1,500 Tao.
+- **Universal Skills from skill books** (new creative tab "Eternia • Skills"): Magic Sense and every Force technique. Learned skills go on R/G/V from the Skills row of the Soul Tree. Magika spells are no longer learnable from a tree; their code stays for the circuit system.
+- **Every limb trains different stats:** right arm melee strength and attack speed, left arm guard (armor), right leg movement speed and evasion, left leg jump and safe landing, torso stability and mining, head Tao sensitivity. The Character page's inner skill tree tab is retired.
+- **Dodge and critical hits work** (#28): dodge minus the attacker's accuracy, crits for player attackers; all default to 0.
+
 # Words grow into kits, 41 verbs, and 13 more Arts abilities (branch claude/progression)
 
 Author: Claude, for Noxys. All costs, cooldowns and strengths are **provisional balance**.

@@ -16,13 +16,15 @@ final class GuidePanel extends Screen {
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
         int x = 10, y = 6, w = width - 20;
         String[][] parts = {
-            {"Controls", "Codex: " + key("key.eternia.character") + "   ·   Arts: " + key("key.eternia.skill_tree")
+            {"Controls", "Codex: " + key("key.eternia.character") + "   ·   Soul tree: " + key("key.eternia.skill_tree")
                 + "   ·   Abilities: " + key("key.eternia.ability_1") + ", " + key("key.eternia.ability_2") + ", " + key("key.eternia.ability_3")
-                + "   ·   Word: " + key("key.eternia.word")},
-            {"Your Word", "Every soul carries one Word, a verb no one else in the world holds. It stays hidden until your soul holds enough Tao, then awakens with real power over that verb, and grows stronger again when enlightened."},
-            {"Growing stronger", "Sprint and exert yourself to earn training points. Spend them on your body in Character, or on techniques and arts in Arts."},
+                + "   ·   Word: " + key("key.eternia.word") + " (switch: " + key("key.eternia.word_next") + ")"},
+            {"Systemus", "Systemus trains you: sprint and exert yourself to earn Physical and Magika points and spend them on your body in Character. It also seals your soul at 10 Tao. Everything Systemus gives, it takes back when you ascend."},
+            {"Soul tree", "Once the seal lifts, your Tao can grow. Every milestone of maximum Tao gives soul points for the soul tree: a stronger body, more Tao, Tao moves. At 100 Tao you gain Soul Sight."},
+            {"Your Word", "Every soul carries one Word, a verb no one else in the world holds. You learn it when your soul reaches 100 Tao, but it only answers you once you finish the soul tree and open the Nth."},
+            {"Universal Skills", "Skills anyone can learn, whatever their affinity, taught by skill books: martial techniques and Magic Sense. Put learned skills on a key from the Skills row of the soul tree."},
             {"Tao", "Every creature has a soul. Slaying one takes part of its Tao; the rest returns to Gaia's sun. Killing the same kind over and over yields less."},
-            {"Abilities", "Learned abilities sit on your keys and show beside the hotbar. Force techniques use Stamina, Magika uses Mana, native expressions use Tao."},
+            {"Abilities", "Abilities sit on your keys and show beside the hotbar. Techniques use Stamina, Magic Sense uses Mana, Tao moves use Tao."},
             {"Dragons", "Dragons grow through five ages, claim territories and guard their eggs. Read the Bestiary before you hunt one."},
         };
         for (String[] p : parts) {

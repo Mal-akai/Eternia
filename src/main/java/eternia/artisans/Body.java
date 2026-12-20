@@ -8,7 +8,7 @@ import net.minecraft.nbt.CompoundTag;
 import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.*;
 
 final class Body {
-    static final String[] NAMES={"Movement speed","Jump strength","Melee strength","Armor","Knockback resistance","Mining speed","Tao sensitivity","Attack knockback"};
+    static final String[] NAMES={"Speed & evasion","Jump & landing","Melee strength","Guard (armor)","Stability","Mining speed","Tao sensitivity","Attack speed"};
     static final String[] STEPS={"+5% speed","+0.04 jump","+0.5 damage","+1 armor","+5% resistance","+5% mining","+1 intake / s","+0.1 knockback"};
     static int rank(int mask,int i){return mask>>>(4*i)&15;}
     static int used(int mask){
@@ -19,7 +19,7 @@ final class Body {
         for(int i=0;i<NAMES.length;i++)if(rank(mask,i)>10)return false;
         return true;
     }
-    static double healthBonus(int max){return (max-Tao.START)*0.02;}
+    static double healthBonus(int max){return Math.max(0,(max-Tao.START)*0.02);}
     static void mod(ServerPlayer p,Holder<Attribute> attr,String name,double amount,AttributeModifier.Operation op){
         var instance=p.getAttribute(attr);if(instance==null)return;
         var id=Identifier.fromNamespaceAndPath("eternia",name);
@@ -29,7 +29,7 @@ final class Body {
         instance.addOrUpdateTransientModifier(new AttributeModifier(id,amount,op));
     }
     static void apply(ServerPlayer p,CompoundTag d){
-        int mask=d.getIntOr("body",0),training=d.getIntOr("allocation",0),max=Tao.capacity(d.getIntOr("tao",0));
+        int mask=d.getIntOr("body",0),training=d.getIntOr("allocation",0),max=Tao.max(d);
         if(!Cultivation.ranksValid(mask))mask=0;
         mod(p,Attributes.MAX_HEALTH,"tao_health",healthBonus(max),ADD_VALUE);
         mod(p,Attributes.MOVEMENT_SPEED,"tao_speed",rank(mask,0)*.05,ADD_MULTIPLIED_BASE);
@@ -38,7 +38,11 @@ final class Body {
         mod(p,Attributes.ARMOR,"tao_armor",rank(mask,3),ADD_VALUE);
         mod(p,Attributes.KNOCKBACK_RESISTANCE,"tao_stability",rank(mask,4)*.05,ADD_VALUE);
         mod(p,Attributes.BLOCK_BREAK_SPEED,"tao_mining",rank(mask,5)*.05,ADD_MULTIPLIED_BASE);
-        mod(p,Attributes.ATTACK_KNOCKBACK,"tao_impact",rank(mask,7)*.1,ADD_VALUE);
+        // Each limb trains its own stats (Noxys, 20 Dec 2026; mapping from #45, values PROVISIONAL).
+        mod(p,Attributes.ATTACK_KNOCKBACK,"tao_impact",0,ADD_VALUE); // retired: the right arm now trains attack speed
+        mod(p,Attributes.ATTACK_SPEED,"tao_attack_speed",rank(mask,7)*.08,ADD_VALUE);
+        mod(p,eternia.power.Stats.DODGE,"tao_evasion",rank(mask,0)*.5,ADD_VALUE);
+        mod(p,Attributes.SAFE_FALL_DISTANCE,"tao_landing",rank(mask,1)*.5,ADD_VALUE);
         if(p.getHealth()>p.getMaxHealth())p.setHealth(p.getMaxHealth());
     }
 }

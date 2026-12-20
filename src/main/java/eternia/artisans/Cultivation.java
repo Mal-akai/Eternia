@@ -104,7 +104,7 @@ final class Cultivation {
         return true;
     }
     static boolean convert(CompoundTag d,int amount){
-        int max=Tao.capacity(d.getIntOr("tao",0)),left=Tao.current(d);
+        int max=Tao.max(d),left=Tao.current(d);
         if(!monarch(d)||amount<=0||amount>=max||amount>left||amount>(POINT_CAP-workers(d))/RATE)return false;
         int previous=mana(d);
         d.putInt("tao",max-amount);d.putInt("taoLeft",left-amount);
@@ -156,7 +156,7 @@ final class Cultivation {
         if(mobile){if(stamina(d)>=2)train(p,d,2);else p.setSprinting(false);}
         else if(Meditation.clock(p)-d.getLongOr("lastExertion",0L)>=40&&p.getFoodData().getFoodLevel()>0)
             d.putInt("stamina",Math.min(staminaMax(d),stamina(d)+3));
-        if(monarch(d)&&Tao.capacity(d.getIntOr("tao",0))>50&&p.tickCount%(1200>>aptitude(d))==0)convert(d,1);
+        if(monarch(d)&&Tao.max(d)>50&&p.tickCount%(1200>>aptitude(d))==0)convert(d,1);
         if(monarch(d)&&mana(d)<manaMax(d)&&Tao.current(d)>0&&p.tickCount%(aptitude(d)==0?160:aptitude(d)==1?100:60)==0){
             // Existing workers refine SEPARATE spendable fuel from current Tao; no new workers
             // are created by this transaction and no maximum Tao is restored.
@@ -178,7 +178,7 @@ final class Cultivation {
     }
     static int temper(ServerPlayer p){
         var d=Meditation.journal(p);long now=Meditation.clock(p);
-        if(!Energy.survival(p)||monarch(d)||Tao.capacity(d.getIntOr("tao",0))<300||Tao.current(d)<10||now<d.getLongOr("temperReady",0L)){
+        if(!Energy.survival(p)||monarch(d)||Tao.max(d)<300||Tao.current(d)<10||now<d.getLongOr("temperReady",0L)){
             Artisans.tell(p,"Native body tempering requires 300 maximum Tao, 10 current Tao and a 30-second recovery.");return 0;
         }
         d.putInt("taoLeft",Tao.current(d)-10);

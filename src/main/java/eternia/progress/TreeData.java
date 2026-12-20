@@ -13,7 +13,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 
 /**
- * The skill tree, read from {@code eternia/registry/skill_tree.json}. Content lives in that file, not in code,
+ * The soul tree, read from {@code eternia/registry/soul_tree.json}. Content lives in that file, not in code,
  * so new nodes, branches, costs and effects can be authored (by Aristotle or anyone) without programming.
  * The same file is read on the server (rules) and the client (screen).
  */
@@ -23,7 +23,7 @@ public final class TreeData {
     public record Mod(Identifier attribute, double amount, AttributeModifier.Operation operation) {}
     public record Branch(String id, String name, int color) {}
     public record Node(String id, String name, String description, String branch, int cost, int x, int y,
-                       List<String> requires, List<Mod> modifiers, String ability) {}
+                       List<String> requires, List<Mod> modifiers, String ability, String perk, double amount) {}
 
     public static final Map<String, Branch> BRANCHES = new LinkedHashMap<>();
     public static final Map<String, Node> NODES = new LinkedHashMap<>();
@@ -32,7 +32,7 @@ public final class TreeData {
     static { load(); }
 
     private static void load() {
-        try (var in = TreeData.class.getResourceAsStream("/eternia/registry/skill_tree.json")) {
+        try (var in = TreeData.class.getResourceAsStream("/eternia/registry/soul_tree.json")) {
             if (in == null) return;
             JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
             for (var b : root.getAsJsonArray("branches")) {
@@ -57,18 +57,26 @@ public final class TreeData {
                 var node = new Node(o.get("id").getAsString(), o.get("name").getAsString(),
                     o.has("description") ? o.get("description").getAsString() : "", o.get("branch").getAsString(),
                     o.get("cost").getAsInt(), o.get("x").getAsInt(), o.get("y").getAsInt(), List.copyOf(req), List.copyOf(mods),
-                    o.has("ability") ? o.get("ability").getAsString() : null);
+                    o.has("ability") ? o.get("ability").getAsString() : null,
+                    o.has("perk") ? o.get("perk").getAsString() : null, o.has("amount") ? o.get("amount").getAsDouble() : 0);
                 NODES.put(node.id(), node);
                 columns = Math.max(columns, node.x() + 1);
                 rows = Math.max(rows, node.y() + 1);
             }
         } catch (Exception e) {
-            throw new IllegalStateException("Eternia: bad skill_tree.json: " + e.getMessage(), e);
+            throw new IllegalStateException("Eternia: bad soul_tree.json: " + e.getMessage(), e);
         }
     }
 
     /** True if every prerequisite of {@code node} is in {@code owned}. */
     public static boolean available(Node node, java.util.Collection<String> owned) {
         return owned.containsAll(node.requires());
+    }
+
+    /** Sum of a soul perk ("tao_max", "tao_regen", "open_nth") over the owned nodes. */
+    public static double perk(java.util.Collection<String> owned, String perk) {
+        double sum = 0;
+        for (String id : owned) { var n = NODES.get(id); if (n != null && perk.equals(n.perk())) sum += n.amount(); }
+        return sum;
     }
 }

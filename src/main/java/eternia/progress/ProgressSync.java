@@ -10,7 +10,8 @@ import net.minecraft.resources.Identifier;
 /** Server → client: what the player owns, has slotted and has recharging. */
 public record ProgressSync(int free, List<String> nodes, List<String> slots, List<Integer> cooldownLeft, List<Integer> cooldownTotal,
                            int stamina, int mana, int tao, boolean monarch,
-                           String word, int wordStage, int wordLeft, int wordTotal, int wordSelected) implements CustomPacketPayload {
+                           String word, int wordStage, int wordLeft, int wordTotal, int wordSelected,
+                           List<String> skills, boolean sealed, int soulPeak) implements CustomPacketPayload {
     public static final Type<ProgressSync> TYPE = new Type<>(Identifier.fromNamespaceAndPath("eternia", "progress_sync"));
     @Override public Type<ProgressSync> type() { return TYPE; }
 
@@ -22,7 +23,9 @@ public record ProgressSync(int free, List<String> nodes, List<String> slots, Lis
     public static final StreamCodec<RegistryFriendlyByteBuf, ProgressSync> CODEC = StreamCodec.of(
         (b, s) -> { b.writeVarInt(s.free); strings(b, s.nodes); strings(b, s.slots); ints(b, s.cooldownLeft); ints(b, s.cooldownTotal);
                     b.writeVarInt(s.stamina); b.writeVarInt(s.mana); b.writeVarInt(s.tao); b.writeBoolean(s.monarch);
-                    b.writeUtf(s.word); b.writeVarInt(s.wordStage); b.writeVarInt(s.wordLeft); b.writeVarInt(s.wordTotal); b.writeVarInt(s.wordSelected + 1); },
+                    b.writeUtf(s.word); b.writeVarInt(s.wordStage); b.writeVarInt(s.wordLeft); b.writeVarInt(s.wordTotal); b.writeVarInt(s.wordSelected + 1);
+                    strings(b, s.skills); b.writeBoolean(s.sealed); b.writeVarInt(s.soulPeak); },
         b -> new ProgressSync(b.readVarInt(), strings(b), strings(b), ints(b), ints(b), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean(),
-            b.readUtf(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt() - 1));
+            b.readUtf(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt() - 1,
+            strings(b), b.readBoolean(), b.readVarInt()));
 }

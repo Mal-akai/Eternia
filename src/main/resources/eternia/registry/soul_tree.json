@@ -1,0 +1,443 @@
+{
+  "_note": "SOUL TREE (Noxys, 20 Dec 2026). PROVISIONAL balance. One perk tree for the soul itself: costs are SOUL POINTS, earned at maximum-Tao milestones once the Systemus seal is lifted (not Physical Points). Branches: Vessel (the body the soul makes), Spirit (Tao), Flow (fighting finesse), Crown (opens the Word and the Nth). 'perk' is a soul effect handled in code: tao_max, tao_regen, open_nth. 'ability' names an ability in eternia.progress.Abilities.",
+  "branches": [
+    {
+      "id": "vessel",
+      "name": "Vessel",
+      "color": "#e07a5f"
+    },
+    {
+      "id": "spirit",
+      "name": "Spirit",
+      "color": "#4cbcb0"
+    },
+    {
+      "id": "flow",
+      "name": "Flow",
+      "color": "#ddae59"
+    },
+    {
+      "id": "crown",
+      "name": "Crown",
+      "color": "#eac27c"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sturdy_vessel",
+      "name": "Sturdy Vessel",
+      "description": "+2 max health.",
+      "branch": "vessel",
+      "cost": 1,
+      "x": 0,
+      "y": 0,
+      "requires": [],
+      "modifiers": [
+        {
+          "attribute": "minecraft:max_health",
+          "amount": 2,
+          "operation": "add_value"
+        }
+      ]
+    },
+    {
+      "id": "thick_hide",
+      "name": "Thick Hide",
+      "description": "+2 armor.",
+      "branch": "vessel",
+      "cost": 1,
+      "x": 1,
+      "y": 1,
+      "requires": [
+        "sturdy_vessel"
+      ],
+      "modifiers": [
+        {
+          "attribute": "minecraft:armor",
+          "amount": 2,
+          "operation": "add_value"
+        }
+      ]
+    },
+    {
+      "id": "hale_vessel",
+      "name": "Hale Vessel",
+      "description": "+4 max health.",
+      "branch": "vessel",
+      "cost": 2,
+      "x": 0,
+      "y": 2,
+      "requires": [
+        "sturdy_vessel"
+      ],
+      "modifiers": [
+        {
+          "attribute": "minecraft:max_health",
+          "amount": 4,
+          "operation": "add_value"
+        }
+      ]
+    },
+    {
+      "id": "iron_vessel",
+      "name": "Iron Vessel",
+      "description": "+2 armor and +1 armor toughness.",
+      "branch": "vessel",
+      "cost": 2,
+      "x": 1,
+      "y": 3,
+      "requires": [
+        "thick_hide"
+      ],
+      "modifiers": [
+        {
+          "attribute": "minecraft:armor",
+          "amount": 2,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "minecraft:armor_toughness",
+          "amount": 1,
+          "operation": "add_value"
+        }
+      ]
+    },
+    {
+      "id": "titan_vessel",
+      "name": "Titan Vessel",
+      "description": "+6 max health and 20% knockback resistance.",
+      "branch": "vessel",
+      "cost": 2,
+      "x": 0,
+      "y": 4,
+      "requires": [
+        "hale_vessel"
+      ],
+      "modifiers": [
+        {
+          "attribute": "minecraft:max_health",
+          "amount": 6,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "minecraft:knockback_resistance",
+          "amount": 0.2,
+          "operation": "add_value"
+        }
+      ]
+    },
+    {
+      "id": "enduring_vessel",
+      "name": "Enduring Vessel",
+      "description": "+4 max health and +2 armor toughness.",
+      "branch": "vessel",
+      "cost": 3,
+      "x": 1,
+      "y": 5,
+      "requires": [
+        "iron_vessel",
+        "titan_vessel"
+      ],
+      "modifiers": [
+        {
+          "attribute": "minecraft:max_health",
+          "amount": 4,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "minecraft:armor_toughness",
+          "amount": 2,
+          "operation": "add_value"
+        }
+      ]
+    },
+    {
+      "id": "deep_breath",
+      "name": "Deep Breath",
+      "description": "Recover 6 Tao a minute.",
+      "branch": "spirit",
+      "cost": 1,
+      "x": 3,
+      "y": 0,
+      "requires": [],
+      "perk": "tao_regen",
+      "amount": 6
+    },
+    {
+      "id": "wider_soul",
+      "name": "Wider Soul",
+      "description": "+25 maximum Tao.",
+      "branch": "spirit",
+      "cost": 1,
+      "x": 3,
+      "y": 1,
+      "requires": [
+        "deep_breath"
+      ],
+      "perk": "tao_max",
+      "amount": 25
+    },
+    {
+      "id": "tao_pulse",
+      "name": "Tao Pulse",
+      "description": "Unlocks Tao Pulse: a wave of Tao that hurts and repels everything near you.",
+      "branch": "spirit",
+      "cost": 2,
+      "x": 2,
+      "y": 2,
+      "requires": [
+        "wider_soul"
+      ],
+      "ability": "tao_pulse"
+    },
+    {
+      "id": "second_wind",
+      "name": "Second Wind",
+      "description": "Unlocks Second Wind: Tao refills your Stamina.",
+      "branch": "spirit",
+      "cost": 2,
+      "x": 4,
+      "y": 2,
+      "requires": [
+        "wider_soul"
+      ],
+      "ability": "second_wind"
+    },
+    {
+      "id": "deeper_soul",
+      "name": "Deeper Soul",
+      "description": "+50 maximum Tao.",
+      "branch": "spirit",
+      "cost": 2,
+      "x": 3,
+      "y": 3,
+      "requires": [
+        "wider_soul"
+      ],
+      "perk": "tao_max",
+      "amount": 50
+    },
+    {
+      "id": "still_flow",
+      "name": "Still Flow",
+      "description": "Recover 12 more Tao a minute.",
+      "branch": "spirit",
+      "cost": 2,
+      "x": 3,
+      "y": 4,
+      "requires": [
+        "deeper_soul"
+      ],
+      "perk": "tao_regen",
+      "amount": 12
+    },
+    {
+      "id": "vast_soul",
+      "name": "Vast Soul",
+      "description": "+100 maximum Tao.",
+      "branch": "spirit",
+      "cost": 3,
+      "x": 3,
+      "y": 5,
+      "requires": [
+        "still_flow"
+      ],
+      "perk": "tao_max",
+      "amount": 100
+    },
+    {
+      "id": "light_step",
+      "name": "Light Step",
+      "description": "+5% movement speed.",
+      "branch": "flow",
+      "cost": 1,
+      "x": 6,
+      "y": 0,
+      "requires": [],
+      "modifiers": [
+        {
+          "attribute": "minecraft:movement_speed",
+          "amount": 0.05,
+          "operation": "add_multiplied_base"
+        }
+      ]
+    },
+    {
+      "id": "keen_edge",
+      "name": "Keen Edge",
+      "description": "+1 melee damage.",
+      "branch": "flow",
+      "cost": 1,
+      "x": 5,
+      "y": 0,
+      "requires": [],
+      "modifiers": [
+        {
+          "attribute": "minecraft:attack_damage",
+          "amount": 1,
+          "operation": "add_value"
+        }
+      ]
+    },
+    {
+      "id": "quick_hands",
+      "name": "Quick Hands",
+      "description": "+0.3 attack speed.",
+      "branch": "flow",
+      "cost": 1,
+      "x": 5,
+      "y": 1,
+      "requires": [
+        "keen_edge"
+      ],
+      "modifiers": [
+        {
+          "attribute": "minecraft:attack_speed",
+          "amount": 0.3,
+          "operation": "add_value"
+        }
+      ]
+    },
+    {
+      "id": "fleet",
+      "name": "Fleet",
+      "description": "+5% movement speed.",
+      "branch": "flow",
+      "cost": 1,
+      "x": 6,
+      "y": 1,
+      "requires": [
+        "light_step"
+      ],
+      "modifiers": [
+        {
+          "attribute": "minecraft:movement_speed",
+          "amount": 0.05,
+          "operation": "add_multiplied_base"
+        }
+      ]
+    },
+    {
+      "id": "keen_eye",
+      "name": "Keen Eye",
+      "description": "+5% critical hit chance.",
+      "branch": "flow",
+      "cost": 2,
+      "x": 5,
+      "y": 2,
+      "requires": [
+        "quick_hands"
+      ],
+      "modifiers": [
+        {
+          "attribute": "eternia:crit_chance",
+          "amount": 5,
+          "operation": "add_value"
+        }
+      ]
+    },
+    {
+      "id": "slip",
+      "name": "Slip",
+      "description": "+5% chance to dodge a hit.",
+      "branch": "flow",
+      "cost": 2,
+      "x": 6,
+      "y": 2,
+      "requires": [
+        "fleet"
+      ],
+      "modifiers": [
+        {
+          "attribute": "eternia:dodge",
+          "amount": 5,
+          "operation": "add_value"
+        }
+      ]
+    },
+    {
+      "id": "killing_edge",
+      "name": "Killing Edge",
+      "description": "+5% critical hit chance and stronger critical hits.",
+      "branch": "flow",
+      "cost": 2,
+      "x": 5,
+      "y": 3,
+      "requires": [
+        "keen_eye"
+      ],
+      "modifiers": [
+        {
+          "attribute": "eternia:crit_chance",
+          "amount": 5,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "eternia:crit_damage",
+          "amount": 0.25,
+          "operation": "add_value"
+        }
+      ]
+    },
+    {
+      "id": "phantom",
+      "name": "Phantom",
+      "description": "+5% chance to dodge a hit.",
+      "branch": "flow",
+      "cost": 2,
+      "x": 6,
+      "y": 3,
+      "requires": [
+        "slip"
+      ],
+      "modifiers": [
+        {
+          "attribute": "eternia:dodge",
+          "amount": 5,
+          "operation": "add_value"
+        }
+      ]
+    },
+    {
+      "id": "battle_flow",
+      "name": "Battle Flow",
+      "description": "+2 melee damage and +0.2 attack speed.",
+      "branch": "flow",
+      "cost": 3,
+      "x": 6,
+      "y": 4,
+      "requires": [
+        "killing_edge",
+        "phantom"
+      ],
+      "modifiers": [
+        {
+          "attribute": "minecraft:attack_damage",
+          "amount": 2,
+          "operation": "add_value"
+        },
+        {
+          "attribute": "minecraft:attack_speed",
+          "amount": 0.2,
+          "operation": "add_value"
+        }
+      ]
+    },
+    {
+      "id": "open_nth",
+      "name": "Open the Nth",
+      "description": "The end of the soul tree. Your Word answers you: its powers open, and the Nth beyond.",
+      "branch": "crown",
+      "cost": 3,
+      "x": 3,
+      "y": 6,
+      "requires": [
+        "vast_soul",
+        "enduring_vessel",
+        "battle_flow"
+      ],
+      "perk": "open_nth",
+      "amount": 1
+    }
+  ]
+}

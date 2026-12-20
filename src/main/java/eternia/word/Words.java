@@ -19,6 +19,15 @@ public final class Words {
     /** Maximum Tao needed to awaken each stage. PROVISIONAL BALANCE (souls start at 200). Canon #43: these are NOT True Soul or ascension; True Soul is late game. */
     public static final int TRUE_SOUL = 350, ENLIGHTENED = 1500;
     public static final String[] STAGES = {"Hidden", "Awakened", "Attuned"};
+    /** Maximum Tao (after the Systemus seal lifts) at which the holder learns their Word (Noxys, 20 Dec 2026). */
+    public static final int REVEAL = 100;
+
+    /** True once the soul tree's crown (Open the Nth) is learned: only then does the Word answer. */
+    public static boolean nthOpen(ServerPlayer p) { return eternia.progress.TreeData.perk(eternia.artisans.PlayerPoints.soulNodes(p), "open_nth") > 0; }
+    /** True once the holder knows what their Word is. */
+    public static boolean known(ServerPlayer p) { return !eternia.artisans.PlayerPoints.sealed(p) && eternia.artisans.PlayerPoints.soulPeak(p) >= REVEAL; }
+    /** Usable stage: 0 until the Nth opens, then 1 (Awakened), and 2 (Attuned) once the soul holds ENLIGHTENED Tao. */
+    public static int stage(ServerPlayer p) { return !nthOpen(p) ? 0 : PlayerWord.capacity(p) >= ENLIGHTENED ? 2 : 1; }
 
     /** Per player: recharge end and length for each of the Word's abilities, by index. */
     private static final Map<UUID, Map<Integer, long[]>> COOLDOWN = new HashMap<>();
@@ -34,9 +43,14 @@ public final class Words {
 
     /** Called about once a second per player: awakens the Word when the soul has grown enough. */
     public static void check(ServerPlayer p) {
-        int cap = PlayerWord.capacity(p), stage = PlayerWord.stage(p);
-        int earned = cap >= ENLIGHTENED ? 2 : cap >= TRUE_SOUL ? 1 : 0;
-        if (earned > stage && PlayerWord.raise(p, earned)) {
+        if (known(p) && PlayerWord.markKnown(p)) {
+            p.sendSystemMessage(Component.literal("Your soul has grown enough to know itself. Your Word is " + PlayerWord.key(p) + ": "
+                + PlayerWord.meaning(PlayerWord.key(p))).withColor(0xffeac27c));
+            p.sendSystemMessage(Component.literal("It does not answer you yet. Finish the soul tree to open the Nth.").withColor(0xff8a9aa6));
+            p.level().playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1f, 1.4f);
+        }
+        int earned = stage(p), stored = PlayerWord.stage(p);
+        if (earned > stored && PlayerWord.raise(p, earned)) {
             String word = PlayerWord.key(p);
             var power = WordPowers.ALL.get(word);
             String gained = power == null ? "" : String.join(", ", power.expressions().stream().filter(x -> x.stage() == earned).map(WordPower.Expression::name).toList());
@@ -51,7 +65,7 @@ public final class Words {
     public static WordPower.Expression selected(ServerPlayer p) {
         var power = WordPowers.ALL.get(PlayerWord.key(p));
         if (power == null) return null;
-        var list = power.usable(PlayerWord.stage(p));
+        var list = power.usable(stage(p));
         if (list.isEmpty()) return null;
         int i = Math.floorMod(SELECTED.getOrDefault(p.getUUID(), 0), list.size());
         return list.get(i);
@@ -61,10 +75,10 @@ public final class Words {
 
     /** Switches the Word key to the next unlocked ability. */
     public static void next(ServerPlayer p) {
-        if (PlayerWord.stage(p) == 0) return;
+        if (stage(p) == 0) return;
         var power = WordPowers.ALL.get(PlayerWord.key(p));
         if (power == null) return;
-        int n = power.usable(PlayerWord.stage(p)).size();
+        int n = power.usable(stage(p)).size();
         if (n == 0) return;
         SELECTED.put(p.getUUID(), Math.floorMod(SELECTED.getOrDefault(p.getUUID(), 0) + 1, n));
         var x = selected(p);
@@ -74,8 +88,11 @@ public final class Words {
     /** Speaks the Word: uses the selected ability if awakened, affordable and recharged. */
     public static void speak(ServerPlayer p) {
         if (p.isSpectator() || !p.isAlive()) return;
-        int stage = PlayerWord.stage(p);
-        if (stage == 0) { p.sendOverlayMessage(Component.literal("Your Word has not awakened yet (" + PlayerWord.capacity(p) + " / " + TRUE_SOUL + " Tao)")); return; }
+        int stage = stage(p);
+        if (stage == 0) {
+            p.sendOverlayMessage(Component.literal(known(p) ? "Your Word does not answer yet: finish the soul tree to open the Nth" : "You do not know your Word yet"));
+            return;
+        }
         var x = selected(p);
         if (x == null) { p.sendOverlayMessage(Component.literal("Your Word has no power yet")); return; }
         int idx = index(p, x);
@@ -96,7 +113,7 @@ public final class Words {
     public static int cost(WordPower.Expression x, int stage) { return stage >= 2 && x.stage() < 2 ? x.cost() * 3 / 2 : x.cost(); }
 
     /** For the client: word ("" while latent), stage, recharge left and total (ticks) of the selected ability. */
-    public static String revealed(ServerPlayer p) { return PlayerWord.stage(p) > 0 ? PlayerWord.key(p) : ""; }
+    public static String revealed(ServerPlayer p) { return known(p) ? PlayerWord.key(p) : ""; }
     public static int[] cooldown(ServerPlayer p) {
         var x = selected(p);
         var mine = COOLDOWN.get(p.getUUID());

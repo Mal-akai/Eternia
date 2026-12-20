@@ -18,6 +18,8 @@ final class CharacterScreen extends Screen {
     }
     static final int W=358,H=230, CREAM=0xffeee6cd,GOLD=0xffeac27c,SKY=0xff77e1d4,MUTED=0xff9aaebc,EDGE=0xff365466,PANEL=0xff101f2c;
     static final String[] TABS={"Anatomy","Skill tree","Resistances","Stats"};
+    /** Tabs shown (#45: the inner skill tree is retired; one perk tree, the Soul Tree, lives in the Codex). */
+    static final int[] SHOWN={0,2,3};
     // Front view, so the character's right side appears on the viewer's left.
     static final int[][][] SHAPES={
         {{63,59},{71,54},{84,54},{92,60},{94,72},{89,82},{84,86},{71,86},{65,81},{61,72}},
@@ -32,7 +34,7 @@ final class CharacterScreen extends Screen {
     final boolean[] grants=new boolean[xp.length];
     CharacterScreen(Signal s){
         super(Component.literal("Eternia • Character"));
-        tab=Math.clamp(s.token(),0,3);baseBody=body=s.tier();cap=s.step();baseSkills=skills=s.misses();baseCircuits=circuits=s.score();word=s.x();initialTao=s.y();initialAmbient=s.details();
+        tab=Math.clamp(s.token(),0,3);if(tab==1)tab=0;baseBody=body=s.tier();cap=s.step();baseSkills=skills=s.misses();baseCircuits=circuits=s.score();word=s.x();initialTao=s.y();initialAmbient=s.details();
     }
     static void receive(Signal s){
         var mc=Minecraft.getInstance();
@@ -90,7 +92,7 @@ final class CharacterScreen extends Screen {
         label(g,"E T E R N I A",10,9,GOLD);
         label(g,"TAO "+(RuneScreen.max>0?RuneScreen.tao:initialTao)+"/"+max(),109,9,CREAM);
         String free=points()+" ranks "+(monarch()?" • "+workerBudget()+" W":" • Native");label(g,free,W-10-font.width(free),9,SKY);
-        for(int i=0;i<4;i++)button(g,10+i*84,24,83,18,TABS[i],true,tab==i,mx,my);
+        for(int j=0;j<SHOWN.length;j++)button(g,10+j*84,24,83,18,TABS[SHOWN[j]],true,tab==SHOWN[j],mx,my);
         if(tab==0)anatomy(g,mx,my);else if(tab==1)tree(g,mx,my);else if(tab==2)resist(g,mx,my);else stats(g);
         g.fill(10,204,348,205,EDGE);
         if(tab==2){
@@ -166,7 +168,7 @@ final class CharacterScreen extends Screen {
         var attrs=java.util.List.of(a,net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH,
             net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE,net.minecraft.world.entity.ai.attributes.Attributes.ARMOR,
             net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE,net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_BREAK_SPEED,
-            net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_KNOCKBACK);
+            net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED);
         label(g,"Stamina "+RuneScreen.stamina+"/"+RuneScreen.staminaMax+"   •   Mana "+RuneScreen.mana+"/"+RuneScreen.manaMax,10,48,GOLD);
         for(int i=0;i<attrs.size();i++){
             int x=10+(i/4)*173,y=62+(i%4)*26;
@@ -202,7 +204,7 @@ final class CharacterScreen extends Screen {
     @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event,boolean doubleClick){double originalX=event.x(),originalY=event.y();int b=event.button();
         if(b!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT)return super.mouseClicked(event,doubleClick);
         double x=(originalX-ox())/scale(),y=(originalY-oy())/scale();
-        for(int i=0;i<4;i++)if(box(x,y,10+i*84,24,83,18)){tab=i;return true;}
+        for(int j=0;j<SHOWN.length;j++)if(box(x,y,10+j*84,24,83,18)){tab=SHOWN[j];return true;}
         if(tab!=2&&box(x,y,185,209,77,16)){body=baseBody;skills=baseSkills;circuits=baseCircuits;return true;}
         if(tab!=2&&box(x,y,267,209,81,16)){
             if(dirty())net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Signal(39,tab,body,skills,circuits,0,0,0));return true;

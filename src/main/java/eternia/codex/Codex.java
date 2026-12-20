@@ -15,7 +15,7 @@ import net.minecraft.network.chat.Component;
  */
 public final class Codex extends Screen implements CharacterPanel.Host {
     public static final int CHARACTER = 0, ARTS = 1, SOUL = 2, BESTIARY = 3, GUIDE = 4, WORLD = 5;
-    static final String[] NAMES = {"Character", "Arts", "Soul", "Bestiary", "Guide", "World"};
+    static final String[] NAMES = {"Character", "Soul Tree", "Soul", "Bestiary", "Guide", "World"};
     static final String[] GLYPHS = {"♙", "✦", "☯", "❦", "✎", "◎"};
     static final String[] HINTS = {"Body, stats and resistances", "Techniques, spells and expressions", "Tao, Word and path",
         "Creatures and field notes", "How Eternia works", "Realms and dungeons (coming)"};

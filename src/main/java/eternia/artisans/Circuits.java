@@ -8,7 +8,8 @@ final class Circuits {
     static final String[] DOMAIN={"Mental","Aura","Offensive","Support","Mobility","Defensive"};
     static final String[] EFFECT={"+10% light spell duration","+1 intake/s per 10 circuits","+1 block emission range","+10% water spell duration","+10% air spell duration","+10% earth spell duration"};
     static final String[] MASTERY={"Ethereal Mind","Overaura Resonance","Mindfield Overflow","Spellblade Surge","Kinetic Casting","Aegis Core"};
-    static final int[][] PHYSICAL={{6},{3,4},{2,5,7},{2,5,7},{0,1},{0,1}};
+    // Head, torso, right arm, left arm, right leg, left leg: no two limbs share a stat (Noxys, 20 Dec 2026; #45).
+    static final int[][] PHYSICAL={{6},{4,5},{2,7},{3},{0},{1}};
     static int cap(int i){return i==0?10:6;}
     static int rank(int mask,int i){return (mask>>>(4*i))&15;}
     static int used(int mask){int n=0;for(int i=0;i<6;i++)n+=rank(mask,i);return n;}
