@@ -42,6 +42,11 @@ public final class SpecPowers {
     private SpecPowers() {}
     /** Words whose Systemus gifts are physical (paid with Stamina), from the data. */
     public static final Set<String> PHYSICAL = new HashSet<>();
+    /** Aristotle's files first, then Claude's generated ones (a Word or skill id already loaded keeps the first). */
+    static final String[] KIT_FILES = {"/eternia/registry/word_kits.json", "/eternia/registry/word_kits_claude.json"};
+    static final String[] SKILL_FILES = {"/eternia/registry/universal_skills.json", "/eternia/registry/universal_skills_claude.json"};
+
+    public static JsonObject readPublic(String path) { return read(path); }
 
     static JsonObject read(String path) {
         try (var in = SpecPowers.class.getResourceAsStream(path)) {
@@ -52,8 +57,7 @@ public final class SpecPowers {
 
     /** Adds every data Word kit to {@link WordPowers#ALL}; a Word already written in Java keeps its Java kit. */
     static void load() {
-        var root = read("/eternia/registry/word_kits.json");
-        for (var entry : root.entrySet()) {
+        for (String file : KIT_FILES) for (var entry : read(file).entrySet()) {
             String word = entry.getKey();
             if (WordPowers.ALL.containsKey(word)) continue;
             var kit = entry.getValue().getAsJsonObject();
@@ -165,8 +169,12 @@ public final class SpecPowers {
     /** Every data Universal Skill as (id, json). */
     public static List<JsonObject> universal() {
         var out = new ArrayList<JsonObject>();
-        var root = read("/eternia/registry/universal_skills.json");
-        if (root.has("skills")) for (var el : root.getAsJsonArray("skills")) out.add(el.getAsJsonObject());
+        var seen = new HashSet<String>();
+        for (String file : SKILL_FILES) {
+            var root = read(file);
+            if (root.has("skills")) for (var el : root.getAsJsonArray("skills"))
+                if (seen.add(el.getAsJsonObject().get("id").getAsString())) out.add(el.getAsJsonObject());
+        }
         return out;
     }
 
@@ -174,7 +182,7 @@ public final class SpecPowers {
     public static String test() {
         int abilities = 0; var bad = new ArrayList<String>();
         var all = new ArrayList<JsonObject>(universal());
-        for (var e : read("/eternia/registry/word_kits.json").entrySet())
+        for (String file : KIT_FILES) for (var e : read(file).entrySet())
             for (var a : e.getValue().getAsJsonObject().getAsJsonArray("abilities")) all.add(a.getAsJsonObject());
         for (var a : all) {
             abilities++;

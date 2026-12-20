@@ -30,6 +30,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * never trusted from the client.
  */
 public final class Progress {
+    static int LOG_PACKAGES;
     private Progress() {}
     public static final int SLOTS = 5, PRESETS = 3;
 
@@ -46,6 +47,7 @@ public final class Progress {
         eternia.creation.WhiteRoom.BLOCKS.register(bus);
         Sanctum.register();
         Awakened.register();
+        LOG_PACKAGES = Packages.ALL.size();
         eternia.creation.Creation.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Progress::network);
@@ -147,6 +149,7 @@ public final class Progress {
         for (String k : PlayerPoints.skills(p)) if (Abilities.ALL.containsKey(k)) out.add(k);
         String gift = PlayerPoints.journal(p).getStringOr("gift", "");
         if (Abilities.ALL.containsKey(gift)) out.add(gift);
+        for (String k : Packages.skills(p)) if (!out.contains(k)) out.add(k);
         if (!PlayerPoints.sealed(p) && PlayerPoints.soulPeak(p) >= 100) out.add("tao_sight");
         return out;
     }
@@ -225,6 +228,7 @@ public final class Progress {
         mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
         AbilityVfx.play(p, ability.id());
         castVfx(p, ability);
+        Packages.used(p, ability.id());
     }
 
     /** Big themed cast effects (#49; Noxys wants them flashy). A gift takes the look of its Word's element. */

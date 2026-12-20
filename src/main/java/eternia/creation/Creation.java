@@ -65,9 +65,8 @@ public final class Creation {
     }
 
     public static void open(ServerPlayer p) {
-        var kit = eternia.word.WordPowers.ALL.get(PlayerWord.key(p));
         var names = new ArrayList<String>(); var desc = new ArrayList<String>();
-        if (kit != null) for (var x : kit.expressions()) { names.add(x.name()); desc.add(x.description()); }
+        for (var pk : eternia.progress.Packages.offers(p)) { names.add(pk.name()); desc.add(pk.description()); }
         PacketDistributor.sendToPlayer(p, new CreationOpen(names, desc, rerollsLeft(p)));
     }
 
@@ -92,11 +91,13 @@ public final class Creation {
     /** Makes the character: validates the choices, saves them once, and gives the background's gifts. */
     public static boolean complete(ServerPlayer p, int ability, String backgroundId) {
         if (!pending(p)) return false;
-        var kit = eternia.word.WordPowers.ALL.get(PlayerWord.key(p));
+        var offers = eternia.progress.Packages.offers(p);
         var bg = BACKGROUNDS.stream().filter(b -> b.id().equals(backgroundId)).findFirst().orElse(null);
-        if (kit == null || bg == null || ability < 0 || ability >= kit.expressions().size()) return false;
+        if (bg == null || ability < 0 || ability >= offers.size()) return false;
+        var pack = offers.get(ability);
         var d = PlayerPoints.journal(p);
-        String gift = eternia.progress.Abilities.giftId(kit.word(), ability);
+        String gift = pack.skills().get(0).cast();
+        eternia.progress.Packages.choose(p, pack);
         d.putBoolean("created", true);
         d.putString("race", "human");
         d.putString("background", bg.id());
@@ -110,7 +111,7 @@ public final class Creation {
         OPEN.remove(p.getUUID());
         if (WhiteRoom.in(p)) WhiteRoom.back(p);
         eternia.progress.Progress.sync(p);
-        String power = kit.expressions().get(ability).name();
+        String power = pack.name() + " (starting with " + pack.skills().get(0).name() + "; its other skills unlock as you use it)";
         p.sendSystemMessage(Component.literal("SYSTEMUS • Your wishes are granted. Human, " + bg.name() + ", and the gift of " + power + ".").withColor(0xffce71));
         p.sendSystemMessage(Component.literal("Your gift sits on a key beside the hotbar. Press J for the Codex: its Guide explains how to grow.").withColor(0xff8a9aa6));
         return true;

@@ -389,8 +389,14 @@ u('spell_feather_fall', 'Feather Fall', 'Fall like a feather.', 'mana', 8, 10, '
 u('spell_poison_cloud', 'Poison Mist', 'A toxic mist around you.', 'mana', 30, 15, 'area', 'NATURE', [['effect', POI, 6, 1]], mana=40, radius=6)
 u('spell_soul_drain', 'Soul Drain', 'Drain life from your target.', 'mana', 30, 10, 'aimed', 'DARK', [['damage', 6, 'DARKNESS'], ['selfheal', 4]], mana=60)
 
-json.dump(K, open(os.path.join(OUT, 'word_kits.json'), 'w'), indent=1)
-json.dump({'skills': U}, open(os.path.join(OUT, 'universal_skills.json'), 'w'), indent=1)
+# Aristotle's hand-written files win: skip anything he already wrote.
+HIS_K = json.load(open(os.path.join(OUT, 'word_kits.json')))
+HIS_U = {x['id'] for x in json.load(open(os.path.join(OUT, 'universal_skills.json')))['skills']}
+for w in list(K):
+    if w in HIS_K: del K[w]
+U = [x for x in U if x['id'] not in HIS_U]
+json.dump(K, open(os.path.join(OUT, 'word_kits_claude.json'), 'w'), indent=1)
+json.dump({'skills': U}, open(os.path.join(OUT, 'universal_skills_claude.json'), 'w'), indent=1)
 
 # words.json: make the kits rollable (special / legendary Words stay unrollable) and add the new verbs.
 LEGEND = {'LIMITLESS', 'ERASE', 'CHRONATE', 'REVERSE', 'INVERSE', 'ACTUALIZE', 'SIMULATE', 'CREATE', 'DESTROY', 'SPACE', 'MOMENT',

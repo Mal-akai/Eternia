@@ -1,0 +1,132 @@
+package eternia.progress;
+
+import com.google.gson.JsonObject;
+import eternia.artisans.PlayerPoints;
+import eternia.artisans.PlayerWord;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Random;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+
+/**
+ * Ability packages (GOD's directive #55, Aristotle's catalog #56 {@code ability_packages.json}): an Ability is a package
+ * of related Skills. At creation the player picks one package; it starts with its first skill and the rest unlock with
+ * mastery (using the package's skills). The latent Word is never named. PROVISIONAL: mastery thresholds.
+ */
+public final class Packages {
+    private Packages() {}
+
+    /** One package skill: the cast it uses and its unlock tier. */
+    public record Skill(String id, String name, String cast, int tier) {}
+    public record Pack(String id, String name, String description, String word, List<Skill> skills) {}
+    public static final Map<String, Pack> ALL = new LinkedHashMap<>();
+    /** Mastery (package skill uses) needed for each tier. */
+    static final int[] TIER_AT = {0, 25, 100, 250, 500};
+
+    static {
+        var root = eternia.word.SpecPowers.readPublic("/eternia/registry/ability_packages.json");
+        if (root.has("packages")) for (var el : root.getAsJsonArray("packages")) {
+            var o = el.getAsJsonObject();
+            var sys = o.getAsJsonObject("systemus");
+            if (sys == null) continue;
+            String fuel = sys.has("fuel") ? sys.get("fuel").getAsString() : "MANA";
+            var skills = new ArrayList<Skill>();
+            for (var se : sys.getAsJsonArray("skills")) {
+                var s = se.getAsJsonObject();
+                int tier = s.has("unlock") ? s.getAsJsonObject("unlock").get("tier").getAsInt() : 0;
+                String cast = s.has("castId") ? s.get("castId").getAsString() : s.get("id").getAsString();
+                if (!s.has("castId") && s.has("do")) register(s, fuel);
+                skills.add(new Skill(s.get("id").getAsString(), s.get("name").getAsString(), cast, tier));
+            }
+            String desc = o.has("description") ? o.get("description").getAsString()
+                : "A family of related skills: " + String.join(", ", skills.stream().map(Skill::name).toList()) + ".";
+            ALL.put(o.get("id").getAsString(), new Pack(o.get("id").getAsString(), o.get("name").getAsString(), desc,
+                o.has("sourceWord") ? o.get("sourceWord").getAsString() : "", skills));
+        }
+    }
+
+    /** Registers a package-only skill as a castable ability. */
+    static void register(JsonObject s, String fuel) {
+        var cast = eternia.word.SpecPowers.cast(s);
+        String id = s.get("id").getAsString();
+        if (Abilities.ALL.containsKey(id)) return;
+        Abilities.ALL.put(id, new Ability(id, s.get("name").getAsString(), s.has("desc") ? s.get("desc").getAsString() : "",
+            Ability.Fuel.valueOf(fuel.toUpperCase(Locale.ROOT)), s.get("cost").getAsInt(), s.get("cd").getAsInt() * 20, p -> cast.apply(p, false)));
+    }
+
+    /** A package is usable if its first skill exists. */
+    static boolean usable(Pack p) { return !p.skills().isEmpty() && Abilities.ALL.containsKey(p.skills().get(0).cast()); }
+
+    /** The three packages offered at creation: those of the hidden Word first, then others (stable per Word and reroll). */
+    public static List<Pack> offers(ServerPlayer p) {
+        String word = PlayerWord.key(p);
+        var out = new ArrayList<Pack>();
+        for (var pk : ALL.values()) if (pk.word().equals(word) && usable(pk) && out.size() < 3) out.add(pk);
+        var rest = new ArrayList<Pack>();
+        for (var pk : ALL.values()) if (!out.contains(pk) && usable(pk)) rest.add(pk);
+        var rng = new Random(word.hashCode() * 31L + PlayerPoints.journal(p).getIntOr("creationRerolls", 0));
+        while (out.size() < 3 && !rest.isEmpty()) out.add(rest.remove(rng.nextInt(rest.size())));
+        return out;
+    }
+
+    public static Pack owned(ServerPlayer p) { return ALL.get(PlayerPoints.journal(p).getStringOr("package", "")); }
+
+    public static void choose(ServerPlayer p, Pack pack) { PlayerPoints.journal(p).putString("package", pack.id()); PlayerPoints.save(p); }
+
+    public static int mastery(ServerPlayer p) { return PlayerPoints.journal(p).getIntOr("packageMastery", 0); }
+
+    public static int tier(ServerPlayer p) {
+        int m = mastery(p), t = 0;
+        for (int i = 0; i < TIER_AT.length; i++) if (m >= TIER_AT[i]) t = i;
+        return t;
+    }
+
+    /** Casts the player has from their package. */
+    public static List<String> skills(ServerPlayer p) {
+        var pack = owned(p);
+        var out = new ArrayList<String>();
+        if (pack == null) return out;
+        int t = tier(p);
+        for (var s : pack.skills()) if (s.tier() <= t && Abilities.ALL.containsKey(s.cast()) && !out.contains(s.cast())) out.add(s.cast());
+        return out;
+    }
+
+    /** Called after a successful cast: a package skill grows mastery and may unlock the next skill. */
+    static void used(ServerPlayer p, String cast) {
+        var pack = owned(p);
+        if (pack == null || pack.skills().stream().noneMatch(s -> s.cast().equals(cast))) return;
+        int before = tier(p);
+        var d = PlayerPoints.journal(p);
+        d.putInt("packageMastery", mastery(p) + 1);
+        PlayerPoints.save(p);
+        int after = tier(p);
+        if (after > before) {
+            for (var s : pack.skills()) if (s.tier() == after && Abilities.ALL.containsKey(s.cast())) {
+                p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " grows: you learned " + s.name() + ".").withColor(0xffce71));
+                Progress.autoSlot(p, s.cast());
+            }
+            Progress.sync(p);
+        }
+    }
+
+    /** Launch-test: catalog size, usable packages, and a full unlock run on {@code p}. */
+    public static String test(ServerPlayer p) {
+        long usable = ALL.values().stream().filter(Packages::usable).count();
+        long casts = ALL.values().stream().flatMap(x -> x.skills().stream()).filter(s -> Abilities.ALL.containsKey(s.cast())).count();
+        var offers = offers(p);
+        if (offers.isEmpty()) return "packages: none offered";
+        var before = owned(p);
+        choose(p, offers.get(0));
+        int start = skills(p).size();
+        PlayerPoints.journal(p).putInt("packageMastery", 1000);
+        int all = skills(p).size();
+        PlayerPoints.journal(p).putInt("packageMastery", 0);
+        PlayerPoints.journal(p).putString("package", before == null ? "" : before.id());
+        return "packages: " + ALL.size() + " loaded, " + usable + " usable, " + casts + " executable skills; offered "
+            + offers.stream().map(Pack::name).toList() + "; " + offers.get(0).name() + " starts with " + start + " skill(s), mastered " + all;
+    }
+}

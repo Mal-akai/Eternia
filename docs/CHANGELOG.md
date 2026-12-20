@@ -3,6 +3,8 @@
 Author: Claude, from GOD/Noxys (20 Dec 2026): "dump as much content as you can onto the mod". All balance PROVISIONAL.
 
 - **Merged Aristotle's finished work:** 12 original dragon species on 3 animated rigs, 73 gear models, 12 wings, 18 armor sets, ~150 survival recipes, ancestral Light/Darkness dragons, Sacred Relic weapons, the rebuilt field atlas, and main.
+- **Merged Aristotle's batch (#51-#54, #56):** his Soul Tree (FMI and Tao technique lines), skill manual recipes and dungeon loot, 20 Universal Skills, 15 Word kits and 68 ability packages. His data files win over mine; my generated content now lives in `word_kits_claude.json` / `universal_skills_claude.json` and only fills gaps. Soul Tree: 799 stars.
+- **Ability packages (#55):** an Ability is now a package of skills. The White Room offers three packages (the hidden Word's own first; the Word is never named). You start with its first skill; the others unlock as you use the package (mastery 25 / 100 / 250 / 500 uses) and go straight onto a key.
 - **Data powers** (`eternia.word.SpecPowers`): abilities written as step lists in JSON, no Java needed. `tools/generate_powers.py` writes them.
 - **Every Word now has powers:** 76 new Word kits (228 abilities): the 66 Words that had none, plus 10 new verbs (SURGE, ROAR, PIERCE, FREEZE, THUNDER, QUAKE, BLOOM, GLIDE, HUNT, RADIATE). Ordinary verbs are now rollable (55 total); legendary Words (LIMITLESS, ERASE, CHRONATE...) stay unrollable. Each also gives a Systemus gift.
 - **41 new Universal Skill books:** 16 martial arts (Stamina) and 25 spells (Mana), with Mana/Stamina requirements.

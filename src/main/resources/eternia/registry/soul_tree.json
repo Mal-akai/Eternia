@@ -4903,7 +4903,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 1,
-   "x": 20,
+   "x": 42,
    "y": 0,
    "requires": [],
    "modifiers": [
@@ -4920,7 +4920,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 1,
-   "x": 20,
+   "x": 42,
    "y": 1,
    "requires": [
     "vessel_vigor_1"
@@ -4939,7 +4939,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 1,
-   "x": 20,
+   "x": 42,
    "y": 2,
    "requires": [
     "vessel_vigor_2"
@@ -4958,7 +4958,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 1,
-   "x": 20,
+   "x": 42,
    "y": 3,
    "requires": [
     "vessel_vigor_3"
@@ -4977,7 +4977,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 1,
-   "x": 20,
+   "x": 42,
    "y": 4,
    "requires": [
     "vessel_vigor_4"
@@ -4996,7 +4996,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 1,
-   "x": 20,
+   "x": 42,
    "y": 5,
    "requires": [
     "vessel_vigor_5"
@@ -5015,7 +5015,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 1,
-   "x": 20,
+   "x": 42,
    "y": 6,
    "requires": [
     "vessel_vigor_6"
@@ -5034,7 +5034,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 1,
-   "x": 20,
+   "x": 42,
    "y": 7,
    "requires": [
     "vessel_vigor_7"
@@ -5053,7 +5053,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 1,
-   "x": 20,
+   "x": 42,
    "y": 8,
    "requires": [
     "vessel_vigor_8"
@@ -5072,7 +5072,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 1,
-   "x": 20,
+   "x": 42,
    "y": 9,
    "requires": [
     "vessel_vigor_9"
@@ -5091,7 +5091,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 10,
    "requires": [
     "vessel_vigor_10"
@@ -5111,7 +5111,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 11,
    "requires": [
     "vessel_vigor_11"
@@ -5131,7 +5131,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 12,
    "requires": [
     "vessel_vigor_12"
@@ -5151,7 +5151,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 13,
    "requires": [
     "vessel_vigor_13"
@@ -5171,7 +5171,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 14,
    "requires": [
     "vessel_vigor_14"
@@ -5191,7 +5191,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 15,
    "requires": [
     "vessel_vigor_15"
@@ -5211,7 +5211,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 16,
    "requires": [
     "vessel_vigor_16"
@@ -5231,7 +5231,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 17,
    "requires": [
     "vessel_vigor_17"
@@ -5251,7 +5251,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 18,
    "requires": [
     "vessel_vigor_18"
@@ -5271,7 +5271,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 19,
    "requires": [
     "vessel_vigor_19"
@@ -5291,7 +5291,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 20,
    "requires": [
     "vessel_vigor_20"
@@ -5311,7 +5311,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 21,
    "requires": [
     "vessel_vigor_21"
@@ -5331,7 +5331,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 22,
    "requires": [
     "vessel_vigor_22"
@@ -5351,7 +5351,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 23,
    "requires": [
     "vessel_vigor_23"
@@ -5371,7 +5371,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 24,
    "requires": [
     "vessel_vigor_24"
@@ -5391,7 +5391,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 25,
    "requires": [
     "vessel_vigor_25"
@@ -5411,7 +5411,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 26,
    "requires": [
     "vessel_vigor_26"
@@ -5431,7 +5431,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 27,
    "requires": [
     "vessel_vigor_27"
@@ -5451,7 +5451,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 28,
    "requires": [
     "vessel_vigor_28"
@@ -5471,7 +5471,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 2,
-   "x": 20,
+   "x": 42,
    "y": 29,
    "requires": [
     "vessel_vigor_29"
@@ -5491,7 +5491,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 3,
-   "x": 20,
+   "x": 42,
    "y": 30,
    "requires": [
     "vessel_vigor_30"
@@ -5511,7 +5511,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 3,
-   "x": 20,
+   "x": 42,
    "y": 31,
    "requires": [
     "vessel_vigor_31"
@@ -5531,7 +5531,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 3,
-   "x": 20,
+   "x": 42,
    "y": 32,
    "requires": [
     "vessel_vigor_32"
@@ -5551,7 +5551,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 3,
-   "x": 20,
+   "x": 42,
    "y": 33,
    "requires": [
     "vessel_vigor_33"
@@ -5571,7 +5571,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 3,
-   "x": 20,
+   "x": 42,
    "y": 34,
    "requires": [
     "vessel_vigor_34"
@@ -5591,7 +5591,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 3,
-   "x": 20,
+   "x": 42,
    "y": 35,
    "requires": [
     "vessel_vigor_35"
@@ -5611,7 +5611,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 3,
-   "x": 20,
+   "x": 42,
    "y": 36,
    "requires": [
     "vessel_vigor_36"
@@ -5631,7 +5631,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 3,
-   "x": 20,
+   "x": 42,
    "y": 37,
    "requires": [
     "vessel_vigor_37"
@@ -5651,7 +5651,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 3,
-   "x": 20,
+   "x": 42,
    "y": 38,
    "requires": [
     "vessel_vigor_38"
@@ -5671,7 +5671,7 @@
    "description": "+2 max health.",
    "branch": "vessel",
    "cost": 3,
-   "x": 20,
+   "x": 42,
    "y": 39,
    "requires": [
     "vessel_vigor_39"
@@ -5691,7 +5691,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 0,
    "requires": [],
    "modifiers": [
@@ -5708,7 +5708,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 1,
    "requires": [
     "vessel_stamina_1"
@@ -5727,7 +5727,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 2,
    "requires": [
     "vessel_stamina_2"
@@ -5746,7 +5746,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 3,
    "requires": [
     "vessel_stamina_3"
@@ -5765,7 +5765,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 4,
    "requires": [
     "vessel_stamina_4"
@@ -5784,7 +5784,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 5,
    "requires": [
     "vessel_stamina_5"
@@ -5803,7 +5803,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 6,
    "requires": [
     "vessel_stamina_6"
@@ -5822,7 +5822,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 7,
    "requires": [
     "vessel_stamina_7"
@@ -5841,7 +5841,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 8,
    "requires": [
     "vessel_stamina_8"
@@ -5860,7 +5860,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 9,
    "requires": [
     "vessel_stamina_9"
@@ -5879,7 +5879,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 10,
    "requires": [
     "vessel_stamina_10"
@@ -5899,7 +5899,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 11,
    "requires": [
     "vessel_stamina_11"
@@ -5919,7 +5919,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 12,
    "requires": [
     "vessel_stamina_12"
@@ -5939,7 +5939,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 13,
    "requires": [
     "vessel_stamina_13"
@@ -5959,7 +5959,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 14,
    "requires": [
     "vessel_stamina_14"
@@ -5979,7 +5979,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 15,
    "requires": [
     "vessel_stamina_15"
@@ -5999,7 +5999,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 16,
    "requires": [
     "vessel_stamina_16"
@@ -6019,7 +6019,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 17,
    "requires": [
     "vessel_stamina_17"
@@ -6039,7 +6039,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 18,
    "requires": [
     "vessel_stamina_18"
@@ -6059,7 +6059,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 1,
-   "x": 21,
+   "x": 43,
    "y": 19,
    "requires": [
     "vessel_stamina_19"
@@ -6079,7 +6079,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 2,
-   "x": 21,
+   "x": 43,
    "y": 20,
    "requires": [
     "vessel_stamina_20"
@@ -6099,7 +6099,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 2,
-   "x": 21,
+   "x": 43,
    "y": 21,
    "requires": [
     "vessel_stamina_21"
@@ -6119,7 +6119,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 2,
-   "x": 21,
+   "x": 43,
    "y": 22,
    "requires": [
     "vessel_stamina_22"
@@ -6139,7 +6139,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 2,
-   "x": 21,
+   "x": 43,
    "y": 23,
    "requires": [
     "vessel_stamina_23"
@@ -6159,7 +6159,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 2,
-   "x": 21,
+   "x": 43,
    "y": 24,
    "requires": [
     "vessel_stamina_24"
@@ -6179,7 +6179,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 2,
-   "x": 21,
+   "x": 43,
    "y": 25,
    "requires": [
     "vessel_stamina_25"
@@ -6199,7 +6199,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 2,
-   "x": 21,
+   "x": 43,
    "y": 26,
    "requires": [
     "vessel_stamina_26"
@@ -6219,7 +6219,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 2,
-   "x": 21,
+   "x": 43,
    "y": 27,
    "requires": [
     "vessel_stamina_27"
@@ -6239,7 +6239,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 2,
-   "x": 21,
+   "x": 43,
    "y": 28,
    "requires": [
     "vessel_stamina_28"
@@ -6259,7 +6259,7 @@
    "description": "+5 max Stamina.",
    "branch": "vessel",
    "cost": 2,
-   "x": 21,
+   "x": 43,
    "y": 29,
    "requires": [
     "vessel_stamina_29"
@@ -6279,7 +6279,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 0,
    "requires": [],
    "modifiers": [
@@ -6296,7 +6296,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 1,
    "requires": [
     "vessel_mana_1"
@@ -6315,7 +6315,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 2,
    "requires": [
     "vessel_mana_2"
@@ -6334,7 +6334,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 3,
    "requires": [
     "vessel_mana_3"
@@ -6353,7 +6353,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 4,
    "requires": [
     "vessel_mana_4"
@@ -6372,7 +6372,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 5,
    "requires": [
     "vessel_mana_5"
@@ -6391,7 +6391,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 6,
    "requires": [
     "vessel_mana_6"
@@ -6410,7 +6410,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 7,
    "requires": [
     "vessel_mana_7"
@@ -6429,7 +6429,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 8,
    "requires": [
     "vessel_mana_8"
@@ -6448,7 +6448,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 9,
    "requires": [
     "vessel_mana_9"
@@ -6467,7 +6467,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 10,
    "requires": [
     "vessel_mana_10"
@@ -6487,7 +6487,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 11,
    "requires": [
     "vessel_mana_11"
@@ -6507,7 +6507,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 12,
    "requires": [
     "vessel_mana_12"
@@ -6527,7 +6527,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 13,
    "requires": [
     "vessel_mana_13"
@@ -6547,7 +6547,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 14,
    "requires": [
     "vessel_mana_14"
@@ -6567,7 +6567,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 15,
    "requires": [
     "vessel_mana_15"
@@ -6587,7 +6587,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 16,
    "requires": [
     "vessel_mana_16"
@@ -6607,7 +6607,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 17,
    "requires": [
     "vessel_mana_17"
@@ -6627,7 +6627,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 18,
    "requires": [
     "vessel_mana_18"
@@ -6647,7 +6647,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 1,
-   "x": 22,
+   "x": 44,
    "y": 19,
    "requires": [
     "vessel_mana_19"
@@ -6667,7 +6667,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 2,
-   "x": 22,
+   "x": 44,
    "y": 20,
    "requires": [
     "vessel_mana_20"
@@ -6687,7 +6687,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 2,
-   "x": 22,
+   "x": 44,
    "y": 21,
    "requires": [
     "vessel_mana_21"
@@ -6707,7 +6707,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 2,
-   "x": 22,
+   "x": 44,
    "y": 22,
    "requires": [
     "vessel_mana_22"
@@ -6727,7 +6727,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 2,
-   "x": 22,
+   "x": 44,
    "y": 23,
    "requires": [
     "vessel_mana_23"
@@ -6747,7 +6747,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 2,
-   "x": 22,
+   "x": 44,
    "y": 24,
    "requires": [
     "vessel_mana_24"
@@ -6767,7 +6767,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 2,
-   "x": 22,
+   "x": 44,
    "y": 25,
    "requires": [
     "vessel_mana_25"
@@ -6787,7 +6787,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 2,
-   "x": 22,
+   "x": 44,
    "y": 26,
    "requires": [
     "vessel_mana_26"
@@ -6807,7 +6807,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 2,
-   "x": 22,
+   "x": 44,
    "y": 27,
    "requires": [
     "vessel_mana_27"
@@ -6827,7 +6827,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 2,
-   "x": 22,
+   "x": 44,
    "y": 28,
    "requires": [
     "vessel_mana_28"
@@ -6847,7 +6847,7 @@
    "description": "+5 max Mana.",
    "branch": "spirit",
    "cost": 2,
-   "x": 22,
+   "x": 44,
    "y": 29,
    "requires": [
     "vessel_mana_29"
@@ -6867,7 +6867,7 @@
    "description": "+1 oxygen.",
    "branch": "vessel",
    "cost": 1,
-   "x": 23,
+   "x": 45,
    "y": 0,
    "requires": [],
    "modifiers": [
@@ -6884,7 +6884,7 @@
    "description": "+1 oxygen.",
    "branch": "vessel",
    "cost": 1,
-   "x": 23,
+   "x": 45,
    "y": 1,
    "requires": [
     "vessel_breath_1"
@@ -6903,7 +6903,7 @@
    "description": "+1 oxygen.",
    "branch": "vessel",
    "cost": 1,
-   "x": 23,
+   "x": 45,
    "y": 2,
    "requires": [
     "vessel_breath_2"
@@ -6922,7 +6922,7 @@
    "description": "+1 oxygen.",
    "branch": "vessel",
    "cost": 1,
-   "x": 23,
+   "x": 45,
    "y": 3,
    "requires": [
     "vessel_breath_3"
@@ -6941,7 +6941,7 @@
    "description": "+1 oxygen.",
    "branch": "vessel",
    "cost": 1,
-   "x": 23,
+   "x": 45,
    "y": 4,
    "requires": [
     "vessel_breath_4"
@@ -6960,7 +6960,7 @@
    "description": "+1 oxygen.",
    "branch": "vessel",
    "cost": 1,
-   "x": 23,
+   "x": 45,
    "y": 5,
    "requires": [
     "vessel_breath_5"
@@ -6979,7 +6979,7 @@
    "description": "+1 oxygen.",
    "branch": "vessel",
    "cost": 1,
-   "x": 23,
+   "x": 45,
    "y": 6,
    "requires": [
     "vessel_breath_6"
@@ -6998,7 +6998,7 @@
    "description": "+1 oxygen.",
    "branch": "vessel",
    "cost": 1,
-   "x": 23,
+   "x": 45,
    "y": 7,
    "requires": [
     "vessel_breath_7"
@@ -7017,7 +7017,7 @@
    "description": "+1 oxygen.",
    "branch": "vessel",
    "cost": 1,
-   "x": 23,
+   "x": 45,
    "y": 8,
    "requires": [
     "vessel_breath_8"
@@ -7036,7 +7036,7 @@
    "description": "+1 oxygen.",
    "branch": "vessel",
    "cost": 1,
-   "x": 23,
+   "x": 45,
    "y": 9,
    "requires": [
     "vessel_breath_9"
@@ -7050,200 +7050,12 @@
    ]
   },
   {
-   "id": "vessel_fall_1",
-   "name": "Cat's Landing I",
-   "description": "+1 safe fall distance.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 24,
-   "y": 0,
-   "requires": [],
-   "modifiers": [
-    {
-     "attribute": "minecraft:safe_fall_distance",
-     "amount": 1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "vessel_fall_2",
-   "name": "Cat's Landing II",
-   "description": "+1 safe fall distance.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 24,
-   "y": 1,
-   "requires": [
-    "vessel_fall_1"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:safe_fall_distance",
-     "amount": 1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "vessel_fall_3",
-   "name": "Cat's Landing III",
-   "description": "+1 safe fall distance.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 24,
-   "y": 2,
-   "requires": [
-    "vessel_fall_2"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:safe_fall_distance",
-     "amount": 1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "vessel_fall_4",
-   "name": "Cat's Landing IV",
-   "description": "+1 safe fall distance.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 24,
-   "y": 3,
-   "requires": [
-    "vessel_fall_3"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:safe_fall_distance",
-     "amount": 1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "vessel_fall_5",
-   "name": "Cat's Landing V",
-   "description": "+1 safe fall distance.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 24,
-   "y": 4,
-   "requires": [
-    "vessel_fall_4"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:safe_fall_distance",
-     "amount": 1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "vessel_fall_6",
-   "name": "Cat's Landing VI",
-   "description": "+1 safe fall distance.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 24,
-   "y": 5,
-   "requires": [
-    "vessel_fall_5"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:safe_fall_distance",
-     "amount": 1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "vessel_fall_7",
-   "name": "Cat's Landing VII",
-   "description": "+1 safe fall distance.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 24,
-   "y": 6,
-   "requires": [
-    "vessel_fall_6"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:safe_fall_distance",
-     "amount": 1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "vessel_fall_8",
-   "name": "Cat's Landing VIII",
-   "description": "+1 safe fall distance.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 24,
-   "y": 7,
-   "requires": [
-    "vessel_fall_7"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:safe_fall_distance",
-     "amount": 1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "vessel_fall_9",
-   "name": "Cat's Landing IX",
-   "description": "+1 safe fall distance.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 24,
-   "y": 8,
-   "requires": [
-    "vessel_fall_8"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:safe_fall_distance",
-     "amount": 1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "vessel_fall_10",
-   "name": "Cat's Landing X",
-   "description": "+1 safe fall distance.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 24,
-   "y": 9,
-   "requires": [
-    "vessel_fall_9"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:safe_fall_distance",
-     "amount": 1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
    "id": "vessel_fireproof_1",
    "name": "Ember Skin I",
    "description": "Burn 5% shorter.",
    "branch": "vessel",
    "cost": 1,
-   "x": 25,
+   "x": 46,
    "y": 0,
    "requires": [],
    "modifiers": [
@@ -7260,7 +7072,7 @@
    "description": "Burn 5% shorter.",
    "branch": "vessel",
    "cost": 1,
-   "x": 25,
+   "x": 46,
    "y": 1,
    "requires": [
     "vessel_fireproof_1"
@@ -7279,7 +7091,7 @@
    "description": "Burn 5% shorter.",
    "branch": "vessel",
    "cost": 1,
-   "x": 25,
+   "x": 46,
    "y": 2,
    "requires": [
     "vessel_fireproof_2"
@@ -7298,7 +7110,7 @@
    "description": "Burn 5% shorter.",
    "branch": "vessel",
    "cost": 1,
-   "x": 25,
+   "x": 46,
    "y": 3,
    "requires": [
     "vessel_fireproof_3"
@@ -7317,7 +7129,7 @@
    "description": "Burn 5% shorter.",
    "branch": "vessel",
    "cost": 1,
-   "x": 25,
+   "x": 46,
    "y": 4,
    "requires": [
     "vessel_fireproof_4"
@@ -7336,7 +7148,7 @@
    "description": "Burn 5% shorter.",
    "branch": "vessel",
    "cost": 1,
-   "x": 25,
+   "x": 46,
    "y": 5,
    "requires": [
     "vessel_fireproof_5"
@@ -7355,7 +7167,7 @@
    "description": "Burn 5% shorter.",
    "branch": "vessel",
    "cost": 1,
-   "x": 25,
+   "x": 46,
    "y": 6,
    "requires": [
     "vessel_fireproof_6"
@@ -7374,7 +7186,7 @@
    "description": "Burn 5% shorter.",
    "branch": "vessel",
    "cost": 1,
-   "x": 25,
+   "x": 46,
    "y": 7,
    "requires": [
     "vessel_fireproof_7"
@@ -7393,7 +7205,7 @@
    "description": "Burn 5% shorter.",
    "branch": "vessel",
    "cost": 1,
-   "x": 25,
+   "x": 46,
    "y": 8,
    "requires": [
     "vessel_fireproof_8"
@@ -7412,7 +7224,7 @@
    "description": "Burn 5% shorter.",
    "branch": "vessel",
    "cost": 1,
-   "x": 25,
+   "x": 46,
    "y": 9,
    "requires": [
     "vessel_fireproof_9"
@@ -7426,388 +7238,12 @@
    ]
   },
   {
-   "id": "flow_jump_1",
-   "name": "Spring Legs I",
-   "description": "+3% jump strength.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 26,
-   "y": 0,
-   "requires": [],
-   "modifiers": [
-    {
-     "attribute": "minecraft:jump_strength",
-     "amount": 0.03,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "flow_jump_2",
-   "name": "Spring Legs II",
-   "description": "+3% jump strength.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 26,
-   "y": 1,
-   "requires": [
-    "flow_jump_1"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:jump_strength",
-     "amount": 0.03,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "flow_jump_3",
-   "name": "Spring Legs III",
-   "description": "+3% jump strength.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 26,
-   "y": 2,
-   "requires": [
-    "flow_jump_2"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:jump_strength",
-     "amount": 0.03,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "flow_jump_4",
-   "name": "Spring Legs IV",
-   "description": "+3% jump strength.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 26,
-   "y": 3,
-   "requires": [
-    "flow_jump_3"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:jump_strength",
-     "amount": 0.03,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "flow_jump_5",
-   "name": "Spring Legs V",
-   "description": "+3% jump strength.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 26,
-   "y": 4,
-   "requires": [
-    "flow_jump_4"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:jump_strength",
-     "amount": 0.03,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "flow_jump_6",
-   "name": "Spring Legs VI",
-   "description": "+3% jump strength.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 26,
-   "y": 5,
-   "requires": [
-    "flow_jump_5"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:jump_strength",
-     "amount": 0.03,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "flow_jump_7",
-   "name": "Spring Legs VII",
-   "description": "+3% jump strength.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 26,
-   "y": 6,
-   "requires": [
-    "flow_jump_6"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:jump_strength",
-     "amount": 0.03,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "flow_jump_8",
-   "name": "Spring Legs VIII",
-   "description": "+3% jump strength.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 26,
-   "y": 7,
-   "requires": [
-    "flow_jump_7"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:jump_strength",
-     "amount": 0.03,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "flow_jump_9",
-   "name": "Spring Legs IX",
-   "description": "+3% jump strength.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 26,
-   "y": 8,
-   "requires": [
-    "flow_jump_8"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:jump_strength",
-     "amount": 0.03,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "flow_jump_10",
-   "name": "Spring Legs X",
-   "description": "+3% jump strength.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 26,
-   "y": 9,
-   "requires": [
-    "flow_jump_9"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:jump_strength",
-     "amount": 0.03,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "flow_reach_1",
-   "name": "Long Arm I",
-   "description": "+0.1 attack reach.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 27,
-   "y": 0,
-   "requires": [],
-   "modifiers": [
-    {
-     "attribute": "minecraft:entity_interaction_range",
-     "amount": 0.1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "flow_reach_2",
-   "name": "Long Arm II",
-   "description": "+0.1 attack reach.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 27,
-   "y": 1,
-   "requires": [
-    "flow_reach_1"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:entity_interaction_range",
-     "amount": 0.1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "flow_reach_3",
-   "name": "Long Arm III",
-   "description": "+0.1 attack reach.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 27,
-   "y": 2,
-   "requires": [
-    "flow_reach_2"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:entity_interaction_range",
-     "amount": 0.1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "flow_reach_4",
-   "name": "Long Arm IV",
-   "description": "+0.1 attack reach.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 27,
-   "y": 3,
-   "requires": [
-    "flow_reach_3"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:entity_interaction_range",
-     "amount": 0.1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "flow_reach_5",
-   "name": "Long Arm V",
-   "description": "+0.1 attack reach.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 27,
-   "y": 4,
-   "requires": [
-    "flow_reach_4"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:entity_interaction_range",
-     "amount": 0.1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "flow_reach_6",
-   "name": "Long Arm VI",
-   "description": "+0.1 attack reach.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 27,
-   "y": 5,
-   "requires": [
-    "flow_reach_5"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:entity_interaction_range",
-     "amount": 0.1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "flow_reach_7",
-   "name": "Long Arm VII",
-   "description": "+0.1 attack reach.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 27,
-   "y": 6,
-   "requires": [
-    "flow_reach_6"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:entity_interaction_range",
-     "amount": 0.1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "flow_reach_8",
-   "name": "Long Arm VIII",
-   "description": "+0.1 attack reach.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 27,
-   "y": 7,
-   "requires": [
-    "flow_reach_7"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:entity_interaction_range",
-     "amount": 0.1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "flow_reach_9",
-   "name": "Long Arm IX",
-   "description": "+0.1 attack reach.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 27,
-   "y": 8,
-   "requires": [
-    "flow_reach_8"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:entity_interaction_range",
-     "amount": 0.1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "flow_reach_10",
-   "name": "Long Arm X",
-   "description": "+0.1 attack reach.",
-   "branch": "flow",
-   "cost": 1,
-   "x": 27,
-   "y": 9,
-   "requires": [
-    "flow_reach_9"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:entity_interaction_range",
-     "amount": 0.1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
    "id": "flow_knock_1",
    "name": "Heavy Hand I",
    "description": "+0.1 knockback on hit.",
    "branch": "flow",
    "cost": 1,
-   "x": 28,
+   "x": 47,
    "y": 0,
    "requires": [],
    "modifiers": [
@@ -7824,7 +7260,7 @@
    "description": "+0.1 knockback on hit.",
    "branch": "flow",
    "cost": 1,
-   "x": 28,
+   "x": 47,
    "y": 1,
    "requires": [
     "flow_knock_1"
@@ -7843,7 +7279,7 @@
    "description": "+0.1 knockback on hit.",
    "branch": "flow",
    "cost": 1,
-   "x": 28,
+   "x": 47,
    "y": 2,
    "requires": [
     "flow_knock_2"
@@ -7862,7 +7298,7 @@
    "description": "+0.1 knockback on hit.",
    "branch": "flow",
    "cost": 1,
-   "x": 28,
+   "x": 47,
    "y": 3,
    "requires": [
     "flow_knock_3"
@@ -7881,7 +7317,7 @@
    "description": "+0.1 knockback on hit.",
    "branch": "flow",
    "cost": 1,
-   "x": 28,
+   "x": 47,
    "y": 4,
    "requires": [
     "flow_knock_4"
@@ -7900,7 +7336,7 @@
    "description": "+0.1 knockback on hit.",
    "branch": "flow",
    "cost": 1,
-   "x": 28,
+   "x": 47,
    "y": 5,
    "requires": [
     "flow_knock_5"
@@ -7919,7 +7355,7 @@
    "description": "+0.1 knockback on hit.",
    "branch": "flow",
    "cost": 1,
-   "x": 28,
+   "x": 47,
    "y": 6,
    "requires": [
     "flow_knock_6"
@@ -7938,7 +7374,7 @@
    "description": "+0.1 knockback on hit.",
    "branch": "flow",
    "cost": 1,
-   "x": 28,
+   "x": 47,
    "y": 7,
    "requires": [
     "flow_knock_7"
@@ -7957,7 +7393,7 @@
    "description": "+0.1 knockback on hit.",
    "branch": "flow",
    "cost": 1,
-   "x": 28,
+   "x": 47,
    "y": 8,
    "requires": [
     "flow_knock_8"
@@ -7976,7 +7412,7 @@
    "description": "+0.1 knockback on hit.",
    "branch": "flow",
    "cost": 1,
-   "x": 28,
+   "x": 47,
    "y": 9,
    "requires": [
     "flow_knock_9"
@@ -7995,7 +7431,7 @@
    "description": "+5% sweep damage.",
    "branch": "flow",
    "cost": 1,
-   "x": 29,
+   "x": 48,
    "y": 0,
    "requires": [],
    "modifiers": [
@@ -8012,7 +7448,7 @@
    "description": "+5% sweep damage.",
    "branch": "flow",
    "cost": 1,
-   "x": 29,
+   "x": 48,
    "y": 1,
    "requires": [
     "flow_sweep_1"
@@ -8031,7 +7467,7 @@
    "description": "+5% sweep damage.",
    "branch": "flow",
    "cost": 1,
-   "x": 29,
+   "x": 48,
    "y": 2,
    "requires": [
     "flow_sweep_2"
@@ -8050,7 +7486,7 @@
    "description": "+5% sweep damage.",
    "branch": "flow",
    "cost": 1,
-   "x": 29,
+   "x": 48,
    "y": 3,
    "requires": [
     "flow_sweep_3"
@@ -8069,7 +7505,7 @@
    "description": "+5% sweep damage.",
    "branch": "flow",
    "cost": 1,
-   "x": 29,
+   "x": 48,
    "y": 4,
    "requires": [
     "flow_sweep_4"
@@ -8088,7 +7524,7 @@
    "description": "+5% sweep damage.",
    "branch": "flow",
    "cost": 1,
-   "x": 29,
+   "x": 48,
    "y": 5,
    "requires": [
     "flow_sweep_5"
@@ -8107,7 +7543,7 @@
    "description": "+5% sweep damage.",
    "branch": "flow",
    "cost": 1,
-   "x": 29,
+   "x": 48,
    "y": 6,
    "requires": [
     "flow_sweep_6"
@@ -8126,7 +7562,7 @@
    "description": "+5% sweep damage.",
    "branch": "flow",
    "cost": 1,
-   "x": 29,
+   "x": 48,
    "y": 7,
    "requires": [
     "flow_sweep_7"
@@ -8145,7 +7581,7 @@
    "description": "+5% sweep damage.",
    "branch": "flow",
    "cost": 1,
-   "x": 29,
+   "x": 48,
    "y": 8,
    "requires": [
     "flow_sweep_8"
@@ -8164,7 +7600,7 @@
    "description": "+5% sweep damage.",
    "branch": "flow",
    "cost": 1,
-   "x": 29,
+   "x": 48,
    "y": 9,
    "requires": [
     "flow_sweep_9"
@@ -8183,7 +7619,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 0,
    "requires": [],
    "modifiers": [
@@ -8200,7 +7636,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 1,
    "requires": [
     "flow_accuracy_1"
@@ -8219,7 +7655,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 2,
    "requires": [
     "flow_accuracy_2"
@@ -8238,7 +7674,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 3,
    "requires": [
     "flow_accuracy_3"
@@ -8257,7 +7693,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 4,
    "requires": [
     "flow_accuracy_4"
@@ -8276,7 +7712,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 5,
    "requires": [
     "flow_accuracy_5"
@@ -8295,7 +7731,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 6,
    "requires": [
     "flow_accuracy_6"
@@ -8314,7 +7750,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 7,
    "requires": [
     "flow_accuracy_7"
@@ -8333,7 +7769,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 8,
    "requires": [
     "flow_accuracy_8"
@@ -8352,7 +7788,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 9,
    "requires": [
     "flow_accuracy_9"
@@ -8371,7 +7807,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 10,
    "requires": [
     "flow_accuracy_10"
@@ -8391,7 +7827,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 11,
    "requires": [
     "flow_accuracy_11"
@@ -8411,7 +7847,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 12,
    "requires": [
     "flow_accuracy_12"
@@ -8431,7 +7867,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 13,
    "requires": [
     "flow_accuracy_13"
@@ -8451,7 +7887,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 14,
    "requires": [
     "flow_accuracy_14"
@@ -8471,7 +7907,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 15,
    "requires": [
     "flow_accuracy_15"
@@ -8491,7 +7927,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 16,
    "requires": [
     "flow_accuracy_16"
@@ -8511,7 +7947,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 17,
    "requires": [
     "flow_accuracy_17"
@@ -8531,7 +7967,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 18,
    "requires": [
     "flow_accuracy_18"
@@ -8551,7 +7987,7 @@
    "description": "+1% accuracy.",
    "branch": "flow",
    "cost": 1,
-   "x": 30,
+   "x": 49,
    "y": 19,
    "requires": [
     "flow_accuracy_19"
@@ -8566,400 +8002,12 @@
    "minTao": 300
   },
   {
-   "id": "craft_mining_1",
-   "name": "Miner's Soul I",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 0,
-   "requires": [],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "craft_mining_2",
-   "name": "Miner's Soul II",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 1,
-   "requires": [
-    "craft_mining_1"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "craft_mining_3",
-   "name": "Miner's Soul III",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 2,
-   "requires": [
-    "craft_mining_2"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "craft_mining_4",
-   "name": "Miner's Soul IV",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 3,
-   "requires": [
-    "craft_mining_3"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "craft_mining_5",
-   "name": "Miner's Soul V",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 4,
-   "requires": [
-    "craft_mining_4"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "craft_mining_6",
-   "name": "Miner's Soul VI",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 5,
-   "requires": [
-    "craft_mining_5"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "craft_mining_7",
-   "name": "Miner's Soul VII",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 6,
-   "requires": [
-    "craft_mining_6"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "craft_mining_8",
-   "name": "Miner's Soul VIII",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 7,
-   "requires": [
-    "craft_mining_7"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "craft_mining_9",
-   "name": "Miner's Soul IX",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 8,
-   "requires": [
-    "craft_mining_8"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "craft_mining_10",
-   "name": "Miner's Soul X",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 9,
-   "requires": [
-    "craft_mining_9"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ]
-  },
-  {
-   "id": "craft_mining_11",
-   "name": "Miner's Soul XI",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 10,
-   "requires": [
-    "craft_mining_10"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ],
-   "minTao": 300
-  },
-  {
-   "id": "craft_mining_12",
-   "name": "Miner's Soul XII",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 11,
-   "requires": [
-    "craft_mining_11"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ],
-   "minTao": 300
-  },
-  {
-   "id": "craft_mining_13",
-   "name": "Miner's Soul XIII",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 12,
-   "requires": [
-    "craft_mining_12"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ],
-   "minTao": 300
-  },
-  {
-   "id": "craft_mining_14",
-   "name": "Miner's Soul XIV",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 13,
-   "requires": [
-    "craft_mining_13"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ],
-   "minTao": 300
-  },
-  {
-   "id": "craft_mining_15",
-   "name": "Miner's Soul XV",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 14,
-   "requires": [
-    "craft_mining_14"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ],
-   "minTao": 300
-  },
-  {
-   "id": "craft_mining_16",
-   "name": "Miner's Soul XVI",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 15,
-   "requires": [
-    "craft_mining_15"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ],
-   "minTao": 300
-  },
-  {
-   "id": "craft_mining_17",
-   "name": "Miner's Soul XVII",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 16,
-   "requires": [
-    "craft_mining_16"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ],
-   "minTao": 300
-  },
-  {
-   "id": "craft_mining_18",
-   "name": "Miner's Soul XVIII",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 17,
-   "requires": [
-    "craft_mining_17"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ],
-   "minTao": 300
-  },
-  {
-   "id": "craft_mining_19",
-   "name": "Miner's Soul XIX",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 18,
-   "requires": [
-    "craft_mining_18"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ],
-   "minTao": 300
-  },
-  {
-   "id": "craft_mining_20",
-   "name": "Miner's Soul XX",
-   "description": "+4% mining speed.",
-   "branch": "vessel",
-   "cost": 1,
-   "x": 31,
-   "y": 19,
-   "requires": [
-    "craft_mining_19"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:block_break_speed",
-     "amount": 0.04,
-     "operation": "add_multiplied_base"
-    }
-   ],
-   "minTao": 300
-  },
-  {
    "id": "craft_reach_1",
    "name": "Long Reach I",
    "description": "+0.1 block reach.",
    "branch": "vessel",
    "cost": 1,
-   "x": 32,
+   "x": 50,
    "y": 0,
    "requires": [],
    "modifiers": [
@@ -8976,7 +8024,7 @@
    "description": "+0.1 block reach.",
    "branch": "vessel",
    "cost": 1,
-   "x": 32,
+   "x": 50,
    "y": 1,
    "requires": [
     "craft_reach_1"
@@ -8995,7 +8043,7 @@
    "description": "+0.1 block reach.",
    "branch": "vessel",
    "cost": 1,
-   "x": 32,
+   "x": 50,
    "y": 2,
    "requires": [
     "craft_reach_2"
@@ -9014,7 +8062,7 @@
    "description": "+0.1 block reach.",
    "branch": "vessel",
    "cost": 1,
-   "x": 32,
+   "x": 50,
    "y": 3,
    "requires": [
     "craft_reach_3"
@@ -9033,7 +8081,7 @@
    "description": "+0.1 block reach.",
    "branch": "vessel",
    "cost": 1,
-   "x": 32,
+   "x": 50,
    "y": 4,
    "requires": [
     "craft_reach_4"
@@ -9052,7 +8100,7 @@
    "description": "+0.1 block reach.",
    "branch": "vessel",
    "cost": 1,
-   "x": 32,
+   "x": 50,
    "y": 5,
    "requires": [
     "craft_reach_5"
@@ -9071,7 +8119,7 @@
    "description": "+0.1 block reach.",
    "branch": "vessel",
    "cost": 1,
-   "x": 32,
+   "x": 50,
    "y": 6,
    "requires": [
     "craft_reach_6"
@@ -9090,7 +8138,7 @@
    "description": "+0.1 block reach.",
    "branch": "vessel",
    "cost": 1,
-   "x": 32,
+   "x": 50,
    "y": 7,
    "requires": [
     "craft_reach_7"
@@ -9109,7 +8157,7 @@
    "description": "+0.1 block reach.",
    "branch": "vessel",
    "cost": 1,
-   "x": 32,
+   "x": 50,
    "y": 8,
    "requires": [
     "craft_reach_8"
@@ -9128,7 +8176,7 @@
    "description": "+0.1 block reach.",
    "branch": "vessel",
    "cost": 1,
-   "x": 32,
+   "x": 50,
    "y": 9,
    "requires": [
     "craft_reach_9"
@@ -9147,7 +8195,7 @@
    "description": "+5% water movement.",
    "branch": "vessel",
    "cost": 1,
-   "x": 33,
+   "x": 51,
    "y": 0,
    "requires": [],
    "modifiers": [
@@ -9164,7 +8212,7 @@
    "description": "+5% water movement.",
    "branch": "vessel",
    "cost": 1,
-   "x": 33,
+   "x": 51,
    "y": 1,
    "requires": [
     "craft_swim_1"
@@ -9183,7 +8231,7 @@
    "description": "+5% water movement.",
    "branch": "vessel",
    "cost": 1,
-   "x": 33,
+   "x": 51,
    "y": 2,
    "requires": [
     "craft_swim_2"
@@ -9202,7 +8250,7 @@
    "description": "+5% water movement.",
    "branch": "vessel",
    "cost": 1,
-   "x": 33,
+   "x": 51,
    "y": 3,
    "requires": [
     "craft_swim_3"
@@ -9221,7 +8269,7 @@
    "description": "+5% water movement.",
    "branch": "vessel",
    "cost": 1,
-   "x": 33,
+   "x": 51,
    "y": 4,
    "requires": [
     "craft_swim_4"
@@ -9240,7 +8288,7 @@
    "description": "+5% water movement.",
    "branch": "vessel",
    "cost": 1,
-   "x": 33,
+   "x": 51,
    "y": 5,
    "requires": [
     "craft_swim_5"
@@ -9259,7 +8307,7 @@
    "description": "+5% water movement.",
    "branch": "vessel",
    "cost": 1,
-   "x": 33,
+   "x": 51,
    "y": 6,
    "requires": [
     "craft_swim_6"
@@ -9278,7 +8326,7 @@
    "description": "+5% water movement.",
    "branch": "vessel",
    "cost": 1,
-   "x": 33,
+   "x": 51,
    "y": 7,
    "requires": [
     "craft_swim_7"
@@ -9297,7 +8345,7 @@
    "description": "+5% water movement.",
    "branch": "vessel",
    "cost": 1,
-   "x": 33,
+   "x": 51,
    "y": 8,
    "requires": [
     "craft_swim_8"
@@ -9316,7 +8364,7 @@
    "description": "+5% water movement.",
    "branch": "vessel",
    "cost": 1,
-   "x": 33,
+   "x": 51,
    "y": 9,
    "requires": [
     "craft_swim_9"
@@ -9335,7 +8383,7 @@
    "description": "+0.2 luck.",
    "branch": "spirit",
    "cost": 1,
-   "x": 34,
+   "x": 52,
    "y": 0,
    "requires": [],
    "modifiers": [
@@ -9352,7 +8400,7 @@
    "description": "+0.2 luck.",
    "branch": "spirit",
    "cost": 1,
-   "x": 34,
+   "x": 52,
    "y": 1,
    "requires": [
     "craft_luck_1"
@@ -9371,7 +8419,7 @@
    "description": "+0.2 luck.",
    "branch": "spirit",
    "cost": 1,
-   "x": 34,
+   "x": 52,
    "y": 2,
    "requires": [
     "craft_luck_2"
@@ -9390,7 +8438,7 @@
    "description": "+0.2 luck.",
    "branch": "spirit",
    "cost": 1,
-   "x": 34,
+   "x": 52,
    "y": 3,
    "requires": [
     "craft_luck_3"
@@ -9409,7 +8457,7 @@
    "description": "+0.2 luck.",
    "branch": "spirit",
    "cost": 1,
-   "x": 34,
+   "x": 52,
    "y": 4,
    "requires": [
     "craft_luck_4"
@@ -9428,7 +8476,7 @@
    "description": "+0.2 luck.",
    "branch": "spirit",
    "cost": 1,
-   "x": 34,
+   "x": 52,
    "y": 5,
    "requires": [
     "craft_luck_5"
@@ -9447,7 +8495,7 @@
    "description": "+0.2 luck.",
    "branch": "spirit",
    "cost": 1,
-   "x": 34,
+   "x": 52,
    "y": 6,
    "requires": [
     "craft_luck_6"
@@ -9466,7 +8514,7 @@
    "description": "+0.2 luck.",
    "branch": "spirit",
    "cost": 1,
-   "x": 34,
+   "x": 52,
    "y": 7,
    "requires": [
     "craft_luck_7"
@@ -9485,7 +8533,7 @@
    "description": "+0.2 luck.",
    "branch": "spirit",
    "cost": 1,
-   "x": 34,
+   "x": 52,
    "y": 8,
    "requires": [
     "craft_luck_8"
@@ -9504,7 +8552,7 @@
    "description": "+0.2 luck.",
    "branch": "spirit",
    "cost": 1,
-   "x": 34,
+   "x": 52,
    "y": 9,
    "requires": [
     "craft_luck_9"
@@ -9523,7 +8571,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 0,
    "requires": [],
    "perk": "tao_max",
@@ -9535,7 +8583,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 1,
    "requires": [
     "spirit_tao2_1"
@@ -9549,7 +8597,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 2,
    "requires": [
     "spirit_tao2_2"
@@ -9563,7 +8611,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 3,
    "requires": [
     "spirit_tao2_3"
@@ -9577,7 +8625,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 4,
    "requires": [
     "spirit_tao2_4"
@@ -9591,7 +8639,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 5,
    "requires": [
     "spirit_tao2_5"
@@ -9605,7 +8653,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 6,
    "requires": [
     "spirit_tao2_6"
@@ -9619,7 +8667,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 7,
    "requires": [
     "spirit_tao2_7"
@@ -9633,7 +8681,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 8,
    "requires": [
     "spirit_tao2_8"
@@ -9647,7 +8695,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 9,
    "requires": [
     "spirit_tao2_9"
@@ -9661,7 +8709,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 10,
    "requires": [
     "spirit_tao2_10"
@@ -9676,7 +8724,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 11,
    "requires": [
     "spirit_tao2_11"
@@ -9691,7 +8739,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 12,
    "requires": [
     "spirit_tao2_12"
@@ -9706,7 +8754,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 13,
    "requires": [
     "spirit_tao2_13"
@@ -9721,7 +8769,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 2,
-   "x": 35,
+   "x": 53,
    "y": 14,
    "requires": [
     "spirit_tao2_14"
@@ -9736,7 +8784,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 15,
    "requires": [
     "spirit_tao2_15"
@@ -9751,7 +8799,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 16,
    "requires": [
     "spirit_tao2_16"
@@ -9766,7 +8814,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 17,
    "requires": [
     "spirit_tao2_17"
@@ -9781,7 +8829,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 18,
    "requires": [
     "spirit_tao2_18"
@@ -9796,7 +8844,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 19,
    "requires": [
     "spirit_tao2_19"
@@ -9811,7 +8859,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 20,
    "requires": [
     "spirit_tao2_20"
@@ -9826,7 +8874,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 21,
    "requires": [
     "spirit_tao2_21"
@@ -9841,7 +8889,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 22,
    "requires": [
     "spirit_tao2_22"
@@ -9856,7 +8904,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 23,
    "requires": [
     "spirit_tao2_23"
@@ -9871,7 +8919,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 24,
    "requires": [
     "spirit_tao2_24"
@@ -9886,7 +8934,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 25,
    "requires": [
     "spirit_tao2_25"
@@ -9901,7 +8949,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 26,
    "requires": [
     "spirit_tao2_26"
@@ -9916,7 +8964,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 27,
    "requires": [
     "spirit_tao2_27"
@@ -9931,7 +8979,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 28,
    "requires": [
     "spirit_tao2_28"
@@ -9946,7 +8994,7 @@
    "description": "More maximum Tao.",
    "branch": "spirit",
    "cost": 3,
-   "x": 35,
+   "x": 53,
    "y": 29,
    "requires": [
     "spirit_tao2_29"
@@ -9961,7 +9009,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 0,
    "requires": [],
    "perk": "tao_regen",
@@ -9973,7 +9021,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 1,
    "requires": [
     "spirit_regen2_1"
@@ -9987,7 +9035,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 2,
    "requires": [
     "spirit_regen2_2"
@@ -10001,7 +9049,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 3,
    "requires": [
     "spirit_regen2_3"
@@ -10015,7 +9063,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 4,
    "requires": [
     "spirit_regen2_4"
@@ -10029,7 +9077,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 5,
    "requires": [
     "spirit_regen2_5"
@@ -10043,7 +9091,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 6,
    "requires": [
     "spirit_regen2_6"
@@ -10057,7 +9105,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 7,
    "requires": [
     "spirit_regen2_7"
@@ -10071,7 +9119,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 8,
    "requires": [
     "spirit_regen2_8"
@@ -10085,7 +9133,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 9,
    "requires": [
     "spirit_regen2_9"
@@ -10099,7 +9147,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 10,
    "requires": [
     "spirit_regen2_10"
@@ -10114,7 +9162,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 11,
    "requires": [
     "spirit_regen2_11"
@@ -10129,7 +9177,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 12,
    "requires": [
     "spirit_regen2_12"
@@ -10144,7 +9192,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 13,
    "requires": [
     "spirit_regen2_13"
@@ -10159,7 +9207,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 14,
    "requires": [
     "spirit_regen2_14"
@@ -10174,7 +9222,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 15,
    "requires": [
     "spirit_regen2_15"
@@ -10189,7 +9237,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 16,
    "requires": [
     "spirit_regen2_16"
@@ -10204,7 +9252,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 17,
    "requires": [
     "spirit_regen2_17"
@@ -10219,7 +9267,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 18,
    "requires": [
     "spirit_regen2_18"
@@ -10234,7 +9282,7 @@
    "description": "Recover 10 more Tao a minute.",
    "branch": "spirit",
    "cost": 2,
-   "x": 36,
+   "x": 54,
    "y": 19,
    "requires": [
     "spirit_regen2_19"
