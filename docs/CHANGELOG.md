@@ -1,3 +1,9 @@
+# 2026-12-19 — training skill tree content (Aristotle)
+
+- Expanded the data-driven progression tree from 23 to 59 nodes (36 new, all real vanilla attribute modifiers), including 25-point starting nodes for travel, working, swimming, jumping, guard, and weapon handling. Preserved all 23 saved IDs, prior costs, prerequisites, modifiers and seven existing ability IDs; moved columns only. Body and Force each have 25 nodes. Four Magika and five Soul nodes remain the existing test version, not final access rules.
+- 14 columns × 5 rows; smaller scaled GUI sizes require compact layout or scrolling. No additional unimplemented ability IDs, fictional stat modifiers, resource gates, runtime Java changes, or canon decisions. All costs/effects are provisional.
+- Validated unique IDs/cells, valid branch/cost/coordinates, every prerequisite lower on grid (acyclic), existing nodes unchanged except x-coordinate, all 7 ability IDs match branch registry, and mods use vanilla attributes. Real in-game player attribute support and purchase UI still require the automatic build/client test and playtesting. See #25; technical follow-up for Magika/native source gates, point ledgers and compact GUI.
+
 # Dragonkind inside Eternia, and the shared power layer (branch claude/dragonkind-port)
 
 Author: Claude. Dragonkind now runs inside the one Eternia JAR on Minecraft 26.3. All new numbers are **provisional balance**.

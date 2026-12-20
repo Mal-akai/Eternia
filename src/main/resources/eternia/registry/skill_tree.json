@@ -1,5 +1,5 @@
 {
- "_note": "PROVISIONAL. Costs are in points (50 = one Anatomy rank). Branches are columns; x/y place nodes on the grid. Anyone can add nodes here: no code needed. 'ability' must name an ability in eternia.progress.Abilities.",
+ "_note": "PROVISIONAL TRAINING TREE. Points are the existing shared Physical Point ledger (50 = one Anatomy rank). New Body and Force nodes are physical conditioning, not innate Word grants. The retained Magika/Soul test branches need independent source/eligibility gates before production. Omit ability when no ability is granted. Costs/effects are playtest values.",
  "branches": [
   {
    "id": "body",
@@ -60,25 +60,6 @@
    ]
   },
   {
-   "id": "hardened",
-   "name": "Hardened Skin",
-   "description": "+2 armor.",
-   "branch": "body",
-   "cost": 75,
-   "x": 1,
-   "y": 1,
-   "requires": [
-    "vigor_1"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:armor",
-     "amount": 2,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
    "id": "vigor_3",
    "name": "Vigor III",
    "description": "+6 max health.",
@@ -93,30 +74,6 @@
     {
      "attribute": "minecraft:max_health",
      "amount": 6,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
-   "id": "ironhide",
-   "name": "Ironhide",
-   "description": "+2 armor and +1 armor toughness.",
-   "branch": "body",
-   "cost": 150,
-   "x": 1,
-   "y": 2,
-   "requires": [
-    "hardened"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:armor",
-     "amount": 2,
-     "operation": "add_value"
-    },
-    {
-     "attribute": "minecraft:armor_toughness",
-     "amount": 1,
      "operation": "add_value"
     }
    ]
@@ -147,12 +104,429 @@
    ]
   },
   {
+   "id": "enduring_frame",
+   "name": "Enduring Frame",
+   "description": "Adds 1 armor toughness and 5 percentage points of knockback resistance.",
+   "branch": "body",
+   "cost": 225,
+   "x": 0,
+   "y": 4,
+   "requires": [
+    "titan"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:armor_toughness",
+     "amount": 1,
+     "operation": "add_value"
+    },
+    {
+     "attribute": "minecraft:knockback_resistance",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "braced_footing",
+   "name": "Braced Footing",
+   "description": "Adds 5 percentage points of knockback resistance.",
+   "branch": "body",
+   "cost": 25,
+   "x": 1,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:knockback_resistance",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "hardened",
+   "name": "Hardened Skin",
+   "description": "+2 armor.",
+   "branch": "body",
+   "cost": 75,
+   "x": 1,
+   "y": 1,
+   "requires": [
+    "vigor_1"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:armor",
+     "amount": 2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "ironhide",
+   "name": "Ironhide",
+   "description": "+2 armor and +1 armor toughness.",
+   "branch": "body",
+   "cost": 150,
+   "x": 1,
+   "y": 2,
+   "requires": [
+    "hardened"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:armor",
+     "amount": 2,
+     "operation": "add_value"
+    },
+    {
+     "attribute": "minecraft:armor_toughness",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "tempered_hide",
+   "name": "Tempered Hide",
+   "description": "Adds 1 armor and 1 armor toughness.",
+   "branch": "body",
+   "cost": 125,
+   "x": 1,
+   "y": 3,
+   "requires": [
+    "ironhide",
+    "braced_footing"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:armor",
+     "amount": 1,
+     "operation": "add_value"
+    },
+    {
+     "attribute": "minecraft:armor_toughness",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "fortified_frame",
+   "name": "Fortified Frame",
+   "description": "Adds 1 armor and 5 percentage points of knockback resistance.",
+   "branch": "body",
+   "cost": 200,
+   "x": 1,
+   "y": 4,
+   "requires": [
+    "tempered_hide"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:armor",
+     "amount": 1,
+     "operation": "add_value"
+    },
+    {
+     "attribute": "minecraft:knockback_resistance",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "sure_footing",
+   "name": "Sure Footing",
+   "description": "Adds 0.1 block of natural step height.",
+   "branch": "body",
+   "cost": 25,
+   "x": 2,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:step_height",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "soft_knees",
+   "name": "Soft Knees",
+   "description": "Adds 1 block of safe fall distance.",
+   "branch": "body",
+   "cost": 50,
+   "x": 2,
+   "y": 1,
+   "requires": [
+    "sure_footing"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:safe_fall_distance",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "trail_conditioning",
+   "name": "Trail Conditioning",
+   "description": "Improves movement on hindering terrain by 0.1.",
+   "branch": "body",
+   "cost": 75,
+   "x": 2,
+   "y": 2,
+   "requires": [
+    "soft_knees"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:movement_efficiency",
+     "amount": 0.1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "controlled_landing",
+   "name": "Controlled Landing",
+   "description": "Reduces base fall damage by 8%.",
+   "branch": "body",
+   "cost": 125,
+   "x": 2,
+   "y": 3,
+   "requires": [
+    "trail_conditioning"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:fall_damage_multiplier",
+     "amount": -0.08,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "mountaineer",
+   "name": "Mountaineer",
+   "description": "Adds 0.1 step height and 1 block of safe fall distance.",
+   "branch": "body",
+   "cost": 200,
+   "x": 2,
+   "y": 4,
+   "requires": [
+    "controlled_landing"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:step_height",
+     "amount": 0.1,
+     "operation": "add_value"
+    },
+    {
+     "attribute": "minecraft:safe_fall_distance",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "breath_control",
+   "name": "Breath Control",
+   "description": "Adds 0.25 oxygen bonus, helping conserve air underwater.",
+   "branch": "body",
+   "cost": 25,
+   "x": 3,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:oxygen_bonus",
+     "amount": 0.25,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "water_stride",
+   "name": "Water Stride",
+   "description": "Improves water movement efficiency by 0.08.",
+   "branch": "body",
+   "cost": 50,
+   "x": 3,
+   "y": 1,
+   "requires": [
+    "breath_control"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:water_movement_efficiency",
+     "amount": 0.08,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "deep_breath",
+   "name": "Deep Breath",
+   "description": "Adds 0.5 oxygen bonus.",
+   "branch": "body",
+   "cost": 75,
+   "x": 3,
+   "y": 2,
+   "requires": [
+    "water_stride"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:oxygen_bonus",
+     "amount": 0.5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "river_conditioning",
+   "name": "River Conditioning",
+   "description": "Improves water movement efficiency by another 0.12.",
+   "branch": "body",
+   "cost": 125,
+   "x": 3,
+   "y": 3,
+   "requires": [
+    "deep_breath"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:water_movement_efficiency",
+     "amount": 0.12,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "underwater_work",
+   "name": "Underwater Work",
+   "description": "Adds 0.08 submerged mining speed.",
+   "branch": "body",
+   "cost": 200,
+   "x": 3,
+   "y": 4,
+   "requires": [
+    "river_conditioning"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:submerged_mining_speed",
+     "amount": 0.08,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "laborer",
+   "name": "Laborer",
+   "description": "Increases base block-breaking speed by 5%.",
+   "branch": "body",
+   "cost": 25,
+   "x": 4,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.05,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "tool_control",
+   "name": "Tool Control",
+   "description": "Adds 0.5 mining efficiency with suitable tools.",
+   "branch": "body",
+   "cost": 50,
+   "x": 4,
+   "y": 1,
+   "requires": [
+    "laborer"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:mining_efficiency",
+     "amount": 0.5,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "work_hardened",
+   "name": "Work Hardened",
+   "description": "Increases base block-breaking speed by another 5%.",
+   "branch": "body",
+   "cost": 75,
+   "x": 4,
+   "y": 2,
+   "requires": [
+    "tool_control"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.05,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "measured_work",
+   "name": "Measured Work",
+   "description": "Adds 0.25 block interaction reach.",
+   "branch": "body",
+   "cost": 125,
+   "x": 4,
+   "y": 3,
+   "requires": [
+    "work_hardened"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_interaction_range",
+     "amount": 0.25,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "artisan_endurance",
+   "name": "Artisan Endurance",
+   "description": "Increases base block-breaking speed by another 10%.",
+   "branch": "body",
+   "cost": 200,
+   "x": 4,
+   "y": 4,
+   "requires": [
+    "measured_work"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:block_break_speed",
+     "amount": 0.1,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
    "id": "swift_feet",
    "name": "Swift Feet",
    "description": "+5% movement speed.",
    "branch": "force",
    "cost": 50,
-   "x": 2,
+   "x": 5,
    "y": 0,
    "requires": [],
    "modifiers": [
@@ -164,29 +538,12 @@
    ]
   },
   {
-   "id": "heavy_hand",
-   "name": "Heavy Hand",
-   "description": "+1 melee damage.",
-   "branch": "force",
-   "cost": 50,
-   "x": 3,
-   "y": 0,
-   "requires": [],
-   "modifiers": [
-    {
-     "attribute": "minecraft:attack_damage",
-     "amount": 1,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
    "id": "passing_step",
    "name": "Passing Step",
    "description": "Unlocks the Passing Step dash.",
    "branch": "force",
    "cost": 75,
-   "x": 2,
+   "x": 5,
    "y": 1,
    "requires": [
     "swift_feet"
@@ -194,31 +551,12 @@
    "ability": "dash"
   },
   {
-   "id": "quick_hands",
-   "name": "Quick Hands",
-   "description": "+0.3 attack speed.",
-   "branch": "force",
-   "cost": 100,
-   "x": 3,
-   "y": 1,
-   "requires": [
-    "heavy_hand"
-   ],
-   "modifiers": [
-    {
-     "attribute": "minecraft:attack_speed",
-     "amount": 0.3,
-     "operation": "add_value"
-    }
-   ]
-  },
-  {
    "id": "rooted_stance",
    "name": "Rooted Stance",
    "description": "Unlocks Rooted Stance, a short physical barrier.",
    "branch": "force",
    "cost": 150,
-   "x": 2,
+   "x": 5,
    "y": 2,
    "requires": [
     "passing_step"
@@ -226,25 +564,12 @@
    "ability": "iron_skin"
   },
   {
-   "id": "fault_strike",
-   "name": "Fault Strike",
-   "description": "Unlocks Fault Strike, a ground slam.",
-   "branch": "force",
-   "cost": 150,
-   "x": 3,
-   "y": 2,
-   "requires": [
-    "quick_hands"
-   ],
-   "ability": "ground_slam"
-  },
-  {
    "id": "long_reach",
    "name": "Long Reach",
    "description": "+0.5 attack reach.",
    "branch": "force",
    "cost": 200,
-   "x": 2,
+   "x": 5,
    "y": 3,
    "requires": [
     "rooted_stance"
@@ -258,12 +583,80 @@
    ]
   },
   {
+   "id": "master_footwork",
+   "name": "Master Footwork",
+   "description": "Increases base movement speed by 3%.",
+   "branch": "force",
+   "cost": 225,
+   "x": 5,
+   "y": 4,
+   "requires": [
+    "long_reach"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:movement_speed",
+     "amount": 0.03,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "heavy_hand",
+   "name": "Heavy Hand",
+   "description": "+1 melee damage.",
+   "branch": "force",
+   "cost": 50,
+   "x": 6,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_damage",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "quick_hands",
+   "name": "Quick Hands",
+   "description": "+0.3 attack speed.",
+   "branch": "force",
+   "cost": 100,
+   "x": 6,
+   "y": 1,
+   "requires": [
+    "heavy_hand"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_speed",
+     "amount": 0.3,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "fault_strike",
+   "name": "Fault Strike",
+   "description": "Unlocks Fault Strike, a ground slam.",
+   "branch": "force",
+   "cost": 150,
+   "x": 6,
+   "y": 2,
+   "requires": [
+    "quick_hands"
+   ],
+   "ability": "ground_slam"
+  },
+  {
    "id": "warpath",
    "name": "Warpath",
    "description": "+2 melee damage.",
    "branch": "force",
    "cost": 250,
-   "x": 3,
+   "x": 6,
    "y": 3,
    "requires": [
     "fault_strike"
@@ -277,12 +670,310 @@
    ]
   },
   {
+   "id": "tempered_strike",
+   "name": "Tempered Strike",
+   "description": "Adds 1 melee damage.",
+   "branch": "force",
+   "cost": 225,
+   "x": 6,
+   "y": 4,
+   "requires": [
+    "warpath"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_damage",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "spring_step",
+   "name": "Spring Step",
+   "description": "Adds 0.03 jump strength.",
+   "branch": "force",
+   "cost": 25,
+   "x": 7,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:jump_strength",
+     "amount": 0.03,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "landing_form",
+   "name": "Landing Form",
+   "description": "Adds 1 block of safe fall distance.",
+   "branch": "force",
+   "cost": 50,
+   "x": 7,
+   "y": 1,
+   "requires": [
+    "spring_step"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:safe_fall_distance",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "running_form",
+   "name": "Running Form",
+   "description": "Increases base movement speed by 3%.",
+   "branch": "force",
+   "cost": 75,
+   "x": 7,
+   "y": 2,
+   "requires": [
+    "landing_form"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:movement_speed",
+     "amount": 0.03,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "moving_guard",
+   "name": "Moving Guard",
+   "description": "Adds 5 percentage points of knockback resistance.",
+   "branch": "force",
+   "cost": 125,
+   "x": 7,
+   "y": 3,
+   "requires": [
+    "running_form"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:knockback_resistance",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "fleet_motion",
+   "name": "Fleet Motion",
+   "description": "Increases base movement speed by another 4%.",
+   "branch": "force",
+   "cost": 200,
+   "x": 7,
+   "y": 4,
+   "requires": [
+    "moving_guard"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:movement_speed",
+     "amount": 0.04,
+     "operation": "add_multiplied_base"
+    }
+   ]
+  },
+  {
+   "id": "set_grip",
+   "name": "Set Grip",
+   "description": "Adds 0.15 attack knockback.",
+   "branch": "force",
+   "cost": 25,
+   "x": 8,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_knockback",
+     "amount": 0.15,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "followthrough_form",
+   "name": "Followthrough Form",
+   "description": "Adds 0.15 attack speed.",
+   "branch": "force",
+   "cost": 50,
+   "x": 8,
+   "y": 1,
+   "requires": [
+    "set_grip"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_speed",
+     "amount": 0.15,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "impact_form",
+   "name": "Impact Form",
+   "description": "Adds another 0.25 attack knockback.",
+   "branch": "force",
+   "cost": 75,
+   "x": 8,
+   "y": 2,
+   "requires": [
+    "followthrough_form"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_knockback",
+     "amount": 0.25,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "measured_distance",
+   "name": "Measured Distance",
+   "description": "Adds 0.15 block of melee reach.",
+   "branch": "force",
+   "cost": 125,
+   "x": 8,
+   "y": 3,
+   "requires": [
+    "impact_form"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:entity_interaction_range",
+     "amount": 0.15,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "weapon_tempo",
+   "name": "Weapon Tempo",
+   "description": "Adds another 0.2 attack speed.",
+   "branch": "force",
+   "cost": 200,
+   "x": 8,
+   "y": 4,
+   "requires": [
+    "measured_distance"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:attack_speed",
+     "amount": 0.2,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "soft_step",
+   "name": "Soft Step",
+   "description": "Adds 0.05 sneaking speed.",
+   "branch": "force",
+   "cost": 25,
+   "x": 9,
+   "y": 0,
+   "requires": [],
+   "modifiers": [
+    {
+     "attribute": "minecraft:sneaking_speed",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "low_stance",
+   "name": "Low Stance",
+   "description": "Adds 5 percentage points of knockback resistance.",
+   "branch": "force",
+   "cost": 50,
+   "x": 9,
+   "y": 1,
+   "requires": [
+    "soft_step"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:knockback_resistance",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "quiet_approach",
+   "name": "Quiet Approach",
+   "description": "Adds another 0.05 sneaking speed.",
+   "branch": "force",
+   "cost": 75,
+   "x": 9,
+   "y": 2,
+   "requires": [
+    "low_stance"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:sneaking_speed",
+     "amount": 0.05,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "close_guard",
+   "name": "Close Guard",
+   "description": "Adds 1 armor.",
+   "branch": "force",
+   "cost": 125,
+   "x": 9,
+   "y": 3,
+   "requires": [
+    "quiet_approach"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:armor",
+     "amount": 1,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
+   "id": "guarded_reposition",
+   "name": "Guarded Reposition",
+   "description": "Improves movement on hindering terrain by 0.08.",
+   "branch": "force",
+   "cost": 200,
+   "x": 9,
+   "y": 4,
+   "requires": [
+    "close_guard"
+   ],
+   "modifiers": [
+    {
+     "attribute": "minecraft:movement_efficiency",
+     "amount": 0.08,
+     "operation": "add_value"
+    }
+   ]
+  },
+  {
    "id": "attunement",
    "name": "Attunement",
    "description": "+1 armor toughness. Magika abilities use Mana (Monarch path).",
    "branch": "magika",
    "cost": 50,
-   "x": 4,
+   "x": 10,
    "y": 0,
    "requires": [],
    "modifiers": [
@@ -299,7 +990,7 @@
    "description": "Unlocks Ember Dart, a fire bolt.",
    "branch": "magika",
    "cost": 100,
-   "x": 4,
+   "x": 10,
    "y": 1,
    "requires": [
     "attunement"
@@ -307,25 +998,12 @@
    "ability": "ember_dart"
   },
   {
-   "id": "frost_guard",
-   "name": "Frost Guard",
-   "description": "Unlocks Frost Guard, a short magical barrier.",
-   "branch": "magika",
-   "cost": 100,
-   "x": 5,
-   "y": 1,
-   "requires": [
-    "attunement"
-   ],
-   "ability": "frost_guard"
-  },
-  {
    "id": "arcane_reach",
    "name": "Arcane Reach",
    "description": "+1 block reach.",
    "branch": "magika",
    "cost": 150,
-   "x": 4,
+   "x": 10,
    "y": 2,
    "requires": [
     "ember_dart"
@@ -339,12 +1017,25 @@
    ]
   },
   {
+   "id": "frost_guard",
+   "name": "Frost Guard",
+   "description": "Unlocks Frost Guard, a short magical barrier.",
+   "branch": "magika",
+   "cost": 100,
+   "x": 11,
+   "y": 1,
+   "requires": [
+    "attunement"
+   ],
+   "ability": "frost_guard"
+  },
+  {
    "id": "tao_sense",
    "name": "Tao Sense",
    "description": "+1 luck.",
    "branch": "soul",
    "cost": 50,
-   "x": 6,
+   "x": 12,
    "y": 0,
    "requires": [],
    "modifiers": [
@@ -361,7 +1052,7 @@
    "description": "Unlocks Tao Pulse, a repelling wave.",
    "branch": "soul",
    "cost": 100,
-   "x": 6,
+   "x": 12,
    "y": 1,
    "requires": [
     "tao_sense"
@@ -369,25 +1060,12 @@
    "ability": "tao_pulse"
   },
   {
-   "id": "second_wind",
-   "name": "Second Wind",
-   "description": "Unlocks Second Wind: Tao refills your Stamina.",
-   "branch": "soul",
-   "cost": 100,
-   "x": 7,
-   "y": 1,
-   "requires": [
-    "tao_sense"
-   ],
-   "ability": "second_wind"
-  },
-  {
    "id": "featherfall",
    "name": "Featherfall",
    "description": "+3 safe fall distance and higher jumps.",
    "branch": "soul",
    "cost": 150,
-   "x": 6,
+   "x": 12,
    "y": 2,
    "requires": [
     "tao_pulse"
@@ -406,12 +1084,25 @@
    ]
   },
   {
+   "id": "second_wind",
+   "name": "Second Wind",
+   "description": "Unlocks Second Wind: Tao refills your Stamina.",
+   "branch": "soul",
+   "cost": 100,
+   "x": 13,
+   "y": 1,
+   "requires": [
+    "tao_sense"
+   ],
+   "ability": "second_wind"
+  },
+  {
    "id": "mountain_soul",
    "name": "Mountain Soul",
    "description": "+4 max health.",
    "branch": "soul",
    "cost": 150,
-   "x": 7,
+   "x": 13,
    "y": 2,
    "requires": [
     "second_wind"
