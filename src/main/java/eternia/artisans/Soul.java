@@ -8,14 +8,19 @@ final class Soul {
     private static final Map<String,Soul> BY_NAME=new LinkedHashMap<>();
     private static final Map<Integer,Soul> BY_ID=new HashMap<>();
     private static final Soul UNKNOWN=new Soul(null);
+    // Old prototype names occurred in player journals and paid rune records. They are read aliases, never separate Words.
+    private static final Map<String,String> LEGACY_KEYS=Map.of("BREATH","BREATHE","MOTION","PROPEL","REVELATION","UNCOVER","STILLNESS","STILL","MUSIC","RESONATE");
     static {
         for(var word:WordRegistry.DATA.words().values()){
-            Soul s=new Soul(word);BY_NAME.put(word.key(),s);BY_ID.put(word.id(),s);
+            Soul s=new Soul(word);BY_NAME.put(word.key(),s);
         }
+        WordRegistry.DATA.byId().forEach((id,word)->BY_ID.put(id,BY_NAME.get(word.key())));
     }
     private static final Soul[] ROLLABLE=WordRegistry.DATA.rollingPool().stream().map(w->BY_NAME.get(w.key())).toArray(Soul[]::new);
-    static final Soul KINDLE=BY_NAME.get("KINDLE"),BREATH=BY_NAME.get("BREATH"),SHELTER=BY_NAME.get("SHELTER"),
-        MOTION=BY_NAME.get("MOTION"),REVELATION=BY_NAME.get("REVELATION"),STILLNESS=BY_NAME.get("STILLNESS"),MUSIC=BY_NAME.get("MUSIC");
+    static final Soul KINDLE=BY_NAME.get("KINDLE"),BREATHE=BY_NAME.get("BREATHE"),SHELTER=BY_NAME.get("SHELTER"),
+        PROPEL=BY_NAME.get("PROPEL"),UNCOVER=BY_NAME.get("UNCOVER"),STILL=BY_NAME.get("STILL"),RESONATE=BY_NAME.get("RESONATE");
+    // Source compatibility while callers migrate names; all constants reference the same canonical objects.
+    static final Soul BREATH=BREATHE,MOTION=PROPEL,REVELATION=UNCOVER,STILLNESS=STILL,MUSIC=RESONATE;
     final WordRegistry.Word definition;
     final String affinity;
     final Formula expression;
@@ -29,7 +34,7 @@ final class Soul {
     @Override public String toString(){return name();}
     int id(){return definition==null?-1:definition.id();}
     static Soul[] values(){return ROLLABLE.clone();}
-    static Soul byName(String name){return name==null?null:BY_NAME.get(name.toUpperCase(Locale.ROOT));}
+    static Soul byName(String name){if(name==null)return null;String k=name.toUpperCase(Locale.ROOT);return BY_NAME.get(LEGACY_KEYS.getOrDefault(k,k));}
     static Soul byId(int id){return BY_ID.get(id);}
     static WordRegistry.Stage stage(CompoundTag d){return WordRegistry.Stage.read(d);}
     static boolean revealed(CompoundTag d){return stage(d)!=WordRegistry.Stage.LATENT;}
@@ -62,7 +67,8 @@ final class Soul {
     static Soul read(CompoundTag d){
         if(!d.contains("word")||d.getStringOr("word","").isBlank())return null;
         // Unknown saved keys stay intact. Never silently change a soul because a data entry disappeared.
-        return BY_NAME.getOrDefault(d.getStringOr("word","").toUpperCase(Locale.ROOT),UNKNOWN);
+        var known=byName(d.getStringOr("word",""));
+        return known==null?UNKNOWN:known;
     }
     static Soul assign(CompoundTag d){
         var old=read(d);if(old!=null)return old;
@@ -76,6 +82,9 @@ final class Soul {
     static Soul of(net.minecraft.server.level.ServerPlayer p){
         var d=Meditation.journal(p);var before=read(d);var soul=assign(d);
         if(before==null)Meditation.get(p).setDirty();
+        else if(soul!=UNKNOWN&&!soul.name().equals(d.getStringOr("word",""))){
+            d.putString("word",soul.name());Meditation.get(p).setDirty();
+        }
         return soul;
     }
     static boolean aligned(Soul s,Formula f){return s!=null&&s.affinity.equals(f.element);}

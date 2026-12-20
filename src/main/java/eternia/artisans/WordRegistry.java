@@ -70,6 +70,13 @@ final class WordRegistry {
                 require(!w.primaryNative().isBlank(),"prototype rollable Word needs native expression "+w.key());pool.add(w);
             }
         }
+        // The retired unrollable RESONATE candidate (1021) is a numeric read alias for the canonical live ID 6.
+        // Keep only one registry Word/rollable identity; never allow this reserved ID to be reused.
+        var resonate=names.get("RESONATE");
+        if(resonate!=null&&resonate.id()==6){
+            require(!ids.containsKey(1021),"retired RESONATE ID 1021 is reserved");
+            ids.put(1021,resonate);
+        }
         require(pool.size()>=2,"test roll pool must contain at least two Words");
         pool.sort(Comparator.comparingInt(Word::id));
         return new Catalog(Collections.unmodifiableMap(names),Collections.unmodifiableMap(ids),Collections.unmodifiableMap(powers),List.copyOf(pool));
