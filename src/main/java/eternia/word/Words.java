@@ -16,9 +16,9 @@ import net.minecraft.sounds.SoundSource;
  */
 public final class Words {
     private Words() {}
-    /** Maximum Tao needed to awaken each stage. PROVISIONAL BALANCE (souls start at 200). */
+    /** Maximum Tao needed to awaken each stage. PROVISIONAL BALANCE (souls start at 200). Canon #43: these are NOT True Soul or ascension; True Soul is late game. */
     public static final int TRUE_SOUL = 350, ENLIGHTENED = 1500;
-    public static final String[] STAGES = {"Latent", "True Soul", "Enlightened"};
+    public static final String[] STAGES = {"Hidden", "Awakened", "Attuned"};
 
     /** Per player: recharge end and length for each of the Word's abilities, by index. */
     private static final Map<UUID, Map<Integer, long[]>> COOLDOWN = new HashMap<>();
@@ -40,7 +40,7 @@ public final class Words {
             String word = PlayerWord.key(p);
             var power = WordPowers.ALL.get(word);
             String gained = power == null ? "" : String.join(", ", power.expressions().stream().filter(x -> x.stage() == earned).map(WordPower.Expression::name).toList());
-            p.sendSystemMessage(Component.literal((earned == 1 ? "Your Word awakens: " : "Your Word is enlightened: ") + word
+            p.sendSystemMessage(Component.literal((earned == 1 ? "Your Word awakens: " : "Your Word is attuned: ") + word
                 + (gained.isEmpty() ? "" : ". New: " + gained) + (earned == 2 ? ". All its powers grow stronger." : "")).withColor(0xffeac27c));
             p.sendSystemMessage(Component.literal("Speak it with your Word key, switch ability with Next Word ability; read it all in the Codex under Soul.").withColor(0xff8a9aa6));
             p.level().playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1f, earned == 1 ? 1.2f : 0.8f);

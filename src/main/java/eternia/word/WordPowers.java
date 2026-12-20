@@ -40,7 +40,7 @@ public final class WordPowers {
     /** Last damage each player dealt (for ECHO). */
     static final Map<UUID, Float> LAST_DEALT = new HashMap<>();
 
-    /** A Word's first ability (True Soul). */
+    /** A Word's first ability (Awakened). */
     private static void add(String word, String name, String trueSoul, String enlightened, int cost, int cooldownSeconds, WordPower.Cast cast) {
         kit(word).ex(name, trueSoul, enlightened, 1, cost, cooldownSeconds, cast);
     }
@@ -52,9 +52,9 @@ public final class WordPowers {
         Kit ex(String name, String desc, String enlightened, int stage, int cost, int cooldownSeconds, WordPower.Cast cast) {
             list.add(new WordPower.Expression(name, desc, enlightened, stage, cost, cooldownSeconds * 20, cast)); return this;
         }
-        /** Second ability, at True Soul. */
+        /** Second ability, at Awakened. */
         Kit two(String name, String desc, String en, int cost, int cd, WordPower.Cast c) { return ex(name, desc, en, 1, cost, cd, c); }
-        /** Capstone ability, at Enlightened. */
+        /** Capstone ability, at Attuned. */
         Kit cap(String name, String desc, int cost, int cd, WordPower.Cast c) { return ex(name, desc, "", 2, cost, cd, c); }
     }
 
@@ -206,7 +206,7 @@ public final class WordPowers {
         });
     }
 
-    // ---- Each Word's second ability (True Soul) and capstone (Enlightened). Words, 20 Dec 2026. PROVISIONAL. ----
+    // ---- Each Word's second ability (Awakened) and capstone (Attuned). Words, 20 Dec 2026. PROVISIONAL. ----
     static {
         kit("PUSH")
             .two("Recoil", "Push yourself away from where you look, fast.", "Further, and the ground you leave is shoved too.", 10, 5, (p, en) -> {

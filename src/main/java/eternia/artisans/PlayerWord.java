@@ -4,7 +4,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * Public bridge to a player's Word in the soul journal, for the Word power system. Stages: 0 latent (hidden),
- * 1 True Soul (revealed), 2 Enlightened. The journal's stage only ever rises here; admin commands may set it.
+ * 1 Awakened (revealed), 2 Attuned. The journal's stage only ever rises here; admin commands may set it.
  */
 public final class PlayerWord {
     private PlayerWord() {}

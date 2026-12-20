@@ -51,7 +51,7 @@ final class SoulPanel extends Screen {
             g.text(font, head, x, y, sel ? Codex.GOLD : open ? Codex.CREAM : 0xff5b6872, false);
             g.text(font, tail, x + w - font.width(tail), y, open ? 0xff9fd0ff : 0xff5b6872, false);
             y += 10;
-            String about = ex.description() + (stageNow >= 2 && !ex.enlightened().isEmpty() && ex.stage() < 2 ? " Enlightened: " + ex.enlightened() : "");
+            String about = ex.description() + (stageNow >= 2 && !ex.enlightened().isEmpty() && ex.stage() < 2 ? " Attuned: " + ex.enlightened() : "");
             y = g.textWithWordWrap(font, Component.literal(about), x + 8, y, w - 8, open ? 0xff8a9aa6 : 0xff47535c, false) + 4;
         }
     }
