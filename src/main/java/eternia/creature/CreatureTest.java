@@ -31,7 +31,8 @@ public final class CreatureTest {
         // Attack blocks against a stand-in target.
         String melee = attack(w, base.add(0, 0, -16), "thornrunner", (b, t) -> b.melee(w, t));
         String bolt = attack(w, base.add(8, 0, -16), "embermantle", (b, t) -> b.bolt(w, t, eternia.power.Element.FIRE));
-        String pulse = attack(w, base.add(16, 0, -16), "basalt_warden", (b, t) -> b.pulseTick(w, 0, eternia.power.Element.EARTH));
+        String pulse = "checked a moment later";
+        pulsePair(w, base.add(16, 0, -16));
         for (Beast b : spawned) b.discard();
         return "creatures: " + made + "/" + Creatures.BEASTS.size() + " spawned" + (failed.isEmpty() ? "" : " FAILED " + failed)
             + "; melee " + melee + "; elemental hit " + bolt + "; area pulse " + pulse;
@@ -50,6 +51,27 @@ public final class CreatureTest {
         String r = String.format(java.util.Locale.ROOT, "%s %.1f->%.1f (near %d, target affinity %s)", id, before, t.getHealth(), near,
             eternia.dragonkind.TaoAffinity.of(t));
         b.discard(); t.discard();
+        return r;
+    }
+
+    // The area pulse finds its targets in the world, so it is tested a few ticks after the pair is placed.
+    private static Beast warden; private static LivingEntity pig; private static int wait; private static ServerLevel level;
+    private static void pulsePair(ServerLevel w, Vec3 at) {
+        warden = Creatures.BEASTS.get("basalt_warden").get().create(w, EntitySpawnReason.COMMAND);
+        pig = net.minecraft.world.entity.EntityTypes.PIG.create(w, EntitySpawnReason.COMMAND);
+        if (warden == null || pig == null) return;
+        int y = w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) at.x, (int) at.z);
+        warden.snapTo(at.x, y, at.z, 0, 0); pig.snapTo(at.x + 1.5, y, at.z, 0, 0);
+        warden.setNoAi(true); pig.setNoAi(true);
+        w.addFreshEntity(warden); w.addFreshEntity(pig); wait = 10; level = w;
+    }
+    /** Called every server tick by the launch test; returns a result line once. */
+    public static String tick() {
+        if (warden == null || --wait > 0) return null;
+        float before = pig.getHealth();
+        warden.pulseTick(level, 0, eternia.power.Element.EARTH);
+        String r = String.format(java.util.Locale.ROOT, "creature area pulse basalt_warden %.1f->%.1f", before, pig.getHealth());
+        warden.discard(); pig.discard(); warden = null; pig = null;
         return r;
     }
 

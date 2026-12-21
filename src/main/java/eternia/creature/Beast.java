@@ -192,6 +192,8 @@ public class Beast extends PathfinderMob implements Animated {
         if (def.has("burn")) t.setRemainingFireTicks(Math.max(t.getRemainingFireTicks(), 60));
     }
 
+    public static Element elementOf(String id) { return element(id); }
+
     static Element element(String id) {
         return switch (id) {
             case "fire" -> Element.FIRE; case "water" -> Element.WATER; case "ice" -> Element.ICE; case "wind" -> Element.WIND;

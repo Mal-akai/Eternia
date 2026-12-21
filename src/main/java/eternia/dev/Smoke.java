@@ -160,5 +160,7 @@ public final class Smoke {
 
     private static void tick(ServerTickEvent.Post e) {
         if (e.getServer().getTickCount() % 60 == 0) run(e.getServer(), "damage @e[type=eternia:rig_test,limit=3] 1");
+        String pulse = eternia.creature.CreatureTest.tick();
+        if (pulse != null) LOG.info("Eternia smoke: {}", pulse);
     }
 }
