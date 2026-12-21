@@ -23,16 +23,13 @@ These are design pillars, not a list of features guaranteed to work in the lates
 | Minecraft | 26.3 |
 | Mod loader | NeoForge 26.3.0.119 (check the selected build) |
 | Java | 25 |
-| Dependencies | Standalone Eternia; no Tensura dependency |
+| Dependencies | Standalone Eternia |
 
-The integration branch is [`claude/progression`](https://github.com/Mal-akai/Eternia/tree/claude/progression). The default branch may be behind that work.
+1. Open [Releases](https://github.com/Mal-akai/Eternia/releases) and download the newest `Eternia_V0.11.N.jar` (each build is numbered).
+2. Install the matching NeoForge/Minecraft version and put the Eternia JAR in the mods folder. Client and server must use the same build.
+3. Create a fresh test world. Record the exact build number when reporting problems.
 
-1. Open [Actions](https://github.com/Mal-akai/Eternia/actions) and select a successful **Build Eternia** run from the integration branch.
-2. If the run has an **Eternia-jar** artifact, download and extract it (GitHub sign-in may be required).
-3. Install the matching NeoForge/Minecraft version and put the Eternia JAR in the mods folder. Client and server must use the same build.
-4. Create a fresh test world. Record the exact build number when reporting problems.
-
-Development artifacts are temporary and may contain unfinished or failing gameplay. A passing build does not guarantee every feature works. Published releases, when available, are listed in [Releases](https://github.com/Mal-akai/Eternia/releases).
+Development artifacts are temporary and may contain unfinished or failing gameplay. A passing build does not guarantee every feature works.
 
 ## Help build Eternia
 
