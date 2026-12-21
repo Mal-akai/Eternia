@@ -126,6 +126,21 @@ public final class LegendaryProfiles {
                     return b.buildFuture();
                 })
                 .executes(c -> create(c.getSource(), StringArgumentType.getString(c,"item")))))
+            .then(literal("authority").then(argument("id", StringArgumentType.greedyString())
+                .suggests((c,b) -> { suggest(b, eternia.progress.PowerAuthority.ids()); return b.buildFuture(); })
+                .executes(c -> {
+                    String id=StringArgumentType.getString(c,"id");
+                    var entry=eternia.progress.PowerAuthority.inspect(id);
+                    if(entry==null)return fail(c.getSource(),"No authority metadata for "+id);
+                    tell(c.getSource(),id+" • "+entry.operation()+" • source dependency: "+entry.dependency());
+                    if(!entry.word().isEmpty())tell(c.getSource(),"Source Word (operator only): "+entry.word());
+                    if(!entry.scope().isEmpty())tell(c.getSource(),entry.scope());
+                    if(!entry.applications().isEmpty())tell(c.getSource(),"Technique applications: "+String.join(", ",entry.applications()));
+                    if(!entry.specializes().isEmpty())tell(c.getSource(),"Specializes (design relation, not unlock): "+entry.specializes());
+                    tell(c.getSource(),"Status: "+entry.status()+" • "+entry.review());
+                    if(!entry.generation().equals("NOT_ESTABLISHED"))tell(c.getSource(),"Generation authority: "+entry.generation());
+                    return 1;
+                })))
             .then(literal("rarity").then(argument("id", StringArgumentType.greedyString()).executes(c -> {
                 String id=StringArgumentType.getString(c,"id");
                 var rank=eternia.progress.PowerRarity.ability(id);

@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public record Ability(String id, String name, String description, Fuel fuel, int cost, int cooldownTicks, Effect cast) {
     public PowerRarity.Rating rarity() { return PowerRarity.skill(id); }
+    public PowerAuthority.Entry authority() { return PowerAuthority.skill(id); }
 
     /** What pays for it (canon: martial arts → Stamina, Magika → Mana, native expressions → Tao). */
     public enum Fuel { STAMINA, MANA, TAO }
