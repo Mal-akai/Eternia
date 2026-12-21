@@ -1,0 +1,62 @@
+name: Bug report
+description: Report a reproducible problem in an Eternia development build
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use a fresh test world when possible. Remove personal details, server addresses and credentials from logs or screenshots before posting."
+  - type: input
+    id: build
+    attributes:
+      label: Eternia build
+      description: "Exact JAR filename or version (for example Eternia_V0.11.123.jar)."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Minecraft / NeoForge / Java versions
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where did it happen?
+      options:
+        - Singleplayer
+        - Dedicated server
+        - Both
+        - Other or not sure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Start a fresh world...\n2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, screenshots or video (optional)
+      description: "Include only relevant, sanitized information. Paste excerpts or attach evidence."
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked existing issues for this problem.
+          required: true
