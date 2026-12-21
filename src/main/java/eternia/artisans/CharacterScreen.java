@@ -16,7 +16,7 @@ final class CharacterScreen extends Screen {
         var mc=Minecraft.getInstance();
         while(OPEN.consumeClick())if(mc.player!=null&&mc.gui.screen()==null)eternia.codex.Codex.open(eternia.codex.Codex.CHARACTER);
     }
-    static final int W=358,H=230, CREAM=0xffeee6cd,GOLD=0xffeac27c,SKY=0xff77e1d4,MUTED=0xff9aaebc,EDGE=0xff365466,PANEL=0xff101f2c;
+    static final int W=358,H=230, CREAM=0xffeee6cd,GOLD=0xffeac27c,SKY=0xff77e1d4,MUTED=0xff9aaebc,EDGE=0xff365466,PANEL=0xff251e17;
     static final String[] TABS={"Anatomy","Skill tree","Resistances","Stats"};
     /** Tabs shown (#45: the inner skill tree is retired; one perk tree, the Soul Tree, lives in the Codex). */
     static final int[] SHOWN={0,2,3};
@@ -68,10 +68,10 @@ final class CharacterScreen extends Screen {
         g.fill(x,y,x+(int)((long)w*Math.clamp(n,0,Math.max(1,d))/Math.max(1,d)),y+h,color);
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g,int mouseX,int mouseY,float dt){
-        g.fill(0,0,width,height,0xb0060d14);
+        g.fill(0,0,width,height,0xb0100d0a);
         var p=g.pose();p.pushMatrix();p.translate((float)(ox()),(float)(oy()));p.scale((float)((float)scale()),(float)((float)scale()));
         int mx=(int)((mouseX-ox())/scale()),my=(int)((mouseY-oy())/scale());
-        g.fill(0,0,W,H,0xffbb986c);g.fill(1,1,W-1,H-1,0xff0b1722);
+        g.fill(0,0,W,H,0xffbb986c);g.fill(1,1,W-1,H-1,0xff1c1611);
         label(g,"E T E R N I A",10,9,GOLD);
         label(g,"TAO "+(RuneScreen.max>0?RuneScreen.tao:initialTao)+"/"+max(),109,9,CREAM);
         String free=points()+" ranks "+(monarch()?" • "+workerBudget()+" W":" • Native");label(g,free,W-10-font.width(free),9,SKY);
@@ -180,7 +180,7 @@ final class CharacterScreen extends Screen {
         for(int i=0;i<xp.length;i++){
             int x=10+(i/7)*173,y=48+(i%7)*21;
             var r=Resistance.values()[i];int tier=Resistance.tier(xp[i]);
-            g.fill(x,y,x+166,y+19,resIndex==i?0xff314858:0xff142734);
+            g.fill(x,y,x+166,y+19,resIndex==i?0xff314858:0xff2e251c);
             label(g,r.title,x+4,y+2,CREAM);
             String v=grants[i]?"NULL":(tier*10)+"%";
             label(g,v,x+161-font.width(v),y+2,grants[i]?GOLD:SKY);

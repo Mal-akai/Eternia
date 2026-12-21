@@ -14,7 +14,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
  * slot to put it there; right-click a slot to clear it. Keys themselves are changed in Options > Controls (Eternia).
  */
 final class SkillsPanel extends Screen {
-    static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff978a78, SKY = 0xff9fd0ff, PANEL = 0xff0f1a24, LINE = 0xff2a3a48;
+    static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff978a78, SKY = 0xff9fd0ff, PANEL = 0xff201914, LINE = 0xff47392c;
     String selected;
     int scroll;
 
@@ -140,7 +140,7 @@ final class SkillsPanel extends Screen {
         for (int i = 0; i < Progress.SLOTS; i++) {
             int x = slotX(i), w = slotW(), sy = slotsY();
             boolean hover = mx >= x && mx < x + w && my >= sy && my < sy + 22;
-            g.fill(x, sy, x + w, sy + 22, hover ? 0xff1d2a36 : 0xff221a14);
+            g.fill(x, sy, x + w, sy + 22, hover ? 0xff342920 : 0xff221a14);
             g.outline(x, sy, w, 22, selected != null && !selected.startsWith("word:") ? GOLD : LINE);
             String id = i < s.slots().size() ? s.slots().get(i) : "";
             var slotted = Abilities.ALL.get(id);

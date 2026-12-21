@@ -12,7 +12,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
  * Click a green node to learn it. Click a learned ability, or a skill in the Skills row, to put it on the selected key.
  */
 final class TreeScreen extends Screen {
-    static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff978a78, GREEN = 0xff7fd48a, PANEL = 0xf00b1722, EDGE = 0xffbb986c;
+    static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff978a78, GREEN = 0xff7fd48a, PANEL = 0xf01c1611, EDGE = 0xffbb986c;
     static final int NODE = 22;
     int slot = 0, scroll = 0, panX = 0;
     double pressX, pressY; boolean dragging;
@@ -85,7 +85,7 @@ final class TreeScreen extends Screen {
             String mark = n.ability() != null ? "✦" : n.name().substring(0, 1);
             if (n.ability() == null || !AbilityIcons.draw(g, n.ability(), x + 3, y + 3, 16))
                 g.centeredText(font, mark, x + NODE / 2, y + 7, have ? GOLD : ready ? branch : MUTED);
-            else if (!have && !ready) g.fill(x + 2, y + 2, x + NODE - 2, y + NODE - 2, 0x8809121b);
+            else if (!have && !ready) g.fill(x + 2, y + 2, x + NODE - 2, y + NODE - 2, 0x8816120e);
             int slotted = s.slots().indexOf(n.ability() == null ? "\u0000" : n.ability());
             if (slotted >= 0) { String k = keyName(slotted).substring(0, 1); g.text(font, k, x + NODE - 2 - font.width(k), y + 2, CREAM, true); }
             if (mx >= x && mx < x + NODE && my >= y && my < y + NODE) hovered = n.id();
@@ -93,7 +93,7 @@ final class TreeScreen extends Screen {
         if (maxScroll() > 0) {
             int h = Math.max(12, (bottom() - top()) / 4), track = Math.max(0, bottom() - top() - h);
             int y = top() + (int)((long)track * scroll / maxScroll());
-            g.fill(width - 10, top(), width - 6, bottom(), 0xff202a35);
+            g.fill(width - 10, top(), width - 6, bottom(), 0xff342a21);
             g.fill(width - 10, y, width - 6, y + h, EDGE);
         }
         super.extractRenderState(g, mx, my, dt);
