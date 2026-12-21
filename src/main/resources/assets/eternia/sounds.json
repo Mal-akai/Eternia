@@ -1,0 +1,243 @@
+{
+  "white_room.ambience": {
+    "sounds": [
+      {
+        "name": "eternia:white_room/ambience",
+        "stream": true
+      }
+    ]
+  },
+  "white_room.ripple": {
+    "sounds": [
+      {
+        "name": "eternia:white_room/ripple_1"
+      },
+      {
+        "name": "eternia:white_room/ripple_2"
+      },
+      {
+        "name": "eternia:white_room/ripple_3"
+      }
+    ],
+    "subtitle": "subtitles.eternia.white_room.ripple"
+  },
+  "white_room.approach": {
+    "sounds": [
+      {
+        "name": "eternia:white_room/approach"
+      }
+    ],
+    "subtitle": "subtitles.eternia.white_room.approach"
+  },
+  "white_room.wish_select": {
+    "sounds": [
+      {
+        "name": "eternia:white_room/wish_select"
+      }
+    ],
+    "subtitle": "subtitles.eternia.white_room.wish_select"
+  },
+  "white_room.wish_confirm": {
+    "sounds": [
+      {
+        "name": "eternia:white_room/wish_confirm"
+      }
+    ],
+    "subtitle": "subtitles.eternia.white_room.wish_confirm"
+  },
+  "white_room.wish_reroll": {
+    "sounds": [
+      {
+        "name": "eternia:white_room/wish_reroll"
+      }
+    ],
+    "subtitle": "subtitles.eternia.white_room.wish_reroll"
+  },
+  "codex.open": {
+    "sounds": [
+      {
+        "name": "eternia:codex/open"
+      }
+    ],
+    "subtitle": "subtitles.eternia.codex.open"
+  },
+  "codex.select": {
+    "sounds": [
+      {
+        "name": "eternia:codex/select"
+      }
+    ],
+    "subtitle": "subtitles.eternia.codex.select"
+  },
+  "codex.denied": {
+    "sounds": [
+      {
+        "name": "eternia:codex/denied"
+      }
+    ],
+    "subtitle": "subtitles.eternia.codex.denied"
+  },
+  "progress.point_spend": {
+    "sounds": [
+      {
+        "name": "eternia:progress/point_spend"
+      }
+    ],
+    "subtitle": "subtitles.eternia.progress.point_spend"
+  },
+  "progress.skill_unlock": {
+    "sounds": [
+      {
+        "name": "eternia:progress/skill_unlock"
+      }
+    ],
+    "subtitle": "subtitles.eternia.progress.skill_unlock"
+  },
+  "progress.skill_mastery": {
+    "sounds": [
+      {
+        "name": "eternia:progress/skill_mastery"
+      }
+    ],
+    "subtitle": "subtitles.eternia.progress.skill_mastery"
+  },
+  "ability.toggle_on": {
+    "sounds": [
+      {
+        "name": "eternia:ability/toggle_on"
+      }
+    ],
+    "subtitle": "subtitles.eternia.ability.toggle_on"
+  },
+  "ability.toggle_off": {
+    "sounds": [
+      {
+        "name": "eternia:ability/toggle_off"
+      }
+    ],
+    "subtitle": "subtitles.eternia.ability.toggle_off"
+  },
+  "ability.physical_cast": {
+    "sounds": [
+      {
+        "name": "eternia:ability/physical_cast_1"
+      },
+      {
+        "name": "eternia:ability/physical_cast_2"
+      }
+    ],
+    "subtitle": "subtitles.eternia.ability.physical_cast"
+  },
+  "ability.physical_impact": {
+    "sounds": [
+      {
+        "name": "eternia:ability/physical_impact"
+      }
+    ],
+    "subtitle": "subtitles.eternia.ability.physical_impact"
+  },
+  "ability.magika_charge": {
+    "sounds": [
+      {
+        "name": "eternia:ability/magika_charge"
+      }
+    ],
+    "subtitle": "subtitles.eternia.ability.magika_charge"
+  },
+  "ability.magika_cast": {
+    "sounds": [
+      {
+        "name": "eternia:ability/magika_cast"
+      }
+    ],
+    "subtitle": "subtitles.eternia.ability.magika_cast"
+  },
+  "ability.tao_charge": {
+    "sounds": [
+      {
+        "name": "eternia:ability/tao_charge"
+      }
+    ],
+    "subtitle": "subtitles.eternia.ability.tao_charge"
+  },
+  "ability.tao_cast": {
+    "sounds": [
+      {
+        "name": "eternia:ability/tao_cast"
+      }
+    ],
+    "subtitle": "subtitles.eternia.ability.tao_cast"
+  },
+  "effect.barrier": {
+    "sounds": [
+      {
+        "name": "eternia:effect/barrier"
+      }
+    ],
+    "subtitle": "subtitles.eternia.effect.barrier"
+  },
+  "effect.heal": {
+    "sounds": [
+      {
+        "name": "eternia:effect/heal"
+      }
+    ],
+    "subtitle": "subtitles.eternia.effect.heal"
+  },
+  "effect.fire": {
+    "sounds": [
+      {
+        "name": "eternia:effect/fire"
+      }
+    ],
+    "subtitle": "subtitles.eternia.effect.fire"
+  },
+  "effect.frost": {
+    "sounds": [
+      {
+        "name": "eternia:effect/frost"
+      }
+    ],
+    "subtitle": "subtitles.eternia.effect.frost"
+  },
+  "effect.lightning": {
+    "sounds": [
+      {
+        "name": "eternia:effect/lightning"
+      }
+    ],
+    "subtitle": "subtitles.eternia.effect.lightning"
+  },
+  "effect.resonance": {
+    "sounds": [
+      {
+        "name": "eternia:effect/resonance"
+      }
+    ],
+    "subtitle": "subtitles.eternia.effect.resonance"
+  },
+  "effect.absorb": {
+    "sounds": [
+      {
+        "name": "eternia:effect/absorb"
+      }
+    ],
+    "subtitle": "subtitles.eternia.effect.absorb"
+  },
+  "ascension.begin": {
+    "sounds": [
+      {
+        "name": "eternia:ascension/begin"
+      }
+    ],
+    "subtitle": "subtitles.eternia.ascension.begin"
+  },
+  "ascension.complete": {
+    "sounds": [
+      {
+        "name": "eternia:ascension/complete"
+      }
+    ],
+    "subtitle": "subtitles.eternia.ascension.complete"
+  }
+}
