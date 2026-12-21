@@ -1,4 +1,4 @@
-package eternia.vfx.mixin;
+package eternia.vfx;
 
 /** Lets a render state carry the id of the entity it was made from (for cast poses). */
 public interface PoseHolder {

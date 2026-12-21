@@ -1,5 +1,7 @@
 package eternia.vfx.mixin;
 
+import eternia.vfx.PoseHolder;
+
 import eternia.vfx.CastPoseClient;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;

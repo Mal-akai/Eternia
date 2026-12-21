@@ -1,5 +1,7 @@
 package eternia.vfx.mixin;
 
+import eternia.vfx.PoseHolder;
+
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.world.entity.LivingEntity;
