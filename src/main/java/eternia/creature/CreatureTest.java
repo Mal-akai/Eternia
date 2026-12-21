@@ -46,7 +46,9 @@ public final class CreatureTest {
         w.addFreshEntity(b); w.addFreshEntity(t);
         float before = t.getHealth();
         how.accept(b, t);
-        String r = String.format(java.util.Locale.ROOT, "%s %.1f->%.1f", id, before, t.getHealth());
+        int near = w.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(6), x -> x != b).size();
+        String r = String.format(java.util.Locale.ROOT, "%s %.1f->%.1f (near %d, target affinity %s)", id, before, t.getHealth(), near,
+            eternia.dragonkind.TaoAffinity.of(t));
         b.discard(); t.discard();
         return r;
     }
@@ -77,9 +79,12 @@ public final class CreatureTest {
             double depth = 9 + Math.abs(offset) * 0.15 + b.def.width() * 0.8;
             Vec3 at = p.position().add(fwd.scale(depth)).add(side.scale(offset));
             int y = w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(at.x), (int) Math.floor(at.z));
-            b.snapTo(at.x, y + (b.def.flies() ? 1.2 : 0), at.z, yaw + 180 + (float) (offset * 4), 0);
+            // Face the player, turned a little to show a three-quarter view.
+            Vec3 look = p.position().subtract(at);
+            float face = (float) (Math.toDegrees(Math.atan2(look.z, look.x)) - 90) + 35;
+            b.snapTo(at.x, y + (b.def.flies() ? 1.2 : 0), at.z, face, 0);
             b.setNoAi(true); b.setPersistenceRequired(); b.addTag("eternia_showcase");
-            b.yBodyRot = yaw + 160; b.yHeadRot = b.yBodyRot;
+            b.yBodyRot = face; b.yHeadRot = face; b.yBodyRotO = face; b.yHeadRotO = face;
             w.addFreshEntity(b);
         }
     }
