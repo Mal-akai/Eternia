@@ -19,24 +19,31 @@ final class OneModel {
 
     /** Body parts as ellipsoids, in fractions of his height: centre x, y, z, radii x, y, z. Front faces -z. */
     static final float[][] PARTS = {
-        {0, 0.905f, 0, 0.052f, 0.066f, 0.058f},          // head
-        {0, 0.835f, 0.004f, 0.028f, 0.04f, 0.028f},      // neck
-        {0, 0.715f, 0, 0.135f, 0.095f, 0.075f},          // chest
-        {0, 0.585f, 0, 0.095f, 0.085f, 0.065f},          // waist
-        {0, 0.47f, 0, 0.105f, 0.07f, 0.068f},            // hips
-        {-0.052f, 0.25f, 0, 0.048f, 0.23f, 0.05f},       // legs
-        {0.052f, 0.25f, 0, 0.048f, 0.23f, 0.05f},
-        {-0.15f, 0.765f, 0, 0.055f, 0.05f, 0.055f},      // shoulders
-        {0.15f, 0.765f, 0, 0.055f, 0.05f, 0.055f},
-        {-0.178f, 0.645f, 0, 0.04f, 0.115f, 0.042f},     // upper arms
-        {0.178f, 0.645f, 0, 0.04f, 0.115f, 0.042f},
-        {-0.19f, 0.455f, -0.01f, 0.034f, 0.105f, 0.036f}, // forearms
-        {0.19f, 0.455f, -0.01f, 0.034f, 0.105f, 0.036f},
-        {-0.192f, 0.33f, -0.015f, 0.028f, 0.042f, 0.03f}, // hands
-        {0.192f, 0.33f, -0.015f, 0.028f, 0.042f, 0.03f},
-        {0, 0.62f, 0.07f, 0.17f, 0.24f, 0.035f},         // a short mantle down his back
+        {0, 0.925f, 0.002f, 0.04f, 0.052f, 0.046f},       // head: small, long, a little narrow
+        {0, 0.952f, -0.004f, 0.034f, 0.03f, 0.04f},       // crown of the head
+        {0, 0.862f, 0.006f, 0.022f, 0.04f, 0.022f},       // neck
+        {0, 0.79f, 0.004f, 0.15f, 0.045f, 0.06f},         // collarbones and shoulder line
+        {0, 0.73f, 0, 0.13f, 0.075f, 0.07f},              // chest
+        {0, 0.64f, 0.004f, 0.098f, 0.075f, 0.058f},       // ribs
+        {0, 0.56f, 0.006f, 0.08f, 0.06f, 0.052f},         // waist
+        {0, 0.49f, 0.004f, 0.098f, 0.055f, 0.062f},       // hips
+        {-0.05f, 0.37f, 0.004f, 0.05f, 0.13f, 0.052f},    // thighs
+        {0.05f, 0.37f, 0.004f, 0.05f, 0.13f, 0.052f},
+        {-0.052f, 0.15f, 0.008f, 0.036f, 0.15f, 0.038f},  // shins, down to the water
+        {0.052f, 0.15f, 0.008f, 0.036f, 0.15f, 0.038f},
+        {-0.053f, 0.012f, -0.012f, 0.03f, 0.014f, 0.05f}, // feet
+        {0.053f, 0.012f, -0.012f, 0.03f, 0.014f, 0.05f},
+        {-0.152f, 0.775f, 0, 0.048f, 0.042f, 0.05f},      // shoulders
+        {0.152f, 0.775f, 0, 0.048f, 0.042f, 0.05f},
+        {-0.172f, 0.67f, 0.002f, 0.034f, 0.105f, 0.036f}, // upper arms
+        {0.172f, 0.67f, 0.002f, 0.034f, 0.105f, 0.036f},
+        {-0.182f, 0.5f, -0.006f, 0.028f, 0.1f, 0.03f},    // forearms
+        {0.182f, 0.5f, -0.006f, 0.028f, 0.1f, 0.03f},
+        {-0.184f, 0.375f, -0.012f, 0.022f, 0.04f, 0.016f},// long hands
+        {0.184f, 0.375f, -0.012f, 0.022f, 0.04f, 0.016f},
+        {0, 0.64f, 0.062f, 0.15f, 0.2f, 0.022f},          // a thin mantle down his back
     };
-    static final int LON = 18, LAT = 12;
+    static final int LON = 22, LAT = 14;
 
     /** Draws him (and his reflection, dimmer) with feet at the entity's origin; eye = viewer's eye relative to that. */
     static void draw(SubmitNodeCollector out, PoseStack pose, float height, float alpha, float ex, float ey, float ez, float t) {
@@ -48,19 +55,21 @@ final class OneModel {
                 for (float[] e : PARTS) ellipsoid(b, p, e, height * breathe, flip, ex, ey, ez, body, false, t);
             });
             final float glow = mirror == 0 ? alpha : alpha * 0.35f;
+            out.submitCustomGeometry(pose, RenderTypes.entityTranslucent(GLOW), (p, b) -> {
+                for (float[] e : PARTS) ellipsoid(b, p, e, height * breathe * 1.03f, flip, ex, ey, ez, rimColor(glow), true, t);
+            });
             out.submitCustomGeometry(pose, RenderTypes.eyes(GLOW), (p, b) -> {
-                for (float[] e : PARTS) ellipsoid(b, p, e, height * breathe * 1.012f, flip, ex, ey, ez, rimColor(glow), true, t);
-                float eyeR = height * 0.011f * (1f + 0.15f * (float) Math.sin(t * 0.21));
+                float eyeR = height * 0.0085f * (1f + 0.15f * (float) Math.sin(t * 0.21));
                 for (int side = -1; side <= 1; side += 2)
-                    ellipsoid(b, p, new float[]{side * 0.021f, 0.912f, -0.05f, eyeR / height, eyeR / height, eyeR / height}, height, flip, ex, ey, ez, 0xff000000 | scale(0xf4e8ff, glow), false, t);
+                    ellipsoid(b, p, new float[]{side * 0.016f, 0.93f, -0.042f, eyeR / height, eyeR / height, eyeR / height}, height, flip, ex, ey, ez, 0xff000000 | scale(0xf4e8ff, glow), false, t);
             });
         }
     }
 
-    static int rimColor(float a) { return 0xff000000 | scale(0xa070ff, a); }
+    static int rimColor(float a) { return ((int) (a * 255) << 24) | 0xb488ff; }
 
     static int scale(int rgb, float a) {
-        int r = (int) (((rgb >> 16) & 255) * a), g = (int) (((rgb >> 8) & 255) * a), bl = (int) ((rgb & 255) * a);
+        int r = Math.min(255, (int) (((rgb >> 16) & 255) * a)), g = Math.min(255, (int) (((rgb >> 8) & 255) * a)), bl = Math.min(255, (int) ((rgb & 255) * a));
         return (r << 16) | (g << 8) | bl;
     }
 
@@ -90,14 +99,14 @@ final class OneModel {
                     if (rim) {
                         float facing = Math.abs(q[k][3] * dx + q[k][4] * dy + q[k][5] * dz); // 1 facing you, 0 at the edge
                         float edge = (1 - facing); edge = edge * edge * edge;
-                        int base = color & 0xffffff;
-                        c[k] = 0xff000000 | scale(base, edge);
+                        int alphaMax = (color >>> 24) & 255;
+                        c[k] = ((int) (alphaMax * Math.min(1f, edge * 1.6f)) << 24) | (color & 0xffffff);
                     } else {
                         // Light from above and in front, darker on the far sides and underneath: real 3D form.
                         float nx = q[k][3], ny = q[k][4] * flip, nz = q[k][5];
                         float diff = Math.max(0, nx * 0.36f + ny * 0.72f - nz * 0.59f);
                         float facing = Math.abs(nx * dx + ny * dy + nz * dz);
-                        float shade = Math.min(1f, 0.18f + 0.62f * diff + 0.32f * facing);
+                        float shade = Math.min(1.3f, 0.62f + 0.45f * diff + 0.25f * facing);
                         c[k] = (color & 0xff000000) | scale(color & 0xffffff, shade);
                     }
                 }

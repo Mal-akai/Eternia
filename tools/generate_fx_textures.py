@@ -276,15 +276,15 @@ print('white room v2 written')
 def galaxy():
     h, w = 1024, 2048
     n1 = fbm(h, w, 8, 61); n2 = fbm(h, w, 7, 62); n3 = fbm(h, w, 7, 63)
-    purple = np.clip((n1 - 0.48) * 2.4, 0, 1) ** 1.4
-    magenta = np.clip((n2 - 0.56) * 2.8, 0, 1) ** 1.6
-    teal = np.clip((n3 - 0.55) * 2.6, 0, 1) ** 1.6
-    R = 0.015 + 0.42 * purple + 0.75 * magenta + 0.05 * teal
-    G = 0.012 + 0.10 * purple + 0.12 * magenta + 0.45 * teal
-    B = 0.05 + 0.75 * purple + 0.45 * magenta + 0.55 * teal
+    purple = np.clip((n1 - 0.42) * 2.6, 0, 1) ** 1.2
+    magenta = np.clip((n2 - 0.5) * 2.8, 0, 1) ** 1.3
+    teal = np.clip((n3 - 0.5) * 2.6, 0, 1) ** 1.3
+    R = 0.05 + 0.55 * purple + 0.95 * magenta + 0.08 * teal
+    G = 0.03 + 0.16 * purple + 0.2 * magenta + 0.6 * teal
+    B = 0.12 + 0.95 * purple + 0.55 * magenta + 0.7 * teal
     rng = np.random.default_rng(64)
-    dust = (rng.random((h, w)) > 0.97) * rng.random((h, w)) * 0.35             # faint star dust
-    stars = (rng.random((h, w)) > 0.9985) * (0.6 + 0.4 * rng.random((h, w)))   # bright stars
+    dust = (rng.random((h, w)) > 0.95) * rng.random((h, w)) * 0.5             # faint star dust
+    stars = (rng.random((h, w)) > 0.996) * (0.7 + 0.3 * rng.random((h, w)))   # bright stars
     img = np.stack([R, G, B], -1) + (dust + stars)[..., None]
     big = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), 'RGB')
     d = ImageDraw.Draw(big)                                                      # a few large cross-shaped stars
