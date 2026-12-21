@@ -29,10 +29,8 @@ final class OneModel {
         {0, 0.49f, 0.004f, 0.098f, 0.055f, 0.062f},       // hips
         {-0.05f, 0.37f, 0.004f, 0.05f, 0.13f, 0.052f},    // thighs
         {0.05f, 0.37f, 0.004f, 0.05f, 0.13f, 0.052f},
-        {-0.052f, 0.15f, 0.008f, 0.036f, 0.15f, 0.038f},  // shins, down to the water
-        {0.052f, 0.15f, 0.008f, 0.036f, 0.15f, 0.038f},
-        {-0.053f, 0.012f, -0.012f, 0.03f, 0.014f, 0.05f}, // feet
-        {0.053f, 0.012f, -0.012f, 0.03f, 0.014f, 0.05f},
+        {-0.052f, 0.155f, 0.008f, 0.034f, 0.158f, 0.036f},  // shins, down to the water
+        {0.052f, 0.155f, 0.008f, 0.034f, 0.158f, 0.036f},
         {-0.152f, 0.775f, 0, 0.048f, 0.042f, 0.05f},      // shoulders
         {0.152f, 0.775f, 0, 0.048f, 0.042f, 0.05f},
         {-0.172f, 0.67f, 0.002f, 0.034f, 0.105f, 0.036f}, // upper arms
@@ -55,9 +53,6 @@ final class OneModel {
                 for (float[] e : PARTS) ellipsoid(b, p, e, height * breathe, flip, ex, ey, ez, body, false, t);
             });
             final float glow = mirror == 0 ? alpha : alpha * 0.35f;
-            out.submitCustomGeometry(pose, RenderTypes.entityTranslucent(GLOW), (p, b) -> {
-                for (float[] e : PARTS) ellipsoid(b, p, e, height * breathe * 1.03f, flip, ex, ey, ez, rimColor(glow), true, t);
-            });
             out.submitCustomGeometry(pose, RenderTypes.eyes(GLOW), (p, b) -> {
                 float eyeR = height * 0.0085f * (1f + 0.15f * (float) Math.sin(t * 0.21));
                 for (int side = -1; side <= 1; side += 2)
