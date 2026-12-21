@@ -122,6 +122,17 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.progress.Packages.test(player));
             LOG.info("Eternia smoke: {}", eternia.progress.Awakened.test(server.overworld(), player.blockPosition()));
             LOG.info("Eternia smoke: soul sanctum {}", eternia.progress.Sanctum.testOpen(player));
+            // Legendary playtest powers: Ketsu's Break Strike punch on a fresh dummy, and Mahō's Quantum Rain.
+            run(server, "execute as " + who + " run eternia_profile enter origin_ketsu");
+            run(server, "execute at " + who + " run summon minecraft:husk ^ ^ ^3 {NoAI:1b,NoGravity:1b,Tags:[\"eternia_cast_dummy\"]}");
+            var dummies = player.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, player.getBoundingBox().inflate(8),
+                e -> e.getTags().contains("eternia_cast_dummy") && e.isAlive());
+            LOG.info("Eternia smoke: {}", dummies.isEmpty() ? "Ketsu punch: no dummy" : KetsuPunch.test(player, dummies.get(dummies.size() - 1)));
+            run(server, "execute as " + who + " run eternia_profile exit");
+            run(server, "execute as " + who + " run eternia_profile enter maho");
+            run(server, "execute as " + who + " run eternia_profile charge_test 9");
+            run(server, "execute as " + who + " at @s run eternia_profile cast legend_maho_quantum_rain");
+            LOG.info("Eternia smoke: Quantum Rain cast; Event Horizon {}", EventHorizon.status(player)); // waves run on later ticks
             run(server, "kill @e[tag=eternia_cast_dummy]");
             player.removeAllEffects(); player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO); player.fallDistance = 0;
             run(server, String.format(java.util.Locale.ROOT, "tp %s %.3f %.3f %.3f %.1f %.1f", who, ox, oy, oz, oyaw, opitch));

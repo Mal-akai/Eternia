@@ -19,6 +19,28 @@ public final class SmokeClient {
     private static int ticks = -1, step;
     private static final int SCALE = 2, GW = 427, GH = 240;
 
+    private static net.minecraft.world.phys.Vec3 home; private static float homeYaw;
+
+    /** Runs a command as the test player with operator rights, through the integrated server's console. */
+    static void op(Minecraft mc, String command) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) return;
+        String name = mc.player.getName().getString();
+        server.execute(() -> server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+            "execute as " + name + " at @s run " + command));
+    }
+
+    /** Back to the overworld spot the test started from, looking slightly down. */
+    static void overworld(Minecraft mc) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null || home == null) return;
+        var id = mc.player.getUUID(); var at = home; float yaw = homeYaw;
+        server.execute(() -> {
+            var p = server.getPlayerList().getPlayer(id);
+            if (p != null) { eternia.creation.WhiteRoom.VISITORS.remove(id); p.teleportTo(server.overworld(), at.x, at.y, at.z, java.util.Set.of(), yaw, 12f, false); }
+        });
+    }
+
     /** Moves the test player into the White Room through the integrated server (the test has no operator rights). */
     static void whiteRoom(Minecraft mc, double x, double y, double z, float yaw, float pitch) {
         var server = mc.getSingleplayerServer();
@@ -78,7 +100,7 @@ public final class SmokeClient {
             case 12 -> { section(mc, eternia.codex.Codex.GUIDE); log(mc, "12-guide"); }
             case 13 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
             case 14 -> { key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
-            case 15 -> { key(mc, InputConstants.KEY_ESCAPE); whiteRoom(mc, 0.5, -62, 0.5, 0f, -8f); }
+            case 15 -> { key(mc, InputConstants.KEY_ESCAPE); home = mc.player.position(); homeYaw = mc.player.getYRot(); whiteRoom(mc, 0.5, -62, 0.5, 0f, -8f); }
             // The White Room as the player sees it (sky, lake, The One): screenshots for visual review.
             case 16 -> log(mc, "15-white-room");
             case 17 -> { whiteRoom(mc, 6.5, -62, 8.5, 25f, -28f); }
@@ -86,7 +108,17 @@ public final class SmokeClient {
             case 19 -> { whiteRoom(mc, -14.5, -62, 10.5, -60f, -10f); }
             case 20 -> log(mc, "17-the-one-side");
             case 21 -> { whiteRoom(mc, 0.5, -62, 0.5, 180f, 50f); }
-            case 22 -> { log(mc, "18-lake"); LOG.info("Eternia UI step done"); }
+            case 22 -> log(mc, "18-lake");
+            // Legendary playtest powers GOD wants to try: Mahō's Quantum Rain and Ketsu's Break Strike punch.
+            case 23 -> overworld(mc);
+            case 24 -> { op(mc, "eternia_profile enter maho"); op(mc, "eternia_profile charge_test 9"); op(mc, "eternia_profile cast legend_maho_quantum_rain"); log(mc, "19-quantum-rain-cast"); }
+            case 25 -> log(mc, "20-quantum-rain-charge");
+            case 26 -> log(mc, "21-quantum-rain-waves");
+            case 27 -> log(mc, "22-quantum-rain-late");
+            case 28 -> { op(mc, "eternia_profile exit"); op(mc, "eternia_profile enter origin_ketsu");
+                         op(mc, "summon minecraft:husk ^ ^ ^6 {NoAI:1b,Tags:[\"eternia_cast_dummy\"]}"); }
+            case 29 -> { op(mc, "eternia_profile cast legend_origin_ketsu_break_strike"); log(mc, "23-ketsu-punch"); }
+            case 30 -> { log(mc, "24-ketsu-after"); op(mc, "eternia_profile exit"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }

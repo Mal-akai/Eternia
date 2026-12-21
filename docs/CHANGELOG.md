@@ -1,3 +1,10 @@
+# Ketsu's punch + legendary powers in the tests (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (21 Dec 2026): "I want to test multiple abilities today, specifically Mahō's Quantum Rain and Ketsu's punch".
+
+- **Ketsu's Break Strike is now an anime punch** (`eternia.dev.KetsuPunch`, native `ketsu_punch`): Ketsu blinks in front of the aimed target (up to 10 blocks), the fist lands and the moment freezes for a quarter second (impact frame, white flash, shockwave rings, cracked ground), then the BREAK goes through: 14 + attack damage, Corroded III and Exposed II for 10 s, and the target is blasted away down a 14-block air cannon that hits everything behind it for 7 and knocks it back. A second, smaller impact frame on release.
+- **Tested automatically:** the server launch test punches a dummy and casts Quantum Rain with nine charges; the client test films Quantum Rain (cast, charge, waves) and Ketsu's punch in the world.
+
 # Aristotle's texture overhaul + warm UI (branch claude/progression)
 
 Author: Claude, 21 Dec 2026.

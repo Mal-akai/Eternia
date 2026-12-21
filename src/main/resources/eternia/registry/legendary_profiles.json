@@ -1323,28 +1323,14 @@
               "id": "legend_origin_ketsu_break_strike",
               "name": "Break Strike",
               "target": "aimed",
-              "range": 6,
+              "range": 10,
               "radius": 6,
               "theme": "PHYSICAL",
               "status": "prototype",
-              "do": [
-                [
-                  "damage",
-                  14,
-                  "NONE"
-                ]
-              ],
-              "visuals": [
-                {
-                  "kind": "BEAM",
-                  "anchor": "beam",
-                  "color": "#e5e5e5",
-                  "size": 0.38,
-                  "life": 14,
-                  "length": 0
-                }
-              ],
-              "desc": "14 physical damage. Affects the aimed creature within 6 blocks.",
+              "native": "ketsu_punch",
+              "do": [],
+              "visuals": [],
+              "desc": "Ketsu blinks in front of the target and punches: the moment freezes (impact frame, shockwaves, cracked ground), then the BREAK goes through for 14 plus your attack damage, breaks its guard (Corroded III, Exposed II) and blasts it away down an air cannon that hits everything behind it for 7. Aimed creature within 10 blocks.",
               "visualClass": "PHYSICAL"
             },
             {

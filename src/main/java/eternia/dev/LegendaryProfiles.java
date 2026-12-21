@@ -299,6 +299,7 @@ public final class LegendaryProfiles {
     private static boolean nativeCast(ServerPlayer p, LivingEntity target, JsonObject d) {
         String op = d.get("native").getAsString();
         if (op.startsWith("horizon_")) return EventHorizon.cast(p, op);
+        if (op.equals("ketsu_punch")) return KetsuPunch.cast(p, target);
         if (target == null || !target.isAlive()) return false;
         int amount = d.has("amount") ? d.get("amount").getAsInt() : 0;
         if (op.equals("appraise")) {
