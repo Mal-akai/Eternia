@@ -12,7 +12,7 @@
   "has_fixed_time": true,
   "has_ender_dragon_fight": false,
   "skybox": "overworld",
-  "default_clock": "minecraft:the_end",
+  "default_clock": "minecraft:overworld",
   "attributes": {
     "minecraft:gameplay/bed_rule": {
       "can_set_spawn": "never",

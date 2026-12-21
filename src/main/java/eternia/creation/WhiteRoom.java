@@ -103,7 +103,7 @@ public final class WhiteRoom {
      * reflects a pale sky band and ripples where you walk. Drawn as rendered effects; kept alive while anyone is here.
      */
     static void scenery(ServerLevel room) {
-        one(room, eternia.vfx.SpellFx.WHITE_SKY, new net.minecraft.world.phys.Vec3(0.5, FLOOR, 0.5), 90f);
+        one(room, eternia.vfx.SpellFx.WHITE_SKY, new net.minecraft.world.phys.Vec3(0.5, FLOOR, 0.5), 44f);
         one(room, eternia.vfx.SpellFx.THE_ONE, new net.minecraft.world.phys.Vec3(FIGURE.getX() + 0.5, FLOOR, FIGURE.getZ() + 0.5), 34f);
     }
 

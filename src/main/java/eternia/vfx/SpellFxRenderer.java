@@ -154,7 +154,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
             }
             // The White Room: the same idea in white, drawn with normal transparency (glow cannot show on white).
             case SpellFx.THE_ONE -> OneModel.draw(out, pose, s.size, alpha, s.ex, s.ey, s.ez, s.t);
-            case SpellFx.WHITE_SKY -> { pose.rotate(Axis.YP, (float) Math.toRadians(s.t * 0.03)); soft = true; sphere(out, pose, WSKY, s.size, 0xffffff, alpha, 0); soft = false; }
+            case SpellFx.WHITE_SKY -> { pose.translate(s.ex, 0, s.ez); pose.rotate(Axis.YP, (float) Math.toRadians(s.t * 0.03)); soft = true; sphere(out, pose, WSKY, s.size, 0xffffff, alpha, 0); soft = false; }
             case SpellFx.WHITE_MIRROR -> { pose.translate(0, 0.02, 0); soft = true; flat(out, pose, WMIRROR, s.size, 0xffffff, alpha); soft = false; }
             case SpellFx.WHITE_RING -> { pose.translate(0, 0.03, 0); soft = true; flat(out, pose, WRING, s.size * (0.15f + 0.85f * ease(f)), 0xffffff, alpha * (1f - f)); soft = false; }
             default -> { }
