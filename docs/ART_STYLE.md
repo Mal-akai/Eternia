@@ -1,0 +1,40 @@
+# Eternia art style: match the Excalibur look
+
+GOD/Noxys's modpack plays with these resource packs, so Eternia's own textures, icons, models, GUI and effects should feel like they belong beside them:
+
+- **Excalibur** (by Maffhew), with its add-on packs (Sophisticated, Waystones, Curios & Accessories, Friends & Foes, Illager Invasion, Tom's Simple Storage, Shulker Boxes, Additions & Decorations, Wither/Golem animation)
+- **Fresh Animations** (FA, FA Player, FA All Extensions, EFA): animated vanilla mob models
+
+## Licence rule (important)
+
+Excalibur is **CC BY-NC-ND 3.0: no derivatives**. We may **study** it; we may **not** copy, trace, recolour, edit or ship any of its textures, or build ours on top of them. Fresh Animations' models and animations are likewise not ours. Eternia art is always drawn from scratch; matching a *style* is fine, reusing *pixels* is not. The packs stay out of the repository.
+
+## What the style is (measured from the packs, 20 Dec 2026)
+
+**Resolution and detail**
+- 16×16 for nearly all blocks and items (372 of ~380 sampled blocks; 390 of ~400 items). Don't go higher-res for normal items; 32×32 only for rare special cases.
+- About **9–10 colours per texture**: small hand-picked ramps, no gradients, no noise filters.
+
+**Colour**
+- **Earthy and desaturated**: average saturation ~0.38, average brightness ~0.45 (mid-dark). Bright colour is saved for the thing that matters (an emerald, an amethyst, a glowing rune) and set against muted surroundings.
+- Stone, wood and metal are warm greys and browns, never pure grey.
+- Magic colours (amethyst purple, ender teal) are rich but still shaded into dark tones; avoid neon.
+
+**Shape and shading**
+- **Items:** a dark, slightly coloured outline around the silhouette; light from the top left; 2–3 shade steps per material; a single bright highlight pixel or two on metal and gems.
+- **Blocks:** worn, hand-built feel: visible stones, planks and seams with darker mortar and chipped edges; framed patterns (e.g. iron block has a border and inset).
+- Medieval-adventure mood: leather, wood, iron, parchment, old stone.
+
+**GUI**
+- Panels are **dark warm brown** (like stained wood or leather), brightness ~0.24, with **tan/brass bevelled borders** (light top-left edge, dark bottom-right).
+- Slots are recessed dark brown squares with a faint inner bevel.
+- Buttons: a dark brown wooden bar with a light tan frame.
+- Text is cream or warm white, not pure white; accents in gold/brass.
+- Eternia's current "Obsidian & Brass" theme fits the brass trim; its navy panels should drift toward Excalibur's warm dark brown so screens don't clash with the inventory.
+
+**Mobs and models**
+- Fresh Animations keeps vanilla proportions but adds smooth, characterful motion (breathing, head turns, blinking, weight shifts). Eternia creatures should animate with the same care: idle breathing and secondary motion at minimum, no stiff T-poses.
+
+## Exceptions
+
+Spell effects, the White Room and The One are allowed to be brighter, cleaner and more "anime" (GOD's direction): they are meant to stand out from the rustic world. Their *UI* (icons, menus) still follows the rules above.
