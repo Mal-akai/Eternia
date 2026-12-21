@@ -8,7 +8,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Random;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -67,16 +66,26 @@ public final class Packages {
     /** A package is usable if its first skill exists. */
     static boolean usable(Pack p) { return !p.skills().isEmpty() && Abilities.ALL.containsKey(p.skills().get(0).cast()); }
 
-    /** The three packages offered at creation: those of the hidden Word first, then others (stable per Word and reroll). */
+    /** Preserve catalog order for the index sent back by the client. Never pad with unrelated gifts. */
     public static List<Pack> offers(ServerPlayer p) {
         String word = PlayerWord.key(p);
-        var out = new ArrayList<Pack>();
-        for (var pk : ALL.values()) if (pk.word().equals(word) && usable(pk) && out.size() < 3) out.add(pk);
-        var rest = new ArrayList<Pack>();
-        for (var pk : ALL.values()) if (!out.contains(pk) && usable(pk)) rest.add(pk);
-        var rng = new Random(word.hashCode() * 31L + PlayerPoints.journal(p).getIntOr("creationRerolls", 0));
-        while (out.size() < 3 && !rest.isEmpty()) out.add(rest.remove(rng.nextInt(rest.size())));
-        return out;
+        return ALL.values().stream().filter(pk -> pk.word().equals(word) && usable(pk)).toList();
+    }
+
+    /** One paragraph per technique, in acquisition order. Use the registered cast for actual costs and effects. */
+    public static String preview(Pack pack) {
+        var lines = new ArrayList<String>();
+        for (var skill : pack.skills()) {
+            var a = Abilities.ALL.get(skill.cast());
+            if (a == null || skill.tier() < 0 || skill.tier() >= TIER_AT.length) continue;
+            String when = skill.tier() == 0 ? "At birth" : TIER_AT[skill.tier()] + " successful casts";
+            String effect = a.description().split(" \\(Systemus gift", 2)[0];
+            String seconds = java.math.BigDecimal.valueOf(a.cooldownTicks()).divide(java.math.BigDecimal.valueOf(20))
+                .stripTrailingZeros().toPlainString();
+            lines.add(when + "  /  " + a.name() + "\n" + a.cost() + " " + a.fuel() + "   ·   " + seconds
+                + "s cooldown\n" + effect.replace('\n', ' '));
+        }
+        return String.join("\n\n", lines);
     }
 
     public static Pack owned(ServerPlayer p) { return ALL.get(PlayerPoints.journal(p).getStringOr("package", "")); }
