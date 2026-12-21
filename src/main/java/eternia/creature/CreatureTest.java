@@ -39,7 +39,7 @@ public final class CreatureTest {
 
     private static String attack(ServerLevel w, Vec3 at, String id, java.util.function.BiConsumer<Beast, LivingEntity> how) {
         Beast b = Creatures.BEASTS.get(id).get().create(w, EntitySpawnReason.COMMAND);
-        var t = EntityType.PIG.create(w, EntitySpawnReason.COMMAND);
+        var t = net.minecraft.world.entity.EntityTypes.PIG.create(w, EntitySpawnReason.COMMAND);
         if (b == null || t == null) return "could not spawn";
         int y = w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) at.x, (int) at.z);
         b.snapTo(at.x, y, at.z, 0, 0); t.snapTo(at.x + 1.5, y, at.z, 0, 0);

@@ -34,6 +34,7 @@ public final class Creatures {
             var holder = ENTITIES.registerEntityType(d.id(), Beast::new, MobCategory.valueOf(d.category()), b -> {
                 b.sized(d.width(), d.height()).clientTrackingRange(d.tier() >= 4 ? 12 : 8);
                 if (!d.realm().equals("overworld") || d.has("hit:fire") || d.has("burn")) b.fireImmune();
+                return b;
             });
             BEASTS.put(d.id(), holder);
             EGGS.registerItem(d.id() + "_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(holder.get())));
