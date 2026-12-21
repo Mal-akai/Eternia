@@ -5,7 +5,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
@@ -25,7 +24,6 @@ public record CastPose(int entity, int kind, int millis) implements CustomPacket
     public static void play(ServerPlayer p, int kind) {
         int ms = switch (kind) { case PUNCH -> 450; case SLAM -> 700; case SPREAD -> 900; default -> 600; };
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new CastPose(p.getId(), kind, ms));
-        if (kind == PUNCH || kind == SLAM) p.swing(InteractionHand.MAIN_HAND, true); // vanilla swing as well
     }
 
     /** Picks a pose from how a move targets and what it costs. */

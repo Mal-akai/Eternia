@@ -3,7 +3,7 @@
 Author: Claude, from GOD/Noxys (21 Dec 2026): "I don't like abilities that require to look at a target ... sometimes I just want to show off my move ... and just hit a tree"; "abilities need some animation for the player like moving arms".
 
 - **Every move goes off without a target.** It still locks onto a creature you look at; with none, it fires at the spot you look at (the block you look at, or 24 blocks out): beams, flashes and area effects land there, and areas hit whatever stands around that spot. The cost and cooldown are spent as usual; package mastery only grows on real hits. Ketsu's punch lunges where you look and its air cannon cracks the block it reaches (a tree, a wall), without destroying it.
-- **Casting animations.** Players now move when they cast (seen by everyone, and by you in third person): a punch (wind back, fist thrown) for physical strikes; both palms pushed forward for spells; both arms raised for buffs on yourself; arms raised then slammed down for area moves; arms spread wide for moves on allies and Quantum Rain. Physical strikes also swing the hand.
+- **Casting animations.** Players now move when they cast (seen by everyone, and by you in third person): a punch (wind back, fist thrown) for physical strikes; both palms pushed forward for spells; both arms raised for buffs on yourself; arms raised then slammed down for area moves; arms spread wide for moves on allies and Quantum Rain.
 
 # Ketsu's punch + legendary powers in the tests (branch claude/progression)
 
