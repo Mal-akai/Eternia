@@ -83,5 +83,6 @@
   "subtitles.eternia.effect.resonance": "Resonance pulses",
   "subtitles.eternia.effect.absorb": "Energy absorbed",
   "subtitles.eternia.ascension.begin": "Energy gathers",
-  "subtitles.eternia.ascension.complete": "Ascension"
+  "subtitles.eternia.ascension.complete": "Ascension",
+  "itemGroup.eternia_everything": "Eternia • Everything"
 }

@@ -41,6 +41,35 @@ public final class Skills {
         .displayItems((params, out) -> { for (String id : universal()) out.accept(book(id)); })
         .build());
 
+    /**
+     * Every Eternia item in one place (Noxys 21 Dec: "I'm not seeing a lot of the implemented items in the creative
+     * tabs"): all items of every Eternia module, found automatically, so nothing new is ever missing from creative.
+     */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ALL_TAB = TABS.register("everything", () -> CreativeModeTab.builder()
+        .title(Component.translatable("itemGroup.eternia_everything"))
+        .icon(() -> book("magic_sense"))
+        .displayItems((params, out) -> {
+            var items = new java.util.ArrayList<net.minecraft.resources.Identifier>();
+            for (var key : net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet())
+                if (key.getNamespace().startsWith("eternia")) items.add(key);
+            items.sort(java.util.Comparator.comparing(net.minecraft.resources.Identifier::toString));
+            for (var key : items) {
+                var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(key);
+                if (item == null || item == BOOK.get()) continue;
+                try { out.accept(new net.minecraft.world.item.ItemStack(item)); } catch (Exception ignored) { }
+            }
+            for (String id : universal()) out.accept(book(id));
+        })
+        .build());
+
+    /** Launch-test: how many Eternia items exist, by module. */
+    public static String census() {
+        var count = new java.util.TreeMap<String, Integer>();
+        for (var key : net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet())
+            if (key.getNamespace().startsWith("eternia")) count.merge(key.getNamespace(), 1, Integer::sum);
+        return "items by module " + count + " (all in the Eternia Everything tab)";
+    }
+
     static void register(IEventBus bus) { ITEMS.register(bus); TABS.register(bus); }
 
     /** Every Universal Skill: Force techniques (Stamina) and Magic Sense. */

@@ -5,6 +5,7 @@ Author: Claude, from GOD/Noxys (21 Dec 2026): "quantum rain does not look good e
 - **Charge-up:** the sky above the target fills with big, vivid four-point stars (magenta, gold, teal, violet, cyan, orange, white) that twinkle and face you, more and bigger as release nears; a pulsing magic circle on the ground.
 - **Release:** five stacked magic circles open overhead (one per element of the spectrum) plus one on the ground, with a burst of light.
 - **Each of the five waves** drops 6 + charges spears of light from 26 blocks up, each falling through two halo rings; where they land: a flash, a ring, sparks, an explosion puff and a **small crater** (up to 14 blocks per spear, 260 per cast; no drops; bedrock, obsidian-hard blocks and anything with contents such as chests survive). The Singularity adds a dense extra volley at the centre.
+- **"Eternia • Everything" creative tab:** every item from every Eternia module (core, Dragonkind, Dungeons, Relics, Glory, Artisans, Forging) plus every skill book, found automatically, so newly added items always show up.
 - **Playtest moves on keys:** entering a profile (`/eternia_profile enter maho` etc.) fills **loadout 3** with that profile's moves, ultimates first, on R G V H N; they also appear on the Skills page to rebind. They cost nothing; their own rules (Quantum Rain's charges) still apply.
 
 # No target needed + casting animations (branch claude/progression)
