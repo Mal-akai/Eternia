@@ -29,6 +29,8 @@ public final class Codex extends Screen implements CharacterPanel.Host {
         .map(c -> c.getModInfo().getVersion().toString()).orElse("?");
 
     private int section;
+    private final eternia.client.Transition motion = new eternia.client.Transition();
+    private long switched = System.currentTimeMillis();
     private final Screen[] panels = new Screen[NAMES.length];
 
     private Codex(int section, Screen character) {
@@ -86,8 +88,16 @@ public final class Codex extends Screen implements CharacterPanel.Host {
 
     @Override public boolean isPauseScreen() { return false; }
 
+    @Override public void onClose() { motion.close(); }
+
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
-        g.fill(0, 0, width, height, 0xc0030609);
+        if (motion.closed()) { super.onClose(); return; }
+        g.fill(0, 0, width, height, motion.shade(0xc0030609));
+        motion.push(g, width, height);
+        try { frame(g, mx, my, dt); } finally { g.pose().popMatrix(); }
+    }
+
+    private void frame(GuiGraphicsExtractor g, int mx, int my, float dt) {
         // Frame.
         g.fill(MARGIN - 2, MARGIN - 2, width - MARGIN + 2, height - MARGIN + 2, EDGE);
         g.fill(MARGIN - 1, MARGIN - 1, width - MARGIN + 1, height - MARGIN + 1, NIGHT);
@@ -116,7 +126,9 @@ public final class Codex extends Screen implements CharacterPanel.Host {
         originX = cx; originY = cy;
         g.enableScissor(cx, cy, cx + contentW(width), cy + contentH(height));
         g.pose().pushMatrix();
-        g.pose().translate((float) cx, (float) cy);
+        // A new section slides in from the right.
+        float slide = Math.min(1f, (System.currentTimeMillis() - switched) / 180f);
+        g.pose().translate((float) cx + (1f - slide) * (1f - slide) * 18f, (float) cy);
         p.extractRenderState(g, mx - cx, my - cy, dt);
         g.pose().popMatrix();
         g.disableScissor();
@@ -141,6 +153,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
     }
 
     @Override public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
+        if (motion.closing()) return true;
         for (int i = 0; i < NAMES.length; i++)
             if (shown(i) && inside(e.x(), e.y(), sectionX(), sectionY(i), SECTION_W, SECTION_H)) { select(i); return true; }
         if (inside(e.x(), e.y(), contentX(), contentY(), contentW(width), contentH(height)))
@@ -162,6 +175,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
     }
 
     void select(int i) {
+        if (i != section) switched = System.currentTimeMillis();
         section = i;
         if (i == CHARACTER && panels[CHARACTER] == null) CharacterPanel.request(0);
     }

@@ -237,7 +237,21 @@ public final class WhiteRoomScreen extends Screen {
         var mc = Minecraft.getInstance();
         if (System.currentTimeMillis() - confirmedAt < 15000) return;
         if (mc.gui.screen() instanceof WhiteRoomScreen w && !w.preview) { w.update(o); return; }
+        if (eternia.compat.Compat.dreamsMenu() && pending == null) { pending = o; waited = 0; calm = 0; return; }
         mc.gui.setScreen(new WhiteRoomScreen(o, false, 0));
+    }
+
+    // With Dreams Menu, joining plays its arrival cutscene first: the wishes open once the screen has been clear
+    // for a second (the cutscene is over or skipped), and at the latest after 40 seconds.
+    private static CreationOpen pending;
+    private static int waited, calm;
+    public static void tick() {
+        if (pending == null) return;
+        var mc = Minecraft.getInstance();
+        if (mc.player == null) { pending = null; return; }
+        waited++;
+        calm = mc.gui.screen() == null && mc.player.tickCount > 60 ? calm + 1 : 0;
+        if (calm >= 20 || waited > 800) { var o = pending; pending = null; mc.gui.setScreen(new WhiteRoomScreen(o, false, 0)); }
     }
 
     /** Launch-test preview (no messages to the server). */

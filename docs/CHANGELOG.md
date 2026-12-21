@@ -1,3 +1,12 @@
+# Menus animate; Dreams Menu compatibility (branch claude/creatures)
+
+Author: Claude, from GOD/Noxys (21 Dec 2026): he plays with Dreams Menu, Fresh Animations and Better Combat and likes how Dreams Menu animates its intro and outro.
+
+- **Codex intro and outro:** the Codex (J, K) now grows in with a soft settle and the backdrop fades in; closing sinks and fades it out; switching sections slides the new page in. Original code (`eternia/client/Transition`).
+- **Dreams Menu compatibility (detection only; no part of Dreams Menu is in Eternia, per its license):**
+  - When Dreams Menu is installed, Eternia no longer restyles the title screen, so its animated 3D menu shows untouched.
+  - On first join, the White Room wishes wait until the arrival cutscene is over (the screen has been clear for a second; at most 40 seconds), instead of cutting it off.
+
 # Living-world creatures: Aristotle's first 26 species (branch claude/creatures)
 
 Author: Claude, from GOD/Noxys's "content dump all the Eternia-themed mobs" (#16) and Aristotle's roster.

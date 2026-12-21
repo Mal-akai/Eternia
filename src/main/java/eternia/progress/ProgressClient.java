@@ -62,6 +62,7 @@ public final class ProgressClient {
 
     private static void keys(ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
+        eternia.creation.WhiteRoomScreen.tick();
         if (mc.player == null) return;
         while (TREE.consumeClick()) if (mc.gui.screen() == null) eternia.codex.Codex.open(eternia.codex.Codex.ARTS);
         while (WORD.consumeClick()) if (mc.gui.screen() == null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.WORD, "", 0));
