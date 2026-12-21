@@ -63,29 +63,37 @@ public final class SpecPowers {
             var kit = entry.getValue().getAsJsonObject();
             if (kit.has("fuel") && kit.get("fuel").getAsString().equalsIgnoreCase("stamina")) PHYSICAL.add(word);
             var k = WordPowers.kit(word);
+            int visualIndex = 0;
             for (var el : kit.getAsJsonArray("abilities")) {
                 var a = el.getAsJsonObject();
                 k.ex(a.get("name").getAsString(), a.get("desc").getAsString(), str(a, "en", ""), a.has("stage") ? a.get("stage").getAsInt() : 1,
-                    a.get("cost").getAsInt(), a.get("cd").getAsInt(), cast(a));
+                    a.get("cost").getAsInt(), a.get("cd").getAsInt(), cast(a, true, "word:" + word + ":" + visualIndex++, PHYSICAL.contains(word)));
             }
         }
     }
 
     /** Builds a cast from one data ability. */
-    public static WordPower.Cast cast(JsonObject a) {
+    public static WordPower.Cast cast(JsonObject a) { return cast(a, true); }
+
+    /** Profile/ability callers with bespoke visuals can suppress the fallback effect. */
+    public static WordPower.Cast cast(JsonObject a, boolean fallbackVisuals) {
+        return cast(a, fallbackVisuals, str(a, "id", ""), str(a, "fuel", "").equalsIgnoreCase("stamina") || str(a, "visualClass", "").equals("PHYSICAL"));
+    }
+    public static WordPower.Cast cast(JsonObject a, boolean fallbackVisuals, String visualKey, boolean physical) {
         String target = str(a, "target", "self");
         double range = num(a, "range", 16), radius = num(a, "radius", 5);
         Vfx.Theme theme = Vfx.Theme.valueOf(str(a, "theme", "TAO").toUpperCase(Locale.ROOT));
         JsonArray steps = a.getAsJsonArray("do");
         return (p, en) -> {
             double m = en ? 1.5 : 1.0, reach = en ? 1.4 : 1.0;
+            LivingEntity focus = target.equals("aimed") || target.equals("aimed_area") ? WordPowers.aimed(p, range * reach) : null;
             List<LivingEntity> targets = switch (target) {
-                case "aimed" -> WordPowers.one(WordPowers.aimed(p, range * reach));
+                case "aimed" -> WordPowers.one(focus);
                 case "area" -> WordPowers.near(p, radius * reach);
                 case "cone" -> cone(p, radius * reach);
                 case "allies" -> WordPowers.allies(p, radius * reach);
                 case "aimed_area" -> {
-                    var t = WordPowers.aimed(p, range * reach);
+                    var t = focus;
                     if (t == null) yield List.of();
                     var out = new ArrayList<LivingEntity>();
                     for (var e : WordPowers.near(p, range * reach + radius)) if (e.distanceToSqr(t) <= radius * radius * reach * reach) out.add(e);
@@ -94,9 +102,9 @@ public final class SpecPowers {
                 default -> List.of(p);
             };
             if (targets.isEmpty()) return false;
+            var visual = fallbackVisuals ? eternia.vfx.PowerVisuals.capture(p, a, visualKey, physical, target, range * reach, radius * reach, focus, targets) : null;
             for (JsonElement s : steps) step(p, s.getAsJsonArray(), targets, m);
-            if (target.equals("self") || target.equals("allies")) Vfx.self(p, theme, m);
-            else Vfx.cast(p, theme, m * (target.equals("area") ? 1.5 : 1));
+            if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
             return true;
         };
     }

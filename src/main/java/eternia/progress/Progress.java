@@ -223,24 +223,34 @@ public final class Progress {
             }));
             return;
         }
+        eternia.vfx.PowerVisuals.consume(p);
+        var visual = eternia.vfx.PowerVisuals.hardcoded(p, ability.id());
         if (!ability.cast().apply(p)) { p.sendOverlayMessage(Component.literal(ability.name() + ": nothing to use it on (look at a target)")); return; }
         pay(p, ability);
         mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
-        AbilityVfx.play(p, ability.id());
+        if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
         castVfx(p, ability);
         Packages.used(p, ability.id());
     }
 
     /** Big themed cast effects (#49; Noxys wants them flashy). A gift takes the look of its Word's element. */
+    public static void playCastVisual(ServerPlayer p, Ability a) { castVfx(p,a); }
     static void castVfx(ServerPlayer p, Ability a) {
+        if (eternia.vfx.PowerVisuals.consume(p)) return;
         String affinity = "";
         if (a.id().startsWith("gift_")) {
             String word = a.id().substring(5, a.id().lastIndexOf('_')).toUpperCase(java.util.Locale.ROOT);
             affinity = word + " " + eternia.artisans.PlayerWord.affinity(word);
         }
-        var theme = eternia.power.Vfx.theme(a.id() + " " + a.name(), affinity);
+        var data = Abilities.DATA_SKILLS.get(a.id());
+        var theme = a.fuel() == Ability.Fuel.STAMINA ? eternia.power.Vfx.Theme.PHYSICAL : data != null && data.has("theme") ? eternia.power.Vfx.Theme.valueOf(data.get("theme").getAsString().toUpperCase(java.util.Locale.ROOT)) : eternia.power.Vfx.theme(a.id() + " " + a.name(), affinity);
         double power = a.fuel() == Ability.Fuel.TAO ? 1.5 + eternia.life.Souls.of(p).capacity() / 2000.0 : 1.3;
-        if (eternia.power.Vfx.aimed(p, 24) != null) eternia.power.Vfx.cast(p, theme, power); else eternia.power.Vfx.self(p, theme, power);
+        boolean spell = a.id().startsWith("spell_") || a.id().equals("ember_dart") || a.id().equals("frost_guard");
+        if (eternia.power.Vfx.aimed(p, 24) != null) {
+            if (spell) eternia.power.Vfx.spellCast(p, theme, power); else eternia.power.Vfx.cast(p, theme, power);
+        } else {
+            if (spell) eternia.power.Vfx.spellSelf(p, theme, power); else eternia.power.Vfx.self(p, theme, power);
+        }
     }
 
     static boolean canPay(ServerPlayer p, Ability a) {

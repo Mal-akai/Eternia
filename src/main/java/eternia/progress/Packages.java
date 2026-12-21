@@ -21,8 +21,12 @@ public final class Packages {
     private Packages() {}
 
     /** One package skill: the cast it uses and its unlock tier. */
-    public record Skill(String id, String name, String cast, int tier) {}
-    public record Pack(String id, String name, String description, String word, List<Skill> skills) {}
+    public record Skill(String id, String name, String cast, int tier) {
+        public PowerRarity.Rating rarity(){return PowerRarity.skill(id);}
+    }
+    public record Pack(String id, String name, String description, String word, List<Skill> skills) {
+        public PowerRarity.Rating rarity(){return PowerRarity.ability(id);}
+    }
     public static final Map<String, Pack> ALL = new LinkedHashMap<>();
     /** Mastery (package skill uses) needed for each tier. */
     static final int[] TIER_AT = {0, 25, 100, 250, 500};
@@ -51,7 +55,7 @@ public final class Packages {
 
     /** Registers a package-only skill as a castable ability. */
     static void register(JsonObject s, String fuel) {
-        var cast = eternia.word.SpecPowers.cast(s);
+        var cast = eternia.word.SpecPowers.cast(s, true, s.get("id").getAsString(), fuel.equalsIgnoreCase("STAMINA"));
         String id = s.get("id").getAsString();
         if (Abilities.ALL.containsKey(id)) return;
         Abilities.ALL.put(id, new Ability(id, s.get("name").getAsString(), s.has("desc") ? s.get("desc").getAsString() : "",
@@ -109,7 +113,7 @@ public final class Packages {
         int after = tier(p);
         if (after > before) {
             for (var s : pack.skills()) if (s.tier() == after && Abilities.ALL.containsKey(s.cast())) {
-                p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " grows: you learned " + s.name() + ".").withColor(0xffce71));
+                p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " grows: you learned " + s.name() + " [" + PowerRarity.label(s.rarity()) + "].").withColor(0xffce71));
                 Progress.autoSlot(p, s.cast());
             }
             Progress.sync(p);

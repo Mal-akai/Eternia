@@ -1,0 +1,3782 @@
+{
+  "schemaVersion": 1,
+  "notes": [
+    "All profile skill names, visuals, numerical values and finite gameplay expressions are prototypes unless independently confirmed. Historical Word identities and explicit canon statements are retained; no ordinary character roll, canonical incarnation or profile ownership is changed.",
+    "The One's complete CREATE authority is not bounded by these skill prototypes. The One testing session is a server-operator feature, not a canonical permanent grant of other souls' Words.",
+    "Tao and health transfers conserve actual sources; native actions are limited to non-player creatures except read-only appraisal. Monarch break requires explicit self-confirmation. Absorption does not delete soul identity."
+  ],
+  "profiles": {
+    "the_one": {
+      "displayName": "The One",
+      "sourceWord": "CREATE",
+      "wordRecordStatus": "confirmed",
+      "canon": "Origin of Tao and souls; CREATE is singular and absolute/retroactive in lore. These finite test casts are not the full Word.",
+      "visibility": "OPERATOR_PLAYTEST_ONLY",
+      "palette": {
+        "primary": "#fff4da",
+        "accent": "#fffdf5",
+        "provisional": true
+      },
+      "packages": [
+        {
+          "id": "legend_the_one_genesis",
+          "name": "Genesis",
+          "skills": [
+            {
+              "id": "legend_the_one_i_create_light",
+              "name": "I Create Light",
+              "target": "aimed",
+              "range": 28,
+              "radius": 28,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  18,
+                  "LIGHT"
+                ],
+                [
+                  "effect",
+                  "minecraft:glowing",
+                  15,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#fff4da",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "18 light damage; glowing for 15s. Affects the aimed creature within 28 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_the_one_i_create_flame",
+              "name": "I Create Flame",
+              "target": "cone",
+              "range": 14,
+              "radius": 14,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  15,
+                  "FIRE"
+                ],
+                [
+                  "fire",
+                  8
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#fffdf5",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "15 fire damage; ignite for 8s. Affects non-allied living creatures ahead within 14 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_the_one_i_create_force",
+              "name": "I Create Force",
+              "target": "area",
+              "range": 12,
+              "radius": 12,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  14,
+                  "WIND"
+                ],
+                [
+                  "push",
+                  3,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#fffdf5",
+                  "size": 12,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "14 wind damage; repel creatures. Affects nearby non-allied living creatures within 12 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_the_one_i_create_life",
+              "name": "I Create Life",
+              "target": "allies",
+              "range": 12,
+              "radius": 12,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "heal",
+                  18
+                ],
+                [
+                  "effect",
+                  "minecraft:regeneration",
+                  12,
+                  0
+                ],
+                [
+                  "self",
+                  "minecraft:regeneration",
+                  12,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#fffdf5",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "restore 18 health; regeneration for 12s. Affects the caster and nearby players within 12 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_the_one_authorship",
+          "name": "Authorship",
+          "skills": [
+            {
+              "id": "legend_the_one_i_create_shelter",
+              "name": "I Create Shelter",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "shield",
+                  32
+                ],
+                [
+                  "effect",
+                  "minecraft:resistance",
+                  16,
+                  2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#fffdf5",
+                  "size": 4,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "up to 32 absorption health; resistance for 16s. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_the_one_i_create_motion",
+              "name": "I Create Motion",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "dash",
+                  2.8,
+                  0.6
+                ],
+                [
+                  "effect",
+                  "minecraft:speed",
+                  12,
+                  2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#fffdf5",
+                  "size": 5,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "forward dash; speed for 12s. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_the_one_i_create_space",
+              "name": "I Create Space",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "blink",
+                  18
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "FLASH",
+                  "anchor": "caster",
+                  "color": "#fffdf5",
+                  "size": 1.7,
+                  "life": 10,
+                  "length": 0
+                }
+              ],
+              "desc": "short-range teleport. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_the_one_i_create_a_path",
+              "name": "I Create a Path",
+              "target": "allies",
+              "range": 12,
+              "radius": 12,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:slow_falling",
+                  30,
+                  0
+                ],
+                [
+                  "self",
+                  "minecraft:slow_falling",
+                  30,
+                  0
+                ],
+                [
+                  "effect",
+                  "minecraft:night_vision",
+                  60,
+                  0
+                ],
+                [
+                  "self",
+                  "minecraft:night_vision",
+                  60,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#fff4da",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "slow falling for 30s; night vision for 60s. Affects the caster and nearby players within 12 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_the_one_divine_declaration",
+          "name": "Divine Declaration",
+          "skills": [
+            {
+              "id": "legend_the_one_i_did_not_create_this_affliction",
+              "name": "I Did Not Create This Affliction",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "cleanse"
+                ],
+                [
+                  "selfheal",
+                  16
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "FLASH",
+                  "anchor": "caster",
+                  "color": "#fffdf5",
+                  "size": 1.7,
+                  "life": 10,
+                  "length": 0
+                }
+              ],
+              "desc": "cleanse harmful conditions; restore 16 health. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_the_one_i_create_renewal",
+              "name": "I Create Renewal",
+              "target": "allies",
+              "range": 16,
+              "radius": 16,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "cleanse"
+                ],
+                [
+                  "heal",
+                  24
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#fffdf5",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "cleanse harmful conditions; restore 24 health. Affects the caster and nearby players within 16 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_the_one_i_create_a_boundary",
+              "name": "I Create a Boundary",
+              "target": "area",
+              "range": 14,
+              "radius": 14,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "push",
+                  4,
+                  0.2
+                ],
+                [
+                  "effect",
+                  "minecraft:slowness",
+                  12,
+                  2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#fffdf5",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "repel creatures; slowness for 12s. Affects nearby non-allied living creatures within 14 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_the_one_white_room_echo",
+              "name": "White Room Echo",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:night_vision",
+                  20,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "WHITE_SKY",
+                  "anchor": "caster",
+                  "color": "#fff4da",
+                  "size": 32,
+                  "life": 48,
+                  "length": 0
+                },
+                {
+                  "kind": "WHITE_MIRROR",
+                  "anchor": "caster",
+                  "color": "#fffdf5",
+                  "size": 18,
+                  "life": 48,
+                  "length": 0
+                },
+                {
+                  "kind": "WHITE_RING",
+                  "anchor": "caster",
+                  "color": "#fff4da",
+                  "size": 5,
+                  "life": 48,
+                  "length": 0
+                }
+              ],
+              "desc": "Manifest a temporary White Room visual echo with The One's cosmic silhouette and reflection; brief night vision only, not actual realm creation.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        }
+      ]
+    },
+    "noxys": {
+      "displayName": "Noxys",
+      "sourceWord": "DEVOUR",
+      "wordRecordStatus": "confirmed",
+      "canon": "Consumption is the confirmed Word; the exact historical moves and affinity are not recovered. Energy can be consumed, never delete a soul's ego or identity.",
+      "visibility": "OPERATOR_PLAYTEST_ONLY",
+      "palette": {
+        "primary": "#8948d5",
+        "accent": "#efabff",
+        "provisional": true
+      },
+      "packages": [
+        {
+          "id": "legend_noxys_devouring_hand",
+          "name": "Devouring Hand",
+          "skills": [
+            {
+              "id": "legend_noxys_devour_reserve",
+              "name": "Devour Reserve",
+              "target": "aimed",
+              "range": 12,
+              "radius": 12,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "reverse_beam",
+                  "color": "#8948d5",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "tao_in",
+              "amount": 40,
+              "desc": "Move available current Tao from another non-player soul into your available capacity; no overflow.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_noxys_devour_vitality",
+              "name": "Devour Vitality",
+              "target": "aimed",
+              "range": 8,
+              "radius": 8,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "reverse_beam",
+                  "color": "#8948d5",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "health_in",
+              "amount": 8,
+              "desc": "Transfer available living vitality into your missing health, leaving the source alive.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_noxys_devouring_grip",
+              "name": "Devouring Grip",
+              "target": "aimed",
+              "range": 10,
+              "radius": 10,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [
+                [
+                  "push",
+                  -2.1,
+                  0.2
+                ],
+                [
+                  "effect",
+                  "minecraft:weakness",
+                  8,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "reverse_beam",
+                  "color": "#8948d5",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "pull creatures inward; weakness for 8s. Affects the aimed creature within 10 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_noxys_abyssal_hunger",
+          "name": "Abyssal Hunger",
+          "skills": [
+            {
+              "id": "legend_noxys_hunger_pulse",
+              "name": "Hunger Pulse",
+              "target": "area",
+              "range": 8,
+              "radius": 8,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  8,
+                  "DARKNESS"
+                ],
+                [
+                  "push",
+                  -1.8,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#efabff",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "8 darkness damage; pull creatures inward. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_noxys_ravenous_maw",
+              "name": "Ravenous Maw",
+              "target": "aimed",
+              "range": 16,
+              "radius": 16,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  13,
+                  "DARKNESS"
+                ],
+                [
+                  "effect",
+                  "minecraft:weakness",
+                  8,
+                  1
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "reverse_beam",
+                  "color": "#8948d5",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "13 darkness damage; weakness for 8s. Affects the aimed creature within 16 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_noxys_devouring_vortex",
+              "name": "Devouring Vortex",
+              "target": "area",
+              "range": 10,
+              "radius": 10,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  11,
+                  "DARKNESS"
+                ],
+                [
+                  "push",
+                  -2.5,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "MIRROR",
+                  "anchor": "caster",
+                  "color": "#8948d5",
+                  "size": 10,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "11 darkness damage; pull creatures inward. Affects nearby non-allied living creatures within 10 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_noxys_consumed_power",
+          "name": "Consumed Power",
+          "skills": [
+            {
+              "id": "legend_noxys_borrowed_vitality",
+              "name": "Borrowed Vitality",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [
+                [
+                  "shield",
+                  12
+                ],
+                [
+                  "effect",
+                  "minecraft:regeneration",
+                  8,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "MIRROR",
+                  "anchor": "caster",
+                  "color": "#8948d5",
+                  "size": 5,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "up to 12 absorption health; regeneration for 8s. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_noxys_hunger_shroud",
+              "name": "Hunger Shroud",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:invisibility",
+                  8,
+                  0
+                ],
+                [
+                  "effect",
+                  "minecraft:speed",
+                  8,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "MIRROR",
+                  "anchor": "caster",
+                  "color": "#8948d5",
+                  "size": 5,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "invisibility for 8s; speed for 8s. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_noxys_abyssal_release",
+              "name": "Abyssal Release",
+              "target": "cone",
+              "range": 12,
+              "radius": 12,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  15,
+                  "DARKNESS"
+                ],
+                [
+                  "push",
+                  2.5,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#8948d5",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "15 darkness damage; repel creatures. Affects non-allied living creatures ahead within 12 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        }
+      ]
+    },
+    "maho": {
+      "displayName": "Mahō",
+      "sourceWord": "TRANSFER",
+      "wordRecordStatus": "confirmed",
+      "canon": "Confirmed: Mahō's Word is TRANSFER; he transferred his Monarch away. His canonical Ascendant Main Ability is Event Horizon, powered by Aethernexus: absorption and conversion of elemental energies, with Quantum Rain as its spell. The other transfer packages are provisional and are NOT confirmed canonical ability names.",
+      "visibility": "OPERATOR_PLAYTEST_ONLY",
+      "palette": {
+        "primary": "#43dbff",
+        "accent": "#9062ff",
+        "provisional": false
+      },
+      "packages": [
+        {
+          "id": "legend_maho_event_horizon",
+          "name": "Event Horizon",
+          "skills": [
+            {
+              "id": "legend_maho_energy_absorption",
+              "name": "Energy Absorption",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "native": "horizon_absorb",
+              "do": [],
+              "visualClass": "ABILITY",
+              "visuals": [],
+              "desc": "Arm reactive absorption; external tagged elemental damage fills the finite 60-second charge ledger. Capacity governs full versus partial absorption."
+            },
+            {
+              "id": "legend_maho_recharge",
+              "name": "Recharge",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "native": "horizon_recharge",
+              "do": [],
+              "visualClass": "ABILITY",
+              "visuals": [],
+              "desc": "Convert up to three stored charges into missing Magika; no overflow."
+            },
+            {
+              "id": "legend_maho_refraction",
+              "name": "Refraction",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "native": "horizon_refraction",
+              "do": [],
+              "visualClass": "ABILITY",
+              "visuals": [],
+              "desc": "Spend two charges to empower the next matching-element hit."
+            },
+            {
+              "id": "legend_maho_overclock",
+              "name": "Overclock",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "native": "horizon_overclock",
+              "do": [],
+              "visualClass": "ABILITY",
+              "visuals": [],
+              "desc": "Spend a charge for temporary resistance to the latest stored element."
+            },
+            {
+              "id": "legend_maho_quantum_rain",
+              "name": "Quantum Rain",
+              "target": "self",
+              "range": 48,
+              "radius": 18,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "native": "horizon_rain",
+              "do": [],
+              "visualClass": "SPELL",
+              "visuals": [],
+              "desc": "Spend at least six charges. A prismatic starfield rises for five seconds, then overhead sigils release five elemental waves; nine or more create a delayed Singularity."
+            },
+            {
+              "id": "legend_maho_aethernexus_aura",
+              "name": "Aethernexus Aura (visual test)",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "native": "horizon_aura",
+              "do": [],
+              "visualClass": "ABILITY",
+              "visuals": [],
+              "desc": "Toggle the cyan/violet flowing aura. This is a cosmetic test, not a new canon combat skill."
+            }
+          ]
+        },
+        {
+          "id": "legend_maho_tao_exchange",
+          "name": "Tao Exchange",
+          "skills": [
+            {
+              "id": "legend_maho_receive_tao",
+              "name": "Receive Tao",
+              "target": "aimed",
+              "range": 12,
+              "radius": 12,
+              "theme": "WATER",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "reverse_beam",
+                  "color": "#2ac7b6",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "tao_in",
+              "amount": 30,
+              "desc": "Move available current Tao from another non-player soul into your available capacity; no overflow.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_maho_bestow_tao",
+              "name": "Bestow Tao",
+              "target": "aimed",
+              "range": 12,
+              "radius": 12,
+              "theme": "WATER",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#2ac7b6",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "tao_out",
+              "amount": 30,
+              "desc": "Move your current Tao into another non-player soul's available capacity; no creation.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_maho_greater_exchange",
+              "name": "Greater Exchange",
+              "target": "aimed",
+              "range": 18,
+              "radius": 18,
+              "theme": "WATER",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#f0cf8c",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "tao_out",
+              "amount": 75,
+              "desc": "Move your current Tao into another non-player soul's available capacity; no creation.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_maho_vital_exchange",
+          "name": "Vital Exchange",
+          "skills": [
+            {
+              "id": "legend_maho_receive_vitality",
+              "name": "Receive Vitality",
+              "target": "aimed",
+              "range": 8,
+              "radius": 8,
+              "theme": "WATER",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "reverse_beam",
+                  "color": "#2ac7b6",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "health_in",
+              "amount": 6,
+              "desc": "Transfer available living vitality into your missing health, leaving the source alive.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_maho_bestow_vitality",
+              "name": "Bestow Vitality",
+              "target": "aimed",
+              "range": 8,
+              "radius": 8,
+              "theme": "WATER",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#2ac7b6",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "health_out",
+              "amount": 6,
+              "desc": "Transfer your available living vitality into a non-player target's missing health, leaving yourself alive.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_maho_greater_bestowal",
+              "name": "Greater Bestowal",
+              "target": "aimed",
+              "range": 14,
+              "radius": 14,
+              "theme": "WATER",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#f0cf8c",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "health_out",
+              "amount": 12,
+              "desc": "Transfer your available living vitality into a non-player target's missing health, leaving yourself alive.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_maho_momentum_transfer",
+          "name": "Momentum Transfer",
+          "skills": [
+            {
+              "id": "legend_maho_transfer_impulse",
+              "name": "Transfer Impulse",
+              "target": "aimed",
+              "range": 12,
+              "radius": 12,
+              "theme": "WATER",
+              "status": "prototype",
+              "do": [
+                [
+                  "push",
+                  2.4,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#2ac7b6",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "repel creatures. Affects the aimed creature within 12 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_maho_transfer_lift",
+              "name": "Transfer Lift",
+              "target": "aimed",
+              "range": 12,
+              "radius": 12,
+              "theme": "WATER",
+              "status": "prototype",
+              "do": [
+                [
+                  "lift",
+                  1.7
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#2ac7b6",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "lift targets. Affects the aimed creature within 12 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_maho_transfer_momentum",
+              "name": "Transfer Momentum",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "WATER",
+              "status": "prototype",
+              "do": [
+                [
+                  "dash",
+                  2.1,
+                  0.45
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#f0cf8c",
+                  "size": 5,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "forward dash. Affects the caster.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        }
+      ]
+    },
+    "origin_ketsu": {
+      "displayName": "Origin Ketsu",
+      "sourceWord": "BREAK",
+      "wordRecordStatus": "confirmed",
+      "canon": "BREAK is his usual Word; user confirmed Ketsu broke the Monarch connection. Distinct from Cain Ketsu's SHATTER and Fatebreaker's FREEDOM.",
+      "visibility": "OPERATOR_PLAYTEST_ONLY",
+      "palette": {
+        "primary": "#e34849",
+        "accent": "#fff0e1",
+        "provisional": true
+      },
+      "packages": [
+        {
+          "id": "legend_origin_ketsu_fracture_authority",
+          "name": "Fracture Authority",
+          "skills": [
+            {
+              "id": "legend_origin_ketsu_break_guard",
+              "name": "Break Guard",
+              "target": "aimed",
+              "range": 8,
+              "radius": 8,
+              "theme": "PHYSICAL",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#e5e5e5",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "break_barrier",
+              "amount": 0,
+              "desc": "Break the aimed non-player creature's existing absorption-health barrier.",
+              "visualClass": "PHYSICAL"
+            },
+            {
+              "id": "legend_origin_ketsu_break_enhancement",
+              "name": "Break Enhancement",
+              "target": "aimed",
+              "range": 12,
+              "radius": 12,
+              "theme": "PHYSICAL",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#e5e5e5",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "break_effects",
+              "amount": 0,
+              "desc": "Remove existing beneficial status effects from the aimed non-player creature.",
+              "visualClass": "PHYSICAL"
+            },
+            {
+              "id": "legend_origin_ketsu_break_force",
+              "name": "Break Force",
+              "target": "cone",
+              "range": 8,
+              "radius": 8,
+              "theme": "PHYSICAL",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  12,
+                  "NONE"
+                ],
+                [
+                  "push",
+                  2,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#e5e5e5",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "12 physical damage; repel creatures. Affects non-allied living creatures ahead within 8 blocks.",
+              "visualClass": "PHYSICAL"
+            }
+          ]
+        },
+        {
+          "id": "legend_origin_ketsu_liberating_break",
+          "name": "Liberating Break",
+          "skills": [
+            {
+              "id": "legend_origin_ketsu_break_affliction",
+              "name": "Break Affliction",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "PHYSICAL",
+              "status": "prototype",
+              "do": [
+                [
+                  "cleanse"
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#e5e5e5",
+                  "size": 5,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "cleanse harmful conditions. Affects the caster.",
+              "visualClass": "PHYSICAL"
+            },
+            {
+              "id": "legend_origin_ketsu_break_restraint",
+              "name": "Break Restraint",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "PHYSICAL",
+              "status": "prototype",
+              "do": [
+                [
+                  "cleanse"
+                ],
+                [
+                  "dash",
+                  1.9,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#e5e5e5",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "cleanse harmful conditions; forward dash. Affects the caster.",
+              "visualClass": "PHYSICAL"
+            },
+            {
+              "id": "legend_origin_ketsu_break_pursuit",
+              "name": "Break Pursuit",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "PHYSICAL",
+              "status": "prototype",
+              "do": [
+                [
+                  "forget",
+                  16
+                ],
+                [
+                  "effect",
+                  "minecraft:speed",
+                  8,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#e5e5e5",
+                  "size": 4,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "make pursuing creatures lose their target; speed for 8s. Affects the caster.",
+              "visualClass": "PHYSICAL"
+            }
+          ]
+        },
+        {
+          "id": "legend_origin_ketsu_ruinous_break",
+          "name": "Ruinous Break",
+          "skills": [
+            {
+              "id": "legend_origin_ketsu_break_strike",
+              "name": "Break Strike",
+              "target": "aimed",
+              "range": 6,
+              "radius": 6,
+              "theme": "PHYSICAL",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  14,
+                  "NONE"
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#e5e5e5",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "14 physical damage. Affects the aimed creature within 6 blocks.",
+              "visualClass": "PHYSICAL"
+            },
+            {
+              "id": "legend_origin_ketsu_break_formation",
+              "name": "Break Formation",
+              "target": "cone",
+              "range": 10,
+              "radius": 10,
+              "theme": "PHYSICAL",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  10,
+                  "NONE"
+                ],
+                [
+                  "push",
+                  2.8,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#e5e5e5",
+                  "size": 10,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "10 physical damage; repel creatures. Affects non-allied living creatures ahead within 10 blocks.",
+              "visualClass": "PHYSICAL"
+            },
+            {
+              "id": "legend_origin_ketsu_breaking_point",
+              "name": "Breaking Point",
+              "target": "area",
+              "range": 8,
+              "radius": 8,
+              "theme": "PHYSICAL",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  16,
+                  "EARTH"
+                ],
+                [
+                  "effect",
+                  "minecraft:slowness",
+                  7,
+                  1
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "PILLAR",
+                  "anchor": "caster",
+                  "color": "#e5e5e5",
+                  "size": 1.1,
+                  "life": 26,
+                  "length": 8
+                }
+              ],
+              "desc": "16 earth damage; slowness for 7s. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "PHYSICAL"
+            }
+          ]
+        }
+      ]
+    },
+    "jinrui": {
+      "displayName": "Jinrui",
+      "sourceWord": "ACTUALIZE",
+      "wordRecordStatus": "historical",
+      "canon": "Makes possibilities actual. User described oversaturating and exploding his Monarch; these outcomes are limited demonstrations, not arbitrary reality rewriting.",
+      "visibility": "OPERATOR_PLAYTEST_ONLY",
+      "palette": {
+        "primary": "#a484f7",
+        "accent": "#7de6ff",
+        "provisional": true
+      },
+      "packages": [
+        {
+          "id": "legend_jinrui_realized_possibility",
+          "name": "Realized Possibility",
+          "skills": [
+            {
+              "id": "legend_jinrui_actualize_motion",
+              "name": "Actualize Motion",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [
+                [
+                  "dash",
+                  1.8,
+                  0.2
+                ],
+                [
+                  "effect",
+                  "minecraft:speed",
+                  8,
+                  1
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#7de6ff",
+                  "size": 5,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "forward dash; speed for 8s. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_jinrui_actualize_protection",
+              "name": "Actualize Protection",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [
+                [
+                  "shield",
+                  12
+                ],
+                [
+                  "effect",
+                  "minecraft:resistance",
+                  8,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#a484f7",
+                  "size": 4,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "up to 12 absorption health; resistance for 8s. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_jinrui_actualize_recovery",
+              "name": "Actualize Recovery",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [
+                [
+                  "selfheal",
+                  9
+                ],
+                [
+                  "effect",
+                  "minecraft:regeneration",
+                  7,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "PILLAR",
+                  "anchor": "caster",
+                  "color": "#7de6ff",
+                  "size": 1.1,
+                  "life": 26,
+                  "length": 8
+                }
+              ],
+              "desc": "restore 9 health; regeneration for 7s. Affects the caster.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_jinrui_materialized_outcome",
+          "name": "Materialized Outcome",
+          "skills": [
+            {
+              "id": "legend_jinrui_actualize_impulse",
+              "name": "Actualize Impulse",
+              "target": "aimed",
+              "range": 14,
+              "radius": 14,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [
+                [
+                  "push",
+                  2.6,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#a484f7",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "repel creatures. Affects the aimed creature within 14 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_jinrui_actualize_impact",
+              "name": "Actualize Impact",
+              "target": "aimed",
+              "range": 18,
+              "radius": 18,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  12,
+                  "SPACE"
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#a484f7",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "12 space damage. Affects the aimed creature within 18 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_jinrui_actualize_a_field",
+              "name": "Actualize a Field",
+              "target": "area",
+              "range": 9,
+              "radius": 9,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  10,
+                  "SPACE"
+                ],
+                [
+                  "push",
+                  1.7,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#7de6ff",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "10 space damage; repel creatures. Affects nearby non-allied living creatures within 9 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_jinrui_potential_fulfilled",
+          "name": "Potential Fulfilled",
+          "skills": [
+            {
+              "id": "legend_jinrui_actualize_clarity",
+              "name": "Actualize Clarity",
+              "target": "allies",
+              "range": 8,
+              "radius": 8,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:night_vision",
+                  25,
+                  0
+                ],
+                [
+                  "self",
+                  "minecraft:night_vision",
+                  25,
+                  0
+                ],
+                [
+                  "cleanse"
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#7de6ff",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "night vision for 25s; cleanse harmful conditions. Affects the caster and nearby players within 8 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_jinrui_actualize_strength",
+              "name": "Actualize Strength",
+              "target": "allies",
+              "range": 8,
+              "radius": 8,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:strength",
+                  12,
+                  1
+                ],
+                [
+                  "self",
+                  "minecraft:strength",
+                  12,
+                  1
+                ],
+                [
+                  "effect",
+                  "minecraft:speed",
+                  7,
+                  0
+                ],
+                [
+                  "self",
+                  "minecraft:speed",
+                  7,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "PILLAR",
+                  "anchor": "caster",
+                  "color": "#a484f7",
+                  "size": 1.1,
+                  "life": 26,
+                  "length": 8
+                }
+              ],
+              "desc": "strength for 12s; speed for 7s. Affects the caster and nearby players within 8 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_jinrui_actualize_renewal",
+              "name": "Actualize Renewal",
+              "target": "allies",
+              "range": 10,
+              "radius": 10,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [
+                [
+                  "heal",
+                  10
+                ],
+                [
+                  "effect",
+                  "minecraft:regeneration",
+                  9,
+                  0
+                ],
+                [
+                  "self",
+                  "minecraft:regeneration",
+                  9,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#a484f7",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "restore 10 health; regeneration for 9s. Affects the caster and nearby players within 10 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        }
+      ]
+    },
+    "raphael": {
+      "displayName": "Raphael Pendragon",
+      "sourceWord": "ILLUMINATE",
+      "wordRecordStatus": "historical",
+      "canon": "Make something visible or clear. Light affinity is a visual prototype consistent with the established light theme, not an approved exact historical ability list.",
+      "visibility": "OPERATOR_PLAYTEST_ONLY",
+      "palette": {
+        "primary": "#ffe083",
+        "accent": "#fff8de",
+        "provisional": true
+      },
+      "packages": [
+        {
+          "id": "legend_raphael_illuminated_sight",
+          "name": "Illuminated Sight",
+          "skills": [
+            {
+              "id": "legend_raphael_illuminate_presence",
+              "name": "Illuminate Presence",
+              "target": "area",
+              "range": 14,
+              "radius": 14,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:glowing",
+                  10,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#fff8de",
+                  "size": 12,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "glowing for 10s. Affects nearby non-allied living creatures within 14 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_raphael_illuminate_the_hidden",
+              "name": "Illuminate the Hidden",
+              "target": "aimed",
+              "range": 30,
+              "radius": 30,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:glowing",
+                  20,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#ffe083",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "glowing for 20s. Affects the aimed creature within 30 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_raphael_illuminate_the_path",
+              "name": "Illuminate the Path",
+              "target": "allies",
+              "range": 10,
+              "radius": 10,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:night_vision",
+                  45,
+                  0
+                ],
+                [
+                  "self",
+                  "minecraft:night_vision",
+                  45,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#fff8de",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "night vision for 45s. Affects the caster and nearby players within 10 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_raphael_radiant_light",
+          "name": "Radiant Light",
+          "skills": [
+            {
+              "id": "legend_raphael_ray_of_illumination",
+              "name": "Ray of Illumination",
+              "target": "aimed",
+              "range": 24,
+              "radius": 24,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  8,
+                  "LIGHT"
+                ],
+                [
+                  "effect",
+                  "minecraft:glowing",
+                  8,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#ffe083",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "8 light damage; glowing for 8s. Affects the aimed creature within 24 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_raphael_radiant_circle",
+              "name": "Radiant Circle",
+              "target": "area",
+              "range": 8,
+              "radius": 8,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  9,
+                  "LIGHT"
+                ],
+                [
+                  "effect",
+                  "minecraft:glowing",
+                  10,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#fff8de",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "9 light damage; glowing for 10s. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_raphael_pillar_of_light",
+              "name": "Pillar of Light",
+              "target": "aimed",
+              "range": 25,
+              "radius": 25,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  13,
+                  "LIGHT"
+                ],
+                [
+                  "effect",
+                  "minecraft:glowing",
+                  12,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#ffe083",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "13 light damage; glowing for 12s. Affects the aimed creature within 25 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_raphael_guiding_light",
+          "name": "Guiding Light",
+          "skills": [
+            {
+              "id": "legend_raphael_restorative_light",
+              "name": "Restorative Light",
+              "target": "allies",
+              "range": 6,
+              "radius": 6,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "heal",
+                  6
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "PILLAR",
+                  "anchor": "caster",
+                  "color": "#ffe083",
+                  "size": 1.1,
+                  "life": 26,
+                  "length": 8
+                }
+              ],
+              "desc": "restore 6 health. Affects the caster and nearby players within 6 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_raphael_light_of_clarity",
+              "name": "Light of Clarity",
+              "target": "allies",
+              "range": 8,
+              "radius": 8,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "cleanse"
+                ],
+                [
+                  "effect",
+                  "minecraft:night_vision",
+                  20,
+                  0
+                ],
+                [
+                  "self",
+                  "minecraft:night_vision",
+                  20,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#fff8de",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "cleanse harmful conditions; night vision for 20s. Affects the caster and nearby players within 8 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_raphael_benediction_of_light",
+              "name": "Benediction of Light",
+              "target": "allies",
+              "range": 10,
+              "radius": 10,
+              "theme": "LIGHT",
+              "status": "prototype",
+              "do": [
+                [
+                  "heal",
+                  10
+                ],
+                [
+                  "effect",
+                  "minecraft:regeneration",
+                  10,
+                  0
+                ],
+                [
+                  "self",
+                  "minecraft:regeneration",
+                  10,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#fff8de",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "restore 10 health; regeneration for 10s. Affects the caster and nearby players within 10 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        }
+      ]
+    },
+    "cain_ketsu": {
+      "displayName": "Cain Ketsu",
+      "sourceWord": "SHATTER",
+      "wordRecordStatus": "historical",
+      "canon": "Separate incarnation with SHATTER, not Origin Ketsu's BREAK. Effects are physical fracture prototypes.",
+      "visibility": "OPERATOR_PLAYTEST_ONLY",
+      "palette": {
+        "primary": "#dc6b49",
+        "accent": "#ffd6a1",
+        "provisional": true
+      },
+      "packages": [
+        {
+          "id": "legend_cain_ketsu_fragmentation",
+          "name": "Fragmentation",
+          "skills": [
+            {
+              "id": "legend_cain_ketsu_shattering_strike",
+              "name": "Shattering Strike",
+              "target": "aimed",
+              "range": 6,
+              "radius": 6,
+              "theme": "EARTH",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  11,
+                  "EARTH"
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#ffd6a1",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "11 earth damage. Affects the aimed creature within 6 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_cain_ketsu_shard_burst",
+              "name": "Shard Burst",
+              "target": "cone",
+              "range": 9,
+              "radius": 9,
+              "theme": "EARTH",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  9,
+                  "EARTH"
+                ],
+                [
+                  "push",
+                  1.8,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#dc6b49",
+                  "size": 9,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "9 earth damage; repel creatures. Affects non-allied living creatures ahead within 9 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_cain_ketsu_shattering_field",
+              "name": "Shattering Field",
+              "target": "area",
+              "range": 8,
+              "radius": 8,
+              "theme": "EARTH",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  14,
+                  "EARTH"
+                ],
+                [
+                  "push",
+                  2.2,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "PILLAR",
+                  "anchor": "caster",
+                  "color": "#ffd6a1",
+                  "size": 1.1,
+                  "life": 26,
+                  "length": 8
+                }
+              ],
+              "desc": "14 earth damage; repel creatures. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_cain_ketsu_cracked_defense",
+          "name": "Cracked Defense",
+          "skills": [
+            {
+              "id": "legend_cain_ketsu_crack_guard",
+              "name": "Crack Guard",
+              "target": "aimed",
+              "range": 8,
+              "radius": 8,
+              "theme": "EARTH",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#dc6b49",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "break_barrier",
+              "amount": 0,
+              "desc": "Break the aimed non-player creature's existing absorption-health barrier.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_cain_ketsu_fracture_stance",
+              "name": "Fracture Stance",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "EARTH",
+              "status": "prototype",
+              "do": [
+                [
+                  "shield",
+                  10
+                ],
+                [
+                  "effect",
+                  "minecraft:resistance",
+                  7,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#dc6b49",
+                  "size": 4,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "up to 10 absorption health; resistance for 7s. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_cain_ketsu_fragmenting_wave",
+              "name": "Fragmenting Wave",
+              "target": "area",
+              "range": 8,
+              "radius": 8,
+              "theme": "EARTH",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  10,
+                  "EARTH"
+                ],
+                [
+                  "effect",
+                  "minecraft:weakness",
+                  8,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#dc6b49",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "10 earth damage; weakness for 8s. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        }
+      ]
+    },
+    "fatebreaker_ketsu": {
+      "displayName": "Fatebreaker Ketsu",
+      "sourceWord": "FREEDOM",
+      "wordRecordStatus": "confirmed",
+      "canon": "Separate alternate-timeline person. Freedom from restraint, not automatic authority over destiny.",
+      "visibility": "OPERATOR_PLAYTEST_ONLY",
+      "palette": {
+        "primary": "#abdbf5",
+        "accent": "#ffffff",
+        "provisional": true
+      },
+      "packages": [
+        {
+          "id": "legend_fatebreaker_ketsu_liberation",
+          "name": "Liberation",
+          "skills": [
+            {
+              "id": "legend_fatebreaker_ketsu_release_burden",
+              "name": "Release Burden",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "WIND",
+              "status": "prototype",
+              "do": [
+                [
+                  "cleanse"
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "FLASH",
+                  "anchor": "caster",
+                  "color": "#ffffff",
+                  "size": 1.7,
+                  "life": 10,
+                  "length": 0
+                }
+              ],
+              "desc": "cleanse harmful conditions. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_fatebreaker_ketsu_free_passage",
+              "name": "Free Passage",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "WIND",
+              "status": "prototype",
+              "do": [
+                [
+                  "dash",
+                  2.2,
+                  0.4
+                ],
+                [
+                  "effect",
+                  "minecraft:slow_falling",
+                  10,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#ffffff",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "forward dash; slow falling for 10s. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_fatebreaker_ketsu_shared_liberation",
+              "name": "Shared Liberation",
+              "target": "allies",
+              "range": 8,
+              "radius": 8,
+              "theme": "WIND",
+              "status": "prototype",
+              "do": [
+                [
+                  "cleanse"
+                ],
+                [
+                  "effect",
+                  "minecraft:speed",
+                  10,
+                  0
+                ],
+                [
+                  "self",
+                  "minecraft:speed",
+                  10,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#ffffff",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "cleanse harmful conditions; speed for 10s. Affects the caster and nearby players within 8 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_fatebreaker_ketsu_unrestrained_motion",
+          "name": "Unrestrained Motion",
+          "skills": [
+            {
+              "id": "legend_fatebreaker_ketsu_open_step",
+              "name": "Open Step",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "WIND",
+              "status": "prototype",
+              "do": [
+                [
+                  "dash",
+                  -1.8,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#abdbf5",
+                  "size": 5,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "backward dash. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_fatebreaker_ketsu_unbound_flight",
+              "name": "Unbound Flight",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "WIND",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:slow_falling",
+                  15,
+                  0
+                ],
+                [
+                  "dash",
+                  2.3,
+                  0.8
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "PILLAR",
+                  "anchor": "caster",
+                  "color": "#abdbf5",
+                  "size": 1.1,
+                  "life": 26,
+                  "length": 8
+                }
+              ],
+              "desc": "slow falling for 15s; forward dash. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_fatebreaker_ketsu_freedoms_wake",
+              "name": "Freedom's Wake",
+              "target": "area",
+              "range": 9,
+              "radius": 9,
+              "theme": "WIND",
+              "status": "prototype",
+              "do": [
+                [
+                  "push",
+                  3,
+                  0.2
+                ],
+                [
+                  "effect",
+                  "minecraft:slowness",
+                  4,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#ffffff",
+                  "size": 9,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "repel creatures; slowness for 4s. Affects nearby non-allied living creatures within 9 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        }
+      ]
+    },
+    "original_cain": {
+      "displayName": "Original Cain",
+      "sourceWord": "DESTROY",
+      "wordRecordStatus": "confirmed",
+      "canon": "Destroy integrity; distinct from Cain Ketsu. First-pass combat prototypes, not deletion of existence.",
+      "visibility": "OPERATOR_PLAYTEST_ONLY",
+      "palette": {
+        "primary": "#d83c38",
+        "accent": "#ff9a7d",
+        "provisional": true
+      },
+      "packages": [
+        {
+          "id": "legend_original_cain_destruction",
+          "name": "Destruction",
+          "skills": [
+            {
+              "id": "legend_original_cain_ruin_strike",
+              "name": "Ruin Strike",
+              "target": "aimed",
+              "range": 5,
+              "radius": 5,
+              "theme": "EARTH",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  14,
+                  "NONE"
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#ff9a7d",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "14 physical damage. Affects the aimed creature within 5 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_original_cain_destructive_arc",
+              "name": "Destructive Arc",
+              "target": "cone",
+              "range": 10,
+              "radius": 10,
+              "theme": "EARTH",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  15,
+                  "NONE"
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#d83c38",
+                  "size": 10,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "15 physical damage. Affects non-allied living creatures ahead within 10 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_original_cain_ruin_field",
+              "name": "Ruin Field",
+              "target": "area",
+              "range": 9,
+              "radius": 9,
+              "theme": "EARTH",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  18,
+                  "EARTH"
+                ],
+                [
+                  "push",
+                  2.5,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "PILLAR",
+                  "anchor": "caster",
+                  "color": "#ff9a7d",
+                  "size": 1.1,
+                  "life": 26,
+                  "length": 8
+                }
+              ],
+              "desc": "18 earth damage; repel creatures. Affects nearby non-allied living creatures within 9 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_original_cain_breakdown",
+          "name": "Breakdown",
+          "skills": [
+            {
+              "id": "legend_original_cain_destroy_guard",
+              "name": "Destroy Guard",
+              "target": "aimed",
+              "range": 8,
+              "radius": 8,
+              "theme": "EARTH",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#ff9a7d",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "break_barrier",
+              "amount": 0,
+              "desc": "Break the aimed non-player creature's existing absorption-health barrier.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_original_cain_ruinous_advance",
+              "name": "Ruinous Advance",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "EARTH",
+              "status": "prototype",
+              "do": [
+                [
+                  "dash",
+                  2,
+                  0.2
+                ],
+                [
+                  "effect",
+                  "minecraft:strength",
+                  8,
+                  1
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#d83c38",
+                  "size": 5,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "forward dash; strength for 8s. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_original_cain_destructive_pressure",
+              "name": "Destructive Pressure",
+              "target": "area",
+              "range": 8,
+              "radius": 8,
+              "theme": "EARTH",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  11,
+                  "EARTH"
+                ],
+                [
+                  "effect",
+                  "minecraft:weakness",
+                  8,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#ff9a7d",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "11 earth damage; weakness for 8s. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        }
+      ]
+    },
+    "abel": {
+      "displayName": "Abel",
+      "sourceWord": "UNDERSTAND",
+      "wordRecordStatus": "historical",
+      "canon": "Comprehension of meaning/mechanism; Systemus administrator access was Earth-limited, not unrestricted creator authority.",
+      "visibility": "OPERATOR_PLAYTEST_ONLY",
+      "palette": {
+        "primary": "#65d5c7",
+        "accent": "#bffdf2",
+        "provisional": true
+      },
+      "packages": [
+        {
+          "id": "legend_abel_comprehension",
+          "name": "Comprehension",
+          "skills": [
+            {
+              "id": "legend_abel_read_presence",
+              "name": "Read Presence",
+              "target": "area",
+              "range": 12,
+              "radius": 12,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:glowing",
+                  8,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#bffdf2",
+                  "size": 12,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "glowing for 8s. Affects nearby non-allied living creatures within 12 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_abel_understand_soul",
+              "name": "Understand Soul",
+              "target": "aimed",
+              "range": 20,
+              "radius": 20,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#65d5c7",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "appraise",
+              "amount": 0,
+              "desc": "Read an aimed soul's current and maximum Tao.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_abel_focused_understanding",
+              "name": "Focused Understanding",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:haste",
+                  16,
+                  0
+                ],
+                [
+                  "effect",
+                  "minecraft:night_vision",
+                  20,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "PILLAR",
+                  "anchor": "caster",
+                  "color": "#bffdf2",
+                  "size": 1.1,
+                  "life": 26,
+                  "length": 8
+                }
+              ],
+              "desc": "haste for 16s; night vision for 20s. Affects the caster.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_abel_applied_understanding",
+          "name": "Applied Understanding",
+          "skills": [
+            {
+              "id": "legend_abel_read_the_battlefield",
+              "name": "Read the Battlefield",
+              "target": "area",
+              "range": 14,
+              "radius": 14,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:glowing",
+                  10,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#bffdf2",
+                  "size": 12,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "glowing for 10s. Affects nearby non-allied living creatures within 14 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_abel_recognize_harm",
+              "name": "Recognize Harm",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [
+                [
+                  "cleanse"
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "FLASH",
+                  "anchor": "caster",
+                  "color": "#65d5c7",
+                  "size": 1.7,
+                  "life": 10,
+                  "length": 0
+                }
+              ],
+              "desc": "cleanse harmful conditions. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_abel_share_clarity",
+              "name": "Share Clarity",
+              "target": "allies",
+              "range": 10,
+              "radius": 10,
+              "theme": "TAO",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:night_vision",
+                  30,
+                  0
+                ],
+                [
+                  "self",
+                  "minecraft:night_vision",
+                  30,
+                  0
+                ],
+                [
+                  "effect",
+                  "minecraft:haste",
+                  10,
+                  0
+                ],
+                [
+                  "self",
+                  "minecraft:haste",
+                  10,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#65d5c7",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "night vision for 30s; haste for 10s. Affects the caster and nearby players within 10 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        }
+      ]
+    },
+    "orpheus": {
+      "displayName": "Orpheus",
+      "sourceWord": "BURN",
+      "wordRecordStatus": "confirmed",
+      "canon": "Destruction through burning, not generic transformation or creation. This is historical Eternia Orpheus, not the old Tensura skill.",
+      "visibility": "OPERATOR_PLAYTEST_ONLY",
+      "palette": {
+        "primary": "#ff5e20",
+        "accent": "#ffcf62",
+        "provisional": true
+      },
+      "packages": [
+        {
+          "id": "legend_orpheus_burning_destruction",
+          "name": "Burning Destruction",
+          "skills": [
+            {
+              "id": "legend_orpheus_burn_touch",
+              "name": "Burn Touch",
+              "target": "aimed",
+              "range": 8,
+              "radius": 8,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  8,
+                  "FIRE"
+                ],
+                [
+                  "fire",
+                  5
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#ff5e20",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "8 fire damage; ignite for 5s. Affects the aimed creature within 8 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_orpheus_burning_arc",
+              "name": "Burning Arc",
+              "target": "cone",
+              "range": 10,
+              "radius": 10,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  10,
+                  "FIRE"
+                ],
+                [
+                  "fire",
+                  6
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#ffcf62",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "10 fire damage; ignite for 6s. Affects non-allied living creatures ahead within 10 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_orpheus_consuming_flame",
+              "name": "Consuming Flame",
+              "target": "area",
+              "range": 8,
+              "radius": 8,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  14,
+                  "FIRE"
+                ],
+                [
+                  "fire",
+                  8
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "PILLAR",
+                  "anchor": "caster",
+                  "color": "#ffcf62",
+                  "size": 1.1,
+                  "life": 26,
+                  "length": 8
+                }
+              ],
+              "desc": "14 fire damage; ignite for 8s. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_orpheus_sustained_burn",
+          "name": "Sustained Burn",
+          "skills": [
+            {
+              "id": "legend_orpheus_mark_to_burn",
+              "name": "Mark to Burn",
+              "target": "aimed",
+              "range": 18,
+              "radius": 18,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [
+                [
+                  "fire",
+                  9
+                ],
+                [
+                  "effect",
+                  "minecraft:glowing",
+                  8,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#ff5e20",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "ignite for 9s; glowing for 8s. Affects the aimed creature within 18 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_orpheus_burning_pressure",
+              "name": "Burning Pressure",
+              "target": "cone",
+              "range": 12,
+              "radius": 12,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  9,
+                  "FIRE"
+                ],
+                [
+                  "fire",
+                  7
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#ff5e20",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "9 fire damage; ignite for 7s. Affects non-allied living creatures ahead within 12 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_orpheus_blazing_boundary",
+              "name": "Blazing Boundary",
+              "target": "area",
+              "range": 10,
+              "radius": 10,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [
+                [
+                  "fire",
+                  10
+                ],
+                [
+                  "push",
+                  2,
+                  0.2
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#ffcf62",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "ignite for 10s; repel creatures. Affects nearby non-allied living creatures within 10 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        }
+      ]
+    },
+    "uriel": {
+      "displayName": "Uriel Pendragon",
+      "sourceWord": "OBSCURE",
+      "wordRecordStatus": "confirmed",
+      "canon": "Hide or render unclear; distinct from ILLUMINATE and HIDE. First-pass deception/concealment effects.",
+      "visibility": "OPERATOR_PLAYTEST_ONLY",
+      "palette": {
+        "primary": "#5c4c9e",
+        "accent": "#c0a3f5",
+        "provisional": true
+      },
+      "packages": [
+        {
+          "id": "legend_uriel_obscured_presence",
+          "name": "Obscured Presence",
+          "skills": [
+            {
+              "id": "legend_uriel_obscure_self",
+              "name": "Obscure Self",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:invisibility",
+                  10,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "MIRROR",
+                  "anchor": "caster",
+                  "color": "#5c4c9e",
+                  "size": 5,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "invisibility for 10s. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_uriel_obscure_pursuit",
+              "name": "Obscure Pursuit",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [
+                [
+                  "forget",
+                  16
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "MIRROR",
+                  "anchor": "caster",
+                  "color": "#5c4c9e",
+                  "size": 5,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "make pursuing creatures lose their target. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_uriel_shared_obscurity",
+              "name": "Shared Obscurity",
+              "target": "allies",
+              "range": 8,
+              "radius": 8,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:invisibility",
+                  8,
+                  0
+                ],
+                [
+                  "self",
+                  "minecraft:invisibility",
+                  8,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "MIRROR",
+                  "anchor": "caster",
+                  "color": "#5c4c9e",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "invisibility for 8s. Affects the caster and nearby players within 8 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_uriel_obscured_perception",
+          "name": "Obscured Perception",
+          "skills": [
+            {
+              "id": "legend_uriel_cloud_sight",
+              "name": "Cloud Sight",
+              "target": "aimed",
+              "range": 12,
+              "radius": 12,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:blindness",
+                  5,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#5c4c9e",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "blindness for 5s. Affects the aimed creature within 12 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_uriel_obscuring_field",
+              "name": "Obscuring Field",
+              "target": "area",
+              "range": 8,
+              "radius": 8,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:blindness",
+                  4,
+                  0
+                ],
+                [
+                  "effect",
+                  "minecraft:weakness",
+                  5,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "MIRROR",
+                  "anchor": "caster",
+                  "color": "#5c4c9e",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "blindness for 4s; weakness for 5s. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_uriel_fade_from_view",
+              "name": "Fade from View",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "DARK",
+              "status": "prototype",
+              "do": [
+                [
+                  "dash",
+                  1.7,
+                  0.2
+                ],
+                [
+                  "effect",
+                  "minecraft:invisibility",
+                  8,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "MIRROR",
+                  "anchor": "caster",
+                  "color": "#5c4c9e",
+                  "size": 5,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "forward dash; invisibility for 8s. Affects the caster.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        }
+      ]
+    },
+    "sol_helios": {
+      "displayName": "Sol / Helios",
+      "sourceWord": "IGNITE",
+      "wordRecordStatus": "confirmed",
+      "canon": "Generates fire; distinguish ignition from Prometheus's existing-fire control.",
+      "visibility": "OPERATOR_PLAYTEST_ONLY",
+      "palette": {
+        "primary": "#ff8b25",
+        "accent": "#fff0a0",
+        "provisional": true
+      },
+      "packages": [
+        {
+          "id": "legend_sol_helios_ignition",
+          "name": "Ignition",
+          "skills": [
+            {
+              "id": "legend_sol_helios_ignite_target",
+              "name": "Ignite Target",
+              "target": "aimed",
+              "range": 15,
+              "radius": 15,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [
+                [
+                  "fire",
+                  5
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#ff8b25",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "ignite for 5s. Affects the aimed creature within 15 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_sol_helios_ignition_wave",
+              "name": "Ignition Wave",
+              "target": "cone",
+              "range": 10,
+              "radius": 10,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [
+                [
+                  "fire",
+                  6
+                ],
+                [
+                  "damage",
+                  5,
+                  "FIRE"
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#ff8b25",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "ignite for 6s; 5 fire damage. Affects non-allied living creatures ahead within 10 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_sol_helios_mass_ignition",
+              "name": "Mass Ignition",
+              "target": "area",
+              "range": 8,
+              "radius": 8,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [
+                [
+                  "fire",
+                  9
+                ],
+                [
+                  "damage",
+                  8,
+                  "FIRE"
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "PILLAR",
+                  "anchor": "caster",
+                  "color": "#fff0a0",
+                  "size": 1.1,
+                  "life": 26,
+                  "length": 8
+                }
+              ],
+              "desc": "ignite for 9s; 8 fire damage. Affects nearby non-allied living creatures within 8 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_sol_helios_solar_spark",
+          "name": "Solar Spark",
+          "skills": [
+            {
+              "id": "legend_sol_helios_solar_spark",
+              "name": "Solar Spark",
+              "target": "aimed",
+              "range": 24,
+              "radius": 24,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [
+                [
+                  "damage",
+                  9,
+                  "FIRE"
+                ],
+                [
+                  "fire",
+                  4
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#ff8b25",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "desc": "9 fire damage; ignite for 4s. Affects the aimed creature within 24 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_sol_helios_kindled_body",
+              "name": "Kindled Body",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:fire_resistance",
+                  20,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#fff0a0",
+                  "size": 4,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "fire resistance for 20s. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_sol_helios_ignition_crown",
+              "name": "Ignition Crown",
+              "target": "area",
+              "range": 10,
+              "radius": 10,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [
+                [
+                  "fire",
+                  7
+                ],
+                [
+                  "damage",
+                  10,
+                  "FIRE"
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "RING",
+                  "anchor": "caster",
+                  "color": "#ff8b25",
+                  "size": 10,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "ignite for 7s; 10 fire damage. Affects nearby non-allied living creatures within 10 blocks.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        }
+      ]
+    },
+    "prometheus": {
+      "displayName": "Prometheus",
+      "sourceWord": "FIRE",
+      "wordRecordStatus": "confirmed",
+      "canon": "Controls existing fire and maintains the Sun; does not independently generate flame like IGNITE. Native fire-target manipulation only.",
+      "visibility": "OPERATOR_PLAYTEST_ONLY",
+      "palette": {
+        "primary": "#f9a139",
+        "accent": "#fff6bb",
+        "provisional": true
+      },
+      "packages": [
+        {
+          "id": "legend_prometheus_existing_flame",
+          "name": "Existing Flame",
+          "skills": [
+            {
+              "id": "legend_prometheus_shape_existing_fire",
+              "name": "Shape Existing Fire",
+              "target": "aimed",
+              "range": 14,
+              "radius": 14,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#f9a139",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "fire_extend",
+              "amount": 80,
+              "desc": "Extend burning on an already-burning creature only.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_prometheus_draw_heat_from_flame",
+              "name": "Draw Heat from Flame",
+              "target": "aimed",
+              "range": 14,
+              "radius": 14,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "reverse_beam",
+                  "color": "#f9a139",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "fire_quench",
+              "amount": 0,
+              "desc": "Extinguish a creature that is already burning.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_prometheus_command_existing_flame",
+              "name": "Command Existing Flame",
+              "target": "aimed",
+              "range": 18,
+              "radius": 18,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#fff6bb",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "fire_spread",
+              "amount": 3,
+              "desc": "Redistribute a portion of an already-burning creature's fire duration to up to three nearby non-player creatures. Does not ignite from nothing.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        },
+        {
+          "id": "legend_prometheus_flame_preservation",
+          "name": "Flame Preservation",
+          "skills": [
+            {
+              "id": "legend_prometheus_thermal_guard",
+              "name": "Thermal Guard",
+              "target": "self",
+              "range": 0,
+              "radius": 0,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:fire_resistance",
+                  30,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#f9a139",
+                  "size": 4,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "fire resistance for 30s. Affects the caster.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_prometheus_shared_heat_guard",
+              "name": "Shared Heat Guard",
+              "target": "allies",
+              "range": 9,
+              "radius": 9,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [
+                [
+                  "effect",
+                  "minecraft:fire_resistance",
+                  25,
+                  0
+                ],
+                [
+                  "self",
+                  "minecraft:fire_resistance",
+                  25,
+                  0
+                ]
+              ],
+              "visuals": [
+                {
+                  "kind": "DOME",
+                  "anchor": "caster",
+                  "color": "#fff6bb",
+                  "size": 8,
+                  "life": 26,
+                  "length": 0
+                }
+              ],
+              "desc": "fire resistance for 25s. Affects the caster and nearby players within 9 blocks.",
+              "visualClass": "ABILITY"
+            },
+            {
+              "id": "legend_prometheus_end_existing_flame",
+              "name": "End Existing Flame",
+              "target": "aimed",
+              "range": 20,
+              "radius": 20,
+              "theme": "FIRE",
+              "status": "prototype",
+              "do": [],
+              "visuals": [
+                {
+                  "kind": "BEAM",
+                  "anchor": "beam",
+                  "color": "#f9a139",
+                  "size": 0.38,
+                  "life": 14,
+                  "length": 0
+                }
+              ],
+              "native": "fire_quench",
+              "amount": 0,
+              "desc": "Extinguish a creature that is already burning.",
+              "visualClass": "ABILITY"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

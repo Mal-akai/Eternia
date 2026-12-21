@@ -47,7 +47,7 @@ public final class Power {
     private static void incoming(LivingIncomingDamageEvent event) {
         LivingEntity target = event.getEntity();
         DamageSource source = event.getSource();
-        float amount = event.getAmount() * Resistances.multiplier(target, source);
+        float amount = eternia.dev.EventHorizon.refraction(event) * Resistances.multiplier(target, source);
         Hit hit = Hit.read(source);
         // Dodge and critical hits (#28): every stat defaults to 0, so only gear and soul perks that raise them matter.
         // Crits only for player attackers for now (Dragonkind dragons resolve their own crits).
@@ -81,6 +81,7 @@ public final class Power {
             int level = Math.max(0, barrier.getAmplifier() + 1 - (int) Math.floor(hit.barrierBypass()));
             amount *= 1f - Math.min(Status.BARRIER_MAX, Status.BARRIER_PER_LEVEL * level);
         }
+        amount = eternia.dev.EventHorizon.defend(event, amount);
         if (amount <= 0) event.setCanceled(true); else event.setAmount(amount);
     }
 

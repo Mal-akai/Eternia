@@ -58,74 +58,41 @@ public final class Vfx {
 
     public static void register() { NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> tick()); }
 
-    /**
-     * A full cast: an aura flare at the caster, and at the target (what the caster looks at within 24 blocks, else
-     * a spot in front) a beam, a burst, an expanding shockwave and a pillar. Lightning also draws a bolt from the sky.
-     */
-    public static void cast(ServerPlayer p, Theme theme, double power) {
+    /** Abilities never create sigils. Physical effects are neutral white/gray. */
+    public static void cast(ServerPlayer p, Theme theme, double power) { cast(p, theme, power, false); }
+    public static void self(ServerPlayer p, Theme theme, double power) { self(p, theme, power, false); }
+
+    /** Spell-only entry points. Cost/fuel is not a spell classification. */
+    public static void spellCast(ServerPlayer p, Theme theme, double power) { cast(p, theme, power, true); }
+    public static void spellSelf(ServerPlayer p, Theme theme, double power) { self(p, theme, power, true); }
+
+    private static void cast(ServerPlayer p, Theme theme, double power, boolean spell) {
         var level = (ServerLevel) p.level();
         Vec3 eye = p.getEyePosition();
         LivingEntity target = aimed(p, 24);
-        Vec3 at = target != null ? target.position() : p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(4));
-        double size = Math.max(1, Math.min(3, power));
-        // Rendered effects (solid glowing geometry): a magic circle under the caster, a beam, and at the target an
-        // energy sphere, a flash, a shockwave ring and a pillar.
-        int rgb = color(theme); float sz = (float) size;
-        eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.CIRCLE, rgb, 1.6f * sz, 24, null, 0);
-        if (target != null) eternia.vfx.SpellFx.spawn(level, eye.add(0, -0.3, 0), eternia.vfx.SpellFx.BEAM, rgb, 0.22f * sz, 10,
-            target.getBoundingBox().getCenter().subtract(eye.add(0, -0.3, 0)), (float) eye.distanceTo(target.getBoundingBox().getCenter()));
-        eternia.vfx.SpellFx.spawn(level, at.add(0, 1, 0), eternia.vfx.SpellFx.SPHERE, rgb, 1.1f * sz, 14, null, 0);
-        eternia.vfx.SpellFx.spawn(level, at.add(0, 1, 0), eternia.vfx.SpellFx.FLASH, rgb, 1.4f * sz, 8, null, 0);
-        eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.RING, rgb, 4.5f * sz, 14, null, 0);
-        eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.CIRCLE, rgb, 2.2f * sz, 20, null, 0);
-        eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.PILLAR, rgb, 0.7f * sz, 14, null, (float) (6 + 4 * size));
-        if (theme == Theme.LIGHTNING) eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.PILLAR, 0xd8e8ff, 0.35f, 6, null, 40);
-        // Caster: a flare of the element around the body.
-        level.sendParticles(theme.main, p.getX(), p.getY() + 1, p.getZ(), (int) (25 * size), 0.6, 0.8, 0.6, 0.06);
-        add(new Shape(level, p.position(), theme, SPIRAL, 1.2 * size, 12, new int[1]));
-        // Beam to the target.
-        if (target != null) {
-            Vec3 end = target.getBoundingBox().getCenter();
-            int steps = (int) Math.min(48, eye.distanceTo(end) * 2.5);
-            for (int i = 1; i <= steps; i++) {
-                Vec3 q = eye.lerp(end, i / (double) steps);
-                level.sendParticles(theme.main, q.x, q.y, q.z, 2, 0.05, 0.05, 0.05, 0.01);
-                if (i % 3 == 0) level.sendParticles(theme.accent, q.x, q.y, q.z, 1, 0.1, 0.1, 0.1, 0.01);
-            }
-        }
-        // Impact: burst, shockwave ring and a pillar of the element.
-        level.sendParticles(theme.main, at.x, at.y + 1, at.z, (int) (45 * size), 0.5 * size, 0.7 * size, 0.5 * size, 0.18);
-        level.sendParticles(theme.accent, at.x, at.y + 1, at.z, (int) (15 * size), 0.4 * size, 0.5 * size, 0.4 * size, 0.08);
-        add(new Shape(level, at, theme, RING, 3.5 * size, 12, new int[1]));
-        add(new Shape(level, at, theme, PILLAR, 3 + 2 * size, 10, new int[1]));
-        if (theme == Theme.LIGHTNING) { // a jagged bolt from the sky onto the target, drawn in sparks
-            var rnd = level.getRandom();
-            double x = at.x, z = at.z, top = at.y + 14;
-            for (double y = top; y > at.y; y -= 0.5) {
-                x += (rnd.nextDouble() - 0.5) * 0.7; z += (rnd.nextDouble() - 0.5) * 0.7;
-                double fx = at.x + (x - at.x) * (y - at.y) / 14, fz = at.z + (z - at.z) * (y - at.y) / 14;
-                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, fx, y, fz, 3, 0.05, 0.05, 0.05, 0);
-                level.sendParticles(ParticleTypes.END_ROD, fx, y, fz, 1, 0, 0, 0, 0);
-            }
-        }
-        if (theme == Theme.FIRE || theme == Theme.EARTH)
-            level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 0.5, at.z, (int) size, 0.4, 0.2, 0.4, 0);
-        level.playSound(null, at.x, at.y, at.z, theme.sound, SoundSource.PLAYERS, 0.9f, 0.9f + (float) (0.2 / size));
+        float size = (float)Math.clamp(power, 1, 3);
+        int rgb = color(theme);
+        Vec3 at = target != null ? target.getBoundingBox().getCenter() : eye.add(p.getLookAngle().scale(4));
+        if (spell) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.CIRCLE, rgb, 1.6f * size, 22, null, 0);
+        if (theme == Theme.LIGHTNING)
+            eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.PILLAR, rgb, .22f * size, 12, null, 12);
+        else if (theme == Theme.PHYSICAL)
+            eternia.vfx.SpellFx.spawn(level, at.add(0,-.5,0), eternia.vfx.SpellFx.RING, 0xe3e3e3, 2.1f * size, 12, null, 0);
+        else if (target != null) {
+            Vec3 from = eye.add(0,-.3,0), dir = at.subtract(from);
+            eternia.vfx.SpellFx.spawn(level, from, eternia.vfx.SpellFx.BEAM, rgb, .16f * size, 12, dir, (float)dir.length());
+        } else eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.FLASH, rgb, size, 12, null, 0);
+        level.playSound(null, at.x, at.y, at.z, theme.sound, SoundSource.PLAYERS, .65f, 1.1f);
     }
 
-    /** A cast on yourself (buffs and wards): a rising spiral and a ring at your feet. */
-    public static void self(ServerPlayer p, Theme theme, double power) {
+    private static void self(ServerPlayer p, Theme theme, double power, boolean spell) {
         var level = (ServerLevel) p.level();
-        double size = Math.max(1, Math.min(3, power));
-        level.sendParticles(theme.main, p.getX(), p.getY() + 1, p.getZ(), (int) (30 * size), 0.5, 0.9, 0.5, 0.05);
-        int rgb = color(theme); float sz = (float) size;
-        eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.CIRCLE, rgb, 2.2f * sz, 28, null, 0);
-        eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.PILLAR, rgb, 0.9f * sz, 16, null, 5f * sz);
-        eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.RING, rgb, 3.5f * sz, 12, null, 0);
-        eternia.vfx.SpellFx.spawn(level, p.position().add(0, 1, 0), eternia.vfx.SpellFx.DOME, rgb, 1.6f * sz, 12, null, 0);
-        add(new Shape(level, p.position(), theme, SPIRAL, 1.4 * size, 16, new int[1]));
-        add(new Shape(level, p.position(), theme, RING, 2.5 * size, 10, new int[1]));
-        level.playSound(null, p.blockPosition(), theme.sound, SoundSource.PLAYERS, 0.7f, 1.2f);
+        float size = (float)Math.clamp(power, 1, 3);
+        int rgb = color(theme);
+        if (spell) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.CIRCLE, rgb, 1.8f * size, 24, null, 0);
+        else if (theme == Theme.PHYSICAL) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.RING, 0xe3e3e3, 2f * size, 14, null, 0);
+        else eternia.vfx.SpellFx.spawn(level, p.position().add(0,1,0), eternia.vfx.SpellFx.SPHERE, rgb, .7f * size, 16, null, 0);
+        level.playSound(null, p.blockPosition(), theme.sound, SoundSource.PLAYERS, .6f, 1.2f);
     }
 
     private static void add(Shape s) { synchronized (ACTIVE) { if (ACTIVE.size() < 96) ACTIVE.add(s); } }

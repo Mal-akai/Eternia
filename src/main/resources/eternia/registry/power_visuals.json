@@ -1,0 +1,4306 @@
+{
+  "schemaVersion": 1,
+  "notes": "Original first-pass visual designs, not new canon or balance. Runtime targeting is authoritative. NATIVE and AUTHORED retain bespoke effects. Word indices zero-based; Java kits take precedence.",
+  "recipes": {
+    "universal_braced_guard": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "universal_lunge": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "universal_palm_strike": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 3,
+      "radiusBlocks": 3,
+      "geometry": "TARGET_LINE"
+    },
+    "universal_leg_hook": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 3,
+      "radiusBlocks": 3,
+      "geometry": "TARGET_LINE"
+    },
+    "universal_broad_sweep": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 3,
+      "radiusBlocks": 3,
+      "geometry": "EMANATION"
+    },
+    "universal_backstep": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "universal_quickfoot": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "universal_leaping_step": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "universal_stone_breath": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "universal_patient_hands": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "universal_enduring_stride": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "universal_shield_advance": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "universal_measured_counter": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 3,
+      "radiusBlocks": 3,
+      "geometry": "TARGET_LINE"
+    },
+    "universal_hammer_palm": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 3,
+      "radiusBlocks": 3,
+      "geometry": "TARGET_LINE"
+    },
+    "universal_soft_landing": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "universal_heat_sense": {
+      "motif": "SCAN",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "universal_danger_sense": {
+      "motif": "SCAN",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "EMANATION"
+    },
+    "universal_echo_sense": {
+      "motif": "SCAN_FAN",
+      "shape": "cone",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "SECTOR_120"
+    },
+    "universal_night_sense": {
+      "motif": "SENSE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "universal_residue_sense": {
+      "motif": "MARK",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 24,
+      "radiusBlocks": 24,
+      "geometry": "TARGET_LINE"
+    },
+    "art_whirlwind": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 4,
+      "geometry": "EMANATION"
+    },
+    "art_lunge": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "art_backstep": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "art_iron_body": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "art_battle_cry": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "PHYSICAL",
+      "theme": "SOUND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "art_intimidate": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "art_cleave": {
+      "motif": "SLASH_FAN",
+      "shape": "cone",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 4,
+      "geometry": "SECTOR_120"
+    },
+    "art_rising_strike": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 5,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "art_skull_bash": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 4,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "art_adrenaline": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "art_leap": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "art_ground_pound": {
+      "motif": "FRACTURE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "EMANATION"
+    },
+    "art_second_skin": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "art_hamstring": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 5,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "art_last_stand": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "art_meditate": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "spell_fire_bolt": {
+      "motif": "EMBER",
+      "shape": "aimed",
+      "visualClass": "SPELL",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "spell_ice_lance": {
+      "motif": "LANCE",
+      "shape": "aimed",
+      "visualClass": "SPELL",
+      "theme": "ICE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "spell_lightning_bolt": {
+      "motif": "ARC",
+      "shape": "aimed",
+      "visualClass": "SPELL",
+      "theme": "LIGHTNING",
+      "rangeBlocks": 24,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "spell_water_jet": {
+      "motif": "JET",
+      "shape": "aimed",
+      "visualClass": "SPELL",
+      "theme": "WATER",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "spell_stone_bullet": {
+      "motif": "STONE",
+      "shape": "aimed",
+      "visualClass": "SPELL",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "spell_wind_cutter": {
+      "motif": "FAN",
+      "shape": "cone",
+      "visualClass": "SPELL",
+      "theme": "WIND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "SECTOR_120"
+    },
+    "spell_flame_wall": {
+      "motif": "FLAME",
+      "shape": "area",
+      "visualClass": "SPELL",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "EMANATION"
+    },
+    "spell_frost_nova": {
+      "motif": "FROST",
+      "shape": "area",
+      "visualClass": "SPELL",
+      "theme": "ICE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "EMANATION"
+    },
+    "spell_holy_light": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "SPELL",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "GROUP_EMANATION"
+    },
+    "spell_shadow_bind": {
+      "motif": "BIND",
+      "shape": "aimed",
+      "visualClass": "SPELL",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "spell_barrier": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "SPELL",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "spell_blink": {
+      "motif": "BLINK",
+      "shape": "self",
+      "visualClass": "SPELL",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "spell_haste": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "SPELL",
+      "theme": "LIGHTNING",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "spell_cure": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "SPELL",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "spell_gravity": {
+      "motif": "VORTEX",
+      "shape": "aimed_area",
+      "visualClass": "SPELL",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 4,
+      "geometry": "TARGET_SPHERE"
+    },
+    "spell_chain_lightning": {
+      "motif": "CHAIN",
+      "shape": "area",
+      "visualClass": "SPELL",
+      "theme": "LIGHTNING",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "spell_meteor": {
+      "motif": "METEOR",
+      "shape": "aimed_area",
+      "visualClass": "SPELL",
+      "theme": "FIRE",
+      "rangeBlocks": 30,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_SPHERE"
+    },
+    "spell_blizzard": {
+      "motif": "FROST",
+      "shape": "area",
+      "visualClass": "SPELL",
+      "theme": "ICE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 9,
+      "geometry": "EMANATION"
+    },
+    "spell_heat_sense": {
+      "motif": "SCAN",
+      "shape": "area",
+      "visualClass": "SPELL",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 32,
+      "geometry": "EMANATION"
+    },
+    "spell_danger_sense": {
+      "motif": "SENSE",
+      "shape": "self",
+      "visualClass": "SPELL",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "spell_night_eye": {
+      "motif": "SENSE",
+      "shape": "self",
+      "visualClass": "SPELL",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "spell_water_walk": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "SPELL",
+      "theme": "WATER",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "spell_feather_fall": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "SPELL",
+      "theme": "WIND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "spell_poison_cloud": {
+      "motif": "CLOUD",
+      "shape": "area",
+      "visualClass": "SPELL",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "spell_soul_drain": {
+      "motif": "DRAIN",
+      "shape": "aimed",
+      "visualClass": "SPELL",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:BREATHE:0": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "WATER",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:BREATHE:1": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "WATER",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:BREATHE:2": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "WATER",
+      "rangeBlocks": 5,
+      "radiusBlocks": 5,
+      "geometry": "EMANATION"
+    },
+    "word:SHELTER:0": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:SHELTER:1": {
+      "motif": "WARD_GROUP",
+      "shape": "allies",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:SHELTER:2": {
+      "motif": "WARD_GROUP",
+      "shape": "allies",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:PROPEL:0": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:PROPEL:1": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 7,
+      "radiusBlocks": 7,
+      "geometry": "TARGET_LINE"
+    },
+    "word:PROPEL:2": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:UNCOVER:0": {
+      "motif": "SCAN",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "word:UNCOVER:1": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:UNCOVER:2": {
+      "motif": "SHATTER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "TARGET_LINE"
+    },
+    "word:STILL:0": {
+      "motif": "LANCE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "ICE",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "TARGET_LINE"
+    },
+    "word:STILL:1": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "ICE",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:STILL:2": {
+      "motif": "FROST",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "ICE",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:BALANCE:0": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:BALANCE:1": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:BALANCE:2": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "TARGET_LINE"
+    },
+    "word:CUSHION:0": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:CUSHION:1": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:CUSHION:2": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:FOCUS:0": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:FOCUS:1": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 14,
+      "radiusBlocks": 14,
+      "geometry": "TARGET_LINE"
+    },
+    "word:FOCUS:2": {
+      "motif": "RAY",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 16,
+      "geometry": "TARGET_LINE"
+    },
+    "word:NOURISH:0": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 5,
+      "radiusBlocks": 5,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:NOURISH:1": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:NOURISH:2": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:DISSOLVE:0": {
+      "motif": "JET",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "WATER",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "TARGET_LINE"
+    },
+    "word:DISSOLVE:1": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "WATER",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:DISSOLVE:2": {
+      "motif": "SHATTER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "WATER",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "TARGET_LINE"
+    },
+    "word:PIVOT:0": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:PIVOT:1": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:PIVOT:2": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 4,
+      "radiusBlocks": 4,
+      "geometry": "EMANATION"
+    },
+    "word:EXHALE:0": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "TARGET_LINE"
+    },
+    "word:EXHALE:1": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:EXHALE:2": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 5,
+      "radiusBlocks": 5,
+      "geometry": "EMANATION"
+    },
+    "word:INSULATE:0": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:INSULATE:1": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:INSULATE:2": {
+      "motif": "WARD_GROUP",
+      "shape": "allies",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:LURE:0": {
+      "motif": "RESONATE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "TARGET_LINE"
+    },
+    "word:LURE:1": {
+      "motif": "DRAIN",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "TARGET_LINE"
+    },
+    "word:LURE:2": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 7,
+      "radiusBlocks": 7,
+      "geometry": "EMANATION"
+    },
+    "word:REPEL:0": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 4,
+      "radiusBlocks": 4,
+      "geometry": "TARGET_LINE"
+    },
+    "word:REPEL:1": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "word:REPEL:2": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:CREATE:0": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:CREATE:1": {
+      "motif": "IMBUE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:CREATE:2": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:ERASE:0": {
+      "motif": "SHATTER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:ERASE:1": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:ERASE:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "word:REVISE:0": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:REVISE:1": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:REVISE:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "word:OVERCOME:0": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:OVERCOME:1": {
+      "motif": "SLASH_FAN",
+      "shape": "cone",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 4,
+      "geometry": "SECTOR_120"
+    },
+    "word:OVERCOME:2": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:NURTURE:0": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:NURTURE:1": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:NURTURE:2": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:SIMULATE:0": {
+      "motif": "SENSE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:SIMULATE:1": {
+      "motif": "FADE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:SIMULATE:2": {
+      "motif": "SENSE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:FLOURISH:0": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:FLOURISH:1": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:FLOURISH:2": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:SPACE:0": {
+      "motif": "BLINK",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:SPACE:1": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:SPACE:2": {
+      "motif": "FIELD",
+      "shape": "aimed_area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 4,
+      "geometry": "TARGET_SPHERE"
+    },
+    "word:MOMENT:0": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHTNING",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:MOMENT:1": {
+      "motif": "BIND",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "LIGHTNING",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:MOMENT:2": {
+      "motif": "STORM",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHTNING",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "word:DISCERN:0": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 20,
+      "geometry": "EMANATION"
+    },
+    "word:DISCERN:1": {
+      "motif": "SENSE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:DISCERN:2": {
+      "motif": "SCAN",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 12,
+      "geometry": "EMANATION"
+    },
+    "word:DESTROY:0": {
+      "motif": "SHATTER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:DESTROY:1": {
+      "motif": "SHATTER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:DESTROY:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "word:UNDERSTAND:0": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:UNDERSTAND:1": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "word:UNDERSTAND:2": {
+      "motif": "SENSE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:HOLD:0": {
+      "motif": "BIND",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:HOLD:1": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:HOLD:2": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "word:ANCHOR:0": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:ANCHOR:1": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:ANCHOR:2": {
+      "motif": "VORTEX",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 9,
+      "geometry": "EMANATION"
+    },
+    "word:PERSEVERE:0": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:PERSEVERE:1": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:PERSEVERE:2": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:DEFY:0": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:DEFY:1": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:DEFY:2": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:BREAK:0": {
+      "motif": "SHATTER",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:BREAK:1": {
+      "motif": "FRACTURE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "EMANATION"
+    },
+    "word:BREAK:2": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:SHATTER:0": {
+      "motif": "SHATTER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "ICE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:SHATTER:1": {
+      "motif": "FROST",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "ICE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:SHATTER:2": {
+      "motif": "FROST",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "ICE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 9,
+      "geometry": "EMANATION"
+    },
+    "word:FREEDOM:0": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "WIND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:FREEDOM:1": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "WIND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:FREEDOM:2": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "WIND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:IGNITE:0": {
+      "motif": "EMBER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:IGNITE:1": {
+      "motif": "FLAME",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "EMANATION"
+    },
+    "word:IGNITE:2": {
+      "motif": "FLAME",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 9,
+      "geometry": "EMANATION"
+    },
+    "word:FIRE:0": {
+      "motif": "FLAME",
+      "shape": "aimed_area",
+      "visualClass": "ABILITY",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 3,
+      "geometry": "TARGET_SPHERE"
+    },
+    "word:FIRE:1": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:FIRE:2": {
+      "motif": "FLAME",
+      "shape": "aimed_area",
+      "visualClass": "ABILITY",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_SPHERE"
+    },
+    "word:COMBUST:0": {
+      "motif": "EMBER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:COMBUST:1": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:COMBUST:2": {
+      "motif": "FLAME",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "word:SCORCH:0": {
+      "motif": "EMBER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:SCORCH:1": {
+      "motif": "FAN",
+      "shape": "cone",
+      "visualClass": "ABILITY",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 7,
+      "geometry": "SECTOR_120"
+    },
+    "word:SCORCH:2": {
+      "motif": "FLAME",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 9,
+      "geometry": "EMANATION"
+    },
+    "word:BURN:0": {
+      "motif": "EMBER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:BURN:1": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:BURN:2": {
+      "motif": "FLAME",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "word:ENLIGHTEN:0": {
+      "motif": "SENSE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:ENLIGHTEN:1": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:ENLIGHTEN:2": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:ILLUMINATE:0": {
+      "motif": "SCAN",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "word:ILLUMINATE:1": {
+      "motif": "LANCE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 24,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:ILLUMINATE:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 12,
+      "geometry": "EMANATION"
+    },
+    "word:OBSCURE:0": {
+      "motif": "FADE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:OBSCURE:1": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 7,
+      "geometry": "EMANATION"
+    },
+    "word:OBSCURE:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 12,
+      "geometry": "EMANATION"
+    },
+    "word:POWER:0": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:POWER:1": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:POWER:2": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:CONFUSE:0": {
+      "motif": "RESONATE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:CONFUSE:1": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "word:CONFUSE:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "word:REPLICATE:0": {
+      "motif": "BLINK",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:REPLICATE:1": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:REPLICATE:2": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:TRANSFER:0": {
+      "motif": "DRAIN",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:TRANSFER:1": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:TRANSFER:2": {
+      "motif": "DISPEL_GROUP",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "word:ACTUALIZE:0": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:ACTUALIZE:1": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:ACTUALIZE:2": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:REVERSE:0": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:REVERSE:1": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "WIND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:REVERSE:2": {
+      "motif": "MEND_GROUP",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "word:INVERSE:0": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:INVERSE:1": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "WIND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:INVERSE:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 9,
+      "geometry": "EMANATION"
+    },
+    "word:CHRONATE:0": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHTNING",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:CHRONATE:1": {
+      "motif": "LANCE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "ICE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:CHRONATE:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "word:FUSE:0": {
+      "motif": "IMBUE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:FUSE:1": {
+      "motif": "VORTEX",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "word:FUSE:2": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:DEVOUR:0": {
+      "motif": "DRAIN",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:DEVOUR:1": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:DEVOUR:2": {
+      "motif": "MEND_GROUP",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "word:CONSUME:0": {
+      "motif": "DRAIN",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:CONSUME:1": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:CONSUME:2": {
+      "motif": "MEND_GROUP",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 9,
+      "geometry": "EMANATION"
+    },
+    "word:REMEMBER:0": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:REMEMBER:1": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:REMEMBER:2": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:LIMITLESS:0": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:LIMITLESS:1": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:LIMITLESS:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 12,
+      "geometry": "EMANATION"
+    },
+    "word:OPEN:0": {
+      "motif": "BLINK",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:OPEN:1": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:OPEN:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "word:PROTECT:0": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:PROTECT:1": {
+      "motif": "WARD_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:PROTECT:2": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:HEAL:0": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:HEAL:1": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:HEAL:2": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:TRACE:0": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 32,
+      "geometry": "EMANATION"
+    },
+    "word:TRACE:1": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:TRACE:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 24,
+      "geometry": "EMANATION"
+    },
+    "word:LISTEN:0": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 24,
+      "geometry": "EMANATION"
+    },
+    "word:LISTEN:1": {
+      "motif": "SENSE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:LISTEN:2": {
+      "motif": "FRACTURE",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "word:THAW:0": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:THAW:1": {
+      "motif": "JET",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "WATER",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:THAW:2": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "WATER",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:SPREAD:0": {
+      "motif": "SCAN",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:SPREAD:1": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:SPREAD:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "word:MOLD:0": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:MOLD:1": {
+      "motif": "STONE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:MOLD:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "word:WEAVE:0": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:WEAVE:1": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:WEAVE:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "word:CARVE:0": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 6,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:CARVE:1": {
+      "motif": "SLASH_FAN",
+      "shape": "cone",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 4,
+      "geometry": "SECTOR_120"
+    },
+    "word:CARVE:2": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:ADAPT:0": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:ADAPT:1": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "WATER",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:ADAPT:2": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:CONDENSE:0": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:CONDENSE:1": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:CONDENSE:2": {
+      "motif": "VORTEX",
+      "shape": "aimed_area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "TARGET_SPHERE"
+    },
+    "word:CONNECT:0": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:CONNECT:1": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:CONNECT:2": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 12,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:TRACK:0": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 40,
+      "geometry": "EMANATION"
+    },
+    "word:TRACK:1": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:TRACK:2": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 20,
+      "geometry": "EMANATION"
+    },
+    "word:COPY:0": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:COPY:1": {
+      "motif": "BLINK",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:COPY:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "word:FORGE:0": {
+      "motif": "IMBUE",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:FORGE:1": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:FORGE:2": {
+      "motif": "FLAME",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "FIRE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 7,
+      "geometry": "EMANATION"
+    },
+    "word:REPAIR:0": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:REPAIR:1": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:REPAIR:2": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:STABILIZE:0": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:STABILIZE:1": {
+      "motif": "BIND",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:STABILIZE:2": {
+      "motif": "DISPEL_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:TRANSLATE:0": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 12,
+      "geometry": "EMANATION"
+    },
+    "word:TRANSLATE:1": {
+      "motif": "BLINK",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:TRANSLATE:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 12,
+      "geometry": "EMANATION"
+    },
+    "word:FORGET:0": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 12,
+      "geometry": "EMANATION"
+    },
+    "word:FORGET:1": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:FORGET:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 16,
+      "geometry": "EMANATION"
+    },
+    "word:IMBUE:0": {
+      "motif": "IMBUE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:IMBUE:1": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:IMBUE:2": {
+      "motif": "IMBUE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "TAO",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:SURGE:0": {
+      "motif": "JET",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "WATER",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:SURGE:1": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "WATER",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:SURGE:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "WATER",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "word:ROAR:0": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "SOUND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "word:ROAR:1": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "PHYSICAL",
+      "theme": "SOUND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:ROAR:2": {
+      "motif": "SLASH_FAN",
+      "shape": "cone",
+      "visualClass": "PHYSICAL",
+      "theme": "SOUND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "SECTOR_120"
+    },
+    "word:PIERCE:0": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 20,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:PIERCE:1": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:PIERCE:2": {
+      "motif": "SLASH_FAN",
+      "shape": "cone",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 14,
+      "geometry": "SECTOR_120"
+    },
+    "word:FREEZE:0": {
+      "motif": "LANCE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "ICE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:FREEZE:1": {
+      "motif": "FROST",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "ICE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:FREEZE:2": {
+      "motif": "FROST",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "ICE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "word:THUNDER:0": {
+      "motif": "ARC",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "LIGHTNING",
+      "rangeBlocks": 24,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:THUNDER:1": {
+      "motif": "STORM",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHTNING",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:THUNDER:2": {
+      "motif": "STORM",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHTNING",
+      "rangeBlocks": 16,
+      "radiusBlocks": 12,
+      "geometry": "EMANATION"
+    },
+    "word:QUAKE:0": {
+      "motif": "WAVE",
+      "shape": "aimed_area",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 3,
+      "geometry": "TARGET_SPHERE"
+    },
+    "word:QUAKE:1": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:QUAKE:2": {
+      "motif": "FRACTURE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "theme": "EARTH",
+      "rangeBlocks": 16,
+      "radiusBlocks": 12,
+      "geometry": "EMANATION"
+    },
+    "word:BLOOM:0": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:BLOOM:1": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:BLOOM:2": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "NATURE",
+      "rangeBlocks": 16,
+      "radiusBlocks": 12,
+      "geometry": "GROUP_EMANATION"
+    },
+    "word:GLIDE:0": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:GLIDE:1": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:GLIDE:2": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "WIND",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:HUNT:0": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "NATURE",
+      "rangeBlocks": 32,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:HUNT:1": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:HUNT:2": {
+      "motif": "STRIKE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "word:RADIATE:0": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "word:RADIATE:1": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 5,
+      "geometry": "SELF"
+    },
+    "word:RADIATE:2": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 12,
+      "geometry": "EMANATION"
+    },
+    "legend_the_one_i_create_light": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#fff4da",
+      "theme": "LIGHT",
+      "rangeBlocks": 28,
+      "radiusBlocks": 28,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_the_one_i_create_flame": {
+      "motif": "FAN",
+      "shape": "cone",
+      "visualClass": "ABILITY",
+      "color": "#fffdf5",
+      "theme": "LIGHT",
+      "rangeBlocks": 14,
+      "radiusBlocks": 14,
+      "geometry": "SECTOR_120"
+    },
+    "legend_the_one_i_create_force": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#fffdf5",
+      "theme": "LIGHT",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "EMANATION"
+    },
+    "legend_the_one_i_create_life": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "color": "#fffdf5",
+      "theme": "LIGHT",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "GROUP_EMANATION"
+    },
+    "legend_the_one_i_create_shelter": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#fffdf5",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_the_one_i_create_motion": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#fffdf5",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_the_one_i_create_space": {
+      "motif": "BLINK",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#fffdf5",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_the_one_i_create_a_path": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "color": "#fff4da",
+      "theme": "LIGHT",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "GROUP_EMANATION"
+    },
+    "legend_the_one_i_did_not_create_this_affliction": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#fffdf5",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_the_one_i_create_renewal": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "color": "#fffdf5",
+      "theme": "LIGHT",
+      "rangeBlocks": 16,
+      "radiusBlocks": 16,
+      "geometry": "GROUP_EMANATION"
+    },
+    "legend_the_one_i_create_a_boundary": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#fffdf5",
+      "theme": "LIGHT",
+      "rangeBlocks": 14,
+      "radiusBlocks": 14,
+      "geometry": "EMANATION"
+    },
+    "legend_the_one_white_room_echo": {
+      "motif": "AUTHORED",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#fff4da",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_noxys_devour_reserve": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#8948d5",
+      "theme": "DARK",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_noxys_devour_vitality": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#8948d5",
+      "theme": "DARK",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_noxys_devouring_grip": {
+      "motif": "DRAIN",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#8948d5",
+      "theme": "DARK",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_noxys_hunger_pulse": {
+      "motif": "VORTEX",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#efabff",
+      "theme": "DARK",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "legend_noxys_ravenous_maw": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#8948d5",
+      "theme": "DARK",
+      "rangeBlocks": 16,
+      "radiusBlocks": 16,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_noxys_devouring_vortex": {
+      "motif": "AUTHORED",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "legend_noxys_borrowed_vitality": {
+      "motif": "AUTHORED",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_noxys_hunger_shroud": {
+      "motif": "AUTHORED",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_noxys_abyssal_release": {
+      "motif": "FAN",
+      "shape": "cone",
+      "visualClass": "ABILITY",
+      "color": "#8948d5",
+      "theme": "DARK",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "SECTOR_120"
+    },
+    "legend_maho_energy_absorption": {
+      "motif": "NATIVE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_maho_recharge": {
+      "motif": "NATIVE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_maho_refraction": {
+      "motif": "NATIVE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_maho_overclock": {
+      "motif": "NATIVE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_maho_quantum_rain": {
+      "motif": "NATIVE",
+      "shape": "self",
+      "visualClass": "SPELL",
+      "theme": "LIGHT",
+      "rangeBlocks": 48,
+      "radiusBlocks": 18,
+      "geometry": "SELF"
+    },
+    "legend_maho_aethernexus_aura": {
+      "motif": "NATIVE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_maho_receive_tao": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#2ac7b6",
+      "theme": "WATER",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_maho_bestow_tao": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#2ac7b6",
+      "theme": "WATER",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_maho_greater_exchange": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#f0cf8c",
+      "theme": "WATER",
+      "rangeBlocks": 18,
+      "radiusBlocks": 18,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_maho_receive_vitality": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#2ac7b6",
+      "theme": "WATER",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_maho_bestow_vitality": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#2ac7b6",
+      "theme": "WATER",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_maho_greater_bestowal": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#f0cf8c",
+      "theme": "WATER",
+      "rangeBlocks": 14,
+      "radiusBlocks": 14,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_maho_transfer_impulse": {
+      "motif": "TRANSFER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#2ac7b6",
+      "theme": "WATER",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_maho_transfer_lift": {
+      "motif": "TRANSFER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#2ac7b6",
+      "theme": "WATER",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_maho_transfer_momentum": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#f0cf8c",
+      "theme": "WATER",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_origin_ketsu_break_guard": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "color": "#e5e5e5",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_origin_ketsu_break_enhancement": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "color": "#e5e5e5",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_origin_ketsu_break_force": {
+      "motif": "SLASH_FAN",
+      "shape": "cone",
+      "visualClass": "PHYSICAL",
+      "color": "#e5e5e5",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "SECTOR_120"
+    },
+    "legend_origin_ketsu_break_affliction": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "color": "#e5e5e5",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_origin_ketsu_break_restraint": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "color": "#e5e5e5",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_origin_ketsu_break_pursuit": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "color": "#e5e5e5",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_origin_ketsu_break_strike": {
+      "motif": "SHATTER",
+      "shape": "aimed",
+      "visualClass": "PHYSICAL",
+      "color": "#e5e5e5",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_origin_ketsu_break_formation": {
+      "motif": "SLASH_FAN",
+      "shape": "cone",
+      "visualClass": "PHYSICAL",
+      "color": "#e5e5e5",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "SECTOR_120"
+    },
+    "legend_origin_ketsu_breaking_point": {
+      "motif": "FRACTURE",
+      "shape": "area",
+      "visualClass": "PHYSICAL",
+      "color": "#e5e5e5",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "legend_jinrui_actualize_motion": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#7de6ff",
+      "theme": "TAO",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_jinrui_actualize_protection": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#a484f7",
+      "theme": "TAO",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_jinrui_actualize_recovery": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#7de6ff",
+      "theme": "TAO",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_jinrui_actualize_impulse": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#a484f7",
+      "theme": "TAO",
+      "rangeBlocks": 14,
+      "radiusBlocks": 14,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_jinrui_actualize_impact": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#a484f7",
+      "theme": "TAO",
+      "rangeBlocks": 18,
+      "radiusBlocks": 18,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_jinrui_actualize_a_field": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#7de6ff",
+      "theme": "TAO",
+      "rangeBlocks": 9,
+      "radiusBlocks": 9,
+      "geometry": "EMANATION"
+    },
+    "legend_jinrui_actualize_clarity": {
+      "motif": "DISPEL_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "color": "#7de6ff",
+      "theme": "TAO",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "GROUP_EMANATION"
+    },
+    "legend_jinrui_actualize_strength": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "color": "#a484f7",
+      "theme": "TAO",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "GROUP_EMANATION"
+    },
+    "legend_jinrui_actualize_renewal": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "color": "#a484f7",
+      "theme": "TAO",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "legend_raphael_illuminate_presence": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#fff8de",
+      "theme": "LIGHT",
+      "rangeBlocks": 14,
+      "radiusBlocks": 14,
+      "geometry": "EMANATION"
+    },
+    "legend_raphael_illuminate_the_hidden": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#ffe083",
+      "theme": "LIGHT",
+      "rangeBlocks": 30,
+      "radiusBlocks": 30,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_raphael_illuminate_the_path": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "color": "#fff8de",
+      "theme": "LIGHT",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "legend_raphael_ray_of_illumination": {
+      "motif": "RAY",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#ffe083",
+      "theme": "LIGHT",
+      "rangeBlocks": 24,
+      "radiusBlocks": 24,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_raphael_radiant_circle": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#fff8de",
+      "theme": "LIGHT",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "legend_raphael_pillar_of_light": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#ffe083",
+      "theme": "LIGHT",
+      "rangeBlocks": 25,
+      "radiusBlocks": 25,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_raphael_restorative_light": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "color": "#ffe083",
+      "theme": "LIGHT",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "GROUP_EMANATION"
+    },
+    "legend_raphael_light_of_clarity": {
+      "motif": "DISPEL_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "color": "#fff8de",
+      "theme": "LIGHT",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "GROUP_EMANATION"
+    },
+    "legend_raphael_benediction_of_light": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "color": "#fff8de",
+      "theme": "LIGHT",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "legend_cain_ketsu_shattering_strike": {
+      "motif": "SHATTER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#ffd6a1",
+      "theme": "EARTH",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_cain_ketsu_shard_burst": {
+      "motif": "FAN",
+      "shape": "cone",
+      "visualClass": "ABILITY",
+      "color": "#dc6b49",
+      "theme": "EARTH",
+      "rangeBlocks": 9,
+      "radiusBlocks": 9,
+      "geometry": "SECTOR_120"
+    },
+    "legend_cain_ketsu_shattering_field": {
+      "motif": "FRACTURE",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#ffd6a1",
+      "theme": "EARTH",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "legend_cain_ketsu_crack_guard": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#dc6b49",
+      "theme": "EARTH",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_cain_ketsu_fracture_stance": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#dc6b49",
+      "theme": "EARTH",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_cain_ketsu_fragmenting_wave": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#dc6b49",
+      "theme": "EARTH",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "legend_fatebreaker_ketsu_release_burden": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#ffffff",
+      "theme": "WIND",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_fatebreaker_ketsu_free_passage": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#ffffff",
+      "theme": "WIND",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_fatebreaker_ketsu_shared_liberation": {
+      "motif": "DISPEL_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "color": "#ffffff",
+      "theme": "WIND",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "GROUP_EMANATION"
+    },
+    "legend_fatebreaker_ketsu_open_step": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#abdbf5",
+      "theme": "WIND",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_fatebreaker_ketsu_unbound_flight": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#abdbf5",
+      "theme": "WIND",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_fatebreaker_ketsu_freedoms_wake": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#ffffff",
+      "theme": "WIND",
+      "rangeBlocks": 9,
+      "radiusBlocks": 9,
+      "geometry": "EMANATION"
+    },
+    "legend_original_cain_ruin_strike": {
+      "motif": "STONE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#ff9a7d",
+      "theme": "EARTH",
+      "rangeBlocks": 5,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_original_cain_destructive_arc": {
+      "motif": "FAN",
+      "shape": "cone",
+      "visualClass": "ABILITY",
+      "color": "#d83c38",
+      "theme": "EARTH",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "SECTOR_120"
+    },
+    "legend_original_cain_ruin_field": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#ff9a7d",
+      "theme": "EARTH",
+      "rangeBlocks": 9,
+      "radiusBlocks": 9,
+      "geometry": "EMANATION"
+    },
+    "legend_original_cain_destroy_guard": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#ff9a7d",
+      "theme": "EARTH",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_original_cain_ruinous_advance": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#d83c38",
+      "theme": "EARTH",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_original_cain_destructive_pressure": {
+      "motif": "WAVE",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#ff9a7d",
+      "theme": "EARTH",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "legend_abel_read_presence": {
+      "motif": "SCAN",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#bffdf2",
+      "theme": "TAO",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "EMANATION"
+    },
+    "legend_abel_understand_soul": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#65d5c7",
+      "theme": "TAO",
+      "rangeBlocks": 20,
+      "radiusBlocks": 20,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_abel_focused_understanding": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#bffdf2",
+      "theme": "TAO",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_abel_read_the_battlefield": {
+      "motif": "SCAN",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#bffdf2",
+      "theme": "TAO",
+      "rangeBlocks": 14,
+      "radiusBlocks": 14,
+      "geometry": "EMANATION"
+    },
+    "legend_abel_recognize_harm": {
+      "motif": "DISPEL",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#65d5c7",
+      "theme": "TAO",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_abel_share_clarity": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "color": "#65d5c7",
+      "theme": "TAO",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "GROUP_EMANATION"
+    },
+    "legend_orpheus_burn_touch": {
+      "motif": "EMBER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#ff5e20",
+      "theme": "FIRE",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_orpheus_burning_arc": {
+      "motif": "FAN",
+      "shape": "cone",
+      "visualClass": "ABILITY",
+      "color": "#ffcf62",
+      "theme": "FIRE",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "SECTOR_120"
+    },
+    "legend_orpheus_consuming_flame": {
+      "motif": "FLAME",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#ffcf62",
+      "theme": "FIRE",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "legend_orpheus_mark_to_burn": {
+      "motif": "EMBER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#ff5e20",
+      "theme": "FIRE",
+      "rangeBlocks": 18,
+      "radiusBlocks": 18,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_orpheus_burning_pressure": {
+      "motif": "FAN",
+      "shape": "cone",
+      "visualClass": "ABILITY",
+      "color": "#ff5e20",
+      "theme": "FIRE",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "SECTOR_120"
+    },
+    "legend_orpheus_blazing_boundary": {
+      "motif": "FLAME",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#ffcf62",
+      "theme": "FIRE",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "legend_uriel_obscure_self": {
+      "motif": "AUTHORED",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_uriel_obscure_pursuit": {
+      "motif": "AUTHORED",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_uriel_shared_obscurity": {
+      "motif": "AUTHORED",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "GROUP_EMANATION"
+    },
+    "legend_uriel_cloud_sight": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#5c4c9e",
+      "theme": "DARK",
+      "rangeBlocks": 12,
+      "radiusBlocks": 12,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_uriel_obscuring_field": {
+      "motif": "AUTHORED",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "legend_uriel_fade_from_view": {
+      "motif": "AUTHORED",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_sol_helios_ignite_target": {
+      "motif": "EMBER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#ff8b25",
+      "theme": "FIRE",
+      "rangeBlocks": 15,
+      "radiusBlocks": 15,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_sol_helios_ignition_wave": {
+      "motif": "FAN",
+      "shape": "cone",
+      "visualClass": "ABILITY",
+      "color": "#ff8b25",
+      "theme": "FIRE",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "SECTOR_120"
+    },
+    "legend_sol_helios_mass_ignition": {
+      "motif": "FLAME",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#fff0a0",
+      "theme": "FIRE",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "EMANATION"
+    },
+    "legend_sol_helios_solar_spark": {
+      "motif": "EMBER",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#ff8b25",
+      "theme": "FIRE",
+      "rangeBlocks": 24,
+      "radiusBlocks": 24,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_sol_helios_kindled_body": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#fff0a0",
+      "theme": "FIRE",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_sol_helios_ignition_crown": {
+      "motif": "FLAME",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "color": "#ff8b25",
+      "theme": "FIRE",
+      "rangeBlocks": 10,
+      "radiusBlocks": 10,
+      "geometry": "EMANATION"
+    },
+    "legend_prometheus_shape_existing_fire": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#f9a139",
+      "theme": "FIRE",
+      "rangeBlocks": 14,
+      "radiusBlocks": 14,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_prometheus_draw_heat_from_flame": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#f9a139",
+      "theme": "FIRE",
+      "rangeBlocks": 14,
+      "radiusBlocks": 14,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_prometheus_command_existing_flame": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#fff6bb",
+      "theme": "FIRE",
+      "rangeBlocks": 18,
+      "radiusBlocks": 18,
+      "geometry": "TARGET_LINE"
+    },
+    "legend_prometheus_thermal_guard": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "color": "#f9a139",
+      "theme": "FIRE",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "legend_prometheus_shared_heat_guard": {
+      "motif": "WARD_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "color": "#fff6bb",
+      "theme": "FIRE",
+      "rangeBlocks": 9,
+      "radiusBlocks": 9,
+      "geometry": "GROUP_EMANATION"
+    },
+    "legend_prometheus_end_existing_flame": {
+      "motif": "NATIVE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "color": "#f9a139",
+      "theme": "FIRE",
+      "rangeBlocks": 20,
+      "radiusBlocks": 20,
+      "geometry": "TARGET_LINE"
+    },
+    "ability_veilwalker_fade": {
+      "motif": "FADE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_veilwalker_shared_veil": {
+      "motif": "FADE_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 5,
+      "radiusBlocks": 5,
+      "geometry": "GROUP_EMANATION"
+    },
+    "ability_veilwalker_lost_trail": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_veilwalker_silent_passage": {
+      "motif": "FADE",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "DARK",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_harmonic_bond_steady_note": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 5,
+      "radiusBlocks": 5,
+      "geometry": "GROUP_EMANATION"
+    },
+    "ability_harmonic_bond_shared_rhythm": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "GROUP_EMANATION"
+    },
+    "ability_harmonic_bond_harmonic_recovery": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "GROUP_EMANATION"
+    },
+    "ability_fracture_frequency_vibrating_palm": {
+      "motif": "RESONATE",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 5,
+      "radiusBlocks": 5,
+      "geometry": "TARGET_LINE"
+    },
+    "ability_fracture_frequency_material_shock": {
+      "motif": "FAN",
+      "shape": "cone",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "SECTOR_120"
+    },
+    "ability_fracture_frequency_crescendo_break": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "EMANATION"
+    },
+    "ability_resonant_aegis_damping_shell": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_resonant_aegis_interference_ring": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 5,
+      "radiusBlocks": 5,
+      "geometry": "EMANATION"
+    },
+    "ability_resonant_aegis_harmonic_guard": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "SOUND",
+      "rangeBlocks": 7,
+      "radiusBlocks": 7,
+      "geometry": "GROUP_EMANATION"
+    },
+    "ability_oracle_lens_life_scan": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 9,
+      "radiusBlocks": 9,
+      "geometry": "EMANATION"
+    },
+    "ability_oracle_lens_focus_read": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 24,
+      "radiusBlocks": 24,
+      "geometry": "TARGET_LINE"
+    },
+    "ability_oracle_lens_dark_perception": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_vital_siphon_siphoning_touch": {
+      "motif": "JET",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "WATER",
+      "rangeBlocks": 4,
+      "radiusBlocks": 4,
+      "geometry": "TARGET_LINE"
+    },
+    "ability_vital_siphon_absorption_shell": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "WATER",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_vital_siphon_feeding_wave": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "WATER",
+      "rangeBlocks": 5,
+      "radiusBlocks": 5,
+      "geometry": "EMANATION"
+    },
+    "ability_renewal_art_minor_renewal": {
+      "motif": "MEND",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_renewal_art_renewing_aura": {
+      "motif": "MEND_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 5,
+      "radiusBlocks": 5,
+      "geometry": "GROUP_EMANATION"
+    },
+    "ability_renewal_art_cleansing_bloom": {
+      "motif": "DISPEL_GROUP",
+      "shape": "allies",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "GROUP_EMANATION"
+    },
+    "ability_bulwark_keeper_hold_line": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_bulwark_keeper_guard_circle": {
+      "motif": "BLESS_GROUP",
+      "shape": "allies",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 6,
+      "radiusBlocks": 6,
+      "geometry": "GROUP_EMANATION"
+    },
+    "ability_bulwark_keeper_stand_firm": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_motion_adept_quickening": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_motion_adept_flash_step": {
+      "motif": "RUSH",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_motion_adept_overclock": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "PHYSICAL",
+      "theme": "PHYSICAL",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_mirror_weaver_mirror_shell": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_mirror_weaver_rebounding_pulse": {
+      "motif": "FIELD",
+      "shape": "area",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 5,
+      "radiusBlocks": 5,
+      "geometry": "EMANATION"
+    },
+    "ability_mirror_weaver_counterflash": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "LIGHT",
+      "rangeBlocks": 8,
+      "radiusBlocks": 8,
+      "geometry": "TARGET_LINE"
+    },
+    "ability_collector_collect": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "WIND",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_collector_reel_in": {
+      "motif": "DART",
+      "shape": "aimed",
+      "visualClass": "ABILITY",
+      "theme": "WIND",
+      "rangeBlocks": 9,
+      "radiusBlocks": 9,
+      "geometry": "TARGET_LINE"
+    },
+    "ability_collector_convergence": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "WIND",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_living_form_reinforced_form": {
+      "motif": "WARD",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_living_form_agile_form": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    },
+    "ability_living_form_power_form": {
+      "motif": "AURA",
+      "shape": "self",
+      "visualClass": "ABILITY",
+      "theme": "EARTH",
+      "rangeBlocks": 0,
+      "radiusBlocks": 0,
+      "geometry": "SELF"
+    }
+  }
+}
