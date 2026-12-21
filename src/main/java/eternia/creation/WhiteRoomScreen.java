@@ -245,7 +245,7 @@ public final class WhiteRoomScreen extends Screen {
     // for a second (the cutscene is over or skipped), and at the latest after 40 seconds.
     private static CreationOpen pending;
     private static int waited, calm;
-    public static void tick() {
+    public static void pendingTick() {
         if (pending == null) return;
         var mc = Minecraft.getInstance();
         if (mc.player == null) { pending = null; return; }
