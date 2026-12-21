@@ -93,7 +93,7 @@ public final class KetsuPunch {
     static void hold(LivingEntity e, Vec3 at) {
         e.setDeltaMovement(Vec3.ZERO);
         if (e.position().distanceToSqr(at) > 0.01) e.teleportTo(at.x, at.y, at.z);
-        e.hurtMarked = true;
+        e.needsSync = true;
     }
 
     /** 3. The break goes through: damage, guard shattered, the target blasted away along an air cannon. */
@@ -104,12 +104,11 @@ public final class KetsuPunch {
         Vec3 from = t.getBoundingBox().getCenter();
         float damage = DAMAGE + (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE);
         if (t.isAlive()) {
-            t.invulnerableTime = 0;
             t.hurtServer(level, p.damageSources().playerAttack(p), damage);
             t.addEffect(new MobEffectInstance(Status.CORRODED, 200, 2), p);   // BREAK: its guard is broken
             t.addEffect(new MobEffectInstance(Status.EXPOSED, 200, 1), p);
             t.setDeltaMovement(dir.x * 3.4, 0.55, dir.z * 3.4);
-            t.hurtMarked = true;
+            t.needsSync = true;
         }
         // The air cannon behind the target.
         SpellFx.spawn(level, from, SpellFx.BEAM, 0xffffff, 1.3f, 12, dir, (float) CANNON_LENGTH);
@@ -129,7 +128,7 @@ public final class KetsuPunch {
             if (along < 0 || along > CANNON_LENGTH || rel.subtract(dir.scale(along)).length() > CANNON_RADIUS) continue;
             e.hurtServer(level, p.damageSources().playerAttack(p), CANNON);
             e.setDeltaMovement(dir.x * 2.2, 0.4, dir.z * 2.2);
-            e.hurtMarked = true;
+            e.needsSync = true;
         }
         crater(level, t.blockPosition().below(), 3.5, 60);
         level.playSound(null, p.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.0f, 0.8f);
