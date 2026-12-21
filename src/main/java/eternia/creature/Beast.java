@@ -243,6 +243,7 @@ public class Beast extends PathfinderMob implements Animated {
     double pulseRadius() { return 2.5 + def.tier() * 0.7 + def.width() * 0.4; }
 
     /** Telegraph (a ring that closes in) then a pulse around the creature. */
+    String pulseReport = "";
     void pulseTick(ServerLevel w, int left, Element e) {
         double r = pulseRadius();
         if (left > 0) {
@@ -260,17 +261,21 @@ public class Beast extends PathfinderMob implements Animated {
         }
         w.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.5, getZ(), 1, 0, 0, 0, 0);
         playSound(SoundEvents.GENERIC_EXPLODE.value(), 0.7f, 1.4f);
-        for (LivingEntity t : w.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(r, 1.5, r), x -> x != this && x.isAlive()
-                && !(x instanceof Beast b && b.def == def))) {
+        var found = w.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(r, 1.5, r), x -> x != this && x.isAlive()
+                && !(x instanceof Beast b && b.def == def));
+        int hits = 0;
+        for (LivingEntity t : found) {
             if (t.distanceTo(this) > r + t.getBbWidth()) continue;
             if (t instanceof Player p && (p.isCreative() || p.isSpectator())) continue;
             var src = damageSources().indirectMagic(this, this);
             Hit.of(src).element(e);
             if (t.hurtServer(w, src, (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.2f)) {
+                hits++;
                 if (def.has("push")) t.knockback(0.6 + 0.12 * def.tier(), getX() - t.getX(), getZ() - t.getZ(), src, 0f);
                 elementEffect(t, e); carry(t);
             }
         }
+        pulseReport = "found " + found.size() + ", hurt " + hits + ", radius " + String.format(java.util.Locale.ROOT, "%.1f", r);
     }
 
     // ---- goals ----------------------------------------------------------------------------------------------

@@ -70,7 +70,7 @@ public final class CreatureTest {
         if (warden == null || --wait > 0) return null;
         float before = pig.getHealth();
         warden.pulseTick(level, 0, eternia.power.Element.EARTH);
-        String r = String.format(java.util.Locale.ROOT, "creature area pulse basalt_warden %.1f->%.1f", before, pig.getHealth());
+        String r = String.format(java.util.Locale.ROOT, "creature area pulse basalt_warden %.1f->%.1f (%s; pig at %.1f blocks)", before, pig.getHealth(), warden.pulseReport, pig.distanceTo(warden));
         warden.discard(); pig.discard(); warden = null; pig = null;
         return r;
     }
