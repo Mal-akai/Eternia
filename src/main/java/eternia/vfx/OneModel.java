@@ -45,14 +45,14 @@ final class OneModel {
             final float a = mirror == 0 ? alpha : alpha * 0.45f, flip = mirror == 0 ? 1 : -1;
             final int body = ((int) (a * 255) << 24) | 0xffffff;
             out.submitCustomGeometry(pose, RenderTypes.entityTranslucent(GALAXY), (p, b) -> {
-                for (float[] e : PARTS) ellipsoid(b, p, e, height * breathe, flip, ex, ey, ez, body, false);
+                for (float[] e : PARTS) ellipsoid(b, p, e, height * breathe, flip, ex, ey, ez, body, false, t);
             });
             final float glow = mirror == 0 ? alpha : alpha * 0.35f;
             out.submitCustomGeometry(pose, RenderTypes.eyes(GLOW), (p, b) -> {
-                for (float[] e : PARTS) ellipsoid(b, p, e, height * breathe * 1.012f, flip, ex, ey, ez, rimColor(glow), true);
+                for (float[] e : PARTS) ellipsoid(b, p, e, height * breathe * 1.012f, flip, ex, ey, ez, rimColor(glow), true, t);
                 float eyeR = height * 0.011f * (1f + 0.15f * (float) Math.sin(t * 0.21));
                 for (int side = -1; side <= 1; side += 2)
-                    ellipsoid(b, p, new float[]{side * 0.021f, 0.912f, -0.05f, eyeR / height, eyeR / height, eyeR / height}, height, flip, ex, ey, ez, 0xff000000 | scale(0xf4e8ff, glow), false);
+                    ellipsoid(b, p, new float[]{side * 0.021f, 0.912f, -0.05f, eyeR / height, eyeR / height, eyeR / height}, height, flip, ex, ey, ez, 0xff000000 | scale(0xf4e8ff, glow), false, t);
             });
         }
     }
@@ -68,7 +68,7 @@ final class OneModel {
      * One ellipsoid. Body pass: texture from the view direction (a window into space). Rim pass: additive light that
      * grows toward the silhouette (where the surface turns away from you).
      */
-    static void ellipsoid(VertexConsumer b, PoseStack.Pose p, float[] e, float h, float flip, float ex, float ey, float ez, int color, boolean rim) {
+    static void ellipsoid(VertexConsumer b, PoseStack.Pose p, float[] e, float h, float flip, float ex, float ey, float ez, int color, boolean rim, float t) {
         float cx = e[0] * h, cy = e[1] * h * flip, cz = e[2] * h, rx = e[3] * h, ry = e[4] * h, rz = e[5] * h;
         float[][] q = new float[4][];
         for (int i = 0; i < LAT; i++) {
@@ -81,17 +81,26 @@ final class OneModel {
                     float dx = q[k][0] - ex, dy = q[k][1] - ey, dz = q[k][2] - ez;
                     float len = (float) Math.sqrt(dx * dx + dy * dy + dz * dz) + 1e-5f;
                     dx /= len; dy /= len; dz /= len;
-                    u[k] = (float) (Math.atan2(dx, dz) / (2 * Math.PI) + 0.5);
-                    w[k] = (float) (0.5 - Math.asin(Math.max(-1, Math.min(1, dy))) / Math.PI);
+                    // The galaxy is painted on his body (so he reads as a solid 3D shape) and drifts a little
+                    // with your view, so it seems to move inside him as you walk.
+                    float px = q[k][0] / h, py = Math.abs(q[k][1]) / h, pz = q[k][2] / h;
+                    u[k] = 0.5f + px * 0.9f + pz * 0.45f + dx * 0.07f + t * 0.0004f;
+                    w[k] = 0.12f + (1f - py) * 0.76f - dy * 0.05f;
                     min = Math.min(min, u[k]); max = Math.max(max, u[k]);
                     if (rim) {
                         float facing = Math.abs(q[k][3] * dx + q[k][4] * dy + q[k][5] * dz); // 1 facing you, 0 at the edge
                         float edge = (1 - facing); edge = edge * edge * edge;
                         int base = color & 0xffffff;
                         c[k] = 0xff000000 | scale(base, edge);
-                    } else c[k] = color;
+                    } else {
+                        // Light from above and in front, darker on the far sides and underneath: real 3D form.
+                        float nx = q[k][3], ny = q[k][4] * flip, nz = q[k][5];
+                        float diff = Math.max(0, nx * 0.36f + ny * 0.72f - nz * 0.59f);
+                        float facing = Math.abs(nx * dx + ny * dy + nz * dz);
+                        float shade = Math.min(1f, 0.18f + 0.62f * diff + 0.32f * facing);
+                        c[k] = (color & 0xff000000) | scale(color & 0xffffff, shade);
+                    }
                 }
-                if (max - min > 0.5f) for (int k = 0; k < 4; k++) if (u[k] < 0.5f) u[k] += 1f; // the seam behind you
                 for (int k = 0; k < 4; k++) {
                     float ru = rim ? 0.5f : u[k], rw = rim ? 0.5f : w[k];
                     b.addVertex(p, q[k][0], q[k][1], q[k][2]).setColor(c[k]).setUv(ru, rw).setOverlay(OverlayTexture.NO_OVERLAY)

@@ -66,7 +66,15 @@ public final class SmokeClient {
             case 12 -> { section(mc, eternia.codex.Codex.GUIDE); log(mc, "12-guide"); }
             case 13 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
             case 14 -> { key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
-            case 15 -> { key(mc, InputConstants.KEY_ESCAPE); LOG.info("Eternia UI step done"); }
+            case 15 -> { key(mc, InputConstants.KEY_ESCAPE); mc.player.connection.sendCommand("execute in eternia:white_room run tp @s 0.5 -62 0.5 0 -8"); }
+            // The White Room as the player sees it (sky, lake, The One): screenshots for visual review.
+            case 16 -> log(mc, "15-white-room");
+            case 17 -> { mc.player.connection.sendCommand("execute in eternia:white_room run tp @s 6.5 -62 8.5 25 -28"); }
+            case 18 -> log(mc, "16-the-one-close");
+            case 19 -> { mc.player.connection.sendCommand("execute in eternia:white_room run tp @s -14.5 -62 10.5 -60 -10"); }
+            case 20 -> log(mc, "17-the-one-side");
+            case 21 -> { mc.player.connection.sendCommand("execute in eternia:white_room run tp @s 0.5 -62 0.5 180 50"); }
+            case 22 -> { log(mc, "18-lake"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }

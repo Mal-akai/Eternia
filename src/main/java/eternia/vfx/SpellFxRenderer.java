@@ -26,7 +26,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
     static final int LIGHT = 0xF000F0;
 
     public static class State extends EntityRenderState {
-        int kind, color, life; float size, length, t, yaw, pitch, face, ex, ey, ez;
+        int kind, color, life; float size, length, t, yaw, pitch, face, ex, ey, ez; boolean hidden;
     }
 
     public SpellFxRenderer(EntityRendererProvider.Context ctx) { super(ctx); }
@@ -39,6 +39,11 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
         super.extractRenderState(e, s, partial);
         s.kind = e.kind(); s.color = e.color(); s.life = Math.max(1, e.life()); s.size = e.size(); s.length = e.length();
         s.t = e.tickCount + partial; s.yaw = e.getYRot(); s.pitch = e.getXRot();
+        // Scenery pieces are unique: if a second copy exists on the same spot, only the oldest is drawn.
+        s.hidden = false;
+        if (s.kind == SpellFx.WHITE_SKY || s.kind == SpellFx.THE_ONE || s.kind == SpellFx.SKY || s.kind == SpellFx.MIRROR)
+            for (var o : e.level().getEntitiesOfClass(SpellFx.class, e.getBoundingBox().inflate(3), x -> x != e && x.kind() == e.kind()))
+                if (o.getId() < e.getId()) { s.hidden = true; break; }
         var me = net.minecraft.client.Minecraft.getInstance().player;   // billboards turn to face the viewer
         if (me != null) {
             s.face = (float) Math.toDegrees(Math.atan2(me.getX() - e.getX(), me.getZ() - e.getZ()));
@@ -49,6 +54,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
     }
 
     @Override public void submit(State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
+        if (s.hidden) return;
         float f = Math.min(1f, s.t / s.life);                       // 0 → 1 over the effect's life
         float fadeIn = Math.min(1f, s.t / 4f), fadeOut = Math.min(1f, (s.life - s.t) / 6f);
         float alpha = Math.max(0f, Math.min(fadeIn, fadeOut));

@@ -93,7 +93,7 @@ public final class WhiteRoom {
         return "White Room loaded: floor " + room.getBlockState(new BlockPos(3, FLOOR - 1, 3)).getBlock().getDescriptionId()
             + " under " + room.getBlockState(new BlockPos(3, FLOOR, 3)).getBlock().getDescriptionId()
             + ", old planets gone " + room.getBlockState(new BlockPos(-70, 52, 150)).isAir()
-            + ", mirror sky " + !room.getEntitiesOfClass(eternia.vfx.SpellFx.class, new net.minecraft.world.phys.AABB(new BlockPos(0, FLOOR, 0)).inflate(4), e -> e.kind() == eternia.vfx.SpellFx.WHITE_SKY).isEmpty();
+            + ", mirror sky " + scenery1(room) + !room.getEntitiesOfClass(eternia.vfx.SpellFx.class, new net.minecraft.world.phys.AABB(new BlockPos(0, FLOOR, 0)).inflate(4), e -> e.kind() == eternia.vfx.SpellFx.WHITE_SKY).isEmpty();
     }
 
     /**
@@ -101,11 +101,18 @@ public final class WhiteRoom {
      * reflects a pale sky band and ripples where you walk. Drawn as rendered effects; kept alive while anyone is here.
      */
     static void scenery(ServerLevel room) {
-        var box = new net.minecraft.world.phys.AABB(new BlockPos(0, FLOOR, 0)).inflate(4);
-        if (!room.getEntitiesOfClass(eternia.vfx.SpellFx.class, box, e -> e.kind() == eternia.vfx.SpellFx.WHITE_SKY).isEmpty()) return;
-        var mid = new net.minecraft.world.phys.Vec3(0.5, FLOOR, 0.5);
-        eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.WHITE_SKY, 0xffffff, 90f, 20 * 60 * 20, null, 0);
-        eternia.vfx.SpellFx.spawn(room, new net.minecraft.world.phys.Vec3(FIGURE.getX() + 0.5, FLOOR, FIGURE.getZ() + 0.5), eternia.vfx.SpellFx.THE_ONE, 0xffffff, 34f, 20 * 60 * 20, null, 0);
+        one(room, eternia.vfx.SpellFx.WHITE_SKY, new net.minecraft.world.phys.Vec3(0.5, FLOOR, 0.5), 90f);
+        one(room, eternia.vfx.SpellFx.THE_ONE, new net.minecraft.world.phys.Vec3(FIGURE.getX() + 0.5, FLOOR, FIGURE.getZ() + 0.5), 34f);
+    }
+
+    /**
+     * Exactly one of a scenery piece: extra copies are removed (two identical skies on the same spot flicker in a
+     * checker pattern), and a missing one is raised. Only while a player is here, so the chunk is loaded.
+     */
+    static void one(ServerLevel room, int kind, net.minecraft.world.phys.Vec3 at, float size) {
+        var found = room.getEntitiesOfClass(eternia.vfx.SpellFx.class, new net.minecraft.world.phys.AABB(at, at).inflate(6), e -> e.kind() == kind);
+        for (int i = 1; i < found.size(); i++) found.get(i).discard();
+        if (found.isEmpty()) eternia.vfx.SpellFx.spawn(room, at, kind, 0xffffff, size, 20 * 60 * 20, null, 0);
     }
 
     /** Rooms made by older builds had a white floor, water carpet and block planets: clear them once, for good. */
@@ -122,10 +129,11 @@ public final class WhiteRoom {
         planet(room, new BlockPos(-140, 50, 60), 6, "minecraft:air", "minecraft:air");
     }
 
-    /** Clears old builds and raises the scenery. */
+    static String scenery1(ServerLevel room) { scenery(room); scenery(room); return ""; }
+
+    /** Clears old builds (the scenery is raised once a player is here). */
     static void figure(ServerLevel room) {
         modernize(room);
-        scenery(room);
     }
 
     /** A hollow sphere with a band of a second colour around its middle. */
@@ -202,6 +210,6 @@ public final class WhiteRoom {
      */
     private static void levelTick(LevelTickEvent.Post e) {
         if (!(e.getLevel() instanceof ServerLevel level) || !level.dimension().equals(DIMENSION)) return;
-        if (level.getGameTime() % 100 == 0 && !level.players().isEmpty()) scenery(level);
+        if (level.getGameTime() % 20 == 0 && !level.players().isEmpty()) scenery(level);
     }
 }
