@@ -6,15 +6,16 @@ final class Circuits {
     static final String[] NAMES={"Cerebrum","Stomachus","Dextera","Sinistra","Pedes Dextera","Pedes Sinistra"};
     static final String[] PARTS={"Head","Torso","Right arm","Left arm","Right leg","Left leg"};
     // General buffs that work for any character, any affinity, any ability (Noxys, 21 Dec 2026): no element bonuses.
+    // Circuits are Systemus and never touch Tao; Tao buffs live in the Soul Tree only.
     static final String[] DOMAIN={"Focus","Reservoir","Power","Support","Flow","Ward"};
-    static final String[] EFFECT={"+8% duration of magical effects","+5 max Mana and +1 Tao absorbed / s per 2","+6% magical damage","+10% magical healing and shields","-5% Mana skill cooldowns","-6% magical damage taken"};
+    static final String[] EFFECT={"+8% duration of magical effects","+8 max Mana","+6% magical damage","+10% magical healing and shields","-5% Mana skill cooldowns","-6% magical damage taken"};
     /** Multipliers from the circuits for anything magical the player does (see Progress / SpecPowers / Power). */
     static double duration(CompoundTag d){return 1+0.08*rank(d,0);}
     static double power(CompoundTag d){return 1+0.06*rank(d,2);}
     static double support(CompoundTag d){return 1+0.10*rank(d,3);}
     static double cooldown(CompoundTag d){return Math.max(0.5,1-0.05*rank(d,4));}
     static double ward(CompoundTag d){return Math.max(0.4,1-0.06*rank(d,5));}
-    static int mana(CompoundTag d){return 5*rank(d,1);}
+    static int mana(CompoundTag d){return 8*rank(d,1);}
     static final String[] MASTERY={"Ethereal Mind","Overaura Resonance","Mindfield Overflow","Spellblade Surge","Kinetic Casting","Aegis Core"};
     // Head, torso, right arm, left arm, right leg, left leg: no two limbs share a stat (Noxys, 20 Dec 2026; #45).
     static final int[][] PHYSICAL={{6},{4,5},{2,7},{3},{0},{1}};

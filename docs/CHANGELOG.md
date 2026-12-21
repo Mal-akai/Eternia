@@ -5,7 +5,7 @@ Author: Claude, from GOD/Noxys (21 Dec 2026): "physical points should have Tao a
 - **Physical:** the head's stat is now **Tao absorption** (+1 Tao absorbed per second per point; it already drove intake, now it says so). The right arm's step text is fixed (attack speed, not knockback).
 - **Magika circuits are general now** (no element bonuses; any character, affinity or ability):
   - Head, **Focus**: +8% duration of magical effects (skills, spells, runes) per rank.
-  - Torso, **Reservoir**: +5 max Mana per rank, and +1 Tao absorbed / s per 2 ranks.
+  - Torso, **Reservoir**: +8 max Mana per rank. (No Tao: circuits are Systemus, and Tao buffs live only in the Soul Tree.)
   - Right arm, **Power**: +6% magical damage dealt per rank.
   - Left arm, **Support**: +10% magical healing and shields per rank.
   - Right leg, **Flow**: -5% cooldown of Mana skills per rank (down to half).

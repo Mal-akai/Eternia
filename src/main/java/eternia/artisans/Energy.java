@@ -77,7 +77,7 @@ final class Energy {
             int mode=d.getIntOr("absorb",0);
             if(mode>0){
                 int room=(mode==2?Tao.STORE:max)-Tao.current(d);
-                int rate=3+Body.rank(d.getIntOr("body",0),6)+Circuits.rank(d,1)/2;
+                int rate=3+Body.rank(d.getIntOr("body",0),6); // circuits are Systemus: no Tao (Noxys, 21 Dec 2026)
                 Tao.absorb(d,Ambient.take(p,Math.min(rate,Math.max(0,room))),mode==2);
             }
             poison(p,Tao.current(d)-max,max);
