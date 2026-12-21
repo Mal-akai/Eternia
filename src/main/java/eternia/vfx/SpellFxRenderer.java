@@ -94,7 +94,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                 cylinder(out, pose, BEAM, r, s.length, rgb, alpha, s.t);
                 cylinder(out, pose, BEAM, r * 0.4f, s.length, 0xffffff, alpha, -s.t);
             }
-            case SpellFx.SPARKLE -> {   // a big four-point anime star that twinkles and turns to face you
+            case SpellFx.RAIN_SPARKLE -> {   // a big four-point anime star that twinkles and turns to face you
                 float tw = 0.7f + 0.3f * (float) Math.sin(s.t * 0.45f + s.size * 7f);
                 float r = s.size * tw * (0.4f + 0.6f * ease(Math.min(1f, s.t / 5f)));
                 pose.rotate(Axis.YP, (float) Math.toRadians(s.face + 180));
@@ -104,7 +104,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                 flat(out, pose, SPARKLE_TEX, r, rgb, alpha);
                 flat(out, pose, SPARKLE_TEX, r * 0.45f, 0xffffff, alpha);      // white-hot centre
             }
-            case SpellFx.LANCE -> {     // a spear of light falls from the sky through two halo rings
+            case SpellFx.RAIN_LANCE -> {     // a spear of light falls from the sky through two halo rings
                 float h = s.length, fall = ease(Math.min(1f, s.t / 6f));
                 float tip = h * (1f - fall);
                 float r = s.size * (fall < 1f ? 1f : 1f - 0.5f * f);

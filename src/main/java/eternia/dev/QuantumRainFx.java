@@ -47,7 +47,7 @@ final class QuantumRainFx {
             double a = rnd.nextDouble() * Math.PI * 2, d = radius * Math.sqrt(rnd.nextDouble());
             Vec3 at = center.add(Math.cos(a) * d, 7 + rnd.nextDouble() * 15, Math.sin(a) * d);
             float size = 0.8f + rnd.nextFloat() * (1.5f + 2.5f * done);
-            SpellFx.spawn(level, at, SpellFx.SPARKLE, VIVID[rnd.nextInt(VIVID.length)], size, 18 + rnd.nextInt(26), null, 0);
+            SpellFx.spawn(level, at, SpellFx.RAIN_SPARKLE, VIVID[rnd.nextInt(VIVID.length)], size, 18 + rnd.nextInt(26), null, 0);
         }
         if (left % 10 == 0) {
             SpellFx.spawn(level, center.add(0, 0.1, 0), SpellFx.CIRCLE, 0xff6af0, radius * (0.6f + 0.4f * done), 14, null, 0);
@@ -78,7 +78,7 @@ final class QuantumRainFx {
             if (y < center.y - 12) y = center.y;
             Vec3 ground = new Vec3(x, y, z);
             int c = rnd.nextInt(3) == 0 ? VIVID[rnd.nextInt(VIVID.length)] : color;
-            SpellFx.spawn(level, ground, SpellFx.LANCE, c, 0.45f + rnd.nextFloat() * 0.35f, 26, null, HEIGHT);
+            SpellFx.spawn(level, ground, SpellFx.RAIN_LANCE, c, 0.45f + rnd.nextFloat() * 0.35f, 26, null, HEIGHT);
             FALLING.add(new Lance(level, caster, ground, c, level.getGameTime() + 6 + rnd.nextInt(3), budget));
         }
         level.playSound(null, BlockPos.containing(center), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 1.2f, 1.6f);

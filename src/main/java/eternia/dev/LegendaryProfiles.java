@@ -227,7 +227,7 @@ public final class LegendaryProfiles {
             for (var m : moves) if (m.contains("quantum_rain") || m.contains("break_strike")) bar.add(m);
             for (var m : moves) if (!bar.contains(m)) bar.add(m);
             eternia.progress.Progress.loadProfileBar(p, bar);
-            tell(src, "Skill keys: loadout 3 now holds " + String.join(", ", bar.subList(0, Math.min(5, bar.size())).stream().map(id -> MOVES.get(id).name()).toList()) + " (R G V H N). Rebind them on the Skills page.");
+            tell(src, "Skill keys: loadout 3 now holds " + String.join(", ", bar.subList(0, Math.min(5, bar.size())).stream().map(m -> MOVES.get(m).name()).toList()) + " (R G V H N). Rebind them on the Skills page.");
         }
         if (ONE.equals(id)) tell(src, "MASTER TEST ACCESS: all registered abilities and Word expressions, /eternia_profile create <item>, /eternia_profile keys; optional persistent Tao setup: /eternia_profile prepare_resources confirm.");
         return 1;
