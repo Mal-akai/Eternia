@@ -310,3 +310,18 @@ def speed_lines():
 
 speed_lines()
 print('speed lines written')
+
+# ---- Quantum Rain sparkle: a long, thin four-point anime star with a soft core (reference: GOD's charge-up clip) ----
+def sparkle():
+    s = 256; y, x = np.mgrid[0:s, 0:s] / (s - 1) * 2 - 1
+    ax, ay = np.abs(x), np.abs(y)
+    ray_h = np.exp(-(ay / (0.018 + 0.06 * (1 - ax).clip(0, 1) ** 3)) ** 2) * (1 - ax).clip(0, 1) ** 1.2
+    ray_v = np.exp(-(ax / (0.018 + 0.06 * (1 - ay).clip(0, 1) ** 3)) ** 2) * (1 - ay).clip(0, 1) ** 1.2
+    r = np.hypot(x, y)
+    core = np.exp(-(r / 0.12) ** 2) + 0.35 * np.exp(-(r / 0.35) ** 2)
+    v = np.clip(ray_h + ray_v + core, 0, 1)
+    img = (np.stack([v, v, v, v], -1) * 255).astype(np.uint8)
+    Image.fromarray(img, 'RGBA').save(os.path.join(OUT, 'sparkle.png'))
+
+sparkle()
+print('sparkle written')

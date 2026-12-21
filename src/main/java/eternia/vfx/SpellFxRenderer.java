@@ -20,7 +20,7 @@ import net.minecraft.resources.Identifier;
 public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.State> {
     static final Identifier CIRCLE = tex("magic_circle"), INNER = tex("magic_circle_inner"), GLOW = tex("glow"), RING = tex("ring"),
         BEAM = tex("beam"), STAR = tex("star"), SHELL = tex("shell"),
-        SKY = tex("sanctum_sky"), MIRROR = tex("sanctum_mirror"),
+        SPARKLE_TEX = tex("sparkle"), SKY = tex("sanctum_sky"), MIRROR = tex("sanctum_mirror"),
         WSKY = tex("white_sky"), WMIRROR = tex("white_mirror"), WRING = tex("white_ring");
     static Identifier tex(String n) { return Identifier.fromNamespaceAndPath("eternia", "textures/fx/" + n + ".png"); }
     static final int LIGHT = 0xF000F0;
@@ -93,6 +93,29 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                 float r = s.size * (1f - 0.7f * f);
                 cylinder(out, pose, BEAM, r, s.length, rgb, alpha, s.t);
                 cylinder(out, pose, BEAM, r * 0.4f, s.length, 0xffffff, alpha, -s.t);
+            }
+            case SpellFx.SPARKLE -> {   // a big four-point anime star that twinkles and turns to face you
+                float tw = 0.7f + 0.3f * (float) Math.sin(s.t * 0.45f + s.size * 7f);
+                float r = s.size * tw * (0.4f + 0.6f * ease(Math.min(1f, s.t / 5f)));
+                pose.rotate(Axis.YP, (float) Math.toRadians(s.face + 180));
+                pose.rotate(Axis.XP, (float) Math.toRadians(90));
+                pose.rotate(Axis.YP, (float) Math.toRadians(s.t * 1.5f + s.size * 40f));
+                flat(out, pose, SPARKLE_TEX, r * 1.35f, rgb, alpha);           // coloured bloom
+                flat(out, pose, SPARKLE_TEX, r, rgb, alpha);
+                flat(out, pose, SPARKLE_TEX, r * 0.45f, 0xffffff, alpha);      // white-hot centre
+            }
+            case SpellFx.LANCE -> {     // a spear of light falls from the sky through two halo rings
+                float h = s.length, fall = ease(Math.min(1f, s.t / 6f));
+                float tip = h * (1f - fall);
+                float r = s.size * (fall < 1f ? 1f : 1f - 0.5f * f);
+                pose.pushPose(); pose.translate(0, tip, 0);
+                cylinder(out, pose, BEAM, r, Math.min(h - tip + 3f, h), rgb, alpha, s.t);
+                cylinder(out, pose, BEAM, r * 0.38f, Math.min(h - tip + 3f, h), 0xffffff, alpha, -s.t);
+                pose.popPose();
+                float spread = fall < 1f ? 1f : 1f + 3f * ease(Math.min(1f, (s.t - 6f) / 14f));
+                pose.pushPose(); pose.translate(0, tip + 2.2f, 0); flat(out, pose, RING, 1.6f * s.size * 3f * spread, rgb, alpha); pose.popPose();
+                pose.pushPose(); pose.translate(0, tip + 5.0f, 0); flat(out, pose, RING, 1.0f * s.size * 3f * spread, 0xff4fd8, alpha); pose.popPose();
+                if (fall >= 1f) { pose.pushPose(); pose.translate(0, 0.08f, 0); flat(out, pose, RING, s.size * 6f * spread, rgb, alpha * 0.8f); pose.popPose(); }
             }
             case SpellFx.FLASH -> {
                 float r = s.size * (0.5f + 1.5f * ease(f));

@@ -55,6 +55,7 @@ public final class LegendaryProfiles {
 
     public static void install() {
         NeoForge.EVENT_BUS.addListener(LegendaryProfiles::commands);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStartingEvent e) -> registerKeyable());
         EventHorizon.install();
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> { SESSION.clear(); LAST_CAST.clear(); });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
@@ -170,6 +171,36 @@ public final class LegendaryProfiles {
     private static void tell(CommandSourceStack s, String msg) { s.sendSuccess(() -> Component.literal(msg), false); }
     private static int fail(CommandSourceStack s, String msg) { s.sendFailure(Component.literal(msg)); return 0; }
     private static String session(ServerPlayer p) { return SESSION.get(p.getUUID()); }
+
+    /** The active profile's own moves, in order (empty outside a session; The One gets every profile's ultimates
+     * through the command instead, as there are too many for five keys). */
+    public static java.util.List<String> sessionMoves(ServerPlayer p) {
+        String active = session(p);
+        var out = new java.util.ArrayList<String>();
+        if (active == null) return out;
+        load();
+        for (var m : MOVES.values()) if (m.profile().equals(active)) out.add(m.id());
+        return out;
+    }
+
+    /** Puts every playtest move on the skill bar as a keyable ability (cost-free; the move's own rules still apply). */
+    private static boolean keyable;
+    public static void registerKeyable() {
+        if (keyable) return;
+        keyable = true;
+        load();
+        for (var m : MOVES.values()) {
+            if (eternia.progress.Abilities.ALL.containsKey(m.id())) continue;
+            String desc = m.data().has("desc") ? m.data().get("desc").getAsString() : "";
+            int cd = m.data().has("native") && m.data().get("native").getAsString().equals("horizon_rain") ? 100 : 10;
+            eternia.progress.Abilities.ALL.put(m.id(), new eternia.progress.Ability(m.id(), m.name(), "Playtest • " + desc,
+                eternia.progress.Ability.Fuel.TAO, 0, cd, pl -> {
+                    String err = castMove(pl, m.id());
+                    if (err != null) pl.sendOverlayMessage(Component.literal(err).withColor(0xffd47f7f));
+                    return true;   // the move reported its own problem; never "nothing to use it on"
+                }));
+        }
+    }
     static boolean hasMahoAccess(ServerPlayer p) { return ONE.equals(session(p)) || "maho".equals(session(p)); }
 
     private static int list(CommandSourceStack src) {
@@ -188,6 +219,16 @@ public final class LegendaryProfiles {
         src.sendSuccess(() -> Component.literal("ETERNIA PLAYTEST • " + p.getGameProfile().name() + " entered " + profile.name() + ". Operator session only."), true);
         tell(src, "Word: " + profile.word() + " • " + profile.canon());
         tell(src, "Use /eternia_profile skills and /eternia_profile cast <skill>. Your saved character was not replaced.");
+        registerKeyable();
+        var moves = sessionMoves(p);
+        if (!moves.isEmpty()) {
+            // Loadout 3 becomes this profile's bar, ultimates first, so the moves are on keys straight away.
+            var bar = new java.util.ArrayList<String>();
+            for (var m : moves) if (m.contains("quantum_rain") || m.contains("break_strike")) bar.add(m);
+            for (var m : moves) if (!bar.contains(m)) bar.add(m);
+            eternia.progress.Progress.loadProfileBar(p, bar);
+            tell(src, "Skill keys: loadout 3 now holds " + String.join(", ", bar.subList(0, Math.min(5, bar.size())).stream().map(id -> MOVES.get(id).name()).toList()) + " (R G V H N). Rebind them on the Skills page.");
+        }
         if (ONE.equals(id)) tell(src, "MASTER TEST ACCESS: all registered abilities and Word expressions, /eternia_profile create <item>, /eternia_profile keys; optional persistent Tao setup: /eternia_profile prepare_resources confirm.");
         return 1;
     }
@@ -239,13 +280,18 @@ public final class LegendaryProfiles {
     }
 
     private static int cast(CommandSourceStack src, String id) throws CommandSyntaxException {
+        String err = castMove(src.getPlayerOrException(), id);
+        return err == null ? 1 : fail(src, err);
+    }
+
+    /** Casts a playtest move for {@code p}; null on success, otherwise why not. Used by the command and the skill keys. */
+    public static String castMove(ServerPlayer p, String id) {
         load();
-        ServerPlayer p = src.getPlayerOrException();
         String active = session(p);
-        if (active == null) return fail(src, "Enter a legendary profile first.");
-        if (!p.isAlive() || p.isSpectator()) return fail(src, "The caster must be alive and not spectating.");
+        if (active == null) return "Enter a legendary profile first.";
+        if (!p.isAlive() || p.isSpectator()) return "The caster must be alive and not spectating.";
         long now = p.level().getGameTime();
-        if (now - LAST_CAST.getOrDefault(p.getUUID(), now - 5L) < 5) return fail(src, "Wait a moment before another playtest cast.");
+        if (now - LAST_CAST.getOrDefault(p.getUUID(), now - 5L) < 5) return "Wait a moment before another playtest cast.";
         eternia.vfx.PowerVisuals.consume(p);
         var move = MOVES.get(id);
         boolean ok;
@@ -272,17 +318,17 @@ public final class LegendaryProfiles {
                 if (ok) eternia.progress.Progress.playCastVisual(p, ability);
             } else if (id.startsWith("word_")) {
                 var x = wordExpression(id);
-                if (x == null) return fail(src, "Unknown Word expression.");
+                if (x == null) return "Unknown Word expression.";
                 ok = x.cast().apply(p, true);
                 title = x.name();
                 if (ok && !eternia.vfx.PowerVisuals.consume(p)) genericVisual(p, id, title, "");
-            } else return fail(src, "Unknown test skill.");
-        } else return fail(src, "That skill is not available to this profile.");
-        if (!ok) return fail(src, "No eligible target or source for " + title + ".");
+            } else return "Unknown test skill.";
+        } else return "That skill is not available to this profile.";
+        if (!ok) return "No eligible target or source for " + title + ".";
         LAST_CAST.put(p.getUUID(), now);
         if (move == null || !move.data().has("native") || !move.data().get("native").getAsString().startsWith("horizon_"))
             p.sendOverlayMessage(Component.literal("PLAYTEST • " + title).withColor(0xffce71));
-        return 1;
+        return null;
     }
     private static WordPower.Expression wordExpression(String id) {
         int split = id.lastIndexOf('_');

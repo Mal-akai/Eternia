@@ -185,6 +185,9 @@ public final class EventHorizon {
         return amount;
     }
 
+    /** Blocks the current storm may still break (see QuantumRainFx). */
+    private static final java.util.Map<Storm, int[]> BUDGET = new java.util.IdentityHashMap<>();
+
     private static void tick() {
         var it = STATES.values().iterator();
         while (it.hasNext()) {
@@ -194,6 +197,7 @@ public final class EventHorizon {
             long t=now(s);
             if ((s.aura || s.guardUntil > t) && t % 12 == 0) aura(s);
             Storm r=s.storm;
+            if (r != null && t < r.impact()) QuantumRainFx.charge(s.level, r.center(), RADIUS, r.impact() - t, CHARGE_UP);
             if (r == null || t < r.impact()) continue;
             long age=t-r.impact();
             if (r.nextWave()[0]==0) {
@@ -201,19 +205,23 @@ public final class EventHorizon {
                 SpellFx.spawn(s.level,r.center().add(0,20,0),SpellFx.CIRCLE,0xff9dec,RADIUS,60,null,0);
                 SpellFx.spawn(s.level,r.center(),SpellFx.QUANTUM_RAIN,0xffffff,RADIUS,60,null,0);
                 s.level.playSound(null,r.center().x,r.center().y,r.center().z,SoundEvents.BEACON_ACTIVATE,SoundSource.PLAYERS,1f,.85f);
+                QuantumRainFx.open(s.level, r.center(), RADIUS, COLORS);
+                BUDGET.put(r, new int[]{QuantumRainFx.MAX_BLOCKS});
             }
             if (r.nextWave()[0]<5 && age>=r.nextWave()[0]*WAVE_INTERVAL) {
                 int index=r.nextWave()[0]++;
                 hit(s,r,SPECTRUM[index],r.charges()*DAMAGE_PER_CHARGE/5f);
+                QuantumRainFx.wave(s.level, s.player, r.center(), RADIUS, COLORS[index], r.charges(), BUDGET.computeIfAbsent(r, k -> new int[]{QuantumRainFx.MAX_BLOCKS}));
                 if (index == 4) SpellFx.spawn(s.level,r.center(),SpellFx.QUANTUM_AFTERGLOW,0xffffff,RADIUS,44,null,0);
             }
             if (r.charges()>=9 && age>=OVERCHARGE_DELAY && !r.overcharged()[0]) {
                 r.overcharged()[0]=true;
                 SpellFx.spawn(s.level,r.center().add(0,1,0),SpellFx.FLASH,0xeab6ff,8f,24,null,0);
                 hit(s,r,Element.SPACE,3f*(r.charges()-6));
+                QuantumRainFx.wave(s.level, s.player, r.center(), RADIUS * 0.6f, 0xeab6ff, r.charges() * 2, BUDGET.computeIfAbsent(r, k -> new int[]{QuantumRainFx.MAX_BLOCKS}));
                 // Terrain/construct erasure needs its own protected-world permission system. No block destruction.
             }
-            if (age >= (r.charges()>=9 ? OVERCHARGE_DELAY+20 : 64)) s.storm=null;
+            if (age >= (r.charges()>=9 ? OVERCHARGE_DELAY+20 : 64)) { BUDGET.remove(r); s.storm=null; }
         }
     }
     private static void hit(State s,Storm r,Element element,float damage) {

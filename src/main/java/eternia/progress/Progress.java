@@ -153,6 +153,7 @@ public final class Progress {
         if (Abilities.ALL.containsKey(gift)) out.add(gift);
         for (String k : Packages.skills(p)) if (!out.contains(k)) out.add(k);
         if (!PlayerPoints.sealed(p) && PlayerPoints.soulPeak(p) >= 100) out.add("tao_sight");
+        for (String k : eternia.dev.LegendaryProfiles.sessionMoves(p)) if (!out.contains(k)) out.add(k);
         return out;
     }
 
@@ -181,6 +182,13 @@ public final class Progress {
         int from = preset(p) * SLOTS;
         for (int i = 0; i < SLOTS; i++) all.set(from + i, i < slots.size() ? slots.get(i) : "");
         p.setData(SLOTTED, all);
+    }
+
+    /** Fills loadout 3 with a playtest profile's moves and switches to it. */
+    public static void loadProfileBar(ServerPlayer p, List<String> ids) {
+        PlayerPoints.journal(p).putInt("loadout", 2); PlayerPoints.save(p);
+        setSlots(p, ids.subList(0, Math.min(SLOTS, ids.size())));
+        sync(p);
     }
 
     /** Switches to another preset (or the next one with -1). */
@@ -238,8 +246,7 @@ public final class Progress {
         pay(p, ability);
         mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
         if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
-        castVfx(p, ability);
-        impact(p, ability);
+        if (!ability.id().startsWith("legend_")) { castVfx(p, ability); impact(p, ability); }   // playtest moves bring their own
         if (hit) Packages.used(p, ability.id());
     }
 

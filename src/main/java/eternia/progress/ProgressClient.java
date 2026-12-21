@@ -57,7 +57,8 @@ public final class ProgressClient {
     /** Launch-test view of what the client was told it owns. */
     public static java.util.List<String> ownedForTest() { return state.nodes(); }
 
-    static void receive(ProgressSync s) { state = s; receivedAt = System.currentTimeMillis(); }
+    static void receive(ProgressSync s) {
+        eternia.dev.LegendaryProfiles.registerKeyable(); state = s; receivedAt = System.currentTimeMillis(); }
 
     private static void keys(ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();

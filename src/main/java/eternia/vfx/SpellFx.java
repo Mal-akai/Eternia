@@ -23,7 +23,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * particles. Never saved; removes itself when its life ends.
  */
 public class SpellFx extends Entity {
-    public static final int CIRCLE = 0, SPHERE = 1, RING = 2, PILLAR = 3, BEAM = 4, FLASH = 5, DOME = 6, SKY = 7, MIRROR = 8, WHITE_SKY = 9, WHITE_MIRROR = 10, WHITE_RING = 11, THE_ONE = 12, QUANTUM_CHARGE = 13, QUANTUM_RAIN = 14, QUANTUM_AURA = 15, QUANTUM_AFTERGLOW = 16;
+    public static final int CIRCLE = 0, SPHERE = 1, RING = 2, PILLAR = 3, BEAM = 4, FLASH = 5, DOME = 6, SKY = 7, MIRROR = 8, WHITE_SKY = 9, WHITE_MIRROR = 10, WHITE_RING = 11, THE_ONE = 12, QUANTUM_CHARGE = 13, QUANTUM_RAIN = 14, QUANTUM_AURA = 15, QUANTUM_AFTERGLOW = 16, SPARKLE = 17, LANCE = 18;
     // Distinct, bounded power geometry: direction and dimensions are actual cast data.
     public static final int DART=17, LANCE=18, ARC=19, JET=20, STONE=21, EMBER=22, FAN=23, SLASH_FAN=24, SCAN_FAN=25,
         WAVE=26, FRACTURE=27, FROST=28, FLAME=29, CLOUD=30, VORTEX=31, MEND=32, BIND=33, SCAN=34, WARD=35,
