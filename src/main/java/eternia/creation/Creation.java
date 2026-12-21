@@ -56,7 +56,7 @@ public final class Creation {
      * The wishes are opened once per visit, never re-sent on a timer (that reopened them after confirming).
      */
     public static void tick(ServerPlayer p) {
-        if (!pending(p)) { if (WhiteRoom.in(p)) WhiteRoom.back(p); return; }
+        if (!pending(p)) { if (WhiteRoom.in(p) && !WhiteRoom.VISITORS.contains(p.getUUID())) WhiteRoom.back(p); return; }
         if (WhiteRoom.in(p)) return;
         if (!WhiteRoom.send(p) && OPEN.add(p.getUUID())) {
             p.addEffect(new MobEffectInstance(eternia.power.Status.PARALYSIS, 40, 0, false, false));

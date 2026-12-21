@@ -27,7 +27,7 @@ public final class SmokeClient {
         server.execute(() -> {
             var p = server.getPlayerList().getPlayer(id);
             var room = server.getLevel(eternia.creation.WhiteRoom.DIMENSION);
-            if (p != null && room != null) p.teleportTo(room, x, y, z, java.util.Set.of(), yaw, pitch, false);
+            if (p != null && room != null) { eternia.creation.WhiteRoom.VISITORS.add(p.getUUID()); p.teleportTo(room, x, y, z, java.util.Set.of(), yaw, pitch, false); }
         });
     }
 

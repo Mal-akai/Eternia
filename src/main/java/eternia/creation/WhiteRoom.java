@@ -38,6 +38,8 @@ public final class WhiteRoom {
             .strength(-1f, 3600000f).noOcclusion().sound(net.minecraft.world.level.block.SoundType.WET_GRASS));
     public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("eternia", "white_room"));
     /** Layers from y=-64: barrier, white concrete (-63), the thin water (-62). You stand on the water. */
+    /** Made souls allowed to stay in the room to look around (the launch test's screenshots). */
+    public static final java.util.Set<java.util.UUID> VISITORS = java.util.concurrent.ConcurrentHashMap.newKeySet();
     static final int FLOOR = -62;
     static final double SURFACE = FLOOR + 0.08;
     /** Where the giant figure stands, and how close you walk to speak with him. */
