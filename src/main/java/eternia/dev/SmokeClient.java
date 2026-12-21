@@ -118,7 +118,7 @@ public final class SmokeClient {
             case 28 -> { op(mc, "eternia_profile exit"); op(mc, "eternia_profile enter origin_ketsu");
                          op(mc, "summon minecraft:husk ^ ^ ^6 {NoAI:1b,Tags:[\"eternia_cast_dummy\"]}"); }
             case 29 -> { op(mc, "eternia_profile cast legend_origin_ketsu_break_strike"); log(mc, "23-ketsu-punch"); }
-            case 30 -> { log(mc, "24-ketsu-after"); op(mc, "eternia_profile exit"); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            case 30 -> { log(mc, "24-ketsu-after"); LOG.info("Eternia smoke: cast pose model hook {}", eternia.vfx.CastPoseClient.applied ? "ran" : "did NOT run"); op(mc, "eternia_profile exit"); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }

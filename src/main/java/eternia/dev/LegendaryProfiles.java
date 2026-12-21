@@ -256,6 +256,9 @@ public final class LegendaryProfiles {
             Vec3 destination = target == null ? null : target.getBoundingBox().getCenter();
             Vec3 source = p.position();
             Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
+            String nat = d.has("native") ? d.get("native").getAsString() : "";
+            eternia.vfx.CastPose.play(p, nat.equals("ketsu_punch") ? eternia.vfx.CastPose.PUNCH : nat.equals("horizon_rain") ? eternia.vfx.CastPose.SPREAD
+                : eternia.vfx.CastPose.pick(d.get("target").getAsString(), "PHYSICAL".equals(d.has("visualClass") ? d.get("visualClass").getAsString() : ""), target != null));
             ok = move.cast() != null ? move.cast().apply(p, false) : nativeCast(p, target, d);
             if (ok && !eternia.vfx.PowerVisuals.consume(p)) visuals(p, d, source, eye, look, destination);
             title = move.name();

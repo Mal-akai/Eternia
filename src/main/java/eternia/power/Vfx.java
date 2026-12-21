@@ -60,6 +60,14 @@ public final class Vfx {
 
     /** Abilities never create sigils. Physical effects are neutral white/gray. */
     public static void cast(ServerPlayer p, Theme theme, double power) { cast(p, theme, power, false); }
+
+    /** Where the player is looking: the first block hit within {@code range}, else that far along the look. */
+    public static Vec3 lookPoint(ServerPlayer p, double range) {
+        Vec3 eye = p.getEyePosition(), end = eye.add(p.getLookAngle().scale(range));
+        var hit = p.level().clip(new net.minecraft.world.level.ClipContext(eye, end, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+            net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+        return hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? end : hit.getLocation();
+    }
     public static void self(ServerPlayer p, Theme theme, double power) { self(p, theme, power, false); }
 
     /** Spell-only entry points. Cost/fuel is not a spell classification. */
@@ -72,16 +80,18 @@ public final class Vfx {
         LivingEntity target = aimed(p, 24);
         float size = (float)Math.clamp(power, 1, 3);
         int rgb = color(theme);
-        Vec3 at = target != null ? target.getBoundingBox().getCenter() : eye.add(p.getLookAngle().scale(4));
+        // Locks onto a creature you look at; otherwise it goes where you look (a tree, the ground, the sky).
+        Vec3 at = target != null ? target.getBoundingBox().getCenter() : lookPoint(p, 24);
         if (spell) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.CIRCLE, rgb, 1.6f * size, 22, null, 0);
         if (theme == Theme.LIGHTNING)
             eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.PILLAR, rgb, .22f * size, 12, null, 12);
         else if (theme == Theme.PHYSICAL)
             eternia.vfx.SpellFx.spawn(level, at.add(0,-.5,0), eternia.vfx.SpellFx.RING, 0xe3e3e3, 2.1f * size, 12, null, 0);
-        else if (target != null) {
+        else {
             Vec3 from = eye.add(0,-.3,0), dir = at.subtract(from);
             eternia.vfx.SpellFx.spawn(level, from, eternia.vfx.SpellFx.BEAM, rgb, .16f * size, 12, dir, (float)dir.length());
-        } else eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.FLASH, rgb, size, 12, null, 0);
+            if (target == null) eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.FLASH, rgb, size, 12, null, 0);
+        }
         level.playSound(null, at.x, at.y, at.z, theme.sound, SoundSource.PLAYERS, .65f, 1.1f);
     }
 

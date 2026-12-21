@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8","package":"eternia.vfx.mixin","compatibilityLevel":"JAVA_25","client":["RenderStateMixin","ExtractMixin","HumanoidPoseMixin"],"injectors":{"defaultRequire":0}}

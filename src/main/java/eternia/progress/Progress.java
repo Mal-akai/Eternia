@@ -77,6 +77,7 @@ public final class Progress {
     private static void network(RegisterPayloadHandlersEvent event) {
         var r = event.registrar("1");
         r.playToClient(ProgressSync.TYPE, ProgressSync.CODEC, (msg, ctx) -> ProgressClient.receive(msg));
+        r.playToClient(eternia.vfx.CastPose.TYPE, eternia.vfx.CastPose.CODEC, (msg, ctx) -> eternia.vfx.CastPoseClient.receive(msg));
         r.playToClient(eternia.vfx.ImpactFrame.TYPE, eternia.vfx.ImpactFrame.CODEC, (msg, ctx) -> eternia.vfx.ImpactClient.receive(msg));
         r.playToServer(ProgressAction.TYPE, ProgressAction.CODEC, Progress::action);
         r.playToClient(eternia.creation.CreationOpen.TYPE, eternia.creation.CreationOpen.CODEC, (msg, ctx) -> eternia.creation.CreationClient.receive(msg));
@@ -226,13 +227,20 @@ public final class Progress {
         }
         eternia.vfx.PowerVisuals.consume(p);
         var visual = eternia.vfx.PowerVisuals.hardcoded(p, ability.id());
-        if (!ability.cast().apply(p)) { p.sendOverlayMessage(Component.literal(ability.name() + ": nothing to use it on (look at a target)")); return; }
+        boolean aimedAt = eternia.power.Vfx.aimed(p, 24) != null;
+        var data = Abilities.DATA_SKILLS.get(ability.id());
+        eternia.vfx.CastPose.play(p, eternia.vfx.CastPose.pick(data != null && data.has("target") ? data.get("target").getAsString() : "",
+            ability.fuel() == Ability.Fuel.STAMINA, aimedAt));
+        boolean hit = ability.cast().apply(p);
+        // No creature in sight is not a reason to refuse (Noxys): the move still goes off where you look, to show it
+        // off or hit a tree. Only a refusal with a creature in sight (some other rule) stops it.
+        if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(ability.name() + " can't be used right now")); return; }
         pay(p, ability);
         mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
         if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
         castVfx(p, ability);
         impact(p, ability);
-        Packages.used(p, ability.id());
+        if (hit) Packages.used(p, ability.id());
     }
 
     /**

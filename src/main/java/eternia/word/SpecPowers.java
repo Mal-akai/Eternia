@@ -93,15 +93,18 @@ public final class SpecPowers {
                 case "cone" -> cone(p, radius * reach);
                 case "allies" -> WordPowers.allies(p, radius * reach);
                 case "aimed_area" -> {
-                    var t = focus;
-                    if (t == null) yield List.of();
+                    // Centred on the creature you look at, or on the spot you look at (Noxys: no target needed).
+                    var c = focus != null ? focus.position() : Vfx.lookPoint(p, range * reach);
+                    double rr = radius * reach;
                     var out = new ArrayList<LivingEntity>();
-                    for (var e : WordPowers.near(p, range * reach + radius)) if (e.distanceToSqr(t) <= radius * radius * reach * reach) out.add(e);
+                    for (var e : p.level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(rr),
+                            x -> x != p && x.isAlive() && !(x instanceof net.minecraft.world.entity.player.Player)))
+                        if (e.distanceToSqr(c) <= rr * rr) out.add(e);
                     yield out;
                 }
                 default -> List.of(p);
             };
-            if (targets.isEmpty()) return false;
+            // Nobody in reach still casts: the move goes off where you look so you can see it (and hit a tree).
             var visual = fallbackVisuals ? eternia.vfx.PowerVisuals.capture(p, a, visualKey, physical, target, range * reach, radius * reach, focus, targets) : null;
             for (JsonElement s : steps) step(p, s.getAsJsonArray(), targets, m);
             if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);

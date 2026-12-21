@@ -8,6 +8,9 @@ displayName="Eternia"
 description="Trace runes and shape your Tao. Explore dungeons and collect Glory."
 [[mixins]]
 config="eternia_menu.mixins.json"
+
+[[mixins]]
+config="eternia_pose.mixins.json"
 [[dependencies.eternia]]
 modId="neoforge"
 type="required"

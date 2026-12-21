@@ -111,6 +111,16 @@ public final class Smoke {
                 catch (Exception ex2) { LOG.error("Eternia smoke: ability {} failed", a.id(), ex2); }
             }
             LOG.info("Eternia smoke: ran {} Arts abilities without errors out of {}", okA, eternia.progress.Abilities.ALL.size());
+            // And again with nothing to hit: every move must still go off at the spot you look at (no target needed).
+            run(server, "kill @e[tag=eternia_cast_dummy]");
+            int okW = 0;
+            for (var a : eternia.progress.Abilities.ALL.values()) {
+                if (a.id().equals("soul_sanctum")) { okW++; continue; }
+                try { a.cast().apply(player); okW++; }
+                catch (Exception ex2) { LOG.error("Eternia smoke: ability {} failed with no target", a.id(), ex2); }
+            }
+            LOG.info("Eternia smoke: ran {} abilities with no target without errors out of {}", okW, eternia.progress.Abilities.ALL.size());
+            run(server, "execute at " + who + " run summon minecraft:husk ^ ^ ^3 {NoAI:1b,NoGravity:1b,Tags:[\"eternia_cast_dummy\"]}");
             int okV = 0;
             for (var theme : eternia.power.Vfx.Theme.values()) {
                 try { eternia.power.Vfx.cast(player, theme, 2); eternia.power.Vfx.self(player, theme, 2); okV++; }
@@ -130,6 +140,7 @@ public final class Smoke {
             var dummies = player.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, player.getBoundingBox().inflate(8),
                 x -> x.entityTags().contains("eternia_cast_dummy") && x.isAlive());
             LOG.info("Eternia smoke: {}", dummies.isEmpty() ? "Ketsu punch: no dummy" : KetsuPunch.test(player, dummies.get(dummies.size() - 1)));
+            LOG.info("Eternia smoke: {}", KetsuPunch.testAir(player));
             run(server, "execute as " + who + " run eternia_profile exit");
             run(server, "execute as " + who + " run eternia_profile enter maho");
             run(server, "execute as " + who + " run eternia_profile charge_test 9");
