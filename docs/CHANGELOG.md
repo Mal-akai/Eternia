@@ -1,3 +1,17 @@
+# Character progress: Tao absorption, general Magika buffs, new body art (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (21 Dec 2026): "physical points should have Tao absorption, and magika circuits shouldn't give set affinity bonuses ... we need general buffs that work for any ability"; "the body looks a little off".
+
+- **Physical:** the head's stat is now **Tao absorption** (+1 Tao absorbed per second per point; it already drove intake, now it says so). The right arm's step text is fixed (attack speed, not knockback).
+- **Magika circuits are general now** (no element bonuses; any character, affinity or ability):
+  - Head, **Focus**: +8% duration of magical effects (skills, spells, runes) per rank.
+  - Torso, **Reservoir**: +5 max Mana per rank, and +1 Tao absorbed / s per 2 ranks.
+  - Right arm, **Power**: +6% magical damage dealt per rank.
+  - Left arm, **Support**: +10% magical healing and shields per rank.
+  - Right leg, **Flow**: -5% cooldown of Mana skills per rank (down to half).
+  - Left leg, **Ward**: -6% magical damage taken per rank (down to 40%).
+- **Body art redrawn** (`tools/generate_anatomy_atlas.py`): human proportions (a smaller head on a neck), rounded muscles lit from the top left with soft grooves for the pectorals, abdominals, deltoids, biceps, quads and knees, a warm rim of light so it stands out on the dark panel, and highlight outlines that match the drawn parts exactly.
+
 # Quantum Rain as an ultimate + playtest moves on keys (branch claude/progression)
 
 Author: Claude, from GOD/Noxys (21 Dec 2026): "quantum rain does not look good enough ... it should be something Mahō can put on his action bar"; the charge-up needs "brighter vibrant lighting and colours"; the rain "only had 1 magic circle and it didn't destroy any blocks". References: an anime sky of big four-point stars; a spear of light falling through stacked halo rings.

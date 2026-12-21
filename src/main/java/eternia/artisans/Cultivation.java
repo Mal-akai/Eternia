@@ -56,7 +56,7 @@ final class Cultivation {
     static final int ASSIST_STAMINA=60, ASSIST_MANA=60;
     static int staminaMax(CompoundTag d){return Math.min(100000,40+natural(d)+fused(d)+(Tao.sealed(d)?ASSIST_STAMINA:0));}
     static int stamina(CompoundTag d){return Math.clamp(d.getIntOr("stamina",0),0,staminaMax(d));}
-    static int manaMax(CompoundTag d){return workers(d)+(Tao.sealed(d)?ASSIST_MANA:0);}
+    static int manaMax(CompoundTag d){return workers(d)+(Tao.sealed(d)?ASSIST_MANA:0)+Circuits.mana(d);}
     static int mana(CompoundTag d){return Math.clamp(d.getIntOr("manaBalance",0),0,manaMax(d));}
     static boolean init(CompoundTag d){
         if(d.getIntOr("cultivationVersion",0)==1)return false;

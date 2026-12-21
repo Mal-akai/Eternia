@@ -8,8 +8,8 @@ import net.minecraft.nbt.CompoundTag;
 import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.*;
 
 final class Body {
-    static final String[] NAMES={"Speed & evasion","Jump & landing","Melee strength","Guard (armor)","Stability","Mining speed","Tao sensitivity","Attack speed"};
-    static final String[] STEPS={"+5% speed","+0.04 jump","+0.5 damage","+1 armor","+5% resistance","+5% mining","+1 intake / s","+0.1 knockback"};
+    static final String[] NAMES={"Speed & evasion","Jump & landing","Melee strength","Guard (armor)","Stability","Mining speed","Tao absorption","Attack speed"};
+    static final String[] STEPS={"+5% speed","+0.04 jump","+0.5 damage","+1 armor","+5% resistance","+5% mining","+1 Tao absorbed / s","+0.08 attack speed"};
     static int rank(int mask,int i){return mask>>>(4*i)&15;}
     static int used(int mask){
         int sum=0;for(int i=0;i<NAMES.length;i++)sum+=rank(mask,i);return sum;

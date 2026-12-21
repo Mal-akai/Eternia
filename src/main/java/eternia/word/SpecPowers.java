@@ -48,6 +48,14 @@ public final class SpecPowers {
 
     public static JsonObject readPublic(String path) { return read(path); }
 
+    /** Magika circuit multipliers for the cast in progress (set around a Mana skill's cast; 1 otherwise). */
+    static double DURATION = 1, SUPPORT = 1;
+    public static void begin(ServerPlayer p, boolean magical) {
+        DURATION = magical ? eternia.artisans.PlayerPoints.circuitDuration(p) : 1;
+        SUPPORT = magical ? eternia.artisans.PlayerPoints.circuitSupport(p) : 1;
+    }
+    public static void end() { DURATION = 1; SUPPORT = 1; }
+
     static JsonObject read(String path) {
         try (var in = SpecPowers.class.getResourceAsStream(path)) {
             if (in == null) return new JsonObject();
@@ -126,15 +134,15 @@ public final class SpecPowers {
                     e.hurtServer(level, src, amount);
                 }
             }
-            case "effect" -> { var h = effect(s.get(1).getAsString()); if (h != null) for (var e : targets) if (e != p || targets.size() == 1) e.addEffect(new MobEffectInstance(h, (int) (s.get(2).getAsDouble() * 20 * m), s.size() > 3 ? s.get(3).getAsInt() : 0), p); }
-            case "self" -> { var h = effect(s.get(1).getAsString()); if (h != null) p.addEffect(new MobEffectInstance(h, (int) (s.get(2).getAsDouble() * 20 * m), s.size() > 3 ? s.get(3).getAsInt() : 0)); }
+            case "effect" -> { var h = effect(s.get(1).getAsString()); if (h != null) for (var e : targets) if (e != p || targets.size() == 1) e.addEffect(new MobEffectInstance(h, (int) (s.get(2).getAsDouble() * 20 * m * DURATION), s.size() > 3 ? s.get(3).getAsInt() : 0), p); }
+            case "self" -> { var h = effect(s.get(1).getAsString()); if (h != null) p.addEffect(new MobEffectInstance(h, (int) (s.get(2).getAsDouble() * 20 * m * DURATION), s.size() > 3 ? s.get(3).getAsInt() : 0)); }
             case "push" -> { for (var e : targets) if (e != p) WordPowers.push(e, p.position(), s.get(1).getAsDouble() * Math.sqrt(m), s.size() > 2 ? s.get(2).getAsDouble() : 0.2); }
             case "lift" -> { for (var e : targets) if (e != p) { e.setDeltaMovement(e.getDeltaMovement().add(0, s.get(1).getAsDouble() * Math.sqrt(m), 0)); e.needsSync = true; } }
             case "fire" -> { for (var e : targets) if (e != p) e.setRemainingFireTicks(Math.max(e.getRemainingFireTicks(), (int) (s.get(1).getAsDouble() * 20 * m))); }
             case "freeze" -> { for (var e : targets) if (e != p) e.setTicksFrozen(Math.max(e.getTicksFrozen(), e.getTicksRequiredToFreeze() + (int) (s.get(1).getAsDouble() * 20 * m))); }
-            case "heal" -> { for (var e : targets) e.heal((float) (s.get(1).getAsDouble() * m)); }
-            case "selfheal" -> p.heal((float) (s.get(1).getAsDouble() * m));
-            case "shield" -> p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), (float) (s.get(1).getAsDouble() * m)));
+            case "heal" -> { for (var e : targets) e.heal((float) (s.get(1).getAsDouble() * m * SUPPORT)); }
+            case "selfheal" -> p.heal((float) (s.get(1).getAsDouble() * m * SUPPORT));
+            case "shield" -> p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), (float) (s.get(1).getAsDouble() * m * SUPPORT)));
             case "cleanse" -> { for (var e : targets) WordPowers.cleanse(e); }
             case "stamina" -> eternia.artisans.PlayerPoints.restoreStamina(p, (int) (s.get(1).getAsDouble() * m));
             case "forget" -> WordPowers.forget(p, s.get(1).getAsDouble());

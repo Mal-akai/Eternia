@@ -62,6 +62,12 @@ public final class PlayerPoints {
     public static int staminaMax(ServerPlayer p) { return Cultivation.staminaMax(d(p)); }
     public static int mana(ServerPlayer p) { return Cultivation.mana(d(p)); }
     public static int manaMax(ServerPlayer p) { return Cultivation.manaMax(d(p)); }
+    /** Magika circuit multipliers (general, any affinity): effect duration, magical damage, healing/shields, Mana cooldowns, magical damage taken. */
+    public static double circuitDuration(ServerPlayer p) { return Circuits.duration(d(p)); }
+    public static double circuitPower(ServerPlayer p) { return Circuits.power(d(p)); }
+    public static double circuitSupport(ServerPlayer p) { return Circuits.support(d(p)); }
+    public static double circuitCooldown(ServerPlayer p) { return Circuits.cooldown(d(p)); }
+    public static double circuitWard(ServerPlayer p) { return Circuits.ward(d(p)); }
     public static boolean payStamina(ServerPlayer p, int n) { boolean ok = Cultivation.payStamina(d(p), n); if (ok) dirty(p); return ok; }
     public static boolean payMana(ServerPlayer p, int n) { boolean ok = Cultivation.payMana(d(p), n); if (ok) dirty(p); return ok; }
     public static void restoreStamina(ServerPlayer p, int n) {

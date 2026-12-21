@@ -272,7 +272,7 @@ final class Runes {
         int seconds=switch(f){case TIDE->30;case STONE->8;case GALE->10;default->Tao.duration(gift?Tao.START:pool(p).max(),true)/20;};
         int circuit=switch(f){case TIDE->3;case STONE->5;case GALE->4;default->0;};
         int ticks=seconds*(18+2*rank);
-        if(!gift)ticks+=ticks*Circuits.rank(Meditation.journal(p),circuit)/10;
+        if(!gift)ticks=(int)(ticks*Circuits.duration(Meditation.journal(p)));
         return !p.hasEffect(effect)&&p.addEffect(new MobEffectInstance(effect,ticks,0,false,true,true));
     }
 }

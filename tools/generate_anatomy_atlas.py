@@ -1,89 +1,138 @@
-from PIL import Image,ImageDraw
+#!/usr/bin/env python3
+"""Character screen anatomy atlas (112x144 per frame, 7 frames): frame 0 is the body, frames 1-6 are the highlight
+overlays for head, torso, right arm, left arm, right leg, left leg (anatomical sides: the viewer's left is the
+figure's right). Redrawn 21 Dec 2026 (Noxys: "the body looks a little off"): human proportions (a head about one
+seventh of the height), rounded volumes lit from the top left, muscle groups as soft grooves, Excalibur-style warm
+palette. The click regions in AnatomyArt.MUSCLES stay as they were; they are a little larger than the drawing."""
 from pathlib import Path
-import math,json
-root=Path(__file__).resolve().parents[1]/"src/main/resources/assets/eternia/textures/gui"; root.mkdir(parents=True,exist_ok=True)
-REG=json.loads("[[[44,4],[49,1],[63,1],[68,4],[72,12],[71,23],[66,29],[61,31],[61,36],[51,36],[51,31],[46,29],[41,23],[40,12]],[[51,31],[61,31],[68,34],[78,36],[79,46],[73,65],[72,74],[77,82],[70,88],[57,88],[42,88],[35,82],[40,74],[39,65],[33,46],[34,36],[44,34]],[[34,36],[27,38],[22,44],[22,54],[20,62],[17,74],[14,87],[15,96],[20,100],[26,96],[29,87],[32,76],[35,64],[39,52],[40,44]],[[78,36],[85,38],[90,44],[90,54],[92,62],[95,74],[98,87],[97,96],[92,100],[86,96],[83,87],[80,76],[77,64],[73,52],[72,44]],[[42,81],[56,86],[55,102],[51,115],[49,126],[48,135],[50,139],[48,142],[34,142],[31,139],[34,134],[35,120],[34,111],[33,97],[35,88]],[[70,81],[56,86],[57,102],[61,115],[63,126],[64,135],[62,139],[64,142],[78,142],[81,139],[78,134],[77,120],[78,111],[79,97],[77,88]]]")
-ROUTES=json.loads("[[[56,32],[56,27],[51,24],[48,19],[48,13],[51,8],[56,6],[61,8],[64,13],[64,19],[60,24],[56,26]],[[56,35],[56,44],[51,47],[49,54],[53,59],[56,65],[59,72],[56,80],[56,86]],[[45,40],[37,41],[31,46],[30,53],[27,61],[25,69],[24,77],[20,88],[20,95]],[[67,40],[75,41],[81,46],[82,53],[85,61],[87,69],[88,77],[92,88],[92,95]],[[53,85],[46,91],[45,99],[43,109],[41,119],[41,128],[40,137]],[[59,85],[66,91],[67,99],[69,109],[71,119],[71,128],[72,137]]]")
-BRANCHES=json.loads("[[[[48,13],[44,16],[46,22]],[[64,13],[68,16],[66,22]],[[56,6],[56,14],[60,18]]],[[[56,42],[65,45],[69,49]],[[49,54],[43,58],[42,63]],[[56,65],[65,64],[69,59]],[[56,80],[45,78],[42,74]]],[[[31,46],[26,48],[25,54]],[[27,61],[33,61],[31,68]],[[24,77],[20,79],[18,85]]],[[[81,46],[86,48],[87,54]],[[85,61],[79,61],[81,68]],[[88,77],[92,79],[94,85]]],[[[46,91],[39,94],[38,101]],[[43,109],[48,111],[47,117]],[[41,128],[37,131],[36,135]]],[[[66,91],[73,94],[74,101]],[[69,109],[64,111],[65,117]],[[71,128],[75,131],[76,135]]]]")
-W,H=112,144
-im=Image.new("RGBA",(W,H))
-d=ImageDraw.Draw(im)
-outline="#221e28"; skin="#745053"; shadow="#452e37"; light="#bf8b67"; inner="#382832"; edge="#d0a171"
-def poly(p,fill,stroke=outline):
- d.polygon(p,fill=fill,outline=stroke)
-def seg(p,c,w=1): d.line(p,fill=c,width=w,joint="curve")
-def mirror(p):return [(112-x,y) for x,y in p]
-def pair(p,fill,stroke=outline):poly(p,fill,stroke);poly(mirror(p),fill,stroke)
-def detail(p,c,w=1):seg(p,c,w);seg(mirror(p),c,w)
-# Base silhouette: legs/arms behind trunk and head. Narrow warm contour against obsidian.
-for i in [4,5,2,3,1,0]:poly(REG[i],skin,outline)
-# Outline soft shadow/full body.
-# Feet, legs: independent quad groups, patella, shin & calf segmentation.
-pair([(38,86),(47,89),(51,99),(48,108),(42,114),(35,110),(34,98)],"#84584f")
-pair([(47,90),(54,87),(54,101),(51,111),(47,113),(45,102)],"#ac735b")
-pair([(35,94),(39,90),(42,99),(40,107),(36,108)],"#996558")
-pair([(39,112),(46,110),(49,115),(46,120),(39,120),(36,116)],"#554047")
-pair([(39,116),(43,115),(45,118),(43,121),(39,121)],"#bd8b70")
-pair([(35,121),(39,121),(40,133),(37,137),(35,135)],"#9d6958")
-pair([(43,121),(47,119),(47,132),(44,137),(41,134)],"#a7745d")
-pair([(35,135),(43,135),(47,139),(45,141),(33,141),(32,139)],"#76544e")
-detail([(37,99),(39,105),(38,109)],"#c48c68")
-detail([(48,94),(49,100),(47,107)],"#cb9b73")
-detail([(37,123),(37,130)],"#d5a17b")
-detail([(44,123),(44,130)],"#d6a17a")
-detail([(34,139),(42,139)],"#b78665")
-# Shoulder, upper arm: rounded deltoid, bicep/tricep and separated forearm bands.
-pair([(33,37),(39,42),(37,50),(31,53),(25,50),(23,45),(27,40)],"#ad775e")
-pair([(24,51),(31,54),(32,61),(29,68),(23,66),(21,62)],"#8a5b50")
-pair([(32,53),(36,49),(36,58),(32,68),(29,68),(30,60)],"#b17d62")
-pair([(23,67),(29,69),(28,76),(25,82),(21,86),(18,86),(19,77)],"#995f54")
-pair([(29,69),(31,68),(29,80),(26,87),(23,89),(23,83)],"#ba8567")
-pair([(16,87),(21,89),(25,87),(26,93),(22,98),(18,98),(16,95)],"#896052")
-detail([(28,42),(31,40),(35,43)],"#d8a680")
-detail([(24,55),(25,60),(24,64)],"#c89571")
-detail([(34,56),(33,62),(31,65)],"#e0ac84")
-detail([(21,72),(20,78),(19,83)],"#d09975")
-detail([(27,73),(26,80),(24,84)],"#d29a73")
-detail([(17,92),(20,94),(22,93)],"#c29371")
-# Neck, trapezius, clavicle
-pair([(51,29),(55,32),(55,38),(47,40),(41,36),(47,34)],"#a16b59")
-pair([(46,36),(54,39),(53,42),(40,41),(36,40)],"#c58a67")
-# Chest pectorals, serratus, abdominal obliques
-pair([(38,41),(46,39),(54,42),(55,53),(50,59),(42,56),(36,51)],"#b27a5d")
-pair([(39,43),(46,42),(51,44),(53,47),(47,46),(41,46)],"#d6a17a",None)
-pair([(37,53),(42,57),(46,59),(43,64),(39,62)],"#8d5b50")
-pair([(42,63),(47,60),(49,65),(45,70),(41,68)],"#9d6957")
-pair([(41,68),(46,70),(48,78),(44,83),(39,77)],"#89594e")
-pair([(48,59),(55,58),(55,64),(50,66),(47,63)],"#b98263")
-pair([(48,66),(55,65),(55,71),(49,73),(47,70)],"#b37a60")
-pair([(49,73),(55,72),(55,79),(52,82),(48,79)],"#9f6c55")
-pair([(45,80),(50,82),(56,83),(55,87),(43,85),(40,81)],"#715047")
-detail([(41,49),(46,51),(51,51)],"#d49f76")
-detail([(49,61),(53,60)],"#d9a27a")
-detail([(49,68),(53,67)],"#d29a70")
-detail([(50,75),(53,74)],"#cb9870")
-# Sternum and abdomen's central connective seam
-seg([(56,38),(56,82)],"#44303a",1)
-seg([(56,41),(56,53)],"#d6a27d",1)
-# Head: anatomical fascia, facial features, cranial ridges, neck.
-poly([(49,3),(62,3),(67,7),(69,14),(64,17),(56,14),(48,17),(43,14),(45,7)],"#ae795e")
-pair([(43,14),(48,15),(52,17),(52,22),(49,23),(44,20)],"#84564d")
-pair([(44,21),(48,19),(53,20),(53,27),(48,28)],"#b48064")
-poly([(54,16),(58,16),(61,24),(58,27),(54,27),(51,24)],"#a46f5a")
-seg([(48,17),(51,17)],"#30262e");seg([(61,17),(64,17)],"#30262e")
-seg([(52,27),(60,27)],"#6b4140")
-seg([(48,7),(52,4),(56,4),(60,4),(64,7)],"#e0ad80")
-detail([(47,10),(50,8)],"#ce9874")
-detail([(44,22),(46,26)],"#d3a079")
-# A thin engraved boundary at sensible region joins; warm highlights only on physical shapes.
-detail([(33,41),(36,47),(37,52)],"#58373b")
-detail([(42,83),(43,87),(44,92)],"#4d3338")
-# Create atlas: base + independent transparent gold overlays matching clickable anatomy regions.
-atlas=Image.new("RGBA",(W*7,H))
-atlas.alpha_composite(im,(0,0))
-for i,p in enumerate(REG):
- overlay=Image.new("RGBA",(W,H));od=ImageDraw.Draw(overlay)
- od.polygon(p,fill=(234,194,124,28),outline=(252,211,135,235),width=1)
- atlas.alpha_composite(overlay,((i+1)*W,0))
-atlas.save(root/"anatomy_atlas.png",optimize=True)
-# Design previews with exact geometry; selected physical area / selected circuit.
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage
+
+root = Path(__file__).resolve().parents[1] / "src/main/resources/assets/eternia/textures/gui"
+W, H = 112, 144
+CX = 56
+
+def blank(): return Image.new("L", (W, H), 0)
+
+def capsule(d, a, b, ra, rb, steps=24):
+    for i in range(steps + 1):
+        t = i / steps
+        x, y, r = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, ra + (rb - ra) * t
+        d.ellipse([x - r, y - r, x + r, y + r], fill=255)
+
+def mirror(points): return [(W - x, y) for x, y in points]
+
+parts = [blank() for _ in range(6)]
+D = [ImageDraw.Draw(p) for p in parts]
+
+# 0 head and neck
+D[0].ellipse([CX - 9, 4, CX + 9, 26], fill=255)                       # skull
+D[0].polygon([(CX - 8, 17), (CX + 8, 17), (CX + 6, 27), (CX, 30), (CX - 6, 27)], fill=255)   # jaw and chin
+D[0].polygon([(CX - 5, 26), (CX + 5, 26), (CX + 6, 35), (CX - 6, 35)], fill=255)              # neck
+# 1 torso: trapezius slope, broad chest, lats tapering to the waist, hips
+torso = [(CX - 6, 31), (CX - 13, 33), (CX - 18, 35), (CX - 21, 39), (CX - 22, 46), (CX - 20, 58), (CX - 15, 70), (CX - 14, 77),
+         (CX - 13, 86), (CX, 89), (CX + 13, 86), (CX + 14, 77), (CX + 15, 70), (CX + 20, 58), (CX + 22, 46),
+         (CX + 21, 39), (CX + 18, 35), (CX + 13, 33), (CX + 6, 31)]
+D[1].polygon(torso, fill=255)
+# 2 right arm (viewer's left), 3 left arm
+for idx, sx in ((2, -1), (3, 1)):
+    def p(x, y): return (CX + sx * x, y)
+    capsule(D[idx], p(21, 40), p(24, 47), 6.2, 5.8)        # deltoid
+    capsule(D[idx], p(25, 45), p(28, 66), 6.4, 4.8)        # upper arm
+    capsule(D[idx], p(28, 66), p(33, 90), 5.1, 3.2)        # forearm
+    D[idx].ellipse([CX + sx * 34 - 3.2, 89, CX + sx * 34 + 3.2, 100], fill=255)   # hand
+# 4 right leg (viewer's left), 5 left leg
+for idx, sx in ((4, -1), (5, 1)):
+    def p(x, y): return (CX + sx * x, y)
+    capsule(D[idx], p(8, 86), p(9, 100), 8.4, 7.0)         # upper thigh
+    capsule(D[idx], p(9, 100), p(10, 112), 7.0, 4.8)       # lower thigh to the knee
+    capsule(D[idx], p(10, 112), p(10.5, 121), 4.8, 5.2)    # calf
+    capsule(D[idx], p(10.5, 121), p(11, 135), 5.2, 2.8)    # shin to the ankle
+    D[idx].polygon([p(8, 134), p(14, 134), p(16, 139), p(15, 142), p(5, 142), p(6, 138)], fill=255)   # foot
+
+masks = [np.array(p) > 0 for p in parts]
+# Torso over arms at the shoulders, head over torso: later in this list wins.
+order = [4, 5, 2, 3, 1, 0]
+owner = np.full((H, W), -1)
+for i in order: owner[masks[i]] = i
+body = owner >= 0
+
+# Volume: rounded height per part from the distance to its edge, lit from the top left.
+height = np.zeros((H, W))
+for i in range(6):
+    m = owner == i
+    if not m.any(): continue
+    dist = ndimage.distance_transform_edt(m)
+    h = np.sqrt(np.clip(dist / max(1.0, dist.max() * 0.85), 0, 1))
+    height[m] = h[m]
+height = ndimage.gaussian_filter(height, 0.6) * body
+gy, gx = np.gradient(height)
+n = np.dstack([-gx * 9, -gy * 9, np.ones_like(height)])
+n /= np.linalg.norm(n, axis=2, keepdims=True)
+L = np.array([-0.55, -0.6, 0.58]); L /= np.linalg.norm(L)
+shade = 0.15 + 0.85 * np.clip((n * L).sum(axis=2), 0, 1)
+
+# Muscle grooves (darken) and highlights (lighten), drawn per side where useful.
+groove = Image.new("L", (W, H), 0); g = ImageDraw.Draw(groove)
+light = Image.new("L", (W, H), 0); l = ImageDraw.Draw(light)
+def both(draw, pts, w=1):
+    draw.line(pts, fill=255, width=w); draw.line(mirror(pts), fill=255, width=w)
+g.line([(CX, 36), (CX, 84)], fill=255)                                     # linea alba
+both(g, [(CX - 1, 47), (CX - 8, 50), (CX - 16, 48), (CX - 21, 43)])         # under the pectorals
+for y in (56, 63, 70): both(g, [(CX - 1, y), (CX - 7, y + 1)])              # abdominal blocks
+both(g, [(CX - 9, 55), (CX - 10, 66), (CX - 12, 78), (CX - 9, 86)])         # obliques
+both(g, [(CX - 4, 82), (CX - 9, 87)])                                       # inguinal line
+both(g, [(CX - 19, 39), (CX - 22, 48)])                                     # deltoid front
+both(g, [(CX - 26, 50), (CX - 27, 62)])                                     # biceps / triceps
+both(g, [(CX - 29, 70), (CX - 31, 82)])                                     # forearm
+both(g, [(CX - 6, 92), (CX - 9, 104)])                                      # inner quad
+both(g, [(CX - 12, 92), (CX - 12, 106)])                                    # outer quad
+both(g, [(CX - 9, 109), (CX - 12, 111)])                                    # knee
+both(g, [(CX - 10, 118), (CX - 11, 128)])                                   # shin
+both(g, [(CX - 4, 17), (CX - 3, 18)])                                       # eye sockets
+g.line([(CX - 2, 25), (CX + 2, 25)], fill=255)                              # mouth
+both(l, [(CX - 4, 39), (CX - 13, 39), (CX - 18, 42)])                       # top of the pectorals
+both(l, [(CX - 22, 38), (CX - 24, 42)])                                     # shoulder cap
+both(l, [(CX - 24, 52), (CX - 25, 58)])                                     # biceps
+both(l, [(CX - 7, 91), (CX - 7, 99)])                                       # quad
+both(l, [(CX - 5, 8), (CX - 2, 6)])                                         # brow
+G = (np.array(groove) > 0) & body
+Lh = (np.array(light) > 0) & body
+
+ramp = np.array([[0x2a, 0x1a, 0x20], [0x4a, 0x2c, 0x30], [0x6e, 0x40, 0x3c], [0x93, 0x58, 0x48],
+                 [0xb2, 0x72, 0x56], [0xcc, 0x90, 0x6a], [0xe2, 0xb2, 0x86]], dtype=float)
+level = np.clip(shade * 8.0 - 2.2, 0, 6)
+level[G] -= 1.4
+level[Lh] += 0.9
+idx = np.clip(np.round(level), 1, 6).astype(int)
+rgb = ramp[idx]
+
+# Outline: dark on the silhouette; a softer line where two parts meet.
+edge_out = body & ~ndimage.binary_erosion(body)
+seams = np.zeros_like(body)
+for i in range(6):
+    m = owner == i
+    seams |= m & ~ndimage.binary_erosion(m) & ~edge_out
+rgb[seams] = ramp[2]
+rgb[edge_out] = ramp[0]
+# A thin warm rim where light catches the top-left edges, so the figure stands out on the dark panel.
+up_left = body & ~np.roll(np.roll(body, 1, axis=0), 1, axis=1)
+rgb[up_left & ~edge_out] = ramp[6]
+
+img = np.zeros((H, W, 4), dtype=np.uint8)
+img[..., :3] = rgb.astype(np.uint8)
+img[..., 3] = np.where(body, 255, 0)
+im = Image.fromarray(img, "RGBA")
+
+atlas = Image.new("RGBA", (W * 7, H))
+atlas.alpha_composite(im, (0, 0))
+for i in range(6):
+    m = owner == i
+    ov = np.zeros((H, W, 4), dtype=np.uint8)
+    ov[m] = (234, 194, 124, 34)
+    rim = m & ~ndimage.binary_erosion(m)
+    ov[rim] = (252, 211, 135, 235)
+    atlas.alpha_composite(Image.fromarray(ov, "RGBA"), ((i + 1) * W, 0))
+atlas.save(root / "anatomy_atlas.png")
+print("anatomy atlas written")
