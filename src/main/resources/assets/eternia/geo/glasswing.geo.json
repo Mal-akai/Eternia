@@ -1,0 +1,173 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.eternia.glasswing",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      4.8,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.05,
+        2.88,
+        -3.52
+       ],
+       "size": [
+        4,
+        4,
+        7
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      4.8,
+      -3.52
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.54,
+        3.65,
+        -6.59
+       ],
+       "size": [
+        3,
+        3,
+        3
+       ],
+       "uv": [
+        22,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -0.61,
+        3.84,
+        -8.13
+       ],
+       "size": [
+        1,
+        1,
+        2
+       ],
+       "uv": [
+        34,
+        0
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "wing_l",
+     "pivot": [
+      -2.05,
+      5.95,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -9.09,
+        5.45,
+        -2.82
+       ],
+       "size": [
+        7,
+        1,
+        6
+       ],
+       "uv": [
+        0,
+        11
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "wing_r",
+     "pivot": [
+      2.05,
+      5.95,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        2.05,
+        5.45,
+        -2.82
+       ],
+       "size": [
+        7,
+        1,
+        6
+       ],
+       "uv": [
+        26,
+        11
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "tail",
+     "pivot": [
+      0,
+      4.8,
+      3.52
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        4.22,
+        3.52
+       ],
+       "size": [
+        1,
+        1,
+        4
+       ],
+       "uv": [
+        52,
+        11
+       ]
+      }
+     ],
+     "parent": "body"
+    }
+   ]
+  }
+ ]
+}

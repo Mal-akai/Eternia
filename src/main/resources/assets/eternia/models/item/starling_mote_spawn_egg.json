@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "eternia:item/creature/starling_mote_spawn_egg"
+ }
+}

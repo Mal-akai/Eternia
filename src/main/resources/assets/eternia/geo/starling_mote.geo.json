@@ -1,0 +1,146 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.eternia.starling_mote",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      6.16,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.8,
+        3.36,
+        -2.8
+       ],
+       "size": [
+        6,
+        6,
+        6
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -1.4,
+        0.0,
+        -0.28
+       ],
+       "size": [
+        3,
+        3,
+        3
+       ],
+       "uv": [
+        24,
+        0
+       ]
+      }
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      6.16,
+      -2.8
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.68,
+        4.76,
+        -3.3
+       ],
+       "size": [
+        3,
+        3,
+        1
+       ],
+       "uv": [
+        36,
+        0
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "wing_l",
+     "pivot": [
+      -2.8,
+      7.84,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8.96,
+        7.34,
+        -2.24
+       ],
+       "size": [
+        6,
+        1,
+        4
+       ],
+       "uv": [
+        44,
+        0
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "wing_r",
+     "pivot": [
+      2.8,
+      7.84,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        2.8,
+        7.34,
+        -2.24
+       ],
+       "size": [
+        6,
+        1,
+        4
+       ],
+       "uv": [
+        0,
+        12
+       ]
+      }
+     ],
+     "parent": "body"
+    }
+   ]
+  }
+ ]
+}

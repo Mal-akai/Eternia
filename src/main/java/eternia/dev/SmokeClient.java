@@ -119,9 +119,24 @@ public final class SmokeClient {
                          op(mc, "summon minecraft:husk ^ ^ ^6 {NoAI:1b,Tags:[\"eternia_cast_dummy\"]}"); }
             case 29 -> { op(mc, "eternia_profile cast legend_origin_ketsu_break_strike"); log(mc, "23-ketsu-punch"); }
             case 31 -> { op(mc, "eternia_profile enter maho"); op(mc, "eternia_profile cast legend_maho_quantum_rain"); log(mc, "25-pose-spread"); }
-            case 30 -> { log(mc, "24-ketsu-after"); LOG.info("Eternia smoke: cast pose model hook {}", eternia.vfx.CastPoseClient.applied ? "ran" : "did NOT run"); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); op(mc, "eternia_profile exit"); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            case 30 -> { log(mc, "24-ketsu-after"); LOG.info("Eternia smoke: cast pose model hook {}", eternia.vfx.CastPoseClient.applied ? "ran" : "did NOT run"); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); op(mc, "eternia_profile exit"); }
+            // The living-world creature roster (#16): three lineups of nine, frozen in front of the player.
+            case 32 -> { op(mc, "gamemode creative"); op(mc, "time set day"); op(mc, "tp @s ~ ~ ~ ~ 8"); showcase(mc, 0); }
+            case 33 -> log(mc, "26-creatures-1");
+            case 34 -> showcase(mc, 1);
+            case 35 -> log(mc, "27-creatures-2");
+            case 36 -> showcase(mc, 2);
+            case 37 -> { log(mc, "28-creatures-3"); }
+            case 38 -> { mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
+    }
+
+    private static void showcase(Minecraft mc, int group) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) return;
+        var id = mc.player.getUUID();
+        server.execute(() -> eternia.creature.CreatureTest.showcase(server, id, group, 9));
     }
 
     private static void section(Minecraft mc, int i) {

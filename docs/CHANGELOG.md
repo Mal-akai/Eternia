@@ -1,3 +1,15 @@
+# Living-world creatures: Aristotle's first 26 species (branch claude/creatures)
+
+Author: Claude, from GOD/Noxys's "content dump all the Eternia-themed mobs" (#16) and Aristotle's roster.
+
+- **One data-driven creature system:** `eternia/registry/creatures.json` defines each species; one entity class (`creature/Beast`) reads it. Walkers, flyers (real flight) and swimmers (steer through water, dry out on land).
+- **26 species**, from Brambleback and Mossgrazer to the Eclipse Behemoth and Dawn Colossus. Each has its own model built from five rigs (quadruped, biped, serpent, flyer, blob) with species features (tusks, antlers, crystal horns, ridges, wings, hoods, halos), idle/walk/attack animations, and an original texture.
+- **Temperaments:** passive (flee), neutral (fight back), hostile (hunt on sight in the dark), pack (alerts its pack), ambusher (waits, strikes close), guardian (defends its home ground).
+- **Attacks from shared blocks:** melee, push, dash (pounce, charge, swoop, lunge), ranged elemental hit (fire, ice, wind, earth, water, lightning, light, darkness; tagged with the element so resistances apply), telegraphed area pulse (a closing ring, then the blast), and carried effects (slow, poison, weakness, blindness, burn).
+- **Natural spawning** by biome and realm (surface, Underworld, Ascended), rare elites single and uncommon; hunters only in the dark on the surface; none in Peaceful.
+- Spawn eggs (in the Everything tab), loot tables, soul priors (typical Tao by tier), names, and a Codex Bestiary field note per species.
+- Generator: `tools/generate_creatures.py`. Numbers are provisional balance.
+
 # Character progress: Tao absorption, general Magika buffs, new body art (branch claude/progression)
 
 Author: Claude, from GOD/Noxys (21 Dec 2026): "physical points should have Tao absorption, and magika circuits shouldn't give set affinity bonuses ... we need general buffs that work for any ability"; "the body looks a little off".

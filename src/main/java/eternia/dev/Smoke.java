@@ -130,6 +130,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.progress.Sanctum.test(server));
             LOG.info("Eternia smoke: {}", eternia.word.SpecPowers.test());
             LOG.info("Eternia smoke: {}", eternia.progress.Skills.census());
+            LOG.info("Eternia smoke: {}", eternia.creature.CreatureTest.test(server.overworld(), player));
             LOG.info("Eternia smoke: {}", eternia.progress.Packages.test(player));
             LOG.info("Eternia smoke: {}", eternia.progress.Awakened.test(server.overworld(), player.blockPosition()));
             LOG.info("Eternia smoke: soul sanctum {}", eternia.progress.Sanctum.testOpen(player));

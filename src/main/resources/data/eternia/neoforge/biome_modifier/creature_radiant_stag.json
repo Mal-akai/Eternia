@@ -1,0 +1,15 @@
+{
+ "type": "neoforge:add_spawns",
+ "biomes": [
+  "minecraft:end_highlands"
+ ],
+ "spawners": {
+  "type": "eternia:radiant_stag",
+  "count": {
+   "type": "minecraft:uniform",
+   "min_inclusive": 1,
+   "max_inclusive": 1
+  },
+  "weight": 2
+ }
+}

@@ -19,22 +19,27 @@ final class BestiaryPanel extends Screen {
 
     static List<Entry> load() {
         var out = new ArrayList<Entry>();
-        try (var in = BestiaryPanel.class.getResourceAsStream("/dragonkind_guide.txt")) {
-            if (in == null) return out;
+        read("/creature_notes.txt", out);   // living-world creatures (issue #16) first, then the Dragonkind notes
+        read("/dragonkind_guide.txt", out);
+        return out;
+    }
+
+    private static void read(String file, List<Entry> out) {
+        try (var in = BestiaryPanel.class.getResourceAsStream(file)) {
+            if (in == null) return;
             var r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
             for (String line; (line = r.readLine()) != null; ) {
                 int split = line.indexOf('|');
                 if (split > 0) out.add(new Entry(line.substring(0, split), line.substring(split + 1).replace("\\n", "\n")));
             }
         } catch (Exception ignored) {}
-        return out;
     }
 
     static final int LIST_W = 112, ROW = 12;
     int rows() { return Math.max(1, (height - 30) / ROW); }
 
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
-        g.text(font, "Dragonkind field notes", 8, 6, Codex.GOLD, true);
+        g.text(font, "Field notes", 8, 6, Codex.GOLD, true);
         if (ENTRIES.isEmpty()) { g.text(font, "No notes yet.", 8, 24, Codex.MUTED, false); return; }
         int n = rows();
         for (int i = 0; i < n && scroll + i < ENTRIES.size(); i++) {
