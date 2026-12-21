@@ -297,3 +297,16 @@ def galaxy():
 
 galaxy()
 print('galaxy written')
+
+# ---- Impact frame speed lines: white streaks bursting from a clear centre (drawn over a black frame) ----
+def speed_lines():
+    s = 512; img = Image.new('RGBA', (s, s), (0, 0, 0, 0)); d = ImageDraw.Draw(img); c = s / 2
+    g = random.Random(77)
+    for i in range(150):
+        a = g.random() * 2 * math.pi; r0 = c * (0.28 + 0.25 * g.random()); r1 = c * 1.45
+        wdt = g.choice([1, 1, 2, 2, 3, 5])
+        d.line([(c + math.cos(a) * r0, c + math.sin(a) * r0), (c + math.cos(a) * r1, c + math.sin(a) * r1)], fill=(255, 255, 255, 230), width=wdt)
+    img.save(os.path.join(OUT, 'speed_lines.png'))
+
+speed_lines()
+print('speed lines written')

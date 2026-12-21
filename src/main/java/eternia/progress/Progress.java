@@ -77,6 +77,7 @@ public final class Progress {
     private static void network(RegisterPayloadHandlersEvent event) {
         var r = event.registrar("1");
         r.playToClient(ProgressSync.TYPE, ProgressSync.CODEC, (msg, ctx) -> ProgressClient.receive(msg));
+        r.playToClient(eternia.vfx.ImpactFrame.TYPE, eternia.vfx.ImpactFrame.CODEC, (msg, ctx) -> eternia.vfx.ImpactClient.receive(msg));
         r.playToServer(ProgressAction.TYPE, ProgressAction.CODEC, Progress::action);
         r.playToClient(eternia.creation.CreationOpen.TYPE, eternia.creation.CreationOpen.CODEC, (msg, ctx) -> eternia.creation.CreationClient.receive(msg));
         r.playToServer(eternia.creation.CreationChoice.TYPE, eternia.creation.CreationChoice.CODEC, eternia.creation.Creation::choice);
@@ -230,7 +231,23 @@ public final class Progress {
         mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
         if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
         castVfx(p, ability);
+        impact(p, ability);
         Packages.used(p, ability.id());
+    }
+
+    /**
+     * Impact frames (anime / fighting-game feel, Noxys 20 Dec): attacks flash the screen, cut to a black frame with
+     * speed lines and shake the camera, harder the bigger the cost. Buffs on yourself do not.
+     */
+    static void impact(ServerPlayer p, Ability a) {
+        var data = Abilities.DATA_SKILLS.get(a.id());
+        String target = data != null && data.has("target") ? data.get("target").getAsString() : "";
+        var aimed = eternia.power.Vfx.aimed(p, 24);
+        boolean attack = aimed != null || target.equals("area") || target.equals("cone") || target.equals("aimed_area");
+        if (!attack || target.equals("self") || target.equals("allies")) return;
+        int strength = a.cost() >= 60 ? 3 : a.cost() >= 28 ? 2 : 1;
+        var at = aimed != null ? aimed.position() : p.position();
+        eternia.vfx.ImpactFrame.play(p, at, strength, a.fuel() == Ability.Fuel.STAMINA ? 0xffffff : eternia.power.Vfx.color(eternia.power.Vfx.theme(a.id() + " " + a.name(), "")));
     }
 
     /** Big themed cast effects (#49; Noxys wants them flashy). A gift takes the look of its Word's element. */

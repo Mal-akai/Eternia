@@ -1,3 +1,10 @@
+# Merged Aristotle's ability overhaul + impact frames (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (20 Dec 2026): "include it all"; "anime effects ... jjk or naruto or one piece or roblox fighting games with impact frames".
+
+- **Merged Aristotle's PRs #57, #58 and #60:** the ability atlas grows from 70 to 318 icons; 128 new ability paths with 384 skills; The One legendary playtest profile (`/theone`, `/theone off`) with 14 character profiles, 34 ability families and 105 skills; Mahō's Event Horizon and Quantum Rain; his visual studio (`PowerVisuals`, 467 geometry-aware effect recipes, spell-only magic circles, neutral colours for physical skills, `/eternia_profile vfx <id>` preview) and the rarity ladder.
+- **Impact frames:** attacks now hit like a fighting game: a tinted white flash, then (for medium and big attacks) a black frame with white speed lines bursting from the centre, then a fade, while the camera shakes. Bigger costs hit harder; players nearby feel big hits too. Buffs on yourself don't trigger it. Turned down or off by Minecraft's own "Screen Effect Scale" (Accessibility) setting.
+
 # The White Room v3: flicker fix and a 3D One (branch claude/progression)
 
 Author: Claude, from GOD/Noxys (20 Dec 2026): the sky was "seizure inducing"; "a 3d model for the one where the galaxy texture of him moves when you move".
