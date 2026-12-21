@@ -9,7 +9,7 @@
   "packages": [
     {
       "id": "ability_push_foundation",
-      "name": "Vector Pressure",
+      "name": "Repulsive Force",
       "sourceWord": "PUSH",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -67,7 +67,7 @@
     },
     {
       "id": "ability_pull_foundation",
-      "name": "Gravitic Draw",
+      "name": "Attractive Force",
       "sourceWord": "PULL",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -125,7 +125,7 @@
     },
     {
       "id": "ability_lift_foundation",
-      "name": "Skyward Motion",
+      "name": "Levitation",
       "sourceWord": "LIFT",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -183,7 +183,7 @@
     },
     {
       "id": "ability_sever_foundation",
-      "name": "Severing Discipline",
+      "name": "Severance",
       "sourceWord": "SEVER",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -241,7 +241,7 @@
     },
     {
       "id": "ability_hasten_foundation",
-      "name": "Accelerated Flow",
+      "name": "Acceleration",
       "sourceWord": "HASTEN",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -299,7 +299,7 @@
     },
     {
       "id": "ability_gather_foundation",
-      "name": "Convergence",
+      "name": "Mass Attraction",
       "sourceWord": "GATHER",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -357,7 +357,7 @@
     },
     {
       "id": "ability_bind_foundation",
-      "name": "Binding Craft",
+      "name": "Immobilization",
       "sourceWord": "BIND",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -415,7 +415,7 @@
     },
     {
       "id": "ability_guard_foundation",
-      "name": "Guardian's Stance",
+      "name": "Damage Protection",
       "sourceWord": "GUARD",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -473,7 +473,7 @@
     },
     {
       "id": "ability_grow_foundation",
-      "name": "Verdant Accord",
+      "name": "Plant Growth",
       "sourceWord": "GROW",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -531,7 +531,7 @@
     },
     {
       "id": "ability_endure_foundation",
-      "name": "Unyielding Body",
+      "name": "Enhanced Endurance",
       "sourceWord": "ENDURE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -589,7 +589,7 @@
     },
     {
       "id": "ability_mend_foundation",
-      "name": "Vital Mending",
+      "name": "Wound Healing",
       "sourceWord": "MEND",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -647,7 +647,7 @@
     },
     {
       "id": "ability_purify_foundation",
-      "name": "Purifying Rite",
+      "name": "Purification",
       "sourceWord": "PURIFY",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -705,7 +705,7 @@
     },
     {
       "id": "ability_kindle_foundation",
-      "name": "Embercraft",
+      "name": "Ignition",
       "sourceWord": "KINDLE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -763,7 +763,7 @@
     },
     {
       "id": "ability_freeze_foundation",
-      "name": "Glacial Dominion",
+      "name": "Freezing",
       "sourceWord": "FREEZE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -821,7 +821,7 @@
     },
     {
       "id": "ability_slow_foundation",
-      "name": "Tempo Suppression",
+      "name": "Deceleration",
       "sourceWord": "SLOW",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -879,7 +879,7 @@
     },
     {
       "id": "ability_reflect_foundation",
-      "name": "Mirror Guard",
+      "name": "Damage Reflection",
       "sourceWord": "REFLECT",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -937,7 +937,7 @@
     },
     {
       "id": "ability_reveal_foundation",
-      "name": "Piercing Perception",
+      "name": "Presence Detection",
       "sourceWord": "REVEAL",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -995,7 +995,7 @@
     },
     {
       "id": "ability_hide_foundation",
-      "name": "Veilcraft",
+      "name": "Invisibility",
       "sourceWord": "HIDE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1053,7 +1053,7 @@
     },
     {
       "id": "ability_resonate_foundation",
-      "name": "Harmonic Attunement",
+      "name": "Vibration Manipulation",
       "sourceWord": "RESONATE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1111,7 +1111,7 @@
     },
     {
       "id": "ability_weaken_foundation",
-      "name": "Withering Touch",
+      "name": "Power Reduction",
       "sourceWord": "WEAKEN",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1169,7 +1169,7 @@
     },
     {
       "id": "ability_guide_foundation",
-      "name": "Pathweaving",
+      "name": "Path Guidance",
       "sourceWord": "GUIDE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1227,7 +1227,7 @@
     },
     {
       "id": "ability_release_foundation",
-      "name": "Unbinding",
+      "name": "Restraint Escape",
       "sourceWord": "RELEASE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1285,7 +1285,7 @@
     },
     {
       "id": "ability_seal_foundation",
-      "name": "Sealing Craft",
+      "name": "Power Sealing",
       "sourceWord": "SEAL",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1343,7 +1343,7 @@
     },
     {
       "id": "ability_sense_foundation",
-      "name": "Analytical Perception",
+      "name": "Danger Perception",
       "sourceWord": "SENSE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1401,7 +1401,7 @@
     },
     {
       "id": "ability_echo_foundation",
-      "name": "Reverberating Force",
+      "name": "Echo Manipulation",
       "sourceWord": "ECHO",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1459,7 +1459,7 @@
     },
     {
       "id": "ability_heat_foundation",
-      "name": "Thermal Surge",
+      "name": "Heat Induction",
       "sourceWord": "HEAT",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1517,7 +1517,7 @@
     },
     {
       "id": "ability_cool_foundation",
-      "name": "Coldcraft",
+      "name": "Temperature Reduction",
       "sourceWord": "COOL",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1575,7 +1575,7 @@
     },
     {
       "id": "ability_shape_foundation",
-      "name": "Adaptive Form",
+      "name": "Body Shaping",
       "sourceWord": "SHAPE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1633,7 +1633,7 @@
     },
     {
       "id": "ability_shrink_foundation",
-      "name": "Compression",
+      "name": "Size Reduction",
       "sourceWord": "SHRINK",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1691,7 +1691,7 @@
     },
     {
       "id": "ability_absorb_foundation",
-      "name": "Energy Assimilation",
+      "name": "Energy Absorption",
       "sourceWord": "ABSORB",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1749,7 +1749,7 @@
     },
     {
       "id": "ability_emit_foundation",
-      "name": "Radiant Projection",
+      "name": "Light Emission",
       "sourceWord": "EMIT",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1807,7 +1807,7 @@
     },
     {
       "id": "ability_disperse_foundation",
-      "name": "Dissipation",
+      "name": "Dispersion",
       "sourceWord": "DISPERSE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1865,7 +1865,7 @@
     },
     {
       "id": "ability_corrode_foundation",
-      "name": "Corrosive Craft",
+      "name": "Corrosion",
       "sourceWord": "CORRODE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1923,7 +1923,7 @@
     },
     {
       "id": "ability_split_foundation",
-      "name": "Fracturing Edge",
+      "name": "Fracturing",
       "sourceWord": "SPLIT",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -1981,7 +1981,7 @@
     },
     {
       "id": "ability_mark_foundation",
-      "name": "Pursuer's Mark",
+      "name": "Target Marking",
       "sourceWord": "MARK",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2039,7 +2039,7 @@
     },
     {
       "id": "ability_disrupt_foundation",
-      "name": "Interference",
+      "name": "Power Disruption",
       "sourceWord": "DISRUPT",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2097,7 +2097,7 @@
     },
     {
       "id": "ability_silence_foundation",
-      "name": "Quieting Field",
+      "name": "Sound Suppression",
       "sourceWord": "SILENCE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2155,7 +2155,7 @@
     },
     {
       "id": "ability_ward_foundation",
-      "name": "Sanctuary Ward",
+      "name": "Barrier Projection",
       "sourceWord": "WARD",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2213,7 +2213,7 @@
     },
     {
       "id": "ability_temper_foundation",
-      "name": "Forged Constitution",
+      "name": "Body Tempering",
       "sourceWord": "TEMPER",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2271,7 +2271,7 @@
     },
     {
       "id": "ability_fortify_foundation",
-      "name": "Bastion",
+      "name": "Defense Enhancement",
       "sourceWord": "FORTIFY",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2329,7 +2329,7 @@
     },
     {
       "id": "ability_restore_foundation",
-      "name": "Restorative Flow",
+      "name": "Vital Restoration",
       "sourceWord": "RESTORE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2387,7 +2387,7 @@
     },
     {
       "id": "ability_breathe_foundation",
-      "name": "Breathkeeper",
+      "name": "Breath Control",
       "sourceWord": "BREATHE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2445,7 +2445,7 @@
     },
     {
       "id": "ability_shelter_foundation",
-      "name": "Sanctuary Craft",
+      "name": "Protective Fields",
       "sourceWord": "SHELTER",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2503,7 +2503,7 @@
     },
     {
       "id": "ability_propel_foundation",
-      "name": "Momentum Drive",
+      "name": "Propulsion",
       "sourceWord": "PROPEL",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2561,7 +2561,7 @@
     },
     {
       "id": "ability_uncover_foundation",
-      "name": "Unveiled Perception",
+      "name": "Hidden Presence Detection",
       "sourceWord": "UNCOVER",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2619,7 +2619,7 @@
     },
     {
       "id": "ability_still_foundation",
-      "name": "Quiescent Field",
+      "name": "Motion Suppression",
       "sourceWord": "STILL",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2677,7 +2677,7 @@
     },
     {
       "id": "ability_balance_foundation",
-      "name": "Equilibrium",
+      "name": "Balance Control",
       "sourceWord": "BALANCE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2735,7 +2735,7 @@
     },
     {
       "id": "ability_cushion_foundation",
-      "name": "Impact Control",
+      "name": "Impact Dampening",
       "sourceWord": "CUSHION",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2793,7 +2793,7 @@
     },
     {
       "id": "ability_focus_foundation",
-      "name": "Precision Mind",
+      "name": "Enhanced Focus",
       "sourceWord": "FOCUS",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2851,7 +2851,7 @@
     },
     {
       "id": "ability_nourish_foundation",
-      "name": "Vital Sustenance",
+      "name": "Vitality Enhancement",
       "sourceWord": "NOURISH",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2909,7 +2909,7 @@
     },
     {
       "id": "ability_dissolve_foundation",
-      "name": "Cohesion Break",
+      "name": "Dissolution",
       "sourceWord": "DISSOLVE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -2967,7 +2967,7 @@
     },
     {
       "id": "ability_pivot_foundation",
-      "name": "Redirected Motion",
+      "name": "Momentum Redirection",
       "sourceWord": "PIVOT",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -3025,7 +3025,7 @@
     },
     {
       "id": "ability_exhale_foundation",
-      "name": "Expulsive Breath",
+      "name": "Breath Emission",
       "sourceWord": "EXHALE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -3083,7 +3083,7 @@
     },
     {
       "id": "ability_insulate_foundation",
-      "name": "Isolation Barrier",
+      "name": "Insulation",
       "sourceWord": "INSULATE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -3141,7 +3141,7 @@
     },
     {
       "id": "ability_lure_foundation",
-      "name": "Attracting Call",
+      "name": "Attraction Signals",
       "sourceWord": "LURE",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -3199,7 +3199,7 @@
     },
     {
       "id": "ability_repel_foundation",
-      "name": "Repulsion Field",
+      "name": "Repulsion Fields",
       "sourceWord": "REPEL",
       "kind": "WORD_DERIVED",
       "path": "foundation",
@@ -3257,7 +3257,7 @@
     },
     {
       "id": "ability_veilwalker",
-      "name": "Veilwalker",
+      "name": "Shared Invisibility",
       "sourceWord": "HIDE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -3398,7 +3398,7 @@
     },
     {
       "id": "ability_harmonic_bond",
-      "name": "Harmonic Bond",
+      "name": "Harmonic Healing",
       "sourceWord": "RESONATE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -3504,7 +3504,7 @@
     },
     {
       "id": "ability_fracture_frequency",
-      "name": "Fracture Frequency",
+      "name": "Vibration Damage",
       "sourceWord": "RESONATE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -3613,7 +3613,7 @@
     },
     {
       "id": "ability_resonant_aegis",
-      "name": "Resonant Aegis",
+      "name": "Vibration Dampening",
       "sourceWord": "RESONATE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -3723,7 +3723,7 @@
     },
     {
       "id": "ability_oracle_lens",
-      "name": "Oracle Lens",
+      "name": "Life Detection",
       "sourceWord": "SENSE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -3824,7 +3824,7 @@
     },
     {
       "id": "ability_vital_siphon",
-      "name": "Vital Siphon",
+      "name": "Life Absorption",
       "sourceWord": "ABSORB",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -3929,7 +3929,7 @@
     },
     {
       "id": "ability_renewal_art",
-      "name": "Renewal Art",
+      "name": "Regenerative Healing",
       "sourceWord": "RESTORE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -4035,7 +4035,7 @@
     },
     {
       "id": "ability_bulwark_keeper",
-      "name": "Bulwark Keeper",
+      "name": "Group Protection",
       "sourceWord": "GUARD",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -4150,7 +4150,7 @@
     },
     {
       "id": "ability_motion_adept",
-      "name": "Motion Adept",
+      "name": "Movement Acceleration",
       "sourceWord": "HASTEN",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -4256,7 +4256,7 @@
     },
     {
       "id": "ability_mirror_weaver",
-      "name": "Mirror Weaver",
+      "name": "Reflective Shielding",
       "sourceWord": "REFLECT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -4359,7 +4359,7 @@
     },
     {
       "id": "ability_collector",
-      "name": "Collector",
+      "name": "Item Attraction",
       "sourceWord": "GATHER",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -4455,7 +4455,7 @@
     },
     {
       "id": "ability_living_form",
-      "name": "Living Form",
+      "name": "Physical Adaptation",
       "sourceWord": "SHAPE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -4566,7 +4566,7 @@
     },
     {
       "id": "ability_kindle_cinderhand",
-      "name": "Cinderhand",
+      "name": "Fire Projection",
       "sourceWord": "KINDLE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -4676,7 +4676,7 @@
     },
     {
       "id": "ability_kindle_hearth_warden",
-      "name": "Hearth Warden",
+      "name": "Thermal Protection",
       "sourceWord": "KINDLE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -4786,7 +4786,7 @@
     },
     {
       "id": "ability_breathe_tide_lungs",
-      "name": "Tide Lungs",
+      "name": "Underwater Breathing",
       "sourceWord": "BREATHE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -4899,7 +4899,7 @@
     },
     {
       "id": "ability_breathe_breath_of_renewal",
-      "name": "Breath of Renewal",
+      "name": "Restorative Breathing",
       "sourceWord": "BREATHE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -4997,7 +4997,7 @@
     },
     {
       "id": "ability_shelter_stone_haven",
-      "name": "Stone Haven",
+      "name": "Earth Armor",
       "sourceWord": "SHELTER",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -5100,7 +5100,7 @@
     },
     {
       "id": "ability_shelter_refuge_keeper",
-      "name": "Refuge Keeper",
+      "name": "Area Protection",
       "sourceWord": "SHELTER",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -5231,7 +5231,7 @@
     },
     {
       "id": "ability_propel_windrunner",
-      "name": "Windrunner",
+      "name": "Self Propulsion",
       "sourceWord": "PROPEL",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -5341,7 +5341,7 @@
     },
     {
       "id": "ability_propel_impulse_smith",
-      "name": "Impulse Smith",
+      "name": "Kinetic Projection",
       "sourceWord": "PROPEL",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -5443,7 +5443,7 @@
     },
     {
       "id": "ability_uncover_lantern_seeker",
-      "name": "Lantern Seeker",
+      "name": "Presence Mapping",
       "sourceWord": "UNCOVER",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -5544,7 +5544,7 @@
     },
     {
       "id": "ability_uncover_veil_reader",
-      "name": "Veil Reader",
+      "name": "Vision Restoration",
       "sourceWord": "UNCOVER",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -5651,7 +5651,7 @@
     },
     {
       "id": "ability_still_quiet_stance",
-      "name": "Quiet Stance",
+      "name": "Body Stabilization",
       "sourceWord": "STILL",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -5754,7 +5754,7 @@
     },
     {
       "id": "ability_still_motion_lock",
-      "name": "Motion Lock",
+      "name": "Movement Restriction",
       "sourceWord": "STILL",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -5859,7 +5859,7 @@
     },
     {
       "id": "ability_mend_field_medic",
-      "name": "Field Medic",
+      "name": "Group Healing",
       "sourceWord": "MEND",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -5965,7 +5965,7 @@
     },
     {
       "id": "ability_mend_self_repair",
-      "name": "Self Repair",
+      "name": "Self Healing",
       "sourceWord": "MEND",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -6068,7 +6068,7 @@
     },
     {
       "id": "ability_fortify_wallbearer",
-      "name": "Wallbearer",
+      "name": "Personal Reinforcement",
       "sourceWord": "FORTIFY",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -6170,7 +6170,7 @@
     },
     {
       "id": "ability_fortify_stronghold_keeper",
-      "name": "Stronghold Keeper",
+      "name": "Group Reinforcement",
       "sourceWord": "FORTIFY",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -6301,7 +6301,7 @@
     },
     {
       "id": "ability_weaken_blight_touch",
-      "name": "Blight Touch",
+      "name": "Strength Reduction",
       "sourceWord": "WEAKEN",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -6408,7 +6408,7 @@
     },
     {
       "id": "ability_weaken_exhaustion_artist",
-      "name": "Exhaustion Artist",
+      "name": "Fatigue Induction",
       "sourceWord": "WEAKEN",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -6515,7 +6515,7 @@
     },
     {
       "id": "ability_slow_frost_tactician",
-      "name": "Frost Tactician",
+      "name": "Movement Slowing",
       "sourceWord": "SLOW",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -6625,7 +6625,7 @@
     },
     {
       "id": "ability_slow_patient_defender",
-      "name": "Patient Defender",
+      "name": "Defensive Slowing",
       "sourceWord": "SLOW",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -6736,7 +6736,7 @@
     },
     {
       "id": "ability_hasten_rush_artisan",
-      "name": "Rush Artisan",
+      "name": "Work Acceleration",
       "sourceWord": "HASTEN",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -6843,7 +6843,7 @@
     },
     {
       "id": "ability_guide_wayfinder",
-      "name": "Wayfinder",
+      "name": "Travel Assistance",
       "sourceWord": "GUIDE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -6968,7 +6968,7 @@
     },
     {
       "id": "ability_guide_shepherd_of_battle",
-      "name": "Shepherd of Battle",
+      "name": "Target Guidance",
       "sourceWord": "GUIDE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -7073,7 +7073,7 @@
     },
     {
       "id": "ability_push_repulsive_fighter",
-      "name": "Repulsive Fighter",
+      "name": "Contact Repulsion",
       "sourceWord": "PUSH",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -7181,7 +7181,7 @@
     },
     {
       "id": "ability_push_pressure_keeper",
-      "name": "Pressure Keeper",
+      "name": "Pressure Projection",
       "sourceWord": "PUSH",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -7285,7 +7285,7 @@
     },
     {
       "id": "ability_pull_anchor_hook",
-      "name": "Anchor Hook",
+      "name": "Target Attraction",
       "sourceWord": "PULL",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -7388,7 +7388,7 @@
     },
     {
       "id": "ability_pull_gravitic_collector",
-      "name": "Gravitic Collector",
+      "name": "Object Attraction",
       "sourceWord": "PULL",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -7491,7 +7491,7 @@
     },
     {
       "id": "ability_lift_skywalker",
-      "name": "Skywalker",
+      "name": "Self Levitation",
       "sourceWord": "LIFT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -7597,7 +7597,7 @@
     },
     {
       "id": "ability_lift_suspension_field",
-      "name": "Suspension Field",
+      "name": "Target Suspension",
       "sourceWord": "LIFT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -7698,7 +7698,7 @@
     },
     {
       "id": "ability_bind_chainkeeper",
-      "name": "Chainkeeper",
+      "name": "Movement Binding",
       "sourceWord": "BIND",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -7805,7 +7805,7 @@
     },
     {
       "id": "ability_bind_anchor_guard",
-      "name": "Anchor Guard",
+      "name": "Defensive Anchoring",
       "sourceWord": "BIND",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -7909,7 +7909,7 @@
     },
     {
       "id": "ability_sever_riftblade",
-      "name": "Riftblade",
+      "name": "Cutting Projection",
       "sourceWord": "SEVER",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -8013,7 +8013,7 @@
     },
     {
       "id": "ability_sever_binding_breaker",
-      "name": "Binding Breaker",
+      "name": "Restraint Removal",
       "sourceWord": "SEVER",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -8118,7 +8118,7 @@
     },
     {
       "id": "ability_release_liberation_discipline",
-      "name": "Liberation Discipline",
+      "name": "Escape Mobility",
       "sourceWord": "RELEASE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -8217,7 +8217,7 @@
     },
     {
       "id": "ability_release_released_force",
-      "name": "Released Force",
+      "name": "Force Emission",
       "sourceWord": "RELEASE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -8325,7 +8325,7 @@
     },
     {
       "id": "ability_seal_protective_sigil",
-      "name": "Protective Sigil",
+      "name": "Protective Sealing",
       "sourceWord": "SEAL",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -8430,7 +8430,7 @@
     },
     {
       "id": "ability_seal_binding_seal",
-      "name": "Binding Seal",
+      "name": "Movement Sealing",
       "sourceWord": "SEAL",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -8537,7 +8537,7 @@
     },
     {
       "id": "ability_hide_hidden_trail",
-      "name": "Hidden Trail",
+      "name": "Stealth Movement",
       "sourceWord": "HIDE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -8651,7 +8651,7 @@
     },
     {
       "id": "ability_reveal_truthseeker",
-      "name": "Truthseeker",
+      "name": "Area Detection",
       "sourceWord": "REVEAL",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -8752,7 +8752,7 @@
     },
     {
       "id": "ability_reveal_clear_horizon",
-      "name": "Clear Horizon",
+      "name": "Enhanced Vision",
       "sourceWord": "REVEAL",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -8859,7 +8859,7 @@
     },
     {
       "id": "ability_sense_threat_reader",
-      "name": "Threat Reader",
+      "name": "Threat Detection",
       "sourceWord": "SENSE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -8966,7 +8966,7 @@
     },
     {
       "id": "ability_echo_echo_scout",
-      "name": "Echo Scout",
+      "name": "Echolocation",
       "sourceWord": "ECHO",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -9067,7 +9067,7 @@
     },
     {
       "id": "ability_echo_second_impact",
-      "name": "Second Impact",
+      "name": "Sonic Impact",
       "sourceWord": "ECHO",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -9176,7 +9176,7 @@
     },
     {
       "id": "ability_freeze_frost_binder",
-      "name": "Frost Binder",
+      "name": "Freezing Restraint",
       "sourceWord": "FREEZE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -9283,7 +9283,7 @@
     },
     {
       "id": "ability_freeze_glacier_shell",
-      "name": "Glacier Shell",
+      "name": "Ice Armor",
       "sourceWord": "FREEZE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -9385,7 +9385,7 @@
     },
     {
       "id": "ability_heat_heat_shaper",
-      "name": "Heat Shaper",
+      "name": "Heat Projection",
       "sourceWord": "HEAT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -9495,7 +9495,7 @@
     },
     {
       "id": "ability_heat_thermal_keeper",
-      "name": "Thermal Keeper",
+      "name": "Heat Resistance",
       "sourceWord": "HEAT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -9605,7 +9605,7 @@
     },
     {
       "id": "ability_cool_cold_tactician",
-      "name": "Cold Tactician",
+      "name": "Cold Projection",
       "sourceWord": "COOL",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -9711,7 +9711,7 @@
     },
     {
       "id": "ability_cool_cooling_shelter",
-      "name": "Cooling Shelter",
+      "name": "Cooling Protection",
       "sourceWord": "COOL",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -9819,7 +9819,7 @@
     },
     {
       "id": "ability_gather_gathering_guard",
-      "name": "Gathering Guard",
+      "name": "Protective Attraction",
       "sourceWord": "GATHER",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -9921,7 +9921,7 @@
     },
     {
       "id": "ability_shape_weapon_shaper",
-      "name": "Weapon Shaper",
+      "name": "Combat Shaping",
       "sourceWord": "SHAPE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -10025,7 +10025,7 @@
     },
     {
       "id": "ability_temper_forgebody",
-      "name": "Forgebody",
+      "name": "Skin Hardening",
       "sourceWord": "TEMPER",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -10132,7 +10132,7 @@
     },
     {
       "id": "ability_temper_heat_temperer",
-      "name": "Heat Temperer",
+      "name": "Thermal Tempering",
       "sourceWord": "TEMPER",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -10240,7 +10240,7 @@
     },
     {
       "id": "ability_grow_green_vitalist",
-      "name": "Green Vitalist",
+      "name": "Healing Growth",
       "sourceWord": "GROW",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -10345,7 +10345,7 @@
     },
     {
       "id": "ability_grow_thorn_keeper",
-      "name": "Thorn Keeper",
+      "name": "Thorn Projection",
       "sourceWord": "GROW",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -10455,7 +10455,7 @@
     },
     {
       "id": "ability_shrink_compact_vessel",
-      "name": "Compact Vessel",
+      "name": "Compact Movement",
       "sourceWord": "SHRINK",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -10559,7 +10559,7 @@
     },
     {
       "id": "ability_shrink_diminishing_hand",
-      "name": "Diminishing Hand",
+      "name": "Physical Reduction",
       "sourceWord": "SHRINK",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -10666,7 +10666,7 @@
     },
     {
       "id": "ability_endure_lasting_vessel",
-      "name": "Lasting Vessel",
+      "name": "Enhanced Durability",
       "sourceWord": "ENDURE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -10769,7 +10769,7 @@
     },
     {
       "id": "ability_endure_survivalist",
-      "name": "Survivalist",
+      "name": "Travel Endurance",
       "sourceWord": "ENDURE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -10876,7 +10876,7 @@
     },
     {
       "id": "ability_guard_counter_warden",
-      "name": "Counter Warden",
+      "name": "Counterattack Defense",
       "sourceWord": "GUARD",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -10983,7 +10983,7 @@
     },
     {
       "id": "ability_reflect_refraction_ward",
-      "name": "Refraction Ward",
+      "name": "Defensive Refraction",
       "sourceWord": "REFLECT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -11091,7 +11091,7 @@
     },
     {
       "id": "ability_absorb_impact_reservoir",
-      "name": "Impact Reservoir",
+      "name": "Impact Absorption",
       "sourceWord": "ABSORB",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -11194,7 +11194,7 @@
     },
     {
       "id": "ability_emit_radiant_lance",
-      "name": "Radiant Lance",
+      "name": "Light Projection",
       "sourceWord": "EMIT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -11298,7 +11298,7 @@
     },
     {
       "id": "ability_emit_emitter_guard",
-      "name": "Emitter Guard",
+      "name": "Defensive Light",
       "sourceWord": "EMIT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -11416,7 +11416,7 @@
     },
     {
       "id": "ability_disperse_wind_scattering",
-      "name": "Wind Scattering",
+      "name": "Wind Repulsion",
       "sourceWord": "DISPERSE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -11520,7 +11520,7 @@
     },
     {
       "id": "ability_disperse_cleansing_dispersion",
-      "name": "Cleansing Dispersion",
+      "name": "Dispersal Cleansing",
       "sourceWord": "DISPERSE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -11617,7 +11617,7 @@
     },
     {
       "id": "ability_purify_pure_vessel",
-      "name": "Pure Vessel",
+      "name": "Self Purification",
       "sourceWord": "PURIFY",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -11716,7 +11716,7 @@
     },
     {
       "id": "ability_purify_sanctified_circle",
-      "name": "Sanctified Circle",
+      "name": "Area Purification",
       "sourceWord": "PURIFY",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -11815,7 +11815,7 @@
     },
     {
       "id": "ability_corrode_acid_weaver",
-      "name": "Acid Weaver",
+      "name": "Corrosive Water",
       "sourceWord": "CORRODE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -11925,7 +11925,7 @@
     },
     {
       "id": "ability_corrode_erosion_hand",
-      "name": "Erosion Hand",
+      "name": "Physical Erosion",
       "sourceWord": "CORRODE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -12032,7 +12032,7 @@
     },
     {
       "id": "ability_split_twin_edge",
-      "name": "Twin Edge",
+      "name": "Cutting Attacks",
       "sourceWord": "SPLIT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -12135,7 +12135,7 @@
     },
     {
       "id": "ability_split_formation_breaker",
-      "name": "Formation Breaker",
+      "name": "Formation Disruption",
       "sourceWord": "SPLIT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -12243,7 +12243,7 @@
     },
     {
       "id": "ability_mark_trackers_seal",
-      "name": "Tracker's Seal",
+      "name": "Tracking Marks",
       "sourceWord": "MARK",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -12344,7 +12344,7 @@
     },
     {
       "id": "ability_mark_hunters_brand",
-      "name": "Hunter's Brand",
+      "name": "Pursuit Marking",
       "sourceWord": "MARK",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -12450,7 +12450,7 @@
     },
     {
       "id": "ability_restore_reserve_renewal",
-      "name": "Reserve Renewal",
+      "name": "Stamina Restoration",
       "sourceWord": "RESTORE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -12549,7 +12549,7 @@
     },
     {
       "id": "ability_disrupt_breaker_pulse",
-      "name": "Breaker Pulse",
+      "name": "Disruption Waves",
       "sourceWord": "DISRUPT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -12659,7 +12659,7 @@
     },
     {
       "id": "ability_disrupt_interrupting_hand",
-      "name": "Interrupting Hand",
+      "name": "Contact Disruption",
       "sourceWord": "DISRUPT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -12769,7 +12769,7 @@
     },
     {
       "id": "ability_silence_quiet_passage",
-      "name": "Quiet Passage",
+      "name": "Silent Movement",
       "sourceWord": "SILENCE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -12872,7 +12872,7 @@
     },
     {
       "id": "ability_silence_muted_pressure",
-      "name": "Muted Pressure",
+      "name": "Debilitation",
       "sourceWord": "SILENCE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -12979,7 +12979,7 @@
     },
     {
       "id": "ability_ward_warder",
-      "name": "Warder",
+      "name": "Protective Barriers",
       "sourceWord": "WARD",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -13090,7 +13090,7 @@
     },
     {
       "id": "ability_ward_deflection_seal",
-      "name": "Deflection Seal",
+      "name": "Repulsion Barriers",
       "sourceWord": "WARD",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -13195,7 +13195,7 @@
     },
     {
       "id": "ability_balance_poised_body",
-      "name": "Poised Body",
+      "name": "Posture Control",
       "sourceWord": "BALANCE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -13298,7 +13298,7 @@
     },
     {
       "id": "ability_balance_equalizer",
-      "name": "Equalizer",
+      "name": "Balance Disruption",
       "sourceWord": "BALANCE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -13405,7 +13405,7 @@
     },
     {
       "id": "ability_cushion_softfall",
-      "name": "Softfall",
+      "name": "Fall Dampening",
       "sourceWord": "CUSHION",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -13517,7 +13517,7 @@
     },
     {
       "id": "ability_cushion_impact_pad",
-      "name": "Impact Pad",
+      "name": "Impact Shielding",
       "sourceWord": "CUSHION",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -13640,7 +13640,7 @@
     },
     {
       "id": "ability_focus_precision_striker",
-      "name": "Precision Striker",
+      "name": "Precision Attacks",
       "sourceWord": "FOCUS",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -13739,7 +13739,7 @@
     },
     {
       "id": "ability_focus_clear_mind",
-      "name": "Clear Mind",
+      "name": "Mental Focus",
       "sourceWord": "FOCUS",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -13855,7 +13855,7 @@
     },
     {
       "id": "ability_nourish_vital_gardener",
-      "name": "Vital Gardener",
+      "name": "Group Recovery",
       "sourceWord": "NOURISH",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -13958,7 +13958,7 @@
     },
     {
       "id": "ability_nourish_sustaining_vessel",
-      "name": "Sustaining Vessel",
+      "name": "Self Sustenance",
       "sourceWord": "NOURISH",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -14059,7 +14059,7 @@
     },
     {
       "id": "ability_dissolve_solvent_hand",
-      "name": "Solvent Hand",
+      "name": "Cleansing Touch",
       "sourceWord": "DISSOLVE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -14155,7 +14155,7 @@
     },
     {
       "id": "ability_dissolve_cohesion_eroder",
-      "name": "Cohesion Eroder",
+      "name": "Cohesion Reduction",
       "sourceWord": "DISSOLVE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -14265,7 +14265,7 @@
     },
     {
       "id": "ability_pivot_agile_reversal",
-      "name": "Agile Reversal",
+      "name": "Evasive Movement",
       "sourceWord": "PIVOT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -14369,7 +14369,7 @@
     },
     {
       "id": "ability_pivot_redirecting_guard",
-      "name": "Redirecting Guard",
+      "name": "Force Redirection",
       "sourceWord": "PIVOT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -14478,7 +14478,7 @@
     },
     {
       "id": "ability_exhale_expulsion_fighter",
-      "name": "Expulsion Fighter",
+      "name": "Wind Breath",
       "sourceWord": "EXHALE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -14586,7 +14586,7 @@
     },
     {
       "id": "ability_exhale_purging_breath",
-      "name": "Purging Breath",
+      "name": "Cleansing Breath",
       "sourceWord": "EXHALE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -14682,7 +14682,7 @@
     },
     {
       "id": "ability_insulate_heat_guard",
-      "name": "Heat Guard",
+      "name": "Heat Insulation",
       "sourceWord": "INSULATE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -14807,7 +14807,7 @@
     },
     {
       "id": "ability_insulate_shock_insulator",
-      "name": "Shock Insulator",
+      "name": "Impact Insulation",
       "sourceWord": "INSULATE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -14910,7 +14910,7 @@
     },
     {
       "id": "ability_lure_beacon_caller",
-      "name": "Beacon Caller",
+      "name": "Beacon Marking",
       "sourceWord": "LURE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -15015,7 +15015,7 @@
     },
     {
       "id": "ability_lure_salvager",
-      "name": "Salvager",
+      "name": "Item Retrieval",
       "sourceWord": "LURE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -15110,7 +15110,7 @@
     },
     {
       "id": "ability_repel_distance_keeper",
-      "name": "Distance Keeper",
+      "name": "Area Repulsion",
       "sourceWord": "REPEL",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -15208,7 +15208,7 @@
     },
     {
       "id": "ability_repel_repelling_body",
-      "name": "Repelling Body",
+      "name": "Defensive Repulsion",
       "sourceWord": "REPEL",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -15317,7 +15317,7 @@
     },
     {
       "id": "ability_surge_surging_vessel",
-      "name": "Surging Vessel",
+      "name": "Physical Enhancement",
       "sourceWord": "SURGE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -15423,7 +15423,7 @@
     },
     {
       "id": "ability_surge_wave_surge",
-      "name": "Wave Surge",
+      "name": "Wave Projection",
       "sourceWord": "SURGE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -15536,7 +15536,7 @@
     },
     {
       "id": "ability_surge_vital_surge",
-      "name": "Vital Surge",
+      "name": "Vitality Recovery",
       "sourceWord": "SURGE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -15643,7 +15643,7 @@
     },
     {
       "id": "ability_roar_dread_roar",
-      "name": "Dread Roar",
+      "name": "Weakening Roar",
       "sourceWord": "ROAR",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -15749,7 +15749,7 @@
     },
     {
       "id": "ability_roar_thunder_voice",
-      "name": "Thunder Voice",
+      "name": "Sonic Projection",
       "sourceWord": "ROAR",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -15857,7 +15857,7 @@
     },
     {
       "id": "ability_roar_rally_voice",
-      "name": "Rally Voice",
+      "name": "Vocal Enhancement",
       "sourceWord": "ROAR",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -15988,7 +15988,7 @@
     },
     {
       "id": "ability_pierce_point_fighter",
-      "name": "Point Fighter",
+      "name": "Piercing Strikes",
       "sourceWord": "PIERCE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -16086,7 +16086,7 @@
     },
     {
       "id": "ability_pierce_gale_needle",
-      "name": "Gale Needle",
+      "name": "Wind Piercing",
       "sourceWord": "PIERCE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -16184,7 +16184,7 @@
     },
     {
       "id": "ability_pierce_far_seer",
-      "name": "Far Seer",
+      "name": "Long Range Detection",
       "sourceWord": "PIERCE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -16290,7 +16290,7 @@
     },
     {
       "id": "ability_thunder_storm_caller",
-      "name": "Storm Caller",
+      "name": "Lightning Projection",
       "sourceWord": "THUNDER",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -16393,7 +16393,7 @@
     },
     {
       "id": "ability_thunder_shock_runner",
-      "name": "Shock Runner",
+      "name": "Lightning Dash",
       "sourceWord": "THUNDER",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -16497,7 +16497,7 @@
     },
     {
       "id": "ability_thunder_thunder_guard",
-      "name": "Thunder Guard",
+      "name": "Electric Shielding",
       "sourceWord": "THUNDER",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -16604,7 +16604,7 @@
     },
     {
       "id": "ability_quake_groundbreaker",
-      "name": "Groundbreaker",
+      "name": "Seismic Impact",
       "sourceWord": "QUAKE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -16713,7 +16713,7 @@
     },
     {
       "id": "ability_quake_tremor_weaver",
-      "name": "Tremor Weaver",
+      "name": "Tremor Projection",
       "sourceWord": "QUAKE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -16827,7 +16827,7 @@
     },
     {
       "id": "ability_quake_grounded_shield",
-      "name": "Grounded Shield",
+      "name": "Grounded Defense",
       "sourceWord": "QUAKE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -16931,7 +16931,7 @@
     },
     {
       "id": "ability_bloom_blossom_healer",
-      "name": "Blossom Healer",
+      "name": "Floral Healing",
       "sourceWord": "BLOOM",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -17038,7 +17038,7 @@
     },
     {
       "id": "ability_bloom_briar_blossom",
-      "name": "Briar Blossom",
+      "name": "Briar Projection",
       "sourceWord": "BLOOM",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -17148,7 +17148,7 @@
     },
     {
       "id": "ability_bloom_flourishing_body",
-      "name": "Flourishing Body",
+      "name": "Regenerative Growth",
       "sourceWord": "BLOOM",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -17251,7 +17251,7 @@
     },
     {
       "id": "ability_glide_wind_glider",
-      "name": "Wind Glider",
+      "name": "Gliding",
       "sourceWord": "GLIDE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -17362,7 +17362,7 @@
     },
     {
       "id": "ability_glide_sky_guide",
-      "name": "Sky Guide",
+      "name": "Shared Gliding",
       "sourceWord": "GLIDE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -17493,7 +17493,7 @@
     },
     {
       "id": "ability_glide_skirmish_glider",
-      "name": "Skirmish Glider",
+      "name": "Evasive Gliding",
       "sourceWord": "GLIDE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -17597,7 +17597,7 @@
     },
     {
       "id": "ability_hunt_trail_hunter",
-      "name": "Trail Hunter",
+      "name": "Pursuit Tracking",
       "sourceWord": "HUNT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -17703,7 +17703,7 @@
     },
     {
       "id": "ability_hunt_predator_hand",
-      "name": "Predator Hand",
+      "name": "Predatory Strikes",
       "sourceWord": "HUNT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -17813,7 +17813,7 @@
     },
     {
       "id": "ability_hunt_night_tracker",
-      "name": "Night Tracker",
+      "name": "Night Detection",
       "sourceWord": "HUNT",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -17914,7 +17914,7 @@
     },
     {
       "id": "ability_radiate_luminous_force",
-      "name": "Luminous Force",
+      "name": "Radiant Projection",
       "sourceWord": "RADIATE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -18018,7 +18018,7 @@
     },
     {
       "id": "ability_radiate_light_herald",
-      "name": "Light Herald",
+      "name": "Illuminated Vision",
       "sourceWord": "RADIATE",
       "kind": "WORD_DERIVED",
       "path": "specialization",
@@ -18125,7 +18125,7 @@
     },
     {
       "id": "ability_radiate_healing_radiance",
-      "name": "Healing Radiance",
+      "name": "Radiant Healing",
       "sourceWord": "RADIATE",
       "kind": "WORD_DERIVED",
       "path": "specialization",

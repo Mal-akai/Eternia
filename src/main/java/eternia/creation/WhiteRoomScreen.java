@@ -1,7 +1,6 @@
 package eternia.creation;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -9,13 +8,11 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
-/**
- * The White Room (canon: an all-white space, a bottomless water surface, a ripple spreading from where you stand, the
- * silhouette of a man opposite). Original minimal scene; a full 3D room comes later. Five steps: arrival, race,
- * wish of power, wish of the past, confirmation. Esc does not close it: the soul must choose.
- */
+/** White Room wishes. Only the final seal commits a character. */
 public final class WhiteRoomScreen extends Screen {
-    static final int INK = 0xff2a2f36, SOFT = 0xff7d8792, GOLD = 0xffc89b3c, CARD = 0xd8f7f8fa, EDGE = 0xffcfd5dc, PICK = 0xe0e9dcc0;
+    static final int INK = 0xff152737, SOFT = 0xff486071, GOLD = 0xffffda8b, SEA = 0xff146664;
+    int scroll, limit;
+    boolean waiting;
     CreationOpen data;
     final boolean preview;
     int stage, power = -1, past = -1;
@@ -26,7 +23,14 @@ public final class WhiteRoomScreen extends Screen {
         this.data = data; this.preview = preview; this.stage = stage;
     }
 
-    void update(CreationOpen next) { data = next; power = -1; }
+    void update(CreationOpen next) {
+        waiting = false;
+        if (data.equals(next)) return;
+        data = next;
+        power = -1;
+        scroll = 0;
+        if (stage > 2) stage = 2;
+    }
 
     @Override public boolean shouldCloseOnEsc() { return true; }
     @Override public boolean isPauseScreen() { return false; }
@@ -46,34 +50,6 @@ public final class WhiteRoomScreen extends Screen {
         silhouette(g, width / 2, horizon);
         stages(g, mx, my);
         super.extractRenderState(g, mx, my, dt);
-    }
-
-    void stages(GuiGraphicsExtractor g, int mx, int my) {
-        switch (stage) {
-            case 0 -> text(g, "The man made of shadow looks at you. Every step you took here sent a ripple to the edge of everything.",
-                "\"You are awake. Before you go, you may ask for three things.\"  (Press Esc to walk away; come back to continue.)", "Continue");
-            case 1 -> { title(g, "The First Wish: what you are");
-                cards(g, mx, my, List.of("Human"), List.of("Adaptable, with no limit to what you can become. The only path open in this age."), 0);
-                button(g, mx, my, "Continue", true); }
-            case 2 -> { title(g, "The Second Wish: a gift of power");
-                sub(g, "Something in your soul answers. Choose one of its powers. Systemus will teach you its first form.");
-                cards(g, mx, my, data.names(), data.descriptions(), power);
-                if (data.rerollsLeft() > 0) smallButton(g, mx, my, width / 2 - 140, height - 30, "Ask again (" + data.rerollsLeft() + " left)");
-                button(g, mx, my, "Continue", power >= 0); }
-            case 3 -> { title(g, "The Third Wish: who you were");
-                sub(g, "What did you spend your life getting good at?");
-                var bg = Creation.BACKGROUNDS;
-                cards(g, mx, my, bg.stream().map(Creation.Background::name).toList(), bg.stream().map(Creation.Background::story).toList(), past);
-                button(g, mx, my, "Continue", past >= 0); }
-            default -> {
-                title(g, "Your wishes");
-                String gift = power >= 0 && power < data.names().size() ? data.names().get(power) : "?";
-                String bg = past >= 0 ? Creation.BACKGROUNDS.get(past).name() : "?";
-                g.centeredText(font, "Human  ·  " + bg + "  ·  the gift of " + gift, width / 2, height / 2 - 20, INK);
-                g.centeredText(font, "The shadow nods. \"Then go. Grow. Systemus will watch over you until you no longer need it.\"", width / 2, height / 2, SOFT);
-                button(g, mx, my, "Enter the world", true);
-            }
-        }
     }
 
     static int mix(int a, int b, int t) {
@@ -107,93 +83,153 @@ public final class WhiteRoomScreen extends Screen {
         g.fill(cx - 7, base, cx + 7, base + 1, 0x60181b20);                                                                          // reflection
     }
 
-    void title(GuiGraphicsExtractor g, String s) { g.centeredText(font, s, width / 2, 26, INK); }
+    int panelW() { return Math.min(480, width - 16); }
+    int left() { return (width - panelW()) / 2; }
+    int top() { return Math.max(8, (height - 248) / 2); }
+    int bottom() { return height - top(); }
+    int split() { return left() + Math.min(174, panelW() * 42 / 100); }
+    int count() { return stage == 2 ? data.names().size() : Creation.BACKGROUNDS.size(); }
+    int rowH() { return Math.min(36, (bottom() - top() - 68) / Math.max(1, count())); }
+    int rowY(int i) { return top() + 35 + i * rowH(); }
+    int selected() { return stage == 2 ? power : past; }
+    boolean choosing() { return stage == 2 || stage == 3; }
+    boolean ready() { return !waiting && (!choosing() || selected() >= 0); }
 
-    /** A centred subtitle that wraps on narrow screens. */
-    void sub(GuiGraphicsExtractor g, String s) {
-        var lines = font.split(Component.literal(s), Math.max(100, width - 40));
-        int y = 40;
-        for (var line : lines) { g.centeredText(font, line, width / 2, y, SOFT); y += 10; }
+    static boolean inside(double x, double y, int l, int t, int w, int h) {
+        return x >= l && x < l + w && y >= t && y < t + h;
     }
 
-    void text(GuiGraphicsExtractor g, String a, String b, String button) {
-        int w = Math.min(320, width - 40), x = (width - w) / 2;
-        int y = g.textWithWordWrap(font, Component.literal(a), x, 30, w, INK, false) + 6;
-        g.textWithWordWrap(font, Component.literal(b), x, y, w, SOFT, false);
-        button(g, -1, -1, button, true);
-    }
-
-    // Cards: a row of equal boxes across the middle of the screen.
-    int cardW(int n) { return Math.min(130, (width - 40 - (n - 1) * 8) / Math.max(1, n)); }
-    int cardX(int n, int i) { int w = cardW(n); return (width - (n * w + (n - 1) * 8)) / 2 + i * (w + 8); }
-    int cardY() { return 64; }
-    int cardH() { return Math.min(110, height - 120); }
-
-    void cards(GuiGraphicsExtractor g, int mx, int my, List<String> names, List<String> descs, int picked) {
-        int n = names.size(), w = cardW(n), h = cardH();
-        for (int i = 0; i < n; i++) {
-            int x = cardX(n, i), y = cardY();
-            boolean hover = mx >= x && mx < x + w && my >= y && my < y + h;
-            g.fill(x, y, x + w, y + h, i == picked ? PICK : CARD);
-            g.outline(x, y, w, h, i == picked ? GOLD : hover ? SOFT : EDGE);
-            g.centeredText(font, names.get(i), x + w / 2, y + 6, i == picked ? GOLD : INK);
-            g.textWithWordWrap(font, Component.literal(i < descs.size() ? descs.get(i) : ""), x + 5, y + 20, w - 10, SOFT, false);
+    String kit(Creation.Background bg) {
+        var items = new java.util.ArrayList<String>();
+        for (String spec : bg.items()) {
+            String[] parts = spec.substring(spec.indexOf(':') + 1).split("\\*");
+            items.add((parts.length > 1 ? parts[1] + "x " : "") + parts[0].replace('_', ' '));
         }
+        return bg.story() + "\n\n" + String.join(", ", items);
     }
 
-    int buttonX() { return width / 2 + 10; }
-    int buttonY() { return height - 30; }
-    static final int BW = 130, BH = 18;
-
-    void button(GuiGraphicsExtractor g, int mx, int my, String s, boolean enabled) {
-        int x = stage == 0 || stage == 4 ? width / 2 - BW / 2 : buttonX(), y = buttonY();
-        boolean hover = enabled && mx >= x && mx < x + BW && my >= y && my < y + BH;
-        g.fill(x, y, x + BW, y + BH, enabled ? (hover ? 0xffefe3c6 : CARD) : 0xffe9ecef);
-        g.outline(x, y, BW, BH, enabled ? GOLD : EDGE);
-        g.centeredText(font, s, x + BW / 2, y + 5, enabled ? INK : 0xffaab2ba);
+    String details() {
+        return switch (stage) {
+            case 0 -> "A ripple crosses the water. The figure opposite you speaks.\n\n"
+                + "\"Before you leave, ask me for three things. A body, a gift, and a memory to carry into Eternia.\"\n\n"
+                + "Esc to leave. Return to continue.";
+            case 1 -> "Human\n\n\"Your first breath will be human. What you become after that is yours to decide.\"\n\n"
+                + "Human is the only body available in this age. Your gift and past life are still yours to choose.";
+            case 2 -> power < 0 ? "Choose a gift to inspect its first technique and what you can unlock.\n\n"
+                + "Successful casts build mastery. Rerolling replaces all offers and changes your hidden Word."
+                : data.descriptions().get(power);
+            case 3 -> past < 0 ? "Choose a memory to see your starting training, equipment and books."
+                : kit(Creation.BACKGROUNDS.get(past));
+            default -> "Human   /   " + Creation.BACKGROUNDS.get(past).name() + "\n\n" + data.names().get(power)
+                + "\n" + data.descriptions().get(power).split("\n\n", 2)[0] + "\n\n"
+                + kit(Creation.BACKGROUNDS.get(past)) + "\n\nSeal your wishes to enter Eternia.";
+        };
     }
 
-    void smallButton(GuiGraphicsExtractor g, int mx, int my, int x, int y, String s) {
-        boolean hover = mx >= x && mx < x + BW && my >= y && my < y + BH;
-        g.fill(x, y, x + BW, y + BH, hover ? 0xffe7edf3 : CARD);
-        g.outline(x, y, BW, BH, SOFT);
-        g.centeredText(font, s, x + BW / 2, y + 5, SOFT);
-    }
-
-    // ---- Input ----
-    @Override public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
-        if (e.button() != InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(e, doubleClick);
-        double x = e.x(), y = e.y();
-        int bx = stage == 0 || stage == 4 ? width / 2 - BW / 2 : buttonX(), by = buttonY();
-        boolean onButton = x >= bx && x < bx + BW && y >= by && y < by + BH;
-        switch (stage) {
-            case 0, 1 -> { if (onButton) stage++; }
-            case 2 -> {
-                int n = data.names().size(), pick = card(n, x, y);
-                if (pick >= 0) power = pick;
-                else if (data.rerollsLeft() > 0 && x >= width / 2 - 140 && x < width / 2 - 140 + BW && y >= by && y < by + BH) {
-                    if (!preview) ClientPacketDistributor.sendToServer(new CreationChoice(CreationChoice.REROLL, 0, ""));
-                } else if (onButton && power >= 0) stage++;
-            }
-            case 3 -> {
-                int pick = card(Creation.BACKGROUNDS.size(), x, y);
-                if (pick >= 0) past = pick; else if (onButton && past >= 0) stage++;
-            }
-            default -> {
-                if (onButton) {
-                    if (!preview) { ClientPacketDistributor.sendToServer(new CreationChoice(CreationChoice.CONFIRM, power, Creation.BACKGROUNDS.get(past).id())); confirmedAt = System.currentTimeMillis(); }
-                    Minecraft.getInstance().gui.setScreen(null);
+    void stages(GuiGraphicsExtractor g, int mx, int my) {
+        int l = left(), r = l + panelW(), t = top(), b = bottom();
+        int head = t + 28;
+        String title = switch (stage) {
+            case 0 -> "T H E   W H I T E   R O O M";
+            case 1 -> "I    /    A body for your soul";
+            case 2 -> "II    /    A gift from Systemus";
+            case 3 -> "III    /    A life remembered";
+            default -> "Seal your three wishes";
+        };
+        g.fill(l + 3, t + 4, r + 3, b + 4, 0x40223648);
+        g.fill(l, t, r, b, 0xf7f3f8f8);
+        g.fill(l, t, r, head, INK);
+        g.fill(l, head, r, head + 1, 0xffbf9550);
+        g.text(font, title, l + 30, t + 10, GOLD, false);
+        // Three points for the wishes, with a teal jewel below each completed wish.
+        for (int i = 0; i < 3; i++) {
+            int cx = l + 9 + 5 * i;
+            g.fill(cx, t + (i == 1 ? 6 : 9), cx + 3, t + 16, GOLD);
+            if (stage > i + 1) g.fill(cx, t + 18, cx + 3, t + 21, 0xff7de1cd);
+        }
+        g.fill(l + 9, t + 13, l + 22, t + 16, GOLD);
+        if (panelW() > 360) g.text(font, "E T E R N I A", r - 76, t + 10, 0xffb1d7d1, false);
+        int x = l + 13;
+        if (choosing()) {
+            x = split() + 10;
+            g.fill(l, head + 1, split(), b - 30, 0xffdae8e9);
+            for (int i = 0; i < count(); i++) {
+                int y = rowY(i), w = split() - l - 10, h = rowH() - 2;
+                boolean active = selected() == i;
+                boolean hover = inside(mx, my, l + 5, y, w, h);
+                g.fill(l + 5, y, l + 5 + w, y + h, active ? INK : hover ? 0xffffffff : 0xffedf5f5);
+                if (active) g.fill(l + 5, y, l + 8, y + h, GOLD);
+                String name = stage == 2 ? data.names().get(i) : Creation.BACKGROUNDS.get(i).name();
+                var rows = font.split(Component.literal(name), w - 12);
+                int yy = y + (h - rows.size() * 9) / 2;
+                for (var row : rows) {
+                    g.text(font, row, l + 11, yy, active ? GOLD : INK, false);
+                    yy += 9;
                 }
             }
         }
+        int y = head + 10, room = (b - 34 - y) / 11;
+        var lines = font.split(Component.literal(details()), r - x - 15);
+        limit = Math.max(0, lines.size() - room);
+        scroll = Math.clamp(scroll, 0, limit);
+        for (int i = scroll; i < Math.min(lines.size(), scroll + room); i++) {
+            g.text(font, lines.get(i), x, y, i == 0 ? SEA : INK, false);
+            y += 11;
+        }
+        if (limit > 0) {
+            int track = room * 11, thumb = Math.max(8, track * room / lines.size());
+            int start = head + 9 + scroll * (track - thumb) / limit;
+            g.fill(r - 7, head + 9, r - 5, head + 9 + track, 0xffc1d5d5);
+            g.fill(r - 7, start, r - 5, start + thumb, SEA);
+        }
+        g.fill(l, b - 30, r, b, 0xffe1ebef);
+        if (stage > 0) button(g, mx, my, l + 5, 52, "Back", !waiting);
+        if (stage == 2 && !preview && data.rerollsLeft() > 0)
+            button(g, mx, my, l + 61, 104, "Reroll (" + data.rerollsLeft() + " left)", !waiting);
+        button(g, mx, my, r - 112, 107, stage == 4 ? "Enter Eternia" : stage == 0 ? "Listen" : "Continue", ready());
+    }
+
+    void button(GuiGraphicsExtractor g, int mx, int my, int x, int w, String label, boolean enabled) {
+        int y = bottom() - 24;
+        boolean hover = enabled && inside(mx, my, x, y, w, 18);
+        g.fill(x, y, x + w, y + 18, !enabled ? 0xffcddbdd : hover ? SEA : INK);
+        g.text(font, label, x + (w - font.width(label)) / 2, y + 5, enabled ? GOLD : SOFT, false);
+    }
+
+    @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
+        scroll = Math.clamp(scroll - (int)Math.signum(dy) * 3, 0, limit);
         return true;
     }
 
-    int card(int n, double x, double y) {
-        for (int i = 0; i < n; i++) { int cx = cardX(n, i); if (x >= cx && x < cx + cardW(n) && y >= cardY() && y < cardY() + cardH()) return i; }
-        return -1;
+    @Override public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
+        if (e.button() != InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(e, doubleClick);
+        if (waiting || doubleClick) return true;
+        double x = e.x(), y = e.y();
+        int l = left(), by = bottom() - 24;
+        if (choosing()) for (int i = 0; i < count(); i++) {
+            if (inside(x, y, l + 5, rowY(i), split() - l - 10, rowH() - 2)) {
+                if (stage == 2) power = i; else past = i;
+                scroll = 0;
+                return true;
+            }
+        }
+        if (stage > 0 && inside(x, y, l + 5, by, 52, 18)) stage--;
+        else if (stage == 2 && !preview && data.rerollsLeft() > 0 && inside(x, y, l + 61, by, 104, 18)) {
+            waiting = true;
+            ClientPacketDistributor.sendToServer(new CreationChoice(CreationChoice.REROLL, 0, ""));
+        } else if (ready() && inside(x, y, l + panelW() - 112, by, 107, 18)) {
+            if (stage < 4) stage++;
+            else {
+                if (!preview) {
+                    ClientPacketDistributor.sendToServer(new CreationChoice(CreationChoice.CONFIRM, power, Creation.BACKGROUNDS.get(past).id()));
+                    confirmedAt = System.currentTimeMillis();
+                }
+                Minecraft.getInstance().gui.setScreen(null);
+            }
+        }
+        scroll = 0;
+        return true;
     }
-
     static long confirmedAt;
 
     /** Client entry: open the wishes, or refresh them after a reroll. Ignores a stray open just after confirming. */
@@ -206,8 +242,9 @@ public final class WhiteRoomScreen extends Screen {
 
     /** Launch-test preview (no messages to the server). */
     public static void preview(int stage, int power, int past) {
-        var s = new WhiteRoomScreen(new CreationOpen(List.of("Shove", "Recoil", "Crushing Force"),
-            List.of("Shove whatever you look at far away.", "Push yourself away from where you look, fast.", "Press every foe around you into the ground."), 2), true, stage);
+        var gifts = eternia.progress.Packages.ALL.values().stream().filter(p -> p.word().equals("RESONATE")).toList();
+        var s = new WhiteRoomScreen(new CreationOpen(gifts.stream().map(eternia.progress.Packages.Pack::name).toList(),
+            gifts.stream().map(eternia.progress.Packages::preview).toList(), 2), true, stage);
         s.power = power; s.past = past;
         Minecraft.getInstance().gui.setScreen(s);
     }
