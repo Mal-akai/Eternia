@@ -1,9 +1,1 @@
-{
-  "parent": "eternia_dungeons:item/dungeon_key_crown",
-  "textures": {
-    "metal": "eternia_dungeons:item/keys/rare_lush_grotto_metal",
-    "accent": "eternia_dungeons:item/keys/rare_lush_grotto_accent",
-    "gem": "eternia_dungeons:item/keys/rare_lush_grotto_gem",
-    "particle": "eternia_dungeons:item/keys/rare_lush_grotto_metal"
-  }
-}
+{"parent":"eternia_dungeons:item/bow_lush_grotto","textures":{"metal":"eternia_dungeons:item/keys/rare_lush_grotto_metal","accent":"eternia_dungeons:item/keys/rare_lush_grotto_accent","gem":"eternia_dungeons:item/keys/rare_lush_grotto_gem","particle":"eternia_dungeons:item/keys/rare_lush_grotto_metal"}}
