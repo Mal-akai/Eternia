@@ -30,14 +30,18 @@ public final class Creation {
     /** Backgrounds: id, the stat it trained (Body index), the skill book it brings ("" none). PROVISIONAL kits. */
     public record Background(String id, String name, String story, int stat, String book, List<String> items) {}
     public static final List<Background> BACKGROUNDS = List.of(
-        new Background("warrior", "Warrior", "You lived by the blade: trained arms, a sword and armour.", 2, "technique_driving_blow",
+        new Background("warrior", "Avalon Guard", "You held the gates of Avalon.\n+0.5 melee damage\nDriving Blow skill book", 2, "technique_driving_blow",
             List.of("minecraft:iron_sword", "minecraft:shield", "minecraft:leather_helmet", "minecraft:leather_chestplate", "minecraft:leather_leggings", "minecraft:leather_boots", "minecraft:bread*8")),
-        new Background("explorer", "Explorer", "You lived on the road: quick legs and what a traveller carries.", 0, "dash",
+        new Background("explorer", "Dragon Scout", "You mapped the flight paths of dragons.\n+5% speed and +0.5 evasion\nPassing Step skill book", 0, "dash",
             List.of("minecraft:cooked_beef*12", "minecraft:map", "minecraft:compass", "minecraft:oak_boat", "minecraft:torch*24", "minecraft:white_bed", "minecraft:spyglass")),
-        new Background("crafter", "Crafter", "You lived by your hands: a worker's grip and a head start on building.", 5, "",
+        new Background("crafter", "Avalon Mason", "You laid the first stones of Avalon.\n+5% mining speed", 5, "",
             List.of("minecraft:stone_pickaxe", "minecraft:stone_axe", "minecraft:stone_shovel", "minecraft:crafting_table", "minecraft:furnace", "minecraft:oak_log*32", "minecraft:iron_ingot*8", "minecraft:bread*6")),
-        new Background("scholar", "Scholar", "You lived among books: a sharper sense for Tao, rune ink and lessons to learn.", 6, "magic_sense",
-            List.of("eternia_artisans:magic_ink*2", "minecraft:paper*16", "minecraft:writable_book", "minecraft:lantern", "minecraft:bread*8")));
+        new Background("scholar", "Rune Scribe", "You traced the flow of Tao in ink.\n+1 Tao intake per second\nMagic Sense skill book", 6, "magic_sense",
+            List.of("eternia_artisans:magic_ink*2", "minecraft:paper*16", "minecraft:writable_book", "minecraft:lantern", "minecraft:bread*8")),
+        new Background("warden", "Sun Warden", "You stood watch beneath the artificial sun.\n+1 armor", 3, "",
+            List.of("minecraft:shield", "minecraft:iron_chestplate", "minecraft:lantern", "minecraft:bread*8")),
+        new Background("climber", "Wyrm Climber", "You scaled the cliffs beneath a dragon nest.\n+0.04 jump strength and +0.5 safe fall distance", 1, "",
+            List.of("minecraft:water_bucket", "minecraft:ladder*32", "minecraft:leather_boots", "minecraft:bread*8")));
 
     private static final Set<UUID> OPEN = new HashSet<>();
 
@@ -66,7 +70,7 @@ public final class Creation {
 
     public static void open(ServerPlayer p) {
         var names = new ArrayList<String>(); var desc = new ArrayList<String>();
-        for (var pk : eternia.progress.Packages.offers(p)) { names.add(pk.name()); desc.add(pk.description()); }
+        for (var pk : eternia.progress.Packages.offers(p)) { names.add(pk.name()); desc.add(eternia.progress.Packages.preview(pk)); }
         PacketDistributor.sendToPlayer(p, new CreationOpen(names, desc, rerollsLeft(p)));
     }
 
