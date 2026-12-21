@@ -115,10 +115,11 @@ public final class SmokeClient {
             case 25 -> log(mc, "20-quantum-rain-charge");
             case 26 -> log(mc, "21-quantum-rain-waves");
             case 27 -> log(mc, "22-quantum-rain-late");
-            case 28 -> { op(mc, "eternia_profile exit"); op(mc, "eternia_profile enter origin_ketsu");
+            case 28 -> { mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT); op(mc, "eternia_profile exit"); op(mc, "eternia_profile enter origin_ketsu");
                          op(mc, "summon minecraft:husk ^ ^ ^6 {NoAI:1b,Tags:[\"eternia_cast_dummy\"]}"); }
             case 29 -> { op(mc, "eternia_profile cast legend_origin_ketsu_break_strike"); log(mc, "23-ketsu-punch"); }
-            case 30 -> { log(mc, "24-ketsu-after"); LOG.info("Eternia smoke: cast pose model hook {}", eternia.vfx.CastPoseClient.applied ? "ran" : "did NOT run"); op(mc, "eternia_profile exit"); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            case 31 -> { op(mc, "eternia_profile enter maho"); op(mc, "eternia_profile cast legend_maho_quantum_rain"); log(mc, "25-pose-spread"); }
+            case 30 -> { log(mc, "24-ketsu-after"); LOG.info("Eternia smoke: cast pose model hook {}", eternia.vfx.CastPoseClient.applied ? "ran" : "did NOT run"); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); op(mc, "eternia_profile exit"); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }
