@@ -19,6 +19,18 @@ public final class SmokeClient {
     private static int ticks = -1, step;
     private static final int SCALE = 2, GW = 427, GH = 240;
 
+    /** Moves the test player into the White Room through the integrated server (the test has no operator rights). */
+    static void whiteRoom(Minecraft mc, double x, double y, double z, float yaw, float pitch) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) { LOG.info("Eternia smoke: no integrated server for the White Room shots"); return; }
+        var id = mc.player.getUUID();
+        server.execute(() -> {
+            var p = server.getPlayerList().getPlayer(id);
+            var room = server.getLevel(eternia.creation.WhiteRoom.DIMENSION);
+            if (p != null && room != null) p.teleportTo(room, x, y, z, java.util.Set.of(), yaw, pitch, false);
+        });
+    }
+
     public static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
@@ -66,14 +78,14 @@ public final class SmokeClient {
             case 12 -> { section(mc, eternia.codex.Codex.GUIDE); log(mc, "12-guide"); }
             case 13 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
             case 14 -> { key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
-            case 15 -> { key(mc, InputConstants.KEY_ESCAPE); mc.player.connection.sendCommand("execute in eternia:white_room run tp @s 0.5 -62 0.5 0 -8"); }
+            case 15 -> { key(mc, InputConstants.KEY_ESCAPE); whiteRoom(mc, 0.5, -62, 0.5, 0f, -8f); }
             // The White Room as the player sees it (sky, lake, The One): screenshots for visual review.
             case 16 -> log(mc, "15-white-room");
-            case 17 -> { mc.player.connection.sendCommand("execute in eternia:white_room run tp @s 6.5 -62 8.5 25 -28"); }
+            case 17 -> { whiteRoom(mc, 6.5, -62, 8.5, 25f, -28f); }
             case 18 -> log(mc, "16-the-one-close");
-            case 19 -> { mc.player.connection.sendCommand("execute in eternia:white_room run tp @s -14.5 -62 10.5 -60 -10"); }
+            case 19 -> { whiteRoom(mc, -14.5, -62, 10.5, -60f, -10f); }
             case 20 -> log(mc, "17-the-one-side");
-            case 21 -> { mc.player.connection.sendCommand("execute in eternia:white_room run tp @s 0.5 -62 0.5 180 50"); }
+            case 21 -> { whiteRoom(mc, 0.5, -62, 0.5, 180f, 50f); }
             case 22 -> { log(mc, "18-lake"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
