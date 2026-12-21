@@ -76,6 +76,8 @@ public class SpellFx extends Entity {
 
     @Override public boolean hurtServer(ServerLevel level, DamageSource source, float amount) { return false; }
     @Override public boolean isPickable() { return false; }
+    /** Effects are tiny entities but draw huge shapes (skies, giants, pillars): draw them from far away too. */
+    @Override public boolean shouldRenderAtSqrDistance(double distanceSqr) { return distanceSqr < 256 * 256; }
     @Override public boolean isPushable() { return false; }
     @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) { }
     @Override protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) { }
