@@ -385,3 +385,15 @@ Actions run 50536640567 compiled V0.10.2 but both smoke jobs failed before world
 # Native Sacred Relics first content batch (branch aristotle/sacred-relics, 19 Dec 2026)
 
 Author: Aristotle. Six public-domain mythological relic names retained from the legacy inventory, with original models/icons, physical attack-speed/reach/sweep profiles, capped Balmung Dragonkind and Durandal armored-target damage bonuses. Two craft components, eight native metallurgy recipes and tested-format recipe unlocks, separate Sacred Relics tab. No imported assets or Tensura, no soulbinding/unique engravings yet. All stats, material quantities and art are provisional. Offline validation: registry/recipe/model/texture references, acyclic recipe graph, JSON syntax. CI 26.3 compile + launch and human crafting/combat test pending. See docs/SACRED_RELICS_NATIVE.md.
+
+## 2026-12-20 • Dragonkind, Dungeons and Artisans texture pass
+
+Aristotle for Noxys. Original sprites and materials in the eternia, eternia_dragonkind, eternia_dungeons and eternia_artisans asset folders. Includes 421 inventory icons, 12 dragon skins, themed key bows, key materials, animated portals, ore, workshop gear and nine cut grades across seven tiers. Existing held models, worn equipment, rig geometry, timing, data dispatch and gameplay stay intact. Excalibur served as a style reference only.
+
+The generated resources are checked in. Normal builds need no new dependencies. To regenerate, install pngjs 7 for Node and Pillow for Python 3, then run these commands from the repository root after the older gear and dragon generators.
+
+    node tools/eternia_art.cjs
+    node tools/verify_eternia_art.cjs
+    python3 -B tools/validate_dragon_models.py
+
+All three ran locally. Repeating generation produced identical files. Check small inventory slots, held gear, upper and lower portal alignment, key orientation and dragon movement in the client before merging.
