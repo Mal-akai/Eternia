@@ -1,3 +1,14 @@
+# Public repo, White Room fixes, art style guide (branch claude/progression)
+
+Author: Claude, 20 Dec 2026.
+
+- **Eternia is public** (new repository, history cleaned of personal information; the old one is a private archive). Build numbers continue above build-237 (now run number + 300).
+- **White Room:** rendered effects now draw from up to 256 blocks (they were skipped beyond ~13 blocks, which hid The One); one sky and one One only; the sky dome follows the viewer so low render distances don't fog it; The One is slender, brighter, with a violet edge light and star eyes. The client test now screenshots the room.
+- **Build fix:** the ability icon table (about 1,000 entries in one `Map.ofEntries`) made javac take minutes and the launch tests time out; it is now a parsed text table. Keep big data tables out of single Java expressions.
+- **CI:** Gradle cache writable on every branch; longer cold server start.
+- **Art style guide** (`docs/ART_STYLE.md`): match GOD's Excalibur + Fresh Animations packs (study only; Excalibur is no-derivatives).
+- Merged Aristotle's original sound bank, complete package icon atlas and public README/contributing docs.
+
 # Merged Aristotle's ability overhaul + impact frames (branch claude/progression)
 
 Author: Claude, from GOD/Noxys (20 Dec 2026): "include it all"; "anime effects ... jjk or naruto or one piece or roblox fighting games with impact frames".
