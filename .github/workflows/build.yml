@@ -9,8 +9,7 @@ on:
 permissions:
   contents: read
 
-# One number per build, counting up: the JAR is Eternia_V0.11.<number>.jar.
-env:
+# One number per build, counting up (set in each job): the JAR is Eternia_V0.11.<number>.jar.
 
 jobs:
   build:
