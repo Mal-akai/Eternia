@@ -55,7 +55,7 @@ public final class CreatureTest {
     }
 
     // The area pulse finds its targets in the world, so it is tested a few ticks after the pair is placed.
-    private static Beast warden; private static LivingEntity pig; private static int wait; private static ServerLevel level;
+    private static Beast warden; private static net.minecraft.world.entity.Mob pig; private static int wait; private static ServerLevel level;
     private static void pulsePair(ServerLevel w, Vec3 at) {
         warden = Creatures.BEASTS.get("basalt_warden").get().create(w, EntitySpawnReason.COMMAND);
         pig = net.minecraft.world.entity.EntityTypes.PIG.create(w, EntitySpawnReason.COMMAND);
