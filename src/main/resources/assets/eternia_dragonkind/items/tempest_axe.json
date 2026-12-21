@@ -1,1 +1,1 @@
-{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":{"type":"minecraft:model","model":"minecraft:item/netherite_axe"}}],"fallback":{"type":"minecraft:model","model":"eternia_dragonkind:item/dragon_gear/tempest_axe_held"}}}
+{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":{"type":"minecraft:model","model":"eternia_dragonkind:item/icons/tempest_axe"}}],"fallback":{"type":"minecraft:model","model":"eternia_dragonkind:item/dragon_gear/tempest_axe_held"}}}

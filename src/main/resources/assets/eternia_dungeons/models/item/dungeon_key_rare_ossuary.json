@@ -1,9 +1,1 @@
-{
-  "parent": "eternia_dungeons:item/dungeon_key_crown",
-  "textures": {
-    "metal": "eternia_dungeons:item/keys/rare_ossuary_metal",
-    "accent": "eternia_dungeons:item/keys/rare_ossuary_accent",
-    "gem": "eternia_dungeons:item/keys/rare_ossuary_gem",
-    "particle": "eternia_dungeons:item/keys/rare_ossuary_metal"
-  }
-}
+{"parent":"eternia_dungeons:item/bow_ossuary","textures":{"metal":"eternia_dungeons:item/keys/rare_ossuary_metal","accent":"eternia_dungeons:item/keys/rare_ossuary_accent","gem":"eternia_dungeons:item/keys/rare_ossuary_gem","particle":"eternia_dungeons:item/keys/rare_ossuary_metal"}}
