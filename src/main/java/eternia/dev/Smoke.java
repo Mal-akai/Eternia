@@ -126,7 +126,7 @@ public final class Smoke {
             run(server, "execute as " + who + " run eternia_profile enter origin_ketsu");
             run(server, "execute at " + who + " run summon minecraft:husk ^ ^ ^3 {NoAI:1b,NoGravity:1b,Tags:[\"eternia_cast_dummy\"]}");
             var dummies = player.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, player.getBoundingBox().inflate(8),
-                x -> x.getTags().contains("eternia_cast_dummy") && x.isAlive());
+                x -> x.entityTags().contains("eternia_cast_dummy") && x.isAlive());
             LOG.info("Eternia smoke: {}", dummies.isEmpty() ? "Ketsu punch: no dummy" : KetsuPunch.test(player, dummies.get(dummies.size() - 1)));
             run(server, "execute as " + who + " run eternia_profile exit");
             run(server, "execute as " + who + " run eternia_profile enter maho");
