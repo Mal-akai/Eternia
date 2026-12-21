@@ -25,9 +25,12 @@ final class Meditation extends SavedData {
     private final CompoundTag players;
     CompoundTag scrolls=new CompoundTag(),regions=new CompoundTag();
     boolean systemus;
-    private Meditation(){players=new CompoundTag();}
-    private Meditation(CompoundTag root,HolderLookup.Provider lookup){players=root.getCompoundOrEmpty("players");scrolls=root.getCompoundOrEmpty("scrolls");regions=root.getCompoundOrEmpty("regions");systemus=root.getBooleanOr("systemus",false);}
+    /** New worlds start with Systemus active (Noxys, 20 Dec 2026); /eternia systemus dormant turns it off for primordial tests. */
+    private Meditation(){players=new CompoundTag();systemus=true;}
+    private Meditation(CompoundTag root,HolderLookup.Provider lookup){players=root.getCompoundOrEmpty("players");scrolls=root.getCompoundOrEmpty("scrolls");regions=root.getCompoundOrEmpty("regions");systemus=root.getBooleanOr("systemus",true);}
     public CompoundTag save(CompoundTag root,HolderLookup.Provider lookup){root.put("players",players);root.put("scrolls",scrolls);root.put("regions",regions);root.putBoolean("systemus",systemus);return root;}
+    /** Words held by any soul in this world. */
+    java.util.Set<String> claimedWords(){return Soul.claimed(players);}
     static Meditation get(ServerPlayer p){
         return get(p.level().getServer());
     }
@@ -43,10 +46,11 @@ final class Meditation extends SavedData {
         }
         var d=db.players.getCompoundOrEmpty(key);
         if(Tao.migrate(d,clock(p)))db.setDirty();
+        if(db.systemus&&Tao.seal(d))db.setDirty();
         if(Cultivation.init(d))db.setDirty();
         if(!d.contains("aptitude")){d.putInt("aptitude",Math.floorMod(p.getUUID().hashCode(),3));db.setDirty();}
         if(db.systemus){
-            if(Soul.read(d)==null){Soul.assign(d);db.setDirty();}
+            if(Soul.read(d)==null){Soul.assign(d,Soul.claimed(db.players));db.setDirty();}
             if(Cultivation.enforce(d,true)){
                 db.setDirty();
                 tell(p,"SYSTEMUS • A Monarch has attached to your soul.");

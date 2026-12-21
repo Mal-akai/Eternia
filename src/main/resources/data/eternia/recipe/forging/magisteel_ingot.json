@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "DID",
+    " D "
+  ],
+  "key": {
+    "D": "eternia_artisans:common_mana_crystal_dust",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:magisteel_ingot",
+    "count": 1
+  }
+}

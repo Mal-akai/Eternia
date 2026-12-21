@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " H ",
+    " A ",
+    " R "
+  ],
+  "key": {
+    "H": "eternia:hihiirokane_ingot",
+    "A": "eternia:adamantite_ingot",
+    "R": "eternia:relic_hilt"
+  },
+  "result": {
+    "id": "eternia:hihiirokane_blade",
+    "count": 1
+  }
+}

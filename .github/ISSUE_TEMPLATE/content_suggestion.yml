@@ -1,0 +1,43 @@
+name: Content or feature suggestion
+description: Suggest original lore, mechanics, artwork, audio or balance improvements
+title: "[Suggestion] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Abilities and Words
+        - Character creation and progression
+        - Dragons and creatures
+        - World and realms
+        - Items and crafting
+        - Art, sounds and animations
+        - Gameplay balance
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to add or improve?
+      description: "Explain the player experience and what should happen in game."
+    validations:
+      required: true
+  - type: textarea
+    id: canon
+    attributes:
+      label: How does it fit Eternia's lore or mechanics?
+      description: "For an ability, describe its source verb, related skills and use cases. Mark new ideas as proposals."
+  - type: textarea
+    id: reference
+    attributes:
+      label: Original examples or evidence (optional)
+      description: "Use only material you may share. References are for inspiration; do not upload private information or copied assets."
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked existing issues for similar suggestions.
+          required: true

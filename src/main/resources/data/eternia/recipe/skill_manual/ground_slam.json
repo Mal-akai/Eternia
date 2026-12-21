@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:stone",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "ground_slam"
+      },
+      "minecraft:custom_name": {
+        "text": "Skill Book: Fault Strike",
+        "color": "gold",
+        "italic": false
+      }
+    }
+  }
+}

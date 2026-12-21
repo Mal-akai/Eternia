@@ -1,0 +1,158 @@
+package eternia.dev;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonInfo;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Client-only launch-test driver (only with -Deternia.smoke=true). Plays a short script through Minecraft's own
+ * keyboard and mouse handlers (the same entry points real input reaches), so key bindings and screen clicks are
+ * exercised end to end. Each step logs "Eternia UI step NAME"; the launch script screenshots it.
+ * Coordinates assume the test window (854x480 pixels, GUI scale 2).
+ */
+public final class SmokeClient {
+    private SmokeClient() {}
+    private static final Logger LOG = LoggerFactory.getLogger("EterniaSmoke");
+    private static int ticks = -1, step;
+    private static final int SCALE = 2, GW = 427, GH = 240;
+
+    private static net.minecraft.world.phys.Vec3 home; private static float homeYaw;
+
+    /** Runs a command as the test player with operator rights, through the integrated server's console. */
+    static void op(Minecraft mc, String command) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) return;
+        String name = mc.player.getName().getString();
+        server.execute(() -> server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+            "execute as " + name + " at @s run " + command));
+    }
+
+    /** Back to the overworld spot the test started from, looking slightly down. */
+    static void overworld(Minecraft mc) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null || home == null) return;
+        var id = mc.player.getUUID(); var at = home; float yaw = homeYaw;
+        server.execute(() -> {
+            var p = server.getPlayerList().getPlayer(id);
+            if (p != null) { eternia.creation.WhiteRoom.VISITORS.remove(id); p.teleportTo(server.overworld(), at.x, at.y, at.z, java.util.Set.of(), yaw, 12f, false); }
+        });
+    }
+
+    /** Moves the test player into the White Room through the integrated server (the test has no operator rights). */
+    static void whiteRoom(Minecraft mc, double x, double y, double z, float yaw, float pitch) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) { LOG.info("Eternia smoke: no integrated server for the White Room shots"); return; }
+        var id = mc.player.getUUID();
+        server.execute(() -> {
+            var p = server.getPlayerList().getPlayer(id);
+            var room = server.getLevel(eternia.creation.WhiteRoom.DIMENSION);
+            if (p != null && room != null) { eternia.creation.WhiteRoom.VISITORS.add(p.getUUID()); p.teleportTo(room, x, y, z, java.util.Set.of(), yaw, pitch, false); }
+        });
+    }
+
+    public static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) {
+        var mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) return;
+        if (ticks < 0) { ticks = 0; LOG.info("Eternia smoke: key codes J={} K={} R={} mouse left={} right={}  character key bound to {}", InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_R, InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT,
+            keyName("key.eternia.character")); }
+        if (++ticks < 700 || ticks % 50 != 0) return;
+        int cw = eternia.codex.Codex.contentW(GW), ch = eternia.codex.Codex.contentH(GH);
+        int cx = eternia.codex.Codex.contentX(), cy = eternia.codex.Codex.contentY();
+        double cs = Math.min(1, Math.min((cw - 8.0) / 358, (ch - 8.0) / 230));
+        double ox = cx + (cw - 358 * cs) / 2, oy = cy + (ch - 230 * cs) / 2;
+        int[] vigor = eternia.progress.ProgressClient.nodeCentre("hale_vessel", cw, ch);
+        int s = step++;
+        // The White Room, in preview (the server already made this test character): each of its five steps.
+        if (s < 5) {
+            if (s == 0) eternia.creation.WhiteRoomScreen.preview(0, -1, -1);
+            else eternia.creation.WhiteRoomScreen.preview(s, s >= 2 ? 1 : -1, s >= 3 ? 0 : -1);
+            log(mc, "00-white-room-" + s);
+            return;
+        }
+        if (s == 5) { mc.gui.setScreen(null); }
+        switch (s - 5) {
+            case 0 -> log(mc, "01-world");
+            case 1 -> { key(mc, InputConstants.KEY_J); log(mc, "02-codex-character"); }
+            // Allocate a Physical Point on the right arm through the real UI, then save it to the server.
+            case 2 -> {
+                click(mc, ox + 295 * cs, oy + 61 * cs); // Circuits view: only now are the veins shown and clickable
+                click(mc, ox + 50 * cs, oy + 111 * cs);
+                String pathway = eternia.artisans.CharacterPanel.testState();
+                if (!pathway.startsWith("part=2 ") || !pathway.contains("layer=circuits")) throw new IllegalStateException("Right arm pathway not selected: " + pathway);
+                click(mc, ox + 202 * cs, oy + 61 * cs); // back to the Physical view
+                click(mc, ox + 44 * cs, oy + 119 * cs);
+                String muscle = eternia.artisans.CharacterPanel.testState();
+                if (!muscle.startsWith("part=2 ") || !muscle.contains("layer=physical")) throw new IllegalStateException("Right arm muscle not selected: " + muscle);
+                LOG.info("Eternia smoke: character {}", muscle); log(mc, "03-right-arm");
+            }
+            case 3 -> { click(mc, ox + 330 * cs, oy + 144 * cs); LOG.info("Eternia smoke: character after + {}", eternia.artisans.CharacterPanel.testState()); log(mc, "04-arm-plus"); }
+            case 4 -> { click(mc, ox + 307 * cs, oy + 217 * cs); log(mc, "05-arm-saved"); }
+            case 5 -> { LOG.info("Eternia smoke: character after save {}", eternia.artisans.CharacterPanel.testState()); click(mc, ox + (10 + 2 * 84 + 41) * cs, oy + 33 * cs); log(mc, "06-character-stats"); }
+            case 6 -> { section(mc, eternia.codex.Codex.ARTS); log(mc, "07-soul-tree"); }
+            case 7 -> { move(mc, cx + vigor[0], cy + vigor[1]); log(mc, "08-soul-tree-hover"); }
+            case 8 -> { click(mc, cx + vigor[0], cy + vigor[1]); log(mc, "09-soul-tree-bought"); }
+            case 9 -> { section(mc, eternia.codex.Codex.SKILLS); LOG.info("Eternia smoke: skills page lists {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "09b-skills"); }
+            case 10 -> { section(mc, eternia.codex.Codex.SOUL); log(mc, "10-soul"); }
+            case 11 -> { section(mc, eternia.codex.Codex.BESTIARY); click(mc, cx + 40, cy + 22 + 2 * 12 + 4); log(mc, "11-bestiary"); }
+            case 12 -> { section(mc, eternia.codex.Codex.GUIDE); log(mc, "12-guide"); }
+            case 13 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
+            case 14 -> { key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
+            case 15 -> { key(mc, InputConstants.KEY_ESCAPE); home = mc.player.position(); homeYaw = mc.player.getYRot(); whiteRoom(mc, 0.5, -62, 0.5, 0f, -8f); }
+            // The White Room as the player sees it (sky, lake, The One): screenshots for visual review.
+            case 16 -> log(mc, "15-white-room");
+            case 17 -> { whiteRoom(mc, 6.5, -62, 8.5, 25f, -28f); }
+            case 18 -> log(mc, "16-the-one-close");
+            case 19 -> { whiteRoom(mc, -14.5, -62, 10.5, -60f, -10f); }
+            case 20 -> log(mc, "17-the-one-side");
+            case 21 -> { whiteRoom(mc, 0.5, -62, 0.5, 180f, 50f); }
+            case 22 -> log(mc, "18-lake");
+            // Legendary playtest powers GOD wants to try: Mahō's Quantum Rain and Ketsu's Break Strike punch.
+            case 23 -> overworld(mc);
+            case 24 -> { op(mc, "gamemode creative"); op(mc, "eternia_profile enter maho"); op(mc, "eternia_profile charge_test 9"); op(mc, "eternia_profile cast legend_maho_quantum_rain"); log(mc, "19-quantum-rain-cast"); }
+            case 25 -> log(mc, "20-quantum-rain-charge");
+            case 26 -> log(mc, "21-quantum-rain-waves");
+            case 27 -> log(mc, "22-quantum-rain-late");
+            case 28 -> { mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT); op(mc, "eternia_profile exit"); op(mc, "eternia_profile enter origin_ketsu");
+                         op(mc, "summon minecraft:husk ^ ^ ^6 {NoAI:1b,Tags:[\"eternia_cast_dummy\"]}"); }
+            case 29 -> { op(mc, "eternia_profile cast legend_origin_ketsu_break_strike"); log(mc, "23-ketsu-punch"); }
+            case 31 -> { op(mc, "eternia_profile enter maho"); op(mc, "eternia_profile cast legend_maho_quantum_rain"); log(mc, "25-pose-spread"); }
+            case 30 -> { log(mc, "24-ketsu-after"); LOG.info("Eternia smoke: cast pose model hook {}", eternia.vfx.CastPoseClient.applied ? "ran" : "did NOT run"); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); op(mc, "eternia_profile exit"); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            default -> {}
+        }
+    }
+
+    private static void section(Minecraft mc, int i) {
+        click(mc, eternia.codex.Codex.sectionX() + 20, eternia.codex.Codex.sectionY(i) + 10);
+    }
+
+    private static String keyName(String id) {
+        var k = net.minecraft.client.KeyMapping.get(id);
+        return k == null ? "(not registered)" : k.getTranslatedKeyMessage().getString();
+    }
+
+    private static void log(Minecraft mc, String name) {
+        var s = mc.gui.screen();
+        String extra = s instanceof eternia.codex.Codex c ? " section " + c.section() + (c.character() == null ? "" : " with " + c.character().getClass().getSimpleName()) : "";
+        LOG.info("Eternia UI step {} (screen: {}{})", name, s == null ? "none" : s.getClass().getSimpleName() + " '" + s.getTitle().getString() + "'", extra);
+    }
+
+    private static void key(Minecraft mc, int code) {
+        long w = mc.getWindow().handle();
+        mc.keyboardHandler.keyPress(w, 1, new KeyEvent(code, 0, 0));
+        mc.keyboardHandler.keyPress(w, 0, new KeyEvent(code, 0, 0));
+    }
+
+    private static void move(Minecraft mc, double gx, double gy) {
+        mc.mouseHandler.onMove(mc.getWindow().handle(), gx * SCALE, gy * SCALE, 0, 0);
+    }
+
+    private static void click(Minecraft mc, double gx, double gy) {
+        move(mc, gx, gy);
+        long w = mc.getWindow().handle();
+        mc.mouseHandler.onButton(w, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0), 1);
+        mc.mouseHandler.onButton(w, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0), 0);
+    }
+}

@@ -1,0 +1,190 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "dash"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Book: Passing Step",
+                  "color": "gold",
+                  "italic": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "ground_slam"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Book: Fault Strike",
+                  "color": "gold",
+                  "italic": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "iron_skin"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Book: Rooted Stance",
+                  "color": "gold",
+                  "italic": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "technique_driving_blow"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Book: Driving Blow",
+                  "color": "gold",
+                  "italic": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "technique_shoulder_drive"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Book: Shoulder Drive",
+                  "color": "gold",
+                  "italic": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "technique_sweeping_step"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Book: Sweeping Step",
+                  "color": "gold",
+                  "italic": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "technique_falling_form"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Book: Falling Form",
+                  "color": "gold",
+                  "italic": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "technique_measured_feint"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Book: Measured Feint",
+                  "color": "gold",
+                  "italic": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "magic_sense"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Book: Magic Sense",
+                  "color": "gold",
+                  "italic": false
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

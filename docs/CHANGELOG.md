@@ -1,5 +1,227 @@
+# Character progress: Tao absorption, general Magika buffs, new body art (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (21 Dec 2026): "physical points should have Tao absorption, and magika circuits shouldn't give set affinity bonuses ... we need general buffs that work for any ability"; "the body looks a little off".
+
+- **Systemus never touches Tao** (Noxys): all Tao buffs live in the Soul Tree.
+  - **Physical:** the head's stat is now **Perception** (+1 accuracy and +1% critical chance per point) instead of Tao sensitivity. The right arm's step text is fixed (attack speed, not knockback).
+  - **Soul Tree:** new column **Open Pores I-X** in Spirit: +1 ambient Tao absorbed per second each.
+- **Magika circuits are general now** (no element bonuses; any character, affinity or ability):
+  - Head, **Focus**: +8% duration of magical effects (skills, spells, runes) per rank.
+  - Torso, **Reservoir**: +8 max Mana per rank. (No Tao: circuits are Systemus, and Tao buffs live only in the Soul Tree.)
+  - Right arm, **Power**: +6% magical damage dealt per rank.
+  - Left arm, **Support**: +10% magical healing and shields per rank.
+  - Right leg, **Flow**: -5% cooldown of Mana skills per rank (down to half).
+  - Left leg, **Ward**: -6% magical damage taken per rank (down to 40%).
+- **Body art redrawn** (`tools/generate_anatomy_atlas.py`): human proportions (a smaller head on a neck), rounded muscles lit from the top left with soft grooves for the pectorals, abdominals, deltoids, biceps, quads and knees, a warm rim of light so it stands out on the dark panel, and highlight outlines that match the drawn parts exactly.
+
+# Quantum Rain as an ultimate + playtest moves on keys (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (21 Dec 2026): "quantum rain does not look good enough ... it should be something Mahō can put on his action bar"; the charge-up needs "brighter vibrant lighting and colours"; the rain "only had 1 magic circle and it didn't destroy any blocks". References: an anime sky of big four-point stars; a spear of light falling through stacked halo rings.
+
+- **Charge-up:** the sky above the target fills with big, vivid four-point stars (magenta, gold, teal, violet, cyan, orange, white) that twinkle and face you, more and bigger as release nears; a pulsing magic circle on the ground.
+- **Release:** five stacked magic circles open overhead (one per element of the spectrum) plus one on the ground, with a burst of light.
+- **Each of the five waves** drops 6 + charges spears of light from 26 blocks up, each falling through two halo rings; where they land: a flash, a ring, sparks, an explosion puff and a **small crater** (up to 14 blocks per spear, 260 per cast; no drops; bedrock, obsidian-hard blocks and anything with contents such as chests survive). The Singularity adds a dense extra volley at the centre.
+- **"Eternia • Everything" creative tab:** every item from every Eternia module (core, Dragonkind, Dungeons, Relics, Glory, Artisans, Forging) plus every skill book, found automatically, so newly added items always show up.
+- **Playtest moves on keys:** entering a profile (`/eternia_profile enter maho` etc.) fills **loadout 3** with that profile's moves, ultimates first, on R G V H N; they also appear on the Skills page to rebind. They cost nothing; their own rules (Quantum Rain's charges) still apply.
+
+# No target needed + casting animations (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (21 Dec 2026): "I don't like abilities that require to look at a target ... sometimes I just want to show off my move ... and just hit a tree"; "abilities need some animation for the player like moving arms".
+
+- **Every move goes off without a target.** It still locks onto a creature you look at; with none, it fires at the spot you look at (the block you look at, or 24 blocks out): beams, flashes and area effects land there, and areas hit whatever stands around that spot. The cost and cooldown are spent as usual; package mastery only grows on real hits. Ketsu's punch lunges where you look and its air cannon cracks the block it reaches (a tree, a wall), without destroying it.
+- **Casting animations.** Players now move when they cast (seen by everyone, and by you in third person): a punch (wind back, fist thrown) for physical strikes; both palms pushed forward for spells; both arms raised for buffs on yourself; arms raised then slammed down for area moves; arms spread wide for moves on allies and Quantum Rain.
+
+# Ketsu's punch + legendary powers in the tests (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (21 Dec 2026): "I want to test multiple abilities today, specifically Mahō's Quantum Rain and Ketsu's punch".
+
+- **Ketsu's Break Strike is now an anime punch** (`eternia.dev.KetsuPunch`, native `ketsu_punch`): Ketsu blinks in front of the aimed target (up to 10 blocks), the fist lands and the moment freezes for a quarter second (impact frame, white flash, shockwave rings, cracked ground), then the BREAK goes through: 14 + attack damage, Corroded III and Exposed II for 10 s, and the target is blasted away down a 14-block air cannon that hits everything behind it for 7 and knocks it back. A second, smaller impact frame on release.
+- **Tested automatically:** the server launch test punches a dummy and casts Quantum Rain with nine charges; the client test films Quantum Rain (cast, charge, waves) and Ketsu's punch in the world.
+
+# Aristotle's texture overhaul + warm UI (branch claude/progression)
+
+Author: Claude, 21 Dec 2026.
+
+- **Merged Aristotle's #32 texture overhaul:** original Excalibur-style medieval sprites: 421 Dragonkind inventory sprites and 12 species skins; Dungeons key bows, materials, ore, crystals and animated portals; Artisans gems, stones, dust, books, ink, scrolls and stonework. (Applied with the no-reply author address.)
+- **Menus match Excalibur:** the Codex, Skills, Soul Tree and Character screens move from navy to Excalibur's dark warm brown, keeping the brass trim (`docs/ART_STYLE.md`).
+- **White Room text** now describes The One as a giant made of stars (it still said shadow).
+
+# Public repo, White Room fixes, art style guide (branch claude/progression)
+
+Author: Claude, 20 Dec 2026.
+
+- **Eternia is public** (new repository, history cleaned of personal information; the old one is a private archive). Build numbers continue above build-237 (now run number + 300).
+- **White Room:** rendered effects now draw from up to 256 blocks (they were skipped beyond ~13 blocks, which hid The One); one sky and one One only; the sky dome follows the viewer so low render distances don't fog it; The One is slender, brighter, with a violet edge light and star eyes. The client test now screenshots the room.
+- **Build fix:** the ability icon table (about 1,000 entries in one `Map.ofEntries`) made javac take minutes and the launch tests time out; it is now a parsed text table. Keep big data tables out of single Java expressions.
+- **CI:** Gradle cache writable on every branch; longer cold server start.
+- **Art style guide** (`docs/ART_STYLE.md`): match GOD's Excalibur + Fresh Animations packs (study only; Excalibur is no-derivatives).
+- Merged Aristotle's original sound bank, complete package icon atlas and public README/contributing docs.
+
+# Merged Aristotle's ability overhaul + impact frames (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (20 Dec 2026): "include it all"; "anime effects ... jjk or naruto or one piece or roblox fighting games with impact frames".
+
+- **Merged Aristotle's PRs #57, #58 and #60:** the ability atlas grows from 70 to 318 icons; 128 new ability paths with 384 skills; The One legendary playtest profile (`/theone`, `/theone off`) with 14 character profiles, 34 ability families and 105 skills; Mahō's Event Horizon and Quantum Rain; his visual studio (`PowerVisuals`, 467 geometry-aware effect recipes, spell-only magic circles, neutral colours for physical skills, `/eternia_profile vfx <id>` preview) and the rarity ladder.
+- **Impact frames:** attacks now hit like a fighting game: a tinted white flash, then (for medium and big attacks) a black frame with white speed lines bursting from the centre, then a fade, while the camera shakes. Bigger costs hit harder; players nearby feel big hits too. Buffs on yourself don't trigger it. Turned down or off by Minecraft's own "Screen Effect Scale" (Accessibility) setting.
+
+# The White Room v3: flicker fix and a 3D One (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (20 Dec 2026): the sky was "seizure inducing"; "a 3d model for the one where the galaxy texture of him moves when you move".
+
+- **Flicker fixed:** see-through effects (the White Room sky, its ripples) drew every surface twice, front and back on the same spot, and the two fought every frame in a flashing checker pattern. They now draw once.
+- **Fixes:** the Skills page crashed on a locked package skill (no colour for it); removed the old NeoForge loot list file (26.3 loads loot modifiers directly and logged it as broken).
+- **Skills page shows your Ability package:** its name and mastery at the top, the skills you have, and the locked ones with how many uses unlock them.
+- **The One in 3D:** a tall, slender figure with broad shoulders and a short mantle, built from smooth shapes (original design). His body is a window into deep space: the galaxy texture is taken from the direction you look, so it stays still while his outline moves over it as you walk. His edges glow violet, two stars burn for eyes, he breathes slowly, and his reflection stands in the lake.
+
+# The White Room v2: the lake (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (20 Dec 2026): "more for the scene from thor love and thunder, with the one being a galaxy". PROVISIONAL look.
+
+- **Sky and lake:** the room no longer relies on the dimension sky (which rendered black at its fixed time). A full sky dome now surrounds it: a pale overcast sky of soft clouds with bright mist at the horizon, and below the horizon the same sky mirrored as a still lake, slightly darker and cooler, smeared like calm water. The ripples are unchanged.
+- **The One is a galaxy:** an original design, not a copy of the film's figure: a vast hooded giant in a long robe with wide sleeves and a thin halo ring, whose body is deep space (purple, blue and orange nebulae, dense stars, a bright heart and one star for an eye). He stands in the lake with his reflection beneath him and always faces you. The smoke-particle figure is gone.
+
+# The White Room, remade (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (20 Dec 2026): "id like it to resemble aquilar alot more like a white version". PROVISIONAL look.
+
+- **No more checkered floor:** the White Room's ground is invisible now. You walk on a white mirror of still water that reflects a pale sky: a soft band of blue, lilac and gold wisps with a thin arc and faint stars, mirrored below the horizon with a gentle wobble like thin water.
+- **Real ripples:** every step sends a thin rendered ring across the water, and landing from a jump sends a wide double ring. Particle ripples are gone.
+- Old rooms are converted automatically: the white floor, water carpet and block planets are cleared.
+
+# Rendered spell effects (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (20 Dec 2026): "i want ability to feel like im in an anime with super awesome visuals". PROVISIONAL look.
+
+- **Soul Sanctum look (Noxys's Aquilar clip):** the floor is now an invisible surface drawn as a black mirror: a slow vortex of reflected light with still ripple rings, inside a galaxy sky (teal and blue band, stars) that wraps the whole Sanctum, so looking down reads as its reflection. Anything moving on the floor sends out ripples. Sky and mirror textures are generated originals.
+- **New effect engine (`eternia.vfx`):** casts now draw solid glowing geometry, not only particles: a rotating two-layer magic circle under the caster, an energy beam to the target, an expanding energy sphere, a star flash, a shockwave ring, a second circle and a pillar of light at the impact. Self casts get a circle, a pillar, a ring and an energy dome. Every element has its own colour. The textures are Eternia originals generated by `tools/generate_fx_textures.py`.
+
+# Content dump (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (20 Dec 2026): "dump as much content as you can onto the mod". All balance PROVISIONAL.
+
+- **Merged Aristotle's finished work:** 12 original dragon species on 3 animated rigs, 73 gear models, 12 wings, 18 armor sets, ~150 survival recipes, ancestral Light/Darkness dragons, Sacred Relic weapons, the rebuilt field atlas, and main.
+- **Merged Aristotle's batch (#51-#54, #56):** his Soul Tree (FMI and Tao technique lines), skill manual recipes and dungeon loot, 20 Universal Skills, 15 Word kits and 68 ability packages. His data files win over mine; my generated content now lives in `word_kits_claude.json` / `universal_skills_claude.json` and only fills gaps. Soul Tree: 799 stars.
+- **Ability packages (#55):** an Ability is now a package of skills. The White Room offers three packages (the hidden Word's own first; the Word is never named). You start with its first skill; the others unlock as you use the package (mastery 25 / 100 / 250 / 500 uses) and go straight onto a key.
+- **Data powers** (`eternia.word.SpecPowers`): abilities written as step lists in JSON, no Java needed. `tools/generate_powers.py` writes them.
+- **Every Word now has powers:** 76 new Word kits (228 abilities): the 66 Words that had none, plus 10 new verbs (SURGE, ROAR, PIERCE, FREEZE, THUNDER, QUAKE, BLOOM, GLIDE, HUNT, RADIATE). Ordinary verbs are now rollable (55 total); legendary Words (LIMITLESS, ERASE, CHRONATE...) stay unrollable. Each also gives a Systemus gift.
+- **41 new Universal Skill books:** 16 martial arts (Stamina) and 25 spells (Mana), with Mana/Stamina requirements.
+- **Awakened creatures:** 6% of hostile spawns are Awakened (1.5× health), 1.5% Ascendant (4×), 0.3% Sovereign (10×), each with an element aura and a name. They drop skill books (25% / 60% / 100%) and extra experience.
+- **Soul Tree: 567 stars** (was 277): 17 new lines (health, Stamina, Mana, breath, safe fall, fire, jump, reach, knockback, sweep, accuracy, mining, swim, luck, more Tao).
+
+# Soul Sanctum is a pocket dimension (branch claude/progression)
+
+Author: Claude, from GOD/Noxys (20 Dec 2026): "the White Room is The One's Soul Sanctum". PROVISIONAL.
+
+- **Soul Sanctum opens your own pocket dimension** (`eternia:sanctum`): you and up to four foes near you are pulled into a round arena themed by your soul's affinity (fire basalt and magma, ice, still water for light and water, blackstone for darkness, and so on). Inside you strike half again as hard; the edge holds everyone in. After 20 seconds, or once every foe is dead, everyone alive returns exactly where they were. A player who logs out inside is returned when they come back. The Magika Mana Zone will reuse this framework.
+
+# Soul Tree back to a grid, flashy cast effects, a bigger White Room, anatomy views (branch claude/progression)
+
+Author: Claude, from GOD/Noxys's playtest (20 Dec 2026). PROVISIONAL.
+
+- **Soul Tree back to the grid layout** Noxys preferred (the star chart was a mess): the same 277 small buffs, each line a column grouped by branch (Vessel, Spirit, Flow, Techniques, Crown). Drag to move sideways and down, scroll to move down. Assigning keys moved to the Skills page.
+- **Flashy cast effects** (`eternia.power.Vfx`) for every skill, gift and Word power, themed by element: a flare at the caster, a beam to the target, a burst, a widening shockwave and a rising pillar; Lightning calls down a harmless bolt; Fire and Earth explode. Word powers are the biggest.
+- **White Room, bigger and stranger** (Noxys's reference: Eternity's realm): you stand on a paper-thin layer of still pale water (new block, original animated texture) instead of knee-deep water; a vast figure of drifting shadow, 18 blocks tall, replaces the obsidian statue; pale planets hang in the white sky; ripples are widening crests of light with trailing spray. Walk to his feet to make your wishes.
+- **Anatomy views (Noxys):** the Physical view shows no circuit lines at all; the Circuits view fades the body almost away.
+- 5 skill keys and 3 loadout presets (previous entry).
+
+# Five skill keys and three loadout presets (branch claude/progression)
+
+- **5 skill keys** (R, G, V, H, N by default) and **3 loadout presets**: switch with Y, or the 1/2/3 tabs on the Skills page. Each preset keeps its own 5 skills. Existing slots stay in preset 1. On narrow screens the skill bar moves above the hotbar.
+
+# Abilities work for new characters, Mana vs Stamina, and a celestial Soul Tree (branch claude/progression)
+
+Author: Claude, from GOD/Noxys's playtest (20 Dec 2026). PROVISIONAL balance.
+
+- **Fixed: abilities seemed not to work.** A new character had 0 Mana (Mana only came from Monarch workers, which need over 50 Tao, while Systemus caps Tao at 10) and only 40 Stamina, which sprinting empties. Systemus now also supplies an assisted pool while it seals a soul: +60 Stamina and 60 Mana that refills by itself. Casting now says why nothing happened (no target, recharging, not enough Stamina or Mana).
+- **Physical vs magical:** Systemus gifts from strength/body Words (SEVER, ENDURE, TEMPER, HASTEN, RELEASE, SPLIT, FORTIFY) use Stamina; every other gift (elemental and supernatural, e.g. Ignite) uses Mana. The Skills page groups skills into Physical (Stamina), Magical (Mana), Soul (Tao) and Word, with a coloured marker and where each skill came from.
+- **The Soul Tree is a celestial chart of 277 small stars** (generated by `tools/generate_soul_tree.py`): long rays of tiny buffs (40 x +2 health, 40 x +0.5 damage, crit, dodge, speed, attack speed, armor, toughness, max Tao, Tao recovery) leaving the soul at the centre; deeper stars need more maximum Tao. Drag to move, scroll to zoom, click a bright star. Learned stars bloom and chime. Soul points: 5 per 100 max Tao up to 1,000, then 5 per 250.
+
+# A walkable White Room, a Skills loadout page, and Aristotle's anatomy page (branch claude/progression)
+
+Author: Claude (Aristotle: anatomy redesign, #47). PROVISIONAL.
+
+- **The White Room is a place you walk in** (new dimension `eternia:white_room`): white sky and fog, a shallow water floor over white stone. Every step sends a ripple across the water; landing from a jump sends a bigger one. A man made of shadow (black stone) stands opposite; walking up to him opens the three wishes (Esc to walk away, come back to continue). When creation is done you return to where you arrived. Nothing can be built or broken there; you cannot be hurt.
+- **Fixed: the wishes opened twice.** The server re-sent the White Room every 10 seconds as a safety net; one arrived just after confirming. It now opens once per approach (and after a reroll), and the client ignores a stray open after confirming.
+- **Skills page** (Codex, after Character): every skill you have, grouped by source (Systemus gift, Universal Skills, Soul, Word), its details, and your loadout. Select a skill, click a key slot to put it there, right-click a slot to clear it.
+- **Anatomy page redesign (Aristotle, #47):** original muscle and vein art; click muscle for Physical Points, click the cyan Magika veins for circuits.
+
+# Character creation in the White Room; Systemus on by default (branch claude/progression, #34)
+
+Author: Claude, from GOD/Noxys's choices (20 Dec 2026). PROVISIONAL kits and numbers.
+
+- **Systemus is on by default in new worlds.** `/eternia systemus dormant` turns it off for primordial tests (`return` turns it back on).
+- **The White Room:** a new soul (Systemus active) is held still and safe in an original white-water scene with a shadowed figure until it makes three wishes:
+  - **What you are:** Human (the only race for the first alpha).
+  - **A gift of power:** one of the three abilities of your hidden Word, as a weaker Systemus gift paid with Stamina. The Word is not named. **Two rerolls** (three rolls in all); each reroll gives a different hidden Word, still unique in the world.
+  - **Who you were:** Warrior, Explorer, Crafter or Scholar: starting gear, one trained rank in a matching body stat, and a skill book where it fits.
+- Choices are decided and saved once on the server (no second creation, no client-forged choices). Logging out before finishing reopens the room; death does not.
+- Launch test: reroll, creation, refused second creation, and screenshots of all five White Room steps.
+
+# Tao techniques, Tao elements, a hidden Character page before Systemus (branch claude/progression)
+
+Author: Claude, from GOD/Noxys's Tao, Nth, Magika and element rules (saved in `docs/lore/Tao_Nth_Magika_Elements.md`). PROVISIONAL balance.
+
+- **Character page hidden until Systemus returns** (no Physical Points or Magikas exist before then). J opens the Soul page instead.
+- **Soul Tree grows to 40 nodes** with a **Techniques** branch: Tao Enhancement and Tao Armor (500 Tao), Tao Imbuement and Tao Emission (750), Tao Pressure and Tao Suppression (1,200), Soul Sanctum (10,000), following Noxys's Tao Count Rewards. Each technique grows with the soul's maximum Tao. Nodes can now need a minimum maximum Tao (`minTao`). More Vessel, Spirit (Tao Spring, Boundless Soul, Circulation Mastery, Ocean Soul) and Flow (Blade Dance, Ghost Step, Perfect Flow) perks. Open the Nth now needs 1,000 Tao and the deeper perks.
+- **Tao elemental cycles in combat:** every elemental hit is judged against the target's Tao affinity (a player's Word affinity, a dragon's species): x2 if it hinders, x0.5 if hindered, nothing if immune. Uses Aristotle's `TaoAffinity` rules.
+- Soul Sight reaches further as the soul grows; Tao Suppression hides your soul from it.
+- Launch test now allocates a Physical Point on the right arm through the real Character UI and checks the server saves it.
+
+# One Soul Tree, the Systemus seal, Universal Skills and separate limbs (branch claude/progression, #45)
+
+Author: Claude, from GOD/Noxys's design (20 Dec 2026). All numbers are **provisional balance**.
+
+- **Systemus seal:** once Systemus has returned (`/eternia systemus return`), a player's soul is sealed at **10 Tao** and cannot grow. Non-destructive: the old maximum is kept (`preSealTao`). Stand-in for the unseal (ascension is not designed yet): `/eternia admin unseal <player>` (and `seal` to restore it).
+- **The Soul Tree replaces the Arts tree** (K, Codex "Soul Tree"): one perk tree, 23 nodes in Vessel (health, armor), Spirit (max Tao, Tao recovery, Tao Pulse, Second Wind), Flow (damage, attack speed, speed, critical hits, dodge) and the crown, **Open the Nth**. Paid with **soul points**, earned once per maximum-Tao milestone after the seal lifts (2 per 100 up to 1,000, then 2 per 250), recorded by peak so they are never re-earned. Physical Points spent in the old Arts tree are refunded once.
+- **Soul Sight** (Tao) is granted at 100 maximum Tao; **Magic Sense** (Mana) is a Universal Skill. Both light up creatures and charged items (using the #44 item essence tags) and read the aura you look at as a comparison with your own.
+- **Your Word:** revealed (you are told it) at 100 maximum Tao after the seal lifts; its abilities only answer once **Open the Nth** is learned. Stage 2 (Attuned) still needs 1,500 Tao.
+- **Universal Skills from skill books** (new creative tab "Eternia • Skills"): Magic Sense and every Force technique. Learned skills go on R/G/V from the Skills row of the Soul Tree. Magika spells are no longer learnable from a tree; their code stays for the circuit system.
+- **Every limb trains different stats:** right arm melee strength and attack speed, left arm guard (armor), right leg movement speed and evasion, left leg jump and safe landing, torso stability and mining, head Tao sensitivity. The Character page's inner skill tree tab is retired.
+- **Dodge and critical hits work** (#28): dodge minus the attacker's accuracy, crits for player attackers; all default to 0.
+
+# Words grow into kits, 41 verbs, and 13 more Arts abilities (branch claude/progression)
+
+Author: Claude, for Noxys. All costs, cooldowns and strengths are **provisional balance**.
+
+- **Each Word now gives three abilities** instead of one power: its first two at True Soul and a capstone at Enlightened. Enlightenment also strengthens the first two. The Word key (Z) uses the selected ability; **Next Word ability (B)** switches between them. Each ability has its own Tao cost and recharge. The Codex Soul page lists all three with lock state, cost and recharge.
+- **41 rollable verbs (was 19).** 22 of Aristotle's candidate verbs are promoted to the roll pool: WEAKEN, GUIDE, RELEASE, SEAL, SENSE, ECHO, HEAT, COOL, SHAPE, SHRINK, ABSORB, EMIT, DISPERSE, CORRODE, SPLIT, MARK, DISRUPT, SILENCE, WARD, TEMPER, FORTIFY, RESTORE. Their affinities are provisional and awaiting Aristotle's canon check.
+- **New shared status effects:** Exposed (takes more damage), Shrunk, Corroded (armour loss), Last Stand (cannot drop below 1 health), Foresight (dodges hits), Absorbing (damage turned into Stamina), Echoing (harder blows), Steadfast (no knockback), Doomed (delayed damage), Sanctuary (keeps hostile creatures out).
+- **13 Arts abilities from Aristotle's #26 batch**, each with a node: Driving Blow, Shoulder Drive, Sweeping Step, Falling Form, Measured Feint (Force, deeper in the Force branch), and Flowbind, Shard Rise, Wind Shear, Rime Pin, Arc Needle, Bitter Dart, Shadow Press, Dawn Mend (Magika). The two dragon-only abilities wait for the creature caster. Magika nodes still share the one point ledger for now.
+- Launch test casts every Word ability in both forms and every Arts ability.
+- Word stages renamed Hidden / Awakened / Attuned (canon #43: True Soul and Enlightenment are late-game milestones, not 350 or 1,500 Tao). These Word kits are the provisional pre-ascension (Systemus) layer of #42.
+- Merged Aristotle's #41: 9 more learned Arts (Backstep, Edge Alignment, Low Sweep, Current Step, Stone Brace, Soft Landing, Antidote Veil, Quench, Lumen Mark), original pixel icons for the HUD and tree, cast effects, and a scrolling tree (45 nodes).
+# Dragonkind field atlas — original brass-bound journal (aristotle/dragon-field-atlas)
+- Replaced missing-image layout with responsive two-page field/brood index, original pixel seals, complete paginated text, visible close/navigation controls and SDL left-click/key constants. Preserves book item recognition and existing guide entry IDs.
+- Corrected inaccurate Curios instructions, clarified physical age vs soul capacity and current spawn-pool restrictions; no claim that the future realm ecology is live. Tested 28 entry IDs and pagination geometry at 320x180, 427x240, 480x270, 640x360 and 960x540; real book-use/GUI playtest pending.
+
+# Skill tree, abilities, and the J key fix (branch claude/progression)
+
+Author: Claude. All costs, cooldowns and strengths are **provisional balance**.
+
+- **Skill tree (K):** 23 nodes in four branches (Body, Force, Magika, Soul), read from `eternia/registry/skill_tree.json`, so content can be added without code. Nodes give attribute bonuses or unlock abilities, and cost the same points as Anatomy ranks (one shared ledger, `PlayerPoints`). Nodes bought with fused (Monarch) points are lost on severing, like fused ranks.
+- **Shared ability engine** (`eternia.progress.Ability`/`Abilities`): fuel (Stamina for Force, Mana for Magika, Tao for native), cost, cooldown, effect. First seven: Passing Step, Fault Strike, Rooted Stance, Ember Dart, Frost Guard, Tao Pulse, Second Wind. Three slots on R, G and V, with an ability bar beside the hotbar.
+- Earning is visible: "+points" when training pays out.
+- **Fixed: J did nothing.** Minecraft 26.3 reads input through SDL and renumbered keys (J is now 13, not 74). The character key was bound to Home. All Eternia keys now use `InputConstants`; the Dragonkind atlas arrow keys too. Players who ran the broken build may need to reset the Character key in Controls.
+- **Launch test drives the menus:** it presses J, clicks every character tab, presses K, buys a node, and screenshots each step (through Minecraft's own input handlers). It also buys nodes through the server rules and checks prerequisites and costs.
+
 # Prototype Word verb correction (aristotle/word-verbs)
 - Converted BREATH→BREATHE, MOTION→PROPEL, REVELATION→UNCOVER, STILLNESS→STILL, MUSIC→RESONATE (Noxys-approved RESONATE), leaving confirmed named/historical Word records unchanged. All seven rollable IDs, native links, affinities and fuel rules preserved. Old keys remain read aliases for journals and runes; server player journals canonicalize without reroll. Disabled RESONATE candidate 1021 is folded into canonical ID 6 and reserved as a numeric read alias; no duplicate roll. Added tests for old names, hidden/revealed identity, old numeric alias and native affinity. No new abilities/authority granted.
+# 2026-12-19 — Dragonkind survival armory and original worn armor (Aristotle)
+
+- Added 150 native shaped recipes and recipe-book unlocks: 72 armor pieces, 54 weapons, 6 shields, 6 talismans, 6 lenses, 6 brooches. Native scales/parts and vanilla reinforcement materials only. Existing 12 wing recipes, items, appearance in inventory, stats, behavior and IDs untouched.
+- Original 18 equipment profiles and 36 original RGBA pixel atlases matching six dragon species and three armor weights; native humanoid and leggings layers. Existing armor material now selects correct equipment asset instead of vanilla diamond/netherite. 18 native species scale repair tags.
+- Provisional art and recipe costs. Static checks passed on noncolliding shaped recipes (including mirrors), registered item IDs, advancement trigger ingredients/rewards, matching texture paths, transparency and repair tags. Real wear rendering, crafting and repair need client/server gameplay testing. Generator and preview included.
+
+# Original Dragonkind creature art (branch aristotle/dragon-model-art)
+
+- Replaces the shared graybox art on all twelve built-in Dragonkind species with original plated, crested and streamlined meshes and dedicated pixel textures.
+- Native synced species selection, preserved 28-bone skeleton/animation clips, safe unknown-art fallback. No health, behavior, loot, stat, progression or species changes.
+- Original recessed side eyes, articulated ribbed cutout wings, claws, horns, scutes and tail silhouettes. Age scale remains; rare/female and individual age-stage models await another pass.
+- Includes reproducible generator, static validation and offline model preview; live in-game visual verification remains necessary.
+# 2026-12-19 — primordial ancestor dragon data (Aristotle, #27)
+
+- Tuned the two existing native species profiles as a first pass: Light is less offensive, faster, longer-range; Darkness has more aggressive damage/cooldown. Both retain stable IDs/age scaling; Darkness keeps display name, stable `withered` art ID and existing parts. Removed missing external dragonsteel loot from Darkness; provisional vanilla obsidian salvage. Disabled free passive HP regeneration on these two, pending food/paid Light healing. Kept stage HP/spirit/legacy MP/AP fields intact until the shared Tao ledger is reconciled; these are not final lore or stats.
+- Added species behavior and Soul Devouring contract in `docs/ANCESTRAL_DRAGONS.md`. Data-only change: the proposed heal/growth/AI/actual Soul Devouring code belongs to Claude's systems integration; no claim these actions are implemented by JSON. Validated schema, stage count and ranges, ID/part stability, allowed loot namespaces. Build and in-game tests pending.
 
 # Dragonkind inside Eternia, and the shared power layer (branch claude/dragonkind-port)
 
@@ -172,3 +394,54 @@ Approved by Noxys (18 Dec 2026): remove time-based growth; repeated kills of the
 **Known issue found by the launch test:** opening an Eternia world in singleplayer shows Minecraft's "Worlds using Experimental Settings are not supported" prompt once per world, probably because of the custom Dungeon/Labyrinth dimensions. NeoForge remembers the answer per world. Dedicated servers are unaffected. Not fixed yet.
 
 Status: IMPLEMENTED BUT NEEDS PLAYTEST for visuals (face orientation and sign conventions are checked offline and by the launch test, not yet by a person).
+
+# Original Dragonkind gear art (branch aristotle/dragon-gear-art, 19 Dec 2026)
+
+Author: Aristotle. 73 original held gear models for the ported item IDs, 12 original paletted atlases, 12 interim worn glider textures/equipment assets plus 12 WingRig atlas textures. Existing GUI model payloads unchanged. DragonWings binds the chest-slot equipment asset; no flight, combat, recipe or balance changes. See docs/art/DRAGON_GEAR.md and the offline preview. Local validation 73/73 existing GUI models preserved, all generated references and UV bounds checked; 26.3 CI/equip test pending. Full WingRig render-layer restoration is separate Claude integration work.
+
+- Creative inventory: expose all registered Dragonkind weapons, armor, shields and talismans (not just wings and parts), preserve operator egg policy. First CI identified missing Equippable package import; corrected to the current equipment namespace.
+# 2026-12-19 · Aristotle · Player-facing playability pass (#16)
+
+- `RuneScreen.java`: redesigned the energy HUD with clear Tao, Mana and Stamina rows, distinct symbols, native-Mana indication and over-saturation colour. Mana is the fuel, not the worker count. Meters are now top-left to preserve hotbar space.
+- `Client.java`, `Pathways.java`, language: existing Artisan's Handbook becomes the Eternia Guidebook, with eight new starter pages, GUI-scale fit, and `/eternia guide` access. Original artisan pages remain.
+- `Workshop.java`: one consolidated Eternia creative tab includes God Coin, keys, guidebook, grimoire, scrolls, crystals and the existing artisan tools. Original Glory and dungeon tabs remain available.
+- `AdminCore.java`: explicit operator-only additive testing grants for natural PP and free Monarch workers; capped, no normal progression or refund changes. `CharacterScreen.java` explains empty rank budget.
+- `CoinFlipManager.java` and coin model definitions: reveal the actual server-selected face on the temporary item display after the roll. Dropped/inventory coins and the RNG remain unchanged. Eight heads in a row can occur fairly; check `/glory flipstats`.
+- Original crown-shaped key geometry shares one parent model across all 30 existing item models, preserving rarity/theme texture references, custom model data dispatch, key identity and behavior.
+- Validation: source/resource consistency and supplied JAR model/texture reference checks; full Minecraft 26.3 Java 25 compile and in-client interaction pending GitHub CI and Claude review. Unresolved: user's reported mouse/tab failure must be reproduced in a real client; no claim that the input bug has been fixed. No production dragon or full relic port in this PR.
+- Coordinate append-only changelog with open #15 before merge.
+
+# 2026-12-19 · Aristotle · First native gameplay content slice (stacked on #17)
+
+- Native metallurgy follows the existing historical Adamantite/Hihiirokane progression without Tensura ingredients. Five metals, one hilt and two actual melee weapons registered under `eternia`; all have original 32px item art, crafting recipes and recipe-book unlocks. Materials and weapons appear in Eternia and Eternia Forging tabs. Recipe costs and blade stats are provisional for playtest; not final lore or Sacred Relic powers.
+- Standalone DapYourBrothers starter loop: mutual nearby survival-player crouch/right-click or `/dap <player>`, visible particles/sound, capped stamina reward, rare resonant outcome, persistent per-player cooldown, and `/dap profile`. No damage or Tao/PP creation. The legacy custom animations, complex moves, NPC and group support are not yet ported.
+- Two guidebook pages explain these additions. No modified third-party source, binary or art. Textures generated from original deterministic pixel polygons (`tools/generate_forging_textures.py`).
+- Validation: resource references and recipe graph checked against the supplied JAR; Minecraft compile/launch and human gameplay tests via Actions/Claude required. Tests: make all 8 craftables, hold/fight with both blades, confirm reciprocal Dap and cooldown/persistence, normal/reroll/decline/distance conditions.
+Initial CI caught the 26.3 change to LivingEntity.swing; removed the incompatible call pending the native animation port. Candidate version bumped to V0.10.2 so the cumulative playtest JAR is distinguishable from the user's V0.10.1.
+
+# 2026-12-19 · Aristotle · V0.10.3 recipe unlock launch fix
+
+Actions run 50536640567 compiled V0.10.2 but both smoke jobs failed before world startup because Minecraft 26.3 changed the recipe_unlocked advancement trigger schema (missing `recipes` key). Removed the redundant recipe-unlocked criterion from all eight forging recipe-advancements, keeping the inventory_changed criterion and original recipe rewards. Crafting items/recipes, balance, art, Dap code and normal player progression unchanged. Bump candidate to 0.10.3 to distinguish from the failed 0.10.2. Full smoke rerun required before any release; Noxys notified not to use the old candidate on the live server.
+
+# 2026-12-19 · Aristotle · Art track: held forging blade models (#19)
+
+- Original Adamantite and Hihiirokane 3D held model geometry (42 and 44 cuboids) and 64px original texture atlases, under `assets/eternia/models/item/forging` and `textures/item/forging`.
+- Item-model dispatch selects the existing sprite in GUI and 3D model otherwise; no icon PNG, item ID, recipes, stats, Java or gameplay modifications. Existing original icon/model references checked against V0.10.2. Preview: `docs/art/forged_blades_preview.png`. Reproducible source: `tools/generate_forged_blades.py`.
+- Noxys requested clearer role split: Aristotle art and canon review, Claude gameplay, rendering/animation integration and testing; updated collaboration document. Art backlog #19. Production dragon art awaits a confirmed rig/UV/animation contract; no overwriting graybox/active branch.
+- Validation: parsed all four new/changed model JSONs, texture dimensions and referenced sprites, model extents, face UVs and legal rotations. Offline visualization only; confirm first-/third-person hand orientation, scale, ground/item frames and GUI icons in actual 26.3 client before merging. No invented relic powers, imported third-party art or balance changes.
+
+# Native Sacred Relics first content batch (branch aristotle/sacred-relics, 19 Dec 2026)
+
+Author: Aristotle. Six public-domain mythological relic names retained from the legacy inventory, with original models/icons, physical attack-speed/reach/sweep profiles, capped Balmung Dragonkind and Durandal armored-target damage bonuses. Two craft components, eight native metallurgy recipes and tested-format recipe unlocks, separate Sacred Relics tab. No imported assets or Tensura, no soulbinding/unique engravings yet. All stats, material quantities and art are provisional. Offline validation: registry/recipe/model/texture references, acyclic recipe graph, JSON syntax. CI 26.3 compile + launch and human crafting/combat test pending. See docs/SACRED_RELICS_NATIVE.md.
+
+## 2026-12-20 • Dragonkind, Dungeons and Artisans texture pass
+
+Aristotle for Noxys. Original sprites and materials in the eternia, eternia_dragonkind, eternia_dungeons and eternia_artisans asset folders. Includes 421 inventory icons, 12 dragon skins, themed key bows, key materials, animated portals, ore, workshop gear and nine cut grades across seven tiers. Existing held models, worn equipment, rig geometry, timing, data dispatch and gameplay stay intact. Excalibur served as a style reference only.
+
+The generated resources are checked in. Normal builds need no new dependencies. To regenerate, install pngjs 7 for Node and Pillow for Python 3, then run these commands from the repository root after the older gear and dragon generators.
+
+    node tools/eternia_art.cjs
+    node tools/verify_eternia_art.cjs
+    python3 -B tools/validate_dragon_models.py
+
+All three ran locally. Repeating generation produced identical files. Check small inventory slots, held gear, upper and lower portal alignment, key orientation and dragon movement in the client before merging.

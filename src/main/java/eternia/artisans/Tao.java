@@ -3,30 +3,53 @@ import net.minecraft.nbt.CompoundTag;
 
 final class Tao {
     static final int CAP=10000, START=200, STORE=100000;
+    /** Systemus seal (Noxys, 20 Dec 2026): while bound, a soul holds at most SEAL Tao and its maximum does not grow. */
+    static final int SEAL=10;
     static int capacity(int saved){return Math.clamp(saved,1,CAP);}
+    static boolean sealed(CompoundTag d){return d.getBooleanOr("sealed",false);}
+    /** The maximum the soul can actually hold now (the seal included). Use this for players. */
+    static int max(CompoundTag d){int m=capacity(d.getIntOr("tao",0));return sealed(d)?Math.min(m,SEAL):Math.min(CAP,m+Math.max(0,d.getIntOr("taoBonus",0)));}
+    /** Seals a soul under Systemus once. Non-destructive: the old maximum is kept in preSealTao. */
+    static boolean seal(CompoundTag d){
+        if(d.getIntOr("sealVersion",0)>=1)return false;
+        d.putInt("preSealTao",capacity(d.getIntOr("tao",START)));
+        d.putBoolean("sealed",true);d.putInt("tao",SEAL);d.putInt("taoLeft",Math.min(current(d),SEAL));
+        d.remove("assimilation");d.remove("overAge");d.putInt("sealVersion",1);
+        return true;
+    }
+    /** Lifts the seal (stand-in for ascension until it is designed). The soul grows from its sealed maximum. */
+    static boolean unseal(CompoundTag d){if(!sealed(d))return false;d.putBoolean("sealed",false);return true;}
     // Stored balance deliberately may exceed capacity. Recovery is credited by explicit sources.
     static int current(CompoundTag d){return Math.clamp(d.getIntOr("taoLeft",0),0,STORE);}
     static int restore(CompoundTag d,int amount,boolean overflow){
         int before=current(d);
-        int added=Math.min(Math.max(0,amount),Math.max(0,(overflow?STORE:capacity(d.getIntOr("tao",0)))-before));
+        if(sealed(d))overflow=false;
+        int added=Math.min(Math.max(0,amount),Math.max(0,(overflow?STORE:max(d))-before));
         if(added>0)d.putInt("taoLeft",before+added);
         return added;
     }
     static int kill(CompoundTag d,int energy){return absorb(d,energy,true);}
     static int absorb(CompoundTag d,int energy,boolean overflow){
-        int before=current(d),max=capacity(d.getIntOr("tao",0));
+        int before=current(d),max=max(d);
         int added=restore(d,energy,overflow);
+        if(sealed(d))return added; // no growth while sealed
         // Only the safely contained part contributes to ordinary cultivation.
         int safe=Math.min(added,Math.max(0,max-before));
         d.putInt("assimilation",Math.min(CAP*20,d.getIntOr("assimilation",0)+safe));
         return added;
     }
     static boolean settle(CompoundTag d){
-        int max=capacity(d.getIntOr("tao",0)),left=current(d);
+        if(sealed(d)){
+            boolean changed=current(d)>SEAL||d.contains("assimilation");
+            if(current(d)>SEAL)d.putInt("taoLeft",SEAL);
+            d.remove("assimilation");d.remove("overAge");d.remove("assimilateAge");
+            return changed;
+        }
+        int saved=capacity(d.getIntOr("tao",0)),max=max(d),left=current(d);
         if(left>max){
             int excess=left-max;
             int age=d.getIntOr("overAge",0)+1;
-            if(age%5==0&&max<CAP){max++;d.putInt("tao",max);}
+            if(age%5==0&&saved<CAP){saved++;max++;d.putInt("tao",saved);}
             int leak=Math.min(Math.max(0,left-max),2+excess/50);
             d.putInt("taoLeft",left-leak);
             d.putInt("overAge",left-leak>max?age:0);
@@ -34,9 +57,9 @@ final class Tao {
         }
         d.remove("overAge");
         int ready=d.getIntOr("assimilation",0),step=d.getIntOr("assimilateAge",0)+1;
-        if(ready>=20&&max<CAP){
+        if(ready>=20&&saved<CAP){
             if(step>=5){
-                d.putInt("tao",max+1);d.putInt("assimilation",ready-20);step=0;
+                d.putInt("tao",saved+1);d.putInt("assimilation",ready-20);step=0;
             }
             d.putInt("assimilateAge",step);return true;
         }

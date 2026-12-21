@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    " A ",
+    " H "
+  ],
+  "key": {
+    "A": "eternia:adamantite_ingot",
+    "H": "eternia:relic_hilt"
+  },
+  "result": {
+    "id": "eternia:adamantite_blade",
+    "count": 1
+  }
+}

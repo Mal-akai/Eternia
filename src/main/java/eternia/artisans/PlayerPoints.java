@@ -1,0 +1,177 @@
+package eternia.artisans;
+
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+
+/**
+ * Public bridge from the core's point and energy ledgers (the player journal) to shared systems such as the
+ * skill tree and the ability engine. Tree purchases are recorded in the same ledger as Anatomy ranks, so every
+ * screen agrees on how many points are free. Natural points are spent first, then fused (Monarch) points; nodes
+ * bought with fused points are lost if the Monarch attachment is severed, like fused Anatomy ranks.
+ */
+public final class PlayerPoints {
+    private PlayerPoints() {}
+
+    private static CompoundTag d(ServerPlayer p) { return Meditation.journal(p); }
+    private static void dirty(ServerPlayer p) { Meditation.get(p).setDirty(); Energy.sync(p); }
+
+    /** Spendable points (natural + fused). */
+    public static int free(ServerPlayer p) { var d = d(p); return Cultivation.naturalFree(d) + Cultivation.fusedFree(d); }
+
+    /** Adds natural points (admin and test use). */
+    public static void grant(ServerPlayer p, int amount) {
+        var d = d(p); d.putInt("naturalPP", Math.min(Cultivation.POINT_CAP, Cultivation.natural(d) + Math.max(0, amount))); dirty(p);
+    }
+
+    /** Learned tree nodes, in purchase order. */
+    public static List<String> nodes(ServerPlayer p) {
+        var out = new ArrayList<String>();
+        for (String e : d(p).getStringOr("treeNodes", "").split(",")) if (!e.isEmpty()) out.add(e.split(":")[0]);
+        return out;
+    }
+
+    /** Pays {@code cost} points for node {@code id}. Returns false, changing nothing, if there are not enough. */
+    public static boolean buy(ServerPlayer p, String id, int cost) {
+        var d = d(p);
+        int nat = Cultivation.naturalFree(d), fus = Cultivation.fusedFree(d);
+        if (cost < 0 || nat + fus < cost || nodes(p).contains(id)) return false;
+        int fromNatural = Math.min(nat, cost), fromFused = cost - fromNatural;
+        d.putInt("treeNatural", d.getIntOr("treeNatural", 0) + fromNatural);
+        d.putInt("treeFused", d.getIntOr("treeFused", 0) + fromFused);
+        String list = d.getStringOr("treeNodes", "");
+        d.putString("treeNodes", (list.isEmpty() ? "" : list + ",") + id + ":" + fromNatural + ":" + fromFused);
+        dirty(p);
+        return true;
+    }
+
+    /** Severing the Monarch attachment removes nodes paid for with fused points. */
+    static void dropFusedNodes(CompoundTag d) {
+        var keep = new ArrayList<String>();
+        for (String e : d.getStringOr("treeNodes", "").split(",")) {
+            if (e.isEmpty()) continue;
+            String[] f = e.split(":");
+            if (f.length < 3 || Integer.parseInt(f[2]) == 0) keep.add(e);
+        }
+        d.putString("treeNodes", String.join(",", keep));
+        d.putInt("treeFused", 0);
+    }
+
+    public static int stamina(ServerPlayer p) { return Cultivation.stamina(d(p)); }
+    public static int staminaMax(ServerPlayer p) { return Cultivation.staminaMax(d(p)); }
+    public static int mana(ServerPlayer p) { return Cultivation.mana(d(p)); }
+    public static int manaMax(ServerPlayer p) { return Cultivation.manaMax(d(p)); }
+    /** Magika circuit multipliers (general, any affinity): effect duration, magical damage, healing/shields, Mana cooldowns, magical damage taken. */
+    public static double circuitDuration(ServerPlayer p) { return Circuits.duration(d(p)); }
+    public static double circuitPower(ServerPlayer p) { return Circuits.power(d(p)); }
+    public static double circuitSupport(ServerPlayer p) { return Circuits.support(d(p)); }
+    public static double circuitCooldown(ServerPlayer p) { return Circuits.cooldown(d(p)); }
+    public static double circuitWard(ServerPlayer p) { return Circuits.ward(d(p)); }
+    public static boolean payStamina(ServerPlayer p, int n) { boolean ok = Cultivation.payStamina(d(p), n); if (ok) dirty(p); return ok; }
+    public static boolean payMana(ServerPlayer p, int n) { boolean ok = Cultivation.payMana(d(p), n); if (ok) dirty(p); return ok; }
+    public static void restoreStamina(ServerPlayer p, int n) {
+        var d = d(p); d.putInt("stamina", Math.min(Cultivation.staminaMax(d), Cultivation.stamina(d) + Math.max(0, n))); dirty(p);
+    }
+    /** Whether Magika (Mana) is open to this player: canon gates it behind the Monarch route. */
+    public static boolean monarch(ServerPlayer p) { return Cultivation.monarch(d(p)); }
+
+    // ---- Soul tree ledger (Noxys, 20 Dec 2026): soul points come from maximum-Tao milestones after the seal lifts. ----
+
+    public static boolean sealed(ServerPlayer p) { return Tao.sealed(d(p)); }
+    /** Launch-test hook: spend one Physical Point on a body stat through the real investment rules. */
+    public static String testInvest(ServerPlayer p, int stat) {
+        var d = d(p); int before = d.getIntOr("body", 0);
+        boolean ok = Cultivation.invest(d, Circuits.replace(before, stat, Body.rank(before, stat) + 1), d.getIntOr("allocation", 0), d.getIntOr("circuits", 0));
+        if (ok) { dirty(p); Body.apply(p, d); }
+        return "invest " + (ok ? "accepted" : "rejected") + ", stat " + stat + " rank " + Body.rank(before, stat) + " -> " + Body.rank(d.getIntOr("body", 0), stat) + ", ranks left " + Cultivation.freeRanks(d);
+    }
+    /** True once Systemus has returned to this world (its Character interface only exists then). */
+    public static boolean systemus(ServerPlayer p) { return Meditation.get(p).systemus; }
+    /** The soul's own maximum (milestones use this, not perk bonuses). */
+    public static int taoBase(ServerPlayer p) { return Tao.max(d(p)); }
+
+    /** Soul points earned by a maximum Tao: 5 per 100 up to 1,000, then 5 per 250. PROVISIONAL. */
+    public static int soulPointsFor(int max) {
+        if (max < 100) return 0;
+        return 5 * (Math.min(max, 1000) / 100) + 5 * (Math.max(0, max - 1000) / 250);
+    }
+
+    /** Highest unsealed maximum ever reached (points are not lost when Tao is). Updated by {@link #soulTick}. */
+    public static int soulPeak(ServerPlayer p) { return d(p).getIntOr("soulPeak", 0); }
+    public static int soulEarned(ServerPlayer p) { return soulPointsFor(soulPeak(p)); }
+    public static int soulFree(ServerPlayer p) { return soulEarned(p) - d(p).getIntOr("soulSpent", 0); }
+
+    public static List<String> soulNodes(ServerPlayer p) {
+        var out = new ArrayList<String>();
+        for (String e : d(p).getStringOr("soulNodes", "").split(",")) if (!e.isEmpty()) out.add(e);
+        return out;
+    }
+
+    public static boolean buySoul(ServerPlayer p, String id, int cost) {
+        var d = d(p);
+        if (cost < 0 || soulFree(p) < cost || soulNodes(p).contains(id)) return false;
+        String list = d.getStringOr("soulNodes", "");
+        d.putString("soulNodes", (list.isEmpty() ? "" : list + ",") + id);
+        d.putInt("soulSpent", d.getIntOr("soulSpent", 0) + cost);
+        dirty(p);
+        return true;
+    }
+
+    /** Universal skills learned from books. */
+    public static List<String> skills(ServerPlayer p) {
+        var out = new ArrayList<String>();
+        for (String e : d(p).getStringOr("skills", "").split(",")) if (!e.isEmpty()) out.add(e);
+        return out;
+    }
+    public static boolean learn(ServerPlayer p, String skill) {
+        if (skills(p).contains(skill)) return false;
+        var d = d(p); String list = d.getStringOr("skills", "");
+        d.putString("skills", (list.isEmpty() ? "" : list + ",") + skill); dirty(p); return true;
+    }
+
+    /**
+     * Once a second: refund the old Arts tree once (its Physical Points go back), record the soul's peak, apply the
+     * Tao perks of the soul tree. Returns true if a new milestone was reached (so the caller can tell the player).
+     */
+    public static boolean soulTick(ServerPlayer p, double taoMaxBonus, double regenPerMinute) {
+        var d = d(p); boolean changed = false, milestone = false;
+        if (d.getIntOr("treeVersion", 0) < 2) {
+            d.remove("treeNodes"); d.remove("treeNatural"); d.remove("treeFused"); d.putInt("treeVersion", 2); changed = true;
+        }
+        int bonus = Tao.sealed(d) ? 0 : (int) taoMaxBonus;
+        if (d.getIntOr("taoBonus", 0) != bonus) { d.putInt("taoBonus", bonus); changed = true; }
+        if (!Tao.sealed(d)) {
+            int base = Tao.max(d) - bonus;
+            if (base > d.getIntOr("soulPeak", 0)) {
+                milestone = soulPointsFor(base) > soulPointsFor(d.getIntOr("soulPeak", 0)) || (d.getIntOr("soulPeak", 0) < 100 && base >= 100);
+                d.putInt("soulPeak", base); changed = true;
+            }
+            if (regenPerMinute > 0) {
+                double carry = d.getDoubleOr("soulRegenCarry", 0) + regenPerMinute / 60.0;
+                int whole = (int) carry;
+                if (whole > 0 && Tao.restore(d, whole, false) > 0) changed = true;
+                d.putDouble("soulRegenCarry", carry - whole);
+            }
+        }
+        if (changed) dirty(p);
+        return milestone;
+    }
+
+    // ---- Character creation (#34): the player's soul journal, for eternia.creation. ----
+
+    /** The player's soul journal (server-authoritative). Call {@link #save} after changing it. */
+    public static CompoundTag journal(ServerPlayer p) { return d(p); }
+    public static void save(ServerPlayer p) { dirty(p); }
+
+    /** One trained rank in a body stat, earned by a background (natural, not bought with points). */
+    public static void grantRank(ServerPlayer p, int stat) {
+        var d = d(p);
+        int body = d.getIntOr("body", 0), rank = Body.rank(body, stat);
+        if (rank >= 10) return;
+        d.putInt("body", Circuits.replace(body, stat, rank + 1));
+        int nat = d.getIntOr("naturalBody", 0);
+        d.putInt("naturalBody", Circuits.replace(nat, stat, Body.rank(nat, stat) + 1));
+        dirty(p); Body.apply(p, d);
+    }
+}

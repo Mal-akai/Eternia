@@ -11,6 +11,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
+import net.minecraft.world.item.equipment.Equippable;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.NeoForgeMod;
@@ -26,7 +27,9 @@ public final class DragonWings extends Item {
     private static final AttributeModifier BACK_LIFT=new AttributeModifier(BACK,1,AttributeModifier.Operation.ADD_VALUE);
     final String affinity;
     public DragonWings(Item.Properties p,String affinity){
-        super(p.durability(432).component(DataComponents.GLIDER,net.minecraft.util.Unit.INSTANCE).equippable(EquipmentSlot.CHEST).fireResistant().rarity(Rarity.EPIC)
+        super(p.durability(432).component(DataComponents.GLIDER,net.minecraft.util.Unit.INSTANCE).component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST)
+            .setAsset(net.minecraft.resources.ResourceKey.create(net.minecraft.world.item.equipment.EquipmentAssets.ROOT_ID,
+                Identifier.fromNamespaceAndPath(Dragonkind.ID,"dragon_gear/"+affinity))).build()).fireResistant().rarity(Rarity.EPIC)
             .component(DataComponents.UNBREAKABLE,net.minecraft.util.Unit.INSTANCE)
             .attributes(ItemAttributeModifiers.builder().add(NeoForgeMod.CREATIVE_FLIGHT,
                 new AttributeModifier(LIFT,1,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.CHEST).build()));
@@ -75,3 +78,4 @@ public final class DragonWings extends Item {
         if(!flying&&shown)attr.removeModifier(BEATING);
     }
 }
+

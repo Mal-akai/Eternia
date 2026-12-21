@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "MGM",
+    " D "
+  ],
+  "key": {
+    "D": "eternia_artisans:uncommon_mana_crystal_dust",
+    "M": "eternia:magisteel_ingot",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:pure_magisteel_ingot",
+    "count": 1
+  }
+}

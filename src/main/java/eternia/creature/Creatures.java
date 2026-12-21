@@ -19,6 +19,7 @@ public final class Creatures {
 
     public Creatures(IEventBus bus) {
         ENTITIES.register(bus);
+        eternia.vfx.SpellFx.register(bus);
         bus.addListener(Creatures::attributes);
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) CreaturesClient.install(bus);
     }

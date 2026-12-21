@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:echo_shard",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "universal_echo_sense"
+      },
+      "minecraft:custom_name": {
+        "text": "Skill Book: Echo Sense",
+        "color": "gold",
+        "italic": false
+      }
+    }
+  }
+}

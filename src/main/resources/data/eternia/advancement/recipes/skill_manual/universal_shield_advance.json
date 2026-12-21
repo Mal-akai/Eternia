@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:book"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_book"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "eternia:skill_manual/universal_shield_advance"
+    ]
+  },
+  "sends_telemetry_event": false
+}

@@ -1,0 +1,1147 @@
+{
+  "BREATHE": {
+    "fuel": "MANA",
+    "meaning": "Sustain, restore and command breath.",
+    "affinity": "Water",
+    "abilities": [
+      {
+        "id": "breathe_gill",
+        "name": "Deep Breath",
+        "desc": "Hold breath underwater.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 5,
+        "cd": 15,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "WATER",
+        "do": [
+          [
+            "effect",
+            "minecraft:water_breathing",
+            10,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "breathe_renew",
+        "name": "Renewing Breath",
+        "desc": "Recover a small amount of health with a measured breath.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 8,
+        "cd": 20,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "WATER",
+        "do": [
+          [
+            "heal",
+            3
+          ]
+        ]
+      },
+      {
+        "id": "breathe_vacuum",
+        "name": "Breathless Ring",
+        "desc": "A breath-born pressure ring weakens and slows nearby non-allied creatures.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 18,
+        "cd": 30,
+        "target": "area",
+        "range": 5,
+        "radius": 5,
+        "theme": "WATER",
+        "do": [
+          [
+            "effect",
+            "minecraft:weakness",
+            6,
+            0
+          ],
+          [
+            "effect",
+            "minecraft:slowness",
+            6,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "SHELTER": {
+    "fuel": "STAMINA",
+    "meaning": "Provide sanctuary against forces and harm.",
+    "affinity": "Earth",
+    "abilities": [
+      {
+        "id": "shelter_brace",
+        "name": "Earthen Shelter",
+        "desc": "Brace against damage.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 8,
+        "cd": 15,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "EARTH",
+        "do": [
+          [
+            "effect",
+            "minecraft:resistance",
+            5,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "shelter_screen",
+        "name": "Sheltering Screen",
+        "desc": "Provide protective cover to yourself and nearby players.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 10,
+        "cd": 18,
+        "target": "allies",
+        "range": 8,
+        "radius": 8,
+        "theme": "EARTH",
+        "do": [
+          [
+            "effect",
+            "minecraft:resistance",
+            6,
+            0
+          ],
+          [
+            "self",
+            "minecraft:resistance",
+            6,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "shelter_sanctuary",
+        "name": "Sanctuary Ring",
+        "desc": "Provide protective cover to yourself and nearby players.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 22,
+        "cd": 35,
+        "target": "allies",
+        "range": 6,
+        "radius": 6,
+        "theme": "EARTH",
+        "do": [
+          [
+            "effect",
+            "minecraft:resistance",
+            7,
+            0
+          ],
+          [
+            "self",
+            "minecraft:resistance",
+            7,
+            0
+          ],
+          [
+            "effect",
+            "minecraft:regeneration",
+            3,
+            0
+          ],
+          [
+            "self",
+            "minecraft:regeneration",
+            3,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "PROPEL": {
+    "fuel": "STAMINA",
+    "meaning": "Impart motion to oneself or another thing.",
+    "affinity": "Air",
+    "abilities": [
+      {
+        "id": "propel_burst",
+        "name": "Propulsion Step",
+        "desc": "Launch forward.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 6,
+        "cd": 5,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "WIND",
+        "do": [
+          [
+            "dash",
+            1.35,
+            0.2
+          ]
+        ]
+      },
+      {
+        "id": "propel_thrust",
+        "name": "Directed Thrust",
+        "desc": "Push a target away.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 8,
+        "cd": 8,
+        "target": "aimed",
+        "range": 7,
+        "radius": 7,
+        "theme": "WIND",
+        "do": [
+          [
+            "push",
+            1.7,
+            0.2
+          ]
+        ]
+      },
+      {
+        "id": "propel_wave",
+        "name": "Propulsive Wave",
+        "desc": "Push nearby non-allied creatures away.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 18,
+        "cd": 22,
+        "target": "area",
+        "range": 6,
+        "radius": 6,
+        "theme": "WIND",
+        "do": [
+          [
+            "push",
+            2,
+            0.2
+          ]
+        ]
+      }
+    ]
+  },
+  "UNCOVER": {
+    "fuel": "MANA",
+    "meaning": "Expose that which is obscured or concealed.",
+    "affinity": "Light",
+    "abilities": [
+      {
+        "id": "uncover_seek",
+        "name": "Uncover Presence",
+        "desc": "Expose nearby hostile entities.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 6,
+        "cd": 18,
+        "target": "area",
+        "range": 10,
+        "radius": 10,
+        "theme": "LIGHT",
+        "do": [
+          [
+            "effect",
+            "minecraft:glowing",
+            7.5,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "uncover_clarity",
+        "name": "Unveiled Sight",
+        "desc": "Clear harmful status effects.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 8,
+        "cd": 20,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "LIGHT",
+        "do": [
+          [
+            "effect",
+            "minecraft:night_vision",
+            12,
+            0
+          ],
+          [
+            "cleanse"
+          ]
+        ]
+      },
+      {
+        "id": "uncover_truth",
+        "name": "Veilbreak",
+        "desc": "Highlight the aimed creature even if it is concealed.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 17,
+        "cd": 28,
+        "target": "aimed",
+        "range": 12,
+        "radius": 12,
+        "theme": "LIGHT",
+        "do": [
+          [
+            "effect",
+            "minecraft:glowing",
+            8,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "STILL": {
+    "fuel": "MANA",
+    "meaning": "Reduce motion and bring activity to rest.",
+    "affinity": "Ice",
+    "abilities": [
+      {
+        "id": "still_halt",
+        "name": "Still Step",
+        "desc": "Slow a single enemy.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 6,
+        "cd": 10,
+        "target": "aimed",
+        "range": 8,
+        "radius": 8,
+        "theme": "ICE",
+        "do": [
+          [
+            "effect",
+            "minecraft:slowness",
+            5,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "still_calm",
+        "name": "Still Heart",
+        "desc": "Steady your body against disruption.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 8,
+        "cd": 15,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "ICE",
+        "do": [
+          [
+            "effect",
+            "minecraft:resistance",
+            5,
+            0
+          ],
+          [
+            "cleanse"
+          ]
+        ]
+      },
+      {
+        "id": "still_silence",
+        "name": "Stilled Field",
+        "desc": "Hinder nearby non-allied creatures' movement.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 20,
+        "cd": 30,
+        "target": "area",
+        "range": 6,
+        "radius": 6,
+        "theme": "ICE",
+        "do": [
+          [
+            "effect",
+            "minecraft:slowness",
+            7,
+            2
+          ],
+          [
+            "effect",
+            "minecraft:weakness",
+            5,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "BALANCE": {
+    "fuel": "STAMINA",
+    "meaning": "Bring forces into equilibrium.",
+    "affinity": "Earth",
+    "abilities": [
+      {
+        "id": "balance_stance",
+        "name": "Balanced Stance",
+        "desc": "Stabilize your stance.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 6,
+        "cd": 10,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "EARTH",
+        "do": [
+          [
+            "effect",
+            "minecraft:resistance",
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "balance_recover",
+        "name": "Recover Balance",
+        "desc": "Remove harmful status effects.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 9,
+        "cd": 14,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "EARTH",
+        "do": [
+          [
+            "cleanse"
+          ],
+          [
+            "effect",
+            "minecraft:speed",
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "balance_equalize",
+        "name": "Equalizing Strike",
+        "desc": "Hinder and weaken the aimed creature.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 18,
+        "cd": 24,
+        "target": "aimed",
+        "range": 6,
+        "radius": 6,
+        "theme": "EARTH",
+        "do": [
+          [
+            "effect",
+            "minecraft:weakness",
+            5,
+            1
+          ],
+          [
+            "effect",
+            "minecraft:slowness",
+            5,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "CUSHION": {
+    "fuel": "STAMINA",
+    "meaning": "Soften impact and absorb force.",
+    "affinity": "Air",
+    "abilities": [
+      {
+        "id": "cushion_fall",
+        "name": "Cushioned Fall",
+        "desc": "Soften a fall.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 5,
+        "cd": 12,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "WIND",
+        "do": [
+          [
+            "effect",
+            "minecraft:slow_falling",
+            5,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "cushion_impact",
+        "name": "Impact Cushion",
+        "desc": "Reduce incoming injury briefly.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 8,
+        "cd": 14,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "WIND",
+        "do": [
+          [
+            "effect",
+            "minecraft:resistance",
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "cushion_buffer",
+        "name": "Buffer Field",
+        "desc": "Form a shared cushion around allies.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 17,
+        "cd": 28,
+        "target": "allies",
+        "range": 6,
+        "radius": 6,
+        "theme": "WIND",
+        "do": [
+          [
+            "effect",
+            "minecraft:resistance",
+            5,
+            0
+          ],
+          [
+            "self",
+            "minecraft:resistance",
+            5,
+            0
+          ],
+          [
+            "effect",
+            "minecraft:slow_falling",
+            5,
+            0
+          ],
+          [
+            "self",
+            "minecraft:slow_falling",
+            5,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "FOCUS": {
+    "fuel": "MANA",
+    "meaning": "Concentrate attention or power.",
+    "affinity": "Light",
+    "abilities": [
+      {
+        "id": "focus_attention",
+        "name": "Focused Attention",
+        "desc": "Remove visual disruption and haste your work.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 6,
+        "cd": 15,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "LIGHT",
+        "do": [
+          [
+            "cleanse"
+          ],
+          [
+            "effect",
+            "minecraft:haste",
+            5,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "focus_point",
+        "name": "Focused Point",
+        "desc": "Mark a single target for precision.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 7,
+        "cd": 12,
+        "target": "aimed",
+        "range": 14,
+        "radius": 14,
+        "theme": "LIGHT",
+        "do": [
+          [
+            "effect",
+            "minecraft:glowing",
+            6,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "focus_concentrate",
+        "name": "Concentrated Ray",
+        "desc": "Deliver a focused strike.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 18,
+        "cd": 22,
+        "target": "aimed",
+        "range": 16,
+        "radius": 16,
+        "theme": "LIGHT",
+        "do": [
+          [
+            "damage",
+            7,
+            "LIGHT"
+          ]
+        ]
+      }
+    ]
+  },
+  "NOURISH": {
+    "fuel": "MANA",
+    "meaning": "Supply what is needed for growth and recovery.",
+    "affinity": "Earth",
+    "abilities": [
+      {
+        "id": "nourish_vigor",
+        "name": "Nourishing Touch",
+        "desc": "Restore health to yourself and nearby players.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 7,
+        "cd": 14,
+        "target": "allies",
+        "range": 5,
+        "radius": 5,
+        "theme": "EARTH",
+        "do": [
+          [
+            "heal",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "nourish_meal",
+        "name": "Natural Sustenance",
+        "desc": "Restore hunger through magical nourishment.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 10,
+        "cd": 20,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "EARTH",
+        "do": [
+          [
+            "effect",
+            "minecraft:saturation",
+            0.6,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "nourish_garden",
+        "name": "Nourishing Aura",
+        "desc": "Restore health to yourself and nearby players.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 20,
+        "cd": 35,
+        "target": "allies",
+        "range": 6,
+        "radius": 6,
+        "theme": "EARTH",
+        "do": [
+          [
+            "effect",
+            "minecraft:regeneration",
+            6,
+            0
+          ],
+          [
+            "self",
+            "minecraft:regeneration",
+            6,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "DISSOLVE": {
+    "fuel": "MANA",
+    "meaning": "Break cohesion and disperse bound substances.",
+    "affinity": "Water",
+    "abilities": [
+      {
+        "id": "dissolve_film",
+        "name": "Dissolving Film",
+        "desc": "Weaken the aimed creature.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 7,
+        "cd": 12,
+        "target": "aimed",
+        "range": 8,
+        "radius": 8,
+        "theme": "WATER",
+        "do": [
+          [
+            "effect",
+            "minecraft:weakness",
+            5,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "dissolve_rinse",
+        "name": "Dissolving Rinse",
+        "desc": "Remove harmful status effects from yourself.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 9,
+        "cd": 16,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "WATER",
+        "do": [
+          [
+            "cleanse"
+          ]
+        ]
+      },
+      {
+        "id": "dissolve_wash",
+        "name": "Cohesion Break",
+        "desc": "Weaken and damage the aimed creature.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 20,
+        "cd": 30,
+        "target": "aimed",
+        "range": 10,
+        "radius": 10,
+        "theme": "WATER",
+        "do": [
+          [
+            "effect",
+            "minecraft:weakness",
+            5,
+            1
+          ],
+          [
+            "damage",
+            4,
+            "WATER"
+          ]
+        ]
+      }
+    ]
+  },
+  "PIVOT": {
+    "fuel": "STAMINA",
+    "meaning": "Change direction around a point.",
+    "affinity": "Air",
+    "abilities": [
+      {
+        "id": "pivot_turn",
+        "name": "Pivot Step",
+        "desc": "Pivot into a short burst of forward momentum.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 5,
+        "cd": 5,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "WIND",
+        "do": [
+          [
+            "dash",
+            0.9,
+            0.2
+          ]
+        ]
+      },
+      {
+        "id": "pivot_retreat",
+        "name": "Reverse Pivot",
+        "desc": "Redirect yourself backward.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 6,
+        "cd": 7,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "WIND",
+        "do": [
+          [
+            "dash",
+            -1.1,
+            0.2
+          ]
+        ]
+      },
+      {
+        "id": "pivot_orbit",
+        "name": "Pivot Sweep",
+        "desc": "Redirect surrounding non-allied creatures outward.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 16,
+        "cd": 22,
+        "target": "area",
+        "range": 4,
+        "radius": 4,
+        "theme": "WIND",
+        "do": [
+          [
+            "push",
+            1.5,
+            0.2
+          ],
+          [
+            "effect",
+            "minecraft:slowness",
+            3,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "EXHALE": {
+    "fuel": "STAMINA",
+    "meaning": "Expel energy or matter outward.",
+    "affinity": "Air",
+    "abilities": [
+      {
+        "id": "exhale_gust",
+        "name": "Exhaled Gust",
+        "desc": "Expel a short gust at a foe.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 6,
+        "cd": 7,
+        "target": "aimed",
+        "range": 6,
+        "radius": 6,
+        "theme": "WIND",
+        "do": [
+          [
+            "push",
+            1.2,
+            0.2
+          ]
+        ]
+      },
+      {
+        "id": "exhale_purge",
+        "name": "Purging Exhale",
+        "desc": "Expel harmful status effects.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 8,
+        "cd": 16,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "WIND",
+        "do": [
+          [
+            "cleanse"
+          ]
+        ]
+      },
+      {
+        "id": "exhale_storm",
+        "name": "Expulsion Wave",
+        "desc": "Expel nearby threats with a gust.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 17,
+        "cd": 24,
+        "target": "area",
+        "range": 5,
+        "radius": 5,
+        "theme": "WIND",
+        "do": [
+          [
+            "push",
+            2,
+            0.2
+          ],
+          [
+            "damage",
+            3,
+            "WIND"
+          ]
+        ]
+      }
+    ]
+  },
+  "INSULATE": {
+    "fuel": "STAMINA",
+    "meaning": "Separate a subject from harmful transfer.",
+    "affinity": "Earth",
+    "abilities": [
+      {
+        "id": "insulate_heat",
+        "name": "Thermal Insulation",
+        "desc": "Buffer heat and flame.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 8,
+        "cd": 20,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "EARTH",
+        "do": [
+          [
+            "effect",
+            "minecraft:fire_resistance",
+            7,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "insulate_force",
+        "name": "Force Insulation",
+        "desc": "Buffer physical harm.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 9,
+        "cd": 18,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "EARTH",
+        "do": [
+          [
+            "effect",
+            "minecraft:resistance",
+            5,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "insulate_layer",
+        "name": "Isolating Layer",
+        "desc": "Shield nearby allies from heat and damage.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 20,
+        "cd": 36,
+        "target": "allies",
+        "range": 6,
+        "radius": 6,
+        "theme": "EARTH",
+        "do": [
+          [
+            "effect",
+            "minecraft:fire_resistance",
+            9,
+            0
+          ],
+          [
+            "self",
+            "minecraft:fire_resistance",
+            9,
+            0
+          ],
+          [
+            "effect",
+            "minecraft:resistance",
+            6,
+            0
+          ],
+          [
+            "self",
+            "minecraft:resistance",
+            6,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "LURE": {
+    "fuel": "MANA",
+    "meaning": "Draw attention toward a chosen source.",
+    "affinity": "Sound",
+    "abilities": [
+      {
+        "id": "lure_signal",
+        "name": "Luring Signal",
+        "desc": "Mark a target with an obvious signal.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 5,
+        "cd": 10,
+        "target": "aimed",
+        "range": 10,
+        "radius": 10,
+        "theme": "SOUND",
+        "do": [
+          [
+            "effect",
+            "minecraft:glowing",
+            6,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "lure_draw",
+        "name": "Draw Near",
+        "desc": "Pull a target toward the caster.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 8,
+        "cd": 12,
+        "target": "aimed",
+        "range": 8,
+        "radius": 8,
+        "theme": "SOUND",
+        "do": [
+          [
+            "push",
+            -1.4,
+            0.15
+          ]
+        ]
+      },
+      {
+        "id": "lure_gather",
+        "name": "Gathering Call",
+        "desc": "Draw nearby non-allied creatures toward you.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 20,
+        "cd": 28,
+        "target": "area",
+        "range": 7,
+        "radius": 7,
+        "theme": "SOUND",
+        "do": [
+          [
+            "push",
+            -1.5,
+            0.15
+          ],
+          [
+            "effect",
+            "minecraft:glowing",
+            5,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "REPEL": {
+    "fuel": "STAMINA",
+    "meaning": "Drive things away from oneself or a chosen point.",
+    "affinity": "Air",
+    "abilities": [
+      {
+        "id": "repel_shove",
+        "name": "Repelling Shove",
+        "desc": "Drive a close enemy away.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 6,
+        "cd": 8,
+        "target": "aimed",
+        "range": 4,
+        "radius": 4,
+        "theme": "WIND",
+        "do": [
+          [
+            "push",
+            1.6,
+            0.2
+          ]
+        ]
+      },
+      {
+        "id": "repel_guard",
+        "name": "Repelling Guard",
+        "desc": "Brace against approaching foes.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 1,
+        "cost": 9,
+        "cd": 16,
+        "target": "self",
+        "range": 0,
+        "radius": 0,
+        "theme": "WIND",
+        "do": [
+          [
+            "effect",
+            "minecraft:resistance",
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "repel_field",
+        "name": "Repulsion Field",
+        "desc": "Push away nearby non-allied creatures.",
+        "en": "Attuned authority strengthens supported effects and extends their duration, range or intensity.",
+        "stage": 2,
+        "cost": 18,
+        "cd": 24,
+        "target": "area",
+        "range": 6,
+        "radius": 6,
+        "theme": "WIND",
+        "do": [
+          [
+            "push",
+            2.2,
+            0.2
+          ]
+        ]
+      }
+    ]
+  }
+}

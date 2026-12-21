@@ -1,0 +1,72 @@
+package eternia.vfx;
+
+import eternia.port.PortGui;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+
+/**
+ * Client half of {@link ImpactFrame}. Timeline (real time, so it is the same at any frame rate):
+ * 0-45 ms a tinted white flash; 45-130 ms a near-black frame with white speed lines bursting from the centre;
+ * then everything fades by 260 ms. The camera shakes for 320 ms, hardest at the start. Honours the vanilla
+ * "Screen Effect Scale" (distortion) option so players can turn it down.
+ */
+@EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
+public final class ImpactClient {
+    private ImpactClient() {}
+    static final Identifier LINES = Identifier.fromNamespaceAndPath("eternia", "textures/fx/speed_lines.png");
+    static long start = -1; static int strength, rgb; static float angle;
+
+    public static void receive(ImpactFrame f) {
+        start = System.nanoTime(); strength = f.strength(); rgb = f.rgb() & 0xffffff;
+        angle = (float) (Math.random() * Math.PI * 2);
+    }
+
+    static float ms() { return start < 0 ? 1e9f : (System.nanoTime() - start) / 1e6f; }
+
+    static double scale() { return Minecraft.getInstance().options.screenEffectScale().get(); }
+
+    @SubscribeEvent
+    public static void overlay(RenderGuiLayerEvent.Post e) {
+        if (!e.getName().equals(VanillaGuiLayers.HOTBAR)) return;
+        float t = ms(); double s = scale();
+        if (t > 260 || s <= 0) return;
+        var g = e.getGuiGraphics();
+        int w = g.guiWidth(), h = g.guiHeight();
+        float k = (float) s * (0.55f + 0.15f * strength);
+        if (t < 45) {
+            int a = (int) (255 * Math.min(0.85f, k));
+            int c = mix(rgb, 0xffffff, 0.6f);
+            g.fill(0, 0, w, h, (a << 24) | c);
+        } else if (t < 130 && strength >= 2) {
+            g.fill(0, 0, w, h, ((int) (235 * Math.min(1f, k)) << 24));
+            int size = Math.max(w, h) * 2;
+            PortGui.blitTint(g, LINES, w / 2 - size / 2, h / 2 - size / 2, 0, 0, size, size, size, size, 0xffffffff);
+        } else {
+            float fade = 1f - (t - (strength >= 2 ? 130 : 45)) / (260f - (strength >= 2 ? 130 : 45));
+            int a = (int) (140 * Math.max(0, fade) * Math.min(1f, k));
+            g.fill(0, 0, w, h, (a << 24) | rgb);
+        }
+    }
+
+    @SubscribeEvent
+    public static void shake(ViewportEvent.ComputeCameraAngles e) {
+        float t = ms(); double s = scale();
+        if (t > 320 || s <= 0) return;
+        float amp = (float) (s * strength * 1.6 * (1 - t / 320f) * (1 - t / 320f));
+        float phase = t * 0.09f;
+        e.setPitch(e.getPitch() + amp * (float) Math.sin(phase * 1.7 + angle));
+        e.setYaw(e.getYaw() + amp * 0.8f * (float) Math.cos(phase * 1.3 + angle));
+        e.setRoll(e.getRoll() + amp * 0.6f * (float) Math.sin(phase * 2.3));
+    }
+
+    static int mix(int a, int b, float f) {
+        int r = (int) (((a >> 16) & 255) * (1 - f) + ((b >> 16) & 255) * f), g = (int) (((a >> 8) & 255) * (1 - f) + ((b >> 8) & 255) * f), bl = (int) ((a & 255) * (1 - f) + (b & 255) * f);
+        return (r << 16) | (g << 8) | bl;
+    }
+}

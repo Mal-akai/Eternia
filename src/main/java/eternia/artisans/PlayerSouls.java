@@ -13,7 +13,7 @@ public final class PlayerSouls {
 
     public static SoulView of(ServerPlayer p) {
         return new SoulView() {
-            public int capacity() { return Tao.capacity(Meditation.journal(p).getIntOr("tao", 0)); }
+            public int capacity() { return Tao.max(Meditation.journal(p)); }
             public int current() { return Tao.current(Meditation.journal(p)); }
             public int drain(int amount) {
                 var d = Meditation.journal(p);

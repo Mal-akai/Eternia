@@ -1,0 +1,41 @@
+package eternia.forging;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ToolMaterial;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredItem;
+
+/** Native materials and usable weapons, replacing the old third-party metallurgy inputs. */
+public final class Forging {
+    private static final DeferredRegister.Items ITEMS=DeferredRegister.createItems("eternia");
+    private static final DeferredRegister<CreativeModeTab> TABS=DeferredRegister.create(Registries.CREATIVE_MODE_TAB,"eternia");
+    public static final DeferredItem<Item> MAGISTEEL=ITEMS.registerSimpleItem("magisteel_ingot");
+    public static final DeferredItem<Item> PURE=ITEMS.registerSimpleItem("pure_magisteel_ingot");
+    public static final DeferredItem<Item> ORICHALCUM=ITEMS.registerSimpleItem("orichalcum_ingot");
+    public static final DeferredItem<Item> ADAMANTITE=ITEMS.registerSimpleItem("adamantite_ingot");
+    public static final DeferredItem<Item> HIIHIIROKANE=ITEMS.registerSimpleItem("hihiirokane_ingot");
+    public static final DeferredItem<Item> HILT=ITEMS.registerSimpleItem("relic_hilt");
+    // Initial playtest damage/attack speed only. Engravings and unique relic authorities are a separate system.
+    public static final DeferredItem<Item> ADAMANTITE_BLADE=ITEMS.registerSimpleItem("adamantite_blade",
+        ()->new Item.Properties().sword(ToolMaterial.NETHERITE,4.0f,-2.4f).fireResistant());
+    public static final DeferredItem<Item> HIIHIIROKANE_BLADE=ITEMS.registerSimpleItem("hihiirokane_blade",
+        ()->new Item.Properties().sword(ToolMaterial.NETHERITE,5.0f,-2.4f).fireResistant());
+    public static void register(IEventBus bus){
+        TABS.register("forging",()->CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.eternia.forging"))
+            .icon(()->new ItemStack(HIIHIIROKANE_BLADE.get()))
+            .displayItems((params,out)->{
+                out.accept(MAGISTEEL.get());out.accept(PURE.get());out.accept(ORICHALCUM.get());
+                out.accept(ADAMANTITE.get());out.accept(HIIHIIROKANE.get());out.accept(HILT.get());
+                out.accept(ADAMANTITE_BLADE.get());out.accept(HIIHIIROKANE_BLADE.get());
+            }).build());
+        ITEMS.register(bus);TABS.register(bus);
+        eternia.relics.SacredRelics.register(bus);
+    }
+    private Forging(){}
+}

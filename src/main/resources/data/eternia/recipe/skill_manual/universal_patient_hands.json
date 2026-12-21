@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:copper_ingot",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "universal_patient_hands"
+      },
+      "minecraft:custom_name": {
+        "text": "Skill Book: Patient Hands",
+        "color": "gold",
+        "italic": false
+      }
+    }
+  }
+}

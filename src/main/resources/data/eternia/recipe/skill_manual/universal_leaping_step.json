@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:rabbit_foot",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "universal_leaping_step"
+      },
+      "minecraft:custom_name": {
+        "text": "Skill Book: Leaping Step",
+        "color": "gold",
+        "italic": false
+      }
+    }
+  }
+}

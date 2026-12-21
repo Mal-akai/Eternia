@@ -785,227 +785,257 @@
   {
     "id": 1002,
     "key": "MEND",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Repair an existing break or tear, not create missing matter without a source.",
-    "affinity": "Unknown",
+    "affinity": "Water",
     "domains": [
       "restoration"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_tide"
+    ],
+    "primaryNative": "native_tide"
   },
   {
     "id": 1003,
     "key": "FORTIFY",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Strengthen existing structure or defense.",
-    "affinity": "Unknown",
+    "affinity": "Earth",
     "domains": [
       "defense"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
   },
   {
     "id": 1004,
     "key": "WEAKEN",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Reduce a specified strength or resistance.",
-    "affinity": "Unknown",
+    "affinity": "Water",
     "domains": [
       "debuff"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_tide"
+    ],
+    "primaryNative": "native_tide"
   },
   {
     "id": 1005,
     "key": "SLOW",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Reduce movement or rate; not remove time.",
-    "affinity": "Unknown",
+    "affinity": "Ice",
     "domains": [
       "motion"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_frost"
+    ],
+    "primaryNative": "native_frost"
   },
   {
     "id": 1006,
     "key": "HASTEN",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Increase the rate of a defined activity.",
-    "affinity": "Unknown",
+    "affinity": "Air",
     "domains": [
       "motion"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
   },
   {
     "id": 1007,
     "key": "GUIDE",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Direct a trajectory or behavior without automatic domination.",
-    "affinity": "Unknown",
+    "affinity": "Air",
     "domains": [
       "motion"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
   },
   {
     "id": 1008,
     "key": "PUSH",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Apply force away from an origin.",
-    "affinity": "Unknown",
+    "affinity": "Air",
     "domains": [
       "force"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
   },
   {
     "id": 1009,
     "key": "PULL",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Apply force toward an origin.",
-    "affinity": "Unknown",
+    "affinity": "Air",
     "domains": [
       "force"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
   },
   {
     "id": 1010,
     "key": "LIFT",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Move a target upward against a load.",
-    "affinity": "Unknown",
+    "affinity": "Air",
     "domains": [
       "force"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
   },
   {
     "id": 1011,
     "key": "BIND",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Constrain or join within defined conditions.",
-    "affinity": "Unknown",
+    "affinity": "Earth",
     "domains": [
       "restraint"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
   },
   {
     "id": 1012,
     "key": "SEVER",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Separate an existing connection; what qualifies is limited.",
-    "affinity": "Unknown",
+    "affinity": "Air",
     "domains": [
       "separation"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
   },
   {
     "id": 1013,
     "key": "RELEASE",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "End a restraint or stored state; not unrestricted creation.",
-    "affinity": "Unknown",
+    "affinity": "Air",
     "domains": [
       "freedom"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
   },
   {
     "id": 1014,
     "key": "SEAL",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Close or confine a target or opening.",
-    "affinity": "Unknown",
+    "affinity": "Earth",
     "domains": [
       "restraint"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
   },
   {
     "id": 1015,
     "key": "HIDE",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Reduce visibility or detection.",
-    "affinity": "Unknown",
+    "affinity": "Light",
     "domains": [
       "concealment"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_lamp"
+    ],
+    "primaryNative": "native_lamp"
   },
   {
     "id": 1016,
     "key": "REVEAL",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Expose information already present.",
-    "affinity": "Unknown",
+    "affinity": "Light",
     "domains": [
       "perception"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_lamp"
+    ],
+    "primaryNative": "native_lamp"
   },
   {
     "id": 1017,
@@ -1025,17 +1055,19 @@
   {
     "id": 1018,
     "key": "SENSE",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Detect a defined class of phenomena.",
-    "affinity": "Unknown",
+    "affinity": "Light",
     "domains": [
       "perception"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_lamp"
+    ],
+    "primaryNative": "native_lamp"
   },
   {
     "id": 1019,
@@ -1055,32 +1087,36 @@
   {
     "id": 1020,
     "key": "ECHO",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Repeat a received sound or pattern.",
-    "affinity": "Unknown",
+    "affinity": "Sound",
     "domains": [
       "sound"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_chord"
+    ],
+    "primaryNative": "native_chord"
   },
   {
     "id": 1022,
     "key": "FREEZE",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Freeze a substance or cool within an authored domain; no automatic time stop.",
-    "affinity": "Unknown",
+    "affinity": "Ice",
     "domains": [
       "cold"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_frost"
+    ],
+    "primaryNative": "native_frost"
   },
   {
     "id": 1023,
@@ -1100,32 +1136,36 @@
   {
     "id": 1024,
     "key": "HEAT",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Increase thermal energy from a supplied source.",
-    "affinity": "Unknown",
+    "affinity": "Fire",
     "domains": [
       "heat"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_ember"
+    ],
+    "primaryNative": "native_ember"
   },
   {
     "id": 1025,
     "key": "COOL",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Reduce heat; account for displaced energy.",
-    "affinity": "Unknown",
+    "affinity": "Ice",
     "domains": [
       "cold"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_frost"
+    ],
+    "primaryNative": "native_frost"
   },
   {
     "id": 1026,
@@ -1145,32 +1185,36 @@
   {
     "id": 1027,
     "key": "GATHER",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Concentrate available entities or material.",
-    "affinity": "Unknown",
+    "affinity": "Air",
     "domains": [
       "distribution"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
   },
   {
     "id": 1028,
     "key": "SHAPE",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Alter the form of existing matter or energy.",
-    "affinity": "Unknown",
+    "affinity": "Earth",
     "domains": [
       "formation"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
   },
   {
     "id": 1029,
@@ -1220,47 +1264,53 @@
   {
     "id": 1032,
     "key": "TEMPER",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Improve resilience by controlled treatment.",
-    "affinity": "Unknown",
+    "affinity": "Fire",
     "domains": [
       "development"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_ember"
+    ],
+    "primaryNative": "native_ember"
   },
   {
     "id": 1033,
     "key": "GROW",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Develop an existing organism or structure.",
-    "affinity": "Unknown",
+    "affinity": "Earth",
     "domains": [
       "development"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
   },
   {
     "id": 1034,
     "key": "SHRINK",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Reduce size within a defined domain.",
-    "affinity": "Unknown",
+    "affinity": "Air",
     "domains": [
       "scale"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
   },
   {
     "id": 1035,
@@ -1280,77 +1330,87 @@
   {
     "id": 1036,
     "key": "ENDURE",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Withstand a continuing condition.",
-    "affinity": "Unknown",
+    "affinity": "Earth",
     "domains": [
       "endurance"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
   },
   {
     "id": 1037,
     "key": "GUARD",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Maintain protection against a defined threat.",
-    "affinity": "Unknown",
+    "affinity": "Earth",
     "domains": [
       "defense"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
   },
   {
     "id": 1038,
     "key": "REFLECT",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Redirect a specified incoming influence.",
-    "affinity": "Unknown",
+    "affinity": "Light",
     "domains": [
       "reflection"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_lamp"
+    ],
+    "primaryNative": "native_lamp"
   },
   {
     "id": 1039,
     "key": "ABSORB",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Take in available energy or matter within capacity.",
-    "affinity": "Unknown",
+    "affinity": "Water",
     "domains": [
       "consumption"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_tide"
+    ],
+    "primaryNative": "native_tide"
   },
   {
     "id": 1040,
     "key": "EMIT",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Release energy or material from a supplied source.",
-    "affinity": "Unknown",
+    "affinity": "Light",
     "domains": [
       "emission"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_lamp"
+    ],
+    "primaryNative": "native_lamp"
   },
   {
     "id": 1041,
@@ -1370,62 +1430,70 @@
   {
     "id": 1042,
     "key": "DISPERSE",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Spread or dissipate an existing concentration.",
-    "affinity": "Unknown",
+    "affinity": "Air",
     "domains": [
       "energy"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
   },
   {
     "id": 1043,
     "key": "PURIFY",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Remove defined impurities or contaminants.",
-    "affinity": "Unknown",
+    "affinity": "Water",
     "domains": [
       "restoration"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_tide"
+    ],
+    "primaryNative": "native_tide"
   },
   {
     "id": 1044,
     "key": "CORRODE",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Gradually degrade susceptible matter.",
-    "affinity": "Unknown",
+    "affinity": "Water",
     "domains": [
       "destruction"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_tide"
+    ],
+    "primaryNative": "native_tide"
   },
   {
     "id": 1045,
     "key": "SPLIT",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Divide an eligible target; not divide indivisible authority.",
-    "affinity": "Unknown",
+    "affinity": "Earth",
     "domains": [
       "separation"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
   },
   {
     "id": 1046,
@@ -1445,17 +1513,19 @@
   {
     "id": 1047,
     "key": "MARK",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Attach a detectable sign or identifier.",
-    "affinity": "Unknown",
+    "affinity": "Light",
     "domains": [
       "information"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_lamp"
+    ],
+    "primaryNative": "native_lamp"
   },
   {
     "id": 1048,
@@ -1520,17 +1590,19 @@
   {
     "id": 1052,
     "key": "RESTORE",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Return an eligible target to an established condition.",
-    "affinity": "Unknown",
+    "affinity": "Water",
     "domains": [
       "restoration"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_tide"
+    ],
+    "primaryNative": "native_tide"
   },
   {
     "id": 1053,
@@ -1550,32 +1622,36 @@
   {
     "id": 1054,
     "key": "DISRUPT",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Interfere with an existing process.",
-    "affinity": "Unknown",
+    "affinity": "Sound",
     "domains": [
       "opposition"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_chord"
+    ],
+    "primaryNative": "native_chord"
   },
   {
     "id": 1055,
     "key": "SILENCE",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Suppress sound in an authored scope.",
-    "affinity": "Unknown",
+    "affinity": "Sound",
     "domains": [
       "sound"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_chord"
+    ],
+    "primaryNative": "native_chord"
   },
   {
     "id": 1056,
@@ -1625,16 +1701,355 @@
   {
     "id": 1059,
     "key": "WARD",
-    "status": "candidate",
+    "status": "prototype",
     "owner": "",
     "meaning": "Establish a bounded protective effect.",
-    "affinity": "Unknown",
+    "affinity": "Light",
     "domains": [
       "defense"
     ],
-    "rollable": false,
+    "rollable": true,
     "monarchPolicy": "STANDARD",
-    "nativeAbilities": [],
-    "primaryNative": ""
+    "nativeAbilities": [
+      "native_lamp"
+    ],
+    "primaryNative": "native_lamp"
+  },
+  {
+    "id": 1060,
+    "key": "BALANCE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Bring forces into equilibrium.",
+    "affinity": "Earth",
+    "domains": [
+      "earth",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
+  },
+  {
+    "id": 1061,
+    "key": "CUSHION",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Soften impact and absorb force.",
+    "affinity": "Air",
+    "domains": [
+      "air",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
+  },
+  {
+    "id": 1062,
+    "key": "FOCUS",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Concentrate attention or power.",
+    "affinity": "Light",
+    "domains": [
+      "light",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_lamp"
+    ],
+    "primaryNative": "native_lamp"
+  },
+  {
+    "id": 1063,
+    "key": "NOURISH",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Supply what is needed for growth and recovery.",
+    "affinity": "Earth",
+    "domains": [
+      "earth",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
+  },
+  {
+    "id": 1064,
+    "key": "DISSOLVE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Break cohesion and disperse bound substances.",
+    "affinity": "Water",
+    "domains": [
+      "water",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_tide"
+    ],
+    "primaryNative": "native_tide"
+  },
+  {
+    "id": 1065,
+    "key": "PIVOT",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Change direction around a point.",
+    "affinity": "Air",
+    "domains": [
+      "air",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
+  },
+  {
+    "id": 1066,
+    "key": "EXHALE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Expel energy or matter outward.",
+    "affinity": "Air",
+    "domains": [
+      "air",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
+  },
+  {
+    "id": 1067,
+    "key": "INSULATE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Separate a subject from harmful transfer.",
+    "affinity": "Earth",
+    "domains": [
+      "earth",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
+  },
+  {
+    "id": 1068,
+    "key": "LURE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Draw attention toward a chosen source.",
+    "affinity": "Sound",
+    "domains": [
+      "sound",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_chord"
+    ],
+    "primaryNative": "native_chord"
+  },
+  {
+    "id": 1069,
+    "key": "REPEL",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Drive things away from oneself or a chosen point.",
+    "affinity": "Air",
+    "domains": [
+      "air",
+      "expression"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
+  },
+  {
+    "id": 1070,
+    "key": "SURGE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Release a sudden overwhelming rush.",
+    "affinity": "Water",
+    "domains": [
+      "water",
+      "force"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_tide"
+    ],
+    "primaryNative": "native_tide"
+  },
+  {
+    "id": 1071,
+    "key": "ROAR",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Project overwhelming sound and will.",
+    "affinity": "Sound",
+    "domains": [
+      "sound",
+      "fear"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_chord"
+    ],
+    "primaryNative": "native_chord"
+  },
+  {
+    "id": 1072,
+    "key": "PIERCE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Pass through any defence.",
+    "affinity": "Air",
+    "domains": [
+      "offense"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
+  },
+  {
+    "id": 1073,
+    "key": "THUNDER",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Call down the storm.",
+    "affinity": "Air",
+    "domains": [
+      "lightning"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
+  },
+  {
+    "id": 1074,
+    "key": "QUAKE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Shake the earth.",
+    "affinity": "Earth",
+    "domains": [
+      "earth",
+      "force"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
+  },
+  {
+    "id": 1075,
+    "key": "BLOOM",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Bring life into flower.",
+    "affinity": "Earth",
+    "domains": [
+      "nature",
+      "healing"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
+  },
+  {
+    "id": 1076,
+    "key": "GLIDE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Move freely on the air.",
+    "affinity": "Air",
+    "domains": [
+      "movement"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_gale"
+    ],
+    "primaryNative": "native_gale"
+  },
+  {
+    "id": 1077,
+    "key": "HUNT",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Pursue and bring down prey.",
+    "affinity": "Earth",
+    "domains": [
+      "hunting"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_stone"
+    ],
+    "primaryNative": "native_stone"
+  },
+  {
+    "id": 1078,
+    "key": "RADIATE",
+    "status": "prototype",
+    "owner": "",
+    "meaning": "Shine outward without end.",
+    "affinity": "Light",
+    "domains": [
+      "light"
+    ],
+    "rollable": true,
+    "monarchPolicy": "STANDARD",
+    "nativeAbilities": [
+      "native_lamp"
+    ],
+    "primaryNative": "native_lamp"
   }
 ]

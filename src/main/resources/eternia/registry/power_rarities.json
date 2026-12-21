@@ -1,0 +1,2685 @@
+{
+  "schemaVersion": 1,
+  "ladder": [
+    "COMMON",
+    "UNCOMMON",
+    "RARE",
+    "EPIC",
+    "LEGENDARY",
+    "ULTIMATE",
+    "DIVINE",
+    "TRANSCENDENT"
+  ],
+  "notes": [
+    "COMMON = Universal Skills: theoretically learnable by anyone if taught, with applicable prerequisites. Confirmed by GOD/Noxys.",
+    "All other content assignments are draft only; rarity is separate from mastery, source Word, fuel, power tier, damage and availability. Unknown IDs stay unrated. No automatic rarity bonuses or roll changes."
+  ],
+  "abilities": {
+    "ability_push_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_pull_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_lift_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_sever_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_hasten_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_gather_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_bind_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_guard_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_grow_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_endure_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_mend_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_purify_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_kindle_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_freeze_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_slow_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_reflect_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_reveal_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_hide_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_resonate_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_weaken_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_guide_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_release_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_seal_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_sense_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_echo_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_heat_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_cool_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_shape_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_shrink_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_absorb_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_emit_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_disperse_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_corrode_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_split_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_mark_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_disrupt_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_silence_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_ward_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_temper_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_fortify_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_restore_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_breathe_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_shelter_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_propel_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_uncover_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_still_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_balance_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_cushion_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_focus_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_nourish_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_dissolve_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_pivot_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_exhale_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_insulate_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_lure_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_repel_foundation": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_veilwalker": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_harmonic_bond": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_fracture_frequency": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_resonant_aegis": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_oracle_lens": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_vital_siphon": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_renewal_art": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_bulwark_keeper": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_motion_adept": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_mirror_weaver": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_collector": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_living_form": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "legend_the_one_genesis": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_the_one_authorship": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_the_one_divine_declaration": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_noxys_devouring_hand": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_noxys_abyssal_hunger": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_noxys_consumed_power": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_event_horizon": {
+      "rarity": "ULTIMATE",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_tao_exchange": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_vital_exchange": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_momentum_transfer": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_origin_ketsu_fracture_authority": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_origin_ketsu_liberating_break": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_origin_ketsu_ruinous_break": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_jinrui_realized_possibility": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_jinrui_materialized_outcome": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_jinrui_potential_fulfilled": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_raphael_illuminated_sight": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_raphael_radiant_light": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_raphael_guiding_light": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_cain_ketsu_fragmentation": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_cain_ketsu_cracked_defense": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_fatebreaker_ketsu_liberation": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_fatebreaker_ketsu_unrestrained_motion": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_original_cain_destruction": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_original_cain_breakdown": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_abel_comprehension": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_abel_applied_understanding": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_orpheus_burning_destruction": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_orpheus_sustained_burn": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_uriel_obscured_presence": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_uriel_obscured_perception": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_sol_helios_ignition": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_sol_helios_solar_spark": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_prometheus_existing_flame": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_prometheus_flame_preservation": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    }
+  },
+  "skills": {
+    "universal_braced_guard": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_lunge": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_palm_strike": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_leg_hook": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_broad_sweep": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_backstep": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_quickfoot": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_leaping_step": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_stone_breath": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_patient_hands": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_enduring_stride": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_shield_advance": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_measured_counter": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_hammer_palm": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_soft_landing": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_heat_sense": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_danger_sense": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_echo_sense": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_night_sense": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "universal_residue_sense": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_whirlwind": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_lunge": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_backstep": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_iron_body": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_battle_cry": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_intimidate": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_cleave": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_rising_strike": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_skull_bash": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_adrenaline": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_leap": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_ground_pound": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_second_skin": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_hamstring": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_last_stand": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "art_meditate": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_fire_bolt": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_ice_lance": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_lightning_bolt": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_water_jet": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_stone_bullet": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_wind_cutter": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_flame_wall": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_frost_nova": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_holy_light": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_shadow_bind": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_barrier": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_blink": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_haste": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_cure": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_gravity": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_chain_lightning": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_meteor": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_blizzard": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_heat_sense": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_danger_sense": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_night_eye": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_water_walk": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_feather_fall": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_poison_cloud": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "spell_soul_drain": {
+      "rarity": "COMMON",
+      "status": "CONFIRMED_CATEGORY"
+    },
+    "ability_push_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_push_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_push_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_push_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_push_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_push_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_pull_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_pull_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_pull_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_pull_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_pull_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_pull_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_lift_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_lift_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_lift_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_lift_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_lift_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_lift_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_sever_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_sever_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_sever_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_sever_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_sever_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_sever_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_hasten_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_hasten_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_hasten_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_hasten_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_hasten_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_hasten_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_gather_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_gather_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_gather_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_gather_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_gather_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_gather_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_bind_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_bind_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_bind_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_bind_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_bind_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_bind_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_guard_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_guard_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_guard_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_guard_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_guard_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_guard_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_grow_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_grow_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_grow_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_grow_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_grow_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_grow_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_endure_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_endure_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_endure_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_endure_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_endure_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_endure_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_mend_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_mend_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_mend_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_mend_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_mend_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_mend_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_purify_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_purify_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_purify_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_purify_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_purify_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_purify_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_kindle_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_kindle_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_kindle_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_kindle_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_kindle_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_kindle_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_freeze_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_freeze_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_freeze_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_freeze_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_freeze_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_freeze_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_slow_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_slow_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_slow_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_slow_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_slow_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_slow_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_reflect_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_reflect_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_reflect_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_reflect_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_reflect_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_reflect_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_reveal_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_reveal_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_reveal_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_reveal_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_reveal_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_reveal_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_hide_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_hide_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_hide_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_hide_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_hide_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_hide_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_resonate_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_resonate_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_resonate_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_resonate_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_resonate_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_resonate_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_weaken_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_weaken_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_weaken_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_weaken_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_weaken_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_weaken_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_guide_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_guide_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_guide_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_guide_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_guide_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_guide_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_release_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_release_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_release_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_release_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_release_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_release_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_seal_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_seal_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_seal_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_seal_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_seal_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_seal_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_sense_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_sense_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_sense_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_sense_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_sense_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_sense_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_echo_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_echo_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_echo_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_echo_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_echo_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_echo_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_heat_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_heat_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_heat_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_heat_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_heat_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_heat_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_cool_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_cool_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_cool_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_cool_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_cool_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_cool_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_shape_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_shape_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_shape_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_shape_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_shape_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_shape_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_shrink_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_shrink_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_shrink_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_shrink_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_shrink_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_shrink_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_absorb_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_absorb_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_absorb_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_absorb_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_absorb_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_absorb_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_emit_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_emit_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_emit_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_emit_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_emit_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_emit_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_disperse_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_disperse_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_disperse_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_disperse_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_disperse_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_disperse_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_corrode_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_corrode_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_corrode_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_corrode_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_corrode_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_corrode_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_split_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_split_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_split_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_split_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_split_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_split_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_mark_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_mark_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_mark_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_mark_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_mark_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_mark_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_disrupt_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_disrupt_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_disrupt_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_disrupt_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_disrupt_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_disrupt_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_silence_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_silence_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_silence_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_silence_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_silence_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_silence_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_ward_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_ward_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_ward_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_ward_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_ward_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_ward_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_temper_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_temper_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_temper_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_temper_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_temper_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_temper_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_fortify_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_fortify_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_fortify_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_fortify_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_fortify_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_fortify_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_restore_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_restore_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_restore_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_restore_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_restore_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_restore_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_breathe_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_breathe_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_breathe_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_breathe_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_breathe_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_breathe_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_shelter_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_shelter_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_shelter_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_shelter_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_shelter_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_shelter_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_propel_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_propel_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_propel_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_propel_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_propel_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_propel_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_uncover_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_uncover_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_uncover_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_uncover_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_uncover_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_uncover_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_still_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_still_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_still_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_still_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_still_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_still_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_balance_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_balance_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_balance_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_balance_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_balance_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_balance_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_cushion_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_cushion_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_cushion_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_cushion_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_cushion_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_cushion_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_focus_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_focus_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_focus_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_focus_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_focus_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_focus_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_nourish_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_nourish_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_nourish_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_nourish_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_nourish_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_nourish_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_dissolve_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_dissolve_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_dissolve_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_dissolve_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_dissolve_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_dissolve_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_pivot_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_pivot_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_pivot_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_pivot_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_pivot_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_pivot_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_exhale_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_exhale_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_exhale_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_exhale_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_exhale_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_exhale_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_insulate_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_insulate_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_insulate_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_insulate_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_insulate_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_insulate_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_lure_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_lure_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_lure_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_lure_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_lure_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_lure_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_repel_foundation_skill_1": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "gift_repel_0": {
+      "rarity": "UNCOMMON",
+      "status": "PROVISIONAL"
+    },
+    "ability_repel_foundation_skill_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_repel_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_repel_foundation_skill_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "gift_repel_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_veilwalker_fade": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_veilwalker_shared_veil": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_veilwalker_lost_trail": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "ability_veilwalker_silent_passage": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "ability_harmonic_bond_steady_note": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_harmonic_bond_shared_rhythm": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_harmonic_bond_harmonic_recovery": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "ability_fracture_frequency_vibrating_palm": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_fracture_frequency_material_shock": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_fracture_frequency_crescendo_break": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "ability_resonant_aegis_damping_shell": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_resonant_aegis_interference_ring": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_resonant_aegis_harmonic_guard": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "ability_oracle_lens_life_scan": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_oracle_lens_focus_read": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_oracle_lens_dark_perception": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "ability_vital_siphon_siphoning_touch": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_vital_siphon_absorption_shell": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_vital_siphon_feeding_wave": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "ability_renewal_art_minor_renewal": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_renewal_art_renewing_aura": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_renewal_art_cleansing_bloom": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "ability_bulwark_keeper_hold_line": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_bulwark_keeper_guard_circle": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_bulwark_keeper_stand_firm": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "ability_motion_adept_quickening": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_motion_adept_flash_step": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_motion_adept_overclock": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "ability_mirror_weaver_mirror_shell": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_mirror_weaver_rebounding_pulse": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_mirror_weaver_counterflash": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "ability_collector_collect": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_collector_reel_in": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_collector_convergence": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "ability_living_form_reinforced_form": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_living_form_agile_form": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "ability_living_form_power_form": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "legend_the_one_i_create_light": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_the_one_i_create_flame": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_the_one_i_create_force": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_the_one_i_create_life": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_the_one_i_create_shelter": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_the_one_i_create_motion": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_the_one_i_create_space": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_the_one_i_create_a_path": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_the_one_i_did_not_create_this_affliction": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_the_one_i_create_renewal": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_the_one_i_create_a_boundary": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_the_one_white_room_echo": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_noxys_devour_reserve": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_noxys_devour_vitality": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_noxys_devouring_grip": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_noxys_hunger_pulse": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_noxys_ravenous_maw": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_noxys_devouring_vortex": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_noxys_borrowed_vitality": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_noxys_hunger_shroud": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_noxys_abyssal_release": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_energy_absorption": {
+      "rarity": "ULTIMATE",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_recharge": {
+      "rarity": "ULTIMATE",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_refraction": {
+      "rarity": "ULTIMATE",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_overclock": {
+      "rarity": "ULTIMATE",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_quantum_rain": {
+      "rarity": "ULTIMATE",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_receive_tao": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_bestow_tao": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_greater_exchange": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_receive_vitality": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_bestow_vitality": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_greater_bestowal": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_transfer_impulse": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_transfer_lift": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_maho_transfer_momentum": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_origin_ketsu_break_guard": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_origin_ketsu_break_enhancement": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_origin_ketsu_break_force": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_origin_ketsu_break_affliction": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_origin_ketsu_break_restraint": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_origin_ketsu_break_pursuit": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_origin_ketsu_break_strike": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_origin_ketsu_break_formation": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_origin_ketsu_breaking_point": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_jinrui_actualize_motion": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_jinrui_actualize_protection": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_jinrui_actualize_recovery": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_jinrui_actualize_impulse": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_jinrui_actualize_impact": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_jinrui_actualize_a_field": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_jinrui_actualize_clarity": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_jinrui_actualize_strength": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_jinrui_actualize_renewal": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_raphael_illuminate_presence": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_raphael_illuminate_the_hidden": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_raphael_illuminate_the_path": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_raphael_ray_of_illumination": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_raphael_radiant_circle": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_raphael_pillar_of_light": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_raphael_restorative_light": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_raphael_light_of_clarity": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_raphael_benediction_of_light": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_cain_ketsu_shattering_strike": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_cain_ketsu_shard_burst": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_cain_ketsu_shattering_field": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_cain_ketsu_crack_guard": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_cain_ketsu_fracture_stance": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_cain_ketsu_fragmenting_wave": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_fatebreaker_ketsu_release_burden": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_fatebreaker_ketsu_free_passage": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_fatebreaker_ketsu_shared_liberation": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_fatebreaker_ketsu_open_step": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_fatebreaker_ketsu_unbound_flight": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_fatebreaker_ketsu_freedoms_wake": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_original_cain_ruin_strike": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_original_cain_destructive_arc": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_original_cain_ruin_field": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_original_cain_destroy_guard": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_original_cain_ruinous_advance": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_original_cain_destructive_pressure": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_abel_read_presence": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_abel_understand_soul": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_abel_focused_understanding": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_abel_read_the_battlefield": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_abel_recognize_harm": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_abel_share_clarity": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_orpheus_burn_touch": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_orpheus_burning_arc": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_orpheus_consuming_flame": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_orpheus_mark_to_burn": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_orpheus_burning_pressure": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_orpheus_blazing_boundary": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_uriel_obscure_self": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_uriel_obscure_pursuit": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_uriel_shared_obscurity": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_uriel_cloud_sight": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_uriel_obscuring_field": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_uriel_fade_from_view": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_sol_helios_ignite_target": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_sol_helios_ignition_wave": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_sol_helios_mass_ignition": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_sol_helios_solar_spark": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_sol_helios_kindled_body": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_sol_helios_ignition_crown": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_prometheus_shape_existing_fire": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_prometheus_draw_heat_from_flame": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_prometheus_command_existing_flame": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_prometheus_thermal_guard": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_prometheus_shared_heat_guard": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "legend_prometheus_end_existing_flame": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL_PROFILE"
+    },
+    "ember_dart": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "frost_guard": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "spell_flowbind": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "spell_shard_rise": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "spell_wind_shear": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "spell_rime_pin": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "spell_arc_needle": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "spell_bitter_dart": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "spell_shadow_press": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "spell_dawn_mend": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "magic_sense": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "dash": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "ground_slam": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "iron_skin": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "technique_driving_blow": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "technique_shoulder_drive": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "technique_sweeping_step": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "technique_falling_form": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "technique_measured_feint": {
+      "rarity": "COMMON",
+      "status": "PROVISIONAL_UNIVERSAL"
+    }
+  }
+}

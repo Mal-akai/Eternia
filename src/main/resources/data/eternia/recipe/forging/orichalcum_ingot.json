@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "CGC",
+    " D "
+  ],
+  "key": {
+    "D": "eternia_artisans:rare_mana_crystal_dust",
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:orichalcum_ingot",
+    "count": 1
+  }
+}

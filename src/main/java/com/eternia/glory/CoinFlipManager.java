@@ -334,6 +334,15 @@ public final class CoinFlipManager {
 
             if (!flip.revealed && age >= 22) {
                flip.revealed = true;
+               // The displayed result is bound to the same server-side roll as chat and the ledger.
+               // Only the temporary display uses this model; the real coin and inventory animation remain unchanged.
+               if (flip.visual != null && !flip.visual.isRemoved()) {
+                  var resultStack = new ItemStack(GloryMod.GOD_COIN.get());
+                  resultStack.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA,
+                     new net.minecraft.world.item.component.CustomModelData(
+                        List.of(flip.heads ? 1f : 2f), List.of(), List.of(), List.of()));
+                  flip.visual.getSlot(0).set(resultStack);
+               }
                if (flip.wagerId != null) {
                   ChallengeManager.onResult(server, flip.wagerId, false);
                   visualReveal(flip);

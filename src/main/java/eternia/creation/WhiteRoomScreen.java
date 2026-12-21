@@ -1,0 +1,251 @@
+package eternia.creation;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+
+/** White Room wishes. Only the final seal commits a character. */
+public final class WhiteRoomScreen extends Screen {
+    static final int INK = 0xff152737, SOFT = 0xff486071, GOLD = 0xffffda8b, SEA = 0xff146664;
+    int scroll, limit;
+    boolean waiting;
+    CreationOpen data;
+    final boolean preview;
+    int stage, power = -1, past = -1;
+    final long born = System.currentTimeMillis();
+
+    public WhiteRoomScreen(CreationOpen data, boolean preview, int stage) {
+        super(Component.literal("The White Room"));
+        this.data = data; this.preview = preview; this.stage = stage;
+    }
+
+    void update(CreationOpen next) {
+        waiting = false;
+        if (data.equals(next)) return;
+        data = next;
+        power = -1;
+        scroll = 0;
+        if (stage > 2) stage = 2;
+    }
+
+    @Override public boolean shouldCloseOnEsc() { return true; }
+    @Override public boolean isPauseScreen() { return false; }
+
+    // ---- Drawing ----
+    @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
+        int horizon = height * 3 / 5;
+        if (!preview) { g.fill(0, 0, width, height, 0x70ffffff); stages(g, mx, my); super.extractRenderState(g, mx, my, dt); return; }
+        // Preview: the painted scene. Sky white, faintly bluer near the horizon.
+        for (int y = 0; y < height; y += 2) {
+            int t = Math.min(255, Math.abs(y - horizon) * 255 / Math.max(1, horizon));
+            int c = 0xff000000 | mix(0xe6ecf2, 0xffffff, t);
+            g.fill(0, y, width, y + 2, c);
+        }
+        g.horizontalLine(0, width, horizon, 0xffdfe5eb);
+        ripples(g, horizon);
+        silhouette(g, width / 2, horizon);
+        stages(g, mx, my);
+        super.extractRenderState(g, mx, my, dt);
+    }
+
+    static int mix(int a, int b, int t) {
+        int r = ((a >> 16 & 255) * (255 - t) + (b >> 16 & 255) * t) / 255, gg = ((a >> 8 & 255) * (255 - t) + (b >> 8 & 255) * t) / 255,
+            bb = ((a & 255) * (255 - t) + (b & 255) * t) / 255;
+        return r << 16 | gg << 8 | bb;
+    }
+
+    void ripples(GuiGraphicsExtractor g, int horizon) {
+        double time = (System.currentTimeMillis() - born) / 1000.0;
+        int cx = width / 2, cy = height - 18;
+        for (int k = 0; k < 4; k++) {
+            double r = ((time * 40 + k * 70) % 280);
+            int alpha = (int) (120 * (1 - r / 280));
+            if (alpha <= 0) continue;
+            int color = alpha << 24 | 0x9aa8b6;
+            for (int a = 0; a < 180; a++) {
+                double ang = a * Math.PI / 90;
+                int x = cx + (int) (Math.cos(ang) * r * 1.6), y = cy + (int) (Math.sin(ang) * r * 0.32);
+                if (y < horizon || y >= height) continue;
+                g.fill(x, y, x + 2, y + 1, color);
+            }
+        }
+    }
+
+    void silhouette(GuiGraphicsExtractor g, int cx, int horizon) {
+        int base = horizon + 4, c = 0xe0181b20;
+        for (int y = -6; y <= 6; y++) { int w = (int) Math.sqrt(36 - y * y); g.fill(cx - w, base - 64 + y, cx + w, base - 63 + y, c); } // head
+        for (int y = 0; y < 30; y++) { int w = 9 + y / 6; g.fill(cx - w, base - 56 + y, cx + w, base - 55 + y, c); }                  // body
+        g.fill(cx - 8, base - 26, cx - 2, base, c); g.fill(cx + 2, base - 26, cx + 8, base, c);                                      // legs
+        g.fill(cx - 7, base, cx + 7, base + 1, 0x60181b20);                                                                          // reflection
+    }
+
+    int panelW() { return Math.min(480, width - 16); }
+    int left() { return (width - panelW()) / 2; }
+    int top() { return Math.max(8, (height - 248) / 2); }
+    int bottom() { return height - top(); }
+    int split() { return left() + Math.min(174, panelW() * 42 / 100); }
+    int count() { return stage == 2 ? data.names().size() : Creation.BACKGROUNDS.size(); }
+    int rowH() { return Math.min(36, (bottom() - top() - 68) / Math.max(1, count())); }
+    int rowY(int i) { return top() + 35 + i * rowH(); }
+    int selected() { return stage == 2 ? power : past; }
+    boolean choosing() { return stage == 2 || stage == 3; }
+    boolean ready() { return !waiting && (!choosing() || selected() >= 0); }
+
+    static boolean inside(double x, double y, int l, int t, int w, int h) {
+        return x >= l && x < l + w && y >= t && y < t + h;
+    }
+
+    String kit(Creation.Background bg) {
+        var items = new java.util.ArrayList<String>();
+        for (String spec : bg.items()) {
+            String[] parts = spec.substring(spec.indexOf(':') + 1).split("\\*");
+            items.add((parts.length > 1 ? parts[1] + "x " : "") + parts[0].replace('_', ' '));
+        }
+        return bg.story() + "\n\n" + String.join(", ", items);
+    }
+
+    String details() {
+        return switch (stage) {
+            case 0 -> "A ripple crosses the water. The figure opposite you speaks.\n\n"
+                + "\"Before you leave, ask me for three things. A body, a gift, and a memory to carry into Eternia.\"\n\n"
+                + "Esc to leave. Return to continue.";
+            case 1 -> "Human\n\n\"Your first breath will be human. What you become after that is yours to decide.\"\n\n"
+                + "Human is the only body available in this age. Your gift and past life are still yours to choose.";
+            case 2 -> power < 0 ? "Choose a gift to inspect its first technique and what you can unlock.\n\n"
+                + "Successful casts build mastery. Rerolling replaces all offers and changes your hidden Word."
+                : data.descriptions().get(power);
+            case 3 -> past < 0 ? "Choose a memory to see your starting training, equipment and books."
+                : kit(Creation.BACKGROUNDS.get(past));
+            default -> "Human   /   " + Creation.BACKGROUNDS.get(past).name() + "\n\n" + data.names().get(power)
+                + "\n" + data.descriptions().get(power).split("\n\n", 2)[0] + "\n\n"
+                + kit(Creation.BACKGROUNDS.get(past)) + "\n\nSeal your wishes to enter Eternia.";
+        };
+    }
+
+    void stages(GuiGraphicsExtractor g, int mx, int my) {
+        int l = left(), r = l + panelW(), t = top(), b = bottom();
+        int head = t + 28;
+        String title = switch (stage) {
+            case 0 -> "T H E   W H I T E   R O O M";
+            case 1 -> "I    /    A body for your soul";
+            case 2 -> "II    /    A gift from Systemus";
+            case 3 -> "III    /    A life remembered";
+            default -> "Seal your three wishes";
+        };
+        g.fill(l + 3, t + 4, r + 3, b + 4, 0x40223648);
+        g.fill(l, t, r, b, 0xf7f3f8f8);
+        g.fill(l, t, r, head, INK);
+        g.fill(l, head, r, head + 1, 0xffbf9550);
+        g.text(font, title, l + 30, t + 10, GOLD, false);
+        // Three points for the wishes, with a teal jewel below each completed wish.
+        for (int i = 0; i < 3; i++) {
+            int cx = l + 9 + 5 * i;
+            g.fill(cx, t + (i == 1 ? 6 : 9), cx + 3, t + 16, GOLD);
+            if (stage > i + 1) g.fill(cx, t + 18, cx + 3, t + 21, 0xff7de1cd);
+        }
+        g.fill(l + 9, t + 13, l + 22, t + 16, GOLD);
+        if (panelW() > 360) g.text(font, "E T E R N I A", r - 76, t + 10, 0xffb1d7d1, false);
+        int x = l + 13;
+        if (choosing()) {
+            x = split() + 10;
+            g.fill(l, head + 1, split(), b - 30, 0xffdae8e9);
+            for (int i = 0; i < count(); i++) {
+                int y = rowY(i), w = split() - l - 10, h = rowH() - 2;
+                boolean active = selected() == i;
+                boolean hover = inside(mx, my, l + 5, y, w, h);
+                g.fill(l + 5, y, l + 5 + w, y + h, active ? INK : hover ? 0xffffffff : 0xffedf5f5);
+                if (active) g.fill(l + 5, y, l + 8, y + h, GOLD);
+                String name = stage == 2 ? data.names().get(i) : Creation.BACKGROUNDS.get(i).name();
+                var rows = font.split(Component.literal(name), w - 12);
+                int yy = y + (h - rows.size() * 9) / 2;
+                for (var row : rows) {
+                    g.text(font, row, l + 11, yy, active ? GOLD : INK, false);
+                    yy += 9;
+                }
+            }
+        }
+        int y = head + 10, room = (b - 34 - y) / 11;
+        var lines = font.split(Component.literal(details()), r - x - 15);
+        limit = Math.max(0, lines.size() - room);
+        scroll = Math.clamp(scroll, 0, limit);
+        for (int i = scroll; i < Math.min(lines.size(), scroll + room); i++) {
+            g.text(font, lines.get(i), x, y, i == 0 ? SEA : INK, false);
+            y += 11;
+        }
+        if (limit > 0) {
+            int track = room * 11, thumb = Math.max(8, track * room / lines.size());
+            int start = head + 9 + scroll * (track - thumb) / limit;
+            g.fill(r - 7, head + 9, r - 5, head + 9 + track, 0xffc1d5d5);
+            g.fill(r - 7, start, r - 5, start + thumb, SEA);
+        }
+        g.fill(l, b - 30, r, b, 0xffe1ebef);
+        if (stage > 0) button(g, mx, my, l + 5, 52, "Back", !waiting);
+        if (stage == 2 && !preview && data.rerollsLeft() > 0)
+            button(g, mx, my, l + 61, 104, "Reroll (" + data.rerollsLeft() + " left)", !waiting);
+        button(g, mx, my, r - 112, 107, stage == 4 ? "Enter Eternia" : stage == 0 ? "Listen" : "Continue", ready());
+    }
+
+    void button(GuiGraphicsExtractor g, int mx, int my, int x, int w, String label, boolean enabled) {
+        int y = bottom() - 24;
+        boolean hover = enabled && inside(mx, my, x, y, w, 18);
+        g.fill(x, y, x + w, y + 18, !enabled ? 0xffcddbdd : hover ? SEA : INK);
+        g.text(font, label, x + (w - font.width(label)) / 2, y + 5, enabled ? GOLD : SOFT, false);
+    }
+
+    @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
+        scroll = Math.clamp(scroll - (int)Math.signum(dy) * 3, 0, limit);
+        return true;
+    }
+
+    @Override public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
+        if (e.button() != InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(e, doubleClick);
+        if (waiting || doubleClick) return true;
+        double x = e.x(), y = e.y();
+        int l = left(), by = bottom() - 24;
+        if (choosing()) for (int i = 0; i < count(); i++) {
+            if (inside(x, y, l + 5, rowY(i), split() - l - 10, rowH() - 2)) {
+                if (stage == 2) power = i; else past = i;
+                scroll = 0;
+                return true;
+            }
+        }
+        if (stage > 0 && inside(x, y, l + 5, by, 52, 18)) stage--;
+        else if (stage == 2 && !preview && data.rerollsLeft() > 0 && inside(x, y, l + 61, by, 104, 18)) {
+            waiting = true;
+            ClientPacketDistributor.sendToServer(new CreationChoice(CreationChoice.REROLL, 0, ""));
+        } else if (ready() && inside(x, y, l + panelW() - 112, by, 107, 18)) {
+            if (stage < 4) stage++;
+            else {
+                if (!preview) {
+                    ClientPacketDistributor.sendToServer(new CreationChoice(CreationChoice.CONFIRM, power, Creation.BACKGROUNDS.get(past).id()));
+                    confirmedAt = System.currentTimeMillis();
+                }
+                Minecraft.getInstance().gui.setScreen(null);
+            }
+        }
+        scroll = 0;
+        return true;
+    }
+    static long confirmedAt;
+
+    /** Client entry: open the wishes, or refresh them after a reroll. Ignores a stray open just after confirming. */
+    static void receive(CreationOpen o) {
+        var mc = Minecraft.getInstance();
+        if (System.currentTimeMillis() - confirmedAt < 15000) return;
+        if (mc.gui.screen() instanceof WhiteRoomScreen w && !w.preview) { w.update(o); return; }
+        mc.gui.setScreen(new WhiteRoomScreen(o, false, 0));
+    }
+
+    /** Launch-test preview (no messages to the server). */
+    public static void preview(int stage, int power, int past) {
+        var gifts = eternia.progress.Packages.ALL.values().stream().filter(p -> p.word().equals("RESONATE")).toList();
+        var s = new WhiteRoomScreen(new CreationOpen(gifts.stream().map(eternia.progress.Packages.Pack::name).toList(),
+            gifts.stream().map(eternia.progress.Packages::preview).toList(), 2), true, stage);
+        s.power = power; s.past = past;
+        Minecraft.getInstance().gui.setScreen(s);
+    }
+}

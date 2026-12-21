@@ -1,0 +1,350 @@
+package eternia.progress;
+
+import com.mojang.serialization.Codec;
+import eternia.artisans.PlayerPoints;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+/**
+ * Skill tree and ability rules (server side). Points come from the core ledger ({@link PlayerPoints}); nodes add
+ * attribute bonuses and unlock abilities; up to {@link #SLOTS} abilities sit on keys. Everything is checked here,
+ * never trusted from the client.
+ */
+public final class Progress {
+    static int LOG_PACKAGES;
+    private Progress() {}
+    public static final int SLOTS = 5, PRESETS = 3;
+
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "eternia");
+    /** The abilities a player has put on their keys. Saved with the player and kept on death. */
+    public static final Supplier<AttachmentType<List<String>>> SLOTTED = ATTACHMENTS.register("ability_slots",
+        () -> AttachmentType.<List<String>>builder(() -> new ArrayList<>(List.of("", "", ""))).serialize(Codec.STRING.listOf().fieldOf("slots")).copyOnDeath().build());
+
+    /** Recharge end times (game ticks) per player and ability. Not saved: a restart clears cooldowns. */
+    private static final Map<UUID, Map<String, long[]>> COOLDOWNS = new HashMap<>();
+
+    public static void register(IEventBus bus) {
+        Skills.register(bus);
+        eternia.creation.WhiteRoom.BLOCKS.register(bus);
+        Sanctum.register();
+        Awakened.register();
+        LOG_PACKAGES = Packages.ALL.size();
+        eternia.creation.Creation.register();
+        ATTACHMENTS.register(bus);
+        bus.addListener(Progress::network);
+        NeoForge.EVENT_BUS.addListener(Progress::tick);
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { apply(p); sync(p); } });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> COOLDOWNS.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener(Progress::commands);
+        eternia.word.Words.register();
+        if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) ProgressClient.install(bus);
+    }
+
+    /** Operator-only test command: /skilltree points <amount> gives points to yourself. */
+    private static void commands(net.neoforged.neoforge.event.RegisterCommandsEvent e) {
+        e.getDispatcher().register(net.minecraft.commands.Commands.literal("skilltree")
+            .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
+            .then(net.minecraft.commands.Commands.literal("points")
+                .then(net.minecraft.commands.Commands.argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 100000))
+                    .executes(c -> {
+                        var p = c.getSource().getPlayerOrException();
+                        int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "amount");
+                        PlayerPoints.grant(p, n); sync(p);
+                        c.getSource().sendSuccess(() -> Component.literal("Gave " + n + " points (" + PlayerPoints.free(p) + " to spend)"), false);
+                        return 1;
+                    }))));
+    }
+
+    private static void network(RegisterPayloadHandlersEvent event) {
+        var r = event.registrar("1");
+        r.playToClient(ProgressSync.TYPE, ProgressSync.CODEC, (msg, ctx) -> ProgressClient.receive(msg));
+        r.playToClient(eternia.vfx.CastPose.TYPE, eternia.vfx.CastPose.CODEC, (msg, ctx) -> eternia.vfx.CastPoseClient.receive(msg));
+        r.playToClient(eternia.vfx.ImpactFrame.TYPE, eternia.vfx.ImpactFrame.CODEC, (msg, ctx) -> eternia.vfx.ImpactClient.receive(msg));
+        r.playToServer(ProgressAction.TYPE, ProgressAction.CODEC, Progress::action);
+        r.playToClient(eternia.creation.CreationOpen.TYPE, eternia.creation.CreationOpen.CODEC, (msg, ctx) -> eternia.creation.CreationClient.receive(msg));
+        r.playToServer(eternia.creation.CreationChoice.TYPE, eternia.creation.CreationChoice.CODEC, eternia.creation.Creation::choice);
+    }
+
+    private static void tick(PlayerTickEvent.Post e) {
+        if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) {
+            var nodes = PlayerPoints.soulNodes(p);
+            int before = PlayerPoints.soulEarned(p);
+            if (PlayerPoints.soulTick(p, TreeData.perk(nodes, "tao_max"), TreeData.perk(nodes, "tao_regen"))) {
+                int gained = PlayerPoints.soulEarned(p) - before;
+                if (gained > 0) p.sendSystemMessage(Component.literal("Your soul deepens: +" + gained + " soul points. Spend them in the soul tree.").withColor(0xff4cbcb0));
+                if (before == 0 && PlayerPoints.soulPeak(p) >= 100) {
+                    p.sendSystemMessage(Component.literal("You can see Tao now: Soul Sight is yours. Put it on a key in the soul tree.").withColor(0xff4cbcb0));
+                    autoSlot(p, "tao_sight");
+                }
+            }
+            eternia.creation.Creation.tick(p);
+            apply(p); eternia.word.Words.check(p); Sight.tick(p); sync(p);
+        }
+    }
+
+    private static void action(ProgressAction a, IPayloadContext ctx) {
+        if (!(ctx.player() instanceof ServerPlayer p)) return;
+        switch (a.kind()) {
+            case ProgressAction.BUY -> buy(p, a.id());
+            case ProgressAction.CAST -> cast(p, a.slot());
+            case ProgressAction.ASSIGN -> assign(p, a.id(), a.slot());
+            case ProgressAction.WORD -> eternia.word.Words.speak(p);
+            case ProgressAction.WORD_NEXT -> eternia.word.Words.next(p);
+            case ProgressAction.PRESET -> choosePreset(p, a.slot());
+            default -> {}
+        }
+        sync(p);
+    }
+
+    /** Learns a node if its prerequisites are owned and the points are there. */
+    static void buy(ServerPlayer p, String id) {
+        var node = TreeData.NODES.get(id);
+        if (node == null) return;
+        var owned = PlayerPoints.soulNodes(p);
+        if (owned.contains(id)) return;
+        if (PlayerPoints.sealed(p)) { p.sendOverlayMessage(Component.literal("Your soul is sealed by Systemus")); return; }
+        if (!TreeData.available(node, owned)) { p.sendOverlayMessage(Component.literal("Learn the connected perks first")); return; }
+        if (PlayerPoints.soulPeak(p) < node.minTao()) { p.sendOverlayMessage(Component.literal("Your soul must hold " + node.minTao() + " Tao first")); return; }
+        if (!PlayerPoints.buySoul(p, id, node.cost())) { p.sendOverlayMessage(Component.literal("Not enough soul points (" + node.cost() + " needed)")); return; }
+        p.sendOverlayMessage(Component.literal("Learned " + node.name()).withColor(0xffeac27c));
+        // A small chime and a mote of light: the star lit up (#49). Higher stars ring higher.
+        var level = (net.minecraft.server.level.ServerLevel) p.level();
+        level.playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, net.minecraft.sounds.SoundSource.PLAYERS,
+            0.8f, 0.9f + Math.min(0.9f, PlayerPoints.soulNodes(p).size() * 0.01f));
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, p.getX(), p.getY() + 1.2, p.getZ(), 6, 0.3, 0.4, 0.3, 0.02);
+        if (node.ability() != null) autoSlot(p, node.ability());
+        apply(p);
+    }
+
+    /** Test hook for the launch test (same rules as a player click). */
+    public static void smokeBuy(ServerPlayer p, String id) { buy(p, id); sync(p); }
+
+    /** Abilities unlocked by soul tree nodes. */
+    static List<String> abilities(List<String> owned) {
+        var out = new ArrayList<String>();
+        for (String id : owned) { var n = TreeData.NODES.get(id); if (n != null && n.ability() != null) out.add(n.ability()); }
+        return out;
+    }
+
+    /** Skills the player has outside the tree: Universal Skills from books, and Tao Sight once the soul reaches 100. */
+    static List<String> skills(ServerPlayer p) {
+        var out = new ArrayList<String>();
+        for (String k : PlayerPoints.skills(p)) if (Abilities.ALL.containsKey(k)) out.add(k);
+        String gift = PlayerPoints.journal(p).getStringOr("gift", "");
+        if (Abilities.ALL.containsKey(gift)) out.add(gift);
+        for (String k : Packages.skills(p)) if (!out.contains(k)) out.add(k);
+        if (!PlayerPoints.sealed(p) && PlayerPoints.soulPeak(p) >= 100) out.add("tao_sight");
+        for (String k : eternia.dev.LegendaryProfiles.sessionMoves(p)) if (!out.contains(k)) out.add(k);
+        return out;
+    }
+
+    /** Every ability the player may put on a key and use. */
+    public static List<String> owned(ServerPlayer p) {
+        var out = new ArrayList<>(abilities(PlayerPoints.soulNodes(p)));
+        for (String k : skills(p)) if (!out.contains(k)) out.add(k);
+        return out;
+    }
+
+    // Loadouts (Noxys, 20 Dec 2026): 5 key slots, 3 presets to switch between. SLOTTED holds all presets one after
+    // another (preset 0 first); the active preset number lives in the soul journal.
+    public static int preset(ServerPlayer p) { return Math.floorMod(PlayerPoints.journal(p).getIntOr("loadout", 0), PRESETS); }
+
+    /** The active preset's slots (always SLOTS long). */
+    static List<String> slots(ServerPlayer p) {
+        var all = new ArrayList<>(p.getData(SLOTTED));
+        while (all.size() < SLOTS * PRESETS) all.add("");
+        int from = preset(p) * SLOTS;
+        return new ArrayList<>(all.subList(from, from + SLOTS));
+    }
+
+    static void setSlots(ServerPlayer p, List<String> slots) {
+        var all = new ArrayList<>(p.getData(SLOTTED));
+        while (all.size() < SLOTS * PRESETS) all.add("");
+        int from = preset(p) * SLOTS;
+        for (int i = 0; i < SLOTS; i++) all.set(from + i, i < slots.size() ? slots.get(i) : "");
+        p.setData(SLOTTED, all);
+    }
+
+    /** Fills loadout 3 with a playtest profile's moves and switches to it. */
+    public static void loadProfileBar(ServerPlayer p, List<String> ids) {
+        PlayerPoints.journal(p).putInt("loadout", 2); PlayerPoints.save(p);
+        setSlots(p, ids.subList(0, Math.min(SLOTS, ids.size())));
+        sync(p);
+    }
+
+    /** Switches to another preset (or the next one with -1). */
+    static void choosePreset(ServerPlayer p, int which) {
+        int next = which < 0 ? preset(p) + 1 : which;
+        PlayerPoints.journal(p).putInt("loadout", Math.floorMod(next, PRESETS)); PlayerPoints.save(p);
+        p.sendOverlayMessage(Component.literal("Loadout " + (preset(p) + 1)).withColor(0xffeac27c));
+    }
+
+    /** Puts an ability on the first empty key of the active preset, if it is not already on a key. */
+    public static void autoSlot(ServerPlayer p, String ability) {
+        var slots = slots(p);
+        int empty = slots.indexOf("");
+        if (empty >= 0 && !slots.contains(ability)) { slots.set(empty, ability); setSlots(p, slots); }
+    }
+
+    static void assign(ServerPlayer p, String ability, int slot) {
+        if (slot < 0 || slot >= SLOTS) return;
+        var slots = slots(p);
+        if (ability.isEmpty()) { slots.set(slot, ""); setSlots(p, slots); return; } // clear the key
+        if (!owned(p).contains(ability)) return;
+        int was = slots.indexOf(ability);
+        if (was >= 0) slots.set(was, slots.get(slot));
+        slots.set(slot, ability);
+        setSlots(p, slots);
+    }
+
+    static void cast(ServerPlayer p, int slot) {
+        var slots = slots(p);
+        if (slot < 0 || slot >= slots.size() || p.isSpectator() || !p.isAlive()) return;
+        var ability = Abilities.ALL.get(slots.get(slot));
+        if (ability == null || !owned(p).contains(ability.id())) return;
+        long now = p.level().getGameTime();
+        var mine = COOLDOWNS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
+        long[] cd = mine.get(ability.id());
+        if (cd != null && cd[0] > now) { p.sendOverlayMessage(Component.literal(ability.name() + " is recharging (" + ((cd[0] - now) / 20 + 1) + "s)")); return; }
+        if (!canPay(p, ability)) {
+            p.sendOverlayMessage(Component.literal(switch (ability.fuel()) {
+                case STAMINA -> "Not enough Stamina";
+                case MANA -> "Not enough Mana";
+                case TAO -> "Not enough Tao";
+            }));
+            return;
+        }
+        eternia.vfx.PowerVisuals.consume(p);
+        var visual = eternia.vfx.PowerVisuals.hardcoded(p, ability.id());
+        boolean aimedAt = eternia.power.Vfx.aimed(p, 24) != null;
+        var data = Abilities.DATA_SKILLS.get(ability.id());
+        eternia.vfx.CastPose.play(p, eternia.vfx.CastPose.pick(data != null && data.has("target") ? data.get("target").getAsString() : "",
+            ability.fuel() == Ability.Fuel.STAMINA, aimedAt));
+        eternia.word.SpecPowers.begin(p, ability.fuel() == Ability.Fuel.MANA);
+        boolean hit;
+        try { hit = ability.cast().apply(p); } finally { eternia.word.SpecPowers.end(); }
+        // No creature in sight is not a reason to refuse (Noxys): the move still goes off where you look, to show it
+        // off or hit a tree. Only a refusal with a creature in sight (some other rule) stops it.
+        if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(ability.name() + " can't be used right now")); return; }
+        pay(p, ability);
+        int rest = ability.fuel() == Ability.Fuel.MANA ? (int) Math.round(ability.cooldownTicks() * PlayerPoints.circuitCooldown(p)) : ability.cooldownTicks();
+        mine.put(ability.id(), new long[]{now + rest, rest});
+        if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
+        if (!ability.id().startsWith("legend_")) { castVfx(p, ability); impact(p, ability); }   // playtest moves bring their own
+        if (hit) Packages.used(p, ability.id());
+    }
+
+    /**
+     * Impact frames (anime / fighting-game feel, Noxys 20 Dec): attacks flash the screen, cut to a black frame with
+     * speed lines and shake the camera, harder the bigger the cost. Buffs on yourself do not.
+     */
+    static void impact(ServerPlayer p, Ability a) {
+        var data = Abilities.DATA_SKILLS.get(a.id());
+        String target = data != null && data.has("target") ? data.get("target").getAsString() : "";
+        var aimed = eternia.power.Vfx.aimed(p, 24);
+        boolean attack = aimed != null || target.equals("area") || target.equals("cone") || target.equals("aimed_area");
+        if (!attack || target.equals("self") || target.equals("allies")) return;
+        int strength = a.cost() >= 60 ? 3 : a.cost() >= 28 ? 2 : 1;
+        var at = aimed != null ? aimed.position() : p.position();
+        eternia.vfx.ImpactFrame.play(p, at, strength, a.fuel() == Ability.Fuel.STAMINA ? 0xffffff : eternia.power.Vfx.color(eternia.power.Vfx.theme(a.id() + " " + a.name(), "")));
+    }
+
+    /** Big themed cast effects (#49; Noxys wants them flashy). A gift takes the look of its Word's element. */
+    public static void playCastVisual(ServerPlayer p, Ability a) { castVfx(p,a); }
+    static void castVfx(ServerPlayer p, Ability a) {
+        if (eternia.vfx.PowerVisuals.consume(p)) return;
+        String affinity = "";
+        if (a.id().startsWith("gift_")) {
+            String word = a.id().substring(5, a.id().lastIndexOf('_')).toUpperCase(java.util.Locale.ROOT);
+            affinity = word + " " + eternia.artisans.PlayerWord.affinity(word);
+        }
+        var data = Abilities.DATA_SKILLS.get(a.id());
+        var theme = a.fuel() == Ability.Fuel.STAMINA ? eternia.power.Vfx.Theme.PHYSICAL : data != null && data.has("theme") ? eternia.power.Vfx.Theme.valueOf(data.get("theme").getAsString().toUpperCase(java.util.Locale.ROOT)) : eternia.power.Vfx.theme(a.id() + " " + a.name(), affinity);
+        double power = a.fuel() == Ability.Fuel.TAO ? 1.5 + eternia.life.Souls.of(p).capacity() / 2000.0 : 1.3;
+        boolean spell = a.id().startsWith("spell_") || a.id().equals("ember_dart") || a.id().equals("frost_guard");
+        if (eternia.power.Vfx.aimed(p, 24) != null) {
+            if (spell) eternia.power.Vfx.spellCast(p, theme, power); else eternia.power.Vfx.cast(p, theme, power);
+        } else {
+            if (spell) eternia.power.Vfx.spellSelf(p, theme, power); else eternia.power.Vfx.self(p, theme, power);
+        }
+    }
+
+    static boolean canPay(ServerPlayer p, Ability a) {
+        if (p.isCreative()) return true;
+        return switch (a.fuel()) {
+            case STAMINA -> PlayerPoints.stamina(p) >= a.cost();
+            case MANA -> PlayerPoints.mana(p) >= a.cost();
+            case TAO -> eternia.life.Souls.of(p).current() >= a.cost();
+        };
+    }
+
+    static void pay(ServerPlayer p, Ability a) {
+        if (p.isCreative()) return;
+        switch (a.fuel()) {
+            case STAMINA -> PlayerPoints.payStamina(p, a.cost());
+            case MANA -> PlayerPoints.payMana(p, a.cost());
+            case TAO -> eternia.life.Souls.of(p).drain(a.cost());
+        }
+    }
+
+    /** Keeps each owned node's attribute bonuses on the player (and removes bonuses of nodes no longer owned). */
+    static void apply(ServerPlayer p) {
+        var owned = PlayerPoints.soulNodes(p);
+        for (var node : TreeData.NODES.values()) {
+            for (int i = 0; i < node.modifiers().size(); i++) {
+                var mod = node.modifiers().get(i);
+                var attr = BuiltInRegistries.ATTRIBUTE.get(mod.attribute()).orElse(null);
+                if (attr == null) continue;
+                var inst = p.getAttribute(attr);
+                if (inst == null) continue;
+                var id = Identifier.fromNamespaceAndPath("eternia", "tree/" + node.id() + "/" + i);
+                boolean has = owned.contains(node.id());
+                var existing = inst.getModifier(id);
+                if (has && existing == null) inst.addOrUpdateTransientModifier(new AttributeModifier(id, mod.amount(), mod.operation()));
+                else if (!has && existing != null) inst.removeModifier(id);
+            }
+        }
+        if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
+    }
+
+    public static void sync(ServerPlayer p) {
+        long now = p.level().getGameTime();
+        var slots = slots(p);
+        var left = new ArrayList<Integer>(); var total = new ArrayList<Integer>();
+        var mine = COOLDOWNS.getOrDefault(p.getUUID(), Map.of());
+        for (String s : slots) {
+            long[] cd = mine.get(s);
+            left.add(cd == null ? 0 : (int) Math.max(0, cd[0] - now));
+            total.add(cd == null ? 0 : (int) cd[1]);
+        }
+        int[] wordCd = eternia.word.Words.cooldown(p);
+        PacketDistributor.sendToPlayer(p, new ProgressSync(PlayerPoints.soulFree(p), PlayerPoints.soulNodes(p), slots, left, total,
+            PlayerPoints.stamina(p), PlayerPoints.mana(p), eternia.life.Souls.of(p).current(), PlayerPoints.monarch(p),
+            eternia.word.Words.revealed(p), eternia.word.Words.stage(p), wordCd[0], wordCd[1], eternia.word.Words.selectedIndex(p), skills(p), PlayerPoints.sealed(p), PlayerPoints.soulPeak(p), PlayerPoints.systemus(p), preset(p),
+            Packages.owned(p) == null ? "" : Packages.owned(p).id(), Packages.mastery(p)));
+    }
+
+    /** Called by the core when training earns points, to show the player the loop working. */
+    public static void earned(ServerPlayer p, int amount, int free) {
+        if (amount > 0) p.sendOverlayMessage(Component.literal("+" + amount + " points  •  " + free + " to spend  •  K: skill tree").withColor(0xff9fe3a8));
+    }
+}

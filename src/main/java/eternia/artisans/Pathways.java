@@ -29,6 +29,10 @@ public final class Pathways {
         e.getDispatcher().register(literal("eternia")
             .executes(c->character(c.getSource().getPlayerOrException(),0))
             .then(literal("character").executes(c->character(c.getSource().getPlayerOrException(),0)))
+            .then(literal("guide").executes(c->{
+                PacketDistributor.sendToPlayer(c.getSource().getPlayerOrException(),new Signal(3,0,0,0,0,0,0,0));
+                return 1;
+            }))
             .then(AdminCore.commands())
                         .then(literal("systemus")
                 .then(literal("return").requires(c->c.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).executes(c->{
@@ -37,6 +41,12 @@ public final class Pathways {
                     db.systemus=true;db.setDirty();
                     server.getPlayerList().broadcastSystemMessage(Component.literal("SYSTEMUS • The One has answered. A new age begins. Monarch attachment is now active.").withColor(0xffce71),false);
                     for(var player:server.getPlayerList().getPlayers()){Meditation.journal(player);Energy.sync(player);}return 1;
+                }))
+                .then(literal("dormant").requires(c->c.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).executes(c->{
+                    var db=Meditation.get(c.getSource().getServer());
+                    if(!db.systemus)return 0;
+                    db.systemus=false;db.setDirty();
+                    c.getSource().sendSuccess(()->Component.literal("Systemus is dormant in this world (primordial test mode). Existing seals stay until lifted."),true);return 1;
                 }))
                 .then(literal("shatter").executes(c->Cultivation.shatter(c.getSource().getPlayerOrException())))
                 .then(literal("sever").requires(c->c.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).then(argument("player",EntityArgument.player()).executes(c->Cultivation.sever(EntityArgument.getPlayer(c,"player"))))))

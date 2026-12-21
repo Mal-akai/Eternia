@@ -10,14 +10,14 @@ mkdir -p run
 echo "eula=true" > run/eula.txt   # CI-only test environment; the developer owns Minecraft.
 printf 'online-mode=false\nlevel-seed=eternia\nspawn-protection=0\n' > run/server.properties
 
-show() { grep -E "Mod List|Eternia [0-9]|Done \(|Eternia smoke|FATAL|ERROR|Exception|Caused by|crash report|blocks.png-atlas|Using graphics backend|integrated|quick|Quick|ignored arguments|Setting user|Loading|Preparing|joined|logged in|Saving|Stopping|Screen" "$1" | grep -v DEBUG | cut -c1-220 | head -60; }
+show() { grep -E "Mod List|Eternia [0-9]|Done \(|Eternia smoke|FATAL|ERROR|Exception|Caused by|crash report|blocks.png-atlas|Using graphics backend|integrated|quick|Quick|ignored arguments|Setting user|Loading|Preparing|joined|logged in|Saving|Stopping|Screen" "$1" | grep -v DEBUG | grep -v "Eternia smoke" | cut -c1-220 | head -60; echo "--- Eternia test lines"; grep -E "Eternia smoke|Eternia UI step" "$1" | cut -c1-240; }
 fail() { echo "SMOKE $side FAILED: $1"; grep -v "ALSA lib" "$2" | tail -80 | cut -c1-220; exit 1; }
 check_crash() {
   if [ -n "$(ls run/crash-reports 2>/dev/null)" ]; then echo "CRASH REPORT:"; cat run/crash-reports/* | head -150; exit 1; fi
   if grep -q "FATAL\|ModLoadingException\|Failed to start the minecraft server\|Exception in thread \"main\"" "$1"; then fail "fatal error in log" "$1"; fi
 }
 
-timeout --signal=TERM 240 ./gradlew runServer -Psmoke --no-daemon > smoke-server.log 2>&1
+timeout --signal=TERM 420 ./gradlew runServer -Psmoke --no-daemon > smoke-server.log 2>&1
 echo "--- server (exit $?; 124 = still running at the deadline, as intended)"; show smoke-server.log
 check_crash smoke-server.log
 grep -q "Done (" smoke-server.log || fail "server did not finish starting" smoke-server.log
@@ -33,9 +33,22 @@ export DISPLAY=:99
 mkdir -p screens
 ( for i in $(seq -w 1 40); do sleep 20; import -display :99 -window root "screens/shot-$i.png" 2>/dev/null; done ) &
 shooter=$!
+# UI test: the client script (eternia.dev.SmokeClient) logs "Eternia UI step NAME"; screenshot each step.
+ui() {
+  touch smoke-client.log
+  tail -n +1 -F smoke-client.log 2>/dev/null | while read -r line; do
+    case "$line" in *"Eternia UI step "*)
+      name=$(echo "$line" | sed -E 's/.*Eternia UI step ([^ ]+).*/\1/'); sleep 1.5
+      import -display :99 -window root "screens/ui-$name.png" 2>/dev/null; echo "UI: $line" | cut -c1-200;;
+    esac
+  done
+}
+ui > ui.log 2>&1 &
+uidriver=$!
 LIBGL_ALWAYS_SOFTWARE=1 timeout --signal=TERM "$limit" ./gradlew runClient -Psmoke --no-daemon > smoke-client.log 2>&1
 code=$?
-kill $shooter 2>/dev/null
+kill $shooter $uidriver 2>/dev/null
+echo "--- UI driver"; cat ui.log 2>/dev/null
 echo "--- client run arguments"; grep -i "quickplay" build/moddev/clientRunProgramArgs.txt || echo "(no quickPlay argument found)"
 echo "--- client (exit $code)"; show smoke-client.log
 check_crash smoke-client.log

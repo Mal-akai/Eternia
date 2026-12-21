@@ -10,6 +10,7 @@ final class CreaturesClient {
     static void install(IEventBus bus) { bus.addListener(CreaturesClient::renderers); }
     private static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Creatures.RIG_TEST.get(), ctx -> new GeoRenderer<>(ctx, 0.6f));
+        event.registerEntityRenderer(eternia.vfx.SpellFx.TYPE.get(), eternia.vfx.SpellFxRenderer::new);
         event.registerEntityRenderer(Creatures.GRAYBOX_DRAGON.get(), ctx -> new GeoRenderer<>(ctx, 1.4f));
     }
 }

@@ -42,18 +42,21 @@ final class Cultivation {
     static int physicalSkill(int skills){return Soul.rank(skills,0);}
     static int magicalSkills(int skills){return Soul.rank(skills,1)+Soul.rank(skills,2);}
     static int naturalSpent(CompoundTag d){
-        return RANK_COST*(Body.used(d.getIntOr("naturalBody",0))+d.getIntOr("naturalStride",0)+naturalExpression(d));
+        return RANK_COST*(Body.used(d.getIntOr("naturalBody",0))+d.getIntOr("naturalStride",0)+naturalExpression(d))+d.getIntOr("treeNatural",0);
     }
     static int physicalSpent(CompoundTag d){
-        return RANK_COST*(Body.used(d.getIntOr("body",0))+physicalSkill(d.getIntOr("allocation",0))+naturalExpression(d));
+        return RANK_COST*(Body.used(d.getIntOr("body",0))+physicalSkill(d.getIntOr("allocation",0))+naturalExpression(d))+d.getIntOr("treeNatural",0)+d.getIntOr("treeFused",0);
     }
     static int naturalFree(CompoundTag d){return Math.max(0,natural(d)-naturalSpent(d));}
     static int fusedFree(CompoundTag d){return Math.max(0,fused(d)-Math.max(0,physicalSpent(d)-naturalSpent(d)));}
     // A rank comes from a single source. Partial natural/fused balances cannot be combined.
     static int freeRanks(CompoundTag d){return naturalFree(d)/RANK_COST+fusedFree(d)/RANK_COST;}
-    static int staminaMax(CompoundTag d){return Math.min(100000,40+natural(d)+fused(d));}
+    /** Systemus assistance (#42/#45): while it seals a soul it also supplies a base Stamina and Mana pool, so a new
+     *  character can use skills from the first day. PROVISIONAL sizes. Lost with the seal (ascension). */
+    static final int ASSIST_STAMINA=60, ASSIST_MANA=60;
+    static int staminaMax(CompoundTag d){return Math.min(100000,40+natural(d)+fused(d)+(Tao.sealed(d)?ASSIST_STAMINA:0));}
     static int stamina(CompoundTag d){return Math.clamp(d.getIntOr("stamina",0),0,staminaMax(d));}
-    static int manaMax(CompoundTag d){return workers(d);}
+    static int manaMax(CompoundTag d){return workers(d)+(Tao.sealed(d)?ASSIST_MANA:0)+Circuits.mana(d);}
     static int mana(CompoundTag d){return Math.clamp(d.getIntOr("manaBalance",0),0,manaMax(d));}
     static boolean init(CompoundTag d){
         if(d.getIntOr("cultivationVersion",0)==1)return false;
@@ -104,7 +107,7 @@ final class Cultivation {
         return true;
     }
     static boolean convert(CompoundTag d,int amount){
-        int max=Tao.capacity(d.getIntOr("tao",0)),left=Tao.current(d);
+        int max=Tao.max(d),left=Tao.current(d);
         if(!monarch(d)||amount<=0||amount>=max||amount>left||amount>(POINT_CAP-workers(d))/RATE)return false;
         int previous=mana(d);
         d.putInt("tao",max-amount);d.putInt("taoLeft",left-amount);
@@ -133,6 +136,7 @@ final class Cultivation {
     static boolean sever(CompoundTag d){
         if(!monarch(d))return false;
         d.putBoolean("monarch",false);d.putBoolean("monarchDestroyed",true);
+        PlayerPoints.dropFusedNodes(d);
         d.putInt("workers",0);d.putInt("fusedPP",0);d.putInt("manaBalance",0);d.putInt("circuits",0);
         d.putInt("body",d.getIntOr("naturalBody",0));
         d.putInt("allocation",d.getIntOr("naturalStride",0)|(naturalExpression(d)<<2));
@@ -143,6 +147,7 @@ final class Cultivation {
         long now=Meditation.clock(p);
         if(now>=d.getLongOr("nextWorkout",0L)){
             d.putInt("naturalPP",Math.min(POINT_CAP,natural(d)+workoutGain(d)));
+            eternia.progress.Progress.earned(p,workoutGain(d),naturalFree(d)+fusedFree(d));
             d.putLong("nextWorkout",now+100);
         }
         d.putLong("lastExertion",now);Meditation.get(p).setDirty();
@@ -154,7 +159,9 @@ final class Cultivation {
         if(mobile){if(stamina(d)>=2)train(p,d,2);else p.setSprinting(false);}
         else if(Meditation.clock(p)-d.getLongOr("lastExertion",0L)>=40&&p.getFoodData().getFoodLevel()>0)
             d.putInt("stamina",Math.min(staminaMax(d),stamina(d)+3));
-        if(monarch(d)&&Tao.capacity(d.getIntOr("tao",0))>50&&p.tickCount%(1200>>aptitude(d))==0)convert(d,1);
+        // Systemus-assisted Mana refills slowly on its own (Monarch workers refine their own share below).
+        if(Tao.sealed(d)&&mana(d)<manaMax(d)&&p.tickCount%20==0)d.putInt("manaBalance",Math.min(manaMax(d),mana(d)+2));
+        if(monarch(d)&&Tao.max(d)>50&&p.tickCount%(1200>>aptitude(d))==0)convert(d,1);
         if(monarch(d)&&mana(d)<manaMax(d)&&Tao.current(d)>0&&p.tickCount%(aptitude(d)==0?160:aptitude(d)==1?100:60)==0){
             // Existing workers refine SEPARATE spendable fuel from current Tao; no new workers
             // are created by this transaction and no maximum Tao is restored.
@@ -176,7 +183,7 @@ final class Cultivation {
     }
     static int temper(ServerPlayer p){
         var d=Meditation.journal(p);long now=Meditation.clock(p);
-        if(!Energy.survival(p)||monarch(d)||Tao.capacity(d.getIntOr("tao",0))<300||Tao.current(d)<10||now<d.getLongOr("temperReady",0L)){
+        if(!Energy.survival(p)||monarch(d)||Tao.max(d)<300||Tao.current(d)<10||now<d.getLongOr("temperReady",0L)){
             Artisans.tell(p,"Native body tempering requires 300 maximum Tao, 10 current Tao and a 30-second recovery.");return 0;
         }
         d.putInt("taoLeft",Tao.current(d)-10);

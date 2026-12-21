@@ -1,1 +1,1 @@
-{"model": {"type": "minecraft:model", "model": "minecraft:item/trident"}}
+{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":{"type":"minecraft:model","model":"eternia_dragonkind:item/icons/withered_spear"}}],"fallback":{"type":"minecraft:model","model":"eternia_dragonkind:item/dragon_gear/withered_spear_held"}}}

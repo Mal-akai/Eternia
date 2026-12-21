@@ -3,7 +3,9 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.150'
 }
 group = 'eternia'
-version = '0.10.1'
+// Build number from CI (one per build, counting up); local builds are 0.11.0.
+def buildNumber = System.getenv('ETERNIA_BUILD')
+version = buildNumber ? "0.11.${buildNumber}" : '0.11.0'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 neoForge {
     version = '26.3.0.119'
@@ -22,7 +24,10 @@ neoForge {
     // Tests use Minecraft classes (CompoundTag, ServerPlayer...): give the test source set the same libraries.
     addModdingDependenciesTo(sourceSets.test)
 }
-jar { archiveFileName = "Eternia_V${version}.jar" }
+jar {
+    archiveFileName = "Eternia_V${version}.jar"
+    manifest { attributes('Implementation-Version': version) }
+}
 sourceSets.test.java {
     setSrcDirs([projectDir, 'src/test/java'])
     include 'TaoTest.java'

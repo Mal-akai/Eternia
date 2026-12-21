@@ -58,6 +58,102 @@ public final class Smoke {
         run(server, "execute at " + who + " run summon eternia_dragonkind:inferno_dragon ~-5 ~21 ~-10 {NoAI:1b}");
         run(server, "gamemode spectator " + who);
         run(server, "execute at " + who + " run tp " + who + " ~ ~27 ~9 180 35");
+        // Exercise the skill tree through the real server rules: points, purchases, prerequisites and abilities.
+        var player = server.getPlayerList().getPlayerByName(who);
+        if (player != null) {
+            // Character creation (#34): Systemus is on by default, so a new soul waits in the White Room.
+            LOG.info("Eternia smoke: {}", eternia.creation.WhiteRoom.test(server));
+            String first = eternia.artisans.PlayerWord.key(player);
+            boolean pending = eternia.creation.Creation.pending(player);
+            boolean rerolled = eternia.creation.Creation.reroll(player);
+            String second = eternia.artisans.PlayerWord.key(player);
+            boolean made = eternia.creation.Creation.complete(player, 1, "warrior");
+            boolean again = eternia.creation.Creation.complete(player, 0, "scholar");
+            LOG.info("Eternia smoke: creation pending={} reroll={} word {} -> {} (different={}), created={}, second attempt refused={}, gift={}, owned={}",
+                pending, rerolled, first, second, !first.equals(second), made, !again,
+                eternia.artisans.PlayerPoints.journal(player).getStringOr("gift", ""), eternia.progress.Progress.owned(player));
+            // Systemus seal, then the soul tree: soul points come from maximum-Tao milestones once the seal lifts.
+            run(server, "eternia systemus return");
+            eternia.artisans.PlayerPoints.grant(player, 500); // Physical Points for the Character allocation test
+            LOG.info("Eternia smoke: character {}", eternia.artisans.PlayerPoints.testInvest(player, 2));
+            eternia.progress.Progress.smokeBuy(player, "sturdy_vessel");
+            LOG.info("Eternia smoke: sealed={} tao max={} (seal holds at 10), soul nodes while sealed {}", eternia.artisans.PlayerPoints.sealed(player),
+                eternia.artisans.PlayerPoints.taoBase(player), eternia.artisans.PlayerPoints.soulNodes(player));
+            run(server, "eternia admin unseal " + who);
+            run(server, "eternia admin tao " + who + " 400 400");
+            eternia.artisans.PlayerPoints.soulTick(player, 0, 0);
+            eternia.word.Words.check(player);
+            for (String node : new String[]{"sturdy_vessel", "deep_breath", "keen_edge", "fleet"})
+                eternia.progress.Progress.smokeBuy(player, node);
+            LOG.info("Eternia smoke: soul tree nodes {} , {} soul points left (peak {}), word known={} usable stage={}", eternia.artisans.PlayerPoints.soulNodes(player),
+                eternia.artisans.PlayerPoints.soulFree(player), eternia.artisans.PlayerPoints.soulPeak(player), eternia.word.Words.known(player), eternia.word.Words.stage(player));
+            LOG.info("Eternia smoke: owned abilities {}", eternia.progress.Progress.owned(player));
+            // Word: the rolled Word, then every verb power once (both forms) so each code path runs.
+            LOG.info("Eternia smoke: rolled Word {} (stage {}, capacity {})", eternia.artisans.PlayerWord.key(player), eternia.artisans.PlayerWord.stage(player), eternia.artisans.PlayerWord.capacity(player));
+            // Cast everything high above spawn, at a dummy of its own, so the creatures the camera films are untouched.
+            double ox = player.getX(), oy = player.getY(), oz = player.getZ(); float oyaw = player.getYRot(), opitch = player.getXRot();
+            player.teleportTo(ox, oy + 120, oz);
+            run(server, "execute at " + who + " run summon minecraft:husk ^ ^ ^3 {NoAI:1b,NoGravity:1b,Tags:[\"eternia_cast_dummy\"]}");
+            int worked = 0, total = 0;
+            for (var power : eternia.word.WordPowers.ALL.values())
+                for (var ex : power.expressions())
+                    for (boolean en : new boolean[]{false, true}) {
+                        total++;
+                        try { ex.cast().apply(player, en); worked++; }
+                        catch (Exception ex2) { LOG.error("Eternia smoke: Word {} ability {} failed", power.word(), ex.name(), ex2); }
+                    }
+            LOG.info("Eternia smoke: {} Words, ran {} Word ability casts without errors out of {}", eternia.word.WordPowers.ALL.size(), worked, total);
+            // Every Arts ability once.
+            int okA = 0;
+            for (var a : eternia.progress.Abilities.ALL.values()) {
+                if (a.id().equals("soul_sanctum")) { okA++; continue; } // tested on its own below (it changes dimension)
+                try { a.cast().apply(player); okA++; }
+                catch (Exception ex2) { LOG.error("Eternia smoke: ability {} failed", a.id(), ex2); }
+            }
+            LOG.info("Eternia smoke: ran {} Arts abilities without errors out of {}", okA, eternia.progress.Abilities.ALL.size());
+            // And again with nothing to hit: every move must still go off at the spot you look at (no target needed).
+            run(server, "kill @e[tag=eternia_cast_dummy]");
+            int okW = 0;
+            for (var a : eternia.progress.Abilities.ALL.values()) {
+                if (a.id().equals("soul_sanctum")) { okW++; continue; }
+                try { a.cast().apply(player); okW++; }
+                catch (Exception ex2) { LOG.error("Eternia smoke: ability {} failed with no target", a.id(), ex2); }
+            }
+            LOG.info("Eternia smoke: ran {} abilities with no target without errors out of {}", okW, eternia.progress.Abilities.ALL.size());
+            run(server, "execute at " + who + " run summon minecraft:husk ^ ^ ^3 {NoAI:1b,NoGravity:1b,Tags:[\"eternia_cast_dummy\"]}");
+            int okV = 0;
+            for (var theme : eternia.power.Vfx.Theme.values()) {
+                try { eternia.power.Vfx.cast(player, theme, 2); eternia.power.Vfx.self(player, theme, 2); okV++; }
+                catch (Exception ex2) { LOG.error("Eternia smoke: cast effect {} failed", theme, ex2); }
+            }
+            LOG.info("Eternia smoke: played {} cast effect themes out of {}", okV, eternia.power.Vfx.Theme.values().length);
+            LOG.info("Eternia smoke: {}", eternia.progress.Sanctum.test(server));
+            LOG.info("Eternia smoke: {}", eternia.word.SpecPowers.test());
+            LOG.info("Eternia smoke: {}", eternia.progress.Skills.census());
+            LOG.info("Eternia smoke: {}", eternia.progress.Packages.test(player));
+            LOG.info("Eternia smoke: {}", eternia.progress.Awakened.test(server.overworld(), player.blockPosition()));
+            LOG.info("Eternia smoke: soul sanctum {}", eternia.progress.Sanctum.testOpen(player));
+            // Legendary playtest powers: Ketsu's Break Strike punch on a fresh dummy, and Mahō's Quantum Rain.
+            boolean wasSpectator = player.isSpectator(), wasCreative = player.isCreative();
+            run(server, "gamemode creative " + who); // the test player is a spectator, and spectators cannot cast
+            run(server, "execute as " + who + " run eternia_profile enter origin_ketsu");
+            run(server, "execute at " + who + " run summon minecraft:husk ^ ^ ^3 {NoAI:1b,NoGravity:1b,Tags:[\"eternia_cast_dummy\"]}");
+            var dummies = player.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, player.getBoundingBox().inflate(8),
+                x -> x.entityTags().contains("eternia_cast_dummy") && x.isAlive());
+            LOG.info("Eternia smoke: {}", dummies.isEmpty() ? "Ketsu punch: no dummy" : KetsuPunch.test(player, dummies.get(dummies.size() - 1)));
+            LOG.info("Eternia smoke: {}", KetsuPunch.testAir(player));
+            run(server, "execute as " + who + " run eternia_profile exit");
+            run(server, "execute as " + who + " run eternia_profile enter maho");
+            run(server, "execute as " + who + " run eternia_profile charge_test 9");
+            run(server, "execute as " + who + " at @s run eternia_profile cast legend_maho_quantum_rain");
+            LOG.info("Eternia smoke: Quantum Rain cast; Event Horizon {}", EventHorizon.status(player)); // waves run on later ticks
+            run(server, "gamemode " + (wasSpectator ? "spectator " : wasCreative ? "creative " : "survival ") + who);
+            run(server, "kill @e[tag=eternia_cast_dummy]");
+            player.removeAllEffects(); player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO); player.fallDistance = 0;
+            run(server, String.format(java.util.Locale.ROOT, "tp %s %.3f %.3f %.3f %.1f %.1f", who, ox, oy, oz, oyaw, opitch));
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(player));
+            player.setHealth(player.getMaxHealth());
+        }
         LOG.info("Eternia smoke: placed creatures in front of {}", who);
     }
 
