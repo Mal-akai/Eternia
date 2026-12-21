@@ -14,7 +14,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
  * slot to put it there; right-click a slot to clear it. Keys themselves are changed in Options > Controls (Eternia).
  */
 final class SkillsPanel extends Screen {
-    static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff7f8f9a, SKY = 0xff9fd0ff, PANEL = 0xff0f1a24, LINE = 0xff2a3a48;
+    static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff978a78, SKY = 0xff9fd0ff, PANEL = 0xff0f1a24, LINE = 0xff2a3a48;
     String selected;
     int scroll;
 
@@ -88,7 +88,7 @@ final class SkillsPanel extends Screen {
         for (var r : rows) {
             if (!r.group().equals(group)) { group = r.group(); g.text(font, group, 12, y + 4, SKY, false); y += 14; }
             boolean on = r.id().equals(selected), hover = mx >= 10 && mx < 10 + lw && my >= y && my < y + ROW && my < bottom;
-            if (on || hover) g.fill(10, y, 10 + lw, y + ROW - 1, on ? 0xff3b2f17 : 0xff16212b);
+            if (on || hover) g.fill(10, y, 10 + lw, y + ROW - 1, on ? 0xff3b2f17 : 0xff2b2119);
             if (!r.id().startsWith("word:") && !AbilityIcons.draw(g, r.id(), 12, y + 1, 16)) g.text(font, "✦", 16, y + 5, GOLD, false);
             int key = s.slots().indexOf(r.id());
             int fuelColor = r.id().startsWith("word:") ? GOLD : r.id().startsWith("locked:") ? MUTED : switch (Abilities.ALL.get(r.id()).fuel()) { case STAMINA -> 0xffddae59; case MANA -> 0xff8aa6ff; case TAO -> 0xff4cbcb0; };
@@ -133,14 +133,14 @@ final class SkillsPanel extends Screen {
         for (int i = 0; i < Progress.PRESETS; i++) {
             int px = presetX(i), py = slotsY() - 13;
             boolean on = i == s.preset();
-            g.fill(px, py, px + 12, py + 11, on ? 0xff3b2f17 : 0xff131c24);
+            g.fill(px, py, px + 12, py + 11, on ? 0xff3b2f17 : 0xff221a14);
             g.outline(px, py, 12, 11, on ? GOLD : LINE);
             g.centeredText(font, "" + (i + 1), px + 6, py + 2, on ? GOLD : MUTED);
         }
         for (int i = 0; i < Progress.SLOTS; i++) {
             int x = slotX(i), w = slotW(), sy = slotsY();
             boolean hover = mx >= x && mx < x + w && my >= sy && my < sy + 22;
-            g.fill(x, sy, x + w, sy + 22, hover ? 0xff1d2a36 : 0xff131c24);
+            g.fill(x, sy, x + w, sy + 22, hover ? 0xff1d2a36 : 0xff221a14);
             g.outline(x, sy, w, 22, selected != null && !selected.startsWith("word:") ? GOLD : LINE);
             String id = i < s.slots().size() ? s.slots().get(i) : "";
             var slotted = Abilities.ALL.get(id);

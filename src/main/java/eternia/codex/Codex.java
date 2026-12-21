@@ -19,7 +19,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
     static final String[] GLYPHS = {"♙", "⚔", "✦", "☯", "❦", "✎", "◎"};
     static final String[] HINTS = {"Body, stats and resistances", "Your skills and your loadout", "Soul perks and Tao techniques", "Tao, Word and path",
         "Creatures and field notes", "How Eternia works", "Realms and dungeons (coming)"};
-    static final int GOLD = 0xffeac27c, CREAM = 0xffeee6cd, MUTED = 0xff8a9aa6, EDGE = 0xffbb986c, NIGHT = 0xf2081019, PANEL = 0xff0c1620;
+    static final int GOLD = 0xffeac27c, CREAM = 0xffeee6cd, MUTED = 0xffa39684, EDGE = 0xffbb986c, NIGHT = 0xf2120d0a, PANEL = 0xff1c1511;
     static final int SIDEBAR = 104, MARGIN = 10, HEADER = 24;
 
     /** Where the active panel is drawn: panels add this to tooltip positions (tooltips draw in screen space). */
@@ -93,7 +93,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
         g.fill(MARGIN - 1, MARGIN - 1, width - MARGIN + 1, height - MARGIN + 1, NIGHT);
         stars(g);
         g.text(font, "E T E R N I A   ·   C O D E X", MARGIN + 8, MARGIN + 8, GOLD, true);
-        g.text(font, VERSION, width - MARGIN - 6 - font.width(VERSION), height - MARGIN - 11, 0xff4b5862, false);
+        g.text(font, VERSION, width - MARGIN - 6 - font.width(VERSION), height - MARGIN - 11, 0xff5e5143, false);
         String sub = HINTS[section];
         g.text(font, sub, width - MARGIN - 8 - font.width(sub), MARGIN + 8, MUTED, false);
         g.horizontalLine(MARGIN + 4, width - MARGIN - 5, MARGIN + HEADER - 4, 0xff3d3424);
@@ -103,10 +103,10 @@ public final class Codex extends Screen implements CharacterPanel.Host {
             if (!shown(i)) continue;
             int x = sectionX(), y = sectionY(i);
             boolean on = i == section, hover = inside(mx, my, x, y, SECTION_W, SECTION_H), dim = i == WORLD;
-            g.fill(x, y, x + SECTION_W, y + SECTION_H, on ? 0xff2a2215 : hover ? 0xff16212b : 0xff0e1821);
+            g.fill(x, y, x + SECTION_W, y + SECTION_H, on ? 0xff2a2215 : hover ? 0xff2b2119 : 0xff1e1712);
             if (on) g.fill(x, y, x + 2, y + SECTION_H, GOLD);
-            g.text(font, GLYPHS[i], x + 7, y + 9, on ? GOLD : dim ? 0xff4b5862 : CREAM, false);
-            g.text(font, NAMES[i], x + 20, y + 9, on ? GOLD : dim ? 0xff4b5862 : CREAM, false);
+            g.text(font, GLYPHS[i], x + 7, y + 9, on ? GOLD : dim ? 0xff5e5143 : CREAM, false);
+            g.text(font, NAMES[i], x + 20, y + 9, on ? GOLD : dim ? 0xff5e5143 : CREAM, false);
         }
         g.verticalLine(contentX() - 4, contentY(), height - MARGIN - 2, 0xff3d3424);
         // Active section.

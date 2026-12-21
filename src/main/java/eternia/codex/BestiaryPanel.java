@@ -40,7 +40,7 @@ final class BestiaryPanel extends Screen {
         for (int i = 0; i < n && scroll + i < ENTRIES.size(); i++) {
             int idx = scroll + i, y = 22 + i * ROW;
             boolean on = idx == selected, hover = Codex.inside(mx, my, 6, y - 1, LIST_W, ROW);
-            if (on || hover) g.fill(6, y - 2, 6 + LIST_W, y + ROW - 2, on ? 0xff2a2215 : 0xff16212b);
+            if (on || hover) g.fill(6, y - 2, 6 + LIST_W, y + ROW - 2, on ? 0xff2a2215 : 0xff2b2119);
             String t = font.plainSubstrByWidth(ENTRIES.get(idx).title(), LIST_W - 6);
             g.text(font, t, 9, y, on ? Codex.GOLD : Codex.CREAM, false);
         }

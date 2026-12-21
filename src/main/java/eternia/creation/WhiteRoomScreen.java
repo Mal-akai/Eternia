@@ -50,7 +50,7 @@ public final class WhiteRoomScreen extends Screen {
 
     void stages(GuiGraphicsExtractor g, int mx, int my) {
         switch (stage) {
-            case 0 -> text(g, "The man made of shadow looks at you. Every step you took here sent a ripple to the edge of everything.",
+            case 0 -> text(g, "The One, a giant made of stars, looks down at you. Every step you took here sent a ripple to the edge of everything.",
                 "\"You are awake. Before you go, you may ask for three things.\"  (Press Esc to walk away; come back to continue.)", "Continue");
             case 1 -> { title(g, "The First Wish: what you are");
                 cards(g, mx, my, List.of("Human"), List.of("Adaptable, with no limit to what you can become. The only path open in this age."), 0);
@@ -70,7 +70,7 @@ public final class WhiteRoomScreen extends Screen {
                 String gift = power >= 0 && power < data.names().size() ? data.names().get(power) : "?";
                 String bg = past >= 0 ? Creation.BACKGROUNDS.get(past).name() : "?";
                 g.centeredText(font, "Human  ·  " + bg + "  ·  the gift of " + gift, width / 2, height / 2 - 20, INK);
-                g.centeredText(font, "The shadow nods. \"Then go. Grow. Systemus will watch over you until you no longer need it.\"", width / 2, height / 2, SOFT);
+                g.centeredText(font, "The One nods. \"Then go. Grow. Systemus will watch over you until you no longer need it.\"", width / 2, height / 2, SOFT);
                 button(g, mx, my, "Enter the world", true);
             }
         }

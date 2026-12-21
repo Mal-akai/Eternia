@@ -1,3 +1,11 @@
+# Aristotle's texture overhaul + warm UI (branch claude/progression)
+
+Author: Claude, 21 Dec 2026.
+
+- **Merged Aristotle's #32 texture overhaul:** original Excalibur-style medieval sprites: 421 Dragonkind inventory sprites and 12 species skins; Dungeons key bows, materials, ore, crystals and animated portals; Artisans gems, stones, dust, books, ink, scrolls and stonework. (Applied with the no-reply author address.)
+- **Menus match Excalibur:** the Codex, Skills, Soul Tree and Character screens move from navy to Excalibur's dark warm brown, keeping the brass trim (`docs/ART_STYLE.md`).
+- **White Room text** now describes The One as a giant made of stars (it still said shadow).
+
 # Public repo, White Room fixes, art style guide (branch claude/progression)
 
 Author: Claude, 20 Dec 2026.

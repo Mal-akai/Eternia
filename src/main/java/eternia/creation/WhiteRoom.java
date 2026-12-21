@@ -72,7 +72,7 @@ public final class WhiteRoom {
         PlayerPoints.save(p);
         figure(room);
         p.teleportTo(room, 0.5, FLOOR + 0.1, 0.5, Set.of(), 0f, 0f, false);
-        p.sendSystemMessage(Component.literal("You wake standing on water that has no bottom. Far across it, a vast figure made of shadow waits. Walk to him.").withColor(0xffeee6cd));
+        p.sendSystemMessage(Component.literal("You wake standing on water that has no bottom. Far across it, a vast figure made of stars stands in the water. Walk to him.").withColor(0xffeee6cd));
         return true;
     }
 
@@ -197,7 +197,7 @@ public final class WhiteRoom {
         if (Creation.pending(p)) {
             if (dist < TALK && NEAR.add(p.getUUID())) Creation.open(p);
             else if (dist > TALK + 2) NEAR.remove(p.getUUID());
-            if (p.tickCount % 60 == 0 && !NEAR.contains(p.getUUID())) p.sendOverlayMessage(Component.literal("Walk to the figure made of shadow").withColor(0xff7d8792));
+            if (p.tickCount % 60 == 0 && !NEAR.contains(p.getUUID())) p.sendOverlayMessage(Component.literal("Walk to the figure made of stars").withColor(0xff7d8792));
         }
         if (p.getY() < FLOOR - 4) p.teleportTo(0.5, FLOOR + 0.1, 0.5);
     }

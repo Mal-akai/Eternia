@@ -12,7 +12,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
  * Click a green node to learn it. Click a learned ability, or a skill in the Skills row, to put it on the selected key.
  */
 final class TreeScreen extends Screen {
-    static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff7f8f9a, GREEN = 0xff7fd48a, PANEL = 0xf00b1722, EDGE = 0xffbb986c;
+    static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff978a78, GREEN = 0xff7fd48a, PANEL = 0xf00b1722, EDGE = 0xffbb986c;
     static final int NODE = 22;
     int slot = 0, scroll = 0, panX = 0;
     double pressX, pressY; boolean dragging;
@@ -66,7 +66,7 @@ final class TreeScreen extends Screen {
         for (var n : TreeData.NODES.values()) for (String r : n.requires()) {
             var p = TreeData.NODES.get(r);
             if (p == null) continue;
-            int color = owned.contains(n.id()) ? GOLD : owned.contains(r) ? GREEN : 0xff3a4a56;
+            int color = owned.contains(n.id()) ? GOLD : owned.contains(r) ? GREEN : 0xff4f4033;
             int x1 = nx(p) + NODE / 2, y1 = ny(p) + NODE, x2 = nx(n) + NODE / 2, y2 = ny(n);
             int mid = (y1 + y2) / 2;
             if (Math.max(y1, y2) < top() || Math.min(y1, y2) > bottom()) continue;
@@ -80,8 +80,8 @@ final class TreeScreen extends Screen {
             if (!visible(y) || !visibleX(x)) continue;
             boolean have = owned.contains(n.id()), ready = !have && TreeData.available(n, owned) && s.soulPeak() >= n.minTao();
             int branch = TreeData.BRANCHES.containsKey(n.branch()) ? TreeData.BRANCHES.get(n.branch()).color() : CREAM;
-            g.fill(x, y, x + NODE, y + NODE, have ? 0xff3b2f17 : ready ? 0xff17331d : 0xff131c24);
-            g.outline(x, y, NODE, NODE, have ? GOLD : ready ? (s.free() >= n.cost() ? GREEN : 0xff4f7a55) : 0xff3a4a56);
+            g.fill(x, y, x + NODE, y + NODE, have ? 0xff3b2f17 : ready ? 0xff17331d : 0xff221a14);
+            g.outline(x, y, NODE, NODE, have ? GOLD : ready ? (s.free() >= n.cost() ? GREEN : 0xff4f7a55) : 0xff4f4033);
             String mark = n.ability() != null ? "✦" : n.name().substring(0, 1);
             if (n.ability() == null || !AbilityIcons.draw(g, n.ability(), x + 3, y + 3, 16))
                 g.centeredText(font, mark, x + NODE / 2, y + 7, have ? GOLD : ready ? branch : MUTED);

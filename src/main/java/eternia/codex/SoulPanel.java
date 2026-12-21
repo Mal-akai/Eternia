@@ -17,7 +17,7 @@ final class SoulPanel extends Screen {
         y = pool(g, x, y, w, "Stamina", "Your body's endurance. Grows with training; fuels Force techniques.", CharacterPanel.stamina(), CharacterPanel.staminaMax(), 0xffddae59);
         if (CharacterPanel.monarch())
             y = pool(g, x, y, w, "Mana", "Refined by your Magika workers; fuels structured spells.", CharacterPanel.mana(), CharacterPanel.manaMax(), 0xff8aa6ff);
-        else { g.text(font, "Mana", x, y, Codex.MUTED, false); g.text(font, "Magika opens on the Monarch path.", x + 60, y, 0xff5b6872, false); y += 18; }
+        else { g.text(font, "Mana", x, y, Codex.MUTED, false); g.text(font, "Magika opens on the Monarch path.", x + 60, y, 0xff6e6152, false); y += 18; }
         y += 6;
         g.text(font, "Path", x, y, Codex.GOLD, true); y += 13;
         g.text(font, CharacterPanel.monarch() ? "Monarch: your soul is attached to Magika workers." : "Native: your soul grows through its own Tao and Word.", x, y, Codex.CREAM, false);
@@ -27,13 +27,13 @@ final class SoulPanel extends Screen {
         int cap = CharacterPanel.taoMax();
         if (s.word().isEmpty()) {
             if (s.sealed()) {
-                y = g.textWithWordWrap(font, Component.literal("Systemus seals your soul at " + 10 + " Tao. While the seal holds, your Word stays hidden and your Tao cannot grow."), x, y, w, 0xff8a9aa6, false) + 4;
+                y = g.textWithWordWrap(font, Component.literal("Systemus seals your soul at " + 10 + " Tao. While the seal holds, your Word stays hidden and your Tao cannot grow."), x, y, w, 0xffa39684, false) + 4;
                 return;
             }
             int need = eternia.word.Words.REVEAL;
             y = g.textWithWordWrap(font, Component.literal("Your Word is hidden. You will know it when your soul holds "
-                + need + " Tao (now " + cap + "). Slay, absorb and grow."), x, y, w, 0xff8a9aa6, false) + 4;
-            g.fill(x, y, x + w, y + 3, 0xff1a2732);
+                + need + " Tao (now " + cap + "). Slay, absorb and grow."), x, y, w, 0xffa39684, false) + 4;
+            g.fill(x, y, x + w, y + 3, 0xff2e241b);
             g.fill(x, y, x + (int) ((long) w * Math.min(cap, need) / need), y + 3, 0xffeac27c);
             return;
         }
@@ -55,11 +55,11 @@ final class SoulPanel extends Screen {
             boolean open = stageNow >= ex.stage(), sel = i == s.wordSelected();
             String head = (sel ? "> " : "  ") + ex.name();
             String tail = open ? eternia.word.Words.cost(ex, stageNow) + " Tao · " + ex.cooldownTicks() / 20 + "s" : "at " + eternia.word.Words.STAGES[ex.stage()];
-            g.text(font, head, x, y, sel ? Codex.GOLD : open ? Codex.CREAM : 0xff5b6872, false);
-            g.text(font, tail, x + w - font.width(tail), y, open ? 0xff9fd0ff : 0xff5b6872, false);
+            g.text(font, head, x, y, sel ? Codex.GOLD : open ? Codex.CREAM : 0xff6e6152, false);
+            g.text(font, tail, x + w - font.width(tail), y, open ? 0xff9fd0ff : 0xff6e6152, false);
             y += 10;
             String about = ex.description() + (stageNow >= 2 && !ex.enlightened().isEmpty() && ex.stage() < 2 ? " Attuned: " + ex.enlightened() : "");
-            y = g.textWithWordWrap(font, Component.literal(about), x + 8, y, w - 8, open ? 0xff8a9aa6 : 0xff47535c, false) + 4;
+            y = g.textWithWordWrap(font, Component.literal(about), x + 8, y, w - 8, open ? 0xffa39684 : 0xff5a4d40, false) + 4;
         }
     }
 
@@ -72,8 +72,8 @@ final class SoulPanel extends Screen {
         g.text(font, name, x, y, Codex.CREAM, false);
         String v = n + " / " + max;
         g.text(font, v, x + w - font.width(v), y, color, false);
-        g.fill(x, y + 11, x + w, y + 15, 0xff1a2732);
+        g.fill(x, y + 11, x + w, y + 15, 0xff2e241b);
         g.fill(x, y + 11, x + (int) ((long) w * Math.clamp(n, 0, Math.max(1, max)) / Math.max(1, max)), y + 15, color);
-        return g.textWithWordWrap(font, Component.literal(about), x, y + 18, w, 0xff6f7f8a, false) + 8;
+        return g.textWithWordWrap(font, Component.literal(about), x, y + 18, w, 0xff877a69, false) + 8;
     }
 }
