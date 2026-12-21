@@ -23,9 +23,11 @@ public final class Packages {
     /** One package skill: the cast it uses and its unlock tier. */
     public record Skill(String id, String name, String cast, int tier) {
         public PowerRarity.Rating rarity(){return PowerRarity.skill(id);}
+        public PowerAuthority.Entry authority(){return PowerAuthority.skill(id);}
     }
     public record Pack(String id, String name, String description, String word, List<Skill> skills) {
         public PowerRarity.Rating rarity(){return PowerRarity.ability(id);}
+        public PowerAuthority.Entry authority(){return PowerAuthority.ability(id);}
     }
     public static final Map<String, Pack> ALL = new LinkedHashMap<>();
     /** Mastery (package skill uses) needed for each tier. */

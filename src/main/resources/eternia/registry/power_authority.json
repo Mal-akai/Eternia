@@ -1,0 +1,1545 @@
+{
+  "schemaVersion": 1,
+  "notes": [
+    "Word meaning authorizes the operation; affinity is a theme/domain, not a permission. Source dependency is independent of Tao/Magika/Stamina fuel. Metadata is design/review only and never unlocks powers or changes balance.",
+    "Active catalog plus PR58 pending entries; future IDs stay UNRATED. Review flags identify what needs proving in code or confirming in lore, not verified bugs.",
+    "specializes links express vocabulary/scope, not automatic evolution or unlock prerequisites."
+  ],
+  "operations": {
+    "GENERATION": "Originate the defined output; no existing output required; paid energy except explicit origin-authority exceptions.",
+    "CONTROL": "Direct an existing target, substance or process without independent production.",
+    "MANIPULATION": "Change a defined property, state or form of an existing subject.",
+    "EMISSION": "Project a supplied substance or energy outward; no independent production implied.",
+    "ABSORPTION": "Receive, extract or consume eligible input.",
+    "STORAGE": "Retain received input within a ledger/capacity.",
+    "CONVERSION": "Transform an available input through a defined conversion.",
+    "TRANSFER": "Move a resource/property between source and destination.",
+    "CONSTRUCT": "Arrange supplied material/energy into a defined form.",
+    "ENHANCEMENT": "Increase, reduce or regulate an eligible capability or condition.",
+    "TRANSFORMATION": "Change eligible form/identity within explicit boundaries.",
+    "RESTORATION": "Repair or return an eligible target toward a valid state.",
+    "PROTECTION": "Shield or preserve against an eligible influence.",
+    "NEGATION": "Suppress or remove a defined influence/state.",
+    "DESTRUCTION": "Break or degrade eligible structure/integrity.",
+    "CONCEALMENT": "Prevent eligible perception/detection.",
+    "PERCEPTION": "Detect or comprehend eligible information.",
+    "SYNCHRONIZATION": "Match, couple or reinforce compatible patterns.",
+    "REPLICATION": "Repeat/reproduce an eligible pattern.",
+    "MOVEMENT": "Move the subject within authored constraints.",
+    "SPATIAL": "Change defined position/access/spatial relation.",
+    "REGULATION": "Sustain/govern a defined biological or physical process.",
+    "INFORMATION": "Act on defined information/sign/representation.",
+    "TRAINED_TECHNIQUE": "A universal teachable skill; does not imply ownership of a Word.",
+    "COSMETIC": "Visual-only preview, no authority.",
+    "UNRESOLVED": "No permission inferred until author defines the Word."
+  },
+  "dependencies": {
+    "ORIGIN_AUTHORITY": "Special The One origin exception, not ordinary grant.",
+    "SELF_FUELED": "No external stock of output required; consume applicable energy.",
+    "DOMAIN_REQUIRED": "An existing quantity of the defined domain must be available.",
+    "TARGET_REQUIRED": "Eligible existing target must exist.",
+    "SUPPLIED_RESOURCE": "Source may be held, channeled, generated elsewhere or stored; prove access.",
+    "INPUT_REQUIRED": "Eligible existing input required.",
+    "STORED_REQUIRED": "Consume a registered stored-input ledger.",
+    "SOURCE_AND_DESTINATION": "Both an actual donor and capable recipient; conservation required.",
+    "PATTERN_REQUIRED": "Existing eligible pattern required.",
+    "TRAINING_AND_FUEL": "Learned technique and relevant costs/prerequisites, not an independent Word.",
+    "NONE": "Cosmetic.",
+    "UNRESOLVED": "No dependency or grant assumed."
+  },
+  "words": {
+    "KINDLE": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Act on eligible combustible or heat-affected targets according to the individual verb. Creating fire without a source is not implied; KINDLE/COMBUST boundaries need confirmation.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Fire",
+      "domains": [
+        "fire",
+        "expression"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "BREATHE": {
+      "operation": "REGULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Sustain or govern respiration in the Word's defined conditions. Does not imply water generation or water control.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Water",
+      "domains": [
+        "water",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "SHELTER": {
+      "operation": "PROTECTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Protect or sustain a specified subject against a bounded condition; not unconditional immunity.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Earth",
+      "domains": [
+        "earth",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "PROPEL": {
+      "operation": "CONTROL",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Direct or constrain an existing target, force, motion or behavior within the verb's scope; no inherent creation or property rewriting.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "air",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "UNCOVER": {
+      "operation": "PERCEPTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Observe, recognize, comprehend or recall defined information; no unrestricted omniscience, mind reading or copying.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Light",
+      "domains": [
+        "light",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "STILL": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change the specified property or form of an existing susceptible target; supply/remove energy where relevant; no blanket generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Ice",
+      "domains": [
+        "ice",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "RESONATE": {
+      "operation": "SYNCHRONIZATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Synchronize or reinforce matching vibration/frequency. An emitted pulse may be an application, but independent generation, suppression, soul synchronization and fusion require a demonstrated connection to the Word and separately authored limits.",
+      "status": "CONFIRMED_CORE",
+      "affinity": "Sound",
+      "domains": [
+        "sound",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "CREATE": {
+      "operation": "GENERATION",
+      "dependency": "ORIGIN_AUTHORITY",
+      "scope": "The One's founding creation of Tao and complete CREATE authority are canon. Do not model his origin as requiring pre-existing Tao; ordinary bounded implementations must establish their own energy costs and never grant this authority.",
+      "status": "CONFIRMED_CORE",
+      "affinity": "Unknown",
+      "domains": [
+        "creation"
+      ],
+      "generation": "AUTHORIZED_CORE"
+    },
+    "ERASE": {
+      "operation": "NEGATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Remove, suppress or interfere with a defined eligible influence, condition, memory or property. Erasing existence, overriding absolute authority and permanent soul effects require explicit definition.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "removal"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "REVISE": {
+      "operation": "UNRESOLVED",
+      "dependency": "UNRESOLVED",
+      "scope": "The recorded Word/meaning is not a complete implementation contract. Author must define eligible operations, inputs, quantity/capacity, target and limits before new authority is granted.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "revision"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "OVERCOME": {
+      "operation": "UNRESOLVED",
+      "dependency": "UNRESOLVED",
+      "scope": "The recorded Word/meaning is not a complete implementation contract. Author must define eligible operations, inputs, quantity/capacity, target and limits before new authority is granted.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "adaptation"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "NURTURE": {
+      "operation": "ENHANCEMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Support growth or development of an existing subject with the required resources; no spontaneous creation of life.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "life"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "SIMULATE": {
+      "operation": "REPLICATION",
+      "dependency": "PATTERN_REQUIRED",
+      "scope": "Repeat, copy or represent an existing pattern within the exact verb; does not copy unique soul authority or grant unrestricted generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "modeling"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "FLOURISH": {
+      "operation": "ENHANCEMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Support growth or development of an existing subject with the required resources; no spontaneous creation of life.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "life"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "SPACE": {
+      "operation": "SPATIAL",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Act on eligible spatial relations or access/passage; unrestricted dimensions, teleportation or space creation are not automatic.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "space"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "MOMENT": {
+      "operation": "UNRESOLVED",
+      "dependency": "UNRESOLVED",
+      "scope": "The recorded Word/meaning is not a complete implementation contract. Author must define eligible operations, inputs, quantity/capacity, target and limits before new authority is granted.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "time"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "DISCERN": {
+      "operation": "PERCEPTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Observe, recognize, comprehend or recall defined information; no unrestricted omniscience, mind reading or copying.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "perception"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "DESTROY": {
+      "operation": "DESTRUCTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Break, divide or degrade the specific eligible integrity, relation or structure. Does not automatically reach souls, Monarch connections or reality.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "destruction"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "UNDERSTAND": {
+      "operation": "PERCEPTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Observe, recognize, comprehend or recall defined information; no unrestricted omniscience, mind reading or copying.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "cognition"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "HOLD": {
+      "operation": "CONTROL",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Direct or constrain an existing target, force, motion or behavior within the verb's scope; no inherent creation or property rewriting.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "restraint"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "ANCHOR": {
+      "operation": "CONTROL",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Direct or constrain an existing target, force, motion or behavior within the verb's scope; no inherent creation or property rewriting.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "stability"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "PERSEVERE": {
+      "operation": "PROTECTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Protect or sustain a specified subject against a bounded condition; not unconditional immunity.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "endurance"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "DEFY": {
+      "operation": "NEGATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Remove, suppress or interfere with a defined eligible influence, condition, memory or property. Erasing existence, overriding absolute authority and permanent soul effects require explicit definition.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "opposition"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "BREAK": {
+      "operation": "DESTRUCTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Break, divide or degrade the specific eligible integrity, relation or structure. Does not automatically reach souls, Monarch connections or reality.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "breaking"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "SHATTER": {
+      "operation": "DESTRUCTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Break, divide or degrade the specific eligible integrity, relation or structure. Does not automatically reach souls, Monarch connections or reality.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "breaking"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "FREEDOM": {
+      "operation": "UNRESOLVED",
+      "dependency": "UNRESOLVED",
+      "scope": "The recorded Word/meaning is not a complete implementation contract. Author must define eligible operations, inputs, quantity/capacity, target and limits before new authority is granted.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "freedom"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "IGNITE": {
+      "operation": "GENERATION",
+      "dependency": "SELF_FUELED",
+      "scope": "Sol/Helios can generate fire without needing an existing flame. It still consumes an eligible energy budget; no implication of infinite output or control.",
+      "status": "CONFIRMED_CORE",
+      "affinity": "Unknown",
+      "domains": [
+        "fire"
+      ],
+      "generation": "AUTHORIZED_CORE"
+    },
+    "FIRE": {
+      "operation": "CONTROL",
+      "dependency": "DOMAIN_REQUIRED",
+      "scope": "Prometheus directs and maintains existing flames; this is the historical Word spelling. No spontaneous fire generation. Preserve the explicit contrast to IGNITE.",
+      "status": "CONFIRMED_CORE",
+      "affinity": "Unknown",
+      "domains": [
+        "fire"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "COMBUST": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Act on eligible combustible or heat-affected targets according to the individual verb. Creating fire without a source is not implied; KINDLE/COMBUST boundaries need confirmation.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "fire"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "SCORCH": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Act on eligible combustible or heat-affected targets according to the individual verb. Creating fire without a source is not implied; KINDLE/COMBUST boundaries need confirmation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "fire"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "BURN": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Act on eligible combustible or heat-affected targets according to the individual verb. Creating fire without a source is not implied; KINDLE/COMBUST boundaries need confirmation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "fire"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "ENLIGHTEN": {
+      "operation": "PERCEPTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Make an eligible subject clearer or visible, or provide understanding. Illumination may use a sourced light expression; it does not automatically grant independent light generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "cognition"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "ILLUMINATE": {
+      "operation": "PERCEPTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Make an eligible subject clearer or visible, or provide understanding. Illumination may use a sourced light expression; it does not automatically grant independent light generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "light"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "OBSCURE": {
+      "operation": "CONCEALMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Conceal an existing subject from an eligible perception or detection channel. Self invisibility is only one possible application; concealment of concepts or existence is not automatically granted.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "concealment"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "POWER": {
+      "operation": "UNRESOLVED",
+      "dependency": "UNRESOLVED",
+      "scope": "Change a defined capability, rate or condition of an existing target. POWER has insufficient exact scope; review before granting any specific amplification.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "power"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "CONFUSE": {
+      "operation": "INFORMATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Disrupt an eligible perception or understanding; actual scope and mental limits await definition.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "cognition"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "REPLICATE": {
+      "operation": "REPLICATION",
+      "dependency": "PATTERN_REQUIRED",
+      "scope": "Repeat, copy or represent an existing pattern within the exact verb; does not copy unique soul authority or grant unrestricted generation.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "replication"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "TRANSFER": {
+      "operation": "TRANSFER",
+      "dependency": "SOURCE_AND_DESTINATION",
+      "scope": "Move a defined property or resource between source and receiver. Mahō's Event Horizon demonstrates external intake, conversion and release of absorbed energy; no energy appears from nothing.",
+      "status": "CONFIRMED_CORE",
+      "affinity": "Unknown",
+      "domains": [
+        "transfer"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "ACTUALIZE": {
+      "operation": "UNRESOLVED",
+      "dependency": "UNRESOLVED",
+      "scope": "The recorded Word/meaning is not a complete implementation contract. Author must define eligible operations, inputs, quantity/capacity, target and limits before new authority is granted.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "actualization"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "REVERSE": {
+      "operation": "MANIPULATION",
+      "dependency": "INPUT_REQUIRED",
+      "scope": "Redirect or invert a defined existing influence/relation. Not automatic replication, generation or time reversal.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "reversal"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "INVERSE": {
+      "operation": "MANIPULATION",
+      "dependency": "INPUT_REQUIRED",
+      "scope": "Redirect or invert a defined existing influence/relation. Not automatic replication, generation or time reversal.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "reversal"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "CHRONATE": {
+      "operation": "UNRESOLVED",
+      "dependency": "UNRESOLVED",
+      "scope": "The recorded Word/meaning is not a complete implementation contract. Author must define eligible operations, inputs, quantity/capacity, target and limits before new authority is granted.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "time"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "FUSE": {
+      "operation": "TRANSFORMATION",
+      "dependency": "INPUT_REQUIRED",
+      "scope": "Join eligible existing things or properties under an explicit fusion rule; no automatic duplication or unrestricted combination.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "fusion"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "DEVOUR": {
+      "operation": "ABSORPTION",
+      "dependency": "INPUT_REQUIRED",
+      "scope": "Take in, consume or extract eligible external resources; require an available source and an intake/storage/consumption rule. These verbs remain distinct.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "consumption"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "CONSUME": {
+      "operation": "ABSORPTION",
+      "dependency": "INPUT_REQUIRED",
+      "scope": "Take in, consume or extract eligible external resources; require an available source and an intake/storage/consumption rule. These verbs remain distinct.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "consumption"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "REMEMBER": {
+      "operation": "PERCEPTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Observe, recognize, comprehend or recall defined information; no unrestricted omniscience, mind reading or copying.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "memory"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "LIMITLESS": {
+      "operation": "UNRESOLVED",
+      "dependency": "UNRESOLVED",
+      "scope": "The recorded Word/meaning is not a complete implementation contract. Author must define eligible operations, inputs, quantity/capacity, target and limits before new authority is granted.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Unknown",
+      "domains": [
+        "limits"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "OPEN": {
+      "operation": "SPATIAL",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Act on eligible spatial relations or access/passage; unrestricted dimensions, teleportation or space creation are not automatic.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "access"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "PROTECT": {
+      "operation": "PROTECTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Protect or sustain a specified subject against a bounded condition; not unconditional immunity.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "defense"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "HEAL": {
+      "operation": "RESTORATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Return an eligible existing target toward a valid state. Does not automatically grant resurrection or manufacture missing matter.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "restoration"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "MEND": {
+      "operation": "RESTORATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Return an eligible existing target toward a valid state. Does not automatically grant resurrection or manufacture missing matter.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Water",
+      "domains": [
+        "restoration"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "FORTIFY": {
+      "operation": "ENHANCEMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change a defined capability, rate or condition of an existing target. POWER has insufficient exact scope; review before granting any specific amplification.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Earth",
+      "domains": [
+        "defense"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "WEAKEN": {
+      "operation": "ENHANCEMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change a defined capability, rate or condition of an existing target. POWER has insufficient exact scope; review before granting any specific amplification.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Water",
+      "domains": [
+        "debuff"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "SLOW": {
+      "operation": "ENHANCEMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change a defined capability, rate or condition of an existing target. POWER has insufficient exact scope; review before granting any specific amplification.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Ice",
+      "domains": [
+        "motion"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "HASTEN": {
+      "operation": "ENHANCEMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change a defined capability, rate or condition of an existing target. POWER has insufficient exact scope; review before granting any specific amplification.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "motion"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "GUIDE": {
+      "operation": "CONTROL",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Direct or constrain an existing target, force, motion or behavior within the verb's scope; no inherent creation or property rewriting.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "motion"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "PUSH": {
+      "operation": "CONTROL",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Direct or constrain an existing target, force, motion or behavior within the verb's scope; no inherent creation or property rewriting.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "force"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "PULL": {
+      "operation": "CONTROL",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Direct or constrain an existing target, force, motion or behavior within the verb's scope; no inherent creation or property rewriting.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "force"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "LIFT": {
+      "operation": "CONTROL",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Direct or constrain an existing target, force, motion or behavior within the verb's scope; no inherent creation or property rewriting.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "force"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "BIND": {
+      "operation": "CONSTRUCT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Join, connect, constrain or enclose available things under the verb's rules. Constructs may use existing substance or supplied energy; no independent generation implied.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Earth",
+      "domains": [
+        "restraint"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "SEVER": {
+      "operation": "DESTRUCTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Break, divide or degrade the specific eligible integrity, relation or structure. Does not automatically reach souls, Monarch connections or reality.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "separation"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "RELEASE": {
+      "operation": "EMISSION",
+      "dependency": "SUPPLIED_RESOURCE",
+      "scope": "Release or project a supplied influence, substance or energy. Emission is not evidence that the user can produce the source independently.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "freedom"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "SEAL": {
+      "operation": "CONSTRUCT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Join, connect, constrain or enclose available things under the verb's rules. Constructs may use existing substance or supplied energy; no independent generation implied.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Earth",
+      "domains": [
+        "restraint"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "HIDE": {
+      "operation": "CONCEALMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Conceal an existing subject from an eligible perception or detection channel. Self invisibility is only one possible application; concealment of concepts or existence is not automatically granted.",
+      "status": "CONFIRMED_CORE",
+      "affinity": "Light",
+      "domains": [
+        "concealment"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "REVEAL": {
+      "operation": "PERCEPTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Observe, recognize, comprehend or recall defined information; no unrestricted omniscience, mind reading or copying.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Light",
+      "domains": [
+        "perception"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "TRACE": {
+      "operation": "PERCEPTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Observe, recognize, comprehend or recall defined information; no unrestricted omniscience, mind reading or copying.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "perception"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "SENSE": {
+      "operation": "PERCEPTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Observe, recognize, comprehend or recall defined information; no unrestricted omniscience, mind reading or copying.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Light",
+      "domains": [
+        "perception"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "LISTEN": {
+      "operation": "PERCEPTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Observe, recognize, comprehend or recall defined information; no unrestricted omniscience, mind reading or copying.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "perception"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "ECHO": {
+      "operation": "REPLICATION",
+      "dependency": "PATTERN_REQUIRED",
+      "scope": "Repeat, copy or represent an existing pattern within the exact verb; does not copy unique soul authority or grant unrestricted generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Sound",
+      "domains": [
+        "sound"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "FREEZE": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change the specified property or form of an existing susceptible target; supply/remove energy where relevant; no blanket generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Ice",
+      "domains": [
+        "cold"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "THAW": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change the specified property or form of an existing susceptible target; supply/remove energy where relevant; no blanket generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "heat"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "HEAT": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change the specified property or form of an existing susceptible target; supply/remove energy where relevant; no blanket generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Fire",
+      "domains": [
+        "heat"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "COOL": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change the specified property or form of an existing susceptible target; supply/remove energy where relevant; no blanket generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Ice",
+      "domains": [
+        "cold"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "SPREAD": {
+      "operation": "MANIPULATION",
+      "dependency": "DOMAIN_REQUIRED",
+      "scope": "Redistribute an existing concentration or influence; conserve its source unless separately authorized.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "distribution"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "GATHER": {
+      "operation": "MANIPULATION",
+      "dependency": "DOMAIN_REQUIRED",
+      "scope": "Concentrate available material, entities or energy, not create new quantities.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "distribution"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "SHAPE": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change the specified property or form of an existing susceptible target; supply/remove energy where relevant; no blanket generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Earth",
+      "domains": [
+        "formation"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "MOLD": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change the specified property or form of an existing susceptible target; supply/remove energy where relevant; no blanket generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "formation"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "WEAVE": {
+      "operation": "CONSTRUCT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Join, connect, constrain or enclose available things under the verb's rules. Constructs may use existing substance or supplied energy; no independent generation implied.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "formation"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "CARVE": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change the specified property or form of an existing susceptible target; supply/remove energy where relevant; no blanket generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "formation"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "TEMPER": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change the specified property or form of an existing susceptible target; supply/remove energy where relevant; no blanket generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Fire",
+      "domains": [
+        "development"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "GROW": {
+      "operation": "ENHANCEMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Support growth or development of an existing subject with the required resources; no spontaneous creation of life.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Earth",
+      "domains": [
+        "development"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "SHRINK": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change the specified property or form of an existing susceptible target; supply/remove energy where relevant; no blanket generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "scale"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "ADAPT": {
+      "operation": "ENHANCEMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change a defined capability, rate or condition of an existing target. POWER has insufficient exact scope; review before granting any specific amplification.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "adaptation"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "ENDURE": {
+      "operation": "PROTECTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Protect or sustain a specified subject against a bounded condition; not unconditional immunity.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Earth",
+      "domains": [
+        "endurance"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "GUARD": {
+      "operation": "PROTECTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Protect or sustain a specified subject against a bounded condition; not unconditional immunity.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Earth",
+      "domains": [
+        "defense"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "REFLECT": {
+      "operation": "MANIPULATION",
+      "dependency": "INPUT_REQUIRED",
+      "scope": "Redirect or invert a defined existing influence/relation. Not automatic replication, generation or time reversal.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Light",
+      "domains": [
+        "reflection"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "ABSORB": {
+      "operation": "ABSORPTION",
+      "dependency": "INPUT_REQUIRED",
+      "scope": "Take in, consume or extract eligible external resources; require an available source and an intake/storage/consumption rule. These verbs remain distinct.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Water",
+      "domains": [
+        "consumption"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "EMIT": {
+      "operation": "EMISSION",
+      "dependency": "SUPPLIED_RESOURCE",
+      "scope": "Release or project a supplied influence, substance or energy. Emission is not evidence that the user can produce the source independently.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Light",
+      "domains": [
+        "emission"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "CONDENSE": {
+      "operation": "MANIPULATION",
+      "dependency": "DOMAIN_REQUIRED",
+      "scope": "Concentrate available material, entities or energy, not create new quantities.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "energy"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "DISPERSE": {
+      "operation": "MANIPULATION",
+      "dependency": "DOMAIN_REQUIRED",
+      "scope": "Redistribute an existing concentration or influence; conserve its source unless separately authorized.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "energy"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "PURIFY": {
+      "operation": "NEGATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Remove, suppress or interfere with a defined eligible influence, condition, memory or property. Erasing existence, overriding absolute authority and permanent soul effects require explicit definition.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Water",
+      "domains": [
+        "restoration"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "CORRODE": {
+      "operation": "DESTRUCTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Break, divide or degrade the specific eligible integrity, relation or structure. Does not automatically reach souls, Monarch connections or reality.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Water",
+      "domains": [
+        "destruction"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "SPLIT": {
+      "operation": "DESTRUCTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Break, divide or degrade the specific eligible integrity, relation or structure. Does not automatically reach souls, Monarch connections or reality.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Earth",
+      "domains": [
+        "separation"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "CONNECT": {
+      "operation": "CONSTRUCT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Join, connect, constrain or enclose available things under the verb's rules. Constructs may use existing substance or supplied energy; no independent generation implied.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "connection"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "MARK": {
+      "operation": "INFORMATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Attach an eligible identifier or sign to an existing target; tracking and information transfer require corresponding applications.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Light",
+      "domains": [
+        "information"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "TRACK": {
+      "operation": "PERCEPTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Observe, recognize, comprehend or recall defined information; no unrestricted omniscience, mind reading or copying.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "information"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "COPY": {
+      "operation": "REPLICATION",
+      "dependency": "PATTERN_REQUIRED",
+      "scope": "Repeat, copy or represent an existing pattern within the exact verb; does not copy unique soul authority or grant unrestricted generation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "replication"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "FORGE": {
+      "operation": "CONSTRUCT",
+      "dependency": "INPUT_REQUIRED",
+      "scope": "Make or form an object using paid material or other defined input; not free item creation.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "craft"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "REPAIR": {
+      "operation": "RESTORATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Return an eligible existing target toward a valid state. Does not automatically grant resurrection or manufacture missing matter.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "craft"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "RESTORE": {
+      "operation": "RESTORATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Return an eligible existing target toward a valid state. Does not automatically grant resurrection or manufacture missing matter.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Water",
+      "domains": [
+        "restoration"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "STABILIZE": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Adjust existing forces or states toward equilibrium or stability; no unconstrained rewriting.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "stability"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "DISRUPT": {
+      "operation": "NEGATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Remove, suppress or interfere with a defined eligible influence, condition, memory or property. Erasing existence, overriding absolute authority and permanent soul effects require explicit definition.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Sound",
+      "domains": [
+        "opposition"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "SILENCE": {
+      "operation": "NEGATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Remove, suppress or interfere with a defined eligible influence, condition, memory or property. Erasing existence, overriding absolute authority and permanent soul effects require explicit definition.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Sound",
+      "domains": [
+        "sound"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "TRANSLATE": {
+      "operation": "CONVERSION",
+      "dependency": "INPUT_REQUIRED",
+      "scope": "Convert a representation using an existing input and an understood mapping; no unrestricted matter conversion.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "language"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "FORGET": {
+      "operation": "NEGATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Remove, suppress or interfere with a defined eligible influence, condition, memory or property. Erasing existence, overriding absolute authority and permanent soul effects require explicit definition.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "memory"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "IMBUE": {
+      "operation": "TRANSFER",
+      "dependency": "SOURCE_AND_DESTINATION",
+      "scope": "Move a defined available resource or property from its source into an eligible receiver; destination capacity and ownership matter.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Unknown",
+      "domains": [
+        "enhancement"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "WARD": {
+      "operation": "PROTECTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Protect or sustain a specified subject against a bounded condition; not unconditional immunity.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Light",
+      "domains": [
+        "defense"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "BALANCE": {
+      "operation": "MANIPULATION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Adjust existing forces or states toward equilibrium or stability; no unconstrained rewriting.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Earth",
+      "domains": [
+        "earth",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "CUSHION": {
+      "operation": "PROTECTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Protect or sustain a specified subject against a bounded condition; not unconditional immunity.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "air",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "FOCUS": {
+      "operation": "ENHANCEMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Change a defined capability, rate or condition of an existing target. POWER has insufficient exact scope; review before granting any specific amplification.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Light",
+      "domains": [
+        "light",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "NOURISH": {
+      "operation": "ENHANCEMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Support growth or development of an existing subject with the required resources; no spontaneous creation of life.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Earth",
+      "domains": [
+        "earth",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "DISSOLVE": {
+      "operation": "DESTRUCTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Break, divide or degrade the specific eligible integrity, relation or structure. Does not automatically reach souls, Monarch connections or reality.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Water",
+      "domains": [
+        "water",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "PIVOT": {
+      "operation": "CONTROL",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Direct or constrain an existing target, force, motion or behavior within the verb's scope; no inherent creation or property rewriting.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "air",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "EXHALE": {
+      "operation": "EMISSION",
+      "dependency": "SUPPLIED_RESOURCE",
+      "scope": "Release or project a supplied influence, substance or energy. Emission is not evidence that the user can produce the source independently.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "air",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "INSULATE": {
+      "operation": "PROTECTION",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Protect or sustain a specified subject against a bounded condition; not unconditional immunity.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Earth",
+      "domains": [
+        "earth",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "LURE": {
+      "operation": "CONTROL",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Direct or constrain an existing target, force, motion or behavior within the verb's scope; no inherent creation or property rewriting.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Sound",
+      "domains": [
+        "sound",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "REPEL": {
+      "operation": "CONTROL",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Direct or constrain an existing target, force, motion or behavior within the verb's scope; no inherent creation or property rewriting.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "air",
+        "expression"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "SURGE": {
+      "operation": "EMISSION",
+      "dependency": "SUPPLIED_RESOURCE",
+      "scope": "Release or project a supplied influence, substance or energy. Emission is not evidence that the user can produce the source independently.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Water",
+      "domains": [
+        "water",
+        "force"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "ROAR": {
+      "operation": "EMISSION",
+      "dependency": "SUPPLIED_RESOURCE",
+      "scope": "Release or project a supplied influence, substance or energy. Emission is not evidence that the user can produce the source independently.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Sound",
+      "domains": [
+        "sound",
+        "fear"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "PIERCE": {
+      "operation": "CONTROL",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Direct an eligible penetration through a defined barrier. Absolute defence bypass remains subject to authored scope and costs.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Air",
+      "domains": [
+        "offense"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "THUNDER": {
+      "operation": "EMISSION",
+      "dependency": "SUPPLIED_RESOURCE",
+      "scope": "Express a thunder/storm or quake-like impulse using an eligible source. Weather creation, global terrain changes and generation authority are not implied.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Air",
+      "domains": [
+        "lightning"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "QUAKE": {
+      "operation": "EMISSION",
+      "dependency": "SUPPLIED_RESOURCE",
+      "scope": "Express a thunder/storm or quake-like impulse using an eligible source. Weather creation, global terrain changes and generation authority are not implied.",
+      "status": "NEEDS_SCOPE_REVIEW",
+      "affinity": "Earth",
+      "domains": [
+        "earth",
+        "force"
+      ],
+      "generation": "NOT_ESTABLISHED"
+    },
+    "BLOOM": {
+      "operation": "ENHANCEMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Support growth or development of an existing subject with the required resources; no spontaneous creation of life.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Earth",
+      "domains": [
+        "nature",
+        "healing"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "GLIDE": {
+      "operation": "MOVEMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Apply the verb to an eligible living subject, locomotion or pursuit. BREATHE also sustains respiration; no unrelated authority.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Air",
+      "domains": [
+        "movement"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "HUNT": {
+      "operation": "MOVEMENT",
+      "dependency": "TARGET_REQUIRED",
+      "scope": "Apply the verb to an eligible living subject, locomotion or pursuit. BREATHE also sustains respiration; no unrelated authority.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Earth",
+      "domains": [
+        "hunting"
+      ],
+      "generation": "NOT_IMPLIED"
+    },
+    "RADIATE": {
+      "operation": "EMISSION",
+      "dependency": "SUPPLIED_RESOURCE",
+      "scope": "Release or project a supplied influence, substance or energy. Emission is not evidence that the user can produce the source independently.",
+      "status": "REGISTRY_DRAFT",
+      "affinity": "Light",
+      "domains": [
+        "light"
+      ],
+      "generation": "NOT_IMPLIED"
+    }
+  },
+  "designGraphs": [
+    {
+      "word": "RESONATE",
+      "root": "ability_resonate_foundation",
+      "branches": [
+        {
+          "ability": "ability_harmonic_bond",
+          "application": "Synchronize with people",
+          "role": "SUPPORT"
+        },
+        {
+          "ability": "ability_fracture_frequency",
+          "application": "Couple or disrupt object frequencies",
+          "role": "OFFENSE"
+        },
+        {
+          "ability": "ability_resonant_aegis",
+          "application": "Resonate a shield",
+          "role": "DEFENSE"
+        }
+      ],
+      "possibleLater": [
+        {
+          "application": "Synchronize soul frequencies; potential fusion",
+          "status": "CREATOR_EXAMPLE_NOT_IMPLEMENTED",
+          "requires": "Prove compatible soul-frequency connection; explicit fusion consent, boundaries, cost and mastery. No automatic fusion grant."
+        }
+      ]
+    },
+    {
+      "word": "HIDE",
+      "root": "ability_hide_foundation",
+      "branches": [
+        {
+          "ability": "ability_veilwalker",
+          "application": "Conceal self or others and evade pursuit",
+          "role": "CONCEALMENT"
+        }
+      ],
+      "possibleLater": [
+        {
+          "application": "Conceal properties, presence or detection channels beyond light",
+          "status": "DESIGN_REVIEW",
+          "requires": "Define what a user understands HIDE to mean; never equate automatically with erasure of existence."
+        }
+      ]
+    },
+    {
+      "word": "TRANSFER",
+      "root": "legend_maho_event_horizon",
+      "branches": [
+        {
+          "skill": "legend_maho_energy_absorption",
+          "operation": "ABSORPTION",
+          "role": "INTAKE"
+        },
+        {
+          "skill": "legend_maho_recharge",
+          "operation": "CONVERSION",
+          "role": "RECHARGE"
+        },
+        {
+          "skill": "legend_maho_refraction",
+          "operation": "CONVERSION",
+          "role": "AMPLIFICATION"
+        },
+        {
+          "skill": "legend_maho_overclock",
+          "operation": "CONVERSION",
+          "role": "DEFENSE"
+        },
+        {
+          "skill": "legend_maho_quantum_rain",
+          "operation": "EMISSION",
+          "role": "SPELL_RELEASE"
+        }
+      ],
+      "resourceFlow": [
+        "External eligible energy",
+        "Absorption",
+        "Stored charges (capacity + expiry)",
+        "Recharge / Refraction / Overclock / Quantum Rain"
+      ],
+      "status": "CONFIRMED_FAMILY_PROTOTYPE"
+    }
+  ]
+}
