@@ -242,7 +242,7 @@ public final class WhiteRoomScreen extends Screen {
     }
 
     // With Dreams Menu, joining plays its arrival cutscene first: the wishes open once the screen has been clear
-    // for a second (the cutscene is over or skipped), and at the latest after 40 seconds.
+    // for a second with the camera back on the player (the cutscene is over or skipped), and at the latest after 40 seconds.
     private static CreationOpen pending;
     private static int waited, calm;
     public static void pendingTick() {
@@ -250,7 +250,7 @@ public final class WhiteRoomScreen extends Screen {
         var mc = Minecraft.getInstance();
         if (mc.player == null) { pending = null; return; }
         waited++;
-        calm = mc.gui.screen() == null && mc.player.tickCount > 60 ? calm + 1 : 0;
+        calm = mc.gui.screen() == null && mc.player.tickCount > 60 && mc.getCameraEntity() == mc.player && !mc.gui.hud.isHidden() ? calm + 1 : 0;
         if (calm >= 20 || waited > 800) { var o = pending; pending = null; mc.gui.setScreen(new WhiteRoomScreen(o, false, 0)); }
     }
 

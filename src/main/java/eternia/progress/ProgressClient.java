@@ -77,6 +77,7 @@ public final class ProgressClient {
         if (!e.getName().equals(VanillaGuiLayers.HOTBAR)) return;
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.player.isSpectator() || mc.gui.hud.isHidden()) return;
+        if (mc.getCameraEntity() != mc.player) return;   // a cutscene owns the camera (Dreams Menu arrival): no HUD
         var s = state;
         boolean any = !s.word().isEmpty();
         for (String id : s.slots()) any |= !id.isEmpty();

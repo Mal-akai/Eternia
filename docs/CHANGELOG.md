@@ -5,7 +5,9 @@ Author: Claude, from GOD/Noxys (21 Dec 2026): he plays with Dreams Menu, Fresh A
 - **Codex intro and outro:** the Codex (J, K) now grows in with a soft settle and the backdrop fades in; closing sinks and fades it out; switching sections slides the new page in. Original code (`eternia/client/Transition`).
 - **Dreams Menu compatibility (detection only; no part of Dreams Menu is in Eternia, per its license):**
   - When Dreams Menu is installed, Eternia no longer restyles the title screen, so its animated 3D menu shows untouched.
-  - On first join, the White Room wishes wait until the arrival cutscene is over (the screen has been clear for a second; at most 40 seconds), instead of cutting it off.
+  - On first join, the White Room wishes wait until the arrival cutscene is over (no screen, camera back on the player, HUD shown, for a second; at most 40 seconds), instead of cutting it off.
+  - Eternia's Tao/Mana/Stamina HUD hides while a cutscene holds the camera.
+  - Checked: Eternia's player cast-pose hooks only act on entities in a world, so the menu's own player model is untouched.
 
 # Living-world creatures: Aristotle's first 26 species (branch claude/creatures)
 
