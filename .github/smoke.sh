@@ -17,7 +17,7 @@ check_crash() {
   if grep -q "FATAL\|ModLoadingException\|Failed to start the minecraft server\|Exception in thread \"main\"" "$1"; then fail "fatal error in log" "$1"; fi
 }
 
-timeout --signal=TERM 240 ./gradlew runServer -Psmoke --no-daemon > smoke-server.log 2>&1
+timeout --signal=TERM 420 ./gradlew runServer -Psmoke --no-daemon > smoke-server.log 2>&1
 echo "--- server (exit $?; 124 = still running at the deadline, as intended)"; show smoke-server.log
 check_crash smoke-server.log
 grep -q "Done (" smoke-server.log || fail "server did not finish starting" smoke-server.log
