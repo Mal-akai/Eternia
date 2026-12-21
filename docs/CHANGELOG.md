@@ -2,7 +2,9 @@
 
 Author: Claude, from GOD/Noxys (21 Dec 2026): "physical points should have Tao absorption, and magika circuits shouldn't give set affinity bonuses ... we need general buffs that work for any ability"; "the body looks a little off".
 
-- **Physical:** the head's stat is now **Tao absorption** (+1 Tao absorbed per second per point; it already drove intake, now it says so). The right arm's step text is fixed (attack speed, not knockback).
+- **Systemus never touches Tao** (Noxys): all Tao buffs live in the Soul Tree.
+  - **Physical:** the head's stat is now **Perception** (+1 accuracy and +1% critical chance per point) instead of Tao sensitivity. The right arm's step text is fixed (attack speed, not knockback).
+  - **Soul Tree:** new column **Open Pores I-X** in Spirit: +1 ambient Tao absorbed per second each.
 - **Magika circuits are general now** (no element bonuses; any character, affinity or ability):
   - Head, **Focus**: +8% duration of magical effects (skills, spells, runes) per rank.
   - Torso, **Reservoir**: +8 max Mana per rank. (No Tao: circuits are Systemus, and Tao buffs live only in the Soul Tree.)

@@ -2570,6 +2570,144 @@
    "minTao": 300
   },
   {
+   "id": "spirit_absorb_1",
+   "name": "Open Pores I",
+   "description": "Absorb 1 more ambient Tao a second.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 4,
+   "y": 0,
+   "requires": [],
+   "perk": "tao_absorb",
+   "amount": 1
+  },
+  {
+   "id": "spirit_absorb_2",
+   "name": "Open Pores II",
+   "description": "Absorb 1 more ambient Tao a second.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 4,
+   "y": 1,
+   "requires": [
+    "spirit_absorb_1"
+   ],
+   "perk": "tao_absorb",
+   "amount": 1
+  },
+  {
+   "id": "spirit_absorb_3",
+   "name": "Open Pores III",
+   "description": "Absorb 1 more ambient Tao a second.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 4,
+   "y": 2,
+   "requires": [
+    "spirit_absorb_2"
+   ],
+   "perk": "tao_absorb",
+   "amount": 1
+  },
+  {
+   "id": "spirit_absorb_4",
+   "name": "Open Pores IV",
+   "description": "Absorb 1 more ambient Tao a second.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 4,
+   "y": 3,
+   "requires": [
+    "spirit_absorb_3"
+   ],
+   "perk": "tao_absorb",
+   "amount": 1
+  },
+  {
+   "id": "spirit_absorb_5",
+   "name": "Open Pores V",
+   "description": "Absorb 1 more ambient Tao a second.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 4,
+   "y": 4,
+   "requires": [
+    "spirit_absorb_4"
+   ],
+   "perk": "tao_absorb",
+   "amount": 1
+  },
+  {
+   "id": "spirit_absorb_6",
+   "name": "Open Pores VI",
+   "description": "Absorb 1 more ambient Tao a second.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 4,
+   "y": 5,
+   "requires": [
+    "spirit_absorb_5"
+   ],
+   "perk": "tao_absorb",
+   "amount": 1
+  },
+  {
+   "id": "spirit_absorb_7",
+   "name": "Open Pores VII",
+   "description": "Absorb 1 more ambient Tao a second.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 4,
+   "y": 6,
+   "requires": [
+    "spirit_absorb_6"
+   ],
+   "perk": "tao_absorb",
+   "amount": 1
+  },
+  {
+   "id": "spirit_absorb_8",
+   "name": "Open Pores VIII",
+   "description": "Absorb 1 more ambient Tao a second.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 4,
+   "y": 7,
+   "requires": [
+    "spirit_absorb_7"
+   ],
+   "perk": "tao_absorb",
+   "amount": 1
+  },
+  {
+   "id": "spirit_absorb_9",
+   "name": "Open Pores IX",
+   "description": "Absorb 1 more ambient Tao a second.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 4,
+   "y": 8,
+   "requires": [
+    "spirit_absorb_8"
+   ],
+   "perk": "tao_absorb",
+   "amount": 1
+  },
+  {
+   "id": "spirit_absorb_10",
+   "name": "Open Pores X",
+   "description": "Absorb 1 more ambient Tao a second.",
+   "branch": "spirit",
+   "cost": 1,
+   "x": 4,
+   "y": 9,
+   "requires": [
+    "spirit_absorb_9"
+   ],
+   "perk": "tao_absorb",
+   "amount": 1
+  },
+  {
    "id": "keen_edge",
    "name": "Keen Edge I",
    "description": "+0.5 melee damage.",

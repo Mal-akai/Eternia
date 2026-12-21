@@ -171,7 +171,7 @@ final class CharacterScreen extends Screen {
         }
         g.fill(183,140,349,163,PANEL);
         label(g,"Ambient intake / sec",188,143,CREAM);
-        label(g,""+(3+Body.rank(baseBody,6)+Circuits.rank(baseCircuits,1)/2),335,153,SKY);
+        label(g,""+(3+(int)eternia.progress.TreeData.perk(eternia.progress.ProgressClient.ownedForTest(),"tao_absorb")),335,153,SKY);
         label(g,"Health "+String.format(java.util.Locale.ROOT,"%.1f / %.1f",player.getHealth(),player.getMaxHealth()),10,172,GOLD);
         label(g,"Ambient Tao "+(RuneScreen.max>0?RuneScreen.ambient:initialAmbient)+"/"+Ambient.CAP,183,172,GOLD);
         label(g,"Ambient Magikas "+RuneScreen.fieldMagika+"  •  "+(monarch()?"Monarch attached":"Native Tao"),10,189,MUTED);

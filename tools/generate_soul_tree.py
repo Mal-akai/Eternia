@@ -71,6 +71,7 @@ line("spirit_regen", "Tao Current", "spirit", 6, 20, "Recover 3 more Tao a minut
      ids=["deep_breath"])
 line("spirit_deep", "Deep Current", "spirit", 7, 15, "Recover 6 more Tao a minute.", perk="tao_regen", amount=6,
      cost=lambda k: 2)
+line("spirit_absorb", "Open Pores", "spirit", 4, 10, "Absorb 1 more ambient Tao a second.", perk="tao_absorb", amount=1)
 # Flow: how the soul moves the body in a fight (right).
 line("flow_damage", "Keen Edge", "flow", 10, 40, "+0.5 melee damage.", [("minecraft:attack_damage", 0.5, A)], ids=["keen_edge"])
 line("flow_speed", "Light Step", "flow", 11, 15, "+1% movement speed.", [("minecraft:movement_speed", 0.01, MB)], ids=["light_step", "fleet"])

@@ -8,8 +8,8 @@ import net.minecraft.nbt.CompoundTag;
 import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.*;
 
 final class Body {
-    static final String[] NAMES={"Speed & evasion","Jump & landing","Melee strength","Guard (armor)","Stability","Mining speed","Tao absorption","Attack speed"};
-    static final String[] STEPS={"+5% speed","+0.04 jump","+0.5 damage","+1 armor","+5% resistance","+5% mining","+1 Tao absorbed / s","+0.08 attack speed"};
+    static final String[] NAMES={"Speed & evasion","Jump & landing","Melee strength","Guard (armor)","Stability","Mining speed","Perception","Attack speed"};
+    static final String[] STEPS={"+5% speed","+0.04 jump","+0.5 damage","+1 armor","+5% resistance","+5% mining","+1 accuracy, +1% crit","+0.08 attack speed"};
     static int rank(int mask,int i){return mask>>>(4*i)&15;}
     static int used(int mask){
         int sum=0;for(int i=0;i<NAMES.length;i++)sum+=rank(mask,i);return sum;
@@ -41,6 +41,9 @@ final class Body {
         // Each limb trains its own stats (Noxys, 20 Dec 2026; mapping from #45, values PROVISIONAL).
         mod(p,Attributes.ATTACK_KNOCKBACK,"tao_impact",0,ADD_VALUE); // retired: the right arm now trains attack speed
         mod(p,Attributes.ATTACK_SPEED,"tao_attack_speed",rank(mask,7)*.08,ADD_VALUE);
+        // Head: Perception (Noxys, 21 Dec 2026: Systemus never touches Tao; Tao absorption moved to the Soul Tree).
+        mod(p,eternia.power.Stats.ACCURACY,"tao_perception",rank(mask,6),ADD_VALUE);
+        mod(p,eternia.power.Stats.CRIT_CHANCE,"tao_perception_crit",rank(mask,6),ADD_VALUE);
         mod(p,eternia.power.Stats.DODGE,"tao_evasion",rank(mask,0)*.5,ADD_VALUE);
         mod(p,Attributes.SAFE_FALL_DISTANCE,"tao_landing",rank(mask,1)*.5,ADD_VALUE);
         if(p.getHealth()>p.getMaxHealth())p.setHealth(p.getMaxHealth());
