@@ -246,8 +246,8 @@ public final class Progress {
         // off or hit a tree. Only a refusal with a creature in sight (some other rule) stops it.
         if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(ability.name() + " can't be used right now")); return; }
         pay(p, ability);
-        int cd = ability.fuel() == Ability.Fuel.MANA ? (int) Math.round(ability.cooldownTicks() * PlayerPoints.circuitCooldown(p)) : ability.cooldownTicks();
-        mine.put(ability.id(), new long[]{now + cd, cd});
+        int rest = ability.fuel() == Ability.Fuel.MANA ? (int) Math.round(ability.cooldownTicks() * PlayerPoints.circuitCooldown(p)) : ability.cooldownTicks();
+        mine.put(ability.id(), new long[]{now + rest, rest});
         if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
         if (!ability.id().startsWith("legend_")) { castVfx(p, ability); impact(p, ability); }   // playtest moves bring their own
         if (hit) Packages.used(p, ability.id());
