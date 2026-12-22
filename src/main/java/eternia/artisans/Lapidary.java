@@ -21,7 +21,7 @@ final class Lapidary {
         .map(n->ITEMS.registerSimpleItem(n.toLowerCase(Locale.ROOT)+"_mana_crystal_dust")).toList();
     static final DeferredRegister<RecipeSerializer<?>> RECIPES=DeferredRegister.create(Registries.RECIPE_SERIALIZER,ID);
     static final DeferredHolder<RecipeSerializer<?>,RecipeSerializer<Reform>> REFORM=
-        RECIPES.register("reform",()->new RecipeSerializer<>(com.mojang.serialization.MapCodec.unit(Reform::new),net.minecraft.network.codec.StreamCodec.unit(new Reform())));
+        RECIPES.register("reform",()->new RecipeSerializer<>(com.mojang.serialization.MapCodec.unit(Reform.ONE),net.minecraft.network.codec.StreamCodec.unit(Reform.ONE)));
     static void register(IEventBus bus){RECIPES.register(bus);}
     static boolean equipped(ServerPlayer p,boolean mining){
         // Worn on the head, or held in the offhand (until native accessory slots exist).
@@ -47,6 +47,9 @@ final class Lapidary {
         return result;
     }
     static final class Reform extends CustomRecipe {
+        // One shared instance: the network codec only accepts the very object it was built with, so loading and
+        // sending must use the same one (a fresh copy per load disconnected players on join; Noxys, 21 Dec 2026).
+        static final Reform ONE=new Reform();
         Reform(){super();}
         public RecipeSerializer<Reform> getSerializer(){return REFORM.get();}
         public boolean canCraftInDimensions(int w,int h){return w*h>=2;}

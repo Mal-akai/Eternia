@@ -1,5 +1,7 @@
 # Main menu left alone; safer network packets (branch claude/creatures)
 
+- **Join disconnect fixed (the real cause):** the Lapidary reforging recipe made a new copy of itself when loaded, but its network codec only accepts the one copy it was built with, so sending recipes to the player failed and dropped the connection on join (`Failed to encode packet ... neoforge:recipe_content`). It now uses one shared copy.
+
 Author: Claude, from GOD/Noxys (21 Dec 2026): a "Failed to encode packet clientbound custom_payload" disconnect in his modpack test; "maybe we should scrap the menu changes altogether".
 
 - **Eternia no longer changes the main menu at all** (the old title-screen restyle is removed). Dreams Menu, a resource pack or vanilla owns it. The in-game Codex is unchanged.
