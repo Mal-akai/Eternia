@@ -55,11 +55,15 @@ public final class CreatureTest {
     }
 
     // The area pulse finds its targets in the world, so it is tested a few ticks after the pair is placed.
+    private static int[] forced;
     private static Beast warden; private static net.minecraft.world.entity.Mob pig; private static int wait; private static ServerLevel level;
     private static void pulsePair(ServerLevel w, Vec3 at) {
         warden = Creatures.BEASTS.get("basalt_warden").get().create(w, EntitySpawnReason.COMMAND);
         pig = net.minecraft.world.entity.EntityTypes.PIG.create(w, EntitySpawnReason.COMMAND);
         if (warden == null || pig == null) return;
+        // Keep the spot loaded: the test player may be in the White Room while this runs.
+        forced = new int[]{(int) Math.floor(at.x) >> 4, (int) Math.floor(at.z) >> 4};
+        w.setChunkForced(forced[0], forced[1], true);
         int y = w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) at.x, (int) at.z);
         warden.snapTo(at.x, y, at.z, 0, 0); pig.snapTo(at.x + 1.5, y, at.z, 0, 0);
         warden.setNoAi(true); pig.setNoAi(true);
@@ -72,6 +76,7 @@ public final class CreatureTest {
         warden.pulseTick(level, 0, eternia.power.Element.EARTH);
         String r = String.format(java.util.Locale.ROOT, "creature area pulse basalt_warden %.1f->%.1f (%s; pig at %.1f blocks)", before, pig.getHealth(), warden.pulseReport, pig.distanceTo(warden));
         warden.discard(); pig.discard(); warden = null; pig = null;
+        if (forced != null) level.setChunkForced(forced[0], forced[1], false);
         return r;
     }
 
