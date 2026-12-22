@@ -1,3 +1,12 @@
+# Mana crystals are mined in the world (issue #23, branch claude/creatures)
+
+Author: Claude, from GOD/Noxys (22 Dec 2026): "lets keep at it and work on the content dumping / implimentation stages".
+
+- **No more mining menu.** Right-click a crystal deposit with a pickaxe and the face you clicked becomes the work surface. The deposit's saved fracture path shows on the stone itself: the live weak point pulses in the deposit's rarity colour inside a turning ring (the strike window), and the rest of the current batch glows faintly along the crack so you can read ahead.
+- **Strike with the real pickaxe and crosshair** (left click). The server traces your own eye ray onto that face and judges the hit; the client only draws. A strike that lands beside the deposit doesn't count as a miss. One strike per swing.
+- **Same rules as before:** the server's deposit ledger, the 5-miss limit and regrowth, mineral pockets, lost bonus crystals, centre-hit refining and pickaxe requirements are unchanged. Because a crosshair on a one-block face is coarser than a mouse on the old board, the strike window is scaled 2.2× to the face (no new balance numbers). Progress shows on the action bar; chips fly on a hit, smoke on a miss, and a burst on extraction.
+- Cutting and meditation are untouched. CI now places a deposit, strikes the weak point and beside it, and takes a screenshot (29-world-mining).
+
 # Main menu left alone; safer network packets (branch claude/creatures)
 
 - **Skill books no longer drop from every block and mob:** Minecraft 26.3 reads a loot rule's limits from `condition` (one entry with a `type`), not the old `conditions` list. The old list was silently ignored, so both skill-manual rules (chests only, 20% and 35%) applied to every loot drop in the game, two books each time. Both are rewritten in the 26.3 form, and the obsidian grindstone's explosion rule too.

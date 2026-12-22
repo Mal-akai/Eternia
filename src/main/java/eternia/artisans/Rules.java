@@ -91,26 +91,57 @@ final class Rules {
     // Fixed-point GUI coordinates keep the visible and accepted radii aligned.
     static final int UNIT=128;
     static double radius(int tier){ return 8-tier*.5; }
-    static boolean centerHit(int x,int y,int[] point,int tier){
-        return Math.hypot(x/(double)UNIT-point[0],y/(double)UNIT-point[1])<=radius(tier)*.80;
+    static boolean centerHit(int x,int y,int[] point,int tier){return centerHit(x,y,point,tier,1);}
+    static boolean centerHit(int x,int y,int[] point,int tier,double scale){
+        return Math.hypot(x/(double)UNIT-point[0],y/(double)UNIT-point[1])<=radius(tier)*.80*scale;
+    }
+    /** In-world extraction aims with the crosshair at a 1-block face, so targets are larger than on the old board. */
+    static final double WORLD_SCALE=2.2;
+    /** Board coordinates (fixed-point, as on the old board) for a point on a block face, or null when off the face. */
+    static int[] boardAt(net.minecraft.core.Direction face,double lx,double ly,double lz){
+        double u,v;
+        switch(face){
+            case NORTH -> {u=1-lx;v=1-ly;}
+            case SOUTH -> {u=lx;v=1-ly;}
+            case WEST -> {u=lz;v=1-ly;}
+            case EAST -> {u=1-lz;v=1-ly;}
+            case UP -> {u=lx;v=lz;}
+            default -> {u=lx;v=1-lz;}
+        }
+        if(u<-.08||u>1.08||v<-.08||v>1.08)return null;
+        return new int[]{(int)Math.round((u-.5)*240*UNIT),(int)Math.round((v-.5)*140*UNIT)};
+    }
+    /** The inverse: the in-block local position (0..1) of a board point on a face, nudged out of the surface. */
+    static double[] localAt(net.minecraft.core.Direction face,double bx,double by,double out){
+        double u=bx/240+.5,v=by/140+.5;
+        return switch(face){
+            case NORTH -> new double[]{1-u,1-v,-out};
+            case SOUTH -> new double[]{u,1-v,1+out};
+            case WEST -> new double[]{-out,1-v,u};
+            case EAST -> new double[]{1+out,1-v,1-u};
+            case UP -> new double[]{u,1+out,v};
+            default -> new double[]{u,-out,1-v};
+        };
     }
     static int hitRadius(int tier){return (int)Math.round(radius(tier))+4;}
-    static boolean onTarget(int x,int y,int[] point,int tier){
-        long r=(long)hitRadius(tier)*UNIT;
+    static boolean onTarget(int x,int y,int[] point,int tier){return onTarget(x,y,point,tier,1);}
+    static boolean onTarget(int x,int y,int[] point,int tier,double scale){
+        long r=(long)(hitRadius(tier)*scale)*UNIT;
         return Math.abs((long)x-point[0]*UNIT)<=r && Math.abs((long)y-point[1]*UNIT)<=r;
     }
     // Where the padding overlaps, choose the nearest visible fissure, regardless of order.
     static int pickIndex(int x,int y,int[][] points,int tier,int step){
         return pickIndex(x,y,points,tier,step,0);
     }
-    static int pickIndex(int x,int y,int[][] points,int tier,int step,int advantage){
+    static int pickIndex(int x,int y,int[][] points,int tier,int step,int advantage){return pickIndex(x,y,points,tier,step,advantage,1);}
+    static int pickIndex(int x,int y,int[][] points,int tier,int step,int advantage,double scale){
         int chosen=-1;
         double best=Double.POSITIVE_INFINITY;
         for(int i=step;i<Focus.end(tier,step);i=Technique.next(tier,i,advantage)){
-            if(!onTarget(x,y,points[i],tier))continue;
+            if(!onTarget(x,y,points[i],tier,scale))continue;
             double dx=Math.abs(x/(double)UNIT-points[i][0]),dy=Math.abs(y/(double)UNIT-points[i][1]);
             // Prefer the actual sprite to a neighbouring crack's padding.
-            double dist=Math.hypot(dx,dy)+(Math.max(dx,dy)>hitRadius(tier)-2?100:0);
+            double dist=Math.hypot(dx,dy)+(Math.max(dx,dy)>hitRadius(tier)*scale-2?100:0);
             if(dist<best){best=dist;chosen=i;}
         }
         return chosen;

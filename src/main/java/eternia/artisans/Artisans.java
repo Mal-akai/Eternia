@@ -110,15 +110,18 @@ public final class Artisans {
         bus.addListener(Artisans::network);
         NeoForge.EVENT_BUS.addListener(Artisans::use);
         NeoForge.EVENT_BUS.addListener(Artisans::block);
+        NeoForge.EVENT_BUS.addListener(Artisans::strike);
+        if(net.neoforged.fml.loading.FMLEnvironment.getDist().isClient())WorldMining.install();
         NeoForge.EVENT_BUS.addListener(Artisans::logout);
     }
     static void logout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e){
-        if(e.getEntity() instanceof ServerPlayer p){sessions.remove(p.getUUID());Meditation.cancel(p);Runes.drafts.remove(p.getUUID());}
+        if(e.getEntity() instanceof ServerPlayer p){sessions.remove(p.getUUID());WORLD.remove(p.getUUID());LAST.remove(p.getUUID());Meditation.cancel(p);Runes.drafts.remove(p.getUUID());}
     }
     // NeoForge 26.3: the 3-argument playBidirectional registers only the server handler, and the
     // client then refuses to start ("missing client-side handlers"). Both handlers are passed here.
     static void network(RegisterPayloadHandlersEvent event){
         event.registrar("16").playBidirectional(Signal.TYPE,Signal.CODEC,Artisans::serverReceive,Artisans::clientReceive);
+        event.registrar("16").playToClient(MineFace.TYPE,MineFace.CODEC,(m,c)->WorldMining.receive(m));
     }
     static void serverReceive(Signal s,net.neoforged.neoforge.network.handling.IPayloadContext c){
         if(!(c.player() instanceof ServerPlayer p))return;
@@ -200,6 +203,12 @@ public final class Artisans {
             }
             sound(p,pos,SoundEvents.DEEPSLATE_BREAK);
             burst(p,pos,false);
+            // In-world extraction (#23): the face the player clicked becomes the work surface; no menu opens.
+            Direction face=e.getFace()!=null?e.getFace():p.getDirection().getOpposite();
+            WORLD.put(p.getUUID(),face);
+            Meditation.cancel(p);
+            prompt(p,new Job(level,pos,tool,data,true,false,false,0,0,0));
+            return;
         }else{
             data=tag(tool);
             if((!data.contains("potential")&&!data.contains("bonus"))||data.getIntOr("tier",0)<0||data.getIntOr("tier",0)>6){tell(p,"Extract a natural crystal first.");return;}
@@ -258,6 +267,15 @@ public final class Artisans {
         int token=RNG.nextInt();
         boolean assist=Lapidary.equipped(p,j.mining);
         sessions.put(p.getUUID(),new Job(j.level,j.pos,j.tool,d,j.mining,j.fine,assist,token,System.nanoTime(),d.getIntOr("rev",0)));
+        Direction face=j.mining?WORLD.get(p.getUUID()):null;
+        if(face!=null){
+            PacketDistributor.sendToPlayer(p,new MineFace(j.pos.asLong(),face.get3DDataValue(),d.getIntOr("tier",0),d.getIntOr("step",0),d.getIntOr("miss",0),
+                d.getIntOr("pattern",0),Technique.advantage(d.getIntOr("tier",0),Picks.rank(j.tool)),report(d,find)|(assist?8:0),true,-1));
+            int t=d.getIntOr("tier",0);
+            tell(p,NAME[t]+" deposit • strike "+Math.min(NODES[t],d.getIntOr("step",0)+1)+"/"+NODES[t]+" • misses "+d.getIntOr("miss",0)+"/"+FAILS
+                +(find!=Pockets.EMPTY?" • found a mineral pocket":""));
+            return;
+        }
         PacketDistributor.sendToPlayer(p,new Signal(j.mining?1:2,token,d.getIntOr("tier",0),d.getIntOr("step",0),d.getIntOr("miss",0),j.mining?d.getIntOr("centers",0):d.getIntOr("sum",0),d.getIntOr("pattern",0),j.mining?Technique.advantage(d.getIntOr("tier",0),Picks.rank(j.tool)):wheel(d),j.mining?(report(d,find)|(assist?8:0)):((j.fine?1:0)|(assist?2:0))));
     }
     static int wheel(CompoundTag d){
@@ -272,7 +290,69 @@ public final class Artisans {
         j.level.scheduleTick(j.pos,EMPTY.get(),1200);
     }
     static void closeJob(ServerPlayer p){
+        if(WORLD.remove(p.getUUID())!=null){PacketDistributor.sendToPlayer(p,new MineFace(0,0,0,0,0,0,0,0,false,-1));return;}
         PacketDistributor.sendToPlayer(p,new Signal(0,0,0,0,0,0,0,0));
+    }
+    /** Players extracting in the world, and which face of the deposit they work. */
+    static final Map<UUID,Direction> WORLD=new HashMap<>();
+    static final Map<UUID,Long> LAST=new HashMap<>();
+    /** A pickaxe strike on the deposit face. The server traces the player's own eye ray; the client only swings. */
+    static void strike(LeftClickBlock e){
+        if(!(e.getEntity() instanceof ServerPlayer p)||e.getAction()!=LeftClickBlock.Action.START)return;
+        Direction face=WORLD.get(p.getUUID());
+        Job j=sessions.get(p.getUUID());
+        if(face==null||j==null||!j.mining||!j.pos.equals(e.getPos()))return;
+        e.setCanceled(true);
+        long now=System.currentTimeMillis();
+        if(now-LAST.getOrDefault(p.getUUID(),0L)<180)return;   // one strike per swing, no automation spam
+        LAST.put(p.getUUID(),now);
+        strikeAt(p,j,face);
+    }
+    static void strikeAt(ServerPlayer p,Job j,Direction face){
+        var eye=p.getEyePosition();var look=p.getViewVector(1f);
+        // Where the eye ray meets the plane of the worked face.
+        double px=j.pos.getX()+(face==Direction.EAST?1:0),py=j.pos.getY()+(face==Direction.UP?1:0),pz=j.pos.getZ()+(face==Direction.SOUTH?1:0);
+        double n=face.getAxis()==Direction.Axis.X?look.x:face.getAxis()==Direction.Axis.Y?look.y:look.z;
+        double o=face.getAxis()==Direction.Axis.X?px-eye.x:face.getAxis()==Direction.Axis.Y?py-eye.y:pz-eye.z;
+        if(Math.abs(n)<1e-4)return;
+        double t=o/n;
+        if(t<0||t>6)return;
+        var hit=eye.add(look.scale(t));
+        int[] b=boardAt(face,hit.x-j.pos.getX(),hit.y-j.pos.getY(),hit.z-j.pos.getZ());
+        if(b==null)return;   // struck beside the deposit: not a miss
+        hit(p,new Signal(4,j.token,0,0,0,0,b[0],b[1]));
+    }
+    /** Smoke test for #23: a deposit in front of the player, one aimed strike on the weak point and one beside it. */
+    public static String testWorld(ServerPlayer p){
+        ServerLevel level=p.level();
+        Direction toward=p.getDirection();
+        BlockPos pos=BlockPos.containing(p.getEyePosition()).relative(toward,2);
+        level.setBlockAndUpdate(pos,ORE.get().defaultBlockState().setValue(VEIN,1));
+        Deposits db=Deposits.get(level);
+        db.entries.remove(pos.asLong());
+        CompoundTag data=db.entries.computeIfAbsent(pos.asLong(),k->new CompoundTag());
+        data.putInt("pattern",12345);data.putInt("tier",1);data.putInt("potential",potential(1,RNG));db.setDirty();
+        ItemStack pick=new ItemStack(Items.DIAMOND_PICKAXE);
+        p.setItemInHand(InteractionHand.MAIN_HAND,pick);
+        Direction face=toward.getOpposite();
+        WORLD.put(p.getUUID(),face);
+        prompt(p,new Job(level,pos,pick,data,true,false,false,0,0,0));
+        int[][] board=field(12345);
+        StringBuilder out=new StringBuilder();
+        for(int k=0;k<2;k++){
+            int[] target=k==0?board[data.getIntOr("step",0)]:new int[]{board[data.getIntOr("step",0)][0]>0?-100:100,board[data.getIntOr("step",0)][1]>0?-55:55};
+            double[] l=localAt(face,target[0],target[1],0);
+            var aim=new net.minecraft.world.phys.Vec3(pos.getX()+l[0],pos.getY()+l[1],pos.getZ()+l[2]);
+            p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,aim);
+            Job j=sessions.get(p.getUUID());
+            if(j==null){out.append(" no session");break;}
+            int before=data.getIntOr("step",0),missBefore=data.getIntOr("miss",0);
+            strikeAt(p,j,face);
+            CompoundTag now=db.entries.get(pos.asLong());
+            out.append(k==0?" aimed: step ":" beside: step ").append(before).append("->").append(now==null?-1:now.getIntOr("step",0))
+               .append(" misses ").append(missBefore).append("->").append(now==null?-1:now.getIntOr("miss",0));
+        }
+        return "world mining face="+face+out+" session="+(WORLD.containsKey(p.getUUID()));
     }
     static void hit(ServerPlayer p,Signal s){
         Job j=sessions.get(p.getUUID());
@@ -296,7 +376,8 @@ public final class Artisans {
             tell(p,"Timing interrupted • retry the same facet");
             prompt(p,j);return;
         }
-        int value=j.mining?(pickIndex(s.x(),s.y(),board,tier,step,advantage)==step?10000:0)
+        double scale=j.mining&&WORLD.containsKey(p.getUUID())?WORLD_SCALE:1;
+        int value=j.mining?(pickIndex(s.x(),s.y(),board,tier,step,advantage,scale)==step?10000:0)
             :Technique.strike(tier,wheel(d),s.x(),j.fine,j.assist);
         int prior=step,oldMiss=miss;
         if(value==0&&miss<FAILS)miss++;
@@ -307,7 +388,7 @@ public final class Artisans {
                 p.sendSystemMessage(Component.literal("One bonus crystal shattered. Your mineral finds are safe.").withColor(0xffc458));
         }
         if(value>0)step=j.mining?Technique.next(tier,prior,advantage):prior+1;
-        if(j.mining&&value>0&&centerHit(s.x(),s.y(),point,tier))d.putInt("centers",d.getIntOr("centers",0)+step-prior);
+        if(j.mining&&value>0&&centerHit(s.x(),s.y(),point,tier,scale))d.putInt("centers",d.getIntOr("centers",0)+step-prior);
         sum+=value;
         d.putInt("rev",j.revision+1);d.putInt("step",step);d.putInt("miss",miss);d.putInt("sum",sum);
         if(j.mining)db.setDirty();
@@ -315,7 +396,7 @@ public final class Artisans {
         if(value==0)sound(p,j.pos,miss==FAILS&&!j.mining?SoundEvents.GLASS_BREAK:SoundEvents.CALCITE_BREAK);
         else if(j.mining){
             j.level.playSound(null,j.pos,SoundEvents.DEEPSLATE_BREAK,SoundSource.BLOCKS,.36f,.95f+step*.012f);
-            if(centerHit(s.x(),s.y(),point,tier))
+            if(centerHit(s.x(),s.y(),point,tier,scale))
                 j.level.playSound(null,j.pos,SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.BLOCKS,.4f,1.2f);
         }else sound(p,j.pos,value==10000?SoundEvents.AMETHYST_BLOCK_CHIME:SoundEvents.AMETHYST_BLOCK_HIT);
         Outcome end=outcome(j.mining,tier,step,miss);
@@ -359,7 +440,10 @@ public final class Artisans {
             tier=recoveredTier(base,miss,centers);
             out.putInt("tier",tier);
 
-            PacketDistributor.sendToPlayer(p,new Signal(5,0,base,step,miss,centers,d.getIntOr("pattern",0),tier,report(d,find)));
+            if(WORLD.remove(p.getUUID())!=null){
+                PacketDistributor.sendToPlayer(p,new MineFace(j.pos.asLong(),0,base,step,miss,d.getIntOr("pattern",0),0,report(d,find),false,tier));
+                tell(p,"Extracted • "+NAME[tier]+" crystal"+(tier>base?" (refined by precise strikes)":""));
+            }else PacketDistributor.sendToPlayer(p,new Signal(5,0,base,step,miss,centers,d.getIntOr("pattern",0),tier,report(d,find)));
             out.putInt("bonus",5*(FAILS-miss));
             label(prize,out,NAME[tier]+" • Uncut crystal • +"+out.getIntOr("bonus",0)+"% refinement");
             int seed=d.getIntOr("pattern",0);

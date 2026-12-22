@@ -127,9 +127,21 @@ public final class SmokeClient {
             case 35 -> log(mc, "27-creatures-2");
             case 36 -> showcase(mc, 2);
             case 37 -> { log(mc, "28-creatures-3"); }
-            case 38 -> { mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            case 38 -> { mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); op(mc, "gamemode survival"); op(mc, "tp @s ~ ~ ~ 0 0"); mine(mc); }
+            case 39 -> log(mc, "29-world-mining");
+            case 40 -> { op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
+    }
+
+    private static void mine(Minecraft mc) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) return;
+        var id = mc.player.getUUID();
+        server.execute(() -> {
+            var p = server.getPlayerList().getPlayer(id);
+            if (p != null) LOG.info("Eternia smoke: {}", eternia.artisans.Artisans.testWorld(p));
+        });
     }
 
     private static void showcase(Minecraft mc, int group) {
