@@ -6,8 +6,6 @@ modId="eternia"
 version="${file.jarVersion}"
 displayName="Eternia"
 description="Trace runes and shape your Tao. Explore dungeons and collect Glory."
-[[mixins]]
-config="eternia_menu.mixins.json"
 
 [[mixins]]
 config="eternia_pose.mixins.json"

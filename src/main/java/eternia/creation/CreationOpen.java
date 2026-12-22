@@ -11,8 +11,8 @@ import net.minecraft.resources.Identifier;
 public record CreationOpen(List<String> names, List<String> descriptions, int rerollsLeft) implements CustomPacketPayload {
     public static final Type<CreationOpen> TYPE = new Type<>(Identifier.fromNamespaceAndPath("eternia", "creation_open"));
     @Override public Type<CreationOpen> type() { return TYPE; }
-    private static void w(RegistryFriendlyByteBuf b, List<String> l) { b.writeVarInt(l.size()); for (String s : l) b.writeUtf(s); }
-    private static List<String> r(RegistryFriendlyByteBuf b) { int n = b.readVarInt(); var l = new ArrayList<String>(n); for (int i = 0; i < n; i++) l.add(b.readUtf()); return l; }
+    private static void w(RegistryFriendlyByteBuf b, List<String> l) { b.writeVarInt(l.size()); for (String s : l) b.writeUtf(s == null ? "" : s, 262144); }
+    private static List<String> r(RegistryFriendlyByteBuf b) { int n = b.readVarInt(); var l = new ArrayList<String>(n); for (int i = 0; i < n; i++) l.add(b.readUtf(262144)); return l; }
     public static final StreamCodec<RegistryFriendlyByteBuf, CreationOpen> CODEC = StreamCodec.of(
         (b, o) -> { w(b, o.names); w(b, o.descriptions); b.writeVarInt(o.rerollsLeft); },
         b -> new CreationOpen(r(b), r(b), b.readVarInt()));

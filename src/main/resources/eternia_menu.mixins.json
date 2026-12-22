@@ -1,1 +1,0 @@
-{"required":true,"minVersion":"0.8","package":"eternia.menu.mixin","plugin":"eternia.compat.MenuMixinPlugin","compatibilityLevel":"JAVA_25","client":["TitleMixin"],"injectors":{"defaultRequire":1}}

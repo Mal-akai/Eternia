@@ -1,3 +1,10 @@
+# Main menu left alone; safer network packets (branch claude/creatures)
+
+Author: Claude, from GOD/Noxys (21 Dec 2026): a "Failed to encode packet clientbound custom_payload" disconnect in his modpack test; "maybe we should scrap the menu changes altogether".
+
+- **Eternia no longer changes the main menu at all** (the old title-screen restyle is removed). Dreams Menu, a resource pack or vanilla owns it. The in-game Codex is unchanged.
+- **Packets can't drop the connection over a missing value:** Eternia's progress and White Room packets now send an empty text instead of failing on a missing Word, pack or loadout slot, and allow long descriptions.
+
 # Menus animate; Dreams Menu compatibility (branch claude/creatures)
 
 Author: Claude, from GOD/Noxys (21 Dec 2026): he plays with Dreams Menu, Fresh Animations and Better Combat and likes how Dreams Menu animates its intro and outro.
