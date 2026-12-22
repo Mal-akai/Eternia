@@ -2,7 +2,7 @@
 
 - **Skill books no longer drop from every block and mob:** Minecraft 26.3 reads a loot rule's limits from `condition` (one entry with a `type`), not the old `conditions` list. The old list was silently ignored, so both skill-manual rules (chests only, 20% and 35%) applied to every loot drop in the game, two books each time. Both are rewritten in the 26.3 form, and the obsidian grindstone's explosion rule too.
 
-- **Dreams Menu arrival cutscene no longer cut off:** a new soul is taken to the White Room only after the game says the player is in control (no screen, camera on the player, HUD shown, player visible; at most a minute). Before, the teleport interrupted the cutscene and left the player frozen and invisible until rejoining.
+- **Reverted the wait for the Dreams Menu arrival cutscene** (it made things worse for GOD: the player stayed in the overworld and hit Dreams Menu's end-of-cutscene screen). A new soul is again taken to the White Room, now at the moment of login (before the cutscene starts) instead of up to a second later.
 
 - **Join disconnect fixed (the real cause):** the Lapidary reforging recipe made a new copy of itself when loaded, but its network codec only accepts the one copy it was built with, so sending recipes to the player failed and dropped the connection on join (`Failed to encode packet ... neoforge:recipe_content`). It now uses one shared copy.
 

@@ -69,7 +69,6 @@ public final class Creation {
     public static void tick(ServerPlayer p) {
         if (!pending(p)) { if (WhiteRoom.in(p) && !WhiteRoom.VISITORS.contains(p.getUUID())) WhiteRoom.back(p); return; }
         if (WhiteRoom.in(p)) return;
-        if (!READY.contains(p.getUUID()) && p.tickCount < 1200) return;   // let the arrival cutscene finish first
         if (!WhiteRoom.send(p) && OPEN.add(p.getUUID())) {
             p.addEffect(new MobEffectInstance(eternia.power.Status.PARALYSIS, 40, 0, false, false));
             open(p);
