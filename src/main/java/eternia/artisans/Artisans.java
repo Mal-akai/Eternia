@@ -325,7 +325,7 @@ public final class Artisans {
     /** Smoke test for #23: a deposit in front of the player, one aimed strike on the weak point and one beside it. */
     public static String testWorld(ServerPlayer p){
         ServerLevel level=p.level();
-        Direction toward=p.getDirection();
+        Direction toward=Direction.fromYRot(p.getYRot());
         BlockPos pos=BlockPos.containing(p.getEyePosition()).relative(toward,2);
         level.setBlockAndUpdate(pos,ORE.get().defaultBlockState().setValue(VEIN,1));
         Deposits db=Deposits.get(level);

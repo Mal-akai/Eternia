@@ -140,7 +140,15 @@ public final class SmokeClient {
         var id = mc.player.getUUID();
         server.execute(() -> {
             var p = server.getPlayerList().getPlayer(id);
-            if (p != null) LOG.info("Eternia smoke: {}", eternia.artisans.Artisans.testWorld(p));
+            if (p == null) return;
+            // Up in open air on a single stone, facing south with level eyes, so the deposit face fills the view.
+            var level = p.level();
+            double x = Math.floor(p.getX()) + .5, y = Math.max(p.getY(), level.getSeaLevel()) + 30, z = Math.floor(p.getZ()) + .5;
+            var under = net.minecraft.core.BlockPos.containing(x, y - 1, z);
+            level.setBlockAndUpdate(under, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            p.teleportTo(level, x, y, z, java.util.Set.of(), 0, 0, false);
+            LOG.info("Eternia smoke: {}", eternia.artisans.Artisans.testWorld(p));
+            p.teleportTo(level, x, y, z, java.util.Set.of(), 0, 8, false);
         });
     }
 
