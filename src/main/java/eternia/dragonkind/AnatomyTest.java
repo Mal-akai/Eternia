@@ -24,13 +24,16 @@ public final class AnatomyTest {
     }
 
     /** Fires an arrow (no world entity needed) from 8 blocks in front-right at the zone's centre; returns HP lost. */
-    static float shoot(ServerLevel w, ServerPlayer owner, InfernoDragon d, Zone z, StringBuilder log) {
+    static float shoot(ServerLevel w, ServerPlayer owner, InfernoDragon d, Zone z, StringBuilder log) { return shoot(w, owner, d, z, log, 40f); }
+    static float shoot(ServerLevel w, ServerPlayer owner, InfernoDragon d, Zone z, StringBuilder log, float damage) {
         double[] c = Anatomy.centre(d.modelNamespace(), d.modelName(), z);
         if (c == null) { log.append(" no ").append(z); return -1; }
         Vec3 aim = Anatomy.toWorld(d, d.getScale(), c[0], c[1], c[2]);
         // Wings from the side they are on, everything else from the dragon's front-left at a shallow angle.
         Vec3 side = Anatomy.toWorld(d, d.getScale(), c[0] * 4, c[1] + 1, c[2]).subtract(aim);
+        // Wings from above their own side, the torso from straight above, the head from in front.
         Vec3 from = z == Zone.WING_L || z == Zone.WING_R ? aim.add(0, 6, 0).add(side.normalize().scale(2))
+            : z == Zone.TORSO ? aim.add(0, 8, 0)
             : aim.add(d.getForward().scale(9)).add(0, 1.5, 0);
         var arrow = net.minecraft.world.entity.EntityTypes.ARROW.create(w, EntitySpawnReason.COMMAND);
         arrow.setPos(from.x, from.y, from.z);
@@ -40,17 +43,15 @@ public final class AnatomyTest {
         Zone traced = Anatomy.zoneOf(d, d.modelNamespace(), d.modelName(), d.getScale(), src);
         resetCooldown(d);
         float before = d.getHealth();
-        d.hurtServer(w, src, 40f);
+        d.hurtServer(w, src, damage);
         float lost = before - d.getHealth();
         log.append(' ').append(z.name().toLowerCase()).append("->").append(traced.name().toLowerCase()).append(String.format(" %.1f", lost));
         return lost;
     }
 
     private static void resetCooldown(net.minecraft.world.entity.Entity e) {
-        try {
-            var f = net.minecraft.world.entity.Entity.class.getDeclaredField("invulnerableTime");
-            f.setAccessible(true); f.setInt(e, 0);
-        } catch (ReflectiveOperationException ignored) {}
+        // The hit cooldown counts down in the entity's base tick; run it out.
+        for (int i = 0; i < 12; i++) e.baseTick();
     }
 
     public static String test(ServerLevel w, ServerPlayer p) {
@@ -67,7 +68,7 @@ public final class AnatomyTest {
             light.setHealth(light.getMaxHealth());
             // Left wing until it breaks; the right one must stay whole.
             int n = 0;
-            while (!light.wounds().broken[0] && n < 40) { light.setHealth(light.getMaxHealth()); shoot(w, p, light, Zone.WING_L, new StringBuilder()); n++; }
+            while (!light.wounds().broken[0] && n < 40) { light.setHealth(light.getMaxHealth()); shoot(w, p, light, Zone.WING_L, new StringBuilder(), 400f); n++; }
             log.append(" | left wing broke after ").append(n).append(" arrows, right ").append(light.wounds().broken[1] ? "broken (FAIL)" : "whole");
             light.setNoGravity(true);
             light.aiStep();
