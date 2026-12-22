@@ -222,6 +222,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         super.addAdditionalSaveData(out);var t=new CompoundTag();save(t);out.store("Dragonkind",CompoundTag.CODEC,t);
     }
     private void save(CompoundTag t){
+        wounds.save(t);
         life.save(t);if(premature!=null)t.store("DKPremature",net.minecraft.core.UUIDUtil.CODEC,premature);
         t.putInt("DKFull",sated);
         int n=0;
@@ -256,6 +257,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         super.readAdditionalSaveData(in);load(in.read("Dragonkind",CompoundTag.CODEC).orElseGet(CompoundTag::new));
     }
     private void load(CompoundTag t){
+        wounds.load(t);
         life.load(t);premature=t.read("DKPremature",net.minecraft.core.UUIDUtil.CODEC).isPresent()?t.read("DKPremature",net.minecraft.core.UUIDUtil.CODEC).orElseThrow():null;
         sated=Math.clamp(t.getIntOr("DKFull",0),0,2400);
         rivals.book.clear();
@@ -343,8 +345,28 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             remove(net.minecraft.world.entity.Entity.RemovalReason.KILLED);
         }
     }
+    // Body-part damage (issue #18): head shots matter, the armoured torso shrugs blows off, broken wings ground it.
+    final eternia.combat.Anatomy.Wounds wounds=new eternia.combat.Anatomy.Wounds();
+    eternia.combat.Anatomy.Profile anatomy(){return "withered".equals(art())?eternia.combat.Anatomy.DARKNESS:eternia.combat.Anatomy.LIGHT;}
+    public eternia.combat.Anatomy.Wounds wounds(){return wounds;}
+    public boolean wingBroken(){return wounds.grounded();}
     @Override public boolean hurtServer(ServerLevel hurtLevel,DamageSource src,float amount){
         if(src.getEntity() instanceof InfernoDragon dragon&&kin(dragon))return false;
+        var zone=eternia.combat.Anatomy.zoneOf(this,modelNamespace(),modelName(),getScale(),src);
+        amount*=anatomy().of(zone);
+        float zoneHp=getHealth();
+        boolean landed=hurtServerZoned(hurtLevel,src,amount);
+        float lost=Math.max(0,zoneHp-getHealth());
+        if(lost>0&&wounds.record(zone,lost,getMaxHealth(),anatomy(),tickCount)){
+            stopAttack();navigation.stop();cooldown=Math.max(cooldown,eternia.combat.Anatomy.STAGGER_TICKS);
+            voice("step",.9F);
+            hurtLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT,getX(),getEyeY(),getZ(),14,.6,.4,.6,.15);
+        }
+        if(lost>0&&(zone==eternia.combat.Anatomy.Zone.WING_L||zone==eternia.combat.Anatomy.Zone.WING_R)&&wounds.grounded()&&isNoGravity())
+            hurtLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD,getX(),getY()+getBbHeight()*.7,getZ(),10,1,.3,1,.05);
+        return landed;
+    }
+    private boolean hurtServerZoned(ServerLevel hurtLevel,DamageSource src,float amount){
         if(src.getEntity()!=null)amount=Math.min(amount*(1-stats().reduction())*(eggThief!=null?.8f:1f),getMaxHealth()*profile.hitCap());
         float hpBefore=getHealth();
         boolean result=super.hurtServer(hurtLevel,src,amount);
@@ -1481,9 +1503,26 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             habit=HABITS[Math.floorMod(tickCount/100+getId(),HABITS.length)];
         }
     }
+    /** A broken wing: no powered flight, hover or launch; a falling dragon glides down instead of dropping. */
+    private void grounding(){
+        if(!wounds.grounded())return;
+        if(navigation==airPath){navigation.stop();navigation=landPath;moveControl=landControl;}
+        airLock=0;
+        if(isNoGravity())setNoGravity(false);
+        var v=getDeltaMovement();
+        if(!onGround()&&!isInWater()&&(v.y>.02||v.y<-.35))setDeltaMovement(v.x*.98,Math.clamp(v.y,-.35,.02),v.z*.98);
+        if(fallDistance>2)fallDistance=2;
+    }
     @Override public void aiStep(){
+        if(!level().isClientSide()){
+            grounding();
+            if(wounds.stagger>0){wounds.stagger--;navigation.stop();setDeltaMovement(getDeltaMovement().multiply(.4,1,.4));}
+            if(tickCount%20==0)wounds.recover(anatomy(),tickCount,onGround(),getTarget()==null&&tickCount-lastBlow>eternia.combat.Anatomy.RECOVERY_DELAY);
+        }
         if(!level().isClientSide())terrain();
+        if(!level().isClientSide())grounding();
         super.aiStep();
+        if(!level().isClientSide())grounding();
         if(level().isClientSide())observeMotion();
         if(!(level() instanceof ServerLevel server)||!isAlive())return;
         if(!applied){String id=savedId;configure(live.getOrDefault(id,live.get("inferno")),age);savedId=id;}

@@ -1,0 +1,19 @@
+{
+ "type": "neoforge:add_spawns",
+ "biomes": [
+  "minecraft:river",
+  "minecraft:ocean",
+  "minecraft:deep_ocean",
+  "minecraft:lukewarm_ocean",
+  "minecraft:warm_ocean"
+ ],
+ "spawners": {
+  "type": "eternia:current_serpent",
+  "count": {
+   "type": "minecraft:uniform",
+   "min_inclusive": 1,
+   "max_inclusive": 1
+  },
+  "weight": 3
+ }
+}

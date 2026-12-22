@@ -237,7 +237,34 @@ public final class WhiteRoomScreen extends Screen {
         var mc = Minecraft.getInstance();
         if (System.currentTimeMillis() - confirmedAt < 15000) return;
         if (mc.gui.screen() instanceof WhiteRoomScreen w && !w.preview) { w.update(o); return; }
+        if (eternia.compat.Compat.dreamsMenu() && pending == null) { pending = o; waited = 0; calm = 0; return; }
         mc.gui.setScreen(new WhiteRoomScreen(o, false, 0));
+    }
+
+    // With Dreams Menu, joining plays its arrival cutscene first: the wishes open once the screen has been clear
+    // for a second with the camera back on the player (the cutscene is over or skipped), and at the latest after 40 seconds.
+    private static CreationOpen pending;
+    private static int waited, calm;
+    // Tells the server once per join that the player is in control, so the White Room never interrupts a cutscene.
+    private static boolean told; private static int settle;
+    public static void pendingTick() {
+        var mc0 = Minecraft.getInstance();
+        if (mc0.player == null) { told = false; settle = 0; }
+        else if (!told) {
+            boolean calm = mc0.gui.screen() == null && mc0.getCameraEntity() == mc0.player && !mc0.gui.hud.isHidden()
+                && !mc0.player.isInvisible();
+            settle = calm ? settle + 1 : 0;
+            if (settle >= (eternia.compat.Compat.dreamsMenu() ? 30 : 5) && mc0.player.tickCount > 20) {
+                told = true;
+                net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new ClientReady(0));
+            }
+        }
+        if (pending == null) return;
+        var mc = Minecraft.getInstance();
+        if (mc.player == null) { pending = null; return; }
+        waited++;
+        calm = mc.gui.screen() == null && mc.player.tickCount > 60 && mc.getCameraEntity() == mc.player && !mc.gui.hud.isHidden() ? calm + 1 : 0;
+        if (calm >= 20 || waited > 800) { var o = pending; pending = null; mc.gui.setScreen(new WhiteRoomScreen(o, false, 0)); }
     }
 
     /** Launch-test preview (no messages to the server). */

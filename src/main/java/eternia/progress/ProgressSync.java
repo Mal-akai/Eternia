@@ -16,18 +16,20 @@ public record ProgressSync(int free, List<String> nodes, List<String> slots, Lis
     public static final Type<ProgressSync> TYPE = new Type<>(Identifier.fromNamespaceAndPath("eternia", "progress_sync"));
     @Override public Type<ProgressSync> type() { return TYPE; }
 
-    private static void strings(RegistryFriendlyByteBuf b, List<String> l) { b.writeVarInt(l.size()); for (String s : l) b.writeUtf(s); }
-    private static List<String> strings(RegistryFriendlyByteBuf b) { int n = b.readVarInt(); var l = new ArrayList<String>(n); for (int i = 0; i < n; i++) l.add(b.readUtf()); return l; }
+    /** Strings are never null on the wire (a null would drop the connection) and may be long. */
+    static final int MAX = 262144;
+    private static void strings(RegistryFriendlyByteBuf b, List<String> l) { b.writeVarInt(l.size()); for (String s : l) b.writeUtf(s == null ? "" : s, MAX); }
+    private static List<String> strings(RegistryFriendlyByteBuf b) { int n = b.readVarInt(); var l = new ArrayList<String>(n); for (int i = 0; i < n; i++) l.add(b.readUtf(MAX)); return l; }
     private static void ints(RegistryFriendlyByteBuf b, List<Integer> l) { b.writeVarInt(l.size()); for (int i : l) b.writeVarInt(i); }
     private static List<Integer> ints(RegistryFriendlyByteBuf b) { int n = b.readVarInt(); var l = new ArrayList<Integer>(n); for (int i = 0; i < n; i++) l.add(b.readVarInt()); return l; }
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ProgressSync> CODEC = StreamCodec.of(
         (b, s) -> { b.writeVarInt(s.free); strings(b, s.nodes); strings(b, s.slots); ints(b, s.cooldownLeft); ints(b, s.cooldownTotal);
                     b.writeVarInt(s.stamina); b.writeVarInt(s.mana); b.writeVarInt(s.tao); b.writeBoolean(s.monarch);
-                    b.writeUtf(s.word); b.writeVarInt(s.wordStage); b.writeVarInt(s.wordLeft); b.writeVarInt(s.wordTotal); b.writeVarInt(s.wordSelected + 1);
+                    b.writeUtf(s.word == null ? "" : s.word, MAX); b.writeVarInt(s.wordStage); b.writeVarInt(s.wordLeft); b.writeVarInt(s.wordTotal); b.writeVarInt(s.wordSelected + 1);
                     strings(b, s.skills); b.writeBoolean(s.sealed); b.writeVarInt(s.soulPeak); b.writeBoolean(s.systemus); b.writeVarInt(s.preset);
-                    b.writeUtf(s.pack); b.writeVarInt(s.mastery); },
+                    b.writeUtf(s.pack == null ? "" : s.pack, MAX); b.writeVarInt(s.mastery); },
         b -> new ProgressSync(b.readVarInt(), strings(b), strings(b), ints(b), ints(b), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean(),
-            b.readUtf(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt() - 1,
-            strings(b), b.readBoolean(), b.readVarInt(), b.readBoolean(), b.readVarInt(), b.readUtf(), b.readVarInt()));
+            b.readUtf(MAX), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt() - 1,
+            strings(b), b.readBoolean(), b.readVarInt(), b.readBoolean(), b.readVarInt(), b.readUtf(MAX), b.readVarInt()));
 }

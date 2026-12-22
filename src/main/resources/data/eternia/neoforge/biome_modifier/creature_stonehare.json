@@ -1,0 +1,18 @@
+{
+ "type": "neoforge:add_spawns",
+ "biomes": [
+  "minecraft:windswept_hills",
+  "minecraft:windswept_gravelly_hills",
+  "minecraft:stony_shore",
+  "minecraft:stony_peaks"
+ ],
+ "spawners": {
+  "type": "eternia:stonehare",
+  "count": {
+   "type": "minecraft:uniform",
+   "min_inclusive": 1,
+   "max_inclusive": 3
+  },
+  "weight": 10
+ }
+}

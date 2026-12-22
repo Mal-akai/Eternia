@@ -62,6 +62,7 @@ public final class ProgressClient {
 
     private static void keys(ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
+        eternia.creation.WhiteRoomScreen.pendingTick();
         if (mc.player == null) return;
         while (TREE.consumeClick()) if (mc.gui.screen() == null) eternia.codex.Codex.open(eternia.codex.Codex.ARTS);
         while (WORD.consumeClick()) if (mc.gui.screen() == null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.WORD, "", 0));
@@ -76,6 +77,7 @@ public final class ProgressClient {
         if (!e.getName().equals(VanillaGuiLayers.HOTBAR)) return;
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.player.isSpectator() || mc.gui.hud.isHidden()) return;
+        if (mc.getCameraEntity() != mc.player) return;   // a cutscene owns the camera (Dreams Menu arrival): no HUD
         var s = state;
         boolean any = !s.word().isEmpty();
         for (String id : s.slots()) any |= !id.isEmpty();

@@ -52,7 +52,8 @@ public final class Progress {
         ATTACHMENTS.register(bus);
         bus.addListener(Progress::network);
         NeoForge.EVENT_BUS.addListener(Progress::tick);
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { apply(p); sync(p); } });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { apply(p); sync(p);
+            eternia.creation.Creation.tick(p); } });   // a new soul goes to the White Room at once, before any arrival cutscene begins
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> COOLDOWNS.remove(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener(Progress::commands);
         eternia.word.Words.register();
@@ -82,6 +83,7 @@ public final class Progress {
         r.playToServer(ProgressAction.TYPE, ProgressAction.CODEC, Progress::action);
         r.playToClient(eternia.creation.CreationOpen.TYPE, eternia.creation.CreationOpen.CODEC, (msg, ctx) -> eternia.creation.CreationClient.receive(msg));
         r.playToServer(eternia.creation.CreationChoice.TYPE, eternia.creation.CreationChoice.CODEC, eternia.creation.Creation::choice);
+        r.playToServer(eternia.creation.ClientReady.TYPE, eternia.creation.ClientReady.CODEC, eternia.creation.Creation::ready);
     }
 
     private static void tick(PlayerTickEvent.Post e) {

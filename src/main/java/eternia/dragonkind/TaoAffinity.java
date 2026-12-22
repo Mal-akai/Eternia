@@ -27,6 +27,11 @@ public enum TaoAffinity {
  /** The Tao affinity of a creature: dragons by species, players by their Word's affinity; null if none. */
  public static TaoAffinity of(net.minecraft.world.entity.LivingEntity e){
   if(e instanceof InfernoDragon d)return find(d.profile.id());
+  // Living-world creatures carry the element of their own elemental attack (fire slug, ice horn, light stag...).
+  if(e instanceof eternia.creature.Beast b){
+   for(String a:b.def.attacks()){int i=a.indexOf(':');if(i>0)return of(eternia.creature.Beast.elementOf(a.substring(i+1)));}
+   return null;
+  }
   if(e instanceof net.minecraft.server.level.ServerPlayer p){
    String a=eternia.artisans.PlayerWord.affinity(eternia.artisans.PlayerWord.held(p));
    return "sound".equalsIgnoreCase(a)?THUNDER:find(a);

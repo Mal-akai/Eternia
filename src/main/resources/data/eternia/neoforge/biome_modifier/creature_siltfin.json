@@ -1,0 +1,17 @@
+{
+ "type": "neoforge:add_spawns",
+ "biomes": [
+  "minecraft:river",
+  "minecraft:swamp",
+  "minecraft:lukewarm_ocean"
+ ],
+ "spawners": {
+  "type": "eternia:siltfin",
+  "count": {
+   "type": "minecraft:uniform",
+   "min_inclusive": 2,
+   "max_inclusive": 4
+  },
+  "weight": 10
+ }
+}

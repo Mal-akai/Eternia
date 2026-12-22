@@ -1,3 +1,59 @@
+# Dragons take damage by body part (issue #18, branch claude/creatures)
+
+Author: Claude, from GOD/Noxys's decision (19 Dec) and Aristotle's provisional tuning (20 Dec).
+
+- **Hit zones are the dragon's own model bones:** head (jaw, horns), neck, torso, left wing, right wing, tail and legs, placed where the dragon is drawn (its rest pose, body turn and size). Each hit lands on exactly one zone: arrows and other projectiles by their flight path, melee by where the attacker is looking, other attacks by the line from the attacker. Damage with no attacker (fire, falling) has no zone.
+- **Multipliers, applied once before the dragon's usual armour and defences:** Light dragons head 1.75, neck 1.20, torso 0.48, wings 1.00, tail 0.80, legs 0.85. Darkness dragons 1.65 / 1.15 / 0.38 / 0.90 / 0.75 / 0.80. Every other species uses the Light numbers for now (provisional, until Aristotle tunes them).
+- **Wings break:** each wing keeps its own wound meter (real HP lost to that wing, after defences). At 12% of max HP (Darkness 15%) that wing is broken and the dragon can't fly, hover or launch. A dragon hurt in the air glides down instead of falling to its death. The wing knits after 12 seconds without being hit, only while grounded and out of combat (Light 0.25% of max HP a second, Darkness 0.20%), and flight returns below 7% (Darkness 8%). Knitting never heals HP or makes Tao.
+- **Head stagger:** 8% of max HP taken to the head staggers the dragon for 1 second (its attack is cancelled). It can't happen again for 8 seconds.
+- Wounds are saved with the dragon. The system is shared (`eternia.combat.Anatomy`) so large creatures can use it next.
+- CI tests: an arrow to the head against one to the chest, breaking one wing while the other stays whole, the ground check, save and reload, and how long a wing takes to knit.
+
+# Mana crystals are mined in the world (issue #23, branch claude/creatures)
+
+Author: Claude, from GOD/Noxys (22 Dec 2026): "lets keep at it and work on the content dumping / implimentation stages".
+
+- **No more mining menu.** Right-click a crystal deposit with a pickaxe and the face you clicked becomes the work surface. The deposit's saved fracture path shows on the stone itself: the live weak point pulses in the deposit's rarity colour inside a turning ring (the strike window), and the rest of the current batch glows faintly along the crack so you can read ahead.
+- **Strike with the real pickaxe and crosshair** (left click). The server traces your own eye ray onto that face and judges the hit; the client only draws. A strike that lands beside the deposit doesn't count as a miss. One strike per swing.
+- **Same rules as before:** the server's deposit ledger, the 5-miss limit and regrowth, mineral pockets, lost bonus crystals, centre-hit refining and pickaxe requirements are unchanged. Because a crosshair on a one-block face is coarser than a mouse on the old board, the strike window is scaled 2.2× to the face (no new balance numbers). Progress shows on the action bar; chips fly on a hit, smoke on a miss, and a burst on extraction.
+- Cutting and meditation are untouched. CI now places a deposit, strikes the weak point and beside it, and takes a screenshot (29-world-mining).
+
+# Main menu left alone; safer network packets (branch claude/creatures)
+
+- **Skill books no longer drop from every block and mob:** Minecraft 26.3 reads a loot rule's limits from `condition` (one entry with a `type`), not the old `conditions` list. The old list was silently ignored, so both skill-manual rules (chests only, 20% and 35%) applied to every loot drop in the game, two books each time. Both are rewritten in the 26.3 form, and the obsidian grindstone's explosion rule too.
+
+- **Reverted the wait for the Dreams Menu arrival cutscene** (it made things worse for GOD: the player stayed in the overworld and hit Dreams Menu's end-of-cutscene screen). A new soul is again taken to the White Room, now at the moment of login (before the cutscene starts) instead of up to a second later.
+
+- **Join disconnect fixed (the real cause):** the Lapidary reforging recipe made a new copy of itself when loaded, but its network codec only accepts the one copy it was built with, so sending recipes to the player failed and dropped the connection on join (`Failed to encode packet ... neoforge:recipe_content`). It now uses one shared copy.
+
+Author: Claude, from GOD/Noxys (21 Dec 2026): a "Failed to encode packet clientbound custom_payload" disconnect in his modpack test; "maybe we should scrap the menu changes altogether".
+
+- **Eternia no longer changes the main menu at all** (the old title-screen restyle is removed). Dreams Menu, a resource pack or vanilla owns it. The in-game Codex is unchanged.
+- **Packets can't drop the connection over a missing value:** Eternia's progress and White Room packets now send an empty text instead of failing on a missing Word, pack or loadout slot, and allow long descriptions.
+
+# Menus animate; Dreams Menu compatibility (branch claude/creatures)
+
+Author: Claude, from GOD/Noxys (21 Dec 2026): he plays with Dreams Menu, Fresh Animations and Better Combat and likes how Dreams Menu animates its intro and outro.
+
+- **Codex intro and outro:** the Codex (J, K) now grows in with a soft settle and the backdrop fades in; closing sinks and fades it out; switching sections slides the new page in. Original code (`eternia/client/Transition`).
+- **Dreams Menu compatibility (detection only; no part of Dreams Menu is in Eternia, per its license):**
+  - When Dreams Menu is installed, Eternia no longer restyles the title screen, so its animated 3D menu shows untouched.
+  - On first join, the White Room wishes wait until the arrival cutscene is over (no screen, camera back on the player, HUD shown, for a second; at most 40 seconds), instead of cutting it off.
+  - Eternia's Tao/Mana/Stamina HUD hides while a cutscene holds the camera.
+  - Checked: Eternia's player cast-pose hooks only act on entities in a world, so the menu's own player model is untouched.
+
+# Living-world creatures: Aristotle's first 26 species (branch claude/creatures)
+
+Author: Claude, from GOD/Noxys's "content dump all the Eternia-themed mobs" (#16) and Aristotle's roster.
+
+- **One data-driven creature system:** `eternia/registry/creatures.json` defines each species; one entity class (`creature/Beast`) reads it. Walkers, flyers (real flight) and swimmers (steer through water, dry out on land).
+- **26 species**, from Brambleback and Mossgrazer to the Eclipse Behemoth and Dawn Colossus. Each has its own model built from five rigs (quadruped, biped, serpent, flyer, blob) with species features (tusks, antlers, crystal horns, ridges, wings, hoods, halos), idle/walk/attack animations, and an original texture.
+- **Temperaments:** passive (flee), neutral (fight back), hostile (hunt on sight in the dark), pack (alerts its pack), ambusher (waits, strikes close), guardian (defends its home ground).
+- **Attacks from shared blocks:** melee, push, dash (pounce, charge, swoop, lunge), ranged elemental hit (fire, ice, wind, earth, water, lightning, light, darkness; tagged with the element so resistances apply), telegraphed area pulse (a closing ring, then the blast), and carried effects (slow, poison, weakness, blindness, burn).
+- **Natural spawning** by biome and realm (surface, Underworld, Ascended), rare elites single and uncommon; hunters only in the dark on the surface; none in Peaceful.
+- Spawn eggs (in the Everything tab), loot tables, soul priors (typical Tao by tier), names, and a Codex Bestiary field note per species.
+- Generator: `tools/generate_creatures.py`. Numbers are provisional balance.
+
 # Character progress: Tao absorption, general Magika buffs, new body art (branch claude/progression)
 
 Author: Claude, from GOD/Noxys (21 Dec 2026): "physical points should have Tao absorption, and magika circuits shouldn't give set affinity bonuses ... we need general buffs that work for any ability"; "the body looks a little off".
