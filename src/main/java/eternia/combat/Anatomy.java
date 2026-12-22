@@ -78,10 +78,10 @@ public final class Anatomy {
                 Zone zone = zoneOfBone(bone.name());
                 for (var c : bone.cubes()) {
                     float lo0 = Float.MAX_VALUE, lo1 = Float.MAX_VALUE, lo2 = Float.MAX_VALUE, hi0 = -Float.MAX_VALUE, hi1 = -Float.MAX_VALUE, hi2 = -Float.MAX_VALUE;
-                    for (int k = 0; k < 8; k++) {
-                        float x = c.origin()[0] + ((k & 1) != 0 ? c.size()[0] : 0);
-                        float y = c.origin()[1] + ((k & 2) != 0 ? c.size()[1] : 0);
-                        float z = c.origin()[2] + ((k & 4) != 0 ? c.size()[2] : 0);
+                    for (int q = 0; q < 8; q++) {
+                        float x = c.origin()[0] + ((q & 1) != 0 ? c.size()[0] : 0);
+                        float y = c.origin()[1] + ((q & 2) != 0 ? c.size()[1] : 0);
+                        float z = c.origin()[2] + ((q & 4) != 0 ? c.size()[2] : 0);
                         rig.locate(i, x, y, z, p);
                         lo0 = Math.min(lo0, p[0]); lo1 = Math.min(lo1, p[1]); lo2 = Math.min(lo2, p[2]);
                         hi0 = Math.max(hi0, p[0]); hi1 = Math.max(hi1, p[1]); hi2 = Math.max(hi2, p[2]);

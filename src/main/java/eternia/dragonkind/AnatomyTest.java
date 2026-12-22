@@ -38,7 +38,7 @@ public final class AnatomyTest {
         arrow.setDeltaMovement(aim.subtract(from).normalize().scale(2.5));
         var src = w.damageSources().arrow(arrow, owner);
         Zone traced = Anatomy.zoneOf(d, d.modelNamespace(), d.modelName(), d.getScale(), src);
-        d.invulnerableTime = 0;
+        resetCooldown(d);
         float before = d.getHealth();
         d.hurtServer(w, src, 40f);
         float lost = before - d.getHealth();
@@ -46,11 +46,18 @@ public final class AnatomyTest {
         return lost;
     }
 
+    private static void resetCooldown(net.minecraft.world.entity.Entity e) {
+        try {
+            var f = net.minecraft.world.entity.Entity.class.getDeclaredField("invulnerableTime");
+            f.setAccessible(true); f.setInt(e, 0);
+        } catch (ReflectiveOperationException ignored) {}
+    }
+
     public static String test(ServerLevel w, ServerPlayer p) {
         StringBuilder log = new StringBuilder("anatomy:");
         Vec3 at = p.position().add(40, 30, 40);
-        var chunk = new net.minecraft.world.level.ChunkPos(net.minecraft.core.BlockPos.containing(at));
-        w.setChunkForced(chunk.x, chunk.z, true);
+        int cx = (int) Math.floor(at.x) >> 4, cz = (int) Math.floor(at.z) >> 4;
+        w.setChunkForced(cx, cz, true);
         try {
             InfernoDragon light = spawn(w, at.x, at.y, at.z, "light");
             float head = shoot(w, p, light, Zone.HEAD, log);
@@ -83,7 +90,7 @@ public final class AnatomyTest {
         } catch (Exception ex) {
             log.append(" FAILED ").append(ex);
         } finally {
-            w.setChunkForced(chunk.x, chunk.z, false);
+            w.setChunkForced(cx, cz, false);
         }
         return log.toString();
     }
