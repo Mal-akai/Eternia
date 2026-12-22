@@ -1,3 +1,14 @@
+# Dragons take damage by body part (issue #18, branch claude/creatures)
+
+Author: Claude, from GOD/Noxys's decision (19 Dec) and Aristotle's provisional tuning (20 Dec).
+
+- **Hit zones are the dragon's own model bones:** head (jaw, horns), neck, torso, left wing, right wing, tail and legs, placed where the dragon is drawn (its rest pose, body turn and size). Each hit lands on exactly one zone: arrows and other projectiles by their flight path, melee by where the attacker is looking, other attacks by the line from the attacker. Damage with no attacker (fire, falling) has no zone.
+- **Multipliers, applied once before the dragon's usual armour and defences:** Light dragons head 1.75, neck 1.20, torso 0.48, wings 1.00, tail 0.80, legs 0.85. Darkness dragons 1.65 / 1.15 / 0.38 / 0.90 / 0.75 / 0.80. Every other species uses the Light numbers for now (provisional, until Aristotle tunes them).
+- **Wings break:** each wing keeps its own wound meter (real HP lost to that wing, after defences). At 12% of max HP (Darkness 15%) that wing is broken and the dragon can't fly, hover or launch. A dragon hurt in the air glides down instead of falling to its death. The wing knits after 12 seconds without being hit, only while grounded and out of combat (Light 0.25% of max HP a second, Darkness 0.20%), and flight returns below 7% (Darkness 8%). Knitting never heals HP or makes Tao.
+- **Head stagger:** 8% of max HP taken to the head staggers the dragon for 1 second (its attack is cancelled). It can't happen again for 8 seconds.
+- Wounds are saved with the dragon. The system is shared (`eternia.combat.Anatomy`) so large creatures can use it next.
+- CI tests: an arrow to the head against one to the chest, breaking one wing while the other stays whole, the ground check, save and reload, and how long a wing takes to knit.
+
 # Mana crystals are mined in the world (issue #23, branch claude/creatures)
 
 Author: Claude, from GOD/Noxys (22 Dec 2026): "lets keep at it and work on the content dumping / implimentation stages".
