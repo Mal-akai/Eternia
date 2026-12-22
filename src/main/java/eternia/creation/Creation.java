@@ -44,10 +44,17 @@ public final class Creation {
             List.of("minecraft:water_bucket", "minecraft:ladder*32", "minecraft:leather_boots", "minecraft:bread*8")));
 
     private static final Set<UUID> OPEN = new HashSet<>();
+    /** Players whose client said it is in control (arrival cutscene over). Others wait, at most a minute. */
+    private static final Set<UUID> READY = new HashSet<>();
+
+    public static void ready(ClientReady r, net.neoforged.neoforge.network.handling.IPayloadContext ctx) {
+        if (ctx.player() instanceof ServerPlayer p) READY.add(p.getUUID());
+    }
 
     public static void register() {
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && pending(p)) e.setCanceled(true); });
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> OPEN.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> {
+            OPEN.remove(e.getEntity().getUUID()); READY.remove(e.getEntity().getUUID()); });
         WhiteRoom.register();
     }
 
@@ -62,6 +69,7 @@ public final class Creation {
     public static void tick(ServerPlayer p) {
         if (!pending(p)) { if (WhiteRoom.in(p) && !WhiteRoom.VISITORS.contains(p.getUUID())) WhiteRoom.back(p); return; }
         if (WhiteRoom.in(p)) return;
+        if (!READY.contains(p.getUUID()) && p.tickCount < 1200) return;   // let the arrival cutscene finish first
         if (!WhiteRoom.send(p) && OPEN.add(p.getUUID())) {
             p.addEffect(new MobEffectInstance(eternia.power.Status.PARALYSIS, 40, 0, false, false));
             open(p);

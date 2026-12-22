@@ -1,5 +1,7 @@
 # Main menu left alone; safer network packets (branch claude/creatures)
 
+- **Dreams Menu arrival cutscene no longer cut off:** a new soul is taken to the White Room only after the game says the player is in control (no screen, camera on the player, HUD shown, player visible; at most a minute). Before, the teleport interrupted the cutscene and left the player frozen and invisible until rejoining.
+
 - **Join disconnect fixed (the real cause):** the Lapidary reforging recipe made a new copy of itself when loaded, but its network codec only accepts the one copy it was built with, so sending recipes to the player failed and dropped the connection on join (`Failed to encode packet ... neoforge:recipe_content`). It now uses one shared copy.
 
 Author: Claude, from GOD/Noxys (21 Dec 2026): a "Failed to encode packet clientbound custom_payload" disconnect in his modpack test; "maybe we should scrap the menu changes altogether".

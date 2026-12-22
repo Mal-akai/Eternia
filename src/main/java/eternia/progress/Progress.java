@@ -82,6 +82,7 @@ public final class Progress {
         r.playToServer(ProgressAction.TYPE, ProgressAction.CODEC, Progress::action);
         r.playToClient(eternia.creation.CreationOpen.TYPE, eternia.creation.CreationOpen.CODEC, (msg, ctx) -> eternia.creation.CreationClient.receive(msg));
         r.playToServer(eternia.creation.CreationChoice.TYPE, eternia.creation.CreationChoice.CODEC, eternia.creation.Creation::choice);
+        r.playToServer(eternia.creation.ClientReady.TYPE, eternia.creation.ClientReady.CODEC, eternia.creation.Creation::ready);
     }
 
     private static void tick(PlayerTickEvent.Post e) {
