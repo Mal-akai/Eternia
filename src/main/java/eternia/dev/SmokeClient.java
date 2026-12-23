@@ -149,6 +149,9 @@ public final class SmokeClient {
             var shown = new java.util.ArrayList<eternia.power.Vfx.Theme>();
             for (var t : all) if (t != eternia.power.Vfx.Theme.TAO && t != eternia.power.Vfx.Theme.NATURE) shown.add(t);
             p.teleportTo(level, p.getX(), p.getY(), p.getZ(), java.util.Set.of(), 0, 12, false);
+            // Clear the mining test's deposit out of the view.
+            level.setBlockAndUpdate(net.minecraft.core.BlockPos.containing(p.getEyePosition()).relative(net.minecraft.core.Direction.SOUTH, 2),
+                net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
             int per = (shown.size() + 1) / 2;
             for (int i = 0; i < shown.size(); i++) {
                 int row = i / per, col = i % per;

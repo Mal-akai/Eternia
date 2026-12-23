@@ -45,9 +45,14 @@ def voronoi(n, seed, stretch=1.0):
 
 
 def save(name, v):
+    """Glow lives in the alpha channel, so dark parts of the pattern are clear and the bright parts shine in the
+    element's colour. Darkness is the exception: its smoke is dark itself and stays partly opaque."""
     v = np.clip(v, 0, 1)
-    img = (v * 255).astype(np.uint8)
-    Image.fromarray(np.dstack([img, img, img, np.full_like(img, 255)]), "RGBA").save(os.path.join(OUT, f"barrier_{name}.png"))
+    if name == "darkness":
+        rgb = (v * 255).astype(np.uint8); alpha = ((.45 + .55 * v) * 255).astype(np.uint8)
+    else:
+        rgb = np.full(v.shape, 255, np.uint8); alpha = (np.clip(v * 1.15, 0, 1) * 255).astype(np.uint8)
+    Image.fromarray(np.dstack([rgb, rgb, rgb, alpha]), "RGBA").save(os.path.join(OUT, f"barrier_{name}.png"))
 
 
 def lines(strength, width):
