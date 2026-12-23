@@ -85,6 +85,7 @@ public final class WhiteRoom {
         if (d.contains("returnX")) p.teleportTo(to, d.getDoubleOr("returnX", 0), d.getDoubleOr("returnY", 80), d.getDoubleOr("returnZ", 0), Set.of(), p.getYRot(), p.getXRot(), false);
         else { var s = to.getRespawnData().pos(); p.teleportTo(to, s.getX() + 0.5, s.getY() + 1, s.getZ() + 0.5, Set.of(), p.getYRot(), p.getXRot(), false); }
         NEAR.remove(p.getUUID()); LAST.remove(p.getUUID());
+        eternia.rewards.Rewards.starter(p);
     }
 
     /** Launch-test check: the dimension loads, its floor is water over white stone, and the figure stands. */

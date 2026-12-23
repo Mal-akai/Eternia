@@ -24,6 +24,7 @@ public final class Eternia {
         eternia.combat.Legendary.register();
         eternia.world.Wind.register();
         eternia.sites.Sites.register(bus);
+        eternia.rewards.Rewards.register(bus);
         eternia.artisans.Daps.install();
         eternia.dev.Smoke.install();
         eternia.dev.LegendaryProfiles.install();
