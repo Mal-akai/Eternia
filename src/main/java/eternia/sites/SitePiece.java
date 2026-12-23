@@ -436,7 +436,7 @@ public final class SitePiece extends StructurePiece {
         b.chest(ox + 1, L + 1, oz + 22, Direction.NORTH, "vault");
         b.chest(ox - 3, L, oz + 19, Direction.EAST, "vault");
         b.chest(ox + 3, L, oz + 19, Direction.WEST, "vault");
-        b.creature("gargoyle", ox - 2, L, oz + 17);
-        b.creature("gargoyle", ox + 2, L, oz + 17);
+        b.creature("basilisk", ox - 2, L, oz + 17);
+        b.creature("manticore", ox + 2, L, oz + 17);
     }
 }
