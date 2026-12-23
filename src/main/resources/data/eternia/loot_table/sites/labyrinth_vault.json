@@ -65,7 +65,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "eternia:uncut",
+          "name": "eternia_artisans:uncut",
           "weight": 4,
           "functions": [
             {
@@ -80,7 +80,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "eternia:god_coin",
+          "name": "eternia_glory:god_coin",
           "weight": 4,
           "functions": [
             {
@@ -274,7 +274,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "eternia:god_coin",
+          "name": "eternia_glory:god_coin",
           "weight": 3,
           "functions": [
             {
@@ -308,17 +308,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "eternia:dungeon_key_uncommon",
+          "name": "eternia_dungeons:dungeon_key_uncommon",
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "eternia:dungeon_key_rare",
+          "name": "eternia_dungeons:dungeon_key_rare",
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "eternia:dungeon_key_epic",
+          "name": "eternia_dungeons:dungeon_key_epic",
           "weight": 2
         },
         {
