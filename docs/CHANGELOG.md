@@ -1,3 +1,13 @@
+# Natural skin anatomy for the character screen (Aristotle's handoff, #21)
+
+Author: Aristotle (art, hit map, screen tweaks); integrated by Claude. Requested by GOD/Noxys: natural human proportions with skin and no exposed organs.
+
+- **Physical view:** a clean skin portrait.
+- **Circuits view:** blue branching Magika veins that run into the hands and feet.
+- **Clicking:** click a vein to see that circuit's upgrades, or click skin away from the veins for physical upgrades. A generated hit map (`AnatomyMap`) matches both texture sheets.
+- **Character screen:** stat descriptions now sit clear of the buttons, and rank notches show on the bar.
+- No allocation or server rules changed. Imported from Aristotle's verified file objects (every hash checked). CI takes screenshots of both views.
+
 # Fire and lightning shift colour with heat (branch claude/effect-rules)
 
 Author: Claude, from GOD/Noxys (22 Dec): "the colder lightning is the more purple and the hotter it is it becomes white... fire is like that to orange then blue then white". He also confirmed the remaining element colours (Light, Darkness, Fire, Air, Earth, Water, Ice, Space), so they are now canon.

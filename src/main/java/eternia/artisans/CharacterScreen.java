@@ -82,7 +82,7 @@ final class CharacterScreen extends Screen {
             label(g,"Learned resistance is capped at 50%.",10,212,MUTED);
             button(g,286,209,62,16,"Refresh",true,false,mx,my);
         } else{
-            String tip=dirty()?"Permanent on Apply":points()<=0?"No free ranks: see /eternia guide":"Select a body part or skill.";
+            String tip=dirty()?"Permanent on Apply":points()<=0?"No ranks • /eternia guide":"Select a body part or skill.";
             label(g,tip,10,212,dirty()?GOLD:MUTED);
             button(g,185,209,77,16,"Clear draft",dirty(),false,mx,my);
             button(g,267,209,81,16,"Apply",dirty(),false,mx,my);
@@ -92,7 +92,7 @@ final class CharacterScreen extends Screen {
     void anatomy(GuiGraphicsExtractor g,int mx,int my){
         g.fill(10,47,147,202,PANEL);g.fill(152,47,348,202,PANEL);
         AnatomyArt.draw(g,part,circuitView,circuits,monarch(),mx,my);
-        String total=circuitView?(monarch()?5*Circuits.used(circuits)+" / 200 circuits":"No Monarch"):"Click muscle or vein";
+        String total=circuitView?(monarch()?5*Circuits.used(circuits)+" / 200 circuits":"No Monarch"):"Select a body part";
         center(g,total,78,193,circuitView?SKY:GOLD);
         button(g,158,53,89,17,"Physical",true,!circuitView,mx,my);
         button(g,251,53,89,17,"Circuits",true,circuitView,mx,my);
@@ -102,6 +102,10 @@ final class CharacterScreen extends Screen {
             label(g,Circuits.DOMAIN[part]+" pathway",158,90,MUTED);
             int cr=Circuits.rank(circuits,part),max=Circuits.cap(part);
             bar(g,158,104,182,5,cr,max,SKY);
+            for(int j=1;j<max;j++){
+                int notch=158+182*j/max;
+                g.fill(notch,104,notch+1,109,0xff211c16);
+            }
             label(g,monarch()?cr*5+" / "+max*5+" circuits":"No Magika circuits",158,118,CREAM);
             button(g,289,114,23,14,"−",monarch()&&cr>Circuits.rank(baseCircuits,part),false,mx,my);
             button(g,317,114,23,14,"+",monarch()&&cr<max&&workerBudget()>=Cultivation.CIRCUIT_COST,false,mx,my);
@@ -119,7 +123,7 @@ final class CharacterScreen extends Screen {
             for(int k=0;k<attrs.length;k++){
                 int a=attrs[k],y=136+26*k,r=Body.rank(body,a);
                 label(g,Body.NAMES[a],158,y,CREAM);
-                label(g,physicalStep(a),158,y+10,MUTED);
+                label(g,physicalStep(a),158,y+16,MUTED);
                 button(g,283,y+1,17,15,"−",r>Body.rank(baseBody,a),false,mx,my);
                 center(g,""+r,309,y+5,GOLD);
                 button(g,322,y+1,17,15,"+",r<10&&points()>0,false,mx,my);
