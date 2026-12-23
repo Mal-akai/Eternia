@@ -1,0 +1,173 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.eternia.harpy",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      12.8,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.05,
+        7.68,
+        -3.52
+       ],
+       "size": [
+        4,
+        10,
+        7
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      12.8,
+      -3.52
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.54,
+        9.73,
+        -6.59
+       ],
+       "size": [
+        3,
+        3,
+        3
+       ],
+       "uv": [
+        22,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -0.5,
+        12.8,
+        -5.98
+       ],
+       "size": [
+        1,
+        2,
+        4
+       ],
+       "uv": [
+        34,
+        0
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "wing_l",
+     "pivot": [
+      -2.05,
+      15.87,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -9.09,
+        15.37,
+        -2.82
+       ],
+       "size": [
+        7,
+        1,
+        6
+       ],
+       "uv": [
+        0,
+        17
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "wing_r",
+     "pivot": [
+      2.05,
+      15.87,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        2.05,
+        15.37,
+        -2.82
+       ],
+       "size": [
+        7,
+        1,
+        6
+       ],
+       "uv": [
+        26,
+        17
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "tail",
+     "pivot": [
+      0,
+      12.8,
+      3.52
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        11.26,
+        3.52
+       ],
+       "size": [
+        1,
+        1,
+        4
+       ],
+       "uv": [
+        52,
+        17
+       ]
+      }
+     ],
+     "parent": "body"
+    }
+   ]
+  }
+ ]
+}

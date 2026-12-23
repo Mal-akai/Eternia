@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "eternia:item/creature/winter_wolf_spawn_egg"
+ }
+}

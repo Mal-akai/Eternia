@@ -131,8 +131,19 @@ public final class SmokeClient {
             case 39 -> log(mc, "29-world-mining");
             case 40 -> barriers(mc);
             case 41 -> log(mc, "30-element-barriers");
-            case 42 -> op(mc, "eternia admin maxout");
-            case 43 -> { LOG.info("Eternia smoke: after maxout {} abilities owned", mc.getSingleplayerServer() == null ? -1
+            // The SRD bestiary (23 Dec): five more lineups of nine.
+            case 42 -> { op(mc, "gamemode creative"); op(mc, "time set day"); op(mc, "tp @s ~ ~ ~ 0 8"); showcase(mc, 3); }
+            case 43 -> log(mc, "31-bestiary-1");
+            case 44 -> showcase(mc, 4);
+            case 45 -> log(mc, "32-bestiary-2");
+            case 46 -> showcase(mc, 5);
+            case 47 -> log(mc, "33-bestiary-3");
+            case 48 -> showcase(mc, 6);
+            case 49 -> log(mc, "34-bestiary-4");
+            case 50 -> showcase(mc, 7);
+            case 51 -> log(mc, "35-bestiary-5");
+            case 52 -> op(mc, "eternia admin maxout");
+            case 53 -> { LOG.info("Eternia smoke: after maxout {} abilities owned", mc.getSingleplayerServer() == null ? -1
                 : mc.getSingleplayerServer().getPlayerList().getPlayers().stream().mapToInt(q -> eternia.progress.Progress.owned(q).size()).max().orElse(-1));
                 op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}

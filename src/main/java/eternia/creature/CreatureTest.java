@@ -85,8 +85,8 @@ public final class CreatureTest {
         ServerPlayer p = server.getPlayerList().getPlayer(who);
         if (p == null) return;
         ServerLevel w = server.overworld();
-        if (group == 0) {  // a quiet spot away from earlier tests (Quantum Rain leaves craters)
-            double x = p.getX() + 90, z = p.getZ() + 30;
+        if (group == 0 || group == 3) {  // a quiet spot away from earlier tests (Quantum Rain leaves craters)
+            double x = p.getX() + (group == 0 ? 90 : 160), z = p.getZ() + 30;
             w.getChunk((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4);
             int y = w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z));
             p.teleportTo(w, x, y + 0.5, z, java.util.Set.of(), p.getYRot(), 8f, false);

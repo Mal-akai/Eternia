@@ -1,0 +1,108 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.eternia.otyugh",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7.68,
+        0,
+        -14.08
+       ],
+       "size": [
+        15,
+        10,
+        28
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      6.72,
+      -12.8
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.38,
+        3.36,
+        -19.2
+       ],
+       "size": [
+        11,
+        7,
+        8
+       ],
+       "uv": [
+        86,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -3.57,
+        10.08,
+        -16.64
+       ],
+       "size": [
+        1,
+        7,
+        1
+       ],
+       "uv": [
+        124,
+        0
+       ]
+      },
+      {
+       "origin": [
+        2.57,
+        10.08,
+        -16.64
+       ],
+       "size": [
+        1,
+        7,
+        1
+       ],
+       "uv": [
+        0,
+        38
+       ]
+      }
+     ],
+     "parent": "body"
+    }
+   ]
+  }
+ ]
+}

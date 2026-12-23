@@ -1,0 +1,17 @@
+{
+ "type": "neoforge:add_spawns",
+ "biomes": [
+  "minecraft:dripstone_caves",
+  "minecraft:lush_caves",
+  "minecraft:badlands"
+ ],
+ "spawners": {
+  "type": "eternia:basilisk",
+  "count": {
+   "type": "minecraft:uniform",
+   "min_inclusive": 1,
+   "max_inclusive": 1
+  },
+  "weight": 4
+ }
+}

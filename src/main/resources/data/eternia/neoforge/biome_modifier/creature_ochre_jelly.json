@@ -1,0 +1,17 @@
+{
+ "type": "neoforge:add_spawns",
+ "biomes": [
+  "minecraft:dripstone_caves",
+  "minecraft:lush_caves",
+  "minecraft:deep_dark"
+ ],
+ "spawners": {
+  "type": "eternia:ochre_jelly",
+  "count": {
+   "type": "minecraft:uniform",
+   "min_inclusive": 1,
+   "max_inclusive": 1
+  },
+  "weight": 6
+ }
+}

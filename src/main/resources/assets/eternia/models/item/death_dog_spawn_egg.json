@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "eternia:item/creature/death_dog_spawn_egg"
+ }
+}

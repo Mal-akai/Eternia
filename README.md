@@ -55,4 +55,6 @@ On Windows, use `gradlew.bat build`. The JAR is produced under `build/libs/`. Th
 
 Eternia is created and directed by **Noxys**. Development uses AI-assisted coding, content creation and review alongside human playtesting and feedback. The project is experimental; reported bugs and constructive suggestions help us make it better.
 
+Some Bestiary monsters are adapted from the D&D System Reference Document. This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Eternia's models, textures, notes and mechanics for those monsters are its own. Eternia is not affiliated with or endorsed by Wizards of the Coast.
+
 Eternia is an independent Minecraft mod and is not affiliated with Mojang or Microsoft. A public repository allows people to follow development; do not assume a redistribution or reuse license until the project owner publishes one.

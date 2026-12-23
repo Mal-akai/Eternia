@@ -1,0 +1,157 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.eternia.gargoyle",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      12.8,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.3,
+        7.68,
+        -3.96
+       ],
+       "size": [
+        5,
+        10,
+        8
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      12.8,
+      -3.96
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.73,
+        9.73,
+        -7.42
+       ],
+       "size": [
+        3,
+        3,
+        3
+       ],
+       "uv": [
+        26,
+        0
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "wing_l",
+     "pivot": [
+      -2.3,
+      15.87,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -10.22,
+        15.37,
+        -3.17
+       ],
+       "size": [
+        8,
+        1,
+        6
+       ],
+       "uv": [
+        0,
+        18
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "wing_r",
+     "pivot": [
+      2.3,
+      15.87,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        2.3,
+        15.37,
+        -3.17
+       ],
+       "size": [
+        8,
+        1,
+        6
+       ],
+       "uv": [
+        28,
+        18
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "tail",
+     "pivot": [
+      0,
+      12.8,
+      3.96
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        11.26,
+        3.96
+       ],
+       "size": [
+        1,
+        1,
+        4
+       ],
+       "uv": [
+        0,
+        25
+       ]
+      }
+     ],
+     "parent": "body"
+    }
+   ]
+  }
+ ]
+}

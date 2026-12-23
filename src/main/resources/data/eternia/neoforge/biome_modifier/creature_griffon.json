@@ -1,0 +1,17 @@
+{
+ "type": "neoforge:add_spawns",
+ "biomes": [
+  "minecraft:jagged_peaks",
+  "minecraft:stony_peaks",
+  "minecraft:windswept_gravelly_hills"
+ ],
+ "spawners": {
+  "type": "eternia:griffon",
+  "count": {
+   "type": "minecraft:uniform",
+   "min_inclusive": 1,
+   "max_inclusive": 2
+  },
+  "weight": 6
+ }
+}
