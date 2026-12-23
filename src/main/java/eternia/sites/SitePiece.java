@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
-import net.minecraft.world.level.block.entity.RandomizableContainer;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -143,7 +143,10 @@ public final class SitePiece extends StructurePiece {
             BlockPos p = new BlockPos(x, y, z);
             if (!box.isInside(p)) return;
             l.setBlock(p, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing), 2);
-            RandomizableContainer.setBlockEntityLootTable(l, l.getRandom(), p, ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("eternia", "sites/" + table)));
+            if (l.getBlockEntity(p) instanceof RandomizableContainerBlockEntity c) {
+                c.setLootTable(ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("eternia", "sites/" + table)));
+                c.setLootTableSeed(seed ^ p.asLong());
+            }
         }
         void spawner(int x, int y, int z, EntityType<?> type) {
             BlockPos p = new BlockPos(x, y, z);
@@ -378,7 +381,7 @@ public final class SitePiece extends StructurePiece {
         }
         b.set(ox, oy, oz, Blocks.CAMPFIRE.defaultBlockState());
         int[][] tents = {{-6, -1, 0}, {5, -2, 1}, {-1, 5, 0}};
-        BlockState[] cloth = {Blocks.BROWN_WOOL.defaultBlockState(), Blocks.RED_WOOL.defaultBlockState(), Blocks.WHITE_WOOL.defaultBlockState()};
+        BlockState[] cloth = {Blocks.WOOL.brown().defaultBlockState(), Blocks.WOOL.red().defaultBlockState(), Blocks.WOOL.white().defaultBlockState()};
         for (int t = 0; t < tents.length; t++) {
             int tx = ox + tents[t][0], tz = oz + tents[t][1];
             boolean alongX = tents[t][2] == 1;
