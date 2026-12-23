@@ -126,13 +126,19 @@ public final class Disasters {
         }
         if (l.getGameTime() % 200 != 0) return;
         switch (c) {
-            case HEATWAVE, DROUGHT -> { if (l.isRaining()) l.setWeatherParameters(12000, 0, false, false); }
-            case DELUGE -> { if (!l.isRaining()) l.setWeatherParameters(0, 12000, true, RNG.nextInt(3) == 0); }
-            case LONG_WINTER, YEAR_WITHOUT_SUMMER, COLD_SNAP -> { if (!l.isRaining() && RNG.nextInt(3) == 0) l.setWeatherParameters(0, 6000, true, false); }
+            case HEATWAVE, DROUGHT -> { if (l.isRaining()) weather(l, "clear 600"); }
+            case DELUGE -> { if (!l.isRaining()) weather(l, RNG.nextInt(3) == 0 ? "thunder 600" : "rain 600"); }
+            case LONG_WINTER, YEAR_WITHOUT_SUMMER, COLD_SNAP -> { if (!l.isRaining() && RNG.nextInt(3) == 0) weather(l, "rain 300"); }
             default -> {}
         }
         if (c == Climate.HEATWAVE) for (ServerPlayer p : l.players())
             if (l.getMaxLocalRawBrightness(p.blockPosition()) >= 14 && l.canSeeSky(p.blockPosition()) && !p.isInWater()) p.causeFoodExhaustion(.6f);
+    }
+
+    /** Sets the weather the same way the /weather command does (seconds). */
+    static void weather(ServerLevel l, String args) {
+        var server = l.getServer();
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "weather " + args);
     }
 
     /** Per sampled column (from Seasons): drought dries shallow natural water, and dry heat sparks grass fires. */
