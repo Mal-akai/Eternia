@@ -44,7 +44,7 @@ import java.util.Random;
 public final class SitePiece extends StructurePiece {
 
     public enum Kind {
-        DEN(true, 11, 6), CRYPT(true, 7, 5), LABYRINTH(false, 4, 99), TOWER(true, 5, 4), CAMP(true, 10, 4);
+        DEN(true, 11, 6), CRYPT(true, 7, 5), LABYRINTH(false, 4, 99), TOWER(true, 5, 4), CAMP(true, 10, 4), VAULT(true, 4, 4);
         final boolean surface; final int radius, slope;
         Kind(boolean surface, int radius, int slope) { this.surface = surface; this.radius = radius; this.slope = slope; }
         static Kind of(String s) { return valueOf(s.toUpperCase(java.util.Locale.ROOT)); }
@@ -57,6 +57,7 @@ public final class SitePiece extends StructurePiece {
                 case LABYRINTH -> new int[]{-2, -22, -2, LAB_N * LAB_C + 1, 6, LAB_N * LAB_C + 1};
                 case TOWER -> new int[]{-4, -6, -4, 4, 19, 4};
                 case CAMP -> new int[]{-12, -4, -12, 12, 6, 12};
+                case VAULT -> new int[]{-6, -12, -4, 6, 7, 25};
             };
         }
     }
@@ -98,6 +99,7 @@ public final class SitePiece extends StructurePiece {
             case LABYRINTH -> labyrinth(b);
             case TOWER -> tower(b);
             case CAMP -> camp(b);
+            case VAULT -> vault(b);
         }
     }
 
@@ -397,5 +399,44 @@ public final class SitePiece extends StructurePiece {
         b.creature("minecraft:pillager", ox - 2, oy, oz - 1);
         b.creature("minecraft:vindicator", ox, oy, oz + 3);
         b.creature("worg", ox - 4, oy, oz + 3);
+    }
+
+    // ---- sealed vault: a shrine over stairs down to a door of unbreakable stone, opened only by a sealed key ---
+
+    void vault(B b) {
+        int ox = origin.getX(), oy = origin.getY(), oz = origin.getZ(), L = oy - 10;
+        BlockState seal = Blocks.REINFORCED_DEEPSLATE.defaultBlockState();
+        // Shrine: a raised platform with four pillars and the stairwell.
+        for (int x = ox - 3; x <= ox + 3; x++) for (int z = oz - 3; z <= oz + 3; z++) { b.foundation(x, oy, z, Blocks.STONE_BRICKS.defaultBlockState()); b.set(x, oy - 1, z, Blocks.CHISELED_STONE_BRICKS.defaultBlockState()); }
+        for (int[] c : new int[][]{{-3, -3}, {3, -3}, {-3, 3}, {3, 3}}) {
+            int h = 3 + (int) (b.n(ox + c[0], 1, oz + c[1]) * 3);
+            for (int y = oy; y < oy + h; y++) b.set(ox + c[0], y, oz + c[1], b.stone(ox + c[0], y, oz + c[1]));
+            b.set(ox + c[0], oy + h, oz + c[1], Blocks.SOUL_LANTERN.defaultBlockState());
+        }
+        // Stairs and corridor, lined with stone.
+        for (int i = 0; i <= 9; i++) {
+            int y = oy - 1 - i, z = oz + i;
+            b.stoneBox(ox - 2, y - 1, z, ox + 2, y + 4, z);
+            b.air(ox - 1, y, z, ox + 1, y + 3, z);
+            for (int x = ox - 1; x <= ox + 1; x++) b.set(x, y, z, Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.SOUTH));
+        }
+        b.air(ox - 1, oy - 1, oz - 1, ox + 1, oy + 2, oz);
+        b.stoneBox(ox - 2, L - 1, oz + 10, ox + 2, L + 4, oz + 13);
+        b.air(ox - 1, L, oz + 10, ox + 1, L + 3, oz + 13);
+        // The lock before the door, and the sealed treasury behind it.
+        b.set(ox, L, oz + 13, Blocks.LODESTONE.defaultBlockState());
+        b.fill(ox - 5, L - 1, oz + 14, ox + 5, L + 5, oz + 24, seal);
+        b.air(ox - 4, L, oz + 15, ox + 4, L + 4, oz + 23);
+        b.set(ox - 1, L + 3, oz + 12, Blocks.SOUL_LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
+        b.set(ox + 1, L + 3, oz + 12, Blocks.SOUL_LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
+        for (int[] c : new int[][]{{-4, 15}, {4, 15}, {-4, 23}, {4, 23}}) b.set(ox + c[0], L, oz + c[1], Blocks.GOLD_BLOCK.defaultBlockState());
+        for (int[] c : new int[][]{{-4, 16}, {4, 16}, {-4, 22}, {4, 22}}) b.set(ox + c[0], L, oz + c[1], Blocks.LANTERN.defaultBlockState());
+        b.fill(ox - 1, L, oz + 21, ox + 1, L, oz + 22, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
+        b.chest(ox - 1, L + 1, oz + 22, Direction.NORTH, "vault");
+        b.chest(ox + 1, L + 1, oz + 22, Direction.NORTH, "vault");
+        b.chest(ox - 3, L, oz + 19, Direction.EAST, "vault");
+        b.chest(ox + 3, L, oz + 19, Direction.WEST, "vault");
+        b.creature("basilisk", ox - 2, L, oz + 17);
+        b.creature("manticore", ox + 2, L, oz + 17);
     }
 }

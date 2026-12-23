@@ -247,7 +247,8 @@ public final class DungeonSession {
    }
 
    private int collapseDuration() {
-      return this.modifier == DungeonModifier.UNSTABLE ? Math.max(30, this.rarity.collapseSeconds * 3 / 4) : this.rarity.collapseSeconds;
+      int base = this.modifier == DungeonModifier.UNSTABLE ? Math.max(30, this.rarity.collapseSeconds * 3 / 4) : this.rarity.collapseSeconds;
+      return this.plan == null ? base : DungeonKeyShaping.collapse(this.plan.seed(), base);
    }
 
    public int maxSeconds() {
@@ -307,7 +308,7 @@ public final class DungeonSession {
                }
 
                this.rarity = chosen;
-               this.modifier = DungeonModifier.roll(seed, chosen.ordinal());
+               this.modifier = DungeonKeyShaping.modifier(seed, chosen.ordinal());
                this.theme = this.contentTheme.visual();
                this.bossId = null;
                this.bossSpawned = false;
@@ -786,7 +787,7 @@ public final class DungeonSession {
                         Random r = new Random(this.plan.seed() ^ (long)f << 40 ^ (long)c.x() << 20 ^ c.z());
                         int unscaled = Math.min(
                            DungeonV2Balance.current().roomCap(),
-                           8 + this.rarity.ordinal() * 4 + r.nextInt(5) + (this.modifier == DungeonModifier.CURSED_ENEMIES ? 4 : 0)
+                           8 + this.rarity.ordinal() * 4 + r.nextInt(5) + (this.modifier == DungeonModifier.CURSED_ENEMIES ? 4 : 0) + DungeonKeyShaping.extraFoes(this.plan.seed())
                         );
                         int amount = Math.max(1, (int)Math.ceil(unscaled * DungeonV2Balance.current().mobCount()));
                         amount = Math.min(amount, Math.max(0, 96 - this.dungeonMobs.size()));
@@ -809,9 +810,11 @@ public final class DungeonSession {
                                  health.setBaseValue(
                                     new double[]{30.0, 80.0, 200.0, 440.0, 1200.0}[this.rarity.ordinal()]
                                        * (this.modifier == DungeonModifier.CURSED_ENEMIES ? 1.25 : 1.0)
+                                       * DungeonKeyShaping.healthScale(this.plan.seed())
                                  );
                                  mob.setHealth((float)health.getBaseValue());
                               }
+                              DungeonKeyShaping.empower(mob, this.plan.seed());
 
                               if (mob.getAttribute(Attributes.ATTACK_DAMAGE) != null) {
                                  AttributeInstance attack = mob.getAttribute(Attributes.ATTACK_DAMAGE);
@@ -894,6 +897,7 @@ public final class DungeonSession {
          if (this.modifier == DungeonModifier.TREASURE_HUNTER || this.modifier == DungeonModifier.UNSTABLE) {
             target = (target * 5 + 3) / 4;
          }
+         target = DungeonKeyShaping.chests(this.plan.seed(), target);
 
          ArrayList<BlockPos> positions = new ArrayList<>();
 

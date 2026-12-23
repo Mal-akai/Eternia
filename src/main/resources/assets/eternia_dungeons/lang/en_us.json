@@ -7,7 +7,8 @@
   "block.eternia_dungeons.dungeon_crystal_node": "Dungeon Geode",
   "block.eternia_dungeons.dungeon_ore_crystal": "Dungeon Ore Crystal",
   "item.eternia_dungeons.dungeon_ore_crystal": "Dungeon Ore Crystal",
-  "itemGroup.eternia_dungeons": "Eternia \u2022 Dungeon Keys",
+  "itemGroup.eternia_dungeons": "Eternia • Dungeon Keys",
   "death.attack.eternia_dungeons.dungeon_collapse": "%1$s was claimed by the collapsing dungeon.",
-  "death.attack.eternia_dungeons.labyrinth_collapse": "%1$s was devoured by the collapsing Labyrinth."
+  "death.attack.eternia_dungeons.labyrinth_collapse": "%1$s was devoured by the collapsing Labyrinth.",
+  "item.eternia_dungeons.legendary_key_fragment": "Legendary Key Fragment"
 }

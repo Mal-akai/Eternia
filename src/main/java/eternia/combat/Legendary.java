@@ -42,6 +42,7 @@ public final class Legendary {
     public static void register() {
         NeoForge.EVENT_BUS.addListener(Legendary::effect);
         NeoForge.EVENT_BUS.addListener(Legendary::hurt);
+        NeoForge.EVENT_BUS.addListener(Legendary::slain);
     }
 
     public static boolean is(LivingEntity e) {
@@ -82,6 +83,22 @@ public final class Legendary {
         LivingEntity t = e.getEntity();
         if (!(t.level() instanceof ServerLevel w) || !is(t) || !t.isAlive() || !(e.getSource().getEntity() instanceof Player)) return;
         act(w, t, false);
+    }
+
+    /**
+     * Spoils of a legendary kill: a dungeon key, its rarity set by the creature's might. The mightiest (tier 5)
+     * sometimes carry a fragment of a Legendary key.
+     */
+    static void slain(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        LivingEntity t = e.getEntity();
+        if (!(t.level() instanceof ServerLevel w) || !is(t) || !(e.getSource().getEntity() instanceof Player)) return;
+        boolean mightiest = t instanceof eternia.creature.Beast b && b.def.tier() >= 5 || t instanceof eternia.dragonkind.InfernoDragon;
+        var rng = t.getRandom();
+        java.util.List<net.minecraft.world.item.ItemStack> drops = new java.util.ArrayList<>();
+        if (mightiest) drops.add(new net.minecraft.world.item.ItemStack(com.eternia.dungeons.DungeonItems.EPIC.get()));
+        else if (rng.nextFloat() < .6f) drops.add(new net.minecraft.world.item.ItemStack(com.eternia.dungeons.DungeonItems.RARE.get()));
+        if (mightiest && rng.nextFloat() < .35f) drops.add(com.eternia.dungeons.DungeonKeyFragmentItem.of(1 + rng.nextInt(3)));
+        for (var s : drops) t.spawnAtLocation(w, s);
     }
 
     /** Spends one legendary action if the round allows it. Returns what was done, or "" if nothing. */

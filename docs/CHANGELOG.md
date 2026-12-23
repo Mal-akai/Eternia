@@ -1,3 +1,39 @@
+# Dungeon keys overhaul: found keys, identifying, omens, shaping, sealed vaults, fragments
+
+Author: Claude. Approved by Noxys (all five ideas).
+
+- **Keys are found, not only crafted.** They turn up in the chests of dens, towers, camps, crypts, labyrinths and vaults. Legendary creatures drop them too:
+  - tier 4 creatures drop a Rare key 60% of the time;
+  - tier 5 creatures and adult dragons always drop an Epic key, with a 35% chance of a Legendary key fragment as well.
+  Crafting keys still works as before.
+- **Identifying a key (D&D Identify).** A new key is *unidentified*. Hold right-click for 2 seconds to study it, which reveals its theme, size, twist and foes.
+- **Shaping a key.** Hold an identified key in your main hand and a reagent in your off hand, then sneak and right-click. This uses up one reagent.
+  - **Omens** make the dungeon harder. Each one adds 25% more treasure chests, and a key can bear up to 3:
+    - fermented spider eye, *Bloodthirst*: 3 more foes per room, each with 25% more health;
+    - sugar, *Swiftness*: foes are faster;
+    - iron ingot, *Iron Hide*: foes resist damage;
+    - gunpowder, *Collapse*: the dungeon collapses 25% sooner.
+  - **Choose the twist** instead of leaving it to chance:
+    - redstone gives Abundant Ores;
+    - lapis gives Treasure Hunter;
+    - emerald gives Cursed Enemies;
+    - an echo shard gives Unstable.
+  - **Reshape** with an uncut crystal. This re-rolls the key's whole dungeon at the same rarity and clears its omens.
+- **Sealed vaults.** About 1 in 4 identified Uncommon, Rare and Epic keys opens no portal. Instead, right-clicking points you toward the nearest **sealed vault**: a shrine over stairs leading down to a door of unbreakable reinforced deepslate. Use the key on the lodestone lock in front of the door to break the seal. Inside are four treasure chests guarded by a basilisk and a manticore. Vaults are a new site, spaced 40 chunks apart.
+- **Legendary key fragments.** The Legendary Labyrinth Key now comes in three fragments, found in different places:
+  - Fragment I in labyrinth hearts;
+  - Fragment II in crypt vaults;
+  - Fragment III in sealed vaults;
+  - any of the three from the mightiest legendary creatures.
+  Hold all three and use one on an **enchanting table** (the altar) to join them.
+- Key tooltips show omens, a chosen twist and sealed status.
+- CI checks this end to end:
+  - studying a key identifies it, and three omens apply while a fourth is refused;
+  - Treasure Hunter can be chosen, and 3 omens turn 8 chests into 14;
+  - reshaping makes a new dungeon and clears the omens;
+  - about 25% of found Uncommon keys are sealed, and the fragment parts are read correctly;
+  - a vault's lock breaks all 9 seal blocks, and breaks none the second time.
+
 # Places to explore: monster dens, crypts, labyrinths, ruined watchtowers, bandit camps
 
 Author: Claude.
