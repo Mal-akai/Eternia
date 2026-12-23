@@ -31,9 +31,8 @@ public final class Vfx {
     public enum Theme {
         FIRE(ParticleTypes.FLAME, ParticleTypes.LAVA, SoundEvents.FIRECHARGE_USE, 0xff5a14, 0xffd36a, "fire"),
         ICE(ParticleTypes.SNOWFLAKE, ParticleTypes.WHITE_ASH, SoundEvents.GLASS_BREAK, 0xa8ecff, 0xffffff, "ice"),
-        /** Ordinary lightning is blue; stronger, divine lightning is yellow (LIGHTNING_DIVINE). */
+        /** Lightning shifts with heat: purple when cold, blue, yellow, then white at its hottest (see shade). */
         LIGHTNING(ParticleTypes.ELECTRIC_SPARK, ParticleTypes.END_ROD, SoundEvents.LIGHTNING_BOLT_THUNDER, 0x3f8cff, 0xd6ecff, "lightning"),
-        LIGHTNING_DIVINE(ParticleTypes.ELECTRIC_SPARK, ParticleTypes.WAX_ON, SoundEvents.LIGHTNING_BOLT_THUNDER, 0xffd92e, 0xfffbe0, "lightning"),
         WATER(ParticleTypes.SPLASH, ParticleTypes.BUBBLE, SoundEvents.GENERIC_SPLASH, 0x1f6fe0, 0x8fd0ff, "water"),
         EARTH(ParticleTypes.CRIT, ParticleTypes.POOF, SoundEvents.DEEPSLATE_BREAK, 0x9a6a36, 0xe0b97a, "earth"),
         /** Air. */
@@ -113,13 +112,35 @@ public final class Vfx {
             Theme own = of(a);
             t = own == Theme.TAO ? Theme.TAO : own;
         }
-        if (t == Theme.LIGHTNING && s.matches(".*\\b(divine|holy|heaven)\\w*.*")) return Theme.LIGHTNING_DIVINE;
-        if (t == Theme.LIGHTNING && id != null) {
+        return t;
+    }
+
+    /**
+     * How hot (strong) a power burns, 0..1: its rarity, nudged by its own words ("frost lightning" runs cold, "white
+     * flame" or "plasma" runs hot). Powers with no rarity sit at ordinary heat.
+     */
+    public static double heat(String id, String text) {
+        double h = .3;
+        if (id != null) {
             var r = eternia.progress.PowerRarity.skill(id);
             if (r == null) r = eternia.progress.PowerRarity.ability(id);
-            if (r != null && r.rarity().ordinal() >= eternia.progress.PowerRarity.LEGENDARY.ordinal()) return Theme.LIGHTNING_DIVINE;
+            if (r != null) h = r.rarity().ordinal() / (double) (eternia.progress.PowerRarity.Rarity.values().length - 1);
         }
-        return t;
+        String s = text == null ? "" : text.toLowerCase(java.util.Locale.ROOT);
+        if (s.matches(".*\\b(frost|cold|chill|dim|faint)\\w*.*")) h -= .3;
+        if (s.matches(".*\\b(white|plasma|blazing|searing|solar|divine|holy)\\w*.*")) h += .3;
+        if (s.matches(".*\\b(blue flame|azure|sapphire)\\w*.*")) h = Math.max(h, .6);
+        return Math.clamp(h, 0, 1);
+    }
+
+    /**
+     * The colour an element shows at a given heat. Fire: orange, then blue, then white. Lightning: purple when cold,
+     * blue, yellow, then white. Colours step between stages (no muddy blends). Every other element has one colour.
+     */
+    public static int shade(Theme t, double heat) {
+        if (t == Theme.FIRE) return heat < .25 ? 0xff4a10 : heat < .55 ? 0xff8a1a : heat < .85 ? 0x4a7dff : 0xfafcff;
+        if (t == Theme.LIGHTNING) return heat < .25 ? 0x8a5cff : heat < .55 ? 0x3f8cff : heat < .85 ? 0xffd92e : 0xf4f6ff;
+        return t.shown();
     }
 
     /** Launch check for the universal rules: known powers resolve to the right element, and every element looks distinct. */
@@ -129,6 +150,11 @@ public final class Vfx {
             {"NATURE", "spell poison cloud", "CLOUD", "POISON"}, {"LIGHT", "spell dawn mend", "MEND", "HEALING"},
             {"LIGHTNING", "thunder clap", "WAVE", "SOUND"}, {"WATER", "corrosive spray", "JET", "ACID"},
             {"TAO", "mind spike", "DART", "PSYCHIC"}, {"DARK", "spatial rift", "BLINK", "SPACE"}};
+        // Heat shifts: cold lightning purple, ordinary blue, hottest white; fire orange to blue to white.
+        if (shade(Theme.LIGHTNING, heat(null, "frost lightning")) != 0x8a5cff) b.append(" [cold lightning not purple]");
+        if (shade(Theme.LIGHTNING, heat(null, "lightning")) != 0x3f8cff) b.append(" [lightning not blue]");
+        if (shade(Theme.LIGHTNING, 1) != 0xf4f6ff || shade(Theme.FIRE, 1) != 0xfafcff) b.append(" [hottest not white]");
+        if (shade(Theme.FIRE, .7) != 0x4a7dff) b.append(" [hot fire not blue]");
         int ok = 0;
         for (String[] c : cases) {
             Theme got = resolve(Theme.valueOf(c[0]), c[1], c[2], null, null);
@@ -171,7 +197,7 @@ public final class Vfx {
         // Locks onto a creature you look at; otherwise it goes where you look (a tree, the ground, the sky).
         Vec3 at = target != null ? target.getBoundingBox().getCenter() : lookPoint(p, 24);
         if (spell) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.CIRCLE, rgb, 1.6f * size, 22, null, 0);
-        if (theme == Theme.LIGHTNING || theme == Theme.LIGHTNING_DIVINE)
+        if (theme == Theme.LIGHTNING)
             eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.PILLAR, rgb, .22f * size, 12, null, 12);
         else if (theme == Theme.PHYSICAL)
             eternia.vfx.SpellFx.spawn(level, at.add(0,-.5,0), eternia.vfx.SpellFx.RING, Theme.PHYSICAL.core, 2.1f * size, 12, null, 0);

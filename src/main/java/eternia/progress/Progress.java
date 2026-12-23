@@ -267,7 +267,7 @@ public final class Progress {
         if (!attack || target.equals("self") || target.equals("allies")) return;
         int strength = a.cost() >= 60 ? 3 : a.cost() >= 28 ? 2 : 1;
         var at = aimed != null ? aimed.position() : p.position();
-        eternia.vfx.ImpactFrame.play(p, at, strength, a.fuel() == Ability.Fuel.STAMINA ? eternia.power.Vfx.Theme.PHYSICAL.shown() : eternia.power.Vfx.resolve(eternia.power.Vfx.theme(a.id() + " " + a.name(), ""), a.id().replace('_', ' ') + " " + a.name(), "", a.id(), p).shown());
+        eternia.vfx.ImpactFrame.play(p, at, strength, a.fuel() == Ability.Fuel.STAMINA ? eternia.power.Vfx.Theme.PHYSICAL.shown() : eternia.power.Vfx.shade(eternia.power.Vfx.resolve(eternia.power.Vfx.theme(a.id() + " " + a.name(), ""), a.id().replace('_', ' ') + " " + a.name(), "", a.id(), p), eternia.power.Vfx.heat(a.id(), a.name()));
     }
 
     /** Big themed cast effects (#49; Noxys wants them flashy). A gift takes the look of its Word's element. */

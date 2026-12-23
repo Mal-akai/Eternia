@@ -1,3 +1,13 @@
+# Fire and lightning shift colour with heat (branch claude/effect-rules)
+
+Author: Claude, from GOD/Noxys (22 Dec): "the colder lightning is the more purple and the hotter it is it becomes white... fire is like that to orange then blue then white". He also confirmed the remaining element colours (Light, Darkness, Fire, Air, Earth, Water, Ice, Space), so they are now canon.
+
+- **Lightning:** purple when cold, then blue (ordinary), yellow, and white at its hottest.
+- **Fire:** orange, then blue, then white.
+- **Heat comes from the power's rarity,** nudged by its own words ("frost" runs cold, "white", "plasma" or "searing" runs hot). The colours step between stages instead of blending into mud.
+- **Divine yellow lightning is no longer its own type.** Yellow is now just one stage of the heat scale.
+- The barrier is tinted in the effect's actual (heat-shifted) colour. CI checks the cold, ordinary and hottest colours.
+
 # Universal effect rules: every effect takes its element's colour and look (branch claude/effect-rules)
 
 Author: Claude, from GOD/Noxys (22 Dec): "build like universal rules so that every effect is realistic and lore accurate... all of our barriers are the same hex pattern... an ice beam that was purple".

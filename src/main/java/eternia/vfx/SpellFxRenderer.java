@@ -443,8 +443,8 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
             var th=theme(s.style);
             float spin=switch(th){case WIND->t*.9f;case GRAVITY,SPACE->t*.35f;case WATER->t*.25f;case EARTH,ICE->0f;default->t*.12f;};
             pose.pushPose();pose.translate(0,1,0);
-            sphere(out,pose,barrier(s.style),size,th.shown(),alpha*(th==eternia.power.Vfx.Theme.DARK?.55f:.32f),spin);
-            if(th==eternia.power.Vfx.Theme.FIRE||th==eternia.power.Vfx.Theme.LIGHT||th==eternia.power.Vfx.Theme.LIGHTNING_DIVINE)
+            sphere(out,pose,barrier(s.style),size,rgb,alpha*(th==eternia.power.Vfx.Theme.DARK?.55f:.32f),spin);
+            if(th==eternia.power.Vfx.Theme.FIRE||th==eternia.power.Vfx.Theme.LIGHT)
                 sphere(out,pose,GLOW,size*1.04f,th.glow,alpha*.12f,0);
             pose.popPose();
         }
@@ -475,7 +475,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                                 segment(b,p,bx,.05f,bz,bx+(float)Math.sin(t*.3+i)*.15f,y,bz,.16f,c,argb(th.glow,0)); }
                             case ICE -> jewel(b,p,bx,.1f,bz,.13f,.45f+(i%3)*.25f,c,glow);
                             case EARTH -> jewel(b,p,bx,.05f,bz,.22f,.3f+(i%2)*.2f,c,glow);
-                            case LIGHTNING, LIGHTNING_DIVINE -> { float y0=.2f+(i%3)*.5f;
+                            case LIGHTNING -> { float y0=.2f+(i%3)*.5f;
                                 double a2=a+.4;float cx=(float)Math.cos(a2)*size*.95f,cz=(float)Math.sin(a2)*size*.95f;
                                 if(((int)(t/2)+i)%3==0)segment(b,p,bx,1+y0,bz,cx,1.25f+y0*.8f,cz,.03f,glow,c); }
                             case WIND -> { double a2=a+t*.2;

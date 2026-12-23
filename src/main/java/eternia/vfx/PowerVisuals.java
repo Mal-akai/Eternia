@@ -71,7 +71,7 @@ public final class PowerVisuals {
         String classification=string(r,"visualClass","ABILITY");
         Vfx.Theme theme=Vfx.resolve(classification.equals("PHYSICAL")?Vfx.Theme.PHYSICAL:Vfx.Theme.valueOf(string(r,"theme","TAO").toUpperCase(Locale.ROOT)),
             id.replace('_',' '),motif,id,p);
-        int rgb=override(id,r,theme.shown());
+        int rgb=override(id,r,Vfx.shade(theme,Vfx.heat(id,id.replace('_',' '))));
         List<Vec3> points=target==null?List.of(origin.add(0,1,0)):List.of(target.getBoundingBox().getCenter());
         if(motif.equals("CHAIN")) points=List.of(origin.add(look.scale(3)).add(0,1,0),origin.add(look.scale(5)).add(1,1,0),origin.add(look.scale(7)).add(-1,1,0));
         play(p,new Frame((ServerLevel)p.level(),origin,eye,look,focus,points,motif,shape,rgb,classification.equals("SPELL"),Math.min(64,range),Math.min(48,radius),theme.ordinal()));
@@ -92,7 +92,7 @@ public final class PowerVisuals {
         String motif=string(recipe,"motif",infer(data, shape, theme, physical));
         if (!spell && (physical || classification.equals("PHYSICAL"))) theme=Vfx.Theme.PHYSICAL;
         theme=Vfx.resolve(theme,key.replace('_',' ')+" "+string(data,"name","")+" "+string(data,"desc",""),motif,key,p);
-        int color=override(key,recipe,theme.shown());
+        int color=override(key,recipe,Vfx.shade(theme,Vfx.heat(key,key.replace('_',' ')+" "+string(data,"name","")+" "+string(data,"desc",""))));
         Vec3 center = focus==null ? p.position() : shape.equals("aimed_area") ? focus.position() : focus.getBoundingBox().getCenter();
         return new Frame((ServerLevel)p.level(),p.position(),p.getEyePosition().add(0,-.28,0),p.getLookAngle(),center,
             targets.stream().limit(8).map(e->e.getBoundingBox().getCenter()).toList(),motif,shape,color,spell,
@@ -160,7 +160,7 @@ public final class PowerVisuals {
             at=target==null?p.level().clip(new ClipContext(eye,eye.add(p.getLookAngle().scale(h.range())),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p)).getLocation():target.getBoundingBox().getCenter();
         }
         Vfx.Theme theme=Vfx.resolve(h.theme(),id.replace('_',' '),h.motif(),id,p);
-        return new Frame((ServerLevel)p.level(),p.position(),eye,p.getLookAngle(),at,List.of(),h.motif(),h.shape(),theme.shown(),h.spell(),(float)h.range(),(float)h.radius(),theme.ordinal());
+        return new Frame((ServerLevel)p.level(),p.position(),eye,p.getLookAngle(),at,List.of(),h.motif(),h.shape(),Vfx.shade(theme,Vfx.heat(id,id.replace('_',' '))),h.spell(),(float)h.range(),(float)h.radius(),theme.ordinal());
     }
 
     public static void play(ServerPlayer p, Frame f) {
