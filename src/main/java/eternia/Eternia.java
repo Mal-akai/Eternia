@@ -22,6 +22,7 @@ public final class Eternia {
         eternia.world.Exposure.register();
         eternia.world.Wildlife.register();
         eternia.combat.Legendary.register();
+        eternia.world.Wind.register();
         eternia.artisans.Daps.install();
         eternia.dev.Smoke.install();
         eternia.dev.LegendaryProfiles.install();

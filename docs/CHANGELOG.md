@@ -1,3 +1,11 @@
+# Strong wind in storms (D&D weather rule)
+
+Author: Claude.
+
+- In thunderstorms, and in the rain of a Deluge, arrows, tridents, snowballs and other projectiles fired under open sky are blown off course and slowed. This is the Minecraft version of the D&D rule that strong wind gives disadvantage on ranged attacks (SRD 5.2.1).
+- The wind blows from one direction that turns slowly during the storm, so you can learn to aim into it. Under a roof or underground, projectiles fly normally.
+- CI measures how far off line an arrow is pushed on average and how much of its speed it keeps.
+
 # Legendary creatures (D&D Legendary Resistance and Legendary Actions)
 
 Author: Claude.
