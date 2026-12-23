@@ -79,11 +79,11 @@ public final class SmokeClient {
             // Allocate a Physical Point on the right arm through the real UI, then save it to the server.
             case 2 -> {
                 click(mc, ox + 295 * cs, oy + 61 * cs); // Circuits view: only now are the veins shown and clickable
-                click(mc, ox + 50 * cs, oy + 111 * cs);
+                click(mc, ox + 56.5 * cs, oy + 108.5 * cs); // a right-arm vein in Aristotle's hit map (AnatomyMap 33,58)
                 String pathway = eternia.artisans.CharacterPanel.testState();
                 if (!pathway.startsWith("part=2 ") || !pathway.contains("layer=circuits")) throw new IllegalStateException("Right arm pathway not selected: " + pathway);
                 click(mc, ox + 202 * cs, oy + 61 * cs); // back to the Physical view
-                click(mc, ox + 44 * cs, oy + 119 * cs);
+                click(mc, ox + 56.5 * cs, oy + 108.5 * cs); // the same spot is right-arm skin in the Physical view
                 String muscle = eternia.artisans.CharacterPanel.testState();
                 if (!muscle.startsWith("part=2 ") || !muscle.contains("layer=physical")) throw new IllegalStateException("Right arm muscle not selected: " + muscle);
                 LOG.info("Eternia smoke: character {}", muscle); log(mc, "03-right-arm");
