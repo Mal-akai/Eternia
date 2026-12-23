@@ -157,7 +157,8 @@ public final class Seasons {
         for (ServerPlayer pl : only != null ? java.util.List.of(only) : l.getServer().getPlayerList().getPlayers()) {
             var plate = Disasters.plate(l, pl.getBlockX(), pl.getBlockZ());
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(pl, new SeasonSync(off, s, (float) p, climate, dayOf, left,
-                plate.boundary().ordinal(), (int) plate.edge(), activity, influenceLine(l, pl.blockPosition())));
+                plate.boundary().ordinal(), (int) plate.edge(), activity, influenceLine(l, pl.blockPosition()),
+                Exposure.level(pl) | Exposure.at(l, pl.blockPosition()).ordinal() << 4 | (Exposure.exposed(pl) == Exposure.Kind.NONE ? 0 : 1 << 6)));
         }
     }
 

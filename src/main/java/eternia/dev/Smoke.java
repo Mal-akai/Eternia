@@ -136,6 +136,8 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.creation.FirstBreath.selfTest());
             LOG.info("Eternia smoke: {}", eternia.world.Seasons.test(player));
             LOG.info("Eternia smoke: {}", eternia.world.Disasters.test(player));
+            LOG.info("Eternia smoke: {}", eternia.world.Exposure.test(player));
+            LOG.info("Eternia smoke: {}", eternia.world.Wildlife.test(player));
             LOG.info("Eternia smoke: {}", eternia.progress.Packages.test(player));
             LOG.info("Eternia smoke: {}", eternia.progress.Awakened.test(server.overworld(), player.blockPosition()));
             LOG.info("Eternia smoke: soul sanctum {}", eternia.progress.Sanctum.testOpen(player));

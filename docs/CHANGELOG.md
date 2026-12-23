@@ -1,3 +1,21 @@
+# Animals follow the seasons; extreme cold, extreme heat and Exhaustion (D&D rules)
+
+Author: Claude.
+
+- **Wildlife follows the seasons.** Only natural spawns change; farms, spawners, eggs and commands work as before.
+  - **Spring** is birthing season: about a third of the animals that appear are young.
+  - **Winter** thins the herds. Where the ground freezes in a land that is normally mild, grazing animals are scarce (about 40% as many). Frogs, turtles, bees, axolotls, armadillos and sniffers hibernate until the thaw. Snow animals such as foxes, wolves, goats, rabbits, polar bears and llamas are unaffected.
+  - **Unusual heat** keeps cold-adapted animals away.
+- **Extreme cold and extreme heat**, following the D&D 5e rules (SRD 5.2.1).
+  - Deep cold (well below freezing, as in winter in snowy lands) calls for a DC 10 Constitution save about every 2.5 minutes. You succeed automatically if you have shelter (no open sky above you), a fire, campfire or lava within 4 blocks, at least 3 pieces of leather armour, or strong cold resistance.
+  - Extreme heat (deserts and badlands in summer, in daylight) starts at DC 5, and the DC rises by 1 for each check in a row. Metal body armour gives disadvantage. Shade, standing in water, fire resistance, or strong fire resistance protect you. Drinking a potion of water resets the count.
+  - Your resistance tier is added to the save.
+- **Exhaustion** (SRD 2024) has levels 1 to 6. Each level makes you 6% slower and 4% weaker. Level 6 kills you. Sleeping through a night removes one level, and dying clears it.
+  - `/exhaustion` shows your level, and operators can use `/exhaustion set <0-5>`.
+  - The Codex World page warns you when the weather where you stand is extreme and whether it is reaching you, and shows your Exhaustion.
+- The anti-farm Tao rule (repeat kills of one species give less Tao, recovering over about 30 minutes) was already in place and is unchanged.
+- CI checks that speed drops with Exhaustion and comes back, that the save odds are right (DC 10 is about 55%, and about 30% with disadvantage), and that a blizzard influence counts as extreme cold. It also checks the winter spawn rules.
+
 # Dragons and powers shape the climate (Living World phase 2, roadmap item 4)
 
 Author: Claude.

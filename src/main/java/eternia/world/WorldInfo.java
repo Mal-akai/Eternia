@@ -45,6 +45,20 @@ public final class WorldInfo {
 
     public static String influence() { return SeasonClock.clientInfluence; }
 
+    /** Extreme weather where you stand and whether it is reaching you. Empty when the weather is ordinary. */
+    public static String exposure() {
+        int b = SeasonClock.clientBody, kind = b >> 4 & 3;
+        boolean reaching = (b & 64) != 0;
+        if (kind == 1) return reaching ? "The cold here is extreme and you are exposed. Shelter, a fire, or warm leather clothing will protect you."
+            : "The cold here is extreme, but you are protected for now.";
+        if (kind == 2) return reaching ? "The heat here is extreme. Shade or water will protect you, and metal armour makes it worse."
+            : "The heat here is extreme, but you are protected for now.";
+        return "";
+    }
+
+    /** Exhaustion level, 0 to 6. */
+    public static int exhaustion() { return SeasonClock.clientBody & 15; }
+
     public static String ground() {
         int f = SeasonClock.clientFault, edge = SeasonClock.clientFaultEdge;
         return switch (f) {
