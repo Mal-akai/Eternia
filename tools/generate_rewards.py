@@ -114,7 +114,7 @@ def table(pools): return {"type": "minecraft:chest", "pools": pools}
 COIN, FATE = "eternia_glory:god_coin", "eternia:fate_cache"
 def dust(t): return f"eternia_artisans:{t}_mana_crystal_dust"
 def gear(mat, ench, w=1):
-    pieces = ['sword', 'axe', 'helmet', 'chestplate', 'leggings', 'boots', 'pickaxe']
+    pieces = ['helmet', 'chestplate', 'leggings', 'boots'] + ([] if mat == 'chainmail' else ['sword', 'axe', 'pickaxe'])
     out = [it(f"minecraft:{mat}_{p}", w, ench=ench) for p in pieces]
     if mat == 'iron': out += [it("minecraft:bow", w, ench=ench), it("minecraft:crossbow", w, ench=ench), it("minecraft:shield", w)]
     return out
