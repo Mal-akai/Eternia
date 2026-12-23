@@ -1,3 +1,23 @@
+# Living World, first slice: seasons, snow build-up, freezing, rising water, forest regrowth (#22)
+
+Author: Claude, from GOD/Noxys (23 Dec): "snow build up and seasons and water level rises... i want to feel like the world is alive and moving and breathing". Follows Aristotle's #22 design (phase 1, plus a safe part of phase 3).
+
+- **Seasons:** spring, summer, autumn and winter, 7 days each (provisional). Every place has an effective temperature, worked out from its biome, height and the season. It blends toward the next season at the end of each one.
+- **Snow:**
+  - In cold weather, snow piles up layer by layer: up to 2 layers, 3 in hard cold, 5 in bitter cold. Temperate plains get snow in winter; deserts never do.
+  - In warmth it melts back one layer at a time, faster in rain.
+- **Ice:** still surface water freezes in the cold. Ice that the cold made thaws again; natural ice is never touched.
+- **Water:** after a long rain, ponds and rivers swell into the natural dips beside them. In dry weather they recede, and only the water that rain added is removed.
+- **Crops** rest in winter and in freezing places, and grow faster in spring.
+- **Forests regrow:** forest edges slowly seed saplings onto open grass near existing trees. It happens most in spring, never in winter, and never right next to a trunk.
+- **Your builds are safe:** nothing happens within 3 blocks of built blocks (tag `eternia:built`: planks, bricks, glass, beds, rails, farmland, paths...).
+- **Cheap to run:** only a few random columns near each player are checked each tick. Nothing loads chunks or scans the world.
+- **Commands:**
+  - `/season` shows the season, the day and how cold it feels where you stand.
+  - `/season set <season>` changes the season (operators only).
+- CI checks that each season comes in order, that winter is clearly colder than summer at the same spot, that snow melts in summer, and that built ground is protected.
+- **Not yet:** seasonal leaf colours, snow (instead of rain) falling in winter, weather-changing powers and dragon territories (#22 phases 2 and 4).
+
 # Bestiary: 44 monsters adapted from the D&D SRD 5.2.1 (branch claude/srd-bestiary)
 
 Author: Claude, from GOD/Noxys (23 Dec): "flesh out the monsters and mobs? we use the monsterbook from dungeons and dragons 5.5e".

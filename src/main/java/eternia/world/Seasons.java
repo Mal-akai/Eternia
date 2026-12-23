@@ -1,0 +1,284 @@
+package eternia.world;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.level.block.CropGrowEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
+import java.util.Random;
+
+import static net.minecraft.commands.Commands.argument;
+import static net.minecraft.commands.Commands.literal;
+
+/**
+ * Living World, first slice (#22; GOD/Noxys, 23 Dec: "snow build up and seasons and water level rises... i want to
+ * feel like the world is alive and moving and breathing").
+ *
+ * The overworld runs a four-season calendar. Each place has an effective temperature: its biome, its height and the
+ * season. Around players, the world is sampled a few columns a tick (never whole chunks, never unloaded ones):
+ * - cold and precipitating: snow piles up layer by layer (deeper the colder it is) and still water freezes;
+ * - warm: snow melts back a layer at a time and ice that the cold made thaws;
+ * - long rain: ponds and rivers swell by filling dips next to them, and dry weather lets them recede again;
+ * - crops rest in winter and grow faster in spring;
+ * - natural forests slowly reseed open grass beside them.
+ * Only natural ground is touched: nothing is placed on or next to built blocks, and water and ice that Eternia added
+ * are remembered so recession and thaw take back only those. Every rate is provisional (delegated to Claude).
+ */
+public final class Seasons {
+    private Seasons() {}
+
+    public enum Season { SPRING, SUMMER, AUTUMN, WINTER }
+    /** Days in each season (provisional). A year is four seasons. */
+    public static final int DAYS = 7;
+    /** Temperature change per season: winter makes temperate plains snowy, deserts never freeze. */
+    static final float[] OFFSET = {0f, .25f, -.2f, -.72f};
+    static final float FREEZE = .15f;
+    /** Columns sampled per player per tick, and how far out. */
+    static final int SAMPLES = 3, RANGE = 56;
+    static final Random RNG = new Random();
+
+    /** Saved state: calendar offset (for admin and tests), rain streak, and the blocks Eternia itself added. */
+    public static final class State extends SavedData {
+        static final SavedDataType<State> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath("eternia", "living_world"), State::new,
+            CompoundTag.CODEC.xmap(State::load, State::save), null);
+        long offsetDays; int wetTicks;
+        final java.util.Set<Long> flood = new java.util.HashSet<>(), ice = new java.util.HashSet<>();
+        static State load(CompoundTag t) {
+            State s = new State();
+            s.offsetDays = t.getLongOr("offset", 0); s.wetTicks = t.getIntOr("wet", 0);
+            for (long l : t.getLongArray("flood").orElse(new long[0])) s.flood.add(l);
+            for (long l : t.getLongArray("ice").orElse(new long[0])) s.ice.add(l);
+            return s;
+        }
+        CompoundTag save() {
+            CompoundTag t = new CompoundTag();
+            t.putLong("offset", offsetDays); t.putInt("wet", wetTicks);
+            t.putLongArray("flood", flood.stream().mapToLong(Long::longValue).toArray());
+            t.putLongArray("ice", ice.stream().mapToLong(Long::longValue).toArray());
+            return t;
+        }
+    }
+    public static State state(ServerLevel l) { return l.getServer().overworld().getDataStorage().computeIfAbsent(State.TYPE); }
+
+    public static long day(ServerLevel l) { return l.getServer().overworld().getDayTime() / 24000L + state(l).offsetDays; }
+    public static Season season(ServerLevel l) { return Season.values()[(int) Math.floorMod(day(l) / DAYS, 4)]; }
+    /** 0..1 through the current season, for gradual transitions. */
+    public static double progress(ServerLevel l) {
+        long t = l.getServer().overworld().getDayTime() + state(l).offsetDays * 24000L;
+        return Math.floorMod(t, DAYS * 24000L) / (double) (DAYS * 24000L);
+    }
+
+    /** Effective temperature: biome, height above the sea and the season, blended into the next season late on. */
+    public static float temperature(ServerLevel l, BlockPos pos) {
+        float base = l.getBiome(pos).value().getBaseTemperature();
+        float height = Math.max(0, pos.getY() - 80) * .00125f;
+        if (l.dimension() != Level.OVERWORLD) return base - height;
+        int s = season(l).ordinal();
+        double p = progress(l), blend = Math.max(0, (p - .75) / .25);
+        float off = (float) (OFFSET[s] * (1 - blend) + OFFSET[(s + 1) % 4] * blend);
+        return base - height + off;
+    }
+
+    public static void register() {
+        NeoForge.EVENT_BUS.addListener(Seasons::tick);
+        NeoForge.EVENT_BUS.addListener(Seasons::crops);
+        NeoForge.EVENT_BUS.addListener(Seasons::commands);
+    }
+
+    static void tick(LevelTickEvent.Post e) {
+        if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != Level.OVERWORLD) return;
+        State st = state(l);
+        boolean raining = l.isRaining();
+        st.wetTicks = Math.max(0, Math.min(24000 * 3, st.wetTicks + (raining ? 1 : -2)));
+        if (l.getGameTime() % 200 == 0) st.setDirty();
+        for (ServerPlayer p : l.players()) {
+            if (p.isSpectator()) continue;
+            for (int k = 0; k < SAMPLES; k++) column(l, st, p.blockPosition().offset(RNG.nextInt(RANGE * 2 + 1) - RANGE, 0, RNG.nextInt(RANGE * 2 + 1) - RANGE), raining);
+        }
+    }
+
+    /** One sampled column: snow, ice, water and growth, all bounded to a block or two. */
+    static void column(ServerLevel l, State st, BlockPos near, boolean raining) {
+        if (!l.isLoaded(near)) return;
+        BlockPos top = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, near);   // first air above the surface
+        BlockPos ground = top.below();
+        float t = temperature(l, top);
+        boolean open = l.canSeeSky(top);
+        BlockState at = l.getBlockState(top), under = l.getBlockState(ground);
+        boolean cold = t < FREEZE;
+        // Snow piles up while it snows, deeper in harder cold; melts back in warmth.
+        if (at.is(Blocks.SNOW)) {
+            int layers = at.getValue(SnowLayerBlock.LAYERS);
+            int max = t < -.4f ? 5 : t < -.1f ? 3 : 2;
+            if (cold && raining && open && layers < max && RNG.nextInt(3) == 0) l.setBlockAndUpdate(top, at.setValue(SnowLayerBlock.LAYERS, layers + 1));
+            else if (!cold && RNG.nextInt(raining ? 2 : 4) == 0)
+                l.setBlockAndUpdate(top, layers > 1 ? at.setValue(SnowLayerBlock.LAYERS, layers - 1) : Blocks.AIR.defaultBlockState());
+            return;
+        }
+        if (cold && raining && open && at.isAir() && Blocks.SNOW.defaultBlockState().canSurvive(l, top) && !under.is(Blocks.ICE)) {
+            if (natural(l, ground)) l.setBlockAndUpdate(top, Blocks.SNOW.defaultBlockState());
+            return;
+        }
+        // Still surface water freezes in the cold; ice the cold made thaws in warmth.
+        if (under.is(Blocks.WATER) && under.getFluidState().isSource() && cold && open && at.isAir()) {
+            l.setBlockAndUpdate(ground, Blocks.ICE.defaultBlockState()); st.ice.add(ground.asLong()); st.setDirty(); return;
+        }
+        if (under.is(Blocks.ICE) && !cold && st.ice.remove(ground.asLong())) {
+            l.setBlockAndUpdate(ground, Blocks.WATER.defaultBlockState()); st.setDirty(); return;
+        }
+        if (!cold) hydrology(l, st, ground, raining);
+        if (under.is(Blocks.GRASS_BLOCK) && at.isAir() && open) succession(l, top, t);
+    }
+
+    /** Long rain fills natural dips beside surface water; dry spells take back only what rain added. */
+    static void hydrology(ServerLevel l, State st, BlockPos ground, boolean raining) {
+        if (raining && st.wetTicks > 6000 && st.flood.size() < 4096) {
+            BlockState g = l.getBlockState(ground);
+            if (!(g.is(BlockTags.DIRT) || g.is(Blocks.GRASS_BLOCK) || g.is(Blocks.SAND) || g.is(Blocks.GRAVEL) || g.is(Blocks.MUD))) return;
+            BlockPos dip = ground.above();
+            if (!l.getBlockState(dip).isAir() && !l.getBlockState(dip).canBeReplaced()) return;
+            int waterSides = 0, walls = 0;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                BlockState n = l.getBlockState(dip.relative(d));
+                if (n.getFluidState().is(Fluids.WATER) && n.getFluidState().isSource()) waterSides++;
+                else if (!n.isAir() && !n.canBeReplaced()) walls++;
+            }
+            // Only the shallow edge of existing water, in a dip of natural ground, ever floods.
+            if (waterSides >= 1 && waterSides + walls >= 3 && natural(l, ground)) {
+                l.setBlockAndUpdate(dip, Blocks.WATER.defaultBlockState()); st.flood.add(dip.asLong()); st.setDirty();
+            }
+        } else if (!raining && st.wetTicks == 0 && !st.flood.isEmpty() && RNG.nextInt(4) == 0) {
+            // Recede: take back a few of the oldest flooded edges (anywhere loaded).
+            var it = st.flood.iterator();
+            for (int n = 0; n < 2 && it.hasNext(); n++) {
+                BlockPos p = BlockPos.of(it.next());
+                if (!l.isLoaded(p)) continue;
+                it.remove();
+                if (l.getBlockState(p).is(Blocks.WATER)) l.setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
+            }
+            st.setDirty();
+        }
+    }
+
+    /** Forest edges creep outward: a sapling on open grass that has a natural tree close by, rarely and never near builds. */
+    static void succession(ServerLevel l, BlockPos top, float t) {
+        Season s = season(l);
+        if (s == Season.WINTER || RNG.nextInt(s == Season.SPRING ? 40 : 120) != 0) return;
+        if (l.getMaxLocalRawBrightness(top) < 9 || !natural(l, top.below())) return;
+        BlockState sapling = null;
+        int logs = 0;
+        for (BlockPos q : BlockPos.betweenClosed(top.offset(-5, -1, -5), top.offset(5, 6, 5))) {
+            BlockState b = l.getBlockState(q);
+            if (b.is(BlockTags.SAPLINGS)) return;                        // already seeded here
+            if (b.is(BlockTags.LOGS) && q.distManhattan(top) <= 3) return;  // too close to a trunk
+            if (b.is(Blocks.OAK_LEAVES)) sapling = Blocks.OAK_SAPLING.defaultBlockState();
+            else if (b.is(Blocks.BIRCH_LEAVES)) sapling = Blocks.BIRCH_SAPLING.defaultBlockState();
+            else if (b.is(Blocks.SPRUCE_LEAVES)) sapling = Blocks.SPRUCE_SAPLING.defaultBlockState();
+            else if (b.is(Blocks.DARK_OAK_LEAVES)) sapling = Blocks.DARK_OAK_SAPLING.defaultBlockState();
+            else if (b.is(Blocks.ACACIA_LEAVES)) sapling = Blocks.ACACIA_SAPLING.defaultBlockState();
+            else if (b.is(Blocks.JUNGLE_LEAVES)) sapling = Blocks.JUNGLE_SAPLING.defaultBlockState();
+            else if (b.is(Blocks.CHERRY_LEAVES)) sapling = Blocks.CHERRY_SAPLING.defaultBlockState();
+            if (b.is(BlockTags.LOGS)) logs++;
+        }
+        if (sapling != null && logs >= 3 && sapling.canSurvive(l, top)) l.setBlockAndUpdate(top, sapling);
+    }
+
+    static final TagKey<Block> BUILT = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("eternia", "built"));
+    /** No built block (planks, bricks, glass, fences, beds, rails, crafted stone...) within three blocks. */
+    static boolean natural(ServerLevel l, BlockPos pos) {
+        for (BlockPos q : BlockPos.betweenClosed(pos.offset(-3, -1, -3), pos.offset(3, 3, 3)))
+            if (l.getBlockState(q).is(BUILT)) return false;
+        return true;
+    }
+
+    static void crops(CropGrowEvent.Pre e) {
+        if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != Level.OVERWORLD) return;
+        if (e.getState().is(Blocks.SWEET_BERRY_BUSH)) return;
+        Season s = season(l);
+        float t = temperature(l, e.getPos());
+        if (t < FREEZE || s == Season.WINTER && RNG.nextInt(4) != 0) e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
+        else if (s == Season.SPRING && RNG.nextInt(3) == 0) e.setResult(CropGrowEvent.Pre.Result.GROW);
+    }
+
+    public static Component describe(ServerLevel l, BlockPos pos) {
+        Season s = season(l);
+        float t = temperature(l, pos);
+        String feel = t < -.4 ? "bitter cold" : t < FREEZE ? "freezing" : t < .5 ? "cool" : t < 1.0 ? "mild" : t < 1.5 ? "warm" : "hot";
+        long d = Math.floorMod(day(l), DAYS) + 1;
+        return Component.literal(name(s) + " • day " + d + "/" + DAYS + " • " + feel + " here"
+            + (state(l).wetTicks > 6000 ? " • waters are high" : "")).withColor(color(s));
+    }
+    static String name(Season s) { return s.name().charAt(0) + s.name().substring(1).toLowerCase(); }
+    static int color(Season s) { return switch (s) { case SPRING -> 0x9ee07a; case SUMMER -> 0xffd060; case AUTUMN -> 0xe08a3a; case WINTER -> 0xbfe8f4; }; }
+
+    static void commands(RegisterCommandsEvent e) {
+        e.getDispatcher().register(literal("season")
+            .executes(c -> { var p = c.getSource().getPlayerOrException(); c.getSource().sendSuccess(() -> describe(p.level(), p.blockPosition()), false); return 1; })
+            .then(literal("set").requires(src -> src.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
+                .then(argument("season", com.mojang.brigadier.arguments.StringArgumentType.word())
+                    .suggests((c, b) -> { for (Season s : Season.values()) b.suggest(s.name().toLowerCase()); return b.buildFuture(); })
+                    .executes(c -> {
+                        Season want = Season.valueOf(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "season").toUpperCase());
+                        ServerLevel l = c.getSource().getLevel().getServer().overworld();
+                        State st = state(l);
+                        long now = l.getDayTime() / 24000L;
+                        st.offsetDays = Math.floorMod(want.ordinal() * DAYS - now, 4L * DAYS); st.setDirty();
+                        c.getSource().sendSuccess(() -> Component.literal("Season set to " + name(want)), true);
+                        return 1;
+                    }))));
+    }
+
+    /** Smoke test: the calendar turns, winter freezes temperate ground, snow piles and melts, built ground is left alone. */
+    public static String test(ServerPlayer p) {
+        ServerLevel l = p.level().getServer().overworld();
+        State st = state(l);
+        long saved = st.offsetDays;
+        StringBuilder b = new StringBuilder("living world:");
+        BlockPos pos = p.blockPosition();
+        for (Season s : Season.values()) {
+            st.offsetDays = Math.floorMod(s.ordinal() * DAYS - l.getDayTime() / 24000L, 4L * DAYS);
+            b.append(' ').append(season(l) == s ? name(s) : "WRONG").append(String.format(" %.2f", temperature(l, pos)));
+        }
+        // The same spot must be clearly colder in winter than in summer.
+        st.offsetDays = Math.floorMod(Season.SUMMER.ordinal() * DAYS - l.getDayTime() / 24000L, 4L * DAYS);
+        float summer = temperature(l, pos);
+        st.offsetDays = Math.floorMod(Season.WINTER.ordinal() * DAYS - l.getDayTime() / 24000L, 4L * DAYS);
+        boolean winterCold = temperature(l, pos) < summer - .9f;
+        // Snow on a clean stone pad, then melt.
+        BlockPos pad = pos.offset(30, 40, 30);
+        l.setBlockAndUpdate(pad, Blocks.STONE.defaultBlockState());
+        BlockPos top = pad.above();
+        l.setBlockAndUpdate(top, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 2));
+        st.offsetDays = Math.floorMod(Season.SUMMER.ordinal() * DAYS - l.getDayTime() / 24000L, 4L * DAYS);
+        int before = l.getBlockState(top).getValue(SnowLayerBlock.LAYERS);
+        for (int i = 0; i < 40 && l.getBlockState(top).is(Blocks.SNOW); i++) column(l, st, top, false);
+        boolean melted = !l.getBlockState(top).is(Blocks.SNOW) || l.getBlockState(top).getValue(SnowLayerBlock.LAYERS) < before;
+        // Built ground: planks beside the pad mean no new snow and no sapling.
+        l.setBlockAndUpdate(pad.east(), Blocks.OAK_PLANKS.defaultBlockState());
+        boolean guarded = !natural(l, pad);
+        l.setBlockAndUpdate(pad.east(), Blocks.AIR.defaultBlockState());
+        l.setBlockAndUpdate(top, Blocks.AIR.defaultBlockState()); l.setBlockAndUpdate(pad, Blocks.AIR.defaultBlockState());
+        st.offsetDays = saved;
+        return b.append(" | winter freezes temperate ground ").append(winterCold).append(", snow melted in summer ").append(melted)
+            .append(", built ground protected ").append(guarded).toString();
+    }
+}
