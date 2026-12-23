@@ -33,7 +33,8 @@ import static net.minecraft.commands.Commands.literal;
  * Living World, first slice (#22; GOD/Noxys, 23 Dec: "snow build up and seasons and water level rises... i want to
  * feel like the world is alive and moving and breathing").
  *
- * The overworld runs a four-season calendar, counted in real game time played (so sleeping skips nights, not seasons). Each place has an effective temperature: its biome, its height and the
+ * The overworld runs a four-season calendar on the real-world clock: each season lasts DAYS real days (GOD/Noxys,
+ * 23 Dec: "i want winter to last 7 real life days on the server"), whether or not anyone is online. Each place has an effective temperature: its biome, its height and the
  * season. Around players, the world is sampled a few columns a tick (never whole chunks, never unloaded ones):
  * - cold and precipitating: snow piles up layer by layer (deeper the colder it is) and still water freezes;
  * - warm: snow melts back a layer at a time and ice that the cold made thaws;
@@ -47,8 +48,9 @@ public final class Seasons {
     private Seasons() {}
 
     public enum Season { SPRING, SUMMER, AUTUMN, WINTER }
-    /** Days in each season (provisional). A year is four seasons. */
+    /** Real days in each season (GOD/Noxys). A year is four seasons: 28 real days. */
     public static final int DAYS = 7;
+    static final long REAL_DAY = 24L * 3600 * 1000;
     /** Temperature change per season: winter makes temperate plains snowy, deserts never freeze. */
     static final float[] OFFSET = {0f, .25f, -.2f, -.72f};
     static final float FREEZE = .15f;
@@ -60,18 +62,18 @@ public final class Seasons {
     public static final class State extends SavedData {
         static final SavedDataType<State> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath("eternia", "living_world"), State::new,
             CompoundTag.CODEC.xmap(State::load, State::save), null);
-        long offsetDays; int wetTicks;
+        long offsetDays, epoch; int wetTicks;
         final java.util.Set<Long> flood = new java.util.HashSet<>(), ice = new java.util.HashSet<>();
         static State load(CompoundTag t) {
             State s = new State();
-            s.offsetDays = t.getLongOr("offset", 0); s.wetTicks = t.getIntOr("wet", 0);
+            s.offsetDays = t.getLongOr("offset", 0); s.epoch = t.getLongOr("epoch", 0); s.wetTicks = t.getIntOr("wet", 0);
             for (long l : t.getLongArray("flood").orElse(new long[0])) s.flood.add(l);
             for (long l : t.getLongArray("ice").orElse(new long[0])) s.ice.add(l);
             return s;
         }
         CompoundTag save() {
             CompoundTag t = new CompoundTag();
-            t.putLong("offset", offsetDays); t.putInt("wet", wetTicks);
+            t.putLong("offset", offsetDays); t.putLong("epoch", epoch); t.putInt("wet", wetTicks);
             t.putLongArray("flood", flood.stream().mapToLong(Long::longValue).toArray());
             t.putLongArray("ice", ice.stream().mapToLong(Long::longValue).toArray());
             return t;
@@ -79,12 +81,18 @@ public final class Seasons {
     }
     public static State state(ServerLevel l) { return l.getServer().overworld().getDataStorage().computeIfAbsent(State.TYPE); }
 
-    public static long day(ServerLevel l) { return l.getServer().overworld().getGameTime() / 24000L + state(l).offsetDays; }
+    /** Real milliseconds since this world's calendar began (it starts in spring the first time the world loads). */
+    static long elapsed(ServerLevel l) {
+        State st = state(l);
+        if (st.epoch == 0) { st.epoch = System.currentTimeMillis(); st.setDirty(); }
+        return System.currentTimeMillis() - st.epoch + st.offsetDays * REAL_DAY;
+    }
+    static long realDays(ServerLevel l) { return Math.floorDiv(System.currentTimeMillis() - state(l).epoch, REAL_DAY); }
+    public static long day(ServerLevel l) { return Math.floorDiv(elapsed(l), REAL_DAY); }
     public static Season season(ServerLevel l) { return Season.values()[(int) Math.floorMod(day(l) / DAYS, 4)]; }
     /** 0..1 through the current season, for gradual transitions. */
     public static double progress(ServerLevel l) {
-        long t = l.getServer().overworld().getGameTime() + state(l).offsetDays * 24000L;
-        return Math.floorMod(t, DAYS * 24000L) / (double) (DAYS * 24000L);
+        return Math.floorMod(elapsed(l), DAYS * REAL_DAY) / (double) (DAYS * REAL_DAY);
     }
 
     /** Effective temperature: biome, height above the sea and the season, blended into the next season late on. */
@@ -240,8 +248,8 @@ public final class Seasons {
                         Season want = Season.valueOf(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "season").toUpperCase());
                         ServerLevel l = c.getSource().getLevel().getServer().overworld();
                         State st = state(l);
-                        long now = l.getGameTime() / 24000L;
-                        st.offsetDays = Math.floorMod(want.ordinal() * DAYS - now, 4L * DAYS); st.setDirty();
+                        elapsed(l);
+                        st.offsetDays = Math.floorMod(want.ordinal() * DAYS - realDays(l), 4L * DAYS); st.setDirty();
                         c.getSource().sendSuccess(() -> Component.literal("Season set to " + name(want)), true);
                         return 1;
                     }))));
@@ -252,23 +260,24 @@ public final class Seasons {
         ServerLevel l = p.level().getServer().overworld();
         State st = state(l);
         long saved = st.offsetDays;
+        elapsed(l);
         StringBuilder b = new StringBuilder("living world:");
         BlockPos pos = p.blockPosition();
         for (Season s : Season.values()) {
-            st.offsetDays = Math.floorMod(s.ordinal() * DAYS - l.getGameTime() / 24000L, 4L * DAYS);
+            st.offsetDays = Math.floorMod(s.ordinal() * DAYS - realDays(l), 4L * DAYS);
             b.append(' ').append(season(l) == s ? name(s) : "WRONG").append(String.format(" %.2f", temperature(l, pos)));
         }
         // The same spot must be clearly colder in winter than in summer.
-        st.offsetDays = Math.floorMod(Season.SUMMER.ordinal() * DAYS - l.getGameTime() / 24000L, 4L * DAYS);
+        st.offsetDays = Math.floorMod(Season.SUMMER.ordinal() * DAYS - realDays(l), 4L * DAYS);
         float summer = temperature(l, pos);
-        st.offsetDays = Math.floorMod(Season.WINTER.ordinal() * DAYS - l.getGameTime() / 24000L, 4L * DAYS);
+        st.offsetDays = Math.floorMod(Season.WINTER.ordinal() * DAYS - realDays(l), 4L * DAYS);
         boolean winterCold = temperature(l, pos) < summer - .9f;
         // Snow on a clean stone pad, then melt.
         BlockPos pad = pos.offset(30, 40, 30);
         l.setBlockAndUpdate(pad, Blocks.STONE.defaultBlockState());
         BlockPos top = pad.above();
         l.setBlockAndUpdate(top, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 2));
-        st.offsetDays = Math.floorMod(Season.SUMMER.ordinal() * DAYS - l.getGameTime() / 24000L, 4L * DAYS);
+        st.offsetDays = Math.floorMod(Season.SUMMER.ordinal() * DAYS - realDays(l), 4L * DAYS);
         int before = l.getBlockState(top).getValue(SnowLayerBlock.LAYERS);
         for (int i = 0; i < 40 && l.getBlockState(top).is(Blocks.SNOW); i++) column(l, st, top, false);
         boolean melted = !l.getBlockState(top).is(Blocks.SNOW) || l.getBlockState(top).getValue(SnowLayerBlock.LAYERS) < before;

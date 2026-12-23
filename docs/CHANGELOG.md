@@ -2,7 +2,7 @@
 
 Author: Claude, from GOD/Noxys (23 Dec): "snow build up and seasons and water level rises... i want to feel like the world is alive and moving and breathing". Follows Aristotle's #22 design (phase 1, plus a safe part of phase 3).
 
-- **Seasons:** spring, summer, autumn and winter, 7 days each (provisional). Every place has an effective temperature, worked out from its biome, height and the season. It blends toward the next season at the end of each one.
+- **Seasons:** spring, summer, autumn and winter, each lasting **7 real-life days** on the real clock (GOD/Noxys: "i want winter to last 7 real life days on the server"). A year is 28 real days. The calendar keeps running while the server is off, and a new world starts in spring. Every place has an effective temperature, worked out from its biome, height and the season. It blends toward the next season at the end of each one.
 - **Snow:**
   - In cold weather, snow piles up layer by layer: up to 2 layers, 3 in hard cold, 5 in bitter cold. Temperate plains get snow in winter; deserts never do.
   - In warmth it melts back one layer at a time, faster in rain.
