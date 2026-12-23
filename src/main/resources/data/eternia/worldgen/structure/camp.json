@@ -1,0 +1,8 @@
+{
+  "type": "eternia:site",
+  "kind": "camp",
+  "biomes": "#eternia:has_site/camp",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

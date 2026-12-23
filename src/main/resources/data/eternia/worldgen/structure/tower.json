@@ -1,0 +1,8 @@
+{
+  "type": "eternia:site",
+  "kind": "tower",
+  "biomes": "#eternia:has_site/tower",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}
