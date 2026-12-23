@@ -46,7 +46,6 @@ public final class Wind {
         if (e.loadedFromDisk() || !(e.getEntity() instanceof Projectile p) || !(e.getLevel() instanceof ServerLevel l) || !strong(l)) return;
         if (!l.canSeeSky(p.blockPosition())) return;
         p.setDeltaMovement(gust(p.getDeltaMovement(), l.getGameTime(), RNG));
-        p.hurtMarked = true;
     }
 
     public static String test() {
