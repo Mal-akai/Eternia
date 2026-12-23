@@ -20,6 +20,7 @@ public final class DungeonCreativeTab {
             output.accept((ItemLike)DungeonItems.RARE.get());
             output.accept((ItemLike)DungeonItems.EPIC.get());
             output.accept((ItemLike)DungeonItems.LEGENDARY.get());
+            for (int part = 1; part <= 3; part++) output.accept(DungeonKeyFragmentItem.of(part));
          })
          .build()
    );

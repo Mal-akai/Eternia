@@ -35,7 +35,7 @@ public final class DungeonKeyItem extends Item {
       this.rarity = rarity;
    }
 
-   private CompoundTag read(ItemStack stack) {
+   CompoundTag read(ItemStack stack) {
       CustomData data = (CustomData)stack.get(DataComponents.CUSTOM_DATA);
       if (data == null) {
          return null;
@@ -82,7 +82,9 @@ public final class DungeonKeyItem extends Item {
          attrs.putString("encounter_kind", picked.encounterKind().name());
          attrs.putString("mobs", picked.enemies());
          attrs.putString("modifier", DungeonModifier.roll(seed, this.rarity.ordinal()).title);
-         attrs.putInt("roll_version", 1);
+         attrs.putInt("roll_version", 2);
+         // Some found keys open no portal: they lead to a sealed vault somewhere in the world.
+         if (this.rarity.ordinal() >= 1 && this.rarity != DungeonRarity.LEGENDARY && new java.util.Random(seed ^ 0x5EA1EDL).nextInt(4) == 0) attrs.putBoolean("sealed", true);
          all.put("eternia_dungeon_key", attrs);
          stack.set(DataComponents.CUSTOM_DATA, CustomData.of(all));
          this.syncModel(stack, attrs);
@@ -113,6 +115,43 @@ public final class DungeonKeyItem extends Item {
       }
 
       super.inventoryTick(stack, level, holder, slot);
+   }
+
+   void write(ItemStack stack, CompoundTag attrs) {
+      CustomData previous = (CustomData)stack.get(DataComponents.CUSTOM_DATA);
+      CompoundTag all = previous == null ? new CompoundTag() : previous.copyTag();
+      all.put("eternia_dungeon_key", attrs);
+      stack.set(DataComponents.CUSTOM_DATA, CustomData.of(all));
+   }
+
+   /** Re-rolls the key's dungeon at the same rarity (shaping with an uncut crystal). */
+   void reshape(ItemStack stack, ServerPlayer player) {
+      CustomData previous = (CustomData)stack.get(DataComponents.CUSTOM_DATA);
+      CompoundTag all = previous == null ? new CompoundTag() : previous.copyTag();
+      all.remove("eternia_dungeon_key");
+      stack.set(DataComponents.CUSTOM_DATA, CustomData.of(all));
+      CompoundTag rolled = this.roll(stack, player.getRandom(), player.level().getServer());
+      if (rolled != null)
+         player.sendSystemMessage(Component.literal("KEY RESHAPED • " + rolled.getStringOr("theme_title", "") + (rolled.getBooleanOr("sealed", false) ? " • SEALED VAULT" : "")).withStyle(this.rarity.color), true);
+   }
+
+   public boolean isSealed(ItemStack stack) { CompoundTag d = this.read(stack); return d != null && d.getBooleanOr("sealed", false); }
+
+   public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity entity) { return this.read(stack) == null ? 40 : 0; }
+
+   public net.minecraft.world.item.ItemUseAnimation getUseAnimation(ItemStack stack) {
+      return this.read(stack) == null ? net.minecraft.world.item.ItemUseAnimation.SPYGLASS : net.minecraft.world.item.ItemUseAnimation.NONE;
+   }
+
+   /** Identifying a key takes a moment of study (holding use for 2 seconds), as with D&D's Identify. */
+   public ItemStack finishUsingItem(ItemStack stack, Level level, net.minecraft.world.entity.LivingEntity entity) {
+      if (!level.isClientSide() && entity instanceof ServerPlayer player && this.read(stack) == null) {
+         this.activate(player, stack);
+         CompoundTag d = this.read(stack);
+         if (d != null && d.getBooleanOr("sealed", false))
+            player.sendSystemMessage(Component.literal("This key opens no portal. It pulls toward a sealed vault somewhere in the world.").withStyle(ChatFormatting.LIGHT_PURPLE));
+      }
+      return stack;
    }
 
    private InteractionResult activate(ServerPlayer player, ItemStack stack) {
@@ -148,6 +187,7 @@ public final class DungeonKeyItem extends Item {
             return InteractionResult.FAIL;
          }
 
+         DungeonKeyShaping.handOff(rolled, this.rarity.ordinal());
          String started = DungeonRuntime.openKey(player, size, seed, this.rarity, themeId);
          if (!"Queued generation".equals(started)) {
             player.sendSystemMessage(Component.literal(started).withStyle(ChatFormatting.RED), true);
@@ -169,6 +209,16 @@ public final class DungeonKeyItem extends Item {
       if (level.isClientSide()) {
          return InteractionResult.SUCCESS;
       } else if (player instanceof ServerPlayer serverPlayer) {
+         CompoundTag data = this.read(stack);
+         if (data == null) { player.startUsingItem(hand); return InteractionResult.CONSUME; }
+         if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND && DungeonKeyShaping.shape(serverPlayer, data, this, stack)) {
+            if (this.read(stack) != null && player.getItemInHand(InteractionHand.OFF_HAND).getCount() >= 0) {
+               CompoundTag now = this.read(stack);
+               if (now != null && now.getLongOr("seed", 0L) == data.getLongOr("seed", 0L)) this.write(stack, data);
+            }
+            return InteractionResult.SUCCESS;
+         }
+         if (data.getBooleanOr("sealed", false)) { DungeonVaults.point(serverPlayer, stack, data); this.write(stack, data); return InteractionResult.SUCCESS; }
          InteractionResult result = this.activate(serverPlayer, stack);
          return result;
       } else {
@@ -178,9 +228,17 @@ public final class DungeonKeyItem extends Item {
 
    public InteractionResult useOn(UseOnContext ctx) {
       if (ctx.getLevel().isClientSide()) {
-         return InteractionResult.SUCCESS;
+         return ctx.getLevel().getBlockState(ctx.getClickedPos()).is(net.minecraft.world.level.block.Blocks.LODESTONE) ? InteractionResult.SUCCESS : InteractionResult.PASS;
       } else {
-         return ctx.getPlayer() instanceof ServerPlayer player ? this.activate(player, ctx.getItemInHand()) : InteractionResult.FAIL;
+         if (!(ctx.getPlayer() instanceof ServerPlayer player)) return InteractionResult.FAIL;
+         CompoundTag data = this.read(ctx.getItemInHand());
+         if (data != null && data.getBooleanOr("sealed", false)) {
+            if (ctx.getLevel().getBlockState(ctx.getClickedPos()).is(net.minecraft.world.level.block.Blocks.LODESTONE))
+               return DungeonVaults.open(player, ctx.getItemInHand(), ctx.getClickedPos()) ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+            DungeonVaults.point(player, ctx.getItemInHand(), data); this.write(ctx.getItemInHand(), data);
+            return InteractionResult.SUCCESS;
+         }
+         return InteractionResult.PASS;
       }
    }
 
@@ -191,7 +249,7 @@ public final class DungeonKeyItem extends Item {
       );
       CompoundTag data = this.read(stack);
       if (data == null) {
-         lines.accept(Component.literal("UNAWAKENED • Contents unknown").withStyle(ChatFormatting.GRAY));
+         lines.accept(Component.literal("UNIDENTIFIED • Its dungeon is unknown").withStyle(ChatFormatting.GRAY));
       } else {
          lines.accept(Component.literal("Bound to this key • Random seed locked").withStyle(ChatFormatting.DARK_GRAY));
          if (FMLEnvironment.getDist().isClient() && DungeonKeyTooltipClient.shiftHeld()) {
@@ -208,7 +266,7 @@ public final class DungeonKeyItem extends Item {
                   .withStyle(ChatFormatting.WHITE)
             );
             lines.accept(Component.literal("Enemies: " + data.getStringOr("mobs","")).withStyle(ChatFormatting.GRAY));
-            lines.accept(Component.literal("Modifier: " + DungeonModifier.roll(data.getLongOr("seed",0L), this.rarity.ordinal()).title).withStyle(ChatFormatting.GOLD));
+            lines.accept(Component.literal("Modifier: " + DungeonKeyShaping.modifierOf(data, this.rarity.ordinal()).title + (data.getStringOr("chosen_modifier", "").isEmpty() ? "" : " (chosen)")).withStyle(ChatFormatting.GOLD));
             lines.accept(Component.literal("Dungeon seed: " + data.getLongOr("seed",0L)).withStyle(ChatFormatting.DARK_GRAY));
             lines.accept(
                Component.literal(this.rarity == DungeonRarity.LEGENDARY ? "MAX DIFFICULTY • NO MERCY" : "Sanctuary and guardian encounters")
@@ -219,8 +277,14 @@ public final class DungeonKeyItem extends Item {
          }
       }
 
+      if (data != null) {
+         var omens = DungeonKeyShaping.omens(data);
+         if (!omens.isEmpty()) lines.accept(Component.literal("Omens: " + String.join(", ", omens.stream().map(o -> o.title).toList()) + " (+" + 25 * omens.size() + "% chests)").withStyle(ChatFormatting.DARK_RED));
+         if (data.getBooleanOr("sealed", false)) lines.accept(Component.literal("SEALED VAULT KEY • right-click to sense the vault, use on its lodestone lock").withStyle(ChatFormatting.LIGHT_PURPLE));
+      }
       lines.accept(
-         Component.literal(data == null ? "Right-click to awaken (does not consume)" : "Right-click to open portal • Consumes the key")
+         Component.literal(data == null ? "UNIDENTIFIED • Hold right-click to study it" : data.getBooleanOr("sealed", false) ? "Opens a vault in the world • Consumes the key"
+            : "Right-click to open portal • Sneak-use with a reagent in your off hand to shape it")
             .withStyle(ChatFormatting.DARK_GRAY)
       );
       super.appendHoverText(stack, context, display, lines, flag);

@@ -13,6 +13,8 @@ public final class DungeonItems {
    public static final DeferredItem<DungeonKeyItem> EPIC = register("dungeon_key_epic", DungeonRarity.EPIC);
    public static final DeferredItem<DungeonKeyItem> LEGENDARY = register("dungeon_key_legendary", DungeonRarity.LEGENDARY);
 
+   public static final DeferredItem<DungeonKeyFragmentItem> FRAGMENT = ITEMS.registerItem("legendary_key_fragment", DungeonKeyFragmentItem::new, () -> new Properties().stacksTo(16));
+
    private static DeferredItem<DungeonKeyItem> register(String id, DungeonRarity rarity) {
       return ITEMS.registerItem(id, props -> new DungeonKeyItem(rarity, props), () -> new Properties().stacksTo(1));
    }

@@ -102,5 +102,5 @@ public final class Sites {
     }
 
     /** Where the test built each site, so the client smoke can photograph them. */
-    public static final BlockPos[] AT = new BlockPos[5];
+    public static final BlockPos[] AT = new BlockPos[6];
 }
