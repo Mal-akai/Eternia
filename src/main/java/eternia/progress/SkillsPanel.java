@@ -110,7 +110,13 @@ final class SkillsPanel extends Screen {
             g.text(font, a.name(), dx, ty, GOLD, true); ty += 12;
             ty = g.textWithWordWrap(font, Component.literal(a.description()), dx, ty, dw, CREAM, false) + 6;
             String fuel = a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase();
-            g.text(font, "Cost: " + a.cost() + " " + fuel, dx, ty, SKY, false); ty += 11;
+            var owner = Packages.ALL.get(s.pack());
+            String cost = a.cost() + " " + fuel;
+            if (owner != null) for (var sk : owner.skills()) if (sk.cast().equals(a.id())) {
+                cost = Campaign.price(a.id(), sk.tier()) + " ch" + (a.cost() == 0 ? "" : " + " + cost);
+                break;
+            }
+            ty = g.textWithWordWrap(font, Component.literal("Cost  " + cost), dx, ty, dw, SKY, false) + 2;
             g.text(font, "Recharge: " + a.cooldownTicks() / 20 + " s", dx, ty, SKY, false); ty += 11;
             ty = g.textWithWordWrap(font, Component.literal("From: " + source(a.id())), dx, ty, dw, MUTED, false) + 2;
             int key = s.slots().indexOf(a.id());

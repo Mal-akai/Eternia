@@ -48,6 +48,7 @@ with TemporaryDirectory() as tmp:
 class Test {
  public static void main(String[] args) {
   int states=0, sequences=0;
+  assert !FirstBreath.selfTest().contains("PROBLEMS");
   for(var k:FirstBreath.KINDS)for(int j=0;j<3;j++)for(String memory:args)for(int rolls=0;rolls<=2;rolls++){
    String wire=FirstBreath.encode(k,j,memory,rolls);
    var seal=FirstBreath.decode(wire,rolls);
@@ -73,6 +74,6 @@ class Test {
   System.out.println(states+" seals, "+sequences+" simulated lesson sequences");
  }
 }
-''' +birth[birth.index('/**'):].replace('public final class','final class'))
+''' +birth[birth.index('/**'):].replace('public final class','final class').replace('eternia.progress.Abilities.ALL.containsKey', 'java.util.Set.of('+','.join(json.dumps(k) for k in arts)+').contains'))
  run(['java','-ea',p,*memories],check=True)
 print(len(seals),'scroll mappings and',len(seen),'unique recipes')
