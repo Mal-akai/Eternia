@@ -30,17 +30,17 @@ public final class Creation {
     /** Backgrounds: id, the stat it trained (Body index), the skill scroll it brings ("" none). PROVISIONAL kits. */
     public record Background(String id, String name, String story, int stat, String book, List<String> items) {}
     public static final List<Background> BACKGROUNDS = List.of(
-        new Background("warrior", "Hearth Guard", "You held a gap in a wall of green timber.\n+0.5 melee damage\nDriving Blow skill scroll", 2, "technique_driving_blow",
+        new Background("warrior", "Hearth Guard", "You held a gap in a wall of green timber.\n+0.5 melee damage\nDriving Blow skill scroll\nFirst cast from full • Strength for 3s", 2, "technique_driving_blow",
             List.of("minecraft:iron_sword", "minecraft:shield", "minecraft:leather_helmet", "minecraft:leather_chestplate", "minecraft:leather_leggings", "minecraft:leather_boots", "minecraft:bread*8")),
-        new Background("explorer", "Dragon Scout", "You mapped the flight paths of dragons.\n+5% speed and +0.5 evasion\nPassing Step skill scroll", 0, "dash",
+        new Background("explorer", "Dragon Scout", "You mapped the flight paths of dragons.\n+5% speed and +0.5 evasion\nPassing Step skill scroll\nFirst cast from full • Speed for 5s", 0, "dash",
             List.of("minecraft:cooked_beef*12", "minecraft:map", "minecraft:compass", "minecraft:oak_boat", "minecraft:torch*24", "minecraft:white_bed", "minecraft:spyglass")),
-        new Background("crafter", "Stone Mason", "You cut a shelter into a cliff.\n+5% mining speed", 5, "",
+        new Background("crafter", "Stone Mason", "You cut a shelter into a cliff.\n+5% mining speed\nFirst cast from full • Haste for 10s", 5, "",
             List.of("minecraft:stone_pickaxe", "minecraft:stone_axe", "minecraft:stone_shovel", "minecraft:crafting_table", "minecraft:furnace", "minecraft:oak_log*32", "minecraft:iron_ingot*8", "minecraft:bread*6")),
-        new Background("scholar", "Rune Scribe", "You traced the flow of Tao in ink.\n+1 accuracy, +1% crit\nMagic Sense skill scroll", 6, "magic_sense",
+        new Background("scholar", "Rune Scribe", "You traced the flow of Tao in ink.\n+1 accuracy, +1% crit\nMagic Sense skill scroll\nFirst cast from full • Outline an aimed foe for 5s", 6, "magic_sense",
             List.of("eternia_artisans:magic_ink*2", "minecraft:paper*16", "minecraft:writable_book", "minecraft:lantern", "minecraft:bread*8")),
-        new Background("warden", "Sun Warden", "You stood watch beneath the artificial sun.\n+1 armor", 3, "",
+        new Background("warden", "Sun Warden", "You stood watch beneath the artificial sun.\n+1 armor\nFirst cast from full • Guard yourself and nearby allies for 3s", 3, "",
             List.of("minecraft:shield", "minecraft:iron_chestplate", "minecraft:lantern", "minecraft:bread*8")),
-        new Background("climber", "Wyrm Climber", "You scaled the cliffs beneath a dragon nest.\n+0.04 jump strength and +0.5 safe fall distance", 1, "",
+        new Background("climber", "Wyrm Climber", "You scaled the cliffs beneath a dragon nest.\n+0.04 jump strength and +0.5 safe fall distance\nFirst cast from full • Slow falling for 8s", 1, "",
             List.of("minecraft:water_bucket", "minecraft:ladder*32", "minecraft:leather_boots", "minecraft:bread*8")));
 
     private static final Set<UUID> OPEN = new HashSet<>();

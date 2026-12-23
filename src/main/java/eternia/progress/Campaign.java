@@ -91,6 +91,26 @@ public final class Campaign {
         d.putInt("giftCharges",r.charges());
         d.putInt("giftRisk",r.risk());
         PlayerPoints.save(p);
+        // A lineage responds to spending the final charge. A memory shapes the first cast after rest.
+        if (r.charges()==0) switch (d.getStringOr("race","")) {
+            case "human" -> PlayerPoints.restoreStamina(p,12);
+            case "demon" -> p.addEffect(new MobEffectInstance(MobEffects.SPEED,80,1));
+            case "dragon" -> p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE,80,0));
+        }
+        if (r.charges()+cost==4) switch (d.getStringOr("background","")) {
+            case "warrior" -> p.addEffect(new MobEffectInstance(MobEffects.STRENGTH,60,0));
+            case "explorer" -> p.addEffect(new MobEffectInstance(MobEffects.SPEED,100,0));
+            case "crafter" -> p.addEffect(new MobEffectInstance(MobEffects.HASTE,200,0));
+            case "scholar" -> {
+                var target=aimed(p,16);
+                if(target!=null && foes(p,16).contains(target)) target.addEffect(new MobEffectInstance(MobEffects.GLOWING,100,0));
+            }
+            case "warden" -> {
+                for(var friend:level(p).getEntitiesOfClass(ServerPlayer.class,p.getBoundingBox().inflate(4),
+                    other -> other==p || p.isAlliedTo(other))) friend.addEffect(new MobEffectInstance(MobEffects.RESISTANCE,60,0));
+            }
+            case "climber" -> p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING,160,0));
+        }
         String msg = "";
         if (r.backlash()) {
             switch (Packages.owned(p).id()) {
@@ -230,6 +250,7 @@ public final class Campaign {
         }
         if(!(e.getEntity() instanceof ServerPlayer p) || e.getNewDamage()<=0) return;
         var s=sessions.get(p.getUUID());
+        if(s==null && Packages.owned(p)!=null && Packages.owned(p).id().equals("campaign_zero")) s=state(p);
         if(s==null) return;
         s.rest=null;
         if(s.reactionEnd>now(p) && (s.plot || e.getSource().getEntity() instanceof net.minecraft.world.entity.LivingEntity)) {
@@ -275,7 +296,7 @@ public final class Campaign {
             }
         }
         if(s.crisisEnd>time) {
-            p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,2,9,false,false));
+            p.addEffect(new MobEffectInstance(eternia.power.Status.PARALYSIS,2,0,false,false));
             if(time%20==0) tell(p,"Did I make all this? • A slap or damage breaks the crisis.");
         }
         if(s.form==null) return;
