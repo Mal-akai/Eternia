@@ -120,6 +120,8 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     Species profile=live.get("inferno");
     final Brood life=new Brood();
     int age,elapsed;
+    /** Growth stage, 0 (hatchling) and up; 3 and above count as adult. */
+    public int growth(){return age;}
     java.util.UUID premature,eggThief;
     private java.util.UUID announcedTarget;
     private boolean hunt;
