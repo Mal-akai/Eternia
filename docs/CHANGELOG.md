@@ -1,3 +1,12 @@
+# Large Bestiary creatures take damage by body part (#18 follow-up)
+
+Author: Claude. Every creature of tier 3 and up uses the dragons' shared hit zones, read from its own model:
+- head 1.5x, neck 1.1x, torso 0.6x, wings 1.0x, tail 0.8x, legs 0.85x (provisional numbers);
+- enough head damage briefly stuns it;
+- no wing breaks, because these creatures fly by nature.
+
+CI compares a head shot and a body shot on a Basalt Warden.
+
 # /eternia admin maxout (playtest)
 
 Author: Claude, for GOD/Noxys (22 Dec): "how can i test all the abilities max out".
