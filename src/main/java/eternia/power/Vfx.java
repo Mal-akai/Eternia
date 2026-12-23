@@ -124,7 +124,7 @@ public final class Vfx {
         if (id != null) {
             var r = eternia.progress.PowerRarity.skill(id);
             if (r == null) r = eternia.progress.PowerRarity.ability(id);
-            if (r != null) h = r.rarity().ordinal() / (double) (eternia.progress.PowerRarity.Rarity.values().length - 1);
+            if (r != null) h = r.rarity().ordinal() / (double) (eternia.progress.PowerRarity.values().length - 1);
         }
         String s = text == null ? "" : text.toLowerCase(java.util.Locale.ROOT);
         if (s.matches(".*\\b(frost|cold|chill|dim|faint)\\w*.*")) h -= .3;
