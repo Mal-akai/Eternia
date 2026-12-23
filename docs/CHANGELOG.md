@@ -1,3 +1,23 @@
+# Places to explore: monster dens, crypts, labyrinths, ruined watchtowers, bandit camps
+
+Author: Claude.
+
+- **Five kinds of explorable site** now generate across the overworld's land biomes. All of them are built in code from their own seed, so Eternia owns every block. Nothing is copied from anyone else's builds.
+  - **Monster dens:** a hollow mound with a tunnel entrance, littered with bones and webs, with a loot chest at the back. The residents fit the land:
+    - forests: owlbear, ettercap and phase spider;
+    - snow: a winter wolf and worgs;
+    - deserts: a bulette and ankhegs;
+    - mountains: a troll and harpies;
+    - jungles and swamps: a shambling mound and stirges.
+  - **Crypts:** a small mausoleum with stairs down to a buried corridor. Four burial chambers hold sarcophagus chests, two of them with spawners. At the end is a cobwebbed vault with two treasure chests and two guard spawners.
+  - **Labyrinths:** an 11×11-cell maze buried 18 blocks down, reached by a ladder under a ruined arch. It has loops, so it isn't a simple tree. Dead ends hold monster spawners or lost chests, and pressure-plate dart traps fire from the walls. At the heart is a lit vault with two treasure chests, guarded by a basalt warden (a legendary creature).
+  - **Ruined watchtowers:** three broken floors, a ladder, a skeleton spawner and two chests.
+  - **Bandit camps:** three tents round a campfire, stolen goods in chests, pillagers, a vindicator and their worg.
+- **Each site has its own loot table**, with coins, uncut crystals and gear. Crypts and labyrinths can hold skill scrolls, and **dungeon keys can be found in the world** for the first time. Vaults are the best places to find rare and epic keys.
+- Spacing (in chunks): dens 26, towers 30, crypts 34, camps 36, labyrinths 52, so the bigger the site, the rarer it is. PROVISIONAL BALANCE.
+- To find one, use `/locate structure eternia:den` (or `crypt`, `labyrinth`, `tower`, `camp`). To build one where you stand, use `/place structure eternia:labyrinth`.
+- CI builds one of each, counts its chests, spawners, traps and creatures, and photographs the den, the camp and the tower.
+
 # Strong wind in storms (D&D weather rule)
 
 Author: Claude.

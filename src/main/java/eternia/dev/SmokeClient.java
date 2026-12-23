@@ -143,7 +143,13 @@ public final class SmokeClient {
             case 50 -> showcase(mc, 7);
             case 51 -> log(mc, "35-bestiary-5");
             case 52 -> op(mc, "eternia admin maxout");
-            case 53 -> {
+            case 53 -> site(mc, 0, 16, 9);
+            case 54 -> log(mc, "36-site-den");
+            case 55 -> site(mc, 4, 18, 10);
+            case 56 -> log(mc, "37-site-camp");
+            case 57 -> site(mc, 3, 16, 12);
+            case 58 -> log(mc, "38-site-tower");
+            case 59 -> {
                 if (mc.level != null && mc.player != null) {
                     int saved = eternia.world.SeasonClock.clientSeason; float sp = eternia.world.SeasonClock.clientProgress;
                     eternia.world.SeasonClock.clientProgress = .5f;
@@ -158,6 +164,15 @@ public final class SmokeClient {
                 op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
+    }
+
+    /** Looks at a test-built site from a little way off and above. */
+    private static void site(Minecraft mc, int k, int back, int up) {
+        var at = eternia.sites.Sites.AT[k];
+        if (at == null) return;
+        op(mc, "gamemode spectator");
+        op(mc, "time set noon");
+        op(mc, String.format("tp @s %d %d %d 180 30", at.getX(), at.getY() + up, at.getZ() + back));
     }
 
     /** Every element's barrier side by side (universal effect rules), in two rows in front of the player. */

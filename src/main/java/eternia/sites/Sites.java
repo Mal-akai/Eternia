@@ -70,27 +70,37 @@ public final class Sites {
      * CI: places one of each site far from spawn with the vanilla /place command, then counts what was built:
      * chests, spawners, traps and creatures.
      */
-    public static String test(net.minecraft.server.level.ServerLevel l) {
+    public static String test(net.minecraft.server.level.ServerLevel l, net.minecraft.core.BlockPos near) {
         StringBuilder out = new StringBuilder("sites:");
-        String[] kinds = {"den", "crypt", "labyrinth", "tower", "camp"};
-        var server = l.getServer();
-        var src = server.createCommandSourceStack().withSuppressedOutput().withLevel(l);
+        SitePiece.Kind[] kinds = SitePiece.Kind.values();
         for (int k = 0; k < kinds.length; k++) {
-            int x = 6000 + k * 160, z = 6000;
-            server.getCommands().performPrefixedCommand(src, "place structure eternia:" + kinds[k] + " " + x + " 100 " + z);
-            int chests = 0, spawners = 0, traps = 0, air = 0;
-            int x0 = x - 16, z0 = z - 16, x1 = x + 72, z1 = z + 72;
-            for (int bx = x0; bx <= x1; bx++) for (int bz = z0; bz <= z1; bz++) for (int by = 30; by <= 130; by++) {
-                var s = l.getBlockState(new BlockPos(bx, by, bz));
-                if (s.is(net.minecraft.world.level.block.Blocks.CHEST)) chests++;
-                else if (s.is(net.minecraft.world.level.block.Blocks.SPAWNER)) spawners++;
-                else if (s.is(net.minecraft.world.level.block.Blocks.DISPENSER)) traps++;
-                else if (s.is(net.minecraft.world.level.block.Blocks.CAVE_AIR)) air++;
+            int x = near.getX() + 260 + k * 120, z = near.getZ() + 260;
+            l.getChunk(x >> 4, z >> 4);
+            int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, x, z);
+            var origin = new BlockPos(x, y, z);
+            var piece = new SitePiece(kinds[k], origin, 1234L + k);
+            var bb = piece.getBoundingBox();
+            for (int cx = bb.minX() >> 4; cx <= bb.maxX() >> 4; cx++) for (int cz = bb.minZ() >> 4; cz <= bb.maxZ() >> 4; cz++) {
+                l.getChunk(cx, cz);
+                var chunkBox = new net.minecraft.world.level.levelgen.structure.BoundingBox(cx << 4, bb.minY(), cz << 4, (cx << 4) + 15, bb.maxY(), (cz << 4) + 15);
+                piece.postProcess(l, l.structureManager(), l.getChunkSource().getGenerator(), l.getRandom(), chunkBox, new net.minecraft.world.level.ChunkPos(cx, cz), origin);
             }
-            var box = new net.minecraft.world.phys.AABB(x0, 30, z0, x1, 140, z1);
-            int mobs = l.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, box).size();
-            out.append(' ').append(kinds[k]).append(String.format(" [%d chests, %d spawners, %d traps, %d creatures, %d dug]", chests, spawners, traps, mobs, air));
+            int chests = 0, spawners = 0, traps = 0, dug = 0;
+            for (int bx = bb.minX(); bx <= bb.maxX(); bx++) for (int bz = bb.minZ(); bz <= bb.maxZ(); bz++) for (int by = bb.minY(); by <= bb.maxY(); by++) {
+                var st = l.getBlockState(new BlockPos(bx, by, bz));
+                if (st.is(net.minecraft.world.level.block.Blocks.CHEST)) chests++;
+                else if (st.is(net.minecraft.world.level.block.Blocks.SPAWNER)) spawners++;
+                else if (st.is(net.minecraft.world.level.block.Blocks.DISPENSER)) traps++;
+                else if (st.is(net.minecraft.world.level.block.Blocks.CAVE_AIR)) dug++;
+            }
+            int mobs = l.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, net.minecraft.world.phys.AABB.of(bb).inflate(2)).size();
+            out.append(' ').append(kinds[k].name().toLowerCase(java.util.Locale.ROOT))
+                .append(String.format(" at y%d [%d chests, %d spawners, %d traps, %d creatures, %d dug]", y, chests, spawners, traps, mobs, dug));
+            AT[k] = origin;
         }
         return out.toString();
     }
+
+    /** Where the test built each site, so the client smoke can photograph them. */
+    public static final BlockPos[] AT = new BlockPos[5];
 }
