@@ -64,7 +64,7 @@ public final class DungeonKeyFragmentItem extends Item {
         }
         for (int k = 1; k <= 3; k++) inv.getItem(slot[k]).shrink(1);
         ItemStack key = new ItemStack(DungeonItems.LEGENDARY.get());
-        if (!inv.add(key)) p.drop(key, false);
+        if (!inv.add(key)) p.spawnAtLocation((net.minecraft.server.level.ServerLevel) p.level(), key);
         ctx.getLevel().playSound(null, ctx.getClickedPos(), SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, .6f, 1.3f);
         p.sendSystemMessage(Component.literal("The three fragments fuse into a Legendary Labyrinth Key.").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
         return InteractionResult.SUCCESS;
