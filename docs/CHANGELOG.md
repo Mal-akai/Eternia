@@ -1,3 +1,15 @@
+# /eternia admin maxout (playtest)
+
+Author: Claude, for GOD/Noxys (22 Dec): "how can i test all the abilities max out".
+
+- `/eternia admin maxout` (operator, yourself only) does all of this in one command:
+  - unseals your soul and fills Tao to the cap;
+  - puts every physical stat at rank 10;
+  - fills every circuit (when you have a Monarch);
+  - gives you the whole Soul Tree;
+  - learns every ability, which you can then put on keys in the Codex.
+- No command undoes it, so use a test world.
+
 # In-world foraging (foundation for Eternia's own plants)
 
 Author: Claude, from GOD/Noxys (22 Dec): "i really love the interactiveness of this... as for foraging there are plans for eternia specific plants later on so this sets the foundation".
