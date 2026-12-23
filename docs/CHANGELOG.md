@@ -1,3 +1,38 @@
+# Universal effect rules: every effect takes its element's colour and look (branch claude/effect-rules)
+
+Author: Claude, from GOD/Noxys (22 Dec): "build like universal rules so that every effect is realistic and lore accurate... all of our barriers are the same hex pattern... an ice beam that was purple".
+
+- **One rulebook** (`docs/EFFECT_RULES.md`). Every element has a colour, an edge colour, particles, a sound and a barrier surface. An effect can't choose its own colour any more.
+- **Canon from GOD:**
+  - Poison is dark purple and Gravity is light purple. Space is above Gravity.
+  - Lightning is blue; yellow is the stronger, divine form (used at Legendary rarity and above).
+  - Thunder is Sound, which is sculk teal like the Warden.
+  - Acid is acid green and Psychic is pink.
+  - Healing is very light green and physical skills are grey.
+  - Tao is an energy, not a colour, so a Tao effect is drawn in the caster's affinity.
+- **New elements in the effects system:** Acid, Psychic, Poison, Space, Gravity, Healing and divine Lightning.
+- **Fixes from the old system:**
+  - Gravity skills no longer show as Darkness, and poison no longer shows as green "Nature".
+  - Darkness is now black smoke, never violet.
+  - Lightning is no longer purple. That purple was the "purple ice" look.
+- **No more hex barriers.** Each element has its own barrier surface and motion:
+  - fire licks upward;
+  - ice is faceted with crystals at the base;
+  - earth is stone plates;
+  - air streaks around;
+  - water shows caustic light;
+  - lightning is a cage of arcs;
+  - sound pulses in rings;
+  - acid and poison drip;
+  - psychic shimmers;
+  - space is a starfield;
+  - gravity bends into wells;
+  - healing rises in motes.
+
+  Energy spheres and meteors use the same surfaces.
+- **Colours not yet confirmed** by GOD are marked provisional in the rules doc: Light, Darkness, Fire, Air, Earth, Water, Ice and Space.
+- **CI** checks that known powers resolve to the right element and that every element's colour is distinct. It also takes a screenshot of all barriers side by side (30-element-barriers).
+
 # Dragons take damage by body part (issue #18, branch claude/creatures)
 
 Author: Claude, from GOD/Noxys's decision (19 Dec) and Aristotle's provisional tuning (20 Dec).

@@ -129,9 +129,35 @@ public final class SmokeClient {
             case 37 -> { log(mc, "28-creatures-3"); }
             case 38 -> { mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); op(mc, "gamemode survival"); op(mc, "tp @s ~ ~ ~ 0 0"); mine(mc); }
             case 39 -> log(mc, "29-world-mining");
-            case 40 -> { op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            case 40 -> barriers(mc);
+            case 41 -> log(mc, "30-element-barriers");
+            case 42 -> { op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
+    }
+
+    /** Every element's barrier side by side (universal effect rules), in two rows in front of the player. */
+    private static void barriers(Minecraft mc) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) return;
+        var id = mc.player.getUUID();
+        server.execute(() -> {
+            var p = server.getPlayerList().getPlayer(id);
+            if (p == null) return;
+            var level = p.level();
+            var all = eternia.power.Vfx.Theme.values();
+            var shown = new java.util.ArrayList<eternia.power.Vfx.Theme>();
+            for (var t : all) if (t != eternia.power.Vfx.Theme.TAO && t != eternia.power.Vfx.Theme.NATURE) shown.add(t);
+            p.teleportTo(level, p.getX(), p.getY(), p.getZ(), java.util.Set.of(), 0, 12, false);
+            int per = (shown.size() + 1) / 2;
+            for (int i = 0; i < shown.size(); i++) {
+                int row = i / per, col = i % per;
+                var at = p.position().add((col - (per - 1) / 2.0) * 2.3, row * 2.6 - .4, 9 + row * 1.5);
+                var t = shown.get(i);
+                eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.WARD, t.shown(), 1f, 120, null, 0, t.ordinal());
+            }
+            LOG.info("Eternia smoke: element barriers {}", shown);
+        });
     }
 
     private static void mine(Minecraft mc) {

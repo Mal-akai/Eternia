@@ -23,21 +23,52 @@ public final class Vfx {
     private Vfx() {}
 
     /** The look of a cast. */
+    /**
+     * Every element's visual signature (GOD/Noxys's universal effect rules, 22 Dec). An effect never picks its own
+     * colour: it takes it from its element. See docs/EFFECT_RULES.md for which entries are canon and which provisional.
+     * TAO and NATURE are not colours: they resolve to the caster's affinity / the real element first (see resolve).
+     */
     public enum Theme {
-        FIRE(ParticleTypes.FLAME, ParticleTypes.LAVA, SoundEvents.FIRECHARGE_USE),
-        ICE(ParticleTypes.SNOWFLAKE, ParticleTypes.CLOUD, SoundEvents.GLASS_BREAK),
-        LIGHTNING(ParticleTypes.ELECTRIC_SPARK, ParticleTypes.END_ROD, SoundEvents.LIGHTNING_BOLT_THUNDER),
-        WATER(ParticleTypes.SPLASH, ParticleTypes.BUBBLE, SoundEvents.GENERIC_SPLASH),
-        EARTH(ParticleTypes.CRIT, ParticleTypes.POOF, SoundEvents.DEEPSLATE_BREAK),
-        WIND(ParticleTypes.GUST, ParticleTypes.CLOUD, SoundEvents.ENDER_DRAGON_FLAP),
-        LIGHT(ParticleTypes.END_ROD, ParticleTypes.WAX_ON, SoundEvents.BEACON_ACTIVATE),
-        DARK(ParticleTypes.SOUL_FIRE_FLAME, ParticleTypes.SMOKE, SoundEvents.WITHER_SHOOT),
-        SOUND(ParticleTypes.NOTE, ParticleTypes.SONIC_BOOM, SoundEvents.WARDEN_SONIC_BOOM),
-        TAO(ParticleTypes.END_ROD, ParticleTypes.SOUL_FIRE_FLAME, SoundEvents.AMETHYST_BLOCK_CHIME),
-        PHYSICAL(ParticleTypes.CRIT, ParticleTypes.SWEEP_ATTACK, SoundEvents.PLAYER_ATTACK_SWEEP),
-        NATURE(ParticleTypes.HAPPY_VILLAGER, ParticleTypes.SPORE_BLOSSOM_AIR, SoundEvents.AMETHYST_BLOCK_CHIME);
+        FIRE(ParticleTypes.FLAME, ParticleTypes.LAVA, SoundEvents.FIRECHARGE_USE, 0xff5a14, 0xffd36a, "fire"),
+        ICE(ParticleTypes.SNOWFLAKE, ParticleTypes.WHITE_ASH, SoundEvents.GLASS_BREAK, 0xa8ecff, 0xffffff, "ice"),
+        /** Ordinary lightning is blue; stronger, divine lightning is yellow (LIGHTNING_DIVINE). */
+        LIGHTNING(ParticleTypes.ELECTRIC_SPARK, ParticleTypes.END_ROD, SoundEvents.LIGHTNING_BOLT_THUNDER, 0x3f8cff, 0xd6ecff, "lightning"),
+        LIGHTNING_DIVINE(ParticleTypes.ELECTRIC_SPARK, ParticleTypes.WAX_ON, SoundEvents.LIGHTNING_BOLT_THUNDER, 0xffd92e, 0xfffbe0, "lightning"),
+        WATER(ParticleTypes.SPLASH, ParticleTypes.BUBBLE, SoundEvents.GENERIC_SPLASH, 0x1f6fe0, 0x8fd0ff, "water"),
+        EARTH(ParticleTypes.CRIT, ParticleTypes.POOF, SoundEvents.DEEPSLATE_BREAK, 0x9a6a36, 0xe0b97a, "earth"),
+        /** Air. */
+        WIND(ParticleTypes.GUST, ParticleTypes.CLOUD, SoundEvents.ENDER_DRAGON_FLAP, 0xdfe8ee, 0xffffff, "air"),
+        LIGHT(ParticleTypes.END_ROD, ParticleTypes.WAX_ON, SoundEvents.BEACON_ACTIVATE, 0xfff1c2, 0xffffff, "light"),
+        /** Darkness: smoke and void, never violet (dark purple is Poison). */
+        DARK(ParticleTypes.SQUID_INK, ParticleTypes.SMOKE, SoundEvents.WITHER_SHOOT, 0x2a2733, 0x6e6880, "darkness"),
+        /** Sound and Thunder: sculk teal like the Warden, or white. */
+        SOUND(ParticleTypes.SCULK_CHARGE_POP, ParticleTypes.SCULK_SOUL, SoundEvents.WARDEN_SONIC_BOOM, 0x0f8a92, 0x4ff4ea, "sound"),
+        /** Tao is an energy, not a colour: resolve() gives the caster's affinity. This is only the last fallback. */
+        TAO(ParticleTypes.END_ROD, ParticleTypes.WAX_ON, SoundEvents.AMETHYST_BLOCK_CHIME, 0xfff1c2, 0xffffff, "light"),
+        PHYSICAL(ParticleTypes.CRIT, ParticleTypes.SWEEP_ATTACK, SoundEvents.PLAYER_ATTACK_SWEEP, 0x9a9a9a, 0xd8d8d8, "physical"),
+        /** Legacy data label; resolve() turns it into Poison, Healing or Earth. */
+        NATURE(ParticleTypes.HAPPY_VILLAGER, ParticleTypes.SPORE_BLOSSOM_AIR, SoundEvents.AMETHYST_BLOCK_CHIME, 0x9a6a36, 0xe0b97a, "earth"),
+        ACID(ParticleTypes.ITEM_SLIME, ParticleTypes.SNEEZE, SoundEvents.BUCKET_EMPTY_LAVA, 0x8cff1a, 0xe6ff9a, "acid"),
+        PSYCHIC(ParticleTypes.ENCHANT, ParticleTypes.END_ROD, SoundEvents.AMETHYST_CLUSTER_BREAK, 0xff6fd0, 0xffd1f0, "psychic"),
+        /** Dark purple. */
+        POISON(ParticleTypes.WITCH, ParticleTypes.SMOKE, SoundEvents.BREWING_STAND_BREW, 0x4b1670, 0x8a3fbf, "poison"),
+        /** Space is above gravity. */
+        SPACE(ParticleTypes.REVERSE_PORTAL, ParticleTypes.END_ROD, SoundEvents.ENDERMAN_TELEPORT, 0x1b2350, 0xb9c8ff, "space"),
+        /** Light purple: a pushing and pulling force. */
+        GRAVITY(ParticleTypes.PORTAL, ParticleTypes.REVERSE_PORTAL, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), 0xc7a8ff, 0xf0e6ff, "gravity"),
+        /** Very light green. */
+        HEALING(ParticleTypes.HAPPY_VILLAGER, ParticleTypes.COMPOSTER, SoundEvents.AMETHYST_BLOCK_RESONATE, 0xbfffc8, 0xf2fff4, "healing");
         final SimpleParticleType main, accent; final SoundEvent sound;
-        Theme(SimpleParticleType main, SimpleParticleType accent, SoundEvent sound) { this.main = main; this.accent = accent; this.sound = sound; }
+        public final int core, glow; public final String barrier;
+        Theme(SimpleParticleType main, SimpleParticleType accent, SoundEvent sound, int core, int glow, String barrier) {
+            this.main = main; this.accent = accent; this.sound = sound; this.core = core; this.glow = glow; this.barrier = barrier;
+        }
+        /** The colour glowing effects draw with: dark elements (darkness, poison, space) glow with their edge so they stay visible. */
+        public int shown() {
+            int r = core >> 16 & 255, g = core >> 8 & 255, b = core & 255;
+            if (r * .3 + g * .59 + b * .11 > 70) return core;
+            return (((r + (glow >> 16 & 255)) / 2) << 16) | (((g + (glow >> 8 & 255)) / 2) << 8) | ((b + (glow & 255)) / 2);
+        }
     }
 
     /** One shape playing out over time. */
@@ -47,13 +78,70 @@ public final class Vfx {
 
     public static net.minecraft.core.particles.SimpleParticleType particle(Theme t) { return t.main; }
 
-    /** Each element's glow colour for rendered effects. */
-    public static int color(Theme t) {
-        return switch (t) {
-            case FIRE -> 0xff6a1a; case ICE -> 0x8fe3ff; case LIGHTNING -> 0xb48cff; case WATER -> 0x2f8cff; case EARTH -> 0xd09a4a;
-            case WIND -> 0x9fffd0; case LIGHT -> 0xfff1a8; case DARK -> 0x9b3dff; case SOUND -> 0xff7ad9; case TAO -> 0x7ad0ff;
-            case PHYSICAL -> 0xffffff; case NATURE -> 0x7dff6a;
+    /** Each element's colour for rendered effects: always its signature, never chosen per skill. */
+    public static int color(Theme t) { return t.shown(); }
+
+    /** Theme for a Tao affinity (canon list in TaoAffinity). Thunder is Sound. */
+    public static Theme of(eternia.dragonkind.TaoAffinity a) {
+        if (a == null) return Theme.TAO;
+        return switch (a) {
+            case LIGHT -> Theme.LIGHT; case DARKNESS -> Theme.DARK; case FIRE -> Theme.FIRE; case AIR -> Theme.WIND;
+            case EARTH -> Theme.EARTH; case LIGHTNING -> Theme.LIGHTNING; case WATER -> Theme.WATER; case ICE -> Theme.ICE;
+            case THUNDER -> Theme.SOUND; case ACID -> Theme.ACID; case PSYCHIC -> Theme.PSYCHIC; case POISON -> Theme.POISON;
         };
+    }
+
+    /**
+     * The universal rule: the element an effect really shows. Words in the power's own name and description refine a
+     * coarse label (gravity is not darkness, poison is not "nature", thunder is sound); healing is always healing
+     * green; Tao takes the caster's affinity; lightning turns divine yellow at Legendary rarity and above.
+     */
+    public static Theme resolve(Theme t, String text, String motif, String id, LivingEntity caster) {
+        String s = text == null ? "" : text.toLowerCase(java.util.Locale.ROOT);
+        String m = motif == null ? "" : motif;
+        if (t == Theme.PHYSICAL) return Theme.PHYSICAL;
+        if (m.startsWith("MEND") || s.matches(".*\\b(heal|healing|mend|regenerat|restore health|cure)\\w*.*")) return Theme.HEALING;
+        if (s.matches(".*\\b(poison|venom|toxi|blight|miasma)\\w*.*")) return Theme.POISON;
+        if (s.matches(".*\\b(acid|corro|dissolv|caustic)\\w*.*")) return Theme.ACID;
+        if (s.matches(".*\\b(psychic|mind|telepath|thought|mental|psi)\\w*.*")) return Theme.PSYCHIC;
+        if (s.matches(".*\\b(gravit|weight|crush|compress)\\w*.*") || (t == Theme.DARK && m.equals("VORTEX"))) return Theme.GRAVITY;
+        if (s.matches(".*\\b(space|spatial|warp|rift|portal|dimension|teleport)\\w*.*")) return Theme.SPACE;
+        if (s.matches(".*\\b(thunder|roar|boom|sonic)\\w*.*")) return Theme.SOUND;
+        if (t == Theme.NATURE) return Theme.EARTH;
+        if (t == Theme.TAO) {
+            var a = caster == null ? null : eternia.dragonkind.TaoAffinity.of(caster);
+            Theme own = of(a);
+            t = own == Theme.TAO ? Theme.TAO : own;
+        }
+        if (t == Theme.LIGHTNING && s.matches(".*\\b(divine|holy|heaven)\\w*.*")) return Theme.LIGHTNING_DIVINE;
+        if (t == Theme.LIGHTNING && id != null) {
+            var r = eternia.progress.PowerRarity.skill(id);
+            if (r == null) r = eternia.progress.PowerRarity.ability(id);
+            if (r != null && r.rarity().ordinal() >= eternia.progress.PowerRarity.LEGENDARY.ordinal()) return Theme.LIGHTNING_DIVINE;
+        }
+        return t;
+    }
+
+    /** Launch check for the universal rules: known powers resolve to the right element, and every element looks distinct. */
+    public static String rulesTest() {
+        StringBuilder b = new StringBuilder("effect rules:");
+        String[][] cases = {{"ICE", "spell ice lance", "LANCE", "ICE"}, {"DARK", "spell gravity", "VORTEX", "GRAVITY"},
+            {"NATURE", "spell poison cloud", "CLOUD", "POISON"}, {"LIGHT", "spell dawn mend", "MEND", "HEALING"},
+            {"LIGHTNING", "thunder clap", "WAVE", "SOUND"}, {"WATER", "corrosive spray", "JET", "ACID"},
+            {"TAO", "mind spike", "DART", "PSYCHIC"}, {"DARK", "spatial rift", "BLINK", "SPACE"}};
+        int ok = 0;
+        for (String[] c : cases) {
+            Theme got = resolve(Theme.valueOf(c[0]), c[1], c[2], null, null);
+            if (got.name().equals(c[3])) ok++; else b.append(" [").append(c[1]).append(" -> ").append(got).append(", wanted ").append(c[3]).append(']');
+        }
+        b.append(' ').append(ok).append('/').append(cases.length).append(" resolved");
+        var seen = new java.util.HashMap<Integer, Theme>();
+        for (Theme t : Theme.values()) {
+            if (t == Theme.TAO || t == Theme.NATURE) continue;
+            Theme o = seen.put(t.core, t);
+            if (o != null) b.append(" [").append(t).append(" shares a colour with ").append(o).append(']');
+        }
+        return b.append("; ").append(seen.size()).append(" distinct element colours").toString();
     }
 
     public static void register() { NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> tick()); }
@@ -83,13 +171,13 @@ public final class Vfx {
         // Locks onto a creature you look at; otherwise it goes where you look (a tree, the ground, the sky).
         Vec3 at = target != null ? target.getBoundingBox().getCenter() : lookPoint(p, 24);
         if (spell) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.CIRCLE, rgb, 1.6f * size, 22, null, 0);
-        if (theme == Theme.LIGHTNING)
+        if (theme == Theme.LIGHTNING || theme == Theme.LIGHTNING_DIVINE)
             eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.PILLAR, rgb, .22f * size, 12, null, 12);
         else if (theme == Theme.PHYSICAL)
-            eternia.vfx.SpellFx.spawn(level, at.add(0,-.5,0), eternia.vfx.SpellFx.RING, 0xe3e3e3, 2.1f * size, 12, null, 0);
+            eternia.vfx.SpellFx.spawn(level, at.add(0,-.5,0), eternia.vfx.SpellFx.RING, Theme.PHYSICAL.core, 2.1f * size, 12, null, 0);
         else {
             Vec3 from = eye.add(0,-.3,0), dir = at.subtract(from);
-            eternia.vfx.SpellFx.spawn(level, from, eternia.vfx.SpellFx.BEAM, rgb, .16f * size, 12, dir, (float)dir.length());
+            eternia.vfx.SpellFx.spawn(level, from, eternia.vfx.SpellFx.BEAM, rgb, .16f * size, 12, dir, (float)dir.length(), theme.ordinal());
             if (target == null) eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.FLASH, rgb, size, 12, null, 0);
         }
         level.playSound(null, at.x, at.y, at.z, theme.sound, SoundSource.PLAYERS, .65f, 1.1f);
@@ -100,8 +188,8 @@ public final class Vfx {
         float size = (float)Math.clamp(power, 1, 3);
         int rgb = color(theme);
         if (spell) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.CIRCLE, rgb, 1.8f * size, 24, null, 0);
-        else if (theme == Theme.PHYSICAL) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.RING, 0xe3e3e3, 2f * size, 14, null, 0);
-        else eternia.vfx.SpellFx.spawn(level, p.position().add(0,1,0), eternia.vfx.SpellFx.SPHERE, rgb, .7f * size, 16, null, 0);
+        else if (theme == Theme.PHYSICAL) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.RING, Theme.PHYSICAL.core, 2f * size, 14, null, 0);
+        else eternia.vfx.SpellFx.spawn(level, p.position().add(0,1,0), eternia.vfx.SpellFx.SPHERE, rgb, .7f * size, 16, null, 0, theme.ordinal());
         level.playSound(null, p.blockPosition(), theme.sound, SoundSource.PLAYERS, .6f, 1.2f);
     }
 
@@ -143,16 +231,21 @@ public final class Vfx {
     /** Picks a theme from an ability or Word id and, for Word powers, the Word's affinity. */
     public static Theme theme(String id, String affinity) {
         String s = (id + " " + affinity).toLowerCase(java.util.Locale.ROOT);
-        if (s.matches(".*(fire|ember|kindle|heat|ignite|flame|temper).*")) return Theme.FIRE;
-        if (s.matches(".*(ice|frost|rime|freeze|cool|chill).*")) return Theme.ICE;
-        if (s.matches(".*(lightning|arc|thunder|storm).*")) return Theme.LIGHTNING;
-        if (s.matches(".*(water|flow|tide|mend|purify|absorb|corrode).*")) return Theme.WATER;
-        if (s.matches(".*(earth|shard|stone|guard|fortify|shape|endure|seal).*")) return Theme.EARTH;
-        if (s.matches(".*(wind|gale|air|push|pull|lift|hasten|gather|release|shrink|disperse|guide).*")) return Theme.WIND;
+        if (s.matches(".*(poison|venom|toxi|blight).*")) return Theme.POISON;
+        if (s.matches(".*(acid|corrode|corrosi|dissolv|caustic).*")) return Theme.ACID;
+        if (s.matches(".*(psychic|mind|telepath|thought).*")) return Theme.PSYCHIC;
+        if (s.matches(".*(gravit|weight|crush|compress).*")) return Theme.GRAVITY;
+        if (s.matches(".*(space|spatial|warp|rift|portal|dimension).*")) return Theme.SPACE;
+        if (s.matches(".*(heal|mend|regenerat|renew|cure).*")) return Theme.HEALING;
+        if (s.matches(".*(thunder|sound|resonate|echo|silence|chord|sonic).*")) return Theme.SOUND;
+        if (s.matches(".*(fire|ember|kindle|heat|ignite|flame|temper|inferno).*")) return Theme.FIRE;
+        if (s.matches(".*(ice|frost|rime|freeze|cool|chill|glacial).*")) return Theme.ICE;
+        if (s.matches(".*(lightning|arc|storm|spark).*")) return Theme.LIGHTNING;
+        if (s.matches(".*(water|flow|tide|purify|absorb).*")) return Theme.WATER;
+        if (s.matches(".*(earth|shard|stone|guard|fortify|shape|endure|seal|grow|bloom|verdant).*")) return Theme.EARTH;
+        if (s.matches(".*(wind|gale|air|tempest|push|pull|lift|hasten|gather|release|shrink|disperse|guide).*")) return Theme.WIND;
         if (s.matches(".*(dark|shadow|hide|wither|death|doom).*")) return Theme.DARK;
         if (s.matches(".*(light|dawn|lamp|emit|reveal|reflect|sense|mark|ward|radian).*")) return Theme.LIGHT;
-        if (s.matches(".*(sound|resonate|echo|silence|disrupt|chord).*")) return Theme.SOUND;
-        if (s.matches(".*(grow|bloom|verdant).*")) return Theme.NATURE;
         if (s.matches(".*(tao|soul|sanctum|pulse|sight).*")) return Theme.TAO;
         return Theme.PHYSICAL;
     }
