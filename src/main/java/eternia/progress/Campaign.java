@@ -25,10 +25,12 @@ public final class Campaign {
             new Move("repeat","Do That Again","Loop a visible mob in place for 2s on a failed save.",2,2,5,0),
             new Move("second","Give Me a Second","Accelerate movement and work for 6s.",1,1,6,0),
             new Move("undo","Undo","Recover the last hit within 3s, capped at your former health.",2,3,10,1));
+        var escape = new Move("escape","Quick Getaway","Leave smoke and shake off pursuers within 6 blocks. Run faster for 5s.",1,1,6,0);
+        add("origin","Escape","PULL",escape);
         add("aion","Personal Space","PULL",
             new Move("space","Personal Space","Read target distance and repel visible foes within 3 blocks.",1,1,4,0),
             new Move("blink","Physics Is Optional","Blink up to 4.5 blocks through clear space.",1,1,3,0),
-            new Move("draw","Get Over Here","Pull a visible foe up to 6 blocks away toward you.",1,1,4,0));
+            new Move("draw","Get Over Here","Pull a nearby foe. Crouch to draw a loose item within 6 blocks.",1,1,4,0),escape);
         add("navar","BULLSHIT","SHAPE",
             new Move("doubt","Calling Bullshit","Challenge the next enemy hit within 3s. A second roll can erase it.",1,1,3,0),
             new Move("pretend","Trust Me Bro","Conjure a springboard for 8s. Crouch to make a wall instead. Step onto your own spring to test belief.",1,1,3,0),
@@ -39,7 +41,7 @@ public final class Campaign {
         for (Move m : set) {
             String id = "campaign_" + m.id();
             moves.put(id,m);
-            ALL.put(id,new Ability(id,m.name(),m.text(),Ability.Fuel.STAMINA,0,m.seconds()*20,p -> perform(p,m.id())));
+            ALL.putIfAbsent(id,new Ability(id,m.name(),m.text(),Ability.Fuel.STAMINA,0,m.seconds()*20,p -> perform(p,m.id())));
             list.add(new Packages.Skill(id,m.name(),id,m.tier()));
         }
         String id = "campaign_" + key;
@@ -47,7 +49,7 @@ public final class Campaign {
     }
 
     static class State {
-        long reactionEnd, hitTime, crisisEnd, restStart, formEnd;
+        long nextCheck, overclockEnd, reactionEnd, hitTime, crisisEnd, restStart, formEnd;
         float before, lost;
         boolean plot, wall;
         Vec3 rest, form;
@@ -83,21 +85,48 @@ public final class Campaign {
         State s = sessions.get(p.getUUID());
         if (s != null && s.crisisEnd > now(p)) { tell(p,"Is any of this real?"); return false; }
         if (cost <= charges(p)) return true;
+        if (Packages.owned(p)!=null && Packages.owned(p).id().equals("campaign_zero")) {
+            if (s != null && s.overclockEnd>now(p)) {
+                if (p.getHealth()>6*(cost-charges(p))) return true;
+                tell(p,"Too little health to survive a worst-case overclock.");
+                return false;
+            }
+            tell(p,"Rest or use /campaign overclock to risk health.");
+            return false;
+        }
         tell(p,meter(p)+" • /campaign rest"); return false;
     }
     static void spent(ServerPlayer p,String id,int cost) {
         var d = PlayerPoints.journal(p);
-        var r = TableRules.spend(charges(p),risk(p),cost,moves.containsKey(id)?moves.get(id).stress():cost,roll(p,20));
+        int before=charges(p);
+        int stress=moves.containsKey(id)?moves.get(id).stress():cost;
+        var r = before<cost ? TableRules.overclock(before,risk(p),cost,stress)
+            : TableRules.spend(before,risk(p),cost,stress,roll(p,20));
+        if (before<cost) {
+            state(p).overclockEnd=0;
+            int loss=0;
+            for(int i=before;i<cost;i++) loss+=roll(p,6);
+            p.setHealth(Math.max(1f,p.getHealth()-loss));
+            p.sendSystemMessage(Component.literal("Overclock • Lost "+loss+" health."));
+        }
         d.putInt("giftCharges",r.charges());
         d.putInt("giftRisk",r.risk());
         PlayerPoints.save(p);
         // A lineage responds to spending the final charge. A memory shapes the first cast after rest.
-        if (r.charges()==0) switch (d.getStringOr("race","")) {
+        if (before>0 && r.charges()==0) switch (d.getStringOr("race","")) {
             case "human" -> PlayerPoints.restoreStamina(p,12);
             case "demon" -> p.addEffect(new MobEffectInstance(MobEffects.SPEED,80,1));
             case "dragon" -> p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE,80,0));
         }
-        if (r.charges()+cost==4) switch (d.getStringOr("background","")) {
+        if (before==4) switch (d.getStringOr("background","")) {
+            case "collector" -> {
+                for(var item:level(p).getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    p.getBoundingBox().inflate(8),it->it.isAlive() && p.distanceToSqr(it)<=64)) {
+                    level(p).sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,item.getX(),item.getY()+.25,item.getZ(),12,.1,.3,.1,.01);
+                }
+            }
+            case "courier" -> PlayerPoints.restoreStamina(p,10);
+            case "performer" -> distract(p);
             case "warrior" -> p.addEffect(new MobEffectInstance(MobEffects.STRENGTH,60,0));
             case "explorer" -> p.addEffect(new MobEffectInstance(MobEffects.SPEED,100,0));
             case "crafter" -> p.addEffect(new MobEffectInstance(MobEffects.HASTE,200,0));
@@ -127,13 +156,32 @@ public final class Campaign {
                     msg="Gravity slipped! ";
                     p.addEffect(new MobEffectInstance(MobEffects.LEVITATION,30,0));
                 }
+                case "campaign_navar" -> {
+                    msg="The audience sees through you! ";
+                    p.addEffect(new MobEffectInstance(MobEffects.GLOWING,100,0));
+                }
                 default -> {
-                    msg="Backlash! ";
-                    p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,80,0));
+                    String effect = TableRules.backlash(Packages.owned(p).word());
+                    msg=effect+" • ";
+                    var penalty=switch(effect) {
+                        case "Exposed" -> MobEffects.GLOWING;
+                        case "Rooted" -> MobEffects.SLOWNESS;
+                        case "Spent" -> MobEffects.HUNGER;
+                        case "Unsteady hands" -> MobEffects.MINING_FATIGUE;
+                        case "Afterimage" -> MobEffects.DARKNESS;
+                        case "Weightless" -> MobEffects.LEVITATION;
+                        default -> MobEffects.WEAKNESS;
+                    };
+                    p.addEffect(new MobEffectInstance(penalty,effect.equals("Weightless")?24:80,0));
                 }
             }
         }
         tell(p,msg+meter(p));
+    }
+
+    private static void distract(ServerPlayer p) {
+        for (var mob:level(p).getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(6),
+            m -> m.getTarget()==p && p.distanceToSqr(m)<=36 && p.hasLineOfSight(m))) mob.setTarget(null);
     }
 
     private static boolean perform(ServerPlayer p,String move) {
@@ -150,11 +198,26 @@ public final class Campaign {
                 p.setHealth(Math.min(s.before,p.getHealth()+s.lost));
                 s.lost=0;
             }
+            case "escape" -> {
+                w.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE,p.getX(),p.getY()+1,p.getZ(),65,.6,.6,.6,.04);
+                distract(p);
+                p.addEffect(new MobEffectInstance(MobEffects.SPEED,100,2));
+            }
             case "second" -> {
                 p.addEffect(new MobEffectInstance(MobEffects.SPEED,120,2));
                 p.addEffect(new MobEffectInstance(MobEffects.HASTE,120,1));
             }
             case "repeat","draw" -> {
+                if(move.equals("draw") && p.isShiftKeyDown()) {
+                    var item=w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,p.getBoundingBox().inflate(6),
+                        it -> it.isAlive() && p.distanceToSqr(it)<=36 && p.hasLineOfSight(it)
+                            && p.getLookAngle().dot(it.position().subtract(p.getEyePosition()).normalize())>.94)
+                        .stream().min(Comparator.comparingDouble(it->p.distanceToSqr(it))).orElse(null);
+                    if(item==null) return false;
+                    item.setDeltaMovement(p.getEyePosition().subtract(item.position()).normalize().scale(.85));
+                    item.needsSync=true;
+                    return true;
+                }
                 var t=aimed(p,move.equals("draw")?6:12);
                 if(t==null || !foes(p,12).contains(t)) return false;
                 if(move.equals("repeat")) {
@@ -200,6 +263,24 @@ public final class Campaign {
         return true;
     }
 
+    // Table checks are announced locally so the GM and nearby players can see the same dice.
+    static int check(ServerPlayer p,boolean improvise) {
+        var pack=Packages.owned(p);
+        if(pack==null || !p.isAlive() || !allowed(p,0)) return 0;
+        var session=state(p);
+        if(session.nextCheck>now(p)) return 0;
+        session.nextCheck=now(p)+40;
+        boolean navar=pack.id().equals("campaign_navar")
+            && PlayerPoints.journal(p).getStringOr("background","").equals("performer");
+        int first=roll(p,20), second=roll(p,20);
+        String result=navar && !improvise ? "All Thumbs • automatic failure"
+            : navar ? first+" and "+second+" • keep "+Math.max(first,second) : Integer.toString(first);
+        var line=Component.literal(p.getName().getString()+(improvise?" • Improvisation • ":" • Sleight of Hand • ")+result);
+        for(var witness:level(p).getEntitiesOfClass(ServerPlayer.class,p.getBoundingBox().inflate(12),
+                t->p.distanceToSqr(t)<=144)) witness.sendSystemMessage(line);
+        return 1;
+    }
+
     static void register() {
         NeoForge.EVENT_BUS.addListener(Campaign::beforeDamage);
         NeoForge.EVENT_BUS.addListener(Campaign::afterDamage);
@@ -223,6 +304,15 @@ public final class Campaign {
                     p.sendSystemMessage(Component.literal(meter(p)+" • /campaign rest • Stay still for 15s to ease risk or 60s to refill."));
                     return 1;
                 })
+                .then(Commands.literal("improvise").executes(c->check(c.getSource().getPlayerOrException(),true)))
+                .then(Commands.literal("sleight").executes(c->check(c.getSource().getPlayerOrException(),false)))
+                .then(Commands.literal("overclock").executes(c->{
+                    var p=c.getSource().getPlayerOrException();
+                    if(Packages.owned(p)==null || !Packages.owned(p).id().equals("campaign_zero")) return 0;
+                    state(p).overclockEnd=now(p)+100;
+                    tell(p,"Overclock armed for 5s • 1d6 health per missing charge and certain backlash.");
+                    return 1;
+                }))
                 .then(Commands.literal("rest").executes(c->{
                     var p=c.getSource().getPlayerOrException();
                     if(Packages.owned(p)==null || !p.isAlive() || !p.onGround() || !allowed(p,0)) return 0;
@@ -233,6 +323,17 @@ public final class Campaign {
                     tell(p,"Resting • Stay still for 15s / 60s.");
                     return 1;
                 }))
+                .then(Commands.literal("trial").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                    .then(Commands.argument("player",net.minecraft.commands.arguments.EntityArgument.player()).executes(c->{
+                        var p=net.minecraft.commands.arguments.EntityArgument.getPlayer(c,"player");
+                        var old=Packages.owned(p);
+                        if(old==null || !old.id().equals("campaign_origin")) return 0;
+                        Packages.choose(p,Packages.ALL.get("campaign_aion"));
+                        Progress.autoSlot(p,"campaign_space");
+                        Progress.sync(p);
+                        p.sendSystemMessage(Component.literal("Soul trial complete • Escape has become Personal Space. Quick Getaway remains yours."));
+                        return 1;
+                    })))
                 .then(Commands.literal("trio").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c->{
                     var p=c.getSource().getPlayerOrException();
                     if(!eternia.creation.Creation.pending(p)) return 0;
