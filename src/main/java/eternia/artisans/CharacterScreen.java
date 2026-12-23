@@ -121,14 +121,14 @@ final class CharacterScreen extends Screen {
             label(g,"Physical attributes",158,119,GOLD);
             int[] attrs=Circuits.PHYSICAL[part];
             for(int k=0;k<attrs.length;k++){
-                int a=attrs[k],y=136+26*k,r=Body.rank(body,a);
+                int a=attrs[k],y=136+30*k,r=Body.rank(body,a);
                 label(g,Body.NAMES[a],158,y,CREAM);
-                label(g,physicalStep(a),158,y+16,MUTED);
+                label(g,physicalStep(a),158,y+14,MUTED);
                 button(g,283,y+1,17,15,"−",r>Body.rank(baseBody,a),false,mx,my);
                 center(g,""+r,309,y+5,GOLD);
                 button(g,322,y+1,17,15,"+",r<10&&points()>0,false,mx,my);
             }
-            if(points()<=0)label(g,"Train to earn Physical Points",158,188,MUTED);
+            if(points()<=0)label(g,"Train to earn Physical Points",158,200,MUTED);
         }
     }
     private static String physicalStep(int a){
@@ -219,7 +219,7 @@ final class CharacterScreen extends Screen {
             }else{
                 int[] a=Circuits.PHYSICAL[part];
                 for(int k=0;k<a.length;k++){
-                    int n=a[k],r=Body.rank(body,n),cy=137+26*k;
+                    int n=a[k],r=Body.rank(body,n),cy=137+30*k;
                     if(box(x,y,283,cy,17,15)&&r>Body.rank(baseBody,n)){body=Circuits.replace(body,n,r-1);return true;}
                     if(box(x,y,322,cy,17,15)&&r<10&&points()>0){body=Circuits.replace(body,n,r+1);return true;}
                 }

@@ -1,3 +1,15 @@
+# In-world foraging (foundation for Eternia's own plants)
+
+Author: Claude, from GOD/Noxys (22 Dec): "i really love the interactiveness of this... as for foraging there are plans for eternia specific plants later on so this sets the foundation".
+
+- **No screen.** Right-click a ripe plant with an empty hand and its pickable parts glow on the plant itself. Aim at one and right-click to pick it.
+- **Clean picks.** Each part slowly breathes brighter and dimmer. Picking it at its brightest is a clean pick, with a chance of a bonus item.
+- **Fumbles.** Grabbing at empty air disturbs the plant. After three fumbles the rest falls off unpicked, and berry bushes prick you.
+- **Rewards.** Picked items pop out toward you. The plant then takes its after-state: berry bushes regrow, flowers and mushrooms are taken.
+- **Data-driven:** `eternia/registry/forage.json`. Vanilla plants (sweet and glow berries, mushrooms, small flowers, grass and ferns, dead bushes) are there now. Eternia's own plants are new entries in that file, with no code.
+- The server judges every pick from your own eye line. CI places a ripe berry bush, picks a glowing part and grabs at air.
+- Character screen: the physical stat rows are spaced out so their descriptions no longer overlap the next row.
+
 # Natural skin anatomy for the character screen (Aristotle's handoff, #21)
 
 Author: Aristotle (art, hit map, screen tweaks); integrated by Claude. Requested by GOD/Noxys: natural human proportions with skin and no exposed organs.

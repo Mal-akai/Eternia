@@ -177,6 +177,7 @@ public final class SmokeClient {
             level.setBlockAndUpdate(under, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
             p.teleportTo(level, x, y, z, java.util.Set.of(), 0, 0, false);
             LOG.info("Eternia smoke: {}", eternia.artisans.Artisans.testWorld(p));
+            LOG.info("Eternia smoke: {}", eternia.forage.Foraging.test(p));
             p.teleportTo(level, x, y, z, java.util.Set.of(), 0, 8, false);
         });
     }
