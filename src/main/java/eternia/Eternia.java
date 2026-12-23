@@ -17,7 +17,7 @@ public final class Eternia {
         eternia.progress.Progress.register(bus);
         eternia.forging.Forging.register(bus);
         eternia.forage.Foraging.register(bus);
-        eternia.world.Seasons.register();
+        eternia.world.Seasons.register(bus);
         eternia.world.Disasters.register(bus);
         eternia.artisans.Daps.install();
         eternia.dev.Smoke.install();
