@@ -323,9 +323,11 @@ public final class Seasons {
         st.offsetDays = saved;
         sync(l, null);
         var biome = l.getBiome(pos).value();
-        float vanilla = biome.getTemperature(pos, l.getSeaLevel()), plain = biome.getBaseTemperature();
-        b.append(String.format(" | vanilla sees %.2f vs base %.2f (shift %.2f, hook %s)", vanilla, plain, SeasonClock.serverOffset,
-            Math.abs(vanilla - plain - SeasonClock.serverOffset) < .3f || SeasonClock.serverOffset == 0 ? "on" : "OFF"));
+        float keep = SeasonClock.serverOffset;
+        SeasonClock.serverOffset = -3f; boolean snowsCold = biome.coldEnoughToSnow(pos, l.getSeaLevel());
+        SeasonClock.serverOffset = 3f; boolean snowsWarm = biome.coldEnoughToSnow(pos, l.getSeaLevel());
+        SeasonClock.serverOffset = keep;
+        b.append(" | vanilla biome hook ").append(snowsCold && !snowsWarm ? "on" : "OFF (" + snowsCold + "/" + snowsWarm + ")");
         return b.append(" | winter freezes temperate ground ").append(winterCold).append(", snow melted in summer ").append(melted)
             .append(", built ground protected ").append(guarded).toString();
     }
