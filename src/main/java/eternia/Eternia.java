@@ -18,6 +18,7 @@ public final class Eternia {
         eternia.forging.Forging.register(bus);
         eternia.forage.Foraging.register(bus);
         eternia.world.Seasons.register();
+        eternia.world.Disasters.register(bus);
         eternia.artisans.Daps.install();
         eternia.dev.Smoke.install();
         eternia.dev.LegendaryProfiles.install();

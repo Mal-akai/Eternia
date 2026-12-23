@@ -62,11 +62,15 @@ public final class Seasons {
     public static final class State extends SavedData {
         static final SavedDataType<State> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath("eternia", "living_world"), State::new,
             CompoundTag.CODEC.xmap(State::load, State::save), null);
-        long offsetDays, epoch; int wetTicks;
-        final java.util.Set<Long> flood = new java.util.HashSet<>(), ice = new java.util.HashSet<>();
+        long offsetDays, epoch, climateEnd, lastSeason = Long.MIN_VALUE; int wetTicks;
+        String climate = ""; boolean disasters = true;
+        final java.util.Set<Long> flood = new java.util.HashSet<>(), ice = new java.util.HashSet<>(), dried = new java.util.LinkedHashSet<>();
         static State load(CompoundTag t) {
             State s = new State();
             s.offsetDays = t.getLongOr("offset", 0); s.epoch = t.getLongOr("epoch", 0); s.wetTicks = t.getIntOr("wet", 0);
+            s.climate = t.getStringOr("climate", ""); s.climateEnd = t.getLongOr("climateEnd", 0); s.disasters = t.getBooleanOr("disasters", true);
+            s.lastSeason = t.getLongOr("lastSeason", Long.MIN_VALUE);
+            for (long l : t.getLongArray("dried").orElse(new long[0])) s.dried.add(l);
             for (long l : t.getLongArray("flood").orElse(new long[0])) s.flood.add(l);
             for (long l : t.getLongArray("ice").orElse(new long[0])) s.ice.add(l);
             return s;
@@ -74,6 +78,8 @@ public final class Seasons {
         CompoundTag save() {
             CompoundTag t = new CompoundTag();
             t.putLong("offset", offsetDays); t.putLong("epoch", epoch); t.putInt("wet", wetTicks);
+            t.putString("climate", climate); t.putLong("climateEnd", climateEnd); t.putBoolean("disasters", disasters); t.putLong("lastSeason", lastSeason);
+            t.putLongArray("dried", dried.stream().mapToLong(Long::longValue).toArray());
             t.putLongArray("flood", flood.stream().mapToLong(Long::longValue).toArray());
             t.putLongArray("ice", ice.stream().mapToLong(Long::longValue).toArray());
             return t;
@@ -102,7 +108,7 @@ public final class Seasons {
         if (l.dimension() != Level.OVERWORLD) return base - height;
         int s = season(l).ordinal();
         double p = progress(l), blend = Math.max(0, (p - .75) / .25);
-        float off = (float) (OFFSET[s] * (1 - blend) + OFFSET[(s + 1) % 4] * blend);
+        float off = Disasters.seasonOffset(l, (float) (OFFSET[s] * (1 - blend) + OFFSET[(s + 1) % 4] * blend));
         return base - height + off;
     }
 
@@ -115,6 +121,8 @@ public final class Seasons {
     static void tick(LevelTickEvent.Post e) {
         if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != Level.OVERWORLD) return;
         State st = state(l);
+        long index = Math.floorDiv(day(l), DAYS);
+        if (index != st.lastSeason) { boolean first = st.lastSeason == Long.MIN_VALUE; st.lastSeason = index; st.setDirty(); if (!first) Disasters.roll(l, season(l)); }
         boolean raining = l.isRaining();
         st.wetTicks = Math.max(0, Math.min(24000 * 3, st.wetTicks + (raining ? 1 : -2)));
         if (l.getGameTime() % 200 == 0) st.setDirty();
@@ -133,6 +141,7 @@ public final class Seasons {
         boolean open = l.canSeeSky(top);
         BlockState at = l.getBlockState(top), under = l.getBlockState(ground);
         boolean cold = t < FREEZE;
+        if (Disasters.column(l, st, top, ground, open)) return;
         // Snow piles up while it snows, deeper in harder cold; melts back in warmth.
         if (at.is(Blocks.SNOW)) {
             int layers = at.getValue(SnowLayerBlock.LAYERS);
@@ -223,7 +232,9 @@ public final class Seasons {
         if (e.getState().is(Blocks.SWEET_BERRY_BUSH)) return;
         Season s = season(l);
         float t = temperature(l, e.getPos());
-        if (t < FREEZE || s == Season.WINTER && RNG.nextInt(4) != 0) e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
+        var climate = Disasters.climate(l);
+        if (t < FREEZE || s == Season.WINTER && RNG.nextInt(4) != 0
+            || (climate == Disasters.Climate.HEATWAVE || climate == Disasters.Climate.DROUGHT) && RNG.nextInt(2) == 0) e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
         else if (s == Season.SPRING && RNG.nextInt(3) == 0) e.setResult(CropGrowEvent.Pre.Result.GROW);
     }
 
@@ -232,7 +243,8 @@ public final class Seasons {
         float t = temperature(l, pos);
         String feel = t < -.4 ? "bitter cold" : t < FREEZE ? "freezing" : t < .5 ? "cool" : t < 1.0 ? "mild" : t < 1.5 ? "warm" : "hot";
         long d = Math.floorMod(day(l), DAYS) + 1;
-        return Component.literal(name(s) + " • day " + d + "/" + DAYS + " • " + feel + " here"
+        var climate = Disasters.climate(l);
+        return Component.literal(name(s) + " • day " + d + "/" + DAYS + (climate == Disasters.Climate.NONE ? "" : " • " + climate.title) + " • " + feel + " here"
             + (state(l).wetTicks > 6000 ? " • waters are high" : "")).withColor(color(s));
     }
     static String name(Season s) { return s.name().charAt(0) + s.name().substring(1).toLowerCase(); }
