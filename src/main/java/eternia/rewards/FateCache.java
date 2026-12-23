@@ -40,6 +40,9 @@ public final class FateCache extends Block {
     interface Outcome { void run(ServerLevel l, BlockPos at, ServerPlayer p); }
     record Fate(String name, String line, int weight, boolean good, Outcome run) {}
 
+    /** Fused blasts waiting to go off: {pos, game time, dimension hash}. */
+    static final List<long[]> BLASTS = new ArrayList<>();
+
     static final List<Fate> FATES = List.of(
         new Fate("satchel", "Fate smiles: a satchel!", 14, true, (l, at, p) -> spill(l, at, Rewards.satchel(l.getRandom().nextFloat() < .25f ? Rewards.Tier.RARE : Rewards.Tier.UNCOMMON))),
         new Fate("burst", "A burst of treasure!", 12, true, (l, at, p) -> { for (ItemStack s : loot(l, p, "fate/burst")) spill(l, at, s); }),
@@ -60,9 +63,6 @@ public final class FateCache extends Block {
         new Fate("lightning", "The sky answers!", 3, false, (l, at, p) -> { var b = EntityTypes.LIGHTNING_BOLT.create(l, EntitySpawnReason.TRIGGERED); if (b != null) { b.snapTo(Vec3.atBottomCenterOf(at.offset(2, 0, 0))); l.addFreshEntity(b); } }),
         new Fate("launch", "Up you go!", 3, false, (l, at, p) -> { p.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 50, 2)); p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 240, 0)); })
     );
-
-    /** Fused blasts waiting to go off: {pos, game time, dimension hash}. */
-    static final List<long[]> BLASTS = new ArrayList<>();
 
     static void open(ServerLevel l, BlockPos at, ServerPlayer p) {
         int total = FATES.stream().mapToInt(Fate::weight).sum(), r = l.getRandom().nextInt(total);

@@ -60,7 +60,7 @@ public final class WhiteRoom {
         NeoForge.EVENT_BUS.addListener((BlockEvent.EntityPlaceEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && in(p) && !p.isCreative()) e.setCanceled(true); });
     }
 
-    static boolean in(net.minecraft.world.entity.player.Player p) { return p != null && p.level().dimension().equals(DIMENSION); }
+    public static boolean in(net.minecraft.world.entity.player.Player p) { return p != null && p.level().dimension().equals(DIMENSION); }
 
     /** Sends a soul to the White Room, remembering where it stood in the world. True if it went. */
     static boolean send(ServerPlayer p) {

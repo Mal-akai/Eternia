@@ -26,7 +26,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -171,7 +171,7 @@ public final class Rewards {
 
     static void give(ServerPlayer p, ItemStack s) { if (!p.getInventory().add(s)) p.spawnAtLocation((ServerLevel) p.level(), s); }
 
-    static void broke(BlockEvent.BreakEvent e) {
+    static void broke(BreakBlockEvent e) {
         if (e.getState().is(FATE_CACHE.get()) && e.getPlayer() instanceof ServerPlayer p && e.getLevel() instanceof ServerLevel l)
             FateCache.open(l, e.getPos(), p);
     }
