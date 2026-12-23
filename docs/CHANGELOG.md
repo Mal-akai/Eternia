@@ -1,3 +1,15 @@
+# Legendary creatures (D&D Legendary Resistance and Legendary Actions)
+
+Author: Claude.
+
+- **Legendary creatures** are the greatest beasts (tier 4 and 5) and adult dragons. Tier 4 and 5 covers the basalt warden, hollow ray, radiant stag, eclipse behemoth, thundercrest, dawn colossus, chimera, hydra, treant, behir, purple worm and roc. They follow the D&D 5e rules (SRD 5.2.1).
+- **Legendary Resistance (3/Day).** A legendary creature shrugs off the first three harmful effects each day that would last 2 seconds or more, such as slowness, poison or weakness. Each use shows a gold flash. Uses come back at dawn. Wear it down before your best debuff lands.
+- **Legendary Actions (3 per 6-second round, at most one every 2 seconds).** When players hurt it, the creature answers between its own attacks:
+  - *Detect* (1 action) reveals invisible or sneaking players within 16 blocks, who glow for 5 seconds;
+  - *Shake Off* (1 action) shoves back anyone in arm's reach;
+  - *Buffet* (2 actions), used when it is surrounded, knocks everyone nearby back, does 4 damage and slows them.
+- CI checks this with a hydra: it resists three slowness effects and the fourth lands, helpful effects still work, and one round's actions run out. It also checks that ordinary animals are not legendary.
+
 # Animals follow the seasons; extreme cold, extreme heat and Exhaustion (D&D rules)
 
 Author: Claude.
