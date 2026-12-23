@@ -1,3 +1,34 @@
+# Natural disasters: climate events, earthquakes on tectonic plates, volcanoes (branch claude/disasters)
+
+Author: Claude, from GOD/Noxys (23 Dec): "natural disasters like heatwave and droughts or a year of just winter... earthquakes and other things could be very cool too". The mods he named (Extreme Natural Disasters, Burnt) were used only as a reference for what feels good. The code and effects are Eternia's own.
+
+- **Climate events.** One may begin when a new season starts:
+  - **Heatwave** (summer): hotter, no rain, water evaporates, crops wilt, being out in the sun tires you, and grass fires start.
+  - **Drought** (summer and autumn): rain stops and ponds and rivers shrink. Only their shallow natural edges dry out, and they refill when it ends. It brings wildfires too.
+  - **Long Winter** (winter): winter's cold holds through the next season, so spring never comes.
+  - **Year Without Summer** (rare, at winter): every season is wintry for a full 28-day year.
+  - **Cold Snap** (spring and autumn): 2 days of out-of-season frost and snow.
+  - **Deluge** (spring and autumn): endless rain, so rivers and lakes rise.
+
+  Every player gets a warning when an event starts and a message when it ends. The existing snow, ice and water rules respond to the new temperatures on their own.
+- **Tectonic plates.** The overworld sits on seeded plates about 768 blocks across. Their boundaries are colliding, spreading or sliding. `/disaster` tells you what ground you're standing on.
+- **Earthquakes:**
+  - They happen far more often near plate boundaries, at magnitude 1–5.
+  - Magnitude 3 and up comes with a warning first ("The ground hums...").
+  - The camera shakes (scaled by your Screen Effects setting), the ground rumbles, ash and dust rise, and loose ground and cliff edges slide.
+  - Magnitude 3+ makes footing unsteady. Magnitude 4–5 tears a fissure along the fault, and at magnitude 5 there is magma at the bottom.
+- **Volcanoes.** Mountains on colliding boundaries can wake:
+  - About 1 minute of smoke and tremors first, with a warning that says which direction the mountain is in.
+  - Then about 1 minute of eruption: a lava crater at the summit, lava fountains, ash, and volcanic bombs that arc out, burn whatever they hit and leave blackstone and magma.
+  - Afterward the crater crusts into obsidian and magma, and the flows cool to basalt.
+- **Your builds are safe:** nothing digs, burns, dries, floods or drops within 3 blocks of built blocks, and bombs only land on natural ground.
+- **Commands:** `/disaster` shows your status (anyone).
+- **Operator commands:**
+  - `/disaster quake <1-5>`, `/disaster volcano` and `/disaster climate <event>` start one.
+  - `/disaster stop` ends what's happening.
+  - `/disaster natural <true|false>` turns natural disasters on or off.
+- All chances, sizes and durations are provisional. CI checks the plates, the climate event temperatures and a full quake.
+
 # Living World, first slice: seasons, snow build-up, freezing, rising water, forest regrowth (#22)
 
 Author: Claude, from GOD/Noxys (23 Dec): "snow build up and seasons and water level rises... i want to feel like the world is alive and moving and breathing". Follows Aristotle's #22 design (phase 1, plus a safe part of phase 3).
