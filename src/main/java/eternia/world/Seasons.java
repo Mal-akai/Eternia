@@ -64,6 +64,7 @@ public final class Seasons {
             CompoundTag.CODEC.xmap(State::load, State::save), null);
         long offsetDays, epoch, climateEnd, lastSeason = Long.MIN_VALUE; int wetTicks;
         String climate = ""; boolean disasters = true;
+        final java.util.List<Influences.Influence> influences = new java.util.ArrayList<>();
         final java.util.Set<Long> flood = new java.util.HashSet<>(), ice = new java.util.HashSet<>(), dried = new java.util.LinkedHashSet<>();
         static State load(CompoundTag t) {
             State s = new State();
@@ -71,6 +72,7 @@ public final class Seasons {
             s.climate = t.getStringOr("climate", ""); s.climateEnd = t.getLongOr("climateEnd", 0); s.disasters = t.getBooleanOr("disasters", true);
             s.lastSeason = t.getLongOr("lastSeason", Long.MIN_VALUE);
             for (long l : t.getLongArray("dried").orElse(new long[0])) s.dried.add(l);
+            Influences.load(t.getListOrEmpty("influences"), s.influences);
             for (long l : t.getLongArray("flood").orElse(new long[0])) s.flood.add(l);
             for (long l : t.getLongArray("ice").orElse(new long[0])) s.ice.add(l);
             return s;
@@ -80,6 +82,7 @@ public final class Seasons {
             t.putLong("offset", offsetDays); t.putLong("epoch", epoch); t.putInt("wet", wetTicks);
             t.putString("climate", climate); t.putLong("climateEnd", climateEnd); t.putBoolean("disasters", disasters); t.putLong("lastSeason", lastSeason);
             t.putLongArray("dried", dried.stream().mapToLong(Long::longValue).toArray());
+            t.put("influences", Influences.save(influences));
             t.putLongArray("flood", flood.stream().mapToLong(Long::longValue).toArray());
             t.putLongArray("ice", ice.stream().mapToLong(Long::longValue).toArray());
             return t;
@@ -109,7 +112,7 @@ public final class Seasons {
         int s = season(l).ordinal();
         double p = progress(l), blend = Math.max(0, (p - .75) / .25);
         float off = Disasters.seasonOffset(l, (float) (OFFSET[s] * (1 - blend) + OFFSET[(s + 1) % 4] * blend));
-        return base - height + off;
+        return base - height + off + Influences.heat(l, pos);
     }
 
     public static void register(net.neoforged.bus.api.IEventBus bus) {
@@ -128,7 +131,7 @@ public final class Seasons {
         State st = state(l);
         long index = Math.floorDiv(day(l), DAYS);
         if (index != st.lastSeason) { boolean first = st.lastSeason == Long.MIN_VALUE; st.lastSeason = index; st.setDirty(); if (!first) Disasters.roll(l, season(l)); }
-        if (l.getGameTime() % 100 == 0) sync(l, null);
+        if (l.getGameTime() % 100 == 0) { sync(l, null); Influences.expire(l); }
         boolean raining = l.isRaining();
         st.wetTicks = Math.max(0, Math.min(24000 * 3, st.wetTicks + (raining ? 1 : -2)));
         if (l.getGameTime() % 200 == 0) st.setDirty();
@@ -147,15 +150,31 @@ public final class Seasons {
         double p = progress(l), blend = Math.max(0, (p - .75) / .25);
         float off = Disasters.seasonOffset(l, (float) (OFFSET[s] * (1 - blend) + OFFSET[(s + 1) % 4] * blend));
         SeasonClock.serverOffset = off;
-        var msg = new SeasonSync(off, s, (float) p, Disasters.climate(l).ordinal());
-        if (only != null) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(only, msg);
-        else for (ServerPlayer pl : l.getServer().getPlayerList().getPlayers()) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(pl, msg);
+        int climate = Disasters.climate(l).ordinal();
+        int dayOf = (int) Math.floorMod(day(l), DAYS) + 1;
+        long left = climate == 0 ? 0 : state(l).climateEnd - elapsed(l);
+        int activity = (Disasters.QUAKES.isEmpty() ? 0 : 1) | (Disasters.VOLCANOES.isEmpty() ? 0 : 2);
+        for (ServerPlayer pl : only != null ? java.util.List.of(only) : l.getServer().getPlayerList().getPlayers()) {
+            var plate = Disasters.plate(l, pl.getBlockX(), pl.getBlockZ());
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(pl, new SeasonSync(off, s, (float) p, climate, dayOf, left,
+                plate.boundary().ordinal(), (int) plate.edge(), activity, influenceLine(l, pl.blockPosition())));
+        }
+    }
+
+    static String influenceLine(ServerLevel l, BlockPos p) {
+        var i = Influences.strongest(l, p);
+        if (i == null) return "";
+        String does = i.heat() < -.3f ? "holds the land cold" : i.heat() > .3f ? (i.wet() < -.3f ? "parches the land" : "warms the land") : i.wet() > .3f ? "brings rain" : i.wet() < -.3f ? "dries the land" : "stirs the air";
+        String s = Character.toUpperCase(i.label().charAt(0)) + i.label().substring(1) + " " + does + " here.";
+        return s.length() > 120 ? s.substring(0, 120) : s;
     }
 
     /** One sampled column: snow, ice, water and growth, all bounded to a block or two. */
     static void column(ServerLevel l, State st, BlockPos near, boolean raining) {
         if (!l.isLoaded(near)) return;
         BlockPos top = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, near);   // first air above the surface
+        float localWet = Influences.wet(l, top);
+        if (localWet > .3f) raining = true; else if (localWet < -.3f) raining = false;
         BlockPos ground = top.below();
         float t = temperature(l, top);
         boolean open = l.canSeeSky(top);
@@ -190,7 +209,7 @@ public final class Seasons {
 
     /** Long rain fills natural dips beside surface water; dry spells take back only what rain added. */
     static void hydrology(ServerLevel l, State st, BlockPos ground, boolean raining) {
-        if (raining && st.wetTicks > 6000 && st.flood.size() < 4096) {
+        if (raining && (st.wetTicks > 6000 || Influences.wet(l, ground) > .6f) && st.flood.size() < 4096) {
             BlockState g = l.getBlockState(ground);
             if (!(g.is(BlockTags.DIRT) || g.is(Blocks.GRASS_BLOCK) || g.is(Blocks.SAND) || g.is(Blocks.GRAVEL) || g.is(Blocks.MUD))) return;
             BlockPos dip = ground.above();

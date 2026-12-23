@@ -1,3 +1,33 @@
+# Dragons and powers shape the climate (Living World phase 2, roadmap item 4)
+
+Author: Claude.
+
+- **One shared system for local climate.** An influence covers a circle and makes it warmer or colder and wetter or drier. It lasts until its source stops renewing it. Overlapping influences add up within limits, so no one source simply overrides another, and removing one never disturbs the others or the season. Influences are saved with the world.
+- **Grown dragons shape the land they live in:**
+  - frost dragons hold winter around them, so snow builds and water freezes even in summer;
+  - fire dragons parch the land, with water drying up and grass fires;
+  - water and storm dragons bring rain and swell the rivers;
+  - wind dragons dry and chill the air.
+
+  The territory follows where the dragon lingers, sized by its growth (24 + 8 per stage blocks). It fades within two real hours after it leaves, and right away if it is killed.
+- **The seasonal rules respond locally.** A wet influence counts as rain, and a long one as flooding rain. A dry one counts as drought.
+- **The Codex World page tells you** when a dragon's territory or another influence is affecting where you stand.
+- **Operator testing:** `/disaster influence <cold|heat|wet|dry> <radius> <minutes>`, and `/disaster influence clear 4 1` to remove them all.
+- CI checks that a frost influence chills only its own area and that removing it restores the exact temperature.
+
+# Codex World page (roadmap item 3)
+
+Author: Claude.
+
+- **The Codex World page now reads the Living World:**
+  - the season and which real day of it you are on;
+  - how cold or hot it is where you stand;
+  - any climate event, with how long it has left;
+  - active earthquakes and eruptions;
+  - when the next season begins and what it may bring;
+  - the ground under you, including what kind of plate boundary it is and how far the nearest fault is.
+- The server now sends each player their own fault line along with the season.
+
 # Seasons you can see: winter snowfall, autumn leaves, scorched droughts (#22 follow-up)
 
 Author: Claude, for GOD/Noxys ("implement everything that is backlogged").
