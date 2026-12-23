@@ -124,7 +124,7 @@ public final class WhiteRoomScreen extends Screen {
                 + "Your Word is hidden. Your body does not decide your gift. You can change your choices before sealing. A reroll is spent immediately.";
             case 1 -> lineage < 0 ? "Choose a reflection.\n\nEach body brings a permanent trait and one active technique. All three can choose any memory."
                 : kind().name() + "\n\n" + kind().passive() + "\n" + technique(kind().innate()) + "\n\n" + kind().story();
-            case 2 -> power < 0 ? "Choose a gift.\n\nCompare your starting technique, cost and cooldown. Later techniques unlock with successful casts. Rerolling replaces every offer and changes your hidden Word."
+            case 2 -> power < 0 ? "Choose a gift.\n\nFour charges (ch). Use /campaign rest to recover. Risk grows with use. Later techniques unlock with successful casts. Rerolling replaces every offer and changes your hidden Word."
                 : data.names().get(power) + "\n" + data.descriptions().get(power);
             case 3 -> past < 0 ? "Which life do you remember?\n\nChoose your training and equipment. A scroll must be used before its skill can be assigned."
                 : kit(Creation.BACKGROUNDS.get(past));
