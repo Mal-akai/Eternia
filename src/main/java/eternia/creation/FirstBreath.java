@@ -61,4 +61,36 @@ public final class FirstBreath {
         }
         return null;
     }
+
+    /** Launch check (Claude): every body, answer and reward points at real abilities, seals round-trip, and the first lesson pays exactly once in any cast order. */
+    public static String selfTest() {
+        StringBuilder bad = new StringBuilder();
+        int seals = 0;
+        for (Kind k : KINDS) {
+            if (!eternia.progress.Abilities.ALL.containsKey("birth_" + k.id())) bad.append(" no birth_").append(k.id());
+            String reward = reward(k.id());
+            if (!eternia.progress.Abilities.ALL.containsKey(reward)) bad.append(" no reward ").append(reward);
+            for (int a = 0; a < k.answers().size(); a++) {
+                Answer ans = k.answers().get(a);
+                Seal s = decode(encode(k, a, "hearth_guard", 1), 1);
+                if (s == null || s.kind() != k || s.answer() != ans) bad.append(" seal ").append(k.id()).append(a);
+                else seals++;
+                if (decode(encode(k, a, "hearth_guard", 1), 0) != null) bad.append(" stale seal accepted ").append(k.id());
+                if (!eternia.progress.Abilities.ALL.containsKey(ans.scroll())) bad.append(" no lesson ").append(ans.scroll());
+            }
+            String[] casts = {"birth_" + k.id(), "gift_x", "lesson_x"};
+            int[][] orders = {{0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0}};
+            for (int[] o : orders) {
+                int m = 0, rewards = 0;
+                for (int step = 0; step < 5; step++) {
+                    int before = m;
+                    if (before == 7) continue;
+                    m = mark(m, k.id(), "gift_x", "lesson_x", casts[o[step % 3]]);
+                    if (m == 7 && before != 7) rewards++;
+                }
+                if (rewards != 1) bad.append(" lesson paid ").append(rewards).append("x for ").append(k.id());
+            }
+        }
+        return "first breath: " + KINDS.size() + " bodies, " + seals + " seals round-trip" + (bad.length() == 0 ? ", lesson pays once in all orders, all ids real" : " PROBLEMS:" + bad);
+    }
 }
