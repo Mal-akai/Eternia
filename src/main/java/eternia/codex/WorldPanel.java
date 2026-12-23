@@ -17,6 +17,8 @@ final class WorldPanel extends Screen {
         y = wrap(g, WorldInfo.here(), x, y, w, Codex.CREAM);
         String climate = WorldInfo.climate();
         if (!climate.isEmpty()) { y += 4; y = wrap(g, climate, x, y, w, 0xffe0a050); }
+        String inf = WorldInfo.influence();
+        if (!inf.isEmpty()) { y += 4; y = wrap(g, inf, x, y, w, 0xff9fd0ff); }
         String act = WorldInfo.activity();
         if (!act.isEmpty()) { y += 4; y = wrap(g, act, x, y, w, 0xffff7040); }
         y += 8;

@@ -43,6 +43,8 @@ public final class WorldInfo {
         return feel + " here.";
     }
 
+    public static String influence() { return SeasonClock.clientInfluence; }
+
     public static String ground() {
         int f = SeasonClock.clientFault, edge = SeasonClock.clientFaultEdge;
         return switch (f) {

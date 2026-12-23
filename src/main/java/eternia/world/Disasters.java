@@ -144,6 +144,7 @@ public final class Disasters {
     /** Per sampled column (from Seasons): drought dries shallow natural water, and dry heat sparks grass fires. */
     static boolean column(ServerLevel l, Seasons.State st, BlockPos top, BlockPos ground, boolean open) {
         Climate c = climate(l);
+        if (c == Climate.NONE && Influences.wet(l, top) < -.3f) c = Climate.DROUGHT;   // a local dry influence acts like drought
         BlockState under = l.getBlockState(ground);
         if (c == Climate.DROUGHT || c == Climate.HEATWAVE) {
             if (open && under.is(Blocks.WATER) && under.getFluidState().isSource() && l.getBlockState(top).isAir()
@@ -409,6 +410,19 @@ public final class Disasters {
             .then(literal("climate").requires(op).then(argument("event", com.mojang.brigadier.arguments.StringArgumentType.word())
                 .suggests((c, b) -> { for (Climate k : Climate.values()) b.suggest(k.name().toLowerCase()); return b.buildFuture(); })
                 .executes(c -> { begin(c.getSource().getLevel().getServer().overworld(), Climate.valueOf(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "event").toUpperCase())); return 1; })))
+            .then(literal("influence").requires(op).then(argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word())
+                .suggests((c, b) -> { for (String k : new String[]{"cold", "heat", "wet", "dry", "clear"}) b.suggest(k); return b.buildFuture(); })
+                .then(argument("radius", com.mojang.brigadier.arguments.IntegerArgumentType.integer(4, 256))
+                .then(argument("minutes", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 100000)).executes(c -> {
+                    var p = c.getSource().getPlayerOrException();
+                    ServerLevel l = p.level().getServer().overworld();
+                    String kind = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "kind");
+                    String key = "admin:" + p.getBlockX() / 16 + ":" + p.getBlockZ() / 16;
+                    if (kind.equals("clear")) { Influences.list(l).clear(); Seasons.state(l).setDirty(); c.getSource().sendSuccess(() -> Component.literal("All influences cleared."), true); return 1; }
+                    float h = kind.equals("cold") ? -1.2f : kind.equals("heat") ? .9f : 0, w = kind.equals("wet") ? .8f : kind.equals("dry") ? -.8f : 0;
+                    Influences.sustain(l, key, "a " + kind + " working", p.blockPosition(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "radius"), h, w,
+                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "minutes") * 60_000L);
+                    c.getSource().sendSuccess(() -> Component.literal("Influence placed: " + kind), true); return 1; })))))
             .then(literal("stop").requires(op).executes(c -> {
                 ServerLevel l = c.getSource().getLevel().getServer().overworld();
                 QUAKES.clear(); for (Volcano v : VOLCANOES) v.ticks = ERUPT; begin(l, Climate.NONE);
@@ -439,6 +453,14 @@ public final class Disasters {
         int ran = 0;
         while (!QUAKES.isEmpty() && ran < 1000) { quakeTick(l); ran++; }
         b.append(" magnitude 2 quake ran ").append(ran).append(" ticks and ended ").append(QUAKES.isEmpty());
+        // A frost influence here makes this spot colder, and removing it restores the temperature exactly.
+        float before = Seasons.temperature(l, p.blockPosition());
+        Influences.sustain(l, "test:frost", "a test frost", p.blockPosition(), 32, -1.2f, .3f, 60_000);
+        float during = Seasons.temperature(l, p.blockPosition()), wet = Influences.wet(l, p.blockPosition());
+        float far = Influences.heat(l, p.blockPosition().offset(200, 0, 0));
+        Influences.remove(l, "test:frost");
+        float after = Seasons.temperature(l, p.blockPosition());
+        b.append(String.format("; influence %.2f -> %.2f (wet %.2f, 200 blocks away %.2f) -> %.2f", before, during, wet, far, after));
         return b.toString();
     }
 }

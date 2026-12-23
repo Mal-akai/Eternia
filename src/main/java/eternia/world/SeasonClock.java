@@ -22,6 +22,7 @@ public final class SeasonClock {
     /** For the Codex World page: day of the season, time left on a climate event, the fault under the player, activity bits. */
     public static volatile int clientDay = 1, clientFault = 0, clientFaultEdge = 9999, clientActivity = 0;
     public static volatile long clientClimateLeft = 0;
+    public static volatile String clientInfluence = "";
 
     public static float offset(Biome b) {
         if (SERVER.contains(b)) return serverOffset;

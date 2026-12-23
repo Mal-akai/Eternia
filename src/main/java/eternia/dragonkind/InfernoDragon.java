@@ -1503,6 +1503,30 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             habit=HABITS[Math.floorMod(tickCount/100+getId(),HABITS.length)];
         }
     }
+    /**
+     * A grown dragon shapes the climate where it lives (#22 phase 2): frost dragons hold winter around them, fire dragons
+     * parch the land, water and storm dragons bring rain. The territory follows where the dragon lingers and fades within
+     * two real hours once it leaves or dies. Hatchlings and juveniles don't (yet) bend the weather.
+     */
+    private void climate(){
+        if(age<2||!(level() instanceof ServerLevel sl)||sl.dimension()!=net.minecraft.world.level.Level.OVERWORLD)return;
+        float heat=0,wet=0;String what=null;
+        switch(TaoAffinity.of(this)){
+            case ICE->{heat=-1.1f;wet=.25f;what="frost";}
+            case FIRE->{heat=.8f;wet=-.6f;what="fire";}
+            case WATER->{wet=.7f;what="water";}
+            case LIGHTNING,THUNDER->{wet=.5f;what="storm";}
+            case AIR->{wet=-.2f;heat=-.2f;what="wind";}
+            default->{}
+        }
+        if(what==null)return;
+        var at=new net.minecraft.core.BlockPos(blockPosition().getX()>>4<<4,blockPosition().getY(),blockPosition().getZ()>>4<<4);
+        eternia.world.Influences.sustain(sl,"dragon:"+getUUID(),"a "+what+" dragon's territory",at,24+age*8,heat,wet,2L*3600*1000);
+    }
+    @Override public void remove(RemovalReason reason){
+        if(level() instanceof ServerLevel sl&&reason==RemovalReason.KILLED)eternia.world.Influences.remove(sl,"dragon:"+getUUID());
+        super.remove(reason);
+    }
     /** A broken wing: no powered flight, hover or launch; a falling dragon glides down instead of dropping. */
     private void grounding(){
         if(!wounds.grounded())return;
@@ -1518,6 +1542,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             grounding();
             if(wounds.stagger>0){wounds.stagger--;navigation.stop();setDeltaMovement(getDeltaMovement().multiply(.4,1,.4));}
             if(tickCount%20==0)wounds.recover(anatomy(),tickCount,onGround(),getTarget()==null&&tickCount-lastBlow>eternia.combat.Anatomy.RECOVERY_DELAY);
+            if(tickCount%200==0)climate();
         }
         if(!level().isClientSide())terrain();
         if(!level().isClientSide())grounding();
