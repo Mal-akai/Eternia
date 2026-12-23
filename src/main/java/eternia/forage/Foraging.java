@@ -156,7 +156,6 @@ public final class Foraging {
         long now = level.getGameTime();
         if (now - s.last < 3) return -2;
         s.last = now;
-        p.swing(InteractionHand.MAIN_HAND);
         if (!plantStillThere(level, s)) { end(p, s, false); return -2; }
         Vec3 eye = p.getEyePosition(), look = p.getViewVector(1f);
         int best = -1; double bestD = PICK_RADIUS;
