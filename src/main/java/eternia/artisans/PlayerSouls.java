@@ -37,5 +37,12 @@ public final class PlayerSouls {
         return out;
     }
 
+    /** The player's resistance tier against cold (or fire), 0 to 5; 5 when it is fully granted. */
+    public static int resistance(ServerPlayer p, boolean cold) {
+        var d = Meditation.journal(p);
+        Resistance r = cold ? Resistance.COLD : Resistance.FIRE;
+        return r.granted(d) ? 5 : Resistance.tier(r.exposure(d));
+    }
+
     public static void tell(ServerPlayer p, String message) { Artisans.tell(p, message); }
 }

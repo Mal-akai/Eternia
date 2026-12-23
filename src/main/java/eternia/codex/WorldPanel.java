@@ -19,6 +19,10 @@ final class WorldPanel extends Screen {
         if (!climate.isEmpty()) { y += 4; y = wrap(g, climate, x, y, w, 0xffe0a050); }
         String inf = WorldInfo.influence();
         if (!inf.isEmpty()) { y += 4; y = wrap(g, inf, x, y, w, 0xff9fd0ff); }
+        String exp = WorldInfo.exposure();
+        if (!exp.isEmpty()) { y += 4; y = wrap(g, exp, x, y, w, exp.contains("protected") ? 0xffc8c0a8 : 0xffffb070); }
+        int ex = WorldInfo.exhaustion();
+        if (ex > 0) { y += 4; y = wrap(g, "Exhaustion " + ex + " of 6: " + ex * 6 + "% slower and " + ex * 4 + "% weaker. A full night's sleep removes one level.", x, y, w, 0xffff9070); }
         String act = WorldInfo.activity();
         if (!act.isEmpty()) { y += 4; y = wrap(g, act, x, y, w, 0xffff7040); }
         y += 8;

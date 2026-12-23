@@ -23,6 +23,7 @@ public final class SeasonClock {
     public static volatile int clientDay = 1, clientFault = 0, clientFaultEdge = 9999, clientActivity = 0;
     public static volatile long clientClimateLeft = 0;
     public static volatile String clientInfluence = "";
+    public static volatile int clientBody = 0;
 
     public static float offset(Biome b) {
         if (SERVER.contains(b)) return serverOffset;
