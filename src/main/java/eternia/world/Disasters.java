@@ -194,7 +194,7 @@ public final class Disasters {
         double edge = (d2 - d1) / 2;
         long pair = hash(Math.min(id1, id2), Math.max(id1, id2), seed);
         Boundary kind = switch ((int) Math.floorMod(pair, 3)) { case 0 -> Boundary.COLLIDING; case 1 -> Boundary.SPREADING; default -> Boundary.SLIDING; };
-        return new Plate((int) id1, edge, edge < 96 ? kind : Boundary.NONE);
+        return new Plate((int) id1, edge, edge < 40 ? kind : Boundary.NONE);
     }
 
     // ---- earthquakes -------------------------------------------------------------------------------------------
