@@ -40,22 +40,28 @@ public class SpellFx extends Entity {
     static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(SpellFx.class, EntityDataSerializers.INT);
     static final EntityDataAccessor<Integer> LIFE = SynchedEntityData.defineId(SpellFx.class, EntityDataSerializers.INT);
     static final EntityDataAccessor<Float> SIZE = SynchedEntityData.defineId(SpellFx.class, EntityDataSerializers.FLOAT);
+    /** The element (Vfx.Theme ordinal) whose signature the effect draws, e.g. its barrier; -1 = none. */
+    static final EntityDataAccessor<Integer> STYLE = SynchedEntityData.defineId(SpellFx.class, EntityDataSerializers.INT);
     static final EntityDataAccessor<Float> LENGTH = SynchedEntityData.defineId(SpellFx.class, EntityDataSerializers.FLOAT);
 
     public SpellFx(EntityType<? extends SpellFx> type, Level level) { super(type, level); noPhysics = true; setNoGravity(true); }
 
     public static void register(IEventBus bus) { ENTITIES.register(bus); }
 
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { b.define(KIND, 0); b.define(COLOR, 0xffffffff); b.define(LIFE, 20); b.define(SIZE, 1f); b.define(LENGTH, 0f); }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { b.define(KIND, 0); b.define(COLOR, 0xffffffff); b.define(LIFE, 20); b.define(SIZE, 1f); b.define(LENGTH, 0f); b.define(STYLE, -1); }
 
     public int kind() { return entityData.get(KIND); }
     public int color() { return entityData.get(COLOR); }
     public int life() { return entityData.get(LIFE); }
     public float size() { return entityData.get(SIZE); }
     public float length() { return entityData.get(LENGTH); }
+    public int style() { return entityData.get(STYLE); }
 
     /** Spawns one effect. {@code dir} (may be null) aims beams; {@code length} is the beam length. */
     public static void spawn(ServerLevel level, Vec3 at, int kind, int rgb, float size, int life, Vec3 dir, float length) {
+        spawn(level, at, kind, rgb, size, life, dir, length, -1);
+    }
+    public static void spawn(ServerLevel level, Vec3 at, int kind, int rgb, float size, int life, Vec3 dir, float length, int style) {
         var fx = new SpellFx(TYPE.get(), level);
         fx.setPos(at.x, at.y, at.z);
         fx.entityData.set(KIND, kind);
@@ -63,6 +69,7 @@ public class SpellFx extends Entity {
         fx.entityData.set(SIZE, size);
         fx.entityData.set(LIFE, life);
         fx.entityData.set(LENGTH, length);
+        fx.entityData.set(STYLE, style);
         if (dir != null && dir.lengthSqr() > 1e-6) {
             Vec3 d = dir.normalize();
             fx.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));

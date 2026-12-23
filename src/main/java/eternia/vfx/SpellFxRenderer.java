@@ -19,14 +19,25 @@ import net.minecraft.resources.Identifier;
  */
 public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.State> {
     static final Identifier CIRCLE = tex("magic_circle"), INNER = tex("magic_circle_inner"), GLOW = tex("glow"), RING = tex("ring"),
-        BEAM = tex("beam"), STAR = tex("star"), SHELL = tex("shell"),
+        BEAM = tex("beam"), STAR = tex("star"),
         SPARKLE_TEX = tex("sparkle"), SKY = tex("sanctum_sky"), MIRROR = tex("sanctum_mirror"),
         WSKY = tex("white_sky"), WMIRROR = tex("white_mirror"), WRING = tex("white_ring");
+    /** Each element's own barrier surface (universal effect rules): fire walls, ice facets, stone plates, sculk pulses... */
+    private static final java.util.Map<String, Identifier> BARRIERS = new java.util.HashMap<>();
+    static Identifier barrier(int style) {
+        var all = eternia.power.Vfx.Theme.values();
+        String n = style >= 0 && style < all.length ? all[style].barrier : "physical";
+        return BARRIERS.computeIfAbsent(n, k -> tex("barrier_" + k));
+    }
+    static eternia.power.Vfx.Theme theme(int style) {
+        var all = eternia.power.Vfx.Theme.values();
+        return style >= 0 && style < all.length ? all[style] : eternia.power.Vfx.Theme.PHYSICAL;
+    }
     static Identifier tex(String n) { return Identifier.fromNamespaceAndPath("eternia", "textures/fx/" + n + ".png"); }
     static final int LIGHT = 0xF000F0;
 
     public static class State extends EntityRenderState {
-        int kind, color, life; float size, length, t, yaw, pitch, face, ex, ey, ez; boolean hidden;
+        int kind, color, life, style = -1; float size, length, t, yaw, pitch, face, ex, ey, ez; boolean hidden;
     }
 
     public SpellFxRenderer(EntityRendererProvider.Context ctx) { super(ctx); }
@@ -37,7 +48,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
 
     @Override public void extractRenderState(SpellFx e, State s, float partial) {
         super.extractRenderState(e, s, partial);
-        s.kind = e.kind(); s.color = e.color(); s.life = Math.max(1, e.life()); s.size = e.size(); s.length = e.length();
+        s.kind = e.kind(); s.color = e.color(); s.life = Math.max(1, e.life()); s.size = e.size(); s.length = e.length(); s.style = e.style();
         s.t = e.tickCount + partial; s.yaw = e.getYRot(); s.pitch = e.getXRot();
         // Scenery pieces are unique: if a second copy exists on the same spot, only the oldest is drawn.
         s.hidden = false;
@@ -71,12 +82,12 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
             }
             case SpellFx.SPHERE -> {
                 float r = s.size * ease(Math.min(1f, s.t / 6f));
-                sphere(out, pose, SHELL, r, rgb, alpha * 0.9f, s.t);
+                sphere(out, pose, s.style >= 0 ? barrier(s.style) : GLOW, r, rgb, alpha * 0.9f, s.t);
                 sphere(out, pose, GLOW, r * 0.7f, 0xffffff, alpha * 0.6f, -s.t);
             }
             case SpellFx.DOME -> {
                 float r = s.size * ease(f);
-                sphere(out, pose, SHELL, r, rgb, alpha * 0.55f, s.t * 0.5f);
+                sphere(out, pose, s.style >= 0 ? barrier(s.style) : GLOW, r, rgb, alpha * 0.55f, s.t * 0.5f);
             }
             case SpellFx.RING -> {
                 pose.translate(0, 0.1, 0);
@@ -356,7 +367,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
             if(t<15){
                 float u=Math.min(1,t/14f),height=18f*(1-u);
                 pose.pushPose();pose.translate(-7*(1-u),height,3*(1-u));
-                sphere(out,pose,SHELL,Math.min(1.5f,radius*.4f),rgb,alpha,t);
+                sphere(out,pose,s.style>=0?barrier(s.style):GLOW,Math.min(1.5f,radius*.4f),rgb,alpha,t);
                 sphere(out,pose,GLOW,Math.min(2,radius*.5f),rgb,alpha*.8f,-t);pose.popPose();
                 out.submitCustomGeometry(pose,RenderTypes.eyes(BEAM),(p,b)->{
                     segment(b,p,-7*(1-u),height,3*(1-u),-7*(1-u)-2.2f,height+5.5f,3*(1-u)+1f,.5f,argb(rgb,alpha),argb(rgb,0));
@@ -428,7 +439,14 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
         }
         if(s.kind==SpellFx.WARD){
             // Protective curved ribs with breathing space. No runes or magic circle on the ward itself.
-            pose.pushPose();pose.translate(0,1,0);sphere(out,pose,SHELL,size,rgb,alpha*.24f,t*.15f);pose.popPose();
+            // No shared hex grid: every element has its own surface and motion.
+            var th=theme(s.style);
+            float spin=switch(th){case WIND->t*.9f;case GRAVITY,SPACE->t*.35f;case WATER->t*.25f;case EARTH,ICE->0f;default->t*.12f;};
+            pose.pushPose();pose.translate(0,1,0);
+            sphere(out,pose,barrier(s.style),size,rgb,alpha*(th==eternia.power.Vfx.Theme.DARK?.55f:.32f),spin);
+            if(th==eternia.power.Vfx.Theme.FIRE||th==eternia.power.Vfx.Theme.LIGHT)
+                sphere(out,pose,GLOW,size*1.04f,th.glow,alpha*.12f,0);
+            pose.popPose();
         }
         if(s.kind==SpellFx.MARK){
             pose.rotate(Axis.YP,(float)Math.toRadians(s.face));
@@ -448,11 +466,24 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                 int c=argb(rgb,alpha*.8f),bright=argb(0xffffff,alpha*.66f);
                 switch(s.kind){
                     case SpellFx.WARD -> {
-                        for(int j=0;j<12;j++){
-                            double b0=Math.PI*j/12,b1=Math.PI*(j+1)/12;
-                            float r0=(float)Math.sin(b0)*size,r1=(float)Math.sin(b1)*size;
-                            segment(b,p,(float)Math.cos(a)*r0,1+(float)Math.cos(b0)*size,(float)Math.sin(a)*r0,
-                                (float)Math.cos(a)*r1,1+(float)Math.cos(b1)*size,(float)Math.sin(a)*r1,.026f,c,bright);
+                        // The element's own accent around the barrier's base; the shell itself is its texture.
+                        var th=theme(s.style);
+                        int glow=argb(th.glow,alpha*.7f);
+                        float bx=(float)Math.cos(a)*size*.92f,bz=(float)Math.sin(a)*size*.92f;
+                        switch(th){
+                            case FIRE -> { float y=.5f+(float)Math.abs(Math.sin(t*.4+i))*.9f;
+                                segment(b,p,bx,.05f,bz,bx+(float)Math.sin(t*.3+i)*.15f,y,bz,.16f,c,argb(th.glow,0)); }
+                            case ICE -> jewel(b,p,bx,.1f,bz,.13f,.45f+(i%3)*.25f,c,glow);
+                            case EARTH -> jewel(b,p,bx,.05f,bz,.22f,.3f+(i%2)*.2f,c,glow);
+                            case LIGHTNING -> { float y0=.2f+(i%3)*.5f;
+                                double a2=a+.4;float cx=(float)Math.cos(a2)*size*.95f,cz=(float)Math.sin(a2)*size*.95f;
+                                if(((int)(t/2)+i)%3==0)segment(b,p,bx,1+y0,bz,cx,1.25f+y0*.8f,cz,.03f,glow,c); }
+                            case WIND -> { double a2=a+t*.2;
+                                segment(b,p,(float)Math.cos(a2)*size,.3f+i*.2f,(float)Math.sin(a2)*size,(float)Math.cos(a2+.5)*size,.45f+i*.2f,(float)Math.sin(a2+.5)*size,.03f,argb(th.core,0),glow); }
+                            case HEALING -> { float y=((f+i*.137f)%1f)*2.2f; jewel(b,p,bx*.8f,y,bz*.8f,.06f,.12f,c,glow); }
+                            case POISON, ACID -> { float y=1.6f-((f*1.5f+i*.21f)%1f)*1.6f;
+                                jewel(b,p,bx,y,bz,.05f,.12f,c,glow); }
+                            default -> {}
                         }
                     }
                     case SpellFx.BIND -> {

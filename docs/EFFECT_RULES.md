@@ -1,0 +1,67 @@
+# Universal effect rules
+
+GOD/Noxys, 22 Dec 2026: "every effect is realistic and lore accurate". An effect never chooses its own colour or look. It takes them from its element. Code: `eternia.power.Vfx.Theme` (the signatures) and `Vfx.resolve` (which element a power really shows). Barrier surfaces: `tools/generate_barriers.py`.
+
+When canon is silent, default to what Dungeons & Dragons does (GOD, 22 Dec), because most systems had to adapt to it.
+
+## Colours
+
+| Element | Colour | Status | Look and barrier |
+|---|---|---|---|
+| Poison | dark purple | **canon** | mist and bubbles |
+| Gravity | light purple | **canon** | wells that bend the surface into rings. A pushing and pulling force. |
+| Space | deep navy, starlight edges | **canon** (confirmed 22 Dec) | stars over a faint nebula. **Canon:** Space is above Gravity. |
+| Lightning | shifts with heat: purple (cold), blue, yellow, white (hottest) | **canon** | branching arc cage |
+| Thunder | (shown as Sound) | **canon:** thunder is sound | sculk pulse rings |
+| Sound | sculk teal like the Warden (or white) | **canon** | pulse rings |
+| Acid | acid green | **canon** | corrosive film with drips |
+| Psychic | pink | **canon** | interference rings |
+| Healing | very light green | **canon** | soft rising motes |
+| Physical | grey | **canon** | faint plain shell, no element |
+| Light | white-gold | **canon** (confirmed 22 Dec) | woven lattice of light |
+| Darkness | black smoke, pale grey edges | **canon** (confirmed 22 Dec) | drifting smoke and void. Never violet (violet means Poison or Gravity). |
+| Fire | shifts with heat: orange, then blue, then white | **canon** (confirmed 22 Dec) | tongues licking upward |
+| Air | pale silver-white | **canon** (confirmed 22 Dec) | wrapping streaks |
+| Earth | brown, amber | **canon** (confirmed 22 Dec) | stone plates split by dark seams |
+| Water | deep blue | **canon** (confirmed 22 Dec) | caustic light |
+| Ice | pale cyan | **canon** (confirmed 22 Dec) | faceted crystal |
+
+## Tao is an energy, not a colour
+
+Tao is a superior energy that comes in many colours. A Tao effect is drawn in the caster's affinity (a Fire Tao user's Tao is fire, and so on). Tier chart (canon, highest first):
+
+- Xth Energy (6th Dimensional Energy)
+- Nth Energy (Absolute Light = positive, Absolute Darkness = negative)
+- Abel's Commandments (Prismagika Blessings with Tao)
+- Tao Energy (Primordial Light / Primordial Darkness)
+- Tao (Garden)
+- Tao (Sub Elements)
+- Tao (Light/Darkness)
+- Tao (5 elements)
+- Quantum Energy (Binary)
+- Divine Light / Demonic Darkness
+- Creation/Destruction magic
+- "Pure" Magic
+- Light/Dark magic
+- Elemental magic
+- No magic
+
+The energy tiers do not have their own visuals yet.
+
+## How an effect's element is decided
+
+1. Physical skills are grey.
+2. Healing is always healing green, whatever its element label.
+3. The power's own name and description refine a rough label:
+   - poison, acid, psychic, gravity and space words pick those elements;
+   - thunder, roar, boom and sonic are Sound.
+4. The old "Nature" label becomes Earth.
+5. Tao takes the caster's affinity.
+6. **Heat shift** (GOD/Noxys, 22 Dec): fire and lightning change colour with how hot they burn. Fire goes orange, then blue, then white. Lightning goes purple when cold, then blue, yellow, and white at its hottest.
+   - Heat comes from the power's rarity. A power's own words nudge it: "frost lightning" runs cold, "white flame" or "plasma" runs hot.
+   - The colours step from stage to stage rather than blending.
+   - Provisional stage thresholds:
+     - Fire: Common–Epic orange, Legendary–Ultimate blue, Divine and up white.
+     - Lightning: Common–Uncommon purple, Rare–Epic blue, Legendary–Ultimate yellow, Divine and up white.
+     - Ordinary unranked lightning is blue.
+7. Only The One's authored legendary scenes keep their hand-picked colours.

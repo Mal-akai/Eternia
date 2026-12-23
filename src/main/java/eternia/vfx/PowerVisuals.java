@@ -25,7 +25,7 @@ public final class PowerVisuals {
     private static JsonObject entries;
     private static final Map<ServerPlayer, Long> RENDERED = new WeakHashMap<>(), LAST_PREVIEW = new WeakHashMap<>();
     public record Frame(ServerLevel level, Vec3 origin, Vec3 eye, Vec3 look, Vec3 focus, List<Vec3> targets,
-                        String motif, String shape, int color, boolean spell, float range, float radius) {}
+                        String motif, String shape, int color, boolean spell, float range, float radius, int style) {}
 
     private static JsonObject entries() {
         if (entries == null) {
@@ -68,13 +68,13 @@ public final class PowerVisuals {
             focus=target==null?p.level().clip(new ClipContext(eye,eye.add(look.scale(range)),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p)).getLocation():
                 shape.equals("aimed_area")?target.position():target.getBoundingBox().getCenter();
         }
-        int rgb=Vfx.color(Vfx.Theme.valueOf(string(r,"theme","TAO").toUpperCase(Locale.ROOT)));
-        if(r.has("color"))try{rgb=Integer.parseInt(r.get("color").getAsString().substring(1),16);}catch(Exception ignored){}
         String classification=string(r,"visualClass","ABILITY");
-        if(classification.equals("PHYSICAL"))rgb=0xe8e8e8;
+        Vfx.Theme theme=Vfx.resolve(classification.equals("PHYSICAL")?Vfx.Theme.PHYSICAL:Vfx.Theme.valueOf(string(r,"theme","TAO").toUpperCase(Locale.ROOT)),
+            id.replace('_',' '),motif,id,p);
+        int rgb=override(id,r,Vfx.shade(theme,Vfx.heat(id,id.replace('_',' '))));
         List<Vec3> points=target==null?List.of(origin.add(0,1,0)):List.of(target.getBoundingBox().getCenter());
         if(motif.equals("CHAIN")) points=List.of(origin.add(look.scale(3)).add(0,1,0),origin.add(look.scale(5)).add(1,1,0),origin.add(look.scale(7)).add(-1,1,0));
-        play(p,new Frame((ServerLevel)p.level(),origin,eye,look,focus,points,motif,shape,rgb,classification.equals("SPELL"),Math.min(64,range),Math.min(48,radius)));
+        play(p,new Frame((ServerLevel)p.level(),origin,eye,look,focus,points,motif,shape,rgb,classification.equals("SPELL"),Math.min(64,range),Math.min(48,radius),theme.ordinal()));
         consume(p);LAST_PREVIEW.put(p,now);return 1;
     }
     /** Used once by the enclosing Ability/Word dispatcher to suppress its old generic fallback. */
@@ -89,16 +89,20 @@ public final class PowerVisuals {
         Vfx.Theme theme=Vfx.Theme.valueOf(string(data,"theme","TAO").toUpperCase(Locale.ROOT));
         String classification=string(recipe,"visualClass",key.startsWith("spell_")?"SPELL":physical?"PHYSICAL":"ABILITY");
         boolean spell=classification.equals("SPELL");
-        int color=Vfx.color(theme);
-        if (recipe!=null && recipe.has("color")) {
-            try { color=Integer.parseInt(recipe.get("color").getAsString().substring(1),16); } catch(Exception ignored) {}
-        }
-        if (!spell && (physical || classification.equals("PHYSICAL") || theme==Vfx.Theme.PHYSICAL)) color=0xe8e8e8;
         String motif=string(recipe,"motif",infer(data, shape, theme, physical));
+        if (!spell && (physical || classification.equals("PHYSICAL"))) theme=Vfx.Theme.PHYSICAL;
+        theme=Vfx.resolve(theme,key.replace('_',' ')+" "+string(data,"name","")+" "+string(data,"desc",""),motif,key,p);
+        int color=override(key,recipe,Vfx.shade(theme,Vfx.heat(key,key.replace('_',' ')+" "+string(data,"name","")+" "+string(data,"desc",""))));
         Vec3 center = focus==null ? p.position() : shape.equals("aimed_area") ? focus.position() : focus.getBoundingBox().getCenter();
         return new Frame((ServerLevel)p.level(),p.position(),p.getEyePosition().add(0,-.28,0),p.getLookAngle(),center,
             targets.stream().limit(8).map(e->e.getBoundingBox().getCenter()).toList(),motif,shape,color,spell,
-            (float)Math.clamp(range,0,64),(float)Math.clamp(radius,0,48));
+            (float)Math.clamp(range,0,64),(float)Math.clamp(radius,0,48),theme.ordinal());
+    }
+    /** Only The One's authored legendary scenes keep a hand-picked colour; everything else follows its element. */
+    private static int override(String id,JsonObject recipe,int color){
+        if(id!=null&&id.startsWith("legend_")&&recipe!=null&&recipe.has("color"))
+            try{return Integer.parseInt(recipe.get("color").getAsString().substring(1),16);}catch(Exception ignored){}
+        return color;
     }
 
     // Newly added packages can render accurately before an explicit visual authoring pass.
@@ -155,7 +159,8 @@ public final class PowerVisuals {
             LivingEntity target=Vfx.aimed(p,h.range());
             at=target==null?p.level().clip(new ClipContext(eye,eye.add(p.getLookAngle().scale(h.range())),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p)).getLocation():target.getBoundingBox().getCenter();
         }
-        return new Frame((ServerLevel)p.level(),p.position(),eye,p.getLookAngle(),at,List.of(),h.motif(),h.shape(),Vfx.color(h.theme()),h.spell(),(float)h.range(),(float)h.radius());
+        Vfx.Theme theme=Vfx.resolve(h.theme(),id.replace('_',' '),h.motif(),id,p);
+        return new Frame((ServerLevel)p.level(),p.position(),eye,p.getLookAngle(),at,List.of(),h.motif(),h.shape(),Vfx.shade(theme,Vfx.heat(id,id.replace('_',' '))),h.spell(),(float)h.range(),(float)h.radius(),theme.ordinal());
     }
 
     public static void play(ServerPlayer p, Frame f) {
@@ -239,6 +244,6 @@ public final class PowerVisuals {
         fx(f,start,kind,width,life,dir,(float)Math.min(64,dir.length()));
     }
     private static void fx(Frame f,Vec3 at,int kind,float size,int life,Vec3 direction,float length){
-        SpellFx.spawn(f.level(),at,kind,f.color(),size,life,direction,length);
+        SpellFx.spawn(f.level(),at,kind,f.color(),size,life,direction,length,f.style());
     }
 }

@@ -267,7 +267,7 @@ public final class Progress {
         if (!attack || target.equals("self") || target.equals("allies")) return;
         int strength = a.cost() >= 60 ? 3 : a.cost() >= 28 ? 2 : 1;
         var at = aimed != null ? aimed.position() : p.position();
-        eternia.vfx.ImpactFrame.play(p, at, strength, a.fuel() == Ability.Fuel.STAMINA ? 0xffffff : eternia.power.Vfx.color(eternia.power.Vfx.theme(a.id() + " " + a.name(), "")));
+        eternia.vfx.ImpactFrame.play(p, at, strength, a.fuel() == Ability.Fuel.STAMINA ? eternia.power.Vfx.Theme.PHYSICAL.shown() : eternia.power.Vfx.shade(eternia.power.Vfx.resolve(eternia.power.Vfx.theme(a.id() + " " + a.name(), ""), a.id().replace('_', ' ') + " " + a.name(), "", a.id(), p), eternia.power.Vfx.heat(a.id(), a.name())));
     }
 
     /** Big themed cast effects (#49; Noxys wants them flashy). A gift takes the look of its Word's element. */
@@ -281,6 +281,7 @@ public final class Progress {
         }
         var data = Abilities.DATA_SKILLS.get(a.id());
         var theme = a.fuel() == Ability.Fuel.STAMINA ? eternia.power.Vfx.Theme.PHYSICAL : data != null && data.has("theme") ? eternia.power.Vfx.Theme.valueOf(data.get("theme").getAsString().toUpperCase(java.util.Locale.ROOT)) : eternia.power.Vfx.theme(a.id() + " " + a.name(), affinity);
+        if (theme != eternia.power.Vfx.Theme.PHYSICAL) theme = eternia.power.Vfx.resolve(theme, a.id().replace('_', ' ') + " " + a.name() + " " + affinity, "", a.id(), p);
         double power = a.fuel() == Ability.Fuel.TAO ? 1.5 + eternia.life.Souls.of(p).capacity() / 2000.0 : 1.3;
         boolean spell = a.id().startsWith("spell_") || a.id().equals("ember_dart") || a.id().equals("frost_guard");
         if (eternia.power.Vfx.aimed(p, 24) != null) {
