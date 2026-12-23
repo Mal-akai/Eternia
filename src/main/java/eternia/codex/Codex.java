@@ -70,7 +70,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
             case SOUL -> new SoulPanel();
             case BESTIARY -> new BestiaryPanel();
             case GUIDE -> new GuidePanel();
-            case WORLD -> new NoticePanel("World", "Realms, dungeons and keys will appear here.");
+            case WORLD -> new WorldPanel();
             default -> new NoticePanel("Character", "Gathering your soul's record…");
         };
         return panels[i];

@@ -17,6 +17,8 @@ final class SeasonClient {
             .filter(h -> h.is(BiomeTags.IS_OVERWORLD)).forEach(h -> SeasonClock.CLIENT.add(h.value()));
         SeasonClock.clientOffset = s.offset();
         SeasonClock.clientSeason = s.season(); SeasonClock.clientProgress = s.progress(); SeasonClock.clientClimate = s.climate();
+        SeasonClock.clientDay = s.day(); SeasonClock.clientClimateLeft = s.climateLeftMs(); SeasonClock.clientFault = s.fault();
+        SeasonClock.clientFaultEdge = s.faultEdge(); SeasonClock.clientActivity = s.activity();
         // Repaint chunk colours when the season, the climate event or a third of the season changes, not every sync.
         int stage = (int) (s.progress() * 3);
         if (s.season() != lastSeason || s.climate() != lastClimate || stage != lastStage) {

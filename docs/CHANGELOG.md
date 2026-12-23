@@ -1,3 +1,16 @@
+# Codex World page (roadmap item 3)
+
+Author: Claude.
+
+- **The Codex World page now reads the Living World:**
+  - the season and which real day of it you are on;
+  - how cold or hot it is where you stand;
+  - any climate event, with how long it has left;
+  - active earthquakes and eruptions;
+  - when the next season begins and what it may bring;
+  - the ground under you, including what kind of plate boundary it is and how far the nearest fault is.
+- The server now sends each player their own fault line along with the season.
+
 # Seasons you can see: winter snowfall, autumn leaves, scorched droughts (#22 follow-up)
 
 Author: Claude, for GOD/Noxys ("implement everything that is backlogged").

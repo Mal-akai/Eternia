@@ -147,9 +147,15 @@ public final class Seasons {
         double p = progress(l), blend = Math.max(0, (p - .75) / .25);
         float off = Disasters.seasonOffset(l, (float) (OFFSET[s] * (1 - blend) + OFFSET[(s + 1) % 4] * blend));
         SeasonClock.serverOffset = off;
-        var msg = new SeasonSync(off, s, (float) p, Disasters.climate(l).ordinal());
-        if (only != null) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(only, msg);
-        else for (ServerPlayer pl : l.getServer().getPlayerList().getPlayers()) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(pl, msg);
+        int climate = Disasters.climate(l).ordinal();
+        int dayOf = (int) Math.floorMod(day(l), DAYS) + 1;
+        long left = climate == 0 ? 0 : state(l).climateEnd - elapsed(l);
+        int activity = (Disasters.QUAKES.isEmpty() ? 0 : 1) | (Disasters.VOLCANOES.isEmpty() ? 0 : 2);
+        for (ServerPlayer pl : only != null ? java.util.List.of(only) : l.getServer().getPlayerList().getPlayers()) {
+            var plate = Disasters.plate(l, pl.getBlockX(), pl.getBlockZ());
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(pl, new SeasonSync(off, s, (float) p, climate, dayOf, left,
+                plate.boundary().ordinal(), (int) plate.edge(), activity));
+        }
     }
 
     /** One sampled column: snow, ice, water and growth, all bounded to a block or two. */
