@@ -40,7 +40,7 @@ public final class Wildlife {
 
     public static void register() {
         NeoForge.EVENT_BUS.addListener(Wildlife::position);
-        NeoForge.EVENT_BUS.addListener(Wildlife::finalize);
+        NeoForge.EVENT_BUS.addListener(Wildlife::born);
     }
 
     static boolean natural(EntitySpawnReason r) { return r == EntitySpawnReason.NATURAL || r == EntitySpawnReason.CHUNK_GENERATION; }
@@ -64,7 +64,7 @@ public final class Wildlife {
         if (!allowed(type, m.getType().getCategory(), temp, base, RNG.nextDouble())) e.setResult(MobSpawnEvent.PositionCheck.Result.FAIL);
     }
 
-    static void finalize(FinalizeSpawnEvent e) {
+    static void born(FinalizeSpawnEvent e) {
         if (!natural(e.getSpawnType()) || !(e.getEntity() instanceof AgeableMob a) || a.getType().getCategory() != MobCategory.CREATURE) return;
         if (!(e.getLevel().getLevel() instanceof ServerLevel l) || l.dimension() != Level.OVERWORLD) return;
         if (Seasons.season(l) == Seasons.Season.SPRING && RNG.nextDouble() < SPRING_YOUNG) a.setAge(-24000);

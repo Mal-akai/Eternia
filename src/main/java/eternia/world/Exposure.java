@@ -159,7 +159,7 @@ public final class Exposure {
             d.putInt("eternia_heat_run", run + 1);
         }
         if (ok) {
-            p.displayClientMessage(Component.literal(k == Kind.COLD ? "The cold bites, but you endure it." : "The heat presses down, but you endure it."), true);
+            p.sendSystemMessage(Component.literal(k == Kind.COLD ? "The cold bites, but you endure it." : "The heat presses down, but you endure it."), true);
             return;
         }
         int lv = level(p) + 1;
