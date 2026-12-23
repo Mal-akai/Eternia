@@ -1,3 +1,7 @@
+# Soul Tree refusals sound different from success (#24)
+
+Author: Claude. A refused Soul Tree purchase (sealed soul, missing connected perks, not enough Tao or soul points) now plays a short dull knock, and its reason shows in a muted red. Only a confirmed purchase chimes.
+
 # First Breath: three playable bodies, skill scrolls and a new armory (Aristotle's batch, #15)
 
 Author: Aristotle (design, art, data); integrated by Claude. Requested by GOD/Noxys: a full White Room overhaul, playable Humankind, Demonkind and Dragonkind, scrolls instead of enchanted books, and a new 3D weapon pass.
