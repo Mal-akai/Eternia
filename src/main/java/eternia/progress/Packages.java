@@ -70,9 +70,9 @@ public final class Packages {
     /** Preserve catalog order for the index sent back by the client. Never pad with unrelated gifts. */
     public static List<Pack> offers(ServerPlayer p) {
         if (PlayerPoints.journal(p).getBooleanOr("campaignOffers",false))
-            return ALL.values().stream().filter(pk -> pk.id().startsWith("campaign_")).toList();
+            return ALL.values().stream().filter(pk -> pk.id().startsWith("campaign_") && !pk.id().equals("campaign_origin")).toList();
         String word = PlayerWord.key(p);
-        return ALL.values().stream().filter(pk -> pk.word().equals(word) && usable(pk)).toList();
+        return ALL.values().stream().filter(pk -> pk.word().equals(word) && !pk.id().equals("campaign_aion") && usable(pk)).toList();
     }
 
     /** One paragraph per technique, in acquisition order. Use the registered cast for actual costs and effects. */
@@ -88,6 +88,8 @@ public final class Packages {
             lines.add(when + "  /  " + a.name() + "\n" + Campaign.price(skill.cast(),skill.tier()) + " ch" + (a.cost()==0 ? "" : " + " + a.cost() + " " + a.fuel()) + "   ·   " + seconds
                 + "s cooldown\n" + effect.replace('\n', ' '));
         }
+        if (pack.id().equals("campaign_origin")) lines.add("A soul trial can awaken Personal Space. The game master confirms the trial.");
+        if (!pack.id().startsWith("campaign_")) lines.add("Backlash • " + TableRules.backlash(pack.word()));
         return String.join("\n\n", lines);
     }
 

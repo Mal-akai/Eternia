@@ -14,6 +14,8 @@ class TableRulesTest {
             }
         try { TableRules.spend(1,0,2,2,20); throw new AssertionError(); }
         catch(IllegalArgumentException expected) {}
+        assert TableRules.overclock(1,4,2,3).equals(new TableRules.Result(0,6,true));
+        assert TableRules.overclock(0,9,2,3).risk()==7;
         assert TableRules.spend(4,0,2,3,20).risk()==3;
         assert TableRules.shortRest(2,4)==0 && TableRules.shortRest(6,3)==3;
         for(int i=1;i<=20;i++) {

@@ -30,6 +30,12 @@ public final class Creation {
     /** Backgrounds: id, the stat it trained (Body index), the skill scroll it brings ("" none). PROVISIONAL kits. */
     public record Background(String id, String name, String story, int stat, String book, List<String> items) {}
     public static final List<Background> BACKGROUNDS = List.of(
+        new Background("collector", "Relic Collector", "You searched Avalon for objects that remembered yesterday.\\n+1 accuracy, +1% crit\\nFirst cast from full • Mark loose items within 8 blocks with sparks", 6, "",
+            List.of("minecraft:brush", "minecraft:writable_book", "minecraft:spyglass", "minecraft:torch*12", "minecraft:bread*6")),
+        new Background("courier", "Courier", "You learned every shortcut by running messages between settlements.\\n+5% speed and +0.5 evasion\\nFirst cast from full • Recover 10 stamina", 0, "",
+            List.of("minecraft:compass", "minecraft:map", "minecraft:leather_boots", "minecraft:paper*8", "minecraft:bread*8")),
+        new Background("performer", "Entertainer", "You learned to hold a crowd when the trick went wrong.\\n+0.04 jump strength and +0.5 safe fall distance\\nFirst cast from full • Distract nearby pursuing mobs", 1, "",
+            List.of("minecraft:poppy*3", "minecraft:rabbit_hide", "minecraft:gold_nugget*3", "minecraft:bread*6")),
         new Background("warrior", "Hearth Guard", "You held a gap in a wall of green timber.\n+0.5 melee damage\nDriving Blow skill scroll\nFirst cast from full • Strength for 3s", 2, "technique_driving_blow",
             List.of("minecraft:iron_sword", "minecraft:shield", "minecraft:leather_helmet", "minecraft:leather_chestplate", "minecraft:leather_leggings", "minecraft:leather_boots", "minecraft:bread*8")),
         new Background("explorer", "Dragon Scout", "You mapped the flight paths of dragons.\n+5% speed and +0.5 evasion\nPassing Step skill scroll\nFirst cast from full • Speed for 5s", 0, "dash",

@@ -41,7 +41,7 @@ for id in re.findall('"field_[a-z]+"',birth):assert id.strip('"') in arts and id
 assert 'minecraft:item/enchanted_book' not in (assets/'items/skill_book.json').read_text()
 assert 'startsWith("birth_")' in (java/'progress/Skills.java').read_text()
 memories=re.findall('new Background\\("([^"]+)"',creation)
-assert len(memories)==6
+assert len(set(memories))==len(memories)==9
 with TemporaryDirectory() as tmp:
  p=Path(tmp)/'Test.java'
  p.write_text('''import java.util.List;
