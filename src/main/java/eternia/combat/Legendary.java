@@ -106,7 +106,7 @@ public final class Legendary {
                 Vec3 away = x.position().subtract(t.position()).multiply(1, 0, 1);
                 if (away.lengthSqr() < .01) away = new Vec3(1, 0, 0);
                 x.hurtServer(w, t.damageSources().mobAttack(t), 4f);
-                x.knockback(1.2, -away.x, -away.z);
+                x.knockback(1.2, -away.x, -away.z, t.damageSources().mobAttack(t), 0f);
                 x.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1));
             }
             w.sendParticles(ParticleTypes.SWEEP_ATTACK, t.getX(), t.getY() + .5, t.getZ(), 10, reach * .5, .2, reach * .5, 0);
@@ -116,7 +116,7 @@ public final class Legendary {
             for (LivingEntity x : near) {
                 Vec3 away = x.position().subtract(t.position()).multiply(1, 0, 1);
                 if (away.lengthSqr() < .01) away = new Vec3(1, 0, 0);
-                x.knockback(.8, -away.x, -away.z);
+                x.knockback(.8, -away.x, -away.z, t.damageSources().mobAttack(t), 0f);
             }
             w.sendParticles(ParticleTypes.POOF, t.getX(), t.getY() + .3, t.getZ(), 12, reach * .4, .1, reach * .4, .02);
             left -= 1; did = "shake off";
