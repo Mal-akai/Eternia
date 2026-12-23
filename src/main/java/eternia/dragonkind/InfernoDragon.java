@@ -108,6 +108,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     @Override public void remove(Entity.RemovalReason reason){
         if(reason==Entity.RemovalReason.DISCARDED&&life!=null&&life.den!=null&&level() instanceof ServerLevel w)
             Ecology.death(w,this);
+        if(reason==Entity.RemovalReason.KILLED&&level() instanceof ServerLevel sl)eternia.world.Influences.remove(sl,"dragon:"+getUUID());
         super.remove(reason);
     }
     @Override public boolean removeWhenFarAway(double distance) { return false; }
@@ -1522,10 +1523,6 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         if(what==null)return;
         var at=new net.minecraft.core.BlockPos(blockPosition().getX()>>4<<4,blockPosition().getY(),blockPosition().getZ()>>4<<4);
         eternia.world.Influences.sustain(sl,"dragon:"+getUUID(),"a "+what+" dragon's territory",at,24+age*8,heat,wet,2L*3600*1000);
-    }
-    @Override public void remove(RemovalReason reason){
-        if(level() instanceof ServerLevel sl&&reason==RemovalReason.KILLED)eternia.world.Influences.remove(sl,"dragon:"+getUUID());
-        super.remove(reason);
     }
     /** A broken wing: no powered flight, hover or launch; a falling dragon glides down instead of dropping. */
     private void grounding(){
