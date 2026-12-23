@@ -1,0 +1,184 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.eternia.ankheg",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      8.16,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7.94,
+        4.8,
+        -16.0
+       ],
+       "size": [
+        16,
+        7,
+        32
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      8.5,
+      -16.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.04,
+        6.06,
+        -22.08
+       ],
+       "size": [
+        6,
+        6,
+        6
+       ],
+       "uv": [
+        96,
+        0
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "leg_fl",
+     "pivot": [
+      -5.38,
+      4.8,
+      -11.9
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7.94,
+        -1.2,
+        -14.46
+       ],
+       "size": [
+        5,
+        6,
+        5
+       ],
+       "uv": [
+        0,
+        39
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "leg_fr",
+     "pivot": [
+      5.38,
+      4.8,
+      -11.9
+     ],
+     "cubes": [
+      {
+       "origin": [
+        2.82,
+        -1.2,
+        -14.46
+       ],
+       "size": [
+        5,
+        6,
+        5
+       ],
+       "uv": [
+        20,
+        39
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "leg_bl",
+     "pivot": [
+      -5.38,
+      4.8,
+      11.9
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7.94,
+        0.0,
+        9.34
+       ],
+       "size": [
+        5,
+        5,
+        5
+       ],
+       "uv": [
+        40,
+        39
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "leg_br",
+     "pivot": [
+      5.38,
+      4.8,
+      11.9
+     ],
+     "cubes": [
+      {
+       "origin": [
+        2.82,
+        0.0,
+        9.34
+       ],
+       "size": [
+        5,
+        5,
+        5
+       ],
+       "uv": [
+        60,
+        39
+       ]
+      }
+     ],
+     "parent": "body"
+    }
+   ]
+  }
+ ]
+}

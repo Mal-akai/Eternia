@@ -1,0 +1,16 @@
+{
+ "type": "neoforge:add_spawns",
+ "biomes": [
+  "minecraft:deep_dark",
+  "minecraft:dark_forest"
+ ],
+ "spawners": {
+  "type": "eternia:phase_spider",
+  "count": {
+   "type": "minecraft:uniform",
+   "min_inclusive": 1,
+   "max_inclusive": 1
+  },
+  "weight": 4
+ }
+}

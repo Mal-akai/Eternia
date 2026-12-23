@@ -2,9 +2,10 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:book",
     "minecraft:leather",
-    "minecraft:iron_block"
+    "minecraft:iron_block",
+    "minecraft:paper",
+    "minecraft:string"
   ],
   "result": {
     "id": "eternia:skill_book",
@@ -14,10 +15,11 @@
         "skill": "universal_hammer_palm"
       },
       "minecraft:custom_name": {
-        "text": "Skill Book: Hammer Palm",
+        "text": "Skill Scroll: Hammer Palm",
         "color": "gold",
         "italic": false
-      }
+      },
+      "minecraft:item_model": "eternia:scroll/strike"
     }
   }
 }

@@ -40,6 +40,8 @@ public final class Anatomy {
     }
 
     public static final Profile LIGHT = new Profile(m(1.75f, 1.20f, .48f, 1.00f, .80f, .85f), .12f, .07f, .0025f);
+    /** Large Bestiary creatures (tier 3+): provisional, between the dragons' numbers (no wing breaks: they fly by nature). */
+    public static final Profile BEAST = new Profile(m(1.5f, 1.1f, .6f, 1.0f, .8f, .85f), 9f, 9f, 0f);
     public static final Profile DARKNESS = new Profile(m(1.65f, 1.15f, .38f, .90f, .75f, .80f), .15f, .08f, .0020f);
 
     /** Head stagger: wound threshold (fraction of max HP), stagger length and minimum time between staggers. */

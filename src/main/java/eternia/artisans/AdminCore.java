@@ -36,6 +36,8 @@ final class AdminCore {
                     d.remove("overAge");d.remove("assimilation");d.remove("assimilateAge");
                     Meditation.get(p).setDirty();Body.apply(p,d);Energy.sync(p);return inspect(c.getSource(),p);
                 })))))
+            // Playtest (GOD/Noxys, 22 Dec: "how can i test all the abilities max out"): everything on, for yourself.
+            .then(literal("maxout").executes(c->maxout(c.getSource(),c.getSource().getPlayerOrException())))
             // Stand-in for ascension (canon #43: real trigger not designed yet): lift or restore the Systemus seal.
             .then(literal("unseal").then(argument("player",EntityArgument.player()).executes(c->{
                 var p=EntityArgument.getPlayer(c,"player");var d=Meditation.journal(p);
@@ -59,6 +61,29 @@ final class AdminCore {
                 .then(literal("standard").then(literal("confirm").executes(c->policy(c.getSource(),EntityArgument.getPlayer(c,"player"),Cultivation.MonarchPolicy.STANDARD))))
                 .then(literal("blocked").then(literal("confirm").executes(c->policy(c.getSource(),EntityArgument.getPlayer(c,"player"),Cultivation.MonarchPolicy.BLOCKED))))
                 .then(literal("destroyable").then(literal("confirm").executes(c->policy(c.getSource(),EntityArgument.getPlayer(c,"player"),Cultivation.MonarchPolicy.DESTROYABLE))))));
+    }
+    /**
+     * Operator test: unseals the soul and fills Tao to the cap, puts every physical stat at rank 10, fills every
+     * circuit (with a Monarch), owns the whole Soul Tree and learns every ability. Your own character only. Not undoable
+     * by command, so use a test world.
+     */
+    static int maxout(CommandSourceStack source,ServerPlayer p){
+        var d=Meditation.journal(p);
+        Tao.unseal(d);
+        d.putInt("tao",Tao.CAP);d.putInt("taoLeft",Tao.CAP);
+        d.putInt("soulPeak",Math.max(d.getIntOr("soulPeak",0),Tao.CAP));
+        d.putInt("naturalPP",Cultivation.POINT_CAP);
+        d.putInt("body",0xAAAAAAAA);
+        if(Cultivation.monarch(d)){int m=0;for(int i=0;i<6;i++)m|=Circuits.cap(i)<<(4*i);d.putInt("circuits",m);}
+        d.putString("soulNodes",String.join(",",eternia.progress.TreeData.NODES.keySet()));
+        int learned=0;
+        for(String k:eternia.progress.Abilities.ALL.keySet())if(PlayerPoints.learn(p,k))learned++;
+        Meditation.get(p).setDirty();Body.apply(p,d);Energy.sync(p);eternia.progress.Progress.sync(p);
+        int n=learned;
+        source.sendSuccess(()->Component.literal("MAXED • Tao "+Tao.max(d)+" • all physical stats rank 10 • "
+            +(Cultivation.monarch(d)?"all circuits full":"circuits need a Monarch")+" • "+eternia.progress.TreeData.NODES.size()
+            +" Soul Tree nodes • "+n+" abilities learned (put them on keys in the Codex)").withColor(0xffce71),false);
+        return 1;
     }
     // Explicit operator-only playtest grants. Normal training and worker conversion remain unchanged.
     static int grantTestingBalance(CommandSourceStack source,ServerPlayer p,int amount,boolean workers){

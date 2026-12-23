@@ -87,6 +87,30 @@ public final class AnatomyTest {
             InfernoDragon dark = spawn(w, at.x + 12, at.y, at.z, "withered");
             float dchest = shoot(w, p, dark, Zone.TORSO, log);
             log.append(" | ").append(light.wounds().describe());
+            // Large Bestiary creature: same zones from its own model.
+            var bt = eternia.creature.Creatures.BEASTS.get("basalt_warden").get().create(w, EntitySpawnReason.COMMAND);
+            bt.snapTo(at.x - 12, at.y, at.z, 0, 0); bt.setYBodyRot(0); bt.yBodyRotO = 0; bt.setNoAi(true); bt.setNoGravity(true);
+            w.addFreshEntity(bt);
+            float[] lost = new float[2];
+            Zone[] zs = {Zone.HEAD, Zone.TORSO};
+            for (int k = 0; k < 2; k++) {
+                bt.setHealth(bt.getMaxHealth()); resetCooldown(bt);
+                double[] c = Anatomy.centre(bt.modelNamespace(), bt.modelName(), zs[k]);
+                Vec3 aim = Anatomy.toWorld(bt, bt.getScale(), c[0], c[1], c[2]);
+                Vec3 fw = bt.getForward(), side = new Vec3(fw.z, 0, -fw.x);
+                // Head from the front; the body from behind at chest height (arms are in the way from the side, the head from above).
+                Vec3 from = k == 0 ? aim.add(fw.scale(6)).add(0, 1, 0) : aim.subtract(fw.scale(6));
+                var arrow = net.minecraft.world.entity.EntityTypes.ARROW.create(w, EntitySpawnReason.COMMAND);
+                arrow.setPos(from.x, from.y, from.z); arrow.setOwner(p);
+                arrow.setDeltaMovement(aim.subtract(from).normalize().scale(2.5));
+                float before = bt.getHealth();
+                var src = w.damageSources().arrow(arrow, p);
+                log.append(" warden ").append(zs[k]).append("->").append(Anatomy.zoneOf(bt, bt.modelNamespace(), bt.modelName(), bt.getScale(), src));
+                bt.hurtServer(w, src, 20f);
+                lost[k] = before - bt.getHealth();
+            }
+            log.append(String.format(" | basalt warden (max %.0f, armor %.0f) head %.1f torso %.1f %s", bt.getMaxHealth(), bt.getArmorValue() * 1f, lost[0], lost[1], lost[0] > lost[1] * 1.8 ? "OK" : "FAIL"));
+            bt.discard();
             light.discard(); dark.discard();
         } catch (Exception ex) {
             log.append(" FAILED ").append(ex);

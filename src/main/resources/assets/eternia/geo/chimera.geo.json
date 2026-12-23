@@ -1,0 +1,157 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.eternia.chimera",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      15.2,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.12,
+        9.12,
+        -8.8
+       ],
+       "size": [
+        10,
+        12,
+        18
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      15.2,
+      -8.8
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.84,
+        11.55,
+        -16.48
+       ],
+       "size": [
+        8,
+        8,
+        8
+       ],
+       "uv": [
+        56,
+        0
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "wing_l",
+     "pivot": [
+      -5.12,
+      18.85,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -22.72,
+        18.35,
+        -7.04
+       ],
+       "size": [
+        18,
+        1,
+        14
+       ],
+       "uv": [
+        0,
+        30
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "wing_r",
+     "pivot": [
+      5.12,
+      18.85,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        5.12,
+        18.35,
+        -7.04
+       ],
+       "size": [
+        18,
+        1,
+        14
+       ],
+       "uv": [
+        64,
+        30
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "tail",
+     "pivot": [
+      0,
+      15.2,
+      8.8
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.54,
+        13.38,
+        8.8
+       ],
+       "size": [
+        3,
+        1,
+        9
+       ],
+       "uv": [
+        0,
+        45
+       ]
+      }
+     ],
+     "parent": "body"
+    }
+   ]
+  }
+ ]
+}

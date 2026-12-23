@@ -1,0 +1,17 @@
+{
+ "type": "neoforge:add_spawns",
+ "biomes": [
+  "minecraft:jagged_peaks",
+  "minecraft:stony_peaks",
+  "minecraft:dripstone_caves"
+ ],
+ "spawners": {
+  "type": "eternia:behir",
+  "count": {
+   "type": "minecraft:uniform",
+   "min_inclusive": 1,
+   "max_inclusive": 1
+  },
+  "weight": 1
+ }
+}

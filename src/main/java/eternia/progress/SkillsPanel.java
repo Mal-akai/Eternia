@@ -56,10 +56,11 @@ final class SkillsPanel extends Screen {
 
     /** Where a skill came from, for its details. */
     static String source(String id) {
+        if (id.startsWith("birth_")) return "Innate technique of your chosen body";
         if (id.startsWith("gift_")) return "Systemus gift from the White Room";
         if (id.equals("tao_sight")) return "Your soul (100 Tao)";
         for (var n : TreeData.NODES.values()) if (id.equals(n.ability())) return "Soul Tree: " + n.name();
-        return "Learned from a skill book (Universal Skill)";
+        return "Learned from a skill scroll (Universal Skill)";
     }
 
     static void add(List<Row> out, String group, String id) {
@@ -84,7 +85,7 @@ final class SkillsPanel extends Screen {
         g.fill(8, TOP - 2, 8 + lw + 4, bottom + 2, PANEL);
         g.enableScissor(8, TOP - 2, 8 + lw + 4, bottom + 2);
         String group = "";
-        if (rows.isEmpty()) g.textWithWordWrap(font, Component.literal("No skills yet. Your Systemus gift, skill books and the Soul Tree give them."), 12, TOP + 2, lw - 4, MUTED, false);
+        if (rows.isEmpty()) g.textWithWordWrap(font, Component.literal("No skills yet. Your Systemus gift, skill scrolls and the Soul Tree give them."), 12, TOP + 2, lw - 4, MUTED, false);
         for (var r : rows) {
             if (!r.group().equals(group)) { group = r.group(); g.text(font, group, 12, y + 4, SKY, false); y += 14; }
             boolean on = r.id().equals(selected), hover = mx >= 10 && mx < 10 + lw && my >= y && my < y + ROW && my < bottom;

@@ -2,9 +2,10 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:book",
     "minecraft:amethyst_shard",
-    "minecraft:spyglass"
+    "minecraft:spyglass",
+    "minecraft:paper",
+    "minecraft:string"
   ],
   "result": {
     "id": "eternia:skill_book",
@@ -14,10 +15,11 @@
         "skill": "universal_residue_sense"
       },
       "minecraft:custom_name": {
-        "text": "Skill Book: Distant Sense",
+        "text": "Skill Scroll: Distant Sense",
         "color": "gold",
         "italic": false
-      }
+      },
+      "minecraft:item_model": "eternia:scroll/sight"
     }
   }
 }

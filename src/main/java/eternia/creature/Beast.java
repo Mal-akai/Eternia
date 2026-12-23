@@ -115,6 +115,22 @@ public class Beast extends PathfinderMob implements Animated {
     }
 
     // ---- client visuals -------------------------------------------------------------------------------------
+    /** Large creatures (tier 3 and up) take damage by body part like dragons (#18): head shots matter, the body is armoured. */
+    private final eternia.combat.Anatomy.Wounds wounds = new eternia.combat.Anatomy.Wounds();
+    @Override public boolean hurtServer(net.minecraft.server.level.ServerLevel w, net.minecraft.world.damagesource.DamageSource src, float amount) {
+        if (def.tier() < 3) return super.hurtServer(w, src, amount);
+        var zone = eternia.combat.Anatomy.zoneOf(this, modelNamespace(), modelName(), getScale(), src);
+        amount *= eternia.combat.Anatomy.BEAST.of(zone);
+        float before = getHealth();
+        boolean hit = super.hurtServer(w, src, amount);
+        float lost = Math.max(0, before - getHealth());
+        if (lost > 0 && wounds.record(zone, lost, getMaxHealth(), eternia.combat.Anatomy.BEAST, tickCount)) {
+            getNavigation().stop();
+            w.sendParticles(ParticleTypes.CRIT, getX(), getY() + getBbHeight() * .85, getZ(), 12, .5, .3, .5, .15);
+        }
+        return hit;
+    }
+    public eternia.combat.Anatomy.Wounds wounds() { return wounds; }
     @Override public String modelNamespace() { return "eternia"; }
     @Override public String modelName() { return def.id(); }
     @Override public String texturePath() { return "textures/entity/creature/" + def.id() + ".png"; }

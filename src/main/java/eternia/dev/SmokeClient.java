@@ -79,11 +79,11 @@ public final class SmokeClient {
             // Allocate a Physical Point on the right arm through the real UI, then save it to the server.
             case 2 -> {
                 click(mc, ox + 295 * cs, oy + 61 * cs); // Circuits view: only now are the veins shown and clickable
-                click(mc, ox + 50 * cs, oy + 111 * cs);
+                click(mc, ox + 56.5 * cs, oy + 108.5 * cs); // a right-arm vein in Aristotle's hit map (AnatomyMap 33,58)
                 String pathway = eternia.artisans.CharacterPanel.testState();
                 if (!pathway.startsWith("part=2 ") || !pathway.contains("layer=circuits")) throw new IllegalStateException("Right arm pathway not selected: " + pathway);
                 click(mc, ox + 202 * cs, oy + 61 * cs); // back to the Physical view
-                click(mc, ox + 44 * cs, oy + 119 * cs);
+                click(mc, ox + 56.5 * cs, oy + 108.5 * cs); // the same spot is right-arm skin in the Physical view
                 String muscle = eternia.artisans.CharacterPanel.testState();
                 if (!muscle.startsWith("part=2 ") || !muscle.contains("layer=physical")) throw new IllegalStateException("Right arm muscle not selected: " + muscle);
                 LOG.info("Eternia smoke: character {}", muscle); log(mc, "03-right-arm");
@@ -131,7 +131,21 @@ public final class SmokeClient {
             case 39 -> log(mc, "29-world-mining");
             case 40 -> barriers(mc);
             case 41 -> log(mc, "30-element-barriers");
-            case 42 -> { op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            // The SRD bestiary (23 Dec): five more lineups of nine.
+            case 42 -> { op(mc, "gamemode creative"); op(mc, "time set day"); op(mc, "tp @s ~ ~ ~ 0 8"); showcase(mc, 3); }
+            case 43 -> log(mc, "31-bestiary-1");
+            case 44 -> showcase(mc, 4);
+            case 45 -> log(mc, "32-bestiary-2");
+            case 46 -> showcase(mc, 5);
+            case 47 -> log(mc, "33-bestiary-3");
+            case 48 -> showcase(mc, 6);
+            case 49 -> log(mc, "34-bestiary-4");
+            case 50 -> showcase(mc, 7);
+            case 51 -> log(mc, "35-bestiary-5");
+            case 52 -> op(mc, "eternia admin maxout");
+            case 53 -> { LOG.info("Eternia smoke: after maxout {} abilities owned", mc.getSingleplayerServer() == null ? -1
+                : mc.getSingleplayerServer().getPlayerList().getPlayers().stream().mapToInt(q -> eternia.progress.Progress.owned(q).size()).max().orElse(-1));
+                op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }
@@ -177,6 +191,7 @@ public final class SmokeClient {
             level.setBlockAndUpdate(under, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
             p.teleportTo(level, x, y, z, java.util.Set.of(), 0, 0, false);
             LOG.info("Eternia smoke: {}", eternia.artisans.Artisans.testWorld(p));
+            LOG.info("Eternia smoke: {}", eternia.forage.Foraging.test(p));
             p.teleportTo(level, x, y, z, java.util.Set.of(), 0, 8, false);
         });
     }

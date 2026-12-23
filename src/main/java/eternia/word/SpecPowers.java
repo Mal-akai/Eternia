@@ -44,7 +44,7 @@ public final class SpecPowers {
     public static final Set<String> PHYSICAL = new HashSet<>();
     /** Aristotle's files first, then Claude's generated ones (a Word or skill id already loaded keeps the first). */
     static final String[] KIT_FILES = {"/eternia/registry/word_kits.json", "/eternia/registry/word_kits_claude.json"};
-    static final String[] SKILL_FILES = {"/eternia/registry/universal_skills.json", "/eternia/registry/universal_skills_claude.json"};
+    static final String[] SKILL_FILES = {"/eternia/registry/universal_skills.json", "/eternia/registry/universal_skills_claude.json", "/eternia/registry/first_breath.json"};
 
     public static JsonObject readPublic(String path) { return read(path); }
 

@@ -1,0 +1,189 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.eternia.ettercap",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      10.34,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.97,
+        10.34,
+        -2.69
+       ],
+       "size": [
+        8,
+        10,
+        5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "root",
+     "rotation": [
+      12,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      20.13,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.72,
+        20.13,
+        -3.22
+       ],
+       "size": [
+        5,
+        5,
+        5
+       ],
+       "uv": [
+        26,
+        0
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "arm_l",
+     "pivot": [
+      -5.16,
+      19.13,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -6.35,
+        6.62,
+        -1.19
+       ],
+       "size": [
+        2,
+        13,
+        2
+       ],
+       "uv": [
+        46,
+        0
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "arm_r",
+     "pivot": [
+      5.16,
+      19.13,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        3.97,
+        6.62,
+        -1.19
+       ],
+       "size": [
+        2,
+        13,
+        2
+       ],
+       "uv": [
+        54,
+        0
+       ]
+      }
+     ],
+     "parent": "body"
+    },
+    {
+     "name": "leg_l",
+     "pivot": [
+      -2.54,
+      10.34,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.97,
+        0,
+        -1.43
+       ],
+       "size": [
+        3,
+        10,
+        3
+       ],
+       "uv": [
+        0,
+        15
+       ]
+      }
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "leg_r",
+     "pivot": [
+      2.54,
+      10.34,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        1.11,
+        0,
+        -1.43
+       ],
+       "size": [
+        3,
+        10,
+        3
+       ],
+       "uv": [
+        12,
+        15
+       ]
+      }
+     ],
+     "parent": "root"
+    }
+   ]
+  }
+ ]
+}

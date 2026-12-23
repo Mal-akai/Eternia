@@ -1,0 +1,19 @@
+{
+  "_doc": "In-world foraging (GOD/Noxys, 22 Dec). Each entry is one kind of forageable plant. Eternia's own plants are added here later: give their block ids (or a block tag with #), what they yield and what is left behind. spots = glowing pickable points on the plant; glow = their colour; ready = optional block state that must match (property=value); after = keep | remove | reset_age | <property>=<value>; yield counts are per spot; bonus is a chance per clean pick (picked while the spot is at its brightest).",
+  "plants": [
+    {"id": "sweet_berries", "blocks": ["minecraft:sweet_berry_bush"], "ready": "age=3", "spots": 4, "glow": "#e0304a",
+     "yield": [{"item": "minecraft:sweet_berries", "min": 1, "max": 1}], "bonus": {"item": "minecraft:sweet_berries", "chance": 0.35}, "after": "age=1", "prickly": true},
+    {"id": "sweet_berries_young", "blocks": ["minecraft:sweet_berry_bush"], "ready": "age=2", "spots": 2, "glow": "#e0304a",
+     "yield": [{"item": "minecraft:sweet_berries", "min": 1, "max": 1}], "bonus": {"item": "minecraft:sweet_berries", "chance": 0.2}, "after": "age=1", "prickly": true},
+    {"id": "glow_berries", "blocks": ["minecraft:cave_vines", "minecraft:cave_vines_plant"], "ready": "berries=true", "spots": 2, "glow": "#ffb347",
+     "yield": [{"item": "minecraft:glow_berries", "min": 1, "max": 1}], "bonus": {"item": "minecraft:glow_berries", "chance": 0.25}, "after": "berries=false"},
+    {"id": "mushrooms", "blocks": ["minecraft:red_mushroom", "minecraft:brown_mushroom"], "spots": 2, "glow": "#f2e6c9",
+     "yield": [{"item": "self", "min": 1, "max": 1}], "bonus": {"item": "minecraft:bone_meal", "chance": 0.15}, "after": "remove"},
+    {"id": "wildflowers", "blocks": ["#minecraft:small_flowers"], "spots": 2, "glow": "#fff3a8",
+     "yield": [{"item": "self", "min": 1, "max": 1}], "bonus": {"item": "minecraft:honeycomb", "chance": 0.05}, "after": "remove"},
+    {"id": "grasses", "blocks": ["minecraft:short_grass", "minecraft:fern"], "spots": 3, "glow": "#c8f08a",
+     "yield": [{"item": "minecraft:wheat_seeds", "min": 0, "max": 1}], "bonus": {"item": "minecraft:beetroot_seeds", "chance": 0.1}, "after": "remove"},
+    {"id": "dead_bush", "blocks": ["minecraft:dead_bush"], "spots": 2, "glow": "#d9b27a",
+     "yield": [{"item": "minecraft:stick", "min": 1, "max": 1}], "bonus": {"item": "minecraft:stick", "chance": 0.3}, "after": "remove"}
+  ]
+}

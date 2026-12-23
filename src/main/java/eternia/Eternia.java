@@ -16,6 +16,8 @@ public final class Eternia {
         new eternia.dragonkind.Dragonkind(bus);
         eternia.progress.Progress.register(bus);
         eternia.forging.Forging.register(bus);
+        eternia.forage.Foraging.register(bus);
+        eternia.world.Seasons.register();
         eternia.artisans.Daps.install();
         eternia.dev.Smoke.install();
         eternia.dev.LegendaryProfiles.install();

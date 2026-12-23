@@ -1,0 +1,63 @@
+# CANON: Ascension, emergent High Realm, dragon exile, and True Soul progression
+
+_Archived from GitHub issue #20 on 23 Dec 2026 (GitHub cleanup requested by GOD/Noxys). The discussion is preserved here as reference; open work from it is tracked in the master backlog (#1)._
+
+## Canon — Noxys, 20 Dec 2026
+Noxys described the original timeline and explicitly confirmed separately that **our primordial server starts with NO High Realm; the intermediate realm must emerge through the server's own history.** Do not bake Abel's historical intervention into every new world.
+
+### Normal primordial progression
+1. Mortal Realm (surface/Overworld): Systemus teaches soul power via assisted abilities (#42). Power itself does not force ascension. Systemus acts when a human becomes capable of altering the entire world and becomes a meddling god whom Systemus determines is too powerful to remain among mortals. The concern is world-scale influence/intervention, not merely a large Tao number or high combat damage.
+2. When that decision is made, Systemus **forcibly ascends** the person. In the absence of an intermediate High Realm, the intended destination is the Ascended Realm. The realm is the ultimate early-game challenge. Do not treat entering the End portal, leveling, or a single numeric threshold as the metaphysical transition.
+3. Ascended Realm: the person must learn genuine, fixed Soul Abilities without Systemus training wheels (#42). In the original timeline, the original Tao-feeding dragons, Earth's apex predators, reside here following Abel's banishment of them to let humans and other intelligent life grow/prosper. Do not assume this historical exile has occurred at a primordial server start; original dragons and their ecology require world-state tracking, and exact primordial populations/banishment mechanics are not yet fixed.
+4. **Conquering the Ascended Realm marks the end of the early game**, not completion of Eternia. Afterwards people must master their own powers without relying on the powers of others, eventually discover how to become a True Soul, leave their bodies behind and exist as just their soul.
+5. True Soul: free travel through the ecosystem; ultimately capable of stepping outside the three-dimensional ecosystem and time to reach the plane where The One exists, enabling contact with him. This is extraordinary late progression, not a starter spell/power toggle. The Word remains the pinnacle: true understanding/direct domain authority, not ordinary Systemus abilities. Exact staged mechanics of embodiment, True Soul travel, and extra-dimensional access are separate implementation questions.
+
+### Abel's intervention in the original timeline
+- Seeing that newly ascended gods needed time to adapt, learn to exist among peers and stop being the strongest people around them, Abel created an intermediate **High Realm**, between the Mortal and Ascended Realms.
+- Once this realm exists, initial forced ascension is intercepted: gods arrive in the High Realm, not directly in the Ascended Realm. Systemus grants a **half-ascension**. The person and their earthly mortal possessions are boiled down and they receive **one wish**, commonly an ability, change to oneself, or knowledge; some squander their wish in ignorance. The strength of the wish is **not equal for everyone**: it derives from the energy in the individual and their consumed items, and the resulting form reflects accumulated items and actual power usage (see the synthesis clarification below). Exact conversion/accounting, soul state, wish permissions, confirmation and recovery rules must be agreed before implementing irreversible inventory/character transitions. Do not assume unrestricted admin commands. No automatic half-ascension/wish in a world where the High Realm has not been created.
+- In the High Realm, once a god becomes a god among gods and can manipulate/control the masses or the realm on an analogous scale, the same underlying principle triggers the second forced ascension to the Ascended Realm. Not just raw strength.
+- The High Realm is therefore an **emergent historical layer**, not a mandatory level in a fresh world. Abel's original-timeline story is the precedent, not a predetermined event that every server must reproduce.
+
+### Engineering implications / implementation checklist
+- [ ] Persist realm topology/history as per-world state; default High Realm absent. Make routing depend on whether an authorized in-world High Realm has actually emerged. Design its creation/anchoring and creator eligibility with Noxys before granting powers to create realms.
+- [ ] Separate physical dimension access from true metaphysical advancement (Mortal / High-half-ascended if realm exists / Ascended / True Soul); preserve source of ability access and Systemus training/assistance in the actual state.
+- [ ] A server-authoritative world-interference/ascension assessment uses evidence of world-scale capability *and* meddling/influence. Raw Tao, race, boss kills, and admin/Creative tests alone must not forcibly ascend ordinary players. Determine observable thresholds/actions, warnings, grace, exemptions and administration with playtesting/canon before enabling automatic irreversible ascension.
+- [ ] Direct route without High Realm: forced full ascension; with High Realm: forced half ascension and one wish, then eventual forced full ascension. Wish potential and thematic synthesis are confirmed; exact choice UI, permission/economy, energy conversion formula and settlement TBD. Make transitions atomic/recoverable/idempotent; avoid duplicating wishes, deleting inventory, or separating players accidentally during prototypes.
+- [ ] Full ascension withdraws Systemus supplemental activation/info/cost support and exposes true fixed soul powers. Preserve genuinely learned knowledge and skill provenance. A character may be powerful but must learn to act among greater beings. Use #42 as source.
+- [ ] Do not represent original dragons as a few ordinary mobs or a routine tier boss. They are the ancient apex Tao-feeding predators; track exile as historical/world event rather than assuming all original-timeline changes exist in the fresh world. Respect current Dragonkind development; exact ecology/spawn distributions provisional.
+- [ ] Track Ascended conquest, independent power mastery and True Soul as distinct post-ascension milestones. No automatic promotion to True Soul simply on reaching provisional 350 Tao, or Enlightened at 1500. These prototype thresholds/Word-reveal test labels require reworking/renaming in the progression branch so the divine milestones retain their meaning. Do not delete existing players' saved progress or introduce a forced reset. The precise Word reveal/unlock relationship with any lesser pre-True-Soul powers must be clarified if necessary, rather than treating early Word-derived skills as full authority.
+- [ ] Plan True Soul disembodiment, cross-realm travel, and The One encounter as later-game systems, not a short-cut through creative flight, teleport commands or a vanilla portal.
+- [ ] Keep numeric tuning provisional and ask Noxys only about actual canon blockers; start implementing safe reversible framework and test fixtures first. No new build/CI run for this documentation-only issue.
+
+Related: #3 backlog, #4 world generation/realms, #7 Word authority, #11 Dragonkind, #42 power hierarchy. This supersedes conflating primordial world setup with the historical timeline and conflating high raw Tao with forced ascension.
+
+## Noxys clarification — wish strength and half-ascension synthesis (20 Dec 2026)
+Noxys confirmed that the wish's strength depends on what is accumulated. Systemus does not simply hand out a free, equally powerful, unrestricted wish. During half-ascension Systemus boils the person and their accumulated mortal items down into a **new form** reflecting what they actually collected and used. Humans' greed motivates preparation and acquiring valuable artifacts.
+
+Example: someone starts fire-themed, collects hundreds of ice artifacts, regularly uses ice powers and rarely uses fire. When Systemus synthesizes them, it can replace their fire theme with an ice theme. **The potency of the result/wish is determined by the energy the individual possessed plus the energy of the items included in the synthesis.** Item counts alone, rarity labels alone, or arbitrary currency are not sufficient measures; energy is the governing resource. Thematic determination and energy budget are separate dimensions. Actual historical use and accumulated artifacts both provide evidence; starting affinity is not an unchangeable identity. This is an explicit ascension-related opportunity for major thematic/affinity change consistent with prior canon, not a justification to rewrite a soul's unique Word.
+
+### Implementable design implications (proposed, not numerical canon)
+- Track actual use of affinity/powers and the actual energetic properties of collected/possessed items in persistent character/world data. Use author-approved provenance and item energy; do not award automatic extra energy just for counting mundane items or duplicating artifacts. Noxys has now confirmed Systemus uses **everything the character has**, not a player-selected offering. Exact ownership/storage boundaries (claimed containers, shared property, nested storage, other dimensions, bound relics), distinct items versus stack energy, and weightings remain implementation questions.
+- Compute two independent results: **theme** from use/collection evidence and **potency/wish budget** from the individual's plus eligible items' conserved energy. Do not hardcode a starting fire theme into all subsequent powers; do not automatically replace Words, Ego, or memories on affinity change. No invented fixed conversion ratio; classify actual energetic inputs once, with duplication/replay protection and atomic accounting.
+- The wish is constrained by the available synthesis potential, rather than a universal fixed reward. Its exact selection interface/choices and how a requested ability, bodily alteration or knowledge consumes the available budget remain design questions. The outcome should visibly reflect the person's history rather than solely a chosen menu option.
+- Implement preview/test and confirmation/recovery for destructive conversion before enabling actual forced half-ascension. No inventory or character resets during prototypes. The High Realm must exist for the half-ascension/wish route; direct full ascension before its creation does not implicitly grant this reward.
+
+## Item metadata decision (Noxys, 20 Dec 2026)
+Systemus consumes everything the character has during half-ascension; the player does not choose a sacrifice subset. Every item's semantic metadata must be readable and categorizable: affinity tags, item role/category, rarity, and eventually authoritative energetic value/other relevant descriptors. Rarity should inform associated strength (provisional weighting), while actual personal and item energy governs the synthesis. Dynamic item instances (cut crystal quality/remaining energy, unique relic provenance) must not be flattened into static item-type rarity. New content must declare metadata or deliberately classify as ordinary/neutral. Unknown or untagged items must remain visible as unclassified, not invent a power or vanish. No destructive transition until a full ownership ledger and nested storage/deduplication handling are designed. Arbitrarily reading every chest on the server would risk consuming others' property; settle exact ownership rules before implementing collection. Aristotle is adding the shared item tag taxonomy and read-only inspection now; balancing and synthesis are separate.
+
+---
+_Moved from the private archive (originally #43, opened 2026-12-20)._
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+
+---
+
+**Comment (2026-12-21):**
+
+_Originally posted 2026-12-20 14:06 UTC:_
+
+Actual metadata foundation now available in #44 (one independent main-based commit, no destructive behavior): 39 item tag files, 304 native item IDs, 60 vanilla examples, read-only `/eterniaessence` and `ItemEssence.read(stack)`. Supports canonical affinities, roles, seven rarity tiers and artisan stack-specific tier. Claude: please build all new items using these tags, integrate after CI, and extend this taxonomy rather than inventing a parallel item database. Missing metadata is visible for authoring; energy/provenance and all-possession ledger are still pending. Do not initiate inventory conversion.
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_

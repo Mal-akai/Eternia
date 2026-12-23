@@ -1,0 +1,17 @@
+{
+ "type": "neoforge:add_spawns",
+ "biomes": [
+  "minecraft:ocean",
+  "minecraft:deep_ocean",
+  "minecraft:river"
+ ],
+ "spawners": {
+  "type": "eternia:water_elemental",
+  "count": {
+   "type": "minecraft:uniform",
+   "min_inclusive": 1,
+   "max_inclusive": 1
+  },
+  "weight": 2
+ }
+}

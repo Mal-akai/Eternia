@@ -117,16 +117,22 @@ public final class Progress {
         sync(p);
     }
 
+    /** A refused purchase: a short dull knock so it never sounds like success (#24), and the reason. */
+    static void refuse(ServerPlayer p, Component why) {
+        p.sendOverlayMessage(why.copy().withColor(0xd08a6a));
+        p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BASS.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.5f, 0.6f);
+    }
+
     /** Learns a node if its prerequisites are owned and the points are there. */
     static void buy(ServerPlayer p, String id) {
         var node = TreeData.NODES.get(id);
         if (node == null) return;
         var owned = PlayerPoints.soulNodes(p);
         if (owned.contains(id)) return;
-        if (PlayerPoints.sealed(p)) { p.sendOverlayMessage(Component.literal("Your soul is sealed by Systemus")); return; }
-        if (!TreeData.available(node, owned)) { p.sendOverlayMessage(Component.literal("Learn the connected perks first")); return; }
-        if (PlayerPoints.soulPeak(p) < node.minTao()) { p.sendOverlayMessage(Component.literal("Your soul must hold " + node.minTao() + " Tao first")); return; }
-        if (!PlayerPoints.buySoul(p, id, node.cost())) { p.sendOverlayMessage(Component.literal("Not enough soul points (" + node.cost() + " needed)")); return; }
+        if (PlayerPoints.sealed(p)) { refuse(p, Component.literal("Your soul is sealed by Systemus")); return; }
+        if (!TreeData.available(node, owned)) { refuse(p, Component.literal("Learn the connected perks first")); return; }
+        if (PlayerPoints.soulPeak(p) < node.minTao()) { refuse(p, Component.literal("Your soul must hold " + node.minTao() + " Tao first")); return; }
+        if (!PlayerPoints.buySoul(p, id, node.cost())) { refuse(p, Component.literal("Not enough soul points (" + node.cost() + " needed)")); return; }
         p.sendOverlayMessage(Component.literal("Learned " + node.name()).withColor(0xffeac27c));
         // A small chime and a mote of light: the star lit up (#49). Higher stars ring higher.
         var level = (net.minecraft.server.level.ServerLevel) p.level();
@@ -252,7 +258,10 @@ public final class Progress {
         mine.put(ability.id(), new long[]{now + rest, rest});
         if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
         if (!ability.id().startsWith("legend_")) { castVfx(p, ability); impact(p, ability); }   // playtest moves bring their own
-        if (hit) Packages.used(p, ability.id());
+        if (hit) {
+            Packages.used(p, ability.id());
+            eternia.creation.Creation.practice(p, ability.id());
+        }
     }
 
     /**

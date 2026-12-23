@@ -2,9 +2,10 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:book",
     "minecraft:flint",
-    "minecraft:copper_ingot"
+    "minecraft:copper_ingot",
+    "minecraft:paper",
+    "minecraft:string"
   ],
   "result": {
     "id": "eternia:skill_book",
@@ -14,10 +15,11 @@
         "skill": "universal_measured_counter"
       },
       "minecraft:custom_name": {
-        "text": "Skill Book: Measured Counter",
+        "text": "Skill Scroll: Measured Counter",
         "color": "gold",
         "italic": false
-      }
+      },
+      "minecraft:item_model": "eternia:scroll/guard"
     }
   }
 }

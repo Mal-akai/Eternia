@@ -1,0 +1,17 @@
+{
+ "type": "neoforge:add_spawns",
+ "biomes": [
+  "minecraft:taiga",
+  "minecraft:old_growth_spruce_taiga",
+  "minecraft:snowy_taiga"
+ ],
+ "spawners": {
+  "type": "eternia:worg",
+  "count": {
+   "type": "minecraft:uniform",
+   "min_inclusive": 2,
+   "max_inclusive": 4
+  },
+  "weight": 10
+ }
+}

@@ -15,7 +15,7 @@ public final class WhiteRoomScreen extends Screen {
     boolean waiting;
     CreationOpen data;
     final boolean preview;
-    int stage, power = -1, past = -1;
+    int stage, power = -1, past = -1, lineage = -1, answer = -1;
     final long born = System.currentTimeMillis();
 
     public WhiteRoomScreen(CreationOpen data, boolean preview, int stage) {
@@ -88,11 +88,13 @@ public final class WhiteRoomScreen extends Screen {
     int top() { return Math.max(8, (height - 248) / 2); }
     int bottom() { return height - top(); }
     int split() { return left() + Math.min(174, panelW() * 42 / 100); }
-    int count() { return stage == 2 ? data.names().size() : Creation.BACKGROUNDS.size(); }
+    FirstBreath.Kind kind() { return FirstBreath.KINDS.get(lineage); }
+    FirstBreath.Answer decision() { return kind().answers().get(answer); }
+    int count() { return stage == 1 ? FirstBreath.KINDS.size() : stage == 4 ? kind().answers().size() : stage == 2 ? data.names().size() : Creation.BACKGROUNDS.size(); }
     int rowH() { return Math.min(36, (bottom() - top() - 68) / Math.max(1, count())); }
     int rowY(int i) { return top() + 35 + i * rowH(); }
-    int selected() { return stage == 2 ? power : past; }
-    boolean choosing() { return stage == 2 || stage == 3; }
+    int selected() { return stage == 1 ? lineage : stage == 4 ? answer : stage == 2 ? power : past; }
+    boolean choosing() { return stage >= 1 && stage <= 4; }
     boolean ready() { return !waiting && (!choosing() || selected() >= 0); }
 
     static boolean inside(double x, double y, int l, int t, int w, int h) {
@@ -108,22 +110,44 @@ public final class WhiteRoomScreen extends Screen {
         return bg.story() + "\n\n" + String.join(", ", items);
     }
 
+    String technique(String id) {
+        var skill = eternia.progress.Abilities.ALL.get(id);
+        if (skill == null) return "Unavailable";
+        return skill.name() + "  /  " + skill.cost() + " Stamina, " + skill.cooldownTicks()/20 + "s cooldown\n" + skill.description();
+    }
+
     String details() {
         return switch (stage) {
-            case 0 -> "A ripple crosses the water. The figure opposite you speaks.\n\n"
-                + "\"Before you leave, ask me for three things. A body, a gift, and a memory to carry into Eternia.\"\n\n"
-                + "Esc to leave. Return to continue.";
-            case 1 -> "Human\n\n\"Your first breath will be human. What you become after that is yours to decide.\"\n\n"
-                + "Human is the only body available in this age. Your gift and past life are still yours to choose.";
-            case 2 -> power < 0 ? "Choose a gift to inspect its first technique and what you can unlock.\n\n"
-                + "Successful casts build mastery. Rerolling replaces all offers and changes your hidden Word."
-                : data.descriptions().get(power);
-            case 3 -> past < 0 ? "Choose a memory to see your starting training, equipment and books."
+            case 0 -> "The water remembers three faces.\n\n"
+                + "The figure holds a finger to the surface. Three ripples travel toward you.\n\n"
+                + "“The first is the body that carries you. The second is the gift you will practice. The third is a life you almost remember.”\n\n"
+                + "Your Word is hidden. Your body does not decide your gift. You can change your choices before sealing. A reroll is spent immediately.";
+            case 1 -> lineage < 0 ? "Choose a reflection.\n\nEach body brings a permanent trait and one active technique. All three can choose any memory."
+                : kind().name() + "\n\n" + kind().passive() + "\n" + technique(kind().innate()) + "\n\n" + kind().story();
+            case 2 -> power < 0 ? "Choose a gift.\n\nCompare your starting technique, cost and cooldown. Later techniques unlock with successful casts. Rerolling replaces every offer and changes your hidden Word."
+                : data.names().get(power) + "\n" + data.descriptions().get(power);
+            case 3 -> past < 0 ? "Which life do you remember?\n\nChoose your training and equipment. A scroll must be used before its skill can be assigned."
                 : kit(Creation.BACKGROUNDS.get(past));
-            default -> "Human   /   " + Creation.BACKGROUNDS.get(past).name() + "\n\n" + data.names().get(power)
-                + "\n" + data.descriptions().get(power).split("\n\n", 2)[0] + "\n\n"
-                + kit(Creation.BACKGROUNDS.get(past)) + "\n\nSeal your wishes to enter Eternia.";
+            case 4 -> answer < 0 ? kind().scene() + "\n\nChoose an action. Your answer gives you one scroll. You can preview all three."
+                : decision().outcome() + "\n\nScroll reward\n" + technique(decision().scroll()) + "\n\n" + decision().lesson();
+            default -> kind().name() + "  /  " + Creation.BACKGROUNDS.get(past).name() + "\n"
+                + kind().passive() + "\n" + technique(kind().innate()) + "\n\n"
+                + data.names().get(power) + "\n" + data.descriptions().get(power).split("\n\n", 2)[0]
+                + "\n\n" + kit(Creation.BACKGROUNDS.get(past)) + "\n\nFirst lesson  /  " + technique(decision().scroll())
+                + "\n\nSeal once to enter Eternia. Your gift and innate technique take the first free keys. Learn your scroll and cast all three techniques to earn another scroll.";
         };
+    }
+
+    // A hand, horns and a pair of wings. Rendered in logical pixels at any GUI scale.
+    private static final int[][] SIGILS = {
+        {16,84,85,341,341,343,254,124,56},
+        {257,387,198,108,254,186,124,40,16},
+        {257,387,455,511,186,124,84,16,16}
+    };
+    void sigil(GuiGraphicsExtractor g,int id,int x,int y,boolean selected){
+        int color = selected ? GOLD : id==0 ? 0xff815324 : id==1 ? 0xff893851 : SEA;
+        for (int j=0;j<9;j++) for (int i=0;i<9;i++)
+            if ((SIGILS[id][j] & (1<<i))!=0) g.fill(x+i*2,y+j*2,x+i*2+2,y+j*2+2,color);
     }
 
     void stages(GuiGraphicsExtractor g, int mx, int my) {
@@ -134,6 +158,7 @@ public final class WhiteRoomScreen extends Screen {
             case 1 -> "I    /    A body for your soul";
             case 2 -> "II    /    A gift from Systemus";
             case 3 -> "III    /    A life remembered";
+            case 4 -> "The first lesson";
             default -> "Seal your three wishes";
         };
         g.fill(l + 3, t + 4, r + 3, b + 4, 0x40223648);
@@ -159,11 +184,15 @@ public final class WhiteRoomScreen extends Screen {
                 boolean hover = inside(mx, my, l + 5, y, w, h);
                 g.fill(l + 5, y, l + 5 + w, y + h, active ? INK : hover ? 0xffffffff : 0xffedf5f5);
                 if (active) g.fill(l + 5, y, l + 8, y + h, GOLD);
-                String name = stage == 2 ? data.names().get(i) : Creation.BACKGROUNDS.get(i).name();
-                var rows = font.split(Component.literal(name), w - 12);
+                String name = stage == 1 ? FirstBreath.KINDS.get(i).name()
+                    : stage == 4 ? kind().answers().get(i).label()
+                    : stage == 2 ? data.names().get(i) : Creation.BACKGROUNDS.get(i).name();
+                int indent = stage == 1 && h >= 20 ? 24 : 0;
+                if (indent>0) sigil(g,i,l+11,y+(h-18)/2,active);
+                var rows = font.split(Component.literal(name), w - 12 - indent);
                 int yy = y + (h - rows.size() * 9) / 2;
                 for (var row : rows) {
-                    g.text(font, row, l + 11, yy, active ? GOLD : INK, false);
+                    g.text(font, row, l + 11 + indent, yy, active ? GOLD : INK, false);
                     yy += 9;
                 }
             }
@@ -186,7 +215,7 @@ public final class WhiteRoomScreen extends Screen {
         if (stage > 0) button(g, mx, my, l + 5, 52, "Back", !waiting);
         if (stage == 2 && !preview && data.rerollsLeft() > 0)
             button(g, mx, my, l + 61, 104, "Reroll (" + data.rerollsLeft() + " left)", !waiting);
-        button(g, mx, my, r - 112, 107, stage == 4 ? "Enter Eternia" : stage == 0 ? "Listen" : "Continue", ready());
+        button(g, mx, my, r - 112, 107, stage == 5 ? "Enter Eternia" : stage == 0 ? "Listen" : "Continue", ready());
     }
 
     void button(GuiGraphicsExtractor g, int mx, int my, int x, int w, String label, boolean enabled) {
@@ -208,7 +237,12 @@ public final class WhiteRoomScreen extends Screen {
         int l = left(), by = bottom() - 24;
         if (choosing()) for (int i = 0; i < count(); i++) {
             if (inside(x, y, l + 5, rowY(i), split() - l - 10, rowH() - 2)) {
-                if (stage == 2) power = i; else past = i;
+                if (stage == 1) {
+                    if (lineage != i) answer = -1;
+                    lineage = i;
+                } else if (stage == 2) power = i;
+                else if (stage == 3) past = i;
+                else answer = i;
                 scroll = 0;
                 return true;
             }
@@ -218,10 +252,11 @@ public final class WhiteRoomScreen extends Screen {
             waiting = true;
             ClientPacketDistributor.sendToServer(new CreationChoice(CreationChoice.REROLL, 0, ""));
         } else if (ready() && inside(x, y, l + panelW() - 112, by, 107, 18)) {
-            if (stage < 4) stage++;
+            if (stage < 5) stage++;
             else {
                 if (!preview) {
-                    ClientPacketDistributor.sendToServer(new CreationChoice(CreationChoice.CONFIRM, power, Creation.BACKGROUNDS.get(past).id()));
+                    ClientPacketDistributor.sendToServer(new CreationChoice(CreationChoice.CONFIRM, power,
+                        FirstBreath.encode(kind(), answer, Creation.BACKGROUNDS.get(past).id(), data.rerollsLeft())));
                     confirmedAt = System.currentTimeMillis();
                 }
                 Minecraft.getInstance().gui.setScreen(null);
@@ -272,7 +307,7 @@ public final class WhiteRoomScreen extends Screen {
         var gifts = eternia.progress.Packages.ALL.values().stream().filter(p -> p.word().equals("RESONATE")).toList();
         var s = new WhiteRoomScreen(new CreationOpen(gifts.stream().map(eternia.progress.Packages.Pack::name).toList(),
             gifts.stream().map(eternia.progress.Packages::preview).toList(), 2), true, stage);
-        s.power = power; s.past = past;
+        s.power = power; s.past = past; s.lineage = stage >= 2 ? 0 : -1; s.answer = stage >= 5 ? 0 : -1;
         Minecraft.getInstance().gui.setScreen(s);
     }
 }

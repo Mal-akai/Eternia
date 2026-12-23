@@ -173,6 +173,208 @@ c("dawn_colossus", "Dawn Colossus", "biped", 3.0, 3.9, "guardian", "end", ["mine
   dict(base="#d8c8a8", accent="#a08a68", belly="#fff4d8", eye="#ffffff", pattern="glowlines", glow="#ffe8a0",
        shoulders=True, bulky=True, halo=True), group=(1, 1), weight=1)
 
+# ---------------------------------------------------------------------------------------------------------------
+# Monsters adapted from the D&D SRD 5.2.1 (GOD/Noxys, 23 Dec: "we use the monsterbook from dungeons and dragons 5.5e").
+# The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License,
+# available at https://creativecommons.org/licenses/by/4.0/legalcode. Names come from the SRD; the models, textures,
+# notes and mechanics are Eternia's own. Eternia canon picks the set: no fiends (Demonkind is canon), no celestials,
+# no undead, no giants (Titan lineage is canon) and no sapient peoples. Only monsters, beasts, oozes, plants and
+# elementals. Tier from CR: up to 1/2 -> 1, 1-2 -> 2, 3-5 -> 3, 6-10 -> 4, 11+ -> 5.
+# ---------------------------------------------------------------------------------------------------------------
+CAVES = ["minecraft:dripstone_caves", "minecraft:lush_caves", "minecraft:deep_dark"]
+c("stirge", "Stirge", "flyer", 0.5, 0.5, "hostile", "overworld", ["minecraft:swamp", "minecraft:mangrove_swamp"] + CAVES[:2], 1,
+  ["melee", "weakness", "flee_dash"], ["minecraft:string", "minecraft:spider_eye"],
+  "A small bloodsucking flier that latches on, drinks and darts away. It comes in clouds at dusk near still water. [SRD 5.2.1]",
+  dict(base="#6a3a3a", accent="#3a1e1e", belly="#a06060", eye="#ff4040", pattern="mottle", wing="#4a2a2a", beak=True),
+  mode="fly", group=(2, 4))
+c("gray_ooze", "Gray Ooze", "blob", 0.9, 0.5, "ambusher", "overworld", CAVES, 1, ["melee", "weakness", "slow"],
+  ["minecraft:slime_ball", "minecraft:iron_nugget"],
+  "A puddle of wet stone that eats metal. It lies flat until something steps close. Watch for oddly glossy floors. [SRD 5.2.1]",
+  dict(base="#7a7a76", accent="#5a5a58", belly="#9a9a94", eye="#c8c8c0", pattern="mottle", glow="#b8b8b0"), group=(1, 1))
+c("violet_fungus", "Violet Fungus", "blob", 0.7, 1.0, "ambusher", "overworld", ["minecraft:lush_caves", "minecraft:dripstone_caves"], 1,
+  ["melee", "poison"], ["minecraft:brown_mushroom", "minecraft:bone_meal"],
+  "A rooted cave fungus that lashes passers-by with rotting tendrils. It cannot chase you; it only waits. [SRD 5.2.1]",
+  dict(base="#6a3a8a", accent="#3a1e52", belly="#9a6ab8", eye="#e0b0ff", pattern="speckle", glow="#c080ff"), group=(1, 3))
+c("awakened_shrub", "Awakened Shrub", "biped", 0.6, 0.9, "neutral", "overworld", "#minecraft:is_forest", 1, ["melee"],
+  ["minecraft:stick", "minecraft:oak_sapling"],
+  "A bush that a strong Tao current woke into motion. It wanders and leaves you alone unless you cut at it. [SRD 5.2.1]",
+  dict(base="#3e6a2e", accent="#2a4a1e", belly="#5a8a3e", eye="#d8f080", pattern="bark", moss=True, longarms=True), group=(1, 3))
+c("axe_beak", "Axe Beak", "biped", 0.9, 1.9, "neutral", "overworld", ["minecraft:savanna", "minecraft:savanna_plateau", "minecraft:plains"], 1,
+  ["melee", "charge"], ["minecraft:feather", "minecraft:chicken"],
+  "A tall flightless bird with a beak like a hatchet. It sprints after anything that runs from it. [SRD 5.2.1]",
+  dict(base="#8a6a3e", accent="#5a4228", belly="#c8a87a", eye="#101010", pattern="feathers", beak=True, neck=True), group=(1, 3))
+c("rust_monster", "Rust Monster", "quadruped", 1.0, 0.9, "hostile", "overworld", CAVES[:2], 1, ["melee", "weakness"],
+  ["minecraft:iron_nugget", "minecraft:copper_ingot"],
+  "An armored cave insect that eats metal and smells iron through rock. Its feelers rot weapons; fight it with stone or fists. [SRD 5.2.1]",
+  dict(base="#9a5a2e", accent="#6a3a1e", belly="#c8885a", eye="#101010", pattern="plates", legs=0.34, tail=True), group=(1, 2))
+c("darkmantle", "Darkmantle", "flyer", 0.6, 0.5, "ambusher", "overworld", CAVES, 1, ["melee", "blindness", "area:darkness"],
+  ["minecraft:ink_sac", "minecraft:string"],
+  "A cave flier that hangs from the ceiling like a stalactite and drops on prey, smothering light around it. [SRD 5.2.1]",
+  dict(base="#2a2e3a", accent="#14161e", belly="#4a4e5e", eye="#80a0ff", pattern="speckle", wing="#1e222e", ray=True), mode="fly", group=(1, 2))
+for mid, mname, el, biomes, colors, loot in [
+    ("steam_mephit", "Steam Mephit", "water", ["minecraft:warm_ocean", "minecraft:swamp", "minecraft:mangrove_swamp"], ("#d8e4ea", "#8aa8b8", "#ffffff"), ["minecraft:prismarine_crystals"]),
+    ("dust_mephit", "Dust Mephit", "earth", ["minecraft:desert", "minecraft:badlands", "minecraft:eroded_badlands"], ("#a8906a", "#6a5a40", "#e0c8a0"), ["minecraft:sand", "minecraft:redstone"]),
+    ("ice_mephit", "Ice Mephit", "ice", ["minecraft:snowy_slopes", "minecraft:frozen_peaks", "minecraft:ice_spikes"], ("#bfe8f4", "#7ab8d0", "#ffffff"), ["minecraft:snowball", "minecraft:blue_ice"]),
+    ("magma_mephit", "Magma Mephit", "fire", ["minecraft:basalt_deltas", "minecraft:nether_wastes"], ("#5a2a1e", "#2a1410", "#ff8a30"), ["minecraft:magma_cream"]),
+]:
+    c(mid, mname, "flyer", 0.6, 0.8, "hostile", "nether" if el == "fire" else "overworld", biomes, 1,
+      ["melee", "hit:" + el, "flee_dash"], loot,
+      f"A small impish spirit of {el}. It is spiteful and fragile, and bursts into its element when it dies. [SRD 5.2.1]",
+      dict(base=colors[0], accent=colors[1], belly=colors[2], eye="#fff0a0", pattern="wisp", glow=colors[2], wing=colors[1]),
+      mode="fly", group=(1, 3))
+c("magmin", "Magmin", "biped", 0.6, 1.0, "hostile", "nether", ["minecraft:basalt_deltas", "minecraft:crimson_forest"], 1,
+  ["melee", "hit:fire", "burn"], ["minecraft:magma_cream", "minecraft:blaze_powder"],
+  "A squat creature of molten stone that sets fire to whatever it touches. It is curious, not cruel. Keep it away from wood. [SRD 5.2.1]",
+  dict(base="#3a2420", accent="#1e1210", belly="#ff7a2a", eye="#ffe060", pattern="cracks", glow="#ff9a30", hunch=True), group=(1, 2))
+c("cockatrice", "Cockatrice", "flyer", 0.6, 0.7, "hostile", "overworld", ["minecraft:plains", "minecraft:meadow", "minecraft:savanna"], 1,
+  ["melee", "slow"], ["minecraft:feather", "minecraft:egg"],
+  "A lizard-tailed rooster. Its peck stiffens flesh toward stone; walk it off before the next one lands. [SRD 5.2.1]",
+  dict(base="#c8a85a", accent="#7a6a2e", belly="#e8d8a0", eye="#ff3030", pattern="feathers", beak=True, crest=True, wing="#8a7a3e"),
+  mode="fly", group=(1, 2))
+c("worg", "Worg", "quadruped", 1.3, 1.4, "hostile", "overworld", ["minecraft:taiga", "minecraft:old_growth_spruce_taiga", "minecraft:snowy_taiga"], 1,
+  ["melee", "charge"], ["minecraft:leather", "minecraft:bone"],
+  "A huge, cunning wolf that hunts in packs and remembers faces. A lone traveler at night is its favorite prey. [SRD 5.2.1]",
+  dict(base="#3a3430", accent="#1e1a18", belly="#6a5e54", eye="#ffcc40", pattern="shag", snout=True, ears=True, tail=True, legs=0.42),
+  group=(2, 4))
+c("ankheg", "Ankheg", "quadruped", 1.6, 1.0, "ambusher", "overworld", ["minecraft:plains", "minecraft:sunflower_plains", "minecraft:savanna"], 2,
+  ["melee", "lunge", "poison"], ["minecraft:leather", "minecraft:bone"],
+  "A burrowing insect as long as a cart. It bursts up through farmland and spits acid. Fresh mounds of soil mean it is close. [SRD 5.2.1]",
+  dict(base="#6a5a2e", accent="#3a321a", belly="#9a8a5a", eye="#101010", pattern="plates", legs=0.3, longfront=True, eyes=2), group=(1, 1))
+c("gelatinous_cube", "Gelatinous Cube", "blob", 1.6, 1.6, "ambusher", "overworld", CAVES[:2], 2, ["melee", "slow", "poison"],
+  ["minecraft:slime_ball", "minecraft:gold_nugget", "minecraft:bone"],
+  "A clear cube that sweeps cave passages clean and swallows what it finds. Bones and coins hang inside it. Look for a wall that wobbles. [SRD 5.2.1]",
+  dict(base="#7ad8b8", accent="#4a9a80", belly="#b8f4e0", eye="#e8fff8", pattern="plain", glow="#9af0d0", shell=True), group=(1, 1))
+c("ochre_jelly", "Ochre Jelly", "blob", 1.2, 0.6, "hostile", "overworld", CAVES, 2, ["melee", "poison", "slow"],
+  ["minecraft:slime_ball", "minecraft:honeycomb"],
+  "A yellow jelly that slides under doors and digests flesh. Hard blows split it into smaller jellies, so fire works better than blades. [SRD 5.2.1]",
+  dict(base="#c8a030", accent="#8a6a1e", belly="#e8c860", eye="#fff0a0", pattern="mottle", glow="#ffd860"), group=(1, 1))
+c("ettercap", "Ettercap", "biped", 0.8, 1.7, "hostile", "overworld", ["minecraft:dark_forest", "minecraft:old_growth_birch_forest"], 2,
+  ["melee", "poison", "slow"], ["minecraft:string", "minecraft:spider_eye", "minecraft:cobweb"],
+  "A hunched spider-keeper that lays web traps between trees and herds giant spiders. Burn the webs before you walk through. [SRD 5.2.1]",
+  dict(base="#4a3e2e", accent="#2a221a", belly="#7a6a4e", eye="#ff5050", pattern="speckle", hunch=True, longarms=True, eyes=4), group=(1, 1))
+c("death_dog", "Death Dog", "quadruped", 1.1, 1.0, "hostile", "overworld", ["minecraft:desert", "minecraft:badlands"], 2,
+  ["melee", "weakness", "charge"], ["minecraft:bone", "minecraft:leather"],
+  "A two-headed desert hound whose bite carries a wasting sickness. It hunts in pairs. [SRD 5.2.1]",
+  dict(base="#5a4232", accent="#2e221a", belly="#8a6a52", eye="#ff3020", pattern="mottle", snout=True, ears=True, tail=True, legs=0.4),
+  group=(1, 2))
+c("harpy", "Harpy", "flyer", 0.8, 1.6, "hostile", "overworld", ["minecraft:stony_shore", "minecraft:windswept_hills", "minecraft:stony_peaks"], 2,
+  ["melee", "slow", "swoop"], ["minecraft:feather"],
+  "A winged cliff hunter whose song pulls you toward the edge. Cover your ears and keep your back to the rock. [SRD 5.2.1]",
+  dict(base="#7a6a5a", accent="#4a3e32", belly="#c8b8a0", eye="#ffd040", pattern="feathers", wing="#5a4a3a", crest=True),
+  mode="fly", group=(1, 3))
+c("hippogriff", "Hippogriff", "flyer", 1.4, 1.6, "neutral", "overworld", ["minecraft:meadow", "minecraft:windswept_hills", "minecraft:cherry_grove"], 2,
+  ["melee", "swoop"], ["minecraft:feather", "minecraft:leather"],
+  "Half eagle, half horse. Hippogriffs nest on high meadows and only fight to protect their young. [SRD 5.2.1]",
+  dict(base="#a88a5a", accent="#6a5232", belly="#e0d0b0", eye="#101010", pattern="feathers", wing="#8a6a42", beak=True),
+  mode="fly", group=(1, 2))
+c("griffon", "Griffon", "flyer", 1.6, 1.7, "hostile", "overworld", ["minecraft:jagged_peaks", "minecraft:stony_peaks", "minecraft:windswept_gravelly_hills"], 2,
+  ["melee", "swoop", "push"], ["minecraft:feather", "minecraft:leather"],
+  "An eagle-headed lion that hunts horses and lone riders from mountain eyries. Its dive comes from above and behind. [SRD 5.2.1]",
+  dict(base="#b89a5a", accent="#7a5e2e", belly="#e8d8b0", eye="#ffb020", pattern="feathers", wing="#9a7a42", beak=True, tail=True),
+  mode="fly", group=(1, 2))
+c("gargoyle", "Gargoyle", "flyer", 0.9, 1.6, "ambusher", "overworld", ["minecraft:stony_peaks", "minecraft:windswept_hills", "minecraft:dripstone_caves"], 2,
+  ["melee", "hit:earth"], ["minecraft:cobblestone", "minecraft:flint"],
+  "A stone-skinned flier that sits as still as a carving for days before it moves. If an outcrop seems to watch you, it is. [SRD 5.2.1]",
+  dict(base="#6a6a6e", accent="#3e3e42", belly="#8a8a8e", eye="#ff6030", pattern="cracks", wing="#4a4a4e", horns="crown", hornc="#3a3a3e"),
+  mode="fly", group=(1, 2))
+c("awakened_tree", "Awakened Tree", "biped", 1.6, 3.2, "guardian", "overworld", ["minecraft:old_growth_birch_forest", "minecraft:old_growth_pine_taiga"], 2,
+  ["melee", "push", "area:earth"], ["minecraft:oak_log", "minecraft:stick"],
+  "An old tree that a Tao current woke into motion. It is slow and patient, and furious with anyone holding an axe. [SRD 5.2.1]",
+  dict(base="#5a4228", accent="#3a2a18", belly="#4e6a2e", eye="#c8e060", pattern="bark", moss=True, longarms=True, bulky=True), group=(1, 1), weight=2)
+c("owlbear", "Owlbear", "quadruped", 1.6, 1.8, "hostile", "overworld", ["minecraft:forest", "minecraft:dark_forest", "minecraft:old_growth_spruce_taiga"], 3,
+  ["melee", "charge", "push"], ["minecraft:feather", "minecraft:leather", "minecraft:beef"],
+  "Bear strength with an owl's head and hunting sense. It is never not hungry. Climbing does not save you. [SRD 5.2.1]",
+  dict(base="#6a5232", accent="#3e2e1a", belly="#a88a5e", eye="#ffb020", pattern="feathers", beak=True, bulky=True, legs=0.38, ears=True),
+  group=(1, 1))
+c("basilisk", "Basilisk", "quadruped", 1.6, 0.9, "hostile", "overworld", CAVES[:2] + ["minecraft:badlands"], 3,
+  ["melee", "slow", "weakness"], ["minecraft:leather", "minecraft:stone"],
+  "A low, eight-legged lizard whose gaze stiffens flesh. Its lair is full of statues that were once visitors. Don't hold its eyes. [SRD 5.2.1]",
+  dict(base="#4a5a3a", accent="#2a3a1e", belly="#8a9a6a", eye="#ffe040", pattern="scales", legs=0.26, tail=True, ridge=6, snout=True),
+  group=(1, 1))
+c("manticore", "Manticore", "flyer", 1.7, 1.7, "hostile", "overworld", ["minecraft:badlands", "minecraft:wooded_badlands", "minecraft:windswept_savanna"], 3,
+  ["melee", "hit:earth", "swoop", "push"], ["minecraft:leather", "minecraft:arrow"],
+  "A winged lion with a tail full of spikes it fires like arrows. Stay close or stay behind cover. [SRD 5.2.1]",
+  dict(base="#a85a32", accent="#6a321a", belly="#d89a6a", eye="#ff3020", pattern="shag", wing="#7a3e22", tail=True, horns="crown", hornc="#3a2a1e"),
+  mode="fly", group=(1, 1), weight=2)
+c("winter_wolf", "Winter Wolf", "quadruped", 1.6, 1.6, "hostile", "overworld", ["minecraft:snowy_plains", "minecraft:snowy_taiga", "minecraft:ice_spikes", "minecraft:frozen_peaks"], 3,
+  ["melee", "hit:ice", "area:ice"], ["minecraft:leather", "minecraft:snowball"],
+  "A great white wolf whose breath freezes. It hunts the edges of blizzards. Stay out of the cone of its exhale. [SRD 5.2.1]",
+  dict(base="#e8eef2", accent="#a8b8c4", belly="#ffffff", eye="#60c8ff", pattern="shag", glow="#a8e8ff", snout=True, ears=True, tail=True, legs=0.44),
+  group=(1, 2))
+c("bulette", "Bulette", "quadruped", 2.0, 1.6, "hostile", "overworld", ["minecraft:plains", "minecraft:windswept_hills", "minecraft:savanna"], 3,
+  ["melee", "charge", "area:earth", "push"], ["minecraft:leather", "minecraft:iron_nugget"],
+  "The landshark: an armored burrower that leaps up out of the ground under its prey. The earth trembles before it breaks the surface. [SRD 5.2.1]",
+  dict(base="#5a6a7a", accent="#3a4452", belly="#a8a890", eye="#101010", pattern="plates", ridge=6, bulky=True, legs=0.3, snout=True),
+  group=(1, 1), weight=2)
+c("phase_spider", "Phase Spider", "quadruped", 1.6, 1.1, "ambusher", "overworld", ["minecraft:deep_dark", "minecraft:dark_forest"], 3,
+  ["melee", "poison", "flee_dash"], ["minecraft:string", "minecraft:spider_eye", "minecraft:ender_pearl"],
+  "A spider that steps half out of the world, bites and steps back in. Its webs seem to hang in nothing. [SRD 5.2.1]",
+  dict(base="#3a4a6a", accent="#1e2840", belly="#6a7ab0", eye="#a0e0ff", pattern="speckle", glow="#80c0ff", legs=0.5, abdomen=True, eyes=4),
+  group=(1, 1))
+c("shambling_mound", "Shambling Mound", "blob", 1.6, 1.6, "ambusher", "overworld", ["minecraft:swamp", "minecraft:mangrove_swamp"], 3,
+  ["melee", "slow", "area:earth"], ["minecraft:vine", "minecraft:moss_block", "minecraft:bone_meal"],
+  "A heap of rotting plants that walks. It engulfs its prey, and lightning makes it stronger, not weaker. [SRD 5.2.1]",
+  dict(base="#3e4a2a", accent="#26301a", belly="#5a6a3a", eye="#c8f060", pattern="bark", moss=True, glow="#a8e040"), group=(1, 1))
+c("fire_elemental", "Fire Elemental", "biped", 1.2, 2.2, "hostile", "nether", ["minecraft:basalt_deltas", "minecraft:nether_wastes"], 3,
+  ["melee", "hit:fire", "area:fire", "burn"], ["minecraft:blaze_powder", "minecraft:magma_cream"],
+  "A living blaze that a strong fire current gave a body. It leaves burning ground behind it. Water is the only safe road. [SRD 5.2.1]",
+  dict(base="#ff6a1a", accent="#c83a10", belly="#ffd060", eye="#ffffff", pattern="wisp", glow="#ffb040", wisp=True), group=(1, 1), weight=2)
+c("water_elemental", "Water Elemental", "blob", 1.6, 1.8, "neutral", "overworld", ["minecraft:ocean", "minecraft:deep_ocean", "minecraft:river"], 3,
+  ["melee", "hit:water", "push", "slow"], ["minecraft:prismarine_crystals", "minecraft:kelp"],
+  "A wave with a will. It drowns what it engulfs and freezes solid in hard cold. [SRD 5.2.1]",
+  dict(base="#2a6ad8", accent="#1a4290", belly="#8ad0ff", eye="#e0f8ff", pattern="wisp", glow="#7ac8ff", shell=True), mode="swim", group=(1, 1), weight=2)
+c("earth_elemental", "Earth Elemental", "biped", 1.6, 2.4, "guardian", "overworld", ["minecraft:stony_peaks", "minecraft:dripstone_caves"], 3,
+  ["melee", "hit:earth", "area:earth", "push"], ["minecraft:cobblestone", "minecraft:iron_nugget", "minecraft:raw_copper"],
+  "Living stone that moves through rock as easily as through air. It rises out of the walls of deep caves. [SRD 5.2.1]",
+  dict(base="#7a6a52", accent="#4a3e2e", belly="#a8906a", eye="#ffcc60", pattern="columns", glow="#e0a040", bulky=True, shoulders=True),
+  group=(1, 1), weight=2)
+c("air_elemental", "Air Elemental", "flyer", 1.2, 2.0, "hostile", "overworld", ["minecraft:windswept_hills", "minecraft:jagged_peaks", "minecraft:stony_peaks"], 3,
+  ["melee", "hit:wind", "area:wind", "push"], ["minecraft:feather", "minecraft:breeze_rod"],
+  "A whirlwind that thinks. It throws travelers off ridges and is gone before the dust settles. [SRD 5.2.1]",
+  dict(base="#dfe8ee", accent="#a8b8c4", belly="#ffffff", eye="#c8f0ff", pattern="wisp", glow="#e8f8ff", wisp=True, wing="#c8d8e0"),
+  mode="fly", group=(1, 1), weight=2)
+c("xorn", "Xorn", "blob", 1.2, 1.2, "neutral", "overworld", ["minecraft:deep_dark", "minecraft:dripstone_caves"], 3,
+  ["melee", "hit:earth"], ["minecraft:raw_iron", "minecraft:raw_gold", "minecraft:emerald"],
+  "A three-armed stone eater that swims through rock and smells gems. Carry ore and it will follow you, bargaining in grinding sounds. [SRD 5.2.1]",
+  dict(base="#7a5e4a", accent="#4a3828", belly="#a88a6a", eye="#ffe060", pattern="cracks", glow="#d0a050"), group=(1, 1), weight=2)
+c("otyugh", "Otyugh", "blob", 1.6, 1.4, "hostile", "overworld", ["minecraft:swamp", "minecraft:mangrove_swamp"], 3,
+  ["melee", "poison", "push"], ["minecraft:rotten_flesh", "minecraft:bone_meal"],
+  "A filth-eating mound with lashing tentacles and a mouth full of disease. It lairs in fetid water, and the stench warns you first. [SRD 5.2.1]",
+  dict(base="#5a5a3a", accent="#3a3a22", belly="#8a8a5a", eye="#e0ff60", pattern="mottle"), group=(1, 1), weight=2)
+c("troll", "Troll", "biped", 1.3, 2.7, "hostile", "overworld", ["minecraft:swamp", "minecraft:dark_forest", "minecraft:taiga"], 3,
+  ["melee", "push"], ["minecraft:leather", "minecraft:rotten_flesh", "minecraft:bone"],
+  "A gaunt, long-armed brute whose wounds close while you watch. Only fire stops the healing. [SRD 5.2.1]",
+  dict(base="#4a6a3e", accent="#2a3e22", belly="#7a8a5a", eye="#ffcc20", pattern="mottle", hunch=True, longarms=True), group=(1, 1), weight=2)
+c("chimera", "Chimera", "flyer", 2.0, 1.9, "hostile", "overworld", ["minecraft:badlands", "minecraft:wooded_badlands", "minecraft:jagged_peaks"], 4,
+  ["melee", "hit:fire", "area:fire", "swoop", "push"], ["minecraft:leather", "minecraft:blaze_powder", "minecraft:feather"],
+  "Lion, goat and wyrm-like beast in one winged body. It breathes fire as it dives. It is not Dragonkind. [SRD 5.2.1]",
+  dict(base="#a8743e", accent="#6a4222", belly="#d8a870", eye="#ff4020", pattern="scales", wing="#7a3e22", horns="crown", hornc="#3a2a1e", tail=True),
+  mode="fly", group=(1, 1), weight=1)
+c("hydra", "Hydra", "serpent", 2.8, 1.6, "hostile", "overworld", ["minecraft:swamp", "minecraft:mangrove_swamp"], 4,
+  ["melee", "lunge", "hit:water", "push"], ["minecraft:leather", "minecraft:prismarine_shard", "minecraft:bone"],
+  "A many-necked swamp serpent. Cut one head and it grows more, so burn the stumps. It is not Dragonkind. [SRD 5.2.1]",
+  dict(base="#3e6a4a", accent="#22402a", belly="#8ab89a", eye="#ffe040", pattern="scales", jaw=True, hood=True, crest=True),
+  mode="swim", group=(1, 1), weight=1)
+c("treant", "Treant", "biped", 2.4, 4.6, "guardian", "overworld", ["minecraft:old_growth_spruce_taiga", "minecraft:old_growth_pine_taiga", "minecraft:dark_forest"], 4,
+  ["melee", "push", "area:earth"], ["minecraft:spruce_log", "minecraft:moss_block", "minecraft:bone_meal"],
+  "An ancient tree-shepherd that guards old growth. It hurls stones at loggers and can wake the trees around it. [SRD 5.2.1]",
+  dict(base="#4a3a26", accent="#2e2416", belly="#3e5a26", eye="#e0f080", pattern="bark", moss=True, longarms=True, bulky=True, shoulders=True),
+  group=(1, 1), weight=1)
+c("behir", "Behir", "serpent", 3.4, 1.4, "hostile", "overworld", ["minecraft:jagged_peaks", "minecraft:stony_peaks", "minecraft:dripstone_caves"], 5,
+  ["melee", "lunge", "hit:lightning", "area:lightning", "push"], ["minecraft:copper_ingot", "minecraft:leather", "minecraft:lightning_rod"],
+  "A blue, many-legged serpent that crawls cliffs and swallows its prey whole. Its lightning breath forks along stone. It is not Dragonkind. [SRD 5.2.1]",
+  dict(base="#2e4a8a", accent="#1a2a52", belly="#8aa8e0", eye="#fff060", pattern="bands", glow="#9ac8ff", jaw=True, crest=True),
+  group=(1, 1), weight=1)
+c("purple_worm", "Purple Worm", "serpent", 4.0, 2.0, "hostile", "overworld", ["minecraft:desert", "minecraft:badlands", "minecraft:deep_dark"], 5,
+  ["melee", "lunge", "poison", "area:earth", "push"], ["minecraft:leather", "minecraft:raw_gold", "minecraft:diamond"],
+  "A worm as wide as a house that bores through bedrock and swallows whole caravans. Its tail stinger kills what its mouth misses. [SRD 5.2.1]",
+  dict(base="#6a2e7a", accent="#3e1a4a", belly="#a86ab8", eye="#ffd0ff", pattern="bands", jaw=True), group=(1, 1), weight=1)
+c("roc", "Roc", "flyer", 3.6, 2.6, "hostile", "overworld", ["minecraft:jagged_peaks", "minecraft:frozen_peaks", "minecraft:stony_peaks"], 5,
+  ["melee", "swoop", "push", "hit:wind"], ["minecraft:feather", "minecraft:beef"],
+  "A bird big enough to carry off a whale. A roc's shadow crossing the peaks means it is time to find a cave. [SRD 5.2.1]",
+  dict(base="#7a5a3a", accent="#4a3420", belly="#c8a87a", eye="#ffb020", pattern="feathers", wing="#5a3e26", beak=True),
+  mode="fly", group=(1, 1), weight=1)
+
 # Provisional balance by tier (delegated; see issue #1).
 HEALTH = {1: 8, 2: 18, 3: 34, 4: 70, 5: 180}
 DAMAGE = {1: 2, 2: 4, 3: 6, 4: 9, 5: 14}

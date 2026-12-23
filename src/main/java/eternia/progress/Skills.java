@@ -27,8 +27,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Universal Skills (Noxys, 20 Dec 2026): skills anyone can realistically learn, whatever their affinity, taught by
- * books (like Tensura). The Force techniques of the old Arts tree and Magic Sense are Universal Skills. Magika spells
- * are not: they belong to the circuit system. One book item carries the skill it teaches in its custom data.
+ * scrolls. The Force techniques of the old Arts tree and Magic Sense are Universal Skills. Magika spells
+ * are not: they belong to the circuit system. One scroll item carries the skill it teaches in its custom data.
  */
 public final class Skills {
     private Skills() {}
@@ -76,7 +76,7 @@ public final class Skills {
     public static List<String> universal() {
         var out = new ArrayList<String>();
         out.add("magic_sense");
-        for (var a : Abilities.ALL.values()) if ((a.fuel() == Ability.Fuel.STAMINA || Abilities.DATA_SKILLS.containsKey(a.id())) && !a.id().startsWith("gift_")) out.add(a.id());
+        for (var a : Abilities.ALL.values()) if ((a.fuel() == Ability.Fuel.STAMINA || Abilities.DATA_SKILLS.containsKey(a.id())) && !a.id().startsWith("gift_") && !a.id().startsWith("birth_")) out.add(a.id());
         return out;
     }
 
@@ -95,8 +95,9 @@ public final class Skills {
         var stack = new ItemStack(BOOK.get());
         var tag = new CompoundTag(); tag.putString("skill", skill);
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        stack.set(DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", "scroll/" + ScrollArt.seal(skill)));
         var a = Abilities.ALL.get(skill);
-        if (a != null) stack.set(DataComponents.CUSTOM_NAME, Component.literal("Skill Book: " + a.name()).withColor(0xffeac27c));
+        if (a != null) stack.set(DataComponents.CUSTOM_NAME, Component.literal("Skill Scroll: " + a.name()).withColor(0xffeac27c));
         return stack;
     }
 
@@ -110,7 +111,7 @@ public final class Skills {
             if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
             String id = skillOf(stack);
             var a = Abilities.ALL.get(id);
-            if (a == null || !universal().contains(id)) { p.sendOverlayMessage(Component.literal("The pages are blank")); return InteractionResult.FAIL; }
+            if (a == null || !universal().contains(id)) { p.sendOverlayMessage(Component.literal("The scroll is blank")); return InteractionResult.FAIL; }
             if (eternia.artisans.PlayerPoints.skills(p).contains(id)) { p.sendOverlayMessage(Component.literal("You already know " + a.name())); return InteractionResult.FAIL; }
             String need = requirement(p, id);
             if (need != null) { p.sendOverlayMessage(Component.literal(need)); return InteractionResult.FAIL; }
@@ -119,7 +120,7 @@ public final class Skills {
             Progress.sync(p);
             if (!p.isCreative()) stack.shrink(1);
             level.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 1f);
-            p.sendSystemMessage(Component.literal("You learned " + a.name() + ". Put it on a key from the Skills row of the soul tree.").withColor(0xffeac27c));
+            p.sendSystemMessage(Component.literal("You learned " + a.name() + ". Assign it to a key in Codex > Skills.").withColor(0xffeac27c));
             return InteractionResult.CONSUME;
         }
 
