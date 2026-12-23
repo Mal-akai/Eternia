@@ -252,7 +252,10 @@ public final class Progress {
         mine.put(ability.id(), new long[]{now + rest, rest});
         if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
         if (!ability.id().startsWith("legend_")) { castVfx(p, ability); impact(p, ability); }   // playtest moves bring their own
-        if (hit) Packages.used(p, ability.id());
+        if (hit) {
+            Packages.used(p, ability.id());
+            eternia.creation.Creation.practice(p, ability.id());
+        }
     }
 
     /**

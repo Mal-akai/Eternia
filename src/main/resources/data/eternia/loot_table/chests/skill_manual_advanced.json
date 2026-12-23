@@ -16,10 +16,11 @@
                   "skill": "dash"
                 },
                 "minecraft:custom_name": {
-                  "text": "Skill Book: Passing Step",
+                  "text": "Skill Scroll: Passing Step",
                   "color": "gold",
                   "italic": false
-                }
+                },
+                "minecraft:item_model": "eternia:scroll/step"
               }
             }
           ]
@@ -36,10 +37,11 @@
                   "skill": "ground_slam"
                 },
                 "minecraft:custom_name": {
-                  "text": "Skill Book: Fault Strike",
+                  "text": "Skill Scroll: Fault Strike",
                   "color": "gold",
                   "italic": false
-                }
+                },
+                "minecraft:item_model": "eternia:scroll/stone"
               }
             }
           ]
@@ -56,10 +58,11 @@
                   "skill": "iron_skin"
                 },
                 "minecraft:custom_name": {
-                  "text": "Skill Book: Rooted Stance",
+                  "text": "Skill Scroll: Rooted Stance",
                   "color": "gold",
                   "italic": false
-                }
+                },
+                "minecraft:item_model": "eternia:scroll/guard"
               }
             }
           ]
@@ -76,10 +79,11 @@
                   "skill": "technique_driving_blow"
                 },
                 "minecraft:custom_name": {
-                  "text": "Skill Book: Driving Blow",
+                  "text": "Skill Scroll: Driving Blow",
                   "color": "gold",
                   "italic": false
-                }
+                },
+                "minecraft:item_model": "eternia:scroll/strike"
               }
             }
           ]
@@ -96,10 +100,11 @@
                   "skill": "technique_shoulder_drive"
                 },
                 "minecraft:custom_name": {
-                  "text": "Skill Book: Shoulder Drive",
+                  "text": "Skill Scroll: Shoulder Drive",
                   "color": "gold",
                   "italic": false
-                }
+                },
+                "minecraft:item_model": "eternia:scroll/strike"
               }
             }
           ]
@@ -116,10 +121,11 @@
                   "skill": "technique_sweeping_step"
                 },
                 "minecraft:custom_name": {
-                  "text": "Skill Book: Sweeping Step",
+                  "text": "Skill Scroll: Sweeping Step",
                   "color": "gold",
                   "italic": false
-                }
+                },
+                "minecraft:item_model": "eternia:scroll/step"
               }
             }
           ]
@@ -136,10 +142,11 @@
                   "skill": "technique_falling_form"
                 },
                 "minecraft:custom_name": {
-                  "text": "Skill Book: Falling Form",
+                  "text": "Skill Scroll: Falling Form",
                   "color": "gold",
                   "italic": false
-                }
+                },
+                "minecraft:item_model": "eternia:scroll/wind"
               }
             }
           ]
@@ -156,10 +163,11 @@
                   "skill": "technique_measured_feint"
                 },
                 "minecraft:custom_name": {
-                  "text": "Skill Book: Measured Feint",
+                  "text": "Skill Scroll: Measured Feint",
                   "color": "gold",
                   "italic": false
-                }
+                },
+                "minecraft:item_model": "eternia:scroll/shade"
               }
             }
           ]
@@ -176,10 +184,137 @@
                   "skill": "magic_sense"
                 },
                 "minecraft:custom_name": {
-                  "text": "Skill Book: Magic Sense",
+                  "text": "Skill Scroll: Magic Sense",
                   "color": "gold",
                   "italic": false
-                }
+                },
+                "minecraft:item_model": "eternia:scroll/sight"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "field_knock"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Scroll: Bell Ringer",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/strike"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "field_trail"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Scroll: Foxfire Trail",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/sight"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "field_rime"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Scroll: Rime Trap",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/frost"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "field_veil"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Scroll: Smoke Screen",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/shade"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "field_kiln"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Scroll: Kiln Walk",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/flame"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "field_catch"
+                },
+                "minecraft:custom_name": {
+                  "text": "Skill Scroll: Catch the Wind",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/wind"
               }
             }
           ]

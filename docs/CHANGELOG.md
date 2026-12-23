@@ -1,3 +1,19 @@
+# First Breath: three playable bodies, skill scrolls and a new armory (Aristotle's batch, #15)
+
+Author: Aristotle (design, art, data); integrated by Claude. Requested by GOD/Noxys: a full White Room overhaul, playable Humankind, Demonkind and Dragonkind, scrolls instead of enchanted books, and a new 3D weapon pass.
+
+- **White Room steps:**
+  1. Choose a body (Humankind, Demonkind or a young Dragonkind).
+  2. Inspect your hidden-Word gift.
+  3. Remember a trade.
+  4. Resolve a situation unique to your body.
+  5. Review and seal.
+- **What each body gives:** one natural rank, always on (Perception, Speed or Armor), and its own active technique: Make Do, Borrowed Shadow or First Downbeat. A young dragon can only glide briefly; that is not adult flight.
+- **First lesson (optional):** cast your birth technique, your gift and a chosen scroll technique once each, in any order, for one reward scroll.
+- **Scrolls replace skill books:** 12 seal designs, 82 mapped skills, 41 recipes, two loot tables and 12 new techniques. The old skill_book id and stored data are kept, so existing books still work.
+- **Armory:** new held models for six Sacred Relics, 54 Dragonkind weapons and tools and two forged blades. Inventory icons are unchanged.
+- All numbers are playtest proposals. Applied from Aristotle's verified archive (SHA-256 checked); no third-party pixels or code.
+
 # Large Bestiary creatures take damage by body part (#18 follow-up)
 
 Author: Claude. Every creature of tier 3 and up uses the dragons' shared hit zones, read from its own model:

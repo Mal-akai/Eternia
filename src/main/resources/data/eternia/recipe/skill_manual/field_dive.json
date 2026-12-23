@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:string",
+    "minecraft:ink_sac",
+    "minecraft:kelp"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "field_dive"
+      },
+      "minecraft:custom_name": {
+        "text": "Skill Scroll: Pearl Diver",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/water"
+    }
+  }
+}

@@ -2,8 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:book",
     "minecraft:ink_sac",
+    "minecraft:string",
+    "minecraft:paper",
     "minecraft:string"
   ],
   "result": {
@@ -14,10 +15,11 @@
         "skill": "technique_measured_feint"
       },
       "minecraft:custom_name": {
-        "text": "Skill Book: Measured Feint",
+        "text": "Skill Scroll: Measured Feint",
         "color": "gold",
         "italic": false
-      }
+      },
+      "minecraft:item_model": "eternia:scroll/shade"
     }
   }
 }

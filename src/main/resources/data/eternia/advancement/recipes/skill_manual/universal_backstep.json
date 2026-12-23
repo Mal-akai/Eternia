@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_book": {
+    "has_paper": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "items": "minecraft:book"
+            "items": "minecraft:paper"
           }
         ]
       }
@@ -14,7 +14,7 @@
   },
   "requirements": [
     [
-      "has_book"
+      "has_paper"
     ]
   ],
   "rewards": {

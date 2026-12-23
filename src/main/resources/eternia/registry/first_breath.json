@@ -1,0 +1,378 @@
+{
+  "skills": [
+    {
+      "id": "birth_human",
+      "name": "Make Do",
+      "desc": "Gain speed and haste for 8s to gather supplies or escape.",
+      "fuel": "STAMINA",
+      "stamina": 12,
+      "cost": 12,
+      "cd": 24,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "self",
+          "minecraft:speed",
+          8,
+          0
+        ],
+        [
+          "self",
+          "minecraft:haste",
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "birth_demon",
+      "name": "Borrowed Shadow",
+      "desc": "Blind targets in a short cone for 2s and mark them with a glow for 6s.",
+      "fuel": "STAMINA",
+      "stamina": 15,
+      "cost": 15,
+      "cd": 20,
+      "target": "cone",
+      "range": 0,
+      "radius": 5,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "effect",
+          "minecraft:blindness",
+          2,
+          0
+        ],
+        [
+          "effect",
+          "minecraft:glowing",
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "birth_dragon",
+      "name": "First Downbeat",
+      "desc": "Spring forward and slow your fall for 5s. Aim across a gap.",
+      "fuel": "STAMINA",
+      "stamina": 16,
+      "cost": 16,
+      "cd": 18,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "self",
+          "minecraft:slow_falling",
+          5,
+          0
+        ],
+        [
+          "dash",
+          0.93,
+          0.56
+        ]
+      ]
+    },
+    {
+      "id": "field_tuck",
+      "name": "Tuck and Roll",
+      "desc": "Brace for 2s and slow your descent for 4s.",
+      "fuel": "STAMINA",
+      "stamina": 16,
+      "cost": 16,
+      "cd": 18,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "self",
+          "minecraft:resistance",
+          2,
+          0
+        ],
+        [
+          "self",
+          "minecraft:slow_falling",
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "field_knock",
+      "name": "Bell Ringer",
+      "desc": "Deal 5 damage and knock one target away within seven blocks.",
+      "fuel": "STAMINA",
+      "stamina": 17,
+      "cost": 17,
+      "cd": 9,
+      "target": "aimed",
+      "range": 7,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "damage",
+          5,
+          "NONE"
+        ],
+        [
+          "push",
+          0.55,
+          0.15
+        ]
+      ]
+    },
+    {
+      "id": "field_switchback",
+      "name": "Switchback",
+      "desc": "Vault forward and gain jump boost for 5s.",
+      "fuel": "STAMINA",
+      "stamina": 14,
+      "cost": 14,
+      "cd": 10,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "self",
+          "minecraft:jump_boost",
+          5,
+          0
+        ],
+        [
+          "dash",
+          0.68,
+          0.52
+        ]
+      ]
+    },
+    {
+      "id": "field_trail",
+      "name": "Foxfire Trail",
+      "desc": "Outline creatures ahead for 8s. See in darkness for 16s.",
+      "fuel": "STAMINA",
+      "stamina": 18,
+      "cost": 18,
+      "cd": 26,
+      "target": "cone",
+      "range": 0,
+      "radius": 8,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "effect",
+          "minecraft:glowing",
+          8,
+          0
+        ],
+        [
+          "self",
+          "minecraft:night_vision",
+          16,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "field_rally",
+      "name": "Stand Together",
+      "desc": "Give yourself and nearby players resistance for 4s.",
+      "fuel": "STAMINA",
+      "stamina": 26,
+      "cost": 26,
+      "cd": 30,
+      "target": "allies",
+      "range": 0,
+      "radius": 5,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "effect",
+          "minecraft:resistance",
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "field_rime",
+      "name": "Rime Trap",
+      "desc": "Chill one target within seven blocks and slow it for 4s.",
+      "fuel": "STAMINA",
+      "stamina": 18,
+      "cost": 18,
+      "cd": 14,
+      "target": "aimed",
+      "range": 7,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "freeze",
+          2
+        ],
+        [
+          "effect",
+          "minecraft:slowness",
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "field_quarry",
+      "name": "Quarry Rhythm",
+      "desc": "Gain haste II for 10s, trading away speed for the first 3s.",
+      "fuel": "STAMINA",
+      "stamina": 22,
+      "cost": 22,
+      "cd": 26,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "self",
+          "minecraft:haste",
+          10,
+          1
+        ],
+        [
+          "self",
+          "minecraft:slowness",
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "field_veil",
+      "name": "Smoke Screen",
+      "desc": "Blind nearby creatures for 2s and sprint for 4s.",
+      "fuel": "STAMINA",
+      "stamina": 22,
+      "cost": 22,
+      "cd": 20,
+      "target": "area",
+      "range": 0,
+      "radius": 4,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "effect",
+          "minecraft:blindness",
+          2,
+          0
+        ],
+        [
+          "self",
+          "minecraft:speed",
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "field_break",
+      "name": "Thunderclap",
+      "desc": "Throw enemies ahead up and away. Gives you time to reposition.",
+      "fuel": "STAMINA",
+      "stamina": 20,
+      "cost": 20,
+      "cd": 15,
+      "target": "cone",
+      "range": 0,
+      "radius": 5,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "push",
+          1.1,
+          0.45
+        ]
+      ]
+    },
+    {
+      "id": "field_kiln",
+      "name": "Kiln Walk",
+      "desc": "Gain fire resistance for 8s. Plan your exit first.",
+      "fuel": "STAMINA",
+      "stamina": 24,
+      "cost": 24,
+      "cd": 34,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "self",
+          "minecraft:fire_resistance",
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "field_dive",
+      "name": "Pearl Diver",
+      "desc": "Breathe underwater for 20s and swim faster for 6s.",
+      "fuel": "STAMINA",
+      "stamina": 20,
+      "cost": 20,
+      "cd": 35,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "self",
+          "minecraft:water_breathing",
+          20,
+          0
+        ],
+        [
+          "self",
+          "minecraft:dolphins_grace",
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "field_catch",
+      "name": "Catch the Wind",
+      "desc": "Give yourself and nearby players slow falling for 8s.",
+      "fuel": "STAMINA",
+      "stamina": 18,
+      "cost": 18,
+      "cd": 23,
+      "target": "allies",
+      "range": 0,
+      "radius": 6,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "effect",
+          "minecraft:slow_falling",
+          8,
+          0
+        ]
+      ]
+    }
+  ]
+}
