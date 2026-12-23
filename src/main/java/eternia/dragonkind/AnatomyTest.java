@@ -102,10 +102,12 @@ public final class AnatomyTest {
                 arrow.setPos(from.x, from.y, from.z); arrow.setOwner(p);
                 arrow.setDeltaMovement(aim.subtract(from).normalize().scale(2.5));
                 float before = bt.getHealth();
-                bt.hurtServer(w, w.damageSources().arrow(arrow, p), 20f);
+                var src = w.damageSources().arrow(arrow, p);
+                log.append(" warden ").append(zs[k]).append("->").append(Anatomy.zoneOf(bt, bt.modelNamespace(), bt.modelName(), bt.getScale(), src));
+                bt.hurtServer(w, src, 20f);
                 lost[k] = before - bt.getHealth();
             }
-            log.append(String.format(" | basalt warden head %.1f torso %.1f %s", lost[0], lost[1], lost[0] > lost[1] * 1.8 ? "OK" : "FAIL"));
+            log.append(String.format(" | basalt warden (max %.0f, armor %.0f) head %.1f torso %.1f %s", bt.getMaxHealth(), bt.getArmorValue() * 1f, lost[0], lost[1], lost[0] > lost[1] * 1.8 ? "OK" : "FAIL"));
             bt.discard();
             light.discard(); dark.discard();
         } catch (Exception ex) {
