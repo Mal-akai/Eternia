@@ -112,7 +112,12 @@ public final class Seasons {
         return base - height + off;
     }
 
-    public static void register() {
+    public static void register(net.neoforged.bus.api.IEventBus bus) {
+        bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e) ->
+            e.registrar("1").playToClient(SeasonSync.TYPE, SeasonSync.CODEC, (m, c) -> SeasonClient.receive(m)));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p) sync(p.level().getServer().overworld(), p); });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> { SeasonClock.SERVER.clear(); SeasonClock.serverOffset = 0; });
         NeoForge.EVENT_BUS.addListener(Seasons::tick);
         NeoForge.EVENT_BUS.addListener(Seasons::crops);
         NeoForge.EVENT_BUS.addListener(Seasons::commands);
@@ -123,6 +128,7 @@ public final class Seasons {
         State st = state(l);
         long index = Math.floorDiv(day(l), DAYS);
         if (index != st.lastSeason) { boolean first = st.lastSeason == Long.MIN_VALUE; st.lastSeason = index; st.setDirty(); if (!first) Disasters.roll(l, season(l)); }
+        if (l.getGameTime() % 100 == 0) sync(l, null);
         boolean raining = l.isRaining();
         st.wetTicks = Math.max(0, Math.min(24000 * 3, st.wetTicks + (raining ? 1 : -2)));
         if (l.getGameTime() % 200 == 0) st.setDirty();
@@ -130,6 +136,20 @@ public final class Seasons {
             if (p.isSpectator()) continue;
             for (int k = 0; k < SAMPLES; k++) column(l, st, p.blockPosition().offset(RNG.nextInt(RANGE * 2 + 1) - RANGE, 0, RNG.nextInt(RANGE * 2 + 1) - RANGE), raining);
         }
+    }
+
+    /** Shares the season's temperature shift with vanilla (server side) and with every client (or one joining player). */
+    static void sync(ServerLevel l, ServerPlayer only) {
+        if (SeasonClock.SERVER.isEmpty())
+            l.registryAccess().lookupOrThrow(Registries.BIOME).listElements()
+                .filter(h -> h.is(net.minecraft.tags.BiomeTags.IS_OVERWORLD)).forEach(h -> SeasonClock.SERVER.add(h.value()));
+        int s = season(l).ordinal();
+        double p = progress(l), blend = Math.max(0, (p - .75) / .25);
+        float off = Disasters.seasonOffset(l, (float) (OFFSET[s] * (1 - blend) + OFFSET[(s + 1) % 4] * blend));
+        SeasonClock.serverOffset = off;
+        var msg = new SeasonSync(off, s, (float) p, Disasters.climate(l).ordinal());
+        if (only != null) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(only, msg);
+        else for (ServerPlayer pl : l.getServer().getPlayerList().getPlayers()) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(pl, msg);
     }
 
     /** One sampled column: snow, ice, water and growth, all bounded to a block or two. */
@@ -159,7 +179,9 @@ public final class Seasons {
         if (under.is(Blocks.WATER) && under.getFluidState().isSource() && cold && open && at.isAir()) {
             l.setBlockAndUpdate(ground, Blocks.ICE.defaultBlockState()); st.ice.add(ground.asLong()); st.setDirty(); return;
         }
-        if (under.is(Blocks.ICE) && !cold && st.ice.remove(ground.asLong())) {
+        // Ice thaws when it warms if the cold made it: recorded by us, or in a place that is never frozen without winter.
+        if (under.is(Blocks.ICE) && !cold && natural(l, ground)
+            && (st.ice.remove(ground.asLong()) || l.getBiome(ground).value().getBaseTemperature() > FREEZE + .1f)) {
             l.setBlockAndUpdate(ground, Blocks.WATER.defaultBlockState()); st.setDirty(); return;
         }
         if (!cold) hydrology(l, st, ground, raining);
@@ -299,6 +321,13 @@ public final class Seasons {
         l.setBlockAndUpdate(pad.east(), Blocks.AIR.defaultBlockState());
         l.setBlockAndUpdate(top, Blocks.AIR.defaultBlockState()); l.setBlockAndUpdate(pad, Blocks.AIR.defaultBlockState());
         st.offsetDays = saved;
+        sync(l, null);
+        var biome = l.getBiome(pos).value();
+        float keep = SeasonClock.serverOffset;
+        SeasonClock.serverOffset = -3f; boolean snowsCold = biome.coldEnoughToSnow(pos, l.getSeaLevel());
+        SeasonClock.serverOffset = 3f; boolean snowsWarm = biome.coldEnoughToSnow(pos, l.getSeaLevel());
+        SeasonClock.serverOffset = keep;
+        b.append(" | vanilla biome hook ").append(snowsCold && !snowsWarm ? "on" : "OFF (" + snowsCold + "/" + snowsWarm + ")");
         return b.append(" | winter freezes temperate ground ").append(winterCold).append(", snow melted in summer ").append(melted)
             .append(", built ground protected ").append(guarded).toString();
     }

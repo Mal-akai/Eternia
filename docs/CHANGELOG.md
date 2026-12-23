@@ -1,3 +1,12 @@
+# Seasons you can see: winter snowfall, autumn leaves, scorched droughts (#22 follow-up)
+
+Author: Claude, for GOD/Noxys ("implement everything that is backlogged").
+
+- **Vanilla follows the seasons.** One small hook shifts overworld biome temperatures by the season (or the climate event). So in winter rain falls as snow, vanilla snow and ice form too, and spring thaws them. The Nether and the End never change.
+- **Leaves and grass change colour:** autumn leaves go amber and red, winter dulls the grass to straw, spring is fresh, and heatwaves and droughts scorch the land yellow-brown. Each look builds over the first third of a season and hands over at the end. Terrain colours repaint only a few times a season, not constantly.
+- **Ice thaws properly:** ice that winter formed in places that are normally unfrozen thaws in the warm seasons, including ice that vanilla froze. Ice near builds is left alone.
+- The server sends the season to players when they join and every 5 seconds.
+
 # Natural disasters: climate events, earthquakes on tectonic plates, volcanoes (branch claude/disasters)
 
 Author: Claude, from GOD/Noxys (23 Dec): "natural disasters like heatwave and droughts or a year of just winter... earthquakes and other things could be very cool too". The mods he named (Extreme Natural Disasters, Burnt) were used only as a reference for what feels good. The code and effects are Eternia's own.
