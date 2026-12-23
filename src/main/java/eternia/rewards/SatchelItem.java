@@ -45,7 +45,8 @@ public final class SatchelItem extends Item {
     }
 
     /** Opens one satchel for the player. {@code show} adds the sounds, sparkles and on-screen reveal. */
-    static void open(ServerPlayer p, Rewards.Tier tier, boolean starter, boolean show) {
+    /** Returns how many stacks it gave, or -1 when the satchel upgraded instead. */
+    static int open(ServerPlayer p, Rewards.Tier tier, boolean starter, boolean show) {
         ServerLevel l = (ServerLevel) p.level();
         if (!starter && tier.upgrade > 0 && p.getRandom().nextFloat() < tier.upgrade) {
             Rewards.Tier up = tier.next();
@@ -56,7 +57,7 @@ public final class SatchelItem extends Item {
                 title(p, Component.literal("UPGRADE!").withStyle(up.color, ChatFormatting.BOLD), Component.literal("Your satchel became " + article(up) + " " + up.title() + " Satchel").withStyle(up.color));
             }
             p.sendSystemMessage(Component.literal("✦ UPGRADE! Your " + tier.title() + " Satchel became " + article(up) + " " + up.title() + " Satchel. Open it!").withStyle(up.color, ChatFormatting.BOLD));
-            return;
+            return -1;
         }
         var table = l.getServer().reloadableRegistries().getLootTable(Rewards.table(starter ? "satchels/starter" : "satchels/" + tier.name().toLowerCase(java.util.Locale.ROOT)));
         LootParams params = new LootParams.Builder(l).withParameter(LootContextParams.ORIGIN, p.position()).withOptionalParameter(LootContextParams.THIS_ENTITY, p)
@@ -80,6 +81,7 @@ public final class SatchelItem extends Item {
         }
         if (tier.ordinal() >= 4 && !starter)
             l.getServer().getPlayerList().broadcastSystemMessage(Component.literal("★ " + p.getName().getString() + " opened " + article(tier) + " " + tier.title() + " Satchel! ").withStyle(tier.color, ChatFormatting.BOLD).append(list), false);
+        return shown;
     }
 
     static String article(Rewards.Tier t) { return t == Rewards.Tier.UNCOMMON || t == Rewards.Tier.EPIC ? "an" : "a"; }

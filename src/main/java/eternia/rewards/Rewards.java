@@ -180,13 +180,9 @@ public final class Rewards {
 
     public static String test(ServerPlayer p) {
         StringBuilder out = new StringBuilder("rewards:");
-        int before = count(p);
-        for (Tier t : Tier.values()) SatchelItem.open(p, t, false, false);
-        int gained = count(p) - before;
-        before = count(p);
-        SatchelItem.open(p, Tier.UNCOMMON, true, false);
-        int starter = count(p) - before;
-        out.append(" six satchels gave ").append(gained).append(" items, the starter ").append(starter);
+        StringBuilder per = new StringBuilder();
+        for (Tier t : Tier.values()) { int n = SatchelItem.open(p, t, false, false); per.append(t.title()).append(' ').append(n < 0 ? "upgraded" : n + " stacks").append(", "); }
+        out.append(' ').append(per).append("Starter ").append(SatchelItem.open(p, Tier.UNCOMMON, true, false)).append(" stacks");
         int[] hits = new int[6];
         java.util.Random r = new java.util.Random(3);
         for (int i = 0; i < 100_000; i++) { ItemStack s = roll(r.nextFloat(), 0); if (!s.isEmpty()) hits[s.getItem() == FATE_CACHE_ITEM.get() ? 5 : ((SatchelItem) s.getItem()).tier.ordinal()]++; }
