@@ -97,6 +97,7 @@ public final class Creation {
         if (!pending(p) || rerollsLeft(p) <= 0) return false;
         var d = PlayerPoints.journal(p);
         d.putInt("creationRerolls", d.getIntOr("creationRerolls", 0) + 1);
+        d.remove("campaignOffers");
         PlayerWord.reroll(p);
         PlayerPoints.save(p);
         return true;
@@ -121,6 +122,7 @@ public final class Creation {
         var d = PlayerPoints.journal(p);
         String gift = pack.skills().get(0).cast();
         eternia.progress.Packages.choose(p, pack);
+        d.remove("campaignOffers");
         d.putBoolean("created", true);
         d.putString("race", kind.id());
         d.putString("firstLesson", seal.answer().scroll());
@@ -140,6 +142,7 @@ public final class Creation {
         OPEN.remove(p.getUUID());
         if (WhiteRoom.in(p)) WhiteRoom.back(p);
         eternia.progress.Progress.sync(p);
+        p.sendSystemMessage(Component.literal("Four gift charges. Use /campaign to check risk and /campaign rest to recover."));
         String power = pack.name() + " (starting with " + pack.skills().get(0).name() + "; its other skills unlock as you use it)";
         p.sendSystemMessage(Component.literal("SYSTEMUS • Your wishes are granted. " + kind.name() + ", " + bg.name() + ", and the gift of " + power + ".").withColor(0xffce71));
         p.sendSystemMessage(Component.literal("Use your scroll. Cast your gift, innate technique and scroll skill once each for a reward. " + seal.answer().lesson()).withColor(0xff8a9aa6));

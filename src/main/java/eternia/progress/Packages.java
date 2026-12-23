@@ -52,6 +52,7 @@ public final class Packages {
             ALL.put(o.get("id").getAsString(), new Pack(o.get("id").getAsString(), o.get("name").getAsString(), desc,
                 o.has("sourceWord") ? o.get("sourceWord").getAsString() : "", skills));
         }
+        Campaign.install();
     }
 
     /** Registers a package-only skill as a castable ability. */
@@ -68,6 +69,8 @@ public final class Packages {
 
     /** Preserve catalog order for the index sent back by the client. Never pad with unrelated gifts. */
     public static List<Pack> offers(ServerPlayer p) {
+        if (PlayerPoints.journal(p).getBooleanOr("campaignOffers",false))
+            return ALL.values().stream().filter(pk -> pk.id().startsWith("campaign_")).toList();
         String word = PlayerWord.key(p);
         return ALL.values().stream().filter(pk -> pk.word().equals(word) && usable(pk)).toList();
     }
@@ -82,7 +85,7 @@ public final class Packages {
             String effect = a.description().split(" \\(Systemus gift", 2)[0];
             String seconds = java.math.BigDecimal.valueOf(a.cooldownTicks()).divide(java.math.BigDecimal.valueOf(20))
                 .stripTrailingZeros().toPlainString();
-            lines.add(when + "  /  " + a.name() + "\n" + a.cost() + " " + a.fuel() + "   ·   " + seconds
+            lines.add(when + "  /  " + a.name() + "\n" + Campaign.price(skill.cast(),skill.tier()) + " ch" + (a.cost()==0 ? "" : " + " + a.cost() + " " + a.fuel()) + "   ·   " + seconds
                 + "s cooldown\n" + effect.replace('\n', ' '));
         }
         return String.join("\n\n", lines);
