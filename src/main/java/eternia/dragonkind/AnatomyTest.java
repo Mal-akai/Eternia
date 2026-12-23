@@ -98,8 +98,8 @@ public final class AnatomyTest {
                 double[] c = Anatomy.centre(bt.modelNamespace(), bt.modelName(), zs[k]);
                 Vec3 aim = Anatomy.toWorld(bt, bt.getScale(), c[0], c[1], c[2]);
                 Vec3 fw = bt.getForward(), side = new Vec3(fw.z, 0, -fw.x);
-                // Head from the front; the body level from the side (from above the head is in the way on a biped).
-                Vec3 from = k == 0 ? aim.add(fw.scale(6)).add(0, 1, 0) : aim.add(side.scale(6));
+                // Head from the front; the body from behind at chest height (arms are in the way from the side, the head from above).
+                Vec3 from = k == 0 ? aim.add(fw.scale(6)).add(0, 1, 0) : aim.subtract(fw.scale(6));
                 var arrow = net.minecraft.world.entity.EntityTypes.ARROW.create(w, EntitySpawnReason.COMMAND);
                 arrow.setPos(from.x, from.y, from.z); arrow.setOwner(p);
                 arrow.setDeltaMovement(aim.subtract(from).normalize().scale(2.5));
