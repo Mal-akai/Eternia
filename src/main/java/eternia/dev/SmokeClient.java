@@ -143,7 +143,17 @@ public final class SmokeClient {
             case 50 -> showcase(mc, 7);
             case 51 -> log(mc, "35-bestiary-5");
             case 52 -> op(mc, "eternia admin maxout");
-            case 53 -> { LOG.info("Eternia smoke: after maxout {} abilities owned", mc.getSingleplayerServer() == null ? -1
+            case 53 -> {
+                if (mc.level != null && mc.player != null) {
+                    int saved = eternia.world.SeasonClock.clientSeason; float sp = eternia.world.SeasonClock.clientProgress;
+                    eternia.world.SeasonClock.clientProgress = .5f;
+                    eternia.world.SeasonClock.clientSeason = 1;
+                    int summer = net.minecraft.client.renderer.BiomeColors.getAverageFoliageColor(mc.level, mc.player.blockPosition());
+                    eternia.world.SeasonClock.clientSeason = 2;
+                    int autumn = net.minecraft.client.renderer.BiomeColors.getAverageFoliageColor(mc.level, mc.player.blockPosition());
+                    eternia.world.SeasonClock.clientSeason = saved; eternia.world.SeasonClock.clientProgress = sp;
+                    LOG.info("Eternia smoke: season colours summer #{} autumn #{} ({})", Integer.toHexString(summer & 0xffffff), Integer.toHexString(autumn & 0xffffff), summer != autumn ? "hook on" : "hook OFF");
+                } LOG.info("Eternia smoke: after maxout {} abilities owned", mc.getSingleplayerServer() == null ? -1
                 : mc.getSingleplayerServer().getPlayerList().getPlayers().stream().mapToInt(q -> eternia.progress.Progress.owned(q).size()).max().orElse(-1));
                 op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}

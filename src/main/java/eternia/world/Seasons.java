@@ -321,6 +321,11 @@ public final class Seasons {
         l.setBlockAndUpdate(pad.east(), Blocks.AIR.defaultBlockState());
         l.setBlockAndUpdate(top, Blocks.AIR.defaultBlockState()); l.setBlockAndUpdate(pad, Blocks.AIR.defaultBlockState());
         st.offsetDays = saved;
+        sync(l, null);
+        var biome = l.getBiome(pos).value();
+        float vanilla = biome.getTemperature(pos, l.getSeaLevel()), plain = biome.getBaseTemperature();
+        b.append(String.format(" | vanilla sees %.2f vs base %.2f (shift %.2f, hook %s)", vanilla, plain, SeasonClock.serverOffset,
+            Math.abs(vanilla - plain - SeasonClock.serverOffset) < .3f || SeasonClock.serverOffset == 0 ? "on" : "OFF"));
         return b.append(" | winter freezes temperate ground ").append(winterCold).append(", snow melted in summer ").append(melted)
             .append(", built ground protected ").append(guarded).toString();
     }
