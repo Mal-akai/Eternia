@@ -1,3 +1,34 @@
+# Rewards: loot satchels, Fate Caches, starter satchel, daily streak, monster drops, 50 reward relics
+
+Author: Claude. Asked for by Noxys: something fun to do almost immediately after joining.
+
+- **Loot Satchels** come in six tiers: Common, Uncommon, Rare, Epic, Legendary and Mythic. Right-click one to open it, with a sound and sparkles. Epic and above flash the result on screen.
+  - **Gamble:** instead of opening, a satchel can **upgrade** to the next tier. The chances are 12%, 9%, 6%, 4% and 2% going up the tiers.
+  - **Announcements:** Legendary and Mythic pulls are announced to the whole server.
+  - **Contents** scale with the tier:
+    - enchanted iron, diamond and then netherite gear;
+    - Eternia metals (magisteel up to hihiirokane) and mana crystal dust;
+    - God Coins;
+    - dungeon keys and skill scrolls;
+    - Adamantite and Hihiirokane blades and Sacred Relic weapons in the top tiers;
+    - a Mythic satchel always holds a Sacred Relic weapon.
+- **Fate Cache** (Eternia's lucky block). Break it and fate decides between 18 outcomes; about 63% of the weighted outcomes are good.
+  - Good: a satchel, a treasure burst, an XP fountain, a piece of gear, diamond and emerald rain, a feast, a tamed wolf or cat, a dungeon key, or two more Fate Caches.
+  - Silly: chicken rain, a cake-and-fireworks party, a saddled pig.
+  - Traps: a ring of zombies or skeletons, a hissing blast that hurts but **never breaks blocks**, an anvil from the sky, a web trap with cave spiders, a lightning strike, or a levitation launch with slow falling to land safely.
+  - No outcome destroys terrain.
+- **Monsters drop rewards.** Hostile monsters killed by a player sometimes drop satchels or a Fate Cache; Eternia's tougher creatures drop more. Mobs from spawners drop none, so mob farms don't flood the server. Per 1000 ordinary kills that comes to about:
+  - 38 Common, 12 Uncommon, 3.4 Rare and 0.6 Epic satchels;
+  - 16 Fate Caches.
+- **Starter Satchel** on first leaving the White Room. It holds:
+  - the Adventurer's Blade (an enchanted iron sword), a shield, an iron helmet and chestplate, and a bow with 24 arrows;
+  - 16 bread and 32 torches;
+  - 2 Fate Caches, 2 Common satchels, an Uncommon satchel and a Common dungeon key;
+  - 5 God Coins.
+- **Daily login streak.** Day 1 is a Common satchel, rising to an Epic satchel on day 7, and the streak then repeats. Missing a day resets the streak.
+- **50 Reward Relics** (ten finishes × crown, medal, chalice, heart, sigil, from Gilded Crown to Sunforged Sigil). They are glowing, one-of-a-kind items that **cannot be crafted or found**. They come only from creative mode or an operator's `/give` (for example `/give @p eternia:reward_gilded_crown`), for prizes, trades and events. All are in the new **Eternia • Rewards** creative tab, with the satchels and the Fate Cache.
+- All art is original pixel art from `tools/generate_rewards.py`. PROVISIONAL BALANCE: drop rates, upgrade odds and contents are first playtest values.
+
 # Dungeon keys overhaul: found keys, identifying, omens, shaping, sealed vaults, fragments
 
 Author: Claude. Approved by Noxys (all five ideas).
