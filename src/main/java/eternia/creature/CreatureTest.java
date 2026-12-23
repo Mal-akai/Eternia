@@ -89,8 +89,18 @@ public final class CreatureTest {
             double x = p.getX() + (group == 0 ? 90 : 160), z = p.getZ() + 30;
             w.getChunk((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4);
             int y = w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z));
+            if (group == 3) {
+                // Open sky over a bare stone stage, so forests and hills can't hide the lineup.
+                y += 40;
+                Vec3 f = Vec3.directionFromRotation(0, p.getYRot()), sd = new Vec3(-f.z, 0, f.x);
+                for (int a = -20; a <= 20; a++) for (int d = -2; d <= 18; d++) {
+                    Vec3 q = new Vec3(x, 0, z).add(f.scale(d)).add(sd.scale(a));
+                    w.setBlockAndUpdate(net.minecraft.core.BlockPos.containing(q.x, y - 1, q.z), net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState());
+                }
+            }
             p.teleportTo(w, x, y + 0.5, z, java.util.Set.of(), p.getYRot(), 8f, false);
         }
+        boolean stage = group >= 3;
         for (Beast old : w.getEntitiesOfClass(Beast.class, p.getBoundingBox().inflate(48), b -> b.entityTags().contains("eternia_showcase"))) old.discard();
         var ids = new ArrayList<>(Creatures.BEASTS.keySet());
         int from = group * per;
@@ -105,7 +115,7 @@ public final class CreatureTest {
             double offset = (i - (list.size() - 1) / 2.0) * 3.4;
             double depth = 9 + Math.abs(offset) * 0.15 + b.def.width() * 0.8;
             Vec3 at = p.position().add(fwd.scale(depth)).add(side.scale(offset));
-            int y = w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(at.x), (int) Math.floor(at.z));
+            int y = stage ? (int) Math.floor(p.getY()) : w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(at.x), (int) Math.floor(at.z));
             // Face the player, turned a little to show a three-quarter view.
             Vec3 look = p.position().subtract(at);
             float face = (float) (Math.toDegrees(Math.atan2(look.z, look.x)) - 90) + 35;
