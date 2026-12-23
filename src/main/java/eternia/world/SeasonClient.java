@@ -22,7 +22,7 @@ final class SeasonClient {
         if (s.season() != lastSeason || s.climate() != lastClimate || stage != lastStage) {
             boolean first = lastSeason < 0;
             lastSeason = s.season(); lastClimate = s.climate(); lastStage = stage;
-            if (!first && mc.levelRenderer != null) mc.levelRenderer.allChanged();
+            if (!first && mc.levelExtractor != null) mc.levelExtractor.allChanged();
         }
     }
 }
