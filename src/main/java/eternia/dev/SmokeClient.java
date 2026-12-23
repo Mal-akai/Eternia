@@ -131,7 +131,10 @@ public final class SmokeClient {
             case 39 -> log(mc, "29-world-mining");
             case 40 -> barriers(mc);
             case 41 -> log(mc, "30-element-barriers");
-            case 42 -> { op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            case 42 -> op(mc, "eternia admin maxout");
+            case 43 -> { LOG.info("Eternia smoke: after maxout {} abilities owned", mc.getSingleplayerServer() == null ? -1
+                : mc.getSingleplayerServer().getPlayerList().getPlayers().stream().mapToInt(q -> eternia.progress.Progress.owned(q).size()).max().orElse(-1));
+                op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }
