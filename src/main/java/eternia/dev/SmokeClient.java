@@ -162,7 +162,14 @@ public final class SmokeClient {
             case 66 -> { log(mc, "42-relic-staff"); }
             case 67 -> { op(mc, "give @s minecraft:arrow 8"); hold(mc, "houyi_bow", ""); mc.options.keyUse.setDown(true); }
             case 68 -> { log(mc, "43-relic-bow-drawn"); }
-            case 69 -> {
+            case 69 -> { mc.options.keyUse.setDown(false); hold(mc, "gungnir", ""); op(mc, "item replace entity @s weapon.offhand with eternia_dragonkind:inferno_shield"); }
+            case 70 -> { log(mc, "44-dragon-shield-held"); }
+            case 71 -> { op(mc, "clear @s eternia_relics:gungnir"); mc.options.keyUse.setDown(true); }
+            case 72 -> { LOG.info("Eternia smoke: dragon shield raised by the use key: {}", mc.player.isBlocking()); log(mc, "45-dragon-shield-raised"); }
+            case 73 -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            case 74 -> { log(mc, "46-dragon-shield-raised-front"); }
+            case 75 -> {
+                mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
                 mc.options.keyUse.setDown(false);
                 if (mc.level != null && mc.player != null) {
                     int saved = eternia.world.SeasonClock.clientSeason; float sp = eternia.world.SeasonClock.clientProgress;

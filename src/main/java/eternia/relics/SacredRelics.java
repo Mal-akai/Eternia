@@ -75,7 +75,7 @@ public final class SacredRelics {
         new Spec("houyi_bow", "Chinese • the bow of Yi, who shot down nine suns", Theme.FIRE, 0, 0, 0, 0, 2, 200,
             "Its arrows burn and deal 10 more damage", "Nine Suns", "Up to nine foes in sight within 24 blocks are struck by falling fire"),
         new Spec("aegis", "Greek • the shield of Athena", Theme.EARTH, 0, 0, 0, 0, 2, 200,
-            "+6 armour. Raise it (right-click) to stop every blow from the front", "Gorgon's Gaze", "Foes in front of you within 10 blocks turn to stone for 5 seconds"),
+            "+6 armour. Raise it (right-click) to stop blows, arrows and magic from the front", "Gorgon's Gaze", "Foes in front of you within 10 blocks turn to stone for 5 seconds"),
         new Spec("rod_of_asclepius", "Greek • the staff of the healer", Theme.HEALING, 11, -2.4, .3, 0, 3, 200,
             "Poison cannot hold you, and wounds slowly close", "Serpent's Mercy", "You and allies within 12 blocks recover 30% health and shed ailments"),
         new Spec("xiuhcoatl", "Aztec • the fire serpent of Huitzilopochtli", Theme.FIRE, 28, -2.6, .2, .1, 3, 100,
@@ -144,18 +144,16 @@ public final class SacredRelics {
         @Override public void appendHoverText(ItemStack stack, TooltipContext c, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) { describe(spec, stack, out); }
     }
 
-    /** Works from either hand. The game poses it as a shield; {@link RelicPowers} decides what it stops. */
+    /** Works from either hand, and blocks as {@link eternia.item.Shields#divine} says. */
     private static final class RelicShield extends ShieldItem implements Relic {
         private final Spec spec;
         RelicShield(Properties p, Spec s) {
-            super(p.durability(2400).enchantable(15).repairable(Items.NETHERITE_INGOT).rarity(Rarity.EPIC).fireResistant().attributes(mods(s)));
+            super(eternia.item.Shields.divine(p).durability(2400).enchantable(15).repairable(Items.NETHERITE_INGOT).rarity(Rarity.EPIC).fireResistant().attributes(mods(s)));
             spec = s;
         }
         @Override public Spec spec() { return spec; }
         @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
-            if (player.isSecondaryUseActive()) return invoke(level, player, hand, spec);
-            player.startUsingItem(hand);
-            return InteractionResult.CONSUME;
+            return player.isSecondaryUseActive() ? invoke(level, player, hand, spec) : super.use(level, player, hand);
         }
         @Override public ItemUseAnimation getUseAnimation(ItemStack stack) { return ItemUseAnimation.BLOCK; }
         @Override public int getUseDuration(ItemStack stack, LivingEntity user) { return 72000; }

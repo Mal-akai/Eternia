@@ -15,7 +15,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
@@ -309,13 +308,6 @@ public final class RelicPowers {
         LivingEntity victim = e.getEntity();
         DamageSource src = e.getSource();
         if (victim instanceof ServerPlayer p) {
-            if (raised(p, src)) {
-                e.setCanceled(true);
-                var hand = p.getUsedItemHand();
-                p.getUseItem().hurtAndBreak(1 + (int) (e.getAmount() / 4), p, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
-                sound(p, SoundEvents.SHIELD_BLOCK.value(), .8f);
-                return;
-            }
             if (SacredRelics.is(p.getMainHandItem(), "zomorrodnegar") && eternia.race.Physiology.magical(src)) e.setAmount(e.getAmount() * .7f);
         }
         if (!(src.getEntity() instanceof ServerPlayer p)) return;
@@ -340,13 +332,6 @@ public final class RelicPowers {
 
     private static boolean unholy(LivingEntity e) {
         return e.getType().builtInRegistryHolder().is(EntityTypeTags.UNDEAD) || e instanceof ServerPlayer q && eternia.race.Physiology.race(q).equals("demon");
-    }
-
-    /** True if the Aegis is up and the blow comes from the front. */
-    private static boolean raised(ServerPlayer p, DamageSource src) {
-        if (!p.isUsingItem() || !SacredRelics.is(p.getUseItem(), "aegis") || src.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
-        Vec3 from = src.getSourcePosition();
-        return from != null && from.subtract(p.position()).multiply(1, 0, 1).normalize().dot(p.getLookAngle().multiply(1, 0, 1).normalize()) > 0;
     }
 
     /** After a blow with a relic lands. */
@@ -472,13 +457,6 @@ public final class RelicPowers {
             if (use(p, stack, s)) ok = false;                         // spent
             setCharges(stack, 0, dawn(l) - 1); refill(stack, s, l);
             if (charges(stack, s) != s.charges()) ok = false;        // a new dawn
-            if (s.id().equals("aegis")) {
-                p.startUsingItem(InteractionHand.MAIN_HAND);
-                p.damageCooldownTime = 0; p.setInvulnerableTime(0); float h = p.getHealth();
-                p.hurtServer(l, p.damageSources().mobAttack(foe), 6);
-                if (p.getHealth() < h) { ok = false; report.append(" shield let a blow through;"); }
-                p.stopUsingItem();
-            }
             if (!ok) bad.add(s.id());
             foe.discard();
             for (String k : List.of(THIRST, BLOOD, GROWN, SHROUD)) p.getPersistentData().remove(k);

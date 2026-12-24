@@ -24,7 +24,7 @@ Balmung, Durandal, Excalibur, Fragarach, Harpe and Gáe Bolg are now **Shattered
 | **Tyrfing** | Norse, the cursed sword | Kills heal 4. Once it draws blood it must kill within 30 seconds or it costs you 8 health (never fatal) | **Blood Price** (3): pay a fifth of your health; the next blow is doubled |
 | **Carnwennan** | Welsh, King Arthur's dagger | Sneak Attack: +12 from behind, unseen or against the unaware | **Shroud of Shadow** (3): vanish for 10 seconds or until you strike |
 | **Yi's Sun-Slaying Bow** | Chinese, the archer who shot down nine suns | Arrows burn and deal 10 more | **Nine Suns** (2): falling fire strikes up to nine foes in sight |
-| **Aegis** | Greek, Athena's shield | +6 armour; raise it to stop every blow from the front | **Gorgon's Gaze** (2): foes in front turn to stone for 5 seconds |
+| **Aegis** | Greek, Athena's shield | +6 armour; raise it to stop blows, arrows and magic from the front; an axe can't knock it aside | **Gorgon's Gaze** (2): foes in front turn to stone for 5 seconds |
 | **Rod of Asclepius** | Greek, the healer's staff | Poison can't hold you; slow healing | **Serpent's Mercy** (3): you and allies recover 30% health and shed ailments |
 | **Xiuhcoatl** | Aztec, the fire serpent | Sets foes ablaze | **Fire Serpent** (3): flame burns everything in a 20-block line |
 | **Shamshir-e Zomorrodnegar** | Persian, the emerald-studded sword | 30% more damage to undead and demons, 30% less taken from magic | **Break the Spell** (3): strips enchantments from foes and ailments from allies |

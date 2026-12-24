@@ -1,3 +1,12 @@
+# Shields that block
+
+Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
+
+- **The six dragon shields can be raised again.** Since the move to Minecraft 26.3 right-clicking them did nothing, because the game now needs a blocking component that they lacked. They block like the ordinary shield, and their "On block" effects fire again.
+- **The Aegis blocks through the game's own system:** at once, with magic included, and an axe can't knock it aside.
+- **A raised dragon shield looks raised**, in first and third person.
+- **Test:** the launch test raises every shield in each hand and takes real hits. Front blows and arrows must do nothing, and hits from behind or with the shield lowered must hurt.
+
 # New Sacred Relics: twelve from real-world myth, all-new art
 
 Author: Claude. Direction from GOD/Noxys (24 Dec 2026): a fresh start based on real-world myth, with the old relics destroyed in the lore, and new textures because the old ones looked terrible.
