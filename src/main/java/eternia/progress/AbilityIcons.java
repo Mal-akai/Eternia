@@ -108,6 +108,15 @@ final class AbilityIcons {
         }
     }
 
+    /** PLACEHOLDER art: the Mythic skills borrow existing glyphs until they have their own (one per skill, for Aristotle). */
+    static {
+        String borrowed = "deja_vu_deja_vu=SENSE deja_vu_do_that_again=ECHO deja_vu_give_me_a_second=HASTEN deja_vu_undo=RESTORE "
+            + "personal_space_personal_space=PUSH personal_space_physics_is_optional=dash personal_space_get_over_here=PULL personal_space_my_own_little_world=GATHER "
+            + "personal_space_quick_getaway=universal_quickfoot personal_space_wrong_neighbourhood=REFLECT "
+            + "bullshit_calling_bullshit=DISRUPT bullshit_trust_me_bro=RESONATE bullshit_plot_armour=GUARD bullshit_actually=WEAKEN bullshit_manifestation=SHAPE";
+        for (String pair : borrowed.split(" ")) { int eq = pair.indexOf('='); TILES.put("mythic_" + pair.substring(0, eq), TILES.get(pair.substring(eq + 1))); }
+    }
+
     private AbilityIcons() {}
 
     static boolean draw(GuiGraphicsExtractor g, String id, int x, int y, int size) {

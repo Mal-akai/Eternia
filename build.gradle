@@ -32,6 +32,7 @@ sourceSets.test.java {
     setSrcDirs([projectDir, 'src/test/java'])
     include 'TaoTest.java'
     include 'eternia/model/**'
+    include 'eternia/mythic/**'
 }
 tasks.register('taoTest', JavaExec) {
     dependsOn testClasses
@@ -51,6 +52,14 @@ tasks.register('taoTest', JavaExec) {
     }
 }
 tasks.register('modelTest') { dependsOn 'modelModelEngineTest', 'modelStrikeTest', 'modelMeshTest' }
+
+tasks.register('mythicTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'eternia.mythic.StrainTest'
+    enableAssertions = true
+}
+tasks.named('check') { dependsOn 'mythicTest' }
 
 // Eternia's tests are runnable programs (taoTest, modelTest), not JUnit classes.
 tasks.named('test') { failOnNoDiscoveredTests = false }

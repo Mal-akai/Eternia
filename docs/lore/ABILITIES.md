@@ -48,6 +48,8 @@ Mythic abilities are powerful, and their drawbacks match. GOD/Noxys's three exam
 
 The D&D versions are balanced around 5.5e class features. In the mod we control the scaling directly.
 
+*In the mod: `eternia.mythic` runs all three (see the changelog entry "Mythic ability engine"). Distances, durations and rank thresholds there are provisional.*
+
 ### Zero: Déjà Vu (Time, Existence, Systemus)
 - **Sub-skills:**
   - *Déjà Vu:* anticipate an attack and change its outcome.

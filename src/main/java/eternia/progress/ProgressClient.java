@@ -34,6 +34,7 @@ public final class ProgressClient {
         bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(TREE); for (var k : CAST) e.register(k); e.register(WORD); e.register(WORD_NEXT); e.register(PRESET); });
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ProgressClient::keys);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ProgressClient::hud);
+        eternia.mythic.MythicClient.install();
         if (Boolean.getBoolean("eternia.smoke")) net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(eternia.dev.SmokeClient::tick);
     }
 
@@ -94,7 +95,7 @@ public final class ProgressClient {
             g.outline(bx, y, 20, 20, 0xffbb986c);
             var a = Abilities.ALL.get(s.slots().get(i));
             if (a != null) {
-                int color = switch (a.fuel()) { case STAMINA -> 0xffddae59; case MANA -> 0xff8aa6ff; case TAO -> 0xff4cbcb0; };
+                int color = eternia.mythic.Mythic.is(a.id()) ? 0xff000000 | eternia.mythic.Mythic.powerOf(a.id()).color() : switch (a.fuel()) { case STAMINA -> 0xffddae59; case MANA -> 0xff8aa6ff; case TAO -> 0xff4cbcb0; };
                 if (!AbilityIcons.draw(g, a.id(), bx + 2, y + 2, 16))
                     g.centeredText(mc.font, a.name().substring(0, 1), bx + 10, y + 6, color);
                 int total = s.cooldownTotal().get(i), left = (int) Math.max(0, s.cooldownLeft().get(i) - elapsed);

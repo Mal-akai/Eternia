@@ -16,7 +16,8 @@ import org.slf4j.LoggerFactory;
 public final class SmokeClient {
     private SmokeClient() {}
     private static final Logger LOG = LoggerFactory.getLogger("EterniaSmoke");
-    private static int ticks = -1, step;
+    /** -Deternia.smoke.step=N starts the tour at step N, to look at one page quickly. */
+    private static int ticks = -1, step = Integer.getInteger("eternia.smoke.step", 0);
     private static final int SCALE = 2, GW = 427, GH = 240;
 
     private static net.minecraft.world.phys.Vec3 home; private static float homeYaw;
@@ -161,7 +162,15 @@ public final class SmokeClient {
                     LOG.info("Eternia smoke: season colours summer #{} autumn #{} ({})", Integer.toHexString(summer & 0xffffff), Integer.toHexString(autumn & 0xffffff), summer != autumn ? "hook on" : "hook OFF");
                 } LOG.info("Eternia smoke: after maxout {} abilities owned", mc.getSingleplayerServer() == null ? -1
                 : mc.getSingleplayerServer().getPlayerList().getPlayers().stream().mapToInt(q -> eternia.progress.Progress.owned(q).size()).max().orElse(-1));
-                op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            }
+            // The Mythic meter beside the hotbar, a malfunction, and the ability's page with its locked skills.
+            case 60 -> { op(mc, "gamemode survival"); op(mc, "eternia_mythic grant personal_space"); op(mc, "eternia_mythic charges 2"); op(mc, "eternia_mythic strain 6"); }
+            case 61 -> { log(mc, "39-mythic-meter"); op(mc, "eternia_mythic malfunction 3"); }
+            case 62 -> { log(mc, "40-mythic-malfunction"); }
+            case 63 -> key(mc, InputConstants.KEY_J);
+            case 64 -> section(mc, eternia.codex.Codex.SKILLS);
+            case 65 -> { click(mc, cx + 40, cy + 114); LOG.info("Eternia smoke: skills page with a Mythic ability {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "41-mythic-skills"); }
+            case 66 -> { key(mc, InputConstants.KEY_ESCAPE); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }

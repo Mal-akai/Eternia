@@ -49,6 +49,7 @@ public final class Progress {
         Awakened.register();
         LOG_PACKAGES = Packages.ALL.size();
         eternia.creation.Creation.register();
+        eternia.mythic.Mythic.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Progress::network);
         NeoForge.EVENT_BUS.addListener(Progress::tick);
@@ -78,6 +79,7 @@ public final class Progress {
     private static void network(RegisterPayloadHandlersEvent event) {
         var r = event.registrar("1");
         r.playToClient(ProgressSync.TYPE, ProgressSync.CODEC, (msg, ctx) -> ProgressClient.receive(msg));
+        r.playToClient(eternia.mythic.MythicSync.TYPE, eternia.mythic.MythicSync.CODEC, (msg, ctx) -> eternia.mythic.MythicClient.receive(msg));
         r.playToClient(eternia.vfx.CastPose.TYPE, eternia.vfx.CastPose.CODEC, (msg, ctx) -> eternia.vfx.CastPoseClient.receive(msg));
         r.playToClient(eternia.vfx.ImpactFrame.TYPE, eternia.vfx.ImpactFrame.CODEC, (msg, ctx) -> eternia.vfx.ImpactClient.receive(msg));
         r.playToServer(ProgressAction.TYPE, ProgressAction.CODEC, Progress::action);
@@ -145,6 +147,8 @@ public final class Progress {
 
     /** Test hook for the launch test (same rules as a player click). */
     public static void smokeBuy(ServerPlayer p, String id) { buy(p, id); sync(p); }
+    /** Test only: puts an ability on the first key and presses it, through the same rules as a real key press. */
+    public static void smokePress(ServerPlayer p, String id) { var keys = List.copyOf(slots(p)); assign(p, id, 0); cast(p, 0); setSlots(p, new ArrayList<>(keys)); }
 
     /** Abilities unlocked by soul tree nodes. */
     static List<String> abilities(List<String> owned) {
@@ -156,10 +160,11 @@ public final class Progress {
     /** Skills the player has outside the tree: Universal Skills from books, and Tao Sight once the soul reaches 100. */
     static List<String> skills(ServerPlayer p) {
         var out = new ArrayList<String>();
-        for (String k : PlayerPoints.skills(p)) if (Abilities.ALL.containsKey(k)) out.add(k);
+        for (String k : PlayerPoints.skills(p)) if (Abilities.ALL.containsKey(k) && !eternia.mythic.Mythic.is(k)) out.add(k);
         String gift = PlayerPoints.journal(p).getStringOr("gift", "");
         if (Abilities.ALL.containsKey(gift)) out.add(gift);
         for (String k : Packages.skills(p)) if (!out.contains(k)) out.add(k);
+        out.addAll(eternia.mythic.Mythic.skills(p));
         if (!PlayerPoints.sealed(p) && PlayerPoints.soulPeak(p) >= 100) out.add("tao_sight");
         for (String k : eternia.dev.LegendaryProfiles.sessionMoves(p)) if (!out.contains(k)) out.add(k);
         return out;
@@ -233,6 +238,10 @@ public final class Progress {
         var mine = COOLDOWNS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
         long[] cd = mine.get(ability.id());
         if (cd != null && cd[0] > now) { p.sendOverlayMessage(Component.literal(ability.name() + " is recharging (" + ((cd[0] - now) / 20 + 1) + "s)")); return; }
+        if (eternia.mythic.Mythic.is(ability.id())) {   // charges and strain instead of Stamina, Mana or Tao
+            if (eternia.mythic.Mythic.cast(p, ability.id())) mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
+            return;
+        }
         if (!canPay(p, ability)) {
             p.sendOverlayMessage(Component.literal(switch (ability.fuel()) {
                 case STAMINA -> "Not enough Stamina";

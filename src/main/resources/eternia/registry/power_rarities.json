@@ -426,6 +426,18 @@
     "legend_prometheus_flame_preservation": {
       "rarity": "LEGENDARY",
       "status": "PROVISIONAL_PROFILE"
+    },
+    "mythic_deja_vu": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_personal_space": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_bullshit": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
     }
   },
   "skills": {
@@ -2680,6 +2692,66 @@
     "technique_measured_feint": {
       "rarity": "COMMON",
       "status": "PROVISIONAL_UNIVERSAL"
+    },
+    "mythic_deja_vu_deja_vu": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_deja_vu_do_that_again": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_deja_vu_give_me_a_second": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_deja_vu_undo": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_personal_space_personal_space": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_personal_space_physics_is_optional": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_personal_space_get_over_here": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_personal_space_my_own_little_world": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_personal_space_quick_getaway": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_personal_space_wrong_neighbourhood": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_bullshit_calling_bullshit": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_bullshit_trust_me_bro": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_bullshit_plot_armour": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_bullshit_actually": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
+    },
+    "mythic_bullshit_manifestation": {
+      "rarity": "MYTHIC",
+      "status": "CONFIRMED"
     }
   }
 }

@@ -1,3 +1,24 @@
+# Mythic ability engine: Déjà Vu, Personal Space and BULLSHIT
+
+Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
+
+- **Mythic tier only.** Every other rarity keeps its own costs. A Mythic ability uses no Mana, Tao or Stamina.
+- **Charges and strain:**
+  - Four charges. A night's sleep refills them and clears strain. A minute of sitting still eases strain by 1d4.
+  - Each use adds strain (0 to 10), then rolls a d20 against it: 5% backlash at 0-2, 15% at 3-4, 25% at 5-6, 40% at 7-8, 60% at 9, 100% at 10. Backlash takes 3 strain off.
+  - **Overclocking:** each missing charge costs 1d6 health and 2 more strain, and always malfunctions.
+  - The meter sits on the right of the screen and survives death and logging out.
+- **Malfunctions:** a table of 20 each for Time, Space and Reality, from the D&D sheets. 19 gives a charge back with a catch; 20 gives two charges back and clears the strain.
+- **Ranks I to V** come from use (10, 25, 60 and 120 uses). Advanced skills unlock at Rank III and IV; the Skills page shows them locked until then.
+- **D&D reactions** (Déjà Vu, Personal Space, Wrong Neighbourhood, Calling Bullshit, Plot Armour) are *readied*: press the key and they wait up to 10 seconds. They cost charges only if they trigger.
+- **Déjà Vu** (Time): Déjà Vu, Do That Again, Give Me a Second, Undo (Rank III). You notice when a creature starts hunting you.
+- **Personal Space** (Space): Personal Space, Physics Is Optional, Get Over Here, My Own Little World (a saved pocket dimension), Quick Getaway, Wrong Neighbourhood (Rank III). You see exact distances and sense hollow walls.
+- **BULLSHIT** (Reality): Calling Bullshit, Trust Me Bro, Plot Armour, Actually... (Rank III), Manifestation (Rank IV). Invisible creatures nearby can't fool you.
+- **Getting one:** operators only for now, with `/eternia_mythic grant deja_vu|personal_space|bullshit [player]`. They are not in character creation. A Mythic ability sits beside the birth ability. `/eternia_mythic` also has `status`, `charges`, `strain`, `rank`, `malfunction` and `revoke` for testing.
+- **CI checks:** `mythicTest` checks the charge, strain and rank arithmetic. The client launch test plays every skill and all 60 malfunctions with fixed dice, and fails the build if one goes wrong.
+- **PROVISIONAL BALANCE:** distances, durations, damage, rank thresholds and the whole of Manifestation (the sheets have no numbers for it).
+- **Needs art:** the skill icons borrow existing glyphs, and malfunctions that change how you look (chicken, 2D body, a wandering nose or mouth) use size, sounds and particles for now.
+
 # Half-blood physiology: Dragon and Demon Physiology, Humanity's Wish; dragon lore
 
 Author: Claude. Lore and direction from GOD/Noxys (24 Dec 2026).

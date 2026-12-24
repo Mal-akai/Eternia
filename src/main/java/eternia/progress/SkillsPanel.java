@@ -44,6 +44,16 @@ final class SkillsPanel extends Screen {
                 else out.add(new Row(group, "locked:" + i, sk.name() + "  (locked)"));
             }
         }
+        // The Mythic ability, if one was granted: unlocked skills, then the ones a higher rank opens.
+        var mythic = eternia.mythic.Mythic.ALL.get(eternia.mythic.MythicClient.state.ability());
+        if (mythic != null) {
+            int rank = eternia.mythic.Strain.rank(eternia.mythic.MythicClient.state.uses());
+            String group = "Mythic  (Rank " + eternia.mythic.Strain.roman(rank) + ")";
+            for (var sk : mythic.skills()) {
+                if (sk.rank() <= rank) add(out, group, sk.id());
+                else out.add(new Row(group, "sealed:" + sk.id(), sk.name() + "  (Rank " + eternia.mythic.Strain.roman(sk.rank()) + ")"));
+            }
+        }
         for (var fuel : Ability.Fuel.values()) {
             String group = switch (fuel) { case STAMINA -> "Physical (Stamina)"; case MANA -> "Magical (Mana)"; case TAO -> "Soul (Tao)"; };
             for (String id : ids) { var a = Abilities.ALL.get(id); if (a != null && a.fuel() == fuel) add(out, group, id); }
@@ -56,6 +66,7 @@ final class SkillsPanel extends Screen {
 
     /** Where a skill came from, for its details. */
     static String source(String id) {
+        if (eternia.mythic.Mythic.is(id)) return "Mythic ability: " + eternia.mythic.Mythic.powerOf(id).name() + ", Authority of " + eternia.mythic.Mythic.powerOf(id).authority();
         if (id.startsWith("birth_")) return "Innate technique of your chosen body";
         if (id.startsWith("gift_")) return "Systemus gift from the White Room";
         if (id.equals("tao_sight")) return "Your soul (100 Tao)";
@@ -92,7 +103,7 @@ final class SkillsPanel extends Screen {
             if (on || hover) g.fill(10, y, 10 + lw, y + ROW - 1, on ? 0xff3b2f17 : 0xff2b2119);
             if (!r.id().startsWith("word:") && !AbilityIcons.draw(g, r.id(), 12, y + 1, 16)) g.text(font, "✦", 16, y + 5, GOLD, false);
             int key = s.slots().indexOf(r.id());
-            int fuelColor = r.id().startsWith("word:") ? GOLD : r.id().startsWith("locked:") ? MUTED : switch (Abilities.ALL.get(r.id()).fuel()) { case STAMINA -> 0xffddae59; case MANA -> 0xff8aa6ff; case TAO -> 0xff4cbcb0; };
+            int fuelColor = r.id().startsWith("word:") ? GOLD : r.id().startsWith("locked:") || r.id().startsWith("sealed:") ? MUTED : eternia.mythic.Mythic.is(r.id()) ? 0xff000000 | eternia.mythic.Mythic.powerOf(r.id()).color() : switch (Abilities.ALL.get(r.id()).fuel()) { case STAMINA -> 0xffddae59; case MANA -> 0xff8aa6ff; case TAO -> 0xff4cbcb0; };
             g.fill(10, y + 2, 11, y + ROW - 3, fuelColor);
             g.text(font, r.name(), 32, y + 5, on ? GOLD : CREAM, false);
             if (key >= 0) { String k = TreeScreen.keyName(key); g.text(font, k, 10 + lw - 4 - font.width(k), y + 5, GOLD, false); }
@@ -110,7 +121,8 @@ final class SkillsPanel extends Screen {
             g.text(font, a.name(), dx, ty, GOLD, true); ty += 12;
             ty = g.textWithWordWrap(font, Component.literal(a.description()), dx, ty, dw, CREAM, false) + 6;
             String fuel = a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase();
-            g.text(font, "Cost: " + a.cost() + " " + fuel, dx, ty, SKY, false); ty += 11;
+            String cost = eternia.mythic.Mythic.is(a.id()) ? eternia.mythic.Mythic.cost(a.id()) : a.cost() + " " + fuel;
+            ty = g.textWithWordWrap(font, Component.literal("Cost: " + cost), dx, ty, dw, SKY, false) + 2;
             g.text(font, "Recharge: " + a.cooldownTicks() / 20 + " s", dx, ty, SKY, false); ty += 11;
             ty = g.textWithWordWrap(font, Component.literal("From: " + source(a.id())), dx, ty, dw, MUTED, false) + 2;
             int key = s.slots().indexOf(a.id());
@@ -126,6 +138,13 @@ final class SkillsPanel extends Screen {
                 if (la != null) ty = g.textWithWordWrap(font, Component.literal(la.description()), dx, ty, dw, CREAM, false) + 6;
                 g.textWithWordWrap(font, Component.literal("Unlocks when you have used " + pack.name() + "'s skills " + need + " times (now " + s.mastery() + ")."), dx, ty, dw, SKY, false);
             }
+        } else if (selected != null && selected.startsWith("sealed:")) {
+            var sk = eternia.mythic.Mythic.skill(selected.substring(7));
+            int ty = TOP + 2;
+            g.text(font, sk.name() + " (locked)", dx, ty, MUTED, true); ty += 12;
+            ty = g.textWithWordWrap(font, Component.literal(sk.description()), dx, ty, dw, CREAM, false) + 6;
+            ty = g.textWithWordWrap(font, Component.literal("Cost: " + eternia.mythic.Mythic.cost(sk.id())), dx, ty, dw, SKY, false) + 2;
+            g.textWithWordWrap(font, Component.literal("Unlocks at Rank " + eternia.mythic.Strain.roman(sk.rank()) + ": " + eternia.mythic.Strain.usesFor(sk.rank()) + " uses (now " + eternia.mythic.MythicClient.state.uses() + ")."), dx, ty, dw, SKY, false);
         } else if (selected != null && selected.startsWith("word:")) {
             g.textWithWordWrap(font, Component.literal(selected.substring(5) + ": a power of your Word. Use it with the Word key and switch with Next Word ability; read it in Soul."), dx, TOP + 2, dw, CREAM, false);
         } else g.textWithWordWrap(font, Component.literal("Choose a skill on the left to see what it does, then click a key slot below to put it there. Right-click a slot to clear it. Keys are changed in Options > Controls > Key Binds > Eternia."), dx, TOP + 2, dw, MUTED, false);

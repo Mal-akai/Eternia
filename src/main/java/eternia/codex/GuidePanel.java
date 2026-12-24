@@ -25,6 +25,7 @@ final class GuidePanel extends Screen {
             {"Universal Skills", "Skills anyone can learn, whatever their affinity, taught by sealed scrolls. Use one in hand, then assign the skill in Codex > Skills. A technique inherited from your body cannot be taught by a scroll."},
             {"Tao", "Every creature has a soul. Slaying one takes part of its Tao; the rest returns to Gaia's sun. Killing the same kind over and over yields less."},
             {"Abilities", "Abilities sit on your keys and show beside the hotbar. Techniques use Stamina, Magic Sense uses Mana, Tao moves use Tao."},
+            {"Mythic abilities", "A Mythic ability runs on 4 charges and a strain meter instead of Mana or Tao. A night's sleep refills it; a minute of sitting still eases strain. The higher the strain, the likelier a malfunction. With no charges left it costs health and always malfunctions."},
             {"Dragons", "Dragons grow through five ages, claim territories and guard their eggs. Read the Bestiary before you hunt one."},
         };
         for (String[] p : parts) {
