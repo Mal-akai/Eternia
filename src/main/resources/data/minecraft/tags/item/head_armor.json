@@ -72,6 +72,8 @@
   {
    "id": "eternia_dragonkind:earth_heavy_helmet",
    "required": false
-  }
+  },
+  "eternia:hunter_helmet",
+  "eternia:bulette_helmet"
  ]
 }

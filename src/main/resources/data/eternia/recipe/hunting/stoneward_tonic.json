@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:basilisk_eye",
+    "eternia:living_stone",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "eternia:stoneward_tonic",
+    "count": 1
+  }
+}

@@ -40,6 +40,7 @@
     "minecraft:glowstone",
     "minecraft:glowstone_dust",
     "minecraft:sea_lantern",
-    "minecraft:shroomlight"
+    "minecraft:shroomlight",
+    "eternia:light_mote"
   ]
 }

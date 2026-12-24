@@ -370,6 +370,7 @@ public final class SitePiece extends StructurePiece {
         for (int x = ox - 3; x <= ox + 3; x += 2) b.set(x, oy + H + 1, oz - 3, b.stone(x, oy + H + 1, oz - 3));
         b.chest(ox - 2, oy + 11, oz - 2, Direction.SOUTH, "tower");
         b.chest(ox - 2, oy + 1, oz + 2, Direction.EAST, "tower");
+        b.set(ox - 2, oy + 1, oz, eternia.hunt.Hunts.BOARD.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, Direction.EAST));
         b.spawner(ox - 1, oy + 6, oz, EntityTypes.SKELETON);
         if (b.rng.nextBoolean()) b.set(ox + 1, oy + 1, oz - 1, eternia.rewards.Rewards.FATE_CACHE.get().defaultBlockState());
         b.set(ox, oy + 1, oz, Blocks.COBWEB.defaultBlockState());

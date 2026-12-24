@@ -152,6 +152,14 @@ def displays(form):
     scale=.66 if form in ("wings","shield") else .78
     g=.44
     return {"thirdperson_righthand":{"rotation":[0,90,0],"translation":[0,.5,.75],"scale":[scale]*3},"thirdperson_lefthand":{"rotation":[0,-90,0],"translation":[0,.5,.75],"scale":[scale]*3},"firstperson_righthand":{"rotation":[0,90,-12],"translation":[0,0,.5],"scale":[scale]*3},"firstperson_lefthand":{"rotation":[0,-90,12],"translation":[0,0,.5],"scale":[scale]*3},"ground":{"rotation":[0,0,0],"translation":[0,2,0],"scale":[g]*3},"fixed":{"rotation":[0,180,0],"translation":[0,-2,0],"scale":[.48]*3}}
+def raised():
+    # Held up in front: the face turned away from the bearer, across the view in first person and across the body in third.
+    d=displays("shield")
+    d["firstperson_righthand"]={"rotation":[0,-8,0],"translation":[-3.5,.5,-1],"scale":[.6]*3}
+    d["firstperson_lefthand"]={"rotation":[0,8,0],"translation":[-3.5,.5,-1],"scale":[.6]*3}
+    d["thirdperson_righthand"]={"rotation":[45,-25,0],"translation":[-2,3,-1],"scale":[.66]*3}
+    d["thirdperson_lefthand"]={"rotation":[45,25,0],"translation":[-2,3,-1],"scale":[.66]*3}
+    return d
 def geometry(form,style=""):
     E=[]
     if form in ("greatsword","longsword","shortsword","dagger"):sword(E,form,style)
@@ -214,18 +222,24 @@ for aff,pal in PAL.items():atlas(aff,pal);worn(aff,pal);rig_atlas(aff,pal)
 for form in ("longsword","shortsword","dagger","axe","spear","scythe","pickaxe","sickle","wings","shield"):
     save_json(f"models/item/dragon_gear/form_{form}.json",geometry(form))
 for aff in list(PAL)[:6]:save_json(f"models/item/dragon_gear/form_greatsword_{aff}.json",geometry("greatsword",aff))
+save_json("models/item/dragon_gear/form_shield_raised.json",{"parent":f"{NS}:item/dragon_gear/form_shield","display":raised()})
 for id,old in MANIFEST.items():
     aff,form=id.split("_",1)
     if aff=="dragon":aff="inferno"
     base=f"form_{form}"+(f"_{aff}" if form=="greatsword" else "")
     child=f"{NS}:item/dragon_gear/{id}_held"
     save_json(f"models/item/dragon_gear/{id}_held.json",{"parent":f"{NS}:item/dragon_gear/{base}","textures":{"atlas":f"{NS}:item/dragon_gear/{aff}","particle":f"{NS}:item/dragon_gear/{aff}"}})
-    save_json(f"items/{id}.json",{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":old}],"fallback":{"type":"minecraft:model","model":child}}})
+    held={"type":"minecraft:model","model":child}
+    if form=="shield":
+        save_json(f"models/item/dragon_gear/{id}_raised.json",{"parent":f"{NS}:item/dragon_gear/form_shield_raised","textures":{"atlas":f"{NS}:item/dragon_gear/{aff}","particle":f"{NS}:item/dragon_gear/{aff}"}})
+        held={"type":"minecraft:condition","property":"minecraft:using_item","on_false":held,"on_true":{"type":"minecraft:model","model":f"{NS}:item/dragon_gear/{id}_raised"}}
+    save_json(f"items/{id}.json",{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":old}],"fallback":held}})
 # Validate every preserved inventory model and local dependency.
 for id,old in MANIFEST.items():
     d=json.loads((ROOT/f"items/{id}.json").read_text())["model"]
     assert d["cases"][0]["model"]==old
-    child=json.loads((ROOT/f"models/{d['fallback']['model'].split(':')[1]}.json").read_text())
+    held=d["fallback"].get("on_false",d["fallback"])
+    child=json.loads((ROOT/f"models/{held['model'].split(':')[1]}.json").read_text())
     geom=json.loads((ROOT/f"models/{child['parent'].split(':')[1]}.json").read_text())
     assert geom["elements"] and (ROOT/f"textures/{child['textures']['atlas'].split(':')[1]}.png").is_file()
 print(f"{len(MANIFEST)} item models; {len(PAL)} original worn textures and equipment definitions; all GUI model payloads preserved.")

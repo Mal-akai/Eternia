@@ -72,6 +72,8 @@
   {
    "id": "eternia_dragonkind:earth_heavy_chestplate",
    "required": false
-  }
+  },
+  "eternia:hunter_chestplate",
+  "eternia:bulette_chestplate"
  ]
 }

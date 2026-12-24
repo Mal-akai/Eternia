@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "eternia_artisans:common_mana_crystal_dust",
-    "eternia_dungeons:dungeon_key_common"
+    "eternia_dungeons:dungeon_key_common",
+    "eternia:worg_pelt",
+    "eternia:ooze_jelly",
+    "eternia:heartwood"
   ]
 }

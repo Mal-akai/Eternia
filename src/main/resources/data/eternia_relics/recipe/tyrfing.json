@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "XAX",
+    "GC "
+  ],
+  "key": {
+    "A": "eternia:adamantite_ingot",
+    "X": "minecraft:wither_skeleton_skull",
+    "C": "eternia_relics:engraving_core",
+    "G": "eternia_relics:relic_guard"
+  },
+  "result": {
+    "id": "eternia_relics:tyrfing",
+    "count": 1
+  }
+}

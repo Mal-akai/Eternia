@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "eternia_relics:item/houyi_bow_pulling_0"
+  }
+}

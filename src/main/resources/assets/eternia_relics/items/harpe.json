@@ -1,1 +1,6 @@
-{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":{"type":"minecraft:model","model":"eternia_relics:item/icons/harpe"}}],"fallback":{"type":"minecraft:model","model":"eternia_relics:item/arms/harpe"}}}
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "eternia_relics:item/shattered_harpe"
+  }
+}

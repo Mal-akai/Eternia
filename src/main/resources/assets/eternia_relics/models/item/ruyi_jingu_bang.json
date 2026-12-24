@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "eternia_relics:item/ruyi_jingu_bang"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        55
+      ],
+      "translation": [
+        0,
+        1.69,
+        0.91
+      ],
+      "scale": [
+        1.445,
+        1.445,
+        1.445
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -55
+      ],
+      "translation": [
+        0,
+        1.69,
+        0.91
+      ],
+      "scale": [
+        1.445,
+        1.445,
+        1.445
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "translation": [
+        1.13,
+        0.66,
+        0.2
+      ],
+      "scale": [
+        0.765,
+        0.765,
+        0.765
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -25
+      ],
+      "translation": [
+        1.13,
+        0.66,
+        0.2
+      ],
+      "scale": [
+        0.765,
+        0.765,
+        0.765
+      ]
+    }
+  }
+}

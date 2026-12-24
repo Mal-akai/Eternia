@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OAO",
+    "CSX",
+    "OAO"
+  ],
+  "key": {
+    "O": "eternia:orichalcum_ingot",
+    "A": "eternia:adamantite_ingot",
+    "C": "eternia_relics:engraving_core",
+    "S": "minecraft:shield",
+    "X": "minecraft:goat_horn"
+  },
+  "result": {
+    "id": "eternia_relics:aegis",
+    "count": 1
+  }
+}
