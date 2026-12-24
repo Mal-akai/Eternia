@@ -27,13 +27,9 @@ public final class HalfDragonModel extends Model<AvatarRenderState> {
         public static final Pose REST = new Pose(0, 0, 0, 0, 0, 0, 0, 0, false);
     }
 
-    static final int TAIL = 6;
-    private static final int[][] TAIL_BOX = {{4, 4, 5}, {4, 4, 5}, {3, 3, 5}, {3, 3, 5}, {2, 2, 5}, {1, 1, 4}};
-    private static final int[][] TAIL_UV = {{0, 57}, {18, 57}, {36, 57}, {52, 57}, {68, 57}, {82, 57}};
-
     private final ModelPart wings;
     private final Wing left, right;
-    private final ModelPart[] tail = new ModelPart[TAIL];
+    private final DragonTail tail;
 
     private record Wing(int side, ModelPart root, ModelPart arm, ModelPart forearm, ModelPart claw, ModelPart armSkin, ModelPart forearmSkin,
                         ModelPart[] fingers, ModelPart[] skins) {}
@@ -43,8 +39,7 @@ public final class HalfDragonModel extends Model<AvatarRenderState> {
         wings = root.getChild("wings");
         left = wing(wings, "left", 1);
         right = wing(wings, "right", -1);
-        ModelPart at = root;
-        for (int i = 0; i < TAIL; i++) { at = at.getChild("tail" + i); tail[i] = at; }
+        tail = new DragonTail(root);
     }
 
     private static Wing wing(ModelPart wings, String name, int side) {
@@ -66,14 +61,7 @@ public final class HalfDragonModel extends Model<AvatarRenderState> {
         var wings = root.addOrReplaceChild("wings", CubeListBuilder.create(), PartPose.ZERO);
         shapeWing(wings, "left", 1);
         shapeWing(wings, "right", -1);
-        PartDefinition at = root;
-        for (int i = 0; i < TAIL; i++) {
-            int[] b = TAIL_BOX[i], uv = TAIL_UV[i];
-            var cubes = CubeListBuilder.create().texOffs(uv[0], uv[1]).addBox(-b[0] / 2f, -b[1] / 2f, -.5f, b[0], b[1], b[2]);
-            if (i < TAIL - 1) cubes.texOffs(i * 12, 66).addBox(0, -b[1] / 2f - 2, -.5f, 0, 2, 5);   // spines along the top
-            else cubes.texOffs(60, 66).addBox(-3.5f, 0, .5f, 7, 0, 8);                               // the blade at the tip
-            at = at.addOrReplaceChild("tail" + i, cubes, i == 0 ? PartPose.offset(0, 10.5f, 1.2f) : PartPose.offset(0, 0, TAIL_BOX[i - 1][2] - 1f));
-        }
+        DragonTail.shape(root);
         return LayerDefinition.create(mesh, TEX_W, TEX_H);
     }
 
@@ -104,6 +92,7 @@ public final class HalfDragonModel extends Model<AvatarRenderState> {
         var look = state.getRenderData(HalfDragonClient.LOOK);
         if (look == null) return;
         wings.visible = look.wings();
+        tail.visible(look.tail());
         pose(look.pose());
     }
 
@@ -113,7 +102,7 @@ public final class HalfDragonModel extends Model<AvatarRenderState> {
     public void pose(Pose p) {
         pose(left, p);
         pose(right, p);
-        tail(p);
+        tail.pose(p);
     }
 
     private static void pose(Wing w, Pose p) {
@@ -137,19 +126,5 @@ public final class HalfDragonModel extends Model<AvatarRenderState> {
         w.armSkin.yScale = Mth.lerp(o, .1f, 1);
         w.forearmSkin.yScale = Mth.lerp(o, .46f, 1);
         for (var skin : w.skins) skin.yScale = Mth.lerp(o, .8f, 1);
-    }
-
-    private void tail(Pose p) {
-        // Rest: down from the hips, sweeping back and up toward the tip. Flat: stretched out behind (swimming, gliding).
-        float[] rest = {-58, 6, 13, 17, 17, 14};
-        float stiff = 1 - p.flat;
-        for (int i = 0; i < TAIL; i++) {
-            float bend = p.seated ? (i == 0 ? -12 : 3) : rest[i] * stiff + (i == 0 ? -78 * p.flat : 0);
-            float lift = i == 0 ? p.lean * 26 * stiff : -p.lean * 4 * stiff;
-            float nod = Mth.sin(p.time * .06f - i * .5f) * 2f + Mth.sin(p.time * .42f - i * .6f) * 4f * p.flap;
-            tail[i].xRot = deg(bend + lift + nod);
-            float idle = Mth.sin(p.time * .055f - i * .55f) * (2.5f + i), stride = Mth.sin(p.walkPos * .6662f - i * .5f) * p.walkSpeed * 8;
-            tail[i].yRot = deg(idle + stride + p.sway * (3 + i));
-        }
     }
 }

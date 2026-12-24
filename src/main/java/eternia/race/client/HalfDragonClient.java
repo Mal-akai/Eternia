@@ -27,13 +27,13 @@ import net.neoforged.neoforge.client.event.RenderArmEvent;
 import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 
-/** Puts the half-dragon's wings, tail and scales on player models, in third person and on the first-person arm. */
+/** Puts the half-dragon's horns, wings, tail and scales on player models, in third person and on the first-person arm. */
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
 public final class HalfDragonClient {
     private HalfDragonClient() {}
 
     /** What one drawn half-dragon looks like this frame. */
-    public record Look(String affinity, boolean slim, boolean wings, HalfDragonModel.Pose pose) {
+    public record Look(String affinity, boolean slim, boolean wings, boolean tail, boolean horns, HalfDragonModel.Pose pose) {
         Identifier parts() { return texture(affinity); }
         Identifier scales() { return texture(affinity + (slim ? "_scales_slim" : "_scales")); }
     }
@@ -43,12 +43,13 @@ public final class HalfDragonClient {
 
     static final ContextKey<Look> LOOK = new ContextKey<>(id("half_dragon"));
     static final ModelLayerLocation PARTS = new ModelLayerLocation(id("half_dragon"), "main"),
-        SCALES = new ModelLayerLocation(id("half_dragon_scales"), "main"), SCALES_SLIM = new ModelLayerLocation(id("half_dragon_scales"), "slim");
+        HORNS = new ModelLayerLocation(id("half_dragon"), "horns"), SCALES = new ModelLayerLocation(id("half_dragon_scales"), "main"), SCALES_SLIM = new ModelLayerLocation(id("half_dragon_scales"), "slim");
     /** Scales sit just outside the skin's own jacket and sleeve layer (0.25), and inside worn armour. */
     private static final CubeDeformation LIFT = new CubeDeformation(.32f);
 
     @SubscribeEvent static void shapes(EntityRenderersEvent.RegisterLayerDefinitions e) {
         e.registerLayerDefinition(PARTS, HalfDragonModel::createLayer);
+        e.registerLayerDefinition(HORNS, DragonHorns::createLayer);
         e.registerLayerDefinition(SCALES, () -> LayerDefinition.create(PlayerModel.createMesh(LIFT, false), 64, 64));
         e.registerLayerDefinition(SCALES_SLIM, () -> LayerDefinition.create(PlayerModel.createMesh(LIFT, true), 64, 64));
     }
@@ -87,7 +88,11 @@ public final class HalfDragonClient {
                 if (look == null || !look.dragon() || state.isSpectator) return;
                 state.showCape = false;   // it would hang through the wings
                 state.setRenderData(LOOK, new Look(look.affinity(), state.skin.model() == PlayerModelType.SLIM,
-                    !state.chestEquipment.has(DataComponents.GLIDER), pose(avatar, state, look.open())));
+                    !state.chestEquipment.has(DataComponents.GLIDER),
+                    // A crafted Dragonkind set brings its own wings and tail; any other glider replaces only the wings.
+                    !(state.chestEquipment.getItem() instanceof eternia.dragonkind.DragonWings),
+                    state.headItem.isEmpty() && state.wornHeadType == null,   // not through a carved pumpkin or mob head
+                    pose(avatar, state, look.open())));
             }
         });
     }
