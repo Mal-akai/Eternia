@@ -8,8 +8,9 @@ import java.util.Locale;
 
 /** User-confirmed Eternia rarity ladder. Metadata only; no masteries, roll odds or numbers are implied. */
 public enum PowerRarity {
-    COMMON("Common",0xd7d7d7), UNCOMMON("Uncommon",0x75da88), RARE("Rare",0x6eadff), EPIC("Epic",0xc18bff),
-    LEGENDARY("Legendary",0xffbd64), ULTIMATE("Ultimate",0xff6677), DIVINE("Divine",0xffeeb3), TRANSCENDENT("Transcendent",0x9af7f4);
+    /** Canon ladder (GOD/Noxys, 23 Dec 2026): Common is universal skills only; abilities run Rare up to Transcendent. */
+    COMMON("Common",0xd7d7d7), RARE("Rare",0x6eadff), EPIC("Epic",0xc18bff), UNIQUE("Unique",0x75da88),
+    LEGENDARY("Legendary",0xffbd64), MYTHIC("Mythic",0xff6677), TRANSCENDENT("Transcendent",0x9af7f4);
 
     private final String label;
     private final int color;

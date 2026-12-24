@@ -72,6 +72,21 @@ public final class Packages {
         return ALL.values().stream().filter(pk -> pk.word().equals(word) && usable(pk)).toList();
     }
 
+    /**
+     * The single ability offered for this roll (GOD/Noxys, 23 Dec 2026): a soul sees three abilities in all, one
+     * per roll, never a pick of three each time. The choice among the Word's paths is fixed by the soul and the roll.
+     */
+    public static Pack offer(ServerPlayer p) {
+        var all = offers(p);
+        if (all.isEmpty()) return null;
+        int roll = PlayerPoints.journal(p).getIntOr("creationRerolls", 0);
+        long h = p.getUUID().getLeastSignificantBits() ^ p.getUUID().getMostSignificantBits() * 31 ^ roll * 0x9E3779B97F4A7C15L;
+        return all.get((int) Math.floorMod(h, (long) all.size()));
+    }
+
+    /** The ability's rarity label, e.g. "Legendary", or "Unrated". */
+    public static String rarity(Pack pack) { return PowerRarity.label(PowerRarity.ability(pack.id())).replace(" (draft)", ""); }
+
     /** One paragraph per technique, in acquisition order. Use the registered cast for actual costs and effects. */
     public static String preview(Pack pack) {
         var lines = new ArrayList<String>();
