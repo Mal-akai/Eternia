@@ -95,8 +95,12 @@ public final class WingLayer {
         }
     }
     /** What the wings look like this frame, worked out while the player's state is read and drawn later. */
-    private record Worn(WingRig.Frame frame,boolean pulse,@org.jspecify.annotations.Nullable AbstractClientPlayer player) {}
+    private record Worn(WingRig.Frame frame,WingTail.Pose tail,boolean pulse,@org.jspecify.annotations.Nullable AbstractClientPlayer player) {}
     private static final ContextKey<Worn> WORN=new ContextKey<>(Identifier.fromNamespaceAndPath(Dragonkind.ID,"worn_wings"));
+    static WingTail.@org.jspecify.annotations.Nullable Pose tail(AvatarRenderState state){
+        Worn worn=state.getRenderData(WORN);
+        return worn==null?null:worn.tail();
+    }
     /** Fully folded, for wearers that are not players (mannequins). */
     private static final WingRig.Motion FOLDED=new WingRig.Motion();
 
@@ -119,31 +123,41 @@ public final class WingLayer {
         var motion=player==null?FOLDED:STATES.getOrDefault(player,FOLDED);
         if(motion==FOLDED)FOLDED.affinity=wings.affinity;
         boolean pulse=false;
+        float bank=0;
         if(player!=null){
             var attr=player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
             pulse=wings.affinity.equals("lightning")&&attr!=null&&attr.hasModifier(WingAbilities.POSE);
             // Lean into turns and rear up when air braking.
             if(state.isFallFlying&&!state.isAutoSpinAttack&&FlightView.banking(player)){
                 state.shouldApplyFlyingYRot=true;
-                state.flyingYRot=(float)Math.toRadians(FlightView.bank(player,state.partialTick)+RollView.angle(player,state.partialTick));
+                bank=(float)FlightView.bank(player,state.partialTick);
+                state.flyingYRot=(float)Math.toRadians(bank+RollView.angle(player,state.partialTick));
                 state.xRot=FlightView.pitch(state.xRot,player,state.partialTick);
             }
         }
-        state.setRenderData(WORN,new Worn(motion.frame(state.partialTick,state.ageInTicks),pulse,player));
+        var frame=motion.frame(state.partialTick,state.ageInTicks);
+        state.setRenderData(WORN,new Worn(frame,WingTail.pose(state,frame,bank),pulse,player));
     }
 
+    @SubscribeEvent public static void shapes(EntityRenderersEvent.RegisterLayerDefinitions event){
+        event.registerLayerDefinition(WingTail.LAYER,WingTail::createLayer);
+    }
     @SubscribeEvent public static void attach(EntityRenderersEvent.AddLayers event){
         for(var skin:event.getSkins()){
             var player=event.getPlayerRenderer(skin);
-            if(player!=null)player.addLayer(new Drawn(player));
+            if(player!=null)player.addLayer(new Drawn(player,event));
             var mannequin=event.getMannequinRenderer(skin);
-            if(mannequin!=null)mannequin.addLayer(new Drawn(mannequin));
+            if(mannequin!=null)mannequin.addLayer(new Drawn(mannequin,event));
         }
     }
 
     private static final class Drawn extends RenderLayer<AvatarRenderState,PlayerModel> {
         private static boolean reported;
-        Drawn(RenderLayerParent<AvatarRenderState,PlayerModel> parent){super(parent);}
+        private final WingTail tail;
+        Drawn(RenderLayerParent<AvatarRenderState,PlayerModel> parent,EntityRenderersEvent.AddLayers event){
+            super(parent);
+            tail=new WingTail(event.getContext().getModelSet().bakeLayer(WingTail.LAYER));
+        }
         @Override public void submit(PoseStack pose,SubmitNodeCollector out,int light,AvatarRenderState state,float yRot,float xRot){
             Worn worn=state.getRenderData(WORN);
             if(worn==null)return;
@@ -153,6 +167,7 @@ public final class WingLayer {
             int overlay=LivingEntityRenderer.getOverlayCoords(state,0);
             // entityCutout draws both sides of every face, so the membranes show from below too.
             out.submitCustomGeometry(pose,RenderTypes.entityCutout(texture),(at,buffer)->WingRig.build(new Surface(at,buffer,light,overlay),worn.frame()));
+            out.submitModel(tail,state,pose,RenderTypes.entityCutout(Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/entity/dragon_gear/"+worn.frame().affinity()+"_tail.png")),light,overlay,state.outlineColor);
             if(worn.pulse())out.submitCustomGeometry(pose,RenderTypes.lightning(),(at,buffer)->WingRig.Motion.spark((a,b,c,d,u,v,w,h)->{
                 for(int side=-1;side<=1;side+=2)for(P p:new P[]{a,b,c,d})
                     buffer.addVertex(at,(float)(side*p.x()/16),(float)(p.y()/16),(float)(p.z()/16)).setColor(255,229,91,195);

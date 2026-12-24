@@ -9,10 +9,12 @@ import net.minecraft.client.Minecraft;
  */
 final class WingShots {
     private WingShots() {}
-    static final boolean ACTIVE = Boolean.getBoolean("eternia.smoke.wings");
+    static final boolean ACTIVE = Boolean.getBoolean("eternia.smoke.wings"), TAILS = Boolean.getBoolean("eternia.smoke.tails");
     private static final String[] ALL = {"inferno", "glacial", "earth", "tempest", "light", "withered", "water", "lightning", "thunder", "acid", "psychic", "poison"};
     private static int ticks, step;
     private static boolean turning, gliding;
+    /** Turns the body away from the camera, for side views. */
+    private static float turn;
     /** Counts down through a held roll, with a picture on the way. */
     private static int roll;
 
@@ -32,7 +34,9 @@ final class WingShots {
             if (roll == 36) shot("roll-" + (mc.options.getCameraType().isFirstPerson() ? "own-eyes-over" : "upside-down"));
             if (--roll == 0) shot("roll-" + (mc.options.getCameraType().isFirstPerson() ? "own-eyes-level" : "level"));
         }
+        if (turn != 0) mc.player.yBodyRot = mc.player.yBodyRotO = mc.player.getYRot() + turn;
         if (++ticks < 400 || ticks % 40 != 0) return;
+        if (TAILS) { tails(mc, step++); return; }
         switch (step++) {
             case 0 -> {
                 mc.gui.setScreen(null);
@@ -77,6 +81,56 @@ final class WingShots {
                 }
             }
         }
+    }
+
+    /** Only with -Deternia.smoke.tails=true as well: the tails, and a half-dragon wearing a set. */
+    private static void tails(Minecraft mc, int step) {
+        switch (step) {
+            case 0 -> {
+                mc.gui.setScreen(null);
+                SmokeClient.op(mc, "gamemode creative");
+                SmokeClient.op(mc, "execute in minecraft:overworld run tp @s 0 201 0 0 8");
+                SmokeClient.op(mc, "fill -9 199 -9 9 199 12 minecraft:smooth_stone");
+            }
+            case 1 -> {
+                for (int i = 0; i < ALL.length; i++)
+                    SmokeClient.op(mc, String.format(java.util.Locale.ROOT, "summon minecraft:mannequin %.1f %d %d {NoGravity:1b,Rotation:[%df,0f],equipment:{chest:{id:\"eternia_dragonkind:%s_wings\"}}}",
+                        (i % 6 - 2.5) * -2.4, i < 6 ? 200 : 203, 5, i % 2 == 0 ? 50 : -50, ALL[i]));
+                mc.gui.hud.toggle();
+            }
+            case 3 -> mc.gui.hud.getChat().clearMessages(true);
+            case 4 -> shot("tails-all");
+            case 5 -> { SmokeClient.op(mc, "kill @e[type=minecraft:mannequin]"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); SmokeClient.op(mc, "tp @s 0 200 0 0 8"); wear(mc, "inferno"); turn = 70; }
+            case 6 -> shot("stand-side");
+            case 7 -> { shot("stand-side-later"); turn = 35; mc.options.keyShift.setDown(true); }
+            case 8 -> { shot("wrap"); mc.options.keyShift.setDown(false); SmokeClient.op(mc, "tp @s 0 240 0 0 10"); wear(mc, "glacial"); fly(mc); turn = 60; }
+            case 9 -> {}
+            case 10 -> { shot("hover-side"); turn = 0; SmokeClient.op(mc, "tp @s 60 500 60 0 25"); wear(mc, "earth"); gliding = true; }
+            case 11 -> {}
+            case 12 -> { shot("glide-behind"); turning = true; }
+            case 13 -> { shot("glide-turn"); turning = false; SmokeClient.op(mc, "tp @s 60 500 60 0 10"); wear(mc, "inferno"); }
+            case 14 -> roll = 50;
+            case 15 -> {}
+            case 16 -> { gliding = false; SmokeClient.op(mc, "tp @s 0 200 0 0 8"); turn = 50;
+                server(mc, p -> {
+                    var d = eternia.artisans.PlayerPoints.journal(p);
+                    d.putBoolean("created", true); d.putString("race", "dragon");
+                    eternia.artisans.PlayerPoints.save(p);
+                    eternia.race.Physiology.grant(p);
+                });
+                wear(mc, "water"); }
+            case 17 -> {}
+            case 18 -> { shot("half-dragon-in-set"); SmokeClient.op(mc, "item replace entity @s armor.chest with minecraft:elytra"); }
+            case 19 -> { shot("half-dragon-elytra"); SmokeClient.op(mc, "item replace entity @s armor.chest with minecraft:air"); }
+            case 20 -> shot("half-dragon-own");
+            case 21 -> { mc.gui.hud.toggle(); Smoke.LOG.info("Eternia UI step done"); }
+            default -> {}
+        }
+    }
+
+    private static void server(Minecraft mc, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> work) {
+        var server = mc.getSingleplayerServer(); var id = mc.player.getUUID();
+        server.execute(() -> { var p = server.getPlayerList().getPlayer(id); if (p != null) work.accept(p); });
     }
 
     private static void shot(String name) { Smoke.LOG.info("Eternia UI step {}", name); }
