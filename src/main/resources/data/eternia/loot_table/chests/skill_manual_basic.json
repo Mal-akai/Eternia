@@ -8,9 +8,9 @@
           "type": "minecraft:item",
           "name": "eternia:skill_book",
           "weight": 4,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_components",
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
                   "skill": "dash"
@@ -29,9 +29,9 @@
           "type": "minecraft:item",
           "name": "eternia:skill_book",
           "weight": 3,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_components",
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
                   "skill": "iron_skin"
@@ -50,9 +50,9 @@
           "type": "minecraft:item",
           "name": "eternia:skill_book",
           "weight": 4,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_components",
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
                   "skill": "technique_driving_blow"
@@ -71,9 +71,9 @@
           "type": "minecraft:item",
           "name": "eternia:skill_book",
           "weight": 4,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_components",
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
                   "skill": "technique_shoulder_drive"
@@ -92,9 +92,9 @@
           "type": "minecraft:item",
           "name": "eternia:skill_book",
           "weight": 3,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_components",
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
                   "skill": "technique_falling_form"
@@ -113,9 +113,9 @@
           "type": "minecraft:item",
           "name": "eternia:skill_book",
           "weight": 4,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_components",
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
                   "skill": "technique_measured_feint"
@@ -134,9 +134,9 @@
           "type": "minecraft:item",
           "name": "eternia:skill_book",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_components",
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
                   "skill": "field_tuck"
@@ -155,9 +155,9 @@
           "type": "minecraft:item",
           "name": "eternia:skill_book",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_components",
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
                   "skill": "field_switchback"
@@ -176,9 +176,9 @@
           "type": "minecraft:item",
           "name": "eternia:skill_book",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_components",
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
                   "skill": "field_rally"
@@ -197,9 +197,9 @@
           "type": "minecraft:item",
           "name": "eternia:skill_book",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_components",
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
                   "skill": "field_quarry"
@@ -218,9 +218,9 @@
           "type": "minecraft:item",
           "name": "eternia:skill_book",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_components",
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
                   "skill": "field_break"
@@ -239,9 +239,9 @@
           "type": "minecraft:item",
           "name": "eternia:skill_book",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_components",
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
                   "skill": "field_dive"

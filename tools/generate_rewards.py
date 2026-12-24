@@ -111,10 +111,10 @@ json.dump({"model": {"type": "minecraft:model", "model": "eternia:block/fate_cac
 # ---- loot ------------------------------------------------------------------------------------------------------
 def it(name, w=1, lo=1, hi=1, ench=None, named=None):
     e = {"type": "minecraft:item", "name": name, "weight": w}; fn = []
-    if hi > 1 or lo > 1: fn.append({"function": "minecraft:set_count", "count": lo if lo == hi else {"type": "minecraft:uniform", "min": lo, "max": hi}})
-    if ench: fn.append({"function": "minecraft:enchant_with_levels", "levels": {"type": "minecraft:uniform", "min": ench[0], "max": ench[1]}})
-    if named: fn.append({"function": "minecraft:set_name", "name": {"text": named, "italic": False}, "target": "item_name"})
-    if fn: e["functions"] = fn
+    if hi > 1 or lo > 1: fn.append({"type": "minecraft:set_count", "count": lo if lo == hi else {"type": "minecraft:uniform", "min": lo, "max": hi}})
+    if ench: fn.append({"type": "minecraft:enchant_with_levels", "levels": {"type": "minecraft:uniform", "min": ench[0], "max": ench[1]}})
+    if named: fn.append({"type": "minecraft:set_name", "name": {"text": named, "italic": False}, "target": "item_name"})
+    if fn: e["modifier"] = fn
     return e
 def ref(t, w): return {"type": "minecraft:loot_table", "value": t, "weight": w}
 def none(w): return {"type": "minecraft:empty", "weight": w}
