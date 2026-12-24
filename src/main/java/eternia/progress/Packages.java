@@ -29,7 +29,7 @@ public final class Packages {
         public PowerAuthority.Entry authority(){return PowerAuthority.ability(id);}
     }
     public static final Map<String, Pack> ALL = new LinkedHashMap<>();
-    /** Mastery (package skill uses) needed for each tier. */
+    /** Mastery needed for each tier: one per package skill use, two for humans. */
     static final int[] TIER_AT = {0, 25, 100, 250, 500};
 
     static {
@@ -93,7 +93,7 @@ public final class Packages {
         for (var skill : pack.skills()) {
             var a = Abilities.ALL.get(skill.cast());
             if (a == null || skill.tier() < 0 || skill.tier() >= TIER_AT.length) continue;
-            String when = skill.tier() == 0 ? "At birth" : TIER_AT[skill.tier()] + " successful casts";
+            String when = skill.tier() == 0 ? "At birth" : TIER_AT[skill.tier()] + " successful casts (" + (TIER_AT[skill.tier()] + 1) / MasteryRules.HUMAN + " for humans)";
             String effect = a.description().split(" \\(Systemus gift", 2)[0];
             String seconds = java.math.BigDecimal.valueOf(a.cooldownTicks()).divide(java.math.BigDecimal.valueOf(20))
                 .stripTrailingZeros().toPlainString();
@@ -134,7 +134,7 @@ public final class Packages {
         if (pack == null || pack.skills().stream().noneMatch(s -> s.cast().equals(cast))) return;
         int before = tier(p);
         var d = PlayerPoints.journal(p);
-        d.putInt("packageMastery", mastery(p) + 1);
+        d.putInt("packageMastery", mastery(p) + (Mastery.human(p) ? MasteryRules.HUMAN : 1));   // humans learn faster
         PlayerPoints.save(p);
         int after = tier(p);
         if (after > before) {

@@ -198,6 +198,19 @@ public final class SpecPowers {
         return out;
     }
 
+    /** What is wrong with one data ability (unknown theme, effect or element); empty if it is fine. */
+    public static List<String> problems(JsonObject a) {
+        var bad = new ArrayList<String>();
+        try { Vfx.Theme.valueOf(str(a, "theme", "TAO")); } catch (Exception ex) { bad.add(a.get("name").getAsString() + ": theme"); }
+        if (a.has("do")) for (var s : a.getAsJsonArray("do")) {
+            var st = s.getAsJsonArray();
+            String op = st.get(0).getAsString();
+            if ((op.equals("effect") || op.equals("self")) && effect(st.get(1).getAsString()) == null) bad.add(a.get("name").getAsString() + ": " + st.get(1).getAsString());
+            if (op.equals("damage") && st.size() > 2) try { Element.valueOf(st.get(2).getAsString()); } catch (Exception ex) { bad.add(a.get("name").getAsString() + ": element"); }
+        }
+        return bad;
+    }
+
     /** Self-check for the launch test: every data effect id resolves, every theme exists. */
     public static String test() {
         int abilities = 0; var bad = new ArrayList<String>();
@@ -206,13 +219,7 @@ public final class SpecPowers {
             for (var a : e.getValue().getAsJsonObject().getAsJsonArray("abilities")) all.add(a.getAsJsonObject());
         for (var a : all) {
             abilities++;
-            try { Vfx.Theme.valueOf(str(a, "theme", "TAO")); } catch (Exception ex) { bad.add(a.get("name").getAsString() + ": theme"); }
-            for (var s : a.getAsJsonArray("do")) {
-                var st = s.getAsJsonArray();
-                String op = st.get(0).getAsString();
-                if ((op.equals("effect") || op.equals("self")) && effect(st.get(1).getAsString()) == null) bad.add(a.get("name").getAsString() + ": " + st.get(1).getAsString());
-                if (op.equals("damage") && st.size() > 2) try { Element.valueOf(st.get(2).getAsString()); } catch (Exception ex) { bad.add(a.get("name").getAsString() + ": element"); }
-            }
+            bad.addAll(problems(a));
         }
         return "data powers: " + abilities + " abilities checked, problems " + bad;
     }

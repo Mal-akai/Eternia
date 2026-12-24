@@ -54,10 +54,20 @@ final class SkillsPanel extends Screen {
         return out;
     }
 
+    static int mastery(String id) { return ProgressClient.state.skillMastery().getOrDefault(id, 0); }
+
+    /** A thin mastery bar; gold once the skill has evolved. */
+    static void bar(GuiGraphicsExtractor g, int x, int y, int w, int mastery) {
+        g.fill(x, y, x + w, y + 2, 0xff120d0a);
+        g.fill(x, y, x + w * mastery / MasteryRules.MAX, y + 2, MasteryRules.evolved(mastery) ? GOLD : 0xff4cbcb0);
+    }
+
     /** Where a skill came from, for its details. */
     static String source(String id) {
         if (id.startsWith("birth_")) return "Innate technique of your chosen body";
         if (id.startsWith("gift_")) return "Systemus gift from the White Room";
+        if (id.startsWith("wish_")) return "Humanity's Wish";
+        if (eternia.race.Physiology.intrinsic(id)) return "Your race";
         if (id.equals("tao_sight")) return "Your soul (100 Tao)";
         for (var n : TreeData.NODES.values()) if (id.equals(n.ability())) return "Soul Tree: " + n.name();
         return "Learned from a skill scroll (Universal Skill)";
@@ -65,7 +75,7 @@ final class SkillsPanel extends Screen {
 
     static void add(List<Row> out, String group, String id) {
         var a = Abilities.ALL.get(id);
-        if (a != null && out.stream().noneMatch(r -> r.id().equals(id))) out.add(new Row(group, id, a.name()));
+        if (a != null && out.stream().noneMatch(r -> r.id().equals(id))) out.add(new Row(group, id, Mastery.name(a, mastery(id))));
     }
 
     int listW() { return Math.min(170, width / 2 - 8); }
@@ -95,6 +105,7 @@ final class SkillsPanel extends Screen {
             int fuelColor = r.id().startsWith("word:") ? GOLD : r.id().startsWith("locked:") ? MUTED : switch (Abilities.ALL.get(r.id()).fuel()) { case STAMINA -> 0xffddae59; case MANA -> 0xff8aa6ff; case TAO -> 0xff4cbcb0; };
             g.fill(10, y + 2, 11, y + ROW - 3, fuelColor);
             g.text(font, r.name(), 32, y + 5, on ? GOLD : CREAM, false);
+            if (mastery(r.id()) > 0) bar(g, 32, y + ROW - 4, lw - 28, mastery(r.id()));
             if (key >= 0) { String k = TreeScreen.keyName(key); g.text(font, k, 10 + lw - 4 - font.width(k), y + 5, GOLD, false); }
             if (r.id().startsWith("word:")) { String k = "Word"; g.text(font, k, 10 + lw - 4 - font.width(k), y + 5, 0xff8a7a50, false); }
             y += ROW;
@@ -107,11 +118,15 @@ final class SkillsPanel extends Screen {
         if (a != null) {
             int ty = TOP + 2;
             if (AbilityIcons.draw(g, a.id(), dx, ty, 24)) ty += 28;
-            g.text(font, a.name(), dx, ty, GOLD, true); ty += 12;
+            int m = mastery(a.id()), rank = MasteryRules.rank(m);
+            g.text(font, Mastery.name(a, m), dx, ty, GOLD, true); ty += 12;
             ty = g.textWithWordWrap(font, Component.literal(a.description()), dx, ty, dw, CREAM, false) + 6;
+            g.text(font, "Mastery: " + MasteryRules.RANKS[rank] + "  " + m + "/" + MasteryRules.MAX + (s.human() ? "  (human: x" + MasteryRules.HUMAN + ")" : ""), dx, ty, GOLD, false); ty += 11;
+            bar(g, dx, ty, Math.min(dw, 140), m); ty += 6;
+            ty = g.textWithWordWrap(font, Component.literal(MasteryRules.evolved(m) ? "Evolved from " + a.name() + ". " + Mastery.evolution(a) : "Use it to master it. At full mastery it evolves."), dx, ty, dw, MUTED, false) + 4;
             String fuel = a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase();
-            g.text(font, "Cost: " + a.cost() + " " + fuel, dx, ty, SKY, false); ty += 11;
-            g.text(font, "Recharge: " + a.cooldownTicks() / 20 + " s", dx, ty, SKY, false); ty += 11;
+            g.text(font, "Cost: " + MasteryRules.cost(a.cost(), m) + " " + fuel, dx, ty, SKY, false); ty += 11;
+            g.text(font, "Recharge: " + Math.round(MasteryRules.cooldown(a.cooldownTicks(), m) / 2f) / 10f + " s", dx, ty, SKY, false); ty += 11;
             ty = g.textWithWordWrap(font, Component.literal("From: " + source(a.id())), dx, ty, dw, MUTED, false) + 2;
             int key = s.slots().indexOf(a.id());
             g.text(font, key >= 0 ? "On key: " + TreeScreen.keyName(key) : "Not on a key yet", dx, ty, key >= 0 ? GOLD : MUTED, false);
@@ -124,7 +139,7 @@ final class SkillsPanel extends Screen {
                 int ty = TOP + 2;
                 g.text(font, sk.name() + " (locked)", dx, ty, MUTED, true); ty += 12;
                 if (la != null) ty = g.textWithWordWrap(font, Component.literal(la.description()), dx, ty, dw, CREAM, false) + 6;
-                g.textWithWordWrap(font, Component.literal("Unlocks when you have used " + pack.name() + "'s skills " + need + " times (now " + s.mastery() + ")."), dx, ty, dw, SKY, false);
+                g.textWithWordWrap(font, Component.literal("Unlocks at " + need + " mastery of " + pack.name() + " (now " + s.mastery() + "). Each use of its skills adds " + (s.human() ? MasteryRules.HUMAN : 1) + "."), dx, ty, dw, SKY, false);
             }
         } else if (selected != null && selected.startsWith("word:")) {
             g.textWithWordWrap(font, Component.literal(selected.substring(5) + ": a power of your Word. Use it with the Word key and switch with Next Word ability; read it in Soul."), dx, TOP + 2, dw, CREAM, false);

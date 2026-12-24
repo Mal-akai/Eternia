@@ -37,7 +37,7 @@ import java.util.List;
  * <li><b>Demon Physiology</b>: Energy Body (double mana that refills fast); <b>Mana Is Life</b> (at 0 mana you lose
  * health very fast, then die); Dematerialize (ghost form: physical damage passes through you, magic hits twice as hard,
  * and it drains mana); Mana Sense.</li>
- * <li><b>Humankind</b>: mastery and the Wish's bonus skill (see {@link Wish}).</li>
+ * <li><b>Humankind</b>: double mastery ({@link eternia.progress.Mastery}) and the Wish's bonus skill ({@link Wish}).</li>
  * </ul>
  * The active skills are data in eternia/registry/race_skills.json, and they call into {@link #act}.
  * PROVISIONAL BALANCE: all numbers are first playtest values.
@@ -107,7 +107,7 @@ public final class Physiology {
         boolean ghost = ghost(p);
         if (p.tickCount % 20 == 0) {
             // Energy Body refills mana fast; ghost form drains it instead.
-            if (ghost) v.setMana(v.mana() - Math.max(3, v.maxMana() * .04));
+            if (ghost) v.setMana(v.mana() - Math.max(3, v.maxMana() * .04) * (eternia.progress.Mastery.evolved(p, "demon_dematerialize") ? .5 : 1));
             else v.setMana(v.mana() + v.maxMana() * .03);
             if (ghost && v.mana() <= 0) setGhost(p, false);
         }
@@ -124,7 +124,7 @@ public final class Physiology {
         if (!wings(p)) return;
         if (!p.getAbilities().mayfly && !p.isCreative() && !p.isSpectator()) { p.getAbilities().mayfly = true; p.onUpdateAbilities(); }
         if (p.getAbilities().flying && !p.isCreative() && p.tickCount % 20 == 0) {
-            if (!eternia.power.Vitals.of(p).spendStamina(4)) { setWings(p, false); p.sendSystemMessage(Component.literal("Your wings give out.").withStyle(ChatFormatting.GRAY), true); }
+            if (!eternia.power.Vitals.of(p).spendStamina(eternia.progress.Mastery.evolved(p, "dragon_wings") ? 2 : 4)) { setWings(p, false); p.sendSystemMessage(Component.literal("Your wings give out.").withStyle(ChatFormatting.GRAY), true); }
         }
         if (p.getAbilities().flying && p.tickCount % 6 == 0) {
             Vec3 back = p.position().add(p.getLookAngle().multiply(-.4, 0, -.4)).add(0, 1.2, 0);
@@ -158,7 +158,7 @@ public final class Physiology {
         // Dragon Claw: bare-handed blows rend.
         if (e.getSource().getEntity() instanceof ServerPlayer p && race(p).equals("dragon") && p.getMainHandItem().isEmpty()
             && d(p).getLongOr("eternia_claws_until", 0L) > p.level().getGameTime() && e.getSource().getDirectEntity() == p)
-            e.setAmount(e.getAmount() + 6);
+            e.setAmount(e.getAmount() + (eternia.progress.Mastery.evolved(p, "dragon_claw") ? 9 : 6));
     }
 
     static void attack(AttackEntityEvent e) {

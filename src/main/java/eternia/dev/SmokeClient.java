@@ -94,7 +94,7 @@ public final class SmokeClient {
             case 6 -> { section(mc, eternia.codex.Codex.ARTS); log(mc, "07-soul-tree"); }
             case 7 -> { move(mc, cx + vigor[0], cy + vigor[1]); log(mc, "08-soul-tree-hover"); }
             case 8 -> { click(mc, cx + vigor[0], cy + vigor[1]); log(mc, "09-soul-tree-bought"); }
-            case 9 -> { section(mc, eternia.codex.Codex.SKILLS); LOG.info("Eternia smoke: skills page lists {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "09b-skills"); }
+            case 9 -> { section(mc, eternia.codex.Codex.SKILLS); click(mc, cx + 60, cy + 22 + 14 + 6); /* the first skill, to show its details */ LOG.info("Eternia smoke: skills page lists {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "09b-skills"); }
             case 10 -> { section(mc, eternia.codex.Codex.SOUL); log(mc, "10-soul"); }
             case 11 -> { section(mc, eternia.codex.Codex.BESTIARY); click(mc, cx + 40, cy + 22 + 2 * 12 + 4); log(mc, "11-bestiary"); }
             case 12 -> { section(mc, eternia.codex.Codex.WORLD); log(mc, "12-world"); }

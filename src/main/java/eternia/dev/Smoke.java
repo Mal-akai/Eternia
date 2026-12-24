@@ -145,6 +145,11 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.test(player));
             LOG.info("Eternia smoke: {}", eternia.race.Physiology.test(player));
             LOG.info("Eternia smoke: {}", eternia.race.Wish.test());
+            try { LOG.info("Eternia smoke: {}", eternia.progress.Mastery.test(player)); }
+            catch (Exception ex2) { LOG.error("Eternia smoke: mastery failed", ex2); }
+            // Leave some mastery on the test player for the skills page screenshot: the first skill evolved, the rest part way.
+            var practised = eternia.progress.Progress.owned(player);
+            for (int i = 0; i < practised.size(); i++) run(server, "execute as " + who + " run skilltree mastery " + practised.get(i) + (i == 0 ? " 1000" : " 520"));
             LOG.info("Eternia smoke: {}", eternia.progress.Packages.test(player));
             LOG.info("Eternia smoke: {}", eternia.progress.Awakened.test(server.overworld(), player.blockPosition()));
             LOG.info("Eternia smoke: soul sanctum {}", eternia.progress.Sanctum.testOpen(player));
