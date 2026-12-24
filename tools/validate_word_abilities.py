@@ -63,6 +63,18 @@ for a in data["abilities"]:
 require(words | waiting == rollable, f"Words without an ability: {sorted(rollable - words - waiting)}")
 for p, w in packages.items():
     require(used[p] == (0 if w in waiting else 1), f"{p}: held by {used[p]} abilities")
+lone = {a["sourceWord"] for a in data["abilities"] if a.get("skill") and not a.get("skills")}
+source = {s["id"]: p["sourceWord"] for p in load("ability_packages.json")["packages"] for s in p["systemus"]["skills"] if p["sourceWord"] in lone}
+source.update({s["id"]: a["sourceWord"] for a in data["abilities"] if a.get("skill") for s in a.get("skills", [])})
+taught = set()
+for a in data["abilities"]:
+    learns = a.get("learns", [])
+    require(not (learns and a.get("skill")) and len(set(learns)) == len(learns), f"{a['id']}: learns")
+    for s in learns:
+        require(s in source, f"{a['id']}: {s} is not a teachable skill")
+        taught.add(source.get(s))
+for a in data["abilities"]:
+    require(not a.get("skill") or a["sourceWord"] in taught, f"{a['id']}: no ability teaches any of it")
 if issues:
     raise SystemExit("\n".join(issues))
 print(f"{len(ids)} entries ({sum(bool(a.get('skill')) for a in data['abilities'])} are skills) over {len(words)} Words; {dict(Counter(a['build'] for a in data['abilities']))}")

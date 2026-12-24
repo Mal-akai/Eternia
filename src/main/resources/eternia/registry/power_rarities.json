@@ -1562,6 +1562,26 @@
     "power_nourish@1": {
       "rarity": "LEGENDARY",
       "status": "PROVISIONAL"
+    },
+    "power_flesh_control": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_flesh_control@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_flesh_control@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_bio_organic_manipulation": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_bio_organic_manipulation@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
     }
   },
   "skills": {
@@ -4754,6 +4774,70 @@
       "status": "PROVISIONAL"
     },
     "power_nourish_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_flesh_control_1": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_flesh_control_2": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_flesh_control_3": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_flesh_control_4": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_flesh_control_5": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_flesh_control_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_flesh_control_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_flesh_control_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_flesh_control_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_bio_organic_manipulation_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_bio_organic_manipulation_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_bio_organic_manipulation_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_bio_organic_manipulation_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_bio_organic_manipulation_5": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_bio_organic_manipulation_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_bio_organic_manipulation_form1_2": {
       "rarity": "LEGENDARY",
       "status": "PROVISIONAL"
     }

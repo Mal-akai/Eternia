@@ -203,6 +203,10 @@ public final class BuildTest {
         check("the Word's passive works", () -> { Passive.second(p); return p.hasEffect(net.minecraft.world.effect.MobEffects.WATER_BREATHING); });
         check("an evolved ability hits harder", () -> { be("PUSH"); float plain = cast(foe, 4); mastery(1000); Packages.evolve(p); return about(cast(foe, 4) / plain, 1.25); });
         check("a battery keeps its energy when it evolves", () -> { be("CUSHION"); Builds.store(p, 60); mastery(1000); Packages.evolve(p); Builds.second(p); return Packages.owned(p).name().equals("Kinetic Vessel") && Builds.store(p) > 55; });
+        check("healing is a skill that several abilities teach", () -> Packages.ALL.values().stream().filter(x -> !Packages.SKILLS.contains(x.id())
+            && x.skills().stream().anyMatch(k -> k.name().equals("Mending Touch"))).map(Packages.Pack::name).toList().equals(java.util.List.of("Water Manipulation", "Flesh Control")));
+        check("a taught skill opens at its level", () -> { Packages.choose(p, Packages.ALL.get("power_flesh_control")); mastery(0); int first = Packages.skills(p).size(); mastery(1000);
+            return first == 1 && Packages.skills(p).size() == 10 && Packages.evolve(p) && Packages.owned(p).name().equals("Flesh Manipulation"); });
         check("an older character can evolve too", () -> { Packages.choose(p, Packages.CATALOG.get("ability_kindle_cinderhand")); mastery(1000); return Packages.evolve(p) && Packages.owned(p).name().equals("Fire Embodiment"); });
     }
     private static void mastery(int casts) { PlayerPoints.journal(p).putInt("packageMastery", casts); }

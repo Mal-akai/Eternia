@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "notes": ["Entries with 'skill': true are skills, not abilities (GOD/Noxys, 24 Dec 2026): creation never rolls them and they never evolve. Characters born with one keep it.", "Approved by GOD/Noxys (24 Dec 2026). A Word may have one ability or several. An ability holds every skill of its Word's packages in ability_packages.json, or only those it lists in 'packages'.", "EMITTER and CONTROLLER are the lesser forms (Rare and Epic) of GENERATOR and MANIPULATOR (Unique and above). BATTERY sits in the middle (Epic and Unique). Nothing that emits or generates an energy stores it. A teammate may fill a battery with a compatible energy only: fire cannot fill an ice battery.", "PULL, HIDE, SPLIT and BIND wait for their Legendary sheets and cannot be rolled until then.", "'rules' names the conditions in eternia.progress.Builds. The text players read is made from them.", "An ability with its own 'skills' uses those, and no packages.", "'evolves' lists the forms an ability takes each time it reaches level 100: Emission becomes Generation and Control becomes Manipulation, then Embodiment, Lordship or Vessel."],
+ "notes": ["Entries with 'skill': true are skills, not abilities (GOD/Noxys, 24 Dec 2026): creation never rolls them and they never evolve. Characters born with one keep it.", "Approved by GOD/Noxys (24 Dec 2026). A Word may have one ability or several. An ability holds every skill of its Word's packages in ability_packages.json, or only those it lists in 'packages'.", "EMITTER and CONTROLLER are the lesser forms (Rare and Epic) of GENERATOR and MANIPULATOR (Unique and above). BATTERY sits in the middle (Epic and Unique). Nothing that emits or generates an energy stores it. A teammate may fill a battery with a compatible energy only: fire cannot fill an ice battery.", "PULL, HIDE, SPLIT and BIND wait for their Legendary sheets and cannot be rolled until then.", "'rules' names the conditions in eternia.progress.Builds. The text players read is made from them.", "An ability with its own 'skills' uses those, and no packages.", "'evolves' lists the forms an ability takes each time it reaches level 100: Emission becomes Generation and Control becomes Manipulation, then Embodiment, Lordship or Vessel.", "'learns' lists skills an ability also teaches, taken from the entries marked as skills. One skill may be taught by several abilities (GOD/Noxys, 24 Dec 2026: healing could come from bio-organic manipulation or flesh control). They open at levels 10, 25, 50 and 75 in order."],
  "awaitingSheets": ["PULL", "HIDE", "SPLIT", "BIND"],
  "abilities": [
   {
@@ -90,7 +90,8 @@
      ],
      "passive": "CLEAR_SIGHT"
     }
-   ]
+   ],
+   "learns": ["ability_reveal_clear_horizon_bright_eyes", "ability_uncover_lantern_seeker_far_lantern", "ability_purify_sanctified_circle_sanctified_circle"]
   },
   {
    "id": "power_ward",
@@ -133,7 +134,8 @@
      ],
      "passive": "ROOTED"
     }
-   ]
+   ],
+   "learns": ["ability_fortify_foundation_skill_3"]
   },
   {
    "id": "power_roar",
@@ -207,7 +209,8 @@
      ],
      "passive": "UNSHAKEN"
     }
-   ]
+   ],
+   "learns": ["power_echolocation_5", "ability_disrupt_breaker_pulse_disrupting_wave"]
   },
   {
    "id": "power_exhale",
@@ -281,7 +284,8 @@
      ],
      "passive": "FEATHER"
     }
-   ]
+   ],
+   "learns": ["ability_disperse_wind_scattering_dispersing_gust", "ability_pierce_gale_needle_wind_needle", "ability_pierce_gale_needle_piercing_gale"]
   },
   {
    "id": "power_surge",
@@ -400,7 +404,8 @@
      ],
      "passive": "ROOTED"
     }
-   ]
+   ],
+   "learns": ["ability_sense_threat_reader_threat_glimpse"]
   },
   {
    "id": "power_shelter",
@@ -474,7 +479,8 @@
      ],
      "passive": "ROOTED"
     }
-   ]
+   ],
+   "learns": ["ability_fortify_foundation_skill_1"]
   },
   {
    "id": "power_freeze",
@@ -592,7 +598,8 @@
      ],
      "passive": "WATERBORN"
     }
-   ]
+   ],
+   "learns": ["ability_purify_pure_vessel_purifying_breath", "ability_endure_lasting_vessel_enduring_breath"]
   },
   {
    "id": "power_corrode",
@@ -665,7 +672,8 @@
      ],
      "passive": "CLEAN"
     }
-   ]
+   ],
+   "learns": ["ability_weaken_foundation_skill_2", "ability_weaken_blight_touch_feeble_touch"]
   },
   {
    "id": "power_bloom",
@@ -812,7 +820,8 @@
      ],
      "passive": "SWIFT"
     }
-   ]
+   ],
+   "learns": ["ability_pierce_point_fighter_driving_point"]
   },
   {
    "id": "power_repel",
@@ -901,7 +910,8 @@
      ],
      "passive": "QUICK_HANDS"
     }
-   ]
+   ],
+   "learns": ["ability_sense_foundation_skill_1", "ability_disrupt_breaker_pulse_interference_shot"]
   },
   {
    "id": "power_echo",
@@ -974,7 +984,8 @@
      ],
      "passive": "CLEAR_SIGHT"
     }
-   ]
+   ],
+   "learns": ["power_echolocation_1", "power_echolocation_2", "power_echolocation_4"]
   },
   {
    "id": "power_cool",
@@ -1049,7 +1060,8 @@
      ],
      "passive": "FROSTPROOF"
     }
-   ]
+   ],
+   "learns": ["ability_weaken_foundation_skill_3"]
   },
   {
    "id": "power_glide",
@@ -1122,7 +1134,8 @@
      ],
      "passive": "FEATHER"
     }
-   ]
+   ],
+   "learns": ["ability_disperse_wind_scattering_scatter_arc", "ability_pierce_gale_needle_gale_lance"]
   },
   {
    "id": "power_grow",
@@ -1195,7 +1208,8 @@
      ],
      "passive": "MENDING"
     }
-   ]
+   ],
+   "learns": ["ability_mend_field_medic_repair_wounds", "ability_hunt_trail_hunter_trail_reading"]
   },
   {
    "id": "power_push",
@@ -1354,7 +1368,8 @@
      ],
      "passive": "TRUE_SHOT"
     }
-   ]
+   ],
+   "learns": ["ability_focus_precision_striker_target_focus", "ability_mark_foundation_skill_1", "ability_focus_precision_striker_precision_blow"]
   },
   {
    "id": "power_hasten",
@@ -1427,7 +1442,8 @@
      ],
      "passive": "SWIFT"
     }
-   ]
+   ],
+   "learns": ["ability_hunt_trail_hunter_pursuit_sprint"]
   },
   {
    "id": "power_slow",
@@ -1500,7 +1516,8 @@
      ],
      "passive": "UNSHAKEN"
     }
-   ]
+   ],
+   "learns": ["ability_weaken_exhaustion_artist_faltering_step", "ability_weaken_exhaustion_artist_exhausting_wave"]
   },
   {
    "id": "power_still",
@@ -1543,7 +1560,8 @@
      ],
      "passive": "UNSHAKEN"
     }
-   ]
+   ],
+   "learns": ["ability_focus_clear_mind_centered_mind"]
   },
   {
    "id": "power_lift",
@@ -1818,7 +1836,8 @@
      ],
      "passive": "ROOTED"
     }
-   ]
+   ],
+   "learns": ["ability_fortify_wallbearer_reinforce", "ability_weaken_foundation_skill_2", "ability_endure_foundation_skill_2"]
   },
   {
    "id": "power_resonate",
@@ -1861,7 +1880,8 @@
      ],
      "passive": "QUICK_HANDS"
     }
-   ]
+   ],
+   "learns": ["power_echolocation_1", "ability_sense_foundation_skill_2", "ability_disrupt_foundation_skill_3"]
   },
   {
    "id": "power_silence",
@@ -1934,7 +1954,8 @@
      ],
      "passive": "UNNOTICED"
     }
-   ]
+   ],
+   "learns": ["ability_disrupt_interrupting_hand_interrupt"]
   },
   {
    "id": "power_reflect",
@@ -2050,7 +2071,8 @@
      ],
      "passive": "CLEAN"
     }
-   ]
+   ],
+   "learns": ["ability_disperse_foundation_skill_1"]
   },
   {
    "id": "power_sever",
@@ -2093,7 +2115,8 @@
      ],
      "passive": "UNSHAKEN"
     }
-   ]
+   ],
+   "learns": ["ability_disperse_foundation_skill_1", "ability_pierce_point_fighter_piercing_jab"]
   },
   {
    "id": "power_seal",
@@ -2136,7 +2159,8 @@
      ],
      "passive": "CLEAN"
     }
-   ]
+   ],
+   "learns": ["ability_mark_foundation_skill_1", "ability_mark_trackers_seal_persistent_seal", "ability_disrupt_interrupting_hand_interrupt"]
   },
   {
    "id": "power_guard",
@@ -2179,7 +2203,8 @@
      ],
      "passive": "ROOTED"
     }
-   ]
+   ],
+   "learns": ["ability_fortify_foundation_skill_2", "ability_fortify_stronghold_keeper_wall_of_resolve"]
   },
   {
    "id": "power_balance",
@@ -2252,7 +2277,8 @@
      ],
      "passive": "UNSHAKEN"
     }
-   ]
+   ],
+   "learns": ["ability_endure_survivalist_sure_foot", "ability_endure_lasting_vessel_steady_body"]
   },
   {
    "id": "power_insulate",
@@ -2398,7 +2424,8 @@
      ],
      "passive": "UNNOTICED"
     }
-   ]
+   ],
+   "learns": ["ability_mark_hunters_brand_hunt_mark", "ability_reveal_foundation_skill_2"]
   },
   {
    "id": "power_cushion",
@@ -2442,7 +2469,8 @@
      ],
      "passive": "FEATHER"
     }
-   ]
+   ],
+   "learns": ["ability_endure_foundation_skill_1", "ability_endure_foundation_skill_3"]
   },
   {
    "id": "power_heat",
@@ -2665,7 +2693,8 @@
      ],
      "passive": "MENDING"
     }
-   ]
+   ],
+   "learns": ["ability_oracle_lens_life_scan", "ability_renewal_art_renewing_aura", "ability_weaken_foundation_skill_1"]
   },
   {
    "id": "power_mend",
@@ -3151,7 +3180,8 @@
      ],
      "passive": "FIREPROOF"
     }
-   ]
+   ],
+   "learns": ["ability_uncover_foundation_skill_1", "ability_weaken_foundation_skill_1"]
   },
   {
    "id": "power_ice_manipulation",
@@ -3364,7 +3394,8 @@
      ],
      "passive": "CLEAR_SIGHT"
     }
-   ]
+   ],
+   "learns": ["ability_purify_sanctified_circle_pure_light", "ability_reveal_foundation_skill_3"]
   },
   {
    "id": "power_water_manipulation",
@@ -3470,7 +3501,8 @@
      ],
      "passive": "WATERBORN"
     }
-   ]
+   ],
+   "learns": ["ability_mend_foundation_skill_2", "ability_purify_foundation_skill_1"]
   },
   {
    "id": "power_electricity_generation",
@@ -3999,7 +4031,8 @@
      ],
      "passive": "MENDING"
     }
-   ]
+   ],
+   "learns": ["ability_mend_field_medic_recovery_pulse", "ability_renewal_art_cleansing_bloom"]
   },
   {
    "id": "power_force_field_manipulation",
@@ -4105,6 +4138,250 @@
      "passive": "ROOTED"
     }
    ]
+  },
+  {
+   "id": "power_flesh_control",
+   "name": "Flesh Control",
+   "sourceWord": "MEND",
+   "build": "CONTROLLER",
+   "description": "You control living flesh: you close it, harden it or make it seize.",
+   "rules": {
+    "weak": ["DISTURBED"],
+    "against": ["UNDEAD"]
+   },
+   "skills": [
+    {
+     "id": "power_flesh_control_1",
+     "name": "Cramp",
+     "desc": "One creature's muscles lock.",
+     "cost": 12,
+     "cd": 9,
+     "target": "aimed",
+     "range": 18,
+     "radius": 18,
+     "theme": "PHYSICAL",
+     "do": [["damage", 3, "NONE"], ["effect", "minecraft:slowness", 5, 1]]
+    },
+    {
+     "id": "power_flesh_control_2",
+     "name": "Thick Skin",
+     "desc": "Your skin toughens.",
+     "cost": 18,
+     "cd": 20,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "PHYSICAL",
+     "do": [["effect", "minecraft:resistance", 8, 0]]
+    },
+    {
+     "id": "power_flesh_control_3",
+     "name": "Slack Muscles",
+     "desc": "Creatures around you lose their grip.",
+     "cost": 20,
+     "cd": 18,
+     "target": "area",
+     "range": 8,
+     "radius": 8,
+     "theme": "PHYSICAL",
+     "do": [["effect", "minecraft:weakness", 7, 0]]
+    },
+    {
+     "id": "power_flesh_control_4",
+     "name": "Second Wind",
+     "desc": "You and your allies recover and move faster.",
+     "cost": 28,
+     "cd": 30,
+     "target": "allies",
+     "range": 10,
+     "radius": 10,
+     "theme": "PHYSICAL",
+     "do": [["heal", 5], ["effect", "minecraft:speed", 6, 0], ["self", "minecraft:speed", 6, 0]]
+    },
+    {
+     "id": "power_flesh_control_5",
+     "name": "Seize Up",
+     "desc": "Every body in one place stops obeying.",
+     "cost": 36,
+     "cd": 45,
+     "target": "aimed_area",
+     "range": 18,
+     "radius": 5,
+     "theme": "PHYSICAL",
+     "do": [["damage", 7, "NONE"], ["effect", "minecraft:slowness", 5, 4]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Flesh Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_flesh_control_form1_1",
+       "name": "Borrowed Muscle",
+       "desc": "Yourself: gives you Strength II for 10 seconds, gives you Resistance for 6 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:strength", 10, 1], ["effect", "minecraft:resistance", 6, 0]]
+      },
+      {
+       "id": "power_flesh_control_form1_2",
+       "name": "Rupture",
+       "desc": "One creature: deals 11 damage.",
+       "cost": 34,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["damage", 11, "NONE"]]
+      }
+     ]
+    },
+    {
+     "name": "Flesh Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_flesh_control_form2_1",
+       "name": "Puppet Flesh",
+       "desc": "A place you look at: deals 14 damage, gives Slowness VI for 8 seconds, gives Weakness II for 8 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "PHYSICAL",
+       "do": [["damage", 14, "NONE"], ["effect", "minecraft:slowness", 8, 5], ["effect", "minecraft:weakness", 8, 1]]
+      },
+      {
+       "id": "power_flesh_control_form2_2",
+       "name": "Perfect Flesh",
+       "desc": "You and allies nearby: heals 12, gives Regeneration II for 12 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "PHYSICAL",
+       "do": [["heal", 12], ["effect", "minecraft:regeneration", 12, 1], ["self", "minecraft:regeneration", 12, 1]]
+      }
+     ],
+     "passive": "MENDING"
+    }
+   ],
+   "learns": ["ability_mend_foundation_skill_1", "ability_mend_foundation_skill_2", "ability_mend_self_repair_patch_flesh", "ability_weaken_blight_touch_feeble_touch", "ability_mend_foundation_skill_3"]
+  },
+  {
+   "id": "power_bio_organic_manipulation",
+   "name": "Bio-Organic Manipulation",
+   "sourceWord": "RESTORE",
+   "build": "MANIPULATOR",
+   "description": "You reshape living matter, your own body first.",
+   "rules": {
+    "weak": ["BURNING"],
+    "against": ["UNDEAD"]
+   },
+   "skills": [
+    {
+     "id": "power_bio_organic_manipulation_1",
+     "name": "Grow Claws",
+     "desc": "Claws tear everything ahead of you.",
+     "cost": 12,
+     "cd": 9,
+     "target": "cone",
+     "range": 9,
+     "radius": 9,
+     "theme": "PHYSICAL",
+     "do": [["damage", 6, "NONE"]]
+    },
+    {
+     "id": "power_bio_organic_manipulation_2",
+     "name": "Adapt",
+     "desc": "Your eyes and lungs change to suit the dark and the deep.",
+     "cost": 18,
+     "cd": 20,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "PHYSICAL",
+     "do": [["effect", "minecraft:night_vision", 40, 0], ["effect", "minecraft:water_breathing", 40, 0]]
+    },
+    {
+     "id": "power_bio_organic_manipulation_3",
+     "name": "Bone Plates",
+     "desc": "Bone grows over your skin.",
+     "cost": 20,
+     "cd": 18,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "PHYSICAL",
+     "do": [["effect", "minecraft:resistance", 8, 1]]
+    },
+    {
+     "id": "power_bio_organic_manipulation_4",
+     "name": "Spore Cloud",
+     "desc": "Poison spores burst out of a place.",
+     "cost": 28,
+     "cd": 30,
+     "target": "aimed_area",
+     "range": 18,
+     "radius": 5,
+     "theme": "PHYSICAL",
+     "do": [["damage", 4, "NONE"], ["effect", "minecraft:poison", 6, 0]]
+    },
+    {
+     "id": "power_bio_organic_manipulation_5",
+     "name": "Overgrowth",
+     "desc": "Your body outgrows its limits for a while.",
+     "cost": 36,
+     "cd": 45,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "PHYSICAL",
+     "do": [["effect", "minecraft:strength", 10, 1], ["shield", 6]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Bio-Organic Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_bio_organic_manipulation_form1_1",
+       "name": "Chimera",
+       "desc": "Yourself: gives you Strength II for 14 seconds, gives you Resistance II for 10 seconds, gives you Speed II for 12 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:strength", 14, 1], ["effect", "minecraft:resistance", 10, 1], ["effect", "minecraft:speed", 12, 1]]
+      },
+      {
+       "id": "power_bio_organic_manipulation_form1_2",
+       "name": "Rewrite Life",
+       "desc": "One creature: deals 18 damage, gives Weakness III for 10 seconds, gives Poison for 6 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["damage", 18, "NONE"], ["effect", "minecraft:weakness", 10, 2], ["effect", "minecraft:poison", 6, 0]]
+      }
+     ],
+     "passive": "MENDING"
+    }
+   ],
+   "learns": ["ability_renewal_art_minor_renewal", "ability_hunt_night_tracker_night_eyes", "ability_mend_self_repair_renewed_body", "ability_oracle_lens_life_scan", "ability_hunt_predator_hand_predator_strike", "ability_restore_foundation_skill_3"]
   }
  ]
 }

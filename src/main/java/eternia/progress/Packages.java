@@ -70,14 +70,16 @@ public final class Packages {
                 o.has("sourceWord") ? o.get("sourceWord").getAsString() : "", null, skills, Builds.Rules.NONE));
         }
         var abilities = eternia.word.SpecPowers.readPublic("/eternia/registry/word_abilities.json");
-        if (abilities.has("abilities")) for (var el : abilities.getAsJsonArray("abilities")) {
-            var o = el.getAsJsonObject();
+        var entries = new ArrayList<JsonObject>();
+        if (abilities.has("abilities")) for (var el : abilities.getAsJsonArray("abilities")) entries.add(el.getAsJsonObject());
+        entries.sort(java.util.Comparator.comparing(o -> !o.has("skill")));   // skills first, since abilities teach them
+        for (var o : entries) {
             String word = o.get("sourceWord").getAsString();
             var only = new ArrayList<String>();
             if (o.has("packages")) for (var id : o.getAsJsonArray("packages")) only.add(id.getAsString());
             var packs = CATALOG.values().stream().filter(x -> only.isEmpty() ? x.word().equals(word) : only.contains(x.id())).toList();
             ALL.put(o.get("id").getAsString(), new Pack(o.get("id").getAsString(), o.get("name").getAsString(), o.get("description").getAsString(),
-                word, Build.valueOf(o.get("build").getAsString()), o.has("skills") ? own(o.getAsJsonArray("skills")) : gather(packs), Builds.Rules.read(o.getAsJsonObject("rules"))));
+                word, Build.valueOf(o.get("build").getAsString()), learn(o.has("skills") ? own(o.getAsJsonArray("skills")) : gather(packs), o), Builds.Rules.read(o.getAsJsonObject("rules"))));
             if (o.has("skill") && o.get("skill").getAsBoolean()) SKILLS.add(o.get("id").getAsString());
             if (o.has("evolves")) evolve(ALL.get(o.get("id").getAsString()), o.getAsJsonArray("evolves"));
         }
@@ -119,6 +121,19 @@ public final class Packages {
         p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE, net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1.2f);
         Progress.sync(p);
         return true;
+    }
+
+    /** Adds the skills this ability teaches from the powers that are skills, spread over levels 10 to 75. */
+    private static List<Skill> learn(List<Skill> skills, JsonObject o) {
+        if (!o.has("learns")) return skills;
+        var ids = o.getAsJsonArray("learns");
+        for (int i = 0; i < ids.size(); i++) {
+            String id = ids.get(i).getAsString();
+            int tier = 1 + i * AbilityLevel.LAST_TIER / ids.size();
+            SKILLS.stream().flatMap(x -> ALL.get(x).skills().stream()).filter(s -> s.id().equals(id)).findFirst()
+                .ifPresent(s -> skills.add(new Skill(s.id(), s.name(), s.cast(), tier)));
+        }
+        return skills;
     }
 
     /** Skills written for one ability: the first at birth, then one at each milestone. */
@@ -213,7 +228,8 @@ public final class Packages {
         for (var pk : ALL.values()) {
             if (pk.rarity() == null || !usable(pk) || seen.contains(pk.id())) continue;
             // Someone who already knows a Word that only gives a skill still gets it, since there is nothing else to give.
-            if (fixed ? !pk.word().equals(word) : SKILLS.contains(pk.id()) || taken.contains(pk.word()) || !PlayerWord.rollable(pk.word())) continue;
+            if (SKILLS.contains(pk.id()) && (!fixed || ALL.values().stream().anyMatch(x -> x.word().equals(word) && !SKILLS.contains(x.id())))) continue;
+            if (fixed ? !pk.word().equals(word) : taken.contains(pk.word()) || !PlayerWord.rollable(pk.word())) continue;
             pool.computeIfAbsent(pk.rarity().rarity(), k -> new ArrayList<>()).add(new Offer(pk, null));
         }
         for (var w : eternia.mythic.Mythic.ALL.values())
