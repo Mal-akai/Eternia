@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " XO",
+    " C ",
+    "L  "
+  ],
+  "key": {
+    "X": "minecraft:golden_apple",
+    "O": "eternia:orichalcum_ingot",
+    "C": "eternia_relics:engraving_core",
+    "L": "eternia:relic_hilt"
+  },
+  "result": {
+    "id": "eternia_relics:rod_of_asclepius",
+    "count": 1
+  }
+}

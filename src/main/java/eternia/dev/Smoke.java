@@ -147,6 +147,10 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(server.overworld(), player.blockPosition()));
             LOG.info("Eternia smoke: {}", com.eternia.dungeons.DungeonKeyTest.test(player, eternia.sites.Sites.AT[5]));
             LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.test(player));
+            LOG.info("Eternia smoke: {}", eternia.relics.RelicPowers.test(player));
+            var shields = new java.util.ArrayList<net.minecraft.world.item.Item>();
+            for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) if (item instanceof net.minecraft.world.item.ShieldItem) shields.add(item);
+            LOG.info("Eternia smoke: {}", eternia.item.Shields.test(player, shields));
             LOG.info("Eternia smoke: {}", eternia.race.Physiology.test(player));
             LOG.info("Eternia smoke: {}", eternia.race.Wish.test());
             LOG.info("Eternia smoke: {}", eternia.progress.Packages.test(player));

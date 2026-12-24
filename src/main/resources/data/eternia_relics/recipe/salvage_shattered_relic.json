@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#eternia_relics:shattered"
+  ],
+  "result": {
+    "id": "eternia_relics:engraving_core",
+    "count": 1
+  }
+}

@@ -47,7 +47,7 @@ final class WingShots {
             default -> {
                 // Every pair spread in a hover: from above, then from below.
                 int i = step - 16, pair = i / 4;
-                if (pair >= ALL.length) { if (i == 4 * ALL.length) { mc.gui.hud.toggle(); SmokeClient.LOG.info("Eternia UI step done"); } return; }
+                if (pair >= ALL.length) { if (i == 4 * ALL.length) { mc.gui.hud.toggle(); Smoke.LOG.info("Eternia UI step done"); } return; }
                 switch (i % 4) {
                     case 0 -> { wear(mc, ALL[pair]); look(mc, 0, 35); fly(mc); }
                     case 1 -> shot("above-" + ALL[pair]);
@@ -58,7 +58,7 @@ final class WingShots {
         }
     }
 
-    private static void shot(String name) { SmokeClient.LOG.info("Eternia UI step {}", name); }
+    private static void shot(String name) { Smoke.LOG.info("Eternia UI step {}", name); }
     private static void wear(Minecraft mc, String id) { SmokeClient.op(mc, "item replace entity @s armor.chest with eternia_dragonkind:" + id + "_wings"); }
     private static void look(Minecraft mc, float yaw, float pitch) { mc.player.setYRot(yaw); mc.player.setXRot(pitch); }
     private static void fly(Minecraft mc) { mc.player.getAbilities().flying = true; mc.player.onUpdateAbilities(); }
