@@ -141,7 +141,7 @@ public final class FateCache extends Block {
     static void moon(ServerLevel l, ServerPlayer p) {
         boolean bucket = l.getRandom().nextBoolean();
         p.setDeltaMovement(0, 5.5, 0);
-        p.hurtMarked = true;
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));
         l.playSound(null, p.blockPosition(), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 2f, .6f);
         l.sendParticles(ParticleTypes.EXPLOSION, p.getX(), p.getY(), p.getZ(), 3, .3, .1, .3, 0);
         later(l, 30, () -> {
@@ -170,7 +170,7 @@ public final class FateCache extends Block {
         var a = p.getAttribute(Attributes.SCALE);
         if (a == null) return;
         a.addOrUpdateTransientModifier(new AttributeModifier(SCALE, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        l.playSound(null, p.blockPosition(), amount < 0 ? SoundEvents.CHICKEN_AMBIENT : SoundEvents.RAVAGER_ROAR, SoundSource.PLAYERS, 1f, amount < 0 ? 1.8f : .6f);
+        l.playSound(null, p.blockPosition(), amount < 0 ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.RAVAGER_ROAR, SoundSource.PLAYERS, 1f, amount < 0 ? 1.8f : .6f);
         later(l, ticks, () -> { var b = p.getAttribute(Attributes.SCALE); if (b != null) b.removeModifier(SCALE); p.sendSystemMessage(Component.literal("You feel like yourself again.").withStyle(ChatFormatting.GRAY), true); });
     }
 
