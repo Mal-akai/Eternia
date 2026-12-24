@@ -13,11 +13,25 @@ final class WingShots {
     private static final String[] ALL = {"inferno", "glacial", "earth", "tempest", "light", "withered", "water", "lightning", "thunder", "acid", "psychic", "poison"};
     private static int ticks, step;
     private static boolean turning, gliding;
+    /** Counts down through a held roll, with a picture on the way. */
+    private static int roll;
 
     static void tick(Minecraft mc) {
         if (turning) mc.player.setYRot(mc.player.getYRot() + 3);
         // The server may still be moving the player when the glide starts, so keep asking until it holds.
         if (gliding && ticks % 4 == 0 && !mc.player.isFallFlying()) glide(mc);
+        if (roll > 0) {
+            mc.options.keyRight.setDown(roll > 20);
+            if (roll == 44) shot("roll-" + (mc.options.getCameraType().isFirstPerson() ? "own-eyes" : "edge"));
+            if (roll == 40 && mc.options.getCameraType().isFirstPerson()) {
+                // Pushing the mouse straight down while tipped over must also swing the heading.
+                float yaw = mc.player.getYRot();
+                mc.player.turn(0, 40);
+                Smoke.LOG.info("Eternia smoke: mouse follows the roll: {}", Math.abs(mc.player.getYRot() - yaw) > .5f);
+            }
+            if (roll == 36) shot("roll-" + (mc.options.getCameraType().isFirstPerson() ? "own-eyes-over" : "upside-down"));
+            if (--roll == 0) shot("roll-" + (mc.options.getCameraType().isFirstPerson() ? "own-eyes-level" : "level"));
+        }
         if (++ticks < 400 || ticks % 40 != 0) return;
         switch (step++) {
             case 0 -> {
@@ -44,9 +58,16 @@ final class WingShots {
             case 12 -> { gliding = false; mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); SmokeClient.op(mc, "tp @s 0 201 0 0 8"); wear(mc, "earth"); mc.options.keyShift.setDown(true); }
             case 13 -> shot("wrap-earth");
             case 14 -> { mc.options.keyShift.setDown(false); SmokeClient.op(mc, "tp @s 0 260 0 0 0"); }
+            case 15 -> { SmokeClient.op(mc, "tp @s 60 500 60 0 20"); wear(mc, "inferno"); gliding = true; }
+            case 16 -> roll = 50;
+            case 17 -> {}
+            case 18 -> { SmokeClient.op(mc, "tp @s 60 500 60 0 5"); mc.options.setCameraType(CameraType.FIRST_PERSON); }
+            case 19 -> roll = 50;
+            case 20 -> {}
+            case 21 -> { gliding = false; mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); SmokeClient.op(mc, "tp @s 0 260 0 0 0"); }
             default -> {
                 // Every pair spread in a hover: from above, then from below.
-                int i = step - 16, pair = i / 4;
+                int i = step - 23, pair = i / 4;
                 if (pair >= ALL.length) { if (i == 4 * ALL.length) { mc.gui.hud.toggle(); Smoke.LOG.info("Eternia UI step done"); } return; }
                 switch (i % 4) {
                     case 0 -> { wear(mc, ALL[pair]); look(mc, 0, 35); fly(mc); }

@@ -76,6 +76,7 @@ public final class WingLayer {
             }
             if(p instanceof LocalPlayer local&&WingWrap.held(local))WingWrap.stop(local);
             FlightView.tick(p);
+            RollView.tick(p);
             if(!WingSlot.visible(p)){STATES.remove(p);WingEffects.clear(p);return;}
             var attr=p.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
             boolean flight=p instanceof LocalPlayer?p.getAbilities().flying:attr!=null&&attr.hasModifier(DragonWings.BEATING);
@@ -121,7 +122,7 @@ public final class WingLayer {
             // Lean into turns and rear up when air braking.
             if(state.isFallFlying&&!state.isAutoSpinAttack&&FlightView.banking(player)){
                 state.shouldApplyFlyingYRot=true;
-                state.flyingYRot=(float)Math.toRadians(FlightView.bank(player,state.partialTick));
+                state.flyingYRot=(float)Math.toRadians(FlightView.bank(player,state.partialTick)+RollView.angle(player,state.partialTick));
                 state.xRot=FlightView.pitch(state.xRot,player,state.partialTick);
             }
         }
