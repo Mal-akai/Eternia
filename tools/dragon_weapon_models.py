@@ -121,8 +121,8 @@ def colours(element, rows):
     return im
 
 
-def elements(rows, base, centre):
-    """Greedy rectangles of equal depth. `base` is the model height of the bottom row's lower side."""
+def elements(rows, base, centre, px=1):
+    """Greedy rectangles of equal depth. `base` is the model height of the bottom row's lower side and `px` the size of one pixel."""
     h, w = len(rows), len(rows[0])
     seen, out = set(), []
 
@@ -145,7 +145,7 @@ def elements(rows, base, centre):
             u = lambda *a: [v / 4 for v in a]
             f = {"south": u(x, y, x2 + 1, y2 + 1), "north": u(x2 + 1, y, x, y2 + 1), "west": u(x, y, x + 1, y2 + 1),
                  "east": u(x2, y, x2 + 1, y2 + 1), "up": u(x, y, x2 + 1, y + 1), "down": u(x, y2, x2 + 1, y2 + 1)}
-            el = {"from": [x - centre + 7.5, base + h - 1 - y2, 8 - d], "to": [x2 - centre + 8.5, base + h - y, 8 + d],
+            el = {"from": [8 + (x - centre - .5) * px, base + (h - 1 - y2) * px, 8 - d * px], "to": [8 + (x2 - centre + .5) * px, base + (h - y) * px, 8 + d * px],
                   "faces": {n: {"uv": v, "texture": "#0"} for n, v in f.items()}}
             if glow:
                 el["light_emission"] = glow
