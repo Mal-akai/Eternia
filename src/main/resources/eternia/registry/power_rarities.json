@@ -438,6 +438,518 @@
     "mythic_bullshit": {
       "rarity": "MYTHIC",
       "status": "CONFIRMED"
+    },
+    "ability_kindle_cinderhand": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_kindle_hearth_warden": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_breathe_tide_lungs": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_breathe_breath_of_renewal": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_shelter_stone_haven": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_shelter_refuge_keeper": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_propel_windrunner": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_propel_impulse_smith": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_uncover_lantern_seeker": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_uncover_veil_reader": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_still_quiet_stance": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_still_motion_lock": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_mend_field_medic": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_mend_self_repair": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_fortify_wallbearer": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_fortify_stronghold_keeper": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_weaken_blight_touch": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_weaken_exhaustion_artist": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_slow_frost_tactician": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_slow_patient_defender": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_hasten_rush_artisan": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_guide_wayfinder": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_guide_shepherd_of_battle": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_push_repulsive_fighter": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_push_pressure_keeper": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_pull_anchor_hook": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_pull_gravitic_collector": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_lift_skywalker": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_lift_suspension_field": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_bind_chainkeeper": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_bind_anchor_guard": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_sever_riftblade": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_sever_binding_breaker": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_release_liberation_discipline": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_release_released_force": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_seal_protective_sigil": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_seal_binding_seal": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_hide_hidden_trail": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_reveal_truthseeker": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_reveal_clear_horizon": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_sense_threat_reader": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_echo_echo_scout": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_echo_second_impact": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_freeze_frost_binder": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_freeze_glacier_shell": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_heat_heat_shaper": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_heat_thermal_keeper": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_cool_cold_tactician": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_cool_cooling_shelter": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_gather_gathering_guard": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_shape_weapon_shaper": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_temper_forgebody": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_temper_heat_temperer": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_grow_green_vitalist": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_grow_thorn_keeper": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_shrink_compact_vessel": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_shrink_diminishing_hand": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_endure_lasting_vessel": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_endure_survivalist": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_guard_counter_warden": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_reflect_refraction_ward": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_absorb_impact_reservoir": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_emit_radiant_lance": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_emit_emitter_guard": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_disperse_wind_scattering": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_disperse_cleansing_dispersion": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_purify_pure_vessel": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_purify_sanctified_circle": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_corrode_acid_weaver": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_corrode_erosion_hand": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_split_twin_edge": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_split_formation_breaker": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_mark_trackers_seal": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_mark_hunters_brand": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_restore_reserve_renewal": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_disrupt_breaker_pulse": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_disrupt_interrupting_hand": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_silence_quiet_passage": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_silence_muted_pressure": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_ward_warder": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_ward_deflection_seal": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_balance_poised_body": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_balance_equalizer": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_cushion_softfall": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_cushion_impact_pad": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_focus_precision_striker": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_focus_clear_mind": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_nourish_vital_gardener": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_nourish_sustaining_vessel": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_dissolve_solvent_hand": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_dissolve_cohesion_eroder": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_pivot_agile_reversal": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_pivot_redirecting_guard": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_exhale_expulsion_fighter": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_exhale_purging_breath": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_insulate_heat_guard": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_insulate_shock_insulator": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_lure_beacon_caller": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_lure_salvager": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_repel_distance_keeper": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_repel_repelling_body": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_surge_surging_vessel": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_surge_wave_surge": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_surge_vital_surge": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_roar_dread_roar": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_roar_thunder_voice": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_roar_rally_voice": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_pierce_point_fighter": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_pierce_gale_needle": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_pierce_far_seer": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_thunder_storm_caller": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_thunder_shock_runner": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_thunder_thunder_guard": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_quake_groundbreaker": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_quake_tremor_weaver": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_quake_grounded_shield": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_bloom_blossom_healer": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_bloom_briar_blossom": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_bloom_flourishing_body": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_glide_wind_glider": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_glide_sky_guide": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_glide_skirmish_glider": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_hunt_trail_hunter": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_hunt_predator_hand": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_hunt_night_tracker": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_radiate_luminous_force": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_radiate_light_herald": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "ability_radiate_healing_radiance": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
     }
   },
   "skills": {

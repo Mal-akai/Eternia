@@ -87,6 +87,7 @@ public final class MythicTest {
         var mode = p.gameMode.getGameModeForPlayer();
         Vec3 back = p.position(); float yaw = p.getYRot(), pitch = p.getXRot(), health = p.getHealth();
         Power heldBefore = held(p);
+        var keys = p.getData(eternia.progress.Progress.SLOTTED);
         var bag = new ArrayList<ItemStack>();
         for (int i = 0; i < p.getInventory().getContainerSize(); i++) bag.add(p.getInventory().getItem(i).copy());
         var pocket = p.getData(Pocket.ITEMS);
@@ -103,7 +104,7 @@ public final class MythicTest {
             // The test player is still logging in, and earlier tests moved it between worlds: both make players untouchable.
             p.connection.markClientLoaded(); p.hasChangedDimension(); p.setInvulnerableTime(0);
             p.getInventory().clearContent();
-            rules(); time(); space(); reality(); malfunctions();
+            birth(); rules(); time(); space(); reality(); malfunctions();
         } catch (Throwable t) {
             WRONG.add("the test stopped: " + t + " at " + List.of(t.getStackTrace()).stream().limit(4).toList());
         } finally {
@@ -113,6 +114,7 @@ public final class MythicTest {
             for (Entity e : l.getEntitiesOfClass(Entity.class, new AABB(floor).inflate(40), e -> e instanceof ItemEntity || e instanceof Arrow || e.entityTags().contains("eternia_mythic_dummy") || e.hasCustomName() && e.getName().getString().contains("Goose"))) e.discard();
             for (int i = 0; i < bag.size(); i++) p.getInventory().setItem(i, bag.get(i));
             p.setData(Pocket.ITEMS, pocket);
+            p.setData(eternia.progress.Progress.SLOTTED, keys);
             clearFlags(p); Malfunctions.land(p); p.closeContainer(); p.removeAllEffects();
             eternia.artisans.PlayerPoints.journal(p).remove("mythicState");
             grant(p, heldBefore);
@@ -148,6 +150,25 @@ public final class MythicTest {
             reset(); state(p).putInt("uses", Strain.usesFor(3) - 1);
             return !skills(p).contains(undo) && cast(p, second) && rank(p) == 3 && skills(p).contains(undo); });
         check("each ability keeps its own progress", () -> { charges(p, 2); grant(p, Nonsense.POWER); boolean fresh = charges(p) == 4 && rank(p) == 1; grant(p, Timeline.POWER); return fresh && charges(p) == 2 && rank(p) == 3; });
+    }
+
+    /** A soul whose creation roll was Mythic is born with it instead of an ability package. */
+    private static void birth() {
+        var j = eternia.artisans.PlayerPoints.journal(p);
+        var before = j.copy();
+        check("a Mythic roll becomes the birth ability", () -> {
+            grant(p, null);
+            j.putBoolean("created", false); j.putString("package", "");
+            j.putString("offer", Distance.ID); j.putInt("offerRoll", j.getIntOr("creationRerolls", 0) + 1);
+            if (!eternia.creation.Creation.pending(p)) { WRONG.add("(creation was not pending)"); return false; }
+            var offer = eternia.progress.Packages.offer(p);
+            boolean shown = offer.rarity().equals("Mythic") && offer.preview().contains("Rank III");
+            return shown && eternia.creation.Creation.complete(p, 0, "warrior") && held(p) == Distance.POWER
+                && eternia.progress.Packages.owned(p) == null && eternia.progress.Progress.owned(p).contains("mythic_personal_space_quick_getaway")
+                && !eternia.creation.Creation.pending(p); });
+        for (String k : List.copyOf(j.keySet())) j.remove(k);
+        j.merge(before);
+        eternia.artisans.PlayerPoints.save(p);
     }
 
     private static void time() {

@@ -162,7 +162,7 @@ public final class Progress {
         var out = new ArrayList<String>();
         for (String k : PlayerPoints.skills(p)) if (Abilities.ALL.containsKey(k) && !eternia.mythic.Mythic.is(k)) out.add(k);
         String gift = PlayerPoints.journal(p).getStringOr("gift", "");
-        if (Abilities.ALL.containsKey(gift)) out.add(gift);
+        if (Abilities.ALL.containsKey(gift) && !eternia.mythic.Mythic.is(gift)) out.add(gift);
         for (String k : Packages.skills(p)) if (!out.contains(k)) out.add(k);
         out.addAll(eternia.mythic.Mythic.skills(p));
         if (!PlayerPoints.sealed(p) && PlayerPoints.soulPeak(p) >= 100) out.add("tao_sight");
@@ -239,7 +239,10 @@ public final class Progress {
         long[] cd = mine.get(ability.id());
         if (cd != null && cd[0] > now) { p.sendOverlayMessage(Component.literal(ability.name() + " is recharging (" + ((cd[0] - now) / 20 + 1) + "s)")); return; }
         if (eternia.mythic.Mythic.is(ability.id())) {   // charges and strain instead of Stamina, Mana or Tao
-            if (eternia.mythic.Mythic.cast(p, ability.id())) mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
+            if (eternia.mythic.Mythic.cast(p, ability.id())) {
+                mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
+                eternia.creation.Creation.practice(p, ability.id());
+            }
             return;
         }
         if (!canPay(p, ability)) {

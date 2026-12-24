@@ -91,6 +91,15 @@ public final class Mythic {
             + (s.kind() == Kind.READY ? " (when it triggers)" : "");
     }
 
+    /** The offer in the White Room: every skill in the order it unlocks, then what a Mythic ability costs its holder. */
+    public static String preview(Power w) {
+        var out = new ArrayList<String>();
+        for (Skill s : w.skills().stream().sorted(java.util.Comparator.comparingInt(Skill::rank)).toList())
+            out.add((s.rank() == 1 ? "At birth" : "Rank " + Strain.roman(s.rank()) + ", after " + Strain.usesFor(s.rank()) + " uses") + "  /  " + s.name() + "\n" + cost(s.id()) + "\n" + s.description());
+        out.add("The price  /  " + w.meter() + "\nFour charges, refilled by a night's sleep. Every use strains you, and strain causes malfunctions.");
+        return String.join("\n\n", out);
+    }
+
     public static void register() {
         var bus = NeoForge.EVENT_BUS;
         bus.addListener(Mythic::tick);
@@ -185,7 +194,10 @@ public final class Mythic {
         return w.skills().stream().filter(s -> s.rank() <= r).map(Skill::id).toList();
     }
 
-    /** Gives a Mythic ability beside the birth ability (only an outside source may do this), or takes it away with null. */
+    /**
+     * Gives a Mythic ability: the one a soul was born with, or a second one beside its birth ability (only an outside source
+     * may do that). Null takes it away.
+     */
     public static void grant(ServerPlayer p, Power w) {
         clearFlags(p);
         Malfunctions.land(p);

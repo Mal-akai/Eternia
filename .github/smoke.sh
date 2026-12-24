@@ -56,5 +56,6 @@ grep -q "\-atlas" smoke-client.log || fail "client never loaded textures (graphi
 grep -q "Eternia smoke: drew eternia:textures/entity/rig_test" smoke-client.log || fail "model renderer never drew the Rig Test creature" smoke-client.log
 grep -q "Eternia smoke: drew eternia:textures/entity/graybox_dragon" smoke-client.log || fail "model renderer never drew the placeholder dragon" smoke-client.log
 grep -q "Eternia smoke: mythic: passed" smoke-client.log || fail "Mythic ability test did not pass" <(grep "Eternia smoke: mythic" smoke-client.log)
+grep -q "Eternia smoke: birth roll passed" smoke-client.log || fail "birth roll test did not pass" <(grep "Eternia smoke: birth roll" smoke-client.log)
 [ "$code" -eq 124 ] || fail "client exited early" smoke-client.log
 echo "SMOKE client OK"

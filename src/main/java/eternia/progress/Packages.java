@@ -72,20 +72,60 @@ public final class Packages {
         return ALL.values().stream().filter(pk -> pk.word().equals(word) && usable(pk)).toList();
     }
 
-    /**
-     * The single ability offered for this roll (GOD/Noxys, 23 Dec 2026): a soul sees three abilities in all, one
-     * per roll, never a pick of three each time. The choice among the Word's paths is fixed by the soul and the roll.
-     */
-    public static Pack offer(ServerPlayer p) {
-        var all = offers(p);
-        if (all.isEmpty()) return null;
-        int roll = PlayerPoints.journal(p).getIntOr("creationRerolls", 0);
-        long h = p.getUUID().getLeastSignificantBits() ^ p.getUUID().getMostSignificantBits() * 31 ^ roll * 0x9E3779B97F4A7C15L;
-        return all.get((int) Math.floorMod(h, (long) all.size()));
+    /** What one roll offers: an ability package, or a Mythic ability (exactly one of the two is set). */
+    public record Offer(Pack pack, eternia.mythic.Mythic.Power mythic) {
+        public String id() { return pack != null ? pack.id() : mythic.id(); }
+        public String name() { return pack != null ? pack.name() : mythic.name(); }
+        /** The skill it starts with. */
+        public String first() { return pack != null ? pack.skills().get(0).cast() : mythic.skills().get(0).id(); }
+        public String preview() { return pack != null ? Packages.preview(pack) : eternia.mythic.Mythic.preview(mythic); }
+        public String rarity() { return PowerRarity.label(PowerRarity.ability(id())).replace(" (draft)", ""); }
+    }
+    private static Offer resolve(String id) {
+        var pack = ALL.get(id); var mythic = eternia.mythic.Mythic.ALL.get(id);
+        return pack != null && usable(pack) ? new Offer(pack, null) : mythic != null ? new Offer(null, mythic) : null;
     }
 
-    /** The ability's rarity label, e.g. "Legendary", or "Unrated". */
-    public static String rarity(Pack pack) { return PowerRarity.label(PowerRarity.ability(pack.id())).replace(" (draft)", ""); }
+    /**
+     * The single ability offered for this roll (GOD/Noxys, 23 Dec 2026): a soul sees three abilities in all, one
+     * per roll. The rarity is rolled first ({@link BirthOdds}), then an ability of that rarity, and the soul's hidden
+     * Word follows the ability. The result is saved, so logging out never rolls again.
+     */
+    public static Offer offer(ServerPlayer p) {
+        var j = PlayerPoints.journal(p);
+        int roll = j.getIntOr("creationRerolls", 0) + 1;
+        var saved = resolve(j.getStringOr("offer", ""));
+        if (saved != null && j.getIntOr("offerRoll", 0) == roll) return saved;
+        // A soul that already knows its Word keeps it; anyone else gets the Word of the ability they roll.
+        boolean fixed = PlayerWord.stage(p) > 0 || eternia.word.Words.known(p);
+        var made = roll(p, 1 + java.util.concurrent.ThreadLocalRandom.current().nextInt(100), fixed);
+        if (made == null) return null;
+        j.putString("offer", made.id());
+        j.putInt("offerRoll", roll);
+        j.putString("offersSeen", j.getStringOr("offersSeen", "") + made.id() + ",");
+        PlayerPoints.save(p);
+        return made;
+    }
+
+    static Offer roll(ServerPlayer p, int d100, boolean fixed) {
+        var seen = java.util.Set.of(PlayerPoints.journal(p).getStringOr("offersSeen", "").split(","));
+        String word = PlayerWord.key(p);
+        var taken = PlayerWord.takenByOthers(p);
+        var pool = new java.util.EnumMap<PowerRarity, List<Offer>>(PowerRarity.class);
+        for (var pk : ALL.values()) {
+            if (pk.rarity() == null || !usable(pk) || seen.contains(pk.id())) continue;
+            if (fixed ? !pk.word().equals(word) : taken.contains(pk.word()) || !PlayerWord.rollable(pk.word())) continue;
+            pool.computeIfAbsent(pk.rarity().rarity(), k -> new ArrayList<>()).add(new Offer(pk, null));
+        }
+        for (var w : eternia.mythic.Mythic.ALL.values())
+            if (!seen.contains(w.id()) && eternia.mythic.Mythic.held(p) != w) pool.computeIfAbsent(PowerRarity.MYTHIC, k -> new ArrayList<>()).add(new Offer(null, w));
+        var rarity = BirthOdds.settle(BirthOdds.on(d100), pool.keySet());
+        if (rarity == null) return offers(p).stream().findFirst().map(pk -> new Offer(pk, null)).orElse(null);   // every Word is held
+        var from = pool.get(rarity);
+        var made = from.get(java.util.concurrent.ThreadLocalRandom.current().nextInt(from.size()));
+        if (made.pack() != null && !fixed) PlayerWord.become(p, made.pack().word());
+        return made;
+    }
 
     /** One paragraph per technique, in acquisition order. Use the registered cast for actual costs and effects. */
     public static String preview(Pack pack) {
@@ -159,7 +199,13 @@ public final class Packages {
         int all = skills(p).size();
         PlayerPoints.journal(p).putInt("packageMastery", 0);
         PlayerPoints.journal(p).putString("package", before == null ? "" : before.id());
-        return "packages: " + ALL.size() + " loaded, " + usable + " usable, " + casts + " executable skills; offered "
+        // The birth roll: which rarity each d100 result really gives this soul, and that no package is left unrated.
+        var gives = new java.util.EnumMap<PowerRarity, Integer>(PowerRarity.class);
+        String word = PlayerWord.key(p);
+        for (int d = 1; d <= 100; d++) gives.merge(PowerRarity.ability(roll(p, d, false).id()).rarity(), 1, Integer::sum);
+        PlayerWord.become(p, word);
+        long unrated = ALL.values().stream().filter(x -> x.rarity() == null).count();
+        return "birth roll " + (gives.getOrDefault(PowerRarity.MYTHIC, 0) == 5 && unrated == 0 ? "passed" : "FAILED") + " " + gives + ", " + unrated + " unrated; packages: " + ALL.size() + " loaded, " + usable + " usable, " + casts + " executable skills; offered "
             + offers.stream().map(Pack::name).toList() + "; " + offers.get(0).name() + " starts with " + start + " skill(s), mastered " + all;
     }
 }

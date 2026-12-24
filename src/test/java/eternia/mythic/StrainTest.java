@@ -24,5 +24,6 @@ public final class StrainTest {
         check(Strain.rank(0) == 1 && Strain.rank(9) == 1 && Strain.rank(25) == 3 && Strain.rank(9999) == 5, "ranks");
         for (int r = 1; r <= 5; r++) check(Strain.rank(Strain.usesFor(r)) == r, "rank thresholds " + r);
         System.out.println("Mythic strain rules: passed");
+        BirthOddsTest.main(args);
     }
 }

@@ -116,6 +116,18 @@ public final class WhiteRoomScreen extends Screen {
         return skill.name() + "  /  " + skill.cost() + " Stamina, " + skill.cooldownTicks()/20 + "s cooldown\n" + skill.description();
     }
 
+    /** Every rarity from lowest to highest with the rolled one marked, so a soul can see how high it landed. */
+    static String ladder(String offer) {
+        var out = new java.util.ArrayList<String>();
+        boolean found = false;
+        for (var r : eternia.progress.PowerRarity.values()) {
+            boolean here = offer.endsWith("•  " + r.label());
+            found |= here;
+            out.add(here ? "[ " + r.label().toUpperCase(java.util.Locale.ROOT) + " ]" : r.label());
+        }
+        return found ? String.join(" < ", out) + "\n\n" : "";
+    }
+
     String details() {
         return switch (stage) {
             case 0 -> "The water remembers three faces.\n\n"
@@ -125,7 +137,7 @@ public final class WhiteRoomScreen extends Screen {
             case 1 -> lineage < 0 ? "Choose a reflection.\n\nEach body brings a permanent trait and one active technique. All three can choose any memory."
                 : kind().name() + "\n\n" + kind().passive() + "\n" + technique(kind().innate()) + "\n\n" + kind().story();
             case 2 -> power < 0 ? "Choose a gift.\n\nCompare your starting technique, cost and cooldown. Later techniques unlock with successful casts. Rerolling replaces every offer and changes your hidden Word."
-                : data.names().get(power) + "\n" + data.descriptions().get(power);
+                : data.names().get(power) + "\n" + ladder(data.names().get(power)) + data.descriptions().get(power);
             case 3 -> past < 0 ? "Which life do you remember?\n\nChoose your training and equipment. A scroll must be used before its skill can be assigned."
                 : kit(Creation.BACKGROUNDS.get(past));
             case 4 -> answer < 0 ? kind().scene() + "\n\nChoose an action. Your answer gives you one scroll. You can preview all three."
@@ -305,7 +317,7 @@ public final class WhiteRoomScreen extends Screen {
     /** Launch-test preview (no messages to the server). */
     public static void preview(int stage, int power, int past) {
         var gifts = eternia.progress.Packages.ALL.values().stream().filter(p -> p.word().equals("RESONATE")).toList();
-        var s = new WhiteRoomScreen(new CreationOpen(gifts.stream().map(eternia.progress.Packages.Pack::name).toList(),
+        var s = new WhiteRoomScreen(new CreationOpen(gifts.stream().map(g -> g.name() + "  •  " + eternia.progress.PowerRarity.label(g.rarity()).replace(" (draft)", "")).toList(),
             gifts.stream().map(eternia.progress.Packages::preview).toList(), 2), true, stage);
         s.power = power; s.past = past; s.lineage = stage >= 2 ? 0 : -1; s.answer = stage >= 5 ? 0 : -1;
         Minecraft.getInstance().gui.setScreen(s);

@@ -83,3 +83,5 @@ The D&D versions are balanced around 5.5e class features. In the mod we control 
 
 ## Character creation
 A soul sees **three abilities in total**: one offer, then up to two rerolls, each showing one new ability. Each offer shows the ability's name and rarity.
+
+The rarity is rolled first (GOD/Noxys, 24 Dec 2026): Common 1%, Rare 10%, Epic 25%, Unique 35%, Legendary 15%, Mythic 5%, Transcendent ("divine") 1%. Low rarities stay on the list so a roll looks better by comparison; Unique is really the most common. *These add up to 92; the mod gives the other 8 to Unique until told otherwise.*
