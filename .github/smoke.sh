@@ -58,5 +58,6 @@ grep -q "Eternia smoke: drew eternia:textures/entity/graybox_dragon" smoke-clien
 grep -q "Eternia smoke: mythic: passed" smoke-client.log || fail "Mythic ability test did not pass" <(grep "Eternia smoke: mythic" smoke-client.log)
 grep -q "Eternia smoke: birth roll passed" smoke-client.log || fail "birth roll test did not pass" <(grep "Eternia smoke: birth roll" smoke-client.log)
 grep -q "Eternia smoke: builds: passed" smoke-client.log || fail "battery and weakness test did not pass" <(grep "Eternia smoke: builds" smoke-client.log)
+grep -q "Eternia smoke: uniques: passed" smoke-client.log || fail "Unique ability test did not pass" <(grep "Eternia smoke: uniques" smoke-client.log)
 [ "$code" -eq 124 ] || fail "client exited early" smoke-client.log
 echo "SMOKE client OK"
