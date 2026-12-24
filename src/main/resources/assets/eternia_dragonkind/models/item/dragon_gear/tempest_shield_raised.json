@@ -1,1 +1,1 @@
-{"parent":"eternia_dragonkind:item/dragon_gear/form_shield_raised","textures":{"atlas":"eternia_dragonkind:item/dragon_gear/tempest","particle":"eternia_dragonkind:item/dragon_gear/tempest"}}
+{"parent":"eternia_dragonkind:item/dragon_gear/form_shield_raised","textures":{"shield":"eternia_dragonkind:item/icons/tempest_shield","particle":"eternia_dragonkind:item/icons/tempest_shield"}}

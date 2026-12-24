@@ -1,1 +1,1 @@
-{"parent":"eternia_dragonkind:item/dragon_gear/form_shield","textures":{"atlas":"eternia_dragonkind:item/dragon_gear/glacial","particle":"eternia_dragonkind:item/dragon_gear/glacial"}}
+{"parent":"eternia_dragonkind:item/dragon_gear/form_shield","textures":{"shield":"eternia_dragonkind:item/icons/glacial_shield","particle":"eternia_dragonkind:item/icons/glacial_shield"}}

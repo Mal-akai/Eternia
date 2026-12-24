@@ -19,6 +19,14 @@ Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
 - Capes are hidden on half-dragons, because they would hang through the wings.
 - Original model and textures (`tools/generate_half_dragon.py`), drawn to `docs/ART_STYLE.md`.
 - PROVISIONAL: how much shows all the time.
+# Dragonkind redrawn
+
+Author: Claude. Asked for by GOD/Noxys (24 Dec 2026): the old textures matched neither Excalibur nor Minecraft.
+
+- **New art for everything Dragonkind except the weapons:** armour (icons and worn), scales, claws, eyes, hearts, blood, eggs, talismans, lenses, brooches, shields, worn wings and all twelve dragons.
+- **Light, standard and heavy armour now look different from each other**, and eggs change with each growth stage.
+- **Weapons keep their old look** until GOD picks a new design.
+- **Nothing else changes:** same items, stats, recipes, models and animations for the dragons.
 
 # Shields that block
 

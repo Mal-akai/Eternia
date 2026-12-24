@@ -4,33 +4,20 @@
 Run from repo: python tools/generate_dragon_models.py
 Pillow required. Existing graybox animations remain the animation contract.
 """
-import json, math, random
+import json, math
 from pathlib import Path
 from PIL import Image, ImageDraw
+from dragonkind_style import BONE, lerp, palette
 
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'src/main/resources/assets/eternia'
 RIG=json.loads((ASSETS/'geo/graybox_dragon.geo.json').read_text())['minecraft:geometry'][0]['bones']
 TEX=512
 FACES=('north','east','south','west','up','down')
-# hide, belly, plate, horn, membrane, eye, markings, family
-PALETTES={
- 'inferno': ('642e27','b97a4d','382a35','d2a06b','8e382e','ffd066','f07b39','plated'),
- 'withered':('35273f','65556f','201b2c','85708f','4a264e','e5a7ff','9b4ac9','plated'),
- 'earth':   ('6d654d','a3956e','495444','b6a37a','79704c','e2d178','8fa65b','plated'),
- 'glacial': ('6386a2','c1dee5','375f83','bceafa','7198ba','defdff','8dd8ef','crested'),
- 'light':   ('e3d8bb','f7ecce','b89e69','f4db94','e9d3a5','e3ac3e','fff4bd','crested'),
- 'lightning':('65667b','b4a989','353b5d','d9c685','625d83','fff08e','f6d34f','crested'),
- 'thunder': ('455568','9eabbb','2b394b','a0b4c5','657b93','c9eaff','a8cfe9','crested'),
- 'tempest': ('416d68','a6c4ad','304c52','b4d5be','6caaa2','b9fcdf','80d7c3','streamlined'),
- 'water':   ('315d82','91bdcf','1f405d','94c7d0','3d94ba','a6f1ef','63c6da','streamlined'),
- 'acid':    ('617043','c4ce79','344d34','c6d17c','8f9c48','e9ff88','b5e851','streamlined'),
- 'psychic': ('69507d','d2acd2','382a55','b7a4db','946ba4','ffe1f6','e6a4f1','streamlined'),
- 'poison':  ('4c6851','9fae78','294639','a9b579','606f55','dbf383','97c448','streamlined'),
-}
-def rgb(h):return tuple(int(h[i:i+2],16) for i in (0,2,4))
-def tint(c,k=1,n=0): return tuple(max(0,min(255,round(v*k+n))) for v in c)
-def mix(a,b,k):return tuple(round(x*(1-k)+y*k) for x,y in zip(a,b))
+# Which of the three bodies each element wears. Colours live in dragonkind_style.
+FAMILIES={'plated':('inferno','withered','earth'),'crested':('glacial','light','lightning','thunder'),
+          'streamlined':('tempest','water','acid','psychic','poison')}
+BODY={name:family for family,names in FAMILIES.items() for name in names}
 def mk_geometry(family):
     bones=[{k:b[k] for k in ('name','parent','pivot') if k in b} for b in RIG]
     by={b['name']:b for b in bones}; materials=[]
@@ -172,46 +159,47 @@ def build(family):
     geo={'format_version':'1.12.0','minecraft:geometry':[{'description':{'identifier':'geometry.eternia.'+name,'texture_width':TEX,'texture_height':TEX,'visible_bounds_width':9,'visible_bounds_height':5,'visible_bounds_offset':[0,1.5,0]},'bones':bones}]}
     return geo,regions
 
-def texture(palette,regions):
-    hide,belly,plate,horn,mem,eye,mark=map(rgb,palette[:7])
-    img=Image.new('RGBA',(TEX,TEX));rng=random.Random(4401)
-    for x,y,w,h,mat,face,flip,bone in regions:
-        patch=Image.new('RGBA',(w,h)); d=ImageDraw.Draw(patch)
-        shade={'up':1.10,'down':.89,'north':1.00,'east':.97,'south':.91,'west':.97}[face]
-        base={'hide':hide,'belly':belly,'plate':plate,'horn':horn,'crest':mix(plate,mark,.43),'flank':mix(hide,plate,.6),'muzzle':mix(hide,plate,.45),'tooth':mix(horn,(244,235,209),.55),'mouth':(58,25,29),'nostril':tint(plate,.42),'rib':mix(horn,plate,.7),'membrane_inner':mem,'membrane_outer':mem,'eye':tint(plate,.38)}[mat]
-        # Directional pixel facets, varied but consistent scale pattern.
+def texture(element,regions):
+    """Paints the atlas in the shared Dragonkind style: staggered scale plates, bone horns, veined membrane."""
+    p=palette(element);scale=[p[c] for c in 'abcdef'];bone=BONE
+    belly=[lerp(b,s,.45) for b,s in zip(bone,scale[1:])]
+    tone={'light':.9,'withered':-.7,'thunder':-.3}.get(element,0) # paler Light, near-black Darkness
+    accent=lerp(scale[4],p['G'],.55)
+    img=Image.new('RGBA',(TEX,TEX))
+    def step(r,v):return r[max(0,min(len(r)-1,round(v)))]
+    light={'up':.45,'down':-.7,'north':.15,'east':0,'south':-.3,'west':0}
+    for x,y,w,h,mat,face,flip,bone_name in regions:
         for yy in range(h):
             for xx in range(w):
-                n=rng.randint(-3,3)
-                if mat in ('hide','flank','plate','muzzle'):
-                    row=yy//3; q=(xx+(row%2)*2)%4; edge=yy%3
-                    n+=(-14 if edge==2 and (q==1 or q==2) else 7 if edge==0 and q!=0 else 0)
-                    if mat in ('plate','flank') and (xx==0 or yy==0):n+=8
-                    if mat=='flank' and yy==h//2:n+=11
-                elif mat in ('belly','horn','crest','rib'):
-                    n+=(-12 if yy%3==2 else 5) if mat=='belly' else (-10 if xx==0 else 6 if xx==w-1 else 0)
-                    if mat=='crest' and yy<2:n+=12
-                elif mat.startswith('membrane'):
-                    # World-space root is on left for unflipped up faces; reverse on mirrored sides.
-                    reverse=flip
-                    t=(w-1-xx if reverse else xx)/max(1,w-1)
-                    v=yy/max(1,h-1)
+                fall=0 if face in ('up','down') else .55-1.3*yy/max(1,h-1)
+                q=(xx+(yy//2%2)*2)%4;lip=yy%2
+                plates=.75 if lip and q==1 else .3 if lip and q==2 else -.75 if not lip and q==0 else 0
+                l=light[face]+fall+tone
+                if mat in ('hide','muzzle'):c=step(scale,2.6+l+plates)
+                elif mat in ('plate','flank'):
+                    rim=1.1 if yy==0 or xx==0 else -.6 if yy==h-1 or xx==w-1 else 0
+                    c=step(scale,1.0+l*.8+rim+(plates*.5 if w>3 and h>3 else 0))
+                elif mat=='belly':c=step(belly,2.6+l*.7+(-1 if yy%3==2 else .35 if yy%3==0 else 0))
+                elif mat in ('horn','tooth'):c=step(bone,(3 if mat=='horn' else 3.6)+l*.8+(.6 if xx==0 else -.8 if xx==w-1 and w>1 else 0)-(.7 if mat=='horn' and yy%4==3 else 0))
+                elif mat=='crest':c=accent if yy==0 and face!='down' else step(scale,1.8+l+(1.6 if yy==0 else .7 if yy==1 else 0)-(.6 if xx%3==2 else 0))
+                elif mat=='rib':c=step(bone,2.4+l*.5-(.8 if yy%6==5 else 0))
+                elif mat=='mouth':c=(74,30,32,255) if (xx+yy)%4 else (58,23,27,255)
+                elif mat=='nostril':c=scale[0]
+                elif mat=='eye':c=scale[0]
+                else: # membrane, cut to a scalloped trailing edge exactly as the rig expects
+                    t=(w-1-xx if flip else xx)/max(1,w-1);v=yy/max(1,h-1)
                     if face=='down':v=1-v
-                    leading=(.17*abs(t-.46)*2 if mat.endswith('inner') else .14*max(0,(t-.53)/.47))
-                    edge=(.54+.39*t+.15*math.sin(math.pi*t) if mat.endswith('inner') else .99-.69*t)
+                    inner=mat.endswith('inner')
+                    leading=.17*abs(t-.46)*2 if inner else .14*max(0,(t-.53)/.47)
+                    edge=.54+.39*t+.15*math.sin(math.pi*t) if inner else .99-.69*t
                     edge-=.12*abs(math.sin(t*math.pi*3))
                     if v>edge or v<leading:continue
-                    n+=int(14*(1-v)-8*math.sin(t*math.pi*5)**2)
-                    if abs(v-edge)<.075:n-=15
-                    if int(t*6)%2==0:n+=4
-                patch.putpixel((xx,yy),tint(base,shade,n)+(255,))
-        if mat=='eye':
-            d.rectangle((0,0,w-1,h-1),fill=tint(plate,.29)+(255,))
-            if w>=4 and h>=3:
-                d.rectangle((1,1,w-2,h-2),fill=eye+(255,))
-                cx=w//2;d.line((cx,1,cx,h-2),fill=(21,19,25,255),width=1)
-                d.point((max(1,cx-1),1),fill=(255,249,227,255))
-        img.paste(patch,(x,y))
+                    vein=abs((t*6)%1-.5)<.09
+                    c=step(scale,3.3-1.5*v/max(.1,edge)+(.9 if vein else 0)-(1 if edge-v<.05 else 0)-(.5 if face=='down' else 0)-(.5 if (xx*5+yy*3)%23==0 else 0))
+                img.putpixel((x+xx,y+yy),tuple(c[:3])+(255,))
+        if mat=='eye' and w>=4 and h>=3:
+            d=ImageDraw.Draw(img);d.rectangle((x+1,y+1,x+w-2,y+h-2),fill=p['G']);d.line((x+1,y+1,x+w-2,y+1),fill=p['H'])
+            cx=x+w//2;d.line((cx,y+1,cx,y+h-2),fill=(21,19,25,255))
     return img
 
 def main():
@@ -221,9 +209,8 @@ def main():
         out.write_text(json.dumps(geo,separators=(',',':'))+'\n')
         anim=ASSETS/'animations'/('dragon_'+family+'.animation.json')
         anim.write_bytes((ASSETS/'animations/graybox_dragon.animation.json').read_bytes())
-        for name,pal in PALETTES.items():
-            if pal[-1]==family:
-                path=ASSETS/'textures/entity/dragonkind'/f'{name}.png';path.parent.mkdir(parents=True,exist_ok=True)
-                texture(pal,regs).save(path,optimize=True)
+        for name in FAMILIES[family]:
+            path=ASSETS/'textures/entity/dragonkind'/f'{name}.png';path.parent.mkdir(parents=True,exist_ok=True)
+            texture(name,regs).save(path,optimize=True)
         print(family,len(geo['minecraft:geometry'][0]['bones']),sum(len(b.get('cubes',[])) for b in geo['minecraft:geometry'][0]['bones']),len(regs),'faces')
 if __name__=='__main__':main()

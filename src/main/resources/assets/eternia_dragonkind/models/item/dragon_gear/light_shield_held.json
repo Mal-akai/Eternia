@@ -1,1 +1,1 @@
-{"parent":"eternia_dragonkind:item/dragon_gear/form_shield","textures":{"atlas":"eternia_dragonkind:item/dragon_gear/light","particle":"eternia_dragonkind:item/dragon_gear/light"}}
+{"parent":"eternia_dragonkind:item/dragon_gear/form_shield","textures":{"shield":"eternia_dragonkind:item/icons/light_shield","particle":"eternia_dragonkind:item/icons/light_shield"}}

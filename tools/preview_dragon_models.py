@@ -4,7 +4,7 @@ import json, math
 from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
-from generate_dragon_models import PALETTES, ASSETS, FACES, ROOT
+from generate_dragon_models import BODY, ASSETS, FACES, ROOT
 CORNERS=np.array([[[1,1,0],[0,1,0],[0,0,0],[1,0,0]],[[1,1,1],[1,1,0],[1,0,0],[1,0,1]],[[0,1,1],[1,1,1],[1,0,1],[0,0,1]],[[0,1,0],[0,1,1],[0,0,1],[0,0,0]],[[0,1,0],[1,1,0],[1,1,1],[0,1,1]],[[0,0,1],[1,0,1],[1,0,0],[0,0,0]]])
 NORMALS=np.array([[0,0,-1],[-1,0,0],[0,0,1],[1,0,0],[0,1,0],[0,-1,0]])
 MIRROR=np.array([-1,1,1])
@@ -12,7 +12,7 @@ def rot(a):
     x,y,z=np.radians(np.array(a)*[-1,-1,1]);cx,cy,cz=np.cos([x,y,z]);sx,sy,sz=np.sin([x,y,z])
     return np.array([[cz*cy,cz*sy*sx-sz*cx,cz*sy*cx+sz*sx],[sz*cy,sz*sy*sx+cz*cx,sz*sy*cx-cz*sx],[-sy,cy*sx,cy*cx]])
 def render(species, size=(440,285),direction=(-.78,.47,-.72),zoom=2.85):
-    W,H=size;palette=PALETTES[species];g=json.loads((ASSETS/'geo'/('dragon_'+palette[-1]+'.geo.json')).read_text())['minecraft:geometry'][0]
+    W,H=size;g=json.loads((ASSETS/'geo'/('dragon_'+BODY[species]+'.geo.json')).read_text())['minecraft:geometry'][0]
     atlas=np.asarray(Image.open(ASSETS/'textures/entity/dragonkind'/f'{species}.png'))
     toward=np.array(direction,dtype=float);toward/=np.linalg.norm(toward)
     right=np.cross([0,1,0],toward);right/=np.linalg.norm(right)
@@ -58,7 +58,7 @@ def main():
         draw.rectangle((x+7,y+5,x+W-7,y+H+23),fill='#283039',outline='#414c57')
         p=render(n,(W,H));out.paste(p,(x,y),p)
         draw.text((x+18,y+H-1),n.title(),font=font,fill='#e6e0d7')
-        draw.text((x+W-142,y+H-1),PALETTES[n][-1].title(),font=font,fill='#a6b6be')
+        draw.text((x+W-142,y+H-1),BODY[n].title(),font=font,fill='#a6b6be')
     dest=ROOT/'docs/art/dragon_models_preview.png';dest.parent.mkdir(parents=True,exist_ok=True)
     out.quantize(colors=256).save(dest,optimize=True)
     print(dest)

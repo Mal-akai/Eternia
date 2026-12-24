@@ -126,7 +126,8 @@ function dragon(id){
  if(slot.type!=='minecraft:model')throw Error(id)
  slot.model=K+':item/'+key;json(file,obj)
 }
-for(const file of fs.readdirSync(root+K+'/items'))dragon(file.slice(0,-5))
+// Everything else Dragonkind is drawn by generate_dragonkind_art.py now; only the weapon icons are still made here.
+for(const file of fs.readdirSync(root+K+'/items'))if(/_(shortsword|longsword|greatsword|dagger|axe|spear|scythe|pickaxe|sickle)\.json$/.test(file))dragon(file.slice(0,-5))
 const tiers=['d2cbb5','51bb88','4baaca','a37bce','e3a13c','d44768','e798cd']
 const names=['common','uncommon','rare','epic','legendary','mythic','transcendent']
 const raw='.......F/......FEC/.....FEDCB/....FEDDCB/..3.FEDCBB/.4D3EDCCBA/3EC2EDCCB.3/2DC2DCCB.43/2CB3CCB3432/1BB2BB4332/.12233221/..1211'

@@ -1,1 +1,1 @@
-{"parent":"eternia_dragonkind:item/dragon_gear/form_wings","textures":{"atlas":"eternia_dragonkind:item/dragon_gear/light","particle":"eternia_dragonkind:item/dragon_gear/light"}}
+{"parent":"minecraft:item/generated","textures":{"layer0":"eternia_dragonkind:item/icons/light_wings"}}

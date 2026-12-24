@@ -1,13 +1,17 @@
-# Original Dragonkind gear art — 19 Dec 2026
+# Dragonkind art
 
-Stacked on Claude's #22. Preserve existing registered IDs, GUI item-model payloads, flight code, stats and recipes. The incoming GUI models are vanilla stand-ins; no inventory icons are overwritten.
+Redrawn 24 Dec 2026 after GOD's playtest verdict that the old textures matched neither Excalibur nor Minecraft. The new look follows `docs/ART_STYLE.md`: small muted ramps, no black outlines, light from the top left, bone and leather and iron around the scales. Everything is drawn from scratch; no resource pack or other mod's pixels are used.
 
-- 73 registered held/dropped/fixed item models: 13 wing items (12 affinities plus legacy alias), six greatswords with distinct shoulder profiles, six sets of eight weapon forms, six scale shields. Shared parent geometry and twelve original 64x64 pixel material atlases. Held folded wings have a rib cage and segmented membrane. Greatswords are faceted and raised, tools have distinct silhouettes.
-- 12 original 128x64 equipment-layer wing textures, one for each registered affinity. The only Java change binds the current chest-slot Equippable to its own equipment asset, keeping GLIDER, flight attribute, durability, rarity and all behavior. This is an interim vanilla-shaped worn glider visual, NOT the final sprawling articulated Dragonkind wings. Uses a separate equipment asset so ordinary Minecraft elytra do not change.
-- 12 original 64x64 full WingRig UV atlases at `assets/eternia_dragonkind/textures/entity/dragon_gear/{affinity}_rig.png`. The existing player-space procedural rig's 4 fan areas and bone strips are mapped. Claude: use these for the restored WingLayer submit path (coordinates u/64,v/64), retain existing WingRig.Motion and slot/flight logic. Disable the interim vanilla wings layer for that wearer when custom rendering is available to prevent duplicates. Full worn wing animation, trails, brake/wrap pose, mixins still need the 26.3 integration; no claim these are complete.
-- Art is entirely generated from original geometry and pixel tiles. No legacy third-party assets copied. GUI models stay exactly as captured in `dragon_gear_gui_models.json`.
-- Generate: `python tools/generate_dragon_gear.py docs/art/dragon_gear_gui_models.json` (Pillow). The weapon `*_held.json` models and some GUI icons were redrawn later by other tools: after a run, keep only the files you meant to change.
-- Offline validation: 73/73 old GUI model objects equal; all model parent/texture references resolve to generated files, geometry bounds validated, 12 distinct equipped textures and 12 rig atlases. No local Java 25 or Minecraft runtime; Actions must compile and launch. Human: equip light/dark/fire wing chest items, examine third-person/glide plus original visual, swap/remove/relobby, check ordinary elytra unaffected; test actual held grips, drops, shields and GUI. Full player-model pose restoration remains Claude's integration task.
-- The six greatsword palettes and shield looks are visual proposals, not new lore or permissions.
+| What | Tool |
+| --- | --- |
+| Palettes, sprite grids, egg stages, worn armour, wings | `tools/dragonkind_style.py` (shared, not run directly) |
+| 367 item icons, 36 worn armour sheets, 12 worn wing sheets, 12 glider sheets, shield model | `python tools/generate_dragonkind_art.py` |
+| The 12 dragons (three bodies, twelve skins) | `python tools/generate_dragon_models.py` |
+| Armour recipes, repair tags, preview | `python tools/generate_dragon_armor.py` |
+| Weapon icons (54, still the old art) | `tools/eternia_art.cjs` |
 
-- Creative inventory filter now also exposes registered armory and talismans. First compile found missing Equippable import; corrected to net.minecraft.world.item.equipment.Equippable. Latest CI must pass before review.
+- **Armour weights** now look different: light is leather with scale patches, standard is scale with swept horns, heavy adds iron bands and a closed visor.
+- **Eggs** grow with the stage: ancients gain a crown of bone, primordials glow. Males have horn buds, females a pale band.
+- **Worn wings** (`textures/entity/dragon_gear/{affinity}_rig.png`, 64x64): four 16-wide membrane panels at y 0-21, the inner web below, bone strips from y 32. WingRig cuts each panel into pieces, so only lengthwise detail survives.
+- **Shields** are a real model built from the inventory sprite, so the two always match.
+- **Weapons** are waiting for GOD's pick of a new design; their models and icons are unchanged.

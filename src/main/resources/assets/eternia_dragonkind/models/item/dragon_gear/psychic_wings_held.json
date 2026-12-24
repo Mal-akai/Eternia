@@ -1,1 +1,1 @@
-{"parent":"eternia_dragonkind:item/dragon_gear/form_wings","textures":{"atlas":"eternia_dragonkind:item/dragon_gear/psychic","particle":"eternia_dragonkind:item/dragon_gear/psychic"}}
+{"parent":"minecraft:item/generated","textures":{"layer0":"eternia_dragonkind:item/icons/psychic_wings"}}
