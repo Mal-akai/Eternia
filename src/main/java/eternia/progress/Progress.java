@@ -176,6 +176,7 @@ public final class Progress {
         for (String k : Packages.skills(p)) if (!out.contains(k)) out.add(k);
         if (!PlayerPoints.sealed(p) && PlayerPoints.soulPeak(p) >= 100) out.add("tao_sight");
         for (String k : eternia.dev.LegendaryProfiles.sessionMoves(p)) if (!out.contains(k)) out.add(k);
+        Mastery.dropOutgrown(p, out);
         return out;
     }
 
@@ -227,6 +228,13 @@ public final class Progress {
         if (empty >= 0 && !slots.contains(ability)) { slots.set(empty, ability); setSlots(p, slots); }
     }
 
+    /** An evolved skill takes over its old skill's keys in every loadout. */
+    static void replaceOnKeys(ServerPlayer p, String old, String next) {
+        var all = new ArrayList<>(p.getData(SLOTTED));
+        all.replaceAll(k -> k.equals(old) ? next : k);
+        p.setData(SLOTTED, all);
+    }
+
     static void assign(ServerPlayer p, String ability, int slot) {
         if (slot < 0 || slot >= SLOTS) return;
         var slots = slots(p);
@@ -246,7 +254,7 @@ public final class Progress {
         long now = p.level().getGameTime();
         var mine = COOLDOWNS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
         long[] cd = mine.get(ability.id());
-        if (cd != null && cd[0] > now) { p.sendOverlayMessage(Component.literal(Mastery.name(p, ability) + " is recharging (" + ((cd[0] - now) / 20 + 1) + "s)")); return; }
+        if (cd != null && cd[0] > now) { p.sendOverlayMessage(Component.literal(ability.name() + " is recharging (" + ((cd[0] - now) / 20 + 1) + "s)")); return; }
         int level = Mastery.level(p, ability.id()), cost = MasteryRules.cost(ability.cost(), level);
         if (!canPay(p, ability, cost)) {
             p.sendOverlayMessage(Component.literal(switch (ability.fuel()) {
@@ -267,7 +275,7 @@ public final class Progress {
         try { hit = Mastery.cast(p, ability); } finally { eternia.word.SpecPowers.end(); }
         // No creature in sight is not a reason to refuse (Noxys): the move still goes off where you look, to show it
         // off or hit a tree. Only a refusal with a creature in sight (some other rule) stops it.
-        if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(Mastery.name(p, ability) + " can't be used right now")); return; }
+        if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(ability.name() + " can't be used right now")); return; }
         pay(p, ability, cost);
         int rest = MasteryRules.cooldown(ability.cooldownTicks(), level);
         if (ability.fuel() == Ability.Fuel.MANA) rest = (int) Math.round(rest * PlayerPoints.circuitCooldown(p));
@@ -289,7 +297,7 @@ public final class Progress {
         var data = Abilities.DATA_SKILLS.get(a.id());
         String target = data != null && data.has("target") ? data.get("target").getAsString() : "";
         var aimed = eternia.power.Vfx.aimed(p, 24);
-        boolean attack = aimed != null || target.equals("area") || target.equals("cone") || target.equals("aimed_area");
+        boolean attack = aimed != null || target.equals("area") || target.equals("cone") || target.equals("aimed_area") || target.equals("line");
         if (!attack || target.equals("self") || target.equals("allies")) return;
         int strength = a.cost() >= 60 ? 3 : a.cost() >= 28 ? 2 : 1;
         var at = aimed != null ? aimed.position() : p.position();

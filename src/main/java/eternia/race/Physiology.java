@@ -107,7 +107,7 @@ public final class Physiology {
         boolean ghost = ghost(p);
         if (p.tickCount % 20 == 0) {
             // Energy Body refills mana fast; ghost form drains it instead.
-            if (ghost) v.setMana(v.mana() - Math.max(3, v.maxMana() * .04) * (eternia.progress.Mastery.mastered(p, "demon_dematerialize") ? .5 : 1));
+            if (ghost) v.setMana(v.mana() - Math.max(3, v.maxMana() * .04) * (100 - eternia.progress.MasteryRules.saving(eternia.progress.Mastery.level(p, "demon_dematerialize"))) / 100);
             else v.setMana(v.mana() + v.maxMana() * .03);
             if (ghost && v.mana() <= 0) setGhost(p, false);
         }

@@ -30,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
  * ({@code eternia/registry/universal_skills.json}) written as small step lists instead of Java, so content can be
  * added without code. PROVISIONAL BALANCE.
  *
- * <p>An ability: {@code target} (self | aimed | area | cone | allies | aimed_area), {@code range}, {@code radius},
+ * <p>An ability: {@code target} (self | aimed | area | cone | allies | aimed_area | line), {@code range}, {@code radius},
  * {@code theme} (a {@link Vfx.Theme}), and {@code do}: steps such as {@code ["damage",6,"FIRE"]},
  * {@code ["effect","minecraft:slowness",4,1]} (seconds, level), {@code ["self","minecraft:speed",10,0]},
  * {@code ["push",1.5,0.4]} (negative pulls), {@code ["fire",4]}, {@code ["heal",6]}, {@code ["selfheal",6]},
@@ -44,7 +44,7 @@ public final class SpecPowers {
     public static final Set<String> PHYSICAL = new HashSet<>();
     /** Aristotle's files first, then Claude's generated ones (a Word or skill id already loaded keeps the first). */
     static final String[] KIT_FILES = {"/eternia/registry/word_kits.json", "/eternia/registry/word_kits_claude.json"};
-    static final String[] SKILL_FILES = {"/eternia/registry/universal_skills.json", "/eternia/registry/universal_skills_claude.json", "/eternia/registry/first_breath.json", "/eternia/registry/race_skills.json"};
+    static final String[] SKILL_FILES = {"/eternia/registry/universal_skills.json", "/eternia/registry/universal_skills_claude.json", "/eternia/registry/first_breath.json", "/eternia/registry/race_skills.json", "/eternia/registry/evolved_skills.json"};
 
     public static JsonObject readPublic(String path) { return read(path); }
 
@@ -100,6 +100,13 @@ public final class SpecPowers {
                 case "area" -> WordPowers.near(p, radius * reach);
                 case "cone" -> cone(p, radius * reach);
                 case "allies" -> WordPowers.allies(p, radius * reach);
+                case "line" -> {
+                    Vec3 eye = p.getEyePosition(), end = Vfx.lookPoint(p, range * reach);
+                    yield WordPowers.near(p, range * reach + radius).stream().filter(x -> {
+                        var box = x.getBoundingBox().inflate(radius);
+                        return box.contains(eye) || box.clip(eye, end).isPresent();
+                    }).toList();
+                }
                 case "aimed_area" -> {
                     // Centred on the creature you look at, or on the spot you look at (Noxys: no target needed).
                     var c = focus != null ? focus.position() : Vfx.lookPoint(p, range * reach);

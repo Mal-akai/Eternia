@@ -1,6 +1,5 @@
 package eternia.progress;
 
-import com.google.gson.JsonObject;
 import eternia.artisans.PlayerPoints;
 import eternia.power.Status;
 import java.util.ArrayList;
@@ -31,23 +30,42 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * fast, and unlock the skills of their ability twice as fast too. Each level makes a skill a little stronger and quicker
  * to recharge, and the milestones 1, 10, 25, 50, 75 and 100 bring big buffs.
  *
- * <p>Abilities evolve at level 100; skills almost never do (GOD/Noxys, 24 Dec 2026). The rare few that can are listed in
- * {@code eternia/registry/skill_evolutions.json}: a new {@code name}, a {@code desc} of what changes, and optional extra
- * steps {@code do} (with {@code target}, {@code radius}, {@code range}), in the format of
- * {@link eternia.word.SpecPowers}. The rules are in {@link MasteryRules}.
+ * <p>Abilities evolve at level 100; skills almost never do (GOD/Noxys, 24 Dec 2026). A rare skill that does is replaced at
+ * level 100 by the next, stronger skill of its chain, which starts again from level 0. Those skills are data in
+ * {@code eternia/registry/evolved_skills.json}: normal data skills with {@code from}, the skill they grow out of. No
+ * scroll teaches them. The rules are in {@link MasteryRules}.
  */
 public final class Mastery {
     private Mastery() {}
 
-    /** What a rare skill becomes at level 100. {@code extra} is null when the change is built into the skill itself. */
-    record Evolution(String name, String desc, eternia.word.WordPower.Cast extra) {}
-    static final Map<String, Evolution> EVOLUTIONS = new LinkedHashMap<>();
-    static {
-        for (var entry : eternia.word.SpecPowers.readPublic("/eternia/registry/skill_evolutions.json").entrySet()) {
-            JsonObject j = entry.getValue().getAsJsonObject();
-            EVOLUTIONS.put(entry.getKey(), new Evolution(j.get("name").getAsString(), j.get("desc").getAsString(),
-                j.has("do") ? eternia.word.SpecPowers.cast(j, false) : null));
+    /** Which skill a rare skill evolves into. */
+    static final Map<String, String> EVOLVES = new LinkedHashMap<>();
+    static { for (var j : Abilities.DATA_SKILLS.values()) if (j.has("from")) EVOLVES.put(j.get("from").getAsString(), j.get("id").getAsString()); }
+
+    /** The skill this one becomes at level 100, or null. */
+    static Ability next(String skill) { return Abilities.ALL.get(EVOLVES.getOrDefault(skill, "")); }
+    /** The skill this one evolved from, or null. */
+    static Ability previous(String skill) {
+        var j = Abilities.DATA_SKILLS.get(skill);
+        return j != null && j.has("from") ? Abilities.ALL.get(j.get("from").getAsString()) : null;
+    }
+    /** Removes skills that have evolved: the player has the next one instead. */
+    static void dropOutgrown(ServerPlayer p, List<String> skills) {
+        var learned = PlayerPoints.skills(p);
+        skills.removeIf(k -> EVOLVES.containsKey(k) && learned.contains(EVOLVES.get(k)));
+    }
+
+    /** Replaces a fully mastered skill with the next of its chain, on its keys too. Waits until the player can pay for it. */
+    private static void evolve(ServerPlayer p, Ability a) {
+        var next = next(a.id());
+        if (next == null || PlayerPoints.skills(p).contains(next.id())) return;
+        if (next.fuel() == Ability.Fuel.MANA && !p.hasInfiniteMaterials() && PlayerPoints.manaMax(p) < next.cost()) {
+            p.sendOverlayMessage(Component.literal(a.name() + " is ready to evolve, but " + next.name() + " needs " + next.cost() + " maximum Mana").withColor(0xffd08a6a));
+            return;
         }
+        PlayerPoints.learn(p, next.id());
+        Progress.replaceOnKeys(p, a.id(), next.id());
+        p.sendSystemMessage(Component.literal(a.name() + " has evolved into " + next.name() + "! " + next.description()).withColor(0xffce71));
     }
 
     /** The player whose practised skill is taking effect right now, and how much stronger it is (server thread only). */
@@ -68,16 +86,6 @@ public final class Mastery {
     public static boolean mastered(ServerPlayer p, String skill) { return MasteryRules.mastered(level(p, skill)); }
     public static boolean human(ServerPlayer p) { return eternia.race.Physiology.race(p).equals("human"); }
 
-    /** The skill's name at this level. */
-    static String name(Ability a, int level) {
-        var m = MasteryRules.mastered(level) ? EVOLUTIONS.get(a.id()) : null;
-        return m == null ? a.name() : m.name();
-    }
-    static String name(ServerPlayer p, Ability a) { return name(a, level(p, a.id())); }
-
-    /** What changes when this skill evolves at level 100; empty for the many that never do. */
-    static String gift(Ability a) { var m = EVOLUTIONS.get(a.id()); return m == null ? "" : m.desc(); }
-
     /** A real fight: a hostile creature in sight, or something hurt the player in the last ten seconds. */
     static boolean fighting(ServerPlayer p) {
         return eternia.power.Vfx.aimed(p, 24) instanceof Enemy
@@ -97,8 +105,6 @@ public final class Mastery {
         try { hit = a.cast().apply(p); } finally { casting = null; boost = 1; }
         if (!hit) return false;
         before.forEach((e, old) -> { if (e.isAlive()) prolong(p, e, old, power); });
-        var mastered = MasteryRules.mastered(level) ? EVOLUTIONS.get(a.id()) : null;
-        if (mastered != null && mastered.extra() != null) mastered.extra().apply(p, false);
         return true;
     }
 
@@ -123,7 +129,8 @@ public final class Mastery {
     static void used(ServerPlayer p, Ability a, boolean fight) {
         if (a.id().startsWith("legend_")) return;   // operator playtest moves are not the player's own
         int before = MasteryRules.get(PlayerPoints.journal(p), a.id());
-        if (before < MasteryRules.MAX) set(p, a, before + MasteryRules.gain(a.cooldownTicks(), human(p), fight));
+        if (before >= MasteryRules.MAX) evolve(p, a);
+        else set(p, a, before + MasteryRules.gain(a.cooldownTicks(), human(p), fight));
     }
 
     /** Sets a skill's mastery points and tells the player about a new level. */
@@ -141,10 +148,10 @@ public final class Mastery {
         for (int m : MasteryRules.MILESTONES) if (m <= now) reached = m;
         String buff = MasteryRules.buff(reached);
         if (MasteryRules.mastered(now)) {
-            String gift = gift(a);
-            p.sendSystemMessage(Component.literal(a.name() + (gift.isEmpty() ? " is mastered (level " + now + ")" : " has evolved into " + name(a, now)) + ": " + buff + ". " + gift).withColor(0xffce71));
+            p.sendSystemMessage(Component.literal(a.name() + " is mastered (level " + now + "): " + buff + ".").withColor(0xffce71));
             p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.8f, 1.1f);
             ((ServerLevel) p.level()).sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1, p.getZ(), 40, 0.5, 0.8, 0.5, 0.08);
+            evolve(p, a);
         } else {
             p.sendSystemMessage(Component.literal(a.name() + " reaches level " + now + ": " + buff + ".").withColor(0x94dbca));
             p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.4f, 1.5f);
@@ -156,13 +163,12 @@ public final class Mastery {
     /** Launch test: gains by race, saving, and mastered power on real creatures. Throws if a rule is broken. */
     public static String test(ServerPlayer p) {
         var j = PlayerPoints.journal(p);
-        String race = j.getStringOr("race", "");
+        String race = j.getStringOr("race", ""), skills = j.getStringOr("skills", "");
+        var keys = List.copyOf(p.getData(Progress.SLOTTED));
         var saved = j.getCompoundOrEmpty(MasteryRules.KEY).copy();
         var bad = new ArrayList<String>();
-        for (var e : EVOLUTIONS.keySet()) if (!Abilities.ALL.containsKey(e)) bad.add("no skill " + e);
-        var data = eternia.word.SpecPowers.readPublic("/eternia/registry/skill_evolutions.json");
-        for (var e : data.entrySet()) bad.addAll(eternia.word.SpecPowers.problems(e.getValue().getAsJsonObject()));
         var pulse = Abilities.ALL.get("tao_pulse");
+        boolean creative = p.getAbilities().instabuild;
         try {
             j.put(MasteryRules.KEY, new CompoundTag());
             j.putString("race", "dragon"); used(p, pulse, false);
@@ -188,21 +194,52 @@ public final class Mastery {
             int ticks = barrier == null ? 0 : barrier.getDuration();
             p.removeEffect(Status.PHYSICAL_BARRIER);
             if (ticks != 256) bad.add("mastered barrier " + ticks + " ticks");
+            String chain = chain(p, bad);
             int stored = MasteryRules.get(PlayerPoints.savedJournal(p), pulse.id());
             if (stored != MasteryRules.MAX) bad.add("saved " + stored);
             if (!bad.isEmpty()) throw new IllegalStateException("mastery: " + bad);
             return "mastery ok: per use other race " + other + ", human " + human + "; damage " + plain + ", level 50 " + half + ", level 100 " + full
-                + "; barrier " + ticks + " ticks; saved " + stored + "; " + EVOLUTIONS.size() + " skills can evolve";
+                + "; barrier " + ticks + " ticks; saved " + stored + "; " + chain;
         } finally {
+            j.putString("skills", skills); p.setData(Progress.SLOTTED, new ArrayList<>(keys)); p.getAbilities().instabuild = creative;
             j.putString("race", race); j.put(MasteryRules.KEY, saved); PlayerPoints.save(p);
         }
     }
 
-    /** Damage a skill deals to a fresh, still husk beside the player. */
-    private static float strike(ServerPlayer p, Ability a) {
+    /** Masters each skill of every chain in turn: it must become the next, take over its key and hit harder than before. */
+    private static String chain(ServerPlayer p, List<String> bad) {
+        var out = new ArrayList<String>();
+        for (String first : EVOLVES.keySet()) {
+            if (previous(first) != null) continue;
+            var a = Abilities.ALL.get(first);
+            PlayerPoints.learn(p, first);
+            var slots = Progress.slots(p); slots.set(0, first); Progress.setSlots(p, slots);
+            var steps = new ArrayList<String>();
+            float last = 0;
+            for (; a != null; a = next(a.id())) {
+                if (!Progress.owned(p).contains(a.id()) || !Progress.slots(p).get(0).equals(a.id())) bad.add(a.id() + " missing or not on its key");
+                var before = previous(a.id());
+                if (before != null && Progress.owned(p).contains(before.id())) bad.add(before.id() + " still there");
+                set(p, a, 1);
+                float now = strike(p, a, "minecraft:iron_golem ^ ^ ^4");
+                if (now <= last) bad.add(a.id() + " deals " + now + " after " + last);
+                steps.add(a.name() + " " + now);
+                p.getAbilities().instabuild = true;   // the test player has little Mana
+                set(p, a, MasteryRules.MAX);
+                last = strike(p, a, "minecraft:iron_golem ^ ^ ^4");
+            }
+            out.add(String.join(" > ", steps));
+        }
+        if (out.isEmpty()) bad.add("no evolving skill loaded");
+        return "evolves " + out;
+    }
+
+    /** Damage a skill deals to a fresh, still creature. */
+    private static float strike(ServerPlayer p, Ability a) { return strike(p, a, "minecraft:husk ~1 ~ ~1"); }
+    private static float strike(ServerPlayer p, Ability a, String dummyAt) {
         var server = p.level().getServer();
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(),
-            "execute at " + p.getScoreboardName() + " run summon minecraft:husk ~1 ~ ~1 {NoAI:1b,NoGravity:1b,Tags:[\"eternia_mastery_dummy\"]}");
+            "execute at " + p.getScoreboardName() + " run summon " + dummyAt + " {NoAI:1b,NoGravity:1b,Tags:[\"eternia_mastery_dummy\"]}");
         List<LivingEntity> dummies = p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(6), e -> e.entityTags().contains("eternia_mastery_dummy"));
         if (dummies.isEmpty()) return 0;
         var dummy = dummies.get(0);

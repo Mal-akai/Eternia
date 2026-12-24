@@ -69,6 +69,7 @@ final class SkillsPanel extends Screen {
         if (id.startsWith("gift_")) return "Systemus gift from the White Room";
         if (id.startsWith("wish_")) return "Humanity's Wish";
         if (eternia.race.Physiology.intrinsic(id)) return "Your race";
+        if (Mastery.previous(id) != null) return "Evolved from " + Mastery.previous(id).name();
         if (id.equals("tao_sight")) return "Your soul (100 Tao)";
         for (var n : TreeData.NODES.values()) if (id.equals(n.ability())) return "Soul Tree: " + n.name();
         return "Learned from a skill scroll (Universal Skill)";
@@ -76,7 +77,7 @@ final class SkillsPanel extends Screen {
 
     static void add(List<Row> out, String group, String id) {
         var a = Abilities.ALL.get(id);
-        if (a != null && out.stream().noneMatch(r -> r.id().equals(id))) out.add(new Row(group, id, Mastery.name(a, MasteryRules.level(points(id)))));
+        if (a != null && out.stream().noneMatch(r -> r.id().equals(id))) out.add(new Row(group, id, a.name()));
     }
 
     int listW() { return Math.min(170, width / 2 - 8); }
@@ -121,12 +122,12 @@ final class SkillsPanel extends Screen {
             int ty = TOP + 2 - detailScroll;
             if (AbilityIcons.draw(g, a.id(), dx, ty, 24)) ty += 28;
             int points = points(a.id()), level = MasteryRules.level(points), next = MasteryRules.next(level);
-            g.text(font, Mastery.name(a, level), dx, ty, GOLD, true); ty += 12;
+            g.text(font, a.name(), dx, ty, GOLD, true); ty += 12;
             ty = g.textWithWordWrap(font, Component.literal(a.description()), dx, ty, dw, CREAM, false) + 6;
             g.text(font, "Level " + level + " / " + MasteryRules.CAP + (s.human() ? "  x" + MasteryRules.HUMAN : ""), dx, ty, GOLD, false); ty += 11;
             bar(g, dx, ty, Math.min(dw, 140), points); ty += 6;
             ty = g.textWithWordWrap(font, Component.literal((level == 0 ? "Use it to level it up." : "Now: +" + Math.round(MasteryRules.power(level)) + "% damage, healing and duration.")
-                + (next == 0 ? (Mastery.gift(a).isEmpty() ? " Mastered." : " Evolved from " + a.name() + ". " + Mastery.gift(a)) : " At level " + next + ": " + MasteryRules.buff(next) + (next == MasteryRules.CAP && !Mastery.gift(a).isEmpty() ? ", and it evolves" : "") + ".")), dx, ty, dw, MUTED, false) + 4;
+                + (next == 0 ? " Mastered." : " At level " + next + ": " + MasteryRules.buff(next) + (next == MasteryRules.CAP && Mastery.next(a.id()) != null ? ", and it evolves into " + Mastery.next(a.id()).name() : "") + ".")), dx, ty, dw, MUTED, false) + 4;
             String fuel = a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase();
             g.text(font, "Cost: " + MasteryRules.cost(a.cost(), level) + " " + fuel, dx, ty, SKY, false); ty += 11;
             g.text(font, "Recharge: " + Math.round(MasteryRules.cooldown(a.cooldownTicks(), level) / 2f) / 10f + " s", dx, ty, SKY, false); ty += 11;
