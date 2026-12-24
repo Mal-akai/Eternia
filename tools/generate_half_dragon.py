@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the half-dragon player art: wings and tail (96x96) and skin scales (64x64, wide and slim arms).
+"""Draws the half-dragon player art: wings, tail and horns (96x96) and skin scales (64x64, wide and slim arms).
 
 Original Eternia art. Every pixel is placed by the rules below; nothing is read from another texture. The style follows
 docs/ART_STYLE.md: one texture pixel per model pixel, small hand-picked colour ramps, muted colours, light from above.
@@ -84,6 +84,18 @@ def horn(s, u, v, w, h, d):
         for y in range(fh):
             for x in range(fw):
                 s.put(fx + x, fy + y, s.horn, 2 - (y * 3) // max(1, fh) if name not in ("top", "bottom") else 2)
+
+
+def horn_piece(s, u, v, w, h, piece):
+    """Dark and scaly at the root, ridged along its length, pale at the tip. Texture rows run from the tip side down."""
+    ramp = s.scale[1:4] + s.horn
+    for name, (fx, fy, fw, fh) in s.faces(u, v, w, h, w).items():
+        for y in range(fh):
+            for x in range(fw):
+                up = piece * 4 + (h - 1 - y if name not in ("top", "bottom") else h if name == "top" else 0)
+                t = up * .42 + (.8 if name in ("north", "top") else -.5 if name == "south" else 0)
+                if up % 2 == 0 and piece < 2: t -= .9                # growth ridges
+                s.put(fx + x, fy + y, ramp, max(0, round(t)))
 
 
 def membrane(s, u, v, w, h, tone):
@@ -213,6 +225,7 @@ def wings_and_tail(palette):
         tail_segment(s, uv, 57, *box, i)
         if i < 5: tail_spines(s, i * 12, 66, 5, i < 4)
     tail_blade(s, 60, 66)
+    for piece, (u, w, h) in enumerate(((0, 2, 4), (10, 2, 4), (20, 1, 5))): horn_piece(s, u, 76, w, h, piece)
     return s.im
 
 

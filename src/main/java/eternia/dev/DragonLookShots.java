@@ -57,7 +57,7 @@ final class DragonLookShots {
             case 20 -> shot(mc, "fly-1");
             case 21 -> { shot(mc, "fly-2"); mc.options.keyUp.setDown(false); turn = 0; }
             case 22 -> { SmokeClient.op(mc, "item replace entity @s armor.chest with minecraft:diamond_chestplate"); SmokeClient.op(mc, "item replace entity @s armor.legs with minecraft:diamond_leggings");
-                turn = 40; }
+                SmokeClient.op(mc, "item replace entity @s armor.head with minecraft:diamond_helmet"); turn = 40; }
             case 23 -> { shot(mc, "armour"); SmokeClient.op(mc, "item replace entity @s armor.chest with minecraft:elytra"); }
             case 24 -> { shot(mc, "elytra"); turn = 0; SmokeClient.op(mc, "item replace entity @s armor.chest with minecraft:air"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70); hud(mc, false); }
             case 26 -> { shot(mc, "first-person"); hud(mc, true); mc.options.fov().set(60); server(mc, DragonLookShots::lineup); }

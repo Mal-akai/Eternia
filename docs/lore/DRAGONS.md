@@ -10,7 +10,7 @@ Facts marked **CANON** come from GOD/Noxys. Everything marked **PROPOSAL** was w
 
 ## Player dragons and demons are half-bloods (CANON)
 - A player who chooses Dragonkind or Demonkind is a **half-blood**: they have the race's powers while looking, so to speak, human.
-- **Half-dragons show wings, a tail and scales (CANON direction: GOD/Noxys, 24 Dec 2026, "force them to have dragon characteristics like wings and a tail and maybe scales").** *PROPOSAL (how much):* the face and build stay human. The tail and patches of scales (cheekbones, shoulders, spine, forearms, shins) always show. The wings hang folded down the back like a cloak until Dragon Wings unfolds them. Their colour follows the Tao affinity of the player's Word, and fire is the default.
+- **Half-dragons show horns, wings, a tail and scales (CANON direction: GOD/Noxys, 24 Dec 2026, "force them to have dragon characteristics like wings and a tail and maybe scales"; horns added the same day).** *PROPOSAL (how much):* the face and build stay human. The horns, the tail and patches of scales (cheekbones, shoulders, spine, forearms, shins) always show. The wings hang folded down the back like a cloak until Dragon Wings unfolds them. Their colour follows the Tao affinity of the player's Word, and fire is the default.
 - *PROPOSAL (demons, not drawn yet):* a half-demon has dark-veined sclera and faint horn nubs.
 - Art: `tools/generate_half_dragon.py` draws every texture; the model is `eternia.race.client.HalfDragonModel`. `-Deternia.dragonlook=true` takes test pictures in a singleplayer world.
 
