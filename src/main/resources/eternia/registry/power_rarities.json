@@ -1124,7 +1124,7 @@
       "status": "PROVISIONAL"
     },
     "power_absorb": {
-      "rarity": "RARE",
+      "rarity": "EPIC",
       "status": "PROVISIONAL"
     },
     "power_release": {
@@ -1192,6 +1192,54 @@
       "status": "PROVISIONAL"
     },
     "power_pierce": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_fire_manipulation": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_generation": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_manipulation": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_ice_manipulation": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_light_manipulation": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_water_manipulation": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_electricity_generation": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_electric_capacitor": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_earth_manipulation": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_echolocation": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_flower_control": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_force_field_manipulation": {
       "rarity": "UNIQUE",
       "status": "PROVISIONAL"
     }
@@ -3508,6 +3556,246 @@
     "mythic_bullshit_manifestation": {
       "rarity": "MYTHIC",
       "status": "CONFIRMED"
+    },
+    "power_fire_manipulation_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_fire_manipulation_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_fire_manipulation_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_fire_manipulation_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_fire_manipulation_5": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_generation_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_generation_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_generation_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_generation_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_generation_5": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_manipulation_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_manipulation_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_manipulation_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_manipulation_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_manipulation_5": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_ice_manipulation_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_ice_manipulation_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_ice_manipulation_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_ice_manipulation_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_ice_manipulation_5": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_light_manipulation_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_light_manipulation_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_light_manipulation_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_light_manipulation_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_light_manipulation_5": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_water_manipulation_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_water_manipulation_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_water_manipulation_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_water_manipulation_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_water_manipulation_5": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_electricity_generation_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_electricity_generation_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_electricity_generation_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_electricity_generation_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_electricity_generation_5": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_electric_capacitor_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_electric_capacitor_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_electric_capacitor_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_electric_capacitor_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_electric_capacitor_5": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_earth_manipulation_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_earth_manipulation_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_earth_manipulation_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_earth_manipulation_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_earth_manipulation_5": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_echolocation_1": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_echolocation_2": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_echolocation_3": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_echolocation_4": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_echolocation_5": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_flower_control_1": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_flower_control_2": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_flower_control_3": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_flower_control_4": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_flower_control_5": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_force_field_manipulation_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_force_field_manipulation_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_force_field_manipulation_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_force_field_manipulation_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_force_field_manipulation_5": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
     }
   }
 }

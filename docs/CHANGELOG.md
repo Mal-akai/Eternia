@@ -1,15 +1,22 @@
-# Real abilities: 61 of them, sorted by build
+# Real abilities: 73 of them, with batteries and weaknesses
 
-Author: Claude. Rules, builds and the ability list approved by GOD/Noxys (24 Dec 2026).
+Author: Claude. Rules, terms and the ability list approved by GOD/Noxys (24 Dec 2026).
 
 - **Creation rolls abilities, not skills.** The 184 small packages of 61 Words (Ignition, Fire Projection, Thermal Protection...) became the skills of 61 abilities (Fire Generation...). A soul is born with one skill and the rest open two at a time, at 25, 100, 250 and 500 successful casts.
-- **Every ability has a build.** 14 generators create their element, 26 manipulators control it and 6 batteries store it. 15 others (healing, senses, body, curses) do none of these. The three main builds are equal at every rarity.
-- **The power rule:** nobody creates and stores the same thing. A generator may fill a teammate's battery only with a compatible energy, so fire can't fill an ice battery.
-- **A Word may have one ability or several** (`word_abilities.json`, checked by `tools/validate_word_abilities.py`). Every Word has one for now.
+- **12 more abilities with new skills**, so ten Words offer two or three: Fire, Ice, Light, Water, Earth, Heat and Force-Field Manipulation, Heat and Electricity Generation, Electric Capacitor, Flower Control and Echolocation.
+- **The terms are ranks:** Emission and Control are the lesser forms (Rare and Epic), living batteries sit in the middle (Epic and Unique), and Generation and Manipulation start at Unique.
+- **The power rule:** nobody makes and stores the same thing. A battery never fills from its own skills.
+- **Batteries** hold up to 100 energy, shown in a meter on the right.
+  - They fill from matching hits (which then hurt a quarter less) and, for some, from the world: sun, heat, lightning.
+  - One skill spends 25 at most, for up to double power. An empty battery hits at 60%.
+  - Energy leaks away in about five minutes, a long sleep empties it, and changing ability loses it.
+  - A teammate who emits or generates a matching energy can add 15 by looking at you while casting in a fight. Fire can't fill an ice battery.
+- **Energy Absorption differs from soul to soul:** three compatible energies, taken from hits and from the surroundings. They sit either in three tanks of 50, which keep their element, or in one mixed tank of 100, which has none.
+- **Weaknesses are real:** each ability is weaker in some place or against some target (60% power, and a place also doubles the recharge), or has a small price. Some are stronger near a source (150%). The creation screen and Skills page list them from the rules themselves (`eternia.progress.Builds`).
 - **Characters made before this** keep every skill they had unlocked, and their mastery, and now have the whole ability.
 - PULL, HIDE, SPLIT and BIND can't be rolled until their Legendary sheets are approved.
-- **Not in the game yet:** batteries filling and spending, borrowing from nearby sources, and the weaknesses on the approved sheets.
-- **PROVISIONAL:** the 61 rarities, the order skills open in and the ability descriptions.
+- **CI checks:** the client launch test runs 29 battery and weakness checks; `tools/validate_word_abilities.py` checks the list.
+- **PROVISIONAL:** all these numbers, the 73 rarities, the order skills open in, the descriptions and the 60 new skills.
 
 # Mythic ability engine: Déjà Vu, Personal Space and BULLSHIT
 

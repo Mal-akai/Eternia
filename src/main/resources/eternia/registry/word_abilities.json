@@ -1,443 +1,1523 @@
 {
  "schemaVersion": 1,
- "notes": [
-  "Approved by GOD/Noxys (24 Dec 2026). A Word may have one ability or several. An ability holds every skill of its Word's packages in ability_packages.json, or only those it lists in 'packages'.",
-  "GENERATOR creates its element and never stores it. MANIPULATOR controls it. BATTERY stores it and never creates it. The three are equal at every rarity. A generator may fill a battery of a compatible energy only: fire cannot fill an ice battery.",
-  "PULL, HIDE, SPLIT and BIND wait for their Legendary sheets and cannot be rolled until then."
- ],
- "awaitingSheets": [
-  "PULL",
-  "HIDE",
-  "SPLIT",
-  "BIND"
- ],
+ "notes": ["Approved by GOD/Noxys (24 Dec 2026). A Word may have one ability or several. An ability holds every skill of its Word's packages in ability_packages.json, or only those it lists in 'packages'.", "EMITTER and CONTROLLER are the lesser forms (Rare and Epic) of GENERATOR and MANIPULATOR (Unique and above). BATTERY sits in the middle (Epic and Unique). Nothing that emits or generates an energy stores it. A teammate may fill a battery with a compatible energy only: fire cannot fill an ice battery.", "PULL, HIDE, SPLIT and BIND wait for their Legendary sheets and cannot be rolled until then.", "'rules' names the conditions in eternia.progress.Builds. The text players read is made from them.", "An ability with its own 'skills' uses those, and no packages."],
+ "awaitingSheets": ["PULL", "HIDE", "SPLIT", "BIND"],
  "abilities": [
   {
    "id": "power_kindle",
    "name": "Fire Generation",
    "sourceWord": "KINDLE",
    "build": "GENERATOR",
-   "description": "You create fire and throw it. Once it leaves your hand, it burns where it likes."
+   "description": "You create fire and throw it. Once it leaves your hand, it burns where it likes.",
+   "rules": {
+    "weak": ["WET"],
+    "against": ["WET"],
+    "energy": "FIRE"
+   }
   },
   {
    "id": "power_emit",
    "name": "Light Generation",
    "sourceWord": "EMIT",
    "build": "GENERATOR",
-   "description": "You create light, from a soft glow to a burning beam."
+   "description": "You create light, from a soft glow to a burning beam.",
+   "rules": {
+    "against": ["METAL"],
+    "energy": "LIGHT"
+   }
   },
   {
    "id": "power_ward",
    "name": "Force-Field Generation",
    "sourceWord": "WARD",
    "build": "GENERATOR",
-   "description": "You create barriers around yourself and others."
+   "description": "You create barriers around yourself and others.",
+   "rules": {
+    "weak": ["HURT"]
+   }
   },
   {
    "id": "power_roar",
    "name": "Sonic Scream",
    "sourceWord": "ROAR",
-   "build": "GENERATOR",
-   "description": "You release a scream that can break bodies and nerves."
+   "build": "EMITTER",
+   "description": "You release a scream that can break bodies and nerves.",
+   "rules": {
+    "weak": ["SUBMERGED"],
+    "energy": "SOUND"
+   }
   },
   {
    "id": "power_exhale",
-   "name": "Wind Generation",
+   "name": "Wind Emission",
    "sourceWord": "EXHALE",
-   "build": "GENERATOR",
-   "description": "You breathe out gales."
+   "build": "EMITTER",
+   "description": "You breathe out gales.",
+   "rules": {
+    "weak": ["SUBMERGED"],
+    "energy": "WIND"
+   }
   },
   {
    "id": "power_surge",
-   "name": "Water Generation",
+   "name": "Water Emission",
    "sourceWord": "SURGE",
-   "build": "GENERATOR",
-   "description": "You release sudden rushes of water."
+   "build": "EMITTER",
+   "description": "You release sudden rushes of water.",
+   "rules": {
+    "weak": ["HOT"],
+    "energy": "WATER"
+   }
   },
   {
    "id": "power_quake",
    "name": "Earthquake Generation",
    "sourceWord": "QUAKE",
    "build": "GENERATOR",
-   "description": "You shake the ground around you."
+   "description": "You shake the ground around you.",
+   "rules": {
+    "weak": ["AIRBORNE"],
+    "against": ["FLYING"],
+    "energy": "EARTH"
+   }
   },
   {
    "id": "power_shelter",
-   "name": "Earth Generation",
+   "name": "Earth Emission",
    "sourceWord": "SHELTER",
-   "build": "GENERATOR",
-   "description": "You create stone to armour yourself and shield others."
+   "build": "EMITTER",
+   "description": "You create stone to armour yourself and shield others.",
+   "rules": {
+    "toll": ["SLOW"],
+    "energy": "EARTH"
+   }
   },
   {
    "id": "power_freeze",
    "name": "Ice Generation",
    "sourceWord": "FREEZE",
    "build": "GENERATOR",
-   "description": "You create ice and frost."
+   "description": "You create ice and frost.",
+   "rules": {
+    "weak": ["HOT"],
+    "against": ["FIREPROOF"],
+    "energy": "ICE"
+   }
   },
   {
    "id": "power_breathe",
-   "name": "Oxygen Generation",
+   "name": "Oxygen Emission",
    "sourceWord": "BREATHE",
-   "build": "GENERATOR",
-   "description": "You create air to breathe, even deep underwater."
+   "build": "EMITTER",
+   "description": "You create air to breathe, even deep underwater.",
+   "rules": {
+    "toll": ["IGNITE"]
+   }
   },
   {
    "id": "power_corrode",
-   "name": "Acid Generation",
+   "name": "Acid Emission",
    "sourceWord": "CORRODE",
-   "build": "GENERATOR",
-   "description": "You create acid that eats through flesh and armour."
+   "build": "EMITTER",
+   "description": "You create acid that eats through flesh and armour.",
+   "rules": {
+    "against": ["GOLD"]
+   }
   },
   {
    "id": "power_bloom",
-   "name": "Flower Generation",
+   "name": "Flower Emission",
    "sourceWord": "BLOOM",
-   "build": "GENERATOR",
-   "description": "You create flowers that heal, and briars that tear."
+   "build": "EMITTER",
+   "description": "You create flowers that heal, and briars that tear.",
+   "rules": {
+    "weak": ["HOT"]
+   }
   },
   {
    "id": "power_propel",
-   "name": "Kinetic Energy Generation",
+   "name": "Kinetic Energy Emission",
    "sourceWord": "PROPEL",
-   "build": "GENERATOR",
-   "description": "You create raw force, to launch yourself or to strike."
+   "build": "EMITTER",
+   "description": "You create raw force, to launch yourself or to strike.",
+   "rules": {
+    "toll": ["SLOW"],
+    "energy": "FORCE"
+   }
   },
   {
    "id": "power_repel",
    "name": "Repulsion Field",
    "sourceWord": "REPEL",
    "build": "GENERATOR",
-   "description": "You create a field that shoves everything away from you."
+   "description": "You create a field that shoves everything away from you.",
+   "rules": {
+    "against": ["LARGE"],
+    "energy": "FORCE"
+   }
   },
   {
    "id": "power_thunder",
    "name": "Electricity Manipulation",
    "sourceWord": "THUNDER",
    "build": "MANIPULATOR",
-   "description": "You bend lightning, and move the way it does."
+   "description": "You bend lightning, and move the way it does.",
+   "rules": {
+    "strong": ["LIGHTNING"],
+    "weak": ["NO_LIGHTNING"],
+    "against": ["LEATHER"]
+   }
   },
   {
    "id": "power_echo",
-   "name": "Sound Manipulation",
+   "name": "Sound Control",
    "sourceWord": "ECHO",
-   "build": "MANIPULATOR",
-   "description": "You repeat, aim and reshape sounds."
+   "build": "CONTROLLER",
+   "description": "You repeat, aim and reshape sounds.",
+   "rules": {
+    "weak": ["SUBMERGED"]
+   }
   },
   {
    "id": "power_cool",
-   "name": "Cold Manipulation",
+   "name": "Cold Control",
    "sourceWord": "COOL",
-   "build": "MANIPULATOR",
-   "description": "You move heat out of things until they grow cold."
+   "build": "CONTROLLER",
+   "description": "You move heat out of things until they grow cold.",
+   "rules": {
+    "strong": ["COLD"],
+    "weak": ["HOT"],
+    "against": ["FIREPROOF"]
+   }
   },
   {
    "id": "power_glide",
-   "name": "Air Manipulation",
+   "name": "Air Control",
    "sourceWord": "GLIDE",
-   "build": "MANIPULATOR",
-   "description": "You ride the air and steer it."
+   "build": "CONTROLLER",
+   "description": "You ride the air and steer it.",
+   "rules": {
+    "weak": ["SUBMERGED", "ROOFED"]
+   }
   },
   {
    "id": "power_grow",
-   "name": "Plant Manipulation",
+   "name": "Plant Control",
    "sourceWord": "GROW",
-   "build": "MANIPULATOR",
-   "description": "You command living plants and hurry their growth."
+   "build": "CONTROLLER",
+   "description": "You command living plants and hurry their growth.",
+   "rules": {
+    "weak": ["NO_PLANTS"]
+   }
   },
   {
    "id": "power_push",
    "name": "Force Manipulation",
    "sourceWord": "PUSH",
    "build": "MANIPULATOR",
-   "description": "You push and press on things without touching them."
+   "description": "You push and press on things without touching them.",
+   "rules": {
+    "against": ["LARGE"]
+   }
   },
   {
    "id": "power_pivot",
    "name": "Vector Manipulation",
    "sourceWord": "PIVOT",
    "build": "MANIPULATOR",
-   "description": "You change the direction of whatever is moving."
+   "description": "You change the direction of whatever is moving.",
+   "rules": {
+    "against": ["STILL"]
+   }
   },
   {
    "id": "power_guide",
-   "name": "Trajectory Manipulation",
+   "name": "Trajectory Control",
    "sourceWord": "GUIDE",
-   "build": "MANIPULATOR",
-   "description": "You choose the path a moving thing takes."
+   "build": "CONTROLLER",
+   "description": "You choose the path a moving thing takes.",
+   "rules": {
+    "against": ["CLOSE"]
+   }
   },
   {
    "id": "power_hasten",
-   "name": "Acceleration Manipulation",
+   "name": "Acceleration Control",
    "sourceWord": "HASTEN",
-   "build": "MANIPULATOR",
-   "description": "You make what is already moving go faster."
+   "build": "CONTROLLER",
+   "description": "You make what is already moving go faster.",
+   "rules": {
+    "toll": ["SLOW"]
+   }
   },
   {
    "id": "power_slow",
-   "name": "Momentum Manipulation",
+   "name": "Momentum Control",
    "sourceWord": "SLOW",
-   "build": "MANIPULATOR",
-   "description": "You drain the weight out of anything that moves."
+   "build": "CONTROLLER",
+   "description": "You drain the weight out of anything that moves.",
+   "rules": {
+    "against": ["STILL"]
+   }
   },
   {
    "id": "power_still",
    "name": "Motion Manipulation",
    "sourceWord": "STILL",
    "build": "MANIPULATOR",
-   "description": "You decide what may move, and what stays in place."
+   "description": "You decide what may move, and what stays in place.",
+   "rules": {
+    "weak": ["CROWD"]
+   }
   },
   {
    "id": "power_lift",
    "name": "Gravity Manipulation",
    "sourceWord": "LIFT",
    "build": "MANIPULATOR",
-   "description": "You make things lighter, until they float."
+   "description": "You make things lighter, until they float.",
+   "rules": {
+    "against": ["FAR"]
+   }
   },
   {
    "id": "power_gather",
    "name": "Density Manipulation",
    "sourceWord": "GATHER",
    "build": "MANIPULATOR",
-   "description": "You pack matter tightly together, and draw it in."
+   "description": "You pack matter tightly together, and draw it in.",
+   "rules": {
+    "toll": ["SLOW"]
+   }
   },
   {
    "id": "power_shape",
    "name": "Shape Manipulation",
    "sourceWord": "SHAPE",
    "build": "MANIPULATOR",
-   "description": "You change the shape of a thing without changing what it is."
+   "description": "You change the shape of a thing without changing what it is.",
+   "rules": {
+    "against": ["LARGE"]
+   }
   },
   {
    "id": "power_shrink",
-   "name": "Size Manipulation",
+   "name": "Size Control",
    "sourceWord": "SHRINK",
-   "build": "MANIPULATOR",
-   "description": "You make things smaller, yourself included."
+   "build": "CONTROLLER",
+   "description": "You make things smaller, yourself included.",
+   "rules": {
+    "toll": ["FRAIL"]
+   }
   },
   {
    "id": "power_temper",
-   "name": "Hardness Manipulation",
+   "name": "Hardness Control",
    "sourceWord": "TEMPER",
-   "build": "MANIPULATOR",
-   "description": "You decide how hard or soft a thing is."
+   "build": "CONTROLLER",
+   "description": "You decide how hard or soft a thing is.",
+   "rules": {
+    "weak": ["COLD"]
+   }
   },
   {
    "id": "power_resonate",
    "name": "Vibration Manipulation",
    "sourceWord": "RESONATE",
    "build": "MANIPULATOR",
-   "description": "You match a vibration, then strengthen it or still it."
+   "description": "You match a vibration, then strengthen it or still it.",
+   "rules": {
+    "toll": ["ACHE"]
+   }
   },
   {
    "id": "power_silence",
-   "name": "Silence Manipulation",
+   "name": "Silence Control",
    "sourceWord": "SILENCE",
-   "build": "MANIPULATOR",
-   "description": "You spread silence and shape it."
+   "build": "CONTROLLER",
+   "description": "You spread silence and shape it.",
+   "rules": {
+    "against": ["UNDEAD"]
+   }
   },
   {
    "id": "power_reflect",
-   "name": "Reflection Manipulation",
+   "name": "Reflection Control",
    "sourceWord": "REFLECT",
-   "build": "MANIPULATOR",
-   "description": "You turn harm back on whoever sent it."
+   "build": "CONTROLLER",
+   "description": "You turn harm back on whoever sent it.",
+   "rules": {
+    "weak": ["NO_MIRROR"]
+   }
   },
   {
    "id": "power_dissolve",
    "name": "Dissolution Manipulation",
    "sourceWord": "DISSOLVE",
    "build": "MANIPULATOR",
-   "description": "You loosen whatever holds a thing together."
+   "description": "You loosen whatever holds a thing together.",
+   "rules": {
+    "against": ["FAR"]
+   }
   },
   {
    "id": "power_sever",
    "name": "Bond Manipulation",
    "sourceWord": "SEVER",
    "build": "MANIPULATOR",
-   "description": "You find a connection, and cut it."
+   "description": "You find a connection, and cut it.",
+   "rules": {
+    "against": ["LARGE"]
+   }
   },
   {
    "id": "power_seal",
    "name": "Seal Manipulation",
    "sourceWord": "SEAL",
    "build": "MANIPULATOR",
-   "description": "You close things off: a power, a path or a place."
+   "description": "You close things off: a power, a path or a place.",
+   "rules": {
+    "against": ["LARGE"]
+   }
   },
   {
    "id": "power_guard",
    "name": "Protection Manipulation",
    "sourceWord": "GUARD",
    "build": "MANIPULATOR",
-   "description": "You move protection to where it is needed."
+   "description": "You move protection to where it is needed.",
+   "rules": {
+    "weak": ["ALONE"]
+   }
   },
   {
    "id": "power_balance",
-   "name": "Equilibrium Manipulation",
+   "name": "Equilibrium Control",
    "sourceWord": "BALANCE",
-   "build": "MANIPULATOR",
-   "description": "You steady yourself, and topple others."
+   "build": "CONTROLLER",
+   "description": "You steady yourself, and topple others.",
+   "rules": {
+    "weak": ["DISTURBED"]
+   }
   },
   {
    "id": "power_insulate",
-   "name": "Insulation Manipulation",
+   "name": "Insulation Control",
    "sourceWord": "INSULATE",
-   "build": "MANIPULATOR",
-   "description": "You stop heat, cold and force from passing through."
+   "build": "CONTROLLER",
+   "description": "You stop heat, cold and force from passing through.",
+   "rules": {
+    "weak": ["WET"]
+   }
   },
   {
    "id": "power_lure",
-   "name": "Attention Manipulation",
+   "name": "Attention Control",
    "sourceWord": "LURE",
-   "build": "MANIPULATOR",
-   "description": "You choose what others notice."
+   "build": "CONTROLLER",
+   "description": "You choose what others notice.",
+   "rules": {
+    "weak": ["CROWD"]
+   }
   },
   {
    "id": "power_cushion",
    "name": "Kinetic Capacitor",
    "sourceWord": "CUSHION",
    "build": "BATTERY",
-   "description": "Your body takes in the force of blows and falls."
+   "description": "Your body takes in the force of blows and falls.",
+   "rules": {
+    "accepts": ["FORCE", "SOUND"],
+    "filledBy": "blows, falls, blasts and sound"
+   }
   },
   {
    "id": "power_heat",
    "name": "Heat Capacitor",
    "sourceWord": "HEAT",
    "build": "BATTERY",
-   "description": "Your body takes in heat and turns it on others."
+   "description": "Your body takes in heat and turns it on others.",
+   "rules": {
+    "accepts": ["FIRE"],
+    "filledBy": "fire, lava and hot places; cold and water drain it"
+   }
   },
   {
    "id": "power_radiate",
    "name": "Solar Capacitor",
    "sourceWord": "RADIATE",
    "build": "BATTERY",
-   "description": "Your body drinks in sunlight and shines with it."
+   "description": "Your body drinks in sunlight and shines with it.",
+   "rules": {
+    "accepts": ["LIGHT"],
+    "filledBy": "clear sunlight and light attacks"
+   }
   },
   {
    "id": "power_absorb",
    "name": "Energy Absorption",
    "sourceWord": "ABSORB",
    "build": "BATTERY",
-   "description": "You take in the energy of others and spend it."
+   "description": "You drink in the energies your soul can hold, from the air around you and from what hits you.",
+   "rules": {
+    "accepts": ["FIRE", "WATER", "ICE", "WIND", "EARTH", "LIGHTNING", "LIGHT", "DARKNESS"],
+    "varies": true,
+    "filledBy": "three energies of your own, from hits and from the world around you, in one mixed tank or three small ones"
+   }
   },
   {
    "id": "power_release",
    "name": "Capacitor",
    "sourceWord": "RELEASE",
    "build": "BATTERY",
-   "description": "You hold energy of any kind, and let it go when you choose."
+   "description": "You hold energy of any kind, and let it go when you choose.",
+   "rules": {
+    "accepts": ["FIRE", "WATER", "ICE", "WIND", "EARTH", "LIGHTNING", "LIGHT", "DARKNESS", "SOUND", "SPACE", "MAGIC"],
+    "gain": 0.5,
+    "filledBy": "any energy or magic that hits you, slowly"
+   }
   },
   {
    "id": "power_nourish",
    "name": "Life-Force Absorption",
    "sourceWord": "NOURISH",
    "build": "BATTERY",
-   "description": "You take in vitality and share it with your allies."
+   "description": "You take in vitality and share it with your allies.",
+   "rules": {
+    "accepts": ["LIFE"],
+    "teammates": false,
+    "filledBy": "living things you strike by hand, never the undead"
+   }
   },
   {
    "id": "power_mend",
    "name": "Healing",
    "sourceWord": "MEND",
    "build": "SUPPORT",
-   "description": "You close wounds, in others and in yourself."
+   "description": "You close wounds, in others and in yourself.",
+   "rules": {
+    "weak": ["DISTURBED"]
+   }
   },
   {
    "id": "power_restore",
    "name": "Regenerative Healing Factor",
    "sourceWord": "RESTORE",
    "build": "BODY",
-   "description": "Your body returns to health on its own."
+   "description": "Your body returns to health on its own.",
+   "rules": {
+    "weak": ["BURNING"]
+   }
   },
   {
    "id": "power_purify",
    "name": "Purification Inducement",
    "sourceWord": "PURIFY",
    "build": "SUPPORT",
-   "description": "You remove what does not belong: poison, sickness and corruption."
+   "description": "You remove what does not belong: poison, sickness and corruption.",
+   "rules": {
+    "toll": ["FRAIL"]
+   }
   },
   {
    "id": "power_fortify",
    "name": "Power Augmentation",
    "sourceWord": "FORTIFY",
    "build": "SUPPORT",
-   "description": "You make yourself and your allies stronger for a time."
+   "description": "You make yourself and your allies stronger for a time.",
+   "rules": {
+    "toll": ["ACHE"]
+   }
   },
   {
    "id": "power_endure",
    "name": "Supernatural Endurance",
    "sourceWord": "ENDURE",
    "build": "BODY",
-   "description": "You keep going long after others would fall."
+   "description": "You keep going long after others would fall.",
+   "rules": {
+    "weak": ["HURT"]
+   }
   },
   {
    "id": "power_focus",
    "name": "Enhanced Concentration Capacity",
    "sourceWord": "FOCUS",
    "build": "MIND",
-   "description": "You give one thing your perfect attention."
+   "description": "You give one thing your perfect attention.",
+   "rules": {
+    "weak": ["CROWD"]
+   }
   },
   {
    "id": "power_hunt",
    "name": "Predator Instinct",
    "sourceWord": "HUNT",
    "build": "BODY",
-   "description": "You track, stalk and strike like a born hunter."
+   "description": "You track, stalk and strike like a born hunter.",
+   "rules": {
+    "weak": ["HURT"]
+   }
   },
   {
    "id": "power_disperse",
    "name": "Scattering",
    "sourceWord": "DISPERSE",
    "build": "BODY",
-   "description": "You break things apart and scatter them."
+   "description": "You break things apart and scatter them.",
+   "rules": {
+    "toll": ["ACHE"]
+   }
   },
   {
    "id": "power_sense",
    "name": "Danger Detection",
    "sourceWord": "SENSE",
    "build": "SENSE",
-   "description": "You feel a threat before it reaches you."
+   "description": "You feel a threat before it reaches you.",
+   "rules": {
+    "weak": ["CROWD"]
+   }
   },
   {
    "id": "power_reveal",
    "name": "Clairvoyance",
    "sourceWord": "REVEAL",
    "build": "SENSE",
-   "description": "You see what is far away or out of sight."
+   "description": "You see what is far away or out of sight.",
+   "rules": {
+    "toll": ["SLOW"]
+   }
   },
   {
    "id": "power_uncover",
    "name": "Supernatural Detection",
    "sourceWord": "UNCOVER",
    "build": "SENSE",
-   "description": "You see what hides itself."
+   "description": "You see what hides itself.",
+   "rules": {
+    "against": ["ORDINARY"]
+   }
   },
   {
    "id": "power_mark",
    "name": "Marking",
    "sourceWord": "MARK",
    "build": "CURSE",
-   "description": "You mark a target so that it can't be lost."
+   "description": "You mark a target so that it can't be lost.",
+   "rules": {
+    "against": ["LARGE"]
+   }
   },
   {
    "id": "power_weaken",
    "name": "Weakness Inducement",
    "sourceWord": "WEAKEN",
    "build": "CURSE",
-   "description": "You find a weak point, or make one."
+   "description": "You find a weak point, or make one.",
+   "rules": {
+    "toll": ["FRAIL"]
+   }
   },
   {
    "id": "power_disrupt",
    "name": "Disruption",
    "sourceWord": "DISRUPT",
    "build": "CURSE",
-   "description": "You break up a power while it is being used."
+   "description": "You break up a power while it is being used.",
+   "rules": {
+    "against": ["ORDINARY"]
+   }
   },
   {
    "id": "power_pierce",
    "name": "Defense Bypassing",
    "sourceWord": "PIERCE",
    "build": "BODY",
-   "description": "Your strikes pass through armour and barriers."
+   "description": "Your strikes pass through armour and barriers.",
+   "rules": {
+    "against": ["UNARMOURED"]
+   }
+  },
+  {
+   "id": "power_fire_manipulation",
+   "name": "Fire Manipulation",
+   "sourceWord": "KINDLE",
+   "build": "MANIPULATOR",
+   "description": "You bend flames that already burn: you aim them, spread them and put them out.",
+   "rules": {
+    "strong": ["HOT"],
+    "weak": ["NO_HEAT"],
+    "against": ["FIREPROOF"]
+   },
+   "skills": [
+    {
+     "id": "power_fire_manipulation_1",
+     "name": "Flame Lash",
+     "desc": "Whip a flame at one creature.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 14,
+     "radius": 14,
+     "theme": "FIRE",
+     "do": [["damage", 5, "FIRE"], ["fire", 3]]
+    },
+    {
+     "id": "power_fire_manipulation_2",
+     "name": "Part the Fire",
+     "desc": "Fire can't hurt you for a while.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "FIRE",
+     "do": [["effect", "minecraft:fire_resistance", 15, 0]]
+    },
+    {
+     "id": "power_fire_manipulation_3",
+     "name": "Spreading Blaze",
+     "desc": "Send the flames rolling over everything ahead.",
+     "cost": 22,
+     "cd": 20,
+     "target": "cone",
+     "range": 7,
+     "radius": 7,
+     "theme": "FIRE",
+     "do": [["damage", 6, "FIRE"], ["fire", 5]]
+    },
+    {
+     "id": "power_fire_manipulation_4",
+     "name": "Ring of Embers",
+     "desc": "Drive back everything around you with a ring of fire.",
+     "cost": 30,
+     "cd": 32,
+     "target": "area",
+     "range": 6,
+     "radius": 6,
+     "theme": "FIRE",
+     "do": [["damage", 6, "FIRE"], ["push", 1.6, 0.3], ["fire", 4]]
+    },
+    {
+     "id": "power_fire_manipulation_5",
+     "name": "Firestorm",
+     "desc": "Gather every flame onto one spot.",
+     "cost": 36,
+     "cd": 45,
+     "target": "aimed_area",
+     "range": 18,
+     "radius": 5,
+     "theme": "FIRE",
+     "do": [["damage", 10, "FIRE"], ["fire", 8]]
+    }
+   ]
+  },
+  {
+   "id": "power_heat_generation",
+   "name": "Heat Generation",
+   "sourceWord": "HEAT",
+   "build": "GENERATOR",
+   "description": "You create heat without a flame.",
+   "rules": {
+    "weak": ["COLD", "WET"],
+    "against": ["FIREPROOF"],
+    "energy": "FIRE"
+   },
+   "skills": [
+    {
+     "id": "power_heat_generation_1",
+     "name": "Scorching Palm",
+     "desc": "Burn a creature close to you.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 5,
+     "radius": 5,
+     "theme": "FIRE",
+     "do": [["damage", 6, "FIRE"]]
+    },
+    {
+     "id": "power_heat_generation_2",
+     "name": "Warm Blood",
+     "desc": "Thaw yourself and ignore fire for a while.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "FIRE",
+     "do": [["cleanse"], ["effect", "minecraft:fire_resistance", 10, 0]]
+    },
+    {
+     "id": "power_heat_generation_3",
+     "name": "Heat Haze",
+     "desc": "The air around you wavers; enemies grow weak and slow.",
+     "cost": 22,
+     "cd": 20,
+     "target": "area",
+     "range": 6,
+     "radius": 6,
+     "theme": "FIRE",
+     "do": [["effect", "minecraft:weakness", 6, 0], ["effect", "minecraft:slowness", 4, 0]]
+    },
+    {
+     "id": "power_heat_generation_4",
+     "name": "Radiating Wave",
+     "desc": "Send out a wave of heat.",
+     "cost": 30,
+     "cd": 32,
+     "target": "area",
+     "range": 7,
+     "radius": 7,
+     "theme": "FIRE",
+     "do": [["damage", 7, "FIRE"], ["push", 1.0, 0.1]]
+    },
+    {
+     "id": "power_heat_generation_5",
+     "name": "White Heat",
+     "desc": "Heat one creature until it glows.",
+     "cost": 36,
+     "cd": 45,
+     "target": "aimed",
+     "range": 14,
+     "radius": 14,
+     "theme": "FIRE",
+     "do": [["damage", 12, "FIRE"], ["effect", "minecraft:glowing", 6, 0], ["fire", 4]]
+    }
+   ]
+  },
+  {
+   "id": "power_heat_manipulation",
+   "name": "Heat Manipulation",
+   "sourceWord": "HEAT",
+   "build": "MANIPULATOR",
+   "description": "You move heat from one thing into another.",
+   "rules": {
+    "strong": ["HOT"],
+    "weak": ["COLD"],
+    "against": ["FIREPROOF"]
+   },
+   "skills": [
+    {
+     "id": "power_heat_manipulation_1",
+     "name": "Heat Transfer",
+     "desc": "Pull the warmth out of one creature and into you.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 12,
+     "radius": 12,
+     "theme": "FIRE",
+     "do": [["damage", 4, "FIRE"], ["selfheal", 2]]
+    },
+    {
+     "id": "power_heat_manipulation_2",
+     "name": "Even Out",
+     "desc": "Neither fire nor frost troubles you for a while.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "FIRE",
+     "do": [["cleanse"], ["effect", "minecraft:fire_resistance", 12, 0]]
+    },
+    {
+     "id": "power_heat_manipulation_3",
+     "name": "Cold Spot",
+     "desc": "Take the heat out of a place and slow what stands there.",
+     "cost": 22,
+     "cd": 20,
+     "target": "aimed_area",
+     "range": 14,
+     "radius": 5,
+     "theme": "FIRE",
+     "do": [["freeze", 3], ["effect", "minecraft:slowness", 5, 1]]
+    },
+    {
+     "id": "power_heat_manipulation_4",
+     "name": "Hot Spot",
+     "desc": "Push that heat into a place all at once.",
+     "cost": 30,
+     "cd": 32,
+     "target": "aimed_area",
+     "range": 14,
+     "radius": 5,
+     "theme": "FIRE",
+     "do": [["damage", 8, "FIRE"], ["fire", 4]]
+    },
+    {
+     "id": "power_heat_manipulation_5",
+     "name": "Heat Death",
+     "desc": "Everything around you gives up its warmth.",
+     "cost": 36,
+     "cd": 45,
+     "target": "area",
+     "range": 7,
+     "radius": 7,
+     "theme": "FIRE",
+     "do": [["damage", 8, "FIRE"], ["freeze", 5], ["effect", "minecraft:weakness", 8, 1]]
+    }
+   ]
+  },
+  {
+   "id": "power_ice_manipulation",
+   "name": "Ice Manipulation",
+   "sourceWord": "FREEZE",
+   "build": "MANIPULATOR",
+   "description": "You reshape ice and snow that already exist.",
+   "rules": {
+    "strong": ["COLD"],
+    "weak": ["HOT"],
+    "against": ["FIREPROOF"]
+   },
+   "skills": [
+    {
+     "id": "power_ice_manipulation_1",
+     "name": "Ice Shard",
+     "desc": "Throw a splinter of ice.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 16,
+     "radius": 16,
+     "theme": "ICE",
+     "do": [["damage", 5, "ICE"], ["freeze", 1]]
+    },
+    {
+     "id": "power_ice_manipulation_2",
+     "name": "Frozen Plate",
+     "desc": "Wrap yourself in shaped ice.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "ICE",
+     "do": [["shield", 7]]
+    },
+    {
+     "id": "power_ice_manipulation_3",
+     "name": "Skate",
+     "desc": "Slide forward over a path of ice.",
+     "cost": 22,
+     "cd": 20,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "ICE",
+     "do": [["dash", 1.6, 0.2], ["effect", "minecraft:speed", 5, 1]]
+    },
+    {
+     "id": "power_ice_manipulation_4",
+     "name": "Grasping Frost",
+     "desc": "Ice climbs the legs of everything in a place.",
+     "cost": 30,
+     "cd": 32,
+     "target": "aimed_area",
+     "range": 14,
+     "radius": 5,
+     "theme": "ICE",
+     "do": [["freeze", 4], ["effect", "minecraft:slowness", 6, 2]]
+    },
+    {
+     "id": "power_ice_manipulation_5",
+     "name": "Glacier Break",
+     "desc": "Shatter ice across everything ahead.",
+     "cost": 36,
+     "cd": 45,
+     "target": "cone",
+     "range": 8,
+     "radius": 8,
+     "theme": "ICE",
+     "do": [["damage", 10, "ICE"], ["push", 1.4, 0.3], ["freeze", 4]]
+    }
+   ]
+  },
+  {
+   "id": "power_light_manipulation",
+   "name": "Light Manipulation",
+   "sourceWord": "EMIT",
+   "build": "MANIPULATOR",
+   "description": "You bend light that already shines.",
+   "rules": {
+    "strong": ["SUNNY"],
+    "weak": ["DIM"]
+   },
+   "skills": [
+    {
+     "id": "power_light_manipulation_1",
+     "name": "Focused Ray",
+     "desc": "Gather the light onto one creature.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 20,
+     "radius": 20,
+     "theme": "LIGHT",
+     "do": [["damage", 5, "LIGHT"]]
+    },
+    {
+     "id": "power_light_manipulation_2",
+     "name": "Bend Away",
+     "desc": "Light slides around you and you fade from sight.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "LIGHT",
+     "do": [["effect", "minecraft:invisibility", 8, 0]]
+    },
+    {
+     "id": "power_light_manipulation_3",
+     "name": "Glare",
+     "desc": "Turn the light into the eyes of everything ahead.",
+     "cost": 22,
+     "cd": 20,
+     "target": "cone",
+     "range": 8,
+     "radius": 8,
+     "theme": "LIGHT",
+     "do": [["effect", "minecraft:blindness", 4, 0], ["effect", "minecraft:slowness", 4, 0]]
+    },
+    {
+     "id": "power_light_manipulation_4",
+     "name": "Second Sun",
+     "desc": "Light up every creature in a place and burn it.",
+     "cost": 30,
+     "cd": 32,
+     "target": "aimed_area",
+     "range": 18,
+     "radius": 5,
+     "theme": "LIGHT",
+     "do": [["damage", 7, "LIGHT"], ["effect", "minecraft:glowing", 10, 0]]
+    },
+    {
+     "id": "power_light_manipulation_5",
+     "name": "Prism",
+     "desc": "Split one ray across everything around you.",
+     "cost": 36,
+     "cd": 45,
+     "target": "area",
+     "range": 8,
+     "radius": 8,
+     "theme": "LIGHT",
+     "do": [["damage", 9, "LIGHT"], ["effect", "minecraft:blindness", 3, 0]]
+    }
+   ]
+  },
+  {
+   "id": "power_water_manipulation",
+   "name": "Water Manipulation",
+   "sourceWord": "SURGE",
+   "build": "MANIPULATOR",
+   "description": "You command water that is already there.",
+   "rules": {
+    "strong": ["WET"],
+    "weak": ["NO_WATER"]
+   },
+   "skills": [
+    {
+     "id": "power_water_manipulation_1",
+     "name": "Water Whip",
+     "desc": "Strike one creature with a rope of water.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 12,
+     "radius": 12,
+     "theme": "WATER",
+     "do": [["damage", 5, "WATER"], ["push", 0.8, 0.1]]
+    },
+    {
+     "id": "power_water_manipulation_2",
+     "name": "Undertow",
+     "desc": "Drag everything around you closer.",
+     "cost": 20,
+     "cd": 16,
+     "target": "area",
+     "range": 8,
+     "radius": 8,
+     "theme": "WATER",
+     "do": [["push", -1.3, 0.1], ["effect", "minecraft:slowness", 3, 0]]
+    },
+    {
+     "id": "power_water_manipulation_3",
+     "name": "Current",
+     "desc": "The water carries you.",
+     "cost": 22,
+     "cd": 20,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "WATER",
+     "do": [["effect", "minecraft:dolphins_grace", 12, 0], ["effect", "minecraft:water_breathing", 12, 0], ["effect", "minecraft:speed", 6, 0]]
+    },
+    {
+     "id": "power_water_manipulation_4",
+     "name": "Drowning Sphere",
+     "desc": "Close water around one creature.",
+     "cost": 30,
+     "cd": 32,
+     "target": "aimed",
+     "range": 12,
+     "radius": 12,
+     "theme": "WATER",
+     "do": [["damage", 7, "WATER"], ["effect", "minecraft:slowness", 5, 2], ["effect", "minecraft:mining_fatigue", 5, 0]]
+    },
+    {
+     "id": "power_water_manipulation_5",
+     "name": "Tidal Wall",
+     "desc": "Throw a wave over everything ahead.",
+     "cost": 36,
+     "cd": 45,
+     "target": "cone",
+     "range": 9,
+     "radius": 9,
+     "theme": "WATER",
+     "do": [["damage", 10, "WATER"], ["push", 2.2, 0.4]]
+    }
+   ]
+  },
+  {
+   "id": "power_electricity_generation",
+   "name": "Electricity Generation",
+   "sourceWord": "THUNDER",
+   "build": "GENERATOR",
+   "description": "You create lightning, and have little say in where it goes.",
+   "rules": {
+    "weak": ["SUBMERGED"],
+    "against": ["LEATHER"],
+    "toll": ["ACHE"],
+    "energy": "LIGHTNING"
+   },
+   "skills": [
+    {
+     "id": "power_electricity_generation_1",
+     "name": "Bolt",
+     "desc": "Throw a bolt at one creature.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 18,
+     "radius": 18,
+     "theme": "LIGHTNING",
+     "do": [["damage", 7, "LIGHTNING"]]
+    },
+    {
+     "id": "power_electricity_generation_2",
+     "name": "Live Wire",
+     "desc": "Shock everything within reach.",
+     "cost": 20,
+     "cd": 16,
+     "target": "area",
+     "range": 4,
+     "radius": 4,
+     "theme": "LIGHTNING",
+     "do": [["damage", 5, "LIGHTNING"], ["effect", "minecraft:slowness", 2, 2]]
+    },
+    {
+     "id": "power_electricity_generation_3",
+     "name": "Overdrive",
+     "desc": "Current runs through your legs.",
+     "cost": 22,
+     "cd": 20,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "LIGHTNING",
+     "do": [["effect", "minecraft:speed", 8, 1], ["effect", "minecraft:haste", 8, 0]]
+    },
+    {
+     "id": "power_electricity_generation_4",
+     "name": "Forked Bolt",
+     "desc": "Lightning splits across everything ahead.",
+     "cost": 30,
+     "cd": 32,
+     "target": "cone",
+     "range": 9,
+     "radius": 9,
+     "theme": "LIGHTNING",
+     "do": [["damage", 8, "LIGHTNING"]]
+    },
+    {
+     "id": "power_electricity_generation_5",
+     "name": "Discharge",
+     "desc": "Let it all out at once.",
+     "cost": 36,
+     "cd": 45,
+     "target": "area",
+     "range": 8,
+     "radius": 8,
+     "theme": "LIGHTNING",
+     "do": [["damage", 12, "LIGHTNING"], ["effect", "minecraft:slowness", 3, 2]]
+    }
+   ]
+  },
+  {
+   "id": "power_electric_capacitor",
+   "name": "Electric Capacitor",
+   "sourceWord": "THUNDER",
+   "build": "BATTERY",
+   "description": "Your body holds lightning that others make.",
+   "rules": {
+    "accepts": ["LIGHTNING"],
+    "filledBy": "lightning that hits you, storms, lightning rods and live redstone"
+   },
+   "skills": [
+    {
+     "id": "power_electric_capacitor_1",
+     "name": "Static Touch",
+     "desc": "Release a spark into a creature close to you.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 5,
+     "radius": 5,
+     "theme": "LIGHTNING",
+     "do": [["damage", 6, "LIGHTNING"]]
+    },
+    {
+     "id": "power_electric_capacitor_2",
+     "name": "Quickened Nerves",
+     "desc": "Spend charge to move faster.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "LIGHTNING",
+     "do": [["effect", "minecraft:speed", 8, 1]]
+    },
+    {
+     "id": "power_electric_capacitor_3",
+     "name": "Grounding Pulse",
+     "desc": "Push the charge out through the ground.",
+     "cost": 22,
+     "cd": 20,
+     "target": "area",
+     "range": 5,
+     "radius": 5,
+     "theme": "LIGHTNING",
+     "do": [["damage", 6, "LIGHTNING"], ["effect", "minecraft:slowness", 3, 1]]
+    },
+    {
+     "id": "power_electric_capacitor_4",
+     "name": "Arc Lance",
+     "desc": "Send the charge in one long line.",
+     "cost": 30,
+     "cd": 32,
+     "target": "aimed",
+     "range": 20,
+     "radius": 20,
+     "theme": "LIGHTNING",
+     "do": [["damage", 10, "LIGHTNING"]]
+    },
+    {
+     "id": "power_electric_capacitor_5",
+     "name": "Overload",
+     "desc": "Burst with everything one skill can carry.",
+     "cost": 36,
+     "cd": 45,
+     "target": "area",
+     "range": 7,
+     "radius": 7,
+     "theme": "LIGHTNING",
+     "do": [["damage", 11, "LIGHTNING"], ["push", 1.5, 0.4]]
+    }
+   ]
+  },
+  {
+   "id": "power_earth_manipulation",
+   "name": "Earth Manipulation",
+   "sourceWord": "SHELTER",
+   "build": "MANIPULATOR",
+   "description": "You move the ground you stand on.",
+   "rules": {
+    "weak": ["AIRBORNE"],
+    "against": ["FLYING"]
+   },
+   "skills": [
+    {
+     "id": "power_earth_manipulation_1",
+     "name": "Stone Fist",
+     "desc": "Raise a fist of stone under one creature.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 12,
+     "radius": 12,
+     "theme": "EARTH",
+     "do": [["damage", 5, "EARTH"], ["lift", 0.5]]
+    },
+    {
+     "id": "power_earth_manipulation_2",
+     "name": "Rooted Stance",
+     "desc": "The ground holds you steady.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "EARTH",
+     "do": [["effect", "minecraft:resistance", 8, 0], ["effect", "minecraft:slowness", 3, 0]]
+    },
+    {
+     "id": "power_earth_manipulation_3",
+     "name": "Quicksand",
+     "desc": "Soften the ground in a place.",
+     "cost": 22,
+     "cd": 20,
+     "target": "aimed_area",
+     "range": 14,
+     "radius": 5,
+     "theme": "EARTH",
+     "do": [["effect", "minecraft:slowness", 6, 2]]
+    },
+    {
+     "id": "power_earth_manipulation_4",
+     "name": "Upheaval",
+     "desc": "Throw everything around you into the air.",
+     "cost": 30,
+     "cd": 32,
+     "target": "area",
+     "range": 7,
+     "radius": 7,
+     "theme": "EARTH",
+     "do": [["damage", 7, "EARTH"], ["lift", 0.9]]
+    },
+    {
+     "id": "power_earth_manipulation_5",
+     "name": "Landslide",
+     "desc": "Send the ground crashing forward.",
+     "cost": 36,
+     "cd": 45,
+     "target": "cone",
+     "range": 9,
+     "radius": 9,
+     "theme": "EARTH",
+     "do": [["damage", 11, "EARTH"], ["push", 1.8, 0.3], ["effect", "minecraft:slowness", 4, 1]]
+    }
+   ]
+  },
+  {
+   "id": "power_echolocation",
+   "name": "Echolocation",
+   "sourceWord": "ECHO",
+   "build": "SENSE",
+   "description": "You hear the shape of everything around you.",
+   "rules": {
+    "weak": ["SUBMERGED", "CROWD"]
+   },
+   "skills": [
+    {
+     "id": "power_echolocation_1",
+     "name": "Click",
+     "desc": "Hear every creature around you, even through walls.",
+     "cost": 14,
+     "cd": 9,
+     "target": "area",
+     "range": 16,
+     "radius": 16,
+     "theme": "SOUND",
+     "do": [["effect", "minecraft:glowing", 6, 0]]
+    },
+    {
+     "id": "power_echolocation_2",
+     "name": "Sound Sight",
+     "desc": "See in the dark by listening.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "SOUND",
+     "do": [["effect", "minecraft:night_vision", 30, 0]]
+    },
+    {
+     "id": "power_echolocation_3",
+     "name": "Pinpoint",
+     "desc": "Fix on one creature so you can't lose it.",
+     "cost": 22,
+     "cd": 20,
+     "target": "aimed",
+     "range": 24,
+     "radius": 24,
+     "theme": "SOUND",
+     "do": [["effect", "minecraft:glowing", 20, 0]]
+    },
+    {
+     "id": "power_echolocation_4",
+     "name": "Shared Hearing",
+     "desc": "Your allies see in the dark too.",
+     "cost": 30,
+     "cd": 32,
+     "target": "allies",
+     "range": 10,
+     "radius": 10,
+     "theme": "SOUND",
+     "do": [["effect", "minecraft:night_vision", 30, 0], ["self", "minecraft:night_vision", 30, 0]]
+    },
+    {
+     "id": "power_echolocation_5",
+     "name": "Sounding",
+     "desc": "Hear every creature in a very wide space.",
+     "cost": 36,
+     "cd": 45,
+     "target": "area",
+     "range": 28,
+     "radius": 28,
+     "theme": "SOUND",
+     "do": [["effect", "minecraft:glowing", 12, 0]]
+    }
+   ]
+  },
+  {
+   "id": "power_flower_control",
+   "name": "Flower Control",
+   "sourceWord": "BLOOM",
+   "build": "CONTROLLER",
+   "description": "You guide flowers and briars that already grow.",
+   "rules": {
+    "weak": ["NO_PLANTS"],
+    "against": ["FIREPROOF"]
+   },
+   "skills": [
+    {
+     "id": "power_flower_control_1",
+     "name": "Thorn Snare",
+     "desc": "Briars catch one creature.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 12,
+     "radius": 12,
+     "theme": "NATURE",
+     "do": [["damage", 3, "EARTH"], ["effect", "minecraft:slowness", 5, 1]]
+    },
+    {
+     "id": "power_flower_control_2",
+     "name": "Calming Scent",
+     "desc": "Creatures around you lose their strength.",
+     "cost": 20,
+     "cd": 16,
+     "target": "area",
+     "range": 7,
+     "radius": 7,
+     "theme": "NATURE",
+     "do": [["effect", "minecraft:weakness", 7, 0]]
+    },
+    {
+     "id": "power_flower_control_3",
+     "name": "Nectar",
+     "desc": "Heal yourself and your allies a little.",
+     "cost": 22,
+     "cd": 20,
+     "target": "allies",
+     "range": 7,
+     "radius": 7,
+     "theme": "NATURE",
+     "do": [["heal", 4]]
+    },
+    {
+     "id": "power_flower_control_4",
+     "name": "Poison Pollen",
+     "desc": "Blow poison pollen over everything ahead.",
+     "cost": 30,
+     "cd": 32,
+     "target": "cone",
+     "range": 7,
+     "radius": 7,
+     "theme": "NATURE",
+     "do": [["effect", "minecraft:poison", 6, 0]]
+    },
+    {
+     "id": "power_flower_control_5",
+     "name": "Briar Field",
+     "desc": "Briars burst out of a place.",
+     "cost": 36,
+     "cd": 45,
+     "target": "aimed_area",
+     "range": 14,
+     "radius": 5,
+     "theme": "NATURE",
+     "do": [["damage", 7, "EARTH"], ["effect", "minecraft:slowness", 6, 2]]
+    }
+   ]
+  },
+  {
+   "id": "power_force_field_manipulation",
+   "name": "Force-Field Manipulation",
+   "sourceWord": "WARD",
+   "build": "MANIPULATOR",
+   "description": "You reshape and move protection that is already there.",
+   "rules": {
+    "weak": ["HURT", "ALONE"]
+   },
+   "skills": [
+    {
+     "id": "power_force_field_manipulation_1",
+     "name": "Shift Barrier",
+     "desc": "Pull the protection around you tight.",
+     "cost": 14,
+     "cd": 9,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "LIGHT",
+     "do": [["shield", 6]]
+    },
+    {
+     "id": "power_force_field_manipulation_2",
+     "name": "Lend Cover",
+     "desc": "Spread protection over your allies.",
+     "cost": 20,
+     "cd": 16,
+     "target": "allies",
+     "range": 9,
+     "radius": 9,
+     "theme": "LIGHT",
+     "do": [["effect", "minecraft:resistance", 7, 0], ["self", "minecraft:resistance", 7, 0]]
+    },
+    {
+     "id": "power_force_field_manipulation_3",
+     "name": "Moving Wall",
+     "desc": "Shove a barrier into everything ahead.",
+     "cost": 22,
+     "cd": 20,
+     "target": "cone",
+     "range": 7,
+     "radius": 7,
+     "theme": "LIGHT",
+     "do": [["damage", 5, "NONE"], ["push", 2.0, 0.3]]
+    },
+    {
+     "id": "power_force_field_manipulation_4",
+     "name": "Cage",
+     "desc": "Close a barrier around one creature.",
+     "cost": 30,
+     "cd": 32,
+     "target": "aimed",
+     "range": 14,
+     "radius": 14,
+     "theme": "LIGHT",
+     "do": [["effect", "minecraft:slowness", 4, 4], ["effect", "minecraft:weakness", 6, 1]]
+    },
+    {
+     "id": "power_force_field_manipulation_5",
+     "name": "Collapse",
+     "desc": "Bring a barrier down on a place.",
+     "cost": 36,
+     "cd": 45,
+     "target": "aimed_area",
+     "range": 14,
+     "radius": 5,
+     "theme": "LIGHT",
+     "do": [["damage", 10, "NONE"], ["push", 1.5, 0.2]]
+    }
+   ]
   }
  ]
 }

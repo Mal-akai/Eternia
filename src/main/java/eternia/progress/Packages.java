@@ -27,12 +27,13 @@ public final class Packages {
     }
     /** What an ability does with its element. Only a battery stores, and a battery never creates what it stores. */
     public enum Build {
-        GENERATOR("Generator"), MANIPULATOR("Manipulator"), BATTERY("Battery"),
+        /** Emission and control are the lesser forms, at Rare and Epic; generation and manipulation start at Unique. */
+        EMITTER("Emission"), CONTROLLER("Control"), BATTERY("Living battery"), GENERATOR("Generation"), MANIPULATOR("Manipulation"),
         SUPPORT("Support"), BODY("Body"), MIND("Mind"), SENSE("Sense"), CURSE("Curse");
         public final String label;
         Build(String label) { this.label = label; }
     }
-    public record Pack(String id, String name, String description, String word, Build build, List<Skill> skills) {
+    public record Pack(String id, String name, String description, String word, Build build, List<Skill> skills, Builds.Rules rules) {
         public PowerRarity.Rating rarity(){return PowerRarity.ability(id);}
         public PowerAuthority.Entry authority(){return PowerAuthority.ability(id);}
     }
@@ -61,7 +62,7 @@ public final class Packages {
             String desc = o.has("description") ? o.get("description").getAsString()
                 : "A family of related skills: " + String.join(", ", skills.stream().map(Skill::name).toList()) + ".";
             CATALOG.put(o.get("id").getAsString(), new Pack(o.get("id").getAsString(), o.get("name").getAsString(), desc,
-                o.has("sourceWord") ? o.get("sourceWord").getAsString() : "", null, skills));
+                o.has("sourceWord") ? o.get("sourceWord").getAsString() : "", null, skills, Builds.Rules.NONE));
         }
         var abilities = eternia.word.SpecPowers.readPublic("/eternia/registry/word_abilities.json");
         if (abilities.has("abilities")) for (var el : abilities.getAsJsonArray("abilities")) {
@@ -71,8 +72,19 @@ public final class Packages {
             if (o.has("packages")) for (var id : o.getAsJsonArray("packages")) only.add(id.getAsString());
             var packs = CATALOG.values().stream().filter(x -> only.isEmpty() ? x.word().equals(word) : only.contains(x.id())).toList();
             ALL.put(o.get("id").getAsString(), new Pack(o.get("id").getAsString(), o.get("name").getAsString(), o.get("description").getAsString(),
-                word, Build.valueOf(o.get("build").getAsString()), gather(packs)));
+                word, Build.valueOf(o.get("build").getAsString()), o.has("skills") ? own(o.getAsJsonArray("skills")) : gather(packs), Builds.Rules.read(o.getAsJsonObject("rules"))));
         }
+    }
+
+    /** Skills written for one ability: the first at birth, then two to a tier. */
+    private static List<Skill> own(com.google.gson.JsonArray written) {
+        var out = new ArrayList<Skill>();
+        for (var el : written) {
+            var s = el.getAsJsonObject();
+            register(s, "MANA");
+            out.add(new Skill(s.get("id").getAsString(), s.get("name").getAsString(), s.get("id").getAsString(), Math.min((out.size() + 1) / 2, TIER_AT.length - 1)));
+        }
+        return out;
     }
 
     /**
@@ -172,6 +184,7 @@ public final class Packages {
     public static String preview(Pack pack) {
         var lines = new ArrayList<String>();
         lines.add((pack.build() == null ? "" : pack.build().label + "\n") + pack.description());
+        if (!pack.rules().text().isEmpty()) lines.add(pack.rules().text());
         var later = new java.util.TreeMap<Integer, List<String>>();
         for (var skill : pack.skills()) {
             // Use the registered cast for actual costs and effects.

@@ -35,6 +35,7 @@ public final class ProgressClient {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ProgressClient::keys);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ProgressClient::hud);
         eternia.mythic.MythicClient.install();
+        BuildClient.install();
         if (Boolean.getBoolean("eternia.smoke")) net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(eternia.dev.SmokeClient::tick);
     }
 

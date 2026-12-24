@@ -50,6 +50,7 @@ public final class Progress {
         LOG_PACKAGES = Packages.ALL.size();
         eternia.creation.Creation.register();
         eternia.mythic.Mythic.register();
+        Builds.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Progress::network);
         NeoForge.EVENT_BUS.addListener(Progress::tick);
@@ -79,6 +80,7 @@ public final class Progress {
     private static void network(RegisterPayloadHandlersEvent event) {
         var r = event.registrar("1");
         r.playToClient(ProgressSync.TYPE, ProgressSync.CODEC, (msg, ctx) -> ProgressClient.receive(msg));
+        r.playToClient(BuildSync.TYPE, BuildSync.CODEC, (msg, ctx) -> BuildClient.state = msg);
         r.playToClient(eternia.mythic.MythicSync.TYPE, eternia.mythic.MythicSync.CODEC, (msg, ctx) -> eternia.mythic.MythicClient.receive(msg));
         r.playToClient(eternia.vfx.CastPose.TYPE, eternia.vfx.CastPose.CODEC, (msg, ctx) -> eternia.vfx.CastPoseClient.receive(msg));
         r.playToClient(eternia.vfx.ImpactFrame.TYPE, eternia.vfx.ImpactFrame.CODEC, (msg, ctx) -> eternia.vfx.ImpactClient.receive(msg));
@@ -260,13 +262,15 @@ public final class Progress {
         eternia.vfx.CastPose.play(p, eternia.vfx.CastPose.pick(data != null && data.has("target") ? data.get("target").getAsString() : "",
             ability.fuel() == Ability.Fuel.STAMINA, aimedAt));
         eternia.word.SpecPowers.begin(p, ability.fuel() == Ability.Fuel.MANA);
+        var build = Builds.begin(p, ability.id());
         boolean hit;
-        try { hit = ability.cast().apply(p); } finally { eternia.word.SpecPowers.end(); }
+        try { hit = ability.cast().apply(p); } finally { eternia.word.SpecPowers.end(); Builds.end(); }
         // No creature in sight is not a reason to refuse (Noxys): the move still goes off where you look, to show it
         // off or hit a tree. Only a refusal with a creature in sight (some other rule) stops it.
         if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(ability.name() + " can't be used right now")); return; }
         pay(p, ability);
         int rest = ability.fuel() == Ability.Fuel.MANA ? (int) Math.round(ability.cooldownTicks() * PlayerPoints.circuitCooldown(p)) : ability.cooldownTicks();
+        if (build != null) { if (build.slow()) rest *= 2; Builds.done(build); }
         mine.put(ability.id(), new long[]{now + rest, rest});
         if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
         if (!ability.id().startsWith("legend_")) { castVfx(p, ability); impact(p, ability); }   // playtest moves bring their own
