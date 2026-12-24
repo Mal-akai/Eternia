@@ -1,3 +1,15 @@
+# New Sacred Relics: twelve from real-world myth, all-new art
+
+Author: Claude. Direction from GOD/Noxys (24 Dec 2026): a fresh start based on real-world myth, with the old relics destroyed in the lore, and new textures because the old ones looked terrible.
+
+- **Twelve new relics:** Mjölnir, Gungnir, Kusanagi-no-Tsurugi, Ruyi Jingu Bang, Tyrfing, Carnwennan, Yi's Sun-Slaying Bow, Aegis, Rod of Asclepius, Xiuhcoatl, Shamshir-e Zomorrodnegar and Sharur. Each has a passive and one power (sneak + right-click). Details and the lore proposal are in `docs/lore/SACRED_RELICS.md`.
+- **D&D rules:** powers use the relic's own charges, which all return at dawn, and enemies roll a d20 saving throw.
+- **All-new art:** original 32×32 sprites for every relic, the Engraving Core and the Relic Guard, used both in the inventory and in the hand. `tools/generate_sacred_relics.py` draws them.
+- **The six old relics are shattered.** They keep their ids, so none disappear from existing worlds, but they are no longer weapons. Craft one alone to salvage an Engraving Core.
+- **Where to find them:** Mythic and Legendary satchels and the Fate Cache at unchanged odds, or a themed recipe for each.
+- **Test:** the launch test uses every power on a dummy and checks charges, dawn, passives and the shield, and takes screenshots of the relics in hand.
+- **Provisional:** the choice of relics, their powers and all numbers.
+
 # Half-blood physiology: Dragon and Demon Physiology, Humanity's Wish; dragon lore
 
 Author: Claude. Lore and direction from GOD/Noxys (24 Dec 2026).

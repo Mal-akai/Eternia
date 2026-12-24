@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  A",
+    "XA ",
+    "GC "
+  ],
+  "key": {
+    "A": "eternia:adamantite_ingot",
+    "X": "minecraft:emerald_block",
+    "C": "eternia_relics:engraving_core",
+    "G": "eternia_relics:relic_guard"
+  },
+  "result": {
+    "id": "eternia_relics:zomorrodnegar",
+    "count": 1
+  }
+}

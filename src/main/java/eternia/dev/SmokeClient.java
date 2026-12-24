@@ -16,7 +16,9 @@ import org.slf4j.LoggerFactory;
 public final class SmokeClient {
     private SmokeClient() {}
     private static final Logger LOG = LoggerFactory.getLogger("EterniaSmoke");
-    private static int ticks = -1, step;
+    private static int ticks = -1;
+    /** -Deternia.smoke.step=N starts the script at step N, to look at one thing quickly. */
+    private static int step = Integer.getInteger("eternia.smoke.step", 0);
     private static final int SCALE = 2, GW = 427, GH = 240;
 
     private static net.minecraft.world.phys.Vec3 home; private static float homeYaw;
@@ -149,7 +151,19 @@ public final class SmokeClient {
             case 56 -> log(mc, "37-site-camp");
             case 57 -> site(mc, 3, 16, 12);
             case 58 -> log(mc, "38-site-tower");
-            case 59 -> {
+            // Sacred Relics: each held by a stand-in, then in the player's own hands.
+            case 59 -> relics(mc);
+            case 60 -> log(mc, "39-relics-held");
+            case 61 -> { op(mc, "gamemode survival"); hold(mc, "mjolnir", "aegis"); }
+            case 62 -> { log(mc, "40-relic-mjolnir-aegis"); }
+            case 63 -> { hold(mc, "aegis", ""); mc.options.keyUse.setDown(true); }
+            case 64 -> { log(mc, "41-relic-aegis-raised"); }
+            case 65 -> { mc.options.keyUse.setDown(false); hold(mc, "ruyi_jingu_bang", ""); }
+            case 66 -> { log(mc, "42-relic-staff"); }
+            case 67 -> { op(mc, "give @s minecraft:arrow 8"); hold(mc, "houyi_bow", ""); mc.options.keyUse.setDown(true); }
+            case 68 -> { log(mc, "43-relic-bow-drawn"); }
+            case 69 -> {
+                mc.options.keyUse.setDown(false);
                 if (mc.level != null && mc.player != null) {
                     int saved = eternia.world.SeasonClock.clientSeason; float sp = eternia.world.SeasonClock.clientProgress;
                     eternia.world.SeasonClock.clientProgress = .5f;
@@ -200,6 +214,23 @@ public final class SmokeClient {
             }
             LOG.info("Eternia smoke: element barriers {}", shown);
         });
+    }
+
+    /** Twelve armour stands in two rows on a stone stage, each holding a relic. */
+    private static void relics(Minecraft mc) {
+        String[] all = {"mjolnir", "gungnir", "kusanagi", "ruyi_jingu_bang", "tyrfing", "carnwennan", "houyi_bow", "aegis", "rod_of_asclepius", "xiuhcoatl", "zomorrodnegar", "sharur"};
+        op(mc, "time set noon");
+        op(mc, "tp @s 8 180 0 0 5");
+        op(mc, "fill 1 179 0 14 179 12 minecraft:smooth_stone");
+        for (int i = 0; i < all.length; i++)
+            op(mc, String.format(java.util.Locale.ROOT, "summon minecraft:armor_stand %.1f %d %d {ShowArms:1b,NoGravity:1b,Rotation:[205f,0f],Pose:{RightArm:[-35f,0f,0f]},equipment:{mainhand:{id:\"eternia_relics:%s\",count:1}}}",
+                8 + (i % 6 - 2.5) * -1.8, i < 6 ? 180 : 182, i < 6 ? 5 : 6, all[i]));
+    }
+
+    private static void hold(Minecraft mc, String main, String off) {
+        op(mc, "item replace entity @s weapon.mainhand with eternia_relics:" + main);
+        op(mc, "item replace entity @s weapon.offhand with " + (off.isEmpty() ? "minecraft:air" : "eternia_relics:" + off));
+        op(mc, "tp @s 8 180 0 0 5");
     }
 
     private static void mine(Minecraft mc) {

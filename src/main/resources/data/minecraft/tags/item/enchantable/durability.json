@@ -6,6 +6,38 @@
     "eternia_dragonkind:tempest_shield",
     "eternia_dragonkind:withered_shield",
     "eternia_dragonkind:light_shield",
-    "eternia_dragonkind:earth_shield"
+    "eternia_dragonkind:earth_shield",
+    {
+      "id": "eternia_relics:mjolnir",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:gungnir",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:ruyi_jingu_bang",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:houyi_bow",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:aegis",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:rod_of_asclepius",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:xiuhcoatl",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:sharur",
+      "required": false
+    }
   ]
 }

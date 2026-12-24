@@ -143,6 +143,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(server.overworld(), player.blockPosition()));
             LOG.info("Eternia smoke: {}", com.eternia.dungeons.DungeonKeyTest.test(player, eternia.sites.Sites.AT[5]));
             LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.test(player));
+            LOG.info("Eternia smoke: {}", eternia.relics.RelicPowers.test(player));
             LOG.info("Eternia smoke: {}", eternia.race.Physiology.test(player));
             LOG.info("Eternia smoke: {}", eternia.race.Wish.test());
             LOG.info("Eternia smoke: {}", eternia.progress.Packages.test(player));

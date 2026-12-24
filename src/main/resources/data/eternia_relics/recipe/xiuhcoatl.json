@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " XB",
+    "HCX",
+    "L  "
+  ],
+  "key": {
+    "X": "minecraft:magma_cream",
+    "B": "minecraft:blaze_rod",
+    "H": "eternia:hihiirokane_ingot",
+    "C": "eternia_relics:engraving_core",
+    "L": "eternia:relic_hilt"
+  },
+  "result": {
+    "id": "eternia_relics:xiuhcoatl",
+    "count": 1
+  }
+}
