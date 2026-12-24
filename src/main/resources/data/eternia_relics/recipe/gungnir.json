@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " HX",
+    " CH",
+    "L  "
+  ],
+  "key": {
+    "H": "eternia:hihiirokane_ingot",
+    "X": "minecraft:trident",
+    "C": "eternia_relics:engraving_core",
+    "L": "eternia:relic_hilt"
+  },
+  "result": {
+    "id": "eternia_relics:gungnir",
+    "count": 1
+  }
+}

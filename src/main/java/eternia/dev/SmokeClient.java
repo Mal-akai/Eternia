@@ -16,7 +16,9 @@ import org.slf4j.LoggerFactory;
 public final class SmokeClient {
     private SmokeClient() {}
     private static final Logger LOG = LoggerFactory.getLogger("EterniaSmoke");
-    private static int ticks = -1, step;
+    private static int ticks = -1;
+    /** -Deternia.smoke.step=N starts the script at step N, to look at one thing quickly. */
+    private static int step = Integer.getInteger("eternia.smoke.step", 0);
     private static final int SCALE = 2, GW = 427, GH = 240;
 
     private static net.minecraft.world.phys.Vec3 home; private static float homeYaw;
@@ -166,6 +168,27 @@ public final class SmokeClient {
             case 63 -> { log(mc, "41-bounty-accepted"); LOG.info("Eternia smoke: bounty board first notice accepted={}", eternia.hunt.Hunts.TEST_BUTTON[2] == 1); }
             case 64 -> {
                 key(mc, InputConstants.KEY_ESCAPE);
+            }
+            // Sacred Relics: each held by a stand-in, then in the player's own hands.
+            case 65 -> relics(mc);
+            case 66 -> log(mc, "39-relics-held");
+            case 67 -> { op(mc, "gamemode survival"); hold(mc, "mjolnir", "aegis"); }
+            case 68 -> { log(mc, "40-relic-mjolnir-aegis"); }
+            case 69 -> { hold(mc, "aegis", ""); mc.options.keyUse.setDown(true); }
+            case 70 -> { log(mc, "41-relic-aegis-raised"); }
+            case 71 -> { mc.options.keyUse.setDown(false); hold(mc, "ruyi_jingu_bang", ""); }
+            case 72 -> { log(mc, "42-relic-staff"); }
+            case 73 -> { op(mc, "give @s minecraft:arrow 8"); hold(mc, "houyi_bow", ""); mc.options.keyUse.setDown(true); }
+            case 74 -> { log(mc, "43-relic-bow-drawn"); }
+            case 75 -> { mc.options.keyUse.setDown(false); hold(mc, "gungnir", ""); op(mc, "item replace entity @s weapon.offhand with eternia_dragonkind:inferno_shield"); }
+            case 76 -> { log(mc, "44-dragon-shield-held"); }
+            case 77 -> { op(mc, "clear @s eternia_relics:gungnir"); mc.options.keyUse.setDown(true); }
+            case 78 -> { LOG.info("Eternia smoke: dragon shield raised by the use key: {}", mc.player.isBlocking()); log(mc, "45-dragon-shield-raised"); }
+            case 79 -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            case 80 -> { log(mc, "46-dragon-shield-raised-front"); }
+            case 81 -> {
+                mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+                mc.options.keyUse.setDown(false);
                 if (mc.level != null && mc.player != null) {
                     int saved = eternia.world.SeasonClock.clientSeason; float sp = eternia.world.SeasonClock.clientProgress;
                     eternia.world.SeasonClock.clientProgress = .5f;
@@ -216,6 +239,23 @@ public final class SmokeClient {
             }
             LOG.info("Eternia smoke: element barriers {}", shown);
         });
+    }
+
+    /** Twelve armour stands in two rows on a stone stage, each holding a relic. */
+    private static void relics(Minecraft mc) {
+        String[] all = {"mjolnir", "gungnir", "kusanagi", "ruyi_jingu_bang", "tyrfing", "carnwennan", "houyi_bow", "aegis", "rod_of_asclepius", "xiuhcoatl", "zomorrodnegar", "sharur"};
+        op(mc, "time set noon");
+        op(mc, "tp @s 8 180 0 0 5");
+        op(mc, "fill 1 179 0 14 179 12 minecraft:smooth_stone");
+        for (int i = 0; i < all.length; i++)
+            op(mc, String.format(java.util.Locale.ROOT, "summon minecraft:armor_stand %.1f %d %d {ShowArms:1b,NoGravity:1b,Rotation:[205f,0f],Pose:{RightArm:[-35f,0f,0f]},equipment:{mainhand:{id:\"eternia_relics:%s\",count:1}}}",
+                8 + (i % 6 - 2.5) * -1.8, i < 6 ? 180 : 182, i < 6 ? 5 : 6, all[i]));
+    }
+
+    private static void hold(Minecraft mc, String main, String off) {
+        op(mc, "item replace entity @s weapon.mainhand with eternia_relics:" + main);
+        op(mc, "item replace entity @s weapon.offhand with " + (off.isEmpty() ? "minecraft:air" : "eternia_relics:" + off));
+        op(mc, "tp @s 8 180 0 0 5");
     }
 
     private static void mine(Minecraft mc) {
