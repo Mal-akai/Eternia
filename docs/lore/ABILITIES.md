@@ -81,6 +81,17 @@ The D&D versions are balanced around 5.5e class features. In the mod we control 
 - **Limitations:** cannot create genuine souls, and cannot rewrite history.
 - **Downsides:** malfunctions, unintended interpretations, and mental strain from overuse.
 
+## Builds (GOD/Noxys, 24 Dec 2026)
+An ability's last word says what it does. No build is best; it depends on playstyle, and all three are equal at every rarity.
+
+- **Generation** creates an element, a superior form of emission or projection. Example: Jinrui, light.
+- **Manipulation** controls an element. It usually doesn't create it, or only weakly. Example: Julius, time.
+- **Living battery** (capacitor) stores an element and spends it. Example: Ketsu, physical force.
+
+**Nobody creates and stores the same thing.** That would be endless power, saved up in downtime for one attack. A generator may fill a teammate's battery only if the energies are compatible: fire can't fill an ice battery.
+
+Healing, senses, body powers and curses fall outside these three. Some Words offer several abilities and others only one. The list is `word_abilities.json`.
+
 ## Character creation
 A soul sees **three abilities in total**: one offer, then up to two rerolls, each showing one new ability. Each offer shows the ability's name and rarity.
 

@@ -950,6 +950,250 @@
     "ability_radiate_healing_radiance": {
       "rarity": "UNIQUE",
       "status": "PROVISIONAL"
+    },
+    "power_kindle": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_emit": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_ward": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_roar": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_exhale": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_surge": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_quake": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_shelter": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_freeze": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_breathe": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_corrode": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_bloom": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_propel": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_repel": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_thunder": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_echo": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_cool": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_glide": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_grow": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_push": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_pivot": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_guide": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_hasten": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_slow": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_still": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_lift": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_gather": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_shape": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_shrink": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_temper": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_resonate": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_silence": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_reflect": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_dissolve": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_sever": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_seal": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_guard": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_balance": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_insulate": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_lure": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_cushion": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heat": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_radiate": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_absorb": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_release": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_nourish": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_mend": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_restore": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_purify": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_fortify": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_endure": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_focus": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_hunt": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_disperse": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_sense": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_reveal": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_uncover": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_mark": {
+      "rarity": "RARE",
+      "status": "PROVISIONAL"
+    },
+    "power_weaken": {
+      "rarity": "EPIC",
+      "status": "PROVISIONAL"
+    },
+    "power_disrupt": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_pierce": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
     }
   },
   "skills": {

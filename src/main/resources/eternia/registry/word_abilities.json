@@ -1,0 +1,443 @@
+{
+ "schemaVersion": 1,
+ "notes": [
+  "Approved by GOD/Noxys (24 Dec 2026). A Word may have one ability or several. An ability holds every skill of its Word's packages in ability_packages.json, or only those it lists in 'packages'.",
+  "GENERATOR creates its element and never stores it. MANIPULATOR controls it. BATTERY stores it and never creates it. The three are equal at every rarity. A generator may fill a battery of a compatible energy only: fire cannot fill an ice battery.",
+  "PULL, HIDE, SPLIT and BIND wait for their Legendary sheets and cannot be rolled until then."
+ ],
+ "awaitingSheets": [
+  "PULL",
+  "HIDE",
+  "SPLIT",
+  "BIND"
+ ],
+ "abilities": [
+  {
+   "id": "power_kindle",
+   "name": "Fire Generation",
+   "sourceWord": "KINDLE",
+   "build": "GENERATOR",
+   "description": "You create fire and throw it. Once it leaves your hand, it burns where it likes."
+  },
+  {
+   "id": "power_emit",
+   "name": "Light Generation",
+   "sourceWord": "EMIT",
+   "build": "GENERATOR",
+   "description": "You create light, from a soft glow to a burning beam."
+  },
+  {
+   "id": "power_ward",
+   "name": "Force-Field Generation",
+   "sourceWord": "WARD",
+   "build": "GENERATOR",
+   "description": "You create barriers around yourself and others."
+  },
+  {
+   "id": "power_roar",
+   "name": "Sonic Scream",
+   "sourceWord": "ROAR",
+   "build": "GENERATOR",
+   "description": "You release a scream that can break bodies and nerves."
+  },
+  {
+   "id": "power_exhale",
+   "name": "Wind Generation",
+   "sourceWord": "EXHALE",
+   "build": "GENERATOR",
+   "description": "You breathe out gales."
+  },
+  {
+   "id": "power_surge",
+   "name": "Water Generation",
+   "sourceWord": "SURGE",
+   "build": "GENERATOR",
+   "description": "You release sudden rushes of water."
+  },
+  {
+   "id": "power_quake",
+   "name": "Earthquake Generation",
+   "sourceWord": "QUAKE",
+   "build": "GENERATOR",
+   "description": "You shake the ground around you."
+  },
+  {
+   "id": "power_shelter",
+   "name": "Earth Generation",
+   "sourceWord": "SHELTER",
+   "build": "GENERATOR",
+   "description": "You create stone to armour yourself and shield others."
+  },
+  {
+   "id": "power_freeze",
+   "name": "Ice Generation",
+   "sourceWord": "FREEZE",
+   "build": "GENERATOR",
+   "description": "You create ice and frost."
+  },
+  {
+   "id": "power_breathe",
+   "name": "Oxygen Generation",
+   "sourceWord": "BREATHE",
+   "build": "GENERATOR",
+   "description": "You create air to breathe, even deep underwater."
+  },
+  {
+   "id": "power_corrode",
+   "name": "Acid Generation",
+   "sourceWord": "CORRODE",
+   "build": "GENERATOR",
+   "description": "You create acid that eats through flesh and armour."
+  },
+  {
+   "id": "power_bloom",
+   "name": "Flower Generation",
+   "sourceWord": "BLOOM",
+   "build": "GENERATOR",
+   "description": "You create flowers that heal, and briars that tear."
+  },
+  {
+   "id": "power_propel",
+   "name": "Kinetic Energy Generation",
+   "sourceWord": "PROPEL",
+   "build": "GENERATOR",
+   "description": "You create raw force, to launch yourself or to strike."
+  },
+  {
+   "id": "power_repel",
+   "name": "Repulsion Field",
+   "sourceWord": "REPEL",
+   "build": "GENERATOR",
+   "description": "You create a field that shoves everything away from you."
+  },
+  {
+   "id": "power_thunder",
+   "name": "Electricity Manipulation",
+   "sourceWord": "THUNDER",
+   "build": "MANIPULATOR",
+   "description": "You bend lightning, and move the way it does."
+  },
+  {
+   "id": "power_echo",
+   "name": "Sound Manipulation",
+   "sourceWord": "ECHO",
+   "build": "MANIPULATOR",
+   "description": "You repeat, aim and reshape sounds."
+  },
+  {
+   "id": "power_cool",
+   "name": "Cold Manipulation",
+   "sourceWord": "COOL",
+   "build": "MANIPULATOR",
+   "description": "You move heat out of things until they grow cold."
+  },
+  {
+   "id": "power_glide",
+   "name": "Air Manipulation",
+   "sourceWord": "GLIDE",
+   "build": "MANIPULATOR",
+   "description": "You ride the air and steer it."
+  },
+  {
+   "id": "power_grow",
+   "name": "Plant Manipulation",
+   "sourceWord": "GROW",
+   "build": "MANIPULATOR",
+   "description": "You command living plants and hurry their growth."
+  },
+  {
+   "id": "power_push",
+   "name": "Force Manipulation",
+   "sourceWord": "PUSH",
+   "build": "MANIPULATOR",
+   "description": "You push and press on things without touching them."
+  },
+  {
+   "id": "power_pivot",
+   "name": "Vector Manipulation",
+   "sourceWord": "PIVOT",
+   "build": "MANIPULATOR",
+   "description": "You change the direction of whatever is moving."
+  },
+  {
+   "id": "power_guide",
+   "name": "Trajectory Manipulation",
+   "sourceWord": "GUIDE",
+   "build": "MANIPULATOR",
+   "description": "You choose the path a moving thing takes."
+  },
+  {
+   "id": "power_hasten",
+   "name": "Acceleration Manipulation",
+   "sourceWord": "HASTEN",
+   "build": "MANIPULATOR",
+   "description": "You make what is already moving go faster."
+  },
+  {
+   "id": "power_slow",
+   "name": "Momentum Manipulation",
+   "sourceWord": "SLOW",
+   "build": "MANIPULATOR",
+   "description": "You drain the weight out of anything that moves."
+  },
+  {
+   "id": "power_still",
+   "name": "Motion Manipulation",
+   "sourceWord": "STILL",
+   "build": "MANIPULATOR",
+   "description": "You decide what may move, and what stays in place."
+  },
+  {
+   "id": "power_lift",
+   "name": "Gravity Manipulation",
+   "sourceWord": "LIFT",
+   "build": "MANIPULATOR",
+   "description": "You make things lighter, until they float."
+  },
+  {
+   "id": "power_gather",
+   "name": "Density Manipulation",
+   "sourceWord": "GATHER",
+   "build": "MANIPULATOR",
+   "description": "You pack matter tightly together, and draw it in."
+  },
+  {
+   "id": "power_shape",
+   "name": "Shape Manipulation",
+   "sourceWord": "SHAPE",
+   "build": "MANIPULATOR",
+   "description": "You change the shape of a thing without changing what it is."
+  },
+  {
+   "id": "power_shrink",
+   "name": "Size Manipulation",
+   "sourceWord": "SHRINK",
+   "build": "MANIPULATOR",
+   "description": "You make things smaller, yourself included."
+  },
+  {
+   "id": "power_temper",
+   "name": "Hardness Manipulation",
+   "sourceWord": "TEMPER",
+   "build": "MANIPULATOR",
+   "description": "You decide how hard or soft a thing is."
+  },
+  {
+   "id": "power_resonate",
+   "name": "Vibration Manipulation",
+   "sourceWord": "RESONATE",
+   "build": "MANIPULATOR",
+   "description": "You match a vibration, then strengthen it or still it."
+  },
+  {
+   "id": "power_silence",
+   "name": "Silence Manipulation",
+   "sourceWord": "SILENCE",
+   "build": "MANIPULATOR",
+   "description": "You spread silence and shape it."
+  },
+  {
+   "id": "power_reflect",
+   "name": "Reflection Manipulation",
+   "sourceWord": "REFLECT",
+   "build": "MANIPULATOR",
+   "description": "You turn harm back on whoever sent it."
+  },
+  {
+   "id": "power_dissolve",
+   "name": "Dissolution Manipulation",
+   "sourceWord": "DISSOLVE",
+   "build": "MANIPULATOR",
+   "description": "You loosen whatever holds a thing together."
+  },
+  {
+   "id": "power_sever",
+   "name": "Bond Manipulation",
+   "sourceWord": "SEVER",
+   "build": "MANIPULATOR",
+   "description": "You find a connection, and cut it."
+  },
+  {
+   "id": "power_seal",
+   "name": "Seal Manipulation",
+   "sourceWord": "SEAL",
+   "build": "MANIPULATOR",
+   "description": "You close things off: a power, a path or a place."
+  },
+  {
+   "id": "power_guard",
+   "name": "Protection Manipulation",
+   "sourceWord": "GUARD",
+   "build": "MANIPULATOR",
+   "description": "You move protection to where it is needed."
+  },
+  {
+   "id": "power_balance",
+   "name": "Equilibrium Manipulation",
+   "sourceWord": "BALANCE",
+   "build": "MANIPULATOR",
+   "description": "You steady yourself, and topple others."
+  },
+  {
+   "id": "power_insulate",
+   "name": "Insulation Manipulation",
+   "sourceWord": "INSULATE",
+   "build": "MANIPULATOR",
+   "description": "You stop heat, cold and force from passing through."
+  },
+  {
+   "id": "power_lure",
+   "name": "Attention Manipulation",
+   "sourceWord": "LURE",
+   "build": "MANIPULATOR",
+   "description": "You choose what others notice."
+  },
+  {
+   "id": "power_cushion",
+   "name": "Kinetic Capacitor",
+   "sourceWord": "CUSHION",
+   "build": "BATTERY",
+   "description": "Your body takes in the force of blows and falls."
+  },
+  {
+   "id": "power_heat",
+   "name": "Heat Capacitor",
+   "sourceWord": "HEAT",
+   "build": "BATTERY",
+   "description": "Your body takes in heat and turns it on others."
+  },
+  {
+   "id": "power_radiate",
+   "name": "Solar Capacitor",
+   "sourceWord": "RADIATE",
+   "build": "BATTERY",
+   "description": "Your body drinks in sunlight and shines with it."
+  },
+  {
+   "id": "power_absorb",
+   "name": "Energy Absorption",
+   "sourceWord": "ABSORB",
+   "build": "BATTERY",
+   "description": "You take in the energy of others and spend it."
+  },
+  {
+   "id": "power_release",
+   "name": "Capacitor",
+   "sourceWord": "RELEASE",
+   "build": "BATTERY",
+   "description": "You hold energy of any kind, and let it go when you choose."
+  },
+  {
+   "id": "power_nourish",
+   "name": "Life-Force Absorption",
+   "sourceWord": "NOURISH",
+   "build": "BATTERY",
+   "description": "You take in vitality and share it with your allies."
+  },
+  {
+   "id": "power_mend",
+   "name": "Healing",
+   "sourceWord": "MEND",
+   "build": "SUPPORT",
+   "description": "You close wounds, in others and in yourself."
+  },
+  {
+   "id": "power_restore",
+   "name": "Regenerative Healing Factor",
+   "sourceWord": "RESTORE",
+   "build": "BODY",
+   "description": "Your body returns to health on its own."
+  },
+  {
+   "id": "power_purify",
+   "name": "Purification Inducement",
+   "sourceWord": "PURIFY",
+   "build": "SUPPORT",
+   "description": "You remove what does not belong: poison, sickness and corruption."
+  },
+  {
+   "id": "power_fortify",
+   "name": "Power Augmentation",
+   "sourceWord": "FORTIFY",
+   "build": "SUPPORT",
+   "description": "You make yourself and your allies stronger for a time."
+  },
+  {
+   "id": "power_endure",
+   "name": "Supernatural Endurance",
+   "sourceWord": "ENDURE",
+   "build": "BODY",
+   "description": "You keep going long after others would fall."
+  },
+  {
+   "id": "power_focus",
+   "name": "Enhanced Concentration Capacity",
+   "sourceWord": "FOCUS",
+   "build": "MIND",
+   "description": "You give one thing your perfect attention."
+  },
+  {
+   "id": "power_hunt",
+   "name": "Predator Instinct",
+   "sourceWord": "HUNT",
+   "build": "BODY",
+   "description": "You track, stalk and strike like a born hunter."
+  },
+  {
+   "id": "power_disperse",
+   "name": "Scattering",
+   "sourceWord": "DISPERSE",
+   "build": "BODY",
+   "description": "You break things apart and scatter them."
+  },
+  {
+   "id": "power_sense",
+   "name": "Danger Detection",
+   "sourceWord": "SENSE",
+   "build": "SENSE",
+   "description": "You feel a threat before it reaches you."
+  },
+  {
+   "id": "power_reveal",
+   "name": "Clairvoyance",
+   "sourceWord": "REVEAL",
+   "build": "SENSE",
+   "description": "You see what is far away or out of sight."
+  },
+  {
+   "id": "power_uncover",
+   "name": "Supernatural Detection",
+   "sourceWord": "UNCOVER",
+   "build": "SENSE",
+   "description": "You see what hides itself."
+  },
+  {
+   "id": "power_mark",
+   "name": "Marking",
+   "sourceWord": "MARK",
+   "build": "CURSE",
+   "description": "You mark a target so that it can't be lost."
+  },
+  {
+   "id": "power_weaken",
+   "name": "Weakness Inducement",
+   "sourceWord": "WEAKEN",
+   "build": "CURSE",
+   "description": "You find a weak point, or make one."
+  },
+  {
+   "id": "power_disrupt",
+   "name": "Disruption",
+   "sourceWord": "DISRUPT",
+   "build": "CURSE",
+   "description": "You break up a power while it is being used."
+  },
+  {
+   "id": "power_pierce",
+   "name": "Defense Bypassing",
+   "sourceWord": "PIERCE",
+   "build": "BODY",
+   "description": "Your strikes pass through armour and barriers."
+  }
+ ]
+}

@@ -1,3 +1,16 @@
+# Real abilities: 61 of them, sorted by build
+
+Author: Claude. Rules, builds and the ability list approved by GOD/Noxys (24 Dec 2026).
+
+- **Creation rolls abilities, not skills.** The 184 small packages of 61 Words (Ignition, Fire Projection, Thermal Protection...) became the skills of 61 abilities (Fire Generation...). A soul is born with one skill and the rest open two at a time, at 25, 100, 250 and 500 successful casts.
+- **Every ability has a build.** 14 generators create their element, 26 manipulators control it and 6 batteries store it. 15 others (healing, senses, body, curses) do none of these. The three main builds are equal at every rarity.
+- **The power rule:** nobody creates and stores the same thing. A generator may fill a teammate's battery only with a compatible energy, so fire can't fill an ice battery.
+- **A Word may have one ability or several** (`word_abilities.json`, checked by `tools/validate_word_abilities.py`). Every Word has one for now.
+- **Characters made before this** keep every skill they had unlocked, and their mastery, and now have the whole ability.
+- PULL, HIDE, SPLIT and BIND can't be rolled until their Legendary sheets are approved.
+- **Not in the game yet:** batteries filling and spending, borrowing from nearby sources, and the weaknesses on the approved sheets.
+- **PROVISIONAL:** the 61 rarities, the order skills open in and the ability descriptions.
+
 # Mythic ability engine: Déjà Vu, Personal Space and BULLSHIT
 
 Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
@@ -17,7 +30,7 @@ Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
 - **Rolling one:** character creation now rolls the rarity first, with GOD/Noxys's odds, then an ability of that rarity. The hidden Word follows the ability.
   - Common 1%, Rare 10%, Epic 25%, Unique 35%, Legendary 15%, Mythic 5%, Transcendent 1%. These add up to 92, so Unique takes the other 8 for now.
   - No Common, Legendary or Transcendent ability exists to roll yet. Those rolls give Unique instead, so today it is Unique 60%, Epic 25%, Rare 10%, Mythic 5%.
-  - The 128 abilities that had no rarity are now draft **Unique**.
+  - The 128 catalog packages that had no rarity are now draft **Unique**.
   - The offer shows the whole rarity ladder with the rolled one marked, without percentages.
   - A Mythic roll replaces the usual ability package. The roll is saved, so logging out never rolls again.
 - **Granting one:** operators can use `/eternia_mythic grant deja_vu|personal_space|bullshit [player]`. A granted Mythic sits beside the birth ability. `/eternia_mythic` also has `status`, `charges`, `strain`, `rank`, `malfunction` and `revoke` for testing.

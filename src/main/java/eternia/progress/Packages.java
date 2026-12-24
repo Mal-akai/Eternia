@@ -12,9 +12,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * Ability packages (GOD's directive #55, Aristotle's catalog #56 {@code ability_packages.json}): an Ability is a package
- * of related Skills. At creation the player picks one package; it starts with its first skill and the rest unlock with
- * mastery (using the package's skills). The latent Word is never named. PROVISIONAL: mastery thresholds.
+ * Abilities and their Skills. {@code word_abilities.json} names the Abilities (approved by GOD/Noxys, 24 Dec
+ * 2026). A Word has one or several; each holds the skills of its packages (all of the Word's, unless it lists some) in Aristotle's catalog, {@code ability_packages.json}. A soul is
+ * born with the first skill and the rest unlock with mastery (using the ability's skills). The latent Word is never
+ * named. PROVISIONAL: mastery thresholds and the order skills unlock in.
  */
 public final class Packages {
     private Packages() {}
@@ -24,11 +25,21 @@ public final class Packages {
         public PowerRarity.Rating rarity(){return PowerRarity.skill(id);}
         public PowerAuthority.Entry authority(){return PowerAuthority.skill(id);}
     }
-    public record Pack(String id, String name, String description, String word, List<Skill> skills) {
+    /** What an ability does with its element. Only a battery stores, and a battery never creates what it stores. */
+    public enum Build {
+        GENERATOR("Generator"), MANIPULATOR("Manipulator"), BATTERY("Battery"),
+        SUPPORT("Support"), BODY("Body"), MIND("Mind"), SENSE("Sense"), CURSE("Curse");
+        public final String label;
+        Build(String label) { this.label = label; }
+    }
+    public record Pack(String id, String name, String description, String word, Build build, List<Skill> skills) {
         public PowerRarity.Rating rarity(){return PowerRarity.ability(id);}
         public PowerAuthority.Entry authority(){return PowerAuthority.ability(id);}
     }
+    /** The abilities, by id. */
     public static final Map<String, Pack> ALL = new LinkedHashMap<>();
+    /** The catalog's packages. Their skills belong to {@link #ALL}; characters made before 24 Dec 2026 saved one of these. */
+    static final Map<String, Pack> CATALOG = new LinkedHashMap<>();
     /** Mastery (package skill uses) needed for each tier. */
     static final int[] TIER_AT = {0, 25, 100, 250, 500};
 
@@ -49,9 +60,35 @@ public final class Packages {
             }
             String desc = o.has("description") ? o.get("description").getAsString()
                 : "A family of related skills: " + String.join(", ", skills.stream().map(Skill::name).toList()) + ".";
-            ALL.put(o.get("id").getAsString(), new Pack(o.get("id").getAsString(), o.get("name").getAsString(), desc,
-                o.has("sourceWord") ? o.get("sourceWord").getAsString() : "", skills));
+            CATALOG.put(o.get("id").getAsString(), new Pack(o.get("id").getAsString(), o.get("name").getAsString(), desc,
+                o.has("sourceWord") ? o.get("sourceWord").getAsString() : "", null, skills));
         }
+        var abilities = eternia.word.SpecPowers.readPublic("/eternia/registry/word_abilities.json");
+        if (abilities.has("abilities")) for (var el : abilities.getAsJsonArray("abilities")) {
+            var o = el.getAsJsonObject();
+            String word = o.get("sourceWord").getAsString();
+            var only = new ArrayList<String>();
+            if (o.has("packages")) for (var id : o.getAsJsonArray("packages")) only.add(id.getAsString());
+            var packs = CATALOG.values().stream().filter(x -> only.isEmpty() ? x.word().equals(word) : only.contains(x.id())).toList();
+            ALL.put(o.get("id").getAsString(), new Pack(o.get("id").getAsString(), o.get("name").getAsString(), o.get("description").getAsString(),
+                word, Build.valueOf(o.get("build").getAsString()), gather(packs)));
+        }
+    }
+
+    /**
+     * One ability's skills out of its Word's packages: the first package's first skill at birth, then every package's
+     * first skill, second skill and so on, two to a tier. A Word with more skills than that leaves the rest at the last tier.
+     */
+    static List<Skill> gather(List<Pack> packs) {
+        var out = new ArrayList<Skill>();
+        int most = packs.stream().mapToInt(x -> x.skills().size()).max().orElse(0);
+        for (int depth = 0; depth < most; depth++) for (var pack : packs) {
+            if (depth >= pack.skills().size()) continue;
+            var s = pack.skills().get(depth);
+            if (out.stream().anyMatch(x -> x.cast().equals(s.cast()))) continue;
+            out.add(new Skill(s.id(), s.name(), s.cast(), Math.min((out.size() + 1) / 2, TIER_AT.length - 1)));
+        }
+        return out;
     }
 
     /** Registers a package-only skill as a castable ability. */
@@ -66,10 +103,11 @@ public final class Packages {
     /** A package is usable if its first skill exists. */
     static boolean usable(Pack p) { return !p.skills().isEmpty() && Abilities.ALL.containsKey(p.skills().get(0).cast()); }
 
-    /** Preserve catalog order for the index sent back by the client. Never pad with unrelated gifts. */
+    /** What this soul's own Word gives: its ability, or the catalog's packages while the Word still waits for its sheet. */
     public static List<Pack> offers(ServerPlayer p) {
         String word = PlayerWord.key(p);
-        return ALL.values().stream().filter(pk -> pk.word().equals(word) && usable(pk)).toList();
+        var own = ALL.values().stream().filter(pk -> pk.word().equals(word) && usable(pk)).toList();
+        return !own.isEmpty() ? own : CATALOG.values().stream().filter(pk -> pk.word().equals(word) && usable(pk)).toList();
     }
 
     /** What one roll offers: an ability package, or a Mythic ability (exactly one of the two is set). */
@@ -81,8 +119,11 @@ public final class Packages {
         public String preview() { return pack != null ? Packages.preview(pack) : eternia.mythic.Mythic.preview(mythic); }
         public String rarity() { return PowerRarity.label(PowerRarity.ability(id())).replace(" (draft)", ""); }
     }
+    /** An ability, or one of the catalog's packages for a character or saved offer that names one. */
+    static Pack byId(String id) { return ALL.getOrDefault(id, CATALOG.get(id)); }
+
     private static Offer resolve(String id) {
-        var pack = ALL.get(id); var mythic = eternia.mythic.Mythic.ALL.get(id);
+        var pack = byId(id); var mythic = eternia.mythic.Mythic.ALL.get(id);
         return pack != null && usable(pack) ? new Offer(pack, null) : mythic != null ? new Offer(null, mythic) : null;
     }
 
@@ -127,23 +168,37 @@ public final class Packages {
         return made;
     }
 
-    /** One paragraph per technique, in acquisition order. Use the registered cast for actual costs and effects. */
+    /** The ability in a sentence, its first skill in full, then the names of the skills each stretch of practice opens. */
     public static String preview(Pack pack) {
         var lines = new ArrayList<String>();
+        lines.add((pack.build() == null ? "" : pack.build().label + "\n") + pack.description());
+        var later = new java.util.TreeMap<Integer, List<String>>();
         for (var skill : pack.skills()) {
+            // Use the registered cast for actual costs and effects.
             var a = Abilities.ALL.get(skill.cast());
             if (a == null || skill.tier() < 0 || skill.tier() >= TIER_AT.length) continue;
-            String when = skill.tier() == 0 ? "At birth" : TIER_AT[skill.tier()] + " successful casts";
+            if (skill.tier() > 0) { later.computeIfAbsent(skill.tier(), k -> new ArrayList<>()).add(a.name()); continue; }
             String effect = a.description().split(" \\(Systemus gift", 2)[0];
             String seconds = java.math.BigDecimal.valueOf(a.cooldownTicks()).divide(java.math.BigDecimal.valueOf(20))
                 .stripTrailingZeros().toPlainString();
-            lines.add(when + "  /  " + a.name() + "\n" + a.cost() + " " + a.fuel() + "   ·   " + seconds
+            lines.add("At birth  /  " + a.name() + "\n" + a.cost() + " " + a.fuel() + "   ·   " + seconds
                 + "s cooldown\n" + effect.replace('\n', ' '));
         }
+        if (!later.isEmpty()) lines.add("With practice\n" + String.join("\n", later.entrySet().stream()
+            .map(e -> TIER_AT[e.getKey()] + " successful casts: " + String.join(", ", e.getValue())).toList()));
         return String.join("\n\n", lines);
     }
 
-    public static Pack owned(ServerPlayer p) { return ALL.get(PlayerPoints.journal(p).getStringOr("package", "")); }
+    private static boolean holds(Pack ability, Pack old) {
+        return ability.skills().stream().anyMatch(s -> s.cast().equals(old.skills().get(0).cast()));
+    }
+
+    /** The player's ability. A character made with one of the old packages has the ability that now holds its skills. */
+    public static Pack owned(ServerPlayer p) {
+        var saved = byId(PlayerPoints.journal(p).getStringOr("package", ""));
+        return saved == null || ALL.containsKey(saved.id()) ? saved
+            : ALL.values().stream().filter(x -> x.word().equals(saved.word()) && holds(x, saved)).findFirst().orElse(saved);
+    }
 
     public static void choose(ServerPlayer p, Pack pack) { PlayerPoints.journal(p).putString("package", pack.id()); PlayerPoints.save(p); }
 
@@ -164,7 +219,10 @@ public final class Packages {
         var out = new ArrayList<String>();
         if (pack == null) return out;
         int t = tier(p);
-        for (var s : pack.skills()) if (s.tier() <= t && Abilities.ALL.containsKey(s.cast()) && !out.contains(s.cast())) out.add(s.cast());
+        // An old package's skills stay unlocked at the mastery they always needed, whatever the ability's own order is.
+        var old = CATALOG.get(PlayerPoints.journal(p).getStringOr("package", ""));
+        for (var from : old == null || old == pack ? List.of(pack) : List.of(old, pack)) for (var s : from.skills())
+            if (s.tier() <= t && Abilities.ALL.containsKey(s.cast()) && !out.contains(s.cast())) out.add(s.cast());
         return out;
     }
 
@@ -173,14 +231,15 @@ public final class Packages {
         var pack = owned(p);
         if (pack == null || pack.skills().stream().noneMatch(s -> s.cast().equals(cast))) return;
         int before = tier(p);
+        var had = skills(p);
         var d = PlayerPoints.journal(p);
         d.putInt("packageMastery", mastery(p) + 1);
         PlayerPoints.save(p);
         int after = tier(p);
         if (after > before) {
-            for (var s : pack.skills()) if (s.tier() == after && Abilities.ALL.containsKey(s.cast())) {
-                p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " grows: you learned " + s.name() + " [" + PowerRarity.label(s.rarity()) + "].").withColor(0xffce71));
-                Progress.autoSlot(p, s.cast());
+            for (String learned : skills(p)) if (!had.contains(learned)) {
+                p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " grows: you learned " + Abilities.ALL.get(learned).name() + " [" + PowerRarity.label(PowerRarity.skill(learned)) + "].").withColor(0xffce71));
+                Progress.autoSlot(p, learned);
             }
             Progress.sync(p);
         }
@@ -197,6 +256,12 @@ public final class Packages {
         int start = skills(p).size();
         PlayerPoints.journal(p).putInt("packageMastery", 1000);
         int all = skills(p).size();
+        // A character made with an old package keeps that package's first skill and now has the whole ability.
+        boolean kept = CATALOG.values().stream().filter(x -> usable(x) && ALL.values().stream().anyMatch(y -> y.word().equals(x.word()))).allMatch(x -> {
+            PlayerPoints.journal(p).putInt("packageMastery", 0);
+            choose(p, x);
+            return ALL.containsValue(owned(p)) && skills(p).contains(x.skills().get(0).cast()) && owned(p).skills().size() >= x.skills().size();
+        });
         PlayerPoints.journal(p).putInt("packageMastery", 0);
         PlayerPoints.journal(p).putString("package", before == null ? "" : before.id());
         // The birth roll: which rarity each d100 result really gives this soul, and that no package is left unrated.
@@ -205,7 +270,7 @@ public final class Packages {
         for (int d = 1; d <= 100; d++) gives.merge(PowerRarity.ability(roll(p, d, false).id()).rarity(), 1, Integer::sum);
         PlayerWord.become(p, word);
         long unrated = ALL.values().stream().filter(x -> x.rarity() == null).count();
-        return "birth roll " + (gives.getOrDefault(PowerRarity.MYTHIC, 0) == 5 && unrated == 0 ? "passed" : "FAILED") + " " + gives + ", " + unrated + " unrated; packages: " + ALL.size() + " loaded, " + usable + " usable, " + casts + " executable skills; offered "
+        return "birth roll " + (gives.getOrDefault(PowerRarity.MYTHIC, 0) == 5 && unrated == 0 && kept && usable == ALL.size() ? "passed" : "FAILED") + " " + gives + ", " + unrated + " unrated, old characters " + (kept ? "kept" : "LOST") + " their skills; abilities: " + ALL.size() + " loaded, " + usable + " usable, " + casts + " executable skills; offered "
             + offers.stream().map(Pack::name).toList() + "; " + offers.get(0).name() + " starts with " + start + " skill(s), mastered " + all;
     }
 }

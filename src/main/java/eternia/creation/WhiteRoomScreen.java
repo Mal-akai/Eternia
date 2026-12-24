@@ -316,7 +316,7 @@ public final class WhiteRoomScreen extends Screen {
 
     /** Launch-test preview (no messages to the server). */
     public static void preview(int stage, int power, int past) {
-        var gifts = eternia.progress.Packages.ALL.values().stream().filter(p -> p.word().equals("RESONATE")).toList();
+        var gifts = eternia.progress.Packages.ALL.values().stream().filter(p -> p.word().equals("RESONATE") || p.word().equals("KINDLE") || p.word().equals("CUSHION")).toList();
         var s = new WhiteRoomScreen(new CreationOpen(gifts.stream().map(g -> g.name() + "  •  " + eternia.progress.PowerRarity.label(g.rarity()).replace(" (draft)", "")).toList(),
             gifts.stream().map(eternia.progress.Packages::preview).toList(), 2), true, stage);
         s.power = power; s.past = past; s.lineage = stage >= 2 ? 0 : -1; s.answer = stage >= 5 ? 0 : -1;

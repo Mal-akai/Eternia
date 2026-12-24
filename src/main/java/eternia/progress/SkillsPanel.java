@@ -33,15 +33,15 @@ final class SkillsPanel extends Screen {
         for (String n : s.nodes()) { var node = TreeData.NODES.get(n); if (node != null && node.ability() != null && !ids.contains(node.ability())) ids.add(node.ability()); }
         var out = new ArrayList<Row>();
         // The player's Ability package first (#55): its skills, unlocked or still locked.
-        var pack = Packages.ALL.get(s.pack());
+        var pack = Packages.byId(s.pack());
         if (pack != null) {
-            String group = "Ability: " + pack.name() + "  (mastery " + s.mastery() + ")";
+            String group = pack.name();
             int tier = Packages.tierAt(s.mastery());
             for (int i = 0; i < pack.skills().size(); i++) {
                 var sk = pack.skills().get(i);
                 if (!Abilities.ALL.containsKey(sk.cast())) continue;
-                if (sk.tier() <= tier) add(out, group, sk.cast());
-                else out.add(new Row(group, "locked:" + i, sk.name() + "  (locked)"));
+                if (sk.tier() <= tier || ids.contains(sk.cast())) add(out, group, sk.cast());
+                else out.add(new Row(group, "locked:" + i, sk.name()));
             }
         }
         // The Mythic ability, if one was granted: unlocked skills, then the ones a higher rank opens.
@@ -68,6 +68,8 @@ final class SkillsPanel extends Screen {
     static String source(String id) {
         if (eternia.mythic.Mythic.is(id)) return "Mythic ability: " + eternia.mythic.Mythic.powerOf(id).name() + ", Authority of " + eternia.mythic.Mythic.powerOf(id).authority();
         if (id.startsWith("birth_")) return "Innate technique of your chosen body";
+        var pack = Packages.byId(ProgressClient.state.pack());
+        if (pack != null && pack.skills().stream().anyMatch(x -> x.cast().equals(id))) return "Your ability: " + pack.name();
         if (id.startsWith("gift_")) return "Systemus gift from the White Room";
         if (id.equals("tao_sight")) return "Your soul (100 Tao)";
         for (var n : TreeData.NODES.values()) if (id.equals(n.ability())) return "Soul Tree: " + n.name();
@@ -105,7 +107,7 @@ final class SkillsPanel extends Screen {
             int key = s.slots().indexOf(r.id());
             int fuelColor = r.id().startsWith("word:") ? GOLD : r.id().startsWith("locked:") || r.id().startsWith("sealed:") ? MUTED : eternia.mythic.Mythic.is(r.id()) ? 0xff000000 | eternia.mythic.Mythic.powerOf(r.id()).color() : switch (Abilities.ALL.get(r.id()).fuel()) { case STAMINA -> 0xffddae59; case MANA -> 0xff8aa6ff; case TAO -> 0xff4cbcb0; };
             g.fill(10, y + 2, 11, y + ROW - 3, fuelColor);
-            g.text(font, r.name(), 32, y + 5, on ? GOLD : CREAM, false);
+            g.text(font, r.name(), 32, y + 5, on ? GOLD : r.id().startsWith("locked:") ? MUTED : CREAM, false);
             if (key >= 0) { String k = TreeScreen.keyName(key); g.text(font, k, 10 + lw - 4 - font.width(k), y + 5, GOLD, false); }
             if (r.id().startsWith("word:")) { String k = "Word"; g.text(font, k, 10 + lw - 4 - font.width(k), y + 5, 0xff8a7a50, false); }
             y += ROW;
@@ -128,7 +130,7 @@ final class SkillsPanel extends Screen {
             int key = s.slots().indexOf(a.id());
             g.text(font, key >= 0 ? "On key: " + TreeScreen.keyName(key) : "Not on a key yet", dx, ty, key >= 0 ? GOLD : MUTED, false);
         } else if (selected != null && selected.startsWith("locked:")) {
-            var pack = Packages.ALL.get(s.pack());
+            var pack = Packages.byId(s.pack());
             int i = Integer.parseInt(selected.substring(7));
             if (pack != null && i < pack.skills().size()) {
                 var sk = pack.skills().get(i); var la = Abilities.ALL.get(sk.cast());
