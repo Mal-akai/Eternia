@@ -159,6 +159,8 @@ public final class SmokeClient {
                 String[][] worn = {{"hunter", "-2"}, {"bulette", "2"}};
                 for (String[] g : worn) op(mc, "summon minecraft:armor_stand ~" + g[1] + " 200 ~-3 {ShowArms:1b,equipment:{head:{id:\"eternia:" + g[0] + "_helmet\"},chest:{id:\"eternia:" + g[0] + "_chestplate\"},legs:{id:\"eternia:" + g[0]
                     + "_leggings\"},feet:{id:\"eternia:" + g[0] + "_boots\"},mainhand:{id:\"eternia:" + (g[0].equals("hunter") ? "magisteel" : "orichalcum") + "_sword\"}}}");
+                // Someone wearing Dragonkind wings: the launch test fails if they are not drawn.
+                op(mc, "summon minecraft:mannequin ~3.5 200 ~-3 {NoGravity:1b,Rotation:[180f,0f],equipment:{chest:{id:\"eternia_dragonkind:inferno_wings\"}}}");
             }
             case 60 -> log(mc, "39-hunting-gear");
             case 61 -> {
