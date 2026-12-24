@@ -1,11 +1,1 @@
-{
-  "type": "minecraft:simple_block",
-  "config": {
-    "to_place": {
-      "type": "minecraft:simple_state_provider",
-      "state": {
-        "Name": "eternia:fate_cache"
-      }
-    }
-  }
-}
+{"type":"minecraft:simple_block","to_place":{"type":"minecraft:simple_state_provider","state":{"Name":"eternia:fate_cache"}}}
