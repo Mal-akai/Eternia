@@ -144,6 +144,8 @@
   {
    "id": "eternia_dragonkind:earth_longsword",
    "required": false
-  }
+  },
+  "eternia:magisteel_sword",
+  "eternia:orichalcum_sword"
  ]
 }

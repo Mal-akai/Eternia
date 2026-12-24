@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "T",
+    "F"
+  ],
+  "key": {
+    "S": "eternia:manticore_spine",
+    "T": "minecraft:stick",
+    "F": "minecraft:feather"
+  },
+  "result": {
+    "id": "minecraft:arrow",
+    "count": 8
+  }
+}

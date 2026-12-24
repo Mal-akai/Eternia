@@ -43,6 +43,8 @@
     "minecraft:fire_charge",
     "minecraft:lava_bucket",
     "minecraft:magma_block",
-    "minecraft:magma_cream"
+    "minecraft:magma_cream",
+    "eternia:chimera_horn",
+    "eternia:fire_mote"
   ]
 }

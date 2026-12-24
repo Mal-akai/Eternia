@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "eternia:bulette"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "eternia:bulette"
+      }
+    ]
+  }
+}

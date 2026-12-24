@@ -170,7 +170,7 @@ public final class Rewards {
             .append(Component.literal(s % 7 == 0 ? "" : "  Come back tomorrow for day " + (s + 1) + (dailyTier(s + 1) != t ? " (" + dailyTier(s + 1).title() + ")" : "") + ".").withStyle(ChatFormatting.GRAY)));
     }
 
-    static void give(ServerPlayer p, ItemStack s) { if (!p.getInventory().add(s)) p.spawnAtLocation((ServerLevel) p.level(), s); }
+    public static void give(ServerPlayer p, ItemStack s) { if (!p.getInventory().add(s)) p.spawnAtLocation((ServerLevel) p.level(), s); }
 
     static void broke(BreakBlockEvent e) {
         if (e.getState().is(FATE_CACHE.get()) && e.getPlayer() instanceof ServerPlayer p && e.getLevel() instanceof ServerLevel l)

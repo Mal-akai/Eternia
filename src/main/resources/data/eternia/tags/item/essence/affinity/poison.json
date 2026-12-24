@@ -13,6 +13,9 @@
     "eternia_dragonkind:poison_scale",
     "eternia_dragonkind:poison_wings",
     "minecraft:poisonous_potato",
-    "minecraft:spider_eye"
+    "minecraft:spider_eye",
+    "eternia:basilisk_eye",
+    "eternia:manticore_spine",
+    "eternia:purple_worm_tooth"
   ]
 }

@@ -7,9 +7,9 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:stick",
-     "functions": [
+     "modifier": [
       {
-       "function": "minecraft:set_count",
+       "type": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 1,
@@ -26,9 +26,9 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:moss_block",
-     "functions": [
+     "modifier": [
       {
-       "function": "minecraft:set_count",
+       "type": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 0,
@@ -45,9 +45,9 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:bone_meal",
-     "functions": [
+     "modifier": [
       {
-       "function": "minecraft:set_count",
+       "type": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 0,

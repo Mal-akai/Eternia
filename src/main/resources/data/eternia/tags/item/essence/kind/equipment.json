@@ -181,6 +181,16 @@
     "eternia_dragonkind:withered_sickle",
     "eternia_dragonkind:withered_spear",
     "eternia_dragonkind:withered_talisman",
-    "eternia_dragonkind:withered_wings"
+    "eternia_dragonkind:withered_wings",
+    "eternia:hunter_helmet",
+    "eternia:hunter_chestplate",
+    "eternia:hunter_leggings",
+    "eternia:hunter_boots",
+    "eternia:bulette_helmet",
+    "eternia:bulette_chestplate",
+    "eternia:bulette_leggings",
+    "eternia:bulette_boots",
+    "eternia:magisteel_sword",
+    "eternia:orichalcum_sword"
   ]
 }

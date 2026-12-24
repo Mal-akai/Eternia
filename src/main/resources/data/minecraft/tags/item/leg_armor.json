@@ -72,6 +72,8 @@
   {
    "id": "eternia_dragonkind:earth_heavy_leggings",
    "required": false
-  }
+  },
+  "eternia:hunter_leggings",
+  "eternia:bulette_leggings"
  ]
 }
