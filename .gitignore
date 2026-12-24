@@ -18,3 +18,4 @@ bin/
 Thumbs.db
 # Never commit third-party or unlicensed art dumps
 reference-assets/
+__pycache__/

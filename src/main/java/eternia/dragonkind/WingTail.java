@@ -34,6 +34,9 @@ final class WingTail extends Model<AvatarRenderState> {
     /** Standing: down from the hips, then back and up, so the tip stays clear of the ground. */
     private static final float[] REST = {-52, 6, 9, 12, 13, 12, 10, 8};
 
+    /** Wings wrapped: the tail levels out at the knees and curls around the closed wings. */
+    private static final float[] AROUND = {-46, 20, 20, 6, 0, 0, 0, 0}, CURL = {78, 14, 20, 24, 25, 25, 25, 22};
+
     private final ModelPart[] parts = new ModelPart[BOX.length];
 
     WingTail(ModelPart root) {
@@ -73,9 +76,9 @@ final class WingTail extends Model<AvatarRenderState> {
     }
 
     private void apply(Pose p) {
-        float down = (1 - p.flat) * (1 - p.wrap * .4f);
+        float wrap = p.wrap * (1 - p.flat);
         for (int i = 0; i < parts.length; i++) {
-            float bend = p.seated ? (i == 0 ? -8 : 3) : REST[i] * down + (i == 0 ? -76 * p.flat : 0);
+            float bend = p.seated ? (i == 0 ? -8 : 3) : Mth.lerp(wrap, REST[i], AROUND[i]) * (1 - p.flat) + (i == 0 ? -81 : -1.5f) * p.flat;   // close along the legs, out of the camera's way
             // Running lifts the root and straightens the rest.
             bend += p.lean * (i == 0 ? 24 : -3) * (1 - p.flat);
             // Reared up to stop in the air: the tail swings forward underneath as a rudder.
@@ -84,7 +87,7 @@ final class WingTail extends Model<AvatarRenderState> {
             float idle = Mth.sin(p.time * .055f - i * .5f) * (2 + i * .7f);
             float stride = Mth.sin(p.walkPos * .6662f - i * .45f) * p.walkSpeed * 6;
             parts[i].xRot = bend * Mth.DEG_TO_RAD;
-            parts[i].yRot = (idle + stride + p.sway * (2 + i * .8f) + p.wrap * (i == 0 ? 12 : 22)) * Mth.DEG_TO_RAD;
+            parts[i].yRot = (idle + stride + p.sway * (2 + i * .8f) + wrap * CURL[i]) * Mth.DEG_TO_RAD;
         }
     }
 }

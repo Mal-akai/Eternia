@@ -75,7 +75,7 @@ def tail(name):
     dark, mid, light = ramp(rig, (0, 32, 32, 64), (.1, .5, .93))
     s.scale = [shade(dark, .55), shade(dark, .8), shade(mid, .84), shade(mid, 1), shade(light, 1)]
     hem, web, shine = ramp(rig, (0, 0, 64, 31), (.12, .5, .93))
-    s.skin = [shade(web, .5), shade(web, .74), shade(web, .96), shade(shine, 1.02), shade(shine, 1.12)]
+    s.skin = [shade(web, .66), shade(web, .82), shade(web, .96), shade(shine, 1.02), shade(shine, 1.12)]
 
     # The plate that joins the tail to the wings' spine.
     for face, (fx, fy, fw, fh) in s.faces(0, 20, 7, 6, 2).items():
