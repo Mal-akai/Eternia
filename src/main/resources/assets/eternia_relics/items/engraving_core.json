@@ -1,1 +1,6 @@
-{"model":{"type":"minecraft:model","model":"eternia_relics:item/icons/engraving_core"}}
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "eternia_relics:item/engraving_core"
+  }
+}

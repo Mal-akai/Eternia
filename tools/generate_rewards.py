@@ -111,10 +111,10 @@ json.dump({"model": {"type": "minecraft:model", "model": "eternia:block/fate_cac
 # ---- loot ------------------------------------------------------------------------------------------------------
 def it(name, w=1, lo=1, hi=1, ench=None, named=None):
     e = {"type": "minecraft:item", "name": name, "weight": w}; fn = []
-    if hi > 1 or lo > 1: fn.append({"function": "minecraft:set_count", "count": lo if lo == hi else {"type": "minecraft:uniform", "min": lo, "max": hi}})
-    if ench: fn.append({"function": "minecraft:enchant_with_levels", "levels": {"type": "minecraft:uniform", "min": ench[0], "max": ench[1]}})
-    if named: fn.append({"function": "minecraft:set_name", "name": {"text": named, "italic": False}, "target": "item_name"})
-    if fn: e["functions"] = fn
+    if hi > 1 or lo > 1: fn.append({"type": "minecraft:set_count", "count": lo if lo == hi else {"type": "minecraft:uniform", "min": lo, "max": hi}})
+    if ench: fn.append({"type": "minecraft:enchant_with_levels", "levels": {"type": "minecraft:uniform", "min": ench[0], "max": ench[1]}})
+    if named: fn.append({"type": "minecraft:set_name", "name": {"text": named, "italic": False}, "target": "item_name"})
+    if fn: e["modifier"] = fn
     return e
 def ref(t, w): return {"type": "minecraft:loot_table", "value": t, "weight": w}
 def none(w): return {"type": "minecraft:empty", "weight": w}
@@ -130,7 +130,7 @@ def gear(mat, ench, w=1):
     return out
 basics = [it("minecraft:bread", 6, 2, 5), it("minecraft:arrow", 5, 6, 16), it("minecraft:iron_ingot", 5, 1, 4), it("minecraft:coal", 4, 3, 8),
           it("minecraft:torch", 4, 6, 16), it("minecraft:cooked_beef", 4, 2, 5), it(COIN, 5, 1, 3), it(dust("common"), 4, 1, 3)]
-RELIC_WEAPONS = ["balmung", "durandal", "excalibur", "fragarach", "harpe", "gae_bolg"]
+RELIC_WEAPONS = ["mjolnir", "gungnir", "kusanagi", "ruyi_jingu_bang", "tyrfing", "carnwennan", "houyi_bow", "aegis", "rod_of_asclepius", "xiuhcoatl", "zomorrodnegar", "sharur"]
 tables = {
     'common': [pool((2, 3), basics), pool(1, gear('iron', (1, 8)) + gear('chainmail', (1, 8)) + [none(22)]), pool(1, [it(FATE, 1), none(6)])],
     'uncommon': [pool((3, 4), basics + [it("minecraft:gold_ingot", 4, 1, 3), it("minecraft:emerald", 4, 1, 3), it(dust("uncommon"), 4, 1, 3), it("eternia:magisteel_ingot", 3, 1, 2)]),
@@ -147,7 +147,7 @@ tables = {
     'legendary': [pool((3, 5), [it("minecraft:netherite_ingot", 2), it(dust("legendary"), 5, 1, 3), it("eternia:adamantite_ingot", 4, 1, 2), it(COIN, 4, 16, 32),
                               it("minecraft:enchanted_golden_apple", 2), it("minecraft:totem_of_undying", 3), it("minecraft:elytra", 1)]),
                   pool(2, gear('diamond', (30, 30))),
-                  pool(1, [it(f"eternia_relics:{w}", 1) for w in RELIC_WEAPONS] + [it("eternia:hihiirokane_blade", 2), none(14)]),
+                  pool(1, [it(f"eternia_relics:{w}", 1) for w in RELIC_WEAPONS] + [it("eternia:hihiirokane_blade", 4), none(28)]),
                   pool(1, [it("eternia_dungeons:dungeon_key_epic", 1), none(2)]), pool(1, [ref("eternia:chests/skill_manual_advanced", 1)])],
     'mythic': [pool(1, [it(f"eternia_relics:{w}", 1) for w in RELIC_WEAPONS]), pool(2, gear('netherite', (30, 30))),
                pool((3, 5), [it(dust("mythic"), 5, 1, 3), it("eternia:hihiirokane_ingot", 4, 1, 3), it("minecraft:enchanted_golden_apple", 3, 1, 2), it(COIN, 4, 32, 64), it("minecraft:netherite_ingot", 3)]),

@@ -33,6 +33,7 @@ public final class Smoke {
         // Eternia's custom dimensions make vanilla flag the world as "experimental" and ask once before opening
         // it in singleplayer. Pre-confirm so the automated client can open the test world without a click.
         if (e.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
+        LOG.info("Eternia smoke: {}", eternia.rewards.LootTest.test(e.getServer().overworld()));
         run(e.getServer(), "forceload add ~ ~");
         run(e.getServer(), "summon eternia:rig_test ~ ~1 ~2");
         run(e.getServer(), "summon eternia:graybox_dragon ~6 ~1 ~6");
@@ -144,6 +145,10 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(server.overworld(), player.blockPosition()));
             LOG.info("Eternia smoke: {}", com.eternia.dungeons.DungeonKeyTest.test(player, eternia.sites.Sites.AT[5]));
             LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.test(player));
+            LOG.info("Eternia smoke: {}", eternia.relics.RelicPowers.test(player));
+            var shields = new java.util.ArrayList<net.minecraft.world.item.Item>();
+            for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) if (item instanceof net.minecraft.world.item.ShieldItem) shields.add(item);
+            LOG.info("Eternia smoke: {}", eternia.item.Shields.test(player, shields));
             LOG.info("Eternia smoke: {}", eternia.race.Physiology.test(player));
             LOG.info("Eternia smoke: {}", eternia.race.Wish.test());
             LOG.info("Eternia smoke: {}", eternia.progress.Packages.test(player));

@@ -9,6 +9,27 @@ Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
 - Original model and textures (`tools/generate_half_dragon.py`), drawn to `docs/ART_STYLE.md`.
 - PROVISIONAL: how much shows all the time.
 
+# Shields that block
+
+Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
+
+- **The six dragon shields can be raised again.** Since the move to Minecraft 26.3 right-clicking them did nothing, because the game now needs a blocking component that they lacked. They block like the ordinary shield, and their "On block" effects fire again.
+- **The Aegis blocks through the game's own system:** at once, with magic included, and an axe can't knock it aside.
+- **A raised dragon shield looks raised**, in first and third person.
+- **Test:** the launch test raises every shield in each hand and takes real hits. Front blows and arrows must do nothing, and hits from behind or with the shield lowered must hurt.
+
+# New Sacred Relics: twelve from real-world myth, all-new art
+
+Author: Claude. Direction from GOD/Noxys (24 Dec 2026): a fresh start based on real-world myth, with the old relics destroyed in the lore, and new textures because the old ones looked terrible.
+
+- **Twelve new relics:** Mjölnir, Gungnir, Kusanagi-no-Tsurugi, Ruyi Jingu Bang, Tyrfing, Carnwennan, Yi's Sun-Slaying Bow, Aegis, Rod of Asclepius, Xiuhcoatl, Shamshir-e Zomorrodnegar and Sharur. Each has a passive and one power (sneak + right-click). Details and the lore proposal are in `docs/lore/SACRED_RELICS.md`.
+- **D&D rules:** powers use the relic's own charges, which all return at dawn, and enemies roll a d20 saving throw.
+- **All-new art:** original 32×32 sprites for every relic, the Engraving Core and the Relic Guard, used both in the inventory and in the hand. `tools/generate_sacred_relics.py` draws them.
+- **The six old relics are shattered.** They keep their ids, so none disappear from existing worlds, but they are no longer weapons. Craft one alone to salvage an Engraving Core.
+- **Where to find them:** Mythic and Legendary satchels and the Fate Cache at unchanged odds, or a themed recipe for each.
+- **Test:** the launch test uses every power on a dummy and checks charges, dawn, passives and the shield, and takes screenshots of the relics in hand.
+- **Provisional:** the choice of relics, their powers and all numbers.
+
 # Hunting: monster parts, motes, adventurer gear and the bounty board
 
 Author: Claude. Phase 2 of the progression plan. Full tables: `docs/HUNTING_AND_BOUNTIES.md`.
@@ -60,6 +81,19 @@ Author: Claude. Lore and direction from GOD/Noxys (24 Dec 2026).
   - a demon's doubled mana, and that ghost form blocks physical damage;
   - the Wish pool's odds.
 - PROVISIONAL BALANCE: every number is a first playtest value.
+
+# Loot fix: written amounts, enchantments and scroll skills now apply
+
+Author: Claude.
+
+- Minecraft 26.3 renamed two loot table keys and silently ignores the old ones, so satchels, site chests, Fate Caches and gem-cutting rewards always gave 1 of everything, with nothing enchanted.
+- Now fixed:
+  - satchels and Fate Caches give their written amounts and enchanted gear (the Starter Satchel holds 24 arrows, not 1);
+  - site chests give their written amounts;
+  - skill scrolls found in loot teach their skill instead of being blank;
+  - Legendary Key fragments found in site chests are numbered I, II and III.
+- No loot table was rebalanced. Loot is richer than in recent builds because it now follows its own numbers.
+- CI rolls these tables on a real server and fails if any table uses the old keys again.
 
 # Fate Cache 2.0: high risk, high reward, found in the wild; bundle-style satchels; eggs in creative
 

@@ -1,1 +1,23 @@
-{"itemGroup.eternia_relics.sacred_relics":"Eternia • Sacred Relics","item.eternia_relics.balmung":"Balmung","item.eternia_relics.durandal":"Durandal","item.eternia_relics.excalibur":"Excalibur","item.eternia_relics.fragarach":"Fragarach","item.eternia_relics.harpe":"Harpe","item.eternia_relics.gae_bolg":"Gáe Bolg","item.eternia_relics.engraving_core":"Engraving Core","item.eternia_relics.relic_guard":"Relic Guard"}
+{
+  "itemGroup.eternia_relics.sacred_relics": "Eternia • Sacred Relics",
+  "item.eternia_relics.mjolnir": "Mjölnir",
+  "item.eternia_relics.gungnir": "Gungnir",
+  "item.eternia_relics.kusanagi": "Kusanagi-no-Tsurugi",
+  "item.eternia_relics.ruyi_jingu_bang": "Ruyi Jingu Bang",
+  "item.eternia_relics.tyrfing": "Tyrfing",
+  "item.eternia_relics.carnwennan": "Carnwennan",
+  "item.eternia_relics.houyi_bow": "Yi's Sun-Slaying Bow",
+  "item.eternia_relics.aegis": "Aegis",
+  "item.eternia_relics.rod_of_asclepius": "Rod of Asclepius",
+  "item.eternia_relics.xiuhcoatl": "Xiuhcoatl",
+  "item.eternia_relics.zomorrodnegar": "Shamshir-e Zomorrodnegar",
+  "item.eternia_relics.sharur": "Sharur",
+  "item.eternia_relics.engraving_core": "Engraving Core",
+  "item.eternia_relics.relic_guard": "Relic Guard",
+  "item.eternia_relics.balmung": "Shattered Balmung",
+  "item.eternia_relics.durandal": "Shattered Durandal",
+  "item.eternia_relics.excalibur": "Shattered Excalibur",
+  "item.eternia_relics.fragarach": "Shattered Fragarach",
+  "item.eternia_relics.harpe": "Shattered Harpe",
+  "item.eternia_relics.gae_bolg": "Shattered Gáe Bolg"
+}

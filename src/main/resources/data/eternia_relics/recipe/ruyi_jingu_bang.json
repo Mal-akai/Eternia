@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  H",
+    " X ",
+    "HC "
+  ],
+  "key": {
+    "H": "eternia:hihiirokane_ingot",
+    "X": "minecraft:heart_of_the_sea",
+    "C": "eternia_relics:engraving_core"
+  },
+  "result": {
+    "id": "eternia_relics:ruyi_jingu_bang",
+    "count": 1
+  }
+}
