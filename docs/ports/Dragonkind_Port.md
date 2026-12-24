@@ -29,11 +29,11 @@ Mana now pays for the greatsword casts (was magicule). EP appraisal → `Vitals.
 - Vanilla-style knockback helper (`Kit.knock`), server-side damage helper (`Kit.hurt`).
 
 ## Set aside for now (code kept in history, nothing deleted silently)
-1. **Wing drawing on players**, trail ribbons, ground cracks, Ascension visuals: used the pre-26.3 render API (`WingLayer` render/`WingEffects` render, last full version at commit before "wing drawing set aside"). Flight input, flapping and wing motion still run. To port: `RenderLayer.submit` + an original wing texture.
+1. ~~Wing drawing on players and trail ribbons~~ **Done** (24 Dec 2026): `WingLayer` draws the `WingRig` mesh as a player render layer with `textures/entity/dragon_gear/{affinity}_rig.png`, and `WingEffects` draws the trails. Players and mannequins get the full wings; armour stands and mobs keep the vanilla glider shape. Impact halos, ground cracks and Ascension visuals still wait.
 2. **Dragon breath beam visual** (old GeckoLib bone tracking). Breath damage still works.
 3. **Egg tint colours** and the **dragon shield blocking pose**: now item-model data in 26.3.
 4. **Back slot for wings** (was Curios): wings go in the chest slot until native accessory slots exist.
-5. **Four flight mixins** (`GlideStart`, `GlideTick`, `GlideInput`, `FlightBank`) were never copied into the port; they need re-targeting at 26.3.
+5. ~~Four flight mixins~~ No longer needed: `FlightBank` is done through NeoForge's render state event in `WingLayer`; the three glide hooks only served the back slot (item 4).
 6. **Axe stripping and sickle tilling** (were behaviours of the removed tool classes).
 7. AI reading of players' healer/shield skills waits for the shared ability engine.
 

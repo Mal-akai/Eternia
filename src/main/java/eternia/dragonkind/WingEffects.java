@@ -60,6 +60,58 @@ public final class WingEffects {
         if(!points.isEmpty()&&points.getLast().distanceToSqr(tip)>1296)points.clear();
         points.addLast(tip);while(points.size()>17)points.removeFirst();
     }
-    // Trail ribbons, halos, ground cracks and Ascension visuals were drawn here with the pre-26.3 render API.
-    // Pending port to the 26.3 level render stages; trail points are still captured by tick() above.
+    /** Soft streaks behind the claws in a fast glide. */
+    @SubscribeEvent public static void draw(net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent event){
+        var mc=Minecraft.getInstance();
+        if(states.isEmpty()||mc.level==null)return;
+        Vec3 camera=event.getLevelRenderState().cameraRenderState.pos;
+        for(var entry:states.entrySet()){
+            var player=entry.getKey();var trail=entry.getValue();
+            if(player==null||player.tickCount-trail.sample>1||player.isInvisible()||player.isRemoved()||player.level()!=mc.level||!WingFlap.eligible(player))continue;
+            int color=WingPresentation.color(DragonWings.affinity(player));
+            float intensity=trail.intensity;
+            for(var points:java.util.List.of(trail.left,trail.right)){
+                Vec3[] path=points.toArray(Vec3[]::new);
+                if(path.length<2||intensity<=0)continue;
+                event.getSubmitNodeCollector().submitCustomGeometry(event.getPoseStack(),net.minecraft.client.renderer.rendertype.RenderTypes.lightning(),
+                    (pose,out)->ribbon(path,camera,pose,out,color,intensity));
+            }
+        }
+    }
+    private static void ribbon(Vec3[] path,Vec3 camera,com.mojang.blaze3d.vertex.PoseStack.Pose m,com.mojang.blaze3d.vertex.VertexConsumer out,int color,float intensity){
+        int n=path.length,steps=path[n-1].distanceToSqr(camera)>900?1:3;
+        Vec3 last=path[0].subtract(camera),edge=null;
+        double previous=0;
+        for(int i=0;i<n-1;i++){
+            Vec3 a=path[Math.max(0,i-1)],b=path[i],c=path[i+1],d=path[Math.min(n-1,i+2)];
+            for(int j=1;j<=steps;j++){
+                double u=(double)j/steps,t=(i+u)/(n-1);
+                Vec3 p=j==steps?c.subtract(camera):new Vec3(
+                    FlightPath.curve(a.x,b.x,c.x,d.x,u)-camera.x,
+                    FlightPath.curve(a.y,b.y,c.y,d.y,u)-camera.y,
+                    FlightPath.curve(a.z,b.z,c.z,d.z,u)-camera.z);
+                Vec3 side=p.subtract(last).cross(p);
+                if(side.lengthSqr()<1e-12)continue;
+                Vec3 width=side.normalize().scale((.007+.011*intensity)*(.2+.8*t));
+                if(edge==null)edge=width;
+                if(edge.dot(width)<0)width=width.scale(-1);
+                strip(m,out,last,p,edge.scale(2.75),width.scale(2.75),color,53*intensity,previous,t);
+                strip(m,out,last,p,edge,width,0xf5fbff,168*intensity,previous,t);
+                edge=width;last=p;previous=t;
+            }
+        }
+    }
+    private static void strip(com.mojang.blaze3d.vertex.PoseStack.Pose m,com.mojang.blaze3d.vertex.VertexConsumer out,
+                              Vec3 a,Vec3 b,Vec3 da,Vec3 db,int color,double peak,double start,double end){
+        int prior=(int)(peak*start*start),alpha=(int)(peak*end*end);
+        vertex(m,out,a.subtract(da),color,prior);vertex(m,out,a.add(da),color,prior);
+        vertex(m,out,b.add(db),color,alpha);vertex(m,out,b.subtract(db),color,alpha);
+        // This render type hides back faces, so draw the other side too.
+        vertex(m,out,b.subtract(db),color,alpha);vertex(m,out,b.add(db),color,alpha);
+        vertex(m,out,a.add(da),color,prior);vertex(m,out,a.subtract(da),color,prior);
+    }
+    private static void vertex(com.mojang.blaze3d.vertex.PoseStack.Pose m,com.mojang.blaze3d.vertex.VertexConsumer out,Vec3 v,int color,int alpha){
+        out.addVertex(m,(float)v.x,(float)v.y,(float)v.z).setColor(color>>16&255,color>>8&255,color&255,alpha);
+    }
+    // Halos, ground cracks and Ascension visuals still wait for their 26.3 redraw (docs/ports/Dragonkind_Port.md).
 }

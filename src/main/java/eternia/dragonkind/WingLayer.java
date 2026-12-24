@@ -1,11 +1,28 @@
 package eternia.dragonkind;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.WeakHashMap;
+import net.minecraft.client.entity.ClientAvatarEntity;
+import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.player.*;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.world.entity.Avatar;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import eternia.dragonkind.WingRig.P;
@@ -76,6 +93,85 @@ public final class WingLayer {
             WingEffects.tick(p,motion,new net.minecraft.world.phys.Vec3(dx,dy,dz));
         }
     }
-    // Wing drawing (procedural WingRig mesh, lightning pulse) used the pre-26.3 RenderLayer API. Pending port to
-    // RenderLayer.submit with an original wing texture; see docs/ports/Dragonkind_Port.md. Flight input above is live.
+    /** What the wings look like this frame, worked out while the player's state is read and drawn later. */
+    private record Worn(WingRig.Frame frame,boolean pulse,@org.jspecify.annotations.Nullable AbstractClientPlayer player) {}
+    private static final ContextKey<Worn> WORN=new ContextKey<>(Identifier.fromNamespaceAndPath(Dragonkind.ID,"worn_wings"));
+    /** Fully folded, for wearers that are not players (mannequins). */
+    private static final WingRig.Motion FOLDED=new WingRig.Motion();
+
+    @SubscribeEvent public static void modifiers(RegisterRenderStateModifiersEvent event){
+        event.registerAvatarEntityModifier(new AvatarRenderStateModifier(){
+            @Override public <T extends Avatar & ClientAvatarEntity> void accept(T avatar,AvatarRenderState state){extract(avatar,state);}
+        });
+    }
+    private static void extract(Avatar avatar,AvatarRenderState state){
+        state.setRenderData(WORN,null);
+        if(!(avatar.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof DragonWings wings))return;
+        // Our own wings replace the vanilla glider shape, and a cape would cut through them.
+        state.chestEquipment=ItemStack.EMPTY;
+        state.showCape=false;
+        if(state.isInvisible||state.isSpectator)return;
+        var player=avatar instanceof AbstractClientPlayer p?p:null;
+        var motion=player==null?FOLDED:STATES.getOrDefault(player,FOLDED);
+        if(motion==FOLDED)FOLDED.affinity=wings.affinity;
+        boolean pulse=false;
+        if(player!=null){
+            var attr=player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
+            pulse=wings.affinity.equals("lightning")&&attr!=null&&attr.hasModifier(WingAbilities.POSE);
+            // Lean into turns and rear up when air braking.
+            if(state.isFallFlying&&!state.isAutoSpinAttack&&FlightView.banking(player)){
+                state.shouldApplyFlyingYRot=true;
+                state.flyingYRot=(float)Math.toRadians(FlightView.bank(player,state.partialTick));
+                state.xRot=FlightView.pitch(state.xRot,player,state.partialTick);
+            }
+        }
+        state.setRenderData(WORN,new Worn(motion.frame(state.partialTick,state.ageInTicks),pulse,player));
+    }
+
+    @SubscribeEvent public static void attach(EntityRenderersEvent.AddLayers event){
+        for(var skin:event.getSkins()){
+            var player=event.getPlayerRenderer(skin);
+            if(player!=null)player.addLayer(new Drawn(player));
+            var mannequin=event.getMannequinRenderer(skin);
+            if(mannequin!=null)mannequin.addLayer(new Drawn(mannequin));
+        }
+    }
+
+    private static final class Drawn extends RenderLayer<AvatarRenderState,PlayerModel> {
+        private static boolean reported;
+        Drawn(RenderLayerParent<AvatarRenderState,PlayerModel> parent){super(parent);}
+        @Override public void submit(PoseStack pose,SubmitNodeCollector out,int light,AvatarRenderState state,float yRot,float xRot){
+            Worn worn=state.getRenderData(WORN);
+            if(worn==null)return;
+            pose.pushPose();
+            getParentModel().body.translateAndRotate(pose);
+            var texture=Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/entity/dragon_gear/"+worn.frame().affinity()+"_rig.png");
+            int overlay=LivingEntityRenderer.getOverlayCoords(state,0);
+            // entityCutout draws both sides of every face, so the membranes show from below too.
+            out.submitCustomGeometry(pose,RenderTypes.entityCutout(texture),(at,buffer)->WingRig.build(new Surface(at,buffer,light,overlay),worn.frame()));
+            if(worn.pulse())out.submitCustomGeometry(pose,RenderTypes.lightning(),(at,buffer)->WingRig.Motion.spark((a,b,c,d,u,v,w,h)->{
+                for(int side=-1;side<=1;side+=2)for(P p:new P[]{a,b,c,d})
+                    buffer.addVertex(at,(float)(side*p.x()/16),(float)(p.y()/16),(float)(p.z()/16)).setColor(255,229,91,195);
+            },worn.frame()));
+            if(worn.player()!=null)WingEffects.capture(worn.player(),pose.last().pose(),worn.frame().end());
+            pose.popPose();
+            if(eternia.dev.Smoke.ACTIVE&&!reported){
+                reported=true;
+                eternia.dev.Smoke.LOG.info("Eternia smoke: drew worn wings {}",texture);
+            }
+        }
+    }
+
+    private record Surface(PoseStack.Pose pose,VertexConsumer out,int light,int overlay) implements WingRig.Sink {
+        private void emit(P p,int side,P n,int u,int v){
+            out.addVertex(pose,(float)(side*p.x()/16),(float)(p.y()/16),(float)(p.z()/16))
+                .setColor(-1).setUv(u/64f,v/64f).setOverlay(overlay)
+                .setLight(light).setNormal(pose,(float)(n.x()*side),(float)n.y(),(float)n.z());
+        }
+        @Override public void quad(P a,P b,P c,P d,int u,int v,int w,int h){
+            P n=c.sub(a).cross(d.sub(b)).unit();
+            emit(a,1,n,u,v);emit(b,1,n,u+w,v);emit(c,1,n,u+w,v+h);emit(d,1,n,u,v+h);
+            emit(d,-1,n,u,v+h);emit(c,-1,n,u+w,v+h);emit(b,-1,n,u+w,v);emit(a,-1,n,u,v);
+        }
+    }
 }

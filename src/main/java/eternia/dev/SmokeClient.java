@@ -15,7 +15,7 @@ import org.slf4j.LoggerFactory;
  */
 public final class SmokeClient {
     private SmokeClient() {}
-    private static final Logger LOG = LoggerFactory.getLogger("EterniaSmoke");
+    static final Logger LOG = LoggerFactory.getLogger("EterniaSmoke");
     private static int ticks = -1, step;
     private static final int SCALE = 2, GW = 427, GH = 240;
 
@@ -56,6 +56,7 @@ public final class SmokeClient {
     public static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
+        if (WingShots.ACTIVE) { WingShots.tick(mc); return; }
         if (ticks < 0) { ticks = 0; LOG.info("Eternia smoke: key codes J={} K={} R={} mouse left={} right={}  character key bound to {}", InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_R, InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT,
             keyName("key.eternia.character")); }
         if (++ticks < 700 || ticks % 50 != 0) return;
