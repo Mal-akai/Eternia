@@ -224,6 +224,7 @@ public final class SitePiece extends StructurePiece {
         }
         Direction back = door.getOpposite();
         b.chest(ox + back.getStepX() * 4, oy, oz + back.getStepZ() * 4, door, "den");
+        if (b.rng.nextInt(3) == 0) b.set(ox + back.getClockWise().getStepX() * 4, oy, oz + back.getClockWise().getStepZ() * 4, eternia.rewards.Rewards.FATE_CACHE.get().defaultBlockState());
         b.creature(residents[0], ox, oy, oz);
         b.creature(residents[1], ox + 3, oy, oz - 2);
         b.creature(residents[2], ox - 3, oy, oz + 2);
@@ -370,6 +371,7 @@ public final class SitePiece extends StructurePiece {
         b.chest(ox - 2, oy + 11, oz - 2, Direction.SOUTH, "tower");
         b.chest(ox - 2, oy + 1, oz + 2, Direction.EAST, "tower");
         b.spawner(ox - 1, oy + 6, oz, EntityTypes.SKELETON);
+        if (b.rng.nextBoolean()) b.set(ox + 1, oy + 1, oz - 1, eternia.rewards.Rewards.FATE_CACHE.get().defaultBlockState());
         b.set(ox, oy + 1, oz, Blocks.COBWEB.defaultBlockState());
     }
 

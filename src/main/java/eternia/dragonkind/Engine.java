@@ -59,7 +59,7 @@ final class Engine {
             .displayItems((params,out)->{
                 for(String affinity:TYPES) materials.forEach(m->{var item=m.get();String path=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath();if(path.startsWith(affinity+"_"))out.accept(item);});
                 relics.forEach(relic->out.accept(relic.get()));
-                if(params.hasPermissions()) eggs.values().forEach(e->out.accept(e.get()));
+                eggs.values().forEach(e->out.accept(e.get()));
             }).build());
         ITEMS.register(bus); TABS.register(bus);
         NeoForge.EVENT_BUS.addListener(Engine::start);

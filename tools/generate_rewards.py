@@ -24,32 +24,42 @@ def save(img, path): img.save(path)
 def shade(c, k): return tuple(max(0, min(255, int(v * k))) for v in c)
 
 def satchel(col, starter=False):
-    """A round drawstring sack, cloth tinted by rarity, with a gold clasp."""
+    """Minecraft's bundle shape: a leather sack with a rolled rim and a tie, cloth and ribbon dyed by rarity."""
     im = Image.new('RGBA', (16, 16), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    body = shade(col, .78) if not starter else (150, 110, 70)
-    dark, light = shade(body, .55), shade(body, 1.25)
-    d.ellipse([2, 5, 13, 15], fill=body, outline=dark)          # bulging sack
-    d.polygon([(5, 6), (10, 6), (9, 3), (6, 3)], fill=body, outline=dark)  # gathered neck
-    d.line([(4, 5), (11, 5)], fill=(90, 60, 30))                 # drawstring
-    d.point((12, 4), fill=(90, 60, 30)); d.point((13, 3), fill=(90, 60, 30))
-    d.arc([4, 7, 9, 12], 180, 270, fill=light)                    # highlight
-    d.rectangle([7, 9, 9, 11], fill=(240, 200, 70), outline=(150, 100, 20))  # clasp
-    if starter: d.line([(3, 13), (12, 13)], fill=(60, 140, 255))
+    cloth = shade(col, .8) if not starter else (139, 94, 60)
+    dark, light = shade(cloth, .55), shade(cloth, 1.2)
+    rim, rimd = (189, 132, 82), (120, 78, 44)
+    d.polygon([(3, 7), (12, 7), (14, 10), (14, 13), (12, 15), (3, 15), (1, 13), (1, 10)], fill=cloth, outline=dark)   # body
+    d.line([(3, 9), (3, 13)], fill=light); d.line([(4, 8), (6, 8)], fill=light)                                     # shine
+    d.rectangle([4, 5, 11, 7], fill=rim, outline=rimd)                                                                # rolled rim
+    d.line([(5, 4), (10, 4)], fill=rimd); d.point((7, 3), fill=rimd); d.point((8, 3), fill=rimd)                       # gathered top
+    ribbon = col if not starter else (60, 140, 255)
+    d.line([(4, 7), (11, 7)], fill=ribbon)                                                                            # ribbon band
+    d.point((12, 8), fill=ribbon); d.point((13, 9), fill=ribbon); d.point((12, 9), fill=shade(ribbon, .7))             # ribbon tail
+    d.rectangle([7, 10, 8, 11], fill=(250, 214, 92))                                                                  # clasp
     return im
 
 for t in TIERS:
     save(satchel(TIER_COL[t]), A + f'textures/item/rewards/{t}_satchel.png')
 save(satchel((240, 230, 200), True), A + 'textures/item/rewards/starter_satchel.png')
 
-# Fate Cache: a dark carved cube with a gold frame and a glowing star-eye rune.
-im = Image.new('RGBA', (16, 16), (34, 22, 52, 255)); d = ImageDraw.Draw(im)
+# Fate Cache: an ancient weathered stone, cracked and mossy, with faint gold veins glowing from inside.
+import random
+rng = random.Random(7)
+im = Image.new('RGBA', (16, 16)); px = im.load()
 for x in range(16):
     for y in range(16):
-        if (x * 7 + y * 13) % 11 == 0: im.putpixel((x, y), (48, 32, 70, 255))
-d.rectangle([0, 0, 15, 15], outline=(205, 160, 50)); d.rectangle([1, 1, 14, 14], outline=(120, 85, 30))
-for p in [(7, 3), (8, 3), (7, 12), (8, 12), (3, 7), (3, 8), (12, 7), (12, 8)]: im.putpixel(p, (255, 220, 120, 255))
-d.ellipse([5, 5, 10, 10], fill=(255, 205, 80), outline=(150, 100, 20)); d.rectangle([7, 7, 8, 8], fill=(80, 20, 120))
-for p in [(4, 4), (11, 4), (4, 11), (11, 11)]: im.putpixel(p, (200, 140, 255, 255))
+        v = 112 + rng.randint(-14, 14) + (8 if (x * 3 + y * 5) % 7 == 0 else 0)
+        px[x, y] = (v, v - 2, v - 6, 255)
+for x, y in [(1, 2), (2, 2), (2, 3), (3, 3), (12, 1), (13, 1), (13, 2), (10, 12), (11, 12), (11, 13), (4, 13), (5, 14)]:
+    px[x, y] = (70, 68, 64, 255)                                                        # cracks
+for x in range(16):
+    for y in range(4):
+        if rng.random() < (0.75 - y * 0.2): px[x, y] = (68 + rng.randint(-8, 8), 112 + rng.randint(-10, 10), 52, 255)   # moss on top
+for x, y in [(0, 9), (1, 10), (0, 11), (15, 6), (14, 7)]: px[x, y] = (72, 118, 56, 255)
+vein = [(6, 6), (7, 7), (8, 7), (9, 8), (8, 9), (7, 10), (6, 10), (9, 6), (10, 5)]
+for x, y in vein: px[x, y] = (236, 182, 70, 255)
+for x, y in [(7, 8), (8, 8)]: px[x, y] = (255, 236, 150, 255)
 save(im, A + 'textures/block/fate_cache.png')
 
 def relic(form, light, dark):
@@ -152,6 +162,11 @@ tables = {
 for name, pools in tables.items():
     path = 'satchels/' + name
     json.dump(table(pools), open(D + f'loot_table/{path}.json', 'w'), indent=2)
-json.dump(table([pool((3, 6), basics + [it("minecraft:diamond", 2), it("minecraft:gold_ingot", 4, 2, 5), it("minecraft:emerald", 4, 2, 5), it(dust("uncommon"), 3, 1, 3), it(COIN, 4, 3, 8)])]), open(D + 'loot_table/fate/burst.json', 'w'), indent=2)
-json.dump(table([pool(1, gear('diamond', (10, 20)) + gear('iron', (15, 30)))]), open(D + 'loot_table/fate/gear.json', 'w'), indent=2)
+for old in ('burst', 'gear'):
+    if os.path.exists(D + f'loot_table/fate/{old}.json'): os.remove(D + f'loot_table/fate/{old}.json')
+armor = [it(f"minecraft:diamond_{p}", 1, ench=(30, 30)) for p in ['helmet', 'chestplate', 'leggings', 'boots']]
+json.dump(table([pool(1, [a]) for a in armor] + [pool(1, [it("minecraft:diamond_sword", 1, ench=(30, 30)), it("minecraft:netherite_sword", 1, ench=(30, 30)), it("minecraft:bow", 1, ench=(30, 30))])]), open(D + 'loot_table/fate/god_gear.json', 'w'), indent=2)
+json.dump(table([pool((4, 6), [it("minecraft:diamond", 4, 1, 3), it("minecraft:emerald", 5, 2, 6), it("minecraft:gold_ingot", 5, 2, 6), it(COIN, 5, 2, 8),
+                                it("minecraft:golden_apple", 2), it(dust("rare"), 3, 1, 2), it("eternia:rare_satchel", 1), it("minecraft:experience_bottle", 3, 2, 5)])]), open(D + 'loot_table/fate/geyser.json', 'w'), indent=2)
+json.dump(table([pool(1, [it(f"eternia_relics:{w}", 1) for w in RELIC_WEAPONS])]), open(D + 'loot_table/fate/relic.json', 'w'), indent=2)
 print('ok')

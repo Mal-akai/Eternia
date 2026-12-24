@@ -1,3 +1,37 @@
+# Fate Cache 2.0: high risk, high reward, found in the wild; bundle-style satchels; eggs in creative
+
+Author: Claude. Asked for by GOD/Noxys.
+
+- **The Fate Cache is now truly high risk, high reward:** about 41% jackpot, 35% doom and 24% pranks. Every result flashes JACKPOT, DOOM or PRANKED on screen.
+  - **Jackpots:**
+    - a Mythic Satchel (announced to the server);
+    - a Legendary Satchel, or two Epic Satchels;
+    - a full set of level-30 enchanted diamond armour and a weapon;
+    - a five-wave treasure geyser;
+    - a flood of XP;
+    - a Sacred Relic (announced);
+    - near-immortality: a totem, two enchanted golden apples, Resistance III and Strength II for a minute.
+  - **Doom:**
+    - **launched to the moon**, where half the time fate hands you a water bucket on the way up and half the time it forgot your parachute;
+    - an Eternia beast rises to hunt you (owlbear, manticore, troll, basilisk, chimera and others);
+    - **a Warden wakes** in the darkness;
+    - a creeper ring, an anvil storm, a raiding party with a ravager;
+    - four hissing blasts that hurt but never break blocks;
+    - a curse of wither, blindness, slowness and hunger.
+  - **Pranks:**
+    - shrunk to a quarter size, or grown huge, for a minute;
+    - swapped places with a random mob;
+    - a fake **"You died!"** screen, then "...just kidding" and a cake;
+    - a shuffled inventory;
+    - teleported up to 400 blocks away, always onto safe ground;
+    - raining chickens, angry bees, a field of pink sheep.
+- **It looks natural now:** an ancient, cracked, mossy stone with faint gold veins, instead of a crafted-looking cube.
+- **It spawns naturally:** half-buried in the ground across the overworld (about 1 in 36 chunks), on cave floors, and sometimes inside dens and watchtowers.
+- **Satchels were redrawn on Minecraft's bundle shape:** a leather sack with a rolled rim, cloth and ribbon dyed by rarity, and a gold clasp.
+- **Eggs are easy to find:**
+  - the 70 creature spawn eggs have a new **Eternia • Creatures** creative tab (before, they could only be reached with /give);
+  - the Dragonkind tab now shows its dragon eggs without the "Operator Items" setting.
+
 # Rewards: loot satchels, Fate Caches, starter satchel, daily streak, monster drops, 50 reward relics
 
 Author: Claude. Asked for by Noxys: something fun to do almost immediately after joining.

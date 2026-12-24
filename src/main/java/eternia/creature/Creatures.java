@@ -20,6 +20,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class Creatures {
     public static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities("eternia");
     static final DeferredRegister.Items EGGS = DeferredRegister.createItems("eternia");
+    static final DeferredRegister<net.minecraft.world.item.CreativeModeTab> TABS = DeferredRegister.create(net.minecraft.core.registries.Registries.CREATIVE_MODE_TAB, "eternia");
+    static final java.util.List<net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item>> EGG_ITEMS = new java.util.ArrayList<>();
 
     public static final DeferredHolder<EntityType<?>, EntityType<RigTest>> RIG_TEST =
         ENTITIES.registerEntityType("rig_test", RigTest::new, MobCategory.CREATURE, b -> b.sized(1.0f, 1.4f));
@@ -37,13 +39,18 @@ public final class Creatures {
                 return b;
             });
             BEASTS.put(d.id(), holder);
-            EGGS.registerItem(d.id() + "_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(holder.get())));
+            EGG_ITEMS.add(EGGS.registerItem(d.id() + "_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(holder.get()))));
         }
     }
 
     public Creatures(IEventBus bus) {
         ENTITIES.register(bus);
         EGGS.register(bus);
+        TABS.register("creatures", () -> net.minecraft.world.item.CreativeModeTab.builder()
+            .title(net.minecraft.network.chat.Component.literal("Eternia • Creatures"))
+            .icon(() -> new net.minecraft.world.item.ItemStack(EGG_ITEMS.get(0).get()))
+            .displayItems((params, out) -> EGG_ITEMS.forEach(e -> out.accept(e.get()))).build());
+        TABS.register(bus);
         eternia.vfx.SpellFx.register(bus);
         bus.addListener(Creatures::attributes);
         bus.addListener(Creatures::placements);

@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "eternia_relics:balmung",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia_relics:durandal",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia_relics:excalibur",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia_relics:fragarach",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia_relics:harpe",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia_relics:gae_bolg",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}
