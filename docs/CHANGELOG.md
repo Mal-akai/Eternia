@@ -21,6 +21,18 @@ Author: Claude. Direction from GOD/Noxys (23 and 24 Dec 2026). Modelled on the i
 - Testing in game (operators): `/skilltree mastery <skill> <0-100>`.
 - PROVISIONAL BALANCE: every number, and which few skills evolve, is a first playtest value.
 
+# Hunting: monster parts, motes, adventurer gear and the bounty board
+
+Author: Claude. Phase 2 of the progression plan. Full tables: `docs/HUNTING_AND_BOUNTIES.md`.
+
+- **Monster parts and motes:** 17 parts (Owlbear Hide, Bulette Plate, Troll Blood and others) and 8 elemental motes drop from Eternia creatures killed by a player. Tooltips say which creatures carry each one.
+- **Adventurer gear:** Hunter's armour, Landshark armour, a Magisteel Sword, an Orichalcum Sword, a Troll's-Blood Draught and a Stoneward Tonic.
+- **Metal chain:** Magisteel, Pure Magisteel, Orichalcum and Adamantite each gain a second recipe that uses hunting spoils.
+- **Bounty board:** four goals per player per Minecraft day, each paying a satchel. Craft one, or find one in a ruined watchtower.
+- **Fix, creature drops:** creature loot tables used a key that Minecraft 26.3 ignores, so every drop was always exactly 1. They now give the amounts they were written with.
+- CI checks every part drop, crafts every new recipe, and plays a hunt and a delivery from accepting to payment.
+- PROVISIONAL NAMES for Aristotle, and PROVISIONAL BALANCE throughout.
+
 # Half-blood physiology: Dragon and Demon Physiology, Humanity's Wish; dragon lore
 
 Author: Claude. Lore and direction from GOD/Noxys (24 Dec 2026).
@@ -60,6 +72,19 @@ Author: Claude. Lore and direction from GOD/Noxys (24 Dec 2026).
   - a demon's doubled mana, and that ghost form blocks physical damage;
   - the Wish pool's odds.
 - PROVISIONAL BALANCE: every number is a first playtest value.
+
+# Loot fix: written amounts, enchantments and scroll skills now apply
+
+Author: Claude.
+
+- Minecraft 26.3 renamed two loot table keys and silently ignores the old ones, so satchels, site chests, Fate Caches and gem-cutting rewards always gave 1 of everything, with nothing enchanted.
+- Now fixed:
+  - satchels and Fate Caches give their written amounts and enchanted gear (the Starter Satchel holds 24 arrows, not 1);
+  - site chests give their written amounts;
+  - skill scrolls found in loot teach their skill instead of being blank;
+  - Legendary Key fragments found in site chests are numbered I, II and III.
+- No loot table was rebalanced. Loot is richer than in recent builds because it now follows its own numbers.
+- CI rolls these tables on a real server and fails if any table uses the old keys again.
 
 # Fate Cache 2.0: high risk, high reward, found in the wild; bundle-style satchels; eggs in creative
 

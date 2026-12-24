@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PAP",
+    "S S"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "A": "minecraft:paper",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:bounty_board",
+    "count": 1
+  }
+}

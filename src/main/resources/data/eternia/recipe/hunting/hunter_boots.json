@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FMF",
+    "H H"
+  ],
+  "key": {
+    "H": "#eternia:hides",
+    "M": "eternia:magisteel_ingot",
+    "F": "eternia:griffon_feather"
+  },
+  "result": {
+    "id": "eternia:hunter_boots",
+    "count": 1
+  }
+}

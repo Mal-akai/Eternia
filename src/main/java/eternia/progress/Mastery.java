@@ -208,6 +208,20 @@ public final class Mastery {
 
     /** Masters each skill of every chain in turn: it must become the next, take over its key and hit harder than before. */
     private static String chain(ServerPlayer p, List<String> bad) {
+        // High above the ground and facing straight ahead, so that no block stands between the player and the target.
+        var place = p.position();
+        float pitch = p.getXRot();
+        p.setPos(place.x, p.level().getMaxY() - 16, place.z);
+        p.setXRot(0);
+        try {
+            return playChain(p, bad);
+        } finally {
+            p.setPos(place.x, place.y, place.z);
+            p.setXRot(pitch);
+        }
+    }
+
+    private static String playChain(ServerPlayer p, List<String> bad) {
         var out = new ArrayList<String>();
         for (String first : EVOLVES.keySet()) {
             if (previous(first) != null) continue;

@@ -86,6 +86,8 @@
     {
       "id": "eternia:hihiirokane_blade",
       "required": false
-    }
+    },
+    "eternia:magisteel_sword",
+    "eternia:orichalcum_sword"
   ]
 }

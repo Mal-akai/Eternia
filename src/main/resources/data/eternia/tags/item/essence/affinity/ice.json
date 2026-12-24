@@ -42,6 +42,7 @@
     "minecraft:packed_ice",
     "minecraft:powder_snow_bucket",
     "minecraft:snow_block",
-    "minecraft:snowball"
+    "minecraft:snowball",
+    "eternia:ice_mote"
   ]
 }

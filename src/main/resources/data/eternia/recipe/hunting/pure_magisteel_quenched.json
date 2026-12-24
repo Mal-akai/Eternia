@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " Q ",
+    "MGM",
+    " Q "
+  ],
+  "key": {
+    "Q": "#eternia:quenching",
+    "M": "eternia:magisteel_ingot",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:pure_magisteel_ingot",
+    "count": 1
+  }
+}

@@ -5,6 +5,8 @@
     "minecraft:cooked_beef",
     "minecraft:lingering_potion",
     "minecraft:potion",
-    "minecraft:splash_potion"
+    "minecraft:splash_potion",
+    "eternia:troll_draught",
+    "eternia:stoneward_tonic"
   ]
 }

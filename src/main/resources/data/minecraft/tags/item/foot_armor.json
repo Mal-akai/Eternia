@@ -72,6 +72,8 @@
   {
    "id": "eternia_dragonkind:earth_heavy_boots",
    "required": false
-  }
+  },
+  "eternia:hunter_boots",
+  "eternia:bulette_boots"
  ]
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HMH",
+    "L L"
+  ],
+  "key": {
+    "H": "#eternia:hides",
+    "M": "eternia:magisteel_ingot",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:hunter_helmet",
+    "count": 1
+  }
+}

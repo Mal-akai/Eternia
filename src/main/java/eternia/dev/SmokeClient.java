@@ -151,7 +151,23 @@ public final class SmokeClient {
             case 56 -> log(mc, "37-site-camp");
             case 57 -> site(mc, 3, 16, 12);
             case 58 -> log(mc, "38-site-tower");
+            // Hunting: the gear worn, then a bounty accepted through the real board and screen.
             case 59 -> {
+                op(mc, "gamemode creative"); op(mc, "tp @s ~ 200 ~ 180 10"); op(mc, "fill ~-4 199 ~-6 ~4 199 ~4 minecraft:smooth_stone");
+                op(mc, "setblock ~ 200 ~-2 eternia:bounty_board[facing=south]");
+                String[][] worn = {{"hunter", "-2"}, {"bulette", "2"}};
+                for (String[] g : worn) op(mc, "summon minecraft:armor_stand ~" + g[1] + " 200 ~-3 {ShowArms:1b,equipment:{head:{id:\"eternia:" + g[0] + "_helmet\"},chest:{id:\"eternia:" + g[0] + "_chestplate\"},legs:{id:\"eternia:" + g[0]
+                    + "_leggings\"},feet:{id:\"eternia:" + g[0] + "_boots\"},mainhand:{id:\"eternia:" + (g[0].equals("hunter") ? "magisteel" : "orichalcum") + "_sword\"}}}");
+            }
+            case 60 -> log(mc, "39-hunting-gear");
+            case 61 -> {
+                var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(mc.player.blockPosition().north(2)), net.minecraft.core.Direction.SOUTH, mc.player.blockPosition().north(2), false);
+                mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+            }
+            case 62 -> { log(mc, "40-bounty-board"); click(mc, eternia.hunt.Hunts.TEST_BUTTON[0], eternia.hunt.Hunts.TEST_BUTTON[1]); }
+            case 63 -> { log(mc, "41-bounty-accepted"); LOG.info("Eternia smoke: bounty board first notice accepted={}", eternia.hunt.Hunts.TEST_BUTTON[2] == 1); }
+            case 64 -> {
+                key(mc, InputConstants.KEY_ESCAPE);
                 if (mc.level != null && mc.player != null) {
                     int saved = eternia.world.SeasonClock.clientSeason; float sp = eternia.world.SeasonClock.clientProgress;
                     eternia.world.SeasonClock.clientProgress = .5f;

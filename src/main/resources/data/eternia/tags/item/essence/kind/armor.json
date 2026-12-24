@@ -107,6 +107,14 @@
     "eternia_dragonkind:withered_light_helmet",
     "eternia_dragonkind:withered_light_leggings",
     "eternia_dragonkind:withered_shield",
-    "eternia_dragonkind:withered_wings"
+    "eternia_dragonkind:withered_wings",
+    "eternia:hunter_helmet",
+    "eternia:hunter_chestplate",
+    "eternia:hunter_leggings",
+    "eternia:hunter_boots",
+    "eternia:bulette_helmet",
+    "eternia:bulette_chestplate",
+    "eternia:bulette_leggings",
+    "eternia:bulette_boots"
   ]
 }

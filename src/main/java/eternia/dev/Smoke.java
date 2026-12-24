@@ -33,12 +33,14 @@ public final class Smoke {
         // Eternia's custom dimensions make vanilla flag the world as "experimental" and ask once before opening
         // it in singleplayer. Pre-confirm so the automated client can open the test world without a click.
         if (e.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
+        LOG.info("Eternia smoke: {}", eternia.rewards.LootTest.test(e.getServer().overworld()));
         run(e.getServer(), "forceload add ~ ~");
         run(e.getServer(), "summon eternia:rig_test ~ ~1 ~2");
         run(e.getServer(), "summon eternia:graybox_dragon ~6 ~1 ~6");
         // A live Dragonkind dragon with its full AI, so its server logic runs during the test.
         run(e.getServer(), "summon eternia_dragonkind:inferno_dragon ~-12 ~2 ~-12");
         run(e.getServer(), "save-all flush");
+        LOG.info("Eternia smoke: {}", eternia.hunt.HuntTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: summoned rig_test at spawn");
     }
 

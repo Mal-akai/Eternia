@@ -20,7 +20,9 @@ check_crash() {
 timeout --signal=TERM 420 ./gradlew runServer -Psmoke --no-daemon > smoke-server.log 2>&1
 echo "--- server (exit $?; 124 = still running at the deadline, as intended)"; show smoke-server.log
 check_crash smoke-server.log
+grep -q "Eternia smoke: loot OK" smoke-server.log || fail "loot tables: $(grep -o "loot FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Done (" smoke-server.log || fail "server did not finish starting" smoke-server.log
+grep -q "Eternia smoke: hunts OK" smoke-server.log || fail "monster parts, recipes or bounties failed: $(grep -o "hunts FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: summoned rig_test" smoke-server.log || fail "Rig Test was not summoned" smoke-server.log
 [ "$side" = server ] && { echo "SMOKE server OK"; exit 0; }
 
@@ -56,5 +58,6 @@ grep -q "\-atlas" smoke-client.log || fail "client never loaded textures (graphi
 grep -q "Eternia smoke: mastery ok" smoke-client.log || fail "skill mastery test failed" smoke-client.log
 grep -q "Eternia smoke: drew eternia:textures/entity/rig_test" smoke-client.log || fail "model renderer never drew the Rig Test creature" smoke-client.log
 grep -q "Eternia smoke: drew eternia:textures/entity/graybox_dragon" smoke-client.log || fail "model renderer never drew the placeholder dragon" smoke-client.log
+grep -q "Eternia smoke: bounty board first notice accepted=true" smoke-client.log || fail "a bounty could not be accepted on the board screen" smoke-client.log
 [ "$code" -eq 124 ] || fail "client exited early" smoke-client.log
 echo "SMOKE client OK"

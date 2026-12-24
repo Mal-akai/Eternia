@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "eternia:fire_mote",
+    "eternia:water_mote",
+    "eternia:earth_mote",
+    "eternia:air_mote",
+    "eternia:ice_mote",
+    "eternia:lightning_mote",
+    "eternia:light_mote",
+    "eternia:darkness_mote"
+  ]
+}
