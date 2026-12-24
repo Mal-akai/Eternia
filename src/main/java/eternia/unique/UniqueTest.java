@@ -83,7 +83,7 @@ public final class UniqueTest {
         WRONG.clear(); checks = 0; p = player; l = player.level();
         // A Word's element can make its owner immune to a hit, so every run uses the same Word.
         String word = eternia.artisans.PlayerWord.key(p);
-        eternia.artisans.PlayerWord.become(p, "REFLECT");
+        eternia.artisans.PlayerWord.become(p, "PUSH");
         var journal = PlayerPoints.journal(p); var before = journal.copy();
         var keys = p.getData(Progress.SLOTTED);
         var mode = p.gameMode.getGameModeForPlayer();
@@ -136,7 +136,7 @@ public final class UniqueTest {
             Progress.smokePress(p, id + "_1"); p.setGameMode(GameType.SURVIVAL);
             return up && !cow.hasEffect(Status.WEIGHTLESS) && !p.hasEffect(Status.BURDENED); });
         check("held too long, the weight drops on you", () -> { mob(EntityTypes.COW, 0, 3); cast(id, 1); later(400); Weight.tick(p); return p.getHealth() < p.getMaxHealth() && !Weight.holding(p, Weight.Kind.FLOAT); });
-        check("a weightless creature can't be lifted", () -> { mob(EntityTypes.VEX, 0, 3); return refused(id, 1); });
+        check("a weightless creature can't be lifted", () -> { mob(EntityTypes.VEX, 0, 3).snapTo(home.x, home.y + 1.2, home.z + 3, 180, 0); return refused(id, 1); });
         check("a golem's weight hurts more than your own", () -> {
             var a = mob(EntityTypes.HUSK, 0, 3); a.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100); a.setHealth(100);
             cast(id, 2); float light = 100 - a.getHealth(); a.setHealth(100); a.damageCooldownTime = 0;
@@ -177,7 +177,7 @@ public final class UniqueTest {
             var cow = mob(EntityTypes.COW, 0, 3); var h = mob(EntityTypes.HUSK, 3, 3); h.setTarget(p);
             boolean in = cast(id, 4) && p.getVehicle() == cow && Shade.hidden(p) && h.getTarget() == null; h.setTarget(p); boolean unseen = h.getTarget() == null;
             return in && unseen && Uniques.again(p, id + "_4") && p.getVehicle() == null && !Shade.hidden(p); });
-        check("light throws you out of the shadow", () -> { mob(EntityTypes.COW, 0, 3); cast(id, 4); brightness = 15; Shade.tick(l.getServer()); return !Shade.hidden(p) && !p.isPassenger() && refused(id, 4); });
+        check("light throws you out of the shadow", () -> { mob(EntityTypes.COW, 0, 3); cast(id, 4); brightness = 15; Shade.tick(l.getServer()); boolean out = !Shade.hidden(p) && !p.isPassenger(); p.teleportTo(l, home.x, home.y, home.z, java.util.Set.of(), 0, 0, false); return out && refused(id, 4); });
         check("a decoy draws attackers, and leaves no drops", () -> {
             var h = mob(EntityTypes.HUSK, 0, 3); h.setTarget(p); cast(id, 5);
             boolean drawn = h.getTarget() instanceof Mannequin; if (!drawn) return false;
@@ -219,7 +219,7 @@ public final class UniqueTest {
             return alone && dealt >= strong + 5.9 && dealt <= (strong + 6) * 1.6; });
         check("you can't hurt your own body", () -> { cast(id, 1); return hit(p, Bodies.others(p).get(0), 5) == 0; });
         check("a body walks up to your foe and strikes", () -> {
-            cast(id, 1); var b = Bodies.others(p).get(0); var h = mob(EntityTypes.HUSK, 0, 3); hit(p, h, 1); h.damageCooldownTime = 0; float was = h.getHealth();
+            cast(id, 1); var b = Bodies.others(p).get(0); var h = mob(EntityTypes.HUSK, 0, 3); p.setLastHurtMob(h); h.damageCooldownTime = 0; float was = h.getHealth();
             b.snapTo(home.x, home.y, home.z + 2, 0, 0); later(40); Bodies.tick(); boolean struck = h.getHealth() < was;
             b.snapTo(home.x - 6, home.y, home.z - 6, 0, 0); Bodies.tick(); return struck && b.zza > 0; });
     }
@@ -231,12 +231,12 @@ public final class UniqueTest {
             var h = mob(EntityTypes.HUSK, 0, 3); cast(id, 1); boolean offered = !Contracts.dealt(h, Contracts.Kind.TRUCE);
             hit(h, p, 1); return offered && Contracts.dealt(h, Contracts.Kind.TRUCE); });
         check("a foe that breaks a truce pays, then again if you press in time", () -> {
-            var h = mob(EntityTypes.HUSK, 0, 3); hit(h, p, 1); cast(id, 1); hit(h, p, 1); float once = h.getHealth();
+            var h = mob(EntityTypes.HUSK, 0, 3); hit(h, p, 1); cast(id, 1); later(1); hit(h, p, 1); float once = h.getHealth();
             boolean paid = once < h.getMaxHealth() && !Contracts.dealt(h, Contracts.Kind.TRUCE); h.damageCooldownTime = 0;
             return paid && cast(id, 5) && h.getHealth() < once && refused(id, 5); });
-        check("a punishment not chosen in time is gone", () -> { var h = mob(EntityTypes.HUSK, 0, 3); hit(h, p, 1); cast(id, 1); hit(h, p, 1); later(200); return refused(id, 5); });
+        check("a punishment not chosen in time is gone", () -> { var h = mob(EntityTypes.HUSK, 0, 3); hit(h, p, 1); cast(id, 1); later(1); hit(h, p, 1); later(200); return refused(id, 5); });
         check("breaking your own deal costs double and silences you", () -> {
-            var h = mob(EntityTypes.HUSK, 0, 3); hit(h, p, 1); cast(id, 1); p.setHealth(p.getMaxHealth()); hit(p, h, 1);
+            var h = mob(EntityTypes.HUSK, 0, 3); hit(h, p, 1); cast(id, 1); later(1); p.setHealth(p.getMaxHealth()); hit(p, h, 1);
             return p.getMaxHealth() - p.getHealth() >= 4 && refused(id, 1); });
         check("the ban binds you too", () -> {
             var h = mob(EntityTypes.HUSK, 0, 3); hit(h, p, 1); cast(id, 2); Contracts.tick(); boolean on = Contracts.dealt(h, Contracts.Kind.BAN);
@@ -246,7 +246,7 @@ public final class UniqueTest {
             var h = mob(EntityTypes.HUSK, 0, 3); hit(h, p, 1); h.setHealth(5); cast(id, 2); h.heal(5);
             return Contracts.ban(p) == Contracts.Ban.HEALING && h.getHealth() <= 5 && !Contracts.dealt(h, Contracts.Kind.BAN); });
         check("a pet shares wounds and healing", () -> {
-            var wolf = mob(EntityTypes.WOLF, 0, 3); wolf.tame(p); wolf.setHealth(wolf.getMaxHealth()); float its = wolf.getHealth(); cast(id, 3);
+            p.setXRot(25); var wolf = mob(EntityTypes.WOLF, 0, 2); wolf.tame(p); wolf.setHealth(wolf.getMaxHealth()); float its = wolf.getHealth(); cast(id, 3);
             hit(mob(EntityTypes.HUSK, 3, 3), p, 6); float mine = p.getMaxHealth() - p.getHealth(), shared = its - wolf.getHealth();
             return Contracts.dealt(wolf, Contracts.Kind.PARTNERS) && shared > 0 && mine > 0 && mine <= 3.1; });
         check("outsiders barely hurt a duellist", () -> {

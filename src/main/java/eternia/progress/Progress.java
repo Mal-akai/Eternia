@@ -66,6 +66,14 @@ public final class Progress {
 
     /** Operator-only test command: /skilltree points <amount> gives points to yourself. */
     private static void commands(net.neoforged.neoforge.event.RegisterCommandsEvent e) {
+        // Operator-only test command: /eternia_ability <id> [level] makes this your ability, for trying one without rolling it.
+        e.getDispatcher().register(net.minecraft.commands.Commands.literal("eternia_ability")
+            .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
+            .then(net.minecraft.commands.Commands.argument("id", com.mojang.brigadier.arguments.StringArgumentType.word())
+                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Packages.ALL.keySet(), b))
+                .executes(c -> give(c, 1))
+                .then(net.minecraft.commands.Commands.argument("level", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, AbilityLevel.MAX))
+                    .executes(c -> give(c, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "level"))))));
         e.getDispatcher().register(net.minecraft.commands.Commands.literal("skilltree")
             .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
             .then(net.minecraft.commands.Commands.literal("points")
@@ -77,6 +85,20 @@ public final class Progress {
                         c.getSource().sendSuccess(() -> Component.literal("Gave " + n + " points (" + PlayerPoints.free(p) + " to spend)"), false);
                         return 1;
                     }))));
+    }
+
+    private static int give(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> c, int level) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var p = c.getSource().getPlayerOrException();
+        var pack = Packages.ALL.get(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "id"));
+        if (pack == null) { c.getSource().sendFailure(Component.literal("No such ability")); return 0; }
+        var was = Packages.owned(p);
+        eternia.unique.Uniques.leave(p);
+        Packages.choose(p, pack);
+        PlayerPoints.journal(p).putInt("packageMastery", AbilityLevel.casts(level)); PlayerPoints.save(p);
+        for (String skill : Packages.skills(p)) autoSlot(p, skill);
+        sync(p);
+        c.getSource().sendSuccess(() -> Component.literal("Your ability is now " + pack.name() + ", level " + Packages.level(p) + (was == null || was == pack ? "" : " (it was " + was.id() + ")")), false);
+        return 1;
     }
 
     private static void network(RegisterPayloadHandlersEvent event) {

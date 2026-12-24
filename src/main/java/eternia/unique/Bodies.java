@@ -185,10 +185,12 @@ final class Bodies {
     }
     private static LivingEntity foe(ServerPlayer p, Mannequin b) {
         if (b.getLastHurtByMob() != null && b.getLastHurtByMob().isAlive() && b.getLastHurtByMob() != p && b.tickCount - b.getLastHurtByMobTimestamp() < 100) return b.getLastHurtByMob();
+        var at = p.getLastHurtByMob();
+        if (at != null && at.isAlive() && !Doubles.is(at) && p.tickCount - p.getLastHurtByMobTimestamp() < 100 && at.distanceToSqr(b) < 256) return at;
         if (p.getLastHurtMob() != null && p.getLastHurtMob().isAlive() && !(Doubles.is(p.getLastHurtMob())) && p.tickCount - p.getLastHurtMobTimestamp() < 100 && p.getLastHurtMob().distanceToSqr(b) < 256) return p.getLastHurtMob();
         return null;
     }
-    /** The other bodies think for themselves a little: they fight what you fight, and otherwise stay with you. */
+    /** The other bodies think for themselves a little: they fight what you fight and what attacks you, and otherwise stay with you. */
     private static void step(ServerPlayer p, Split s, Mannequin b) {
         var foe = foe(p, b);
         LivingEntity to = foe != null ? foe : p;

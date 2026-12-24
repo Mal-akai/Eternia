@@ -179,7 +179,8 @@ final class Contracts {
                 if (o != null && o.to == attacker && o.kind != Kind.PARTNERS && o.until >= now(p)) { sign(p, attacker, o.kind, o.ban, o.ticks); return; }   // the blow that signs doesn't also break it
             }
             for (var d : List.copyOf(DEALS)) {
-                if (d.between(attacker, victim) && (d.kind == Kind.TRUCE || d.kind == Kind.PARTNERS)) { broken(d, attacker); return; }
+                // Thorns and the like answer the very blow that signed; that is not breaking your word.
+                if (now(d.maker) > d.from && d.between(attacker, victim) && (d.kind == Kind.TRUCE || d.kind == Kind.PARTNERS)) { broken(d, attacker); return; }
                 if (d.kind == Kind.DUEL && (d.binds(attacker) != d.binds(victim))) { e.setAmount(e.getAmount() * 0.2f); break; }
             }
         }

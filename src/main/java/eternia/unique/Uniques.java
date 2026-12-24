@@ -73,7 +73,7 @@ public final class Uniques {
     static int ticks(double seconds, double power) { return (int) Math.round(seconds * 20 * Math.max(0.5, Math.min(2, power))); }
 
     static void effect(LivingEntity e, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect, int ticks, int amp) {
-        e.addEffect(new MobEffectInstance(effect, ticks, amp, false, false, true));
+        e.addEffect(new MobEffectInstance(effect, ticks, amp, false, false, effect.value().getDescriptionId().startsWith("effect.minecraft")));   // Eternia effects have no icons yet
     }
     static void forget(Mob m) {
         m.setTarget(null); m.setLastHurtByMob(null);
@@ -110,5 +110,5 @@ public final class Uniques {
     }
 
     /** Ends everything this player holds, hides, splits or has agreed to. */
-    static void leave(ServerPlayer p) { Weight.letGo(p); Shade.leave(p); Bodies.merge(p); Contracts.leave(p); }
+    public static void leave(ServerPlayer p) { Weight.letGo(p); Shade.leave(p); Bodies.merge(p); Contracts.leave(p); }
 }
