@@ -33,6 +33,7 @@ sourceSets.test.java {
     include 'TaoTest.java'
     include 'eternia/model/**'
     include 'eternia/mythic/**'
+    include 'eternia/progress/AbilityLevelTest.java'
 }
 tasks.register('taoTest', JavaExec) {
     dependsOn testClasses

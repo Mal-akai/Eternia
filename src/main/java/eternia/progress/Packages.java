@@ -14,8 +14,8 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * Abilities and their Skills. {@code word_abilities.json} names the Abilities (approved by GOD/Noxys, 24 Dec
  * 2026). A Word has one or several; each holds the skills of its packages (all of the Word's, unless it lists some) in Aristotle's catalog, {@code ability_packages.json}. A soul is
- * born with the first skill and the rest unlock with mastery (using the ability's skills). The latent Word is never
- * named. PROVISIONAL: mastery thresholds and the order skills unlock in.
+ * born with the first skill and the rest open as the ability levels up ({@link AbilityLevel}). The latent Word is never
+ * named. PROVISIONAL: the order skills unlock in.
  */
 public final class Packages {
     private Packages() {}
@@ -41,8 +41,6 @@ public final class Packages {
     public static final Map<String, Pack> ALL = new LinkedHashMap<>();
     /** The catalog's packages. Their skills belong to {@link #ALL}; characters made before 24 Dec 2026 saved one of these. */
     static final Map<String, Pack> CATALOG = new LinkedHashMap<>();
-    /** Mastery (package skill uses) needed for each tier. */
-    static final int[] TIER_AT = {0, 25, 100, 250, 500};
 
     static {
         var root = eternia.word.SpecPowers.readPublic("/eternia/registry/ability_packages.json");
@@ -76,13 +74,13 @@ public final class Packages {
         }
     }
 
-    /** Skills written for one ability: the first at birth, then two to a tier. */
+    /** Skills written for one ability: the first at birth, then one at each milestone. */
     private static List<Skill> own(com.google.gson.JsonArray written) {
         var out = new ArrayList<Skill>();
         for (var el : written) {
             var s = el.getAsJsonObject();
             register(s, "MANA");
-            out.add(new Skill(s.get("id").getAsString(), s.get("name").getAsString(), s.get("id").getAsString(), Math.min((out.size() + 1) / 2, TIER_AT.length - 1)));
+            out.add(new Skill(s.get("id").getAsString(), s.get("name").getAsString(), s.get("id").getAsString(), Math.min(out.size(), AbilityLevel.LAST_TIER)));
         }
         return out;
     }
@@ -98,7 +96,7 @@ public final class Packages {
             if (depth >= pack.skills().size()) continue;
             var s = pack.skills().get(depth);
             if (out.stream().anyMatch(x -> x.cast().equals(s.cast()))) continue;
-            out.add(new Skill(s.id(), s.name(), s.cast(), Math.min((out.size() + 1) / 2, TIER_AT.length - 1)));
+            out.add(new Skill(s.id(), s.name(), s.cast(), Math.min((out.size() + 1) / 2, AbilityLevel.LAST_TIER)));
         }
         return out;
     }
@@ -189,7 +187,7 @@ public final class Packages {
         for (var skill : pack.skills()) {
             // Use the registered cast for actual costs and effects.
             var a = Abilities.ALL.get(skill.cast());
-            if (a == null || skill.tier() < 0 || skill.tier() >= TIER_AT.length) continue;
+            if (a == null || skill.tier() < 0 || skill.tier() > AbilityLevel.LAST_TIER) continue;
             if (skill.tier() > 0) { later.computeIfAbsent(skill.tier(), k -> new ArrayList<>()).add(a.name()); continue; }
             String effect = a.description().split(" \\(Systemus gift", 2)[0];
             String seconds = java.math.BigDecimal.valueOf(a.cooldownTicks()).divide(java.math.BigDecimal.valueOf(20))
@@ -197,8 +195,8 @@ public final class Packages {
             lines.add("At birth  /  " + a.name() + "\n" + a.cost() + " " + a.fuel() + "   ·   " + seconds
                 + "s cooldown\n" + effect.replace('\n', ' '));
         }
-        if (!later.isEmpty()) lines.add("With practice\n" + String.join("\n", later.entrySet().stream()
-            .map(e -> TIER_AT[e.getKey()] + " successful casts: " + String.join(", ", e.getValue())).toList()));
+        if (!later.isEmpty()) lines.add("As the ability levels up\n" + String.join("\n", later.entrySet().stream()
+            .map(e -> "Level " + AbilityLevel.MILESTONES[e.getKey()] + ": " + String.join(", ", e.getValue())).toList()));
         return String.join("\n\n", lines);
     }
 
@@ -217,14 +215,9 @@ public final class Packages {
 
     public static int mastery(ServerPlayer p) { return PlayerPoints.journal(p).getIntOr("packageMastery", 0); }
 
-    public static int tier(ServerPlayer p) { return tierAt(mastery(p)); }
-
-    /** The tier reached at a mastery count (also used by the client). */
-    public static int tierAt(int m) {
-        int t = 0;
-        for (int i = 0; i < TIER_AT.length; i++) if (m >= TIER_AT[i]) t = i;
-        return t;
-    }
+    static int tier(ServerPlayer p) { return AbilityLevel.tier(mastery(p)); }
+    /** The ability's level, 1 to 100. */
+    public static int level(ServerPlayer p) { return AbilityLevel.of(mastery(p)); }
 
     /** Casts the player has from their package. */
     public static List<String> skills(ServerPlayer p) {
@@ -239,19 +232,22 @@ public final class Packages {
         return out;
     }
 
-    /** Called after a successful cast: a package skill grows mastery and may unlock the next skill. */
+    /** Called after a successful cast: using an ability's skill levels the ability and may open new skills. */
     static void used(ServerPlayer p, String cast) {
         var pack = owned(p);
         if (pack == null || pack.skills().stream().noneMatch(s -> s.cast().equals(cast))) return;
-        int before = tier(p);
+        int before = tier(p), was = level(p);
         var had = skills(p);
         var d = PlayerPoints.journal(p);
         d.putInt("packageMastery", mastery(p) + 1);
         PlayerPoints.save(p);
-        int after = tier(p);
+        int after = tier(p), level = level(p);
+        if (level > was) p.sendOverlayMessage(Component.literal(pack.name() + " is now level " + level).withColor(0xffce71));
+        if (level == AbilityLevel.MAX && was < level)
+            p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " has reached level 100, the peak of what it can be. Something deeper stirs behind it.").withColor(0xffce71));
         if (after > before) {
             for (String learned : skills(p)) if (!had.contains(learned)) {
-                p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " grows: you learned " + Abilities.ALL.get(learned).name() + " [" + PowerRarity.label(PowerRarity.skill(learned)) + "].").withColor(0xffce71));
+                p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " is level " + level + ": you learned " + Abilities.ALL.get(learned).name() + " [" + PowerRarity.label(PowerRarity.skill(learned)) + "].").withColor(0xffce71));
                 Progress.autoSlot(p, learned);
             }
             Progress.sync(p);

@@ -35,8 +35,8 @@ final class SkillsPanel extends Screen {
         // The player's Ability package first (#55): its skills, unlocked or still locked.
         var pack = Packages.byId(s.pack());
         if (pack != null) {
-            String group = pack.name();
-            int tier = Packages.tierAt(s.mastery());
+            String group = "Lv " + AbilityLevel.of(s.mastery()) + "  " + pack.name();
+            int tier = AbilityLevel.tier(s.mastery());
             for (int i = 0; i < pack.skills().size(); i++) {
                 var sk = pack.skills().get(i);
                 if (!Abilities.ALL.containsKey(sk.cast())) continue;
@@ -137,11 +137,11 @@ final class SkillsPanel extends Screen {
             int i = Integer.parseInt(selected.substring(7));
             if (pack != null && i < pack.skills().size()) {
                 var sk = pack.skills().get(i); var la = Abilities.ALL.get(sk.cast());
-                int need = Packages.TIER_AT[Math.min(sk.tier(), Packages.TIER_AT.length - 1)];
+                int need = AbilityLevel.MILESTONES[Math.min(sk.tier(), AbilityLevel.LAST_TIER)];
                 int ty = TOP + 2;
                 g.text(font, sk.name() + " (locked)", dx, ty, MUTED, true); ty += 12;
                 if (la != null) ty = g.textWithWordWrap(font, Component.literal(la.description()), dx, ty, dw, CREAM, false) + 6;
-                g.textWithWordWrap(font, Component.literal("Unlocks when you have used " + pack.name() + "'s skills " + need + " times (now " + s.mastery() + ")."), dx, ty, dw, SKY, false);
+                g.textWithWordWrap(font, Component.literal("Unlocks when " + pack.name() + " reaches level " + need + " (now " + AbilityLevel.of(s.mastery()) + "). Use its skills to level it."), dx, ty, dw, SKY, false);
             }
         } else if (selected != null && selected.startsWith("sealed:")) {
             var sk = eternia.mythic.Mythic.skill(selected.substring(7));

@@ -25,5 +25,6 @@ public final class StrainTest {
         for (int r = 1; r <= 5; r++) check(Strain.rank(Strain.usesFor(r)) == r, "rank thresholds " + r);
         System.out.println("Mythic strain rules: passed");
         BirthOddsTest.main(args);
+        eternia.progress.AbilityLevelTest.main(args);
     }
 }
