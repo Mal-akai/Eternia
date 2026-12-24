@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "notes": ["Approved by GOD/Noxys (24 Dec 2026). A Word may have one ability or several. An ability holds every skill of its Word's packages in ability_packages.json, or only those it lists in 'packages'.", "EMITTER and CONTROLLER are the lesser forms (Rare and Epic) of GENERATOR and MANIPULATOR (Unique and above). BATTERY sits in the middle (Epic and Unique). Nothing that emits or generates an energy stores it. A teammate may fill a battery with a compatible energy only: fire cannot fill an ice battery.", "PULL, HIDE, SPLIT and BIND wait for their Legendary sheets and cannot be rolled until then.", "'rules' names the conditions in eternia.progress.Builds. The text players read is made from them.", "An ability with its own 'skills' uses those, and no packages.", "'evolves' lists the forms an ability takes each time it reaches level 100: Emission becomes Generation and Control becomes Manipulation, then Embodiment, Lordship or Vessel."],
+ "notes": ["Entries with 'skill': true are skills, not abilities (GOD/Noxys, 24 Dec 2026): creation never rolls them and they never evolve. Characters born with one keep it.", "Approved by GOD/Noxys (24 Dec 2026). A Word may have one ability or several. An ability holds every skill of its Word's packages in ability_packages.json, or only those it lists in 'packages'.", "EMITTER and CONTROLLER are the lesser forms (Rare and Epic) of GENERATOR and MANIPULATOR (Unique and above). BATTERY sits in the middle (Epic and Unique). Nothing that emits or generates an energy stores it. A teammate may fill a battery with a compatible energy only: fire cannot fill an ice battery.", "PULL, HIDE, SPLIT and BIND wait for their Legendary sheets and cannot be rolled until then.", "'rules' names the conditions in eternia.progress.Builds. The text players read is made from them.", "An ability with its own 'skills' uses those, and no packages.", "'evolves' lists the forms an ability takes each time it reaches level 100: Emission becomes Generation and Control becomes Manipulation, then Embodiment, Lordship or Vessel."],
  "awaitingSheets": ["PULL", "HIDE", "SPLIT", "BIND"],
  "abilities": [
   {
@@ -2672,6 +2672,7 @@
    "name": "Healing",
    "sourceWord": "MEND",
    "build": "SUPPORT",
+   "skill": true,
    "description": "You close wounds, in others and in yourself.",
    "rules": {
     "weak": ["DISTURBED"]
@@ -2682,6 +2683,7 @@
    "name": "Regenerative Healing Factor",
    "sourceWord": "RESTORE",
    "build": "BODY",
+   "skill": true,
    "description": "Your body returns to health on its own.",
    "rules": {
     "weak": ["BURNING"]
@@ -2692,6 +2694,7 @@
    "name": "Purification Inducement",
    "sourceWord": "PURIFY",
    "build": "SUPPORT",
+   "skill": true,
    "description": "You remove what does not belong: poison, sickness and corruption.",
    "rules": {
     "toll": ["FRAIL"]
@@ -2702,6 +2705,7 @@
    "name": "Power Augmentation",
    "sourceWord": "FORTIFY",
    "build": "SUPPORT",
+   "skill": true,
    "description": "You make yourself and your allies stronger for a time.",
    "rules": {
     "toll": ["ACHE"]
@@ -2712,6 +2716,7 @@
    "name": "Supernatural Endurance",
    "sourceWord": "ENDURE",
    "build": "BODY",
+   "skill": true,
    "description": "You keep going long after others would fall.",
    "rules": {
     "weak": ["HURT"]
@@ -2722,6 +2727,7 @@
    "name": "Enhanced Concentration Capacity",
    "sourceWord": "FOCUS",
    "build": "MIND",
+   "skill": true,
    "description": "You give one thing your perfect attention.",
    "rules": {
     "weak": ["CROWD"]
@@ -2732,6 +2738,7 @@
    "name": "Predator Instinct",
    "sourceWord": "HUNT",
    "build": "BODY",
+   "skill": true,
    "description": "You track, stalk and strike like a born hunter.",
    "rules": {
     "weak": ["HURT"]
@@ -2742,6 +2749,7 @@
    "name": "Scattering",
    "sourceWord": "DISPERSE",
    "build": "BODY",
+   "skill": true,
    "description": "You break things apart and scatter them.",
    "rules": {
     "toll": ["ACHE"]
@@ -2752,6 +2760,7 @@
    "name": "Danger Detection",
    "sourceWord": "SENSE",
    "build": "SENSE",
+   "skill": true,
    "description": "You feel a threat before it reaches you.",
    "rules": {
     "weak": ["CROWD"]
@@ -2762,6 +2771,7 @@
    "name": "Clairvoyance",
    "sourceWord": "REVEAL",
    "build": "SENSE",
+   "skill": true,
    "description": "You see what is far away or out of sight.",
    "rules": {
     "toll": ["SLOW"]
@@ -2772,6 +2782,7 @@
    "name": "Supernatural Detection",
    "sourceWord": "UNCOVER",
    "build": "SENSE",
+   "skill": true,
    "description": "You see what hides itself.",
    "rules": {
     "against": ["ORDINARY"]
@@ -2782,6 +2793,7 @@
    "name": "Marking",
    "sourceWord": "MARK",
    "build": "CURSE",
+   "skill": true,
    "description": "You mark a target so that it can't be lost.",
    "rules": {
     "against": ["LARGE"]
@@ -2792,6 +2804,7 @@
    "name": "Weakness Inducement",
    "sourceWord": "WEAKEN",
    "build": "CURSE",
+   "skill": true,
    "description": "You find a weak point, or make one.",
    "rules": {
     "toll": ["FRAIL"]
@@ -2802,6 +2815,7 @@
    "name": "Disruption",
    "sourceWord": "DISRUPT",
    "build": "CURSE",
+   "skill": true,
    "description": "You break up a power while it is being used.",
    "rules": {
     "against": ["ORDINARY"]
@@ -2812,6 +2826,7 @@
    "name": "Defense Bypassing",
    "sourceWord": "PIERCE",
    "build": "BODY",
+   "skill": true,
    "description": "Your strikes pass through armour and barriers.",
    "rules": {
     "against": ["UNARMOURED"]
@@ -3782,6 +3797,7 @@
    "name": "Echolocation",
    "sourceWord": "ECHO",
    "build": "SENSE",
+   "skill": true,
    "description": "You hear the shape of everything around you.",
    "rules": {
     "weak": ["SUBMERGED", "CROWD"]

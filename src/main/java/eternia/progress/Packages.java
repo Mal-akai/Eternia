@@ -44,6 +44,8 @@ public final class Packages {
     public static final Map<String, Pack> ALL = new LinkedHashMap<>();
     /** The catalog's packages. Their skills belong to {@link #ALL}; characters made before 24 Dec 2026 saved one of these. */
     static final Map<String, Pack> CATALOG = new LinkedHashMap<>();
+    /** Entries of {@link #ALL} that are skills rather than abilities (GOD/Noxys, 24 Dec 2026): never rolled, never evolving. */
+    static final java.util.Set<String> SKILLS = new java.util.HashSet<>();
     /** Evolved abilities, by "id@form". Each form keeps the skills of the one before, already open, and adds its own. */
     static final Map<String, Pack> FORMS = new LinkedHashMap<>();
 
@@ -76,6 +78,7 @@ public final class Packages {
             var packs = CATALOG.values().stream().filter(x -> only.isEmpty() ? x.word().equals(word) : only.contains(x.id())).toList();
             ALL.put(o.get("id").getAsString(), new Pack(o.get("id").getAsString(), o.get("name").getAsString(), o.get("description").getAsString(),
                 word, Build.valueOf(o.get("build").getAsString()), o.has("skills") ? own(o.getAsJsonArray("skills")) : gather(packs), Builds.Rules.read(o.getAsJsonObject("rules"))));
+            if (o.has("skill") && o.get("skill").getAsBoolean()) SKILLS.add(o.get("id").getAsString());
             if (o.has("evolves")) evolve(ALL.get(o.get("id").getAsString()), o.getAsJsonArray("evolves"));
         }
     }
@@ -209,7 +212,8 @@ public final class Packages {
         var pool = new java.util.EnumMap<PowerRarity, List<Offer>>(PowerRarity.class);
         for (var pk : ALL.values()) {
             if (pk.rarity() == null || !usable(pk) || seen.contains(pk.id())) continue;
-            if (fixed ? !pk.word().equals(word) : taken.contains(pk.word()) || !PlayerWord.rollable(pk.word())) continue;
+            // Someone who already knows a Word that only gives a skill still gets it, since there is nothing else to give.
+            if (fixed ? !pk.word().equals(word) : SKILLS.contains(pk.id()) || taken.contains(pk.word()) || !PlayerWord.rollable(pk.word())) continue;
             pool.computeIfAbsent(pk.rarity().rarity(), k -> new ArrayList<>()).add(new Offer(pk, null));
         }
         for (var w : eternia.mythic.Mythic.ALL.values())
@@ -326,10 +330,15 @@ public final class Packages {
         // The birth roll: which rarity each d100 result really gives this soul, and that no package is left unrated.
         var gives = new java.util.EnumMap<PowerRarity, Integer>(PowerRarity.class);
         String word = PlayerWord.key(p);
-        for (int d = 1; d <= 100; d++) gives.merge(PowerRarity.ability(roll(p, d, false).id()).rarity(), 1, Integer::sum);
+        int skillsRolled = 0;
+        for (int d = 1; d <= 100; d++) {
+            var made = roll(p, d, false);
+            if (SKILLS.contains(made.id())) skillsRolled++;
+            gives.merge(PowerRarity.ability(made.id()).rarity(), 1, Integer::sum);
+        }
         PlayerWord.become(p, word);
         long unrated = ALL.values().stream().filter(x -> x.rarity() == null).count();
-        return "birth roll " + (gives.getOrDefault(PowerRarity.MYTHIC, 0) == 5 && unrated == 0 && kept && usable == ALL.size() ? "passed" : "FAILED") + " " + gives + ", " + unrated + " unrated, old characters " + (kept ? "kept" : "LOST") + " their skills; abilities: " + ALL.size() + " loaded, " + usable + " usable, " + casts + " executable skills; offered "
+        return "birth roll " + (gives.getOrDefault(PowerRarity.MYTHIC, 0) == 5 && skillsRolled == 0 && SKILLS.size() == 16 && unrated == 0 && kept && usable == ALL.size() ? "passed" : "FAILED") + " " + gives + ", " + unrated + " unrated, " + skillsRolled + " of " + SKILLS.size() + " skills rolled, old characters " + (kept ? "kept" : "LOST") + " their skills; abilities: " + ALL.size() + " loaded, " + usable + " usable, " + casts + " executable skills; offered "
             + offers.stream().map(Pack::name).toList() + "; " + offers.get(0).name() + " starts with " + start + " skill(s), mastered " + all;
     }
 }

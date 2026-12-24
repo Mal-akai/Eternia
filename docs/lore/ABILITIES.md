@@ -99,7 +99,7 @@ An ability's last word says what it does and how high it stands. Which build is 
 
 **Energy Absorption** takes in the ambient energies a soul is compatible with. Some souls keep different energies apart; others have one tank where they mix. The same ability can behave differently in two people.
 
-Healing, senses, body powers and curses fall outside these builds. Some Words offer several abilities and others only one. The list is `word_abilities.json`.
+Healing, senses, body powers and curses are skills, not abilities: nobody is born with one from the creation roll, and they stop at level 100. Only abilities evolve; a rare skill may be an exception, but none is yet. Some Words offer several abilities and others only one. The list is `word_abilities.json`.
 
 ## Character creation
 A soul sees **three abilities in total**: one offer, then up to two rerolls, each showing one new ability. Each offer shows the ability's name and rarity.

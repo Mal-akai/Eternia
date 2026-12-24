@@ -1,4 +1,4 @@
-# Real abilities: 73 of them, with batteries and weaknesses
+# Real abilities: 57 of them, with batteries and weaknesses
 
 Author: Claude. Rules, terms and the ability list approved by GOD/Noxys (24 Dec 2026).
 
@@ -7,7 +7,7 @@ Author: Claude. Rules, terms and the ability list approved by GOD/Noxys (24 Dec 
 - **Evolving at level 100:** an Evolve button on the Skills page. Emission becomes Generation and Control becomes Manipulation; Generation becomes **Embodiment**, Manipulation **Lordship** and a living battery **Vessel** (names chosen by GOD/Noxys).
   - You keep every skill, each skill is a quarter stronger, and the level starts again at 1. Each form opens two new skills, at levels 10 and 50 (160 new skills in all).
   - Embodiment, Lordship and Vessel add one passive from the Word, without naming it: fire stops burning you, falls stop hurting, and so on.
-  - The 16 healing, sense, body, mind and curse abilities don't evolve yet; they have no agreed names.
+- **16 powers are skills, not abilities** (GOD/Noxys): Healing, Predator Instinct, Danger Detection, Weakness Inducement and the other healing, sense, body, mind and curse powers. Creation no longer rolls them and they never evolve. A character born with one keeps it. How players learn them is still open.
 - **12 more abilities with new skills**, so ten Words offer two or three: Fire, Ice, Light, Water, Earth, Heat and Force-Field Manipulation, Heat and Electricity Generation, Electric Capacitor, Flower Control and Echolocation.
 - **The terms are ranks:** Emission and Control are the lesser forms (Rare and Epic), living batteries sit in the middle (Epic and Unique), and Generation and Manipulation start at Unique.
 - **The power rule:** nobody makes and stores the same thing. A battery never fills from its own skills.
@@ -21,7 +21,7 @@ Author: Claude. Rules, terms and the ability list approved by GOD/Noxys (24 Dec 
 - **Characters made before this** keep every skill they had unlocked, and their mastery, and now have the whole ability.
 - PULL, HIDE, SPLIT and BIND can't be rolled until their Legendary sheets are approved.
 - **CI checks:** the client launch test runs 36 battery, weakness and evolution checks; `tools/validate_word_abilities.py` checks the list.
-- **PROVISIONAL:** all these numbers, the 73 rarities, the order skills open in, the descriptions and all new skills and passives.
+- **PROVISIONAL:** all these numbers, the rarities, the order skills open in, the descriptions and all new skills and passives.
 
 # Mythic ability engine: Déjà Vu, Personal Space and BULLSHIT
 

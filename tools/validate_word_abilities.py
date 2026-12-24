@@ -40,6 +40,7 @@ for a in data["abilities"]:
     require(any(rules.get(k) for k in ("weak", "against", "toll", "accepts")), f"{a['id']}: no weakness")
     steps = {"EMITTER": ["GENERATOR", "EMBODIMENT"], "CONTROLLER": ["MANIPULATOR", "LORDSHIP"], "GENERATOR": ["EMBODIMENT"], "MANIPULATOR": ["LORDSHIP"], "BATTERY": ["VESSEL"]}
     evolves = a.get("evolves", [])
+    require(bool(a.get("skill")) == (a["build"] not in steps) and not (a.get("skill") and evolves), f"{a['id']}: skills never evolve, abilities do")
     require([e["build"] for e in evolves] == steps.get(a["build"], []), f"{a['id']}: evolves the wrong way")
     for e in evolves:
         require(bool(e.get("passive")) == (e["build"] in ("EMBODIMENT", "LORDSHIP", "VESSEL")), f"{a['id']}: {e['name']} passive")
@@ -64,4 +65,4 @@ for p, w in packages.items():
     require(used[p] == (0 if w in waiting else 1), f"{p}: held by {used[p]} abilities")
 if issues:
     raise SystemExit("\n".join(issues))
-print(f"{len(ids)} abilities over {len(words)} Words; {dict(Counter(a['build'] for a in data['abilities']))}")
+print(f"{len(ids)} entries ({sum(bool(a.get('skill')) for a in data['abilities'])} are skills) over {len(words)} Words; {dict(Counter(a['build'] for a in data['abilities']))}")
