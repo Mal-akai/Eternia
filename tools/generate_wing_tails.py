@@ -2,13 +2,15 @@
 """Draws the tails of the twelve craftable Dragonkind wing sets (96x64 each).
 
 Original Eternia art in the style of the half-dragon tail, whose scale painting it shares (generate_half_dragon.py).
-The colours are read from each set's own wing texture, so run this again after repainting <set>_rig.png.
+The scales use the set's palette in dragonkind_style.py and the tip its wing membrane, so run this again after
+repainting <set>_rig.png.
 The layout matches src/main/java/eternia/dragonkind/WingTail.java: change both together.
 
 Usage: python3 tools/generate_wing_tails.py     (needs Pillow)
 """
 from pathlib import Path
 from PIL import Image
+from dragonkind_style import palette
 from generate_half_dragon import PALETTES, Sheet, scale_tone, tail_segment
 
 GEAR = Path(__file__).resolve().parent.parent / "src/main/resources/assets/eternia_dragonkind/textures/entity/dragon_gear"
@@ -72,8 +74,8 @@ def tail(name):
     key, shape = SETS[name]
     s = Sheet(96, 64, PALETTES[key])
     rig = Image.open(GEAR / f"{name}_rig.png").convert("RGBA")
-    dark, mid, light = ramp(rig, (0, 32, 32, 64), (.1, .5, .93))
-    s.scale = [shade(dark, .55), shade(dark, .8), shade(mid, .84), shade(mid, 1), shade(light, 1)]
+    colours = palette(name)
+    s.scale = [colours[c] for c in "abcde"]                              # the set's own scales, as on its armour and dragon
     hem, web, shine = ramp(rig, (0, 0, 64, 31), (.12, .5, .93))
     s.skin = [shade(web, .66), shade(web, .82), shade(web, .96), shade(shine, 1.02), shade(shine, 1.12)]
 

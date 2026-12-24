@@ -86,6 +86,8 @@ def main():
     form = ROOT / "models/item/dragon_gear/form_shield.json"
     model = json.loads(form.read_text())
     model["elements"] = shield_model()
+    for hand in ("firstperson_righthand", "firstperson_lefthand"):
+        model["display"][hand]["scale"] = [.5] * 3  # leaves more of the view clear
     form.write_text(json.dumps(model, separators=(",", ":")) + "\n")
     print(len(list((ROOT / "textures/item/icons").glob("*.png"))), "icons in place")
 
