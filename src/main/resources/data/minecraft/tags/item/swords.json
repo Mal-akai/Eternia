@@ -1,151 +1,167 @@
 {
- "replace": false,
- "values": [
-  {
-   "id": "eternia_dragonkind:inferno_greatsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:glacial_greatsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:tempest_greatsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:withered_greatsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:inferno_shortsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:inferno_dagger",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:inferno_spear",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:inferno_scythe",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:withered_shortsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:withered_dagger",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:withered_spear",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:withered_scythe",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:glacial_shortsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:glacial_dagger",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:glacial_spear",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:glacial_scythe",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:tempest_shortsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:tempest_dagger",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:tempest_spear",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:tempest_scythe",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:light_greatsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:light_shortsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:light_dagger",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:light_spear",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:light_scythe",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:earth_greatsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:earth_shortsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:earth_dagger",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:earth_spear",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:earth_scythe",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:inferno_longsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:withered_longsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:glacial_longsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:tempest_longsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:light_longsword",
-   "required": false
-  },
-  {
-   "id": "eternia_dragonkind:earth_longsword",
-   "required": false
-  },
-  "eternia:magisteel_sword",
-  "eternia:orichalcum_sword"
- ]
+  "replace": false,
+  "values": [
+    {
+      "id": "eternia_dragonkind:inferno_greatsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:glacial_greatsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:tempest_greatsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:withered_greatsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:inferno_shortsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:inferno_dagger",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:inferno_spear",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:inferno_scythe",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:withered_shortsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:withered_dagger",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:withered_spear",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:withered_scythe",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:glacial_shortsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:glacial_dagger",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:glacial_spear",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:glacial_scythe",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:tempest_shortsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:tempest_dagger",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:tempest_spear",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:tempest_scythe",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:light_greatsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:light_shortsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:light_dagger",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:light_spear",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:light_scythe",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:earth_greatsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:earth_shortsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:earth_dagger",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:earth_spear",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:earth_scythe",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:inferno_longsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:withered_longsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:glacial_longsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:tempest_longsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:light_longsword",
+      "required": false
+    },
+    {
+      "id": "eternia_dragonkind:earth_longsword",
+      "required": false
+    },
+    "eternia:magisteel_sword",
+    "eternia:orichalcum_sword",
+    {
+      "id": "eternia_relics:kusanagi",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:tyrfing",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:carnwennan",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:zomorrodnegar",
+      "required": false
+    }
+  ]
 }

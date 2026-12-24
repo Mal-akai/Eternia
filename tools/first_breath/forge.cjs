@@ -179,7 +179,7 @@ function build(ns,id,kind,tint,held,icon){
  }
  list.push({id,kind,root,icon,held})
 }
-for(let [id,tint] of Object.entries(relics))build('eternia_relics',id,({balmung:'greatsword',fragarach:'rapier',harpe:'sickle',gae_bolg:'spear'})[id]||'longsword',tint,'arms/'+id,'icons/'+id)
+// Sacred Relics are drawn by tools/generate_sacred_relics.py.
 for(let tint of ['inferno','glacial','earth','tempest','withered','light'])for(let kind of ['greatsword','longsword','shortsword','dagger','axe','scythe','spear','sickle','pickaxe']){
  let id=tint+'_'+kind
  build('eternia_dragonkind',id,kind,tint,'dragon_gear/'+id+'_held','icons/'+id)

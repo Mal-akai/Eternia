@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "eternia_relics:houyi_bow",
+      "required": false
+    }
+  ]
+}

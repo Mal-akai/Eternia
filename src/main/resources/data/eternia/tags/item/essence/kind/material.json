@@ -175,6 +175,30 @@
     "eternia:ice_mote",
     "eternia:lightning_mote",
     "eternia:light_mote",
-    "eternia:darkness_mote"
+    "eternia:darkness_mote",
+    {
+      "id": "eternia_relics:balmung",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:durandal",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:excalibur",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:fragarach",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:harpe",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:gae_bolg",
+      "required": false
+    }
   ]
 }

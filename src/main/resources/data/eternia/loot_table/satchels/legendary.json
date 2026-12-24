@@ -190,42 +190,72 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "eternia_relics:balmung",
+          "name": "eternia_relics:mjolnir",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "eternia_relics:durandal",
+          "name": "eternia_relics:gungnir",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "eternia_relics:excalibur",
+          "name": "eternia_relics:kusanagi",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "eternia_relics:fragarach",
+          "name": "eternia_relics:ruyi_jingu_bang",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "eternia_relics:harpe",
+          "name": "eternia_relics:tyrfing",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "eternia_relics:gae_bolg",
+          "name": "eternia_relics:carnwennan",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia_relics:houyi_bow",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia_relics:aegis",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia_relics:rod_of_asclepius",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia_relics:xiuhcoatl",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia_relics:zomorrodnegar",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia_relics:sharur",
           "weight": 1
         },
         {
           "type": "minecraft:item",
           "name": "eternia:hihiirokane_blade",
-          "weight": 2
+          "weight": 4
         },
         {
           "type": "minecraft:empty",
-          "weight": 14
+          "weight": 28
         }
       ]
     },

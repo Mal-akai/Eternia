@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  H",
+    "XH ",
+    "GC "
+  ],
+  "key": {
+    "H": "eternia:hihiirokane_ingot",
+    "X": "minecraft:breeze_rod",
+    "C": "eternia_relics:engraving_core",
+    "G": "eternia_relics:relic_guard"
+  },
+  "result": {
+    "id": "eternia_relics:kusanagi",
+    "count": 1
+  }
+}

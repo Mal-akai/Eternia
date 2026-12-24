@@ -8,27 +8,51 @@
     "eternia_dragonkind:tempest_talisman",
     "eternia_dragonkind:withered_talisman",
     {
-      "id": "eternia_relics:balmung",
+      "id": "eternia_relics:mjolnir",
       "required": false
     },
     {
-      "id": "eternia_relics:durandal",
+      "id": "eternia_relics:gungnir",
       "required": false
     },
     {
-      "id": "eternia_relics:excalibur",
+      "id": "eternia_relics:kusanagi",
       "required": false
     },
     {
-      "id": "eternia_relics:fragarach",
+      "id": "eternia_relics:ruyi_jingu_bang",
       "required": false
     },
     {
-      "id": "eternia_relics:gae_bolg",
+      "id": "eternia_relics:tyrfing",
       "required": false
     },
     {
-      "id": "eternia_relics:harpe",
+      "id": "eternia_relics:carnwennan",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:houyi_bow",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:aegis",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:rod_of_asclepius",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:xiuhcoatl",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:zomorrodnegar",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:sharur",
       "required": false
     }
   ]
