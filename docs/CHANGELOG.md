@@ -1,3 +1,14 @@
+# Half-dragon looks: wings, tail and scales
+
+Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
+
+- **Dragon players now look like it.** They have wings, a tail with spines and a blade, and patches of scales on the cheekbones, shoulders, spine, forearms and shins. The scales also show on the first-person hand.
+- **Wings:** folded down the back like a cloak until Dragon Wings unfolds them. They beat in flight and trail at the tips. A worn elytra or Dragonkind wing item replaces them.
+- **Twelve colourings,** one for each Tao affinity, chosen by the player's Word. Fire is the default.
+- Capes are hidden on half-dragons, because they would hang through the wings.
+- Original model and textures (`tools/generate_half_dragon.py`), drawn to `docs/ART_STYLE.md`.
+- PROVISIONAL: how much shows all the time.
+
 # Shields that block
 
 Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).

@@ -1,0 +1,99 @@
+package eternia.dev;
+
+import eternia.race.DragonLook;
+import java.util.List;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
+/**
+ * Test pictures of the half-dragon look, only with -Deternia.dragonlook=true in a singleplayer world. Makes the player
+ * a half-dragon through the real race data and wing skill, then saves run/screenshots/dragon-*.png.
+ */
+@EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
+final class DragonLookShots {
+    private DragonLookShots() {}
+    private static final boolean ACTIVE = Boolean.getBoolean("eternia.dragonlook");
+    private static final List<String> KEYS = List.of("fire", "light", "darkness", "air", "earth", "lightning", "water", "ice", "thunder", "acid", "psychic", "poison");
+    private static int ticks;
+    /** Turns the body away from the camera, for three-quarter views. */
+    private static float turn;
+
+    @SubscribeEvent static void tick(ClientTickEvent.Post e) {
+        var mc = Minecraft.getInstance();
+        if (!ACTIVE || mc.player == null || mc.level == null) return;
+        if (turn != 0) { mc.player.yBodyRot = mc.player.yBodyRotO = mc.player.getYRot() + turn; mc.player.yHeadRot = mc.player.yHeadRotO = mc.player.getYRot() + turn * .7f; }
+        int t = ++ticks;
+        if (t % 20 != 0) return;
+        switch (t / 20) {
+            case 2 -> server(mc, p -> {
+                var d = eternia.artisans.PlayerPoints.journal(p);
+                d.putBoolean("created", true); d.putString("race", "dragon");
+                for (int i = 0; i < 500 && eternia.dragonkind.TaoAffinity.of(p) != eternia.dragonkind.TaoAffinity.FIRE; i++) eternia.artisans.PlayerWord.reroll(p);
+                eternia.artisans.PlayerPoints.save(p);
+                eternia.race.Physiology.grant(p);
+            });
+            case 6 -> {
+                for (String c : List.of("time set 2000", "gamerule advance_time false", "weather clear", "gamemode creative", "clear @s", "tp @s ~ 150 ~ 180 6",
+                    "fill ~-12 149 ~-12 ~12 149 ~12 minecraft:grass_block")) SmokeClient.op(mc, c);
+                hud(mc, true);
+                mc.options.fov().set(50);
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            }
+            case 9 -> { SmokeClient.op(mc, "tp @s ~ 150 ~ 180 16"); }
+            case 11 -> { shot(mc, "back"); turn = 45; }
+            case 12 -> { shot(mc, "back-side"); turn = 90; }
+            case 13 -> { shot(mc, "side"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); turn = 25; }
+            case 14 -> { shot(mc, "front"); turn = 25; server(mc, p -> eternia.race.Physiology.act(p, "wings")); }
+            case 16 -> { shot(mc, "front-open"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); turn = 35; }
+            case 17 -> { shot(mc, "back-open"); turn = 60; mc.options.keyShift.setDown(true); }
+            case 18 -> { shot(mc, "crouch"); mc.options.keyShift.setDown(false); turn = 0; }
+            case 19 -> { SmokeClient.op(mc, "tp @s ~ 170 ~ 200 14"); mc.player.getAbilities().flying = true; mc.player.onUpdateAbilities(); mc.options.keyUp.setDown(true); turn = 30; }
+            case 20 -> shot(mc, "fly-1");
+            case 21 -> { shot(mc, "fly-2"); mc.options.keyUp.setDown(false); turn = 0; }
+            case 22 -> { SmokeClient.op(mc, "item replace entity @s armor.chest with minecraft:diamond_chestplate"); SmokeClient.op(mc, "item replace entity @s armor.legs with minecraft:diamond_leggings");
+                turn = 40; }
+            case 23 -> { shot(mc, "armour"); SmokeClient.op(mc, "item replace entity @s armor.chest with minecraft:elytra"); }
+            case 24 -> { shot(mc, "elytra"); turn = 0; SmokeClient.op(mc, "item replace entity @s armor.chest with minecraft:air"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70); hud(mc, false); }
+            case 26 -> { shot(mc, "first-person"); hud(mc, true); mc.options.fov().set(60); server(mc, DragonLookShots::lineup); }
+            case 29 -> shot(mc, "affinities");
+            case 31 -> { Smoke.LOG.info("Eternia dragon pictures done"); mc.stop(); }
+            default -> {}
+        }
+    }
+
+    /** Twelve mannequins, one for each Tao affinity, wings open. */
+    private static void lineup(ServerPlayer p) {
+        var level = p.level();
+        p.teleportTo(level, p.getX(), 180, p.getZ(), java.util.Set.of(), 0, 8, false);
+        p.getAbilities().flying = true;
+        p.onUpdateAbilities();
+        for (int i = 0; i < KEYS.size(); i++) {
+            var m = net.minecraft.world.entity.EntityTypes.MANNEQUIN.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            if (m == null) return;
+            int row = i / 6;
+            m.snapTo(p.getX() + 12.5 - (i % 6) * 5, 181 - row * 3.4, p.getZ() + 13, 0, 0);
+            m.setNoGravity(true);
+            m.setYBodyRot(row == 0 ? 25 : -25); m.setYHeadRot(row == 0 ? 25 : -25);
+            m.setData(DragonLook.TYPE, new DragonLook(KEYS.get(i), true));
+            level.addFreshEntity(m);
+        }
+    }
+
+    private static void server(Minecraft mc, java.util.function.Consumer<ServerPlayer> work) {
+        var server = mc.getSingleplayerServer();
+        var id = mc.player.getUUID();
+        if (server != null) server.execute(() -> { var p = server.getPlayerList().getPlayer(id); if (p != null) work.accept(p); });
+    }
+
+    private static void hud(Minecraft mc, boolean hidden) { if (mc.gui.hud.isHidden() != hidden) mc.gui.hud.toggle(); }
+
+    private static void shot(Minecraft mc, String name) {
+        Screenshot.grab(mc.gameDirectory, "dragon-" + name + ".png", mc.gameRenderer.mainRenderTarget(), 1, m -> Smoke.LOG.info("Eternia dragon picture {}", name));
+    }
+}

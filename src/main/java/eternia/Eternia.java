@@ -26,6 +26,7 @@ public final class Eternia {
         eternia.sites.Sites.register(bus);
         eternia.rewards.Rewards.register(bus);
         eternia.hunt.Hunts.register(bus);
+        eternia.race.DragonLook.register(bus);
         eternia.race.Physiology.register();
         eternia.artisans.Daps.install();
         eternia.dev.Smoke.install();
