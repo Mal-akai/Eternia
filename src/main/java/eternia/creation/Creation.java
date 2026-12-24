@@ -77,7 +77,8 @@ public final class Creation {
 
     public static void open(ServerPlayer p) {
         var names = new ArrayList<String>(); var desc = new ArrayList<String>();
-        for (var pk : eternia.progress.Packages.offers(p)) { names.add(pk.name()); desc.add(eternia.progress.Packages.preview(pk)); }
+        var pk = eternia.progress.Packages.offer(p);
+        if (pk != null) { names.add(pk.name() + "  •  " + eternia.progress.Packages.rarity(pk)); desc.add(eternia.progress.Packages.preview(pk)); }
         PacketDistributor.sendToPlayer(p, new CreationOpen(names, desc, rerollsLeft(p)));
     }
 
@@ -114,7 +115,8 @@ public final class Creation {
         String backgroundId = seal.memory();
         if (!eternia.progress.Abilities.ALL.containsKey(kind.innate())
             || !eternia.progress.Skills.universal().contains(seal.answer().scroll())) return false;
-        var offers = eternia.progress.Packages.offers(p);
+        var one = eternia.progress.Packages.offer(p);
+        var offers = one == null ? java.util.List.<eternia.progress.Packages.Pack>of() : java.util.List.of(one);
         var bg = BACKGROUNDS.stream().filter(b -> b.id().equals(backgroundId)).findFirst().orElse(null);
         if (bg == null || ability < 0 || ability >= offers.size()) return false;
         var pack = offers.get(ability);
