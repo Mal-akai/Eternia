@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " O ",
+    "SOS",
+    " H "
+  ],
+  "key": {
+    "O": "eternia:orichalcum_ingot",
+    "S": "eternia:manticore_spine",
+    "H": "eternia:relic_hilt"
+  },
+  "result": {
+    "id": "eternia:orichalcum_sword",
+    "count": 1
+  }
+}

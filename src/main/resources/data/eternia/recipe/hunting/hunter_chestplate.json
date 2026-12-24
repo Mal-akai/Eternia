@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "H H",
+    "OMO",
+    "LHL"
+  ],
+  "key": {
+    "H": "#eternia:hides",
+    "O": "eternia:owlbear_hide",
+    "M": "eternia:magisteel_ingot",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:hunter_chestplate",
+    "count": 1
+  }
+}

@@ -165,6 +165,11 @@
     "eternia_dragonkind:withered_spear",
     "eternia_dragonkind:withered_talisman",
     "eternia_dragonkind:withered_wings",
-    "eternia_dungeons:dungeon_key_epic"
+    "eternia_dungeons:dungeon_key_epic",
+    "eternia:chimera_horn",
+    "eternia:hydra_fang",
+    "eternia:behir_scale",
+    "eternia:purple_worm_tooth",
+    "eternia:roc_plume"
   ]
 }

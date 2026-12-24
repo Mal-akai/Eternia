@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "eternia:hunter"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "eternia:hunter"
+      }
+    ]
+  }
+}

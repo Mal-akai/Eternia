@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:troll_blood",
+    "minecraft:glistering_melon_slice",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "eternia:troll_draught",
+    "count": 1
+  }
+}
