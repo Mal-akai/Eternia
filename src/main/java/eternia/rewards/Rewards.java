@@ -101,7 +101,8 @@ public final class Rewards {
         NeoForge.EVENT_BUS.addListener(Rewards::login);
         NeoForge.EVENT_BUS.addListener(Rewards::playerTick);
         NeoForge.EVENT_BUS.addListener(Rewards::broke);
-        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> FateCache.tick(e.getServer()));
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> { FateCache.tick(e.getServer()); placeWild(e.getServer().overworld()); });
+        NeoForge.EVENT_BUS.addListener(Rewards::newChunk);
     }
 
     static ResourceKey<LootTable> table(String path) { return ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("eternia", path)); }
@@ -174,6 +175,49 @@ public final class Rewards {
     static void broke(BreakBlockEvent e) {
         if (e.getState().is(FATE_CACHE.get()) && e.getPlayer() instanceof ServerPlayer p && e.getLevel() instanceof ServerLevel l)
             FateCache.open(l, e.getPos(), p);
+    }
+
+    // ---- Fate Caches in the wild ---------------------------------------------------------------------------------
+
+    static final java.util.ArrayDeque<long[]> FRESH = new java.util.ArrayDeque<>();
+
+    /** New overworld chunks queue a placement check; it runs a moment later on the server thread. */
+    static void newChunk(net.neoforged.neoforge.event.level.ChunkEvent.Load e) {
+        if (!e.isNewChunk() || !(e.getLevel() instanceof ServerLevel l) || l.dimension() != net.minecraft.world.level.Level.OVERWORLD) return;
+        synchronized (FRESH) { FRESH.add(new long[]{e.getChunk().getPos().x(), e.getChunk().getPos().z()}); }
+    }
+
+    /**
+     * About 1 in 36 new chunks gets a Fate Cache sitting on natural ground; about 1 in 5 gets one set into a cave
+     * floor. The choice depends only on the world seed and the chunk, so it never changes.
+     */
+    static void placeWild(ServerLevel l) {
+        for (int n = 0; n < 8; n++) {
+            long[] c; synchronized (FRESH) { c = FRESH.poll(); }
+            if (c == null) return;
+            int cx = (int) c[0], cz = (int) c[1];
+            if (!l.hasChunk(cx, cz)) continue;
+            java.util.Random r = new java.util.Random(l.getSeed() ^ cx * 341873128712L ^ cz * 132897987541L ^ 0xFA7EL);
+            if (r.nextInt(36) == 0) {
+                int x = (cx << 4) + r.nextInt(16), z = (cz << 4) + r.nextInt(16);
+                int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                BlockPos at = new BlockPos(x, y, z);
+                var below = l.getBlockState(at.below());
+                if ((l.getBlockState(at).canBeReplaced() && l.getBlockState(at).getFluidState().isEmpty())
+                    && (below.is(net.minecraft.tags.BlockTags.DIRT) || below.is(net.minecraft.tags.BlockTags.SAND) || below.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)))
+                    l.setBlock(at, FATE_CACHE.get().defaultBlockState(), 2);
+            }
+            if (r.nextInt(5) == 0) {
+                int x = (cx << 4) + r.nextInt(16), z = (cz << 4) + r.nextInt(16);
+                for (int y = 30 - r.nextInt(70); y > l.getMinY() + 8; y--) {
+                    BlockPos at = new BlockPos(x, y, z);
+                    if (l.getBlockState(at).isAir() && l.getBlockState(at.below()).is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)) {
+                        l.setBlock(at.below(), FATE_CACHE.get().defaultBlockState(), 2);
+                        break;
+                    }
+                }
+            }
+        }
     }
 
     // ---- CI --------------------------------------------------------------------------------------------------

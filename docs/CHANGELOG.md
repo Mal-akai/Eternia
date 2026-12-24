@@ -26,7 +26,7 @@ Author: Claude. Asked for by GOD/Noxys.
     - teleported up to 400 blocks away, always onto safe ground;
     - raining chickens, angry bees, a field of pink sheep.
 - **It looks natural now:** an ancient, cracked, mossy stone with faint gold veins, instead of a crafted-looking cube.
-- **It spawns naturally:** half-buried in the ground across the overworld (about 1 in 36 chunks), on cave floors, and sometimes inside dens and watchtowers.
+- **It spawns naturally:** sitting on natural ground across the overworld (about 1 in 36 new chunks), set into cave floors (about 1 in 5 new chunks), and sometimes inside dens and watchtowers. Placement depends only on the world seed and the chunk, so it never changes.
 - **Satchels were redrawn on Minecraft's bundle shape:** a leather sack with a rolled rim, cloth and ribbon dyed by rarity, and a gold clasp.
 - **Eggs are easy to find:**
   - the 70 creature spawn eggs have a new **Eternia • Creatures** creative tab (before, they could only be reached with /give);
