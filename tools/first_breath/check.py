@@ -36,7 +36,7 @@ for p in (data/'recipe/skill_manual').glob('*.json'):
  seen.add(recipe)
  assert read(data/'advancement/recipes/skill_manual'/p.name)['rewards']['recipes']==['eternia:skill_manual/'+p.stem]
 for p in (data/'loot_table/chests').glob('skill_manual*.json'):
- for entry in read(p)['pools'][0]['entries']:test(entry['functions'][0]['components'])
+ for entry in read(p)['pools'][0]['entries']:test(entry['modifier'][0]['components'])
 for id in re.findall('"field_[a-z]+"',birth):assert id.strip('"') in arts and id.strip('"') in seals
 assert 'minecraft:item/enchanted_book' not in (assets/'items/skill_book.json').read_text()
 assert 'startsWith("birth_")' in (java/'progress/Skills.java').read_text()

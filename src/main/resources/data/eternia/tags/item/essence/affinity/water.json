@@ -15,6 +15,7 @@
     "minecraft:heart_of_the_sea",
     "minecraft:nautilus_shell",
     "minecraft:prismarine_shard",
-    "minecraft:water_bucket"
+    "minecraft:water_bucket",
+    "eternia:water_mote"
   ]
 }

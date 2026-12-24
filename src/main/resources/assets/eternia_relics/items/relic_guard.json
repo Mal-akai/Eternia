@@ -1,1 +1,6 @@
-{"model":{"type":"minecraft:model","model":"eternia_relics:item/icons/relic_guard"}}
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "eternia_relics:item/relic_guard"
+  }
+}

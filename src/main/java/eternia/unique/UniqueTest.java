@@ -81,6 +81,9 @@ public final class UniqueTest {
 
     public static String test(ServerPlayer player) {
         WRONG.clear(); checks = 0; p = player; l = player.level();
+        // A Word's element can make its owner immune to a hit, so every run uses the same Word.
+        String word = eternia.artisans.PlayerWord.key(p);
+        eternia.artisans.PlayerWord.become(p, "REFLECT");
         var journal = PlayerPoints.journal(p); var before = journal.copy();
         var keys = p.getData(Progress.SLOTTED);
         var mode = p.gameMode.getGameModeForPlayer();
@@ -110,6 +113,7 @@ public final class UniqueTest {
             stage.forEach((q, s) -> l.setBlock(q, s, Block.UPDATE_CLIENTS));
             for (String k : List.copyOf(journal.keySet())) journal.remove(k);
             journal.merge(before); PlayerPoints.save(p);
+            eternia.artisans.PlayerWord.become(p, word);
             p.setData(Progress.SLOTTED, keys);
             p.removeAllEffects(); p.setGameMode(mode);
             p.teleportTo(l, back.x, back.y, back.z, java.util.Set.of(), yaw, pitch, false);

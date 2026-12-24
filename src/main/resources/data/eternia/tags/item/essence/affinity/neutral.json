@@ -38,6 +38,21 @@
     "minecraft:sand",
     "minecraft:stick",
     "minecraft:string",
-    "minecraft:written_book"
+    "minecraft:written_book",
+    "eternia:owlbear_hide",
+    "eternia:worg_pelt",
+    "eternia:troll_blood",
+    "eternia:hunter_helmet",
+    "eternia:hunter_chestplate",
+    "eternia:hunter_leggings",
+    "eternia:hunter_boots",
+    "eternia:bulette_helmet",
+    "eternia:bulette_chestplate",
+    "eternia:bulette_leggings",
+    "eternia:bulette_boots",
+    "eternia:magisteel_sword",
+    "eternia:orichalcum_sword",
+    "eternia:troll_draught",
+    "eternia:stoneward_tonic"
   ]
 }

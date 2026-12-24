@@ -1,1 +1,16 @@
-{"type":"minecraft:crafting_shaped","pattern":["OAO"," H "],"key":{"O":"eternia:orichalcum_ingot","A":"eternia:adamantite_ingot","H":"eternia:relic_hilt"},"result":{"id":"eternia_relics:relic_guard","count":1}}
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OAO",
+    " H "
+  ],
+  "key": {
+    "O": "eternia:orichalcum_ingot",
+    "A": "eternia:adamantite_ingot",
+    "H": "eternia:relic_hilt"
+  },
+  "result": {
+    "id": "eternia_relics:relic_guard",
+    "count": 1
+  }
+}

@@ -786,6 +786,8 @@ def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=1) + "\n")
 
+PARTS = json.loads((ROOT / "eternia/registry/monster_parts.json").read_text())["parts"]
+
 def main():
     runtime = []; notes = []; lang = {}
     souls_path = ROOT / "eternia/registry/creature_souls.json"
@@ -813,9 +815,19 @@ def main():
         write(ASSETS / f"items/{egg}.json", {"model": {"type": "minecraft:model", "model": f"eternia:item/{egg}"}})
         write(ASSETS / f"models/item/{egg}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"eternia:item/creature/{egg}"}})
         # Loot.
-        pools = [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": item, "functions": [
-            {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 0 if j else 1, "max": 1 + cr["tier"] // 2 + (0 if j else 1)}}]}]}
-                 for j, item in enumerate(cr["loot"])]
+        # 26.3 loot format: "modifier" and "condition" (the older "functions"/"conditions" keys are silently ignored).
+        looting = {"type": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting",
+                   "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}
+        def pool(item, lo, hi, *more): return {"rolls": 1, "entries": [{"type": "minecraft:item", "name": item, "modifier": [
+            {"type": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}, *more]}]}
+        pools = [pool(item, 0 if j else 1, 1 + cr["tier"] // 2 + (0 if j else 1)) for j, item in enumerate(cr["loot"])]
+        # Monster parts and motes (eternia/registry/monster_parts.json): only for a player's kill, and Looting helps.
+        for part in PARTS:
+            for d in part["drops"]:
+                if d["creature"] != cid: continue
+                by_player = {"type": "minecraft:killed_by_player"}
+                pools.append({"condition": by_player if d["chance"] >= 1 else {"type": "minecraft:all_of", "terms": [
+                    by_player, {"type": "minecraft:random_chance", "chance": d["chance"]}]}, **pool(f"eternia:{part['id']}", d["min"], d["max"], looting)})
         write(DATA / f"loot_table/entities/{cid}.json", {"type": "minecraft:entity", "pools": pools})
         # Natural spawns.
         weight = cr["weight"] or WEIGHT[cr["tier"]]
