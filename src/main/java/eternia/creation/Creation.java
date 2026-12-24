@@ -30,17 +30,23 @@ public final class Creation {
     /** Backgrounds: id, the stat it trained (Body index), the skill scroll it brings ("" none). PROVISIONAL kits. */
     public record Background(String id, String name, String story, int stat, String book, List<String> items) {}
     public static final List<Background> BACKGROUNDS = List.of(
-        new Background("warrior", "Hearth Guard", "You held a gap in a wall of green timber.\n+0.5 melee damage\nDriving Blow skill scroll", 2, "technique_driving_blow",
+        new Background("collector", "Relic Collector", "You searched Avalon for objects that remembered yesterday.\\n+1 accuracy, +1% crit\\nFirst cast from full • Mark loose items within 8 blocks with sparks", 6, "",
+            List.of("minecraft:brush", "minecraft:writable_book", "minecraft:spyglass", "minecraft:torch*12", "minecraft:bread*6")),
+        new Background("courier", "Courier", "You learned every shortcut by running messages between settlements.\\n+5% speed and +0.5 evasion\\nFirst cast from full • Recover 10 stamina", 0, "",
+            List.of("minecraft:compass", "minecraft:map", "minecraft:leather_boots", "minecraft:paper*8", "minecraft:bread*8")),
+        new Background("performer", "Entertainer", "You learned to hold a crowd when the trick went wrong.\\n+0.04 jump strength and +0.5 safe fall distance\\nFirst cast from full • Distract nearby pursuing mobs", 1, "",
+            List.of("minecraft:poppy*3", "minecraft:rabbit_hide", "minecraft:gold_nugget*3", "minecraft:bread*6")),
+        new Background("warrior", "Hearth Guard", "You held a gap in a wall of green timber.\n+0.5 melee damage\nDriving Blow skill scroll\nFirst cast from full • Strength for 3s", 2, "technique_driving_blow",
             List.of("minecraft:iron_sword", "minecraft:shield", "minecraft:leather_helmet", "minecraft:leather_chestplate", "minecraft:leather_leggings", "minecraft:leather_boots", "minecraft:bread*8")),
-        new Background("explorer", "Dragon Scout", "You mapped the flight paths of dragons.\n+5% speed and +0.5 evasion\nPassing Step skill scroll", 0, "dash",
+        new Background("explorer", "Dragon Scout", "You mapped the flight paths of dragons.\n+5% speed and +0.5 evasion\nPassing Step skill scroll\nFirst cast from full • Speed for 5s", 0, "dash",
             List.of("minecraft:cooked_beef*12", "minecraft:map", "minecraft:compass", "minecraft:oak_boat", "minecraft:torch*24", "minecraft:white_bed", "minecraft:spyglass")),
-        new Background("crafter", "Stone Mason", "You cut a shelter into a cliff.\n+5% mining speed", 5, "",
+        new Background("crafter", "Stone Mason", "You cut a shelter into a cliff.\n+5% mining speed\nFirst cast from full • Haste for 10s", 5, "",
             List.of("minecraft:stone_pickaxe", "minecraft:stone_axe", "minecraft:stone_shovel", "minecraft:crafting_table", "minecraft:furnace", "minecraft:oak_log*32", "minecraft:iron_ingot*8", "minecraft:bread*6")),
-        new Background("scholar", "Rune Scribe", "You traced the flow of Tao in ink.\n+1 accuracy, +1% crit\nMagic Sense skill scroll", 6, "magic_sense",
+        new Background("scholar", "Rune Scribe", "You traced the flow of Tao in ink.\n+1 accuracy, +1% crit\nMagic Sense skill scroll\nFirst cast from full • Outline an aimed foe for 5s", 6, "magic_sense",
             List.of("eternia_artisans:magic_ink*2", "minecraft:paper*16", "minecraft:writable_book", "minecraft:lantern", "minecraft:bread*8")),
-        new Background("warden", "Sun Warden", "You stood watch beneath the artificial sun.\n+1 armor", 3, "",
+        new Background("warden", "Sun Warden", "You stood watch beneath the artificial sun.\n+1 armor\nFirst cast from full • Guard yourself and nearby allies for 3s", 3, "",
             List.of("minecraft:shield", "minecraft:iron_chestplate", "minecraft:lantern", "minecraft:bread*8")),
-        new Background("climber", "Wyrm Climber", "You scaled the cliffs beneath a dragon nest.\n+0.04 jump strength and +0.5 safe fall distance", 1, "",
+        new Background("climber", "Wyrm Climber", "You scaled the cliffs beneath a dragon nest.\n+0.04 jump strength and +0.5 safe fall distance\nFirst cast from full • Slow falling for 8s", 1, "",
             List.of("minecraft:water_bucket", "minecraft:ladder*32", "minecraft:leather_boots", "minecraft:bread*8")));
 
     private static final Set<UUID> OPEN = new HashSet<>();
@@ -98,6 +104,7 @@ public final class Creation {
         if (!pending(p) || rerollsLeft(p) <= 0) return false;
         var d = PlayerPoints.journal(p);
         d.putInt("creationRerolls", d.getIntOr("creationRerolls", 0) + 1);
+        d.remove("campaignOffers");
         PlayerWord.reroll(p);
         PlayerPoints.save(p);
         return true;
@@ -123,6 +130,7 @@ public final class Creation {
         var d = PlayerPoints.journal(p);
         String gift = pack.skills().get(0).cast();
         eternia.progress.Packages.choose(p, pack);
+        d.remove("campaignOffers");
         d.putBoolean("created", true);
         d.putString("race", kind.id());
         d.putString("firstLesson", seal.answer().scroll());
@@ -143,6 +151,7 @@ public final class Creation {
         OPEN.remove(p.getUUID());
         if (WhiteRoom.in(p)) WhiteRoom.back(p);
         eternia.progress.Progress.sync(p);
+        p.sendSystemMessage(Component.literal("Four gift charges. Use /campaign to check risk and /campaign rest to recover."));
         String power = pack.name() + " (starting with " + pack.skills().get(0).name() + "; its other skills unlock as you use it)";
         p.sendSystemMessage(Component.literal("SYSTEMUS • Your wishes are granted. " + kind.name() + ", " + bg.name() + ", and the gift of " + power + ".").withColor(0xffce71));
         p.sendSystemMessage(Component.literal("Use your scroll. Cast your gift, innate technique and scroll skill once each for a reward. " + seal.answer().lesson()).withColor(0xff8a9aa6));

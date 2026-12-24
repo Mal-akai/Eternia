@@ -48,6 +48,7 @@ public final class Progress {
         Sanctum.register();
         Awakened.register();
         LOG_PACKAGES = Packages.ALL.size();
+        Campaign.register();
         eternia.creation.Creation.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Progress::network);
@@ -87,6 +88,7 @@ public final class Progress {
     }
 
     private static void tick(PlayerTickEvent.Post e) {
+        if (e.getEntity() instanceof ServerPlayer actor) Campaign.tick(actor);
         if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) {
             var nodes = PlayerPoints.soulNodes(p);
             int before = PlayerPoints.soulEarned(p);
@@ -233,6 +235,8 @@ public final class Progress {
         var mine = COOLDOWNS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
         long[] cd = mine.get(ability.id());
         if (cd != null && cd[0] > now) { p.sendOverlayMessage(Component.literal(ability.name() + " is recharging (" + ((cd[0] - now) / 20 + 1) + "s)")); return; }
+        int charges = Campaign.price(p, ability.id());
+        if (!Campaign.allowed(p, charges)) return;
         if (!canPay(p, ability)) {
             p.sendOverlayMessage(Component.literal(switch (ability.fuel()) {
                 case STAMINA -> "Not enough Stamina";
@@ -252,8 +256,11 @@ public final class Progress {
         try { hit = ability.cast().apply(p); } finally { eternia.word.SpecPowers.end(); }
         // No creature in sight is not a reason to refuse (Noxys): the move still goes off where you look, to show it
         // off or hit a tree. Only a refusal with a creature in sight (some other rule) stops it.
+        if (!hit && charges > 0) { p.sendOverlayMessage(Component.literal("No valid target or opening")); return; }
         if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(ability.name() + " can't be used right now")); return; }
-        pay(p, ability);
+        if (ability.cost()>0) pay(p, ability);
+        Campaign.state(p).rest=null;
+        if (charges>0) Campaign.spent(p, ability.id(),charges);
         int rest = ability.fuel() == Ability.Fuel.MANA ? (int) Math.round(ability.cooldownTicks() * PlayerPoints.circuitCooldown(p)) : ability.cooldownTicks();
         mine.put(ability.id(), new long[]{now + rest, rest});
         if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
