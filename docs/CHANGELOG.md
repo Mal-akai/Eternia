@@ -11,13 +11,14 @@ Author: Claude. Direction from GOD/Noxys (23 and 24 Dec 2026). Modelled on the i
   - Level 50: 10% stronger, 5% faster recharge
   - Level 75: 5% faster recharge, 10% cheaper
   - Level 100: 15% stronger, and the skill is mastered
-- **At level 100, in total:** 60% stronger, 30% faster recharge, 20% cheaper. 60 skills (every racial, Wish and birth skill, and a set of techniques and spells) also take a new name, and most gain a new effect. The list is data: `eternia/registry/mastered_skills.json`.
+- **At level 100, in total:** 60% stronger, 30% faster recharge, 20% cheaper.
+- **Skills almost never evolve;** abilities do. The rare few that evolve at level 100 are Dragon Breath, Dematerialize, and the Wish skills Quick Getaway, Bulk Up and Sprint Burst. The list is data: `eternia/registry/skill_evolutions.json`.
 - **Humans** level skills twice as fast, and unlock the skills of their ability package twice as fast.
 - **Where to see it:** Codex > Skills shows a bar on every practised skill, and its level, current buff, next milestone and current cost.
 - Mastery is saved in the soul journal, so it survives death and restarts. An administrator progression reset clears it.
 - **Not included:** casting time (every skill is instant, so there is none to shorten); Word powers used with the Word key, which grow by comprehension; operator playtest profiles.
 - Testing in game (operators): `/skilltree mastery <skill> <0-100>`.
-- PROVISIONAL BALANCE: every number and mastered name is a first playtest value.
+- PROVISIONAL BALANCE: every number, and which few skills evolve, is a first playtest value.
 
 # Half-blood physiology: Dragon and Demon Physiology, Humanity's Wish; dragon lore
 

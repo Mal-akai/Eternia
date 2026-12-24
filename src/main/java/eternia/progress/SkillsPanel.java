@@ -126,7 +126,7 @@ final class SkillsPanel extends Screen {
             g.text(font, "Level " + level + " / " + MasteryRules.CAP + (s.human() ? "  x" + MasteryRules.HUMAN : ""), dx, ty, GOLD, false); ty += 11;
             bar(g, dx, ty, Math.min(dw, 140), points); ty += 6;
             ty = g.textWithWordWrap(font, Component.literal((level == 0 ? "Use it to level it up." : "Now: +" + Math.round(MasteryRules.power(level)) + "% damage, healing and duration.")
-                + (next == 0 ? " Mastered. " + Mastery.gift(a) : " At level " + next + ": " + MasteryRules.buff(next) + (next == MasteryRules.CAP && !Mastery.gift(a).isEmpty() ? ", and a new effect" : "") + ".")), dx, ty, dw, MUTED, false) + 4;
+                + (next == 0 ? (Mastery.gift(a).isEmpty() ? " Mastered." : " Evolved from " + a.name() + ". " + Mastery.gift(a)) : " At level " + next + ": " + MasteryRules.buff(next) + (next == MasteryRules.CAP && !Mastery.gift(a).isEmpty() ? ", and it evolves" : "") + ".")), dx, ty, dw, MUTED, false) + 4;
             String fuel = a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase();
             g.text(font, "Cost: " + MasteryRules.cost(a.cost(), level) + " " + fuel, dx, ty, SKY, false); ty += 11;
             g.text(font, "Recharge: " + Math.round(MasteryRules.cooldown(a.cooldownTicks(), level) / 2f) / 10f + " s", dx, ty, SKY, false); ty += 11;

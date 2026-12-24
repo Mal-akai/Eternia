@@ -124,7 +124,7 @@ public final class Physiology {
         if (!wings(p)) return;
         if (!p.getAbilities().mayfly && !p.isCreative() && !p.isSpectator()) { p.getAbilities().mayfly = true; p.onUpdateAbilities(); }
         if (p.getAbilities().flying && !p.isCreative() && p.tickCount % 20 == 0) {
-            if (!eternia.power.Vitals.of(p).spendStamina(eternia.progress.Mastery.mastered(p, "dragon_wings") ? 2 : 4)) { setWings(p, false); p.sendSystemMessage(Component.literal("Your wings give out.").withStyle(ChatFormatting.GRAY), true); }
+            if (!eternia.power.Vitals.of(p).spendStamina(eternia.progress.MasteryRules.cost(4, eternia.progress.Mastery.level(p, "dragon_wings")))) { setWings(p, false); p.sendSystemMessage(Component.literal("Your wings give out.").withStyle(ChatFormatting.GRAY), true); }
         }
         if (p.getAbilities().flying && p.tickCount % 6 == 0) {
             Vec3 back = p.position().add(p.getLookAngle().multiply(-.4, 0, -.4)).add(0, 1.2, 0);
@@ -158,7 +158,7 @@ public final class Physiology {
         // Dragon Claw: bare-handed blows rend.
         if (e.getSource().getEntity() instanceof ServerPlayer p && race(p).equals("dragon") && p.getMainHandItem().isEmpty()
             && d(p).getLongOr("eternia_claws_until", 0L) > p.level().getGameTime() && e.getSource().getDirectEntity() == p)
-            e.setAmount(e.getAmount() + (eternia.progress.Mastery.mastered(p, "dragon_claw") ? 9 : 6));
+            e.setAmount(e.getAmount() + 6 * (1 + eternia.progress.MasteryRules.power(eternia.progress.Mastery.level(p, "dragon_claw")) / 100));
     }
 
     static void attack(AttackEntityEvent e) {

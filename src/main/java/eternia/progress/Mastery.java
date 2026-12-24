@@ -29,22 +29,23 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * Skill mastery (GOD/Noxys, 23 and 24 Dec 2026; the idea follows Tensura's skill proficiency, the code and numbers are
  * ours). Every skill cast from a key gains mastery with use, for every race, up to level 100. Humans gain it twice as
  * fast, and unlock the skills of their ability twice as fast too. Each level makes a skill a little stronger and quicker
- * to recharge, and the milestones 1, 10, 25, 50, 75 and 100 bring big buffs. Evolving belongs to abilities, not skills.
+ * to recharge, and the milestones 1, 10, 25, 50, 75 and 100 bring big buffs.
  *
- * <p>A skill listed in {@code eternia/registry/mastered_skills.json} also takes a new {@code name} at level 100 and may
- * gain extra steps {@code do} (with {@code target}, {@code radius}, {@code range}), in the format of
+ * <p>Abilities evolve at level 100; skills almost never do (GOD/Noxys, 24 Dec 2026). The rare few that can are listed in
+ * {@code eternia/registry/skill_evolutions.json}: a new {@code name}, a {@code desc} of what changes, and optional extra
+ * steps {@code do} (with {@code target}, {@code radius}, {@code range}), in the format of
  * {@link eternia.word.SpecPowers}. The rules are in {@link MasteryRules}.
  */
 public final class Mastery {
     private Mastery() {}
 
-    /** What a skill gains at level 100. {@code extra} is null when it is only described (built into the skill, or none). */
-    record Mastered(String name, String desc, eternia.word.WordPower.Cast extra) {}
-    static final Map<String, Mastered> MASTERED = new LinkedHashMap<>();
+    /** What a rare skill becomes at level 100. {@code extra} is null when the change is built into the skill itself. */
+    record Evolution(String name, String desc, eternia.word.WordPower.Cast extra) {}
+    static final Map<String, Evolution> EVOLUTIONS = new LinkedHashMap<>();
     static {
-        for (var entry : eternia.word.SpecPowers.readPublic("/eternia/registry/mastered_skills.json").entrySet()) {
+        for (var entry : eternia.word.SpecPowers.readPublic("/eternia/registry/skill_evolutions.json").entrySet()) {
             JsonObject j = entry.getValue().getAsJsonObject();
-            MASTERED.put(entry.getKey(), new Mastered(j.get("name").getAsString(), j.get("desc").getAsString(),
+            EVOLUTIONS.put(entry.getKey(), new Evolution(j.get("name").getAsString(), j.get("desc").getAsString(),
                 j.has("do") ? eternia.word.SpecPowers.cast(j, false) : null));
         }
     }
@@ -69,13 +70,13 @@ public final class Mastery {
 
     /** The skill's name at this level. */
     static String name(Ability a, int level) {
-        var m = MasteryRules.mastered(level) ? MASTERED.get(a.id()) : null;
+        var m = MasteryRules.mastered(level) ? EVOLUTIONS.get(a.id()) : null;
         return m == null ? a.name() : m.name();
     }
     static String name(ServerPlayer p, Ability a) { return name(a, level(p, a.id())); }
 
-    /** What level 100 adds to this skill besides the milestone buff; empty for most. */
-    static String gift(Ability a) { var m = MASTERED.get(a.id()); return m == null ? "" : m.desc(); }
+    /** What changes when this skill evolves at level 100; empty for the many that never do. */
+    static String gift(Ability a) { var m = EVOLUTIONS.get(a.id()); return m == null ? "" : m.desc(); }
 
     /** A real fight: a hostile creature in sight, or something hurt the player in the last ten seconds. */
     static boolean fighting(ServerPlayer p) {
@@ -96,7 +97,7 @@ public final class Mastery {
         try { hit = a.cast().apply(p); } finally { casting = null; boost = 1; }
         if (!hit) return false;
         before.forEach((e, old) -> { if (e.isAlive()) prolong(p, e, old, power); });
-        var mastered = MasteryRules.mastered(level) ? MASTERED.get(a.id()) : null;
+        var mastered = MasteryRules.mastered(level) ? EVOLUTIONS.get(a.id()) : null;
         if (mastered != null && mastered.extra() != null) mastered.extra().apply(p, false);
         return true;
     }
@@ -141,7 +142,7 @@ public final class Mastery {
         String buff = MasteryRules.buff(reached);
         if (MasteryRules.mastered(now)) {
             String gift = gift(a);
-            p.sendSystemMessage(Component.literal(a.name() + " is mastered (level " + now + ")" + (gift.isEmpty() ? "" : " and becomes " + name(a, now)) + ": " + buff + ". " + gift).withColor(0xffce71));
+            p.sendSystemMessage(Component.literal(a.name() + (gift.isEmpty() ? " is mastered (level " + now + ")" : " has evolved into " + name(a, now)) + ": " + buff + ". " + gift).withColor(0xffce71));
             p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.8f, 1.1f);
             ((ServerLevel) p.level()).sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1, p.getZ(), 40, 0.5, 0.8, 0.5, 0.08);
         } else {
@@ -158,8 +159,8 @@ public final class Mastery {
         String race = j.getStringOr("race", "");
         var saved = j.getCompoundOrEmpty(MasteryRules.KEY).copy();
         var bad = new ArrayList<String>();
-        for (var e : MASTERED.keySet()) if (!Abilities.ALL.containsKey(e)) bad.add("no skill " + e);
-        var data = eternia.word.SpecPowers.readPublic("/eternia/registry/mastered_skills.json");
+        for (var e : EVOLUTIONS.keySet()) if (!Abilities.ALL.containsKey(e)) bad.add("no skill " + e);
+        var data = eternia.word.SpecPowers.readPublic("/eternia/registry/skill_evolutions.json");
         for (var e : data.entrySet()) bad.addAll(eternia.word.SpecPowers.problems(e.getValue().getAsJsonObject()));
         var pulse = Abilities.ALL.get("tao_pulse");
         try {
@@ -191,7 +192,7 @@ public final class Mastery {
             if (stored != MasteryRules.MAX) bad.add("saved " + stored);
             if (!bad.isEmpty()) throw new IllegalStateException("mastery: " + bad);
             return "mastery ok: per use other race " + other + ", human " + human + "; damage " + plain + ", level 50 " + half + ", level 100 " + full
-                + "; barrier " + ticks + " ticks; saved " + stored + "; " + MASTERED.size() + " named mastered skills";
+                + "; barrier " + ticks + " ticks; saved " + stored + "; " + EVOLUTIONS.size() + " skills can evolve";
         } finally {
             j.putString("race", race); j.put(MasteryRules.KEY, saved); PlayerPoints.save(p);
         }

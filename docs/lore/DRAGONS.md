@@ -36,7 +36,7 @@ Limits: half-bloods feel hunger more (a dragon body runs hot), and Dragon's Pres
 - **Mana Sense:** feels nearby mana and Tao as pressure.
 
 ## Humankind (direction CANON; details PROPOSAL)
-- **Mastery,** modelled on Tensura's skill proficiency: every skill gains mastery as you use it. Humans gain mastery twice as fast as any other race, and unlock their ability's skills twice as fast. Skills level up to 100 and get stronger, faster and cheaper, with big buffs at 1, 10, 25, 50, 75 and 100. Abilities, not skills, evolve.
+- **Mastery,** modelled on Tensura's skill proficiency: every skill gains mastery as you use it. Humans gain mastery twice as fast as any other race, and unlock their ability's skills twice as fast. Skills level up to 100 and get stronger, faster and cheaper, with big buffs at 1, 10, 25, 50, 75 and 100. Abilities evolve at 100; only a rare few skills do.
 - **The Wish (CANON):** every human gets one extra random skill or ability, of random rarity and category, that benefits them. Because of Dark's wish for a fun world, some are goofy.
 
 ## The new dragon culture after the Dragon Wars (PROPOSAL)

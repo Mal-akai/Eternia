@@ -1,0 +1,7 @@
+{
+  "dragon_breath": {"name": "Cataclysm Breath", "desc": "The blast also throws foes back.", "target": "cone", "radius": 9, "do": [["push", 1.4, 0.3]]},
+  "demon_dematerialize": {"name": "Phantom Body", "desc": "Ghost form drains half the mana."},
+  "wish_quick_getaway": {"name": "Grand Exit", "desc": "Everything hunting you forgets why, and you keep running.", "target": "self", "radius": 0, "do": [["forget", 16], ["self", "minecraft:speed", 6, 1]]},
+  "wish_bulk_up": {"name": "Titan Up", "desc": "Your bulk also shields you.", "target": "self", "radius": 0, "do": [["shield", 10]]},
+  "wish_sprint_burst": {"name": "Sonic Burst", "desc": "You keep the pace with ease.", "target": "self", "radius": 0, "do": [["stamina", 40], ["self", "minecraft:jump_boost", 8, 1]]}
+}
