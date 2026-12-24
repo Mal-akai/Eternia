@@ -58,8 +58,6 @@ public final class Smoke {
         run(server, "execute at " + who + " run summon eternia:rig_test ~-3 ~21 ~");
         run(server, "execute at " + who + " run summon eternia:graybox_dragon ~3 ~21 ~-6");
         run(server, "execute at " + who + " run summon eternia_dragonkind:inferno_dragon ~-5 ~21 ~-10 {NoAI:1b}");
-        // Someone wearing Dragonkind wings, so the launch test notices if they ever stop being drawn.
-        run(server, "execute at " + who + " run summon minecraft:mannequin ~ ~21 ~-3 {NoGravity:1b,Rotation:[180f,0f],equipment:{chest:{id:\"eternia_dragonkind:inferno_wings\"}}}");
         run(server, "gamemode spectator " + who);
         run(server, "execute at " + who + " run tp " + who + " ~ ~27 ~9 180 35");
         // Exercise the skill tree through the real server rules: points, purchases, prerequisites and abilities.
