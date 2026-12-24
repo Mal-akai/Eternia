@@ -145,6 +145,8 @@
       "id": "eternia_dragonkind:earth_longsword",
       "required": false
     },
+    "eternia:magisteel_sword",
+    "eternia:orichalcum_sword",
     {
       "id": "eternia_relics:kusanagi",
       "required": false
@@ -160,8 +162,6 @@
     {
       "id": "eternia_relics:zomorrodnegar",
       "required": false
-    },
-    "eternia:magisteel_sword",
-    "eternia:orichalcum_sword"
+    }
   ]
 }

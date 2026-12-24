@@ -151,30 +151,6 @@
     "minecraft:string",
     "minecraft:water_bucket",
     "minecraft:wind_charge",
-    {
-      "id": "eternia_relics:balmung",
-      "required": false
-    },
-    {
-      "id": "eternia_relics:durandal",
-      "required": false
-    },
-    {
-      "id": "eternia_relics:excalibur",
-      "required": false
-    },
-    {
-      "id": "eternia_relics:fragarach",
-      "required": false
-    },
-    {
-      "id": "eternia_relics:harpe",
-      "required": false
-    },
-    {
-      "id": "eternia_relics:gae_bolg",
-      "required": false
-    },
     "eternia:owlbear_hide",
     "eternia:worg_pelt",
     "eternia:griffon_feather",
@@ -199,6 +175,30 @@
     "eternia:ice_mote",
     "eternia:lightning_mote",
     "eternia:light_mote",
-    "eternia:darkness_mote"
+    "eternia:darkness_mote",
+    {
+      "id": "eternia_relics:balmung",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:durandal",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:excalibur",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:fragarach",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:harpe",
+      "required": false
+    },
+    {
+      "id": "eternia_relics:gae_bolg",
+      "required": false
+    }
   ]
 }
