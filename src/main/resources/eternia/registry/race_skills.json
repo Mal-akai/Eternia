@@ -1,0 +1,747 @@
+{
+ "skills": [
+  {
+   "id": "dragon_eye",
+   "name": "Dragon Eye",
+   "desc": "Toggle. See in the dark; living things nearby glow when you open it.",
+   "fuel": "MANA",
+   "cost": 2,
+   "cd": 2,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "TAO",
+   "do": [
+    [
+     "race",
+     "eye"
+    ]
+   ]
+  },
+  {
+   "id": "dragon_claw",
+   "name": "Dragon Claw",
+   "desc": "Your hands harden into claws for 12s: bare-handed blows deal +6 damage.",
+   "fuel": "STAMINA",
+   "cost": 18,
+   "cd": 20,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "claws"
+    ],
+    [
+     "self",
+     "minecraft:strength",
+     12,
+     0
+    ]
+   ],
+   "stamina": 18
+  },
+  {
+   "id": "dragon_wings",
+   "name": "Dragon Wings",
+   "desc": "Toggle. Wings unfold: double-jump to fly. Flapping costs stamina.",
+   "fuel": "STAMINA",
+   "cost": 10,
+   "cd": 3,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "WIND",
+   "do": [
+    [
+     "race",
+     "wings"
+    ]
+   ],
+   "stamina": 10
+  },
+  {
+   "id": "dragon_breath",
+   "name": "Dragon Breath",
+   "desc": "A 9-block cone of your own element.",
+   "fuel": "MANA",
+   "cost": 30,
+   "cd": 18,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "FIRE",
+   "do": [
+    [
+     "race",
+     "breath"
+    ]
+   ]
+  },
+  {
+   "id": "dragons_presence",
+   "name": "Dragon's Presence",
+   "desc": "Weaker creatures within 14 blocks falter, slow and back away.",
+   "fuel": "MANA",
+   "cost": 20,
+   "cd": 30,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "TAO",
+   "do": [
+    [
+     "race",
+     "presence"
+    ]
+   ]
+  },
+  {
+   "id": "demon_dematerialize",
+   "name": "Dematerialize",
+   "desc": "Toggle ghost form: physical damage passes through you, magic hits twice as hard. Drains mana.",
+   "fuel": "MANA",
+   "cost": 5,
+   "cd": 3,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "DARK",
+   "do": [
+    [
+     "race",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "id": "demon_mana_sense",
+   "name": "Mana Sense",
+   "desc": "Feel every spark of mana within 28 blocks: living things glow.",
+   "fuel": "MANA",
+   "cost": 8,
+   "cd": 15,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "DARK",
+   "do": [
+    [
+     "race",
+     "sense"
+    ]
+   ]
+  },
+  {
+   "id": "wish_quick_getaway",
+   "name": "Quick Getaway",
+   "desc": "Dash away, leaving a puff of smoke and a moment of invisibility.",
+   "fuel": "STAMINA",
+   "cost": 14,
+   "cd": 16,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "dash",
+     1.9,
+     0.3
+    ],
+    [
+     "self",
+     "minecraft:invisibility",
+     2,
+     0
+    ]
+   ],
+   "stamina": 14,
+   "rarity": "Rare"
+  },
+  {
+   "id": "wish_pocket_lantern",
+   "name": "Pocket Lantern",
+   "desc": "See in the dark for a minute.",
+   "fuel": "MANA",
+   "cost": 6,
+   "cd": 60,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "LIGHT",
+   "do": [
+    [
+     "self",
+     "minecraft:night_vision",
+     60,
+     0
+    ]
+   ],
+   "rarity": "Rare"
+  },
+  {
+   "id": "wish_second_wind",
+   "name": "Second Wind",
+   "desc": "Catch your breath: restore 40 stamina.",
+   "fuel": "MANA",
+   "cost": 8,
+   "cd": 45,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "HEALING",
+   "do": [
+    [
+     "stamina",
+     40
+    ]
+   ],
+   "rarity": "Rare"
+  },
+  {
+   "id": "wish_featherfall",
+   "name": "Featherfall",
+   "desc": "Float down gently for 10s.",
+   "fuel": "MANA",
+   "cost": 6,
+   "cd": 20,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "WIND",
+   "do": [
+    [
+     "self",
+     "minecraft:slow_falling",
+     10,
+     0
+    ]
+   ],
+   "rarity": "Rare"
+  },
+  {
+   "id": "wish_hop_scotch",
+   "name": "Hop Scotch",
+   "desc": "Bouncy legs: Jump Boost II for 20s.",
+   "fuel": "STAMINA",
+   "cost": 8,
+   "cd": 30,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "self",
+     "minecraft:jump_boost",
+     20,
+     1
+    ]
+   ],
+   "stamina": 8,
+   "rarity": "Rare"
+  },
+  {
+   "id": "wish_mighty_sneeze",
+   "name": "Mighty Sneeze",
+   "desc": "ACHOO. Blasts everything in front of you backwards.",
+   "fuel": "STAMINA",
+   "cost": 10,
+   "cd": 14,
+   "target": "cone",
+   "range": 5,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "push",
+     2.2,
+     0.4
+    ],
+    [
+     "damage",
+     1
+    ]
+   ],
+   "stamina": 10,
+   "rarity": "Rare"
+  },
+  {
+   "id": "wish_hold_my_breath",
+   "name": "Hold My Breath",
+   "desc": "Breathe underwater for a minute.",
+   "fuel": "MANA",
+   "cost": 6,
+   "cd": 60,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "WATER",
+   "do": [
+    [
+     "self",
+     "minecraft:water_breathing",
+     60,
+     0
+    ]
+   ],
+   "rarity": "Rare"
+  },
+  {
+   "id": "wish_spicy",
+   "name": "Spicy",
+   "desc": "You ate something hot. Fire Resistance for 30s.",
+   "fuel": "MANA",
+   "cost": 10,
+   "cd": 60,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "FIRE",
+   "do": [
+    [
+     "self",
+     "minecraft:fire_resistance",
+     30,
+     0
+    ]
+   ],
+   "rarity": "Rare"
+  },
+  {
+   "id": "wish_dad_joke",
+   "name": "Dad Joke",
+   "desc": "A joke so bad that nearby foes are dizzy for 4s.",
+   "fuel": "MANA",
+   "cost": 8,
+   "cd": 20,
+   "target": "area",
+   "range": 0,
+   "radius": 6,
+   "theme": "PSYCHIC",
+   "do": [
+    [
+     "effect",
+     "minecraft:nausea",
+     4,
+     0
+    ],
+    [
+     "effect",
+     "minecraft:slowness",
+     3,
+     0
+    ]
+   ],
+   "rarity": "Rare"
+  },
+  {
+   "id": "wish_lucky_day",
+   "name": "Lucky Day",
+   "desc": "Fortune favours you: Luck for 2 minutes.",
+   "fuel": "MANA",
+   "cost": 10,
+   "cd": 120,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "LIGHT",
+   "do": [
+    [
+     "self",
+     "minecraft:luck",
+     120,
+     1
+    ]
+   ],
+   "rarity": "Epic"
+  },
+  {
+   "id": "wish_otter_mode",
+   "name": "Otter Mode",
+   "desc": "Swim like an otter for 30s.",
+   "fuel": "STAMINA",
+   "cost": 10,
+   "cd": 40,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "WATER",
+   "do": [
+    [
+     "self",
+     "minecraft:dolphins_grace",
+     30,
+     0
+    ]
+   ],
+   "stamina": 10,
+   "rarity": "Epic"
+  },
+  {
+   "id": "wish_hasty_hands",
+   "name": "Hasty Hands",
+   "desc": "Mine and chop faster: Haste II for 60s.",
+   "fuel": "STAMINA",
+   "cost": 12,
+   "cd": 60,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "self",
+     "minecraft:haste",
+     60,
+     1
+    ]
+   ],
+   "stamina": 12,
+   "rarity": "Epic"
+  },
+  {
+   "id": "wish_power_nap",
+   "name": "Power Nap",
+   "desc": "A ten-second nap anywhere. Heal 8, but you're groggy.",
+   "fuel": "MANA",
+   "cost": 12,
+   "cd": 40,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "HEALING",
+   "do": [
+    [
+     "selfheal",
+     8
+    ],
+    [
+     "self",
+     "minecraft:slowness",
+     3,
+     1
+    ]
+   ],
+   "rarity": "Epic"
+  },
+  {
+   "id": "wish_magnet_hands",
+   "name": "Magnet Hands",
+   "desc": "Pull every loose item within 10 blocks to you.",
+   "fuel": "MANA",
+   "cost": 6,
+   "cd": 10,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "GRAVITY",
+   "do": [
+    [
+     "gather",
+     10
+    ]
+   ],
+   "rarity": "Epic"
+  },
+  {
+   "id": "wish_stink_cloud",
+   "name": "Stink Cloud",
+   "desc": "Nobody wants to be near you: foes nearby are poisoned and dizzy.",
+   "fuel": "MANA",
+   "cost": 12,
+   "cd": 25,
+   "target": "area",
+   "range": 0,
+   "radius": 5,
+   "theme": "POISON",
+   "do": [
+    [
+     "effect",
+     "minecraft:poison",
+     4,
+     0
+    ],
+    [
+     "effect",
+     "minecraft:nausea",
+     4,
+     0
+    ]
+   ],
+   "rarity": "Epic"
+  },
+  {
+   "id": "wish_glow_up",
+   "name": "Glow Up",
+   "desc": "You look incredible. Glow, and gain a 6-point shield.",
+   "fuel": "MANA",
+   "cost": 10,
+   "cd": 40,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "LIGHT",
+   "do": [
+    [
+     "self",
+     "minecraft:glowing",
+     20,
+     0
+    ],
+    [
+     "shield",
+     6
+    ]
+   ],
+   "rarity": "Epic"
+  },
+  {
+   "id": "wish_leap_of_faith",
+   "name": "Leap of Faith",
+   "desc": "A huge forward leap.",
+   "fuel": "STAMINA",
+   "cost": 14,
+   "cd": 14,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "dash",
+     1.6,
+     0.9
+    ],
+    [
+     "self",
+     "minecraft:slow_falling",
+     3,
+     0
+    ]
+   ],
+   "stamina": 14,
+   "rarity": "Epic"
+  },
+  {
+   "id": "wish_hype_man",
+   "name": "Hype Man",
+   "desc": "Pump up your friends: allies nearby gain Speed for 15s.",
+   "fuel": "MANA",
+   "cost": 12,
+   "cd": 45,
+   "target": "allies",
+   "range": 0,
+   "radius": 10,
+   "theme": "SOUND",
+   "do": [
+    [
+     "effect",
+     "minecraft:speed",
+     15,
+     0
+    ]
+   ],
+   "rarity": "Epic"
+  },
+  {
+   "id": "wish_battle_cry",
+   "name": "Battle Cry",
+   "desc": "Allies nearby gain Strength for 12s.",
+   "fuel": "STAMINA",
+   "cost": 16,
+   "cd": 60,
+   "target": "allies",
+   "range": 0,
+   "radius": 10,
+   "theme": "SOUND",
+   "do": [
+    [
+     "effect",
+     "minecraft:strength",
+     12,
+     0
+    ]
+   ],
+   "stamina": 16,
+   "rarity": "Unique"
+  },
+  {
+   "id": "wish_group_hug",
+   "name": "Group Hug",
+   "desc": "Everyone nearby heals 6 and regenerates.",
+   "fuel": "MANA",
+   "cost": 18,
+   "cd": 60,
+   "target": "allies",
+   "range": 0,
+   "radius": 8,
+   "theme": "HEALING",
+   "do": [
+    [
+     "heal",
+     6
+    ],
+    [
+     "effect",
+     "minecraft:regeneration",
+     6,
+     0
+    ]
+   ],
+   "rarity": "Unique"
+  },
+  {
+   "id": "wish_blink_step",
+   "name": "Blink Step",
+   "desc": "Step through space up to 10 blocks.",
+   "fuel": "MANA",
+   "cost": 14,
+   "cd": 10,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "SPACE",
+   "do": [
+    [
+     "blink",
+     10
+    ]
+   ],
+   "rarity": "Unique"
+  },
+  {
+   "id": "wish_fire_fingers",
+   "name": "Fire Fingers",
+   "desc": "Snap, and your target bursts into flame.",
+   "fuel": "MANA",
+   "cost": 12,
+   "cd": 10,
+   "target": "aimed",
+   "range": 16,
+   "radius": 0,
+   "theme": "FIRE",
+   "do": [
+    [
+     "damage",
+     4,
+     "FIRE"
+    ],
+    [
+     "fire",
+     4
+    ]
+   ],
+   "rarity": "Unique"
+  },
+  {
+   "id": "wish_frost_breath",
+   "name": "Frost Breath",
+   "desc": "Breathe a freezing cone.",
+   "fuel": "MANA",
+   "cost": 14,
+   "cd": 14,
+   "target": "cone",
+   "range": 6,
+   "radius": 0,
+   "theme": "ICE",
+   "do": [
+    [
+     "damage",
+     4,
+     "ICE"
+    ],
+    [
+     "freeze",
+     3
+    ],
+    [
+     "effect",
+     "minecraft:slowness",
+     3,
+     1
+    ]
+   ],
+   "rarity": "Unique"
+  },
+  {
+   "id": "wish_fresh_start",
+   "name": "Fresh Start",
+   "desc": "Shake off every bad effect and heal 4.",
+   "fuel": "MANA",
+   "cost": 14,
+   "cd": 45,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "HEALING",
+   "do": [
+    [
+     "cleanse"
+    ],
+    [
+     "selfheal",
+     4
+    ]
+   ],
+   "rarity": "Unique"
+  },
+  {
+   "id": "wish_bulk_up",
+   "name": "Bulk Up",
+   "desc": "Resistance II and Strength for 15s.",
+   "fuel": "STAMINA",
+   "cost": 24,
+   "cd": 60,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "self",
+     "minecraft:resistance",
+     15,
+     1
+    ],
+    [
+     "self",
+     "minecraft:strength",
+     15,
+     0
+    ]
+   ],
+   "stamina": 24,
+   "rarity": "Legendary"
+  },
+  {
+   "id": "wish_sprint_burst",
+   "name": "Sprint Burst",
+   "desc": "Speed III for 8s and 20 stamina back.",
+   "fuel": "STAMINA",
+   "cost": 10,
+   "cd": 30,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "self",
+     "minecraft:speed",
+     8,
+     2
+    ],
+    [
+     "stamina",
+     20
+    ]
+   ],
+   "stamina": 10,
+   "rarity": "Legendary"
+  }
+ ]
+}

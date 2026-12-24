@@ -1,3 +1,43 @@
+# Half-blood physiology: Dragon and Demon Physiology, Humanity's Wish; dragon lore
+
+Author: Claude. Lore and direction from GOD/Noxys (24 Dec 2026).
+
+- **Player dragons and demons are half-bloods:** they have the race's powers while looking mostly human. The new `docs/lore/DRAGONS.md` holds the canon:
+  - **The Mother**, High Queen, the source of all dragons;
+  - **Ragnar**, Dragon King of Destruction, the strongest dragon alive;
+  - the half-blood rule.
+  
+  It also proposes the culture that grew up after the Dragon Wars: the Accord of Ash, Ragnar's Throne of Cinders, The Mother's Cradle, aeries and hoards, the Rite of Ascension, deed-names, the Emberkin and Draconic. All of this is marked as a proposal for GOD/Noxys and Aristotle to change.
+- **Dragon Physiology** (modelled on Tensura's dragon intrinsics):
+  - **Passive:**
+    - *Dragon Scales:* +4 armour, +2 toughness;
+    - *Dragon Body:* +6 max health, +1 attack damage, 12% bigger.
+  - **New skills:**
+    - **Dragon Eye:** toggle night vision; nearby living things glow when you open it.
+    - **Dragon Claw:** bare-handed blows deal +6 damage, plus Strength, for 12s.
+    - **Dragon Wings:** toggle real flight (double-jump to fly). Flapping costs stamina, and you get slow falling when you fold them.
+    - **Dragon Breath:** a 9-block cone of your Word's element, defaulting to fire.
+    - **Dragon's Presence:** weaker creatures falter, slow down and back off.
+- **Demon Physiology:**
+  - **Energy Body:** double max mana, which refills 3% a second.
+  - **Mana Is Life:** at 0 mana you lose health very fast, then die.
+  - **Dematerialize:** toggle a ghost form, in which physical damage passes through you, **magic hits twice as hard**, you can't strike, and mana drains.
+  - **Mana Sense:** reveals living things within 28 blocks.
+- **Humanity's Wish:** every human gets one random bonus skill from a pool of 26. The pool is mostly helpful, sometimes goofy:
+  - Rare: Quick Getaway, Mighty Sneeze, Dad Joke and others;
+  - Epic: Stink Cloud, Glow Up, Power Nap and others;
+  - Unique: Battle Cry, Group Hug, Fire Fingers and others;
+  - Legendary: Bulk Up and Sprint Burst.
+  
+  The roll is fixed per soul.
+- **Who gets the skills:** new characters get their race's skills in the White Room, and existing characters get them on their next login. Racial and Wish skills never appear as scrolls or book drops.
+- **Not in this update:** visible dragon wings, tail and scales, and demon marks, which need new player-model art. Also still to come: human mastery, and Dragonification.
+- CI checks:
+  - a dragon's armour, size and wing flight;
+  - a demon's doubled mana, and that ghost form blocks physical damage;
+  - the Wish pool's odds.
+- PROVISIONAL BALANCE: every number is a first playtest value.
+
 # Fate Cache 2.0: high risk, high reward, found in the wild; bundle-style satchels; eggs in creative
 
 Author: Claude. Asked for by GOD/Noxys.
