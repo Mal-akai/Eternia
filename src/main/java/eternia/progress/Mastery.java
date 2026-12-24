@@ -26,58 +26,56 @@ import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
- * Skill mastery (GOD/Noxys, 23 Dec 2026; the idea follows Tensura's skill proficiency, the code and numbers are ours).
- * Every skill cast from a key gains mastery with use, for every race. Humans gain it twice as fast, and unlock the
- * skills of their ability package twice as fast too. Ranks make a skill cheaper and quicker to recharge; at full
- * mastery it <b>evolves</b>: damage, healing and effect durations grow by half, and some skills gain something new.
+ * Skill mastery (GOD/Noxys, 23 and 24 Dec 2026; the idea follows Tensura's skill proficiency, the code and numbers are
+ * ours). Every skill cast from a key gains mastery with use, for every race, up to level 100. Humans gain it twice as
+ * fast, and unlock the skills of their ability twice as fast too. Each level makes a skill a little stronger and quicker
+ * to recharge, and the milestones 1, 10, 25, 50, 75 and 100 bring big buffs. Evolving belongs to abilities, not skills.
  *
- * <p>Evolutions are data in {@code eternia/registry/skill_evolutions.json}: skill id to {@code name}, {@code desc} and
- * optional extra steps {@code do} (with {@code target}, {@code radius}, {@code range}), in the format of
- * {@link eternia.word.SpecPowers}. A skill without an entry becomes "Greater &lt;name&gt;". The rules are in {@link MasteryRules}.
+ * <p>A skill listed in {@code eternia/registry/mastered_skills.json} also takes a new {@code name} at level 100 and may
+ * gain extra steps {@code do} (with {@code target}, {@code radius}, {@code range}), in the format of
+ * {@link eternia.word.SpecPowers}. The rules are in {@link MasteryRules}.
  */
 public final class Mastery {
     private Mastery() {}
 
-    /** What a skill becomes. {@code extra} is null when the evolution only strengthens the skill. */
-    record Evolution(String name, String desc, eternia.word.WordPower.Cast extra) {}
-    static final Map<String, Evolution> EVOLUTIONS = new LinkedHashMap<>();
+    /** What a skill gains at level 100. {@code extra} is null when it is only described (built into the skill, or none). */
+    record Mastered(String name, String desc, eternia.word.WordPower.Cast extra) {}
+    static final Map<String, Mastered> MASTERED = new LinkedHashMap<>();
     static {
-        for (var entry : eternia.word.SpecPowers.readPublic("/eternia/registry/skill_evolutions.json").entrySet()) {
+        for (var entry : eternia.word.SpecPowers.readPublic("/eternia/registry/mastered_skills.json").entrySet()) {
             JsonObject j = entry.getValue().getAsJsonObject();
-            EVOLUTIONS.put(entry.getKey(), new Evolution(j.get("name").getAsString(), j.get("desc").getAsString(),
+            MASTERED.put(entry.getKey(), new Mastered(j.get("name").getAsString(), j.get("desc").getAsString(),
                 j.has("do") ? eternia.word.SpecPowers.cast(j, false) : null));
         }
     }
 
-    /** The player whose evolved skill is taking effect right now (server thread only). */
-    private static ServerPlayer evolving;
+    /** The player whose practised skill is taking effect right now, and how much stronger it is (server thread only). */
+    private static ServerPlayer casting;
+    private static float boost = 1;
 
     static void register() {
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e) -> {
-            if (evolving == null || e.getEntity() == evolving) return;
+            if (casting == null || e.getEntity() == casting) return;
             var by = e.getSource().getEntity();   // some skills deal plain magic damage that names no attacker
-            if (by == null || by == evolving) e.setAmount(e.getAmount() * MasteryRules.EVOLVED_POWER);
+            if (by == null || by == casting) e.setAmount(e.getAmount() * boost);
         });
-        NeoForge.EVENT_BUS.addListener((LivingHealEvent e) -> { if (evolving != null) e.setAmount(e.getAmount() * MasteryRules.EVOLVED_POWER); });
+        NeoForge.EVENT_BUS.addListener((LivingHealEvent e) -> { if (casting != null) e.setAmount(e.getAmount() * boost); });
     }
 
-    public static int of(ServerPlayer p, String skill) { return MasteryRules.get(PlayerPoints.journal(p), skill); }
-    public static boolean evolved(ServerPlayer p, String skill) { return MasteryRules.evolved(of(p, skill)); }
-    static boolean human(ServerPlayer p) { return eternia.race.Physiology.race(p).equals("human"); }
+    /** The skill's mastery level, 0 to 100. */
+    public static int level(ServerPlayer p, String skill) { return MasteryRules.level(MasteryRules.get(PlayerPoints.journal(p), skill)); }
+    public static boolean mastered(ServerPlayer p, String skill) { return MasteryRules.mastered(level(p, skill)); }
+    public static boolean human(ServerPlayer p) { return eternia.race.Physiology.race(p).equals("human"); }
 
-    /** The skill's name at this mastery. */
-    static String name(Ability a, int mastery) {
-        if (!MasteryRules.evolved(mastery)) return a.name();
-        var e = EVOLUTIONS.get(a.id());
-        return e == null ? "Greater " + a.name() : e.name();
+    /** The skill's name at this level. */
+    static String name(Ability a, int level) {
+        var m = MasteryRules.mastered(level) ? MASTERED.get(a.id()) : null;
+        return m == null ? a.name() : m.name();
     }
-    static String name(ServerPlayer p, Ability a) { return name(a, of(p, a.id())); }
+    static String name(ServerPlayer p, Ability a) { return name(a, level(p, a.id())); }
 
-    /** What the evolved form adds, for the skills page. */
-    static String evolution(Ability a) {
-        var e = EVOLUTIONS.get(a.id());
-        return (e == null ? "" : e.desc() + " ") + "Damage, healing and effect durations +50%.";
-    }
+    /** What level 100 adds to this skill besides the milestone buff; empty for most. */
+    static String gift(Ability a) { var m = MASTERED.get(a.id()); return m == null ? "" : m.desc(); }
 
     /** A real fight: a hostile creature in sight, or something hurt the player in the last ten seconds. */
     static boolean fighting(ServerPlayer p) {
@@ -85,19 +83,21 @@ public final class Mastery {
             || p.getLastHurtByMob() != null && p.tickCount - p.getLastHurtByMobTimestamp() < 200;
     }
 
-    /** Casts the skill, in its evolved form if the player has mastered it. */
+    /** Casts the skill as strongly as the player has practised it. */
     static boolean cast(ServerPlayer p, Ability a) {
-        if (!evolved(p, a.id())) return a.cast().apply(p);
+        int level = level(p, a.id());
+        if (level == 0 || a.id().startsWith("legend_")) return a.cast().apply(p);
+        float power = 1 + MasteryRules.power(level) / 100;
         var before = new HashMap<LivingEntity, Map<Holder<MobEffect>, MobEffectInstance>>();
         for (var e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(32))) before.put(e, effects(e));
         before.put(p, effects(p));   // the search above skips spectators
         boolean hit;
-        evolving = p;
-        try { hit = a.cast().apply(p); } finally { evolving = null; }
+        casting = p; boost = power;
+        try { hit = a.cast().apply(p); } finally { casting = null; boost = 1; }
         if (!hit) return false;
-        before.forEach((e, old) -> { if (e.isAlive()) prolong(p, e, old); });
-        var evolution = EVOLUTIONS.get(a.id());
-        if (evolution != null && evolution.extra() != null) evolution.extra().apply(p, false);
+        before.forEach((e, old) -> { if (e.isAlive()) prolong(p, e, old, power); });
+        var mastered = MasteryRules.mastered(level) ? MASTERED.get(a.id()) : null;
+        if (mastered != null && mastered.extra() != null) mastered.extra().apply(p, false);
         return true;
     }
 
@@ -107,66 +107,78 @@ public final class Mastery {
         return out;
     }
 
-    /** Effects the cast just gave last half again as long (never the caster's own drawbacks, nor a countdown to death). */
-    private static void prolong(ServerPlayer p, LivingEntity e, Map<Holder<MobEffect>, MobEffectInstance> old) {
+    /** Effects the cast just gave last longer (never the caster's own drawbacks, nor a countdown to death). */
+    private static void prolong(ServerPlayer p, LivingEntity e, Map<Holder<MobEffect>, MobEffectInstance> old, float power) {
         for (var i : new ArrayList<>(e.getActiveEffects())) {
             var was = old.get(i.getEffect());
             if (was != null && was.getAmplifier() == i.getAmplifier() && was.getDuration() == i.getDuration()) continue;
             if (i.isInfiniteDuration() || i.getEffect().value() == Status.DOOMED.get()) continue;
             if (e == p && i.getEffect().value().getCategory() == MobEffectCategory.HARMFUL) continue;
-            e.addEffect(new MobEffectInstance(i.getEffect(), (int) (i.getDuration() * MasteryRules.EVOLVED_POWER), i.getAmplifier(), i.isAmbient(), i.isVisible()), p);
+            e.addEffect(new MobEffectInstance(i.getEffect(), Math.round(i.getDuration() * power), i.getAmplifier(), i.isAmbient(), i.isVisible()), p);
         }
     }
 
     /** Called after a successful cast. */
     static void used(ServerPlayer p, Ability a, boolean fight) {
         if (a.id().startsWith("legend_")) return;   // operator playtest moves are not the player's own
-        int before = of(p, a.id());
+        int before = MasteryRules.get(PlayerPoints.journal(p), a.id());
         if (before < MasteryRules.MAX) set(p, a, before + MasteryRules.gain(a.cooldownTicks(), human(p), fight));
     }
 
-    /** Sets a skill's mastery and tells the player about a new rank. */
-    static void set(ServerPlayer p, Ability a, int mastery) {
-        int before = of(p, a.id());
-        MasteryRules.set(PlayerPoints.journal(p), a.id(), mastery);
+    /** Sets a skill's mastery points and tells the player about a new level. */
+    static void set(ServerPlayer p, Ability a, int points) {
+        int before = level(p, a.id());
+        MasteryRules.set(PlayerPoints.journal(p), a.id(), points);
         PlayerPoints.save(p);
-        int now = of(p, a.id()), rank = MasteryRules.rank(now);
-        if (rank <= MasteryRules.rank(before)) return;
-        if (MasteryRules.evolved(now)) {
-            p.sendSystemMessage(Component.literal(a.name() + " has evolved into " + name(a, now) + "! " + evolution(a)).withColor(0xffce71));
+        int now = level(p, a.id());
+        if (now <= before) return;
+        if (!MasteryRules.milestone(before, now)) {
+            p.sendOverlayMessage(Component.literal(a.name() + "  •  level " + now).withColor(0xff94dbca));
+            return;
+        }
+        int reached = 0;
+        for (int m : MasteryRules.MILESTONES) if (m <= now) reached = m;
+        String buff = MasteryRules.buff(reached);
+        if (MasteryRules.mastered(now)) {
+            String gift = gift(a);
+            p.sendSystemMessage(Component.literal(a.name() + " is mastered (level " + now + ")" + (gift.isEmpty() ? "" : " and becomes " + name(a, now)) + ": " + buff + ". " + gift).withColor(0xffce71));
             p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.8f, 1.1f);
             ((ServerLevel) p.level()).sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1, p.getZ(), 40, 0.5, 0.8, 0.5, 0.08);
         } else {
-            p.sendSystemMessage(Component.literal(a.name() + " mastery: " + MasteryRules.RANKS[rank] + ". It costs " + 5 * rank + "% less and recharges " + 5 * rank + "% faster.").withColor(0x94dbca));
+            p.sendSystemMessage(Component.literal(a.name() + " reaches level " + now + ": " + buff + ".").withColor(0x94dbca));
             p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.4f, 1.5f);
         }
     }
 
     // ---- CI --------------------------------------------------------------------------------------------------
 
-    /** Launch test: gains by race, saving, and evolved power on real creatures. Throws if a rule is broken. */
+    /** Launch test: gains by race, saving, and mastered power on real creatures. Throws if a rule is broken. */
     public static String test(ServerPlayer p) {
         var j = PlayerPoints.journal(p);
         String race = j.getStringOr("race", "");
         var saved = j.getCompoundOrEmpty(MasteryRules.KEY).copy();
         var bad = new ArrayList<String>();
-        for (var e : EVOLUTIONS.keySet()) if (!Abilities.ALL.containsKey(e)) bad.add("no skill " + e);
-        var data = eternia.word.SpecPowers.readPublic("/eternia/registry/skill_evolutions.json");
+        for (var e : MASTERED.keySet()) if (!Abilities.ALL.containsKey(e)) bad.add("no skill " + e);
+        var data = eternia.word.SpecPowers.readPublic("/eternia/registry/mastered_skills.json");
         for (var e : data.entrySet()) bad.addAll(eternia.word.SpecPowers.problems(e.getValue().getAsJsonObject()));
         var pulse = Abilities.ALL.get("tao_pulse");
         try {
             j.put(MasteryRules.KEY, new CompoundTag());
             j.putString("race", "dragon"); used(p, pulse, false);
-            int other = of(p, pulse.id());
+            int other = MasteryRules.get(j, pulse.id());
             set(p, pulse, 0);
             j.putString("race", "human"); used(p, pulse, false);
-            int human = of(p, pulse.id());
+            int human = MasteryRules.get(j, pulse.id());
             if (other <= 0 || human != other * MasteryRules.HUMAN) bad.add("human gain " + human + ", other " + other);
+            set(p, pulse, 0);
             float plain = strike(p, pulse);
+            set(p, pulse, MasteryRules.points(50));
+            float half = strike(p, pulse);
             set(p, pulse, MasteryRules.MAX);
-            float evolved = strike(p, pulse);
-            if (plain <= 0 || Math.abs(evolved / plain - MasteryRules.EVOLVED_POWER) > 0.05) bad.add("damage " + plain + " evolved " + evolved);
-            // Rooted Stance gives an 8 second barrier; evolved, 12 seconds.
+            float full = strike(p, pulse);
+            for (var hit : new float[][]{{50, half}, {100, full}})
+                if (plain <= 0 || Math.abs(hit[1] / plain - 1 - MasteryRules.power((int) hit[0]) / 100) > 0.02) bad.add("damage " + plain + ", at level " + hit[0] + " " + hit[1]);
+            // Rooted Stance gives an 8 second barrier; at level 100 it lasts 60% longer.
             var stance = Abilities.ALL.get("iron_skin");
             set(p, stance, MasteryRules.MAX);
             p.removeEffect(Status.PHYSICAL_BARRIER);
@@ -174,12 +186,12 @@ public final class Mastery {
             var barrier = p.getEffect(Status.PHYSICAL_BARRIER);
             int ticks = barrier == null ? 0 : barrier.getDuration();
             p.removeEffect(Status.PHYSICAL_BARRIER);
-            if (ticks != 240) bad.add("evolved barrier " + ticks + " ticks");
+            if (ticks != 256) bad.add("mastered barrier " + ticks + " ticks");
             int stored = MasteryRules.get(PlayerPoints.savedJournal(p), pulse.id());
             if (stored != MasteryRules.MAX) bad.add("saved " + stored);
             if (!bad.isEmpty()) throw new IllegalStateException("mastery: " + bad);
-            return "mastery ok: per use other race " + other + ", human " + human + "; damage " + plain + " evolved " + evolved
-                + "; barrier " + ticks + " ticks; saved " + stored + "; " + EVOLUTIONS.size() + " named evolutions";
+            return "mastery ok: per use other race " + other + ", human " + human + "; damage " + plain + ", level 50 " + half + ", level 100 " + full
+                + "; barrier " + ticks + " ticks; saved " + stored + "; " + MASTERED.size() + " named mastered skills";
         } finally {
             j.putString("race", race); j.put(MasteryRules.KEY, saved); PlayerPoints.save(p);
         }

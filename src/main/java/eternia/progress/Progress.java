@@ -74,17 +74,17 @@ public final class Progress {
                         c.getSource().sendSuccess(() -> Component.literal("Gave " + n + " points (" + PlayerPoints.free(p) + " to spend)"), false);
                         return 1;
                     })))
-            // /skilltree mastery <skill> <0-1000>: sets the mastery of one of your skills (1000 evolves it).
+            // /skilltree mastery <skill> <0-100>: sets the mastery level of one of your skills.
             .then(net.minecraft.commands.Commands.literal("mastery")
                 .then(net.minecraft.commands.Commands.argument("skill", com.mojang.brigadier.arguments.StringArgumentType.word())
                     .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(owned(c.getSource().getPlayerOrException()), b))
-                    .then(net.minecraft.commands.Commands.argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, MasteryRules.MAX))
+                    .then(net.minecraft.commands.Commands.argument("level", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, MasteryRules.CAP))
                         .executes(c -> {
                             var p = c.getSource().getPlayerOrException();
                             var a = Abilities.ALL.get(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "skill"));
                             if (a == null || !owned(p).contains(a.id())) { c.getSource().sendFailure(Component.literal("You do not have that skill")); return 0; }
-                            Mastery.set(p, a, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "amount")); sync(p);
-                            c.getSource().sendSuccess(() -> Component.literal(a.name() + " mastery is now " + Mastery.of(p, a.id()) + "/" + MasteryRules.MAX), false);
+                            Mastery.set(p, a, MasteryRules.points(com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "level"))); sync(p);
+                            c.getSource().sendSuccess(() -> Component.literal(a.name() + " is now level " + Mastery.level(p, a.id())), false);
                             return 1;
                         })))));
     }
@@ -247,7 +247,7 @@ public final class Progress {
         var mine = COOLDOWNS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
         long[] cd = mine.get(ability.id());
         if (cd != null && cd[0] > now) { p.sendOverlayMessage(Component.literal(Mastery.name(p, ability) + " is recharging (" + ((cd[0] - now) / 20 + 1) + "s)")); return; }
-        int mastery = Mastery.of(p, ability.id()), cost = MasteryRules.cost(ability.cost(), mastery);
+        int level = Mastery.level(p, ability.id()), cost = MasteryRules.cost(ability.cost(), level);
         if (!canPay(p, ability, cost)) {
             p.sendOverlayMessage(Component.literal(switch (ability.fuel()) {
                 case STAMINA -> "Not enough Stamina";
@@ -269,7 +269,7 @@ public final class Progress {
         // off or hit a tree. Only a refusal with a creature in sight (some other rule) stops it.
         if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(Mastery.name(p, ability) + " can't be used right now")); return; }
         pay(p, ability, cost);
-        int rest = MasteryRules.cooldown(ability.cooldownTicks(), mastery);
+        int rest = MasteryRules.cooldown(ability.cooldownTicks(), level);
         if (ability.fuel() == Ability.Fuel.MANA) rest = (int) Math.round(rest * PlayerPoints.circuitCooldown(p));
         mine.put(ability.id(), new long[]{now + rest, rest});
         if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);

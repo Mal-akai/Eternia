@@ -1,16 +1,23 @@
-# Skill mastery: skills grow with use and evolve; humans master them twice as fast
+# Skill mastery: skills level up to 100 with use; humans level them twice as fast
 
-Author: Claude. Direction from GOD/Noxys (23 Dec 2026). Modelled on the idea of Tensura's skill proficiency; no Tensura code or assets.
+Author: Claude. Direction from GOD/Noxys (23 and 24 Dec 2026). Modelled on the idea of Tensura's skill proficiency; no Tensura code or assets.
 
-- **Every skill you cast from a key gains mastery**, from 0 to 1,000, for every race. Slow skills gain more per use, and a use in a real fight counts half again.
-- **Five ranks:** Novice, Practised (200), Skilled (450), Expert (700), Mastered (1,000). Each rank takes 5% off the cost and the recharge.
-- **Evolution:** at full mastery a skill evolves. It gets a new name, +50% damage, healing and effect durations, and a 30% faster recharge. 60 skills (every racial, Wish and birth skill, and a set of techniques and spells) have their own named evolution, most with a new effect; the rest become "Greater" versions. The list is data: `eternia/registry/skill_evolutions.json`.
-- **Humans** gain mastery twice as fast, and unlock the skills of their ability package twice as fast.
-- **Where to see it:** Codex > Skills shows a mastery bar on every practised skill, and its rank, points and current cost.
+- **Every skill you cast from a key levels up**, from 1 to 100, for every race. Slow skills gain more per use, and a use in a real fight counts half again.
+- **Every level:** +0.25% damage, healing and effect duration, and 0.15% faster recharge.
+- **Milestones bring big buffs:**
+  - Level 1: 5% stronger
+  - Level 10: 5% faster recharge
+  - Level 25: 5% stronger, 10% cheaper
+  - Level 50: 10% stronger, 5% faster recharge
+  - Level 75: 5% faster recharge, 10% cheaper
+  - Level 100: 15% stronger, and the skill is mastered
+- **At level 100, in total:** 60% stronger, 30% faster recharge, 20% cheaper. 60 skills (every racial, Wish and birth skill, and a set of techniques and spells) also take a new name, and most gain a new effect. The list is data: `eternia/registry/mastered_skills.json`.
+- **Humans** level skills twice as fast, and unlock the skills of their ability package twice as fast.
+- **Where to see it:** Codex > Skills shows a bar on every practised skill, and its level, current buff, next milestone and current cost.
 - Mastery is saved in the soul journal, so it survives death and restarts. An administrator progression reset clears it.
-- **Not included:** Word powers used with the Word key, which grow by comprehension instead, and operator playtest profiles.
-- Testing in game (operators): `/skilltree mastery <skill> <0-1000>`.
-- PROVISIONAL BALANCE: every number and evolution is a first playtest value.
+- **Not included:** casting time (every skill is instant, so there is none to shorten); Word powers used with the Word key, which grow by comprehension; operator playtest profiles.
+- Testing in game (operators): `/skilltree mastery <skill> <0-100>`.
+- PROVISIONAL BALANCE: every number and mastered name is a first playtest value.
 
 # Half-blood physiology: Dragon and Demon Physiology, Humanity's Wish; dragon lore
 

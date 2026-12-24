@@ -107,7 +107,7 @@ public final class Physiology {
         boolean ghost = ghost(p);
         if (p.tickCount % 20 == 0) {
             // Energy Body refills mana fast; ghost form drains it instead.
-            if (ghost) v.setMana(v.mana() - Math.max(3, v.maxMana() * .04) * (eternia.progress.Mastery.evolved(p, "demon_dematerialize") ? .5 : 1));
+            if (ghost) v.setMana(v.mana() - Math.max(3, v.maxMana() * .04) * (eternia.progress.Mastery.mastered(p, "demon_dematerialize") ? .5 : 1));
             else v.setMana(v.mana() + v.maxMana() * .03);
             if (ghost && v.mana() <= 0) setGhost(p, false);
         }
@@ -124,7 +124,7 @@ public final class Physiology {
         if (!wings(p)) return;
         if (!p.getAbilities().mayfly && !p.isCreative() && !p.isSpectator()) { p.getAbilities().mayfly = true; p.onUpdateAbilities(); }
         if (p.getAbilities().flying && !p.isCreative() && p.tickCount % 20 == 0) {
-            if (!eternia.power.Vitals.of(p).spendStamina(eternia.progress.Mastery.evolved(p, "dragon_wings") ? 2 : 4)) { setWings(p, false); p.sendSystemMessage(Component.literal("Your wings give out.").withStyle(ChatFormatting.GRAY), true); }
+            if (!eternia.power.Vitals.of(p).spendStamina(eternia.progress.Mastery.mastered(p, "dragon_wings") ? 2 : 4)) { setWings(p, false); p.sendSystemMessage(Component.literal("Your wings give out.").withStyle(ChatFormatting.GRAY), true); }
         }
         if (p.getAbilities().flying && p.tickCount % 6 == 0) {
             Vec3 back = p.position().add(p.getLookAngle().multiply(-.4, 0, -.4)).add(0, 1.2, 0);
@@ -158,7 +158,7 @@ public final class Physiology {
         // Dragon Claw: bare-handed blows rend.
         if (e.getSource().getEntity() instanceof ServerPlayer p && race(p).equals("dragon") && p.getMainHandItem().isEmpty()
             && d(p).getLongOr("eternia_claws_until", 0L) > p.level().getGameTime() && e.getSource().getDirectEntity() == p)
-            e.setAmount(e.getAmount() + (eternia.progress.Mastery.evolved(p, "dragon_claw") ? 9 : 6));
+            e.setAmount(e.getAmount() + (eternia.progress.Mastery.mastered(p, "dragon_claw") ? 9 : 6));
     }
 
     static void attack(AttackEntityEvent e) {
