@@ -110,6 +110,8 @@
     {
       "id": "eternia_relics:sharur",
       "required": false
-    }
+    },
+    "eternia:magisteel_sword",
+    "eternia:orichalcum_sword"
   ]
 }

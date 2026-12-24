@@ -19,6 +19,18 @@ Author: Claude. Direction from GOD/Noxys (24 Dec 2026): a fresh start based on r
 - **Test:** the launch test uses every power on a dummy and checks charges, dawn, passives and the shield, and takes screenshots of the relics in hand.
 - **Provisional:** the choice of relics, their powers and all numbers.
 
+# Hunting: monster parts, motes, adventurer gear and the bounty board
+
+Author: Claude. Phase 2 of the progression plan. Full tables: `docs/HUNTING_AND_BOUNTIES.md`.
+
+- **Monster parts and motes:** 17 parts (Owlbear Hide, Bulette Plate, Troll Blood and others) and 8 elemental motes drop from Eternia creatures killed by a player. Tooltips say which creatures carry each one.
+- **Adventurer gear:** Hunter's armour, Landshark armour, a Magisteel Sword, an Orichalcum Sword, a Troll's-Blood Draught and a Stoneward Tonic.
+- **Metal chain:** Magisteel, Pure Magisteel, Orichalcum and Adamantite each gain a second recipe that uses hunting spoils.
+- **Bounty board:** four goals per player per Minecraft day, each paying a satchel. Craft one, or find one in a ruined watchtower.
+- **Fix, creature drops:** creature loot tables used a key that Minecraft 26.3 ignores, so every drop was always exactly 1. They now give the amounts they were written with.
+- CI checks every part drop, crafts every new recipe, and plays a hunt and a delivery from accepting to payment.
+- PROVISIONAL NAMES for Aristotle, and PROVISIONAL BALANCE throughout.
+
 # Half-blood physiology: Dragon and Demon Physiology, Humanity's Wish; dragon lore
 
 Author: Claude. Lore and direction from GOD/Noxys (24 Dec 2026).

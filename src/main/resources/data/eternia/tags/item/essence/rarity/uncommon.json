@@ -3,6 +3,24 @@
   "values": [
     "eternia_artisans:uncommon_mana_crystal_dust",
     "eternia_dungeons:dungeon_key_uncommon",
-    "eternia_glory:god_coin"
+    "eternia_glory:god_coin",
+    "eternia:owlbear_hide",
+    "eternia:griffon_feather",
+    "eternia:phase_silk",
+    "eternia:ankheg_chitin",
+    "eternia:living_stone",
+    "eternia:manticore_spine",
+    "eternia:fire_mote",
+    "eternia:water_mote",
+    "eternia:earth_mote",
+    "eternia:air_mote",
+    "eternia:ice_mote",
+    "eternia:hunter_helmet",
+    "eternia:hunter_chestplate",
+    "eternia:hunter_leggings",
+    "eternia:hunter_boots",
+    "eternia:magisteel_sword",
+    "eternia:troll_draught",
+    "eternia:stoneward_tonic"
   ]
 }

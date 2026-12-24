@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HMH",
+    "S S",
+    "L L"
+  ],
+  "key": {
+    "H": "#eternia:hides",
+    "M": "eternia:magisteel_ingot",
+    "S": "eternia:phase_silk",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:hunter_leggings",
+    "count": 1
+  }
+}

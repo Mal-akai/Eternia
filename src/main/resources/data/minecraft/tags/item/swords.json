@@ -160,6 +160,8 @@
     {
       "id": "eternia_relics:zomorrodnegar",
       "required": false
-    }
+    },
+    "eternia:magisteel_sword",
+    "eternia:orichalcum_sword"
   ]
 }

@@ -1,0 +1,32 @@
+{
+ "_note": "Bounty board goals. Each board offers one goal from every slot. Goals, counts and rewards are provisional (Claude). Ids are saved with players.",
+ "bounties": [
+  {"id": "restless_dead", "slot": "common", "kind": "hunt", "name": "Slay the restless dead", "targets": ["minecraft:zombie", "minecraft:husk", "minecraft:drowned", "minecraft:zombie_villager"], "count": 6, "reward": "common"},
+  {"id": "old_bones", "slot": "common", "kind": "hunt", "name": "Break old bones", "targets": ["minecraft:skeleton", "minecraft:stray", "minecraft:bogged"], "count": 5, "reward": "common"},
+  {"id": "web_cutters", "slot": "common", "kind": "hunt", "name": "Cut down spiders", "targets": ["minecraft:spider", "minecraft:cave_spider"], "count": 5, "reward": "common"},
+  {"id": "short_fuse", "slot": "common", "kind": "hunt", "name": "Put out short fuses", "targets": ["minecraft:creeper"], "count": 3, "reward": "common"},
+  {"id": "worg_trouble", "slot": "common", "kind": "hunt", "name": "Thin the worg packs", "targets": ["eternia:worg"], "count": 2, "reward": "common"},
+  {"id": "mephit_mischief", "slot": "common", "kind": "hunt", "name": "End mephit mischief", "targets": ["eternia:steam_mephit", "eternia:dust_mephit", "eternia:ice_mephit", "eternia:magma_mephit"], "count": 2, "reward": "common"},
+  {"id": "iron_order", "slot": "common", "kind": "deliver", "name": "Fill the smith's iron order", "item": "minecraft:iron_ingot", "count": 8, "reward": "common"},
+  {"id": "camp_kitchen", "slot": "common", "kind": "deliver", "name": "Feed the camp kitchen", "item": "minecraft:bread", "count": 12, "reward": "common"},
+  {"id": "raiders", "slot": "uncommon", "kind": "hunt", "name": "Drive off raiders", "targets": ["minecraft:pillager", "minecraft:vindicator"], "count": 4, "reward": "uncommon"},
+  {"id": "tall_strangers", "slot": "uncommon", "kind": "hunt", "name": "Send the tall strangers home", "targets": ["minecraft:enderman"], "count": 3, "reward": "uncommon"},
+  {"id": "broken_ground", "slot": "uncommon", "kind": "hunt", "name": "Stop the burrowers", "targets": ["eternia:ankheg"], "count": 1, "reward": "uncommon"},
+  {"id": "wings_overhead", "slot": "uncommon", "kind": "hunt", "name": "Clear the skies", "targets": ["eternia:harpy", "eternia:griffon"], "count": 1, "reward": "uncommon"},
+  {"id": "mote_study", "slot": "uncommon", "kind": "deliver", "name": "Bring motes for study", "item": "#eternia:motes", "count": 3, "reward": "uncommon"},
+  {"id": "winter_stock", "slot": "uncommon", "kind": "deliver", "name": "Stock pelts for winter", "item": "eternia:worg_pelt", "count": 3, "reward": "uncommon"},
+  {"id": "ooze_samples", "slot": "uncommon", "kind": "deliver", "name": "Collect ooze samples", "item": "eternia:ooze_jelly", "count": 3, "reward": "uncommon"},
+  {"id": "owlbear_hunt", "slot": "rare", "kind": "hunt", "name": "Hunt an owlbear", "targets": ["eternia:owlbear"], "count": 1, "reward": "rare"},
+  {"id": "landshark", "slot": "rare", "kind": "hunt", "name": "Hunt the land shark", "targets": ["eternia:bulette"], "count": 1, "reward": "rare"},
+  {"id": "troll_toll", "slot": "rare", "kind": "hunt", "name": "End a troll's toll", "targets": ["eternia:troll"], "count": 1, "reward": "rare"},
+  {"id": "stone_gaze", "slot": "rare", "kind": "hunt", "name": "Close a basilisk's eyes", "targets": ["eternia:basilisk"], "count": 1, "reward": "rare"},
+  {"id": "tail_spikes", "slot": "rare", "kind": "hunt", "name": "Ground a manticore", "targets": ["eternia:manticore"], "count": 1, "reward": "rare"},
+  {"id": "hide_order", "slot": "rare", "kind": "deliver", "name": "Fill the tanner's hide order", "item": "eternia:owlbear_hide", "count": 3, "reward": "rare"},
+  {"id": "healers_request", "slot": "rare", "kind": "deliver", "name": "Answer the healer's request", "item": "eternia:troll_blood", "count": 2, "reward": "rare"},
+  {"id": "many_heads", "slot": "epic", "kind": "hunt", "name": "Bring down a many-headed terror", "targets": ["eternia:hydra", "eternia:chimera"], "count": 1, "reward": "epic"},
+  {"id": "storm_crest", "slot": "epic", "kind": "hunt", "name": "Face the storm crest", "targets": ["eternia:thundercrest"], "count": 1, "reward": "epic"},
+  {"id": "armourers_commission", "slot": "epic", "kind": "deliver", "name": "Finish the armourer's commission", "item": "eternia:bulette_plate", "count": 6, "reward": "epic"},
+  {"id": "trophy_hall", "slot": "epic", "kind": "deliver", "name": "Fill the trophy hall", "item": "#eternia:apex_parts", "count": 2, "reward": "epic"},
+  {"id": "living_legend", "slot": "epic", "kind": "hunt", "name": "Slay a living legend", "targets": ["eternia:behir", "eternia:purple_worm", "eternia:roc"], "count": 1, "reward": "legendary"}
+ ]
+}

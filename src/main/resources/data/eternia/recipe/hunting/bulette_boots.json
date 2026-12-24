@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C C",
+    "POP"
+  ],
+  "key": {
+    "C": "eternia:ankheg_chitin",
+    "O": "eternia:orichalcum_ingot",
+    "P": "eternia:bulette_plate"
+  },
+  "result": {
+    "id": "eternia:bulette_boots",
+    "count": 1
+  }
+}

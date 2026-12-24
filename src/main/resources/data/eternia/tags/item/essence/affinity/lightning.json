@@ -12,6 +12,8 @@
     "eternia_dragonkind:lightning_primordial_egg",
     "eternia_dragonkind:lightning_scale",
     "eternia_dragonkind:lightning_wings",
-    "minecraft:lightning_rod"
+    "minecraft:lightning_rod",
+    "eternia:behir_scale",
+    "eternia:lightning_mote"
   ]
 }
