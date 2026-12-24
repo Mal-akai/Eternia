@@ -1,3 +1,11 @@
+# Reward fix: dying no longer reopens satchel claims
+
+Author: Claude.
+
+- Dying used to erase the record of claimed rewards, so a player could claim the daily satchel again the same day, lost their daily streak, and could be given a second Starter Satchel.
+- Claims and streaks now survive death. Those saved by older builds are carried over.
+- CI claims, dies and tries again on a real server, and fails if a second satchel is given.
+
 # Shields that block
 
 Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
