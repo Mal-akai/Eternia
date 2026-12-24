@@ -12,11 +12,11 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -108,7 +108,10 @@ public final class WingLayer {
         state.setRenderData(WORN,null);
         if(!(avatar.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof DragonWings wings))return;
         // Our own wings replace the vanilla glider shape, and a cape would cut through them.
-        state.chestEquipment=ItemStack.EMPTY;
+        // The stack stays recognisable as wings; it only loses the part the vanilla layer draws from.
+        var shown=state.chestEquipment.copy();
+        shown.remove(DataComponents.EQUIPPABLE);
+        state.chestEquipment=shown;
         state.showCape=false;
         if(state.isInvisible||state.isSpectator)return;
         var player=avatar instanceof AbstractClientPlayer p?p:null;
