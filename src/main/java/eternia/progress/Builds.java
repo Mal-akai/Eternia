@@ -48,6 +48,8 @@ public final class Builds {
     private Builds() {}
 
     static final double STRONG = 1.5, WEAK = 0.6;
+    /** Each evolution makes every skill of the ability this much stronger. */
+    static final double EVOLVED = 1.25;
     /** A battery holds this much, spends at most a quarter of it on one skill, and hits this hard when empty or full. */
     static final int CAP = 100, SPEND = 25;
     static final double EMPTY_POWER = 0.6, FULL_POWER = 2.0;
@@ -178,11 +180,11 @@ public final class Builds {
         var pack = Packages.owned(p);
         if (pack == null || pack.skills().stream().noneMatch(s -> s.cast().equals(cast))) return null;
         var r = pack.rules();
-        double power = 1; int spends = 0; Energy tank = null;
+        double power = Math.pow(EVOLVED, pack.form()); int spends = 0; Energy tank = null;
         if (r.battery()) {
             tank = Tanks.fullest(p);
             spends = Math.min(SPEND, (int) store(p));
-            power = EMPTY_POWER + (FULL_POWER - EMPTY_POWER) * spends / SPEND;
+            power *= EMPTY_POWER + (FULL_POWER - EMPTY_POWER) * spends / SPEND;
         }
         var bad = r.weak().stream().filter(x -> x.at(p)).findFirst().orElse(null);
         if (bad != null) power *= WEAK;
@@ -331,7 +333,7 @@ public final class Builds {
         var r = rules(p);
         var j = PlayerPoints.journal(p);
         // The tanks belong to one ability: a different ability starts empty, with its own energies.
-        String id = r.battery() ? Packages.owned(p).id() : "";
+        String id = r.battery() ? Packages.owned(p).id().split("@")[0] : "";
         if (!j.getStringOr("tankOf", "").equals(id)) { Tanks.clear(p); if (!id.isEmpty()) j.putString("tankOf", id); }
         if (r.battery()) {
             double before = store(p);

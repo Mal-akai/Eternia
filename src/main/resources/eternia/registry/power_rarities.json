@@ -1242,6 +1242,326 @@
     "power_force_field_manipulation": {
       "rarity": "UNIQUE",
       "status": "PROVISIONAL"
+    },
+    "power_exhale@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_exhale@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_breathe@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_breathe@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_bloom@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_bloom@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_roar@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_roar@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_surge@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_surge@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_shelter@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_shelter@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_corrode@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_corrode@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_propel@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_propel@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_kindle@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_generation@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_freeze@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_emit@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_electricity_generation@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_quake@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_ward@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_repel@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_guide@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_guide@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_balance@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_balance@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_insulate@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_insulate@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_lure@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_lure@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_echo@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_echo@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_cool@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_cool@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_glide@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_glide@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_grow@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_grow@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_flower_control@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_flower_control@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_hasten@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_hasten@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_slow@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_slow@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_shrink@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_shrink@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_temper@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_temper@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_silence@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_silence@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_reflect@1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_reflect@2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_thunder@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_fire_manipulation@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_manipulation@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_ice_manipulation@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_light_manipulation@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_water_manipulation@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_earth_manipulation@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_force_field_manipulation@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_guard@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_push@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_shape@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_sever@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_seal@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_pivot@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_still@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_lift@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_dissolve@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_gather@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_resonate@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_absorb@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_heat@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_radiate@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_electric_capacitor@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_cushion@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_release@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_nourish@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
     }
   },
   "skills": {
@@ -3795,6 +4115,646 @@
     },
     "power_force_field_manipulation_5": {
       "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_exhale_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_exhale_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_exhale_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_exhale_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_breathe_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_breathe_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_breathe_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_breathe_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_bloom_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_bloom_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_bloom_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_bloom_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_roar_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_roar_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_roar_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_roar_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_surge_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_surge_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_surge_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_surge_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_shelter_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_shelter_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_shelter_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_shelter_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_corrode_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_corrode_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_corrode_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_corrode_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_propel_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_propel_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_propel_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_propel_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_kindle_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_kindle_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_generation_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_generation_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_freeze_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_freeze_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_emit_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_emit_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_electricity_generation_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_electricity_generation_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_quake_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_quake_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_ward_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_ward_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_repel_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_repel_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_guide_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_guide_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_guide_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_guide_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_balance_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_balance_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_balance_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_balance_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_insulate_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_insulate_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_insulate_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_insulate_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_lure_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_lure_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_lure_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_lure_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_echo_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_echo_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_echo_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_echo_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_cool_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_cool_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_cool_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_cool_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_glide_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_glide_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_glide_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_glide_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_grow_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_grow_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_grow_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_grow_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_flower_control_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_flower_control_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_flower_control_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_flower_control_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_hasten_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_hasten_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_hasten_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_hasten_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_slow_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_slow_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_slow_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_slow_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_shrink_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_shrink_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_shrink_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_shrink_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_temper_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_temper_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_temper_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_temper_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_silence_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_silence_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_silence_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_silence_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_reflect_form1_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_reflect_form1_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_reflect_form2_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_reflect_form2_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_thunder_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_thunder_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_fire_manipulation_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_fire_manipulation_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_manipulation_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_manipulation_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_ice_manipulation_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_ice_manipulation_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_light_manipulation_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_light_manipulation_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_water_manipulation_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_water_manipulation_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_earth_manipulation_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_earth_manipulation_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_force_field_manipulation_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_force_field_manipulation_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_guard_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_guard_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_push_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_push_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_shape_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_shape_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_sever_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_sever_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_seal_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_seal_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_pivot_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_pivot_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_still_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_still_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_lift_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_lift_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_dissolve_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_dissolve_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_gather_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_gather_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_resonate_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_resonate_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_absorb_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_absorb_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_heat_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_radiate_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_radiate_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_electric_capacitor_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_electric_capacitor_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_cushion_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_cushion_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_release_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_release_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_nourish_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_nourish_form1_2": {
+      "rarity": "LEGENDARY",
       "status": "PROVISIONAL"
     }
   }

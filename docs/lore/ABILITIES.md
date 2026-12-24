@@ -88,11 +88,14 @@ An ability's last word says what it does and how high it stands. Which build is 
 | --- | --- | --- | --- |
 | Lower (Rare, Epic) | **Emission** | **Control** | |
 | Middle (Epic, Unique) | | | **Living battery** |
-| Higher (Unique and up) | **Generation** | **Manipulation** | |
+| Higher (Unique) | **Generation** | **Manipulation** | |
+| Evolved (Legendary) | **Embodiment** | **Lordship** | **Vessel** |
 
 *The exact rarities in brackets are provisional.* Examples: Jinrui generated light, Julius manipulated time, and Ketsu was a physical battery.
 
 **Nobody makes and stores the same thing.** That would be endless power, saved up in downtime for one attack. A generator may fill a teammate's battery only if the energies are compatible: fire can't fill an ice battery.
+
+**Levels and evolving.** Abilities go from level 1 to 100 and open new skills at milestones. At 100 an ability can evolve one rank up, closer to its Word. It stays the same ability: its skills remain, its level starts again, and an Embodiment, Lordship or Vessel gains one passive from the Word. Making and storing stay apart at every rank.
 
 **Energy Absorption** takes in the ambient energies a soul is compatible with. Some souls keep different energies apart; others have one tank where they mix. The same ability can behave differently in two people.
 

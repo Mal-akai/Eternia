@@ -139,7 +139,7 @@ public final class BuildTest {
         check("empty is weak, a full quarter is strong", () -> { Builds.store(p, 0); float weak = cast(foe, 5); Builds.store(p, 100); float strong = cast(foe, 5); return about(weak, 3) && about(strong, 10); });
         check("one skill spends a quarter at most", () -> { Builds.store(p, 100); var c = Builds.begin(p, Packages.owned(p).skills().get(0).cast()); Builds.end(); Builds.done(c); return about(Builds.store(p), 75); });
         check("a real key press spends it", () -> {
-            PlayerPoints.journal(p).putInt("packageMastery", 0); PlayerPoints.restoreStamina(p, 1000);
+            mastery(0); PlayerPoints.restoreStamina(p, 1000);
             p.setGameMode(GameType.CREATIVE); Builds.store(p, 80);
             Progress.smokePress(p, Packages.owned(p).skills().get(0).cast());
             p.setGameMode(GameType.SURVIVAL);
@@ -188,5 +188,22 @@ public final class BuildTest {
         check("trajectories need distance", () -> { be("GUIDE"); var was = foe.position(); foe.setPos(was.add(0, 0, -1)); float near = cast(foe, 5); foe.setPos(was.add(0, 0, 2)); float far = cast(foe, 5); foe.setPos(was); return about(near, 3) && about(far, 5); });
         check("healing is weakened too", () -> { be("RESTORE"); p.setHealth(5); p.igniteForSeconds(5); Builds.begin(p, Packages.owned(p).skills().get(0).cast()); p.heal(5); Builds.end(); p.clearFire(); return about(p.getHealth(), 8); });
         check("a price is paid", () -> { be("DISPERSE"); var c = Builds.begin(p, Packages.owned(p).skills().get(0).cast()); Builds.end(); Builds.done(c); return about(p.getHealth(), p.getMaxHealth() - 1); });
+
+        check("every made, controlled or stored ability can evolve to the top", () -> Packages.ALL.values().stream().filter(x -> switch (x.build()) { case EMITTER, CONTROLLER, GENERATOR, MANIPULATOR, BATTERY -> true; default -> false; }).allMatch(x -> {
+            var at = x; while (Packages.next(at) != null) at = Packages.next(at);
+            return at.passive() != null && at.form() == (x.build() == Packages.Build.EMITTER || x.build() == Packages.Build.CONTROLLER ? 2 : 1)
+                && at.skills().stream().allMatch(k -> Abilities.ALL.containsKey(k.cast())); }));
+        check("it can't evolve early", () -> { be("SURGE"); mastery(999); return !Packages.evolve(p) && Packages.owned(p).name().equals("Water Emission"); });
+        check("Emission becomes Generation, then Embodiment, keeping its skills", () -> {
+            be("SURGE"); mastery(1000); var had = Packages.skills(p);
+            boolean one = Packages.evolve(p) && Packages.owned(p).name().equals("Water Generation") && Packages.level(p) == 1 && Packages.skills(p).containsAll(had);
+            mastery(25); boolean opened = Packages.skills(p).size() == had.size() + 1;
+            mastery(1000); boolean two = Packages.evolve(p) && Packages.owned(p).name().equals("Water Embodiment") && Packages.skills(p).size() == had.size() + 2;
+            mastery(1000); return one && opened && two && !Packages.evolve(p); });
+        check("the Word's passive works", () -> { Passive.second(p); return p.hasEffect(net.minecraft.world.effect.MobEffects.WATER_BREATHING); });
+        check("an evolved ability hits harder", () -> { be("PUSH"); float plain = cast(foe, 4); mastery(1000); Packages.evolve(p); return about(cast(foe, 4) / plain, 1.25); });
+        check("a battery keeps its energy when it evolves", () -> { be("CUSHION"); Builds.store(p, 60); mastery(1000); Packages.evolve(p); Builds.second(p); return Packages.owned(p).name().equals("Kinetic Vessel") && Builds.store(p) > 55; });
+        check("an older character can evolve too", () -> { Packages.choose(p, Packages.CATALOG.get("ability_kindle_cinderhand")); mastery(1000); return Packages.evolve(p) && Packages.owned(p).name().equals("Fire Embodiment"); });
     }
+    private static void mastery(int casts) { PlayerPoints.journal(p).putInt("packageMastery", casts); }
 }

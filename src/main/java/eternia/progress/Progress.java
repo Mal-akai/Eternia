@@ -51,6 +51,7 @@ public final class Progress {
         eternia.creation.Creation.register();
         eternia.mythic.Mythic.register();
         Builds.register();
+        Passive.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Progress::network);
         NeoForge.EVENT_BUS.addListener(Progress::tick);
@@ -116,6 +117,7 @@ public final class Progress {
             case ProgressAction.WORD -> eternia.word.Words.speak(p);
             case ProgressAction.WORD_NEXT -> eternia.word.Words.next(p);
             case ProgressAction.PRESET -> choosePreset(p, a.slot());
+            case ProgressAction.EVOLVE -> Packages.evolve(p);
             default -> {}
         }
         sync(p);

@@ -3,7 +3,11 @@
 Author: Claude. Rules, terms and the ability list approved by GOD/Noxys (24 Dec 2026).
 
 - **Creation rolls abilities, not skills.** The 184 small packages of 61 Words (Ignition, Fire Projection, Thermal Protection...) became the skills of 61 abilities (Fire Generation...). A soul is born with one skill.
-- **Abilities have levels, 1 to 100,** gained by using their skills. New skills open at levels 10, 25, 50 and 75, which take the same 25, 100, 250 and 500 casts as before; level 100 takes 1,000. Evolving at 100 is still being designed.
+- **Abilities have levels, 1 to 100,** gained by using their skills. New skills open at levels 10, 25, 50 and 75, which take the same 25, 100, 250 and 500 casts as before; level 100 takes 1,000.
+- **Evolving at level 100:** an Evolve button on the Skills page. Emission becomes Generation and Control becomes Manipulation; Generation becomes **Embodiment**, Manipulation **Lordship** and a living battery **Vessel** (names chosen by GOD/Noxys).
+  - You keep every skill, each skill is a quarter stronger, and the level starts again at 1. Each form opens two new skills, at levels 10 and 50 (160 new skills in all).
+  - Embodiment, Lordship and Vessel add one passive from the Word, without naming it: fire stops burning you, falls stop hurting, and so on.
+  - The 16 healing, sense, body, mind and curse abilities don't evolve yet; they have no agreed names.
 - **12 more abilities with new skills**, so ten Words offer two or three: Fire, Ice, Light, Water, Earth, Heat and Force-Field Manipulation, Heat and Electricity Generation, Electric Capacitor, Flower Control and Echolocation.
 - **The terms are ranks:** Emission and Control are the lesser forms (Rare and Epic), living batteries sit in the middle (Epic and Unique), and Generation and Manipulation start at Unique.
 - **The power rule:** nobody makes and stores the same thing. A battery never fills from its own skills.
@@ -16,8 +20,8 @@ Author: Claude. Rules, terms and the ability list approved by GOD/Noxys (24 Dec 
 - **Weaknesses are real:** each ability is weaker in some place or against some target (60% power, and a place also doubles the recharge), or has a small price. Some are stronger near a source (150%). The creation screen and Skills page list them from the rules themselves (`eternia.progress.Builds`).
 - **Characters made before this** keep every skill they had unlocked, and their mastery, and now have the whole ability.
 - PULL, HIDE, SPLIT and BIND can't be rolled until their Legendary sheets are approved.
-- **CI checks:** the client launch test runs 29 battery and weakness checks; `tools/validate_word_abilities.py` checks the list.
-- **PROVISIONAL:** all these numbers, the 73 rarities, the order skills open in, the descriptions and the 60 new skills.
+- **CI checks:** the client launch test runs 36 battery, weakness and evolution checks; `tools/validate_word_abilities.py` checks the list.
+- **PROVISIONAL:** all these numbers, the 73 rarities, the order skills open in, the descriptions and all new skills and passives.
 
 # Mythic ability engine: Déjà Vu, Personal Space and BULLSHIT
 

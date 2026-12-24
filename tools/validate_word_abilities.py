@@ -38,6 +38,14 @@ for a in data["abilities"]:
                "GENERATOR": {"UNIQUE", "LEGENDARY", "MYTHIC", "TRANSCENDENT"}, "MANIPULATOR": {"UNIQUE", "LEGENDARY", "MYTHIC", "TRANSCENDENT"}}
     require(rarity in allowed.get(a["build"], {rarity}), f"{a['id']}: a {a['build']} can't be {rarity}")
     require(any(rules.get(k) for k in ("weak", "against", "toll", "accepts")), f"{a['id']}: no weakness")
+    steps = {"EMITTER": ["GENERATOR", "EMBODIMENT"], "CONTROLLER": ["MANIPULATOR", "LORDSHIP"], "GENERATOR": ["EMBODIMENT"], "MANIPULATOR": ["LORDSHIP"], "BATTERY": ["VESSEL"]}
+    evolves = a.get("evolves", [])
+    require([e["build"] for e in evolves] == steps.get(a["build"], []), f"{a['id']}: evolves the wrong way")
+    for e in evolves:
+        require(bool(e.get("passive")) == (e["build"] in ("EMBODIMENT", "LORDSHIP", "VESSEL")), f"{a['id']}: {e['name']} passive")
+        for s in e["skills"]:
+            require(s["id"] not in skill_ids and s["cost"] > 0 and s["cd"] > 0 and bool(s["do"]) and all(op[0] != "stamina" for op in s["do"]), f"{s['id']}: broken skill")
+            skill_ids.add(s["id"])
     if "skills" in a:
         require(len(a["skills"]) >= 3, f"{a['id']}: less than three skills")
         for s in a["skills"]:

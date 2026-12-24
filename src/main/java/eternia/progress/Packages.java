@@ -29,11 +29,14 @@ public final class Packages {
     public enum Build {
         /** Emission and control are the lesser forms, at Rare and Epic; generation and manipulation start at Unique. */
         EMITTER("Emission"), CONTROLLER("Control"), BATTERY("Living battery"), GENERATOR("Generation"), MANIPULATOR("Manipulation"),
+        /** What generation, manipulation and living batteries evolve into (GOD/Noxys, 24 Dec 2026). */
+        EMBODIMENT("Embodiment"), LORDSHIP("Lordship"), VESSEL("Living vessel"),
         SUPPORT("Support"), BODY("Body"), MIND("Mind"), SENSE("Sense"), CURSE("Curse");
         public final String label;
         Build(String label) { this.label = label; }
     }
-    public record Pack(String id, String name, String description, String word, Build build, List<Skill> skills, Builds.Rules rules) {
+    public record Pack(String id, String name, String description, String word, Build build, List<Skill> skills, Builds.Rules rules, int form, Passive passive) {
+        Pack(String id, String name, String description, String word, Build build, List<Skill> skills, Builds.Rules rules) { this(id, name, description, word, build, skills, rules, 0, null); }
         public PowerRarity.Rating rarity(){return PowerRarity.ability(id);}
         public PowerAuthority.Entry authority(){return PowerAuthority.ability(id);}
     }
@@ -41,6 +44,8 @@ public final class Packages {
     public static final Map<String, Pack> ALL = new LinkedHashMap<>();
     /** The catalog's packages. Their skills belong to {@link #ALL}; characters made before 24 Dec 2026 saved one of these. */
     static final Map<String, Pack> CATALOG = new LinkedHashMap<>();
+    /** Evolved abilities, by "id@form". Each form keeps the skills of the one before, already open, and adds its own. */
+    static final Map<String, Pack> FORMS = new LinkedHashMap<>();
 
     static {
         var root = eternia.word.SpecPowers.readPublic("/eternia/registry/ability_packages.json");
@@ -71,7 +76,46 @@ public final class Packages {
             var packs = CATALOG.values().stream().filter(x -> only.isEmpty() ? x.word().equals(word) : only.contains(x.id())).toList();
             ALL.put(o.get("id").getAsString(), new Pack(o.get("id").getAsString(), o.get("name").getAsString(), o.get("description").getAsString(),
                 word, Build.valueOf(o.get("build").getAsString()), o.has("skills") ? own(o.getAsJsonArray("skills")) : gather(packs), Builds.Rules.read(o.getAsJsonObject("rules"))));
+            if (o.has("evolves")) evolve(ALL.get(o.get("id").getAsString()), o.getAsJsonArray("evolves"));
         }
+    }
+
+    private static void evolve(Pack from, com.google.gson.JsonArray forms) {
+        String id = from.id();
+        for (var el : forms) {
+            var o = el.getAsJsonObject();
+            var skills = new ArrayList<Skill>();
+            for (var s : from.skills()) skills.add(new Skill(s.id(), s.name(), s.cast(), 0));
+            int tier = 0;
+            for (var se : o.getAsJsonArray("skills")) {   // at levels 10 and 50
+                var s = se.getAsJsonObject();
+                register(s, "MANA");
+                skills.add(new Skill(s.get("id").getAsString(), s.get("name").getAsString(), s.get("id").getAsString(), 1 + 2 * tier++));
+            }
+            int form = from.form() + 1;
+            from = new Pack(id + "@" + form, o.get("name").getAsString(), from.description(), from.word(), Build.valueOf(o.get("build").getAsString()),
+                skills, from.rules(), form, o.has("passive") ? Passive.valueOf(o.get("passive").getAsString()) : null);
+            FORMS.put(from.id(), from);
+        }
+    }
+
+    /** What this ability becomes at level 100, or null. */
+    static Pack next(Pack pack) { return FORMS.get(pack.id().split("@")[0] + "@" + (pack.form() + 1)); }
+
+    /** At level 100 the ability becomes its next form: every skill stays, the level starts again at 1. */
+    static boolean evolve(ServerPlayer p) {
+        var pack = owned(p);
+        var next = pack == null || level(p) < AbilityLevel.MAX ? null : next(pack);
+        if (next == null) return false;
+        var j = PlayerPoints.journal(p);
+        j.putInt("abilityForm", next.form());
+        j.putInt("packageMastery", 0);
+        PlayerPoints.save(p);
+        p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " has evolved into " + next.name() + "."
+            + (next.passive() == null ? "" : " " + next.passive().text)).withColor(0xffce71));
+        p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE, net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1.2f);
+        Progress.sync(p);
+        return true;
     }
 
     /** Skills written for one ability: the first at birth, then one at each milestone. */
@@ -130,7 +174,7 @@ public final class Packages {
         public String rarity() { return PowerRarity.label(PowerRarity.ability(id())).replace(" (draft)", ""); }
     }
     /** An ability, or one of the catalog's packages for a character or saved offer that names one. */
-    static Pack byId(String id) { return ALL.getOrDefault(id, CATALOG.get(id)); }
+    static Pack byId(String id) { return ALL.containsKey(id) ? ALL.get(id) : FORMS.getOrDefault(id, CATALOG.get(id)); }
 
     private static Offer resolve(String id) {
         var pack = byId(id); var mythic = eternia.mythic.Mythic.ALL.get(id);
@@ -206,12 +250,18 @@ public final class Packages {
 
     /** The player's ability. A character made with one of the old packages has the ability that now holds its skills. */
     public static Pack owned(ServerPlayer p) {
+        var base = born(p);
+        int form = PlayerPoints.journal(p).getIntOr("abilityForm", 0);
+        return base == null || form == 0 ? base : FORMS.getOrDefault(base.id() + "@" + form, base);
+    }
+    /** The ability as it was before any evolution. */
+    private static Pack born(ServerPlayer p) {
         var saved = byId(PlayerPoints.journal(p).getStringOr("package", ""));
         return saved == null || ALL.containsKey(saved.id()) ? saved
             : ALL.values().stream().filter(x -> x.word().equals(saved.word()) && holds(x, saved)).findFirst().orElse(saved);
     }
 
-    public static void choose(ServerPlayer p, Pack pack) { PlayerPoints.journal(p).putString("package", pack.id()); PlayerPoints.save(p); }
+    public static void choose(ServerPlayer p, Pack pack) { PlayerPoints.journal(p).putString("package", pack.id()); PlayerPoints.journal(p).putInt("abilityForm", 0); PlayerPoints.save(p); }
 
     public static int mastery(ServerPlayer p) { return PlayerPoints.journal(p).getIntOr("packageMastery", 0); }
 
@@ -244,7 +294,7 @@ public final class Packages {
         int after = tier(p), level = level(p);
         if (level > was) p.sendOverlayMessage(Component.literal(pack.name() + " is now level " + level).withColor(0xffce71));
         if (level == AbilityLevel.MAX && was < level)
-            p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " has reached level 100, the peak of what it can be. Something deeper stirs behind it.").withColor(0xffce71));
+            p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " has reached level 100." + (next(pack) == null ? "" : " It can evolve into " + next(pack).name() + ": open Skills in the Codex.")).withColor(0xffce71));
         if (after > before) {
             for (String learned : skills(p)) if (!had.contains(learned)) {
                 p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " is level " + level + ": you learned " + Abilities.ALL.get(learned).name() + " [" + PowerRarity.label(PowerRarity.skill(learned)) + "].").withColor(0xffce71));
