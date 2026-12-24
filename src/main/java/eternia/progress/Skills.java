@@ -76,7 +76,7 @@ public final class Skills {
     public static List<String> universal() {
         var out = new ArrayList<String>();
         out.add("magic_sense");
-        for (var a : Abilities.ALL.values()) if ((a.fuel() == Ability.Fuel.STAMINA || Abilities.DATA_SKILLS.containsKey(a.id())) && !a.id().startsWith("gift_") && !a.id().startsWith("birth_")) out.add(a.id());
+        for (var a : Abilities.ALL.values()) if ((a.fuel() == Ability.Fuel.STAMINA || Abilities.DATA_SKILLS.containsKey(a.id())) && !a.id().startsWith("gift_") && !a.id().startsWith("birth_") && !eternia.race.Physiology.intrinsic(a.id())) out.add(a.id());
         return out;
     }
 

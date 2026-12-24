@@ -25,6 +25,7 @@ public final class Eternia {
         eternia.world.Wind.register();
         eternia.sites.Sites.register(bus);
         eternia.rewards.Rewards.register(bus);
+        eternia.race.Physiology.register();
         eternia.artisans.Daps.install();
         eternia.dev.Smoke.install();
         eternia.dev.LegendaryProfiles.install();

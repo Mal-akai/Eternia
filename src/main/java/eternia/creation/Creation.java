@@ -133,6 +133,7 @@ public final class Creation {
         PlayerPoints.grantRank(p, bg.stat());
         PlayerPoints.grantRank(p, kind.rank());
         PlayerPoints.learn(p, kind.innate());
+        eternia.race.Physiology.grant(p);
         for (String spec : bg.items()) give(p, spec);
         if (!bg.book().isEmpty()) grantScroll(p, bg.book());
         grantScroll(p, seal.answer().scroll());

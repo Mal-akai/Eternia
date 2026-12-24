@@ -44,7 +44,7 @@ public final class SpecPowers {
     public static final Set<String> PHYSICAL = new HashSet<>();
     /** Aristotle's files first, then Claude's generated ones (a Word or skill id already loaded keeps the first). */
     static final String[] KIT_FILES = {"/eternia/registry/word_kits.json", "/eternia/registry/word_kits_claude.json"};
-    static final String[] SKILL_FILES = {"/eternia/registry/universal_skills.json", "/eternia/registry/universal_skills_claude.json", "/eternia/registry/first_breath.json"};
+    static final String[] SKILL_FILES = {"/eternia/registry/universal_skills.json", "/eternia/registry/universal_skills_claude.json", "/eternia/registry/first_breath.json", "/eternia/registry/race_skills.json"};
 
     public static JsonObject readPublic(String path) { return read(path); }
 
@@ -163,6 +163,7 @@ public final class SpecPowers {
                 p.teleportTo(to.x, Math.max(to.y - 1.5, p.level().getMinY()), to.z);
                 p.fallDistance = 0;
             }
+            case "race" -> eternia.race.Physiology.act(p, s.get(1).getAsString());
             default -> { }
         }
     }

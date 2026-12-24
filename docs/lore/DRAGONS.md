@@ -1,0 +1,57 @@
+# Dragons of Eternia
+
+Facts marked **CANON** come from GOD/Noxys. Everything marked **PROPOSAL** was written by Claude on GOD/Noxys's instruction ("you can invent their culture", 24 Dec 2026). It describes the culture that grew up after the Dragon Wars, and GOD/Noxys or Aristotle can change any of it. The old world's culture is kept in `docs/Claude_Handoff.md` §4 and the archived issues. Tensura's dragon intrinsics are the design reference for physiology (CANON direction). The wording and numbers here are Eternia's own.
+
+## The two above all (CANON)
+- **The Mother** is the source of all dragons, and she is their **High Queen**, the highest rank there is. Her whole ability and purpose is to make dragons. She can give birth to any dragon she wants, including a dragon designed only to kill a particular enemy.
+- **Ragnar, Dragon King of Destruction, Ruler of Dragons**, is the strongest dragon alive. He could kill The Mother if he wanted to, but she could create a dragon designed to kill him. Ragnar respects her. He took the title **King**, not High King, because he knows she still stands above them all.
+- The balance between them is deterrence, not hierarchy by force. That is the spine of dragon politics.
+- **Light and Darkness** (from earlier canon) are the first dragons and the ancestors of every lineage. *PROPOSAL:* they were The Mother's first children, made as opposites so that every later dragon would sit somewhere between growth and consumption.
+
+## Player dragons and demons are half-bloods (CANON)
+- A player who chooses Dragonkind or Demonkind is a **half-blood**: they have the race's powers while looking, so to speak, human.
+- *PROPOSAL (presentation):* half-bloods always show a few small marks, so that polymorph and disguise still mean something. A half-dragon has slit, faintly glowing pupils and a few scales on the cheekbones and forearms. A half-demon has dark-veined sclera and faint horn nubs. The full features (wings, tail, scales over the whole body, true horns) appear only when the physiology is used.
+
+## Dragon Physiology: the half-blood's intrinsic package
+*Direction is CANON (Dragon Eye, Dragon Claw, Dragon Wings, Dragon Breath and more, modelled on Tensura's dragon intrinsics). The breakdown below is a PROPOSAL.*
+
+| Skill | Kind | What it does |
+|---|---|---|
+| **Dragon Scales** | passive | Armour that grows with Tao rank, and resistance to the dragon's own element. |
+| **Dragon Body** | passive | A larger, denser frame: more health and strength, slightly bigger than a human. |
+| **Dragon Eye** | toggle | Sees in the dark and spots living things through walls nearby. Range grows with rank. Costs nothing to hold, but bright light dazzles for a moment. |
+| **Dragon Claw** | active | The hands harden into claws. Unarmed strikes rend for a short time, and a raking swipe hits everything in front. |
+| **Dragon Wings** | active | Wings unfold from the back for real flight: a controllable glide with flaps, and a slow hover. Drains stamina while flapping. |
+| **Dragon Breath** | active | A cone of the dragon's element (fire, frost, lightning and so on) from the mouth. Costs Tao, with a long cooldown. |
+| **Dragon's Presence** | active | Dragon aura. Creatures weaker than you falter, slow down and may flee. Stronger ones notice you. |
+| **Dragonification** | ultimate (later) | Full transformation into a dragon form for a short time. It unlocks with rank and growth, not at the start. |
+
+Limits: half-bloods feel hunger more (a dragon body runs hot), and Dragon's Presence makes stealth around animals harder while it is active.
+
+## Demon Physiology (direction CANON; skill names PROPOSAL)
+- **Energy Body:** demons are made of energy. They have a much larger mana pool, regenerate it fast, and control it finely.
+- **Mana Is Life (CANON):** at 0 mana a demon loses health very fast, then dies. Respawn is on, so managing energy is up to the player.
+- **Dematerialize (CANON):** ghost form. Physical damage passes through you; only magical damage harms you, and it hits **twice as hard**. It drains mana while held.
+- **Materialize:** stepping back into the body. *PROPOSAL:* a short shimmer during which you can't attack.
+- **Mana Sense:** feels nearby mana and Tao as pressure.
+
+## Humankind (direction CANON; details PROPOSAL)
+- **Mastery,** modelled on Tensura's skill proficiency: every skill gains mastery as you use it. Humans gain mastery fastest of any race. A mastered skill gets cheaper and faster, and at full mastery it can **evolve** into a stronger skill.
+- **The Wish (CANON):** every human gets one extra random skill or ability, of random rarity and category, that benefits them. Because of Dark's wish for a fun world, some are goofy.
+
+## The new dragon culture after the Dragon Wars (PROPOSAL)
+- **The Accord of Ash.** The Dragon Wars ended without a winner. The Accord split the world:
+  - dragons keep the high places, the deep wilds and the storm coasts;
+  - humanity keeps its walled lands and the roads between them.
+  
+  Breaking the Accord is a matter for the King, not for whichever dragon is hungry. Most dragons keep it, and young ones test it.
+- **Ragnar's Throne.** Ragnar rules from the Throne of Cinders, a mountain the war burned hollow. He governs by strength, keeps the Accord because he chose to, and settles disputes by letting dragons fight each other under his watch rather than starting wars.
+- **The Cradle.** The Mother lives in the Cradle, a place no living dragon will map. Every dragon is, in a way, her child. Hatchlings are brought there once, or at least promised to her, and harming a clutch of eggs is the one crime every dragon punishes, whatever its lineage.
+- **Aeries.** Dragons live in family territories called aeries. An aerie is ranked by its eldest dragon's Tao and by the size of its **hoard**, which is mostly Tao-rich crystals and ores, not coins. A hoard is a dragon's reputation made visible.
+- **Rank by challenge.** A dragon rises in rank by the Rite of Ascension: a witnessed duel against a stronger dragon that ends at yielding, not at death. Killing in a Rite brings shame on the killer. Rank is also earned by growth: by eating, by time, and by deeds.
+- **Names.** A dragon has a hatching name, an aerie name, and a **deed-name** that others give it (Ragnar's is "of Destruction"). Using a dragon's deed-name before you have earned the right is an insult.
+- **Half-bloods.** Half-bloods are a product of the Accord: treaty marriages, old bargains, and the occasional curiosity of The Mother herself. Full dragons call them **Emberkin**, and the word is half affection and half contempt. Humans aren't sure they trust them either. In the Chaos era half-bloods are the bridge, the ones who can walk into an aerie and a city alike.
+- **Draconic.** Dragons speak Draconic, a language of vowels that rumble below what human ears can hear. Emberkin understand it by instinct, but they speak it with a human accent that full dragons find funny.
+
+## Ranks (from the old tabletop design, kept as benchmarks)
+The ranks run Wyrmling, Youngling, Adept, Prime, Alpha, Elder, Noble, Warlord and Titan, up to King/Queen. See `docs/Claude_Handoff.md` §4 for Tao thresholds and signature skills. Ranks are benchmarks, not caps. The High Queen sits above the whole ladder.
