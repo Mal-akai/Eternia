@@ -16,7 +16,8 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 final class SkillsPanel extends Screen {
     static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff978a78, SKY = 0xff9fd0ff, PANEL = 0xff201914, LINE = 0xff47392c;
     String selected;
-    int scroll;
+    /** The list's scroll, and the details' scroll with its limit (long details do not fit a small window). */
+    int scroll, detailScroll, detailMax;
 
     SkillsPanel() { super(Component.literal("Skills")); }
     @Override public boolean isPauseScreen() { return false; }
@@ -116,20 +117,25 @@ final class SkillsPanel extends Screen {
         g.fill(dx - 4, TOP - 2, width - 8, bottom + 2, PANEL);
         var a = selected == null ? null : Abilities.ALL.get(selected);
         if (a != null) {
-            int ty = TOP + 2;
+            g.enableScissor(dx - 4, TOP - 2, width - 8, bottom + 2);
+            int ty = TOP + 2 - detailScroll;
             if (AbilityIcons.draw(g, a.id(), dx, ty, 24)) ty += 28;
             int m = mastery(a.id()), rank = MasteryRules.rank(m);
             g.text(font, Mastery.name(a, m), dx, ty, GOLD, true); ty += 12;
             ty = g.textWithWordWrap(font, Component.literal(a.description()), dx, ty, dw, CREAM, false) + 6;
-            g.text(font, "Mastery: " + MasteryRules.RANKS[rank] + "  " + m + "/" + MasteryRules.MAX + (s.human() ? "  (human: x" + MasteryRules.HUMAN + ")" : ""), dx, ty, GOLD, false); ty += 11;
+            g.text(font, MasteryRules.RANKS[rank] + "  " + m + "/" + MasteryRules.MAX + (s.human() ? "  x" + MasteryRules.HUMAN : ""), dx, ty, GOLD, false); ty += 11;
             bar(g, dx, ty, Math.min(dw, 140), m); ty += 6;
-            ty = g.textWithWordWrap(font, Component.literal(MasteryRules.evolved(m) ? "Evolved from " + a.name() + ". " + Mastery.evolution(a) : "Use it to master it. At full mastery it evolves."), dx, ty, dw, MUTED, false) + 4;
+            ty = g.textWithWordWrap(font, Component.literal(MasteryRules.evolved(m) ? "Evolved from " + a.name() + ". " + Mastery.evolution(a) : "Evolves at full mastery."), dx, ty, dw, MUTED, false) + 4;
             String fuel = a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase();
             g.text(font, "Cost: " + MasteryRules.cost(a.cost(), m) + " " + fuel, dx, ty, SKY, false); ty += 11;
             g.text(font, "Recharge: " + Math.round(MasteryRules.cooldown(a.cooldownTicks(), m) / 2f) / 10f + " s", dx, ty, SKY, false); ty += 11;
             ty = g.textWithWordWrap(font, Component.literal("From: " + source(a.id())), dx, ty, dw, MUTED, false) + 2;
             int key = s.slots().indexOf(a.id());
-            g.text(font, key >= 0 ? "On key: " + TreeScreen.keyName(key) : "Not on a key yet", dx, ty, key >= 0 ? GOLD : MUTED, false);
+            g.text(font, key >= 0 ? "On key: " + TreeScreen.keyName(key) : "Not on a key yet", dx, ty, key >= 0 ? GOLD : MUTED, false); ty += 11;
+            g.disableScissor();
+            detailMax = Math.max(0, ty + detailScroll - bottom);
+            detailScroll = Math.min(detailScroll, detailMax);
+            if (detailScroll < detailMax) g.text(font, "▼", width - 18, bottom - 8, GOLD, false);   // more below: scroll
         } else if (selected != null && selected.startsWith("locked:")) {
             var pack = Packages.ALL.get(s.pack());
             int i = Integer.parseInt(selected.substring(7));
@@ -173,7 +179,8 @@ final class SkillsPanel extends Screen {
     int presetX(int i) { return 10 + font.width("Loadout") + 6 + i * 15; }
 
     @Override public boolean mouseScrolled(double x, double y, double sx, double sy) {
-        scroll = Math.max(0, scroll - (int) Math.signum(sy) * ROW);
+        if (x > 8 + listW() + 6) detailScroll = Math.clamp(detailScroll - (int) Math.signum(sy) * 10, 0, detailMax);
+        else scroll = Math.max(0, scroll - (int) Math.signum(sy) * ROW);
         return true;
     }
 
@@ -197,7 +204,7 @@ final class SkillsPanel extends Screen {
         int lw = listW(), yy = TOP - scroll; String group = "";
         for (var r : rows()) {
             if (!r.group().equals(group)) { group = r.group(); yy += 14; }
-            if (x >= 10 && x < 10 + lw && y >= yy && y < yy + ROW && y < slotsY() - 16) { selected = r.id(); return true; }
+            if (x >= 10 && x < 10 + lw && y >= yy && y < yy + ROW && y < slotsY() - 16) { selected = r.id(); detailScroll = 0; return true; }
             yy += ROW;
         }
         return true;

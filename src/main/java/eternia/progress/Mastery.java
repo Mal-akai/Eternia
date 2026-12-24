@@ -54,7 +54,9 @@ public final class Mastery {
 
     static void register() {
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e) -> {
-            if (evolving != null && e.getSource().getEntity() == evolving && e.getEntity() != evolving) e.setAmount(e.getAmount() * MasteryRules.EVOLVED_POWER);
+            if (evolving == null || e.getEntity() == evolving) return;
+            var by = e.getSource().getEntity();   // some skills deal plain magic damage that names no attacker
+            if (by == null || by == evolving) e.setAmount(e.getAmount() * MasteryRules.EVOLVED_POWER);
         });
         NeoForge.EVENT_BUS.addListener((LivingHealEvent e) -> { if (evolving != null) e.setAmount(e.getAmount() * MasteryRules.EVOLVED_POWER); });
     }

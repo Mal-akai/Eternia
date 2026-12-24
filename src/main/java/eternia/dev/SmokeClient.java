@@ -58,6 +58,8 @@ public final class SmokeClient {
         if (mc.player == null || mc.level == null) return;
         if (ticks < 0) { ticks = 0; LOG.info("Eternia smoke: key codes J={} K={} R={} mouse left={} right={}  character key bound to {}", InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_R, InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT,
             keyName("key.eternia.character")); }
+        // Half a second into the skills page step, once it has been drawn: open an evolved skill's details for the screenshot.
+        if (step == 15 && ticks % 50 == 10) click(mc, eternia.codex.Codex.contentX() + 60, eternia.codex.Codex.contentY() + 110);
         if (++ticks < 700 || ticks % 50 != 0) return;
         int cw = eternia.codex.Codex.contentW(GW), ch = eternia.codex.Codex.contentH(GH);
         int cx = eternia.codex.Codex.contentX(), cy = eternia.codex.Codex.contentY();
@@ -94,7 +96,7 @@ public final class SmokeClient {
             case 6 -> { section(mc, eternia.codex.Codex.ARTS); log(mc, "07-soul-tree"); }
             case 7 -> { move(mc, cx + vigor[0], cy + vigor[1]); log(mc, "08-soul-tree-hover"); }
             case 8 -> { click(mc, cx + vigor[0], cy + vigor[1]); log(mc, "09-soul-tree-bought"); }
-            case 9 -> { section(mc, eternia.codex.Codex.SKILLS); click(mc, cx + 60, cy + 22 + 14 + 6); /* the first skill, to show its details */ LOG.info("Eternia smoke: skills page lists {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "09b-skills"); }
+            case 9 -> { section(mc, eternia.codex.Codex.SKILLS); LOG.info("Eternia smoke: skills page lists {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "09b-skills"); }
             case 10 -> { section(mc, eternia.codex.Codex.SOUL); log(mc, "10-soul"); }
             case 11 -> { section(mc, eternia.codex.Codex.BESTIARY); click(mc, cx + 40, cy + 22 + 2 * 12 + 4); log(mc, "11-bestiary"); }
             case 12 -> { section(mc, eternia.codex.Codex.WORLD); log(mc, "12-world"); }
