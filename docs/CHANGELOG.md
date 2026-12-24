@@ -1,3 +1,15 @@
+# Character creation: one ability per roll, rarity shown; canon rarity ladder
+
+Author: Claude. Decided by GOD/Noxys.
+
+- The White Room now offers **one ability per roll**, with up to two rerolls, so a soul sees three abilities in all. Before this it offered three choices on every roll, nine in total. Each offer shows its **rarity** next to the name.
+- The rarity ladder now matches canon: **Common** (universal skills only) < **Rare** < **Epic** < **Unique** < **Legendary** < **Mythic** < **Transcendent**. Every existing draft rating moved up to the new names:
+  - Uncommon became Rare;
+  - Rare became Epic;
+  - Epic became Unique;
+  - Ultimate and Divine became Mythic.
+- New `docs/lore/ABILITIES.md` records the ability canon: skills vs packages, intrinsic physiologies, soul vs Systemus abilities, the human bonus skill, Aristotle's ability standard, and the Mythic strain-and-malfunction model with Zero's, Aion's and Na'Var's abilities.
+
 # Rewards: loot satchels, Fate Caches, starter satchel, daily streak, monster drops, 50 reward relics
 
 Author: Claude. Asked for by Noxys: something fun to do almost immediately after joining.
