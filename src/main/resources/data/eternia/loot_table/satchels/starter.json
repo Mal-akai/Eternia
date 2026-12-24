@@ -8,9 +8,9 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_sword",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:enchant_with_levels",
+              "type": "minecraft:enchant_with_levels",
               "levels": {
                 "type": "minecraft:uniform",
                 "min": 5,
@@ -18,7 +18,7 @@
               }
             },
             {
-              "function": "minecraft:set_name",
+              "type": "minecraft:set_name",
               "name": {
                 "text": "Adventurer's Blade",
                 "italic": false
@@ -76,9 +76,9 @@
           "type": "minecraft:item",
           "name": "minecraft:arrow",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 24
             }
           ]
@@ -92,9 +92,9 @@
           "type": "minecraft:item",
           "name": "minecraft:bread",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 16
             }
           ]
@@ -108,9 +108,9 @@
           "type": "minecraft:item",
           "name": "minecraft:torch",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 32
             }
           ]
@@ -124,9 +124,9 @@
           "type": "minecraft:item",
           "name": "eternia:fate_cache",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 2
             }
           ]
@@ -140,9 +140,9 @@
           "type": "minecraft:item",
           "name": "eternia:common_satchel",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 2
             }
           ]
@@ -176,9 +176,9 @@
           "type": "minecraft:item",
           "name": "eternia_glory:god_coin",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 5
             }
           ]

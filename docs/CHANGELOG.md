@@ -38,6 +38,19 @@ Author: Claude. Lore and direction from GOD/Noxys (24 Dec 2026).
   - the Wish pool's odds.
 - PROVISIONAL BALANCE: every number is a first playtest value.
 
+# Loot fix: written amounts, enchantments and scroll skills now apply
+
+Author: Claude.
+
+- Minecraft 26.3 renamed two loot table keys and silently ignores the old ones, so satchels, site chests, Fate Caches and gem-cutting rewards always gave 1 of everything, with nothing enchanted.
+- Now fixed:
+  - satchels and Fate Caches give their written amounts and enchanted gear (the Starter Satchel holds 24 arrows, not 1);
+  - site chests give their written amounts;
+  - skill scrolls found in loot teach their skill instead of being blank;
+  - Legendary Key fragments found in site chests are numbered I, II and III.
+- No loot table was rebalanced. Loot is richer than in recent builds because it now follows its own numbers.
+- CI rolls these tables on a real server and fails if any table uses the old keys again.
+
 # Fate Cache 2.0: high risk, high reward, found in the wild; bundle-style satchels; eggs in creative
 
 Author: Claude. Asked for by GOD/Noxys.

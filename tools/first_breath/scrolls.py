@@ -72,7 +72,7 @@ for i,name in enumerate(['basic','advanced']):
  entries[:]=[e for e in entries if 'field_' not in str(e)]
  for a in rows[3+i::2]:
   components=read(folder/(a['id']+'.json'))['result']['components']
-  entries.append(dict(type='minecraft:item',name='eternia:skill_book',weight=1,functions=[dict(function='minecraft:set_components',components=components)]))
+  entries.append(dict(type='minecraft:item',name='eternia:skill_book',weight=1,modifier=[dict(type='minecraft:set_components',components=components)]))
  patch(o);dump(p,o)
 ids={p.stem for p in folder.glob('*.json')}
 for p in reg.glob('universal_skills*.json'):ids.update(j['id'] for j in read(p)['skills'])
