@@ -75,6 +75,9 @@ public final class BuildTest {
 
     public static String test(ServerPlayer player) {
         WRONG.clear(); checks = 0; p = player; l = player.level();
+        // A Word's element can make its owner immune to a hit (water ignores ice), so every run uses the same Word.
+        String word = eternia.artisans.PlayerWord.key(p);
+        eternia.artisans.PlayerWord.become(p, "REFLECT");
         var journal = PlayerPoints.journal(p);
         var before = journal.copy();
         var mode = p.gameMode.getGameModeForPlayer();
@@ -106,6 +109,7 @@ public final class BuildTest {
             stage.forEach((q, s) -> l.setBlock(q, s, Block.UPDATE_CLIENTS));
             for (String k : List.copyOf(journal.keySet())) journal.remove(k);
             journal.merge(before);
+            eternia.artisans.PlayerWord.become(p, word);
             PlayerPoints.save(p);
             p.removeAllEffects(); p.clearFire();
             p.setGameMode(mode);

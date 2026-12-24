@@ -202,13 +202,13 @@ public final class SmokeClient {
                 : mc.getSingleplayerServer().getPlayerList().getPlayers().stream().mapToInt(q -> eternia.progress.Progress.owned(q).size()).max().orElse(-1));
             }
             // The Mythic meter beside the hotbar, a malfunction, and the ability's page with its locked skills.
-            case 60 -> { op(mc, "gamemode survival"); op(mc, "eternia_mythic grant personal_space"); op(mc, "eternia_mythic charges 2"); op(mc, "eternia_mythic strain 6"); }
-            case 61 -> { log(mc, "39-mythic-meter"); op(mc, "eternia_mythic malfunction 3"); }
-            case 62 -> { log(mc, "40-mythic-malfunction"); }
-            case 63 -> key(mc, InputConstants.KEY_J);
-            case 64 -> section(mc, eternia.codex.Codex.SKILLS);
-            case 65 -> { click(mc, cx + 40, cy + 114); LOG.info("Eternia smoke: skills page with a Mythic ability {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "41-mythic-skills"); }
-            case 66 -> { key(mc, InputConstants.KEY_ESCAPE); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            case 82 -> { op(mc, "gamemode survival"); op(mc, "eternia_mythic grant personal_space"); op(mc, "eternia_mythic charges 2"); op(mc, "eternia_mythic strain 6"); }
+            case 83 -> { log(mc, "47-mythic-meter"); op(mc, "eternia_mythic malfunction 3"); }
+            case 84 -> { log(mc, "48-mythic-malfunction"); }
+            case 85 -> key(mc, InputConstants.KEY_J);
+            case 86 -> section(mc, eternia.codex.Codex.SKILLS);
+            case 87 -> { click(mc, cx + 40, cy + 114); LOG.info("Eternia smoke: skills page with a Mythic ability {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "49-mythic-skills"); }
+            case 88 -> { key(mc, InputConstants.KEY_ESCAPE); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }
