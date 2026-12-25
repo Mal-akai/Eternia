@@ -101,6 +101,18 @@ An ability's last word says what it does and how high it stands. Which build is 
 
 Healing, senses, body powers and curses are skills, not abilities: nobody is born with one from the creation roll, and they stop at level 100. Only abilities evolve; a rare skill may be an exception, but none is yet. The same skill can come from several abilities: healing, for example, from Flesh Control or Bio-Organic Manipulation. Some Words offer several abilities and others only one. The list is `word_abilities.json`.
 
+### Unique abilities with rules of their own
+Rated Unique by GOD/Noxys (24 Dec 2026). The code is `eternia.unique`; the numbers are provisional.
+
+| Ability | Word | Its one rule | Its price |
+| --- | --- | --- | --- |
+| **Heavyweight** | PULL | Weight can only be moved, never made or saved. | You feel every weight you hold, and it drops on you if you never let go. |
+| **Lights Out** | HIDE | Strength follows the real darkness around you; darkness you spread doesn't count. | Bright light dazzles and hurts you afterwards. |
+| **Group Project** | SPLIT | Bodies share one person's health and strength. | Slower recharge, and a dead body's share is gone until you sleep. |
+| **Terms and Conditions** | BIND | Nothing works on anyone who hasn't agreed, and every term binds you too. | Breaking your own deal costs double and silences you. |
+
+Division and contracts have no evolved names yet.
+
 ## Character creation
 A soul sees **three abilities in total**: one offer, then up to two rerolls, each showing one new ability. Each offer shows the ability's name and rarity.
 

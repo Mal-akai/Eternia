@@ -1,13 +1,25 @@
-# Half-dragon looks: horns, wings, tail and scales
+# Four Unique abilities with rules of their own: Heavyweight, Lights Out, Group Project, Terms and Conditions
 
-Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
+Author: Claude. Asked for and rated Unique by GOD/Noxys (24 Dec 2026).
 
-- **Dragon players now look like it.** They have horns that sweep back from the brow, wings, a tail with spines and a blade, and patches of scales on the cheekbones, shoulders, spine, forearms and shins. The scales also show on the first-person hand.
-- **Wings:** folded down the back like a cloak until Dragon Wings unfolds them. They beat in flight and trail at the tips. A worn elytra replaces the wings. A worn Dragonkind wing item replaces the wings and the tail.
-- **Twelve colourings,** one for each Tao affinity, chosen by the player's Word. Fire is the default.
-- Capes are hidden on half-dragons, because they would hang through the wings.
-- Original model and textures (`tools/generate_half_dragon.py`), drawn to `docs/ART_STYLE.md`.
-- PROVISIONAL: how much shows all the time.
+- **Creation can now roll PULL, HIDE, SPLIT and BIND.** Each has one ability of five skills. An older character with one of these Words gets the new ability and keeps every old skill they had opened.
+- **Heavyweight** (PULL) moves weight; it never makes or saves it.
+  - *Take a Load Off* floats a creature while you carry its weight. *Put That Down* drops the heaviest nearby thing's weight on a target. *Not Moving* borrows weight from the ground. *Wrong Way Down* makes a wall or ceiling your floor. *Everybody Down* pins up to four foes, and you.
+  - Press the same key again to let go. Hold too long and it drops on you.
+- **Lights Out** (HIDE) uses darkness that is already there.
+  - *Lights Out* covers lamps without changing the blocks. *Where Was I?* makes a creature forget you. *Nobody Saw That* hides an ally, chest or door until light reaches it. *Tag Along* rides unseen in a creature's shadow. *Not My Shadow* leaves a decoy.
+  - Stronger in real darkness only. Bright light dazzles you after your patch lifts, and light attacks end hiding.
+- **Group Project** (SPLIT) is one person in two bodies, or three from level 50.
+  - *Split Up*, *Tag, You're It*, *Take One for the Team*, *Pile On* and *Pull Yourself Together*.
+  - Health and strength are divided, never added. A body that dies takes its share of your health until you sleep. If the body you are in dies, you go on in another. Gear on the other bodies is a picture and never drops.
+- **Terms and Conditions** (BIND) makes deals that bind both sides. Attacking you is a signature.
+  - *Shake On It* (truce), *Fine Print* (ban running, shooting or healing), *Partners*, *Just You and Me* (duel) and *Breach of Contract*. Sneak and press to change the ban or the punishment.
+  - Breaking your own deal costs double and silences your contracts for 30 seconds.
+- **A skill that can't work says why and costs nothing.**
+- **Trying one:** operators can use `/eternia_ability power_heavyweight 100` (or `power_lights_out`, `power_group_project`, `power_terms_and_conditions`; any ability id works). It replaces your current ability.
+- **CI checks:** the client launch test runs 37 checks on the four, then plays them live for screenshots. The data check makes sure every skill marked as code has code.
+- **Not in yet:** the camera stays upright on walls, only creatures (not players) can carry you in their shadow, and Group Project and Terms and Conditions have no evolved form until GOD/Noxys names them.
+- **PROVISIONAL:** every number, the evolved skills of the other two, and the icons, which borrow existing glyphs.
 
 # Real abilities: 59 of them, with batteries and weaknesses
 
@@ -31,7 +43,6 @@ Author: Claude. Rules, terms and the ability list approved by GOD/Noxys (24 Dec 
 - **Energy Absorption differs from soul to soul:** three compatible energies, taken from hits and from the surroundings. They sit either in three tanks of 50, which keep their element, or in one mixed tank of 100, which has none.
 - **Weaknesses are real:** each ability is weaker in some place or against some target (60% power, and a place also doubles the recharge), or has a small price. Some are stronger near a source (150%). The creation screen and Skills page list them from the rules themselves (`eternia.progress.Builds`).
 - **Characters made before this** keep every skill they had unlocked, and their mastery, and now have the whole ability.
-- PULL, HIDE, SPLIT and BIND can't be rolled until their Legendary sheets are approved.
 - **CI checks:** the client launch test runs 38 battery, weakness and evolution checks; `tools/validate_word_abilities.py` checks the list.
 - **PROVISIONAL:** all these numbers, the rarities, the order skills open in, the descriptions and all new skills and passives.
 
@@ -84,6 +95,17 @@ Author: Claude. Direction from GOD/Noxys (23 and 24 Dec 2026). Modelled on the i
 - **Not included:** casting time (every skill is instant, so there is none to shorten); Word powers used with the Word key, which grow by comprehension; operator playtest profiles.
 - Testing in game (operators): `/skilltree mastery <skill> <0-100>`.
 - PROVISIONAL BALANCE: every number, and which few skills evolve, is a first playtest value.
+
+# Half-dragon looks: horns, wings, tail and scales
+
+Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
+
+- **Dragon players now look like it.** They have horns that sweep back from the brow, wings, a tail with spines and a blade, and patches of scales on the cheekbones, shoulders, spine, forearms and shins. The scales also show on the first-person hand.
+- **Wings:** folded down the back like a cloak until Dragon Wings unfolds them. They beat in flight and trail at the tips. A worn elytra replaces the wings. A worn Dragonkind wing item replaces the wings and the tail.
+- **Twelve colourings,** one for each Tao affinity, chosen by the player's Word. Fire is the default.
+- Capes are hidden on half-dragons, because they would hang through the wings.
+- Original model and textures (`tools/generate_half_dragon.py`), drawn to `docs/ART_STYLE.md`.
+- PROVISIONAL: how much shows all the time.
 
 # Shields that block
 

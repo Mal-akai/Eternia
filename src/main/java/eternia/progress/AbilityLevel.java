@@ -22,6 +22,13 @@ public final class AbilityLevel {
         return MILESTONES[i] + Math.max(0, casts - CASTS[i]) * (MILESTONES[i + 1] - MILESTONES[i]) / (CASTS[i + 1] - CASTS[i]);
     }
 
+    /** The fewest casts that reach this level. */
+    static int casts(int level) {
+        int casts = 0;
+        while (of(casts) < level) casts++;
+        return casts;
+    }
+
     /** The skill tier open at this many casts. */
     static int tier(int casts) {
         int level = of(casts), t = 0;
