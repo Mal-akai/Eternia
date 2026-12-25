@@ -9,7 +9,7 @@ def named(letters, ramp):
 
 
 FIRE_RED = "1a0b16 3b1022 671a28 98282a c8452e f0793f"
-IVORY = "2b2140 5d4d72 9c89a8 d0c1c8 f1e7dc fffdf2"
+IVORY = "3a2c4a 7d6a86 bfaeb4 e6dacb f8f0de fffdf4"
 THEMES = {
     "inferno": {
         # Scale plates 0-5, bone B C.
@@ -23,9 +23,10 @@ THEMES = {
                    **named("abcde", "6d5140 97774f c4a56f e6cd96 fbefc4"), **named("mno", "6e3f16 b8771f f3c64c")},
     },
     "light": {
-        "armor": {**named("012345", IVORY), **named("BC", "c98426 ffd65c")},
+        # Ivory scales with gilded edges: the second shade is gold instead of violet.
+        "armor": {**named("012345", IVORY), "1": "c28a32", **named("BC", "c98426 ffd65c")},
         "light": {**named("012345", IVORY), "h": "dc9a2c", **named("wxyz", "5a3314 945c1e cf8f2d f6c552"), **named("DBC", "5068ac 7f9edc b7d5f9")},
-        "heavy": {"plate": "3f1f18 7a4417 b3731f dda236 f8d163 fff4b4", "cord": "1c2354 2c3f88 3f66c4 5b93e8 90c2fc d2eaff",
+        "heavy": {"plate": "5a2c14 965a18 c98a24 e8b23e fad670 fff6c4", "cord": "24306e 3350a0 4a78d0 659cec 90c2fc d2eaff",
                   "trim": "6b5a7c 9b88a6 cbbcc6 ebe0da fbf6ec ffffff", "dark": "1b1230"},
         "weapon": {**named("012345", "3f1f18 74400f b06d1d e09e2e f9cd4e fff2a6"), **named("ijk", "38406a 5f70a4 98afd8"), **named("wxy", "28315a 435590 6c84c2"),
                    **named("abcde", "8d7a9a b8a6b4 dccfcd f4ecdf ffffff"), **named("mno", "9b88a6 dacdd0 fffaf0")},

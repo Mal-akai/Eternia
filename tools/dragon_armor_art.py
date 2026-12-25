@@ -16,6 +16,8 @@ ICONS = {
     "leggings": "........ ..23333C ..12222B ..344332 ..455431 ..34432. ..2332.. ..3443.. ..1BB1.. ..BCCB.. ..2BB2.. ..3443.. ..2332.. ..3442.. ..1221.. ........",
     "boots": "........ ........ ........ ..3443.. ..2332.. ..4553.. ..3443.. ..2332.. .34543.. .45443.. 3443322. C2C2111. ........ ........ ........ ........",
 }
+# The light element's helmet has a sun halo behind it instead of horns.
+HALO = ".......C .C..CCCC ..CCB333 ..CB3444 .CB.3445 .CB33454 CCB23444 .CB12334 .CB32223 ..B42003 ...43004 ...34003 ...2340. ....234. .....21. ........"
 CHESTPLATE = "........ .C...... 3B543... 45543200 34432100 23321233 .1234443 ..233444 ..211334 ...44113 ...34431 ...21344 ....2113 ....3421 ......21 ........"
 CHESTPLATE_SHADE = [(13,2,"3"),(12,2,"4"),(14,3,"4"),(13,3,"4"),(15,3,"3"),(12,4,"3"),(12,6,"2"),(11,6,"3"),(12,7,"2"),(12,9,"3"),(11,9,"3"),(12,10,"2"),(11,10,"3"),(10,13,"2")]
 
@@ -94,7 +96,7 @@ def main():
     for element, theme in THEMES.items():
         colours = theme["armor"]
         for part, rows in ICONS.items():
-            icon(rows, colours).save(ROOT / f"item/icons/{element}_{part}.png")
+            icon(HALO if (element, part) == ("light", "helmet") else rows, colours).save(ROOT / f"item/icons/{element}_{part}.png")
         icon(CHESTPLATE, colours, CHESTPLATE_SHADE).save(ROOT / f"item/icons/{element}_chestplate.png")
         main_sheet(colours).save(ROOT / f"entity/equipment/humanoid/dragon_armor/{element}.png")
         leggings_sheet(colours).save(ROOT / f"entity/equipment/humanoid_leggings/dragon_armor/{element}.png")

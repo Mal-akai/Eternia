@@ -17,7 +17,7 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /**
- * Client only: the whole-body poses of the sword moves. Each pose says where the hilt is and which way the blade points;
+ * Client only: the whole-body poses of the sword moves and of a scythe held in both hands. Each pose says where the hilt is and which way the blade points;
  * the arms are then aimed so the hands land on the hilt, wherever the shoulders are. That keeps hands and sword together
  * both on the normal player model and on one that another animator (Fresh Animations) has already moved.
  *
@@ -27,13 +27,13 @@ import org.joml.Vector3f;
 public final class SwordPose {
     private SwordPose() {}
 
-    private enum Kind { NONE, GUARD, GROUND, WALL }
+    private enum Kind { NONE, GUARD, GROUND, WALL, SCYTHE }
 
     /** The six parts a pose moves, and the root they hang from. */
     public record Body(ModelPart root, ModelPart head, ModelPart body, ModelPart rightArm, ModelPart leftArm, ModelPart rightLeg, ModelPart leftLeg) {}
 
     /** A player's current pose and how far they are into it (0 to 1), so moves ease in and out. */
-    private static final class Ease { Kind kind = Kind.NONE; float weight, age; }
+    private static final class Ease { Kind kind = Kind.NONE; float weight, age; final ScytheSwing scythe = new ScytheSwing(); final Quaternionf scytheTurn = new Quaternionf(); }
     private static final Map<Player, Ease> EASES = new WeakHashMap<>();
     private static final float EASE_TICKS = 3;
 
@@ -55,7 +55,7 @@ public final class SwordPose {
         return switch (Swordplay.stance(p)) {
             case GROUND -> Kind.GROUND;
             case WALL -> Kind.WALL;
-            case NONE -> SwordplayClient.guarding(p) ? Kind.GUARD : Kind.NONE;
+            case NONE -> SwordplayClient.guarding(p) ? Kind.GUARD : ScytheSwing.holds(p) ? Kind.SCYTHE : Kind.NONE;
         };
     }
 
@@ -70,6 +70,7 @@ public final class SwordPose {
         if (now != Kind.NONE && now != e.kind) { e.kind = now; e.weight = Math.min(e.weight, .3f); }
         e.weight = Mth.clamp(e.weight + (now == Kind.NONE ? -step : step), 0, 1);
         if (e.weight == 0 && now == Kind.NONE) { EASES.remove(p); return; }
+        if (e.kind == Kind.SCYTHE) e.scythe.advance(p, state.ageInTicks);
         if (e.kind != Kind.WALL) return;
         var wall = Swordplay.wall(p);
         if (wall == null) return;
@@ -104,6 +105,26 @@ public final class SwordPose {
                 if ((right ? state.leftHandItemState : state.rightHandItemState).isEmpty())
                     reach(other, mirror(hilt, s).add(chest).add(mirror(blade, s).mul(GUARD_SUPPORT)).add(0, 0, 1.5f), -s, w);
             }
+            case SCYTHE -> {
+                var hold = e.scythe.now();
+                float twist = hold.twist() * s * w;
+                m.body.yRot += twist;
+                swing(sword, m.body, twist); swing(other, m.body, twist);
+                // Everything is measured from the shoulders and turns with them.
+                var chest = new Vector3f(sword.x + other.x, sword.y + other.y, sword.z + other.z).mul(.5f);
+                float yaw = (float) Mth.atan2(sword.z - other.z, (other.x - sword.x) * s) * s;
+                float bob = Mth.cos(state.walkAnimationPos * 1.33f) * Math.min(state.walkAnimationSpeed, 1) * .5f;
+                chest.y += bob;
+                var turn = hold.turn();
+                e.scytheTurn.set(turn.x, turn.y * s, turn.z * s, turn.w).premul(new Quaternionf().rotationY(yaw));
+                reach(sword, mirror(hold.hand(), s).rotateY(yaw).add(chest), s, w);
+                var grip = mirror(hold.support(), s).rotateY(yaw).add(chest);
+                // The free shoulder gives a little when the snath is further away than the arm is long.
+                var away = new Vector3f(grip).sub(other.x, other.y, other.z);
+                float gap = Mth.clamp(away.length() - GRIP.length(), 0, 2.5f) * w;
+                away.normalize(gap); other.x += away.x; other.y += away.y; other.z += away.z;
+                reach(other, grip, -s, w);
+            }
             case GROUND -> {
                 // A low lunge: hips dropped between the feet, chest over the hilt, both hands on it.
                 stand(m.root, 0, 0, 0, 0, 0, w);
@@ -132,11 +153,17 @@ public final class SwordPose {
         var e = ease(state);
         if (e == null || e.kind == Kind.NONE) return;
         int s = state.mainArm == HumanoidArm.RIGHT ? 1 : -1;
+        float x = GRIP.x * s / 16, y = GRIP.y / 16, z = GRIP.z / 16;
+        var unarm = new Quaternionf().rotationZYX(arm.zRot, arm.yRot, arm.xRot).conjugate();
+        if (e.kind == Kind.SCYTHE) {    // its blade has to face the right way too, so the whole turn counts
+            float w = e.weight * e.weight * (3 - 2 * e.weight);
+            pose.mulPose(new Matrix4f().rotateAround(new Quaternionf().slerp(unarm.mul(e.scytheTurn), w), x, y, z));
+            return;
+        }
         var want = new Vector3f(switch (e.kind) { case GUARD -> GUARD_BLADE; case GROUND -> GROUND_BLADE; default -> WALL_BLADE; });
         if (e.kind == Kind.GUARD) want.rotateX(Mth.clamp(state.xRot * Mth.DEG_TO_RAD, -.8f, .5f) * .6f);
-        want = mirror(want, s).rotate(new Quaternionf().rotationZYX(arm.zRot, arm.yRot, arm.xRot).conjugate());
+        want = mirror(want, s).rotate(unarm);
         var turn = new Quaternionf().slerp(new Quaternionf().rotationTo(BLADE, want), e.weight);
-        float x = GRIP.x * s / 16, y = GRIP.y / 16, z = GRIP.z / 16;
         pose.mulPose(new Matrix4f().rotateAround(turn, x, y, z));
     }
 
@@ -144,6 +171,12 @@ public final class SwordPose {
 
     private static void place(ModelPart p, float x, float y, float z, float w) {
         p.x = Mth.lerp(w, p.x, x); p.y = Mth.lerp(w, p.y, y); p.z = Mth.lerp(w, p.z, z);
+    }
+
+    /** Carries a shoulder round with the chest. */
+    private static void swing(ModelPart arm, ModelPart body, float yaw) {
+        var at = new Vector3f(arm.x - body.x, 0, arm.z - body.z).rotateY(yaw);
+        arm.x = body.x + at.x; arm.z = body.z + at.z;
     }
 
     private static void stand(ModelPart p, float x, float y, float z, float xRot, float zRot, float w) {
