@@ -1,0 +1,1 @@
+{"required": true, "minVersion": "0.8", "package": "eternia.vfx.enchantmixin", "compatibilityLevel": "JAVA_25", "client": ["ItemLayersMixin", "ItemLayerMixin", "HeldItemMixin", "FirstPersonItemMixin"], "injectors": {"defaultRequire": 1}, "mixins": ["LungeMixin"]}

@@ -20,6 +20,7 @@ public final class Smoke {
     public static void install() {
         if (!ACTIVE) return;
         LOG.info("Eternia smoke test mode active");
+        if (Boolean.getBoolean("eternia.enchantshots") && net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) EnchantShots.install();
         NeoForge.EVENT_BUS.addListener(Smoke::started);
         NeoForge.EVENT_BUS.addListener(Smoke::tick);
         NeoForge.EVENT_BUS.addListener(Smoke::joined);
@@ -144,6 +145,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.world.Wildlife.test(player));
             LOG.info("Eternia smoke: {}", eternia.combat.Legendary.test(server.overworld(), player));
             LOG.info("Eternia smoke: {}", eternia.world.Wind.test());
+            LOG.info("Eternia smoke: {}", EnchantTest.test(server.overworld(), player));
             LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(server.overworld(), player.blockPosition()));
             LOG.info("Eternia smoke: {}", com.eternia.dungeons.DungeonKeyTest.test(player, eternia.sites.Sites.AT[5]));
             LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.test(player));
