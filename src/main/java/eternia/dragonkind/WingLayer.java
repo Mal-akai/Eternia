@@ -141,6 +141,7 @@ public final class WingLayer {
 
     @SubscribeEvent public static void shapes(EntityRenderersEvent.RegisterLayerDefinitions event){
         event.registerLayerDefinition(WingTail.LAYER,WingTail::createLayer);
+        event.registerLayerDefinition(WingPlates.LAYER,WingPlates::createLayer);
     }
     @SubscribeEvent public static void attach(EntityRenderersEvent.AddLayers event){
         for(var skin:event.getSkins()){
@@ -154,13 +155,16 @@ public final class WingLayer {
     private static final class Drawn extends RenderLayer<AvatarRenderState,PlayerModel> {
         private static boolean reported;
         private final WingTail tail;
+        private final WingPlates plates;
         Drawn(RenderLayerParent<AvatarRenderState,PlayerModel> parent,EntityRenderersEvent.AddLayers event){
             super(parent);
             tail=new WingTail(event.getContext().getModelSet().bakeLayer(WingTail.LAYER));
+            plates=new WingPlates(event.getContext().getModelSet().bakeLayer(WingPlates.LAYER));
         }
         @Override public void submit(PoseStack pose,SubmitNodeCollector out,int light,AvatarRenderState state,float yRot,float xRot){
             Worn worn=state.getRenderData(WORN);
             if(worn==null)return;
+            plates.submit(pose,out,getParentModel(),state,worn.frame().affinity(),light,LivingEntityRenderer.getOverlayCoords(state,0));
             pose.pushPose();
             getParentModel().body.translateAndRotate(pose);
             var texture=Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/entity/dragon_gear/"+worn.frame().affinity()+"_rig.png");

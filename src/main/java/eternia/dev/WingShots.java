@@ -9,7 +9,8 @@ import net.minecraft.client.Minecraft;
  */
 final class WingShots {
     private WingShots() {}
-    static final boolean ACTIVE = Boolean.getBoolean("eternia.smoke.wings"), TAILS = Boolean.getBoolean("eternia.smoke.tails");
+    static final boolean ACTIVE = Boolean.getBoolean("eternia.smoke.wings"), TAILS = Boolean.getBoolean("eternia.smoke.tails"),
+        PLATES = Boolean.getBoolean("eternia.smoke.plates");
     private static final String[] ALL = {"inferno", "glacial", "earth", "tempest", "light", "withered", "water", "lightning", "thunder", "acid", "psychic", "poison"};
     private static int ticks, step;
     private static boolean turning, gliding;
@@ -36,6 +37,7 @@ final class WingShots {
         }
         if (turn != 0) mc.player.yBodyRot = mc.player.yBodyRotO = mc.player.getYRot() + turn;
         if (++ticks < 400 || ticks % 40 != 0) return;
+        if (PLATES) { plates(mc, step++); return; }
         if (TAILS) { tails(mc, step++); return; }
         switch (step++) {
             case 0 -> {
@@ -80,6 +82,48 @@ final class WingShots {
                     default -> shot("below-" + ALL[pair]);
                 }
             }
+        }
+    }
+
+    /** Only with -Deternia.smoke.plates=true as well: one set close up, on the ground and in the air. */
+    private static void plates(Minecraft mc, int step) {
+        switch (step) {
+            case 0 -> {
+                mc.gui.setScreen(null);
+                SmokeClient.op(mc, "gamemode creative");
+                SmokeClient.op(mc, "time set noon");
+                SmokeClient.op(mc, "execute in minecraft:overworld run tp @s 0 200 0 0 4");
+                SmokeClient.op(mc, "fill -9 199 -9 9 199 12 minecraft:smooth_stone");
+            }
+            case 1 -> {
+                int[] facing = {180, 145, 90, 20};
+                for (int i = 0; i < facing.length; i++)
+                    SmokeClient.op(mc, String.format(java.util.Locale.ROOT, "summon minecraft:mannequin %.1f 200 4 {NoGravity:1b,Rotation:[%df,0f],equipment:{chest:{id:\"eternia_dragonkind:inferno_wings\"}}}",
+                        (i - 1.5) * -1.9, facing[i]));
+                mc.gui.hud.toggle();
+            }
+            case 5 -> mc.gui.hud.getChat().clearMessages(true);
+            case 7 -> shot("plates-turn");
+            case 8 -> { SmokeClient.op(mc, "kill @e[type=minecraft:mannequin]"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); wear(mc, "inferno"); turn = 25; }
+            case 10 -> shot("plates-front");
+            case 11 -> mc.options.keyShift.setDown(true);
+            case 13 -> shot("plates-wrap");
+            case 14 -> { mc.options.keyShift.setDown(false); SmokeClient.op(mc, "tp @s 0 240 0 0 0"); }
+            case 15 -> { SmokeClient.op(mc, "tp @s 0 240 0 0 0"); fly(mc); }
+            case 16 -> shot("plates-hover");
+            case 17 -> { turn = 0; SmokeClient.op(mc, "tp @s 60 500 60 0 5"); gliding = true; }
+            case 19 -> shot("plates-glide");
+            case 20 -> { gliding = false; SmokeClient.op(mc, "tp @s 0 200 0 0 4"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); turn = 25;
+                server(mc, p -> {
+                    var d = eternia.artisans.PlayerPoints.journal(p);
+                    d.putBoolean("created", true); d.putString("race", "dragon");
+                    eternia.artisans.PlayerPoints.save(p);
+                    eternia.race.Physiology.grant(p);
+                });
+                SmokeClient.op(mc, "item replace entity @s armor.legs with minecraft:diamond_leggings"); }
+            case 23 -> shot("plates-half-dragon");
+            case 24 -> { mc.gui.hud.toggle(); Smoke.LOG.info("Eternia UI step done"); }
+            default -> {}
         }
     }
 
