@@ -42,5 +42,6 @@ The stab key can be changed under Controls > Eternia.
 
 - `eternia.vfx.SwordPose` holds one pose per move: where the hilt is and which way the blade points. The arms are aimed at the hilt, so hands and sword stay together whatever the animation underneath does. Change a pose by changing those numbers.
 - `eternia.vfx.FreshPose` lays the same poses over Fresh Animations. It loads only when Entity Model Features is installed, and nothing from the pack is in this mod.
+- `eternia.vfx.TwoHanded` holds the rest pose and swing of scythes, greatswords and spears, for the items in the tags `eternia:two_handed/scythes`, `/greatswords` and `/spears`. Add a weapon there only if its held model has the vanilla sword's grip and blade line, as those from `tools/dragon_weapons.py` do; the older Dragonkind models do not.
 - The free hand leaves the blade alone while guarding if it holds an item.
 - To see every pose from several sides, run the client on the smoke world with `-Deternia.swordshots=true`; `-Deternia.swordshots.sword=<item id>` picks the sword.

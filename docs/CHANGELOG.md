@@ -1,3 +1,14 @@
+# Fire and light Dragonkind sets redrawn, and big weapons held in both hands
+
+Author: Claude. Designs approved by GOD/Noxys (25 Dec 2026).
+
+- **New fire and light sets:** all nine weapons and the light, normal and heavy armour of both elements, as icons, held models and worn armour. The other four elements keep their old look for now.
+- **Armour with a shape:** normal armour has bone spikes and horns (light: a sun halo). Light armour is a hood, scarf, cape and one scaled shoulder. Heavy armour is layered plates with hanging shoulder guards, a skirt and a crest (light: a plume and sun rays).
+- **Weapons:** long, thin blades. The short sword is now a jian, and the scythe has a bent handle with a second grip.
+- **Scythe, greatsword and spear in both hands:** each has its own rest pose and swing (a sweep, an overhead cut and a thrust), with or without Fresh Animations. The off hand must be empty, otherwise the weapon is held in one hand as before. First person is unchanged.
+- **Only looks change:** damage, speed, reach and recipes are the same.
+- **Not looked at yet:** armour stands and mobs wearing the sets, sitting, crouching or flying in them, a player cape under the light set's cape, left-handed players, and two players together.
+
 # Swordplay: turning arrows aside, ground stabs and wall slides
 
 Author: Claude. Asked for by GOD/Noxys (25 Dec 2026). Full rules: `docs/COMBAT_MECHANICS.md`.
