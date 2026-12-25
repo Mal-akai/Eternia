@@ -20,7 +20,7 @@ final class ArtShots {
             case 8 -> shot("front");
             case 9 -> op(mc, "tp @s 0 200 5.3 180 14");
             case 11 -> shot("back");
-            case 12 -> { mc.gui.hud.toggle(); mc.gui.hud.getChat().clearMessages(true); op(mc, "kill @e[type=mannequin]"); op(mc, "tp @s 0 200 0 0 5"); op(mc, "item replace entity @s weapon.mainhand with " + S); }
+            case 12 -> { mc.gui.hud.toggle(); mc.gui.hud.getChat().clearMessages(true); op(mc, "tp @s 0 200 -3 180 5"); op(mc, "item replace entity @s weapon.mainhand with " + S); }
             case 14 -> shot("hand");
             case 15 -> shot("done");
             default -> {}

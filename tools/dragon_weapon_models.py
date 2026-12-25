@@ -121,14 +121,14 @@ def colours(element, rows):
     return im
 
 
-def elements(rows, base, centre, px=1):
+def elements(rows, base, centre, px=1, depths=DEPTH):
     """Greedy rectangles of equal depth. `base` is the model height of the bottom row's lower side and `px` the size of one pixel."""
     h, w = len(rows), len(rows[0])
     seen, out = set(), []
 
     def kind(x, y):
         c = rows[y][x] if 0 <= y < h and 0 <= x < w else "."
-        return None if c == "." else (DEPTH[c], 9 if c in "<>-_=" else 12 if c in "QRS" else 0)
+        return None if c == "." else (depths[c], 9 if c in "<>-_=" else 12 if c in "QRS" else 0)
     for y in range(h):
         for x in range(w):
             k = kind(x, y)
