@@ -91,6 +91,8 @@ public final class MythicTest {
         var bag = new ArrayList<ItemStack>();
         for (int i = 0; i < p.getInventory().getContainerSize(); i++) bag.add(p.getInventory().getItem(i).copy());
         var pocket = p.getData(Pocket.ITEMS);
+        // Creation can roll a Mythic, and earlier launch tests cast whatever the player owns: start with nothing used up.
+        eternia.artisans.PlayerPoints.journal(p).remove("mythicState");
         Map<BlockPos, BlockState> stage = new HashMap<>();
         BlockPos floor = p.blockPosition().above(25);
         for (int x = -10; x <= 10; x++) for (int z = -10; z <= 10; z++) for (int y = 0; y <= 8; y++) {

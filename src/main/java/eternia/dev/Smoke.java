@@ -147,15 +147,15 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.world.Wildlife.test(player));
             LOG.info("Eternia smoke: {}", eternia.combat.Legendary.test(server.overworld(), player));
             LOG.info("Eternia smoke: {}", eternia.world.Wind.test());
-            LOG.info("Eternia smoke: {}", EnchantTest.test(server.overworld(), player));
+            LOG.info("Eternia smoke: {}", unborn(player, () -> EnchantTest.test(server.overworld(), player)));
             LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(server.overworld(), player.blockPosition()));
             LOG.info("Eternia smoke: {}", com.eternia.dungeons.DungeonKeyTest.test(player, eternia.sites.Sites.AT[5]));
             LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.test(player));
-            LOG.info("Eternia smoke: {}", eternia.relics.RelicPowers.test(player));
+            LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.relics.RelicPowers.test(player)));
             var shields = new java.util.ArrayList<net.minecraft.world.item.Item>();
             for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) if (item instanceof net.minecraft.world.item.ShieldItem) shields.add(item);
-            LOG.info("Eternia smoke: {}", eternia.item.Shields.test(player, shields));
-            LOG.info("Eternia smoke: {}", eternia.combat.Swordplay.test(player));
+            LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.item.Shields.test(player, shields)));
+            LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.combat.Swordplay.test(player)));
             LOG.info("Eternia smoke: {}", eternia.race.Physiology.test(player));
             LOG.info("Eternia smoke: {}", eternia.race.Wish.test());
             try { LOG.info("Eternia smoke: {}", eternia.progress.Mastery.test(player)); }
@@ -165,9 +165,9 @@ public final class Smoke {
             for (int i = 0; i < practised.size(); i++) run(server, "execute as " + who + " run skilltree mastery " + practised.get(i) + (i == 0 ? " 100" : " 52"));
             LOG.info("Eternia smoke: {}", eternia.progress.Packages.test(player));
             LOG.info("Eternia smoke: {}", eternia.progress.Awakened.test(server.overworld(), player.blockPosition()));
-            LOG.info("Eternia smoke: {}", eternia.mythic.MythicTest.test(player));
+            LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.mythic.MythicTest.test(player)));
             LOG.info("Eternia smoke: {}", eternia.progress.BuildTest.test(player));
-            LOG.info("Eternia smoke: {}", eternia.dragonkind.WingDamageTest.test(player));
+            LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.dragonkind.WingDamageTest.test(player)));
             LOG.info("Eternia smoke: {}", eternia.unique.UniqueTest.test(player));
             LOG.info("Eternia smoke: soul sanctum {}", eternia.progress.Sanctum.testOpen(player));
             // Legendary playtest powers: Ketsu's Break Strike punch on a fresh dummy, and Mahō's Quantum Rain.
@@ -195,6 +195,18 @@ public final class Smoke {
     }
 
     private static boolean lairsTested;
+
+    /**
+     * Runs a test with the player's birth ability set aside. It is rolled at random, and some of them dodge or soften
+     * a blow now and then ("What Are the Odds" misses one in ten), which made tests that count on a hit fail by chance.
+     */
+    private static String unborn(net.minecraft.server.level.ServerPlayer p, java.util.function.Supplier<String> test) {
+        String born = eternia.artisans.PlayerPoints.journal(p).getStringOr("package", "");
+        eternia.artisans.PlayerPoints.journal(p).putString("package", "");
+        try { return test.get(); }
+        finally { eternia.artisans.PlayerPoints.journal(p).putString("package", born); }
+    }
+
     private static void tick(ServerTickEvent.Post e) {
         if (!lairsTested && eternia.dragonkind.LairTest.ready(e.getServer().overworld())) {
             lairsTested = true;
