@@ -68,6 +68,7 @@ def main_sheet():
     s.put(16, 8, " ".join(r[::-1] for r in side.split()))
     s.put(24, 8, "3333 3444 2344 1233 3112 3441 2334 .122", True)
     # Boots: outer, front with bone claws, inner and back.
+    s.put(8, 16, "1111 1111 1111 1111")
     s.put(0, 27, ".33. 3443 2332 1234 1122")
     s.put(4, 27, "3443 4554 3443 2332 C2C2")
     s.put(8, 27, ".33. 2332 1221 2332 1111")

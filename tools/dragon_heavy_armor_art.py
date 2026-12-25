@@ -58,6 +58,7 @@ def main_sheet():
     for x in (40, 44, 48, 52):
         s.put(x, 20, "kkkk jjjj i2i2 kkkk jjjj nnnn")
     # Boots.
+    s.put(8, 16, "iiii iiii iiii iiii")
     for x, toe in ((0, "jjjj"), (4, "nnnn"), (8, "jjjj"), (12, "jjjj")):
         s.put(x, 27, "nnnn kkkk jjjj i2i2 " + toe)
     # Loose plates: neck guard, cheeks, brim, crest, boss, shoulder guard, skirt front and side.

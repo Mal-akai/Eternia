@@ -2,6 +2,7 @@ package eternia.dragonkind;
 
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.function.Supplier;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
@@ -14,6 +15,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -23,24 +25,29 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 /**
- * Heavy dragon armour as separate layered plates: hanging shoulder guards, a plated skirt, and a crested helmet with a
- * brim and a flared neck guard. It replaces the ordinary armour boxes, because its sheet is 64x64: the top half keeps
- * the vanilla layout and the bottom half holds the plates. The layout is shared with tools/dragon_heavy_armor_art.py:
- * change both together. Poses are copied from the armour model it stands in for.
+ * Dragon armour built from separate moving pieces. Heavy: hanging shoulder guards, a plated skirt, and a crested helmet
+ * with a brim and a flared neck guard. Light: a cloth hood and scarf, one scaled shoulder and a torn cape. It replaces the ordinary armour boxes, because its sheet is 64x64: the top half keeps
+ * the vanilla layout and the bottom half holds the loose pieces. The layout is shared with tools/dragon_heavy_armor_art.py and
+ * tools/dragon_light_armor_art.py: change them together. Poses are copied from the armour model it stands in for.
  */
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
 public final class PlatedArmor extends Model<HumanoidRenderState> {
     @SubscribeEvent public static void register(RegisterClientExtensionsEvent event) {
         for (var piece : Map.of("helmet", EquipmentSlot.HEAD, "chestplate", EquipmentSlot.CHEST, "boots", EquipmentSlot.FEET).entrySet()) {
             var slot = piece.getValue();
-            var made = new WeakHashMap<Model<?>, PlatedArmor>();
-            event.registerItem(new IClientItemExtensions() {
-                @Override public Model getGenericArmorModel(ItemStack stack, EquipmentClientInfo.LayerType type, Model original) {
-                    return type == EquipmentClientInfo.LayerType.HUMANOID && original instanceof HumanoidModel<?> worn
-                        ? made.computeIfAbsent(worn, key -> new PlatedArmor(worn, shape(slot).bakeRoot())) : original;
-                }
-            }, BuiltInRegistries.ITEM.getValue(Kit.key("inferno_heavy_" + piece.getKey())));
+            register(event, "inferno_heavy_" + piece.getKey(), () -> heavy(slot));
+            register(event, "inferno_light_" + piece.getKey(), () -> light(slot));
         }
+    }
+
+    private static void register(RegisterClientExtensionsEvent event, String item, Supplier<LayerDefinition> shape) {
+        var made = new WeakHashMap<Model<?>, PlatedArmor>();
+        event.registerItem(new IClientItemExtensions() {
+            @Override public Model getGenericArmorModel(ItemStack stack, EquipmentClientInfo.LayerType type, Model original) {
+                return type == EquipmentClientInfo.LayerType.HUMANOID && original instanceof HumanoidModel<?> worn
+                    ? made.computeIfAbsent(worn, key -> new PlatedArmor(worn, shape.get().bakeRoot())) : original;
+            }
+        }, BuiltInRegistries.ITEM.getValue(Kit.key(item)));
     }
 
     private final java.lang.ref.WeakReference<HumanoidModel<?>> stand;
@@ -54,7 +61,7 @@ public final class PlatedArmor extends Model<HumanoidRenderState> {
         return root.addOrReplaceChild(name, cubes, PartPose.ZERO);
     }
 
-    private static LayerDefinition shape(EquipmentSlot slot) {
+    private static LayerDefinition heavy(EquipmentSlot slot) {
         var mesh = new MeshDefinition();
         var root = mesh.getRoot();
         var shell = new CubeDeformation(1);
@@ -85,10 +92,37 @@ public final class PlatedArmor extends Model<HumanoidRenderState> {
                         PartPose.offsetAndRotation(side * 4, -3.6f, 0, 0, 0, side * -.3f));
                 }
             }
-            default -> {
-                for (int side = -1; side <= 1; side += 2)
-                    part(root, side < 0 ? "right_leg" : "left_leg", CubeListBuilder.create().texOffs(0, 16).mirror(side > 0).addBox(-2, 0, -2, 4, 12, 4, new CubeDeformation(.9f)));
+            default -> legs(root);
+        }
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    private static void legs(PartDefinition root) {
+        for (int side = -1; side <= 1; side += 2)
+            part(root, side < 0 ? "right_leg" : "left_leg", CubeListBuilder.create().texOffs(0, 16).mirror(side > 0).addBox(-2, 0, -2, 4, 12, 4, new CubeDeformation(.9f)));
+    }
+
+    private static LayerDefinition light(EquipmentSlot slot) {
+        var mesh = new MeshDefinition();
+        var root = mesh.getRoot();
+        var shell = new CubeDeformation(1);
+        switch (slot) {
+            case HEAD -> {
+                var head = part(root, "head", CubeListBuilder.create().texOffs(0, 0).addBox(-4, -8, -4, 8, 8, 8, shell));
+                head.addOrReplaceChild("hem", CubeListBuilder.create().texOffs(0, 32).addBox(-5, -1, -1, 10, 2, 2, new CubeDeformation(.15f)), PartPose.offsetAndRotation(0, -8.1f, -4.9f, .5f, 0, 0));
+                head.addOrReplaceChild("fold", CubeListBuilder.create().texOffs(0, 37).addBox(-4.5f, 0, -1, 9, 8, 3), PartPose.offsetAndRotation(0, -8.6f, 4.8f, .2f, 0, 0));
             }
+            case CHEST -> {
+                var body = part(root, "body", CubeListBuilder.create().texOffs(16, 16).addBox(-4, 0, -2, 8, 12, 4, shell)
+                    .texOffs(0, 51).addBox(-5.5f, -1.2f, -3.5f, 11, 3, 7, new CubeDeformation(.2f)));
+                body.addOrReplaceChild("cape", CubeListBuilder.create().texOffs(26, 32).addBox(-5, 0, 0, 10, 18, 1), PartPose.offset(0, 1, 3));
+                body.addOrReplaceChild("scarf", CubeListBuilder.create().texOffs(48, 32).addBox(-1.5f, 0, -.5f, 3, 8, 1), PartPose.offsetAndRotation(2.4f, 1, -3.7f, 0, 0, -.12f));
+                body.addOrReplaceChild("pouch", CubeListBuilder.create().texOffs(48, 42).addBox(-1.5f, 0, -1, 3, 3, 2), PartPose.offsetAndRotation(-3, 9.5f, -3.8f, 0, 0, .08f));
+                for (int side = -1; side <= 1; side += 2)
+                    part(root, side < 0 ? "right_arm" : "left_arm", CubeListBuilder.create().texOffs(40, 16).mirror(side > 0).addBox(side < 0 ? -3 : -1, -2, -2, 4, 12, 4, new CubeDeformation(.6f)));
+                root.getChild("right_arm").addOrReplaceChild("scale", CubeListBuilder.create().texOffs(40, 52).addBox(-3, -1, -3, 6, 3, 6), PartPose.offsetAndRotation(-1.6f, -2.4f, 0, 0, 0, -.25f));
+            }
+            default -> legs(root);
         }
         return LayerDefinition.create(mesh, 64, 64);
     }
@@ -108,5 +142,17 @@ public final class PlatedArmor extends Model<HumanoidRenderState> {
         follow("left_arm", worn.leftArm);
         follow("right_leg", worn.rightLeg);
         follow("left_leg", worn.leftLeg);
+        if (!root().hasChild("body")) return;
+        // Hanging pieces give way to the legs, so walking or sitting never pushes a leg through them.
+        var body = root().getChild("body");
+        float ahead = Math.min(worn.rightLeg.xRot, worn.leftLeg.xRot) - worn.body.xRot, behind = Math.max(worn.rightLeg.xRot, worn.leftLeg.xRot) - worn.body.xRot;
+        if (body.hasChild("skirt_front")) {
+            body.getChild("skirt_front").xRot = Math.min(-.22f, ahead * .85f);
+            body.getChild("skirt_back").xRot = Math.max(.22f, behind * .85f);
+        }
+        if (body.hasChild("cape")) {
+            float speed = Math.min(1, state.walkAnimationSpeed);
+            body.getChild("cape").xRot = Math.max(.1f + speed * .45f + Mth.sin(state.ageInTicks * .09f) * .03f, state.isPassenger ? .1f : behind * .85f);
+        }
     }
 }
