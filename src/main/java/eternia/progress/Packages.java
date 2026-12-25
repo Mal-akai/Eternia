@@ -31,6 +31,8 @@ public final class Packages {
         EMITTER("Emission"), CONTROLLER("Control"), BATTERY("Living battery"), GENERATOR("Generation"), MANIPULATOR("Manipulation"),
         /** What generation, manipulation and living batteries evolve into (GOD/Noxys, 24 Dec 2026). */
         EMBODIMENT("Embodiment"), LORDSHIP("Lordship"), VESSEL("Living vessel"),
+        /** Unique builds with rules of their own ({@link eternia.unique}). */
+        DIVISION("Division"), BINDING("Contracts"),
         SUPPORT("Support"), BODY("Body"), MIND("Mind"), SENSE("Sense"), CURSE("Curse");
         public final String label;
         Build(String label) { this.label = label; }
@@ -46,6 +48,8 @@ public final class Packages {
     static final Map<String, Pack> CATALOG = new LinkedHashMap<>();
     /** Entries of {@link #ALL} that are skills rather than abilities (GOD/Noxys, 24 Dec 2026): never rolled, never evolving. */
     static final java.util.Set<String> SKILLS = new java.util.HashSet<>();
+    /** Abilities that take the place of their Word's old packages without using their skills. */
+    static final java.util.Set<String> NEW = new java.util.HashSet<>();
     /** Evolved abilities, by "id@form". Each form keeps the skills of the one before, already open, and adds its own. */
     static final Map<String, Pack> FORMS = new LinkedHashMap<>();
 
@@ -80,6 +84,7 @@ public final class Packages {
             var packs = CATALOG.values().stream().filter(x -> only.isEmpty() ? x.word().equals(word) : only.contains(x.id())).toList();
             ALL.put(o.get("id").getAsString(), new Pack(o.get("id").getAsString(), o.get("name").getAsString(), o.get("description").getAsString(),
                 word, Build.valueOf(o.get("build").getAsString()), learn(o.has("skills") ? own(o.getAsJsonArray("skills")) : gather(packs), o), Builds.Rules.read(o.getAsJsonObject("rules"))));
+            if (o.has("replaces")) NEW.add(o.get("id").getAsString());
             if (o.has("skill") && o.get("skill").getAsBoolean()) SKILLS.add(o.get("id").getAsString());
             if (o.has("evolves")) evolve(ALL.get(o.get("id").getAsString()), o.getAsJsonArray("evolves"));
         }
@@ -165,11 +170,12 @@ public final class Packages {
 
     /** Registers a package-only skill as a castable ability. */
     static void register(JsonObject s, String fuel) {
-        var cast = eternia.word.SpecPowers.cast(s, true, s.get("id").getAsString(), fuel.equalsIgnoreCase("STAMINA"));
         String id = s.get("id").getAsString();
         if (Abilities.ALL.containsKey(id)) return;
+        java.util.function.Predicate<ServerPlayer> own = p -> eternia.unique.Uniques.cast(id, p);   // "native": what it does is code
+        var data = s.has("native") ? null : eternia.word.SpecPowers.cast(s, true, id, fuel.equalsIgnoreCase("STAMINA"));
         Abilities.ALL.put(id, new Ability(id, s.get("name").getAsString(), s.has("desc") ? s.get("desc").getAsString() : "",
-            Ability.Fuel.valueOf(fuel.toUpperCase(Locale.ROOT)), s.get("cost").getAsInt(), s.get("cd").getAsInt() * 20, p -> cast.apply(p, false)));
+            Ability.Fuel.valueOf(fuel.toUpperCase(Locale.ROOT)), s.get("cost").getAsInt(), s.get("cd").getAsInt() * 20, p -> data == null ? own.test(p) : data.apply(p, false)));
     }
 
     /** A package is usable if its first skill exists. */
@@ -278,7 +284,9 @@ public final class Packages {
     private static Pack born(ServerPlayer p) {
         var saved = byId(PlayerPoints.journal(p).getStringOr("package", ""));
         return saved == null || ALL.containsKey(saved.id()) ? saved
-            : ALL.values().stream().filter(x -> x.word().equals(saved.word()) && holds(x, saved)).findFirst().orElse(saved);
+            : ALL.values().stream().filter(x -> x.word().equals(saved.word()) && holds(x, saved)).findFirst()
+            // An ability made new for this Word doesn't hold the old skills; the character keeps them beside it (see skills).
+            .or(() -> ALL.values().stream().filter(x -> x.word().equals(saved.word()) && NEW.contains(x.id())).findFirst()).orElse(saved);
     }
 
     public static void choose(ServerPlayer p, Pack pack) { PlayerPoints.journal(p).putString("package", pack.id()); PlayerPoints.journal(p).putInt("abilityForm", 0); PlayerPoints.save(p); }

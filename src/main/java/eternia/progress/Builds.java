@@ -122,17 +122,18 @@ public final class Builds {
      * One ability's rules. {@code energy} is what a generator makes (or null); {@code accepts} what a battery takes in,
      * {@code gain} how readily, {@code leak} what it loses each second, {@code teammates} whether an ally can fill it.
      * {@code varies}: each soul gets its own few energies out of {@code accepts}, and its own kind of tank ({@link Tanks}).
+     * {@code own}: a rule or price that lives in the ability's own code ({@link eternia.unique}), in words.
      */
     public record Rules(List<Place> strong, List<Place> weak, List<Foe> against, List<Toll> toll, Energy energy,
-                        List<Energy> accepts, double gain, double leak, boolean teammates, boolean varies, String filledBy) {
-        public static final Rules NONE = new Rules(List.of(), List.of(), List.of(), List.of(), null, List.of(), 0, 0, false, false, "");
+                        List<Energy> accepts, double gain, double leak, boolean teammates, boolean varies, String filledBy, String own) {
+        public static final Rules NONE = new Rules(List.of(), List.of(), List.of(), List.of(), null, List.of(), 0, 0, false, false, "", "");
         public boolean battery() { return !accepts.isEmpty(); }
 
         static Rules read(com.google.gson.JsonObject o) {
             double gain = o.has("gain") ? o.get("gain").getAsDouble() : 1, leak = o.has("leak") ? o.get("leak").getAsDouble() : 1.0 / 3;
             return new Rules(all(o, "strong", Place.class), all(o, "weak", Place.class), all(o, "against", Foe.class), all(o, "toll", Toll.class),
                 o.has("energy") ? Energy.valueOf(o.get("energy").getAsString()) : null, all(o, "accepts", Energy.class), gain, leak,
-                !o.has("teammates") || o.get("teammates").getAsBoolean(), o.has("varies") && o.get("varies").getAsBoolean(), o.has("filledBy") ? o.get("filledBy").getAsString() : "");
+                !o.has("teammates") || o.get("teammates").getAsBoolean(), o.has("varies") && o.get("varies").getAsBoolean(), o.has("filledBy") ? o.get("filledBy").getAsString() : "", o.has("own") ? o.get("own").getAsString() : "");
         }
         private static <T extends Enum<T>> List<T> all(com.google.gson.JsonObject o, String key, Class<T> type) {
             var out = new ArrayList<T>();
@@ -150,6 +151,7 @@ public final class Builds {
             for (var x : against) bad.add("against " + x.text);
             if (!bad.isEmpty()) out.add("Weaker: " + String.join("; ", bad) + ".");
             if (!toll.isEmpty()) out.add("Price: " + String.join("; ", toll.stream().map(x -> x.text).toList()) + ".");
+            if (!own.isEmpty()) out.add(own);
             return String.join("\n", out);
         }
     }
@@ -193,6 +195,8 @@ public final class Builds {
     }
 
     static void end() { now = null; }
+    /** How strong the ability skill being used right now is; 1 outside one. */
+    public static double power() { return now == null ? 1 : now.power; }
 
     /** The skill went off: the battery pays, the user pays, and a teammate's battery may take some in. */
     static void done(Cast c) {

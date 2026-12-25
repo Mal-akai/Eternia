@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "notes": ["Entries with 'skill': true are skills, not abilities (GOD/Noxys, 24 Dec 2026): creation never rolls them and they never evolve. Characters born with one keep it.", "Approved by GOD/Noxys (24 Dec 2026). A Word may have one ability or several. An ability holds every skill of its Word's packages in ability_packages.json, or only those it lists in 'packages'.", "EMITTER and CONTROLLER are the lesser forms (Rare and Epic) of GENERATOR and MANIPULATOR (Unique and above). BATTERY sits in the middle (Epic and Unique). Nothing that emits or generates an energy stores it. A teammate may fill a battery with a compatible energy only: fire cannot fill an ice battery.", "PULL, HIDE, SPLIT and BIND wait for their Legendary sheets and cannot be rolled until then.", "'rules' names the conditions in eternia.progress.Builds. The text players read is made from them.", "An ability with its own 'skills' uses those, and no packages.", "'evolves' lists the forms an ability takes each time it reaches level 100: Emission becomes Generation and Control becomes Manipulation, then Embodiment, Lordship or Vessel.", "'learns' lists skills an ability also teaches, taken from the entries marked as skills. One skill may be taught by several abilities (GOD/Noxys, 24 Dec 2026: healing could come from bio-organic manipulation or flesh control). They open at levels 10, 25, 50 and 75 in order."],
- "awaitingSheets": ["PULL", "HIDE", "SPLIT", "BIND"],
+ "notes": ["Entries with 'skill': true are skills, not abilities (GOD/Noxys, 24 Dec 2026): creation never rolls them and they never evolve. Characters born with one keep it.", "Approved by GOD/Noxys (24 Dec 2026). A Word may have one ability or several. An ability holds every skill of its Word's packages in ability_packages.json, or only those it lists in 'packages'.", "EMITTER and CONTROLLER are the lesser forms (Rare and Epic) of GENERATOR and MANIPULATOR (Unique and above). BATTERY sits in the middle (Epic and Unique). Nothing that emits or generates an energy stores it. A teammate may fill a battery with a compatible energy only: fire cannot fill an ice battery.", "PULL, HIDE, SPLIT and BIND have abilities whose skills are code (eternia.unique): 'native' skills have no 'do'. 'replaces' means the Word's old packages are only kept for characters who already have them. 'own' is a rule or price that lives in that code. GOD/Noxys rated the four Unique (24 Dec 2026).", "'rules' names the conditions in eternia.progress.Builds. The text players read is made from them.", "An ability with its own 'skills' uses those, and no packages.", "'evolves' lists the forms an ability takes each time it reaches level 100: Emission becomes Generation and Control becomes Manipulation, then Embodiment, Lordship or Vessel.", "'learns' lists skills an ability also teaches, taken from the entries marked as skills. One skill may be taught by several abilities (GOD/Noxys, 24 Dec 2026: healing could come from bio-organic manipulation or flesh control). They open at levels 10, 25, 50 and 75 in order."],
+ "awaitingSheets": [],
  "abilities": [
   {
    "id": "power_kindle",
@@ -4382,6 +4382,287 @@
     }
    ],
    "learns": ["ability_renewal_art_minor_renewal", "ability_hunt_night_tracker_night_eyes", "ability_mend_self_repair_renewed_body", "ability_oracle_lens_life_scan", "ability_hunt_predator_hand_predator_strike", "ability_restore_foundation_skill_3"]
+  },
+  {
+   "id": "power_heavyweight",
+   "name": "Heavyweight",
+   "sourceWord": "PULL",
+   "build": "MANIPULATOR",
+   "replaces": true,
+   "description": "You move weight. What you take from one thing lands on another at the same moment, and goes back when you let go.",
+   "rules": {
+    "weak": ["AIRBORNE"],
+    "own": "You feel part of every weight you hold: you slow down and sink in water, and it drops on you if you never let go. You can't make weight or save it. Things that weigh nothing ignore you. Falling never hurts you."
+   },
+   "skills": [
+    {
+     "id": "power_heavyweight_1",
+     "name": "Take a Load Off",
+     "desc": "Make one creature float for 8 seconds. You carry its weight: press again to let go before it drops on you.",
+     "cost": 14,
+     "cd": 14,
+     "native": true
+    },
+    {
+     "id": "power_heavyweight_2",
+     "name": "Put That Down",
+     "desc": "The heaviest thing nearby gives its weight to your target for a moment. It can't jump, flyers fall, and it hurts as much as that thing weighs.",
+     "cost": 20,
+     "cd": 16,
+     "native": true
+    },
+    {
+     "id": "power_heavyweight_3",
+     "name": "Not Moving",
+     "desc": "Borrow weight from the ground for 8 seconds: nothing knocks you back and hits hurt less, but you are slow. Press again to let go.",
+     "cost": 22,
+     "cd": 24,
+     "native": true
+    },
+    {
+     "id": "power_heavyweight_4",
+     "name": "Wrong Way Down",
+     "desc": "The wall or ceiling you look at is down for 8 seconds, and you move along it. Press again to drop.",
+     "cost": 30,
+     "cd": 32,
+     "native": true
+    },
+    {
+     "id": "power_heavyweight_5",
+     "name": "Everybody Down",
+     "desc": "Share the ground's weight between nearby foes for 5 seconds. Up to four can't move at all, and neither can you. Press again to let go.",
+     "cost": 36,
+     "cd": 45,
+     "native": true
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Weight Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_heavyweight_form1_1",
+       "name": "Heavy Is the Crown",
+       "desc": "One creature: deals 16 damage, gives Slowness IV for 6 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["damage", 16, "NONE"], ["effect", "minecraft:slowness", 6, 3]]
+      },
+      {
+       "id": "power_heavyweight_form1_2",
+       "name": "The Sky Is Falling",
+       "desc": "A place you look at: deals 17 damage, gives Slowness III for 8 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "PHYSICAL",
+       "do": [["damage", 17, "NONE"], ["effect", "minecraft:slowness", 8, 2]]
+      }
+     ],
+     "passive": "UNSHAKEN"
+    }
+   ]
+  },
+  {
+   "id": "power_lights_out",
+   "name": "Lights Out",
+   "sourceWord": "HIDE",
+   "build": "MANIPULATOR",
+   "replaces": true,
+   "description": "You command darkness that is already there: you spread it, hide things in it and walk through it.",
+   "rules": {
+    "strong": ["DIM"],
+    "weak": ["SUNNY"],
+    "own": "Darkness you spread hides you but never makes you stronger, and bright light dazzles and hurts you for a while after it lifts. You can't make darkness, keep it, or hide in full light. Light attacks end your hiding and hurt you more. You see in the dark, and creatures notice you later there."
+   },
+   "skills": [
+    {
+     "id": "power_lights_out_1",
+     "name": "Lights Out",
+     "desc": "Spread a nearby patch of darkness over the lamps around the place you look at, for 12 seconds. Foes in it lose sight of you.",
+     "cost": 14,
+     "cd": 30,
+     "native": true
+    },
+    {
+     "id": "power_lights_out_2",
+     "name": "Where Was I?",
+     "desc": "A creature standing in the dark forgets you for 8 seconds. A player is blinded instead.",
+     "cost": 20,
+     "cd": 18,
+     "native": true
+    },
+    {
+     "id": "power_lights_out_3",
+     "name": "Nobody Saw That",
+     "desc": "Hide an ally, a chest or a door in the dark. Only you can find it until light reaches it.",
+     "cost": 22,
+     "cd": 24,
+     "native": true
+    },
+    {
+     "id": "power_lights_out_4",
+     "name": "Tag Along",
+     "desc": "Slip into a creature's shadow in the dark and travel with it unseen, for up to 30 seconds. Press again or sneak to step out.",
+     "cost": 30,
+     "cd": 32,
+     "native": true
+    },
+    {
+     "id": "power_lights_out_5",
+     "name": "Not My Shadow",
+     "desc": "Your shadow stands up and draws attacks while you go unseen for 8 seconds. Striking gives you away.",
+     "cost": 36,
+     "cd": 45,
+     "native": true
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Darkness Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_lights_out_form1_1",
+       "name": "Bump in the Night",
+       "desc": "Everything around you: deals 14 darkness damage, gives Blindness for 4 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "DARK",
+       "do": [["damage", 14, "DARKNESS"], ["effect", "minecraft:blindness", 4, 0]]
+      },
+      {
+       "id": "power_lights_out_form1_2",
+       "name": "Bedtime",
+       "desc": "A place you look at: deals 15 darkness damage, gives Slowness III for 8 seconds, gives Weakness for 8 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "DARK",
+       "do": [["damage", 15, "DARKNESS"], ["effect", "minecraft:slowness", 8, 2], ["effect", "minecraft:weakness", 8, 0]]
+      }
+     ],
+     "passive": "UNNOTICED"
+    }
+   ]
+  },
+  {
+   "id": "power_group_project",
+   "name": "Group Project",
+   "sourceWord": "SPLIT",
+   "build": "DIVISION",
+   "replaces": true,
+   "description": "You are one person in up to three bodies. Splitting shares out your health and strength; it never adds any.",
+   "rules": {
+    "own": "Every skill recharges slower while you are split. A body that dies takes its share of your health until you sleep. You can only split yourself, and what the other bodies wear is not real. Your bodies warn each other when one is hurt."
+   },
+   "skills": [
+    {
+     "id": "power_group_project_1",
+     "name": "Split Up",
+     "desc": "Become two bodies, or three from level 50. Your health and strength are divided between them, and the others fight beside you.",
+     "cost": 14,
+     "cd": 20,
+     "native": true
+    },
+    {
+     "id": "power_group_project_2",
+     "name": "Tag, You're It",
+     "desc": "Swap places with another of your bodies. You are as hurt as the body you end up in.",
+     "cost": 20,
+     "cd": 10,
+     "native": true
+    },
+    {
+     "id": "power_group_project_3",
+     "name": "Take One for the Team",
+     "desc": "The next blow meant for you in 8 seconds lands on another body instead.",
+     "cost": 22,
+     "cd": 20,
+     "native": true
+    },
+    {
+     "id": "power_group_project_4",
+     "name": "Pile On",
+     "desc": "Every body strikes one creature from its own side. Together you hit as hard as one whole you.",
+     "cost": 30,
+     "cd": 24,
+     "native": true
+    },
+    {
+     "id": "power_group_project_5",
+     "name": "Pull Yourself Together",
+     "desc": "Become one again, with the health that is left in all of you. Enemies your other bodies saw glow for 10 seconds.",
+     "cost": 12,
+     "cd": 20,
+     "native": true
+    }
+   ]
+  },
+  {
+   "id": "power_terms_and_conditions",
+   "name": "Terms and Conditions",
+   "sourceWord": "BIND",
+   "build": "BINDING",
+   "replaces": true,
+   "description": "You make deals that bind both sides. Attacking you counts as signing.",
+   "rules": {
+    "own": "Nothing happens to anyone who hasn't agreed: a foe signs by attacking you, a friend by sneaking. One deal per foe, and every term binds you too. Breaking your own deal costs double and silences your contracts for 30 seconds. You always know who broke a deal, and where."
+   },
+   "skills": [
+    {
+     "id": "power_terms_and_conditions_1",
+     "name": "Shake On It",
+     "desc": "A truce for 20 seconds. Whoever strikes first is punished.",
+     "cost": 14,
+     "cd": 16,
+     "native": true
+    },
+    {
+     "id": "power_terms_and_conditions_2",
+     "name": "Fine Print",
+     "desc": "Ban one thing for 15 seconds: running, shooting or healing. You must obey it too. Sneak and press to change the ban.",
+     "cost": 20,
+     "cd": 18,
+     "native": true
+    },
+    {
+     "id": "power_terms_and_conditions_3",
+     "name": "Partners",
+     "desc": "You and a willing player or your pet share all damage and healing for 30 seconds.",
+     "cost": 22,
+     "cd": 40,
+     "native": true
+    },
+    {
+     "id": "power_terms_and_conditions_4",
+     "name": "Just You and Me",
+     "desc": "A duel for 15 seconds: outsiders barely hurt either of you, and you barely hurt them.",
+     "cost": 30,
+     "cd": 40,
+     "native": true
+    },
+    {
+     "id": "power_terms_and_conditions_5",
+     "name": "Breach of Contract",
+     "desc": "For 5 seconds after a foe breaks a deal, make them pay with pain, slowness or the loss of a skill. Sneak and press to change which.",
+     "cost": 36,
+     "cd": 30,
+     "native": true
+    }
+   ]
   }
  ]
 }
