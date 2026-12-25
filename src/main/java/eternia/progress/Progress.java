@@ -50,6 +50,9 @@ public final class Progress {
         Mastery.register();
         LOG_PACKAGES = Packages.ALL.size();
         eternia.creation.Creation.register();
+        eternia.mythic.Mythic.register();
+        Builds.register();
+        Passive.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Progress::network);
         NeoForge.EVENT_BUS.addListener(Progress::tick);
@@ -92,6 +95,8 @@ public final class Progress {
     private static void network(RegisterPayloadHandlersEvent event) {
         var r = event.registrar("1");
         r.playToClient(ProgressSync.TYPE, ProgressSync.CODEC, (msg, ctx) -> ProgressClient.receive(msg));
+        r.playToClient(BuildSync.TYPE, BuildSync.CODEC, (msg, ctx) -> BuildClient.state = msg);
+        r.playToClient(eternia.mythic.MythicSync.TYPE, eternia.mythic.MythicSync.CODEC, (msg, ctx) -> eternia.mythic.MythicClient.receive(msg));
         r.playToClient(eternia.vfx.CastPose.TYPE, eternia.vfx.CastPose.CODEC, (msg, ctx) -> eternia.vfx.CastPoseClient.receive(msg));
         r.playToClient(eternia.vfx.ImpactFrame.TYPE, eternia.vfx.ImpactFrame.CODEC, (msg, ctx) -> eternia.vfx.ImpactClient.receive(msg));
         r.playToServer(ProgressAction.TYPE, ProgressAction.CODEC, Progress::action);
@@ -126,6 +131,7 @@ public final class Progress {
             case ProgressAction.WORD -> eternia.word.Words.speak(p);
             case ProgressAction.WORD_NEXT -> eternia.word.Words.next(p);
             case ProgressAction.PRESET -> choosePreset(p, a.slot());
+            case ProgressAction.EVOLVE -> Packages.evolve(p);
             default -> {}
         }
         sync(p);
@@ -159,6 +165,8 @@ public final class Progress {
 
     /** Test hook for the launch test (same rules as a player click). */
     public static void smokeBuy(ServerPlayer p, String id) { buy(p, id); sync(p); }
+    /** Test only: puts an ability on the first key and presses it, through the same rules as a real key press. */
+    public static void smokePress(ServerPlayer p, String id) { var keys = List.copyOf(slots(p)); assign(p, id, 0); cast(p, 0); setSlots(p, new ArrayList<>(keys)); }
 
     /** Abilities unlocked by soul tree nodes. */
     static List<String> abilities(List<String> owned) {
@@ -170,10 +178,11 @@ public final class Progress {
     /** Skills the player has outside the tree: Universal Skills from books, and Tao Sight once the soul reaches 100. */
     static List<String> skills(ServerPlayer p) {
         var out = new ArrayList<String>();
-        for (String k : PlayerPoints.skills(p)) if (Abilities.ALL.containsKey(k)) out.add(k);
+        for (String k : PlayerPoints.skills(p)) if (Abilities.ALL.containsKey(k) && !eternia.mythic.Mythic.is(k)) out.add(k);
         String gift = PlayerPoints.journal(p).getStringOr("gift", "");
-        if (Abilities.ALL.containsKey(gift)) out.add(gift);
+        if (Abilities.ALL.containsKey(gift) && !eternia.mythic.Mythic.is(gift)) out.add(gift);
         for (String k : Packages.skills(p)) if (!out.contains(k)) out.add(k);
+        out.addAll(eternia.mythic.Mythic.skills(p));
         if (!PlayerPoints.sealed(p) && PlayerPoints.soulPeak(p) >= 100) out.add("tao_sight");
         for (String k : eternia.dev.LegendaryProfiles.sessionMoves(p)) if (!out.contains(k)) out.add(k);
         Mastery.dropOutgrown(p, out);
@@ -255,6 +264,13 @@ public final class Progress {
         var mine = COOLDOWNS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
         long[] cd = mine.get(ability.id());
         if (cd != null && cd[0] > now) { p.sendOverlayMessage(Component.literal(ability.name() + " is recharging (" + ((cd[0] - now) / 20 + 1) + "s)")); return; }
+        if (eternia.mythic.Mythic.is(ability.id())) {   // charges and strain instead of Stamina, Mana or Tao
+            if (eternia.mythic.Mythic.cast(p, ability.id())) {
+                mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
+                eternia.creation.Creation.practice(p, ability.id());
+            }
+            return;
+        }
         int level = Mastery.level(p, ability.id()), cost = MasteryRules.cost(ability.cost(), level);
         if (!canPay(p, ability, cost)) {
             p.sendOverlayMessage(Component.literal(switch (ability.fuel()) {
@@ -271,14 +287,16 @@ public final class Progress {
         eternia.vfx.CastPose.play(p, eternia.vfx.CastPose.pick(data != null && data.has("target") ? data.get("target").getAsString() : "",
             ability.fuel() == Ability.Fuel.STAMINA, aimedAt));
         eternia.word.SpecPowers.begin(p, ability.fuel() == Ability.Fuel.MANA);
+        var build = Builds.begin(p, ability.id());
         boolean hit, fight = Mastery.fighting(p);
-        try { hit = Mastery.cast(p, ability); } finally { eternia.word.SpecPowers.end(); }
+        try { hit = Mastery.cast(p, ability); } finally { eternia.word.SpecPowers.end(); Builds.end(); }
         // No creature in sight is not a reason to refuse (Noxys): the move still goes off where you look, to show it
         // off or hit a tree. Only a refusal with a creature in sight (some other rule) stops it.
         if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(ability.name() + " can't be used right now")); return; }
         pay(p, ability, cost);
         int rest = MasteryRules.cooldown(ability.cooldownTicks(), level);
         if (ability.fuel() == Ability.Fuel.MANA) rest = (int) Math.round(rest * PlayerPoints.circuitCooldown(p));
+        if (build != null) { if (build.slow()) rest *= 2; Builds.done(build); }
         mine.put(ability.id(), new long[]{now + rest, rest});
         if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
         if (!ability.id().startsWith("legend_")) { castVfx(p, ability); impact(p, ability); }   // playtest moves bring their own

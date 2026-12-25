@@ -29,6 +29,7 @@ final class GuidePanel extends Screen {
             {"Tao", "Every creature has a soul. Slaying one takes part of its Tao; the rest returns to Gaia's sun. Killing the same kind over and over yields less."},
             {"Abilities", "Abilities sit on your keys and show beside the hotbar. Techniques use Stamina, Magic Sense uses Mana, Tao moves use Tao. Every skill levels up with use, to 100. Levels 1, 10, 25, 50, 75 and 100 bring big buffs. Humans level skills twice as fast."},
             {"Swordplay", "Hold " + key("key.use") + " with a sword to turn arrows aside. Hold " + key("key.eternia.sword_stab") + " to stab it into the ground against knockback, or into a wall as you fall to slide down it."},
+            {"Mythic abilities", "A Mythic ability runs on 4 charges and a strain meter instead of Mana or Tao. A night's sleep refills it; a minute of sitting still eases strain. The higher the strain, the likelier a malfunction. With no charges left it costs health and always malfunctions."},
             {"Dragons", "Dragons grow through five ages, claim territories and guard their eggs. Read the Bestiary before you hunt one."},
         };
         for (String[] p : parts) {
