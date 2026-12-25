@@ -62,7 +62,6 @@ tasks.register('flightTest', JavaExec) {
     enableAssertions = true
 }
 
-// Eternia's tests are runnable programs (taoTest, modelTest), not JUnit classes.
 tasks.register('mythicTest', JavaExec) {
     dependsOn testClasses
     classpath = sourceSets.test.runtimeClasspath
@@ -80,7 +79,7 @@ tasks.register('masteryTest', JavaExec) {
 }
 tasks.named('check') { dependsOn 'masteryTest' }
 
-// Eternia's tests are runnable programs (taoTest, modelTest, masteryTest), not JUnit classes.
+// Eternia's tests are runnable programs (taoTest, modelTest, flightTest, mythicTest, masteryTest), not JUnit classes.
 tasks.named('test') { failOnNoDiscoveredTests = false }
 
 // Show every compile error, not just the first 100 (helps large ports).
