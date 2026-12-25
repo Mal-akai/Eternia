@@ -163,6 +163,10 @@ public final class PlayerPoints {
     /** The player's soul journal (server-authoritative). Call {@link #save} after changing it. */
     public static CompoundTag journal(ServerPlayer p) { return d(p); }
     public static void save(ServerPlayer p) { dirty(p); }
+    /** Launch-test hook: this player's journal as the world save would write it. */
+    public static CompoundTag savedJournal(ServerPlayer p) {
+        return Meditation.get(p).save(new CompoundTag(), null).copy().getCompoundOrEmpty("players").getCompoundOrEmpty(p.getStringUUID());
+    }
 
     /** One trained rank in a body stat, earned by a background (natural, not bought with points). */
     public static void grantRank(ServerPlayer p, int stat) {
