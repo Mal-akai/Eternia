@@ -17,7 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.particles.ParticleTypes;
 import eternia.power.Element;
-final class DragonSword extends Item {
+final class DragonSword extends Item implements eternia.combat.SwordPower {
     private final String species;
     DragonSword(Item.Properties p,String species) {
         super(p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE,102,-2.8F).rarity(Rarity.EPIC).fireResistant()
@@ -36,7 +36,12 @@ final class DragonSword extends Item {
             &&!(target instanceof net.minecraft.world.entity.TamableAnimal pet&&pet.isOwnedBy(p))
             &&(!(target instanceof Player q)||!q.isCreative()&&p.canHarmPlayer(q))&&p.hasLineOfSight(target);
     }
+    /** Sneaking raises the blade against arrows instead, unless a dragon shield in the off hand already uses that. */
+    @Override public boolean powerOnUse(Player p){
+        return !p.isShiftKeyDown()||p.getOffhandItem().getItem() instanceof Armory.Guard;
+    }
     @Override public InteractionResult use(Level level,Player p,InteractionHand hand){
+        if(hand==InteractionHand.MAIN_HAND&&!powerOnUse(p))return super.use(level,p,hand);
         var stack=p.getItemInHand(hand);
         if(p.getOffhandItem().getItem() instanceof Armory.Guard&&!p.isShiftKeyDown())return InteractionResult.PASS;
         if(hand!=InteractionHand.MAIN_HAND||p.isSpectator()||p.getCooldowns().isOnCooldown(new ItemStack(this)))return InteractionResult.FAIL;

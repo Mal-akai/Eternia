@@ -1,3 +1,14 @@
+# Swordplay: turning arrows aside, ground stabs and wall slides
+
+Author: Claude. Asked for by GOD/Noxys (25 Dec 2026). Full rules: `docs/COMBAT_MECHANICS.md`.
+
+- **Turn arrows aside:** hold right-click with any sword. Projectiles from the front do nothing; blows, magic and explosions still hurt.
+- **Stab the ground:** hold C to drive the blade in and slow knockback.
+- **Slide down a wall:** hold C while falling beside a wall. The slower you end up, the less the fall hurts.
+- **Everyone sees it:** the sword points into the ground or wall, in first and third person, with debris from the block.
+- **Test:** the launch test takes real hits on raised swords, checks that shields, torches and food keep right-click, and checks the stabs beside real blocks.
+- **Provisional:** the key and all numbers.
+
 # Shields that block
 
 Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).

@@ -22,6 +22,7 @@ public final class Eternia {
         eternia.world.Exposure.register();
         eternia.world.Wildlife.register();
         eternia.combat.Legendary.register();
+        eternia.combat.Swordplay.register(bus);
         eternia.world.Wind.register();
         eternia.sites.Sites.register(bus);
         eternia.rewards.Rewards.register(bus);
@@ -29,6 +30,7 @@ public final class Eternia {
         eternia.race.Physiology.register();
         eternia.artisans.Daps.install();
         eternia.dev.Smoke.install();
+        if (Boolean.getBoolean("eternia.swordshots")) eternia.dev.SwordShots.install();
         eternia.dev.LegendaryProfiles.install();
         NeoForge.EVENT_BUS.addListener(eternia.artisans.Pathways::register);
         NeoForge.EVENT_BUS.addListener(eternia.item.ItemEssence::commands);
