@@ -7,8 +7,12 @@ package eternia.model;
 public interface Animated {
     String modelNamespace();
     String modelName();
+    /** Animation file, for models that share one set of moves. */
+    default String animationName() { return modelName(); }
     /** Texture path inside the namespace, e.g. "textures/entity/rig_test.png". */
     String texturePath();
+    /** Optional texture holding only the pixels that shine in the dark, laid out like the main one; null for none. */
+    default String glowPath() { return null; }
     /** Overall size multiplier applied when drawing (growth stages, variants). */
     default float modelScale() { return 1f; }
     /** Chooses what the body layer plays this frame. Client-side visuals only. */

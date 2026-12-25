@@ -26,3 +26,4 @@ Tao matchups|Breath affects wings like scales. Ice beats Fire, Thunder beats Air
 Last advice|An ally in the air can see the hunter behind you. Agree on a rally point before taking off.\n\nLost this guide? Hold a plain book and use /dragonbook to replace it.
 Launch Thrust|Stand still on solid ground and hold Ctrl for two seconds. The wings flare and launch you about 100 blocks. Look for open sky. Tap jump as you fall to glide.
 Awakening|Wear wings. Crouch on solid ground and look up at least 45 degrees. Hold for 1.2 seconds.\n\nThe seal strikes twice. Release crouch to reset. All wings share a 16 second wait.
+Builds|Every dragon has a build. Tanks are fat and shrug off blows. Blitzers are thin and quick but easy to hurt. Reavers hit hardest. Powerhouses tower over the rest. One dragon in ten is one.
