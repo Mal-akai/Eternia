@@ -47,6 +47,7 @@ public final class Progress {
         eternia.creation.WhiteRoom.BLOCKS.register(bus);
         Sanctum.register();
         Awakened.register();
+        Mastery.register();
         LOG_PACKAGES = Packages.ALL.size();
         eternia.creation.Creation.register();
         eternia.mythic.Mythic.register();
@@ -63,7 +64,7 @@ public final class Progress {
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) ProgressClient.install(bus);
     }
 
-    /** Operator-only test command: /skilltree points <amount> gives points to yourself. */
+    /** Operator-only test commands: /skilltree points <amount> gives points to yourself; /skilltree mastery sets a skill's mastery. */
     private static void commands(net.neoforged.neoforge.event.RegisterCommandsEvent e) {
         e.getDispatcher().register(net.minecraft.commands.Commands.literal("skilltree")
             .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
@@ -75,7 +76,20 @@ public final class Progress {
                         PlayerPoints.grant(p, n); sync(p);
                         c.getSource().sendSuccess(() -> Component.literal("Gave " + n + " points (" + PlayerPoints.free(p) + " to spend)"), false);
                         return 1;
-                    }))));
+                    })))
+            // /skilltree mastery <skill> <0-100>: sets the mastery level of one of your skills.
+            .then(net.minecraft.commands.Commands.literal("mastery")
+                .then(net.minecraft.commands.Commands.argument("skill", com.mojang.brigadier.arguments.StringArgumentType.word())
+                    .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(owned(c.getSource().getPlayerOrException()), b))
+                    .then(net.minecraft.commands.Commands.argument("level", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, MasteryRules.CAP))
+                        .executes(c -> {
+                            var p = c.getSource().getPlayerOrException();
+                            var a = Abilities.ALL.get(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "skill"));
+                            if (a == null || !owned(p).contains(a.id())) { c.getSource().sendFailure(Component.literal("You do not have that skill")); return 0; }
+                            Mastery.set(p, a, MasteryRules.points(com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "level"))); sync(p);
+                            c.getSource().sendSuccess(() -> Component.literal(a.name() + " is now level " + Mastery.level(p, a.id())), false);
+                            return 1;
+                        })))));
     }
 
     private static void network(RegisterPayloadHandlersEvent event) {
@@ -171,6 +185,7 @@ public final class Progress {
         out.addAll(eternia.mythic.Mythic.skills(p));
         if (!PlayerPoints.sealed(p) && PlayerPoints.soulPeak(p) >= 100) out.add("tao_sight");
         for (String k : eternia.dev.LegendaryProfiles.sessionMoves(p)) if (!out.contains(k)) out.add(k);
+        Mastery.dropOutgrown(p, out);
         return out;
     }
 
@@ -222,6 +237,13 @@ public final class Progress {
         if (empty >= 0 && !slots.contains(ability)) { slots.set(empty, ability); setSlots(p, slots); }
     }
 
+    /** An evolved skill takes over its old skill's keys in every loadout. */
+    static void replaceOnKeys(ServerPlayer p, String old, String next) {
+        var all = new ArrayList<>(p.getData(SLOTTED));
+        all.replaceAll(k -> k.equals(old) ? next : k);
+        p.setData(SLOTTED, all);
+    }
+
     static void assign(ServerPlayer p, String ability, int slot) {
         if (slot < 0 || slot >= SLOTS) return;
         var slots = slots(p);
@@ -249,7 +271,8 @@ public final class Progress {
             }
             return;
         }
-        if (!canPay(p, ability)) {
+        int level = Mastery.level(p, ability.id()), cost = MasteryRules.cost(ability.cost(), level);
+        if (!canPay(p, ability, cost)) {
             p.sendOverlayMessage(Component.literal(switch (ability.fuel()) {
                 case STAMINA -> "Not enough Stamina";
                 case MANA -> "Not enough Mana";
@@ -265,18 +288,20 @@ public final class Progress {
             ability.fuel() == Ability.Fuel.STAMINA, aimedAt));
         eternia.word.SpecPowers.begin(p, ability.fuel() == Ability.Fuel.MANA);
         var build = Builds.begin(p, ability.id());
-        boolean hit;
-        try { hit = ability.cast().apply(p); } finally { eternia.word.SpecPowers.end(); Builds.end(); }
+        boolean hit, fight = Mastery.fighting(p);
+        try { hit = Mastery.cast(p, ability); } finally { eternia.word.SpecPowers.end(); Builds.end(); }
         // No creature in sight is not a reason to refuse (Noxys): the move still goes off where you look, to show it
         // off or hit a tree. Only a refusal with a creature in sight (some other rule) stops it.
         if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(ability.name() + " can't be used right now")); return; }
-        pay(p, ability);
-        int rest = ability.fuel() == Ability.Fuel.MANA ? (int) Math.round(ability.cooldownTicks() * PlayerPoints.circuitCooldown(p)) : ability.cooldownTicks();
+        pay(p, ability, cost);
+        int rest = MasteryRules.cooldown(ability.cooldownTicks(), level);
+        if (ability.fuel() == Ability.Fuel.MANA) rest = (int) Math.round(rest * PlayerPoints.circuitCooldown(p));
         if (build != null) { if (build.slow()) rest *= 2; Builds.done(build); }
         mine.put(ability.id(), new long[]{now + rest, rest});
         if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
         if (!ability.id().startsWith("legend_")) { castVfx(p, ability); impact(p, ability); }   // playtest moves bring their own
         if (hit) {
+            Mastery.used(p, ability, fight);
             Packages.used(p, ability.id());
             eternia.creation.Creation.practice(p, ability.id());
         }
@@ -290,7 +315,7 @@ public final class Progress {
         var data = Abilities.DATA_SKILLS.get(a.id());
         String target = data != null && data.has("target") ? data.get("target").getAsString() : "";
         var aimed = eternia.power.Vfx.aimed(p, 24);
-        boolean attack = aimed != null || target.equals("area") || target.equals("cone") || target.equals("aimed_area");
+        boolean attack = aimed != null || target.equals("area") || target.equals("cone") || target.equals("aimed_area") || target.equals("line");
         if (!attack || target.equals("self") || target.equals("allies")) return;
         int strength = a.cost() >= 60 ? 3 : a.cost() >= 28 ? 2 : 1;
         var at = aimed != null ? aimed.position() : p.position();
@@ -318,21 +343,21 @@ public final class Progress {
         }
     }
 
-    static boolean canPay(ServerPlayer p, Ability a) {
+    static boolean canPay(ServerPlayer p, Ability a, int cost) {
         if (p.isCreative()) return true;
         return switch (a.fuel()) {
-            case STAMINA -> PlayerPoints.stamina(p) >= a.cost();
-            case MANA -> PlayerPoints.mana(p) >= a.cost();
-            case TAO -> eternia.life.Souls.of(p).current() >= a.cost();
+            case STAMINA -> PlayerPoints.stamina(p) >= cost;
+            case MANA -> PlayerPoints.mana(p) >= cost;
+            case TAO -> eternia.life.Souls.of(p).current() >= cost;
         };
     }
 
-    static void pay(ServerPlayer p, Ability a) {
+    static void pay(ServerPlayer p, Ability a, int cost) {
         if (p.isCreative()) return;
         switch (a.fuel()) {
-            case STAMINA -> PlayerPoints.payStamina(p, a.cost());
-            case MANA -> PlayerPoints.payMana(p, a.cost());
-            case TAO -> eternia.life.Souls.of(p).drain(a.cost());
+            case STAMINA -> PlayerPoints.payStamina(p, cost);
+            case MANA -> PlayerPoints.payMana(p, cost);
+            case TAO -> eternia.life.Souls.of(p).drain(cost);
         }
     }
 
@@ -370,7 +395,8 @@ public final class Progress {
         PacketDistributor.sendToPlayer(p, new ProgressSync(PlayerPoints.soulFree(p), PlayerPoints.soulNodes(p), slots, left, total,
             PlayerPoints.stamina(p), PlayerPoints.mana(p), eternia.life.Souls.of(p).current(), PlayerPoints.monarch(p),
             eternia.word.Words.revealed(p), eternia.word.Words.stage(p), wordCd[0], wordCd[1], eternia.word.Words.selectedIndex(p), skills(p), PlayerPoints.sealed(p), PlayerPoints.soulPeak(p), PlayerPoints.systemus(p), preset(p),
-            Packages.owned(p) == null ? "" : Packages.owned(p).id(), Packages.mastery(p)));
+            Packages.owned(p) == null ? "" : Packages.owned(p).id(), Packages.mastery(p),
+            MasteryRules.all(PlayerPoints.journal(p)), Mastery.human(p)));
     }
 
     /** Called by the core when training earns points, to show the player the loop working. */
