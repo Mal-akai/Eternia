@@ -35,8 +35,10 @@ public final class PlatedArmor extends Model<HumanoidRenderState> {
     @SubscribeEvent public static void register(RegisterClientExtensionsEvent event) {
         for (var piece : Map.of("helmet", EquipmentSlot.HEAD, "chestplate", EquipmentSlot.CHEST, "boots", EquipmentSlot.FEET).entrySet()) {
             var slot = piece.getValue();
-            register(event, "inferno_heavy_" + piece.getKey(), () -> heavy(slot));
-            register(event, "inferno_light_" + piece.getKey(), () -> light(slot));
+            for (String element : BoneSpikes.ELEMENTS) {
+                register(event, element + "_heavy_" + piece.getKey(), () -> heavy(slot, element.equals("light")));
+                register(event, element + "_light_" + piece.getKey(), () -> light(slot));
+            }
         }
     }
 
@@ -61,7 +63,7 @@ public final class PlatedArmor extends Model<HumanoidRenderState> {
         return root.addOrReplaceChild(name, cubes, PartPose.ZERO);
     }
 
-    private static LayerDefinition heavy(EquipmentSlot slot) {
+    private static LayerDefinition heavy(EquipmentSlot slot, boolean plumed) {
         var mesh = new MeshDefinition();
         var root = mesh.getRoot();
         var shell = new CubeDeformation(1);
@@ -73,9 +75,16 @@ public final class PlatedArmor extends Model<HumanoidRenderState> {
                 for (int side = -1; side <= 1; side += 2) {
                     head.addOrReplaceChild(side < 0 ? "cheek_right" : "cheek_left", CubeListBuilder.create().texOffs(26, 32).mirror(side > 0).addBox(-.5f, 0, -3, 1, 4, 8),
                         PartPose.offsetAndRotation(side * 5, -3, 0, 0, 0, side * -.45f));
+                    if (plumed) continue;
                     var crest = head.addOrReplaceChild(side < 0 ? "crest_right" : "crest_left", CubeListBuilder.create().texOffs(44, 32).addBox(-.5f, -3, -.5f, 1, 4, 1),
                         PartPose.offsetAndRotation(side * 1.5f, -7.5f, -5.6f, 0, 0, side * .95f));
                     crest.addOrReplaceChild("point", CubeListBuilder.create().texOffs(44, 32).addBox(-.5f, -4, -.5f, 1, 4, 1), PartPose.offsetAndRotation(0, -2.6f, 0, 0, 0, side * -.75f));
+                }
+                if (plumed) {
+                    // The light element wears a tall plume and three short sun rays in place of the two horns.
+                    head.addOrReplaceChild("plume", CubeListBuilder.create().texOffs(44, 40).addBox(-1, -4, -4, 2, 5, 8), PartPose.offsetAndRotation(0, -9.6f, 1.2f, -.12f, 0, 0));
+                    for (int ray = -1; ray <= 1; ray++)
+                        head.addOrReplaceChild("ray" + (ray + 1), CubeListBuilder.create().texOffs(44, 32).addBox(-.5f, -5, -.5f, 1, 4, 1), PartPose.offsetAndRotation(0, -7.2f, -5.6f, 0, 0, ray * .8f));
                 }
                 head.addOrReplaceChild("boss", CubeListBuilder.create().texOffs(48, 32).addBox(-1.5f, -1.5f, -.5f, 3, 3, 1), PartPose.offset(0, -7.2f, -5.5f));
             }

@@ -1,28 +1,25 @@
-"""Heavy fire dragon armour: rows of iron plates laced with red cord and trimmed in brass, and its icons.
+"""Heavy dragon armour for every element in dragon_themes.py: rows of plates laced with cord and trimmed in metal.
 
 The main sheet is 64x64 and belongs to PlatedArmor.java: vanilla layout on top, loose plates from y 32 down.
 """
 from pathlib import Path
 from PIL import Image
+from dragon_themes import THEMES
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/assets/eternia_dragonkind/textures"
-# Colour ramps from deep shade to glint. Shadows lean purple and highlights lean warm, so the tones stay vivid.
-IRON = "15121d 231e30 353049 4d4666 6d6488 978dab".split()
-RED = "3d0c1c 6b1420 a02224 d23a2a f2643a ff9a5e".split()
-GOLD = "4f2811 86501a bd7c22 e3a836 f8d366 fff2ae".split()
-DARK = ["0c0a12"]
-
 
 class Sheet:
-    def __init__(self, w, h):
+    def __init__(self, w, h, colours):
+        self.ramps = {name: ramp.split() for name, ramp in colours.items()}
         self.image = Image.new("RGBA", (w, h))
 
     def dot(self, x, y, ramp, tone):
+        ramp = self.ramps[ramp]
         self.image.putpixel((x, y), tuple(bytes.fromhex(ramp[max(0, min(len(ramp) - 1, tone))])) + (255,))
 
     def lames(self, x0, y0, w, h, light=0, trim=True, start=0, cords=True):
-        """Overlapping rows of small iron plates. Each row has a lit lip, a body with seams between the plates and a
-        red laced gap in shadow, with stitches rising out of it; the whole face turns from light in the middle to shade at its sides."""
+        """Overlapping rows of small plates. Each row has a lit lip, a body with seams between the plates and a
+        laced gap in shadow, with stitches rising out of it; the whole face turns from light in the middle to shade at its sides."""
         for y in range(h):
             row, part = divmod(y + start, 4)
             for x in range(w):
@@ -31,15 +28,15 @@ class Sheet:
                 seam = (x + 2 * row) % 4 == 3
                 cord = cords and (x + 2 * row) % 4 == 1
                 if trim and y == h - 1:
-                    self.dot(x0 + x, y0 + y, GOLD, 2 + turn + (1 if x % 4 == 1 else 0))
+                    self.dot(x0 + x, y0 + y, "trim", 2 + turn + (1 if x % 4 == 1 else 0))
                 elif part == 0:
-                    self.dot(x0 + x, y0 + y, IRON, 4 + turn - seam)
+                    self.dot(x0 + x, y0 + y, "plate", 4 + turn - seam)
                 elif part == 3:
-                    self.dot(x0 + x, y0 + y, RED, 1 + turn)
+                    self.dot(x0 + x, y0 + y, "cord", 1 + turn)
                 elif cord and part == 2:
-                    self.dot(x0 + x, y0 + y, RED, 3 + turn)
+                    self.dot(x0 + x, y0 + y, "cord", 3 + turn)
                 else:
-                    self.dot(x0 + x, y0 + y, IRON, (3 if part == 1 else 2) + turn - seam)
+                    self.dot(x0 + x, y0 + y, "plate", (3 if part == 1 else 2) + turn - seam)
 
     def band(self, x0, y0, w, h, ramp, tone):
         """A bar of cloth or metal, bright above and dark below, with a glint left of the middle."""
@@ -49,19 +46,19 @@ class Sheet:
 
     def box(self, x, y, w, h, d, light=0, start=0):
         """Every face of a loose plate, in the usual box layout: outer faces lit, ends in shade."""
-        self.band(x + d, y, w, d, IRON, 4)
-        self.band(x + d + w, y, w, d, IRON, 1)
+        self.band(x + d, y, w, d, "plate", 4)
+        self.band(x + d + w, y, w, d, "plate", 1)
         for at, width, tone in ((x, d, light), (x + d, w, light), (x + d + w, d, light - 1), (x + 2 * d + w, w, light)):
             self.lames(at, y + d, width, h, tone if width > 1 else tone - 1, start=start)
 
     def paint(self, x0, y0, rows, mirror=False):
-        """Hand-placed pixels: 0-5 iron, a-f red, A-F gold, # the darkest shade."""
+        """Hand-placed pixels: 0-5 plate, a-f cord, A-F trim, # the darkest shade."""
         for y, row in enumerate(rows.split()):
             for x, c in enumerate(row + row[::-1] if mirror else row):
                 if c == "#":
-                    self.dot(x0 + x, y0 + y, DARK, 0)
+                    self.dot(x0 + x, y0 + y, "dark", 0)
                 elif c != ".":
-                    ramp = IRON if c.isdigit() else RED if c.islower() else GOLD
+                    ramp = "plate" if c.isdigit() else "cord" if c.islower() else "trim"
                     self.dot(x0 + x, y0 + y, ramp, int(c) if c.isdigit() else ord(c.lower()) - 97)
 
     def cut(self, x0, y0, rows, mirror=False):
@@ -72,16 +69,16 @@ class Sheet:
                     self.image.putpixel((x0 + x, y0 + y), (0, 0, 0, 0))
 
 
-def main_sheet():
-    s = Sheet(64, 64)
-    # Helmet bowl: ribbed plates running to a gold ridge; the mask sits under an open eye slit.
+def main_sheet(colours):
+    s = Sheet(64, 64, colours)
+    # Helmet bowl: ribbed plates running to a trimmed ridge; the mask sits under an open eye slit.
     s.paint(8, 0, "123D 234E 134E 234F 235E 134E 234D 123C", True)
     s.paint(8, 8, "234E 123D 0123 1... 1... 2344 3C## 123c", True)
     side = "23434543 12323432 01212321 23434543 bcbdcdcb 1232343. 012232.. ........"
     s.paint(0, 8, side)
     s.paint(16, 8, " ".join(r[::-1] for r in side.split()))
     s.paint(24, 8, "2345 1234 0123 2345 bcdc 1234 0112 ....", True)
-    # Body: laced plates under a gold collar, with a folded red sash tied in a gold knot.
+    # Body: laced plates under a trimmed collar, with a folded sash tied in a knot of trim.
     s.lames(20, 20, 8, 12, start=0, trim=False)
     s.lames(32, 20, 8, 12, start=0, trim=False)
     for x in (16, 28):
@@ -102,23 +99,28 @@ def main_sheet():
     s.paint(8, 16, "0110 0110 0110 0000")
     for x, tone in ((0, 0), (4, 1), (8, -1), (12, 0)):
         s.lames(x, 27, 4, 5, tone, trim=x == 4, start=0)
-        s.band(x, 27, 4, 1, GOLD, 3)
+        s.band(x, 27, 4, 1, "trim", 3)
     # Loose plates: neck guard, cheeks, brim, crest, boss, shoulder guard, skirt front and side.
     s.box(0, 32, 12, 4, 1)
     s.box(26, 32, 1, 4, 8)
-    s.band(3, 37, 11, 3, IRON, 5)
-    s.band(14, 37, 11, 3, IRON, 1)
+    s.band(3, 37, 11, 3, "plate", 5)
+    s.band(14, 37, 11, 3, "plate", 1)
     s.paint(0, 40, "BCB" + "CDEFEDCDEDC" + "BCB" + "CDEDCDEDCDC")
     s.paint(44, 32, ".FE. FEDB EDCB DDCB DCBA")
     s.paint(48, 32, ".DEDCBC. CEFDDCBB DEeDCdCB BCDBBCBA")
+    # The plume of the light element: upright feathers, dark at the root and ragged at the back.
+    feathers = "EDFECDEBFDCEDBFECDBE"
+    s.paint(52, 40, " ".join("EFFEDDCC"[i % 8] + "FEEDDCBB"[i % 8] for i in range(8)))
+    for y in range(5):
+        s.paint(44, 48 + y, "".join(max("A", chr(ord(c) - y // 2)) for c in feathers))
     s.box(0, 44, 1, 8, 6, light=1)
     s.box(14, 44, 8, 6, 1, light=1)
     s.box(32, 44, 1, 6, 5)
     return s.image
 
 
-def leggings_sheet():
-    s = Sheet(64, 32)
+def leggings_sheet(colours):
+    s = Sheet(64, 32, colours)
     for x, w in ((16, 4), (20, 8), (28, 4), (32, 8)):
         s.paint(x, 28, " ".join(((r * 2)[:w] for r in ("eddc", "cbcb", "2332", "1221"))))
     for x, tone in ((0, 0), (4, 0), (8, -1), (12, 0)):
@@ -137,17 +139,19 @@ ICONS = {
 SHADE = {c: chr(ord(c) - 1) for c in "12345bcdefBCDEF"}
 
 
-def icon(rows):
-    s = Sheet(16, 16)
+def icon(rows, colours):
+    s = Sheet(16, 16, colours)
     s.paint(0, 0, " ".join(r + "".join(SHADE.get(c, c) if i > 0 else c for i, c in enumerate(r[::-1])) for r in rows.split()))
     return s.image
 
 
 def main():
-    for part, rows in ICONS.items():
-        icon(rows).save(ROOT / f"item/icons/inferno_heavy_{part}.png")
-    main_sheet().save(ROOT / "entity/equipment/humanoid/dragon_armor/inferno_heavy.png")
-    leggings_sheet().save(ROOT / "entity/equipment/humanoid_leggings/dragon_armor/inferno_heavy.png")
+    for element, theme in THEMES.items():
+        colours = theme["heavy"]
+        for part, rows in ICONS.items():
+            icon(rows, colours).save(ROOT / f"item/icons/{element}_heavy_{part}.png")
+        main_sheet(colours).save(ROOT / f"entity/equipment/humanoid/dragon_armor/{element}_heavy.png")
+        leggings_sheet(colours).save(ROOT / f"entity/equipment/humanoid_leggings/dragon_armor/{element}_heavy.png")
 
 
 if __name__ == "__main__":

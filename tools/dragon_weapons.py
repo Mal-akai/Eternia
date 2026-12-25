@@ -9,6 +9,7 @@ import json
 import math
 from pathlib import Path
 from PIL import Image
+from dragon_themes import THEMES
 from dragon_weapon_models import elements
 
 NS = "eternia_dragonkind"
@@ -345,12 +346,12 @@ def icon_pickaxe(a, s):
     return c if c != "." else icon_haft(a, s, band=(12, 13)) if a < 21 else "."
 
 
-def paint(rows, size):
+def paint(rows, size, colours):
     sheet = Image.new("RGBA", (size, size))
     for y, row in enumerate(rows):
         for x, c in enumerate(row):
             if c != ".":
-                sheet.putpixel((x, y), tuple(bytes.fromhex(COLOURS[c])) + (255,))
+                sheet.putpixel((x, y), tuple(bytes.fromhex(colours[c])) + (255,))
     return sheet
 
 
@@ -358,20 +359,21 @@ def main():
     for kind, build, icon in (("longsword", longsword, icon_longsword), ("shortsword", jian, icon_jian), ("greatsword", greatsword, icon_greatsword),
                               ("dagger", dagger, icon_dagger), ("spear", spear, icon_spear), ("axe", axe, icon_axe),
                               ("scythe", scythe, icon_scythe), ("sickle", sickle, icon_sickle), ("pickaxe", pickaxe, icon_pickaxe)):
-        item = f"inferno_{kind}"
         art, depth, *centre, grip = build()
         centre = centre[0] if centre else CENTRE
-        assert [[c == "." for c in r] for r in art] == [[c == "." for c in r] for r in depth], f"{item}: colour and depth rows disagree"
-        name = f"item/dragon_gear/{item}_held"
-        paint(art, 64).save(ROOT / f"textures/{name}.png")
-        paint(["".join(icon(x + 15 - y, x - 15 + y) for x in range(16)) for y in range(16)], 16).save(ROOT / f"textures/item/icons/{item}.png")
+        assert [[c == "." for c in r] for r in art] == [[c == "." for c in r] for r in depth], f"{kind}: colour and depth rows disagree"
         boxes = elements(depth, 8 - (len(art) - 1 - grip + .5) * PX, centre, PX, DEPTHS)
         for box in boxes:
             box["from"], box["to"] = ([round(v, 4) for v in box[k]] for k in ("from", "to"))
             assert -16 <= min(box["from"]) and max(box["to"]) <= 32
-        (ROOT / f"models/{name}.json").write_text(json.dumps(
-            {"textures": {"0": f"{NS}:{name}", "particle": f"{NS}:{name}"}, "display": display(), "elements": boxes}, separators=(",", ":")) + "\n")
-        print(item, len(art), "rows,", len(boxes), "boxes")
+        for element, theme in THEMES.items():
+            item, colours = f"{element}_{kind}", theme["weapon"]
+            name = f"item/dragon_gear/{item}_held"
+            paint(art, 64, colours).save(ROOT / f"textures/{name}.png")
+            paint(["".join(icon(x + 15 - y, x - 15 + y) for x in range(16)) for y in range(16)], 16, colours).save(ROOT / f"textures/item/icons/{item}.png")
+            (ROOT / f"models/{name}.json").write_text(json.dumps(
+                {"textures": {"0": f"{NS}:{name}", "particle": f"{NS}:{name}"}, "display": display(), "elements": boxes}, separators=(",", ":")) + "\n")
+        print(kind, len(art), "rows,", len(boxes), "boxes")
 
 
 if __name__ == "__main__":

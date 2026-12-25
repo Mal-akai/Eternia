@@ -1,13 +1,13 @@
-"""Fire dragon-scale armour: 16x16 icons and the worn sheets, all in one eight-colour palette.
+"""Dragon-scale armour: 16x16 icons and the worn sheets for every element in dragon_themes.py.
 
-Overlapping chevron plates of dark red scale with dragon bone as the only accent. The raised spikes and horns are
+Overlapping chevron plates of scale with dragon bone (or the element's own accent) as the only accent. The raised spikes and horns are
 drawn by BoneSpikes.java from the strip at x 56-63, y 16-25 of the main sheet, which vanilla armour leaves unused.
 """
 from pathlib import Path
 from PIL import Image
+from dragon_themes import THEMES
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/assets/eternia_dragonkind/textures"
-COLOURS = {"0": "1a0b16", "1": "3b1022", "2": "671a28", "3": "98282a", "4": "c8452e", "5": "f0793f", "B": "a5885a", "C": "e6d09a"}
 DARKER = dict(zip("54321C", "43211B"))
 
 # Left halves; the right half is mirrored and its outer side falls into shade.
@@ -20,33 +20,34 @@ CHESTPLATE = "........ .C...... 3B543... 45543200 34432100 23321233 .1234443 ..2
 CHESTPLATE_SHADE = [(13,2,"3"),(12,2,"4"),(14,3,"4"),(13,3,"4"),(15,3,"3"),(12,4,"3"),(12,6,"2"),(11,6,"3"),(12,7,"2"),(12,9,"3"),(11,9,"3"),(12,10,"2"),(11,10,"3"),(10,13,"2")]
 
 
-def dot(im, x, y, c):
+def dot(im, x, y, c, colours):
     if c != ".":
-        im.putpixel((x, y), tuple(bytes.fromhex(COLOURS[c])) + (255,))
+        im.putpixel((x, y), tuple(bytes.fromhex(colours[c])) + (255,))
 
 
-def icon(rows, shade=None):
+def icon(rows, colours, shade=None):
     im = Image.new("RGBA", (16, 16))
     for y, half in enumerate(rows.split()):
         for x, c in enumerate(half + half[::-1]):
-            dot(im, x, y, DARKER.get(c, c) if shade is None and x >= 11 else c)
+            dot(im, x, y, DARKER.get(c, c) if shade is None and x >= 11 else c, colours)
     for x, y, c in shade or ():
-        dot(im, x, y, c)
+        dot(im, x, y, c, colours)
     return im
 
 
 class Sheet:
-    def __init__(self):
+    def __init__(self, colours):
+        self.colours = colours
         self.image = Image.new("RGBA", (64, 32))
 
     def put(self, x0, y0, rows, mirror=False):
         for y, row in enumerate(rows.split()):
             for x, c in enumerate(row + row[::-1] if mirror else row):
-                dot(self.image, x0 + x, y0 + y, c)
+                dot(self.image, x0 + x, y0 + y, c, self.colours)
 
 
-def main_sheet():
-    s = Sheet()
+def main_sheet(colours):
+    s = Sheet(colours)
     # Chest: front, back, sides and shoulders, then the arms.
     s.put(20, 20, "31.. 342. 3443 2344 1234 4113 3441 2344 1123 3411 .233 ..21", True)
     s.put(32, 20, "3222 3333 2344 2334 1123 3311 2333 1223 3112 2331 .222 ..11", True)
@@ -76,8 +77,8 @@ def main_sheet():
     return s.image
 
 
-def leggings_sheet():
-    s = Sheet()
+def leggings_sheet(colours):
+    s = Sheet(colours)
     s.put(20, 29, "2233 111B 334B", True)
     s.put(32, 29, "2233 1111 3343", True)
     for x in (16, 28):
@@ -90,11 +91,13 @@ def leggings_sheet():
 
 
 def main():
-    for part, rows in ICONS.items():
-        icon(rows).save(ROOT / f"item/icons/inferno_{part}.png")
-    icon(CHESTPLATE, CHESTPLATE_SHADE).save(ROOT / "item/icons/inferno_chestplate.png")
-    main_sheet().save(ROOT / "entity/equipment/humanoid/dragon_armor/inferno.png")
-    leggings_sheet().save(ROOT / "entity/equipment/humanoid_leggings/dragon_armor/inferno.png")
+    for element, theme in THEMES.items():
+        colours = theme["armor"]
+        for part, rows in ICONS.items():
+            icon(rows, colours).save(ROOT / f"item/icons/{element}_{part}.png")
+        icon(CHESTPLATE, colours, CHESTPLATE_SHADE).save(ROOT / f"item/icons/{element}_chestplate.png")
+        main_sheet(colours).save(ROOT / f"entity/equipment/humanoid/dragon_armor/{element}.png")
+        leggings_sheet(colours).save(ROOT / f"entity/equipment/humanoid_leggings/dragon_armor/{element}.png")
 
 
 if __name__ == "__main__":
