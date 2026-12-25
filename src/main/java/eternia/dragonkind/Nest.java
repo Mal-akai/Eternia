@@ -40,7 +40,7 @@ final class Nest {
                 else rim.add(at);
             }
         }
-        var parent=Engine.spawn(world,Vec3.atBottomCenterOf(center).add(0,1,0),profile,den?3:2);
+        var parent=Engine.spawn(world,Vec3.atBottomCenterOf(center).add(0,1,0),profile,den?3:2,null);
         if(parent==null)return "ERROR: Dragon spawn obstructed";
         BlockState shell=switch(profile.power()){
             case "frost" -> Blocks.PACKED_ICE.defaultBlockState();
@@ -58,7 +58,7 @@ final class Nest {
         for(var pos:spires)if(world.isEmptyBlock(pos))world.setBlockAndUpdate(pos,accent);
         for(var pos:lining)if(world.isEmptyBlock(pos))world.setBlockAndUpdate(pos,Blocks.ROOTED_DIRT.defaultBlockState());
         if(!den){
-            var young=Engine.spawn(world,Vec3.atBottomCenterOf(center.offset(0,1,6)),profile,0);
+            var young=Engine.spawn(world,Vec3.atBottomCenterOf(center.offset(0,1,6)),profile,0,null);
             if(young!=null)parent.adopt(young);
         }
         return den?"Den arena placed • Elder dragon • no rewards":"Sheltered nest placed • Prime and Wyrmling if space permits • no rewards";

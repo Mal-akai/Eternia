@@ -13,6 +13,7 @@ public final class AnatomyTest {
 
     static InfernoDragon spawn(ServerLevel w, double x, double y, double z, String id) {
         InfernoDragon d = Dragonkind.INFERNO.get().create(w, EntitySpawnReason.COMMAND);
+        d.setBody(Body.REAVER);   // one build, so the numbers below are the same every run
         d.snapTo(x, y, z, 0, 0);
         d.setYBodyRot(0); d.yBodyRotO = 0; d.setYHeadRot(0);
         d.setNoAi(true);

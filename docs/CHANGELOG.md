@@ -1,3 +1,17 @@
+# Dragon bodies: four builds, and a home for every element
+
+Author: Claude. Asked for by GOD/Noxys (25 Dec 2026). Details: `docs/art/DRAGON_MODELS.md`.
+
+- **Every dragon has a build.** Tanks are bulky and hard to kill, Blitzers thin and fast, Reavers hit hardest, and Powerhouses are huge and strong at everything. One dragon in ten is a Powerhouse. The build shows in the dragon's name.
+- **Every element adapted to its home.** Water dragons are finned and webbed, ice dragons furred, earth dragons grow moss and antlers, and so on: 48 looks with glowing marks at night.
+- **Eggs usually take after a parent.** Powerhouses are always born by luck.
+- **Older worlds:** dragons already there get a build the first time they load.
+- **Commands:** `/dragonkind summon <species> <stage> [build]`.
+- **Replaced:** the three old body shapes, their twelve skins and their tools. The `build_dragon` sample is gone.
+- **Test:** the server launch test checks all 48 looks, the strengths, saving, old saves and what eggs inherit.
+- **Known limit:** grown dragons are written with 10,000 health or more, but Minecraft stops them at 1,024. That was already so and is unchanged here.
+- **Provisional:** all strengths, odds and homes, and the name Reaver.
+
 # Swordplay: turning arrows aside, ground stabs and wall slides
 
 Author: Claude. Asked for by GOD/Noxys (25 Dec 2026). Full rules: `docs/COMBAT_MECHANICS.md`.
@@ -1128,6 +1142,5 @@ The generated resources are checked in. Normal builds need no new dependencies. 
 
     node tools/eternia_art.cjs
     node tools/verify_eternia_art.cjs
-    python3 -B tools/validate_dragon_models.py
 
-All three ran locally. Repeating generation produced identical files. Check small inventory slots, held gear, upper and lower portal alignment, key orientation and dragon movement in the client before merging.
+Both ran locally. Repeating generation produced identical files. Check small inventory slots, held gear, upper and lower portal alignment, key orientation and dragon movement in the client before merging.

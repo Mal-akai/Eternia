@@ -56,7 +56,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             .add(Attributes.ARMOR, 20).add(Attributes.ARMOR_TOUGHNESS, 12).add(Attributes.KNOCKBACK_RESISTANCE, 1)
             .add(Attributes.MOVEMENT_SPEED, .28).add(Attributes.FLYING_SPEED, .45).add(Attributes.FOLLOW_RANGE, 64);
     }
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(MOOD,0);b.define(CARGO,0);b.define(FEMALE,false);b.define(ACTION, 0);b.define(PACE,0);b.define(BEAM,new org.joml.Vector3f());b.define(COLOR,0); b.define(ART,"inferno"); b.define(TIER,0); b.define(RARE,false); }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(MOOD,0);b.define(CARGO,0);b.define(FEMALE,false);b.define(ACTION, 0);b.define(PACE,0);b.define(BEAM,new org.joml.Vector3f());b.define(COLOR,0); b.define(ART,"inferno"); b.define(TIER,0); b.define(RARE,false); b.define(BODY,Body.REAVER.ordinal()); }
     @Override protected PathNavigation createNavigation(Level level) { return new FlyingPathNavigation(this, level); }
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
@@ -133,10 +133,21 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     net.minecraft.core.BlockPos home;
     java.util.UUID family;
     private int temperament=-1,variant;
+    private static final EntityDataAccessor<Integer> BODY=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.INT);
+    private boolean bodyKnown;
+    Body body(){return Body.values()[Math.clamp(entityData.get(BODY),0,Body.values().length-1)];}
+    /** Chooses the build. Call configure afterwards on a dragon already in the world, so its stats follow. */
+    void setBody(Body body){bodyKnown=true;entityData.set(BODY,body.ordinal());refreshDimensions();}
+    @Override protected EntityDimensions getDefaultDimensions(Pose pose){return body().hitbox;}
+    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key){
+        super.onSyncedDataUpdated(key);
+        if(BODY.equals(key))refreshDimensions();
+    }
     private static final EntityDataAccessor<Boolean> RARE=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.BOOLEAN);
     String texture(){return art()+(entityData.get(RARE)&&SPECIES.contains(art())?"_rare":"")+(femaleForm()?"_female":"")+(SPECIES.contains(art())&&entityData.get(TIER)>0?"_age"+entityData.get(TIER):"");}
     private void establish(){
         life.init(this);entityData.set(FEMALE,life.female);
+        if(!bodyKnown)setBody(Body.roll(random));
         if(home==null)home=blockPosition();
         if(family==null)family=getUUID();
         if(temperament<0){
@@ -193,18 +204,18 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         float ratio=getHealth()/Math.max(1,getMaxHealth());
         if(age!=stage)elapsed=0;
         profile=p;age=stage;savedId=p.id();establish();
-        Stage a=stats();
+        Stage a=stats();Body b=body();
         // Tensura's capacity callbacks award combat attributes. Apply the profile last.
         base(eternia.power.Stats.MAX_MANA,a.mp());base(eternia.power.Stats.MAX_STAMINA,a.ap());
         base(Attributes.MAX_HEALTH,a.hp()*life.vigor());base(Attributes.ARMOR,a.armor()*Math.sqrt(life.vigor()));
         base(eternia.power.Stats.ACCURACY,20+12*age);
         base(eternia.power.Stats.CRIT_CHANCE,5+3*age);
-        base(Attributes.ATTACK_DAMAGE,a.attack()*life.vigor());base(Attributes.SCALE,a.scale());
-        base(Attributes.FLYING_SPEED,Math.min(2,p.flight()*1.15));
-        base(Attributes.MOVEMENT_SPEED,.36 + .018*age);
+        base(Attributes.ATTACK_DAMAGE,a.attack()*life.vigor()*b.attack);base(Attributes.SCALE,a.scale()*b.size);
+        base(Attributes.FLYING_SPEED,Math.min(2,p.flight()*1.15*b.speed));
+        base(Attributes.MOVEMENT_SPEED,(.36 + .018*age)*b.speed);
         base(eternia.power.Stats.MAX_SPIRIT,a.soul());
         entityData.set(ART,p.art());entityData.set(TIER,age);
-        setCustomName(WingPresentation.tint(Component.literal(p.name()+" • "+TaoRank.forBand(age).label),p.art()));
+        setCustomName(WingPresentation.tint(Component.literal(p.name()+" • "+b.label()+" • "+TaoRank.forBand(age).label),p.art()));
         boss.setColor(WingPresentation.bar(p.art()));
         boss.setName(getDisplayName());
         refreshDimensions();
@@ -243,6 +254,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
                 t.putFloat("DKHealthFraction",savedFraction>=0?savedFraction:getHealth()/Math.max(1,getMaxHealth()));
             }
         }
+        if(bodyKnown)t.putString("DKBody",body().key());
         if(home!=null)t.putLong("DKHome",home.asLong());
         if(family!=null)t.store("DKFamily",net.minecraft.core.UUIDUtil.CODEC,family);
         t.putInt("DKMood",temperament);t.putInt("DKVariant",variant);
@@ -275,6 +287,8 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             restored=new double[]{t.getDoubleOr("DKSoul",0D),t.getDoubleOr("DKMP",0D),t.getDoubleOr("DKAP",0D)};
             if(t.contains("DKHealthFraction"))savedFraction=Math.clamp(t.getFloatOr("DKHealthFraction",0F),0,1);
         }
+        Body kept=Body.find(t.getStringOr("DKBody",""));   // dragons from before builds get one the first time they load
+        if(kept!=null)setBody(kept);
         home=t.contains("DKHome")?net.minecraft.core.BlockPos.of(t.getLongOr("DKHome",0L)):null;
         family=t.read("DKFamily",net.minecraft.core.UUIDUtil.CODEC).isPresent()?t.read("DKFamily",net.minecraft.core.UUIDUtil.CODEC).orElseThrow():null;
         temperament=t.contains("DKMood")?Math.clamp(t.getIntOr("DKMood",0),-1,2):-1;
@@ -317,7 +331,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     String inspect(){
         var e=eternia.power.Vitals.of(this);
         var h=getAttribute(Attributes.MAX_HEALTH);
-        return profile.name()+" "+TaoRank.forBand(age).label+" (Tao minimum "+TaoRank.forBand(age).minimumTao+")"+life.report()+" rivals="+rivals.book.size()+" full="+sated+" mood="+mood()+" ticks="+elapsed+" HP="+getHealth()+"/"+getMaxHealth()
+        return profile.name()+" "+body().label()+" "+TaoRank.forBand(age).label+" (Tao minimum "+TaoRank.forBand(age).minimumTao+")"+life.report()+" rivals="+rivals.book.size()+" full="+sated+" mood="+mood()+" ticks="+elapsed+" HP="+getHealth()+"/"+getMaxHealth()
             +" base="+h.getBaseValue()+" modifiers="+h.getModifiers()+" armor="+getArmorValue()
             +" soulMax="+getAttributeValue(eternia.power.Stats.MAX_SPIRIT)+" mpMax="+getAttributeValue(eternia.power.Stats.MAX_MANA)+" apMax="+getAttributeValue(eternia.power.Stats.MAX_STAMINA)+" attack="+getAttributeValue(Attributes.ATTACK_DAMAGE)+" scale="+getScale()
             +(e==null?" no existence":" soul="+e.spirit()+" EP="+e.appraisal()+" MP="+e.mana()+" AP="+e.stamina())
@@ -370,7 +384,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         return landed;
     }
     private boolean hurtServerZoned(ServerLevel hurtLevel,DamageSource src,float amount){
-        if(src.getEntity()!=null)amount=Math.min(amount*(1-stats().reduction())*(eggThief!=null?.8f:1f),getMaxHealth()*profile.hitCap());
+        if(src.getEntity()!=null)amount=body().soften(amount*(1-stats().reduction())*(eggThief!=null?.8f:1f),getMaxHealth()*profile.hitCap());
         float hpBefore=getHealth();
         boolean result=super.hurtServer(hurtLevel,src,amount);
         if(result&&src.getEntity() instanceof Player hitter&&level() instanceof ServerLevel&&eligible(hitter)){
@@ -390,7 +404,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         return result;
     }
     float limitSoulDamage(float amount){
-        return Math.min(amount*(1-stats().reduction()*.75F),stats().soul()*profile.hitCap());
+        return body().soften(amount*(1-stats().reduction()*.75F),stats().soul()*profile.hitCap());
     }
     // Action IDs double as compact network state. All hit windows run on the server.
     static final java.util.List<String> MOVES=java.util.List.of("look","bite","breath","rage","tail","rake","snatch","maul","dive","sweep","carry","clamp");
@@ -822,7 +836,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         if(action()!=10&&action()!=11)return super.getPassengerAttachmentPoint(rider,size,scale);
         boolean jaws=action()==11;
         Vec3 forward=Vec3.directionFromRotation(0,yBodyRot);
-        return forward.scale((jaws?2.6:.9)*getScale()).add(0,Math.max(.1,(jaws?1.65:.9)*getScale()-rider.getBbHeight()*.6),0);
+        return forward.scale((jaws?body().headForward-.4:.9)*getScale()).add(0,Math.max(.1,(jaws?body().headUp-.25:.9)*getScale()-rider.getBbHeight()*.6),0);
     }
     private String gripReport="none";
     private int soaring,landingCooldown,shockAt=-100;
@@ -905,7 +919,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         heading=towards(aim);if(move==4)heading=heading.scale(-1);
         face(heading);
         playSound(SoundEvents.ENDER_DRAGON_GROWL,2F,move==3?.5F:.94F-age*.07F);
-        cooldown=Hunting.recovery(profile.cooldown(),move,desperate,enraged,condition(t)<.35);
+        cooldown=Hunting.recovery(Math.round(profile.cooldown()*body().wait),move,desperate,enraged,condition(t)<.35);
         if(desperate)cooldown=Math.min(3,cooldown);
     }
     private void execute(ServerLevel w,LivingEntity t,double reach){
@@ -1643,10 +1657,12 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             default -> 1;
         };
     }
-    // Original Dragonkind art is selected from the synced species art key; unknown custom profiles retain the debug fallback.
+    // The look follows the synced species and build; custom species without art use the placeholder.
     @Override public String modelNamespace(){return "eternia";}
-    @Override public String modelName(){return DragonArt.model(art());}
-    @Override public String texturePath(){return DragonArt.texture(art());}
+    @Override public String modelName(){return DragonArt.model(art(),body());}
+    @Override public String animationName(){return DragonArt.PLACEHOLDER;}
+    @Override public String texturePath(){return DragonArt.texture(art(),body());}
+    @Override public String glowPath(){return DragonArt.glow(art(),body());}
     @Override public float modelScale(){return getScale();}
     @Override public void animate(eternia.model.Animator.Layer body,float ticks){
         String n=poseClip();

@@ -29,10 +29,6 @@ public final class Creatures {
     public static final DeferredHolder<EntityType<?>, EntityType<GrayboxDragon>> GRAYBOX_DRAGON =
         ENTITIES.registerEntityType("graybox_dragon", GrayboxDragon::new, MobCategory.CREATURE, b -> b.sized(2.4f, 2.2f));
 
-    /** Look sample of the dragon builds; see {@link BuildDragon}. */
-    public static final DeferredHolder<EntityType<?>, EntityType<BuildDragon>> BUILD_DRAGON =
-        ENTITIES.registerEntityType("build_dragon", BuildDragon::new, MobCategory.CREATURE, b -> b.sized(3.6f, 3.4f).fireImmune());
-
     /** The living-world roster (issue #16), one entity type and spawn egg per species in creatures.json. */
     public static final Map<String, DeferredHolder<EntityType<?>, EntityType<Beast>>> BEASTS = new LinkedHashMap<>();
     static {
@@ -64,7 +60,6 @@ public final class Creatures {
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(RIG_TEST.get(), RigTest.attributes().build());
         event.put(GRAYBOX_DRAGON.get(), GrayboxDragon.attributes().build());
-        event.put(BUILD_DRAGON.get(), GrayboxDragon.attributes().build());
         for (var e : BEASTS.entrySet()) event.put(e.getValue().get(), Beast.attributes(Roster.ALL.get(e.getKey())).build());
     }
 
