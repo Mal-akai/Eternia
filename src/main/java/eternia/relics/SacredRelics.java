@@ -127,13 +127,14 @@ public final class SacredRelics {
             .append(Component.literal(" charges, restored at dawn").withStyle(ChatFormatting.DARK_GRAY)));
     }
 
-    private static final class RelicWeapon extends Item implements Relic {
+    private static final class RelicWeapon extends Item implements Relic, eternia.combat.SwordPower {
         private final Spec spec;
         RelicWeapon(Properties p, Spec s) {
             super(p.sword(ToolMaterial.NETHERITE, 0, 0).rarity(Rarity.EPIC).fireResistant().attributes(mods(s)));
             spec = s;
         }
         @Override public Spec spec() { return spec; }
+        @Override public boolean powerOnUse(Player p) { return p.isSecondaryUseActive(); }
         @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
             return player.isSecondaryUseActive() && hand == InteractionHand.MAIN_HAND ? invoke(level, player, hand, spec) : super.use(level, player, hand);
         }
