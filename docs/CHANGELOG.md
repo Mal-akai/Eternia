@@ -1,3 +1,18 @@
+# Enchantments you can see
+
+Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): use the ability visuals so enchantments feel real.
+
+- **Held items show their enchantments**, in first and third person, on players, creatures and armour stands. Small glowing pixels grow from the item's own outline, so any sword, bow, tool or modded weapon works without new art. An item shows its two most striking enchantments.
+- **Hits show what the enchantment did:** flames for Fire Aspect, a pillar of light for Smite (undead only), rings of air for Knockback, a gravity well for a Density smash, and so on.
+- **Arrows, tridents and fishing hooks leave a trail** for enchantments such as Flame, Punch, Infinity and Channeling.
+- **Armour answers only when it works:** Fire Protection flares in fire, Blast Protection against explosions, Thorns raises spikes when it strikes back, Feather Falling pushes out air on a hard landing.
+- **Also shown:** Looting, Fortune, Silk Touch, Mending, Lunge, Sweeping Edge, Riptide, Frost Walker, Depth Strider, Soul Speed, Swift Sneak, Respiration, Aqua Affinity and Luck of the Sea.
+- **Colours come from the elements** in `docs/EFFECT_RULES.md`. Looks are data: `eternia/registry/enchantment_visuals.json`. Enchantments from other mods get a look from their name.
+- **Visual only:** no damage, drop or balance changes.
+- **Turning it down:** the Particles video setting halves the held effects on Decreased and hides them on Minimal.
+- **Fixed for abilities too:** rendered effects now fade out as transparency. Since Minecraft 26.3 they turned black as they faded.
+- **PROVISIONAL:** which element and motion each enchantment has is Claude's choice.
+
 # Skill mastery: skills level up to 100 with use; humans level them twice as fast
 
 Author: Claude. Direction from GOD/Noxys (23 and 24 Dec 2026). Modelled on the idea of Tensura's skill proficiency; no Tensura code or assets.

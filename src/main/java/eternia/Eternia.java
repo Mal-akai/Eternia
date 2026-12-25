@@ -23,6 +23,7 @@ public final class Eternia {
         eternia.world.Wildlife.register();
         eternia.combat.Legendary.register();
         eternia.world.Wind.register();
+        eternia.vfx.EnchantVisuals.register();
         eternia.sites.Sites.register(bus);
         eternia.rewards.Rewards.register(bus);
         eternia.hunt.Hunts.register(bus);
