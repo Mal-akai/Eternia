@@ -93,7 +93,7 @@ public final class PowerVisuals {
         if (!spell && (physical || classification.equals("PHYSICAL"))) theme=Vfx.Theme.PHYSICAL;
         theme=Vfx.resolve(theme,key.replace('_',' ')+" "+string(data,"name","")+" "+string(data,"desc",""),motif,key,p);
         int color=override(key,recipe,Vfx.shade(theme,Vfx.heat(key,key.replace('_',' ')+" "+string(data,"name","")+" "+string(data,"desc",""))));
-        Vec3 center = focus==null ? p.position() : shape.equals("aimed_area") ? focus.position() : focus.getBoundingBox().getCenter();
+        Vec3 center = focus==null ? (shape.equals("line")||shape.equals("aimed_area") ? Vfx.lookPoint(p,range) : p.position()) : shape.equals("aimed_area") ? focus.position() : focus.getBoundingBox().getCenter();
         return new Frame((ServerLevel)p.level(),p.position(),p.getEyePosition().add(0,-.28,0),p.getLookAngle(),center,
             targets.stream().limit(8).map(e->e.getBoundingBox().getCenter()).toList(),motif,shape,color,spell,
             (float)Math.clamp(range,0,64),(float)Math.clamp(radius,0,48),theme.ordinal());
@@ -114,6 +114,7 @@ public final class PowerVisuals {
         if(shape.equals("self")) return ops.contains("blink")?"BLINK":ops.contains("dash")?"RUSH":ward?"WARD":heal?"MEND":
             ops.contains("cleanse")?"DISPEL": n.matches(".*(invisib|conceal|hide|suppress).*")?"FADE":n.matches(".*(sense|detect|sight|apprais).*")?"SENSE":"AURA";
         if(shape.equals("allies"))return heal?"MEND_GROUP":ward?"WARD_GROUP":ops.contains("cleanse")?"DISPEL_GROUP":"BLESS_GROUP";
+        if(shape.equals("line"))return "RAY";
         if(shape.equals("cone"))return physical?"SLASH_FAN":"FAN";
         if(shape.equals("area")||shape.equals("aimed_area"))return n.matches(".*(sense|detect|reveal).*")&&!ops.contains("damage")?"SCAN":
             n.matches(".*(pull|vortex|gravity|compress|crush).*")?"VORTEX":theme==Vfx.Theme.ICE?"FROST":theme==Vfx.Theme.FIRE?"FLAME":physical?"WAVE":"FIELD";
@@ -181,7 +182,7 @@ public final class PowerVisuals {
                 };
                 boolean reverse=f.motif().equals("DRAIN");
                 Vec3 start=reverse?at:eye,end=reverse?eye:at;
-                line(f,start,end,kind,f.motif().equals("RAY")?.15f:.24f,16);
+                line(f,start,end,kind,f.shape().equals("line")?.3f:f.motif().equals("RAY")?.15f:.24f,16);
             }
             case "FAN","SLASH_FAN","SCAN_FAN" -> {
                 int kind=f.motif().equals("SLASH_FAN")?SpellFx.SLASH_FAN:f.motif().equals("SCAN_FAN")?SpellFx.SCAN_FAN:SpellFx.FAN;

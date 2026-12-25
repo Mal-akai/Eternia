@@ -20,6 +20,7 @@ public final class Smoke {
     public static void install() {
         if (!ACTIVE) return;
         LOG.info("Eternia smoke test mode active");
+        if (Boolean.getBoolean("eternia.enchantshots") && net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) EnchantShots.install();
         NeoForge.EVENT_BUS.addListener(Smoke::started);
         NeoForge.EVENT_BUS.addListener(Smoke::tick);
         NeoForge.EVENT_BUS.addListener(Smoke::joined);
@@ -113,6 +114,7 @@ public final class Smoke {
                 try { a.cast().apply(player); okA++; }
                 catch (Exception ex2) { LOG.error("Eternia smoke: ability {} failed", a.id(), ex2); }
             }
+            eternia.unique.UniqueTest.settle(player);
             LOG.info("Eternia smoke: ran {} Arts abilities without errors out of {}", okA, eternia.progress.Abilities.ALL.size());
             // And again with nothing to hit: every move must still go off at the spot you look at (no target needed).
             run(server, "kill @e[tag=eternia_cast_dummy]");
@@ -122,6 +124,7 @@ public final class Smoke {
                 try { a.cast().apply(player); okW++; }
                 catch (Exception ex2) { LOG.error("Eternia smoke: ability {} failed with no target", a.id(), ex2); }
             }
+            eternia.unique.UniqueTest.settle(player);
             LOG.info("Eternia smoke: ran {} abilities with no target without errors out of {}", okW, eternia.progress.Abilities.ALL.size());
             run(server, "execute at " + who + " run summon minecraft:husk ^ ^ ^3 {NoAI:1b,NoGravity:1b,Tags:[\"eternia_cast_dummy\"]}");
             int okV = 0;
@@ -143,6 +146,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.world.Wildlife.test(player));
             LOG.info("Eternia smoke: {}", eternia.combat.Legendary.test(server.overworld(), player));
             LOG.info("Eternia smoke: {}", eternia.world.Wind.test());
+            LOG.info("Eternia smoke: {}", EnchantTest.test(server.overworld(), player));
             LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(server.overworld(), player.blockPosition()));
             LOG.info("Eternia smoke: {}", com.eternia.dungeons.DungeonKeyTest.test(player, eternia.sites.Sites.AT[5]));
             LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.test(player));
@@ -150,10 +154,20 @@ public final class Smoke {
             var shields = new java.util.ArrayList<net.minecraft.world.item.Item>();
             for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) if (item instanceof net.minecraft.world.item.ShieldItem) shields.add(item);
             LOG.info("Eternia smoke: {}", eternia.item.Shields.test(player, shields));
+            LOG.info("Eternia smoke: {}", eternia.combat.Swordplay.test(player));
             LOG.info("Eternia smoke: {}", eternia.race.Physiology.test(player));
             LOG.info("Eternia smoke: {}", eternia.race.Wish.test());
+            try { LOG.info("Eternia smoke: {}", eternia.progress.Mastery.test(player)); }
+            catch (Exception ex2) { LOG.error("Eternia smoke: mastery failed", ex2); }
+            // Leave some mastery on the test player for the skills page screenshot: the first skill mastered, the rest part way.
+            var practised = eternia.progress.Progress.owned(player);
+            for (int i = 0; i < practised.size(); i++) run(server, "execute as " + who + " run skilltree mastery " + practised.get(i) + (i == 0 ? " 100" : " 52"));
             LOG.info("Eternia smoke: {}", eternia.progress.Packages.test(player));
             LOG.info("Eternia smoke: {}", eternia.progress.Awakened.test(server.overworld(), player.blockPosition()));
+            LOG.info("Eternia smoke: {}", eternia.mythic.MythicTest.test(player));
+            LOG.info("Eternia smoke: {}", eternia.progress.BuildTest.test(player));
+            LOG.info("Eternia smoke: {}", eternia.dragonkind.WingDamageTest.test(player));
+            LOG.info("Eternia smoke: {}", eternia.unique.UniqueTest.test(player));
             LOG.info("Eternia smoke: soul sanctum {}", eternia.progress.Sanctum.testOpen(player));
             // Legendary playtest powers: Ketsu's Break Strike punch on a fresh dummy, and Mahō's Quantum Rain.
             boolean wasSpectator = player.isSpectator(), wasCreative = player.isCreative();

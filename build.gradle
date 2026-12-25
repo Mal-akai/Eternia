@@ -7,6 +7,17 @@ group = 'eternia'
 def buildNumber = System.getenv('ETERNIA_BUILD')
 version = buildNumber ? "0.11.${buildNumber}" : '0.11.0'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+dependencies {
+    // Optional at run time: lets the sword poses work with Fresh Animations (see eternia.vfx.FreshPose). Never shipped.
+    compileOnly 'maven.modrinth:entity-model-features:3.3.17-neoforge-26.3'
+    compileOnly 'maven.modrinth:entitytexturefeatures:7.2.11-neoforge-26.3'
+}
 neoForge {
     version = '26.3.0.119'
     runs {
@@ -32,6 +43,9 @@ sourceSets.test.java {
     setSrcDirs([projectDir, 'src/test/java'])
     include 'TaoTest.java'
     include 'eternia/model/**'
+    include 'eternia/dragonkind/**'
+    include 'eternia/mythic/**'
+    include 'eternia/progress/**'
 }
 tasks.register('taoTest', JavaExec) {
     dependsOn testClasses
@@ -52,7 +66,31 @@ tasks.register('taoTest', JavaExec) {
 }
 tasks.register('modelTest') { dependsOn 'modelModelEngineTest', 'modelStrikeTest', 'modelMeshTest' }
 
-// Eternia's tests are runnable programs (taoTest, modelTest), not JUnit classes.
+tasks.register('flightTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'eternia.dragonkind.RollPathTest'
+    enableAssertions = true
+}
+
+tasks.register('mythicTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'eternia.mythic.StrainTest'
+    enableAssertions = true
+}
+tasks.named('check') { dependsOn 'mythicTest' }
+
+// Skill mastery rules and saving; runs as part of `check` (and so `build`).
+tasks.register('masteryTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'eternia.progress.MasteryTest'
+    enableAssertions = true
+}
+tasks.named('check') { dependsOn 'masteryTest' }
+
+// Eternia's tests are runnable programs (taoTest, modelTest, flightTest, mythicTest, masteryTest), not JUnit classes.
 tasks.named('test') { failOnNoDiscoveredTests = false }
 
 // Show every compile error, not just the first 100 (helps large ports).

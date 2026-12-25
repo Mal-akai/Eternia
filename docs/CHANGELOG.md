@@ -1,3 +1,14 @@
+# Fire and light Dragonkind sets redrawn, and big weapons held in both hands
+
+Author: Claude. Designs approved by GOD/Noxys (25 Dec 2026).
+
+- **New fire and light sets:** all nine weapons and the light, normal and heavy armour of both elements, as icons, held models and worn armour. The other four elements keep their old look for now.
+- **Armour with a shape:** normal armour has bone spikes and horns (light: a sun halo). Light armour is a hood, scarf, cape and one scaled shoulder. Heavy armour is layered plates with hanging shoulder guards, a skirt and a crest (light: a plume and sun rays).
+- **Weapons:** long, thin blades. The short sword is now a jian, and the scythe has a bent handle with a second grip.
+- **Scythe, greatsword and spear in both hands:** each has its own rest pose and swing (a sweep, an overhead cut and a thrust), with or without Fresh Animations. The off hand must be empty, otherwise the weapon is held in one hand as before. First person is unchanged.
+- **Only looks change:** damage, speed, reach and recipes are the same.
+- **Not looked at yet:** armour stands and mobs wearing the sets, sitting, crouching or flying in them, a player cape under the light set's cape, left-handed players, and two players together.
+
 # Reward fix: dying no longer reopens satchel claims
 
 Author: Claude.
@@ -5,6 +16,180 @@ Author: Claude.
 - Dying used to erase the record of claimed rewards, so a player could claim the daily satchel again the same day, lost their daily streak, and could be given a second Starter Satchel.
 - Claims and streaks now survive death. Those saved by older builds are carried over.
 - CI claims, dies and tries again on a real server, and fails if a second satchel is given.
+
+# Swordplay: turning arrows aside, ground stabs and wall slides
+
+Author: Claude. Asked for by GOD/Noxys (25 Dec 2026). Full rules: `docs/COMBAT_MECHANICS.md`.
+
+- **Turn arrows aside:** hold right-click with any sword. Projectiles from the front do nothing; blows, magic and explosions still hurt.
+- **Stab the ground:** hold C to drive the blade in and slow knockback.
+- **Slide down a wall:** hold C while falling beside a wall. The slower you end up, the less the fall hurts.
+- **The Codex guide page scrolls.** Its last entries were cut off below the edge.
+- **Everyone sees it:** the sword points into the ground or wall, in first and third person, with debris from the block.
+- **Hands on the sword:** each move poses the whole body. The guard holds the blade across the chest with the free palm behind it, the ground stab is a low lunge with both hands on the hilt, and the wall slide hangs from the blade with the feet and free hand braced on the wall. Left-handed players get the mirror image.
+- **Works with Fresh Animations:** that pack repaints the player's pose every frame, which had left the arms hanging while the sword turned. The sword poses are now laid over it. The mod that runs it (Entity Model Features) stays optional.
+- **Test:** the launch test takes real hits on raised swords, checks that shields, torches and food keep right-click, and checks the stabs beside real blocks.
+- **Provisional:** the key and all numbers.
+
+# Four Legendary abilities, and what Group Project and Terms and Conditions grow into
+
+Author: Claude. The four approved as Legendary by GOD/Noxys (25 Dec 2026), who asked for a company and a court and left the names to Claude.
+
+- **Creation can now roll four Legendaries,** the first in the game. A Unique changes a fight; a Legendary changes the whole place for everyone in it, you included.
+- **House Rules** (WARD): claim the land within 24 blocks of one real door.
+  - *Welcome Home*, *House Rules* (ban fire, flying, healing, shooting or digging), *Shoes Off* (all gear counts as plain iron), *Get Out* and *Because I Said So*.
+  - Every rule binds you too. If the front door breaks, the home is gone and you are stunned. Away from home you can do very little.
+- **Not Today** (ENDURE): delay a death, pass it on or hurry it along.
+  - *Not Today*, *Somebody Has To*, *Five More Minutes*, *Last Call* and *Everybody Lives*.
+  - A delayed death still lands after 15 seconds unless someone almost dead takes it, and each one costs a heart until you sleep.
+- **Local Forecast** (THUNDER): trade the weather overhead with the weather somewhere else.
+  - *Change of Plans*, *Direct Hit*, *Eye of the Storm*, *Snow Day* and *Act of God*.
+  - It only uses weather that is already there, it hits friends too, and a roof stops it. Act of God uses up the storm and doesn't break blocks.
+- **What Are the Odds** (BALANCE): move luck around.
+  - *Lucky Me*, *Jinx*, *Beginner's Luck*, *Double or Nothing* and *What Are the Odds?*
+  - The luck you take is followed by as much bad luck. Luck can't be saved.
+- **Group Project evolves into Me, Incorporated.** *Now Hiring* makes five bodies. *Hostile Takeover* buys out a beaten foe, which fights for you for wages in health. Being split slows your skills half as much.
+- **Terms and Conditions evolves into See You in Court.** *Court Is in Session* stops every blow nearby for 10 seconds. *Verdict* makes a foe pay back the wounds it gave you.
+- **The four Legendaries evolve to Mythic** as Territory, Death, Weather and Probability Lordship. Their two evolved skills each are simple attacks for now.
+- **Trying one:** `/eternia_ability power_house_rules 100` (or `power_not_today`, `power_local_forecast`, `power_what_are_the_odds`), then `/eternia_ability evolve` for the next form. Operators only; it replaces your current ability.
+- **CI checks:** the client launch test runs 41 more checks, then plays five scenes live for screenshots.
+- **Not tested yet:** two real players using Beginner's Luck, someone else's home or a contract together.
+- **PROVISIONAL:** every name and number, and the icons, which borrow existing glyphs.
+
+# Enchantments you can see
+
+Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): use the ability visuals so enchantments feel real.
+
+- **Held items show their enchantments**, in first and third person, on players, creatures and armour stands. Small glowing pixels grow from the item's own outline, so any sword, bow, tool or modded weapon works without new art. An item shows its two most striking enchantments.
+- **Hits show what the enchantment did:** flames for Fire Aspect, a pillar of light for Smite (undead only), rings of air for Knockback, a gravity well for a Density smash, and so on.
+- **Arrows, tridents and fishing hooks leave a trail** for enchantments such as Flame, Punch, Infinity and Channeling.
+- **Armour answers only when it works:** Fire Protection flares in fire, Blast Protection against explosions, Thorns raises spikes when it strikes back, Feather Falling pushes out air on a hard landing.
+- **Also shown:** Looting, Fortune, Silk Touch, Mending, Lunge, Sweeping Edge, Riptide, Frost Walker, Depth Strider, Soul Speed, Swift Sneak, Respiration, Aqua Affinity and Luck of the Sea.
+- **Colours come from the elements** in `docs/EFFECT_RULES.md`. Looks are data: `eternia/registry/enchantment_visuals.json`. Enchantments from other mods get a look from their name.
+- **Visual only:** no damage, drop or balance changes.
+- **Turning it down:** the Particles video setting halves the held effects on Decreased and hides them on Minimal.
+- **Fixed for abilities too:** rendered effects now fade out as transparency. Since Minecraft 26.3 they turned black as they faded.
+- **PROVISIONAL:** which element and motion each enchantment has is Claude's choice.
+
+# Four Unique abilities with rules of their own: Heavyweight, Lights Out, Group Project, Terms and Conditions
+
+Author: Claude. Asked for and rated Unique by GOD/Noxys (24 Dec 2026).
+
+- **Creation can now roll PULL, HIDE, SPLIT and BIND.** Each has one ability of five skills. An older character with one of these Words gets the new ability and keeps every old skill they had opened.
+- **Heavyweight** (PULL) moves weight; it never makes or saves it.
+  - *Take a Load Off* floats a creature while you carry its weight. *Put That Down* drops the heaviest nearby thing's weight on a target. *Not Moving* borrows weight from the ground. *Wrong Way Down* makes a wall or ceiling your floor. *Everybody Down* pins up to four foes, and you.
+  - Press the same key again to let go. Hold too long and it drops on you.
+- **Lights Out** (HIDE) uses darkness that is already there.
+  - *Lights Out* covers lamps without changing the blocks. *Where Was I?* makes a creature forget you. *Nobody Saw That* hides an ally, chest or door until light reaches it. *Tag Along* rides unseen in a creature's shadow. *Not My Shadow* leaves a decoy.
+  - Stronger in real darkness only. Bright light dazzles you after your patch lifts, and light attacks end hiding.
+- **Group Project** (SPLIT) is one person in two bodies, or three from level 50.
+  - *Split Up*, *Tag, You're It*, *Take One for the Team*, *Pile On* and *Pull Yourself Together*.
+  - Health and strength are divided, never added. A body that dies takes its share of your health until you sleep. If the body you are in dies, you go on in another. Gear on the other bodies is a picture and never drops.
+- **Terms and Conditions** (BIND) makes deals that bind both sides. Attacking you is a signature.
+  - *Shake On It* (truce), *Fine Print* (ban running, shooting or healing), *Partners*, *Just You and Me* (duel) and *Breach of Contract*. Sneak and press to change the ban or the punishment.
+  - Breaking your own deal costs double and silences your contracts for 30 seconds.
+- **A skill that can't work says why and costs nothing.**
+- **Trying one:** operators can use `/eternia_ability power_heavyweight 100` (or `power_lights_out`, `power_group_project`, `power_terms_and_conditions`; any ability id works). It replaces your current ability.
+- **CI checks:** the client launch test runs 37 checks on the four, then plays them live for screenshots. The data check makes sure every skill marked as code has code.
+- **Not in yet:** the camera stays upright on walls, only creatures (not players) can carry you in their shadow, and Group Project and Terms and Conditions have no evolved form until GOD/Noxys names them.
+- **PROVISIONAL:** every number, the evolved skills of the other two, and the icons, which borrow existing glyphs.
+
+# Real abilities: 59 of them, with batteries and weaknesses
+
+Author: Claude. Rules, terms and the ability list approved by GOD/Noxys (24 Dec 2026).
+
+- **Creation rolls abilities, not skills.** The 184 small packages of 61 Words (Ignition, Fire Projection, Thermal Protection...) became the skills of 61 abilities (Fire Generation...). A soul is born with one skill.
+- **Abilities have levels, 1 to 100,** gained by using their skills. New skills open at levels 10, 25, 50 and 75, which take the same 25, 100, 250 and 500 casts as before; level 100 takes 1,000.
+- **Evolving at level 100:** an Evolve button on the Skills page. Emission becomes Generation and Control becomes Manipulation; Generation becomes **Embodiment**, Manipulation **Lordship** and a living battery **Vessel** (names chosen by GOD/Noxys).
+  - You keep every skill, each skill is a quarter stronger, and the level starts again at 1. Each form opens two new skills, at levels 10 and 50 (160 new skills in all).
+  - Embodiment, Lordship and Vessel add one passive from the Word, without naming it: fire stops burning you, falls stop hurting, and so on.
+- **16 powers are skills, not abilities** (GOD/Noxys): Healing, Predator Instinct, Danger Detection, Weakness Inducement and the other healing, sense, body, mind and curse powers. Creation no longer rolls them and they never evolve. A character born with one keeps it. Their skills are now taught by abilities they fit, at levels 10 to 75: Water Manipulation can learn Mending Touch, Sound Control can learn echolocation. One skill may come from several abilities.
+- **Two new abilities suggested by GOD/Noxys:** Flesh Control (Epic) and Bio-Organic Manipulation (Unique), with healing among their skills.
+- **12 more abilities with new skills**, so ten Words offer two or three: Fire, Ice, Light, Water, Earth, Heat and Force-Field Manipulation, Heat and Electricity Generation, Electric Capacitor, Flower Control and Echolocation.
+- **The terms are ranks:** Emission and Control are the lesser forms (Rare and Epic), living batteries sit in the middle (Epic and Unique), and Generation and Manipulation start at Unique.
+- **The power rule:** nobody makes and stores the same thing. A battery never fills from its own skills.
+- **Batteries** hold up to 100 energy, shown in a meter on the right.
+  - They fill from matching hits (which then hurt a quarter less) and, for some, from the world: sun, heat, lightning.
+  - One skill spends 25 at most, for up to double power. An empty battery hits at 60%.
+  - Energy leaks away in about five minutes, a long sleep empties it, and changing ability loses it.
+  - A teammate who emits or generates a matching energy can add 15 by looking at you while casting in a fight. Fire can't fill an ice battery.
+- **Energy Absorption differs from soul to soul:** three compatible energies, taken from hits and from the surroundings. They sit either in three tanks of 50, which keep their element, or in one mixed tank of 100, which has none.
+- **Weaknesses are real:** each ability is weaker in some place or against some target (60% power, and a place also doubles the recharge), or has a small price. Some are stronger near a source (150%). The creation screen and Skills page list them from the rules themselves (`eternia.progress.Builds`).
+- **Characters made before this** keep every skill they had unlocked, and their mastery, and now have the whole ability.
+- **CI checks:** the client launch test runs 38 battery, weakness and evolution checks; `tools/validate_word_abilities.py` checks the list.
+- **PROVISIONAL:** all these numbers, the rarities, the order skills open in, the descriptions and all new skills and passives.
+
+# Mythic ability engine: Déjà Vu, Personal Space and BULLSHIT
+
+Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
+
+- **Mythic tier only.** Every other rarity keeps its own costs. A Mythic ability uses no Mana, Tao or Stamina.
+- **Charges and strain:**
+  - Four charges. A night's sleep refills them and clears strain. A minute of sitting still eases strain by 1d4.
+  - Each use adds strain (0 to 10), then rolls a d20 against it: 5% backlash at 0-2, 15% at 3-4, 25% at 5-6, 40% at 7-8, 60% at 9, 100% at 10. Backlash takes 3 strain off.
+  - **Overclocking:** each missing charge costs 1d6 health and 2 more strain, and always malfunctions.
+  - The meter sits on the right of the screen and survives death and logging out.
+- **Malfunctions:** a table of 20 each for Time, Space and Reality, from the D&D sheets. 19 gives a charge back with a catch; 20 gives two charges back and clears the strain.
+- **Ranks I to V** come from use (10, 25, 60 and 120 uses). Advanced skills unlock at Rank III and IV; the Skills page shows them locked until then.
+- **D&D reactions** (Déjà Vu, Personal Space, Wrong Neighbourhood, Calling Bullshit, Plot Armour) are *readied*: press the key and they wait up to 10 seconds. They cost charges only if they trigger.
+- **Déjà Vu** (Time): Déjà Vu, Do That Again, Give Me a Second, Undo (Rank III). You notice when a creature starts hunting you.
+- **Personal Space** (Space): Personal Space, Physics Is Optional, Get Over Here, My Own Little World (a saved pocket dimension), Quick Getaway, Wrong Neighbourhood (Rank III). You see exact distances and sense hollow walls.
+- **BULLSHIT** (Reality): Calling Bullshit, Trust Me Bro, Plot Armour, Actually... (Rank III), Manifestation (Rank IV). Invisible creatures nearby can't fool you.
+- **Rolling one:** character creation now rolls the rarity first, with GOD/Noxys's odds, then an ability of that rarity. The hidden Word follows the ability.
+  - Common 1%, Rare 10%, Epic 25%, Unique 35%, Legendary 15%, Mythic 5%, Transcendent 1%. These add up to 92, so Unique takes the other 8 for now.
+  - No Common, Legendary or Transcendent ability exists to roll yet. Those rolls give Unique instead, so today it is Unique 60%, Epic 25%, Rare 10%, Mythic 5%.
+  - The 128 catalog packages that had no rarity are now draft **Unique**.
+  - The offer shows the whole rarity ladder with the rolled one marked, without percentages.
+  - A Mythic roll replaces the usual ability package. The roll is saved, so logging out never rolls again.
+- **Granting one:** operators can use `/eternia_mythic grant deja_vu|personal_space|bullshit [player]`. A granted Mythic sits beside the birth ability. `/eternia_mythic` also has `status`, `charges`, `strain`, `rank`, `malfunction` and `revoke` for testing.
+- **CI checks:** `mythicTest` checks the charge, strain and rank arithmetic. The client launch test plays every skill and all 60 malfunctions with fixed dice, and fails the build if one goes wrong.
+- **PROVISIONAL BALANCE:** distances, durations, damage, rank thresholds and the whole of Manifestation (the sheets have no numbers for it).
+- **Needs art:** the skill icons borrow existing glyphs, and malfunctions that change how you look (chicken, 2D body, a wandering nose or mouth) use size, sounds and particles for now.
+
+# Skill mastery: skills level up to 100 with use; humans level them twice as fast
+
+Author: Claude. Direction from GOD/Noxys (23 and 24 Dec 2026). Modelled on the idea of Tensura's skill proficiency; no Tensura code or assets.
+
+- **Every skill you cast from a key levels up**, from 1 to 100, for every race. Slow skills gain more per use, and a use in a real fight counts half again.
+- **Every level:** +0.25% damage, healing and effect duration, and 0.15% faster recharge.
+- **Milestones bring big buffs:**
+  - Level 1: 5% stronger
+  - Level 10: 5% faster recharge
+  - Level 25: 5% stronger, 10% cheaper
+  - Level 50: 10% stronger, 5% faster recharge
+  - Level 75: 5% faster recharge, 10% cheaper
+  - Level 100: 15% stronger, and the skill is mastered
+- **At level 100, in total:** 60% stronger, 30% faster recharge, 20% cheaper.
+- **Skills almost never evolve;** abilities do. The first that does is **Fire Bolt**: at level 100 it becomes **Fireball**, then **Great Ball of Fire**, then **Incineration Beam** (the last two names are drafts). Each takes over the old skill's key, starts again from level 0, and hits harder from its first use than the mastered skill before it. It waits until your maximum Mana can pay for it. No scroll teaches the evolved ones. More chains are data: `eternia/registry/evolved_skills.json`.
+- New data target `line`: everything along the line of sight.
+- **Humans** level skills twice as fast, and unlock the skills of their ability package twice as fast.
+- **Where to see it:** Codex > Skills shows a bar on every practised skill, and its level, current buff, next milestone and current cost.
+- Mastery is saved in the soul journal, so it survives death and restarts. An administrator progression reset clears it.
+- **Not included:** casting time (every skill is instant, so there is none to shorten); Word powers used with the Word key, which grow by comprehension; operator playtest profiles.
+- Testing in game (operators): `/skilltree mastery <skill> <0-100>`.
+- PROVISIONAL BALANCE: every number, and which few skills evolve, is a first playtest value.
+
+# Dragonkind wing sets have tails
+
+Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
+
+- **All twelve craftable wing sets now come with a tail,** fixed to the wings' spine by a bone plate, so a set reads as a dragon's body rather than a pair of wings.
+- **Coloured from each set's own wings,** with six shapes of tail tip shared between the twelve.
+- **It moves with you:** it hangs and sways while you stand, streams out behind in flight, bends into turns, drops when you brake in the air and curls around you when the wings wrap.
+- **Half-dragons in a set** show the set's wings and tail instead of their own. Their horns and scales stay.
+- Looks only: no change to stats, recipes or abilities.
+- Original textures (`tools/generate_wing_tails.py`). Run it again after repainting the wings and the tails follow.
+
+# Half-dragon looks: horns, wings, tail and scales
+
+Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
+
+- **Dragon players now look like it.** They have horns that sweep back from the brow, wings, a tail with spines and a blade, and patches of scales on the cheekbones, shoulders, spine, forearms and shins. The scales also show on the first-person hand.
+- **Wings:** folded down the back like a cloak until Dragon Wings unfolds them. They beat in flight and trail at the tips. A worn elytra replaces the wings. A worn Dragonkind wing item replaces the wings and the tail.
+- **Twelve colourings,** one for each Tao affinity, chosen by the player's Word. Fire is the default.
+- Capes are hidden on half-dragons, because they would hang through the wings.
+- Original model and textures (`tools/generate_half_dragon.py`), drawn to `docs/ART_STYLE.md`.
+- PROVISIONAL: how much shows all the time.
 
 # Shields that block
 

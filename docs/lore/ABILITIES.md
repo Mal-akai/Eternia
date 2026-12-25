@@ -48,6 +48,8 @@ Mythic abilities are powerful, and their drawbacks match. GOD/Noxys's three exam
 
 The D&D versions are balanced around 5.5e class features. In the mod we control the scaling directly.
 
+*In the mod: `eternia.mythic` runs all three (see the changelog entry "Mythic ability engine"). Distances, durations and rank thresholds there are provisional.*
+
 ### Zero: Déjà Vu (Time, Existence, Systemus)
 - **Sub-skills:**
   - *Déjà Vu:* anticipate an attack and change its outcome.
@@ -79,5 +81,51 @@ The D&D versions are balanced around 5.5e class features. In the mod we control 
 - **Limitations:** cannot create genuine souls, and cannot rewrite history.
 - **Downsides:** malfunctions, unintended interpretations, and mental strain from overuse.
 
+## Builds (GOD/Noxys, 24 Dec 2026)
+An ability's last word says what it does and how high it stands. Which build is best depends on playstyle.
+
+| Rank | Making | Controlling | Storing |
+| --- | --- | --- | --- |
+| Lower (Rare, Epic) | **Emission** | **Control** | |
+| Middle (Epic, Unique) | | | **Living battery** |
+| Higher (Unique) | **Generation** | **Manipulation** | |
+| Evolved (Legendary) | **Embodiment** | **Lordship** | **Vessel** |
+
+*The exact rarities in brackets are provisional.* Examples: Jinrui generated light, Julius manipulated time, and Ketsu was a physical battery.
+
+**Nobody makes and stores the same thing.** That would be endless power, saved up in downtime for one attack. A generator may fill a teammate's battery only if the energies are compatible: fire can't fill an ice battery.
+
+**Levels and evolving.** Abilities go from level 1 to 100 and open new skills at milestones. At 100 an ability can evolve one rank up, closer to its Word. It stays the same ability: its skills remain, its level starts again, and an Embodiment, Lordship or Vessel gains one passive from the Word. Making and storing stay apart at every rank.
+
+**Energy Absorption** takes in the ambient energies a soul is compatible with. Some souls keep different energies apart; others have one tank where they mix. The same ability can behave differently in two people.
+
+Healing, senses, body powers and curses are skills, not abilities: nobody is born with one from the creation roll, and they stop at level 100. Only abilities evolve; a rare skill may be an exception, but none is yet. The same skill can come from several abilities: healing, for example, from Flesh Control or Bio-Organic Manipulation. Some Words offer several abilities and others only one. The list is `word_abilities.json`.
+
+### Unique abilities with rules of their own
+Rated Unique by GOD/Noxys (24 Dec 2026). The code is `eternia.unique`; the numbers are provisional.
+
+| Ability | Word | Its one rule | Its price |
+| --- | --- | --- | --- |
+| **Heavyweight** | PULL | Weight can only be moved, never made or saved. | You feel every weight you hold, and it drops on you if you never let go. |
+| **Lights Out** | HIDE | Strength follows the real darkness around you; darkness you spread doesn't count. | Bright light dazzles and hurts you afterwards. |
+| **Group Project** | SPLIT | Bodies share one person's health and strength. | Slower recharge, and a dead body's share is gone until you sleep. |
+| **Terms and Conditions** | BIND | Nothing works on anyone who hasn't agreed, and every term binds you too. | Breaking your own deal costs double and silences you. |
+
+They evolve to Legendary as Weight Lordship, Darkness Lordship, **Me, Incorporated** and **See You in Court**. GOD/Noxys asked for a company and a court; the names are Claude's.
+
+### Legendary abilities
+Approved by GOD/Noxys (25 Dec 2026). The numbers are provisional.
+
+| Ability | Word | Its one rule | Its price |
+| --- | --- | --- | --- |
+| **House Rules** | WARD | One claimed place obeys you, and its rules bind you too. | Weak away from home, and a broken front door ends the claim and stuns you. |
+| **Not Today** | ENDURE | Death can be delayed, passed on or hurried, never removed. | Each delayed death costs a heart until you sleep, and it still lands if nobody takes it. |
+| **Local Forecast** | THUNDER | Weather is moved from somewhere else, never made. | Useless under a roof or a clear sky, and it hits friends too. |
+| **What Are the Odds** | BALANCE | Luck is taken from one and given to another; the total never changes. | Good luck is followed by as much bad luck. |
+
+They evolve to Mythic as Territory, Death, Weather and Probability Lordship.
+
 ## Character creation
 A soul sees **three abilities in total**: one offer, then up to two rerolls, each showing one new ability. Each offer shows the ability's name and rarity.
+
+The rarity is rolled first (GOD/Noxys, 24 Dec 2026): Common 1%, Rare 10%, Epic 25%, Unique 35%, Legendary 15%, Mythic 5%, Transcendent ("divine") 1%. Low rarities stay on the list so a roll looks better by comparison; Unique is really the most common. *These add up to 92; the mod gives the other 8 to Unique until told otherwise.*

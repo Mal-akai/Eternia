@@ -1,0 +1,40 @@
+package eternia.race;
+
+import java.util.function.Supplier;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+/**
+ * What other players see of a half-dragon: the Tao affinity that colours their wings, tail and scales, and whether
+ * their wings are unfolded. Race and skills live on the server, so this small summary is sent to every client that can
+ * see the player. It is worked out again from the player's saved data, so it is never saved itself.
+ */
+public record DragonLook(String affinity, boolean open) {
+    public static final DragonLook NONE = new DragonLook("", false);
+    private static final StreamCodec<RegistryFriendlyByteBuf, DragonLook> CODEC = StreamCodec.composite(
+        ByteBufCodecs.STRING_UTF8, DragonLook::affinity, ByteBufCodecs.BOOL, DragonLook::open, DragonLook::new);
+
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "eternia");
+    public static final Supplier<AttachmentType<DragonLook>> TYPE = ATTACHMENTS.register("dragon_look",
+        () -> AttachmentType.builder(() -> NONE).sync(CODEC).build());
+
+    public static void register(IEventBus bus) { ATTACHMENTS.register(bus); }
+
+    public boolean dragon() { return !affinity.isEmpty(); }
+
+    /** Brings the shown look up to date; sends it only when something changed. */
+    static void update(ServerPlayer p, boolean dragon) {
+        DragonLook now = NONE;
+        if (dragon) {
+            var a = eternia.dragonkind.TaoAffinity.of(p);
+            now = new DragonLook((a == null ? eternia.dragonkind.TaoAffinity.FIRE : a).key(), Physiology.wings(p));
+        }
+        if (!now.equals(p.getData(TYPE))) p.setData(TYPE, now);
+    }
+}

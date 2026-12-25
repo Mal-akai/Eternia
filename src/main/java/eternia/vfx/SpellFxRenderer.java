@@ -544,12 +544,9 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
 
     static float ease(float x) { return 1f - (1f - x) * (1f - x) * (1f - x); }
 
-    /** Additive blending ignores alpha, so fading scales the colour itself. */
+    /** Fading is transparency. (Minecraft 26.3 draws "eyes" with normal blending; darkening the colour instead made fades turn black.) */
     static int argb(int rgb, float a) {
-        a = Math.max(0, Math.min(1, a));
-        if (soft) return ((int) (a * 255) << 24) | (rgb & 0xffffff);
-        int r = (int) (((rgb >> 16) & 255) * a), g = (int) (((rgb >> 8) & 255) * a), b = (int) ((rgb & 255) * a);
-        return 0xff000000 | (r << 16) | (g << 8) | b;
+        return (int) (Math.max(0, Math.min(1, a)) * 255) << 24 | rgb & 0xffffff;
     }
 
     static void v(VertexConsumer b, PoseStack.Pose p, float x, float y, float z, float u, float w, int c) {

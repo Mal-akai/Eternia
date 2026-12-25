@@ -22,13 +22,17 @@ public final class Eternia {
         eternia.world.Exposure.register();
         eternia.world.Wildlife.register();
         eternia.combat.Legendary.register();
+        eternia.combat.Swordplay.register(bus);
         eternia.world.Wind.register();
+        eternia.vfx.EnchantVisuals.register();
         eternia.sites.Sites.register(bus);
         eternia.rewards.Rewards.register(bus);
         eternia.hunt.Hunts.register(bus);
+        eternia.race.DragonLook.register(bus);
         eternia.race.Physiology.register();
         eternia.artisans.Daps.install();
         eternia.dev.Smoke.install();
+        if (Boolean.getBoolean("eternia.swordshots")) eternia.dev.SwordShots.install();
         eternia.dev.LegendaryProfiles.install();
         NeoForge.EVENT_BUS.addListener(eternia.artisans.Pathways::register);
         NeoForge.EVENT_BUS.addListener(eternia.item.ItemEssence::commands);

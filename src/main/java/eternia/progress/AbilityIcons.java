@@ -11,6 +11,7 @@ final class AbilityIcons {
     private static final int COLS = 8, TILE = 16, WIDTH = 128, HEIGHT = 1664;
     /** id=tile pairs, parsed once (a single huge Map.ofEntries made javac take minutes). */
     private static final String TILE_TABLE =
+        "spell_fireball=134 spell_great_ball_of_fire=135 spell_incineration_beam=136 " +   // borrowed fire icons until they have their own
         "dash=0 ground_slam=1 iron_skin=2 ember_dart=3 frost_guard=4 tao_pulse=5 second_wind=6 technique_driving_blow=7 technique_shoulder_drive=8 technique_sweeping_step=9 technique_falling_form=10 technique_measured_feint=11 " +
         "spell_flowbind=12 spell_shard_rise=13 spell_wind_shear=14 spell_rime_pin=15 spell_arc_needle=16 spell_bitter_dart=17 spell_shadow_press=18 spell_dawn_mend=19 technique_backstep=20 technique_edge_alignment=21 technique_low_sweep=22 spell_current_step=23 " +
         "spell_stone_brace=24 spell_soft_landing=25 spell_antidote_veil=26 spell_quench=27 spell_lumen_mark=28 PUSH=29 PULL=30 LIFT=31 SEVER=32 HASTEN=33 GATHER=34 BIND=35 " +
@@ -106,6 +107,29 @@ final class AbilityIcons {
             int eq = pair.indexOf('=');
             TILES.put(pair.substring(0, eq), Integer.parseInt(pair.substring(eq + 1)));
         }
+    }
+
+    /** PLACEHOLDER art: the Mythic skills borrow existing glyphs until they have their own (one per skill, for Aristotle). */
+    static {
+        String borrowed = "deja_vu_deja_vu=SENSE deja_vu_do_that_again=ECHO deja_vu_give_me_a_second=HASTEN deja_vu_undo=RESTORE "
+            + "personal_space_personal_space=PUSH personal_space_physics_is_optional=dash personal_space_get_over_here=PULL personal_space_my_own_little_world=GATHER "
+            + "personal_space_quick_getaway=universal_quickfoot personal_space_wrong_neighbourhood=REFLECT "
+            + "bullshit_calling_bullshit=DISRUPT bullshit_trust_me_bro=RESONATE bullshit_plot_armour=GUARD bullshit_actually=WEAKEN bullshit_manifestation=SHAPE";
+        for (String pair : borrowed.split(" ")) { int eq = pair.indexOf('='); TILES.put("mythic_" + pair.substring(0, eq), TILES.get(pair.substring(eq + 1))); }
+    }
+
+    /** PLACEHOLDER art too: the Unique abilities with rules of their own. */
+    static {
+        String borrowed = "heavyweight_1=LIFT heavyweight_2=PULL heavyweight_3=ENDURE heavyweight_4=PIVOT heavyweight_5=GATHER "
+            + "lights_out_1=SILENCE lights_out_2=DISRUPT lights_out_3=HIDE lights_out_4=dash lights_out_5=REFLECT "
+            + "group_project_1=SPLIT group_project_2=ECHO group_project_3=GUARD group_project_4=SEVER group_project_5=RESTORE "
+            + "terms_and_conditions_1=BIND terms_and_conditions_2=SEAL terms_and_conditions_3=BALANCE terms_and_conditions_4=FOCUS terms_and_conditions_5=RELEASE "
+            + "group_project_form1_1=GATHER group_project_form1_2=LURE terms_and_conditions_form1_1=SILENCE terms_and_conditions_form1_2=SEVER "
+            + "house_rules_1=SHELTER house_rules_2=WARD house_rules_3=WEAKEN house_rules_4=PUSH house_rules_5=SEAL "
+            + "not_today_1=ENDURE not_today_2=RELEASE not_today_3=RESTORE not_today_4=CORRODE not_today_5=GUARD "
+            + "local_forecast_1=PIVOT local_forecast_2=GUIDE local_forecast_3=EXHALE local_forecast_4=FREEZE local_forecast_5=DISPERSE "
+            + "what_are_the_odds_1=FOCUS what_are_the_odds_2=DISRUPT what_are_the_odds_3=NOURISH what_are_the_odds_4=SPLIT what_are_the_odds_5=BALANCE";
+        for (String pair : borrowed.split(" ")) { int eq = pair.indexOf('='); TILES.put("power_" + pair.substring(0, eq), TILES.get(pair.substring(eq + 1))); }
     }
 
     private AbilityIcons() {}
