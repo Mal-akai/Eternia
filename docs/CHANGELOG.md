@@ -1,3 +1,19 @@
+# Wild dragons in every home, and dens that fight back
+
+Author: Claude. Chosen by GOD/Noxys (25 Dec 2026). Details, homes and all 24 lair actions: `docs/WILD_DRAGONS.md`.
+
+- **All twelve elements live in the wild,** each only in its own home: water dragons over the open sea, ice dragons in the snow, fire dragons in badlands, deserts and the Nether, and so on. Lightning and Thunder only come in rain. Before, only six elements appeared, anywhere on the surface.
+- **They are rare.** About one per 45 minutes of play instead of one every 6, never within 500 blocks of world spawn or 400 blocks of another dragon.
+- **Older dragons live further out.** Younglings near the start, Titans only beyond 4,000 blocks. One in four Prime or older dragons brings a mate.
+- **You hear them arrive,** and from which way.
+- **Every wild dragon makes a lair** near where it lands: a dug den, a nest where it can't dig, or a reef it raises from the sea.
+- **Lair actions:** fight a Prime or older dragon in its den and the den attacks too, every 6 seconds. Two actions per element, each with a warning that says how to dodge.
+- **At home it is more legendary:** one more Legendary Resistance and Legendary Action.
+- **Fire dragons no longer burn, and water dragons no longer drown.**
+- **Commands:** `/dragonkind wild [species]` and `/dragonkind lair <dragon>`.
+- **Test:** the server launch test runs all 24 lair actions against a foe who stands still and one who dodges.
+- **Provisional:** every number, the homes and the names.
+
 # Dragon bodies: four builds, and a home for every element
 
 Author: Claude. Asked for by GOD/Noxys (25 Dec 2026). Details: `docs/art/DRAGON_MODELS.md`.

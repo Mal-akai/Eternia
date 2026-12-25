@@ -157,9 +157,12 @@ final class Lair {
             for (LivingEntity v : intruders(w, d)) {
                 stood.put(v.getUUID(), v.position());
                 if (move.radius > 0 && marks.size() < 8) marks.add(ground(v));
-                if (v instanceof ServerPlayer p) p.sendSystemMessage(WingPresentation.tint(Component.literal(move.title + ": " + move.hint), d.art()), true);
+                hint(v);
             }
             w.playSound(null, d.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 2.5f, 1.2f);
+        }
+        private void hint(LivingEntity v) {
+            if (v instanceof ServerPlayer p) p.sendSystemMessage(WingPresentation.tint(Component.literal(move.title + ": " + move.hint), d.art()), true);
         }
         private Vec3 ground(LivingEntity v) {
             Vec3 from = v.position().add(0, .1, 0);
@@ -174,6 +177,8 @@ final class Lair {
             if (time < warning) {
                 if (move.shape == Shape.MEND && d.getHealth() < health - .01f) { broken = true; w.playSound(null, d.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 2f, .8f); return false; }
                 if (time % 4 == 1) warn();
+                // Said again, because other notices use the same line.
+                if (time % 10 == 0) for (UUID id : stood.keySet()) if (w.getEntity(id) instanceof LivingEntity v) hint(v);
                 return true;
             }
             if (time == warning) land();
