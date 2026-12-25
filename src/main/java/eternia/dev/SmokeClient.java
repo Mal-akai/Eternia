@@ -231,7 +231,26 @@ public final class SmokeClient {
             case 104 -> { log(mc, "55-lights-out-after"); op(mc, "summon minecraft:husk 0.5 250 4.5"); }
             case 105 -> { press(mc, "power_lights_out_5"); op(mc, "tp @s 2.5 250 -7.5 30 10"); }
             case 106 -> { tell(mc, "decoy"); log(mc, "56-lights-out-decoy"); }
-            case 107 -> { op(mc, "kill @e[type=!player,distance=..20]"); op(mc, "fill -8 249 -12 8 258 12 minecraft:air"); op(mc, "gamemode spectator"); overworld(mc); LOG.info("Eternia UI step done"); }
+            case 107 -> { op(mc, "kill @e[type=!player,distance=..20]"); op(mc, "fill -8 249 -12 8 258 12 minecraft:air"); op(mc, "fill -16 249 -30 16 249 30 minecraft:stone_bricks"); op(mc, "gamemode survival"); op(mc, "weather clear"); op(mc, "effect clear @s"); op(mc, "effect give @s minecraft:resistance 90 4 true"); op(mc, "effect give @s minecraft:night_vision 90 0 true");
+                op(mc, "tp @s 0.5 250 -8.5 0 15"); op(mc, "eternia_ability power_group_project 100"); op(mc, "eternia_ability evolve"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); }
+            // The evolved Uniques and the Legendary abilities, on an open platform.
+            case 108 -> press(mc, "power_group_project_form1_1");
+            case 109 -> log(mc, "57-incorporated-five-bodies");
+            case 110 -> { press(mc, "power_group_project_5"); op(mc, "eternia_ability power_house_rules 100"); op(mc, "setblock 0 250 -5 minecraft:oak_door[half=lower,facing=south]"); op(mc, "setblock 0 251 -5 minecraft:oak_door[half=upper,facing=south]"); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); }
+            case 111 -> { press(mc, "power_house_rules_1"); op(mc, "summon minecraft:husk 0.5 250 2.5"); op(mc, "tp @s 0.5 250 16.5 0 5"); }
+            case 112 -> { tell(mc, "home"); log(mc, "58-house-rules-border"); }
+            // Creative from here: the big skills cost more Mana than a new character has.
+            case 113 -> { op(mc, "setblock 0 251 -5 minecraft:air"); op(mc, "setblock 0 250 -5 minecraft:air"); op(mc, "kill @e[type=!player,distance=..60]"); op(mc, "gamemode creative"); op(mc, "tp @s 0.5 250 -8.5 0 15"); op(mc, "eternia_ability power_what_are_the_odds 100"); }
+            case 114 -> { op(mc, "effect clear @s"); for (int x = -4; x <= 4; x += 2) op(mc, "summon minecraft:vindicator " + x + ".5 250 -2.5 {NoAI:1b}"); }
+            case 115 -> press(mc, "power_what_are_the_odds_5");
+            case 116 -> { tell(mc, "rolls"); log(mc, "59-odds-everyone-rolls"); }
+            case 117 -> { op(mc, "kill @e[type=!player,distance=..60]"); op(mc, "eternia_ability power_local_forecast 100"); op(mc, "weather thunder"); }
+            case 118 -> { for (int z = 0; z <= 16; z += 4) op(mc, "summon minecraft:vindicator " + (z % 8 - 2) + ".5 250 " + z + ".5 {NoAI:1b}"); }
+            case 119 -> press(mc, "power_local_forecast_5");
+            case 120 -> { tell(mc, "storm"); log(mc, "60-forecast-act-of-god"); }
+            case 121 -> { op(mc, "kill @e[type=!player,distance=..80]"); op(mc, "eternia_ability power_not_today 100"); op(mc, "summon minecraft:vindicator 0.5 250 -3.5 {NoAI:1b,Health:3f,NeoForgeData:{eternia_awakened:-1}}"); }
+            case 122 -> { tell(mc, "near death"); log(mc, "61-not-today-near-death"); }
+            case 123 -> { op(mc, "kill @e[type=!player,distance=..80]"); op(mc, "weather clear"); op(mc, "fill -16 249 -30 16 249 30 minecraft:air"); op(mc, "gamemode spectator"); overworld(mc); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }

@@ -123,7 +123,12 @@ final class AbilityIcons {
         String borrowed = "heavyweight_1=LIFT heavyweight_2=PULL heavyweight_3=ENDURE heavyweight_4=PIVOT heavyweight_5=GATHER "
             + "lights_out_1=SILENCE lights_out_2=DISRUPT lights_out_3=HIDE lights_out_4=dash lights_out_5=REFLECT "
             + "group_project_1=SPLIT group_project_2=ECHO group_project_3=GUARD group_project_4=SEVER group_project_5=RESTORE "
-            + "terms_and_conditions_1=BIND terms_and_conditions_2=SEAL terms_and_conditions_3=BALANCE terms_and_conditions_4=FOCUS terms_and_conditions_5=RELEASE";
+            + "terms_and_conditions_1=BIND terms_and_conditions_2=SEAL terms_and_conditions_3=BALANCE terms_and_conditions_4=FOCUS terms_and_conditions_5=RELEASE "
+            + "group_project_form1_1=GATHER group_project_form1_2=LURE terms_and_conditions_form1_1=SILENCE terms_and_conditions_form1_2=SEVER "
+            + "house_rules_1=SHELTER house_rules_2=WARD house_rules_3=WEAKEN house_rules_4=PUSH house_rules_5=SEAL "
+            + "not_today_1=ENDURE not_today_2=RELEASE not_today_3=RESTORE not_today_4=CORRODE not_today_5=GUARD "
+            + "local_forecast_1=PIVOT local_forecast_2=GUIDE local_forecast_3=EXHALE local_forecast_4=FREEZE local_forecast_5=DISPERSE "
+            + "what_are_the_odds_1=FOCUS what_are_the_odds_2=DISRUPT what_are_the_odds_3=NOURISH what_are_the_odds_4=SPLIT what_are_the_odds_5=BALANCE";
         for (String pair : borrowed.split(" ")) { int eq = pair.indexOf('='); TILES.put("power_" + pair.substring(0, eq), TILES.get(pair.substring(eq + 1))); }
     }
 

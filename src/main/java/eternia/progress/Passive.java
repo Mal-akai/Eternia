@@ -25,6 +25,9 @@ public enum Passive {
     SWIFT("You always move faster.", p -> give(p, MobEffects.SPEED)),
     QUICK_HANDS("Your hands work faster.", p -> give(p, MobEffects.HASTE)),
     TRUE_SHOT("Your arrows and thrown weapons hit a quarter harder.", p -> {}),
+    /** Me, Incorporated and See You in Court ({@link eternia.unique}). */
+    DELEGATION("Your bodies cover for each other: being split slows your skills half as much.", p -> {}),
+    LAWYER("You have a lawyer: breaking your own deal costs no more than it costs anyone else.", p -> {}),
     UNSHAKEN("Nothing slows or lifts you for long.", p -> { p.removeEffect(MobEffects.SLOWNESS); p.removeEffect(MobEffects.LEVITATION); });
 
     public final String text;
