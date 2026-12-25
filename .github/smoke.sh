@@ -65,5 +65,6 @@ grep -q "Eternia smoke: birth roll passed" smoke-client.log || fail "birth roll 
 grep -q "Eternia smoke: builds: passed" smoke-client.log || fail "battery and weakness test did not pass" <(grep "Eternia smoke: builds" smoke-client.log)
 grep -q "Eternia smoke: uniques: passed" smoke-client.log || fail "Unique ability test did not pass" <(grep "Eternia smoke: uniques" smoke-client.log)
 grep -q "Eternia smoke: bounty board first notice accepted=true" smoke-client.log || fail "a bounty could not be accepted on the board screen" smoke-client.log
+grep -q "Eternia smoke: swordplay: .*OK" smoke-client.log || fail "sword moves: $(grep -o "swordplay: FAILED.*" smoke-client.log | head -1)" smoke-client.log
 [ "$code" -eq 124 ] || fail "client exited early" smoke-client.log
 echo "SMOKE client OK"
