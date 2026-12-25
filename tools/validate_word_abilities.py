@@ -41,14 +41,15 @@ for a in data["abilities"]:
     require(rarity in allowed.get(a["build"], {rarity}), f"{a['id']}: a {a['build']} can't be {rarity}")
     require(any(rules.get(k) for k in ("weak", "against", "toll", "accepts", "own")), f"{a['id']}: no weakness")
     steps = {"EMITTER": ["GENERATOR", "EMBODIMENT"], "CONTROLLER": ["MANIPULATOR", "LORDSHIP"], "GENERATOR": ["EMBODIMENT"], "MANIPULATOR": ["LORDSHIP"], "BATTERY": ["VESSEL"],
-             "DIVISION": [], "BINDING": []}   # their evolved names are for GOD/Noxys to choose
+             "DIVISION": ["COMPANY"], "BINDING": ["COURT"]}
     evolves = a.get("evolves", [])
     require(bool(a.get("skill")) == (a["build"] not in steps) and not (a.get("skill") and evolves), f"{a['id']}: skills never evolve, abilities do")
     require([e["build"] for e in evolves] == steps.get(a["build"], []), f"{a['id']}: evolves the wrong way")
     for e in evolves:
-        require(bool(e.get("passive")) == (e["build"] in ("EMBODIMENT", "LORDSHIP", "VESSEL")), f"{a['id']}: {e['name']} passive")
+        require(bool(e.get("passive")) == (e["build"] in ("EMBODIMENT", "LORDSHIP", "VESSEL", "COMPANY", "COURT")), f"{a['id']}: {e['name']} passive")
         for s in e["skills"]:
-            require(s["id"] not in skill_ids and s["cost"] > 0 and s["cd"] > 0 and bool(s["do"]) and all(op[0] != "stamina" for op in s["do"]), f"{s['id']}: broken skill")
+            require(s["id"] not in skill_ids and s["cost"] > 0 and s["cd"] > 0 and bool(s.get("do")) != bool(s.get("native")) and all(op[0] != "stamina" for op in s.get("do", [])), f"{s['id']}: broken skill")
+            require(not s.get("native") or f'ID + "{s["id"][len(a["id"]):]}"' in native, f"{s['id']}: no code for it")
             skill_ids.add(s["id"])
     if "skills" in a:
         require(len(a["skills"]) >= 3, f"{a['id']}: less than three skills")

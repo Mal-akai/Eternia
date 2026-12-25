@@ -67,9 +67,16 @@ public final class Progress {
 
     /** Operator-only test commands: /skilltree points <amount> gives points to yourself; /skilltree mastery sets a skill's mastery. */
     private static void commands(net.neoforged.neoforge.event.RegisterCommandsEvent e) {
-        // Operator-only test command: /eternia_ability <id> [level] makes this your ability, for trying one without rolling it.
+        // Operator-only test command: /eternia_ability <id> [level] makes this your ability, for trying one without rolling it; /eternia_ability evolve gives its next form.
         e.getDispatcher().register(net.minecraft.commands.Commands.literal("eternia_ability")
             .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
+            // /eternia_ability evolve: the next form of your ability, at level 100 so all its skills are open.
+            .then(net.minecraft.commands.Commands.literal("evolve").executes(c -> {
+                var p = c.getSource().getPlayerOrException();
+                PlayerPoints.journal(p).putInt("packageMastery", AbilityLevel.casts(AbilityLevel.MAX));
+                if (!Packages.evolve(p)) { c.getSource().sendFailure(Component.literal("Your ability has no further form")); return 0; }
+                PlayerPoints.journal(p).putInt("packageMastery", AbilityLevel.casts(AbilityLevel.MAX)); PlayerPoints.save(p); sync(p);
+                return 1; }))
             .then(net.minecraft.commands.Commands.argument("id", com.mojang.brigadier.arguments.StringArgumentType.word())
                 .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Packages.ALL.keySet(), b))
                 .executes(c -> give(c, 1))
