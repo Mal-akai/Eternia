@@ -14,9 +14,10 @@ GEAR = Path(__file__).resolve().parent.parent / "src/main/resources/assets/etern
 WARM, PALE, DARK = "6b5f4e 857862 a99b80", "7f8280 a2a59d c6c7ba", "4c4850 69646b 8d888b"
 BROWN, GREY = "33231f 503429", "26262c 3b3b44"
 
-# set -> scales (dark to light, 5), bone (dark to light, 3), leather (dark to light, 2). Muted, with the same contrast.
+# set -> scales (dark to light, 5 or 6), bone (dark to light, 3), leather (dark to light, 2)
 PALETTES = {
-    "inferno":   ("331a1b 4b2324 65302d 7f423a 995c4c", WARM, BROWN),
+    # The fire dragon armour's own colours (tools/dragon_armor_art.py).
+    "inferno":   ("1a0b16 3b1022 671a28 98282a c8452e f0793f", "76603f a5885a e6d09a", "2b1a1c 5a3328"),
     "glacial":   ("1f2f40 304860 44647f 5f8199 86a5b6", PALE, GREY),
     "earth":     ("2e2217 46331f 604a2e 7a6040 967b56", WARM, BROWN),
     "tempest":   ("1d3735 2b504b 3e6b64 57877e 7da69b", PALE, BROWN),
@@ -36,6 +37,7 @@ def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 
 def plates(name):
     scale, bone, leather = ([rgb(c) for c in part.split()] for part in PALETTES[name])
+    if len(scale) == 5: scale.insert(0, tuple(round(c * .6) for c in scale[0][:3]) + (255,))
     im = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
 
     def box(u, v, w, h, d, paint):
@@ -47,40 +49,44 @@ def plates(name):
                     c = paint(face, x, y, fw, fh)
                     if c: im.putpixel((fx + x, fy + y), c)
 
+    def round_off(x, w):
+        """Lit in the middle of a plate, falling away toward its sides."""
+        if w < 3: return 0
+        return -1 if x in (0, w - 1) else 1 if abs(x - (w - 1) / 2) <= .5 else 0
+
+    def tone(ramp, t): return ramp[max(0, min(len(ramp) - 1, t))]
+
     def suit(face, x, y, w, h):
         """Wide overlapping scales, 4 across and 3 deep, each row shifted by half a scale."""
         if face in ("top", "bottom"): return scale[1]
-        row = y // 3
-        at, deep = (x + 2 * (row % 2) + (2 if face in ("west", "east") else 0)) % 4, y % 3
-        if deep == 2: return scale[0] if at in (0, 3) else scale[1]
-        return scale[2] if deep == 0 and at in (1, 2) else scale[1]
+        at, deep = (x + 2 * (y // 3 % 2) + (2 if face in ("west", "east") else 0)) % 4, y % 3
+        middle = at in (1, 2)
+        return scale[((2, 3), (2, 3), (0, 1))[deep][middle]]
 
     def slab(ramp, low, mid, high):
-        """A single plate: a light upper edge, a flat middle and a dark lower edge."""
+        """A single plate: lit along its upper edge, dark along its lower one and rounded off at the sides."""
         def paint(face, x, y, w, h):
-            if face == "top": return ramp[high]
-            if face == "bottom": return ramp[low]
-            if h == 1: return ramp[mid]
-            return ramp[high if y == 0 else low if y == h - 1 else mid]
+            if face == "bottom": return tone(ramp, low)
+            t = high if face == "top" or y == 0 and h > 1 else low if y == h - 1 and h > 1 else mid
+            return tone(ramp, t + (round_off(x, w) if len(ramp) > 3 else -(x in (0, w - 1) and w > 2)))
         return paint
 
     def scales(low, mid, high, wide):
         """A plate cut into a row of rounded scales along its lower edge, `wide` pixels each."""
-        flat = slab(scale, low, mid, high)
         def paint(face, x, y, w, h):
             if face == "bottom": return None
-            if face == "top" or y < h - 1:
-                seam = face != "top" and y == h - 2 and x % wide == wide - 1 and x < w - 1
-                return scale[low] if seam else flat(face, x, y, w, h + 1)
-            return None if x % wide == wide - 1 and x < w - 1 else scale[low]
+            gap = x % wide == wide - 1 and x < w - 1
+            if face == "top": return tone(scale, high + round_off(x, w))
+            if y == h - 1: return None if gap else scale[low]
+            if y == h - 2 and gap: return scale[low]
+            return tone(scale, (high if y == 0 else mid) + (1 if x % wide == (wide - 1) // 2 and y == 0 else 0) - (x == w - 1))
         return paint
 
     def breast(face, x, y, w, h):
-        """Pointed toward the breastbone: the lower outer corner is cut away."""
-        if face == "north" and y == h - 1 and x == 0: return None
-        if face == "bottom" and x == 0: return None
-        if face == "north" and y == 1 and x in (1, 2): return scale[4]
-        return slab(scale, 1, 3, 4)(face, x, y, w, h)
+        """Pointed toward the breastbone: the lower outer corner is cut away, and the light sits on the upper inner part."""
+        if face == "bottom": return None if x == 0 else scale[1]
+        if face != "north": return scale[2 if y else 3]
+        return (None if (x, y) == (0, 3) else scale[int("3443 3454 2343 .122".split()[y][x])])
 
     def belt(face, x, y, w, h):
         if face == "north" and x in (3, 4): return bone[2 - y]
@@ -92,8 +98,8 @@ def plates(name):
     box(34, 3, 4, 2, 1, slab(bone, 0, 1, 2))
     box(0, 14, 8, 2, 4, belt)
     box(24, 6, 5, 3, 5, scales(1, 3, 4, 3))                         # shoulder plates, top to bottom
-    box(44, 6, 5, 2, 5, scales(0, 2, 3, 3))
-    box(24, 14, 4, 2, 5, scales(0, 1, 2, 2))
+    box(44, 6, 5, 2, 5, scales(1, 2, 3, 3))
+    box(24, 14, 4, 2, 5, scales(0, 2, 2, 2))
     box(48, 0, 2, 3, 2, slab(bone, 0, 1, 2))                          # spike
     box(56, 0, 1, 3, 1, slab(bone, 1, 2, 2))
     return im
