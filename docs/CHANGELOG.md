@@ -1,3 +1,14 @@
+# Fire and light Dragonkind sets redrawn, and big weapons held in both hands
+
+Author: Claude. Designs approved by GOD/Noxys (25 Dec 2026).
+
+- **New fire and light sets:** all nine weapons and the light, normal and heavy armour of both elements, as icons, held models and worn armour. The other four elements keep their old look for now.
+- **Armour with a shape:** normal armour has bone spikes and horns (light: a sun halo). Light armour is a hood, scarf, cape and one scaled shoulder. Heavy armour is layered plates with hanging shoulder guards, a skirt and a crest (light: a plume and sun rays).
+- **Weapons:** long, thin blades. The short sword is now a jian, and the scythe has a bent handle with a second grip.
+- **Scythe, greatsword and spear in both hands:** each has its own rest pose and swing (a sweep, an overhead cut and a thrust), with or without Fresh Animations. The off hand must be empty, otherwise the weapon is held in one hand as before. First person is unchanged.
+- **Only looks change:** damage, speed, reach and recipes are the same.
+- **Not looked at yet:** armour stands and mobs wearing the sets, sitting, crouching or flying in them, a player cape under the light set's cape, left-handed players, and two players together.
+
 # Swordplay: turning arrows aside, ground stabs and wall slides
 
 Author: Claude. Asked for by GOD/Noxys (25 Dec 2026). Full rules: `docs/COMBAT_MECHANICS.md`.
@@ -36,6 +47,21 @@ Author: Claude. The four approved as Legendary by GOD/Noxys (25 Dec 2026), who a
 - **CI checks:** the client launch test runs 41 more checks, then plays five scenes live for screenshots.
 - **Not tested yet:** two real players using Beginner's Luck, someone else's home or a contract together.
 - **PROVISIONAL:** every name and number, and the icons, which borrow existing glyphs.
+
+# Enchantments you can see
+
+Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): use the ability visuals so enchantments feel real.
+
+- **Held items show their enchantments**, in first and third person, on players, creatures and armour stands. Small glowing pixels grow from the item's own outline, so any sword, bow, tool or modded weapon works without new art. An item shows its two most striking enchantments.
+- **Hits show what the enchantment did:** flames for Fire Aspect, a pillar of light for Smite (undead only), rings of air for Knockback, a gravity well for a Density smash, and so on.
+- **Arrows, tridents and fishing hooks leave a trail** for enchantments such as Flame, Punch, Infinity and Channeling.
+- **Armour answers only when it works:** Fire Protection flares in fire, Blast Protection against explosions, Thorns raises spikes when it strikes back, Feather Falling pushes out air on a hard landing.
+- **Also shown:** Looting, Fortune, Silk Touch, Mending, Lunge, Sweeping Edge, Riptide, Frost Walker, Depth Strider, Soul Speed, Swift Sneak, Respiration, Aqua Affinity and Luck of the Sea.
+- **Colours come from the elements** in `docs/EFFECT_RULES.md`. Looks are data: `eternia/registry/enchantment_visuals.json`. Enchantments from other mods get a look from their name.
+- **Visual only:** no damage, drop or balance changes.
+- **Turning it down:** the Particles video setting halves the held effects on Decreased and hides them on Minimal.
+- **Fixed for abilities too:** rendered effects now fade out as transparency. Since Minecraft 26.3 they turned black as they faded.
+- **PROVISIONAL:** which element and motion each enchantment has is Claude's choice.
 
 # Four Unique abilities with rules of their own: Heavyweight, Lights Out, Group Project, Terms and Conditions
 
