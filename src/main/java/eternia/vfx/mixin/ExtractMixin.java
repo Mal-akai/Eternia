@@ -17,5 +17,6 @@ public abstract class ExtractMixin {
         at = @At("TAIL"), require = 0)
     private void eternia$remember(LivingEntity entity, LivingEntityRenderState state, float partial, CallbackInfo ci) {
         ((PoseHolder) state).eternia$setEntity(entity.getId());
+        eternia.vfx.SwordPose.extract(entity, state);
     }
 }
