@@ -1,3 +1,28 @@
+# Four Legendary abilities, and what Group Project and Terms and Conditions grow into
+
+Author: Claude. The four approved as Legendary by GOD/Noxys (25 Dec 2026), who asked for a company and a court and left the names to Claude.
+
+- **Creation can now roll four Legendaries,** the first in the game. A Unique changes a fight; a Legendary changes the whole place for everyone in it, you included.
+- **House Rules** (WARD): claim the land within 24 blocks of one real door.
+  - *Welcome Home*, *House Rules* (ban fire, flying, healing, shooting or digging), *Shoes Off* (all gear counts as plain iron), *Get Out* and *Because I Said So*.
+  - Every rule binds you too. If the front door breaks, the home is gone and you are stunned. Away from home you can do very little.
+- **Not Today** (ENDURE): delay a death, pass it on or hurry it along.
+  - *Not Today*, *Somebody Has To*, *Five More Minutes*, *Last Call* and *Everybody Lives*.
+  - A delayed death still lands after 15 seconds unless someone almost dead takes it, and each one costs a heart until you sleep.
+- **Local Forecast** (THUNDER): trade the weather overhead with the weather somewhere else.
+  - *Change of Plans*, *Direct Hit*, *Eye of the Storm*, *Snow Day* and *Act of God*.
+  - It only uses weather that is already there, it hits friends too, and a roof stops it. Act of God uses up the storm and doesn't break blocks.
+- **What Are the Odds** (BALANCE): move luck around.
+  - *Lucky Me*, *Jinx*, *Beginner's Luck*, *Double or Nothing* and *What Are the Odds?*
+  - The luck you take is followed by as much bad luck. Luck can't be saved.
+- **Group Project evolves into Me, Incorporated.** *Now Hiring* makes five bodies. *Hostile Takeover* buys out a beaten foe, which fights for you for wages in health. Being split slows your skills half as much.
+- **Terms and Conditions evolves into See You in Court.** *Court Is in Session* stops every blow nearby for 10 seconds. *Verdict* makes a foe pay back the wounds it gave you.
+- **The four Legendaries evolve to Mythic** as Territory, Death, Weather and Probability Lordship. Their two evolved skills each are simple attacks for now.
+- **Trying one:** `/eternia_ability power_house_rules 100` (or `power_not_today`, `power_local_forecast`, `power_what_are_the_odds`), then `/eternia_ability evolve` for the next form. Operators only; it replaces your current ability.
+- **CI checks:** the client launch test runs 41 more checks, then plays five scenes live for screenshots.
+- **Not tested yet:** two real players using Beginner's Luck, someone else's home or a contract together.
+- **PROVISIONAL:** every name and number, and the icons, which borrow existing glyphs.
+
 # Four Unique abilities with rules of their own: Heavyweight, Lights Out, Group Project, Terms and Conditions
 
 Author: Claude. Asked for and rated Unique by GOD/Noxys (24 Dec 2026).
