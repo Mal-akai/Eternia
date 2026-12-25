@@ -12,7 +12,9 @@ data = load("word_abilities.json")
 packages = {p["id"]: p["sourceWord"] for p in load("ability_packages.json")["packages"]}
 ratings = load("power_rarities.json")["abilities"]
 rollable = {w["key"] for w in load("words.json") if w.get("rollable")}
-builds = {"GENERATOR", "MANIPULATOR", "EMITTER", "CONTROLLER", "BATTERY", "SUPPORT", "BODY", "MIND", "SENSE", "CURSE"}
+builds = {"GENERATOR", "MANIPULATOR", "EMITTER", "CONTROLLER", "BATTERY", "SUPPORT", "BODY", "MIND", "SENSE", "CURSE", "DIVISION", "BINDING"}
+native = (Path(__file__).resolve().parents[1] / "src/main/java/eternia/unique").glob("*.java")
+native = "".join(p.read_text(encoding="utf-8") for p in native)
 waiting = set(data["awaitingSheets"])
 issues = []
 def require(ok, message):
@@ -34,11 +36,12 @@ for a in data["abilities"]:
     require(bool(rules.get("accepts")) == (a["build"] == "BATTERY"), f"{a['id']}: only a battery stores")
     require(not rules.get("energy") or a["build"] in ("GENERATOR", "EMITTER"), f"{a['id']}: only a generator or emitter makes energy for others")
     rarity = ratings.get(a["id"], {}).get("rarity")
-    allowed = {"EMITTER": {"RARE", "EPIC"}, "CONTROLLER": {"RARE", "EPIC"}, "BATTERY": {"EPIC", "UNIQUE"},
+    allowed = {"EMITTER": {"RARE", "EPIC"}, "CONTROLLER": {"RARE", "EPIC"}, "BATTERY": {"EPIC", "UNIQUE"}, "DIVISION": {"UNIQUE"}, "BINDING": {"UNIQUE"},
                "GENERATOR": {"UNIQUE", "LEGENDARY", "MYTHIC", "TRANSCENDENT"}, "MANIPULATOR": {"UNIQUE", "LEGENDARY", "MYTHIC", "TRANSCENDENT"}}
     require(rarity in allowed.get(a["build"], {rarity}), f"{a['id']}: a {a['build']} can't be {rarity}")
-    require(any(rules.get(k) for k in ("weak", "against", "toll", "accepts")), f"{a['id']}: no weakness")
-    steps = {"EMITTER": ["GENERATOR", "EMBODIMENT"], "CONTROLLER": ["MANIPULATOR", "LORDSHIP"], "GENERATOR": ["EMBODIMENT"], "MANIPULATOR": ["LORDSHIP"], "BATTERY": ["VESSEL"]}
+    require(any(rules.get(k) for k in ("weak", "against", "toll", "accepts", "own")), f"{a['id']}: no weakness")
+    steps = {"EMITTER": ["GENERATOR", "EMBODIMENT"], "CONTROLLER": ["MANIPULATOR", "LORDSHIP"], "GENERATOR": ["EMBODIMENT"], "MANIPULATOR": ["LORDSHIP"], "BATTERY": ["VESSEL"],
+             "DIVISION": [], "BINDING": []}   # their evolved names are for GOD/Noxys to choose
     evolves = a.get("evolves", [])
     require(bool(a.get("skill")) == (a["build"] not in steps) and not (a.get("skill") and evolves), f"{a['id']}: skills never evolve, abilities do")
     require([e["build"] for e in evolves] == steps.get(a["build"], []), f"{a['id']}: evolves the wrong way")
@@ -50,10 +53,11 @@ for a in data["abilities"]:
     if "skills" in a:
         require(len(a["skills"]) >= 3, f"{a['id']}: less than three skills")
         for s in a["skills"]:
-            require(s["id"] not in skill_ids and s["cost"] > 0 and s["cd"] > 0 and bool(s["do"]), f"{s['id']}: broken skill")
+            require(s["id"] not in skill_ids and s["cost"] > 0 and s["cd"] > 0 and bool(s.get("do")) != bool(s.get("native")), f"{s['id']}: broken skill")
+            require(not s.get("native") or f'ID = "{a["id"]}"' in native and f'ID + "{s["id"][len(a["id"]):]}"' in native, f"{s['id']}: no code for it")
             skill_ids.add(s["id"])
             # A battery's skills spend energy and a generator's make it, but neither may refill Mana or Stamina.
-            require(all(op[0] != "stamina" for op in s["do"]), f"{s['id']}: refuels its user")
+            require(all(op[0] != "stamina" for op in s.get("do", [])), f"{s['id']}: refuels its user")
         continue
     mine = a.get("packages") or [p for p, w in packages.items() if w == a["sourceWord"]]
     require(bool(mine), f"{a['id']}: no skills")
@@ -61,8 +65,9 @@ for a in data["abilities"]:
         require(packages.get(p) == a["sourceWord"], f"{a['id']}: {p} is not a package of {a['sourceWord']}")
         used[p] += 1
 require(words | waiting == rollable, f"Words without an ability: {sorted(rollable - words - waiting)}")
+replaced = {a["sourceWord"] for a in data["abilities"] if a.get("replaces")}
 for p, w in packages.items():
-    require(used[p] == (0 if w in waiting else 1), f"{p}: held by {used[p]} abilities")
+    require(used[p] == (0 if w in waiting | replaced else 1), f"{p}: held by {used[p]} abilities")
 lone = {a["sourceWord"] for a in data["abilities"] if a.get("skill") and not a.get("skills")}
 source = {s["id"]: p["sourceWord"] for p in load("ability_packages.json")["packages"] for s in p["systemus"]["skills"] if p["sourceWord"] in lone}
 source.update({s["id"]: a["sourceWord"] for a in data["abilities"] if a.get("skill") for s in a.get("skills", [])})

@@ -58,6 +58,7 @@ public final class SmokeClient {
     public static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
+        if (WingShots.ACTIVE) { WingShots.tick(mc); return; }
         if (ticks < 0) { ticks = 0; LOG.info("Eternia smoke: key codes J={} K={} R={} mouse left={} right={}  character key bound to {}", InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_R, InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT,
             keyName("key.eternia.character")); }
         // Half a second into the skills page step, once it has been drawn: open a mastered skill's details for the screenshot.
@@ -160,6 +161,8 @@ public final class SmokeClient {
                 String[][] worn = {{"hunter", "-2"}, {"bulette", "2"}};
                 for (String[] g : worn) op(mc, "summon minecraft:armor_stand ~" + g[1] + " 200 ~-3 {ShowArms:1b,equipment:{head:{id:\"eternia:" + g[0] + "_helmet\"},chest:{id:\"eternia:" + g[0] + "_chestplate\"},legs:{id:\"eternia:" + g[0]
                     + "_leggings\"},feet:{id:\"eternia:" + g[0] + "_boots\"},mainhand:{id:\"eternia:" + (g[0].equals("hunter") ? "magisteel" : "orichalcum") + "_sword\"}}}");
+                // Someone wearing Dragonkind wings: the launch test fails if they are not drawn.
+                op(mc, "summon minecraft:mannequin ~3.5 200 ~-3 {NoGravity:1b,Rotation:[180f,0f],equipment:{chest:{id:\"eternia_dragonkind:inferno_wings\"}}}");
             }
             case 60 -> log(mc, "39-hunting-gear");
             case 61 -> {
@@ -210,9 +213,43 @@ public final class SmokeClient {
             case 85 -> key(mc, InputConstants.KEY_J);
             case 86 -> section(mc, eternia.codex.Codex.SKILLS);
             case 87 -> { click(mc, cx + 40, cy + 114); LOG.info("Eternia smoke: skills page with a Mythic ability {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "49-mythic-skills"); }
-            case 88 -> { key(mc, InputConstants.KEY_ESCAPE); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            case 88 -> { key(mc, InputConstants.KEY_ESCAPE); op(mc, "eternia_mythic revoke"); }
+            // The Unique abilities with rules of their own, played live in a small stone room high up.
+            case 89 -> { op(mc, "gamemode survival"); op(mc, "time set midnight"); op(mc, "fill -8 249 -12 8 258 12 minecraft:stone_bricks hollow"); op(mc, "fill -7 258 -11 7 258 11 minecraft:sea_lantern"); op(mc, "effect clear @s"); op(mc, "effect give @s minecraft:resistance 60 4 true"); op(mc, "tp @s 0.5 250 -2.5 0 5"); op(mc, "eternia_ability power_heavyweight 100"); }
+            case 90 -> { op(mc, "summon minecraft:cow 0.5 250 1.5"); press(mc, "power_heavyweight_1"); }
+            case 92 -> { tell(mc, "float"); log(mc, "50-heavyweight-float"); }
+            case 93 -> { press(mc, "power_heavyweight_1"); op(mc, "kill @e[type=!player,distance=..20]"); op(mc, "tp @s 0.5 250 5.5 0 -40"); }
+            case 94 -> press(mc, "power_heavyweight_4");
+            case 95 -> { tell(mc, "wall"); log(mc, "51-heavyweight-wall"); }
+            case 96 -> { press(mc, "power_heavyweight_4"); op(mc, "tp @s 0.5 250 -3.5 0 15"); op(mc, "eternia_ability power_group_project 100"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); press(mc, "power_group_project_1"); }
+            case 97 -> { log(mc, "52-group-project-split"); op(mc, "summon minecraft:husk 0.5 250 3.5 {attributes:[{id:\"minecraft:max_health\",base:200}],Health:200f}"); }
+            case 99 -> { tell(mc, "bodies"); log(mc, "53-group-project-fight"); }
+            case 100 -> { press(mc, "power_group_project_5"); op(mc, "kill @e[type=!player,distance=..20]"); op(mc, "eternia_ability power_lights_out 100"); op(mc, "fill -7 258 -11 7 258 11 minecraft:stone_bricks"); op(mc, "setblock -3 250 3 minecraft:torch"); op(mc, "setblock 3 250 3 minecraft:lantern"); op(mc, "setblock 0 250 6 minecraft:chest"); op(mc, "tp @s 0.5 250 -5.5 0 5"); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); }
+            case 101 -> op(mc, "tp @s 0.5 250 -5.5 0 12");
+            case 102 -> log(mc, "54-lights-out-before");
+            case 103 -> press(mc, "power_lights_out_1");
+            case 104 -> { log(mc, "55-lights-out-after"); op(mc, "summon minecraft:husk 0.5 250 4.5"); }
+            case 105 -> { press(mc, "power_lights_out_5"); op(mc, "tp @s 2.5 250 -7.5 30 10"); }
+            case 106 -> { tell(mc, "decoy"); log(mc, "56-lights-out-decoy"); }
+            case 107 -> { op(mc, "kill @e[type=!player,distance=..20]"); op(mc, "fill -8 249 -12 8 258 12 minecraft:air"); op(mc, "gamemode spectator"); overworld(mc); LOG.info("Eternia UI step done"); }
             default -> {}
         }
+    }
+
+    /** Uses one of the test player's skills as if from a key. */
+    private static void press(Minecraft mc, String skill) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) return;
+        var id = mc.player.getUUID();
+        server.execute(() -> { var p = server.getPlayerList().getPlayer(id); if (p != null) eternia.progress.Progress.smokePress(p, skill); });
+    }
+    /** Logs what the server sees around the test player. */
+    private static void tell(Minecraft mc, String what) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) return;
+        var id = mc.player.getUUID();
+        server.execute(() -> { var p = server.getPlayerList().getPlayer(id); if (p != null) LOG.info("Eternia smoke: unique {}: you at {} health {}/{}, around you {}", what, p.position(), p.getHealth(), p.getMaxHealth(),
+            p.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(20), e -> e != p).stream().map(e -> e.getName().getString() + " " + e.getHealth() + " at " + e.position() + (e instanceof net.minecraft.world.entity.Mob m && m.getTarget() != null ? " after " + m.getTarget().getType() : "")).toList()); });
     }
 
     /** Looks at a test-built site from a little way off and above. */

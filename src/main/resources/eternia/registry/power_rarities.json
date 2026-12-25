@@ -1582,6 +1582,30 @@
     "power_bio_organic_manipulation@1": {
       "rarity": "LEGENDARY",
       "status": "PROVISIONAL"
+    },
+    "power_heavyweight": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heavyweight@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_lights_out": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_lights_out@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_group_project": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_terms_and_conditions": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
     }
   },
   "skills": {
@@ -4839,6 +4863,102 @@
     },
     "power_bio_organic_manipulation_form1_2": {
       "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_heavyweight_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heavyweight_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heavyweight_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heavyweight_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heavyweight_5": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_heavyweight_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_heavyweight_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_lights_out_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_lights_out_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_lights_out_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_lights_out_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_lights_out_5": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_lights_out_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_lights_out_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_group_project_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_group_project_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_group_project_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_group_project_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_group_project_5": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_terms_and_conditions_1": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_terms_and_conditions_2": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_terms_and_conditions_3": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_terms_and_conditions_4": {
+      "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_terms_and_conditions_5": {
+      "rarity": "UNIQUE",
       "status": "PROVISIONAL"
     }
   }

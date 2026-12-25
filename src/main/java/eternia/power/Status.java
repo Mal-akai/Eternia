@@ -110,6 +110,26 @@ public final class Status {
             for (var m : level.getEntitiesOfClass(Mob.class, e.getBoundingBox().inflate(24), m -> m.getTarget() == e)) m.setTarget(null);
         }
     });
+    // Heavyweight ({@code eternia.unique.Weight}): weight moved from one thing to another. PROVISIONAL.
+    /** Its weight is somewhere else: it hangs in the air. */
+    public static final DeferredHolder<MobEffect, MobEffect> WEIGHTLESS = EFFECTS.register("weightless", () -> new Plain(MobEffectCategory.NEUTRAL, 0xB9C4E0)
+        .addAttributeModifier(Attributes.GRAVITY, id("weightless"), -1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+    /** Carrying another's weight: slower, and you sink in water. */
+    public static final DeferredHolder<MobEffect, MobEffect> BURDENED = EFFECTS.register("burdened", () -> new Plain(MobEffectCategory.HARMFUL, 0x5A5668)
+        .addAttributeModifier(Attributes.MOVEMENT_SPEED, id("burdened"), -0.12, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+        .addAttributeModifier(Attributes.JUMP_STRENGTH, id("burdened_jump"), -0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+        .addAttributeModifier(Attributes.GRAVITY, id("burdened_sink"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+    /** Pressed down: no jumping, half speed (none at the second level), and flyers drop out of the air. */
+    public static final DeferredHolder<MobEffect, MobEffect> WEIGHED = EFFECTS.register("weighed", () -> new Ticking(MobEffectCategory.HARMFUL, 0x3C3850, 2) {
+        @Override void tick(ServerLevel level, LivingEntity e, int amp) {
+            if (e.onGround() || e.isInWater()) return;
+            var v = e.getDeltaMovement();
+            if (v.y <= -0.6) return;
+            e.setDeltaMovement(v.x * 0.5, -0.6, v.z * 0.5);
+            if (e instanceof net.minecraft.server.level.ServerPlayer p) p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p)); else e.needsSync = true;
+        }
+    }.addAttributeModifier(Attributes.MOVEMENT_SPEED, id("weighed"), -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+        .addAttributeModifier(Attributes.JUMP_STRENGTH, id("weighed_jump"), -1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     /** Your Soul Sanctum: your damage is multiplied by 1.5. */
     public static final DeferredHolder<MobEffect, MobEffect> SOUL_SANCTUM = EFFECTS.register("soul_sanctum", () -> new Plain(MobEffectCategory.BENEFICIAL, 0xFFE08A));
 

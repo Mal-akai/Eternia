@@ -112,6 +112,7 @@ public final class Smoke {
                 try { a.cast().apply(player); okA++; }
                 catch (Exception ex2) { LOG.error("Eternia smoke: ability {} failed", a.id(), ex2); }
             }
+            eternia.unique.UniqueTest.settle(player);
             LOG.info("Eternia smoke: ran {} Arts abilities without errors out of {}", okA, eternia.progress.Abilities.ALL.size());
             // And again with nothing to hit: every move must still go off at the spot you look at (no target needed).
             run(server, "kill @e[tag=eternia_cast_dummy]");
@@ -121,6 +122,7 @@ public final class Smoke {
                 try { a.cast().apply(player); okW++; }
                 catch (Exception ex2) { LOG.error("Eternia smoke: ability {} failed with no target", a.id(), ex2); }
             }
+            eternia.unique.UniqueTest.settle(player);
             LOG.info("Eternia smoke: ran {} abilities with no target without errors out of {}", okW, eternia.progress.Abilities.ALL.size());
             run(server, "execute at " + who + " run summon minecraft:husk ^ ^ ^3 {NoAI:1b,NoGravity:1b,Tags:[\"eternia_cast_dummy\"]}");
             int okV = 0;
@@ -161,6 +163,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.progress.Awakened.test(server.overworld(), player.blockPosition()));
             LOG.info("Eternia smoke: {}", eternia.mythic.MythicTest.test(player));
             LOG.info("Eternia smoke: {}", eternia.progress.BuildTest.test(player));
+            LOG.info("Eternia smoke: {}", eternia.unique.UniqueTest.test(player));
             LOG.info("Eternia smoke: soul sanctum {}", eternia.progress.Sanctum.testOpen(player));
             // Legendary playtest powers: Ketsu's Break Strike punch on a fresh dummy, and Mahō's Quantum Rain.
             boolean wasSpectator = player.isSpectator(), wasCreative = player.isCreative();

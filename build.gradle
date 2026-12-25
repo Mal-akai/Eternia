@@ -43,6 +43,7 @@ sourceSets.test.java {
     setSrcDirs([projectDir, 'src/test/java'])
     include 'TaoTest.java'
     include 'eternia/model/**'
+    include 'eternia/dragonkind/**'
     include 'eternia/mythic/**'
     include 'eternia/progress/**'
 }
@@ -65,6 +66,13 @@ tasks.register('taoTest', JavaExec) {
 }
 tasks.register('modelTest') { dependsOn 'modelModelEngineTest', 'modelStrikeTest', 'modelMeshTest' }
 
+tasks.register('flightTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'eternia.dragonkind.RollPathTest'
+    enableAssertions = true
+}
+
 tasks.register('mythicTest', JavaExec) {
     dependsOn testClasses
     classpath = sourceSets.test.runtimeClasspath
@@ -82,7 +90,7 @@ tasks.register('masteryTest', JavaExec) {
 }
 tasks.named('check') { dependsOn 'masteryTest' }
 
-// Eternia's tests are runnable programs (taoTest, modelTest, masteryTest), not JUnit classes.
+// Eternia's tests are runnable programs (taoTest, modelTest, flightTest, mythicTest, masteryTest), not JUnit classes.
 tasks.named('test') { failOnNoDiscoveredTests = false }
 
 // Show every compile error, not just the first 100 (helps large ports).

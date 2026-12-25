@@ -27,7 +27,7 @@ jobs:
         with:
           cache-read-only: false
       - name: Build and test
-        run: ./gradlew build taoTest modelTest --stacktrace --no-daemon
+        run: ./gradlew build taoTest modelTest flightTest --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: Eternia-jar

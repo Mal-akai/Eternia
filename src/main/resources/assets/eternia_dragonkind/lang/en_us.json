@@ -401,6 +401,7 @@
   "tooltip.eternia_dragonkind.wings.lift": "Double-tap jump to fly or stop flying",
   "tooltip.eternia_dragonkind.wings.glide": "Tap jump while falling to glide",
   "tooltip.eternia_dragonkind.wings.flap": "Hold jump while gliding to flap and accelerate",
+  "tooltip.eternia_dragonkind.wings.roll": "Hold left or right while gliding to roll",
   "item.eternia_dragonkind.inferno_wings": "Infernal Wings",
   "item.eternia_dragonkind.earth_wings": "Titanstone Wings",
   "item.eternia_dragonkind.glacial_wings": "Glacial Wings",
