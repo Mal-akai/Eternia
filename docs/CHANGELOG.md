@@ -9,6 +9,82 @@ Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
 - Original model and textures (`tools/generate_half_dragon.py`), drawn to `docs/ART_STYLE.md`.
 - PROVISIONAL: how much shows all the time.
 
+# Real abilities: 59 of them, with batteries and weaknesses
+
+Author: Claude. Rules, terms and the ability list approved by GOD/Noxys (24 Dec 2026).
+
+- **Creation rolls abilities, not skills.** The 184 small packages of 61 Words (Ignition, Fire Projection, Thermal Protection...) became the skills of 61 abilities (Fire Generation...). A soul is born with one skill.
+- **Abilities have levels, 1 to 100,** gained by using their skills. New skills open at levels 10, 25, 50 and 75, which take the same 25, 100, 250 and 500 casts as before; level 100 takes 1,000.
+- **Evolving at level 100:** an Evolve button on the Skills page. Emission becomes Generation and Control becomes Manipulation; Generation becomes **Embodiment**, Manipulation **Lordship** and a living battery **Vessel** (names chosen by GOD/Noxys).
+  - You keep every skill, each skill is a quarter stronger, and the level starts again at 1. Each form opens two new skills, at levels 10 and 50 (160 new skills in all).
+  - Embodiment, Lordship and Vessel add one passive from the Word, without naming it: fire stops burning you, falls stop hurting, and so on.
+- **16 powers are skills, not abilities** (GOD/Noxys): Healing, Predator Instinct, Danger Detection, Weakness Inducement and the other healing, sense, body, mind and curse powers. Creation no longer rolls them and they never evolve. A character born with one keeps it. Their skills are now taught by abilities they fit, at levels 10 to 75: Water Manipulation can learn Mending Touch, Sound Control can learn echolocation. One skill may come from several abilities.
+- **Two new abilities suggested by GOD/Noxys:** Flesh Control (Epic) and Bio-Organic Manipulation (Unique), with healing among their skills.
+- **12 more abilities with new skills**, so ten Words offer two or three: Fire, Ice, Light, Water, Earth, Heat and Force-Field Manipulation, Heat and Electricity Generation, Electric Capacitor, Flower Control and Echolocation.
+- **The terms are ranks:** Emission and Control are the lesser forms (Rare and Epic), living batteries sit in the middle (Epic and Unique), and Generation and Manipulation start at Unique.
+- **The power rule:** nobody makes and stores the same thing. A battery never fills from its own skills.
+- **Batteries** hold up to 100 energy, shown in a meter on the right.
+  - They fill from matching hits (which then hurt a quarter less) and, for some, from the world: sun, heat, lightning.
+  - One skill spends 25 at most, for up to double power. An empty battery hits at 60%.
+  - Energy leaks away in about five minutes, a long sleep empties it, and changing ability loses it.
+  - A teammate who emits or generates a matching energy can add 15 by looking at you while casting in a fight. Fire can't fill an ice battery.
+- **Energy Absorption differs from soul to soul:** three compatible energies, taken from hits and from the surroundings. They sit either in three tanks of 50, which keep their element, or in one mixed tank of 100, which has none.
+- **Weaknesses are real:** each ability is weaker in some place or against some target (60% power, and a place also doubles the recharge), or has a small price. Some are stronger near a source (150%). The creation screen and Skills page list them from the rules themselves (`eternia.progress.Builds`).
+- **Characters made before this** keep every skill they had unlocked, and their mastery, and now have the whole ability.
+- PULL, HIDE, SPLIT and BIND can't be rolled until their Legendary sheets are approved.
+- **CI checks:** the client launch test runs 38 battery, weakness and evolution checks; `tools/validate_word_abilities.py` checks the list.
+- **PROVISIONAL:** all these numbers, the rarities, the order skills open in, the descriptions and all new skills and passives.
+
+# Mythic ability engine: Déjà Vu, Personal Space and BULLSHIT
+
+Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
+
+- **Mythic tier only.** Every other rarity keeps its own costs. A Mythic ability uses no Mana, Tao or Stamina.
+- **Charges and strain:**
+  - Four charges. A night's sleep refills them and clears strain. A minute of sitting still eases strain by 1d4.
+  - Each use adds strain (0 to 10), then rolls a d20 against it: 5% backlash at 0-2, 15% at 3-4, 25% at 5-6, 40% at 7-8, 60% at 9, 100% at 10. Backlash takes 3 strain off.
+  - **Overclocking:** each missing charge costs 1d6 health and 2 more strain, and always malfunctions.
+  - The meter sits on the right of the screen and survives death and logging out.
+- **Malfunctions:** a table of 20 each for Time, Space and Reality, from the D&D sheets. 19 gives a charge back with a catch; 20 gives two charges back and clears the strain.
+- **Ranks I to V** come from use (10, 25, 60 and 120 uses). Advanced skills unlock at Rank III and IV; the Skills page shows them locked until then.
+- **D&D reactions** (Déjà Vu, Personal Space, Wrong Neighbourhood, Calling Bullshit, Plot Armour) are *readied*: press the key and they wait up to 10 seconds. They cost charges only if they trigger.
+- **Déjà Vu** (Time): Déjà Vu, Do That Again, Give Me a Second, Undo (Rank III). You notice when a creature starts hunting you.
+- **Personal Space** (Space): Personal Space, Physics Is Optional, Get Over Here, My Own Little World (a saved pocket dimension), Quick Getaway, Wrong Neighbourhood (Rank III). You see exact distances and sense hollow walls.
+- **BULLSHIT** (Reality): Calling Bullshit, Trust Me Bro, Plot Armour, Actually... (Rank III), Manifestation (Rank IV). Invisible creatures nearby can't fool you.
+- **Rolling one:** character creation now rolls the rarity first, with GOD/Noxys's odds, then an ability of that rarity. The hidden Word follows the ability.
+  - Common 1%, Rare 10%, Epic 25%, Unique 35%, Legendary 15%, Mythic 5%, Transcendent 1%. These add up to 92, so Unique takes the other 8 for now.
+  - No Common, Legendary or Transcendent ability exists to roll yet. Those rolls give Unique instead, so today it is Unique 60%, Epic 25%, Rare 10%, Mythic 5%.
+  - The 128 catalog packages that had no rarity are now draft **Unique**.
+  - The offer shows the whole rarity ladder with the rolled one marked, without percentages.
+  - A Mythic roll replaces the usual ability package. The roll is saved, so logging out never rolls again.
+- **Granting one:** operators can use `/eternia_mythic grant deja_vu|personal_space|bullshit [player]`. A granted Mythic sits beside the birth ability. `/eternia_mythic` also has `status`, `charges`, `strain`, `rank`, `malfunction` and `revoke` for testing.
+- **CI checks:** `mythicTest` checks the charge, strain and rank arithmetic. The client launch test plays every skill and all 60 malfunctions with fixed dice, and fails the build if one goes wrong.
+- **PROVISIONAL BALANCE:** distances, durations, damage, rank thresholds and the whole of Manifestation (the sheets have no numbers for it).
+- **Needs art:** the skill icons borrow existing glyphs, and malfunctions that change how you look (chicken, 2D body, a wandering nose or mouth) use size, sounds and particles for now.
+
+# Skill mastery: skills level up to 100 with use; humans level them twice as fast
+
+Author: Claude. Direction from GOD/Noxys (23 and 24 Dec 2026). Modelled on the idea of Tensura's skill proficiency; no Tensura code or assets.
+
+- **Every skill you cast from a key levels up**, from 1 to 100, for every race. Slow skills gain more per use, and a use in a real fight counts half again.
+- **Every level:** +0.25% damage, healing and effect duration, and 0.15% faster recharge.
+- **Milestones bring big buffs:**
+  - Level 1: 5% stronger
+  - Level 10: 5% faster recharge
+  - Level 25: 5% stronger, 10% cheaper
+  - Level 50: 10% stronger, 5% faster recharge
+  - Level 75: 5% faster recharge, 10% cheaper
+  - Level 100: 15% stronger, and the skill is mastered
+- **At level 100, in total:** 60% stronger, 30% faster recharge, 20% cheaper.
+- **Skills almost never evolve;** abilities do. The first that does is **Fire Bolt**: at level 100 it becomes **Fireball**, then **Great Ball of Fire**, then **Incineration Beam** (the last two names are drafts). Each takes over the old skill's key, starts again from level 0, and hits harder from its first use than the mastered skill before it. It waits until your maximum Mana can pay for it. No scroll teaches the evolved ones. More chains are data: `eternia/registry/evolved_skills.json`.
+- New data target `line`: everything along the line of sight.
+- **Humans** level skills twice as fast, and unlock the skills of their ability package twice as fast.
+- **Where to see it:** Codex > Skills shows a bar on every practised skill, and its level, current buff, next milestone and current cost.
+- Mastery is saved in the soul journal, so it survives death and restarts. An administrator progression reset clears it.
+- **Not included:** casting time (every skill is instant, so there is none to shorten); Word powers used with the Word key, which grow by comprehension; operator playtest profiles.
+- Testing in game (operators): `/skilltree mastery <skill> <0-100>`.
+- PROVISIONAL BALANCE: every number, and which few skills evolve, is a first playtest value.
+
 # Shields that block
 
 Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).

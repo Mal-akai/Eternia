@@ -1,0 +1,4387 @@
+{
+ "schemaVersion": 1,
+ "notes": ["Entries with 'skill': true are skills, not abilities (GOD/Noxys, 24 Dec 2026): creation never rolls them and they never evolve. Characters born with one keep it.", "Approved by GOD/Noxys (24 Dec 2026). A Word may have one ability or several. An ability holds every skill of its Word's packages in ability_packages.json, or only those it lists in 'packages'.", "EMITTER and CONTROLLER are the lesser forms (Rare and Epic) of GENERATOR and MANIPULATOR (Unique and above). BATTERY sits in the middle (Epic and Unique). Nothing that emits or generates an energy stores it. A teammate may fill a battery with a compatible energy only: fire cannot fill an ice battery.", "PULL, HIDE, SPLIT and BIND wait for their Legendary sheets and cannot be rolled until then.", "'rules' names the conditions in eternia.progress.Builds. The text players read is made from them.", "An ability with its own 'skills' uses those, and no packages.", "'evolves' lists the forms an ability takes each time it reaches level 100: Emission becomes Generation and Control becomes Manipulation, then Embodiment, Lordship or Vessel.", "'learns' lists skills an ability also teaches, taken from the entries marked as skills. One skill may be taught by several abilities (GOD/Noxys, 24 Dec 2026: healing could come from bio-organic manipulation or flesh control). They open at levels 10, 25, 50 and 75 in order."],
+ "awaitingSheets": ["PULL", "HIDE", "SPLIT", "BIND"],
+ "abilities": [
+  {
+   "id": "power_kindle",
+   "name": "Fire Generation",
+   "sourceWord": "KINDLE",
+   "build": "GENERATOR",
+   "description": "You create fire and throw it. Once it leaves your hand, it burns where it likes.",
+   "rules": {
+    "weak": ["WET"],
+    "against": ["WET"],
+    "energy": "FIRE"
+   },
+   "evolves": [
+    {
+     "name": "Fire Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_kindle_form1_1",
+       "name": "Become Flame",
+       "desc": "Yourself: gives you Fire Resistance for 30 seconds, gives you Speed II for 10 seconds, gives you Strength for 8 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "FIRE",
+       "do": [["effect", "minecraft:fire_resistance", 30, 0], ["effect", "minecraft:speed", 10, 1], ["effect", "minecraft:strength", 8, 0]]
+      },
+      {
+       "id": "power_kindle_form1_2",
+       "name": "Everburning",
+       "desc": "A place you look at: deals 16 fire damage, burns for 14 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "FIRE",
+       "do": [["damage", 16, "FIRE"], ["fire", 14]]
+      }
+     ],
+     "passive": "FIREPROOF"
+    }
+   ]
+  },
+  {
+   "id": "power_emit",
+   "name": "Light Generation",
+   "sourceWord": "EMIT",
+   "build": "GENERATOR",
+   "description": "You create light, from a soft glow to a burning beam.",
+   "rules": {
+    "against": ["METAL"],
+    "energy": "LIGHT"
+   },
+   "evolves": [
+    {
+     "name": "Light Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_emit_form1_1",
+       "name": "Become Light",
+       "desc": "Yourself: launches you forward, gives you Invisibility for 5 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "LIGHT",
+       "do": [["dash", 3.2, 0.3], ["effect", "minecraft:invisibility", 5, 0]]
+      },
+      {
+       "id": "power_emit_form1_2",
+       "name": "Daybreak",
+       "desc": "Everything around you: deals 15 light damage, gives Blindness for 5 seconds, gives Glowing for 12 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "LIGHT",
+       "do": [["damage", 15, "LIGHT"], ["effect", "minecraft:blindness", 5, 0], ["effect", "minecraft:glowing", 12, 0]]
+      }
+     ],
+     "passive": "CLEAR_SIGHT"
+    }
+   ],
+   "learns": ["ability_reveal_clear_horizon_bright_eyes", "ability_uncover_lantern_seeker_far_lantern", "ability_purify_sanctified_circle_sanctified_circle"]
+  },
+  {
+   "id": "power_ward",
+   "name": "Force-Field Generation",
+   "sourceWord": "WARD",
+   "build": "GENERATOR",
+   "description": "You create barriers around yourself and others.",
+   "rules": {
+    "weak": ["HURT"]
+   },
+   "evolves": [
+    {
+     "name": "Force-Field Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_ward_form1_1",
+       "name": "Living Rampart",
+       "desc": "You and allies nearby: gives Resistance II for 12 seconds, shields you for 14.",
+       "cost": 38,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:resistance", 12, 1], ["self", "minecraft:resistance", 12, 1], ["shield", 14]]
+      },
+      {
+       "id": "power_ward_form1_2",
+       "name": "Barrier Burst",
+       "desc": "Everything around you: deals 14 damage, knocks back.",
+       "cost": 52,
+       "cd": 70,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "PHYSICAL",
+       "do": [["damage", 14, "NONE"], ["push", 2.8, 0.3]]
+      }
+     ],
+     "passive": "ROOTED"
+    }
+   ],
+   "learns": ["ability_fortify_foundation_skill_3"]
+  },
+  {
+   "id": "power_roar",
+   "name": "Sonic Scream",
+   "sourceWord": "ROAR",
+   "build": "EMITTER",
+   "description": "You release a scream that can break bodies and nerves.",
+   "rules": {
+    "weak": ["SUBMERGED"],
+    "energy": "SOUND"
+   },
+   "evolves": [
+    {
+     "name": "Sound Generation",
+     "build": "GENERATOR",
+     "skills": [
+      {
+       "id": "power_roar_form1_1",
+       "name": "Shockwave",
+       "desc": "Everything around you: deals 9 sound damage, knocks back.",
+       "cost": 26,
+       "cd": 28,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "SOUND",
+       "do": [["damage", 9, "SOUND"], ["push", 1.8, 0.3]]
+      },
+      {
+       "id": "power_roar_form1_2",
+       "name": "Deafen",
+       "desc": "Everything ahead: gives Slowness II for 5 seconds, gives Blindness for 2 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "cone",
+       "range": 9,
+       "radius": 9,
+       "theme": "SOUND",
+       "do": [["effect", "minecraft:slowness", 5, 1], ["effect", "minecraft:blindness", 2, 0]]
+      }
+     ]
+    },
+    {
+     "name": "Sound Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_roar_form2_1",
+       "name": "Voice of Ruin",
+       "desc": "Everything ahead: deals 16 sound damage, knocks back, gives Weakness for 8 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "cone",
+       "range": 9,
+       "radius": 9,
+       "theme": "SOUND",
+       "do": [["damage", 16, "SOUND"], ["push", 2.4, 0.3], ["effect", "minecraft:weakness", 8, 0]]
+      },
+      {
+       "id": "power_roar_form2_2",
+       "name": "Final Note",
+       "desc": "One creature: deals 20 sound damage, gives Slowness IV for 4 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "SOUND",
+       "do": [["damage", 20, "SOUND"], ["effect", "minecraft:slowness", 4, 3]]
+      }
+     ],
+     "passive": "UNSHAKEN"
+    }
+   ],
+   "learns": ["power_echolocation_5", "ability_disrupt_breaker_pulse_disrupting_wave"]
+  },
+  {
+   "id": "power_exhale",
+   "name": "Wind Emission",
+   "sourceWord": "EXHALE",
+   "build": "EMITTER",
+   "description": "You breathe out gales.",
+   "rules": {
+    "weak": ["SUBMERGED"],
+    "energy": "WIND"
+   },
+   "evolves": [
+    {
+     "name": "Wind Generation",
+     "build": "GENERATOR",
+     "skills": [
+      {
+       "id": "power_exhale_form1_1",
+       "name": "Gale Wall",
+       "desc": "Everything ahead: deals 8 wind damage, knocks back.",
+       "cost": 26,
+       "cd": 28,
+       "target": "cone",
+       "range": 9,
+       "radius": 9,
+       "theme": "WIND",
+       "do": [["damage", 8, "WIND"], ["push", 2, 0.3]]
+      },
+      {
+       "id": "power_exhale_form1_2",
+       "name": "Tailwind",
+       "desc": "Yourself: gives you Speed II for 12 seconds, gives you Jump Boost for 12 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "WIND",
+       "do": [["effect", "minecraft:speed", 12, 1], ["effect", "minecraft:jump_boost", 12, 0]]
+      }
+     ]
+    },
+    {
+     "name": "Wind Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_exhale_form2_1",
+       "name": "Become the Wind",
+       "desc": "Yourself: gives you Invisibility for 8 seconds, gives you Speed III for 10 seconds, gives you Slow Falling for 12 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "WIND",
+       "do": [["effect", "minecraft:invisibility", 8, 0], ["effect", "minecraft:speed", 10, 2], ["effect", "minecraft:slow_falling", 12, 0]]
+      },
+      {
+       "id": "power_exhale_form2_2",
+       "name": "Hurricane",
+       "desc": "Everything around you: deals 14 wind damage, knocks back, throws targets up.",
+       "cost": 52,
+       "cd": 70,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "WIND",
+       "do": [["damage", 14, "WIND"], ["push", 2.6, 0.3], ["lift", 0.9]]
+      }
+     ],
+     "passive": "FEATHER"
+    }
+   ],
+   "learns": ["ability_disperse_wind_scattering_dispersing_gust", "ability_pierce_gale_needle_wind_needle", "ability_pierce_gale_needle_piercing_gale"]
+  },
+  {
+   "id": "power_surge",
+   "name": "Water Emission",
+   "sourceWord": "SURGE",
+   "build": "EMITTER",
+   "description": "You release sudden rushes of water.",
+   "rules": {
+    "weak": ["HOT"],
+    "energy": "WATER"
+   },
+   "evolves": [
+    {
+     "name": "Water Generation",
+     "build": "GENERATOR",
+     "skills": [
+      {
+       "id": "power_surge_form1_1",
+       "name": "Flood",
+       "desc": "A place you look at: deals 9 water damage, knocks back.",
+       "cost": 26,
+       "cd": 28,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "WATER",
+       "do": [["damage", 9, "WATER"], ["push", 1.6, 0.3]]
+      },
+      {
+       "id": "power_surge_form1_2",
+       "name": "Water Jet",
+       "desc": "One creature: deals 10 water damage, knocks back.",
+       "cost": 34,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "WATER",
+       "do": [["damage", 10, "WATER"], ["push", 1.2, 0.3]]
+      }
+     ]
+    },
+    {
+     "name": "Water Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_surge_form2_1",
+       "name": "Become the Tide",
+       "desc": "Yourself: launches you forward, shields you for 12, gives you Dolphin's Grace for 12 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "WATER",
+       "do": [["dash", 2.2, 0.3], ["shield", 12], ["effect", "minecraft:dolphins_grace", 12, 0]]
+      },
+      {
+       "id": "power_surge_form2_2",
+       "name": "Deluge",
+       "desc": "Everything around you: deals 15 water damage, knocks back, gives Slowness II for 5 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "WATER",
+       "do": [["damage", 15, "WATER"], ["push", 2.4, 0.3], ["effect", "minecraft:slowness", 5, 1]]
+      }
+     ],
+     "passive": "WATERBORN"
+    }
+   ]
+  },
+  {
+   "id": "power_quake",
+   "name": "Earthquake Generation",
+   "sourceWord": "QUAKE",
+   "build": "GENERATOR",
+   "description": "You shake the ground around you.",
+   "rules": {
+    "weak": ["AIRBORNE"],
+    "against": ["FLYING"],
+    "energy": "EARTH"
+   },
+   "evolves": [
+    {
+     "name": "Earthquake Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_quake_form1_1",
+       "name": "World Shaker",
+       "desc": "Everything around you: deals 16 earth damage, throws targets up.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "EARTH",
+       "do": [["damage", 16, "EARTH"], ["lift", 1.2]]
+      },
+      {
+       "id": "power_quake_form1_2",
+       "name": "Fault Line",
+       "desc": "Everything ahead: deals 17 earth damage, gives Slowness III for 7 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "cone",
+       "range": 9,
+       "radius": 9,
+       "theme": "EARTH",
+       "do": [["damage", 17, "EARTH"], ["effect", "minecraft:slowness", 7, 2]]
+      }
+     ],
+     "passive": "ROOTED"
+    }
+   ],
+   "learns": ["ability_sense_threat_reader_threat_glimpse"]
+  },
+  {
+   "id": "power_shelter",
+   "name": "Earth Emission",
+   "sourceWord": "SHELTER",
+   "build": "EMITTER",
+   "description": "You create stone to armour yourself and shield others.",
+   "rules": {
+    "toll": ["SLOW"],
+    "energy": "EARTH"
+   },
+   "evolves": [
+    {
+     "name": "Earth Generation",
+     "build": "GENERATOR",
+     "skills": [
+      {
+       "id": "power_shelter_form1_1",
+       "name": "Boulder",
+       "desc": "One creature: deals 11 earth damage.",
+       "cost": 26,
+       "cd": 28,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "EARTH",
+       "do": [["damage", 11, "EARTH"]]
+      },
+      {
+       "id": "power_shelter_form1_2",
+       "name": "Stone Shelter",
+       "desc": "You and allies nearby: gives Resistance for 9 seconds, gives you Slowness for 2 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "EARTH",
+       "do": [["effect", "minecraft:resistance", 9, 0], ["self", "minecraft:resistance", 9, 0], ["self", "minecraft:slowness", 2, 0]]
+      }
+     ]
+    },
+    {
+     "name": "Earth Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_shelter_form2_1",
+       "name": "Body of Stone",
+       "desc": "Yourself: gives you Resistance III for 12 seconds, shields you for 12.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "EARTH",
+       "do": [["effect", "minecraft:resistance", 12, 2], ["shield", 12]]
+      },
+      {
+       "id": "power_shelter_form2_2",
+       "name": "Mountain Fall",
+       "desc": "A place you look at: deals 18 earth damage, gives Slowness III for 5 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "EARTH",
+       "do": [["damage", 18, "EARTH"], ["effect", "minecraft:slowness", 5, 2]]
+      }
+     ],
+     "passive": "ROOTED"
+    }
+   ],
+   "learns": ["ability_fortify_foundation_skill_1"]
+  },
+  {
+   "id": "power_freeze",
+   "name": "Ice Generation",
+   "sourceWord": "FREEZE",
+   "build": "GENERATOR",
+   "description": "You create ice and frost.",
+   "rules": {
+    "weak": ["HOT"],
+    "against": ["FIREPROOF"],
+    "energy": "ICE"
+   },
+   "evolves": [
+    {
+     "name": "Ice Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_freeze_form1_1",
+       "name": "Become Winter",
+       "desc": "Everything around you: deals 13 ice damage, freezes, gives Slowness III for 6 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "ICE",
+       "do": [["damage", 13, "ICE"], ["freeze", 8], ["effect", "minecraft:slowness", 6, 2]]
+      },
+      {
+       "id": "power_freeze_form1_2",
+       "name": "Ice Age",
+       "desc": "A place you look at: deals 16 ice damage, freezes.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "ICE",
+       "do": [["damage", 16, "ICE"], ["freeze", 10]]
+      }
+     ],
+     "passive": "FROSTPROOF"
+    }
+   ]
+  },
+  {
+   "id": "power_breathe",
+   "name": "Oxygen Emission",
+   "sourceWord": "BREATHE",
+   "build": "EMITTER",
+   "description": "You create air to breathe, even deep underwater.",
+   "rules": {
+    "toll": ["IGNITE"]
+   },
+   "evolves": [
+    {
+     "name": "Oxygen Generation",
+     "build": "GENERATOR",
+     "skills": [
+      {
+       "id": "power_breathe_form1_1",
+       "name": "Fresh Air",
+       "desc": "You and allies nearby: gives Water Breathing for 60 seconds, heals 4.",
+       "cost": 26,
+       "cd": 28,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "WIND",
+       "do": [["effect", "minecraft:water_breathing", 60, 0], ["self", "minecraft:water_breathing", 60, 0], ["heal", 4]]
+      },
+      {
+       "id": "power_breathe_form1_2",
+       "name": "Heavy Air",
+       "desc": "Everything around you: gives Slowness II for 7 seconds, gives Weakness for 7 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "WIND",
+       "do": [["effect", "minecraft:slowness", 7, 1], ["effect", "minecraft:weakness", 7, 0]]
+      }
+     ]
+    },
+    {
+     "name": "Oxygen Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_breathe_form2_1",
+       "name": "Breath of Life",
+       "desc": "You and allies nearby: heals 10, gives Water Breathing for 90 seconds, removes harmful effects.",
+       "cost": 38,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "WIND",
+       "do": [["heal", 10], ["effect", "minecraft:water_breathing", 90, 0], ["self", "minecraft:water_breathing", 90, 0], ["cleanse"]]
+      },
+      {
+       "id": "power_breathe_form2_2",
+       "name": "Empty Lungs",
+       "desc": "One creature: deals 14 wind damage, gives Slowness IV for 6 seconds, gives Blindness for 3 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "WIND",
+       "do": [["damage", 14, "WIND"], ["effect", "minecraft:slowness", 6, 3], ["effect", "minecraft:blindness", 3, 0]]
+      }
+     ],
+     "passive": "WATERBORN"
+    }
+   ],
+   "learns": ["ability_purify_pure_vessel_purifying_breath", "ability_endure_lasting_vessel_enduring_breath"]
+  },
+  {
+   "id": "power_corrode",
+   "name": "Acid Emission",
+   "sourceWord": "CORRODE",
+   "build": "EMITTER",
+   "description": "You create acid that eats through flesh and armour.",
+   "rules": {
+    "against": ["GOLD"]
+   },
+   "evolves": [
+    {
+     "name": "Acid Generation",
+     "build": "GENERATOR",
+     "skills": [
+      {
+       "id": "power_corrode_form1_1",
+       "name": "Acid Rain",
+       "desc": "A place you look at: deals 8 water damage, gives Poison for 6 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "WATER",
+       "do": [["damage", 8, "WATER"], ["effect", "minecraft:poison", 6, 0]]
+      },
+      {
+       "id": "power_corrode_form1_2",
+       "name": "Melt Armour",
+       "desc": "One creature: deals 8 water damage, gives Weakness II for 8 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "WATER",
+       "do": [["damage", 8, "WATER"], ["effect", "minecraft:weakness", 8, 1]]
+      }
+     ]
+    },
+    {
+     "name": "Acid Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_corrode_form2_1",
+       "name": "Become Acid",
+       "desc": "Everything around you: deals 13 water damage, gives Poison II for 8 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "WATER",
+       "do": [["damage", 13, "WATER"], ["effect", "minecraft:poison", 8, 1]]
+      },
+      {
+       "id": "power_corrode_form2_2",
+       "name": "Dissolving Touch",
+       "desc": "One creature: deals 20 water damage, gives Weakness III for 10 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "WATER",
+       "do": [["damage", 20, "WATER"], ["effect", "minecraft:weakness", 10, 2]]
+      }
+     ],
+     "passive": "CLEAN"
+    }
+   ],
+   "learns": ["ability_weaken_foundation_skill_2", "ability_weaken_blight_touch_feeble_touch"]
+  },
+  {
+   "id": "power_bloom",
+   "name": "Flower Emission",
+   "sourceWord": "BLOOM",
+   "build": "EMITTER",
+   "description": "You create flowers that heal, and briars that tear.",
+   "rules": {
+    "weak": ["HOT"]
+   },
+   "evolves": [
+    {
+     "name": "Flower Generation",
+     "build": "GENERATOR",
+     "skills": [
+      {
+       "id": "power_bloom_form1_1",
+       "name": "Petal Storm",
+       "desc": "Everything ahead: deals 8 earth damage, gives Slowness for 4 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "cone",
+       "range": 9,
+       "radius": 9,
+       "theme": "NATURE",
+       "do": [["damage", 8, "EARTH"], ["effect", "minecraft:slowness", 4, 0]]
+      },
+      {
+       "id": "power_bloom_form1_2",
+       "name": "Healing Garden",
+       "desc": "You and allies nearby: heals 6, gives Regeneration for 6 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "NATURE",
+       "do": [["heal", 6], ["effect", "minecraft:regeneration", 6, 0], ["self", "minecraft:regeneration", 6, 0]]
+      }
+     ]
+    },
+    {
+     "name": "Flower Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_bloom_form2_1",
+       "name": "Living Garden",
+       "desc": "You and allies nearby: gives Regeneration II for 14 seconds, heals 6.",
+       "cost": 38,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "NATURE",
+       "do": [["effect", "minecraft:regeneration", 14, 1], ["self", "minecraft:regeneration", 14, 1], ["heal", 6]]
+      },
+      {
+       "id": "power_bloom_form2_2",
+       "name": "Blossom Burst",
+       "desc": "A place you look at: deals 15 earth damage, gives Poison for 8 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "NATURE",
+       "do": [["damage", 15, "EARTH"], ["effect", "minecraft:poison", 8, 0]]
+      }
+     ],
+     "passive": "MENDING"
+    }
+   ]
+  },
+  {
+   "id": "power_propel",
+   "name": "Kinetic Energy Emission",
+   "sourceWord": "PROPEL",
+   "build": "EMITTER",
+   "description": "You create raw force, to launch yourself or to strike.",
+   "rules": {
+    "toll": ["SLOW"],
+    "energy": "FORCE"
+   },
+   "evolves": [
+    {
+     "name": "Kinetic Energy Generation",
+     "build": "GENERATOR",
+     "skills": [
+      {
+       "id": "power_propel_form1_1",
+       "name": "Cannonball",
+       "desc": "Yourself: launches you forward, gives you Resistance for 4 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "PHYSICAL",
+       "do": [["dash", 2.4, 0.3], ["effect", "minecraft:resistance", 4, 0]]
+      },
+      {
+       "id": "power_propel_form1_2",
+       "name": "Force Burst",
+       "desc": "Everything around you: deals 9 damage, knocks back.",
+       "cost": 34,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "PHYSICAL",
+       "do": [["damage", 9, "NONE"], ["push", 2.2, 0.3]]
+      }
+     ]
+    },
+    {
+     "name": "Kinetic Energy Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_propel_form2_1",
+       "name": "Unstoppable",
+       "desc": "Yourself: launches you forward, gives you Resistance III for 6 seconds, gives you Strength for 8 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "PHYSICAL",
+       "do": [["dash", 3, 0.3], ["effect", "minecraft:resistance", 6, 2], ["effect", "minecraft:strength", 8, 0]]
+      },
+      {
+       "id": "power_propel_form2_2",
+       "name": "Impact Point",
+       "desc": "A place you look at: deals 18 damage, knocks back.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "PHYSICAL",
+       "do": [["damage", 18, "NONE"], ["push", 3, 0.3]]
+      }
+     ],
+     "passive": "SWIFT"
+    }
+   ],
+   "learns": ["ability_pierce_point_fighter_driving_point"]
+  },
+  {
+   "id": "power_repel",
+   "name": "Repulsion Field",
+   "sourceWord": "REPEL",
+   "build": "GENERATOR",
+   "description": "You create a field that shoves everything away from you.",
+   "rules": {
+    "against": ["LARGE"],
+    "energy": "FORCE"
+   },
+   "evolves": [
+    {
+     "name": "Repulsion Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_repel_form1_1",
+       "name": "Untouchable",
+       "desc": "Yourself: gives you Resistance III for 10 seconds, shields you for 10.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:resistance", 10, 2], ["shield", 10]]
+      },
+      {
+       "id": "power_repel_form1_2",
+       "name": "Reject",
+       "desc": "Everything around you: deals 15 damage, knocks back, throws targets up.",
+       "cost": 52,
+       "cd": 70,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "PHYSICAL",
+       "do": [["damage", 15, "NONE"], ["push", 3.4, 0.3], ["lift", 0.6]]
+      }
+     ],
+     "passive": "UNSHAKEN"
+    }
+   ]
+  },
+  {
+   "id": "power_thunder",
+   "name": "Electricity Manipulation",
+   "sourceWord": "THUNDER",
+   "build": "MANIPULATOR",
+   "description": "You bend lightning, and move the way it does.",
+   "rules": {
+    "strong": ["LIGHTNING"],
+    "weak": ["NO_LIGHTNING"],
+    "against": ["LEATHER"]
+   },
+   "evolves": [
+    {
+     "name": "Electricity Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_thunder_form1_1",
+       "name": "Command the Storm",
+       "desc": "A place you look at: deals 19 lightning damage, gives Slowness IV for 3 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "LIGHTNING",
+       "do": [["damage", 19, "LIGHTNING"], ["effect", "minecraft:slowness", 3, 3]]
+      },
+      {
+       "id": "power_thunder_form1_2",
+       "name": "Living Circuit",
+       "desc": "You and allies nearby: gives Haste II for 12 seconds, gives Speed II for 12 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "LIGHTNING",
+       "do": [["effect", "minecraft:haste", 12, 1], ["self", "minecraft:haste", 12, 1], ["effect", "minecraft:speed", 12, 1], ["self", "minecraft:speed", 12, 1]]
+      }
+     ],
+     "passive": "QUICK_HANDS"
+    }
+   ],
+   "learns": ["ability_sense_foundation_skill_1", "ability_disrupt_breaker_pulse_interference_shot"]
+  },
+  {
+   "id": "power_echo",
+   "name": "Sound Control",
+   "sourceWord": "ECHO",
+   "build": "CONTROLLER",
+   "description": "You repeat, aim and reshape sounds.",
+   "rules": {
+    "weak": ["SUBMERGED"]
+   },
+   "evolves": [
+    {
+     "name": "Sound Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_echo_form1_1",
+       "name": "Echo Chamber",
+       "desc": "Everything around you: deals 9 sound damage, gives Weakness for 5 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "SOUND",
+       "do": [["damage", 9, "SOUND"], ["effect", "minecraft:weakness", 5, 0]]
+      },
+      {
+       "id": "power_echo_form1_2",
+       "name": "Sound Cannon",
+       "desc": "One creature: deals 10 sound damage, knocks back.",
+       "cost": 34,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "SOUND",
+       "do": [["damage", 10, "SOUND"], ["push", 1.4, 0.3]]
+      }
+     ]
+    },
+    {
+     "name": "Sound Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_echo_form2_1",
+       "name": "Command Silence or Song",
+       "desc": "Everything around you: deals 14 sound damage, gives Slowness III for 6 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "SOUND",
+       "do": [["damage", 14, "SOUND"], ["effect", "minecraft:slowness", 6, 2]]
+      },
+      {
+       "id": "power_echo_form2_2",
+       "name": "Thousand Echoes",
+       "desc": "A place you look at: deals 18 sound damage, gives Blindness for 3 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "SOUND",
+       "do": [["damage", 18, "SOUND"], ["effect", "minecraft:blindness", 3, 0]]
+      }
+     ],
+     "passive": "CLEAR_SIGHT"
+    }
+   ],
+   "learns": ["power_echolocation_1", "power_echolocation_2", "power_echolocation_4"]
+  },
+  {
+   "id": "power_cool",
+   "name": "Cold Control",
+   "sourceWord": "COOL",
+   "build": "CONTROLLER",
+   "description": "You move heat out of things until they grow cold.",
+   "rules": {
+    "strong": ["COLD"],
+    "weak": ["HOT"],
+    "against": ["FIREPROOF"]
+   },
+   "evolves": [
+    {
+     "name": "Cold Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_cool_form1_1",
+       "name": "Cold Snap",
+       "desc": "A place you look at: deals 8 ice damage, freezes.",
+       "cost": 26,
+       "cd": 28,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "ICE",
+       "do": [["damage", 8, "ICE"], ["freeze", 5]]
+      },
+      {
+       "id": "power_cool_form1_2",
+       "name": "Chill the Blood",
+       "desc": "One creature: deals 9 ice damage, gives Slowness II for 6 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "ICE",
+       "do": [["damage", 9, "ICE"], ["effect", "minecraft:slowness", 6, 1]]
+      }
+     ]
+    },
+    {
+     "name": "Cold Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_cool_form2_1",
+       "name": "Absolute Winter",
+       "desc": "Everything around you: deals 14 ice damage, freezes, gives Slowness III for 8 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "ICE",
+       "do": [["damage", 14, "ICE"], ["freeze", 9], ["effect", "minecraft:slowness", 8, 2]]
+      },
+      {
+       "id": "power_cool_form2_2",
+       "name": "Heartfreeze",
+       "desc": "One creature: deals 18 ice damage, freezes, gives Weakness II for 8 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "ICE",
+       "do": [["damage", 18, "ICE"], ["freeze", 10], ["effect", "minecraft:weakness", 8, 1]]
+      }
+     ],
+     "passive": "FROSTPROOF"
+    }
+   ],
+   "learns": ["ability_weaken_foundation_skill_3"]
+  },
+  {
+   "id": "power_glide",
+   "name": "Air Control",
+   "sourceWord": "GLIDE",
+   "build": "CONTROLLER",
+   "description": "You ride the air and steer it.",
+   "rules": {
+    "weak": ["SUBMERGED", "ROOFED"]
+   },
+   "evolves": [
+    {
+     "name": "Air Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_glide_form1_1",
+       "name": "Downdraft",
+       "desc": "A place you look at: deals 9 wind damage, gives Slowness II for 4 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "WIND",
+       "do": [["damage", 9, "WIND"], ["effect", "minecraft:slowness", 4, 1]]
+      },
+      {
+       "id": "power_glide_form1_2",
+       "name": "Updraft",
+       "desc": "You and allies nearby: gives Jump Boost II for 12 seconds, gives Slow Falling for 14 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "WIND",
+       "do": [["effect", "minecraft:jump_boost", 12, 1], ["self", "minecraft:jump_boost", 12, 1], ["effect", "minecraft:slow_falling", 14, 0], ["self", "minecraft:slow_falling", 14, 0]]
+      }
+     ]
+    },
+    {
+     "name": "Air Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_glide_form2_1",
+       "name": "Lord of the Sky",
+       "desc": "Yourself: gives you Levitation III for 4 seconds, gives you Slow Falling for 20 seconds, gives you Speed II for 10 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "WIND",
+       "do": [["effect", "minecraft:levitation", 4, 2], ["effect", "minecraft:slow_falling", 20, 0], ["effect", "minecraft:speed", 10, 1]]
+      },
+      {
+       "id": "power_glide_form2_2",
+       "name": "Eye of the Storm",
+       "desc": "Everything around you: deals 15 wind damage, knocks back, throws targets up.",
+       "cost": 52,
+       "cd": 70,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "WIND",
+       "do": [["damage", 15, "WIND"], ["push", 2.2, 0.3], ["lift", 1.1]]
+      }
+     ],
+     "passive": "FEATHER"
+    }
+   ],
+   "learns": ["ability_disperse_wind_scattering_scatter_arc", "ability_pierce_gale_needle_gale_lance"]
+  },
+  {
+   "id": "power_grow",
+   "name": "Plant Control",
+   "sourceWord": "GROW",
+   "build": "CONTROLLER",
+   "description": "You command living plants and hurry their growth.",
+   "rules": {
+    "weak": ["NO_PLANTS"]
+   },
+   "evolves": [
+    {
+     "name": "Plant Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_grow_form1_1",
+       "name": "Strangling Vines",
+       "desc": "One creature: deals 8 earth damage, gives Slowness III for 6 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "NATURE",
+       "do": [["damage", 8, "EARTH"], ["effect", "minecraft:slowness", 6, 2]]
+      },
+      {
+       "id": "power_grow_form1_2",
+       "name": "Regrowth",
+       "desc": "You and allies nearby: gives Regeneration for 8 seconds, heals 4.",
+       "cost": 34,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "NATURE",
+       "do": [["effect", "minecraft:regeneration", 8, 0], ["self", "minecraft:regeneration", 8, 0], ["heal", 4]]
+      }
+     ]
+    },
+    {
+     "name": "Plant Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_grow_form2_1",
+       "name": "Forest Wakes",
+       "desc": "A place you look at: deals 15 earth damage, gives Slowness IV for 8 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "NATURE",
+       "do": [["damage", 15, "EARTH"], ["effect", "minecraft:slowness", 8, 3]]
+      },
+      {
+       "id": "power_grow_form2_2",
+       "name": "Evergreen",
+       "desc": "You and allies nearby: gives Regeneration II for 14 seconds, heals 8.",
+       "cost": 52,
+       "cd": 70,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "NATURE",
+       "do": [["effect", "minecraft:regeneration", 14, 1], ["self", "minecraft:regeneration", 14, 1], ["heal", 8]]
+      }
+     ],
+     "passive": "MENDING"
+    }
+   ],
+   "learns": ["ability_mend_field_medic_repair_wounds", "ability_hunt_trail_hunter_trail_reading"]
+  },
+  {
+   "id": "power_push",
+   "name": "Force Manipulation",
+   "sourceWord": "PUSH",
+   "build": "MANIPULATOR",
+   "description": "You push and press on things without touching them.",
+   "rules": {
+    "against": ["LARGE"]
+   },
+   "evolves": [
+    {
+     "name": "Force Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_push_form1_1",
+       "name": "Unseen Hand",
+       "desc": "One creature: deals 17 damage, throws targets up, knocks back.",
+       "cost": 38,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["damage", 17, "NONE"], ["lift", 1.3], ["push", 1.5, 0.3]]
+      },
+      {
+       "id": "power_push_form1_2",
+       "name": "Press Down",
+       "desc": "A place you look at: deals 15 damage, gives Slowness V for 8 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "PHYSICAL",
+       "do": [["damage", 15, "NONE"], ["effect", "minecraft:slowness", 8, 4]]
+      }
+     ],
+     "passive": "UNSHAKEN"
+    }
+   ]
+  },
+  {
+   "id": "power_pivot",
+   "name": "Vector Manipulation",
+   "sourceWord": "PIVOT",
+   "build": "MANIPULATOR",
+   "description": "You change the direction of whatever is moving.",
+   "rules": {
+    "against": ["STILL"]
+   },
+   "evolves": [
+    {
+     "name": "Vector Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_pivot_form1_1",
+       "name": "Turn the World",
+       "desc": "Everything around you: deals 13 wind damage, knocks back, throws targets up.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "WIND",
+       "do": [["damage", 13, "WIND"], ["push", 2.2, 0.3], ["lift", 0.7]]
+      },
+      {
+       "id": "power_pivot_form1_2",
+       "name": "Redirected Fate",
+       "desc": "One creature: deals 20 wind damage.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "WIND",
+       "do": [["damage", 20, "WIND"]]
+      }
+     ],
+     "passive": "SWIFT"
+    }
+   ]
+  },
+  {
+   "id": "power_guide",
+   "name": "Trajectory Control",
+   "sourceWord": "GUIDE",
+   "build": "CONTROLLER",
+   "description": "You choose the path a moving thing takes.",
+   "rules": {
+    "against": ["CLOSE"]
+   },
+   "evolves": [
+    {
+     "name": "Trajectory Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_guide_form1_1",
+       "name": "Homing Shot",
+       "desc": "One creature: deals 9 damage, gives Glowing for 6 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["damage", 9, "NONE"], ["effect", "minecraft:glowing", 6, 0]]
+      },
+      {
+       "id": "power_guide_form1_2",
+       "name": "Curveball",
+       "desc": "A place you look at: deals 8 damage.",
+       "cost": 34,
+       "cd": 40,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "PHYSICAL",
+       "do": [["damage", 8, "NONE"]]
+      }
+     ]
+    },
+    {
+     "name": "Trajectory Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_guide_form2_1",
+       "name": "Every Path",
+       "desc": "Everything around you: deals 14 damage, gives Slowness II for 4 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "PHYSICAL",
+       "do": [["damage", 14, "NONE"], ["effect", "minecraft:slowness", 4, 1]]
+      },
+      {
+       "id": "power_guide_form2_2",
+       "name": "Certain Hit",
+       "desc": "One creature: deals 22 damage.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["damage", 22, "NONE"]]
+      }
+     ],
+     "passive": "TRUE_SHOT"
+    }
+   ],
+   "learns": ["ability_focus_precision_striker_target_focus", "ability_mark_foundation_skill_1", "ability_focus_precision_striker_precision_blow"]
+  },
+  {
+   "id": "power_hasten",
+   "name": "Acceleration Control",
+   "sourceWord": "HASTEN",
+   "build": "CONTROLLER",
+   "description": "You make what is already moving go faster.",
+   "rules": {
+    "toll": ["SLOW"]
+   },
+   "evolves": [
+    {
+     "name": "Acceleration Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_hasten_form1_1",
+       "name": "Rush",
+       "desc": "You and allies nearby: gives Speed II for 10 seconds, gives Haste for 10 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "WIND",
+       "do": [["effect", "minecraft:speed", 10, 1], ["self", "minecraft:speed", 10, 1], ["effect", "minecraft:haste", 10, 0], ["self", "minecraft:haste", 10, 0]]
+      },
+      {
+       "id": "power_hasten_form1_2",
+       "name": "Hurl",
+       "desc": "One creature: deals 10 wind damage, knocks back.",
+       "cost": 34,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "WIND",
+       "do": [["damage", 10, "WIND"], ["push", 2, 0.3]]
+      }
+     ]
+    },
+    {
+     "name": "Acceleration Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_hasten_form2_1",
+       "name": "Faster Than Fear",
+       "desc": "Yourself: gives you Speed IV for 12 seconds, gives you Haste III for 12 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "WIND",
+       "do": [["effect", "minecraft:speed", 12, 3], ["effect", "minecraft:haste", 12, 2]]
+      },
+      {
+       "id": "power_hasten_form2_2",
+       "name": "Terminal Speed",
+       "desc": "One creature: deals 20 wind damage, knocks back.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "WIND",
+       "do": [["damage", 20, "WIND"], ["push", 2.6, 0.3]]
+      }
+     ],
+     "passive": "SWIFT"
+    }
+   ],
+   "learns": ["ability_hunt_trail_hunter_pursuit_sprint"]
+  },
+  {
+   "id": "power_slow",
+   "name": "Momentum Control",
+   "sourceWord": "SLOW",
+   "build": "CONTROLLER",
+   "description": "You drain the weight out of anything that moves.",
+   "rules": {
+    "against": ["STILL"]
+   },
+   "evolves": [
+    {
+     "name": "Momentum Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_slow_form1_1",
+       "name": "Dead Weight",
+       "desc": "Everything around you: gives Slowness III for 7 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:slowness", 7, 2]]
+      },
+      {
+       "id": "power_slow_form1_2",
+       "name": "Spent Force",
+       "desc": "Yourself: gives you Resistance II for 8 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:resistance", 8, 1]]
+      }
+     ]
+    },
+    {
+     "name": "Momentum Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_slow_form2_1",
+       "name": "Nothing Moves",
+       "desc": "Everything around you: gives Slowness V for 8 seconds, gives Weakness II for 8 seconds, deals 10 damage.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:slowness", 8, 4], ["effect", "minecraft:weakness", 8, 1], ["damage", 10, "NONE"]]
+      },
+      {
+       "id": "power_slow_form2_2",
+       "name": "Borrowed Weight",
+       "desc": "One creature: deals 19 damage, gives Slowness III for 5 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["damage", 19, "NONE"], ["effect", "minecraft:slowness", 5, 2]]
+      }
+     ],
+     "passive": "UNSHAKEN"
+    }
+   ],
+   "learns": ["ability_weaken_exhaustion_artist_faltering_step", "ability_weaken_exhaustion_artist_exhausting_wave"]
+  },
+  {
+   "id": "power_still",
+   "name": "Motion Manipulation",
+   "sourceWord": "STILL",
+   "build": "MANIPULATOR",
+   "description": "You decide what may move, and what stays in place.",
+   "rules": {
+    "weak": ["CROWD"]
+   },
+   "evolves": [
+    {
+     "name": "Motion Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_still_form1_1",
+       "name": "Absolute Stillness",
+       "desc": "Everything around you: gives Slowness VII for 7 seconds, gives Weakness II for 7 seconds, deals 8 ice damage.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "ICE",
+       "do": [["effect", "minecraft:slowness", 7, 6], ["effect", "minecraft:weakness", 7, 1], ["damage", 8, "ICE"]]
+      },
+      {
+       "id": "power_still_form1_2",
+       "name": "Held Breath",
+       "desc": "One creature: deals 15 ice damage, gives Slowness VII for 8 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "ICE",
+       "do": [["damage", 15, "ICE"], ["effect", "minecraft:slowness", 8, 6]]
+      }
+     ],
+     "passive": "UNSHAKEN"
+    }
+   ],
+   "learns": ["ability_focus_clear_mind_centered_mind"]
+  },
+  {
+   "id": "power_lift",
+   "name": "Gravity Manipulation",
+   "sourceWord": "LIFT",
+   "build": "MANIPULATOR",
+   "description": "You make things lighter, until they float.",
+   "rules": {
+    "against": ["FAR"]
+   },
+   "evolves": [
+    {
+     "name": "Gravity Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_lift_form1_1",
+       "name": "Weightless",
+       "desc": "You and allies nearby: gives Slow Falling for 20 seconds, gives Jump Boost III for 14 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:slow_falling", 20, 0], ["self", "minecraft:slow_falling", 20, 0], ["effect", "minecraft:jump_boost", 14, 2], ["self", "minecraft:jump_boost", 14, 2]]
+      },
+      {
+       "id": "power_lift_form1_2",
+       "name": "Gravity Well",
+       "desc": "A place you look at: deals 16 damage, gives Slowness IV for 6 seconds, drags targets toward you.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "PHYSICAL",
+       "do": [["damage", 16, "NONE"], ["effect", "minecraft:slowness", 6, 3], ["push", -1.6, 0.1]]
+      }
+     ],
+     "passive": "FEATHER"
+    }
+   ]
+  },
+  {
+   "id": "power_gather",
+   "name": "Density Manipulation",
+   "sourceWord": "GATHER",
+   "build": "MANIPULATOR",
+   "description": "You pack matter tightly together, and draw it in.",
+   "rules": {
+    "toll": ["SLOW"]
+   },
+   "evolves": [
+    {
+     "name": "Density Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_gather_form1_1",
+       "name": "Collapse Inward",
+       "desc": "A place you look at: deals 17 earth damage, drags targets toward you, gives Slowness III for 5 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "EARTH",
+       "do": [["damage", 17, "EARTH"], ["push", -2, 0.1], ["effect", "minecraft:slowness", 5, 2]]
+      },
+      {
+       "id": "power_gather_form1_2",
+       "name": "Dense as Iron",
+       "desc": "Yourself: gives you Resistance III for 12 seconds, gives you Strength for 10 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "EARTH",
+       "do": [["effect", "minecraft:resistance", 12, 2], ["effect", "minecraft:strength", 10, 0]]
+      }
+     ],
+     "passive": "ROOTED"
+    }
+   ]
+  },
+  {
+   "id": "power_shape",
+   "name": "Shape Manipulation",
+   "sourceWord": "SHAPE",
+   "build": "MANIPULATOR",
+   "description": "You change the shape of a thing without changing what it is.",
+   "rules": {
+    "against": ["LARGE"]
+   },
+   "evolves": [
+    {
+     "name": "Shape Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_shape_form1_1",
+       "name": "Perfect Form",
+       "desc": "Yourself: gives you Strength II for 12 seconds, gives you Resistance II for 10 seconds, heals 8.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "EARTH",
+       "do": [["effect", "minecraft:strength", 12, 1], ["effect", "minecraft:resistance", 10, 1], ["heal", 8]]
+      },
+      {
+       "id": "power_shape_form1_2",
+       "name": "Unshape",
+       "desc": "One creature: deals 19 earth damage, gives Weakness III for 9 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "EARTH",
+       "do": [["damage", 19, "EARTH"], ["effect", "minecraft:weakness", 9, 2]]
+      }
+     ],
+     "passive": "MENDING"
+    }
+   ]
+  },
+  {
+   "id": "power_shrink",
+   "name": "Size Control",
+   "sourceWord": "SHRINK",
+   "build": "CONTROLLER",
+   "description": "You make things smaller, yourself included.",
+   "rules": {
+    "toll": ["FRAIL"]
+   },
+   "evolves": [
+    {
+     "name": "Size Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_shrink_form1_1",
+       "name": "Slip Away",
+       "desc": "Yourself: gives you Invisibility for 7 seconds, gives you Speed II for 9 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:invisibility", 7, 0], ["effect", "minecraft:speed", 9, 1]]
+      },
+      {
+       "id": "power_shrink_form1_2",
+       "name": "Belittle",
+       "desc": "One creature: gives Weakness III for 9 seconds, gives Slowness for 5 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:weakness", 9, 2], ["effect", "minecraft:slowness", 5, 0]]
+      }
+     ]
+    },
+    {
+     "name": "Size Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_shrink_form2_1",
+       "name": "Speck",
+       "desc": "Yourself: gives you Invisibility for 12 seconds, gives you Speed III for 12 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:invisibility", 12, 0], ["effect", "minecraft:speed", 12, 2]]
+      },
+      {
+       "id": "power_shrink_form2_2",
+       "name": "Crush Small",
+       "desc": "One creature: deals 19 damage, gives Weakness III for 10 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["damage", 19, "NONE"], ["effect", "minecraft:weakness", 10, 2]]
+      }
+     ],
+     "passive": "UNNOTICED"
+    }
+   ]
+  },
+  {
+   "id": "power_temper",
+   "name": "Hardness Control",
+   "sourceWord": "TEMPER",
+   "build": "CONTROLLER",
+   "description": "You decide how hard or soft a thing is.",
+   "rules": {
+    "weak": ["COLD"]
+   },
+   "evolves": [
+    {
+     "name": "Hardness Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_temper_form1_1",
+       "name": "Brittle Touch",
+       "desc": "One creature: deals 10 earth damage, gives Weakness for 6 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "EARTH",
+       "do": [["damage", 10, "EARTH"], ["effect", "minecraft:weakness", 6, 0]]
+      },
+      {
+       "id": "power_temper_form1_2",
+       "name": "Iron Skin",
+       "desc": "Yourself: gives you Resistance II for 9 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "EARTH",
+       "do": [["effect", "minecraft:resistance", 9, 1]]
+      }
+     ]
+    },
+    {
+     "name": "Hardness Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_temper_form2_1",
+       "name": "Unbreakable",
+       "desc": "Yourself: gives you Resistance IV for 12 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "EARTH",
+       "do": [["effect", "minecraft:resistance", 12, 3]]
+      },
+      {
+       "id": "power_temper_form2_2",
+       "name": "Shatterpoint",
+       "desc": "Everything around you: deals 15 earth damage, gives Weakness II for 9 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "EARTH",
+       "do": [["damage", 15, "EARTH"], ["effect", "minecraft:weakness", 9, 1]]
+      }
+     ],
+     "passive": "ROOTED"
+    }
+   ],
+   "learns": ["ability_fortify_wallbearer_reinforce", "ability_weaken_foundation_skill_2", "ability_endure_foundation_skill_2"]
+  },
+  {
+   "id": "power_resonate",
+   "name": "Vibration Manipulation",
+   "sourceWord": "RESONATE",
+   "build": "MANIPULATOR",
+   "description": "You match a vibration, then strengthen it or still it.",
+   "rules": {
+    "toll": ["ACHE"]
+   },
+   "evolves": [
+    {
+     "name": "Vibration Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_resonate_form1_1",
+       "name": "Perfect Pitch",
+       "desc": "One creature: deals 21 sound damage.",
+       "cost": 38,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "SOUND",
+       "do": [["damage", 21, "SOUND"]]
+      },
+      {
+       "id": "power_resonate_form1_2",
+       "name": "Shared Rhythm",
+       "desc": "You and allies nearby: gives Haste II for 12 seconds, gives Strength for 10 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "SOUND",
+       "do": [["effect", "minecraft:haste", 12, 1], ["self", "minecraft:haste", 12, 1], ["effect", "minecraft:strength", 10, 0], ["self", "minecraft:strength", 10, 0]]
+      }
+     ],
+     "passive": "QUICK_HANDS"
+    }
+   ],
+   "learns": ["power_echolocation_1", "ability_sense_foundation_skill_2", "ability_disrupt_foundation_skill_3"]
+  },
+  {
+   "id": "power_silence",
+   "name": "Silence Control",
+   "sourceWord": "SILENCE",
+   "build": "CONTROLLER",
+   "description": "You spread silence and shape it.",
+   "rules": {
+    "against": ["UNDEAD"]
+   },
+   "evolves": [
+    {
+     "name": "Silence Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_silence_form1_1",
+       "name": "Hush",
+       "desc": "Everything around you: gives Weakness for 8 seconds, makes creatures lose track of you.",
+       "cost": 26,
+       "cd": 28,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "SOUND",
+       "do": [["effect", "minecraft:weakness", 8, 0], ["forget", 14]]
+      },
+      {
+       "id": "power_silence_form1_2",
+       "name": "Quiet Step",
+       "desc": "You and allies nearby: gives Invisibility for 7 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "SOUND",
+       "do": [["effect", "minecraft:invisibility", 7, 0], ["self", "minecraft:invisibility", 7, 0]]
+      }
+     ]
+    },
+    {
+     "name": "Silence Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_silence_form2_1",
+       "name": "World Without Sound",
+       "desc": "Everything around you: gives Blindness for 5 seconds, gives Weakness II for 10 seconds, gives Slowness II for 6 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "SOUND",
+       "do": [["effect", "minecraft:blindness", 5, 0], ["effect", "minecraft:weakness", 10, 1], ["effect", "minecraft:slowness", 6, 1]]
+      },
+      {
+       "id": "power_silence_form2_2",
+       "name": "Unheard Blow",
+       "desc": "One creature: deals 21 sound damage.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "SOUND",
+       "do": [["damage", 21, "SOUND"]]
+      }
+     ],
+     "passive": "UNNOTICED"
+    }
+   ],
+   "learns": ["ability_disrupt_interrupting_hand_interrupt"]
+  },
+  {
+   "id": "power_reflect",
+   "name": "Reflection Control",
+   "sourceWord": "REFLECT",
+   "build": "CONTROLLER",
+   "description": "You turn harm back on whoever sent it.",
+   "rules": {
+    "weak": ["NO_MIRROR"]
+   },
+   "evolves": [
+    {
+     "name": "Reflection Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_reflect_form1_1",
+       "name": "Blinding Mirror",
+       "desc": "Everything ahead: gives Blindness for 4 seconds, deals 7 light damage.",
+       "cost": 26,
+       "cd": 28,
+       "target": "cone",
+       "range": 9,
+       "radius": 9,
+       "theme": "LIGHT",
+       "do": [["effect", "minecraft:blindness", 4, 0], ["damage", 7, "LIGHT"]]
+      },
+      {
+       "id": "power_reflect_form1_2",
+       "name": "Mirror Ward",
+       "desc": "You and allies nearby: gives Resistance for 8 seconds, shields you for 5.",
+       "cost": 34,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "LIGHT",
+       "do": [["effect", "minecraft:resistance", 8, 0], ["self", "minecraft:resistance", 8, 0], ["shield", 5]]
+      }
+     ]
+    },
+    {
+     "name": "Reflection Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_reflect_form2_1",
+       "name": "Hall of Mirrors",
+       "desc": "Yourself: gives you Invisibility for 10 seconds, gives you Resistance II for 10 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "LIGHT",
+       "do": [["effect", "minecraft:invisibility", 10, 0], ["effect", "minecraft:resistance", 10, 1]]
+      },
+      {
+       "id": "power_reflect_form2_2",
+       "name": "Return to Sender",
+       "desc": "Everything around you: deals 16 light damage, knocks back.",
+       "cost": 52,
+       "cd": 70,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "LIGHT",
+       "do": [["damage", 16, "LIGHT"], ["push", 2, 0.3]]
+      }
+     ],
+     "passive": "ROOTED"
+    }
+   ]
+  },
+  {
+   "id": "power_dissolve",
+   "name": "Dissolution Manipulation",
+   "sourceWord": "DISSOLVE",
+   "build": "MANIPULATOR",
+   "description": "You loosen whatever holds a thing together.",
+   "rules": {
+    "against": ["FAR"]
+   },
+   "evolves": [
+    {
+     "name": "Dissolution Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_dissolve_form1_1",
+       "name": "Come Apart",
+       "desc": "One creature: deals 20 water damage, gives Weakness II for 8 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "WATER",
+       "do": [["damage", 20, "WATER"], ["effect", "minecraft:weakness", 8, 1]]
+      },
+      {
+       "id": "power_dissolve_form1_2",
+       "name": "Undoing",
+       "desc": "Everything around you: deals 15 water damage, gives Poison II for 8 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "WATER",
+       "do": [["damage", 15, "WATER"], ["effect", "minecraft:poison", 8, 1]]
+      }
+     ],
+     "passive": "CLEAN"
+    }
+   ],
+   "learns": ["ability_disperse_foundation_skill_1"]
+  },
+  {
+   "id": "power_sever",
+   "name": "Bond Manipulation",
+   "sourceWord": "SEVER",
+   "build": "MANIPULATOR",
+   "description": "You find a connection, and cut it.",
+   "rules": {
+    "against": ["LARGE"]
+   },
+   "evolves": [
+    {
+     "name": "Bond Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_sever_form1_1",
+       "name": "Cut Every Tie",
+       "desc": "You and allies nearby: removes harmful effects, gives Speed II for 8 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "PHYSICAL",
+       "do": [["cleanse"], ["effect", "minecraft:speed", 8, 1], ["self", "minecraft:speed", 8, 1]]
+      },
+      {
+       "id": "power_sever_form1_2",
+       "name": "Clean Break",
+       "desc": "One creature: deals 22 damage.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["damage", 22, "NONE"]]
+      }
+     ],
+     "passive": "UNSHAKEN"
+    }
+   ],
+   "learns": ["ability_disperse_foundation_skill_1", "ability_pierce_point_fighter_piercing_jab"]
+  },
+  {
+   "id": "power_seal",
+   "name": "Seal Manipulation",
+   "sourceWord": "SEAL",
+   "build": "MANIPULATOR",
+   "description": "You close things off: a power, a path or a place.",
+   "rules": {
+    "against": ["LARGE"]
+   },
+   "evolves": [
+    {
+     "name": "Seal Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_seal_form1_1",
+       "name": "Locked Away",
+       "desc": "One creature: deals 12 damage, gives Slowness VI for 8 seconds, gives Weakness III for 10 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["damage", 12, "NONE"], ["effect", "minecraft:slowness", 8, 5], ["effect", "minecraft:weakness", 10, 2]]
+      },
+      {
+       "id": "power_seal_form1_2",
+       "name": "Closed Ground",
+       "desc": "A place you look at: deals 14 damage, gives Slowness IV for 8 seconds, gives Mining Fatigue II for 10 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "PHYSICAL",
+       "do": [["damage", 14, "NONE"], ["effect", "minecraft:slowness", 8, 3], ["effect", "minecraft:mining_fatigue", 10, 1]]
+      }
+     ],
+     "passive": "CLEAN"
+    }
+   ],
+   "learns": ["ability_mark_foundation_skill_1", "ability_mark_trackers_seal_persistent_seal", "ability_disrupt_interrupting_hand_interrupt"]
+  },
+  {
+   "id": "power_guard",
+   "name": "Protection Manipulation",
+   "sourceWord": "GUARD",
+   "build": "MANIPULATOR",
+   "description": "You move protection to where it is needed.",
+   "rules": {
+    "weak": ["ALONE"]
+   },
+   "evolves": [
+    {
+     "name": "Protection Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_guard_form1_1",
+       "name": "No One Falls",
+       "desc": "You and allies nearby: gives Resistance III for 12 seconds, heals 6.",
+       "cost": 38,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:resistance", 12, 2], ["self", "minecraft:resistance", 12, 2], ["heal", 6]]
+      },
+      {
+       "id": "power_guard_form1_2",
+       "name": "Answer the Blow",
+       "desc": "Everything around you: deals 14 damage, knocks back.",
+       "cost": 52,
+       "cd": 70,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "PHYSICAL",
+       "do": [["damage", 14, "NONE"], ["push", 2.4, 0.3]]
+      }
+     ],
+     "passive": "ROOTED"
+    }
+   ],
+   "learns": ["ability_fortify_foundation_skill_2", "ability_fortify_stronghold_keeper_wall_of_resolve"]
+  },
+  {
+   "id": "power_balance",
+   "name": "Equilibrium Control",
+   "sourceWord": "BALANCE",
+   "build": "CONTROLLER",
+   "description": "You steady yourself, and topple others.",
+   "rules": {
+    "weak": ["DISTURBED"]
+   },
+   "evolves": [
+    {
+     "name": "Equilibrium Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_balance_form1_1",
+       "name": "Upend",
+       "desc": "One creature: deals 7 damage, throws targets up, gives Slowness for 4 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["damage", 7, "NONE"], ["lift", 1], ["effect", "minecraft:slowness", 4, 0]]
+      },
+      {
+       "id": "power_balance_form1_2",
+       "name": "Perfect Footing",
+       "desc": "Yourself: gives you Resistance for 8 seconds, gives you Speed for 8 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:resistance", 8, 0], ["effect", "minecraft:speed", 8, 0]]
+      }
+     ]
+    },
+    {
+     "name": "Equilibrium Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_balance_form2_1",
+       "name": "Tipping Point",
+       "desc": "Everything around you: deals 13 damage, throws targets up, gives Weakness II for 8 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "PHYSICAL",
+       "do": [["damage", 13, "NONE"], ["lift", 1], ["effect", "minecraft:weakness", 8, 1]]
+      },
+      {
+       "id": "power_balance_form2_2",
+       "name": "Centre of the World",
+       "desc": "You and allies nearby: gives Resistance II for 12 seconds, removes harmful effects.",
+       "cost": 52,
+       "cd": 70,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:resistance", 12, 1], ["self", "minecraft:resistance", 12, 1], ["cleanse"]]
+      }
+     ],
+     "passive": "UNSHAKEN"
+    }
+   ],
+   "learns": ["ability_endure_survivalist_sure_foot", "ability_endure_lasting_vessel_steady_body"]
+  },
+  {
+   "id": "power_insulate",
+   "name": "Insulation Control",
+   "sourceWord": "INSULATE",
+   "build": "CONTROLLER",
+   "description": "You stop heat, cold and force from passing through.",
+   "rules": {
+    "weak": ["WET"]
+   },
+   "evolves": [
+    {
+     "name": "Insulation Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_insulate_form1_1",
+       "name": "Sealed Off",
+       "desc": "Yourself: gives you Fire Resistance for 20 seconds, gives you Resistance for 6 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "FIRE",
+       "do": [["effect", "minecraft:fire_resistance", 20, 0], ["effect", "minecraft:resistance", 6, 0]]
+      },
+      {
+       "id": "power_insulate_form1_2",
+       "name": "Shared Insulation",
+       "desc": "You and allies nearby: gives Fire Resistance for 20 seconds, gives Resistance for 6 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "FIRE",
+       "do": [["effect", "minecraft:fire_resistance", 20, 0], ["self", "minecraft:fire_resistance", 20, 0], ["effect", "minecraft:resistance", 6, 0], ["self", "minecraft:resistance", 6, 0]]
+      }
+     ]
+    },
+    {
+     "name": "Insulation Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_insulate_form2_1",
+       "name": "Nothing Gets Through",
+       "desc": "You and allies nearby: gives Resistance III for 12 seconds, gives Fire Resistance for 30 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "FIRE",
+       "do": [["effect", "minecraft:resistance", 12, 2], ["self", "minecraft:resistance", 12, 2], ["effect", "minecraft:fire_resistance", 30, 0], ["self", "minecraft:fire_resistance", 30, 0]]
+      },
+      {
+       "id": "power_insulate_form2_2",
+       "name": "Cut the Flow",
+       "desc": "One creature: deals 14 fire damage, gives Slowness IV for 6 seconds, gives Weakness II for 8 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "FIRE",
+       "do": [["damage", 14, "FIRE"], ["effect", "minecraft:slowness", 6, 3], ["effect", "minecraft:weakness", 8, 1]]
+      }
+     ],
+     "passive": "FIREPROOF"
+    }
+   ]
+  },
+  {
+   "id": "power_lure",
+   "name": "Attention Control",
+   "sourceWord": "LURE",
+   "build": "CONTROLLER",
+   "description": "You choose what others notice.",
+   "rules": {
+    "weak": ["CROWD"]
+   },
+   "evolves": [
+    {
+     "name": "Attention Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_lure_form1_1",
+       "name": "Look at Me",
+       "desc": "Everything around you: gives Glowing for 10 seconds, gives Weakness for 6 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "SOUND",
+       "do": [["effect", "minecraft:glowing", 10, 0], ["effect", "minecraft:weakness", 6, 0]]
+      },
+      {
+       "id": "power_lure_form1_2",
+       "name": "False Trail",
+       "desc": "Yourself: gives you Invisibility for 8 seconds, makes creatures lose track of you.",
+       "cost": 34,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "SOUND",
+       "do": [["effect", "minecraft:invisibility", 8, 0], ["forget", 12]]
+      }
+     ]
+    },
+    {
+     "name": "Attention Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_lure_form2_1",
+       "name": "Centre of Attention",
+       "desc": "Everything around you: gives Glowing for 14 seconds, gives Weakness II for 10 seconds, gives Slowness for 6 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "SOUND",
+       "do": [["effect", "minecraft:glowing", 14, 0], ["effect", "minecraft:weakness", 10, 1], ["effect", "minecraft:slowness", 6, 0]]
+      },
+      {
+       "id": "power_lure_form2_2",
+       "name": "Forgotten",
+       "desc": "Yourself: gives you Invisibility for 14 seconds, makes creatures lose track of you.",
+       "cost": 52,
+       "cd": 70,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "SOUND",
+       "do": [["effect", "minecraft:invisibility", 14, 0], ["forget", 24]]
+      }
+     ],
+     "passive": "UNNOTICED"
+    }
+   ],
+   "learns": ["ability_mark_hunters_brand_hunt_mark", "ability_reveal_foundation_skill_2"]
+  },
+  {
+   "id": "power_cushion",
+   "name": "Kinetic Capacitor",
+   "sourceWord": "CUSHION",
+   "build": "BATTERY",
+   "description": "Your body takes in the force of blows and falls.",
+   "rules": {
+    "accepts": ["FORCE", "SOUND"],
+    "filledBy": "blows, falls, blasts and sound"
+   },
+   "evolves": [
+    {
+     "name": "Kinetic Vessel",
+     "build": "VESSEL",
+     "skills": [
+      {
+       "id": "power_cushion_form1_1",
+       "name": "Given Back",
+       "desc": "One creature: deals 20 damage, knocks back.",
+       "cost": 38,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["damage", 20, "NONE"], ["push", 3, 0.3]]
+      },
+      {
+       "id": "power_cushion_form1_2",
+       "name": "Take the Fall",
+       "desc": "You and allies nearby: gives Resistance II for 10 seconds, shields you for 8.",
+       "cost": 52,
+       "cd": 70,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:resistance", 10, 1], ["self", "minecraft:resistance", 10, 1], ["shield", 8]]
+      }
+     ],
+     "passive": "FEATHER"
+    }
+   ],
+   "learns": ["ability_endure_foundation_skill_1", "ability_endure_foundation_skill_3"]
+  },
+  {
+   "id": "power_heat",
+   "name": "Heat Capacitor",
+   "sourceWord": "HEAT",
+   "build": "BATTERY",
+   "description": "Your body takes in heat and turns it on others.",
+   "rules": {
+    "accepts": ["FIRE"],
+    "filledBy": "fire, lava and hot places; cold and water drain it"
+   },
+   "evolves": [
+    {
+     "name": "Heat Vessel",
+     "build": "VESSEL",
+     "skills": [
+      {
+       "id": "power_heat_form1_1",
+       "name": "Banked Coals",
+       "desc": "Yourself: gives you Fire Resistance for 30 seconds, gives you Strength for 10 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "FIRE",
+       "do": [["effect", "minecraft:fire_resistance", 30, 0], ["effect", "minecraft:strength", 10, 0]]
+      },
+      {
+       "id": "power_heat_form1_2",
+       "name": "Meltdown",
+       "desc": "A place you look at: deals 17 fire damage, burns for 8 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "FIRE",
+       "do": [["damage", 17, "FIRE"], ["fire", 8]]
+      }
+     ],
+     "passive": "FIREPROOF"
+    }
+   ]
+  },
+  {
+   "id": "power_radiate",
+   "name": "Solar Capacitor",
+   "sourceWord": "RADIATE",
+   "build": "BATTERY",
+   "description": "Your body drinks in sunlight and shines with it.",
+   "rules": {
+    "accepts": ["LIGHT"],
+    "filledBy": "clear sunlight and light attacks"
+   },
+   "evolves": [
+    {
+     "name": "Solar Vessel",
+     "build": "VESSEL",
+     "skills": [
+      {
+       "id": "power_radiate_form1_1",
+       "name": "Stored Noon",
+       "desc": "You and allies nearby: heals 8, gives Regeneration for 8 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "LIGHT",
+       "do": [["heal", 8], ["effect", "minecraft:regeneration", 8, 0], ["self", "minecraft:regeneration", 8, 0]]
+      },
+      {
+       "id": "power_radiate_form1_2",
+       "name": "Solar Flare",
+       "desc": "Everything around you: deals 15 light damage, gives Blindness for 4 seconds, burns for 4 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "LIGHT",
+       "do": [["damage", 15, "LIGHT"], ["effect", "minecraft:blindness", 4, 0], ["fire", 4]]
+      }
+     ],
+     "passive": "CLEAR_SIGHT"
+    }
+   ]
+  },
+  {
+   "id": "power_absorb",
+   "name": "Energy Absorption",
+   "sourceWord": "ABSORB",
+   "build": "BATTERY",
+   "description": "You drink in the energies your soul can hold, from the air around you and from what hits you.",
+   "rules": {
+    "accepts": ["FIRE", "WATER", "ICE", "WIND", "EARTH", "LIGHTNING", "LIGHT", "DARKNESS"],
+    "varies": true,
+    "filledBy": "three energies of your own, from hits and from the world around you, in one mixed tank or three small ones"
+   },
+   "evolves": [
+    {
+     "name": "Energy Vessel",
+     "build": "VESSEL",
+     "skills": [
+      {
+       "id": "power_absorb_form1_1",
+       "name": "Open Vessel",
+       "desc": "Yourself: shields you for 12, gives you Regeneration for 10 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "PHYSICAL",
+       "do": [["shield", 12], ["effect", "minecraft:regeneration", 10, 0]]
+      },
+      {
+       "id": "power_absorb_form1_2",
+       "name": "Overflow",
+       "desc": "Everything around you: deals 15 damage, knocks back.",
+       "cost": 52,
+       "cd": 70,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "PHYSICAL",
+       "do": [["damage", 15, "NONE"], ["push", 1.8, 0.3]]
+      }
+     ],
+     "passive": "CLEAN"
+    }
+   ]
+  },
+  {
+   "id": "power_release",
+   "name": "Capacitor",
+   "sourceWord": "RELEASE",
+   "build": "BATTERY",
+   "description": "You hold energy of any kind, and let it go when you choose.",
+   "rules": {
+    "accepts": ["FIRE", "WATER", "ICE", "WIND", "EARTH", "LIGHTNING", "LIGHT", "DARKNESS", "SOUND", "SPACE", "MAGIC"],
+    "gain": 0.5,
+    "filledBy": "any energy or magic that hits you, slowly"
+   },
+   "evolves": [
+    {
+     "name": "Universal Vessel",
+     "build": "VESSEL",
+     "skills": [
+      {
+       "id": "power_release_form1_1",
+       "name": "Open the Gates",
+       "desc": "Everything around you: deals 16 damage, knocks back.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "PHYSICAL",
+       "do": [["damage", 16, "NONE"], ["push", 2.2, 0.3]]
+      },
+      {
+       "id": "power_release_form1_2",
+       "name": "Steady Current",
+       "desc": "Yourself: gives you Regeneration II for 12 seconds, gives you Speed for 10 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:regeneration", 12, 1], ["effect", "minecraft:speed", 10, 0]]
+      }
+     ],
+     "passive": "QUICK_HANDS"
+    }
+   ]
+  },
+  {
+   "id": "power_nourish",
+   "name": "Life-Force Absorption",
+   "sourceWord": "NOURISH",
+   "build": "BATTERY",
+   "description": "You take in vitality and share it with your allies.",
+   "rules": {
+    "accepts": ["LIFE"],
+    "teammates": false,
+    "filledBy": "living things you strike by hand, never the undead"
+   },
+   "evolves": [
+    {
+     "name": "Life-Force Vessel",
+     "build": "VESSEL",
+     "skills": [
+      {
+       "id": "power_nourish_form1_1",
+       "name": "Shared Life",
+       "desc": "You and allies nearby: heals 12, gives Regeneration for 10 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "NATURE",
+       "do": [["heal", 12], ["effect", "minecraft:regeneration", 10, 0], ["self", "minecraft:regeneration", 10, 0]]
+      },
+      {
+       "id": "power_nourish_form1_2",
+       "name": "Hunger",
+       "desc": "One creature: deals 16 earth damage, heals you 10.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "NATURE",
+       "do": [["damage", 16, "EARTH"], ["selfheal", 10]]
+      }
+     ],
+     "passive": "MENDING"
+    }
+   ],
+   "learns": ["ability_oracle_lens_life_scan", "ability_renewal_art_renewing_aura", "ability_weaken_foundation_skill_1"]
+  },
+  {
+   "id": "power_mend",
+   "name": "Healing",
+   "sourceWord": "MEND",
+   "build": "SUPPORT",
+   "skill": true,
+   "description": "You close wounds, in others and in yourself.",
+   "rules": {
+    "weak": ["DISTURBED"]
+   }
+  },
+  {
+   "id": "power_restore",
+   "name": "Regenerative Healing Factor",
+   "sourceWord": "RESTORE",
+   "build": "BODY",
+   "skill": true,
+   "description": "Your body returns to health on its own.",
+   "rules": {
+    "weak": ["BURNING"]
+   }
+  },
+  {
+   "id": "power_purify",
+   "name": "Purification Inducement",
+   "sourceWord": "PURIFY",
+   "build": "SUPPORT",
+   "skill": true,
+   "description": "You remove what does not belong: poison, sickness and corruption.",
+   "rules": {
+    "toll": ["FRAIL"]
+   }
+  },
+  {
+   "id": "power_fortify",
+   "name": "Power Augmentation",
+   "sourceWord": "FORTIFY",
+   "build": "SUPPORT",
+   "skill": true,
+   "description": "You make yourself and your allies stronger for a time.",
+   "rules": {
+    "toll": ["ACHE"]
+   }
+  },
+  {
+   "id": "power_endure",
+   "name": "Supernatural Endurance",
+   "sourceWord": "ENDURE",
+   "build": "BODY",
+   "skill": true,
+   "description": "You keep going long after others would fall.",
+   "rules": {
+    "weak": ["HURT"]
+   }
+  },
+  {
+   "id": "power_focus",
+   "name": "Enhanced Concentration Capacity",
+   "sourceWord": "FOCUS",
+   "build": "MIND",
+   "skill": true,
+   "description": "You give one thing your perfect attention.",
+   "rules": {
+    "weak": ["CROWD"]
+   }
+  },
+  {
+   "id": "power_hunt",
+   "name": "Predator Instinct",
+   "sourceWord": "HUNT",
+   "build": "BODY",
+   "skill": true,
+   "description": "You track, stalk and strike like a born hunter.",
+   "rules": {
+    "weak": ["HURT"]
+   }
+  },
+  {
+   "id": "power_disperse",
+   "name": "Scattering",
+   "sourceWord": "DISPERSE",
+   "build": "BODY",
+   "skill": true,
+   "description": "You break things apart and scatter them.",
+   "rules": {
+    "toll": ["ACHE"]
+   }
+  },
+  {
+   "id": "power_sense",
+   "name": "Danger Detection",
+   "sourceWord": "SENSE",
+   "build": "SENSE",
+   "skill": true,
+   "description": "You feel a threat before it reaches you.",
+   "rules": {
+    "weak": ["CROWD"]
+   }
+  },
+  {
+   "id": "power_reveal",
+   "name": "Clairvoyance",
+   "sourceWord": "REVEAL",
+   "build": "SENSE",
+   "skill": true,
+   "description": "You see what is far away or out of sight.",
+   "rules": {
+    "toll": ["SLOW"]
+   }
+  },
+  {
+   "id": "power_uncover",
+   "name": "Supernatural Detection",
+   "sourceWord": "UNCOVER",
+   "build": "SENSE",
+   "skill": true,
+   "description": "You see what hides itself.",
+   "rules": {
+    "against": ["ORDINARY"]
+   }
+  },
+  {
+   "id": "power_mark",
+   "name": "Marking",
+   "sourceWord": "MARK",
+   "build": "CURSE",
+   "skill": true,
+   "description": "You mark a target so that it can't be lost.",
+   "rules": {
+    "against": ["LARGE"]
+   }
+  },
+  {
+   "id": "power_weaken",
+   "name": "Weakness Inducement",
+   "sourceWord": "WEAKEN",
+   "build": "CURSE",
+   "skill": true,
+   "description": "You find a weak point, or make one.",
+   "rules": {
+    "toll": ["FRAIL"]
+   }
+  },
+  {
+   "id": "power_disrupt",
+   "name": "Disruption",
+   "sourceWord": "DISRUPT",
+   "build": "CURSE",
+   "skill": true,
+   "description": "You break up a power while it is being used.",
+   "rules": {
+    "against": ["ORDINARY"]
+   }
+  },
+  {
+   "id": "power_pierce",
+   "name": "Defense Bypassing",
+   "sourceWord": "PIERCE",
+   "build": "BODY",
+   "skill": true,
+   "description": "Your strikes pass through armour and barriers.",
+   "rules": {
+    "against": ["UNARMOURED"]
+   }
+  },
+  {
+   "id": "power_fire_manipulation",
+   "name": "Fire Manipulation",
+   "sourceWord": "KINDLE",
+   "build": "MANIPULATOR",
+   "description": "You bend flames that already burn: you aim them, spread them and put them out.",
+   "rules": {
+    "strong": ["HOT"],
+    "weak": ["NO_HEAT"],
+    "against": ["FIREPROOF"]
+   },
+   "skills": [
+    {
+     "id": "power_fire_manipulation_1",
+     "name": "Flame Lash",
+     "desc": "Whip a flame at one creature.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 14,
+     "radius": 14,
+     "theme": "FIRE",
+     "do": [["damage", 5, "FIRE"], ["fire", 3]]
+    },
+    {
+     "id": "power_fire_manipulation_2",
+     "name": "Part the Fire",
+     "desc": "Fire can't hurt you for a while.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "FIRE",
+     "do": [["effect", "minecraft:fire_resistance", 15, 0]]
+    },
+    {
+     "id": "power_fire_manipulation_3",
+     "name": "Spreading Blaze",
+     "desc": "Send the flames rolling over everything ahead.",
+     "cost": 22,
+     "cd": 20,
+     "target": "cone",
+     "range": 7,
+     "radius": 7,
+     "theme": "FIRE",
+     "do": [["damage", 6, "FIRE"], ["fire", 5]]
+    },
+    {
+     "id": "power_fire_manipulation_4",
+     "name": "Ring of Embers",
+     "desc": "Drive back everything around you with a ring of fire.",
+     "cost": 30,
+     "cd": 32,
+     "target": "area",
+     "range": 6,
+     "radius": 6,
+     "theme": "FIRE",
+     "do": [["damage", 6, "FIRE"], ["push", 1.6, 0.3], ["fire", 4]]
+    },
+    {
+     "id": "power_fire_manipulation_5",
+     "name": "Firestorm",
+     "desc": "Gather every flame onto one spot.",
+     "cost": 36,
+     "cd": 45,
+     "target": "aimed_area",
+     "range": 18,
+     "radius": 5,
+     "theme": "FIRE",
+     "do": [["damage", 10, "FIRE"], ["fire", 8]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Fire Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_fire_manipulation_form1_1",
+       "name": "Firebender's Court",
+       "desc": "Everything around you: deals 14 fire damage, burns for 9 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "FIRE",
+       "do": [["damage", 14, "FIRE"], ["fire", 9]]
+      },
+      {
+       "id": "power_fire_manipulation_form1_2",
+       "name": "Snuff Out",
+       "desc": "You and allies nearby: removes harmful effects, gives Fire Resistance for 30 seconds, heals 6.",
+       "cost": 52,
+       "cd": 70,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "FIRE",
+       "do": [["cleanse"], ["effect", "minecraft:fire_resistance", 30, 0], ["self", "minecraft:fire_resistance", 30, 0], ["heal", 6]]
+      }
+     ],
+     "passive": "FIREPROOF"
+    }
+   ]
+  },
+  {
+   "id": "power_heat_generation",
+   "name": "Heat Generation",
+   "sourceWord": "HEAT",
+   "build": "GENERATOR",
+   "description": "You create heat without a flame.",
+   "rules": {
+    "weak": ["COLD", "WET"],
+    "against": ["FIREPROOF"],
+    "energy": "FIRE"
+   },
+   "skills": [
+    {
+     "id": "power_heat_generation_1",
+     "name": "Scorching Palm",
+     "desc": "Burn a creature close to you.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 5,
+     "radius": 5,
+     "theme": "FIRE",
+     "do": [["damage", 6, "FIRE"]]
+    },
+    {
+     "id": "power_heat_generation_2",
+     "name": "Warm Blood",
+     "desc": "Thaw yourself and ignore fire for a while.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "FIRE",
+     "do": [["cleanse"], ["effect", "minecraft:fire_resistance", 10, 0]]
+    },
+    {
+     "id": "power_heat_generation_3",
+     "name": "Heat Haze",
+     "desc": "The air around you wavers; enemies grow weak and slow.",
+     "cost": 22,
+     "cd": 20,
+     "target": "area",
+     "range": 6,
+     "radius": 6,
+     "theme": "FIRE",
+     "do": [["effect", "minecraft:weakness", 6, 0], ["effect", "minecraft:slowness", 4, 0]]
+    },
+    {
+     "id": "power_heat_generation_4",
+     "name": "Radiating Wave",
+     "desc": "Send out a wave of heat.",
+     "cost": 30,
+     "cd": 32,
+     "target": "area",
+     "range": 7,
+     "radius": 7,
+     "theme": "FIRE",
+     "do": [["damage", 7, "FIRE"], ["push", 1.0, 0.1]]
+    },
+    {
+     "id": "power_heat_generation_5",
+     "name": "White Heat",
+     "desc": "Heat one creature until it glows.",
+     "cost": 36,
+     "cd": 45,
+     "target": "aimed",
+     "range": 14,
+     "radius": 14,
+     "theme": "FIRE",
+     "do": [["damage", 12, "FIRE"], ["effect", "minecraft:glowing", 6, 0], ["fire", 4]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Heat Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_heat_generation_form1_1",
+       "name": "Living Furnace",
+       "desc": "Everything around you: deals 14 fire damage, burns for 6 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "FIRE",
+       "do": [["damage", 14, "FIRE"], ["fire", 6]]
+      },
+      {
+       "id": "power_heat_generation_form1_2",
+       "name": "Sunstroke",
+       "desc": "A place you look at: deals 15 fire damage, gives Weakness II for 10 seconds, gives Slowness II for 6 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "FIRE",
+       "do": [["damage", 15, "FIRE"], ["effect", "minecraft:weakness", 10, 1], ["effect", "minecraft:slowness", 6, 1]]
+      }
+     ],
+     "passive": "FIREPROOF"
+    }
+   ]
+  },
+  {
+   "id": "power_heat_manipulation",
+   "name": "Heat Manipulation",
+   "sourceWord": "HEAT",
+   "build": "MANIPULATOR",
+   "description": "You move heat from one thing into another.",
+   "rules": {
+    "strong": ["HOT"],
+    "weak": ["COLD"],
+    "against": ["FIREPROOF"]
+   },
+   "skills": [
+    {
+     "id": "power_heat_manipulation_1",
+     "name": "Heat Transfer",
+     "desc": "Pull the warmth out of one creature and into you.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 12,
+     "radius": 12,
+     "theme": "FIRE",
+     "do": [["damage", 4, "FIRE"], ["selfheal", 2]]
+    },
+    {
+     "id": "power_heat_manipulation_2",
+     "name": "Even Out",
+     "desc": "Neither fire nor frost troubles you for a while.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "FIRE",
+     "do": [["cleanse"], ["effect", "minecraft:fire_resistance", 12, 0]]
+    },
+    {
+     "id": "power_heat_manipulation_3",
+     "name": "Cold Spot",
+     "desc": "Take the heat out of a place and slow what stands there.",
+     "cost": 22,
+     "cd": 20,
+     "target": "aimed_area",
+     "range": 14,
+     "radius": 5,
+     "theme": "FIRE",
+     "do": [["freeze", 3], ["effect", "minecraft:slowness", 5, 1]]
+    },
+    {
+     "id": "power_heat_manipulation_4",
+     "name": "Hot Spot",
+     "desc": "Push that heat into a place all at once.",
+     "cost": 30,
+     "cd": 32,
+     "target": "aimed_area",
+     "range": 14,
+     "radius": 5,
+     "theme": "FIRE",
+     "do": [["damage", 8, "FIRE"], ["fire", 4]]
+    },
+    {
+     "id": "power_heat_manipulation_5",
+     "name": "Heat Death",
+     "desc": "Everything around you gives up its warmth.",
+     "cost": 36,
+     "cd": 45,
+     "target": "area",
+     "range": 7,
+     "radius": 7,
+     "theme": "FIRE",
+     "do": [["damage", 8, "FIRE"], ["freeze", 5], ["effect", "minecraft:weakness", 8, 1]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Heat Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_heat_manipulation_form1_1",
+       "name": "Stolen Warmth",
+       "desc": "One creature: deals 15 fire damage, freezes, heals you 8.",
+       "cost": 38,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "FIRE",
+       "do": [["damage", 15, "FIRE"], ["freeze", 6], ["selfheal", 8]]
+      },
+      {
+       "id": "power_heat_manipulation_form1_2",
+       "name": "Fever",
+       "desc": "A place you look at: deals 15 fire damage, burns for 6 seconds, gives Weakness II for 8 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "FIRE",
+       "do": [["damage", 15, "FIRE"], ["fire", 6], ["effect", "minecraft:weakness", 8, 1]]
+      }
+     ],
+     "passive": "FIREPROOF"
+    }
+   ],
+   "learns": ["ability_uncover_foundation_skill_1", "ability_weaken_foundation_skill_1"]
+  },
+  {
+   "id": "power_ice_manipulation",
+   "name": "Ice Manipulation",
+   "sourceWord": "FREEZE",
+   "build": "MANIPULATOR",
+   "description": "You reshape ice and snow that already exist.",
+   "rules": {
+    "strong": ["COLD"],
+    "weak": ["HOT"],
+    "against": ["FIREPROOF"]
+   },
+   "skills": [
+    {
+     "id": "power_ice_manipulation_1",
+     "name": "Ice Shard",
+     "desc": "Throw a splinter of ice.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 16,
+     "radius": 16,
+     "theme": "ICE",
+     "do": [["damage", 5, "ICE"], ["freeze", 1]]
+    },
+    {
+     "id": "power_ice_manipulation_2",
+     "name": "Frozen Plate",
+     "desc": "Wrap yourself in shaped ice.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "ICE",
+     "do": [["shield", 7]]
+    },
+    {
+     "id": "power_ice_manipulation_3",
+     "name": "Skate",
+     "desc": "Slide forward over a path of ice.",
+     "cost": 22,
+     "cd": 20,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "ICE",
+     "do": [["dash", 1.6, 0.2], ["effect", "minecraft:speed", 5, 1]]
+    },
+    {
+     "id": "power_ice_manipulation_4",
+     "name": "Grasping Frost",
+     "desc": "Ice climbs the legs of everything in a place.",
+     "cost": 30,
+     "cd": 32,
+     "target": "aimed_area",
+     "range": 14,
+     "radius": 5,
+     "theme": "ICE",
+     "do": [["freeze", 4], ["effect", "minecraft:slowness", 6, 2]]
+    },
+    {
+     "id": "power_ice_manipulation_5",
+     "name": "Glacier Break",
+     "desc": "Shatter ice across everything ahead.",
+     "cost": 36,
+     "cd": 45,
+     "target": "cone",
+     "range": 8,
+     "radius": 8,
+     "theme": "ICE",
+     "do": [["damage", 10, "ICE"], ["push", 1.4, 0.3], ["freeze", 4]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Ice Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_ice_manipulation_form1_1",
+       "name": "Throne of Ice",
+       "desc": "Yourself: shields you for 14, gives you Resistance II for 10 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "ICE",
+       "do": [["shield", 14], ["effect", "minecraft:resistance", 10, 1]]
+      },
+      {
+       "id": "power_ice_manipulation_form1_2",
+       "name": "Avalanche",
+       "desc": "Everything ahead: deals 17 ice damage, freezes, knocks back.",
+       "cost": 52,
+       "cd": 70,
+       "target": "cone",
+       "range": 9,
+       "radius": 9,
+       "theme": "ICE",
+       "do": [["damage", 17, "ICE"], ["freeze", 6], ["push", 2, 0.3]]
+      }
+     ],
+     "passive": "FROSTPROOF"
+    }
+   ]
+  },
+  {
+   "id": "power_light_manipulation",
+   "name": "Light Manipulation",
+   "sourceWord": "EMIT",
+   "build": "MANIPULATOR",
+   "description": "You bend light that already shines.",
+   "rules": {
+    "strong": ["SUNNY"],
+    "weak": ["DIM"]
+   },
+   "skills": [
+    {
+     "id": "power_light_manipulation_1",
+     "name": "Focused Ray",
+     "desc": "Gather the light onto one creature.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 20,
+     "radius": 20,
+     "theme": "LIGHT",
+     "do": [["damage", 5, "LIGHT"]]
+    },
+    {
+     "id": "power_light_manipulation_2",
+     "name": "Bend Away",
+     "desc": "Light slides around you and you fade from sight.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "LIGHT",
+     "do": [["effect", "minecraft:invisibility", 8, 0]]
+    },
+    {
+     "id": "power_light_manipulation_3",
+     "name": "Glare",
+     "desc": "Turn the light into the eyes of everything ahead.",
+     "cost": 22,
+     "cd": 20,
+     "target": "cone",
+     "range": 8,
+     "radius": 8,
+     "theme": "LIGHT",
+     "do": [["effect", "minecraft:blindness", 4, 0], ["effect", "minecraft:slowness", 4, 0]]
+    },
+    {
+     "id": "power_light_manipulation_4",
+     "name": "Second Sun",
+     "desc": "Light up every creature in a place and burn it.",
+     "cost": 30,
+     "cd": 32,
+     "target": "aimed_area",
+     "range": 18,
+     "radius": 5,
+     "theme": "LIGHT",
+     "do": [["damage", 7, "LIGHT"], ["effect", "minecraft:glowing", 10, 0]]
+    },
+    {
+     "id": "power_light_manipulation_5",
+     "name": "Prism",
+     "desc": "Split one ray across everything around you.",
+     "cost": 36,
+     "cd": 45,
+     "target": "area",
+     "range": 8,
+     "radius": 8,
+     "theme": "LIGHT",
+     "do": [["damage", 9, "LIGHT"], ["effect", "minecraft:blindness", 3, 0]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Light Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_light_manipulation_form1_1",
+       "name": "Bend the Day",
+       "desc": "You and allies nearby: gives Invisibility for 10 seconds, gives Night Vision for 30 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "LIGHT",
+       "do": [["effect", "minecraft:invisibility", 10, 0], ["self", "minecraft:invisibility", 10, 0], ["effect", "minecraft:night_vision", 30, 0], ["self", "minecraft:night_vision", 30, 0]]
+      },
+      {
+       "id": "power_light_manipulation_form1_2",
+       "name": "Burning Glass",
+       "desc": "One creature: deals 21 light damage, burns for 4 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "LIGHT",
+       "do": [["damage", 21, "LIGHT"], ["fire", 4]]
+      }
+     ],
+     "passive": "CLEAR_SIGHT"
+    }
+   ],
+   "learns": ["ability_purify_sanctified_circle_pure_light", "ability_reveal_foundation_skill_3"]
+  },
+  {
+   "id": "power_water_manipulation",
+   "name": "Water Manipulation",
+   "sourceWord": "SURGE",
+   "build": "MANIPULATOR",
+   "description": "You command water that is already there.",
+   "rules": {
+    "strong": ["WET"],
+    "weak": ["NO_WATER"]
+   },
+   "skills": [
+    {
+     "id": "power_water_manipulation_1",
+     "name": "Water Whip",
+     "desc": "Strike one creature with a rope of water.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 12,
+     "radius": 12,
+     "theme": "WATER",
+     "do": [["damage", 5, "WATER"], ["push", 0.8, 0.1]]
+    },
+    {
+     "id": "power_water_manipulation_2",
+     "name": "Undertow",
+     "desc": "Drag everything around you closer.",
+     "cost": 20,
+     "cd": 16,
+     "target": "area",
+     "range": 8,
+     "radius": 8,
+     "theme": "WATER",
+     "do": [["push", -1.3, 0.1], ["effect", "minecraft:slowness", 3, 0]]
+    },
+    {
+     "id": "power_water_manipulation_3",
+     "name": "Current",
+     "desc": "The water carries you.",
+     "cost": 22,
+     "cd": 20,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "WATER",
+     "do": [["effect", "minecraft:dolphins_grace", 12, 0], ["effect", "minecraft:water_breathing", 12, 0], ["effect", "minecraft:speed", 6, 0]]
+    },
+    {
+     "id": "power_water_manipulation_4",
+     "name": "Drowning Sphere",
+     "desc": "Close water around one creature.",
+     "cost": 30,
+     "cd": 32,
+     "target": "aimed",
+     "range": 12,
+     "radius": 12,
+     "theme": "WATER",
+     "do": [["damage", 7, "WATER"], ["effect", "minecraft:slowness", 5, 2], ["effect", "minecraft:mining_fatigue", 5, 0]]
+    },
+    {
+     "id": "power_water_manipulation_5",
+     "name": "Tidal Wall",
+     "desc": "Throw a wave over everything ahead.",
+     "cost": 36,
+     "cd": 45,
+     "target": "cone",
+     "range": 9,
+     "radius": 9,
+     "theme": "WATER",
+     "do": [["damage", 10, "WATER"], ["push", 2.2, 0.4]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Water Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_water_manipulation_form1_1",
+       "name": "Part the Waters",
+       "desc": "Everything ahead: deals 14 water damage, knocks back.",
+       "cost": 38,
+       "cd": 40,
+       "target": "cone",
+       "range": 9,
+       "radius": 9,
+       "theme": "WATER",
+       "do": [["damage", 14, "WATER"], ["push", 3, 0.3]]
+      },
+      {
+       "id": "power_water_manipulation_form1_2",
+       "name": "Crushing Depths",
+       "desc": "A place you look at: deals 17 water damage, gives Slowness IV for 7 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "WATER",
+       "do": [["damage", 17, "WATER"], ["effect", "minecraft:slowness", 7, 3]]
+      }
+     ],
+     "passive": "WATERBORN"
+    }
+   ],
+   "learns": ["ability_mend_foundation_skill_2", "ability_purify_foundation_skill_1"]
+  },
+  {
+   "id": "power_electricity_generation",
+   "name": "Electricity Generation",
+   "sourceWord": "THUNDER",
+   "build": "GENERATOR",
+   "description": "You create lightning, and have little say in where it goes.",
+   "rules": {
+    "weak": ["SUBMERGED"],
+    "against": ["LEATHER"],
+    "toll": ["ACHE"],
+    "energy": "LIGHTNING"
+   },
+   "skills": [
+    {
+     "id": "power_electricity_generation_1",
+     "name": "Bolt",
+     "desc": "Throw a bolt at one creature.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 18,
+     "radius": 18,
+     "theme": "LIGHTNING",
+     "do": [["damage", 7, "LIGHTNING"]]
+    },
+    {
+     "id": "power_electricity_generation_2",
+     "name": "Live Wire",
+     "desc": "Shock everything within reach.",
+     "cost": 20,
+     "cd": 16,
+     "target": "area",
+     "range": 4,
+     "radius": 4,
+     "theme": "LIGHTNING",
+     "do": [["damage", 5, "LIGHTNING"], ["effect", "minecraft:slowness", 2, 2]]
+    },
+    {
+     "id": "power_electricity_generation_3",
+     "name": "Overdrive",
+     "desc": "Current runs through your legs.",
+     "cost": 22,
+     "cd": 20,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "LIGHTNING",
+     "do": [["effect", "minecraft:speed", 8, 1], ["effect", "minecraft:haste", 8, 0]]
+    },
+    {
+     "id": "power_electricity_generation_4",
+     "name": "Forked Bolt",
+     "desc": "Lightning splits across everything ahead.",
+     "cost": 30,
+     "cd": 32,
+     "target": "cone",
+     "range": 9,
+     "radius": 9,
+     "theme": "LIGHTNING",
+     "do": [["damage", 8, "LIGHTNING"]]
+    },
+    {
+     "id": "power_electricity_generation_5",
+     "name": "Discharge",
+     "desc": "Let it all out at once.",
+     "cost": 36,
+     "cd": 45,
+     "target": "area",
+     "range": 8,
+     "radius": 8,
+     "theme": "LIGHTNING",
+     "do": [["damage", 12, "LIGHTNING"], ["effect", "minecraft:slowness", 3, 2]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Electricity Embodiment",
+     "build": "EMBODIMENT",
+     "skills": [
+      {
+       "id": "power_electricity_generation_form1_1",
+       "name": "Become Lightning",
+       "desc": "Yourself: launches you forward, gives you Haste II for 12 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "LIGHTNING",
+       "do": [["dash", 3.4, 0.3], ["effect", "minecraft:haste", 12, 1]]
+      },
+      {
+       "id": "power_electricity_generation_form1_2",
+       "name": "Thunderhead",
+       "desc": "A place you look at: deals 20 lightning damage, gives Slowness IV for 3 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "LIGHTNING",
+       "do": [["damage", 20, "LIGHTNING"], ["effect", "minecraft:slowness", 3, 3]]
+      }
+     ],
+     "passive": "QUICK_HANDS"
+    }
+   ]
+  },
+  {
+   "id": "power_electric_capacitor",
+   "name": "Electric Capacitor",
+   "sourceWord": "THUNDER",
+   "build": "BATTERY",
+   "description": "Your body holds lightning that others make.",
+   "rules": {
+    "accepts": ["LIGHTNING"],
+    "filledBy": "lightning that hits you, storms, lightning rods and live redstone"
+   },
+   "skills": [
+    {
+     "id": "power_electric_capacitor_1",
+     "name": "Static Touch",
+     "desc": "Release a spark into a creature close to you.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 5,
+     "radius": 5,
+     "theme": "LIGHTNING",
+     "do": [["damage", 6, "LIGHTNING"]]
+    },
+    {
+     "id": "power_electric_capacitor_2",
+     "name": "Quickened Nerves",
+     "desc": "Spend charge to move faster.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "LIGHTNING",
+     "do": [["effect", "minecraft:speed", 8, 1]]
+    },
+    {
+     "id": "power_electric_capacitor_3",
+     "name": "Grounding Pulse",
+     "desc": "Push the charge out through the ground.",
+     "cost": 22,
+     "cd": 20,
+     "target": "area",
+     "range": 5,
+     "radius": 5,
+     "theme": "LIGHTNING",
+     "do": [["damage", 6, "LIGHTNING"], ["effect", "minecraft:slowness", 3, 1]]
+    },
+    {
+     "id": "power_electric_capacitor_4",
+     "name": "Arc Lance",
+     "desc": "Send the charge in one long line.",
+     "cost": 30,
+     "cd": 32,
+     "target": "aimed",
+     "range": 20,
+     "radius": 20,
+     "theme": "LIGHTNING",
+     "do": [["damage", 10, "LIGHTNING"]]
+    },
+    {
+     "id": "power_electric_capacitor_5",
+     "name": "Overload",
+     "desc": "Burst with everything one skill can carry.",
+     "cost": 36,
+     "cd": 45,
+     "target": "area",
+     "range": 7,
+     "radius": 7,
+     "theme": "LIGHTNING",
+     "do": [["damage", 11, "LIGHTNING"], ["push", 1.5, 0.4]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Electric Vessel",
+     "build": "VESSEL",
+     "skills": [
+      {
+       "id": "power_electric_capacitor_form1_1",
+       "name": "Charged Body",
+       "desc": "Yourself: gives you Speed III for 12 seconds, gives you Haste II for 12 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "LIGHTNING",
+       "do": [["effect", "minecraft:speed", 12, 2], ["effect", "minecraft:haste", 12, 1]]
+      },
+      {
+       "id": "power_electric_capacitor_form1_2",
+       "name": "Ball Lightning",
+       "desc": "A place you look at: deals 18 lightning damage, gives Slowness IV for 3 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "LIGHTNING",
+       "do": [["damage", 18, "LIGHTNING"], ["effect", "minecraft:slowness", 3, 3]]
+      }
+     ],
+     "passive": "QUICK_HANDS"
+    }
+   ]
+  },
+  {
+   "id": "power_earth_manipulation",
+   "name": "Earth Manipulation",
+   "sourceWord": "SHELTER",
+   "build": "MANIPULATOR",
+   "description": "You move the ground you stand on.",
+   "rules": {
+    "weak": ["AIRBORNE"],
+    "against": ["FLYING"]
+   },
+   "skills": [
+    {
+     "id": "power_earth_manipulation_1",
+     "name": "Stone Fist",
+     "desc": "Raise a fist of stone under one creature.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 12,
+     "radius": 12,
+     "theme": "EARTH",
+     "do": [["damage", 5, "EARTH"], ["lift", 0.5]]
+    },
+    {
+     "id": "power_earth_manipulation_2",
+     "name": "Rooted Stance",
+     "desc": "The ground holds you steady.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "EARTH",
+     "do": [["effect", "minecraft:resistance", 8, 0], ["effect", "minecraft:slowness", 3, 0]]
+    },
+    {
+     "id": "power_earth_manipulation_3",
+     "name": "Quicksand",
+     "desc": "Soften the ground in a place.",
+     "cost": 22,
+     "cd": 20,
+     "target": "aimed_area",
+     "range": 14,
+     "radius": 5,
+     "theme": "EARTH",
+     "do": [["effect", "minecraft:slowness", 6, 2]]
+    },
+    {
+     "id": "power_earth_manipulation_4",
+     "name": "Upheaval",
+     "desc": "Throw everything around you into the air.",
+     "cost": 30,
+     "cd": 32,
+     "target": "area",
+     "range": 7,
+     "radius": 7,
+     "theme": "EARTH",
+     "do": [["damage", 7, "EARTH"], ["lift", 0.9]]
+    },
+    {
+     "id": "power_earth_manipulation_5",
+     "name": "Landslide",
+     "desc": "Send the ground crashing forward.",
+     "cost": 36,
+     "cd": 45,
+     "target": "cone",
+     "range": 9,
+     "radius": 9,
+     "theme": "EARTH",
+     "do": [["damage", 11, "EARTH"], ["push", 1.8, 0.3], ["effect", "minecraft:slowness", 4, 1]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Earth Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_earth_manipulation_form1_1",
+       "name": "Will of the Mountain",
+       "desc": "Yourself: gives you Resistance III for 12 seconds, shields you for 10.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "EARTH",
+       "do": [["effect", "minecraft:resistance", 12, 2], ["shield", 10]]
+      },
+      {
+       "id": "power_earth_manipulation_form1_2",
+       "name": "Swallowed Whole",
+       "desc": "A place you look at: deals 17 earth damage, gives Slowness V for 8 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "EARTH",
+       "do": [["damage", 17, "EARTH"], ["effect", "minecraft:slowness", 8, 4]]
+      }
+     ],
+     "passive": "ROOTED"
+    }
+   ]
+  },
+  {
+   "id": "power_echolocation",
+   "name": "Echolocation",
+   "sourceWord": "ECHO",
+   "build": "SENSE",
+   "skill": true,
+   "description": "You hear the shape of everything around you.",
+   "rules": {
+    "weak": ["SUBMERGED", "CROWD"]
+   },
+   "skills": [
+    {
+     "id": "power_echolocation_1",
+     "name": "Click",
+     "desc": "Hear every creature around you, even through walls.",
+     "cost": 14,
+     "cd": 9,
+     "target": "area",
+     "range": 16,
+     "radius": 16,
+     "theme": "SOUND",
+     "do": [["effect", "minecraft:glowing", 6, 0]]
+    },
+    {
+     "id": "power_echolocation_2",
+     "name": "Sound Sight",
+     "desc": "See in the dark by listening.",
+     "cost": 20,
+     "cd": 16,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "SOUND",
+     "do": [["effect", "minecraft:night_vision", 30, 0]]
+    },
+    {
+     "id": "power_echolocation_3",
+     "name": "Pinpoint",
+     "desc": "Fix on one creature so you can't lose it.",
+     "cost": 22,
+     "cd": 20,
+     "target": "aimed",
+     "range": 24,
+     "radius": 24,
+     "theme": "SOUND",
+     "do": [["effect", "minecraft:glowing", 20, 0]]
+    },
+    {
+     "id": "power_echolocation_4",
+     "name": "Shared Hearing",
+     "desc": "Your allies see in the dark too.",
+     "cost": 30,
+     "cd": 32,
+     "target": "allies",
+     "range": 10,
+     "radius": 10,
+     "theme": "SOUND",
+     "do": [["effect", "minecraft:night_vision", 30, 0], ["self", "minecraft:night_vision", 30, 0]]
+    },
+    {
+     "id": "power_echolocation_5",
+     "name": "Sounding",
+     "desc": "Hear every creature in a very wide space.",
+     "cost": 36,
+     "cd": 45,
+     "target": "area",
+     "range": 28,
+     "radius": 28,
+     "theme": "SOUND",
+     "do": [["effect", "minecraft:glowing", 12, 0]]
+    }
+   ]
+  },
+  {
+   "id": "power_flower_control",
+   "name": "Flower Control",
+   "sourceWord": "BLOOM",
+   "build": "CONTROLLER",
+   "description": "You guide flowers and briars that already grow.",
+   "rules": {
+    "weak": ["NO_PLANTS"],
+    "against": ["FIREPROOF"]
+   },
+   "skills": [
+    {
+     "id": "power_flower_control_1",
+     "name": "Thorn Snare",
+     "desc": "Briars catch one creature.",
+     "cost": 14,
+     "cd": 9,
+     "target": "aimed",
+     "range": 12,
+     "radius": 12,
+     "theme": "NATURE",
+     "do": [["damage", 3, "EARTH"], ["effect", "minecraft:slowness", 5, 1]]
+    },
+    {
+     "id": "power_flower_control_2",
+     "name": "Calming Scent",
+     "desc": "Creatures around you lose their strength.",
+     "cost": 20,
+     "cd": 16,
+     "target": "area",
+     "range": 7,
+     "radius": 7,
+     "theme": "NATURE",
+     "do": [["effect", "minecraft:weakness", 7, 0]]
+    },
+    {
+     "id": "power_flower_control_3",
+     "name": "Nectar",
+     "desc": "Heal yourself and your allies a little.",
+     "cost": 22,
+     "cd": 20,
+     "target": "allies",
+     "range": 7,
+     "radius": 7,
+     "theme": "NATURE",
+     "do": [["heal", 4]]
+    },
+    {
+     "id": "power_flower_control_4",
+     "name": "Poison Pollen",
+     "desc": "Blow poison pollen over everything ahead.",
+     "cost": 30,
+     "cd": 32,
+     "target": "cone",
+     "range": 7,
+     "radius": 7,
+     "theme": "NATURE",
+     "do": [["effect", "minecraft:poison", 6, 0]]
+    },
+    {
+     "id": "power_flower_control_5",
+     "name": "Briar Field",
+     "desc": "Briars burst out of a place.",
+     "cost": 36,
+     "cd": 45,
+     "target": "aimed_area",
+     "range": 14,
+     "radius": 5,
+     "theme": "NATURE",
+     "do": [["damage", 7, "EARTH"], ["effect", "minecraft:slowness", 6, 2]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Flower Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_flower_control_form1_1",
+       "name": "Sleeping Pollen",
+       "desc": "Everything ahead: gives Slowness III for 7 seconds, gives Weakness for 7 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "cone",
+       "range": 9,
+       "radius": 9,
+       "theme": "NATURE",
+       "do": [["effect", "minecraft:slowness", 7, 2], ["effect", "minecraft:weakness", 7, 0]]
+      },
+      {
+       "id": "power_flower_control_form1_2",
+       "name": "Thorn Volley",
+       "desc": "One creature: deals 10 earth damage, gives Poison for 4 seconds.",
+       "cost": 34,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "NATURE",
+       "do": [["damage", 10, "EARTH"], ["effect", "minecraft:poison", 4, 0]]
+      }
+     ]
+    },
+    {
+     "name": "Flower Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_flower_control_form2_1",
+       "name": "Reign of Thorns",
+       "desc": "Everything around you: deals 14 earth damage, gives Slowness III for 7 seconds, gives Poison for 6 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "area",
+       "range": 8,
+       "radius": 8,
+       "theme": "NATURE",
+       "do": [["damage", 14, "EARTH"], ["effect", "minecraft:slowness", 7, 2], ["effect", "minecraft:poison", 6, 0]]
+      },
+      {
+       "id": "power_flower_control_form2_2",
+       "name": "Garden Court",
+       "desc": "You and allies nearby: heals 10, gives Regeneration for 8 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "NATURE",
+       "do": [["heal", 10], ["effect", "minecraft:regeneration", 8, 0], ["self", "minecraft:regeneration", 8, 0]]
+      }
+     ],
+     "passive": "MENDING"
+    }
+   ],
+   "learns": ["ability_mend_field_medic_recovery_pulse", "ability_renewal_art_cleansing_bloom"]
+  },
+  {
+   "id": "power_force_field_manipulation",
+   "name": "Force-Field Manipulation",
+   "sourceWord": "WARD",
+   "build": "MANIPULATOR",
+   "description": "You reshape and move protection that is already there.",
+   "rules": {
+    "weak": ["HURT", "ALONE"]
+   },
+   "skills": [
+    {
+     "id": "power_force_field_manipulation_1",
+     "name": "Shift Barrier",
+     "desc": "Pull the protection around you tight.",
+     "cost": 14,
+     "cd": 9,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "LIGHT",
+     "do": [["shield", 6]]
+    },
+    {
+     "id": "power_force_field_manipulation_2",
+     "name": "Lend Cover",
+     "desc": "Spread protection over your allies.",
+     "cost": 20,
+     "cd": 16,
+     "target": "allies",
+     "range": 9,
+     "radius": 9,
+     "theme": "LIGHT",
+     "do": [["effect", "minecraft:resistance", 7, 0], ["self", "minecraft:resistance", 7, 0]]
+    },
+    {
+     "id": "power_force_field_manipulation_3",
+     "name": "Moving Wall",
+     "desc": "Shove a barrier into everything ahead.",
+     "cost": 22,
+     "cd": 20,
+     "target": "cone",
+     "range": 7,
+     "radius": 7,
+     "theme": "LIGHT",
+     "do": [["damage", 5, "NONE"], ["push", 2.0, 0.3]]
+    },
+    {
+     "id": "power_force_field_manipulation_4",
+     "name": "Cage",
+     "desc": "Close a barrier around one creature.",
+     "cost": 30,
+     "cd": 32,
+     "target": "aimed",
+     "range": 14,
+     "radius": 14,
+     "theme": "LIGHT",
+     "do": [["effect", "minecraft:slowness", 4, 4], ["effect", "minecraft:weakness", 6, 1]]
+    },
+    {
+     "id": "power_force_field_manipulation_5",
+     "name": "Collapse",
+     "desc": "Bring a barrier down on a place.",
+     "cost": 36,
+     "cd": 45,
+     "target": "aimed_area",
+     "range": 14,
+     "radius": 5,
+     "theme": "LIGHT",
+     "do": [["damage", 10, "NONE"], ["push", 1.5, 0.2]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Force-Field Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_force_field_manipulation_form1_1",
+       "name": "Fortress",
+       "desc": "You and allies nearby: gives Resistance II for 12 seconds, shields you for 12.",
+       "cost": 38,
+       "cd": 40,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:resistance", 12, 1], ["self", "minecraft:resistance", 12, 1], ["shield", 12]]
+      },
+      {
+       "id": "power_force_field_manipulation_form1_2",
+       "name": "Closing Walls",
+       "desc": "A place you look at: deals 17 damage, gives Slowness IV for 7 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "PHYSICAL",
+       "do": [["damage", 17, "NONE"], ["effect", "minecraft:slowness", 7, 3]]
+      }
+     ],
+     "passive": "ROOTED"
+    }
+   ]
+  },
+  {
+   "id": "power_flesh_control",
+   "name": "Flesh Control",
+   "sourceWord": "MEND",
+   "build": "CONTROLLER",
+   "description": "You control living flesh: you close it, harden it or make it seize.",
+   "rules": {
+    "weak": ["DISTURBED"],
+    "against": ["UNDEAD"]
+   },
+   "skills": [
+    {
+     "id": "power_flesh_control_1",
+     "name": "Cramp",
+     "desc": "One creature's muscles lock.",
+     "cost": 12,
+     "cd": 9,
+     "target": "aimed",
+     "range": 18,
+     "radius": 18,
+     "theme": "PHYSICAL",
+     "do": [["damage", 3, "NONE"], ["effect", "minecraft:slowness", 5, 1]]
+    },
+    {
+     "id": "power_flesh_control_2",
+     "name": "Thick Skin",
+     "desc": "Your skin toughens.",
+     "cost": 18,
+     "cd": 20,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "PHYSICAL",
+     "do": [["effect", "minecraft:resistance", 8, 0]]
+    },
+    {
+     "id": "power_flesh_control_3",
+     "name": "Slack Muscles",
+     "desc": "Creatures around you lose their grip.",
+     "cost": 20,
+     "cd": 18,
+     "target": "area",
+     "range": 8,
+     "radius": 8,
+     "theme": "PHYSICAL",
+     "do": [["effect", "minecraft:weakness", 7, 0]]
+    },
+    {
+     "id": "power_flesh_control_4",
+     "name": "Second Wind",
+     "desc": "You and your allies recover and move faster.",
+     "cost": 28,
+     "cd": 30,
+     "target": "allies",
+     "range": 10,
+     "radius": 10,
+     "theme": "PHYSICAL",
+     "do": [["heal", 5], ["effect", "minecraft:speed", 6, 0], ["self", "minecraft:speed", 6, 0]]
+    },
+    {
+     "id": "power_flesh_control_5",
+     "name": "Seize Up",
+     "desc": "Every body in one place stops obeying.",
+     "cost": 36,
+     "cd": 45,
+     "target": "aimed_area",
+     "range": 18,
+     "radius": 5,
+     "theme": "PHYSICAL",
+     "do": [["damage", 7, "NONE"], ["effect", "minecraft:slowness", 5, 4]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Flesh Manipulation",
+     "build": "MANIPULATOR",
+     "skills": [
+      {
+       "id": "power_flesh_control_form1_1",
+       "name": "Borrowed Muscle",
+       "desc": "Yourself: gives you Strength II for 10 seconds, gives you Resistance for 6 seconds.",
+       "cost": 26,
+       "cd": 28,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:strength", 10, 1], ["effect", "minecraft:resistance", 6, 0]]
+      },
+      {
+       "id": "power_flesh_control_form1_2",
+       "name": "Rupture",
+       "desc": "One creature: deals 11 damage.",
+       "cost": 34,
+       "cd": 40,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["damage", 11, "NONE"]]
+      }
+     ]
+    },
+    {
+     "name": "Flesh Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_flesh_control_form2_1",
+       "name": "Puppet Flesh",
+       "desc": "A place you look at: deals 14 damage, gives Slowness VI for 8 seconds, gives Weakness II for 8 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "aimed_area",
+       "range": 18,
+       "radius": 5,
+       "theme": "PHYSICAL",
+       "do": [["damage", 14, "NONE"], ["effect", "minecraft:slowness", 8, 5], ["effect", "minecraft:weakness", 8, 1]]
+      },
+      {
+       "id": "power_flesh_control_form2_2",
+       "name": "Perfect Flesh",
+       "desc": "You and allies nearby: heals 12, gives Regeneration II for 12 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "allies",
+       "range": 10,
+       "radius": 10,
+       "theme": "PHYSICAL",
+       "do": [["heal", 12], ["effect", "minecraft:regeneration", 12, 1], ["self", "minecraft:regeneration", 12, 1]]
+      }
+     ],
+     "passive": "MENDING"
+    }
+   ],
+   "learns": ["ability_mend_foundation_skill_1", "ability_mend_foundation_skill_2", "ability_mend_self_repair_patch_flesh", "ability_weaken_blight_touch_feeble_touch", "ability_mend_foundation_skill_3"]
+  },
+  {
+   "id": "power_bio_organic_manipulation",
+   "name": "Bio-Organic Manipulation",
+   "sourceWord": "RESTORE",
+   "build": "MANIPULATOR",
+   "description": "You reshape living matter, your own body first.",
+   "rules": {
+    "weak": ["BURNING"],
+    "against": ["UNDEAD"]
+   },
+   "skills": [
+    {
+     "id": "power_bio_organic_manipulation_1",
+     "name": "Grow Claws",
+     "desc": "Claws tear everything ahead of you.",
+     "cost": 12,
+     "cd": 9,
+     "target": "cone",
+     "range": 9,
+     "radius": 9,
+     "theme": "PHYSICAL",
+     "do": [["damage", 6, "NONE"]]
+    },
+    {
+     "id": "power_bio_organic_manipulation_2",
+     "name": "Adapt",
+     "desc": "Your eyes and lungs change to suit the dark and the deep.",
+     "cost": 18,
+     "cd": 20,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "PHYSICAL",
+     "do": [["effect", "minecraft:night_vision", 40, 0], ["effect", "minecraft:water_breathing", 40, 0]]
+    },
+    {
+     "id": "power_bio_organic_manipulation_3",
+     "name": "Bone Plates",
+     "desc": "Bone grows over your skin.",
+     "cost": 20,
+     "cd": 18,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "PHYSICAL",
+     "do": [["effect", "minecraft:resistance", 8, 1]]
+    },
+    {
+     "id": "power_bio_organic_manipulation_4",
+     "name": "Spore Cloud",
+     "desc": "Poison spores burst out of a place.",
+     "cost": 28,
+     "cd": 30,
+     "target": "aimed_area",
+     "range": 18,
+     "radius": 5,
+     "theme": "PHYSICAL",
+     "do": [["damage", 4, "NONE"], ["effect", "minecraft:poison", 6, 0]]
+    },
+    {
+     "id": "power_bio_organic_manipulation_5",
+     "name": "Overgrowth",
+     "desc": "Your body outgrows its limits for a while.",
+     "cost": 36,
+     "cd": 45,
+     "target": "self",
+     "range": 0,
+     "radius": 0,
+     "theme": "PHYSICAL",
+     "do": [["effect", "minecraft:strength", 10, 1], ["shield", 6]]
+    }
+   ],
+   "evolves": [
+    {
+     "name": "Bio-Organic Lordship",
+     "build": "LORDSHIP",
+     "skills": [
+      {
+       "id": "power_bio_organic_manipulation_form1_1",
+       "name": "Chimera",
+       "desc": "Yourself: gives you Strength II for 14 seconds, gives you Resistance II for 10 seconds, gives you Speed II for 12 seconds.",
+       "cost": 38,
+       "cd": 40,
+       "target": "self",
+       "range": 0,
+       "radius": 0,
+       "theme": "PHYSICAL",
+       "do": [["effect", "minecraft:strength", 14, 1], ["effect", "minecraft:resistance", 10, 1], ["effect", "minecraft:speed", 12, 1]]
+      },
+      {
+       "id": "power_bio_organic_manipulation_form1_2",
+       "name": "Rewrite Life",
+       "desc": "One creature: deals 18 damage, gives Weakness III for 10 seconds, gives Poison for 6 seconds.",
+       "cost": 52,
+       "cd": 70,
+       "target": "aimed",
+       "range": 18,
+       "radius": 18,
+       "theme": "PHYSICAL",
+       "do": [["damage", 18, "NONE"], ["effect", "minecraft:weakness", 10, 2], ["effect", "minecraft:poison", 6, 0]]
+      }
+     ],
+     "passive": "MENDING"
+    }
+   ],
+   "learns": ["ability_renewal_art_minor_renewal", "ability_hunt_night_tracker_night_eyes", "ability_mend_self_repair_renewed_body", "ability_oracle_lens_life_scan", "ability_hunt_predator_hand_predator_strike", "ability_restore_foundation_skill_3"]
+  }
+ ]
+}

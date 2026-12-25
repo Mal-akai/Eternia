@@ -60,6 +60,8 @@ public final class SmokeClient {
         if (mc.player == null || mc.level == null) return;
         if (ticks < 0) { ticks = 0; LOG.info("Eternia smoke: key codes J={} K={} R={} mouse left={} right={}  character key bound to {}", InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_R, InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT,
             keyName("key.eternia.character")); }
+        // Half a second into the skills page step, once it has been drawn: open a mastered skill's details for the screenshot.
+        if (step == 15 && ticks % 50 == 10) click(mc, eternia.codex.Codex.contentX() + 60, eternia.codex.Codex.contentY() + 110);
         if (++ticks < 700 || ticks % 50 != 0) return;
         int cw = eternia.codex.Codex.contentW(GW), ch = eternia.codex.Codex.contentH(GH);
         int cx = eternia.codex.Codex.contentX(), cy = eternia.codex.Codex.contentY();
@@ -200,7 +202,15 @@ public final class SmokeClient {
                     LOG.info("Eternia smoke: season colours summer #{} autumn #{} ({})", Integer.toHexString(summer & 0xffffff), Integer.toHexString(autumn & 0xffffff), summer != autumn ? "hook on" : "hook OFF");
                 } LOG.info("Eternia smoke: after maxout {} abilities owned", mc.getSingleplayerServer() == null ? -1
                 : mc.getSingleplayerServer().getPlayerList().getPlayers().stream().mapToInt(q -> eternia.progress.Progress.owned(q).size()).max().orElse(-1));
-                op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            }
+            // The Mythic meter beside the hotbar, a malfunction, and the ability's page with its locked skills.
+            case 82 -> { op(mc, "effect give @s slow_falling 60"); op(mc, "gamemode survival"); op(mc, "eternia_mythic grant personal_space"); op(mc, "eternia_mythic charges 2"); op(mc, "eternia_mythic strain 6"); }
+            case 83 -> { log(mc, "47-mythic-meter"); op(mc, "eternia_mythic malfunction 3"); }
+            case 84 -> { log(mc, "48-mythic-malfunction"); }
+            case 85 -> key(mc, InputConstants.KEY_J);
+            case 86 -> section(mc, eternia.codex.Codex.SKILLS);
+            case 87 -> { click(mc, cx + 40, cy + 114); LOG.info("Eternia smoke: skills page with a Mythic ability {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "49-mythic-skills"); }
+            case 88 -> { key(mc, InputConstants.KEY_ESCAPE); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }
