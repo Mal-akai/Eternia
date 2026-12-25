@@ -30,25 +30,25 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-/** Launch test: the four Unique abilities against real creatures and damage. The launch script requires "uniques: passed". */
+/** Launch test: the abilities with rules of their own against real creatures and damage. The launch script requires "uniques: passed". */
 public final class UniqueTest {
     private UniqueTest() {}
     private static final List<String> WRONG = new ArrayList<>();
     private static final List<LivingEntity> MADE = new ArrayList<>();
     private static int checks, brightness;
-    private static ServerPlayer p;
-    private static ServerLevel l;
-    private static BlockPos feet;
-    private static Vec3 home;
+    static ServerPlayer p;
+    static ServerLevel l;
+    static BlockPos feet;
+    static Vec3 home;
 
-    private static void check(String what, BooleanSupplier ok) {
+    static void check(String what, BooleanSupplier ok) {
         checks++;
         try { clean(); if (!ok.getAsBoolean()) WRONG.add(what); } catch (Throwable t) { WRONG.add(what + " threw " + t + " at " + List.of(t.getStackTrace()).stream().limit(3).toList()); }
     }
-    private static boolean about(double a, double b) { if (Math.abs(a - b) < 0.05) return true; WRONG.add("(was " + a + ", wanted " + b + ")"); return false; }
+    static boolean about(double a, double b) { if (Math.abs(a - b) < 0.05) return true; WRONG.add("(was " + a + ", wanted " + b + ")"); return false; }
 
     private static void clean() {
-        Uniques.leave(p); Bodies.forgetLost(p); Contracts.forgetAll();
+        Uniques.leave(p); Bodies.forgetLost(p); Contracts.forgetAll(); Home.forget(p); Mortal.forgetAll(); Mortal.forget(p); Forecast.forgetAll(); Odds.forgetAll(); Odds.chance = () -> 0.99;
         for (var e : MADE) e.discard();
         MADE.clear();
         p.removeAllEffects(); p.setShiftKeyDown(false); p.setSprinting(false);
@@ -58,26 +58,29 @@ public final class UniqueTest {
         brightness = 0;
         Uniques.skipped = 0;
     }
-    private static void be(String id, int casts) { Packages.choose(p, Packages.ALL.get(id)); PlayerPoints.journal(p).putInt("packageMastery", casts); }
-    private static <T extends Mob> T mob(EntityType<T> type, double side, double ahead) {
+    static void be(String id, int casts) { Packages.choose(p, Packages.ALL.get(id)); PlayerPoints.journal(p).putInt("packageMastery", casts); }
+    static <T extends Mob> T mob(EntityType<T> type, double side, double ahead) {
         var m = type.create(l, EntitySpawnReason.COMMAND);
         m.snapTo(home.x + side, home.y, home.z + ahead, 180, 0);
         m.setNoAi(true); m.setOnGround(true);
         for (var slot : EquipmentSlot.values()) m.setItemSlot(slot, ItemStack.EMPTY);
+        m.getPersistentData().putInt("eternia_awakened", -1);   // one in a while would join as an elite, too strong for these checks
         l.addFreshEntity(m); MADE.add(m);
         return m;
     }
-    private static boolean cast(String id, int n) { return Uniques.cast(id + "_" + n, p); }
-    private static boolean refused(String id, int n) { return !cast(id, n) && Uniques.refused(); }
-    private static float hit(LivingEntity by, LivingEntity at, float amount) {
+    static boolean cast(String id, int n) { return Uniques.cast(id + "_" + n, p); }
+    static boolean cast(String id, String n) { return Uniques.cast(id + "_" + n, p); }
+    static boolean refused(String id, String n) { return !cast(id, n) && Uniques.refused(); }
+    static boolean refused(String id, int n) { return !cast(id, n) && Uniques.refused(); }
+    static float hit(LivingEntity by, LivingEntity at, float amount) {
         at.damageCooldownTime = 0; float was = at.getHealth();
         at.hurtServer(l, by instanceof ServerPlayer o ? l.damageSources().playerAttack(o) : l.damageSources().mobAttack(by), amount);
         return was - at.getHealth();
     }
-    private static void later(int ticks) { Uniques.skipped += ticks; }
+    static void later(int ticks) { Uniques.skipped += ticks; }
 
     /** Ends whatever the launch script's run through every ability left behind. */
-    public static void settle(ServerPlayer player) { Uniques.leave(player); Bodies.forgetLost(player); }
+    public static void settle(ServerPlayer player) { Uniques.leave(player); Bodies.forgetLost(player); Contracts.forgetAll(); Home.forget(player); Mortal.forgetAll(); Mortal.forget(player); Forecast.forgetAll(); Odds.forgetAll(); }
 
     public static String test(ServerPlayer player) {
         WRONG.clear(); checks = 0; p = player; l = player.level();
@@ -97,17 +100,18 @@ public final class UniqueTest {
         }
         feet = floor.above(); home = Vec3.atBottomCenterOf(feet);
         for (var e : l.getEntitiesOfClass(Mob.class, new AABB(feet).inflate(20))) e.discard();
-        var light = Shade.light;
+        var light = Shade.light; var sky = Forecast.here(l);
         try {
             Shade.light = (w, q) -> brightness;
             p.setGameMode(GameType.SURVIVAL);
             p.connection.markClientLoaded(); p.hasChangedDimension(); p.setInvulnerableTime(0);
-            weight(); shade(); bodies(); contracts();
+            weight(); shade(); bodies(); contracts(); LegendTest.run();
             clean();
         } catch (Throwable t) {
             WRONG.add("the test stopped: " + t + " at " + List.of(t.getStackTrace()).stream().limit(4).toList());
         } finally {
-            Shade.light = light; Uniques.skipped = 0;
+            Shade.light = light; Uniques.skipped = 0; Odds.chance = Odds.FAIR; Forecast.outside = net.minecraft.world.level.Level::canSeeSky;
+            Forecast.set(l, sky, 6000);
             for (var e : MADE) e.discard();
             MADE.clear();
             stage.forEach((q, s) -> l.setBlock(q, s, Block.UPDATE_CLIENTS));

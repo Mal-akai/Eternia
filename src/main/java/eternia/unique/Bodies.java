@@ -26,7 +26,8 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
  * Group Project: one person in up to three bodies. Splitting divides health and strength, it never adds any. A body
- * that dies takes its share with it until the next night's sleep.
+ * that dies takes its share with it until the next night's sleep. Evolved into Me, Incorporated, it can split five ways
+ * and buy out a beaten foe.
  */
 final class Bodies {
     private Bodies() {}
@@ -34,14 +35,18 @@ final class Bodies {
     private static final Identifier SHARE = Identifier.fromNamespaceAndPath("eternia", "split_body");
     /** Part of your health that dead bodies took, in the soul journal. */
     private static final String LOST = "bodiesLost";
-    static final double LOST_MOST = 0.75;
+    static final double LOST_MOST = 0.8;
+    /** Me, Incorporated: this many bodies, and what an employee is paid. */
+    static final int STAFF = 5, WAGE_TICKS = 100;
 
     /** The other bodies, the part of full health each body has, and until when the next blow is taken for you. */
     private static final class Split { final List<Mannequin> others = new ArrayList<>(); double share; long guard; final Map<UUID, Long> struck = new HashMap<>(); }
     private static final Map<UUID, Split> SPLIT = new HashMap<>();
 
     static void skills(Map<String, Uniques.Skill> out) {
-        out.put(ID + "_1", new Uniques.Skill(Theme.PHYSICAL, Bodies::split));
+        out.put(ID + "_1", new Uniques.Skill(Theme.PHYSICAL, (p, power) -> split(p, most(p))));
+        out.put(ID + "_form1_1", new Uniques.Skill(Theme.PHYSICAL, (p, power) -> split(p, STAFF)));
+        out.put(ID + "_form1_2", new Uniques.Skill(Theme.PHYSICAL, Bodies::takeover, p -> { var m = Workers.of(p, Workers.Kind.HIRED); if (m == null || !p.isShiftKeyDown()) return false; Workers.quit(m); Uniques.say(p, "You let " + m.getName().getString() + " go"); return true; }));
         out.put(ID + "_2", new Uniques.Skill(Theme.PHYSICAL, Bodies::swap));
         out.put(ID + "_3", new Uniques.Skill(Theme.PHYSICAL, Bodies::guard));
         out.put(ID + "_4", new Uniques.Skill(Theme.PHYSICAL, Bodies::pileOn));
@@ -49,7 +54,7 @@ final class Bodies {
     }
 
     static List<Mannequin> others(ServerPlayer p) { var s = SPLIT.get(p.getUUID()); return s == null ? List.of() : s.others; }
-    static double recharge(ServerPlayer p) { return 1 + 0.5 * others(p).size(); }
+    static double recharge(ServerPlayer p) { return 1 + (Uniques.has(p, eternia.progress.Passive.DELEGATION) ? 0.25 : 0.5) * others(p).size(); }
     static double lost(ServerPlayer p) { return PlayerPoints.journal(p).getDoubleOr(LOST, 0); }
     private static void lost(ServerPlayer p, double share) {
         PlayerPoints.journal(p).putDouble(LOST, Math.max(0, Math.min(LOST_MOST, share)));
@@ -74,16 +79,15 @@ final class Bodies {
     /** Two bodies, three once the ability has reached level 50. */
     static int most(ServerPlayer p) { return eternia.progress.Packages.level(p) >= 50 ? 3 : 2; }
 
-    private static boolean split(ServerPlayer p, double power) {
+    private static boolean split(ServerPlayer p, int n) {
         if (!others(p).isEmpty()) return Uniques.refuse(p, "You are already split");
-        int n = most(p);
         if (p.getMaxHealth() < 2 * n || p.getHealth() < 2 * n) return Uniques.refuse(p, "There isn't enough of you left to split");
         double max = p.getMaxHealth(), health = p.getHealth();
         var s = new Split();
         s.share = (1 - lost(p)) / n;
         SPLIT.put(p.getUUID(), s);
         for (int i = 1; i < n; i++) {
-            var side = Vec3.directionFromRotation(0, p.getYRot() + (i == 1 ? 90 : -90)).scale(1.5);
+            var side = Vec3.directionFromRotation(0, p.getYRot() + (i % 2 == 1 ? 90 : -90)).scale(1.5 * ((i + 1) / 2));
             var at = p.level().noCollision(p, p.getBoundingBox().move(side)) ? p.position().add(side) : p.position();
             var made = new Mannequin[1];
             made[0] = Doubles.make(p, at, max / n, health / n, () -> fell(p, made[0]));
@@ -171,6 +175,7 @@ final class Bodies {
     }
 
     static void tick(ServerPlayer p) {
+        if (p.tickCount % WAGE_TICKS == 0) payday(p);
         if (p.tickCount % 20 != 0) return;
         if (p.isSleepingLongEnough() && lost(p) > 0) { lost(p, 0); Uniques.say(p, "You wake up whole"); }
         weigh(p);
@@ -183,6 +188,24 @@ final class Bodies {
             step(p, s, b);
         }
     }
+    /** A foe that has almost lost works for you instead. It wants its wages. */
+    private static boolean takeover(ServerPlayer p, double power) {
+        var t = Abilities.target(p, 16);
+        if (t == null) return false;
+        String name = t.getName().getString();
+        if (!(t instanceof Mob m && t instanceof Enemy) || Uniques.boss(t) || !Workers.fights(t) || Workers.is(t)) return Uniques.refuse(p, name + " is not for sale");
+        if (t.getHealth() > t.getMaxHealth() / 3) return Uniques.refuse(p, name + " is doing too well to sell. Beat it below a third of its health");
+        Workers.take(p, m, Workers.Kind.HIRED, Uniques.ticks(40, power));
+        Uniques.say(p, name + " works for you now, for half a heart every " + WAGE_TICKS / 20 + " seconds");
+        return true;
+    }
+    static void payday(ServerPlayer p) {
+        var m = Workers.of(p, Workers.Kind.HIRED);
+        if (m == null) return;
+        if (p.getHealth() <= 2) { Workers.quit(m); Uniques.say(p, "You can't pay " + m.getName().getString() + " any more, so it quits"); }
+        else if (!p.isCreative()) p.setHealth(p.getHealth() - 1);
+    }
+
     private static LivingEntity foe(ServerPlayer p, Mannequin b) {
         if (b.getLastHurtByMob() != null && b.getLastHurtByMob().isAlive() && b.getLastHurtByMob() != p && b.tickCount - b.getLastHurtByMobTimestamp() < 100) return b.getLastHurtByMob();
         var at = p.getLastHurtByMob();

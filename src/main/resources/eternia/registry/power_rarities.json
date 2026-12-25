@@ -1606,6 +1606,46 @@
     "power_terms_and_conditions": {
       "rarity": "UNIQUE",
       "status": "PROVISIONAL"
+    },
+    "power_group_project@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_terms_and_conditions@1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_house_rules": {
+      "rarity": "LEGENDARY",
+      "status": "CONFIRMED"
+    },
+    "power_house_rules@1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "power_not_today": {
+      "rarity": "LEGENDARY",
+      "status": "CONFIRMED"
+    },
+    "power_not_today@1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "power_local_forecast": {
+      "rarity": "LEGENDARY",
+      "status": "CONFIRMED"
+    },
+    "power_local_forecast@1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "power_what_are_the_odds": {
+      "rarity": "LEGENDARY",
+      "status": "CONFIRMED"
+    },
+    "power_what_are_the_odds@1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
     }
   },
   "skills": {
@@ -4959,6 +4999,134 @@
     },
     "power_terms_and_conditions_5": {
       "rarity": "UNIQUE",
+      "status": "PROVISIONAL"
+    },
+    "power_group_project_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_group_project_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_terms_and_conditions_form1_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_terms_and_conditions_form1_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_house_rules_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_house_rules_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_house_rules_3": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_house_rules_4": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_house_rules_5": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_house_rules_form1_1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "power_house_rules_form1_2": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "power_not_today_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_not_today_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_not_today_3": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_not_today_4": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_not_today_5": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_not_today_form1_1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "power_not_today_form1_2": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "power_local_forecast_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_local_forecast_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_local_forecast_3": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_local_forecast_4": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_local_forecast_5": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_local_forecast_form1_1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "power_local_forecast_form1_2": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "power_what_are_the_odds_1": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_what_are_the_odds_2": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_what_are_the_odds_3": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_what_are_the_odds_4": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_what_are_the_odds_5": {
+      "rarity": "LEGENDARY",
+      "status": "PROVISIONAL"
+    },
+    "power_what_are_the_odds_form1_1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "power_what_are_the_odds_form1_2": {
+      "rarity": "MYTHIC",
       "status": "PROVISIONAL"
     }
   }

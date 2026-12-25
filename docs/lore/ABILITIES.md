@@ -111,7 +111,19 @@ Rated Unique by GOD/Noxys (24 Dec 2026). The code is `eternia.unique`; the numbe
 | **Group Project** | SPLIT | Bodies share one person's health and strength. | Slower recharge, and a dead body's share is gone until you sleep. |
 | **Terms and Conditions** | BIND | Nothing works on anyone who hasn't agreed, and every term binds you too. | Breaking your own deal costs double and silences you. |
 
-Division and contracts have no evolved names yet.
+They evolve to Legendary as Weight Lordship, Darkness Lordship, **Me, Incorporated** and **See You in Court**. GOD/Noxys asked for a company and a court; the names are Claude's.
+
+### Legendary abilities
+Approved by GOD/Noxys (25 Dec 2026). The numbers are provisional.
+
+| Ability | Word | Its one rule | Its price |
+| --- | --- | --- | --- |
+| **House Rules** | WARD | One claimed place obeys you, and its rules bind you too. | Weak away from home, and a broken front door ends the claim and stuns you. |
+| **Not Today** | ENDURE | Death can be delayed, passed on or hurried, never removed. | Each delayed death costs a heart until you sleep, and it still lands if nobody takes it. |
+| **Local Forecast** | THUNDER | Weather is moved from somewhere else, never made. | Useless under a roof or a clear sky, and it hits friends too. |
+| **What Are the Odds** | BALANCE | Luck is taken from one and given to another; the total never changes. | Good luck is followed by as much bad luck. |
+
+They evolve to Mythic as Territory, Death, Weather and Probability Lordship.
 
 ## Character creation
 A soul sees **three abilities in total**: one offer, then up to two rerolls, each showing one new ability. Each offer shows the ability's name and rarity.
