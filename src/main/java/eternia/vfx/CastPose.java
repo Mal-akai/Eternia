@@ -33,7 +33,7 @@ public record CastPose(int entity, int kind, int millis) implements CustomPacket
             case "allies" -> SPREAD;
             case "area" -> SLAM;
             case "cone" -> physical ? PUNCH : THRUST;
-            case "aimed", "aimed_area" -> physical ? PUNCH : THRUST;
+            case "aimed", "aimed_area", "line" -> physical ? PUNCH : THRUST;
             default -> aimedAtSomething ? (physical ? PUNCH : THRUST) : RAISE;
         };
     }

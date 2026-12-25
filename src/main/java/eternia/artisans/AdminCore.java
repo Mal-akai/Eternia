@@ -77,7 +77,7 @@ final class AdminCore {
         if(Cultivation.monarch(d)){int m=0;for(int i=0;i<6;i++)m|=Circuits.cap(i)<<(4*i);d.putInt("circuits",m);}
         d.putString("soulNodes",String.join(",",eternia.progress.TreeData.NODES.keySet()));
         int learned=0;
-        for(String k:eternia.progress.Abilities.ALL.keySet())if(PlayerPoints.learn(p,k))learned++;
+        for(String k:eternia.progress.Abilities.ALL.keySet())if(!eternia.mythic.Mythic.is(k)&&PlayerPoints.learn(p,k))learned++;
         Meditation.get(p).setDirty();Body.apply(p,d);Energy.sync(p);eternia.progress.Progress.sync(p);
         int n=learned;
         source.sendSuccess(()->Component.literal("MAXED • Tao "+Tao.max(d)+" • all physical stats rank 10 • "

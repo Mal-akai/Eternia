@@ -30,6 +30,8 @@ final class WingFlap {
     }
     private static final WeakHashMap<ServerPlayer,Integer> since=new WeakHashMap<>();
     static boolean braking(ServerPlayer p){return AIR.getOrDefault(p,-1)>=p.tickCount;}
+    /** Holds the air brake for some ticks; 0 lets go. */
+    static void brakeFor(ServerPlayer p,int ticks){if(ticks>0)AIR.put(p,p.tickCount+ticks);else AIR.remove(p);}
     static void slow(ServerPlayer p){
         var attr=p.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
         boolean slowing=braking(p)&&eligible(p)&&!p.isShiftKeyDown();
@@ -49,7 +51,7 @@ final class WingFlap {
         Launch.register(event);
         AirRoll.register(event);
         event.registrar("55").playToServer(Brake.TYPE,StreamCodec.unit(new Brake()),(msg,ctx)->{
-            if(ctx.player() instanceof ServerPlayer p&&eligible(p)&&!p.isShiftKeyDown())AIR.put(p,p.tickCount+4);
+            if(ctx.player() instanceof ServerPlayer p&&eligible(p)&&!p.isShiftKeyDown())brakeFor(p,4);
         });
         event.registrar("55").playToClient(Impact.TYPE,Impact.CODEC,(p,c)->p.accept(c.player().level()));
         event.registrar("55").playToServer(Request.TYPE,Request.CODEC,(msg,ctx)->{

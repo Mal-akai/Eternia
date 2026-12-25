@@ -62,6 +62,8 @@ public final class SmokeClient {
         if (WingShots.ACTIVE) { WingShots.tick(mc); return; }
         if (ticks < 0) { ticks = 0; LOG.info("Eternia smoke: key codes J={} K={} R={} mouse left={} right={}  character key bound to {}", InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_R, InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT,
             keyName("key.eternia.character")); }
+        // Half a second into the skills page step, once it has been drawn: open a mastered skill's details for the screenshot.
+        if (step == 15 && ticks % 50 == 10) click(mc, eternia.codex.Codex.contentX() + 60, eternia.codex.Codex.contentY() + 110);
         if (++ticks < 700 || ticks % 50 != 0) return;
         int cw = eternia.codex.Codex.contentW(GW), ch = eternia.codex.Codex.contentH(GH);
         int cx = eternia.codex.Codex.contentX(), cy = eternia.codex.Codex.contentY();
@@ -204,9 +206,70 @@ public final class SmokeClient {
                     LOG.info("Eternia smoke: season colours summer #{} autumn #{} ({})", Integer.toHexString(summer & 0xffffff), Integer.toHexString(autumn & 0xffffff), summer != autumn ? "hook on" : "hook OFF");
                 } LOG.info("Eternia smoke: after maxout {} abilities owned", mc.getSingleplayerServer() == null ? -1
                 : mc.getSingleplayerServer().getPlayerList().getPlayers().stream().mapToInt(q -> eternia.progress.Progress.owned(q).size()).max().orElse(-1));
-                op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            }
+            // The Mythic meter beside the hotbar, a malfunction, and the ability's page with its locked skills.
+            case 82 -> { op(mc, "effect give @s slow_falling 60"); op(mc, "gamemode survival"); op(mc, "eternia_mythic grant personal_space"); op(mc, "eternia_mythic charges 2"); op(mc, "eternia_mythic strain 6"); }
+            case 83 -> { log(mc, "47-mythic-meter"); op(mc, "eternia_mythic malfunction 3"); }
+            case 84 -> { log(mc, "48-mythic-malfunction"); }
+            case 85 -> key(mc, InputConstants.KEY_J);
+            case 86 -> section(mc, eternia.codex.Codex.SKILLS);
+            case 87 -> { click(mc, cx + 40, cy + 114); LOG.info("Eternia smoke: skills page with a Mythic ability {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "49-mythic-skills"); }
+            case 88 -> { key(mc, InputConstants.KEY_ESCAPE); op(mc, "eternia_mythic revoke"); }
+            // The Unique abilities with rules of their own, played live in a small stone room high up.
+            case 89 -> { op(mc, "gamemode survival"); op(mc, "time set midnight"); op(mc, "fill -8 249 -12 8 258 12 minecraft:stone_bricks hollow"); op(mc, "fill -7 258 -11 7 258 11 minecraft:sea_lantern"); op(mc, "effect clear @s"); op(mc, "effect give @s minecraft:resistance 60 4 true"); op(mc, "tp @s 0.5 250 -2.5 0 5"); op(mc, "eternia_ability power_heavyweight 100"); }
+            case 90 -> { op(mc, "summon minecraft:cow 0.5 250 1.5"); press(mc, "power_heavyweight_1"); }
+            case 92 -> { tell(mc, "float"); log(mc, "50-heavyweight-float"); }
+            case 93 -> { press(mc, "power_heavyweight_1"); op(mc, "kill @e[type=!player,distance=..20]"); op(mc, "tp @s 0.5 250 5.5 0 -40"); }
+            case 94 -> press(mc, "power_heavyweight_4");
+            case 95 -> { tell(mc, "wall"); log(mc, "51-heavyweight-wall"); }
+            case 96 -> { press(mc, "power_heavyweight_4"); op(mc, "tp @s 0.5 250 -3.5 0 15"); op(mc, "eternia_ability power_group_project 100"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); press(mc, "power_group_project_1"); }
+            case 97 -> { log(mc, "52-group-project-split"); op(mc, "summon minecraft:husk 0.5 250 3.5 {attributes:[{id:\"minecraft:max_health\",base:200}],Health:200f}"); }
+            case 99 -> { tell(mc, "bodies"); log(mc, "53-group-project-fight"); }
+            case 100 -> { press(mc, "power_group_project_5"); op(mc, "kill @e[type=!player,distance=..20]"); op(mc, "eternia_ability power_lights_out 100"); op(mc, "fill -7 258 -11 7 258 11 minecraft:stone_bricks"); op(mc, "setblock -3 250 3 minecraft:torch"); op(mc, "setblock 3 250 3 minecraft:lantern"); op(mc, "setblock 0 250 6 minecraft:chest"); op(mc, "tp @s 0.5 250 -5.5 0 5"); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); }
+            case 101 -> op(mc, "tp @s 0.5 250 -5.5 0 12");
+            case 102 -> log(mc, "54-lights-out-before");
+            case 103 -> press(mc, "power_lights_out_1");
+            case 104 -> { log(mc, "55-lights-out-after"); op(mc, "summon minecraft:husk 0.5 250 4.5"); }
+            case 105 -> { press(mc, "power_lights_out_5"); op(mc, "tp @s 2.5 250 -7.5 30 10"); }
+            case 106 -> { tell(mc, "decoy"); log(mc, "56-lights-out-decoy"); }
+            case 107 -> { op(mc, "kill @e[type=!player,distance=..20]"); op(mc, "fill -8 249 -12 8 258 12 minecraft:air"); op(mc, "fill -16 249 -30 16 249 30 minecraft:stone_bricks"); op(mc, "gamemode survival"); op(mc, "weather clear"); op(mc, "effect clear @s"); op(mc, "effect give @s minecraft:resistance 90 4 true"); op(mc, "effect give @s minecraft:night_vision 90 0 true");
+                op(mc, "tp @s 0.5 250 -8.5 0 15"); op(mc, "eternia_ability power_group_project 100"); op(mc, "eternia_ability evolve"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); }
+            // The evolved Uniques and the Legendary abilities, on an open platform.
+            case 108 -> press(mc, "power_group_project_form1_1");
+            case 109 -> log(mc, "57-incorporated-five-bodies");
+            case 110 -> { press(mc, "power_group_project_5"); op(mc, "eternia_ability power_house_rules 100"); op(mc, "setblock 0 250 -5 minecraft:oak_door[half=lower,facing=south]"); op(mc, "setblock 0 251 -5 minecraft:oak_door[half=upper,facing=south]"); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); }
+            case 111 -> { press(mc, "power_house_rules_1"); op(mc, "summon minecraft:husk 0.5 250 2.5"); op(mc, "tp @s 0.5 250 16.5 0 5"); }
+            case 112 -> { tell(mc, "home"); log(mc, "58-house-rules-border"); }
+            // Creative from here: the big skills cost more Mana than a new character has.
+            case 113 -> { op(mc, "setblock 0 251 -5 minecraft:air"); op(mc, "setblock 0 250 -5 minecraft:air"); op(mc, "kill @e[type=!player,distance=..60]"); op(mc, "gamemode creative"); op(mc, "tp @s 0.5 250 -8.5 0 15"); op(mc, "eternia_ability power_what_are_the_odds 100"); }
+            case 114 -> { op(mc, "effect clear @s"); for (int x = -4; x <= 4; x += 2) op(mc, "summon minecraft:vindicator " + x + ".5 250 -2.5 {NoAI:1b}"); }
+            case 115 -> press(mc, "power_what_are_the_odds_5");
+            case 116 -> { tell(mc, "rolls"); log(mc, "59-odds-everyone-rolls"); }
+            case 117 -> { op(mc, "kill @e[type=!player,distance=..60]"); op(mc, "eternia_ability power_local_forecast 100"); op(mc, "weather thunder"); }
+            case 118 -> { for (int z = 0; z <= 16; z += 4) op(mc, "summon minecraft:vindicator " + (z % 8 - 2) + ".5 250 " + z + ".5 {NoAI:1b}"); }
+            case 119 -> press(mc, "power_local_forecast_5");
+            case 120 -> { tell(mc, "storm"); log(mc, "60-forecast-act-of-god"); }
+            case 121 -> { op(mc, "kill @e[type=!player,distance=..80]"); op(mc, "eternia_ability power_not_today 100"); op(mc, "summon minecraft:vindicator 0.5 250 -3.5 {NoAI:1b,Health:3f,NeoForgeData:{eternia_awakened:-1}}"); }
+            case 122 -> { tell(mc, "near death"); log(mc, "61-not-today-near-death"); }
+            case 123 -> { op(mc, "kill @e[type=!player,distance=..80]"); op(mc, "weather clear"); op(mc, "fill -16 249 -30 16 249 30 minecraft:air"); op(mc, "gamemode spectator"); overworld(mc); LOG.info("Eternia UI step done"); }
             default -> {}
         }
+    }
+
+    /** Uses one of the test player's skills as if from a key. */
+    private static void press(Minecraft mc, String skill) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) return;
+        var id = mc.player.getUUID();
+        server.execute(() -> { var p = server.getPlayerList().getPlayer(id); if (p != null) eternia.progress.Progress.smokePress(p, skill); });
+    }
+    /** Logs what the server sees around the test player. */
+    private static void tell(Minecraft mc, String what) {
+        var server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) return;
+        var id = mc.player.getUUID();
+        server.execute(() -> { var p = server.getPlayerList().getPlayer(id); if (p != null) LOG.info("Eternia smoke: unique {}: you at {} health {}/{}, around you {}", what, p.position(), p.getHealth(), p.getMaxHealth(),
+            p.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(20), e -> e != p).stream().map(e -> e.getName().getString() + " " + e.getHealth() + " at " + e.position() + (e instanceof net.minecraft.world.entity.Mob m && m.getTarget() != null ? " after " + m.getTarget().getType() : "")).toList()); });
     }
 
     /** Looks at a test-built site from a little way off and above. */
