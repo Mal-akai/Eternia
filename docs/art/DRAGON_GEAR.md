@@ -11,3 +11,10 @@ Stacked on Claude's #22. Preserve existing registered IDs, GUI item-model payloa
 - The six greatsword palettes and shield looks are visual proposals, not new lore or permissions.
 
 - Creative inventory filter now also exposes registered armory and talismans. First compile found missing Equippable import; corrected to net.minecraft.world.item.equipment.Equippable. Latest CI must pass before review.
+
+## Layered style (fire and light so far)
+
+- `tools/dragon_themes.py` has the colours of each element. `dragon_weapons.py`, `dragon_armor_art.py`, `dragon_light_armor_art.py` and `dragon_heavy_armor_art.py` draw every element listed there.
+- To add an element: add its colours, add it to `BoneSpikes.ELEMENTS` and to the `two_handed` item tags, then run the four scripts.
+- `BoneSpikes` and `PlatedArmor` hold the worn shapes. The light and heavy sheets are 64x64, so an element drawn this way must be in `ELEMENTS`.
+- `generate_dragon_gear.py` and `generate_dragon_armor.py` still draw the old look for all elements. After running them, run the four scripts above again.
