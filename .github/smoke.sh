@@ -55,6 +55,7 @@ echo "--- client run arguments"; grep -i "quickplay" build/moddev/clientRunProgr
 echo "--- client (exit $code)"; show smoke-client.log
 check_crash smoke-client.log
 grep -q "\-atlas" smoke-client.log || fail "client never loaded textures (graphics did not start)" smoke-client.log
+grep -q "Eternia smoke: mastery ok" smoke-client.log || fail "skill mastery test failed" smoke-client.log
 grep -q "Eternia smoke: drew eternia:textures/entity/rig_test" smoke-client.log || fail "model renderer never drew the Rig Test creature" smoke-client.log
 grep -q "Eternia smoke: drew eternia:textures/entity/graybox_dragon" smoke-client.log || fail "model renderer never drew the placeholder dragon" smoke-client.log
 grep -q "Eternia smoke: bounty board first notice accepted=true" smoke-client.log || fail "a bounty could not be accepted on the board screen" smoke-client.log

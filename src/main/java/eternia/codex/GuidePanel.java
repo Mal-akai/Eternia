@@ -6,6 +6,9 @@ import net.minecraft.network.chat.Component;
 
 /** How Eternia works, in brief. Controls come from the player's actual key settings. */
 final class GuidePanel extends Screen {
+    /** Pixels scrolled down, and the most there is to scroll (known once the page is drawn). */
+    private int scroll, most;
+
     GuidePanel() { super(Component.literal("Guide")); }
 
     private static String key(String id) {
@@ -14,7 +17,7 @@ final class GuidePanel extends Screen {
     }
 
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
-        int x = 10, y = 6, w = width - 20;
+        int x = 10, y = 6 - scroll, w = width - 20;
         String[][] parts = {
             {"Controls", "Codex: " + key("key.eternia.character") + "   ·   Soul tree: " + key("key.eternia.skill_tree")
                 + "   ·   Skills: " + key("key.eternia.ability_1") + ", " + key("key.eternia.ability_2") + ", " + key("key.eternia.ability_3") + ", " + key("key.eternia.ability_4") + ", " + key("key.eternia.ability_5") + " (next loadout: " + key("key.eternia.loadout_next") + ")"
@@ -24,7 +27,7 @@ final class GuidePanel extends Screen {
             {"Your Word", "Every soul carries one Word, a verb no one else in the world holds. You learn it when your soul reaches 100 Tao, but it only answers you once you finish the soul tree and open the Nth."},
             {"Universal Skills", "Skills anyone can learn, whatever their affinity, taught by sealed scrolls. Use one in hand, then assign the skill in Codex > Skills. A technique inherited from your body cannot be taught by a scroll."},
             {"Tao", "Every creature has a soul. Slaying one takes part of its Tao; the rest returns to Gaia's sun. Killing the same kind over and over yields less."},
-            {"Abilities", "Abilities sit on your keys and show beside the hotbar. Techniques use Stamina, Magic Sense uses Mana, Tao moves use Tao."},
+            {"Abilities", "Abilities sit on your keys and show beside the hotbar. Techniques use Stamina, Magic Sense uses Mana, Tao moves use Tao. Every skill levels up with use, to 100. Levels 1, 10, 25, 50, 75 and 100 bring big buffs. Humans level skills twice as fast."},
             {"Swordplay", "Hold " + key("key.use") + " with a sword to turn arrows aside. Hold " + key("key.eternia.sword_stab") + " to stab it into the ground against knockback, or into a wall as you fall to slide down it."},
             {"Dragons", "Dragons grow through five ages, claim territories and guard their eggs. Read the Bestiary before you hunt one."},
         };
@@ -33,5 +36,16 @@ final class GuidePanel extends Screen {
             y += 12;
             y = g.textWithWordWrap(font, Component.literal(p[1]), x, y, w, Codex.CREAM, false) + 8;
         }
+        most = Math.max(0, y + scroll - height);
+        scroll = Math.min(scroll, most);
+        if (most > 0) {
+            int bar = Math.max(12, height * height / (height + most)), top = (height - bar) * scroll / most;
+            g.fill(width - 4, top, width - 2, top + bar, Codex.GOLD);
+        }
+    }
+
+    @Override public boolean mouseScrolled(double x, double y, double sx, double sy) {
+        scroll = Math.clamp(scroll - (int) Math.signum(sy) * 20, 0, most);
+        return true;
     }
 }

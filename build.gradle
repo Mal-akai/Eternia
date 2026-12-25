@@ -32,6 +32,7 @@ sourceSets.test.java {
     setSrcDirs([projectDir, 'src/test/java'])
     include 'TaoTest.java'
     include 'eternia/model/**'
+    include 'eternia/progress/**'
 }
 tasks.register('taoTest', JavaExec) {
     dependsOn testClasses
@@ -52,7 +53,16 @@ tasks.register('taoTest', JavaExec) {
 }
 tasks.register('modelTest') { dependsOn 'modelModelEngineTest', 'modelStrikeTest', 'modelMeshTest' }
 
-// Eternia's tests are runnable programs (taoTest, modelTest), not JUnit classes.
+// Skill mastery rules and saving; runs as part of `check` (and so `build`).
+tasks.register('masteryTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'eternia.progress.MasteryTest'
+    enableAssertions = true
+}
+tasks.named('check') { dependsOn 'masteryTest' }
+
+// Eternia's tests are runnable programs (taoTest, modelTest, masteryTest), not JUnit classes.
 tasks.named('test') { failOnNoDiscoveredTests = false }
 
 // Show every compile error, not just the first 100 (helps large ports).

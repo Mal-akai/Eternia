@@ -95,7 +95,10 @@ public final class SwordShots {
             case 612 -> { health(mc, "one second after the stab"); step("wall-back"); }
             case 645 -> view(mc, CameraType.FIRST_PERSON);
             case 647 -> step("wall-first");
-            case 850 -> { health(mc, "bottom of the wall"); stab.setDown(false); step("done"); }
+            case 850 -> { health(mc, "bottom of the wall"); stab.setDown(false); eternia.codex.Codex.open(eternia.codex.Codex.GUIDE); }
+            case 870 -> { for (int i = 0; i < 40; i++) mc.gui.screen().mouseScrolled(200, 120, 0, -1); }
+            case 875 -> step("guide");
+            case 910 -> step("done");
             default -> {}
         }
     }
