@@ -12,7 +12,7 @@ final class CreaturesClient {
         event.registerEntityRenderer(Creatures.RIG_TEST.get(), ctx -> new GeoRenderer<>(ctx, 0.6f));
         event.registerEntityRenderer(eternia.vfx.SpellFx.TYPE.get(), eternia.vfx.SpellFxRenderer::new);
         event.registerEntityRenderer(Creatures.GRAYBOX_DRAGON.get(), ctx -> new GeoRenderer<>(ctx, 1.4f));
-        event.registerEntityRenderer(Creatures.SLAGBACK_DRAGON.get(), ctx -> new GeoRenderer<>(ctx, 2.2f));
+        event.registerEntityRenderer(Creatures.BUILD_DRAGON.get(), ctx -> new GeoRenderer<>(ctx, 2.2f));
         for (var e : Creatures.BEASTS.entrySet()) {
             float shadow = Math.min(2.5f, Roster.ALL.get(e.getKey()).width() * 0.5f);
             event.registerEntityRenderer(e.getValue().get(), ctx -> new GeoRenderer<>(ctx, shadow));
