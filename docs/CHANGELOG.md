@@ -1,3 +1,14 @@
+# Dragons grow to their full health
+
+Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should be insanely difficult to kill.
+
+- **The planned health now counts:** 10,000 as a Wyrmling, then 25,000, 50,000, 100,000 and 250,000 as a Titan. Minecraft had been stopping every dragon at 1,024, so age made no difference.
+- **How:** Eternia raises Minecraft's ceiling on health (`eternia.power.Limits`). Nothing else gains health from it.
+- **Older worlds:** a dragon keeps its share of health, so an unhurt one wakes up at full health.
+- **Wounds scale too:** breaking a wing or staggering a dragon takes a share of its health, so both now take far more damage.
+- **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
+- **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
+
 # Dragon bodies: four builds, and a home for every element
 
 Author: Claude. Asked for by GOD/Noxys (25 Dec 2026). Details: `docs/art/DRAGON_MODELS.md`.

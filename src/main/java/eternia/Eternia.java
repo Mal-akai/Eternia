@@ -11,6 +11,7 @@ public final class Eternia {
         new com.eternia.glory.GloryMod(bus);
         new com.eternia.dungeons.EterniaDungeons(bus);
         eternia.life.Souls.register(bus);
+        eternia.power.Limits.raise();
         eternia.power.Power.register(bus);
         new eternia.creature.Creatures(bus);
         new eternia.dragonkind.Dragonkind(bus);
