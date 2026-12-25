@@ -1,7 +1,6 @@
 package eternia.dragonkind;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import java.util.Set;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -18,12 +17,10 @@ import net.minecraft.world.entity.player.PlayerModelType;
 
 /**
  * Chest and shoulder plates of a worn Dragonkind wing set: a scaled suit with breast and belly plates and a belt on the
- * body, and three overlapping plates with a spike on each shoulder. SAMPLE: only the sets in {@link #SETS} have a
- * texture yet. The texture layout is shared with tools/generate_wing_plates.py: change both together.
+ * body, and three overlapping plates with a spike on each shoulder. Looks only. The texture layout is shared with tools/generate_wing_plates.py: change both together.
  */
 final class WingPlates {
     static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Dragonkind.ID, "wing_plates"), "main");
-    private static final Set<String> SETS = Set.of("inferno");
 
     private final ModelPart body, right, left;
 
@@ -68,7 +65,6 @@ final class WingPlates {
     }
 
     void submit(PoseStack pose, SubmitNodeCollector out, PlayerModel wearer, AvatarRenderState state, String set, int light, int overlay) {
-        if (!SETS.contains(set)) return;
         var type = RenderTypes.entityCutout(Identifier.fromNamespaceAndPath(Dragonkind.ID, "textures/entity/dragon_gear/" + set + "_plates.png"));
         // Slim arms are a pixel narrower on the outside.
         float in = state.skin.model() == PlayerModelType.SLIM ? .5f / 16 : 0;

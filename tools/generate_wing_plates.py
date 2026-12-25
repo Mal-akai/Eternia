@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the chest and shoulder plates worn with a craftable Dragonkind wing set (64x32). Fire only so far: a sample.
+"""Draws the chest and shoulder plates worn with a craftable Dragonkind wing set (64x32).
 
 Original Eternia art, in the plain style of the fire scale chestplate: few flat tones, big shapes, no black outline.
 The layout matches src/main/java/eternia/dragonkind/WingPlates.java: change both together.
@@ -11,8 +11,24 @@ from PIL import Image
 
 GEAR = Path(__file__).resolve().parent.parent / "src/main/resources/assets/eternia_dragonkind/textures/entity/dragon_gear"
 
-# scales (dark to light, 5), bone (dark to light, 3), leather (dark to light, 2)
-PALETTES = {"inferno": ("331a1b 4b2324 65302d 7f423a 995c4c", "6b5f4e 857862 a99b80", "33231f 503429")}
+WARM, PALE, DARK = "6b5f4e 857862 a99b80", "7f8280 a2a59d c6c7ba", "4c4850 69646b 8d888b"
+BROWN, GREY = "33231f 503429", "26262c 3b3b44"
+
+# set -> scales (dark to light, 5), bone (dark to light, 3), leather (dark to light, 2). Muted, with the same contrast.
+PALETTES = {
+    "inferno":   ("331a1b 4b2324 65302d 7f423a 995c4c", WARM, BROWN),
+    "glacial":   ("1f2f40 304860 44647f 5f8199 86a5b6", PALE, GREY),
+    "earth":     ("2e2217 46331f 604a2e 7a6040 967b56", WARM, BROWN),
+    "tempest":   ("1d3735 2b504b 3e6b64 57877e 7da69b", PALE, BROWN),
+    "light":     ("5a4226 7a5c34 9c7b49 b99a63 d3ba85", PALE, BROWN),
+    "withered":  ("1d1528 2c2040 3d2d56 523e6e 6c568a", DARK, GREY),
+    "water":     ("13303a 1c4653 28606d 3b7c87 5c9ba1", PALE, BROWN),
+    "lightning": ("3a2c13 55411b 735a26 927636 b3964f", DARK, GREY),
+    "thunder":   ("232a3a 333d53 47536d 5f6d88 8290a8", WARM, GREY),
+    "acid":      ("26300f 3a4817 516322 6b7f31 8c9e4c", WARM, BROWN),
+    "psychic":   ("35182f 4f2646 6c385f 8a4f79 a97097", PALE, GREY),
+    "poison":    ("162a20 22402f 325843 48735a 698f75", DARK, BROWN),
+}
 
 
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)

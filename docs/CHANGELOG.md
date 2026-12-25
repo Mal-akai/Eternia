@@ -121,6 +121,15 @@ Author: Claude. Direction from GOD/Noxys (23 and 24 Dec 2026). Modelled on the i
 - Testing in game (operators): `/skilltree mastery <skill> <0-100>`.
 - PROVISIONAL BALANCE: every number, and which few skills evolve, is a first playtest value.
 
+# Dragonkind wing sets are body suits
+
+Author: Claude. Asked for and approved by GOD/Noxys (25 Dec 2026).
+
+- **All twelve craftable wing sets now cover the chest and shoulders too:** scaled breastplates, bone belly plates, a belt that meets the tail, and three overlapping plates with a bone spike on each shoulder.
+- **Each set has its element's colours,** in the plain, muted style of the fire scale armour. A half-dragon's own scales and horns still show around it.
+- Looks only: no change to armour points, stats, recipes or abilities.
+- Original textures (`tools/generate_wing_plates.py`).
+
 # Dragonkind wing sets have tails
 
 Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
