@@ -13,11 +13,11 @@ from dragon_weapon_models import elements
 
 NS = "eternia_dragonkind"
 ROOT = Path(__file__).resolve().parents[1] / f"src/main/resources/assets/{NS}"
-COLOURS = {"i": "222025", "j": "36333a", "k": "4e4a50",               # iron
-           "w": "35271d", "x": "4d3827", "y": "64492f",               # leather
-           "a": "5f5449", "b": "7a6e60", "c": "968a76", "d": "b3a78f", "e": "d3c8ae",  # dragonbone
-           "0": "331a1b", "1": "4b2324", "2": "65302d", "3": "843f36", "4": "a55a47", "5": "cb8a68",  # fire scale
-           "m": "5a4226", "n": "8a6a3a", "o": "b8955a"}               # old brass
+COLOURS = {"i": "231e30", "j": "3a3450", "k": "625a80",               # iron
+           "w": "331c1b", "x": "633620", "y": "975c2e",               # leather
+           "a": "6d5140", "b": "97774f", "c": "c4a56f", "d": "e6cd96", "e": "fbefc4",  # dragonbone
+           "0": "1a0b16", "1": "3b1022", "2": "671a28", "3": "98282a", "4": "d4502f", "5": "ff9552",  # fire scale
+           "m": "6e3f16", "n": "b8771f", "o": "f3c64c"}               # old brass
 # Half thickness in model units: cutting edge, blade, guard and grip.
 DEPTHS = {"1": .09, "2": .2, "3": .4, "4": .55, "5": .8, "6": 1.0}
 PX, CENTRE = .5, 5

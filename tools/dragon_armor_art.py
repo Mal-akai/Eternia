@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/assets/eternia_dragonkind/textures"
-COLOURS = {"0": "1e1516", "1": "331a1b", "2": "4b2324", "3": "65302d", "4": "7f423a", "5": "995c4c", "B": "857862", "C": "a99b80"}
+COLOURS = {"0": "1a0b16", "1": "3b1022", "2": "671a28", "3": "98282a", "4": "c8452e", "5": "f0793f", "B": "a5885a", "C": "e6d09a"}
 DARKER = dict(zip("54321C", "43211B"))
 
 # Left halves; the right half is mirrored and its outer side falls into shade.

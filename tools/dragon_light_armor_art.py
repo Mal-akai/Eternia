@@ -6,9 +6,9 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/assets/eternia_dragonkind/textures"
-COLOURS = {"0": "1e1516", "1": "331a1b", "2": "4b2324", "3": "65302d", "4": "7f423a",
-           "w": "35271d", "x": "4d3827", "y": "64492f", "B": "857862", "C": "a99b80"}
-DARKER = dict(zip("432yxCB", "321xwBy"))
+COLOURS = {"0": "1a0b16", "1": "3b1022", "2": "671a28", "3": "98282a", "4": "c8452e",
+           "w": "331c1b", "x": "633620", "y": "975c2e", "z": "c4803f", "D": "7b5f43", "B": "b0915f", "C": "e3cd9c"}
+DARKER = dict(zip("432zyxCBD", "321yxwBDx"))
 
 
 class Sheet:
@@ -44,19 +44,19 @@ def main_sheet():
     s.put(16, 8, " ".join(r[::-1] for r in side.split()))
     s.put(24, 8, "2334 2334 2334 2333 1233 1233 1223 .122", True)
     # Body: leather jerkin with a linen strap, over a dark red shirt.
-    s.put(20, 20, "2222222C 2x33y2CB 2xyyyCBx 2xyyCBxw 2xyCBxxw 2xCBxyxw 2CBxyyxw 2Bxxyyxw 33333333 wwwBCwww 23y22y32 1.2112.1")
-    s.put(32, 20, "2xyy 2xyy 2xyy 2xxy 2xyy 2xyy 2xxy 2wxx 3333 wwww 2332 1.21", True)
+    s.put(20, 20, "2222222C 2x33z2CB 2yzzyCBx 2yzyCBxw 2xyCBxyw 2xCBxyyw 2CBDyzyw 2BDxyyxw 33333333 wwwBCwww 23y22y32 1.2112.1")
+    s.put(32, 20, "2yzz 2xyz 2xyy 2wxx 2yzz 2xyy 2xxy 2wxx 3333 wwww 2332 1.21", True)
     for x in (16, 28):
-        s.put(x, 20, ".... .... .xx. xyyx xyyx xxxx xyyx xyyx 3333 wwww 2332 1.21")
+        s.put(x, 20, ".... .... .yy. xzyx xyyx wxxw xzyx xyyx 3333 wwww 2332 1.21")
     s.put(20, 16, "2... 2... 2... 22..", True)
     # Arms: short cloth sleeve, then linen wound round the forearm.
     s.put(44, 16, "3433 3433 2332 2332")
     for i, x in enumerate((40, 44, 48, 52)):
-        s.put(x, 20, "3433 3433 2332 1221 xyyx " + ("CCBB BCCC xBBC CBBx BCCB" if i % 2 else "BBCC CCCB CBBx xBCC CCBB") + " BBBB")
+        s.put(x, 20, "3433 3433 2332 1221 xyyx " + ("CCCB BCCB DBBC CCBD BCCB" if i % 2 else "BCCC CCCB CBBD DBCC CCBB") + " DBBD")
     # Boots: soft leather with a linen band.
     s.put(8, 16, "wwww wwww wwww wwww")
     for x, front in ((0, 0), (4, 1), (8, 0), (12, 0)):
-        s.put(x, 27, "xyyx CCBC xyyx " + ("yyyy wwww" if front else "xxyx wwww"))
+        s.put(x, 27, "xzyx BCCB xyyx " + ("yzzy wxxw" if front else "xyyx wwww"))
     # Loose pieces: hood hem and fold, scarf ring and tail, cape, pouch, scaled shoulder.
     s.cloth(0, 32, 10, 2, 2, "2")
     s.cloth(0, 37, 9, 8, 3)
@@ -79,15 +79,15 @@ def leggings_sheet():
     for x, w in ((16, 4), (20, 8), (28, 4), (32, 8)):
         s.put(x, 29, " ".join(("w" * w, "2332" * (w // 4), "2332" * (w // 4))))
     for i, x in enumerate((0, 4, 8, 12)):
-        s.put(x, 20, "2332 2332 2332 1221 " + ("CCBB xCCC BBxC CBBx" if i % 2 else "BBCC CCCx CxBB xBBC") + " xyyx")
+        s.put(x, 20, "2332 2332 2332 1221 " + ("CCCB DCCC BBDC CCBD" if i % 2 else "BCCC CCCD CDBB DBCC") + " xyyx")
     return s.image
 
 
 ICONS = {
     "helmet": "........ .....233 ...23344 ..233443 ..334332 .2343211 .2341000 .3341000 .3331000 .3330000 .2330011 .2330100 ..231000 ..123100 ...12211 ........",
-    "chestplate": "........ ....2333 .3342333 3443x222 3433xyyC 2332xyCB 1221yCBx CCB.CBxy BCC.xxyy CBC.xyyy BB..3333 ....wwBC ....2332 ....2322 ....1.21 ........",
+    "chestplate": "........ ....2333 .3342333 3443x222 3433yzzC 2332yzCB 1221yCBD CCB.CBDy BCD.xyyz DBC.xyyy BB..3333 ....wwBC ....2332 ....2322 ....1.21 ........",
     "leggings": "........ ..wwwwwB ..233323 ..233321 ..23332. ..2332.. ..1221.. ..CCBC.. ..BBCC.. ..CCxB.. ..xBCC.. ..CCBB.. ..2332.. ..2332.. ..1221.. ........",
-    "boots": "........ ........ ........ ........ ..xyyx.. ..xyyx.. ..CCBC.. ..BCCB.. ..xyyx.. .xyyyx.. .xyyxx.. wwwwww.. ........ ........ ........ ........",
+    "boots": "........ ........ ........ ........ ..yzyx.. ..xyyx.. ..CCCB.. ..BCBD.. ..yzyx.. .yzzyx.. .xyyxx.. wwwwww.. ........ ........ ........ ........",
 }
 
 
