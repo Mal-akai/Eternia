@@ -58,7 +58,7 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
         super.extractRenderState(entity, state, partialTicks);
         String ns = entity.modelNamespace(), name = entity.modelName();
         GeoModel model = Assets.model(ns, name);
-        Instance in = instances.computeIfAbsent(entity, e -> new Instance(model, Assets.animations(ns, name)));
+        Instance in = instances.computeIfAbsent(entity, e -> new Instance(model, Assets.animations(ns, entity.animationName())));
         float ticks = entity.tickCount + partialTicks;
         entity.animate(in.body, ticks);
         entity.animateHead(in.head, ticks);

@@ -14,7 +14,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /**
- * Look sample of the dragon build system: the build decides size and shape, the element decides colours.
+ * Look sample of the dragon build system: the build decides size and shape, the element decides colours, skin and
+ * the features it evolved for the place it lives.
  * It only wanders: no spawning, drops, combat or build stats until the designs are approved.
  *
  * /summon eternia:build_dragon ~ ~ ~ {Build:"reaver",Element:"ice"} picks one; anything left out is random.
@@ -82,11 +83,13 @@ public class BuildDragon extends GrayboxDragon {
         return EntityDimensions.scalable(build().width, build().height).scale(entityData.get(GROWTH));
     }
 
+    private String look() { return build().key() + "_" + element(); }
     /** A summoned sample stays until it is removed. */
     @Override public boolean removeWhenFarAway(double distance) { return false; }
-    @Override public String modelName() { return "dragon_" + build().key(); }
-    @Override public String texturePath() { return "textures/entity/dragon_build/" + build().key() + "_" + element() + ".png"; }
-    @Override public String glowPath() { return "textures/entity/dragon_build/" + build().key() + "_" + element() + "_glow.png"; }
+    @Override public String modelName() { return "dragon_build/" + look(); }
+    @Override public String animationName() { return "graybox_dragon"; }
+    @Override public String texturePath() { return "textures/entity/dragon_build/" + look() + ".png"; }
+    @Override public String glowPath() { return "textures/entity/dragon_build/" + look() + "_glow.png"; }
     @Override public float modelScale() { return build().size * entityData.get(GROWTH); }
 
     @Override
