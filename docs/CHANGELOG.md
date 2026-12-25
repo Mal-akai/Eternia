@@ -96,6 +96,28 @@ Author: Claude. Direction from GOD/Noxys (23 and 24 Dec 2026). Modelled on the i
 - Testing in game (operators): `/skilltree mastery <skill> <0-100>`.
 - PROVISIONAL BALANCE: every number, and which few skills evolve, is a first playtest value.
 
+# Dragonkind wing sets have tails
+
+Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
+
+- **All twelve craftable wing sets now come with a tail,** fixed to the wings' spine by a bone plate, so a set reads as a dragon's body rather than a pair of wings.
+- **Coloured from each set's own wings,** with six shapes of tail tip shared between the twelve.
+- **It moves with you:** it hangs and sways while you stand, streams out behind in flight, bends into turns, drops when you brake in the air and curls around you when the wings wrap.
+- **Half-dragons in a set** show the set's wings and tail instead of their own. Their horns and scales stay.
+- Looks only: no change to stats, recipes or abilities.
+- Original textures (`tools/generate_wing_tails.py`). Run it again after repainting the wings and the tails follow.
+
+# Half-dragon looks: horns, wings, tail and scales
+
+Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
+
+- **Dragon players now look like it.** They have horns that sweep back from the brow, wings, a tail with spines and a blade, and patches of scales on the cheekbones, shoulders, spine, forearms and shins. The scales also show on the first-person hand.
+- **Wings:** folded down the back like a cloak until Dragon Wings unfolds them. They beat in flight and trail at the tips. A worn elytra replaces the wings. A worn Dragonkind wing item replaces the wings and the tail.
+- **Twelve colourings,** one for each Tao affinity, chosen by the player's Word. Fire is the default.
+- Capes are hidden on half-dragons, because they would hang through the wings.
+- Original model and textures (`tools/generate_half_dragon.py`), drawn to `docs/ART_STYLE.md`.
+- PROVISIONAL: how much shows all the time.
+
 # Shields that block
 
 Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).

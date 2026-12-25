@@ -79,6 +79,7 @@ public final class Physiology {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(p.level() instanceof ServerLevel l)) return;
         String r = race(p);
         if (p.tickCount % 40 == 0) passives(p, r);
+        if (p.tickCount % 10 == 1) DragonLook.update(p, r.equals("dragon"));
         if (r.equals("demon")) demonTick(p, l);
         if (r.equals("dragon")) dragonTick(p, l);
     }
@@ -175,6 +176,7 @@ public final class Physiology {
     static void setWings(ServerPlayer p, boolean on) {
         d(p).putBoolean("eternia_wings", on);
         if (!p.isCreative() && !p.isSpectator()) { p.getAbilities().mayfly = on; if (!on) p.getAbilities().flying = false; p.onUpdateAbilities(); }
+        DragonLook.update(p, race(p).equals("dragon"));
         p.level().playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 1f, 1.3f);
         if (!on) p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 80, 0));
         p.sendSystemMessage(Component.literal(on ? "Your wings unfold. Double-jump to fly; flapping costs stamina." : "Your wings fold away.").withStyle(ChatFormatting.GOLD), true);
