@@ -74,10 +74,12 @@ final class Engine {
         live=defaults();
         try{load(DIR,true);}catch(Exception ex){System.err.println("[Dragonkind] using defaults: "+ex);}
     }
-    static InfernoDragon spawn(ServerLevel level,Vec3 pos,Species p,int age){
+    /** body: the build, or null for a random one. */
+    static InfernoDragon spawn(ServerLevel level,Vec3 pos,Species p,int age,Body body){
         var d=Dragonkind.INFERNO.get().create(level,net.minecraft.world.entity.EntitySpawnReason.EVENT);
         if(d==null)return null;
         d.snapTo(pos.x,pos.y,pos.z,0,0);
+        if(body!=null)d.setBody(body);
         d.configure(p,age);
         if(!level.getWorldBorder().isWithinBounds(d.blockPosition())||!level.noCollision(d)||!level.addFreshEntity(d))return null;
         d.configure(p,age);d.maintainExistence();return d;
@@ -102,6 +104,21 @@ final class Engine {
     }
     static int msg(CommandSourceStack s,String text){s.sendSuccess(()->Component.literal(text),false);return 1;}
     static int fail(CommandSourceStack s,String text){s.sendFailure(Component.literal(text));return 0;}
+    /** The summon, hunt and egg commands. body: the build, or null for a random one. */
+    private static int create(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c,String op,Body body) throws com.mojang.brigadier.exceptions.CommandSyntaxException{
+        var s=c.getSource(); var p=live.get(TaoAffinity.profileId(getString(c,"species"))); int n=TaoRank.bandFor(getString(c,"stage"));
+        if(p==null||n<0)return fail(s,"Unknown species or stage");
+        if(!op.equals("egg")){
+            var dragon=spawn(s.getLevel(),s.getPosition().add(0,2,0),p,n,body);
+            if(dragon==null)return fail(s,"Spawn obstructed");
+            if(op.equals("hunt"))dragon.authorizeHunt();
+            return msg(s,"Spawned "+p.name()+" • "+dragon.body().label()+(op.equals("hunt")?" • player kill loot enabled, EP suppressed":" • no rewards"));
+        }
+        String base=SPECIES.contains(p.art())?p.art():"inferno";
+        var item=new ItemStack(eggs.get(base+"_"+AGES.get(n)).get());
+        var tag=new CompoundTag();tag.putString("species",p.id());item.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
+        return s.getPlayerOrException().addItem(item)?1:fail(s,"Inventory full");
+    }
     static void commands(RegisterCommandsEvent e){
         e.getDispatcher().register(literal("dragonbook").executes(c->FieldGuide.issue(c.getSource().getPlayerOrException())));
         var root=literal("dragonkind").requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS));
@@ -110,22 +127,17 @@ final class Engine {
             try{return msg(c.getSource(),op+" OK • "+load(DIR,op.equals("reload")));}
             catch(Exception ex){return fail(c.getSource(),ex.toString());}
         }));
-        for(String op:List.of("summon","egg","hunt"))root.then(literal(op).then(argument("species",word())
-            .suggests((c,b)->SharedSuggestionProvider.suggest(Profiles.commandSpecies(),b))
-            .then(argument("stage",word()).suggests((c,b)->SharedSuggestionProvider.suggest(TaoRank.commandNames(),b)).executes(c->{
-                var s=c.getSource(); var p=live.get(TaoAffinity.profileId(getString(c,"species"))); int n=TaoRank.bandFor(getString(c,"stage"));
-                if(p==null||n<0)return fail(s,"Unknown species or stage");
-                if(!op.equals("egg")){
-                    var dragon=spawn(s.getLevel(),s.getPosition().add(0,2,0),p,n);
-                    if(dragon==null)return fail(s,"Spawn obstructed");
-                    if(op.equals("hunt"))dragon.authorizeHunt();
-                    return msg(s,"Spawned "+p.name()+(op.equals("hunt")?" • player kill loot enabled, EP suppressed":" • no rewards"));
-                }
-                String base=SPECIES.contains(p.art())?p.art():"inferno";
-                var item=new ItemStack(eggs.get(base+"_"+AGES.get(n)).get());
-                var tag=new CompoundTag();tag.putString("species",p.id());item.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
-                return s.getPlayerOrException().addItem(item)?1:fail(s,"Inventory full");
-            }))));
+        for(String op:List.of("summon","egg","hunt")){
+            var stage=argument("stage",word()).suggests((c,b)->SharedSuggestionProvider.suggest(TaoRank.commandNames(),b))
+                .executes(c->create(c,op,null));
+            if(!op.equals("egg"))stage.then(argument("build",word())
+                .suggests((c,b)->SharedSuggestionProvider.suggest(java.util.Arrays.stream(Body.values()).map(Body::key),b)).executes(c->{
+                    var body=Body.find(getString(c,"build"));
+                    return body==null?fail(c.getSource(),"Unknown build"):create(c,op,body);
+                }));
+            root.then(literal(op).then(argument("species",word())
+                .suggests((c,b)->SharedSuggestionProvider.suggest(Profiles.commandSpecies(),b)).then(stage)));
+        }
         for(String op:List.of("inspect","remove","stage","rank","attack","launch","signature")) {
             var target=argument("dragon",EntityArgument.entity());
             if(op.equals("stage")||op.equals("rank"))target.then(argument("age",word()).suggests((c,b)->SharedSuggestionProvider.suggest(TaoRank.commandNames(),b)).executes(c->{

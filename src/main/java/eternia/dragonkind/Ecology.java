@@ -151,6 +151,8 @@ final class Ecology {
             d.life.mother=egg.read("mother",net.minecraft.core.UUIDUtil.CODEC).orElseThrow();d.life.father=egg.read("father",net.minecraft.core.UUIDUtil.CODEC).orElseThrow();
             d.life.clutch=egg.getIntOr("size",0);d.family=d.life.mother;
         }
+        Body body=egg==null?null:Body.find(egg.getStringOr("body",""));
+        if(body!=null)d.setBody(body);
         d.configure(Profiles.live.get(id),age);
         if(!w.noCollision(d)||w.containsAnyLiquid(d.getBoundingBox())||!w.addFreshEntity(d))return null;
         d.configure(d.profile,age);d.maintainExistence();return d;
@@ -574,6 +576,7 @@ final class Ecology {
             if(!shells.containsKey(id)||!put(w,d,q,shells.get(id).get()))continue;
             var egg=new CompoundTag();
             egg.store("mother",net.minecraft.core.UUIDUtil.CODEC,d.getUUID());egg.store("father",net.minecraft.core.UUIDUtil.CODEC,mate.getUUID());
+            egg.putString("body",Body.inherit(w.getRandom(),d.body(),mate.body()).key());
             egg.putString("type",id);egg.putInt("left",seconds(cfg.incubationSeconds)/20);
             egg.putBoolean("test",d.noReward||mate.noReward);
             db.eggs.put(q,egg);laid++;
