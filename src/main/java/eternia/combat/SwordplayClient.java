@@ -1,11 +1,16 @@
 package eternia.combat;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.logging.LogUtils;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.common.NeoForge;
@@ -23,6 +28,9 @@ public final class SwordplayClient {
     static void install(IEventBus bus) {
         bus.addListener((RegisterKeyMappingsEvent e) -> e.register(STAB));
         NeoForge.EVENT_BUS.addListener(SwordplayClient::tick);
+        if (!ModList.get().isLoaded("entity_model_features")) return;
+        try { eternia.vfx.FreshPose.install(); }
+        catch (Exception | LinkageError e) { LogUtils.getLogger().warn("Eternia: this version of Entity Model Features has no pose hook we know; sword poses may look off with Fresh Animations", e); }
     }
 
     private static void tick(PlayerTickEvent.Pre e) {
@@ -36,9 +44,9 @@ public final class SwordplayClient {
         if (s != Swordplay.Stance.NONE) p.setDeltaMovement(Swordplay.drag(s, p.onGround(), v));
     }
 
-    /** The stance of the player with this entity id, for the model and hand renderers. */
-    public static Swordplay.Stance stance(int entity) {
-        var level = Minecraft.getInstance().level;
-        return level != null && level.getEntity(entity) instanceof Player p ? Swordplay.stance(p) : Swordplay.Stance.NONE;
+    /** Whether this player is holding up the sword in their main hand (for the model). */
+    public static boolean guarding(Player p) {
+        return p.isUsingItem() && p.getUsedItemHand() == InteractionHand.MAIN_HAND
+            && p.getUseItem().is(ItemTags.SWORDS) && p.getUseItem().has(DataComponents.BLOCKS_ATTACKS);
     }
 }

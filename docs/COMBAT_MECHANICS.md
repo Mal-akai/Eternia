@@ -37,3 +37,10 @@ The stab key can be changed under Controls > Eternia.
 
 - The sword loses 1 durability for every half second it is dragged.
 - They do nothing in water, while climbing, riding, gliding or flying, or while the sword is raised against arrows.
+
+### Poses
+
+- `eternia.vfx.SwordPose` holds one pose per move: where the hilt is and which way the blade points. The arms are aimed at the hilt, so hands and sword stay together whatever the animation underneath does. Change a pose by changing those numbers.
+- `eternia.vfx.FreshPose` lays the same poses over Fresh Animations. It loads only when Entity Model Features is installed, and nothing from the pack is in this mod.
+- The free hand leaves the blade alone while guarding if it holds an item.
+- To see every pose from several sides, run the client on the smoke world with `-Deternia.swordshots=true`; `-Deternia.swordshots.sword=<item id>` picks the sword.

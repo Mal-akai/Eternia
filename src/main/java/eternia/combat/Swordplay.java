@@ -159,7 +159,7 @@ public final class Swordplay {
     }
 
     /** The side of the nearest wall the blade reaches, the one the player faces first, or null. */
-    static Direction wall(Player p) {
+    public static Direction wall(Player p) {
         var b = p.getBoundingBox();
         var body = new AABB(b.minX, b.minY + .5, b.minZ, b.maxX, b.maxY - .2, b.maxZ);
         var facing = p.getDirection();
@@ -193,6 +193,8 @@ public final class Swordplay {
         Integer dragged = HELD.get(p);
         Vec3 v = p.getKnownMovement();
         Stance now = dragged == null ? Stance.NONE : find(p, v.y), before = stance(p);
+        // A late movement packet reads as standing still in mid-air: keep hanging on the wall, and forgive nothing for it.
+        if (before == Stance.WALL && dragged != null && v.y == 0 && find(p, -1) == Stance.WALL) return;
         if (now != before) p.setData(STANCE, now);
         if (now == Stance.NONE) return;
         double speed = now == Stance.WALL ? -v.y : v.horizontalDistance();

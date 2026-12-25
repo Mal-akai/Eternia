@@ -7,6 +7,8 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026). Full rules: `docs/COMBAT_M
 - **Slide down a wall:** hold C while falling beside a wall. The slower you end up, the less the fall hurts.
 - **The Codex guide page scrolls.** Its last entries were cut off below the edge.
 - **Everyone sees it:** the sword points into the ground or wall, in first and third person, with debris from the block.
+- **Hands on the sword:** each move poses the whole body. The guard holds the blade across the chest with the free palm behind it, the ground stab is a low lunge with both hands on the hilt, and the wall slide hangs from the blade with the feet and free hand braced on the wall. Left-handed players get the mirror image.
+- **Works with Fresh Animations:** that pack repaints the player's pose every frame, which had left the arms hanging while the sword turned. The sword poses are now laid over it. The mod that runs it (Entity Model Features) stays optional.
 - **Test:** the launch test takes real hits on raised swords, checks that shields, torches and food keep right-click, and checks the stabs beside real blocks.
 - **Provisional:** the key and all numbers.
 
