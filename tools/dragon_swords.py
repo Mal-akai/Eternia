@@ -80,10 +80,10 @@ def jian():
 
 
 def display():
-    """Upright models posed the way the vanilla handheld sprite sits in the fist."""
+    """Upright models with the grip centre and blade line of the vanilla handheld sword, which the combat poses turn around."""
     def hand(rot, move, scale):
         return {"rotation": rot, "translation": move, "scale": [scale] * 3}
-    return {"thirdperson_righthand": hand([0, -90, 10], [0, -1, .75], 1.05), "thirdperson_lefthand": hand([0, 90, -10], [0, -1, .75], 1.05),
+    return {"thirdperson_righthand": hand([0, -90, 10], [0, -1.9, 1.55], 1.05), "thirdperson_lefthand": hand([0, 90, -10], [0, -1.9, 1.55], 1.05),
             "firstperson_righthand": hand([0, -90, -20], [.2, -.9, -1.6], .58), "firstperson_lefthand": hand([0, 90, 20], [.2, -.9, -1.6], .58),
             "ground": hand([0, 0, -45], [-2.5, 0, 0], .5), "fixed": hand([0, 180, -45], [3.4, -3.4, 0], .62)}
 
