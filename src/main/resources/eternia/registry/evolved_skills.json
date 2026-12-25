@@ -1,0 +1,5 @@
+{"skills": [
+  {"id": "spell_fireball", "from": "spell_fire_bolt", "name": "Fireball", "desc": "A ball of fire that bursts where you look, burning everything within 3 blocks.", "fuel": "mana", "cost": 24, "cd": 4, "target": "aimed_area", "range": 20, "radius": 3, "theme": "FIRE", "do": [["damage", 11, "FIRE"], ["fire", 4]]},
+  {"id": "spell_great_ball_of_fire", "from": "spell_fireball", "name": "Great Ball of Fire", "desc": "A huge ball of fire: a 4.5 block blast that throws foes back.", "fuel": "mana", "cost": 34, "cd": 6, "target": "aimed_area", "range": 24, "radius": 4.5, "theme": "FIRE", "do": [["damage", 18, "FIRE"], ["fire", 6], ["push", 1.0, 0.35]]},
+  {"id": "spell_incineration_beam", "from": "spell_great_ball_of_fire", "name": "Incineration Beam", "desc": "A beam of white-hot fire that burns through every foe in a 24 block line.", "fuel": "mana", "cost": 44, "cd": 8, "target": "line", "range": 24, "radius": 0.6, "theme": "FIRE", "do": [["damage", 28, "FIRE"], ["fire", 8]]}
+]}

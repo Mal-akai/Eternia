@@ -86,7 +86,7 @@ public final class SatchelItem extends Item {
 
     static String article(Rewards.Tier t) { return t == Rewards.Tier.UNCOMMON || t == Rewards.Tier.EPIC ? "an" : "a"; }
 
-    static void title(ServerPlayer p, Component main, Component sub) {
+    public static void title(ServerPlayer p, Component main, Component sub) {
         p.connection.send(new ClientboundSetTitlesAnimationPacket(5, 40, 10));
         p.connection.send(new ClientboundSetSubtitleTextPacket(sub));
         p.connection.send(new ClientboundSetTitleTextPacket(main));

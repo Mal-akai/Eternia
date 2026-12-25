@@ -43,6 +43,21 @@ public final class PlayerWord {
         return s.name();
     }
 
+    /** Words that other souls in this world hold. */
+    public static java.util.Set<String> takenByOthers(ServerPlayer p) {
+        var taken = new java.util.HashSet<>(Meditation.get(p).claimedWords());
+        taken.remove(key(p));
+        return taken;
+    }
+    public static boolean rollable(String word) { for (var s : Soul.values()) if (s.name().equals(word)) return true; return false; }
+
+    /** Character creation only: the soul's hidden Word follows the ability it rolled. */
+    public static void become(ServerPlayer p, String word) {
+        var d = Meditation.journal(p);
+        d.putString("word", word); d.remove("wordKnown");
+        Meditation.get(p).setDirty();
+    }
+
     /** The player's Word key without assigning one ("" if they have none yet). */
     public static String held(ServerPlayer p) { var s = Soul.read(Meditation.journal(p)); return s == null ? "" : s.name(); }
 
