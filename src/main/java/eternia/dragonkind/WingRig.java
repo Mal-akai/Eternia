@@ -67,7 +67,7 @@ final class WingRig {
             stroke=firing?Math.min(9,stroke+1):0;
             kick=approach(kick,stroke>0&&stroke<=5?1:0,.23);
         }
-        private Frame frame(double partial,double time){
+        Frame frame(double partial,double time){
             double g=ease(oldGuard+(guard-oldGuard)*partial),b=ease(oldBrake+(brake-oldBrake)*partial);
             double wet=ease(oldSwim+(swim-oldSwim)*partial);
             double f=Math.max(ease(oldOpen+(open-oldOpen)*partial),b*.94);
@@ -83,8 +83,8 @@ final class WingRig {
             return new Frame(Math.max(f,catchAt(partial)),power,ph,time,glide,ease(oldRow+(row-oldRow)*partial)*(1-glide),affinity,g,b,wet,catchAt(partial),ease(oldDive+(dive-oldDive)*partial));
         }
         P tip(double time){return frame(1,time).end();}
-        void spark(Sink sink,double partial,double time){
-            Frame sample=frame(partial,time);
+        static void spark(Sink sink,Frame sample){
+            double time=sample.age();
             P[] bones={ROOT,sample.elbow(),sample.wrist(),sample.end()};
             double step=time*.18%3;
             int i=Math.clamp((int)step,0,2);
@@ -92,10 +92,10 @@ final class WingRig {
             double radius=i==0?2.6:i==1?2.15:1.45;
             beam(sink,a.mix(b,Math.max(0,step-i-.17)),a.mix(b,Math.min(1,step-i+.1)),radius,radius,0,0,1,1);
         }
-        void emit(Sink sink,double partial,double time){build(sink,frame(partial,time));}
     }
     private static final P[] SHIELD={new P(.18,-6,-8),new P(.18,4,-9),new P(.21,14,-8),new P(6,19,-6),new P(9,16,3)};
-    private record Frame(double f,double drive,double phase,double age,double glide,double row,String affinity,double guard,double brake,double wet,double flare,double dive){
+    /** One moment of the wings, safe to keep until the renderer draws it. */
+    record Frame(double f,double drive,double phase,double age,double glide,double row,String affinity,double guard,double brake,double wet,double flare,double dive){
         double breathe(){return .29*Math.sin(age*.092);}
         P point(P rest,P q,double delay,double effect,double aftWeight,P shell){
             // Stroke in player space. In a glide +Y points toward the feet and +Z faces skyward.
@@ -138,6 +138,7 @@ final class WingRig {
             double weight=1-i*.212;
             return point(CLOSED[i].add(Y.mul(-breathe()*.7)),shaped(affinity,i),.78-i*.07,weight,weight,SHIELD[i]);
         }
+        /** Tip of the leading claw, where trails start. */
         P end(){P a=finger(0);return a.add(a.sub(wrist()).unit().mul(2.1));}
     }
     private static final P ROOT=new P(2.35,3.25,2.5);
@@ -165,7 +166,7 @@ final class WingRig {
         double x=q.x-ROOT.x,y=q.y-ROOT.y;
         return new P(ROOT.x+x*Math.cos(turn)-y*Math.sin(turn),ROOT.y+x*Math.sin(turn)+y*Math.cos(turn),q.z+aft);
     }
-    private static void build(Sink out,Frame frame){
+    static void build(Sink out,Frame frame){
         double phase=frame.phase(),f=frame.f();
         P elbow=frame.elbow(),wrist=frame.wrist();
         P prev=null;

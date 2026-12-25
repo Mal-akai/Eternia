@@ -47,6 +47,7 @@ final class WingFlap {
     }
     static void register(RegisterPayloadHandlersEvent event){
         Launch.register(event);
+        AirRoll.register(event);
         event.registrar("55").playToServer(Brake.TYPE,StreamCodec.unit(new Brake()),(msg,ctx)->{
             if(ctx.player() instanceof ServerPlayer p&&eligible(p)&&!p.isShiftKeyDown())AIR.put(p,p.tickCount+4);
         });

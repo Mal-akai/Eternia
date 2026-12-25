@@ -18,7 +18,8 @@ public final class Landing {
         if(viewer instanceof net.minecraft.client.player.AbstractClientPlayer p){
             var camera=Minecraft.getInstance().options.getCameraType();
             double lean=camera.isFirstPerson()?.18:camera.isMirrored()?-.34:.34;
-            event.setRoll(event.getRoll()+(float)(option*lean*FlightView.bank(p,event.getPartialTick())));
+            event.setRoll(event.getRoll()+(float)(option*lean*FlightView.bank(p,event.getPartialTick())
+                +RollView.camera(p,event.getPartialTick())));
         }
         long now=viewer.level().getGameTime();
         if(now!=sampled){

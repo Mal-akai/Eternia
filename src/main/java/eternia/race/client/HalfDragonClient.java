@@ -1,0 +1,128 @@
+package eternia.race.client;
+
+import eternia.race.DragonLook;
+import java.util.Map;
+import java.util.WeakHashMap;
+import net.minecraft.client.entity.ClientAvatarEntity;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.world.entity.Avatar;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.player.PlayerModelType;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RenderArmEvent;
+import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
+
+/** Puts the half-dragon's horns, wings, tail and scales on player models, in third person and on the first-person arm. */
+@EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
+public final class HalfDragonClient {
+    private HalfDragonClient() {}
+
+    /** What one drawn half-dragon looks like this frame. */
+    public record Look(String affinity, boolean slim, boolean wings, boolean tail, boolean horns, HalfDragonModel.Pose pose) {
+        Identifier parts() { return texture(affinity); }
+        Identifier scales() { return texture(affinity + (slim ? "_scales_slim" : "_scales")); }
+    }
+
+    static Identifier id(String path) { return Identifier.fromNamespaceAndPath("eternia", path); }
+    static Identifier texture(String name) { return id("textures/entity/half_dragon/" + name + ".png"); }
+
+    static final ContextKey<Look> LOOK = new ContextKey<>(id("half_dragon"));
+    static final ModelLayerLocation PARTS = new ModelLayerLocation(id("half_dragon"), "main"),
+        HORNS = new ModelLayerLocation(id("half_dragon"), "horns"), SCALES = new ModelLayerLocation(id("half_dragon_scales"), "main"), SCALES_SLIM = new ModelLayerLocation(id("half_dragon_scales"), "slim");
+    /** Scales sit just outside the skin's own jacket and sleeve layer (0.25), and inside worn armour. */
+    private static final CubeDeformation LIFT = new CubeDeformation(.32f);
+
+    @SubscribeEvent static void shapes(EntityRenderersEvent.RegisterLayerDefinitions e) {
+        e.registerLayerDefinition(PARTS, HalfDragonModel::createLayer);
+        e.registerLayerDefinition(HORNS, DragonHorns::createLayer);
+        e.registerLayerDefinition(SCALES, () -> LayerDefinition.create(PlayerModel.createMesh(LIFT, false), 64, 64));
+        e.registerLayerDefinition(SCALES_SLIM, () -> LayerDefinition.create(PlayerModel.createMesh(LIFT, true), 64, 64));
+    }
+
+    private static final PlayerModel[] ARMS = new PlayerModel[2];
+
+    @SubscribeEvent static void layers(EntityRenderersEvent.AddLayers e) {
+        var models = e.getContext().getModelSet();
+        for (var type : e.getSkins()) {
+            var player = e.getPlayerRenderer(type);
+            if (player != null) player.addLayer(new HalfDragonLayer(player, models, type == PlayerModelType.SLIM));
+            var mannequin = e.getMannequinRenderer(type);
+            if (mannequin != null) mannequin.addLayer(new HalfDragonLayer(mannequin, models, type == PlayerModelType.SLIM));
+        }
+        ARMS[0] = scaleModel(models.bakeLayer(SCALES), false);
+        ARMS[1] = scaleModel(models.bakeLayer(SCALES_SLIM), true);
+    }
+
+    /** A player model that shows only its base boxes: the scale texture has no second skin layer. */
+    static PlayerModel scaleModel(net.minecraft.client.model.geom.ModelPart root, boolean slim) {
+        var m = new PlayerModel(root, slim);
+        m.hat.visible = m.jacket.visible = m.leftSleeve.visible = m.rightSleeve.visible = m.leftPants.visible = m.rightPants.visible = false;
+        return m;
+    }
+
+    // ---- movement ----------------------------------------------------------------------------------------------
+
+    /** Smoothed amounts for one player, moved on by game time whenever they are drawn. */
+    private static final class Motion { float open, flap, flat, last = Float.NaN; }
+    private static final Map<Avatar, Motion> MOTION = new WeakHashMap<>();
+
+    @SubscribeEvent static void state(RegisterRenderStateModifiersEvent e) {
+        e.registerAvatarEntityModifier(new AvatarRenderStateModifier() {
+            @Override public <T extends Avatar & ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
+                var look = avatar.getExistingDataOrNull(DragonLook.TYPE);
+                if (look == null || !look.dragon() || state.isSpectator) return;
+                state.showCape = false;   // it would hang through the wings
+                state.setRenderData(LOOK, new Look(look.affinity(), state.skin.model() == PlayerModelType.SLIM,
+                    !state.chestEquipment.has(DataComponents.GLIDER),
+                    // A crafted Dragonkind set brings its own wings and tail; any other glider replaces only the wings.
+                    !(state.chestEquipment.getItem() instanceof eternia.dragonkind.DragonWings),
+                    state.headItem.isEmpty() && state.wornHeadType == null,   // not through a carved pumpkin or mob head
+                    pose(avatar, state, look.open())));
+            }
+        });
+    }
+
+    private static float toward(float from, float to, float step) { return from + Mth.clamp(to - from, -step, step); }
+
+    private static HalfDragonModel.Pose pose(Avatar who, AvatarRenderState state, boolean open) {
+        boolean lying = state.swimAmount > 0 || state.isFallFlying || state.hasPose(Pose.SLEEPING);
+        boolean air = open && !who.onGround() && !lying && !state.isPassenger;
+        var m = MOTION.computeIfAbsent(who, k -> new Motion());
+        float dt = Float.isNaN(m.last) ? 100 : Mth.clamp(state.ageInTicks - m.last, 0, 100);
+        m.last = state.ageInTicks;
+        m.open = toward(m.open, open && !lying ? 1 : 0, dt / 9);
+        m.flap = toward(m.flap, air ? 1 : 0, dt / 7);
+        m.flat = toward(m.flat, lying ? 1 : air ? .45f : 0, dt / 8);
+        return new HalfDragonModel.Pose(m.open, m.flap, state.ageInTicks, state.walkAnimationPos, Math.min(1, state.walkAnimationSpeed),
+            Mth.clamp(state.capeLean / 110, 0, 1), Mth.clamp(state.capeLean2 / 10, -2, 2), m.flat, state.isPassenger);
+    }
+
+    // ---- first person -------------------------------------------------------------------------------------------
+
+    @SubscribeEvent static void arm(RenderArmEvent e) {
+        var state = e.getPlayerRenderState().avatarRenderState;
+        var look = state == null ? null : state.getRenderData(LOOK);
+        var model = look == null ? null : ARMS[look.slim() ? 1 : 0];
+        if (model == null) return;
+        boolean right = e.getArm() == HumanoidArm.RIGHT;
+        var arm = right ? model.rightArm : model.leftArm;
+        arm.resetPose();
+        arm.zRot = right ? .1f : -.1f;   // the same rest angle as the arm underneath
+        e.getSubmitNodeCollector().submitModelPart(arm, e.getPoseStack(), RenderTypes.entityCutout(look.scales()), e.getLightCoords(), OverlayTexture.NO_OVERLAY, null);
+    }
+}

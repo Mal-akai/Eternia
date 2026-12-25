@@ -7,7 +7,7 @@ The chase|At half health a dragon may flee. It seeks a gap of 120 blocks and hea
 Dragon spoils|Each affinity has a heart, scales, claws, blood and an eye. Gather parts of one affinity for a pair of wings. Keep the eye for your collection. You will need an Elytra.
 Making wings|Put a scale in each corner. Place the heart above the Elytra and blood below it. Put a claw on either side. All parts must match. The heart decides the colour of your flight.
 Wearing wings|Place dragon wings in the chestplate slot. They replace your chestplate for now; a separate native back slot is not available in this version. No Curios dependency is needed.
-First flight|Double-tap jump to hover. Tap jump in a fall to glide. Look where you want to go. Hold jump for thrust. Coast to dive. Hold back to brake into hover.
+First flight|Double-tap jump to hover. Tap jump in a fall to glide. Look where you want to go. Hold jump for thrust. Coast to dive. Hold back to brake into hover. Hold left or right to roll; on edge you turn hard, upside down you sink.
 Earthfall|Hold crouch in flight with Earth or Fire wings. Drop six blocks to strike, sixteen for a deep crater with Earth. Stay clear of homes. Even stone can break.
 Safe landings|Crouching folds your wings and pulls you down fast. Release and tap jump to glide. A wrap halves most hits. Ice blocks 75% and Earth blocks 85%. Brake before a safe landing.
 Fire|Pyre throws prey into the air and sets it alight. Leave the circle before it erupts.\n\nWings\nHold crouch in flight to dive as a meteor. Stay wrapped until impact. Fire and lava hurt less.

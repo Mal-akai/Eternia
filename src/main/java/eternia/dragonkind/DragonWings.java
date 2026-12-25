@@ -53,6 +53,7 @@ public final class DragonWings extends Item {
             lines.add(WingPresentation.tint(Component.literal("✦ "+move.name),affinity));
             lines.add(WingPresentation.muted(Component.literal("Crouch on the ground and look skyward")));
         }
+        lines.add(WingPresentation.muted(Component.translatable("tooltip.eternia_dragonkind.wings.roll")));
         if(flag.isAdvanced())lines.add(WingPresentation.muted(Component.translatable("tooltip.eternia_dragonkind.wings.flap")));
     }
     @SubscribeEvent public static void update(PlayerTickEvent.Post event){
