@@ -61,6 +61,8 @@ grep -q "Eternia smoke: mastery ok" smoke-client.log || fail "skill mastery test
 grep -q "Eternia smoke: drew eternia:textures/entity/rig_test" smoke-client.log || fail "model renderer never drew the Rig Test creature" smoke-client.log
 grep -q "Eternia smoke: drew eternia:textures/entity/graybox_dragon" smoke-client.log || fail "model renderer never drew the placeholder dragon" smoke-client.log
 grep -q "Eternia smoke: wing landings: passed" smoke-client.log || fail "wing fall and crash damage test did not pass" <(grep "Eternia smoke: wing landings" smoke-client.log)
+grep -q "Eternia smoke: wing auras: passed" smoke-client.log || fail "light and psychic wing test did not pass" <(grep "Eternia smoke: wing auras" smoke-client.log)
+grep -q "Eternia smoke: drew a wing power" smoke-client.log || fail "wing powers were never drawn" smoke-client.log
 grep -q "Eternia smoke: drew worn wings" smoke-client.log || fail "worn Dragonkind wings were never drawn" smoke-client.log
 grep -q "Eternia smoke: mythic: passed" smoke-client.log || fail "Mythic ability test did not pass" <(grep "Eternia smoke: mythic" smoke-client.log)
 grep -q "Eternia smoke: birth roll passed" smoke-client.log || fail "birth roll test did not pass" <(grep "Eternia smoke: birth roll" smoke-client.log)

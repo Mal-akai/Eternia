@@ -113,5 +113,5 @@ public final class WingEffects {
     private static void vertex(com.mojang.blaze3d.vertex.PoseStack.Pose m,com.mojang.blaze3d.vertex.VertexConsumer out,Vec3 v,int color,int alpha){
         out.addVertex(m,(float)v.x,(float)v.y,(float)v.z).setColor(color>>16&255,color>>8&255,color&255,alpha);
     }
-    // Halos, ground cracks and Ascension visuals still wait for their 26.3 redraw (docs/ports/Dragonkind_Port.md).
+    // Wing powers, ground cracks and Ascension visuals are drawn by ImpactView.
 }
