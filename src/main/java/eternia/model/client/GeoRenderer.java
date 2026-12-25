@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -30,6 +31,7 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
         Mesh mesh;
         float[] bones;          // 12 floats per bone, copied this frame (rendering may run later)
         Identifier texture;
+        Identifier glow;        // null unless the entity has a glow texture
         float modelScale = 1f;
     }
 
@@ -68,6 +70,7 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
         state.bones = bones;
         state.mesh = Assets.mesh(ns, name);
         state.texture = Identifier.fromNamespaceAndPath(ns, entity.texturePath());
+        state.glow = entity.glowPath() == null ? null : Identifier.fromNamespaceAndPath(ns, entity.glowPath());
         state.modelScale = entity.modelScale();
         state.bodyRot = Mth.rotLerp(partialTicks, entity.yBodyRotO, entity.yBodyRot);
         state.deathTime = entity.deathTime > 0 ? entity.deathTime + partialTicks : 0;
@@ -91,6 +94,8 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
         if (eternia.dev.Smoke.ACTIVE && ++smokeFrames == 60)
             eternia.dev.Smoke.LOG.info("Eternia smoke: drew {} for 60 frames ({} quads)", state.texture, mesh.quads());
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(state.texture), (pose, buffer) -> draw(mesh, m, pose, buffer, light, overlay));
+        if (state.glow != null)
+            collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(state.glow), (pose, buffer) -> draw(mesh, m, pose, buffer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY));
         poseStack.popPose();
         super.submit(state, poseStack, collector, camera);
     }
