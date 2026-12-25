@@ -136,8 +136,11 @@ ICONS = {
     "leggings": "........ ..eddcdc ..cbcbbE ..3442CF ..4543.. ..2332.. ..dcdb.. ..4543.. ..DEDC.. ..EFEC.. ..CDCB.. ..3432.. ..dcbc.. ..3431.. ..2321.. ........",
     "boots": "........ ........ ........ ..DEDC.. ..4543.. ..2332.. ..dcdb.. ..4543.. ..2332.. .34543.. .23432.. DEDCCBB. ........ ........ ........ ........",
 }
-# The light element's helmet has a plume and sun rays instead of horns.
-PLUMED = " ".join([".......F", "...E...F", "....E..E", ".....DCE", "....33DF"] + ICONS["helmet"].split()[5:])
+# Helmets with something else than horns: a plume and sun rays, a ridge of ice.
+HELMETS = {element: " ".join(top.split() + ICONS["helmet"].split()[5:]) for element, top in {
+    "light": ".......F ...E...F ....E..E .....DCE ....33DF",
+    "glacial": ".......F .....E.F ...E.DDE ...D.CDE ....33DF",
+}.items()}
 SHADE = {c: chr(ord(c) - 1) for c in "12345bcdefBCDEF"}
 
 
@@ -151,7 +154,7 @@ def main():
     for element, theme in THEMES.items():
         colours = theme["heavy"]
         for part, rows in ICONS.items():
-            icon(PLUMED if (element, part) == ("light", "helmet") else rows, colours).save(ROOT / f"item/icons/{element}_heavy_{part}.png")
+            icon(HELMETS.get(element, rows) if part == "helmet" else rows, colours).save(ROOT / f"item/icons/{element}_heavy_{part}.png")
         main_sheet(colours).save(ROOT / f"entity/equipment/humanoid/dragon_armor/{element}_heavy.png")
         leggings_sheet(colours).save(ROOT / f"entity/equipment/humanoid_leggings/dragon_armor/{element}_heavy.png")
 

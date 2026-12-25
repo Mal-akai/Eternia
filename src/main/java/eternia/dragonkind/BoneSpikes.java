@@ -23,7 +23,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 /**
- * The bone that stands out of worn dragon-scale armour: spikes on a chestplate's shoulders, horns or a sun halo on a helmet. It is
+ * The bone that stands out of worn dragon-scale armour: spikes on a chestplate's shoulders, horns, a sun halo or a crown of ice on a helmet. It is
  * drawn together with the ordinary armour model, from the strip of the armour sheet that no vanilla part uses
  * (x 56-63, y 16-25), and follows the wearer's own pose, so it works on players, armour stands and mobs alike.
  * The colours of that strip come from tools/dragon_armor_art.py.
@@ -31,13 +31,21 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
 public final class BoneSpikes extends Model<HumanoidRenderState> {
     /** Elements drawn in the layered style so far; the rest keep the plain armour model. Matches tools/dragon_themes.py. */
-    static final List<String> ELEMENTS = List.of("inferno", "light");
+    static final List<String> ELEMENTS = List.of("inferno", "light", "glacial");
 
     @SubscribeEvent public static void register(RegisterClientExtensionsEvent event) {
         for (String element : ELEMENTS) {
             event.registerItem(new Extension(BoneSpikes::shoulders), BuiltInRegistries.ITEM.getValue(Kit.key(element + "_chestplate")));
-            event.registerItem(new Extension(element.equals("light") ? BoneSpikes::halo : BoneSpikes::horns), BuiltInRegistries.ITEM.getValue(Kit.key(element + "_helmet")));
+            event.registerItem(new Extension(helmet(element)), BuiltInRegistries.ITEM.getValue(Kit.key(element + "_helmet")));
         }
+    }
+
+    private static Supplier<LayerDefinition> helmet(String element) {
+        return switch (element) {
+            case "light" -> BoneSpikes::halo;
+            case "glacial" -> BoneSpikes::crown;
+            default -> BoneSpikes::horns;
+        };
     }
 
     private static final class Extension implements IClientItemExtensions {
@@ -83,6 +91,20 @@ public final class BoneSpikes extends Model<HumanoidRenderState> {
             var piece = CubeListBuilder.create().texOffs(56, 18).addBox(-1.5f, -7.6f, -.5f, 3, 1, 1, new CubeDeformation(.35f, .1f, 0));
             if (i % 2 == 0) piece.texOffs(56, 22).addBox(-.5f, -10.6f, -.5f, 1, 3, 1);
             head.addOrReplaceChild("piece" + (i + 4), piece, PartPose.offsetAndRotation(0, -5.5f, 5.8f, 0, 0, turn));
+        }
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    /** Seven ice shards round the front and sides of the head, tallest over the brow. */
+    private static LayerDefinition crown() {
+        var mesh = new MeshDefinition();
+        var head = mesh.getRoot().addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
+        for (int i = -3; i <= 3; i++) {
+            float round = (float) Math.toRadians(i * 38), grow = i == 0 ? .3f : Math.abs(i) == 2 ? 0 : -.35f;
+            var turn = head.addOrReplaceChild("turn" + (i + 3), CubeListBuilder.create(), PartPose.offsetAndRotation(0, -7.4f, 0, 0, round, 0));
+            turn.addOrReplaceChild("shard", CubeListBuilder.create()
+                .texOffs(56, 16).addBox(-1, -3, -1, 2, 4, 2, new CubeDeformation(grow - .1f))
+                .texOffs(56, 22).addBox(-.5f, -5.6f - grow, -.5f, 1, 3, 1, new CubeDeformation(grow * .5f)), PartPose.offsetAndRotation(0, 0, -5.1f, .3f, 0, 0));
         }
         return LayerDefinition.create(mesh, 64, 32);
     }

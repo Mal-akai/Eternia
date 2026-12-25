@@ -1,3 +1,10 @@
+# Ice Dragonkind set redrawn
+
+Author: Claude. Colours not yet approved by GOD/Noxys.
+
+- **All nine ice weapons and three armour weights** in the new style: pale ice blades with teal grips, a crown of ice on the normal helmet and a ridge of ice on the heavy one.
+- **Two-handed holds** for the ice scythe, greatsword and spear.
+
 # Fire and light Dragonkind sets redrawn, and big weapons held in both hands
 
 Author: Claude. Designs approved by GOD/Noxys (25 Dec 2026).
