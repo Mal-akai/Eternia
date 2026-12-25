@@ -99,6 +99,7 @@ public final class Exposure {
     /** The current kind of exposure that actually affects this player: zero when they are protected. */
     public static Kind exposed(ServerPlayer p) {
         if (!(p.level() instanceof ServerLevel l)) return Kind.NONE;
+        if (eternia.unique.Uniques.weatherproof(p)) return Kind.NONE;
         Kind k = at(l, p.blockPosition());
         if (k == Kind.COLD && (sheltered(l, p) || warmClothes(p) || nearFire(l, p.blockPosition()) || eternia.artisans.PlayerSouls.resistance(p, true) >= 3)) return Kind.NONE;
         if (k == Kind.HEAT && (!l.canSeeSky(p.blockPosition().above()) || p.isInWater() || p.hasEffect(MobEffects.FIRE_RESISTANCE) || eternia.artisans.PlayerSouls.resistance(p, false) >= 3)) return Kind.NONE;

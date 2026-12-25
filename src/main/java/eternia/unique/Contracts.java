@@ -22,7 +22,8 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
  * Terms and Conditions: nothing happens to anyone who hasn't agreed, and every term binds both sides. Attacking the
- * maker counts as a signature. One deal per creature, and a broken deal is settled at once or never.
+ * maker counts as a signature. One deal per creature, and a broken deal is settled at once or never. Evolved into See
+ * You in Court, it can also hold a hearing and pass a verdict on what a foe has really done.
  */
 final class Contracts {
     private Contracts() {}
@@ -65,12 +66,64 @@ final class Contracts {
             return true; }));
         out.put(ID + "_3", new Uniques.Skill(Theme.PHYSICAL, (p, power) -> propose(p, Kind.PARTNERS, null, 30, power)));
         out.put(ID + "_4", new Uniques.Skill(Theme.PHYSICAL, (p, power) -> propose(p, Kind.DUEL, null, 15, power)));
+        out.put(ID + "_form1_1", new Uniques.Skill(Theme.PHYSICAL, Contracts::session));
+        out.put(ID + "_form1_2", new Uniques.Skill(Theme.PHYSICAL, (p, power) -> verdict(p)));
         out.put(ID + "_5", new Uniques.Skill(Theme.PHYSICAL, Contracts::breach, p -> {
             if (!p.isShiftKeyDown()) return false;
             PENALTY.put(p.getUUID(), Penalty.values()[(penalty(p).ordinal() + 1) % Penalty.values().length]);
             Uniques.say(p, "The price of breaking a deal is now " + penalty(p).text);
             return true; }));
     }
+    // ---- See You in Court ----
+
+    private record Court(ServerPlayer judge, ServerLevel level, Vec3 at, long until) {}
+    private static final List<Court> COURTS = new ArrayList<>();
+    private record Wound(UUID by, UUID to, float amount, long when) {}
+    private static final List<Wound> RECORD = new ArrayList<>();
+    static final double COURTROOM = 12;
+    static final int EVIDENCE = 400;
+    static final float WORST = 24, COSTS = 4;
+
+    private static boolean session(ServerPlayer p, double power) {
+        if (COURTS.stream().anyMatch(c -> c.judge == p)) return Uniques.refuse(p, "Court is already in session");
+        COURTS.add(new Court(p, p.level(), p.position(), now(p) + Uniques.ticks(10, power)));
+        for (var o : p.level().players()) if (o.distanceToSqr(p) <= COURTROOM * COURTROOM) Uniques.say(o, "Order! Nobody strikes anyone while court is in session");
+        p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.ANVIL_LAND, net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 0.7f);
+        return true;
+    }
+    /** Inside the courtroom no blow lands, and whoever tried is held in contempt. The judge too. */
+    static void court(LivingIncomingDamageEvent e) {
+        if (settling || !(e.getSource().getEntity() instanceof LivingEntity by) || by == e.getEntity()) return;
+        for (var c : COURTS) if (c.level == by.level() && (by.position().distanceToSqr(c.at) <= COURTROOM * COURTROOM || e.getEntity().position().distanceToSqr(c.at) <= COURTROOM * COURTROOM)) {
+            e.setCanceled(true);
+            Uniques.effect(by, MobEffects.SLOWNESS, 60, 2); Uniques.effect(by, MobEffects.WEAKNESS, 60, 1);
+            if (by instanceof ServerPlayer o) Uniques.say(o, "Contempt of court!");
+            return;
+        }
+    }
+    /** Everything someone with this ability has suffered lately is on record. */
+    static void evidence(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) {
+        if (settling || !(e.getEntity() instanceof ServerPlayer p) || !Uniques.holds(p, ID) || !(e.getSource().getEntity() instanceof LivingEntity by) || by == p || e.getHealthDamage() <= 0) return;
+        RECORD.add(new Wound(by.getUUID(), p.getUUID(), e.getHealthDamage(), now(p)));
+        if (RECORD.size() > 200) RECORD.remove(0);
+    }
+    /** The sentence is exactly what the foe did to you. An innocent one costs you the court fees. */
+    private static boolean verdict(ServerPlayer p) {
+        var t = Abilities.target(p, 24);
+        if (t == null) return false;
+        double sum = 0;
+        for (var w : RECORD) if (w.by.equals(t.getUUID()) && w.to.equals(p.getUUID()) && now(p) - w.when <= EVIDENCE) sum += w.amount;
+        RECORD.removeIf(w -> w.by.equals(t.getUUID()) && w.to.equals(p.getUUID()));   // nobody is tried twice
+        if (sum <= 0) {
+            punish(p.level(), p, null, Penalty.PAIN, COSTS);
+            Uniques.say(p, "Not guilty! " + t.getName().getString() + " never hurt you, so you pay the court");
+            return true;
+        }
+        punish(p.level(), t, p, Penalty.PAIN, (float) Math.min(WORST, sum));
+        for (var side : List.of(p, t)) if (side instanceof ServerPlayer o) Uniques.say(o, "Guilty! " + t.getName().getString() + " pays back every wound");
+        return true;
+    }
+
     static Ban ban(ServerPlayer p) { return BAN.getOrDefault(p.getUUID(), Ban.RUNNING); }
     static Penalty penalty(ServerPlayer p) { return PENALTY.getOrDefault(p.getUUID(), Penalty.PAIN); }
 
@@ -110,9 +163,11 @@ final class Contracts {
         if (!DEALS.remove(d)) return;
         var l = (ServerLevel) d.maker.level();
         if (by == d.maker) {
-            SILENCED.put(by.getUUID(), now(by) + SILENCE);
-            punish(l, by, null, Penalty.PAIN, 8); Uniques.effect(by, MobEffects.SLOWNESS, 160, 1);
-            Uniques.say(d.maker, "You broke your own deal. It costs you double, and your contracts are silent for " + SILENCE / 20 + " seconds");
+            boolean lawyer = Uniques.has(d.maker, eternia.progress.Passive.LAWYER);   // talks it down to what anyone else pays
+            int silence = lawyer ? SILENCE / 2 : SILENCE;
+            SILENCED.put(by.getUUID(), now(by) + silence);
+            punish(l, by, null, Penalty.PAIN, lawyer ? 4 : 8); Uniques.effect(by, MobEffects.SLOWNESS, lawyer ? 80 : 160, 1);
+            Uniques.say(d.maker, "You broke your own deal. It costs you" + (lawyer ? "" : " double") + ", and your contracts are silent for " + silence / 20 + " seconds");
             return;
         }
         punish(l, by, d.maker, Penalty.PAIN, 4); Uniques.effect(by, MobEffects.SLOWNESS, 80, 1);
@@ -139,6 +194,10 @@ final class Contracts {
     }
 
     static void tick() {
+        for (var c : List.copyOf(COURTS)) {
+            if (Uniques.now(c.level) >= c.until) { COURTS.remove(c); Uniques.say(c.judge, "Court is adjourned"); }
+            else if (c.level.getGameTime() % 10 == 0) for (int i = 0; i < 24; i++) c.level.sendParticles(net.minecraft.core.particles.ParticleTypes.WAX_ON, c.at.x + Math.cos(i * Math.PI / 12) * COURTROOM, c.at.y + 0.4, c.at.z + Math.sin(i * Math.PI / 12) * COURTROOM, 1, 0, 0.2, 0, 0);
+        }
         for (var x : List.copyOf(OFFERS.entrySet())) {
             var o = x.getValue(); var t = o.to;
             if (!t.isAlive() || t.isRemoved() || o.until < now(t)) { OFFERS.remove(x.getKey()); continue; }
@@ -218,9 +277,9 @@ final class Contracts {
     }
 
     /** Launch test only. */
-    static void forgetAll() { DEALS.clear(); OFFERS.clear(); SIGNED.clear(); BROKEN.clear(); SILENCED.clear(); }
+    static void forgetAll() { DEALS.clear(); OFFERS.clear(); SIGNED.clear(); BROKEN.clear(); SILENCED.clear(); COURTS.clear(); RECORD.clear(); }
 
     static void leave(ServerPlayer p) {
-        DEALS.removeIf(d -> d.binds(p)); OFFERS.remove(p.getUUID()); BROKEN.remove(p.getUUID());
+        DEALS.removeIf(d -> d.binds(p)); OFFERS.remove(p.getUUID()); BROKEN.remove(p.getUUID()); COURTS.removeIf(c -> c.judge == p);
     }
 }

@@ -33,6 +33,8 @@ public final class Packages {
         EMBODIMENT("Embodiment"), LORDSHIP("Lordship"), VESSEL("Living vessel"),
         /** Unique builds with rules of their own ({@link eternia.unique}). */
         DIVISION("Division"), BINDING("Contracts"),
+        /** What those two evolve into. */
+        COMPANY("Company"), COURT("Court"),
         SUPPORT("Support"), BODY("Body"), MIND("Mind"), SENSE("Sense"), CURSE("Curse");
         public final String label;
         Build(String label) { this.label = label; }
