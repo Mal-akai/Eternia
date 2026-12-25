@@ -121,6 +121,16 @@ Author: Claude. Direction from GOD/Noxys (23 and 24 Dec 2026). Modelled on the i
 - Testing in game (operators): `/skilltree mastery <skill> <0-100>`.
 - PROVISIONAL BALANCE: every number, and which few skills evolve, is a first playtest value.
 
+# Every wing suit takes after its own dragon
+
+Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): "i want the wings to match the dragon redesigns especially the wings if a dragon has special wing designs i want it for that variant of wing suit". Looks only: powers and numbers are the same.
+
+- **The wings are the dragon's own.** Light and Air have real, separate feathers. Darkness has torn wings on bare bone, Psychic a false eye on each wing, Earth veined leaves with a mossy hem, Water a ray's pale spots, Lightning bolts, Ice frost creeping in from the edge, Acid dripping slime, Poison warning spots, Thunder rolling rings and Fire molten edges.
+- **What grows on the dragon grows on the arms:** molten spikes, ice shards, moss, bone spurs, storm puffs, slime sacs, floating crystals or thorns.
+- **Tails end like the dragon's:** drum rings for Thunder, a slime sac for Acid, floating shards for Psychic, a scorpion's sting for Poison, and a fluke, feathers, a leaf, streamers, a shard or a bolt for others.
+- **Chest and shoulder plates** wear the dragon's hide, belly and glowing sign. The marks shine in the dark.
+- `tools/generate_wing_suits.py` draws wings, tails and plates together and replaces the two older tools.
+
 # Dragonkind wing sets are body suits
 
 Author: Claude. Asked for and approved by GOD/Noxys (25 Dec 2026).

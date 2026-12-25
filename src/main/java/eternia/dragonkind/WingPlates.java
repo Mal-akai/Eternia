@@ -13,11 +13,12 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.entity.player.PlayerModelType;
 
 /**
  * Chest and shoulder plates of a worn Dragonkind wing set: a scaled suit with breast and belly plates and a belt on the
- * body, and three overlapping plates with a spike on each shoulder. Looks only. The texture layout is shared with tools/generate_wing_plates.py: change both together.
+ * body, and three overlapping plates with a spike on each shoulder. Looks only. The texture layout is shared with tools/generate_wing_suits.py: change both together.
  */
 final class WingPlates {
     static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Dragonkind.ID, "wing_plates"), "main");
@@ -65,7 +66,12 @@ final class WingPlates {
     }
 
     void submit(PoseStack pose, SubmitNodeCollector out, PlayerModel wearer, AvatarRenderState state, String set, int light, int overlay) {
-        var type = RenderTypes.entityCutout(Identifier.fromNamespaceAndPath(Dragonkind.ID, "textures/entity/dragon_gear/" + set + "_plates.png"));
+        draw(pose, out, wearer, state, RenderTypes.entityCutout(WingLayer.sheet(set, "plates")), light, overlay);
+        draw(pose, out, wearer, state, RenderTypes.entityTranslucentEmissive(WingLayer.sheet(set, "plates_glow")), LightCoordsUtil.FULL_BRIGHT, overlay);
+    }
+
+    private void draw(PoseStack pose, SubmitNodeCollector out, PlayerModel wearer, AvatarRenderState state,
+                      net.minecraft.client.renderer.rendertype.RenderType type, int light, int overlay) {
         // Slim arms are a pixel narrower on the outside.
         float in = state.skin.model() == PlayerModelType.SLIM ? .5f / 16 : 0;
         part(pose, out, wearer.body, body, 0, type, light, overlay);
