@@ -13,6 +13,81 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): use the ability visuals so
 - **Fixed for abilities too:** rendered effects now fade out as transparency. Since Minecraft 26.3 they turned black as they faded.
 - **PROVISIONAL:** which element and motion each enchantment has is Claude's choice.
 
+# Four Unique abilities with rules of their own: Heavyweight, Lights Out, Group Project, Terms and Conditions
+
+Author: Claude. Asked for and rated Unique by GOD/Noxys (24 Dec 2026).
+
+- **Creation can now roll PULL, HIDE, SPLIT and BIND.** Each has one ability of five skills. An older character with one of these Words gets the new ability and keeps every old skill they had opened.
+- **Heavyweight** (PULL) moves weight; it never makes or saves it.
+  - *Take a Load Off* floats a creature while you carry its weight. *Put That Down* drops the heaviest nearby thing's weight on a target. *Not Moving* borrows weight from the ground. *Wrong Way Down* makes a wall or ceiling your floor. *Everybody Down* pins up to four foes, and you.
+  - Press the same key again to let go. Hold too long and it drops on you.
+- **Lights Out** (HIDE) uses darkness that is already there.
+  - *Lights Out* covers lamps without changing the blocks. *Where Was I?* makes a creature forget you. *Nobody Saw That* hides an ally, chest or door until light reaches it. *Tag Along* rides unseen in a creature's shadow. *Not My Shadow* leaves a decoy.
+  - Stronger in real darkness only. Bright light dazzles you after your patch lifts, and light attacks end hiding.
+- **Group Project** (SPLIT) is one person in two bodies, or three from level 50.
+  - *Split Up*, *Tag, You're It*, *Take One for the Team*, *Pile On* and *Pull Yourself Together*.
+  - Health and strength are divided, never added. A body that dies takes its share of your health until you sleep. If the body you are in dies, you go on in another. Gear on the other bodies is a picture and never drops.
+- **Terms and Conditions** (BIND) makes deals that bind both sides. Attacking you is a signature.
+  - *Shake On It* (truce), *Fine Print* (ban running, shooting or healing), *Partners*, *Just You and Me* (duel) and *Breach of Contract*. Sneak and press to change the ban or the punishment.
+  - Breaking your own deal costs double and silences your contracts for 30 seconds.
+- **A skill that can't work says why and costs nothing.**
+- **Trying one:** operators can use `/eternia_ability power_heavyweight 100` (or `power_lights_out`, `power_group_project`, `power_terms_and_conditions`; any ability id works). It replaces your current ability.
+- **CI checks:** the client launch test runs 37 checks on the four, then plays them live for screenshots. The data check makes sure every skill marked as code has code.
+- **Not in yet:** the camera stays upright on walls, only creatures (not players) can carry you in their shadow, and Group Project and Terms and Conditions have no evolved form until GOD/Noxys names them.
+- **PROVISIONAL:** every number, the evolved skills of the other two, and the icons, which borrow existing glyphs.
+
+# Real abilities: 59 of them, with batteries and weaknesses
+
+Author: Claude. Rules, terms and the ability list approved by GOD/Noxys (24 Dec 2026).
+
+- **Creation rolls abilities, not skills.** The 184 small packages of 61 Words (Ignition, Fire Projection, Thermal Protection...) became the skills of 61 abilities (Fire Generation...). A soul is born with one skill.
+- **Abilities have levels, 1 to 100,** gained by using their skills. New skills open at levels 10, 25, 50 and 75, which take the same 25, 100, 250 and 500 casts as before; level 100 takes 1,000.
+- **Evolving at level 100:** an Evolve button on the Skills page. Emission becomes Generation and Control becomes Manipulation; Generation becomes **Embodiment**, Manipulation **Lordship** and a living battery **Vessel** (names chosen by GOD/Noxys).
+  - You keep every skill, each skill is a quarter stronger, and the level starts again at 1. Each form opens two new skills, at levels 10 and 50 (160 new skills in all).
+  - Embodiment, Lordship and Vessel add one passive from the Word, without naming it: fire stops burning you, falls stop hurting, and so on.
+- **16 powers are skills, not abilities** (GOD/Noxys): Healing, Predator Instinct, Danger Detection, Weakness Inducement and the other healing, sense, body, mind and curse powers. Creation no longer rolls them and they never evolve. A character born with one keeps it. Their skills are now taught by abilities they fit, at levels 10 to 75: Water Manipulation can learn Mending Touch, Sound Control can learn echolocation. One skill may come from several abilities.
+- **Two new abilities suggested by GOD/Noxys:** Flesh Control (Epic) and Bio-Organic Manipulation (Unique), with healing among their skills.
+- **12 more abilities with new skills**, so ten Words offer two or three: Fire, Ice, Light, Water, Earth, Heat and Force-Field Manipulation, Heat and Electricity Generation, Electric Capacitor, Flower Control and Echolocation.
+- **The terms are ranks:** Emission and Control are the lesser forms (Rare and Epic), living batteries sit in the middle (Epic and Unique), and Generation and Manipulation start at Unique.
+- **The power rule:** nobody makes and stores the same thing. A battery never fills from its own skills.
+- **Batteries** hold up to 100 energy, shown in a meter on the right.
+  - They fill from matching hits (which then hurt a quarter less) and, for some, from the world: sun, heat, lightning.
+  - One skill spends 25 at most, for up to double power. An empty battery hits at 60%.
+  - Energy leaks away in about five minutes, a long sleep empties it, and changing ability loses it.
+  - A teammate who emits or generates a matching energy can add 15 by looking at you while casting in a fight. Fire can't fill an ice battery.
+- **Energy Absorption differs from soul to soul:** three compatible energies, taken from hits and from the surroundings. They sit either in three tanks of 50, which keep their element, or in one mixed tank of 100, which has none.
+- **Weaknesses are real:** each ability is weaker in some place or against some target (60% power, and a place also doubles the recharge), or has a small price. Some are stronger near a source (150%). The creation screen and Skills page list them from the rules themselves (`eternia.progress.Builds`).
+- **Characters made before this** keep every skill they had unlocked, and their mastery, and now have the whole ability.
+- **CI checks:** the client launch test runs 38 battery, weakness and evolution checks; `tools/validate_word_abilities.py` checks the list.
+- **PROVISIONAL:** all these numbers, the rarities, the order skills open in, the descriptions and all new skills and passives.
+
+# Mythic ability engine: Déjà Vu, Personal Space and BULLSHIT
+
+Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
+
+- **Mythic tier only.** Every other rarity keeps its own costs. A Mythic ability uses no Mana, Tao or Stamina.
+- **Charges and strain:**
+  - Four charges. A night's sleep refills them and clears strain. A minute of sitting still eases strain by 1d4.
+  - Each use adds strain (0 to 10), then rolls a d20 against it: 5% backlash at 0-2, 15% at 3-4, 25% at 5-6, 40% at 7-8, 60% at 9, 100% at 10. Backlash takes 3 strain off.
+  - **Overclocking:** each missing charge costs 1d6 health and 2 more strain, and always malfunctions.
+  - The meter sits on the right of the screen and survives death and logging out.
+- **Malfunctions:** a table of 20 each for Time, Space and Reality, from the D&D sheets. 19 gives a charge back with a catch; 20 gives two charges back and clears the strain.
+- **Ranks I to V** come from use (10, 25, 60 and 120 uses). Advanced skills unlock at Rank III and IV; the Skills page shows them locked until then.
+- **D&D reactions** (Déjà Vu, Personal Space, Wrong Neighbourhood, Calling Bullshit, Plot Armour) are *readied*: press the key and they wait up to 10 seconds. They cost charges only if they trigger.
+- **Déjà Vu** (Time): Déjà Vu, Do That Again, Give Me a Second, Undo (Rank III). You notice when a creature starts hunting you.
+- **Personal Space** (Space): Personal Space, Physics Is Optional, Get Over Here, My Own Little World (a saved pocket dimension), Quick Getaway, Wrong Neighbourhood (Rank III). You see exact distances and sense hollow walls.
+- **BULLSHIT** (Reality): Calling Bullshit, Trust Me Bro, Plot Armour, Actually... (Rank III), Manifestation (Rank IV). Invisible creatures nearby can't fool you.
+- **Rolling one:** character creation now rolls the rarity first, with GOD/Noxys's odds, then an ability of that rarity. The hidden Word follows the ability.
+  - Common 1%, Rare 10%, Epic 25%, Unique 35%, Legendary 15%, Mythic 5%, Transcendent 1%. These add up to 92, so Unique takes the other 8 for now.
+  - No Common, Legendary or Transcendent ability exists to roll yet. Those rolls give Unique instead, so today it is Unique 60%, Epic 25%, Rare 10%, Mythic 5%.
+  - The 128 catalog packages that had no rarity are now draft **Unique**.
+  - The offer shows the whole rarity ladder with the rolled one marked, without percentages.
+  - A Mythic roll replaces the usual ability package. The roll is saved, so logging out never rolls again.
+- **Granting one:** operators can use `/eternia_mythic grant deja_vu|personal_space|bullshit [player]`. A granted Mythic sits beside the birth ability. `/eternia_mythic` also has `status`, `charges`, `strain`, `rank`, `malfunction` and `revoke` for testing.
+- **CI checks:** `mythicTest` checks the charge, strain and rank arithmetic. The client launch test plays every skill and all 60 malfunctions with fixed dice, and fails the build if one goes wrong.
+- **PROVISIONAL BALANCE:** distances, durations, damage, rank thresholds and the whole of Manifestation (the sheets have no numbers for it).
+- **Needs art:** the skill icons borrow existing glyphs, and malfunctions that change how you look (chicken, 2D body, a wandering nose or mouth) use size, sounds and particles for now.
+
 # Skill mastery: skills level up to 100 with use; humans level them twice as fast
 
 Author: Claude. Direction from GOD/Noxys (23 and 24 Dec 2026). Modelled on the idea of Tensura's skill proficiency; no Tensura code or assets.

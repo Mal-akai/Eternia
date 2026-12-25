@@ -78,7 +78,7 @@ public final class Creation {
     public static void open(ServerPlayer p) {
         var names = new ArrayList<String>(); var desc = new ArrayList<String>();
         var pk = eternia.progress.Packages.offer(p);
-        if (pk != null) { names.add(pk.name() + "  •  " + eternia.progress.Packages.rarity(pk)); desc.add(eternia.progress.Packages.preview(pk)); }
+        if (pk != null) { names.add(pk.name() + "  •  " + pk.rarity()); desc.add(pk.preview()); }
         PacketDistributor.sendToPlayer(p, new CreationOpen(names, desc, rerollsLeft(p)));
     }
 
@@ -93,12 +93,13 @@ public final class Creation {
         }
     }
 
-    /** Spends a reroll: a different hidden Word, so different power options. False if none are left. */
+    /** Spends a reroll: a new rarity roll, a different ability and a different hidden Word. False if none are left. */
     public static boolean reroll(ServerPlayer p) {
         if (!pending(p) || rerollsLeft(p) <= 0) return false;
         var d = PlayerPoints.journal(p);
         d.putInt("creationRerolls", d.getIntOr("creationRerolls", 0) + 1);
         PlayerWord.reroll(p);
+        eternia.progress.Packages.offer(p);
         PlayerPoints.save(p);
         return true;
     }
@@ -116,13 +117,13 @@ public final class Creation {
         if (!eternia.progress.Abilities.ALL.containsKey(kind.innate())
             || !eternia.progress.Skills.universal().contains(seal.answer().scroll())) return false;
         var one = eternia.progress.Packages.offer(p);
-        var offers = one == null ? java.util.List.<eternia.progress.Packages.Pack>of() : java.util.List.of(one);
+        var offers = one == null ? java.util.List.<eternia.progress.Packages.Offer>of() : java.util.List.of(one);
         var bg = BACKGROUNDS.stream().filter(b -> b.id().equals(backgroundId)).findFirst().orElse(null);
         if (bg == null || ability < 0 || ability >= offers.size()) return false;
         var pack = offers.get(ability);
         var d = PlayerPoints.journal(p);
-        String gift = pack.skills().get(0).cast();
-        eternia.progress.Packages.choose(p, pack);
+        String gift = pack.first();
+        if (pack.pack() != null) eternia.progress.Packages.choose(p, pack.pack());
         d.putBoolean("created", true);
         d.putString("race", kind.id());
         d.putString("firstLesson", seal.answer().scroll());
@@ -139,11 +140,12 @@ public final class Creation {
         grantScroll(p, seal.answer().scroll());
         eternia.progress.Progress.autoSlot(p, gift);
         eternia.progress.Progress.autoSlot(p, kind.innate());
+        if (pack.mythic() != null) eternia.mythic.Mythic.grant(p, pack.mythic());
         p.removeEffect(eternia.power.Status.PARALYSIS);
         OPEN.remove(p.getUUID());
         if (WhiteRoom.in(p)) WhiteRoom.back(p);
         eternia.progress.Progress.sync(p);
-        String power = pack.name() + " (starting with " + pack.skills().get(0).name() + "; its other skills unlock as you use it)";
+        String power = pack.name() + " (starting with " + eternia.progress.Abilities.ALL.get(gift).name() + "; its other skills unlock as you use it)";
         p.sendSystemMessage(Component.literal("SYSTEMUS • Your wishes are granted. " + kind.name() + ", " + bg.name() + ", and the gift of " + power + ".").withColor(0xffce71));
         p.sendSystemMessage(Component.literal("Use your scroll. Cast your gift, innate technique and scroll skill once each for a reward. " + seal.answer().lesson()).withColor(0xff8a9aa6));
         return true;

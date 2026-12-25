@@ -32,6 +32,7 @@ sourceSets.test.java {
     setSrcDirs([projectDir, 'src/test/java'])
     include 'TaoTest.java'
     include 'eternia/model/**'
+    include 'eternia/mythic/**'
     include 'eternia/progress/**'
 }
 tasks.register('taoTest', JavaExec) {
@@ -52,6 +53,14 @@ tasks.register('taoTest', JavaExec) {
     }
 }
 tasks.register('modelTest') { dependsOn 'modelModelEngineTest', 'modelStrikeTest', 'modelMeshTest' }
+
+tasks.register('mythicTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'eternia.mythic.StrainTest'
+    enableAssertions = true
+}
+tasks.named('check') { dependsOn 'mythicTest' }
 
 // Skill mastery rules and saving; runs as part of `check` (and so `build`).
 tasks.register('masteryTest', JavaExec) {

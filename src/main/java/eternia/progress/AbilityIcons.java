@@ -109,6 +109,24 @@ final class AbilityIcons {
         }
     }
 
+    /** PLACEHOLDER art: the Mythic skills borrow existing glyphs until they have their own (one per skill, for Aristotle). */
+    static {
+        String borrowed = "deja_vu_deja_vu=SENSE deja_vu_do_that_again=ECHO deja_vu_give_me_a_second=HASTEN deja_vu_undo=RESTORE "
+            + "personal_space_personal_space=PUSH personal_space_physics_is_optional=dash personal_space_get_over_here=PULL personal_space_my_own_little_world=GATHER "
+            + "personal_space_quick_getaway=universal_quickfoot personal_space_wrong_neighbourhood=REFLECT "
+            + "bullshit_calling_bullshit=DISRUPT bullshit_trust_me_bro=RESONATE bullshit_plot_armour=GUARD bullshit_actually=WEAKEN bullshit_manifestation=SHAPE";
+        for (String pair : borrowed.split(" ")) { int eq = pair.indexOf('='); TILES.put("mythic_" + pair.substring(0, eq), TILES.get(pair.substring(eq + 1))); }
+    }
+
+    /** PLACEHOLDER art too: the Unique abilities with rules of their own. */
+    static {
+        String borrowed = "heavyweight_1=LIFT heavyweight_2=PULL heavyweight_3=ENDURE heavyweight_4=PIVOT heavyweight_5=GATHER "
+            + "lights_out_1=SILENCE lights_out_2=DISRUPT lights_out_3=HIDE lights_out_4=dash lights_out_5=REFLECT "
+            + "group_project_1=SPLIT group_project_2=ECHO group_project_3=GUARD group_project_4=SEVER group_project_5=RESTORE "
+            + "terms_and_conditions_1=BIND terms_and_conditions_2=SEAL terms_and_conditions_3=BALANCE terms_and_conditions_4=FOCUS terms_and_conditions_5=RELEASE";
+        for (String pair : borrowed.split(" ")) { int eq = pair.indexOf('='); TILES.put("power_" + pair.substring(0, eq), TILES.get(pair.substring(eq + 1))); }
+    }
+
     private AbilityIcons() {}
 
     static boolean draw(GuiGraphicsExtractor g, String id, int x, int y, int size) {
