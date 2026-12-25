@@ -11,6 +11,7 @@ final class AbilityIcons {
     private static final int COLS = 8, TILE = 16, WIDTH = 128, HEIGHT = 1664;
     /** id=tile pairs, parsed once (a single huge Map.ofEntries made javac take minutes). */
     private static final String TILE_TABLE =
+        "spell_fireball=134 spell_great_ball_of_fire=135 spell_incineration_beam=136 " +   // borrowed fire icons until they have their own
         "dash=0 ground_slam=1 iron_skin=2 ember_dart=3 frost_guard=4 tao_pulse=5 second_wind=6 technique_driving_blow=7 technique_shoulder_drive=8 technique_sweeping_step=9 technique_falling_form=10 technique_measured_feint=11 " +
         "spell_flowbind=12 spell_shard_rise=13 spell_wind_shear=14 spell_rime_pin=15 spell_arc_needle=16 spell_bitter_dart=17 spell_shadow_press=18 spell_dawn_mend=19 technique_backstep=20 technique_edge_alignment=21 technique_low_sweep=22 spell_current_step=23 " +
         "spell_stone_brace=24 spell_soft_landing=25 spell_antidote_veil=26 spell_quench=27 spell_lumen_mark=28 PUSH=29 PULL=30 LIFT=31 SEVER=32 HASTEN=33 GATHER=34 BIND=35 " +

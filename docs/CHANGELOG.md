@@ -1,3 +1,26 @@
+# Skill mastery: skills level up to 100 with use; humans level them twice as fast
+
+Author: Claude. Direction from GOD/Noxys (23 and 24 Dec 2026). Modelled on the idea of Tensura's skill proficiency; no Tensura code or assets.
+
+- **Every skill you cast from a key levels up**, from 1 to 100, for every race. Slow skills gain more per use, and a use in a real fight counts half again.
+- **Every level:** +0.25% damage, healing and effect duration, and 0.15% faster recharge.
+- **Milestones bring big buffs:**
+  - Level 1: 5% stronger
+  - Level 10: 5% faster recharge
+  - Level 25: 5% stronger, 10% cheaper
+  - Level 50: 10% stronger, 5% faster recharge
+  - Level 75: 5% faster recharge, 10% cheaper
+  - Level 100: 15% stronger, and the skill is mastered
+- **At level 100, in total:** 60% stronger, 30% faster recharge, 20% cheaper.
+- **Skills almost never evolve;** abilities do. The first that does is **Fire Bolt**: at level 100 it becomes **Fireball**, then **Great Ball of Fire**, then **Incineration Beam** (the last two names are drafts). Each takes over the old skill's key, starts again from level 0, and hits harder from its first use than the mastered skill before it. It waits until your maximum Mana can pay for it. No scroll teaches the evolved ones. More chains are data: `eternia/registry/evolved_skills.json`.
+- New data target `line`: everything along the line of sight.
+- **Humans** level skills twice as fast, and unlock the skills of their ability package twice as fast.
+- **Where to see it:** Codex > Skills shows a bar on every practised skill, and its level, current buff, next milestone and current cost.
+- Mastery is saved in the soul journal, so it survives death and restarts. An administrator progression reset clears it.
+- **Not included:** casting time (every skill is instant, so there is none to shorten); Word powers used with the Word key, which grow by comprehension; operator playtest profiles.
+- Testing in game (operators): `/skilltree mastery <skill> <0-100>`.
+- PROVISIONAL BALANCE: every number, and which few skills evolve, is a first playtest value.
+
 # Shields that block
 
 Author: Claude. Asked for by GOD/Noxys (24 Dec 2026).
