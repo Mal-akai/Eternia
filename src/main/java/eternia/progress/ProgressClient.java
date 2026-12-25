@@ -15,7 +15,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 /** Client only: the last state the server sent, the keys, and the ability bar on the HUD. */
 public final class ProgressClient {
     private ProgressClient() {}
-    static volatile ProgressSync state = new ProgressSync(0, List.of(), List.of("", "", "", "", ""), List.of(0, 0, 0, 0, 0), List.of(0, 0, 0, 0, 0), 0, 0, 0, false, "", 0, 0, 0, -1, List.of(), true, 0, false, 0, "", 0);
+    static volatile ProgressSync state = new ProgressSync(0, List.of(), List.of("", "", "", "", ""), List.of(0, 0, 0, 0, 0), List.of(0, 0, 0, 0, 0), 0, 0, 0, false, "", 0, 0, 0, -1, List.of(), true, 0, false, 0, "", 0, java.util.Map.of(), false);
     static long receivedAt;
 
     private static final KeyMapping.Category CATEGORY = eternia.codex.Keys.CATEGORY;

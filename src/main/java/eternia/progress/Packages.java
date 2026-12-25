@@ -317,7 +317,7 @@ public final class Packages {
         int before = tier(p), was = level(p);
         var had = skills(p);
         var d = PlayerPoints.journal(p);
-        d.putInt("packageMastery", mastery(p) + 1);
+        d.putInt("packageMastery", mastery(p) + (Mastery.human(p) ? MasteryRules.HUMAN : 1));   // humans learn faster
         PlayerPoints.save(p);
         int after = tier(p), level = level(p);
         if (level > was) p.sendOverlayMessage(Component.literal(pack.name() + " is now level " + level).withColor(0xffce71));
