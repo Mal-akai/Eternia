@@ -1,4 +1,4 @@
-package eternia.vfx.mixin;
+package eternia.vfx.enchantmixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import eternia.vfx.EnchantHeld;

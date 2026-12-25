@@ -1,4 +1,4 @@
-package eternia.vfx.mixin;
+package eternia.vfx.enchantmixin;
 
 import eternia.vfx.EnchantVisuals;
 import net.minecraft.server.level.ServerLevel;

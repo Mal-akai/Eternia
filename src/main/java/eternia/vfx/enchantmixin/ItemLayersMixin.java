@@ -1,4 +1,4 @@
-package eternia.vfx.mixin;
+package eternia.vfx.enchantmixin;
 
 import eternia.vfx.EnchantHeld;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
