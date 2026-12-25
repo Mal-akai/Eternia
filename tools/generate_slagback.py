@@ -2,7 +2,8 @@
 """Slagback: a heavy, rock-plated fire dragon (sample body). Original geometry and pixels.
 
 Run from anywhere: python tools/generate_slagback.py  (Pillow)
-Keeps the 28 bones, parents and pivots of the shared dragon rig, so every dragon animation plays on it.
+Keeps the 28 bones and parents of the shared dragon rig, so every dragon animation plays on it. The spine bones are
+given a resting bend and the lower legs turn at the elbow and hock, so nothing on the body runs in a straight line.
 Writes the model, its animations, the texture, and a glow texture holding only the molten pixels.
 """
 import json, math
@@ -51,29 +52,59 @@ def pair(bone, o, s, mat, rot=None, piv=None, crack=(), faces=FACES):
         [rot[0], -rot[1], -rot[2]] if rot else None, [-piv[0], piv[1], piv[2]],
         [SWAP.get(f, f) for f in crack], [SWAP.get(f, f) for f in faces])
 
+# Resting bend of the spine, in degrees: + dips the front of a bone (or lifts its rear), - does the opposite.
+# The neck rises into an S and the head looks down it; the tail sinks from the hips, then lifts its club.
+BEND = {'chest': 5, 'neck1': -38, 'neck2': -16, 'neck3': 14, 'neck4': 24, 'head': 21,
+        'tail1': -24, 'tail2': 4, 'tail3': 24, 'tail4': 24}
+JOINTS = {'frontfoot': (12.5, -11.5), 'backfoot': (8, 14)}     # y, z of the elbow and the hock
+
+def round_part(b, z, l, w, lo, hi, mat='rock'):
+    """A rounded length of body: a narrow tall box through a wide low one, so no corner is square."""
+    h = hi - lo
+    box(b, [-w * .34, lo, z], [round(w * .68, 1), h, l], mat)
+    box(b, [-w / 2, lo + h * .2, z + .2], [w, round(h * .56, 1), l - .4], mat)
+
+def roof(b, z, l, w, y, slope, crack=()):
+    """Two plates leaning away from the spine, with a scute standing on the ridge between them."""
+    pair(b, [-.6, y - 2.6, z], [round(w / 2 + 1.6, 1), 2.8, l], 'plate', [7, 0, slope], [0, y, z + l / 2], crack)
+
+def ridge(b, z, y, h, w=2.4):
+    box(b, [-w / 2, y - 1.5, z], [w, h, 3.6], 'stub', [30, 0, 0])
+
+def limb(b, x, top, end, w, d, mat, extra=1, crack=(), out=0, tilt=0):
+    """A leg segment from one joint to the next; joints are (y, z)."""
+    l = math.hypot(top[0] - end[0], top[1] - end[1]) + extra
+    pair(b, [x - w / 2 + out, top[0] - l + extra / 2, top[1] - d / 2], [w, round(l, 1), d], mat,
+         [math.degrees(math.atan2(end[1] - top[1], top[0] - end[0])), 0, tilt], [x, top[0], top[1]], crack)
+
 def model():
-    # Barrel body under a shell of overlapping slabs.
-    box('body', [-9, 12, -12], [18, 15, 27], 'rock')
-    for z in (-11, -4, 3, 10): box('body', [-7.5, 10.4, z], [15, 4, 6.6], 'belly')
-    for i, (z, w, y) in enumerate([(-13, 20, 29.5), (-5, 22, 28), (3, 21, 26), (11, 17, 24)]):
-        box('body', [-w / 2, y - 1, z], [w, 6, 10], 'plate', [9, 0, 0], crack=('up',) if i in (1, 2) else ())
-        pair('body', [w / 2 - 2.5, 16.5, z + .5], [3, 10, 8], 'plate', [0, 0, 10], crack=('east',) if i == 1 else ())
-        pair('body', [w / 2 - 6, y + 4, z + 3.5], [3, 3.5, 4], 'stub', [24, 0, 0])
-    box('body', [-7.5, 24, -10], [15, 5, 16], 'rock')
-    # Chest: the widest part, with a breastplate and two-layer shoulder guards.
-    box('chest', [-10.5, 13, -24], [21, 15, 14], 'rock')
-    box('chest', [-7.5, 10, -26], [15, 13, 5], 'plate', [-8, 0, 0], crack=('north',))
-    box('chest', [-9, 26, -23], [18, 6.5, 13], 'plate', [16, 0, 0])
-    box('chest', [-6, 31, -19], [12, 3.5, 9], 'plate', [14, 0, 0])
-    pair('chest', [2, 34, -16], [2.6, 3.5, 4], 'stub', [24, 0, 0])
-    pair('chest', [9.5, 19.5, -24.5], [6, 11, 15], 'plate', [0, 0, 14], crack=('east',))
-    pair('chest', [11.5, 28, -21], [3, 4, 5], 'stub', [18, 0, -20])
-    # Thick, short-looking neck in armoured rings.
-    for i, (z, w, y, h) in enumerate([(-31, 14, 19, 11), (-38, 13, 20.5, 10.5), (-44, 12, 22, 10), (-50, 11, 23.5, 9.5)], 1):
+    for name, x in BEND.items(): by[name]['rotation'] = [x, 0, 0]
+    for name, (y, z) in JOINTS.items():
+        for side in ('left', 'right'): by[side + name]['pivot'][1:] = [y, z]
+    # Torso: deep at the ribs, tucked in at the waist, full again at the hips.
+    for z, l, w, lo, hi in ((-13, 8, 21, 10.5, 31.5), (-5.5, 8, 19.5, 12, 31), (2, 7, 16, 14.5, 29), (8.5, 8, 16.5, 14, 27.5)):
+        round_part('body', z, l, w, lo, hi)
+        box('body', [-w * .3, lo - .7, z + .5], [round(w * .6, 1), 3, l - .6], 'belly')
+    for i, (z, w, y, sl) in enumerate(((-14, 18, 33.6, 27), (-7.5, 18, 33.2, 28), (-1, 16, 31.6, 30), (5, 14, 29.8, 31), (11, 13, 27.8, 30))):
+        roof('body', z, 8.5, w, y, sl, ('up',) if i in (1, 3) else ())
+        ridge('body', z + 3, y, (5.5, 5.5, 5, 4.5, 4)[i])
+    # Ribs show as slanted plates that shrink toward the waist.
+    for i, (z, h) in enumerate(((-10.5, 10), (-4.5, 9), (1, 7))):
+        pair('body', [9 - i * .9, 24.5 - h, z], [2.4, h, 5], 'plate', [-14, 0, -9], crack=('east',) if i == 1 else ())
+    # Chest: a keel in front, then two overlapping guards on each shoulder.
+    round_part('chest', -24, 13, 20, 11, 31)
+    box('chest', [-5, 11, -26.5], [10, 12, 5], 'plate', [-16, 0, 0], crack=('north',))
+    pair('chest', [3.5, 13, -25.5], [5, 10, 4], 'plate', [-12, -24, 0])
+    roof('chest', -22, 10, 17, 33, 26); ridge('chest', -19.5, 33, 5)
+    pair('chest', [8.5, 21.5, -24], [4, 9.5, 12], 'plate', [-12, 0, -16], crack=('east',))
+    pair('chest', [10.5, 17.5, -22], [3.2, 7, 9], 'plate', [-16, 0, -8])
+    pair('chest', [10.5, 29.5, -20], [2.4, 4, 3.6], 'stub', [26, 0, 24])
+    # Neck: round rings that narrow toward the head.
+    for i, (z, w, lo, hi) in enumerate(((-31.5, 15, 17.5, 31), (-38, 12.5, 20, 32), (-45, 11, 22.5, 33), (-51, 10, 24, 33.5)), 1):
         b = f'neck{i}'
-        box(b, [-w / 2, y, z], [w, h, 10], 'rock')
-        box(b, [-w / 2 + 2, y - 1, z + 1], [w - 4, 2, 7], 'belly')
-        box(b, [-w / 2 - 1, y + h - 3, z + 1], [w + 2, 4.5, 7.5], 'plate', [10, 0, 0])
+        round_part(b, z, 11.5, w, lo, hi)
+        box(b, [-w * .28, lo - .8, z + .5], [round(w * .56, 1), 2.6, 9], 'belly')
+        roof(b, z + .5, 7.5, w - 2, hi + 1.6, 30); ridge(b, z + 3, hi + 1.6, 4.5 - i * .4, 2)
     # Head: a blunt ram. One heavy brow slab shades the eyes, and the lower jaw carries tusks.
     box('head', [-6, 27, -58], [12, 8, 11], 'rock')
     box('head', [-4.5, 27.4, -64], [9, 5.4, 7], 'plate')
@@ -97,29 +128,40 @@ def model():
     pair('{side}horn', [9.5, 34.6, -57], [3.8, 3.8, 8], 'horn', [0, 0, 0])
     pair('{side}horn', [9.6, 35.4, -61.5], [2.8, 2.8, 5.5], 'horn', [-14, 12, 0])
     pair('{side}horn', [9.3, 36.6, -65], [1.6, 1.6, 4.5], 'horntip', [-22, 18, 0])
-    # Tail ending in a cracked boulder.
-    for i, (z, w, y, h, l) in enumerate([(14, 15, 15.5, 11, 13), (26, 12, 16.5, 9, 12), (37, 9, 17.3, 7.5, 12), (48, 7, 17.8, 6, 9)], 1):
+    # Tail: tapers all the way, then ends in a cracked, thorned boulder.
+    for i, (z, w, lo, hi, l) in enumerate(((13, 14.5, 15, 27, 14), (25, 11, 16.5, 26, 13), (36, 8, 17.5, 24.5, 13), (47, 6, 18, 23, 10)), 1):
         b = f'tail{i}'
-        box(b, [-w / 2, y, z], [w, h, l], 'rock')
-        box(b, [-w / 2 + 2, y - .8, z + .5], [w - 4, 2, l - 2], 'belly')
+        round_part(b, z, l, w, lo, hi)
+        box(b, [-w * .28, lo - .6, z + .5], [round(w * .56, 1), 2, l - 2], 'belly')
         for zz in ((z + .5, z + 6.5) if i < 4 else (z + .5,)):
-            box(b, [-w / 2 - 1, y + h - 2.5, zz], [w + 2, 4, 7], 'plate', [10, 0, 0])
-    box('tail4', [-6.5, 15, 56], [13, 10, 11], 'plate', crack=('up', 'east', 'west', 'south'))
-    box('tail4', [-4, 23, 58], [8, 4, 7], 'plate', [0, 12, 0])
-    pair('tail4', [5, 17, 58], [4.5, 6, 7], 'plate', [0, -10, 0], crack=('east',))
-    box('tail4', [-3.5, 17.5, 65.5], [7, 6, 3.5], 'plate')
-    # Pillar legs with wide feet and molten claws.
-    for limb, x, z, w, top, d in (('front', 10.5, -17, 8, 21, 9), ('back', 10, 9, 9, 22, 11)):
-        leg, foot = '{side}' + limb + 'leg', '{side}' + limb + 'foot'
-        pair(leg, [x - w / 2, 7.5, z - d / 2], [w, top - 7.5, d], 'rock')
-        if limb == 'back': pair(leg, [x + 1.5, 11, z - 6.5], [5, 12, 13], 'plate', [0, 0, 7], crack=('east',))
-        else: pair(leg, [x + 1, 10, z - 5], [4.5, 9, 10], 'plate', [0, 0, 4])
-        pair(foot, [x - w / 2 + .4, 2, z - d / 2 + .6], [w - .8, 8, d - 1.2], 'rock')
-        pair(foot, [x - w / 2 - .5, 5.5, z - d / 2 - 1.2], [w + 1, 6, 3.5], 'plate', [-8, 0, 0], crack=('north',))
-        pair(foot, [x - w / 2 - 1, 0, z - d / 2 - 2], [w + 2, 4, d + 2], 'plate')
-        for j in (-1, 0, 1):
-            pair(foot, [x + j * (w / 2 - .4) - 1.1, .1, z - d / 2 - 4], [2.2, 2.4, 3], 'claw')
-            pair(foot, [x + j * (w / 2 - .4) - .6, 0, z - d / 2 - 6], [1.2, 1.4, 2.5], 'horntip')
+            roof(b, zz, 7, w - 1.5, hi + 1.4, 31); ridge(b, zz + 2.5, hi + 1.4, 4.4 - i * .5, 2)
+    box('tail4', [-4.5, 14.5, 56], [9, 12, 10], 'plate', crack=('up',))
+    box('tail4', [-6.5, 16.5, 57], [13, 8, 8], 'plate', crack=('east', 'west'))
+    box('tail4', [-4, 16.8, 64.5], [8, 7.4, 3.5], 'plate', crack=('south',))
+    pair('tail4', [5.5, 19, 58.5], [4, 2.6, 2.6], 'horn', [0, -24, -10]); pair('tail4', [2.4, 25, 60], [2.4, 4, 2.4], 'horn', [20, 0, 20])
+    pair('tail4', [2.6, 19, 66.5], [2.2, 2.2, 3.6], 'horn', [0, 24, 0])
+    # Legs bend at every joint: elbow back and wrist forward in front; knee forward and hock back behind.
+    fl, ff, bl, bf = ('{side}' + n for n in ('frontleg', 'frontfoot', 'backleg', 'backfoot'))
+    limb(fl, 10, (24, -17.5), (12.5, -11.5), 7, 9.5, 'rock', 2)
+    limb(fl, 10, (23, -17.5), (14, -12.8), 4, 8, 'plate', 0, out=2.4, tilt=3)
+    pair(fl, [8.5, 11.5, -9.5], [3, 3, 4.5], 'stub', [-24, 0, 0])
+    limb(ff, 10, (13, -11.8), (3.4, -17), 5.6, 6.4, 'rock', 2)
+    limb(ff, 10, (12, -13.6), (4.5, -18.4), 6.6, 3.2, 'plate', 0, crack=('north',))
+    limb(bl, 9.5, (22.5, 9.5), (12.5, 4.5), 8, 12, 'rock', 3)
+    limb(bl, 9.5, (22, 9.5), (14.5, 5.6), 4.4, 10, 'plate', 2, crack=('east',), out=3, tilt=4)
+    limb(bl, 9.5, (13, 5), (7.8, 13.6), 6, 6.6, 'rock', 2.5)
+    pair(bl, [6.4, 10.5, -.4], [6.2, 5, 3.4], 'plate', [-18, 0, 0])
+    limb(bf, 9.5, (8.6, 13.8), (2.6, 9.5), 4.8, 5, 'rock', 2.5)
+    pair(bf, [8, 8, 14.5], [3, 3, 3.5], 'stub', [-20, 0, 0])
+    for foot, x, z in ((ff, 10, -18), (bf, 9.5, 8.5)):
+        pair(foot, [x - 3.4, .6, z - 2], [6.8, 3.4, 6.5], 'rock')
+        for j in (-1, 0, 1):                # splayed toes, each with a knuckle and a hooked claw
+            tx, turn = x + j * 2.7, -j * 16
+            fwd = z - (4.6 if j else 5.6)
+            pair(foot, [tx - 1.4, 0, fwd], [2.8, 2.8, 5.4], 'plate', [0, turn, 0], [tx, 0, z])
+            pair(foot, [tx - .9, .3, fwd - 2.2], [1.8, 1.9, 2.8], 'claw', [0, turn, 0], [tx, 0, z])
+            pair(foot, [tx - .5, 0, fwd - 3.8], [1, 1.2, 2.2], 'horntip', [0, turn, 0], [tx, 0, z])
+        pair(foot, [x - .8, .4, z + 4], [1.6, 1.8, 2.6], 'horn')
     # Wings: a thick arm, three finger bones, and one flat membrane per joint.
     def rail(b, x1, z1, x2, z2, w, h, mat, y):
         ln = math.hypot(x2 - x1, z2 - z1)
