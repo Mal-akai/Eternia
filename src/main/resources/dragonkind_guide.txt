@@ -1,5 +1,5 @@
 First sight|If the birds go quiet, look up. A dragon can mark one hunter, pass over the rest and come back for the same face. Watch its head. When the jaws part, move across its aim.
-Finding dragons|Wild younglings currently gather in surface wilderness. The ordinary spawn pool contains Fire, Ice, Air, Earth, Light and Darkness; Water, Lightning, Thunder, Acid, Psychic and Poison appear with the expanded affinity option. The intended realm-specific habitats are not yet fully active.
+Finding dragons|A wild dragon is a rare sight. Listen for the roar: it tells you which way. Each kind keeps to its own home, and those far from where the world began are older. The last page lists where to look.
 Age and appetite|Wyrmling, Youngling, Prime, Elder and Titan are physical ages, not fixed Tao capacities. Time and feeding advance growth; a feeding dragon may recover health. Size alone does not tell you the strength of its soul.
 Dens and eggs|Look for a round opening in the hillside. Three heaps of treasure flank the nest. Strike an egg to hatch it, but leave a clear path back to the entrance.
 The hunt|Stay spread out. A dragon can sweep its tail, lift prey and drop it. Close ranks only to rescue a friend. When the ground starts to glow, get out of the marked area.
@@ -27,3 +27,5 @@ Last advice|An ally in the air can see the hunter behind you. Agree on a rally p
 Launch Thrust|Stand still on solid ground and hold Ctrl for two seconds. The wings flare and launch you about 100 blocks. Look for open sky. Tap jump as you fall to glide.
 Awakening|Wear wings. Crouch on solid ground and look up at least 45 degrees. Hold for 1.2 seconds.\n\nThe seal strikes twice. Release crouch to reset. All wings share a 16 second wait.
 Builds|Every dragon has a build. Tanks are fat and shrug off blows. Blitzers are thin and quick but easy to hurt. Reavers hit hardest. Powerhouses tower over the rest. One dragon in ten is one.
+Where they live|Fire: badlands, desert, the Nether\nIce: snow and glaciers\nEarth: old forest\nAir: windswept hills\nLight: high peaks, the End\nDarkness: over the deep dark, the End\nWater: open sea\nPoison: jungle\nAcid: swamp\nPsychic: over crystal caves\nLightning: plains, in rain\nThunder: hills and coasts, in rain
+Lairs|A Prime or older dragon is strongest at home. When you fight it there, the den fights too, every six seconds. Read the warning above your hotbar and do what it says. Lure the dragon out and the den falls quiet.

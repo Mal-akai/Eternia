@@ -21,6 +21,7 @@ public final class Dragonkind {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Arsenal::strike);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Arsenal::awaken);
         Engine.register(bus);
+        Lair.register();
         bus.addListener(WingFlap::register);
         bus.addListener(this::common);
         bus.addListener(this::attributes);

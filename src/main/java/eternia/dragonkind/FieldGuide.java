@@ -28,7 +28,7 @@ final class FieldGuide {
             .append(link("The hunt",2)).append("\n").append(link("Dens and eggs",5)).append("\n")
             .append(link("Crafting wings",9)).append("\n").append(link("First flight",11)).append("\n")
             .append(link("Earthfall",12)).append("\n").append(link("Affinities",14)).append("\n")
-            .append(link("Tao matchups",26)).append("\n").append(link("Last advice",27)).append("\n").append(link("Launch Thrust",28)).append("\n").append(link("Awakening",29)).append("\n").append(link("Builds",30));
+            .append(link("Tao matchups",26)).append("\n").append(link("Last advice",27)).append("\n").append(link("Launch Thrust",28)).append("\n").append(link("Awakening",29)).append("\n").append(link("Builds",30)).append("\n").append(link("Homes",31)).append("\n").append(link("Lairs",32));
         pages.add(Filterable.passThrough(first));
         try(var in=new BufferedReader(new InputStreamReader(FieldGuide.class.getResourceAsStream("/dragonkind_guide.txt"),StandardCharsets.UTF_8))){
             for(String line;(line=in.readLine())!=null;){

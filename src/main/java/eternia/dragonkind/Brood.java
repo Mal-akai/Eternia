@@ -14,6 +14,8 @@ final class Brood {
     Block cargo;
     CompoundTag recoveredEgg;
     int clutch,meals,feedDelay,rest,laid,build,scan,goalTime,oreTime,deposit;
+    /** Seconds spent looking for a den site; starts over after a reload. */
+    int looked;
     String task="roam";
     void init(InfernoDragon d){
         if(!known){female=d.getRandom().nextBoolean();known=true;}

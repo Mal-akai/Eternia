@@ -32,6 +32,7 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
  *   damage, and slows them.</li>
  *   </ul></li>
  * </ul>
+ * Dragons in their den get a fourth of each, and lair actions on top ({@code eternia.dragonkind.Lair}).
  * PROVISIONAL BALANCE: buffet damage and radii are first playtest values.
  */
 public final class Legendary {
@@ -51,12 +52,15 @@ public final class Legendary {
         return false;
     }
 
+    /** A dragon fighting in its own den gets one more of each, as in the SRD. */
+    static int home(LivingEntity e) { return e instanceof eternia.dragonkind.InfernoDragon d && d.inLair() ? 1 : 0; }
+
     static long dawn(LivingEntity e) { return e.level().getGameTime() / 24000L; }
 
     /** Legendary Resistance uses left today. */
     public static int resistances(LivingEntity e) {
         var d = e.getPersistentData();
-        if (d.getLongOr("eternia_lr_day", -1) != dawn(e)) return RESISTANCES;
+        if (d.getLongOr("eternia_lr_day", -1) != dawn(e)) return RESISTANCES + home(e);
         return d.getIntOr("eternia_lr_left", RESISTANCES);
     }
 
@@ -106,7 +110,7 @@ public final class Legendary {
         var d = t.getPersistentData();
         long now = w.getGameTime();
         long roundStart = d.getLongOr("eternia_la_round", Long.MIN_VALUE);
-        int left = now - roundStart >= ROUND ? ACTIONS : d.getIntOr("eternia_la_left", ACTIONS);
+        int left = now - roundStart >= ROUND ? ACTIONS + home(t) : d.getIntOr("eternia_la_left", ACTIONS);
         if (now - roundStart >= ROUND) d.putLong("eternia_la_round", now);
         if (!force && now - d.getLongOr("eternia_la_last", Long.MIN_VALUE) < GAP) return "";
         if (left <= 0) return "";
