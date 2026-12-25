@@ -34,9 +34,9 @@ class Canvas:
             if c != ".":
                 self.cells[x + i, y] = c, d
 
-    def haft(self, top, bottom, band, bands=()):
+    def haft(self, top, bottom, band, bands=(), bend=lambda y: 0):
         for y in range(top, bottom):
-            self.row(y, *((band, "444") if y in bands else ("yxw", "343") if y % 3 else ("xww", "333")))
+            self.row(y, *((band, "444") if y in bands else ("yxw", "343") if y % 3 else ("xww", "333")), bend(y) - 1)
 
     def arc(self, ox, oy, radius, start, end, width, colours, bright_inside=True):
         """A curved blade, `start` to `end` in degrees left of straight up, narrowing from `width` to a point."""
@@ -174,16 +174,16 @@ def greatsword():
 
 
 def dagger():
+    """Straight and double-edged, wide at the guard and narrowing to a needle point, with a dark groove."""
     k = Canvas()
-    for y in range(20):
-        lean = -round(3 * (1 - y / 19) ** 2)         # a fang: the tip curves towards the cutting edge
-        half = 0 if y < 3 else 1
-        k.row(y, "5" if not half else ("5" if y < 13 else "4") + ("4" if y < 7 else "3" if y < 13 else "2") + ("3" if y < 13 else "2"), "2" if not half else "121", lean - half)
-    for y, art, depth in ((20, "nonnm", "44444"), (21, "on3mm", "44544"), (22, "nnm", "444")):
+    for y in range(21):
+        half = 0 if y < 3 else 1 if y < 10 else 2
+        k.row(y, {0: "5", 1: "543" if y < 7 else "533", 2: "54" + ("2" if y < 16 else "1") + "32"}[half], {0: "2", 1: "121", 2: "12121"}[half])
+    for y, art, depth in ((20, "n.nom.m", "4.444.4"), (21, "onn3nmm", "4445444"), (22, "nnm", "444")):
         k.row(y, art, depth)
-    k.haft(23, 31, "onm")
-    for y, art, depth in ((31, "onnm.", "4444."), (32, "nom", "555"), (33, "n", "4")):
-        k.row(y, art.strip("."), depth.strip("."), -1 if y == 31 else None)
+    k.haft(23, 31, "onm", (27,))
+    for y, art, depth in ((31, "onnnm", "44444"), (32, "n3m", "565"), (33, "n", "4")):
+        k.row(y, art, depth)
     return *k.rows(), 27
 
 
@@ -226,11 +226,19 @@ def axe():
 
 def scythe():
     k = Canvas()
-    k.haft(5, 60, "kji", (16, 34, 35))
+    def bend(y):                             # an S-curve that crosses the blade's line at the head and at the main grip
+        return -round(3.6 * math.sin(math.pi * (y - 42) / 32)) if y > 10 else 0
+
+    k.haft(5, 60, "kji", (16, 26, 29), bend)
+    # The second hand grip: a short peg on the back of the bow, held in an iron collar.
+    for i in range(8):
+        x, y = 5 + i, 28 - i // 3
+        for j, (c, d) in enumerate((("k", "4"), ("j", "4"), ("i", "4")) if i in (0, 7) else (("y", "3"), ("x", "4"), ("w", "3"))):
+            k.cells[x, y - 1 + j] = c, d
     k.arc(-5, 31, 25, -14, 60, 6, "ecb")
     for y, art, depth in ((2, "k", "3"), (3, "kj", "44"), (4, "kjji", "4444"), (5, "kjjji", "45554"), (6, "kj3ji", "45654"), (7, "j343i", "45654"), (8, "kj2ji", "45654"),
                           (9, "jjiii", "45554"), (10, "jji", "444"), (60, "kji", "444"), (61, "j", "4")):
-        k.row(y, art, depth, -1 if y in (2, 3) else -2 if y == 4 else None)
+        k.row(y, art, depth, -1 if y in (2, 3) else -2 if y == 4 else bend(y) - len(art) // 2)
     return *k.rows(), 42
 
 
@@ -247,13 +255,13 @@ def sickle():
 
 def pickaxe():
     k = Canvas()
-    k.haft(3, 42, "kji", (17, 18, 30))
+    k.haft(3, 34, "kji", (15, 16, 25))
     k.arc(0, 25, 20, 4, 52, 4.5, "bce")
     k.arc(0, 25, 20, -4, -52, 4.5, "abd")
     for y, art, depth in ((1, "kji", "444"), (2, "kkjji", "44444"), (3, "kkjjiii", "4555554"), (4, "kkj3jii", "4556554"), (5, "kj343ii", "4566654"), (6, "kjj2iii", "4556554"),
-                          (7, "jjjii", "45554"), (8, "jji", "444"), (42, "kjjji", "44544"), (43, "kji", "444"), (44, "j", "4")):
+                          (7, "jjjii", "45554"), (8, "jji", "444"), (34, "kjjji", "44544"), (35, "kji", "444"), (36, "j", "4")):
         k.row(y, art, depth)
-    return *k.rows(), 34
+    return *k.rows(), 28
 
 
 def icon_haft(along, side, brass=False, band=(), start=0):
@@ -282,10 +290,10 @@ def icon_greatsword(a, s):
 
 
 def icon_dagger(a, s):
-    if 13 <= a <= 25:
-        c = -round(2 * ((a - 13) / 12) ** 2)
-        return {-1: "5", 0: "4" if a > 19 else "3", 1: "2"}.get(s - c, ".") if a < 24 or s == c - 1 or s == c else "."
-    if a in (11, 12) and abs(s) <= 3:
+    m = abs(s)
+    if 13 <= a <= 26 and m <= (0 if a > 24 else 1 if a > 18 else 2):
+        return {-2: "5", -1: "5" if a > 18 else "4", 0: "3" if a > 18 else "1", 1: "2" if a > 18 else "3", 2: "2"}[s] if a < 25 else "5"
+    if a in (11, 12) and m <= 3 or a == 13 and m == 4:
         return "3" if s == 0 and a == 12 else "o" if s < -1 else "n" if s < 2 else "m"
     return icon_haft(a, s, True, start=4) if a < 11 else "."
 
@@ -317,7 +325,10 @@ def icon_scythe(a, s):
     c = icon_arc(a, s, 14, -1, 11, -12, 100, 4.6, "ecb")
     if 22 <= a <= 27 and abs(s) <= 2:
         return "3" if a in (24, 25) and s in (0, -1) else "k" if s < 0 else "j" if s == 0 else "i"
-    return c if c != "." else icon_haft(a, s, band=(12, 13)) if a < 22 else "."
+    if a in (15, 16) and 3 <= s <= 6:
+        return "j" if s == 6 else "y" if a == 16 else "w"
+    bend = round(1.6 * math.sin(math.pi * (a - 8) / 15))
+    return c if c != "." else icon_haft(a, s - bend, band=(15, 16)) if a < 22 else "."
 
 
 def icon_sickle(a, s):
