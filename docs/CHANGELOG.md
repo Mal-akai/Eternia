@@ -1,9 +1,11 @@
-# Ice Dragonkind set redrawn
+# Ice, earth, air and darkness Dragonkind sets redrawn
 
-Author: Claude. Colours not yet approved by GOD/Noxys.
+Author: Claude. Ice was liked by GOD/Noxys (25 Dec 2026); earth, air and darkness are waiting for their look.
 
-- **All nine ice weapons and three armour weights** in the new style: pale ice blades with teal grips, a crown of ice on the normal helmet and a ridge of ice on the heavy one.
-- **Two-handed holds** for the ice scythe, greatsword and spear.
+- **All nine weapons and three armour weights of each element** in the new style, so every Dragonkind set now has it.
+- **Each element has its own helmets:** ice a crown and a ridge of ice, earth antlers and ram's horns, air swept feathers, darkness four horns and a broken crown of bone.
+- **Colours follow the redesigned dragons:** mossy bark for earth, teal and pearl for air, violet, black and old bone for darkness.
+- **Two-handed holds** for every scythe, greatsword and spear.
 
 # Fire and light Dragonkind sets redrawn, and big weapons held in both hands
 

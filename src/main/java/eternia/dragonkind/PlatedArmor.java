@@ -75,7 +75,7 @@ public final class PlatedArmor extends Model<HumanoidRenderState> {
                 for (int side = -1; side <= 1; side += 2) {
                     head.addOrReplaceChild(side < 0 ? "cheek_right" : "cheek_left", CubeListBuilder.create().texOffs(26, 32).mirror(side > 0).addBox(-.5f, 0, -3, 1, 4, 8),
                         PartPose.offsetAndRotation(side * 5, -3, 0, 0, 0, side * -.45f));
-                    if (element.equals("light") || element.equals("glacial")) continue;
+                    if (!element.equals("inferno")) continue;
                     var crest = head.addOrReplaceChild(side < 0 ? "crest_right" : "crest_left", CubeListBuilder.create().texOffs(44, 32).addBox(-.5f, -3, -.5f, 1, 4, 1),
                         PartPose.offsetAndRotation(side * 1.5f, -7.5f, -5.6f, 0, 0, side * .95f));
                     crest.addOrReplaceChild("point", CubeListBuilder.create().texOffs(44, 32).addBox(-.5f, -4, -.5f, 1, 4, 1), PartPose.offsetAndRotation(0, -2.6f, 0, 0, 0, side * -.75f));
@@ -96,6 +96,26 @@ public final class PlatedArmor extends Model<HumanoidRenderState> {
                             .texOffs(44, 32).addBox(-.5f, -6 - grow * 2, -.5f, 1, 4, 1, new CubeDeformation(-.05f, 0, .05f)), PartPose.offsetAndRotation(0, -8.8f, -4 + i * 2.8f, -.15f - i * .22f, 0, 0));
                     }
                 }
+                if (element.equals("earth"))    // ram's horns, curling back and down to the cheek
+                    for (int side = -1; side <= 1; side += 2) {
+                        var at = head;
+                        for (int i = 0; i < 7; i++)
+                            at = at.addOrReplaceChild((side < 0 ? "ram_right" : "ram_left") + i, CubeListBuilder.create().texOffs(44, 32).addBox(-.5f, -3, -.5f, 1, 4, 1, new CubeDeformation(.7f - i * .12f, 0, .7f - i * .12f)),
+                                i == 0 ? PartPose.offsetAndRotation(side * 5.2f, -7.4f, -2.5f, -.55f, 0, side * .55f) : PartPose.offsetAndRotation(0, -2.5f, 0, -.78f, 0, side * .16f));
+                    }
+                if (element.equals("tempest"))    // two fans of long feathers, swept back
+                    for (int side = -1; side <= 1; side += 2)
+                        for (int i = 0; i < 4; i++)
+                            head.addOrReplaceChild((side < 0 ? "fan_right" : "fan_left") + i, CubeListBuilder.create()
+                                .texOffs(44, 32).addBox(-.5f, -4, -.5f, 1, 4, 1, new CubeDeformation(-.1f, .4f, .45f))
+                                .texOffs(44, 32).addBox(-.5f, -7.4f - i * .3f, -.5f, 1, 4, 1, new CubeDeformation(-.2f, .3f + i * .3f, .15f)),
+                                PartPose.offsetAndRotation(side * 5.4f, -5.2f - i * .9f, -3 + i * .4f, -1.6f + i * .36f, 0, side * .32f));
+                if (element.equals("withered"))    // a crown of old bone, uneven like something broken
+                    for (int i = 0; i < 10; i++) {
+                        float grow = new float[] {1.6f, -.3f, .6f, .1f, 1, -.6f, .5f, -.4f, .8f, 0}[i];
+                        head.addOrReplaceChild("turn" + i, CubeListBuilder.create(), PartPose.offsetAndRotation(0, -8.4f, 0, 0, (float) Math.toRadians(i * 36), 0))
+                            .addOrReplaceChild("bone", CubeListBuilder.create().texOffs(44, 32).addBox(-.5f, -4 - grow, -.5f, 1, 4, 1, new CubeDeformation(.12f, grow, .12f)), PartPose.offsetAndRotation(0, 0, -4.9f, .18f, 0, 0));
+                    }
                 head.addOrReplaceChild("boss", CubeListBuilder.create().texOffs(48, 32).addBox(-1.5f, -1.5f, -.5f, 3, 3, 1), PartPose.offset(0, -7.2f, -5.5f));
             }
             case CHEST -> {

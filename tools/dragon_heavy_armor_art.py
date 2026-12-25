@@ -136,10 +136,13 @@ ICONS = {
     "leggings": "........ ..eddcdc ..cbcbbE ..3442CF ..4543.. ..2332.. ..dcdb.. ..4543.. ..DEDC.. ..EFEC.. ..CDCB.. ..3432.. ..dcbc.. ..3431.. ..2321.. ........",
     "boots": "........ ........ ........ ..DEDC.. ..4543.. ..2332.. ..dcdb.. ..4543.. ..2332.. .34543.. .23432.. DEDCCBB. ........ ........ ........ ........",
 }
-# Helmets with something else than horns: a plume and sun rays, a ridge of ice.
+# Helmets with something else than horns: a plume and sun rays, a ridge of ice, ram's horns, swept feathers, a crown of bone.
 HELMETS = {element: " ".join(top.split() + ICONS["helmet"].split()[5:]) for element, top in {
     "light": ".......F ...E...F ....E..E .....DCE ....33DF",
     "glacial": ".......F .....E.F ...E.DDE ...D.CDE ....33DF",
+    "earth": "........ .DEE.... DE.DE... E..DC.CE ED.DC3DF",
+    "tempest": "F....... EF...... .EEF.... E.DEE.CE .EDDC3DF",
+    "withered": ".....F.F ...F.E.E ...E.EDE ...DEDCE ...DC3DF",
 }.items()}
 SHADE = {c: chr(ord(c) - 1) for c in "12345bcdefBCDEF"}
 

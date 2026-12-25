@@ -2,6 +2,9 @@
   "values": [
     "eternia_dragonkind:inferno_scythe",
     "eternia_dragonkind:light_scythe",
-    "eternia_dragonkind:glacial_scythe"
+    "eternia_dragonkind:glacial_scythe",
+    "eternia_dragonkind:earth_scythe",
+    "eternia_dragonkind:tempest_scythe",
+    "eternia_dragonkind:withered_scythe"
   ]
 }

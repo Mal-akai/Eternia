@@ -12,7 +12,7 @@ Stacked on Claude's #22. Preserve existing registered IDs, GUI item-model payloa
 
 - Creative inventory filter now also exposes registered armory and talismans. First compile found missing Equippable import; corrected to net.minecraft.world.item.equipment.Equippable. Latest CI must pass before review.
 
-## Layered style (fire, light and ice so far)
+## Layered style (all six elements)
 
 - `tools/dragon_themes.py` has the colours of each element. `dragon_weapons.py`, `dragon_armor_art.py`, `dragon_light_armor_art.py` and `dragon_heavy_armor_art.py` draw every element listed there.
 - To add an element: add its colours, add it to `BoneSpikes.ELEMENTS` and to the `two_handed` item tags, then run the four scripts.
