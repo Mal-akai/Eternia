@@ -19,7 +19,7 @@ final class ArtShots {
             case 0 -> { mc.gui.setScreen(null); op(mc, "gamemode creative"); op(mc, "time set noon"); op(mc, "execute in minecraft:overworld run tp @s 0 200 0 0 12"); }
             case 1 -> op(mc, "fill -9 199 -6 9 199 12 minecraft:smooth_stone");
             case 2 -> { mc.player.getAbilities().flying = false; mc.player.onUpdateAbilities(); op(mc, "tp @s 0 200 0.5 0 14"); op(mc, "clear @s"); mc.gui.hud.toggle(); }
-            case 3 -> { suit(mc, 1.4, 200, "eternia_dragonkind:inferno", "eternia_dragonkind:inferno_longsword"); suit(mc, 0, 150, "eternia_dragonkind:inferno", "eternia_dragonkind:inferno_shortsword"); suit(mc, -1.4, 160, "minecraft:diamond", "minecraft:diamond_sword"); }
+            case 3 -> { suit(mc, 1.4, 200, "eternia_dragonkind:inferno_heavy", "eternia_dragonkind:inferno_greatsword"); suit(mc, 0, 150, "eternia_dragonkind:inferno_heavy", "eternia_dragonkind:inferno_longsword"); suit(mc, -1.4, 160, "eternia_dragonkind:inferno", "eternia_dragonkind:inferno_shortsword"); }
             case 8 -> shot("front");
             case 9 -> op(mc, "tp @s 0 200 5.6 180 14");
             case 11 -> shot("back");

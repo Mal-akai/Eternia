@@ -1,0 +1,112 @@
+package eternia.dragonkind;
+
+import java.util.Map;
+import java.util.WeakHashMap;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.Model;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+
+/**
+ * Heavy dragon armour as separate layered plates: hanging shoulder guards, a plated skirt, and a crested helmet with a
+ * brim and a flared neck guard. It replaces the ordinary armour boxes, because its sheet is 64x64: the top half keeps
+ * the vanilla layout and the bottom half holds the plates. The layout is shared with tools/dragon_heavy_armor_art.py:
+ * change both together. Poses are copied from the armour model it stands in for.
+ */
+@EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
+public final class PlatedArmor extends Model<HumanoidRenderState> {
+    @SubscribeEvent public static void register(RegisterClientExtensionsEvent event) {
+        for (var piece : Map.of("helmet", EquipmentSlot.HEAD, "chestplate", EquipmentSlot.CHEST, "boots", EquipmentSlot.FEET).entrySet()) {
+            var slot = piece.getValue();
+            var made = new WeakHashMap<Model<?>, PlatedArmor>();
+            event.registerItem(new IClientItemExtensions() {
+                @Override public Model getGenericArmorModel(ItemStack stack, EquipmentClientInfo.LayerType type, Model original) {
+                    return type == EquipmentClientInfo.LayerType.HUMANOID && original instanceof HumanoidModel<?> worn
+                        ? made.computeIfAbsent(worn, key -> new PlatedArmor(worn, shape(slot).bakeRoot())) : original;
+                }
+            }, BuiltInRegistries.ITEM.getValue(Kit.key("inferno_heavy_" + piece.getKey())));
+        }
+    }
+
+    private final java.lang.ref.WeakReference<HumanoidModel<?>> stand;
+
+    private PlatedArmor(HumanoidModel<?> stand, ModelPart root) {
+        super(root, stand.renderType());
+        this.stand = new java.lang.ref.WeakReference<>(stand);
+    }
+
+    private static PartDefinition part(PartDefinition root, String name, CubeListBuilder cubes) {
+        return root.addOrReplaceChild(name, cubes, PartPose.ZERO);
+    }
+
+    private static LayerDefinition shape(EquipmentSlot slot) {
+        var mesh = new MeshDefinition();
+        var root = mesh.getRoot();
+        var shell = new CubeDeformation(1);
+        switch (slot) {
+            case HEAD -> {
+                var head = part(root, "head", CubeListBuilder.create().texOffs(0, 0).addBox(-4, -8, -4, 8, 8, 8, shell));
+                head.addOrReplaceChild("brim", CubeListBuilder.create().texOffs(0, 37).addBox(-5.5f, -.5f, -2, 11, 1, 3), PartPose.offsetAndRotation(0, -5.6f, -5, .35f, 0, 0));
+                head.addOrReplaceChild("neck", CubeListBuilder.create().texOffs(0, 32).addBox(-6, 0, -.5f, 12, 4, 1), PartPose.offsetAndRotation(0, -3, 5, .45f, 0, 0));
+                for (int side = -1; side <= 1; side += 2) {
+                    head.addOrReplaceChild(side < 0 ? "cheek_right" : "cheek_left", CubeListBuilder.create().texOffs(26, 32).mirror(side > 0).addBox(-.5f, 0, -3, 1, 4, 8),
+                        PartPose.offsetAndRotation(side * 5, -3, 0, 0, 0, side * -.45f));
+                    var crest = head.addOrReplaceChild(side < 0 ? "crest_right" : "crest_left", CubeListBuilder.create().texOffs(44, 32).addBox(-.5f, -3, -.5f, 1, 4, 1),
+                        PartPose.offsetAndRotation(side * 1.5f, -7.5f, -5.6f, 0, 0, side * .95f));
+                    crest.addOrReplaceChild("point", CubeListBuilder.create().texOffs(44, 32).addBox(-.5f, -4, -.5f, 1, 4, 1), PartPose.offsetAndRotation(0, -2.6f, 0, 0, 0, side * -.75f));
+                }
+                head.addOrReplaceChild("boss", CubeListBuilder.create().texOffs(48, 32).addBox(-1.5f, -1.5f, -.5f, 3, 3, 1), PartPose.offset(0, -7.2f, -5.5f));
+            }
+            case CHEST -> {
+                var body = part(root, "body", CubeListBuilder.create().texOffs(16, 16).addBox(-4, 0, -2, 8, 12, 4, shell));
+                for (int end = -1; end <= 1; end += 2)
+                    body.addOrReplaceChild(end < 0 ? "skirt_front" : "skirt_back", CubeListBuilder.create().texOffs(14, 44).addBox(-4, 0, -.5f, 8, 6, 1),
+                        PartPose.offsetAndRotation(0, 11, end * 3, end * .22f, 0, 0));
+                for (int side = -1; side <= 1; side += 2) {
+                    body.addOrReplaceChild(side < 0 ? "skirt_right" : "skirt_left", CubeListBuilder.create().texOffs(32, 44).mirror(side > 0).addBox(-.5f, 0, -2.5f, 1, 6, 5),
+                        PartPose.offsetAndRotation(side * 5, 11, 0, 0, 0, side * -.22f));
+                    var arm = part(root, side < 0 ? "right_arm" : "left_arm", CubeListBuilder.create().texOffs(40, 16).mirror(side > 0).addBox(side < 0 ? -3 : -1, -2, -2, 4, 12, 4, shell));
+                    arm.addOrReplaceChild("guard", CubeListBuilder.create().texOffs(0, 44).mirror(side > 0).addBox(-.5f, 0, -3, 1, 8, 6),
+                        PartPose.offsetAndRotation(side * 4, -3.6f, 0, 0, 0, side * -.3f));
+                }
+            }
+            default -> {
+                for (int side = -1; side <= 1; side += 2)
+                    part(root, side < 0 ? "right_leg" : "left_leg", CubeListBuilder.create().texOffs(0, 16).mirror(side > 0).addBox(-2, 0, -2, 4, 12, 4, new CubeDeformation(.9f)));
+            }
+        }
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    private void follow(String name, ModelPart part) {
+        if (root().hasChild(name)) root().getChild(name).loadPose(part.storePose());
+    }
+
+    @SuppressWarnings("unchecked")
+    @Override public void setupAnim(HumanoidRenderState state) {
+        var worn = (HumanoidModel<HumanoidRenderState>) stand.get();
+        if (worn == null) return;
+        worn.setupAnim(state);
+        follow("head", worn.head);
+        follow("body", worn.body);
+        follow("right_arm", worn.rightArm);
+        follow("left_arm", worn.leftArm);
+        follow("right_leg", worn.rightLeg);
+        follow("left_leg", worn.leftLeg);
+    }
+}
