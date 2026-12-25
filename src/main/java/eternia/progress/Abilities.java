@@ -178,6 +178,9 @@ public final class Abilities {
 
     static { ExtraArts.register(ALL); }
 
+    // Mythic abilities (charges, strain and malfunctions): eternia.mythic.
+    static { eternia.mythic.Mythic.install(ALL); }
+
     /**
      * A Magika bolt: the first foe in sight takes {@code damage} of {@code element} and, if the hit lands, {@code onHit}.
      * A null element means no damage (only the effect). A null onHit means a push instead.
@@ -206,7 +209,7 @@ public final class Abilities {
     }
 
     /** The foe in the player's line of sight within range, or null if there is none or it may not be hurt. */
-    static LivingEntity target(ServerPlayer p, double range) {
+    public static LivingEntity target(ServerPlayer p, double range) {
         LivingEntity t = aimed(p, range);
         if (t == null || p.isAlliedTo(t) || t instanceof net.minecraft.world.entity.decoration.ArmorStand) return null;
         if (t instanceof ServerPlayer other && !p.canHarmPlayer(other)) return null;
@@ -313,7 +316,7 @@ public final class Abilities {
     }
 
     /** Living things near the player that the player may hurt. */
-    static java.util.List<LivingEntity> foes(ServerPlayer p, double radius) {
+    public static java.util.List<LivingEntity> foes(ServerPlayer p, double radius) {
         return level(p).getEntitiesOfClass(LivingEntity.class, new AABB(p.blockPosition()).inflate(radius),
             e -> e != p && e.isAlive() && !e.isSpectator() && !p.isAlliedTo(e) && e.distanceToSqr(p) <= radius * radius
                 && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand)
@@ -321,7 +324,7 @@ public final class Abilities {
     }
 
     /** First living thing along the player's line of sight, stopping at blocks. */
-    static LivingEntity aimed(ServerPlayer p, double range) {
+    public static LivingEntity aimed(ServerPlayer p, double range) {
         Vec3 eye = p.getEyePosition(), end = eye.add(p.getLookAngle().scale(range));
         var block = p.level().clip(new net.minecraft.world.level.ClipContext(eye, end, net.minecraft.world.level.ClipContext.Block.COLLIDER,
             net.minecraft.world.level.ClipContext.Fluid.NONE, p));
@@ -335,13 +338,13 @@ public final class Abilities {
     }
 
     /** A player's movement is decided on their own client, so a server-side velocity change must be sent to them. */
-    static void launch(ServerPlayer p) {
+    public static void launch(ServerPlayer p) {
         p.needsSync = true;
         p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));
     }
 
     /** Pushes {@code e} away from {@code from}, respecting knockback resistance. */
-    static void push(LivingEntity e, Vec3 from, double strength, double lift) {
+    public static void push(LivingEntity e, Vec3 from, double strength, double lift) {
         strength *= 1 - e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
         if (strength <= 0) return;
         Vec3 d = e.position().subtract(from).multiply(1, 0, 1);

@@ -158,6 +158,8 @@ public final class Smoke {
             for (int i = 0; i < practised.size(); i++) run(server, "execute as " + who + " run skilltree mastery " + practised.get(i) + (i == 0 ? " 100" : " 52"));
             LOG.info("Eternia smoke: {}", eternia.progress.Packages.test(player));
             LOG.info("Eternia smoke: {}", eternia.progress.Awakened.test(server.overworld(), player.blockPosition()));
+            LOG.info("Eternia smoke: {}", eternia.mythic.MythicTest.test(player));
+            LOG.info("Eternia smoke: {}", eternia.progress.BuildTest.test(player));
             LOG.info("Eternia smoke: soul sanctum {}", eternia.progress.Sanctum.testOpen(player));
             // Legendary playtest powers: Ketsu's Break Strike punch on a fresh dummy, and Mahō's Quantum Rain.
             boolean wasSpectator = player.isSpectator(), wasCreative = player.isCreative();
