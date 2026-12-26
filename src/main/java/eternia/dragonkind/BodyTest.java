@@ -21,6 +21,8 @@ public final class BodyTest {
 
     private static List<String> skeleton(GeoModel m) { return m.bones.stream().map(b -> b.name() + "<" + b.parent()).toList(); }
 
+    private static void resetCooldown(InfernoDragon d) { for (int i = 0; i < 12; i++) d.baseTick(); }
+
     private static boolean exists(String path) { return BodyTest.class.getResource("/assets/eternia/" + path) != null; }
 
     private static InfernoDragon make(ServerLevel w, String species, Body body) {
@@ -74,6 +76,37 @@ public final class BodyTest {
             check(power.getScale() > tank.getScale() && tank.getScale() > reaver.getScale() && reaver.getScale() > blitzer.getScale(), "size order");
             check(power.getBbHeight() > reaver.getBbHeight() && blitzer.getBbWidth() < tank.getBbWidth(), "hitboxes do not follow the build");
 
+            // Health really grows with age, past Minecraft's usual 1,024, and a wound survives growing up and reloading.
+            StringBuilder ages = new StringBuilder();
+            InfernoDragon grow = make(w, "inferno", Body.REAVER);
+            float last = 0;
+            for (int age = 0; age < 5; age++) {
+                var stage = Profiles.live.get("inferno").stages().get(age);
+                grow.configure(Profiles.live.get("inferno"), age);
+                check(grow.getMaxHealth() > last && Math.abs(grow.getMaxHealth() - stage.hp() * grow.life.vigor()) < 1, "age " + age + " has " + grow.getMaxHealth() + " health, not " + stage.hp());
+                last = grow.getMaxHealth();
+                grow.setHealth(last);
+                resetCooldown(grow);
+                // One strong dragon weapon cast to a body part that counts in full.
+                grow.hurtServer(w, w.damageSources().mobAttack(foe), 480f / grow.anatomy().of(Anatomy.zoneOf(grow, grow.modelNamespace(), grow.modelName(), grow.getScale(), w.damageSources().mobAttack(foe))));
+                float dealt = last - grow.getHealth();
+                check(dealt > 0 && dealt < last, "a strong cast did " + dealt + " at age " + age);
+                ages.append(String.format("%.0f health = %.0f casts; ", last, last / dealt));
+            }
+            // A dragon saved while the old limit held: full health then is full health now.
+            var out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, w.registryAccess());
+            grow.setHealth(grow.getMaxHealth());
+            grow.maintainExistence();
+            grow.saveWithoutId(out);
+            CompoundTag capped = out.buildResult();
+            check(capped.getCompoundOrEmpty("Dragonkind").contains("DKHealthFraction"), "health share not saved");
+            capped.putFloat("Health", 1024f);
+            InfernoDragon woken = Dragonkind.INFERNO.get().create(w, EntitySpawnReason.COMMAND);
+            woken.load(TagValueInput.create(ProblemReporter.DISCARDING, w.registryAccess(), capped));
+            woken.setNoAi(true);
+            woken.aiStep();
+            check(woken.getHealth() > last * .99f, "an old full-health dragon woke with " + woken.getHealth() + " of " + woken.getMaxHealth());
+
             for (InfernoDragon d : List.of(tank, blitzer, reaver, power)) check(reload(w, d, false).body() == d.body(), d.body() + " changed after loading");
             InfernoDragon old = reload(w, tank, true);
             old.configure(Profiles.live.get("water"), 2);
@@ -88,7 +121,7 @@ public final class BodyTest {
                 if (Body.inherit(w.getRandom(), Body.POWERHOUSE, Body.POWERHOUSE) == Body.POWERHOUSE) alpha++;
             }
             check(same > 1500 && alpha < 320, "young don't take after their parents");
-            return "dragon builds OK: 60 damage does " + java.util.Arrays.toString(lost) + "; " + Profiles.SPECIES.size() * Body.values().length + " looks; attack/speed/scale " + List.of(tank, blitzer, reaver, power).stream()
+            return "dragon builds OK: 60 damage does " + java.util.Arrays.toString(lost) + "; " + ages + Profiles.SPECIES.size() * Body.values().length + " looks; attack/speed/scale " + List.of(tank, blitzer, reaver, power).stream()
                 .map(d -> String.format("%s %.0f/%.2f/%.2f", d.body().key(), d.getAttributeValue(Attributes.ATTACK_DAMAGE), d.getAttributeValue(Attributes.FLYING_SPEED), d.getScale())).collect(Collectors.joining(", "));
         } catch (Exception ex) {
             return "dragon builds FAILED " + ex;
