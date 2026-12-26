@@ -1,0 +1,266 @@
+{
+  "crest_fire": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "crest_decay": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "crest_frost": {
+    "sounds": [
+      {
+        "name": "minecraft:block.powder_snow.break",
+        "type": "event"
+      }
+    ]
+  },
+  "crest_gust": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.wind_burst",
+        "type": "event"
+      }
+    ]
+  },
+  "crest_radiance": {
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.power_select",
+        "type": "event"
+      }
+    ]
+  },
+  "crest_quake": {
+    "sounds": [
+      {
+        "name": "minecraft:item.mace.smash_ground_heavy",
+        "type": "event"
+      }
+    ]
+  },
+  "crest_water": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.splash.high_speed",
+        "type": "event"
+      }
+    ]
+  },
+  "crest_lightning": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.lightning_bolt.impact",
+        "type": "event"
+      }
+    ]
+  },
+  "crest_thunder": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.lightning_bolt.thunder",
+        "type": "event"
+      }
+    ]
+  },
+  "crest_acid": {
+    "sounds": [
+      {
+        "name": "minecraft:block.lava.extinguish",
+        "type": "event"
+      }
+    ]
+  },
+  "crest_psychic": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.illusioner.mirror_move",
+        "type": "event"
+      }
+    ]
+  },
+  "crest_poison": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.puffer_fish.sting",
+        "type": "event"
+      }
+    ]
+  },
+  "ascend_inferno": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event"
+      }
+    ]
+  },
+  "ascend_glacial": {
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.break",
+        "type": "event"
+      }
+    ]
+  },
+  "ascend_earth": {
+    "sounds": [
+      {
+        "name": "minecraft:item.mace.smash_ground_heavy",
+        "type": "event"
+      }
+    ]
+  },
+  "ascend_tempest": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.wind_charge.wind_burst",
+        "type": "event"
+      }
+    ]
+  },
+  "ascend_light": {
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.activate",
+        "type": "event"
+      }
+    ]
+  },
+  "ascend_withered": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "ascend_water": {
+    "sounds": [
+      {
+        "name": "minecraft:block.conduit.activate",
+        "type": "event"
+      }
+    ]
+  },
+  "ascend_lightning": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.thunder",
+        "type": "event"
+      }
+    ]
+  },
+  "ascend_thunder": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_boom",
+        "type": "event"
+      }
+    ]
+  },
+  "ascend_acid": {
+    "sounds": [
+      {
+        "name": "minecraft:block.lava.extinguish",
+        "type": "event"
+      }
+    ]
+  },
+  "ascend_psychic": {
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.resonate",
+        "type": "event"
+      }
+    ]
+  },
+  "ascend_poison": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_wololo",
+        "type": "event"
+      }
+    ]
+  },
+  "fire": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "frost": {
+    "sounds": [
+      {
+        "name": "minecraft:block.powder_snow.break",
+        "type": "event"
+      }
+    ]
+  },
+  "gust": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.wind_burst",
+        "type": "event"
+      }
+    ]
+  },
+  "decay": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "inhale": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.inhale",
+        "type": "event"
+      }
+    ]
+  },
+  "release": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.ender_dragon.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "grasp": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.attack",
+        "type": "event"
+      }
+    ]
+  },
+  "step": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.step",
+        "type": "event"
+      }
+    ]
+  },
+  "wing": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.ender_dragon.flap",
+        "type": "event"
+      }
+    ]
+  }
+}

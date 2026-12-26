@@ -167,6 +167,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.mythic.MythicTest.test(player)));
             LOG.info("Eternia smoke: {}", eternia.progress.BuildTest.test(player));
             LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.dragonkind.WingDamageTest.test(player)));
+            LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.dragonkind.WingAuraTest.test(player)));
             LOG.info("Eternia smoke: {}", eternia.unique.UniqueTest.test(player));
             LOG.info("Eternia smoke: soul sanctum {}", eternia.progress.Sanctum.testOpen(player));
             // Legendary playtest powers: Ketsu's Break Strike punch on a fresh dummy, and Mahō's Quantum Rain.
