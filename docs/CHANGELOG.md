@@ -69,6 +69,19 @@ Author: Claude. From GOD/Noxys's V0.44 list: psychic wing effects and light wing
 - **Test:** the launch test checks who light heals and leaves alone, and that psychic pushes and slows a foe, spares a cow and sends an arrow back.
 - **Not tested:** how it looks to a second player.
 
+# Mimics
+
+Author: Claude. Asked for by GOD/Noxys (25 Dec 2026). Details: `docs/MIMICS.md`.
+
+- **Three mimics:** the Lockjaw (chest) steals a snack from your pack, the Crackpot (pot) stings and runs, and the Earworm (jukebox) gets a tune stuck in your head.
+- **They hide as the real block,** so they match any resource pack. One unopened loot chest or pot in 20 is a mimic, and wild ones settle near players now and then.
+- **They creep closer when nobody is looking,** and hide again if you get away.
+- **You can catch them out:** lids lift, pots wobble, and sneaking while you stare rolls a d20 Perception check.
+- **Commands:** `/mimic hide <kind>`, `/mimic wild <kind>`, `/mimic find`.
+- **Test:** the server launch test checks hiding, waking, saving, loot, creeping and the Perception roll.
+- **Provisional:** all names, numbers and chances.
+- **Not looked at yet:** the lid, wobble and tune tells on screen, creeping with a real player, and two players together.
+
 # Ice, earth, air and darkness Dragonkind sets redrawn
 
 Author: Claude. Approved by GOD/Noxys (25 Dec 2026).

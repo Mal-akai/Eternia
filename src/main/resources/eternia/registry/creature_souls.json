@@ -90,6 +90,9 @@
     "eternia:treant": 420,
     "eternia:behir": 1200,
     "eternia:purple_worm": 1200,
-    "eternia:roc": 1200
+    "eternia:roc": 1200,
+    "eternia:lockjaw": 160,
+    "eternia:crackpot": 70,
+    "eternia:earworm": 160
   }
 }
