@@ -111,6 +111,33 @@ public final class EvolutionTest {
             check(near(w, area, "minecraft:zombie_villager").stream().anyMatch(m -> Evolution.describe(m).equals("once a vindicator")), "a vindicator did not rise");
             w.getEntitiesOfClass(Mob.class, area.inflate(16)).forEach(Entity::discard);
 
+            // One that feeds becomes a ghoul, and remembers who it was even when the ghoul starves in turn.
+            var eater = (ZombieVillager) put(w, o.offset(4, 0, 4), "minecraft:zombie_villager");
+            eater.setVillagerXp(7);
+            for (int i = 0; i < 3; i++) {
+                Evolution.hunger(eater);
+                check(!eater.isRemoved(), "a zombie became a ghoul after " + i + " meals");
+                put(w, o.offset(5, 0, 4), "minecraft:chicken").hurtServer(w, w.damageSources().mobAttack(eater), 1e6f);
+            }
+            Evolution.hunger(eater);
+            var ghouls = near(w, area, "eternia:ghoul");
+            check(eater.isRemoved() && ghouls.size() == 1, "a fed zombie did not become a ghoul");
+            Mob ghoul = ghouls.get(0);
+            check(Evolution.person(ghoul) && ghoul.typeHolder().is(net.minecraft.tags.EntityTypeTags.UNDEAD) && Growth.story(ghoul).meals() == 3, "the ghoul lost its past");
+            Mob prey = put(w, o.offset(6, 0, 4), "minecraft:villager");
+            check(eternia.creature.CreatureTest.claw(w, ghoul, prey) && prey.hasEffect(eternia.power.Status.PARALYSIS), "a ghoul's claw does not paralyse");
+            // One who has just been held is safe for a while, from every ghoul.
+            Mob spared = put(w, o.offset(6, 0, 6), "minecraft:villager");
+            spared.getPersistentData().merge(prey.getPersistentData());
+            check(eternia.creature.CreatureTest.claw(w, ghoul, spared) && !spared.hasEffect(eternia.power.Status.PARALYSIS), "a ghoul paralyses twice in a row");
+            story(ghoul, 1, 3.1);
+            Evolution.hunger(ghoul);
+            bones = near(w, area, "minecraft:skeleton");
+            check(ghoul.isRemoved() && bones.size() == 1, "a starving ghoul did not rot");
+            var again = (ZombieVillager) Evolution.change(bones.get(0), Step.of("minecraft:skeleton", Step.When.EFFECT).orElseThrow());
+            check(again.getVillagerXp() == 7, "the ghoul's bones forgot who they were");
+            w.getEntitiesOfClass(Mob.class, area.inflate(16)).forEach(Entity::discard);
+
             // A full list: a newcomer has no place, hunts a holder, and takes its place by killing it.
             var holders = new ArrayList<Mob>();
             for (int i = 0; i < Growth.KEEP; i++) { Mob h = put(w, o.offset(12, 0, 12), "minecraft:husk"); story(h, 9, 0); Growth.settle(h); holders.add(h); }

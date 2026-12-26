@@ -20,3 +20,4 @@ Stacked on Claude's #22. Preserve existing registered IDs, GUI item-model payloa
 - `BoneSpikes` and `PlatedArmor` hold the worn shapes. The light and heavy sheets are 64x64, so an element drawn this way must be in `ELEMENTS`.
 - `generate_dragon_gear.py` and `generate_dragon_armor.py` still draw the old look for all elements. After running them, run the four scripts above again.
 - `dragon_shields.py`, `dragon_trinkets.py` and `dragon_eggs.py` draw the shields, the brooches, talismans and lenses, and the eggs. Eggs take their colours from `generate_dragon_builds.py`: run `dragon_eggs.py` again after changing a dragon's colours. Run all three after `generate_dragon_gear.py`, which still writes the old shields, and delete the `form_shield` models it leaves.
+- `dragon_parts.py` draws the scales, claws, eyes, hearts and blood with the same colours and markings as the eggs. Run it after `dragon_eggs.py` when a dragon's colours change.

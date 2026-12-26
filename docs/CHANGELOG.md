@@ -9,6 +9,16 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Ghouls: zombies that fed
+
+Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.
+
+- **A zombie that eats three times becomes a ghoul** instead of rotting. Ghouls never spawn by themselves.
+- **Its claws paralyse** for 1.5 seconds, at most once every 10 seconds per victim. It hunts people and animals, and sunlight doesn't burn it.
+- **A ghoul that starves** rots to a skeleton, and still remembers who it was in life.
+- **Test:** the server launch test feeds a zombie villager into a ghoul, checks its claw, starves it and brings it back.
+- **Provisional:** the look and every number.
+
 # The dead rise, rot and come back
 
 Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.
@@ -23,7 +33,7 @@ Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOL
 - **Command:** `/evolve <creatures>` skips the wait, for testing.
 - **Test:** the server launch test plays a villager through death, rotting, regrowing and the cure, and a newcomer through winning a place.
 - **Provisional:** every number, and which creature becomes which.
-- **Not yet:** ghouls, wraiths, and players changing race.
+- **Not yet:** wraiths, and players changing race.
 
 # Dragonkind shields, trinkets and eggs redrawn
 
@@ -33,6 +43,12 @@ Author: Claude. Asked for by GOD/Noxys (26 Dec 2026) and approved the same day.
 - **Brooches, talismans and lenses** have their own design for each element.
 - **Eggs of all twelve elements** match the dragons that hatch from them. A placed nest egg is now a 3D egg in a nest of its home, instead of the black vanilla dragon egg, and the marks on ten of them shine at night.
 - **Unchanged:** stats, recipes, hatching and the size you bump into.
+
+# Dragon parts redrawn
+
+Author: Claude. Finishes the redraw asked for by GOD/Noxys (26 Dec 2026), who picked the plucked eyeballs.
+
+- **Scales, claws, eyes, hearts and blood of all twelve elements** carry the colours and markings of their dragon: cracked rock for fire, mossy bark for earth, and so on. Only the icons change.
 
 # Creatures that live, grow and think
 

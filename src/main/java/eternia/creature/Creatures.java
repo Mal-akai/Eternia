@@ -33,7 +33,7 @@ public final class Creatures {
     public static final Map<String, DeferredHolder<EntityType<?>, EntityType<Beast>>> BEASTS = new LinkedHashMap<>();
     static {
         for (Roster.Def d : Roster.ALL.values()) {
-            var holder = ENTITIES.registerEntityType(d.id(), Beast::new, MobCategory.valueOf(d.category()), b -> {
+            var holder = ENTITIES.<Beast>registerEntityType(d.id(), d.id().equals("ghoul") ? Ghoul::new : Beast::new, MobCategory.valueOf(d.category()), b -> {
                 b.sized(d.width(), d.height()).clientTrackingRange(d.tier() >= 4 ? 12 : 8);
                 if (!d.realm().equals("overworld") || d.has("hit:fire") || d.has("burn")) b.fireImmune();
                 return b;

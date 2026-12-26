@@ -179,6 +179,8 @@ public final class Evolution {
         var s = Step.of(id(m), Step.When.STARVED).orElse(null);
         if (s == null || Souls.creature(m).origin() == CreatureSoul.Origin.SPAWNER) return;
         var story = Growth.story(m);
+        var fed = Step.of(id(m), Step.When.FED);
+        if (fed.isPresent() && story.meals() >= fed.get().meals()) { change(m, fed.get()); return; }
         if (story.unwritten() || m.level().getGameTime() - story.fedAt() < s.days() * LifeStory.DAY) return;
         change(m, s);
     }
@@ -221,9 +223,9 @@ public final class Evolution {
             EventHooks.onLivingConvert(m, n);
         });
         if (out == null) return null;
-        boolean bone = out instanceof AbstractSkeleton;
-        w.sendParticles(bone ? ParticleTypes.ASH : ParticleTypes.HAPPY_VILLAGER, out.getX(), out.getY() + 1, out.getZ(), 25, 0.3, 0.6, 0.3, 0.02);
-        out.playSound(bone ? SoundEvents.SKELETON_AMBIENT : SoundEvents.ZOMBIE_VILLAGER_CONVERTED, 1, 0.8f);
+        boolean bone = out instanceof AbstractSkeleton, ghoul = s.when() == Step.When.FED;
+        w.sendParticles(bone ? ParticleTypes.ASH : ghoul ? ParticleTypes.SOUL : ParticleTypes.HAPPY_VILLAGER, out.getX(), out.getY() + 1, out.getZ(), 25, 0.3, 0.6, 0.3, 0.02);
+        out.playSound(bone ? SoundEvents.SKELETON_AMBIENT : ghoul ? SoundEvents.HUSK_CONVERTED_TO_ZOMBIE : SoundEvents.ZOMBIE_VILLAGER_CONVERTED, 1, 0.8f);
         return out;
     }
 
