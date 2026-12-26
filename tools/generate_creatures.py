@@ -377,7 +377,7 @@ c("roc", "Roc", "flyer", 3.6, 2.6, "hostile", "overworld", ["minecraft:jagged_pe
 
 # The dead (GOD/Noxys, 26 Dec 2026: undead are a species of their own). It is never spawned: a zombie that feeds becomes one,
 # see docs/EVOLUTIONS.md. tools/generate_ghoul.py draws it. Keep it last, so the others keep their seeds.
-c("ghoul", "Ghoul", "biped", 0.7, 1.8, "hostile", "overworld", [], 2, ["melee", "pounce", "paralyze", "eats_people"],
+c("ghoul", "Ghoul", "biped", 0.6, 1.95, "hostile", "overworld", [], 2, ["melee", "pounce", "paralyze", "eats_people"],
   ["minecraft:rotten_flesh", "minecraft:bone"],
   "A corpse that has eaten often enough to stop rotting. It is quick and patient, and its claws lock your muscles. Sunlight no longer burns it. [SRD 5.2.1]",
   dict(base="#8b8590", accent="#4e4654", belly="#a8a0a4", eye="#f0c860"), spawns=False, art=False)

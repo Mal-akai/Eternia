@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """The Ghoul: model, texture, animations and spawn egg picture. Stats, name and loot are in generate_creatures.py.
 
-A corpse that fed until it stopped rotting: hunched, starved thin, all arms and claws, with a scrap of the robe it wore in
-life still tied round its hips. Original art, drawn to sit beside Excalibur: small ramps, muted colours, no noise.
+A corpse that fed until it stopped rotting. It keeps a zombie's height, stance and proportions, so zombie, ghoul and
+skeleton read as one body changing (GOD/Noxys, 26 Dec 2026): thinner than the first, not yet bare like the last. New are the
+claws, the jaw and the ears; a scrap of the robe it wore in life is still tied round its hips. Original art, drawn to sit beside Excalibur: small ramps, muted colours, no noise.
 Edit this script, not its outputs. Run from anywhere: python3 tools/generate_ghoul.py
 """
 import json, math
@@ -25,46 +26,46 @@ LIGHT = {"up": .8, "north": .15, "west": 0, "east": -.35, "south": -.6, "down": 
 def ghoul():
     m = Model(1)
     m.bone("root", None, (0, 0, 0))
-    # Legs: bent like a runner's about to start.
     for n, s in (("l", -1), ("r", 1)):
-        x = s * 2.5
-        m.bone(f"leg_{n}", "root", (x, 11, 1), (-24, 0, 0))
-        m.cube(f"leg_{n}", (x - 1.5, 5, -.5), (3, 7, 3), "skin", "muscle")
-        m.bone(f"shin_{n}", f"leg_{n}", (x, 5.5, 1), (44, 0, 0))
-        m.cube(f"shin_{n}", (x - 1, -.5, 0), (2, 6, 2), "skin", "limb")
-        m.bone(f"foot_{n}", f"shin_{n}", (x, 0, 1), (-20, 0, 0))
-        m.cube(f"foot_{n}", (x - 1.5, -.8, -3), (3, 1, 5), "skin", "toes")
-    m.bone("body", "root", (0, 11, 1), (30, 0, 0))
-    m.cube("body", (-3, 10, -1), (6, 3, 4), "robe", "belt")
-    m.cube("body", (-2.5, 12, -.5), (5, 4, 3), "skin", "belly")
-    m.cube("body", (-4, 15, -2), (8, 7, 5), "skin", "ribs")
-    for i, y in enumerate((13, 16, 19)): m.cube("body", (-.5, y, 2.6 if i else 2), (1, 2, 1), "bone", "spine")
+        x = s * 2
+        m.bone(f"leg_{n}", "root", (x, 12, 0))
+        m.cube(f"leg_{n}", (x - 1.5, 6, -1.5), (3, 6, 3), "skin", "muscle")
+        m.bone(f"shin_{n}", f"leg_{n}", (x, 6, 0))
+        m.cube(f"shin_{n}", (x - 1, 1, -1), (2, 5, 2), "skin", "limb")
+        m.bone(f"foot_{n}", f"shin_{n}", (x, 1, 0))
+        m.cube(f"foot_{n}", (x - 1.5, 0, -2.5), (3, 1, 4), "skin", "toes")
+    # Shoulders where a zombie has them, but the belly has sunk in under the ribs.
+    m.bone("body", "root", (0, 12, 0), (4, 0, 0))
+    m.cube("body", (-3.5, 11, -2), (7, 3, 4), "robe", "belt")
+    m.cube("body", (-3, 13, -1.2), (6, 4, 3), "skin", "belly")
+    m.cube("body", (-4, 17, -2), (8, 7, 4), "skin", "ribs")
+    for y in (14, 18, 21): m.cube("body", (-.5, y, 1.4), (1, 2, 1), "bone", "spine")
     # What is left of the robe hangs loose, front and back.
-    m.bone("rag_front", "body", (0, 11, -1), (-26, 0, 0)); m.cube("rag_front", (-2, 5, -1.3), (4, 6, 1), "robe", "rag")
-    m.bone("rag_back", "body", (0, 11, 3), (-34, 0, 0)); m.cube("rag_back", (-3, 5, 2.4), (6, 6, 1), "robe", "rag")
-    # Arms reach almost to the ground.
+    m.bone("rag_front", "body", (0, 12, -2), (-4, 0, 0)); m.cube("rag_front", (-2, 6, -2.3), (4, 6, 1), "robe", "rag")
+    m.bone("rag_back", "body", (0, 12, 2), (0, 0, 0)); m.cube("rag_back", (-3, 6, 1.4), (6, 6, 1), "robe", "rag")
+    # Arms as long as a skeleton's, then claws on top of that. They hang a little forward, half way to a zombie's reach.
     for n, s in (("l", -1), ("r", 1)):
-        x = s * 5
-        m.bone(f"arm_{n}", "body", (x, 20.5, .5), (-44, 0, s * 7))
-        m.cube(f"arm_{n}", (x - 1, 13, -.5), (2, 8, 2), "skin", "limb")
-        m.cube(f"arm_{n}", (x - 1.5, 19.5, -1), (3, 3, 3), "skin", "muscle")
-        m.bone(f"fore_{n}", f"arm_{n}", (x, 13.5, .5), (-22, 0, 0))
-        m.cube(f"fore_{n}", (x - 1.5, 6, -1), (3, 8, 3), "skin", "muscle")
-        m.bone(f"hand_{n}", f"fore_{n}", (x, 6, .5), (18, 0, 0))
-        m.cube(f"hand_{n}", (x - 1.5, 4, -1), (3, 2, 3), "skin", "toes")
-        for i, z in enumerate((-1, .5, 1.6)): m.cube(f"hand_{n}", (x - .5 - s * .7, .6 + .5 * (i == 2), z - .4), (1, 4, 1), "bone", "claw")
-    # A long skull carried low, with a jaw too big for it.
-    m.bone("neck", "body", (0, 21, -.5), (14, 0, 0)); m.cube("neck", (-1.5, 20.5, -2), (3, 3, 3), "skin", "limb")
-    m.bone("head", "neck", (0, 23, -.5), (-44, 0, 0))
-    m.cube("head", (-3, 22.5, -5), (6, 5, 7), "skin", "face")
-    m.cube("head", (-3.5, 21.8, -.6), (7, 6, 3), "hair", "hair")   # lank and thin, only at the back of the skull
-    m.cube("head", (-2.5, 21.6, -5.2), (5, 1, 1), "bone", "teeth_down")
+        x = s * 5.5
+        m.bone(f"arm_{n}", "body", (x, 22.5, 0), (-16, 0, s * 4))
+        m.cube(f"arm_{n}", (x - 1, 17, -1), (2, 6, 2), "skin", "limb")
+        m.cube(f"arm_{n}", (x - 1.5, 21, -1.5), (3, 3, 3), "skin", "muscle")
+        m.bone(f"fore_{n}", f"arm_{n}", (x, 17.5, 0), (-20, 0, 0))
+        m.cube(f"fore_{n}", (x - 1.5, 12, -1.5), (3, 6, 3), "skin", "muscle")
+        m.bone(f"hand_{n}", f"fore_{n}", (x, 12, 0), (14, 0, 0))
+        m.cube(f"hand_{n}", (x - 1.5, 10.5, -1.5), (3, 2, 3), "skin", "toes")
+        for z in (-1.5, -.5, .5): m.cube(f"hand_{n}", (x - .5 - s * .7, 7.6 + .5 * (z > 0), z + (z * .3)), (1, 3, 1), "bone", "claw")
+    # A person's head, with a jaw that has come loose.
+    m.bone("neck", "body", (0, 24, 0), (0, 0, 0))
+    m.bone("head", "neck", (0, 24, 0), (-4, 0, 0))
+    m.cube("head", (-4, 26, -4), (8, 6, 7), "skin", "face")
+    m.cube("head", (-4.2, 24, .4), (8, 8, 4), "hair", "hair")   # lank and thin, only at the back of the skull
+    m.cube("head", (-3.5, 25.2, -3.9), (7, 1, 1), "bone", "teeth_down")
     for n, s in (("l", -1), ("r", 1)):
-        m.bone(f"ear_{n}", "head", (s * 3, 25, -1), (0, s * -34, s * -18))
-        m.cube(f"ear_{n}", (2.8 if s > 0 else -7.8, 24, -1.5), (5, 2, 1), "skin", "ear")
-    m.bone("jaw", "head", (0, 22.8, 0), (16, 0, 0))
-    m.cube("jaw", (-2.5, 20.6, -4.6), (5, 1, 5), "skin", "jaw")
-    m.cube("jaw", (-2, 21.5, -4.5), (4, 1, 4), "gum", "mouth")
+        m.bone(f"ear_{n}", "head", (s * 4, 29, 0), (0, s * -34, s * -18))
+        m.cube(f"ear_{n}", (3.8 if s > 0 else -7.8, 28, -.5), (4, 2, 1), "skin", "ear")
+    m.bone("jaw", "head", (0, 26, 1), (12, 0, 0))
+    m.cube("jaw", (-3.5, 23.6, -3.8), (7, 1, 5), "skin", "jaw")
+    m.cube("jaw", (-3, 24.5, -3.6), (6, 1, 4), "gum", "mouth")
     return m
 
 def pack(cubes):
@@ -99,7 +100,7 @@ def tone(d, face, x, y, w, h):
     elif d == "ear": t += .5 if y == 0 else -.8
     elif d == "face":
         if side and y == 0: t += .5
-        if face == "north" and y == 3: t -= .8
+        if side and y >= 4: t -= .5   # hollow cheeks
     elif d == "jaw": t -= .5
     elif d == "hair": t += (.6, -.3, .1)[x % 3]
     return t
@@ -117,13 +118,13 @@ def paint(m):
                     if d == "rag" and (not side or y >= h - (1, 3, 2, 1, 3, 2)[x % 6]) and not (face == "up"): p[px] = (0, 0, 0, 0)
                     if d == "hair" and (face == "down" or side and y >= h - (0, 2, 1, 3, 1)[x % 5]): p[px] = (0, 0, 0, 0)
                     # The ear narrows to its tip, which points away from the skull.
-                    if d == "ear" and y == h - 1 and w == 5 and x in ((0, 1) if (face == "north") == (c["bone"] == "ear_l") else (3, 4)): p[px] = (0, 0, 0, 0)
+                    if d == "ear" and y == h - 1 and w == 4 and x in ((0, 1) if (face == "north") == (c["bone"] == "ear_l") else (2, 3)): p[px] = (0, 0, 0, 0)
                     if d == "teeth_down" and side and x % 2: p[px] = (*RAMP["gum"][1], 255)
             if d == "face" and face == "north":
                 # Sunken sockets with a small light in each, and no nose.
-                for x, y, col in ((0, 1, RAMP["skin"][1]), (1, 1, RAMP["skin"][0]), (4, 1, RAMP["skin"][0]), (5, 1, RAMP["skin"][1]),
-                                  (0, 2, RAMP["skin"][0]), (5, 2, RAMP["skin"][0]), (1, 2, EYE), (4, 2, EYE), (1, 3, EYE_DIM), (4, 3, EYE_DIM),
-                                  (2, 3, RAMP["skin"][0]), (3, 3, RAMP["skin"][0])): p[u + x, v + y] = (*col, 255)
+                k = RAMP["skin"]
+                for x, y, col in ((1, 2, k[1]), (2, 2, k[0]), (5, 2, k[0]), (6, 2, k[1]), (1, 3, k[0]), (6, 3, k[0]), (2, 3, EYE), (5, 3, EYE),
+                                  (1, 4, k[1]), (2, 4, EYE_DIM), (5, 4, EYE_DIM), (6, 4, k[1]), (3, 4, k[0]), (4, 4, k[0]), (3, 5, k[1]), (4, 5, k[1])): p[u + x, v + y] = (*col, 255)
     return img
 
 def track(length, *kv): return keys(*[(round(t * length, 3), v) for t, v in kv])
@@ -140,14 +141,14 @@ def moves():
         idle[f"hand_{n}"] = {"rotation": wave(0, 9, L, s + .2)}
         idle[f"ear_{n}"] = {"rotation": track(L, (0, (0, 0, 0)), (.62, (0, 0, 0)), (.66, (0, 0, 14)), (.7, (0, 0, 0)), (1, (0, 0, 0)))}
     L = .9
-    walk["body"] = {"rotation": wave(0, 4, L / 1, .1, 6), "position": wave(1, .5, L, .25)}
-    walk["head"] = {"rotation": wave(0, 3, L, .4, -6)}
+    walk["body"] = {"rotation": wave(0, 2, L, .1, 4), "position": wave(1, .5, L, .25)}
+    walk["head"] = {"rotation": wave(0, 2, L, .4, -3)}
     walk["rag_front"] = {"rotation": wave(0, 9, L, .3, -6)}; walk["rag_back"] = {"rotation": wave(0, 9, L, .1, 8)}
     for n, k in (("l", 0), ("r", .5)):
-        walk[f"leg_{n}"] = {"rotation": wave(0, 34, L, k)}
+        walk[f"leg_{n}"] = {"rotation": wave(0, 30, L, k)}
         walk[f"shin_{n}"] = {"rotation": wave(0, 20, L, k + .3, 8)}
         walk[f"foot_{n}"] = {"rotation": wave(0, 14, L, k + .55)}
-        walk[f"arm_{n}"] = {"rotation": wave(0, 26, L, k + .5)}
+        walk[f"arm_{n}"] = {"rotation": wave(0, 20, L, k + .5, -10)}
         walk[f"fore_{n}"] = {"rotation": wave(0, 12, L, k + .6, -8)}
     L = .6
     hit["body"] = {"rotation": track(L, (0, (0, 0, 0)), (.25, (-14, 16, 0)), (.5, (16, -20, 0)), (1, (0, 0, 0)))}
