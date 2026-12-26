@@ -35,6 +35,7 @@ public final class Smoke {
         // it in singleplayer. Pre-confirm so the automated client can open the test world without a click.
         if (e.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
         LOG.info("Eternia smoke: {}", eternia.rewards.LootTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.dailyTest(e.getServer().overworld()));
         run(e.getServer(), "forceload add ~ ~");
         run(e.getServer(), "summon eternia:rig_test ~ ~1 ~2");
         run(e.getServer(), "summon eternia:graybox_dragon ~6 ~1 ~6");
@@ -168,6 +169,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.mythic.MythicTest.test(player)));
             LOG.info("Eternia smoke: {}", eternia.progress.BuildTest.test(player));
             LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.dragonkind.WingDamageTest.test(player)));
+            LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.dragonkind.WingAuraTest.test(player)));
             LOG.info("Eternia smoke: {}", eternia.unique.UniqueTest.test(player));
             LOG.info("Eternia smoke: soul sanctum {}", eternia.progress.Sanctum.testOpen(player));
             // Legendary playtest powers: Ketsu's Break Strike punch on a fresh dummy, and Mahō's Quantum Rain.

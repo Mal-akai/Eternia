@@ -20,6 +20,7 @@ check_crash() {
 timeout --signal=TERM 420 ./gradlew runServer -Psmoke --no-daemon > smoke-server.log 2>&1
 echo "--- server (exit $?; 124 = still running at the deadline, as intended)"; show smoke-server.log
 check_crash smoke-server.log
+grep -q "Eternia smoke: daily OK" smoke-server.log || fail "daily satchel: $(grep -o "daily FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: loot OK" smoke-server.log || fail "loot tables: $(grep -o "loot FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Done (" smoke-server.log || fail "server did not finish starting" smoke-server.log
 grep -q "Eternia smoke: hunts OK" smoke-server.log || fail "monster parts, recipes or bounties failed: $(grep -o "hunts FAILED.*" smoke-server.log | head -1)" smoke-server.log
@@ -64,6 +65,8 @@ grep -q "Eternia smoke: wing landings: passed" smoke-client.log || fail "wing fa
 grep -q "Eternia smoke: dragon breath OK" smoke-client.log || fail "dragon breath: $(grep -o "dragon breath FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: half-dragon breath drawn once: true" smoke-client.log || fail "half-dragon breath effect was not made" smoke-client.log
 grep -q "Eternia smoke: drew a dragon breath" smoke-client.log || fail "dragon breath was never drawn" smoke-client.log
+grep -q "Eternia smoke: wing auras: passed" smoke-client.log || fail "light and psychic wing test did not pass" <(grep "Eternia smoke: wing auras" smoke-client.log)
+grep -q "Eternia smoke: drew a wing power" smoke-client.log || fail "wing powers were never drawn" smoke-client.log
 grep -q "Eternia smoke: drew worn wings" smoke-client.log || fail "worn Dragonkind wings were never drawn" smoke-client.log
 grep -q "Eternia smoke: mythic: passed" smoke-client.log || fail "Mythic ability test did not pass" <(grep "Eternia smoke: mythic" smoke-client.log)
 grep -q "Eternia smoke: birth roll passed" smoke-client.log || fail "birth roll test did not pass" <(grep "Eternia smoke: birth roll" smoke-client.log)

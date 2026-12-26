@@ -134,9 +134,25 @@ public final class Rewards {
 
     // ---- starter satchel and the daily streak ------------------------------------------------------------
 
+    /**
+     * A player's reward claims. They live in the part of the player data that NeoForge carries over on death, so dying
+     * can't reopen a claim or reset a streak. Older builds kept them beside it; those are moved over here.
+     */
+    static CompoundTag claims(ServerPlayer p) {
+        CompoundTag all = p.getPersistentData(), kept = all.getCompoundOrEmpty(Player.PERSISTED_NBT_TAG);
+        all.put(Player.PERSISTED_NBT_TAG, kept);
+        for (String key : List.of("eternia_starter_given", "eternia_daily_day", "eternia_daily_streak")) {
+            var old = all.get(key);
+            if (old == null) continue;
+            if (!kept.contains(key)) kept.put(key, old);
+            all.remove(key);
+        }
+        return kept;
+    }
+
     /** Called when a new soul leaves the White Room for the first time. */
     public static void starter(ServerPlayer p) {
-        CompoundTag d = p.getPersistentData();
+        CompoundTag d = claims(p);
         if (d.getBooleanOr("eternia_starter_given", false)) return;
         d.putBoolean("eternia_starter_given", true);
         give(p, new ItemStack(STARTER.get()));
@@ -158,7 +174,7 @@ public final class Rewards {
 
     static void daily(ServerPlayer p) {
         if (eternia.creation.WhiteRoom.in(p)) return;
-        CompoundTag d = p.getPersistentData();
+        CompoundTag d = claims(p);
         long today = LocalDate.now().toEpochDay(), last = d.getLongOr("eternia_daily_day", -1L);
         if (last == today) return;
         int s = streak(last, today, d.getIntOr("eternia_daily_streak", 0));
@@ -238,6 +254,33 @@ public final class Rewards {
         out.append("; fate cache outcomes: ").append(FateCache.testAll((ServerLevel) p.level(), p));
         out.append("; reward relics ").append(RELICS.size());
         return out.toString();
+    }
+
+    /** Launch test: neither the daily satchel nor the starter satchel can be claimed again by dying. CI requires "daily OK". */
+    public static String dailyTest(ServerLevel l) {
+        var id = new com.mojang.authlib.GameProfile(java.util.UUID.fromString("e7e12a1a-0000-4000-8000-00000000da11"), "DailyTester");
+        ServerPlayer p = new net.neoforged.neoforge.common.util.FakePlayer(l, id);
+        starter(p);
+        daily(p);
+        int first = count(p);
+        daily(p);
+        int again = count(p) - first;
+        ServerPlayer reborn = new net.neoforged.neoforge.common.util.FakePlayer(l, id);
+        reborn.restoreFrom(p, false); // what the server does when a dead player respawns
+        int carried = count(reborn);
+        starter(reborn);
+        daily(reborn);
+        int extra = count(reborn) - carried;
+        int streak = claims(reborn).getIntOr("eternia_daily_streak", 0);
+        // A player saved by an older build, who claimed yesterday on day 3 of a streak.
+        ServerPlayer old = new net.neoforged.neoforge.common.util.FakePlayer(l, id);
+        old.getPersistentData().putBoolean("eternia_starter_given", true);
+        old.getPersistentData().putLong("eternia_daily_day", LocalDate.now().toEpochDay() - 1);
+        old.getPersistentData().putInt("eternia_daily_streak", 3);
+        starter(old);
+        daily(old);
+        int moved = count(old), day = claims(old).getIntOr("eternia_daily_streak", 0);
+        return (first == 2 && again == 0 && extra == 0 && streak == 1 && moved == 1 && day == 4 ? "daily OK: " : "daily FAILED: ") + first + " satchels on the first day, " + again + " more on asking again, " + extra + " more after dying (streak " + streak + "); an older save goes from day 3 to day " + day + " with " + moved + " satchel";
     }
 
     static int count(ServerPlayer p) {
