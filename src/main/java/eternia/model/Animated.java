@@ -19,4 +19,6 @@ public interface Animated {
     void animate(Animator.Layer body, float ageInTicks);
     /** Optional second layer played over the body (head, jaw, attacks); it overrides only the bones its animation drives. */
     default void animateHead(Animator.Layer head, float ageInTicks) {}
+    /** Called on the client after this frame's pose is worked out, for effects that must start at a moving bone. */
+    default void posed(GeoModel model, Rig rig, float partialTicks) {}
 }

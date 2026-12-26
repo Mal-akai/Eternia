@@ -25,6 +25,20 @@ Author: Claude. Chosen by GOD/Noxys (25 Dec 2026). Details, homes and all 24 lai
 - **Test:** the server launch test runs all 24 lair actions against a foe who stands still and one who dodges.
 - **Provisional:** every number, the homes and the names.
 
+# Dragon breath that looks like anime
+
+Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): "i want to feel like im in an anime or cartoon and the dragons breath is coming right at me".
+
+- **The breath is drawn again.** The stream had been missing since the move to 26.3; only a few particles showed where it was.
+- **Cartoon style:** hard bands of colour inside an ink line, white-hot in the middle, with hand-drawn pieces tearing off it.
+- **Four beats:** the dragon pulls streaks of its element into a ball at its jaws, the ball shrinks to a bright glint (your cue to dodge), the stream bursts out with shock rings, and it splashes where it lands.
+- **Seen from inside:** a flash, a black frame with speed lines, then a tunnel of the element rushing past, tongues licking in from the edges of the screen, a shaking camera and a slight zoom. The vanilla "Distortion Effects" option turns all of the screen effects down or off.
+- **Twelve different breaths,** in the colours of `docs/EFFECT_RULES.md`: flames, crystals and snowflakes, a beam with halos, a black stream with a pale rim, wind blades, boulders, a spiralling torrent, forked bolts, rings of sound, bubbling acid, rings and eyes, and skulls in purple smoke.
+- **Half-dragon players** breathe the same way, in the colours of their exact affinity.
+- **Only looks change:** damage, reach, timing and what it does to blocks are the same.
+- **Test:** the launch test has a dragon breathe on a husk, checks that it hurts only at the right moment and only inside the cone, and that the stream was drawn.
+- **Not looked at yet:** a real fight with a moving dragon, the sweeping breath, the largest and smallest dragons, several dragons breathing at once, and shader packs.
+
 # Wing powers you can see and hear again
 
 Author: Claude. From GOD/Noxys's V0.44 list: psychic wing effects and light wing healing (25 Dec 2026).

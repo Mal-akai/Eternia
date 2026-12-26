@@ -64,6 +64,7 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
         entity.animateHead(in.head, ticks);
         in.animator.pose(in.pose, ticks);
         in.rig.solve(in.pose);
+        entity.posed(model, in.rig, partialTicks);
         int n = model.bones.size();
         float[] bones = new float[n * 12];
         for (int b = 0; b < n; b++) in.rig.matrix(b, bones, b * 12);
