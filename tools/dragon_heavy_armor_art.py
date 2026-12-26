@@ -4,6 +4,7 @@ The main sheet is 64x64 and belongs to PlatedArmor.java: vanilla layout on top, 
 """
 from pathlib import Path
 from PIL import Image
+from dragon_shapes import blade, box, panel
 from dragon_themes import THEMES
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/assets/eternia_dragonkind/textures"
@@ -69,8 +70,31 @@ class Sheet:
                     self.image.putpixel((x0 + x, y0 + y), (0, 0, 0, 0))
 
 
-def main_sheet(colours):
+# Shoulder and skirt pieces of every element but fire, painted where the vanilla sheet keeps its hat layer:
+# a feather or slab, a skirt panel, the front and side of the shoulder cap, a hanging or standing spike, and a chest emblem.
+PIECES = {
+    "light": ("343 454 4E4 5E4 4E4 3E3 .E.", "DEFED cdedc cdFdc cFFFc cdFdc cdedc EEFEE", "45554 DEFED 34543 23432", "4554 DEED 3443 2332", "D E E F",
+              "3..E 34.F 3DEE 34EF 3DEF 34.E 3..E"),
+    "glacial": ("454 343 454 343 .5. .4. .3.", "34543 45554 3E5E3 34543 .343. .232. ..2..", "E5F5E 45554 34543 23432", "5E5E 4554 3443 2332", "D E E F",
+                "...E ..DE .DEF ..EF ..DE ...D ...."),
+    "earth": ("ded cd4 343 454 343 232 121", "DEDCD 34543 45454 34343 23d32 dcbcd .c.b.", "dedcd 4d5c4 34443 23332", "edcd 4d54 3443 2332", "C D D E",
+              ".edc ..ed d..e ed.c .edd ..cd ...c"),
+    "tempest": ("cdc 454 545 454 343 545 .4.", "34543 45E54 34E43 45E54 34E43 .3E3. ..E..", "45454 DEFED 34343 23232", "4545 DEED 3434 2323", "C D E F",
+                "E... DE.. .DE. ..DE E..D DE.. .DEE"),
+    "withered": ("232 343 232 C2C 121 .2. ..1", "CDEDC 23432 1D3D1 23232 12.21 .2.1. .1...", "EFFFE E#F#E DE#ED CDCDC", "EFEE DEED CDDC BCCB", "C D E F",
+                 "...E DEDE ...D EDED ...D DEDE ...C"),
+}
+
+
+def main_sheet(element, colours):
     s = Sheet(64, 64, colours)
+    if element in PIECES:
+        feather, skirt, front, side, spike, _ = PIECES[element]
+        blade(s.paint, 32, 0, feather)
+        panel(s.paint, 40, 0, skirt)
+        box(s.paint, 40, 8, front, side)
+        box(s.paint, 32, 11, spike, spike)
+        box(s.paint, 52, 0, "5F 45 5F 34 23", "F5 54 45 34 23")
     # Helmet bowl: ribbed plates running to a trimmed ridge; the mask sits under an open eye slit.
     s.paint(8, 0, "123D 234E 134E 234F 235E 134E 234D 123C", True)
     s.paint(8, 8, "234E 123D 0123 1... 1... 2344 3C## 123c", True)
@@ -90,6 +114,8 @@ def main_sheet(colours):
     for x, w in ((16, 4), (20, 8), (28, 4), (32, 8)):
         s.paint(x, 29, ("edce" * 2)[:w] + " " + ("dcbd" * 2)[:w])
     s.paint(20, 29, "edcE cbbF .2bC", True)
+    if element in PIECES:
+        s.paint(20, 22, PIECES[element][5], True)
     s.paint(20, 16, "D... C... D... CDCC", True)
     # Sleeves under the shoulder guards.
     s.paint(44, 16, "3454 2343 3454 2343")
@@ -144,6 +170,13 @@ HELMETS = {element: " ".join(top.split() + ICONS["helmet"].split()[5:]) for elem
     "tempest": "F....... EF...... .EEF.... E.DEE.CE .EDDC3DF",
     "withered": ".....F.F ...F.E.E ...E.EDE ...DEDCE ...DC3DF",
 }.items()}
+CHESTPLATES = {
+    "light": "4....... 54.4.... 45454... 3445DE.. 2344CDE. CDDC2344 4554223E 344.d3EF .3..34EF ....234E ....edcd ....dDEE ...34DEF ...23DEE ...cdDED ....CDEF",
+    "glacial": ".F...... EF.F.... EE4EF... 45544E.. 34432DE. DCED2344 E.E2234E D..D34EF ...34454 ....2345 ....edcd ....dcbE ...344CF ...233.D ...D3..C ....D...",
+    "earth": ".4554... .3443... 455544.. 34444DE. 23332CD. dccd2344 44542dc3 3443dc34 2332c3d4 ....2343 ....edcd ....dcbE ...3443D ...4554C ...3443D ...dcdcC",
+    "tempest": "........ .454.... 45543... 3445DE.. 4534CDE. 5454234D 44343D4E 35.4343D 4..3434E ....4343 ....edcd ....dcbE ...45454 ...34543 ...4.4.4 ...3...3",
+    "withered": ".E....E. .DE..E.. .DFEED.. EEFFEE.. E##E##D. DFE#EE23 .DEDED1E .C.C.EFE ..2.21DE ...2EFEE ....edcd ....dcbE ...34D21 ...23E32 ...2.D.2 .....C.1",
+}
 SHADE = {c: chr(ord(c) - 1) for c in "12345bcdefBCDEF"}
 
 
@@ -157,8 +190,8 @@ def main():
     for element, theme in THEMES.items():
         colours = theme["heavy"]
         for part, rows in ICONS.items():
-            icon(HELMETS.get(element, rows) if part == "helmet" else rows, colours).save(ROOT / f"item/icons/{element}_heavy_{part}.png")
-        main_sheet(colours).save(ROOT / f"entity/equipment/humanoid/dragon_armor/{element}_heavy.png")
+            icon({"helmet": HELMETS, "chestplate": CHESTPLATES}.get(part, {}).get(element, rows), colours).save(ROOT / f"item/icons/{element}_heavy_{part}.png")
+        main_sheet(element, colours).save(ROOT / f"entity/equipment/humanoid/dragon_armor/{element}_heavy.png")
         leggings_sheet(colours).save(ROOT / f"entity/equipment/humanoid_leggings/dragon_armor/{element}_heavy.png")
 
 

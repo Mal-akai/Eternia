@@ -39,6 +39,15 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): "i want to feel like im in
 - **Test:** the launch test has a dragon breathe on a husk, checks that it hurts only at the right moment and only inside the cone, and that the stream was drawn.
 - **Not looked at yet:** a real fight with a moving dragon, the sweeping breath, the largest and smallest dragons, several dragons breathing at once, and shader packs.
 
+# Every Dragonkind element has its own armour shapes
+
+Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): "a little diversity in the armours". Approved the same day.
+
+- **Normal armour:** light has a sun on the chest and small wings on the shoulders, ice cut crystal and shards, earth vines on bark and leaves, air folded feathers, darkness ribs and hooked claws.
+- **Light armour:** a clean cloak with a sun, a frozen hem and fur, a cloak of leaves, two swallow tails with feathers, and rags with bone spikes.
+- **Heavy armour:** gold wings and a tabard, icicles, stacked slabs, long folded feathers, and horned skulls over a torn skirt.
+- **Unchanged:** fire keeps its look, and every helmet stays as it was. Stats and recipes are the same.
+
 # Wing powers you can see and hear again
 
 Author: Claude. From GOD/Noxys's V0.44 list: psychic wing effects and light wing healing (25 Dec 2026).
@@ -53,7 +62,7 @@ Author: Claude. From GOD/Noxys's V0.44 list: psychic wing effects and light wing
 
 # Ice, earth, air and darkness Dragonkind sets redrawn
 
-Author: Claude. Ice was liked by GOD/Noxys (25 Dec 2026); earth, air and darkness are waiting for their look.
+Author: Claude. Approved by GOD/Noxys (25 Dec 2026).
 
 - **All nine weapons and three armour weights of each element** in the new style, so every Dragonkind set now has it.
 - **Each element has its own helmets:** ice a crown and a ridge of ice, earth antlers and ram's horns, air swept feathers, darkness four horns and a broken crown of bone.
