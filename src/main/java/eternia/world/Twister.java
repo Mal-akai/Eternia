@@ -188,8 +188,8 @@ public final class Twister {
         l.setBlock(trunk.above(4), Blocks.OAK_LEAVES.defaultBlockState(), 2);
         l.setBlock(planks, Blocks.OAK_PLANKS.defaultBlockState(), 2);
         int from = torn; long start = System.nanoTime();
-        for (int i = 0; i < 60; i++) tear(o, p, GameType.SURVIVAL, PICKS);
-        cost = (System.nanoTime() - start) / 1e6 / 6;   // 60 rounds are 120 ticks, 6 seconds
+        for (int i = 0; i < 160; i++) tear(o, p, GameType.SURVIVAL, PICKS);
+        cost = (System.nanoTime() - start) / 1e6 / 16;   // 160 rounds are 320 ticks, 16 seconds; enough that no column is missed by chance
         if (torn - from < 20) wrong.add("the tornado tore up only " + (torn - from) + " blocks");
         if (!l.getBlockState(trunk).isAir()) wrong.add("the tornado left a tree standing");
         if (!l.getBlockState(post).is(Blocks.OAK_LOG)) wrong.add("the tornado took a post of logs");

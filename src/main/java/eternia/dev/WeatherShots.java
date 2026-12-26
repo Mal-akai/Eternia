@@ -124,13 +124,14 @@ final class WeatherShots {
                 if (low < 63 || high > 100) continue;
                 Smoke.LOG.info("Eternia smoke: filming at {} {} {}", x, high, z);
                 edge = new net.minecraft.world.phys.Vec3(x, high, z - 18);
-                server.getPlayerList().getPlayer(id).teleportTo(l, x - 38, high + 18, z, java.util.Set.of(), -90f, 16f, false);
+                server.getPlayerList().getPlayer(id).teleportTo(l, x - 38, high + 18, z + 2, java.util.Set.of(), -90f, 16f, false);
                 return;
             }
         });
     }
     private static void tornado(Minecraft mc) {
-        if (!Boolean.getBoolean("eternia.smoke.still") && t >= 24 * SECOND && t < 48 * SECOND && t % 2 == 0) Screenshot.grab(mc.gameDirectory, String.format("weather-woods-%03d.png", t / 2 - 12 * SECOND + 1), mc.gameRenderer.mainRenderTarget(), 1, m -> {});
+        if (!Boolean.getBoolean("eternia.smoke.still") && t >= 24 * SECOND && t < 47 * SECOND) Screenshot.grab(mc.gameDirectory, String.format("weather-woods-%03d.png", t - 24 * SECOND + 1), mc.gameRenderer.mainRenderTarget(), 1, m -> {});
+        if (t > 9 * SECOND && t < 46 * SECOND && t % SECOND == 0 && System.getProperty("eternia.smoke.weather").endsWith("storm")) op("weather thunder");   // the seasons may end it
         if (t > 1) { mc.player.getAbilities().flying = true; mc.player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO); }
         switch (t++) {
             case 0 -> {
@@ -138,7 +139,6 @@ final class WeatherShots {
                 for (String c : new String[]{"gamemode creative", "weather clear", "season set summer", "time set 5000", "gamerule advance_time false", "gamerule advance_weather false", "gamerule spawn_mobs false", "effect clear @s", "kill @e[type=!player]"}) op(c);
                 woods(mc);
             }
-            case 10 * SECOND, 17 * SECOND, 24 * SECOND, 32 * SECOND -> { if (System.getProperty("eternia.smoke.weather").endsWith("storm")) op("weather thunder"); }
             case 14 * SECOND -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); op("kill @e[type=!player]"); mc.gui.hud.getChat().clearMessages(true); }
             case 18 * SECOND -> { shot(mc, "woods-before"); rate(mc, ""); }
             case 23 * SECOND -> { rate(mc, "before the tornado");
@@ -146,6 +146,9 @@ final class WeatherShots {
                     var l = server.overworld(); for (int i = 0; i < 4; i++) op(String.format("summon minecraft:husk %d %d %d {Silent:1b}", (int) edge.x - 6, l.getHeight(Heightmap.Types.MOTION_BLOCKING, (int) edge.x - 6, (int) edge.z + 10 + i * 6), (int) edge.z + 10 + i * 6)); }); }
             case 33 * SECOND -> { shot(mc, "woods-tornado"); rate(mc, ""); }
             case 41 * SECOND -> rate(mc, "with a tornado");
+            case 23 * SECOND + 10 -> { if (!Boolean.getBoolean("eternia.smoke.still")) { op("tp @s ~-5 ~ ~"); op("tick rate 8"); } }   // time for a picture of every tick
+            case 35 * SECOND -> { if (!Boolean.getBoolean("eternia.smoke.still")) op(String.format("tp @s %d %d %d -90 2", (int) edge.x - 21, (int) edge.y + 5, (int) edge.z + 33)); }
+            case 47 * SECOND -> op("tick rate 20");
             case 26 * SECOND, 30 * SECOND, 36 * SECOND, 44 * SECOND -> { var server = mc.getSingleplayerServer(); Smoke.LOG.info("Eternia smoke: sights here, tornado tore up {} blocks, server tick {} ms", eternia.world.Twister.torn, server.getAverageTickTimeNanos() / 1e6); }
             case 46 * SECOND -> op("weather clear");
             case 50 * SECOND -> shot(mc, "woods-after");
