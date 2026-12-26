@@ -49,7 +49,7 @@ public final class EvolutionTest {
         try {
             w.getServer().setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
             for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) w.setBlock(o.offset(x, 0, z), Blocks.STONE.defaultBlockState(), 2);
-            for (var s : Step.ALL) { Evolution.type(s.from()); Evolution.type(s.to()); Evolution.type(s.personTo()); }
+            for (var s : Step.ALL) if (!s.from().startsWith(Step.RACE)) { Evolution.type(s.from()); Evolution.type(s.to()); Evolution.type(s.personTo()); }
             long now = w.getGameTime(), later = now + 100000;
 
             // A villager left where it fell rises as itself; a buried one and a burnt one do not.

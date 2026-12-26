@@ -39,9 +39,29 @@ A monster deserves a place if it is seasoned (1.5 times its birth Tao), has kill
 
 Creepers don't join in, and nobody challenges something with more than twice its health. Only loaded areas count. Each looks at the 16 holders once every ten seconds, never at the area around it.
 
+## Players
+
+"Dying to a zombie? Like the infection spread" (GOD/Noxys). Code: `eternia.race.Undeath`. Player races are forms in the same file, written `race:human`.
+
+| From | To | When |
+|---|---|---|
+| Human | **Ghoul** | Killed by a zombie of any kind, a ghoul, or a ghoul player. A villager's odds: never on Easy, half the time on Normal, always on Hard |
+| Ghoul | Skeleton | 3 Minecraft days of play (an hour) without meat or a kill; it is warned a day before |
+| Skeleton | Ghoul | 5 seconds after any Regeneration |
+| Ghoul | Human | A minute after eating a golden apple with Weakness |
+| Ghoul | Human | It has taken 1,000 Tao from its kills (or as much as it can hold, if that is more) and sleeps through a night |
+
+- **Both:** the undead leave them alone until struck, bosses excepted. No drowning, poison or hunger sickness. Light hurts half as much again, and powers against the undead work on them.
+- **Ghoul:** bare claws deal 3 more damage and paralyse like the creature's. Only meat and fish feed it, and a kill gives 3 food.
+- **Skeleton:** never hungry and heals slowly, arrows deal a quarter more, 2 hearts fewer, burns in sunlight without a helmet.
+- **What stays:** abilities, skills, points and the Wish. Humankind's double mastery is lost until they are human again.
+- **Only humans turn.** Half-dragons and half-demons can't be infected.
+- **Look:** a ghoul keeps the player's own skin under dead flesh; a skeleton is bones (`tools/generate_undead_players.py`).
+- **Testing:** `/evolve <players> ghoul`, `skeleton` or `human`.
+
 ## Decided, not built
 
-- **Races:** a human can degrade into a skeleton or a ghoul, and a ghoul can evolve into a human. Other races have evolutions too; Tensura's system is the reference. Forms in the file are plain ids, so a player race can be one, but nothing changes players yet.
+- **Other races** have evolutions too; Tensura's system is the reference.
 
 ## Open
 

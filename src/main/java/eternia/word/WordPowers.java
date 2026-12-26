@@ -609,7 +609,7 @@ public final class WordPowers {
         bad.forEach(e::removeEffect);
     }
 
-    static boolean undead(LivingEntity e) { return e.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.UNDEAD); }
+    static boolean undead(LivingEntity e) { return eternia.race.Undeath.is(e); }
 
     /** Every creature within {@code r} that is hunting the player stops. */
     static void forget(ServerPlayer p, double r) {

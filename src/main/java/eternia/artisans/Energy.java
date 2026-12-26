@@ -54,6 +54,7 @@ final class Energy {
         mob.addTag("eternia_soul_taken");
         // Native creature souls: the killer captures part of the creature's actual Tao, the rest returns to the area.
         int added=eternia.life.Souls.harvestKill(mob,p);
+        eternia.race.Undeath.absorbed(p,added);
         Meditation.get(p).setDirty();sync(p);
         if(added>0)Artisans.tell(p,"Absorbed "+added+" Tao"+(Runes.pool(p).current()>Runes.pool(p).max()?" • over-saturation!":""));
     }

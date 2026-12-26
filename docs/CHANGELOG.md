@@ -9,6 +9,17 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Players can turn undead
+
+Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.
+
+- **A human killed by a zombie or ghoul can rise as a ghoul,** with a villager's odds: never on Easy, half the time on Normal, always on Hard.
+- **Ghoul players** have paralysing claws and are left alone by the undead, but only meat and kills feed them. An hour without either and they rot to a skeleton.
+- **Skeleton players** never hunger and shoot harder, but are frail and burn in sunlight. Regeneration brings the flesh back.
+- **Human again:** Weakness and a golden apple, or take 1,000 Tao from kills and sleep.
+- **Test:** the client launch test takes a real player through every step. `/evolve <players> ghoul` skips the dying.
+- **Provisional:** the look and every number.
+
 # Piglins and hoglins with instincts
 
 Author: Claude. Asked for by GOD/Noxys (26 Dec 2026). Rules: `docs/CREATURE_LIVES.md`.

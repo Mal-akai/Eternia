@@ -67,6 +67,7 @@ grep -q "Eternia smoke: enchantment visuals OK" smoke-client.log || fail "enchan
 grep -q "Eternia smoke: skill weather OK" smoke-client.log || fail "skill weather: $(grep -o "skill weather FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: mastery ok" smoke-client.log || fail "skill mastery test failed" smoke-client.log
 grep -q "Eternia smoke: drew eternia:textures/entity/rig_test" smoke-client.log || fail "model renderer never drew the Rig Test creature" smoke-client.log
+grep -q "Eternia smoke: undead players OK" smoke-client.log || fail "undead players: $(grep -o "undead players FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: drew eternia:textures/entity/graybox_dragon" smoke-client.log || fail "model renderer never drew the placeholder dragon" smoke-client.log
 grep -q "Eternia smoke: wing landings: passed" smoke-client.log || fail "wing fall and crash damage test did not pass" <(grep "Eternia smoke: wing landings" smoke-client.log)
 grep -q "Eternia smoke: dragon breath OK" smoke-client.log || fail "dragon breath: $(grep -o "dragon breath FAILED.*" smoke-client.log | head -1)" smoke-client.log

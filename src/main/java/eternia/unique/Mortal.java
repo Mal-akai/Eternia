@@ -20,7 +20,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EntityType;
@@ -65,7 +64,7 @@ final class Mortal {
         out.put(ID + "_5", new Uniques.Skill(Theme.DARK, (p, power) -> zone(p, 12, Uniques.ticks(8, power), true, "For a moment, nobody here can die")));
     }
 
-    static boolean undead(LivingEntity e) { return e.typeHolder().is(EntityTypeTags.UNDEAD) || Doubles.is(e); }
+    static boolean undead(LivingEntity e) { return eternia.race.Undeath.is(e) || Doubles.is(e); }
     static boolean owes(ServerPlayer p) { return OWED.containsKey(p.getUUID()); }
 
     // ---- skills ----

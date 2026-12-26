@@ -156,7 +156,7 @@ public final class Creation {
         var d = PlayerPoints.journal(p);
         int before = d.getIntOr("lessonMask", 0);
         if (before == 7 || !d.getBooleanOr("created", false) || WhiteRoom.in(p)) return;
-        String race = d.getStringOr("race", "");
+        String race = eternia.race.Undeath.born(p);
         String reward = FirstBreath.reward(race);
         if (reward.isEmpty()) return;
         int after = FirstBreath.mark(before, race, d.getStringOr("gift", ""), d.getStringOr("firstLesson", ""), cast);
