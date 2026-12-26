@@ -122,6 +122,10 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     int age,elapsed;
     /** Growth stage, 0 (hatchling) and up; 3 and above count as adult. */
     public int growth(){return age;}
+    /** Home and grown: the den itself fights for it. */
+    public boolean inLair(){return Lair.home(this);}
+    @Override public boolean fireImmune(){return art().equals("inferno")||super.fireImmune();}
+    @Override public boolean canBreatheUnderwater(){return art().equals("water")||super.canBreatheUnderwater();}
     java.util.UUID premature,eggThief;
     private java.util.UUID announcedTarget;
     private boolean hunt;
@@ -731,7 +735,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             }
         }
     }
-    private net.minecraft.core.particles.SimpleParticleType effect(){
+    net.minecraft.core.particles.SimpleParticleType effect(){
         return switch(profile.power()){
             case "radiance" -> ParticleTypes.END_ROD;
             case "quake" -> ParticleTypes.CRIT;
