@@ -7,6 +7,8 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.resources.Identifier;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -169,6 +171,10 @@ public final class Mastery {
         var bad = new ArrayList<String>();
         var pulse = Abilities.ALL.get("tao_pulse");
         boolean creative = p.getAbilities().instabuild;
+        // The launch script buys a perk with a small critical chance; a chance critical would upset the checks that compare two blows.
+        var crit = p.getAttribute(eternia.power.Stats.CRIT_CHANCE);
+        var noCrit = new AttributeModifier(Identifier.fromNamespaceAndPath("eternia", "test_no_crit"), -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        crit.addTransientModifier(noCrit);
         try {
             j.put(MasteryRules.KEY, new CompoundTag());
             j.putString("race", "dragon"); used(p, pulse, false);
@@ -201,6 +207,7 @@ public final class Mastery {
             return "mastery ok: per use other race " + other + ", human " + human + "; damage " + plain + ", level 50 " + half + ", level 100 " + full
                 + "; barrier " + ticks + " ticks; saved " + stored + "; " + chain;
         } finally {
+            crit.removeModifier(noCrit);
             j.putString("skills", skills); p.setData(Progress.SLOTTED, new ArrayList<>(keys)); p.getAbilities().instabuild = creative;
             j.putString("race", race); j.put(MasteryRules.KEY, saved); PlayerPoints.save(p);
         }
