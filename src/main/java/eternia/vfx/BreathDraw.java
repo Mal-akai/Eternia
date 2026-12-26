@@ -351,13 +351,15 @@ public final class BreathDraw {
             }
         }
 
-        /** A ring standing across the flow, dished like a cone so it never vanishes edge-on, with an ink line on both sides. */
+        /** A ring standing across the flow, with an ink line on both sides. Seen from its edge it would be a bare stick, so there it thins out and goes. */
         void hoop(Vec3 c, Vec3 axis, double r, double wide, int color) {
+            double facing = Math.abs(axis.dot(c.normalize()));
+            wide *= Math.clamp((facing - .16) * 5, 0, 1);
             if (r <= wide || wide < .01) return;
             int n = 28;
             double line = .03 + wide * .22;
             for (int i = 0; i < n; i++) {
-                Vec3 a = around(i * 2 * Math.PI / n), b = around((i + 1) * 2 * Math.PI / n), dish = axis.scale(-wide), rim = axis.scale(line);
+                Vec3 a = around(i * 2 * Math.PI / n), b = around((i + 1) * 2 * Math.PI / n), dish = axis.scale(-wide * .5), rim = axis.scale(line);
                 flat(c.add(a.scale(r - wide)), c.add(b.scale(r - wide)), c.add(b.scale(r)).add(dish), c.add(a.scale(r)).add(dish), color);
                 flat(back(c.add(a.scale(r - wide - line)).add(rim)), back(c.add(b.scale(r - wide - line)).add(rim)),
                     back(c.add(b.scale(r + line)).add(dish).subtract(rim)), back(c.add(a.scale(r + line)).add(dish).subtract(rim)), st.ink);
