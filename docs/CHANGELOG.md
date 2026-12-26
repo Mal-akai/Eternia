@@ -9,6 +9,23 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Skills that change the weather
+
+Author: Claude, for GOD/Noxys (26 Dec): "i really want this to be done correctly if visually are too much players will resent the weather. Or if its too laggy they will ask me to clear it."
+
+- **Ice area skills** (Blizzard, Frost Nova, Frostfall, and Freeze Solid at its stronger stage) lay one layer of snow on natural ground and freeze still water around them.
+- **Fire area skills** (Flame Wall, Meteor, Conflagration, Heatwave and the like) melt snow and ice. They never set the land on fire or dry up water.
+- **It is small and short.** An area reaches 4 blocks past the skill (8 to 16 blocks) and lasts about 1.5 to 2 minutes. Then the snow and ice the skill made are taken away again. Casting again renews or moves your one ice area and one fire area. Ice against fire: the newer skill wins the ground.
+- **Easy on the eyes:** about 24 snowflakes at most, or fewer embers, however many skills are cast, none within 3 blocks of your face. No new rain, fog, sound or screen effect. If it is already raining, the rain turns to snow over an ice area and stops over a fire area.
+- **Easy on the computer:**
+  - The Particles video setting is obeyed: Decreased halves the flakes, Minimal shows none. Under 40 frames a second they are halved, under 25 there are none.
+  - Blocks change in one batch a second, at most 16 columns an area and 64 for the whole server. A server slower than 45 ms a tick skips its turn.
+- **Safe:** nothing changes within 3 blocks of a build, in caves, under a roof or outside the overworld. A skill's cold or heat never causes Exhaustion, but a fire skill can shelter you from extreme cold and an ice skill from extreme heat.
+- **For operators:** `/skillweather clear` ends all of it and puts the land back at once. `/skillweather off` and `on` switch it for the whole server.
+- **CI checks** that ice covers and freezes, builds stay clean, fire melts, the land is put back exactly, casting again adds nothing and the off switch works. For pictures: `-Deternia.smoke.weather=true` (`eternia.dev.WeatherShots`).
+- **Not done:** The One's authored legendary scenes, dragon breath and Mythic abilities leave no weather yet. If the server stops mid-skill, leftover snow melts at the season's own slower pace.
+- **PROVISIONAL:** every size, time and limit.
+
 # Wild dragons in every home, and dens that fight back
 
 Author: Claude. Chosen by GOD/Noxys (25 Dec 2026). Details, homes and all 24 lair actions: `docs/WILD_DRAGONS.md`.

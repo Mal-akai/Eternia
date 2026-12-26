@@ -144,6 +144,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.dragonkind.AnatomyTest.test(server.overworld(), player));
             LOG.info("Eternia smoke: {}", eternia.power.Vfx.rulesTest());
             LOG.info("Eternia smoke: {}", eternia.creation.FirstBreath.selfTest());
+            LOG.info("Eternia smoke: {}", eternia.world.SkillWeather.test(player));
             LOG.info("Eternia smoke: {}", eternia.world.Seasons.test(player));
             LOG.info("Eternia smoke: {}", eternia.world.Disasters.test(player));
             LOG.info("Eternia smoke: {}", eternia.world.Exposure.test(player));
