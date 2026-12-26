@@ -10,7 +10,7 @@ final class ScrollArt {
             case "art_whirlwind", "field_catch", "spell_feather_fall", "spell_wind_cutter", "technique_falling_form", "universal_soft_landing" -> "wind";
             case "art_ground_pound", "art_iron_body", "field_quarry", "ground_slam", "spell_stone_bullet", "universal_patient_hands", "universal_stone_breath" -> "stone";
             case "art_intimidate", "field_veil", "spell_poison_cloud", "spell_shadow_bind", "spell_soul_drain", "technique_measured_feint" -> "shade";
-            case "field_trail", "magic_sense", "spell_danger_sense", "spell_night_eye", "universal_danger_sense", "universal_echo_sense", "universal_night_sense", "universal_residue_sense" -> "sight";
+            case "field_trail", "magic_sense", "spell_danger_sense", "spell_greater_colonoscopy", "spell_lesser_colonoscopy", "spell_night_eye", "universal_danger_sense", "universal_echo_sense", "universal_night_sense", "universal_residue_sense" -> "sight";
             case "art_last_stand", "art_second_skin", "field_tuck", "iron_skin", "spell_barrier", "universal_braced_guard", "universal_measured_counter", "universal_shield_advance" -> "guard";
             case "art_backstep", "art_leap", "art_lunge", "dash", "field_switchback", "spell_blink", "spell_haste", "technique_sweeping_step", "universal_backstep", "universal_enduring_stride", "universal_leaping_step", "universal_lunge" -> "step";
             case "art_adrenaline", "art_battle_cry", "art_meditate", "field_rally", "spell_cure", "spell_gravity", "spell_holy_light" -> "spirit";

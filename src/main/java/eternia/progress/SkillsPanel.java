@@ -56,6 +56,8 @@ final class SkillsPanel extends Screen {
                 else out.add(new Row(group, "sealed:" + sk.id(), sk.name() + "  (Rank " + eternia.mythic.Strain.roman(sk.rank()) + ")"));
             }
         }
+        for (var magic : eternia.magic.Magic.values())
+            for (String id : ids) if (eternia.magic.Magic.of(id) == magic) add(out, magic.title + "  (" + magic.people + ")", id);
         for (var fuel : Ability.Fuel.values()) {
             String group = switch (fuel) { case STAMINA -> "Physical (Stamina)"; case MANA -> "Magical (Mana)"; case TAO -> "Soul (Tao)"; };
             for (String id : ids) { var a = Abilities.ALL.get(id); if (a != null && a.fuel() == fuel) add(out, group, id); }
@@ -86,6 +88,8 @@ final class SkillsPanel extends Screen {
         if (Mastery.previous(id) != null) return "Evolved from " + Mastery.previous(id).name();
         if (id.equals("tao_sight")) return "Your soul (100 Tao)";
         for (var n : TreeData.NODES.values()) if (id.equals(n.ability())) return "Soul Tree: " + n.name();
+        var magic = eternia.magic.Magic.of(id);
+        if (magic != null) return "Learned from a spell scroll (" + magic.title + ", " + magic.people + ")";
         return "Learned from a skill scroll (Universal Skill)";
     }
 
@@ -139,7 +143,7 @@ final class SkillsPanel extends Screen {
             if (AbilityIcons.draw(g, a.id(), dx, ty, 24)) ty += 28;
             int points = points(a.id()), level = MasteryRules.level(points), next = MasteryRules.next(level);
             g.text(font, a.name(), dx, ty, GOLD, true); ty += 12;
-            ty = g.textWithWordWrap(font, Component.literal(a.description()), dx, ty, dw, CREAM, false) + 6;
+            ty = g.textWithWordWrap(font, eternia.text.Emphasis.CHAT.of(a.description()), dx, ty, dw, CREAM, false) + 6;
             if (!eternia.mythic.Mythic.is(a.id())) {   // Mythic skills grow by rank instead
                 g.text(font, "Level " + level + " / " + MasteryRules.CAP + (s.human() ? "  x" + MasteryRules.HUMAN : ""), dx, ty, GOLD, false); ty += 11;
                 bar(g, dx, ty, Math.min(dw, 140), points); ty += 6;
@@ -147,7 +151,8 @@ final class SkillsPanel extends Screen {
                     + (next == 0 ? " Mastered." : " At level " + next + ": " + MasteryRules.buff(next) + (next == MasteryRules.CAP && Mastery.next(a.id()) != null ? ", and it evolves into " + Mastery.next(a.id()).name() : "") + ".")), dx, ty, dw, MUTED, false) + 4;
             }
             String fuel = a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase();
-            String cost = eternia.mythic.Mythic.is(a.id()) ? eternia.mythic.Mythic.cost(a.id()) : MasteryRules.cost(a.cost(), level) + " " + fuel;
+            var own = eternia.magic.Magic.ofRace(s.race());
+            String cost = eternia.mythic.Mythic.is(a.id()) ? eternia.mythic.Mythic.cost(a.id()) : MasteryRules.cost(eternia.magic.Magic.cost(own, a), level) + " " + fuel + (own != null && own == eternia.magic.Magic.of(a.id()) ? "  (" + eternia.magic.Magic.KIN + "% off: your own magic)" : "");
             ty = g.textWithWordWrap(font, Component.literal("Cost: " + cost), dx, ty, dw, SKY, false) + 2;
             g.text(font, "Recharge: " + Math.round(MasteryRules.cooldown(a.cooldownTicks(), level) / 2f) / 10f + " s", dx, ty, SKY, false); ty += 11;
             ty = g.textWithWordWrap(font, Component.literal("From: " + source(a.id())), dx, ty, dw, MUTED, false) + 2;

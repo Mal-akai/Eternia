@@ -35,7 +35,7 @@ import net.minecraft.world.phys.Vec3;
  * {@code ["effect","minecraft:slowness",4,1]} (seconds, level), {@code ["self","minecraft:speed",10,0]},
  * {@code ["push",1.5,0.4]} (negative pulls), {@code ["fire",4]}, {@code ["heal",6]}, {@code ["selfheal",6]},
  * {@code ["dash",1.8,0.3]}, {@code ["blink",12]}, {@code ["stamina",40]}, {@code ["cleanse"]}, {@code ["shield",8]},
- * {@code ["forget",16]}, {@code ["gather",8]}, {@code ["lift",0.8]}, {@code ["freeze",3]}.
+ * {@code ["forget",16]}, {@code ["gather",8]}, {@code ["lift",0.8]}, {@code ["freeze",3]}, {@code ["checkup"]}.
  * Once a Word is Attuned its abilities hit half again as hard, last longer and reach further.
  */
 public final class SpecPowers {
@@ -44,7 +44,7 @@ public final class SpecPowers {
     public static final Set<String> PHYSICAL = new HashSet<>();
     /** Aristotle's files first, then Claude's generated ones (a Word or skill id already loaded keeps the first). */
     static final String[] KIT_FILES = {"/eternia/registry/word_kits.json", "/eternia/registry/word_kits_claude.json"};
-    static final String[] SKILL_FILES = {"/eternia/registry/universal_skills.json", "/eternia/registry/universal_skills_claude.json", "/eternia/registry/first_breath.json", "/eternia/registry/race_skills.json", "/eternia/registry/evolved_skills.json"};
+    static final String[] SKILL_FILES = {"/eternia/registry/universal_skills.json", "/eternia/registry/universal_skills_claude.json", "/eternia/registry/first_breath.json", "/eternia/registry/race_skills.json", "/eternia/registry/evolved_skills.json", "/eternia/registry/spells.json"};
 
     public static JsonObject readPublic(String path) { return read(path); }
 
@@ -170,6 +170,7 @@ public final class SpecPowers {
                 p.teleportTo(to.x, Math.max(to.y - 1.5, p.level().getMinY()), to.z);
                 p.fallDistance = 0;
             }
+            case "checkup" -> eternia.magic.Colonoscopy.examine(p, targets, s.size() > 1);
             case "race" -> eternia.race.Physiology.act(p, s.get(1).getAsString());
             default -> { }
         }
@@ -209,6 +210,7 @@ public final class SpecPowers {
     public static List<String> problems(JsonObject a) {
         var bad = new ArrayList<String>();
         try { Vfx.Theme.valueOf(str(a, "theme", "TAO")); } catch (Exception ex) { bad.add(a.get("name").getAsString() + ": theme"); }
+        if (a.has("magic")) try { eternia.magic.Magic.valueOf(str(a, "magic", "")); } catch (Exception ex) { bad.add(a.get("name").getAsString() + ": magic"); }
         if (a.has("do")) for (var s : a.getAsJsonArray("do")) {
             var st = s.getAsJsonArray();
             String op = st.get(0).getAsString();

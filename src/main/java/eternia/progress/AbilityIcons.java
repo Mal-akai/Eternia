@@ -134,9 +134,21 @@ final class AbilityIcons {
 
     private AbilityIcons() {}
 
+    /** A spell's own picture, textures/gui/spell/ID.png, or empty if nobody has drawn it yet. */
+    private static final Map<String, java.util.Optional<Identifier>> SPELLS = new java.util.HashMap<>();
+    private static boolean spell(GuiGraphicsExtractor g, String id, int x, int y, int size) {
+        if (eternia.magic.Magic.of(id) == null) return false;
+        var art = SPELLS.computeIfAbsent(id, k -> {
+            var file = Identifier.fromNamespaceAndPath("eternia", "textures/gui/spell/" + k + ".png");
+            return net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(file).map(r -> file);
+        });
+        art.ifPresent(file -> PortGui.blit(g, file, x, y, size, size, 0, 0, TILE, TILE, TILE, TILE));
+        return art.isPresent();
+    }
+
     static boolean draw(GuiGraphicsExtractor g, String id, int x, int y, int size) {
         Integer tile = TILES.get(id);
-        if (tile == null) return false;
+        if (tile == null) return spell(g, id, x, y, size);
         PortGui.blit(g, ATLAS, x, y, size, size, (tile % COLS) * TILE, (tile / COLS) * TILE, TILE, TILE, WIDTH, HEIGHT);
         return true;
     }

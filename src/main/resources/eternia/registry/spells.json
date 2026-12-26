@@ -1,0 +1,43 @@
+{
+ "skills": [
+  {
+   "id": "spell_lesser_colonoscopy",
+   "name": "Lesser Colonoscopy",
+   "desc": "A surprise checkup. {-4 damage} and your target **hops away yelping**. You see its **hearts and armour**, and may {+find something it swallowed}. Roll a 1 on the d20 and {-you lose your appetite}.",
+   "magic": "MAGIK",
+   "fuel": "MANA",
+   "cost": 20,
+   "cd": 10,
+   "mana": 20,
+   "target": "aimed",
+   "range": 8,
+   "radius": 0,
+   "theme": "LIGHT",
+   "do": [
+    ["damage", 4, "LIGHT"],
+    ["checkup"],
+    ["push", 0.5, 0.55]
+   ]
+  },
+  {
+   "id": "spell_greater_colonoscopy",
+   "name": "Greater Colonoscopy",
+   "desc": "The whole waiting room gets one. {-8 damage} to everything **within 5 blocks** of where you aim, thrown high and **walking funny for 6 seconds**. {+Flushes out every good effect} they had.",
+   "magic": "MAGIK",
+   "fuel": "MANA",
+   "cost": 60,
+   "cd": 40,
+   "mana": 100,
+   "target": "aimed_area",
+   "range": 16,
+   "radius": 5,
+   "theme": "LIGHT",
+   "do": [
+    ["checkup", "greater"],
+    ["damage", 8, "LIGHT"],
+    ["push", 0.6, 0.85],
+    ["effect", "minecraft:slowness", 6, 1]
+   ]
+  }
+ ]
+}

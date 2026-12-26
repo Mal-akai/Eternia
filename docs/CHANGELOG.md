@@ -9,6 +9,17 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Magik, High Magik, Draconic and Demonic Magic
+
+Author: Claude. Asked for by GOD/Noxys (26 Dec 2026). Rules, numbers and how to add a spell: `docs/SPELLS.md`.
+
+- **Four kinds of magic,** one for each people. Each has its own heading on the skills page and its own colour on scrolls.
+- **Lesser Colonoscopy** (Magik): one target yelps and hops away. You see its health and armour, and may find something it swallowed.
+- **Greater Colonoscopy** (Magik): the same for a whole group, and it flushes out their good effects.
+- **Key facts stand out** in every skill's description, on scrolls and on the skills page.
+- **Test:** the client launch test casts both spells and checks every spell's scroll and price.
+- **Provisional:** all numbers, and that anyone can learn any spell while your own people's magic costs 25% less.
+
 # Elves and halflings are born
 
 Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.

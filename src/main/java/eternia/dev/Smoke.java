@@ -167,6 +167,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.race.Physiology.test(player));
             LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.race.UndeathTest.test(player)));
             LOG.info("Eternia smoke: {}", eternia.race.Birth.test(player));
+            LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.magic.SpellTest.test(player)));
             LOG.info("Eternia smoke: {}", eternia.race.Wish.test());
             if (System.getProperty("eternia.smoke.breath") == null) eternia.dragonkind.BreathTest.soon(player);
             try { LOG.info("Eternia smoke: {}", eternia.progress.Mastery.test(player)); }
