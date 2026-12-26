@@ -37,6 +37,7 @@ import java.util.List;
  * <li><b>Demon Physiology</b>: Energy Body (double mana that refills fast); <b>Mana Is Life</b> (at 0 mana you lose
  * health very fast, then die); Dematerialize (ghost form: physical damage passes through you, magic hits twice as hard,
  * and it drains mana); Mana Sense.</li>
+ * <li><b>Undead</b>: a human killed by a zombie rises as a ghoul, and may rot to a skeleton ({@link Undeath}).</li>
  * <li><b>Humankind</b>: double mastery ({@link eternia.progress.Mastery}) and the Wish's bonus skill ({@link Wish}).</li>
  * </ul>
  * The active skills are data in eternia/registry/race_skills.json, and they call into {@link #act}.
@@ -56,6 +57,7 @@ public final class Physiology {
         NeoForge.EVENT_BUS.addListener(Physiology::tick);
         NeoForge.EVENT_BUS.addListener(Physiology::incoming);
         NeoForge.EVENT_BUS.addListener(Physiology::attack);
+        Undeath.register();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) grant(p); });
     }
 
@@ -80,6 +82,7 @@ public final class Physiology {
         String r = race(p);
         if (p.tickCount % 40 == 0) passives(p, r);
         if (p.tickCount % 10 == 1) DragonLook.update(p, r.equals("dragon"));
+        Undeath.tick(p, r);
         if (r.equals("demon")) demonTick(p, l);
         if (r.equals("dragon")) dragonTick(p, l);
     }
@@ -88,7 +91,7 @@ public final class Physiology {
         boolean dragon = r.equals("dragon"), demon = r.equals("demon");
         mod(p, Attributes.ARMOR, ARMOR, dragon ? 4 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.ARMOR_TOUGHNESS, TOUGH, dragon ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.MAX_HEALTH, HEALTH, dragon ? 6 : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.MAX_HEALTH, HEALTH, dragon ? 6 : r.equals(Undeath.SKELETON) ? -4 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, dragon ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.SCALE, SIZE, dragon ? .12 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, eternia.power.Stats.MAX_MANA, MANA, demon ? 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);

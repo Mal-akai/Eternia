@@ -33,10 +33,15 @@ public class Ghoul extends Beast implements Enemy {
 
     @Override void carry(LivingEntity t) {
         super.carry(t);
-        long now = level().getGameTime();
-        if (now < t.getPersistentData().getLongOr(SAFE_UNTIL, 0L) || t.typeHolder().is(net.minecraft.tags.EntityTypeTags.UNDEAD)) return;
+        hold(this, t);
+    }
+
+    /** A claw that paralyses, a creature's or a player's. */
+    public static void hold(LivingEntity by, LivingEntity t) {
+        long now = by.level().getGameTime();
+        if (now < t.getPersistentData().getLongOr(SAFE_UNTIL, 0L) || eternia.race.Undeath.is(t)) return;
         t.getPersistentData().putLong(SAFE_UNTIL, now + SAFE);
-        t.addEffect(new MobEffectInstance(Status.PARALYSIS, HOLD, 0), this);
+        t.addEffect(new MobEffectInstance(Status.PARALYSIS, HOLD, 0), by);
     }
 
     @Override protected SoundEvent getAmbientSound() { return SoundEvents.HUSK_AMBIENT; }

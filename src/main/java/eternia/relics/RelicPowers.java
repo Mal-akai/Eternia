@@ -15,7 +15,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -331,7 +330,7 @@ public final class RelicPowers {
     }
 
     private static boolean unholy(LivingEntity e) {
-        return e.getType().builtInRegistryHolder().is(EntityTypeTags.UNDEAD) || e instanceof ServerPlayer q && eternia.race.Physiology.race(q).equals("demon");
+        return eternia.race.Undeath.is(e) || e instanceof ServerPlayer q && eternia.race.Physiology.race(q).equals("demon");
     }
 
     /** After a blow with a relic lands. */
