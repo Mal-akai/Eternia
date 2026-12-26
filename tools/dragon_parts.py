@@ -97,37 +97,35 @@ def claw(element):
     return im
 
 
+EYE_WHITE = "4a3450 8a6a80 c4a8a8 e8d8c8 faf4e6".split()
+VEINS = {(11, 4), (10, 4), (9, 3), (8, 3), (7, 3), (12, 5), (12, 6), (12, 7), (11, 8), (11, 9), (11, 5), (10, 6), (9, 6), (5, 4), (6, 4), (12, 10), (10, 12)}
+NERVE = {(12, 3): 3, (13, 3): 2, (13, 2): 4, (14, 2): 3, (14, 1): 4, (15, 1): 2, (15, 0): 4, (13, 1): 3, (12, 2): 4, (14, 3): 1}
+
+
 def eye(element):
-    """A slit eye between two scaled lids; what sits on the lids tells the element's kind."""
+    """A plucked eyeball: pale and veined, looking out to the lower left, with the nerve still on its back."""
     ramps, im = ramps_of(element), Image.new("RGBA", (16, 16))
-    kind = NESTS[element][0]
-    for x in range(16):
-        out = abs(x - 7.5)
-        lid, ball = 6.6 * math.sqrt(max(0, 1 - (out / 8.3) ** 2)), 4.6 * math.sqrt(max(0, 1 - (out / 6.9) ** 2))
-        for y in range(16):
-            up = abs(y - 8)
-            if up > lid:
+    for place, step in NERVE.items():
+        im.putpixel(place, tone(ramps["wing"], step))
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x - 6.5, y - 8.5
+            r = math.hypot(dx, dy)
+            if r > 6.55 or abs(dx) > 6.2 or abs(dy) > 6.2:
                 continue
-            r = math.hypot(x - 7.5, y - 8)
-            if up > ball or out > 6.8:
-                c = marked(element, x, y + (0 if y < 8 else 2), ramps, "hide", 4.4 - x * .16 - (y > 8) * 1.3)
-            elif abs(x - 7.5) < (1 if up < 3 else .6) and up < 4.2:
-                c = tone(ramps["hide"], 0)
-            elif r < 4.7:
-                c = tone(ramps["glow"], 3 + (r < 2.4) - (r > 3.8) * 1.3 - (x + y - 15) * .17)
+            iris = math.hypot((x - 5) / 3.6, (y - 9.5) / 3.9)
+            if iris < 1 and abs(x - 5 + (y - 9.5) * .12) < .75 and abs(y - 9.5) < 3.2:
+                pupil = tone(ramps["hide"], 0)[:3]
+                c = tuple(int(v * min(1, 60 / max(pupil))) for v in pupil) + (255,)       # pale dragons need a dark slit too
+            elif iris < 1:
+                c = tone(ramps["glow"], 0 if iris > .8 else 2.4 + (y - 9.5) * .45 - (iris > .6) * .6)
+            elif (x, y) in VEINS:
+                c = tone(ramps["wing"], 3)
             else:
-                c = tone(ramps["glow"], .2 - (y > 8))
-            if up <= ball and up > ball - 1 and y < 8 and r >= 1:      # shadow of the upper lid
-                c = tuple(int(v * .6) for v in c[:3]) + (255,)
+                c = tone(EYE_WHITE, 3 - (dx + dy) / 6.6 * 1.3 - (r > 5.7) * 1.2)
             im.putpixel((x, y), c)
-    im.putpixel((5, 6), (255, 255, 255, 255))
-    im.putpixel((6, 6), tone(ramps["glow"], 5))
-    growth = {"spike": (((2, 2), 3), ((1, 1), 4), ((13, 2), 2), ((14, 1), 3), ((7, 0), 4), ((8, 1), 3)),
-              "twig": (((3, 1), 3), ((5, 0), 4), ((10, 0), 3), ((12, 1), 2), ((1, 3), 3), ((14, 3), 2)),
-              "puff": (((1, 4), 4), ((2, 3), 4), ((0, 6), 3), ((14, 4), 3), ((13, 3), 3), ((15, 6), 2))}[kind]
-    nest = NESTS[element][1].split()
-    for place, step in growth:
-        im.putpixel(place, tone(nest, step - 1))
+    im.putpixel((3, 7), (255, 255, 255, 255))
+    im.putpixel((4, 7), tone(ramps["glow"], 5))
     return im
 
 

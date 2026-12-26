@@ -20,7 +20,7 @@ Author: Claude. Asked for by GOD/Noxys (26 Dec 2026) and approved the same day.
 
 # Dragon parts redrawn
 
-Author: Claude. Finishes the redraw asked for by GOD/Noxys (26 Dec 2026). The designs are waiting for their look.
+Author: Claude. Finishes the redraw asked for by GOD/Noxys (26 Dec 2026), who picked the plucked eyeballs.
 
 - **Scales, claws, eyes, hearts and blood of all twelve elements** carry the colours and markings of their dragon: cracked rock for fire, mossy bark for earth, and so on. Only the icons change.
 
