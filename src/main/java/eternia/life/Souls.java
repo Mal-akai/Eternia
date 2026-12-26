@@ -21,13 +21,14 @@ public final class Souls {
 
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "eternia");
     public static final Supplier<AttachmentType<CreatureSoul>> CREATURE = ATTACHMENTS.register("creature_soul",
-        () -> AttachmentType.builder(() -> CreatureSoul.UNBORN).serialize(CreatureSoul.CODEC, s -> !s.unborn()).build());
+        () -> AttachmentType.builder(() -> CreatureSoul.UNBORN).serialize(CreatureSoul.CODEC, s -> !s.unborn()).copyOnDeath().build());
 
     public static void register(IEventBus bus) {
         ATTACHMENTS.register(bus);
         NeoForge.EVENT_BUS.addListener(Souls::spawned);
         Growth.register();
         Instincts.register();
+        eternia.evolution.Evolution.register();
     }
 
     public static SoulView of(LivingEntity e) {

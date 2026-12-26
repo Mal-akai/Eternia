@@ -29,6 +29,7 @@ grep -q "Eternia smoke: wild dragons and lairs OK" smoke-server.log || fail "wil
 grep -q "Eternia smoke: mythical beasts OK" smoke-server.log || fail "mythical beasts: $(grep -o "mythical beasts FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "mimics FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls: $(grep -o "living souls FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: undead forms OK" smoke-server.log || fail "undead forms: $(grep -o "undead forms FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: summoned rig_test" smoke-server.log || fail "Rig Test was not summoned" smoke-server.log
 [ "$side" = server ] && { echo "SMOKE server OK"; exit 0; }
 

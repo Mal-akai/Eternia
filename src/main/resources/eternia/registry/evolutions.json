@@ -1,0 +1,18 @@
+{
+  "about": "What a creature can become. when: death (the body rises if left unburied), starved (days without a meal), effect (a potion effect brings it back). personTo replaces to for undead that used to be people.",
+  "steps": [
+    {"from": "minecraft:villager",        "to": "minecraft:zombie_villager", "when": "death", "seconds": 30},
+    {"from": "minecraft:pillager",        "to": "minecraft:zombie_villager", "when": "death", "seconds": 30},
+    {"from": "minecraft:vindicator",      "to": "minecraft:zombie_villager", "when": "death", "seconds": 30},
+    {"from": "minecraft:evoker",          "to": "minecraft:zombie_villager", "when": "death", "seconds": 30},
+    {"from": "minecraft:illusioner",      "to": "minecraft:zombie_villager", "when": "death", "seconds": 30},
+    {"from": "minecraft:zombie",          "to": "minecraft:skeleton", "when": "starved", "days": 3},
+    {"from": "minecraft:zombie_villager", "to": "minecraft:skeleton", "when": "starved", "days": 3},
+    {"from": "minecraft:husk",            "to": "minecraft:parched",  "when": "starved", "days": 3},
+    {"from": "minecraft:drowned",         "to": "minecraft:bogged",   "when": "starved", "days": 3},
+    {"from": "minecraft:skeleton",        "to": "minecraft:zombie",  "personTo": "minecraft:zombie_villager", "when": "effect", "effect": "minecraft:regeneration", "seconds": 5},
+    {"from": "minecraft:stray",           "to": "minecraft:zombie",  "personTo": "minecraft:zombie_villager", "when": "effect", "effect": "minecraft:regeneration", "seconds": 5},
+    {"from": "minecraft:parched",         "to": "minecraft:husk",    "personTo": "minecraft:zombie_villager", "when": "effect", "effect": "minecraft:regeneration", "seconds": 5},
+    {"from": "minecraft:bogged",          "to": "minecraft:drowned", "personTo": "minecraft:zombie_villager", "when": "effect", "effect": "minecraft:regeneration", "seconds": 5}
+  ]
+}
