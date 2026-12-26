@@ -29,7 +29,7 @@ Mana now pays for the greatsword casts (was magicule). EP appraisal → `Vitals.
 - Vanilla-style knockback helper (`Kit.knock`), server-side damage helper (`Kit.hurt`).
 
 ## Set aside for now (code kept in history, nothing deleted silently)
-1. ~~Wing drawing on players and trail ribbons~~ **Done** (24 Dec 2026): `WingLayer` draws the `WingRig` mesh as a player render layer with `textures/entity/dragon_gear/{affinity}_rig.png`, and `WingEffects` draws the trails. `WingTail` adds each set's tail (`{affinity}_tail.png`). Players and mannequins get the full wings; armour stands and mobs keep the vanilla glider shape. Impact halos, ground cracks and Ascension visuals still wait.
+1. ~~Wing drawing on players and trail ribbons~~ **Done** (24 Dec 2026): `WingLayer` draws the `WingRig` mesh as a player render layer with `textures/entity/dragon_gear/{affinity}_rig.png`, and `WingEffects` draws the trails. `WingTail` adds each set's tail (`{affinity}_tail.png`). Players and mannequins get the full wings; armour stands and mobs keep the vanilla glider shape. Wing power effects, ground cracks and Ascension visuals are drawn by `ImpactView` since 25 Dec 2026 (`AuraFX` for light and psychic); their sounds are vanilla ones, listed in `assets/eternia_dragonkind/sounds.json`.
 2. **Dragon breath beam visual** (old GeckoLib bone tracking). Breath damage still works.
 3. **Egg tint colours** and the **dragon shield blocking pose**: now item-model data in 26.3.
 4. **Back slot for wings** (was Curios): wings go in the chest slot until native accessory slots exist.

@@ -10,7 +10,7 @@ import net.minecraft.client.Minecraft;
 final class WingShots {
     private WingShots() {}
     static final boolean ACTIVE = Boolean.getBoolean("eternia.smoke.wings"), TAILS = Boolean.getBoolean("eternia.smoke.tails"),
-        PLATES = Boolean.getBoolean("eternia.smoke.plates"), SUITS = Boolean.getBoolean("eternia.smoke.suits");
+        PLATES = Boolean.getBoolean("eternia.smoke.plates"), SUITS = Boolean.getBoolean("eternia.smoke.suits"), AURAS = Boolean.getBoolean("eternia.smoke.auras");
     private static final String[] ALL = {"inferno", "glacial", "earth", "tempest", "light", "withered", "water", "lightning", "thunder", "acid", "psychic", "poison"};
     private static int ticks, step;
     private static boolean turning, gliding;
@@ -36,6 +36,7 @@ final class WingShots {
             if (--roll == 0) shot("roll-" + (mc.options.getCameraType().isFirstPerson() ? "own-eyes-level" : "level"));
         }
         if (turn != 0) mc.player.yBodyRot = mc.player.yBodyRotO = mc.player.getYRot() + turn;
+        if (AURAS) { if (++ticks >= 400) auras(mc, ticks - 400); return; }
         if (++ticks < 400 || ticks % 40 != 0) return;
         if (SUITS) { suits(mc, step++); return; }
         if (PLATES) { plates(mc, step++); return; }
@@ -115,6 +116,35 @@ final class WingShots {
                 if (at % 2 == 0) shot("spread-" + ALL[at / 2]);
                 else if (at / 2 + 1 < ALL.length) wear(mc, ALL[at / 2 + 1]);
             }
+        }
+    }
+
+    /** Only with -Deternia.smoke.auras=true as well: the light and psychic powers, slowed down so each moment can be caught. */
+    private static void auras(Minecraft mc, int at) {
+        switch (at) {
+            case 0 -> {
+                mc.gui.setScreen(null);
+                for (String line : new String[]{"gamemode creative", "time set 13500", "weather clear", "execute in minecraft:overworld run tp @s 0 200 0 0 18", "fill -20 199 -20 20 199 20 minecraft:grass_block"})
+                    SmokeClient.op(mc, line);
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            }
+            case 40 -> { mc.gui.hud.toggle(); SmokeClient.op(mc, "tp @s 0 200 0 0 18"); wear(mc, "light");
+                for (String pet : new String[]{"cow ~-3 ~ ~4", "sheep ~3 ~ ~5", "wolf ~1 ~ ~7"}) SmokeClient.op(mc, "execute at @s run summon " + pet + " {NoAI:1b,Health:1f}"); }
+            case 80 -> { mc.gui.hud.getChat().clearMessages(true); SmokeClient.op(mc, "tick rate 4"); mc.options.keyShift.setDown(true); }
+            case 87 -> shot("light-1");
+            case 92 -> shot("light-2");
+            case 98 -> { shot("light-3"); mc.options.keyShift.setDown(false); }
+            case 100 -> SmokeClient.op(mc, "tick rate 20");
+            case 110 -> { SmokeClient.op(mc, "kill @e[type=!player,distance=..60]"); wear(mc, "psychic"); }
+            case 130 -> { for (String foe : new String[]{"husk ~-3 ~ ~5", "husk ~3 ~ ~4", "ravager ~0 ~ ~9"}) SmokeClient.op(mc, "execute at @s run summon " + foe + " {NoAI:1b,Invulnerable:1b}"); }
+            case 160 -> { mc.gui.hud.getChat().clearMessages(true); SmokeClient.op(mc, "tick rate 4"); mc.options.keyShift.setDown(true); }
+            case 172 -> shot("psychic-1");
+            case 177 -> shot("psychic-2");
+            case 182 -> shot("psychic-3");
+            case 188 -> { shot("psychic-4"); mc.options.keyShift.setDown(false); }
+            case 190 -> SmokeClient.op(mc, "tick rate 20");
+            case 200 -> { mc.gui.hud.toggle(); Smoke.LOG.info("Eternia UI step done"); }
+            default -> {}
         }
     }
 
