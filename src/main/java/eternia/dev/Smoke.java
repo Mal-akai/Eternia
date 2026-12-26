@@ -45,6 +45,7 @@ public final class Smoke {
         LOG.info("Eternia smoke: {}", eternia.hunt.HuntTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.dragonkind.BodyTest.test(e.getServer().overworld()));
         run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16");   // the lair test below needs these chunks awake
+        LOG.info("Eternia smoke: {}", eternia.mythical.MythicalTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: summoned rig_test at spawn");
     }
 

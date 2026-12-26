@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GAG",
+    "ANA",
+    "GAG"
+  ],
+  "key": {
+    "G": "minecraft:gold_block",
+    "A": "minecraft:amethyst_block",
+    "N": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "eternia:down_payment",
+    "count": 1
+  }
+}

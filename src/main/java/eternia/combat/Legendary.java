@@ -49,6 +49,7 @@ public final class Legendary {
     public static boolean is(LivingEntity e) {
         if (e instanceof eternia.creature.Beast b) return b.def.tier() >= 4;
         if (e instanceof eternia.dragonkind.InfernoDragon d) return d.growth() >= 3;
+        if (e instanceof eternia.mythical.MythicalBeast) return true;
         return false;
     }
 
@@ -96,7 +97,7 @@ public final class Legendary {
     static void slain(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
         LivingEntity t = e.getEntity();
         if (!(t.level() instanceof ServerLevel w) || !is(t) || !(e.getSource().getEntity() instanceof Player)) return;
-        boolean mightiest = t instanceof eternia.creature.Beast b && b.def.tier() >= 5 || t instanceof eternia.dragonkind.InfernoDragon;
+        boolean mightiest = t instanceof eternia.creature.Beast b && b.def.tier() >= 5 || t instanceof eternia.dragonkind.InfernoDragon || t instanceof eternia.mythical.MythicalBeast;
         var rng = t.getRandom();
         java.util.List<net.minecraft.world.item.ItemStack> drops = new java.util.ArrayList<>();
         if (mightiest) drops.add(new net.minecraft.world.item.ItemStack(com.eternia.dungeons.DungeonItems.EPIC.get()));

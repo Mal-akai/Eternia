@@ -325,5 +325,11 @@
   "item.eternia.magisteel_sword": "Magisteel Sword",
   "item.eternia.orichalcum_sword": "Orichalcum Sword",
   "item.eternia.troll_draught": "Troll's-Blood Draught",
-  "item.eternia.stoneward_tonic": "Stoneward Tonic"
+  "item.eternia.stoneward_tonic": "Stoneward Tonic",
+  "itemGroup.eternia.mythical": "Eternia • Mythical Beasts",
+  "entity.eternia.aurelith": "Aurelith, the Living Hoard",
+  "entity.eternia.gold_deposit": "Deposit",
+  "item.eternia.down_payment": "Down Payment",
+  "item.eternia.spare_change": "Spare Change",
+  "item.eternia.trust_fund": "Trust Fund"
 }
