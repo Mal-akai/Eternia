@@ -18,6 +18,14 @@ import net.minecraft.world.entity.monster.zombie.Husk;
 public final class SpellTest {
     private SpellTest() {}
 
+    private static void pair(ServerPlayer p, ArrayList<Husk> out) {
+        for (int i = 0; i < 2; i++) {
+            var h = (Husk) EntityTypes.HUSK.create(p.level(), EntitySpawnReason.COMMAND);
+            h.setNoAi(true); h.snapTo(p.getX() + i * 2, p.getY(), p.getZ() + 4, 180, 0);
+            p.level().addFreshEntity(h); out.add(h);
+        }
+    }
+
     public static String test(ServerPlayer p) {
         var bad = new ArrayList<String>();
         int spells = 0;
@@ -38,11 +46,7 @@ public final class SpellTest {
         p.setYRot(0); p.setXRot(0);
         var husk = new ArrayList<Husk>();
         try {
-            for (int i = 0; i < 2; i++) {
-                var h = (Husk) EntityTypes.HUSK.create(level, EntitySpawnReason.COMMAND);
-                h.setNoAi(true); h.snapTo(p.getX() + i * 2, p.getY(), p.getZ() + 4, 180, 0);
-                level.addFreshEntity(h); husk.add(h);
-            }
+            pair(p, husk);
             var one = husk.get(0); var two = husk.get(1);
             int found = 0;
             for (int i = 0; i < 40; i++) {   // all in one tick, so only the first can hurt
@@ -56,8 +60,10 @@ public final class SpellTest {
             for (var drop : level.getEntitiesOfClass(ItemEntity.class, one.getBoundingBox().inflate(3))) { found++; drop.discard(); }
             if (found != 1) bad.add("40 checkups in a day found " + found + " things, not 1");
 
+            // Two new ones: a creature that was just hurt shrugs off part of the next blow.
+            for (var h : husk) h.discard();
+            husk.clear(); pair(p, husk);
             for (var h : husk) {
-                h.setHealth(h.getMaxHealth()); h.setInvulnerableTime(0);
                 h.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 2000)); h.addEffect(new MobEffectInstance(Status.STEADFAST, 2000));
             }
             Abilities.ALL.get("spell_greater_colonoscopy").cast().apply(p);
