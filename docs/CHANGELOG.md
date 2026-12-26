@@ -9,6 +9,22 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# The dead rise, rot and come back
+
+Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.
+
+- **Villagers and illagers who die rise as zombies** half a minute later, unless you bury them (put a block where they fell) or they burnt or were blown up.
+- **Undead that don't eat rot to bone** after 3 Minecraft days: zombies to skeletons, husks to parched, drowned to bogged.
+- **Regeneration puts flesh back on a skeleton.** If it used to be a person, Weakness and a golden apple then bring back the same villager, with the same job and trades.
+- **The soul goes with them** through every change, with its age and growth. This now also holds for Minecraft's own changes, such as a zombie that drowns.
+- **The 16 monsters that never vanish have to earn it.** When every place is taken they hunt each other, and newcomers hunt them. The winner eats the loser and takes the place.
+- **Awakened creatures** keep their rank when they change form, and no longer use up one of the 16 places.
+- **Soul Sight** tells you who an undead used to be, and whether it is starving.
+- **Command:** `/evolve <creatures>` skips the wait, for testing.
+- **Test:** the server launch test plays a villager through death, rotting, regrowing and the cure, and a newcomer through winning a place.
+- **Provisional:** every number, and which creature becomes which.
+- **Not yet:** ghouls, wraiths, and players changing race.
+
 # Dragonkind shields, trinkets and eggs redrawn
 
 Author: Claude. Asked for by GOD/Noxys (26 Dec 2026) and approved the same day.

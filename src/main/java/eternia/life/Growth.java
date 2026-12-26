@@ -2,6 +2,7 @@ package eternia.life;
 
 import eternia.dragonkind.InfernoDragon;
 import eternia.mythical.MythicalBeast;
+import eternia.evolution.Evolution;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -49,7 +50,7 @@ public final class Growth {
     private Growth() {}
 
     public static final Supplier<AttachmentType<LifeStory>> STORY = Souls.ATTACHMENTS.register("life_story",
-        () -> AttachmentType.builder(() -> LifeStory.UNWRITTEN).serialize(LifeStory.CODEC, s -> !s.unwritten()).build());
+        () -> AttachmentType.builder(() -> LifeStory.UNWRITTEN).serialize(LifeStory.CODEC, s -> !s.unwritten()).copyOnDeath().build());
 
     /** Things with no appetite: golems and other constructs never eat what they kill. */
     static final TagKey<EntityType<?>> NEVER_EATS = tag("never_eats");
@@ -68,7 +69,7 @@ public final class Growth {
         bus.addListener(EventPriority.LOWEST, (EntityJoinLevelEvent e) -> { if (!e.isCanceled() && e.getLevel() instanceof ServerLevel && e.getEntity() instanceof Mob m) settle(m); });
         bus.addListener((EntityTickEvent.Post e) -> {
             var x = e.getEntity();
-            if ((x.tickCount + x.getId()) % CHECK == 0 && x instanceof Mob m && m.isAlive() && m.level() instanceof ServerLevel) settle(m);
+            if ((x.tickCount + x.getId()) % CHECK == 0 && x instanceof Mob m && m.isAlive() && m.level() instanceof ServerLevel) { settle(m); Evolution.hunger(m); }
         });
         bus.addListener(EventPriority.LOWEST, Growth::died);
         bus.addListener((EntityLeaveLevelEvent e) -> { if (e.getLevel() instanceof ServerLevel w) release(w, e.getEntity().getUUID()); });
@@ -80,8 +81,23 @@ public final class Growth {
         bus.addListener((ServerStoppedEvent e) -> KEPT.clear());
     }
 
-    static boolean kept(ServerLevel w, Mob m) { var s = KEPT.get(w.dimension()); return s != null && s.contains(m.getUUID()); }
+    public static boolean kept(ServerLevel w, Mob m) { var s = KEPT.get(w.dimension()); return s != null && s.contains(m.getUUID()); }
     private static void release(ServerLevel w, UUID id) { var s = KEPT.get(w.dimension()); if (s != null) s.remove(id); }
+
+    /** Nanoseconds one look for a rival takes, for the launch test. */
+    public static long rivalCost(net.minecraft.world.entity.PathfinderMob m) { long t = System.nanoTime(); for (int i = 0; i < 10000; i++) Rivals.rival(m); return (System.nanoTime() - t) / 10000; }
+    static Set<UUID> holders(ServerLevel w) { return KEPT.getOrDefault(w.dimension(), Set.of()); }
+    /** Whether {@code m} deserves one of the places: it is seasoned, has killed a player, or died a person and rose. */
+    static boolean contender(Mob m) {
+        if (!(m instanceof Enemy)) return false;
+        var s = story(m);
+        return !s.unwritten() && (s.slayer() || growth(m) >= LifeStory.SEASONED || Evolution.risen(m));
+    }
+    /** A creature that changes form keeps its place. */
+    public static void handOver(ServerLevel w, Mob from, Mob to) {
+        var s = KEPT.get(w.dimension());
+        if (s != null && s.remove(from.getUUID()) && to instanceof Enemy) s.add(to.getUUID());
+    }
 
     static double cap(LivingEntity e) {
         if (e instanceof InfernoDragon) return LifeStory.NO_CAP;
@@ -95,7 +111,7 @@ public final class Growth {
     public static double growth(LivingEntity e) { return story(e).growth(cap(e), ages(Souls.creature(e))); }
 
     /** Brings a creature's soul and body up to date with the time that has passed. */
-    static void settle(Mob m) {
+    public static void settle(Mob m) {
         long now = m.level().getGameTime();
         CreatureSoul soul = Souls.creature(m);
         if (soul.unbounded()) return;
@@ -116,7 +132,7 @@ public final class Growth {
         m.setData(STORY, is);
         if (capacity != soul.capacity() || current != soul.current()) m.setData(Souls.CREATURE, soul.withCapacity(capacity).withCurrent(current));
         body(m, is.growth(cap(m), ages));
-        if (m instanceof Enemy && (is.slayer() || is.growth(cap(m), ages) >= LifeStory.SEASONED) && m.level() instanceof ServerLevel w && w.getEntity(m.getId()) == m) {
+        if (contender(m) && !m.isPersistenceRequired() && m.level() instanceof ServerLevel w && w.getEntity(m.getId()) == m) {
             var kept = KEPT.computeIfAbsent(w.dimension(), k -> new HashSet<>());
             if (kept.size() < KEEP) kept.add(m.getUUID());
         }
@@ -149,6 +165,7 @@ public final class Growth {
 
     private static void died(LivingDeathEvent e) {
         if (e.isCanceled() || !(e.getEntity().level() instanceof ServerLevel w)) return;
+        release(w, e.getEntity().getUUID());   // its place is free at once, so whoever killed it can take it
         if (e.getSource().getEntity() instanceof Mob hunter && hunter != e.getEntity() && hunter.isAlive()) eat(w, hunter, e.getEntity());
     }
 
@@ -187,6 +204,8 @@ public final class Growth {
         String fed = s.meals() >= 10 ? "fat with the Tao of its prey" : s.meals() >= 3 ? "a practised hunter" : "";
         String age = young(e) ? "still young" : s.lived() >= 16 * LifeStory.DAY ? "very old" : s.lived() >= 6 * LifeStory.DAY ? "old" : "";
         String out = age.isEmpty() ? fed : fed.isEmpty() ? age : age + ", " + fed;
+        String past = Evolution.describe((Mob) e);
+        if (!past.isEmpty()) out = out.isEmpty() ? past : past + ", " + out;
         if (s.slayer()) out = out.isEmpty() ? "it has killed a player" : out + ", and it has killed a player";
         return out;
     }

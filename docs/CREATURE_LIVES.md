@@ -17,7 +17,7 @@ Chosen by GOD/Noxys (26 Dec 2026): every creature's soul is tracked and grows by
 - **Body:** for every +100% Tao, +50% health, +25% damage and +8% size (at most +20%). Dragons, mythical beasts, mimics and anything with 300 or more base health keep their own bodies.
 - **Pets** grow too.
 - **Lost Tao** comes back at half its capacity per day.
-- **Staying in the world:** monsters at 1.5× or more, or that have killed a player, don't despawn. At most 16 per dimension; Peaceful still clears them.
+- **Staying in the world:** monsters at 1.5× or more, or that have killed a player, don't despawn. At most 16 per dimension; Peaceful still clears them. Awakened monsters stay anyway and don't use up a place. Who gets a place: see `docs/EVOLUTIONS.md`.
 - **Soul Sight** also tells you if a creature is young, old, a practised hunter, or has killed a player.
 
 ## Instincts

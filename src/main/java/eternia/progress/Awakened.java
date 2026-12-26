@@ -78,7 +78,16 @@ public final class Awakened {
         inst.addPermanentModifier(new AttributeModifier(key, amount, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
     }
 
-    static int rank(Mob m) { return m.getPersistentData().getIntOr(TAG, -1); }
+    /** A creature that changes form keeps its rank and never gets a second roll; one cured or risen from the dead leaves its rank behind. */
+    public static void carry(Mob from, Mob to) {
+        if (!from.getPersistentData().contains(TAG)) return;
+        int r = rank(from);
+        if (r >= 0 && to instanceof Enemy && !from.isDeadOrDying()) { awaken(to, r, from.getPersistentData().getStringOr(ELEMENT, "FIRE")); return; }
+        if (r >= 0) { to.setCustomName(null); to.setCustomNameVisible(false); }
+        to.getPersistentData().putInt(TAG, -1);
+    }
+
+    public static int rank(Mob m) { return m.getPersistentData().getIntOr(TAG, -1); }
 
     static void aura(ServerLevel level) {
         for (var p : level.players()) for (var m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(32), x -> rank(x) >= 0)) {

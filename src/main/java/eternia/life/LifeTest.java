@@ -22,6 +22,7 @@ public final class LifeTest {
         var type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.parse(id)).orElseThrow();
         Mob m = (Mob) ((EntityType<?>) type).create(w, EntitySpawnReason.NATURAL);
         m.snapTo(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 0, 0);
+        m.getPersistentData().putInt("eternia_awakened", -1);   // no lucky champions in the test
         m.addTag("eternia_life_test");
         check(w.addFreshEntity(m), id + " could not be placed");
         return m;
