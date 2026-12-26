@@ -23,10 +23,10 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 /**
- * The bone that stands out of worn dragon-scale armour: spikes on a chestplate's shoulders, and horns, antlers, feathers, a sun halo or a crown of ice on a helmet. It is
+ * The pieces that stand out of worn dragon-scale armour: spikes, feathers, shards, bark or claws on a chestplate's shoulders, and horns, antlers, feathers, a sun halo or a crown of ice on a helmet. It is
  * drawn together with the ordinary armour model, from the strip of the armour sheet that no vanilla part uses
- * (x 56-63, y 16-25), and follows the wearer's own pose, so it works on players, armour stands and mobs alike.
- * The colours of that strip come from tools/dragon_armor_art.py.
+ * (x 56-63, y 16-25, and the corners beside the top of the helmet), and follows the wearer's own pose, so it works on players, armour stands and mobs alike.
+ * Their colours come from tools/dragon_armor_art.py.
  */
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
 public final class BoneSpikes extends Model<HumanoidRenderState> {
@@ -35,7 +35,7 @@ public final class BoneSpikes extends Model<HumanoidRenderState> {
 
     @SubscribeEvent public static void register(RegisterClientExtensionsEvent event) {
         for (String element : ELEMENTS) {
-            event.registerItem(new Extension(BoneSpikes::shoulders), BuiltInRegistries.ITEM.getValue(Kit.key(element + "_chestplate")));
+            event.registerItem(new Extension(() -> shoulders(element)), BuiltInRegistries.ITEM.getValue(Kit.key(element + "_chestplate")));
             event.registerItem(new Extension(helmet(element)), BuiltInRegistries.ITEM.getValue(Kit.key(element + "_helmet")));
         }
     }
@@ -158,17 +158,65 @@ public final class BoneSpikes extends Model<HumanoidRenderState> {
         return LayerDefinition.create(mesh, 64, 32);
     }
 
-    /** One long spike on top of each shoulder, with a short one before and behind it, all leaning outwards. */
-    private static LayerDefinition shoulders() {
+    /** A feather or leaf hanging from its root and facing outwards, from the corner of the sheet beside the top of the helmet. */
+    private static CubeListBuilder plate(int side, float longer) {
+        return CubeListBuilder.create().texOffs(24, 0).mirror(side > 0).addBox(-.5f, 0, -1.5f, 1, 5, 3, new CubeDeformation(-.1f, longer, .2f));
+    }
+
+    /** Where a hanging piece sits on a shoulder. It turns outwards by `lift`: 0 hangs down, half a turn stands up. `back` sweeps it backwards. */
+    static PartPose hang(int side, float x, float y, float z, float lift, float back) {
+        return PartPose.offsetAndRotation(side * x, y, z, back, 0, side * -lift);
+    }
+
+    /** What stands on the shoulders of a chestplate; it follows the arms. */
+    private static LayerDefinition shoulders(String element) {
         var mesh = new MeshDefinition();
         for (int side = -1; side <= 1; side += 2) {
             var arm = mesh.getRoot().addOrReplaceChild(side < 0 ? "right" : "left", CubeListBuilder.create(), PartPose.ZERO);
-            arm.addOrReplaceChild("long", CubeListBuilder.create()
-                .texOffs(56, 16).addBox(-1, -3, -1, 2, 4, 2)
-                .texOffs(56, 22).addBox(side < 0 ? 0 : -1, -5, -.5f, 1, 3, 1), PartPose.offsetAndRotation(side * 2.6f, -3, 0, 0, 0, side * .65f));
-            for (int end = -1; end <= 1; end += 2)
-                arm.addOrReplaceChild(end < 0 ? "front" : "back", CubeListBuilder.create()
-                    .texOffs(60, 22).addBox(-.5f, -2, -.5f, 1, 3, 1), PartPose.offsetAndRotation(side * 3, -3, end * 2.1f, end * -.3f, 0, side * .8f));
+            switch (element) {
+                case "light" -> {    // a small wing, swept up and back
+                    for (int i = 0; i < 3; i++)
+                        arm.addOrReplaceChild("feather" + i, plate(side, 1.2f - i * .5f), hang(side, 2.6f + i * .4f, -3.2f + i * .6f, .6f - i * .4f, 2.6f - i * .5f, .4f));
+                }
+                case "glacial" -> {    // a cluster of shards
+                    float[][] shards = {{2.4f, -2.6f, .6f, .35f, .1f, .3f}, {3.4f, -2.2f, -1.7f, .7f, -.25f, -.2f}, {3.6f, -2, 2.2f, .75f, -.3f, -.4f}, {.6f, -2.8f, -1.2f, .05f, -.35f, -.3f}};
+                    for (int i = 0; i < shards.length; i++) {
+                        var at = shards[i];
+                        arm.addOrReplaceChild("shard" + i, CubeListBuilder.create()
+                            .texOffs(0, 0).addBox(-1, -4, -1, 2, 5, 2, new CubeDeformation(at[4], at[5], at[4]))
+                            .texOffs(56, 22).addBox(-.5f, -6 - at[5] * 2, -.5f, 1, 3, 1), PartPose.offsetAndRotation(side * at[0], at[1], at[2], at[2] * -.12f, 0, side * at[3]));
+                    }
+                }
+                case "earth" -> {    // two rounds of bark with leaves growing from under them
+                    arm.addOrReplaceChild("bark", CubeListBuilder.create()
+                        .texOffs(40, 16).mirror(side > 0).addBox(-2, -1.5f, -2, 4, 3, 4, new CubeDeformation(1.7f, .3f, 1.6f))
+                        .texOffs(40, 16).mirror(side > 0).addBox(-2, -3.6f, -2, 4, 3, 4, new CubeDeformation(.8f, -.3f, .8f)), PartPose.offsetAndRotation(side * 1.5f, -2.2f, 0, 0, 0, side * .18f));
+                    for (int i = -1; i <= 1; i++)
+                        arm.addOrReplaceChild("leaf" + (i + 1), plate(side, i == 0 ? 0 : -.5f), hang(side, 4.2f + i * .15f, -1.4f, i * 2.3f, .5f, i * .3f));
+                    arm.addOrReplaceChild("twig", thin(), PartPose.offsetAndRotation(side * 2, -5, 1, -.3f, 0, side * .5f));
+                }
+                case "tempest" -> {    // two rows of feathers folded over the arm
+                    for (int i = -1; i <= 1; i++) {
+                        arm.addOrReplaceChild("low" + (i + 1), plate(side, .5f), hang(side, 4 + i * .15f, -1.2f, i * 2.3f, .28f, i * .16f));
+                        arm.addOrReplaceChild("high" + (i + 1), plate(side, 0), hang(side, 2.6f + i * .15f, -3.6f + i * .15f, i * 2, .85f, i * .22f));
+                    }
+                }
+                case "withered" -> {    // two claws hooked in over the shoulder
+                    for (int end = -1; end <= 1; end += 2) {
+                        var root = arm.addOrReplaceChild(end < 0 ? "front" : "back", thick(end < 0 ? .1f : -.1f), PartPose.offsetAndRotation(side * 3.6f, -2, end * 1.7f, end * -.25f, 0, side * 1.1f));
+                        var bend = root.addOrReplaceChild("bend", thick(-.2f), PartPose.offsetAndRotation(0, -2.8f, 0, 0, 0, side * -.75f));
+                        bend.addOrReplaceChild("tip", thin(), PartPose.offsetAndRotation(0, -2.6f, 0, 0, 0, side * -.8f));
+                    }
+                }
+                default -> {    // one long spike with a short one before and behind it, all leaning outwards
+                    arm.addOrReplaceChild("long", CubeListBuilder.create()
+                        .texOffs(56, 16).addBox(-1, -3, -1, 2, 4, 2)
+                        .texOffs(56, 22).addBox(side < 0 ? 0 : -1, -5, -.5f, 1, 3, 1), PartPose.offsetAndRotation(side * 2.6f, -3, 0, 0, 0, side * .65f));
+                    for (int end = -1; end <= 1; end += 2)
+                        arm.addOrReplaceChild(end < 0 ? "front" : "back", CubeListBuilder.create()
+                            .texOffs(60, 22).addBox(-.5f, -2, -.5f, 1, 3, 1), PartPose.offsetAndRotation(side * 3, -3, end * 2.1f, end * -.3f, 0, side * .8f));
+                }
+            }
         }
         return LayerDefinition.create(mesh, 64, 32);
     }
