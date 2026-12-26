@@ -181,6 +181,11 @@ final class Engine {
                 if(n<1||n>9||!(EntityArgument.getEntity(c,"dragon") instanceof InfernoDragon d))return fail(c.getSource(),"Invalid attack or dragon");
                 d.queue(n);return msg(c.getSource(),"Queued for next target in range");
             }))));
+        root.then(literal("wild").executes(c->Wilds.command(c.getSource(),null)).then(argument("species",word())
+            .suggests((c,b)->SharedSuggestionProvider.suggest(SPECIES.stream().map(id->TaoAffinity.find(id).key()),b))
+            .executes(c->Wilds.command(c.getSource(),TaoAffinity.profileId(getString(c,"species"))))));
+        root.then(literal("lair").then(argument("dragon",EntityArgument.entity()).executes(c->
+            EntityArgument.getEntity(c,"dragon") instanceof InfernoDragon d?msg(c.getSource(),Lair.command(d)):fail(c.getSource(),"Select one Dragonkind dragon"))));
         for(String op:List.of("nest","den"))root.then(literal(op).then(argument("species",word())
             .suggests((c,b)->SharedSuggestionProvider.suggest(Profiles.commandSpecies(),b)).executes(c->{
                 var p=live.get(TaoAffinity.profileId(getString(c,"species")));var source=c.getSource();

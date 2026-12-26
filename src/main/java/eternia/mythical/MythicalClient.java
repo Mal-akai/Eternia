@@ -1,0 +1,16 @@
+package eternia.mythical;
+
+import eternia.model.client.GeoRenderer;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+
+/** Client only: which renderer draws each beast. */
+final class MythicalClient {
+    private MythicalClient() {}
+    static void install(IEventBus bus) {
+        bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
+            e.registerEntityRenderer(Mythical.AURELITH.get(), ctx -> new GeoRenderer<>(ctx, 3.5f));
+            e.registerEntityRenderer(Mythical.DEPOSIT.get(), ctx -> new GeoRenderer<>(ctx, .8f));
+        });
+    }
+}

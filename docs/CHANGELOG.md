@@ -9,6 +9,54 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Wild dragons in every home, and dens that fight back
+
+Author: Claude. Chosen by GOD/Noxys (25 Dec 2026). Details, homes and all 24 lair actions: `docs/WILD_DRAGONS.md`.
+
+- **All twelve elements live in the wild,** each only in its own home: water dragons over the open sea, ice dragons in the snow, fire dragons in badlands, deserts and the Nether, and so on. Lightning and Thunder only come in rain. Before, only six elements appeared, anywhere on the surface.
+- **They are rare.** About one per 45 minutes of play instead of one every 6, never within 500 blocks of world spawn or 400 blocks of another dragon.
+- **Older dragons live further out.** Younglings near the start, Titans only beyond 4,000 blocks. One in four Prime or older dragons brings a mate.
+- **You hear them arrive,** and from which way.
+- **Every wild dragon makes a lair** near where it lands: a dug den, a nest where it can't dig, or a reef it raises from the sea.
+- **Lair actions:** fight a Prime or older dragon in its den and the den attacks too, every 6 seconds. Two actions per element, each with a warning that says how to dodge.
+- **At home it is more legendary:** one more Legendary Resistance and Legendary Action.
+- **Fire dragons no longer burn, and water dragons no longer drown.**
+- **Commands:** `/dragonkind wild [species]` and `/dragonkind lair <dragon>`.
+- **Test:** the server launch test runs all 24 lair actions against a foe who stands still and one who dodges.
+- **Provisional:** every number, the homes and the names.
+
+# Dragon breath that looks like anime
+
+Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): "i want to feel like im in an anime or cartoon and the dragons breath is coming right at me".
+
+- **The breath is drawn again.** The stream had been missing since the move to 26.3; only a few particles showed where it was.
+- **Cartoon style:** hard bands of colour inside an ink line, white-hot in the middle, with hand-drawn pieces tearing off it.
+- **Four beats:** the dragon pulls streaks of its element into a ball at its jaws, the ball shrinks to a bright glint (your cue to dodge), the stream bursts out with shock rings, and it splashes where it lands.
+- **Seen from inside:** a flash, a black frame with speed lines, then a tunnel of the element rushing past, tongues licking in from the edges of the screen, a shaking camera and a slight zoom. The vanilla "Distortion Effects" option turns all of the screen effects down or off.
+- **Twelve different breaths,** in the colours of `docs/EFFECT_RULES.md`: flames, crystals and snowflakes, a beam with halos, a black stream with a pale rim, wind blades, boulders, a spiralling torrent, forked bolts, rings of sound, bubbling acid, rings and eyes, and skulls in purple smoke.
+- **Half-dragon players** breathe the same way, in the colours of their exact affinity.
+- **Only looks change:** damage, reach, timing and what it does to blocks are the same.
+- **Test:** the launch test has a dragon breathe on a husk, checks that it hurts only at the right moment and only inside the cone, and that the stream was drawn.
+- **Not looked at yet:** a real fight with a moving dragon, the sweeping breath, the largest and smallest dragons, several dragons breathing at once, and shader packs.
+
+# Every Dragonkind element has its own armour shapes
+
+Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): "a little diversity in the armours". Approved the same day.
+
+- **Normal armour:** light has a sun on the chest and small wings on the shoulders, ice cut crystal and shards, earth vines on bark and leaves, air folded feathers, darkness ribs and hooked claws.
+- **Light armour:** a clean cloak with a sun, a frozen hem and fur, a cloak of leaves, two swallow tails with feathers, and rags with bone spikes.
+- **Heavy armour:** gold wings and a tabard, icicles, stacked slabs, long folded feathers, and horned skulls over a torn skirt.
+- **Unchanged:** fire keeps its look, and every helmet stays as it was. Stats and recipes are the same.
+
+# Wing item icons match the suits
+
+Author: Claude. From GOD/Noxys's V0.44 list, following "i want the wings to match the dragon redesigns" (25 Dec 2026).
+
+- **Twelve new inventory icons.** Each shows its suit from behind: the dragon's kind of wing (feathers, torn skin, moss, false eyes...), its colours, its glowing edge and its own tail tip. The old icons were one shape in twelve colours.
+- **They stay in step with the suits.** `tools/generate_wing_icons.py` takes its colours from `tools/generate_wing_suits.py`.
+- **Not changed:** the folded wings seen in the hand or lying on the ground still have the older look.
+- **Waiting for GOD/Noxys's look.**
+
 # Wing powers you can see and hear again
 
 Author: Claude. From GOD/Noxys's V0.44 list: psychic wing effects and light wing healing (25 Dec 2026).
@@ -21,14 +69,40 @@ Author: Claude. From GOD/Noxys's V0.44 list: psychic wing effects and light wing
 - **Test:** the launch test checks who light heals and leaves alone, and that psychic pushes and slows a foe, spares a cow and sends an arrow back.
 - **Not tested:** how it looks to a second player.
 
+# Mimics
+
+Author: Claude. Asked for by GOD/Noxys (25 Dec 2026). Details: `docs/MIMICS.md`.
+
+- **Three mimics:** the Lockjaw (chest) steals a snack from your pack, the Crackpot (pot) stings and runs, and the Earworm (jukebox) gets a tune stuck in your head.
+- **They hide as the real block,** so they match any resource pack. One unopened loot chest or pot in 20 is a mimic, and wild ones settle near players now and then.
+- **They creep closer when nobody is looking,** and hide again if you get away.
+- **You can catch them out:** lids lift, pots wobble, and sneaking while you stare rolls a d20 Perception check.
+- **Commands:** `/mimic hide <kind>`, `/mimic wild <kind>`, `/mimic find`.
+- **Test:** the server launch test checks hiding, waking, saving, loot, creeping and the Perception roll.
+- **Provisional:** all names, numbers and chances.
+- **Not looked at yet:** the lid, wobble and tune tells on screen, creeping with a real player, and two players together.
+
 # Ice, earth, air and darkness Dragonkind sets redrawn
 
-Author: Claude. Ice was liked by GOD/Noxys (25 Dec 2026); earth, air and darkness are waiting for their look.
+Author: Claude. Approved by GOD/Noxys (25 Dec 2026).
 
 - **All nine weapons and three armour weights of each element** in the new style, so every Dragonkind set now has it.
 - **Each element has its own helmets:** ice a crown and a ridge of ice, earth antlers and ram's horns, air swept feathers, darkness four horns and a broken crown of bone.
 - **Colours follow the redesigned dragons:** mossy bark for earth, teal and pearl for air, violet, black and old bone for darkness.
 - **Two-handed holds** for every scythe, greatsword and spear.
+
+# Mythical beasts: Aurelith, the Living Hoard
+
+Author: Claude. Asked for by GOD/Noxys (26 Dec 2026). Details: `docs/MYTHICAL_BEASTS.md`.
+
+- **The first mythical beast:** a one-of-a-kind dark dragon, 22 blocks long, with gold veins and gold and amethyst growing out of its back. The veins and crystals glow brighter the more energy it holds.
+- **A fight about its savings:** it plants crystals that earn it energy, calls them home, and bursts at 100%. Break its crystals to leave it Bankrupt and open to triple damage.
+- **Called by a ritual:** lodestone, four gold blocks, four amethyst blocks and a Down Payment. One per world, and it rests seven days after a defeat.
+- **New items:** Down Payment, Spare Change and the Trust Fund, its heart.
+- **Commands:** `/mythical summon aurelith` and others in the details.
+- **Test:** the server launch test runs the rite, the Overdraft with and without cover, and Bankrupt.
+- **Not tested:** several players together, shader packs, and rough terrain.
+- **Provisional:** the name, all numbers, the seven days, and that it never appears by itself.
 
 # Dragon bodies: four builds, and a home for every element
 

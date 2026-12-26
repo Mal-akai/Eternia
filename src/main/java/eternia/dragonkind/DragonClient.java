@@ -14,5 +14,5 @@ public final class DragonClient {
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Dragonkind.INFERNO.get(), ctx -> new eternia.model.client.GeoRenderer<>(ctx, 2.0f));
     }
-    // Breath beam visual: to be redrawn with the 26.3 render pipeline (old version used GeckoLib bone tracking).
+    // The breath is drawn by BreathView.
 }

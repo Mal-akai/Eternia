@@ -122,6 +122,10 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     int age,elapsed;
     /** Growth stage, 0 (hatchling) and up; 3 and above count as adult. */
     public int growth(){return age;}
+    /** Home and grown: the den itself fights for it. */
+    public boolean inLair(){return Lair.home(this);}
+    @Override public boolean fireImmune(){return art().equals("inferno")||super.fireImmune();}
+    @Override public boolean canBreatheUnderwater(){return art().equals("water")||super.canBreatheUnderwater();}
     java.util.UUID premature,eggThief;
     private java.util.UUID announcedTarget;
     private boolean hunt;
@@ -411,6 +415,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     private static final int[] LENGTH={0,20,52,30,28,22,24,22,30,54,54,32};
     private static final EntityDataAccessor<org.joml.Vector3fc> BEAM=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.VECTOR3);
     private static final EntityDataAccessor<Integer> COLOR=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.INT);
+    /** Zero while no breath is coming out; otherwise the main colour of its element's BreathStyle. */
     int beamColor(){return entityData.get(COLOR);}
     Vec3 beamVector(){var v=entityData.get(BEAM);return new Vec3(v.x(),v.y(),v.z());}
     private static final EntityDataAccessor<Integer> PACE=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.INT);
@@ -731,7 +736,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             }
         }
     }
-    private net.minecraft.core.particles.SimpleParticleType effect(){
+    net.minecraft.core.particles.SimpleParticleType effect(){
         return switch(profile.power()){
             case "radiance" -> ParticleTypes.END_ROD;
             case "quake" -> ParticleTypes.CRIT;
@@ -754,30 +759,19 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         playSound(net.minecraft.sounds.SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Dragonkind.ID,sound)),
             volume,1.13F-.083F*age+random.nextFloat()*.055F);
     }
+    // The stream itself, its charge-up and its impact are drawn on the client: see BreathView.
     private void stream(ServerLevel w,int t,boolean sweep){
         int start=sweep?20:24;
         Vec3 eye=getEyePosition();
         Vec3 dir=aim.subtract(eye).normalize();
         if(sweep)dir=dir.yRot(.60F-1.2F*Math.clamp((t-start)/22F,0F,1F));
         face(dir);
-        int count=profile.particles();
         if(t>=start&&t<=start+22&&(t-start)%2!=0)return;
         var breath=t>=start&&t<=start+22?new ElementalBreath(w,this,profile.power(),eye):null;
         Vec3 end=breath==null?clip(w,eye,eye.add(dir.scale(profile.range()))):breath.pulse(dir,profile.range(),(t-start)/2);
-        Vec3 mouth=eye.add(dir.scale(Math.min(2.75*getScale(),eye.distanceTo(end)*.75)));
         if(t==start-16)voice("inhale",1.6F);
         if(t==start+23)voice("release",1.2F);
-        if(t<start){
-            if(count>0&&t%3==0){
-                double spread=.16+(start-t)*.04;
-                Vec3 radial=dir.cross(new Vec3(0,1,0)).normalize().scale(spread*Math.cos(t));
-                Vec3 p=mouth.add(radial).add(0,spread*Math.sin(t),0);
-                w.sendParticles(effect(),p.x,p.y,p.z,0,mouth.x-p.x,mouth.y-p.y,mouth.z-p.z,.15);
-                w.sendParticles(effect(),mouth.x,mouth.y,mouth.z,count,.35,.25,.35,.02);
-                w.sendParticles(effect(),aim.x,aim.y,aim.z,count,.6,.35,.6,.01);
-            }
-            return;
-        }
+        if(t<start)return;
         if(t>start+22){entityData.set(COLOR,0);return;}
         if(t==start){
             voice(switch(profile.power()){case "radiance" -> "frost";case "quake" -> "gust";case "frost","gust","decay" -> profile.power();default -> "fire";},2.6F);
@@ -795,18 +789,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         }
 
         entityData.set(BEAM,end.subtract(eye).toVector3f());
-        entityData.set(COLOR,switch(profile.power()){
-            case "radiance" -> 0xffef95;case "quake" -> 0x946137;case "decay" -> 0x9f32e5;case "frost" -> 0x30bcff;case "gust" -> 0xbce7df;case "water" -> 0x197bc7;case "lightning" -> 0xffcf44;case "thunder" -> 0xa7acc7;case "acid" -> 0xb9d833;case "psychic" -> 0xe157d9;case "poison" -> 0x368f42;default -> 0xff410a;
-        });
-        if(count>0&&t%4==0){
-            w.sendParticles(effect(),end.x,end.y,end.z,count*2,.35,.35,.35,.08);
-            w.sendParticles(ParticleTypes.POOF,mouth.x,mouth.y,mouth.z,count,.22,.22,.22,.035);
-        }
-        if(count>0&&(t-start)%4==0)for(int i=1;i<10;i+=5){
-            Vec3 pt=mouth.lerp(end,i/10.);
-            double spread=Combat.radius(pt.distanceTo(eye),getScale())*.36;
-            w.sendParticles(effect(),pt.x,pt.y,pt.z,count,spread,spread,spread,.035);
-        }
+        entityData.set(COLOR,eternia.vfx.BreathStyle.of(profile.power()).mid);
         if(breath!=null&&(t-start)%6==0)breath.deposit(end,dir);
         if(!sweep&&(t-start)%10!=0)return;
         double length=end.distanceTo(eye);
@@ -819,6 +802,12 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
                 strike(e,Combat.breath(profile.multiplier(),sweep,along,profile.range()),true,0);
             }
         }
+    }
+    /** One tick of a breath on a dragon without AI, for the launch test and its pictures. t counts from 1. */
+    void rehearse(ServerLevel w,int t,Vec3 at,boolean sweep){
+        if(t==1){aim=at;swept.clear();entityData.set(ACTION,sweep?9:2);}
+        stream(w,t,sweep);
+        if(t>=LENGTH[sweep?9:2])stopAttack();
     }
     private final java.util.Set<java.util.UUID> swept=new java.util.HashSet<>();
     private void slam(ServerLevel w,int kind){
@@ -1669,6 +1658,25 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         if(!SPECIES.contains(art())&&n.equals("hover"))n="fly";
         body.play("animation.dragon."+n,ticks);
         body.speed((float)tempo(),ticks);
+    }
+    private Vec3 mouth;
+    private int mouthTick=-100;
+    /** Client only: the tip of the jaws as last drawn, or a guess from the build when the dragon is out of view. */
+    Vec3 mouth(float partial){
+        if(mouth!=null&&tickCount-mouthTick<3)return getPosition(partial).add(mouth);
+        return getPosition(partial).add(Vec3.directionFromRotation(0,yBodyRot).scale(body().headForward*1.45*getScale())).add(0,body().headUp*.8*getScale(),0);
+    }
+    @Override public void posed(eternia.model.GeoModel model,eternia.model.Rig rig,float partial){
+        if(action()!=2&&action()!=9&&beamColor()==0)return;
+        int head=model.indexOf("head"),jaw=model.indexOf("lowerjaw");
+        if(head<0||jaw<0)return;
+        float y=model.bones.get(jaw).pivot()[1],z=model.bones.get(jaw).pivot()[2];
+        for(var c:model.bones.get(jaw).cubes())z=Math.min(z,c.origin()[2]);
+        float[] m=new float[12];rig.matrix(head,m,0);
+        y=(y-.8f)/16;z=z/16;
+        double turn=Math.toRadians(180-net.minecraft.util.Mth.rotLerp(partial,yBodyRotO,yBodyRot)),k=modelScale();
+        double mx=(m[1]*y+m[2]*z+m[3])*k,my=(m[5]*y+m[6]*z+m[7])*k,mz=(m[9]*y+m[10]*z+m[11])*k;
+        mouth=new Vec3(mx*Math.cos(turn)+mz*Math.sin(turn),my,mz*Math.cos(turn)-mx*Math.sin(turn));mouthTick=tickCount;
     }
     @Override public void animateHead(eternia.model.Animator.Layer head,float ticks){
         int action=entityData.get(ACTION);

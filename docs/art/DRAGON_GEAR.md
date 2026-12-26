@@ -16,5 +16,6 @@ Stacked on Claude's #22. Preserve existing registered IDs, GUI item-model payloa
 
 - `tools/dragon_themes.py` has the colours of each element. `dragon_weapons.py`, `dragon_armor_art.py`, `dragon_light_armor_art.py` and `dragon_heavy_armor_art.py` draw every element listed there.
 - To add an element: add its colours, add it to `BoneSpikes.ELEMENTS` and to the `two_handed` item tags, then run the four scripts.
+- Give it its own shapes too: patterns in the per-element tables of the three armour scripts (`CHESTS`, `PIECES`, `CAPES` and so on; `dragon_shapes.py` paints the loose pieces), and shoulders, skirt and helmet in `BoneSpikes` and `PlatedArmor`.
 - `BoneSpikes` and `PlatedArmor` hold the worn shapes. The light and heavy sheets are 64x64, so an element drawn this way must be in `ELEMENTS`.
 - `generate_dragon_gear.py` and `generate_dragon_armor.py` still draw the old look for all elements. After running them, run the four scripts above again.

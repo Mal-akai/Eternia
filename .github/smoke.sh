@@ -25,6 +25,9 @@ grep -q "Eternia smoke: loot OK" smoke-server.log || fail "loot tables: $(grep -
 grep -q "Done (" smoke-server.log || fail "server did not finish starting" smoke-server.log
 grep -q "Eternia smoke: hunts OK" smoke-server.log || fail "monster parts, recipes or bounties failed: $(grep -o "hunts FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: dragon builds OK" smoke-server.log || fail "dragon builds: $(grep -o "dragon builds FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: wild dragons and lairs OK" smoke-server.log || fail "wild dragons and lairs: $(grep -o "wild dragons and lairs FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: mythical beasts OK" smoke-server.log || fail "mythical beasts: $(grep -o "mythical beasts FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "mimics FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: summoned rig_test" smoke-server.log || fail "Rig Test was not summoned" smoke-server.log
 [ "$side" = server ] && { echo "SMOKE server OK"; exit 0; }
 
@@ -62,6 +65,9 @@ grep -q "Eternia smoke: mastery ok" smoke-client.log || fail "skill mastery test
 grep -q "Eternia smoke: drew eternia:textures/entity/rig_test" smoke-client.log || fail "model renderer never drew the Rig Test creature" smoke-client.log
 grep -q "Eternia smoke: drew eternia:textures/entity/graybox_dragon" smoke-client.log || fail "model renderer never drew the placeholder dragon" smoke-client.log
 grep -q "Eternia smoke: wing landings: passed" smoke-client.log || fail "wing fall and crash damage test did not pass" <(grep "Eternia smoke: wing landings" smoke-client.log)
+grep -q "Eternia smoke: dragon breath OK" smoke-client.log || fail "dragon breath: $(grep -o "dragon breath FAILED.*" smoke-client.log | head -1)" smoke-client.log
+grep -q "Eternia smoke: half-dragon breath drawn once: true" smoke-client.log || fail "half-dragon breath effect was not made" smoke-client.log
+grep -q "Eternia smoke: drew a dragon breath" smoke-client.log || fail "dragon breath was never drawn" smoke-client.log
 grep -q "Eternia smoke: wing auras: passed" smoke-client.log || fail "light and psychic wing test did not pass" <(grep "Eternia smoke: wing auras" smoke-client.log)
 grep -q "Eternia smoke: drew a wing power" smoke-client.log || fail "wing powers were never drawn" smoke-client.log
 grep -q "Eternia smoke: drew worn wings" smoke-client.log || fail "worn Dragonkind wings were never drawn" smoke-client.log

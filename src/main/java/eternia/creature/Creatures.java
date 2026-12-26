@@ -19,9 +19,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** Eternia's creatures, registered under the "eternia" namespace. Client rendering lives in CreaturesClient. */
 public final class Creatures {
     public static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities("eternia");
-    static final DeferredRegister.Items EGGS = DeferredRegister.createItems("eternia");
+    public static final DeferredRegister.Items EGGS = DeferredRegister.createItems("eternia");
     static final DeferredRegister<net.minecraft.world.item.CreativeModeTab> TABS = DeferredRegister.create(net.minecraft.core.registries.Registries.CREATIVE_MODE_TAB, "eternia");
-    static final java.util.List<net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item>> EGG_ITEMS = new java.util.ArrayList<>();
+    public static final java.util.List<net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item>> EGG_ITEMS = new java.util.ArrayList<>();
 
     public static final DeferredHolder<EntityType<?>, EntityType<RigTest>> RIG_TEST =
         ENTITIES.registerEntityType("rig_test", RigTest::new, MobCategory.CREATURE, b -> b.sized(1.0f, 1.4f));
@@ -44,6 +44,7 @@ public final class Creatures {
     }
 
     public Creatures(IEventBus bus) {
+        eternia.mimic.Mimics.install(bus);
         ENTITIES.register(bus);
         EGGS.register(bus);
         TABS.register("creatures", () -> net.minecraft.world.item.CreativeModeTab.builder()

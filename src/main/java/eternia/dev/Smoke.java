@@ -44,6 +44,9 @@ public final class Smoke {
         run(e.getServer(), "save-all flush");
         LOG.info("Eternia smoke: {}", eternia.hunt.HuntTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.dragonkind.BodyTest.test(e.getServer().overworld()));
+        run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16");   // the lair test below needs these chunks awake
+        LOG.info("Eternia smoke: {}", eternia.mythical.MythicalTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.mimic.MimicTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: summoned rig_test at spawn");
     }
 
@@ -158,6 +161,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.combat.Swordplay.test(player)));
             LOG.info("Eternia smoke: {}", eternia.race.Physiology.test(player));
             LOG.info("Eternia smoke: {}", eternia.race.Wish.test());
+            if (System.getProperty("eternia.smoke.breath") == null) eternia.dragonkind.BreathTest.soon(player);
             try { LOG.info("Eternia smoke: {}", eternia.progress.Mastery.test(player)); }
             catch (Exception ex2) { LOG.error("Eternia smoke: mastery failed", ex2); }
             // Leave some mastery on the test player for the skills page screenshot: the first skill mastered, the rest part way.
@@ -195,6 +199,8 @@ public final class Smoke {
         LOG.info("Eternia smoke: placed creatures in front of {}", who);
     }
 
+    private static boolean lairsTested;
+
     /**
      * Runs a test with the player's birth ability set aside. It is rolled at random, and some of them dodge or soften
      * a blow now and then ("What Are the Odds" misses one in ten), which made tests that count on a hit fail by chance.
@@ -207,7 +213,12 @@ public final class Smoke {
     }
 
     private static void tick(ServerTickEvent.Post e) {
+        if (!lairsTested && eternia.dragonkind.LairTest.ready(e.getServer().overworld())) {
+            lairsTested = true;
+            LOG.info("Eternia smoke: {}", eternia.dragonkind.LairTest.test(e.getServer().overworld()));
+        }
         if (e.getServer().getTickCount() % 60 == 0) run(e.getServer(), "damage @e[type=eternia:rig_test,limit=3] 1");
+        eternia.dragonkind.BreathTest.tick();
         String pulse = eternia.creature.CreatureTest.tick();
         if (pulse != null) LOG.info("Eternia smoke: {}", pulse);
     }

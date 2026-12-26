@@ -33,6 +33,8 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
         Identifier texture;
         Identifier glow;        // null unless the entity has a glow texture
         float modelScale = 1f;
+        Map<Identifier, boolean[]> borrowed = Map.of();   // bones drawn with another texture, by texture
+        boolean[] own;          // bones drawn with the entity's texture; null for all
     }
 
     private static final class Instance {
@@ -43,6 +45,8 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
     }
 
     private final Map<E, Instance> instances = new WeakHashMap<>();
+    /** For each model with borrowed textures: which bones use which. The null key holds the bones left over. */
+    private final Map<String, Map<Identifier, boolean[]>> skins = new java.util.HashMap<>();
     private int smokeFrames;
 
     public GeoRenderer(EntityRendererProvider.Context context, float shadowRadius) {
@@ -64,6 +68,7 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
         entity.animateHead(in.head, ticks);
         in.animator.pose(in.pose, ticks);
         in.rig.solve(in.pose);
+        entity.posed(model, in.rig, partialTicks);
         int n = model.bones.size();
         float[] bones = new float[n * 12];
         for (int b = 0; b < n; b++) in.rig.matrix(b, bones, b * 12);
@@ -71,10 +76,24 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
         state.mesh = Assets.mesh(ns, name);
         state.texture = Identifier.fromNamespaceAndPath(ns, entity.texturePath());
         state.glow = entity.glowPath() == null ? null : Identifier.fromNamespaceAndPath(ns, entity.glowPath());
+        var skin = skins.computeIfAbsent(name, k -> skins(entity, model));
+        state.own = skin.isEmpty() ? null : skin.get(null);
+        state.borrowed = skin;
         state.modelScale = entity.modelScale();
         state.bodyRot = Mth.rotLerp(partialTicks, entity.yBodyRotO, entity.yBodyRot);
-        state.deathTime = entity.deathTime > 0 ? entity.deathTime + partialTicks : 0;
-        state.hasRedOverlay = entity.hurtTime > 0 || entity.deathTime > 0;
+        state.deathTime = entity.deathTime > 0 && !entity.ownDeath() ? entity.deathTime + partialTicks : 0;
+        state.hasRedOverlay = entity.hurtTime > 0 || entity.deathTime > 0 && !entity.ownDeath();
+    }
+
+    /** Empty when the whole model wears the entity's own texture, as nearly all do. */
+    private static Map<Identifier, boolean[]> skins(Animated entity, GeoModel model) {
+        var out = new java.util.HashMap<Identifier, boolean[]>();
+        int n = model.bones.size();
+        for (int b = 0; b < n; b++) {
+            String t = entity.boneTexture(model.bones.get(b).name());
+            out.computeIfAbsent(t == null ? null : Identifier.parse(t), k -> new boolean[n])[b] = true;
+        }
+        return out.size() == 1 && out.containsKey(null) ? Map.of() : out;
     }
 
     @Override
@@ -89,21 +108,26 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
         poseStack.scale(state.modelScale, state.modelScale, state.modelScale);
         final Mesh mesh = state.mesh;
         final float[] m = state.bones;
+        final boolean[] own = state.own;
         final int light = state.lightCoords;
         final int overlay = OverlayTexture.pack(0f, state.hasRedOverlay);
         if (eternia.dev.Smoke.ACTIVE && ++smokeFrames == 60)
             eternia.dev.Smoke.LOG.info("Eternia smoke: drew {} for 60 frames ({} quads)", state.texture, mesh.quads());
-        collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(state.texture), (pose, buffer) -> draw(mesh, m, pose, buffer, light, overlay));
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(state.texture), (pose, buffer) -> draw(mesh, m, own, pose, buffer, light, overlay));
+        state.borrowed.forEach((texture, bones) -> {
+            if (texture != null) collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(texture), (pose, buffer) -> draw(mesh, m, bones, pose, buffer, light, overlay));
+        });
         if (state.glow != null)
-            collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(state.glow), (pose, buffer) -> draw(mesh, m, pose, buffer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY));
+            collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(state.glow), (pose, buffer) -> draw(mesh, m, own, pose, buffer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY));
         poseStack.popPose();
         super.submit(state, poseStack, collector, camera);
     }
 
-    private static void draw(Mesh mesh, float[] m, PoseStack.Pose pose, VertexConsumer buffer, int light, int overlay) {
+    private static void draw(Mesh mesh, float[] m, boolean[] only, PoseStack.Pose pose, VertexConsumer buffer, int light, int overlay) {
         float[] d = mesh.data;
         int bones = mesh.start.length - 1;
         for (int b = 0; b < bones; b++) {
+            if (only != null && !only[b]) continue;
             int o = b * 12;
             float m00 = m[o], m01 = m[o + 1], m02 = m[o + 2], m03 = m[o + 3];
             float m10 = m[o + 4], m11 = m[o + 5], m12 = m[o + 6], m13 = m[o + 7];

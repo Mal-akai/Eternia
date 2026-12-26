@@ -33,8 +33,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 final class Ecology {
     static final class Settings {
-        boolean natural=true,breeding=true,steal=true,breathTerrain=true,experimentalAffinities=false;
-        int spawnSeconds=360,localWildLimit=2,loadedLimit=12,denDistance=112,
+        boolean natural=true,breeding=true,steal=true,breathTerrain=true,lairActions=true;
+        /** wildMinutes: average wait for a wild dragon. wildSpacing: blocks between them. safeRadius: none this close to world spawn. */
+        int wildMinutes=45,wildSpacing=400,safeRadius=500,loadedLimit=12,denDistance=112,
             incubationSeconds=1200,breedingSeconds=3600,mealTicks=2400,raidSeconds=90;
     }
     static Settings cfg=new Settings();
@@ -54,8 +55,11 @@ final class Ecology {
             if(!Files.exists(file))Files.writeString(file,Profiles.JSON.toJson(new Settings()));
             cfg=Objects.requireNonNull(Profiles.JSON.fromJson(Files.readString(file),Settings.class));
             cfg.loadedLimit=Math.clamp(cfg.loadedLimit,1,128);
-            if(cfg.spawnSeconds==120&&cfg.localWildLimit==4&&cfg.loadedLimit==24){cfg.spawnSeconds=360;cfg.localWildLimit=2;cfg.loadedLimit=12;Files.writeString(file,Profiles.JSON.toJson(cfg));}
+            cfg.wildMinutes=Math.clamp(cfg.wildMinutes,1,100000);
+            cfg.wildSpacing=Math.clamp(cfg.wildSpacing,64,10000);
+            cfg.safeRadius=Math.clamp(cfg.safeRadius,0,100000);
             cfg.denDistance=Math.clamp(cfg.denDistance,40,512);
+            Files.writeString(file,Profiles.JSON.toJson(cfg));   // shows settings added since the file was written
         }catch(Exception e){
             cfg=new Settings();cfg.natural=cfg.breeding=cfg.steal=false;
             System.err.println("Dragonkind ecology disabled due to "+e);
@@ -128,10 +132,13 @@ final class Ecology {
         return !w.isOutsideBuildHeight(p)&&w.getWorldBorder().isWithinBounds(p)&&w.hasChunkAt(p);
     }
     static boolean open(ServerLevel w,BlockPos p){
-        return loaded(w,p)&&w.isEmptyBlock(p)&&w.getBlockState(p.below()).isFaceSturdy(w,p.below(),Direction.UP);
+        if(!loaded(w,p))return false;
+        var here=w.getBlockState(p);   // grass and thin snow don't count: they give way
+        return (here.isAir()||here.canBeReplaced()&&here.getFluidState().isEmpty())&&w.getBlockState(p.below()).isFaceSturdy(w,p.below(),Direction.UP);
     }
     static BlockPos surface(ServerLevel w,BlockPos p){
         if(!loaded(w,p))return null;
+        if(w.dimensionType().hasCeiling())return Wilds.cavern(w,p);
         BlockPos top=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p);
         return open(w,top)&&w.getFluidState(top.below()).isEmpty()?top:null;
     }
@@ -166,20 +173,7 @@ final class Ecology {
         if(!(e.getLevel() instanceof ServerLevel w)||w.getGameTime()%20!=0||w.getDifficulty()==Difficulty.PEACEFUL)return;
         var db=Territories.of(w);
         if(!db.eggs.isEmpty())incubate(w,db);
-        if(!cfg.natural||!w.dimension().equals(Level.OVERWORLD)||w.getGameTime()%seconds(cfg.spawnSeconds)!=0
-            ||!w.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.SPAWN_MOBS)||w.players().isEmpty()||population(w)+activeEggs(w,db)>=cfg.loadedLimit)return;
-        var players=w.players().stream().filter(p->!p.isSpectator()&&!p.isCreative()).toList();
-        if(players.isEmpty())return;
-        var player=players.get(w.getRandom().nextInt(players.size()));
-        for(int i=0;i<10;i++){
-            double a=w.getRandom().nextDouble()*Math.PI*2;int dist=56+w.getRandom().nextInt(41);
-            var p=surface(w,player.blockPosition().offset((int)(dist*Math.cos(a)),0,(int)(dist*Math.sin(a))));
-            if(p==null||!w.getBlockState(p.below()).isSolidRender()||!w.isPositionEntityTicking(p)||db.near(p,Math.max(160,cfg.denDistance))||local(w,p,192)>=cfg.localWildLimit||
-               local(w,p,96)>0||w.players().stream().anyMatch(q->p.closerToCenterThan(q.position(),48)))continue;
-            var pool=cfg.experimentalAffinities?Profiles.SPECIES:Profiles.LEGACY;
-            String id=pool.get(w.getRandom().nextInt(pool.size()));
-            if(born(w,p.above(3),id,1,null)!=null)break;
-        }
+        if(cfg.natural)Wilds.tick(w);
     }
     static boolean hatch(ServerLevel w,Territories db,BlockPos p,CompoundTag egg,boolean intact){
         if(w.getDifficulty()==Difficulty.PEACEFUL||!Profiles.live.containsKey(egg.getStringOr("type",""))
@@ -318,7 +312,7 @@ final class Ecology {
     static void death(ServerLevel w,InfernoDragon d){
         if(d.life.recoveredEgg!=null){var egg=d.life.recoveredEgg;d.life.recoveredEgg=null;var item=Engine.eggs.get(egg.getStringOr("type","")+"_nest");if(item!=null){var stack=new net.minecraft.world.item.ItemStack(item.get());stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(egg));d.spawnAtLocation((net.minecraft.server.level.ServerLevel)d.level(),stack);}}
         var db=Territories.of(w);
-        if(db.claims.remove(d.getUUID())!=null)db.setDirty();
+        if(db.claims.remove(d.getUUID())!=null|db.wild.remove(d.getUUID())!=null)db.setDirty();
         if(d.life.mate!=null&&w.getEntity(d.life.mate) instanceof InfernoDragon other&&d.getUUID().equals(other.life.mate)){
             other.life.mate=null;other.life.rest=1200;
         }
@@ -378,14 +372,15 @@ final class Ecology {
         if(cfg.breeding&&d.age>=1&&d.getTarget()==null&&grief(w,d)){
             if(l.den==null&&l.mate==null){
                 var db=Territories.of(w);
+                // A wild dragon looks for its den around the place it arrived; others wherever they happen to be.
+                BlockPos arrival=db.wild.get(d.getUUID()),from=arrival==null?d.blockPosition():arrival;
+                int reach=arrival==null?8:Math.min(40,8+l.looked);
+                boolean plain=arrival!=null&&l.looked++>=30;   // nowhere to dig here: a nest in the open will do
                 for(int i=0;i<5;i++){
-                    var p=surface(w,d.blockPosition().offset(w.getRandom().nextInt(17)-8,0,w.getRandom().nextInt(17)-8));
-                    if(p==null||Math.abs(p.getY()-d.getY())>24||db.near(p,cfg.denDistance))continue;
-                    var floor=w.getBlockState(p.below());
-                    if(!DeepDen.ore(floor)&&!floor.is(net.minecraft.tags.BlockTags.DIRT)&&!floor.is(net.minecraft.tags.BlockTags.SAND)
-                        &&!floor.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)&&!floor.is(Blocks.END_STONE)
-                        &&!floor.is(Blocks.NETHERRACK)&&!floor.is(Blocks.SNOW_BLOCK)&&!floor.is(Blocks.GRAVEL))continue;
-                    if(DeepDen.supported(w)){
+                    var p=surface(w,from.offset(w.getRandom().nextInt(2*reach+1)-reach,0,w.getRandom().nextInt(2*reach+1)-reach));
+                    if(p==null&&d.profile.power().equals("water")&&Wilds.reef(w,d,from))break;
+                    if(p==null||arrival==null&&Math.abs(p.getY()-d.getY())>24||db.near(p,cfg.denDistance)||!nestable(w.getBlockState(p.below())))continue;
+                    if(DeepDen.supported(w)&&!plain){
                         if(DeepDen.begin(w,d,p))break;
                         continue;
                     }
@@ -397,10 +392,19 @@ final class Ecology {
                 for(int i=0;i<3&&l.build<24;i++)build(w,d);
         }
         if(l.den!=null){d.home=DeepDen.digging(l)?l.mouth:l.den;return;}
+        BlockPos arrived=Territories.of(w).wild.get(d.getUUID());
+        if(arrived!=null&&cfg.breeding&&grief(w,d)&&l.looked<600){d.home=arrived;return;}   // stays close until it has a den
         if(!l.dispersed&&(d.age>0||d.elapsed>=2400)){
             l.dispersed=true;l.goal=null;
         }
         if(l.dispersed)d.home=d.blockPosition();
+    }
+    /** Natural ground a dragon will nest on. */
+    static boolean nestable(BlockState floor){
+        return DeepDen.ore(floor)||floor.is(net.minecraft.tags.BlockTags.DIRT)||floor.is(net.minecraft.tags.BlockTags.SAND)
+            ||floor.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)||floor.is(net.minecraft.tags.BlockTags.BASE_STONE_NETHER)
+            ||floor.is(net.minecraft.tags.BlockTags.NYLIUM)||floor.is(net.minecraft.tags.BlockTags.TERRACOTTA)||floor.is(Blocks.END_STONE)
+            ||floor.is(Blocks.SNOW_BLOCK)||floor.is(Blocks.PACKED_ICE)||floor.is(Blocks.GRAVEL)||floor.is(Blocks.CALCITE)||floor.is(Blocks.SOUL_SOIL);
     }
     static boolean fly(ServerLevel w,InfernoDragon d,BlockPos to,String task){
         if(!task.equals("excavate")&&!task.equals("court")&&DeepDen.slope(d.life)||task.equals("return")||task.equals("carry")||task.equals("recover egg"))to=DeepDen.waypoint(d,to);

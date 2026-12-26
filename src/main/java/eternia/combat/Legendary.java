@@ -32,6 +32,7 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
  *   damage, and slows them.</li>
  *   </ul></li>
  * </ul>
+ * Dragons in their den get a fourth of each, and lair actions on top ({@code eternia.dragonkind.Lair}).
  * PROVISIONAL BALANCE: buffet damage and radii are first playtest values.
  */
 public final class Legendary {
@@ -48,15 +49,19 @@ public final class Legendary {
     public static boolean is(LivingEntity e) {
         if (e instanceof eternia.creature.Beast b) return b.def.tier() >= 4;
         if (e instanceof eternia.dragonkind.InfernoDragon d) return d.growth() >= 3;
+        if (e instanceof eternia.mythical.MythicalBeast) return true;
         return false;
     }
+
+    /** A dragon fighting in its own den gets one more of each, as in the SRD. */
+    static int home(LivingEntity e) { return e instanceof eternia.dragonkind.InfernoDragon d && d.inLair() ? 1 : 0; }
 
     static long dawn(LivingEntity e) { return e.level().getGameTime() / 24000L; }
 
     /** Legendary Resistance uses left today. */
     public static int resistances(LivingEntity e) {
         var d = e.getPersistentData();
-        if (d.getLongOr("eternia_lr_day", -1) != dawn(e)) return RESISTANCES;
+        if (d.getLongOr("eternia_lr_day", -1) != dawn(e)) return RESISTANCES + home(e);
         return d.getIntOr("eternia_lr_left", RESISTANCES);
     }
 
@@ -92,7 +97,7 @@ public final class Legendary {
     static void slain(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
         LivingEntity t = e.getEntity();
         if (!(t.level() instanceof ServerLevel w) || !is(t) || !(e.getSource().getEntity() instanceof Player)) return;
-        boolean mightiest = t instanceof eternia.creature.Beast b && b.def.tier() >= 5 || t instanceof eternia.dragonkind.InfernoDragon;
+        boolean mightiest = t instanceof eternia.creature.Beast b && b.def.tier() >= 5 || t instanceof eternia.dragonkind.InfernoDragon || t instanceof eternia.mythical.MythicalBeast;
         var rng = t.getRandom();
         java.util.List<net.minecraft.world.item.ItemStack> drops = new java.util.ArrayList<>();
         if (mightiest) drops.add(new net.minecraft.world.item.ItemStack(com.eternia.dungeons.DungeonItems.EPIC.get()));
@@ -106,7 +111,7 @@ public final class Legendary {
         var d = t.getPersistentData();
         long now = w.getGameTime();
         long roundStart = d.getLongOr("eternia_la_round", Long.MIN_VALUE);
-        int left = now - roundStart >= ROUND ? ACTIONS : d.getIntOr("eternia_la_left", ACTIONS);
+        int left = now - roundStart >= ROUND ? ACTIONS + home(t) : d.getIntOr("eternia_la_left", ACTIONS);
         if (now - roundStart >= ROUND) d.putLong("eternia_la_round", now);
         if (!force && now - d.getLongOr("eternia_la_last", Long.MIN_VALUE) < GAP) return "";
         if (left <= 0) return "";

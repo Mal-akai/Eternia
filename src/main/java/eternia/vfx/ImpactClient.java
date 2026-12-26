@@ -22,12 +22,15 @@ public final class ImpactClient {
     static final Identifier LINES = Identifier.fromNamespaceAndPath("eternia", "textures/fx/speed_lines.png");
     static long start = -1; static int strength, rgb; static float angle;
 
+    /** The clock screen effects run on; the launch test's film slows it down together with the game. */
+    public static java.util.function.LongSupplier clock = System::nanoTime;
+
     public static void receive(ImpactFrame f) {
-        start = System.nanoTime(); strength = f.strength(); rgb = f.rgb() & 0xffffff;
+        start = clock.getAsLong(); strength = f.strength(); rgb = f.rgb() & 0xffffff;
         angle = (float) (Math.random() * Math.PI * 2);
     }
 
-    static float ms() { return start < 0 ? 1e9f : (System.nanoTime() - start) / 1e6f; }
+    static float ms() { return start < 0 ? 1e9f : (clock.getAsLong() - start) / 1e6f; }
 
     static double scale() { return Minecraft.getInstance().options.screenEffectScale().get(); }
 

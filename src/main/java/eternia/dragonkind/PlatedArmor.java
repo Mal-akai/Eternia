@@ -1,5 +1,6 @@
 package eternia.dragonkind;
 
+import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.Supplier;
@@ -25,8 +26,8 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 /**
- * Dragon armour built from separate moving pieces. Heavy: hanging shoulder guards, a plated skirt, and a crested helmet
- * with a brim and a flared neck guard. Light: a cloth hood and scarf, one scaled shoulder and a torn cape. It replaces the ordinary armour boxes, because its sheet is 64x64: the top half keeps
+ * Dragon armour built from separate moving pieces. Heavy: shoulder guards, a skirt, and a crested helmet
+ * with a brim and a flared neck guard. Light: a cloth hood and scarf, a cape and covered shoulders. Each element shapes these its own way. It replaces the ordinary armour boxes, because its sheet is 64x64: the top half keeps
  * the vanilla layout and the bottom half holds the loose pieces. The layout is shared with tools/dragon_heavy_armor_art.py and
  * tools/dragon_light_armor_art.py: change them together. Poses are copied from the armour model it stands in for.
  */
@@ -37,7 +38,7 @@ public final class PlatedArmor extends Model<HumanoidRenderState> {
             var slot = piece.getValue();
             for (String element : BoneSpikes.ELEMENTS) {
                 register(event, element + "_heavy_" + piece.getKey(), () -> heavy(slot, element));
-                register(event, element + "_light_" + piece.getKey(), () -> light(slot));
+                register(event, element + "_light_" + piece.getKey(), () -> light(slot, element));
             }
         }
     }
@@ -120,20 +121,106 @@ public final class PlatedArmor extends Model<HumanoidRenderState> {
             }
             case CHEST -> {
                 var body = part(root, "body", CubeListBuilder.create().texOffs(16, 16).addBox(-4, 0, -2, 8, 12, 4, shell));
-                for (int end = -1; end <= 1; end += 2)
-                    body.addOrReplaceChild(end < 0 ? "skirt_front" : "skirt_back", CubeListBuilder.create().texOffs(14, 44).addBox(-4, 0, -.5f, 8, 6, 1),
-                        PartPose.offsetAndRotation(0, 11, end * 3, end * .22f, 0, 0));
-                for (int side = -1; side <= 1; side += 2) {
-                    body.addOrReplaceChild(side < 0 ? "skirt_right" : "skirt_left", CubeListBuilder.create().texOffs(32, 44).mirror(side > 0).addBox(-.5f, 0, -2.5f, 1, 6, 5),
-                        PartPose.offsetAndRotation(side * 5, 11, 0, 0, 0, side * -.22f));
-                    var arm = part(root, side < 0 ? "right_arm" : "left_arm", CubeListBuilder.create().texOffs(40, 16).mirror(side > 0).addBox(side < 0 ? -3 : -1, -2, -2, 4, 12, 4, shell));
-                    arm.addOrReplaceChild("guard", CubeListBuilder.create().texOffs(0, 44).mirror(side > 0).addBox(-.5f, 0, -3, 1, 8, 6),
-                        PartPose.offsetAndRotation(side * 4, -3.6f, 0, 0, 0, side * -.3f));
-                }
+                skirt(body, element);
+                for (int side = -1; side <= 1; side += 2)
+                    shoulder(part(root, side < 0 ? "right_arm" : "left_arm", CubeListBuilder.create().texOffs(40, 16).mirror(side > 0).addBox(side < 0 ? -3 : -1, -2, -2, 4, 12, 4, shell)), side, element);
             }
             default -> legs(root);
         }
         return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    /** A feather, leaf or slab hanging from its root and facing outwards. */
+    private static CubeListBuilder blade(int side, float longer, float wider) {
+        return CubeListBuilder.create().texOffs(32, 0).mirror(side > 0).addBox(-.5f, 0, -1.5f, 1, 7, 3, new CubeDeformation(0, longer, wider));
+    }
+
+    private static CubeListBuilder spike(float longer) {
+        return CubeListBuilder.create().texOffs(32, 11).addBox(-.5f, 0, -.5f, 1, 4, 1, new CubeDeformation(0, longer, 0));
+    }
+
+    private static CubeListBuilder cap(int side, float wide, float high) {
+        return CubeListBuilder.create().texOffs(40, 8).mirror(side > 0).addBox(-2.5f, -2, -2, 5, 4, 4, new CubeDeformation(wide, high, wide));
+    }
+
+    private static CubeListBuilder panel(float wider, float longer) {
+        return CubeListBuilder.create().texOffs(40, 0).addBox(-2.5f, 0, -.5f, 5, 7, 1, new CubeDeformation(wider, longer, 0));
+    }
+
+    /** The shoulder guards of a heavy chestplate. */
+    private static void shoulder(PartDefinition arm, int side, String element) {
+        switch (element) {
+            case "light" -> {    // a gilded cap with a wing opening from it
+                arm.addOrReplaceChild("cap", cap(side, 1.15f, .3f), PartPose.offsetAndRotation(side * 1.6f, -2.2f, 0, 0, 0, side * .2f));
+                for (int i = 0; i < 4; i++)
+                    arm.addOrReplaceChild("feather" + i, blade(side, .8f - i * .6f, .1f), BoneSpikes.hang(side, 3.2f + i * .4f, -3 + i * .8f, 1.4f - i * .5f, 2.6f - i * .42f, .45f));
+            }
+            case "glacial" -> {    // a frozen cap: shards above, icicles below
+                arm.addOrReplaceChild("cap", cap(side, 1.15f, .2f), PartPose.offsetAndRotation(side * 1.6f, -2, 0, 0, 0, side * .2f));
+                float[][] shards = {{2.6f, .4f, .4f, .2f}, {3.8f, -1.8f, .8f, -.3f}, {1, 2, .15f, -.2f}};
+                for (int i = 0; i < 3; i++)
+                    arm.addOrReplaceChild("shard" + i, CubeListBuilder.create().texOffs(52, 0).addBox(-1, -5, -1, 2, 5, 2, new CubeDeformation(shards[i][3], shards[i][3] * 2, shards[i][3])),
+                        PartPose.offsetAndRotation(side * shards[i][0], -3, shards[i][1], shards[i][1] * -.1f, 0, side * shards[i][2]));
+                float[] drops = {-.3f, .7f, .1f, .5f};
+                for (int i = 0; i < 4; i++)
+                    arm.addOrReplaceChild("icicle" + i, spike(drops[i]), BoneSpikes.hang(side, 4.5f, .3f, -2.4f + i * 1.6f, .1f, 0));
+            }
+            case "earth" -> {    // stacked slabs of stone
+                arm.addOrReplaceChild("cap", cap(side, 1.5f, 0), PartPose.offsetAndRotation(side * 1.9f, -1.8f, 0, 0, 0, side * .12f));
+                arm.addOrReplaceChild("upper", cap(side, .5f, -.6f), PartPose.offsetAndRotation(side * 1.5f, -4.6f, .2f, 0, side * .12f, side * .2f));
+                arm.addOrReplaceChild("slab", blade(side, -1, 1.3f), BoneSpikes.hang(side, 4.6f, -1, 0, .12f, 0));
+            }
+            case "tempest" -> {    // a folded wing: two rows of long feathers under a small cap
+                arm.addOrReplaceChild("cap", cap(side, .5f, -.2f), PartPose.offsetAndRotation(side * 1.4f, -3, 0, 0, 0, side * .25f));
+                for (int i = -1; i <= 1; i++) {
+                    arm.addOrReplaceChild("low" + (i + 1), blade(side, .6f, 0), BoneSpikes.hang(side, 4.2f + i * .15f, -1, i * 2.5f, .22f, i * .12f));
+                    arm.addOrReplaceChild("high" + (i + 1), blade(side, -.6f, 0), BoneSpikes.hang(side, 3.4f + i * .15f, -3.4f + i * .1f, i * 2.3f, .7f, i * .2f));
+                }
+            }
+            case "withered" -> {    // a horned skull looking out over a ragged plate
+                var skull = arm.addOrReplaceChild("skull", cap(1, .7f, .5f), PartPose.offsetAndRotation(side * 2.2f, -3, -.4f, .12f, side * -.4f, side * .12f));
+                for (int horn = -1; horn <= 1; horn += 2)
+                    skull.addOrReplaceChild(horn < 0 ? "horn_right" : "horn_left", spike(.4f), PartPose.offsetAndRotation(horn * 2.4f, -1.6f, .4f, 0, 0, horn * -2.4f));
+                for (int end = -1; end <= 1; end += 2)
+                    arm.addOrReplaceChild(end < 0 ? "rag_front" : "rag_back", blade(side, end * .6f, .2f), BoneSpikes.hang(side, 4.3f + end * .1f, -1, end * 1.6f, .2f, end * .1f));
+            }
+            default -> arm.addOrReplaceChild("guard", CubeListBuilder.create().texOffs(0, 44).mirror(side > 0).addBox(-.5f, 0, -3, 1, 8, 6), BoneSpikes.hang(side, 4, -3.6f, 0, .3f, 0));
+        }
+    }
+
+    /** What hangs from the belt of a heavy chestplate. The front and back swing with the legs, so everything there hangs from those two parts. */
+    private static void skirt(PartDefinition body, String element) {
+        boolean plated = List.of("inferno", "light", "earth").contains(element);
+        for (int end = -1; end <= 1; end += 2) {
+            var half = body.addOrReplaceChild(end < 0 ? "skirt_front" : "skirt_back", plated ? CubeListBuilder.create().texOffs(14, 44).addBox(-4, 0, -.5f, 8, 6, 1) : CubeListBuilder.create(),
+                PartPose.offsetAndRotation(0, 11, end * 3, end * .22f, 0, 0));
+            switch (element) {
+                case "light" -> half.addOrReplaceChild("tabard", panel(-.2f, 1), PartPose.offset(0, .2f, end * .7f));
+                case "earth" -> {
+                    for (int side = -1; side <= 1; side += 2)
+                        half.addOrReplaceChild("slab" + side, panel(-.4f, -.8f), PartPose.offset(side * 2.4f, .2f, end * .7f));
+                }
+                case "glacial" -> {
+                    for (int side = -1; side <= 1; side += 2)
+                        half.addOrReplaceChild("point" + side, panel(0, .4f), PartPose.offsetAndRotation(side * 2.3f, -.2f, 0, 0, 0, side * -.08f));
+                }
+                case "tempest" -> {
+                    for (int i = -1; i <= 1; i++)
+                        half.addOrReplaceChild("feather" + (i + 1), panel(-.8f, i == 0 ? 1 : 0), PartPose.offsetAndRotation(i * 2.8f, 0, i == 0 ? end * .5f : 0, 0, 0, i * -.12f));
+                }
+                case "withered" -> {
+                    half.addOrReplaceChild("rag_long", panel(0, .8f), PartPose.offset(end * 2.2f, .3f, 0));
+                    half.addOrReplaceChild("rag_short", panel(0, -.9f), PartPose.offset(end * -2.3f, .8f, 0));
+                    half.addOrReplaceChild("bone", spike(.8f), PartPose.offset(0, .6f, end * .8f));
+                }
+                default -> { }
+            }
+        }
+        for (int side = -1; side <= 1; side += 2) {
+            if (plated) body.addOrReplaceChild(side < 0 ? "skirt_right" : "skirt_left", CubeListBuilder.create().texOffs(32, 44).mirror(side > 0).addBox(-.5f, 0, -2.5f, 1, 6, 5), BoneSpikes.hang(side, 5, 11, 0, .22f, 0));
+            else for (int end = -1; end <= 1; end += 2)
+                body.addOrReplaceChild("hip" + side + end, blade(side, element.equals("withered") ? end * .6f : 0, 0), BoneSpikes.hang(side, 4.9f + end * .1f, 11, end * 1.5f, .2f, end * .1f));
+        }
     }
 
     private static void legs(PartDefinition root) {
@@ -141,7 +228,7 @@ public final class PlatedArmor extends Model<HumanoidRenderState> {
             part(root, side < 0 ? "right_leg" : "left_leg", CubeListBuilder.create().texOffs(0, 16).mirror(side > 0).addBox(-2, 0, -2, 4, 12, 4, new CubeDeformation(.9f)));
     }
 
-    private static LayerDefinition light(EquipmentSlot slot) {
+    private static LayerDefinition light(EquipmentSlot slot, String element) {
         var mesh = new MeshDefinition();
         var root = mesh.getRoot();
         var shell = new CubeDeformation(1);
@@ -159,7 +246,21 @@ public final class PlatedArmor extends Model<HumanoidRenderState> {
                 body.addOrReplaceChild("pouch", CubeListBuilder.create().texOffs(48, 42).addBox(-1.5f, 0, -1, 3, 3, 2), PartPose.offsetAndRotation(-3, 9.5f, -3.8f, 0, 0, .08f));
                 for (int side = -1; side <= 1; side += 2)
                     part(root, side < 0 ? "right_arm" : "left_arm", CubeListBuilder.create().texOffs(40, 16).mirror(side > 0).addBox(side < 0 ? -3 : -1, -2, -2, 4, 12, 4, new CubeDeformation(.6f)));
-                root.getChild("right_arm").addOrReplaceChild("scale", CubeListBuilder.create().texOffs(40, 52).addBox(-3, -1, -3, 6, 3, 6), PartPose.offsetAndRotation(-1.6f, -2.4f, 0, 0, 0, -.25f));
+                for (int side = -1; side <= 1; side += 2) {
+                    var arm = root.getChild(side < 0 ? "right_arm" : "left_arm");
+                    // Fire and earth cover the sword arm only; air wears no cap, just feathers.
+                    if (side < 0 && !element.equals("tempest") || List.of("light", "glacial", "withered").contains(element)) {
+                        var cap = CubeListBuilder.create().texOffs(40, 52).mirror(side > 0).addBox(-3, -1, -3, 6, 3, 6);
+                        if (element.equals("light")) cap.texOffs(40, 52).mirror(side > 0).addBox(-3, 1.2f, -3, 6, 3, 6, new CubeDeformation(.6f, 0, .6f));
+                        arm.addOrReplaceChild("scale", cap, PartPose.offsetAndRotation(side * 1.6f, -2.4f, 0, 0, 0, side * .25f));
+                    }
+                    if (element.equals("earth") || element.equals("tempest"))
+                        for (int i = -1; i <= 1; i++)
+                            arm.addOrReplaceChild("leaf" + (i + 1), blade(side, i == 0 ? 0 : -.6f, 0), BoneSpikes.hang(side, 3.1f + i * .15f, -2.6f, i * 2.2f, .42f, i * .2f));
+                    if (element.equals("withered"))
+                        for (int i = -1; i <= 1; i++)
+                            arm.addOrReplaceChild("bone" + (i + 1), spike(i == 0 ? .6f : 0), BoneSpikes.hang(side, 2.8f, -2.8f, i * 2, 2.5f, i * .3f));
+                }
             }
             default -> legs(root);
         }

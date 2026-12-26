@@ -13,10 +13,16 @@ public interface Animated {
     String texturePath();
     /** Optional texture holding only the pixels that shine in the dark, laid out like the main one; null for none. */
     default String glowPath() { return null; }
+    /** Optional full texture id ("minecraft:textures/...") for one bone, in place of the entity's own; null for its own. */
+    default String boneTexture(String bone) { return null; }
     /** Overall size multiplier applied when drawing (growth stages, variants). */
     default float modelScale() { return 1f; }
+    /** True when the creature has its own death animation, so it should not tip over like vanilla mobs. */
+    default boolean ownDeath() { return false; }
     /** Chooses what the body layer plays this frame. Client-side visuals only. */
     void animate(Animator.Layer body, float ageInTicks);
     /** Optional second layer played over the body (head, jaw, attacks); it overrides only the bones its animation drives. */
     default void animateHead(Animator.Layer head, float ageInTicks) {}
+    /** Called on the client after this frame's pose is worked out, for effects that must start at a moving bone. */
+    default void posed(GeoModel model, Rig rig, float partialTicks) {}
 }

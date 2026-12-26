@@ -325,5 +325,17 @@
   "item.eternia.magisteel_sword": "Magisteel Sword",
   "item.eternia.orichalcum_sword": "Orichalcum Sword",
   "item.eternia.troll_draught": "Troll's-Blood Draught",
-  "item.eternia.stoneward_tonic": "Stoneward Tonic"
+  "item.eternia.stoneward_tonic": "Stoneward Tonic",
+  "itemGroup.eternia.mythical": "Eternia • Mythical Beasts",
+  "entity.eternia.aurelith": "Aurelith, the Living Hoard",
+  "entity.eternia.gold_deposit": "Deposit",
+  "item.eternia.down_payment": "Down Payment",
+  "item.eternia.spare_change": "Spare Change",
+  "item.eternia.trust_fund": "Trust Fund",
+  "entity.eternia.lockjaw": "Lockjaw",
+  "item.eternia.lockjaw_spawn_egg": "Lockjaw Spawn Egg",
+  "entity.eternia.crackpot": "Crackpot",
+  "item.eternia.crackpot_spawn_egg": "Crackpot Spawn Egg",
+  "entity.eternia.earworm": "Earworm",
+  "item.eternia.earworm_spawn_egg": "Earworm Spawn Egg"
 }
