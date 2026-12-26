@@ -139,7 +139,7 @@ public final class DragonBlood {
 
     /** For testing: straight to a lizardfolk's or a half-dragon's body. */
     public static void force(ServerPlayer p, String race) {
-        String now = Physiology.race(p), born = Undeath.undead(now) || now.equals(DRAGON) || now.equals(LIZARDFOLK) ? Birth.as(p) : now;
+        String now = Physiology.race(p), born = Birth.humankind(now) ? now : Birth.as(p);
         Birth.set(p, born);
         var j = PlayerPoints.journal(p);
         int hearts = race.equals(DRAGON) ? full() : hearts(born);

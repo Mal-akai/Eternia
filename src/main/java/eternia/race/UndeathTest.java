@@ -59,7 +59,7 @@ public final class UndeathTest {
             p.connection.markClientLoaded(); p.hasChangedDimension(); p.setInvulnerableTime(0);   // a joining player cannot be touched yet
             p.removeAllEffects();
             l.getServer().setDifficulty(Difficulty.HARD, true);
-            for (var s : Step.ALL) if (s.from().startsWith(Step.RACE) && s.when() != Step.When.HEARTS) check(s.toRace().equals(Undeath.HUMAN) || Undeath.undead(s.toRace()), "unknown race " + s.to());
+            for (var s : Step.ALL) if (s.from().startsWith(Step.RACE) && s.when() != Step.When.HEARTS && s.when() != Step.When.BLOOD) check(s.toRace().equals(Undeath.HUMAN) || Undeath.undead(s.toRace()), "unknown race " + s.to());
             check(!Undeath.takes(Difficulty.EASY, true) && Undeath.takes(Difficulty.NORMAL, true) && !Undeath.takes(Difficulty.NORMAL, false) && Undeath.takes(Difficulty.HARD, false), "wrong odds");
 
             Mob zombie = mob(p, EntityTypes.ZOMBIE), skeleton = mob(p, EntityTypes.SKELETON), cow = mob(p, EntityTypes.COW);

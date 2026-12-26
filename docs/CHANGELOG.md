@@ -9,6 +9,16 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Elves can become vampires
+
+Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.
+
+- **An elf who drinks humankind's blood 20 times becomes a vampire.** Sneak and use an empty hand on a villager or illager who is asleep or nearly dead, or on such a player where fighting is allowed.
+- **Vampires** keep an elf's mana and are stronger, faster and tougher. They see in the dark and can bite villagers and illagers who are awake.
+- **The price:** sunlight burns them without a helmet, light hurts more, and only blood feeds them.
+- **Test:** the client launch test turns an elf drink by drink. `/evolve <players> vampire` skips the drinking.
+- **Provisional:** the look and every number but the idea.
+
 # Dragon hearts turn humans into dragons
 
 Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.

@@ -163,16 +163,17 @@ public final class Undeath {
     private static double days() { return Step.race(GHOUL, Step.When.STARVED).orElseThrow().days(); }
     private static void fed(ServerPlayer p) { state(p).putInt(HUNGRY, 0); }
 
-    private static void remember(ServerPlayer p) {
-        if (!Physiology.race(p).equals(GHOUL)) return;
+    static void remember(ServerPlayer p) {
+        if (!Physiology.race(p).equals(GHOUL) && !Physiology.race(p).equals(Vampire.VAMPIRE)) return;
         p.getPersistentData().putInt(FOOD, p.getFoodData().getFoodLevel());
         p.getPersistentData().putFloat(SATURATION, p.getFoodData().getSaturationLevel());
     }
 
-    private static void ate(ServerPlayer p, net.minecraft.world.item.ItemStack what) {
-        if (!Physiology.race(p).equals(GHOUL)) return;
-        if (what.is(FLESH) || eternia.dragonkind.DragonHeart.of(what) != null) { fed(p); return; }
-        if (what.is(Items.GOLDEN_APPLE) && p.hasEffect(MobEffects.WEAKNESS)) {
+    static void ate(ServerPlayer p, net.minecraft.world.item.ItemStack what) {
+        boolean ghoul = Physiology.race(p).equals(GHOUL);
+        if (!ghoul && !Physiology.race(p).equals(Vampire.VAMPIRE)) return;
+        if (ghoul && (what.is(FLESH) || eternia.dragonkind.DragonHeart.of(what) != null)) { fed(p); return; }
+        if (ghoul && what.is(Items.GOLDEN_APPLE) && p.hasEffect(MobEffects.WEAKNESS)) {
             Step.race(GHOUL, Step.When.CURED).ifPresent(s -> { begin(p, s); tell(p, "Something in your chest stirs. Hold on."); });
             return;
         }
@@ -180,7 +181,7 @@ public final class Undeath {
         if (what.has(net.minecraft.core.component.DataComponents.FOOD) && p.getPersistentData().contains(FOOD)) {
             p.getFoodData().setFoodLevel(p.getPersistentData().getIntOr(FOOD, 0));
             p.getFoodData().setSaturation(p.getPersistentData().getFloatOr(SATURATION, 0));
-            p.sendSystemMessage(Emphasis.CHAT.of("It turns to ash in your mouth. {-You need meat.}").withStyle(ChatFormatting.DARK_GREEN), true);
+            p.sendSystemMessage(Emphasis.CHAT.of("It turns to ash in your mouth. {-You need " + (ghoul ? "meat" : "blood") + ".}").withStyle(ChatFormatting.DARK_GREEN), true);
         }
     }
 
@@ -237,7 +238,7 @@ public final class Undeath {
     }
 
     /** Burns like a skeleton: under open sky by day, unless something covers its head. */
-    private static void sun(ServerPlayer p) {
+    static void sun(ServerPlayer p) {
         var l = p.level();
         if (!l.environmentAttributes().getValue(EnvironmentAttributes.MONSTERS_BURN, p.position())) return;
         float light = p.getLightLevelDependentMagicValue();
@@ -266,6 +267,6 @@ public final class Undeath {
         var s = e.getSource();
         if (clawing(s) != null) e.setAmount(e.getAmount() + CLAWS);
         if (s.getEntity() instanceof ServerPlayer p && s.getDirectEntity() instanceof net.minecraft.world.entity.projectile.arrow.AbstractArrow && Physiology.race(p).equals(SKELETON)) e.setAmount(e.getAmount() * BOW);
-        if (e.getEntity() instanceof ServerPlayer p && undead(Physiology.race(p)) && Hit.of(s).element() == Element.LIGHT) e.setAmount(e.getAmount() * LIGHT);
+        if (e.getEntity() instanceof ServerPlayer p && (undead(Physiology.race(p)) || Physiology.race(p).equals(Vampire.VAMPIRE)) && Hit.of(s).element() == Element.LIGHT) e.setAmount(e.getAmount() * LIGHT);
     }
 }

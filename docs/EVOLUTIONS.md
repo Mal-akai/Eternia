@@ -57,7 +57,7 @@ Creepers don't join in, and nobody challenges something with more than twice its
 - **What stays:** abilities, skills, points and the Wish. Humankind's double mastery is lost until they are human again.
 - **Only humankind turns.** Half-dragons and half-demons can't be infected.
 - **Look:** a ghoul keeps the player's own skin under dead flesh; a skeleton is bones (`tools/generate_undead_players.py`).
-- **Testing:** `/evolve <players> ghoul`, `skeleton`, `human`, `elf`, `halfling`, `lizardfolk` or `dragon`.
+- **Testing:** `/evolve <players> ghoul`, `skeleton`, `human`, `elf`, `halfling`, `lizardfolk`, `dragon` or `vampire`.
 
 ## Born different: elves and halflings
 
@@ -92,9 +92,19 @@ A heart is worth 1, 3 or 8 by the age of its dragon (the third, fourth and fifth
 - **Lizardfolk** are still partly human: they keep the double mastery until the wings come.
 - **Look:** the scales grow over the player's own skin (`tools/generate_half_dragon.py`).
 
+## Elves who drink blood
+
+"Elves should evolve into vampire after consuming a set amount of humankind blood" (GOD/Noxys). Code: `eternia.race.Vampire`. **20 drinks** turn an elf.
+
+- **Drinking:** sneak and use an empty hand on a grown villager, wandering trader, illager or human player (tag `eternia:humankind`) who is asleep or below 30% health. It takes 2 hearts, gives food and 2 hearts, and that person has no more to give for 10 minutes. Villagers and golems take it as the attack it is. Players are only bitten where they can be hurt.
+- **Vampire:** an elf's mana, a human's stamina, 2 hearts and 3 damage more than a human, 15% faster, sees in the dark. May also bite villagers and illagers who are awake.
+- **The price:** burns in sunlight without a helmet, light hurts half as much again, only blood feeds it, and Humankind's double mastery is lost.
+- **Alive, not undead:** zombies attack vampires, can't infect them, and potions work as usual. There is no way back yet.
+- **Dragon hearts:** the blood ends whatever a heart had begun, and hearts do nothing to a vampire.
+- **Look:** pale skin, red eyes and fangs over the player's own skin, and the elf's ears.
+
 ## Decided, not built
 
-- **Elf to vampire:** after drinking a set amount of humankind's blood.
 - **Other races** have evolutions too; Tensura's system is the reference.
 
 ## Open

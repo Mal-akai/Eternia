@@ -59,6 +59,7 @@ public final class Birth {
         j.putString(AS, birth);
         j.putString("race", birth);
         DragonBlood.clear(j);
+        Vampire.clear(j);
         PlayerPoints.save(p);
         Physiology.passives(p, birth);
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());

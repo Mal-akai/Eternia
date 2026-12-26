@@ -3,6 +3,7 @@ package eternia.race.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import eternia.race.Undeath;
 import eternia.race.RaceLook;
+import eternia.race.Vampire;
 import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.EntityModelSet;
@@ -37,7 +38,8 @@ import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 
 /**
- * Shows undead players: dead flesh over a ghoul's own skin, and bare bones in place of a skeleton's body. Pixels are
+ * Shows undead players: dead flesh over a ghoul's own skin, and bare bones in place of a skeleton's body.
+ * A vampire is not dead, but its pale skin works the same way. Pixels are
  * made by tools/generate_undead_players.py.
  */
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
@@ -49,7 +51,8 @@ public final class UndeadClient {
     private static ModelLayerLocation layer(String name) { return new ModelLayerLocation(HalfDragonClient.id("undead_player"), name); }
     private static Identifier texture(String name) { return HalfDragonClient.id("textures/entity/undead_player/" + name + ".png"); }
 
-    private static final Identifier SKELETON = texture("skeleton"), GHOUL = texture("ghoul"), GHOUL_SLIM = texture("ghoul_slim");
+    private static final Identifier SKELETON = texture("skeleton"), GHOUL = texture("ghoul"), GHOUL_SLIM = texture("ghoul_slim"), VAMPIRE = texture("vampire"), VAMPIRE_SLIM = texture("vampire_slim");
+    private static Identifier overlay(String look, boolean slim) { return look.equals(Vampire.VAMPIRE) ? slim ? VAMPIRE_SLIM : VAMPIRE : slim ? GHOUL_SLIM : GHOUL; }
     /** An empty skin, so nothing of the living body is drawn around the bones. */
     private static final ClientAsset.Texture NOTHING = new ClientAsset.ResourceTexture(HalfDragonClient.id("entity/undead_player/nothing"), texture("nothing"));
 
@@ -114,7 +117,7 @@ public final class UndeadClient {
         e.registerAvatarEntityModifier(new AvatarRenderStateModifier() {
             @Override public <T extends Avatar & ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
                 var look = avatar.getExistingDataOrNull(RaceLook.TYPE);
-                if (look == null || !Undeath.undead(look) || state.isSpectator) return;
+                if (look == null || !Undeath.undead(look) && !look.equals(Vampire.VAMPIRE) || state.isSpectator) return;
                 state.setRenderData(LOOK, look);
                 if (look.equals(Undeath.SKELETON)) state.skin = new PlayerSkin(NOTHING, state.skin.cape(), state.skin.elytra(), state.skin.model(), state.skin.secure());
             }
@@ -124,13 +127,13 @@ public final class UndeadClient {
     private static final class Layer extends RenderLayer<AvatarRenderState, PlayerModel> {
         private final PlayerModel flesh;
         private final HumanoidModel<AvatarRenderState> bones;
-        private final Identifier skin;
+        private final boolean slim;
 
         Layer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityModelSet models, boolean slim) {
             super(parent);
             flesh = HalfDragonClient.scaleModel(models.bakeLayer(slim ? FLESH_SLIM : FLESH), slim);
             bones = new HumanoidModel<>(models.bakeLayer(BONES));
-            skin = slim ? GHOUL_SLIM : GHOUL;
+            this.slim = slim;
         }
 
         @Override public void submit(PoseStack pose, SubmitNodeCollector out, int light, AvatarRenderState state, float yRot, float xRot) {
@@ -138,7 +141,7 @@ public final class UndeadClient {
             if (look == null || state.isInvisible) return;
             int overlay = LivingEntityRenderer.getOverlayCoords(state, 0);
             if (look.equals(Undeath.SKELETON)) out.submitModel(bones, state, pose, RenderTypes.entityCutout(SKELETON), light, overlay, state.outlineColor);
-            else out.submitModel(flesh, state, pose, RenderTypes.entityTranslucent(skin), light, overlay, state.outlineColor);
+            else out.submitModel(flesh, state, pose, RenderTypes.entityTranslucent(overlay(look, slim)), light, overlay, state.outlineColor);
         }
     }
 
@@ -158,7 +161,7 @@ public final class UndeadClient {
         } else {
             var model = ARMS[slim ? 1 : 0];
             arm = right ? model.rightArm : model.leftArm;
-            type = RenderTypes.entityTranslucent(slim ? GHOUL_SLIM : GHOUL);
+            type = RenderTypes.entityTranslucent(overlay(look, slim));
         }
         arm.resetPose();
         arm.zRot = right ? .1f : -.1f;
