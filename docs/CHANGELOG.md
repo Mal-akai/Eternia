@@ -9,6 +9,15 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Dragonkind shields, trinkets and eggs redrawn
+
+Author: Claude. Asked for by GOD/Noxys (26 Dec 2026). The designs are waiting for their look.
+
+- **Six shields, six shapes:** a horned scale shield with a flame, a golden sun, a cut crystal, a mossy slice of trunk, layered feathers, and a skull over ribs. They are now shown facing outwards in the right hand too.
+- **Brooches, talismans and lenses** have their own design for each element.
+- **Eggs of all twelve elements** match the dragons that hatch from them. A placed nest egg is now a 3D egg in a nest of its home, instead of the black vanilla dragon egg, and the marks on ten of them shine at night.
+- **Unchanged:** stats, recipes, hatching and the size you bump into.
+
 # Wild dragons in every home, and dens that fight back
 
 Author: Claude. Chosen by GOD/Noxys (25 Dec 2026). Details, homes and all 24 lair actions: `docs/WILD_DRAGONS.md`.
