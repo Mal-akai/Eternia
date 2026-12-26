@@ -31,9 +31,10 @@ public final class Birth {
 
     public static String name(String race) { return race.equals(ELF) ? "an elf" : race.equals(HALFLING) ? "a halfling" : race; }
     public static String title(String race) { return race.equals(ELF) ? "Elf" : race.equals(HALFLING) ? "Halfling" : "Humankind"; }
-    public static String story(String race) {
-        return race.equals(ELF) ? "Mana poured into you before you drew breath. Four times a human's mana and it refills fast, but half the stamina, two hearts fewer and a weaker arm."
-            : "Mana slides off you like rain. You have almost none, but twice a human's stamina, three hearts more, a stronger arm and quicker feet, in a much smaller body.";
+    /** What sets them apart from a human, for {@link eternia.text.Emphasis}. */
+    public static String traits(String race) {
+        return race.equals(ELF) ? "{+4x mana}, refills fast\n{-Half the stamina}\n{-2 hearts fewer}\n{-Weaker hits}"
+            : "{+2x stamina}\n{+3 hearts more}\n{+Stronger hits}\n{+Faster feet}\n{-Almost no mana}\n**Small body**";
     }
 
     /** What this soul would be if it chose Humankind, rolled once and kept until a reroll. */
@@ -50,11 +51,14 @@ public final class Birth {
         set(p, birth);
         PlayerPoints.fill(p);
     }
-    /** Makes a living human, elf or halfling of them. */
+    /** Whether they were born to humankind, whatever they are now. */
+    static boolean born(ServerPlayer p) { return humankind(Physiology.race(p)) || humankind(PlayerPoints.journal(p).getStringOr(AS, "")); }
+    /** Makes a living human, elf or halfling of them, with no dragon in their blood. */
     public static void set(ServerPlayer p, String birth) {
         var j = PlayerPoints.journal(p);
         j.putString(AS, birth);
         j.putString("race", birth);
+        DragonBlood.clear(j);
         PlayerPoints.save(p);
         Physiology.passives(p, birth);
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());

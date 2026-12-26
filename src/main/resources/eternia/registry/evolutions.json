@@ -1,5 +1,5 @@
 {
-  "about": "What a creature can become. when: death (the body rises if left unburied), fed (meals eaten since it last had new flesh), starved (days without a meal), effect (a potion effect brings it back), infected (killed by a zombie or ghoul), absorbed (Tao taken from kills), cured (Weakness and a golden apple). race: ids are player races, and race:human gives back whatever they were born as. personTo replaces to for undead that used to be people.",
+  "about": "What a creature can become. when: death (the body rises if left unburied), fed (meals eaten since it last had new flesh), starved (days without a meal), effect (a potion effect brings it back), infected (killed by a zombie or ghoul), absorbed (Tao taken from kills), cured (Weakness and a golden apple), hearts (dragon hearts eaten, counted by tier). race: ids are player races, and race:human gives back whatever they were born as. personTo replaces to for undead that used to be people.",
   "steps": [
     {"from": "minecraft:villager",        "to": "minecraft:zombie_villager", "when": "death", "seconds": 30},
     {"from": "minecraft:pillager",        "to": "minecraft:zombie_villager", "when": "death", "seconds": 30},
@@ -25,6 +25,10 @@
     {"from": "race:ghoul",    "to": "race:skeleton", "when": "starved", "days": 3},
     {"from": "race:skeleton", "to": "race:ghoul",    "when": "effect", "effect": "minecraft:regeneration", "seconds": 5},
     {"from": "race:ghoul",    "to": "race:human",    "when": "absorbed", "tao": 1000},
-    {"from": "race:ghoul",    "to": "race:human",    "when": "cured", "seconds": 60}
+    {"from": "race:ghoul",    "to": "race:human",    "when": "cured", "seconds": 60},
+    {"from": "race:human",     "to": "race:lizardfolk", "when": "hearts", "hearts": 5},
+    {"from": "race:elf",       "to": "race:lizardfolk", "when": "hearts", "hearts": 5},
+    {"from": "race:halfling",  "to": "race:lizardfolk", "when": "hearts", "hearts": 5},
+    {"from": "race:lizardfolk", "to": "race:dragon",    "when": "hearts", "hearts": 8}
   ]
 }

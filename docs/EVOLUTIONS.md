@@ -57,7 +57,7 @@ Creepers don't join in, and nobody challenges something with more than twice its
 - **What stays:** abilities, skills, points and the Wish. Humankind's double mastery is lost until they are human again.
 - **Only humankind turns.** Half-dragons and half-demons can't be infected.
 - **Look:** a ghoul keeps the player's own skin under dead flesh; a skeleton is bones (`tools/generate_undead_players.py`).
-- **Testing:** `/evolve <players> ghoul`, `skeleton`, `human`, `elf` or `halfling`.
+- **Testing:** `/evolve <players> ghoul`, `skeleton`, `human`, `elf`, `halfling`, `lizardfolk` or `dragon`.
 
 ## Born different: elves and halflings
 
@@ -74,10 +74,27 @@ Creepers don't join in, and nobody challenges something with more than twice its
 
 Both are humankind: they keep the Wish and the double mastery. Mana and stamina follow the soul, so an elf who turns ghoul keeps an elf's mana, and is cured back into an elf.
 
+## Turning into a dragon
+
+"Eating a set amount of dragon hearts or eating a certain tier of heart the dragons magic starts to take over and convert your body which does give you dragon magic" (GOD/Noxys). Code: `eternia.race.DragonBlood`. Works on humans, elves and halflings.
+
+A heart is worth 1, 3 or 8 by the age of its dragon (the third, fourth and fifth age; younger ones leave no heart). The tooltip says which. Hearts set how far the change can go, and the body follows at 8 hearts per hour of play, so the whole change takes three Minecraft days. Eating more is the only way further, and nothing undoes it.
+
+| Hearts | Body | What it gives |
+|---|---|---|
+| 1 | Still human | The mana surge: mana grows all the way to 4 times and 1% comes back every second |
+| 2.5 | First scales | Dragon Eye, Dragon Claw, 1 heart, 1 armor, 0.5 damage more than before |
+| 5 | **Lizardfolk**: hide, snout, claws, tail | Dragon Breath, 2 hearts, 3 armor, 1.5 damage more than a human |
+| 8 | **Half-dragon**, the same race as a born one | Everything a half-dragon has, wings included |
+
+- **Element:** the kind of heart eaten most, over their Word's.
+- **Undead:** the change stops while the body is dead and goes on after the cure. Lizardfolk can't be infected any more.
+- **Lizardfolk** are still partly human: they keep the double mastery until the wings come.
+- **Look:** the scales grow over the player's own skin (`tools/generate_half_dragon.py`).
+
 ## Decided, not built
 
 - **Elf to vampire:** after drinking a set amount of humankind's blood.
-- **Human to lizardfolk to dragon:** a human who eats enough dragon hearts, or one of a high tier, is slowly converted by the dragon's magic. The first sign is that their mana explodes and grows; it also gives them dragon magic.
 - **Other races** have evolutions too; Tensura's system is the reference.
 
 ## Open
