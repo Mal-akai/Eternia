@@ -63,6 +63,12 @@ public final class SkillWeatherClient {
     /** How far the sky is open above this player, 0 to 1: it eases in and out over about two seconds. */
     public static float openSky() { return open; }
 
+    /** The same limits for something else that is drawn: all of it, half, or none. */
+    public static int share(int all) {
+        var mc = Minecraft.getInstance();
+        return all * most(mc.options.particles().get(), anyFrameRate ? 60 : mc.getFps()) / MOST;
+    }
+
     /** How many may be in the air: the video setting and the frame rate both lower it. */
     static int most(ParticleStatus setting, int fps) {
         if (setting == ParticleStatus.MINIMAL || fps < NO_FRAMES) return 0;

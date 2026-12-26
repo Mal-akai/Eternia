@@ -93,7 +93,8 @@ public final class LifeTest {
             Vec3 stood = b.position();
             a.hurtServer(w, w.damageSources().mobAttack(husk), 1);
             check(Instincts.afraid(a) && Instincts.afraid(b), "the herd did not take fright");
-            for (int i = 0; i < 40; i++) { b.setOnGround(true); b.tick(); }
+            // A frightened animal tries random places until one is on this small stage, so give it time.
+            for (int i = 0; i < 400 && b.position().distanceTo(stood) <= 1.5; i++) { b.setOnGround(true); b.tick(); }
             check(b.position().distanceTo(stood) > 1.5, "a frightened cow stood still");
 
             // A dying spider breaks off once; the undead never do.

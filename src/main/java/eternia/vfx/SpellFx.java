@@ -32,6 +32,8 @@ public class SpellFx extends Entity {
         RUSH=36, DISPEL=37, METEOR=38, AURA=39, FADE=40, SHATTER=41, STRIKE=42, FIELD=43, MARK=44, IMBUE=45, RESONATE=46, STORM=47;
     /** A half-dragon's breath: style is a BreathStyle ordinal. Drawn by eternia.dragonkind.BreathView, like the dragons' own. */
     public static final int BREATH = 48;
+    /** Whirlwinds and sky sights, drawn by {@link SkyFx}. For a rainbow, length is how many degrees its centre lies below the horizon. */
+    public static final int TORNADO = 49, RAINBOW = 50, AURORA = 51, STARS = 52;
 
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, "eternia");
     public static final DeferredHolder<EntityType<?>, EntityType<SpellFx>> TYPE = ENTITIES.register("spell_fx", () ->
@@ -63,7 +65,7 @@ public class SpellFx extends Entity {
     public static void spawn(ServerLevel level, Vec3 at, int kind, int rgb, float size, int life, Vec3 dir, float length) {
         spawn(level, at, kind, rgb, size, life, dir, length, -1);
     }
-    public static void spawn(ServerLevel level, Vec3 at, int kind, int rgb, float size, int life, Vec3 dir, float length, int style) {
+    public static SpellFx spawn(ServerLevel level, Vec3 at, int kind, int rgb, float size, int life, Vec3 dir, float length, int style) {
         var fx = new SpellFx(TYPE.get(), level);
         fx.setPos(at.x, at.y, at.z);
         fx.entityData.set(KIND, kind);
@@ -78,6 +80,7 @@ public class SpellFx extends Entity {
             fx.setXRot((float) Math.toDegrees(-Math.asin(d.y)));
         }
         level.addFreshEntity(fx);
+        return fx;
     }
 
     @Override public void tick() {

@@ -45,7 +45,7 @@ public final class SkillWeather {
     private SkillWeather() {}
 
     /** ICE and FIRE lie on the ground after an area skill. The others come from skills shot into the sky ({@link SkyScience}). */
-    public enum Kind { ICE, FIRE, SNOW, RAIN, VIRGA, CLEAR }
+    public enum Kind { ICE, FIRE, SNOW, RAIN, VIRGA, CLEAR, HEAT }
 
     /** Reach past the skill's own radius, and the smallest and largest area. A small skill leaves nothing. */
     static final int SPILL = 4, SMALLEST = 8, LARGEST = 16, LEAST_POWER = 4;
@@ -76,7 +76,7 @@ public final class SkillWeather {
             e.registrar("1").playToClient(Sync.TYPE, Sync.CODEC, (m, c) -> SkillWeatherClient.receive(m)));
         NeoForge.EVENT_BUS.addListener(SkillWeather::tick);
         NeoForge.EVENT_BUS.addListener(SkillWeather::commands);
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> { ZONES.clear(); TOLD.clear(); });
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> { ZONES.clear(); TOLD.clear(); Twister.clear(); });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> TOLD.remove(e.getEntity().getUUID()));
     }
 
@@ -137,7 +137,9 @@ public final class SkillWeather {
     }
 
     static void tick(LevelTickEvent.Post e) {
-        if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != Level.OVERWORLD || l.getGameTime() % PULSE != 0) return;
+        if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != Level.OVERWORLD) return;
+        Twister.tick(l);
+        if (l.getGameTime() % PULSE != 0) return;
         if (ZONES.isEmpty() && TOLD.isEmpty()) return;
         if (l.getServer().getAverageTickTimeNanos() < BUSY * 1e6) pulse(l, System.currentTimeMillis());
         tell(l);
@@ -149,7 +151,7 @@ public final class SkillWeather {
         for (Zone z : ZONES) if (z.over(now)) { Influences.expire(l); break; }   // before asking whether the land is still cold
         for (int i = 0; i < n && left > 0; i++) {
             Zone z = ZONES.get((turn + i) % n);
-            if (z.from > now || !z.over(now) && (z.kind == Kind.VIRGA || z.kind == Kind.CLEAR)) continue;   // nothing for the ground to do
+            if (z.from > now || !z.over(now) && (z.kind == Kind.VIRGA || z.kind == Kind.CLEAR || z.kind == Kind.HEAT)) continue;   // nothing for the ground to do
             if (z.kind == Kind.RAIN && !z.over(now)) douse(z);
             int share = Math.min(PER_ZONE, left);
             left -= share;
@@ -224,6 +226,7 @@ public final class SkillWeather {
         for (Zone z : ZONES) { if (!z.over(now)) n++; Influences.remove(z.level, z.key); }
         for (Zone z : ZONES) recover(z, Integer.MAX_VALUE, Long.MAX_VALUE);
         ZONES.clear();
+        Twister.clear(); SkyScience.clear(l);
         tell(l);
         return n;
     }
@@ -235,7 +238,7 @@ public final class SkillWeather {
             var near = new ArrayList<Spot>(); int sum = 0;
             if (p.level() == overworld) for (Zone z : ZONES) {
                 double reach = z.radius + SIGHT;
-                if (z.over(now) || z.from > now || p.distanceToSqr(Vec3.atCenterOf(z.at)) > reach * reach || near.size() >= 16) continue;
+                if (z.over(now) || z.from > now || z.kind == Kind.HEAT || p.distanceToSqr(Vec3.atCenterOf(z.at)) > reach * reach || near.size() >= 16) continue;
                 near.add(new Spot(z.at, z.radius, z.kind.ordinal(), (int) (z.until - now)));
                 sum = sum * 31 + z.at.hashCode() * 7 + z.kind.ordinal() + Long.hashCode(z.until);
             }
@@ -320,6 +323,7 @@ public final class SkillWeather {
             clear(l);
             // The sky: every answer, then water over cooled ground snows, and a shower puts out a fire and waters a field.
             wrong.addAll(SkyScience.test());
+            wrong.addAll(Twister.test(p, c));
             BlockPos fire = c.offset(-8, 0, 0), field = c.offset(0, -1, -8);
             l.setBlock(fire, Blocks.FIRE.defaultBlockState(), Block.UPDATE_CLIENTS); l.setBlock(field, Blocks.FARMLAND.defaultBlockState(), Block.UPDATE_CLIENTS);
             SkyScience.answer(l, p.getUUID(), Vfx.Theme.WATER, mid);
@@ -346,7 +350,7 @@ public final class SkillWeather {
             if (most < 30 || left > 0 || water != 9 || !ZONES.isEmpty()) wrong.add("land not put back: " + left + " of " + most + " left, water " + water + " of 9");
             st.skillWeather = false; leave(l, p.getUUID(), Vfx.Theme.ICE, mid, 9);
             if (!ZONES.isEmpty()) wrong.add("the off switch does nothing");
-            String numbers = String.format("%d snow and %d ice, %d snow after fire, put back in %d s, %.3f ms of server time a second", snow, ice, after, turns * PULSE / 20, each);
+            String numbers = String.format("%d snow and %d ice, %d snow after fire, put back in %d s, %.3f ms of server time a second, a tornado %.1f ms", snow, ice, after, turns * PULSE / 20, each, Twister.cost);
             return "skill weather " + (wrong.isEmpty() ? "OK: " : "FAILED: " + wrong + "; ") + numbers;
         } finally {
             clear(l);

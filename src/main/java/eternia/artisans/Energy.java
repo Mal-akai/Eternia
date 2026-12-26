@@ -34,7 +34,7 @@ final class Energy {
         if(e.getInflictedDamage()>0&&e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)&&e.getSource().getDirectEntity() instanceof ServerPlayer p)Cultivation.train(p,Meditation.journal(p),3);
     }
     static void exerciseBlock(net.neoforged.neoforge.event.level.block.BreakBlockEvent e){
-        if(!e.isCanceled()&&e.getPlayer() instanceof ServerPlayer p&&!e.getState().is(net.minecraft.world.level.block.Blocks.AIR)&&e.getState().getDestroySpeed(e.getLevel(),e.getPos())>=1)Cultivation.train(p,Meditation.journal(p),2);
+        if(!eternia.world.Twister.tearing&&!e.isCanceled()&&e.getPlayer() instanceof ServerPlayer p&&!e.getState().is(net.minecraft.world.level.block.Blocks.AIR)&&e.getState().getDestroySpeed(e.getLevel(),e.getPos())>=1)Cultivation.train(p,Meditation.journal(p),2);
     }
     static void food(LivingEntityUseItemEvent.Finish e){
         if(!(e.getEntity() instanceof ServerPlayer p)||!survival(p))return;
