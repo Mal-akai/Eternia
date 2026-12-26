@@ -150,41 +150,58 @@ final class WingAbilities {
         }
         return accepted;
     }
-    private static void dawn(ServerPlayer p){
-        if(!ready(p,40))return;
-        Impact.send(p.level(),p.position(),40,Signature.DAWN);
-        p.playSound(SoundEvents.AMETHYST_BLOCK_CHIME,.8f,1.18f);
-        for(var e:p.level().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(40))){
-            if(!(e instanceof Player||e instanceof Mob)||e instanceof Enemy||e instanceof InfernoDragon
-                ||e instanceof Mob mob&&mob.getTarget() instanceof Player||e.isSpectator()||!e.isAlive()
-                ||e.distanceToSqr(p)>1600||e.getHealth()>=e.getMaxHealth()||e!=p&&!p.hasLineOfSight(e))continue;
-            e.heal(40+e.getMaxHealth()*.35f);
+    /** Light never helps an enemy: monsters, creatures hunting a player, other teams, or whoever is fighting the wearer. */
+    static boolean friend(ServerPlayer p,LivingEntity e){
+        if(e==p)return true;
+        if(!(e instanceof Player||e instanceof Mob)||e instanceof Enemy||e instanceof InfernoDragon||e.isSpectator())return false;
+        if(e instanceof Mob m&&(m.getType().getCategory()==net.minecraft.world.entity.MobCategory.MONSTER||m.getTarget() instanceof Player))return false;
+        if(e.getTeam()!=null&&p.getTeam()!=null&&!p.isAlliedTo(e))return false;
+        return p.getLastHurtByMob()!=e&&e.getLastHurtByMob()!=p;
+    }
+    static void dawn(ServerPlayer p){
+        int reach=WingBalance.HEAL_RANGE;
+        var hurt=p.level().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(reach),
+            e->e.isAlive()&&e.getHealth()<e.getMaxHealth()&&e.distanceToSqr(p)<=reach*reach&&friend(p,e)&&(e==p||p.hasLineOfSight(e)));
+        if(hurt.isEmpty()||!ready(p,WingBalance.HEAL_EVERY))return;
+        Impact.field(p.level(),p.position(),reach,Signature.DAWN);
+        p.level().playSound(null,p.blockPosition(),SoundEvents.AMETHYST_BLOCK_CHIME,net.minecraft.sounds.SoundSource.PLAYERS,.8f,1.18f);
+        hurt.sort(java.util.Comparator.comparingDouble(e->e.distanceToSqr(p)));
+        int marks=0;
+        for(var e:hurt){
+            e.heal(WingBalance.HEAL_FLAT+e.getMaxHealth()*WingBalance.HEAL_SHARE);
+            if(marks++<WingBalance.MARKS)Impact.touch(p.level(),e,Signature.DAWN);
             p.level().sendParticles(ParticleTypes.END_ROD,e.getX(),e.getEyeY(),e.getZ(),9,.4,.65,.4,.06);
         }
     }
-    private static void field(ServerPlayer p){
-        if(p.tickCount%20==0){
-            Impact.send(p.level(),p.position(),50,Signature.MIRAGE);
-            if(p.tickCount%100==0)p.playSound(net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.fromNamespaceAndPath(Dragonkind.ID,"crest_psychic")),.45f,1f);
+    static void field(ServerPlayer p){
+        boolean beat=p.tickCount%20<10;
+        if(beat){
+            Impact.field(p.level(),p.position(),WingBalance.FIELD_RANGE,Signature.MIRAGE);
+            if(p.tickCount%60<10)p.level().playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(Dragonkind.ID,"crest_psychic")),net.minecraft.sounds.SoundSource.PLAYERS,.6f,.7f);
         }
         int n=0;
-        for(var m:near(p,p.position(),50)){
-            var push=m.position().subtract(p.position()).normalize();
-            if(p.tickCount%20==0&&hit(p,m,Signature.MIRAGE,.08f)&&!m.isAlive())continue;
-            m.push(push.x*.7,.14,push.z*.7);m.needsSync=true;
-            p.level().sendParticles(ParticleTypes.ENCHANT,m.getX(),m.getEyeY(),m.getZ(),5,.4,.4,.4,.15);
+        var foes=near(p,p.position(),WingBalance.FIELD_RANGE);
+        foes.sort(java.util.Comparator.comparingDouble(m->m.distanceToSqr(p)));
+        for(var m:foes){
+            if(beat&&n<WingBalance.MARKS)Impact.touch(p.level(),m,Signature.MIRAGE);
+            if(++n>WingBalance.FIELD_FOES)break;
+            var push=m.position().subtract(p.position()).normalize().scale(WingBalance.FIELD_PUSH);
+            if(beat&&hit(p,m,Signature.MIRAGE,WingBalance.FIELD_DAMAGE)&&!m.isAlive())continue;
+            m.push(push.x,WingBalance.FIELD_LIFT,push.z);m.needsSync=true;
+            p.level().sendParticles(ParticleTypes.WITCH,m.getX(),m.getEyeY(),m.getZ(),6,.4,.4,.4,.15);
             m.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,25,3,false,false),p);
-            if(++n>=48)break;
         }
         n=0;
-        for(var shot:p.level().getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class,p.getBoundingBox().inflate(60))){
+        for(var shot:p.level().getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class,p.getBoundingBox().inflate(WingBalance.SHOT_RANGE))){
             Vec3 v=shot.getDeltaMovement();
             if(!(shot.getOwner() instanceof Mob m)||!hostile(p,m)||!p.hasLineOfSight(shot)
                 ||shot.getPersistentData().getBooleanOr("DKBent",false)||v.dot(p.position().subtract(shot.position()))<=0)continue;
             shot.setDeltaMovement(v.scale(-1.1));shot.setOwner(p);shot.needsSync=true;
             shot.getPersistentData().putBoolean("DKBent",true);
-            p.level().sendParticles(ParticleTypes.ENCHANT,shot.getX(),shot.getY(),shot.getZ(),6,.2,.2,.2,.03);
-            if(++n>=32)break;
+            Impact.touch(p.level(),shot,Signature.MIRAGE);
+            p.level().playSound(null,shot.blockPosition(),SoundEvents.ILLUSIONER_MIRROR_MOVE,net.minecraft.sounds.SoundSource.PLAYERS,.8f,1.5f);
+            if(++n>=WingBalance.FIELD_SHOTS)break;
         }
     }
     private static boolean shell(ServerPlayer p){

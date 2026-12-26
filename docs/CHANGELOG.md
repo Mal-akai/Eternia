@@ -1,3 +1,15 @@
+# Wing powers you can see and hear again
+
+Author: Claude. From GOD/Noxys's V0.44 list: psychic wing effects and light wing healing (25 Dec 2026).
+
+- **Fixed: no wing power was ever drawn.** Since the move to Minecraft 26.3 the powers of all 12 wing sets and the Ascensions worked, but nothing showed them and their sounds were missing. They are drawn and heard again (`ImpactView`, `sounds.json`, using Minecraft's own sounds). Dragon breath, steps and wingbeats have sounds again too.
+- **Psychic wings:** rippling rings run out to the power's real reach, a dome of rings and shards turns around the wearer, and rings close on every foe that is gripped. Arrows sent back are marked and heard.
+- **Light wings:** a golden wave runs out to the real reach, with light shafts and a sunburst. Everyone healed gets a halo.
+- **Light never heals enemies:** not monsters, not creatures hunting a player, not other teams, and not whoever the wearer is fighting. It only goes off when someone nearby is hurt.
+- **Easy to tune:** the light and psychic numbers are together in `WingBalance`. None of them changed.
+- **Test:** the launch test checks who light heals and leaves alone, and that psychic pushes and slows a foe, spares a cow and sends an arrow back.
+- **Not tested:** how it looks to a second player.
+
 # Ice, earth, air and darkness Dragonkind sets redrawn
 
 Author: Claude. Ice was liked by GOD/Noxys (25 Dec 2026); earth, air and darkness are waiting for their look.
