@@ -14,6 +14,18 @@ Author: Claude. Chosen by GOD/Noxys (25 Dec 2026). Details, homes and all 24 lai
 - **Test:** the server launch test runs all 24 lair actions against a foe who stands still and one who dodges.
 - **Provisional:** every number, the homes and the names.
 
+# Wing powers you can see and hear again
+
+Author: Claude. From GOD/Noxys's V0.44 list: psychic wing effects and light wing healing (25 Dec 2026).
+
+- **Fixed: no wing power was ever drawn.** Since the move to Minecraft 26.3 the powers of all 12 wing sets and the Ascensions worked, but nothing showed them and their sounds were missing. They are drawn and heard again (`ImpactView`, `sounds.json`, using Minecraft's own sounds). Dragon breath, steps and wingbeats have sounds again too.
+- **Psychic wings:** rippling rings run out to the power's real reach, a dome of rings and shards turns around the wearer, and rings close on every foe that is gripped. Arrows sent back are marked and heard.
+- **Light wings:** a golden wave runs out to the real reach, with light shafts and a sunburst. Everyone healed gets a halo.
+- **Light never heals enemies:** not monsters, not creatures hunting a player, not other teams, and not whoever the wearer is fighting. It only goes off when someone nearby is hurt.
+- **Easy to tune:** the light and psychic numbers are together in `WingBalance`. None of them changed.
+- **Test:** the launch test checks who light heals and leaves alone, and that psychic pushes and slows a foe, spares a cow and sends an arrow back.
+- **Not tested:** how it looks to a second player.
+
 # Ice, earth, air and darkness Dragonkind sets redrawn
 
 Author: Claude. Ice was liked by GOD/Noxys (25 Dec 2026); earth, air and darkness are waiting for their look.
@@ -47,6 +59,14 @@ Author: Claude. Designs approved by GOD/Noxys (25 Dec 2026).
 - **Scythe, greatsword and spear in both hands:** each has its own rest pose and swing (a sweep, an overhead cut and a thrust), with or without Fresh Animations. The off hand must be empty, otherwise the weapon is held in one hand as before. First person is unchanged.
 - **Only looks change:** damage, speed, reach and recipes are the same.
 - **Not looked at yet:** armour stands and mobs wearing the sets, sitting, crouching or flying in them, a player cape under the light set's cape, left-handed players, and two players together.
+
+# Reward fix: dying no longer reopens satchel claims
+
+Author: Claude.
+
+- Dying used to erase the record of claimed rewards, so a player could claim the daily satchel again the same day, lost their daily streak, and could be given a second Starter Satchel.
+- Claims and streaks now survive death. Those saved by older builds are carried over.
+- CI claims, dies and tries again on a real server, and fails if a second satchel is given.
 
 # Swordplay: turning arrows aside, ground stabs and wall slides
 
