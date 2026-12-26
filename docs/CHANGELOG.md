@@ -25,6 +25,15 @@ Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOL
 - **Provisional:** every number, and which creature becomes which.
 - **Not yet:** ghouls, wraiths, and players changing race.
 
+# Dragonkind shields, trinkets and eggs redrawn
+
+Author: Claude. Asked for by GOD/Noxys (26 Dec 2026) and approved the same day.
+
+- **Six shields, six shapes:** a horned scale shield with a flame, a golden sun, a cut crystal, a mossy slice of trunk, layered feathers, and a skull over ribs. They are now shown facing outwards in the right hand too.
+- **Brooches, talismans and lenses** have their own design for each element.
+- **Eggs of all twelve elements** match the dragons that hatch from them. A placed nest egg is now a 3D egg in a nest of its home, instead of the black vanilla dragon egg, and the marks on ten of them shine at night.
+- **Unchanged:** stats, recipes, hatching and the size you bump into.
+
 # Creatures that live, grow and think
 
 Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/CREATURE_LIVES.md`.
