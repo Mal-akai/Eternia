@@ -117,6 +117,10 @@
       "required": false
     },
     {
+      "id": "eternia:ghoul",
+      "required": false
+    },
+    {
       "id": "eternia:roc",
       "required": false
     }
