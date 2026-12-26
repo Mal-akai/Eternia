@@ -26,6 +26,8 @@ public final class Souls {
     public static void register(IEventBus bus) {
         ATTACHMENTS.register(bus);
         NeoForge.EVENT_BUS.addListener(Souls::spawned);
+        Growth.register();
+        Instincts.register();
     }
 
     public static SoulView of(LivingEntity e) {
@@ -105,6 +107,16 @@ public final class Souls {
         int got = offered > 0 ? of(taker).receive(offered, true) : 0;
         if (victim.level() instanceof ServerLevel level) GaiaSun.get(level.getServer()).receive(available - got);
         return got;
+    }
+
+    /** Takes {@code method}'s share from a dead creature for a creature that ate it; the rest leaves with the soul. */
+    static int take(LivingEntity victim, Extraction method) {
+        CreatureSoul s = creature(victim);
+        if (s.current() <= 0) return 0;
+        int[] split = method.split(s.current(), 1);
+        victim.setData(CREATURE, s.withCurrent(0));
+        if (victim.level() instanceof ServerLevel level) GaiaSun.get(level.getServer()).receive(split[1]);
+        return split[0];
     }
 
     /** Ordinary kill by a player: the automatic partial Tao gain. */

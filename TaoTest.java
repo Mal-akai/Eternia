@@ -248,6 +248,19 @@ public class TaoTest {
   var json=eternia.life.CreatureSoul.CODEC.codec().encodeStart(com.mojang.serialization.JsonOps.INSTANCE,a).getOrThrow();
   assert eternia.life.CreatureSoul.CODEC.codec().parse(com.mojang.serialization.JsonOps.INSTANCE,json).getOrThrow().equals(a):"soul save round-trip";
   assert eternia.life.SoulProfiles.typical("minecraft:zombie",20)==100&&eternia.life.SoulProfiles.typical("modded:thing",30)==150;
+  // Life stories: growth slows with age, caps hold, prey adds up, time away counts once, and a clock running backwards is harmless.
+  var story=new eternia.life.LifeStory(100,0,1000,0,0,1000,false,java.util.Optional.empty(),0);
+  long day=eternia.life.LifeStory.DAY;
+  assert story.capacity(3,true,false)==100&&story.until(1000+day).capacity(3,true,false)==125&&story.until(1000+16*day).capacity(3,true,false)==200;
+  assert story.until(1000+day).until(1000+day).equals(story.until(1000+day)):"the same time is never counted twice";
+  assert story.until(0).lived()==0:"a clock running backwards adds nothing";
+  assert story.until(1000+500*day).capacity(3,true,false)==300&&story.until(1000+500*day).capacity(3,false,false)==100:"cap; farmed creatures do not age";
+  assert story.fed(40,2000,false).capacity(3,true,false)==140&&story.fed(5000,2000,false).capacity(eternia.life.LifeStory.NO_CAP,true,false)==5100:"prey counts, dragons have no cap";
+  assert story.capacity(3,true,true)==30:"the young hold less";
+  assert !story.hungry(1000+day-1)&&story.hungry(1000+day);
+  var lived=story.fed(40,2000,true).resenting(java.util.UUID.randomUUID(),9000);
+  var lj=eternia.life.LifeStory.CODEC.codec().encodeStart(com.mojang.serialization.JsonOps.INSTANCE,lived).getOrThrow();
+  assert eternia.life.LifeStory.CODEC.codec().parse(com.mojang.serialization.JsonOps.INSTANCE,lj).getOrThrow().equals(lived):"life story save round-trip";
   System.out.println("Creature souls: variation (anomalies "+anomalies+"/"+n+"), constructed reserve, conserved kill split, save round-trip, species table OK.");
   }
  }

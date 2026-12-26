@@ -14,7 +14,9 @@ public enum Extraction {
     /** Automatic Tao gained from an ordinary kill (gameplay convenience for humans meditating over kills). */
     ORDINARY_KILL(0.35, true),
     /** Dragon Soul Devouring: much higher yield; the anti-farm ledger still applies to stop farming. */
-    SOUL_DEVOURING(0.85, true);
+    SOUL_DEVOURING(0.85, true),
+    /** A creature eating what it killed. */
+    PREY(0.35, false);
 
     public final double efficiency;
     public final boolean antiFarm;
