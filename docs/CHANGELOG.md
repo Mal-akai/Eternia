@@ -64,7 +64,9 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): "i want to feel like im in
 
 More hidden sights for skills shot steeply into open sky. Nothing in the game explains them; players find them.
 
-- **Tornado:** a wind skill into a thunderstorm, or after a fire skill into damp air. It wanders off the way you looked for about 25 seconds, spins monsters into the air and deals 2 damage a second. It never breaks a block, and leaves you, your allies, animals, villagers and anything under a roof alone. Other players are only taken where you may fight them. One tornado per player and three per server.
+- **Tornado:** a wind skill into a thunderstorm, or after a fire skill into damp air. Five layers of wind, each turning against the one inside it, with dust and real blocks flying round them. For about 25 seconds it wanders off the way you looked and tears a scar about 11 blocks wide and up to 3 deep: trees, plants, dirt, sand and gravel go, without drops; stone stays. It spins monsters 14 blocks up, flings them, and deals 4 damage a second.
+  - **What is safe:** anything within three blocks of something built, trunks without grown leaves (log cabins), placed leaves, ground beside water, places you may not dig in, and everything when the `mob_griefing` rule is off. You, your allies, animals, villagers and anything under a roof are left alone. Other players are only taken where you may fight them. One tornado per player and three per server.
+  - **Weak computers:** Particles on Decreased or a low frame rate draws two or three layers and fewer flying blocks. A busy server tears more slowly.
 - **Dust devil:** a wind skill after a fire skill into dry air. Harmless.
 - **Blowing rain away:** a wind skill into plain rain opens a hole in the clouds.
 - **Rainbow:** appears by itself opposite a low sun, when sunlight meets falling water (a drizzle you made, or a storm you burned a hole in).

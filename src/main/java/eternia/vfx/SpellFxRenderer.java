@@ -38,6 +38,8 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
 
     public static class State extends EntityRenderState {
         int kind, color, life, style = -1; float size, length, t, yaw, pitch, face, ex, ey, ez, gx, gy, gz; boolean hidden;
+        /** Under a tornado: the block and its map colour, and a place in the open above it for light. */
+        net.minecraft.world.level.block.state.BlockState under; int dust; net.minecraft.core.BlockPos above;
     }
 
     public SpellFxRenderer(EntityRendererProvider.Context ctx) { super(ctx); }
@@ -61,6 +63,11 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                 ground += e.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, net.minecraft.util.Mth.floor(e.getX() + near.x), net.minecraft.util.Mth.floor(e.getZ() + near.z)) / 9f;
             }
             s.gy = (float) (ground - e.getY());
+            var top = net.minecraft.core.BlockPos.containing(e.getX() + s.gx, 0, e.getZ() + s.gz);
+            top = top.atY(e.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, top.getX(), top.getZ()) - 1);
+            var under = e.level().getBlockState(top);
+            s.dust = under.getMapColor(e.level(), top).col; s.above = top.above(6);
+            s.under = under.getFluidState().isEmpty() && under.isSolidRender() ? under : null;
         }
         if (s.kind == SpellFx.WHITE_SKY || s.kind == SpellFx.THE_ONE || s.kind == SpellFx.SKY || s.kind == SpellFx.MIRROR)
             for (var o : e.level().getEntitiesOfClass(SpellFx.class, e.getBoundingBox().inflate(3), x -> x != e && x.kind() == e.kind()))

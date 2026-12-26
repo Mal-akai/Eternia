@@ -35,7 +35,7 @@ final class Martial {
     }
     static boolean structure(net.minecraft.world.level.block.state.BlockState state){return state.is(BlockTags.MINEABLE_WITH_PICKAXE)||state.is(BlockTags.MINEABLE_WITH_AXE);}
     static void breakStructure(net.neoforged.neoforge.event.level.block.BreakBlockEvent e){
-        if(e.isCanceled()||!(e.getPlayer() instanceof ServerPlayer p)||!structure(e.getState()))return;
+        if(eternia.world.Twister.tearing||e.isCanceled()||!(e.getPlayer() instanceof ServerPlayer p)||!structure(e.getState()))return;
         var d=Meditation.journal(p);if(ready(p,d))spend(p,d);
     }
     static void speed(PlayerEvent.BreakSpeed e){

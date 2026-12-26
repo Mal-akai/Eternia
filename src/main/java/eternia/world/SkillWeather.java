@@ -350,7 +350,7 @@ public final class SkillWeather {
             if (most < 30 || left > 0 || water != 9 || !ZONES.isEmpty()) wrong.add("land not put back: " + left + " of " + most + " left, water " + water + " of 9");
             st.skillWeather = false; leave(l, p.getUUID(), Vfx.Theme.ICE, mid, 9);
             if (!ZONES.isEmpty()) wrong.add("the off switch does nothing");
-            String numbers = String.format("%d snow and %d ice, %d snow after fire, put back in %d s, %.3f ms of server time a second", snow, ice, after, turns * PULSE / 20, each);
+            String numbers = String.format("%d snow and %d ice, %d snow after fire, put back in %d s, %.3f ms of server time a second, a tornado %.1f ms", snow, ice, after, turns * PULSE / 20, each, Twister.cost);
             return "skill weather " + (wrong.isEmpty() ? "OK: " : "FAILED: " + wrong + "; ") + numbers;
         } finally {
             clear(l);

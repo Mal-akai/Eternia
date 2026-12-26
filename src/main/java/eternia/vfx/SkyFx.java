@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ParticleStatus;
+import net.minecraft.world.level.block.Blocks;
 
 /**
  * Sky sights and whirlwinds ({@link eternia.world.SkyScience}): one small mesh each, a few hundred plain see-through
@@ -36,9 +37,13 @@ final class SkyFx {
                 default -> stars(b, p, s, alpha);
             }
         });
+        if (wind) debris(out, pose, s);
         pose.popPose();
     }
 
+    private static void face(VertexConsumer b, PoseStack.Pose p, float[] a, float[] c, float[] d, float[] e, int ca, int cc, int cd, int ce) {
+        SpellFxRenderer.v(b, p, a[0], a[1], a[2], 0, 0, ca); SpellFxRenderer.v(b, p, c[0], c[1], c[2], 0, 1, cc); SpellFxRenderer.v(b, p, d[0], d[1], d[2], 1, 1, cd); SpellFxRenderer.v(b, p, e[0], e[1], e[2], 1, 0, ce);
+    }
     /** One quad, seen from both sides, with a colour for each corner. */
     private static void quad(VertexConsumer b, PoseStack.Pose p, float[] a, float[] c, float[] d, float[] e, int ca, int cc, int cd, int ce) {
         SpellFxRenderer.v(b, p, a[0], a[1], a[2], 0, 0, ca); SpellFxRenderer.v(b, p, c[0], c[1], c[2], 0, 1, cc); SpellFxRenderer.v(b, p, d[0], d[1], d[2], 1, 1, cd); SpellFxRenderer.v(b, p, e[0], e[1], e[2], 1, 0, ce);
@@ -100,28 +105,88 @@ final class SkyFx {
         }
     }
 
-    /** A funnel of turning stripes with a skirt of dust. {@code size} 1 is a tornado, smaller is a dust devil. */
+    /** One skin of the funnel: its width, how solid and how bright it is, its turn a tick (the sign is the way round) and its twist. */
+    private record Skin(float wide, float solid, float bright, float turn, float twist) {}
+    /** From the dark core out. Every skin turns against the one inside it. */
+    private static final Skin[] SKINS = {
+        new Skin(.6f, .95f, .4f, .62f, 4.2f), new Skin(1, .6f, 1, -.4f, 3.4f), new Skin(1.4f, .55f, .7f, .3f, 2.8f),
+        new Skin(1.85f, .42f, 1.35f, -.22f, 2.2f), new Skin(2.4f, .2f, .9f, .15f, 1.6f)};
+    private static final int LEVELS = 12, SIDES = 12;
+
+    /** How many skins to draw: the Particles setting and a low frame rate both lower it, as with everything in skill weather. */
+    static int skins() {
+        int most = eternia.world.SkillWeatherClient.share(SKINS.length);
+        return Math.max(2, most);
+    }
+
+    /** A funnel of skins that turn against each other, over two turning rings of dust. {@code size} under 1 is a dust devil. */
     private static void tornado(VertexConsumer b, PoseStack.Pose p, SpellFxRenderer.State s, float alpha) {
-        final int levels = 14, sides = 12;
         var level = Minecraft.getInstance().level;
         int color = shade(s.color, level == null ? 1 : 1 - .06f * level.getSkyDarken());   // drawn fully lit, so storms and nights must darken it
-        for (int i = 0; i < levels; i++) for (int j = 0; j < sides; j++) {
-            int light = j % 3 == 0 ? shade(color, 1.25f) : j % 3 == 1 ? color & 0xffffff : shade(color, .75f);
-            float a = alpha * (i == levels - 1 ? .12f : .5f);
-            int lo = SpellFxRenderer.argb(light, i == 0 ? a * .4f : a), hi = SpellFxRenderer.argb(light, i >= levels - 2 ? a * .3f : a);
-            quad(b, p, wall(i + 1, j, s, levels, sides), wall(i, j, s, levels, sides), wall(i, j + 1, s, levels, sides), wall(i + 1, j + 1, s, levels, sides), hi, lo, lo, hi);
+        int skins = s.size < 1 ? 2 : skins(), first = s.size < 1 ? 1 : 0;
+        float down = s.t / 30f;   // it reaches down from the cloud
+        for (int n = first; n < first + skins && n < SKINS.length; n++) {
+            Skin k = SKINS[n];
+            for (int i = 0; i < LEVELS; i++) for (int j = 0; j < SIDES; j++) {
+                int streak = (j * 5 + n * 3) % 7;   // uneven stripes, some of them gaps in the outer skins
+                if (n > 2 && streak == 0) continue;
+                int c = shade(color, k.bright * (.72f + streak * .09f));
+                float a = alpha * k.solid * (n > 0 && streak > 4 ? .6f : 1);
+                int lo = SpellFxRenderer.argb(c, a * reach(i, down)), hi = SpellFxRenderer.argb(c, a * reach(i + 1, down));
+                float[] v0 = wall(i + 1, j, s, k), v1 = wall(i, j, s, k), v2 = wall(i, j + 1, s, k), v3 = wall(i + 1, j + 1, s, k);
+                if (n == 1 || n == 4) quad(b, p, v0, v1, v2, v3, hi, lo, lo, hi);
+                else face(b, p, v0, v1, v2, v3, hi, lo, lo, hi);   // only the near half: the far one hardly shows and costs as much
+            }
         }
-        for (int i = 0; i < 12; i++) {
-            float turn = s.t * .22f + i * 2.4f, r = s.size * (2.2f + i % 4 * .8f), y = s.size * (.3f + (i * 5 % 12) * .4f), w = s.size * (.18f + .08f * (i % 3));
-            float x = (float) Math.cos(turn) * r, z = (float) Math.sin(turn) * r; int c = SpellFxRenderer.argb(shade(color, .55f), alpha);
-            SpellFxRenderer.segment(b, p, x, y - w, z, x, y + w, z, w, c, c);
+        if (down < 1) return;
+        int dust = shade(level == null ? s.color : mix(s.color, s.dust), level == null ? 1 : 1 - .06f * level.getSkyDarken());
+        for (int ring = 0; ring < 2; ring++) for (int j = 0; j < SIDES; j++) {
+            if ((j * 5 + ring) % 7 == 0) continue;
+            float turn = s.t * (ring == 0 ? .34f : -.24f), in = s.size * (1.2f + ring * 1.1f), out = s.size * (2.4f + ring * 1.7f), high = s.size * (1.5f + (j * 7 % 5) * .35f - ring * .5f);
+            int lo = SpellFxRenderer.argb(shade(dust, .8f + .08f * (j % 4)), alpha * (.5f - ring * .18f)), hi = lo & 0xffffff;
+            quad(b, p, ring(j, turn, out, high), ring(j, turn, in, -.3f), ring(j + 1, turn, in, -.3f), ring(j + 1, turn, out, high), hi, lo, lo, hi);
         }
     }
-    private static float[] wall(int i, int j, SpellFxRenderer.State s, int levels, int sides) {
-        float k = i / (float) levels, high = 24 * s.size * k, r = s.size * (.7f + 1.1f * k + 5.2f * k * k * k), a = (float) (Math.PI * 2 * (j % sides) / sides) + s.t * .32f - k * 3.2f;
+    /** Fades out into the cloud at the top, and grows down to the ground at the start. */
+    private static float reach(int i, float down) { return Math.clamp((down - 1) * LEVELS + i, 0, 1) * (i >= LEVELS ? 0 : i == LEVELS - 1 ? .5f : 1); }
+    private static float[] ring(int j, float turn, float r, float y) {
+        double a = Math.PI * 2 * (j % SIDES) / SIDES + turn;
+        return new float[]{(float) Math.cos(a) * r, y, (float) Math.sin(a) * r};
+    }
+    private static float[] wall(int i, int j, SpellFxRenderer.State s, Skin n) {
+        float k = i / (float) LEVELS, high = 24 * s.size * k, r = s.size * n.wide * (.8f + .9f * k + 3.6f * k * k * k), a = (float) (Math.PI * 2 * (j % SIDES) / SIDES) + s.t * n.turn - Math.signum(n.turn) * k * n.twist;
+        float[] mid = middle(k, s);
+        return new float[]{(float) Math.cos(a) * r + mid[0], high, (float) Math.sin(a) * r + mid[1]};
+    }
+    /** The funnel sways: where its middle is at a height from 0 to 1. */
+    private static float[] middle(float k, SpellFxRenderer.State s) {
         float bend = s.size * 1.6f * k;
-        return new float[]{(float) (Math.cos(a) * r + Math.sin(s.t * .05 + k * 3) * bend), high, (float) (Math.sin(a) * r + Math.cos(s.t * .04 + k * 2.4) * bend)};
+        return new float[]{(float) Math.sin(s.t * .05 + k * 3) * bend, (float) Math.cos(s.t * .04 + k * 2.4) * bend};
     }
+
+    /** Real blocks carried round the funnel, half of them what the ground here is made of. Only drawn, never placed. */
+    private static void debris(SubmitNodeCollector out, PoseStack pose, SpellFxRenderer.State s) {
+        var mc = Minecraft.getInstance(); var level = mc.level;
+        if (level == null || s.size < 1 || s.t < 35 || s.life - s.t < 30) return;
+        int many = eternia.world.SkillWeatherClient.share(16);
+        for (int i = 0; i < many; i++) {
+            float k = .04f + ((s.t * (.0035f + i % 3 * .0012f) + i * .137f) % 1) * .6f;   // each climbs, then starts again at the bottom
+            float r = s.size * (1.6f + i % 4 * .55f + 3.2f * k), a = i * 2.4f + s.t * (i % 2 == 0 ? .3f : -.24f);
+            float[] mid = middle(k, s);
+            pose.pushPose();
+            pose.translate(mid[0] + Math.cos(a) * r, 24 * s.size * k, mid[1] + Math.sin(a) * r);
+            float size = (.45f + i % 3 * .2f) * Math.min(1, (.64f - k) * 12);
+            pose.scale(size, size, size);
+            pose.mulPose(new org.joml.Matrix4f().rotationXYZ(s.t * .19f + i, s.t * .23f, i));
+            pose.translate(-.5f, -.5f, -.5f);
+            var m = new net.minecraft.client.renderer.block.MovingBlockRenderState();
+            m.randomSeedPos = m.blockPos = s.above; m.biome = level.getBiome(s.above); m.cardinalLighting = level.cardinalLighting(); m.lightEngine = level.getLightEngine();
+            m.blockState = i % 2 == 0 && s.under != null ? s.under : (i % 4 == 1 ? Blocks.OAK_LEAVES : i % 8 == 3 ? Blocks.OAK_LOG : Blocks.DIRT).defaultBlockState();
+            out.submitMovingBlock(pose, m, 0);
+            pose.popPose();
+        }
+    }
+    private static int mix(int a, int b) { return ((a >> 16 & 255) + (b >> 16 & 255)) / 2 << 16 | ((a >> 8 & 255) + (b >> 8 & 255)) / 2 << 8 | ((a & 255) + (b & 255)) / 2; }
     private static int shade(int rgb, float by) {
         return Math.min(255, (int) ((rgb >> 16 & 255) * by)) << 16 | Math.min(255, (int) ((rgb >> 8 & 255) * by)) << 8 | Math.min(255, (int) ((rgb & 255) * by));
     }
