@@ -28,6 +28,16 @@ Chosen by GOD/Noxys (26 Dec 2026): every creature's soul is tracked and grows by
 - **Fear of death:** a monster with a mind, under 30% health and losing, runs once for 6 seconds and calls its kind. Undead, slimes, constructs and creepers never do.
 - **Seasoned undead** walk out of the sun.
 
+### Piglins and hoglins
+
+Asked for by GOD/Noxys (26 Dec 2026). Code: `Tribes`. Minecraft runs these two on a "brain" of memories, so their instincts work by changing what they remember.
+
+- **Hunger:** piglins hunt hoglins about once a day instead of every 30 seconds to 2 minutes. A kill feeds every piglin within 12 blocks, but only the killer takes the Tao. Pork picked up off the ground fills them too.
+- **Herds:** hurt a young hoglin and every grown one within 16 blocks attacks you.
+- **Fear of death:** both run once for 6 seconds under 30% health when losing.
+- **Memory:** one that ran from a player remembers them for two days. Alone, it backs away. With two or more grown ones of its kind in sight, it attacks, and for piglins gold armour stops helping. Gold makes a piglin forget it, and feeding a hoglin crimson fungus does the same (a hoglin still attacks players on sight, as always).
+- Piglin brutes are unchanged: they fear nothing. Zombified piglins and zoglins are undead.
+
 Who is a predator, prey, mindless or never eats is set by the entity type tags `eternia:predators`, `prey`, `mindless` and `never_eats`, so it can be changed without code.
 
 ## Cost
@@ -36,6 +46,6 @@ Everything is saved on the creature itself. Numbers are worked out when it loads
 
 ## Not done
 
-- Creatures run by Minecraft's "brain" system (villagers, piglins, hoglins, goats, wardens) grow but have no new instincts.
+- Creatures run by Minecraft's "brain" system (villagers, goats, wardens) grow but have no new instincts.
 - Hunts that would have happened in an unloaded area are not simulated; only the time lived counts.
 - Demonkind have no cap in the lore, but no such creature exists in the mod yet.

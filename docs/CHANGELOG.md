@@ -9,6 +9,17 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Piglins and hoglins with instincts
+
+Author: Claude. Asked for by GOD/Noxys (26 Dec 2026). Rules: `docs/CREATURE_LIVES.md`.
+
+- **Piglins hunt when hungry,** about once a day, and the tribe shares the kill. Pork fills them too.
+- **Hoglins guard their young:** hurt one and the grown ones nearby attack.
+- **Both fear death** and run once when badly hurt.
+- **Both remember** a player they ran from for two days: wary when alone, out for revenge with friends, even against gold armour. Gold (piglins) or crimson fungus (hoglins) ends the grudge.
+- **Test:** the server launch test checks hunting, sharing, pork, running, grudges and the herd.
+- **Provisional:** every number.
+
 # Ghouls: zombies that fed
 
 Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.

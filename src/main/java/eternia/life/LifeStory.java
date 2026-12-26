@@ -61,6 +61,9 @@ public record LifeStory(int born, long lived, long seen, int eaten, int meals, l
     /** A body that has just gained new flesh: not hungry yet, and its meals are counted afresh. What it grew stays. */
     public LifeStory sated(long now) { return new LifeStory(born, lived, seen, eaten, 0, now, slayer, grudge, grudgeUntil); }
 
+    /** Has eaten its fill of someone else's kill: no Tao, no meal of its own. */
+    public LifeStory sharing(long now) { return new LifeStory(born, lived, seen, eaten, meals, now, slayer, grudge, grudgeUntil); }
+
     public LifeStory resenting(UUID who, long until) { return new LifeStory(born, lived, seen, eaten, meals, fedAt, slayer, Optional.of(who), until); }
     public LifeStory forgiving() { return new LifeStory(born, lived, seen, eaten, meals, fedAt, slayer, Optional.empty(), 0); }
     public boolean resents(UUID who, long now) { return now < grudgeUntil && grudge.isPresent() && grudge.get().equals(who); }

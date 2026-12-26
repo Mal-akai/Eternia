@@ -39,8 +39,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * <li><b>Seasoned undead</b> have learnt to stay out of the sun.</li>
  * </ul>
  * Nothing scans the area every tick: a hungry predator looks for prey once every five seconds, and the rest wait for
- * something to happen to them. Creatures driven by Minecraft's newer "brain" system (villagers, piglins, goats, wardens)
- * have no goals to add to and only grow.
+ * something to happen to them. Creatures driven by Minecraft's newer "brain" system have no goals to add to: piglins
+ * and hoglins have their own instincts in {@link Tribes}, the rest (villagers, goats, wardens) only grow.
  */
 public final class Instincts {
     private Instincts() {}
@@ -64,11 +64,13 @@ public final class Instincts {
         bus.addListener(Instincts::hurt);
         bus.addListener(Instincts::targeting);
         bus.addListener(Instincts::offered);
+        Tribes.register();
     }
 
     private static void joined(EntityJoinLevelEvent e) {
         if (e.isCanceled() || !(e.getLevel() instanceof ServerLevel) || !(e.getEntity() instanceof PathfinderMob m) || Growth.special(m)) return;
         var mind = m.getData(MIND);
+        if (Tribes.has(m)) { mind.set = true; Tribes.joined((ServerLevel) e.getLevel(), m); return; }   // a brain, not goals
         if (mind.set || m.goalSelector.getAvailableGoals().isEmpty()) return;
         mind.set = true;
         if (!m.typeHolder().is(MINDLESS)) m.goalSelector.addGoal(0, new Fear(m));
@@ -80,7 +82,7 @@ public final class Instincts {
     static boolean owned(LivingEntity e) { return e instanceof TamableAnimal t && t.isTame(); }
     static boolean hunts(LivingEntity e) { return e.typeHolder().is(PREDATORS); }
     /** Runs rather than fights. */
-    static boolean timid(LivingEntity e) { return !owned(e) && !hunts(e) && (e instanceof Animal || e instanceof Beast b && b.def.passive()); }
+    static boolean timid(LivingEntity e) { return !owned(e) && !Tribes.has(e) && !hunts(e) && (e instanceof Animal || e instanceof Beast b && b.def.passive()); }
     static boolean survival(LivingEntity p) { return p instanceof ServerPlayer s && s.isAlive() && !s.isCreative() && !s.isSpectator(); }
 
     /** Sends {@code m} running from {@code from}. */
@@ -96,7 +98,8 @@ public final class Instincts {
         if (!(e.getEntity() instanceof PathfinderMob m) || !(m.level() instanceof ServerLevel w) || !m.isAlive()) return;
         if (!(e.getSource().getEntity() instanceof LivingEntity foe) || foe == m || Growth.special(m)) return;
         long now = w.getGameTime();
-        if (timid(m)) {
+        if (Tribes.has(m)) Tribes.hurt(w, m, foe);
+        else if (timid(m)) {
             if (survival(foe)) { var s = Growth.story(m); if (!s.unwritten()) m.setData(Growth.STORY, s.resenting(foe.getUUID(), now + GRUDGE)); }
             boolean calm = !afraid(m);
             frighten(m, foe.position(), 100);
@@ -117,6 +120,7 @@ public final class Instincts {
     /** A full predator lets prey walk by. Revenge, players and owners' orders are untouched. */
     private static void targeting(LivingChangeTargetEvent e) {
         var prey = e.getNewAboutToBeSetTarget();
+        if (prey != null && e.getEntity() instanceof Mob t && Tribes.has(t) && afraid(t)) { e.setCanceled(true); return; }
         if (prey == null || !(e.getEntity() instanceof Mob m) || !hunts(m) || owned(m) || !prey.typeHolder().is(PREY)) return;
         if (m.getLastHurtByMob() == prey) return;
         var s = Growth.story(m);
