@@ -30,7 +30,7 @@ Right-click, hit, shoot or blow it up and it opens. If you get away, it looks fo
 
 ## Trying them out
 
-`/mimic hide <lockjaw|crackpot|earworm>` puts one three blocks ahead, `/mimic wild <kind>` hides one nearby, and `/mimic find` lists the ones around you. There are spawn eggs too. Your own blows only wake them outside creative mode.
+`/mimic hide <lockjaw|crackpot|earworm>` puts one three blocks ahead, `/mimic wild <kind>` hides one nearby, and `/mimic find` lists the ones around you. There are spawn eggs too. In creative, hitting one just breaks it, so right-click instead.
 
 ## For developers
 
