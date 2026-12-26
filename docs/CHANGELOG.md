@@ -9,6 +9,17 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Elves and halflings are born
+
+Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.
+
+- **Some humans are born elves or halflings,** 12 in 100 each. Nobody picks it: the White Room shows it under Humankind, and a reroll rolls it again.
+- **Elves** have four times a human's mana and it refills fast, but half the stamina and a weaker body. Their long ears take the colour of the player's skin.
+- **Halflings** have almost no mana, but double stamina, more health, a stronger arm and quicker feet, at 70% height.
+- **Both can catch the infection** and are cured back into what they were born as.
+- **Test:** the client launch test checks the odds and every stat. `/evolve <players> elf` or `halfling` for trying them.
+- **Provisional:** every number but the odds.
+
 # Players can turn undead
 
 Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.

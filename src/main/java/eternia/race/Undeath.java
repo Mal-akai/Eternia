@@ -47,7 +47,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
  * Undead player races (GOD/Noxys, 26 Dec 2026): "Dying to a zombie? Like the infection spread." A human killed by a
  * zombie or a ghoul rises as a ghoul, with a villager's odds. A ghoul that finds no flesh rots to a skeleton,
  * Regeneration puts the flesh back, and a ghoul becomes human again by the villager's cure or by taking enough Tao from
- * its kills. What becomes what is data, see {@link Step}. Only humans can turn: other bloods are not theirs to infect.
+ * its kills. What becomes what is data, see {@link Step}. Only humankind can turn: other bloods are not theirs to infect.
  *
  * PROVISIONAL BALANCE: all numbers are first playtest values.
  */
@@ -86,8 +86,8 @@ public final class Undeath {
     public static boolean undead(String race) { return race.equals(GHOUL) || race.equals(SKELETON); }
     /** Undead creatures, and players who have turned. */
     public static boolean is(LivingEntity e) { return e.typeHolder().is(EntityTypeTags.UNDEAD) || e instanceof ServerPlayer p && undead(Physiology.race(p)); }
-    /** The race a player was born as: only humans turn. */
-    public static String born(ServerPlayer p) { String r = Physiology.race(p); return undead(r) ? HUMAN : r; }
+    /** The kind a player was born to: only humankind turns. */
+    public static String kind(ServerPlayer p) { String r = Physiology.race(p); return undead(r) || Birth.humankind(r) ? HUMAN : r; }
 
     private static CompoundTag state(ServerPlayer p) {
         var all = p.getPersistentData();
@@ -124,9 +124,10 @@ public final class Undeath {
         Step.race(Physiology.race(p), Step.When.INFECTED).ifPresent(s -> become(p, s.toRace()));
     }
 
-    /** Changes a player's race and tells them what it means. */
+    /** Changes a player's race and tells them what it means. Becoming human gives back the body they were born in. */
     public static void become(ServerPlayer p, String race) {
         String was = Physiology.race(p);
+        if (race.equals(HUMAN) && undead(was)) race = Birth.as(p);
         if (was.equals(race)) return;
         PlayerPoints.journal(p).putString("race", race);
         PlayerPoints.save(p);
@@ -138,10 +139,11 @@ public final class Undeath {
         if (undead(race) && undead(was)) state(p).putInt(TAO, tao);
         Physiology.passives(p, race);
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
-        UndeadLook.update(p, race);
+        RaceLook.update(p, race);
         var l = (ServerLevel) p.level();
-        l.sendParticles(race.equals(HUMAN) ? ParticleTypes.HAPPY_VILLAGER : race.equals(GHOUL) ? ParticleTypes.SOUL : ParticleTypes.ASH, p.getX(), p.getY() + 1, p.getZ(), 30, .4, .7, .4, .02);
-        l.playSound(null, p.blockPosition(), race.equals(HUMAN) ? SoundEvents.ZOMBIE_VILLAGER_CONVERTED : race.equals(GHOUL) ? SoundEvents.HUSK_CONVERTED_TO_ZOMBIE : SoundEvents.SKELETON_AMBIENT, SoundSource.PLAYERS, 1, .8f);
+        boolean living = !undead(race);
+        l.sendParticles(living ? ParticleTypes.HAPPY_VILLAGER : race.equals(GHOUL) ? ParticleTypes.SOUL : ParticleTypes.ASH, p.getX(), p.getY() + 1, p.getZ(), 30, .4, .7, .4, .02);
+        l.playSound(null, p.blockPosition(), living ? SoundEvents.ZOMBIE_VILLAGER_CONVERTED : race.equals(GHOUL) ? SoundEvents.HUSK_CONVERTED_TO_ZOMBIE : SoundEvents.SKELETON_AMBIENT, SoundSource.PLAYERS, 1, .8f);
         switch (race) {
             case GHOUL -> {
                 tell(p, was.equals(SKELETON) ? "Flesh closes over your bones. You are a ghoul again." : "The infection took you. You rise as a ghoul.");
@@ -151,7 +153,7 @@ public final class Undeath {
                 tell(p, "The last of your flesh falls away. You are a skeleton.");
                 p.sendSystemMessage(Component.literal("You never hunger and your arrows hit harder, but you are frail and sunlight burns you without a helmet. Any Regeneration brings your flesh back.").withStyle(ChatFormatting.GRAY));
             }
-            default -> p.sendSystemMessage(Component.literal("Your heart beats. You are human again.").withStyle(ChatFormatting.GOLD));
+            default -> p.sendSystemMessage(Component.literal(undead(was) ? "Your heart beats. You are " + Birth.name(race) + " again." : "You are " + Birth.name(race) + ".").withStyle(ChatFormatting.GOLD));
         }
     }
 
@@ -211,7 +213,7 @@ public final class Undeath {
 
     /** Every tick for every player; does nothing for the living. */
     static void tick(ServerPlayer p, String race) {
-        if (p.tickCount % 10 == 1) UndeadLook.update(p, race);
+        if (p.tickCount % 10 == 1) RaceLook.update(p, race);
         if (!undead(race) || !p.isAlive() || p.isSpectator()) return;
         if (race.equals(SKELETON) && !p.isCreative()) sun(p);
         if (p.tickCount % 20 == 0) second(p, race);

@@ -49,7 +49,7 @@ public final class UndeathTest {
     public static String test(ServerPlayer p) {
         var l = (ServerLevel) p.level();
         var j = PlayerPoints.journal(p);
-        String race = j.getStringOr("race", "");
+        String race = j.getStringOr("race", ""), birth = j.getStringOr(Birth.AS, "");
         var mode = p.gameMode.getGameModeForPlayer();
         var difficulty = l.getDifficulty();
         int food = p.getFoodData().getFoodLevel();
@@ -69,7 +69,7 @@ public final class UndeathTest {
             j.putString("race", "human"); dies(p, l.damageSources().mobAttack(skeleton)); Undeath.rise(p); is(p, "human", "killed by a skeleton");
             dies(p, bite); is(p, "human", "before the respawn");
             Undeath.rise(p); is(p, "ghoul", "killed by a zombie");
-            check(Undeath.is(p) && Undeath.born(p).equals("human") && p.getData(UndeadLook.TYPE).equals("ghoul"), "a ghoul is not seen as one");
+            check(Undeath.is(p) && Undeath.kind(p).equals("human") && p.getData(RaceLook.TYPE).equals("ghoul"), "a ghoul is not seen as one");
 
             // The undead leave it alone until it strikes.
             check(Undeath.spares(zombie, p) && Undeath.spares(skeleton, p) && !Undeath.spares(cow, p), "the undead hunt their own");
@@ -98,19 +98,23 @@ public final class UndeathTest {
             p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100)); seconds(p, 4); is(p, "skeleton", "too soon"); seconds(p, 1); is(p, "ghoul", "after Regeneration");
             eats(p, Items.GOLDEN_APPLE); seconds(p, 61); is(p, "ghoul", "an apple without Weakness");
             p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200)); eats(p, Items.GOLDEN_APPLE); seconds(p, 59); is(p, "ghoul", "too soon"); seconds(p, 1); is(p, "human", "after the cure");
-            check(!Undeath.is(p) && p.getData(UndeadLook.TYPE).isEmpty() && p.getAttribute(Attributes.MAX_HEALTH).getModifier(Physiology.HEALTH) == null, "something undead is left");
+            check(!Undeath.is(p) && p.getData(RaceLook.TYPE).isEmpty() && p.getAttribute(Attributes.MAX_HEALTH).getModifier(Physiology.HEALTH) == null, "something undead is left");
 
             // Earning it: Tao survives rotting to bone and back.
             Undeath.become(p, "ghoul"); Undeath.absorbed(p, Undeath.needed(p) - 1); check(!Undeath.ready(p), "ready too soon");
             Undeath.become(p, "skeleton"); Undeath.become(p, "ghoul"); Undeath.absorbed(p, 1); check(Undeath.ready(p), "the Tao it took was lost");
-            Undeath.become(p, "human");
+            Undeath.become(p, "human"); is(p, "human", "after it earned it");
+
+            // An elf turned and cured is an elf again.
+            Birth.set(p, Birth.ELF); dies(p, bite); Undeath.rise(p); is(p, "ghoul", "an elf was bitten");
+            Undeath.become(p, "human"); is(p, "elf", "a cured elf"); Birth.set(p, "human");
             return "undead players OK (a kill turns you, " + Undeath.needed(p) + " Tao to earn it back)";
         } catch (RuntimeException e) {
             return "undead players FAILED: " + e.getMessage();
         } finally {
             for (var m : l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16), m -> m.entityTags().contains("eternia_undeath_test"))) m.discard();
             p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG).remove("eternia_undeath");
-            j.putString("race", race); Physiology.passives(p, race); UndeadLook.update(p, race); PlayerPoints.save(p);
+            j.putString("race", race); j.putString(Birth.AS, birth); Physiology.passives(p, race); RaceLook.update(p, race); PlayerPoints.save(p);
             p.removeAllEffects(); p.getFoodData().setFoodLevel(food); p.setHealth(p.getMaxHealth()); p.setGameMode(mode);
             p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
             l.getServer().setDifficulty(difficulty, true);

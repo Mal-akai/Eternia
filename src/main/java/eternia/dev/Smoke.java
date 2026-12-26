@@ -78,6 +78,7 @@ public final class Smoke {
             boolean pending = eternia.creation.Creation.pending(player);
             boolean rerolled = eternia.creation.Creation.reroll(player);
             String second = eternia.artisans.PlayerWord.key(player);
+            eternia.artisans.PlayerPoints.journal(player).putInt("leaning", 50);   // an ordinary human, so no test depends on the roll
             boolean made = eternia.creation.Creation.complete(player, 1, "warrior");
             boolean again = eternia.creation.Creation.complete(player, 0, "scholar");
             LOG.info("Eternia smoke: creation pending={} reroll={} word {} -> {} (different={}), created={}, second attempt refused={}, gift={}, owned={}",
@@ -165,6 +166,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.combat.Swordplay.test(player)));
             LOG.info("Eternia smoke: {}", eternia.race.Physiology.test(player));
             LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.race.UndeathTest.test(player)));
+            LOG.info("Eternia smoke: {}", eternia.race.Birth.test(player));
             LOG.info("Eternia smoke: {}", eternia.race.Wish.test());
             if (System.getProperty("eternia.smoke.breath") == null) eternia.dragonkind.BreathTest.soon(player);
             try { LOG.info("Eternia smoke: {}", eternia.progress.Mastery.test(player)); }

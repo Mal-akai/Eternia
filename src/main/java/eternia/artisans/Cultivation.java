@@ -10,7 +10,9 @@ final class Cultivation {
     static final java.util.Map<ServerPlayer,net.minecraft.world.phys.Vec3> positions=new java.util.WeakHashMap<>();
     static int aptitude(CompoundTag d){return d.contains("aptitude")?Math.clamp(d.getIntOr("aptitude",0),0,2):1;}
     static String aptitudeName(CompoundTag d){return switch(aptitude(d)){case 0->"Physical";case 2->"Magika";default->"Balanced";};}
-    static int workoutGain(CompoundTag d){return 3-aptitude(d);}
+    static int workoutGain(CompoundTag d){return eternia.race.Birth.HALFLING.equals(birth(d))?5:3-aptitude(d);}
+    /** What humankind was born as: elves are all mana, halflings all body. It stays with the soul when the body turns. */
+    static String birth(CompoundTag d){return d.getStringOr(eternia.race.Birth.AS,"");}
     static int conversionLimit(CompoundTag d){return 5<<aptitude(d);}
     static boolean monarch(CompoundTag d){return d.getBooleanOr("monarch",false);}
     // Policy is authoritative soul data, never a character-selection option.
@@ -54,9 +56,9 @@ final class Cultivation {
     /** Systemus assistance (#42/#45): while it seals a soul it also supplies a base Stamina and Mana pool, so a new
      *  character can use skills from the first day. PROVISIONAL sizes. Lost with the seal (ascension). */
     static final int ASSIST_STAMINA=60, ASSIST_MANA=60;
-    static int staminaMax(CompoundTag d){return Math.min(100000,40+natural(d)+fused(d)+(Tao.sealed(d)?ASSIST_STAMINA:0));}
+    static int staminaMax(CompoundTag d){return (int)Math.min(100000,(40L+natural(d)+fused(d)+(Tao.sealed(d)?ASSIST_STAMINA:0))*eternia.race.Birth.stamina(birth(d)));}
     static int stamina(CompoundTag d){return Math.clamp(d.getIntOr("stamina",0),0,staminaMax(d));}
-    static int manaMax(CompoundTag d){return workers(d)+(Tao.sealed(d)?ASSIST_MANA:0)+Circuits.mana(d);}
+    static int manaMax(CompoundTag d){return (int)Math.round((workers(d)+(Tao.sealed(d)?ASSIST_MANA:0)+Circuits.mana(d))*eternia.race.Birth.mana(birth(d)));}
     static int mana(CompoundTag d){return Math.clamp(d.getIntOr("manaBalance",0),0,manaMax(d));}
     static boolean init(CompoundTag d){
         if(d.getIntOr("cultivationVersion",0)==1)return false;
