@@ -11,12 +11,24 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 
 # Dragonkind shields, trinkets and eggs redrawn
 
-Author: Claude. Asked for by GOD/Noxys (26 Dec 2026). The designs are waiting for their look.
+Author: Claude. Asked for by GOD/Noxys (26 Dec 2026) and approved the same day.
 
 - **Six shields, six shapes:** a horned scale shield with a flame, a golden sun, a cut crystal, a mossy slice of trunk, layered feathers, and a skull over ribs. They are now shown facing outwards in the right hand too.
 - **Brooches, talismans and lenses** have their own design for each element.
 - **Eggs of all twelve elements** match the dragons that hatch from them. A placed nest egg is now a 3D egg in a nest of its home, instead of the black vanilla dragon egg, and the marks on ten of them shine at night.
 - **Unchanged:** stats, recipes, hatching and the size you bump into.
+
+# Creatures that live, grow and think
+
+Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/CREATURE_LIVES.md`.
+
+- **Every creature grows by itself,** from living and from the Tao of what it kills, even while its area is unloaded. Stronger souls mean tougher, slightly bigger creatures and a better prize.
+- **Limits:** animals stop at 3 times their birth Tao and monsters at 5. Dragons have no limit.
+- **A monster that kills you grows from it** and stays in the world. At most 16 seasoned monsters per dimension are kept.
+- **Instincts:** predators hunt only when hungry, herds scatter together, hurt animals remember you, and badly hurt monsters with a mind run once and call for help.
+- **Soul Sight** can tell the old, the well-fed and the killers of players apart.
+- **Test:** `TaoTest` checks the growth rules; the server launch test checks growth, meals, saving, hunting, herds, fear and the limit on kept monsters.
+- **Provisional:** every number and which creatures count as predators, prey or mindless.
 
 # Wild dragons in every home, and dens that fight back
 
