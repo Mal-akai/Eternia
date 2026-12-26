@@ -53,6 +53,13 @@ public final class Influences {
         return Math.max(-2, Math.min(2, h));
     }
 
+    /** The part of {@link #heat} that comes from skills (see {@link SkillWeather}). */
+    static float skillHeat(ServerLevel l, BlockPos p) {
+        float all = 0, rest = 0;
+        for (Influence i : list(l)) if (i.covers(p)) { float h = i.heat() * i.weight(p); all += h; if (!i.key().startsWith("skill:")) rest += h; }
+        return Math.max(-2, Math.min(2, all)) - Math.max(-2, Math.min(2, rest));
+    }
+
     /** Sum of wetness at a place: above zero acts like rain and long rain, below zero like drought. */
     public static float wet(ServerLevel l, BlockPos p) {
         float w = 0;

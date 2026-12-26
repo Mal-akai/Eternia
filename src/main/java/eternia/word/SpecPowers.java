@@ -122,7 +122,7 @@ public final class SpecPowers {
             // Nobody in reach still casts: the move goes off where you look so you can see it (and hit a tree).
             var visual = fallbackVisuals ? eternia.vfx.PowerVisuals.capture(p, a, visualKey, physical, target, range * reach, radius * reach, focus, targets) : null;
             for (JsonElement s : steps) step(p, s.getAsJsonArray(), targets, m);
-            if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
+            if (visual != null) { eternia.vfx.PowerVisuals.play(p, visual); eternia.world.SkillWeather.cast(p, visual); }
             return true;
         };
     }

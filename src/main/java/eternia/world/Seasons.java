@@ -63,13 +63,13 @@ public final class Seasons {
         static final SavedDataType<State> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath("eternia", "living_world"), State::new,
             CompoundTag.CODEC.xmap(State::load, State::save), null);
         long offsetDays, epoch, climateEnd, lastSeason = Long.MIN_VALUE; int wetTicks;
-        String climate = ""; boolean disasters = true;
+        String climate = ""; boolean disasters = true, skillWeather = true;
         final java.util.List<Influences.Influence> influences = new java.util.ArrayList<>();
         final java.util.Set<Long> flood = new java.util.HashSet<>(), ice = new java.util.HashSet<>(), dried = new java.util.LinkedHashSet<>();
         static State load(CompoundTag t) {
             State s = new State();
             s.offsetDays = t.getLongOr("offset", 0); s.epoch = t.getLongOr("epoch", 0); s.wetTicks = t.getIntOr("wet", 0);
-            s.climate = t.getStringOr("climate", ""); s.climateEnd = t.getLongOr("climateEnd", 0); s.disasters = t.getBooleanOr("disasters", true);
+            s.climate = t.getStringOr("climate", ""); s.climateEnd = t.getLongOr("climateEnd", 0); s.disasters = t.getBooleanOr("disasters", true); s.skillWeather = t.getBooleanOr("skillWeather", true);
             s.lastSeason = t.getLongOr("lastSeason", Long.MIN_VALUE);
             for (long l : t.getLongArray("dried").orElse(new long[0])) s.dried.add(l);
             Influences.load(t.getListOrEmpty("influences"), s.influences);
@@ -80,7 +80,7 @@ public final class Seasons {
         CompoundTag save() {
             CompoundTag t = new CompoundTag();
             t.putLong("offset", offsetDays); t.putLong("epoch", epoch); t.putInt("wet", wetTicks);
-            t.putString("climate", climate); t.putLong("climateEnd", climateEnd); t.putBoolean("disasters", disasters); t.putLong("lastSeason", lastSeason);
+            t.putString("climate", climate); t.putLong("climateEnd", climateEnd); t.putBoolean("disasters", disasters); t.putBoolean("skillWeather", skillWeather); t.putLong("lastSeason", lastSeason);
             t.putLongArray("dried", dried.stream().mapToLong(Long::longValue).toArray());
             t.put("influences", Influences.save(influences));
             t.putLongArray("flood", flood.stream().mapToLong(Long::longValue).toArray());
@@ -182,6 +182,8 @@ public final class Seasons {
         BlockState at = l.getBlockState(top), under = l.getBlockState(ground);
         boolean cold = t < FREEZE;
         if (Disasters.column(l, st, top, ground, open)) return;
+        // Cold only because of an ice skill: SkillWeather does the work there, because it puts everything back.
+        if (cold && t - Influences.skillHeat(l, top) >= FREEZE) return;
         // Snow piles up while it snows, deeper in harder cold; melts back in warmth.
         if (at.is(Blocks.SNOW)) {
             int layers = at.getValue(SnowLayerBlock.LAYERS);
