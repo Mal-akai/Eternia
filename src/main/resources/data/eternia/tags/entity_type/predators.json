@@ -1,0 +1,124 @@
+{
+  "values": [
+    {
+      "id": "minecraft:wolf",
+      "required": false
+    },
+    {
+      "id": "minecraft:fox",
+      "required": false
+    },
+    {
+      "id": "minecraft:ocelot",
+      "required": false
+    },
+    {
+      "id": "minecraft:cat",
+      "required": false
+    },
+    {
+      "id": "minecraft:polar_bear",
+      "required": false
+    },
+    {
+      "id": "minecraft:spider",
+      "required": false
+    },
+    {
+      "id": "minecraft:cave_spider",
+      "required": false
+    },
+    {
+      "id": "eternia:thornrunner",
+      "required": false
+    },
+    {
+      "id": "eternia:mirejaw",
+      "required": false
+    },
+    {
+      "id": "eternia:ashcrawler",
+      "required": false
+    },
+    {
+      "id": "eternia:riftadder",
+      "required": false
+    },
+    {
+      "id": "eternia:duskweaver",
+      "required": false
+    },
+    {
+      "id": "eternia:embermantle",
+      "required": false
+    },
+    {
+      "id": "eternia:cockatrice",
+      "required": false
+    },
+    {
+      "id": "eternia:worg",
+      "required": false
+    },
+    {
+      "id": "eternia:ankheg",
+      "required": false
+    },
+    {
+      "id": "eternia:ettercap",
+      "required": false
+    },
+    {
+      "id": "eternia:death_dog",
+      "required": false
+    },
+    {
+      "id": "eternia:griffon",
+      "required": false
+    },
+    {
+      "id": "eternia:owlbear",
+      "required": false
+    },
+    {
+      "id": "eternia:basilisk",
+      "required": false
+    },
+    {
+      "id": "eternia:manticore",
+      "required": false
+    },
+    {
+      "id": "eternia:winter_wolf",
+      "required": false
+    },
+    {
+      "id": "eternia:bulette",
+      "required": false
+    },
+    {
+      "id": "eternia:phase_spider",
+      "required": false
+    },
+    {
+      "id": "eternia:otyugh",
+      "required": false
+    },
+    {
+      "id": "eternia:troll",
+      "required": false
+    },
+    {
+      "id": "eternia:chimera",
+      "required": false
+    },
+    {
+      "id": "eternia:behir",
+      "required": false
+    },
+    {
+      "id": "eternia:roc",
+      "required": false
+    }
+  ]
+}

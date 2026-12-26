@@ -28,6 +28,8 @@ public final class GaiaSun extends SavedData {
 
     /** A soul arrives carrying {@code tao} unclaimed energy. */
     public void receive(long tao) { received += Math.max(0, tao); souls++; setDirty(); }
+    /** Tao that reached a creature already too full to hold it: energy only, no soul arrives. */
+    public void overflow(long tao) { if (tao > 0) { received += tao; setDirty(); } }
     public long tao() { return received; }
     public long souls() { return souls; }
 }

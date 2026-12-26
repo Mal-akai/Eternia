@@ -63,6 +63,7 @@ These are the four rules Aristotle flagged. Everything about scaling sits on top
 
 - [x] Noxys + Aristotle: Can creatures grow stronger by eating or killing, like dragons? Should players see this?
   - **CONFIRMED:** Yes. Dragons and Demonkind attained superiority partly through consuming prey to gain Tao. Native creature growth should matter. Reveal rank or appraisal through Tao sensitivity/ability instead of giving every player omniscient numeric values. Exact AI and visibility remain implementation choices.
+  - **CONFIRMED (GOD/Noxys, 26 Dec 2026):** every creature's soul is tracked and grows from hunting and living, with instincts so creatures feel alive. Built with provisional numbers and caps: `docs/CREATURE_LIVES.md`.
 
 
 ### Death

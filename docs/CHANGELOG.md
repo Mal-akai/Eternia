@@ -26,6 +26,18 @@ Author: Claude, for GOD/Noxys (26 Dec): "i really want this to be done correctly
 - **Not done:** The One's authored legendary scenes, dragon breath and Mythic abilities leave no weather yet. If the server stops mid-skill, leftover snow melts at the season's own slower pace.
 - **PROVISIONAL:** every size, time and limit.
 
+# Creatures that live, grow and think
+
+Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/CREATURE_LIVES.md`.
+
+- **Every creature grows by itself,** from living and from the Tao of what it kills, even while its area is unloaded. Stronger souls mean tougher, slightly bigger creatures and a better prize.
+- **Limits:** animals stop at 3 times their birth Tao and monsters at 5. Dragons have no limit.
+- **A monster that kills you grows from it** and stays in the world. At most 16 seasoned monsters per dimension are kept.
+- **Instincts:** predators hunt only when hungry, herds scatter together, hurt animals remember you, and badly hurt monsters with a mind run once and call for help.
+- **Soul Sight** can tell the old, the well-fed and the killers of players apart.
+- **Test:** `TaoTest` checks the growth rules; the server launch test checks growth, meals, saving, hunting, herds, fear and the limit on kept monsters.
+- **Provisional:** every number and which creatures count as predators, prey or mindless.
+
 # Wild dragons in every home, and dens that fight back
 
 Author: Claude. Chosen by GOD/Noxys (25 Dec 2026). Details, homes and all 24 lair actions: `docs/WILD_DRAGONS.md`.
