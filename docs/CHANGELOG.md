@@ -53,6 +53,14 @@ Author: Claude. Designs approved by GOD/Noxys (25 Dec 2026).
 - **Only looks change:** damage, speed, reach and recipes are the same.
 - **Not looked at yet:** armour stands and mobs wearing the sets, sitting, crouching or flying in them, a player cape under the light set's cape, left-handed players, and two players together.
 
+# Reward fix: dying no longer reopens satchel claims
+
+Author: Claude.
+
+- Dying used to erase the record of claimed rewards, so a player could claim the daily satchel again the same day, lost their daily streak, and could be given a second Starter Satchel.
+- Claims and streaks now survive death. Those saved by older builds are carried over.
+- CI claims, dies and tries again on a real server, and fails if a second satchel is given.
+
 # Swordplay: turning arrows aside, ground stabs and wall slides
 
 Author: Claude. Asked for by GOD/Noxys (25 Dec 2026). Full rules: `docs/COMBAT_MECHANICS.md`.
