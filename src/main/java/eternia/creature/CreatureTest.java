@@ -38,6 +38,9 @@ public final class CreatureTest {
             + "; melee " + melee + "; elemental hit " + bolt + "; area pulse " + pulse;
     }
 
+    /** One blow from a creature, for tests outside this package. */
+    public static boolean claw(ServerLevel w, net.minecraft.world.entity.Mob b, LivingEntity t) { return ((Beast) b).melee(w, t); }
+
     private static String attack(ServerLevel w, Vec3 at, String id, java.util.function.BiConsumer<Beast, LivingEntity> how) {
         Beast b = Creatures.BEASTS.get(id).get().create(w, EntitySpawnReason.COMMAND);
         var t = net.minecraft.world.entity.EntityTypes.PIG.create(w, EntitySpawnReason.COMMAND);

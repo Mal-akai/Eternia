@@ -68,3 +68,4 @@ Treant|An ancient tree-shepherd that guards old growth. It hurls stones at logge
 Behir|A blue, many-legged serpent that crawls cliffs and swallows its prey whole. Its lightning breath forks along stone. It is not Dragonkind. [SRD 5.2.1]\n\nDanger: *****  (hostile, overworld)
 Purple Worm|A worm as wide as a house that bores through bedrock and swallows whole caravans. Its tail stinger kills what its mouth misses. [SRD 5.2.1]\n\nDanger: *****  (hostile, overworld)
 Roc|A bird big enough to carry off a whale. A roc's shadow crossing the peaks means it is time to find a cave. [SRD 5.2.1]\n\nDanger: *****  (hostile, overworld)
+Ghoul|A corpse that has eaten often enough to stop rotting. It is quick and patient, and its claws lock your muscles. Sunlight no longer burns it. [SRD 5.2.1]\n\nDanger: **...  (hostile, overworld)

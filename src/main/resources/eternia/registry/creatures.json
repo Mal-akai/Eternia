@@ -1669,6 +1669,31 @@
    "follow": 40,
    "category": "MONSTER",
    "glow": null
+  },
+  {
+   "id": "ghoul",
+   "name": "Ghoul",
+   "rig": "biped",
+   "mode": "land",
+   "width": 0.7,
+   "height": 1.8,
+   "behaviour": "hostile",
+   "realm": "overworld",
+   "tier": 2,
+   "attacks": [
+    "melee",
+    "pounce",
+    "paralyze",
+    "eats_people"
+   ],
+   "health": 19,
+   "damage": 4,
+   "armor": 2,
+   "speed": 0.27,
+   "flying_speed": 0,
+   "follow": 28,
+   "category": "MONSTER",
+   "glow": null
   }
  ]
 }

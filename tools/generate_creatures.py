@@ -25,10 +25,10 @@ DATA = ROOT / "data/eternia"
 # ---------------------------------------------------------------------------------------------------------------
 R = []
 def c(id, name, rig, w, h, behaviour, realm, biomes, tier, attacks, loot, note, look, mode="land", weight=None,
-      group=(1, 2), spawns=True):
+      group=(1, 2), spawns=True, art=True):
     R.append(dict(id=id, name=name, rig=rig, w=w, h=h, behaviour=behaviour, realm=realm, biomes=biomes, tier=tier,
                   attacks=attacks, loot=loot, note=note, look=look, mode=mode, weight=weight, group=group,
-                  spawns=spawns))
+                  spawns=spawns, art=art))
 
 c("brambleback", "Brambleback", "quadruped", 1.0, 0.9, "neutral", "overworld",
   "#minecraft:is_forest", 1, ["melee", "push"], ["minecraft:porkchop", "minecraft:leather"],
@@ -374,6 +374,13 @@ c("roc", "Roc", "flyer", 3.6, 2.6, "hostile", "overworld", ["minecraft:jagged_pe
   "A bird big enough to carry off a whale. A roc's shadow crossing the peaks means it is time to find a cave. [SRD 5.2.1]",
   dict(base="#7a5a3a", accent="#4a3420", belly="#c8a87a", eye="#ffb020", pattern="feathers", wing="#5a3e26", beak=True),
   mode="fly", group=(1, 1), weight=1)
+
+# The dead (GOD/Noxys, 26 Dec 2026: undead are a species of their own). It is never spawned: a zombie that feeds becomes one,
+# see docs/EVOLUTIONS.md. tools/generate_ghoul.py draws it. Keep it last, so the others keep their seeds.
+c("ghoul", "Ghoul", "biped", 0.7, 1.8, "hostile", "overworld", [], 2, ["melee", "pounce", "paralyze", "eats_people"],
+  ["minecraft:rotten_flesh", "minecraft:bone"],
+  "A corpse that has eaten often enough to stop rotting. It is quick and patient, and its claws lock your muscles. Sunlight no longer burns it. [SRD 5.2.1]",
+  dict(base="#8b8590", accent="#4e4654", belly="#a8a0a4", eye="#f0c860"), spawns=False, art=False)
 
 # Provisional balance by tier (delegated; see issue #1).
 HEALTH = {1: 8, 2: 18, 3: 34, 4: 70, 5: 180}
@@ -788,30 +795,36 @@ def write(path, obj):
 
 PARTS = json.loads((ROOT / "eternia/registry/monster_parts.json").read_text())["parts"]
 
+def draw(cr, seed):
+    """Model, texture, animations and egg picture from the shared rigs."""
+    cid = cr["id"]; g = Geo(); RIGS[cr["rig"]](g, cr)
+    tw, th = pack(g.cubes)
+    tex = paint(cr, g.cubes, tw, th, seed)
+    tex.save(ASSETS / f"textures/entity/creature/{cid}.png") if (ASSETS / "textures/entity/creature").exists() else \
+        ((ASSETS / "textures/entity/creature").mkdir(parents=True), tex.save(ASSETS / f"textures/entity/creature/{cid}.png"))
+    for b in g.bones:
+        for cb in g.cubes:
+            if cb["bone"] != b["name"]: continue
+            cube = {"origin": cb["origin"], "size": cb["size"], "uv": cb["uv"]}
+            b["cubes"].append(cube)
+        if not b["cubes"]: del b["cubes"]
+    write(ASSETS / f"geo/{cid}.geo.json", {"format_version": "1.12.0", "minecraft:geometry": [{
+        "description": {"identifier": f"geometry.eternia.{cid}", "texture_width": tw, "texture_height": th},
+        "bones": g.bones}]})
+    write(ASSETS / f"animations/{cid}.animation.json", animations(cr["rig"], cr))
+    # Spawn egg.
+    egg = f"{cid}_spawn_egg"
+    egg_texture(cr).save(ASSETS / f"textures/item/creature/{egg}.png") if (ASSETS / "textures/item/creature").exists() else \
+        ((ASSETS / "textures/item/creature").mkdir(parents=True), egg_texture(cr).save(ASSETS / f"textures/item/creature/{egg}.png"))
+
 def main():
     runtime = []; notes = []; lang = {}
     souls_path = ROOT / "eternia/registry/creature_souls.json"
     souls = json.loads(souls_path.read_text())
     for i, cr in enumerate(R):
-        cid = cr["id"]; g = Geo(); RIGS[cr["rig"]](g, cr)
-        tw, th = pack(g.cubes)
-        tex = paint(cr, g.cubes, tw, th, 1000 + i)
-        tex.save(ASSETS / f"textures/entity/creature/{cid}.png") if (ASSETS / "textures/entity/creature").exists() else \
-            ((ASSETS / "textures/entity/creature").mkdir(parents=True), tex.save(ASSETS / f"textures/entity/creature/{cid}.png"))
-        for b in g.bones:
-            for cb in g.cubes:
-                if cb["bone"] != b["name"]: continue
-                cube = {"origin": cb["origin"], "size": cb["size"], "uv": cb["uv"]}
-                b["cubes"].append(cube)
-            if not b["cubes"]: del b["cubes"]
-        write(ASSETS / f"geo/{cid}.geo.json", {"format_version": "1.12.0", "minecraft:geometry": [{
-            "description": {"identifier": f"geometry.eternia.{cid}", "texture_width": tw, "texture_height": th},
-            "bones": g.bones}]})
-        write(ASSETS / f"animations/{cid}.animation.json", animations(cr["rig"], cr))
-        # Spawn egg.
+        cid = cr["id"]
+        if cr["art"]: draw(cr, 1000 + i)
         egg = f"{cid}_spawn_egg"
-        egg_texture(cr).save(ASSETS / f"textures/item/creature/{egg}.png") if (ASSETS / "textures/item/creature").exists() else \
-            ((ASSETS / "textures/item/creature").mkdir(parents=True), egg_texture(cr).save(ASSETS / f"textures/item/creature/{egg}.png"))
         write(ASSETS / f"items/{egg}.json", {"model": {"type": "minecraft:model", "model": f"eternia:item/{egg}"}})
         write(ASSETS / f"models/item/{egg}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"eternia:item/creature/{egg}"}})
         # Loot.
@@ -832,7 +845,7 @@ def main():
         # Natural spawns.
         weight = cr["weight"] or WEIGHT[cr["tier"]]
         biomes = cr["biomes"]
-        write(DATA / f"neoforge/biome_modifier/creature_{cid}.json", {"type": "neoforge:add_spawns", "biomes": biomes,
+        if cr["spawns"]: write(DATA / f"neoforge/biome_modifier/creature_{cid}.json", {"type": "neoforge:add_spawns", "biomes": biomes,
             "spawners": {"type": f"eternia:{cid}", "count": {"type": "minecraft:uniform", "min_inclusive": cr["group"][0],
                                                                "max_inclusive": cr["group"][1]}, "weight": weight}})
         t = cr["tier"]; size = max(0.6, min(3.0, (cr["w"] * cr["h"]) ** 0.5))
