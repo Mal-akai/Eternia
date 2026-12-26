@@ -59,6 +59,7 @@ public final class SmokeClient {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
         if (WingShots.ACTIVE) { WingShots.tick(mc); return; }
+        if (BreathShots.ACTIVE) { BreathShots.tick(mc); return; }
         if (ticks < 0) { ticks = 0; LOG.info("Eternia smoke: key codes J={} K={} R={} mouse left={} right={}  character key bound to {}", InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_R, InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT,
             keyName("key.eternia.character")); }
         // Half a second into the skills page step, once it has been drawn: open a mastered skill's details for the screenshot.

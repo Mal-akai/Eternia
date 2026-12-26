@@ -237,13 +237,10 @@ public final class Physiology {
             if (el == eternia.power.Element.FIRE) t.setRemainingFireTicks(Math.max(t.getRemainingFireTicks(), 80));
             if (el == eternia.power.Element.ICE) t.setTicksFrozen(t.getTicksRequiredToFreeze() + 80);
         }
-        var particle = el == eternia.power.Element.ICE ? ParticleTypes.SNOWFLAKE : el == eternia.power.Element.LIGHTNING ? ParticleTypes.ELECTRIC_SPARK
-            : el == eternia.power.Element.DARKNESS ? ParticleTypes.SQUID_INK : el == eternia.power.Element.LIGHT ? ParticleTypes.END_ROD
-            : el == eternia.power.Element.WATER ? ParticleTypes.SPLASH : el == eternia.power.Element.WIND ? ParticleTypes.CLOUD : ParticleTypes.FLAME;
-        for (int i = 1; i <= 9; i++) {
-            Vec3 at = eye.add(look.scale(i));
-            l.sendParticles(particle, at.x, at.y, at.z, 4 + i, i * .12, i * .12, i * .12, .02);
-        }
+        // The same cartoon breath as the dragons', in the colours of their exact affinity, from just below the eyes.
+        var affinity = eternia.dragonkind.TaoAffinity.of(p);
+        eternia.vfx.SpellFx.spawn(l, eye.add(look.scale(.9)).add(0, -.35, 0), eternia.vfx.SpellFx.BREATH, 0xffffff, .8f, 22, look, 8.2f,
+            eternia.vfx.BreathStyle.of(affinity == null ? "fire" : affinity.key()).ordinal());
         l.playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_SHOOT, SoundSource.PLAYERS, 1f, 1.2f);
     }
 

@@ -30,6 +30,8 @@ public class SpellFx extends Entity {
     public static final int DART=17, LANCE=18, ARC=19, JET=20, STONE=21, EMBER=22, FAN=23, SLASH_FAN=24, SCAN_FAN=25,
         WAVE=26, FRACTURE=27, FROST=28, FLAME=29, CLOUD=30, VORTEX=31, MEND=32, BIND=33, SCAN=34, WARD=35,
         RUSH=36, DISPEL=37, METEOR=38, AURA=39, FADE=40, SHATTER=41, STRIKE=42, FIELD=43, MARK=44, IMBUE=45, RESONATE=46, STORM=47;
+    /** A half-dragon's breath: style is a BreathStyle ordinal. Drawn by eternia.dragonkind.BreathView, like the dragons' own. */
+    public static final int BREATH = 48;
 
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, "eternia");
     public static final DeferredHolder<EntityType<?>, EntityType<SpellFx>> TYPE = ENTITIES.register("spell_fx", () ->
