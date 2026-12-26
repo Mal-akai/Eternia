@@ -107,13 +107,13 @@ public final class WhiteRoomScreen extends Screen {
             String[] parts = spec.substring(spec.indexOf(':') + 1).split("\\*");
             items.add((parts.length > 1 ? parts[1] + "x " : "") + parts[0].replace('_', ' '));
         }
-        return bg.story() + "\n\n" + String.join(", ", items);
+        return "**You start with**\n" + String.join("\n", items) + "\n\n" + bg.story();
     }
 
     String technique(String id) {
         var skill = eternia.progress.Abilities.ALL.get(id);
         if (skill == null) return "Unavailable";
-        return skill.name() + "  /  " + skill.cost() + " Stamina, " + skill.cooldownTicks()/20 + "s cooldown\n" + skill.description();
+        return "**" + skill.name() + "**\n" + skill.cost() + " Stamina, " + skill.cooldownTicks()/20 + "s cooldown\n" + skill.description();
     }
 
     /** Every rarity from lowest to highest with the rolled one marked, so a soul can see how high it landed. */
@@ -123,7 +123,7 @@ public final class WhiteRoomScreen extends Screen {
         for (var r : eternia.progress.PowerRarity.values()) {
             boolean here = offer.endsWith("•  " + r.label());
             found |= here;
-            out.add(here ? "[ " + r.label().toUpperCase(java.util.Locale.ROOT) + " ]" : r.label());
+            out.add(here ? "**[ " + r.label().toUpperCase(java.util.Locale.ROOT) + " ]**" : r.label());
         }
         return found ? String.join(" < ", out) + "\n\n" : "";
     }
@@ -132,8 +132,13 @@ public final class WhiteRoomScreen extends Screen {
     boolean bornOther() { return kind().id().equals("human") && !data.birth().equals("human"); }
 
     String body() {
-        if (!bornOther()) return kind().name() + "\n\n";
-        return kind().name() + ", born " + eternia.race.Birth.name(data.birth()) + "\n\n" + eternia.race.Birth.story(data.birth()) + "\n\n";
+        if (!bornOther()) return "**" + kind().name().toUpperCase(java.util.Locale.ROOT) + "**\n";
+        return "**YOU ARE BORN " + eternia.race.Birth.name(data.birth()).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Birth.traits(data.birth()) + "\n";
+    }
+
+    /** The chosen gift's text, with its weakness and its first skill standing out. */
+    String gift() {
+        return data.descriptions().get(power).replaceAll("(?m)^(Weaker: .+)$", "{-$1}").replaceAll("(?m)^At birth  /  (.+)$", "Your first skill: **$1**");
     }
 
     String details() {
@@ -141,20 +146,20 @@ public final class WhiteRoomScreen extends Screen {
             case 0 -> "The water remembers three faces.\n\n"
                 + "The figure holds a finger to the surface. Three ripples travel toward you.\n\n"
                 + "“The first is the body that carries you. The second is the gift you will practice. The third is a life you almost remember.”\n\n"
-                + "Your Word is hidden. Your body does not decide your gift. You can change your choices before sealing. A reroll is spent immediately.";
-            case 1 -> lineage < 0 ? "Choose a reflection.\n\nEach body brings a permanent trait and one active technique. All three can choose any memory."
-                : body() + kind().passive() + "\n" + technique(kind().innate()) + "\n\n" + kind().story();
-            case 2 -> power < 0 ? "Choose a gift.\n\nCompare your starting technique, cost and cooldown. Later techniques open as the ability levels up. Rerolling replaces every offer and changes your hidden Word."
-                : data.names().get(power) + "\n" + ladder(data.names().get(power)) + data.descriptions().get(power);
-            case 3 -> past < 0 ? "Which life do you remember?\n\nChoose your training and equipment. A scroll must be used before its skill can be assigned."
+                + "Your Word is hidden. Your body does not decide your gift. You can **change your choices** before sealing. {-A reroll is spent immediately.}";
+            case 1 -> lineage < 0 ? "Choose a reflection.\n\nEach body brings a **permanent trait** and **one active technique**. All three can choose any memory."
+                : body() + kind().passive() + "\n\n" + technique(kind().innate()) + "\n\n" + kind().story();
+            case 2 -> power < 0 ? "Choose a gift.\n\nCompare your starting technique, cost and cooldown. Later techniques open as the ability levels up. {-Rerolling replaces every offer} and changes your hidden Word."
+                : "**" + data.names().get(power) + "**\n" + ladder(data.names().get(power)) + gift();
+            case 3 -> past < 0 ? "Which life do you remember?\n\nChoose your **training and equipment**. A scroll must be **used** before its skill can be assigned."
                 : kit(Creation.BACKGROUNDS.get(past));
-            case 4 -> answer < 0 ? kind().scene() + "\n\nChoose an action. Your answer gives you one scroll. You can preview all three."
-                : decision().outcome() + "\n\nScroll reward\n" + technique(decision().scroll()) + "\n\n" + decision().lesson();
-            default -> (bornOther() ? eternia.race.Birth.title(data.birth()) : kind().name()) + "  /  " + Creation.BACKGROUNDS.get(past).name() + "\n"
-                + kind().passive() + "\n" + technique(kind().innate()) + "\n\n"
-                + data.names().get(power) + "\n" + data.descriptions().get(power).split("\n\n", 2)[0]
-                + "\n\n" + kit(Creation.BACKGROUNDS.get(past)) + "\n\nFirst lesson  /  " + technique(decision().scroll())
-                + "\n\nSeal once to enter Eternia. Your gift and innate technique take the first free keys. Learn your scroll and cast all three techniques to earn another scroll.";
+            case 4 -> answer < 0 ? kind().scene() + "\n\nChoose an action. Your answer gives you **one scroll**. You can preview all three."
+                : decision().outcome() + "\n\nYou get this scroll:\n" + technique(decision().scroll()) + "\n\n" + decision().lesson();
+            default -> "**" + (bornOther() ? eternia.race.Birth.title(data.birth()) : kind().name()) + "  /  " + Creation.BACKGROUNDS.get(past).name() + "**\n"
+                + (bornOther() ? eternia.race.Birth.traits(data.birth()) + "\n" : "") + kind().passive() + "\n" + technique(kind().innate()) + "\n\n"
+                + "**" + data.names().get(power) + "**\n" + gift().split("\n\n", 2)[0]
+                + "\n\n" + kit(Creation.BACKGROUNDS.get(past)) + "\n\nFirst lesson: " + technique(decision().scroll())
+                + "\n\nSeal once to enter Eternia. Your gift and innate technique take the first free keys. Learn your scroll and **cast all three techniques** to {+earn another scroll}.";
         };
     }
 
@@ -218,11 +223,11 @@ public final class WhiteRoomScreen extends Screen {
             }
         }
         int y = head + 10, room = (b - 34 - y) / 11;
-        var lines = font.split(Component.literal(details()), r - x - 15);
+        var lines = font.split(eternia.text.Emphasis.PAPER.of(details()), r - x - 15);
         limit = Math.max(0, lines.size() - room);
         scroll = Math.clamp(scroll, 0, limit);
         for (int i = scroll; i < Math.min(lines.size(), scroll + room); i++) {
-            g.text(font, lines.get(i), x, y, i == 0 ? SEA : INK, false);
+            g.text(font, lines.get(i), x, y, INK, false);
             y += 11;
         }
         if (limit > 0) {

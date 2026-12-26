@@ -9,6 +9,35 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Elves can become vampires
+
+Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.
+
+- **An elf who drinks humankind's blood 20 times becomes a vampire.** Sneak and use an empty hand on a villager or illager who is asleep or nearly dead, or on such a player where fighting is allowed.
+- **Feeding is deliberate:** it takes a second and a half of standing still. Moving or being hit breaks it off, and nobody can feed in the middle of a fight.
+- **Vampires** regenerate after every feed. They keep an elf's mana and are stronger, faster and tougher. They see in the dark and can bite villagers and illagers who are awake.
+- **The price:** sunlight burns them without a helmet, light hurts more, and only blood feeds them.
+- **Test:** the client launch test turns an elf drink by drink. `/evolve <players> vampire` skips the drinking.
+- **Provisional:** the look and every number but the idea.
+
+# Dragon hearts turn humans into dragons
+
+Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.
+
+- **Dragon hearts can be eaten.** Eight turn a human, elf or halfling into a half-dragon; an Elder's heart is enough by itself. A heart now shows which rank of dragon it came from.
+- **It happens slowly,** over up to three Minecraft days of play: a surge of mana that keeps growing, then scales, then a lizardfolk's body, then horns and wings.
+- **It gives dragon magic:** Dragon Eye and Dragon Claw with the scales, Dragon Breath as lizardfolk, wings at the end. The kind of heart eaten most decides the element.
+- **Test:** the client launch test eats its way through every stage. `/evolve <players> lizardfolk` or `dragon` skips the hearts.
+- **Provisional:** the look and every number.
+
+# Important facts stand out
+
+Author: Claude. Asked for by GOD/Noxys (26 Dec 2026): "bold and highlight important info", because many players only skim.
+
+- **The White Room** lists what each body gives in bold: gains in green, losses in red, names and amounts in gold. The stories come last.
+- **Race messages** in chat (undead, dragon hearts, waking up in Eternia) do the same.
+- **For new texts:** `eternia.text.Emphasis` colors `**key facts**`, `{+gains}` and `{-losses}`, and picks out amounts by itself.
+
 # Elves and halflings are born
 
 Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.

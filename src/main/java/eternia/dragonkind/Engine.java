@@ -42,11 +42,11 @@ final class Engine {
                 materials.add(ITEMS.registerItem(id+"_"+name,p->new DragonArmor(p,armor,slot,id,q->q.durability(2400).fireResistant().rarity(Rarity.EPIC))));
             }
             for(String part:List.of("heart","eye","scale","claw","blood"))
-                materials.add(ITEMS.registerItem(id+"_"+part,p->new WingPresentation.Part(p,id)));
+                materials.add(ITEMS.registerItem(id+"_"+part,p->WingPresentation.Part.of(p,id,part)));
         }
 
         for(String id:TYPES){
-            if(!LEGACY.contains(id))for(String part:List.of("heart","eye","scale","claw","blood"))materials.add(ITEMS.registerItem(id+"_"+part,p->new WingPresentation.Part(p,id)));
+            if(!LEGACY.contains(id))for(String part:List.of("heart","eye","scale","claw","blood"))materials.add(ITEMS.registerItem(id+"_"+part,p->WingPresentation.Part.of(p,id,part)));
             for(int age=0;age<5;age++){
                 int n=age;
                 String key=id+"_"+AGES.get(n);

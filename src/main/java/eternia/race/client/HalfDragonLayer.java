@@ -16,10 +16,12 @@ final class HalfDragonLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
     private final HalfDragonModel parts;
     private final PlayerModel scales;
     private final ModelPart horns;
+    private final PlayerModel hide;
 
     HalfDragonLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityModelSet models, boolean slim) {
         super(parent);
         parts = new HalfDragonModel(models.bakeLayer(HalfDragonClient.PARTS));
+        hide = HalfDragonClient.scaleModel(models.bakeLayer(slim ? HalfDragonClient.HIDE_SLIM : HalfDragonClient.HIDE), slim);
         horns = models.bakeLayer(HalfDragonClient.HORNS);
         scales = HalfDragonClient.scaleModel(models.bakeLayer(slim ? HalfDragonClient.SCALES_SLIM : HalfDragonClient.SCALES), slim);
     }
@@ -28,7 +30,8 @@ final class HalfDragonLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
         var look = state.getRenderData(HalfDragonClient.LOOK);
         if (look == null || state.isInvisible) return;
         int overlay = LivingEntityRenderer.getOverlayCoords(state, 0);
-        out.submitModel(scales, state, pose, RenderTypes.entityCutout(look.scales()), light, overlay, state.outlineColor);
+        out.submitModel(look.hide() ? hide : scales, state, pose, RenderTypes.entityCutout(look.scales()), light, overlay, state.outlineColor);
+        if (!look.wings() && !look.tail()) return;
         pose.pushPose();
         getParentModel().body.translateAndRotate(pose);
         out.submitModel(parts, state, pose, RenderTypes.entityCutoutCull(look.parts()), light, overlay, state.outlineColor);

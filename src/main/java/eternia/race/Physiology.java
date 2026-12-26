@@ -38,6 +38,8 @@ import java.util.List;
  * health very fast, then die); Dematerialize (ghost form: physical damage passes through you, magic hits twice as hard,
  * and it drains mana); Mana Sense.</li>
  * <li><b>Elves and halflings</b>: humans born all mana or all body ({@link Birth}).</li>
+ * <li><b>Lizardfolk</b>: humans being turned into half-dragons by the hearts they ate ({@link DragonBlood}).</li>
+ * <li><b>Vampire</b>: elves who drank humankind's blood ({@link Vampire}).</li>
  * <li><b>Undead</b>: a human killed by a zombie rises as a ghoul, and may rot to a skeleton ({@link Undeath}).</li>
  * <li><b>Humankind</b>: double mastery ({@link eternia.progress.Mastery}) and the Wish's bonus skill ({@link Wish}).</li>
  * </ul>
@@ -59,6 +61,8 @@ public final class Physiology {
         NeoForge.EVENT_BUS.addListener(Physiology::incoming);
         NeoForge.EVENT_BUS.addListener(Physiology::attack);
         Undeath.register();
+        DragonBlood.register();
+        Vampire.register();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) grant(p); });
     }
 
@@ -82,23 +86,25 @@ public final class Physiology {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(p.level() instanceof ServerLevel l)) return;
         String r = race(p);
         if (p.tickCount % 40 == 0) passives(p, r);
-        if (p.tickCount % 10 == 1) DragonLook.update(p, r.equals("dragon"));
+        if (p.tickCount % 10 == 1) DragonLook.update(p, r);
         Undeath.tick(p, r);
+        Vampire.tick(p, r);
+        if (p.tickCount % 20 == 0) DragonBlood.second(p, r);
         if (r.equals(Birth.ELF)) Birth.elfTick(p);
         if (r.equals("demon")) demonTick(p, l);
         if (r.equals("dragon")) dragonTick(p, l);
     }
 
     static void passives(ServerPlayer p, String r) {
-        boolean dragon = r.equals("dragon"), demon = r.equals("demon"), elf = r.equals(Birth.ELF), halfling = r.equals(Birth.HALFLING);
-        mod(p, Attributes.ARMOR, ARMOR, dragon ? 4 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ARMOR_TOUGHNESS, TOUGH, dragon ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.MAX_HEALTH, HEALTH, dragon ? 6 : r.equals(Undeath.SKELETON) || elf ? -4 : halfling ? 6 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, dragon ? 1 : halfling ? 2 : elf ? -.5 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.SCALE, SIZE, dragon ? .12 : halfling ? -.3 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        mod(p, eternia.power.Stats.MAX_MANA, MANA, demon ? 1 : elf || halfling ? Birth.mana(r) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        boolean dragon = r.equals("dragon"), demon = r.equals("demon"), elf = r.equals(Birth.ELF), halfling = r.equals(Birth.HALFLING), lizard = r.equals(DragonBlood.LIZARDFOLK), vampire = r.equals(Vampire.VAMPIRE), scaled = DragonBlood.look(p, r) == DragonLook.SCALES;
+        mod(p, Attributes.ARMOR, ARMOR, dragon ? 4 : lizard ? 3 : scaled ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.ARMOR_TOUGHNESS, TOUGH, dragon ? 2 : lizard ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.MAX_HEALTH, HEALTH, (dragon ? 6 : r.equals(Undeath.SKELETON) || elf ? -4 : halfling ? 6 : lizard || vampire ? 4 : 0) + (scaled ? 2 : 0), AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, (dragon ? 1 : halfling ? 2 : elf ? -.5 : lizard ? 1.5 : vampire ? 3 : 0) + (scaled ? .5 : 0), AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.SCALE, SIZE, dragon ? .12 : halfling ? -.3 : lizard ? .06 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(p, eternia.power.Stats.MAX_MANA, MANA, demon ? 1 : elf || halfling ? Birth.mana(r) - 1 : vampire ? Birth.mana(Birth.ELF) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, eternia.power.Stats.MAX_STAMINA, STAMINA, elf || halfling ? Birth.stamina(r) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        mod(p, Attributes.MOVEMENT_SPEED, SPEED, halfling ? .1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(p, Attributes.MOVEMENT_SPEED, SPEED, halfling ? .1 : vampire ? .15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         if (dragon && d(p).getBooleanOr("eternia_dragon_eye", false)) p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false));
     }
 
@@ -164,7 +170,7 @@ public final class Physiology {
             else e.setCanceled(true);
         }
         // Dragon Claw: bare-handed blows rend.
-        if (e.getSource().getEntity() instanceof ServerPlayer p && race(p).equals("dragon") && p.getMainHandItem().isEmpty()
+        if (e.getSource().getEntity() instanceof ServerPlayer p && p.getMainHandItem().isEmpty()
             && d(p).getLongOr("eternia_claws_until", 0L) > p.level().getGameTime() && e.getSource().getDirectEntity() == p)
             e.setAmount(e.getAmount() + 6 * (1 + eternia.progress.MasteryRules.power(eternia.progress.Mastery.level(p, "dragon_claw")) / 100));
     }
@@ -183,7 +189,7 @@ public final class Physiology {
     static void setWings(ServerPlayer p, boolean on) {
         d(p).putBoolean("eternia_wings", on);
         if (!p.isCreative() && !p.isSpectator()) { p.getAbilities().mayfly = on; if (!on) p.getAbilities().flying = false; p.onUpdateAbilities(); }
-        DragonLook.update(p, race(p).equals("dragon"));
+        DragonLook.update(p, race(p));
         p.level().playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 1f, 1.3f);
         if (!on) p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 80, 0));
         p.sendSystemMessage(Component.literal(on ? "Your wings unfold. Double-jump to fly; flapping costs stamina." : "Your wings fold away.").withStyle(ChatFormatting.GOLD), true);
@@ -245,7 +251,7 @@ public final class Physiology {
             if (el == eternia.power.Element.ICE) t.setTicksFrozen(t.getTicksRequiredToFreeze() + 80);
         }
         // The same cartoon breath as the dragons', in the colours of their exact affinity, from just below the eyes.
-        var affinity = eternia.dragonkind.TaoAffinity.of(p);
+        var affinity = DragonBlood.affinity(p);
         eternia.vfx.SpellFx.spawn(l, eye.add(look.scale(.9)).add(0, -.35, 0), eternia.vfx.SpellFx.BREATH, 0xffffff, .8f, 22, look, 8.2f,
             eternia.vfx.BreathStyle.of(affinity == null ? "fire" : affinity.key()).ordinal());
         l.playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_SHOOT, SoundSource.PLAYERS, 1f, 1.2f);
@@ -253,7 +259,7 @@ public final class Physiology {
 
     /** The half-dragon's breath element: their Word's affinity, or fire. */
     static eternia.power.Element element(ServerPlayer p) {
-        var a = eternia.dragonkind.TaoAffinity.of(p);
+        var a = DragonBlood.affinity(p);
         if (a == null) return eternia.power.Element.FIRE;
         return switch (a.name()) {
             case "AIR" -> eternia.power.Element.WIND;

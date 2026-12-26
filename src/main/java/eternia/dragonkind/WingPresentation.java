@@ -12,6 +12,10 @@ final class WingPresentation {
     static BossEvent.BossBarColor bar(String id){return switch(id){case "inferno"->BossEvent.BossBarColor.RED;case "glacial","water","thunder"->BossEvent.BossBarColor.BLUE;case "earth","acid","poison"->BossEvent.BossBarColor.GREEN;case "light","lightning"->BossEvent.BossBarColor.YELLOW;case "withered"->BossEvent.BossBarColor.PURPLE;case "psychic"->BossEvent.BossBarColor.PINK;default->BossEvent.BossBarColor.WHITE;};}
     static final class Part extends Item {
         private final String affinity;
+        /** Hearts can be eaten, hungry or not: see eternia.race.DragonBlood. */
+        static Part of(Item.Properties p,String affinity,String part){
+            return new Part(part.equals("heart")?p.food(new net.minecraft.world.food.FoodProperties(6,9.6f,true)):p,affinity);
+        }
         Part(Item.Properties p,String affinity){super(p);this.affinity=affinity;}
         @Override public Component getName(ItemStack stack){return tint(Component.translatable(getDescriptionId()),affinity);}
     }

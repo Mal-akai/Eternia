@@ -15,10 +15,13 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * their wings are unfolded. Race and skills live on the server, so this small summary is sent to every client that can
  * see the player. It is worked out again from the player's saved data, so it is never saved itself.
  */
-public record DragonLook(String affinity, boolean open) {
-    public static final DragonLook NONE = new DragonLook("", false);
+public record DragonLook(String affinity, boolean open, int stage) {
+    /** How far the dragon shows: patches of scales, a lizardfolk's hide, or horns, wings and all. */
+    public static final int SCALES = 1, HIDE = 2, FULL = 3;
+    public DragonLook(String affinity, boolean open) { this(affinity, open, FULL); }
+    public static final DragonLook NONE = new DragonLook("", false, 0);
     private static final StreamCodec<RegistryFriendlyByteBuf, DragonLook> CODEC = StreamCodec.composite(
-        ByteBufCodecs.STRING_UTF8, DragonLook::affinity, ByteBufCodecs.BOOL, DragonLook::open, DragonLook::new);
+        ByteBufCodecs.STRING_UTF8, DragonLook::affinity, ByteBufCodecs.BOOL, DragonLook::open, ByteBufCodecs.VAR_INT, DragonLook::stage, DragonLook::new);
 
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "eternia");
     public static final Supplier<AttachmentType<DragonLook>> TYPE = ATTACHMENTS.register("dragon_look",
@@ -29,11 +32,12 @@ public record DragonLook(String affinity, boolean open) {
     public boolean dragon() { return !affinity.isEmpty(); }
 
     /** Brings the shown look up to date; sends it only when something changed. */
-    static void update(ServerPlayer p, boolean dragon) {
+    static void update(ServerPlayer p, String race) {
         DragonLook now = NONE;
-        if (dragon) {
-            var a = eternia.dragonkind.TaoAffinity.of(p);
-            now = new DragonLook((a == null ? eternia.dragonkind.TaoAffinity.FIRE : a).key(), Physiology.wings(p));
+        int stage = race.equals("dragon") ? FULL : DragonBlood.look(p, race);
+        if (stage > 0) {
+            var a = DragonBlood.affinity(p);
+            now = new DragonLook((a == null ? eternia.dragonkind.TaoAffinity.FIRE : a).key(), Physiology.wings(p), stage);
         }
         if (!now.equals(p.getData(TYPE))) p.setData(TYPE, now);
     }

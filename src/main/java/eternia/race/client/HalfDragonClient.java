@@ -5,7 +5,9 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -33,9 +35,9 @@ public final class HalfDragonClient {
     private HalfDragonClient() {}
 
     /** What one drawn half-dragon looks like this frame. */
-    public record Look(String affinity, boolean slim, boolean wings, boolean tail, boolean horns, HalfDragonModel.Pose pose) {
+    public record Look(String affinity, boolean slim, boolean wings, boolean tail, boolean horns, boolean hide, HalfDragonModel.Pose pose) {
         Identifier parts() { return texture(affinity); }
-        Identifier scales() { return texture(affinity + (slim ? "_scales_slim" : "_scales")); }
+        Identifier scales() { return texture(affinity + (hide ? "_hide" : "_scales") + (slim ? "_slim" : "")); }
     }
 
     static Identifier id(String path) { return Identifier.fromNamespaceAndPath("eternia", path); }
@@ -43,7 +45,8 @@ public final class HalfDragonClient {
 
     static final ContextKey<Look> LOOK = new ContextKey<>(id("half_dragon"));
     static final ModelLayerLocation PARTS = new ModelLayerLocation(id("half_dragon"), "main"),
-        HORNS = new ModelLayerLocation(id("half_dragon"), "horns"), SCALES = new ModelLayerLocation(id("half_dragon_scales"), "main"), SCALES_SLIM = new ModelLayerLocation(id("half_dragon_scales"), "slim");
+        HORNS = new ModelLayerLocation(id("half_dragon"), "horns"), SCALES = new ModelLayerLocation(id("half_dragon_scales"), "main"), SCALES_SLIM = new ModelLayerLocation(id("half_dragon_scales"), "slim"),
+        HIDE = new ModelLayerLocation(id("lizardfolk"), "main"), HIDE_SLIM = new ModelLayerLocation(id("lizardfolk"), "slim");
     /** Scales sit just outside the skin's own jacket and sleeve layer (0.25), and inside worn armour. */
     private static final CubeDeformation LIFT = new CubeDeformation(.32f);
 
@@ -51,7 +54,19 @@ public final class HalfDragonClient {
         e.registerLayerDefinition(PARTS, HalfDragonModel::createLayer);
         e.registerLayerDefinition(HORNS, DragonHorns::createLayer);
         e.registerLayerDefinition(SCALES, () -> LayerDefinition.create(PlayerModel.createMesh(LIFT, false), 64, 64));
+        e.registerLayerDefinition(HIDE, () -> hide(false));
+        e.registerLayerDefinition(HIDE_SLIM, () -> hide(true));
         e.registerLayerDefinition(SCALES_SLIM, () -> LayerDefinition.create(PlayerModel.createMesh(LIFT, true), 64, 64));
+    }
+
+    /** A lizardfolk's hide: the same skin of scales, over the hair, with a snout and a crest. */
+    private static LayerDefinition hide(boolean slim) {
+        var mesh = PlayerModel.createMesh(LIFT, slim);
+        var head = mesh.getRoot().addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4, -8, -4, 8, 8, 8, new CubeDeformation(.54f)), PartPose.ZERO);
+        head.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
+        head.addOrReplaceChild("snout", CubeListBuilder.create().texOffs(32, 0).addBox(-2.5f, -3.4f, -7.4f, 5, 3, 3), PartPose.ZERO);
+        head.addOrReplaceChild("crest", CubeListBuilder.create().texOffs(50, 0).addBox(-.5f, -10.2f, -3, 1, 2, 2).addBox(-.5f, -10.6f, 0, 1, 2, 2).addBox(-.5f, -10, 3, 1, 2, 2), PartPose.ZERO);
+        return LayerDefinition.create(mesh, 64, 64);
     }
 
     private static final PlayerModel[] ARMS = new PlayerModel[2];
@@ -86,12 +101,14 @@ public final class HalfDragonClient {
             @Override public <T extends Avatar & ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
                 var look = avatar.getExistingDataOrNull(DragonLook.TYPE);
                 if (look == null || !look.dragon() || state.isSpectator) return;
-                state.showCape = false;   // it would hang through the wings
+                boolean full = look.stage() == DragonLook.FULL;
+                if (full) state.showCape = false;   // it would hang through the wings
                 state.setRenderData(LOOK, new Look(look.affinity(), state.skin.model() == PlayerModelType.SLIM,
-                    !state.chestEquipment.has(DataComponents.GLIDER),
+                    full && !state.chestEquipment.has(DataComponents.GLIDER),
                     // A crafted Dragonkind set brings its own wings and tail; any other glider replaces only the wings.
-                    !(state.chestEquipment.getItem() instanceof eternia.dragonkind.DragonWings),
-                    state.headItem.isEmpty() && state.wornHeadType == null,   // not through a carved pumpkin or mob head
+                    look.stage() >= DragonLook.HIDE && !(state.chestEquipment.getItem() instanceof eternia.dragonkind.DragonWings),
+                    full && state.headItem.isEmpty() && state.wornHeadType == null,   // not through a carved pumpkin or mob head
+                    look.stage() == DragonLook.HIDE,
                     pose(avatar, state, look.open())));
             }
         });

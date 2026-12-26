@@ -356,7 +356,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             while(count>0){
                 var stack=new ItemStack(item);
                 int batch=Math.min(count,Math.max(1,stack.getMaxStackSize()));
-                stack.setCount(batch);spawnAtLocation((ServerLevel)level(),stack);count-=batch;
+                stack.setCount(batch);DragonHeart.stamp(stack,age);spawnAtLocation((ServerLevel)level(),stack);count-=batch;
             }
         }
     }
