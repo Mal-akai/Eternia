@@ -14,7 +14,8 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.
 
 - **An elf who drinks humankind's blood 20 times becomes a vampire.** Sneak and use an empty hand on a villager or illager who is asleep or nearly dead, or on such a player where fighting is allowed.
-- **Vampires** keep an elf's mana and are stronger, faster and tougher. They see in the dark and can bite villagers and illagers who are awake.
+- **Feeding is deliberate:** it takes a second and a half of standing still. Moving or being hit breaks it off, and nobody can feed in the middle of a fight.
+- **Vampires** regenerate after every feed. They keep an elf's mana and are stronger, faster and tougher. They see in the dark and can bite villagers and illagers who are awake.
 - **The price:** sunlight burns them without a helmet, light hurts more, and only blood feeds them.
 - **Test:** the client launch test turns an elf drink by drink. `/evolve <players> vampire` skips the drinking.
 - **Provisional:** the look and every number but the idea.

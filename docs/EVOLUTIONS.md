@@ -96,8 +96,8 @@ A heart is worth 1, 3 or 8 by the age of its dragon (the third, fourth and fifth
 
 "Elves should evolve into vampire after consuming a set amount of humankind blood" (GOD/Noxys). Code: `eternia.race.Vampire`. **20 drinks** turn an elf.
 
-- **Drinking:** sneak and use an empty hand on a grown villager, wandering trader, illager or human player (tag `eternia:humankind`) who is asleep or below 30% health. It takes 2 hearts, gives food and 2 hearts, and that person has no more to give for 10 minutes. Villagers and golems take it as the attack it is. Players are only bitten where they can be hurt.
-- **Vampire:** an elf's mana, a human's stamina, 2 hearts and 3 damage more than a human, 15% faster, sees in the dark. May also bite villagers and illagers who are awake.
+- **Drinking:** sneak and use an empty hand on a grown villager, wandering trader, illager or human player (tag `eternia:humankind`) who is asleep or below 30% health. It takes a second and a half of standing still ("it has to be deliberate"): moving, standing up or being hit breaks it off, and it can't start within 3 seconds of a blow. It takes 2 hearts, however strong the drinker is, gives food and 2 hearts, and that person has no more to give for 10 minutes. Villagers and golems take it as the attack it is. Players are only bitten where they can be hurt.
+- **Vampire:** an elf's mana, a human's stamina, 2 hearts and 3 damage more than a human, 15% faster, sees in the dark. Each feed gives Regeneration II for 10 seconds. May also bite villagers and illagers who are awake.
 - **The price:** burns in sunlight without a helmet, light hurts half as much again, only blood feeds it, and Humankind's double mastery is lost.
 - **Alive, not undead:** zombies attack vampires, can't infect them, and potions work as usual. There is no way back yet.
 - **Dragon hearts:** the blood ends whatever a heart had begun, and hearts do nothing to a vampire.
