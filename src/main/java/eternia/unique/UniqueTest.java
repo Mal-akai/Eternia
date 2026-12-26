@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
@@ -20,6 +21,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.decoration.Mannequin;
 import net.minecraft.world.item.ItemStack;
@@ -41,6 +43,7 @@ public final class UniqueTest {
     static BlockPos feet;
     static Vec3 home;
 
+    private static final AttributeModifier NO_CRIT = new AttributeModifier(Identifier.fromNamespaceAndPath("eternia", "test_no_crit"), -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     static void check(String what, BooleanSupplier ok) {
         checks++;
         try { clean(); if (!ok.getAsBoolean()) WRONG.add(what); } catch (Throwable t) { WRONG.add(what + " threw " + t + " at " + List.of(t.getStackTrace()).stream().limit(3).toList()); }
@@ -101,6 +104,9 @@ public final class UniqueTest {
         feet = floor.above(); home = Vec3.atBottomCenterOf(feet);
         for (var e : l.getEntitiesOfClass(Mob.class, new AABB(feet).inflate(20))) e.discard();
         var light = Shade.light; var sky = Forecast.here(l);
+        // The launch script buys a perk with a small critical chance; a chance critical would upset the checks that compare two blows.
+        var crit = p.getAttribute(eternia.power.Stats.CRIT_CHANCE);
+        crit.addTransientModifier(NO_CRIT);
         try {
             Shade.light = (w, q) -> brightness;
             p.setGameMode(GameType.SURVIVAL);
@@ -110,6 +116,7 @@ public final class UniqueTest {
         } catch (Throwable t) {
             WRONG.add("the test stopped: " + t + " at " + List.of(t.getStackTrace()).stream().limit(4).toList());
         } finally {
+            crit.removeModifier(NO_CRIT);
             Shade.light = light; Uniques.skipped = 0; Odds.chance = Odds.FAIR; Forecast.outside = net.minecraft.world.level.Level::canSeeSky;
             Forecast.set(l, sky, 6000);
             for (var e : MADE) e.discard();
