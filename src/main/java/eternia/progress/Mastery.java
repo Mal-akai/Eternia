@@ -86,7 +86,7 @@ public final class Mastery {
     /** The skill's mastery level, 0 to 100. */
     public static int level(ServerPlayer p, String skill) { return MasteryRules.level(MasteryRules.get(PlayerPoints.journal(p), skill)); }
     public static boolean mastered(ServerPlayer p, String skill) { return MasteryRules.mastered(level(p, skill)); }
-    public static boolean human(ServerPlayer p) { return eternia.race.Birth.humankind(eternia.race.Physiology.race(p)); }
+    public static boolean human(ServerPlayer p) { String r = eternia.race.Physiology.race(p); return eternia.race.Birth.humankind(r) || r.equals(eternia.race.DragonBlood.LIZARDFOLK); }
 
     /** A real fight: a hostile creature in sight, or something hurt the player in the last ten seconds. */
     static boolean fighting(ServerPlayer p) {

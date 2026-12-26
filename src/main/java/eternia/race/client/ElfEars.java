@@ -3,6 +3,7 @@ package eternia.race.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import eternia.race.Birth;
 import eternia.race.RaceLook;
+import eternia.race.Vampire;
 import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -27,11 +28,13 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 
-/** An elf's long ears, cut from the player's own skin: they take the colour of their cheeks. */
+/** An elf's or a vampire's long ears, cut from the player's own skin: they take the colour of their cheeks. */
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
 public final class ElfEars {
     private ElfEars() {}
-    private static final ContextKey<Boolean> ELF = new ContextKey<>(HalfDragonClient.id("elf"));
+    private static final ContextKey<Integer> ELF = new ContextKey<>(HalfDragonClient.id("elf"));
+    /** Takes the warmth out of a vampire's ears. */
+    private static final int PALE = 0xffc4c6d8;
     private static final ModelLayerLocation EARS = new ModelLayerLocation(HalfDragonClient.id("elf"), "ears");
 
     @SubscribeEvent static void shapes(EntityRenderersEvent.RegisterLayerDefinitions e) { e.registerLayerDefinition(EARS, ElfEars::shape); }
@@ -61,7 +64,10 @@ public final class ElfEars {
     @SubscribeEvent static void state(RegisterRenderStateModifiersEvent e) {
         e.registerAvatarEntityModifier(new AvatarRenderStateModifier() {
             @Override public <T extends Avatar & ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
-                if (!state.isSpectator && Birth.ELF.equals(avatar.getExistingDataOrNull(RaceLook.TYPE))) state.setRenderData(ELF, true);
+                var look = avatar.getExistingDataOrNull(RaceLook.TYPE);
+                if (look == null || state.isSpectator) return;
+                if (look.equals(Birth.ELF)) state.setRenderData(ELF, -1);
+                else if (look.equals(Vampire.VAMPIRE)) state.setRenderData(ELF, PALE);
             }
         });
     }
@@ -74,7 +80,7 @@ public final class ElfEars {
             if (state.isInvisible || state.getRenderData(ELF) == null || state.wornHeadType != null) return;
             pose.pushPose();
             getParentModel().head.translateAndRotate(pose);
-            out.submitModelPart(ears, pose, RenderTypes.entityCutout(state.skin.body().texturePath()), light, LivingEntityRenderer.getOverlayCoords(state, 0), null, -1, state.outlineColor);
+            out.submitModelPart(ears, pose, RenderTypes.entityCutout(state.skin.body().texturePath()), light, LivingEntityRenderer.getOverlayCoords(state, 0), null, state.getRenderData(ELF), state.outlineColor);
             pose.popPose();
         }
     }

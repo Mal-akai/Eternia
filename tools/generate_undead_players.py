@@ -104,9 +104,37 @@ def skeleton():
     claws(img, 32, 0)
     return img
 
+PALE = [(108, 104, 128), (140, 137, 158), (172, 170, 186), (198, 196, 207), (217, 215, 222), (233, 231, 234)]
+BLOOD, BLOOD_DARK = (214, 40, 44), (104, 14, 28)
+
+def vampire(slim):
+    """The player's own face and hands with the warmth gone, red eyes and two fangs."""
+    img = Image.new("RGBA", (64, 64)); arm = 3 if slim else 4
+    def head(f, x, y, w, h):
+        t = shade(f, x, y, w, h) + .6
+        if f == "north":
+            if y == 4 and x in (1, 6): return (*PALE[5], 255)
+            if y == 4 and x in (2, 5): return (*BLOOD, 255)
+            if y == 5 and x in (1, 2, 5, 6): return (*PALE[0], 120)       # tired eyes
+            if y == 6 and 2 <= x <= 5: return (*BLOOD_DARK, 150) if x in (3, 4) else (*PALE[5], 255)   # fangs over the lip
+            if y == 7 and x in (2, 5): return (*PALE[4], 235)
+            if y >= 2 + (x in (0, 3, 7)): return (PALE, t, 125)
+        if f in ("east", "west") and y >= 3 and (x if f == "west" else 7 - x) > 5 - y % 2: return (PALE, t, 125)
+        return None
+    box(img, (0, 0), (8, 8, 8), head)
+    def hand(f, x, y, w, h):
+        if f == "up": return None
+        # The blood drains out of the arm toward the nails.
+        if f != "down" and y == 11 and x % 2: return (*PALE[0], 220)
+        a = 150 if f == "down" else max(0, min(150, (y - 2) * 25))
+        return (PALE, shade(f, x, y, w, h) + .8, a) if a else None
+    for at in ((40, 16), (32, 48)): box(img, at, (arm, 12, 4), hand)
+    return img
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     ghoul(False).save(OUT / "ghoul.png"); ghoul(True).save(OUT / "ghoul_slim.png"); skeleton().save(OUT / "skeleton.png")
+    vampire(False).save(OUT / "vampire.png"); vampire(True).save(OUT / "vampire_slim.png")
     Image.new("RGBA", (64, 64)).save(OUT / "nothing.png")
     print("undead players written")
 

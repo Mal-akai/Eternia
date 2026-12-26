@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Draws the half-dragon player art: wings, tail and horns (96x96) and skin scales (64x64, wide and slim arms).
+"""Draws the half-dragon player art: wings, tail and horns (96x96) skin scales and a
+lizardfolk's hide (64x64, wide and slim arms).
 
 Original Eternia art. Every pixel is placed by the rules below; nothing is read from another texture. The style follows
 docs/ART_STYLE.md: one texture pixel per model pixel, small hand-picked colour ramps, muted colours, light from above.
@@ -285,10 +286,61 @@ def scales(palette, slim):
     return s.im
 
 
+
+# ---- a lizardfolk's hide ------------------------------------------------------------------------------------------
+
+def hide(palette, slim):
+    """Scales from head to foot, with a pale throat and belly. The clothes still show on the chest and thighs."""
+    s = Sheet(64, 64, palette); aw = 3 if slim else 4
+
+    def cover(rect, where=lambda x, y: True, pale=lambda x, y: False):
+        fx, fy, fw, fh = rect
+        for y in range(fh):
+            for x in range(fw):
+                if not where(x, y): continue
+                if pale(x, y): s.put(fx + x, fy + y, s.horn, 1 if y % 2 else 2)
+                else: s.put(fx + x, fy + y, s.scale, scale_tone(x, y) + (y == 0) - (y == fh - 1))
+
+    head = s.faces(0, 0, 8, 8, 8)
+    for name, rect in head.items(): cover(rect, pale=lambda x, y, n=name: n == "bottom" or n == "north" and y == 7 and 0 < x < 7)
+    fx, fy = head["north"][:2]
+    for x in (1, 6):                                                 # slit eyes under a heavy brow
+        for dx in (0, 1 if x == 1 else -1): s.put(fx + x + dx, fy + 3, s.scale, 0)
+        s.put(fx + x, fy + 4, s.skin, 4); s.put(fx + x + (1 if x == 1 else -1), fy + 4, s.scale, 0)
+    snout = s.faces(32, 0, 5, 3, 3)
+    for name, rect in snout.items(): cover(rect, pale=lambda x, y, n=name: n == "bottom" or n != "top" and y == 2)
+    for x in (1, 3): s.put(snout["north"][0] + x, snout["north"][1], s.scale, 0)                     # nostrils
+    for name in ("west", "north", "east"):
+        x0, y0, w, _ = snout[name]
+        for x in range(w): s.put(x0 + x, y0 + 1, s.scale, 0 if x % 2 else 1)                         # the mouth
+    for name, rect in s.faces(50, 0, 1, 2, 2).items():
+        for y in range(rect[3]):
+            for x in range(rect[2]): s.put(rect[0] + x, rect[1] + y, s.skin, 3 - y)
+
+    body = s.faces(16, 16, 8, 12, 4)
+    cover(body["south"], lambda x, y: abs(x - 3.5) < (4 if y < 3 else 3 if y < 9 else 2))
+    cover(body["north"], lambda x, y: y < 3 - abs(x - 3.5) * .5 or x in (0, 7) and y < 9, lambda x, y: 1 < x < 6)
+    for side in ("west", "east"): cover(body[side], lambda x, y: y > 1 and y < 9 + x % 2)
+    for u, v in ((40, 16), (32, 48)):
+        for name, rect in s.faces(u, v, aw, 12, 4).items():
+            cover(rect, lambda x, y, n=name: n == "bottom" or n != "top" and y > 1 + (x * 3 + len(n)) % 3)
+            if name in ("north", "south", "west", "east"):
+                for x in range(rect[2]):
+                    if x % 2 == 0: s.put(rect[0] + x, rect[1] + rect[3] - 1, s.horn, 2)              # claws
+    for u, v in ((0, 16), (16, 48)):
+        for name, rect in s.faces(u, v, 4, 12, 4).items():
+            cover(rect, lambda x, y, n=name: n == "bottom" or n != "top" and y > 5 + (x * 3 + len(n)) % 3)
+            if name == "north":
+                for x in (0, 2): s.put(rect[0] + x, rect[1] + 11, s.horn, 2)
+    return s.im
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for key, palette in PALETTES.items():
         wings_and_tail(palette).save(OUT / f"{key}.png")
         scales(palette, False).save(OUT / f"{key}_scales.png")
         scales(palette, True).save(OUT / f"{key}_scales_slim.png")
-    print(f"wrote {len(PALETTES) * 3} textures to {OUT}")
+        hide(palette, False).save(OUT / f"{key}_hide.png")
+        hide(palette, True).save(OUT / f"{key}_hide_slim.png")
+    print(f"wrote {len(PALETTES) * 5} textures to {OUT}")

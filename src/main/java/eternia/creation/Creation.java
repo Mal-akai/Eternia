@@ -148,9 +148,8 @@ public final class Creation {
         OPEN.remove(p.getUUID());
         if (WhiteRoom.in(p)) WhiteRoom.back(p);
         eternia.progress.Progress.sync(p);
-        String power = pack.name() + " (starting with " + eternia.progress.Abilities.ALL.get(gift).name() + "; its other skills unlock as you use it)";
-        p.sendSystemMessage(Component.literal("SYSTEMUS • Your wishes are granted. " + (born.equals(kind.id()) ? kind.name() : eternia.race.Birth.title(born)) + ", " + bg.name() + ", and the gift of " + power + ".").withColor(0xffce71));
-        p.sendSystemMessage(Component.literal("Use your scroll. Cast your gift, innate technique and scroll skill once each for a reward. " + seal.answer().lesson()).withColor(0xff8a9aa6));
+        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("SYSTEMUS • Your wishes are granted. **" + (born.equals(kind.id()) ? kind.name() : eternia.race.Birth.title(born)) + "**, " + bg.name() + ", and the gift of **" + pack.name() + "**. Its first skill is **" + eternia.progress.Abilities.ALL.get(gift).name() + "**; the others unlock as you use it."));
+        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("**Use your scroll.** Cast your **gift**, **innate technique** and **scroll skill** once each {+for a reward}. " + seal.answer().lesson()).withColor(0xff8a9aa6));
         return true;
     }
 
