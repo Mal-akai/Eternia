@@ -13,6 +13,8 @@ public interface Animated {
     String texturePath();
     /** Optional texture holding only the pixels that shine in the dark, laid out like the main one; null for none. */
     default String glowPath() { return null; }
+    /** Optional full texture id ("minecraft:textures/...") for one bone, in place of the entity's own; null for its own. */
+    default String boneTexture(String bone) { return null; }
     /** Overall size multiplier applied when drawing (growth stages, variants). */
     default float modelScale() { return 1f; }
     /** Chooses what the body layer plays this frame. Client-side visuals only. */

@@ -20,6 +20,7 @@ final class BestiaryPanel extends Screen {
     static List<Entry> load() {
         var out = new ArrayList<Entry>();
         read("/creature_notes.txt", out);   // living-world creatures (issue #16) first, then the Dragonkind notes
+        read("/mimic_notes.txt", out);
         read("/dragonkind_guide.txt", out);
         return out;
     }
