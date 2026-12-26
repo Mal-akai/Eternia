@@ -52,7 +52,7 @@ public final class BodyTest {
                 check(skeleton(Assets.model(d.modelNamespace(), d.modelName())).equals(bones), look + " skeleton differs, so moves would break");
                 check(exists(d.texturePath()) && exists(d.glowPath()), look + " texture missing");
                 for (var zone : Anatomy.Zone.values())
-                    check(zone == Anatomy.Zone.NONE || Anatomy.centre(d.modelNamespace(), d.modelName(), zone) != null, look + " cannot be hit in the " + zone);
+                    check(zone == Anatomy.Zone.NONE || zone == Anatomy.Zone.CRYSTAL || Anatomy.centre(d.modelNamespace(), d.modelName(), zone) != null, look + " cannot be hit in the " + zone);
             }
             check(DragonArt.model("my_custom_dragon", Body.TANK).equals(DragonArt.PLACEHOLDER) && DragonArt.glow("my_custom_dragon", Body.TANK) == null, "custom species lost the placeholder");
 

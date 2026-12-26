@@ -73,8 +73,8 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
         state.glow = entity.glowPath() == null ? null : Identifier.fromNamespaceAndPath(ns, entity.glowPath());
         state.modelScale = entity.modelScale();
         state.bodyRot = Mth.rotLerp(partialTicks, entity.yBodyRotO, entity.yBodyRot);
-        state.deathTime = entity.deathTime > 0 ? entity.deathTime + partialTicks : 0;
-        state.hasRedOverlay = entity.hurtTime > 0 || entity.deathTime > 0;
+        state.deathTime = entity.deathTime > 0 && !entity.ownDeath() ? entity.deathTime + partialTicks : 0;
+        state.hasRedOverlay = entity.hurtTime > 0 || entity.deathTime > 0 && !entity.ownDeath();
     }
 
     @Override

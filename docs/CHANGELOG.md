@@ -7,6 +7,19 @@ Author: Claude. Ice was liked by GOD/Noxys (25 Dec 2026); earth, air and darknes
 - **Colours follow the redesigned dragons:** mossy bark for earth, teal and pearl for air, violet, black and old bone for darkness.
 - **Two-handed holds** for every scythe, greatsword and spear.
 
+# Mythical beasts: Aurelith, the Living Hoard
+
+Author: Claude. Asked for by GOD/Noxys (26 Dec 2026). Details: `docs/MYTHICAL_BEASTS.md`.
+
+- **The first mythical beast:** a one-of-a-kind dark dragon, 22 blocks long, with gold veins and gold and amethyst growing out of its back. The veins and crystals glow brighter the more energy it holds.
+- **A fight about its savings:** it plants crystals that earn it energy, calls them home, and bursts at 100%. Break its crystals to leave it Bankrupt and open to triple damage.
+- **Called by a ritual:** lodestone, four gold blocks, four amethyst blocks and a Down Payment. One per world, and it rests seven days after a defeat.
+- **New items:** Down Payment, Spare Change and the Trust Fund, its heart.
+- **Commands:** `/mythical summon aurelith` and others in the details.
+- **Test:** the server launch test runs the rite, the Overdraft with and without cover, and Bankrupt.
+- **Not tested:** several players together, shader packs, and rough terrain.
+- **Provisional:** the name, all numbers, the seven days, and that it never appears by itself.
+
 # Dragon bodies: four builds, and a home for every element
 
 Author: Claude. Asked for by GOD/Noxys (25 Dec 2026). Details: `docs/art/DRAGON_MODELS.md`.

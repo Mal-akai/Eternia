@@ -25,7 +25,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class Anatomy {
     private Anatomy() {}
 
-    public enum Zone { HEAD, NECK, TORSO, WING_L, WING_R, TAIL, LEGS, NONE }
+    public enum Zone { HEAD, NECK, TORSO, WING_L, WING_R, TAIL, LEGS, NONE, /** Crystal grown on a mythical beast. */ CRYSTAL }
 
     /** Per-species tuning: zone multipliers, wing break/recovery thresholds and recovery rate (fractions of max HP). */
     public record Profile(Map<Zone, Float> mult, float wingBreak, float wingRecover, float recoverPerSecond) {
@@ -59,6 +59,7 @@ public final class Anatomy {
 
     public static Zone zoneOfBone(String bone) {
         String b = bone.toLowerCase(Locale.ROOT);
+        if (b.startsWith("hoard")) return Zone.CRYSTAL;
         if (b.contains("wing")) return b.startsWith("left") ? Zone.WING_L : b.startsWith("right") ? Zone.WING_R : Zone.TORSO;
         if (b.equals("head") || b.contains("jaw") || b.contains("horn") || b.equals("eyes") || b.contains("snout") || b.contains("crest")) return Zone.HEAD;
         if (b.startsWith("neck")) return Zone.NECK;

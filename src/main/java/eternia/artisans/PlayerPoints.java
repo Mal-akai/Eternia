@@ -73,6 +73,10 @@ public final class PlayerPoints {
     public static void restoreStamina(ServerPlayer p, int n) {
         var d = d(p); d.putInt("stamina", Math.min(Cultivation.staminaMax(d), Cultivation.stamina(d) + Math.max(0, n))); dirty(p);
     }
+    /** Refills up to this share (0 to 1) of the soul's Tao, never past its maximum. Returns how much came back. */
+    public static int restoreTao(ServerPlayer p, double share) {
+        int got = Tao.restore(d(p), (int) Math.ceil(Tao.max(d(p)) * share), false); if (got > 0) dirty(p); return got;
+    }
     /** Whether Magika (Mana) is open to this player: canon gates it behind the Monarch route. */
     public static boolean monarch(ServerPlayer p) { return Cultivation.monarch(d(p)); }
 

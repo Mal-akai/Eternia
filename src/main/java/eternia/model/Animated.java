@@ -15,6 +15,8 @@ public interface Animated {
     default String glowPath() { return null; }
     /** Overall size multiplier applied when drawing (growth stages, variants). */
     default float modelScale() { return 1f; }
+    /** True when the creature has its own death animation, so it should not tip over like vanilla mobs. */
+    default boolean ownDeath() { return false; }
     /** Chooses what the body layer plays this frame. Client-side visuals only. */
     void animate(Animator.Layer body, float ageInTicks);
     /** Optional second layer played over the body (head, jaw, attacks); it overrides only the bones its animation drives. */
