@@ -3,7 +3,6 @@ package eternia.life;
 import java.util.UUID;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -157,7 +156,7 @@ public final class Folk {
             ((ServerLevel) v.level()).sendParticles(ParticleTypes.HAPPY_VILLAGER, v.getX(), v.getY() + 1.6, v.getZ(), 4, 0.3, 0.3, 0.3, 0);
         } else if (!p.isShiftKeyDown() && name <= HATED && !p.isCreative()) {
             v.playSound(SoundEvents.VILLAGER_NO, 1, 1);
-            p.sendOverlayMessage(Component.literal("They know what you did. Nobody here will trade with you.").withColor(0xffc05050));
+            p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of("{-They won't trade with you.} **Sneak** and give **emeralds** to make up for it."));
         } else return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
