@@ -157,7 +157,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", unborn(player, () -> eternia.combat.Swordplay.test(player)));
             LOG.info("Eternia smoke: {}", eternia.race.Physiology.test(player));
             LOG.info("Eternia smoke: {}", eternia.race.Wish.test());
-            if (System.getProperty("eternia.smoke.breath") == null) eternia.dragonkind.BreathTest.begin(player);
+            if (System.getProperty("eternia.smoke.breath") == null) eternia.dragonkind.BreathTest.soon(player);
             try { LOG.info("Eternia smoke: {}", eternia.progress.Mastery.test(player)); }
             catch (Exception ex2) { LOG.error("Eternia smoke: mastery failed", ex2); }
             // Leave some mastery on the test player for the skills page screenshot: the first skill mastered, the rest part way.

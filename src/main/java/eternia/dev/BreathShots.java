@@ -1,6 +1,7 @@
 package eternia.dev;
 
 import eternia.dragonkind.BreathTest;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.world.phys.Vec3;
@@ -51,13 +52,16 @@ public final class BreathShots {
         if (now == 0) {
             op(mc, "tick rate 20");
             op(mc, eyes ? "tp @s 0 240 0 0 -8" : "tp @s -14 242 6 -82 -2");
-            server.execute(() -> BreathTest.cue(server.overworld(), who, STAGE, BUILD, new Vec3(.5, 240, 17), new Vec3(.5, 241.62, .5)));
+            if (!VIEWS[take % VIEWS.length].startsWith("own")) server.execute(() -> BreathTest.cue(server.overworld(), who, STAGE, BUILD, new Vec3(.5, 240, 17), new Vec3(.5, 241.62, .5)));
         }
         if (!eyes && now >= 4) { mc.player.getAbilities().flying = true; mc.player.onUpdateAbilities(); mc.player.setDeltaMovement(Vec3.ZERO); }
         if (now == 17) Smoke.LOG.info("Eternia smoke: filming {} from {} in {}", who, mc.player.position(), mc.level.dimension().identifier());
         if (now == 18) { op(mc, "tick rate " + SPEED); mc.gui.hud.getChat().clearMessages(true); }
         if (now == 20) { frame = 0; rolling = true; long base = System.nanoTime(); eternia.vfx.ImpactClient.clock = () -> base + (long) (time(mc) * 50_000_000L); }
-        if (now >= 20) server.execute(() -> BreathTest.step(server.overworld()));
+        boolean own = VIEWS[take % VIEWS.length].startsWith("own");           // the half-dragon's own breath
+        if (own && now == 2) { mc.options.setCameraType(VIEWS[take % VIEWS.length].equals("own") ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK); op(mc, "tp @s 0 240 0 0 8"); }
+        if (own) { if (now == 34) server.execute(() -> eternia.race.Physiology.act(server.getPlayerList().getPlayer(mc.player.getUUID()), "breath")); }
+        else if (now >= 20) server.execute(() -> BreathTest.step(server.overworld()));
         if (now == 20 + 60) { rolling = false; take++; at = 0; eternia.vfx.ImpactClient.clock = System::nanoTime; }
     }
 

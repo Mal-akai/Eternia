@@ -268,8 +268,10 @@ public final class BreathDraw {
             if (s.over >= 0) return;
             double z = s.scale, kick = Math.max(0, 1 - t / 5);
             Vec3 c = s.mouth.add(dir.scale(.15 * z));
-            burst(c, (.95 + 1.5 * kick + .12 * Math.sin(t * 2)) * z, 12, 7);
-            ball(c, (.42 + .4 * kick) * z);
+            if (s.mouth.length() > 1.6) {                                         // a half-dragon looks past their own
+                burst(c, (.95 + 1.5 * kick + .12 * Math.sin(t * 2)) * z, 12, 7);
+                ball(c, (.42 + .4 * kick) * z);
+            }
             for (int i = 0; i < 2; i++) {                                         // shock rings thrown out as it lets go
                 double k = (t - i * 2.5) / 9; if (k <= 0 || k >= .8) continue;            // gone before it thins to a hair
                 double grow = 1 - Math.pow(1 - k, 2.5);
@@ -349,15 +351,16 @@ public final class BreathDraw {
             }
         }
 
-        /** A flat ring standing across the flow, with an ink edge on both sides. */
+        /** A ring standing across the flow, dished like a cone so it never vanishes edge-on, with an ink line on both sides. */
         void hoop(Vec3 c, Vec3 axis, double r, double wide, int color) {
             if (r <= wide || wide < .01) return;
             int n = 28;
             double line = .03 + wide * .22;
             for (int i = 0; i < n; i++) {
-                Vec3 a = around(i * 2 * Math.PI / n), b = around((i + 1) * 2 * Math.PI / n);
-                flat(c.add(a.scale(r - wide)), c.add(b.scale(r - wide)), c.add(b.scale(r)), c.add(a.scale(r)), color);
-                flat(back(c.add(a.scale(r - wide - line))), back(c.add(b.scale(r - wide - line))), back(c.add(b.scale(r + line))), back(c.add(a.scale(r + line))), st.ink);
+                Vec3 a = around(i * 2 * Math.PI / n), b = around((i + 1) * 2 * Math.PI / n), dish = axis.scale(-wide), rim = axis.scale(line);
+                flat(c.add(a.scale(r - wide)), c.add(b.scale(r - wide)), c.add(b.scale(r)).add(dish), c.add(a.scale(r)).add(dish), color);
+                flat(back(c.add(a.scale(r - wide - line)).add(rim)), back(c.add(b.scale(r - wide - line)).add(rim)),
+                    back(c.add(b.scale(r + line)).add(dish).subtract(rim)), back(c.add(a.scale(r + line)).add(dish).subtract(rim)), st.ink);
             }
         }
 

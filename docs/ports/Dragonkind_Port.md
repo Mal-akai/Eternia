@@ -30,7 +30,7 @@ Mana now pays for the greatsword casts (was magicule). EP appraisal → `Vitals.
 
 ## Set aside for now (code kept in history, nothing deleted silently)
 1. ~~Wing drawing on players and trail ribbons~~ **Done** (24 Dec 2026): `WingLayer` draws the `WingRig` mesh as a player render layer with `textures/entity/dragon_gear/{affinity}_rig.png`, and `WingEffects` draws the trails. `WingTail` adds each set's tail (`{affinity}_tail.png`). Players and mannequins get the full wings; armour stands and mobs keep the vanilla glider shape. Impact halos, ground cracks and Ascension visuals still wait.
-2. **Dragon breath beam visual** (old GeckoLib bone tracking). Breath damage still works.
+2. ~~Dragon breath beam visual~~ Done 25 Dec 2026, redrawn from scratch: `BreathView` and `eternia.vfx.BreathDraw`.
 3. **Egg tint colours** and the **dragon shield blocking pose**: now item-model data in 26.3.
 4. **Back slot for wings** (was Curios): wings go in the chest slot until native accessory slots exist.
 5. ~~Four flight mixins~~ No longer needed: `FlightBank` is done through NeoForge's render state event in `WingLayer`; the three glide hooks only served the back slot (item 4).

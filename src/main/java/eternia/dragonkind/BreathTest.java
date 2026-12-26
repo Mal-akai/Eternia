@@ -38,8 +38,13 @@ public final class BreathTest {
     private static net.minecraft.world.entity.LivingEntity victim, bystander;
     private static boolean testing, colored;
 
+    private static net.minecraft.server.level.ServerPlayer waiting;
+    private static int wait;
+    /** Runs it in two seconds, once the other tests have put the player back and the land there is loaded. */
+    public static void soon(net.minecraft.server.level.ServerPlayer player) { waiting = player; wait = 40; }
+
     /** Starts one: high above the player, a fire dragon breathes on one husk while another stands beside the cone. */
-    public static void begin(net.minecraft.server.level.ServerPlayer player) {
+    private static void begin(net.minecraft.server.level.ServerPlayer player) {
         var w = (ServerLevel) player.level();
         Vec3 at = new Vec3(player.getX(), Math.min(w.getMaxY() - 20, player.getY() + 60), player.getZ());
         int before = small(w, player);
@@ -64,6 +69,7 @@ public final class BreathTest {
 
     /** Called every server tick by the launch test. */
     public static void tick() {
+        if (waiting != null && --wait <= 0) { var p = waiting; waiting = null; begin(p); }
         if (!testing) return;
         var w = (ServerLevel) dragon.level();
         boolean early = time < 23 && !victim.isAlive();

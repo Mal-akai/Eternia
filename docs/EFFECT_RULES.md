@@ -69,3 +69,9 @@ The energy tiers do not have their own visuals yet.
 ## Enchantments
 
 Enchantments follow the same rules: each has one element, and takes its colours from it. The list is `eternia/registry/enchantment_visuals.json`, and `eternia.vfx.EnchantVisuals` and `EnchantHeld` draw it. An effect plays only when the enchantment really does something (Smite only on undead, Fire Protection only in fire). Element choices are provisional.
+
+## Dragon breath
+
+Breath follows the same rules. `eternia.vfx.BreathStyle` lists five tones for each element (ink line, deep, mid, bright, hot) and what its stream is made of; `tools/generate_breath_fx.py` paints the pictures from the same tones, so change both together. `eternia.vfx.BreathDraw` draws it and `eternia.dragonkind.BreathView` follows the dragons and runs the screen effects. Dragons' lightning is yellow (hot) and their fire orange.
+
+To film it, run the launch test with `-Deternia.smoke.breath=fire` (or `all`) in `JAVA_TOOL_OPTIONS`: see `eternia.dev.BreathShots`.
