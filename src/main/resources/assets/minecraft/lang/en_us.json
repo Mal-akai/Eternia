@@ -17,5 +17,8 @@
   "enchantment.minecraft.silk_touch": "Rune of Preservation",
   "enchantment.minecraft.feather_falling": "Rune of Feather",
   "enchantment.minecraft.fire_aspect": "Rune of Flame",
-  "enchantment.minecraft.looting": "Rune of Plunder"
+  "enchantment.minecraft.looting": "Rune of Plunder",
+  "entity.minecraft.villager": "Commoner",
+  "entity.minecraft.villager.none": "Commoner",
+  "entity.minecraft.villager.nitwit": "Peasant"
 }

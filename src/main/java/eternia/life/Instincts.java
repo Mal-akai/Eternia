@@ -40,7 +40,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * </ul>
  * Nothing scans the area every tick: a hungry predator looks for prey once every five seconds, and the rest wait for
  * something to happen to them. Creatures driven by Minecraft's newer "brain" system have no goals to add to: piglins
- * and hoglins have their own instincts in {@link Tribes}, the rest (villagers, goats, wardens) only grow.
+ * and hoglins have their own instincts in {@link Tribes}, villagers in {@link Folk}, the rest (goats, wardens) only grow.
  */
 public final class Instincts {
     private Instincts() {}
@@ -56,6 +56,10 @@ public final class Instincts {
         boolean set;
         Vec3 threat;
         long afraidUntil, nerveUntil;
+        /** Whom a villager who can fight is fighting. */
+        LivingEntity foe;
+        long angryUntil;
+        int blow;
     }
 
     static void register() {
@@ -71,6 +75,7 @@ public final class Instincts {
         if (e.isCanceled() || !(e.getLevel() instanceof ServerLevel) || !(e.getEntity() instanceof PathfinderMob m) || Growth.special(m)) return;
         var mind = m.getData(MIND);
         if (Tribes.has(m)) { mind.set = true; Tribes.joined((ServerLevel) e.getLevel(), m); return; }   // a brain, not goals
+        if (m instanceof net.minecraft.world.entity.npc.villager.Villager) { mind.set = true; return; }   // see Folk
         if (mind.set || m.goalSelector.getAvailableGoals().isEmpty()) return;
         mind.set = true;
         if (!m.typeHolder().is(MINDLESS)) m.goalSelector.addGoal(0, new Fear(m));
@@ -99,6 +104,7 @@ public final class Instincts {
         if (!(e.getSource().getEntity() instanceof LivingEntity foe) || foe == m || Growth.special(m)) return;
         long now = w.getGameTime();
         if (Tribes.has(m)) Tribes.hurt(w, m, foe);
+        else if (m instanceof net.minecraft.world.entity.npc.villager.Villager v) Folk.hurt(w, v, foe);
         else if (timid(m)) {
             if (survival(foe)) { var s = Growth.story(m); if (!s.unwritten()) m.setData(Growth.STORY, s.resenting(foe.getUUID(), now + GRUDGE)); }
             boolean calm = !afraid(m);

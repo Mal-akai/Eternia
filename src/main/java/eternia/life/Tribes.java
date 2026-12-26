@@ -51,7 +51,7 @@ final class Tribes {
             if (m instanceof Piglin p) appetite(w, p);
             remember(w, m);
         }
-        if (Instincts.afraid(m)) run(m);
+        if (Instincts.afraid(m)) run(m, FLEEING);
     }
 
     /** Hunting waits until a piglin is hungry; eating pork counts as a meal, without any Tao. */
@@ -127,13 +127,13 @@ final class Tribes {
     }
 
     /** Drops the fight and walks away from the threat; {@link Instincts} keeps it from picking a new fight meanwhile. */
-    private static void run(PathfinderMob m) {
+    static void run(PathfinderMob m, float speed) {
         var brain = m.getBrain();
         brain.eraseMemory(MemoryModuleType.ATTACK_TARGET);
         var going = brain.getMemory(MemoryModuleType.WALK_TARGET);
-        if (going.isPresent() && going.get().getSpeedModifier() == FLEEING) return;
+        if (going.isPresent() && going.get().getSpeedModifier() == speed) return;
         var threat = m.getData(Instincts.MIND).threat;
         var to = threat == null ? null : DefaultRandomPos.getPosAway(m, 16, 7, threat);
-        if (to != null) brain.setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(to, FLEEING, 0));
+        if (to != null) brain.setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(to, speed, 0));
     }
 }

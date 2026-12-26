@@ -62,6 +62,19 @@ public record CreatureSoul(UUID soulId, int capacity, int current, float potenti
         return new CreatureSoul(new UUID(r.nextLong(), r.nextLong()), capacity, current, (float) potential, origin, anomaly, false);
     }
 
+    /**
+     * People are born alike: nearly everyone holds what their kind holds. About one in 40 is gifted and one in 400 a
+     * born hero; {@link Folk} reads which from the potential.
+     */
+    public static final double GIFTED_CHANCE = 0.025, HERO_CHANCE = 0.0025, GIFTED_FROM = 2.5, HERO_FROM = 8;
+    public static CreatureSoul rollPerson(int prior, Origin origin, long seed) {
+        Random r = new Random(seed);
+        double luck = r.nextDouble();
+        double potential = luck < HERO_CHANCE ? 10 + r.nextDouble() * 10 : luck < HERO_CHANCE + GIFTED_CHANCE ? 3 + r.nextDouble() * 3 : 0.9 + r.nextDouble() * 0.2;
+        int capacity = (int) Math.max(1, Math.round(prior * potential));
+        return new CreatureSoul(new UUID(r.nextLong(), r.nextLong()), capacity, capacity, (float) potential, origin, potential >= HERO_FROM, false);
+    }
+
     /** Largest finite capacity we store; far below int overflow. Unbounded souls use the flag, never a sentinel. */
     public static final int MAX_FINITE = 1_000_000_000;
 

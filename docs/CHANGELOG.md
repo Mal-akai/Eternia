@@ -9,6 +9,16 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Villagers are the common people
+
+Author: Claude. Asked for by GOD/Noxys (26 Dec 2026). Numbers: `docs/CREATURE_LIVES.md`.
+
+- **Commoners:** nearly every villager has the body of an untrained player and half a new player's Tao, for life.
+- **Some are born for more:** 1 in 40 is gifted and 1 in 400 a hero. They grow, and they fight for their village.
+- **They talk:** hurt one and the rest run and know your name. They avoid you, and won't trade after a murder. Emeralds or a rescue mend it.
+- **Test:** `TaoTest` checks the odds; the server launch test checks stats, warnings, running, grudges, amends, rescues and a gifted villager winning a fight.
+- **Provisional:** every number and the names Commoner and Peasant.
+
 # Elves and halflings are born
 
 Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/EVOLUTIONS.md`.
