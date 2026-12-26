@@ -161,7 +161,7 @@ public final class MythicTest {
         check("a Mythic roll becomes the birth ability", () -> {
             grant(p, null);
             j.putBoolean("created", false); j.putString("package", "");
-            j.putString("offer", Distance.ID); j.putInt("offerRoll", j.getIntOr("creationRerolls", 0) + 1);
+            j.putString("offer", Distance.ID); j.putInt("offerRoll", j.getIntOr("creationRerolls", 0) + 1); j.putInt("leaning", 50);
             if (!eternia.creation.Creation.pending(p)) { WRONG.add("(creation was not pending)"); return false; }
             var offer = eternia.progress.Packages.offer(p);
             boolean shown = offer.rarity().equals("Mythic") && offer.preview().contains("Rank III");

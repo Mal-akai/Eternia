@@ -79,7 +79,7 @@ public final class Creation {
         var names = new ArrayList<String>(); var desc = new ArrayList<String>();
         var pk = eternia.progress.Packages.offer(p);
         if (pk != null) { names.add(pk.name() + "  •  " + pk.rarity()); desc.add(pk.preview()); }
-        PacketDistributor.sendToPlayer(p, new CreationOpen(names, desc, rerollsLeft(p)));
+        PacketDistributor.sendToPlayer(p, new CreationOpen(names, desc, rerollsLeft(p), eternia.race.Birth.offered(p)));
     }
 
     static int rerollsLeft(ServerPlayer p) { return Math.max(0, REROLLS - PlayerPoints.journal(p).getIntOr("creationRerolls", 0)); }
@@ -99,6 +99,7 @@ public final class Creation {
         var d = PlayerPoints.journal(p);
         d.putInt("creationRerolls", d.getIntOr("creationRerolls", 0) + 1);
         PlayerWord.reroll(p);
+        eternia.race.Birth.reroll(p);
         eternia.progress.Packages.offer(p);
         PlayerPoints.save(p);
         return true;
@@ -126,6 +127,8 @@ public final class Creation {
         if (pack.pack() != null) eternia.progress.Packages.choose(p, pack.pack());
         d.putBoolean("created", true);
         d.putString("race", kind.id());
+        String born = kind.id().equals("human") ? eternia.race.Birth.offered(p) : kind.id();
+        if (kind.id().equals("human")) eternia.race.Birth.give(p, born);
         d.putString("firstLesson", seal.answer().scroll());
         d.putInt("lessonMask", 0);
         d.putString("background", bg.id());
@@ -146,7 +149,7 @@ public final class Creation {
         if (WhiteRoom.in(p)) WhiteRoom.back(p);
         eternia.progress.Progress.sync(p);
         String power = pack.name() + " (starting with " + eternia.progress.Abilities.ALL.get(gift).name() + "; its other skills unlock as you use it)";
-        p.sendSystemMessage(Component.literal("SYSTEMUS • Your wishes are granted. " + kind.name() + ", " + bg.name() + ", and the gift of " + power + ".").withColor(0xffce71));
+        p.sendSystemMessage(Component.literal("SYSTEMUS • Your wishes are granted. " + (born.equals(kind.id()) ? kind.name() : eternia.race.Birth.title(born)) + ", " + bg.name() + ", and the gift of " + power + ".").withColor(0xffce71));
         p.sendSystemMessage(Component.literal("Use your scroll. Cast your gift, innate technique and scroll skill once each for a reward. " + seal.answer().lesson()).withColor(0xff8a9aa6));
         return true;
     }
@@ -156,7 +159,7 @@ public final class Creation {
         var d = PlayerPoints.journal(p);
         int before = d.getIntOr("lessonMask", 0);
         if (before == 7 || !d.getBooleanOr("created", false) || WhiteRoom.in(p)) return;
-        String race = eternia.race.Undeath.born(p);
+        String race = eternia.race.Undeath.kind(p);
         String reward = FirstBreath.reward(race);
         if (reward.isEmpty()) return;
         int after = FirstBreath.mark(before, race, d.getStringOr("gift", ""), d.getStringOr("firstLesson", ""), cast);

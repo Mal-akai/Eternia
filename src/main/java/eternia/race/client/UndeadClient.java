@@ -2,7 +2,7 @@ package eternia.race.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import eternia.race.Undeath;
-import eternia.race.UndeadLook;
+import eternia.race.RaceLook;
 import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.EntityModelSet;
@@ -113,8 +113,8 @@ public final class UndeadClient {
     @SubscribeEvent static void state(RegisterRenderStateModifiersEvent e) {
         e.registerAvatarEntityModifier(new AvatarRenderStateModifier() {
             @Override public <T extends Avatar & ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
-                var look = avatar.getExistingDataOrNull(UndeadLook.TYPE);
-                if (look == null || look.isEmpty() || state.isSpectator) return;
+                var look = avatar.getExistingDataOrNull(RaceLook.TYPE);
+                if (look == null || !Undeath.undead(look) || state.isSpectator) return;
                 state.setRenderData(LOOK, look);
                 if (look.equals(Undeath.SKELETON)) state.skin = new PlayerSkin(NOTHING, state.skin.cape(), state.skin.elytra(), state.skin.model(), state.skin.secure());
             }

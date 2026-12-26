@@ -45,22 +45,39 @@ Creepers don't join in, and nobody challenges something with more than twice its
 
 | From | To | When |
 |---|---|---|
-| Human | **Ghoul** | Killed by a zombie of any kind, a ghoul, or a ghoul player. A villager's odds: never on Easy, half the time on Normal, always on Hard |
+| Human, elf, halfling | **Ghoul** | Killed by a zombie of any kind, a ghoul, or a ghoul player. A villager's odds: never on Easy, half the time on Normal, always on Hard |
 | Ghoul | Skeleton | 3 Minecraft days of play (an hour) without meat or a kill; it is warned a day before |
 | Skeleton | Ghoul | 5 seconds after any Regeneration |
-| Ghoul | Human | A minute after eating a golden apple with Weakness |
-| Ghoul | Human | It has taken 1,000 Tao from its kills (or as much as it can hold, if that is more) and sleeps through a night |
+| Ghoul | What they were born as | A minute after eating a golden apple with Weakness |
+| Ghoul | What they were born as | It has taken 1,000 Tao from its kills (or as much as it can hold, if that is more) and sleeps through a night |
 
 - **Both:** the undead leave them alone until struck, bosses excepted. No drowning, poison or hunger sickness. Light hurts half as much again, and powers against the undead work on them.
 - **Ghoul:** bare claws deal 3 more damage and paralyse like the creature's. Only meat and fish feed it, and a kill gives 3 food.
 - **Skeleton:** never hungry and heals slowly, arrows deal a quarter more, 2 hearts fewer, burns in sunlight without a helmet.
 - **What stays:** abilities, skills, points and the Wish. Humankind's double mastery is lost until they are human again.
-- **Only humans turn.** Half-dragons and half-demons can't be infected.
+- **Only humankind turns.** Half-dragons and half-demons can't be infected.
 - **Look:** a ghoul keeps the player's own skin under dead flesh; a skeleton is bones (`tools/generate_undead_players.py`).
-- **Testing:** `/evolve <players> ghoul`, `skeleton` or `human`.
+- **Testing:** `/evolve <players> ghoul`, `skeleton`, `human`, `elf` or `halfling`.
+
+## Born different: elves and halflings
+
+"Humans born with absurd amounts of mana compared to physical points [...] they are an elf. [...] Halflings being the opposite" (GOD/Noxys). Code: `eternia.race.Birth`. Nobody picks them. Each soul rolls a d100 leaning: **1 to 12 is a halfling, 89 to 100 an elf** ("lets make it like 10-15"). The White Room shows the result under Humankind, and a reroll rolls it again. Existing characters stay human.
+
+| | Elf | Halfling |
+|---|---|---|
+| Mana | 4 times a human's, and 2% comes back every second | A twentieth of a human's |
+| Stamina | Half | Double |
+| Health | 2 hearts fewer | 3 hearts more |
+| Melee damage | 0.5 less | 2 more |
+| Training | Magika comes fast | Workouts give 5 points; the best human gets 3 |
+| Body | Long ears in the player's own skin colour | 70% height, 10% faster |
+
+Both are humankind: they keep the Wish and the double mastery. Mana and stamina follow the soul, so an elf who turns ghoul keeps an elf's mana, and is cured back into an elf.
 
 ## Decided, not built
 
+- **Elf to vampire:** after drinking a set amount of humankind's blood.
+- **Human to lizardfolk to dragon:** a human who eats enough dragon hearts, or one of a high tier, is slowly converted by the dragon's magic. The first sign is that their mana explodes and grows; it also gives them dragon magic.
 - **Other races** have evolutions too; Tensura's system is the reference.
 
 ## Open

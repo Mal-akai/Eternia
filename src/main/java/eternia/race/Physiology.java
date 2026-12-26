@@ -37,6 +37,7 @@ import java.util.List;
  * <li><b>Demon Physiology</b>: Energy Body (double mana that refills fast); <b>Mana Is Life</b> (at 0 mana you lose
  * health very fast, then die); Dematerialize (ghost form: physical damage passes through you, magic hits twice as hard,
  * and it drains mana); Mana Sense.</li>
+ * <li><b>Elves and halflings</b>: humans born all mana or all body ({@link Birth}).</li>
  * <li><b>Undead</b>: a human killed by a zombie rises as a ghoul, and may rot to a skeleton ({@link Undeath}).</li>
  * <li><b>Humankind</b>: double mastery ({@link eternia.progress.Mastery}) and the Wish's bonus skill ({@link Wish}).</li>
  * </ul>
@@ -50,7 +51,7 @@ public final class Physiology {
     public static final List<String> DEMON_SKILLS = List.of("demon_dematerialize", "demon_mana_sense");
 
     static final Identifier ARMOR = id("race_armor"), TOUGH = id("race_toughness"), HEALTH = id("race_health"), STRENGTH = id("race_strength"),
-        SIZE = id("race_size"), MANA = id("race_mana");
+        SIZE = id("race_size"), MANA = id("race_mana"), STAMINA = id("race_stamina"), SPEED = id("race_speed");
     static Identifier id(String s) { return Identifier.fromNamespaceAndPath("eternia", s); }
 
     public static void register() {
@@ -72,7 +73,7 @@ public final class Physiology {
         String r = race(p);
         List<String> skills = r.equals("dragon") ? DRAGON_SKILLS : r.equals("demon") ? DEMON_SKILLS : List.of();
         for (String s : skills) eternia.artisans.PlayerPoints.learn(p, s);
-        if (r.equals("human")) Wish.grant(p);
+        if (Birth.humankind(r)) Wish.grant(p);
     }
 
     // ---- passives -----------------------------------------------------------------------------------------------
@@ -83,18 +84,21 @@ public final class Physiology {
         if (p.tickCount % 40 == 0) passives(p, r);
         if (p.tickCount % 10 == 1) DragonLook.update(p, r.equals("dragon"));
         Undeath.tick(p, r);
+        if (r.equals(Birth.ELF)) Birth.elfTick(p);
         if (r.equals("demon")) demonTick(p, l);
         if (r.equals("dragon")) dragonTick(p, l);
     }
 
     static void passives(ServerPlayer p, String r) {
-        boolean dragon = r.equals("dragon"), demon = r.equals("demon");
+        boolean dragon = r.equals("dragon"), demon = r.equals("demon"), elf = r.equals(Birth.ELF), halfling = r.equals(Birth.HALFLING);
         mod(p, Attributes.ARMOR, ARMOR, dragon ? 4 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.ARMOR_TOUGHNESS, TOUGH, dragon ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.MAX_HEALTH, HEALTH, dragon ? 6 : r.equals(Undeath.SKELETON) ? -4 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, dragon ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.SCALE, SIZE, dragon ? .12 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        mod(p, eternia.power.Stats.MAX_MANA, MANA, demon ? 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(p, Attributes.MAX_HEALTH, HEALTH, dragon ? 6 : r.equals(Undeath.SKELETON) || elf ? -4 : halfling ? 6 : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, dragon ? 1 : halfling ? 2 : elf ? -.5 : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.SCALE, SIZE, dragon ? .12 : halfling ? -.3 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(p, eternia.power.Stats.MAX_MANA, MANA, demon ? 1 : elf || halfling ? Birth.mana(r) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(p, eternia.power.Stats.MAX_STAMINA, STAMINA, elf || halfling ? Birth.stamina(r) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(p, Attributes.MOVEMENT_SPEED, SPEED, halfling ? .1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         if (dragon && d(p).getBooleanOr("eternia_dragon_eye", false)) p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false));
     }
 
