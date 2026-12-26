@@ -11,6 +11,14 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): "i want to feel like im in
 - **Only looks change:** damage, reach, timing and what it does to blocks are the same.
 - **Test:** the launch test has a dragon breathe on a husk, checks that it hurts only at the right moment and only inside the cone, and that the stream was drawn.
 - **Not looked at yet:** a real fight with a moving dragon, the sweeping breath, the largest and smallest dragons, several dragons breathing at once, and shader packs.
+# Ice, earth, air and darkness Dragonkind sets redrawn
+
+Author: Claude. Ice was liked by GOD/Noxys (25 Dec 2026); earth, air and darkness are waiting for their look.
+
+- **All nine weapons and three armour weights of each element** in the new style, so every Dragonkind set now has it.
+- **Each element has its own helmets:** ice a crown and a ridge of ice, earth antlers and ram's horns, air swept feathers, darkness four horns and a broken crown of bone.
+- **Colours follow the redesigned dragons:** mossy bark for earth, teal and pearl for air, violet, black and old bone for darkness.
+- **Two-handed holds** for every scythe, greatsword and spear.
 
 # Dragon bodies: four builds, and a home for every element
 

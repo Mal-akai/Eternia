@@ -23,21 +23,32 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 /**
- * The bone that stands out of worn dragon-scale armour: spikes on a chestplate's shoulders, horns or a sun halo on a helmet. It is
+ * The bone that stands out of worn dragon-scale armour: spikes on a chestplate's shoulders, and horns, antlers, feathers, a sun halo or a crown of ice on a helmet. It is
  * drawn together with the ordinary armour model, from the strip of the armour sheet that no vanilla part uses
  * (x 56-63, y 16-25), and follows the wearer's own pose, so it works on players, armour stands and mobs alike.
  * The colours of that strip come from tools/dragon_armor_art.py.
  */
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
 public final class BoneSpikes extends Model<HumanoidRenderState> {
-    /** Elements drawn in the layered style so far; the rest keep the plain armour model. Matches tools/dragon_themes.py. */
-    static final List<String> ELEMENTS = List.of("inferno", "light");
+    /** Every element that has armour. Matches tools/dragon_themes.py. */
+    static final List<String> ELEMENTS = List.of("inferno", "light", "glacial", "earth", "tempest", "withered");
 
     @SubscribeEvent public static void register(RegisterClientExtensionsEvent event) {
         for (String element : ELEMENTS) {
             event.registerItem(new Extension(BoneSpikes::shoulders), BuiltInRegistries.ITEM.getValue(Kit.key(element + "_chestplate")));
-            event.registerItem(new Extension(element.equals("light") ? BoneSpikes::halo : BoneSpikes::horns), BuiltInRegistries.ITEM.getValue(Kit.key(element + "_helmet")));
+            event.registerItem(new Extension(helmet(element)), BuiltInRegistries.ITEM.getValue(Kit.key(element + "_helmet")));
         }
+    }
+
+    private static Supplier<LayerDefinition> helmet(String element) {
+        return switch (element) {
+            case "light" -> BoneSpikes::halo;
+            case "glacial" -> BoneSpikes::crown;
+            case "earth" -> BoneSpikes::antlers;
+            case "tempest" -> BoneSpikes::feathers;
+            case "withered" -> BoneSpikes::fourHorns;
+            default -> BoneSpikes::horns;
+        };
     }
 
     private static final class Extension implements IClientItemExtensions {
@@ -83,6 +94,66 @@ public final class BoneSpikes extends Model<HumanoidRenderState> {
             var piece = CubeListBuilder.create().texOffs(56, 18).addBox(-1.5f, -7.6f, -.5f, 3, 1, 1, new CubeDeformation(.35f, .1f, 0));
             if (i % 2 == 0) piece.texOffs(56, 22).addBox(-.5f, -10.6f, -.5f, 1, 3, 1);
             head.addOrReplaceChild("piece" + (i + 4), piece, PartPose.offsetAndRotation(0, -5.5f, 5.8f, 0, 0, turn));
+        }
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    /** Seven ice shards round the front and sides of the head, tallest over the brow. */
+    private static LayerDefinition crown() {
+        var mesh = new MeshDefinition();
+        var head = mesh.getRoot().addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
+        for (int i = -3; i <= 3; i++) {
+            float round = (float) Math.toRadians(i * 38), grow = i == 0 ? .3f : Math.abs(i) == 2 ? 0 : -.35f;
+            var turn = head.addOrReplaceChild("turn" + (i + 3), CubeListBuilder.create(), PartPose.offsetAndRotation(0, -7.4f, 0, 0, round, 0));
+            turn.addOrReplaceChild("shard", CubeListBuilder.create()
+                .texOffs(56, 16).addBox(-1, -3, -1, 2, 4, 2, new CubeDeformation(grow - .1f))
+                .texOffs(56, 22).addBox(-.5f, -5.6f - grow, -.5f, 1, 3, 1, new CubeDeformation(grow * .5f)), PartPose.offsetAndRotation(0, 0, -5.1f, .3f, 0, 0));
+        }
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    private static CubeListBuilder thick(float grow) { return CubeListBuilder.create().texOffs(56, 16).addBox(-1, -3, -1, 2, 4, 2, new CubeDeformation(grow)); }
+    private static CubeListBuilder thin() { return CubeListBuilder.create().texOffs(56, 22).addBox(-.5f, -3, -.5f, 1, 3, 1); }
+
+    /** A stag's antlers: a bent beam on each side with one tine forward and two outward. */
+    private static LayerDefinition antlers() {
+        var mesh = new MeshDefinition();
+        var head = mesh.getRoot().addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
+        for (int side = -1; side <= 1; side += 2) {
+            var beam = head.addOrReplaceChild(side < 0 ? "right" : "left", thick(-.1f), PartPose.offsetAndRotation(side * 3.6f, -8.6f, -1, -.2f, 0, side * .95f));
+            beam.addOrReplaceChild("brow", thin(), PartPose.offsetAndRotation(0, -1, -.8f, 1.1f, 0, 0));
+            var middle = beam.addOrReplaceChild("middle", thick(-.3f), PartPose.offsetAndRotation(0, -2.9f, 0, 0, 0, side * -.75f));
+            middle.addOrReplaceChild("low", thin(), PartPose.offsetAndRotation(side * .4f, -.6f, 0, .1f, 0, side * 1.05f));
+            var top = middle.addOrReplaceChild("top", thin(), PartPose.offsetAndRotation(0, -2.5f, 0, -.1f, 0, side * -.35f));
+            top.addOrReplaceChild("high", thin(), PartPose.offsetAndRotation(0, -.4f, 0, 0, 0, side * .95f));
+        }
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    /** Three feathers on each temple, swept back and fanned upwards. */
+    private static LayerDefinition feathers() {
+        var mesh = new MeshDefinition();
+        var head = mesh.getRoot().addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
+        for (int side = -1; side <= 1; side += 2)
+            for (int i = 0; i < 3; i++)
+                head.addOrReplaceChild((side < 0 ? "right" : "left") + i, CubeListBuilder.create()
+                    .texOffs(56, 16).addBox(-1, -3, -1, 2, 4, 2, new CubeDeformation(-.65f, .3f + i * .4f, .1f))
+                    .texOffs(56, 22).addBox(-.5f, -6 - i * .8f, -.5f, 1, 3, 1, new CubeDeformation(-.2f, .2f, .2f)),
+                    PartPose.offsetAndRotation(side * 5.3f, -5 - i * 1.1f, -2 + i * .5f, -1.65f + i * .42f, 0, side * .3f));
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    /** Two long horns swept back over the head and two short ones curving forward from the jaw. */
+    private static LayerDefinition fourHorns() {
+        var mesh = new MeshDefinition();
+        var head = mesh.getRoot().addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
+        for (int side = -1; side <= 1; side += 2) {
+            String name = side < 0 ? "right" : "left";
+            var high = head.addOrReplaceChild(name, thick(.1f), PartPose.offsetAndRotation(side * 3.2f, -8.6f, -2.5f, -.35f, 0, side * .5f));
+            var bend = high.addOrReplaceChild("bend", thick(-.15f), PartPose.offsetAndRotation(0, -2.9f, 0, -.55f, 0, 0));
+            bend.addOrReplaceChild("tip", thin(), PartPose.offsetAndRotation(0, -2.7f, 0, .45f, 0, side * -.15f));
+            var low = head.addOrReplaceChild(name + "_jaw", thick(-.3f), PartPose.offsetAndRotation(side * 5, -2.6f, 0, 0, 0, side * 1.9f));
+            low.addOrReplaceChild("tip", thin(), PartPose.offsetAndRotation(0, -2.4f, 0, 1.1f, 0, side * -.3f));
         }
         return LayerDefinition.create(mesh, 64, 32);
     }
