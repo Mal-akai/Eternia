@@ -34,6 +34,12 @@ Author: Claude. Asked for by GOD/Noxys (26 Dec 2026) and approved the same day.
 - **Eggs of all twelve elements** match the dragons that hatch from them. A placed nest egg is now a 3D egg in a nest of its home, instead of the black vanilla dragon egg, and the marks on ten of them shine at night.
 - **Unchanged:** stats, recipes, hatching and the size you bump into.
 
+# Dragon parts redrawn
+
+Author: Claude. Finishes the redraw asked for by GOD/Noxys (26 Dec 2026), who picked the plucked eyeballs.
+
+- **Scales, claws, eyes, hearts and blood of all twelve elements** carry the colours and markings of their dragon: cracked rock for fire, mossy bark for earth, and so on. Only the icons change.
+
 # Creatures that live, grow and think
 
 Author: Claude. Chosen by GOD/Noxys (26 Dec 2026). Rules and numbers: `docs/CREATURE_LIVES.md`.
