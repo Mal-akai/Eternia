@@ -60,6 +60,19 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): "i want to feel like im in
 - **Test:** the launch test has a dragon breathe on a husk, checks that it hurts only at the right moment and only inside the cone, and that the stream was drawn.
 - **Not looked at yet:** a real fight with a moving dragon, the sweeping breath, the largest and smallest dragons, several dragons breathing at once, and shader packs.
 
+# Tornadoes and magical skies
+
+More hidden sights for skills shot steeply into open sky. Nothing in the game explains them; players find them.
+
+- **Tornado:** a wind skill into a thunderstorm, or after a fire skill into damp air. It wanders off the way you looked for about 25 seconds, spins monsters into the air and deals 2 damage a second. It never breaks a block, and leaves you, your allies, animals, villagers and anything under a roof alone. Other players are only taken where you may fight them. One tornado per player and three per server.
+- **Dust devil:** a wind skill after a fire skill into dry air. Harmless.
+- **Blowing rain away:** a wind skill into plain rain opens a hole in the clouds.
+- **Rainbow:** appears by itself opposite a low sun, when sunlight meets falling water (a drizzle you made, or a storm you burned a hole in).
+- **Northern lights:** a light or lightning skill into a clear, cold night.
+- **Shooting stars:** a darkness, space or gravity skill into a clear night.
+
+The sights in the sky are a few flat shapes with no particles, and the Particles setting on Minimal hides them. The tornado always shows, because it can hurt. `/skillweather clear` ends all of them and `/skillweather off` keeps them away.
+
 # Hidden science in the sky
 
 Author: Claude, from GOD/Noxys's idea (26 Dec): "shooting water into the sky should make it snow  shooting fire in the sky should clear the clouds or make it rain ... these little things that show science is still a thing in this world makes the elements feel more real".

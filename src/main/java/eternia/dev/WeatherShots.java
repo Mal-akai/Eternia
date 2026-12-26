@@ -23,6 +23,8 @@ final class WeatherShots {
     private static final int SECOND = 20;
     /** =sky films skills shot into the sky instead. */
     private static final boolean SKY = System.getProperty("eternia.smoke.weather", "").equals("sky");
+    /** =show films the whirlwinds and sky sights. */
+    private static final boolean SHOW = System.getProperty("eternia.smoke.weather", "").equals("show");
     private static int ticks, t, frames;
     private static long since;
 
@@ -77,6 +79,37 @@ final class WeatherShots {
         server.execute(() -> { var p = server.getPlayerList().getPlayer(id); p.setXRot(-50);
             Smoke.LOG.info("Eternia smoke: up {} {}", skill, eternia.progress.Abilities.ALL.get(skill).cast().apply(p)); });
     }
+    private static void show(Minecraft mc) {
+        if (t >= 29 * SECOND && t < 45 * SECOND && t % 2 == 0) Screenshot.grab(mc.gameDirectory, String.format("weather-tornado-%03d.png", t / 2 - 29 * SECOND / 2 + 1), mc.gameRenderer.mainRenderTarget(), 1, m -> {});
+        switch (t++) {
+            case 0 -> {
+                mc.gui.setScreen(null); mc.getWindow().setWindowed(1280, 720);
+                for (String c : new String[]{"gamemode creative", "weather clear", "season set spring", "time set 1200", "gamerule advance_time false", "gamerule advance_weather false", "gamerule spawn_mobs false", "effect clear @s", "kill @e[type=!player]"}) op(c);
+                valley(mc);
+            }
+            case 14 * SECOND -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); op("kill @e[type=!player]"); mc.gui.hud.getChat().clearMessages(true); rate(mc, ""); }
+            case 16 * SECOND -> { rate(mc, "nothing"); up(mc, "spell_water_jet"); }
+            case 17 * SECOND -> { op("tp @s ~ ~4 ~ 90 -8"); mc.player.getAbilities().flying = true; mc.player.onUpdateAbilities(); }
+            case 20 * SECOND -> { shot(mc, "show-rainbow"); rate(mc, ""); }
+            case 22 * SECOND -> { rate(mc, "rainbow"); op("skillweather clear"); op("weather thunder"); }
+            case 27 * SECOND -> rate(mc, "");
+            case 30 * SECOND -> { rate(mc, "thunderstorm alone"); up(mc, "spell_wind_cutter"); op("execute positioned ~ ~ ~14 run summon minecraft:husk ~-3 ~3 ~ {Silent:1b}"); op("execute positioned ~ ~ ~14 run summon minecraft:husk ~3 ~3 ~2 {Silent:1b}"); }
+            case 31 * SECOND -> { op("tp @s ~ ~2 ~-8 0 -4"); mc.player.getAbilities().flying = true; mc.player.onUpdateAbilities(); }
+            case 38 * SECOND -> { shot(mc, "show-tornado"); rate(mc, ""); }
+            case 44 * SECOND -> rate(mc, "tornado in a storm");
+            case 45 * SECOND -> { op("skillweather clear"); op("weather clear"); var server = mc.getSingleplayerServer(); server.execute(() -> { var p = server.getPlayerList().getPlayers().getFirst(); eternia.world.Twister.start(p, p.position().add(0, 0, 14), true); }); }
+            case 48 * SECOND -> shot(mc, "show-dust");
+            case 48 * SECOND + 1 -> { op("skillweather clear"); op("season set winter"); op("time set 18000"); }
+            case 52 * SECOND -> up(mc, "spell_lightning_bolt");
+            case 53 * SECOND -> op("tp @s ~ ~ ~ 180 -30");
+            case 55 * SECOND -> { shot(mc, "show-aurora"); rate(mc, ""); }
+            case 58 * SECOND -> { rate(mc, "northern lights"); op("skillweather clear"); up(mc, "spell_shadow_bind"); }
+            case 59 * SECOND -> op("tp @s ~ ~ ~ 90 -38");
+            case 63 * SECOND, 63 * SECOND + 4, 63 * SECOND + 8, 63 * SECOND + 12, 63 * SECOND + 16, 64 * SECOND, 64 * SECOND + 4, 64 * SECOND + 8 -> { shot(mc, "stars-" + t); int n = 0; for (var e : mc.level.entitiesForRendering()) if (e instanceof eternia.vfx.SpellFx) n++; Smoke.LOG.info("Eternia smoke: sights here {}", n); }
+            case 65 * SECOND -> { op("season set spring"); Smoke.LOG.info("Eternia UI step done"); mc.stop(); }
+            default -> {}
+        }
+    }
     private static void sky(Minecraft mc) {
         if (t >= 20 * SECOND && t < 32 * SECOND && t % 2 == 0) Screenshot.grab(mc.gameDirectory, String.format("weather-sky-%03d.png", t / 2 - 10 * SECOND + 1), mc.gameRenderer.mainRenderTarget(), 1, m -> {});
         switch (t++) {
@@ -107,6 +140,7 @@ final class WeatherShots {
         int from = 100 * SECOND;
         if (!SKY && t > from && t <= from + 24 * SECOND && t % 2 == 0) Screenshot.grab(mc.gameDirectory, String.format("weather-clip-%03d.png", (t - from) / 2), mc.gameRenderer.mainRenderTarget(), 1, m -> {});
         if (SKY) { sky(mc); return; }
+        if (SHOW) { show(mc); return; }
         switch (t++) {
             case 0 -> {
                 mc.gui.setScreen(null); mc.getWindow().setWindowed(1280, 720);
