@@ -18,11 +18,13 @@ import java.util.Optional;
  * @param days     for {@link When#STARVED}: days without a meal
  * @param meals    for {@link When#FED}: kills eaten since it last had new flesh
  * @param tao      for {@link When#ABSORBED}: the least Tao it must take from its kills
+ * @param hearts   for {@link When#HEARTS}: the dragon hearts that carry the change this far
+ * @param drinks   for {@link When#BLOOD}: how often it must drink from humankind
  * @param effect   for {@link When#EFFECT}: the potion effect that starts it
  * @param seconds  how long the change takes once it has started
  */
-public record Step(String from, String to, String personTo, When when, double days, int meals, int tao, String effect, int seconds) {
-    public enum When { DEATH, FED, STARVED, EFFECT, INFECTED, ABSORBED, CURED }
+public record Step(String from, String to, String personTo, When when, double days, int meals, int tao, int hearts, int drinks, String effect, int seconds) {
+    public enum When { DEATH, FED, STARVED, EFFECT, INFECTED, ABSORBED, CURED, HEARTS, BLOOD }
     public static final String RACE = "race:";
 
     public static final List<Step> ALL = load();
@@ -45,7 +47,8 @@ public record Step(String from, String to, String personTo, When when, double da
                 String to = o.get("to").getAsString();
                 out.add(new Step(o.get("from").getAsString(), to, o.has("personTo") ? o.get("personTo").getAsString() : to,
                     When.valueOf(o.get("when").getAsString().toUpperCase(java.util.Locale.ROOT)),
-                    o.has("days") ? o.get("days").getAsDouble() : 0, o.has("meals") ? o.get("meals").getAsInt() : 0, o.has("tao") ? o.get("tao").getAsInt() : 0, o.has("effect") ? o.get("effect").getAsString() : "",
+                    o.has("days") ? o.get("days").getAsDouble() : 0, o.has("meals") ? o.get("meals").getAsInt() : 0, o.has("tao") ? o.get("tao").getAsInt() : 0, o.has("hearts") ? o.get("hearts").getAsInt() : 0,
+                    o.has("drinks") ? o.get("drinks").getAsInt() : 0, o.has("effect") ? o.get("effect").getAsString() : "",
                     o.has("seconds") ? o.get("seconds").getAsInt() : 0));
             }
             return List.copyOf(out);

@@ -2,6 +2,7 @@ package eternia.race;
 
 import eternia.artisans.PlayerPoints;
 import eternia.evolution.Step;
+import eternia.text.Emphasis;
 import eternia.life.LifeStory;
 import eternia.power.Element;
 import eternia.power.Hit;
@@ -87,7 +88,7 @@ public final class Undeath {
     /** Undead creatures, and players who have turned. */
     public static boolean is(LivingEntity e) { return e.typeHolder().is(EntityTypeTags.UNDEAD) || e instanceof ServerPlayer p && undead(Physiology.race(p)); }
     /** The kind a player was born to: only humankind turns. */
-    public static String kind(ServerPlayer p) { String r = Physiology.race(p); return undead(r) || Birth.humankind(r) ? HUMAN : r; }
+    public static String kind(ServerPlayer p) { return undead(Physiology.race(p)) || Birth.born(p) ? HUMAN : Physiology.race(p); }
 
     private static CompoundTag state(ServerPlayer p) {
         var all = p.getPersistentData();
@@ -98,7 +99,7 @@ public final class Undeath {
         return mine;
     }
 
-    private static void tell(ServerPlayer p, String text) { p.sendSystemMessage(Component.literal(text).withStyle(ChatFormatting.DARK_GREEN)); }
+    private static void tell(ServerPlayer p, String text) { p.sendSystemMessage(Emphasis.CHAT.of(text).withStyle(ChatFormatting.DARK_GREEN)); }
 
     // ---- turning -----------------------------------------------------------------------------------------------
 
@@ -146,14 +147,14 @@ public final class Undeath {
         l.playSound(null, p.blockPosition(), living ? SoundEvents.ZOMBIE_VILLAGER_CONVERTED : race.equals(GHOUL) ? SoundEvents.HUSK_CONVERTED_TO_ZOMBIE : SoundEvents.SKELETON_AMBIENT, SoundSource.PLAYERS, 1, .8f);
         switch (race) {
             case GHOUL -> {
-                tell(p, was.equals(SKELETON) ? "Flesh closes over your bones. You are a ghoul again." : "The infection took you. You rise as a ghoul.");
-                p.sendSystemMessage(Component.literal("The undead leave you be, and your bare claws paralyse. Only meat and kills feed you; go " + (int) days() + " days without and you rot to bone. To be human again: Weakness and a golden apple, or take " + needed(p) + " Tao from your kills and sleep.").withStyle(ChatFormatting.GRAY));
+                tell(p, was.equals(SKELETON) ? "Flesh closes over your bones. You are a **ghoul** again." : "The infection took you. You rise as a **ghoul**.");
+                p.sendSystemMessage(Emphasis.CHAT.of("{+Undead leave you alone}, and your bare claws {+paralyse}.\n{-Only meat and kills feed you.} " + (int) days() + " days without and you rot to bone.\n**Human again:** Weakness and a **golden apple**, or take " + needed(p) + " Tao from your kills and **sleep**.").withStyle(ChatFormatting.GRAY));
             }
             case SKELETON -> {
-                tell(p, "The last of your flesh falls away. You are a skeleton.");
-                p.sendSystemMessage(Component.literal("You never hunger and your arrows hit harder, but you are frail and sunlight burns you without a helmet. Any Regeneration brings your flesh back.").withStyle(ChatFormatting.GRAY));
+                tell(p, "The last of your flesh falls away. You are a **skeleton**.");
+                p.sendSystemMessage(Emphasis.CHAT.of("{+You never hunger}, and your {+arrows hit harder}.\n{-You are frail, and sunlight burns you} without a **helmet**.\n**Flesh again:** any **Regeneration**.").withStyle(ChatFormatting.GRAY));
             }
-            default -> p.sendSystemMessage(Component.literal(undead(was) ? "Your heart beats. You are " + Birth.name(race) + " again." : "You are " + Birth.name(race) + ".").withStyle(ChatFormatting.GOLD));
+            default -> p.sendSystemMessage(Emphasis.CHAT.of(undead(was) ? "Your heart beats. You are **" + Birth.name(race) + "** again." : "You are **" + Birth.name(race) + "**.").withStyle(ChatFormatting.GOLD));
         }
     }
 
@@ -162,16 +163,17 @@ public final class Undeath {
     private static double days() { return Step.race(GHOUL, Step.When.STARVED).orElseThrow().days(); }
     private static void fed(ServerPlayer p) { state(p).putInt(HUNGRY, 0); }
 
-    private static void remember(ServerPlayer p) {
-        if (!Physiology.race(p).equals(GHOUL)) return;
+    static void remember(ServerPlayer p) {
+        if (!Physiology.race(p).equals(GHOUL) && !Physiology.race(p).equals(Vampire.VAMPIRE)) return;
         p.getPersistentData().putInt(FOOD, p.getFoodData().getFoodLevel());
         p.getPersistentData().putFloat(SATURATION, p.getFoodData().getSaturationLevel());
     }
 
-    private static void ate(ServerPlayer p, net.minecraft.world.item.ItemStack what) {
-        if (!Physiology.race(p).equals(GHOUL)) return;
-        if (what.is(FLESH)) { fed(p); return; }
-        if (what.is(Items.GOLDEN_APPLE) && p.hasEffect(MobEffects.WEAKNESS)) {
+    static void ate(ServerPlayer p, net.minecraft.world.item.ItemStack what) {
+        boolean ghoul = Physiology.race(p).equals(GHOUL);
+        if (!ghoul && !Physiology.race(p).equals(Vampire.VAMPIRE)) return;
+        if (ghoul && (what.is(FLESH) || eternia.dragonkind.DragonHeart.of(what) != null)) { fed(p); return; }
+        if (ghoul && what.is(Items.GOLDEN_APPLE) && p.hasEffect(MobEffects.WEAKNESS)) {
             Step.race(GHOUL, Step.When.CURED).ifPresent(s -> { begin(p, s); tell(p, "Something in your chest stirs. Hold on."); });
             return;
         }
@@ -179,7 +181,7 @@ public final class Undeath {
         if (what.has(net.minecraft.core.component.DataComponents.FOOD) && p.getPersistentData().contains(FOOD)) {
             p.getFoodData().setFoodLevel(p.getPersistentData().getIntOr(FOOD, 0));
             p.getFoodData().setSaturation(p.getPersistentData().getFloatOr(SATURATION, 0));
-            p.sendSystemMessage(Component.literal("It turns to ash in your mouth. You need flesh.").withStyle(ChatFormatting.DARK_GREEN), true);
+            p.sendSystemMessage(Emphasis.CHAT.of("It turns to ash in your mouth. {-You need " + (ghoul ? "meat" : "blood") + ".}").withStyle(ChatFormatting.DARK_GREEN), true);
         }
     }
 
@@ -206,7 +208,7 @@ public final class Undeath {
         if (tao <= 0 || !Physiology.race(p).equals(GHOUL)) return;
         boolean before = ready(p);
         state(p).putInt(TAO, (int) Math.min(1_000_000L, state(p).getIntOr(TAO, 0) + (long) tao));
-        if (!before && ready(p)) tell(p, "You have taken enough life to live again. Sleep, and you will wake human.");
+        if (!before && ready(p)) tell(p, "You have taken enough life to live again. **Sleep**, and you will {+wake human}.");
     }
 
     // ---- living as one -----------------------------------------------------------------------------------------
@@ -232,11 +234,11 @@ public final class Undeath {
         int was = s.getIntOr(HUNGRY, 0), is = was + 20, end = (int) (days() * LifeStory.DAY), warn = end - (int) LifeStory.DAY;
         s.putInt(HUNGRY, is);
         if (is >= end) Step.race(race, Step.When.STARVED).ifPresent(step -> become(p, step.toRace()));
-        else if (was < warn && is >= warn) tell(p, "Your flesh is coming loose. Eat meat or hunt within a day, or you will be bone.");
+        else if (was < warn && is >= warn) tell(p, "Your flesh is coming loose. {-Eat meat or hunt within a day}, or you will be bone.");
     }
 
     /** Burns like a skeleton: under open sky by day, unless something covers its head. */
-    private static void sun(ServerPlayer p) {
+    static void sun(ServerPlayer p) {
         var l = p.level();
         if (!l.environmentAttributes().getValue(EnvironmentAttributes.MONSTERS_BURN, p.position())) return;
         float light = p.getLightLevelDependentMagicValue();
@@ -265,6 +267,6 @@ public final class Undeath {
         var s = e.getSource();
         if (clawing(s) != null) e.setAmount(e.getAmount() + CLAWS);
         if (s.getEntity() instanceof ServerPlayer p && s.getDirectEntity() instanceof net.minecraft.world.entity.projectile.arrow.AbstractArrow && Physiology.race(p).equals(SKELETON)) e.setAmount(e.getAmount() * BOW);
-        if (e.getEntity() instanceof ServerPlayer p && undead(Physiology.race(p)) && Hit.of(s).element() == Element.LIGHT) e.setAmount(e.getAmount() * LIGHT);
+        if (e.getEntity() instanceof ServerPlayer p && (undead(Physiology.race(p)) || Physiology.race(p).equals(Vampire.VAMPIRE)) && Hit.of(s).element() == Element.LIGHT) e.setAmount(e.getAmount() * LIGHT);
     }
 }

@@ -17,6 +17,7 @@ public final class ArmoryTooltip {
     @SubscribeEvent public static void tooltip(ItemTooltipEvent event) {
         var stack=event.getItemStack();var item=stack.getItem();var key=BuiltInRegistries.ITEM.getKey(item);
         if(!key.getNamespace().equals(Dragonkind.ID))return;
+        DragonHeart.describe(stack,event.getToolTip());
         String[] parts=key.getPath().split("_",2);
         if(parts.length!=2||!Profiles.LEGACY.contains(parts[0])||parts[1].endsWith("egg"))return;
         String s=parts[0],kind=parts[1];int c=color(s);
