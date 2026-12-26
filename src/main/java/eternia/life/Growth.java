@@ -175,6 +175,7 @@ public final class Growth {
         settle(hunter);
         long now = w.getGameTime();
         int got;
+        Tribes.feast(w, hunter, prey);
         if (prey instanceof ServerPlayer p) {
             got = (int) (Souls.of(p).capacity() * PLAYER_MEAL);
             if (hunter instanceof Enemy) p.sendSystemMessage(Component.empty().append(hunter.getDisplayName()).append(" grows stronger from your death.").withColor(0xff4cbcb0));
