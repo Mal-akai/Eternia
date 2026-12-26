@@ -1,0 +1,41 @@
+# Creature lives: growth and instincts
+
+Chosen by GOD/Noxys (26 Dec 2026): every creature's soul is tracked and grows by itself "from hunting or living", and creatures should "feel more like real creatures rather then mindless mobs". Code: `eternia.life.LifeStory` (rules), `Growth`, `Instincts`. **All numbers are provisional.**
+
+## Growth
+
+| Source | Rule |
+|---|---|
+| Living | +25% of birth Tao × √days lived: 1.25× after 1 Minecraft day, 2× after 16, 3× after 64. Counts while the area is unloaded. |
+| Eating | A creature that kills another takes 35% of its Tao and grows by that much. Dragons take 85%. |
+| Killing a player | It grows by 15% of the player's maximum Tao. The player loses nothing extra. |
+| Cap | Animals 3× birth Tao, monsters 5×, dragons none. |
+| The young | Hold 30% until grown. |
+| Spawner and command creatures | Never grow from living, only from eating. |
+| Golems | Never eat. |
+
+- **Body:** for every +100% Tao, +50% health, +25% damage and +8% size (at most +20%). Dragons, mythical beasts, mimics and anything with 300 or more base health keep their own bodies.
+- **Pets** grow too.
+- **Lost Tao** comes back at half its capacity per day.
+- **Staying in the world:** monsters at 1.5× or more, or that have killed a player, don't despawn. At most 16 per dimension; Peaceful still clears them.
+- **Soul Sight** also tells you if a creature is young, old, a practised hunter, or has killed a player.
+
+## Instincts
+
+- **Hunger:** predators hunt about once a day, only prey no tougher than about one and a half times themselves, never pets, leashed or named animals. Full predators ignore prey.
+- **Herds:** hurt one and those of its kind within 10 blocks scatter. Prey runs when it is hunted.
+- **Memory:** an animal you hurt avoids you for two days, unless you sneak, hold its food or feed it.
+- **Fear of death:** a monster with a mind, under 30% health and losing, runs once for 6 seconds and calls its kind. Undead, slimes, constructs and creepers never do.
+- **Seasoned undead** walk out of the sun.
+
+Who is a predator, prey, mindless or never eats is set by the entity type tags `eternia:predators`, `prey`, `mindless` and `never_eats`, so it can be changed without code.
+
+## Cost
+
+Everything is saved on the creature itself. Numbers are worked out when it loads, when it eats, and once a minute. On the development machine one update took about 0.0024 ms, and 300 mixed creatures took 3.4 to 3.9 ms per tick with the system and 3.7 to 3.9 ms without it: no measurable difference.
+
+## Not done
+
+- Creatures run by Minecraft's "brain" system (villagers, piglins, hoglins, goats, wardens) grow but have no new instincts.
+- Hunts that would have happened in an unloaded area are not simulated; only the time lived counts.
+- Demonkind have no cap in the lore, but no such creature exists in the mod yet.

@@ -1,0 +1,129 @@
+{
+  "values": [
+    "#minecraft:undead",
+    {
+      "id": "minecraft:creeper",
+      "required": false
+    },
+    {
+      "id": "minecraft:slime",
+      "required": false
+    },
+    {
+      "id": "minecraft:magma_cube",
+      "required": false
+    },
+    {
+      "id": "minecraft:silverfish",
+      "required": false
+    },
+    {
+      "id": "minecraft:endermite",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_golem",
+      "required": false
+    },
+    {
+      "id": "minecraft:snow_golem",
+      "required": false
+    },
+    {
+      "id": "minecraft:copper_golem",
+      "required": false
+    },
+    {
+      "id": "minecraft:blaze",
+      "required": false
+    },
+    {
+      "id": "minecraft:breeze",
+      "required": false
+    },
+    {
+      "id": "minecraft:vex",
+      "required": false
+    },
+    {
+      "id": "minecraft:shulker",
+      "required": false
+    },
+    {
+      "id": "eternia:rig_test",
+      "required": false
+    },
+    {
+      "id": "eternia:graybox_dragon",
+      "required": false
+    },
+    {
+      "id": "eternia:gray_ooze",
+      "required": false
+    },
+    {
+      "id": "eternia:violet_fungus",
+      "required": false
+    },
+    {
+      "id": "eternia:awakened_shrub",
+      "required": false
+    },
+    {
+      "id": "eternia:gelatinous_cube",
+      "required": false
+    },
+    {
+      "id": "eternia:ochre_jelly",
+      "required": false
+    },
+    {
+      "id": "eternia:gargoyle",
+      "required": false
+    },
+    {
+      "id": "eternia:awakened_tree",
+      "required": false
+    },
+    {
+      "id": "eternia:shambling_mound",
+      "required": false
+    },
+    {
+      "id": "eternia:fire_elemental",
+      "required": false
+    },
+    {
+      "id": "eternia:water_elemental",
+      "required": false
+    },
+    {
+      "id": "eternia:earth_elemental",
+      "required": false
+    },
+    {
+      "id": "eternia:air_elemental",
+      "required": false
+    },
+    {
+      "id": "eternia:basalt_warden",
+      "required": false
+    },
+    {
+      "id": "eternia:dawn_colossus",
+      "required": false
+    },
+    {
+      "id": "eternia:magmin",
+      "required": false
+    },
+    {
+      "id": "eternia:cinder_slug",
+      "required": false
+    },
+    {
+      "id": "eternia:rootlurker",
+      "required": false
+    }
+  ]
+}

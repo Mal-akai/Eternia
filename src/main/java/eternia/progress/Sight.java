@@ -79,7 +79,8 @@ final class Sight {
         double r = theirs / mine;
         String word = r < 0.25 ? "far weaker than you" : r < 0.75 ? "weaker than you" : r < 1.33 ? "about as strong as you"
             : r < 4 ? "stronger than you" : "far stronger than you";
-        return (kind == Kind.TAO ? "its soul is " : "its aura is ") + word;
+        String life = kind == Kind.TAO ? eternia.life.Growth.describe(t) : "";
+        return (kind == Kind.TAO ? "its soul is " : "its aura is ") + word + (life.isEmpty() ? "" : " (" + life + ")");
     }
 
     /** Items that carry energy of the kind sensed, by Aristotle's item essence tags (#44). */
