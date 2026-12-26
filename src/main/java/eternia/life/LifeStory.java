@@ -58,6 +58,9 @@ public record LifeStory(int born, long lived, long seen, int eaten, int meals, l
         return new LifeStory(born, lived, seen, (int) Math.min(CreatureSoul.MAX_FINITE, (long) eaten + Math.max(0, tao)), meals + 1, now, slayer || player, grudge, grudgeUntil);
     }
 
+    /** Not hungry for now, without having eaten: a body that has just gained new flesh. */
+    public LifeStory sated(long now) { return new LifeStory(born, lived, seen, eaten, meals, now, slayer, grudge, grudgeUntil); }
+
     public LifeStory resenting(UUID who, long until) { return new LifeStory(born, lived, seen, eaten, meals, fedAt, slayer, Optional.of(who), until); }
     public LifeStory forgiving() { return new LifeStory(born, lived, seen, eaten, meals, fedAt, slayer, Optional.empty(), 0); }
     public boolean resents(UUID who, long now) { return now < grudgeUntil && grudge.isPresent() && grudge.get().equals(who); }

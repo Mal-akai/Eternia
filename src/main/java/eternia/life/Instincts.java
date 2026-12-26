@@ -1,6 +1,7 @@
 package eternia.life;
 
 import eternia.creature.Beast;
+import eternia.evolution.Evolution;
 import java.util.EnumSet;
 import java.util.function.Supplier;
 import net.minecraft.core.particles.ParticleTypes;
@@ -71,7 +72,8 @@ public final class Instincts {
         if (mind.set || m.goalSelector.getAvailableGoals().isEmpty()) return;
         mind.set = true;
         if (!m.typeHolder().is(MINDLESS)) m.goalSelector.addGoal(0, new Fear(m));
-        if (m.typeHolder().is(PREDATORS)) m.targetSelector.addGoal(5, new Hunt(m));
+        if (m instanceof Enemy) Rivals.instil(m);
+        if (hunts(m) || Evolution.feeds(m)) m.targetSelector.addGoal(5, new Hunt(m));
         if (m instanceof Enemy && m.typeHolder().is(EntityTypeTags.BURN_IN_DAYLIGHT)) m.goalSelector.addGoal(2, new Shade(m));
     }
 
@@ -166,6 +168,8 @@ public final class Instincts {
         @Override public boolean canUse() {
             if ((m.tickCount + m.getId()) % 100 != 0 || m.getTarget() != null || m.isBaby() || owned(m) || afraid(m)) return false;
             if (!(m.level() instanceof ServerLevel w) || !Growth.story(m).hungry(w.getGameTime())) return false;
+            // Ordinary zombies leave animals alone, or no farm would last the night.
+            if (!hunts(m) && !Growth.kept(w, m)) return false;
             prey = null;
             double best = SMELL * SMELL;
             for (var x : w.getEntitiesOfClass(PathfinderMob.class, m.getBoundingBox().inflate(SMELL, 5, SMELL), x -> fair(x))) {
@@ -179,7 +183,7 @@ public final class Instincts {
             return x != m && x.isAlive() && x.getType() != m.getType() && x.typeHolder().is(PREY) && !owned(x) && !x.isLeashed() && !x.hasCustomName()
                 && x.getMaxHealth() <= m.getMaxHealth() * 1.5 && m.canAttack(x);
         }
-        @Override public void start() { left = 400; m.setTarget(prey); }
+        @Override public void start() { left = 400; m.setTarget(prey); if (prey instanceof PathfinderMob p) frighten(p, m.position(), 100); }
         @Override public boolean canContinueToUse() { return m.getTarget() == prey && prey.isAlive() && --left > 0 && prey.distanceToSqr(m) < 900; }
         @Override public void stop() { if (m.getTarget() == prey) m.setTarget(null); prey = null; }
     }
@@ -189,7 +193,7 @@ public final class Instincts {
         private final PathfinderMob m;
         Shade(PathfinderMob m) { super(m, 1.1); this.m = m; }
         @Override public boolean canUse() {
-            return (m.tickCount + m.getId()) % 20 == 0 && m.level() instanceof ServerLevel w && Growth.kept(w, m)
+            return (m.tickCount + m.getId()) % 20 == 0 && m.level() instanceof ServerLevel w && Growth.contender(m)
                 && w.isBrightOutside() && w.canSeeSky(m.blockPosition()) && setWantedPos();
         }
     }
