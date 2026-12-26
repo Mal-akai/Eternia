@@ -1,6 +1,10 @@
 {
   "values": [
     "eternia_dragonkind:inferno_greatsword",
-    "eternia_dragonkind:light_greatsword"
+    "eternia_dragonkind:light_greatsword",
+    "eternia_dragonkind:glacial_greatsword",
+    "eternia_dragonkind:earth_greatsword",
+    "eternia_dragonkind:tempest_greatsword",
+    "eternia_dragonkind:withered_greatsword"
   ]
 }
