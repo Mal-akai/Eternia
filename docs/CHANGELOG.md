@@ -1,3 +1,12 @@
+# Wing item icons match the suits
+
+Author: Claude. From GOD/Noxys's V0.44 list, following "i want the wings to match the dragon redesigns" (25 Dec 2026).
+
+- **Twelve new inventory icons.** Each shows its suit from behind: the dragon's kind of wing (feathers, torn skin, moss, false eyes...), its colours, its glowing edge and its own tail tip. The old icons were one shape in twelve colours.
+- **They stay in step with the suits.** `tools/generate_wing_icons.py` takes its colours from `tools/generate_wing_suits.py`.
+- **Not changed:** the folded wings seen in the hand or lying on the ground still have the older look.
+- **Waiting for GOD/Noxys's look.**
+
 # Wing powers you can see and hear again
 
 Author: Claude. From GOD/Noxys's V0.44 list: psychic wing effects and light wing healing (25 Dec 2026).
