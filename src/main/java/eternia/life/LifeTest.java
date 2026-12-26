@@ -75,7 +75,9 @@ public final class LifeTest {
             long sun = GaiaSun.get(w.getServer()).tao();
             sheep.hurtServer(w, w.damageSources().mobAttack(wolf), 1e6f);
             int gain = Souls.creature(wolf).capacity() - room, share = (int) (prize * Extraction.PREY.efficiency);
-            check(Math.abs(gain - share) <= 1 && Growth.story(wolf).meals() == 1 && !Growth.story(wolf).hungry(w.getGameTime()), "a meal of " + prize + " Tao gave " + gain);
+            // Souls are rolled: a big sheep can be more than a small wolf has room for before its cap.
+            int fits = Math.min(share, Growth.story(wolf).born() * 3 - room);
+            check(Math.abs(gain - fits) <= 1 && Growth.story(wolf).meals() == 1 && !Growth.story(wolf).hungry(w.getGameTime()), "a meal of " + prize + " Tao gave " + gain);
             check(GaiaSun.get(w.getServer()).tao() - sun >= prize - share, "the rest of the sheep's Tao was lost");
             check(Souls.creature(sheep).current() == 0, "a dead sheep still holds Tao");
 
