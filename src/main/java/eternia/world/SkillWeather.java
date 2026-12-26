@@ -44,7 +44,8 @@ import static net.minecraft.commands.Commands.literal;
 public final class SkillWeather {
     private SkillWeather() {}
 
-    public enum Kind { ICE, FIRE }
+    /** ICE and FIRE lie on the ground after an area skill. The others come from skills shot into the sky ({@link SkyScience}). */
+    public enum Kind { ICE, FIRE, SNOW, RAIN, VIRGA, CLEAR }
 
     /** Reach past the skill's own radius, and the smallest and largest area. A small skill leaves nothing. */
     static final int SPILL = 4, SMALLEST = 8, LARGEST = 16, LEAST_POWER = 4;
@@ -82,6 +83,7 @@ public final class SkillWeather {
     /** A skill drawn from data went off: an ice or fire area leaves weather, everything else is ignored. */
     public static void cast(ServerPlayer p, eternia.vfx.PowerVisuals.Frame f) {
         if (f.motif().startsWith("SCAN")) return;   // sensing heat warms nothing
+        if (SkyScience.shot(p, f)) return;
         Vec3 at = switch (f.shape()) {
             case "area" -> f.origin();
             case "aimed_area" -> f.focus();
@@ -106,18 +108,32 @@ public final class SkillWeather {
         long now = System.currentTimeMillis(), until = now + (45 + 5L * radius) * 1000;
         String key = "skill:" + who + ":" + kind.name().toLowerCase();
         // Ice against fire: the newer skill wins the ground, and the older one starts to recover.
-        for (Zone z : ZONES) if (z.kind != kind && !z.over(now) && z.at.closerThan(at, Math.max(z.radius, radius))) { z.until = now; Influences.remove(l, z.key); }
+        for (Zone z : ZONES) if ((z.kind == Kind.ICE || z.kind == Kind.FIRE) && z.kind != kind && !z.over(now) && z.at.closerThan(at, Math.max(z.radius, radius))) { z.until = now; Influences.remove(l, z.key); }
+        at = open(l, key, kind, at, radius, 0, until - now);
+        Influences.sustain(l, key, kind == Kind.ICE ? "the chill of a skill" : "the heat of a skill", at, radius,
+            kind == Kind.ICE ? -1f - .03f * radius : .9f, 0, until - now);
+    }
+
+    /** Starts an area, or renews this source's own if it is the same kind in about the same place. Returns its centre. */
+    static BlockPos open(ServerLevel l, String key, Kind kind, BlockPos at, int radius, long delay, long lasts) {
+        long now = System.currentTimeMillis();
         Zone same = null;
         for (Zone z : ZONES) if (z.key.equals(key) && !z.over(now)) { same = z; break; }
-        if (same != null && same.radius == radius && same.at.closerThan(at, radius / 2.0)) { same.until = until; at = same.at; }
+        if (same != null && same.kind == kind && same.radius == radius && same.at.closerThan(at, radius / 2.0)) { same.until = now + lasts; at = same.at; }
         else {
             if (same != null) same.until = now;    // the old place starts to recover
             if (ZONES.size() >= MOST_ZONES) ZONES.removeFirst();   // its snow then melts at the season's own pace
-            ZONES.add(new Zone(key, kind, l, at, radius, now, until));
+            ZONES.add(new Zone(key, kind, l, at, radius, now + delay, now + delay + lasts));
         }
-        Influences.sustain(l, key, kind == Kind.ICE ? "the chill of a skill" : "the heat of a skill", at, radius,
-            kind == Kind.ICE ? -1f - .03f * radius : .9f, 0, until - now);
         tell(l);
+        return at;
+    }
+
+    /** Whether an area of this kind is working over a place. */
+    static boolean over(BlockPos p, Kind kind) {
+        long now = System.currentTimeMillis();
+        for (Zone z : ZONES) if (z.kind == kind && !z.over(now) && z.from <= now && z.at.atY(0).closerThan(p.atY(0), z.radius)) return true;
+        return false;
     }
 
     static void tick(LevelTickEvent.Post e) {
@@ -133,6 +149,8 @@ public final class SkillWeather {
         for (Zone z : ZONES) if (z.over(now)) { Influences.expire(l); break; }   // before asking whether the land is still cold
         for (int i = 0; i < n && left > 0; i++) {
             Zone z = ZONES.get((turn + i) % n);
+            if (z.from > now || !z.over(now) && (z.kind == Kind.VIRGA || z.kind == Kind.CLEAR)) continue;   // nothing for the ground to do
+            if (z.kind == Kind.RAIN && !z.over(now)) douse(z);
             int share = Math.min(PER_ZONE, left);
             left -= share;
             if (z.over(now)) recover(z, share, now); else for (int k = 0; k < share; k++) change(z, now);
@@ -151,7 +169,10 @@ public final class SkillWeather {
         if (Math.abs(top.getY() - z.at.getY()) > z.radius || !l.canSeeSky(top)) return;
         BlockState at = l.getBlockState(top), under = l.getBlockState(ground);
         boolean cold = Seasons.temperature(l, top) < Seasons.FREEZE;
-        if (z.kind == Kind.ICE) {
+        if (z.kind == Kind.RAIN) {   // waters fields and puts out fires, like any rain
+            if (at.is(net.minecraft.tags.BlockTags.FIRE)) set(l, top, Blocks.AIR.defaultBlockState());
+            else if (under.is(Blocks.FARMLAND)) set(l, ground, under.setValue(net.minecraft.world.level.block.FarmlandBlock.MOISTURE, 7));
+        } else if (z.kind == Kind.ICE || z.kind == Kind.SNOW) {
             if (!cold || !at.isAir() || z.made.size() >= MOST_BLOCKS) return;
             if (under.is(Blocks.WATER) && under.getFluidState().isSource()) {
                 if (!Seasons.natural(l, ground)) return;
@@ -166,6 +187,12 @@ public final class SkillWeather {
             if (at.is(Blocks.SNOW)) { if (Seasons.natural(l, ground)) set(l, top, Blocks.AIR.defaultBlockState()); }
             else if (under.is(Blocks.ICE) && Seasons.state(l).ice.contains(ground.asLong()) && Seasons.natural(l, ground)) thaw(l, ground);
         }
+    }
+
+    /** Burning creatures under open sky are put out. */
+    private static void douse(Zone z) {
+        for (var e : z.level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(z.at).inflate(z.radius, 8, z.radius), net.minecraft.world.entity.Entity::isOnFire))
+            if (z.level.canSeeSky(e.blockPosition())) e.clearFire();
     }
 
     /** Takes back what an ended area made, outermost first. Where it is cold anyway, winter keeps it. */
@@ -208,7 +235,7 @@ public final class SkillWeather {
             var near = new ArrayList<Spot>(); int sum = 0;
             if (p.level() == overworld) for (Zone z : ZONES) {
                 double reach = z.radius + SIGHT;
-                if (z.over(now) || p.distanceToSqr(Vec3.atCenterOf(z.at)) > reach * reach || near.size() >= 16) continue;
+                if (z.over(now) || z.from > now || p.distanceToSqr(Vec3.atCenterOf(z.at)) > reach * reach || near.size() >= 16) continue;
                 near.add(new Spot(z.at, z.radius, z.kind.ordinal(), (int) (z.until - now)));
                 sum = sum * 31 + z.at.hashCode() * 7 + z.kind.ordinal() + Long.hashCode(z.until);
             }
@@ -291,6 +318,24 @@ public final class SkillWeather {
             if (after >= snow / 2) wrong.add("fire left " + after + " of " + snow + " snow");
             if (count(l, c, 20, Blocks.FIRE) > 0) wrong.add("fire skill set the ground alight");
             clear(l);
+            // The sky: every answer, then water over cooled ground snows, and a shower puts out a fire and waters a field.
+            wrong.addAll(SkyScience.test());
+            BlockPos fire = c.offset(-8, 0, 0), field = c.offset(0, -1, -8);
+            l.setBlock(fire, Blocks.FIRE.defaultBlockState(), Block.UPDATE_CLIENTS); l.setBlock(field, Blocks.FARMLAND.defaultBlockState(), Block.UPDATE_CLIENTS);
+            SkyScience.answer(l, p.getUUID(), Vfx.Theme.WATER, mid);
+            if (ZONES.size() != 1 || ZONES.getFirst().kind != Kind.RAIN) wrong.add("water in mild air did not drizzle");
+            for (int i = 0; i < pulses; i++) pulse(l, now);
+            if (l.getBlockState(fire).is(Blocks.FIRE)) wrong.add("rain left a fire burning");
+            if (l.getBlockState(field).is(Blocks.FARMLAND) && l.getBlockState(field).getValue(net.minecraft.world.level.block.FarmlandBlock.MOISTURE) < 7) wrong.add("rain left a field dry");
+            if (count(l, c, 20, Blocks.SNOW) > 0) wrong.add("warm rain left snow");
+            SkyScience.answer(l, p.getUUID(), Vfx.Theme.FIRE, mid);
+            if (ZONES.stream().noneMatch(z -> z.kind == Kind.RAIN && z.from > now - 11_000 && z.radius == 14)) wrong.add("water then fire made no shower");
+            clear(l);
+            leave(l, p.getUUID(), Vfx.Theme.ICE, mid, 9);
+            SkyScience.answer(l, p.getUUID(), Vfx.Theme.WATER, mid);
+            if (ZONES.stream().noneMatch(z -> z.kind == Kind.SNOW)) wrong.add("water in cold air did not snow");
+            clear(l);
+            for (BlockPos q : new BlockPos[]{fire, field}) l.setBlock(q, (q == fire ? Blocks.AIR : Blocks.GRASS_BLOCK).defaultBlockState(), Block.UPDATE_CLIENTS);
             // Ice again, then it runs out by itself: everything goes back.
             leave(l, p.getUUID(), Vfx.Theme.ICE, mid, 9);
             for (int i = 0; i < 40; i++) pulse(l, now);

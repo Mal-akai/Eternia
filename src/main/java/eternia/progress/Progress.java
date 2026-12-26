@@ -331,7 +331,7 @@ public final class Progress {
         if (build != null) { if (build.slow()) rest *= 2; Builds.done(build); }
         rest = (int) (rest * eternia.unique.Uniques.recharge(p));
         mine.put(ability.id(), new long[]{now + rest, rest});
-        if (visual != null) eternia.vfx.PowerVisuals.play(p, visual);
+        if (visual != null) { eternia.vfx.PowerVisuals.play(p, visual); eternia.world.SkillWeather.cast(p, visual); }
         if (!ability.id().startsWith("legend_")) { castVfx(p, ability); if (!eternia.unique.Uniques.is(ability.id())) impact(p, ability); }   // playtest moves bring their own
         if (hit) {
             Mastery.used(p, ability, fight);

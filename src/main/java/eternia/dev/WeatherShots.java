@@ -19,8 +19,10 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
 final class WeatherShots {
     private WeatherShots() {}
-    static final boolean ACTIVE = Boolean.getBoolean("eternia.smoke.weather");
+    static final boolean ACTIVE = !System.getProperty("eternia.smoke.weather", "").isEmpty();
     private static final int SECOND = 20;
+    /** =sky films skills shot into the sky instead. */
+    private static final boolean SKY = System.getProperty("eternia.smoke.weather", "").equals("sky");
     private static int ticks, t, frames;
     private static long since;
 
@@ -68,12 +70,43 @@ final class WeatherShots {
         } });
     }
 
+    /** The same path as a key press: the skill's own look and what the sky makes of it. */
+    private static void up(Minecraft mc, String skill) {
+        op("tp @s ~ ~ ~ 0 -50");
+        var server = mc.getSingleplayerServer(); var id = mc.player.getUUID();
+        server.execute(() -> { var p = server.getPlayerList().getPlayer(id); p.setXRot(-50);
+            Smoke.LOG.info("Eternia smoke: up {} {}", skill, eternia.progress.Abilities.ALL.get(skill).cast().apply(p)); });
+    }
+    private static void sky(Minecraft mc) {
+        if (t >= 20 * SECOND && t < 32 * SECOND && t % 2 == 0) Screenshot.grab(mc.gameDirectory, String.format("weather-sky-%03d.png", t / 2 - 10 * SECOND + 1), mc.gameRenderer.mainRenderTarget(), 1, m -> {});
+        switch (t++) {
+            case 0 -> {
+                mc.gui.setScreen(null); mc.getWindow().setWindowed(1280, 720);
+                for (String c : new String[]{"gamemode creative", "weather rain", "season set spring", "time set 2500", "gamerule advance_time false", "gamerule advance_weather false", "gamerule spawn_mobs false", "effect clear @s", "kill @e[type=!player]"}) op(c);
+                valley(mc);
+            }
+            case 14 * SECOND -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); op("kill @e[type=!player]"); mc.gui.hud.getChat().clearMessages(true); op("tp @s ~ ~ ~ 0 -12"); }
+            case 21 * SECOND -> up(mc, "spell_fire_bolt");
+            case 23 * SECOND -> op("tp @s ~ ~ ~ 0 -12");
+            case 33 * SECOND -> { op("weather clear"); op("skillweather clear"); }
+            case 38 * SECOND -> up(mc, "spell_water_jet");
+            case 40 * SECOND -> op("tp @s ~ ~ ~ 0 5");
+            case 46 * SECOND -> { shot(mc, "sky-drizzle"); cast(mc, "spell_blizzard"); }
+            case 49 * SECOND -> up(mc, "spell_water_jet");
+            case 51 * SECOND -> op("tp @s ~ ~ ~ 0 5");
+            case 60 * SECOND -> shot(mc, "sky-snow");
+            case 62 * SECOND -> { Smoke.LOG.info("Eternia UI step done"); mc.stop(); }
+            default -> {}
+        }
+    }
+
     static void tick(Minecraft mc) {
         if (++ticks < 640 || mc.gui.overlay() != null) return;
         SkillWeatherClient.anyFrameRate = true;
         // The clip: ten pictures a second of an ice skill spreading, then a fire skill melting it.
         int from = 100 * SECOND;
-        if (t > from && t <= from + 24 * SECOND && t % 2 == 0) Screenshot.grab(mc.gameDirectory, String.format("weather-clip-%03d.png", (t - from) / 2), mc.gameRenderer.mainRenderTarget(), 1, m -> {});
+        if (!SKY && t > from && t <= from + 24 * SECOND && t % 2 == 0) Screenshot.grab(mc.gameDirectory, String.format("weather-clip-%03d.png", (t - from) / 2), mc.gameRenderer.mainRenderTarget(), 1, m -> {});
+        if (SKY) { sky(mc); return; }
         switch (t++) {
             case 0 -> {
                 mc.gui.setScreen(null); mc.getWindow().setWindowed(1280, 720);

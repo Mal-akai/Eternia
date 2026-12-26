@@ -9,6 +9,21 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Hidden science in the sky
+
+Author: Claude, from GOD/Noxys's idea (26 Dec): "shooting water into the sky should make it snow  shooting fire in the sky should clear the clouds or make it rain ... these little things that show science is still a thing in this world makes the elements feel more real".
+
+Water, fire and ice skills aimed steeply up into open sky, with a reach of 6 blocks or more, now do what they would really do. The game never explains it, so players can find out for themselves (**spoilers below**).
+
+- **Water:** where it is cold it freezes on the way down and falls as snow, like a snow cannon. In mild air it is a drizzle that waters fields and puts out fires. In desert heat it dries up before it lands.
+- **Fire in the rain** burns a hole in the clouds: the rain stops and the sky turns blue for anyone standing under it, for 90 seconds.
+- **Fire into damp air** lifts it until it rains a few seconds later, like the clouds over a great wildfire. Damp means a humid biome, a river, the sea, or water someone just shot up there. Into dry air: nothing.
+- **Ice** seeds the clouds: falling rain turns to snow, and damp air gives up a shower. The snow only settles where it is cold.
+- **They combine:** cool the ground with an ice skill first and water falls as snow even in spring. Water and then fire makes a shower in places that are usually too dry.
+- **Same limits as the weather skills below:** one sky area per player, about 24 drops or flakes for everything together, the Particles setting and frame rate obeyed, `/skillweather clear` and `off` work on it. The server's real weather never changes.
+- **CI checks** every answer the sky can give, that drizzle waters and puts out fires, that warm rain leaves no snow, and both combinations. Pictures: `-Deternia.smoke.weather=sky`.
+- **PROVISIONAL:** every size, time and limit.
+
 # Skills that change the weather
 
 Author: Claude, for GOD/Noxys (26 Dec): "i really want this to be done correctly if visually are too much players will resent the weather. Or if its too laggy they will ask me to clear it."
