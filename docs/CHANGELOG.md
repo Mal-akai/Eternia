@@ -48,6 +48,15 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): "a little diversity in the
 - **Heavy armour:** gold wings and a tabard, icicles, stacked slabs, long folded feathers, and horned skulls over a torn skirt.
 - **Unchanged:** fire keeps its look, and every helmet stays as it was. Stats and recipes are the same.
 
+# Wing item icons match the suits
+
+Author: Claude. From GOD/Noxys's V0.44 list, following "i want the wings to match the dragon redesigns" (25 Dec 2026).
+
+- **Twelve new inventory icons.** Each shows its suit from behind: the dragon's kind of wing (feathers, torn skin, moss, false eyes...), its colours, its glowing edge and its own tail tip. The old icons were one shape in twelve colours.
+- **They stay in step with the suits.** `tools/generate_wing_icons.py` takes its colours from `tools/generate_wing_suits.py`.
+- **Not changed:** the folded wings seen in the hand or lying on the ground still have the older look.
+- **Waiting for GOD/Noxys's look.**
+
 # Wing powers you can see and hear again
 
 Author: Claude. From GOD/Noxys's V0.44 list: psychic wing effects and light wing healing (25 Dec 2026).
