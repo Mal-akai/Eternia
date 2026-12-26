@@ -60,6 +60,38 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): "i want to feel like im in
 - **Test:** the launch test has a dragon breathe on a husk, checks that it hurts only at the right moment and only inside the cone, and that the stream was drawn.
 - **Not looked at yet:** a real fight with a moving dragon, the sweeping breath, the largest and smallest dragons, several dragons breathing at once, and shader packs.
 
+# Hidden science in the sky
+
+Author: Claude, from GOD/Noxys's idea (26 Dec): "shooting water into the sky should make it snow  shooting fire in the sky should clear the clouds or make it rain ... these little things that show science is still a thing in this world makes the elements feel more real".
+
+Water, fire and ice skills aimed steeply up into open sky, with a reach of 6 blocks or more, now do what they would really do. The game never explains it, so players can find out for themselves (**spoilers below**).
+
+- **Water:** where it is cold it freezes on the way down and falls as snow, like a snow cannon. In mild air it is a drizzle that waters fields and puts out fires. In desert heat it dries up before it lands.
+- **Fire in the rain** burns a hole in the clouds: the rain stops and the sky turns blue for anyone standing under it, for 90 seconds.
+- **Fire into damp air** lifts it until it rains a few seconds later, like the clouds over a great wildfire. Damp means a humid biome, a river, the sea, or water someone just shot up there. Into dry air: nothing.
+- **Ice** seeds the clouds: falling rain turns to snow, and damp air gives up a shower. The snow only settles where it is cold.
+- **They combine:** cool the ground with an ice skill first and water falls as snow even in spring. Water and then fire makes a shower in places that are usually too dry.
+- **Same limits as the weather skills below:** one sky area per player, about 24 drops or flakes for everything together, the Particles setting and frame rate obeyed, `/skillweather clear` and `off` work on it. The server's real weather never changes.
+- **CI checks** every answer the sky can give, that drizzle waters and puts out fires, that warm rain leaves no snow, and both combinations. Pictures: `-Deternia.smoke.weather=sky`.
+- **PROVISIONAL:** every size, time and limit.
+
+# Skills that change the weather
+
+Author: Claude, for GOD/Noxys (26 Dec): "i really want this to be done correctly if visually are too much players will resent the weather. Or if its too laggy they will ask me to clear it."
+
+- **Ice area skills** (Blizzard, Frost Nova, Frostfall, and Freeze Solid at its stronger stage) lay one layer of snow on natural ground and freeze still water around them.
+- **Fire area skills** (Flame Wall, Meteor, Conflagration, Heatwave and the like) melt snow and ice. They never set the land on fire or dry up water.
+- **It is small and short.** An area reaches 4 blocks past the skill (8 to 16 blocks) and lasts about 1.5 to 2 minutes. Then the snow and ice the skill made are taken away again. Casting again renews or moves your one ice area and one fire area. Ice against fire: the newer skill wins the ground.
+- **Easy on the eyes:** about 24 snowflakes at most, or fewer embers, however many skills are cast, none within 3 blocks of your face. No new rain, fog, sound or screen effect. If it is already raining, the rain turns to snow over an ice area and stops over a fire area.
+- **Easy on the computer:**
+  - The Particles video setting is obeyed: Decreased halves the flakes, Minimal shows none. Under 40 frames a second they are halved, under 25 there are none.
+  - Blocks change in one batch a second, at most 16 columns an area and 64 for the whole server. A server slower than 45 ms a tick skips its turn.
+- **Safe:** nothing changes within 3 blocks of a build, in caves, under a roof or outside the overworld. A skill's cold or heat never causes Exhaustion, but a fire skill can shelter you from extreme cold and an ice skill from extreme heat.
+- **For operators:** `/skillweather clear` ends all of it and puts the land back at once. `/skillweather off` and `on` switch it for the whole server.
+- **CI checks** that ice covers and freezes, builds stay clean, fire melts, the land is put back exactly, casting again adds nothing and the off switch works. For pictures: `-Deternia.smoke.weather=true` (`eternia.dev.WeatherShots`).
+- **Not done:** The One's authored legendary scenes, dragon breath and Mythic abilities leave no weather yet. If the server stops mid-skill, leftover snow melts at the season's own slower pace.
+- **PROVISIONAL:** every size, time and limit.
+
 # Every Dragonkind element has its own armour shapes
 
 Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): "a little diversity in the armours". Approved the same day.

@@ -90,9 +90,10 @@ public final class Exposure {
     /** What kind of extreme weather is at this spot right now, ignoring the player's protection. */
     public static Kind at(ServerLevel l, BlockPos pos) {
         if (l.dimension() != Level.OVERWORLD) return Kind.NONE;
-        float t = Seasons.temperature(l, pos);
-        if (t < COLD) return Kind.COLD;
-        if (t > HEAT && l.isBrightOutside()) return Kind.HEAT;
+        // A skill's weather can shelter you from extreme cold or heat, but it never causes it.
+        float t = Seasons.temperature(l, pos), before = t - Influences.skillHeat(l, pos);
+        if (t < COLD && before < COLD) return Kind.COLD;
+        if (t > HEAT && before > HEAT && l.isBrightOutside()) return Kind.HEAT;
         return Kind.NONE;
     }
 

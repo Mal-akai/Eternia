@@ -20,6 +20,7 @@ public final class Eternia {
         eternia.forage.Foraging.register(bus);
         eternia.world.Seasons.register(bus);
         eternia.world.Disasters.register(bus);
+        eternia.world.SkillWeather.register(bus);
         eternia.world.Exposure.register();
         eternia.world.Wildlife.register();
         eternia.combat.Legendary.register();

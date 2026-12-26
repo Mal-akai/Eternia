@@ -156,7 +156,7 @@ public final class WordPowers {
                 e.hurtServer(level(p), src, en ? 6f : 4f);
                 e.setRemainingFireTicks(Math.max(e.getRemainingFireTicks(), en ? 140 : 100));
             }
-            if (!targets.isEmpty()) { fx(p, ParticleTypes.FLAME, 25); sound(p, SoundEvents.FIRECHARGE_USE, 1f); }
+            if (!targets.isEmpty()) { fx(p, ParticleTypes.FLAME, 25); sound(p, SoundEvents.FIRECHARGE_USE, 1f); if (en) weather(p, eternia.power.Vfx.Theme.FIRE, 5); }
             return !targets.isEmpty();
         });
         add("FREEZE", "Freeze Solid", "Freeze what you look at solid for a moment.", "Freeze every foe around you.", 20, 10, (p, en) -> {
@@ -165,7 +165,7 @@ public final class WordPowers {
                 e.setTicksFrozen(e.getTicksRequiredToFreeze() + (en ? 200 : 120));
                 e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, en ? 100 : 60, 3), p);
             }
-            if (!targets.isEmpty()) { fx(p, ParticleTypes.SNOWFLAKE, 30); sound(p, SoundEvents.GLASS_BREAK, 1.6f); }
+            if (!targets.isEmpty()) { fx(p, ParticleTypes.SNOWFLAKE, 30); sound(p, SoundEvents.GLASS_BREAK, 1.6f); if (en) weather(p, eternia.power.Vfx.Theme.ICE, 6); }
             return !targets.isEmpty();
         });
         add("SLOW", "Crawl", "Slow what you look at to a crawl.", "Slow every foe around you, and weaken them.", 15, 8, (p, en) -> {
@@ -330,7 +330,7 @@ public final class WordPowers {
                 var t = near(p, 9);
                 for (var e : t) { hurt(p, e, 9f, Element.FIRE); e.setRemainingFireTicks(Math.max(e.getRemainingFireTicks(), 200)); }
                 p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200, 0));
-                fx(p, ParticleTypes.FLAME, 80); sound(p, SoundEvents.DRAGON_FIREBALL_EXPLODE, 1f); return true; });
+                fx(p, ParticleTypes.FLAME, 80); sound(p, SoundEvents.DRAGON_FIREBALL_EXPLODE, 1f); if (!t.isEmpty()) weather(p, eternia.power.Vfx.Theme.FIRE, 9); return true; });
         kit("FREEZE")
             .two("Frost Mantle", "Wrap yourself in ice: harder to hurt, and close foes are chilled.", "Thicker ice.", 20, 20, (p, en) -> {
                 p.addEffect(new MobEffectInstance(Status.PHYSICAL_BARRIER, 200, en ? 2 : 1));
@@ -436,7 +436,7 @@ public final class WordPowers {
             .ex("Searing Touch", "Heat what you look at until it burns.", "Hotter.", 1, 15, 5, (p, en) -> one(foe(p, 16), t -> { hurt(p, t, en ? 7f : 5f, Element.FIRE); t.setRemainingFireTicks(Math.max(t.getRemainingFireTicks(), 80)); }))
             .two("Heatwave", "A wave of heat saps the foes around you; you are unaffected by fire.", "Stronger.", 20, 15, (p, en) -> {
                 for (var e : near(p, 7)) { hurt(p, e, en ? 5f : 3f, Element.FIRE); eff(p, e, MobEffects.WEAKNESS, 100, 0); eff(p, e, MobEffects.SLOWNESS, 100, 0); }
-                p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 300, 0)); fx(p, ParticleTypes.SMALL_FLAME, 40); return true; })
+                p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 300, 0)); fx(p, ParticleTypes.SMALL_FLAME, 40); weather(p, eternia.power.Vfx.Theme.FIRE, 7); return true; })
             .cap("Melting Point", "Heat what you look at past its melting point: heavy fire damage through armour.", 40, 14, (p, en) -> one(foe(p, 18), t -> {
                 var src = p.damageSources().playerAttack(p); Hit.of(src).element(Element.FIRE).resistBypass(0.5f);
                 t.hurtServer(level(p), src, 13f); t.setRemainingFireTicks(Math.max(t.getRemainingFireTicks(), 120)); fx(p, ParticleTypes.LAVA, 10); }));
@@ -444,7 +444,10 @@ public final class WordPowers {
             .ex("Chill", "Chill what you look at: it slows and starts to freeze.", "Colder.", 1, 10, 5, (p, en) -> one(foe(p, 16), t -> { eff(p, t, MobEffects.SLOWNESS, 100, en ? 2 : 1); t.setTicksFrozen(t.getTicksRequiredToFreeze() + 60); hurt(p, t, 2f, Element.ICE); }))
             .two("Cool Head", "Cool your body: flames go out, fire cannot hurt you, and you recover.", "Longer.", 15, 25, (p, en) -> {
                 p.clearFire(); p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, en ? 900 : 400, 0)); p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0)); return true; })
-            .cap("Frostfall", "Bitter cold falls on everything around you.", 40, 18, (p, en) -> all(near(p, 9), e -> { hurt(p, e, 6f, Element.ICE); eff(p, e, MobEffects.SLOWNESS, 140, 2); e.setTicksFrozen(e.getTicksRequiredToFreeze() + 160); }));
+            .cap("Frostfall", "Bitter cold falls on everything around you.", 40, 18, (p, en) -> {
+                boolean hit = all(near(p, 9), e -> { hurt(p, e, 6f, Element.ICE); eff(p, e, MobEffects.SLOWNESS, 140, 2); e.setTicksFrozen(e.getTicksRequiredToFreeze() + 160); });
+                if (hit) weather(p, eternia.power.Vfx.Theme.ICE, 9);
+                return hit; });
         kit("SHAPE")
             .ex("Shape Body", "Reshape your body for battle: stronger and tougher.", "More so.", 1, 20, 30, (p, en) -> { p.addEffect(new MobEffectInstance(Status.STRENGTHEN, 300, en ? 1 : 0)); p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 300, 0)); return true; })
             .two("Stoneform", "Shape your skin to stone: physical harm barely reaches you, but you are heavy and unmovable.", "Harder stone.", 20, 25, (p, en) -> {
@@ -574,6 +577,9 @@ public final class WordPowers {
     /** Runs {@code then} on {@code t} if there is one; true if there was. */
     static boolean one(LivingEntity t, java.util.function.Consumer<LivingEntity> then) { if (t == null) return false; then.accept(t); return true; }
     /** Runs {@code each} on every entity in {@code list}; true if there were any. */
+    /** An ice or fire power over an area leaves local weather around the caster (data powers do this in SpecPowers). */
+    static void weather(ServerPlayer p, eternia.power.Vfx.Theme theme, double radius) { eternia.world.SkillWeather.leave(p, theme, p.position(), radius); }
+
     static boolean all(List<LivingEntity> list, java.util.function.Consumer<LivingEntity> each) { list.forEach(each); return !list.isEmpty(); }
 
     /** Damage from the player, with an element (null = physical). */
