@@ -585,7 +585,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             if(!safe){foodRoute=0;retreat(w,retreatOrigin);}
             else {
                 if((tickCount+getId())%20==0){
-                    heal(getMaxHealth()*.0125f);
+                    heal(getMaxHealth()*Resolve.RECOVERY);
                     if(chewing<=0&&Ecology.scavenge(w,this,retreatOrigin))foodRoute=20;
                 }
                 if(foodRoute>0)foodRoute--;

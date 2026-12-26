@@ -20,8 +20,8 @@ enum Body {
     final int odds;
     final float size, attack, speed;
     /**
-     * How many times more damage it takes to kill this build. It divides damage instead of raising health or armor,
-     * because grown dragons already sit at the game's limits for both (1,024 health, 30 armor).
+     * How many times more damage it takes to kill this build. It divides damage instead of raising armor,
+     * because grown dragons already sit at the game's limit of 30.
      */
     final float tough;
     /** Multiplies the pause between attacks: lower is quicker. */

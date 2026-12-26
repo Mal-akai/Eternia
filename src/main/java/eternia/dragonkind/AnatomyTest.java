@@ -32,9 +32,9 @@ public final class AnatomyTest {
         Vec3 aim = Anatomy.toWorld(d, d.getScale(), c[0], c[1], c[2]);
         // Wings from the side they are on, everything else from the dragon's front-left at a shallow angle.
         Vec3 side = Anatomy.toWorld(d, d.getScale(), c[0] * 4, c[1] + 1, c[2]).subtract(aim);
-        // Wings from above their own side, the torso from straight above, the head from in front.
+        // Wings from above their own side, the torso from wherever the shot is clear, the head from in front.
         Vec3 from = z == Zone.WING_L || z == Zone.WING_R ? aim.add(0, 6, 0).add(side.normalize().scale(2))
-            : z == Zone.TORSO ? aim.add(0, 8, 0)
+            : z == Zone.TORSO ? clear(d, z, aim)
             : aim.add(d.getForward().scale(9)).add(0, 1.5, 0);
         var arrow = net.minecraft.world.entity.EntityTypes.ARROW.create(w, EntitySpawnReason.COMMAND);
         arrow.setPos(from.x, from.y, from.z);
@@ -48,6 +48,14 @@ public final class AnatomyTest {
         float lost = before - d.getHealth();
         log.append(' ').append(z.name().toLowerCase()).append("->").append(traced.name().toLowerCase()).append(String.format(" %.1f", lost));
         return lost;
+    }
+
+    /** A spot with a clear shot at the zone: from above, or from behind or below if a curved neck or a wing is in the way. */
+    private static Vec3 clear(InfernoDragon d, Zone z, Vec3 aim) {
+        Vec3 back = d.getForward().scale(-6);
+        for (Vec3 off : new Vec3[]{new Vec3(0, 8, 0), back.add(0, 8, 0), back.add(0, 3, 0), new Vec3(0, -8, 0)})
+            if (Anatomy.trace(d, d.modelNamespace(), d.modelName(), d.getScale(), aim.add(off), off.scale(-1)) == z) return aim.add(off);
+        return aim.add(0, 8, 0);
     }
 
     private static void resetCooldown(net.minecraft.world.entity.Entity e) {
@@ -69,7 +77,7 @@ public final class AnatomyTest {
             light.setHealth(light.getMaxHealth());
             // Left wing until it breaks; the right one must stay whole.
             int n = 0;
-            while (!light.wounds().broken[0] && n < 40) { light.setHealth(light.getMaxHealth()); shoot(w, p, light, Zone.WING_L, new StringBuilder(), 400f); n++; }
+            while (!light.wounds().broken[0] && n < 40) { light.setHealth(light.getMaxHealth()); shoot(w, p, light, Zone.WING_L, new StringBuilder(), light.getMaxHealth() * .2f); n++; }
             log.append(" | left wing broke after ").append(n).append(" arrows, right ").append(light.wounds().broken[1] ? "broken (FAIL)" : "whole");
             light.setNoGravity(true);
             light.aiStep();

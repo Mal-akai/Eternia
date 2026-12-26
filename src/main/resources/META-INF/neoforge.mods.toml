@@ -11,6 +11,8 @@ description="Trace runes and shape your Tao. Explore dungeons and collect Glory.
 config="eternia_pose.mixins.json"
 [[mixins]]
 config="eternia_enchant.mixins.json"
+[[mixins]]
+config="eternia_limits.mixins.json"
 [[dependencies.eternia]]
 modId="neoforge"
 type="required"

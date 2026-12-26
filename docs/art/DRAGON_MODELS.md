@@ -9,7 +9,7 @@ A dragon's **build** decides its size, shape and strengths. Its **element** deci
 | Reaver | Normal size, fit | 30% stronger attacks | 30% |
 | Powerhouse | Very big, an alpha | Tough and strong, no weakness | 10% |
 
-The numbers are a first draft in `eternia.dragonkind.Body`. Toughness divides damage because grown dragons already sit at Minecraft's limits of 1,024 health and 30 armor.
+The numbers are a first draft in `eternia.dragonkind.Body`. Toughness divides damage because grown dragons already sit at Minecraft's limit of 30 armor.
 
 | Element | Lives in | Adapted with |
 | --- | --- | --- |
