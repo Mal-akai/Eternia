@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -141,6 +142,7 @@ public final class WingLayer {
 
     @SubscribeEvent public static void shapes(EntityRenderersEvent.RegisterLayerDefinitions event){
         event.registerLayerDefinition(WingTail.LAYER,WingTail::createLayer);
+        event.registerLayerDefinition(WingPlates.LAYER,WingPlates::createLayer);
     }
     @SubscribeEvent public static void attach(EntityRenderersEvent.AddLayers event){
         for(var skin:event.getSkins()){
@@ -151,23 +153,34 @@ public final class WingLayer {
         }
     }
 
+    static Identifier sheet(String set,String part){
+        return Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/entity/dragon_gear/"+set+"_"+part+".png");
+    }
+
     private static final class Drawn extends RenderLayer<AvatarRenderState,PlayerModel> {
         private static boolean reported;
         private final WingTail tail;
+        private final WingPlates plates;
         Drawn(RenderLayerParent<AvatarRenderState,PlayerModel> parent,EntityRenderersEvent.AddLayers event){
             super(parent);
             tail=new WingTail(event.getContext().getModelSet().bakeLayer(WingTail.LAYER));
+            plates=new WingPlates(event.getContext().getModelSet().bakeLayer(WingPlates.LAYER));
         }
         @Override public void submit(PoseStack pose,SubmitNodeCollector out,int light,AvatarRenderState state,float yRot,float xRot){
             Worn worn=state.getRenderData(WORN);
             if(worn==null)return;
+            plates.submit(pose,out,getParentModel(),state,worn.frame().affinity(),light,LivingEntityRenderer.getOverlayCoords(state,0));
             pose.pushPose();
             getParentModel().body.translateAndRotate(pose);
-            var texture=Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/entity/dragon_gear/"+worn.frame().affinity()+"_rig.png");
+            String set=worn.frame().affinity();
+            var texture=sheet(set,"rig");
             int overlay=LivingEntityRenderer.getOverlayCoords(state,0);
             // entityCutout draws both sides of every face, so the membranes show from below too.
             out.submitCustomGeometry(pose,RenderTypes.entityCutout(texture),(at,buffer)->WingRig.build(new Surface(at,buffer,light,overlay),worn.frame()));
-            out.submitModel(tail,state,pose,RenderTypes.entityCutout(Identifier.fromNamespaceAndPath(Dragonkind.ID,"textures/entity/dragon_gear/"+worn.frame().affinity()+"_tail.png")),light,overlay,state.outlineColor);
+            out.submitModel(tail,state,pose,RenderTypes.entityCutout(sheet(set,"tail")),light,overlay,state.outlineColor);
+            // The dragon's glowing marks shine in the dark, on the same shapes.
+            out.submitCustomGeometry(pose,RenderTypes.entityTranslucentEmissive(sheet(set,"rig_glow")),(at,buffer)->WingRig.build(new Surface(at,buffer,LightCoordsUtil.FULL_BRIGHT,overlay),worn.frame()));
+            out.submitModel(tail,state,pose,RenderTypes.entityTranslucentEmissive(sheet(set,"tail_glow")),LightCoordsUtil.FULL_BRIGHT,overlay,0);
             if(worn.pulse())out.submitCustomGeometry(pose,RenderTypes.lightning(),(at,buffer)->WingRig.Motion.spark((a,b,c,d,u,v,w,h)->{
                 for(int side=-1;side<=1;side+=2)for(P p:new P[]{a,b,c,d})
                     buffer.addVertex(at,(float)(side*p.x()/16),(float)(p.y()/16),(float)(p.z()/16)).setColor(255,229,91,195);
@@ -182,10 +195,16 @@ public final class WingLayer {
     }
 
     private record Surface(PoseStack.Pose pose,VertexConsumer out,int light,int overlay) implements WingRig.Sink {
-        private void emit(P p,int side,P n,int u,int v){
+        private void emit(P p,int side,P n,double u,double v){
             out.addVertex(pose,(float)(side*p.x()/16),(float)(p.y()/16),(float)(p.z()/16))
-                .setColor(-1).setUv(u/64f,v/64f).setOverlay(overlay)
+                .setColor(-1).setUv((float)(u/64),(float)(v/64)).setOverlay(overlay)
                 .setLight(light).setNormal(pose,(float)(n.x()*side),(float)n.y(),(float)n.z());
+        }
+        @Override public void skin(P a,P b,P c,P d,P ta,P tb,P tc,P td){
+            P n=c.sub(a).cross(d.sub(b)).unit();
+            P[] at={a,b,c,d},from={ta,tb,tc,td};
+            for(int i=0;i<4;i++)emit(at[i],1,n,from[i].x()+1,from[i].y()+14);
+            for(int i=3;i>=0;i--)emit(at[i],-1,n,from[i].x()+1,from[i].y()+14);
         }
         @Override public void quad(P a,P b,P c,P d,int u,int v,int w,int h){
             P n=c.sub(a).cross(d.sub(b)).unit();

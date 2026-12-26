@@ -1,6 +1,10 @@
 {
   "values": [
     "eternia_dragonkind:inferno_spear",
-    "eternia_dragonkind:light_spear"
+    "eternia_dragonkind:light_spear",
+    "eternia_dragonkind:glacial_spear",
+    "eternia_dragonkind:earth_spear",
+    "eternia_dragonkind:tempest_spear",
+    "eternia_dragonkind:withered_spear"
   ]
 }
