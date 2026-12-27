@@ -37,7 +37,7 @@ final class DemonShots {
                 hud(mc, true);
                 SmokeClient.op(mc, "kill @e[type=!player]");
             }
-            case 8 -> { SmokeClient.op(mc, "tp @s 0 180 0 0 4"); server(mc, DemonShots::lineup); }
+            case 8 -> { SmokeClient.op(mc, "tp @s 0 180 0 0 -4"); mc.options.fov().set(44); server(mc, DemonShots::lineup); }
             case 13 -> shot(mc, "halos");
             case 14 -> { SmokeClient.op(mc, "kill @e[type=minecraft:mannequin]"); SmokeClient.op(mc, "demonkind @s 5 wrath"); SmokeClient.op(mc, "tp @s 0 180 0 0 10"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); }
             case 17 -> { shot(mc, "wrath"); SmokeClient.op(mc, "demonkind @s 1 diablo"); }
