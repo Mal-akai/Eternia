@@ -87,6 +87,17 @@ public final class RelicPowers {
 
     static boolean use(ServerPlayer p, ItemStack stack, Spec s) {
         var l = (ServerLevel) p.level();
+        // The skyward flourish is cosmetic. It never grants reach or spends a charge.
+        if (s.id().equals("ruyi_jingu_bang") && p.getXRot() <= -75f) {
+            var d = tag(stack);
+            boolean show = !d.getBooleanOr("ruyiDisplay", false);
+            if (show) d.putBoolean("ruyiDisplay", true);
+            else d.remove("ruyiDisplay");
+            stack.set(DataComponents.CUSTOM_DATA, CustomData.of(d));
+            say(p, show ? "Fifty blocks of staff. Same reach." : "Staff display restored.", ChatFormatting.GOLD);
+            p.getCooldowns().addCooldown(stack, 6);
+            return true;
+        }
         refill(stack, s, l);
         int left = charges(stack, s);
         if (left <= 0 && !p.isCreative()) { say(p, "The relic is spent. It wakes again at dawn.", ChatFormatting.GRAY); return false; }
@@ -100,10 +111,19 @@ public final class RelicPowers {
     static void carried(ItemStack stack, Spec s, ServerLevel l, Entity holder, EquipmentSlot slot) {
         if (holder.tickCount % 20 == 0) refill(stack, s, l);
         if (s.id().equals("ruyi_jingu_bang")) {
-            boolean big = slot == EquipmentSlot.MAINHAND && active(holder, GROWN);
-            if (big != stack.has(DataComponents.CUSTOM_MODEL_DATA)) {
-                if (big) stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(1f), List.of(), List.of(), List.of()));
-                else stack.remove(DataComponents.CUSTOM_MODEL_DATA);
+            boolean held = slot == EquipmentSlot.MAINHAND;
+            boolean show = held && tag(stack).getBooleanOr("ruyiDisplay", false);
+            boolean cast = held && active(holder, GROWN);
+            var model = stack.get(DataComponents.CUSTOM_MODEL_DATA);
+            if (!show && !cast) {
+                if (model != null) stack.remove(DataComponents.CUSTOM_MODEL_DATA);
+            } else {
+                float mode = show ? 2f : 1f;
+                float end = show ? 0 : (holder.getPersistentData().getLongOr(GROWN, 0L) & 4095L);
+                if (model == null || model.floats().size() < 2 || model.floats().getFirst() != mode
+                        || model.floats().get(1) != end)
+                    stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(
+                        List.of(mode, end), List.of(), List.of(), List.of()));
             }
         }
     }
@@ -459,7 +479,24 @@ public final class RelicPowers {
             if (!ok) bad.add(s.id());
             foe.discard();
             for (String k : List.of(THIRST, BLOOD, GROWN, SHROUD)) p.getPersistentData().remove(k);
-            reach(p); p.getCooldowns().removeCooldown(p.getCooldowns().getCooldownGroup(stack));
+            reach(p);
+            if (s.id().equals("ruyi_jingu_bang")) {
+                float previousPitch = p.getXRot();
+                double reachBefore = p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE);
+                try {
+                    p.setXRot(-90f);
+                    for (int toggle = 1; toggle >= 0; toggle--) {
+                        use(p, stack, s);
+                        carried(stack, s, l, p, EquipmentSlot.MAINHAND);
+                        reach(p);
+                        if (SacredRelics.staffGrowth(stack, l.getGameTime(), 0) != toggle
+                                || charges(stack, s) != s.charges()
+                                || p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE) != reachBefore)
+                            bad.add("staff cosmetic size");
+                    }
+                } finally { p.setXRot(previousPitch); }
+            }
+            p.getCooldowns().removeCooldown(p.getCooldowns().getCooldownGroup(stack));
         }
         p.setItemInHand(InteractionHand.MAIN_HAND, before); p.setItemInHand(InteractionHand.OFF_HAND, offBefore);
         p.teleportTo(home.x, home.y, home.z); p.setXRot(pitch);

@@ -90,6 +90,25 @@ public final class Packages {
             if (o.has("skill") && o.get("skill").getAsBoolean()) SKILLS.add(o.get("id").getAsString());
             if (o.has("evolves")) evolve(ALL.get(o.get("id").getAsString()), o.getAsJsonArray("evolves"));
         }
+        // Additional named paths reuse the real catalog casts. Keep stable skill IDs
+        // so editing the catalog order cannot change a saved character.
+        var index = new LinkedHashMap<String, Skill>();
+        for (var old : CATALOG.values()) for (var skill : old.skills()) index.put(skill.id(), skill);
+        var paths = eternia.word.SpecPowers.readPublic("/eternia/registry/gift_paths.json");
+        for (var el : paths.getAsJsonArray("paths")) {
+            var path = el.getAsJsonObject();
+            String id = path.get("id").getAsString(), word = path.get("word").getAsString();
+            var skills = new ArrayList<Skill>();
+            for (var key : path.getAsJsonArray("skills")) {
+                var skill = java.util.Objects.requireNonNull(index.get(key.getAsString()), id);
+                int rank = Math.min((skills.size() + 1) / 2, AbilityLevel.LAST_TIER);
+                skills.add(new Skill(skill.id(), skill.name(), skill.cast(), rank));
+            }
+            String summary = skills.size() + " techniques. Start with " + skills.getFirst().name()
+                + " and work toward " + skills.getLast().name() + ".";
+            ALL.put(id, new Pack(id, path.get("name").getAsString(), summary, word,
+                Build.valueOf(path.get("build").getAsString()), skills, Builds.Rules.read(path.getAsJsonObject("rules"))));
+        }
     }
 
     private static void evolve(Pack from, com.google.gson.JsonArray forms) {
@@ -202,34 +221,18 @@ public final class Packages {
     /** An ability, or one of the catalog's packages for a character or saved offer that names one. */
     static Pack byId(String id) { return ALL.containsKey(id) ? ALL.get(id) : FORMS.getOrDefault(id, CATALOG.get(id)); }
 
-    private static Offer resolve(String id) {
+    static Offer resolve(String id) {
         var pack = byId(id); var mythic = eternia.mythic.Mythic.ALL.get(id);
         return pack != null && usable(pack) ? new Offer(pack, null) : mythic != null ? new Offer(null, mythic) : null;
     }
 
-    /**
-     * The single ability offered for this roll (GOD/Noxys, 23 Dec 2026): a soul sees three abilities in all, one
-     * per roll. The rarity is rolled first ({@link BirthOdds}), then an ability of that rarity, and the soul's hidden
-     * Word follows the ability. The result is saved, so logging out never rolls again.
-     */
+    /** First card for older callers and saves. */
     public static Offer offer(ServerPlayer p) {
-        var j = PlayerPoints.journal(p);
-        int roll = j.getIntOr("creationRerolls", 0) + 1;
-        var saved = resolve(j.getStringOr("offer", ""));
-        if (saved != null && j.getIntOr("offerRoll", 0) == roll) return saved;
-        // A soul that already knows its Word keeps it; anyone else gets the Word of the ability they roll.
-        boolean fixed = PlayerWord.stage(p) > 0 || eternia.word.Words.known(p);
-        var made = roll(p, 1 + java.util.concurrent.ThreadLocalRandom.current().nextInt(100), fixed);
-        if (made == null) return null;
-        j.putString("offer", made.id());
-        j.putInt("offerRoll", roll);
-        j.putString("offersSeen", j.getStringOr("offersSeen", "") + made.id() + ",");
-        PlayerPoints.save(p);
-        return made;
+        return GiftRolls.current(p).stream().findFirst().orElse(null);
     }
 
     static Offer roll(ServerPlayer p, int d100, boolean fixed) {
-        var seen = java.util.Set.of(PlayerPoints.journal(p).getStringOr("offersSeen", "").split(","));
+        var seen = new java.util.HashSet<>(java.util.Arrays.asList(PlayerPoints.journal(p).getStringOr("offersSeen", "").split(",")));
         String word = PlayerWord.key(p);
         var taken = PlayerWord.takenByOthers(p);
         var pool = new java.util.EnumMap<PowerRarity, List<Offer>>(PowerRarity.class);
@@ -286,7 +289,7 @@ public final class Packages {
     private static Pack born(ServerPlayer p) {
         var saved = byId(PlayerPoints.journal(p).getStringOr("package", ""));
         return saved == null || ALL.containsKey(saved.id()) ? saved
-            : ALL.values().stream().filter(x -> x.word().equals(saved.word()) && holds(x, saved)).findFirst()
+            : ALL.values().stream().filter(x -> !x.id().startsWith("path_") && x.word().equals(saved.word()) && holds(x, saved)).findFirst()
             // An ability made new for this Word doesn't hold the old skills; the character keeps them beside it (see skills).
             .or(() -> ALL.values().stream().filter(x -> x.word().equals(saved.word()) && NEW.contains(x.id())).findFirst()).orElse(saved);
     }
@@ -346,7 +349,7 @@ public final class Packages {
         PlayerPoints.journal(p).putInt("packageMastery", 1000);
         int all = skills(p).size();
         // A character made with an old package keeps that package's first skill and now has the whole ability.
-        boolean kept = CATALOG.values().stream().filter(x -> usable(x) && ALL.values().stream().anyMatch(y -> y.word().equals(x.word()))).allMatch(x -> {
+        boolean kept = CATALOG.values().stream().filter(x -> usable(x) && ALL.values().stream().anyMatch(y -> !y.id().startsWith("path_") && y.word().equals(x.word()))).allMatch(x -> {
             PlayerPoints.journal(p).putInt("packageMastery", 0);
             choose(p, x);
             return ALL.containsValue(owned(p)) && skills(p).contains(x.skills().get(0).cast()) && owned(p).skills().size() >= x.skills().size();

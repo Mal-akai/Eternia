@@ -54,6 +54,27 @@ final class EnchantTest {
         try {
             for (var key : level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElementIds().toList())
                 if (key.identifier().getNamespace().equals("minecraft") && !EnchantVisuals.listed(key.identifier().toString())) bad.add("no look for " + key.identifier());
+            // The art on a sealed blade must not authorize damage or a vanilla enchant proc.
+            var blade = new ItemStack(Items.IRON_SWORD);
+            var data = new net.minecraft.nbt.CompoundTag();
+            data.store("bladeSeal", net.minecraft.core.UUIDUtil.CODEC, java.util.UUID.randomUUID());
+            var custom = net.minecraft.core.component.DataComponents.CUSTOM_DATA;
+            for (String formula : List.of("EMBER", "FROST")) {
+                data.putString("eterniaBladeArt", formula);
+                blade.set(custom, net.minecraft.world.item.component.CustomData.of(data));
+                var art = EnchantVisuals.held(blade);
+                var motion = formula.equals("EMBER") ? EnchantVisuals.Held.FLAMES : EnchantVisuals.Held.RIME;
+                if (art.size() != 1 || art.getFirst().look().held() != motion || !EnchantVisuals.of(blade).isEmpty())
+                    bad.add("blade preview " + formula);
+            }
+            var mixed = with(level, Items.IRON_SWORD, "sharpness", "looting");
+            mixed.set(custom, net.minecraft.world.item.component.CustomData.of(data));
+            var layers = EnchantVisuals.held(mixed);
+            if (layers.size() != 2 || layers.getFirst().look().held() != EnchantVisuals.Held.RIME
+                    || !layers.get(1).id().equals("minecraft:sharpness")) bad.add("mixed blade priority");
+            data.remove("bladeSeal");
+            blade.set(custom, net.minecraft.world.item.component.CustomData.of(data));
+            if (!EnchantVisuals.held(blade).isEmpty()) bad.add("ghost seal");
             var none = ItemStack.EMPTY;
             var hit = level.damageSources().playerAttack(p);
             var fire = level.damageSources().inFire();

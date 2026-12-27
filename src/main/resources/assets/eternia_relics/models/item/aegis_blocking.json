@@ -1,8 +1,5 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "eternia_relics:item/aegis"
-  },
+  "parent": "eternia_relics:item/aegis",
   "display": {
     "thirdperson_righthand": {
       "rotation": [

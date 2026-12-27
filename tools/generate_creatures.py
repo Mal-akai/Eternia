@@ -700,21 +700,10 @@ def paint(cr, cubes, tw, th, seed):
                     img[yy_ + 1, fx + ex, :3] = eye * 0.6
     return Image.fromarray(img.astype(np.uint8), "RGBA")
 
-def egg_texture(cr):
-    L = cr["look"]; a, b = hexrgb(L["base"]), hexrgb(L.get("glow", L["accent"]) if L.get("glow") else L["accent"])
-    img = np.zeros((16, 16, 4), dtype=np.uint8)
-    rnd = np.random.default_rng(abs(hash(cr["id"])) % 2 ** 32)
-    for y in range(16):
-        for x in range(16):
-            dx, dy = (x - 7.5) / 5.4, (y - 8.8) / (6.6 if y > 8 else 7.4)
-            if dx * dx + dy * dy <= 1:
-                edge = dx * dx + dy * dy > 0.72
-                light = 1.15 - 0.35 * ((x + y) / 30)
-                col = a * light
-                if rnd.random() > 0.78 or (y % 5 == 2 and x % 4 == 1): col = b
-                if edge: col = col * 0.55
-                img[y, x, :3] = np.clip(col, 0, 255); img[y, x, 3] = 255
-    return Image.fromarray(img, "RGBA")
+if __package__:
+    from .creature_eggs import egg_texture
+else:
+    from creature_eggs import egg_texture
 
 # ---------------------------------------------------------------------------------------------------------------
 # Animations per rig (bones that a creature lacks are simply ignored by the engine).

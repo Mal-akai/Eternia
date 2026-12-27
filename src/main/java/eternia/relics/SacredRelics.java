@@ -67,7 +67,7 @@ public final class SacredRelics {
         new Spec("kusanagi", "Japanese • the grass-cutting sword", Theme.WIND, 23, -2.1, .15, .5, 3, 80,
             "Wide sweeping cuts", "Grass-Cutter", "A gale throws foes back, puts out your flames and turns fire on burning foes"),
         new Spec("ruyi_jingu_bang", "Chinese • the staff of Sun Wukong", Theme.PHYSICAL, 22, -2.2, .8, .3, 3, 240,
-            "Heavy knocks", "Grow!", "The staff grows for 10 seconds: 5 blocks more reach and wider sweeps"),
+            "Heavy knocks", "Grow!", "Grows to 50 blocks for 10 seconds. Combat reach increases by 5 blocks, with wider sweeps"),
         new Spec("tyrfing", "Norse • the cursed sword", Theme.DARK, 34, -2.4, .25, .1, 3, 200,
             "Kills restore 4 health. Once it draws blood it must kill within 30 seconds, or it cuts you", "Blood Price", "Pay a fifth of your health; your next blow strikes twice as hard"),
         new Spec("carnwennan", "Welsh • the dagger of King Arthur", Theme.DARK, 15, -1.2, 0, 0, 3, 240,
@@ -104,6 +104,21 @@ public final class SacredRelics {
 
     /** The relic this stack is, or null. */
     static Spec of(ItemStack stack) { return stack.getItem() instanceof Relic r ? r.spec() : null; }
+    /** Normalized visual growth for the third-person hand only. The short clock
+     * wraps every 4096 ticks so float model data stays precise on old worlds. */
+    public static float staffGrowth(ItemStack stack, long tick, float partial) {
+        if (!is(stack, "ruyi_jingu_bang")) return 0;
+        var data = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA);
+        if (data == null || data.floats().isEmpty()) return 0;
+        if (data.floats().getFirst() == 2f) return 1;
+        if (data.floats().getFirst() != 1f) return 0;
+        if (data.floats().size() < 2) return 1;
+        int end = data.floats().get(1).intValue();
+        float remaining = ((end - tick + 2048) & 4095L) - 2048 - partial;
+        float u = Math.clamp(Math.min(200 - remaining, remaining) / 12f, 0f, 1f);
+        return u * u * (3 - 2 * u);
+    }
+
     static boolean is(ItemStack stack, String id) { Spec s = of(stack); return s != null && s.id.equals(id); }
 
     interface Relic { Spec spec(); }
@@ -122,6 +137,8 @@ public final class SacredRelics {
         out.accept(Component.literal(s.power + " ").withStyle(ChatFormatting.AQUA)
             .append(Component.literal("(sneak + right-click)").withStyle(ChatFormatting.DARK_AQUA)));
         out.accept(Component.literal(s.effect).withStyle(ChatFormatting.GRAY));
+        if (s.id.equals("ruyi_jingu_bang"))
+            out.accept(Component.literal("Look straight up and sneak + right-click to toggle display size for free.").withStyle(ChatFormatting.YELLOW));
         int left = RelicPowers.charges(stack, s);
         out.accept(Component.literal("◆".repeat(left) + "◇".repeat(s.charges - left)).withStyle(ChatFormatting.AQUA)
             .append(Component.literal(" charges, restored at dawn").withStyle(ChatFormatting.DARK_GRAY)));

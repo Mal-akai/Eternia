@@ -124,7 +124,7 @@ public final class Progress {
     }
 
     private static void network(RegisterPayloadHandlersEvent event) {
-        var r = event.registrar("1");
+        var r = event.registrar("2");
         r.playToClient(ProgressSync.TYPE, ProgressSync.CODEC, (msg, ctx) -> ProgressClient.receive(msg));
         r.playToClient(BuildSync.TYPE, BuildSync.CODEC, (msg, ctx) -> BuildClient.state = msg);
         r.playToClient(eternia.mythic.MythicSync.TYPE, eternia.mythic.MythicSync.CODEC, (msg, ctx) -> eternia.mythic.MythicClient.receive(msg));
