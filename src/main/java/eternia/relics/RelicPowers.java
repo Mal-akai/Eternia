@@ -481,7 +481,7 @@ public final class RelicPowers {
             for (String k : List.of(THIRST, BLOOD, GROWN, SHROUD)) p.getPersistentData().remove(k);
             reach(p);
             if (s.id().equals("ruyi_jingu_bang")) {
-                float pitch = p.getXRot();
+                float previousPitch = p.getXRot();
                 double reachBefore = p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE);
                 try {
                     p.setXRot(-90f);
@@ -494,7 +494,7 @@ public final class RelicPowers {
                                 || p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE) != reachBefore)
                             bad.add("staff cosmetic size");
                     }
-                } finally { p.setXRot(pitch); }
+                } finally { p.setXRot(previousPitch); }
             }
             p.getCooldowns().removeCooldown(p.getCooldowns().getCooldownGroup(stack));
         }

@@ -404,6 +404,66 @@ def held(grip, k):
             out[f'{view}_{hand}hand'] = {'rotation': [0, -90 * sign, deg * sign], 'translation': t, 'scale': [round(s1, 3)] * 3}
     return out
 
+def forged(k, img, display):
+    """Fit stepped cross sections to the original silhouette. Merge equal-depth
+    rectangles so a large head isn't a pile of separate one-pixel boxes."""
+    def depth(x,y):
+        if not img.getpixel((x,y))[3]: return 0
+        u, v = x-y, abs(x+y-31)
+        if k == 'mjolnir':
+            if u < 4: return 1
+            if (x-20)**2+(y-11)**2 < 10: return 3.25
+            return 2.75 if v > 6 else 2.25
+        if k == 'aegis':
+            r = math.hypot(x-15.5, y-15.5)
+            return 2 if r < 5 else 1.4 if r < 9 else .8 if r < 12 else 1.15
+        if k.startswith('houyi_bow'):
+            return .25 if x+y>26 else 1.3 if abs(u)<4 else .8
+        if k == 'sharur': return 2.7 if u>8 else 1.5 if u>1 else .9
+        if k == 'rod_of_asclepius':
+            r,g,b,_ = img.getpixel((x,y))
+            return 1.25 if g>r else .8
+        if k == 'xiuhcoatl': return 1.4 if u>0 and v<4 else .8
+        if k == 'gungnir': return .85 if u<5 else 1.15 if v<2 else .45
+        guard = {'tyrfing':-10, 'carnwennan':-7, 'kusanagi':-10, 'zomorrodnegar':-14}[k]
+        if abs(u-guard) <= 2: return 1.15
+        if u < guard: return .85
+        if k=='zomorrodnegar': v = abs(x+y-32-max(0, u-3)*.19)
+        return .65 if v<1.5 else .32
+
+    depths = {(x,y):depth(x,y) for y in range(32) for x in range(32)}
+    pending = {p:d for p,d in depths.items() if d}
+    parts = []
+    while pending:
+        x,y = next(iter(pending))
+        d = pending[x,y]
+        right, bottom = x+1, y+1
+        while pending.get((right,y))==d: right += 1
+        while all(pending.get((i,bottom))==d for i in range(x,right)): bottom += 1
+        for j in range(y,bottom):
+            for i in range(x,right): del pending[i,j]
+        a,b,c,f = x/2,y/2,right/2,bottom/2
+        uv = {'south':[a,b,c,f], 'north':[c,b,a,f]}
+        # Only expose side walls at borders and changes of depth.
+        sides = [('west', [a,b,a+.5,f], [(x-1,j) for j in range(y,bottom)]),
+                 ('east', [c-.5,b,c,f], [(right,j) for j in range(y,bottom)]),
+                 ('up', [a,b,c,b+.5], [(i,y-1) for i in range(x,right)]),
+                 ('down', [a,f-.5,c,f], [(i,bottom) for i in range(x,right)])]
+        for face,tex,adj in sides:
+            if any(depths.get(p,0)<d for p in adj): uv[face]=tex
+        parts.append({'from':[a,16-f,8-d], 'to':[c,16-b,8+d],
+                      'faces':{side:{'texture':'#metal','uv':coords} for side,coords in uv.items()}})
+    display.update(ground=dict(translation=[0,2,0],scale=[.5]*3), fixed=dict(rotation=[0,180,0]))
+    return {'textures':{'metal':N+':item/'+k,'particle':'#metal'}, 'display':display,
+            'gui_light':'front', 'elements':parts}
+
+def bow_pose():
+    out = {}
+    for hand,sign in [('right',1),('left',-1)]:
+        out[f'thirdperson_{hand}hand'] = dict(rotation=[-80,-100*sign,-40*sign],translation=[-1,-2,2.5],scale=[.9]*3)
+        out[f'firstperson_{hand}hand'] = dict(rotation=[0,-90*sign,25*sign],translation=[1.13,3.2,1.13],scale=[.68]*3)
+    return out
+
 def staff_models(model, item, ref):
     """The grip at model Y=8 is the origin of the third-person stretch."""
     textures = {'shaft': 'minecraft:block/red_nether_bricks', 'gold': 'minecraft:block/gold_block',
@@ -454,15 +514,23 @@ def write(imgs):
     (ASSETS / 'textures/item').mkdir(parents=True)
     tex = lambda k: {'layer0': f'{N}:item/{k}'}
     ref = lambda k: {'type': 'minecraft:model', 'model': f'{N}:item/{k}'}
-    model = lambda k, d: js(ASSETS / f'models/item/{k}.json', d)
+    def model(k,d):
+        path = ASSETS / f'models/item/{k}.json'
+        if 'elements' in d and k != 'ruyi_staff':
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_text(json.dumps(d,separators=(',',':')).replace('{"from":','\n{"from":')+'\n')
+        else: js(path,d)
     item = lambda k, m: js(ASSETS / f'items/{k}.json', {'model': m})
     for k, im in imgs.items(): im.save(ASSETS / f'textures/item/{k}.png')
     lang = {'itemGroup.eternia_relics.sacred_relics': 'Eternia • Sacred Relics'}
     for k, (name, grip, size) in HELD.items():
         lang[f'item.{N}.{k}'] = name
-        if grip: model(k, {'parent': 'minecraft:item/handheld', 'textures': tex(k), 'display': held(grip, size)}); item(k, ref(k))
+        if grip:
+            if k == 'ruyi_jingu_bang': model(k, {'parent':'minecraft:item/handheld','textures':tex(k),'display':held(grip,size)})
+            else: model(k, forged(k, imgs[k], held(grip,size)))
+            item(k, ref(k))
     staff_models(model, item, ref)
-    for k in ('houyi_bow', 'houyi_bow_pulling_0', 'houyi_bow_pulling_1', 'houyi_bow_pulling_2'): model(k, {'parent': 'minecraft:item/bow', 'textures': tex(k)})
+    for k in ('houyi_bow', 'houyi_bow_pulling_0', 'houyi_bow_pulling_1', 'houyi_bow_pulling_2'): model(k, forged(k, imgs[k], bow_pose()))
     item('houyi_bow', {'type': 'minecraft:condition', 'property': 'minecraft:using_item', 'on_false': ref('houyi_bow'), 'on_true': {
         'type': 'minecraft:range_dispatch', 'property': 'minecraft:use_duration', 'scale': .05, 'fallback': ref('houyi_bow_pulling_0'),
         'entries': [{'threshold': .65, 'model': ref('houyi_bow_pulling_1')}, {'threshold': .9, 'model': ref('houyi_bow_pulling_2')}]}})
@@ -472,8 +540,8 @@ def write(imgs):
             out[f'thirdperson_{hand}hand'] = {'rotation': [0, 90 * sign, 0], 'translation': [3, 0, 3], 'scale': [1.05] * 3}
             out[f'firstperson_{hand}hand'] = {'rotation': [0, turn * sign, 0], 'translation': place, 'scale': [size] * 3}
         return out
-    model('aegis', {'parent': 'minecraft:item/generated', 'textures': tex('aegis'), 'display': shield(12, [.5, .5, 0], .6)})
-    model('aegis_blocking', {'parent': 'minecraft:item/generated', 'textures': tex('aegis'), 'display': shield(0, [-4.5, 3, 0], .7)})
+    model('aegis', forged('aegis', imgs['aegis'], shield(12, [.5, .5, 0], .6)))
+    model('aegis_blocking', {'parent': N+':item/aegis', 'display': shield(0, [-4.5, 3, 0], .7)})
     item('aegis', {'type': 'minecraft:condition', 'property': 'minecraft:using_item', 'on_false': ref('aegis'), 'on_true': ref('aegis_blocking')})
     for k, name in PARTS.items(): lang[f'item.{N}.{k}'] = name; model(k, {'parent': 'minecraft:item/generated', 'textures': tex(k)}); item(k, ref(k))
     for k, name in SHATTERED.items():
