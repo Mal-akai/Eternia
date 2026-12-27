@@ -9,6 +9,19 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Earning Physical and Magika Points
+
+Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): "how do players actually gain more physical and magika points". All numbers are drafts.
+
+- **Fixed: Magika Points could not be earned.** They only came from Tao above 50, and Systemus seals every soul at 10.
+- **What you use is what grows.** Fighting, mining and now **Stamina skills** give Physical Points. **Mana skills, spells and runes** give Magika Points. Each counts once every 5 seconds, 1 to 3 points by aptitude. Halflings get 5 Physical, elves 5 Magika.
+- **A strong foe doubles both:** anything with 50 hearts or more, for 10 seconds after the last blow.
+- **Building circuits no longer lowers your maximum Mana.** Spent points keep holding Mana, as spent Physical Points already did for Stamina.
+- **Character page:** ranks ready to spend, a bar to the next rank and what to do for more. Points are called Magika Points, not W.
+- **While playing:** a message the first time you earn each kind, a note halfway to a rank, and a chime when a rank is ready. The Codex Guide has a "Getting stronger" part.
+- **Unchanged:** 50 points per rank, the rate for fighting and mining, and sprinting, which still trains only once the Tao seal lifts.
+- **Test:** the launch test trains both kinds, against a strong foe too.
+
 # Rolls with a theme, clearer abilities and a race reroll
 
 Author: Claude. Asked for by GOD/Noxys (27 Dec 2026).

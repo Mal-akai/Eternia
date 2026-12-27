@@ -11,6 +11,7 @@ final class Cultivation {
     static int aptitude(CompoundTag d){return d.contains("aptitude")?Math.clamp(d.getIntOr("aptitude",0),0,2):1;}
     static String aptitudeName(CompoundTag d){return switch(aptitude(d)){case 0->"Physical";case 2->"Magika";default->"Balanced";};}
     static int workoutGain(CompoundTag d){return eternia.race.Birth.HALFLING.equals(birth(d))?5:3-aptitude(d);}
+    static int channelGain(CompoundTag d){return eternia.race.Birth.ELF.equals(birth(d))?5:1+aptitude(d);}
     /** What humankind was born as: elves are all mana, halflings all body. It stays with the soul when the body turns. */
     static String birth(CompoundTag d){return d.getStringOr(eternia.race.Birth.AS,"");}
     static int conversionLimit(CompoundTag d){return 5<<aptitude(d);}
@@ -58,7 +59,9 @@ final class Cultivation {
     static final int ASSIST_STAMINA=60, ASSIST_MANA=60;
     static int staminaMax(CompoundTag d){return (int)Math.min(100000,(40L+natural(d)+fused(d)+(Tao.sealed(d)?ASSIST_STAMINA:0))*(d.getStringOr("race","").equals(eternia.race.Vampire.VAMPIRE)?1:eternia.race.Birth.stamina(birth(d))));}
     static int stamina(CompoundTag d){return Math.clamp(d.getIntOr("stamina",0),0,staminaMax(d));}
-    static int manaMax(CompoundTag d){return (int)Math.round((workers(d)+(Tao.sealed(d)?ASSIST_MANA:0)+Circuits.mana(d))*eternia.race.Birth.mana(birth(d))*eternia.race.DragonBlood.mana(d));}
+    /** Magika Points built into circuits. They still hold Mana, as spent Physical Points still hold Stamina. */
+    static int bound(CompoundTag d){return monarch(d)?CIRCUIT_COST*Circuits.used(d.getIntOr("circuits",0))+SKILL_COST*magicalSkills(d.getIntOr("allocation",0)):0;}
+    static int manaMax(CompoundTag d){return (int)Math.round((workers(d)+bound(d)+(Tao.sealed(d)?ASSIST_MANA:0)+Circuits.mana(d))*eternia.race.Birth.mana(birth(d))*eternia.race.DragonBlood.mana(d));}
     static int mana(CompoundTag d){return Math.clamp(d.getIntOr("manaBalance",0),0,manaMax(d));}
     static boolean init(CompoundTag d){
         if(d.getIntOr("cultivationVersion",0)==1)return false;
@@ -146,14 +149,8 @@ final class Cultivation {
     }
     static void train(ServerPlayer p,CompoundTag d,int cost){
         if(!Energy.survival(p)||!payStamina(d,cost))return;
-        long now=Meditation.clock(p);
-        if(now>=d.getLongOr("nextWorkout",0L)){
-            int before = freeRanks(d);
-            d.putInt("naturalPP",Math.min(POINT_CAP,natural(d)+workoutGain(d)));
-            notifyRank(p,d,before);
-            d.putLong("nextWorkout",now+100);
-        }
-        d.putLong("lastExertion",now);Meditation.get(p).setDirty();
+        d.putLong("lastExertion",Meditation.clock(p));
+        Training.exercise(p,Training.Kind.BODY);
     }
     static void notifyRank(ServerPlayer p, CompoundTag d, int before) {
         if (PlayerPoints.systemus(p) && freeRanks(d) > before) p.sendOverlayMessage(net.minecraft.network.chat.Component.literal(
