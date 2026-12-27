@@ -11,6 +11,24 @@ import net.minecraft.world.item.Items;
 public final class DungeonKeyTest {
     private DungeonKeyTest() {}
 
+    /** Old default theme files get the new monsters, edited ones are left alone, and every monster is a real one that hits. */
+    private static String themes(ServerLevel l) {
+        try {
+            var dir = java.nio.file.Files.createTempDirectory("eternia_themes");
+            var old = dir.resolve("zombie_crypt.json"); var edited = dir.resolve("spider_nest.json");
+            java.nio.file.Files.writeString(old, DungeonContent.defaultFile(0, "minecraft:zombie", "minecraft:husk", "Zombies • Husks"));
+            java.nio.file.Files.writeString(edited, "{}");
+            DungeonContent.seedDefaultExamples(dir);
+            boolean ok = java.nio.file.Files.readString(old).equals(DungeonContent.defaultFile(0)) && java.nio.file.Files.readString(edited).equals("{}");
+            for (var f : new java.nio.file.Path[]{old, edited, dir}) java.nio.file.Files.delete(f);
+            for (var t : DungeonTheme.values()) for (var type : java.util.List.of(t.boss(), t.minion())) {
+                var m = type.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                ok &= m != null && m.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) != null;
+            }
+            return ok ? "themes updated and armed" : "themes FAILED";
+        } catch (Exception e) { return "themes FAILED " + e; }
+    }
+
     public static String test(ServerPlayer p, BlockPos vault) {
         ItemStack mainBefore = p.getMainHandItem().copy(), offBefore = p.getOffhandItem().copy();
         StringBuilder out = new StringBuilder("keys:");
@@ -50,6 +68,9 @@ public final class DungeonKeyTest {
         out.append("; sealed vault keys ").append(sealed / 4).append("% of found uncommon keys");
         out.append("; fragments ").append(DungeonKeyFragmentItem.part(DungeonKeyFragmentItem.of(1))).append('/')
             .append(DungeonKeyFragmentItem.part(DungeonKeyFragmentItem.of(2))).append('/').append(DungeonKeyFragmentItem.part(DungeonKeyFragmentItem.of(3)));
+        for (var style : com.eternia.dungeons.layout.StairPath.Style.values())
+            out.append("; ").append(style).append(" stairs ").append(com.eternia.dungeons.layout.StairPath.walkable(com.eternia.dungeons.layout.StairPath.steps(style)) ? "walkable" : "blocked FAILED");
+        out.append("; ").append(themes(p.level()));
         if (vault != null) {
             ServerLevel l = p.level().getServer().overworld();
             BlockPos lock = vault.offset(0, -10, 13);
