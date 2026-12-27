@@ -114,6 +114,7 @@ public final class Evolution {
         if (!(e instanceof Mob m) || !(m.level() instanceof ServerLevel w)) return;
         // Fire, explosions and the void leave no body to rise.
         if (how.is(DamageTypeTags.IS_FIRE) || how.is(DamageTypeTags.IS_EXPLOSION) || how.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        if (m.getPersistentData().getBooleanOr("eternia_judged", false)) return;   // a demon sent this soul on
         Step.of(id(m), Step.When.DEATH).ifPresent(s -> wait(w, m, s));
     }
 

@@ -31,6 +31,7 @@ Facts marked **CANON** come from GOD/Noxys. Everything marked **PROPOSAL** was w
 Limits: half-bloods feel hunger more (a dragon body runs hot), and Dragon's Presence makes stealth around animals harder while it is active.
 
 ## Demon Physiology (direction CANON; skill names PROPOSAL)
+Tiers, Virtues, Sins and the common births: [DEMONKIND.md](../DEMONKIND.md).
 - **Energy Body:** demons are made of energy. They have a much larger mana pool, regenerate it fast, and control it finely.
 - **Mana Is Life (CANON):** at 0 mana a demon loses health very fast, then dies. Respawn is on, so managing energy is up to the player.
 - **Dematerialize (CANON):** ghost form. Physical damage passes through you; only magical damage harms you, and it hits **twice as hard**. It drains mana while held.

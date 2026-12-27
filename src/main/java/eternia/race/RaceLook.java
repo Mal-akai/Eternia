@@ -30,6 +30,7 @@ public final class RaceLook {
     static void appearance(ServerPlayer p, String r) {
         int saved = eternia.artisans.PlayerPoints.journal(p).getIntOr("appearance",0);
         int visible = "demon".equals(r) ? (saved & 15) | 16 : saved & 3;
+        if (Demon.kind(p) == DemonKind.DIABLO && (visible & 12) == 0) visible |= 8;   // beasts have horns whether they chose them or not
         if (p.getData(STYLE) != visible) p.setData(STYLE,visible);
     }
 

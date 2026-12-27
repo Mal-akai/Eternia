@@ -69,12 +69,17 @@ public record RaceSync(String race, String born, List<Row> rows) implements Cust
         String wish = j.getStringOr("wishSkill","");
         if (Birth.born(p) && wish.startsWith("wish_")) ids.add(wish);
         if (race.equals("dragon")) ids.addAll(Physiology.DRAGON_SKILLS);
-        else if (race.equals("demon")) ids.addAll(Physiology.DEMON_SKILLS);
+        else if (race.equals("demon")) ids.addAll(Demon.skills(p));
         else if (race.equals(DragonBlood.LIZARDFOLK)) ids.addAll(DragonBlood.LIZARD_SKILLS);
         else if (DragonBlood.look(p,race) == DragonLook.SCALES) ids.addAll(DragonBlood.SCALE_SKILLS);
         for (String id : ids) {
             var a = Abilities.ALL.get(id);
             if (a == null) continue;
+            if (id.startsWith("demon_")) {
+                String wrong = Demon.blocked(p, id);
+                rows.add(new Row(id, a.name(), a.description() + (wrong == null ? "" : " " + wrong), wrong != null ? "Locked" : learned.contains(id) ? "Learned" : "Unlock", -1));
+                continue;
+            }
             boolean tail = id.equals("dragon_tail") && !learned.contains("dragon_claw");
             rows.add(new Row(id,a.name(),a.description() + (tail ? " Requires Dragon Claw." : ""),
                 learned.contains(id) ? "Learned" : tail ? "Locked" : "Unlock",-1));
@@ -89,6 +94,8 @@ public record RaceSync(String race, String born, List<Row> rows) implements Cust
                     j.getBooleanOr(FLIGHT,false),air,FLIGHT_AT,flaps,BOOSTS);
             }
         }
+        if (race.equals("demon")) for (int t = Demon.tier(p) + 1; t <= Demon.BARON; t++)
+            meter(rows, "Tier " + t + ": " + Demon.NAMES[t], Demon.GAINS[t].replaceAll("\\*\\*|\\{[+-]|}", "") + " Devour Tao by killing.", Demon.essence(p), Demon.NEEDS[t], "essence");
         for (Step s : Step.ALL) if (s.from().equals(Step.RACE + race)) {
             String name = Lineage.subrace(s.toRace());
             switch (s.when()) {
@@ -118,7 +125,8 @@ public record RaceSync(String race, String born, List<Row> rows) implements Cust
                 default -> {}
             }
         }
-        return new RaceSync(race,Birth.born(p) ? Birth.as(p) : race,rows);
+        String shown = Demon.shown(p);
+        return new RaceSync(shown,Birth.born(p) ? Birth.as(p) : shown,rows);
     }
 
     private static int pct(double n,double goal) { return (int)Math.clamp(n*100/goal,0,100); }
