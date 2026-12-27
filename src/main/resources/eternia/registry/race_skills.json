@@ -73,7 +73,12 @@
    "range": 0,
    "radius": 0,
    "theme": "WIND",
-   "do": [["race", "tail"]],
+   "do": [
+    [
+     "race",
+     "tail"
+    ]
+   ],
    "stamina": 16
   },
   {
@@ -115,7 +120,7 @@
   {
    "id": "demon_dematerialize",
    "name": "Dematerialize",
-   "desc": "Toggle ghost form: physical damage passes through you, magic hits twice as hard. Drains mana.",
+   "desc": "Toggle **ghost form**: blades pass through you, magic hits **twice as hard**. Drains Mana. From **Constable** you also walk through walls.",
    "fuel": "MANA",
    "cost": 5,
    "cd": 3,
@@ -123,12 +128,9 @@
    "range": 0,
    "radius": 0,
    "theme": "DARK",
-   "do": [
-    [
-     "race",
-     "ghost"
-    ]
-   ]
+   "do": [],
+   "tier": 1,
+   "act": "ghost"
   },
   {
    "id": "demon_mana_sense",
@@ -146,7 +148,264 @@
      "race",
      "sense"
     ]
+   ],
+   "tier": 1
+  },
+  {
+   "id": "demon_art_hellspark",
+   "name": "Hellspark",
+   "desc": "**Low art.** Flick a spark of hellfire: **7 fire damage** within 16 blocks, and it burns for 4 seconds.",
+   "fuel": "MANA",
+   "cost": 16,
+   "cd": 4,
+   "target": "aimed",
+   "range": 16,
+   "radius": 0,
+   "theme": "FIRE",
+   "tier": 1,
+   "do": [
+    [
+     "damage",
+     7,
+     "FIRE"
+    ],
+    [
+     "fire",
+     4
+    ]
    ]
+  },
+  {
+   "id": "demon_art_pickpocket",
+   "name": "Pickpocket the Soul",
+   "desc": "**Low art.** 4 dark damage within 16 blocks, and you **steal 20 Mana**.",
+   "fuel": "MANA",
+   "cost": 8,
+   "cd": 10,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "DARK",
+   "tier": 1,
+   "act": "steal",
+   "do": []
+  },
+  {
+   "id": "demon_art_dread",
+   "name": "Dread Parade",
+   "desc": "**Mid art.** Everything in a **9-block cone** takes 5 dark damage and is **afraid** for 6 seconds.",
+   "fuel": "MANA",
+   "cost": 34,
+   "cd": 16,
+   "target": "cone",
+   "range": 0,
+   "radius": 9,
+   "theme": "DARK",
+   "tier": 3,
+   "do": [
+    [
+     "damage",
+     5,
+     "DARKNESS"
+    ],
+    [
+     "effect",
+     "eternia:fear",
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "demon_art_step",
+   "name": "Umbral Step",
+   "desc": "**Mid art.** **Teleport 14 blocks** to where you look.",
+   "fuel": "MANA",
+   "cost": 24,
+   "cd": 8,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "DARK",
+   "tier": 3,
+   "do": [
+    [
+     "blink",
+     14
+    ]
+   ]
+  },
+  {
+   "id": "demon_magic_sight",
+   "name": "Magical Sight",
+   "desc": "See **all mana** around you for 30 seconds, and how strong it is.",
+   "fuel": "MANA",
+   "cost": 10,
+   "cd": 30,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "DARK",
+   "tier": 3,
+   "act": "sight",
+   "do": []
+  },
+  {
+   "id": "demon_art_grave",
+   "name": "Grave Hands",
+   "desc": "**High art.** Hands reach out of the ground: **12 dark damage** within 5 blocks of where you look, and it is **held for 3 seconds**.",
+   "fuel": "MANA",
+   "cost": 60,
+   "cd": 18,
+   "target": "aimed_area",
+   "range": 20,
+   "radius": 5,
+   "theme": "DARK",
+   "tier": 4,
+   "do": [
+    [
+     "damage",
+     12,
+     "DARKNESS"
+    ],
+    [
+     "effect",
+     "minecraft:slowness",
+     3,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "demon_art_nightfall",
+   "name": "Nightfall Decree",
+   "desc": "**High art.** Night falls **10 blocks** around you: **18 dark damage** and 4 seconds of blindness.",
+   "fuel": "MANA",
+   "cost": 90,
+   "cd": 40,
+   "target": "area",
+   "range": 0,
+   "radius": 10,
+   "theme": "DARK",
+   "tier": 4,
+   "do": [
+    [
+     "damage",
+     18,
+     "DARKNESS"
+    ],
+    [
+     "effect",
+     "minecraft:blindness",
+     4,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "demon_exorcism",
+   "name": "Exorcism",
+   "desc": "**Lift every curse** from whoever you look at, or yourself. Throws out possessing demons and **burns the undead for 12**. Curses stronger than you stay.",
+   "fuel": "MANA",
+   "cost": 40,
+   "cd": 15,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "LIGHT",
+   "tier": 4,
+   "act": "exorcism",
+   "do": []
+  },
+  {
+   "id": "demon_possess",
+   "name": "Possession",
+   "desc": "**In ghost form**, look at a living being within 8 blocks and **wear its body**. Creatures can resist. Players are asked first. Cast again to leave.",
+   "fuel": "MANA",
+   "cost": 30,
+   "cd": 10,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "DARK",
+   "tier": 4,
+   "act": "possess",
+   "do": []
+  },
+  {
+   "id": "demon_command",
+   "name": "Command",
+   "desc": "Blazes, ghasts, vexes and magma cubes **serve you for 60 seconds** and hunt what you look at. Lower demons **kneel**. Adjudicators can resist.",
+   "fuel": "MANA",
+   "cost": 60,
+   "cd": 45,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "DARK",
+   "tier": 5,
+   "act": "command",
+   "do": []
+  },
+  {
+   "id": "demon_threshold",
+   "name": "Between Worlds",
+   "desc": "**Step into the spirit world**, or back. Always **free**. Players sneaking beside you come along.",
+   "fuel": "MANA",
+   "cost": 0,
+   "cd": 10,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "DARK",
+   "tier": 5,
+   "act": "threshold",
+   "do": []
+  },
+  {
+   "id": "demon_deal",
+   "name": "Soul Deal",
+   "desc": "Offer a player a **gift until death**; then you take their Tao. Villagers can sign too. **Sneak** to change the gift.",
+   "fuel": "MANA",
+   "cost": 20,
+   "cd": 5,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "FIRE",
+   "tier": 5,
+   "act": "deal",
+   "do": []
+  },
+  {
+   "id": "demon_judge",
+   "name": "Judgement",
+   "desc": "**Send a soul below half health on.** Standing: **heaven**, heals your side. Sneaking: **hell**, gives Mana and double essence. It can resist.",
+   "fuel": "MANA",
+   "cost": 70,
+   "cd": 20,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "LIGHT",
+   "tier": 5,
+   "act": "judge",
+   "do": []
+  },
+  {
+   "id": "demon_soul_sight",
+   "name": "Soul Sight",
+   "desc": "See **every soul** around you for 30 seconds, and how strong it is.",
+   "fuel": "MANA",
+   "cost": 10,
+   "cd": 30,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "TAO",
+   "tier": 5,
+   "act": "souls",
+   "do": []
   },
   {
    "id": "wish_quick_getaway",

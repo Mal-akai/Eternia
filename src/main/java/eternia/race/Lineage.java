@@ -10,7 +10,7 @@ public final class Lineage {
     private static final List<String> HUMANKIND = List.of("human", Birth.ELF, Birth.HALFLING);
 
     public static String species(String race) {
-        return switch (race) {
+        return switch (base(race)) {
             case "" -> "Unassigned";
             case "dragon" -> "Dragonkind";
             case "demon" -> "Demonkind";
@@ -19,13 +19,29 @@ public final class Lineage {
         };
     }
 
+    /** The race id without a demon's tier and birth ("demon:3:greed"). */
+    public static String base(String race) { int at = race.indexOf(':'); return at < 0 ? race : race.substring(0, at); }
+    private static String[] parts(String race) { return (race + ":1:").split(":", -1); }
+    private static int tier(String race) { return Integer.parseInt(parts(race)[1]); }
+    private static DemonKind kind(String race) { return DemonKind.of(parts(race)[2]); }
+
     public static String subrace(String race) {
+        if (base(race).equals("demon")) {
+            var kind = kind(race);
+            return Demon.NAMES[tier(race)] + (kind == DemonKind.PLAIN ? "" : ", " + kind.full());
+        }
         return switch (race) {
             case "" -> "Not chosen yet";
             case "dragon" -> "Half-dragon";
-            case "demon" -> "Half-demon";
             default -> Character.toUpperCase(race.charAt(0)) + race.substring(1);
         };
+    }
+
+    /** What a demon's birth and tier give, or nothing for other races. */
+    public static String demon(String race) {
+        if (!base(race).equals("demon")) return "";
+        var kind = kind(race);
+        return "**Mana is your life:** {-at 0 you die}\n" + (kind == DemonKind.PLAIN ? "" : kind.power + "\n" + (kind.shared().isEmpty() ? "" : kind.shared() + "\n"));
     }
 
     /** Subraces a White Room choice ("human", "demon" or "dragon") can be born as. */
@@ -43,6 +59,11 @@ public final class Lineage {
 
     /** The subraces of a White Room choice, for {@link eternia.text.Emphasis}. */
     public static String about(String kind) {
+        if (kind.equals("demon")) {
+            var out = new StringBuilder("**TIERS YOU RISE THROUGH BY KILLING**");
+            for (int t = Demon.CAMBION; t <= Demon.BARON; t++) out.append("\n**").append(t).append(" ").append(Demon.NAMES[t]).append(":** ").append(Demon.GAINS[t].replace("**", ""));
+            return out.toString();
+        }
         if (!kind.equals("human")) return "**Subraces:** only " + subrace(kind) + " for now.";
         int human = 100 - 2 * Birth.ODDS;
         var out = new StringBuilder("**SUBRACES YOU CAN BE BORN AS**");

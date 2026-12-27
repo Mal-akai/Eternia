@@ -9,6 +9,17 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Demonkind rises: five tiers
+
+Author: Claude. Designed by GOD/Noxys (27 Dec 2026); details and numbers in `docs/DEMONKIND.md`.
+
+- **Five tiers:** Cambion, Servitor, Constable, Adjudicator, Baron or Baroness. **Kill to rise**: the Tao you devour becomes essence. **Codex > Racial** shows what each tier needs and opens.
+- **Servitor:** energy theft and spirit damage are **halved**, but **iron, gold and copper weapons hurt 50% more**.
+- **Constable:** ghosts **walk through walls**. Bedrock, silver and lead stop them. Sneak to sink, jump to rise.
+- **Adjudicator:** **Exorcism**, and **Possession**: wear a creature's body, or ask a player to let you in.
+- **Baron:** command lesser demons, step into the **spirit world**, make **soul deals**, send souls to **heaven or hell**.
+- **Fixed:** a demon's double Mana, fast refill and ghost drain worked on a hidden pool. They now use the **Mana bar you see**.
+
 # Rolls with a theme, clearer abilities and a race reroll
 
 Author: Claude. Asked for by GOD/Noxys (27 Dec 2026).

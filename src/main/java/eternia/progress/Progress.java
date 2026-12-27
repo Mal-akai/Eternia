@@ -298,6 +298,7 @@ public final class Progress {
         if (ability == null || !owned(p).contains(ability.id())) return;
         if (signer != null && !ability.id().equals(SpellPacts.ID)) return;
         String refusal = eternia.magic.Magic.blocked(p, ability.id());
+        if (refusal == null) refusal = eternia.race.Demon.blocked(p, ability.id());
         if (refusal != null) { p.sendOverlayMessage(Component.literal(refusal)); return; }
         if (eternia.unique.Uniques.again(p, ability.id())) return;   // letting go, or changing a choice
         long now = p.level().getGameTime();
@@ -335,6 +336,7 @@ public final class Progress {
         var build = Builds.begin(p, ability.id());
         boolean hit, fight = Mastery.fighting(p);
         try { hit = pact ? SpellPacts.seal(p, signer) : Mastery.cast(p, ability); } finally { eternia.word.SpecPowers.end(); Builds.end(); }
+        if (eternia.race.Demon.refused() && !hit) return;   // it said why itself
         if (!hit && eternia.unique.Uniques.is(ability.id()) && eternia.unique.Uniques.refused()) return;   // it said why itself
         // No creature in sight is not a reason to refuse (Noxys): the move still goes off where you look, to show it
         // off or hit a tree. Only a refusal with a creature in sight (some other rule) stops it.
@@ -452,7 +454,7 @@ public final class Progress {
             PlayerPoints.stamina(p), PlayerPoints.mana(p), eternia.life.Souls.of(p).current(), PlayerPoints.monarch(p),
             eternia.word.Words.revealed(p), eternia.word.Words.stage(p), wordCd[0], wordCd[1], eternia.word.Words.selectedIndex(p), skills(p), PlayerPoints.sealed(p), PlayerPoints.soulPeak(p), PlayerPoints.systemus(p), preset(p),
             Packages.owned(p) == null ? "" : Packages.owned(p).id(), Packages.mastery(p),
-            MasteryRules.all(PlayerPoints.journal(p)), Mastery.human(p), eternia.race.Physiology.race(p)));
+            MasteryRules.all(PlayerPoints.journal(p)), Mastery.human(p), eternia.race.Demon.shown(p)));
     }
 
 }

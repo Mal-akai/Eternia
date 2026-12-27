@@ -58,7 +58,7 @@ final class Cultivation {
     static final int ASSIST_STAMINA=60, ASSIST_MANA=60;
     static int staminaMax(CompoundTag d){return (int)Math.min(100000,(40L+natural(d)+fused(d)+(Tao.sealed(d)?ASSIST_STAMINA:0))*(d.getStringOr("race","").equals(eternia.race.Vampire.VAMPIRE)?1:eternia.race.Birth.stamina(birth(d))));}
     static int stamina(CompoundTag d){return Math.clamp(d.getIntOr("stamina",0),0,staminaMax(d));}
-    static int manaMax(CompoundTag d){return (int)Math.round((workers(d)+(Tao.sealed(d)?ASSIST_MANA:0)+Circuits.mana(d))*eternia.race.Birth.mana(birth(d))*eternia.race.DragonBlood.mana(d));}
+    static int manaMax(CompoundTag d){return eternia.race.Demon.mana(d,(int)Math.round((workers(d)+(Tao.sealed(d)?ASSIST_MANA:0)+Circuits.mana(d))*eternia.race.Birth.mana(birth(d))*eternia.race.DragonBlood.mana(d)));}
     static int mana(CompoundTag d){return Math.clamp(d.getIntOr("manaBalance",0),0,manaMax(d));}
     static boolean init(CompoundTag d){
         if(d.getIntOr("cultivationVersion",0)==1)return false;
