@@ -1,7 +1,7 @@
 """Original Sacred Relic pixel art (32x32), drawn from scratch by this script.
 
 Every sprite is built from small hand-picked colour ramps (docs/ART_STYLE.md): dark tinted outline, light from the
-top left, a few shade steps per material. Held items use the same sprite, extruded by the game and scaled per weapon.
+top left, a few shade steps per material. The staff has a separate 3D model in hand.
 Run from the repository root with Pillow installed: python3 tools/generate_sacred_relics.py
 (add --sheet to redraw the review pictures in docs/art instead)
 """
@@ -404,6 +404,49 @@ def held(grip, k):
             out[f'{view}_{hand}hand'] = {'rotation': [0, -90 * sign, deg * sign], 'translation': t, 'scale': [round(s1, 3)] * 3}
     return out
 
+def staff_models(model, item, ref):
+    """The grip at model Y=8 is the origin of the third-person stretch."""
+    textures = {'shaft': 'minecraft:block/red_nether_bricks', 'gold': 'minecraft:block/gold_block',
+                'silk': 'minecraft:block/red_wool', 'iron': 'minecraft:block/polished_blackstone',
+                'light': 'minecraft:block/ochre_froglight_side', 'particle': '#gold'}
+    parts = []
+    def section(lo, hi, radius, material, turn=0):
+        faces = {f: {'texture': '#' + material, 'uv': [0, 0, 8, min(16, max(2, (hi-lo)*2))]}
+                 for f in ('north','east','south','west','up','down')}
+        piece = {'from': [8-radius,lo,8-radius], 'to': [8+radius,hi,8+radius], 'faces': faces}
+        if turn: piece['rotation'] = {'axis':'y', 'angle':turn, 'origin':[8,8,8]}
+        parts.append(piece)
+    section(6,32,.84,'shaft')
+    section(6.95,9.35,.94,'iron')
+    for y in (7.1,7.65,8.2,8.75):
+        section(y,y+.22,.97,'silk')
+    for y in (6.8,9.35,10,27.6,28.25):
+        section(y,y+.18,1.03,'gold',45)
+    section(28.5,30.5,.95,'iron')
+    for y in (28.6,29.2,29.8):
+        section(y,y+.28,1.07,'gold',45)
+    for y in (6,30.5):
+        section(y,y+.65,1.15,'gold')
+        section(y+.2,y+.35,1.21,'light')
+    section(31.15,31.8,1.02,'gold',45)
+    section(31.8,32,.9,'light')
+    def hands(grown):
+        display = {}
+        for side,sign in [('right',1),('left',-1)]:
+            display['thirdperson_'+side+'hand'] = dict(rotation=[0,-90*sign,0],
+                translation=[0,0,1.4],scale=[1.3,1.5,1.3])
+            # The local view keeps a thin grip at the edge of the screen.
+            display['firstperson_'+side+'hand'] = dict(rotation=[0,-90*sign,-14*sign],
+                translation=[1.4,1.2,1], scale=[.87,1.32,.87] if grown else [.8,.82,.8])
+        return display
+    model('ruyi_staff', dict(textures=textures, elements=parts, display=hands(False)))
+    model('ruyi_jingu_bang_grown', {'parent': N+':item/ruyi_staff', 'display':hands(True)})
+    held = {'type':'minecraft:range_dispatch','property':'minecraft:custom_model_data','index':0,
+            'entries':[{'threshold':1,'model':ref('ruyi_jingu_bang_grown')}], 'fallback':ref('ruyi_staff')}
+    item('ruyi_jingu_bang', {'type':'minecraft:select','property':'minecraft:display_context',
+        'cases':[{'when':['firstperson_lefthand','firstperson_righthand','thirdperson_lefthand','thirdperson_righthand'],
+                  'model':held}], 'fallback':ref('ruyi_jingu_bang')})
+
 def write(imgs):
     import shutil
     for old in ('textures/item', 'models/item', 'items'): shutil.rmtree(ASSETS / old, ignore_errors=True)
@@ -418,9 +461,7 @@ def write(imgs):
     for k, (name, grip, size) in HELD.items():
         lang[f'item.{N}.{k}'] = name
         if grip: model(k, {'parent': 'minecraft:item/handheld', 'textures': tex(k), 'display': held(grip, size)}); item(k, ref(k))
-    model('ruyi_jingu_bang_grown', {'parent': 'minecraft:item/handheld', 'textures': tex('ruyi_jingu_bang'), 'display': held((11, 21), 3.6)})
-    item('ruyi_jingu_bang', {'type': 'minecraft:range_dispatch', 'property': 'minecraft:custom_model_data', 'index': 0,
-        'entries': [{'threshold': 1, 'model': ref('ruyi_jingu_bang_grown')}], 'fallback': ref('ruyi_jingu_bang')})
+    staff_models(model, item, ref)
     for k in ('houyi_bow', 'houyi_bow_pulling_0', 'houyi_bow_pulling_1', 'houyi_bow_pulling_2'): model(k, {'parent': 'minecraft:item/bow', 'textures': tex(k)})
     item('houyi_bow', {'type': 'minecraft:condition', 'property': 'minecraft:using_item', 'on_false': ref('houyi_bow'), 'on_true': {
         'type': 'minecraft:range_dispatch', 'property': 'minecraft:use_duration', 'scale': .05, 'fallback': ref('houyi_bow_pulling_0'),
