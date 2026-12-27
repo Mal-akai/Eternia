@@ -60,11 +60,34 @@ public final class Birth {
         j.putString("race", birth);
         DragonBlood.clear(j);
         Vampire.clear(j);
+        body(p, birth);
+    }
+    private static void body(ServerPlayer p, String birth) {
         PlayerPoints.save(p);
         Physiology.passives(p, birth);
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
         RaceLook.update(p, birth);
     }
+
+    /**
+     * Rolls the birth again for God Coins (GOD/Noxys, 27 Dec 2026: "a race reroll option"), at the same odds as a new
+     * soul. A living human, elf or halfling becomes the result at once and keeps everything else, dragon blood included.
+     * Someone still in the White Room only changes what choosing Humankind would make them. Returns the new birth.
+     */
+    public static String again(ServerPlayer p, boolean made) {
+        reroll(p);
+        String birth = offered(p);
+        if (made) {
+            var j = PlayerPoints.journal(p);
+            j.putInt("aptitude", aptitude(j.getIntOr(LEANING, 50)));
+            j.putString(AS, birth);
+            j.putString("race", birth);
+            body(p, birth);
+        }
+        return birth;
+    }
+    /** The odds in words, for the reroll page. */
+    public static String odds() { return "**" + ODDS + "%** elf, **" + ODDS + "%** halfling, **" + (100 - 2 * ODDS) + "%** human"; }
     /** What they were born as; characters from before this existed are human. */
     public static String as(ServerPlayer p) { String b = PlayerPoints.journal(p).getStringOr(AS, ""); return humankind(b) ? b : "human"; }
 

@@ -101,7 +101,7 @@ public final class Creation {
         TICKETS.put(p.getUUID(), new Ticket(ticket, !exchange, shown.stream().map(o -> o.id()).toList()));
         int coins = (int) Math.min(Integer.MAX_VALUE, com.eternia.glory.shop.Purse.total(p));
         PacketDistributor.sendToPlayer(p, new CreationOpen(names, desc, exchange ? 0 : rerollsLeft(p),
-            exchange ? "human" : eternia.race.Birth.offered(p), coins, ticket, exchange, notice));
+            exchange ? eternia.race.Physiology.race(p) : eternia.race.Birth.offered(p), coins, ticket, exchange, notice, eternia.progress.GiftTheme.line(shown)));
     }
 
     static int rerollsLeft(ServerPlayer p) { return Math.max(0, REROLLS - PlayerPoints.journal(p).getIntOr("creationRerolls", 0)); }
@@ -151,7 +151,7 @@ public final class Creation {
                 journal.merge(copy);
                 p.setData(eternia.progress.Progress.SLOTTED, slots);
             }
-            return "gift rolls OK " + totals;
+            return "gift rolls OK " + totals + "; " + GiftRolls.test(p);
         } finally {
             inv.setItem(0, before); inv.setItem(1, second);
             GiftRolls.clear(p);
@@ -169,6 +169,52 @@ public final class Creation {
         return "";
     }
 
+    /** What a race reroll costs. PROVISIONAL (Claude's draft). */
+    static final int RACE_PRICE = 4;
+
+    /** Pays for a new birth and gives it. Always returns what happened, for the reroll page. */
+    static String buyRace(ServerPlayer p) {
+        boolean made = !pending(p);
+        if (made && !eternia.race.Birth.humankind(eternia.race.Physiology.race(p))) return "{-Only living humankind can reroll. No coins spent.}";
+        if (!com.eternia.glory.shop.Purse.spend(p, RACE_PRICE)) return "{-Not enough God Coins.}";
+        String birth = eternia.race.Birth.again(p, made);
+        if (made) eternia.progress.Progress.sync(p);
+        String result = (made ? "You are now " : "Choose Humankind and you are born ") + (birth.equals("human") ? "a human" : eternia.race.Birth.name(birth)) + ".";
+        if (made) p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("SYSTEMUS • **" + result + "**"));
+        return "{+" + result + "}" + (birth.equals("human") ? "" : "\n" + eternia.race.Birth.traits(birth));
+    }
+
+    /** Launch test, once the test character is made: a paid race reroll changes the race and nothing else. */
+    public static String smokeRace(ServerPlayer p) {
+        var inv = p.getInventory();
+        var before = inv.getItem(0);
+        var j = PlayerPoints.journal(p);
+        String gift = j.getStringOr("gift", ""), background = j.getStringOr("background", "");
+        var races = new java.util.TreeSet<String>();
+        try {
+            for (int i = 0; i < 60; i++) {
+                inv.setItem(0, new ItemStack(com.eternia.glory.GloryMod.GOD_COIN.get(), RACE_PRICE));
+                long had = com.eternia.glory.shop.Purse.total(p);
+                String said = buyRace(p), race = eternia.race.Physiology.race(p);
+                races.add(race);
+                if (!said.startsWith("{+") || had - com.eternia.glory.shop.Purse.total(p) != RACE_PRICE || !race.equals(eternia.race.Birth.as(p))
+                    || !gift.equals(j.getStringOr("gift", "")) || !background.equals(j.getStringOr("background", "")))
+                    throw new IllegalStateException("Race reroll went wrong: " + said);
+            }
+            inv.setItem(0, ItemStack.EMPTY);
+            if (com.eternia.glory.shop.Purse.total(p) < RACE_PRICE && !buyRace(p).startsWith("{-")) throw new IllegalStateException("Free race reroll");
+            inv.setItem(0, new ItemStack(com.eternia.glory.GloryMod.GOD_COIN.get(), RACE_PRICE));
+            long had = com.eternia.glory.shop.Purse.total(p);
+            j.putString("race", "dragon");
+            if (!buyRace(p).startsWith("{-") || com.eternia.glory.shop.Purse.total(p) != had) throw new IllegalStateException("A dragon paid for a human birth");
+            return "race reroll OK " + races;
+        } finally {
+            inv.setItem(0, before);
+            j.putInt("leaning", 50);
+            eternia.race.Birth.give(p, "human");
+        }
+    }
+
     public static void choice(CreationChoice c, net.neoforged.neoforge.network.handling.IPayloadContext ctx) {
         if (!(ctx.player() instanceof ServerPlayer p) || !p.isAlive() || p.isSpectator()) return;
         Ticket ticket = TICKETS.get(p.getUUID());
@@ -177,11 +223,12 @@ public final class Creation {
         boolean creating = pending(p);
         if (creating != ticket.creation()) return;
         if (!ticket.ids().equals(GiftRolls.saved(p).stream().map(o -> o.id()).toList())) {
-            open(p, "A gift became unavailable. No coins spent.");
+            open(p, "{-A gift became unavailable. No coins spent.}");
             return;
         }
         if (!creating && !PlayerPoints.journal(p).getBooleanOr("created", false)) return;
-        if (c.action() == CreationChoice.BUY) { open(p, buy(p, c.ability())); return; }
+        if (c.action() == CreationChoice.BUY) { String wrong = buy(p, c.ability()); open(p, wrong.isEmpty() ? "" : "{-" + wrong + "}"); return; }
+        if (c.action() == CreationChoice.RACE) { open(p, buyRace(p)); return; }
         if (!creating) {
             var hand = GiftRolls.saved(p);
             if (c.action() == CreationChoice.REPLACE && c.ability() >= 0 && c.ability() < hand.size()

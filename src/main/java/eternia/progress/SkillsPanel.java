@@ -278,6 +278,8 @@ final class SkillsPanel extends Screen {
             g.text(font, "Recharge: " + Math.round(MasteryRules.cooldown(a.cooldownTicks(), level) / 2f) / 10f + " s", dx, ty, SKY, false); ty += 11;
             ty = g.textWithWordWrap(font, Component.literal("From: " + source(a.id())), dx, ty, dw, MUTED, false) + 2;
             var mine = Packages.byId(s.pack());
+            if (mine != null && mine.skills().stream().anyMatch(x -> x.cast().equals(a.id())))
+                ty = g.textWithWordWrap(font, eternia.text.Emphasis.CHAT.of(mine.description()), dx, ty, dw, CREAM, false) + 4;
             if (mine != null && !mine.rules().text().isEmpty() && mine.skills().stream().anyMatch(x -> x.cast().equals(a.id())))
                 ty = g.textWithWordWrap(font, Component.literal(mine.rules().text() + (BuildClient.state.takes().isEmpty() ? "" : "\nYour energies: " + BuildClient.state.takes() + (BuildClient.state.kinds().size() > 1 ? ", each in its own tank." : ", mixed in one tank."))), dx, ty, dw, MUTED, false) + 2;
             if (mine != null && mine.passive() != null && mine.skills().stream().anyMatch(x -> x.cast().equals(a.id()))) ty = g.textWithWordWrap(font, Component.literal("Always: " + mine.passive().text), dx, ty, dw, MUTED, false) + 2;

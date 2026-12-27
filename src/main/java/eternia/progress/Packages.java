@@ -104,9 +104,7 @@ public final class Packages {
                 int rank = Math.min((skills.size() + 1) / 2, AbilityLevel.LAST_TIER);
                 skills.add(new Skill(skill.id(), skill.name(), skill.cast(), rank));
             }
-            String summary = skills.size() + " techniques. Start with " + skills.getFirst().name()
-                + " and work toward " + skills.getLast().name() + ".";
-            ALL.put(id, new Pack(id, path.get("name").getAsString(), summary, word,
+            ALL.put(id, new Pack(id, path.get("name").getAsString(), path.get("description").getAsString(), word,
                 Build.valueOf(path.get("build").getAsString()), skills, Builds.Rules.read(path.getAsJsonObject("rules"))));
         }
     }
@@ -195,7 +193,8 @@ public final class Packages {
         if (Abilities.ALL.containsKey(id)) return;
         java.util.function.Predicate<ServerPlayer> own = p -> eternia.unique.Uniques.cast(id, p);   // "native": what it does is code
         var data = s.has("native") ? null : eternia.word.SpecPowers.cast(s, true, id, fuel.equalsIgnoreCase("STAMINA"));
-        Abilities.ALL.put(id, new Ability(id, s.get("name").getAsString(), s.has("desc") ? s.get("desc").getAsString() : "",
+        String facts = eternia.word.SkillText.of(s), written = s.has("desc") ? s.get("desc").getAsString() : "";
+        Abilities.ALL.put(id, new Ability(id, s.get("name").getAsString(), facts.isEmpty() ? written : facts,
             Ability.Fuel.valueOf(fuel.toUpperCase(Locale.ROOT)), s.get("cost").getAsInt(), s.get("cd").getAsInt() * 20, p -> data == null ? own.test(p) : data.apply(p, false)));
     }
 
@@ -253,25 +252,28 @@ public final class Packages {
         return made;
     }
 
-    /** The ability in a sentence, its first skill in full, then the names of the skills each stretch of practice opens. */
+    /**
+     * What a player reads before choosing: what the ability is, where it is strong and weak, its first skill in full, and
+     * what every later skill does with the level that opens it. Marked up for {@link eternia.text.Emphasis}.
+     */
     public static String preview(Pack pack) {
         var lines = new ArrayList<String>();
-        lines.add((pack.build() == null ? "" : pack.build().label + "\n") + pack.description());
-        if (!pack.rules().text().isEmpty()) lines.add(pack.rules().text());
-        var later = new java.util.TreeMap<Integer, List<String>>();
-        for (var skill : pack.skills()) {
+        lines.add(pack.description());
+        String rules = pack.rules().text();
+        if (!rules.isEmpty()) lines.add(rules.replaceAll("(?m)^(Weaker: .+|Price: .+)$", "{-$1}").replaceAll("(?m)^(Stronger: .+)$", "{+$1}"));
+        var later = new ArrayList<String>();
+        for (var skill : pack.skills().stream().sorted(java.util.Comparator.comparingInt(Skill::tier)).toList()) {
             // Use the registered cast for actual costs and effects.
             var a = Abilities.ALL.get(skill.cast());
             if (a == null || skill.tier() < 0 || skill.tier() > AbilityLevel.LAST_TIER) continue;
-            if (skill.tier() > 0) { later.computeIfAbsent(skill.tier(), k -> new ArrayList<>()).add(a.name()); continue; }
-            String effect = a.description().split(" \\(Systemus gift", 2)[0];
+            String effect = a.description().split(" \\(Systemus gift", 2)[0].replace('\n', ' ');
+            if (skill.tier() > 0) { later.add("**Level " + AbilityLevel.MILESTONES[skill.tier()] + ": " + a.name() + "**\n" + effect); continue; }
             String seconds = java.math.BigDecimal.valueOf(a.cooldownTicks()).divide(java.math.BigDecimal.valueOf(20))
                 .stripTrailingZeros().toPlainString();
-            lines.add("At birth  /  " + a.name() + "\n" + a.cost() + " " + a.fuel() + "   ·   " + seconds
-                + "s cooldown\n" + effect.replace('\n', ' '));
+            String fuel = a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase(Locale.ROOT);
+            lines.add("**You start with: " + a.name() + "**\n" + effect + "\nCosts " + a.cost() + " " + fuel + ", ready again after " + seconds + " seconds.");
         }
-        if (!later.isEmpty()) lines.add("As the ability levels up\n" + String.join("\n", later.entrySet().stream()
-            .map(e -> "Level " + AbilityLevel.MILESTONES[e.getKey()] + ": " + String.join(", ", e.getValue())).toList()));
+        if (!later.isEmpty()) lines.add("**LEARNED AS IT LEVELS UP**\n" + String.join("\n", later));
         return String.join("\n\n", lines);
     }
 

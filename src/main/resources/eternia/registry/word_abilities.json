@@ -8,7 +8,7 @@
    "name": "Fire Generation",
    "sourceWord": "KINDLE",
    "build": "GENERATOR",
-   "description": "You create fire and throw it. Once it leaves your hand, it burns where it likes.",
+   "description": "**Makes fire from nothing.** Throw it, spread it and stand in it. Once it leaves your hand it burns where it likes, so **rain and water are your enemy**.",
    "rules": {
     "weak": ["WET"],
     "against": ["WET"],
@@ -53,7 +53,7 @@
    "name": "Light Generation",
    "sourceWord": "EMIT",
    "build": "GENERATOR",
-   "description": "You create light, from a soft glow to a burning beam.",
+   "description": "**Makes light from nothing.** It can be a soft glow for your friends or a burning, blinding beam for everyone else. Polished metal turns it aside.",
    "rules": {
     "against": ["METAL"],
     "energy": "LIGHT"
@@ -98,7 +98,7 @@
    "name": "Force-Field Generation",
    "sourceWord": "WARD",
    "build": "GENERATOR",
-   "description": "You create barriers around yourself and others.",
+   "description": "**Makes barriers from nothing.** Put a wall around yourself, share it with allies or use it to shove foes away. Your barriers fail you when you are badly hurt.",
    "rules": {
     "weak": ["HURT"]
    },
@@ -142,7 +142,7 @@
    "name": "Sonic Scream",
    "sourceWord": "ROAR",
    "build": "EMITTER",
-   "description": "You release a scream that can break bodies and nerves.",
+   "description": "**A scream that hurts.** Your voice breaks bodies and rattles nerves, and hits whole groups at once. Loud, simple and useless underwater.",
    "rules": {
     "weak": ["SUBMERGED"],
     "energy": "SOUND"
@@ -217,7 +217,7 @@
    "name": "Wind Emission",
    "sourceWord": "EXHALE",
    "build": "EMITTER",
-   "description": "You breathe out gales.",
+   "description": "**Breathes out gales.** Blow foes back, clear the air and keep everyone at the distance you like. There is no wind to breathe underwater.",
    "rules": {
     "weak": ["SUBMERGED"],
     "energy": "WIND"
@@ -292,7 +292,7 @@
    "name": "Water Emission",
    "sourceWord": "SURGE",
    "build": "EMITTER",
-   "description": "You release sudden rushes of water.",
+   "description": "**Makes sudden rushes of water.** Knock foes down with a wave or ride it yourself. Hot places dry it up before it lands.",
    "rules": {
     "weak": ["HOT"],
     "energy": "WATER"
@@ -366,7 +366,7 @@
    "name": "Earthquake Generation",
    "sourceWord": "QUAKE",
    "build": "GENERATOR",
-   "description": "You shake the ground around you.",
+   "description": "**Shakes the ground.** You make the earth jump under everyone near you. Keep your feet on the floor: it does little from the air, or to things that fly.",
    "rules": {
     "weak": ["AIRBORNE"],
     "against": ["FLYING"],
@@ -412,7 +412,7 @@
    "name": "Earth Emission",
    "sourceWord": "SHELTER",
    "build": "EMITTER",
-   "description": "You create stone to armour yourself and shield others.",
+   "description": "**Makes stone.** Wear it as armour or raise it to cover the people beside you. Great protection, but the weight **slows you down** each time.",
    "rules": {
     "toll": ["SLOW"],
     "energy": "EARTH"
@@ -487,7 +487,7 @@
    "name": "Ice Generation",
    "sourceWord": "FREEZE",
    "build": "GENERATOR",
-   "description": "You create ice and frost.",
+   "description": "**Makes ice and frost.** Pin foes in place, cover yourself in cold armour and stop a whole group from reaching you. Heat melts your work.",
    "rules": {
     "weak": ["HOT"],
     "against": ["FIREPROOF"],
@@ -532,7 +532,7 @@
    "name": "Oxygen Emission",
    "sourceWord": "BREATHE",
    "build": "EMITTER",
-   "description": "You create air to breathe, even deep underwater.",
+   "description": "**Makes fresh air.** Breathe anywhere, even deep underwater, and share it with friends. Careful near flames: **your air feeds the fire, and you burn with it**.",
    "rules": {
     "toll": ["IGNITE"]
    },
@@ -606,7 +606,7 @@
    "name": "Acid Emission",
    "sourceWord": "CORRODE",
    "build": "EMITTER",
-   "description": "You create acid that eats through flesh and armour.",
+   "description": "**Makes acid.** It eats flesh, strength and armour, a little more every second. Gold is the one metal it can't bite.",
    "rules": {
     "against": ["GOLD"]
    },
@@ -680,7 +680,7 @@
    "name": "Flower Emission",
    "sourceWord": "BLOOM",
    "build": "EMITTER",
-   "description": "You create flowers that heal, and briars that tear.",
+   "description": "**Makes flowers.** Some heal your friends, and the ones with thorns tear at your foes. They wither in the heat.",
    "rules": {
     "weak": ["HOT"]
    },
@@ -753,7 +753,7 @@
    "name": "Kinetic Energy Emission",
    "sourceWord": "PROPEL",
    "build": "EMITTER",
-   "description": "You create raw force, to launch yourself or to strike.",
+   "description": "**Makes raw force.** Launch yourself across a gap, or send that same push into an enemy. Every kick leaves you slow for a moment.",
    "rules": {
     "toll": ["SLOW"],
     "energy": "FORCE"
@@ -828,7 +828,7 @@
    "name": "Repulsion Field",
    "sourceWord": "REPEL",
    "build": "GENERATOR",
-   "description": "You create a field that shoves everything away from you.",
+   "description": "**Makes a field that pushes everything away.** Nothing gets close unless you allow it. Very strong creatures lean into it and keep coming.",
    "rules": {
     "against": ["LARGE"],
     "energy": "FORCE"
@@ -872,7 +872,7 @@
    "name": "Electricity Manipulation",
    "sourceWord": "THUNDER",
    "build": "MANIPULATOR",
-   "description": "You bend lightning, and move the way it does.",
+   "description": "**Bends lightning that is already there.** Aim it, and move the way it does. Strong beside **storms, lightning rods and live redstone**, weak without them.",
    "rules": {
     "strong": ["LIGHTNING"],
     "weak": ["NO_LIGHTNING"],
@@ -918,7 +918,7 @@
    "name": "Sound Control",
    "sourceWord": "ECHO",
    "build": "CONTROLLER",
-   "description": "You repeat, aim and reshape sounds.",
+   "description": "**Repeats, aims and reshapes sound.** Find creatures by listening, then hit them with their own noise. Sound turns to mud underwater.",
    "rules": {
     "weak": ["SUBMERGED"]
    },
@@ -992,7 +992,7 @@
    "name": "Cold Control",
    "sourceWord": "COOL",
    "build": "CONTROLLER",
-   "description": "You move heat out of things until they grow cold.",
+   "description": "**Takes the heat out of things.** Slow foes until they stiffen, and cool your friends when they burn. Best in cold places, weak in hot ones.",
    "rules": {
     "strong": ["COLD"],
     "weak": ["HOT"],
@@ -1068,7 +1068,7 @@
    "name": "Air Control",
    "sourceWord": "GLIDE",
    "build": "CONTROLLER",
-   "description": "You ride the air and steer it.",
+   "description": "**Rides and steers the air.** Glide, dash and turn while others are stuck walking. You need open sky: roofs and water hold you down.",
    "rules": {
     "weak": ["SUBMERGED", "ROOFED"]
    },
@@ -1142,7 +1142,7 @@
    "name": "Plant Control",
    "sourceWord": "GROW",
    "build": "CONTROLLER",
-   "description": "You command living plants and hurry their growth.",
+   "description": "**Commands living plants.** Roots grab, thorns cut and crops grow while you watch. You need **something green nearby** to be at your best.",
    "rules": {
     "weak": ["NO_PLANTS"]
    },
@@ -1216,7 +1216,7 @@
    "name": "Force Manipulation",
    "sourceWord": "PUSH",
    "build": "MANIPULATOR",
-   "description": "You push and press on things without touching them.",
+   "description": "**Pushes and presses without touching.** Throw people back, throw yourself back or hold a crowd to the floor. The biggest creatures are hard to budge.",
    "rules": {
     "against": ["LARGE"]
    },
@@ -1259,7 +1259,7 @@
    "name": "Vector Manipulation",
    "sourceWord": "PIVOT",
    "build": "MANIPULATOR",
-   "description": "You change the direction of whatever is moving.",
+   "description": "**Changes the direction of moving things.** Turn a charge aside, spin round a blow and send force where you want it. A foe that stands still gives you nothing to turn.",
    "rules": {
     "against": ["STILL"]
    },
@@ -1302,7 +1302,7 @@
    "name": "Trajectory Control",
    "sourceWord": "GUIDE",
    "build": "CONTROLLER",
-   "description": "You choose the path a moving thing takes.",
+   "description": "**Chooses the path a moving thing takes.** Lead allies safely, lead foes into each other. It needs room to work, so it is weak up close.",
    "rules": {
     "against": ["CLOSE"]
    },
@@ -1376,7 +1376,7 @@
    "name": "Acceleration Control",
    "sourceWord": "HASTEN",
    "build": "CONTROLLER",
-   "description": "You make what is already moving go faster.",
+   "description": "**Makes moving things faster.** Your feet, your hands and your friends all speed up. Your body pays for it: **each use slows you** right after.",
    "rules": {
     "toll": ["SLOW"]
    },
@@ -1450,7 +1450,7 @@
    "name": "Momentum Control",
    "sourceWord": "SLOW",
    "build": "CONTROLLER",
-   "description": "You drain the weight out of anything that moves.",
+   "description": "**Drains the speed from whatever moves.** A charge becomes a crawl and a crowd becomes easy to handle. It takes nothing from a foe that already stands still.",
    "rules": {
     "against": ["STILL"]
    },
@@ -1524,7 +1524,7 @@
    "name": "Motion Manipulation",
    "sourceWord": "STILL",
    "build": "MANIPULATOR",
-   "description": "You decide what may move, and what stays in place.",
+   "description": "**Decides what may move.** Hold foes where they are while you stay calm and steady. Four or more enemies at once is too many to hold well.",
    "rules": {
     "weak": ["CROWD"]
    },
@@ -1568,7 +1568,7 @@
    "name": "Gravity Manipulation",
    "sourceWord": "LIFT",
    "build": "MANIPULATOR",
-   "description": "You make things lighter, until they float.",
+   "description": "**Makes things lighter until they float.** Lift foes off their feet, or rise and drift down safely yourself. It fades with distance.",
    "rules": {
     "against": ["FAR"]
    },
@@ -1611,7 +1611,7 @@
    "name": "Density Manipulation",
    "sourceWord": "GATHER",
    "build": "MANIPULATOR",
-   "description": "You pack matter tightly together, and draw it in.",
+   "description": "**Packs matter together and draws it in.** Items, foes and armour all come to you. Being that dense **slows you** each time.",
    "rules": {
     "toll": ["SLOW"]
    },
@@ -1654,7 +1654,7 @@
    "name": "Shape Manipulation",
    "sourceWord": "SHAPE",
    "build": "MANIPULATOR",
-   "description": "You change the shape of a thing without changing what it is.",
+   "description": "**Changes the shape of a thing, never what it is.** Turn your body into armour or a weapon, or twist an enemy's. Huge creatures resist it.",
    "rules": {
     "against": ["LARGE"]
    },
@@ -1697,7 +1697,7 @@
    "name": "Size Control",
    "sourceWord": "SHRINK",
    "build": "CONTROLLER",
-   "description": "You make things smaller, yourself included.",
+   "description": "**Makes things smaller, you included.** Slip away tiny and hard to hit, or shrink a foe until its blows are harmless. Your own strikes are **weak for a moment** after each use.",
    "rules": {
     "toll": ["FRAIL"]
    },
@@ -1770,7 +1770,7 @@
    "name": "Hardness Control",
    "sourceWord": "TEMPER",
    "build": "CONTROLLER",
-   "description": "You decide how hard or soft a thing is.",
+   "description": "**Decides how hard or soft a thing is.** Turn skin to steel, sharpen a blow or shrug off fire. Cold makes your work brittle.",
    "rules": {
     "weak": ["COLD"]
    },
@@ -1844,7 +1844,7 @@
    "name": "Vibration Manipulation",
    "sourceWord": "RESONATE",
    "build": "MANIPULATOR",
-   "description": "You match a vibration, then strengthen it or still it.",
+   "description": "**Matches a vibration, then strengthens or stills it.** The same note can heal friends or break a foe through its armour. It shakes you too: **each use costs half a heart**.",
    "rules": {
     "toll": ["ACHE"]
    },
@@ -1888,7 +1888,7 @@
    "name": "Silence Control",
    "sourceWord": "SILENCE",
    "build": "CONTROLLER",
-   "description": "You spread silence and shape it.",
+   "description": "**Spreads silence and shapes it.** Hunters lose you, and foes caught in it grow weak and slow. The undead don't care about quiet.",
    "rules": {
     "against": ["UNDEAD"]
    },
@@ -1962,7 +1962,7 @@
    "name": "Reflection Control",
    "sourceWord": "REFLECT",
    "build": "CONTROLLER",
-   "description": "You turn harm back on whoever sent it.",
+   "description": "**Turns harm back on whoever sent it.** The harder they hit you, the more it hurts them. You need **water, glass, ice or metal** nearby to be at your best.",
    "rules": {
     "weak": ["NO_MIRROR"]
    },
@@ -2035,7 +2035,7 @@
    "name": "Dissolution Manipulation",
    "sourceWord": "DISSOLVE",
    "build": "MANIPULATOR",
-   "description": "You loosen whatever holds a thing together.",
+   "description": "**Loosens whatever holds a thing together.** Armour, strength and footing all come apart in your hands. It works best up close.",
    "rules": {
     "against": ["FAR"]
    },
@@ -2079,7 +2079,7 @@
    "name": "Bond Manipulation",
    "sourceWord": "SEVER",
    "build": "MANIPULATOR",
-   "description": "You find a connection, and cut it.",
+   "description": "**Finds a connection and cuts it.** That can be flesh, a curse, a chase or the magic helping your foe. Very strong creatures are held together too well.",
    "rules": {
     "against": ["LARGE"]
    },
@@ -2123,7 +2123,7 @@
    "name": "Seal Manipulation",
    "sourceWord": "SEAL",
    "build": "MANIPULATOR",
-   "description": "You close things off: a power, a path or a place.",
+   "description": "**Closes things off.** Shut away a foe's strength, its steps or your own wounds. The very strong push back against the lock.",
    "rules": {
     "against": ["LARGE"]
    },
@@ -2167,7 +2167,7 @@
    "name": "Protection Manipulation",
    "sourceWord": "GUARD",
    "build": "MANIPULATOR",
-   "description": "You move protection to where it is needed.",
+   "description": "**Moves protection to where it is needed.** Cover a friend, brace yourself, then hit back. You are made for a team and **weaker with no ally nearby**.",
    "rules": {
     "weak": ["ALONE"]
    },
@@ -2211,7 +2211,7 @@
    "name": "Equilibrium Control",
    "sourceWord": "BALANCE",
    "build": "CONTROLLER",
-   "description": "You steady yourself, and topple others.",
+   "description": "**Steadies you and topples others.** Shake off trouble, slow the quick and weaken the strong. One good hit can break your own balance for a moment.",
    "rules": {
     "weak": ["DISTURBED"]
    },
@@ -2285,7 +2285,7 @@
    "name": "Insulation Control",
    "sourceWord": "INSULATE",
    "build": "CONTROLLER",
-   "description": "You stop heat, cold and force from passing through.",
+   "description": "**Stops heat, cold and force from passing through.** Wrap yourself or your friends and let the world bounce off. Water soaks through the wrapping.",
    "rules": {
     "weak": ["WET"]
    },
@@ -2358,7 +2358,7 @@
    "name": "Attention Control",
    "sourceWord": "LURE",
    "build": "CONTROLLER",
-   "description": "You choose what others notice.",
+   "description": "**Chooses what others notice.** Pull eyes onto you, off you or onto somebody else. Hard to keep up against four or more foes.",
    "rules": {
     "weak": ["CROWD"]
    },
@@ -2432,7 +2432,7 @@
    "name": "Kinetic Capacitor",
    "sourceWord": "CUSHION",
    "build": "BATTERY",
-   "description": "Your body takes in the force of blows and falls.",
+   "description": "**Stores the force of blows and falls.** Get hit, drop from high up, then spend all of it. **Full, you are dangerous. Empty, you are soft.**",
    "rules": {
     "accepts": ["FORCE", "SOUND"],
     "filledBy": "blows, falls, blasts and sound"
@@ -2477,7 +2477,7 @@
    "name": "Heat Capacitor",
    "sourceWord": "HEAT",
    "build": "BATTERY",
-   "description": "Your body takes in heat and turns it on others.",
+   "description": "**Stores heat.** Stand by fire or lava until you are full, then turn it all on somebody else. Cold and water drain you.",
    "rules": {
     "accepts": ["FIRE"],
     "filledBy": "fire, lava and hot places; cold and water drain it"
@@ -2521,7 +2521,7 @@
    "name": "Solar Capacitor",
    "sourceWord": "RADIATE",
    "build": "BATTERY",
-   "description": "Your body drinks in sunlight and shines with it.",
+   "description": "**Stores sunlight.** Fill up under a clear sky, then shine: burn foes and light the way. At night you live on what you saved.",
    "rules": {
     "accepts": ["LIGHT"],
     "filledBy": "clear sunlight and light attacks"
@@ -2565,7 +2565,7 @@
    "name": "Energy Absorption",
    "sourceWord": "ABSORB",
    "build": "BATTERY",
-   "description": "You drink in the energies your soul can hold, from the air around you and from what hits you.",
+   "description": "**Stores three energies of your own.** Which three is yours alone. Take them from hits and from the world around you, then send them back.",
    "rules": {
     "accepts": ["FIRE", "WATER", "ICE", "WIND", "EARTH", "LIGHTNING", "LIGHT", "DARKNESS"],
     "varies": true,
@@ -2610,7 +2610,7 @@
    "name": "Capacitor",
    "sourceWord": "RELEASE",
    "build": "BATTERY",
-   "description": "You hold energy of any kind, and let it go when you choose.",
+   "description": "**Stores any energy, slowly.** Whatever magic hits you fills you a little. Hold it as long as you can, then let it go when it matters.",
    "rules": {
     "accepts": ["FIRE", "WATER", "ICE", "WIND", "EARTH", "LIGHTNING", "LIGHT", "DARKNESS", "SOUND", "SPACE", "MAGIC"],
     "gain": 0.5,
@@ -2655,7 +2655,7 @@
    "name": "Life-Force Absorption",
    "sourceWord": "NOURISH",
    "build": "BATTERY",
-   "description": "You take in vitality and share it with your allies.",
+   "description": "**Stores life.** Take vitality from living things you strike by hand, then feed it to yourself and your friends. **The undead have none to give.**",
    "rules": {
     "accepts": ["LIFE"],
     "teammates": false,
@@ -2866,7 +2866,7 @@
    "name": "Fire Manipulation",
    "sourceWord": "KINDLE",
    "build": "MANIPULATOR",
-   "description": "You bend flames that already burn: you aim them, spread them and put them out.",
+   "description": "**Bends flames that already burn.** Aim them, spread them, part them or put them out. You make no fire yourself, so **stay near some**.",
    "rules": {
     "strong": ["HOT"],
     "weak": ["NO_HEAT"],
@@ -2973,7 +2973,7 @@
    "name": "Heat Generation",
    "sourceWord": "HEAT",
    "build": "GENERATOR",
-   "description": "You create heat without a flame.",
+   "description": "**Makes heat without a flame.** Your touch scorches and the air shimmers around you. Rain and cold places take the edge off.",
    "rules": {
     "weak": ["COLD", "WET"],
     "against": ["FIREPROOF"],
@@ -3080,7 +3080,7 @@
    "name": "Heat Manipulation",
    "sourceWord": "HEAT",
    "build": "MANIPULATOR",
-   "description": "You move heat from one thing into another.",
+   "description": "**Moves heat from one thing into another.** One side burns while the other freezes. Hot places give you more to work with.",
    "rules": {
     "strong": ["HOT"],
     "weak": ["COLD"],
@@ -3188,7 +3188,7 @@
    "name": "Ice Manipulation",
    "sourceWord": "FREEZE",
    "build": "MANIPULATOR",
-   "description": "You reshape ice and snow that already exist.",
+   "description": "**Reshapes ice and snow.** Make shards, plates and slides, and frost that grabs the feet. You are at home in the cold and lost in the heat.",
    "rules": {
     "strong": ["COLD"],
     "weak": ["HOT"],
@@ -3295,7 +3295,7 @@
    "name": "Light Manipulation",
    "sourceWord": "EMIT",
    "build": "MANIPULATOR",
-   "description": "You bend light that already shines.",
+   "description": "**Bends light that already shines.** Focus it into a ray, bend it around you or split it in every direction. **Strong in sunlight, weak in the dark.**",
    "rules": {
     "strong": ["SUNNY"],
     "weak": ["DIM"]
@@ -3402,7 +3402,7 @@
    "name": "Water Manipulation",
    "sourceWord": "SURGE",
    "build": "MANIPULATOR",
-   "description": "You command water that is already there.",
+   "description": "**Commands water that is already there.** Whip it, pull people under it or stand behind a wall of it. Fight **in rain or beside water**.",
    "rules": {
     "strong": ["WET"],
     "weak": ["NO_WATER"]
@@ -3509,7 +3509,7 @@
    "name": "Electricity Generation",
    "sourceWord": "THUNDER",
    "build": "GENERATOR",
-   "description": "You create lightning, and have little say in where it goes.",
+   "description": "**Makes lightning, and barely controls it.** Big, fast damage that jumps between foes. Some of it goes through you: **each use costs half a heart**.",
    "rules": {
     "weak": ["SUBMERGED"],
     "against": ["LEATHER"],
@@ -3617,7 +3617,7 @@
    "name": "Electric Capacitor",
    "sourceWord": "THUNDER",
    "build": "BATTERY",
-   "description": "Your body holds lightning that others make.",
+   "description": "**Stores lightning that others make.** Drink from storms, lightning rods, live redstone and enemy bolts, then let it all out. **Empty, you hit weakly.**",
    "rules": {
     "accepts": ["LIGHTNING"],
     "filledBy": "lightning that hits you, storms, lightning rods and live redstone"
@@ -3723,7 +3723,7 @@
    "name": "Earth Manipulation",
    "sourceWord": "SHELTER",
    "build": "MANIPULATOR",
-   "description": "You move the ground you stand on.",
+   "description": "**Moves the ground you stand on.** Punch with it, sink foes in it or drop a landslide on them. Keep your feet down: it can't help you in the air.",
    "rules": {
     "weak": ["AIRBORNE"],
     "against": ["FLYING"]
@@ -3902,7 +3902,7 @@
    "name": "Flower Control",
    "sourceWord": "BLOOM",
    "build": "CONTROLLER",
-   "description": "You guide flowers and briars that already grow.",
+   "description": "**Guides flowers and briars that already grow.** Calm people, heal friends or fill a field with thorns. You need **something green nearby**.",
    "rules": {
     "weak": ["NO_PLANTS"],
     "against": ["FIREPROOF"]
@@ -4039,7 +4039,7 @@
    "name": "Force-Field Manipulation",
    "sourceWord": "WARD",
    "build": "MANIPULATOR",
-   "description": "You reshape and move protection that is already there.",
+   "description": "**Moves protection that is already there.** Lend your cover, push with it, or close it around a foe like a cage. Weaker alone or badly hurt.",
    "rules": {
     "weak": ["HURT", "ALONE"]
    },
@@ -4144,7 +4144,7 @@
    "name": "Flesh Control",
    "sourceWord": "MEND",
    "build": "CONTROLLER",
-   "description": "You control living flesh: you close it, harden it or make it seize.",
+   "description": "**Controls living flesh.** Close your wounds, thicken your skin or make a foe's muscles seize up. Dead flesh doesn't listen.",
    "rules": {
     "weak": ["DISTURBED"],
     "against": ["UNDEAD"]
@@ -4281,7 +4281,7 @@
    "name": "Bio-Organic Manipulation",
    "sourceWord": "RESTORE",
    "build": "MANIPULATOR",
-   "description": "You reshape living matter, your own body first.",
+   "description": "**Reshapes living matter, your own body first.** Grow claws and bone plates, adapt to danger and spread spores. Fire ruins it.",
    "rules": {
     "weak": ["BURNING"],
     "against": ["UNDEAD"]
@@ -4389,7 +4389,7 @@
    "sourceWord": "PULL",
    "build": "MANIPULATOR",
    "replaces": true,
-   "description": "You move weight. What you take from one thing lands on another at the same moment, and goes back when you let go.",
+   "description": "**Moves weight around.** What you take from one thing lands on another at the same moment, and goes back when you let go.",
    "rules": {
     "weak": ["AIRBORNE"],
     "own": "You feel part of every weight you hold: you slow down and sink in water, and it drops on you if you never let go. You can't make weight or save it. Things that weigh nothing ignore you. Falling never hurts you."
@@ -4476,7 +4476,7 @@
    "sourceWord": "HIDE",
    "build": "MANIPULATOR",
    "replaces": true,
-   "description": "You command darkness that is already there: you spread it, hide things in it and walk through it.",
+   "description": "**Commands darkness that is already there.** Spread it, hide things in it and walk through it. **Strong in the dark, weak in sunlight.**",
    "rules": {
     "strong": ["DIM"],
     "weak": ["SUNNY"],
@@ -4564,7 +4564,7 @@
    "sourceWord": "SPLIT",
    "build": "DIVISION",
    "replaces": true,
-   "description": "You are one person in up to three bodies. Splitting shares out your health and strength; it never adds any.",
+   "description": "**One person in up to three bodies.** Splitting shares out your health and strength. It never adds any, but three of you can be in three places.",
    "rules": {
     "own": "Every skill recharges slower while you are split. A body that dies takes its share of your health until you sleep. You can only split yourself, and what the other bodies wear is not real. Your bodies warn each other when one is hurt."
    },
@@ -4642,7 +4642,7 @@
    "sourceWord": "BIND",
    "build": "BINDING",
    "replaces": true,
-   "description": "You make deals that bind both sides. Attacking you counts as signing.",
+   "description": "**Makes deals that bind both sides.** Attacking you counts as signing, and whoever breaks a deal pays for it. That includes you.",
    "rules": {
     "own": "Nothing happens to anyone who hasn't agreed: a foe signs by attacking you, a friend by sneaking. One deal per foe, and every term binds you too. Breaking your own deal costs double and silences your contracts for 30 seconds. You always know who broke a deal, and where."
    },
@@ -4719,7 +4719,7 @@
    "name": "House Rules",
    "sourceWord": "WARD",
    "build": "MANIPULATOR",
-   "description": "You claim one place and decide how things work there, for everyone, starting with yourself.",
+   "description": "**Claims one home and decides how things work there.** The rules hold for everyone inside, starting with you. Far from home you can do little.",
    "rules": {
     "own": "Your home is everything within 24 blocks of one real door. Every rule there binds you too. You know who comes in and who touches your doors and lights. Away from home you can only shove, or make plain iron of one creature. If your front door is broken, the home is gone and you are stunned."
    },
@@ -4833,7 +4833,7 @@
    "name": "Not Today",
    "sourceWord": "ENDURE",
    "build": "MANIPULATOR",
-   "description": "You hold death off, pass it on, or hurry it along. You can never make it go away.",
+   "description": "**Holds death off.** Delay it, pass it on or hurry it along. You can never make it go away, so somebody always pays.",
    "rules": {
     "own": "A death you stop is still owed: after 15 seconds it lands on you, unless you pass it to someone almost dead. Only one can wait. Each one you delay takes a heart from you until you sleep. The undead and the very mighty ignore you. Anyone close to death glows for you, even through walls."
    },
@@ -4942,7 +4942,7 @@
    "name": "Local Forecast",
    "sourceWord": "THUNDER",
    "build": "MANIPULATOR",
-   "description": "You move the weather of the whole sky. You never make any: what you bring here is gone from somewhere else.",
+   "description": "**Moves the weather of the whole sky.** You never make any: what you bring here is gone from somewhere else.",
    "rules": {
     "own": "You can only use weather that is already overhead, and nothing reaches under a roof. It takes no sides: friends outside your calm circle are hit too. Lightning, frost and harsh seasons don't hurt you. Sneak to see the weather here and elsewhere."
    },
@@ -5048,7 +5048,7 @@
    "name": "What Are the Odds",
    "sourceWord": "BALANCE",
    "build": "MANIPULATOR",
-   "description": "You take luck from one person and give it to another. The total never changes.",
+   "description": "**Takes luck from one person and gives it to another.** The total never changes, so every lucky streak of yours is followed by a bad one.",
    "rules": {
     "own": "Whatever goes right for one goes wrong for another. Good luck you take is followed by as much bad luck, when your blows often miss. Now and then a blow meant for you misses. You can't cause the impossible, and luck can't be saved."
    },

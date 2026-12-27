@@ -76,6 +76,8 @@ grep -q "Eternia smoke: skill tabs OK" smoke-client.log || fail "the Ability, Ta
 grep -q "Eternia smoke: soul tree cards OK" smoke-client.log || fail "soul tree: $(grep -o "soul tree cards FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "natural ground OK" smoke-client.log || fail "quakes no longer know natural ground from built blocks" smoke-client.log
 grep -q "Eternia smoke: glory shop OK" smoke-client.log || fail "glory shop: $(grep -o "glory shop FAILED.*" smoke-client.log | head -1)" smoke-client.log
+grep -q "gift themes OK" smoke-client.log || fail "the three abilities of a roll do not belong together" smoke-client.log
+grep -q "Eternia smoke: race reroll OK" smoke-client.log || fail "the paid race reroll" smoke-client.log
 grep -q "Eternia smoke: births OK" smoke-client.log || fail "elves and halflings: $(grep -o "births FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: spells OK" smoke-client.log || fail "spells: $(grep -o "spells FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: dragon blood OK" smoke-client.log || fail "dragon hearts: $(grep -o "dragon blood FAILED.*" smoke-client.log | head -1)" smoke-client.log

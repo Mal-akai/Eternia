@@ -143,7 +143,7 @@ public final class ShopScreen extends Screen {
         public String name() { return "Abilities"; }
         public void draw(ShopScreen s, GuiGraphicsExtractor g, int mx, int my, int x, int y, int w, int h) {
             y = s.text(g, "**Roll for a new ability**\nEvery roll shows **three abilities**. You keep your own unless you pick one and confirm.", x, y, w) + 8;
-            y = s.text(g, "**2 coins:** normal odds.\n**6 coins:** each ability gets two tier rolls and keeps the better one.\n**10 coins:** all three are **Mythic or Transcendent**.", x, y, w) + 8;
+            y = s.text(g, "**2 coins:** normal odds.\n**6 coins:** each ability gets two tier rolls and keeps the better one.\n**10 coins:** all three are **Mythic or Transcendent**.\n**4 coins:** reroll your **race** (humankind only).", x, y, w) + 8;
             y = s.text(g, "{-Swapping loses your old ability's levels and evolution.}", x, y, w) + 8;
             s.button(g, mx, my, x, y, 130, 18, "Open ability rolls", true, () -> s.send(new ShopAct("gifts", 0)));
         }
