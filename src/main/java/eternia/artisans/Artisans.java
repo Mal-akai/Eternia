@@ -129,7 +129,7 @@ public final class Artisans {
     }
     // Client-only classes are referenced only inside this method, which never runs on a dedicated server.
     static void clientReceive(Signal s,net.neoforged.neoforge.network.handling.IPayloadContext c){
-        if(s.mode()==38||s.mode()==40)CharacterScreen.receive(s);else if(s.mode()==43||s.mode()==30||s.mode()==32||s.mode()==33||s.mode()==35||s.mode()==36)RuneScreen.receive(s);else Client.receive(s);
+        if(s.mode()==38||s.mode()==40)CharacterScreen.receive(s);else if(s.mode()==43||s.mode()==44||s.mode()==30||s.mode()==32||s.mode()==33||s.mode()==35||s.mode()==36)RuneScreen.receive(s);else Client.receive(s);
     }
     static CompoundTag tag(ItemStack stack){
         return stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();

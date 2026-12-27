@@ -235,7 +235,7 @@ final class Client extends Screen {
         {"Begin in a primordial","world. Build its history.","","Everything has a soul.","Your Word is hidden.","Its affinity may be","visible in the menu.","","Press J to begin."},
         {"Press J to inspect","Anatomy, Skill tree,","Resistances and Stats.","Select a body part.","Use + to draft a rank.","Apply commits it.","","Committed ranks","cannot be refunded."},
         {"Tao is your soul's","energy. The HUD shows","current / capacity.","Food, sunlight and","defeating creatures","restore energy.","/eternia absorb","draws ambient Tao.","Overfill can hurt."},
-        {"Train in survival by","moving, mining and","fighting. Natural PP","buy permanent ranks.","50 PP = one rank.","/eternia status","shows your reserves.","Stamina is fuel,","not allocation points."},
+        {"Fight, mine and use","Stamina skills to earn","Physical Points.","Cast Mana skills to","earn Magika Points.","","50 points = 1 rank.","A strong foe doubles","what you earn."},
         {"Systemus starts dormant.","When returned, eligible","souls gain a Monarch.","/eternia cultivate 5","converts Tao into workers.","/eternia fuse 50","binds free workers as PP.","Workers sustain Mana.","Native souls use Tao."},
         {"Monarchs use Mana","and Magika circuits.","Native expression:","/eternia express","when unlocked.","/eternia runes lists","available formulas.","/eternia practice","opens rune tracing."},
         {"Right-click a blank","dungeon key to awaken.","Right-click again to","open a portal. The","key is consumed.","Right-click a God Coin","to toss it; read chat.","/glory flipstats","counts both faces."},
