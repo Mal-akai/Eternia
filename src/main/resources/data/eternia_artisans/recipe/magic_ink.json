@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:ink_sac",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "eternia_artisans:magic_ink",
+    "count": 1
+  }
+}

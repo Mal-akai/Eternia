@@ -45,7 +45,7 @@ final class Workshop {
                 out.accept(com.eternia.dungeons.DungeonItems.EPIC.get());
                 out.accept(com.eternia.dungeons.DungeonItems.LEGENDARY.get());
                 out.accept(WHEEL_ITEM.get());out.accept(DUST.get());
-                out.accept(Runes.INK.get());out.accept(Runes.BOOKLET.get());out.accept(Runes.SCROLL.get());
+                for(var ink:Ink.ALL)out.accept(ink.get());out.accept(Runes.BOOKLET.get());out.accept(Runes.SCROLL.get());
                 out.accept(BLOCK.get());
                 for(int i=0;i<6;i++){
                     ItemStack stack=new ItemStack(BLOCK.get());

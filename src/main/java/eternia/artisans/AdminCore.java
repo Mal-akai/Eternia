@@ -120,7 +120,7 @@ final class AdminCore {
     }
     static int reset(CommandSourceStack source,ServerPlayer p,boolean reroll){
         var next=resetData(Meditation.journal(p),reroll,Meditation.clock(p));
-        Meditation.cancel(p);Runes.drafts.remove(p.getUUID());Artisans.sessions.remove(p.getUUID());Cultivation.positions.remove(p);
+        Meditation.cancel(p);Artisans.sessions.remove(p.getUUID());Cultivation.positions.remove(p);
         Meditation.replaceJournal(p,next);
         // Journal reconciles SYSTEMUS immediately. No onboarding GUI or character-selection state.
         var d=Meditation.journal(p);Body.apply(p,d);Energy.sync(p);Resistance.sync(p);
@@ -133,7 +133,7 @@ final class AdminCore {
         d.putString("monarchPolicy",policy.name());
         if(policy==Cultivation.MonarchPolicy.BLOCKED&&Cultivation.monarch(d))Cultivation.sever(d);
         if(policy==Cultivation.MonarchPolicy.STANDARD)d.putBoolean("monarchDestroyed",false);
-        Meditation.get(p).setDirty();Runes.drafts.remove(p.getUUID());
+        Meditation.get(p).setDirty();
         Body.apply(p,Meditation.journal(p));Energy.sync(p);Resistance.sync(p);
         source.sendSuccess(()->Component.literal(p.getScoreboardName()+" • Monarch policy "+policy),true);
         return inspect(source,p);

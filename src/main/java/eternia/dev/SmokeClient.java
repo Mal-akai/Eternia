@@ -263,7 +263,30 @@ public final class SmokeClient {
             case 129 -> { com.eternia.glory.shop.ShopShots.spin(mc); log(mc, "65-shop-spinning"); }
             case 130 -> {}
             case 131 -> log(mc, "66-shop-result");
-            case 132 -> { mc.gui.setScreen(null); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            // The enchanting table, opened with a real right-click. The pattern is drawn with the real mouse.
+            case 132 -> {
+                mc.gui.setScreen(null); op(mc, "tp @s 0.5 250 0.5 0 20"); op(mc, "effect give @s minecraft:resistance infinite 5 true"); op(mc, "gamemode survival"); op(mc, "clear @s");
+                op(mc, "fill -4 249 -4 4 249 4 minecraft:smooth_stone"); op(mc, "fill -4 250 -4 4 253 4 minecraft:air"); op(mc, "setblock 0 250 2 minecraft:enchanting_table");
+                op(mc, "item replace entity @s hotbar.0 with minecraft:diamond_sword[enchantments={sharpness:2}]"); op(mc, "item replace entity @s hotbar.1 with eternia_artisans:epic_magic_ink 4");
+                op(mc, "item replace entity @s hotbar.2 with minecraft:book 3"); op(mc, "item replace entity @s hotbar.3 with eternia_artisans:magic_ink 2");
+            }
+            case 133 -> {
+                var table = mc.player.blockPosition().south(2);
+                mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(table), net.minecraft.core.Direction.NORTH, table, false));
+            }
+            case 134 -> log(mc, "67-enchanting-empty");
+            case 135 -> { quickMove(mc, 0); quickMove(mc, 1); }
+            case 136 -> { var path = eternia.artisans.CharacterPanel.enchantingPath("minecraft:sharpness"); if (path.length > 0) click(mc, path[0][0], path[0][1]); log(mc, "68-enchanting-pick"); }
+            case 137 -> trace(mc, eternia.artisans.CharacterPanel.enchantingPath("minecraft:sharpness"));
+            case 138 -> {
+                var made = mc.player.containerMenu.getSlot(0).getItem();
+                boolean ok = made.getEnchantments().entrySet().stream().anyMatch(n -> n.getIntValue() == 4) && mc.player.containerMenu.getSlot(1).getItem().getCount() == 3;
+                LOG.info("Eternia smoke: enchanting by hand {} {} with {} left", ok ? "OK" : "FAILED", made.getEnchantments(), mc.player.containerMenu.getSlot(1).getItem());
+                log(mc, "69-enchanting-done"); quickMove(mc, -2); quickMove(mc, -1); quickMove(mc, 2); quickMove(mc, 3);
+            }
+            case 139 -> log(mc, "70-enchanting-book");
+            case 140 -> { mc.gui.setScreen(null); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }
@@ -401,6 +424,22 @@ public final class SmokeClient {
 
     private static void move(Minecraft mc, double gx, double gy) {
         mc.mouseHandler.onMove(mc.getWindow().handle(), gx * SCALE, gy * SCALE, 0, 0);
+    }
+
+    /** Shift-clicks a hotbar slot of the open table (0 to 8), or with -2 and -1 its item and ink slots. */
+    private static void quickMove(Minecraft mc, int hotbar) {
+        var menu = mc.player.containerMenu;
+        mc.gameMode.handleContainerInput(menu.containerId, hotbar < 0 ? hotbar + 2 : menu.slots.size() - 9 + hotbar, 0, net.minecraft.world.inventory.ContainerInput.QUICK_MOVE, mc.player);
+    }
+
+    /** Holds the left button through these points; the first is only the list line that was clicked. */
+    private static void trace(Minecraft mc, double[][] path) {
+        if (path.length < 2) { LOG.info("Eternia smoke: no pattern on screen"); return; }
+        long w = mc.getWindow().handle();
+        move(mc, path[1][0], path[1][1]);
+        mc.mouseHandler.onButton(w, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0), 1);
+        for (int i = 2; i < path.length; i++) { move(mc, path[i][0], path[i][1]); mc.mouseHandler.handleAccumulatedMovement(); }
+        mc.mouseHandler.onButton(w, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0), 0);
     }
 
     private static void click(Minecraft mc, double gx, double gy) {

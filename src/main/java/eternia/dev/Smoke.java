@@ -163,6 +163,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.combat.Legendary.test(server.overworld(), player));
             LOG.info("Eternia smoke: {}", eternia.world.Wind.test());
             LOG.info("Eternia smoke: {}", unborn(player, () -> EnchantTest.test(server.overworld(), player)));
+            LOG.info("Eternia smoke: {}", eternia.artisans.Enchanting.test(player));
             LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(server.overworld(), player.blockPosition()));
             LOG.info("Eternia smoke: {}", com.eternia.dungeons.DungeonKeyTest.test(player, eternia.sites.Sites.AT[5]));
             LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.test(player));

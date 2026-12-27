@@ -9,6 +9,21 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Runes and enchanting are one system
+
+Author: Claude. Asked for by GOD/Noxys (27 Dec 2026). Numbers are drafts. Details: `docs/ENCHANTING.md`.
+
+- **The enchanting table has its own screen:** item slot, **ink slot instead of lapis**, a list of everything the item can take, and the pattern to trace. No lottery and no bookshelves.
+- **All of Minecraft's enchantments except curses,** where the old table had ten. Each says in a few words what it does.
+- **Seven qualities of ink,** Common to Transcendent. Better ink writes **higher levels** and opens **rarer enchantments**, such as Mending with Legendary. Mythic goes **1 level past** Minecraft's maximum, Transcendent **2**.
+- **Ink is crafted:** ink sac + glass bottle, then Mana Crystal Dust for better ink. The 20 Mana moved from making ink to enchanting.
+- **Minecraft's names are back:** Sharpness, not Rune of Edge.
+- **Halflings can enchant.** They could not hold the Mana for ink before.
+- **Craft ranks** now give a 25% or 50% chance to keep the ink, instead of limiting levels.
+- **Fixed:** the table swallowed the right-click that joins three Legendary key fragments.
+- **Older worlds:** enchanted items, grimoires and scrolls keep working. Old ink is Common ink.
+- **Test:** the launch test writes with each quality of ink, and enchants a sword by tracing with the mouse.
+
 # Earning Physical and Magika Points
 
 Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): "how do players actually gain more physical and magika points". All numbers are drafts.
