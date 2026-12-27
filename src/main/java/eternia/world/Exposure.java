@@ -124,6 +124,7 @@ public final class Exposure {
     }
 
     static boolean nearFire(ServerLevel l, BlockPos c) {
+        if (LocalHeat.heatedPath(l, c.below())) return true;
         for (BlockPos q : BlockPos.betweenClosed(c.offset(-4, -2, -4), c.offset(4, 2, 4))) {
             var s = l.getBlockState(q);
             if (s.is(BlockTags.FIRE) || s.is(Blocks.LAVA) || (s.is(BlockTags.CAMPFIRES) && s.getValue(net.minecraft.world.level.block.CampfireBlock.LIT))) return true;
