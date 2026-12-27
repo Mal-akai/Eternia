@@ -94,6 +94,10 @@ public final class UniqueTest {
         var keys = p.getData(Progress.SLOTTED);
         var mode = p.gameMode.getGameModeForPlayer();
         Vec3 back = p.position(); float yaw = p.getYRot(), pitch = p.getXRot(), health = p.getHealth();
+        // The launch script opened random satchels before this: a Totem of Undying in hand
+        // would save every body meant to die here, and then leave bare fists, which hit harder. A stick does neither.
+        var main = p.getMainHandItem(); var off = p.getOffhandItem();
+        p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(net.minecraft.world.item.Items.STICK)); p.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
         var stage = new HashMap<BlockPos, BlockState>();
         BlockPos floor = p.blockPosition().above(25);
         for (int x = -12; x <= 12; x++) for (int z = -12; z <= 12; z++) for (int y = 0; y <= 8; y++) {
@@ -127,6 +131,7 @@ public final class UniqueTest {
             eternia.artisans.PlayerWord.become(p, word);
             p.setData(Progress.SLOTTED, keys);
             p.removeAllEffects(); p.setGameMode(mode);
+            p.setItemSlot(EquipmentSlot.MAINHAND, main); p.setItemSlot(EquipmentSlot.OFFHAND, off);
             p.teleportTo(l, back.x, back.y, back.z, java.util.Set.of(), yaw, pitch, false);
             p.setHealth(health);
         }

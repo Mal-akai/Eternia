@@ -101,6 +101,8 @@ public final class Growth {
 
     static double cap(LivingEntity e) {
         if (e instanceof InfernoDragon) return LifeStory.NO_CAP;
+        // Living does not make a commoner stronger; someone born for more has a monster's room to grow.
+        if (Folk.is(e)) return Folk.common(e) ? 1 : LifeStory.MONSTER_CAP;
         return e instanceof Enemy ? LifeStory.MONSTER_CAP : LifeStory.ANIMAL_CAP;
     }
 
@@ -146,6 +148,7 @@ public final class Growth {
 
     private static void body(Mob m, double growth) {
         if (special(m)) return;
+        Folk.body(m);
         double g = growth - 1;
         var health = m.getAttribute(Attributes.MAX_HEALTH);
         var old = health == null ? null : health.getModifier(BODY);
@@ -206,6 +209,7 @@ public final class Growth {
         String age = young(e) ? "still young" : s.lived() >= 16 * LifeStory.DAY ? "very old" : s.lived() >= 6 * LifeStory.DAY ? "old" : "";
         String out = age.isEmpty() ? fed : fed.isEmpty() ? age : age + ", " + fed;
         String past = Evolution.describe((Mob) e);
+        if (Folk.is(e)) out = out.isEmpty() ? Folk.birth(e).read : Folk.birth(e).read + ", " + out;
         if (!past.isEmpty()) out = out.isEmpty() ? past : past + ", " + out;
         if (s.slayer()) out = out.isEmpty() ? "it has killed a player" : out + ", and it has killed a player";
         return out;

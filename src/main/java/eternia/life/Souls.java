@@ -28,6 +28,7 @@ public final class Souls {
         NeoForge.EVENT_BUS.addListener(Souls::spawned);
         Growth.register();
         Instincts.register();
+        Folk.register(bus);
         eternia.evolution.Evolution.register();
     }
 
@@ -57,9 +58,13 @@ public final class Souls {
     public static CreatureSoul creature(LivingEntity e) {
         CreatureSoul s = e.getData(CREATURE);
         if (!s.unborn()) return s;
-        s = CreatureSoul.roll(typical(e), CreatureSoul.Origin.OTHER, seed(e));
+        s = roll(e, CreatureSoul.Origin.OTHER);
         e.setData(CREATURE, s);
         return s;
+    }
+
+    private static CreatureSoul roll(LivingEntity e, CreatureSoul.Origin origin) {
+        return Folk.is(e) ? CreatureSoul.rollPerson(typical(e), origin, seed(e)) : CreatureSoul.roll(typical(e), origin, seed(e));
     }
 
     static int typical(LivingEntity e) {
@@ -76,7 +81,7 @@ public final class Souls {
         if (event.getEntity().level().isClientSide()) return;
         LivingEntity e = event.getEntity();
         if (!e.getData(CREATURE).unborn()) return;
-        e.setData(CREATURE, CreatureSoul.roll(typical(e), origin(event.getSpawnType().name()), seed(e)));
+        e.setData(CREATURE, roll(e, origin(event.getSpawnType().name())));
     }
 
     static CreatureSoul.Origin origin(String reason) {
