@@ -21,7 +21,7 @@ The stab key can be changed under Controls > Eternia.
 - It stops frontal melee attacks as well as arrows and tridents. It does not stop magic, fireballs, explosions or piercing arrows. Those are still a shield's job.
 - An off-hand item that has a use keeps right-click: a shield is raised, a torch is placed, food is eaten.
 - Swords with a power on right-click keep it. Dragon greatswords guard with **sneak + right-click**. Sacred Relics that are swords guard with right-click, and their power stays on sneak + right-click.
-- A successful block in the first six ticks grants Haste II for two seconds, with a 1.5-second cooldown. The list of guarded damage types is the damage type tag `eternia:sword_deflects`.
+- A successful block in the first six ticks after the guard is up grants Haste II for two seconds, with a 1.5-second cooldown. The list of guarded damage types is the damage type tag `eternia:sword_deflects`.
 
 ### Stabbing the ground
 

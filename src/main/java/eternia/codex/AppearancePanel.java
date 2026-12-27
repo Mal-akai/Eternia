@@ -44,7 +44,7 @@ final class AppearancePanel extends Screen {
     }
     @Override public boolean mouseClicked(MouseButtonEvent e,boolean twice) {
         int x=(int)e.x()-left(), y=(int)e.y()-top(), style=style();
-        if (e.button()!=0 || x<0 || x>=282) return false;
+        if (e.button()!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT || x<0 || x>=282) return false;
         if (y>=130 && y<150 && x<110) { onClose(); return true; }
         int r=y>=83?1:0;
         if (y<35+r*48 || y>=56+r*48 || x%95>=91 || (r==1 && (style&16)==0)) return false;

@@ -314,8 +314,9 @@ public final class Disasters {
 
     static boolean terrain(BlockState s) {
         return !s.hasBlockEntity() && s.getFluidState().isEmpty() && !s.is(Seasons.BUILT)
-            && (s.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || s.is(net.minecraft.tags.BlockTags.DIRT)
-                || s.is(Blocks.SAND) || s.is(Blocks.GRAVEL) || s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.SNOW)
+            && (s.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || s.is(net.minecraft.tags.BlockTags.SUBSTRATE_OVERWORLD)
+                || s.is(net.minecraft.tags.BlockTags.SAND) || s.is(net.minecraft.tags.BlockTags.TERRACOTTA) || s.is(Blocks.SANDSTONE) || s.is(Blocks.RED_SANDSTONE)
+                || s.is(Blocks.CLAY) || s.is(Blocks.BASALT) || s.is(Blocks.BLACKSTONE) || s.is(Blocks.MAGMA_BLOCK) || s.is(Blocks.GRAVEL) || s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.SNOW)
                 || s.is(Blocks.CALCITE) || s.is(Blocks.TUFF) || s.is(Blocks.PACKED_ICE));
     }
 
@@ -477,6 +478,9 @@ public final class Disasters {
         Influences.remove(l, "test:frost");
         float after = Seasons.temperature(l, p.blockPosition());
         b.append(String.format("; influence %.2f -> %.2f (wet %.2f, 200 blocks away %.2f) -> %.2f", before, during, wet, far, after));
+        // Quakes and volcanic bombs only touch natural ground, and that has to include grass.
+        b.append("; natural ground ").append(terrain(Blocks.GRASS_BLOCK.defaultBlockState()) && terrain(Blocks.SAND.defaultBlockState()) && terrain(Blocks.STONE.defaultBlockState())
+            && !terrain(Blocks.OAK_PLANKS.defaultBlockState()) && !terrain(Blocks.CHEST.defaultBlockState()) && !terrain(Blocks.WATER.defaultBlockState()) ? "OK" : "WRONG");
         return b.toString();
     }
 }

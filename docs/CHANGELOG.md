@@ -9,6 +9,22 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Playtest fixes, six armour sets, local heat and stronger starts
+
+Author: Aristotle (PRs #102, #103, #104). Checked and corrected by Claude, 27 Dec 2026.
+
+- **Abilities:** casts deal and heal 15% more, fading to no bonus as a battery pays for the cast.
+- **Races:** humankind starts with +3 accuracy and +3% critical chance, Demonkind with +7.5% speed and +2 dodge, Dragonkind with +6 armour. Existing characters get it too.
+- **Sprinting** still costs stamina, but trains the body only once the Tao seal lifts, 1 point per 5 minutes.
+- **God Coins** now come only from Legendary satchels.
+- **Swords block melee from the front.** Blocking just as the guard goes up is a **parry**: Haste II for 2 seconds.
+- **Passing Step** protects your next landing.
+- **New Dragonkind armour:** Psychic, Lightning, Thunder, Water, Poison and Acid, each in standard, light and heavy.
+- **Codex:** search on the skills page, and an **Appearance** menu with ribbons, a circlet and Demonkind horns.
+- **Bigger quakes and eruptions,** on natural ground only.
+- **Local heat:** gliders rise over lava and fire and sink over ice, heated copper paths and underwater magma melt snow and ice, livestock look for shade in extreme heat, and stone beside lava feels hot when mined.
+- **Corrected while merging:** local heat did not compile and would have stopped gliders dead; the Appearance menu ignored left clicks; quakes and volcanic bombs skipped grass; the parry window was over before an ordinary shield was up.
+
 # The Glory shop and the upgrade wheel
 
 Author: Claude. Asked for by GOD/Noxys (26 Dec 2026). How to add a page, and all numbers: `docs/GLORY_SHOP.md`.

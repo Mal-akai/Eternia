@@ -7,7 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -27,8 +27,8 @@ final class LocalHeat {
     }
 
     private static boolean copper(BlockState s) {
-        return s.is(Blocks.COPPER_BLOCK) || s.is(Blocks.CUT_COPPER) || s.is(Blocks.WAXED_COPPER_BLOCK)
-            || s.is(Blocks.WAXED_CUT_COPPER);
+        return s.is(Blocks.COPPER_BLOCK.weathering().unaffected()) || s.is(Blocks.COPPER_BLOCK.waxed().unaffected())
+            || s.is(Blocks.CUT_COPPER.weathering().unaffected()) || s.is(Blocks.CUT_COPPER.waxed().unaffected());
     }
 
     /** Heat under a straight copper path carries up to eight blocks in either direction. */
@@ -71,7 +71,7 @@ final class LocalHeat {
             if (s.isAir()) continue;
             boolean rising = hot(s);
             if (!rising && !s.is(BlockTags.ICE)) return;
-            var v = p.getDeltaMovement();
+            var v = p.getKnownMovement();   // a player's own movement; the server's delta is stale and would stop the glide
             double dy = drift(v.y, h, rising);
             if (dy != 0) {
                 p.setDeltaMovement(v.add(0, dy, 0));
@@ -84,7 +84,7 @@ final class LocalHeat {
     /** Warn only on contact with stone directly bordering lava. */
     static void warnMiner(LeftClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getAction() != LeftClickBlock.Action.START
-            || p.isCreative() || p.isSpectator() || p.distanceToSqr(e.getPos().getCenter()) > 64) return;
+            || p.isCreative() || p.isSpectator() || p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(e.getPos())) > 64) return;
         ServerLevel l = p.level();
         BlockPos at = e.getPos();
         if (!l.isLoaded(at) || !l.getBlockState(at).is(BlockTags.BASE_STONE_OVERWORLD)) return;
@@ -102,7 +102,7 @@ final class LocalHeat {
         if (!(e.getEntity() instanceof AgeableMob a) || !(a.level() instanceof ServerLevel l)
             || (a.tickCount + a.getId()) % 100 != 0 || l.dimension() != Level.OVERWORLD) return;
         var type = a.getType();
-        if (type != EntityType.COW && type != EntityType.SHEEP && type != EntityType.PIG && type != EntityType.CHICKEN) return;
+        if (type != EntityTypes.COW && type != EntityTypes.SHEEP && type != EntityTypes.PIG && type != EntityTypes.CHICKEN) return;
         if (!a.isAlive() || a.isNoAi() || a.isLeashed() || a.isPassenger() || a.isVehicle() || a.isInWater()
             || a.getTarget() != null || !a.getNavigation().isDone() || !l.isBrightOutside()) return;
         BlockPos here = a.blockPosition();

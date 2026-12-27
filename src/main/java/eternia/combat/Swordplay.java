@@ -100,8 +100,9 @@ public final class Swordplay {
     private static final Map<ServerPlayer,Integer> RECOVER = new WeakHashMap<>();
     public static void register(IEventBus bus) {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Start e) -> {
-            if (e.getEntity() instanceof ServerPlayer p && e.getItem().has(DataComponents.BLOCKS_ATTACKS))
-                PARRY.put(p, p.tickCount + 5);
+            var guard = e.getItem().get(DataComponents.BLOCKS_ATTACKS);
+            // The six ticks start once the guard is really up: an ordinary shield takes five ticks to rise.
+            if (e.getEntity() instanceof ServerPlayer p && guard != null) PARRY.put(p, p.tickCount + guard.blockDelayTicks() + 5);
         });
         // Reward an actual frontal block once per raise. Never negate hits that missed the guard.
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent e) -> {
