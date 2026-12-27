@@ -1,6 +1,10 @@
 package eternia.codex;
 
+import eternia.creation.FirstBreath;
+import eternia.race.Birth;
+import eternia.race.Lineage;
 import eternia.race.RaceSync;
+import eternia.text.Emphasis;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -11,12 +15,15 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 public final class RacialPanel extends Screen {
     private static WeakReference<RacialPanel> active = new WeakReference<>(null);
-    private static final int TOP = 42, GREEN = 0xff93dbb6;
+    private static final int GREEN = 0xff93dbb6;
     private record Button(int y, String id) {}
     private final ArrayList<Button> buttons = new ArrayList<>();
     private RaceSync view;
     private boolean evolution;
     private int scroll, max;
+    /** Where the two tabs start; the lineage card above them grows with its text. */
+    private int tabs = 20;
+    private int top() { return tabs+22; }
     private long refresh;
 
     RacialPanel() {
@@ -40,14 +47,15 @@ public final class RacialPanel extends Screen {
             g.text(font,"Reading your lineage...",8,8,Codex.MUTED,false);
             return;
         }
-        g.text(font,view.race(),7,6,Codex.GOLD,true);
+        tabs = lineage(g);
+        final int TOP = top();
         int half = width/2;
         for (int i=0;i<2;i++) {
             boolean selected = evolution == (i==1);
             int x = i*half+4;
-            g.fill(x,20,x+half-6,38,selected ? 0xff3b3020 : Codex.PANEL);
-            if (selected) g.fill(x,37,x+half-6,38,Codex.GOLD);
-            g.text(font,i==0 ? "Intrinsic skills" : "Evolutions",x+5,25,selected ? Codex.GOLD : Codex.CREAM,false);
+            g.fill(x,tabs,x+half-6,tabs+18,selected ? 0xff3b3020 : Codex.PANEL);
+            if (selected) g.fill(x,tabs+17,x+half-6,tabs+18,Codex.GOLD);
+            g.text(font,i==0 ? "Intrinsic skills" : "Evolutions",x+5,tabs+5,selected ? Codex.GOLD : Codex.CREAM,false);
         }
         g.enableScissor(0,TOP,width,height);
         int y = TOP-scroll;
@@ -92,15 +100,35 @@ public final class RacialPanel extends Screen {
         }
     }
 
+    /** Who you are: species, subrace and what it gives. Returns the y just below the card. */
+    private int lineage(GuiGraphicsExtractor g) {
+        String race = view.race(), traits = "";
+        if (race.equals(Birth.ELF) || race.equals(Birth.HALFLING)) traits = Birth.traits(race) + "\n";
+        for (var kind : FirstBreath.KINDS)
+            if (kind.id().equals(Birth.humankind(race) ? "human" : race)) traits += kind.passive();
+        var text = Emphasis.CHAT.of(traits.strip().replace("\n",", "));
+        int h = 31 + (traits.isEmpty() ? 0 : font.wordWrapHeight(text,width-26)+3);
+        g.fill(5,4,width-8,4+h,Codex.PANEL);
+        g.fill(5,4,7,4+h,Codex.GOLD);
+        int column = 14 + font.width("Subrace");
+        g.text(font,"Species",12,8,Codex.MUTED,false);
+        g.text(font,Lineage.species(race),12+column,8,Codex.GOLD,true);
+        g.text(font,"Subrace",12,20,Codex.MUTED,false);
+        String sub = Lineage.subrace(race) + (view.born().equals(race) ? "" : "  (born " + Lineage.subrace(view.born()) + ")");
+        g.text(font,sub,12+column,20,Codex.CREAM,true);
+        if (!traits.isEmpty()) g.textWithWordWrap(font,text,12,32,width-26,Codex.CREAM,false);
+        return h + 8;
+    }
+
     @Override public boolean mouseClicked(MouseButtonEvent e, boolean twice) {
         if (e.button()!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return false;
-        if (e.y()>=20 && e.y()<38) {
+        if (e.y()>=tabs && e.y()<tabs+18) {
             evolution = e.x()>=width/2;
             scroll = 0;
             buttons.clear();
             return true;
         }
-        if (e.y()>=TOP) for (Button b : buttons) {
+        if (e.y()>=top()) for (Button b : buttons) {
             if (Codex.inside(e.x(),e.y(),width-64,b.y,54,15)) {
                 ClientPacketDistributor.sendToServer(new RaceSync.Request(b.id));
                 return true;

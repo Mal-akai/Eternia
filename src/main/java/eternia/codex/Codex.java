@@ -21,6 +21,8 @@ public final class Codex extends Screen implements CharacterPanel.Host {
         "Creatures and field notes", "How Eternia works", "Realms and dungeons (coming)", "Spells and your loadout", "Racial progression"};
     static final int GOLD = 0xffeac27c, CREAM = 0xffeee6cd, MUTED = 0xffa39684, EDGE = 0xffbb986c, NIGHT = 0xf2120d0a, PANEL = 0xff1c1511;
     static final int SIDEBAR = 104, MARGIN = 10, HEADER = 24;
+    /** Room at the foot of the sidebar for the species and subrace. */
+    static final int PLATE = 26;
 
     /** Where the active panel is drawn: panels add this to tooltip positions (tooltips draw in screen space). */
     public static int originX, originY;
@@ -65,7 +67,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
     public static int sectionX() { return MARGIN + 4; }
     private static int rowStep(int height) {
         int count = NAMES.length - (shown(CHARACTER) ? 0 : 1);
-        return Math.min(30, (height - 48) / count);
+        return Math.min(30, (height - 48 - PLATE) / count);
     }
     public static int sectionY(int i) {
         var screen = Minecraft.getInstance().gui.screen();
@@ -133,6 +135,11 @@ public final class Codex extends Screen implements CharacterPanel.Host {
             g.text(font, GLYPHS[i], x + 7, y + (rowHeight() - 8) / 2, on ? GOLD : dim ? 0xff5e5143 : CREAM, false);
             g.text(font, NAMES[i], x + 20, y + (rowHeight() - 8) / 2, on ? GOLD : dim ? 0xff5e5143 : CREAM, false);
         }
+        String race = eternia.progress.ProgressClient.snapshot().race();
+        int plate = height - MARGIN - PLATE;
+        g.horizontalLine(sectionX(), sectionX() + SECTION_W - 1, plate, 0xff3d3424);
+        g.text(font, eternia.race.Lineage.species(race), sectionX() + 4, plate + 4, GOLD, false);
+        g.text(font, eternia.race.Lineage.subrace(race), sectionX() + 4, plate + 14, CREAM, false);
         g.verticalLine(contentX() - 4, contentY(), height - MARGIN - 2, 0xff3d3424);
         // Active section.
         Screen p = panel(section);

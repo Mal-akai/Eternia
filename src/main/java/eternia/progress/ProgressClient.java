@@ -52,10 +52,13 @@ public final class ProgressClient {
     public static net.minecraft.client.gui.screens.Screen skillsPanel() { return new SkillsPanel(false); }
     public static net.minecraft.client.gui.screens.Screen spellsPanel() { return new SkillsPanel(true); }
 
-    /** Launch-test helper: centre of a tree node, in the panel's own coordinates for a panel of w x h. */
-    public static int[] nodeCentre(String id, int w, int h) {
-        return TreeScreen.centre(id, w, h);
+    /** Launch-test helper: middle of a perk's card on the first tree tab, in the panel's own coordinates for a panel w wide. */
+    public static int[] nodeCentre(String id, int w) {
+        return TreeScreen.centre(id, w);
     }
+
+    /** Launch-test check: every perk sits on exactly one card, in the order it can be learned. */
+    public static String treeCardsForTest() { return TreeScreen.check(); }
 
     /** Launch-test view of what the client was told it owns. */
     public static java.util.List<String> ownedForTest() { return state.nodes(); }
