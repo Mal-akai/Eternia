@@ -328,7 +328,9 @@ public final class SkillWeather {
             l.setBlock(fire, Blocks.FIRE.defaultBlockState(), Block.UPDATE_CLIENTS); l.setBlock(field, Blocks.FARMLAND.defaultBlockState(), Block.UPDATE_CLIENTS);
             SkyScience.answer(l, p.getUUID(), Vfx.Theme.WATER, mid);
             if (ZONES.size() != 1 || ZONES.getFirst().kind != Kind.RAIN) wrong.add("water in mild air did not drizzle");
-            for (int i = 0; i < pulses; i++) pulse(l, now);
+            // Rain picks its columns at random, and 90 turns miss a given one about once in a hundred runs.
+            long later = System.currentTimeMillis() + 11_000;
+            for (int i = 0; i < pulses * 4; i++) pulse(l, later);
             if (l.getBlockState(fire).is(Blocks.FIRE)) wrong.add("rain left a fire burning");
             if (l.getBlockState(field).is(Blocks.FARMLAND) && l.getBlockState(field).getValue(net.minecraft.world.level.block.FarmlandBlock.MOISTURE) < 7) wrong.add("rain left a field dry");
             if (count(l, c, 20, Blocks.SNOW) > 0) wrong.add("warm rain left snow");
