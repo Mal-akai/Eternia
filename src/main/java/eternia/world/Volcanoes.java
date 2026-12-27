@@ -272,6 +272,31 @@ public final class Volcanoes {
                 if (!holds) break;
                 for (BlockPos q : pool) if (level.getBlockState(q).isAir()) { level.setBlock(q, Blocks.LAVA.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SKIP_ON_PLACE); site.lake.add(q.asLong()); }
             }
+            if (site.lake.isEmpty()) vent(low);
+        }
+
+        /** On a lopsided summit the crater is open on one side and holds nothing. Then a round vent is sunk into its floor,
+         *  below the lowest ground around it, so that every volcano has its lake. */
+        private void vent(BlockPos c) {
+            int r = Math.max(2, (int) (crater() * .35)), brim = Integer.MAX_VALUE;
+            if (!Upheaval.wild(level, c, r + 3)) return;
+            for (int i = -r - 1; i <= r + 1; i++) for (int k = -r - 1; k <= r + 1; k++) {
+                if (i * i + k * k > (r + 1.5) * (r + 1.5)) continue;
+                int y = here(level, c.offset(i, 0, k)) ? Upheaval.ground(level, c.getX() + i, c.getZ() + k) : Integer.MIN_VALUE;
+                if (y == Integer.MIN_VALUE) return;
+                brim = Math.min(brim, y);
+            }
+            int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SKIP_ON_PLACE;
+            for (int i = -r; i <= r; i++) for (int k = -r; k <= r; k++) {
+                if (i * i + k * k > r * r) continue;
+                int x = c.getX() + i, z = c.getZ() + k;
+                for (int y = Upheaval.ground(level, x, z); y > brim; y--) level.setBlock(new BlockPos(x, y, z), Blocks.AIR.defaultBlockState(), flags);
+                for (int y = brim; y > brim - 2; y--) { BlockPos q = new BlockPos(x, y, z); level.setBlock(q, Blocks.LAVA.defaultBlockState(), flags); site.lake.add(q.asLong()); }
+                level.setBlock(new BlockPos(x, brim - 2, z), Blocks.MAGMA_BLOCK.defaultBlockState(), flags);
+            }
+            // The wall is solid down to the bottom, even where a cave runs past.
+            for (int i = -r - 1; i <= r + 1; i++) for (int k = -r - 1; k <= r + 1; k++) if (i * i + k * k > r * r && i * i + k * k <= (r + 1.5) * (r + 1.5))
+                for (int y = brim; y > brim - 2; y--) { BlockPos q = new BlockPos(c.getX() + i, y, c.getZ() + k); if (!Disasters.terrain(level.getBlockState(q))) level.setBlock(q, Blocks.BASALT.defaultBlockState(), flags); }
         }
 
         void close() { Seasons.state(level).setDirty(); if (age >= lasts) tell(level, site.at, 1500, "grows quiet for now. The lava is cooling.", 0xd0a080); }

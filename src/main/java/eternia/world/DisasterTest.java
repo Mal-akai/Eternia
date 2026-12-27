@@ -50,6 +50,14 @@ public final class DisasterTest {
         st.wreckBuilds = before;
 
         // The life of a volcano: awake, an eruption with lava, cooling, sleep, and all of it saved.
+        // The crater holds a lake on the side of a mountain too, where one rim is far lower than the other.
+        for (int dx = 6; dx <= 18; dx += 6) {
+            var lopsided = new Volcanoes.Site(); lopsided.size = 4; lopsided.at = new BlockPos(c.getX() - dx, Upheaval.ground(l, c.getX() - dx, c.getZ()), c.getZ());
+            new Volcanoes.Eruption(l, lopsided).fill();
+            if (lopsided.lake.isEmpty()) wrong.add("no lava lake on a slope, " + dx + " blocks from the top");
+            for (int i = 0; i < 100; i++) Volcanoes.harden(l, lopsided.lake, 40);
+        }
+
         BlockPos summit = Disasters.summit(l, c, 12);
         var s = Volcanoes.wake(l, summit, 4, 100, true);
         if (s == null || !s.active) wrong.add("the mountain did not wake");
@@ -68,6 +76,8 @@ public final class DisasterTest {
             if (s.active || s.until < l.getGameTime() + 9L * Volcanoes.DAY) wrong.add("the volcano did not go to sleep");
             st.volcanoes.remove(s);
         }
+        // The client launch test opens a copy of this world and runs this again: a house left behind would hold the land in place.
+        for (BlockPos q : BlockPos.betweenClosed(house.offset(0, -30, 0), house.offset(3, 8, 3))) if (l.getBlockState(q).is(Blocks.OAK_PLANKS)) l.setBlock(q, Blocks.AIR.defaultBlockState(), 2);
         return "disasters reshape the land " + (wrong.isEmpty() ? "OK: up " + up + ", down " + down : "FAILED: " + String.join("; ", wrong));
     }
 
