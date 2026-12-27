@@ -1,0 +1,6 @@
+zombie|Zombie|A body that rose because nobody buried it. **Three meals** turn it into a **Ghoul**. **Three days without a meal** rot it down to a **Skeleton**. A zombie villager can still be cured.
+husk|Husk|A zombie dried out by the desert. Its touch leaves you hungry and {-sunlight does not burn it}. Without food it rots into a **Parched**.
+drowned|Drowned|A zombie that went under and stayed there. Some of them carry a trident. Without food it rots into a **Bogged**.
+skeleton|Skeleton|What is left of a zombie or ghoul that starved. {+Any Regeneration effect turns it back into a zombie}, and from there the cure still works.
+parched|Parched|The bones of a husk. {-Sunlight does not burn it.} Regeneration turns it back into a husk.
+bogged|Bogged|The bones of a drowned, grown over with moss. {-Its arrows are poisoned.} Regeneration turns it back into a drowned.

@@ -13,6 +13,8 @@ config="eternia_pose.mixins.json"
 config="eternia_enchant.mixins.json"
 [[mixins]]
 config="eternia_limits.mixins.json"
+[[mixins]]
+config="eternia_race.mixins.json"
 [[dependencies.eternia]]
 modId="neoforge"
 type="required"

@@ -100,7 +100,7 @@ public final class Abilities {
             DATA_SKILLS.put(id, j);
             add(new Ability(id, j.get("name").getAsString(), j.get("desc").getAsString(),
                 Ability.Fuel.valueOf(j.get("fuel").getAsString().toUpperCase(java.util.Locale.ROOT)), j.get("cost").getAsInt(), j.get("cd").getAsInt() * 20,
-                p -> cast.apply(p, eternia.magic.Magic.overcharge(p, id))));
+                j.has("act") ? p -> eternia.race.Demon.act(p, j.get("act").getAsString()) : p -> cast.apply(p, eternia.magic.Magic.overcharge(p, id))));
         }
     }
 

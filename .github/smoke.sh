@@ -30,6 +30,7 @@ grep -q "Eternia smoke: mythical beasts OK" smoke-server.log || fail "mythical b
 grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "mimics FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls: $(grep -o "living souls FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: undead forms OK" smoke-server.log || fail "undead forms: $(grep -o "undead forms FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: demonkind OK" smoke-server.log || fail "demonkind: $(grep -o "demonkind FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: tribes OK" smoke-server.log || fail "piglin and hoglin instincts: $(grep -o "tribes FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: common folk OK" smoke-server.log || fail "villagers: $(grep -o "common folk FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep "Eternia smoke: sites:" smoke-server.log | grep -qv FAILED || fail "dungeon stairs or spawners: $(grep -o "sites:.*" smoke-server.log | head -1)" smoke-server.log
@@ -76,6 +77,7 @@ grep -q "Eternia smoke: undead players OK" smoke-client.log || fail "undead play
 grep -q "Eternia smoke: appearance OK" smoke-client.log || fail "the Appearance menu did not save a choice" smoke-client.log
 grep -q "Eternia smoke: skill tabs OK" smoke-client.log || fail "the Ability, Tao and Physical tabs ignore clicks" smoke-client.log
 grep -q "Eternia smoke: soul tree cards OK" smoke-client.log || fail "soul tree: $(grep -o "soul tree cards FAILED.*" smoke-client.log | head -1)" smoke-client.log
+grep "Eternia smoke: bestiary" smoke-client.log | grep -q ", 0 missing" || fail "bestiary: $(grep -o "Eternia smoke: bestiary.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "natural ground OK" smoke-client.log || fail "quakes no longer know natural ground from built blocks" smoke-client.log
 grep -q "Eternia smoke: glory shop OK" smoke-client.log || fail "glory shop: $(grep -o "glory shop FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "gift themes OK" smoke-client.log || fail "the three abilities of a roll do not belong together" smoke-client.log

@@ -24,6 +24,33 @@ Author: Claude. Asked for by GOD/Noxys (27 Dec 2026). Numbers are drafts. Detail
 - **Older worlds:** enchanted items, grimoires and scrolls keep working. Old ink is Common ink.
 - **Test:** the launch test writes with each quality of ink, and enchants a sword by tracing with the mouse.
 
+# A Bestiary by species, and a finished World page
+
+Author: Claude. Asked for by GOD/Noxys (27 Dec 2026).
+
+- **Codex > Bestiary, by species:** the one long list is now 12 species sections, from Mythical Beasts and Dragons to Undead and Mimics. Click one to open it; the strongest creature comes first.
+- **Bestiary, by health:** the second tab ranks all 93 creatures from the most health to the least.
+- **Ranks:** S from 1,000 health, A from 200, B from 60, C from 30, D from 12, E below. The limits are drafts.
+- **Each creature shows** its health, damage, armor, home and mood (such as "Attacks on sight") before its description. The numbers come from the creatures themselves, so they follow balance changes. They leave out growth, builds and Awakened bonuses.
+- **New pages:** Aurelith, and the zombie, husk, drowned, skeleton, parched and bogged. Dragon advice and wing instructions moved to two sections at the end.
+- **Codex > Racial** now sits above Skills.
+- **Codex > World** has five tabs: **Today** (dangers first, then season, weather and ground), **Realms** (marks the one you are in), **Places**, **Dungeons** (keys step by step) and **Disasters** (what to do in each).
+- **For contributors:** a new creature needs a section in `SPECIES` in `tools/generate_creatures.py`. World page texts are in `world_notes.txt`.
+- **Test:** the client launch test opens both Bestiary lists and every World tab, and fails if a creature has no page.
+
+# Demonkind rises: five tiers, Virtues and Sins
+
+Author: Claude. Designed by GOD/Noxys (27 Dec 2026); details and numbers in `docs/DEMONKIND.md`.
+
+- **Five tiers:** Cambion, Servitor, Constable, Adjudicator, Baron or Baroness. **Kill to rise**: the Tao you devour becomes essence. **Codex > Racial** shows what each tier needs and opens.
+- **Servitor:** energy theft and spirit damage are **halved**, but **iron, gold and copper weapons hurt 50% more**.
+- **Constable:** ghosts **walk through walls**. Bedrock, silver and lead stop them. Sneak to sink, jump to rise.
+- **Adjudicator:** **Exorcism**, and **Possession**: wear a creature's body, or ask a player to let you in.
+- **Baron:** command lesser demons, step into the **spirit world**, make **soul deals**, send souls to **heaven or hell**.
+- **Births:** 1 demon in 100 is one of the **7 Virtues** (a halo, healing +25%, a **Death Ward** that lets nothing die) or **7 Sins** (a broken halo and aura, **forced possession**). Each has a power of its own. **Djinn, Fae, Devils and Diablo** are 12% each.
+- **Race reroll:** demons can use it now. **Your tier stays.**
+- **Fixed:** a demon's double Mana, fast refill and ghost drain worked on a hidden pool. They now use the **Mana bar you see**.
+
 # Straightforward backgrounds that pick your starting items
 
 Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): the backgrounds seemed random.

@@ -22,7 +22,11 @@
    "flying_speed": 0,
    "follow": 24,
    "category": "CREATURE",
-   "glow": null
+   "glow": null,
+   "species": "beast",
+   "biomes": [
+    "#minecraft:is_forest"
+   ]
   },
   {
    "id": "reedstrider",
@@ -42,7 +46,13 @@
    "flying_speed": 0,
    "follow": 24,
    "category": "CREATURE",
-   "glow": null
+   "glow": null,
+   "species": "beast",
+   "biomes": [
+    "minecraft:river",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+   ]
   },
   {
    "id": "mossgrazer",
@@ -62,7 +72,15 @@
    "flying_speed": 0,
    "follow": 24,
    "category": "CREATURE",
-   "glow": null
+   "glow": null,
+   "species": "beast",
+   "biomes": [
+    "minecraft:plains",
+    "minecraft:meadow",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:flower_forest"
+   ]
   },
   {
    "id": "stonehare",
@@ -84,7 +102,14 @@
    "flying_speed": 0,
    "follow": 24,
    "category": "CREATURE",
-   "glow": null
+   "glow": null,
+   "species": "beast",
+   "biomes": [
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:stony_shore",
+    "minecraft:stony_peaks"
+   ]
   },
   {
    "id": "amberwing",
@@ -104,7 +129,14 @@
    "flying_speed": 0.42,
    "follow": 24,
    "category": "CREATURE",
-   "glow": "#ffd870"
+   "glow": "#ffd870",
+   "species": "insect",
+   "biomes": [
+    "minecraft:flower_forest",
+    "minecraft:meadow",
+    "minecraft:sunflower_plains",
+    "minecraft:cherry_grove"
+   ]
   },
   {
    "id": "siltfin",
@@ -124,7 +156,13 @@
    "flying_speed": 0,
    "follow": 24,
    "category": "WATER_CREATURE",
-   "glow": null
+   "glow": null,
+   "species": "beast",
+   "biomes": [
+    "minecraft:river",
+    "minecraft:swamp",
+    "minecraft:lukewarm_ocean"
+   ]
   },
   {
    "id": "thornrunner",
@@ -148,7 +186,14 @@
    "flying_speed": 0,
    "follow": 28,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "beast",
+   "biomes": [
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:sparse_jungle",
+    "minecraft:windswept_savanna"
+   ]
   },
   {
    "id": "mirejaw",
@@ -172,7 +217,12 @@
    "flying_speed": 0,
    "follow": 12,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "serpent",
+   "biomes": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+   ]
   },
   {
    "id": "glasswing",
@@ -196,7 +246,14 @@
    "flying_speed": 0.42,
    "follow": 28,
    "category": "MONSTER",
-   "glow": "#d8f0ff"
+   "glow": "#d8f0ff",
+   "species": "flier",
+   "biomes": [
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands"
+   ]
   },
   {
    "id": "flintmaw",
@@ -220,7 +277,14 @@
    "flying_speed": 0,
    "follow": 28,
    "category": "CREATURE",
-   "glow": null
+   "glow": null,
+   "species": "beast",
+   "biomes": [
+    "minecraft:badlands",
+    "minecraft:wooded_badlands",
+    "minecraft:windswept_savanna",
+    "minecraft:savanna_plateau"
+   ]
   },
   {
    "id": "cinder_slug",
@@ -243,7 +307,12 @@
    "flying_speed": 0,
    "follow": 28,
    "category": "CREATURE",
-   "glow": "#ff7a2a"
+   "glow": "#ff7a2a",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:basalt_deltas",
+    "minecraft:nether_wastes"
+   ]
   },
   {
    "id": "ashcrawler",
@@ -267,7 +336,12 @@
    "flying_speed": 0,
    "follow": 28,
    "category": "MONSTER",
-   "glow": "#ff6a20"
+   "glow": "#ff6a20",
+   "species": "beast",
+   "biomes": [
+    "minecraft:nether_wastes",
+    "minecraft:soul_sand_valley"
+   ]
   },
   {
    "id": "frosthorn",
@@ -292,7 +366,15 @@
    "flying_speed": 0,
    "follow": 32,
    "category": "CREATURE",
-   "glow": null
+   "glow": null,
+   "species": "beast",
+   "biomes": [
+    "minecraft:snowy_slopes",
+    "minecraft:frozen_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:grove",
+    "minecraft:snowy_plains"
+   ]
   },
   {
    "id": "rootlurker",
@@ -316,7 +398,14 @@
    "flying_speed": 0,
    "follow": 12,
    "category": "MONSTER",
-   "glow": "#b8e040"
+   "glow": "#b8e040",
+   "species": "plant",
+   "biomes": [
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:dark_forest",
+    "minecraft:lush_caves"
+   ]
   },
   {
    "id": "riftadder",
@@ -341,7 +430,13 @@
    "flying_speed": 0,
    "follow": 12,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "serpent",
+   "biomes": [
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves",
+    "minecraft:deep_dark"
+   ]
   },
   {
    "id": "duskweaver",
@@ -365,7 +460,12 @@
    "flying_speed": 0,
    "follow": 32,
    "category": "MONSTER",
-   "glow": "#b070ff"
+   "glow": "#b070ff",
+   "species": "insect",
+   "biomes": [
+    "minecraft:dark_forest",
+    "minecraft:dripstone_caves"
+   ]
   },
   {
    "id": "embermantle",
@@ -390,7 +490,12 @@
    "flying_speed": 0,
    "follow": 32,
    "category": "MONSTER",
-   "glow": "#ff8a30"
+   "glow": "#ff8a30",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:basalt_deltas",
+    "minecraft:crimson_forest"
+   ]
   },
   {
    "id": "veilmote",
@@ -413,7 +518,12 @@
    "flying_speed": 0.42,
    "follow": 28,
    "category": "CREATURE",
-   "glow": "#7af0e8"
+   "glow": "#7af0e8",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:soul_sand_valley",
+    "minecraft:warped_forest"
+   ]
   },
   {
    "id": "basalt_warden",
@@ -438,7 +548,11 @@
    "flying_speed": 0,
    "follow": 36,
    "category": "CREATURE",
-   "glow": "#ff9a30"
+   "glow": "#ff9a30",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:basalt_deltas"
+   ]
   },
   {
    "id": "current_serpent",
@@ -463,7 +577,15 @@
    "flying_speed": 0,
    "follow": 32,
    "category": "WATER_CREATURE",
-   "glow": "#7ae0f0"
+   "glow": "#7ae0f0",
+   "species": "serpent",
+   "biomes": [
+    "minecraft:river",
+    "minecraft:ocean",
+    "minecraft:deep_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:warm_ocean"
+   ]
   },
   {
    "id": "starling_mote",
@@ -483,7 +605,13 @@
    "flying_speed": 0.42,
    "follow": 24,
    "category": "CREATURE",
-   "glow": "#fff4c0"
+   "glow": "#fff4c0",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:end_highlands",
+    "minecraft:end_midlands",
+    "minecraft:small_end_islands"
+   ]
   },
   {
    "id": "hollow_ray",
@@ -509,7 +637,12 @@
    "flying_speed": 0.42,
    "follow": 36,
    "category": "MONSTER",
-   "glow": "#c080ff"
+   "glow": "#c080ff",
+   "species": "flier",
+   "biomes": [
+    "minecraft:end_highlands",
+    "minecraft:end_midlands"
+   ]
   },
   {
    "id": "radiant_stag",
@@ -534,7 +667,11 @@
    "flying_speed": 0,
    "follow": 36,
    "category": "CREATURE",
-   "glow": "#fff0a0"
+   "glow": "#fff0a0",
+   "species": "beast",
+   "biomes": [
+    "minecraft:end_highlands"
+   ]
   },
   {
    "id": "eclipse_behemoth",
@@ -559,7 +696,12 @@
    "flying_speed": 0,
    "follow": 40,
    "category": "CREATURE",
-   "glow": "#9a40ff"
+   "glow": "#9a40ff",
+   "species": "beast",
+   "biomes": [
+    "minecraft:soul_sand_valley",
+    "minecraft:basalt_deltas"
+   ]
   },
   {
    "id": "thundercrest",
@@ -584,7 +726,13 @@
    "flying_speed": 0.42,
    "follow": 36,
    "category": "CREATURE",
-   "glow": "#fff080"
+   "glow": "#fff080",
+   "species": "flier",
+   "biomes": [
+    "minecraft:jagged_peaks",
+    "minecraft:stony_peaks",
+    "minecraft:frozen_peaks"
+   ]
   },
   {
    "id": "dawn_colossus",
@@ -609,7 +757,11 @@
    "flying_speed": 0,
    "follow": 40,
    "category": "CREATURE",
-   "glow": "#ffe8a0"
+   "glow": "#ffe8a0",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:end_highlands"
+   ]
   },
   {
    "id": "stirge",
@@ -633,7 +785,14 @@
    "flying_speed": 0.42,
    "follow": 24,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "flier",
+   "biomes": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves"
+   ]
   },
   {
    "id": "gray_ooze",
@@ -657,7 +816,13 @@
    "flying_speed": 0,
    "follow": 12,
    "category": "MONSTER",
-   "glow": "#b8b8b0"
+   "glow": "#b8b8b0",
+   "species": "ooze",
+   "biomes": [
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves",
+    "minecraft:deep_dark"
+   ]
   },
   {
    "id": "violet_fungus",
@@ -680,7 +845,12 @@
    "flying_speed": 0,
    "follow": 12,
    "category": "MONSTER",
-   "glow": "#c080ff"
+   "glow": "#c080ff",
+   "species": "plant",
+   "biomes": [
+    "minecraft:lush_caves",
+    "minecraft:dripstone_caves"
+   ]
   },
   {
    "id": "awakened_shrub",
@@ -702,7 +872,11 @@
    "flying_speed": 0,
    "follow": 24,
    "category": "CREATURE",
-   "glow": null
+   "glow": null,
+   "species": "plant",
+   "biomes": [
+    "#minecraft:is_forest"
+   ]
   },
   {
    "id": "axe_beak",
@@ -725,7 +899,13 @@
    "flying_speed": 0,
    "follow": 24,
    "category": "CREATURE",
-   "glow": null
+   "glow": null,
+   "species": "flier",
+   "biomes": [
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:plains"
+   ]
   },
   {
    "id": "rust_monster",
@@ -748,7 +928,12 @@
    "flying_speed": 0,
    "follow": 24,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "insect",
+   "biomes": [
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves"
+   ]
   },
   {
    "id": "darkmantle",
@@ -772,7 +957,13 @@
    "flying_speed": 0.42,
    "follow": 12,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "monstrosity",
+   "biomes": [
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves",
+    "minecraft:deep_dark"
+   ]
   },
   {
    "id": "steam_mephit",
@@ -796,7 +987,13 @@
    "flying_speed": 0.42,
    "follow": 24,
    "category": "MONSTER",
-   "glow": "#ffffff"
+   "glow": "#ffffff",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:warm_ocean",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+   ]
   },
   {
    "id": "dust_mephit",
@@ -820,7 +1017,13 @@
    "flying_speed": 0.42,
    "follow": 24,
    "category": "MONSTER",
-   "glow": "#e0c8a0"
+   "glow": "#e0c8a0",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:desert",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands"
+   ]
   },
   {
    "id": "ice_mephit",
@@ -844,7 +1047,13 @@
    "flying_speed": 0.42,
    "follow": 24,
    "category": "MONSTER",
-   "glow": "#ffffff"
+   "glow": "#ffffff",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:snowy_slopes",
+    "minecraft:frozen_peaks",
+    "minecraft:ice_spikes"
+   ]
   },
   {
    "id": "magma_mephit",
@@ -868,7 +1077,12 @@
    "flying_speed": 0.42,
    "follow": 24,
    "category": "MONSTER",
-   "glow": "#ff8a30"
+   "glow": "#ff8a30",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:basalt_deltas",
+    "minecraft:nether_wastes"
+   ]
   },
   {
    "id": "magmin",
@@ -892,7 +1106,12 @@
    "flying_speed": 0,
    "follow": 24,
    "category": "MONSTER",
-   "glow": "#ff9a30"
+   "glow": "#ff9a30",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:basalt_deltas",
+    "minecraft:crimson_forest"
+   ]
   },
   {
    "id": "cockatrice",
@@ -915,7 +1134,13 @@
    "flying_speed": 0.42,
    "follow": 24,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "flier",
+   "biomes": [
+    "minecraft:plains",
+    "minecraft:meadow",
+    "minecraft:savanna"
+   ]
   },
   {
    "id": "worg",
@@ -938,7 +1163,13 @@
    "flying_speed": 0,
    "follow": 24,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "beast",
+   "biomes": [
+    "minecraft:taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:snowy_taiga"
+   ]
   },
   {
    "id": "ankheg",
@@ -962,7 +1193,13 @@
    "flying_speed": 0,
    "follow": 12,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "insect",
+   "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:savanna"
+   ]
   },
   {
    "id": "gelatinous_cube",
@@ -986,7 +1223,12 @@
    "flying_speed": 0,
    "follow": 12,
    "category": "MONSTER",
-   "glow": "#9af0d0"
+   "glow": "#9af0d0",
+   "species": "ooze",
+   "biomes": [
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves"
+   ]
   },
   {
    "id": "ochre_jelly",
@@ -1010,7 +1252,13 @@
    "flying_speed": 0,
    "follow": 28,
    "category": "MONSTER",
-   "glow": "#ffd860"
+   "glow": "#ffd860",
+   "species": "ooze",
+   "biomes": [
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves",
+    "minecraft:deep_dark"
+   ]
   },
   {
    "id": "ettercap",
@@ -1034,7 +1282,12 @@
    "flying_speed": 0,
    "follow": 28,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "insect",
+   "biomes": [
+    "minecraft:dark_forest",
+    "minecraft:old_growth_birch_forest"
+   ]
   },
   {
    "id": "death_dog",
@@ -1058,7 +1311,12 @@
    "flying_speed": 0,
    "follow": 28,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "beast",
+   "biomes": [
+    "minecraft:desert",
+    "minecraft:badlands"
+   ]
   },
   {
    "id": "harpy",
@@ -1082,7 +1340,13 @@
    "flying_speed": 0.42,
    "follow": 28,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "flier",
+   "biomes": [
+    "minecraft:stony_shore",
+    "minecraft:windswept_hills",
+    "minecraft:stony_peaks"
+   ]
   },
   {
    "id": "hippogriff",
@@ -1105,7 +1369,13 @@
    "flying_speed": 0.42,
    "follow": 28,
    "category": "CREATURE",
-   "glow": null
+   "glow": null,
+   "species": "flier",
+   "biomes": [
+    "minecraft:meadow",
+    "minecraft:windswept_hills",
+    "minecraft:cherry_grove"
+   ]
   },
   {
    "id": "griffon",
@@ -1129,7 +1399,13 @@
    "flying_speed": 0.42,
    "follow": 28,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "flier",
+   "biomes": [
+    "minecraft:jagged_peaks",
+    "minecraft:stony_peaks",
+    "minecraft:windswept_gravelly_hills"
+   ]
   },
   {
    "id": "gargoyle",
@@ -1152,7 +1428,13 @@
    "flying_speed": 0.42,
    "follow": 12,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "elemental",
+   "biomes": [
+    "minecraft:stony_peaks",
+    "minecraft:windswept_hills",
+    "minecraft:dripstone_caves"
+   ]
   },
   {
    "id": "awakened_tree",
@@ -1176,7 +1458,12 @@
    "flying_speed": 0,
    "follow": 28,
    "category": "CREATURE",
-   "glow": null
+   "glow": null,
+   "species": "plant",
+   "biomes": [
+    "minecraft:old_growth_birch_forest",
+    "minecraft:old_growth_pine_taiga"
+   ]
   },
   {
    "id": "owlbear",
@@ -1200,7 +1487,13 @@
    "flying_speed": 0,
    "follow": 32,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "monstrosity",
+   "biomes": [
+    "minecraft:forest",
+    "minecraft:dark_forest",
+    "minecraft:old_growth_spruce_taiga"
+   ]
   },
   {
    "id": "basilisk",
@@ -1224,7 +1517,13 @@
    "flying_speed": 0,
    "follow": 32,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "serpent",
+   "biomes": [
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves",
+    "minecraft:badlands"
+   ]
   },
   {
    "id": "manticore",
@@ -1249,7 +1548,13 @@
    "flying_speed": 0.42,
    "follow": 32,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "flier",
+   "biomes": [
+    "minecraft:badlands",
+    "minecraft:wooded_badlands",
+    "minecraft:windswept_savanna"
+   ]
   },
   {
    "id": "winter_wolf",
@@ -1273,7 +1578,14 @@
    "flying_speed": 0,
    "follow": 32,
    "category": "MONSTER",
-   "glow": "#a8e8ff"
+   "glow": "#a8e8ff",
+   "species": "beast",
+   "biomes": [
+    "minecraft:snowy_plains",
+    "minecraft:snowy_taiga",
+    "minecraft:ice_spikes",
+    "minecraft:frozen_peaks"
+   ]
   },
   {
    "id": "bulette",
@@ -1298,7 +1610,13 @@
    "flying_speed": 0,
    "follow": 32,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "monstrosity",
+   "biomes": [
+    "minecraft:plains",
+    "minecraft:windswept_hills",
+    "minecraft:savanna"
+   ]
   },
   {
    "id": "phase_spider",
@@ -1322,7 +1640,12 @@
    "flying_speed": 0,
    "follow": 12,
    "category": "MONSTER",
-   "glow": "#80c0ff"
+   "glow": "#80c0ff",
+   "species": "insect",
+   "biomes": [
+    "minecraft:deep_dark",
+    "minecraft:dark_forest"
+   ]
   },
   {
    "id": "shambling_mound",
@@ -1346,7 +1669,12 @@
    "flying_speed": 0,
    "follow": 12,
    "category": "MONSTER",
-   "glow": "#a8e040"
+   "glow": "#a8e040",
+   "species": "plant",
+   "biomes": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+   ]
   },
   {
    "id": "fire_elemental",
@@ -1371,7 +1699,12 @@
    "flying_speed": 0,
    "follow": 32,
    "category": "MONSTER",
-   "glow": "#ffb040"
+   "glow": "#ffb040",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:basalt_deltas",
+    "minecraft:nether_wastes"
+   ]
   },
   {
    "id": "water_elemental",
@@ -1396,7 +1729,13 @@
    "flying_speed": 0,
    "follow": 32,
    "category": "WATER_CREATURE",
-   "glow": "#7ac8ff"
+   "glow": "#7ac8ff",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:ocean",
+    "minecraft:deep_ocean",
+    "minecraft:river"
+   ]
   },
   {
    "id": "earth_elemental",
@@ -1421,7 +1760,12 @@
    "flying_speed": 0,
    "follow": 32,
    "category": "CREATURE",
-   "glow": "#e0a040"
+   "glow": "#e0a040",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:stony_peaks",
+    "minecraft:dripstone_caves"
+   ]
   },
   {
    "id": "air_elemental",
@@ -1446,7 +1790,13 @@
    "flying_speed": 0.42,
    "follow": 32,
    "category": "MONSTER",
-   "glow": "#e8f8ff"
+   "glow": "#e8f8ff",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:windswept_hills",
+    "minecraft:jagged_peaks",
+    "minecraft:stony_peaks"
+   ]
   },
   {
    "id": "xorn",
@@ -1469,7 +1819,12 @@
    "flying_speed": 0,
    "follow": 32,
    "category": "CREATURE",
-   "glow": "#d0a050"
+   "glow": "#d0a050",
+   "species": "elemental",
+   "biomes": [
+    "minecraft:deep_dark",
+    "minecraft:dripstone_caves"
+   ]
   },
   {
    "id": "otyugh",
@@ -1493,7 +1848,12 @@
    "flying_speed": 0,
    "follow": 32,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "monstrosity",
+   "biomes": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+   ]
   },
   {
    "id": "troll",
@@ -1516,7 +1876,13 @@
    "flying_speed": 0,
    "follow": 32,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "monstrosity",
+   "biomes": [
+    "minecraft:swamp",
+    "minecraft:dark_forest",
+    "minecraft:taiga"
+   ]
   },
   {
    "id": "chimera",
@@ -1542,7 +1908,13 @@
    "flying_speed": 0.42,
    "follow": 36,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "flier",
+   "biomes": [
+    "minecraft:badlands",
+    "minecraft:wooded_badlands",
+    "minecraft:jagged_peaks"
+   ]
   },
   {
    "id": "hydra",
@@ -1567,7 +1939,12 @@
    "flying_speed": 0,
    "follow": 36,
    "category": "WATER_CREATURE",
-   "glow": null
+   "glow": null,
+   "species": "serpent",
+   "biomes": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+   ]
   },
   {
    "id": "treant",
@@ -1591,7 +1968,13 @@
    "flying_speed": 0,
    "follow": 36,
    "category": "CREATURE",
-   "glow": null
+   "glow": null,
+   "species": "plant",
+   "biomes": [
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:dark_forest"
+   ]
   },
   {
    "id": "behir",
@@ -1617,7 +2000,13 @@
    "flying_speed": 0,
    "follow": 40,
    "category": "MONSTER",
-   "glow": "#9ac8ff"
+   "glow": "#9ac8ff",
+   "species": "serpent",
+   "biomes": [
+    "minecraft:jagged_peaks",
+    "minecraft:stony_peaks",
+    "minecraft:dripstone_caves"
+   ]
   },
   {
    "id": "purple_worm",
@@ -1643,7 +2032,13 @@
    "flying_speed": 0,
    "follow": 40,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "serpent",
+   "biomes": [
+    "minecraft:desert",
+    "minecraft:badlands",
+    "minecraft:deep_dark"
+   ]
   },
   {
    "id": "roc",
@@ -1668,7 +2063,13 @@
    "flying_speed": 0.42,
    "follow": 40,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "flier",
+   "biomes": [
+    "minecraft:jagged_peaks",
+    "minecraft:frozen_peaks",
+    "minecraft:stony_peaks"
+   ]
   },
   {
    "id": "ghoul",
@@ -1693,7 +2094,9 @@
    "flying_speed": 0,
    "follow": 28,
    "category": "MONSTER",
-   "glow": null
+   "glow": null,
+   "species": "undead",
+   "biomes": []
   }
  ]
 }

@@ -17,7 +17,8 @@ public final class SmokeClient {
     private SmokeClient() {}
     private static final Logger LOG = LoggerFactory.getLogger("EterniaSmoke");
     private static int ticks = -1;
-    private static boolean racial;
+    /** Page within a step that shows several Codex pages. */
+    private static int codexPage;
     /** -Deternia.smoke.step=N starts the script at step N, to look at one thing quickly. */
     private static int step = Integer.getInteger("eternia.smoke.step", 0);
     private static final int SCALE = 2, GW = 427, GH = 240;
@@ -104,8 +105,24 @@ public final class SmokeClient {
             case 8 -> { click(mc, cx + vigor[0], cy + vigor[1]); log(mc, "09-soul-tree-bought"); }
             case 9 -> { section(mc, eternia.codex.Codex.SKILLS); LOG.info("Eternia smoke: skills page lists {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "09b-skills"); }
             case 10 -> { section(mc, eternia.codex.Codex.SOUL); log(mc, "10-soul"); }
-            case 11 -> { section(mc, eternia.codex.Codex.BESTIARY); click(mc, cx + 40, cy + 22 + 2 * 12 + 4); log(mc, "11-bestiary"); }
-            case 12 -> { if (!racial) { racial = true; step--; section(mc, eternia.codex.Codex.RACIAL); log(mc, "11b-racial"); return; } section(mc, eternia.codex.Codex.WORLD); log(mc, "12-world"); }
+            // Bestiary: the first page, a species opened with a real click, then the ranking by health.
+            case 11 -> {
+                if (codexPage == 0) { section(mc, eternia.codex.Codex.BESTIARY); log(mc, "11-bestiary"); }
+                else if (codexPage == 1) { click(mc, cx + 40, cy + 24 + 3 * 12 + 4); click(mc, cx + 40, cy + 24 + 1 * 12 + 4); log(mc, "11-bestiary-species"); }
+                else { click(mc, cx + 100, cy + 10); click(mc, cx + 40, cy + 24 + 1 * 12 + 4); log(mc, "11-bestiary-health"); }
+                LOG.info("Eternia smoke: bestiary {}", ((eternia.codex.Codex) mc.gui.screen()).openPanel());
+                if (codexPage++ < 2) step--; else codexPage = 0;
+            }
+            // The Racial page, then every tab of the World page.
+            case 12 -> {
+                if (codexPage == 0) { section(mc, eternia.codex.Codex.RACIAL); log(mc, "11b-racial"); }
+                else {
+                    if (codexPage == 1) section(mc, eternia.codex.Codex.WORLD);
+                    else click(mc, cx + 4 + (codexPage - 1) * (cw - 8) / 5 + 10, cy + 12);
+                    log(mc, "12-world-" + ((eternia.codex.Codex) mc.gui.screen()).openPanel().toLowerCase(java.util.Locale.ROOT));
+                }
+                if (codexPage++ < 5) step--; else codexPage = 0;
+            }
             case 13 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); ribbons(mc); skillTabs(mc, cx + cw - 40, cy + 30); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
             case 14 -> { LOG.info("Eternia smoke: appearance {}", (mc.player.getData(eternia.race.RaceLook.STYLE) & 3) == 1 ? "OK" : "FAILED"); key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
             case 15 -> { key(mc, InputConstants.KEY_ESCAPE); home = mc.player.position(); homeYaw = mc.player.getYRot(); whiteRoom(mc, 0.5, -62, 0.5, 0f, -8f); }

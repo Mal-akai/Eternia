@@ -16,9 +16,11 @@ import net.minecraft.network.chat.Component;
 public final class Codex extends Screen implements CharacterPanel.Host {
     public static final int CHARACTER = 0, SKILLS = 1, ARTS = 2, SOUL = 3, BESTIARY = 4, GUIDE = 5, WORLD = 6, SPELLS = 7, RACIAL = 8;
     static final String[] NAMES = {"Character", "Skills", "Soul Tree", "Soul", "Bestiary", "Guide", "World", "Spells", "Racial"};
+    /** The sidebar from top to bottom. */
+    private static final int[] ORDER = {CHARACTER, RACIAL, SKILLS, SPELLS, ARTS, SOUL, BESTIARY, GUIDE, WORLD};
     static final String[] GLYPHS = {"♙", "⚔", "✦", "☯", "❦", "✎", "◎", "✧", "♢"};
     static final String[] HINTS = {"Body, stats and resistances", "Your skills and your loadout", "Soul perks and Tao techniques", "Tao, Word and path",
-        "Creatures and field notes", "How Eternia works", "Realms and dungeons (coming)", "Spells and your loadout", "Racial progression"};
+        "Every creature, by species or health", "How Eternia works", "Seasons, realms, places and dungeons", "Spells and your loadout", "Racial progression"};
     static final int GOLD = 0xffeac27c, CREAM = 0xffeee6cd, MUTED = 0xffa39684, EDGE = 0xffbb986c, NIGHT = 0xf2120d0a, PANEL = 0xff1c1511;
     static final int SIDEBAR = 104, MARGIN = 10, HEADER = 24;
     /** Room at the foot of the sidebar for the species and subrace. */
@@ -47,8 +49,12 @@ public final class Codex extends Screen implements CharacterPanel.Host {
     public static boolean shown(int i) { return i != CHARACTER || eternia.progress.ProgressClient.snapshot().systemus(); }
     /** Position of a section in the sidebar (hidden sections take no space). */
     static int slot(int i) {
-        int index = i == SPELLS ? SKILLS + 1 : i > SKILLS && i < SPELLS ? i + 1 : i;
-        return index - (shown(CHARACTER) || i == CHARACTER ? 0 : 1);
+        int slot = 0;
+        for (int other : ORDER) {
+            if (other == i) break;
+            if (shown(other)) slot++;
+        }
+        return slot;
     }
 
     public static void open(int section, Screen character) {
@@ -119,9 +125,11 @@ public final class Codex extends Screen implements CharacterPanel.Host {
         g.fill(MARGIN - 1, MARGIN - 1, width - MARGIN + 1, height - MARGIN + 1, NIGHT);
         stars(g);
         g.text(font, "E T E R N I A   ·   C O D E X", MARGIN + 8, MARGIN + 8, GOLD, true);
-        g.text(font, VERSION, width - MARGIN - 6 - font.width(VERSION), height - MARGIN - 11, 0xff5e5143, false);
         String sub = "✦ Appearance";
-        if (width > 450) g.text(font, HINTS[section], MARGIN + 170, MARGIN + 8, MUTED, false);
+        // In the header, where no page's text can run into it.
+        int version = width - MARGIN - 18 - font.width(sub) - font.width(VERSION);
+        g.text(font, VERSION, version, MARGIN + 8, 0xff5e5143, false);
+        if (MARGIN + 170 + font.width(HINTS[section]) + 8 < version) g.text(font, HINTS[section], MARGIN + 170, MARGIN + 8, MUTED, false);
         g.text(font, sub, width - MARGIN - 8 - font.width(sub), MARGIN + 8, GOLD, false);
         g.horizontalLine(MARGIN + 4, width - MARGIN - 5, MARGIN + HEADER - 4, 0xff3d3424);
         // Sections.
@@ -129,17 +137,17 @@ public final class Codex extends Screen implements CharacterPanel.Host {
         for (int i = 0; i < NAMES.length; i++) {
             if (!shown(i)) continue;
             int x = sectionX(), y = sectionY(i);
-            boolean on = i == section, hover = inside(mx, my, x, y, SECTION_W, rowHeight()), dim = i == WORLD;
+            boolean on = i == section, hover = inside(mx, my, x, y, SECTION_W, rowHeight());
             g.fill(x, y, x + SECTION_W, y + rowHeight(), on ? 0xff2a2215 : hover ? 0xff2b2119 : 0xff1e1712);
             if (on) g.fill(x, y, x + 2, y + rowHeight(), GOLD);
-            g.text(font, GLYPHS[i], x + 7, y + (rowHeight() - 8) / 2, on ? GOLD : dim ? 0xff5e5143 : CREAM, false);
-            g.text(font, NAMES[i], x + 20, y + (rowHeight() - 8) / 2, on ? GOLD : dim ? 0xff5e5143 : CREAM, false);
+            g.text(font, GLYPHS[i], x + 7, y + (rowHeight() - 8) / 2, on ? GOLD : CREAM, false);
+            g.text(font, NAMES[i], x + 20, y + (rowHeight() - 8) / 2, on ? GOLD : CREAM, false);
         }
         String race = eternia.progress.ProgressClient.snapshot().race();
         int plate = height - MARGIN - PLATE;
         g.horizontalLine(sectionX(), sectionX() + SECTION_W - 1, plate, 0xff3d3424);
         g.text(font, eternia.race.Lineage.species(race), sectionX() + 4, plate + 4, GOLD, false);
-        g.text(font, eternia.race.Lineage.subrace(race), sectionX() + 4, plate + 14, CREAM, false);
+        g.text(font, eternia.race.Lineage.brief(race), sectionX() + 4, plate + 14, CREAM, false);
         g.verticalLine(contentX() - 4, contentY(), height - MARGIN - 2, 0xff3d3424);
         // Active section.
         Screen p = panel(section);
