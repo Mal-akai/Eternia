@@ -90,7 +90,7 @@ public final class Undeath {
     /** The kind a player was born to: only humankind turns. */
     public static String kind(ServerPlayer p) { return undead(Physiology.race(p)) || Birth.born(p) ? HUMAN : Physiology.race(p); }
 
-    private static CompoundTag state(ServerPlayer p) {
+    static CompoundTag state(ServerPlayer p) {
         var all = p.getPersistentData();
         var kept = all.getCompoundOrEmpty(Player.PERSISTED_NBT_TAG);
         all.put(Player.PERSISTED_NBT_TAG, kept);

@@ -14,11 +14,11 @@ import net.minecraft.network.chat.Component;
  * keep working while their visual redesign happens section by section.
  */
 public final class Codex extends Screen implements CharacterPanel.Host {
-    public static final int CHARACTER = 0, SKILLS = 1, ARTS = 2, SOUL = 3, BESTIARY = 4, GUIDE = 5, WORLD = 6;
-    static final String[] NAMES = {"Character", "Skills", "Soul Tree", "Soul", "Bestiary", "Guide", "World"};
-    static final String[] GLYPHS = {"♙", "⚔", "✦", "☯", "❦", "✎", "◎"};
+    public static final int CHARACTER = 0, SKILLS = 1, ARTS = 2, SOUL = 3, BESTIARY = 4, GUIDE = 5, WORLD = 6, RACIAL = 7;
+    static final String[] NAMES = {"Character", "Skills", "Soul Tree", "Soul", "Bestiary", "Guide", "World", "Racial"};
+    static final String[] GLYPHS = {"♙", "⚔", "✦", "☯", "❦", "✎", "◎", "♢"};
     static final String[] HINTS = {"Body, stats and resistances", "Your skills and your loadout", "Soul perks and Tao techniques", "Tao, Word and path",
-        "Creatures and field notes", "How Eternia works", "Realms and dungeons (coming)"};
+        "Creatures and field notes", "How Eternia works", "Realms and dungeons (coming)", "Racial progression"};
     static final int GOLD = 0xffeac27c, CREAM = 0xffeee6cd, MUTED = 0xffa39684, EDGE = 0xffbb986c, NIGHT = 0xf2120d0a, PANEL = 0xff1c1511;
     static final int SIDEBAR = 104, MARGIN = 10, HEADER = 24;
 
@@ -63,6 +63,10 @@ public final class Codex extends Screen implements CharacterPanel.Host {
     public static int sectionY(int i) { return MARGIN + HEADER + 4 + slot(i) * 30; }
     public static final int SECTION_W = SIDEBAR - 8, SECTION_H = 26;
 
+    private int rowStep() { return Math.min(30, (height - 48) / slot(NAMES.length)); }
+    private int rowY(int i) { return MARGIN + HEADER + 4 + slot(i) * rowStep(); }
+    private int rowHeight() { return Math.min(SECTION_H, rowStep() - 2); }
+
     private Screen panel(int i) {
         if (panels[i] == null) panels[i] = switch (i) {
             case ARTS -> eternia.progress.ProgressClient.treePanel();
@@ -70,6 +74,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
             case SOUL -> new SoulPanel();
             case BESTIARY -> new BestiaryPanel();
             case GUIDE -> new GuidePanel();
+            case RACIAL -> new RacialPanel();
             case WORLD -> new WorldPanel();
             default -> new NoticePanel("Character", "Gathering your soul's record…");
         };
@@ -112,12 +117,12 @@ public final class Codex extends Screen implements CharacterPanel.Host {
         if (!shown(section)) section = SOUL;
         for (int i = 0; i < NAMES.length; i++) {
             if (!shown(i)) continue;
-            int x = sectionX(), y = sectionY(i);
-            boolean on = i == section, hover = inside(mx, my, x, y, SECTION_W, SECTION_H), dim = i == WORLD;
-            g.fill(x, y, x + SECTION_W, y + SECTION_H, on ? 0xff2a2215 : hover ? 0xff2b2119 : 0xff1e1712);
-            if (on) g.fill(x, y, x + 2, y + SECTION_H, GOLD);
-            g.text(font, GLYPHS[i], x + 7, y + 9, on ? GOLD : dim ? 0xff5e5143 : CREAM, false);
-            g.text(font, NAMES[i], x + 20, y + 9, on ? GOLD : dim ? 0xff5e5143 : CREAM, false);
+            int x = sectionX(), y = rowY(i);
+            boolean on = i == section, hover = inside(mx, my, x, y, SECTION_W, rowHeight()), dim = i == WORLD;
+            g.fill(x, y, x + SECTION_W, y + rowHeight(), on ? 0xff2a2215 : hover ? 0xff2b2119 : 0xff1e1712);
+            if (on) g.fill(x, y, x + 2, y + rowHeight(), GOLD);
+            g.text(font, GLYPHS[i], x + 7, y + (rowHeight() - 8) / 2, on ? GOLD : dim ? 0xff5e5143 : CREAM, false);
+            g.text(font, NAMES[i], x + 20, y + (rowHeight() - 8) / 2, on ? GOLD : dim ? 0xff5e5143 : CREAM, false);
         }
         g.verticalLine(contentX() - 4, contentY(), height - MARGIN - 2, 0xff3d3424);
         // Active section.
@@ -160,7 +165,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
             return true;
         }
         for (int i = 0; i < NAMES.length; i++)
-            if (shown(i) && inside(e.x(), e.y(), sectionX(), sectionY(i), SECTION_W, SECTION_H)) { select(i); return true; }
+            if (shown(i) && inside(e.x(), e.y(), sectionX(), rowY(i), SECTION_W, rowHeight())) { select(i); return true; }
         if (inside(e.x(), e.y(), contentX(), contentY(), contentW(width), contentH(height)))
             return panel(section).mouseClicked(local(e), doubleClick);
         return super.mouseClicked(e, doubleClick);

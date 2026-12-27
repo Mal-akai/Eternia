@@ -49,7 +49,7 @@ import java.util.List;
 public final class Physiology {
     private Physiology() {}
 
-    public static final List<String> DRAGON_SKILLS = List.of("dragon_eye", "dragon_claw", "dragon_wings", "dragon_breath", "dragons_presence");
+    public static final List<String> DRAGON_SKILLS = List.of("dragon_eye", "dragon_claw", "dragon_wings", "dragon_breath", "dragons_presence", "dragon_tail");
     public static final List<String> DEMON_SKILLS = List.of("demon_dematerialize", "demon_mana_sense");
 
     static final Identifier ARMOR = id("race_armor"), TOUGH = id("race_toughness"), HEALTH = id("race_health"), STRENGTH = id("race_strength"),
@@ -73,11 +73,9 @@ public final class Physiology {
     public static String race(ServerPlayer p) { return eternia.artisans.PlayerPoints.journal(p).getStringOr("race", ""); }
     static CompoundTag d(ServerPlayer p) { return p.getPersistentData(); }
 
-    /** Teaches a player their race's intrinsic skills (at creation, and for older characters on login). */
+    /** Assign the birth wish once. Additional skills are claimed in the Codex. */
     public static void grant(ServerPlayer p) {
         String r = race(p);
-        List<String> skills = r.equals("dragon") ? DRAGON_SKILLS : r.equals("demon") ? DEMON_SKILLS : List.of();
-        for (String s : skills) eternia.artisans.PlayerPoints.learn(p, s);
         if (Birth.humankind(r)) Wish.grant(p);
     }
 
@@ -93,7 +91,7 @@ public final class Physiology {
         if (p.tickCount % 20 == 0) DragonBlood.second(p, r);
         if (r.equals(Birth.ELF)) Birth.elfTick(p);
         if (r.equals("demon")) demonTick(p, l);
-        if (r.equals("dragon")) dragonTick(p, l);
+        NaturalWings.tick(p);
     }
 
     static void passives(ServerPlayer p, String r) {
@@ -141,17 +139,6 @@ public final class Physiology {
         if (ghost && p.tickCount % 4 == 0) l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + .9, p.getZ(), 2, .25, .5, .25, .01);
     }
 
-    static void dragonTick(ServerPlayer p, ServerLevel l) {
-        if (!wings(p)) return;
-        if (!p.getAbilities().mayfly && !p.isCreative() && !p.isSpectator()) { p.getAbilities().mayfly = true; p.onUpdateAbilities(); }
-        if (p.getAbilities().flying && !p.isCreative() && p.tickCount % 20 == 0) {
-            if (!eternia.power.Vitals.of(p).spendStamina(eternia.progress.MasteryRules.cost(4, eternia.progress.Mastery.level(p, "dragon_wings")))) { setWings(p, false); p.sendSystemMessage(Component.literal("Your wings give out.").withStyle(ChatFormatting.GRAY), true); }
-        }
-        if (p.getAbilities().flying && p.tickCount % 6 == 0) {
-            Vec3 back = p.position().add(p.getLookAngle().multiply(-.4, 0, -.4)).add(0, 1.2, 0);
-            l.sendParticles(ParticleTypes.CLOUD, back.x, back.y, back.z, 1, .4, .1, .4, 0);
-        }
-    }
 
     // ---- ghost form ------------------------------------------------------------------------------------------
 
@@ -195,11 +182,11 @@ public final class Physiology {
 
     static void setWings(ServerPlayer p, boolean on) {
         d(p).putBoolean("eternia_wings", on);
-        if (!p.isCreative() && !p.isSpectator()) { p.getAbilities().mayfly = on; if (!on) p.getAbilities().flying = false; p.onUpdateAbilities(); }
+        NaturalWings.update(p);
         DragonLook.update(p, race(p));
         p.level().playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 1f, 1.3f);
         if (!on) p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 80, 0));
-        p.sendSystemMessage(Component.literal(on ? "Your wings unfold. Double-jump to fly; flapping costs stamina." : "Your wings fold away.").withStyle(ChatFormatting.GOLD), true);
+        p.sendSystemMessage(Component.literal(on ? "Wings spread. Jump in the air to glide. See Racial Progression for upgrades." : "Your wings fold away.").withStyle(ChatFormatting.GOLD), true);
     }
 
     // ---- active skills (called from race_skills.json) ----------------------------------------------------------
@@ -220,7 +207,21 @@ public final class Physiology {
                 l.sendParticles(ParticleTypes.CRIT, p.getX(), p.getY() + 1, p.getZ(), 20, .4, .4, .4, .2);
                 p.sendSystemMessage(Component.literal("Your hands harden into claws for 12 seconds. Strike bare-handed.").withStyle(ChatFormatting.GOLD), true);
             }
-            case "wings" -> setWings(p, !wings(p));
+            case "wings" -> { if (race(p).equals("dragon")) setWings(p, !wings(p)); }
+            case "tail" -> {
+                if (!race(p).equals("dragon")) return;
+                NaturalWings.sweep(p);
+                var source = p.damageSources().playerAttack(p);
+                for (LivingEntity t : l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(3, 1, 3))) {
+                    if (t == p || !t.isAlive() || t.isSpectator() || t.distanceToSqr(p) > 9 || p.isAlliedTo(t)
+                        || !p.hasLineOfSight(t) || t instanceof ServerPlayer other && !p.canHarmPlayer(other)
+                        || t instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isOwnedBy(p)) continue;
+                    if (t.hurtServer(l, source, 8f))
+                        t.knockback(1.2, p.getX()-t.getX(), p.getZ()-t.getZ(), source, 0f);
+                }
+                l.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX(), p.getY()+.8, p.getZ(), 12, 1.3, .15, 1.3, 0);
+                p.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1f, .7f);
+            }
             case "breath" -> breath(p, l);
             case "presence" -> {
                 double mine = p.getMaxHealth();
@@ -284,8 +285,8 @@ public final class Physiology {
         StringBuilder out = new StringBuilder("physiology:");
         j.putString("race", "dragon"); passives(p, "dragon");
         double armor = p.getAttributeValue(Attributes.ARMOR), scale = p.getAttributeValue(Attributes.SCALE);
-        act(p, "wings"); boolean fly = p.getAbilities().mayfly || p.isCreative(); act(p, "wings");
-        out.append(String.format(" dragon armour %.0f, scale %.2f, wings fly %b", armor, scale, fly));
+        act(p, "wings"); boolean spread = wings(p); act(p, "wings");
+        out.append(String.format(" dragon armour %.0f, scale %.2f, wings open %b", armor, scale, spread));
         j.putString("race", "demon"); passives(p, "demon");
         double mana = eternia.power.Vitals.of(p).maxMana();
         act(p, "ghost");

@@ -49,7 +49,7 @@ public final class DragonTail {
             float nod = Mth.sin(p.time() * .06f - i * .5f) * 2f + Mth.sin(p.time() * .42f - i * .6f) * 4f * p.flap();
             tail[i].xRot = deg(bend + lift + nod);
             float idle = Mth.sin(p.time() * .055f - i * .55f) * (2.5f + i), stride = Mth.sin(p.walkPos() * .6662f - i * .5f) * p.walkSpeed() * 8;
-            tail[i].yRot = deg(idle + stride + p.sway() * (3 + i));
+            tail[i].yRot = deg(idle + stride + p.sway() * (3 + i) + p.sweep() * (i == 0 ? 105 : 9));
         }
     }
 }
