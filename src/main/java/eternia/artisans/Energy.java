@@ -12,13 +12,13 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 final class Energy {
-    private static final Map<ServerPlayer,Signal> last=new WeakHashMap<>(),lastPools=new WeakHashMap<>();
+    private static final Map<ServerPlayer,Signal> last=new WeakHashMap<>(),lastPools=new WeakHashMap<>(),lastTraining=new WeakHashMap<>();
     static void register(){
         var bus=net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
         Martial.register();
         bus.addListener(Energy::tick);bus.addListener(Energy::xp);bus.addListener(Energy::levels);
         bus.addListener(Energy::food);
-        bus.addListener(Energy::exerciseHit);
+        bus.addListener(Energy::exerciseHit);bus.addListener(Training::struggle);
         bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST,Energy::exerciseBlock);
         bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST,Resistance::damage);
         bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST,Energy::death);
@@ -108,5 +108,7 @@ final class Energy {
             Cultivation.stamina(d),Cultivation.staminaMax(d),Cultivation.mana(d),Cultivation.manaMax(d),
             Cultivation.freeRanks(d),Cultivation.workers(d),Ambient.magika(p));
         if(!state.equals(lastPools.put(p,state)))PacketDistributor.sendToPlayer(p,state);
+        var training=new Signal(44,Cultivation.naturalFree(d),Cultivation.workoutGain(d),Cultivation.channelGain(d),0,0,0,0);
+        if(!training.equals(lastTraining.put(p,training)))PacketDistributor.sendToPlayer(p,training);
     }
 }

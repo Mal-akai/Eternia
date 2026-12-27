@@ -52,12 +52,11 @@ final class Runes {
         if(!canMagik(p,f,cost))return false;
         var d=Meditation.journal(p);
         Ambient.takeMagika(p,supplement(p,f,cost));
-        Cultivation.payMana(d,cost);Meditation.get(p).setDirty();Energy.sync(p);return true;
+        return PlayerPoints.payMana(p,cost);
     }
     static boolean inkPay(ServerPlayer p,int cost){
         var d=Meditation.journal(p);
-        if(!Cultivation.monarch(d)||!Cultivation.payMana(d,cost))return false;
-        Meditation.get(p).setDirty();Energy.sync(p);return true;
+        return Cultivation.monarch(d)&&PlayerPoints.payMana(p,cost);
     }
     static int express(ServerPlayer p){
         if(!Energy.survival(p))return 0;

@@ -22,7 +22,10 @@ final class GuidePanel extends Screen {
             {"Controls", "Codex: " + key("key.eternia.character") + "   ·   Soul tree: " + key("key.eternia.skill_tree")
                 + "   ·   Skills: " + key("key.eternia.ability_1") + ", " + key("key.eternia.ability_2") + ", " + key("key.eternia.ability_3") + ", " + key("key.eternia.ability_4") + ", " + key("key.eternia.ability_5") + " (next loadout: " + key("key.eternia.loadout_next") + ")"
                 + "   ·   Word: " + key("key.eternia.word") + " (switch: " + key("key.eternia.word_next") + ")"},
-            {"Systemus", "Combat and mining train your body. Spend physical ranks in Character. Sprinting costs stamina and only trains you after your Tao seal lifts. Physical ranks and Soul Tree points are separate. Systemus also seals your soul at 10 Tao. Everything Systemus gives, it takes back when you ascend."},
+            {"Systemus", "Systemus seals your soul at **10 Tao**. Everything Systemus gives, it takes back when you ascend."},
+            {"Getting stronger", "**Fight, mine and use Stamina skills** to earn **Physical Points**. **Cast Mana skills and spells** to earn **Magika Points**. Each trains once every 5 seconds. {+A foe with 50 hearts or more doubles both.} "
+                + "**50 points = 1 rank.** Spend ranks in **Character**: Physical for the body, Circuits for magic. {-Ranks are permanent.} Points also raise your maximum Stamina and Mana, even after you spend them. "
+                + "Your birth decides which comes faster. Sprinting only trains you once your Tao seal lifts. Soul Tree points are separate."},
             {"Soul tree", "Once the seal lifts, your Tao can grow. Every milestone of maximum Tao gives soul points for the soul tree: a stronger body, more Tao, Tao moves. At 100 Tao you gain Soul Sight."},
             {"Your Word", "Every soul carries one Word, a verb no one else in the world holds. You learn it when your soul reaches 100 Tao, but it only answers you once you finish the soul tree and open the Nth."},
             {"Universal Skills", "Skills anyone can learn, whatever their affinity, taught by sealed scrolls. Use one in hand, then assign the skill in Codex > Skills. A technique inherited from your body cannot be taught by a scroll."},
@@ -35,7 +38,7 @@ final class GuidePanel extends Screen {
         for (String[] p : parts) {
             g.text(font, p[0], x, y, Codex.GOLD, true);
             y += 12;
-            y = g.textWithWordWrap(font, Component.literal(p[1]), x, y, w, Codex.CREAM, false) + 8;
+            y = g.textWithWordWrap(font, eternia.text.Emphasis.CHAT.of(p[1]), x, y, w, Codex.CREAM, false) + 8;
         }
         most = Math.max(0, y + scroll - height);
         scroll = Math.min(scroll, most);

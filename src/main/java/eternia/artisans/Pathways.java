@@ -92,7 +92,7 @@ public final class Pathways {
     static int status(ServerPlayer p){
         var pool=Runes.pool(p);var word=Soul.of(p);var d=pool.data();
         p.sendSystemMessage(Component.literal((Cultivation.monarch(d)?"Monarch attached":"Native Tao")+" • Stamina "+Cultivation.stamina(d)+"/"+Cultivation.staminaMax(d)+" • Mana "+Cultivation.mana(d)+"/"+Cultivation.manaMax(d)).withColor(0x82dbec));
-        p.sendSystemMessage(Component.literal("Physical points "+(Cultivation.natural(d)+Cultivation.fused(d))+" • Aptitude "+Cultivation.aptitudeName(d)+" • Free workers "+Cultivation.workers(d)+" • Ambient Magikas "+Ambient.magika(p)).withColor(0xb4e7d9));
+        p.sendSystemMessage(Component.literal("Physical points "+(Cultivation.natural(d)+Cultivation.fused(d))+" • Aptitude "+Cultivation.aptitudeName(d)+" • Free Magika points "+Cultivation.workers(d)+" • Ambient Magikas "+Ambient.magika(p)).withColor(0xb4e7d9));
         var held=Artisans.tag(p.getMainHandItem());
         if(held.read("bladeSeal",net.minecraft.core.UUIDUtil.CODEC).isPresent()){
             var store=Meditation.get(p).scrolls.getCompoundOrEmpty(held.read("bladeSeal",net.minecraft.core.UUIDUtil.CODEC).orElseThrow().toString());

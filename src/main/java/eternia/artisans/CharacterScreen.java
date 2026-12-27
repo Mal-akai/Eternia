@@ -74,7 +74,7 @@ final class CharacterScreen extends Screen {
         g.fill(0,0,W,H,0xffbb986c);g.fill(1,1,W-1,H-1,0xff1c1611);
         label(g,"E T E R N I A",10,9,GOLD);
         label(g,"TAO "+(RuneScreen.max>0?RuneScreen.tao:initialTao)+"/"+max(),109,9,CREAM);
-        String free=points()+" ranks "+(monarch()?" • "+workerBudget()+" W":" • Native");label(g,free,W-10-font.width(free),9,SKY);
+        String free="Ranks: "+points()+" body"+(monarch()?", "+workerBudget()/Cultivation.CIRCUIT_COST+" magika":" • Native");label(g,free,W-10-font.width(free),9,SKY);
         for(int j=0;j<SHOWN.length;j++)button(g,10+j*84,24,83,18,TABS[SHOWN[j]],true,tab==SHOWN[j],mx,my);
         if(tab==0)anatomy(g,mx,my);else if(tab==1)tree(g,mx,my);else if(tab==2)resist(g,mx,my);else stats(g);
         g.fill(10,204,348,205,EDGE);
@@ -82,7 +82,7 @@ final class CharacterScreen extends Screen {
             label(g,"Learned resistance is capped at 50%.",10,212,MUTED);
             button(g,286,209,62,16,"Refresh",true,false,mx,my);
         } else{
-            String tip=dirty()?"Permanent on Apply":points()<=0?"No ranks • /eternia guide":"Select a body part or skill.";
+            String tip=dirty()?"Permanent on Apply":(circuitView?workerBudget()<Cultivation.CIRCUIT_COST:points()<=0)?circuitView?monarch()?"Cast to earn circuit ranks":"Native souls build no circuits":"Fight and mine to earn ranks":"Select a body part or skill.";
             label(g,tip,10,212,dirty()?GOLD:MUTED);
             button(g,185,209,77,16,"Clear draft",dirty(),false,mx,my);
             button(g,267,209,81,16,"Apply",dirty(),false,mx,my);
@@ -111,14 +111,14 @@ final class CharacterScreen extends Screen {
             button(g,317,114,23,14,"+",monarch()&&cr<max&&workerBudget()>=Cultivation.CIRCUIT_COST,false,mx,my);
             label(g,monarch()?Circuits.EFFECT[part]:"Monarch required to build circuits",158,138,MUTED);
             if(monarch()){
-                label(g,workerBudget()+" W available • "+Cultivation.CIRCUIT_COST+" W / 5 circuits",158,151,CREAM);
-                label(g,"Mastery (planned)",158,171,GOLD);
-                label(g,Circuits.MASTERY[part],158,184,SKY);
+                progress(g,151,workerBudget()/Cultivation.CIRCUIT_COST,workerBudget()%Cultivation.CIRCUIT_COST,Cultivation.CIRCUIT_COST,SKY);
+                earn(g,"Cast Mana skills",RuneScreen.magikaGain,175);
+                label(g,"Planned: "+Circuits.MASTERY[part],158,188,MUTED);
             }
         }else{
             label(g,Circuits.PARTS[part],158,78,GOLD);
-            label(g,points()+" Physical Points available",158,94,CREAM);
-            label(g,"Physical attributes",158,119,GOLD);
+            progress(g,92,points(),RuneScreen.bodyPoints%Cultivation.RANK_COST,Cultivation.RANK_COST,GOLD);
+            earn(g,"Fight and mine",RuneScreen.bodyGain,117);
             int[] attrs=Circuits.PHYSICAL[part];
             for(int k=0;k<attrs.length;k++){
                 int a=attrs[k],y=136+30*k,r=Body.rank(body,a);
@@ -128,9 +128,20 @@ final class CharacterScreen extends Screen {
                 center(g,""+r,309,y+5,GOLD);
                 button(g,322,y+1,17,15,"+",r<10&&points()>0,false,mx,my);
             }
-            if(points()<=0)label(g,"Train to earn Physical Points",158,200,MUTED);
         }
     }
+    /** Ranks ready to spend, and how far the next one is. */
+    void progress(GuiGraphicsExtractor g,int y,int ready,int have,int cost,int color){
+        g.text(font,bold(ready+(ready==1?" rank":" ranks")+" to spend"),158,y,ready>0?color:MUTED,false);
+        String next=have+" / "+cost;label(g,next,340-font.width(next),y,CREAM);
+        bar(g,158,y+12,182,5,have,cost,color);
+    }
+    /** What to do for more points, and what it gives. */
+    void earn(GuiGraphicsExtractor g,String how,int gain,int y){
+        g.text(font,bold(how),158,y,CREAM,false);
+        String rate="+"+gain+" / 5s";label(g,rate,340-font.width(rate),y,SKY);
+    }
+    private static Component bold(String s){return Component.literal(s).withStyle(net.minecraft.ChatFormatting.BOLD);}
     private static String physicalStep(int a){
         return switch(a){
             case 0 -> "+5% speed, +0.5 dodge";
