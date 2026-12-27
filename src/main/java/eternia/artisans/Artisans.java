@@ -203,9 +203,13 @@ public final class Artisans {
             }
             sound(p,pos,SoundEvents.DEEPSLATE_BREAK);
             burst(p,pos,false);
-            // In-world extraction (#23): the face the player clicked becomes the work surface; no menu opens.
-            Direction face=e.getFace()!=null?e.getFace():p.getDirection().getOpposite();
-            WORLD.put(p.getUUID(),face);
+            // Default to the textured excavation board, including with particles disabled.
+            // Clear an earlier face session before selecting the new input mode.
+            if(WORLD.containsKey(p.getUUID()))closeJob(p);
+            if(p.isShiftKeyDown()){
+                Direction face=e.getFace()!=null?e.getFace():p.getDirection().getOpposite();
+                WORLD.put(p.getUUID(),face);
+            }
             Meditation.cancel(p);
             prompt(p,new Job(level,pos,tool,data,true,false,false,0,0,0));
             return;

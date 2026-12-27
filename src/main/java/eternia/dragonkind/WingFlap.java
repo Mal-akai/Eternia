@@ -88,6 +88,9 @@ final class WingFlap {
         if(last==null||now-last>=20||p.getRandom().nextInt(3)==0)
             p.playSound(swimming?net.minecraft.sounds.SoundEvents.PLAYER_SWIM:net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP,.43f,swimming?1.3f:1.6f);
         p.setDeltaMovement(next.x(),next.y(),next.z());
+        // The rider predicts gliding locally. Tracker sync alone can leave that client
+        // flying at the old speed even though the server accepted the flap.
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));
         p.needsSync=true;
         var attr=p.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
         if(attr!=null&&!attr.hasModifier(FLAG))attr.addTransientModifier(ACTIVE);

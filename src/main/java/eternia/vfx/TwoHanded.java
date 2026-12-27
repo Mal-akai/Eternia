@@ -88,7 +88,9 @@ final class TwoHanded {
     private Moment from = style.hold, now = style.hold;
 
     static boolean holds(Player p) {
-        return p.getOffhandItem().isEmpty() && !p.isUsingItem() && p.isAlive()
+        // Better Combat owns ordinary idle and attack poses. Explicit Eternia
+        // guard and stab stances are selected separately by SwordPose.
+        return !eternia.compat.Compat.betterCombat() && p.getOffhandItem().isEmpty() && !p.isUsingItem() && p.isAlive()
             && !p.hasPose(Pose.SWIMMING) && !p.hasPose(Pose.SLEEPING) && CastPoseClient.of(p.getId()) == null && Style.of(p) != null;
     }
 

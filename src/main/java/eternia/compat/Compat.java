@@ -11,6 +11,13 @@ public final class Compat {
         return dreams;
     }
 
+    private static Boolean betterCombat;
+
+    public static boolean betterCombat() {
+        if (betterCombat == null) betterCombat = present("bettercombat", "net/bettercombat/BetterCombat.class");
+        return betterCombat;
+    }
+
     private static boolean present(String modId, String classFile) {
         try {
             // Looked up by name so this compiles whatever FML's loading API looks like in a given version.
