@@ -68,8 +68,11 @@ public final class PlayerPoints {
     public static double circuitSupport(ServerPlayer p) { return Circuits.support(d(p)); }
     public static double circuitCooldown(ServerPlayer p) { return Circuits.cooldown(d(p)); }
     public static double circuitWard(ServerPlayer p) { return Circuits.ward(d(p)); }
-    public static boolean payStamina(ServerPlayer p, int n) { boolean ok = Cultivation.payStamina(d(p), n); if (ok) dirty(p); return ok; }
-    public static boolean payMana(ServerPlayer p, int n) { boolean ok = Cultivation.payMana(d(p), n); if (ok) dirty(p); return ok; }
+    /** Using a Stamina skill trains the body, and a Mana skill trains Magika (see {@link Training}). */
+    public static boolean payStamina(ServerPlayer p, int n) { boolean ok = Cultivation.payStamina(d(p), n); if (ok) { dirty(p); if (n > 0) Training.exercise(p, Training.Kind.BODY); } return ok; }
+    public static boolean payMana(ServerPlayer p, int n) { boolean ok = Cultivation.payMana(d(p), n); if (ok) { dirty(p); if (n > 0) Training.exercise(p, Training.Kind.MAGIKA); } return ok; }
+    /** Launch test for how points are earned. */
+    public static String testTraining(ServerPlayer p) { return Training.test(p); }
     public static void restoreStamina(ServerPlayer p, int n) {
         var d = d(p); d.putInt("stamina", Math.min(Cultivation.staminaMax(d), Cultivation.stamina(d) + Math.max(0, n))); dirty(p);
     }

@@ -9,11 +9,12 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 final class RuneScreen extends Screen {
-    static int tao,max,ambient,flags,stamina,staminaMax,mana,manaMax,freeRanks,workers,fieldMagika;
+    static int tao,max,ambient,flags,stamina,staminaMax,mana,manaMax,freeRanks,workers,fieldMagika,bodyPoints,bodyGain,magikaGain;
     static void install(){net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(RuneScreen::bar);}
     static void receive(Signal s){
         if(s.mode()==32){tao=s.tier();max=s.step();ambient=s.misses();}
         else if(s.mode()==43){flags=s.token();stamina=s.tier();staminaMax=s.step();mana=s.misses();manaMax=s.score();freeRanks=s.x();workers=s.y();fieldMagika=s.details();}
+        else if(s.mode()==44){bodyPoints=s.token();bodyGain=s.tier();magikaGain=s.step();}
         else Minecraft.getInstance().gui.setScreen(new RuneScreen(s));
     }
     // Draw above the playfield instead of squeezing labels between the hotbar and hearts.

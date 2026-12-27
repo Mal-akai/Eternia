@@ -126,6 +126,14 @@ public class TaoTest {
   assert Cultivation.fuse(host,50)&&Cultivation.workers(host)==150;
   assert Cultivation.invest(host,2,1,1);
   assert Cultivation.workers(host)==100&&Cultivation.fused(host)==50;
+  assert Cultivation.manaMax(host)==150; // points built into a circuit still hold Mana
+  var trainee=host.copy();trainee.putInt("aptitude",2);
+  int held=Cultivation.workers(trainee);
+  assert Training.practise(trainee,Training.Kind.MAGIKA,1000)==3&&Cultivation.workers(trainee)==held+3;
+  assert Training.practise(trainee,Training.Kind.MAGIKA,1099)==0&&Training.practise(trainee,Training.Kind.BODY,1099)==1;
+  trainee.putLong("struggleUntil",1200);
+  assert Training.practise(trainee,Training.Kind.MAGIKA,1100)==6;
+  trainee.putBoolean("monarch",false);assert Training.practise(trainee,Training.Kind.MAGIKA,9000)==0;
   assert !Cultivation.invest(host,1,1,1)&&!Cultivation.invest(host,2,1,0);
   assert !Cultivation.fuse(host,101)&&!Cultivation.payMana(host,1);
   host.putInt("manaBalance",100);assert Cultivation.payMana(host,20)&&Cultivation.mana(host)==80;
