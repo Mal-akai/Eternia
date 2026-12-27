@@ -63,7 +63,8 @@ public final class Seasons {
         static final SavedDataType<State> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath("eternia", "living_world"), State::new,
             CompoundTag.CODEC.xmap(State::load, State::save), null);
         long offsetDays, epoch, climateEnd, lastSeason = Long.MIN_VALUE; int wetTicks;
-        String climate = ""; boolean disasters = true, skillWeather = true;
+        String climate = ""; boolean disasters = true, skillWeather = true, wreckBuilds = false;
+        final java.util.List<Volcanoes.Site> volcanoes = new java.util.ArrayList<>();
         final java.util.List<Influences.Influence> influences = new java.util.ArrayList<>();
         final java.util.Set<Long> flood = new java.util.HashSet<>(), ice = new java.util.HashSet<>(), dried = new java.util.LinkedHashSet<>();
         static State load(CompoundTag t) {
@@ -72,6 +73,7 @@ public final class Seasons {
             s.climate = t.getStringOr("climate", ""); s.climateEnd = t.getLongOr("climateEnd", 0); s.disasters = t.getBooleanOr("disasters", true); s.skillWeather = t.getBooleanOr("skillWeather", true);
             s.lastSeason = t.getLongOr("lastSeason", Long.MIN_VALUE);
             for (long l : t.getLongArray("dried").orElse(new long[0])) s.dried.add(l);
+            s.wreckBuilds = t.getBooleanOr("wreckBuilds", false); Volcanoes.load(t.getListOrEmpty("volcanoes"), s.volcanoes);
             Influences.load(t.getListOrEmpty("influences"), s.influences);
             for (long l : t.getLongArray("flood").orElse(new long[0])) s.flood.add(l);
             for (long l : t.getLongArray("ice").orElse(new long[0])) s.ice.add(l);
@@ -82,6 +84,7 @@ public final class Seasons {
             t.putLong("offset", offsetDays); t.putLong("epoch", epoch); t.putInt("wet", wetTicks);
             t.putString("climate", climate); t.putLong("climateEnd", climateEnd); t.putBoolean("disasters", disasters); t.putBoolean("skillWeather", skillWeather); t.putLong("lastSeason", lastSeason);
             t.putLongArray("dried", dried.stream().mapToLong(Long::longValue).toArray());
+            t.putBoolean("wreckBuilds", wreckBuilds); t.put("volcanoes", Volcanoes.save(volcanoes));
             t.put("influences", Influences.save(influences));
             t.putLongArray("flood", flood.stream().mapToLong(Long::longValue).toArray());
             t.putLongArray("ice", ice.stream().mapToLong(Long::longValue).toArray());
@@ -153,7 +156,7 @@ public final class Seasons {
         int climate = Disasters.climate(l).ordinal();
         int dayOf = (int) Math.floorMod(day(l), DAYS) + 1;
         long left = climate == 0 ? 0 : state(l).climateEnd - elapsed(l);
-        int activity = (Disasters.QUAKES.isEmpty() ? 0 : 1) | (Disasters.VOLCANOES.isEmpty() ? 0 : 2);
+        int activity = (Disasters.QUAKES.isEmpty() ? 0 : 1) | (Volcanoes.ERUPTIONS.isEmpty() ? 0 : 2);
         for (ServerPlayer pl : only != null ? java.util.List.of(only) : l.getServer().getPlayerList().getPlayers()) {
             var plate = Disasters.plate(l, pl.getBlockX(), pl.getBlockZ());
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(pl, new SeasonSync(off, s, (float) p, climate, dayOf, left,

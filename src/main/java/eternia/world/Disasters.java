@@ -41,12 +41,11 @@ import static net.minecraft.commands.Commands.literal;
  * Drought also shrinks ponds and rivers (only their shallow natural edges, and they come back afterward), and heat
  * and drought can start wildfires in open grassland.
  *
- * Ground events: the overworld sits on seeded tectonic plates. Near plate boundaries earthquakes happen: the camera
- * shakes, cliffs and loose ground slide, and strong quakes open fissures along the fault. Mountains on colliding
- * boundaries can hold volcanoes, which rumble and smoke, then erupt with a lava crater and volcanic bombs.
+ * Ground events: the overworld sits on seeded tectonic plates. Near plate boundaries earthquakes happen, from 1 to 10.
+ * From 3 up they reshape the land ({@link Upheaval}): plates that pull apart tear a rift open, plates that collide push
+ * up mountains, and some of those become volcanoes ({@link Volcanoes}).
  *
- * Every change to terrain goes through the same natural-ground check as the seasons: nothing is ever dug, burned,
- * flooded or dropped within three blocks of anything built. All rates are provisional (delegated to Claude).
+ * Nothing built is touched unless an operator turns that on (/disaster builds true). All rates are provisional (delegated to Claude).
  */
 public final class Disasters {
     private Disasters() {}
@@ -199,16 +198,61 @@ public final class Disasters {
     }
 
     // ---- earthquakes -------------------------------------------------------------------------------------------
-    static final class QuakeEvent { BlockPos center; int magnitude, ticks, foreshock; boolean fissured; }
+    /** What the ground does: nothing but shake, tear open, or smash together into mountains (with or without a volcano). */
+    public enum Fault { NONE, SPLIT, SMASH, VOLCANO }
+    static final class QuakeEvent { BlockPos center; int magnitude, ticks, foreshock; double angle; Fault fault; boolean started, called; Upheaval.Job job; }
     static final List<QuakeEvent> QUAKES = new ArrayList<>();
+    static final int STRONGEST = 10;
+    /** From this magnitude the land itself changes. */
+    static final int RESHAPES = 3;
+    /** How far away a quake is felt. */
+    static double felt(int magnitude) { return magnitude * 360; }
 
-    public static void quake(ServerLevel l, BlockPos center, int magnitude) {
+    /** A quake that does what the plates here do. */
+    public static void quake(ServerLevel l, BlockPos center, int magnitude) { quake(l, center, magnitude, null, false); }
+
+    static QuakeEvent quake(ServerLevel l, BlockPos center, int magnitude, Fault fault, boolean called) {
         QuakeEvent q = new QuakeEvent();
-        q.center = center; q.magnitude = Math.max(1, Math.min(5, magnitude));
-        q.ticks = 100 + q.magnitude * 60; q.foreshock = q.magnitude >= 3 ? 100 : 0;
+        q.center = center.immutable(); q.magnitude = Math.max(1, Math.min(STRONGEST, magnitude)); q.called = called;
+        q.ticks = 100 + q.magnitude * 60; q.foreshock = fault == Fault.NONE || q.magnitude < 3 ? 0 : q.magnitude < 6 ? 100 : 200;
+        Boundary b = plate(l, center.getX(), center.getZ()).boundary();
+        if (fault == null) fault = b == Boundary.COLLIDING || b == Boundary.NONE && RNG.nextBoolean() ? Fault.SMASH : Fault.SPLIT;
+        if (fault == Fault.SMASH && q.magnitude >= 5 && RNG.nextInt(3) == 0) fault = Fault.VOLCANO;
+        q.fault = q.magnitude < RESHAPES ? Fault.NONE : fault;
+        // The land breaks along the edge between the plates.
+        double ex = plate(l, center.getX() + 8, center.getZ()).edge() - plate(l, center.getX() - 8, center.getZ()).edge(), ez = plate(l, center.getX(), center.getZ() + 8).edge() - plate(l, center.getX(), center.getZ() - 8).edge();
+        q.angle = b == Boundary.NONE || Math.hypot(ex, ez) < .5 ? RNG.nextDouble() * Math.PI : Math.atan2(ez, ex) + Math.PI / 2;
         QUAKES.add(q);
-        if (q.foreshock > 0) for (ServerPlayer p : near(l, center, q.magnitude * 72))
-            p.sendSystemMessage(Component.literal("The ground hums. Animals go quiet. Get to open ground.").withColor(0xd0b080));
+        if (q.foreshock > 0) for (ServerPlayer p : near(l, center, felt(q.magnitude)))
+            p.sendSystemMessage(Component.literal(q.magnitude < 6 ? "The ground hums. Animals go quiet. Get to open ground." : "The ground groans from deep below. Something enormous is moving. RUN.").withColor(q.magnitude < 6 ? 0xd0b080 : 0xff7040));
+        return q;
+    }
+
+    /** The foreshock is over: the land starts to move. */
+    private static void upheave(ServerLevel l, QuakeEvent q) {
+        q.started = true;
+        for (Volcanoes.Site s : List.copyOf(Volcanoes.sites(l)))   // a strong quake can wake a sleeping volcano
+            if (q.magnitude >= 5 && !s.active && q.fault != Fault.NONE && s.at.distSqr(q.center) < 500 * 500 && RNG.nextInt(4) == 0) Volcanoes.wake(l, s.at, s.size, 1200 + RNG.nextInt(2400), q.called);
+        switch (q.fault) {
+            case SPLIT -> q.job = Upheaval.start(l, q.center, new Upheaval.Rift(q.center, q.magnitude, q.angle, RNG), q.magnitude >= 6, null);
+            case SMASH, VOLCANO -> {
+                boolean cone = q.fault == Fault.VOLCANO;
+                q.job = Upheaval.start(l, q.center, new Upheaval.Range(q.center, q.magnitude, q.angle, cone, RNG), false,
+                    cone ? () -> Volcanoes.wake(l, summit(l, q.center, 24), q.magnitude, 900 + RNG.nextInt(1500), q.called) : null);
+            }
+            default -> {}
+        }
+    }
+
+    /** The highest ground close to a place. */
+    static BlockPos summit(ServerLevel l, BlockPos c, int r) {
+        BlockPos best = null;
+        for (int i = -r; i <= r; i += 2) for (int k = -r; k <= r; k += 2) {
+            if (!l.isLoaded(c.offset(i, 0, k))) continue;
+            int y = Upheaval.ground(l, c.getX() + i, c.getZ() + k);
+            if (y != Integer.MIN_VALUE && (best == null || y > best.getY())) best = new BlockPos(c.getX() + i, y, c.getZ() + k);
+        }
+        return best;
     }
 
     static List<ServerPlayer> near(ServerLevel l, BlockPos c, double r) {
@@ -220,22 +264,25 @@ public final class Disasters {
     static void quakeTick(ServerLevel l) {
         for (Iterator<QuakeEvent> it = QUAKES.iterator(); it.hasNext(); ) {
             QuakeEvent q = it.next();
-            double radius = q.magnitude * 72;
+            double radius = felt(q.magnitude);
             if (q.foreshock > 0) {
                 q.foreshock--;
                 if (q.foreshock % 20 == 0) for (ServerPlayer p : near(l, q.center, radius)) PacketDistributor.sendToPlayer(p, new Quake(.15f, 25));
                 continue;
             }
+            if (!q.started) upheave(l, q);
+            // It lasts as long as the land is still moving.
+            if (q.job != null && q.ticks < 40 && Upheaval.JOBS.contains(q.job)) q.ticks = 40;
             if (q.ticks-- <= 0) { for (ServerPlayer p : near(l, q.center, radius)) PacketDistributor.sendToPlayer(p, new Quake(0, 0)); it.remove(); continue; }
-            if (!q.fissured && q.magnitude >= 4) { q.fissured = true; fissure(l, q.center, q.magnitude); }
             for (ServerPlayer p : near(l, q.center, radius)) {
                 double fall = 1 - Math.sqrt(p.blockPosition().distSqr(q.center)) / radius;
-                if (q.ticks % 10 == 0) PacketDistributor.sendToPlayer(p, new Quake((float) (q.magnitude * .35 * fall + .1), 20));
+                if (q.ticks % 10 == 0) PacketDistributor.sendToPlayer(p, new Quake((float) Math.min(3, q.magnitude * .35 * fall + .1), 20));
+                if (q.ticks % 15 == 0 && fall > .5 && q.magnitude >= 5) l.playSound(null, p.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.AMBIENT, .7f, .3f + RNG.nextFloat() * .15f);
                 if (q.ticks % 25 == 0) l.playSound(null, p.blockPosition(), SoundEvents.AMBIENT_BASALT_DELTAS_MOOD.value(), SoundSource.AMBIENT, 1.5f, .5f);
                 if (q.ticks % 4 == 0) l.sendParticles(ParticleTypes.ASH, p.getX(), p.getY() + 1, p.getZ(), 6, 3, 1, 3, .01);
-                if (q.magnitude >= 3 && q.ticks % 40 == 0 && p.onGround()) p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0, true, false));
+                if (q.magnitude >= 3 && fall > .5 && q.ticks % 40 == 0 && p.onGround()) p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0, true, false));
                 // Landslides: loose ground and cliff edges near the player give way.
-                for (int k = 0; k < q.magnitude - 1; k++) slide(l, p.blockPosition().offset(RNG.nextInt(41) - 20, 0, RNG.nextInt(41) - 20));
+                if (fall > .5) for (int k = 0; k < Math.min(8, q.magnitude - 1); k++) { int r = 12 + q.magnitude * 5; slide(l, p.blockPosition().offset(RNG.nextInt(2 * r + 1) - r, 0, RNG.nextInt(2 * r + 1) - r)); }
             }
         }
     }
@@ -256,34 +303,7 @@ public final class Disasters {
         FallingBlockEntity.fall(l, to, b.is(Blocks.GRASS_BLOCK) ? Blocks.DIRT.defaultBlockState() : b);
     }
 
-    /** A strong quake tears a crack along the fault, through natural ground only. */
-    static void fissure(ServerLevel l, BlockPos center, int magnitude) {
-        double a = RNG.nextDouble() * Math.PI;
-        int length = 16 + magnitude * 12, depth = 3 + magnitude * 2;
-        for (int i = -length / 2; i <= length / 2; i++) {
-            int x = center.getX() + (int) Math.round(Math.cos(a) * i), z = center.getZ() + (int) Math.round(Math.sin(a) * i);
-            if (!l.isLoaded(new BlockPos(x, center.getY(), z))) continue;
-            BlockPos surface = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).below();
-            if (!l.isLoaded(surface) || !Seasons.natural(l, surface)) continue;
-            int d = depth - Math.abs(i) * depth / (length / 2 + 1);
-            int cut = 0;
-            for (int y = 0; y < d; y++) {
-                BlockPos q = surface.below(y);
-                BlockState s = l.getBlockState(q);
-                if (!terrain(s)) break;
-                cut++;
-                l.setBlockAndUpdate(q, Blocks.AIR.defaultBlockState());
-            }
-            if (magnitude >= 5 && d > 3 && cut == d && terrain(l.getBlockState(surface.below(d)))) l.setBlockAndUpdate(surface.below(d), Blocks.MAGMA_BLOCK.defaultBlockState());
-            l.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, x + .5, surface.getY() + .5, z + .5, 3, .3, .3, .3, .01);
-        }
-    }
-
     // ---- volcanoes ---------------------------------------------------------------------------------------------
-    static final class Volcano { BlockPos summit; int ticks; final List<BlockPos> lava = new ArrayList<>(); }
-    static final List<Volcano> VOLCANOES = new ArrayList<>();
-    static final int RUMBLE = 1200, ERUPT = 2400;
-
     /** The highest mountain peak near a place that sits on a colliding plate boundary, if any. */
     static BlockPos peak(ServerLevel l, BlockPos near, boolean anyMountain) {
         BlockPos best = null;
@@ -296,14 +316,6 @@ public final class Disasters {
             if (best == null || top.getY() > best.getY()) best = top;
         }
         return best;
-    }
-
-    public static boolean erupt(ServerLevel l, BlockPos summit) {
-        if (summit == null || !Seasons.natural(l, summit.below())) return false;
-        Volcano v = new Volcano(); v.summit = summit; VOLCANOES.add(v);
-        for (ServerPlayer p : near(l, summit, 200))
-            p.sendSystemMessage(Component.literal("A mountain to the " + compass(p.blockPosition(), summit) + " is smoking. It is waking up.").withColor(0xff8a40));
-        return true;
     }
 
     static String compass(BlockPos from, BlockPos to) {
@@ -320,69 +332,13 @@ public final class Disasters {
                 || s.is(Blocks.CALCITE) || s.is(Blocks.TUFF) || s.is(Blocks.PACKED_ICE));
     }
 
-    static void volcanoTick(ServerLevel l) {
-        for (Iterator<Volcano> it = VOLCANOES.iterator(); it.hasNext(); ) {
-            Volcano v = it.next();
-            if (!l.isLoaded(v.summit)) continue;
-            v.ticks++;
-            Vec3 s = Vec3.atCenterOf(v.summit);
-            if (v.ticks % 5 == 0) l.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, s.x, s.y + 1, s.z, 4, 1.5, .5, 1.5, .02);
-            if (v.ticks < RUMBLE) {
-                if (v.ticks % 300 == 0) quake(l, v.summit, 2);
-                continue;
-            }
-            if (v.ticks == RUMBLE) {
-                quake(l, v.summit, 3);
-                for (ServerPlayer p : near(l, v.summit, 240)) p.sendSystemMessage(Component.literal("The volcano erupts!").withColor(0xff5020));
-                l.playSound(null, v.summit, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.AMBIENT, 6f, .5f);
-                // A lava crater at the summit; the flow runs down the slope on its own.
-                for (BlockPos q : BlockPos.betweenClosed(v.summit.offset(-4, -1, -4), v.summit.offset(4, -1, 4))) {
-                    if (q.distSqr(v.summit.below()) > 16 || !l.isLoaded(q) || !Seasons.natural(l,q)) continue;
-                    var rock = l.getBlockState(q);
-                    if (!rock.isAir() && !terrain(rock)) continue;
-                    l.setBlockAndUpdate(q, Blocks.LAVA.defaultBlockState()); v.lava.add(q.immutable());
-                }
-            }
-            if (v.ticks < ERUPT) {
-                if (v.ticks % 2 == 0) l.sendParticles(ParticleTypes.LAVA, s.x, s.y + 1, s.z, 6, 1, 1.5, 1, .2);
-                if (v.ticks % 3 == 0) l.sendParticles(ParticleTypes.LARGE_SMOKE, s.x, s.y + 4, s.z, 8, 3, 3, 3, .05);
-                if (v.ticks % 10 == 0) bomb(l, v.summit);
-                for (ServerPlayer p : near(l, v.summit, 160)) if (v.ticks % 10 == 0) l.sendParticles(ParticleTypes.ASH, p.getX(), p.getY() + 3, p.getZ(), 30, 8, 4, 8, .01);
-                continue;
-            }
-            // It falls quiet: the crater crusts over into rock and the flows cool.
-            for (BlockPos q : v.lava) if (l.getBlockState(q).is(Blocks.LAVA)) l.setBlockAndUpdate(q, RNG.nextBoolean() ? Blocks.OBSIDIAN.defaultBlockState() : Blocks.MAGMA_BLOCK.defaultBlockState());
-            for (BlockPos q : BlockPos.betweenClosed(v.summit.offset(-12, -14, -12), v.summit.offset(12, 2, 12)))
-                if (l.isLoaded(q) && l.getBlockState(q).is(Blocks.LAVA)) l.setBlockAndUpdate(q, Blocks.BASALT.defaultBlockState());
-            it.remove();
-        }
-    }
-
-    /** A volcanic bomb: a glowing arc, then an impact on natural ground only (never on anything built). */
-    static void bomb(ServerLevel l, BlockPos summit) {
-        double a = RNG.nextDouble() * Math.PI * 2, r = 10 + RNG.nextDouble() * 70;
-        BlockPos column = summit.offset((int) (Math.cos(a) * r), 0, (int) (Math.sin(a) * r));
-        if (!l.isLoaded(column)) return;
-        BlockPos land = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column);
-        if (!terrain(l.getBlockState(land.below())) || !Seasons.natural(l,land.below())) return;
-        Vec3 from = Vec3.atCenterOf(summit).add(0, 2, 0), to = Vec3.atCenterOf(land);
-        for (int i = 0; i <= 12; i++) {
-            double t = i / 12.0;
-            Vec3 p = from.lerp(to, t).add(0, Math.sin(Math.PI * t) * (8 + r * .4), 0);
-            l.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 2, .1, .1, .1, .01);
-        }
-        l.sendParticles(ParticleTypes.EXPLOSION, to.x, to.y, to.z, 1, 0, 0, 0, 0);
-        l.playSound(null, land, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.AMBIENT, 1.2f, .8f);
-        for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(land).inflate(2.5)))
-            { e.hurtServer(l, l.damageSources().hotFloor(), 6f); e.igniteForSeconds(4); }
-        l.setBlockAndUpdate(land.below(), RNG.nextInt(3) == 0 ? Blocks.MAGMA_BLOCK.defaultBlockState() : Blocks.BLACKSTONE.defaultBlockState());
-    }
-
     // ---- scheduler ---------------------------------------------------------------------------------------------
     public static void register(IEventBus bus) {
         bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToClient(Quake.TYPE, Quake.CODEC, (q, c) -> QuakeClient.receive(q)));
+        Volcanoes.register(bus);
         NeoForge.EVENT_BUS.addListener(Disasters::tick);
         NeoForge.EVENT_BUS.addListener(Disasters::commands);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> { QUAKES.clear(); Upheaval.clear(); Volcanoes.clear(); });
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) QuakeClient.install();
     }
 
@@ -390,7 +346,8 @@ public final class Disasters {
         if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != Level.OVERWORLD) return;
         climateTick(l);
         quakeTick(l);
-        volcanoTick(l);
+        Upheaval.tick(l);
+        Volcanoes.tick(l);
         if (!Seasons.state(l).disasters || l.getGameTime() % 600 != 0) return;
         // Every 30 s, each player near a fault may feel a quake; colliding boundaries may wake a volcano.
         for (ServerPlayer p : l.players()) {
@@ -398,9 +355,12 @@ public final class Disasters {
             int chance = pl.boundary() == Boundary.NONE ? 6000 : pl.boundary() == Boundary.SPREADING ? 700 : 400;
             if (QUAKES.isEmpty() && RNG.nextInt(chance) == 0) {
                 double m = RNG.nextDouble();
-                quake(l, p.blockPosition().offset(RNG.nextInt(61) - 30, 0, RNG.nextInt(61) - 30), m < .5 ? 1 : m < .75 ? 2 : m < .9 ? 3 : m < .98 ? 4 : 5);
+                int strength = m < .4 ? 1 : m < .65 ? 2 : m < .8 ? 3 : m < .88 ? 4 : m < .93 ? 5 : m < .96 ? 6 : m < .98 ? 7 : m < .99 ? 8 : m < .996 ? 9 : 10;
+                // The great ones start some way off, so there is time to run.
+                double a = RNG.nextDouble() * Math.PI * 2, r = strength < 5 ? RNG.nextInt(43) : 60 + strength * 10;
+                quake(l, p.blockPosition().offset((int) (Math.cos(a) * r), 0, (int) (Math.sin(a) * r)), strength);
             }
-            if (VOLCANOES.isEmpty() && pl.boundary() == Boundary.COLLIDING && RNG.nextInt(4000) == 0) erupt(l, peak(l, p.blockPosition(), false));
+            if (pl.boundary() == Boundary.COLLIDING && RNG.nextInt(4000) == 0) { BlockPos top = peak(l, p.blockPosition(), false); if (top != null && Volcanoes.nearest(l, top, Volcanoes.APART) == null) Volcanoes.wake(l, top.below(), 4 + RNG.nextInt(6), 1200 + RNG.nextInt(2400), false); }
         }
     }
 
@@ -410,20 +370,33 @@ public final class Disasters {
         String plateLine = p.boundary() == Boundary.NONE ? "Stable ground (" + (int) p.edge() + " blocks from a fault)"
             : switch (p.boundary()) { case COLLIDING -> "Colliding plates: quakes and volcanoes"; case SPREADING -> "Spreading plates: quakes and fissures"; default -> "Sliding plates: frequent quakes"; };
         return Component.literal((c == Climate.NONE ? "" : c.title + " • ") + plateLine
-            + (QUAKES.isEmpty() ? "" : " • quake active") + (VOLCANOES.isEmpty() ? "" : " • a volcano is erupting")).withColor(0xe0c080);
+            + (QUAKES.isEmpty() ? "" : " • quake active") + Volcanoes.describe(l, pos)).withColor(0xe0c080);
+    }
+
+    private static int called(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> c, Fault fault) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var p = c.getSource().getPlayerOrException();
+        if (p.level().dimension() != Level.OVERWORLD) { c.getSource().sendFailure(Component.literal("Disasters only happen in the Overworld.")); return 0; }
+        quake(p.level(), p.blockPosition(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "magnitude"), fault, true); return 1;
     }
 
     static void commands(RegisterCommandsEvent e) {
         var op = (java.util.function.Predicate<net.minecraft.commands.CommandSourceStack>) src -> src.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER);
         e.getDispatcher().register(literal("disaster")
             .executes(c -> { var p = c.getSource().getPlayerOrException(); c.getSource().sendSuccess(() -> status(p.level(), p.blockPosition()), false); return 1; })
-            .then(literal("quake").requires(op).then(argument("magnitude", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 5)).executes(c -> {
-                var p = c.getSource().getPlayerOrException();
-                quake(p.level(), p.blockPosition(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "magnitude")); return 1; })))
+            .then(literal("quake").requires(op).then(argument("magnitude", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, STRONGEST)).executes(c -> called(c, null))
+                .then(literal("shake").executes(c -> called(c, Fault.NONE))).then(literal("split").executes(c -> called(c, Fault.SPLIT)))
+                .then(literal("smash").executes(c -> called(c, Fault.SMASH))).then(literal("volcano").executes(c -> called(c, Fault.VOLCANO)))))
+            .then(literal("builds").requires(op).then(argument("break", com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(c -> {
+                var st = Seasons.state(c.getSource().getLevel().getServer().overworld());
+                st.wreckBuilds = com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "break"); st.setDirty();
+                c.getSource().sendSuccess(() -> Component.literal(st.wreckBuilds ? "Quakes and volcanoes now destroy builds too." : "Builds are safe from quakes and volcanoes."), true); return 1; })))
             .then(literal("volcano").requires(op).executes(c -> {
                 var p = c.getSource().getPlayerOrException();
-                boolean ok = erupt(p.level(), peak(p.level(), p.blockPosition(), true));
-                c.getSource().sendSuccess(() -> Component.literal(ok ? "A nearby mountain begins to wake." : "No mountain peak close enough (stand within ~130 blocks of one)."), false); return 1; }))
+                ServerLevel l = p.level().getServer().overworld();
+                Volcanoes.Site old = Volcanoes.nearest(l, p.blockPosition(), 400);
+                BlockPos top = old != null ? old.at : peak(l, p.blockPosition(), true);
+                boolean ok = p.level() == l && top != null && Volcanoes.wake(l, old != null ? top : top.below(), 8, 20, true) != null;
+                c.getSource().sendSuccess(() -> Component.literal(ok ? "A nearby mountain begins to wake. It erupts in about 30 seconds." : "No mountain close enough. Stand within 130 blocks of one, or make one: /disaster quake 8 volcano"), false); return 1; }))
             .then(literal("climate").requires(op).then(argument("event", com.mojang.brigadier.arguments.StringArgumentType.word())
                 .suggests((c, b) -> { for (Climate k : Climate.values()) b.suggest(k.name().toLowerCase()); return b.buildFuture(); })
                 .executes(c -> { begin(c.getSource().getLevel().getServer().overworld(), Climate.valueOf(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "event").toUpperCase())); return 1; })))
@@ -442,7 +415,7 @@ public final class Disasters {
                     c.getSource().sendSuccess(() -> Component.literal("Influence placed: " + kind), true); return 1; })))))
             .then(literal("stop").requires(op).executes(c -> {
                 ServerLevel l = c.getSource().getLevel().getServer().overworld();
-                QUAKES.clear(); for (Volcano v : VOLCANOES) v.ticks = ERUPT; begin(l, Climate.NONE);
+                QUAKES.clear(); Upheaval.clear(); Volcanoes.stop(l); begin(l, Climate.NONE);
                 for (ServerPlayer p : l.players()) PacketDistributor.sendToPlayer(p, new Quake(0, 0));
                 c.getSource().sendSuccess(() -> Component.literal("Disasters stopped."), true); return 1; }))
             .then(literal("natural").requires(op).then(argument("on", com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(c -> {
@@ -450,6 +423,13 @@ public final class Disasters {
                 st.disasters = com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "on"); st.setDirty();
                 c.getSource().sendSuccess(() -> Component.literal("Natural disasters " + (st.disasters ? "on" : "off")), true); return 1; }))));
     }
+
+    /** For local pictures (eternia.dev.DisasterShots): starts one, and says how much work the land took so far. */
+    public static void film(ServerLevel l, BlockPos at, int magnitude, String kind) {
+        if (kind.equals("wake")) { Volcanoes.Site s = Volcanoes.nearest(l, at, 300); if (s != null) s.next = 0; return; }
+        QuakeEvent q = quake(l, at, magnitude, Fault.valueOf(kind.toUpperCase(Locale.ROOT)), true); q.foreshock = 20;
+    }
+    public static String work() { return Upheaval.report + ", " + Volcanoes.ERUPTIONS.size() + " eruptions"; }
 
     /** Smoke test: plates are stable and seeded, climate events change temperature, a quake runs and ends. */
     public static String test(ServerPlayer p) {
