@@ -12,27 +12,27 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import static eternia.race.NaturalWings.*;
 
-/** A read-only projection of the same offers the server will accept. */
-public record RaceSync(String race, List<Row> rows) implements CustomPacketPayload {
+/** A read-only projection of the same offers the server will accept, with the race id and the one they were born as. */
+public record RaceSync(String race, String born, List<Row> rows) implements CustomPacketPayload {
     public record Row(String id, String title, String detail, String state, int percent) {}
     public static final Type<RaceSync> TYPE = new Type<>(Physiology.id("racial_view"));
     @Override public Type<RaceSync> type() { return TYPE; }
     public static final StreamCodec<RegistryFriendlyByteBuf,RaceSync> CODEC = StreamCodec.of(
         (b,v) -> {
-            b.writeUtf(v.race);
+            b.writeUtf(v.race); b.writeUtf(v.born);
             b.writeVarInt(v.rows.size());
             for (Row r : v.rows) {
                 b.writeUtf(r.id); b.writeUtf(r.title); b.writeUtf(r.detail);
                 b.writeUtf(r.state); b.writeVarInt(r.percent);
             }
         }, b -> {
-            String race = b.readUtf();
+            String race = b.readUtf(), born = b.readUtf();
             int count = b.readVarInt();
             if (count < 0 || count > 128) throw new IllegalArgumentException("Invalid racial row count");
             var rows = new ArrayList<Row>();
             for (int i = 0; i < count; i++)
                 rows.add(new Row(b.readUtf(),b.readUtf(),b.readUtf(),b.readUtf(),b.readVarInt()));
-            return new RaceSync(race,rows);
+            return new RaceSync(race,born,rows);
         });
 
     public record Request(String id) implements CustomPacketPayload {
@@ -90,7 +90,7 @@ public record RaceSync(String race, List<Row> rows) implements CustomPacketPaylo
             }
         }
         for (Step s : Step.ALL) if (s.from().equals(Step.RACE + race)) {
-            String name = title(s.toRace());
+            String name = Lineage.subrace(s.toRace());
             switch (s.when()) {
                 case HEARTS -> {
                     double n = DragonBlood.turned(j);
@@ -105,30 +105,22 @@ public record RaceSync(String race, List<Row> rows) implements CustomPacketPaylo
                 case BLOOD -> meter(rows,name,"Sneak and use an empty hand on sleeping or severely wounded humankind. Stand still.",j.getIntOr("bloodDrunk",0),s.drinks(),"drinks");
                 case STARVED -> meter(rows,name,"Go " + (int)s.days() + " days without feeding. Meat and kills reset this.",
                     Undeath.state(p).getIntOr("hungry",0)/20,(int)(s.days()*eternia.life.LifeStory.DAY/20),"seconds");
-                case ABSORBED -> meter(rows,"Restore " + title(Birth.as(p)),"Absorb Tao from kills, then sleep.",
+                case ABSORBED -> meter(rows,"Restore " + Lineage.subrace(Birth.as(p)),"Absorb Tao from kills, then sleep.",
                     Undeath.state(p).getIntOr("tao",0),Undeath.needed(p),"Tao");
                 case EFFECT, CURED -> {
                     var state = Undeath.state(p);
                     boolean cure = s.when() == Step.When.CURED;
                     int left = state.getStringOr("into","").equals(s.toRace()) ? state.getIntOr("change",0) : s.seconds();
-                    meter(rows,cure ? "Cure to " + title(Birth.as(p)) : name,
+                    meter(rows,cure ? "Cure to " + Lineage.subrace(Birth.as(p)) : name,
                         cure ? "Eat a golden apple under Weakness, then wait." : "Receive Regeneration, then wait.",
                         s.seconds()-left,s.seconds(),"seconds");
                 }
                 default -> {}
             }
         }
-        return new RaceSync(title(race),rows);
+        return new RaceSync(race,Birth.born(p) ? Birth.as(p) : race,rows);
     }
 
-    private static String title(String race) {
-        return switch (race) {
-            case "" -> "Unassigned";
-            case "dragon" -> "Half-dragon";
-            case "demon" -> "Half-demon";
-            default -> Character.toUpperCase(race.charAt(0)) + race.substring(1);
-        };
-    }
     private static int pct(double n,double goal) { return (int)Math.clamp(n*100/goal,0,100); }
     private static void hearts(List<Row> rows,String title,double n,double goal,String text) {
         rows.add(new Row("",title,text + " Assimilated " + Math.floor(n*100)/100 + " / " + goal,"",pct(n,goal)));

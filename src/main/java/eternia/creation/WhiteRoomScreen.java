@@ -163,7 +163,7 @@ public final class WhiteRoomScreen extends Screen {
                 case RACE -> "**Rolls your race again.** " + eternia.race.Birth.odds() + ".\n\n" + (!data.exchange()
                     ? "Your three abilities stay. This only matters if you choose **Humankind**."
                     : canReroll() ? "You are **" + (data.birth().equals("human") ? "a human" : eternia.race.Birth.name(data.birth())) + "** now. The result **replaces your race at once**, and it can be the same again. You keep your ability, levels and background."
-                    : "{-Only humankind can do this.} Other races have no sub-races to roll yet.");
+                    : "{-Only humankind can do this.} Other races have one sub-race each for now.");
                 default -> "Select a roll to see its odds and price.";
             };
             return message + "**God Coins    " + data.coins() + "**\n\n" + odds
@@ -183,7 +183,7 @@ public final class WhiteRoomScreen extends Screen {
                 + "“The first is the body that carries you. The second is the gift you will practice. The third is a life you almost remember.”\n\n"
                 + "Your Word is hidden. Your body does not decide your gift. You can **change your choices** before sealing. {-A reroll is spent immediately.}";
             case 1 -> lineage < 0 ? "Choose a reflection.\n\nEach body brings a **permanent trait** and **one active technique**. All three can choose any memory."
-                : body() + kind().passive() + "\n\n" + technique(kind().innate()) + "\n\n" + kind().story();
+                : body() + kind().passive() + "\n\n" + eternia.race.Lineage.about(kind().id()) + "\n\n" + technique(kind().innate()) + "\n\n" + kind().story();
             case 2 -> power < 0 ? theme() + "Choose a gift.\n\nCompare your starting technique, cost and cooldown. Later techniques open as the ability levels up. {-Rerolling replaces every offer.} Your choice determines your hidden Word."
                 : "**" + data.names().get(power) + "**\n" + ladder(data.names().get(power)) + gift();
             case 3 -> past < 0 ? "Which life do you remember?\n\nChoose your **training and equipment**. A scroll must be **used** before its skill can be assigned."
@@ -246,7 +246,7 @@ public final class WhiteRoomScreen extends Screen {
                 g.fill(l + 5, y, l + 5 + w, y + h, active ? INK : hover ? 0xffffffff : 0xffedf5f5);
                 if (active) g.fill(l + 5, y, l + 8, y + h, GOLD);
                 String name = stage == 6 ? PLANS[i + firstPlan()] + (i + firstPlan() == 0 ? " (" + data.rerollsLeft() + ")" : "  /  " + PRICES[i + firstPlan()] + " GC")
-                    : stage == 1 ? FirstBreath.KINDS.get(i).name()
+                    : stage == 1 ? FirstBreath.KINDS.get(i).name() + "\n" + String.join(", ", eternia.race.Lineage.births(FirstBreath.KINDS.get(i).id()).stream().map(eternia.race.Lineage::subrace).toList())
                     : stage == 4 ? kind().answers().get(i).label()
                     : stage == 2 ? data.names().get(i) : Creation.BACKGROUNDS.get(i).name();
                 int indent = stage == 1 && h >= 20 ? 24 : 0;
@@ -387,7 +387,7 @@ public final class WhiteRoomScreen extends Screen {
         var s = new WhiteRoomScreen(new CreationOpen(gifts.stream().map(g -> g.name() + "  •  " + g.rarity()).toList(),
             gifts.stream().map(eternia.progress.Packages.Offer::preview).toList(), 2, eternia.race.Birth.ELF, 12, 0, false, "", eternia.progress.GiftTheme.line(gifts)), true, stage);
         if (stage == 6) s.plan = RACE;
-        s.power = power; s.past = past; s.lineage = stage >= 2 ? 0 : -1; s.answer = stage >= 5 ? 0 : -1;
+        s.power = power; s.past = past; s.lineage = stage >= 1 ? 0 : -1; s.answer = stage >= 5 ? 0 : -1;
         Minecraft.getInstance().gui.setScreen(s);
     }
 }

@@ -17,8 +17,17 @@ Author: Claude. Asked for by GOD/Noxys (27 Dec 2026).
 - **Every ability that can be rolled has a new description** (367 of them): what it is in a few bold words, then how it plays.
 - **Before choosing you now see** strengths in green, weaknesses in red, and what every later skill does with the level that opens it. The Codex shows the description too.
 - **Skills say what they really do:** most descriptions are now written from the skill's own numbers, so "Restore a little health" became "You: heal 4 health".
-- **Race reroll, 4 God Coins** (price is a draft), beside the ability rerolls: 12% elf, 12% halfling, 76% human. In the White Room it changes what you would be born as. Afterwards it replaces your race at once and keeps ability, levels, background and dragon blood. Humankind only, because no other race has sub-races yet.
+- **Race reroll, 4 God Coins** (price is a draft), beside the ability rerolls: 12% elf, 12% halfling, 76% human. In the White Room it changes what you would be born as. Afterwards it replaces your race at once and keeps ability, levels, background and dragon blood. Humankind only, because the other races have one subrace each for now.
 - **Test:** the launch test deals 300 rolls and pays for 60 race rerolls.
+
+# A readable Soul Tree, and your race in the Codex
+
+Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): fix the soul categories, show the race, show subraces with each species.
+
+- **Codex > Soul Tree:** every rank used to be its own small square, over 800 of them in columns up to 40 tall. Now each branch has a **tab**, and each perk is **one card** with its effect, its rank (such as 2 / 40) and the price of the next rank. Click a card to raise it. Perks, prices and requirements are unchanged.
+- **Your species and subrace** are always shown at the foot of the Codex sidebar. **Codex > Racial** opens with a card of them, what you were born as if you have changed since, and what your race gives.
+- **White Room:** each species lists its subraces. Humankind also shows the birth chances and the forms a human can turn into later. Demonkind and Dragonkind have one subrace each for now.
+- **Test:** the client launch test checks that every perk is on a card, in the order it can be learned.
 
 # Dungeon stairs you can walk, and monsters that hit back
 

@@ -17,6 +17,7 @@ public final class SmokeClient {
     private SmokeClient() {}
     private static final Logger LOG = LoggerFactory.getLogger("EterniaSmoke");
     private static int ticks = -1;
+    private static boolean racial;
     /** -Deternia.smoke.step=N starts the script at step N, to look at one thing quickly. */
     private static int step = Integer.getInteger("eternia.smoke.step", 0);
     private static final int SCALE = 2, GW = 427, GH = 240;
@@ -70,7 +71,7 @@ public final class SmokeClient {
         int cx = eternia.codex.Codex.contentX(), cy = eternia.codex.Codex.contentY();
         double cs = Math.min(1, Math.min((cw - 8.0) / 358, (ch - 8.0) / 230));
         double ox = cx + (cw - 358 * cs) / 2, oy = cy + (ch - 230 * cs) / 2;
-        int[] vigor = eternia.progress.ProgressClient.nodeCentre("hale_vessel", cw, ch);
+        int[] vigor = eternia.progress.ProgressClient.nodeCentre("hale_vessel", cw);
         int s = step++;
         // The White Room, in preview (the server already made this test character): each of its five steps.
         if (s < 5) {
@@ -98,13 +99,13 @@ public final class SmokeClient {
             case 3 -> { click(mc, ox + 330 * cs, oy + 144 * cs); LOG.info("Eternia smoke: character after + {}", eternia.artisans.CharacterPanel.testState()); log(mc, "04-arm-plus"); }
             case 4 -> { click(mc, ox + 307 * cs, oy + 217 * cs); log(mc, "05-arm-saved"); }
             case 5 -> { LOG.info("Eternia smoke: character after save {}", eternia.artisans.CharacterPanel.testState()); click(mc, ox + (10 + 2 * 84 + 41) * cs, oy + 33 * cs); log(mc, "06-character-stats"); }
-            case 6 -> { section(mc, eternia.codex.Codex.ARTS); log(mc, "07-soul-tree"); }
+            case 6 -> { section(mc, eternia.codex.Codex.ARTS); LOG.info("Eternia smoke: soul tree cards {}", eternia.progress.ProgressClient.treeCardsForTest()); log(mc, "07-soul-tree"); }
             case 7 -> { move(mc, cx + vigor[0], cy + vigor[1]); log(mc, "08-soul-tree-hover"); }
             case 8 -> { click(mc, cx + vigor[0], cy + vigor[1]); log(mc, "09-soul-tree-bought"); }
             case 9 -> { section(mc, eternia.codex.Codex.SKILLS); LOG.info("Eternia smoke: skills page lists {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "09b-skills"); }
             case 10 -> { section(mc, eternia.codex.Codex.SOUL); log(mc, "10-soul"); }
             case 11 -> { section(mc, eternia.codex.Codex.BESTIARY); click(mc, cx + 40, cy + 22 + 2 * 12 + 4); log(mc, "11-bestiary"); }
-            case 12 -> { section(mc, eternia.codex.Codex.WORLD); log(mc, "12-world"); }
+            case 12 -> { if (!racial) { racial = true; step--; section(mc, eternia.codex.Codex.RACIAL); log(mc, "11b-racial"); return; } section(mc, eternia.codex.Codex.WORLD); log(mc, "12-world"); }
             case 13 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); ribbons(mc); skillTabs(mc, cx + cw - 40, cy + 30); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
             case 14 -> { LOG.info("Eternia smoke: appearance {}", (mc.player.getData(eternia.race.RaceLook.STYLE) & 3) == 1 ? "OK" : "FAILED"); key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
             case 15 -> { key(mc, InputConstants.KEY_ESCAPE); home = mc.player.position(); homeYaw = mc.player.getYRot(); whiteRoom(mc, 0.5, -62, 0.5, 0f, -8f); }
