@@ -97,7 +97,7 @@ public final class Skills {
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         stack.set(DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", "scroll/" + ScrollArt.seal(skill)));
         var a = Abilities.ALL.get(skill);
-        if (a != null) stack.set(DataComponents.CUSTOM_NAME, Component.literal("Skill Scroll: " + a.name()).withColor(0xffeac27c));
+        if (a != null) stack.set(DataComponents.CUSTOM_NAME, Component.literal((eternia.magic.Magic.of(skill) != null ? "Spell Scroll: " : "Skill Scroll: ") + a.name()).withColor(0xffeac27c));
         return stack;
     }
 
@@ -127,9 +127,12 @@ public final class Skills {
         @Override public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
             var a = Abilities.ALL.get(skillOf(stack));
             if (a == null) return;
-            lines.accept(Component.literal("Universal Skill").withColor(0xff9fd0ff));
-            lines.accept(Component.literal(a.description()).withColor(0xffeee6cd));
+            var magic = eternia.magic.Magic.of(a.id());
+            lines.accept(magic == null ? Component.literal("Universal Skill").withColor(0xff9fd0ff)
+                : Component.literal(magic.title).withColor(magic.color).withStyle(net.minecraft.ChatFormatting.BOLD).append(Component.literal("  •  " + magic.people).withStyle(s -> s.withBold(false))));
+            for (String sentence : a.description().split("(?<=\\.) ")) lines.accept(eternia.text.Emphasis.CHAT.of(sentence).withColor(0xffeee6cd));
             lines.accept(Component.literal("Costs " + a.cost() + " " + a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase() + "  •  recharge " + a.cooldownTicks() / 20 + "s").withColor(0xff7f8f9a));
+            if (magic != null) lines.accept(Component.literal(eternia.magic.Magic.KIN + "% cheaper for its own people").withColor(0xff7f8f9a));
             lines.accept(Component.literal("Use to learn it.").withColor(0xff7f8f9a));
         }
     }

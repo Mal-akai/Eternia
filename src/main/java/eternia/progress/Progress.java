@@ -302,7 +302,7 @@ public final class Progress {
             }
             return;
         }
-        int level = Mastery.level(p, ability.id()), cost = MasteryRules.cost(ability.cost(), level);
+        int level = Mastery.level(p, ability.id()), cost = MasteryRules.cost(eternia.magic.Magic.cost(p, ability), level);
         if (!canPay(p, ability, cost)) {
             p.sendOverlayMessage(Component.literal(switch (ability.fuel()) {
                 case STAMINA -> "Not enough Stamina";
@@ -438,7 +438,7 @@ public final class Progress {
             PlayerPoints.stamina(p), PlayerPoints.mana(p), eternia.life.Souls.of(p).current(), PlayerPoints.monarch(p),
             eternia.word.Words.revealed(p), eternia.word.Words.stage(p), wordCd[0], wordCd[1], eternia.word.Words.selectedIndex(p), skills(p), PlayerPoints.sealed(p), PlayerPoints.soulPeak(p), PlayerPoints.systemus(p), preset(p),
             Packages.owned(p) == null ? "" : Packages.owned(p).id(), Packages.mastery(p),
-            MasteryRules.all(PlayerPoints.journal(p)), Mastery.human(p)));
+            MasteryRules.all(PlayerPoints.journal(p)), Mastery.human(p), eternia.race.Physiology.race(p)));
     }
 
     /** Called by the core when training earns points, to show the player the loop working. */

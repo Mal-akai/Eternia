@@ -70,6 +70,7 @@ grep -q "Eternia smoke: mastery ok" smoke-client.log || fail "skill mastery test
 grep -q "Eternia smoke: drew eternia:textures/entity/rig_test" smoke-client.log || fail "model renderer never drew the Rig Test creature" smoke-client.log
 grep -q "Eternia smoke: undead players OK" smoke-client.log || fail "undead players: $(grep -o "undead players FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: births OK" smoke-client.log || fail "elves and halflings: $(grep -o "births FAILED.*" smoke-client.log | head -1)" smoke-client.log
+grep -q "Eternia smoke: spells OK" smoke-client.log || fail "spells: $(grep -o "spells FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: dragon blood OK" smoke-client.log || fail "dragon hearts: $(grep -o "dragon blood FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: vampire OK" smoke-client.log || fail "vampire: $(grep -o "vampire FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: drew eternia:textures/entity/graybox_dragon" smoke-client.log || fail "model renderer never drew the placeholder dragon" smoke-client.log
