@@ -24,6 +24,17 @@ Author: Claude. Asked for by GOD/Noxys (27 Dec 2026). Numbers are drafts. Detail
 - **Older worlds:** enchanted items, grimoires and scrolls keep working. Old ink is Common ink.
 - **Test:** the launch test writes with each quality of ink, and enchants a sword by tracing with the mouse.
 
+# Straightforward backgrounds that pick your starting items
+
+Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): the backgrounds seemed random.
+
+- **Eight plain jobs** replace the old six: **Adventurer, Warrior, Guard, Hunter, Rogue, Scholar, Blacksmith and Farmer**.
+- **Each one chooses your starting items,** one small stat bonus and one skill scroll. Three of the old ones had no scroll.
+- **The White Room shows what each is good at** under its name, with gear in bold.
+- **No dead scrolls:** a Scholar with too little mana for Magic Sense (a halfling, for example) gets Meditate instead.
+- **Existing characters keep** their items and bonuses. Kits and bonuses are first drafts.
+- **Test:** the client launch test checks that every item and scroll exists and can be used.
+
 # Earning Physical and Magika Points
 
 Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): "how do players actually gain more physical and magika points". All numbers are drafts.
