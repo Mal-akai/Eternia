@@ -26,5 +26,6 @@ public final class StrainTest {
         System.out.println("Mythic strain rules: passed");
         BirthOddsTest.main(args);
         eternia.progress.AbilityLevelTest.main(args);
+        eternia.progress.SkillCategoryTest.main(args);
     }
 }

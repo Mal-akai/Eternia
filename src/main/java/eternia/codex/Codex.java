@@ -14,11 +14,11 @@ import net.minecraft.network.chat.Component;
  * keep working while their visual redesign happens section by section.
  */
 public final class Codex extends Screen implements CharacterPanel.Host {
-    public static final int CHARACTER = 0, SKILLS = 1, ARTS = 2, SOUL = 3, BESTIARY = 4, GUIDE = 5, WORLD = 6, RACIAL = 7;
-    static final String[] NAMES = {"Character", "Skills", "Soul Tree", "Soul", "Bestiary", "Guide", "World", "Racial"};
-    static final String[] GLYPHS = {"♙", "⚔", "✦", "☯", "❦", "✎", "◎", "♢"};
+    public static final int CHARACTER = 0, SKILLS = 1, ARTS = 2, SOUL = 3, BESTIARY = 4, GUIDE = 5, WORLD = 6, SPELLS = 7, RACIAL = 8;
+    static final String[] NAMES = {"Character", "Skills", "Soul Tree", "Soul", "Bestiary", "Guide", "World", "Spells", "Racial"};
+    static final String[] GLYPHS = {"♙", "⚔", "✦", "☯", "❦", "✎", "◎", "✧", "♢"};
     static final String[] HINTS = {"Body, stats and resistances", "Your skills and your loadout", "Soul perks and Tao techniques", "Tao, Word and path",
-        "Creatures and field notes", "How Eternia works", "Realms and dungeons (coming)", "Racial progression"};
+        "Creatures and field notes", "How Eternia works", "Realms and dungeons (coming)", "Spells and your loadout", "Racial progression"};
     static final int GOLD = 0xffeac27c, CREAM = 0xffeee6cd, MUTED = 0xffa39684, EDGE = 0xffbb986c, NIGHT = 0xf2120d0a, PANEL = 0xff1c1511;
     static final int SIDEBAR = 104, MARGIN = 10, HEADER = 24;
 
@@ -44,7 +44,10 @@ public final class Codex extends Screen implements CharacterPanel.Host {
     /** The Character section belongs to Systemus: hidden until Systemus returns (Noxys, 20 Dec 2026). */
     public static boolean shown(int i) { return i != CHARACTER || eternia.progress.ProgressClient.snapshot().systemus(); }
     /** Position of a section in the sidebar (hidden sections take no space). */
-    static int slot(int i) { int n = 0; for (int k = 0; k < i; k++) if (shown(k)) n++; return n; }
+    static int slot(int i) {
+        int index = i == SPELLS ? SKILLS + 1 : i > SKILLS && i < SPELLS ? i + 1 : i;
+        return index - (shown(CHARACTER) || i == CHARACTER ? 0 : 1);
+    }
 
     public static void open(int section, Screen character) {
         if (!shown(section)) section = SOUL;
@@ -60,16 +63,22 @@ public final class Codex extends Screen implements CharacterPanel.Host {
     public static int contentW(int width) { return width - contentX() - MARGIN; }
     public static int contentH(int height) { return height - contentY() - MARGIN; }
     public static int sectionX() { return MARGIN + 4; }
-    public static int sectionY(int i) { return MARGIN + HEADER + 4 + slot(i) * 30; }
+    private static int rowStep(int height) {
+        int count = NAMES.length - (shown(CHARACTER) ? 0 : 1);
+        return Math.min(30, (height - 48) / count);
+    }
+    public static int sectionY(int i) {
+        var screen = Minecraft.getInstance().gui.screen();
+        int step = screen instanceof Codex c ? rowStep(c.height) : 30;
+        return MARGIN + HEADER + 4 + slot(i) * step;
+    }
+    private int rowHeight() { return Math.min(SECTION_H, rowStep(height) - 2); }
     public static final int SECTION_W = SIDEBAR - 8, SECTION_H = 26;
-
-    private int rowStep() { return Math.min(30, (height - 48) / slot(NAMES.length)); }
-    private int rowY(int i) { return MARGIN + HEADER + 4 + slot(i) * rowStep(); }
-    private int rowHeight() { return Math.min(SECTION_H, rowStep() - 2); }
 
     private Screen panel(int i) {
         if (panels[i] == null) panels[i] = switch (i) {
             case ARTS -> eternia.progress.ProgressClient.treePanel();
+            case SPELLS -> eternia.progress.ProgressClient.spellsPanel();
             case SKILLS -> eternia.progress.ProgressClient.skillsPanel();
             case SOUL -> new SoulPanel();
             case BESTIARY -> new BestiaryPanel();
@@ -117,7 +126,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
         if (!shown(section)) section = SOUL;
         for (int i = 0; i < NAMES.length; i++) {
             if (!shown(i)) continue;
-            int x = sectionX(), y = rowY(i);
+            int x = sectionX(), y = sectionY(i);
             boolean on = i == section, hover = inside(mx, my, x, y, SECTION_W, rowHeight()), dim = i == WORLD;
             g.fill(x, y, x + SECTION_W, y + rowHeight(), on ? 0xff2a2215 : hover ? 0xff2b2119 : 0xff1e1712);
             if (on) g.fill(x, y, x + 2, y + rowHeight(), GOLD);
@@ -165,7 +174,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
             return true;
         }
         for (int i = 0; i < NAMES.length; i++)
-            if (shown(i) && inside(e.x(), e.y(), sectionX(), rowY(i), SECTION_W, rowHeight())) { select(i); return true; }
+            if (shown(i) && inside(e.x(), e.y(), sectionX(), sectionY(i), SECTION_W, rowHeight())) { select(i); return true; }
         if (inside(e.x(), e.y(), contentX(), contentY(), contentW(width), contentH(height)))
             return panel(section).mouseClicked(local(e), doubleClick);
         return super.mouseClicked(e, doubleClick);
