@@ -43,6 +43,8 @@ public final class HalfDragonClient {
     static Identifier id(String path) { return Identifier.fromNamespaceAndPath("eternia", path); }
     static Identifier texture(String name) { return id("textures/entity/half_dragon/" + name + ".png"); }
 
+    static final ContextKey<Integer> STYLE = new ContextKey<>(id("appearance"));
+    static final ModelLayerLocation ORNAMENTS = new ModelLayerLocation(id("appearance"), "main");
     static final ContextKey<Look> LOOK = new ContextKey<>(id("half_dragon"));
     static final ModelLayerLocation PARTS = new ModelLayerLocation(id("half_dragon"), "main"),
         HORNS = new ModelLayerLocation(id("half_dragon"), "horns"), SCALES = new ModelLayerLocation(id("half_dragon_scales"), "main"), SCALES_SLIM = new ModelLayerLocation(id("half_dragon_scales"), "slim"),
@@ -52,6 +54,7 @@ public final class HalfDragonClient {
 
     @SubscribeEvent static void shapes(EntityRenderersEvent.RegisterLayerDefinitions e) {
         e.registerLayerDefinition(PARTS, HalfDragonModel::createLayer);
+        e.registerLayerDefinition(ORNAMENTS, Ornaments::create);
         e.registerLayerDefinition(HORNS, DragonHorns::createLayer);
         e.registerLayerDefinition(SCALES, () -> LayerDefinition.create(PlayerModel.createMesh(LIFT, false), 64, 64));
         e.registerLayerDefinition(HIDE, () -> hide(false));
@@ -99,6 +102,9 @@ public final class HalfDragonClient {
     @SubscribeEvent static void state(RegisterRenderStateModifiersEvent e) {
         e.registerAvatarEntityModifier(new AvatarRenderStateModifier() {
             @Override public <T extends Avatar & ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
+                var style = avatar.getExistingDataOrNull(eternia.race.RaceLook.STYLE);
+                if (!state.isSpectator && style != null && (style & 15) != 0)
+                    state.setRenderData(STYLE, style);
                 var look = avatar.getExistingDataOrNull(DragonLook.TYPE);
                 if (look == null || !look.dragon() || state.isSpectator) return;
                 boolean full = look.stage() == DragonLook.FULL;

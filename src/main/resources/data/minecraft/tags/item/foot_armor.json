@@ -74,6 +74,78 @@
    "required": false
   },
   "eternia:hunter_boots",
-  "eternia:bulette_boots"
+  "eternia:bulette_boots",
+  {
+   "id": "eternia_dragonkind:psychic_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:psychic_light_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:psychic_heavy_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:water_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:water_light_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:water_heavy_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:thunder_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:thunder_light_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:thunder_heavy_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:lightning_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:lightning_light_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:lightning_heavy_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:acid_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:acid_light_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:acid_heavy_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:poison_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:poison_light_boots",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:poison_heavy_boots",
+   "required": false
+  }
  ]
 }

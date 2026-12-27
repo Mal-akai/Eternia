@@ -22,7 +22,7 @@ public final class Wind {
     static final double SPREAD = .09, DRIFT = .05, SLOW = .85;
     static final Random RNG = new Random();
 
-    public static void register() { NeoForge.EVENT_BUS.addListener(Wind::join); }
+    public static void register() { NeoForge.EVENT_BUS.addListener(Wind::join); NeoForge.EVENT_BUS.addListener(LocalHeat::glide); }
 
     public static boolean strong(ServerLevel l) {
         return l.dimension() == Level.OVERWORLD && (l.isThundering() || l.isRaining() && Disasters.climate(l) == Disasters.Climate.DELUGE);

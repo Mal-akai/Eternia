@@ -104,8 +104,9 @@ public final class Codex extends Screen implements CharacterPanel.Host {
         stars(g);
         g.text(font, "E T E R N I A   ·   C O D E X", MARGIN + 8, MARGIN + 8, GOLD, true);
         g.text(font, VERSION, width - MARGIN - 6 - font.width(VERSION), height - MARGIN - 11, 0xff5e5143, false);
-        String sub = HINTS[section];
-        g.text(font, sub, width - MARGIN - 8 - font.width(sub), MARGIN + 8, MUTED, false);
+        String sub = "✦ Appearance";
+        if (width > 450) g.text(font, HINTS[section], MARGIN + 170, MARGIN + 8, MUTED, false);
+        g.text(font, sub, width - MARGIN - 8 - font.width(sub), MARGIN + 8, GOLD, false);
         g.horizontalLine(MARGIN + 4, width - MARGIN - 5, MARGIN + HEADER - 4, 0xff3d3424);
         // Sections.
         if (!shown(section)) section = SOUL;
@@ -154,6 +155,10 @@ public final class Codex extends Screen implements CharacterPanel.Host {
 
     @Override public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
         if (motion.closing()) return true;
+        if (inside(e.x(), e.y(), width - MARGIN - 92, MARGIN, 92, HEADER - 4)) {
+            Minecraft.getInstance().gui.setScreen(new AppearancePanel(this));
+            return true;
+        }
         for (int i = 0; i < NAMES.length; i++)
             if (shown(i) && inside(e.x(), e.y(), sectionX(), sectionY(i), SECTION_W, SECTION_H)) { select(i); return true; }
         if (inside(e.x(), e.y(), contentX(), contentY(), contentW(width), contentH(height)))
@@ -169,6 +174,9 @@ public final class Codex extends Screen implements CharacterPanel.Host {
         return panel(section).mouseScrolled(x - contentX(), y - contentY(), sx, sy);
     }
 
+    @Override public boolean charTyped(net.minecraft.client.input.CharacterEvent e) {
+        return panel(section).charTyped(e) || super.charTyped(e);
+    }
     @Override public boolean keyPressed(KeyEvent e) {
         if (panel(section).keyPressed(e)) return true;
         return super.keyPressed(e);

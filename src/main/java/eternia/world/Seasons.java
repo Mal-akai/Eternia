@@ -184,6 +184,8 @@ public final class Seasons {
         if (Disasters.column(l, st, top, ground, open)) return;
         // Cold only because of an ice skill: SkillWeather does the work there, because it puts everything back.
         if (cold && t - Influences.skillHeat(l, top) >= FREEZE) return;
+        if (cold && LocalHeat.heatedPath(l, ground)) cold = false;
+        if (cold && (under.is(Blocks.WATER) || under.is(Blocks.ICE)) && LocalHeat.vent(l, ground)) cold = false;
         // Snow piles up while it snows, deeper in harder cold; melts back in warmth.
         if (at.is(Blocks.SNOW)) {
             int layers = at.getValue(SnowLayerBlock.LAYERS);

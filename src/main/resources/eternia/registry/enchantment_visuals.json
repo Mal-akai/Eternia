@@ -30,7 +30,7 @@
     "minecraft:luck_of_the_sea": {"theme": "LIGHT", "weight": 40, "held": "TWINKLE", "trail": true},
     "minecraft:lure": {"theme": "WATER", "weight": 35, "held": "DRIPS", "trail": true},
     "minecraft:mending": {"theme": "HEALING", "weight": 20, "held": "MOTES"},
-    "minecraft:unbreaking": {"theme": "EARTH", "weight": 10, "held": "PLATES"},
+    "minecraft:unbreaking": {"theme": "PHYSICAL", "weight": 10, "held": "GLINT"},
     "minecraft:vanishing_curse": {"theme": "DARK", "weight": 45, "held": "SMOKE"},
     "minecraft:binding_curse": {"theme": "DARK", "weight": 45, "held": "SMOKE"},
     "minecraft:protection": {"theme": "PHYSICAL", "weight": 10, "ward": true, "held": "RUNES"},

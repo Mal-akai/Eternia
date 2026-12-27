@@ -15,18 +15,28 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 final class HalfDragonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
     private final HalfDragonModel parts;
     private final PlayerModel scales;
-    private final ModelPart horns;
+    private final ModelPart horns, ornaments;
     private final PlayerModel hide;
 
     HalfDragonLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityModelSet models, boolean slim) {
         super(parent);
         parts = new HalfDragonModel(models.bakeLayer(HalfDragonClient.PARTS));
         hide = HalfDragonClient.scaleModel(models.bakeLayer(slim ? HalfDragonClient.HIDE_SLIM : HalfDragonClient.HIDE), slim);
+        ornaments = models.bakeLayer(HalfDragonClient.ORNAMENTS);
         horns = models.bakeLayer(HalfDragonClient.HORNS);
         scales = HalfDragonClient.scaleModel(models.bakeLayer(slim ? HalfDragonClient.SCALES_SLIM : HalfDragonClient.SCALES), slim);
     }
 
     @Override public void submit(PoseStack pose, SubmitNodeCollector out, int light, AvatarRenderState state, float yRot, float xRot) {
+        Integer style = state.getRenderData(HalfDragonClient.STYLE);
+        if (style != null && !state.isInvisible && state.headItem.isEmpty() && state.wornHeadType == null) {
+            pose.pushPose();
+            getParentModel().head.translateAndRotate(pose);
+            for (int bit : new int[]{1,2,4,8}) if ((style & bit) != 0)
+                out.submitModelPart(ornaments.getChild("style"+bit), pose, RenderTypes.entityCutoutCull(Ornaments.SHEET),
+                    light, LivingEntityRenderer.getOverlayCoords(state,0), null, -1, state.outlineColor);
+            pose.popPose();
+        }
         var look = state.getRenderData(HalfDragonClient.LOOK);
         if (look == null || state.isInvisible) return;
         int overlay = LivingEntityRenderer.getOverlayCoords(state, 0);

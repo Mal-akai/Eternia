@@ -164,7 +164,7 @@ public final class Builds {
         });
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Builds::incoming);
         NeoForge.EVENT_BUS.addListener(Builds::dealt);
-        NeoForge.EVENT_BUS.addListener((LivingHealEvent e) -> { if (now != null && !e.getEntity().level().isClientSide()) e.setAmount((float) (e.getAmount() * now.power)); });
+        NeoForge.EVENT_BUS.addListener((LivingHealEvent e) -> { if (now != null && !e.getEntity().level().isClientSide()) e.setAmount((float) (e.getAmount() * now.output())); });
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) second(p); });
     }
 
@@ -173,7 +173,11 @@ public final class Builds {
     // ---- casting ----
 
     /** The ability skill being used right now, and how hard it hits. {@code slow}: it recharges at half speed. */
-    record Cast(ServerPlayer caster, Rules rules, double power, int spends, Energy tank, Place why, boolean slow) {}
+    record Cast(ServerPlayer caster, Rules rules, double power, int spends, Energy tank, Place why, boolean slow) {
+        // Boost immediate damage and healing only. Fade the bonus as charge pays for the cast,
+        // preserving the full battery peak and the original duration of control effects.
+        double output() { return power * (1 + .15 * (SPEND - spends) / SPEND); }
+    }
     private static Cast now;
 
     /** Weighs the place and the battery before a skill of the player's own ability; null for any other skill. */
@@ -247,7 +251,7 @@ public final class Builds {
         var victim = e.getEntity();
         if (victim.level().isClientSide()) return;
         if (now != null && e.getSource().getEntity() == now.caster && victim != now.caster) {
-            double f = now.power;
+            double f = now.output();
             for (var foe : now.rules.against()) if (foe.is(now.caster, victim)) { f *= WEAK; break; }
             e.setAmount((float) (e.getAmount() * f));
         }

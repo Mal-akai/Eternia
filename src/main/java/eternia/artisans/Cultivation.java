@@ -148,17 +148,38 @@ final class Cultivation {
         if(!Energy.survival(p)||!payStamina(d,cost))return;
         long now=Meditation.clock(p);
         if(now>=d.getLongOr("nextWorkout",0L)){
+            int before = freeRanks(d);
             d.putInt("naturalPP",Math.min(POINT_CAP,natural(d)+workoutGain(d)));
-            eternia.progress.Progress.earned(p,workoutGain(d),naturalFree(d)+fusedFree(d));
+            notifyRank(p,d,before);
             d.putLong("nextWorkout",now+100);
         }
         d.putLong("lastExertion",now);Meditation.get(p).setDirty();
+    }
+    static void notifyRank(ServerPlayer p, CompoundTag d, int before) {
+        if (PlayerPoints.systemus(p) && freeRanks(d) > before) p.sendOverlayMessage(net.minecraft.network.chat.Component.literal(
+            "Physical rank ready • " + freeRanks(d) + " available in Character").withColor(0xff9fe3a8));
+    }
+    // Called once per second of actual travel. Rest and relogging never count.
+    static void sprint(ServerPlayer p, CompoundTag d) {
+        if (!payStamina(d,2)) { p.setSprinting(false); return; }
+        d.putLong("lastExertion", Meditation.clock(p));
+        if (PlayerPoints.systemus(p) && !Tao.sealed(d) && natural(d) < POINT_CAP) {
+            int seconds = d.getIntOr("sprintSeconds",0) + 1;
+            if (seconds >= 300) {
+                int before = freeRanks(d);
+                d.putInt("naturalPP",natural(d)+1);
+                notifyRank(p,d,before);
+                seconds = 0;
+            }
+            d.putInt("sprintSeconds",seconds);
+        }
+        Meditation.get(p).setDirty();
     }
     static void tick(ServerPlayer p,CompoundTag d){
         var before=positions.put(p,p.position());
         double travel=before==null?0:p.position().subtract(before).horizontalDistanceSqr();
         boolean mobile=p.isSprinting()&&p.onGround()&&!p.isPassenger()&&travel>0.16&&travel<100;
-        if(mobile){if(stamina(d)>=2)train(p,d,2);else p.setSprinting(false);}
+        if(mobile)sprint(p,d);
         else if(Meditation.clock(p)-d.getLongOr("lastExertion",0L)>=40&&p.getFoodData().getFoodLevel()>0)
             d.putInt("stamina",Math.min(staminaMax(d),stamina(d)+3));
         // Systemus-assisted Mana refills slowly on its own (Monarch workers refine their own share below).

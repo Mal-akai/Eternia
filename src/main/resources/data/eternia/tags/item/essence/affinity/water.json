@@ -16,6 +16,18 @@
     "minecraft:nautilus_shell",
     "minecraft:prismarine_shard",
     "minecraft:water_bucket",
-    "eternia:water_mote"
+    "eternia:water_mote",
+    "eternia_dragonkind:water_helmet",
+    "eternia_dragonkind:water_chestplate",
+    "eternia_dragonkind:water_leggings",
+    "eternia_dragonkind:water_boots",
+    "eternia_dragonkind:water_light_helmet",
+    "eternia_dragonkind:water_light_chestplate",
+    "eternia_dragonkind:water_light_leggings",
+    "eternia_dragonkind:water_light_boots",
+    "eternia_dragonkind:water_heavy_helmet",
+    "eternia_dragonkind:water_heavy_chestplate",
+    "eternia_dragonkind:water_heavy_leggings",
+    "eternia_dragonkind:water_heavy_boots"
   ]
 }

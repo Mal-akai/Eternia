@@ -25,7 +25,7 @@ public final class Shields {
     private Shields() {}
 
     /** Blocks like the ordinary shield: everything from the front except what the game says goes through shields. */
-    public static Item.Properties ordinary(Item.Properties p) { return blocks(p, .25f, 1, false); }
+    public static Item.Properties ordinary(Item.Properties p) { return blocks(p, 0, 1, false); }
 
     /** Up at once, never knocked aside by an axe, and stops magic too. */
     public static Item.Properties divine(Item.Properties p) { return blocks(p, 0, 0, true); }

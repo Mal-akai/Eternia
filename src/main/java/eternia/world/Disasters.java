@@ -207,7 +207,7 @@ public final class Disasters {
         q.center = center; q.magnitude = Math.max(1, Math.min(5, magnitude));
         q.ticks = 100 + q.magnitude * 60; q.foreshock = q.magnitude >= 3 ? 100 : 0;
         QUAKES.add(q);
-        if (q.foreshock > 0) for (ServerPlayer p : near(l, center, q.magnitude * 48))
+        if (q.foreshock > 0) for (ServerPlayer p : near(l, center, q.magnitude * 72))
             p.sendSystemMessage(Component.literal("The ground hums. Animals go quiet. Get to open ground.").withColor(0xd0b080));
     }
 
@@ -220,7 +220,7 @@ public final class Disasters {
     static void quakeTick(ServerLevel l) {
         for (Iterator<QuakeEvent> it = QUAKES.iterator(); it.hasNext(); ) {
             QuakeEvent q = it.next();
-            double radius = q.magnitude * 48;
+            double radius = q.magnitude * 72;
             if (q.foreshock > 0) {
                 q.foreshock--;
                 if (q.foreshock % 20 == 0) for (ServerPlayer p : near(l, q.center, radius)) PacketDistributor.sendToPlayer(p, new Quake(.15f, 25));
@@ -259,19 +259,22 @@ public final class Disasters {
     /** A strong quake tears a crack along the fault, through natural ground only. */
     static void fissure(ServerLevel l, BlockPos center, int magnitude) {
         double a = RNG.nextDouble() * Math.PI;
-        int length = 8 + magnitude * 5, depth = 2 + magnitude;
+        int length = 16 + magnitude * 12, depth = 3 + magnitude * 2;
         for (int i = -length / 2; i <= length / 2; i++) {
             int x = center.getX() + (int) Math.round(Math.cos(a) * i), z = center.getZ() + (int) Math.round(Math.sin(a) * i);
+            if (!l.isLoaded(new BlockPos(x, center.getY(), z))) continue;
             BlockPos surface = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).below();
             if (!l.isLoaded(surface) || !Seasons.natural(l, surface)) continue;
             int d = depth - Math.abs(i) * depth / (length / 2 + 1);
+            int cut = 0;
             for (int y = 0; y < d; y++) {
                 BlockPos q = surface.below(y);
                 BlockState s = l.getBlockState(q);
-                if (s.is(Blocks.BEDROCK) || s.hasBlockEntity() || s.getFluidState().isSource()) break;
+                if (!terrain(s)) break;
+                cut++;
                 l.setBlockAndUpdate(q, Blocks.AIR.defaultBlockState());
             }
-            if (magnitude >= 5 && d > 3) l.setBlockAndUpdate(surface.below(d), Blocks.MAGMA_BLOCK.defaultBlockState());
+            if (magnitude >= 5 && d > 3 && cut == d && terrain(l.getBlockState(surface.below(d)))) l.setBlockAndUpdate(surface.below(d), Blocks.MAGMA_BLOCK.defaultBlockState());
             l.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, x + .5, surface.getY() + .5, z + .5, 3, .3, .3, .3, .01);
         }
     }
@@ -309,9 +312,18 @@ public final class Disasters {
         return n[(int) Math.floorMod(Math.round(a / 45), 8)];
     }
 
+    static boolean terrain(BlockState s) {
+        return !s.hasBlockEntity() && s.getFluidState().isEmpty() && !s.is(Seasons.BUILT)
+            && (s.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || s.is(net.minecraft.tags.BlockTags.SUBSTRATE_OVERWORLD)
+                || s.is(net.minecraft.tags.BlockTags.SAND) || s.is(net.minecraft.tags.BlockTags.TERRACOTTA) || s.is(Blocks.SANDSTONE) || s.is(Blocks.RED_SANDSTONE)
+                || s.is(Blocks.CLAY) || s.is(Blocks.BASALT) || s.is(Blocks.BLACKSTONE) || s.is(Blocks.MAGMA_BLOCK) || s.is(Blocks.GRAVEL) || s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.SNOW)
+                || s.is(Blocks.CALCITE) || s.is(Blocks.TUFF) || s.is(Blocks.PACKED_ICE));
+    }
+
     static void volcanoTick(ServerLevel l) {
         for (Iterator<Volcano> it = VOLCANOES.iterator(); it.hasNext(); ) {
             Volcano v = it.next();
+            if (!l.isLoaded(v.summit)) continue;
             v.ticks++;
             Vec3 s = Vec3.atCenterOf(v.summit);
             if (v.ticks % 5 == 0) l.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, s.x, s.y + 1, s.z, 4, 1.5, .5, 1.5, .02);
@@ -324,30 +336,35 @@ public final class Disasters {
                 for (ServerPlayer p : near(l, v.summit, 240)) p.sendSystemMessage(Component.literal("The volcano erupts!").withColor(0xff5020));
                 l.playSound(null, v.summit, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.AMBIENT, 6f, .5f);
                 // A lava crater at the summit; the flow runs down the slope on its own.
-                for (BlockPos q : BlockPos.betweenClosed(v.summit.offset(-1, -1, -1), v.summit.offset(1, -1, 1))) {
-                    if (l.getBlockState(q).hasBlockEntity()) continue;
+                for (BlockPos q : BlockPos.betweenClosed(v.summit.offset(-4, -1, -4), v.summit.offset(4, -1, 4))) {
+                    if (q.distSqr(v.summit.below()) > 16 || !l.isLoaded(q) || !Seasons.natural(l,q)) continue;
+                    var rock = l.getBlockState(q);
+                    if (!rock.isAir() && !terrain(rock)) continue;
                     l.setBlockAndUpdate(q, Blocks.LAVA.defaultBlockState()); v.lava.add(q.immutable());
                 }
             }
             if (v.ticks < ERUPT) {
                 if (v.ticks % 2 == 0) l.sendParticles(ParticleTypes.LAVA, s.x, s.y + 1, s.z, 6, 1, 1.5, 1, .2);
                 if (v.ticks % 3 == 0) l.sendParticles(ParticleTypes.LARGE_SMOKE, s.x, s.y + 4, s.z, 8, 3, 3, 3, .05);
-                if (v.ticks % 15 == 0) bomb(l, v.summit);
-                for (ServerPlayer p : near(l, v.summit, 90)) if (v.ticks % 10 == 0) l.sendParticles(ParticleTypes.ASH, p.getX(), p.getY() + 3, p.getZ(), 30, 8, 4, 8, .01);
+                if (v.ticks % 10 == 0) bomb(l, v.summit);
+                for (ServerPlayer p : near(l, v.summit, 160)) if (v.ticks % 10 == 0) l.sendParticles(ParticleTypes.ASH, p.getX(), p.getY() + 3, p.getZ(), 30, 8, 4, 8, .01);
                 continue;
             }
             // It falls quiet: the crater crusts over into rock and the flows cool.
             for (BlockPos q : v.lava) if (l.getBlockState(q).is(Blocks.LAVA)) l.setBlockAndUpdate(q, RNG.nextBoolean() ? Blocks.OBSIDIAN.defaultBlockState() : Blocks.MAGMA_BLOCK.defaultBlockState());
             for (BlockPos q : BlockPos.betweenClosed(v.summit.offset(-12, -14, -12), v.summit.offset(12, 2, 12)))
-                if (l.getBlockState(q).is(Blocks.LAVA)) l.setBlockAndUpdate(q, Blocks.BASALT.defaultBlockState());
+                if (l.isLoaded(q) && l.getBlockState(q).is(Blocks.LAVA)) l.setBlockAndUpdate(q, Blocks.BASALT.defaultBlockState());
             it.remove();
         }
     }
 
     /** A volcanic bomb: a glowing arc, then an impact on natural ground only (never on anything built). */
     static void bomb(ServerLevel l, BlockPos summit) {
-        double a = RNG.nextDouble() * Math.PI * 2, r = 6 + RNG.nextDouble() * 34;
-        BlockPos land = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, summit.offset((int) (Math.cos(a) * r), 0, (int) (Math.sin(a) * r)));
+        double a = RNG.nextDouble() * Math.PI * 2, r = 10 + RNG.nextDouble() * 70;
+        BlockPos column = summit.offset((int) (Math.cos(a) * r), 0, (int) (Math.sin(a) * r));
+        if (!l.isLoaded(column)) return;
+        BlockPos land = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column);
+        if (!terrain(l.getBlockState(land.below())) || !Seasons.natural(l,land.below())) return;
         Vec3 from = Vec3.atCenterOf(summit).add(0, 2, 0), to = Vec3.atCenterOf(land);
         for (int i = 0; i <= 12; i++) {
             double t = i / 12.0;
@@ -358,7 +375,7 @@ public final class Disasters {
         l.playSound(null, land, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.AMBIENT, 1.2f, .8f);
         for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(land).inflate(2.5)))
             { e.hurtServer(l, l.damageSources().hotFloor(), 6f); e.igniteForSeconds(4); }
-        if (Seasons.natural(l, land.below())) l.setBlockAndUpdate(land.below(), RNG.nextInt(3) == 0 ? Blocks.MAGMA_BLOCK.defaultBlockState() : Blocks.BLACKSTONE.defaultBlockState());
+        l.setBlockAndUpdate(land.below(), RNG.nextInt(3) == 0 ? Blocks.MAGMA_BLOCK.defaultBlockState() : Blocks.BLACKSTONE.defaultBlockState());
     }
 
     // ---- scheduler ---------------------------------------------------------------------------------------------
@@ -461,6 +478,9 @@ public final class Disasters {
         Influences.remove(l, "test:frost");
         float after = Seasons.temperature(l, p.blockPosition());
         b.append(String.format("; influence %.2f -> %.2f (wet %.2f, 200 blocks away %.2f) -> %.2f", before, during, wet, far, after));
+        // Quakes and volcanic bombs only touch natural ground, and that has to include grass.
+        b.append("; natural ground ").append(terrain(Blocks.GRASS_BLOCK.defaultBlockState()) && terrain(Blocks.SAND.defaultBlockState()) && terrain(Blocks.STONE.defaultBlockState())
+            && !terrain(Blocks.OAK_PLANKS.defaultBlockState()) && !terrain(Blocks.CHEST.defaultBlockState()) && !terrain(Blocks.WATER.defaultBlockState()) ? "OK" : "WRONG");
         return b.toString();
     }
 }
