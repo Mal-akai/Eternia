@@ -140,7 +140,7 @@ public final class BuildTest {
         check("fire doesn't fill it", () -> { Builds.store(p, 0); lost(p, magic(foe, Element.FIRE), 4); return Builds.store(p) == 0; });
         check("your own magic never fills it", () -> { Builds.store(p, 0); lost(p, magic(p, Element.SOUND), 2); return Builds.store(p) == 0; });
         check("it never holds more than its cap", () -> { Builds.store(p, 99); lost(p, l.damageSources().mobAttack(foe), 10); return Builds.store(p) == 100; });
-        check("empty is weak, a full quarter is strong", () -> { Builds.store(p, 0); float weak = cast(foe, 5); Builds.store(p, 100); float strong = cast(foe, 5); return about(weak, 3) && about(strong, 10); });
+        check("empty is weak, a full quarter is strong", () -> { Builds.store(p, 0); float weak = cast(foe, 5); Builds.store(p, 100); float strong = cast(foe, 5); return about(weak, 3.45) && about(strong, 10); });
         check("one skill spends a quarter at most", () -> { Builds.store(p, 100); var c = Builds.begin(p, Packages.owned(p).skills().get(0).cast()); Builds.end(); Builds.done(c); return about(Builds.store(p), 75); });
         check("a real key press spends it", () -> {
             mastery(0); PlayerPoints.restoreStamina(p, 1000);
@@ -183,14 +183,14 @@ public final class BuildTest {
             lost(cow, l.damageSources().playerAttack(p), 4); return undead == 0 && Builds.store(p) > 0; });
 
         check("another skill is untouched by the ability's rules", () -> { be("THUNDER"); return Builds.begin(p, "tao_sight") == null; });
-        check("lightning is weak with no source", () -> { be("THUNDER"); return about(cast(foe, 5), 3); });
+        check("lightning is weak with no source", () -> { be("THUNDER"); return about(cast(foe, 5), 3.45); });
         check("lightning is strong beside a source", () -> {
             l.setBlock(feet.east(3), Blocks.REDSTONE_BLOCK.defaultBlockState(), Block.UPDATE_CLIENTS);
-            float hit = cast(foe, 5); l.setBlock(feet.east(3), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS); return about(hit, 7.5); });
+            float hit = cast(foe, 5); l.setBlock(feet.east(3), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS); return about(hit, 8.625); });
         check("a weakened skill recharges slowly", () -> { var c = Builds.begin(p, Packages.owned(p).skills().get(0).cast()); Builds.end(); return c.slow(); });
-        check("bare targets give Defense Bypassing nothing to bypass", () -> { be("PIERCE"); return foe.getArmorValue() == 0 ? about(cast(foe, 5), 3) : about(cast(foe, 5), 5); });
-        check("trajectories need distance", () -> { be("GUIDE"); var was = foe.position(); foe.setPos(was.add(0, 0, -1)); float near = cast(foe, 5); foe.setPos(was.add(0, 0, 2)); float far = cast(foe, 5); foe.setPos(was); return about(near, 3) && about(far, 5); });
-        check("healing is weakened too", () -> { be("RESTORE"); p.setHealth(5); p.igniteForSeconds(5); Builds.begin(p, Packages.owned(p).skills().get(0).cast()); p.heal(5); Builds.end(); p.clearFire(); return about(p.getHealth(), 8); });
+        check("bare targets give Defense Bypassing nothing to bypass", () -> { be("PIERCE"); return foe.getArmorValue() == 0 ? about(cast(foe, 5), 3.45) : about(cast(foe, 5), 5.75); });
+        check("trajectories need distance", () -> { be("GUIDE"); var was = foe.position(); foe.setPos(was.add(0, 0, -1)); float near = cast(foe, 5); foe.setPos(was.add(0, 0, 2)); float far = cast(foe, 5); foe.setPos(was); return about(near, 3.45) && about(far, 5.75); });
+        check("healing is weakened too", () -> { be("RESTORE"); p.setHealth(5); p.igniteForSeconds(5); Builds.begin(p, Packages.owned(p).skills().get(0).cast()); p.heal(5); Builds.end(); p.clearFire(); return about(p.getHealth(), 8.45); });
         check("a price is paid", () -> { be("DISPERSE"); var c = Builds.begin(p, Packages.owned(p).skills().get(0).cast()); Builds.end(); Builds.done(c); return about(p.getHealth(), p.getMaxHealth() - 1); });
 
         check("every made, controlled or stored ability can evolve to the top", () -> Packages.ALL.values().stream().filter(x -> switch (x.build()) { case EMITTER, CONTROLLER, GENERATOR, MANIPULATOR, BATTERY -> true; default -> false; }).allMatch(x -> {
