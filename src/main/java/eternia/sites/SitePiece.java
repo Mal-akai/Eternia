@@ -4,13 +4,17 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -103,6 +107,14 @@ public final class SitePiece extends StructurePiece {
         }
     }
 
+    /** What the site spawners make. PROVISIONAL BALANCE: iron armour takes about five or six hits. */
+    enum Foe {
+        GHOUL(36, 8), GARGOYLE(40, 9), DEATH_DOG(32, 8), ETTERCAP(36, 8), PHASE_SPIDER(40, 9);
+        final double health, damage;
+        Foe(double health, double damage) { this.health = health; this.damage = damage; }
+        String id() { return name().toLowerCase(java.util.Locale.ROOT); }
+    }
+
     // ---- the building helper -------------------------------------------------------------------------------
 
     static final class B {
@@ -150,11 +162,22 @@ public final class SitePiece extends StructurePiece {
                 c.setLootTableSeed(seed ^ p.asLong());
             }
         }
-        void spawner(int x, int y, int z, EntityType<?> type) {
+        /** A spawner of site monsters: fewer at a time than Minecraft's, but tougher and harder hitting. Light still stops it. */
+        void spawner(int x, int y, int z, Foe foe) {
             BlockPos p = new BlockPos(x, y, z);
             if (!box.isInside(p)) return;
             l.setBlock(p, Blocks.SPAWNER.defaultBlockState(), 2);
-            if (l.getBlockEntity(p) instanceof SpawnerBlockEntity s) s.setEntityId(type, l.getRandom());
+            if (!(l.getBlockEntity(p) instanceof SpawnerBlockEntity s)) return;
+            var health = new CompoundTag(); health.putString("id", "minecraft:max_health"); health.putDouble("base", foe.health);
+            var damage = new CompoundTag(); damage.putString("id", "minecraft:attack_damage"); damage.putDouble("base", foe.damage);
+            var stats = new ListTag(); stats.add(health); stats.add(damage);
+            var mob = new CompoundTag(); mob.putString("id", "eternia:" + foe.id()); mob.put("attributes", stats); mob.putFloat("Health", (float) foe.health);
+            var dark = new CompoundTag(); dark.putInt("min_inclusive", 0); dark.putInt("max_inclusive", 7);
+            var rules = new CompoundTag(); rules.put("block_light_limit", dark); rules.put("sky_light_limit", dark.copy());
+            var data = new CompoundTag(); data.put("entity", mob); data.put("custom_spawn_rules", rules);
+            var tag = new CompoundTag(); tag.put("SpawnData", data);
+            tag.putShort("SpawnCount", (short) 2); tag.putShort("MaxNearbyEntities", (short) 4); tag.putShort("Delay", (short) 20);
+            s.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, l.registryAccess(), tag));
         }
         void dartTrap(int x, int y, int z, Direction facing) {
             BlockPos p = new BlockPos(x, y, z);
@@ -163,7 +186,9 @@ public final class SitePiece extends StructurePiece {
             if (l.getBlockEntity(p) instanceof DispenserBlockEntity d) d.setItem(0, new ItemStack(Items.ARROW, 9));
         }
         /** Places a creature once, from the chunk that holds the spot. Site creatures stay put and never despawn. */
-        void creature(String id, int x, int y, int z) {
+        void creature(String id, int x, int y, int z) { creature(id, x, y, z, 0, 0, null); }
+        /** The same, with its own health and damage (0 keeps the species' own) and a name. */
+        void creature(String id, int x, int y, int z, double health, double damage, String name) {
             BlockPos p = new BlockPos(x, y, z);
             if (!box.isInside(p)) return;
             EntityType<?> type = beast(id);
@@ -171,7 +196,12 @@ public final class SitePiece extends StructurePiece {
             var e = type.create(l.getLevel(), EntitySpawnReason.STRUCTURE);
             if (e == null) return;
             e.snapTo(x + .5, y, z + .5, (float) (n(x, y, z) * 360), 0);
-            if (e instanceof Mob m) m.setPersistenceRequired();
+            if (e instanceof Mob m) {
+                m.setPersistenceRequired();
+                if (health > 0) { m.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health); m.setHealth((float) health); }
+                if (damage > 0) m.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(damage);
+                if (name != null) { m.setCustomName(Component.literal(name)); m.getPersistentData().putInt("eternia_awakened", -1); }   // keeps its name
+            }
             l.addFreshEntityWithPassengers(e);
         }
         static EntityType<?> beast(String id) {
@@ -251,12 +281,12 @@ public final class SitePiece extends StructurePiece {
         rooms.add(new int[]{ox - 6, L + 1, oz + 34, ox + 6, L + 6, oz + 45});           // the vault
         for (int[] r : rooms) b.stoneBox(r[0] - 1, r[1] - 1, r[2] - 1, r[3] + 1, r[4] + 1, r[5] + 1);
         for (int[] r : rooms) b.air(r[0], r[1], r[2], r[3], r[4], r[5]);
-        // Stairs down from the mausoleum floor.
+        // Stairs down from the mausoleum floor. A stair faces its tall side, which is the way back up (north).
         for (int i = 0; i <= 11; i++) {
             int y = oy - i, z = oz - 2 + i;
             b.stoneBox(ox - 2, y - 1, z, ox + 2, y + 4, z);
             b.air(ox - 1, y, z, ox + 1, y + 3, z);
-            for (int x = ox - 1; x <= ox + 1; x++) b.set(x, y, z, Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.SOUTH));
+            for (int x = ox - 1; x <= ox + 1; x++) b.set(x, y, z, Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.NORTH));
         }
         b.air(ox - 1, oy + 1, oz - 2, ox + 1, oy + 1, oz + 3);
         // Burial chambers: sarcophagi with grave goods, two of them still restless.
@@ -265,15 +295,16 @@ public final class SitePiece extends StructurePiece {
             int x = side < 0 ? ox - 6 : ox + 6;
             b.fill(x - 1, L + 1, cz - 1, x + 1, L + 1, cz + 1, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
             b.chest(x, L + 2, cz, side < 0 ? Direction.EAST : Direction.WEST, "crypt");
-            if (c++ % 2 == 0) b.spawner(x, L + 1, cz + 2, b.rng.nextBoolean() ? EntityTypes.ZOMBIE : EntityTypes.SKELETON);
+            if (c++ % 2 == 0) b.spawner(x, L + 1, cz + 2, b.rng.nextBoolean() ? Foe.GHOUL : Foe.DEATH_DOG);
             b.set(x - 2, L + 1, cz - 2, Blocks.SOUL_LANTERN.defaultBlockState());
         }
         // The vault at the end, its keeper's hoard and its guards.
         b.fill(ox - 2, L + 1, oz + 42, ox + 2, L + 1, oz + 44, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
         b.chest(ox - 1, L + 2, oz + 43, Direction.NORTH, "crypt_vault");
         b.chest(ox + 1, L + 2, oz + 43, Direction.NORTH, "crypt_vault");
-        b.spawner(ox - 4, L + 1, oz + 38, EntityTypes.SKELETON);
-        b.spawner(ox + 4, L + 1, oz + 38, EntityTypes.ZOMBIE);
+        b.spawner(ox - 4, L + 1, oz + 38, Foe.GARGOYLE);
+        b.spawner(ox + 4, L + 1, oz + 38, Foe.GHOUL);
+        b.creature("ghoul", ox, L + 1, oz + 40, 160, 14, "The Crypt Keeper");
         for (int i = 0; i < 14; i++) b.set(ox - 5 + b.rng.nextInt(11), L + 5 + b.rng.nextInt(2), oz + 35 + b.rng.nextInt(10), Blocks.COBWEB.defaultBlockState());
         b.set(ox - 5, L + 1, oz + 44, Blocks.SOUL_LANTERN.defaultBlockState()); b.set(ox + 5, L + 1, oz + 44, Blocks.SOUL_LANTERN.defaultBlockState());
     }
@@ -319,7 +350,7 @@ public final class SitePiece extends StructurePiece {
         b.chest(cx - 1, L + 1, cz, Direction.EAST, "labyrinth_vault");
         b.chest(cx + 1, L + 1, cz, Direction.WEST, "labyrinth_vault");
         for (int[] q : new int[][]{{vx0, vz0}, {vx1, vz0}, {vx0, vz1}, {vx1, vz1}}) b.set(q[0], L + 1, q[1], Blocks.LANTERN.defaultBlockState());
-        b.creature("basalt_warden", cx, L + 1, cz + 3);
+        b.creature("basalt_warden", cx, L + 1, cz + 3, 220, 16, null);
         // Dead ends hold lairs and lost packs; plain corridors hide dart traps.
         int spawners = 0, chests = 0, traps = 0;
         for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) {
@@ -327,7 +358,7 @@ public final class SitePiece extends StructurePiece {
             int x0 = ox + i * C + 1, z0 = oz + j * C + 1, links1 = Integer.bitCount(links[i][j]);
             double roll = b.n(i, 7, j);
             if (links1 == 1 && roll < .5 && spawners < 6) {
-                EntityType<?> t = switch (spawners % 4) { case 0 -> EntityTypes.ZOMBIE; case 1 -> EntityTypes.SKELETON; case 2 -> EntityTypes.SPIDER; default -> EntityTypes.CAVE_SPIDER; };
+                Foe t = switch (spawners % 4) { case 0 -> Foe.GHOUL; case 1 -> Foe.PHASE_SPIDER; case 2 -> Foe.DEATH_DOG; default -> Foe.ETTERCAP; };
                 b.spawner(x0 + 1, L + 1, z0 + 1, t); spawners++;
             } else if (links1 == 1 && chests < 6) { b.chest(x0 + 1, L + 1, z0 + 1, Direction.NORTH, "labyrinth"); chests++; }
             else if (links1 == 2 && roll < .2 && traps < 10) {
@@ -371,7 +402,7 @@ public final class SitePiece extends StructurePiece {
         b.chest(ox - 2, oy + 11, oz - 2, Direction.SOUTH, "tower");
         b.chest(ox - 2, oy + 1, oz + 2, Direction.EAST, "tower");
         b.set(ox - 2, oy + 1, oz, eternia.hunt.Hunts.BOARD.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, Direction.EAST));
-        b.spawner(ox - 1, oy + 6, oz, EntityTypes.SKELETON);
+        b.spawner(ox - 1, oy + 6, oz, Foe.GARGOYLE);
         if (b.rng.nextBoolean()) b.set(ox + 1, oy + 1, oz - 1, eternia.rewards.Rewards.FATE_CACHE.get().defaultBlockState());
         b.set(ox, oy + 1, oz, Blocks.COBWEB.defaultBlockState());
     }
@@ -421,9 +452,9 @@ public final class SitePiece extends StructurePiece {
             int y = oy - 1 - i, z = oz + i;
             b.stoneBox(ox - 2, y - 1, z, ox + 2, y + 4, z);
             b.air(ox - 1, y, z, ox + 1, y + 3, z);
-            for (int x = ox - 1; x <= ox + 1; x++) b.set(x, y, z, Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.SOUTH));
+            for (int x = ox - 1; x <= ox + 1; x++) b.set(x, y, z, Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.NORTH));
         }
-        b.air(ox - 1, oy - 1, oz - 1, ox + 1, oy + 2, oz);
+        b.air(ox - 1, oy, oz - 1, ox + 1, oy + 2, oz);   // the floor and the first step stay
         b.stoneBox(ox - 2, L - 1, oz + 10, ox + 2, L + 4, oz + 13);
         b.air(ox - 1, L, oz + 10, ox + 1, L + 3, oz + 13);
         // The lock before the door, and the sealed treasury behind it.
@@ -439,7 +470,7 @@ public final class SitePiece extends StructurePiece {
         b.chest(ox + 1, L + 1, oz + 22, Direction.NORTH, "vault");
         b.chest(ox - 3, L, oz + 19, Direction.EAST, "vault");
         b.chest(ox + 3, L, oz + 19, Direction.WEST, "vault");
-        b.creature("basilisk", ox - 2, L, oz + 17);
-        b.creature("manticore", ox + 2, L, oz + 17);
+        b.creature("basilisk", ox - 2, L, oz + 17, 120, 13, null);
+        b.creature("manticore", ox + 2, L, oz + 17, 120, 13, null);
     }
 }

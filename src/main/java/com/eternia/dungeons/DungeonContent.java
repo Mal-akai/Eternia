@@ -94,8 +94,8 @@ public final class DungeonContent {
                      DungeonTheme visual = DungeonTheme.valueOf(text(o, "base_theme", "CRYPT").toUpperCase(Locale.ROOT));
                      int weight = o.has("weight") ? o.get("weight").getAsInt() : 1;
                      if (weight >= 1 && weight <= 100) {
-                        EntityType<?> boss = entity(text(o, "boss", BuiltInRegistries.ENTITY_TYPE.getKey(visual.boss).toString()));
-                        EntityType<?> minion = entity(text(o, "minion", BuiltInRegistries.ENTITY_TYPE.getKey(visual.minion).toString()));
+                        EntityType<?> boss = entity(text(o, "boss", BuiltInRegistries.ENTITY_TYPE.getKey(visual.boss()).toString()));
+                        EntityType<?> minion = entity(text(o, "minion", BuiltInRegistries.ENTITY_TYPE.getKey(visual.minion()).toString()));
                         Block primary = block(text(o, "primary_block", BuiltInRegistries.BLOCK.getKey(visual.primary).toString()));
                         Block secondary = block(text(o, "secondary_block", BuiltInRegistries.BLOCK.getKey(visual.secondary).toString()));
                         Block base = block(text(o, "base_block", BuiltInRegistries.BLOCK.getKey(primary).toString()));
@@ -212,35 +212,60 @@ public final class DungeonContent {
       return THEMES.size();
    }
 
-   private static void seedDefaultExamples(Path dir) throws IOException {
+   private static final String[] DEFAULT_NAMES = new String[]{"zombie_crypt", "skeleton_ossuary", "spider_nest", "overgrown_grotto"};
+   /** What the default files said before 27 Dec 2026: boss, minion, enemy family. */
+   private static final String[][] FIRST_MOBS = new String[][]{
+      {"minecraft:zombie", "minecraft:husk", "Zombies • Husks"},
+      {"minecraft:skeleton", "minecraft:stray", "Skeletons • Strays"},
+      {"minecraft:spider", "minecraft:cave_spider", "Spiders • Cave Spiders"},
+      {"minecraft:drowned", "minecraft:zombie", "Drowned • Zombies"}
+   };
+
+   static String defaultFile(int i, String boss, String minion, String family) {
+      DungeonTheme base = DungeonTheme.values()[i];
+      return "{\n  \"version\": 1,\n  \"id\": \""
+         + DEFAULT_NAMES[i]
+         + "\",\n  \"title\": \""
+         + base.title
+         + "\",\n  \"base_theme\": \""
+         + base.name()
+         + "\",\n  \"weight\": 10,\n  \"boss\": \""
+         + boss
+         + "\",\n  \"minion\": \""
+         + minion
+         + "\",\n  \"primary_block\": \""
+         + BuiltInRegistries.BLOCK.getKey(base.primary)
+         + "\",\n  \"secondary_block\": \""
+         + BuiltInRegistries.BLOCK.getKey(base.secondary)
+         + "\",\n  \"enemy_family\": \""
+         + family
+         + "\",\n  \"chest_loot_table\": \"\",\n  \"barrel_loot_table\": \"minecraft:chests/abandoned_mineshaft\"\n}\n";
+   }
+
+   static String defaultFile(int i) {
+      DungeonTheme base = DungeonTheme.values()[i];
+      return defaultFile(
+         i, BuiltInRegistries.ENTITY_TYPE.getKey(base.boss()).toString(), BuiltInRegistries.ENTITY_TYPE.getKey(base.minion()).toString(), base.enemyFamily()
+      );
+   }
+
+   /** Writes the default themes into a new world, and updates an older world's defaults if nobody edited them. */
+   static void seedDefaultExamples(Path dir) throws IOException {
+      boolean fresh;
       try (Stream<Path> existing = Files.list(dir)) {
-         if (existing.anyMatch(p -> p.getFileName().toString().endsWith(".json"))) {
-            return;
-         }
+         fresh = existing.noneMatch(p -> p.getFileName().toString().endsWith(".json"));
       }
 
-      String[] names = new String[]{"zombie_crypt", "skeleton_ossuary", "spider_nest", "overgrown_grotto"};
-
-      for (int i = 0; i < names.length; i++) {
-         DungeonTheme base = DungeonTheme.values()[i];
-         String body = "{\n  \"version\": 1,\n  \"id\": \""
-            + names[i]
-            + "\",\n  \"title\": \""
-            + base.title
-            + "\",\n  \"base_theme\": \""
-            + base.name()
-            + "\",\n  \"weight\": 10,\n  \"boss\": \""
-            + BuiltInRegistries.ENTITY_TYPE.getKey(base.boss)
-            + "\",\n  \"minion\": \""
-            + BuiltInRegistries.ENTITY_TYPE.getKey(base.minion)
-            + "\",\n  \"primary_block\": \""
-            + BuiltInRegistries.BLOCK.getKey(base.primary)
-            + "\",\n  \"secondary_block\": \""
-            + BuiltInRegistries.BLOCK.getKey(base.secondary)
-            + "\",\n  \"enemy_family\": \""
-            + base.enemyFamily()
-            + "\",\n  \"chest_loot_table\": \"\",\n  \"barrel_loot_table\": \"minecraft:chests/abandoned_mineshaft\"\n}\n";
-         Files.writeString(dir.resolve(names[i] + ".json"), body, StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
+      for (int i = 0; i < DEFAULT_NAMES.length; i++) {
+         Path file = dir.resolve(DEFAULT_NAMES[i] + ".json");
+         if (fresh) {
+            Files.writeString(file, defaultFile(i), StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
+         } else if (Files.isRegularFile(file) && !Files.isSymbolicLink(file) && Files.size(file) <= 16384L) {
+            String[] old = FIRST_MOBS[i];
+            if (Files.readString(file, StandardCharsets.UTF_8).equals(defaultFile(i, old[0], old[1], old[2]))) {
+               Files.writeString(file, defaultFile(i), StandardCharsets.UTF_8);
+            }
+         }
       }
    }
 
@@ -355,11 +380,11 @@ public final class DungeonContent {
       }
 
       public Mob createBoss(ServerLevel level) {
-         return this.create(level, this.boss, this.visual.boss);
+         return this.create(level, this.boss, this.visual.boss());
       }
 
       public Mob createMinion(ServerLevel level) {
-         return this.create(level, this.minion, this.visual.minion);
+         return this.create(level, this.minion, this.visual.minion());
       }
 
       private Mob create(ServerLevel level, EntityType<?> chosen, EntityType<? extends Mob> fallback) {

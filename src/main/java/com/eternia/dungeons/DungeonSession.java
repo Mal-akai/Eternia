@@ -665,11 +665,11 @@ public final class DungeonSession {
       if (!this.bossSpawned && this.plan != null && this.phase == DungeonSession.Phase.READY) {
          LabyrinthLayout.Cell c = this.plan.boss();
          int f = this.plan.floorCount() - 1;
-         Mob boss = this.contentTheme != null ? this.contentTheme.createBoss(level) : (Mob)this.theme.boss.create(level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+         Mob boss = this.contentTheme != null ? this.contentTheme.createBoss(level) : (Mob)this.theme.boss().create(level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);
          if (boss != null) {
             this.currentBoss = (this.rarity == DungeonRarity.LEGENDARY ? "Labyrinth Overlord" : this.rarity.displayName + " Guardian")
                + " • "
-               + (this.contentTheme == null ? this.theme.boss : this.contentTheme.boss()).getDescription().getString();
+               + (this.contentTheme == null ? this.theme.boss() : this.contentTheme.boss()).getDescription().getString();
             boss.setCustomName(Component.literal(this.currentBoss).withStyle(new ChatFormatting[]{this.rarity.color, ChatFormatting.BOLD}));
             boss.setCustomNameVisible(true);
             boss.setPersistenceRequired();
@@ -796,7 +796,7 @@ public final class DungeonSession {
                         for (int i = 0; i < amount; i++) {
                            Mob mob = this.contentTheme != null
                               ? (r.nextInt(3) == 0 ? this.contentTheme.createMinion(level) : this.contentTheme.createBoss(level))
-                              : (Mob)(r.nextInt(3) == 0 ? this.theme.minion : this.theme.boss).create(level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                              : (Mob)(r.nextInt(3) == 0 ? this.theme.minion() : this.theme.boss()).create(level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                            if (mob != null) {
                               mob.snapTo(
                                  this.originX + c.x() * 21 + 6 + r.nextInt(9),
@@ -1100,7 +1100,7 @@ public final class DungeonSession {
                   int ambushCount = Math.max(1, (int)Math.ceil((3 + this.rarity.ordinal()) * DungeonV2Balance.current().ambushCount()));
 
                   for (int i = 0; i < ambushCount && this.dungeonMobs.size() < 96 && DungeonRuntime.remainingGlobalMobBudget() > 0; i++) {
-                     Mob enemy = this.contentTheme != null ? this.contentTheme.createMinion(level) : (Mob)this.theme.minion.create(level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                     Mob enemy = this.contentTheme != null ? this.contentTheme.createMinion(level) : (Mob)this.theme.minion().create(level,net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                      if (enemy != null) {
                         enemy.snapTo(
                            plate.getX() + (random.nextDouble() * 6.0 - 3.0), plate.getY() + 1, plate.getZ() + (random.nextDouble() * 6.0 - 3.0), 0.0F, 0.0F
@@ -1762,6 +1762,7 @@ public final class DungeonSession {
                      this.contentTheme == null ? DungeonArenaStyle.defaultFor(this.theme) : this.contentTheme.arena()
                   );
                   DungeonRoomLibrary.decorate(level, this.plan, this.theme, this.originX, this.originZ, 128, 12, this.rarity.ordinal());
+                  this.buildStairways(level); // again, so no decoration is left standing on the steps
                   this.generateLoot(level);
                   this.placeRuneObjectives(level);
                }
@@ -1998,44 +1999,28 @@ public final class DungeonSession {
          StairPath.Style pattern = StairPath.choose(this.plan.seed(), f);
          StairPath.Step[] steps = StairPath.steps(pattern);
 
-         for (int step = 0; step < steps.length; step++) {
-            StairPath.Step point = steps[step];
-            int y = top + 1 - step;
-            int dx = step == 0 ? 1 : point.x() - steps[step - 1].x();
-            int dz = step == 0 ? 0 : point.z() - steps[step - 1].z();
+         List<StairPath.Tread> treads = StairPath.treads(steps);
+         BlockState stair = switch (this.theme) {
+            case CRYPT -> Blocks.DEEPSLATE_BRICK_STAIRS.defaultBlockState();
+            case OSSUARY -> Blocks.STONE_BRICK_STAIRS.defaultBlockState();
+            case WEBBED_DEPTHS -> Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState();
+            case LUSH_GROTTO -> Blocks.MOSSY_STONE_BRICK_STAIRS.defaultBlockState();
+         };
 
-            for (int width = -1; width <= 1; width++) {
-               int x = bx + point.x() + (dz != 0 ? width : 0);
-               int z = bz + point.z() + (dx != 0 ? width : 0);
-
-               for (int air = y + 1; air <= y + 4; air++) {
-                  level.setBlock(new BlockPos(x, air, z), Blocks.AIR.defaultBlockState(), 18);
-               }
+         for (StairPath.Tread tread : treads) {
+            for (int air = 1; air <= 4; air++) {
+               level.setBlock(new BlockPos(bx + tread.x(), top + 1 - tread.down() + air, bz + tread.z()), Blocks.AIR.defaultBlockState(), 18);
             }
          }
 
-         for (int step = 0; step < steps.length; step++) {
-            StairPath.Step point = steps[step];
-            int y = top + 1 - step;
-            int dx = step == 0 ? 1 : point.x() - steps[step - 1].x();
-            int dz = step == 0 ? 0 : point.z() - steps[step - 1].z();
-            Direction facing = dx == 1 ? Direction.WEST : (dx == -1 ? Direction.EAST : (dz == 1 ? Direction.NORTH : Direction.SOUTH));
-
-            BlockState stair = switch (this.theme) {
-               case CRYPT -> Blocks.DEEPSLATE_BRICK_STAIRS.defaultBlockState();
-               case OSSUARY -> Blocks.STONE_BRICK_STAIRS.defaultBlockState();
-               case WEBBED_DEPTHS -> Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState();
-               case LUSH_GROTTO -> Blocks.MOSSY_STONE_BRICK_STAIRS.defaultBlockState();
-            };
-
-            for (int width = -1; width <= 1; width++) {
-               int x = bx + point.x() + (dz != 0 ? width : 0);
-               int z = bz + point.z() + (dx != 0 ? width : 0);
-               level.setBlock(new BlockPos(x, y, z), (BlockState)stair.setValue(StairBlock.FACING, facing), 3);
-            }
+         for (StairPath.Tread tread : treads) {
+            // A stair faces its tall side: back the way you came down.
+            Direction facing = tread.dx() == 1 ? Direction.WEST : (tread.dx() == -1 ? Direction.EAST : (tread.dz() == 1 ? Direction.NORTH : Direction.SOUTH));
+            level.setBlock(new BlockPos(bx + tread.x(), top + 1 - tread.down(), bz + tread.z()), (BlockState)stair.setValue(StairBlock.FACING, facing), 3);
          }
 
-         level.setBlock(new BlockPos(bx + 5, top + 3, bz + 10), Blocks.SEA_LANTERN.defaultBlockState(), 3);
+         // In the ceiling above the top step, clear of the way down.
+         level.setBlock(new BlockPos(bx + 5, top + 8, bz + 10), Blocks.SEA_LANTERN.defaultBlockState(), 3);
       }
    }
 
