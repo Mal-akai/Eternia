@@ -64,11 +64,11 @@ final class UpgradeSection implements ShopScreen.Section {
                 waiting = false; frozen = null;
                 ShopScreen.sound(spin.won() ? SoundEvents.PLAYER_LEVELUP : SoundEvents.ANVIL_LAND, spin.won() ? 1 : .7f);
                 if (input().isEmpty()) slot = -1;
-                fit();
+                fit(s);
             }
         }
         if (!waiting && slot >= 0 && input().isEmpty()) slot = -1;
-        if (!waiting) fit();
+        if (!waiting) fit(s);
         refresh(s);
     }
 
@@ -83,9 +83,12 @@ final class UpgradeSection implements ShopScreen.Section {
         return (4 + spin.at()) * (1 - Math.pow(1 - t, 3));
     }
 
-    private void fit() {
+    /** An admin changed a price: list everything again. */
+    void repriced() { listed = ""; }
+
+    private void fit(ShopScreen s) {
         items = Math.clamp(items, 1, Math.max(1, input().getCount()));
-        coins = Math.clamp(coins, UpgradeOdds.minimum(items), UpgradeOdds.maximum(items));
+        coins = Math.clamp(coins, s.odds.minimum(items), s.odds.maximum(items));
     }
 
     /** What can be won: dearer things first come nearest; a search also finds the cheaper ones. */
@@ -105,7 +108,7 @@ final class UpgradeSection implements ShopScreen.Section {
     private static String name(Item item) { return new ItemStack(item).getHoverName().getString(); }
 
     private double chance(ShopScreen s, Item goal) {
-        return goal == null ? 0 : UpgradeOdds.chance(ItemValues.worth(input(), s.values), s.values.getOrDefault(goal, 0.0), items, coins);
+        return goal == null ? 0 : s.odds.chance(ItemValues.worth(input(), s.values), s.values.getOrDefault(goal, 0.0), items, coins);
     }
 
     public boolean scroll(double x, double y, double amount) {
@@ -148,7 +151,7 @@ final class UpgradeSection implements ShopScreen.Section {
             else if (!waiting) s.area(sx, sy, ROW, ROW, () -> {
                 slot = index; from = stack.getItem(); items = stack.getCount(); coins = 1; spin = null; s.notice = "";
                 if (target == from) target = null;
-                top = 0; fit(); refresh(s);
+                top = 0; fit(s); refresh(s);
             });
             if (hover) g.setTooltipForNextFrame(font, stack, mx, my);
         }
@@ -173,10 +176,10 @@ final class UpgradeSection implements ShopScreen.Section {
         if (list.isEmpty()) s.text(g, "Nothing found.", right + 2, listY + 4, rw);
 
         // How many items, how many coins, and the button.
-        int least = UpgradeOdds.minimum(items), by = y + h - 59;
+        int least = s.odds.minimum(items), by = y + h - 59;
         boolean ready = !waiting && !in.isEmpty();
-        stepper(s, g, mx, my, right, by, rw, "Items: " + items, ready && items > 1, ready && items < in.getCount(), n -> { items += n; spin = null; fit(); });
-        stepper(s, g, mx, my, right, by + 19, rw, "Coins: " + coins, ready && coins > least, ready && coins < UpgradeOdds.maximum(items) && coins < s.coins(), n -> { coins += n; spin = null; fit(); });
+        stepper(s, g, mx, my, right, by, rw, "Items: " + items, ready && items > 1, ready && items < in.getCount(), n -> { items += n; spin = null; fit(s); });
+        stepper(s, g, mx, my, right, by + 19, rw, "Coins: " + coins, ready && coins > least, ready && coins < s.odds.maximum(items) && coins < s.coins(), n -> { coins += n; spin = null; fit(s); });
         boolean afford = s.coins() >= coins;
         s.button(g, mx, my, right, by + 39, rw, 20, waiting ? "Spinning..." : !afford ? "Not enough coins" : "Spin for " + coins + (coins == 1 ? " coin" : " coins"),
             ready && target != null && afford && chance > 0, () -> start(s));
@@ -227,7 +230,7 @@ final class UpgradeSection implements ShopScreen.Section {
     void demo(ShopScreen s) {
         var have = carried();
         for (int i = 0; i < 36 && slot < 0; i++) if (ItemValues.worth(have.get(i), s.values) > 0) { slot = i; from = have.get(i).getItem(); items = have.get(i).getCount(); }
-        coins = 5; fit(); refresh(s);
+        coins = 5; fit(s); refresh(s);
         target = list.stream().filter(i -> s.values.get(i) > ItemValues.worth(input(), s.values) * 1.2).findFirst().orElse(null);
     }
 }

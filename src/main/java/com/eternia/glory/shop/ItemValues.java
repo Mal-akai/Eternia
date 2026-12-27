@@ -25,15 +25,21 @@ public final class ItemValues {
     private record Way(Item out, int count, List<List<Item>> needs, double extra) {}
     private static Map<Item, Double> values;
     private static Object pricedFor;
+    private static ShopSettings pricedWith;
+    private static int pricedVersion;
 
-    /** Worked out once, and again whenever the server loads its recipes anew. */
+    /** Worked out once, and again whenever the server loads its recipes anew or an admin changes a price. */
     public static synchronized Map<Item, Double> of(MinecraftServer server) {
         Object recipes = server.getRecipeManager().recipeMap();
-        if (values == null || pricedFor != recipes) { values = price(server); pricedFor = recipes; }
+        var settings = ShopSettings.get(server);
+        if (values == null || pricedFor != recipes || pricedWith != settings || pricedVersion != settings.version()) {
+            values = price(server, settings.prices());
+            pricedFor = recipes; pricedWith = settings; pricedVersion = settings.version();
+        }
         return values;
     }
 
-    private static Map<Item, Double> price(MinecraftServer server) {
+    private static Map<Item, Double> price(MinecraftServer server, Map<String, Double> changed) {
         var out = new IdentityHashMap<Item, Double>();
         var raw = new IdentityHashMap<Item, Boolean>();
         var table = eternia.word.SpecPowers.readPublic("/eternia/registry/glory_values.json").getAsJsonObject("raw");
@@ -44,6 +50,13 @@ public final class ItemValues {
             out.put(item, Double.parseDouble(price));
             raw.put(item, true);
         }
+        // An admin's price replaces the listed or worked-out one, and everything made from that item follows it.
+        changed.forEach((id, price) -> {
+            var key = Identifier.tryParse(id);
+            if (price <= ShopSettings.BANNED || key == null || !BuiltInRegistries.ITEM.containsKey(key)) return;
+            out.put(BuiltInRegistries.ITEM.getValue(key), price);
+            raw.put(BuiltInRegistries.ITEM.getValue(key), true);
+        });
         var ways = new ArrayList<Way>();
         var context = SlotDisplayContext.fromLevel(server.overworld());
         for (var holder : server.getRecipeManager().getRecipes()) {
@@ -64,9 +77,9 @@ public final class ItemValues {
             }
         }
         // Prices only ever go down, so loops such as ingot and block settle by themselves.
-        boolean changed = true;
-        for (int round = 0; changed && round < 64; round++) {
-            changed = false;
+        boolean moved = true;
+        for (int round = 0; moved && round < 64; round++) {
+            moved = false;
             for (var way : ways) {
                 double cost = way.extra();
                 for (var need : way.needs()) {
@@ -75,14 +88,14 @@ public final class ItemValues {
                     cost += best;
                 }
                 cost /= way.count();
-                if (cost < out.getOrDefault(way.out(), Double.POSITIVE_INFINITY) - 1e-6) { out.put(way.out(), cost); changed = true; }
+                if (cost < out.getOrDefault(way.out(), Double.POSITIVE_INFINITY) - 1e-6) { out.put(way.out(), cost); moved = true; }
             }
         }
-        out.keySet().removeIf(ItemValues::barred);
+        out.keySet().removeIf(item -> barred(item) || changed.getOrDefault(BuiltInRegistries.ITEM.getKey(item).toString(), 1.0) <= ShopSettings.BANNED);
         return out;
     }
 
-    private static boolean barred(Item item) {
+    static boolean barred(Item item) {
         return item == Items.AIR || item == GloryMod.GOD_COIN.get();
     }
 

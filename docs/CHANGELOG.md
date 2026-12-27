@@ -19,7 +19,8 @@ Author: Claude. Asked for by GOD/Noxys (26 Dec 2026). How to add a page, and all
 - **As many come out as went in:** 5 iron can become 5 diamonds, never 100.
 - **Odds are low and coins raise them.** One coin covers up to 16 items.
 - **Test:** `upgradeTest` checks the odds; the client launch test checks prices, a loss, a win and refused spins, and spins the wheel on screen.
-- **Provisional:** all prices and odds.
+- **Admins can balance it live:** `/glory odds` and `/glory price`, saved with the world. Pricing an item adds it to the wheel.
+- **Provisional:** the prices.
 
 # Magik, High Magik, Draconic and Demonic Magic
 

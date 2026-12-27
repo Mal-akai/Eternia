@@ -1,6 +1,6 @@
 # The Glory shop
 
-`/glory shop`. Asked for by GOD/Noxys on 26 December 2026. The upgrade idea comes from their description of a mod called Upgrader; the code and art here are our own. **All numbers are provisional.**
+`/glory shop`. Asked for by GOD/Noxys on 26 December 2026. The upgrade idea comes from their description of a mod called Upgrader; the code and art here are our own. GOD/Noxys approved the starting odds; the prices are provisional.
 
 ## Adding a page
 
@@ -26,4 +26,24 @@
 
 ## Prices
 
-`glory_values.json` lists raw materials in cobblestones. Everything else costs the cheapest way to make it from its real recipes, modded recipes included. **An item with neither can't be gambled or won,** which keeps out ores, relics, spawn eggs, potions and God Coins. Dragon scales and monster parts have no price yet, so gear made from them is out until they are added to the list.
+`glory_values.json` lists raw materials in cobblestones. Everything else costs the cheapest way to make it from its real recipes, modded recipes included. **An item with neither can't be gambled or won,** which keeps out ores, relics, spawn eggs, potions and God Coins. Dragon scales and monster parts have no price yet, so gear made from them is out until someone prices them.
+
+## Balancing it as an admin
+
+For operators. Changes apply at once, also for players with the shop open, and are saved with the world.
+
+| Command | What it does |
+|---|---|
+| `/glory odds` | Shows the current odds |
+| `/glory odds start 10` | Chance of a fair swap with the least coins, in percent |
+| `/glory odds percoin 5` | What each extra coin adds, in percent |
+| `/glory odds max 75` | The most coins can raise it to, in percent |
+| `/glory odds itemspercoin 16` | How many items one coin covers, 1 to 64 |
+| `/glory odds reset` | Back to the numbers above |
+| `/glory price <item>` | Shows an item's price |
+| `/glory price <item> set 500` | Sets its price, which also **adds an item to the wheel** |
+| `/glory price <item> ban` | Takes it off the wheel |
+| `/glory price <item> reset` | Back to its normal price |
+| `/glory price list` | Everything admins changed |
+
+For scale: cobblestone 1, iron 64, diamond 1024. **Items made from a priced item get priced too:** pricing a dragon scale also adds its armour. God Coins can never go on the wheel.

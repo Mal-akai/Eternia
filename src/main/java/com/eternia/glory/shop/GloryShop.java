@@ -43,8 +43,18 @@ public final class GloryShop {
 
     public static boolean open(ServerPlayer p) {
         if (!allowed(p)) return false;
-        PacketDistributor.sendToPlayer(p, new ShopOpen(Purse.bank(p), GloryInventory.count(p), ItemValues.of(p.level().getServer()), ""));
+        PacketDistributor.sendToPlayer(p, state(p, true, ItemValues.of(p.level().getServer()), ""));
         return true;
+    }
+
+    private static ShopOpen state(ServerPlayer p, boolean open, Map<Item, Double> values, String notice) {
+        return new ShopOpen(open, ShopSettings.get(p.level().getServer()).odds(), Purse.bank(p), GloryInventory.count(p), values, notice);
+    }
+
+    /** After an admin's change: everyone with the shop open sees the new odds and prices at once. */
+    static void refresh(net.minecraft.server.MinecraftServer server) {
+        var values = ItemValues.of(server);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) PacketDistributor.sendToPlayer(p, state(p, false, values, ""));
     }
 
     private static void act(ServerPlayer p, ShopAct a) {
@@ -52,7 +62,7 @@ public final class GloryShop {
         if (handler == null || !allowed(p)) return;
         String notice = handler.apply(p, a);
         if (!a.action().equals("gifts"))
-            PacketDistributor.sendToPlayer(p, new ShopOpen(Purse.bank(p), GloryInventory.count(p), Map.of(), notice));
+            PacketDistributor.sendToPlayer(p, state(p, false, Map.of(), notice));
     }
 
     // ---- The upgrade wheel ----
@@ -74,12 +84,13 @@ public final class GloryShop {
         var values = ItemValues.of(p.level().getServer());
         var id = Identifier.tryParse(a.target());
         Item target = id == null ? null : BuiltInRegistries.ITEM.getValue(id);
+        var odds = ShopSettings.get(p.level().getServer()).odds();
         double worth = ItemValues.worth(stack, values);
         if (worth <= 0) return "That item can't go on the wheel.";
         if (target == null || !values.containsKey(target) || target == stack.getItem()) return "Pick something else to win.";
-        if (a.coins() < UpgradeOdds.minimum(items)) return "You need at least " + UpgradeOdds.minimum(items) + " God Coins.";
-        int coins = Math.min(a.coins(), UpgradeOdds.maximum(items));
-        double chance = UpgradeOdds.chance(worth, values.get(target), items, coins);
+        if (a.coins() < odds.minimum(items)) return "You need at least " + odds.minimum(items) + " God Coins.";
+        int coins = Math.min(a.coins(), odds.maximum(items));
+        double chance = odds.chance(worth, values.get(target), items, coins);
         if (!Purse.spend(p, coins)) return "Not enough God Coins.";
         String from = items + " " + a.item();
         inventory.removeItem(a.slot(), items);
@@ -104,6 +115,10 @@ public final class GloryShop {
         ledger.register(p.getUUID(), p.getGameProfile().name());
         long bank = ledger.balance(p.getUUID());
         var bad = new java.util.ArrayList<String>();
+        var settings = ShopSettings.get(p.level().getServer());
+        var oldOdds = settings.odds(); var oldPrices = Map.copyOf(settings.prices());
+        settings.odds(UpgradeOdds.DEFAULT);
+        oldPrices.keySet().forEach(id -> settings.price(id, null));
         try {
             var v = ItemValues.of(p.level().getServer());
             java.util.function.ToDoubleFunction<String> price = id -> v.getOrDefault(BuiltInRegistries.ITEM.getValue(Identifier.parse(id)), 0.0);
@@ -125,11 +140,31 @@ public final class GloryShop {
             if (!lost.isEmpty() || inventory.getItem(0).getCount() != 16 || inventory.countItem(net.minecraft.world.item.Items.GOLD_INGOT) != 0 || Purse.bank(p) != 1 || Purse.total(p) != 6) bad.add("loss " + lost);
             String won = upgrade(p, new ShopAct("upgrade", 0, 16, 4, "minecraft:iron_ingot", "minecraft:gold_ingot"), 0);
             if (!won.isEmpty() || inventory.countItem(net.minecraft.world.item.Items.IRON_INGOT) != 0 || inventory.countItem(net.minecraft.world.item.Items.GOLD_INGOT) != 16 || Purse.bank(p) != 0 || Purse.total(p) != 2) bad.add("win " + won);
+            // The admin commands, as the server console would type them.
+            var server = p.level().getServer();
+            java.util.function.Consumer<String> run = line -> server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), line);
+            java.util.function.ToDoubleFunction<String> now = id -> ItemValues.of(server).getOrDefault(BuiltInRegistries.ITEM.getValue(Identifier.parse(id)), 0.0);
+            run.accept("glory odds start 20"); run.accept("glory odds percoin 1.5"); run.accept("glory odds max 50"); run.accept("glory odds itemspercoin 8");
+            if (!settings.odds().equals(new UpgradeOdds(.20, .015, .50, 8))) bad.add("odds " + settings.odds());
+            run.accept("glory price eternia_dragonkind:inferno_scale set 500");
+            if (now.applyAsDouble("eternia_dragonkind:inferno_scale") != 500 || now.applyAsDouble("eternia_dragonkind:inferno_helmet") <= 2000) bad.add("a priced scale does not price its helmet");
+            run.accept("glory price minecraft:diamond ban");
+            if (now.applyAsDouble("minecraft:diamond") != 0 || now.applyAsDouble("minecraft:diamond_sword") <= 0) bad.add("ban");
+            run.accept("glory price eternia_glory:god_coin set 5");
+            if (now.applyAsDouble("eternia_glory:god_coin") != 0) bad.add("god coin priced");
+            if (!ShopSettings.load(settings.save()).prices().equals(settings.prices()) || !ShopSettings.load(settings.save()).odds().equals(settings.odds())) bad.add("settings not saved");
+            server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(net.minecraft.server.permissions.PermissionSet.NO_PERMISSIONS).withSuppressedOutput(), "glory odds start 99");
+            if (settings.odds().base() != .20) bad.add("a player without rights changed the odds");
+            run.accept("glory price minecraft:diamond reset"); run.accept("glory price eternia_dragonkind:inferno_scale reset"); run.accept("glory odds reset");
+            if (now.applyAsDouble("minecraft:diamond") != 1024 || !settings.odds().equals(UpgradeOdds.DEFAULT) || !settings.prices().isEmpty()) bad.add("reset");
             return (bad.isEmpty() ? "glory shop OK: " : "glory shop FAILED " + bad + ": ") + v.size() + " items priced";
         } catch (RuntimeException e) {
             GloryMod.LOGGER.error("glory shop test failed", e);
             return "glory shop FAILED " + e;
         } finally {
+            settings.odds(oldOdds);
+            java.util.List.copyOf(settings.prices().keySet()).forEach(id -> settings.price(id, null));
+            oldPrices.forEach(settings::price);
             GloryInventory.restore(p, saved);
             ledger.set(p.getUUID(), bank);
         }

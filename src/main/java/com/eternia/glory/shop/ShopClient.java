@@ -9,7 +9,7 @@ final class ShopClient {
     static void open(ShopOpen o) {
         var mc = Minecraft.getInstance();
         if (mc.gui.screen() instanceof ShopScreen shop) shop.update(o);
-        else if (!o.values().isEmpty()) mc.gui.setScreen(new ShopScreen(o));
+        else if (o.open()) mc.gui.setScreen(new ShopScreen(o));
     }
 
     static void spin(ShopSpin s) {

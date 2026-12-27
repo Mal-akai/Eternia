@@ -36,6 +36,7 @@ public final class ShopScreen extends Screen {
     final List<Section> sections = List.of(new BankSection(), new AbilitySection(), wheel);
     private final List<Hit> hits = new ArrayList<>();
     final Map<Item, Double> values = new HashMap<>();
+    UpgradeOdds odds = UpgradeOdds.DEFAULT;
     long bank, carried;
     String notice = "";
     private Section open = sections.getFirst();
@@ -46,8 +47,8 @@ public final class ShopScreen extends Screen {
     }
 
     void update(ShopOpen o) {
-        bank = o.bank(); carried = o.carried(); notice = o.notice();
-        if (!o.values().isEmpty()) { values.clear(); values.putAll(o.values()); }
+        odds = o.odds(); bank = o.bank(); carried = o.carried(); notice = o.notice();
+        if (!o.values().isEmpty()) { values.clear(); values.putAll(o.values()); wheel.repriced(); }
     }
 
     long coins() { return bank + carried; }

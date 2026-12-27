@@ -35,6 +35,7 @@ public final class GloryCommands {
          if (p == null) return fail((CommandSourceStack)c.getSource(), "A player must run this command.");
          return com.eternia.glory.shop.GloryShop.open(p) ? 1 : fail((CommandSourceStack)c.getSource(), "Finish character creation to visit the shop.");
       }));
+      com.eternia.glory.shop.ShopAdmin.add(root);
       root.then(Commands.literal("help").executes(c -> help((CommandSourceStack)c.getSource())));
       root.then(
          ((LiteralArgumentBuilder)Commands.literal("list").executes(c -> list((CommandSourceStack)c.getSource(), 1)))
@@ -160,6 +161,7 @@ public final class GloryCommands {
       ok(source, "Challenge: /glory challenge <player> <amount> | accept heads|tails | deny | cancel");
       if (source.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) {
          ok(source, "Admin: /glory add|set|remove <amount> <player>");
+         ok(source, "Upgrade wheel: /glory odds [start|percoin|max <percent> | itemspercoin <n> | reset], /glory price <item> [set <value> | ban | reset], /glory price list");
       }
 
       return 1;
