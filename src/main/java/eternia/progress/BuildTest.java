@@ -141,6 +141,7 @@ public final class BuildTest {
         check("your own magic never fills it", () -> { Builds.store(p, 0); lost(p, magic(p, Element.SOUND), 2); return Builds.store(p) == 0; });
         check("it never holds more than its cap", () -> { Builds.store(p, 99); lost(p, l.damageSources().mobAttack(foe), 10); return Builds.store(p) == 100; });
         check("empty is weak, a full quarter is strong", () -> { Builds.store(p, 0); float weak = cast(foe, 5); Builds.store(p, 100); float strong = cast(foe, 5); return about(weak, 3.45) && about(strong, 10); });
+        check("partial charge tapers the bonus", () -> { Builds.store(p, 10); return about(cast(foe, 5), 6.322); });
         check("one skill spends a quarter at most", () -> { Builds.store(p, 100); var c = Builds.begin(p, Packages.owned(p).skills().get(0).cast()); Builds.end(); Builds.done(c); return about(Builds.store(p), 75); });
         check("a real key press spends it", () -> {
             mastery(0); PlayerPoints.restoreStamina(p, 1000);
