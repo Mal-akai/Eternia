@@ -27,10 +27,11 @@ public final class Abilities {
     private static void add(Ability a) { ALL.put(a.id(), a); }
 
     static {
-        add(new Ability("dash", "Passing Step", "Burst forward a few blocks.", Ability.Fuel.STAMINA, 20, 60, p -> {
+        add(new Ability("dash", "Passing Step", "Burst forward and land safely on your next landing within 10 seconds.", Ability.Fuel.STAMINA, 20, 60, p -> {
             Vec3 look = p.getLookAngle().multiply(1, 0, 1);
             if (look.lengthSqr() < 1e-4) return false;
             look = look.normalize().scale(1.6);
+            Passive.safeStep(p);
             p.setDeltaMovement(look.x, Math.max(0.25, p.getDeltaMovement().y), look.z);
             launch(p);
             sound(p, SoundEvents.ENDER_DRAGON_FLAP, 0.6f, 1.6f);

@@ -148,6 +148,7 @@ public final class DungeonKeyItem extends Item {
       if (!level.isClientSide() && entity instanceof ServerPlayer player && this.read(stack) == null) {
          this.activate(player, stack);
          CompoundTag d = this.read(stack);
+         if (d != null) player.getCooldowns().addCooldown(stack, 12);
          if (d != null && d.getBooleanOr("sealed", false))
             player.sendSystemMessage(Component.literal("This key opens no portal. It pulls toward a sealed vault somewhere in the world.").withStyle(ChatFormatting.LIGHT_PURPLE));
       }
@@ -165,7 +166,7 @@ public final class DungeonKeyItem extends Item {
          return InteractionResult.FAIL;
       } else if (blank) {
          player.sendSystemMessage(
-            Component.literal("KEY AWAKENED • " + rolled.getStringOr("theme_title","") + " • Right-click again to open a portal").withStyle(this.rarity.color), true
+            Component.literal("KEY AWAKENED • " + rolled.getStringOr("theme_title","") + (rolled.getBooleanOr("sealed",false) ? " • Use again to locate the vault" : " • Use again to open a portal")).withStyle(this.rarity.color), true
          );
          return InteractionResult.SUCCESS;
       } else {
@@ -206,11 +207,15 @@ public final class DungeonKeyItem extends Item {
 
    public InteractionResult use(Level level, Player player, InteractionHand hand) {
       ItemStack stack = player.getItemInHand(hand);
+      CompoundTag data = this.read(stack);
+      if (data == null) {
+         // Both sides must enter active use. Only the server rolls on completion.
+         player.startUsingItem(hand);
+         return InteractionResult.CONSUME;
+      }
       if (level.isClientSide()) {
          return InteractionResult.SUCCESS;
       } else if (player instanceof ServerPlayer serverPlayer) {
-         CompoundTag data = this.read(stack);
-         if (data == null) { player.startUsingItem(hand); return InteractionResult.CONSUME; }
          if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND && DungeonKeyShaping.shape(serverPlayer, data, this, stack)) {
             if (this.read(stack) != null && player.getItemInHand(InteractionHand.OFF_HAND).getCount() >= 0) {
                CompoundTag now = this.read(stack);
@@ -227,6 +232,7 @@ public final class DungeonKeyItem extends Item {
    }
 
    public InteractionResult useOn(UseOnContext ctx) {
+      if (ctx.getPlayer() != null && this.read(ctx.getItemInHand()) == null) return this.use(ctx.getLevel(), ctx.getPlayer(), ctx.getHand());
       if (ctx.getLevel().isClientSide()) {
          return ctx.getLevel().getBlockState(ctx.getClickedPos()).is(net.minecraft.world.level.block.Blocks.LODESTONE) ? InteractionResult.SUCCESS : InteractionResult.PASS;
       } else {

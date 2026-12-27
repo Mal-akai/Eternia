@@ -129,17 +129,17 @@ def gear(mat, ench, w=1):
     if mat == 'iron': out += [it("minecraft:bow", w, ench=ench), it("minecraft:crossbow", w, ench=ench), it("minecraft:shield", w)]
     return out
 basics = [it("minecraft:bread", 6, 2, 5), it("minecraft:arrow", 5, 6, 16), it("minecraft:iron_ingot", 5, 1, 4), it("minecraft:coal", 4, 3, 8),
-          it("minecraft:torch", 4, 6, 16), it("minecraft:cooked_beef", 4, 2, 5), it(COIN, 5, 1, 3), it(dust("common"), 4, 1, 3)]
+          it("minecraft:torch", 4, 6, 16), it("minecraft:cooked_beef", 4, 2, 5), it(dust("common"), 4, 1, 3)]
 RELIC_WEAPONS = ["mjolnir", "gungnir", "kusanagi", "ruyi_jingu_bang", "tyrfing", "carnwennan", "houyi_bow", "aegis", "rod_of_asclepius", "xiuhcoatl", "zomorrodnegar", "sharur"]
 tables = {
     'common': [pool((2, 3), basics), pool(1, gear('iron', (1, 8)) + gear('chainmail', (1, 8)) + [none(22)]), pool(1, [it(FATE, 1), none(6)])],
     'uncommon': [pool((3, 4), basics + [it("minecraft:gold_ingot", 4, 1, 3), it("minecraft:emerald", 4, 1, 3), it(dust("uncommon"), 4, 1, 3), it("eternia:magisteel_ingot", 3, 1, 2)]),
                  pool(1, gear('iron', (5, 15))), pool(1, [it("eternia_dungeons:dungeon_key_common", 1), none(4)]), pool(1, [it(FATE, 1), none(4)])],
-    'rare': [pool((3, 5), [it("minecraft:diamond", 4, 1, 2), it(dust("rare"), 5, 1, 3), it("eternia:magisteel_ingot", 4, 1, 3), it(COIN, 5, 4, 10),
+    'rare': [pool((3, 5), [it("minecraft:diamond", 4, 1, 2), it(dust("rare"), 5, 1, 3), it("eternia:magisteel_ingot", 4, 1, 3),
                          it("minecraft:golden_apple", 3), it("minecraft:experience_bottle", 4, 3, 8), it("minecraft:emerald", 4, 2, 6)]),
              pool(1, gear('diamond', (12, 22)) + gear('iron', (20, 30))), pool(1, [it("eternia_dungeons:dungeon_key_uncommon", 1), none(3)]),
              pool(1, [ref("eternia:chests/skill_manual_basic", 1), none(3)]), pool(1, [it(FATE, 1, 1, 2), none(2)])],
-    'epic': [pool((3, 5), [it("minecraft:diamond", 5, 2, 5), it(dust("epic"), 5, 1, 3), it("eternia:orichalcum_ingot", 4, 1, 2), it(COIN, 4, 8, 16),
+    'epic': [pool((3, 5), [it("minecraft:diamond", 5, 2, 5), it(dust("epic"), 5, 1, 3), it("eternia:orichalcum_ingot", 4, 1, 2),
                          it("minecraft:enchanted_golden_apple", 1), it("minecraft:totem_of_undying", 2), it("minecraft:experience_bottle", 4, 6, 12)]),
              pool((1, 2), gear('diamond', (25, 30))), pool(1, [it("eternia:adamantite_blade", 1), none(6)]),
              pool(1, [it("eternia_dungeons:dungeon_key_rare", 1), none(3)]), pool(1, [ref("eternia:chests/skill_manual_advanced", 1), none(2)]),
@@ -150,14 +150,14 @@ tables = {
                   pool(1, [it(f"eternia_relics:{w}", 1) for w in RELIC_WEAPONS] + [it("eternia:hihiirokane_blade", 4), none(28)]),
                   pool(1, [it("eternia_dungeons:dungeon_key_epic", 1), none(2)]), pool(1, [ref("eternia:chests/skill_manual_advanced", 1)])],
     'mythic': [pool(1, [it(f"eternia_relics:{w}", 1) for w in RELIC_WEAPONS]), pool(2, gear('netherite', (30, 30))),
-               pool((3, 5), [it(dust("mythic"), 5, 1, 3), it("eternia:hihiirokane_ingot", 4, 1, 3), it("minecraft:enchanted_golden_apple", 3, 1, 2), it(COIN, 4, 32, 64), it("minecraft:netherite_ingot", 3)]),
+               pool((3, 5), [it(dust("mythic"), 5, 1, 3), it("eternia:hihiirokane_ingot", 4, 1, 3), it("minecraft:enchanted_golden_apple", 3, 1, 2), it("minecraft:netherite_ingot", 3)]),
                pool(1, [it("eternia_dungeons:dungeon_key_epic", 1)]),
                pool(1, [{"type": "minecraft:item", "name": "eternia_dungeons:legendary_key_fragment", "weight": 1}, none(4)])],
     'starter': [pool(1, [it("minecraft:iron_sword", 1, ench=(5, 10), named="Adventurer's Blade")]), pool(1, [it("minecraft:shield", 1)]),
                 pool(1, [it("minecraft:iron_helmet", 1)]), pool(1, [it("minecraft:iron_chestplate", 1)]), pool(1, [it("minecraft:bow", 1)]),
                 pool(1, [it("minecraft:arrow", 1, 24, 24)]), pool(1, [it("minecraft:bread", 1, 16, 16)]), pool(1, [it("minecraft:torch", 1, 32, 32)]),
                 pool(1, [it(FATE, 1, 2, 2)]), pool(1, [it("eternia:common_satchel", 1, 2, 2)]), pool(1, [it("eternia:uncommon_satchel", 1)]),
-                pool(1, [it("eternia_dungeons:dungeon_key_common", 1)]), pool(1, [it(COIN, 1, 5, 5)])],
+                pool(1, [it("eternia_dungeons:dungeon_key_common", 1)])],
 }
 for name, pools in tables.items():
     path = 'satchels/' + name
@@ -166,7 +166,7 @@ for old in ('burst', 'gear'):
     if os.path.exists(D + f'loot_table/fate/{old}.json'): os.remove(D + f'loot_table/fate/{old}.json')
 armor = [it(f"minecraft:diamond_{p}", 1, ench=(30, 30)) for p in ['helmet', 'chestplate', 'leggings', 'boots']]
 json.dump(table([pool(1, [a]) for a in armor] + [pool(1, [it("minecraft:diamond_sword", 1, ench=(30, 30)), it("minecraft:netherite_sword", 1, ench=(30, 30)), it("minecraft:bow", 1, ench=(30, 30))])]), open(D + 'loot_table/fate/god_gear.json', 'w'), indent=2)
-json.dump(table([pool((4, 6), [it("minecraft:diamond", 4, 1, 3), it("minecraft:emerald", 5, 2, 6), it("minecraft:gold_ingot", 5, 2, 6), it(COIN, 5, 2, 8),
+json.dump(table([pool((4, 6), [it("minecraft:diamond", 4, 1, 3), it("minecraft:emerald", 5, 2, 6), it("minecraft:gold_ingot", 5, 2, 6),
                                 it("minecraft:golden_apple", 2), it(dust("rare"), 3, 1, 2), it("eternia:rare_satchel", 1), it("minecraft:experience_bottle", 3, 2, 5)])]), open(D + 'loot_table/fate/geyser.json', 'w'), indent=2)
 json.dump(table([pool(1, [it(f"eternia_relics:{w}", 1) for w in RELIC_WEAPONS])]), open(D + 'loot_table/fate/relic.json', 'w'), indent=2)
 print('ok')

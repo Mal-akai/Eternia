@@ -190,8 +190,8 @@ def boxes(grid):
 
 def display(up):
     """How it is held. The game mirrors the left hand itself, so both hands share one entry and the face always points away."""
-    third = ([45, 25, 0], [-2, 3, -1]) if up else ([0, -90, 0], [0, .5, .75])
-    first = ([0, 8, 0], [-3.5, .5, -1], .6) if up else ([0, -90, 12], [1, -2.5, .5], .52)
+    third = ([55, 12, 0], [-2, 4, -2]) if up else ([0, -90, 0], [3, 1.5, 2])
+    first = ([0, 5, 0], [-4, 2, -1], .62) if up else ([0, -32, 5], [1, -2, 1], .53)
     out = {}
     for hand in ("righthand", "lefthand"):
         out["thirdperson_" + hand] = {"rotation": third[0], "translation": third[1], "scale": [.66] * 3}

@@ -96,7 +96,23 @@ public final class Swordplay {
     /** Players holding the stab key, and how long the blade has been dragging. */
     private static final Map<ServerPlayer, Integer> HELD = new WeakHashMap<>();
 
+    private static final Map<ServerPlayer,Integer> PARRY = new WeakHashMap<>();
+    private static final Map<ServerPlayer,Integer> RECOVER = new WeakHashMap<>();
     public static void register(IEventBus bus) {
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Start e) -> {
+            if (e.getEntity() instanceof ServerPlayer p && e.getItem().has(DataComponents.BLOCKS_ATTACKS))
+                PARRY.put(p, p.tickCount + 5);
+        });
+        // Reward an actual frontal block once per raise. Never negate hits that missed the guard.
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent e) -> {
+            if (!(e.getEntity() instanceof ServerPlayer p) || !e.getBlocked() || e.getBlockedDamage() <= 0) return;
+            Integer end = PARRY.remove(p);
+            if (end == null || end < p.tickCount || RECOVER.getOrDefault(p,0) > p.tickCount) return;
+            RECOVER.put(p,p.tickCount + 30);
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.HASTE,40,1));
+            p.level().playSound(null,p.blockPosition(),SoundEvents.TRIDENT_HIT_GROUND,SoundSource.PLAYERS,.8f,1.65f);
+            p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Parry • Haste II").withColor(0xffeac27c));
+        });
         ATTACHMENTS.register(bus);
         bus.addListener(Swordplay::components);
         bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToServer(Stab.TYPE, Stab.CODEC, (m, c) -> {
@@ -259,7 +275,7 @@ public final class Swordplay {
             arrow.setPos(p.position().subtract(ahead));
             float back = hit(p, l, p.damageSources().arrow(arrow, foe));
             p.stopUsingItem();
-            if (!up || lowered <= 0 || shot > 0 || thrown > 0 || blow <= 0 || back <= 0 || (stack.isDamageableItem() && wear < 2))
+            if (!up || lowered <= 0 || shot > 0 || thrown > 0 || blow > 0 || back <= 0 || (stack.isDamageableItem() && wear < 2))
                 bad.add(String.format(java.util.Locale.ROOT, "%s(up %b, lowered %.1f, arrow %.1f, trident %.1f, blow %.1f, behind %.1f, wear %d)", item, up, lowered, shot, thrown, blow, back, wear));
         }
         // Right-click stays with an off-hand item that has a use, and other weapons never guard.
@@ -297,7 +313,7 @@ public final class Swordplay {
         p.setItemInHand(InteractionHand.MAIN_HAND, main); p.setItemInHand(InteractionHand.OFF_HAND, off);
         p.teleportTo(home.x, home.y, home.z); p.fallDistance = 0;
         p.setGameMode(mode); p.removeAllEffects(); p.setHealth(p.getMaxHealth());
-        return "swordplay: " + (bad.isEmpty() ? "arrows turned, blows not, stances right, OK" : "FAILED " + bad);
+        return "swordplay: " + (bad.isEmpty() ? "arrows and frontal blows turned, stances right, OK" : "FAILED " + bad);
     }
 
     private static float hit(ServerPlayer p, ServerLevel l, DamageSource src) {

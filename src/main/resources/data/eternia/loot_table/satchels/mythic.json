@@ -230,21 +230,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "eternia_glory:god_coin",
-          "weight": 4,
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 32,
-                "max": 64
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:netherite_ingot",
           "weight": 3
         }

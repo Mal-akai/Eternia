@@ -13,13 +13,13 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 @EventBusSubscriber(modid = "eternia", value=Dist.CLIENT)
 public final class ArmoryTooltip {
     private static Component text(String key) {return Component.translatable("tooltip.eternia_dragonkind."+key);}
-    private static int color(String s) {return switch(s){case "inferno"->0xFF8573;case "glacial"->0x92DDF6;case "tempest"->0xADA0FF;case "withered"->0xD595EE;case "earth"->0xB7BF89;default->0xF5DCA2;};}
+    private static int color(String s) {return switch(s){case "inferno"->0xFF8573;case "glacial"->0x92DDF6;case "tempest"->0xADA0FF;case "withered"->0xD595EE;case "earth"->0xB7BF89;default->WingPresentation.color(s);};}
     @SubscribeEvent public static void tooltip(ItemTooltipEvent event) {
         var stack=event.getItemStack();var item=stack.getItem();var key=BuiltInRegistries.ITEM.getKey(item);
         if(!key.getNamespace().equals(Dragonkind.ID))return;
         DragonHeart.describe(stack,event.getToolTip());
         String[] parts=key.getPath().split("_",2);
-        if(parts.length!=2||!Profiles.LEGACY.contains(parts[0])||parts[1].endsWith("egg"))return;
+        if(parts.length!=2||!Profiles.TYPES.contains(parts[0])||parts[1].endsWith("egg"))return;
         String s=parts[0],kind=parts[1];int c=color(s);
         var lines=event.getToolTip();if(lines.isEmpty())return;
         boolean heart=kind.equals("heart");

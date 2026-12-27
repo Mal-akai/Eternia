@@ -16,6 +16,18 @@
     "minecraft:spider_eye",
     "eternia:basilisk_eye",
     "eternia:manticore_spine",
-    "eternia:purple_worm_tooth"
+    "eternia:purple_worm_tooth",
+    "eternia_dragonkind:poison_helmet",
+    "eternia_dragonkind:poison_chestplate",
+    "eternia_dragonkind:poison_leggings",
+    "eternia_dragonkind:poison_boots",
+    "eternia_dragonkind:poison_light_helmet",
+    "eternia_dragonkind:poison_light_chestplate",
+    "eternia_dragonkind:poison_light_leggings",
+    "eternia_dragonkind:poison_light_boots",
+    "eternia_dragonkind:poison_heavy_helmet",
+    "eternia_dragonkind:poison_heavy_chestplate",
+    "eternia_dragonkind:poison_heavy_leggings",
+    "eternia_dragonkind:poison_heavy_boots"
   ]
 }

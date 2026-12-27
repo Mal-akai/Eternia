@@ -37,8 +37,8 @@ public final class PlatedArmor extends Model<HumanoidRenderState> {
         for (var piece : Map.of("helmet", EquipmentSlot.HEAD, "chestplate", EquipmentSlot.CHEST, "boots", EquipmentSlot.FEET).entrySet()) {
             var slot = piece.getValue();
             for (String element : BoneSpikes.ELEMENTS) {
-                register(event, element + "_heavy_" + piece.getKey(), () -> heavy(slot, element));
-                register(event, element + "_light_" + piece.getKey(), () -> light(slot, element));
+                register(event, element + "_heavy_" + piece.getKey(), () -> heavy(slot, BoneSpikes.cut(element)));
+                register(event, element + "_light_" + piece.getKey(), () -> light(slot, BoneSpikes.cut(element)));
             }
         }
     }

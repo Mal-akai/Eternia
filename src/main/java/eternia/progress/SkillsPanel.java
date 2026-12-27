@@ -16,6 +16,33 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 final class SkillsPanel extends Screen {
     static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff978a78, SKY = 0xff9fd0ff, PANEL = 0xff201914, LINE = 0xff47392c;
     String selected;
+    private net.minecraft.client.gui.components.EditBox search;
+    private String query = "";
+    @Override protected void init() {
+        search = addRenderableWidget(new net.minecraft.client.gui.components.EditBox(font, 10, 3, listW(), 15, Component.literal("Find skills")));
+        search.setHint(Component.literal("Find skills…"));
+        search.setMaxLength(48);
+        search.setValue(query);
+        search.setResponder(q -> {
+            query = q;
+            scroll = detailScroll = 0;
+            selected = null;
+            evolveY = -1;
+        });
+    }
+
+    private List<Row> matches() {
+        var all = rows();
+        String text = query.strip().toLowerCase(java.util.Locale.ROOT);
+        if (text.isEmpty()) return all;
+        return all.stream().filter(r -> {
+            var a = Abilities.ALL.get(r.id());
+            String fuel = a == null ? "" : switch (a.fuel()) {
+                case STAMINA -> "physical stamina"; case MANA -> "magical mana"; case TAO -> "soul tao";
+            };
+            return (r.name() + " " + r.group() + " " + fuel).toLowerCase(java.util.Locale.ROOT).contains(text);
+        }).toList();
+    }
     /** The list's scroll, and the details' scroll with its limit (long details do not fit a small window). */
     int scroll, detailScroll, detailMax;
 
@@ -108,16 +135,16 @@ final class SkillsPanel extends Screen {
 
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
         var s = ProgressClient.state;
-        var rows = rows();
-        g.text(font, "S K I L L S", 10, 6, GOLD, true);
+        var rows = matches();
+        super.extractRenderState(g, mx, my, dt);
         String hint = "Select a skill, then click a key slot. Right-click a slot to clear it.";
-        if (font.width(hint) + font.width("S K I L L S") + 30 < width) g.text(font, hint, width - 10 - font.width(hint), 6, MUTED, false);
+        if (font.width(hint) + listW() + 30 < width) g.text(font, hint, width - 10 - font.width(hint), 6, MUTED, false);
         // Skill list, grouped.
         int lw = listW(), y = TOP - scroll, bottom = slotsY() - 16;
         g.fill(8, TOP - 2, 8 + lw + 4, bottom + 2, PANEL);
         g.enableScissor(8, TOP - 2, 8 + lw + 4, bottom + 2);
         String group = "";
-        if (rows.isEmpty()) g.textWithWordWrap(font, Component.literal("No skills yet. Your Systemus gift, skill scrolls and the Soul Tree give them."), 12, TOP + 2, lw - 4, MUTED, false);
+        if (rows.isEmpty()) g.textWithWordWrap(font, Component.literal(!query.isBlank() ? "No matching skills." : "No skills yet. Your Systemus gift, skill scrolls and the Soul Tree give them."), 12, TOP + 2, lw - 4, MUTED, false);
         for (var r : rows) {
             if (!r.group().equals(group)) { group = r.group(); g.text(font, group, 12, y + 4, SKY, false); y += 14; }
             boolean on = r.id().equals(selected), hover = mx >= 10 && mx < 10 + lw && my >= y && my < y + ROW && my < bottom;
@@ -235,7 +262,10 @@ final class SkillsPanel extends Screen {
     }
 
     @Override public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
+        if (super.mouseClicked(e, doubleClick)) return true;
+        setFocused(null);
         double x = e.x(), y = e.y();
+        if (y < TOP) return false;
         int dx = 8 + listW() + 14;
         if ("evolve:".equals(selected) && evolveY >= 0 && x >= dx && x < width - 10 && y >= evolveY && y < evolveY + 16) {
             ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.EVOLVE, "", 0));
@@ -258,7 +288,7 @@ final class SkillsPanel extends Screen {
         }
         if (e.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return true;
         int lw = listW(), yy = TOP - scroll; String group = "";
-        for (var r : rows()) {
+        for (var r : matches()) {
             if (!r.group().equals(group)) { group = r.group(); yy += 14; }
             if (x >= 10 && x < 10 + lw && y >= yy && y < yy + ROW && y < slotsY() - 16) { selected = r.id(); detailScroll = 0; return true; }
             yy += ROW;

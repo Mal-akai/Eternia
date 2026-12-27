@@ -36,16 +36,17 @@ final class Engine {
         for(String id:LEGACY){
             relics.add(ITEMS.registerItem(id+"_talisman",p->new Relic(p,id)));
             materials.add(ITEMS.registerItem(id+"_greatsword",p->new DragonSword(p,id)));
-            var armor=Kit.armor(id,14,22,18,10,8F,.15F,true);
-            for(var slot:List.of(net.minecraft.world.item.equipment.ArmorType.HELMET,net.minecraft.world.item.equipment.ArmorType.CHESTPLATE,net.minecraft.world.item.equipment.ArmorType.LEGGINGS,net.minecraft.world.item.equipment.ArmorType.BOOTS)){
-                String name=slot.name().toLowerCase(Locale.ROOT);
-                materials.add(ITEMS.registerItem(id+"_"+name,p->new DragonArmor(p,armor,slot,id,q->q.durability(2400).fireResistant().rarity(Rarity.EPIC))));
-            }
             for(String part:List.of("heart","eye","scale","claw","blood"))
                 materials.add(ITEMS.registerItem(id+"_"+part,p->WingPresentation.Part.of(p,id,part)));
         }
 
         for(String id:TYPES){
+            var armor=Kit.armor(id,14,22,18,10,8F,.15F,true);
+            for(var slot:List.of(net.minecraft.world.item.equipment.ArmorType.HELMET,net.minecraft.world.item.equipment.ArmorType.CHESTPLATE,net.minecraft.world.item.equipment.ArmorType.LEGGINGS,net.minecraft.world.item.equipment.ArmorType.BOOTS)){
+                String name=slot.name().toLowerCase(Locale.ROOT);
+                materials.add(ITEMS.registerItem(id+"_"+name,p->new DragonArmor(p,armor,slot,id,q->q.durability(2400).fireResistant().rarity(Rarity.EPIC))));
+            }
+            if(!LEGACY.contains(id))Arsenal.armor(id);
             if(!LEGACY.contains(id))for(String part:List.of("heart","eye","scale","claw","blood"))materials.add(ITEMS.registerItem(id+"_"+part,p->WingPresentation.Part.of(p,id,part)));
             for(int age=0;age<5;age++){
                 int n=age;

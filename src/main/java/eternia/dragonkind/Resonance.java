@@ -19,6 +19,12 @@ final class Resonance {
             case "tempest" -> "Gain Speed III and Slow Falling for 5s";
             case "light" -> "Cleanse and recover 3% health";
             case "withered" -> "Purge darkness and blindness, see in the dark for 15s";
+            case "psychic" -> "Clear blindness and nausea, gain 8 absorption HP for 6s";
+            case "lightning" -> "Gain Speed II and Haste II for 6s";
+            case "water" -> "Extinguish flames and breathe underwater for 15s";
+            case "thunder" -> "Brace with Resistance II for 5s";
+            case "acid" -> "Clear weakness and gain Resistance for 8s";
+            case "poison" -> "Purge poison and withering, recover 3% health";
             default -> throw new IllegalArgumentException(id);
         };
     }
@@ -35,7 +41,21 @@ final class Resonance {
                 p.setTicksFrozen(0);p.removeEffect(MobEffects.SLOWNESS);
                 p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,160,1));
             }
-            case "earth" -> p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE,100,1));
+            case "psychic" -> {
+                p.removeEffect(MobEffects.BLINDNESS); p.removeEffect(MobEffects.NAUSEA);
+                p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,120,1));
+            }
+            case "lightning" -> {
+                p.addEffect(new MobEffectInstance(MobEffects.SPEED,120,1));
+                p.addEffect(new MobEffectInstance(MobEffects.HASTE,120,1));
+            }
+            case "water" -> { p.clearFire(); p.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING,300)); }
+            case "acid" -> { p.removeEffect(MobEffects.WEAKNESS); p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE,160)); }
+            case "poison" -> {
+                p.removeEffect(MobEffects.POISON); p.removeEffect(MobEffects.WITHER);
+                p.heal(p.getMaxHealth()*.03f);
+            }
+            case "earth", "thunder" -> p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE,100,1));
             case "tempest" -> {
                 p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING,100));
                 p.addEffect(new MobEffectInstance(MobEffects.SPEED,100,2));

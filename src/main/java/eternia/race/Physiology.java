@@ -87,7 +87,7 @@ public final class Physiology {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(p.level() instanceof ServerLevel l)) return;
         String r = race(p);
         if (p.tickCount % 40 == 0) passives(p, r);
-        if (p.tickCount % 10 == 1) DragonLook.update(p, r);
+        if (p.tickCount % 10 == 1) { DragonLook.update(p, r); RaceLook.appearance(p,r); }
         Undeath.tick(p, r);
         Vampire.tick(p, r);
         if (p.tickCount % 20 == 0) DragonBlood.second(p, r);

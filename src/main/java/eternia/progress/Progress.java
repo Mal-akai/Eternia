@@ -156,6 +156,7 @@ public final class Progress {
     private static void action(ProgressAction a, IPayloadContext ctx) {
         if (!(ctx.player() instanceof ServerPlayer p)) return;
         switch (a.kind()) {
+            case ProgressAction.APPEARANCE -> eternia.race.RaceLook.choose(p, a.slot());
             case ProgressAction.BUY -> buy(p, a.id());
             case ProgressAction.CAST -> cast(p, a.slot());
             case ProgressAction.ASSIGN -> assign(p, a.id(), a.slot());
@@ -452,8 +453,4 @@ public final class Progress {
             MasteryRules.all(PlayerPoints.journal(p)), Mastery.human(p), eternia.race.Physiology.race(p)));
     }
 
-    /** Called by the core when training earns points, to show the player the loop working. */
-    public static void earned(ServerPlayer p, int amount, int free) {
-        if (amount > 0) p.sendOverlayMessage(Component.literal("+" + amount + " points  •  " + free + " to spend  •  K: skill tree").withColor(0xff9fe3a8));
-    }
 }

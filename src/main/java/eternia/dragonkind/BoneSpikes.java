@@ -31,12 +31,20 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
 public final class BoneSpikes extends Model<HumanoidRenderState> {
     /** Every element that has armour. Matches tools/dragon_themes.py. */
-    static final List<String> ELEMENTS = List.of("inferno", "light", "glacial", "earth", "tempest", "withered");
+    static final List<String> ELEMENTS = Profiles.TYPES;
+    static String cut(String element) {
+        return switch(element) {
+            case "psychic" -> "withered"; case "lightning" -> "light";
+            case "water" -> "glacial"; case "thunder" -> "tempest";
+            case "acid" -> "inferno"; case "poison" -> "earth";
+            default -> element;
+        };
+    }
 
     @SubscribeEvent public static void register(RegisterClientExtensionsEvent event) {
         for (String element : ELEMENTS) {
-            event.registerItem(new Extension(() -> shoulders(element)), BuiltInRegistries.ITEM.getValue(Kit.key(element + "_chestplate")));
-            event.registerItem(new Extension(helmet(element)), BuiltInRegistries.ITEM.getValue(Kit.key(element + "_helmet")));
+            event.registerItem(new Extension(() -> shoulders(cut(element))), BuiltInRegistries.ITEM.getValue(Kit.key(element + "_chestplate")));
+            event.registerItem(new Extension(helmet(cut(element))), BuiltInRegistries.ITEM.getValue(Kit.key(element + "_helmet")));
         }
     }
 
