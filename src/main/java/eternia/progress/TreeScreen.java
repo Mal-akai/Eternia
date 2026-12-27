@@ -44,6 +44,63 @@ final class TreeScreen extends Screen {
         return true;
     }
 
+    // Ranks share artwork. Early named ranks predate the numbered node IDs.
+    private static String perkIcon(String id) {
+        int i = id.length();
+        while (i > 0 && Character.isDigit(id.charAt(i - 1))) i--;
+        String key = i > 0 && i < id.length() && id.charAt(i - 1) == '_' ? id.substring(0, i - 1) : id;
+        return switch (key) {
+            case "vessel_health", "sturdy_vessel", "hale_vessel" -> "MEND";
+            case "vessel_armor" -> "iron_skin";
+            case "vessel_toughness" -> "FORTIFY";
+            case "vessel_stability" -> "spell_stone_brace";
+            case "spirit_tao" -> "GROW";
+            case "spirit_regen", "deep_breath" -> "RESTORE";
+            case "spirit_deep" -> "GATHER";
+            case "spirit_absorb" -> "ABSORB";
+            case "flow_damage", "keen_edge" -> "technique_edge_alignment";
+            case "flow_speed", "light_step", "fleet" -> "universal_quickfoot";
+            case "flow_haste" -> "HASTEN";
+            case "flow_crit" -> "REVEAL";
+            case "flow_dodge" -> "technique_backstep";
+            case "flow_critdmg" -> "SEVER";
+            case "vessel_vigor" -> "ENDURE";
+            case "vessel_stamina" -> "universal_stone_breath";
+            case "vessel_mana" -> "tao_pulse";
+            case "vessel_breath" -> "PURIFY";
+            case "vessel_fireproof" -> "KINDLE";
+            case "flow_knock" -> "universal_hammer_palm";
+            case "flow_sweep" -> "universal_broad_sweep";
+            case "flow_accuracy" -> "MARK";
+            case "craft_reach" -> "LIFT";
+            case "craft_swim" -> "spell_current_step";
+            case "craft_luck" -> "GUIDE";
+            case "spirit_tao2" -> "RESONATE";
+            case "spirit_regen2" -> "ECHO";
+            case "fmi_tanden" -> "SEAL";
+            case "fmi_mind" -> "SENSE";
+            case "fmi_circulation" -> "DISPERSE";
+            case "fmi_body" -> "TEMPER";
+            case "fmi_soul" -> "SHAPE";
+            case "vessel_landing" -> "spell_soft_landing";
+            case "vessel_leap" -> "universal_leaping_step";
+            case "vessel_labor" -> "universal_patient_hands";
+            case "flow_reach" -> "universal_lunge";
+            case "sense_range" -> "tao_sight";
+            case "sense_duration" -> "spell_lumen_mark";
+            case "armor_strength" -> "GUARD";
+            case "armor_duration" -> "WARD";
+            case "emission_range" -> "EMIT";
+            case "emission_power" -> "spell_arc_needle";
+            case "imbuement_duration" -> "technique_driving_blow";
+            case "pressure_range" -> "PUSH";
+            case "affinity_strength" -> "HEAT";
+            case "affinity_economy" -> "COOL";
+            case "open_nth" -> "RELEASE";
+            default -> "tao_enhancement";
+        };
+    }
+
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
         
         scroll = Math.max(0, Math.min(scroll, maxScroll()));
@@ -79,13 +136,11 @@ final class TreeScreen extends Screen {
             int x = nx(n), y = ny(n);
             if (!visible(y) || !visibleX(x)) continue;
             boolean have = owned.contains(n.id()), ready = !have && TreeData.available(n, owned) && s.soulPeak() >= n.minTao();
-            int branch = TreeData.BRANCHES.containsKey(n.branch()) ? TreeData.BRANCHES.get(n.branch()).color() : CREAM;
             g.fill(x, y, x + NODE, y + NODE, have ? 0xff3b2f17 : ready ? 0xff17331d : 0xff221a14);
             g.outline(x, y, NODE, NODE, have ? GOLD : ready ? (s.free() >= n.cost() ? GREEN : 0xff4f7a55) : 0xff4f4033);
-            String mark = n.ability() != null ? "✦" : n.name().substring(0, 1);
             if (n.ability() == null || !AbilityIcons.draw(g, n.ability(), x + 3, y + 3, 16))
-                g.centeredText(font, mark, x + NODE / 2, y + 7, have ? GOLD : ready ? branch : MUTED);
-            else if (!have && !ready) g.fill(x + 2, y + 2, x + NODE - 2, y + NODE - 2, 0x8816120e);
+                AbilityIcons.draw(g, perkIcon(n.id()), x + 3, y + 3, 16);
+            if (!have && !ready) g.fill(x + 2, y + 2, x + NODE - 2, y + NODE - 2, 0x8816120e);
             int slotted = s.slots().indexOf(n.ability() == null ? "\u0000" : n.ability());
             if (slotted >= 0) { String k = keyName(slotted).substring(0, 1); g.text(font, k, x + NODE - 2 - font.width(k), y + 2, CREAM, true); }
             if (mx >= x && mx < x + NODE && my >= y && my < y + NODE) hovered = n.id();
