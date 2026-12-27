@@ -111,13 +111,17 @@ public final class WhiteRoomScreen extends Screen {
         return x >= l && x < l + w && y >= t && y < t + h;
     }
 
+    /** Gear is bold, supplies have their amount in front. */
     String kit(Creation.Background bg) {
         var items = new java.util.ArrayList<String>();
         for (String spec : bg.items()) {
-            String[] parts = spec.substring(spec.indexOf(':') + 1).split("\\*");
-            items.add((parts.length > 1 ? parts[1] + "x " : "") + parts[0].replace('_', ' '));
+            var stack = Creation.stack(spec);
+            String name = stack.getHoverName().getString();
+            items.add(stack.getMaxStackSize() == 1 ? "**" + name + "**" : stack.getCount() > 1 ? stack.getCount() + "x " + name : name);
         }
-        return "**You start with**\n" + String.join("\n", items) + "\n\n" + bg.story();
+        var skill = eternia.progress.Abilities.ALL.get(bg.book());
+        return "{+" + bg.good() + ":} {+" + bg.bonus() + "}\n\n**You start with**\n" + String.join("\n", items)
+            + "\n\n**Skill scroll: " + skill.name() + "**\n" + skill.description();
     }
 
     String technique(String id) {
@@ -182,12 +186,12 @@ public final class WhiteRoomScreen extends Screen {
                 + "The figure holds a finger to the surface. Three ripples travel toward you.\n\n"
                 + "“The first is the body that carries you. The second is the gift you will practice. The third is a life you almost remember.”\n\n"
                 + "Your Word is hidden. Your body does not decide your gift. You can **change your choices** before sealing. {-A reroll is spent immediately.}";
-            case 1 -> lineage < 0 ? "Choose a reflection.\n\nEach body brings a **permanent trait** and **one active technique**. All three can choose any memory."
+            case 1 -> lineage < 0 ? "Choose a reflection.\n\nEach body brings a **permanent trait** and **one active technique**. All three can choose any background."
                 : body() + kind().passive() + "\n\n" + eternia.race.Lineage.about(kind().id()) + "\n\n" + technique(kind().innate()) + "\n\n" + kind().story();
             case 2 -> power < 0 ? theme() + "Choose a gift.\n\nCompare your starting technique, cost and cooldown. Later techniques open as the ability levels up. {-Rerolling replaces every offer.} Your choice determines your hidden Word."
                 : "**" + data.names().get(power) + "**\n" + ladder(data.names().get(power)) + gift();
-            case 3 -> past < 0 ? "Which life do you remember?\n\nChoose your **training and equipment**. A scroll must be **used** before its skill can be assigned."
-                : kit(Creation.BACKGROUNDS.get(past));
+            case 3 -> past < 0 ? "What did you do before this?\n\nYour background picks your **starting items**, one **small bonus** and one **skill scroll**.\n\n**Use the scroll** to learn its skill."
+                : "**" + Creation.BACKGROUNDS.get(past).name().toUpperCase(java.util.Locale.ROOT) + "**\n" + kit(Creation.BACKGROUNDS.get(past)) + "\n\n" + Creation.BACKGROUNDS.get(past).story();
             case 4 -> answer < 0 ? kind().scene() + "\n\nChoose an action. Your answer gives you **one scroll**. You can preview all three."
                 : decision().outcome() + "\n\nYou get this scroll:\n" + technique(decision().scroll()) + "\n\n" + decision().lesson();
             default -> "**" + (bornOther() ? eternia.race.Birth.title(data.birth()) : kind().name()) + "  /  " + Creation.BACKGROUNDS.get(past).name() + "**\n"
@@ -218,7 +222,7 @@ public final class WhiteRoomScreen extends Screen {
             case 1 -> "I    /    A body for your soul";
             case 2 -> data.exchange() ? "Gift exchange" : "II    /    A gift from Systemus";
             case 6 -> "Choose a reroll";
-            case 3 -> "III    /    A life remembered";
+            case 3 -> "III    /    Your background";
             case 4 -> "The first lesson";
             default -> "Seal your three wishes";
         };
@@ -248,7 +252,7 @@ public final class WhiteRoomScreen extends Screen {
                 String name = stage == 6 ? PLANS[i + firstPlan()] + (i + firstPlan() == 0 ? " (" + data.rerollsLeft() + ")" : "  /  " + PRICES[i + firstPlan()] + " GC")
                     : stage == 1 ? FirstBreath.KINDS.get(i).name() + "\n" + String.join(", ", eternia.race.Lineage.births(FirstBreath.KINDS.get(i).id()).stream().map(eternia.race.Lineage::subrace).toList())
                     : stage == 4 ? kind().answers().get(i).label()
-                    : stage == 2 ? data.names().get(i) : Creation.BACKGROUNDS.get(i).name();
+                    : stage == 2 ? data.names().get(i) : Creation.BACKGROUNDS.get(i).name() + "\n" + Creation.BACKGROUNDS.get(i).good();
                 int indent = stage == 1 && h >= 20 ? 24 : 0;
                 if (indent>0) sigil(g,i,l+11,y+(h-18)/2,active);
                 var rows = font.split(Component.literal(name), w - 12 - indent);
