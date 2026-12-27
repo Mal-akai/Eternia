@@ -25,7 +25,8 @@ public final class GodCoinItem extends Item {
    public InteractionResult use(Level level, Player player, InteractionHand hand) {
       ItemStack stack = player.getItemInHand(hand);
       if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
-         CoinFlipManager.start(serverPlayer, hand);
+         if (player.isSecondaryUseActive()) eternia.creation.Creation.shop(serverPlayer);
+         else CoinFlipManager.start(serverPlayer, hand);
       }
 
       return InteractionResult.SUCCESS;

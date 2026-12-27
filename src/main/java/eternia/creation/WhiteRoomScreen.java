@@ -13,6 +13,12 @@ public final class WhiteRoomScreen extends Screen {
     static final int INK = 0xff152737, SOFT = 0xff486071, GOLD = 0xffffda8b, SEA = 0xff146664;
     int scroll, limit;
     boolean waiting;
+    int plan = -1;
+    boolean replacing;
+    private static final int[] PRICES = {0, 2, 6, 10};
+    private static final String[] PLANS = {"Free reroll", "Standard", "Fortune", "Ascendant"};
+    private int firstPlan() { return data.rerollsLeft() > 0 ? 0 : 1; }
+    private boolean canBuy() { return plan >= firstPlan() && PRICES[plan] <= data.coins() && !waiting; }
     CreationOpen data;
     final boolean preview;
     int stage, power = -1, past = -1, lineage = -1, answer = -1;
@@ -20,7 +26,7 @@ public final class WhiteRoomScreen extends Screen {
 
     public WhiteRoomScreen(CreationOpen data, boolean preview, int stage) {
         super(Component.literal("The White Room"));
-        this.data = data; this.preview = preview; this.stage = stage;
+        this.data = data; this.preview = preview; this.stage = data.exchange() ? (data.names().isEmpty() ? 6 : 2) : stage;
     }
 
     void update(CreationOpen next) {
@@ -29,7 +35,8 @@ public final class WhiteRoomScreen extends Screen {
         data = next;
         power = -1;
         scroll = 0;
-        if (stage > 2) stage = 2;
+        stage = data.notice().isEmpty() ? 2 : 6;
+        plan = -1; replacing = false;
     }
 
     @Override public boolean shouldCloseOnEsc() { return true; }
@@ -90,11 +97,11 @@ public final class WhiteRoomScreen extends Screen {
     int split() { return left() + Math.min(174, panelW() * 42 / 100); }
     FirstBreath.Kind kind() { return FirstBreath.KINDS.get(lineage); }
     FirstBreath.Answer decision() { return kind().answers().get(answer); }
-    int count() { return stage == 1 ? FirstBreath.KINDS.size() : stage == 4 ? kind().answers().size() : stage == 2 ? data.names().size() : Creation.BACKGROUNDS.size(); }
+    int count() { return stage == 6 ? 4 - firstPlan() : stage == 1 ? FirstBreath.KINDS.size() : stage == 4 ? kind().answers().size() : stage == 2 ? data.names().size() : Creation.BACKGROUNDS.size(); }
     int rowH() { return Math.min(36, (bottom() - top() - 68) / Math.max(1, count())); }
     int rowY(int i) { return top() + 35 + i * rowH(); }
-    int selected() { return stage == 1 ? lineage : stage == 4 ? answer : stage == 2 ? power : past; }
-    boolean choosing() { return stage >= 1 && stage <= 4; }
+    int selected() { return stage == 6 ? plan - firstPlan() : stage == 1 ? lineage : stage == 4 ? answer : stage == 2 ? power : past; }
+    boolean choosing() { return stage == 6 || (stage >= 1 && stage <= 4); }
     boolean ready() { return !waiting && (!choosing() || selected() >= 0); }
 
     static boolean inside(double x, double y, int l, int t, int w, int h) {
@@ -142,6 +149,26 @@ public final class WhiteRoomScreen extends Screen {
     }
 
     String details() {
+        if (stage == 6) {
+            String message = data.notice().isEmpty() ? "" : "{-" + data.notice() + "}\n";
+            String odds = switch (plan) {
+                case 0 -> "Standard odds. Your human birth is rolled again too.";
+                case 1 -> "Standard odds. Keeps your birth and free rerolls.";
+                case 2 -> "Each card takes the better of two rarity rolls.";
+                case 3 -> "Every card is Mythic or Transcendent. With both tiers available, each has a 15% chance of Transcendent.";
+                default -> "Select a roll to see its odds and price.";
+            };
+            return message + "**God Coins    " + data.coins() + "**\n\n" + odds
+                + "\n\nChoose one of three new gifts. Rolling replaces your current offers immediately."
+                + (data.exchange() ? " Your equipped gift stays until you confirm a replacement. Reopen with /gifts." : "")
+                + (plan >= 0 && data.coins() < PRICES[plan] ? "\n\n{-Not enough God Coins.}" : "");
+        }
+        if (stage == 2 && data.exchange()) {
+            if (power < 0) return "Choose a replacement to inspect it, or close to keep your ability. Your offers are saved.";
+            if (replacing) return "**Replace your current ability with " + data.names().get(power)
+                + "?**\n\n{-Your old ability, its evolution and package mastery will be lost.} Your race and background stay the same. A revealed Word stays fixed. A hidden Word may change.";
+            return "**" + data.names().get(power) + "**\n" + ladder(data.names().get(power)) + gift();
+        }
         return switch (stage) {
             case 0 -> "The water remembers three faces.\n\n"
                 + "The figure holds a finger to the surface. Three ripples travel toward you.\n\n"
@@ -181,7 +208,8 @@ public final class WhiteRoomScreen extends Screen {
         String title = switch (stage) {
             case 0 -> "T H E   W H I T E   R O O M";
             case 1 -> "I    /    A body for your soul";
-            case 2 -> "II    /    A gift from Systemus";
+            case 2 -> data.exchange() ? "Gift exchange" : "II    /    A gift from Systemus";
+            case 6 -> "Choose a reroll";
             case 3 -> "III    /    A life remembered";
             case 4 -> "The first lesson";
             default -> "Seal your three wishes";
@@ -209,7 +237,8 @@ public final class WhiteRoomScreen extends Screen {
                 boolean hover = inside(mx, my, l + 5, y, w, h);
                 g.fill(l + 5, y, l + 5 + w, y + h, active ? INK : hover ? 0xffffffff : 0xffedf5f5);
                 if (active) g.fill(l + 5, y, l + 8, y + h, GOLD);
-                String name = stage == 1 ? FirstBreath.KINDS.get(i).name()
+                String name = stage == 6 ? PLANS[i + firstPlan()] + (i + firstPlan() == 0 ? " (" + data.rerollsLeft() + ")" : "  /  " + PRICES[i + firstPlan()] + " GC")
+                    : stage == 1 ? FirstBreath.KINDS.get(i).name()
                     : stage == 4 ? kind().answers().get(i).label()
                     : stage == 2 ? data.names().get(i) : Creation.BACKGROUNDS.get(i).name();
                 int indent = stage == 1 && h >= 20 ? 24 : 0;
@@ -237,10 +266,12 @@ public final class WhiteRoomScreen extends Screen {
             g.fill(r - 7, start, r - 5, start + thumb, SEA);
         }
         g.fill(l, b - 30, r, b, 0xffe1ebef);
-        if (stage > 0) button(g, mx, my, l + 5, 52, "Back", !waiting);
-        if (stage == 2 && !preview && data.rerollsLeft() > 0)
-            button(g, mx, my, l + 61, 104, "Reroll (" + data.rerollsLeft() + " left)", !waiting);
-        button(g, mx, my, r - 112, 107, stage == 5 ? "Enter Eternia" : stage == 0 ? "Listen" : "Continue", ready());
+        if (stage > 0) button(g, mx, my, l + 5, 52, data.exchange() && !replacing && (stage == 2 || data.names().isEmpty()) ? "Close" : "Back", !waiting);
+        if (stage == 2 && !preview && !replacing)
+            button(g, mx, my, l + 61, 104, "Reroll options", !waiting);
+        String next = stage == 6 ? (plan < 1 ? "Roll" : "Pay " + PRICES[plan] + " GC")
+            : data.exchange() ? (replacing ? "Confirm" : "Replace...") : stage == 5 ? "Enter Eternia" : stage == 0 ? "Listen" : "Continue";
+        button(g, mx, my, r - 112, 107, next, stage == 6 ? canBuy() : ready());
     }
 
     void button(GuiGraphicsExtractor g, int mx, int my, int x, int w, String label, boolean enabled) {
@@ -262,26 +293,40 @@ public final class WhiteRoomScreen extends Screen {
         int l = left(), by = bottom() - 24;
         if (choosing()) for (int i = 0; i < count(); i++) {
             if (inside(x, y, l + 5, rowY(i), split() - l - 10, rowH() - 2)) {
-                if (stage == 1) {
+                if (stage == 6) plan = i + firstPlan();
+                else if (stage == 1) {
                     if (lineage != i) answer = -1;
                     lineage = i;
-                } else if (stage == 2) power = i;
+                } else if (stage == 2) { power = i; replacing = false; }
                 else if (stage == 3) past = i;
                 else answer = i;
                 scroll = 0;
                 return true;
             }
         }
-        if (stage > 0 && inside(x, y, l + 5, by, 52, 18)) stage--;
-        else if (stage == 2 && !preview && data.rerollsLeft() > 0 && inside(x, y, l + 61, by, 104, 18)) {
-            waiting = true;
-            ClientPacketDistributor.sendToServer(new CreationChoice(CreationChoice.REROLL, 0, ""));
+        if (stage > 0 && inside(x, y, l + 5, by, 52, 18)) {
+            if (replacing) replacing = false;
+            else if (stage == 6 && (!data.exchange() || !data.names().isEmpty())) stage = 2;
+            else if (data.exchange()) Minecraft.getInstance().gui.setScreen(null);
+            else stage--;
+        } else if (stage == 2 && !preview && !replacing && inside(x, y, l + 61, by, 104, 18)) {
+            stage = 6; plan = -1;
         } else if (ready() && inside(x, y, l + panelW() - 112, by, 107, 18)) {
-            if (stage < 5) stage++;
+            if (stage == 6) {
+                if (!canBuy()) return true;
+                waiting = true;
+                ClientPacketDistributor.sendToServer(new CreationChoice(plan == 0 ? CreationChoice.REROLL : CreationChoice.BUY,
+                    PRICES[plan], "", data.ticket()));
+            } else if (data.exchange()) {
+                if (replacing) {
+                    ClientPacketDistributor.sendToServer(new CreationChoice(CreationChoice.REPLACE, power, data.names().get(power), data.ticket()));
+                    Minecraft.getInstance().gui.setScreen(null);
+                } else replacing = true;
+            } else if (stage < 5) stage++;
             else {
                 if (!preview) {
                     ClientPacketDistributor.sendToServer(new CreationChoice(CreationChoice.CONFIRM, power,
-                        FirstBreath.encode(kind(), answer, Creation.BACKGROUNDS.get(past).id(), data.rerollsLeft())));
+                        FirstBreath.encode(kind(), answer, Creation.BACKGROUNDS.get(past).id(), data.rerollsLeft()), data.ticket()));
                     confirmedAt = System.currentTimeMillis();
                 }
                 Minecraft.getInstance().gui.setScreen(null);
@@ -295,9 +340,9 @@ public final class WhiteRoomScreen extends Screen {
     /** Client entry: open the wishes, or refresh them after a reroll. Ignores a stray open just after confirming. */
     static void receive(CreationOpen o) {
         var mc = Minecraft.getInstance();
-        if (System.currentTimeMillis() - confirmedAt < 15000) return;
+        if (!o.exchange() && System.currentTimeMillis() - confirmedAt < 15000) return;
         if (mc.gui.screen() instanceof WhiteRoomScreen w && !w.preview) { w.update(o); return; }
-        if (eternia.compat.Compat.dreamsMenu() && pending == null) { pending = o; waited = 0; calm = 0; return; }
+        if (!o.exchange() && eternia.compat.Compat.dreamsMenu() && pending == null) { pending = o; waited = 0; calm = 0; return; }
         mc.gui.setScreen(new WhiteRoomScreen(o, false, 0));
     }
 

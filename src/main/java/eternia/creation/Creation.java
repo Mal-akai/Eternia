@@ -2,6 +2,7 @@ package eternia.creation;
 
 import eternia.artisans.PlayerPoints;
 import eternia.artisans.PlayerWord;
+import eternia.progress.GiftRolls;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -54,7 +55,11 @@ public final class Creation {
     public static void register() {
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && pending(p)) e.setCanceled(true); });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> {
-            OPEN.remove(e.getEntity().getUUID()); READY.remove(e.getEntity().getUUID()); });
+            TICKETS.remove(e.getEntity().getUUID()); OPEN.remove(e.getEntity().getUUID()); READY.remove(e.getEntity().getUUID()); });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent event) ->
+            event.getDispatcher().register(net.minecraft.commands.Commands.literal("gifts").executes(c -> {
+                shop(c.getSource().getPlayerOrException()); return 1;
+            })));
         WhiteRoom.register();
     }
 
@@ -75,17 +80,124 @@ public final class Creation {
         }
     }
 
-    public static void open(ServerPlayer p) {
+    private record Ticket(int number, boolean creation, List<String> ids) {}
+    private static final java.util.Map<UUID,Ticket> TICKETS = new java.util.HashMap<>();
+
+    private static List<ItemStack> wallet(ServerPlayer p) {
+        var coins = new ArrayList<ItemStack>();
+        var coin = com.eternia.glory.GloryMod.GOD_COIN.get();
+        for (int i=0; i<36; i++) {
+            ItemStack stack = p.getInventory().getItem(i);
+            if (stack.is(coin)) coins.add(stack);
+        }
+        if (p.getOffhandItem().is(coin)) coins.add(p.getOffhandItem());
+        return coins;
+    }
+
+    public static void shop(ServerPlayer p) {
+        if (pending(p) || PlayerPoints.journal(p).getBooleanOr("created", false)) open(p);
+        else p.sendSystemMessage(Component.literal("Finish character creation to visit the gift exchange."));
+    }
+
+    public static void open(ServerPlayer p) { open(p, ""); }
+    private static void open(ServerPlayer p, String notice) {
+        boolean exchange = !pending(p);
         var names = new ArrayList<String>(); var desc = new ArrayList<String>();
-        var pk = eternia.progress.Packages.offer(p);
-        if (pk != null) { names.add(pk.name() + "  •  " + pk.rarity()); desc.add(pk.preview()); }
-        PacketDistributor.sendToPlayer(p, new CreationOpen(names, desc, rerollsLeft(p), eternia.race.Birth.offered(p)));
+        var shown = GiftRolls.current(p);
+        for (var pk : shown) {
+            names.add(pk.name() + "  •  " + pk.rarity());
+            desc.add(pk.preview());
+        }
+        int ticket = p.getRandom().nextInt();
+        TICKETS.put(p.getUUID(), new Ticket(ticket, !exchange, shown.stream().map(o -> o.id()).toList()));
+        int coins = wallet(p).stream().mapToInt(ItemStack::getCount).sum();
+        PacketDistributor.sendToPlayer(p, new CreationOpen(names, desc, exchange ? 0 : rerollsLeft(p),
+            exchange ? "human" : eternia.race.Birth.offered(p), coins, ticket, exchange, notice));
     }
 
     static int rerollsLeft(ServerPlayer p) { return Math.max(0, REROLLS - PlayerPoints.journal(p).getIntOr("creationRerolls", 0)); }
 
+    /** Dedicated launch-test player only. Check the actual wallet and saved offers. */
+    public static String smokeRolls(ServerPlayer p) {
+        var inv = p.getInventory();
+        var before = inv.getItem(0);
+        var second = inv.getItem(1);
+        var coin = com.eternia.glory.GloryMod.GOD_COIN.get();
+        var totals = new java.util.EnumMap<eternia.progress.PowerRarity,Integer>(eternia.progress.PowerRarity.class);
+        for (var path : eternia.progress.Packages.ALL.values()) {
+            if (!path.id().startsWith("path_") || !PlayerWord.rollable(path.word())) continue;
+            for (var skill : path.skills()) if (!eternia.progress.Abilities.ALL.containsKey(skill.cast()))
+                throw new IllegalStateException("Missing skill " + skill.cast());
+            totals.merge(path.rarity().rarity(), 1, Integer::sum);
+        }
+        if (totals.size() != 6 || totals.values().stream().anyMatch(n -> n < 50))
+            throw new IllegalStateException("Gift path counts " + totals);
+        try {
+            inv.setItem(0, new ItemStack(coin, 4));
+            inv.setItem(1, new ItemStack(coin, 14));
+            int free = rerollsLeft(p), left = 18;
+            for (int cost : new int[]{2,6,10}) {
+                if (!buy(p, cost).isEmpty()) throw new IllegalStateException("Purchase failed " + cost);
+                var cards = GiftRolls.current(p);
+                left -= cost;
+                if (cards.stream().map(o -> o.id()).distinct().count() != 3 || !cards.equals(GiftRolls.current(p))
+                        || free != rerollsLeft(p) || inv.getItem(0).getCount() + inv.getItem(1).getCount() != left)
+                    throw new IllegalStateException("Gift purchase mismatch " + cost);
+                if (cost == 10 && cards.stream().anyMatch(o -> !List.of("Mythic","Transcendent").contains(o.rarity())))
+                    throw new IllegalStateException("Guaranteed gift below floor");
+            }
+            var hand = GiftRolls.saved(p);
+            if (buy(p, -1).isEmpty() || buy(p, 2).isEmpty() || !hand.equals(GiftRolls.saved(p)))
+                throw new IllegalStateException("Invalid purchase changed offers");
+            return "gift rolls OK " + totals;
+        } finally {
+            inv.setItem(0, before); inv.setItem(1, second);
+            GiftRolls.clear(p);
+            PlayerPoints.save(p);
+        }
+    }
+
+    static String buy(ServerPlayer p, int price) {
+        if (price != 2 && price != 6 && price != 10) return "Unknown price.";
+        var wallet = wallet(p);
+        if (wallet.stream().mapToInt(ItemStack::getCount).sum() < price) return "Not enough God Coins.";
+        var cards = GiftRolls.draw(p, price, List.of());
+        if (cards.size() != 3) return "Too few new compatible gifts. No coins spent.";
+        int due = price;
+        for (var stack : wallet) {
+            int n = Math.min(due, stack.getCount());
+            stack.shrink(n); due -= n;
+            if (due == 0) break;
+        }
+        p.getInventory().setChanged();
+        p.inventoryMenu.broadcastChanges();
+        GiftRolls.save(p, cards, price);
+        return "";
+    }
+
     public static void choice(CreationChoice c, net.neoforged.neoforge.network.handling.IPayloadContext ctx) {
-        if (!(ctx.player() instanceof ServerPlayer p) || !pending(p)) return;
+        if (!(ctx.player() instanceof ServerPlayer p) || !p.isAlive() || p.isSpectator()) return;
+        Ticket ticket = TICKETS.get(p.getUUID());
+        if (ticket == null || ticket.number() != c.ticket()) return;
+        TICKETS.remove(p.getUUID());
+        boolean creating = pending(p);
+        if (creating != ticket.creation()) return;
+        if (!ticket.ids().equals(GiftRolls.saved(p).stream().map(o -> o.id()).toList())) {
+            open(p, "A gift became unavailable. No coins spent.");
+            return;
+        }
+        if (!creating && !PlayerPoints.journal(p).getBooleanOr("created", false)) return;
+        if (c.action() == CreationChoice.BUY) { open(p, buy(p, c.ability())); return; }
+        if (!creating) {
+            var hand = GiftRolls.saved(p);
+            if (c.action() == CreationChoice.REPLACE && c.ability() >= 0 && c.ability() < hand.size()
+                    && (hand.get(c.ability()).name() + "  •  " + hand.get(c.ability()).rarity()).equals(c.background())) {
+                var pick = hand.get(c.ability());
+                GiftRolls.replace(p, pick);
+                p.sendSystemMessage(Component.literal("Your new gift is " + pick.name() + "."));
+            } else open(p);
+            return;
+        }
         if (c.action() == CreationChoice.REROLL) { reroll(p); open(p); }
         else if (c.action() == CreationChoice.CONFIRM) {
             var seal = FirstBreath.decode(c.background(), rerollsLeft(p));
@@ -97,10 +209,12 @@ public final class Creation {
     public static boolean reroll(ServerPlayer p) {
         if (!pending(p) || rerollsLeft(p) <= 0) return false;
         var d = PlayerPoints.journal(p);
+        var hand = GiftRolls.draw(p, 0, List.of());
+        if (hand.size() != 3) return false;
         d.putInt("creationRerolls", d.getIntOr("creationRerolls", 0) + 1);
-        PlayerWord.reroll(p);
+        if (!GiftRolls.fixed(p)) PlayerWord.reroll(p);
         eternia.race.Birth.reroll(p);
-        eternia.progress.Packages.offer(p);
+        GiftRolls.save(p, hand, 0);
         PlayerPoints.save(p);
         return true;
     }
@@ -117,12 +231,14 @@ public final class Creation {
         String backgroundId = seal.memory();
         if (!eternia.progress.Abilities.ALL.containsKey(kind.innate())
             || !eternia.progress.Skills.universal().contains(seal.answer().scroll())) return false;
-        var one = eternia.progress.Packages.offer(p);
-        var offers = one == null ? java.util.List.<eternia.progress.Packages.Offer>of() : java.util.List.of(one);
+        var offers = GiftRolls.current(p);
         var bg = BACKGROUNDS.stream().filter(b -> b.id().equals(backgroundId)).findFirst().orElse(null);
         if (bg == null || ability < 0 || ability >= offers.size()) return false;
         var pack = offers.get(ability);
         var d = PlayerPoints.journal(p);
+        GiftRolls.align(p, pack);
+        GiftRolls.clear(p);
+        TICKETS.remove(p.getUUID());
         String gift = pack.first();
         if (pack.pack() != null) eternia.progress.Packages.choose(p, pack.pack());
         d.putBoolean("created", true);
