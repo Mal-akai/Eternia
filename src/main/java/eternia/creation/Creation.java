@@ -83,17 +83,6 @@ public final class Creation {
     private record Ticket(int number, boolean creation, List<String> ids) {}
     private static final java.util.Map<UUID,Ticket> TICKETS = new java.util.HashMap<>();
 
-    private static List<ItemStack> wallet(ServerPlayer p) {
-        var coins = new ArrayList<ItemStack>();
-        var coin = com.eternia.glory.GloryMod.GOD_COIN.get();
-        for (int i=0; i<36; i++) {
-            ItemStack stack = p.getInventory().getItem(i);
-            if (stack.is(coin)) coins.add(stack);
-        }
-        if (p.getOffhandItem().is(coin)) coins.add(p.getOffhandItem());
-        return coins;
-    }
-
     public static void shop(ServerPlayer p) {
         if (pending(p) || PlayerPoints.journal(p).getBooleanOr("created", false)) open(p);
         else p.sendSystemMessage(Component.literal("Finish character creation to visit the gift exchange."));
@@ -110,7 +99,7 @@ public final class Creation {
         }
         int ticket = p.getRandom().nextInt();
         TICKETS.put(p.getUUID(), new Ticket(ticket, !exchange, shown.stream().map(o -> o.id()).toList()));
-        int coins = wallet(p).stream().mapToInt(ItemStack::getCount).sum();
+        int coins = (int) Math.min(Integer.MAX_VALUE, com.eternia.glory.shop.Purse.total(p));
         PacketDistributor.sendToPlayer(p, new CreationOpen(names, desc, exchange ? 0 : rerollsLeft(p),
             exchange ? "human" : eternia.race.Birth.offered(p), coins, ticket, exchange, notice));
     }
@@ -172,18 +161,10 @@ public final class Creation {
 
     static String buy(ServerPlayer p, int price) {
         if (price != 2 && price != 6 && price != 10) return "Unknown price.";
-        var wallet = wallet(p);
-        if (wallet.stream().mapToInt(ItemStack::getCount).sum() < price) return "Not enough God Coins.";
+        if (com.eternia.glory.shop.Purse.total(p) < price) return "Not enough God Coins.";
         var cards = GiftRolls.draw(p, price, List.of());
         if (cards.size() != 3) return "Too few new compatible gifts. No coins spent.";
-        int due = price;
-        for (var stack : wallet) {
-            int n = Math.min(due, stack.getCount());
-            stack.shrink(n); due -= n;
-            if (due == 0) break;
-        }
-        p.getInventory().setChanged();
-        p.inventoryMenu.broadcastChanges();
+        if (!com.eternia.glory.shop.Purse.spend(p, price)) return "Not enough God Coins.";   // bank first, then carried
         GiftRolls.save(p, cards, price);
         return "";
     }

@@ -252,7 +252,17 @@ public final class SmokeClient {
             case 120 -> { tell(mc, "storm"); log(mc, "60-forecast-act-of-god"); }
             case 121 -> { op(mc, "kill @e[type=!player,distance=..80]"); op(mc, "eternia_ability power_not_today 100"); op(mc, "summon minecraft:vindicator 0.5 250 -3.5 {NoAI:1b,Health:3f,NeoForgeData:{eternia_awakened:-1}}"); }
             case 122 -> { tell(mc, "near death"); log(mc, "61-not-today-near-death"); }
-            case 123 -> { op(mc, "kill @e[type=!player,distance=..80]"); op(mc, "weather clear"); op(mc, "fill -16 249 -30 16 249 30 minecraft:air"); op(mc, "gamemode spectator"); overworld(mc); LOG.info("Eternia UI step done"); }
+            case 123 -> { op(mc, "kill @e[type=!player,distance=..80]"); op(mc, "weather clear"); op(mc, "fill -16 249 -30 16 249 30 minecraft:air"); op(mc, "gamemode spectator"); overworld(mc); }
+            // The Glory shop, opened by the real command: bank, abilities, then a spin of the wheel.
+            case 124 -> { op(mc, "gamemode creative"); op(mc, "item replace entity @s hotbar.0 with minecraft:iron_ingot 12"); op(mc, "item replace entity @s hotbar.1 with eternia_glory:god_coin 40"); op(mc, "item replace entity @s inventory.4 with minecraft:diamond_sword"); }
+            case 125 -> mc.player.connection.sendCommand("glory shop");
+            case 126 -> log(mc, "62-shop-bank");
+            case 127 -> { com.eternia.glory.shop.ShopShots.page(mc, 1); log(mc, "63-shop-abilities"); }
+            case 128 -> { com.eternia.glory.shop.ShopShots.page(mc, 2); log(mc, "64-shop-upgrade"); }
+            case 129 -> { com.eternia.glory.shop.ShopShots.spin(mc); log(mc, "65-shop-spinning"); }
+            case 130 -> {}
+            case 131 -> log(mc, "66-shop-result");
+            case 132 -> { mc.gui.setScreen(null); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }

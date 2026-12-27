@@ -46,6 +46,7 @@ sourceSets.test.java {
     include 'eternia/dragonkind/**'
     include 'eternia/mythic/**'
     include 'eternia/progress/**'
+    include 'com/eternia/glory/shop/**'
 }
 tasks.register('taoTest', JavaExec) {
     dependsOn testClasses
@@ -89,6 +90,15 @@ tasks.register('masteryTest', JavaExec) {
     enableAssertions = true
 }
 tasks.named('check') { dependsOn 'masteryTest' }
+
+// The upgrade wheel's odds; part of `check`.
+tasks.register('upgradeTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.eternia.glory.shop.UpgradeOddsTest'
+    enableAssertions = true
+}
+tasks.named('check') { dependsOn 'upgradeTest' }
 
 // Eternia's tests are runnable programs (taoTest, modelTest, flightTest, mythicTest, masteryTest), not JUnit classes.
 tasks.named('test') { failOnNoDiscoveredTests = false }

@@ -37,6 +37,7 @@ public final class GloryMod {
    public GloryMod(IEventBus modBus) {
       ITEMS.register(modBus);
       TABS.register(modBus);
+      com.eternia.glory.shop.GloryShop.register(modBus);
       NeoForge.EVENT_BUS.addListener(GloryCommands::register);
       NeoForge.EVENT_BUS.addListener(GloryLedger::onLogin);
       NeoForge.EVENT_BUS.addListener(CoinFlipManager::tick);
