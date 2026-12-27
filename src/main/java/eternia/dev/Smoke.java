@@ -30,10 +30,15 @@ public final class Smoke {
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
     }
 
+    /** For working on demonkind: {@code DEMON_ONLY=1 ./gradlew runServer -Psmoke} runs only its test and stops, in about 20 seconds. */
+    private static final boolean DEMONS = System.getenv("DEMON_ONLY") != null;
+
     private static void started(ServerStartedEvent e) {
         // Eternia's custom dimensions make vanilla flag the world as "experimental" and ask once before opening
         // it in singleplayer. Pre-confirm so the automated client can open the test world without a click.
         if (e.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
+        if (Boolean.getBoolean("eternia.demonlook")) return;
+        if (DEMONS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
         LOG.info("Eternia smoke: {}", eternia.rewards.LootTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.dailyTest(e.getServer().overworld()));
         run(e.getServer(), "forceload add ~ ~");
@@ -59,6 +64,7 @@ public final class Smoke {
 
     /** When the test player joins: face north, slightly down, and place both creatures in plain view. */
     private static void joined(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) {
+        if (Mock.is(e.getEntity()) || DEMONS || Boolean.getBoolean("eternia.demonlook")) return;
         var server = e.getEntity().level().getServer();
         if (server == null) return;
         String who = e.getEntity().getScoreboardName();
@@ -89,6 +95,7 @@ public final class Smoke {
             boolean made = eternia.creation.Creation.complete(player, 1, "warrior");
             boolean again = eternia.creation.Creation.complete(player, 0, "scholar");
             LOG.info("Eternia smoke: {}", eternia.creation.Creation.smokeRace(player));
+            LOG.info("Eternia smoke: {}", eternia.creation.Creation.smokeBackgrounds(player));
             LOG.info("Eternia smoke: creation pending={} reroll={} word {} -> {} (different={}), created={}, second attempt refused={}, gift={}, owned={}",
                 pending, rerolled, first, second, !first.equals(second), made, !again,
                 eternia.artisans.PlayerPoints.journal(player).getStringOr("gift", ""), eternia.progress.Progress.owned(player));
@@ -218,7 +225,7 @@ public final class Smoke {
         LOG.info("Eternia smoke: placed creatures in front of {}", who);
     }
 
-    private static boolean lairsTested;
+    private static boolean lairsTested, demonsTested;
 
     /**
      * Runs a test with the player's birth ability set aside. It is rolled at random, and some of them dodge or soften
@@ -232,6 +239,11 @@ public final class Smoke {
     }
 
     private static void tick(ServerTickEvent.Post e) {
+        if (!demonsTested && e.getServer().isDedicatedServer() && eternia.dragonkind.LairTest.ready(e.getServer().overworld())) {
+            demonsTested = true;
+            LOG.info("Eternia smoke: {}", eternia.race.DemonTest.test(e.getServer().overworld()));
+            if (DEMONS) e.getServer().halt(false);
+        }
         if (!lairsTested && eternia.dragonkind.LairTest.ready(e.getServer().overworld())) {
             lairsTested = true;
             LOG.info("Eternia smoke: {}", eternia.dragonkind.LairTest.test(e.getServer().overworld()));

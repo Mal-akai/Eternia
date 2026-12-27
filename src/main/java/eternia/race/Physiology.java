@@ -34,9 +34,9 @@ import java.util.List;
  * <ul>
  * <li><b>Dragon Physiology</b>: Dragon Scales and Dragon Body (passive armour, health, strength, a bigger frame);
  * active Dragon Eye, Dragon Claw, Dragon Wings, Dragon Breath and Dragon's Presence.</li>
- * <li><b>Demon Physiology</b>: Energy Body (double mana that refills fast); <b>Mana Is Life</b> (at 0 mana you lose
- * health very fast, then die); Dematerialize (ghost form: physical damage passes through you, magic hits twice as hard,
- * and it drains mana); Mana Sense.</li>
+ * <li><b>Demon Physiology</b>: five tiers from Cambion to Baron ({@link Demon}); Energy Body (far more mana, and it
+ * refills fast); <b>Mana Is Life</b> (at 0 mana you lose health very fast, then die); Dematerialize (ghost form: physical
+ * damage passes through you, magic hits twice as hard, and it drains mana); Mana Sense.</li>
  * <li><b>Elves and halflings</b>: humans born all mana or all body ({@link Birth}).</li>
  * <li><b>Lizardfolk</b>: humans being turned into half-dragons by the hearts they ate ({@link DragonBlood}).</li>
  * <li><b>Vampire</b>: elves who drank humankind's blood ({@link Vampire}).</li>
@@ -50,10 +50,10 @@ public final class Physiology {
     private Physiology() {}
 
     public static final List<String> DRAGON_SKILLS = List.of("dragon_eye", "dragon_claw", "dragon_wings", "dragon_breath", "dragons_presence", "dragon_tail");
-    public static final List<String> DEMON_SKILLS = List.of("demon_dematerialize", "demon_mana_sense");
 
     static final Identifier ARMOR = id("race_armor"), TOUGH = id("race_toughness"), HEALTH = id("race_health"), STRENGTH = id("race_strength"),
-        SIZE = id("race_size"), MANA = id("race_mana"), STAMINA = id("race_stamina"), SPEED = id("race_speed");
+        SIZE = id("race_size"), MANA = id("race_mana"), STAMINA = id("race_stamina"), SPEED = id("race_speed"),
+        DEAL_HEALTH = id("soul_deal_health"), DEAL_MIGHT = id("soul_deal_might"), DEAL_HASTE = id("soul_deal_haste");
     private static final Identifier ACCURACY = id("race_accuracy"), CRIT = id("race_crit"), DODGE = id("race_dodge");
     static Identifier id(String s) { return Identifier.fromNamespaceAndPath("eternia", s); }
 
@@ -64,11 +64,12 @@ public final class Physiology {
         Undeath.register();
         DragonBlood.register();
         Vampire.register();
+        Demon.register();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) grant(p); });
     }
 
     /** Racial and Wish skills: never sold as scrolls or dropped as books. */
-    public static boolean intrinsic(String id) { return DRAGON_SKILLS.contains(id) || DEMON_SKILLS.contains(id) || id.startsWith("wish_"); }
+    public static boolean intrinsic(String id) { return DRAGON_SKILLS.contains(id) || id.startsWith("demon_") || id.startsWith("wish_"); }
 
     public static String race(ServerPlayer p) { return eternia.artisans.PlayerPoints.journal(p).getStringOr("race", ""); }
     static CompoundTag d(ServerPlayer p) { return p.getPersistentData(); }
@@ -90,7 +91,9 @@ public final class Physiology {
         Vampire.tick(p, r);
         if (p.tickCount % 20 == 0) DragonBlood.second(p, r);
         if (r.equals(Birth.ELF)) Birth.elfTick(p);
-        if (r.equals("demon")) demonTick(p, l);
+        if (r.equals("demon")) { Demon.tick(p); Possession.tick(p); if (p.tickCount % 20 == 0) DemonArts.second(p); }
+        else if (ghost(p)) { Possession.leave(p, null); Phasing.out(p); setGhost(p, false); }   // no longer a demon
+        if (p.tickCount % 10 == 1) DemonLook.update(p);
         NaturalWings.tick(p);
     }
 
@@ -99,17 +102,22 @@ public final class Physiology {
         // Supplement the single body rank already granted at creation, including on existing saves.
         // Keep these outside the training budget and remove them automatically on race changes.
         boolean human = Birth.humankind(r);
+        int tier = Demon.tier(p);
+        var deal = SoulDeal.gift(p);
         mod(p, eternia.power.Stats.ACCURACY, ACCURACY, human ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, eternia.power.Stats.CRIT_CHANCE, CRIT, human ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, eternia.power.Stats.DODGE, DODGE, demon ? 1.5 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.ARMOR, ARMOR, dragon ? 5 : lizard ? 3 : scaled ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.ARMOR_TOUGHNESS, TOUGH, dragon ? 2 : lizard ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.MAX_HEALTH, HEALTH, (dragon ? 6 : r.equals(Undeath.SKELETON) || elf ? -4 : halfling ? 6 : lizard || vampire ? 4 : 0) + (scaled ? 2 : 0), AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, (dragon ? 1 : halfling ? 2 : elf ? -.5 : lizard ? 1.5 : vampire ? 3 : 0) + (scaled ? .5 : 0), AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.MAX_HEALTH, HEALTH, (dragon ? 6 : r.equals(Undeath.SKELETON) || elf ? -4 : halfling ? 6 : lizard || vampire ? 4 : 0) + (scaled ? 2 : 0) + (demon ? 2 * (tier - 1) + (Demon.kind(p) == DemonKind.DIABLO ? 4 : 0) : 0), AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, (dragon ? 1 : halfling ? 2 : elf ? -.5 : lizard ? 1.5 : vampire ? 3 : demon && Demon.kind(p) == DemonKind.DIABLO ? 1 : 0) + (scaled ? .5 : 0), AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.SCALE, SIZE, dragon ? .12 : halfling ? -.3 : lizard ? .06 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        mod(p, eternia.power.Stats.MAX_MANA, MANA, demon ? 1 : elf || halfling ? Birth.mana(r) - 1 : vampire ? Birth.mana(Birth.ELF) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(p, eternia.power.Stats.MAX_MANA, MANA, demon ? Demon.MANA[tier] - 1 : elf || halfling ? Birth.mana(r) - 1 : vampire ? Birth.mana(Birth.ELF) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, eternia.power.Stats.MAX_STAMINA, STAMINA, elf || halfling ? Birth.stamina(r) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, Attributes.MOVEMENT_SPEED, SPEED, demon ? .025 : halfling ? .1 : vampire ? .15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(p, Attributes.MAX_HEALTH, DEAL_HEALTH, deal == SoulDeal.Gift.VIGOR ? 6 : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.ATTACK_DAMAGE, DEAL_MIGHT, deal == SoulDeal.Gift.MIGHT ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.MOVEMENT_SPEED, DEAL_HASTE, deal == SoulDeal.Gift.HASTE ? .15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         if (dragon && d(p).getBooleanOr("eternia_dragon_eye", false)) p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false));
     }
 
@@ -120,36 +128,26 @@ public final class Physiology {
         inst.addOrUpdateTransientModifier(new AttributeModifier(id, v, op));
     }
 
-    static void demonTick(ServerPlayer p, ServerLevel l) {
-        if (p.isCreative() || p.isSpectator()) return;
-        var v = eternia.power.Vitals.of(p);
-        boolean ghost = ghost(p);
-        if (p.tickCount % 20 == 0) {
-            // Energy Body refills mana fast; ghost form drains it instead.
-            if (ghost) v.setMana(v.mana() - Math.max(3, v.maxMana() * .04) * (100 - eternia.progress.MasteryRules.saving(eternia.progress.Mastery.level(p, "demon_dematerialize"))) / 100);
-            else v.setMana(v.mana() + v.maxMana() * .03);
-            if (ghost && v.mana() <= 0) setGhost(p, false);
-        }
-        // Mana Is Life: an empty demon comes apart.
-        if (v.mana() < 1 && p.tickCount % 10 == 0) {
-            p.hurtServer(l, p.damageSources().magic(), 2f);
-            l.sendParticles(ParticleTypes.SOUL, p.getX(), p.getY() + 1, p.getZ(), 6, .3, .5, .3, .02);
-            if (p.tickCount % 40 == 0) p.sendSystemMessage(Component.literal("Your body is coming apart. Restore your mana!").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD), true);
-        }
-        if (ghost && p.tickCount % 4 == 0) l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + .9, p.getZ(), 2, .25, .5, .25, .01);
-    }
-
-
     // ---- ghost form ------------------------------------------------------------------------------------------
 
     public static boolean ghost(ServerPlayer p) { return d(p).getBooleanOr("eternia_ghost", false); }
 
     static void setGhost(ServerPlayer p, boolean on) {
         d(p).putBoolean("eternia_ghost", on);
+        if (!on) Possession.leave(p, null);
+        DemonLook.update(p);
         if (on) p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 20 * 60 * 10, 0, false, false));
         else p.removeEffect(MobEffects.INVISIBILITY);
         p.level().playSound(null, p.blockPosition(), on ? SoundEvents.SOUL_ESCAPE.value() : SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.PLAYERS, 1f, on ? .8f : 1.4f);
-        p.sendSystemMessage(Component.literal(on ? "You dematerialize. Blades pass through you, but magic burns twice as deep." : "You take form again.").withStyle(ChatFormatting.DARK_PURPLE), true);
+        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of(on ? "You are a **ghost**. {+Blades pass through you}, {-magic hurts twice as much}." + (Demon.tier(p) >= Demon.CONSTABLE ? " **Walk into walls. Sneak to sink.**" : "") : "You take form again.").withStyle(ChatFormatting.DARK_PURPLE), true);
+    }
+
+    /** Toggles ghost form. Nobody takes form inside a wall. */
+    static boolean ghostForm(ServerPlayer p) {
+        if (!race(p).equals("demon")) return false;
+        if (ghost(p) && !Possession.busy(p) && Phasing.inside(p)) return Demon.refuse(p, "{-Step out of the wall first.}");
+        setGhost(p, !ghost(p));
+        return true;
     }
 
     /** Magical damage: Eternia elemental hits, potions, breath, sonic booms, wither. */
@@ -172,6 +170,7 @@ public final class Physiology {
     static void attack(AttackEntityEvent e) {
         if (e.getEntity() instanceof ServerPlayer p && race(p).equals("demon") && ghost(p)) {
             e.setCanceled(true);
+            if (Possession.worn(p) != null) { Possession.strike(p, e.getTarget()); return; }
             p.sendSystemMessage(Component.literal("Your hand passes through. Take form to strike.").withStyle(ChatFormatting.GRAY), true);
         }
     }
@@ -235,7 +234,7 @@ public final class Physiology {
                 }
                 l.playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.PLAYERS, .8f, 1.5f);
             }
-            case "ghost" -> setGhost(p, !ghost(p));
+            case "ghost" -> ghostForm(p);
             case "sense" -> {
                 for (LivingEntity t : l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(28), x -> x != p))
                     t.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0, false, false));
@@ -288,7 +287,7 @@ public final class Physiology {
         act(p, "wings"); boolean spread = wings(p); act(p, "wings");
         out.append(String.format(" dragon armour %.0f, scale %.2f, wings open %b", armor, scale, spread));
         j.putString("race", "demon"); passives(p, "demon");
-        double mana = eternia.power.Vitals.of(p).maxMana();
+        double mana = eternia.artisans.PlayerPoints.manaMax(p);
         act(p, "ghost");
         boolean ghostOn = ghost(p);
         float h0 = p.getHealth();

@@ -26,6 +26,30 @@ Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): disasters at least 10x big
 - **Operator commands:** `/disaster quake <1-10> [shake|split|smash|volcano]`, `/disaster volcano`, `/disaster builds <true|false>`. `/disaster stop` stops it all.
 - **Test:** the server launch test raises a mountain, opens a rift beside a house and runs a whole eruption. Pictures: `-Deternia.smoke.disaster=split`, `smash` or `volcano`.
 
+# Demonkind rises: five tiers, Virtues and Sins
+
+Author: Claude. Designed by GOD/Noxys (27 Dec 2026); details and numbers in `docs/DEMONKIND.md`.
+
+- **Five tiers:** Cambion, Servitor, Constable, Adjudicator, Baron or Baroness. **Kill to rise**: the Tao you devour becomes essence. **Codex > Racial** shows what each tier needs and opens.
+- **Servitor:** energy theft and spirit damage are **halved**, but **iron, gold and copper weapons hurt 50% more**.
+- **Constable:** ghosts **walk through walls**. Bedrock, silver and lead stop them. Sneak to sink, jump to rise.
+- **Adjudicator:** **Exorcism**, and **Possession**: wear a creature's body, or ask a player to let you in.
+- **Baron:** command lesser demons, step into the **spirit world**, make **soul deals**, send souls to **heaven or hell**.
+- **Births:** 1 demon in 100 is one of the **7 Virtues** (a halo, healing +25%, a **Death Ward** that lets nothing die) or **7 Sins** (a broken halo and aura, **forced possession**). Each has a power of its own. **Djinn, Fae, Devils and Diablo** are 12% each.
+- **Race reroll:** demons can use it now. **Your tier stays.**
+- **Fixed:** a demon's double Mana, fast refill and ghost drain worked on a hidden pool. They now use the **Mana bar you see**.
+
+# Straightforward backgrounds that pick your starting items
+
+Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): the backgrounds seemed random.
+
+- **Eight plain jobs** replace the old six: **Adventurer, Warrior, Guard, Hunter, Rogue, Scholar, Blacksmith and Farmer**.
+- **Each one chooses your starting items,** one small stat bonus and one skill scroll. Three of the old ones had no scroll.
+- **The White Room shows what each is good at** under its name, with gear in bold.
+- **No dead scrolls:** a Scholar with too little mana for Magic Sense (a halfling, for example) gets Meditate instead.
+- **Existing characters keep** their items and bonuses. Kits and bonuses are first drafts.
+- **Test:** the client launch test checks that every item and scroll exists and can be used.
+
 # Earning Physical and Magika Points
 
 Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): "how do players actually gain more physical and magika points". All numbers are drafts.

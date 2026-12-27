@@ -30,6 +30,7 @@ grep -q "Eternia smoke: mythical beasts OK" smoke-server.log || fail "mythical b
 grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "mimics FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls: $(grep -o "living souls FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: undead forms OK" smoke-server.log || fail "undead forms: $(grep -o "undead forms FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: demonkind OK" smoke-server.log || fail "demonkind: $(grep -o "demonkind FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: tribes OK" smoke-server.log || fail "piglin and hoglin instincts: $(grep -o "tribes FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: common folk OK" smoke-server.log || fail "villagers: $(grep -o "common folk FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: disasters reshape the land OK" smoke-server.log || fail "disasters: $(grep -o "disasters reshape the land FAILED.*" smoke-server.log | head -1)" smoke-server.log
@@ -79,6 +80,7 @@ grep -q "natural ground OK" smoke-client.log || fail "quakes no longer know natu
 grep -q "Eternia smoke: glory shop OK" smoke-client.log || fail "glory shop: $(grep -o "glory shop FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "gift themes OK" smoke-client.log || fail "the three abilities of a roll do not belong together" smoke-client.log
 grep -q "Eternia smoke: race reroll OK" smoke-client.log || fail "the paid race reroll" smoke-client.log
+grep -q "Eternia smoke: backgrounds OK" smoke-client.log || fail "backgrounds: $(grep -o "backgrounds FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: earning points OK" smoke-client.log || fail "earning points: $(grep -o "earning points FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: births OK" smoke-client.log || fail "elves and halflings: $(grep -o "births FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: spells OK" smoke-client.log || fail "spells: $(grep -o "spells FAILED.*" smoke-client.log | head -1)" smoke-client.log

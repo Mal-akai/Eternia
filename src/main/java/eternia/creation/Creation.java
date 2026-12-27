@@ -28,21 +28,64 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class Creation {
     private Creation() {}
     public static final int REROLLS = 2;
-    /** Backgrounds: id, the stat it trained (Body index), the skill scroll it brings ("" none). PROVISIONAL kits. */
-    public record Background(String id, String name, String story, int stat, String book, List<String> items) {}
+    /**
+     * Backgrounds: plain jobs that choose what a player starts with (GOD/Noxys, 27 Dec 2026: "more straight forward like
+     * adventurer warrior scholar stuff like that and it chooses your starting items"). Each has a few words on what it is
+     * good at, the one stat rank it trained (Body index) with that rank spelled out, one skill scroll and a kit. PROVISIONAL kits.
+     */
+    public record Background(String id, String name, String good, String story, int stat, String bonus, String book, List<String> items) {}
     public static final List<Background> BACKGROUNDS = List.of(
-        new Background("warrior", "Hearth Guard", "You held a gap in a wall of green timber.\n+0.5 melee damage\nDriving Blow skill scroll", 2, "technique_driving_blow",
+        new Background("adventurer", "Adventurer", "Travels fast", "You never slept in the same place twice.", 0, "+5% speed, +0.5 dodge", "dash",
+            List.of("minecraft:stone_sword", "minecraft:leather_boots", "minecraft:oak_boat", "minecraft:white_bed", "minecraft:compass", "minecraft:map", "minecraft:torch*24", "minecraft:cooked_beef*12")),
+        new Background("warrior", "Warrior", "Hits hard", "You held the line when others ran.", 2, "+0.5 melee damage", "technique_driving_blow",
             List.of("minecraft:iron_sword", "minecraft:shield", "minecraft:leather_helmet", "minecraft:leather_chestplate", "minecraft:leather_leggings", "minecraft:leather_boots", "minecraft:bread*8")),
-        new Background("explorer", "Dragon Scout", "You mapped the flight paths of dragons.\n+5% speed and +0.5 evasion\nPassing Step skill scroll", 0, "dash",
-            List.of("minecraft:cooked_beef*12", "minecraft:map", "minecraft:compass", "minecraft:oak_boat", "minecraft:torch*24", "minecraft:white_bed", "minecraft:spyglass")),
-        new Background("crafter", "Stone Mason", "You cut a shelter into a cliff.\n+5% mining speed", 5, "",
-            List.of("minecraft:stone_pickaxe", "minecraft:stone_axe", "minecraft:stone_shovel", "minecraft:crafting_table", "minecraft:furnace", "minecraft:oak_log*32", "minecraft:iron_ingot*8", "minecraft:bread*6")),
-        new Background("scholar", "Rune Scribe", "You traced the flow of Tao in ink.\n+1 accuracy, +1% crit\nMagic Sense skill scroll", 6, "magic_sense",
-            List.of("eternia_artisans:magic_ink*2", "minecraft:paper*16", "minecraft:writable_book", "minecraft:lantern", "minecraft:bread*8")),
-        new Background("warden", "Sun Warden", "You stood watch beneath the artificial sun.\n+1 armor", 3, "",
-            List.of("minecraft:shield", "minecraft:iron_chestplate", "minecraft:lantern", "minecraft:bread*8")),
-        new Background("climber", "Wyrm Climber", "You scaled the cliffs beneath a dragon nest.\n+0.04 jump strength and +0.5 safe fall distance", 1, "",
-            List.of("minecraft:water_bucket", "minecraft:ladder*32", "minecraft:leather_boots", "minecraft:bread*8")));
+        new Background("guard", "Guard", "Takes hits", "Nothing got past your gate. Almost nothing.", 3, "+1 armor", "universal_braced_guard",
+            List.of("minecraft:iron_chestplate", "minecraft:shield", "minecraft:stone_sword", "minecraft:lantern", "minecraft:bread*8")),
+        new Background("hunter", "Hunter", "Fights from afar", "You ate what you caught, so you got good at catching.", 6, "+1 accuracy, +1% crit", "art_hamstring",
+            List.of("minecraft:bow", "minecraft:arrow*48", "minecraft:stone_axe", "minecraft:leather_boots", "minecraft:cooked_beef*8")),
+        new Background("rogue", "Rogue", "Strikes fast", "Locked doors were only ever a suggestion.", 7, "+0.08 attack speed", "art_backstep",
+            List.of("minecraft:stone_sword", "minecraft:leather_boots", "minecraft:ender_pearl*3", "minecraft:ladder*16", "minecraft:bread*8")),
+        new Background("scholar", "Scholar", "Senses magic", "You read about dragons. You had questions.", 6, "+1 accuracy, +1% crit", "magic_sense",
+            List.of("eternia_artisans:magic_ink*2", "minecraft:writable_book", "minecraft:book*3", "minecraft:paper*16", "minecraft:lantern", "minecraft:bread*8")),
+        new Background("blacksmith", "Blacksmith", "Mines and crafts", "You smelled of coal and nobody dared mention it.", 5, "+5% mining speed", "universal_patient_hands",
+            List.of("minecraft:iron_pickaxe", "minecraft:stone_axe", "minecraft:crafting_table", "minecraft:furnace", "minecraft:iron_ingot*8", "minecraft:coal*16", "minecraft:bread*6")),
+        new Background("farmer", "Farmer", "Never goes hungry", "Up before the sun, and harder to push over than the ox.", 4, "+5% knockback resistance", "art_meditate",
+            List.of("minecraft:iron_hoe", "minecraft:water_bucket", "minecraft:wheat_seeds*16", "minecraft:carrot*8", "minecraft:potato*8", "minecraft:bone_meal*16", "minecraft:bread*12")));
+    /** For anyone who can't learn their background's scroll yet, such as a halfling Scholar with almost no mana. */
+    static final String SPARE_SCROLL = "art_meditate";
+
+    /** One line of a kit, such as "minecraft:bread*8". Empty if the item doesn't exist. */
+    static ItemStack stack(String spec) {
+        String[] parts = spec.split("\\*");
+        var item = BuiltInRegistries.ITEM.getOptional(Identifier.parse(parts[0])).orElse(null);
+        return item == null ? ItemStack.EMPTY : new ItemStack(item, parts.length > 1 ? Integer.parseInt(parts[1]) : 1);
+    }
+
+    /** Launch test: every kit is real and fits its stacks, and every scroll can be learned from a scroll. */
+    public static String smokeBackgrounds(ServerPlayer p) {
+        var bad = new StringBuilder();
+        if (BACKGROUNDS.stream().map(Background::id).distinct().count() != BACKGROUNDS.size()) bad.append(" same id twice");
+        for (var b : BACKGROUNDS) {
+            for (String spec : b.items()) {
+                var s = stack(spec);
+                if (s.isEmpty() || s.getCount() > s.getMaxStackSize()) bad.append(' ').append(b.id()).append(": ").append(spec);
+            }
+            if (!eternia.progress.Skills.universal().contains(b.book())) bad.append(' ').append(b.id()).append(": scroll ").append(b.book());
+        }
+        if (!eternia.progress.Skills.universal().contains(SPARE_SCROLL) || eternia.progress.Skills.requirement(p, SPARE_SCROLL) != null) bad.append(" spare scroll");
+        String human = scroll(p, "magic_sense");
+        if (!human.equals("magic_sense")) bad.append(" a human can't learn Magic Sense");
+        var j = PlayerPoints.journal(p);
+        String born = eternia.race.Birth.as(p);
+        try {
+            j.putString(eternia.race.Birth.AS, eternia.race.Birth.HALFLING);
+            if (!scroll(p, "magic_sense").equals(SPARE_SCROLL)) bad.append(" a halfling gets a scroll it can't learn");
+        } finally { j.putString(eternia.race.Birth.AS, born); }
+        return bad.isEmpty() ? "backgrounds OK, " + BACKGROUNDS.size() : "backgrounds FAILED:" + bad;
+    }
+
+    /** The background's scroll, or the spare one if this player can't learn it. */
+    private static String scroll(ServerPlayer p, String book) { return eternia.progress.Skills.requirement(p, book) == null ? book : SPARE_SCROLL; }
 
     private static final Set<UUID> OPEN = new HashSet<>();
     /** Players whose client said it is in control (arrival cutscene over). Others wait, at most a minute. */
@@ -101,7 +144,8 @@ public final class Creation {
         TICKETS.put(p.getUUID(), new Ticket(ticket, !exchange, shown.stream().map(o -> o.id()).toList()));
         int coins = (int) Math.min(Integer.MAX_VALUE, com.eternia.glory.shop.Purse.total(p));
         PacketDistributor.sendToPlayer(p, new CreationOpen(names, desc, exchange ? 0 : rerollsLeft(p),
-            exchange ? eternia.race.Physiology.race(p) : eternia.race.Birth.offered(p), coins, ticket, exchange, notice, eternia.progress.GiftTheme.line(shown)));
+            exchange ? eternia.race.Demon.shown(p) : eternia.race.Birth.offered(p), coins, ticket, exchange, notice, eternia.progress.GiftTheme.line(shown),
+            "demon:1:" + eternia.race.Demon.offered(p).id()));
     }
 
     static int rerollsLeft(ServerPlayer p) { return Math.max(0, REROLLS - PlayerPoints.journal(p).getIntOr("creationRerolls", 0)); }
@@ -175,11 +219,18 @@ public final class Creation {
     /** Pays for a new birth and gives it. Always returns what happened, for the reroll page. */
     static String buyRace(ServerPlayer p) {
         boolean made = !pending(p);
-        if (made && !eternia.race.Birth.humankind(eternia.race.Physiology.race(p))) return "{-Only living humankind can reroll. No coins spent.}";
+        boolean demon = made && eternia.race.Demon.is(p);
+        if (made && !demon && !eternia.race.Birth.humankind(eternia.race.Physiology.race(p))) return "{-Only demons and living humankind can reroll. No coins spent.}";
         if (!com.eternia.glory.shop.Purse.spend(p, RACE_PRICE)) return "{-Not enough God Coins.}";
+        var kind = demon || !made ? eternia.race.Demon.reroll(p) : null;
+        if (demon) {
+            eternia.race.Demon.give(p, kind);
+            eternia.progress.Progress.sync(p);
+            return "{+You are now " + kind.named() + ".} Your tier stays.\n" + kind.power + "\n" + kind.shared();
+        }
         String birth = eternia.race.Birth.again(p, made);
         if (made) eternia.progress.Progress.sync(p);
-        String result = (made ? "You are now " : "Choose Humankind and you are born ") + (birth.equals("human") ? "a human" : eternia.race.Birth.name(birth)) + ".";
+        String result = (made ? "You are now " : "Choose Humankind and you are born ") + (birth.equals("human") ? "a human" : eternia.race.Birth.name(birth)) + "." + (made ? "" : " Choose Demonkind and you are born " + kind.named() + ".");
         if (made) p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("SYSTEMUS • **" + result + "**"));
         return "{+" + result + "}" + (birth.equals("human") ? "" : "\n" + eternia.race.Birth.traits(birth));
     }
@@ -205,6 +256,9 @@ public final class Creation {
             if (com.eternia.glory.shop.Purse.total(p) < RACE_PRICE && !buyRace(p).startsWith("{-")) throw new IllegalStateException("Free race reroll");
             inv.setItem(0, new ItemStack(com.eternia.glory.GloryMod.GOD_COIN.get(), RACE_PRICE));
             long had = com.eternia.glory.shop.Purse.total(p);
+            j.putString("race", "demon");
+            if (!buyRace(p).startsWith("{+") || com.eternia.glory.shop.Purse.total(p) != had - RACE_PRICE || !eternia.race.Demon.is(p)) throw new IllegalStateException("A demon could not reroll its birth");
+            inv.setItem(0, new ItemStack(com.eternia.glory.GloryMod.GOD_COIN.get(), RACE_PRICE));
             j.putString("race", "dragon");
             if (!buyRace(p).startsWith("{-") || com.eternia.glory.shop.Purse.total(p) != had) throw new IllegalStateException("A dragon paid for a human birth");
             return "race reroll OK " + races;
@@ -255,6 +309,7 @@ public final class Creation {
         d.putInt("creationRerolls", d.getIntOr("creationRerolls", 0) + 1);
         if (!GiftRolls.fixed(p)) PlayerWord.reroll(p);
         eternia.race.Birth.reroll(p);
+        eternia.race.Demon.reroll(p);
         GiftRolls.save(p, hand, 0);
         PlayerPoints.save(p);
         return true;
@@ -296,16 +351,17 @@ public final class Creation {
         PlayerPoints.learn(p, kind.innate());
         eternia.race.Physiology.grant(p);
         for (String spec : bg.items()) give(p, spec);
-        if (!bg.book().isEmpty()) grantScroll(p, bg.book());
+        grantScroll(p, scroll(p, bg.book()));
         grantScroll(p, seal.answer().scroll());
         eternia.progress.Progress.autoSlot(p, gift);
         eternia.progress.Progress.autoSlot(p, kind.innate());
+        if (kind.id().equals("demon")) eternia.race.Demon.give(p, eternia.race.Demon.offered(p));
         if (pack.mythic() != null) eternia.mythic.Mythic.grant(p, pack.mythic());
         p.removeEffect(eternia.power.Status.PARALYSIS);
         OPEN.remove(p.getUUID());
         if (WhiteRoom.in(p)) WhiteRoom.back(p);
         eternia.progress.Progress.sync(p);
-        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("SYSTEMUS • Your wishes are granted. **" + (born.equals(kind.id()) ? kind.name() : eternia.race.Birth.title(born)) + "**, " + bg.name() + ", and the gift of **" + pack.name() + "**. Its first skill is **" + eternia.progress.Abilities.ALL.get(gift).name() + "**; the others unlock as you use it."));
+        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("SYSTEMUS • Your wishes are granted. **" + (born.equals("demon") ? eternia.race.Demon.offered(p).full() : born.equals(kind.id()) ? kind.name() : eternia.race.Birth.title(born)) + "**, **" + bg.name() + "**, and the gift of **" + pack.name() + "**. Its first skill is **" + eternia.progress.Abilities.ALL.get(gift).name() + "**; the others unlock as you use it."));
         p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("**Use your scroll.** Cast your **gift**, **innate technique** and **scroll skill** once each {+for a reward}. " + seal.answer().lesson()).withColor(0xff8a9aa6));
         return true;
     }
@@ -337,10 +393,8 @@ public final class Creation {
     }
 
     private static void give(ServerPlayer p, String spec) {
-        String[] parts = spec.split("\\*");
-        var item = BuiltInRegistries.ITEM.getOptional(Identifier.parse(parts[0])).orElse(null);
-        if (item == null) return;
-        var stack = new ItemStack(item, parts.length > 1 ? Integer.parseInt(parts[1]) : 1);
+        var stack = stack(spec);
+        if (stack.isEmpty()) return;
         if (!p.getInventory().add(stack)) p.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
     }
 }
