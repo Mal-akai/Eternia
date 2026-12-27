@@ -37,7 +37,7 @@ public final class GiftRolls {
 
     public static List<Offer> current(ServerPlayer p) {
         var hand = saved(p);
-        if (hand.size() == SIZE || !eternia.creation.Creation.pending(p) && !PlayerPoints.journal(p).contains("offer")) return hand;
+        if (hand.size() == SIZE || (!eternia.creation.Creation.pending(p) && !PlayerPoints.journal(p).contains("offer"))) return hand;
         int price = PlayerPoints.journal(p).getIntOr("offerPrice", 0);
         var full = draw(p, price, hand);
         if (full.size() > hand.size()) save(p, full, price);

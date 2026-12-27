@@ -16,7 +16,7 @@ public final class WhiteRoomScreen extends Screen {
     int plan = -1;
     boolean replacing;
     private static final int[] PRICES = {0, 2, 6, 10};
-    private static final String[] PLANS = {"Free reroll", "Standard", "Fortune", "Ascendant"};
+    private static final String[] PLANS = {"Free reroll", "Standard", "Fortune", "Ultimate+"};
     private int firstPlan() { return data.rerollsLeft() > 0 ? 0 : 1; }
     private boolean canBuy() { return plan >= firstPlan() && PRICES[plan] <= data.coins() && !waiting; }
     CreationOpen data;
@@ -155,7 +155,7 @@ public final class WhiteRoomScreen extends Screen {
                 case 0 -> "Standard odds. Your human birth is rolled again too.";
                 case 1 -> "Standard odds. Keeps your birth and free rerolls.";
                 case 2 -> "Each card takes the better of two rarity rolls.";
-                case 3 -> "Every card is Mythic or Transcendent. With both tiers available, each has a 15% chance of Transcendent.";
+                case 3 -> "Ultimate+ gives three Mythic or Transcendent choices. With both tiers available, each has a 15% chance of Transcendent.";
                 default -> "Select a roll to see its odds and price.";
             };
             return message + "**God Coins    " + data.coins() + "**\n\n" + odds
@@ -176,7 +176,7 @@ public final class WhiteRoomScreen extends Screen {
                 + "Your Word is hidden. Your body does not decide your gift. You can **change your choices** before sealing. {-A reroll is spent immediately.}";
             case 1 -> lineage < 0 ? "Choose a reflection.\n\nEach body brings a **permanent trait** and **one active technique**. All three can choose any memory."
                 : body() + kind().passive() + "\n\n" + technique(kind().innate()) + "\n\n" + kind().story();
-            case 2 -> power < 0 ? "Choose a gift.\n\nCompare your starting technique, cost and cooldown. Later techniques open as the ability levels up. {-Rerolling replaces every offer} and changes your hidden Word."
+            case 2 -> power < 0 ? "Choose a gift.\n\nCompare your starting technique, cost and cooldown. Later techniques open as the ability levels up. {-Rerolling replaces every offer.} Your choice determines your hidden Word."
                 : "**" + data.names().get(power) + "**\n" + ladder(data.names().get(power)) + gift();
             case 3 -> past < 0 ? "Which life do you remember?\n\nChoose your **training and equipment**. A scroll must be **used** before its skill can be assigned."
                 : kit(Creation.BACKGROUNDS.get(past));
@@ -374,7 +374,7 @@ public final class WhiteRoomScreen extends Screen {
 
     /** Launch-test preview (no messages to the server). */
     public static void preview(int stage, int power, int past) {
-        var gifts = eternia.progress.Packages.ALL.values().stream().filter(p -> p.word().equals("RESONATE") || p.word().equals("KINDLE") || p.word().equals("CUSHION")).toList();
+        var gifts = eternia.progress.Packages.ALL.values().stream().filter(p -> p.word().equals("RESONATE") || p.word().equals("KINDLE") || p.word().equals("CUSHION")).limit(3).toList();
         var s = new WhiteRoomScreen(new CreationOpen(gifts.stream().map(g -> g.name() + "  •  " + eternia.progress.PowerRarity.label(g.rarity()).replace(" (draft)", "")).toList(),
             gifts.stream().map(eternia.progress.Packages::preview).toList(), 2, eternia.race.Birth.ELF), true, stage);
         s.power = power; s.past = past; s.lineage = stage >= 2 ? 0 : -1; s.answer = stage >= 5 ? 0 : -1;

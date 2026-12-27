@@ -149,6 +149,19 @@ public final class Creation {
             var hand = GiftRolls.saved(p);
             if (buy(p, -1).isEmpty() || buy(p, 2).isEmpty() || !hand.equals(GiftRolls.saved(p)))
                 throw new IllegalStateException("Invalid purchase changed offers");
+            var copy = PlayerPoints.journal(p).copy();
+            var slots = new ArrayList<>(p.getData(eternia.progress.Progress.SLOTTED));
+            var next = hand.stream().filter(o -> o.pack() != null).findFirst().orElse(hand.getFirst());
+            try {
+                GiftRolls.replace(p, next);
+                if (!GiftRolls.saved(p).isEmpty() || !eternia.progress.Progress.owned(p).contains(next.first()))
+                    throw new IllegalStateException("Gift replacement failed");
+            } finally {
+                var journal = PlayerPoints.journal(p);
+                for (String key : List.copyOf(journal.keySet())) journal.remove(key);
+                journal.merge(copy);
+                p.setData(eternia.progress.Progress.SLOTTED, slots);
+            }
             return "gift rolls OK " + totals;
         } finally {
             inv.setItem(0, before); inv.setItem(1, second);

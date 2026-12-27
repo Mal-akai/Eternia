@@ -106,7 +106,8 @@ public final class Packages {
             }
             String summary = skills.size() + " techniques. Start with " + skills.getFirst().name()
                 + " and work toward " + skills.getLast().name() + ".";
-            ALL.put(id, new Pack(id, path.get("name").getAsString(), summary, word, null, skills, Builds.Rules.NONE));
+            ALL.put(id, new Pack(id, path.get("name").getAsString(), summary, word,
+                Build.valueOf(path.get("build").getAsString()), skills, Builds.Rules.read(path.getAsJsonObject("rules"))));
         }
     }
 
