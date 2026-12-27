@@ -7,18 +7,18 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
 public enum DungeonTheme {
-   CRYPT("Crypt of the Unquiet", net.minecraft.world.entity.EntityTypes.ZOMBIE, net.minecraft.world.entity.EntityTypes.HUSK, Blocks.MOSSY_STONE_BRICKS, Blocks.CRACKED_STONE_BRICKS),
-   OSSUARY("The Ossuary", net.minecraft.world.entity.EntityTypes.SKELETON, net.minecraft.world.entity.EntityTypes.STRAY, Blocks.CRACKED_STONE_BRICKS, Blocks.STONE_BRICKS),
-   WEBBED_DEPTHS("Webbed Depths", net.minecraft.world.entity.EntityTypes.SPIDER, net.minecraft.world.entity.EntityTypes.CAVE_SPIDER, Blocks.MOSSY_COBBLESTONE, Blocks.DEEPSLATE_BRICKS),
-   LUSH_GROTTO("Overgrown Grotto", net.minecraft.world.entity.EntityTypes.DROWNED, net.minecraft.world.entity.EntityTypes.ZOMBIE, Blocks.MOSS_BLOCK, Blocks.MOSSY_STONE_BRICKS);
+   CRYPT("Crypt of the Unquiet", "ghoul", "gelatinous_cube", Blocks.MOSSY_STONE_BRICKS, Blocks.CRACKED_STONE_BRICKS),
+   OSSUARY("The Ossuary", "gargoyle", "death_dog", Blocks.CRACKED_STONE_BRICKS, Blocks.STONE_BRICKS),
+   WEBBED_DEPTHS("Webbed Depths", "ettercap", "phase_spider", Blocks.MOSSY_COBBLESTONE, Blocks.DEEPSLATE_BRICKS),
+   LUSH_GROTTO("Overgrown Grotto", "shambling_mound", "thornrunner", Blocks.MOSS_BLOCK, Blocks.MOSSY_STONE_BRICKS);
 
    public final String title;
-   public final EntityType<? extends Mob> boss;
-   public final EntityType<? extends Mob> minion;
+   private final String boss;
+   private final String minion;
    public final Block primary;
    public final Block secondary;
 
-   private DungeonTheme(String title, EntityType<? extends Mob> boss, EntityType<? extends Mob> minion, Block primary, Block secondary) {
+   private DungeonTheme(String title, String boss, String minion, Block primary, Block secondary) {
       this.title = title;
       this.boss = boss;
       this.minion = minion;
@@ -26,12 +26,21 @@ public enum DungeonTheme {
       this.secondary = secondary;
    }
 
+   /** The usual monster here, and in a bigger size the guardian. Looked up late: this enum can load before the creatures register. */
+   public EntityType<? extends Mob> boss() {
+      return eternia.creature.Creatures.BEASTS.get(this.boss).get();
+   }
+
+   public EntityType<? extends Mob> minion() {
+      return eternia.creature.Creatures.BEASTS.get(this.minion).get();
+   }
+
    public String enemyFamily() {
       return switch (this) {
-         case CRYPT -> "Zombies • Husks";
-         case OSSUARY -> "Skeletons • Strays";
-         case WEBBED_DEPTHS -> "Spiders • Cave Spiders";
-         case LUSH_GROTTO -> "Drowned • Zombies";
+         case CRYPT -> "Ghouls • Gelatinous Cubes";
+         case OSSUARY -> "Gargoyles • Death Dogs";
+         case WEBBED_DEPTHS -> "Ettercaps • Phase Spiders";
+         case LUSH_GROTTO -> "Shambling Mounds • Thornrunners";
       };
    }
 
