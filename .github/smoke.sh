@@ -30,6 +30,7 @@ grep -q "Eternia smoke: mythical beasts OK" smoke-server.log || fail "mythical b
 grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "mimics FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls: $(grep -o "living souls FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: undead forms OK" smoke-server.log || fail "undead forms: $(grep -o "undead forms FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: demonkind OK" smoke-server.log || fail "demonkind: $(grep -o "demonkind FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: tribes OK" smoke-server.log || fail "piglin and hoglin instincts: $(grep -o "tribes FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: common folk OK" smoke-server.log || fail "villagers: $(grep -o "common folk FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep "Eternia smoke: sites:" smoke-server.log | grep -qv FAILED || fail "dungeon stairs or spawners: $(grep -o "sites:.*" smoke-server.log | head -1)" smoke-server.log

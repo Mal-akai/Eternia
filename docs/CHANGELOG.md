@@ -23,6 +23,19 @@ Author: Claude. Asked for by GOD/Noxys (27 Dec 2026).
 - **For contributors:** a new creature needs a section in `SPECIES` in `tools/generate_creatures.py`. World page texts are in `world_notes.txt`.
 - **Test:** the client launch test opens both Bestiary lists and every World tab, and fails if a creature has no page.
 
+# Demonkind rises: five tiers, Virtues and Sins
+
+Author: Claude. Designed by GOD/Noxys (27 Dec 2026); details and numbers in `docs/DEMONKIND.md`.
+
+- **Five tiers:** Cambion, Servitor, Constable, Adjudicator, Baron or Baroness. **Kill to rise**: the Tao you devour becomes essence. **Codex > Racial** shows what each tier needs and opens.
+- **Servitor:** energy theft and spirit damage are **halved**, but **iron, gold and copper weapons hurt 50% more**.
+- **Constable:** ghosts **walk through walls**. Bedrock, silver and lead stop them. Sneak to sink, jump to rise.
+- **Adjudicator:** **Exorcism**, and **Possession**: wear a creature's body, or ask a player to let you in.
+- **Baron:** command lesser demons, step into the **spirit world**, make **soul deals**, send souls to **heaven or hell**.
+- **Births:** 1 demon in 100 is one of the **7 Virtues** (a halo, healing +25%, a **Death Ward** that lets nothing die) or **7 Sins** (a broken halo and aura, **forced possession**). Each has a power of its own. **Djinn, Fae, Devils and Diablo** are 12% each.
+- **Race reroll:** demons can use it now. **Your tier stays.**
+- **Fixed:** a demon's double Mana, fast refill and ghost drain worked on a hidden pool. They now use the **Mana bar you see**.
+
 # Straightforward backgrounds that pick your starting items
 
 Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): the backgrounds seemed random.

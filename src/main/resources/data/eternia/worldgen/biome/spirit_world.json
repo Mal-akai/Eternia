@@ -1,0 +1,84 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "minecraft:ambient.soul_sand_valley.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.soul_sand_valley.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.deep_dark"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "type": "minecraft:allay",
+              "count": 1,
+              "weight": 4
+            }
+          ],
+          "monster": [
+            {
+              "type": "minecraft:vex",
+              "count": 2,
+              "weight": 20
+            },
+            {
+              "type": "minecraft:skeleton",
+              "count": 2,
+              "weight": 10
+            },
+            {
+              "type": "minecraft:enderman",
+              "count": 1,
+              "weight": 6
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:white_ash"
+          },
+          "probability": 0.004
+        },
+        {
+          "particle": {
+            "type": "minecraft:soul"
+          },
+          "probability": 0.0004
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#3d6f6c"
+  },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#4fb3a9",
+    "grass_color": "#6f8f8a",
+    "foliage_color": "#5c7f86"
+  },
+  "features": [],
+  "has_precipitation": false,
+  "temperature": 0.8
+}

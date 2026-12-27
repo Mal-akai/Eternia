@@ -2,6 +2,7 @@ Realms|minecraft:overworld|The Overworld|Where everyone starts. It has **four se
 Realms|minecraft:the_nether|The Nether|{-Hot and deadly.} No seasons. Home of **Fire Dragons**, Magmins, Basalt Wardens and the Eclipse Behemoth. Build a frame of **obsidian** and light it to get in.
 Realms|minecraft:the_end|The End|Islands over nothing: {-falling off kills you}. Home of **Light and Darkness Dragons**, Hollow Rays, Radiant Stags and the Dawn Colossus. Fill a stronghold's portal with **Eyes of Ender** to get in.
 Realms|eternia:white_room|The White Room|Where **The One** meets every new soul and you choose who you will be.
+Realms|eternia:spirit_world|The Spirit World|The same land as the Overworld, without the living. A demon **Baron or Baroness** crosses with **Between Worlds**. **Sneak beside them** to come along. {-Anyone else can only stay 5 minutes.}
 Realms|eternia:sanctum|Soul Sanctum|A pocket world made by one soul. The **Soul Sanctum** skill pulls you and up to 4 foes inside for 20 seconds. {+The owner hits half again as hard there.}
 Realms|eternia_dungeons:dungeon|The Dungeon|Opened by a **dungeon key**. Every key makes its own dungeon. {-It collapses when the time runs out.}
 Realms|eternia_dungeons:labyrinth|The Labyrinth|Opened only by a **Legendary key**. Ten floors, and the strongest guardian of any dungeon.
