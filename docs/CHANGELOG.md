@@ -9,6 +9,20 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# A Bestiary by species, and a finished World page
+
+Author: Claude. Asked for by GOD/Noxys (27 Dec 2026).
+
+- **Codex > Bestiary, by species:** the one long list is now 12 species sections, from Mythical Beasts and Dragons to Undead and Mimics. Click one to open it; the strongest creature comes first.
+- **Bestiary, by health:** the second tab ranks all 93 creatures from the most health to the least.
+- **Ranks:** S from 1,000 health, A from 200, B from 60, C from 30, D from 12, E below. The limits are drafts.
+- **Each creature shows** its health, damage, armor, home and mood (such as "Attacks on sight") before its description. The numbers come from the creatures themselves, so they follow balance changes. They leave out growth, builds and Awakened bonuses.
+- **New pages:** Aurelith, and the zombie, husk, drowned, skeleton, parched and bogged. Dragon advice and wing instructions moved to two sections at the end.
+- **Codex > Racial** now sits above Skills.
+- **Codex > World** has five tabs: **Today** (dangers first, then season, weather and ground), **Realms** (marks the one you are in), **Places**, **Dungeons** (keys step by step) and **Disasters** (what to do in each).
+- **For contributors:** a new creature needs a section in `SPECIES` in `tools/generate_creatures.py`. World page texts are in `world_notes.txt`.
+- **Test:** the client launch test opens both Bestiary lists and every World tab, and fails if a creature has no page.
+
 # Demonkind rises: five tiers, Virtues and Sins
 
 Author: Claude. Designed by GOD/Noxys (27 Dec 2026); details and numbers in `docs/DEMONKIND.md`.

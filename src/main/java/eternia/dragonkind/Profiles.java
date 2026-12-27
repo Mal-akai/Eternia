@@ -6,7 +6,7 @@ import java.nio.file.*;
 import java.io.*;
 import java.util.*;
 
-final class Profiles {
+public final class Profiles {
     static final List<String> AGES = List.of("hatchling","juvenile","adult","ancient","primordial");
     static final List<String> LEGACY = List.of("inferno","withered","glacial","tempest","light","earth");
     static final List<String> TYPES = List.of("inferno","withered","glacial","tempest","light","earth","water","lightning","thunder","acid","psychic","poison");
@@ -28,6 +28,14 @@ final class Profiles {
             out.put(type,parse(new String(stream.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8),type));
         } catch(IOException ex){ throw new UncheckedIOException(ex); }
         return Collections.unmodifiableMap(out);
+    }
+    /** One kind of dragon for the Bestiary, from its first age to its last. */
+    public record Range(String title,int weakest,int strongest,int gentlest,int fiercest){}
+    public static List<Range> ranges(){
+        return SPECIES.stream().map(id->{
+            var stages=live.get(id).stages();var first=stages.getFirst();var last=stages.getLast();
+            return new Range(TaoAffinity.find(id).label(),first.hp(),last.hp(),(int)first.attack(),(int)last.attack());
+        }).toList();
     }
     static synchronized String load(Path path,boolean apply) throws IOException {
         Files.createDirectories(path);

@@ -1,74 +1,137 @@
 package eternia.codex;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
+import eternia.text.Emphasis;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-/** Creatures and field notes. First content: the Dragonkind field notes, read as Codex pages. */
+/** Every creature, either under its species (one section open at a time) or in one list from the most health to the least. */
 final class BestiaryPanel extends Screen {
-    record Entry(String title, String text) {}
-    static final List<Entry> ENTRIES = load();
-    private int selected, scroll;
+    static final int LIST_W = 144, ROW = 12, TOP = 24;
+    /** A line of the list: a section heading, or one of its pages. */
+    private record Row(Bestiary.Section section, Bestiary.Entry entry) {}
+
+    private boolean byHealth;
+    private Bestiary.Section open = Bestiary.Section.MYTHICAL;
+    private Bestiary.Entry selected = Bestiary.ALL.getFirst();
+    private int scroll, page, pageMax;
 
     BestiaryPanel() { super(Component.literal("Bestiary")); }
 
-    static List<Entry> load() {
-        var out = new ArrayList<Entry>();
-        read("/creature_notes.txt", out);   // living-world creatures (issue #16) first, then the Dragonkind notes
-        read("/mimic_notes.txt", out);
-        read("/dragonkind_guide.txt", out);
+    private List<Row> list() {
+        var out = new ArrayList<Row>();
+        if (byHealth) { for (var e : Bestiary.BY_HEALTH) out.add(new Row(null, e)); return out; }
+        Bestiary.BY_SECTION.forEach((section, entries) -> {
+            out.add(new Row(section, null));
+            if (section == open) for (var e : entries) out.add(new Row(section, e));
+        });
         return out;
     }
 
-    private static void read(String file, List<Entry> out) {
-        try (var in = BestiaryPanel.class.getResourceAsStream(file)) {
-            if (in == null) return;
-            var r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
-            for (String line; (line = r.readLine()) != null; ) {
-                int split = line.indexOf('|');
-                if (split > 0) out.add(new Entry(line.substring(0, split), line.substring(split + 1).replace("\\n", "\n")));
-            }
-        } catch (Exception ignored) {}
-    }
-
-    static final int LIST_W = 112, ROW = 12;
-    int rows() { return Math.max(1, (height - 30) / ROW); }
+    private int rows() { return Math.max(1, (height - TOP - 2) / ROW); }
 
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
-        g.text(font, "Field notes", 8, 6, Codex.GOLD, true);
-        if (ENTRIES.isEmpty()) { g.text(font, "No notes yet.", 8, 24, Codex.MUTED, false); return; }
-        int n = rows();
-        for (int i = 0; i < n && scroll + i < ENTRIES.size(); i++) {
-            int idx = scroll + i, y = 22 + i * ROW;
-            boolean on = idx == selected, hover = Codex.inside(mx, my, 6, y - 1, LIST_W, ROW);
-            if (on || hover) g.fill(6, y - 2, 6 + LIST_W, y + ROW - 2, on ? 0xff2a2215 : 0xff2b2119);
-            String t = font.plainSubstrByWidth(ENTRIES.get(idx).title(), LIST_W - 6);
-            g.text(font, t, 9, y, on ? Codex.GOLD : Codex.CREAM, false);
+        int half = LIST_W / 2;
+        for (int i = 0; i < 2; i++) {
+            boolean on = byHealth == (i == 1);
+            int x = 4 + i * half;
+            g.fill(x, 4, x + half - 2, 19, on ? 0xff3b3020 : Codex.PANEL);
+            if (on) g.fill(x, 18, x + half - 2, 19, Codex.GOLD);
+            g.text(font, i == 0 ? "By species" : "By health", x + 5, 8, on ? Codex.GOLD : Codex.CREAM, false);
         }
-        int px = LIST_W + 16, pw = width - px - 8;
-        g.fill(px - 6, 4, px - 5, height - 6, 0xff3d3424);
-        var e = ENTRIES.get(selected);
-        g.text(font, e.title(), px, 6, Codex.GOLD, true);
-        int y = 22;
-        for (String para : e.text().split("\n")) {
-            y = g.textWithWordWrap(font, Component.literal(para), px, y, pw, Codex.CREAM, false) + 4;
+        var list = list();
+        scroll = Math.clamp(scroll, 0, Math.max(0, list.size() - rows()));
+        int right = 2 + LIST_W - 5;
+        for (int i = 0; i < rows() && scroll + i < list.size(); i++) {
+            var row = list.get(scroll + i);
+            int y = TOP + i * ROW;
+            boolean hover = Codex.inside(mx, my, 4, y, right - 4, ROW);
+            if (row.entry() == null) {
+                boolean on = row.section() == open;
+                g.fill(4, y, right, y + ROW - 1, hover ? 0xff2b2119 : Codex.PANEL);
+                String count = String.valueOf(Bestiary.BY_SECTION.get(row.section()).size());
+                g.text(font, on ? "-" : "+", 8, y + 2, Codex.GOLD, false);
+                g.text(font, row.section().title, 17, y + 2, row.section().advice() ? Codex.MUTED : Codex.GOLD, false);
+                g.text(font, count, right - 3 - font.width(count), y + 2, Codex.MUTED, false);
+                continue;
+            }
+            var e = row.entry();
+            boolean on = e == selected;
+            if (on || hover) g.fill(4, y, right, y + ROW - 1, on ? 0xff3b3020 : 0xff2b2119);
+            String health = e.health() > 0 ? Bestiary.brief(e.health()) : "";
+            if (e.health() > 0) {
+                g.text(font, e.rank().name(), 8, y + 2, e.rank().color, false);
+                g.text(font, health, right - 3 - font.width(health), y + 2, Codex.MUTED, false);
+            }
+            g.text(font, font.plainSubstrByWidth(e.title(), right - 24 - font.width(health)), 17, y + 2, on ? Codex.GOLD : Codex.CREAM, false);
         }
+        if (list.size() > rows()) bar(g, right + 1, TOP, rows() * ROW, scroll, list.size() - rows(), rows());
+        g.fill(LIST_W + 6, 4, LIST_W + 7, height - 6, 0xff3d3424);
+        page(g, LIST_W + 12);
+    }
+
+    private void page(GuiGraphicsExtractor g, int x) {
+        int w = width - x - 8;
+        var e = selected;
+        g.enableScissor(x, 2, width, height - 2);
+        int y = g.textWithWordWrap(font, Component.literal(e.title()).withStyle(s -> s.withBold(true)), x, 7 - page, w, Codex.GOLD, false) + 3;
+        if (e.health() > 0) {
+            String rank = "Rank " + e.rank();
+            g.text(font, Component.literal(rank).withStyle(s -> s.withBold(true)), x, y, e.rank().color, false);
+            g.text(font, "#" + Bestiary.place(e) + " of " + Bestiary.BY_HEALTH.size(), x + 48, y, Codex.MUTED, false);
+            y += 14;
+        }
+        for (var fact : e.facts()) {
+            g.text(font, fact.label(), x, y, Codex.MUTED, false);
+            y = g.textWithWordWrap(font, Emphasis.CHAT.of(fact.value()), x + 48, y, w - 48, Codex.CREAM, false) + 2;
+        }
+        y += 5;
+        for (String part : e.text().split("\n"))
+            if (!part.isBlank()) y = g.textWithWordWrap(font, Emphasis.CHAT.of(part), x, y, w, Codex.CREAM, false) + 5;
+        g.disableScissor();
+        pageMax = Math.max(0, y + page - height);
+        page = Math.min(page, pageMax);
+        if (pageMax > 0) bar(g, width - 4, 4, height - 8, page, pageMax, height);
+    }
+
+    private static void bar(GuiGraphicsExtractor g, int x, int y, int h, int at, int most, int shown) {
+        int size = Math.max(10, h * shown / (shown + most)), top = y + (h - size) * at / most;
+        g.fill(x, top, x + 2, top + size, Codex.GOLD);
     }
 
     @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent ev, boolean dbl) {
-        int n = rows();
-        for (int i = 0; i < n && scroll + i < ENTRIES.size(); i++)
-            if (Codex.inside(ev.x(), ev.y(), 6, 21 + i * ROW, LIST_W, ROW)) { selected = scroll + i; return true; }
-        return false;
+        if (Codex.inside(ev.x(), ev.y(), 4, 4, LIST_W - 2, 15)) {
+            byHealth = ev.x() >= 4 + LIST_W / 2;
+            scroll = 0;
+            return true;
+        }
+        int i = (int) Math.floor((ev.y() - TOP) / ROW);
+        var list = list();
+        if (ev.x() < 4 || ev.x() >= LIST_W + 2 || i < 0 || i >= rows() || scroll + i >= list.size()) return false;
+        var row = list.get(scroll + i);
+        if (row.entry() != null) { selected = row.entry(); page = 0; }
+        else if (row.section() == open) open = null;
+        else {
+            open = row.section();
+            scroll = list().indexOf(row);   // the opened section goes to the top, so its creatures are in view
+        }
+        return true;
     }
 
     @Override public boolean mouseScrolled(double x, double y, double sx, double sy) {
-        scroll = Math.clamp(scroll - (int) Math.signum(sy), 0, Math.max(0, ENTRIES.size() - rows()));
+        int step = (int) Math.signum(sy);
+        if (x > LIST_W + 6) page = Math.clamp(page - step * 20, 0, pageMax);
+        else scroll = Math.clamp(scroll - step * 2, 0, Math.max(0, list().size() - rows()));
         return true;
+    }
+
+    /** For the launch test: how many creatures are listed, and whether every one of them has a page and stats. */
+    @Override public String toString() {
+        int missing = 0;
+        for (var d : eternia.creature.Roster.ALL.values())
+            if (Bestiary.BY_HEALTH.stream().noneMatch(e -> e.title().equals(d.name()) && e.health() == d.health() && !e.text().isBlank())) missing++;
+        return Bestiary.BY_HEALTH.size() + " creatures in " + Bestiary.BY_SECTION.size() + " sections, " + missing + " missing, showing " + selected.title();
     }
 }

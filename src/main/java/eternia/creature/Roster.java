@@ -18,7 +18,8 @@ import net.minecraft.world.entity.EntityType;
 public final class Roster {
     public record Def(String id, String name, String rig, String mode, float width, float height, String behaviour,
                       String realm, int tier, List<String> attacks, double health, double damage, double armor,
-                      double speed, double flyingSpeed, double follow, String category, String glow) {
+                      double speed, double flyingSpeed, double follow, String category, String glow,
+                      /** The Bestiary section it belongs to. */ String species, List<String> biomes) {
         public boolean flies() { return mode.equals("fly"); }
         public boolean swims() { return mode.equals("swim"); }
         public boolean has(String attack) { return attacks.contains(attack); }
@@ -48,12 +49,15 @@ public final class Roster {
                 var o = el.getAsJsonObject();
                 var attacks = new ArrayList<String>();
                 for (var a : o.getAsJsonArray("attacks")) attacks.add(a.getAsString());
+                var biomes = new ArrayList<String>();
+                for (var b : o.getAsJsonArray("biomes")) biomes.add(b.getAsString());
                 out.put(o.get("id").getAsString(), new Def(o.get("id").getAsString(), o.get("name").getAsString(),
                     o.get("rig").getAsString(), o.get("mode").getAsString(), o.get("width").getAsFloat(), o.get("height").getAsFloat(),
                     o.get("behaviour").getAsString(), o.get("realm").getAsString(), o.get("tier").getAsInt(), List.copyOf(attacks),
                     o.get("health").getAsDouble(), o.get("damage").getAsDouble(), o.get("armor").getAsDouble(),
                     o.get("speed").getAsDouble(), o.get("flying_speed").getAsDouble(), o.get("follow").getAsDouble(),
-                    o.get("category").getAsString(), o.has("glow") && !o.get("glow").isJsonNull() ? o.get("glow").getAsString() : null));
+                    o.get("category").getAsString(), o.has("glow") && !o.get("glow").isJsonNull() ? o.get("glow").getAsString() : null,
+                    o.get("species").getAsString(), List.copyOf(biomes)));
             }
         } catch (Exception e) {
             throw new IllegalStateException("Eternia: bad creatures.json: " + e.getMessage(), e);

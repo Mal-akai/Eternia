@@ -1,0 +1,29 @@
+Realms|minecraft:overworld|The Overworld|Where everyone starts. It has **four seasons, each 7 real days long**, and disasters. Most creatures, dragons and dungeons are here.
+Realms|minecraft:the_nether|The Nether|{-Hot and deadly.} No seasons. Home of **Fire Dragons**, Magmins, Basalt Wardens and the Eclipse Behemoth. Build a frame of **obsidian** and light it to get in.
+Realms|minecraft:the_end|The End|Islands over nothing: {-falling off kills you}. Home of **Light and Darkness Dragons**, Hollow Rays, Radiant Stags and the Dawn Colossus. Fill a stronghold's portal with **Eyes of Ender** to get in.
+Realms|eternia:white_room|The White Room|Where **The One** meets every new soul and you choose who you will be.
+Realms|eternia:spirit_world|The Spirit World|The same land as the Overworld, without the living. A demon **Baron or Baroness** crosses with **Between Worlds**. **Sneak beside them** to come along. {-Anyone else can only stay 5 minutes.}
+Realms|eternia:sanctum|Soul Sanctum|A pocket world made by one soul. The **Soul Sanctum** skill pulls you and up to 4 foes inside for 20 seconds. {+The owner hits half again as hard there.}
+Realms|eternia_dungeons:dungeon|The Dungeon|Opened by a **dungeon key**. Every key makes its own dungeon. {-It collapses when the time runs out.}
+Realms|eternia_dungeons:labyrinth|The Labyrinth|Opened only by a **Legendary key**. Ten floors, and the strongest guardian of any dungeon.
+Places||Monster Den|**Look for:** a hollow mound with a tunnel. **Inside:** monsters that fit the land, and a chest at the back. {+The easiest place to find.}
+Places||Watchtower|**Look for:** a broken stone tower. **Inside:** a ladder up three floors, a Gargoyle spawner and 2 chests.
+Places||Crypt|**Look for:** a small stone tomb with stairs going down. **Inside:** burial rooms, spawners and a vault with 2 chests. {-The Crypt Keeper guards the treasure.}
+Places||Bandit Camp|**Look for:** three tents around a campfire. **Inside:** stolen goods. {-Pillagers, a vindicator and their Worg live here.}
+Places||Sealed Vault|**Look for:** a shrine over stairs. **Inside:** 4 chests, a Basilisk and a Manticore. {-You need a sealed dungeon key to open the door.}
+Places||Labyrinth|**Look for:** a ruined arch with a ladder going down. **Inside:** a maze with dart traps, spawners and lost chests. {-A Basalt Warden waits at the heart.} {+The rarest place to find.}
+Places||Dragon Den|**Look for:** a round opening in a hillside. **Inside:** three heaps of treasure, and maybe eggs. {-The den itself fights for a grown dragon.}
+Dungeons||1. Get a key|**Craft** a Common key: 1 amethyst shard in the middle, 4 iron ingots around it. Or **find** keys in chests of dens, towers, camps, crypts, labyrinths and vaults.
+Dungeons||2. Study it|**Hold right-click for 2 seconds.** Now you can see the theme, the size and the foes.
+Dungeons||3. Make it harder (optional)|Hold the key in your main hand and an item in your off hand, then **sneak and right-click**. Each omen adds {+25% more chests}, up to 3 omens.\n**Fermented spider eye:** more and tougher foes\n**Sugar:** faster foes\n**Iron ingot:** foes resist damage\n**Gunpowder:** less time
+Dungeons||4. Use it|**Right-click** to open the portal. Beat the guardian and get out {-before the dungeon collapses}.
+Dungeons||Sealed keys|Some keys open no portal. **Right-click** and the key points to a **Sealed Vault**. Use it on the **lodestone** in front of the door.
+Dungeons|legendary|The Legendary key|Find **3 fragments**: I in labyrinths, II in crypts, III in sealed vaults. Hold all three and use one on an **enchanting table**. Or craft one from an Epic key and 4 netherite ingots.
+Disasters||Earthquake|**Where:** near the edges of the land's plates. The **Today** tab says if you stand on one. **Do:** {+get away from cliffs and into the open.} Strong ones {-split the ground open}.
+Disasters||Volcano|**Where:** mountains where two plates collide. **Do:** {+run when a mountain smokes and rumbles.} {-Lava and burning rocks come next.}
+Disasters||Heatwave|Water dries, crops wilt and fire spreads. **Do:** {+stay in shade or water, and take off metal armour.}
+Disasters||Drought|No rain. Ponds and rivers shrink and grass can catch fire. **Do:** {+store water and food early.}
+Disasters||Cold Snap|Frost and snow in the wrong season. **Do:** {+stay near a fire and wear leather.}
+Disasters||Long Winter|{-Spring does not come when it should.} **Do:** {+grow food indoors.}
+Disasters||Year Without Summer|{-Winter grips every season.} Very rare. **Do:** {+save food and fuel.}
+Disasters||Deluge|Endless rain. Rivers and lakes rise. **Do:** {+build on high ground.} The wind {-blows arrows off course}.
