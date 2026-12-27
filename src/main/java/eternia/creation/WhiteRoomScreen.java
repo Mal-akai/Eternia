@@ -120,8 +120,8 @@ public final class WhiteRoomScreen extends Screen {
             items.add(stack.getMaxStackSize() == 1 ? "**" + name + "**" : stack.getCount() > 1 ? stack.getCount() + "x " + name : name);
         }
         var skill = eternia.progress.Abilities.ALL.get(bg.book());
-        return "{+" + bg.good() + ":} {+" + bg.bonus() + "}\n\n**You start with**\n" + String.join("\n", items)
-            + "\n\n**Skill scroll: " + skill.name() + "**\n" + skill.description();
+        return "{+" + bg.good() + ":} {+" + bg.bonus() + "}\nScroll: **" + skill.name() + "**\n\n**You start with**\n" + String.join("\n", items)
+            + "\n\n**" + skill.name() + "**\n" + skill.description();
     }
 
     String technique(String id) {
@@ -256,10 +256,10 @@ public final class WhiteRoomScreen extends Screen {
                 int indent = stage == 1 && h >= 20 ? 24 : 0;
                 if (indent>0) sigil(g,i,l+11,y+(h-18)/2,active);
                 var rows = font.split(Component.literal(name), w - 12 - indent);
-                int yy = y + (h - rows.size() * 9) / 2;
+                int lineH = rows.size() * 9 > h - 2 ? 8 : 9, yy = y + (h - rows.size() * lineH + 1) / 2, top = yy;
                 for (var row : rows) {
-                    g.text(font, row, l + 11 + indent, yy, active ? GOLD : INK, false);
-                    yy += 9;
+                    g.text(font, row, l + 11 + indent, yy, active ? GOLD : stage == 3 && yy > top ? SEA : INK, false);
+                    yy += lineH;
                 }
             }
         }
