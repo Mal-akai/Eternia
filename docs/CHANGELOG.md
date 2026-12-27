@@ -9,6 +9,17 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Racial progression, the spellbook and The One's new body
+
+Author: Aristotle (PRs #106, #107, #108). Checked and corrected by Claude, 27 Dec 2026.
+
+- **Codex > Racial:** unlock the skills of your race here, and see what each evolution needs. New characters no longer get them by themselves; skills already learned stay.
+- **Half-dragon wings are trained now,** existing characters included. They glide first. **Powered Glide** needs 90 seconds of gliding, **Wing Block** 180 seconds, **True Flight** 600 seconds and 100 boosts.
+- **Tail Sweep:** 8 damage and knockback all around, after Dragon Claw.
+- **Codex > Spells:** spells have their own page, sorted by kind of magic. Skills are split into **Ability, Tao and Physical**.
+- **The One** has a new sculpted body with a gold star on a dark mask.
+- **Corrected while merging:** Racial and Spells both used the same Codex slot; the Racial buttons, the skill tabs and the Evolve button ignored left clicks; the launch test tried to unlock skills as a spectator.
+
 # Playtest fixes, six armour sets, local heat and stronger starts
 
 Author: Aristotle (PRs #102, #103, #104). Checked and corrected by Claude, 27 Dec 2026.

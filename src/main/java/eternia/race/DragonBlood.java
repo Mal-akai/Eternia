@@ -126,7 +126,7 @@ public final class DragonBlood {
             race = s.get().toRace();
             j.putString("race", race);
             if (race.equals(LIZARDFOLK)) { say(p, "You are **lizardfolk** now. Open Codex > Racial to unlock {+Dragon Breath}: **" + affinity(p).key() + "**."); }
-            else { Physiology.grant(p); say(p, "{+Wings} tear free of your back. You are a **half-dragon**."); }
+            else { Physiology.grant(p); say(p, "{+Wings} tear free of your back. You are a **half-dragon**. Open Codex > Racial to unlock your {+dragon skills}."); }
             shown(p, race);
         }
         if (p.tickCount % 100 == 0) PlayerPoints.save(p);
@@ -163,7 +163,9 @@ public final class DragonBlood {
     public static String test(ServerPlayer p) {
         var j = PlayerPoints.journal(p);
         var before = j.copy();
+        var mode = p.gameMode();
         try {
+            p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);   // a spectator, as in the White Room, can unlock nothing
             Birth.set(p, "human");
             j.remove("skills");
             for (String key : List.of(NaturalWings.POWER, NaturalWings.BLOCK, NaturalWings.FLIGHT, NaturalWings.AIR, NaturalWings.FLAPS)) j.remove(key);
@@ -202,6 +204,7 @@ public final class DragonBlood {
         } catch (RuntimeException e) {
             return "dragon blood FAILED: " + e.getMessage();
         } finally {
+            p.setGameMode(mode);
             for (String k : List.copyOf(j.keySet())) j.remove(k);
             for (String k : before.keySet()) j.put(k, before.get(k).copy());
             PlayerPoints.save(p);

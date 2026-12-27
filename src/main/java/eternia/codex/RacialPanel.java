@@ -93,7 +93,7 @@ public final class RacialPanel extends Screen {
     }
 
     @Override public boolean mouseClicked(MouseButtonEvent e, boolean twice) {
-        if (e.button()!=0) return false;
+        if (e.button()!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return false;
         if (e.y()>=20 && e.y()<38) {
             evolution = e.x()>=width/2;
             scroll = 0;

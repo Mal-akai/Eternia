@@ -33,6 +33,9 @@ final class SkillsPanel extends Screen {
         });
     }
 
+    /** For the launch test: the open tab. */
+    @Override public String toString() { return category.title; }
+
     private void resetSelection() {
         scroll = detailScroll = detailMax = listMax = 0;
         selected = null;
@@ -367,7 +370,7 @@ final class SkillsPanel extends Screen {
         if (super.mouseClicked(e, doubleClick)) return true;
         setFocused(null);
         double x = e.x(), y = e.y();
-        if (!spells && e.button() == 0 && y >= 21 && y < 39) {
+        if (!spells && e.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && y >= 21 && y < 39) {
             for (int i = 0; i < TABS.length; i++) if (x >= tabX(i) && x < tabX(i+1)-2) {
                 if (category != TABS[i]) {
                     category = TABS[i];
@@ -379,7 +382,7 @@ final class SkillsPanel extends Screen {
         }
         if (y < top()) return false;
         int dx = 8 + listW() + 14;
-        if ("evolve:".equals(selected) && e.button() == 0 && y < slotsY() - 16 && evolveY >= 0 && x >= dx && x < width - 10 && y >= evolveY && y < evolveY + 16) {
+        if ("evolve:".equals(selected) && e.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && y < slotsY() - 16 && evolveY >= 0 && x >= dx && x < width - 10 && y >= evolveY && y < evolveY + 16) {
             ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.EVOLVE, "", 0));
             selected = null; evolveY = -1;
             return true;
