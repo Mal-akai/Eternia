@@ -50,6 +50,10 @@ public final class DragonBlood {
     /** Bodies the dragon's magic can still change. */
     private static boolean open(String race) { return Step.race(race, Step.When.HEARTS).isPresent(); }
 
+    public static boolean hasMana(ServerPlayer p, String race) {
+        return !Undeath.undead(race) && turned(PlayerPoints.journal(p)) > 0;
+    }
+
     static double turned(CompoundTag j) { return j.getDoubleOr(TURNED, 0); }
     /** The mana surge: from nothing to {@link #MANA} times, growing all the way through. */
     public static double mana(CompoundTag j) { double t = turned(j); return t <= 0 ? 1 : 1 + (MANA - 1) * Math.min(1, t / full()); }

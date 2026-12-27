@@ -67,6 +67,7 @@ public final class Progress {
 
     /** Operator-only test commands: /skilltree points <amount> gives points to yourself; /skilltree mastery sets a skill's mastery. */
     private static void commands(net.neoforged.neoforge.event.RegisterCommandsEvent e) {
+        SpellPacts.register(e);
         // Operator-only test command: /eternia_ability <id> [level] makes this your ability, for trying one without rolling it; /eternia_ability evolve gives its next form.
         e.getDispatcher().register(net.minecraft.commands.Commands.literal("eternia_ability")
             .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
@@ -285,11 +286,16 @@ public final class Progress {
         setSlots(p, slots);
     }
 
-    static void cast(ServerPlayer p, int slot) {
+    static void cast(ServerPlayer p, int slot) { cast(p, slot, null); }
+
+    static void cast(ServerPlayer p, int slot, ServerPlayer signer) {
         var slots = slots(p);
         if (slot < 0 || slot >= slots.size() || p.isSpectator() || !p.isAlive()) return;
         var ability = Abilities.ALL.get(slots.get(slot));
         if (ability == null || !owned(p).contains(ability.id())) return;
+        if (signer != null && !ability.id().equals(SpellPacts.ID)) return;
+        String refusal = eternia.magic.Magic.blocked(p, ability.id());
+        if (refusal != null) { p.sendOverlayMessage(Component.literal(refusal)); return; }
         if (eternia.unique.Uniques.again(p, ability.id())) return;   // letting go, or changing a choice
         long now = p.level().getGameTime();
         var mine = COOLDOWNS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
@@ -302,15 +308,20 @@ public final class Progress {
             }
             return;
         }
-        int level = Mastery.level(p, ability.id()), cost = MasteryRules.cost(eternia.magic.Magic.cost(p, ability), level);
+        int level = Mastery.level(p, ability.id()), cost = MasteryRules.cost(ability.cost(), level);
+        boolean overcharge = eternia.magic.Magic.overcharge(p, ability.id());
+        if (overcharge) cost *= 2;
         if (!canPay(p, ability, cost)) {
             p.sendOverlayMessage(Component.literal(switch (ability.fuel()) {
                 case STAMINA -> "Not enough Stamina";
-                case MANA -> "Not enough Mana";
+                case MANA -> overcharge ? "Overcharge needs " + cost + " Mana. Release sneak for a normal cast." : "Not enough Mana";
                 case TAO -> "Not enough Tao";
             }));
             return;
         }
+        boolean pact = ability.id().equals(SpellPacts.ID);
+        if (pact && signer == null) { SpellPacts.offer(p, slot, cost); return; }
+        if (pact && !SpellPacts.valid(p, signer)) return;
         eternia.vfx.PowerVisuals.consume(p);
         var visual = eternia.vfx.PowerVisuals.hardcoded(p, ability.id());
         boolean aimedAt = eternia.power.Vfx.aimed(p, 24) != null;
@@ -320,7 +331,7 @@ public final class Progress {
         eternia.word.SpecPowers.begin(p, ability.fuel() == Ability.Fuel.MANA);
         var build = Builds.begin(p, ability.id());
         boolean hit, fight = Mastery.fighting(p);
-        try { hit = Mastery.cast(p, ability); } finally { eternia.word.SpecPowers.end(); Builds.end(); }
+        try { hit = pact ? SpellPacts.seal(p, signer) : Mastery.cast(p, ability); } finally { eternia.word.SpecPowers.end(); Builds.end(); }
         if (!hit && eternia.unique.Uniques.is(ability.id()) && eternia.unique.Uniques.refused()) return;   // it said why itself
         // No creature in sight is not a reason to refuse (Noxys): the move still goes off where you look, to show it
         // off or hit a tree. Only a refusal with a creature in sight (some other rule) stops it.
@@ -332,7 +343,7 @@ public final class Progress {
         rest = (int) (rest * eternia.unique.Uniques.recharge(p));
         mine.put(ability.id(), new long[]{now + rest, rest});
         if (visual != null) { eternia.vfx.PowerVisuals.play(p, visual); eternia.world.SkillWeather.cast(p, visual); }
-        if (!ability.id().startsWith("legend_")) { castVfx(p, ability); if (!eternia.unique.Uniques.is(ability.id())) impact(p, ability); }   // playtest moves bring their own
+        if (!ability.id().startsWith("legend_")) { castVfx(p, ability); if (!pact && !eternia.unique.Uniques.is(ability.id())) impact(p, ability); }   // playtest moves bring their own
         if (hit) {
             Mastery.used(p, ability, fight);
             Packages.used(p, ability.id());
