@@ -81,7 +81,7 @@ public final class Skills {
     }
 
     /** What a skill needs before it can be learned; null if nothing. PROVISIONAL. */
-    static String requirement(ServerPlayer p, String id) {
+    public static String requirement(ServerPlayer p, String id) {
         if (eternia.magic.Magic.of(id) != null) return eternia.magic.Magic.blocked(p, id);
         if (id.equals("magic_sense") && eternia.artisans.PlayerPoints.manaMax(p) < 20) return "Magic Sense needs at least 20 maximum Mana (Magikas).";
         var j = Abilities.DATA_SKILLS.get(id);
