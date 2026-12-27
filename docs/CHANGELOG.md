@@ -20,6 +20,18 @@ Author: Claude. Asked for by GOD/Noxys (27 Dec 2026).
 - **Race reroll, 4 God Coins** (price is a draft), beside the ability rerolls: 12% elf, 12% halfling, 76% human. In the White Room it changes what you would be born as. Afterwards it replaces your race at once and keeps ability, levels, background and dragon blood. Humankind only, because no other race has sub-races yet.
 - **Test:** the launch test deals 300 rolls and pays for 60 race rerolls.
 
+# Dungeon stairs you can walk, and monsters that hit back
+
+Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): the steps were inverted and the dungeons too simple.
+
+- **Stairs fixed:** the steps into **crypts** and **sealed vaults** were back to front. Ones already generated in a world keep the old steps; new ones are right.
+- **Key dungeons:** corners of the stairways no longer have a step in the way, and no lamp or rubble stands on them.
+- **No more plain zombies and skeletons:** spawners in crypts, labyrinths and watchtowers now make **Ghouls** (their claws paralyse), **Gargoyles**, **Death Dogs**, **Ettercaps** and **Phase Spiders**, with 32 to 40 health and 8 to 9 damage. Two at a time, and **light still stops them**.
+- **The Crypt Keeper:** a ghoul with **160 health and 14 damage** guards every new crypt's treasure.
+- **Tougher guardians:** the labyrinth's Basalt Warden has **220 health, 16 damage**; the vault's Basilisk and Manticore **120 health, 13 damage** each.
+- **Key dungeon monsters:** Ghouls and Gelatinous Cubes, Gargoyles and Death Dogs, Ettercaps and Phase Spiders, or Shambling Mounds and Thornrunners. Health and damage by key rarity are unchanged. Worlds with unedited theme files switch over by themselves.
+- **Balance is provisional.**
+
 # Racial progression, the spellbook and The One's new body
 
 Author: Aristotle (PRs #106, #107, #108). Checked and corrected by Claude, 27 Dec 2026.

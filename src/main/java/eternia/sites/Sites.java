@@ -85,21 +85,41 @@ public final class Sites {
                 var chunkBox = new net.minecraft.world.level.levelgen.structure.BoundingBox(cx << 4, bb.minY(), cz << 4, (cx << 4) + 15, bb.maxY(), (cz << 4) + 15);
                 piece.postProcess(l, l.structureManager(), l.getChunkSource().getGenerator(), l.getRandom(), chunkBox, new net.minecraft.world.level.ChunkPos(cx, cz), origin);
             }
-            int chests = 0, spawners = 0, traps = 0, dug = 0;
+            int chests = 0, spawners = 0, traps = 0, dug = 0, stairs = 0, blocked = 0, weak = 0;
             for (int bx = bb.minX(); bx <= bb.maxX(); bx++) for (int bz = bb.minZ(); bz <= bb.maxZ(); bz++) for (int by = bb.minY(); by <= bb.maxY(); by++) {
-                var st = l.getBlockState(new BlockPos(bx, by, bz));
+                var at = new BlockPos(bx, by, bz);
+                var st = l.getBlockState(at);
+                if (st.hasProperty(net.minecraft.world.level.block.StairBlock.FACING) && st.getBlock() instanceof net.minecraft.world.level.block.StairBlock) {
+                    // Climbable: nothing in front of the low side, room to stand, and a step or floor behind the tall side.
+                    var up = st.getValue(net.minecraft.world.level.block.StairBlock.FACING);
+                    stairs++;
+                    if (open(l, at.relative(up.getOpposite())) && open(l, at.above()) && open(l, at.above(2))
+                        && !open(l, at.relative(up)) && open(l, at.relative(up).above(2)) && open(l, at.relative(up).above(3))) continue;
+                    blocked++;
+                }
                 if (st.is(net.minecraft.world.level.block.Blocks.CHEST)) chests++;
-                else if (st.is(net.minecraft.world.level.block.Blocks.SPAWNER)) spawners++;
+                else if (st.is(net.minecraft.world.level.block.Blocks.SPAWNER)) { spawners++; if (!armed(l, at)) weak++; }
                 else if (st.is(net.minecraft.world.level.block.Blocks.DISPENSER)) traps++;
                 else if (st.is(net.minecraft.world.level.block.Blocks.CAVE_AIR)) dug++;
             }
             int mobs = l.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, net.minecraft.world.phys.AABB.of(bb).inflate(2)).size();
             out.append(' ').append(kinds[k].name().toLowerCase(java.util.Locale.ROOT))
-                .append(String.format(" at y%d [%d chests, %d spawners, %d traps, %d creatures, %d dug]", y, chests, spawners, traps, mobs, dug));
+                .append(String.format(" at y%d [%d chests, %d spawners, %d traps, %d creatures, %d dug, %d stairs, %d blocked]", y, chests, spawners, traps, mobs, dug, stairs, blocked));
+            if (blocked > 0 || weak > 0 || kinds[k] == SitePiece.Kind.CRYPT && (stairs == 0 || spawners == 0)) out.append(" FAILED");
             AT[k] = origin;
         }
         return out.toString();
     }
+
+    /** The spawner's monster really comes out with the health and damage the site gave it. */
+    private static boolean armed(net.minecraft.server.level.ServerLevel l, BlockPos p) {
+        var tag = l.getBlockEntity(p).saveWithoutMetadata(l.registryAccess()).getCompoundOrEmpty("SpawnData").getCompoundOrEmpty("entity");
+        var in = net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, l.registryAccess(), tag);
+        return net.minecraft.world.entity.EntityType.loadEntityRecursive(in, l, net.minecraft.world.entity.EntitySpawnReason.SPAWNER, e -> e) instanceof eternia.creature.Beast b
+            && b.getHealth() >= 30 && b.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) >= 8;
+    }
+
+    private static boolean open(net.minecraft.server.level.ServerLevel l, BlockPos p) { return l.getBlockState(p).getCollisionShape(l, p).isEmpty(); }
 
     /** Where the test built each site, so the client smoke can photograph them. */
     public static final BlockPos[] AT = new BlockPos[6];
