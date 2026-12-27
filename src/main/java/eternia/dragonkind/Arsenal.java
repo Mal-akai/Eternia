@@ -46,6 +46,11 @@ final class Arsenal {
         for(Form f:Form.values()){
             Engine.materials.add(Engine.ITEMS.registerItem(species+"_"+f.id(),p->weapon(p,new Gear(species,f))));
         }
+        armor(species);
+        for(boolean eye:new boolean[]{true,false})
+            Engine.materials.add(Engine.ITEMS.registerItem(species+(eye?"_lens":"_brooch"),p->new Charm(p,species,eye)));
+    }
+    static void armor(String species){
         for(boolean heavy:new boolean[]{false,true}){
             String id=species+(heavy?"_heavy":"_light");
             var material=Kit.armor(id,heavy?18:9,heavy?29:15,heavy?23:12,heavy?14:8,heavy?11:5,heavy?.22f:.06f,heavy);
@@ -54,8 +59,6 @@ final class Arsenal {
                     p->new Plate(p,material,slot,heavy,id)));
             }
         }
-        for(boolean eye:new boolean[]{true,false})
-            Engine.materials.add(Engine.ITEMS.registerItem(species+(eye?"_lens":"_brooch"),p->new Charm(p,species,eye)));
     }
     static ItemAttributeModifiers add(ItemAttributeModifiers m,Holder<Attribute> a,String name,double amount,EquipmentSlotGroup group){
         return m.withModifierAdded(a,new AttributeModifier(key(name),amount,ADD_VALUE),group);

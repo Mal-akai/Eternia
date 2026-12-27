@@ -74,6 +74,78 @@
    "required": false
   },
   "eternia:hunter_helmet",
-  "eternia:bulette_helmet"
+  "eternia:bulette_helmet",
+  {
+   "id": "eternia_dragonkind:psychic_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:psychic_light_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:psychic_heavy_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:water_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:water_light_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:water_heavy_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:thunder_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:thunder_light_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:thunder_heavy_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:lightning_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:lightning_light_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:lightning_heavy_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:acid_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:acid_light_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:acid_heavy_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:poison_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:poison_light_helmet",
+   "required": false
+  },
+  {
+   "id": "eternia_dragonkind:poison_heavy_helmet",
+   "required": false
+  }
  ]
 }

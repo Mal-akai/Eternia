@@ -16,6 +16,8 @@ final class Armory {
     static final class Guard extends ShieldItem {
         final String species;
         Guard(Item.Properties p,String id){super(eternia.item.Shields.ordinary(p).durability(3600).fireResistant().rarity(Rarity.EPIC));species=id;}
+        @Override public ItemUseAnimation getUseAnimation(ItemStack stack){return ItemUseAnimation.BLOCK;}
+        @Override public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity user){return 72000;}
         @Override public void appendHoverText(ItemStack stack,Item.TooltipContext c,net.minecraft.world.item.component.TooltipDisplay tooltipDisplay,java.util.function.Consumer<Component> tooltipOut,TooltipFlag flag){java.util.List<Component> lines=new Lines(tooltipOut);
             Resonance.describe(species,lines);
             lines.add(Component.literal("On block • 8s shared recharge • "+switch(species){

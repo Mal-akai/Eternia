@@ -38,12 +38,12 @@ final class DragonSword extends Item implements eternia.combat.SwordPower {
     }
     /** Sneaking raises the blade against arrows instead, unless a dragon shield in the off hand already uses that. */
     @Override public boolean powerOnUse(Player p){
-        return !p.isShiftKeyDown()||p.getOffhandItem().getItem() instanceof Armory.Guard;
+        return !p.isShiftKeyDown()||p.getOffhandItem().getItem() instanceof net.minecraft.world.item.ShieldItem;
     }
     @Override public InteractionResult use(Level level,Player p,InteractionHand hand){
         if(hand==InteractionHand.MAIN_HAND&&!powerOnUse(p))return super.use(level,p,hand);
         var stack=p.getItemInHand(hand);
-        if(p.getOffhandItem().getItem() instanceof Armory.Guard&&!p.isShiftKeyDown())return InteractionResult.PASS;
+        if(p.getOffhandItem().getItem() instanceof net.minecraft.world.item.ShieldItem&&!p.isShiftKeyDown())return InteractionResult.PASS;
         if(hand!=InteractionHand.MAIN_HAND||p.isSpectator()||p.getCooldowns().isOnCooldown(new ItemStack(this)))return InteractionResult.FAIL;
         if(!(level instanceof ServerLevel world))return InteractionResult.SUCCESS;
         long now=world.getGameTime();
@@ -128,7 +128,7 @@ final class DragonSword extends Item implements eternia.combat.SwordPower {
     static String suit(LivingEntity user){
         String set=null;
         int count=0;
-        for(var armorSlot:net.minecraft.world.entity.EquipmentSlot.values()){if(!armorSlot.isArmor())continue;ItemStack stack=user.getItemBySlot(armorSlot);
+        for(var armorSlot:java.util.List.of(net.minecraft.world.entity.EquipmentSlot.HEAD,net.minecraft.world.entity.EquipmentSlot.CHEST,net.minecraft.world.entity.EquipmentSlot.LEGS,net.minecraft.world.entity.EquipmentSlot.FEET)){ItemStack stack=user.getItemBySlot(armorSlot);
             if(!(stack.getItem() instanceof DragonArmor armor))return null;
             var key=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(armor);
             if(!key.getNamespace().equals(Dragonkind.ID))return null;

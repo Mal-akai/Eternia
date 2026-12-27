@@ -55,21 +55,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "eternia_glory:god_coin",
-          "weight": 5,
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 8
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:golden_apple",
           "weight": 2
         },

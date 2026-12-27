@@ -43,8 +43,22 @@ public enum Passive {
     static Passive of(ServerPlayer p) { var pack = Packages.owned(p); return pack == null ? null : pack.passive(); }
     static void second(ServerPlayer p) { var mine = of(p); if (mine != null) mine.second.accept(p); }
 
+    private static final java.util.Map<ServerPlayer,Integer> STEP = new java.util.WeakHashMap<>();
+    static void safeStep(ServerPlayer p) {
+        p.fallDistance = 0;
+        STEP.put(p, p.tickCount + 200);
+    }
     static void register() {
+        NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
+            if (!(e.getEntity() instanceof ServerPlayer p)) return;
+            Integer until = STEP.get(p);
+            if (until != null && (p.tickCount >= until || p.isInWater() || p.isPassenger()
+                || p.onClimbable() || (p.onGround() && p.getDeltaMovement().y <= 0))) STEP.remove(p);
+        });
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) second(p); });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingFallEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p && STEP.remove(p) != null) e.setDamageMultiplier(0);
+        });
         NeoForge.EVENT_BUS.addListener((LivingEvent.LivingVisibilityEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && of(p) == UNNOTICED) e.modifyVisibility(0.5); });
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p && e.getSource().is(DamageTypeTags.IS_FALL) && of(p) == FEATHER) e.setCanceled(true);
