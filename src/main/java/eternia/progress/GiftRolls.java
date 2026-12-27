@@ -84,6 +84,12 @@ public final class GiftRolls {
         }
         for (var m : Mythic.ALL.values()) if (m != Mythic.held(p) && !exclude.contains(m.id()))
             pool.computeIfAbsent(PowerRarity.MYTHIC, k -> new ArrayList<>()).add(new Offer(null, m));
+        if (!fixed) {   // someone whose Word is known only ever sees that Word, so those cards already belong together
+            var tiers = new ArrayList<PowerRarity>();
+            while (!pool.isEmpty() && out.size() + tiers.size() < SIZE) tiers.add(BirthOdds.settle(chance(p, price), pool.keySet()));
+            var themed = together(pool, tiers, out, GiftTheme.shared(saved(p)), new Random(p.getRandom().nextLong()));
+            if (themed != null) return themed;
+        }
         while (out.size() < SIZE && !pool.isEmpty()) {
             var tier = BirthOdds.settle(chance(p, price), pool.keySet());
             var candidates = pool.get(tier);
@@ -91,6 +97,57 @@ public final class GiftRolls {
             if (candidates.isEmpty()) pool.remove(tier);
         }
         return out;
+    }
+
+    /**
+     * Fills the hand from a single theme. The rarities are rolled first and never change, so the odds stay exactly those
+     * of {@link BirthOdds}; the theme only decides which abilities of those rarities appear. A theme comes up as often as
+     * it has Words, and not twice in a row if another one fits. Null if no theme can fill the hand.
+     */
+    static List<Offer> together(Map<PowerRarity, List<Offer>> pool, List<PowerRarity> tiers, List<Offer> keep, GiftTheme last, Random random) {
+        var kept = keep.isEmpty() ? null : GiftTheme.of(keep.getFirst());
+        var sources = new EnumMap<GiftTheme, Set<String>>(GiftTheme.class);
+        for (var offers : pool.values()) for (Offer o : offers) {
+            var theme = GiftTheme.of(o);
+            if (theme != null && (kept == null || theme == kept)) sources.computeIfAbsent(theme, k -> new TreeSet<>()).add(GiftTheme.source(o));
+        }
+        var order = new ArrayList<GiftTheme>();
+        sources.forEach((theme, words) -> order.addAll(Collections.nCopies(words.size(), theme)));
+        Collections.shuffle(order, random);
+        if (kept == null && order.removeIf(t -> t == last)) order.add(last);
+        // Three different Words, so the choices are related but not the same thing three times. When others hold too many
+        // of a theme's Words, any other theme goes first, and only then may a Word repeat.
+        for (boolean repeats : new boolean[] {false, true}) for (var theme : new LinkedHashSet<>(order)) {
+            var hand = new ArrayList<>(keep);
+            for (var tier : tiers) {
+                var fits = pool.getOrDefault(tier, List.of()).stream().filter(o -> GiftTheme.of(o) == theme && !hand.contains(o)).toList();
+                var fresh = fits.stream().filter(o -> hand.stream().noneMatch(h -> GiftTheme.source(h).equals(GiftTheme.source(o)))).toList();
+                var from = fresh.isEmpty() && repeats ? fits : fresh;
+                if (from.isEmpty()) break;
+                hand.add(from.get(random.nextInt(from.size())));
+            }
+            if (hand.size() == keep.size() + tiers.size()) return hand;
+        }
+        return null;
+    }
+
+    /** Launch test: every rollable ability has a theme, and 300 rolls each deal three different Words of one. Drops the saved hand. */
+    public static String test(ServerPlayer p) {
+        for (var pk : Packages.ALL.values()) if (!Packages.SKILLS.contains(pk.id()) && GiftTheme.of(new Offer(pk, null)) == null)
+            throw new IllegalStateException("No theme for " + pk.id());
+        for (var m : Mythic.ALL.values()) if (GiftTheme.of(new Offer(null, m)) == null) throw new IllegalStateException("No theme for " + m.id());
+        if (fixed(p)) return "gift themes skipped: the Word is known";
+        clear(p);
+        var seen = EnumSet.noneOf(GiftTheme.class);
+        for (int i = 0; i < 300; i++) {
+            var hand = draw(p, i % 3 == 0 ? 10 : 0, List.of());
+            var theme = GiftTheme.shared(hand);
+            if (hand.size() != SIZE || theme == null || hand.stream().map(GiftTheme::source).distinct().count() != SIZE)
+                throw new IllegalStateException("Unrelated hand " + hand.stream().map(Offer::id).toList());
+            seen.add(theme);
+        }
+        if (seen.size() < 10) throw new IllegalStateException("Hardly any themes dealt: " + seen);   // others may hold all of a small theme's Words
+        return "gift themes OK, " + seen.size() + " dealt";
     }
 
     public static void align(ServerPlayer p, Offer offer) {

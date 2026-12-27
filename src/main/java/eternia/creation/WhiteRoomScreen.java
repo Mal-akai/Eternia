@@ -15,10 +15,13 @@ public final class WhiteRoomScreen extends Screen {
     boolean waiting;
     int plan = -1;
     boolean replacing;
-    private static final int[] PRICES = {0, 2, 6, 10};
-    private static final String[] PLANS = {"Free reroll", "Standard", "Fortune", "Ultimate+"};
+    private static final int[] PRICES = {0, 2, 6, 10, Creation.RACE_PRICE};
+    private static final String[] PLANS = {"Free reroll", "Standard", "Fortune", "Ultimate+", "Race reroll"};
+    private static final int RACE = 4;
     private int firstPlan() { return data.rerollsLeft() > 0 ? 0 : 1; }
-    private boolean canBuy() { return plan >= firstPlan() && PRICES[plan] <= data.coins() && !waiting; }
+    private boolean canBuy() { return plan >= firstPlan() && PRICES[plan] <= data.coins() && !waiting && (plan != RACE || canReroll()); }
+    /** Only humankind is born with a sub-race. Nobody in the White Room has a race yet. */
+    private boolean canReroll() { return !data.exchange() || eternia.race.Birth.humankind(data.birth()); }
     CreationOpen data;
     final boolean preview;
     int stage, power = -1, past = -1, lineage = -1, answer = -1;
@@ -97,7 +100,7 @@ public final class WhiteRoomScreen extends Screen {
     int split() { return left() + Math.min(174, panelW() * 42 / 100); }
     FirstBreath.Kind kind() { return FirstBreath.KINDS.get(lineage); }
     FirstBreath.Answer decision() { return kind().answers().get(answer); }
-    int count() { return stage == 6 ? 4 - firstPlan() : stage == 1 ? FirstBreath.KINDS.size() : stage == 4 ? kind().answers().size() : stage == 2 ? data.names().size() : Creation.BACKGROUNDS.size(); }
+    int count() { return stage == 6 ? PLANS.length - firstPlan() : stage == 1 ? FirstBreath.KINDS.size() : stage == 4 ? kind().answers().size() : stage == 2 ? data.names().size() : Creation.BACKGROUNDS.size(); }
     int rowH() { return Math.min(36, (bottom() - top() - 68) / Math.max(1, count())); }
     int rowY(int i) { return top() + 35 + i * rowH(); }
     int selected() { return stage == 6 ? plan - firstPlan() : stage == 1 ? lineage : stage == 4 ? answer : stage == 2 ? power : past; }
@@ -143,28 +146,33 @@ public final class WhiteRoomScreen extends Screen {
         return "**YOU ARE BORN " + eternia.race.Birth.name(data.birth()).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Birth.traits(data.birth()) + "\n";
     }
 
-    /** The chosen gift's text, with its weakness and its first skill standing out. */
-    String gift() {
-        return data.descriptions().get(power).replaceAll("(?m)^(Weaker: .+)$", "{-$1}").replaceAll("(?m)^At birth  /  (.+)$", "Your first skill: **$1**");
-    }
+    /** What the three choices have in common. */
+    String theme() { return data.theme().isEmpty() ? "" : data.theme() + "\n\n"; }
+
+    /** The chosen gift's text. Mythic abilities mark their first skill here; the others arrive marked up. */
+    String gift() { return data.descriptions().get(power).replaceAll("(?m)^At birth  /  (.+)$", "Your first skill: **$1**"); }
 
     String details() {
         if (stage == 6) {
-            String message = data.notice().isEmpty() ? "" : "{-" + data.notice() + "}\n";
+            String message = data.notice().isEmpty() ? "" : data.notice() + "\n\n";
             String odds = switch (plan) {
                 case 0 -> "Standard odds. Your human birth is rolled again too.";
                 case 1 -> "Standard odds. Keeps your birth and free rerolls.";
                 case 2 -> "Each card takes the better of two rarity rolls.";
                 case 3 -> "Ultimate+ gives three Mythic or Transcendent choices. With both tiers available, each has a 15% chance of Transcendent.";
+                case RACE -> "**Rolls your race again.** " + eternia.race.Birth.odds() + ".\n\n" + (!data.exchange()
+                    ? "Your three abilities stay. This only matters if you choose **Humankind**."
+                    : canReroll() ? "You are **" + (data.birth().equals("human") ? "a human" : eternia.race.Birth.name(data.birth())) + "** now. The result **replaces your race at once**, and it can be the same again. You keep your ability, levels and background."
+                    : "{-Only humankind can do this.} Other races have no sub-races to roll yet.");
                 default -> "Select a roll to see its odds and price.";
             };
             return message + "**God Coins    " + data.coins() + "**\n\n" + odds
-                + "\n\nChoose one of three new gifts. Rolling replaces your current offers immediately."
-                + (data.exchange() ? " Your equipped gift stays until you confirm a replacement. Reopen with /gifts." : "")
+                + (plan == RACE ? "" : "\n\nAll three abilities share **one theme**. Choose one of three new gifts. Rolling replaces your current offers immediately."
+                + (data.exchange() ? " Your equipped gift stays until you confirm a replacement. Reopen with /gifts." : ""))
                 + (plan >= 0 && data.coins() < PRICES[plan] ? "\n\n{-Not enough God Coins.}" : "");
         }
         if (stage == 2 && data.exchange()) {
-            if (power < 0) return "Choose a replacement to inspect it, or close to keep your ability. Your offers are saved.";
+            if (power < 0) return theme() + "Choose a replacement to inspect it, or close to keep your ability. Your offers are saved.";
             if (replacing) return "**Replace your current ability with " + data.names().get(power)
                 + "?**\n\n{-Your old ability, its evolution and package mastery will be lost.} Your race and background stay the same. A revealed Word stays fixed. A hidden Word may change.";
             return "**" + data.names().get(power) + "**\n" + ladder(data.names().get(power)) + gift();
@@ -176,7 +184,7 @@ public final class WhiteRoomScreen extends Screen {
                 + "Your Word is hidden. Your body does not decide your gift. You can **change your choices** before sealing. {-A reroll is spent immediately.}";
             case 1 -> lineage < 0 ? "Choose a reflection.\n\nEach body brings a **permanent trait** and **one active technique**. All three can choose any memory."
                 : body() + kind().passive() + "\n\n" + technique(kind().innate()) + "\n\n" + kind().story();
-            case 2 -> power < 0 ? "Choose a gift.\n\nCompare your starting technique, cost and cooldown. Later techniques open as the ability levels up. {-Rerolling replaces every offer.} Your choice determines your hidden Word."
+            case 2 -> power < 0 ? theme() + "Choose a gift.\n\nCompare your starting technique, cost and cooldown. Later techniques open as the ability levels up. {-Rerolling replaces every offer.} Your choice determines your hidden Word."
                 : "**" + data.names().get(power) + "**\n" + ladder(data.names().get(power)) + gift();
             case 3 -> past < 0 ? "Which life do you remember?\n\nChoose your **training and equipment**. A scroll must be **used** before its skill can be assigned."
                 : kit(Creation.BACKGROUNDS.get(past));
@@ -315,7 +323,7 @@ public final class WhiteRoomScreen extends Screen {
             if (stage == 6) {
                 if (!canBuy()) return true;
                 waiting = true;
-                ClientPacketDistributor.sendToServer(new CreationChoice(plan == 0 ? CreationChoice.REROLL : CreationChoice.BUY,
+                ClientPacketDistributor.sendToServer(new CreationChoice(plan == 0 ? CreationChoice.REROLL : plan == RACE ? CreationChoice.RACE : CreationChoice.BUY,
                     PRICES[plan], "", data.ticket()));
             } else if (data.exchange()) {
                 if (replacing) {
@@ -374,9 +382,11 @@ public final class WhiteRoomScreen extends Screen {
 
     /** Launch-test preview (no messages to the server). */
     public static void preview(int stage, int power, int past) {
-        var gifts = eternia.progress.Packages.ALL.values().stream().filter(p -> p.word().equals("RESONATE") || p.word().equals("KINDLE") || p.word().equals("CUSHION")).limit(3).toList();
-        var s = new WhiteRoomScreen(new CreationOpen(gifts.stream().map(g -> g.name() + "  •  " + eternia.progress.PowerRarity.label(g.rarity()).replace(" (draft)", "")).toList(),
-            gifts.stream().map(eternia.progress.Packages::preview).toList(), 2, eternia.race.Birth.ELF), true, stage);
+        var gifts = java.util.stream.Stream.of("path_kindle_unique", "power_heat_generation", "path_temper_legendary")
+            .map(id -> new eternia.progress.Packages.Offer(eternia.progress.Packages.ALL.get(id), null)).toList();
+        var s = new WhiteRoomScreen(new CreationOpen(gifts.stream().map(g -> g.name() + "  •  " + g.rarity()).toList(),
+            gifts.stream().map(eternia.progress.Packages.Offer::preview).toList(), 2, eternia.race.Birth.ELF, 12, 0, false, "", eternia.progress.GiftTheme.line(gifts)), true, stage);
+        if (stage == 6) s.plan = RACE;
         s.power = power; s.past = past; s.lineage = stage >= 2 ? 0 : -1; s.answer = stage >= 5 ? 0 : -1;
         Minecraft.getInstance().gui.setScreen(s);
     }

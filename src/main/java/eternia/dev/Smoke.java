@@ -84,6 +84,7 @@ public final class Smoke {
             eternia.artisans.PlayerPoints.journal(player).putInt("leaning", 50);   // an ordinary human, so no test depends on the roll
             boolean made = eternia.creation.Creation.complete(player, 1, "warrior");
             boolean again = eternia.creation.Creation.complete(player, 0, "scholar");
+            LOG.info("Eternia smoke: {}", eternia.creation.Creation.smokeRace(player));
             LOG.info("Eternia smoke: creation pending={} reroll={} word {} -> {} (different={}), created={}, second attempt refused={}, gift={}, owned={}",
                 pending, rerolled, first, second, !first.equals(second), made, !again,
                 eternia.artisans.PlayerPoints.journal(player).getStringOr("gift", ""), eternia.progress.Progress.owned(player));

@@ -9,6 +9,17 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Rolls with a theme, clearer abilities and a race reroll
+
+Author: Claude. Asked for by GOD/Noxys (27 Dec 2026).
+
+- **The three abilities in a roll now share a theme,** such as Fire and forge, Shields and walls or The hunt. There are 14, and the theme is named above the choices. The odds of each rarity did not change.
+- **Every ability that can be rolled has a new description** (367 of them): what it is in a few bold words, then how it plays.
+- **Before choosing you now see** strengths in green, weaknesses in red, and what every later skill does with the level that opens it. The Codex shows the description too.
+- **Skills say what they really do:** most descriptions are now written from the skill's own numbers, so "Restore a little health" became "You: heal 4 health".
+- **Race reroll, 4 God Coins** (price is a draft), beside the ability rerolls: 12% elf, 12% halfling, 76% human. In the White Room it changes what you would be born as. Afterwards it replaces your race at once and keeps ability, levels, background and dragon blood. Humankind only, because no other race has sub-races yet.
+- **Test:** the launch test deals 300 rolls and pays for 60 race rerolls.
+
 # Racial progression, the spellbook and The One's new body
 
 Author: Aristotle (PRs #106, #107, #108). Checked and corrected by Claude, 27 Dec 2026.

@@ -94,6 +94,7 @@ public final class Mythic {
     /** The offer in the White Room: every skill in the order it unlocks, then what a Mythic ability costs its holder. */
     public static String preview(Power w) {
         var out = new ArrayList<String>();
+        out.add("**" + w.authority() + " itself.** " + w.description());
         for (Skill s : w.skills().stream().sorted(java.util.Comparator.comparingInt(Skill::rank)).toList())
             out.add((s.rank() == 1 ? "At birth" : "Rank " + Strain.roman(s.rank()) + ", after " + Strain.usesFor(s.rank()) + " uses") + "  /  " + s.name() + "\n" + cost(s.id()) + "\n" + s.description());
         out.add("The price  /  " + w.meter() + "\nFour charges, refilled by a night's sleep. Every use strains you, and strain causes malfunctions.");

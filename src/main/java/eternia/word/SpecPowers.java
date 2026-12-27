@@ -74,7 +74,7 @@ public final class SpecPowers {
             int visualIndex = 0;
             for (var el : kit.getAsJsonArray("abilities")) {
                 var a = el.getAsJsonObject();
-                k.ex(a.get("name").getAsString(), a.get("desc").getAsString(), str(a, "en", ""), a.has("stage") ? a.get("stage").getAsInt() : 1,
+                k.ex(a.get("name").getAsString(), SkillText.with(a.get("desc").getAsString(), a), str(a, "en", ""), a.has("stage") ? a.get("stage").getAsInt() : 1,
                     a.get("cost").getAsInt(), a.get("cd").getAsInt(), cast(a, true, "word:" + word + ":" + visualIndex++, PHYSICAL.contains(word)));
             }
         }
