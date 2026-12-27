@@ -105,8 +105,8 @@ public final class Artisans {
     }
     public Artisans(IEventBus bus){
         Runes.register();
-        if(net.neoforged.fml.loading.FMLEnvironment.getDist().isClient())CharacterScreen.install(bus);
-        Workshop.register(bus);BLOCKS.register(bus);ITEMS.register(bus);
+        if(net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()){CharacterScreen.install(bus);EnchantingScreen.install(bus);}
+        Workshop.register(bus);EnchantingMenu.MENUS.register(bus);BLOCKS.register(bus);ITEMS.register(bus);
         bus.addListener(Artisans::network);
         NeoForge.EVENT_BUS.addListener(Artisans::use);
         NeoForge.EVENT_BUS.addListener(Artisans::block);
@@ -115,21 +115,22 @@ public final class Artisans {
         NeoForge.EVENT_BUS.addListener(Artisans::logout);
     }
     static void logout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e){
-        if(e.getEntity() instanceof ServerPlayer p){sessions.remove(p.getUUID());WORLD.remove(p.getUUID());LAST.remove(p.getUUID());Meditation.cancel(p);Runes.drafts.remove(p.getUUID());}
+        if(e.getEntity() instanceof ServerPlayer p){sessions.remove(p.getUUID());WORLD.remove(p.getUUID());LAST.remove(p.getUUID());Meditation.cancel(p);}
     }
     // NeoForge 26.3: the 3-argument playBidirectional registers only the server handler, and the
     // client then refuses to start ("missing client-side handlers"). Both handlers are passed here.
     static void network(RegisterPayloadHandlersEvent event){
         event.registrar("16").playBidirectional(Signal.TYPE,Signal.CODEC,Artisans::serverReceive,Artisans::clientReceive);
+        event.registrar("16").playToServer(EnchantingMenu.Write.TYPE,EnchantingMenu.Write.CODEC,EnchantingMenu.Write::receive);
         event.registrar("16").playToClient(MineFace.TYPE,MineFace.CODEC,(m,c)->WorldMining.receive(m));
     }
     static void serverReceive(Signal s,net.neoforged.neoforge.network.handling.IPayloadContext c){
         if(!(c.player() instanceof ServerPlayer p))return;
-        if(s.mode()==39)Pathways.allocateCharacter(p,s);else if(s.mode()==41)Resistance.sync(p);else if(s.mode()==42)Pathways.character(p,0);else if(s.mode()==31)Runes.write(p,s);else if(!Meditation.receive(p,s))hit(p,s);
+        if(s.mode()==39)Pathways.allocateCharacter(p,s);else if(s.mode()==41)Resistance.sync(p);else if(s.mode()==42)Pathways.character(p,0);else if(!Meditation.receive(p,s))hit(p,s);
     }
     // Client-only classes are referenced only inside this method, which never runs on a dedicated server.
     static void clientReceive(Signal s,net.neoforged.neoforge.network.handling.IPayloadContext c){
-        if(s.mode()==38||s.mode()==40)CharacterScreen.receive(s);else if(s.mode()==43||s.mode()==44||s.mode()==30||s.mode()==32||s.mode()==33||s.mode()==35||s.mode()==36)RuneScreen.receive(s);else Client.receive(s);
+        if(s.mode()==38||s.mode()==40)CharacterScreen.receive(s);else if(s.mode()==43||s.mode()==44||s.mode()==32||s.mode()==33||s.mode()==35||s.mode()==36)RuneScreen.receive(s);else Client.receive(s);
     }
     static CompoundTag tag(ItemStack stack){
         return stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();

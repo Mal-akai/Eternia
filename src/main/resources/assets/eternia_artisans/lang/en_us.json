@@ -16,7 +16,13 @@
   "item.eternia_artisans.transcendent_mana_crystal_dust": "Transcendent Mana Crystal Dust",
   "item.eternia_artisans.miners_helmet": "Miner's Helmet",
   "item.eternia_artisans.lapidary_glasses": "Lapidary Glasses",
-  "item.eternia_artisans.magic_ink": "Magic Ink",
+  "item.eternia_artisans.magic_ink": "Common Magic Ink",
+  "item.eternia_artisans.uncommon_magic_ink": "Uncommon Magic Ink",
+  "item.eternia_artisans.rare_magic_ink": "Rare Magic Ink",
+  "item.eternia_artisans.epic_magic_ink": "Epic Magic Ink",
+  "item.eternia_artisans.legendary_magic_ink": "Legendary Magic Ink",
+  "item.eternia_artisans.mythic_magic_ink": "Mythic Magic Ink",
+  "item.eternia_artisans.transcendent_magic_ink": "Transcendent Magic Ink",
   "item.eternia_artisans.grimoire": "Grimoire",
-  "item.eternia_artisans.rune_scroll": "Rune Scroll"
+  "item.eternia_artisans.rune_scroll": "Spell Scroll"
 }

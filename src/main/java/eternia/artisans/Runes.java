@@ -4,41 +4,29 @@ import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.effect.*;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.*;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.registries.DeferredItem;
 import static eternia.artisans.Artisans.*;
 
 final class Runes {
-    static final DeferredItem<Item> INK=ITEMS.registerSimpleItem("magic_ink");
     static final DeferredItem<Item> BOOKLET=ITEMS.registerSimpleItem("grimoire",()->new Item.Properties().stacksTo(1));
     static final DeferredItem<Item> SCROLL=ITEMS.registerSimpleItem("rune_scroll",()->new Item.Properties().stacksTo(1));
-    static final List<ResourceKey<Enchantment>> KEYS=List.of(Enchantments.SHARPNESS,Enchantments.EFFICIENCY,
-        Enchantments.PROTECTION,Enchantments.POWER,Enchantments.UNBREAKING,Enchantments.FORTUNE,
-        Enchantments.SILK_TOUCH,Enchantments.FEATHER_FALLING,Enchantments.FIRE_ASPECT,Enchantments.LOOTING,Enchantments.FIRE_ASPECT);
-    static final String[] NAMES={"Edge","Excavation","Ward","Draw","Endurance","Prosperity","Preservation","Feather","Flame","Plunder","Hoarfrost"};
     static void register(){
         var bus=net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
-        bus.addListener(Runes::table);
+        Ink.register();Enchanting.register();
         bus.addListener(Runes::use);
         bus.addListener(Runes::strike);
         Energy.register();
     }
-    record Draft(BlockPos pos,net.minecraft.server.level.ServerLevel level,long end,int token,ItemStack target){}
-    static final Map<UUID,Draft> drafts=new HashMap<>();
     static Pathways.Pool pool(ServerPlayer p){return new Pathways.Pool(Meditation.journal(p),Meditation.clock(p));}
     static void charge(ServerPlayer p,int amount){
         pool(p).pay(amount);Meditation.get(p).setDirty();Energy.sync(p);
@@ -53,10 +41,6 @@ final class Runes {
         var d=Meditation.journal(p);
         Ambient.takeMagika(p,supplement(p,f,cost));
         return PlayerPoints.payMana(p,cost);
-    }
-    static boolean inkPay(ServerPlayer p,int cost){
-        var d=Meditation.journal(p);
-        return Cultivation.monarch(d)&&PlayerPoints.payMana(p,cost);
     }
     static int express(ServerPlayer p){
         if(!Energy.survival(p))return 0;
@@ -73,10 +57,6 @@ final class Runes {
         charge(p,cost);d.putLong("nativeReady",now+f.delay);Meditation.get(p).setDirty();
         tell(p,"Native "+soul.affinity+" expression • "+cost+" Tao");return 1;
     }
-    static Holder<Enchantment> rune(ServerPlayer p,int i){
-        return p.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(KEYS.get(i));
-    }
-    static Formula brand(int id){return id==8?Formula.EMBER:id==10?Formula.FROST:null;}
     static void strike(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e){
         if(e.getInflictedDamage()<=0||!e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)
                 ||!(e.getSource().getDirectEntity() instanceof ServerPlayer p))return;
@@ -121,97 +101,21 @@ final class Runes {
         data.putString("eterniaBladeArt",formula.name());
         stack.set(DataComponents.CUSTOM_DATA,CustomData.of(data));
     }
-    static int level(ServerPlayer p,ItemStack item,int i){
-        var h=rune(p,i);
-        if(!h.value().isSupportedItem(item))return 0;
-        for(var other:item.getEnchantments().keySet())
-            if(!other.equals(h)&&!Enchantment.areCompatible(h,other))return 0;
-        if(brand(i)!=null){
-            var d=tag(item);
-            if(d.read("bladeSeal",net.minecraft.core.UUIDUtil.CODEC).isPresent()&&Meditation.get(p).scrolls.contains(d.read("bladeSeal",net.minecraft.core.UUIDUtil.CODEC).orElseThrow().toString()))return 0;
-            return Cultivation.monarch(Meditation.journal(p))&&WordRegistry.spellEnabled(brand(i))?1:0;
+    /** A spell written on paper, sealed with the writer's Mana, or added to a grimoire (a blank book becomes one). */
+    static ItemStack page(ServerPlayer p,ItemStack item,Formula f){
+        boolean scroll=item.is(Items.PAPER);
+        var out=item.is(BOOKLET.get())?item.copy():new ItemStack(scroll?SCROLL.get():BOOKLET.get());
+        var data=tag(out);
+        if(scroll){
+            var id=UUID.randomUUID();var seal=new net.minecraft.nbt.CompoundTag();
+            seal.store("writer",net.minecraft.core.UUIDUtil.CODEC,p.getUUID());seal.putString("word",Soul.of(p).name());
+            seal.putInt("paid",f.cost);seal.putString("formula",f.name());seal.putString("source","magika");
+            Meditation.get(p).scrolls.put(id.toString(),seal);Meditation.get(p).setDirty();
+            data.store("seal",net.minecraft.core.UUIDUtil.CODEC,id);
         }
-        int n=item.getEnchantments().getLevel(h)+1;
-        int limit=2+Soul.rank(Meditation.journal(p),2)*2;
-        return n<=Math.min(limit,h.value().getMaxLevel())?n:0;
-    }
-    static int kind(ItemStack item){
-        return item.is(Items.PAPER)?1:item.is(Items.BOOK)||item.is(BOOKLET.get())?2:0;
-    }
-    static void table(RightClickBlock e){
-        if(!e.getLevel().getBlockState(e.getPos()).is(Blocks.ENCHANTING_TABLE))return;
-        e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
-        if(e.getHand()!=InteractionHand.MAIN_HAND||!(e.getEntity() instanceof ServerPlayer p)||p.isSpectator()||!p.isAlive())return;
-        var item=p.getMainHandItem();var off=p.getOffhandItem();
-        drafts.remove(p.getUUID());
-        if(!Cultivation.monarch(Meditation.journal(p))){tell(p,"Native Tao has no circuits or rune-writing. You may still use externally charged items.");return;}
-        if(item.is(Items.INK_SAC)){
-            if(!off.is(Items.GLASS_BOTTLE)){tell(p,"Hold a glass bottle in your off hand.");return;}
-            if(!inkPay(p,20)){tell(p,"You need 20 Mana to prepare ink.");return;}
-            item.shrink(1);off.shrink(1);Lapidary.give(p,new ItemStack(INK.get()));
-            burst(p,e.getPos(),true);tell(p,"Magic Ink prepared • 20 Mana spent");return;
-        }
-        if(!off.is(INK.get())||item.isEmpty()){
-            tell(p,"Ink sac + off-hand bottle • Book, paper or gear + off-hand Magic Ink");return;
-        }
-        int k=kind(item),bits=0;
-        if(k==0){
-            for(int i=0;i<KEYS.size();i++)bits|=level(p,item,i)<<(3*i);
-        }else{
-            int known=item.is(BOOKLET.get())?tag(item).getIntOr("pages",0):0;
-            for(var f:Formula.values())if((known&f.bit())==0&&WordRegistry.spellEnabled(f))bits|=f.bit();
-        }
-        if(bits==0){tell(p,"No compatible rune. Check your Word, craft rank and item.");return;}
-        var draft=new Draft(e.getPos().immutable(),p.level(),Meditation.clock(p)+1200,RNG.nextInt(),item.copy());
-        drafts.put(p.getUUID(),draft);
-        PacketDistributor.sendToPlayer(p,new Signal(30,draft.token,k,bits,off.getCount(),Cultivation.mana(Meditation.journal(p)),0,0));
-    }
-    static void write(ServerPlayer p,Signal s){
-        var d=drafts.get(p.getUUID());
-        if(d==null||s.token()!=d.token)return;
-        drafts.remove(p.getUUID());
-        var item=p.getMainHandItem();var off=p.getOffhandItem();
-        if(!p.isAlive()||p.isSpectator()||!Cultivation.monarch(Meditation.journal(p))||p.level()!=d.level||Meditation.clock(p)>d.end||
-            !d.pos.closerToCenterThan(p.position(),5)||!d.level.getBlockState(d.pos).is(Blocks.ENCHANTING_TABLE)||
-            !ItemStack.isSameItemSameComponents(item,d.target)||!off.is(INK.get())){tell(p,"Writing interrupted.");return;}
-        int i=s.x(),k=kind(item);
-        if(i<0||i>=(k==0?KEYS.size():Formula.values().length))return;
-        if(!Glyph.matches(k==0?(i==10?17:i):10+i,new int[]{s.tier(),s.step(),s.misses(),s.score(),s.y(),s.details()})){
-            tell(p,"The mark faded. Your ink is intact.");return;
-        }
-        if(k==0){
-            if(i>=KEYS.size())return;
-            int n=level(p,item,i);
-            if(n==0||off.getCount()<Formula.inkFor(n)){tell(p,"Check your ink and equipment.");return;}
-            if(brand(i)!=null){if(!payMagik(p,brand(i),20)){tell(p,"Need 20 Mana and any required ambient Magikas.");return;}bind(p,item,brand(i));}
-            else item.enchant(rune(p,i),n);
-            off.shrink(Formula.inkFor(n));
-            net.minecraft.advancements.triggers.CriteriaTriggers.ENCHANTED_ITEM.trigger(p,item,n);
-            tell(p,"Rune of "+NAMES[i]+(brand(i)==null?" • "+n:" • 20 Mana sealed"));
-        }else{
-            if(i>=Formula.values().length)return;
-            var f=Formula.values()[i];
-            if(!WordRegistry.spellEnabled(f))return;
-            boolean existing=item.is(BOOKLET.get());
-            var out=existing?item:new ItemStack(k==1?SCROLL.get():BOOKLET.get());
-            var data=tag(out);int pages=data.getIntOr("pages",0);
-            if((pages&f.bit())!=0)return;
-            if(k==1){
-                if(!payMagik(p,f,f.cost)){tell(p,"Need "+f.cost+" Mana and any required ambient Magikas to seal this scroll.");return;}
-                var id=UUID.randomUUID();
-                var seal=new net.minecraft.nbt.CompoundTag();
-                seal.store("writer",net.minecraft.core.UUIDUtil.CODEC,p.getUUID());seal.putString("word",Soul.of(p).name());
-                seal.putInt("paid",f.cost);seal.putString("formula",f.name());seal.putString("source","magika");
-                Meditation.get(p).scrolls.put(id.toString(),seal);Meditation.get(p).setDirty();
-                data.store("seal",net.minecraft.core.UUIDUtil.CODEC,id);
-            }
-            data.putInt("pages",pages|f.bit());data.putInt("active",i);
-            out.set(DataComponents.CUSTOM_DATA,CustomData.of(data));name(out,f);
-            off.shrink(1);
-            if(!existing){item.shrink(1);Lapidary.give(p,out);}
-            tell(p,f.title+(k==1?" • sealed with "+f.cost+" Mana":" • "+f.cost+" Mana per cast"));
-        }
-        burst(p,d.pos,true);
+        data.putInt("pages",data.getIntOr("pages",0)|f.bit());data.putInt("active",f.ordinal());
+        out.set(DataComponents.CUSTOM_DATA,CustomData.of(data));name(out,f);
+        return out;
     }
     static void name(ItemStack stack,Formula f){
         stack.set(DataComponents.CUSTOM_NAME,Component.literal((stack.is(SCROLL.get())?"Scroll • ":"Grimoire • ")+f.title).withColor(f.color&0xffffff));

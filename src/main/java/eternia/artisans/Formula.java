@@ -23,6 +23,5 @@ enum Formula {
         }
         return null;
     }
-    static int inkFor(int level){return 1+(level-1)/2;}
     static int rank(int casts){return casts>=60?3:casts>=15?2:1;}
 }

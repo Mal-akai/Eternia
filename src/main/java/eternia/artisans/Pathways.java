@@ -17,7 +17,7 @@ public final class Pathways {
             who.then(literal(word.name().toLowerCase(java.util.Locale.ROOT)).executes(c->{
                 var p=EntityArgument.getPlayer(c,"player");
                 var d=Meditation.journal(p);d.putString("word",word.name());d.remove("wordStage");
-                Meditation.get(p).setDirty();Runes.drafts.remove(p.getUUID());
+                Meditation.get(p).setDirty();
                 c.getSource().sendSuccess(()->Component.literal(p.getScoreboardName()+" • "+word+" / "+word.affinity),true);
                 return status(p);
             }));
@@ -74,6 +74,7 @@ public final class Pathways {
                 return status(p);
             })))
             .then(literal("allocation").executes(c->character(c.getSource().getPlayerOrException(),1)))
+            .then(literal("enchanting").executes(c->guide(c.getSource().getPlayerOrException())))
             .then(literal("runes").executes(c->guide(c.getSource().getPlayerOrException())))
             .then(literal("stride").executes(c->stride(c.getSource().getPlayerOrException()))));
     }
@@ -100,7 +101,7 @@ public final class Pathways {
         }
         p.sendSystemMessage(Component.literal("Tao "+pool.label()+"   •   "+(word==null?"Unknown Word":word.label(d)+" / "+(word.expression==null?"No native expression":word.expression.title))).withColor(0xffce71));
         p.sendSystemMessage(Component.literal("Ambient Tao "+Ambient.local(p)+"/"+Ambient.CAP+"  •  "+(pool.current()>pool.max()?"Over-saturated":"Stable")).withColor(0xb4e7d9));
-        p.sendSystemMessage(Component.literal("/eternia attributes  •  /eternia absorb  •  /eternia allocation  •  /eternia runes  •  /eternia practice  •  /eternia stride").withColor(0x82dbec));
+        p.sendSystemMessage(Component.literal("/eternia attributes  •  /eternia absorb  •  /eternia allocation  •  /eternia enchanting  •  /eternia practice  •  /eternia stride").withColor(0x82dbec));
         return 1;
     }
     static int character(ServerPlayer p,int tab){
@@ -117,7 +118,7 @@ public final class Pathways {
             Artisans.tell(p,"Investment rejected. Progression is permanent and requires the appropriate reserves.");character(p,Math.clamp(s.token(),0,3));return;
         }
         Meditation.get(p).setDirty();
-        Runes.drafts.remove(p.getUUID());Body.apply(p,d);
+        Body.apply(p,d);
         Artisans.tell(p,"Character allocation updated.");
         character(p,Math.clamp(s.token(),0,3));
     }
@@ -131,10 +132,11 @@ public final class Pathways {
     static int guide(ServerPlayer p){
         status(p);
         for(String line:new String[]{
-            "Rune table • Ink sac + off-hand glass bottle → ink (20 Mana)",
-            "Gear, paper or book + off-hand ink → trace from gold to blue.",
+            "**Enchanting table**: put in your **item** and your **ink**, pick a line, then trace the pattern from gold to blue.",
+            "**Better ink, stronger enchantments.** Craft an ink sac and a glass bottle, then add crystal dust.",
+            "**Paper** makes a spell scroll. A **book** makes a grimoire or an enchanted book.",
             "Monarch users may cast outside affinity with ambient Magikas. Native users use /eternia express."})
-            p.sendSystemMessage(Component.literal(line).withColor(0xffdf9d));
+            p.sendSystemMessage(eternia.text.Emphasis.CHAT.of(line));
         var data=Meditation.journal(p);
         for(var f:Formula.values()){
             int n=data.getIntOr("casts_"+f,0);

@@ -19,8 +19,8 @@ Dungeons||3. Make it harder (optional)|Hold the key in your main hand and an ite
 Dungeons||4. Use it|**Right-click** to open the portal. Beat the guardian and get out {-before the dungeon collapses}.
 Dungeons||Sealed keys|Some keys open no portal. **Right-click** and the key points to a **Sealed Vault**. Use it on the **lodestone** in front of the door.
 Dungeons|legendary|The Legendary key|Find **3 fragments**: I in labyrinths, II in crypts, III in sealed vaults. Hold all three and use one on an **enchanting table**. Or craft one from an Epic key and 4 netherite ingots.
-Disasters||Earthquake|**Where:** near the edges of the land's plates. The **Today** tab says if you stand on one. **Do:** {+get away from cliffs and into the open.} Strong ones {-split the ground open}.
-Disasters||Volcano|**Where:** mountains where two plates collide. **Do:** {+run when a mountain smokes and rumbles.} {-Lava and burning rocks come next.}
+Disasters||Earthquake|**Where:** near the edges of the land's plates. The **Today** tab says if you stand on one. **Do:** {+get away from cliffs and into the open.} From **3 of 10** up they {-split the ground open} or {-push up a mountain}.
+Disasters||Volcano|**Where:** mountains where two plates collide, old or new. It {+sleeps for 10 to 40 days}, then {-erupts several times}. **Do:** {+run when a mountain smokes and rumbles.} {-Lava and burning rocks come next.}
 Disasters||Heatwave|Water dries, crops wilt and fire spreads. **Do:** {+stay in shade or water, and take off metal armour.}
 Disasters||Drought|No rain. Ponds and rivers shrink and grass can catch fire. **Do:** {+store water and food early.}
 Disasters||Cold Snap|Frost and snow in the wrong season. **Do:** {+stay near a fire and wear leather.}

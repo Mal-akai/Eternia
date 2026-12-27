@@ -219,7 +219,7 @@ final class Cultivation {
         return 1;
     }
     static void refreshAfterLoss(ServerPlayer p){
-        Meditation.get(p).setDirty();Runes.drafts.remove(p.getUUID());Body.apply(p,Meditation.journal(p));Energy.sync(p);Resistance.sync(p);
+        Meditation.get(p).setDirty();Body.apply(p,Meditation.journal(p));Energy.sync(p);Resistance.sync(p);
     }
     static int sever(ServerPlayer p){
         var d=Meditation.journal(p);if(!sever(d))return 0;

@@ -9,6 +9,21 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Runes and enchanting are one system
+
+Author: Claude. Asked for by GOD/Noxys (27 Dec 2026). Numbers are drafts. Details: `docs/ENCHANTING.md`.
+
+- **The enchanting table has its own screen:** item slot, **ink slot instead of lapis**, a list of everything the item can take, and the pattern to trace. No lottery and no bookshelves.
+- **All of Minecraft's enchantments except curses,** where the old table had ten. Each says in a few words what it does.
+- **Seven qualities of ink,** Common to Transcendent. Better ink writes **higher levels** and opens **rarer enchantments**, such as Mending with Legendary. Mythic goes **1 level past** Minecraft's maximum, Transcendent **2**.
+- **Ink is crafted:** ink sac + glass bottle, then Mana Crystal Dust for better ink. The 20 Mana moved from making ink to enchanting.
+- **Minecraft's names are back:** Sharpness, not Rune of Edge.
+- **Halflings can enchant.** They could not hold the Mana for ink before.
+- **Craft ranks** now give a 25% or 50% chance to keep the ink, instead of limiting levels.
+- **Fixed:** the table swallowed the right-click that joins three Legendary key fragments.
+- **Older worlds:** enchanted items, grimoires and scrolls keep working. Old ink is Common ink.
+- **Test:** the launch test writes with each quality of ink, and enchants a sword by tracing with the mouse.
+
 # A Bestiary by species, and a finished World page
 
 Author: Claude. Asked for by GOD/Noxys (27 Dec 2026).
@@ -22,6 +37,23 @@ Author: Claude. Asked for by GOD/Noxys (27 Dec 2026).
 - **Codex > World** has five tabs: **Today** (dangers first, then season, weather and ground), **Realms** (marks the one you are in), **Places**, **Dungeons** (keys step by step) and **Disasters** (what to do in each).
 - **For contributors:** a new creature needs a section in `SPECIES` in `tools/generate_creatures.py`. World page texts are in `world_notes.txt`.
 - **Test:** the client launch test opens both Bestiary lists and every World tab, and fails if a creature has no page.
+
+# Disasters that change the landscape
+
+Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): disasters at least 10x bigger, quakes up to 10, ground that splits or smashes into a mountain, volcanoes that can start from that and have dormant and active periods. All numbers are drafts.
+
+- **Earthquakes go from 1 to 10** and are felt up to 3,600 blocks away (it was 360). From 3 up the land itself changes:
+  - **Split:** a rift with side cracks. At 10 it is about 770 blocks long, up to 40 wide and 50 deep, with magma and lava at the bottom. The old one was 76 long and 1 wide. Rivers and lakes pour in.
+  - **Smash:** the ground rises into a mountain range. At 10 it is about 400 blocks long and 100 high, with folded rock layers, and snow on the peaks. Whoever stands on it is lifted.
+  - Colliding plates smash, spreading and sliding plates split.
+- **Volcanoes stay in the world.** They sleep for 10 to 40 in-game days, wake for 1 to 3 and erupt several times while awake. `/disaster` tells how far the nearest one is and whether it is dormant or active.
+  - One in three smashes of magnitude 5 or more becomes a volcano. A strong quake can wake a sleeping one nearby. Mountains on colliding plates still can too.
+- **Eruptions:** the summit is blown open, boulders fly up to 300 blocks and leave craters, an ash column rises with lightning in it, rivers of lava run down the slopes, and blasts are heard over a kilometre away. The rivers harden afterwards.
+- **Builds stay safe.** Ground within 8 blocks of anything built does not move, boulders are never aimed there, and lava stops 24 blocks away. Operators can change that with `/disaster builds true`.
+- **Land changes for good.** There is no undo, so back up a world before trying a 10 in it.
+- **Lag:** the land moves a bit every tick inside a time limit, and slower when the server is busy. A magnitude 10 mountain (about 5 million blocks) took 35 to 40 seconds with the server at 10 to 20 ms a tick. The ash is about a hundred large blocks, not thousands of particles.
+- **Operator commands:** `/disaster quake <1-10> [shake|split|smash|volcano]`, `/disaster volcano`, `/disaster builds <true|false>`. `/disaster stop` stops it all.
+- **Test:** the server launch test raises a mountain, opens a rift beside a house and runs a whole eruption. Pictures: `-Deternia.smoke.disaster=split`, `smash` or `volcano`.
 
 # Demonkind rises: five tiers, Virtues and Sins
 

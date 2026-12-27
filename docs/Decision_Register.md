@@ -221,7 +221,9 @@ Proposal on the table: the six circuit pathways become the six branches, and eac
   - **PARTIAL:** Existing tested prototypes Stride and Impact spend Stamina; Force techniques stack with weapon properties and are effective against structures. Proposal next: Guard (timed defensive stance), Step (directional footwork) and Surge/Strike (paid weapon technique), only after shared ability engine. Keep distinct training and effects; names not canon.
 
 
-## 8. Rune writing (replaces enchanting)
+## 8. Enchanting (one system, was "rune writing")
+
+- [x] Noxys, 27 Dec 2026: runes and enchanting become **one system** at the enchanting table, with **ink in place of lapis** and better ink unlocking stronger enchantments. Naming was left open between two options; Claude used **Minecraft's own names** and dropped "rune". Built as described in `docs/ENCHANTING.md`, which answers the open questions below where they differ.
 
 - [x] Noxys: Should the old reincarnation sigil system be reused for drawing runes, or should Claude design a new drawing system? Send any notes or screenshots of the old one.
   - **CONFIRMED:** User explicitly wants actual interactive rune drawing, inspired by the older reincarnation sigils. V0.4+ already implements original traced glyph patterns, server validates sessions/patterns/eligibility. Reuse our own implementation and authorized source/visual references only; do not copy third-party code/assets or remake their exact sigils.
@@ -338,7 +340,7 @@ Proposal: Eternia gets its own accessory slots built in (no Curios needed), with
 | Eternia is one mod for Minecraft 26.3, NeoForge 26.3.0.119, Java 25; no required third-party mods | Approved |
 | Remove passive time-based soul growth (+1 max Tao every 15 minutes) | Approved, not built |
 | Repeated kills of the same mob type give less Tao (anti-farm) | Approved, not built |
-| Vanilla enchanting stays off; rune writing replaces it | Approved, in place |
+| Vanilla's enchanting lottery stays off; the ink enchanting table replaces it | Approved, in place |
 | Optimise throughout; move player data out of the single world save | Approved, design pending |
 | Death costs energy, with a way to recover it (e.g. buy back from Tiff with God Coins) | Approved idea, design pending |
 | Order of work: build content first, then fix and polish systems, optimising along the way | Approved |

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia_artisans:magic_ink",
+    "eternia_artisans:legendary_mana_crystal_dust"
+  ],
+  "result": {
+    "id": "eternia_artisans:legendary_magic_ink",
+    "count": 1
+  }
+}

@@ -33,6 +33,7 @@ grep -q "Eternia smoke: undead forms OK" smoke-server.log || fail "undead forms:
 grep -q "Eternia smoke: demonkind OK" smoke-server.log || fail "demonkind: $(grep -o "demonkind FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: tribes OK" smoke-server.log || fail "piglin and hoglin instincts: $(grep -o "tribes FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: common folk OK" smoke-server.log || fail "villagers: $(grep -o "common folk FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: disasters reshape the land OK" smoke-server.log || fail "disasters: $(grep -o "disasters reshape the land FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep "Eternia smoke: sites:" smoke-server.log | grep -qv FAILED || fail "dungeon stairs or spawners: $(grep -o "sites:.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: summoned rig_test" smoke-server.log || fail "Rig Test was not summoned" smoke-server.log
 [ "$side" = server ] && { echo "SMOKE server OK"; exit 0; }
@@ -67,6 +68,8 @@ echo "--- client (exit $code)"; show smoke-client.log
 check_crash smoke-client.log
 grep -q "\-atlas" smoke-client.log || fail "client never loaded textures (graphics did not start)" smoke-client.log
 grep -q "Eternia smoke: enchantment visuals OK" smoke-client.log || fail "enchantment visuals: $(grep -o "enchantment visuals FAILED.*" smoke-client.log | head -1)" smoke-client.log
+grep -q "Eternia smoke: enchanting table OK" smoke-client.log || fail "enchanting table: $(grep -o "enchanting table FAILED.*" smoke-client.log | head -1)" smoke-client.log
+grep -q "Eternia smoke: enchanting by hand OK" smoke-client.log || fail "a traced pattern did not enchant the item on the screen" smoke-client.log
 grep -q "Eternia smoke: skill weather OK" smoke-client.log || fail "skill weather: $(grep -o "skill weather FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep "Eternia smoke: keys:" smoke-client.log | grep -qv FAILED || fail "dungeon keys, stairs or monsters: $(grep -o "keys:.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: mastery ok" smoke-client.log || fail "skill mastery test failed" smoke-client.log

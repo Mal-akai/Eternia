@@ -77,24 +77,20 @@ final class RuneScreen extends Screen {
     }
     static final int CREAM=0xfff6edd9, GOLD=0xfff6c472, SKY=0xff87ebdf, MUTED=0xffa8bcc8,ROSE=0xffffa393;
     final Signal s;
-    final int[] ids=new int[18];
     final java.util.List<Glyph.P> stroke=new java.util.ArrayList<>();
     int count,index,mask;
     boolean drawing,passed;
     String hint="Hold left and trace from gold";
     RuneScreen(Signal s){
-        super(Component.literal(s.mode()==33?"Tao Allocation":"Rune Writing"));this.s=s;
+        super(Component.literal(s.mode()==33?"Tao Allocation":"Pattern Practice"));this.s=s;
         if(tree()||attributes()){mask=s.tier();return;}
-        if(practice()){count=18;for(int i=0;i<18;i++)ids[i]=i<11?i:i-11;return;}
-        for(int i=0;i<(gear()?11:Formula.values().length);i++)if(value(i)>0)ids[count++]=i;
+        count=PATTERNS.length;
     }
     boolean tree(){return s.mode()==33;}
     boolean attributes(){return s.mode()==36;}
-    boolean practice(){return s.mode()==35;}
-    boolean gear(){return practice()?index<11:s.tier()==0;}
-    int value(int i){return practice()?1:gear()?(s.step()>>>(i*3))&7:(s.step()>>>i)&1;}
-    int ink(){return Formula.inkFor(value(ids[index]));}
-    int glyph(){return gear()?(ids[index]==10?17:ids[index]):10+ids[index];}
+    /** By {@link Glyph#lines}. */
+    static final String[] PATTERNS={"Blade","Digging","Shield","Bow","Toughness","Luck","Gentle Touch","Feather","Flame","Plunder",
+        "Ember","Deep Breath","Stone Skin","Tailwind","Far Sight","Rime","Resonance","Frost"};
     public boolean isPauseScreen(){return false;}
     static void line(GuiGraphicsExtractor g,double ax,double ay,double bx,double by,float w,int color){
         double len=Math.hypot(bx-ax,by-ay);if(len<.01)return;
@@ -102,7 +98,7 @@ final class RuneScreen extends Screen {
         pose.translate((float)(ax),(float)(ay));pose.rotate((float)Math.atan2(by-ay,bx-ax));
         pose.scale((float)((float)len),(float)(w*.5f));g.fill(0,-1,1,1,color);pose.popMatrix();
     }
-    void circle(GuiGraphicsExtractor g,int x,int y,double r,int color){
+    static void circle(GuiGraphicsExtractor g,int x,int y,double r,int color){
         for(int j=0;j<64;j++){
             double a=j*Math.PI/32,b=(j+1)*Math.PI/32;
             line(g,x+Math.cos(a)*r,y+Math.sin(a)*r,x+Math.cos(b)*r,y+Math.sin(b)*r,1,color);
@@ -114,14 +110,46 @@ final class RuneScreen extends Screen {
         g.fill(x-radius+1,y-9,x+radius-1,y+9,hot?0xff213846:0xff142635);
         label(g,x,y-4,msg,tint);
     }
-    void plot(GuiGraphicsExtractor g,int x,int y,java.util.List<Glyph.P> points,int color,float weight){
+    static void plot(GuiGraphicsExtractor g,int x,int y,java.util.List<Glyph.P> points,int color,float weight){
         for(int k=1;k<points.size();k++){
             var a=points.get(k-1);var b=points.get(k);
             line(g,x+a.x(),y+a.y(),x+b.x(),y+b.y(),weight,color);
         }
     }
+    /** The drawing area: the pattern to follow, where to start and which way, and what has been drawn so far. */
+    static void board(GuiGraphicsExtractor g,int cx,int cy,int mark,java.util.List<Glyph.P> stroke,boolean drawing,boolean passed){
+        g.fill(cx-64,cy-64,cx+65,cy+65,0xff0b1521);
+        circle(g,cx,cy,60,0xff375267);circle(g,cx,cy,55,0xff203541);
+        line(g,cx-57,cy,cx+57,cy,1,0xff1e3141);line(g,cx,cy-57,cx,cy+57,1,0xff1e3141);
+        var shape=Glyph.guide(mark);
+        plot(g,cx,cy,shape,0xff263d51,8);
+        plot(g,cx,cy,shape,0xff7d97aa,1.6f);
+        var start=shape.getFirst();var end=shape.getLast();
+        int ax=cx+(int)start.x(),ay=cy+(int)start.y();
+        int bx=cx+(int)end.x(),by=cy+(int)end.y();
+        g.fill(bx-3,by-3,bx+4,by+4,0xff74bbff);
+        circle(g,ax,ay,6,GOLD);
+        var dir=start.along(shape.get(1),.36);
+        double angle=Math.atan2(dir.y()-start.y(),dir.x()-start.x());
+        for(double side:new double[]{-.58,.58})
+            line(g,cx+dir.x(),cy+dir.y(),cx+dir.x()-7*Math.cos(angle+side),cy+dir.y()-7*Math.sin(angle+side),2,GOLD);
+        if(!drawing&&!passed){
+            double remaining=(System.nanoTime()/1e9%4)/3.5*Glyph.length(shape);
+            for(int j=1;j<shape.size();j++){
+                var prev=shape.get(j-1);double len=prev.dist(shape.get(j));
+                if(remaining<=len){
+                    var bead=prev.along(shape.get(j),remaining/len);
+                    int u=cx+(int)Math.round(bead.x()),v=cy+(int)Math.round(bead.y());
+                    g.fill(u-3,v-3,u+4,v+4,0x88ffc77a);g.fill(u-1,v-1,u+2,v+2,CREAM);break;
+                }
+                remaining-=len;
+            }
+        }
+        plot(g,cx,cy,stroke,0x443cdec9,5);
+        plot(g,cx,cy,stroke,passed?SKY:drawing?CREAM:ROSE,2);
+    }
     static final String[] branches={"Body","Expression","Craft"};
-    static final String[][] nodes={{"Stride I","Stride II"},{"Rank II","Rank III"},{"Runes III–IV","Runes V"}};
+    static final String[][] nodes={{"Stride I","Stride II"},{"Rank II","Rank III"},{"Save ink 25%","Save ink 50%"}};
     void allocation(GuiGraphicsExtractor g,int x,int y,int mx,int my){
         int left=Soul.budget(s.step())-Soul.used(mask)-s.misses();
         label(g,x,y-95,"T A O    /    A L L O C A T I O N",GOLD);
@@ -164,49 +192,16 @@ final class RuneScreen extends Screen {
         if(tree()){allocation(g,x,y,mx,my);return;}
         if(attributes()){body(g,x,y,mx,my);return;}
         if(count==0)return;
-        int i=ids[index],cx=x-74,cy=y-8,rx=x+69;
-        Formula f=gear()?null:Formula.values()[i];
-        int tint=gear()?SKY:f.color;
-        label(g,x,y-95,practice()?"R U N E    /    P R A C T I C E":"R U N E    /    W R I T I N G",GOLD);
-        g.fill(cx-64,cy-64,cx+65,cy+65,0xff0b1521);
-        circle(g,cx,cy,60,0xff375267);circle(g,cx,cy,55,0xff203541);
-        line(g,cx-57,cy,cx+57,cy,1,0xff1e3141);line(g,cx,cy-57,cx,cy+57,1,0xff1e3141);
-        var shape=Glyph.guide(glyph());
-        plot(g,cx,cy,shape,0xff263d51,8);
-        plot(g,cx,cy,shape,0xff7d97aa,1.6f);
-        var start=shape.getFirst();var end=shape.getLast();
-        int ax=cx+(int)start.x(),ay=cy+(int)start.y();
-        int bx=cx+(int)end.x(),by=cy+(int)end.y();
-        g.fill(bx-3,by-3,bx+4,by+4,0xff74bbff);
-        circle(g,ax,ay,6,GOLD);
-        var dir=start.along(shape.get(1),.36);
-        double angle=Math.atan2(dir.y()-start.y(),dir.x()-start.x());
-        for(double side:new double[]{-.58,.58})
-            line(g,cx+dir.x(),cy+dir.y(),cx+dir.x()-7*Math.cos(angle+side),cy+dir.y()-7*Math.sin(angle+side),2,GOLD);
-        if(!drawing&&!passed){
-            double remaining=(System.nanoTime()/1e9%4)/3.5*Glyph.length(shape);
-            for(int j=1;j<shape.size();j++){
-                var prev=shape.get(j-1);double len=prev.dist(shape.get(j));
-                if(remaining<=len){
-                    var bead=prev.along(shape.get(j),remaining/len);
-                    int u=cx+(int)Math.round(bead.x()),v=cy+(int)Math.round(bead.y());
-                    g.fill(u-3,v-3,u+4,v+4,0x88ffc77a);g.fill(u-1,v-1,u+2,v+2,CREAM);break;
-                }
-                remaining-=len;
-            }
-        }
-        plot(g,cx,cy,stroke,0x443cdec9,5);
-        plot(g,cx,cy,stroke,passed?SKY:drawing?CREAM:ROSE,2);
-        label(g,rx,y-64,gear()?Runes.NAMES[i]:f.title,tint);
-        label(g,rx,y-47,gear()?"Equipment • Rank "+value(i):f.element+" • "+f.command,CREAM);
-        label(g,rx,y-30,gear()?(i==8||i==10?"Charge • 20 Mana":"Etched into gear"):s.tier()==1?"Seal • "+f.cost+" Mana":"Grimoire page",MUTED);
-        if(practice())label(g,rx,y-12,"Practice • no cost",GOLD);
-        else label(g,rx,y-12,ink()+" ink / "+s.misses()+" held",ink()<=s.misses()?GOLD:ROSE);
+        int cx=x-74,cy=y-8,rx=x+69;
+        label(g,x,y-95,"P A T T E R N    /    P R A C T I C E",GOLD);
+        board(g,cx,cy,index,stroke,drawing,passed);
+        label(g,rx,y-64,PATTERNS[index],SKY);
+        label(g,rx,y-47,"For enchanting",CREAM);
+        label(g,rx,y-12,"Practice • no cost",GOLD);
         for(int j=-1;j<=1;j++)tab(g,rx+j*43,y+12,19,j==0?(index+1)+"/"+count:j<0?"<":">",CREAM,j!=0&&Math.abs(mx-rx-j*43)<19&&Math.abs(my-y-12)<10);
         label(g,rx,y+36,"Right-click to clear",MUTED);
         label(g,x,y+62,hint,passed?SKY:CREAM);
-        boolean ready=passed&&(practice()||ink()<=s.misses());
-        tab(g,x,y+86,102,practice()?(passed?"Next pattern":"Trace the pattern"):ink()>s.misses()?"More ink needed":passed?"Inscribe":"Trace the pattern",ready?SKY:MUTED,ready);
+        tab(g,x,y+86,102,passed?"Next pattern":"Trace the pattern",passed?SKY:MUTED,passed);
     }
     void reset(){
         stroke.clear();drawing=passed=false;hint="Hold left and trace from gold";
@@ -258,15 +253,7 @@ final class RuneScreen extends Screen {
         if(Math.abs(y-12)<=10&&Math.abs(Math.abs(x-69)-43)<=19){
             index=Math.floorMod(index+(x<69?-1:1),count);reset();return true;
         }
-        if(practice()){
-            if(Math.abs(y-86)<=10&&Math.abs(x)<=102&&passed){index=(index+1)%count;reset();}
-            return true;
-        }
-        if(Math.abs(y-86)<=10&&Math.abs(x)<=102&&passed&&ink()<=s.misses()){
-            var a=Glyph.pack(stroke);
-            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Signal(31,s.token(),a[0],a[1],a[2],a[3],ids[index],a[4],a[5]));
-            onClose();return true;
-        }
+        if(Math.abs(y-86)<=10&&Math.abs(x)<=102&&passed){index=(index+1)%count;reset();return true;}
         return false;
     }
     @Override public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event,double dx,double dy){double x=event.x(),y=event.y();int b=event.button();
@@ -276,8 +263,8 @@ final class RuneScreen extends Screen {
     @Override public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event){double x=event.x(),y=event.y();int b=event.button();
         if(b!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT||!drawing)return false;
         add(x,y);drawing=false;
-        passed=stroke.size()>=4&&Glyph.matches(glyph(),Glyph.pack(stroke));
-        hint=passed?(practice()?"Pattern complete • well drawn":"Pattern complete • ready to inscribe"):"Trace again from gold • no ink spent";
+        passed=stroke.size()>=4&&Glyph.matches(index,Glyph.pack(stroke));
+        hint=passed?"Pattern complete • well drawn":"Trace again from gold";
         return true;
     }
 }

@@ -229,7 +229,7 @@ final class Client extends Screen {
     }
     static final String[] START_HEADINGS={
         "Welcome to Eternia","Your character","Tao & the soul","Physical training",
-        "Systemus & Magikas","Runes & spells","Keys & Glory","Playtest tools","Native forging","Dap your allies"
+        "Systemus & Magikas","Enchanting & ink","Keys & Glory","Playtest tools","Native forging","Dap your allies"
     };
     static final String[][] START_LINES={
         {"Begin in a primordial","world. Build its history.","","Everything has a soul.","Your Word is hidden.","Its affinity may be","visible in the menu.","","Press J to begin."},
@@ -237,7 +237,7 @@ final class Client extends Screen {
         {"Tao is your soul's","energy. The HUD shows","current / capacity.","Food, sunlight and","defeating creatures","restore energy.","/eternia absorb","draws ambient Tao.","Overfill can hurt."},
         {"Fight, mine and use","Stamina skills to earn","Physical Points.","Cast Mana skills to","earn Magika Points.","","50 points = 1 rank.","A strong foe doubles","what you earn."},
         {"Systemus starts dormant.","When returned, eligible","souls gain a Monarch.","/eternia cultivate 5","converts Tao into workers.","/eternia fuse 50","binds free workers as PP.","Workers sustain Mana.","Native souls use Tao."},
-        {"Monarchs use Mana","and Magika circuits.","Native expression:","/eternia express","when unlocked.","/eternia runes lists","available formulas.","/eternia practice","opens rune tracing."},
+        {"Put your item and ink","in an enchanting table.","Pick a line, then","trace the pattern.","","\u00a7lBetter ink writes","\u00a7lstronger enchants.","Ink sac + glass bottle,","then crystal dust."},
         {"Right-click a blank","dungeon key to awaken.","Right-click again to","open a portal. The","key is consumed.","Right-click a God Coin","to toss it; read chat.","/glory flipstats","counts both faces."},
         {"Creative: find Eternia","in the inventory tabs.","Cheats/operator only:","/eternia admin points","@s 500","grants 10 test ranks.","/eternia admin workers","@s 500 (Monarch only).","Use /eternia status."},
         {"Crystal dust upgrades","iron into Magisteel.","Refine more metals","into Adamantite, then","Hihiirokane. Craft a","Relic Hilt for blades.","Find the recipes in","Eternia Forging.","Blade powers are WIP."},
