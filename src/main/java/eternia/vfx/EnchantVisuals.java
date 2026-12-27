@@ -119,7 +119,7 @@ public final class EnchantVisuals {
         return id == null ? null : new Active(id, look(id), 1);
     }
 
-    static List<Active> held(ItemStack stack) {
+    public static List<Active> held(ItemStack stack) {
         Active brand = null;
         var custom = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
         if (custom != null) {

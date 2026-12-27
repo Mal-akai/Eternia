@@ -162,17 +162,12 @@ def moves():
         "attack": {"loop": False, "animation_length": .6, "bones": hit}}}
 
 def egg():
-    img = Image.new("RGBA", (16, 16)); p = img.load(); s, r = RAMP["skin"], RAMP["robe"]
-    for y in range(16):
-        for x in range(16):
-            dx, dy = (x - 7.5) / 5.4, (y - 8.8) / (6.6 if y > 8 else 7.4); d = dx * dx + dy * dy
-            if d > 1: continue
-            c = s[4] if x + y < 11 else s[3] if x + y < 18 else s[2]
-            if y > 10: c = r[3] if (x + y) % 3 else r[2]
-            if d > .74: c = s[0] if y <= 10 else r[0]
-            p[x, y] = (*c, 255)
-    for x in (5, 9): p[x, 7] = (*EYE, 255); p[x + 1, 7] = (*s[0], 255); p[x, 8] = (*EYE_DIM, 255)
-    return img
+    if __package__:
+        from .creature_eggs import egg_texture
+    else:
+        from creature_eggs import egg_texture
+    return egg_texture(dict(id="ghoul", rig="biped",
+                            look=dict(base="#8b8590", accent="#4e4654", eye="#f0c860")))
 
 def main():
     m = ghoul(); pack(m.cubes)
