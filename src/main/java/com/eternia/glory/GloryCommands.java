@@ -30,6 +30,11 @@ public final class GloryCommands {
    private static LiteralArgumentBuilder<CommandSourceStack> tree() {
       LiteralArgumentBuilder<CommandSourceStack> root = (LiteralArgumentBuilder<CommandSourceStack>)Commands.literal("glory")
          .executes(c -> balance((CommandSourceStack)c.getSource()));
+      root.then(Commands.literal("shop").executes(c -> {
+         ServerPlayer p = sender((CommandSourceStack)c.getSource());
+         if (p == null) return fail((CommandSourceStack)c.getSource(), "A player must run this command.");
+         return com.eternia.glory.shop.GloryShop.open(p) ? 1 : fail((CommandSourceStack)c.getSource(), "Finish character creation to visit the shop.");
+      }));
       root.then(Commands.literal("help").executes(c -> help((CommandSourceStack)c.getSource())));
       root.then(
          ((LiteralArgumentBuilder)Commands.literal("list").executes(c -> list((CommandSourceStack)c.getSource(), 1)))
@@ -151,7 +156,7 @@ public final class GloryCommands {
    }
 
    private static int help(CommandSourceStack source) {
-      ok(source, "/glory, /glory list [page], /glory deposit <amount|all>, /glory withdrawal <amount>, /glory transfer <amount> <player>, /glory flipstats");
+      ok(source, "/glory shop, /glory, /glory list [page], /glory deposit <amount|all>, /glory withdrawal <amount>, /glory transfer <amount> <player>, /glory flipstats");
       ok(source, "Challenge: /glory challenge <player> <amount> | accept heads|tails | deny | cancel");
       if (source.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) {
          ok(source, "Admin: /glory add|set|remove <amount> <player>");
@@ -269,6 +274,20 @@ public final class GloryCommands {
             }
          }
       }
+   }
+
+   /** The shop's bank page: the same rules as the commands. Returns the line to show. */
+   public static String shopDeposit(ServerPlayer player, long amount) {
+      long all = Math.min(amount, GloryInventory.count(player));
+      if (all <= 0L) return "You carry no God Coins.";
+      return deposit(player.createCommandSourceStack().withSuppressedOutput(), all) == 1 ? "Deposited " + fmt(all) + " God Coins." : "Deposit failed.";
+   }
+
+   public static String shopWithdraw(ServerPlayer player, long amount) {
+      long all = Math.min(amount, ledger(player.createCommandSourceStack()).balance(player.getUUID()));
+      if (all <= 0L) return "Your bank is empty.";
+      if (!GloryInventory.canFit(player, all)) return "Not enough inventory space.";
+      return withdrawal(player.createCommandSourceStack().withSuppressedOutput(), all) == 1 ? "Withdrew " + fmt(all) + " God Coins." : "Withdrawal failed.";
    }
 
    private static int transfer(CommandSourceStack source, long amount, String playerName) {
