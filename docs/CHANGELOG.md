@@ -9,6 +9,17 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# Straightforward backgrounds that pick your starting items
+
+Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): the backgrounds seemed random.
+
+- **Eight plain jobs** replace the old six: **Adventurer, Warrior, Guard, Hunter, Rogue, Scholar, Blacksmith and Farmer**.
+- **Each one chooses your starting items,** one small stat bonus and one skill scroll. Three of the old ones had no scroll.
+- **The White Room shows what each is good at** under its name, with gear in bold.
+- **No dead scrolls:** a Scholar with too little mana for Magic Sense (a halfling, for example) gets Meditate instead.
+- **Existing characters keep** their items and bonuses. Kits and bonuses are first drafts.
+- **Test:** the client launch test checks that every item and scroll exists and can be used.
+
 # Earning Physical and Magika Points
 
 Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): "how do players actually gain more physical and magika points". All numbers are drafts.
