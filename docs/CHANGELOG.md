@@ -9,6 +9,18 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# The Glory shop and the upgrade wheel
+
+Author: Claude. Asked for by GOD/Noxys (26 Dec 2026). How to add a page, and all numbers: `docs/GLORY_SHOP.md`.
+
+- **`/glory shop`** opens a menu with three pages: **Bank**, **Abilities** and **Upgrade**.
+- **Every purchase spends bank coins first,** then the ones you carry. Ability rolls do too.
+- **The upgrade wheel:** risk items and God Coins to turn them into something better. A miss loses both.
+- **As many come out as went in:** 5 iron can become 5 diamonds, never 100.
+- **Odds are low and coins raise them.** One coin covers up to 16 items.
+- **Test:** `upgradeTest` checks the odds; the client launch test checks prices, a loss, a win and refused spins, and spins the wheel on screen.
+- **Provisional:** all prices and odds.
+
 # Magik, High Magik, Draconic and Demonic Magic
 
 Author: Claude. Asked for by GOD/Noxys (26 Dec 2026). Rules, numbers and how to add a spell: `docs/SPELLS.md`.

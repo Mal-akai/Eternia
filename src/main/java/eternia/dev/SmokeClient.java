@@ -254,7 +254,7 @@ public final class SmokeClient {
             case 122 -> { tell(mc, "near death"); log(mc, "61-not-today-near-death"); }
             case 123 -> { op(mc, "kill @e[type=!player,distance=..80]"); op(mc, "weather clear"); op(mc, "fill -16 249 -30 16 249 30 minecraft:air"); op(mc, "gamemode spectator"); overworld(mc); }
             // The Glory shop, opened by the real command: bank, abilities, then a spin of the wheel.
-            case 124 -> { op(mc, "gamemode survival"); op(mc, "item replace entity @s hotbar.0 with minecraft:iron_ingot 12"); op(mc, "item replace entity @s hotbar.1 with eternia_glory:god_coin 40"); op(mc, "item replace entity @s inventory.4 with minecraft:diamond_sword"); }
+            case 124 -> { op(mc, "gamemode creative"); op(mc, "item replace entity @s hotbar.0 with minecraft:iron_ingot 12"); op(mc, "item replace entity @s hotbar.1 with eternia_glory:god_coin 40"); op(mc, "item replace entity @s inventory.4 with minecraft:diamond_sword"); }
             case 125 -> mc.player.connection.sendCommand("glory shop");
             case 126 -> log(mc, "62-shop-bank");
             case 127 -> { com.eternia.glory.shop.ShopShots.page(mc, 1); log(mc, "63-shop-abilities"); }
