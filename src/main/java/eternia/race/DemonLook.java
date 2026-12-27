@@ -16,6 +16,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * is never saved itself.
  */
 public record DemonLook(int tier, String kind, boolean phasing, int host) {
+    /** Client only: the entity id of the body this computer's own player wears, or -1. */
+    public static int wornHere = -1;
     public static final DemonLook NONE = new DemonLook(0, "", false, -1);
     private static final StreamCodec<RegistryFriendlyByteBuf, DemonLook> CODEC = StreamCodec.composite(
         ByteBufCodecs.VAR_INT, DemonLook::tier, ByteBufCodecs.STRING_UTF8, DemonLook::kind, ByteBufCodecs.BOOL, DemonLook::phasing, ByteBufCodecs.INT, DemonLook::host, DemonLook::new);

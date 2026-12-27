@@ -34,10 +34,11 @@ public final class Smoke {
     private static final boolean DEMONS = System.getenv("DEMON_ONLY") != null;
 
     private static void started(ServerStartedEvent e) {
-        if (DEMONS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
         // Eternia's custom dimensions make vanilla flag the world as "experimental" and ask once before opening
         // it in singleplayer. Pre-confirm so the automated client can open the test world without a click.
         if (e.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
+        if (Boolean.getBoolean("eternia.demonlook")) return;
+        if (DEMONS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
         LOG.info("Eternia smoke: {}", eternia.rewards.LootTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.dailyTest(e.getServer().overworld()));
         run(e.getServer(), "forceload add ~ ~");
@@ -62,7 +63,7 @@ public final class Smoke {
 
     /** When the test player joins: face north, slightly down, and place both creatures in plain view. */
     private static void joined(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) {
-        if (Mock.is(e.getEntity())) return;
+        if (Mock.is(e.getEntity()) || DEMONS || Boolean.getBoolean("eternia.demonlook")) return;
         var server = e.getEntity().level().getServer();
         if (server == null) return;
         String who = e.getEntity().getScoreboardName();

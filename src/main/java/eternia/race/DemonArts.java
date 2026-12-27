@@ -48,10 +48,12 @@ final class DemonArts {
     }
     /** Lesser demons never start a fight with a Baron, and keep their oath whatever happens. */
     static boolean spares(Mob m, ServerPlayer p) {
-        if (!m.typeHolder().is(LESSER)) return false;
         var o = SWORN.get(m);
-        return o != null && o.to == p && o.until > p.level().getGameTime() || Demon.tier(p) >= Demon.BARON && m.getLastHurtByMob() != p;
+        return o != null && o.to == p && o.until > p.level().getGameTime() || m.typeHolder().is(LESSER) && Demon.tier(p) >= Demon.BARON && m.getLastHurtByMob() != p;
     }
+
+    /** Puts any creature under oath, as a Lust's charm does. */
+    static void swear(Mob m, ServerPlayer to, int ticks) { SWORN.put(m, new Oath(to, to.level().getGameTime() + ticks)); m.setTarget(null); }
 
     // ---- entry: "act" in race_skills.json -----------------------------------------------------------------------
 
@@ -68,7 +70,11 @@ final class DemonArts {
             case "threshold" -> SpiritWorld.cross(p);
             case "sight" -> eternia.progress.Senses.mana(p);
             case "souls" -> eternia.progress.Senses.tao(p);
-            default -> false;
+            default -> {
+                Boolean done = Legends.act(p, what);
+                if (done == null) done = Tricks.act(p, what);
+                yield done != null && done;
+            }
         };
     }
 
@@ -106,6 +112,7 @@ final class DemonArts {
             if (x.getEffect().value().getCategory() != MobEffectCategory.HARMFUL) continue;
             if (x.getAmplifier() < might && t.removeEffect(x.getEffect())) freed++; else left++;
         }
+        freed += Shifts.cleanse(t, Legends.FORCED);
         Boolean thrown = Possession.expel(p, t);
         boolean unclean = !(t instanceof ServerPlayer) && Undeath.is(t);
         if (unclean) hurt(p, t, virtue ? HOLY * 2 : HOLY, Element.LIGHT);

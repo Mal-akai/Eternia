@@ -101,7 +101,8 @@ public final class Creation {
         TICKETS.put(p.getUUID(), new Ticket(ticket, !exchange, shown.stream().map(o -> o.id()).toList()));
         int coins = (int) Math.min(Integer.MAX_VALUE, com.eternia.glory.shop.Purse.total(p));
         PacketDistributor.sendToPlayer(p, new CreationOpen(names, desc, exchange ? 0 : rerollsLeft(p),
-            exchange ? eternia.race.Physiology.race(p) : eternia.race.Birth.offered(p), coins, ticket, exchange, notice, eternia.progress.GiftTheme.line(shown)));
+            exchange ? eternia.race.Demon.shown(p) : eternia.race.Birth.offered(p), coins, ticket, exchange, notice, eternia.progress.GiftTheme.line(shown),
+            "demon:1:" + eternia.race.Demon.offered(p).id()));
     }
 
     static int rerollsLeft(ServerPlayer p) { return Math.max(0, REROLLS - PlayerPoints.journal(p).getIntOr("creationRerolls", 0)); }
@@ -175,11 +176,18 @@ public final class Creation {
     /** Pays for a new birth and gives it. Always returns what happened, for the reroll page. */
     static String buyRace(ServerPlayer p) {
         boolean made = !pending(p);
-        if (made && !eternia.race.Birth.humankind(eternia.race.Physiology.race(p))) return "{-Only living humankind can reroll. No coins spent.}";
+        boolean demon = made && eternia.race.Demon.is(p);
+        if (made && !demon && !eternia.race.Birth.humankind(eternia.race.Physiology.race(p))) return "{-Only demons and living humankind can reroll. No coins spent.}";
         if (!com.eternia.glory.shop.Purse.spend(p, RACE_PRICE)) return "{-Not enough God Coins.}";
+        var kind = demon || !made ? eternia.race.Demon.reroll(p) : null;
+        if (demon) {
+            eternia.race.Demon.give(p, kind);
+            eternia.progress.Progress.sync(p);
+            return "{+You are now " + kind.named() + ".} Your tier stays.\n" + kind.power + "\n" + kind.shared();
+        }
         String birth = eternia.race.Birth.again(p, made);
         if (made) eternia.progress.Progress.sync(p);
-        String result = (made ? "You are now " : "Choose Humankind and you are born ") + (birth.equals("human") ? "a human" : eternia.race.Birth.name(birth)) + ".";
+        String result = (made ? "You are now " : "Choose Humankind and you are born ") + (birth.equals("human") ? "a human" : eternia.race.Birth.name(birth)) + "." + (made ? "" : " Choose Demonkind and you are born " + kind.named() + ".");
         if (made) p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("SYSTEMUS • **" + result + "**"));
         return "{+" + result + "}" + (birth.equals("human") ? "" : "\n" + eternia.race.Birth.traits(birth));
     }
@@ -205,6 +213,9 @@ public final class Creation {
             if (com.eternia.glory.shop.Purse.total(p) < RACE_PRICE && !buyRace(p).startsWith("{-")) throw new IllegalStateException("Free race reroll");
             inv.setItem(0, new ItemStack(com.eternia.glory.GloryMod.GOD_COIN.get(), RACE_PRICE));
             long had = com.eternia.glory.shop.Purse.total(p);
+            j.putString("race", "demon");
+            if (!buyRace(p).startsWith("{+") || com.eternia.glory.shop.Purse.total(p) != had - RACE_PRICE || !eternia.race.Demon.is(p)) throw new IllegalStateException("A demon could not reroll its birth");
+            inv.setItem(0, new ItemStack(com.eternia.glory.GloryMod.GOD_COIN.get(), RACE_PRICE));
             j.putString("race", "dragon");
             if (!buyRace(p).startsWith("{-") || com.eternia.glory.shop.Purse.total(p) != had) throw new IllegalStateException("A dragon paid for a human birth");
             return "race reroll OK " + races;
@@ -255,6 +266,7 @@ public final class Creation {
         d.putInt("creationRerolls", d.getIntOr("creationRerolls", 0) + 1);
         if (!GiftRolls.fixed(p)) PlayerWord.reroll(p);
         eternia.race.Birth.reroll(p);
+        eternia.race.Demon.reroll(p);
         GiftRolls.save(p, hand, 0);
         PlayerPoints.save(p);
         return true;
@@ -300,12 +312,13 @@ public final class Creation {
         grantScroll(p, seal.answer().scroll());
         eternia.progress.Progress.autoSlot(p, gift);
         eternia.progress.Progress.autoSlot(p, kind.innate());
+        if (kind.id().equals("demon")) eternia.race.Demon.give(p, eternia.race.Demon.offered(p));
         if (pack.mythic() != null) eternia.mythic.Mythic.grant(p, pack.mythic());
         p.removeEffect(eternia.power.Status.PARALYSIS);
         OPEN.remove(p.getUUID());
         if (WhiteRoom.in(p)) WhiteRoom.back(p);
         eternia.progress.Progress.sync(p);
-        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("SYSTEMUS • Your wishes are granted. **" + (born.equals(kind.id()) ? kind.name() : eternia.race.Birth.title(born)) + "**, " + bg.name() + ", and the gift of **" + pack.name() + "**. Its first skill is **" + eternia.progress.Abilities.ALL.get(gift).name() + "**; the others unlock as you use it."));
+        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("SYSTEMUS • Your wishes are granted. **" + (born.equals("demon") ? eternia.race.Demon.offered(p).full() : born.equals(kind.id()) ? kind.name() : eternia.race.Birth.title(born)) + "**, " + bg.name() + ", and the gift of **" + pack.name() + "**. Its first skill is **" + eternia.progress.Abilities.ALL.get(gift).name() + "**; the others unlock as you use it."));
         p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("**Use your scroll.** Cast your **gift**, **innate technique** and **scroll skill** once each {+for a reward}. " + seal.answer().lesson()).withColor(0xff8a9aa6));
         return true;
     }

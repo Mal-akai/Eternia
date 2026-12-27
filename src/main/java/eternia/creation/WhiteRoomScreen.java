@@ -21,7 +21,9 @@ public final class WhiteRoomScreen extends Screen {
     private int firstPlan() { return data.rerollsLeft() > 0 ? 0 : 1; }
     private boolean canBuy() { return plan >= firstPlan() && PRICES[plan] <= data.coins() && !waiting && (plan != RACE || canReroll()); }
     /** Only humankind is born with a sub-race. Nobody in the White Room has a race yet. */
-    private boolean canReroll() { return !data.exchange() || eternia.race.Birth.humankind(data.birth()); }
+    private boolean canReroll() { return !data.exchange() || eternia.race.Birth.humankind(data.birth()) || demon(); }
+    /** Someone in the exchange who already lives as a demon. */
+    private boolean demon() { return eternia.race.Lineage.base(data.birth()).equals("demon"); }
     CreationOpen data;
     final boolean preview;
     int stage, power = -1, past = -1, lineage = -1, answer = -1;
@@ -141,7 +143,12 @@ public final class WhiteRoomScreen extends Screen {
     /** Whether choosing Humankind would make an elf or a halfling. */
     boolean bornOther() { return kind().id().equals("human") && !data.birth().equals("human"); }
 
+    /** What choosing Demonkind would make them, or a plain Cambion. */
+    private eternia.race.DemonKind bornDemon() { return kind().id().equals("demon") ? eternia.race.DemonKind.of(data.demon().substring("demon:1:".length())) : eternia.race.DemonKind.PLAIN; }
+
     String body() {
+        var demon = bornDemon();
+        if (demon != eternia.race.DemonKind.PLAIN) return "**YOU ARE BORN " + demon.named().toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Lineage.demon(data.demon());
         if (!bornOther()) return "**" + kind().name().toUpperCase(java.util.Locale.ROOT) + "**\n";
         return "**YOU ARE BORN " + eternia.race.Birth.name(data.birth()).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Birth.traits(data.birth()) + "\n";
     }
@@ -156,14 +163,14 @@ public final class WhiteRoomScreen extends Screen {
         if (stage == 6) {
             String message = data.notice().isEmpty() ? "" : data.notice() + "\n\n";
             String odds = switch (plan) {
-                case 0 -> "Standard odds. Your human birth is rolled again too.";
+                case 0 -> "Standard odds. What you are born as is rolled again too.";
                 case 1 -> "Standard odds. Keeps your birth and free rerolls.";
                 case 2 -> "Each card takes the better of two rarity rolls.";
                 case 3 -> "Ultimate+ gives three Mythic or Transcendent choices. With both tiers available, each has a 15% chance of Transcendent.";
-                case RACE -> "**Rolls your race again.** " + eternia.race.Birth.odds() + ".\n\n" + (!data.exchange()
-                    ? "Your three abilities stay. This only matters if you choose **Humankind**."
-                    : canReroll() ? "You are **" + (data.birth().equals("human") ? "a human" : eternia.race.Birth.name(data.birth())) + "** now. The result **replaces your race at once**, and it can be the same again. You keep your ability, levels and background."
-                    : "{-Only humankind can do this.} Other races have one sub-race each for now.");
+                case RACE -> "**Rolls your race again.** " + (demon() ? eternia.race.DemonKind.odds() : data.exchange() ? eternia.race.Birth.odds() : eternia.race.Birth.odds() + ".\n**As a demon:** " + eternia.race.DemonKind.odds()) + ".\n\n" + (!data.exchange()
+                    ? "Your three abilities stay. This matters if you choose **Humankind** or **Demonkind**."
+                    : canReroll() ? "You are **" + (demon() ? eternia.race.Lineage.subrace(data.birth()) : data.birth().equals("human") ? "a human" : eternia.race.Birth.name(data.birth())) + "** now. The result **replaces your race at once**, and it can be the same again. You keep your ability, levels and background" + (demon() ? ", and your **tier**." : ".")
+                    : "{-Only humankind and demonkind can do this.}");
                 default -> "Select a roll to see its odds and price.";
             };
             return message + "**God Coins    " + data.coins() + "**\n\n" + odds
@@ -190,8 +197,8 @@ public final class WhiteRoomScreen extends Screen {
                 : kit(Creation.BACKGROUNDS.get(past));
             case 4 -> answer < 0 ? kind().scene() + "\n\nChoose an action. Your answer gives you **one scroll**. You can preview all three."
                 : decision().outcome() + "\n\nYou get this scroll:\n" + technique(decision().scroll()) + "\n\n" + decision().lesson();
-            default -> "**" + (bornOther() ? eternia.race.Birth.title(data.birth()) : kind().name()) + "  /  " + Creation.BACKGROUNDS.get(past).name() + "**\n"
-                + (bornOther() ? eternia.race.Birth.traits(data.birth()) + "\n" : "") + kind().passive() + "\n" + technique(kind().innate()) + "\n\n"
+            default -> "**" + (bornOther() ? eternia.race.Birth.title(data.birth()) : bornDemon() != eternia.race.DemonKind.PLAIN ? bornDemon().full() : kind().name()) + "  /  " + Creation.BACKGROUNDS.get(past).name() + "**\n"
+                + (bornOther() ? eternia.race.Birth.traits(data.birth()) + "\n" : bornDemon() != eternia.race.DemonKind.PLAIN ? eternia.race.Lineage.demon(data.demon()) : "") + kind().passive() + "\n" + technique(kind().innate()) + "\n\n"
                 + "**" + data.names().get(power) + "**\n" + gift().split("\n\n", 2)[0]
                 + "\n\n" + kit(Creation.BACKGROUNDS.get(past)) + "\n\nFirst lesson: " + technique(decision().scroll())
                 + "\n\nSeal once to enter Eternia. Your gift and innate technique take the first free keys. Learn your scroll and **cast all three techniques** to {+earn another scroll}.";
@@ -380,12 +387,15 @@ public final class WhiteRoomScreen extends Screen {
         if (calm >= 20 || waited > 800) { var o = pending; pending = null; mc.gui.setScreen(new WhiteRoomScreen(o, false, 0)); }
     }
 
+    /** Test picture: the page of a species, 0 to 2. */
+    public static void previewKind(int lineage) { preview(1, -1, -1); if (net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof WhiteRoomScreen s) s.lineage = lineage; }
+
     /** Launch-test preview (no messages to the server). */
     public static void preview(int stage, int power, int past) {
         var gifts = java.util.stream.Stream.of("path_kindle_unique", "power_heat_generation", "path_temper_legendary")
             .map(id -> new eternia.progress.Packages.Offer(eternia.progress.Packages.ALL.get(id), null)).toList();
         var s = new WhiteRoomScreen(new CreationOpen(gifts.stream().map(g -> g.name() + "  •  " + g.rarity()).toList(),
-            gifts.stream().map(eternia.progress.Packages.Offer::preview).toList(), 2, eternia.race.Birth.ELF, 12, 0, false, "", eternia.progress.GiftTheme.line(gifts)), true, stage);
+            gifts.stream().map(eternia.progress.Packages.Offer::preview).toList(), 2, eternia.race.Birth.ELF, 12, 0, false, "", eternia.progress.GiftTheme.line(gifts), "demon:1:patience"), true, stage);
         if (stage == 6) s.plan = RACE;
         s.power = power; s.past = past; s.lineage = stage >= 1 ? 0 : -1; s.answer = stage >= 5 ? 0 : -1;
         Minecraft.getInstance().gui.setScreen(s);

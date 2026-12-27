@@ -85,6 +85,7 @@ public final class Demon {
         DemonArts.register();
         SoulDeal.register();
         SpiritWorld.register();
+        Legends.register();
     }
 
     // ---- rising ------------------------------------------------------------------------------------------------
@@ -129,7 +130,28 @@ public final class Demon {
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
         RaceLook.update(p, race);
         DragonLook.update(p, race);
+        RaceLook.appearance(p, race);
         DemonLook.update(p);
+    }
+
+    // ---- birth -------------------------------------------------------------------------------------------------
+
+    /** What this soul would be if it chose Demonkind, rolled once and kept until a reroll. */
+    public static DemonKind offered(ServerPlayer p) {
+        String o = j(p).getStringOr(OFFER, "");
+        return o.isEmpty() ? reroll(p) : DemonKind.of(o);
+    }
+    public static DemonKind reroll(ServerPlayer p) {
+        var k = DemonKind.born(1 + p.getRandom().nextInt(100), p.getRandom().nextInt(14));
+        j(p).putString(OFFER, k == DemonKind.PLAIN ? "plain" : k.id());
+        PlayerPoints.save(p);
+        return k;
+    }
+    /** Seals a birth into a new demon, or changes the birth of one who is alive; their tier and essence stay. */
+    public static void give(ServerPlayer p, DemonKind k) {
+        set(p, is(p) ? tier(p) : CAMBION, k);
+        if (k.legend()) p.level().getServer().getPlayerList().broadcastSystemMessage(Emphasis.CHAT.of("One in a hundred: **" + p.getScoreboardName() + "** is born a **" + k.full().toUpperCase(java.util.Locale.ROOT) + "**.").withColor(k.color), false);
+        for (String id : skills(p)) if (needs(p, id) <= tier(p) && !kindOf(id).isEmpty()) { PlayerPoints.learn(p, id); eternia.progress.Progress.autoSlot(p, id); }
     }
 
     // ---- living on mana ----------------------------------------------------------------------------------------
@@ -153,6 +175,7 @@ public final class Demon {
         if (p.isCreative() || p.isSpectator() || !p.isAlive()) return;
         var l = (ServerLevel) p.level();
         boolean ghost = Physiology.ghost(p), wearing = Possession.busy(p);
+        if (kind(p).legend()) Legends.tick(p, kind(p));
         if (p.tickCount % 20 == 0) {
             int max = PlayerPoints.manaMax(p);
             // A body refills fast. Ghost form drains it instead, unless the demon is wearing somebody.
@@ -199,12 +222,13 @@ public final class Demon {
 
     /** Launch test only: what the die shows, or 0 for a fair one. */
     static int die;
-    private static int roll(ServerPlayer by) { return die > 0 ? die : 1 + by.getRandom().nextInt(20); }
+    static int roll(ServerPlayer by) { return die > 0 ? die : 1 + by.getRandom().nextInt(20); }
 
     /** One saving throw, told to the demon. A 20 always holds and a 1 never does; bosses always hold. */
-    static boolean resists(ServerPlayer by, LivingEntity e, boolean disadvantage) {
+    static boolean resists(ServerPlayer by, LivingEntity e, boolean disadvantage) { return resists(by, e, disadvantage, boss(e)); }
+    static boolean resists(ServerPlayer by, LivingEntity e, boolean disadvantage, boolean always) {
         int a = roll(by), roll = disadvantage ? Math.min(a, roll(by)) : a;
-        boolean holds = holds(roll, bonus(e), difficulty(by), boss(e));
+        boolean holds = holds(roll, bonus(e), difficulty(by), always);
         by.sendSystemMessage(Emphasis.CHAT.of(e.getName().getString() + " rolls **" + roll + "**" + (disadvantage ? " (disadvantage)" : "") + " + " + bonus(e) + " against " + difficulty(by) + ": "
             + (holds ? "{-it resists}" : "{+it fails}")));
         return holds;

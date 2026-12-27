@@ -64,6 +64,15 @@ public enum DemonKind {
     /** "Virtue of Patience", "Sin of Greed", "Djinn". */
     public String full() { return virtue() ? "Virtue of " + title : sin() ? "Sin of " + title : title; }
 
+    /** "a Virtue of Patience", for sentences. */
+    public String named() { return (full().startsWith("I") ? "an " : "a ") + full(); }
+
+    /** The odds in words, for the White Room and the reroll page. */
+    public static String odds() {
+        int common = family(Family.COMMON).size() * COMMON_ODDS;
+        return "**" + (100 - LEGEND - common) + "%** plain Cambion, **" + COMMON_ODDS + "%** each for Djinn, Fae, Devil and Diablo, {+" + LEGEND + "% a Virtue or a Sin}";
+    }
+
     /** What every member of the family has, for {@link eternia.text.Emphasis}. */
     public String shared() {
         return switch (family) {

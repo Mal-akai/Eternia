@@ -139,7 +139,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
         int plate = height - MARGIN - PLATE;
         g.horizontalLine(sectionX(), sectionX() + SECTION_W - 1, plate, 0xff3d3424);
         g.text(font, eternia.race.Lineage.species(race), sectionX() + 4, plate + 4, GOLD, false);
-        g.text(font, eternia.race.Lineage.subrace(race), sectionX() + 4, plate + 14, CREAM, false);
+        g.text(font, eternia.race.Lineage.brief(race), sectionX() + 4, plate + 14, CREAM, false);
         g.verticalLine(contentX() - 4, contentY(), height - MARGIN - 2, 0xff3d3424);
         // Active section.
         Screen p = panel(section);

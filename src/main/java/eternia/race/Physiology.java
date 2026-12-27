@@ -109,8 +109,8 @@ public final class Physiology {
         mod(p, eternia.power.Stats.DODGE, DODGE, demon ? 1.5 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.ARMOR, ARMOR, dragon ? 5 : lizard ? 3 : scaled ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.ARMOR_TOUGHNESS, TOUGH, dragon ? 2 : lizard ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.MAX_HEALTH, HEALTH, (dragon ? 6 : r.equals(Undeath.SKELETON) || elf ? -4 : halfling ? 6 : lizard || vampire ? 4 : 0) + (scaled ? 2 : 0) + (demon ? 2 * (tier - 1) : 0), AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, (dragon ? 1 : halfling ? 2 : elf ? -.5 : lizard ? 1.5 : vampire ? 3 : 0) + (scaled ? .5 : 0), AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.MAX_HEALTH, HEALTH, (dragon ? 6 : r.equals(Undeath.SKELETON) || elf ? -4 : halfling ? 6 : lizard || vampire ? 4 : 0) + (scaled ? 2 : 0) + (demon ? 2 * (tier - 1) + (Demon.kind(p) == DemonKind.DIABLO ? 4 : 0) : 0), AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, (dragon ? 1 : halfling ? 2 : elf ? -.5 : lizard ? 1.5 : vampire ? 3 : demon && Demon.kind(p) == DemonKind.DIABLO ? 1 : 0) + (scaled ? .5 : 0), AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.SCALE, SIZE, dragon ? .12 : halfling ? -.3 : lizard ? .06 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, eternia.power.Stats.MAX_MANA, MANA, demon ? Demon.MANA[tier] - 1 : elf || halfling ? Birth.mana(r) - 1 : vampire ? Birth.mana(Birth.ELF) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, eternia.power.Stats.MAX_STAMINA, STAMINA, elf || halfling ? Birth.stamina(r) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);

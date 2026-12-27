@@ -299,6 +299,7 @@ public final class Progress {
         if (signer != null && !ability.id().equals(SpellPacts.ID)) return;
         String refusal = eternia.magic.Magic.blocked(p, ability.id());
         if (refusal == null) refusal = eternia.race.Demon.blocked(p, ability.id());
+        if (refusal == null) refusal = eternia.race.Legends.silenced(p, ability);
         if (refusal != null) { p.sendOverlayMessage(Component.literal(refusal)); return; }
         if (eternia.unique.Uniques.again(p, ability.id())) return;   // letting go, or changing a choice
         long now = p.level().getGameTime();
@@ -335,7 +336,8 @@ public final class Progress {
         eternia.word.SpecPowers.begin(p, ability.fuel() == Ability.Fuel.MANA);
         var build = Builds.begin(p, ability.id());
         boolean hit, fight = Mastery.fighting(p);
-        try { hit = pact ? SpellPacts.seal(p, signer) : Mastery.cast(p, ability); } finally { eternia.word.SpecPowers.end(); Builds.end(); }
+        eternia.race.Legends.casting(p);
+        try { hit = pact ? SpellPacts.seal(p, signer) : Mastery.cast(p, ability); } finally { eternia.race.Legends.casting(null); eternia.word.SpecPowers.end(); Builds.end(); }
         if (eternia.race.Demon.refused() && !hit) return;   // it said why itself
         if (!hit && eternia.unique.Uniques.is(ability.id()) && eternia.unique.Uniques.refused()) return;   // it said why itself
         // No creature in sight is not a reason to refuse (Noxys): the move still goes off where you look, to show it

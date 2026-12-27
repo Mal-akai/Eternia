@@ -49,7 +49,10 @@ public final class Possession {
         var bus = NeoForge.EVENT_BUS;
         bus.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, (LivingIncomingDamageEvent e) -> {
             // Whoever is inside a body is out of reach; the body takes the blow.
-            if (e.getEntity() instanceof ServerPlayer p && busy(p) && !e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) e.setCanceled(true);
+            if (!(e.getEntity() instanceof ServerPlayer p) || !busy(p) || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+            e.setCanceled(true);
+            var body = worn(p);   // both stand on one spot, so a blow can land on the wrong one
+            if (body != null && e.getSource().getEntity() != body && e.getSource().getEntity() != p) body.hurtServer((ServerLevel) p.level(), e.getSource(), e.getAmount());
         });
         bus.addListener((LivingChangeTargetEvent e) -> { if (e.getNewAboutToBeSetTarget() instanceof ServerPlayer p && busy(p)) e.setCanceled(true); });
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) leave(p, null); });

@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.phys.AABB;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -21,7 +20,7 @@ import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEve
 
 /**
  * A demon wearing a creature: everyone sees only the creature, moving exactly as the demon does. The demon itself looks
- * out through its eyes, so the body is not drawn in first person and never catches the crosshair.
+ * out through its eyes, so the body is not drawn in first person and never catches the crosshair ({@code WornBodyMixin}).
  */
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
 public final class DemonClient {
@@ -29,7 +28,6 @@ public final class DemonClient {
     static final ContextKey<Boolean> INSIDE = new ContextKey<>(HalfDragonClient.id("possessing"));
     /** Bodies worn this tick, by entity id. */
     private static final Set<Integer> WORN = new HashSet<>();
-    private static int mine = -1;
 
     @SubscribeEvent static void state(RegisterRenderStateModifiersEvent e) {
         e.registerAvatarEntityModifier(new AvatarRenderStateModifier() {
@@ -47,9 +45,9 @@ public final class DemonClient {
 
     @SubscribeEvent static void tick(ClientTickEvent.Post e) {
         var level = Minecraft.getInstance().level;
-        if (level == null) { WORN.clear(); mine = -1; return; }
+        if (level == null) { WORN.clear(); DemonLook.wornHere = -1; return; }
         Set<Integer> now = new HashSet<>();
-        mine = -1;
+        int mine = -1;
         for (var p : level.players()) {
             var look = p.getExistingDataOrNull(DemonLook.TYPE);
             if (look == null || look.host() < 0 || !(level.getEntity(look.host()) instanceof LivingEntity body)) continue;
@@ -62,12 +60,12 @@ public final class DemonClient {
             body.setXRot(p.getXRot()); body.xRotO = p.xRotO;
             body.yHeadRot = p.yHeadRot; body.yHeadRotO = p.yHeadRotO;
             body.yBodyRot = p.yBodyRot; body.yBodyRotO = p.yBodyRotO;
-            if (p == Minecraft.getInstance().player) body.setBoundingBox(new AABB(p.position(), p.position()));   // nothing for the crosshair to catch
         }
+        DemonLook.wornHere = mine;
         for (int id : WORN) if (!now.contains(id) && level.getEntity(id) instanceof LivingEntity body) { body.noPhysics = false; body.setPos(body.position()); }
         WORN.clear(); WORN.addAll(now);
     }
 
     /** The player is looking out of this body. */
-    private static boolean hidden(int id) { return mine >= 0 && id == mine && Minecraft.getInstance().options.getCameraType().isFirstPerson(); }
+    private static boolean hidden(int id) { return id >= 0 && id == DemonLook.wornHere && Minecraft.getInstance().options.getCameraType().isFirstPerson(); }
 }

@@ -68,7 +68,7 @@ public final class RacialPanel extends Screen {
             int right = width-8, x = right-56;
             int titleW = evolution ? width-26 : x-16;
             var title = Component.literal(row.title());
-            var detail = Component.literal(row.detail());
+            var detail = Emphasis.CHAT.of(row.detail());
             int below = y+6+Math.max(12,font.wordWrapHeight(title,titleW))+3;
             int bottom = below+font.wordWrapHeight(detail,width-26)+(row.percent()>=0 ? 12 : 6);
             g.fill(5,y,right,bottom,Codex.PANEL);

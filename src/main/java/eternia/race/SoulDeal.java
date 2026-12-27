@@ -75,9 +75,9 @@ final class SoulDeal {
         v.getPersistentData().putString(HOLDER, p.getStringUUID());
         v.getGossips().add(p.getUUID(), GossipType.MAJOR_POSITIVE, 20);
         v.heal(v.getMaxHealth());
-        Demon.feed(p, VILLAGER);
+        Demon.feed(p, VILLAGER * share(p));
         DemonArts.show(v, ParticleTypes.SOUL_FIRE_FLAME, 20, SoundEvents.VILLAGER_YES, .7f);
-        p.sendSystemMessage(Emphasis.CHAT.of("The villager signs. {+Better prices for you}, and {+" + VILLAGER + " essence}."));
+        p.sendSystemMessage(Emphasis.CHAT.of("The villager signs. {+Better prices for you}, and {+" + VILLAGER * share(p) + " essence}."));
         return true;
     }
 
@@ -94,8 +94,11 @@ final class SoulDeal {
             pay(server, holder, COLLECT + tao, o.getScoreboardName());
         } else if (dead instanceof Villager v && v.entityTags().contains(SOLD)) pay(server, v.getPersistentData().getStringOr(HOLDER, ""), VILLAGER, "a villager");
     }
+    /** A Devil reads the small print: double. */
+    private static int share(ServerPlayer p) { return Demon.kind(p) == DemonKind.DEVIL ? 2 : 1; }
     private static void pay(net.minecraft.server.MinecraftServer server, String holder, int essence, String who) {
         for (var p : server.getPlayerList().getPlayers()) if (p.getStringUUID().equals(holder) && Demon.is(p)) {
+            essence *= share(p);
             Demon.feed(p, essence);
             PlayerPoints.restoreMana(p, PlayerPoints.manaMax(p));
             p.sendSystemMessage(Emphasis.CHAT.of("You collect the soul of **" + who + "**: {+" + essence + " essence and full Mana}."));
