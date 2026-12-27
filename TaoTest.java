@@ -248,6 +248,10 @@ public class TaoTest {
   var json=eternia.life.CreatureSoul.CODEC.codec().encodeStart(com.mojang.serialization.JsonOps.INSTANCE,a).getOrThrow();
   assert eternia.life.CreatureSoul.CODEC.codec().parse(com.mojang.serialization.JsonOps.INSTANCE,json).getOrThrow().equals(a):"soul save round-trip";
   assert eternia.life.SoulProfiles.typical("minecraft:zombie",20)==100&&eternia.life.SoulProfiles.typical("modded:thing",30)==150;
+  int gifted=0,heroes=0,people=40000;
+  for(int i=0;i<people;i++){var one=eternia.life.CreatureSoul.rollPerson(100,eternia.life.CreatureSoul.Origin.NATURAL,i*7919L+13);
+    if(one.potential()>=eternia.life.CreatureSoul.HERO_FROM)heroes++;else if(one.potential()>=eternia.life.CreatureSoul.GIFTED_FROM)gifted++;else assert one.capacity()>=90&&one.capacity()<=110:"commoners are all alike";}
+  assert gifted>800&&gifted<1200&&heroes>60&&heroes<145:"few are born for more: "+gifted+" gifted, "+heroes+" heroes of "+people;
   // Life stories: growth slows with age, caps hold, prey adds up, time away counts once, and a clock running backwards is harmless.
   var story=new eternia.life.LifeStory(100,0,1000,0,0,1000,false,java.util.Optional.empty(),0);
   long day=eternia.life.LifeStory.DAY;

@@ -49,6 +49,7 @@ public final class Smoke {
         LOG.info("Eternia smoke: {}", eternia.mimic.MimicTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.life.LifeTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.life.TribeTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.life.FolkTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.evolution.EvolutionTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: summoned rig_test at spawn");
     }
