@@ -54,7 +54,7 @@ public final class EnchantVisuals {
     private EnchantVisuals() {}
 
     /** How a held item shows an enchantment. */
-    public enum Held { NONE, FLAMES, SPARKS, MOTES, DRIPS, STREAKS, GLINT, TWINKLE, PULL, SMOKE }
+    public enum Held { NONE, FLAMES, SPARKS, MOTES, DRIPS, STREAKS, GLINT, TWINKLE, PULL, SMOKE, RIME, BRAID, FACETS, PLATES, PINIONS, RUNES }
 
     /** One enchantment's look. {@code hit} is a SpellFx kind or -1; {@code against} limits the hit effect to a creature tag. */
     public record Look(Vfx.Theme theme, Held held, int weight, int hit, TagKey<EntityType<?>> against, boolean trail, boolean ward) {}
@@ -107,6 +107,39 @@ public final class EnchantVisuals {
             e.getKey().unwrapKey().ifPresent(k -> { String id = k.identifier().toString(); list.add(new Active(id, look(id), e.getIntValue())); });
         list.sort(Comparator.comparingInt((Active a) -> -a.look().weight()).thenComparing(Active::id));
         return list;
+    }
+
+    // Kept separate from of(): a client-side marker must never cause a combat proc.
+    private static Active seal(String formula) {
+        String id = switch (formula) {
+            case "EMBER" -> "eternia:flame";
+            case "FROST" -> "eternia:hoarfrost";
+            default -> null;
+        };
+        return id == null ? null : new Active(id, look(id), 1);
+    }
+
+    static List<Active> held(ItemStack stack) {
+        Active brand = null;
+        var custom = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+        if (custom != null) {
+            var tag = custom.copyTag();
+            if (tag.contains("bladeSeal")) brand = seal(tag.getStringOr("eterniaBladeArt", ""));
+        }
+        var visible = new ArrayList<Active>(2);
+        if (brand != null) visible.add(brand);
+        for (var a : of(stack)) {
+            if (a.look().held() == Held.NONE || brand != null && a.look().held() == brand.look().held()) continue;
+            visible.add(a);
+            if (visible.size() == 2) break;
+        }
+        return visible;
+    }
+
+    /** Called only after a successful server-side charge debit. */
+    public static void sealHit(LivingEntity victim, String formula) {
+        Active a = seal(formula);
+        if (a != null && victim.level() instanceof ServerLevel level) struck(level, victim, a, Vec3.ZERO);
     }
 
     private static Active find(ItemStack stack, String name) {

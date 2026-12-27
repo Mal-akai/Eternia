@@ -41,11 +41,12 @@ public final class EnchantHeld {
     public interface Layer { ItemQuads eternia$quads(); Vector3fc[] eternia$extents(); void eternia$place(PoseStack.Pose pose); }
 
     public static void draw(ItemStack stack, ItemStackRenderState item, PoseStack pose, SubmitNodeCollector out, double distanceSqr) {
-        if (item.isEmpty() || distanceSqr > RANGE * RANGE || !stack.isEnchanted()) return;
+        if (item.isEmpty() || distanceSqr > RANGE * RANGE || (!stack.isEnchanted()
+                && !stack.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA))) return;
         var mc = Minecraft.getInstance();
         var setting = mc.options.particles().get();
         if (setting == ParticleStatus.MINIMAL || mc.level == null) return;
-        var shown = EnchantVisuals.of(stack).stream().filter(a -> a.look().held() != EnchantVisuals.Held.NONE).limit(2).toList();
+        var shown = EnchantVisuals.held(stack);
         if (shown.isEmpty()) return;
         var layer = (Layer) ((Layers) item).eternia$layers()[0];
         pose.pushPose();
@@ -134,9 +135,55 @@ public final class EnchantHeld {
             int core = a.color(), glow = theme == Vfx.Theme.FIRE || theme == Vfx.Theme.LIGHTNING ? mix(core, 0xfff6b0, .65f) : theme.glow;
             int level = Math.min(a.level(), 5);
             switch (a.look().held()) {
-                case FLAMES -> each(slot, (int) (amount * (34 + 10 * level)), 13, (h, f, v) -> {
+                // Blue-white needles grow out of the blade, hold, then melt.
+                case RIME -> each(slot, (int) (amount * 12), 42, (h, f, v) -> {
+                    float s = (float) Math.sin(Math.PI * f);
+                    float dz = (h % 2 == 0 ? 1 : -1) * px * s;
+                    for (int k = 0; k < 4; k++) {
+                        v.fma(dz * .63f, z).fma(px * .28f, along);
+                        cube(v, px * s * (1 - .18f * k), mix(0x29baff, 0xf1ffff, k / 3f), .72f);
+                    }
+                });
+                // Two strands spiral up the limbs of a bow.
+                case BRAID -> each(slot, (int) (amount * (5 + level)), 24, (h, f, v) -> {
+                    float s = (float) Math.sin(Math.PI * f);
+                    for (int k = 0; k < 6; k++) {
+                        double a0 = f * 9 + k * .42;
+                        var q = new Vector3f(v).fma(px * (f * 6 - 3 + k * .5f), along)
+                            .fma(px * (float) Math.sin(a0), z).fma(px * (float) Math.cos(a0), x);
+                        cube(q, px * .54f * s, k % 2 == 0 ? 0xffe19b : 0xfffcdf, .68f);
+                    }
+                });
+                case FACETS, RUNES, PLATES -> {
+                    // Stable anchors keep each inscription attached while the weapon moves.
+                    boolean ward = a.look().held() == EnchantVisuals.Held.RUNES;
+                    boolean plate = a.look().held() == EnchantVisuals.Held.PLATES;
+                    for (int i = 0; i < Math.max(1, (int) (amount * 5)); i++) {
+                        var v = spot(hash(i, slot + 17));
+                        float pulse = .5f + .5f * (float) Math.cos(t * .14 + i * 1.8);
+                        v.fma((i % 2 == 0 ? 1 : -1) * px * 1.2f, z);
+                        for (int k = -2; k <= 2; k++) {
+                            float rise = plate ? 1 : 2 - Math.abs(k);
+                            for (int side = -1; side <= 1; side += 2) {
+                                if (rise == 0 && side == 1) continue;
+                                var q = new Vector3f(v).fma(px * k * .48f, x).fma(side * rise * px * .5f, y);
+                                cube(q, px * .53f, ward ? 0x63e4ff : plate ? 0xffbd59 : 0x9cfff5, .32f + .46f * pulse);
+                            }
+                        }
+                        if (ward) cube(v, px * .69f, 0xffffff, .85f);
+                    }
+                }
+                case PINIONS -> each(slot, (int) (amount * 5), 38, (h, f, v) -> {
+                    float s = (float) Math.sin(Math.PI * f);
+                    v.add(px * (float) Math.sin(6 * f), -px * 5 * f, 0);
+                    for (int k = -2; k <= 2; k++) {
+                        var q = new Vector3f(v).add(px * .38f * k, px * .7f * k, 0);
+                        cube(q, px * s * (1.2f - .34f * Math.abs(k)), k < 0 ? 0x91dfff : 0xffffff, .73f);
+                    }
+                });
+                case FLAMES -> each(slot, (int) (amount * (19 + 5 * level)), 13, (h, f, v) -> {
                     v.add((rnd(h, 1) - .5f) * px * 2 * f, px * (.2f + 4.2f * f), (rnd(h, 2) - .5f) * px * 2 * f);
-                    cube(v, px * (1.25f - .95f * f), f < .22f ? glow : f < .6f ? core : mix(core, 0x8a1408, .65f), .95f - .5f * f);
+                    cube(v, px * (1.06f - .8f * f), f < .22f ? glow : f < .6f ? core : mix(core, 0x8a1408, .65f), .79f - .57f * f);
                 });
                 case MOTES -> each(slot, (int) (amount * (5 + 2 * level)), 34, (h, f, v) -> {
                     v.add((rnd(h, 1) - .5f) * px * 4, px * 5 * f, (rnd(h, 2) - .5f) * px * 4);

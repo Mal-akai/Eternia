@@ -99,6 +99,17 @@ final class Runes {
         int left=seal.getIntOr("paid",0)-5;
         if(left==0)db.scrolls.remove(id);else seal.putInt("paid",left);
         db.setDirty();
+        // The item mirrors only the art. The server ledger above owns all charges.
+        // Older seals acquire the marker on their first successful strike.
+        if(left==0){
+            data.remove("bladeSeal");
+            data.remove("eterniaBladeArt");
+            stack.set(DataComponents.CUSTOM_DATA,CustomData.of(data));
+        }else if(!kind.equals(data.getStringOr("eterniaBladeArt",""))){
+            data.putString("eterniaBladeArt",kind);
+            stack.set(DataComponents.CUSTOM_DATA,CustomData.of(data));
+        }
+        eternia.vfx.EnchantVisuals.sealHit(target,kind);
         tell(p,kind+" • "+left+" / 20 energy in blade");
     }
     static void bind(ServerPlayer p,ItemStack stack,Formula formula){
@@ -107,7 +118,9 @@ final class Runes {
         seal.store("writer",net.minecraft.core.UUIDUtil.CODEC,p.getUUID());seal.putString("word",Soul.of(p).name());
         seal.putString("formula",formula.name());seal.putString("source","magika");seal.putInt("paid",20);seal.putBoolean("blade",true);
         var db=Meditation.get(p);db.scrolls.put(id.toString(),seal);db.setDirty();
-        data.store("bladeSeal",net.minecraft.core.UUIDUtil.CODEC,id);stack.set(DataComponents.CUSTOM_DATA,CustomData.of(data));
+        data.store("bladeSeal",net.minecraft.core.UUIDUtil.CODEC,id);
+        data.putString("eterniaBladeArt",formula.name());
+        stack.set(DataComponents.CUSTOM_DATA,CustomData.of(data));
     }
     static int level(ServerPlayer p,ItemStack item,int i){
         var h=rune(p,i);
