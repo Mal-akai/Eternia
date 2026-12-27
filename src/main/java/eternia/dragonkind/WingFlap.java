@@ -59,7 +59,7 @@ final class WingFlap {
         });
     }
     static boolean eligible(Player p){
-        return !p.isShiftKeyDown()&&DragonWings.equipped(p)&&p.isAlive()&&!p.isSpectator()&&!p.isPassenger()&&!p.onGround()&&!p.isInWater()&&!p.getAbilities().flying&&p.isFallFlying();
+        return !p.isShiftKeyDown()&&(DragonWings.equipped(p)||eternia.race.NaturalWings.powered(p))&&p.isAlive()&&!p.isSpectator()&&!p.isPassenger()&&!p.onGround()&&!p.isInWater()&&!p.getAbilities().flying&&p.isFallFlying();
     }
     static boolean surf(Player p){
         return p.isSwimming()&&p.isUnderWater()&&p.isAlive()&&!p.isPassenger()&&!p.isSpectator()
@@ -83,7 +83,7 @@ final class WingFlap {
         if(!Double.isFinite(v.lengthSqr())||v.lengthSqr()>=WingThrust.CAP*WingThrust.CAP)return;
         var prev=new WingRig.P(v.x,v.y,v.z);var aim=new WingRig.P(d.x,d.y,d.z);
         var next=swimming?WingThrust.swim(prev,aim):WingThrust.apply(prev,aim,DragonWings.affinity(p));
-        if(next==prev)return;
+        if(next==prev||(!DragonWings.equipped(p)&&!eternia.race.NaturalWings.boost(p)))return;
         if(swimming)p.level().sendParticles(net.minecraft.core.particles.ParticleTypes.BUBBLE,p.getX(),p.getY()+.3,p.getZ(),7,.38,.18,.38,.06);
         if(last==null||now-last>=20||p.getRandom().nextInt(3)==0)
             p.playSound(swimming?net.minecraft.sounds.SoundEvents.PLAYER_SWIM:net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP,.43f,swimming?1.3f:1.6f);

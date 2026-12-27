@@ -93,7 +93,7 @@ public final class HalfDragonClient {
     // ---- movement ----------------------------------------------------------------------------------------------
 
     /** Smoothed amounts for one player, moved on by game time whenever they are drawn. */
-    private static final class Motion { float open, flap, flat, last = Float.NaN; }
+    private static final class Motion { float open, flap, flat, guard, sweep, last = Float.NaN; }
     private static final Map<Avatar, Motion> MOTION = new WeakHashMap<>();
 
     @SubscribeEvent static void state(RegisterRenderStateModifiersEvent e) {
@@ -118,15 +118,20 @@ public final class HalfDragonClient {
 
     private static HalfDragonModel.Pose pose(Avatar who, AvatarRenderState state, boolean open) {
         boolean lying = state.swimAmount > 0 || state.isFallFlying || state.hasPose(Pose.SLEEPING);
+        var player = who instanceof net.minecraft.world.entity.player.Player p ? p : null;
+        boolean guard = player != null && player.isShiftKeyDown() && !player.isInWater() && eternia.race.NaturalWings.guard(player);
+        boolean thrust = player != null && eternia.dragonkind.DragonWings.thrusting(player);
         boolean air = open && !who.onGround() && !lying && !state.isPassenger;
         var m = MOTION.computeIfAbsent(who, k -> new Motion());
         float dt = Float.isNaN(m.last) ? 100 : Mth.clamp(state.ageInTicks - m.last, 0, 100);
         m.last = state.ageInTicks;
-        m.open = toward(m.open, open && !lying ? 1 : 0, dt / 9);
-        m.flap = toward(m.flap, air ? 1 : 0, dt / 7);
+        m.open = toward(m.open, open && (!lying || state.isFallFlying) ? 1 : 0, dt / 9);
+        m.guard = toward(m.guard, guard ? 1 : 0, dt / 5);
+        m.sweep = toward(m.sweep, player != null && eternia.race.NaturalWings.sweeping(player) ? 1 : 0, dt / 5);
+        m.flap = toward(m.flap, !guard && (air || thrust) ? 1 : 0, dt / 7);
         m.flat = toward(m.flat, lying ? 1 : air ? .45f : 0, dt / 8);
         return new HalfDragonModel.Pose(m.open, m.flap, state.ageInTicks, state.walkAnimationPos, Math.min(1, state.walkAnimationSpeed),
-            Mth.clamp(state.capeLean / 110, 0, 1), Mth.clamp(state.capeLean2 / 10, -2, 2), m.flat, state.isPassenger);
+            Mth.clamp(state.capeLean / 110, 0, 1), Mth.clamp(state.capeLean2 / 10, -2, 2), m.flat, state.isPassenger, m.guard, m.sweep);
     }
 
     // ---- first person -------------------------------------------------------------------------------------------

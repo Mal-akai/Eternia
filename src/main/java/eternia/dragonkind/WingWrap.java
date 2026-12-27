@@ -7,7 +7,7 @@ import net.minecraft.world.effect.MobEffects;
 final class WingWrap {
     static boolean held(Player p){
         return p.isShiftKeyDown()&&p.isAlive()&&!p.isSpectator()&&!p.isPassenger()
-            &&!p.isInWater()&&DragonWings.equipped(p);
+            &&!p.isInWater()&&(DragonWings.equipped(p)||eternia.race.NaturalWings.guard(p));
     }
     static void stop(Player p){
         if(p.isFallFlying())p.stopFallFlying();

@@ -40,9 +40,8 @@ public final class Wish {
         Entry e = pick(p.getUUID().getMostSignificantBits() ^ p.getUUID().getLeastSignificantBits());
         j.putString("wishSkill", e.id);
         eternia.artisans.PlayerPoints.save(p);
-        eternia.artisans.PlayerPoints.learn(p, e.id);
         String name = e.id.substring(5).replace('_', ' ');
-        p.sendSystemMessage(Component.literal("Humanity's Wish answers you: a " + e.rarity + " bonus skill, " + Character.toUpperCase(name.charAt(0)) + name.substring(1) + "!").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
+        p.sendSystemMessage(Component.literal("Humanity's Wish answers you: a " + e.rarity + " bonus skill, " + Character.toUpperCase(name.charAt(0)) + name.substring(1) + "! Unlock it in Codex > Racial.").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
     }
 
     public static String test() {
