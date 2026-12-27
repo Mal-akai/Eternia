@@ -34,11 +34,17 @@ public final class SpellTest {
             if (magic == null) continue;
             spells++;
             if (!Skills.universal().contains(a.id())) bad.add(a.id() + " has no scroll");
-            if (Magic.cost(magic, a) >= a.cost()) bad.add(a.id() + " is not cheaper for its own people");
-            for (var other : Magic.values()) if (other != magic && Magic.cost(other, a) != a.cost()) bad.add(a.id() + " is cheaper for " + other);
+            if (magic.minimum(a.id()) < a.cost()) bad.add("unpayable minimum " + a.id());
+            for (int flags = 0; flags < 4; flags++) {
+                boolean dragon = (flags & 1) != 0, demon = (flags & 2) != 0;
+                int min = magic.minimum(a.id());
+                boolean allowed = (magic != Magic.DRACONIC || dragon) && (magic != Magic.DEMONIC || demon);
+                if ((magic.refusal(min, min, dragon, demon) == null) != allowed
+                    || magic.refusal(min - 1, min, dragon, demon) == null) bad.add("access " + a.id());
+            }
         }
-        if (Magic.ofRace("elf") != Magic.HIGH_MAGIK || Magic.ofRace("dragon") != Magic.DRACONIC || Magic.ofRace("demon") != Magic.DEMONIC || Magic.ofRace("halfling") != Magic.MAGIK) bad.add("races");
-
+        for (var school : Magic.values())
+            if (Abilities.ALL.keySet().stream().noneMatch(id -> Magic.of(id) == school)) bad.add("empty " + school);
         var level = p.level();
         float yaw = p.getYRot(), pitch = p.getXRot();
         var home = p.position();

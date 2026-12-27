@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:amethyst_shard",
+    "minecraft:blaze_rod",
+    "minecraft:diamond"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_disintegrate"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: Disintegrate",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/strike"
+    }
+  }
+}

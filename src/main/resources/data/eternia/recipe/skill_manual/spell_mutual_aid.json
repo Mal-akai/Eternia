@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:writable_book",
+    "minecraft:golden_apple",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_mutual_aid"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: Mutual Aid",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/guard"
+    }
+  }
+}

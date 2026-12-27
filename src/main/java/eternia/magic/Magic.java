@@ -1,49 +1,62 @@
 package eternia.magic;
 
+import eternia.artisans.PlayerPoints;
 import eternia.progress.Abilities;
-import eternia.progress.Ability;
 import eternia.race.Physiology;
 import net.minecraft.server.level.ServerPlayer;
 
-/**
- * The four kinds of magic (GOD/Noxys, 26 Dec 2026): each belongs to a people. A spell is a data skill in
- * {@code eternia/registry/spells.json} with {@code "magic"} naming one of these. How to add one: docs/SPELLS.md.
- *
- * <p>PROVISIONAL: anyone can learn any spell from its scroll, as structured spells are not bound to an affinity, and
- * a people's own magic costs them less.
- */
+/** A tradition gates structured scroll spells only. Native powers and Words keep their own rules. */
 public enum Magic {
-    MAGIK("Magik", "human magic", 0xffffc36b),
-    HIGH_MAGIK("High Magik", "elf magic", 0xff8fe8c4),
-    DRACONIC("Draconic Magic", "dragon magic", 0xffff8a5c),
-    DEMONIC("Demonic Magic", "demon magic", 0xffe0709a);
+    MAGIK("Magik", "universal", 0xffffc36b),
+    HIGH_MAGIK("High Magik", "high capacity", 0xff8fe8c4),
+    DRACONIC("Draconic Magic", "dragon mana", 0xffff8a5c),
+    DEMONIC("Demonic Magic", "demon mana", 0xffe0709a);
 
-    /** Percent off the mana of your own people's magic. */
-    public static final int KIN = 25;
+    public static final int HIGH_MIN = 200;
     public final String title, people;
     public final int color;
-    Magic(String title, String people, int color) { this.title = title; this.people = people; this.color = color; }
+    Magic(String title, String people, int color) {
+        this.title = title;
+        this.people = people;
+        this.color = color;
+    }
 
-    /** The magic a skill belongs to, or null if it is no spell of a people. */
     public static Magic of(String skill) {
         var j = Abilities.DATA_SKILLS.get(skill);
         return j != null && j.has("magic") ? valueOf(j.get("magic").getAsString()) : null;
     }
 
-    /** The magic a race is born to, or null before a race is chosen. What someone turned into counts, not what they were. */
-    public static Magic ofRace(String race) {
-        return switch (race) {
-            case "" -> null;
-            case "elf", "vampire" -> HIGH_MAGIK;
-            case "dragon", "lizardfolk" -> DRACONIC;
-            case "demon" -> DEMONIC;
-            default -> MAGIK;
-        };
+    /** Reuse the enhanced cast path for extra output. The server checks the same input before payment. */
+    public static boolean overcharge(ServerPlayer p, String id) {
+        return of(id) == DRACONIC && p.isShiftKeyDown();
     }
 
-    /** What a skill costs this caster before mastery. */
-    public static int cost(ServerPlayer p, Ability a) { return cost(ofRace(Physiology.race(p)), a); }
-    public static int cost(Magic own, Ability a) {
-        return own != null && of(a.id()) == own ? Math.max(1, a.cost() * (100 - KIN) / 100) : a.cost();
+    public int minimum(String id) {
+        var j = Abilities.DATA_SKILLS.get(id);
+        int capacity = j.has("mana") ? j.get("mana").getAsInt() : 0;
+        return this == HIGH_MAGIK ? Math.max(HIGH_MIN, capacity) : capacity;
+    }
+
+    public String description(String id) {
+        var j = Abilities.DATA_SKILLS.get(id);
+        String branch = j.has("branch") ? j.get("branch").getAsString() + " • " : "";
+        return branch + people + " • " + minimum(id) + " max Mana required"
+            + (this == DRACONIC ? " • Sneak to overcharge for double cost" : "");
+    }
+
+    String refusal(int capacity, int minimum, boolean dragon, boolean demon) {
+        if (this == DRACONIC && !dragon) return "Requires Draconic Mana.";
+        if (this == DEMONIC && !demon) return "Requires Demonic Mana.";
+        return capacity < minimum ? "Requires " + minimum + " maximum Mana. You have " + capacity + "." : null;
+    }
+
+    public static String blocked(ServerPlayer p, String id) {
+        Magic school = of(id);
+        if (school == null) return null;
+        String race = Physiology.race(p);
+        boolean dragon = race.equals("dragon") || race.equals("lizardfolk")
+            || eternia.race.DragonBlood.hasMana(p, race) || p.entityTags().contains("eternia_draconic_mana");
+        boolean demon = race.equals("demon") || p.entityTags().contains("eternia_demonic_mana");
+        return school.refusal(PlayerPoints.manaMax(p), school.minimum(id), dragon, demon);
     }
 }
