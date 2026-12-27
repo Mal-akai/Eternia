@@ -82,6 +82,7 @@ public final class Skills {
 
     /** What a skill needs before it can be learned; null if nothing. PROVISIONAL. */
     static String requirement(ServerPlayer p, String id) {
+        if (eternia.magic.Magic.of(id) != null) return eternia.magic.Magic.blocked(p, id);
         if (id.equals("magic_sense") && eternia.artisans.PlayerPoints.manaMax(p) < 20) return "Magic Sense needs at least 20 maximum Mana (Magikas).";
         var j = Abilities.DATA_SKILLS.get(id);
         if (j != null && j.has("mana") && eternia.artisans.PlayerPoints.manaMax(p) < j.get("mana").getAsInt())
@@ -132,7 +133,7 @@ public final class Skills {
                 : Component.literal(magic.title).withColor(magic.color).withStyle(net.minecraft.ChatFormatting.BOLD).append(Component.literal("  •  " + magic.people).withStyle(s -> s.withBold(false))));
             for (String sentence : a.description().split("(?<=\\.) ")) lines.accept(eternia.text.Emphasis.CHAT.of(sentence).withColor(0xffeee6cd));
             lines.accept(Component.literal("Costs " + a.cost() + " " + a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase() + "  •  recharge " + a.cooldownTicks() / 20 + "s").withColor(0xff7f8f9a));
-            if (magic != null) lines.accept(Component.literal(eternia.magic.Magic.KIN + "% cheaper for its own people").withColor(0xff7f8f9a));
+            if (magic != null) lines.accept(Component.literal(magic.description(a.id())).withColor(0xff7f8f9a));
             lines.accept(Component.literal("Use to learn it.").withColor(0xff7f8f9a));
         }
     }

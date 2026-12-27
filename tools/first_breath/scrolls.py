@@ -32,7 +32,34 @@ art('water','kelp','dive','Pearl Diver','Breathe underwater for 20s and swim fas
 art('wind','phantom_membrane','catch','Catch the Wind','Give yourself and nearby players slow falling for 8s.',18,23,[['effect','minecraft:slow_falling',8,0]],'allies',6)
 dump(reg/'first_breath.json',dict(skills=rows))
 families={'frost':'ice_lance|frost|blizzard','storm':'lightning|thunder','flame':'fire|flame|heat|meteor','water':'water','wind':'wind|feather|fall|landing','stone':'stone|ground|patient|iron_body','shade':'shadow|poison|drain|intimidate|feint','sight':'sense|night','guard':'guard|shield|stance|iron_skin|barrier|stand|counter|second_skin','step':'dash|step|leap|lunge|stride|blink|haste','spirit':'holy|cure|meditate|cry|adrenaline|gravity'}
+# Explicit spell seals override generic keyword matches.
+spell_seals={
+ 'spell_darkvision':'sight',
+ 'spell_water_breathing':'water',
+ 'spell_entangle':'stone',
+ 'spell_regenerate':'spirit',
+ 'spell_disintegrate':'strike',
+ 'spell_greater_invisibility':'shade',
+ 'spell_bless':'spirit',
+ 'spell_bane':'shade',
+ 'spell_mutual_aid':'guard',
+ 'spell_cone_of_cold':'frost',
+ 'spell_mountain_hide':'guard',
+ 'spell_stoneskin':'stone',
+ 'spell_indoor_voice':'storm',
+ 'spell_overclocked_scales':'flame',
+ 'spell_ray_of_frost':'frost',
+ 'spell_longstrider':'step',
+ 'spell_burning_hands':'flame',
+ 'spell_thunderwave':'storm',
+ 'spell_aions_tactical_withdrawal':'step',
+ 'spell_power_word_sit':'stone',
+ 'spell_lesser_public_humiliation':'sight',
+ 'spell_recreational_sneezing':'wind',
+ 'spell_lesser_colonoscopy':'sight', 'spell_greater_colonoscopy':'sight',
+}
 def family(id):
+ if id in spell_seals:return spell_seals[id]
  if id in recipes:return recipes[id][0]
  return next((f for f,r in families.items() if re.search(r,id)),'strike')
 def patch(o):

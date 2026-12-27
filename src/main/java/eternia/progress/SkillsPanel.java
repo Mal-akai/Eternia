@@ -89,7 +89,7 @@ final class SkillsPanel extends Screen {
         if (id.equals("tao_sight")) return "Your soul (100 Tao)";
         for (var n : TreeData.NODES.values()) if (id.equals(n.ability())) return "Soul Tree: " + n.name();
         var magic = eternia.magic.Magic.of(id);
-        if (magic != null) return "Learned from a spell scroll (" + magic.title + ", " + magic.people + ")";
+        if (magic != null) return "Learned from a spell scroll (" + magic.title + ", " + magic.description(id) + ")";
         return "Learned from a skill scroll (Universal Skill)";
     }
 
@@ -151,8 +151,7 @@ final class SkillsPanel extends Screen {
                     + (next == 0 ? " Mastered." : " At level " + next + ": " + MasteryRules.buff(next) + (next == MasteryRules.CAP && Mastery.next(a.id()) != null ? ", and it evolves into " + Mastery.next(a.id()).name() : "") + ".")), dx, ty, dw, MUTED, false) + 4;
             }
             String fuel = a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase();
-            var own = eternia.magic.Magic.ofRace(s.race());
-            String cost = eternia.mythic.Mythic.is(a.id()) ? eternia.mythic.Mythic.cost(a.id()) : MasteryRules.cost(eternia.magic.Magic.cost(own, a), level) + " " + fuel + (own != null && own == eternia.magic.Magic.of(a.id()) ? "  (" + eternia.magic.Magic.KIN + "% off: your own magic)" : "");
+            String cost = eternia.mythic.Mythic.is(a.id()) ? eternia.mythic.Mythic.cost(a.id()) : MasteryRules.cost(a.cost(), level) + " " + fuel;
             ty = g.textWithWordWrap(font, Component.literal("Cost: " + cost), dx, ty, dw, SKY, false) + 2;
             g.text(font, "Recharge: " + Math.round(MasteryRules.cooldown(a.cooldownTicks(), level) / 2f) / 10f + " s", dx, ty, SKY, false); ty += 11;
             ty = g.textWithWordWrap(font, Component.literal("From: " + source(a.id())), dx, ty, dw, MUTED, false) + 2;
