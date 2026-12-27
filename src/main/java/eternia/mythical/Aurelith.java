@@ -57,7 +57,7 @@ public final class Aurelith extends MythicalBeast {
     static final int GOLD = 0xffc93c, VIOLET = 0xb070ff;
     /** The woven surface that light effects wear. */
     private static final int LIGHT = eternia.power.Vfx.Theme.LIGHT.ordinal();
-    static final double HEALTH = 250_000, ATTACK = 400;
+    public static final double HEALTH = 250_000, ATTACK = 400;
     /** Seconds from the start of Overdraft to the blast, how far it reaches, and how much of it solid cover lets through. */
     static final int FUSE = 100; static final double BLAST = 26; static final float COVERED = .2f;
     /** Crack points that bankrupt it: about 20 solid blows for one player, and half as many again for each ally. */

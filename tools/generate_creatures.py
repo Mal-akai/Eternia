@@ -806,6 +806,21 @@ def draw(cr, seed):
     egg_texture(cr).save(ASSETS / f"textures/item/creature/{egg}.png") if (ASSETS / "textures/item/creature").exists() else \
         ((ASSETS / "textures/item/creature").mkdir(parents=True), egg_texture(cr).save(ASSETS / f"textures/item/creature/{egg}.png"))
 
+# The Bestiary's sections. A creature missing here stops the generator, so nobody can forget it.
+SPECIES = {name: kind for kind, names in {
+    "beast": "brambleback reedstrider mossgrazer stonehare siltfin flintmaw frosthorn radiant_stag eclipse_behemoth thornrunner "
+             "ashcrawler worg death_dog winter_wolf",
+    "flier": "axe_beak glasswing stirge cockatrice harpy hippogriff griffon manticore hollow_ray thundercrest chimera roc",
+    "serpent": "mirejaw riftadder current_serpent basilisk hydra behir purple_worm",
+    "insect": "amberwing duskweaver rust_monster ankheg ettercap phase_spider",
+    "elemental": "cinder_slug embermantle veilmote starling_mote basalt_warden dawn_colossus steam_mephit dust_mephit ice_mephit "
+                 "magma_mephit magmin fire_elemental water_elemental earth_elemental air_elemental gargoyle xorn",
+    "plant": "rootlurker violet_fungus awakened_shrub awakened_tree shambling_mound treant",
+    "ooze": "gray_ooze gelatinous_cube ochre_jelly",
+    "monstrosity": "owlbear bulette darkmantle otyugh troll",
+    "undead": "ghoul",
+}.items() for name in names.split()}
+
 def main():
     runtime = []; notes = []; lang = {}
     souls_path = ROOT / "eternia/registry/creature_souls.json"
@@ -845,7 +860,7 @@ def main():
                             flying_speed=0.42 if cr["mode"] == "fly" else 0, follow=12 if cr["behaviour"] == "ambusher" else 20 + 4 * t,
                             category=("WATER_CREATURE" if cr["mode"] == "swim" else
                                       "MONSTER" if cr["behaviour"] in ("hostile", "pack", "ambusher") else "CREATURE"),
-                            glow=cr["look"].get("glow")))
+                            glow=cr["look"].get("glow"), species=SPECIES[cid], biomes=[] if not cr["spawns"] else [cr["biomes"]] if isinstance(cr["biomes"], str) else cr["biomes"]))
         notes.append(f"{cr['name']}|{cr['note']}\\n\\nDanger: {'*' * t}{'.' * (5 - t)}  ({cr['behaviour']}, {cr['realm']})")
         lang[f"entity.eternia.{cid}"] = cr["name"]; lang[f"item.eternia.{egg}"] = f"{cr['name']} Spawn Egg"
         souls["typical_tao"][f"eternia:{cid}"] = TAO[t]

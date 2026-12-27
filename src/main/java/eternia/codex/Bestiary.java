@@ -1,0 +1,180 @@
+package eternia.codex;
+
+import eternia.creature.Roster;
+import eternia.mimic.Kind;
+import eternia.mythical.Aurelith;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.stream.Collectors;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
+
+/**
+ * What the Bestiary knows: every creature under its species, strongest first, with numbers read from the creatures
+ * themselves so the pages can't fall behind the balance. The dragon field notes that are advice rather than creatures
+ * have two sections of their own at the end.
+ */
+final class Bestiary {
+    private Bestiary() {}
+
+    enum Section {
+        MYTHICAL("Mythical Beasts"), DRAGON("Dragons"), BEAST("Beasts"), FLIER("Birds and Fliers"), SERPENT("Serpents"), INSECT("Insects"),
+        ELEMENTAL("Elementals"), PLANT("Plants"), OOZE("Oozes"), MONSTROSITY("Monstrosities"), UNDEAD("Undead"), MIMIC("Mimics"),
+        HUNTING("Dragon hunting"), WINGS("Dragon wings");
+        final String title;
+        Section(String title) { this.title = title; }
+        /** Pages of advice, with no creature behind them. */
+        boolean advice() { return this == HUNTING || this == WINGS; }
+    }
+
+    /** The letter a creature earns by its health. */
+    enum Rank {
+        S(1000, 0xffffce71), A(200, 0xffff7a6b), B(60, 0xffc9a0ff), C(30, 0xff8ac6ff), D(12, 0xff93dbb6), E(0, 0xffa39684);
+        final int from, color;
+        Rank(int from, int color) { this.from = from; this.color = color; }
+        static Rank of(double health) {
+            for (Rank r : values()) if (health >= r.from) return r;
+            return E;
+        }
+    }
+
+    /** One line of facts beside a creature: what it is called and what it says (with Emphasis marks). */
+    record Fact(String label, String value) {}
+
+    /** @param health at its strongest, or 0 for a page of advice */
+    record Entry(Section section, String title, String text, double health, List<Fact> facts) {
+        Rank rank() { return Rank.of(health); }
+    }
+
+    /** Every page: sections in order, the strongest creature of each first. */
+    static final List<Entry> ALL = load();
+    /** Creatures only, strongest first. */
+    static final List<Entry> BY_HEALTH = ALL.stream().filter(e -> !e.section().advice()).sorted(Comparator.comparingDouble(Entry::health).reversed()).toList();
+    static final Map<Section, List<Entry>> BY_SECTION = ALL.stream().collect(Collectors.groupingBy(Entry::section, java.util.TreeMap::new, Collectors.toList()));
+
+    /** Place in the whole world by health. Creatures with the same health share a place. */
+    static int place(Entry e) { return 1 + (int) BY_HEALTH.stream().filter(o -> o.health() > e.health()).count(); }
+
+    private static List<Entry> load() {
+        var out = new ArrayList<Entry>();
+        out.add(new Entry(Section.MYTHICAL, "Aurelith",
+            "**The Living Hoard.** Gold and amethyst grow out of its back because it holds more energy than any body should. The purple bar is its **Savings**: {-at 100% it explodes}, so hide behind something solid."
+            + "\n**How to beat it:** {+break the crystals it puts on the ground, then hit the ones on its back} until it goes **Bankrupt**. It then lies helpless and takes triple damage."
+            + "\n**How to call it:** put a lodestone under open sky, a gold block 3 blocks out on each of the 4 sides and an amethyst block 2 blocks out on each of the 4 diagonals. Then use a **Down Payment** on the lodestone.",
+            Aurelith.HEALTH, facts(Aurelith.HEALTH, number(Aurelith.ATTACK), 0, "Only comes when called", "{-Attacks on sight}")));
+        dragons(out);
+        var byName = new LinkedHashMap<String, Roster.Def>();
+        for (var d : Roster.ALL.values()) byName.put(d.name(), d);
+        pages("/creature_notes.txt", (name, text) -> {
+            var d = byName.get(name);
+            if (d != null) out.add(new Entry(Section.valueOf(d.species().toUpperCase(Locale.ROOT)), name, plain(text), d.health(),
+                facts(d.health(), d.passive() ? "" : number(d.damage()), d.armor(), home(d), temper(d))));
+        });
+        pages("/undead_notes.txt", (id, rest) -> {
+            int split = rest.indexOf('|');
+            out.add(undead(id, rest.substring(0, split), rest.substring(split + 1)));
+        });
+        pages("/mimic_notes.txt", (name, text) -> {
+            var k = Kind.valueOf(name.toUpperCase(Locale.ROOT));
+            out.add(new Entry(Section.MIMIC, name, plain(text), k.health, facts(k.health, number(k.damage), k.armor,
+                "Overworld and Nether, posing as a " + k.box, "{-Bites when you touch it}")));
+        });
+        out.sort(Comparator.comparing(Entry::section).thenComparing(Comparator.comparingDouble(Entry::health).reversed()));
+        return List.copyOf(out);
+    }
+
+    /** The Dragonkind notes: the affinity pages become the twelve dragons, the others the two advice sections. */
+    private static void dragons(List<Entry> out) {
+        var ranges = eternia.dragonkind.Profiles.ranges().stream().collect(Collectors.toMap(eternia.dragonkind.Profiles.Range::title, r -> r));
+        var homes = new LinkedHashMap<String, String>();
+        var notes = new LinkedHashMap<String, String>();
+        pages("/dragonkind_guide.txt", notes::put);
+        for (String page : List.of("Where they live", "Homes, continued"))
+            for (String line : notes.getOrDefault(page, "").split("\n")) {
+                int split = line.indexOf(": ");
+                if (split > 0) homes.put(line.substring(0, split), Character.toUpperCase(line.charAt(split + 2)) + line.substring(split + 3));
+            }
+        var wings = List.of("Making wings", "Wearing wings", "First flight", "Earthfall", "Safe landings", "Launch Thrust", "Awakening");
+        notes.forEach((title, text) -> {
+            var r = ranges.get(title);
+            if (r == null) out.add(new Entry(wings.contains(title) ? Section.WINGS : Section.HUNTING, title, text, 0, List.of()));
+            else out.add(new Entry(Section.DRAGON, title + " Dragon", text.replace("\n\nWings\n", "\n**Its wings:** "), r.strongest(), List.of(
+                new Fact("Health", number(r.weakest()) + " to **" + number(r.strongest()) + "** as it ages"),
+                new Fact("Damage", number(r.gentlest()) + " to " + number(r.fiercest())),
+                new Fact("Lives in", homes.getOrDefault(title, "Unknown")))));
+        });
+    }
+
+    private static Entry undead(String id, String name, String text) {
+        @SuppressWarnings("unchecked")
+        var type = (EntityType<? extends LivingEntity>) BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace(id));
+        var stats = DefaultAttributes.getSupplier(type);
+        double health = stats.getBaseValue(Attributes.MAX_HEALTH);
+        boolean archer = List.of("skeleton", "parched", "bogged").contains(id);
+        return new Entry(Section.UNDEAD, name, text, health, facts(health, archer ? "" : number(stats.getBaseValue(Attributes.ATTACK_DAMAGE)),
+            stats.getBaseValue(Attributes.ARMOR), "Overworld, in the dark", archer ? "{-Shoots arrows on sight}" : "{-Attacks on sight}"));
+    }
+
+    private static List<Fact> facts(double health, String damage, double armor, String home, String temper) {
+        var out = new ArrayList<Fact>();
+        out.add(new Fact("Health", "**" + number(health) + "**" + (health < 1000 ? " (" + number(Math.ceil(health) / 2) + "\u2665)" : "")));
+        if (!damage.isEmpty()) out.add(new Fact("Damage", damage));
+        if (armor > 0) out.add(new Fact("Armor", number(armor)));
+        out.add(new Fact("Lives in", home));
+        out.add(new Fact("Mood", temper));
+        return out;
+    }
+
+    private static String temper(Roster.Def d) {
+        return switch (d.behaviour()) {
+            case "passive" -> "{+Harmless, runs away}";
+            case "neutral" -> "{+Leaves you alone} until you hit it";
+            case "guardian" -> "{-Attacks if you come too close}";
+            case "ambusher" -> "{-Hides, then attacks}";
+            case "pack" -> "{-Attacks on sight, in a group}";
+            default -> "{-Attacks on sight}";
+        };
+    }
+
+    private static String home(Roster.Def d) {
+        if (d.id().equals("ghoul")) return "Anywhere a zombie has fed";
+        String realm = switch (d.realm()) { case "nether" -> "Nether"; case "end" -> "The End"; default -> "Overworld"; };
+        if (d.biomes().isEmpty()) return realm;
+        return realm + ": " + d.biomes().stream().map(b -> b.substring(b.indexOf(':') + 1).replaceFirst("^is_", "").replace('_', ' ')).collect(Collectors.joining(", "));
+    }
+
+    /** 250,000 and 9.5, but not 9.0. */
+    static String number(double n) { return n == Math.rint(n) ? String.format(Locale.ROOT, "%,d", (long) n) : String.format(Locale.ROOT, "%,.1f", n); }
+    /** The same for a narrow column: 250k. */
+    static String brief(double n) { return n >= 10_000 ? (long) (n / 1000) + "k" : number(n); }
+
+    /** A note without its danger line and source mark: the page shows those facts itself, and README credits the source. */
+    private static String plain(String text) {
+        int danger = text.indexOf("\n\nDanger:");
+        return (danger < 0 ? text : text.substring(0, danger)).replaceAll("\\s*\\[SRD [^\\]]*]", "");
+    }
+
+    /** Reads "name|text" lines. */
+    static void pages(String file, BiConsumer<String, String> page) {
+        try (var in = Bestiary.class.getResourceAsStream(file); var r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+            for (String line; (line = r.readLine()) != null; ) {
+                int split = line.indexOf('|');
+                if (split > 0) page.accept(line.substring(0, split), line.substring(split + 1).replace("\\n", "\n"));
+            }
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(file, e);
+        }
+    }
+}
