@@ -83,7 +83,7 @@ A heart is worth 1, 3 or 8 by the age of its dragon (the third, fourth and fifth
 | Hearts | Body | What it gives |
 |---|---|---|
 | 1 | Still human | The mana surge: mana grows all the way to 4 times and 1% comes back every second |
-| 2.5 | First scales | Dragon Eye, Dragon Claw, 1 heart, 1 armor, 0.5 damage more than before |
+| 2.5 | First scales | Dragon Eye and Dragon Claw to unlock in Codex > Racial, 1 heart, 1 armor, 0.5 damage more than before |
 | 5 | **Lizardfolk**: hide, snout, claws, tail | Dragon Breath, 2 hearts, 3 armor, 1.5 damage more than a human |
 | 8 | **Half-dragon**, the same race as a born one | Everything a half-dragon has, wings included |
 

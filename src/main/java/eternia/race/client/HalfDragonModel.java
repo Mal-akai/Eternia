@@ -23,8 +23,8 @@ public final class HalfDragonModel extends Model<AvatarRenderState> {
     public static final int TEX_W = 96, TEX_H = 96;
 
     /** Everything the pose depends on. Amounts run 0 to 1; time is in ticks. */
-    public record Pose(float open, float flap, float time, float walkPos, float walkSpeed, float lean, float sway, float flat, boolean seated) {
-        public static final Pose REST = new Pose(0, 0, 0, 0, 0, 0, 0, 0, false);
+    public record Pose(float open, float flap, float time, float walkPos, float walkSpeed, float lean, float sway, float flat, boolean seated, float guard, float sweep) {
+        public static final Pose REST = new Pose(0, 0, 0, 0, 0, 0, 0, 0, false, 0, 0);
     }
 
     private final ModelPart wings;
@@ -113,6 +113,7 @@ public final class HalfDragonModel extends Model<AvatarRenderState> {
         float breath = Mth.sin(p.time * .07f) * (1 - p.flap);
         // Root: how far the whole wing swings back from the plane of the shoulders.
         w.root.yRot = -s * deg(Mth.lerp(o, 22 + breath * 1.5f + p.lean * 6, 18 + beat * 30 + breath * 3));
+        w.root.yRot = Mth.lerp(p.guard, w.root.yRot, s * deg(76));
         w.root.xRot = deg(Mth.lerp(o, 9 + p.lean * 16 + p.walkSpeed * 5, 4));
         // Bones, as angles in the plane of the wing: 0 points straight out to the side, positive turns down.
         w.arm.zRot = s * deg(Mth.lerp(o, -62 + breath, -34 + beat * 16 + breath * 2));

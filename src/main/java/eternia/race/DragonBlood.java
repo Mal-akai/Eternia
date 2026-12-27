@@ -38,7 +38,7 @@ public final class DragonBlood {
     static final double SCALES = 2.5, PER_SECOND = 8 / 3600.0;
     /** A finished change leaves this many times the mana. */
     static final double MANA = 4;
-    private static final List<String> SCALE_SKILLS = List.of("dragon_eye", "dragon_claw"), LIZARD_SKILLS = List.of("dragon_eye", "dragon_claw", "dragon_breath");
+    static final List<String> SCALE_SKILLS = List.of("dragon_eye", "dragon_claw"), LIZARD_SKILLS = List.of("dragon_eye", "dragon_claw", "dragon_breath");
 
     static void register() {
         NeoForge.EVENT_BUS.addListener((LivingEntityUseItemEvent.Finish e) -> { if (e.getEntity() instanceof ServerPlayer p) ate(p, e.getItem()); });
@@ -120,19 +120,19 @@ public final class DragonBlood {
     static void turn(ServerPlayer p, CompoundTag j, String race, double to) {
         double was = turned(j);
         j.putDouble(TURNED, to);
-        if (was < SCALES && to >= SCALES) { learn(p, SCALE_SKILLS); say(p, "**Scales** are pushing through your skin: {+more health, armour and damage}. You can use {+Dragon Eye} and {+Dragon Claw}."); shown(p, race); }
+        if (was < SCALES && to >= SCALES) { say(p, "**Scales** are pushing through your skin: {+more health, armour and damage}. Open Codex > Racial to unlock {+Dragon Eye} and {+Dragon Claw}."); shown(p, race); }
         // A body can pass both borders in one go.
         for (var s = Step.race(race, Step.When.HEARTS); s.isPresent() && to >= s.get().hearts(); s = Step.race(race, Step.When.HEARTS)) {
             race = s.get().toRace();
             j.putString("race", race);
-            if (race.equals(LIZARDFOLK)) { learn(p, LIZARD_SKILLS); say(p, "You are **lizardfolk** now. You can use {+Dragon Breath}: **" + affinity(p).key() + "**."); }
-            else { Physiology.grant(p); say(p, "{+Wings} tear free of your back. You are a **half-dragon**."); }
+            if (race.equals(LIZARDFOLK)) { say(p, "You are **lizardfolk** now. Open Codex > Racial to unlock {+Dragon Breath}: **" + affinity(p).key() + "**."); }
+            else { Physiology.grant(p); say(p, "{+Wings} tear free of your back. You are a **half-dragon**. Open Codex > Racial to unlock your {+dragon skills}."); }
             shown(p, race);
         }
         if (p.tickCount % 100 == 0) PlayerPoints.save(p);
     }
 
-    private static void learn(ServerPlayer p, List<String> skills) { for (String s : skills) PlayerPoints.learn(p, s); }
+
     private static void shown(ServerPlayer p, String race) {
         PlayerPoints.save(p);
         Physiology.passives(p, race);
@@ -163,8 +163,12 @@ public final class DragonBlood {
     public static String test(ServerPlayer p) {
         var j = PlayerPoints.journal(p);
         var before = j.copy();
+        var mode = p.gameMode();
         try {
+            p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);   // a spectator, as in the White Room, can unlock nothing
             Birth.set(p, "human");
+            j.remove("skills");
+            for (String key : List.of(NaturalWings.POWER, NaturalWings.BLOCK, NaturalWings.FLIGHT, NaturalWings.AIR, NaturalWings.FLAPS)) j.remove(key);
             int mana = PlayerPoints.manaMax(p);
             check(heart("inferno", 2).has(net.minecraft.core.component.DataComponents.CONSUMABLE), "a heart cannot be eaten");
             check(DragonHeart.worth(heart("inferno", 2)) == 1 && DragonHeart.worth(heart("inferno", 4)) == full(), "an old heart is not enough by itself");
@@ -180,15 +184,27 @@ public final class DragonBlood {
             ate(p, heart("inferno", 2));
             for (int i = 0; i < 460; i++) second(p, Physiology.race(p));
             check(Physiology.race(p).equals(LIZARDFOLK) && Undeath.kind(p).equals("human") && p.getData(DragonLook.TYPE).stage() == DragonLook.HIDE, "five hearts did not make a lizardfolk");
+            check(!RaceSync.unlock(p, "dragon_wings"), "lizardfolk unlocked wings");
+            RaceSync.unlock(p, "dragon_breath");
             check(PlayerPoints.skills(p).contains("dragon_breath"), "a lizardfolk has no dragon magic");
             ate(p, heart("inferno", 4));
             for (int i = 0; i < 1360; i++) second(p, Physiology.race(p));
+            RaceSync.unlock(p, "dragon_wings");
+            check(!RaceSync.unlock(p, "dragon_wings"), "duplicate unlock");
             check(Physiology.race(p).equals(DRAGON) && p.getData(DragonLook.TYPE).stage() == DragonLook.FULL && PlayerPoints.skills(p).contains("dragon_wings"), "the change did not finish");
+            check(!RaceSync.unlock(p, NaturalWings.POWER), "free powered glide");
+            j.putInt(NaturalWings.AIR, NaturalWings.POWER_AT);
+            check(RaceSync.unlock(p, NaturalWings.POWER) && !RaceSync.unlock(p, NaturalWings.BLOCK), "powered glide milestone");
+            j.putInt(NaturalWings.AIR, NaturalWings.FLIGHT_AT);
+            check(RaceSync.unlock(p, NaturalWings.BLOCK) && !RaceSync.unlock(p, NaturalWings.FLIGHT), "flight without flaps");
+            j.putInt(NaturalWings.FLAPS, NaturalWings.BOOSTS);
+            check(RaceSync.unlock(p, NaturalWings.FLIGHT) && !RaceSync.unlock(p, "demon_mana_sense"), "dragon flight eligibility");
             check(PlayerPoints.manaMax(p) == (int) Math.round(mana * MANA), "mana is " + PlayerPoints.manaMax(p) + ", not " + MANA + " times " + mana);
             return "dragon blood OK (mana " + mana + " to " + PlayerPoints.manaMax(p) + ")";
         } catch (RuntimeException e) {
             return "dragon blood FAILED: " + e.getMessage();
         } finally {
+            p.setGameMode(mode);
             for (String k : List.copyOf(j.keySet())) j.remove(k);
             for (String k : before.keySet()) j.put(k, before.get(k).copy());
             PlayerPoints.save(p);

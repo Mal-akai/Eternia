@@ -15,24 +15,56 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
  */
 final class SkillsPanel extends Screen {
     static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff978a78, SKY = 0xff9fd0ff, PANEL = 0xff201914, LINE = 0xff47392c;
-    String selected;
+    private final boolean spells;
+    private static final SkillCategory[] TABS = { SkillCategory.ABILITY, SkillCategory.TAO, SkillCategory.PHYSICAL };
+    private SkillCategory category;
+    private int listMax;
+    private String selected;
     private net.minecraft.client.gui.components.EditBox search;
     private String query = "";
     @Override protected void init() {
-        search = addRenderableWidget(new net.minecraft.client.gui.components.EditBox(font, 10, 3, listW(), 15, Component.literal("Find skills")));
-        search.setHint(Component.literal("Find skills…"));
+        search = addRenderableWidget(new net.minecraft.client.gui.components.EditBox(font, 10, 3, listW(), 15, Component.literal(spells ? "Find spells" : "Find skills")));
+        search.setHint(Component.literal(spells ? "Find spells…" : "Find skills…"));
         search.setMaxLength(48);
         search.setValue(query);
         search.setResponder(q -> {
             query = q;
-            scroll = detailScroll = 0;
-            selected = null;
-            evolveY = -1;
+            resetSelection();
         });
     }
 
+    /** For the launch test: the open tab. */
+    @Override public String toString() { return category.title; }
+
+    private void resetSelection() {
+        scroll = detailScroll = detailMax = listMax = 0;
+        selected = null;
+        evolveY = -1;
+    }
+
+    // A frame or scroll should never re-sort an entire spellbook.
+    private record Filter(SkillCategory tab, String text, List<String> skills, List<String> nodes,
+                          String pack, int mastery, String word, int stage, String mythic, int uses) {}
+    private Filter previousFilter;
+    private List<Row> visible;
+    private int content;
     private List<Row> matches() {
-        var all = rows();
+        var s = ProgressClient.state;
+        var m = eternia.mythic.MythicClient.state;
+        var filter = new Filter(category,query,s.skills(),s.nodes(),s.pack(),s.mastery(),s.word(),s.wordStage(),m.ability(),m.uses());
+        if (!filter.equals(previousFilter)) {
+            visible = filterRows();
+            if (selected != null && visible.stream().noneMatch(r -> r.id().equals(selected))) resetSelection();
+            previousFilter = filter;
+            content = visible.size() * ROW;
+            String last = "";
+            for (var r : visible) if (!r.group().equals(last)) { last = r.group(); content += 14; }
+        }
+        return visible;
+    }
+
+    private List<Row> filterRows() {
+        var all = rows(category);
         String text = query.strip().toLowerCase(java.util.Locale.ROOT);
         if (text.isEmpty()) return all;
         return all.stream().filter(r -> {
@@ -46,23 +78,30 @@ final class SkillsPanel extends Screen {
     /** The list's scroll, and the details' scroll with its limit (long details do not fit a small window). */
     int scroll, detailScroll, detailMax;
 
-    SkillsPanel() { super(Component.literal("Skills")); }
+    SkillsPanel(boolean spells) {
+        super(Component.literal(spells ? "Spells" : "Skills"));
+        this.spells = spells;
+        category = spells ? SkillCategory.SPELL : SkillCategory.ABILITY;
+    }
     @Override public boolean isPauseScreen() { return false; }
 
     record Row(String group, String id, String name) {}
 
-    /**
-     * Every skill the player has, grouped by what it runs on (Noxys: physical skills use Stamina, magical and
-     * elemental skills use Mana, soul skills use Tao). Word powers are listed apart (used with the Word key).
-     */
+    // The smoke test reads all three skill tabs, excluding the separate spellbook.
     static List<Row> rows() {
+        var all = new ArrayList<Row>();
+        for (var tab : TABS) all.addAll(rows(tab));
+        return all;
+    }
+
+    private static List<Row> rows(SkillCategory category) {
         var s = ProgressClient.state;
-        var ids = new ArrayList<String>(s.skills());
-        for (String n : s.nodes()) { var node = TreeData.NODES.get(n); if (node != null && node.ability() != null && !ids.contains(node.ability())) ids.add(node.ability()); }
+        var ids = new java.util.LinkedHashSet<>(s.skills());
+        for (String n : s.nodes()) { var node = TreeData.NODES.get(n); if (node != null && node.ability() != null) ids.add(node.ability()); }
         var out = new ArrayList<Row>();
         // The player's Ability package first (#55): its skills, unlocked or still locked.
         var pack = Packages.byId(s.pack());
-        if (pack != null) {
+        if (pack != null && category == SkillCategory.ABILITY) {
             String group = "Lv " + AbilityLevel.of(s.mastery()) + "  " + pack.name();
             int tier = AbilityLevel.tier(s.mastery());
             if (Packages.next(pack) != null) out.add(new Row(group, "evolve:", AbilityLevel.of(s.mastery()) >= AbilityLevel.MAX ? "Evolve now" : "Evolution"));
@@ -75,7 +114,7 @@ final class SkillsPanel extends Screen {
         }
         // The Mythic ability, if one was granted: unlocked skills, then the ones a higher rank opens.
         var mythic = eternia.mythic.Mythic.ALL.get(eternia.mythic.MythicClient.state.ability());
-        if (mythic != null) {
+        if (mythic != null && category == SkillCategory.ABILITY) {
             int rank = eternia.mythic.Strain.rank(eternia.mythic.MythicClient.state.uses());
             String group = "Mythic  (Rank " + eternia.mythic.Strain.roman(rank) + ")";
             for (var sk : mythic.skills()) {
@@ -83,12 +122,44 @@ final class SkillsPanel extends Screen {
                 else out.add(new Row(group, "sealed:" + sk.id(), sk.name() + "  (Rank " + eternia.mythic.Strain.roman(sk.rank()) + ")"));
             }
         }
-        for (var magic : eternia.magic.Magic.values())
-            for (String id : ids) if (eternia.magic.Magic.of(id) == magic) add(out, magic.title + "  (" + magic.people + ")", id);
-        for (var fuel : Ability.Fuel.values()) {
-            String group = switch (fuel) { case STAMINA -> "Physical (Stamina)"; case MANA -> "Magical (Mana)"; case TAO -> "Soul (Tao)"; };
-            for (String id : ids) { var a = Abilities.ALL.get(id); if (a != null && a.fuel() == fuel) add(out, group, id); }
+        var granted = new java.util.HashSet<String>();
+        if (pack != null) for (var sk : pack.skills()) granted.add(sk.cast());
+        if (mythic != null) for (var sk : mythic.skills()) granted.add(sk.id());
+        // Each learned ID appears once. Keep a spell's tradition even after mastery evolution.
+        var groups = new java.util.LinkedHashMap<String,List<Row>>();
+        if (category == SkillCategory.SPELL)
+            for (var magic : eternia.magic.Magic.values()) groups.put(magic.title, new ArrayList<>());
+        for (String id : ids) {
+            var a = Abilities.ALL.get(id);
+            if (a == null || granted.contains(id)) continue;
+            var root = a;
+            if (Mastery.previous(id) != null) {
+                var seen = new java.util.HashSet<String>();
+                while (seen.add(root.id())) {
+                    var previous = Mastery.previous(root.id());
+                    if (previous == null) break;
+                    root = previous;
+                }
+            }
+            String base = root.id();
+            var magic = eternia.magic.Magic.of(id);
+            if (magic == null) magic = eternia.magic.Magic.of(base);
+            boolean intrinsic = base.startsWith("birth_") || eternia.race.Physiology.intrinsic(base);
+            boolean ability = granted.contains(base) || base.startsWith("gift_") || eternia.mythic.Mythic.is(base);
+            if (SkillCategory.of(ability, intrinsic, magic != null, a.fuel()) != category) continue;
+            String group = switch (category) {
+                case ABILITY -> intrinsic ? "Racial techniques" : "Ability skills";
+                case SPELL -> magic == null ? "Other mana spells" : magic.title;
+                case TAO -> "Soul (Tao)";
+                case PHYSICAL -> "Physical (Stamina)";
+            };
+            groups.computeIfAbsent(group,k -> new ArrayList<>()).add(new Row(group,id,a.name()));
         }
+        for (var group : groups.values()) {
+            if (category == SkillCategory.SPELL) group.sort(java.util.Comparator.comparing(Row::name, String.CASE_INSENSITIVE_ORDER));
+            out.addAll(group);
+        }
+        if (category != SkillCategory.TAO) return out;
         var kit = eternia.word.WordPowers.ALL.get(s.word());
         if (kit != null && s.wordStage() > 0)
             for (var x : kit.usable(s.wordStage())) out.add(new Row("Word: " + s.word(), "word:" + x.name(), x.name()));
@@ -117,6 +188,8 @@ final class SkillsPanel extends Screen {
         for (var n : TreeData.NODES.values()) if (id.equals(n.ability())) return "Soul Tree: " + n.name();
         var magic = eternia.magic.Magic.of(id);
         if (magic != null) return "Learned from a spell scroll (" + magic.title + ", " + magic.description(id) + ")";
+        var a = Abilities.ALL.get(id);
+        if (a != null && a.fuel() == Ability.Fuel.MANA) return "Mana spell";
         return "Learned from a skill scroll (Universal Skill)";
     }
 
@@ -128,7 +201,19 @@ final class SkillsPanel extends Screen {
     /** Where the Evolve button is drawn, or -1. */
     private int evolveY = -1;
     int listW() { return Math.min(170, width / 2 - 8); }
-    static final int ROW = 18, TOP = 22;
+    static final int ROW = 18;
+    int top() { return spells ? 22 : 43; }
+    int tabX(int i) { return 8 + (width - 16) * i / TABS.length; }
+
+    private void drawTabs(GuiGraphicsExtractor g, int mx, int my) {
+        for (int i = 0; i < TABS.length; i++) {
+            int x = tabX(i), right = tabX(i+1)-2;
+            boolean on = category == TABS[i], hover = mx >= x && mx < right && my >= 21 && my < 39;
+            g.fill(x,21,right,39,on ? 0xff3b2f17 : hover ? 0xff2b2119 : PANEL);
+            if (on) g.fill(x,38,right,39,GOLD);
+            g.centeredText(font,TABS[i].title,(x+right)/2,26,on ? GOLD : CREAM);
+        }
+    }
     int slotsY() { return height - 34; }
     int slotW() { return Math.min(110, (width - 20 - 8 * (Progress.SLOTS - 1)) / Progress.SLOTS); }
     int slotX(int i) { return 10 + i * (slotW() + 8); }
@@ -136,17 +221,23 @@ final class SkillsPanel extends Screen {
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
         var s = ProgressClient.state;
         var rows = matches();
-        super.extractRenderState(g, mx, my, dt);
-        String hint = "Select a skill, then click a key slot. Right-click a slot to clear it.";
+
+        if (!spells) drawTabs(g,mx,my);
+        String hint = spells ? "Select a spell, then click a key slot." : "Select a skill, then click a key slot.";
         if (font.width(hint) + listW() + 30 < width) g.text(font, hint, width - 10 - font.width(hint), 6, MUTED, false);
         // Skill list, grouped.
-        int lw = listW(), y = TOP - scroll, bottom = slotsY() - 16;
-        g.fill(8, TOP - 2, 8 + lw + 4, bottom + 2, PANEL);
-        g.enableScissor(8, TOP - 2, 8 + lw + 4, bottom + 2);
+        int lw = listW(), bottom = slotsY() - 16;
+        listMax = Math.max(0,content - (bottom - top()));
+        scroll = Math.min(scroll,listMax);
+        int y = top() - scroll;
+        g.fill(8, top() - 2, 8 + lw + 4, bottom + 2, PANEL);
+        g.enableScissor(8, top() - 2, 8 + lw + 4, bottom + 2);
         String group = "";
-        if (rows.isEmpty()) g.textWithWordWrap(font, Component.literal(!query.isBlank() ? "No matching skills." : "No skills yet. Your Systemus gift, skill scrolls and the Soul Tree give them."), 12, TOP + 2, lw - 4, MUTED, false);
+        if (rows.isEmpty()) g.textWithWordWrap(font, Component.literal(!query.isBlank() ? "No matches." : spells ? "Learn a spell from a spell scroll." : "No skills in this category yet."), 12, top() + 2, lw - 4, MUTED, false);
         for (var r : rows) {
             if (!r.group().equals(group)) { group = r.group(); g.text(font, group, 12, y + 4, SKY, false); y += 14; }
+            if (y >= bottom) break;
+            if (y + ROW <= top()) { y += ROW; continue; }
             boolean on = r.id().equals(selected), hover = mx >= 10 && mx < 10 + lw && my >= y && my < y + ROW && my < bottom;
             if (on || hover) g.fill(10, y, 10 + lw, y + ROW - 1, on ? 0xff3b2f17 : 0xff2b2119);
             if (!r.id().startsWith("word:") && !AbilityIcons.draw(g, r.id(), 12, y + 1, 16)) g.text(font, "✦", 16, y + 5, GOLD, false);
@@ -160,16 +251,20 @@ final class SkillsPanel extends Screen {
             y += ROW;
         }
         g.disableScissor();
+        if (listMax > 0) {
+            int h = bottom - top(), thumb = Math.max(8, h*h/content), start = top()+(h-thumb)*scroll/listMax;
+            g.fill(11+lw,start,13+lw,start+thumb,GOLD);
+        }
         // Details of the selected skill.
         int dx = 8 + lw + 14, dw = width - dx - 10;
-        g.fill(dx - 4, TOP - 2, width - 8, bottom + 2, PANEL);
+        g.fill(dx - 4, top() - 2, width - 8, bottom + 2, PANEL);
         var a = selected == null ? null : Abilities.ALL.get(selected);
         if (a != null) {
-            g.enableScissor(dx - 4, TOP - 2, width - 8, bottom + 2);
-            int ty = TOP + 2 - detailScroll;
+            g.enableScissor(dx - 4, top() - 2, width - 8, bottom + 2);
+            int ty = top() + 2 - detailScroll;
             if (AbilityIcons.draw(g, a.id(), dx, ty, 24)) ty += 28;
             int points = points(a.id()), level = MasteryRules.level(points), next = MasteryRules.next(level);
-            g.text(font, a.name(), dx, ty, GOLD, true); ty += 12;
+            ty = g.textWithWordWrap(font, Component.literal(a.name()), dx, ty, dw, GOLD, true) + 3;
             ty = g.textWithWordWrap(font, eternia.text.Emphasis.CHAT.of(a.description()), dx, ty, dw, CREAM, false) + 6;
             if (!eternia.mythic.Mythic.is(a.id())) {   // Mythic skills grow by rank instead
                 g.text(font, "Level " + level + " / " + MasteryRules.CAP + (s.human() ? "  x" + MasteryRules.HUMAN : ""), dx, ty, GOLD, false); ty += 11;
@@ -192,41 +287,13 @@ final class SkillsPanel extends Screen {
             detailMax = Math.max(0, ty + detailScroll - bottom);
             detailScroll = Math.min(detailScroll, detailMax);
             if (detailScroll < detailMax) g.text(font, "▼", width - 18, bottom - 8, GOLD, false);   // more below: scroll
-        } else if (selected != null && selected.startsWith("locked:")) {
-            var pack = Packages.byId(s.pack());
-            int i = Integer.parseInt(selected.substring(7));
-            if (pack != null && i < pack.skills().size()) {
-                var sk = pack.skills().get(i); var la = Abilities.ALL.get(sk.cast());
-                int need = AbilityLevel.MILESTONES[Math.min(sk.tier(), AbilityLevel.LAST_TIER)];
-                int ty = TOP + 2;
-                g.text(font, sk.name() + " (locked)", dx, ty, MUTED, true); ty += 12;
-                if (la != null) ty = g.textWithWordWrap(font, Component.literal(la.description()), dx, ty, dw, CREAM, false) + 6;
-                g.textWithWordWrap(font, Component.literal("Unlocks when " + pack.name() + " reaches level " + need + " (now " + AbilityLevel.of(s.mastery()) + "). Use its skills to level it" + (s.human() ? "; humans do so twice as fast." : ".")), dx, ty, dw, SKY, false);
-            }
-        } else if ("evolve:".equals(selected)) {
-            var pack = Packages.byId(s.pack());
-            var next = pack == null ? null : Packages.next(pack);
-            if (next != null) {
-                boolean ready = AbilityLevel.of(s.mastery()) >= AbilityLevel.MAX;
-                int ty = TOP + 2;
-                g.text(font, next.name(), dx, ty, GOLD, true); ty += 12;
-                var added = next.skills().subList(pack.skills().size(), next.skills().size()).stream().map(x -> "Level " + AbilityLevel.MILESTONES[x.tier()] + ": " + x.name()).toList();
-                ty = g.textWithWordWrap(font, Component.literal((next.passive() == null ? "" : next.passive().text + "\n") + "Every skill is a quarter stronger.\n" + String.join("\n", added)
-                    + "\nYou keep all your skills. The level starts again at 1."), dx, ty, dw, CREAM, false) + 6;
-                evolveY = ready ? Math.min(ty, bottom - 16) : -1;
-                if (ready) { g.fill(dx, evolveY, dx + dw, evolveY + 16, 0xff3b2f17); g.outline(dx, evolveY, dw, 16, GOLD); g.centeredText(font, "Evolve", dx + dw / 2, evolveY + 4, GOLD); }
-                else g.textWithWordWrap(font, Component.literal("Ready at level 100 (now " + AbilityLevel.of(s.mastery()) + ")."), dx, ty, dw, SKY, false);
-            }
-        } else if (selected != null && selected.startsWith("sealed:")) {
-            var sk = eternia.mythic.Mythic.skill(selected.substring(7));
-            int ty = TOP + 2;
-            g.text(font, sk.name() + " (locked)", dx, ty, MUTED, true); ty += 12;
-            ty = g.textWithWordWrap(font, Component.literal(sk.description()), dx, ty, dw, CREAM, false) + 6;
-            ty = g.textWithWordWrap(font, Component.literal("Cost: " + eternia.mythic.Mythic.cost(sk.id())), dx, ty, dw, SKY, false) + 2;
-            g.textWithWordWrap(font, Component.literal("Unlocks at Rank " + eternia.mythic.Strain.roman(sk.rank()) + ": " + eternia.mythic.Strain.usesFor(sk.rank()) + " uses (now " + eternia.mythic.MythicClient.state.uses() + ")."), dx, ty, dw, SKY, false);
-        } else if (selected != null && selected.startsWith("word:")) {
-            g.textWithWordWrap(font, Component.literal(selected.substring(5) + ": a power of your Word. Use it with the Word key and switch with Next Word ability; read it in Soul."), dx, TOP + 2, dw, CREAM, false);
-        } else g.textWithWordWrap(font, Component.literal("Choose a skill on the left to see what it does, then click a key slot below to put it there. Right-click a slot to clear it. Keys are changed in Options > Controls > Key Binds > Eternia."), dx, TOP + 2, dw, MUTED, false);
+        } else {
+            g.enableScissor(dx - 4, top() - 2, width - 8, bottom + 2);
+            int end = drawNotes(g,s,dx,dw);
+            detailMax = Math.max(0, end + detailScroll - bottom + 4);
+            detailScroll = Math.min(detailScroll, detailMax);
+            g.disableScissor();
+        }
         // Key slots.
         g.text(font, "Loadout", 10, slotsY() - 11, GOLD, false);
         for (int i = 0; i < Progress.PRESETS; i++) {
@@ -240,7 +307,7 @@ final class SkillsPanel extends Screen {
             int x = slotX(i), w = slotW(), sy = slotsY();
             boolean hover = mx >= x && mx < x + w && my >= sy && my < sy + 22;
             g.fill(x, sy, x + w, sy + 22, hover ? 0xff342920 : 0xff221a14);
-            g.outline(x, sy, w, 22, selected != null && !selected.startsWith("word:") ? GOLD : LINE);
+            g.outline(x, sy, w, 22, selected != null && Abilities.ALL.containsKey(selected) ? GOLD : LINE);
             String id = i < s.slots().size() ? s.slots().get(i) : "";
             var slotted = Abilities.ALL.get(id);
             if (slotted != null) AbilityIcons.draw(g, id, x + 3, sy + 3, 16);
@@ -253,11 +320,49 @@ final class SkillsPanel extends Screen {
         super.extractRenderState(g, mx, my, dt);
     }
 
+    private int drawNotes(GuiGraphicsExtractor g, ProgressSync s, int dx, int dw) {
+        int ty = top() + 2 - detailScroll;
+        evolveY = -1;
+        if (selected != null && selected.startsWith("locked:")) {
+            var pack = Packages.byId(s.pack());
+            int i = Integer.parseInt(selected.substring(7));
+            if (pack != null && i < pack.skills().size()) {
+                var sk = pack.skills().get(i); var la = Abilities.ALL.get(sk.cast());
+                int need = AbilityLevel.MILESTONES[Math.min(sk.tier(), AbilityLevel.LAST_TIER)];
+                g.text(font, sk.name() + " (locked)", dx, ty, MUTED, true); ty += 12;
+                if (la != null) ty = g.textWithWordWrap(font, Component.literal(la.description()), dx, ty, dw, CREAM, false) + 6;
+                ty = g.textWithWordWrap(font, Component.literal("Unlocks when " + pack.name() + " reaches level " + need + " (now " + AbilityLevel.of(s.mastery()) + "). Use its skills to level it" + (s.human() ? "; humans do so twice as fast." : ".")), dx, ty, dw, SKY, false);
+            }
+        } else if ("evolve:".equals(selected)) {
+            var pack = Packages.byId(s.pack());
+            var next = pack == null ? null : Packages.next(pack);
+            if (next != null) {
+                boolean ready = AbilityLevel.of(s.mastery()) >= AbilityLevel.MAX;
+                g.text(font, next.name(), dx, ty, GOLD, true); ty += 12;
+                var added = next.skills().subList(pack.skills().size(), next.skills().size()).stream().map(x -> "Level " + AbilityLevel.MILESTONES[x.tier()] + ": " + x.name()).toList();
+                ty = g.textWithWordWrap(font, Component.literal((next.passive() == null ? "" : next.passive().text + "\n") + "Every skill is a quarter stronger.\n" + String.join("\n", added)
+                    + "\nYou keep all your skills. The level starts again at 1."), dx, ty, dw, CREAM, false) + 6;
+                evolveY = ready ? ty : -1;
+                if (ready) { g.fill(dx, evolveY, dx + dw, evolveY + 16, 0xff3b2f17); g.outline(dx, evolveY, dw, 16, GOLD); g.centeredText(font, "Evolve", dx + dw / 2, evolveY + 4, GOLD); ty += 16; }
+                else ty = g.textWithWordWrap(font, Component.literal("Ready at level 100 (now " + AbilityLevel.of(s.mastery()) + ")."), dx, ty, dw, SKY, false);
+            }
+        } else if (selected != null && selected.startsWith("sealed:")) {
+            var sk = eternia.mythic.Mythic.skill(selected.substring(7));
+            g.text(font, sk.name() + " (locked)", dx, ty, MUTED, true); ty += 12;
+            ty = g.textWithWordWrap(font, Component.literal(sk.description()), dx, ty, dw, CREAM, false) + 6;
+            ty = g.textWithWordWrap(font, Component.literal("Cost: " + eternia.mythic.Mythic.cost(sk.id())), dx, ty, dw, SKY, false) + 2;
+            ty = g.textWithWordWrap(font, Component.literal("Unlocks at Rank " + eternia.mythic.Strain.roman(sk.rank()) + ": " + eternia.mythic.Strain.usesFor(sk.rank()) + " uses (now " + eternia.mythic.MythicClient.state.uses() + ")."), dx, ty, dw, SKY, false);
+        } else if (selected != null && selected.startsWith("word:")) {
+            ty = g.textWithWordWrap(font, Component.literal(selected.substring(5) + ": a power of your Word. Use it with the Word key and switch with Next Word ability; read it in Soul."), dx, ty, dw, CREAM, false);
+        } else ty = g.textWithWordWrap(font, Component.literal("Choose a " + (spells ? "spell" : "skill") + " on the left to see what it does, then click a key slot below to put it there. Right-click a slot to clear it. Keys are changed in Options > Controls > Key Binds > Eternia."), dx, ty, dw, MUTED, false);
+        return ty;
+    }
+
     int presetX(int i) { return 10 + font.width("Loadout") + 6 + i * 15; }
 
     @Override public boolean mouseScrolled(double x, double y, double sx, double sy) {
         if (x > 8 + listW() + 6) detailScroll = Math.clamp(detailScroll - (int) Math.signum(sy) * 10, 0, detailMax);
-        else scroll = Math.max(0, scroll - (int) Math.signum(sy) * ROW);
+        else scroll = Math.clamp(scroll - (int) Math.signum(sy) * ROW, 0, listMax);
         return true;
     }
 
@@ -265,9 +370,19 @@ final class SkillsPanel extends Screen {
         if (super.mouseClicked(e, doubleClick)) return true;
         setFocused(null);
         double x = e.x(), y = e.y();
-        if (y < TOP) return false;
+        if (!spells && e.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && y >= 21 && y < 39) {
+            for (int i = 0; i < TABS.length; i++) if (x >= tabX(i) && x < tabX(i+1)-2) {
+                if (category != TABS[i]) {
+                    category = TABS[i];
+                    search.setValue("");
+                    resetSelection();
+                }
+                return true;
+            }
+        }
+        if (y < top()) return false;
         int dx = 8 + listW() + 14;
-        if ("evolve:".equals(selected) && evolveY >= 0 && x >= dx && x < width - 10 && y >= evolveY && y < evolveY + 16) {
+        if ("evolve:".equals(selected) && e.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && y < slotsY() - 16 && evolveY >= 0 && x >= dx && x < width - 10 && y >= evolveY && y < evolveY + 16) {
             ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.EVOLVE, "", 0));
             selected = null; evolveY = -1;
             return true;
@@ -277,7 +392,7 @@ final class SkillsPanel extends Screen {
             if (x >= sx && x < sx + slotW() && y >= sy && y < sy + 22) {
                 if (e.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT)
                     ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.ASSIGN, "", i));
-                else if (selected != null && !selected.startsWith("word:"))
+                else if (selected != null && Abilities.ALL.containsKey(selected))
                     ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.ASSIGN, selected, i));
                 return true;
             }
@@ -287,7 +402,7 @@ final class SkillsPanel extends Screen {
             if (x >= px && x < px + 12 && y >= py && y < py + 11) { ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.PRESET, "", i)); return true; }
         }
         if (e.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return true;
-        int lw = listW(), yy = TOP - scroll; String group = "";
+        int lw = listW(), yy = top() - scroll; String group = "";
         for (var r : matches()) {
             if (!r.group().equals(group)) { group = r.group(); yy += 14; }
             if (x >= 10 && x < 10 + lw && y >= yy && y < yy + ROW && y < slotsY() - 16) { selected = r.id(); detailScroll = 0; return true; }

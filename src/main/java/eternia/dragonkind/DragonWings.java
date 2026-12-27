@@ -35,6 +35,10 @@ public final class DragonWings extends Item {
                 new AttributeModifier(LIFT,1,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.CHEST).build()));
         this.affinity=affinity;
     }
+    public static boolean thrusting(Player p){
+        var a=p.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
+        return a!=null&&a.hasModifier(WingFlap.FLAG);
+    }
     static String affinity(Player p){
         return WingSlot.equipped(p).getItem() instanceof DragonWings w?w.affinity:"inferno";
     }

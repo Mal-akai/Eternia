@@ -105,7 +105,7 @@ public final class SmokeClient {
             case 10 -> { section(mc, eternia.codex.Codex.SOUL); log(mc, "10-soul"); }
             case 11 -> { section(mc, eternia.codex.Codex.BESTIARY); click(mc, cx + 40, cy + 22 + 2 * 12 + 4); log(mc, "11-bestiary"); }
             case 12 -> { section(mc, eternia.codex.Codex.WORLD); log(mc, "12-world"); }
-            case 13 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); ribbons(mc); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
+            case 13 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); ribbons(mc); skillTabs(mc, cx + cw - 40, cy + 30); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
             case 14 -> { LOG.info("Eternia smoke: appearance {}", (mc.player.getData(eternia.race.RaceLook.STYLE) & 3) == 1 ? "OK" : "FAILED"); key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
             case 15 -> { key(mc, InputConstants.KEY_ESCAPE); home = mc.player.position(); homeYaw = mc.player.getYRot(); whiteRoom(mc, 0.5, -62, 0.5, 0f, -8f); }
             // The White Room as the player sees it (sky, lake, The One): screenshots for visual review.
@@ -372,6 +372,13 @@ public final class SmokeClient {
         int x = (GW - 282) / 2, y = (GH - 150) / 2;
         click(mc, x + 115, y + 45);
         click(mc, x + 20, y + 140);
+    }
+
+    /** Codex > Skills > Physical, with real clicks. */
+    private static void skillTabs(Minecraft mc, double x, double y) {
+        section(mc, eternia.codex.Codex.SKILLS);
+        click(mc, x, y);
+        LOG.info("Eternia smoke: skill tabs {}", mc.gui.screen() instanceof eternia.codex.Codex c && c.openPanel().equals("Physical") ? "OK" : "FAILED");
     }
 
     private static String keyName(String id) {

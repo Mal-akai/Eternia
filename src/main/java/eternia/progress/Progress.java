@@ -125,6 +125,8 @@ public final class Progress {
 
     private static void network(RegisterPayloadHandlersEvent event) {
         var r = event.registrar("2");
+        r.playToServer(eternia.race.RaceSync.Request.TYPE, eternia.race.RaceSync.Request.CODEC, (msg, ctx) -> { if (ctx.player() instanceof ServerPlayer p) msg.handle(p); });
+        r.playToClient(eternia.race.RaceSync.TYPE, eternia.race.RaceSync.CODEC, (msg, ctx) -> eternia.codex.RacialPanel.receive(msg));
         r.playToClient(ProgressSync.TYPE, ProgressSync.CODEC, (msg, ctx) -> ProgressClient.receive(msg));
         r.playToClient(BuildSync.TYPE, BuildSync.CODEC, (msg, ctx) -> BuildClient.state = msg);
         r.playToClient(eternia.mythic.MythicSync.TYPE, eternia.mythic.MythicSync.CODEC, (msg, ctx) -> eternia.mythic.MythicClient.receive(msg));

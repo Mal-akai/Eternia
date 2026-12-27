@@ -363,7 +363,7 @@ final class WingAbilities {
         e.addEffect(new MobEffectInstance(net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect.get()),duration,level),p);
     }
     static void tick(ServerPlayer p){
-        if(!active(p)){pose(p,false);STATES.remove(p);return;}
+        if(!active(p)){if(WingWrap.held(p))WingWrap.drop(p);pose(p,false);STATES.remove(p);return;}
         State s=state(p);String a=s.affinity;Vec3 v=p.getKnownMovement();
         boolean wrapping=WingWrap.held(p);
         boolean inFlight=p.isFallFlying()||p.getAbilities().flying;
@@ -486,6 +486,11 @@ final class WingAbilities {
             e.setStrength(e.getStrength()*.35f);
     }
     @SubscribeEvent public static void damage(LivingDamageEvent.Pre e){
+        if(e.getEntity() instanceof ServerPlayer dragon && !active(dragon) && wrapped(dragon)
+            && !e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD) && e.getNewDamage()>0){
+            e.setNewDamage(e.getNewDamage()*.5f);
+            dragon.playSound(SoundEvents.SHIELD_BLOCK.value(),.42f,.78f);
+        }
         if(e.getEntity() instanceof ServerPlayer p&&active(p)){
             String a=DragonWings.affinity(p);var src=e.getSource();float d=e.getNewDamage();
             if(src.is(DamageTypes.FALL)&&(shell(p)||((a.equals("inferno")||a.equals("glacial"))&&state(p).timing.dive>0)))e.setNewDamage(0);

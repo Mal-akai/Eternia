@@ -46,7 +46,7 @@
   {
    "id": "dragon_wings",
    "name": "Dragon Wings",
-   "desc": "Toggle. Wings unfold: double-jump to fly. Flapping costs stamina.",
+   "desc": "Toggle natural wings. Jump in the air to glide. Train in Racial Progression.",
    "fuel": "STAMINA",
    "cost": 10,
    "cd": 3,
@@ -61,6 +61,20 @@
     ]
    ],
    "stamina": 10
+  },
+  {
+   "id": "dragon_tail",
+   "name": "Tail Sweep",
+   "desc": "Sweep all around you, dealing 8 damage and knocking targets back within 3 blocks.",
+   "fuel": "STAMINA",
+   "cost": 16,
+   "cd": 6,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "WIND",
+   "do": [["race", "tail"]],
+   "stamina": 16
   },
   {
    "id": "dragon_breath",
