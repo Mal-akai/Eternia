@@ -53,6 +53,7 @@ public final class Smoke {
         LOG.info("Eternia smoke: {}", eternia.evolution.EvolutionTest.test(e.getServer().overworld()));
         // Well away from spawn, where the client half builds its own set.
         LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(e.getServer().overworld(), new net.minecraft.core.BlockPos(-3000, 64, -3000)));
+        LOG.info("Eternia smoke: {}", eternia.world.DisasterTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: summoned rig_test at spawn");
     }
 
@@ -62,6 +63,7 @@ public final class Smoke {
         if (server == null) return;
         String who = e.getEntity().getScoreboardName();
         run(server, "time set noon");
+        run(server, "disaster natural false");   // a chance quake must not reshape the stage
         run(server, "gamerule advance_time false");
         run(server, "gamerule doDaylightCycle false");
         run(server, "weather clear");
