@@ -9,6 +9,15 @@ Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should b
 - **Hiding dragons heal ten times slower:** a badly hurt dragon still flees and returns at 65% health, but now takes about two minutes instead of twelve seconds. With 250,000 health, the old pace undid hours of fighting.
 - **Test:** the server launch test checks every age, a strong cast at each age, and a dragon saved under the old limit.
 
+# A readable Soul Tree, and your race in the Codex
+
+Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): fix the soul categories, show the race, show subraces with each species.
+
+- **Codex > Soul Tree:** every rank used to be its own small square, over 800 of them in columns up to 40 tall. Now each branch has a **tab**, and each perk is **one card** with its effect, its rank (such as 2 / 40) and the price of the next rank. Click a card to raise it. Perks, prices and requirements are unchanged.
+- **Your species and subrace** are always shown at the foot of the Codex sidebar. **Codex > Racial** opens with a card of them, what you were born as if you have changed since, and what your race gives.
+- **White Room:** each species lists its subraces. Humankind also shows the birth chances and the forms a human can turn into later. Demonkind and Dragonkind have one subrace each for now.
+- **Test:** the client launch test checks that every perk is on a card, in the order it can be learned.
+
 # Dungeon stairs you can walk, and monsters that hit back
 
 Author: Claude. Asked for by GOD/Noxys (27 Dec 2026): the steps were inverted and the dungeons too simple.

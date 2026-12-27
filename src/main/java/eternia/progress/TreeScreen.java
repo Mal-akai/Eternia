@@ -1,7 +1,11 @@
 package eternia.progress;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -9,38 +13,71 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 /**
  * The soul tree (Noxys, 20 Dec 2026): one perk tree for the soul, paid with soul points from maximum-Tao milestones.
- * Click a green node to learn it. Click a learned ability, or a skill in the Skills row, to put it on the selected key.
+ * Each branch is a tab. The ranks of one perk ("Sturdy Vessel I" to "XL") share a card; clicking it learns the next rank.
  */
 final class TreeScreen extends Screen {
-    static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff978a78, GREEN = 0xff7fd48a, PANEL = 0xf01c1611, EDGE = 0xffbb986c;
-    static final int NODE = 22;
-    int slot = 0, scroll = 0, panX = 0;
-    double pressX, pressY; boolean dragging;
-    String hovered;
+    static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff978a78, GREEN = 0xff7fd48a, RED = 0xffd47f7f, EDGE = 0xffbb986c;
+    private static final int TABS = 36, TAB_H = 15, CARD_W = 136, CARD_H = 54, GAP = 4, LEFT = 8;
+
+    /** One perk with all its ranks, lowest first. */
+    record Card(String name, List<TreeData.Node> ranks) {
+        int learned(List<String> owned) { int n = 0; for (var r : ranks) if (owned.contains(r.id())) n++; return n; }
+        /** The rank a click would learn, or null once all are learned. */
+        TreeData.Node next(List<String> owned) { for (var r : ranks) if (!owned.contains(r.id())) return r; return null; }
+    }
+    private static final Map<String, List<Card>> CARDS = cards();
+
+    private String branch = TreeData.BRANCHES.keySet().iterator().next();
+    private int scroll;
 
     TreeScreen() { super(Component.literal("Soul Tree")); }
 
     @Override public boolean isPauseScreen() { return false; }
 
-    // Layout: the tree fills the screen with margins; cell size follows the number of columns and rows.
-    int left() { return 30; }
-    int top() { return 44; }
-    // Fixed cells (the tree is far bigger than the screen): drag to move sideways, scroll or drag to move down.
-    int cellW() { return NODE + 8; }
-    int cellH() { return NODE + 8; }
-    int nx(TreeData.Node n) { return left() + n.x() * cellW() + (cellW() - NODE) / 2 - panX; }
-    int maxPanX() { return Math.max(0, left() + TreeData.columns * cellW() - (width - 12)); }
-    int ny(TreeData.Node n) { return top() + n.y() * cellH() + (cellH() - NODE) / 2 - scroll; }
-    int bottom() { return height - 6; }
-    int maxScroll() { return Math.max(0, top() + (TreeData.rows - 1) * cellH() + (cellH() + NODE) / 2 - bottom()); }
-    boolean visible(int y) { return y >= top() && y + NODE <= bottom(); }
-    boolean visibleX(int x) { return x >= 0 && x + NODE <= width; }
-    int clipY(int y) { return Math.max(top(), Math.min(bottom(), y)); }
+    private static Map<String, List<Card>> cards() {
+        var out = new LinkedHashMap<String, List<Card>>();
+        for (String b : TreeData.BRANCHES.keySet()) {
+            var byName = new LinkedHashMap<String, List<TreeData.Node>>();
+            TreeData.NODES.values().stream().filter(n -> n.branch().equals(b))
+                .sorted(java.util.Comparator.comparingInt(TreeData.Node::x).thenComparingInt(TreeData.Node::y))
+                .forEach(n -> byName.computeIfAbsent(n.name().replaceFirst(" [IVXLC]+$", ""), k -> new ArrayList<>()).add(n));
+            var list = new ArrayList<Card>();
+            byName.forEach((name, ranks) -> list.add(new Card(name, List.copyOf(ranks))));
+            out.put(b, list);
+        }
+        return out;
+    }
+
+    // Layout, in the panel's own coordinates.
+    private record Box(int x, int y, int w, int h) {
+        boolean has(double mx, double my) { return mx >= x && my >= y && mx < x + w && my < y + h; }
+    }
+    /** The branch tabs, wrapped onto as many rows as the width needs. */
+    private static Map<String, Box> tabs(Font font, int width) {
+        var out = new LinkedHashMap<String, Box>();
+        int x = LEFT, y = TABS;
+        for (var b : TreeData.BRANCHES.values()) {
+            int w = font.width(b.name()) + 12;
+            if (x > LEFT && x + w > width - 12) { x = LEFT; y += TAB_H + 2; }
+            out.put(b.id(), new Box(x, y, w, TAB_H));
+            x += w + 3;
+        }
+        return out;
+    }
+    private static int top(Font font, int width) { return tabs(font, width).values().stream().mapToInt(Box::y).max().orElse(TABS) + TAB_H + 6; }
+    private static int columns(int width) { return Math.max(1, (width - LEFT - 12 + GAP) / (CARD_W + GAP)); }
+    private static Box card(int i, int top, int width) {
+        int cols = columns(width), w = (width - LEFT - 12 - (cols - 1) * GAP) / cols;
+        return new Box(LEFT + i % cols * (w + GAP), top + i / cols * (CARD_H + GAP), w, CARD_H);
+    }
+    private int bottom() { return height - 4; }
+    private int maxScroll() {
+        int rows = (CARDS.get(branch).size() + columns(width) - 1) / columns(width);
+        return Math.max(0, top(font, width) + rows * (CARD_H + GAP) - GAP - bottom());
+    }
 
     @Override public boolean mouseScrolled(double x, double y, double sx, double sy) {
-        if (y < top() || y > bottom() || maxScroll() == 0 || sy == 0) return false;
-        scroll = Math.max(0, Math.min(maxScroll(), scroll + (sy > 0 ? -cellH() * 2 : cellH() * 2)));
-        hovered = null;
+        scroll = Math.clamp(scroll - (int) Math.signum(sy) * (CARD_H + GAP) / 2, 0, maxScroll());
         return true;
     }
 
@@ -102,61 +139,71 @@ final class TreeScreen extends Screen {
     }
 
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
-        
-        scroll = Math.max(0, Math.min(scroll, maxScroll()));
+        scroll = Math.clamp(scroll, 0, maxScroll());
         var s = ProgressClient.state;
         var owned = s.nodes();
-        g.text(font, "S O U L   T R E E", 12, 10, GOLD, true);
+        g.text(font, "S O U L   T R E E", LEFT, 8, GOLD, true);
         String pts = s.free() + " soul points";
-        g.text(font, pts, width - 12 - font.width(pts), 10, GREEN, true);
+        g.text(font, pts, width - 12 - font.width(pts), 8, GREEN, true);
         int next = 100; while (next <= s.soulPeak()) next += next < 1000 ? 100 : 250;
-        g.text(font, s.sealed() ? "Your soul is sealed by Systemus at 10 Tao. This tree opens when the seal lifts."
-            : "Next soul points at " + next + " max Tao. Green: available. Gold: learned. Drag or scroll to explore.", 12, 22, s.sealed() ? 0xffd4a05f : MUTED, false);
+        g.text(font, s.sealed() ? "Sealed by Systemus. Opens when the seal lifts." : "Click a perk to raise it. More points at " + next + " max Tao.",
+            LEFT, 21, s.sealed() ? 0xffd4a05f : MUTED, false);
 
-        // Branch titles.
-        for (var b : TreeData.BRANCHES.values()) {
-            int minX = Integer.MAX_VALUE, maxX = 0;
-            for (var n : TreeData.NODES.values()) if (n.branch().equals(b.id())) { minX = Math.min(minX, nx(n)); maxX = Math.max(maxX, nx(n) + NODE); }
-            if (minX != Integer.MAX_VALUE) g.centeredText(font, b.name(), (minX + maxX) / 2, top() - 10, b.color());
+        tabs(font, width).forEach((id, t) -> {
+            var b = TreeData.BRANCHES.get(id);
+            boolean on = id.equals(branch);
+            g.fill(t.x, t.y, t.x + t.w, t.y + t.h, on ? 0xff3b3020 : t.has(mx, my) ? 0xff2b2119 : 0xff1e1712);
+            g.fill(t.x, t.y + t.h - 1, t.x + t.w, t.y + t.h, on ? b.color() : 0xff3d3424);
+            g.text(font, b.name(), t.x + 6, t.y + 3, on ? b.color() : CREAM, false);
+        });
+
+        int top = top(font, width);
+        TreeData.Node hovered = null;
+        g.enableScissor(0, top, width, bottom());
+        var cards = CARDS.get(branch);
+        for (int i = 0; i < cards.size(); i++) {
+            var c = card(i, top - scroll, width);
+            if (c.y + c.h <= top || c.y >= bottom()) continue;
+            boolean hover = my >= top && my < bottom() && c.has(mx, my);
+            draw(g, cards.get(i), c, owned, hover);
+            if (hover) { hovered = cards.get(i).next(owned); if (hovered == null) hovered = cards.get(i).ranks().getLast(); }
         }
-        // Connections first, under the nodes.
-        for (var n : TreeData.NODES.values()) for (String r : n.requires()) {
-            var p = TreeData.NODES.get(r);
-            if (p == null) continue;
-            int color = owned.contains(n.id()) ? GOLD : owned.contains(r) ? GREEN : 0xff4f4033;
-            int x1 = nx(p) + NODE / 2, y1 = ny(p) + NODE, x2 = nx(n) + NODE / 2, y2 = ny(n);
-            int mid = (y1 + y2) / 2;
-            if (Math.max(y1, y2) < top() || Math.min(y1, y2) > bottom()) continue;
-            g.verticalLine(x1, clipY(Math.min(y1, mid)), clipY(Math.max(y1, mid)), color);
-            if (mid >= top() && mid <= bottom()) g.horizontalLine(Math.min(x1, x2), Math.max(x1, x2), mid, color);
-            g.verticalLine(x2, clipY(Math.min(mid, y2)), clipY(Math.max(mid, y2)), color);
-        }
-        hovered = null;
-        for (var n : TreeData.NODES.values()) {
-            int x = nx(n), y = ny(n);
-            if (!visible(y) || !visibleX(x)) continue;
-            boolean have = owned.contains(n.id()), ready = !have && TreeData.available(n, owned) && s.soulPeak() >= n.minTao();
-            g.fill(x, y, x + NODE, y + NODE, have ? 0xff3b2f17 : ready ? 0xff17331d : 0xff221a14);
-            g.outline(x, y, NODE, NODE, have ? GOLD : ready ? (s.free() >= n.cost() ? GREEN : 0xff4f7a55) : 0xff4f4033);
-            if (n.ability() == null || !AbilityIcons.draw(g, n.ability(), x + 3, y + 3, 16))
-                AbilityIcons.draw(g, perkIcon(n.id()), x + 3, y + 3, 16);
-            if (!have && !ready) g.fill(x + 2, y + 2, x + NODE - 2, y + NODE - 2, 0x8816120e);
-            int slotted = s.slots().indexOf(n.ability() == null ? "\u0000" : n.ability());
-            if (slotted >= 0) { String k = keyName(slotted).substring(0, 1); g.text(font, k, x + NODE - 2 - font.width(k), y + 2, CREAM, true); }
-            if (mx >= x && mx < x + NODE && my >= y && my < y + NODE) hovered = n.id();
-        }
+        g.disableScissor();
         if (maxScroll() > 0) {
-            int h = Math.max(12, (bottom() - top()) / 4), track = Math.max(0, bottom() - top() - h);
-            int y = top() + (int)((long)track * scroll / maxScroll());
-            g.fill(width - 10, top(), width - 6, bottom(), 0xff342a21);
-            g.fill(width - 10, y, width - 6, y + h, EDGE);
+            int track = bottom() - top, h = Math.max(12, track * track / (track + maxScroll())), y = top + (track - h) * scroll / maxScroll();
+            g.fill(width - 7, top, width - 4, bottom(), 0xff342a21);
+            g.fill(width - 7, y, width - 4, y + h, EDGE);
         }
         super.extractRenderState(g, mx, my, dt);
-        if (hovered != null) g.setComponentTooltipForNextFrame(font, tooltip(TreeData.NODES.get(hovered), owned, s.free()), mx + eternia.codex.Codex.originX, my + eternia.codex.Codex.originY);
+        if (hovered != null) g.setComponentTooltipForNextFrame(font, tooltip(hovered, owned, s.free()), mx + eternia.codex.Codex.originX, my + eternia.codex.Codex.originY);
     }
 
-    static final int SLOT_W = 92;
-    int slotX(int i) { return 18 + font.width("Put learned abilities on:") + i * (SLOT_W + 4); }
+    private void draw(GuiGraphicsExtractor g, Card card, Box c, List<String> owned, boolean hover) {
+        var s = ProgressClient.state;
+        int learned = card.learned(owned), all = card.ranks().size();
+        var next = card.next(owned);
+        var shown = next == null ? card.ranks().getLast() : next;
+        boolean open = next != null && !s.sealed() && TreeData.available(next, owned) && s.soulPeak() >= next.minTao(), afford = open && s.free() >= next.cost();
+        g.fill(c.x, c.y, c.x + c.w, c.y + c.h, afford ? (hover ? 0xff1f4427 : 0xff17331d) : hover ? 0xff2b2119 : 0xff1e1712);
+        g.outline(c.x, c.y, c.w, c.h, next == null ? GOLD : afford ? GREEN : 0xff4f4033);
+        if (shown.ability() == null || !AbilityIcons.draw(g, shown.ability(), c.x + 5, c.y + 5, 16))
+            AbilityIcons.draw(g, perkIcon(shown.id()), c.x + 5, c.y + 5, 16);
+        int x = c.x + 26, w = c.w - 31;
+        g.text(font, fit(card.name(), w), x, c.y + 5, learned > 0 ? GOLD : CREAM, false);
+        var lines = font.split(Component.literal(shown.description()), w);
+        for (int i = 0; i < Math.min(2, lines.size()); i++) g.text(font, lines.get(i), x, c.y + 16 + i * 9, MUTED, false);
+        String rank = learned + " / " + all;
+        g.text(font, rank, c.x + 5, c.y + 38, learned > 0 ? GOLD : CREAM, false);
+        int slot = shown.ability() == null ? -1 : s.slots().indexOf(shown.ability());
+        String state = next == null ? (slot >= 0 ? "On key " + keyName(slot) : all > 1 ? "Max" : "Learned")
+            : !s.sealed() && s.soulPeak() < next.minTao() ? "Needs " + next.minTao() + " Tao" : !open ? "Locked"
+            : next.cost() + (next.cost() == 1 ? " point" : " points");
+        g.text(font, state, c.x + c.w - 5 - font.width(state), c.y + 38, next == null ? GOLD : afford ? GREEN : open ? RED : MUTED, false);
+        g.fill(c.x + 5, c.y + 49, c.x + c.w - 5, c.y + 51, 0xff342a21);
+        g.fill(c.x + 5, c.y + 49, c.x + 5 + (c.w - 10) * learned / all, c.y + 51, GOLD);
+    }
+
+    private String fit(String text, int w) { return font.width(text) <= w ? text : font.plainSubstrByWidth(text, w - font.width("...")) + "..."; }
 
     static String keyName(int i) {
         String k = ProgressClient.CAST[i].getTranslatedKeyMessage().getString();
@@ -174,7 +221,7 @@ final class TreeScreen extends Screen {
         }
         if (owned.contains(n.id())) out.add(Component.literal(a != null ? "Learned  •  put it on a key in Skills" : "Learned").withColor(GOLD));
         else {
-            out.add(Component.literal("Cost: " + n.cost() + " soul points").withColor(free >= n.cost() ? GREEN : 0xffd47f7f));
+            out.add(Component.literal("Cost: " + n.cost() + (n.cost() == 1 ? " soul point" : " soul points")).withColor(free >= n.cost() ? GREEN : 0xffd47f7f));
             var missing = new ArrayList<String>();
             for (String r : n.requires()) if (!owned.contains(r) && TreeData.NODES.containsKey(r)) missing.add(TreeData.NODES.get(r).name());
             if (!missing.isEmpty()) out.add(Component.literal("Needs: " + String.join(", ", missing)).withColor(0xffd47f7f));
@@ -184,33 +231,36 @@ final class TreeScreen extends Screen {
     }
 
     @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
-        double x = event.x(), y = event.y();
-        pressX = x; pressY = y; dragging = false;
         if (event.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(event, doubleClick);
-        for (var n : TreeData.NODES.values()) {
-            int nx = nx(n), ny = ny(n);
-            if (!visible(ny) || x < nx || x >= nx + NODE || y < ny || y >= ny + NODE) continue;
-            if (!ProgressClient.state.nodes().contains(n.id())) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.BUY, n.id(), 0));
+        double x = event.x(), y = event.y();
+        for (var t : tabs(font, width).entrySet()) if (t.getValue().has(x, y)) { branch = t.getKey(); scroll = 0; return true; }
+        int top = top(font, width);
+        if (y < top || y >= bottom()) return true;
+        var cards = CARDS.get(branch);
+        for (int i = 0; i < cards.size(); i++) if (card(i, top - scroll, width).has(x, y)) {
+            var next = cards.get(i).next(ProgressClient.state.nodes());
+            if (next != null) ClientPacketDistributor.sendToServer(new ProgressAction(ProgressAction.BUY, next.id(), 0));
             return true;
         }
         return true;
     }
 
-    @Override public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent e, double dx, double dy) {
-        if (Math.abs(e.x() - pressX) + Math.abs(e.y() - pressY) > 3) dragging = true;
-        if (dragging) {
-            panX = (int) Math.max(0, Math.min(maxPanX(), panX - dx));
-            scroll = (int) Math.max(0, Math.min(maxScroll(), scroll - dy));
-            hovered = null;
+    /** Launch-test helper: the middle of the card holding a perk on the first tab, before scrolling, for a panel w wide. */
+    static int[] centre(String id, int w) {
+        var cards = CARDS.values().iterator().next();
+        for (int i = 0; i < cards.size(); i++) if (cards.get(i).ranks().stream().anyMatch(n -> n.id().equals(id))) {
+            var c = card(i, top(Minecraft.getInstance().font, w), w);
+            return new int[]{c.x + c.w / 2, c.y + c.h / 2};
         }
-        return true;
+        throw new IllegalArgumentException(id + " is not on the first tab");
     }
 
-    @Override public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent e) { dragging = false; return true; }
-
-    /** Launch-test helper: where a node is drawn at the default view, for a panel of w x h. */
-    static int[] centre(String id, int w, int h) {
-        var n = TreeData.NODES.get(id);
-        return new int[]{30 + n.x() * (NODE + 8) + 4 + NODE / 2, 44 + n.y() * (NODE + 8) + 4 + NODE / 2};
+    static String check() {
+        int perks = 0;
+        for (var list : CARDS.values()) for (var card : list) for (int i = 0; i < card.ranks().size(); i++) {
+            perks++;
+            if (i > 0 && !card.ranks().get(i).requires().contains(card.ranks().get(i - 1).id())) return "FAILED: " + card.ranks().get(i).id() + " does not follow the rank before it";
+        }
+        return perks == TreeData.NODES.size() ? "OK" : "FAILED: " + perks + " of " + TreeData.NODES.size() + " perks shown";
     }
 }
