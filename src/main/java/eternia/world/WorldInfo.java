@@ -40,7 +40,7 @@ public final class WorldInfo {
         var biome = mc.level.getBiome(pos).value();
         float t = biome.getBaseTemperature() - Math.max(0, pos.getY() - 80) * .00125f + SeasonClock.clientOffset;
         String feel = t < -.4 ? "Bitter cold" : t < Seasons.FREEZE ? "Freezing: snow settles and water ices over" : t < .5 ? "Cool" : t < 1.0 ? "Mild" : t < 1.5 ? "Warm" : "Hot";
-        return feel + " here.";
+        return "Approx. " + Math.round((t - Seasons.FREEZE) * 25) + "°C · " + feel + " here.";
     }
 
     public static String influence() { return SeasonClock.clientInfluence; }

@@ -41,6 +41,8 @@ public final class Wildlife {
     public static void register() {
         NeoForge.EVENT_BUS.addListener(Wildlife::position);
         NeoForge.EVENT_BUS.addListener(Wildlife::born);
+        NeoForge.EVENT_BUS.addListener(LocalHeat::shade);
+        NeoForge.EVENT_BUS.addListener(LocalHeat::warnMiner);
     }
 
     static boolean natural(EntitySpawnReason r) { return r == EntitySpawnReason.NATURAL || r == EntitySpawnReason.CHUNK_GENERATION; }
