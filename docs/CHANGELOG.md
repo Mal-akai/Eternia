@@ -1,3 +1,11 @@
+# Smithing, Mythril and fallen stars — 27 Dec 2026
+
+Author: Aristotle. First playable pass for GOD/Noxys. See docs/SMITHING.md for controls, provisional balance, limitations and multiplayer checks.
+
+- Forging package and models: four-stage smithing at the existing table, saved work, mixed metals, component effects, quality, smith rank and maker signature. Enchanting includes Pure Mythril when previewing and writing eligible inscriptions.
+- Starfall, resource data and generators: rename Mythril and Star Metal with stable IDs, remove both Star Metal recipes and the Epic satchel source, introduce mineable meteorites with Mana exposure.
+- Build adds SmithTest. Locally tested 1,050 projects including invalid actions, replay, quality and bounded input. Full mod and visual checks need CI and an in-game playtest.
+
 # Nth Metal correction — 27 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.

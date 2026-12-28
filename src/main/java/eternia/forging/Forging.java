@@ -26,6 +26,8 @@ public final class Forging {
     public static final DeferredItem<Item> HIIHIIROKANE_BLADE=ITEMS.registerSimpleItem("hihiirokane_blade",
         ()->new Item.Properties().sword(ToolMaterial.NETHERITE,5.0f,-2.4f).fireResistant());
     public static void register(IEventBus bus){
+        Smithy.register(bus);
+        Starfall.register(bus);
         TABS.register("forging",()->CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.eternia.forging"))
             .icon(()->new ItemStack(HIIHIIROKANE_BLADE.get()))

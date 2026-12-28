@@ -56,6 +56,11 @@ public final class Enchanting {
         if(ink<info.ink)return 0;
         return ink>=5&&max>1?info.past?max+ink-4:max:Math.min(ink+1,max);
     }
+    // Amplification belongs to the finished item. Never bypass ink requirements or amplify binary effects.
+    static int writeLevel(ItemStack item,Holder<Enchantment> h,int ink){
+        int base=level(h,ink);
+        return base==0||h.value().getMaxLevel()==1?base:base+Math.clamp(tag(item).getIntOr("runicBoost",0),0,2);
+    }
     static List<String> about(int ink){
         var out=new ArrayList<String>();
         String[] roman={"I","II","III","IV","V"};
@@ -82,15 +87,15 @@ public final class Enchanting {
             for(var h:all){
                 if(!book&&!item.is(Items.ENCHANTED_BOOK)&&!item.supportsEnchantment(h))continue;
                 int have=now.getLevel(h),better=0;
-                while(better<Ink.ALL.size()&&level(h,better)<=have)better++;
+                while(better<Ink.ALL.size()&&writeLevel(item,h,better)<=have)better++;
                 if(better==Ink.ALL.size())continue; // nothing left to gain
-                int write=level(h,ink);boolean ready=write>have;
+                int write=writeLevel(item,h,ink);boolean ready=write>have;
                 Component locked=null;int order=0;
                 var clash=now.keySet().stream().filter(o->!o.equals(h)&&!Enchantment.areCompatible(h,o)).findFirst();
                 if(clash.isPresent()){locked=Component.literal("Clashes with ").append(clash.get().value().description());order=99;}
                 else if(!ready){locked=Component.literal("Needs ").append(Ink.label(better));order=better;}
                 var info=info(h);
-                var row=new Row(id(h),name(h,ready?write:level(h,better)),info.does,info.mark,COST,locked);
+                var row=new Row(id(h),name(h,ready?write:writeLevel(item,h,better)),info.does,info.mark,COST,locked);
                 if(locked==null)open.add(row);else closed.computeIfAbsent(order,k->new ArrayList<>()).add(row);
             }
             if(!book&&!item.is(Items.ENCHANTED_BOOK)&&!tag(item).contains("bladeSeal")
@@ -142,7 +147,7 @@ public final class Enchanting {
         else if(kind[0].equals("charge")){out=item.copy();Runes.bind(p,out,formula);}
         else{
             var h=p.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(net.minecraft.resources.ResourceKey.create(Registries.ENCHANTMENT,Identifier.parse(key))).orElseThrow();
-            level=level(h,ink);
+            level=writeLevel(item,h,ink);
             out=item.is(Items.BOOK)?new ItemStack(Items.ENCHANTED_BOOK):item.copy();
             out.enchant(h,level);
         }

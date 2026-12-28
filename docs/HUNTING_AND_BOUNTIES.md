@@ -43,24 +43,23 @@ Parts drop only when a player makes the kill. Looting can add one more. Each par
 
 | Gear (provisional name) | Made from | Where it sits |
 | --- | --- | --- |
-| Hunter's Hood, Vest, Leggings, Boots | hides, Magisteel, leather, plus Phase Silk (leggings) and Griffon Feathers (boots) | just above iron; each piece adds 2% speed |
-| Landshark Helm, Cuirass, Greaves, Sabatons | Bulette Plates, Ankheg Chitin, Orichalcum | between diamond and netherite |
-| Magisteel Sword | 2 Magisteel, Heartwood | 6.5 damage |
-| Orichalcum Sword | 2 Orichalcum, 2 Manticore Spines, Relic Hilt | 7.5 damage (the Adamantite Blade does 9) |
+| Hunter's Hood, Vest, Leggings, Boots | hides, Mythril, leather, plus Phase Silk (leggings) and Griffon Feathers (boots) | just above iron; each piece adds 2% speed |
+| Landshark Helm, Cuirass, Greaves, Sabatons | Bulette Plates, Ankheg Chitin, Star Metal | between diamond and netherite |
+| Mythril Sword | 2 Mythril, Heartwood | 6.5 damage |
+| Star Metal Sword | 2 Star Metal, 2 Manticore Spines, Relic Hilt | 7.5 damage (the Adamantite Blade does 9) |
 | Troll's-Blood Draught | Troll Blood, glistering melon, bottle | Regeneration for 45s |
 | Stoneward Tonic | Basilisk Eye, Living Stone, bottle | Resistance for 60s |
 | 8 arrows | Manticore Spine, stick, feather | |
 
 ## The metal chain
 
-The original recipes still work. Each metal now has a second recipe that takes hunting spoils:
+These metals also have hunting recipes. Star Metal comes from fallen stars.
 
 | Metal | Hunter's recipe | What the spoils replace |
 | --- | --- | --- |
-| Magisteel ×2 | 2 iron, 2 motes, 1 common crystal dust | most of the crystal dust |
-| Pure Magisteel | 2 Magisteel, gold, 2 Troll Blood or Ooze Jelly | the uncommon crystal dust |
-| Orichalcum | 2 copper, gold, Living Stone, any mote | the rare crystal dust |
-| Adamantite | 4 Pure Magisteel, 4 Orichalcum, 1 trophy | the netherite ingot |
+| Mythril ×2 | 2 iron, 2 motes, 1 common crystal dust | most of the crystal dust |
+| Pure Mythril | 2 Mythril, gold, 2 Troll Blood or Ooze Jelly | the uncommon crystal dust |
+| Adamantite | 4 Pure Mythril, 4 Star Metal, 1 trophy | the netherite ingot |
 
 A **trophy** is a Chimera Horn, Hydra Fang, Behir Scale, Purple Worm Tooth or Roc Plume. Nth Metal is available in loot and cannot be crafted.
 

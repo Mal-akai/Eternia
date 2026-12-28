@@ -1,0 +1,203 @@
+package eternia.forging;
+
+import eternia.artisans.PlayerPoints;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.*;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import static eternia.forging.Smithing.*;
+
+/** One paid project per character. Reopening a table renews the ticket without rerolling the work. */
+public final class Smithy {
+    private Smithy(){}
+    static Identifier id(String path){return Identifier.fromNamespaceAndPath("eternia",path);}
+    record Input(int ticket,int step,int key,String plan) implements CustomPacketPayload {
+        static final Type<Input> TYPE=new Type<>(id("smith_input"));
+        public Type<Input> type(){return TYPE;}
+        static final StreamCodec<RegistryFriendlyByteBuf,Input> CODEC=StreamCodec.of(
+            (b,a)->{b.writeInt(a.ticket);b.writeInt(a.step);b.writeInt(a.key);b.writeUtf(a.plan,7);},
+            b->new Input(b.readInt(),b.readInt(),b.readInt(),b.readUtf(7)));
+    }
+    record View(int ticket,int seed,int level,String plan,String history,String last,String notice) implements CustomPacketPayload {
+        static final Type<View> TYPE=new Type<>(id("smith_view"));
+        public Type<View> type(){return TYPE;}
+        static final StreamCodec<RegistryFriendlyByteBuf,View> CODEC=StreamCodec.of(
+            (b,a)->{b.writeInt(a.ticket);b.writeInt(a.seed);b.writeInt(a.level);b.writeUtf(a.plan);
+                b.writeUtf(a.history);b.writeUtf(a.last);b.writeUtf(a.notice);},
+            b->new View(b.readInt(),b.readInt(),b.readInt(),b.readUtf(7),b.readUtf(MAX),b.readUtf(7),b.readUtf(256)));
+    }
+    static void register(IEventBus bus){
+        bus.addListener((RegisterPayloadHandlersEvent e)->{
+            var r=e.registrar("1");
+            r.playToClient(View.TYPE,View.CODEC,(v,c)->SmithScreen.receive(v));
+            r.playToServer(Input.TYPE,Input.CODEC,(a,c)->{if(c.player() instanceof ServerPlayer p)input(p,a);});
+        });
+        NeoForge.EVENT_BUS.addListener(Smithy::open);
+    }
+    private static void open(RightClickBlock e){
+        if(e.getHand()!=InteractionHand.MAIN_HAND||!e.getEntity().isShiftKeyDown()||!e.getItemStack().isEmpty()
+            ||!e.getLevel().getBlockState(e.getPos()).is(Blocks.SMITHING_TABLE))return;
+        e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
+        if(!(e.getEntity() instanceof ServerPlayer p)||p.isSpectator())return;
+        var j=PlayerPoints.journal(p);
+        j.putLong("smithPos",e.getPos().asLong());
+        j.putString("smithWorld",p.level().dimension().identifier().toString());
+        show(p,"");
+    }
+    private static void show(ServerPlayer p,String message){
+        var j=PlayerPoints.journal(p);
+        int ticket=p.getRandom().nextInt();
+        j.putInt("smithTicket",ticket);
+        PlayerPoints.save(p);
+        PacketDistributor.sendToPlayer(p,new View(ticket,j.getIntOr("smithSeed",0),Math.min(5,j.getIntOr("smithXP",0)/5),
+            j.getStringOr("smithPlan",""),j.getStringOr("smithLog",""),j.getStringOr("smithLast","0000000"),message));
+    }
+    static Item metal(Metal m){
+        return switch(m){
+            case IRON->Items.IRON_INGOT;case COPPER->Items.COPPER_INGOT;case GOLD->Items.GOLD_INGOT;
+            case MYTHRIL->Forging.MAGISTEEL.get();case PURE->Forging.PURE.get();
+            case STAR->Forging.ORICHALCUM.get();case ADAMANT->Forging.ADAMANTITE.get();
+        };
+    }
+    static Map<Item,Integer> bill(Plan plan){
+        Map<Item,Integer> cost=new LinkedHashMap<>();
+        for(Metal m:plan.mix())cost.merge(metal(m),1,Integer::sum);
+        cost.merge(metal(plan.support()),1,Integer::sum);
+        cost.put(switch(plan.grip()){
+            case 0->Items.OAK_PLANKS;case 1->Items.LEATHER;default->BuiltInRegistries.ITEM.getValue(id("heartwood"));
+        },1);
+        cost.put(Items.COAL,1);
+        return cost;
+    }
+    private static String pay(ServerPlayer p,Plan plan){
+        if(p.isCreative())return "";
+        var cost=bill(plan);
+        var inventory=p.getInventory();
+        for(int i=0;i<36;i++){
+            var stack=inventory.getItem(i);
+            if(!stack.isEmpty())cost.computeIfPresent(stack.getItem(),(item,n)->n-stack.getCount());
+        }
+        for(var entry:cost.entrySet())if(entry.getValue()>0)
+            return "Missing "+entry.getValue()+" x "+new ItemStack(entry.getKey()).getHoverName().getString();
+        cost=bill(plan);
+        for(int i=0;i<36;i++){
+            var stack=inventory.getItem(i);
+            Item item=stack.getItem();
+            int n=Math.min(cost.getOrDefault(item,0),stack.getCount());
+            if(n>0){stack.shrink(n);cost.put(item,cost.get(item)-n);}
+        }
+        inventory.setChanged();
+        return "";
+    }
+    private static void input(ServerPlayer p,Input a){
+        var j=PlayerPoints.journal(p);
+        if(!p.isAlive()||p.isSpectator()||!j.contains("smithTicket")||a.ticket!=j.getIntOr("smithTicket",0)
+            ||!p.level().dimension().identifier().toString().equals(j.getStringOr("smithWorld","")))return;
+        var pos=BlockPos.of(j.getLongOr("smithPos",0L));
+        if(p.distanceToSqr(Vec3.atCenterOf(pos))>36||!p.level().isLoaded(pos)||!p.level().getBlockState(pos).is(Blocks.SMITHING_TABLE))return;
+        String code=j.getStringOr("smithPlan","");
+        if(code.isEmpty()){
+            Plan plan=Plan.parse(a.plan);
+            if(a.step!=-1||plan==null)return;
+            String missing=pay(p,plan);
+            if(!missing.isEmpty()){show(p,missing);return;}
+            j.putString("smithPlan",a.plan);j.putString("smithLast",a.plan);j.putString("smithLog","");
+            j.putInt("smithSeed",p.getRandom().nextInt());
+            show(p,"");return;
+        }
+        String history=j.getStringOr("smithLog","");
+        if(a.step!=history.length())return;
+        Plan plan=Plan.parse(code);
+        if(plan==null)return;
+        Work w=Work.replay(plan,j.getIntOr("smithSeed",0),Math.min(5,j.getIntOr("smithXP",0)/5),history);
+        if(w==null)return;
+        int stage=w.stage;
+        if(stage==4){
+            if(a.key!=16)return;
+            if(p.getInventory().getFreeSlot()<0){show(p,"Clear an inventory slot to collect.");return;}
+            var out=product(p,w);
+            j.remove("smithPlan");j.remove("smithLog");j.remove("smithSeed");j.remove("smithTicket");
+            if(!p.isCreative()&&w.quality()>=60)j.putInt("smithXP",Math.min(25,j.getIntOr("smithXP",0)+1));
+            PlayerPoints.save(p);
+            eternia.rewards.Rewards.give(p,out);
+            p.level().playSound(null,pos,SoundEvents.PLAYER_LEVELUP,SoundSource.BLOCKS,.5f,1.25f);
+            p.sendSystemMessage(Component.literal("Forged "+out.getHoverName().getString()+" • "+w.quality()+"%"));
+            return;
+        }
+        if(!w.act(a.key))return;
+        j.putString("smithLog",w.log);
+        PlayerPoints.save(p);
+        long now=p.level().getGameTime();
+        if(now-j.getLongOr("smithSound",-10L)>=3){
+            j.putLong("smithSound",now);
+            var sound=switch(stage){case 1->SoundEvents.ANVIL_USE;case 2->SoundEvents.FIRE_EXTINGUISH;
+                case 3->SoundEvents.GRINDSTONE_USE;default->SoundEvents.LAVA_EXTINGUISH;};
+            p.level().playSound(null,pos,sound,SoundSource.BLOCKS,.28f,1+plan.tier()*.1f);
+        }
+    }
+    static ItemStack product(ServerPlayer p,Work w){
+        Plan plan=w.plan;
+        int q=w.quality(),tool=plan.tool();
+        boolean high=plan.hardness()>=28;
+        var stack=new ItemStack(switch(tool){
+            case 0->high?Items.DIAMOND_SWORD:Items.IRON_SWORD;
+            case 1->high?Items.DIAMOND_PICKAXE:Items.IRON_PICKAXE;
+            default->high?Items.DIAMOND_AXE:Items.IRON_AXE;
+        });
+        stack.set(DataComponents.MAX_DAMAGE,plan.life(q));
+        var add=AttributeModifier.Operation.ADD_VALUE;
+        var hand=EquipmentSlotGroup.MAINHAND;
+        var modifiers=stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,ItemAttributeModifiers.EMPTY)
+            .withModifierAdded(Attributes.ATTACK_DAMAGE,new AttributeModifier(id("forged_edge"),plan.damage(q),add),hand)
+            .withModifierAdded(Attributes.ATTACK_SPEED,new AttributeModifier(id("forged_grip"),plan.speed(),add),hand);
+        if(tool==0)modifiers=modifiers.withModifierAdded(Attributes.ARMOR,
+            new AttributeModifier(id("forged_guard"),plan.support().tough*.18,add),hand);
+        else modifiers=modifiers.withModifierAdded(Attributes.BLOCK_BREAK_SPEED,new AttributeModifier(id("forged_head"),
+            (plan.hardness()-20)*.015+(factor(q)-1)*.55,AttributeModifier.Operation.ADD_MULTIPLIED_BASE),hand);
+        stack.set(DataComponents.ATTRIBUTE_MODIFIERS,modifiers);
+        var tag=new CompoundTag();
+        tag.putString("smithPlan",plan.code());tag.putInt("quality",q);tag.putInt("runicBoost",plan.rune());
+        stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
+        stack.set(DataComponents.CUSTOM_NAME,Component.literal(plan.alloy()+" "+TOOLS[tool]).withColor(plan.a().color));
+        var lore=new ArrayList<Component>();
+        lore.add(Component.literal(RARITY[plan.tier()]+" • "+grade(q)+" "+q+"%").withColor(0xeec579));
+        lore.add(Component.literal(plan.composition()));
+        lore.add(Component.literal((tool==0?"Guard: ":"Binding: ")+plan.support().label+" • "+GRIPS[plan.grip()]+" grip"));
+        if(plan.rune()>0)lore.add(Component.literal("Runic amplification +"+plan.rune()).withColor(0x94f2ef));
+        lore.add(Component.literal("Forged by "+p.getName().getString()));
+        stack.set(DataComponents.LORE,new ItemLore(lore));
+        stack.set(DataComponents.ITEM_MODEL,id("forged_"+TOOLS[tool].toLowerCase(Locale.ROOT)));
+        int head=0;
+        for(int shift:new int[]{0,8,16}){
+            int channel=0;
+            for(Metal m:plan.mix())channel+=(m.color>>shift)&255;
+            head|=(channel/4)<<shift;
+        }
+        stack.set(DataComponents.CUSTOM_MODEL_DATA,new CustomModelData(List.of(),List.of(),List.of(),
+            List.of(head,plan.support().color,new int[]{0x95633c,0x673f36,0x497d66}[plan.grip()])));
+        return stack;
+    }
+}

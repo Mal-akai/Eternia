@@ -2,18 +2,19 @@
 This is a playable-import candidate, not the complete prior mods. All numbers are prototype balance; nothing here declares new lore or final weapon abilities.
 
 ## Forging
+See [Smithing](SMITHING.md) for the interactive table and meteorites.
 Open the Eternia or Eternia Forging creative tabs. Make the items at a crafting table, or test all eight with normal creative item search. Nth Metal ingots are found in loot, not craftable. Both blades have real vanilla-style melee properties; they are not unique authority relics. Crystal dust makes the existing crystal mining/cutting cycle useful in forging.
 
 Each recipe unlocks in the recipe book upon acquiring one of its Eternia materials. In an operator playtest, /recipe give @s eternia:forging/adamantite_blade will reveal the recipe. Recipes are data-driven and all result IDs reference native registered items.
 
 | Item | Ingredients |
 |---|---|
-| Magisteel | iron and common crystal dust |
-| Pure Magisteel | Magisteel, gold and uncommon dust |
-| Orichalcum | copper, gold and rare dust |
-| Adamantite | Pure Magisteel, Orichalcum and netherite |
+| Mythril | iron and common crystal dust |
+| Pure Mythril | Mythril, gold and uncommon dust |
+| Star Metal | mine a fallen star with an iron pick or better |
+| Adamantite | Pure Mythril, Star Metal and netherite |
 | Nth Metal | Mythic satchel loot (no crafting recipe); evolving and dismantling equipment is future work |
-| Relic Hilt | Pure Magisteel, stick and leather |
+| Relic Hilt | Pure Mythril, stick and leather |
 | Adamantite Blade | two Adamantite and Relic Hilt |
 | Nth Metal Blade | Nth Metal, Adamantite and Relic Hilt |
 
