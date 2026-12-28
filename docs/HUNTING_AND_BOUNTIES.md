@@ -62,7 +62,7 @@ The original recipes still work. Each metal now has a second recipe that takes h
 | Orichalcum | 2 copper, gold, Living Stone, any mote | the rare crystal dust |
 | Adamantite | 4 Pure Magisteel, 4 Orichalcum, 1 trophy | the netherite ingot |
 
-A **trophy** is a Chimera Horn, Hydra Fang, Behir Scale, Purple Worm Tooth or Roc Plume. Hihiirokane is unchanged.
+A **trophy** is a Chimera Horn, Hydra Fang, Behir Scale, Purple Worm Tooth or Roc Plume. Nth Metal is available in loot and cannot be crafted.
 
 ## Bounty board
 

@@ -1,3 +1,12 @@
+# Nth Metal correction — 27 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Rename the existing metal and blade to Nth Metal in player-facing English names and update the forging guide. Keep the registered legacy IDs so enchanted weapons, saved items, recipes using the metal, and loot continue to work.
+- Remove the ingot crafting recipe and its recipe unlock advancement. Existing mythic satchel loot is unchanged. Ordinary materials cannot be crafted into fragments of the Garden.
+- Item evolution and dismantling are not yet implemented by this change and remain a separate task.
+- Static checks: all resource JSON parses; no remaining recipe outputs the ingot; existing blade recipe and loot still reference the same ID. Full client/server build requires CI.
+
 # Dragons grow to their full health
 
 Author: Claude. Asked for by GOD/Noxys (25 Dec 2026): maxed out dragons should be insanely difficult to kill.

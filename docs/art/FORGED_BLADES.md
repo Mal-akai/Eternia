@@ -5,7 +5,7 @@ Noxys asked to focus art efforts on actual models and textures rather than redes
 ![Offline preview of the two held blade models](forged_blades_preview.png)
 
 - Adamantite: violet-grey alloy, cool polished edge, dark center spine, restrained gilded guard and gemstone.
-- Hihiirokane: broader sun-gold blade, warm amber core, gold guard. Colours match the existing inventory sprite.
+- Nth Metal: broader sun-gold blade, warm amber core, gold guard. Colours match the existing inventory sprite.
 - Both retain their existing 32x32 GUI item model and icon texture byte for byte; only display context routing selects the new geometry in first-person, third-person, dropped and fixed contexts.
 - No special engraved ability, lore, recipe or damage changes. These are regular forged blades, not completed Sacred Relics.
 
