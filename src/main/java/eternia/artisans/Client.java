@@ -240,7 +240,7 @@ final class Client extends Screen {
         {"Put your item and ink","in an enchanting table.","Pick a line, then","trace the pattern.","","\u00a7lBetter ink writes","\u00a7lstronger enchants.","Ink sac + glass bottle,","then crystal dust."},
         {"Right-click a blank","dungeon key to awaken.","Right-click again to","open a portal. The","key is consumed.","Right-click a God Coin","to toss it; read chat.","/glory flipstats","counts both faces."},
         {"Creative: find Eternia","in the inventory tabs.","Cheats/operator only:","/eternia admin points","@s 500","grants 10 test ranks.","/eternia admin workers","@s 500 (Monarch only).","Use /eternia status."},
-        {"Crystal dust upgrades","iron into Magisteel.","Refine more metals","into Adamantite, then","Hihiirokane. Craft a","Relic Hilt for blades.","Find the recipes in","Eternia Forging.","Blade powers are WIP."},
+        {"Crystal dust upgrades","iron into Magisteel.","Refine more metals","into Adamantite. Find","rare Nth Metal in loot.","Craft a Relic Hilt","for blades. See","Eternia Forging.","Blade powers are WIP."},
         {"Crouch + right-click","another player empty-","handed. They must","return the offer.","Or /dap <player>.","A clean dap restores","stamina; rare resonance","gives a bigger boost.","/dap profile"}
     };
     void manual(GuiGraphicsExtractor g,int x,int y){
