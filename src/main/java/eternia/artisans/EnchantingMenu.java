@@ -52,7 +52,7 @@ final class EnchantingMenu extends AbstractContainerMenu {
         broadcastChanges();
     }
     @Override public void removed(Player player){super.removed(player);access.execute((level,pos)->clearContainer(player,held));}
-    @Override public boolean stillValid(Player player){return stillValid(access,player,Blocks.ENCHANTING_TABLE);}
+    @Override public boolean stillValid(Player player){return stillValid(access,player,Blocks.ENCHANTING_TABLE)||stillValid(access,player,eternia.forging.Stations.engraver());}
     @Override public ItemStack quickMoveStack(Player player,int index){
         var slot=slots.get(index);
         if(!slot.hasItem())return ItemStack.EMPTY;

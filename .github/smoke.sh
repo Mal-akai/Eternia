@@ -24,6 +24,7 @@ grep -q "Eternia smoke: daily OK" smoke-server.log || fail "daily satchel: $(gre
 grep -q "Eternia smoke: loot OK" smoke-server.log || fail "loot tables: $(grep -o "loot FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Done (" smoke-server.log || fail "server did not finish starting" smoke-server.log
 grep -q "Eternia smoke: hunts OK" smoke-server.log || fail "monster parts, recipes or bounties failed: $(grep -o "hunts FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: workshop OK" smoke-server.log || fail "smithing and automation" smoke-server.log
 grep -q "Eternia smoke: dragon builds OK" smoke-server.log || fail "dragon builds: $(grep -o "dragon builds FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: wild dragons and lairs OK" smoke-server.log || fail "wild dragons and lairs: $(grep -o "wild dragons and lairs FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: mythical beasts OK" smoke-server.log || fail "mythical beasts: $(grep -o "mythical beasts FAILED.*" smoke-server.log | head -1)" smoke-server.log

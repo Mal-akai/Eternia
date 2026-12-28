@@ -48,6 +48,7 @@ public final class Smoke {
         run(e.getServer(), "summon eternia_dragonkind:inferno_dragon ~-12 ~2 ~-12");
         run(e.getServer(), "save-all flush");
         LOG.info("Eternia smoke: {}", eternia.hunt.HuntTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.forging.WorkshopTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.dragonkind.BodyTest.test(e.getServer().overworld()));
         run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16");   // the lair test below needs these chunks awake
         LOG.info("Eternia smoke: {}", eternia.mythical.MythicalTest.test(e.getServer().overworld()));

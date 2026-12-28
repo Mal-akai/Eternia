@@ -165,7 +165,8 @@ public final class Enchanting {
     }
     /** Every enchanting table opens Eternia's screen. Items with a use of their own there keep it. */
     static void table(RightClickBlock e){
-        if(!e.getLevel().getBlockState(e.getPos()).is(Blocks.ENCHANTING_TABLE))return;
+        if(!e.getLevel().getBlockState(e.getPos()).is(Blocks.ENCHANTING_TABLE)
+            &&!e.getLevel().getBlockState(e.getPos()).is(eternia.forging.Stations.engraver()))return;
         if(e.getItemStack().getItem() instanceof com.eternia.dungeons.DungeonKeyFragmentItem||e.getEntity().isSecondaryUseActive()&&!e.getItemStack().isEmpty())return;
         e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
         if(e.getHand()!=InteractionHand.MAIN_HAND||!(e.getEntity() instanceof ServerPlayer p)||p.isSpectator()||!p.isAlive())return;

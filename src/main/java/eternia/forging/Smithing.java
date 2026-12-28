@@ -18,7 +18,7 @@ public final class Smithing {
         }
     }
     static final Metal[] METALS=Metal.values();
-    static final String[] TOOLS={"Sword","Pickaxe","Axe"};
+    static final String[] TOOLS={"Sword","Pickaxe","Axe","Helmet","Chestplate","Leggings","Boots"};
     static final String[] GRIPS={"Oak","Leather","Heartwood"};
     static final String[] RARITY={"Common","Uncommon","Rare","Epic","Legendary"};
     static final String[] STAGES={"Crucible","Anvil","Quench","Grindstone","Finished"};
@@ -33,6 +33,29 @@ public final class Smithing {
     // Four equal measures, with at most three distinct metals. The guard or binding costs one extra.
     record Plan(int tool,Metal a,Metal b,Metal c,Metal d,Metal support,int grip){
         Metal[] mix(){return new Metal[]{a,b,c,d};}
+        boolean armour(){return tool>=3;}
+        String supportName(){return armour()?"Reinforcement":tool==0?"Guard":"Binding";}
+        String gripName(){return armour()?"Lining":"Grip";}
+        String alloyKey(){
+            char[] m=code().substring(1,5).toCharArray();
+            Arrays.sort(m);
+            return new String(m);
+        }
+        int tint(){
+            int rgb=0;
+            for(int shift:new int[]{0,8,16}){
+                int channel=0;
+                for(Metal m:mix())channel+=(m.color>>shift)&255;
+                rgb|=(channel/4)<<shift;
+            }
+            return rgb;
+        }
+        double protection(int quality){
+            double slot=switch(tool){case 3->2;case 4->6;case 5->5;case 6->2;default->0;};
+            return Math.round(slot*(.6+hardness()*.02)*factor(quality)*10)/10.0;
+        }
+        double mobility(){return (24-weight())*.0015+(grip-1)*.008;}
+        boolean automatable(){return tier()<=2&&support.rank<=2;}
         int count(Metal m){return (int)Arrays.stream(mix()).filter(x->x==m).count();}
         int tier(){return Arrays.stream(mix()).mapToInt(m->m.rank).max().orElseThrow();}
         int hardness(){return Arrays.stream(mix()).mapToInt(m->m.hard).sum();}
@@ -58,7 +81,7 @@ public final class Smithing {
         }
         String code(){return ""+tool+a.ordinal()+b.ordinal()+c.ordinal()+d.ordinal()+support.ordinal()+grip;}
         static Plan parse(String s){
-            if(!s.matches("[0-2][0-6]{5}[0-2]"))return null;
+            if(!s.matches("[0-6]{6}[0-2]"))return null;
             var p=new Plan(s.charAt(0)-48,METALS[s.charAt(1)-48],METALS[s.charAt(2)-48],
                 METALS[s.charAt(3)-48],METALS[s.charAt(4)-48],METALS[s.charAt(5)-48],s.charAt(6)-48);
             return Arrays.stream(p.mix()).distinct().count()<=3?p:null;
@@ -76,7 +99,8 @@ public final class Smithing {
             band=13-2*p.tier()+level;
             Random random=new Random(seed);
             slag=2+p.tier()+random.nextInt(2);
-            int[][] designs={{6,6,5,5,4,3,1},{1,3,5,7,5,3,1},{3,4,5,6,6,6,5}};
+            int[][] designs={{6,6,5,5,4,3,1},{1,3,5,7,5,3,1},{3,4,5,6,6,6,5},
+                {3,5,6,7,6,5,3},{6,7,5,4,5,7,6},{7,6,5,2,5,6,7},{5,5,2,1,2,5,5}};
             for(int i=0;i<7;i++){
                 target[i]=designs[p.tool][i];
                 shape[i]=target[i]+1+random.nextInt(2+p.tier()/2);

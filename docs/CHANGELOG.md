@@ -1,3 +1,11 @@
+# Complete workshop loop — 28 Dec 2026
+
+Author: Aristotle. Extends PR #120 for GOD/Noxys.
+
+- Forging and Artisans: four modular armour slots, 11 craftable stations, transferable patterns, automatic smelting and forging, world-specific alloy naming, equipment growth and confirmed salvage. Added recipes, drops, models, station generator and instructions in docs/SMITHING.md.
+- SmithTest: 2,450 local projects passed. JSON and station references verified. Added launch checks for all workshop recipes, equipment output, full containers, payment and double redemption in WorkshopTest, Smoke and the smoke script.
+- Provisional balance: 60% automated quality, 10 projects for press access and 2,000 growth for Nth Metal. Armour uses material-tinted leather geometry.
+
 # Smithing, Mythril and fallen stars — 27 Dec 2026
 
 Author: Aristotle. First playable pass for GOD/Noxys. See docs/SMITHING.md for controls, provisional balance, limitations and multiplayer checks.

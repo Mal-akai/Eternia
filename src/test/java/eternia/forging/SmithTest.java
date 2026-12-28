@@ -13,8 +13,11 @@ public final class SmithTest {
         check(Plan.parse("0445540").rune()==2&&Plan.parse("0445500").rune()==1);
         check(Plan.parse("0445540").alloy().equals("Celestium"));
         check(Plan.parse("0444400").life(60)<Plan.parse("0333300").life(60));
+        check(Plan.parse("3353401").alloyKey().equals(Plan.parse("1534302").alloyKey()));
+        check(Plan.parse("3333300").automatable()&&!Plan.parse("3444400").automatable());
+        check(Plan.parse("4333301").protection(100)>Plan.parse("4333301").protection(60));
         int n=0;
-        for(int tool=0;tool<3;tool++)for(int metal=0;metal<7;metal++)for(int seed=-25;seed<25;seed++){
+        for(int tool=0;tool<TOOLS.length;tool++)for(int metal=0;metal<7;metal++)for(int seed=-25;seed<25;seed++){
             Plan p=Plan.parse(tool+String.valueOf(metal).repeat(4)+"00");
             Work w=new Work(p,seed,0);
             check(!w.act(-1)&&!w.act(3)&&!w.act(100));

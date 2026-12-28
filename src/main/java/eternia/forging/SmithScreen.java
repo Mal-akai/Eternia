@@ -36,7 +36,7 @@ public final class SmithScreen extends Screen {
             for(int i=0;i<3;i++)while(demo.shape[i]>demo.target[i]&&demo.act(i)){}
             log=demo.log;
         }
-        receive(new Smithy.View(0,312,2,code,log,design,""));
+        receive(new Smithy.View(0,312,2,code,log,design,"",false));
     }
     static void receive(Smithy.View view){Minecraft.getInstance().gui.setScreen(new SmithScreen(view));}
     private SmithScreen(Smithy.View v){
@@ -81,27 +81,27 @@ public final class SmithScreen extends Screen {
             case 1->anvil(g);
             case 2,3->finish(g);
         }
-        center(g,"Esc saves your work  •  "+RARITY[work.plan.tier()],201,MUTED);
+        center(g,view.split()?"Next station  •  "+Stations.next(work.stage+1):"Esc saves your work  •  "+RARITY[work.plan.tier()],201,MUTED);
     }
     private void design(GuiGraphicsExtractor g){
         int tool=recipe[0]-48;
         button(g,0,9,30,106,TOOLS[tool]+"  >");
         label(g,"Click to cycle each part",125,35,MUTED);
-        label(g,(tool==0?"Blade":"Head")+"  /  four equal ingot portions",10,56,WHITE);
+        label(g,(tool>=3?"Plate":tool==0?"Blade":"Head")+"  /  four equal ingot portions",10,56,WHITE);
         for(int i=0;i<4;i++){
             Metal m=METALS[recipe[i+1]-48];
             button(g,i+1,9+72*i,69,69,m.label);
             rect(g,9+72*i,87,69,3,0xff000000|m.color);
         }
-        label(g,tool==0?"Guard (1 ingot)":"Binding (1 ingot)",10,98,MUTED);
-        label(g,"Grip (1 piece)",155,98,MUTED);
+        label(g,tool>=3?"Reinforcement (1)":tool==0?"Guard (1 ingot)":"Binding (1 ingot)",10,98,MUTED);
+        label(g,tool>=3?"Lining (1 piece)":"Grip (1 piece)",155,98,MUTED);
         button(g,5,9,111,139,METALS[recipe[5]-48].label);
         button(g,6,154,111,139,GRIPS[recipe[6]-48]+(recipe[6]=='0'?" planks":""));
         Plan plan=Plan.parse(new String(recipe));
-        if(plan==null)center(g,"Use at most three metals in the head.",139,RED);
+        if(plan==null)center(g,"Use at most three metals in the mix.",139,RED);
         else{
             center(g,plan.alloy()+"  •  "+RARITY[plan.tier()]+"  •  Runic +"+plan.rune(),138,TEAL);
-            center(g,"Standard durability "+plan.life(60)+"  •  Fuel  1 coal",152,WHITE);
+            center(g,(plan.armour()?"Armour "+plan.protection(60)+"  •  ":"")+"Life "+plan.life(60)+"  •  1 coal",152,WHITE);
             button(g,7,50,175,202,waiting?"Heating…":"Spend materials & begin");
         }
         center(g,hint.isEmpty()?"Last design saved automatically":hint,201,hint.isEmpty()?MUTED:RED);
@@ -180,18 +180,18 @@ public final class SmithScreen extends Screen {
             int k=hit.key;
             if(work==null){
                 if(k<7){
-                    int n=k==0||k==6?3:METALS.length;
+                    int n=k==0?TOOLS.length:k==6?GRIPS.length:METALS.length;
                     recipe[k]=(char)(48+Math.floorMod(recipe[k]-48+(right?-1:1),n));hint="";
                 }else if(Plan.parse(new String(recipe))!=null){
                     waiting=true;
                     ClientPacketDistributor.sendToServer(new Smithy.Input(view.ticket(),-1,0,new String(recipe)));
                 }
             }else{
-                int step=work.log.length();
+                int step=work.log.length(),previous=work.stage;
                 if(work.stage==1&&k<7){strike=System.currentTimeMillis();spark=k;if(right)k+=7;}
                 if(k==16||work.act(k)){
                     ClientPacketDistributor.sendToServer(new Smithy.Input(view.ticket(),step,k,""));
-                    if(k==16)onClose();
+                    if(k==16||view.split()&&work.stage!=previous)onClose();
                 }
             }
             hits.clear();return true;
