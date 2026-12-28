@@ -10,7 +10,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import static eternia.forging.Smithing.*;
 
 /** Local prediction is visual only. Each click has a sequence number in the server's saved workpiece. */
-final class SmithScreen extends Screen {
+public final class SmithScreen extends Screen {
     private static final int W=302,H=216,INK=0xff15191f,GOLD=0xffedbe7d,WHITE=0xfffff1d6,
         TEAL=0xff84e7d2,MUTED=0xffbcb4a3,RED=0xffff9978;
     private final Smithy.View view;
@@ -24,6 +24,19 @@ final class SmithScreen extends Screen {
     private String hint;
     private record Hit(int x,int y,int w,int h,int key){
         boolean has(double a,double b){return a>=x&&b>=y&&a<x+w&&b<y+h;}
+    }
+    /** Smoke screenshots use an unpaid display-only fixture. No player inventory or journal edits. */
+    public static void preview(boolean hammer){
+        if(!eternia.dev.Smoke.ACTIVE)return;
+        String design="0335542", code=hammer?design:"", log="";
+        if(hammer){
+            Work demo=new Work(Plan.parse(design),312,2);
+            for(int i=0;i<32&&demo.slag>0;i++)demo.act(demo.hot()?2:demo.heat<demo.ideal?0:1);
+            demo.act(3);
+            for(int i=0;i<3;i++)while(demo.shape[i]>demo.target[i]&&demo.act(i)){}
+            log=demo.log;
+        }
+        receive(new Smithy.View(0,312,2,code,log,design,""));
     }
     static void receive(Smithy.View view){Minecraft.getInstance().gui.setScreen(new SmithScreen(view));}
     private SmithScreen(Smithy.View v){

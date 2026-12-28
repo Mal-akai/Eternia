@@ -158,6 +158,13 @@ public final class Smithy {
             p.level().playSound(null,pos,sound,SoundSource.BLOCKS,.28f,1+plan.tier()*.1f);
         }
     }
+    /** Real output fixture for the existing enchanting-table smoke test. Never given to the player. */
+    public static ItemStack testBlade(ServerPlayer p){
+        Plan plan=Plan.parse("0335542");
+        if(bill(plan).values().stream().mapToInt(Integer::intValue).sum()!=7||bill(plan).containsKey(Items.AIR))
+            throw new IllegalStateException("Invalid smithing ingredients");
+        return product(p,new Work(plan,3,0));
+    }
     static ItemStack product(ServerPlayer p,Work w){
         Plan plan=w.plan;
         int q=w.quality(),tool=plan.tool();

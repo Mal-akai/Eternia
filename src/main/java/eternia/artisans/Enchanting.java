@@ -214,6 +214,13 @@ public final class Enchanting {
                 if(got!=want||inks.getCount()!=(want>0?1:2)||spent!=(want>0?COST:0))bad.add(String.join(" ",c)+" got "+got+", "+inks.getCount()+" ink left, "+spent+" Mana spent");
             }
             PlayerPoints.fill(p);
+            var forged=eternia.forging.Smithy.testBlade(p);
+            var enhanced=attempt(p,forged,new ItemStack(Ink.ALL.get(6).get()),"minecraft:sharpness",true);
+            if(enhanced.getEnchantments().getLevel(reg.getOrThrow(Enchantments.SHARPNESS))!=9)
+                bad.add("Pure Mythril did not amplify Sharpness VII to IX");
+            if(writeLevel(forged,reg.getOrThrow(Enchantments.MENDING),6)!=1||writeLevel(forged,reg.getOrThrow(Enchantments.MENDING),0)!=0)
+                bad.add("Pure Mythril bypassed a single-level or ink restriction");
+            PlayerPoints.fill(p);
             var ink=new ItemStack(Ink.ALL.get(3).get(),4);var sword=new ItemStack(Items.DIAMOND_SWORD);
             if(attempt(p,sword,ink,"minecraft:sharpness",false).isEnchanted()||ink.getCount()!=4)bad.add("a wrong pattern wrote or cost ink");
             sword=attempt(p,sword,ink,"minecraft:sharpness",true);
