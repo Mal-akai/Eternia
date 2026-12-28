@@ -80,7 +80,11 @@ public final class HuntTest {
             if (found.isEmpty() || !found.get().id().equals(holder.id())) bad.add("recipe " + id.getPath() + " crafts " + found.map(f -> f.id().toString()).orElse("nothing"));
             else made.add(r.assemble(input).getItem());
         }
-        if (n != 18) bad.add(n + " of 18 recipes loaded");
+        if (n != 17) bad.add(n + " of 17 recipes loaded");
+        if (made.contains(eternia.forging.Forging.ORICHALCUM.get())) bad.add("Star Metal must only come from meteorites");
+        for (String path : List.of("forging/orichalcum_ingot", "hunting/orichalcum_from_living_stone"))
+            if (w.getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,Identifier.fromNamespaceAndPath("eternia",path))).isPresent())
+                bad.add("Star Metal recipe still loaded: " + path);
         for (Item i : Hunts.all()) if (!used.contains(i) && !made.contains(i)) bad.add(BuiltInRegistries.ITEM.getKey(i) + " is neither crafted nor used");
         return n + " recipes craft";
     }

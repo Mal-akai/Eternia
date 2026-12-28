@@ -1,1 +1,21 @@
-{"replace": false, "values": ["eternia_artisans:obsidian_grindstone", "eternia_artisans:dormant", "eternia_dungeons:ore_node", "eternia_dungeons:dungeon_ore_crystal"]}
+{
+  "replace": false,
+  "values": [
+    "eternia_artisans:obsidian_grindstone",
+    "eternia_artisans:dormant",
+    "eternia_dungeons:ore_node",
+    "eternia_dungeons:dungeon_ore_crystal",
+    "eternia:star_fragment",
+    "eternia:smeltery",
+    "eternia:alloy_crucible",
+    "eternia:casting_table",
+    "eternia:smith_forge",
+    "eternia:smith_anvil",
+    "eternia:quench_basin",
+    "eternia:finishing_wheel",
+    "eternia:assembly_table",
+    "eternia:engraving_table",
+    "eternia:dismantling_table",
+    "eternia:power_hammer"
+  ]
+}

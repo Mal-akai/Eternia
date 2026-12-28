@@ -304,7 +304,10 @@ public final class SmokeClient {
                 log(mc, "69-enchanting-done"); quickMove(mc, -2); quickMove(mc, -1); quickMove(mc, 2); quickMove(mc, 3);
             }
             case 139 -> log(mc, "70-enchanting-book");
-            case 140 -> { mc.gui.setScreen(null); op(mc, "gamemode spectator"); LOG.info("Eternia UI step done"); }
+            case 140 -> { mc.gui.setScreen(null); op(mc, "gamemode spectator"); }
+            case 141 -> { eternia.forging.SmithScreen.preview(false); log(mc, "71-smith-design"); }
+            case 142 -> { eternia.forging.SmithScreen.preview(true); log(mc, "72-smith-anvil"); }
+            case 143 -> { mc.gui.setScreen(null); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }

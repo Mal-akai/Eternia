@@ -26,12 +26,17 @@ public final class Forging {
     public static final DeferredItem<Item> HIIHIIROKANE_BLADE=ITEMS.registerSimpleItem("hihiirokane_blade",
         ()->new Item.Properties().sword(ToolMaterial.NETHERITE,5.0f,-2.4f).fireResistant());
     public static void register(IEventBus bus){
+        Smithy.register(bus);
+        Stations.register(bus);
+        Heritage.register();
+        Starfall.register(bus);
         TABS.register("forging",()->CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.eternia.forging"))
             .icon(()->new ItemStack(HIIHIIROKANE_BLADE.get()))
             .displayItems((params,out)->{
                 out.accept(MAGISTEEL.get());out.accept(PURE.get());out.accept(ORICHALCUM.get());
                 out.accept(ADAMANTITE.get());out.accept(HIIHIIROKANE.get());out.accept(HILT.get());
+                Stations.ITEMS_BY_ID.values().forEach(i->out.accept(i.get()));
                 out.accept(ADAMANTITE_BLADE.get());out.accept(HIIHIIROKANE_BLADE.get());
             }).build());
         ITEMS.register(bus);TABS.register(bus);

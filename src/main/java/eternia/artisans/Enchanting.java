@@ -56,6 +56,11 @@ public final class Enchanting {
         if(ink<info.ink)return 0;
         return ink>=5&&max>1?info.past?max+ink-4:max:Math.min(ink+1,max);
     }
+    // Amplification belongs to the finished item. Never bypass ink requirements or amplify binary effects.
+    static int writeLevel(ItemStack item,Holder<Enchantment> h,int ink){
+        int base=level(h,ink);
+        return base==0||h.value().getMaxLevel()==1?base:base+Math.clamp(tag(item).getIntOr("runicBoost",0),0,2);
+    }
     static List<String> about(int ink){
         var out=new ArrayList<String>();
         String[] roman={"I","II","III","IV","V"};
@@ -82,15 +87,15 @@ public final class Enchanting {
             for(var h:all){
                 if(!book&&!item.is(Items.ENCHANTED_BOOK)&&!item.supportsEnchantment(h))continue;
                 int have=now.getLevel(h),better=0;
-                while(better<Ink.ALL.size()&&level(h,better)<=have)better++;
+                while(better<Ink.ALL.size()&&writeLevel(item,h,better)<=have)better++;
                 if(better==Ink.ALL.size())continue; // nothing left to gain
-                int write=level(h,ink);boolean ready=write>have;
+                int write=writeLevel(item,h,ink);boolean ready=write>have;
                 Component locked=null;int order=0;
                 var clash=now.keySet().stream().filter(o->!o.equals(h)&&!Enchantment.areCompatible(h,o)).findFirst();
                 if(clash.isPresent()){locked=Component.literal("Clashes with ").append(clash.get().value().description());order=99;}
                 else if(!ready){locked=Component.literal("Needs ").append(Ink.label(better));order=better;}
                 var info=info(h);
-                var row=new Row(id(h),name(h,ready?write:level(h,better)),info.does,info.mark,COST,locked);
+                var row=new Row(id(h),name(h,ready?write:writeLevel(item,h,better)),info.does,info.mark,COST,locked);
                 if(locked==null)open.add(row);else closed.computeIfAbsent(order,k->new ArrayList<>()).add(row);
             }
             if(!book&&!item.is(Items.ENCHANTED_BOOK)&&!tag(item).contains("bladeSeal")
@@ -142,7 +147,7 @@ public final class Enchanting {
         else if(kind[0].equals("charge")){out=item.copy();Runes.bind(p,out,formula);}
         else{
             var h=p.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(net.minecraft.resources.ResourceKey.create(Registries.ENCHANTMENT,Identifier.parse(key))).orElseThrow();
-            level=level(h,ink);
+            level=writeLevel(item,h,ink);
             out=item.is(Items.BOOK)?new ItemStack(Items.ENCHANTED_BOOK):item.copy();
             out.enchant(h,level);
         }
@@ -160,7 +165,8 @@ public final class Enchanting {
     }
     /** Every enchanting table opens Eternia's screen. Items with a use of their own there keep it. */
     static void table(RightClickBlock e){
-        if(!e.getLevel().getBlockState(e.getPos()).is(Blocks.ENCHANTING_TABLE))return;
+        if(!e.getLevel().getBlockState(e.getPos()).is(Blocks.ENCHANTING_TABLE)
+            &&!e.getLevel().getBlockState(e.getPos()).is(eternia.forging.Stations.engraver()))return;
         if(e.getItemStack().getItem() instanceof com.eternia.dungeons.DungeonKeyFragmentItem||e.getEntity().isSecondaryUseActive()&&!e.getItemStack().isEmpty())return;
         e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
         if(e.getHand()!=InteractionHand.MAIN_HAND||!(e.getEntity() instanceof ServerPlayer p)||p.isSpectator()||!p.isAlive())return;
@@ -208,6 +214,13 @@ public final class Enchanting {
                 int spent=mana-Cultivation.mana(Meditation.journal(p));
                 if(got!=want||inks.getCount()!=(want>0?1:2)||spent!=(want>0?COST:0))bad.add(String.join(" ",c)+" got "+got+", "+inks.getCount()+" ink left, "+spent+" Mana spent");
             }
+            PlayerPoints.fill(p);
+            var forged=eternia.forging.Smithy.testBlade(p);
+            var enhanced=attempt(p,forged,new ItemStack(Ink.ALL.get(6).get()),"minecraft:sharpness",true);
+            if(enhanced.getEnchantments().getLevel(reg.getOrThrow(Enchantments.SHARPNESS))!=9)
+                bad.add("Pure Mythril did not amplify Sharpness VII to IX");
+            if(writeLevel(forged,reg.getOrThrow(Enchantments.MENDING),6)!=1||writeLevel(forged,reg.getOrThrow(Enchantments.MENDING),0)!=0)
+                bad.add("Pure Mythril bypassed a single-level or ink restriction");
             PlayerPoints.fill(p);
             var ink=new ItemStack(Ink.ALL.get(3).get(),4);var sword=new ItemStack(Items.DIAMOND_SWORD);
             if(attempt(p,sword,ink,"minecraft:sharpness",false).isEnchanted()||ink.getCount()!=4)bad.add("a wrong pattern wrote or cost ink");

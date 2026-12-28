@@ -137,8 +137,8 @@ for n, (sid, (title, slots, base, trim, fur)) in enumerate(SETS.items()):
     for layer, im in zip(("humanoid", "humanoid_leggings"), worn(base, trim, fur, 40 + n)):
         p = A / f"textures/entity/equipment/{layer}/{sid}.png"; p.parent.mkdir(parents=True, exist_ok=True); im.save(p)
     write(A / f"equipment/{sid}.json", {"layers": {k: [{"texture": f"eternia:{sid}"}] for k in ("humanoid", "humanoid_leggings")}})
-item("magisteel_sword", sword((132, 176, 214), (92, 104, 128), (122, 78, 42)), "Magisteel Sword", "handheld")
-item("orichalcum_sword", sword((236, 160, 74), (150, 84, 40), (74, 50, 66)), "Orichalcum Sword", "handheld")
+item("magisteel_sword", sword((132, 176, 214), (92, 104, 128), (122, 78, 42)), "Mythril Sword", "handheld")
+item("orichalcum_sword", sword((236, 160, 74), (150, 84, 40), (74, 50, 66)), "Star Metal Sword", "handheld")
 item("troll_draught", art("vial", (214, 74, 84), (138, 26, 44), 90), "Troll's-Blood Draught")
 item("stoneward_tonic", art("vial", (176, 186, 160), (92, 106, 84), 91), "Stoneward Tonic")
 
@@ -214,7 +214,6 @@ shapeless("stoneward_tonic", "eternia:basilisk_eye", "eternia:stoneward_tonic", 
 # The hunter's way up the metal chain: each metal has a second recipe that takes parts instead of its dearest input.
 shaped("magisteel_from_motes", "#eternia:motes", MAGI, [" I ", "EDE", " I "], count=2, I="minecraft:iron_ingot", E="#eternia:motes", D="eternia_artisans:common_mana_crystal_dust")
 shaped("pure_magisteel_quenched", "#eternia:quenching", PURE, [" Q ", "MGM", " Q "], Q="#eternia:quenching", M=MAGI, G="minecraft:gold_ingot")
-shaped("orichalcum_from_living_stone", "eternia:living_stone", ORI, [" S ", "CGC", " E "], S="eternia:living_stone", C="minecraft:copper_ingot", G="minecraft:gold_ingot", E="#eternia:motes")
 shaped("adamantite_from_trophies", "#eternia:apex_parts", ADA, ["POP", "OAO", "POP"], P=PURE, O=ORI, A="#eternia:apex_parts")
 shaped("bounty_board", "#minecraft:planks", "eternia:bounty_board", ["PPP", "PAP", "S S"], P="#minecraft:planks", A="minecraft:paper", S="minecraft:stick")
 

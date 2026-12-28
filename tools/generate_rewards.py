@@ -139,7 +139,7 @@ tables = {
                          it("minecraft:golden_apple", 3), it("minecraft:experience_bottle", 4, 3, 8), it("minecraft:emerald", 4, 2, 6)]),
              pool(1, gear('diamond', (12, 22)) + gear('iron', (20, 30))), pool(1, [it("eternia_dungeons:dungeon_key_uncommon", 1), none(3)]),
              pool(1, [ref("eternia:chests/skill_manual_basic", 1), none(3)]), pool(1, [it(FATE, 1, 1, 2), none(2)])],
-    'epic': [pool((3, 5), [it("minecraft:diamond", 5, 2, 5), it(dust("epic"), 5, 1, 3), it("eternia:orichalcum_ingot", 4, 1, 2),
+    'epic': [pool((3, 5), [it("minecraft:diamond", 5, 2, 5), it(dust("epic"), 5, 1, 3), it("eternia:pure_magisteel_ingot", 4, 1, 2),
                          it("minecraft:enchanted_golden_apple", 1), it("minecraft:totem_of_undying", 2), it("minecraft:experience_bottle", 4, 6, 12)]),
              pool((1, 2), gear('diamond', (25, 30))), pool(1, [it("eternia:adamantite_blade", 1), none(6)]),
              pool(1, [it("eternia_dungeons:dungeon_key_rare", 1), none(3)]), pool(1, [ref("eternia:chests/skill_manual_advanced", 1), none(2)]),

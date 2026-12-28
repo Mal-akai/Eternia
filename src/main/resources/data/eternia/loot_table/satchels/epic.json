@@ -40,7 +40,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "eternia:orichalcum_ingot",
+          "name": "eternia:pure_magisteel_ingot",
           "weight": 4,
           "modifier": [
             {

@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" A ","ICI","P P"],"key":{"A":"minecraft:redstone_block","C":"minecraft:piston","I":"minecraft:iron_ingot","P":"#minecraft:planks"},"result":{"id":"eternia:power_hammer","count":1}}

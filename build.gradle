@@ -46,6 +46,7 @@ sourceSets.test.java {
     include 'eternia/dragonkind/**'
     include 'eternia/mythic/**'
     include 'eternia/progress/**'
+    include 'eternia/forging/**'
     include 'com/eternia/glory/shop/**'
 }
 tasks.register('taoTest', JavaExec) {
@@ -105,3 +106,10 @@ tasks.named('test') { failOnNoDiscoveredTests = false }
 
 // Show every compile error, not just the first 100 (helps large ports).
 tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs', '5000'] }
+
+tasks.register('smithTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'eternia.forging.SmithTest'
+}
+tasks.named('check') { dependsOn 'smithTest' }
