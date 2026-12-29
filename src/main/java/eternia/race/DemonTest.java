@@ -192,6 +192,19 @@ public final class DemonTest {
         int essence = Demon.essence(p);
         NeoForge.EVENT_BUS.post(new LivingDeathEvent(o, l.damageSources().generic()));
         check(SoulDeal.gift(o) == null && Demon.essence(p) >= essence + SoulDeal.COLLECT, "the soul was not collected");
+        // A soul that comes due while the demon is away waits for it, once.
+        SoulDeal.sign(p, o, SoulDeal.Gift.MIGHT); PlayerPoints.journal(o).putString(SoulDeal.HOLDER, "nobody here");
+        NeoForge.EVENT_BUS.post(new LivingDeathEvent(o, l.damageSources().generic()));
+        var owed = SoulDeal.Owed.of(l.getServer());
+        check(owed.take("nobody here") >= SoulDeal.COLLECT && owed.take("nobody here") == 0, "a soul was lost while its demon was away");
+        owed.add(p.getStringUUID(), 700); essence = Demon.essence(p); SoulDeal.settle(p);
+        check(Demon.essence(p) == essence + 700 && owed.take(p.getStringUUID()) == 0, "what waited was not paid");
+        // The body leaves the game: nobody died, so the demon is not hurt.
+        var guest = Mock.join(l, "guest", p.getX(), p.getY(), p.getZ() + 3);
+        ready(p, Demon.ADJUDICATOR, DemonKind.PLAIN); Physiology.setGhost(p, true); Possession.enter(p, guest, false);
+        Mock.leave(guest); Possession.tick(p);
+        check(!Possession.busy(p) && p.getHealth() == p.getMaxHealth(), "hurt because the other player left");
+        Physiology.setGhost(p, false); ready(p, Demon.BARON, DemonKind.PLAIN);
         // Between worlds and back.
         check(act(p, "threshold") && p.level().dimension().equals(SpiritWorld.DIMENSION), "did not cross");
         check(act(p, "threshold") && p.level().dimension().equals(Level.OVERWORLD), "did not come back");

@@ -6,6 +6,18 @@ Author: Aristotle. Requested by GOD/Noxys following playtesting.
 - Existing holders retain their archived mastery journal. Their retired bindings clear on login. A lost birth gift can be replaced free through /gifts (high-rarity choices where compatible; otherwise normal compatible choices). Existing pocket storage can be recovered through /eternia_mythic recover in survival or adventure, with overflow retained.
 - Launch test checks the retired registry, cast/grant rejection and saved-character migration. The previous full Mythic mechanics test remains available for when the powers return.
 
+# Tried with two real players — 29 Dec 2026
+
+Author: Claude. GOD left the choices to Claude ("feel free to make decisions").
+
+Two game clients on one dedicated server went through possession, soul deals and the eight new Mythic and Transcendent abilities. They work between players; these four things did not:
+
+- **Possession:** the demon's weapon floated above the head of the player it was inside, and after milk the whole demon stood in front of the host's eyes. **Nothing of it shows now.**
+- **Possession:** when the host left the game, the demon was hurt as if its body had died. **Now it just steps out.**
+- **Soul deals:** a demon who was offline when the signer died got nothing, while the signer still lost their Tao. **The essence now waits** for the demon's next login.
+- **All in This Together** (Even Stevens): killing a weak foe with one huge blow shared half of that blow, so it could kill everyone in the chain. **It shares half of what the foe could lose** now, which is at most half its full health.
+- The launch test checks the last three. The worlds of V0.11.566 and V0.11.651 were opened again on V0.11.697 with nothing lost.
+
 # Old worlds, and bugs found on the way — 29 Dec 2026
 
 Author: Claude. GOD left the choices to Claude ("feel free to make decisions").
