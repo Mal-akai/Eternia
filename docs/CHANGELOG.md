@@ -21,6 +21,17 @@ Author: Claude. GOD put Claude in charge of the science and asked for it to be a
 - **For admins:** `/science grant` and `/science clear` teach and forget technologies.
 - The launch test checks leaking, both poles, the cube law, shielding, copper lines, 770 °C, that no Mana is made or lost, shaft power, wheels, steam, the pump, the lathe, wards and research.
 
+# Harder forging, stronger weapons, metals with powers — 29 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys: forging "feels really easy" and "the strength of the weapons is quite weak". The metals follow GOD/Noxys's notes. The numbers are Claude's and provisional.
+
+- **Forging is a game of timing.** The metal cools while you think, and hammer blows, quench dips and grinding only count in full while the marker is in the green. **Harder metals cool faster and have a smaller green**; smith rank widens it. Random clicking gave a perfect item before and gives about 25 to 35% now.
+- **Forged weapons hit much harder.** A standard blade: Iron 7.5, Mythril 13.5, Star Metal 18.5, Adamantite 24.5, Aetherium 28.5, Nth Metal 36.5 (diamond is 7). **A Perfect blade does half as much again**, and each growth stage adds 10%. Older forged gear catches up when it is held or worn.
+- **New metals:** Aetherium and Nth Metal can be forged, but only with an **Engraving Table within 5 blocks**.
+- **Mythril** strengthens magic and Mana. **Star Metal** mends under open sky and is strongest at night. **Aetherium** brings Tao back. **Nth Metal** never breaks, turns magic that hits you into Tao, and lets you **step through walls** (sneak and right-click).
+- **Fallen stars drop Stardust.** Two Stardust and one Mythril make Star Metal. Aetherium is now made from Nth Metal and Star Metal. The old half Star Metal, half Mythril blend is called **Starsilver**.
+- Growth depends on how hard the blow is, 1 to 6 per second, so weak-mob farms make Ascendant gear more slowly.
+
 # Tried with two real players — 29 Dec 2026
 
 Author: Claude. GOD left the choices to Claude ("feel free to make decisions").

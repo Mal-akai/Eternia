@@ -11,8 +11,10 @@ Each recipe unlocks in the recipe book upon acquiring one of its Eternia materia
 |---|---|
 | Mythril | iron and common crystal dust |
 | Pure Mythril | Mythril, gold and uncommon dust |
-| Star Metal | mine a fallen star with an iron pick or better |
+| Stardust | mine a fallen star with an iron pick or better |
+| Star Metal | 2 Stardust and 1 Mythril |
 | Adamantite | Pure Mythril, Star Metal and netherite |
+| Aetherium ×2 | 1 Nth Metal and 3 Star Metal |
 | Nth Metal | Mythic satchel loot (no crafting recipe); evolving and dismantling equipment is future work |
 | Relic Hilt | Pure Mythril, stick and leather |
 | Adamantite Blade | two Adamantite and Relic Hilt |

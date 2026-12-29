@@ -20,7 +20,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class Phasing {
     private Phasing() {}
     /** Bedrock, silver and lead, and blocks that players can never pass. */
-    static final TagKey<Block> STOPS = TagKey.create(Registries.BLOCK, Physiology.id("stops_spirits"));
+    public static final TagKey<Block> STOPS = TagKey.create(Registries.BLOCK, Physiology.id("stops_spirits"));
 
     public static boolean through(BlockState state, VoxelShape shape, BlockPos pos, CollisionContext context) {
         if (!(context instanceof EntityCollisionContext c) || !(c.getEntity() instanceof Player p)) return false;

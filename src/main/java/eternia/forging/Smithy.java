@@ -15,8 +15,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Unit;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -37,20 +39,20 @@ import static eternia.forging.Smithing.*;
 public final class Smithy {
     private Smithy(){}
     static Identifier id(String path){return Identifier.fromNamespaceAndPath("eternia",path);}
-    record Input(int ticket,int step,int key,String plan) implements CustomPacketPayload {
+    record Input(int ticket,int step,int waited,int key,String plan) implements CustomPacketPayload {
         static final Type<Input> TYPE=new Type<>(id("smith_input"));
         public Type<Input> type(){return TYPE;}
         static final StreamCodec<RegistryFriendlyByteBuf,Input> CODEC=StreamCodec.of(
-            (b,a)->{b.writeInt(a.ticket);b.writeInt(a.step);b.writeInt(a.key);b.writeUtf(a.plan,7);},
-            b->new Input(b.readInt(),b.readInt(),b.readInt(),b.readUtf(7)));
+            (b,a)->{b.writeInt(a.ticket);b.writeInt(a.step);b.writeInt(a.waited);b.writeInt(a.key);b.writeUtf(a.plan,7);},
+            b->new Input(b.readInt(),b.readInt(),b.readInt(),b.readInt(),b.readUtf(7)));
     }
-    record View(int ticket,int seed,int level,String plan,String history,String last,String notice,boolean split,CompoundTag names) implements CustomPacketPayload {
+    record View(int ticket,int seed,int level,String plan,String history,String last,String notice,boolean split,boolean enchanted,CompoundTag names) implements CustomPacketPayload {
         static final Type<View> TYPE=new Type<>(id("smith_view"));
         public Type<View> type(){return TYPE;}
         static final StreamCodec<RegistryFriendlyByteBuf,View> CODEC=StreamCodec.of(
             (b,a)->{b.writeInt(a.ticket);b.writeInt(a.seed);b.writeInt(a.level);b.writeUtf(a.plan);
-                b.writeUtf(a.history);b.writeUtf(a.last);b.writeUtf(a.notice);b.writeBoolean(a.split);b.writeNbt(a.names);},
-            b->new View(b.readInt(),b.readInt(),b.readInt(),b.readUtf(7),b.readUtf(MAX),b.readUtf(7),b.readUtf(256),b.readBoolean(),Objects.requireNonNullElseGet(b.readNbt(),CompoundTag::new)));
+                b.writeUtf(a.history);b.writeUtf(a.last);b.writeUtf(a.notice);b.writeBoolean(a.split);b.writeBoolean(a.enchanted);b.writeNbt(a.names);},
+            b->new View(b.readInt(),b.readInt(),b.readInt(),b.readUtf(7),b.readUtf(MAX*2),b.readUtf(7),b.readUtf(256),b.readBoolean(),b.readBoolean(),Objects.requireNonNullElseGet(b.readNbt(),CompoundTag::new)));
     }
     static void register(IEventBus bus){
         bus.addListener((RegisterPayloadHandlersEvent e)->{
@@ -73,20 +75,31 @@ public final class Smithy {
         j.putString("smithWorld",p.level().dimension().identifier().toString());
         show(p,"");
     }
+    /** When this ticket was opened, and how much waiting its presses have claimed since. */
+    private static final Map<UUID,long[]> CLOCKS=new HashMap<>();
+    /** A press may arrive late, but it cannot have waited longer than the table has been open, nor pretend that no time passed. */
+    static boolean honest(long claimed,long elapsed){return claimed<=elapsed+40&&claimed>=elapsed-240;}
+    /** The enchanted forge that the metals of the Garden ask for. */
+    static boolean enchanted(net.minecraft.server.level.ServerLevel l,BlockPos pos){
+        for(var q:BlockPos.betweenClosed(pos.offset(-5,-2,-5),pos.offset(5,2,5)))if(l.getBlockState(q).is(Stations.engraver()))return true;
+        return false;
+    }
     private static void show(ServerPlayer p,String message){
         var j=PlayerPoints.journal(p);
         int ticket=p.getRandom().nextInt();
         j.putInt("smithTicket",ticket);
         PlayerPoints.save(p);
+        CLOCKS.put(p.getUUID(),new long[]{System.nanoTime(),0});
         PacketDistributor.sendToPlayer(p,new View(ticket,j.getIntOr("smithSeed",0),Math.min(5,j.getIntOr("smithXP",0)/5),
-            j.getStringOr("smithPlan",""),j.getStringOr("smithLog",""),j.getStringOr("smithLast","0000000"),message,
-            !p.level().getBlockState(BlockPos.of(j.getLongOr("smithPos",0L))).is(Blocks.SMITHING_TABLE),Heritage.of(p.level()).names()));
+            j.getStringOr("smithPlan",""),j.getStringOr("smithTimed",""),j.getStringOr("smithLast","0000000"),message,
+            !p.level().getBlockState(BlockPos.of(j.getLongOr("smithPos",0L))).is(Blocks.SMITHING_TABLE),enchanted(p.level(),BlockPos.of(j.getLongOr("smithPos",0L))),Heritage.of(p.level()).names()));
     }
     static Item metal(Metal m){
         return switch(m){
             case IRON->Items.IRON_INGOT;case COPPER->Items.COPPER_INGOT;case GOLD->Items.GOLD_INGOT;
             case MYTHRIL->Forging.MAGISTEEL.get();case PURE->Forging.PURE.get();
             case STAR->Forging.ORICHALCUM.get();case ADAMANT->Forging.ADAMANTITE.get();
+            case AETHER->Forging.AETHERIUM.get();case NTH->Forging.HIIHIIROKANE.get();
         };
     }
     static Map<Item,Integer> bill(Plan plan){
@@ -138,14 +151,15 @@ public final class Smithy {
             Plan plan=Plan.parse(a.plan);
             if(a.step!=-1||plan==null||split&&!Stations.accepts(block,0))return;
             j.putString("smithLast",a.plan);   // kept even when a metal is missing, so nobody has to pick it all again
+            if(plan.needsEnchantedForge()&&!enchanted(p.level(),pos)){show(p,"Too hard for this fire. Put an Engraving Table within 5 blocks.");return;}
             String missing=pay(p,plan);
             if(!missing.isEmpty()){show(p,missing);return;}
-            j.putString("smithPlan",a.plan);j.putString("smithLog","");
+            j.putString("smithPlan",a.plan);j.remove("smithLog");j.putString("smithTimed","");
             j.putInt("smithSeed",p.getRandom().nextInt());
             show(p,"");return;
         }
-        String history=j.getStringOr("smithLog","");
-        if(a.step!=history.length())return;
+        String history=j.getStringOr("smithTimed","");
+        if(a.step*2!=history.length())return;
         Plan plan=Plan.parse(code);
         if(plan==null)return;
         Work w=Work.replay(plan,j.getIntOr("smithSeed",0),Math.min(5,j.getIntOr("smithXP",0)/5),history);
@@ -157,7 +171,7 @@ public final class Smithy {
             if(p.getInventory().getFreeSlot()<0){show(p,"Clear an inventory slot to collect.");return;}
             var out=product(p,w);
             Heritage.discover(p,out,plan);
-            j.remove("smithPlan");j.remove("smithLog");j.remove("smithSeed");j.remove("smithTicket");
+            j.remove("smithPlan");j.remove("smithTimed");j.remove("smithSeed");j.remove("smithTicket");
             if(!p.isCreative()&&w.quality()>=60)j.putInt("smithXP",Math.min(25,j.getIntOr("smithXP",0)+1));
             PlayerPoints.save(p);
             eternia.rewards.Rewards.give(p,out);
@@ -166,27 +180,62 @@ public final class Smithy {
             Heritage.say(p,"Forged **"+out.getHoverName().getString()+"** • {+"+grade(w.quality())+" "+w.quality()+"%}");
             return;
         }
-        if(!w.act(a.key))return;
-        j.putString("smithLog",w.log);
+        long[] clock=CLOCKS.get(p.getUUID());
+        if(clock==null||a.waited<0||!honest(clock[1]+a.waited,(System.nanoTime()-clock[0])/(UNIT*1000000L))){show(p,"");return;}
+        if(!w.act(a.waited,a.key))return;
+        clock[1]+=a.waited;
+        j.putString("smithTimed",w.log.toString());
         if(split&&stage!=w.stage){
             j.remove("smithTicket");
             Heritage.say(p,"Work saved. Next: the **"+Stations.next(w.stage)+"**.");
         }
         PlayerPoints.save(p);
         long now=p.level().getGameTime();
-        if(now-j.getLongOr("smithSound",-10L)>=3){
+        if(w.lost>=0||now-j.getLongOr("smithSound",-10L)>=3){
             j.putLong("smithSound",now);
             var sound=switch(stage){case 1->SoundEvents.ANVIL_USE;case 2->SoundEvents.FIRE_EXTINGUISH;
                 case 3->SoundEvents.GRINDSTONE_USE;default->SoundEvents.LAVA_EXTINGUISH;};
-            p.level().playSound(null,pos,sound,SoundSource.BLOCKS,.28f,1+plan.tier()*.1f);
+            p.level().playSound(null,pos,sound,SoundSource.BLOCKS,.28f,w.lost>0?.6f:1+plan.tier()*.07f);
         }
     }
     /** Real output fixture for the existing enchanting-table smoke test. Never given to the player. */
     public static ItemStack testBlade(ServerPlayer p){
-        Plan plan=Plan.parse("0335542");
+        Plan plan=Plan.parse("0335542");   // Starsilver blade, Pure Mythril guard
         if(bill(plan).values().stream().mapToInt(Integer::intValue).sum()!=7||bill(plan).containsKey(Items.AIR))
             throw new IllegalStateException("Invalid smithing ingredients");
         return product(p,new Work(plan,3,0));
+    }
+    /** Raise when the numbers below change: older gear picks up the new ones the next time it is worn or held. */
+    static final int REVISION=2;
+    static void refresh(ItemStack stack,Plan plan){
+        var tag=Heritage.read(stack);
+        if(tag.getIntOr("forgeRev",1)>=REVISION)return;
+        int q=tag.getIntOr("quality",60),rank=Heritage.rank(Heritage.growth(stack).xp());
+        stack.set(DataComponents.ATTRIBUTE_MODIFIERS,stats(plan,q,rank,stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,ItemAttributeModifiers.EMPTY)));
+        stack.set(DataComponents.MAX_DAMAGE,Math.max(stack.getMaxDamage(),plan.life(q)+50*rank));
+        tag.putInt("forgeRev",REVISION);
+        stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
+    }
+    /** The item's own modifiers with every forged number written fresh, for this quality and this many growth stages. */
+    static ItemAttributeModifiers stats(Plan plan,int q,int rank,ItemAttributeModifiers from){
+        var add=AttributeModifier.Operation.ADD_VALUE;var times=AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
+        var slot=EquipmentSlotGroup.bySlot(Heritage.slot(plan));
+        // The leather underneath forged plate adds nothing of its own.
+        var kept=plan.armour()?ItemAttributeModifiers.EMPTY:new ItemAttributeModifiers(from.modifiers().stream().filter(m->
+            !m.modifier().id().getNamespace().equals("eternia")||!m.modifier().id().getPath().matches("(forged|evolution)_.*")).toList());
+        int tool=plan.tool();
+        String key="forged_"+tool;
+        if(plan.armour())return kept
+            .withModifierAdded(Attributes.ARMOR,new AttributeModifier(id(key+"_plate"),plan.protection(q),add),slot)
+            .withModifierAdded(Attributes.ARMOR_TOUGHNESS,new AttributeModifier(id(key+"_support"),plan.support().tough*.18+.5*rank,add),slot)
+            .withModifierAdded(Attributes.MOVEMENT_SPEED,new AttributeModifier(id(key+"_lining"),plan.mobility(),times),slot);
+        double base=kept.compute(Attributes.ATTACK_DAMAGE,1,EquipmentSlot.MAINHAND);
+        var out=kept
+            .withModifierAdded(Attributes.ATTACK_DAMAGE,new AttributeModifier(id("forged_edge"),plan.hit(q)*(1+.1*rank)-base,add),slot)
+            .withModifierAdded(Attributes.ATTACK_SPEED,new AttributeModifier(id("forged_grip"),plan.speed(),add),slot);
+        if(tool==0)return out.withModifierAdded(Attributes.ARMOR,new AttributeModifier(id("forged_guard"),plan.support().tough*.18,add),slot);
+        out=out.withModifierAdded(Attributes.BLOCK_BREAK_SPEED,new AttributeModifier(id("forged_head"),(plan.hardness()-20)*.015+(factor(q)-1)*.55,times),slot);
+        return tool==1&&rank>0?out.withModifierAdded(Attributes.MINING_EFFICIENCY,new AttributeModifier(id("evolution_dig"),rank*2,add),slot):out;
     }
     static ItemStack product(ServerPlayer p,Work w){
         return product(w.plan,w.quality(),p.getName().getString(),Heritage.of(p.level()).name(w.plan));
@@ -203,34 +252,18 @@ public final class Smithy {
             default->throw new IllegalArgumentException();
         });
         stack.set(DataComponents.MAX_DAMAGE,plan.life(q));
-        var add=AttributeModifier.Operation.ADD_VALUE;
+        if(plan.eternal())stack.set(DataComponents.UNBREAKABLE,Unit.INSTANCE);
         if(plan.armour()){
-            var slot=EquipmentSlotGroup.bySlot(Heritage.slot(plan));
-            String key="forged_"+tool;
-            var armour=ItemAttributeModifiers.EMPTY
-                .withModifierAdded(Attributes.ARMOR,new AttributeModifier(id(key+"_plate"),plan.protection(q),add),slot)
-                .withModifierAdded(Attributes.ARMOR_TOUGHNESS,new AttributeModifier(id(key+"_support"),plan.support().tough*.18,add),slot)
-                .withModifierAdded(Attributes.MOVEMENT_SPEED,new AttributeModifier(id(key+"_lining"),plan.mobility(),AttributeModifier.Operation.ADD_MULTIPLIED_BASE),slot);
-            stack.set(DataComponents.ATTRIBUTE_MODIFIERS,armour);
             stack.set(DataComponents.DYED_COLOR,new DyedItemColor(plan.tint()));
             // Plate, not leather: the iron armour's own pictures in the alloy's colour, so resource packs restyle it too.
             stack.set(DataComponents.EQUIPPABLE,Equippable.builder(Heritage.slot(plan)).setEquipSound(SoundEvents.ARMOR_EQUIP_IRON)
                 .setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID,id("forged"))).build());
-        }else{
-        var hand=EquipmentSlotGroup.MAINHAND;
-        var modifiers=stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,ItemAttributeModifiers.EMPTY)
-            .withModifierAdded(Attributes.ATTACK_DAMAGE,new AttributeModifier(id("forged_edge"),plan.damage(q),add),hand)
-            .withModifierAdded(Attributes.ATTACK_SPEED,new AttributeModifier(id("forged_grip"),plan.speed(),add),hand);
-        if(tool==0)modifiers=modifiers.withModifierAdded(Attributes.ARMOR,
-            new AttributeModifier(id("forged_guard"),plan.support().tough*.18,add),hand);
-        else modifiers=modifiers.withModifierAdded(Attributes.BLOCK_BREAK_SPEED,new AttributeModifier(id("forged_head"),
-            (plan.hardness()-20)*.015+(factor(q)-1)*.55,AttributeModifier.Operation.ADD_MULTIPLIED_BASE),hand);
-        stack.set(DataComponents.ATTRIBUTE_MODIFIERS,modifiers);
         }
+        stack.set(DataComponents.ATTRIBUTE_MODIFIERS,stats(plan,q,0,stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,ItemAttributeModifiers.EMPTY)));
         var tag=new CompoundTag();
         tag.putString("smithId",UUID.randomUUID().toString());
         tag.putString("maker",maker);
-        tag.putString("smithPlan",plan.code());tag.putInt("quality",q);tag.putInt("runicBoost",plan.rune());
+        tag.putString("smithPlan",plan.code());tag.putInt("quality",q);tag.putInt("runicBoost",plan.rune());tag.putInt("forgeRev",REVISION);
         stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
         stack.set(DataComponents.ITEM_NAME,Component.literal(alloy+" "+TOOLS[tool]).withColor(plan.tint()));
         var lore=new ArrayList<Component>();
@@ -238,6 +271,7 @@ public final class Smithy {
         lore.add(Component.literal(plan.composition()));
         lore.add(Component.literal(plan.supportName()+": "+plan.support().label+" • "+GRIPS[plan.grip()]+" "+plan.gripName()));
         if(plan.rune()>0)lore.add(Component.literal("Runic amplification +"+plan.rune()).withColor(0x94f2ef));
+        for(String power:Metals.describe(plan))lore.add(Component.literal(power).withColor(0x9fd8ff));
         lore.add(Component.literal("Forged by "+maker));
         stack.set(DataComponents.LORE,new ItemLore(lore.stream().<Component>map(c->c.copy().withStyle(s->s.withItalic(false))).toList()));
         stack.set(DataComponents.ITEM_MODEL,id("forged_"+TOOLS[tool].toLowerCase(Locale.ROOT)));

@@ -9,14 +9,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "eternia:orichalcum_ingot",
+          "name": "eternia:stardust",
           "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 2,
-                "max": 5
+                "min": 4,
+                "max": 9
               }
             }
           ]

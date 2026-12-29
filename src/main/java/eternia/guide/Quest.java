@@ -137,8 +137,8 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "Make a **smithing table**. Bring **5 iron ingots**, **1 oak plank** and **1 coal**.",
             "**Empty your hand.** Hold **%key.sneak%** and **right-click** the table. Press **Spend materials & begin**.",
             "**Fire:** press **Heat** until the white mark is in the **green**. Press **Skim** until no slag is left, then **Pour**.",
-            "**Hammer:** click each bar down to its **white line**. Too cold? Press **Reheat**.",
-            "**Water and wheel:** make the number the **same as Target**. Then press **Temper** or **Grind**.",
+            "**Hammer:** a white mark swings on the bar below. When it is in the **green**, click a tall bar. Stop at its **white line**. Too cold? Press **Reheat**.",
+            "**Water and wheel:** wait until the mark is in the **green**. Then press **Temper** or **Grind**. {+Be quick!}",
             "Press **Collect equipment**. {+You made that!}")
             .grid("iron_ingot iron_ingot - oak_planks oak_planks - oak_planks oak_planks -", "smithing_table"),
 

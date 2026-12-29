@@ -137,7 +137,7 @@ final class Heritage extends SavedData {
         if(h.data.contains("name_"+key))return say(p,"This alloy already has a permanent name.");
         String lower=name.toLowerCase(Locale.ROOT);
         if(!name.matches("[A-Za-z][A-Za-z0-9 '-]{2,23}"))return say(p,"Use 3–24 letters, numbers, spaces, hyphens or apostrophes.");
-        if(h.data.contains("taken_"+lower)||List.of("nth metal","alloy","aetherium","adamythril","celestium").contains(lower)
+        if(h.data.contains("taken_"+lower)||List.of("nth metal","stardust","alloy","aetherium","adamythril","celestium","starsilver").contains(lower)
            ||Arrays.stream(METALS).anyMatch(m->m.label.equalsIgnoreCase(name)))return say(p,"That name is already taken.");
         h.data.putString("name_"+key,name);h.data.putString("taken_"+lower,key);h.setDirty();
         stack.remove(DataComponents.CUSTOM_NAME);
@@ -157,9 +157,9 @@ final class Heritage extends SavedData {
     static void combat(LivingDamageEvent.Post e){
         if(e.getInflictedDamage()<=0)return;
         if(e.getEntity() instanceof Mob&&e.getSource().is(DamageTypes.PLAYER_ATTACK)&&e.getSource().getDirectEntity() instanceof ServerPlayer p)
-            grow(p,p.getMainHandItem(),EquipmentSlot.MAINHAND,Math.clamp((int)e.getInflictedDamage(),1,12));
+            grow(p,p.getMainHandItem(),EquipmentSlot.MAINHAND,Math.clamp(1+(int)e.getInflictedDamage()/8,1,6));
         if(e.getEntity() instanceof ServerPlayer p&&e.getSource().getEntity() instanceof Mob)
-            for(var slot:WORN)grow(p,p.getItemBySlot(slot),slot,Math.clamp((int)e.getInflictedDamage(),1,10));
+            for(var slot:WORN)grow(p,p.getItemBySlot(slot),slot,Math.clamp(1+(int)e.getInflictedDamage()/2,1,6));
     }
     static void mined(BlockDropsEvent e){
         if(e.getDrops().isEmpty()||!(e.getBreaker() instanceof ServerPlayer p))return;
@@ -182,12 +182,10 @@ final class Heritage extends SavedData {
         if(read(stack).contains("growth")||oldLine(stack.getOrDefault(DataComponents.LORE,ItemLore.EMPTY).lines()))modernize(stack);
         stack.set(GROWTH.get(),new Growth(xp,now+20));
         if(rank(xp)==rank(was))return;
-        var stat=plan.armour()?Attributes.ARMOR_TOUGHNESS:plan.tool()==1?Attributes.MINING_EFFICIENCY:Attributes.ATTACK_DAMAGE;
-        var bonus=new AttributeModifier(id("evolution_"+plan.tool()+"_"+rank(xp)),plan.armour()?.5:1,AttributeModifier.Operation.ADD_VALUE);
-        var mods=stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,ItemAttributeModifiers.EMPTY);
-        stack.set(DataComponents.ATTRIBUTE_MODIFIERS,mods.withModifierAdded(stat,bonus,EquipmentSlotGroup.bySlot(slot)));
+        stack.set(DataComponents.ATTRIBUTE_MODIFIERS,Smithy.stats(plan,read(stack).getIntOr("quality",60),rank(xp),
+            stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,ItemAttributeModifiers.EMPTY)));
         stack.set(DataComponents.MAX_DAMAGE,stack.getMaxDamage()+50);
-        String gain2=plan.armour()?"+0.5 armour toughness":plan.tool()==1?"+1 mining efficiency":"+1 attack damage";
+        String gain2=plan.armour()?"+0.5 armour toughness":plan.tool()==1?"+10% damage, faster mining":"+10% damage";
         say(p,"**"+stack.getHoverName().getString()+"** is now {+"+NAMES[rank(xp)]+"}: "+gain2+" and +50 durability.");
         p.level().playSound(null,p.blockPosition(),SoundEvents.PLAYER_LEVELUP,SoundSource.PLAYERS,.4f,1.5f);
     }

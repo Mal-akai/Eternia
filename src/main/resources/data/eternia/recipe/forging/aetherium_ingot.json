@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:hihiirokane_ingot",
+    "eternia:orichalcum_ingot",
+    "eternia:orichalcum_ingot",
+    "eternia:orichalcum_ingot"
+  ],
+  "result": {
+    "id": "eternia:aetherium_ingot",
+    "count": 2
+  }
+}

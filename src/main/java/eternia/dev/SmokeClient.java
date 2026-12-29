@@ -313,28 +313,30 @@ public final class SmokeClient {
             }
             case 139 -> log(mc, "70-enchanting-book");
             case 140 -> { mc.gui.setScreen(null); op(mc, "gamemode spectator"); }
-            case 141 -> { eternia.forging.SmithScreen.preview(false); log(mc, "71-smith-design"); }
-            case 142 -> { eternia.forging.SmithScreen.preview(true); log(mc, "72-smith-anvil"); }
-            case 143 -> {
+            case 141 -> { eternia.forging.SmithScreen.preview(0); log(mc, "71-smith-design"); }
+            case 142 -> { eternia.forging.SmithScreen.preview(1); log(mc, "72-smith-anvil"); }
+            case 143 -> { eternia.forging.SmithScreen.preview(2); log(mc, "73-smith-quench"); }
+            case 144 -> { eternia.forging.SmithScreen.preview(3); log(mc, "74-smith-grind"); }
+            case 145 -> {
                 mc.gui.setScreen(null); op(mc, "time set noon"); op(mc, "weather clear"); op(mc, "tp @s 0.5 260 0.5 180 8");
                 var server = mc.getSingleplayerServer();
                 server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.forging.WorkshopTest::display));
             }
-            case 144 -> log(mc, "73-forged-armour");
-            case 145 -> {
+            case 146 -> log(mc, "75-forged-armour");
+            case 147 -> {
                 op(mc, "gamemode creative"); op(mc, "tp @s 40.5 260 0.5 180 14"); op(mc, "fill 34 259 -8 48 259 4 minecraft:smooth_stone");
                 var server = mc.getSingleplayerServer();
                 server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::display));
             }
-            case 146 -> { LOG.info("Eternia smoke: science page {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED to open"); log(mc, "74-technology-tree"); }
-            case 147 -> science(mc, "f1", 0, false);
-            case 148 -> { log(mc, "75-technology"); science(mc, "", cw - 50, true); }
-            case 149 -> { LOG.info("Eternia smoke: science after Study {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED"); log(mc, "76-studying"); science(mc, "", 30, true); }
-            case 150 -> science(mc, "m1", 0, false);
-            case 151 -> { log(mc, "77-build"); }
-            case 152 -> mc.gui.setScreen(null);
-            case 153 -> log(mc, "78-machines");
-            case 154 -> LOG.info("Eternia UI step done");
+            case 148 -> { LOG.info("Eternia smoke: science page {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED to open"); log(mc, "76-technology-tree"); }
+            case 149 -> science(mc, "f1", 0, false);
+            case 150 -> { log(mc, "77-technology"); science(mc, "", cw - 50, true); }
+            case 151 -> { LOG.info("Eternia smoke: science after Study {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED"); log(mc, "78-studying"); science(mc, "", 30, true); }
+            case 152 -> science(mc, "m1", 0, false);
+            case 153 -> { log(mc, "79-build"); }
+            case 154 -> mc.gui.setScreen(null);
+            case 155 -> log(mc, "80-machines");
+            case 156 -> LOG.info("Eternia UI step done");
             default -> {}
         }
     }
