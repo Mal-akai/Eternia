@@ -42,6 +42,7 @@ final class Doubles {
         m.setHealth((float) Math.max(1, health));
         m.snapTo(at.x, at.y, at.z, p.getYRot(), 0); m.setYHeadRot(p.getYRot());
         dress(m, p);
+        eternia.race.RaceLook.copy(p, m);
         m.addTag(TAG);
         ALL.put(m.getUUID(), new Figure(p, falls));
         p.level().addFreshEntity(m);

@@ -97,7 +97,7 @@ public final class Physiology {
         NaturalWings.tick(p);
     }
 
-    static void passives(ServerPlayer p, String r) {
+    public static void passives(ServerPlayer p, String r) {
         boolean dragon = r.equals("dragon"), demon = r.equals("demon"), elf = r.equals(Birth.ELF), halfling = r.equals(Birth.HALFLING), lizard = r.equals(DragonBlood.LIZARDFOLK), vampire = r.equals(Vampire.VAMPIRE), scaled = DragonBlood.look(p, r) == DragonLook.SCALES;
         // Supplement the single body rank already granted at creation, including on existing saves.
         // Keep these outside the training budget and remove them automatically on race changes.

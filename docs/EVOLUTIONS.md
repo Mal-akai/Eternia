@@ -49,7 +49,7 @@ Creepers don't join in, and nobody challenges something with more than twice its
 | Ghoul | Skeleton | 3 Minecraft days of play (an hour) without meat or a kill; it is warned a day before |
 | Skeleton | Ghoul | 5 seconds after any Regeneration |
 | Ghoul | What they were born as | A minute after eating a golden apple with Weakness |
-| Ghoul | What they were born as | It has taken 1,000 Tao from its kills (or as much as it can hold, if that is more) and sleeps through a night |
+| Ghoul | What they were born as | It has taken 1,000 Tao from its kills (or as much as it can hold, if that is more) and sleeps through a night. Each kill counts for its full worth, 35% of the creature's Tao and less for killing one kind over and over, even while The One's seal holds the soul to 10 Tao |
 
 - **Both:** the undead leave them alone until struck, bosses excepted. No drowning, poison or hunger sickness. Light hurts half as much again, and powers against the undead work on them.
 - **Ghoul:** bare claws deal 3 more damage and paralyse like the creature's. Only meat and fish feed it, and a kill gives 3 food.

@@ -19,6 +19,9 @@ public final class Mock {
     public static ServerPlayer join(ServerLevel l, String name, double x, double y, double z) {
         var cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), NAME + name), false);
         var p = new ServerPlayer(l.getServer(), l, cookie.gameProfile(), cookie.clientInformation());
+        return enter(l, p, cookie, x, y, z);
+    }
+    private static ServerPlayer enter(ServerLevel l, ServerPlayer p, CommonListenerCookie cookie, double x, double y, double z) {
         var connection = new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(connection);
         NetworkRegistry.configureMockConnection(connection);
@@ -29,6 +32,16 @@ public final class Mock {
         p.teleportTo(l, x, y, z, java.util.Set.of(), 0, 0, true);
         p.connection.markClientLoaded(); p.hasChangedDimension();
         return p;
+    }
+    /** The same player leaves and comes back, through what the world saves of them. */
+    public static ServerPlayer again(ServerPlayer p) {
+        var l = p.level(); var server = l.getServer(); var cookie = CommonListenerCookie.createInitial(p.getGameProfile(), false);
+        double x = p.getX(), y = p.getY(), z = p.getZ();
+        leave(p);
+        var back = new ServerPlayer(server, l, cookie.gameProfile(), cookie.clientInformation());
+        server.getPlayerList().loadPlayerData(new net.minecraft.server.players.NameAndId(cookie.gameProfile()))
+            .ifPresent(saved -> back.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, l.registryAccess(), saved)));
+        return enter(l, back, cookie, x, y, z);
     }
     static boolean is(net.minecraft.world.entity.Entity e) { return e.getScoreboardName().startsWith(NAME); }
     public static void leave(ServerPlayer p) { p.level().getServer().getPlayerList().remove(p); }

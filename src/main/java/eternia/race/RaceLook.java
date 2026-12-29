@@ -41,4 +41,15 @@ public final class RaceLook {
         String now = Undeath.undead(race) || race.equals(Birth.ELF) || race.equals(Vampire.VAMPIRE) ? race : "";
         if (!now.equals(p.getData(TYPE))) p.setData(TYPE, now);
     }
+
+    /** Gives a figure that looks like this player their body too: size, dragon parts, dead flesh, ears, horns and halo. */
+    public static void copy(ServerPlayer from, net.minecraft.world.entity.LivingEntity to) {
+        to.setData(TYPE, from.getData(TYPE));
+        to.setData(STYLE, from.getData(STYLE));
+        to.setData(DragonLook.TYPE, from.getData(DragonLook.TYPE));
+        var demon = from.getData(DemonLook.TYPE);
+        to.setData(DemonLook.TYPE, new DemonLook(demon.tier(), demon.kind(), false, -1));
+        var size = to.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE);
+        if (size != null) size.setBaseValue(from.getScale());
+    }
 }

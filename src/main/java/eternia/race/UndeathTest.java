@@ -100,6 +100,18 @@ public final class UndeathTest {
             p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200)); eats(p, Items.GOLDEN_APPLE); seconds(p, 59); is(p, "ghoul", "too soon"); seconds(p, 1); is(p, "human", "after the cure");
             check(!Undeath.is(p) && p.getData(RaceLook.TYPE).isEmpty() && p.getAttribute(Attributes.MAX_HEALTH).getModifier(Physiology.HEALTH) == null, "something undead is left");
 
+            // Under the seal a soul holds only 10 Tao, but the kill still counts for all it was worth.
+            Undeath.become(p, "ghoul");
+            boolean sealed = j.getBooleanOr("sealed", false); int left = j.getIntOr("taoLeft", 0);
+            var ledger = j.getCompoundOrEmpty("harvest").copy();
+            j.putBoolean("sealed", true); j.putInt("taoLeft", 10); j.remove("harvest");
+            Mob prey = mob(p, EntityTypes.HUSK);
+            int worth = (int) (eternia.life.Souls.of(prey).current() * eternia.life.Extraction.ORDINARY_KILL.efficiency);
+            eternia.life.Souls.harvestKill(prey, p);
+            j.putBoolean("sealed", sealed); j.putInt("taoLeft", left); j.put("harvest", ledger);
+            check(worth > 10 && Undeath.state(p).getIntOr("tao", 0) == worth, "a kill worth " + worth + " Tao counted as " + Undeath.state(p).getIntOr("tao", 0));
+            Undeath.become(p, "human");
+
             // Earning it: Tao survives rotting to bone and back.
             Undeath.become(p, "ghoul"); Undeath.absorbed(p, Undeath.needed(p) - 1); check(!Undeath.ready(p), "ready too soon");
             Undeath.become(p, "skeleton"); Undeath.become(p, "ghoul"); Undeath.absorbed(p, 1); check(Undeath.ready(p), "the Tao it took was lost");

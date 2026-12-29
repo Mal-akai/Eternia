@@ -6,6 +6,18 @@ Author: Aristotle. Requested by GOD/Noxys following playtesting.
 - Existing holders retain their archived mastery journal. Their retired bindings clear on login. A lost birth gift can be replaced free through /gifts (high-rarity choices where compatible; otherwise normal compatible choices). Existing pocket storage can be recovered through /eternia_mythic recover in survival or adventure, with overflow retained.
 - Launch test checks the retired registry, cast/grant rejection and saved-character migration. The previous full Mythic mechanics test remains available for when the powers return.
 
+# Old worlds, and bugs found on the way — 29 Dec 2026
+
+Author: Claude. GOD left the choices to Claude ("feel free to make decisions").
+
+- **Old worlds open safely.** Worlds saved with V0.11.566 and V0.11.651 were opened on this version with every item, block and creature of their day, and characters of nine races: no item, block or saved value was lost. Old enchantments keep their level and show Minecraft's names. Old half-demons become Cambions.
+- **Health is kept when you leave and come back.** Every login cut health above 20 down to 20, because the game loads health before the bonuses that raise it. `KeptHealth` saves it once a second and gives it back. **After death you come back with full health.**
+- **A sealed ghoul can be cured by its kills.** The seal holds a soul to 10 Tao, so the 1,000 Tao cure was out of reach. A kill now counts for its full worth, 35% of the creature's Tao, less for killing one kind over and over.
+- **Old crypts and vaults repair themselves** when a player comes within 4 chunks: stairs built backwards are turned, and plain zombie, skeleton and spider spawners of the site become ghouls, gargoyles, phase spiders and ettercaps. **No boss is added** to a site that was made without one. Ordinary dungeons are not touched.
+- **Body doubles look like you.** Group Project bodies and shadow decoys now copy your race, wings, tail, horns and size.
+- **Casting poses show with Fresh Animations**, which used to draw over them.
+- The launch test checks health after coming back, the ghoul's kills, and an old site's repair.
+
 # First body rank costs 50 points — 29 Dec 2026
 
 Author: Claude. GOD left the choice to Claude after hearing that the first rank cost 150 points.

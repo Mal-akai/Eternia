@@ -203,7 +203,7 @@ public final class Undeath {
     static int needed(ServerPlayer p) { return Math.max(Step.race(GHOUL, Step.When.ABSORBED).orElseThrow().tao(), PlayerPoints.taoBase(p)); }
     static boolean ready(ServerPlayer p) { return Physiology.race(p).equals(GHOUL) && state(p).getIntOr(TAO, 0) >= needed(p); }
 
-    /** Called with the Tao a player took from a kill. */
+    /** Called with the Tao a player's kill was worth to them, whether or not their soul had room for it. */
     public static void absorbed(ServerPlayer p, int tao) {
         if (tao <= 0 || !Physiology.race(p).equals(GHOUL)) return;
         boolean before = ready(p);

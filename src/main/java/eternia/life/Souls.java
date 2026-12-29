@@ -108,6 +108,8 @@ public final class Souls {
         if (offered > 0 && method.antiFarm && taker instanceof ServerPlayer p) {
             String type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType()).toString();
             offered = eternia.artisans.PlayerSouls.harvest(p, type, offered);
+            // What a ghoul takes counts in full, even when Systemus lets its soul hold only 10 of it.
+            eternia.race.Undeath.absorbed(p, offered);
         }
         victim.setData(CREATURE, s.withCurrent(0));
         int got = offered > 0 ? of(taker).receive(offered, true) : 0;
