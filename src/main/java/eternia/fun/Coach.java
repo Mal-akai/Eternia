@@ -53,8 +53,9 @@ public final class Coach {
         new Tip("wall", "key.eternia.sword_stab", "**HOLD** to slide down the wall!", "", p -> sword(p) && !p.onGround() && p.fallDistance > 3 && Swordplay.wall(p) != null),
         new Tip("ground", "key.eternia.sword_stab", "**HOLD** to dig in. You won't get {-thrown}!", "", p -> sword(p) && p.tickCount - state(p).thrown < 20),
         new Tip("eat", "key.use", "**HOLD FOOD** and **HOLD** this to heal!", "eat", p -> p.getHealth() < p.getMaxHealth() * .4f && p.canEat(false) && has(p, s -> s.has(DataComponents.FOOD))),
-        new Tip("guard", "key.use", "**HOLD** to {+BLOCK}!", "", p -> blocker(p) && threat(p, true)),
-        new Tip("parry", "key.use", "Press **JUST BEFORE** the hit to {+PARRY}!", "", p -> blocker(p) && done(p, "guard") && threat(p, false)),
+        new Tip("guard", "key.use", "**HOLD** to {+BLOCK}!", "", p -> shield(p) ? threat(p, true) : blocker(p) && shooter(p)),
+        new Tip("block", "key.use", "Press **JUST BEFORE** the hit to {+BLOCK}!", "", p -> blocker(p) && !shield(p) && fighter(p)),
+        new Tip("parry", "key.use", "Press at the **LAST MOMENT** to {+PARRY}!", "", p -> blocker(p) && done(p, shield(p) ? "guard" : "block") && fighter(p)),
         new Tip("power", "key.eternia.ability_1", "Use your {+SUPER POWER}!", "power", p -> threat(p, true)),
         new Tip("cache", "key.attack", "**BREAK IT!** Treasure... or {-trouble}?", "", Coach::seesCache),
         new Tip("satchel", "key.use", "**HOLD THE SATCHEL** and press this. {+Free loot!}", "", p -> has(p, s -> s.getItem() instanceof SatchelItem)),
@@ -71,7 +72,10 @@ public final class Coach {
     static void register() {
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 5 == 0 && p.tickCount > 100) look(p); });
         NeoForge.EVENT_BUS.addListener((LivingKnockBackEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && e.getStrength() > .3f && !p.isBlocking()) state(p).thrown = p.tickCount; });
-        eternia.combat.Guard.listen(Coach::did);
+        eternia.combat.Guard.listen((p, move) -> {
+            // "guard" is also an arrow stopped by a sword that is simply held up, which teaches nothing about timing.
+            did(p, move.equals("guard") && !shield(p) && fighter(p) ? "block" : move);
+        });
         NeoForge.EVENT_BUS.addListener((BreakBlockEvent e) -> { if (e.getPlayer() instanceof ServerPlayer p && e.getState().is(Rewards.FATE_CACHE.get())) did(p, "cache"); });
     }
 
@@ -118,13 +122,26 @@ public final class Coach {
     // ---- what is going on -------------------------------------------------------------------------------------------
 
     private static boolean sword(ServerPlayer p) { return p.getMainHandItem().is(ItemTags.SWORDS); }
+    /** A shield blocks for as long as it is held up. A sword held up stops arrows only, and has to meet a blow in time. */
+    private static boolean shield(ServerPlayer p) {
+        var main = p.getMainHandItem(); var off = p.getOffhandItem();
+        return off.has(DataComponents.BLOCKS_ATTACKS) && !off.is(ItemTags.SWORDS) || main.has(DataComponents.BLOCKS_ATTACKS) && !main.is(ItemTags.SWORDS);
+    }
     private static boolean blocker(ServerPlayer p) {
         var off = p.getOffhandItem();
-        return off.has(DataComponents.BLOCKS_ATTACKS) && !off.is(ItemTags.SWORDS) || p.getMainHandItem().has(DataComponents.BLOCKS_ATTACKS) && (off.isEmpty() || off.is(ItemTags.SWORDS));
+        return shield(p) || p.getMainHandItem().has(DataComponents.BLOCKS_ATTACKS) && (off.isEmpty() || off.is(ItemTags.SWORDS));
     }
     /** A monster is after the player: at arm's length, or (if {@code far}) shooting from further off. */
     private static boolean threat(ServerPlayer p, boolean far) {
         return !p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(far ? 14 : 5), m -> m.getTarget() == p && (m instanceof RangedAttackMob || m.distanceTo(p) < 5) && m.hasLineOfSight(p)).isEmpty();
+    }
+    /** Somebody shooting at the player. */
+    private static boolean shooter(ServerPlayer p) {
+        return !p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(14), m -> m.getTarget() == p && m instanceof RangedAttackMob && m.hasLineOfSight(p)).isEmpty();
+    }
+    /** Somebody about to strike the player by hand. */
+    private static boolean fighter(ServerPlayer p) {
+        return !p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(5), m -> m.getTarget() == p && !(m instanceof RangedAttackMob) && m.distanceTo(p) < 5 && m.hasLineOfSight(p)).isEmpty();
     }
     private static boolean preyBelow(ServerPlayer p) {
         return !p.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(1.5, 0, 1.5).expandTowards(0, -12, 0), e -> e instanceof net.minecraft.world.entity.monster.Enemy && p.hasLineOfSight(e)).isEmpty();

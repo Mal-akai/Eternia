@@ -44,6 +44,7 @@ Shows **one key and one short line at the moment it helps**: block, parry, plung
 
 - It draws the player's own key, or a mouse with the right button lit.
 - A tip is gone for good once the player **does it**, or after **3 showings**. At most one tip every 15 seconds.
+- **Blocking follows the sword rules:** a shield, or a sword against arrows, says **HOLD**. A sword against a hit says **JUST BEFORE**, and once that worked, **LAST MOMENT** for the parry.
 - `/fun tips off` and `/fun tips on`.
 
 **To teach something new,** add a line to `Coach.TIPS` and call `Coach.did(player, "id")` where the game sees the player do it. Sword moves report themselves through `Guard.listen`.

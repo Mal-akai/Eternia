@@ -99,6 +99,29 @@ public final class FunTest {
         var reborn = new net.neoforged.neoforge.common.util.FakePlayer(l, p.getGameProfile());
         reborn.restoreFrom(p, false);
         check(bad, "death made the coach forget", Coach.done(reborn, "gobbler") && Coach.pick(p) == null);
+        // A sword meets a blow in time and is held up against arrows; a shield is held up against both.
+        var q = eternia.dev.Mock.join(l, "pupil", p.getX(), p.getY(), p.getZ());
+        try {
+            q.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+            var zombie = foe(l, q, net.minecraft.world.entity.EntityTypes.ZOMBIE);
+            check(bad, "a zombie against a sword: " + said(q), said(q).equals("block"));
+            Coach.did(q, "block");
+            check(bad, "a zombie, blocking known: " + said(q), said(q).equals("parry"));
+            q.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(net.minecraft.world.item.Items.SHIELD));
+            check(bad, "a zombie against a shield: " + said(q), said(q).equals("guard"));
+            q.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, ItemStack.EMPTY);
+            zombie.discard();
+            var skeleton = foe(l, q, net.minecraft.world.entity.EntityTypes.SKELETON);
+            check(bad, "a skeleton against a sword: " + said(q), said(q).equals("guard"));
+            skeleton.discard();
+        } finally { eternia.dev.Mock.leave(q); }
         return bad.isEmpty() ? "instant fun OK: 12 Minikins, longest wait for an Epic " + (worst + 1) + " pulls, " + tokens + " tokens from one pig and one present" : "instant fun FAILED: " + bad;
+    }
+
+    private static String said(net.minecraft.server.level.ServerPlayer p) { var t = Coach.pick(p); return t == null ? "nothing" : t.id(); }
+    private static net.minecraft.world.entity.Mob foe(ServerLevel l, net.minecraft.server.level.ServerPlayer p, net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob> type) {
+        var m = type.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        m.setPos(p.position().add(0, 0, 2)); m.setNoAi(true); l.addFreshEntity(m); m.setTarget(p);
+        return m;
     }
 }
