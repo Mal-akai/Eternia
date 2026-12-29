@@ -10,7 +10,8 @@ Asked for by GOD (25 Dec 2026). Works with every item in the `minecraft:swords` 
 | --- | --- | --- |
 | **Turn arrows aside** | Hold right-click | Arrows, tridents and thrown or spat projectiles from the front do nothing. |
 | **Stab the ground** | Hold **C** | Slows you hard while you are knocked back, on the ground or thrown up to 1.3 blocks above it. |
-| **Parry** | Raise the sword just before the hit | The attacker reels. Your next blow on them is half as strong again. A parried shot flies back. |
+| **Block a blow** | Raise the sword within 0.75 seconds before the hit | The blow does nothing. Holding the sword up does not stop blows. |
+| **Parry** | Raise it within the last 0.3 seconds | The attacker reels. Your next blow on them is half as strong again. A parried shot flies back. |
 | **Plunge** | Hold **C** while falling 3 or more blocks onto a foe | A heavy blow that goes through a guard. |
 | **Slide down a wall** | Hold **C** while falling beside a wall | The blade drags in the wall and slows the fall to about 3.5 blocks a second. |
 
@@ -20,10 +21,22 @@ The stab key can be changed under Controls > Eternia.
 
 - The guard covers 60 degrees to each side of where you look. A shield covers 90.
 - It costs the sword 1 durability per block, and you walk slowly while it is up, as with a shield.
-- It stops frontal melee attacks as well as arrows and tridents. It does not stop magic, fireballs, explosions or piercing arrows. Those are still a shield's job.
+- Held up, it stops arrows and tridents for as long as you like. Melee attacks have to be met in time, see below. It does not stop magic, fireballs, explosions or piercing arrows. Those are still a shield's job.
 - An off-hand item that has a use keeps right-click: a shield is raised, a torch is placed, food is eaten.
 - Swords with a power on right-click keep it. Dragon greatswords guard with **sneak + right-click**. Sacred Relics that are swords guard with right-click, and their power stays on sneak + right-click.
 - The list of guarded damage types is the damage type tag `eternia:sword_deflects`.
+
+### Timing
+
+Asked for by GOD (29 Dec 2026): "holding guard shouldnt block a sword attack", with lag accounted for. The same rules hold against monsters. Shields keep vanilla's rules: held up, they stop blows.
+
+- A raise in the last 6 ticks (0.3 seconds) before a blow **parries**, one in the last 15 ticks (0.75 seconds) **blocks**. Older raises stop shots only.
+- A raise that caught nothing has to be waited out: a new one within 30 ticks of it does not count. After a block or parry the next raise counts at once.
+- The strip under the guard bar runs out with the time: gold parries, white blocks, grey means shots only or not ready yet.
+- **Player lag.** Once a second the server asks the client of a player holding a sword for an answer and counts the ticks until it comes. That delay is taken off: the windows are judged by what the defender saw. A raise that arrives after the blow, but within the delay, undoes it: the health comes back and it counts as the block or parry it was. The window moves, it does not get wider.
+- At most 6 ticks (300 ms there and back) are made up for. Somebody who fakes a delay gains at most those 0.3 seconds. With a worse connection than that, blocks have to come earlier.
+- A blow that has already killed cannot be undone, and neither can its knockback.
+- **Server lag.** Everything is counted in server ticks, the delay too, so a slow server slows the windows down along with the fight.
 
 ### Guards break
 
@@ -38,8 +51,8 @@ Asked for by GOD (29 Dec 2026): flesh the parry out for fights between players. 
 
 ### Parry and riposte
 
-- A block in the first six ticks after the guard is up is a parry. It costs no guard, gives 20 back, and grants Haste II for two seconds. It works with shields too.
-- A raise within 15 ticks of the last one cannot parry, so hammering right-click does not work. There are 30 ticks between parries.
+- A parry costs no guard, gives 20 back, and grants Haste II for two seconds. It works with shields too.
+- There are 30 ticks between parries. A well-timed raise sooner than that still blocks.
 - The attacker **reels** for 1.25 seconds: slowed, and unable to strike or guard. They cannot be made to reel again for 2 seconds after that.
 - The one who parried has that long for one **riposte**, half as strong again. It needs a half-charged swing or better.
 - Bosses and monsters with 150 health or more do not reel, but a riposte still works on them.

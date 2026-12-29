@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "eternia:boing_blue",
+  "eternia:boing_red",
+  "eternia:boing_stem",
+  "eternia:boing_sun",
+  "eternia:boing_violet",
+  "eternia:gobbler"
+ ]
+}

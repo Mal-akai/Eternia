@@ -31,12 +31,19 @@ public final class GuardTest {
             p.damageCooldownTime = 0; p.setInvulnerableTime(0);
             p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(p == a ? weapon : Items.IRON_SWORD));
         }
-        for (int i = 0; i < 30; i++) a.doTick();    // full strength
+        rest(a);
         face(a, b, 1.6); a.setOnGround(true); a.fallDistance = 0;
     }
 
     private static void face(ServerPlayer p, ServerPlayer o, double gap) {
         p.setPos(o.position().add(0, 0, -gap)); p.setYRot(0); p.setYHeadRot(0); o.setYRot(180); o.setYHeadRot(180);
+    }
+
+    /** Waits for a full-strength swing, without falling out of the world or freezing in a cold season meanwhile. */
+    private static void rest(ServerPlayer p) {
+        var at = p.position();
+        for (int i = 0; i < 30; i++) { eternia.world.Exposure.set(p, 0); p.doTick(); p.setDeltaMovement(Vec3.ZERO); }
+        p.setPos(at); p.setOnGround(true); p.fallDistance = 0;
     }
 
     /** Raises b's sword and lets this many ticks pass. */
@@ -46,10 +53,12 @@ public final class GuardTest {
         b.tickCount += age;
     }
 
+    /** Lowers the sword and meets the next blow too late for a parry. */
+    private static void again() { b.stopUsingItem(); raise(8); }
+
     private static float blow() {
         b.damageCooldownTime = 0; b.setInvulnerableTime(0);
-        for (int i = 0; i < 30; i++) a.doTick();
-        a.setOnGround(true); a.fallDistance = 0;
+        rest(a);
         float had = b.getHealth(); a.attack(b); return had - b.getHealth();
     }
 
@@ -60,38 +69,61 @@ public final class GuardTest {
         a = Mock.join(l, "red", at.getX() + .5, at.getY(), at.getZ() - 1.5); b = Mock.join(l, "blue", at.getX() + .5, at.getY(), at.getZ() + .5);
         try {
             for (var p : List.of(a, b)) p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
-            // A guard wears down and breaks; axes do it twice as fast.
+            // A sword held up stops shots, not blows.
             ready(Items.IRON_SWORD); raise(20);
+            check("a held sword lets a blow through", blow() > 0 && Guard.bar(b) == 100, b.getHealth());
+            b.setHealth(b.getMaxHealth()); b.damageCooldownTime = 0; b.setInvulnerableTime(0);
+            var held = EntityTypes.ARROW.create(l, EntitySpawnReason.COMMAND);
+            held.setOwner(a); held.setPos(b.position().add(0, 1.3, -1));
+            b.hurtServer(l, b.damageSources().arrow(held, a), 6); held.discard();
+            check("a held sword stops an arrow", b.getHealth() == b.getMaxHealth() && Guard.RETURNS.isEmpty(), b.getHealth());
+            // A raise that was on its way when the blow landed undoes it, and no later one does.
+            for (int late : new int[]{3, 5}) {
+                ready(Items.IRON_SWORD); Guard.lag(b, 4); b.tickCount += 100;
+                boolean hurt = blow() > 0; b.tickCount += late;
+                b.gameMode.useItem(b, l, b.getMainHandItem(), InteractionHand.MAIN_HAND);
+                boolean undone = b.getHealth() == b.getMaxHealth();
+                check("a raise " + late + " ticks after the blow with 4 of delay", hurt && undone == (late <= 4) && Guard.reeling(a) == undone, b.getHealth());
+            }
+            // Delay moves the parry window and does not widen it.
+            for (int early : new int[]{1, 3}) {
+                ready(Items.IRON_SWORD); Guard.lag(b, 6); raise(early);
+                float got = blow();
+                check("with 6 of delay, a raise " + early + " ticks early", got == 0 && Guard.reeling(a) == (early == 1), got);
+            }
+            Guard.lag(b, 0);
+            // A guard wears down and breaks; axes do it twice as fast.
+            ready(Items.IRON_SWORD); raise(8);
             check("the guard rises", b.isBlocking(), b.getUseItem());
             float through = blow(); int first = Guard.bar(b);
             check("a guarded blow does nothing and costs guard", through == 0 && first < 100 && first > 60, through + ", bar " + first);
-            int blows = 1; while (!Guard.broken(b) && blows < 20) { blow(); blows++; }
+            int blows = 1; while (!Guard.broken(b) && blows < 20) { again(); blow(); blows++; }
             check("the guard breaks", Guard.broken(b) && !b.isUsingItem() && Guard.reeling(b) && blows >= 4 && blows <= 7, blows + " blows");
             b.gameMode.useItem(b, l, b.getMainHandItem(), InteractionHand.MAIN_HAND);
             check("a broken guard stays down", !b.isUsingItem(), b.getUseItem());
             check("the broken one is hit", blow() > 0, b.getHealth());
-            ready(Items.IRON_AXE); raise(20);
-            int axes = 0; while (!Guard.broken(b) && axes < 20) { blow(); axes++; }
+            ready(Items.IRON_AXE); raise(8);
+            int axes = 0; while (!Guard.broken(b) && axes < 20) { again(); blow(); axes++; }
             check("axes break it sooner", axes < blows, axes + " against " + blows);
             // Parry: nothing gets through, the attacker reels and is open to one stronger blow.
             ready(Items.IRON_SWORD); raise(2);
             float parried = blow();
             check("a parry stops the blow for free", parried == 0 && Guard.bar(b) == 100 && Guard.reeling(a), parried + ", bar " + Guard.bar(b) + ", reeling " + Guard.reeling(a));
             check("the reeling one cannot strike", blow() == 0 && Guard.bar(b) == 100, Guard.bar(b));
-            b.stopUsingItem(); for (int i = 0; i < 30; i++) b.doTick(); b.setOnGround(true); b.fallDistance = 0;
+            b.stopUsingItem(); rest(b);
             a.tickCount -= 30;    // the wait for b's swing must not end a's reeling
             float plain = 0, riposte = 0;
             for (int i = 0; i < 2; i++) {
                 a.damageCooldownTime = 0; a.setInvulnerableTime(0); a.setHealth(a.getMaxHealth());
                 b.attack(a); float got = a.getMaxHealth() - a.getHealth();
                 if (i == 0) riposte = got; else plain = got;
-                for (int j = 0; j < 30; j++) b.doTick(); b.setOnGround(true); b.fallDistance = 0;
+                rest(b);
             }
             check("one riposte, half as strong again", riposte > plain * 1.3 && plain > 0, riposte + " against " + plain);
             // Hammering right-click is not a parry.
             ready(Items.IRON_SWORD); raise(3); b.stopUsingItem(); b.tickCount += 3;
             b.gameMode.useItem(b, l, b.getMainHandItem(), InteractionHand.MAIN_HAND); b.tickCount += 2;
-            blow(); check("hammering the button is no parry", !Guard.reeling(a) && Guard.bar(b) < 100, Guard.bar(b));
+            check("hammering the button stops nothing", blow() > 0 && !Guard.reeling(a), b.getHealth());
             // A parried arrow turns round and belongs to the one who turned it.
             ready(Items.IRON_SWORD); raise(2);
             var arrow = EntityTypes.ARROW.create(l, EntitySpawnReason.COMMAND);

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:paper",
+  "minecraft:gunpowder",
+  "#minecraft:dyes"
+ ],
+ "result": {
+  "id": "eternia:party_popper",
+  "count": 4
+ }
+}

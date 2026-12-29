@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "eternia:block/boing_blue_top",
+  "side": "eternia:block/boing_blue_side",
+  "bottom": "eternia:block/boing_gills"
+ }
+}

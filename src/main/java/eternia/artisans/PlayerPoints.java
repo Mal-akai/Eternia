@@ -18,6 +18,8 @@ public final class PlayerPoints {
     private static void dirty(ServerPlayer p) { Meditation.get(p).setDirty(); Energy.sync(p); }
 
     /** Spendable points (natural + fused). */
+    /** Body ranks earned and not spent yet. */
+    public static int freeRanks(ServerPlayer p) { return Cultivation.freeRanks(journal(p)); }
     public static int free(ServerPlayer p) { var d = d(p); return Cultivation.naturalFree(d) + Cultivation.fusedFree(d); }
 
     /** Adds natural points (admin and test use). */

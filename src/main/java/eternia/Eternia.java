@@ -34,6 +34,7 @@ public final class Eternia {
         eternia.rewards.Rewards.register(bus);
         eternia.guide.Guide.register(bus);
         eternia.hunt.Hunts.register(bus);
+        eternia.fun.Fun.register(bus);
         eternia.mythical.Mythical.register(bus);
         eternia.race.DragonLook.register(bus);
         eternia.race.RaceLook.register(bus);
@@ -43,6 +44,7 @@ public final class Eternia {
         eternia.playtest.Playtest.register(bus);   // temporary: the playtest menu
         eternia.dev.Smoke.install();
         if (Boolean.getBoolean("eternia.swordshots")) eternia.dev.SwordShots.install();
+        if (Boolean.getBoolean("eternia.funshots")) eternia.dev.FunShots.install();
         eternia.dev.LegendaryProfiles.install();
         NeoForge.EVENT_BUS.addListener(eternia.artisans.Pathways::register);
         NeoForge.EVENT_BUS.addListener(eternia.item.ItemEssence::commands);

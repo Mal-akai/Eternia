@@ -39,6 +39,8 @@ public final class SwordplayClient {
     private static void tick(PlayerTickEvent.Pre e) {
         if (!(e.getEntity() instanceof LocalPlayer p) || p != Minecraft.getInstance().player) return;
         if (toldFor != p) { toldFor = p; told = false; }
+        // Judged when the sword goes up: what the server says after that is about the next raise.
+        if (!guarding(p)) timed = Guard.ready(p);
         boolean held = STAB.isDown() && Minecraft.getInstance().gui.screen() == null;
         if (held != told) { told = held; ClientPacketDistributor.sendToServer(new Swordplay.Stab(held)); }
         if (!held) return;
@@ -48,18 +50,29 @@ public final class SwordplayClient {
     }
 
     private static final int BAR = 42;
+    /** Whether the present raise is in time to stop blows. */
+    private static boolean timed = true;
 
-    /** The guard bar below the crosshair: only while guarding or while the guard is not whole; red and blinking when broken. */
+    /**
+     * The guard bar below the crosshair, while guarding, while the guard is not whole and while a new raise would not count;
+     * red and blinking when broken. The strip under it runs out with the time in which the sword stops blows: gold parries,
+     * white blocks, and grey means shots only.
+     */
     private static void bar(RenderGuiLayerEvent.Post e) {
         var mc = Minecraft.getInstance();
         if (!e.getName().equals(VanillaGuiLayers.CROSSHAIR) || mc.player == null || mc.player.isSpectator()) return;
         int now = Guard.bar(mc.player);
-        if (now >= Guard.FULL && !guarding(mc.player)) return;
+        boolean up = guarding(mc.player);
+        if (now >= Guard.FULL && !up && Guard.ready(mc.player)) return;
         var g = e.getGuiGraphics();
         int x = (g.guiWidth() - BAR) / 2, y = g.guiHeight() / 2 + 14;
         g.fill(x - 1, y - 1, x + BAR + 1, y + 4, 0xc0101014);
         if (now < 0) { g.fill(x, y, x + BAR, y + 3, mc.player.tickCount / 4 % 2 == 0 ? 0xffd04030 : 0xff702018); return; }
         g.fill(x, y, x + BAR * now / Guard.FULL, y + 3, now <= 35 ? 0xffe07040 : 0xffeac27c);
+        g.fill(x - 1, y + 4, x + BAR + 1, y + 7, 0xc0101014);
+        int age = mc.player.getTicksUsingItem(), left = !up || !timed ? 0 : Guard.BLOCK - age;
+        if (left > 0) g.fill(x, y + 4, x + BAR * left / Guard.BLOCK, y + 6, age < Guard.WINDOW ? 0xffffd84a : 0xffffffff);
+        else g.fill(x, y + 4, x + BAR, y + 6, 0xff50505a);
     }
 
     /** Whether this player is holding up the sword in their main hand (for the model). */
