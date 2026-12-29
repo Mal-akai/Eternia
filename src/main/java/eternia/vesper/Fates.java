@@ -84,6 +84,6 @@ final class Fates {
         var counts=new EnumMap<Kind,Integer>(Kind.class);
         for(int i=0;i<10000;i++) counts.merge(category(i),1,Integer::sum);
         for(var k:Kind.values()) if(counts.get(k)!=k.weight||ALL.stream().noneMatch(f->f.kind==k))throw new IllegalStateException("Fate distribution "+k);
-        return "Vesper catalogue OK: "+ALL.size()+" outcomes; "+counts;
+        return "Gribble catalogue OK: "+ALL.size()+" outcomes; "+counts;
     }
 }

@@ -33,12 +33,25 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.minecraft.commands.CommandSourceStack;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.*;
 import static net.minecraft.commands.Commands.*;
 
 public final class Vesper {
     private Vesper() {}
+    public static final String SHOP = "Gribble's Grabables";
+    private static final String MERCHANT_NAME = "Gribble | " + SHOP;
+    private static final String[] GREETINGS = {
+        "Welcome to Gribble's Grabables! Grab a grabable. That's why they're called that.",
+        "I remember every recipe perfectly. Which bottle I put it in? Not a clue!",
+        "This one grants the power of a god! Or ears. I forget which.",
+        "I invented an immortality potion yesterday. Hang on... was it immortality or instant mortality?",
+        "Thirty-two emeralds! I counted them twice. Once yesterday and once tomorrow.",
+        "Labels? Brilliant idea! Remind me to invent those."
+    };
     private static final String RECORD="vesperFates", FATAL="vesperFinalPending", MERCHANT="eternia_vesper";
     private static final DeferredRegister.Items ITEMS=DeferredRegister.createItems("eternia");
     private static final DeferredRegister<CreativeModeTab> TABS=DeferredRegister.create(Registries.CREATIVE_MODE_TAB,"eternia");
@@ -50,11 +63,12 @@ public final class Vesper {
             .component(DataComponents.CONSUMABLE,Consumables.defaultDrink().build()));
     public static void register(IEventBus bus) {
         ITEMS.register(bus); ATTACHMENTS.register(bus);
-        TABS.register("vesper",()->CreativeModeTab.builder().title(Component.literal("Madame Vesper"))
+        TABS.register("vesper",()->CreativeModeTab.builder().title(Component.literal(SHOP))
             .icon(()->new ItemStack(DRAUGHT.get())).displayItems((params,out)->out.accept(DRAUGHT.get())).build());
         TABS.register(bus);
         NeoForge.EVENT_BUS.addListener(Vesper::tick);
         NeoForge.EVENT_BUS.addListener(Vesper::merchant);
+        NeoForge.EVENT_BUS.addListener(Vesper::greet);
         NeoForge.EVENT_BUS.addListener(Vesper::commands);
     }
     /** All mystery bottles are identical; the server chooses a result only after consumption. */
@@ -84,6 +98,7 @@ public final class Vesper {
             return super.finishUsingItem(stack,level,who);
         }
         @Override public void appendHoverText(ItemStack stack,TooltipContext context,TooltipDisplay display,Consumer<Component> lines,TooltipFlag flag) {
+            lines.accept(Component.literal("Gribble forgot what was in this bottle.").withStyle(ChatFormatting.GOLD));
             lines.accept(Component.literal("Unknown permanent fate. Even milk or ordinary death cannot undo it.").withStyle(ChatFormatting.LIGHT_PURPLE));
             lines.accept(Component.literal("May cause irreversible RP death and character reset.").withStyle(ChatFormatting.RED));
             lines.accept(Component.literal("Crouch + hold use to accept the risk.").withStyle(ChatFormatting.GRAY));
@@ -105,7 +120,7 @@ public final class Vesper {
         boolean fresh=current.add(f.id());
         PlayerPoints.journal(p).putString(RECORD,String.join(",",current));PlayerPoints.save(p);
         enforce(p,current);
-        p.sendSystemMessage(Component.literal("VESPER • "+f.name()+" — "+f.description()+(fresh?" (Permanent)":" (Already part of your soul.)"))
+        p.sendSystemMessage(Component.literal("GRIBBLE • "+f.name()+" — "+f.description()+(fresh?" (Permanent)":" (Already part of your soul.)"))
             .withStyle(f.kind()==Fates.Kind.CURSE?ChatFormatting.RED:ChatFormatting.LIGHT_PURPLE));
     }
     static Identifier modifier(Fates.Fate f,int index) {return Identifier.fromNamespaceAndPath("eternia","vesper_"+f.id()+"_"+index);}
@@ -142,22 +157,38 @@ public final class Vesper {
     }
     private static void merchant(EntityJoinLevelEvent e) {
         // An uncommon replacement for a natural wandering trader. Already saved encounters never reroll their stock.
-        if(e.loadedFromDisk()||!(e.getLevel() instanceof ServerLevel l)||!(e.getEntity() instanceof AbstractVillager trader)
-            ||trader.getType()!=EntityTypes.WANDERING_TRADER||trader.entityTags().contains(MERCHANT)||l.dimension()!=Level.OVERWORLD)return;
-        if(l.getRandom().nextInt(5)==0) outfit(trader);
+        if(!(e.getLevel() instanceof ServerLevel l)||!(e.getEntity() instanceof AbstractVillager trader)
+            ||trader.getType()!=EntityTypes.WANDERING_TRADER)return;
+        // Preserve inventory and exhausted trades when an existing merchant from the previous build loads.
+        if(trader.entityTags().contains(MERCHANT)){nameMerchant(trader);return;}
+        if(!e.loadedFromDisk()&&l.dimension()==Level.OVERWORLD&&l.getRandom().nextInt(5)==0) outfit(trader);
     }
     static void outfit(AbstractVillager trader) {
         trader.addTag(MERCHANT);
-        trader.setCustomName(Component.literal("Madame Vesper • Witch of Chance").withStyle(ChatFormatting.LIGHT_PURPLE));
-        trader.setCustomNameVisible(true);
+        nameMerchant(trader);
         var offers=trader.getOffers();offers.clear();
         offers.add(new MerchantOffer(new ItemCost(Items.EMERALD,32),new ItemStack(DRAUGHT.get()),3,0,0f));
     }
+    private static void nameMerchant(AbstractVillager trader) {
+        trader.setCustomName(Component.literal(MERCHANT_NAME).withStyle(ChatFormatting.GOLD));
+        trader.setCustomNameVisible(true);
+    }
+    private static void greet(PlayerInteractEvent.EntityInteract e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)||e.getHand()!=InteractionHand.MAIN_HAND
+            ||!(e.getTarget() instanceof AbstractVillager trader)||!trader.entityTags().contains(MERCHANT)||!trader.isAlive())return;
+        p.sendSystemMessage(Component.literal("Gribble: ").withStyle(ChatFormatting.GOLD)
+            .append(Component.literal(GREETINGS[p.getRandom().nextInt(GREETINGS.length)]).withStyle(ChatFormatting.WHITE)));
+    }
     private static void commands(RegisterCommandsEvent e) {
-        e.getDispatcher().register(literal("vesper")
+        e.getDispatcher().register(command("gribble"));
+        // Older playtest commands remain available; no saved potion or fate identifiers are renamed.
+        e.getDispatcher().register(command("vesper"));
+    }
+    private static LiteralArgumentBuilder<CommandSourceStack> command(String root) {
+        return literal(root)
             .then(literal("fate").executes(c->{
                 var p=c.getSource().getPlayerOrException();var ids=owned(p);
-                p.sendSystemMessage(Component.literal(ids.isEmpty()?"You have no Vesper fates.":"Permanent fates of your incarnation:"));
+                p.sendSystemMessage(Component.literal(ids.isEmpty()?"You have no fates from Gribble's Grabables.":"Permanent fates of your incarnation:"));
                 for(String id:ids){var f=Fates.find(id);p.sendSystemMessage(Component.literal(f.name()+" — "+f.description()));}
                 return 1;
             }))
@@ -175,37 +206,45 @@ public final class Vesper {
                         var p=c.getSource().getPlayerOrException();var f=Fates.find(com.mojang.brigadier.arguments.StringArgumentType.getString(c,"outcome"));
                         if(f==null||!PlayerPoints.systemus(p)||Creation.pending(p))return 0;
                         apply(p,f);return 1;
-                    }))))
-        );
+                    }))));
+
     }
     /** Isolated mock character: no live player is wiped by a launch test. */
     public static String smoke(ServerLevel l) {
         var report=Fates.smoke();
+        var trader=EntityTypes.WANDERING_TRADER.create(l,EntitySpawnReason.COMMAND);
+        if(trader==null)throw new IllegalStateException("Gribble could not be created");
+        outfit(trader);
+        if(!MERCHANT_NAME.equals(trader.getCustomName().getString())||trader.getOffers().size()!=1)
+            throw new IllegalStateException("Gribble shop name or stock is missing");
+        var original=trader.getOffers().get(0);
+        nameMerchant(trader);
+        if(trader.getOffers().get(0)!=original)throw new IllegalStateException("Gribble rename replaced stock");
         if(!l.getServer().isDedicatedServer())return report;
         var at=l.getRespawnData().pos();
         ServerPlayer p=eternia.dev.Mock.join(l,"vesper",at.getX()+.5,at.getY()+2,at.getZ()+.5);
         try {
-            if(!PlayerPoints.systemus(p))throw new IllegalStateException("Vesper test needs active Systemus");
+            if(!PlayerPoints.systemus(p))throw new IllegalStateException("Gribble test needs active Systemus");
             PlayerPoints.body(p);
             apply(p,Fates.find("rabbit"));apply(p,Fates.find("owl_sight"));apply(p,Fates.find("iron_heart"));
             var hp=p.getMaxHealth();apply(p,Fates.find("iron_heart"));
             if(hp!=p.getMaxHealth()||owned(p).size()!=3||p.getData(LOOK)!=3)
-                throw new IllegalStateException("Vesper duplicate/appearance");
+                throw new IllegalStateException("Gribble duplicate/appearance");
             p.removeAllEffects();enforce(p,owned(p));
-            if(!p.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION))throw new IllegalStateException("Vesper milk bypass");
+            if(!p.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION))throw new IllegalStateException("Gribble milk bypass");
             p=eternia.dev.Mock.again(p);enforce(p,owned(p));
-            if(owned(p).size()!=3||p.getData(LOOK)!=3)throw new IllegalStateException("Vesper journal lost on relog");
+            if(owned(p).size()!=3||p.getData(LOOK)!=3)throw new IllegalStateException("Gribble journal lost on relog");
             p.getInventory().setItem(0,new ItemStack(Items.DIAMOND,32));
             p.getEnderChestInventory().setItem(0,new ItemStack(Items.EMERALD,32));
             com.eternia.glory.GloryLedger.get(l.getServer()).set(p.getUUID(),5);
             PlayerPoints.learn(p,"dash");PlayerPoints.grant(p,50);
             apply(p,Fates.find("final_death"));
-            if(!PlayerPoints.savedJournal(p).getBooleanOr(FATAL,false))throw new IllegalStateException("Vesper fatal roll not saved");
+            if(!PlayerPoints.savedJournal(p).getBooleanOr(FATAL,false))throw new IllegalStateException("Gribble fatal roll not saved");
             if(!settleFatal(p)||!Creation.pending(p)||!eternia.creation.WhiteRoom.in(p)
                     ||!p.getInventory().isEmpty()||!p.getEnderChestInventory().isEmpty()
                     ||com.eternia.glory.shop.Purse.bank(p)!=0||!PlayerPoints.skills(p).isEmpty()
                     ||!owned(p).isEmpty()||p.getData(LOOK)!=0||settleFatal(p))
-                throw new IllegalStateException("Vesper reincarnation wipe failed");
+                throw new IllegalStateException("Gribble reincarnation wipe failed");
             return report+"; persistence, duplicates, milk, and RP reset passed";
         } finally {eternia.dev.Mock.leave(p);}
     }
