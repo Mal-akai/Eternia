@@ -40,7 +40,9 @@ final class Client extends Screen {
     Client(Signal s){super(Component.literal("Eternia Guidebook"));update(s);}
     static void receive(Signal s){
         Minecraft mc=Minecraft.getInstance();
-        if(s.mode()==0){
+        // The command opens the step-by-step guide in the Codex; the book opens itself.
+        if(s.mode()==3&&s.token()==1)eternia.codex.Codex.open(eternia.codex.Codex.GUIDE);
+        else if(s.mode()==0){
             if(mc.gui.screen() instanceof Client c)c.closeAt=System.nanoTime()+60000000;
         }else if(mc.gui.screen() instanceof Client c)c.update(s);
         else mc.gui.setScreen(new Client(s));
@@ -227,21 +229,22 @@ final class Client extends Screen {
             if(item!=null)icon(g,item,cx,cy,.85f);
         }
     }
+    /** The first ten pages, in few and easy words. The whole walkthrough is in the Codex (eternia.guide.Quest). */
     static final String[] START_HEADINGS={
-        "Welcome to Eternia","Your character","Tao & the soul","Physical training",
-        "Systemus & Magikas","Enchanting & ink","Keys & Glory","Playtest tools","Native forging","Dap your allies"
+        "Start here","Your skills","Your 3 bars","Get stronger",
+        "Satchels","Magic on gear","Dungeons","Jobs","Make your own gear","Dap your friends"
     };
     static final String[][] START_LINES={
-        {"Begin in a primordial","world. Build its history.","","Everything has a soul.","Your Word is hidden.","Its affinity may be","visible in the menu.","","Press J to begin."},
-        {"Press J to inspect","Anatomy, Skill tree,","Resistances and Stats.","Select a body part.","Use + to draft a rank.","Apply commits it.","","Committed ranks","cannot be refunded."},
-        {"Tao is your soul's","energy. The HUD shows","current / capacity.","Food, sunlight and","defeating creatures","restore energy.","/eternia absorb","draws ambient Tao.","Overfill can hurt."},
-        {"Fight, mine and use","Stamina skills to earn","Physical Points.","Cast Mana skills to","earn Magika Points.","","50 points = 1 rank.","A strong foe doubles","what you earn."},
-        {"Systemus starts dormant.","When returned, eligible","souls gain a Monarch.","/eternia cultivate 5","converts Tao into workers.","/eternia fuse 50","binds free workers as PP.","Workers sustain Mana.","Native souls use Tao."},
+        {"\u00a7lThe big guide is in","\u00a7lyour Codex.","","Press J and","click \u00a7lGuide\u00a7r.","","It tells you what to do","step by step, for the","whole game."},
+        {"Look at the boxes near","your items. Each box","shows a \u00a7lkey\u00a7r and a skill.","","Your power is on \u00a7lR\u00a7r.","","Move skills in","\u00a7lCodex > Skills\u00a7r."},
+        {"\u00a7lOrange: Stamina\u00a7r","Run and fight.","","\u00a7lPurple: Mana\u00a7r","Use magic.","","\u00a7lTeal: Tao\u00a7r","Your soul's energy.","Eat to fill it."},
+        {"\u00a7lFight and mine\u00a7r for","body points.","\u00a7lUse magic\u00a7r for","magic points.","","Rank 1 takes longest.","Spend ranks in","\u00a7lCodex > Character\u00a7r.","You can't undo it."},
+        {"A bag full of loot!","Hold it, right-click.","","Get them from","\u00a7lmonsters\u00a7r, from \u00a7ljobs\u00a7r","and","\u00a7l1 free every day\u00a7r."},
         {"Put your item and ink","in an enchanting table.","Pick a line, then","trace the pattern.","","\u00a7lBetter ink writes","\u00a7lstronger enchants.","Ink sac + glass bottle,","then crystal dust."},
-        {"Right-click a blank","dungeon key to awaken.","Right-click again to","open a portal. The","key is consumed.","Right-click a God Coin","to toss it; read chat.","/glory flipstats","counts both faces."},
-        {"Creative: find Eternia","in the inventory tabs.","Cheats/operator only:","/eternia admin points","@s 500","grants 10 test ranks.","/eternia admin workers","@s 500 (Monarch only).","Use /eternia status."},
-        {"Sneak + use a smithing","table empty-handed.","Bring 5 ingots, grip","material and 1 coal.","Esc saves your work.","Pure Mythril guards","boost rune levels +2.","Mine fallen stars for","Star Metal. Beware Mana!"},
-        {"Crouch + right-click","another player empty-","handed. They must","return the offer.","Or /dap <player>.","A clean dap restores","stamina; rare resonance","gives a bigger boost.","/dap profile"}
+        {"\u00a7lHold right-click\u00a7r with","a dungeon key to","see what is inside.","","\u00a7lRight-click again\u00a7r to","open the portal.","","Beat the guardian,","then \u00a7lget out fast\u00a7r!"},
+        {"Make a \u00a7lBounty Board\u00a7r:","5 planks, 1 paper,","2 sticks.","","Press \u00a7lAccept\u00a7r, do the","job, press \u00a7lClaim\u00a7r.","You get a satchel.","New jobs come every","20 minutes."},
+        {"\u00a7lEmpty hand, sneak,","\u00a7lright-click\u00a7r a","smithing table.","","You need 5 ingots,","1 oak plank or leather,","and 1 coal.","","Esc saves your work."},
+        {"\u00a7lSneak + right-click\u00a7r a","player with an empty","hand. They do it back.","Or type /dap <player>.","","A good dap fills","your \u00a7lstamina\u00a7r."}
     };
     void manual(GuiGraphicsExtractor g,int x,int y){
         float scale=(float)Math.min(1,Math.min((width-8.0)/298,(height-8.0)/186));

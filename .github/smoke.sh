@@ -24,6 +24,7 @@ grep -q "Eternia smoke: daily OK" smoke-server.log || fail "daily satchel: $(gre
 grep -q "Eternia smoke: loot OK" smoke-server.log || fail "loot tables: $(grep -o "loot FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Done (" smoke-server.log || fail "server did not finish starting" smoke-server.log
 grep -q "Eternia smoke: hunts OK" smoke-server.log || fail "monster parts, recipes or bounties failed: $(grep -o "hunts FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: guide OK" smoke-server.log || fail "beginner guide: $(grep -o "guide FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: workshop OK" smoke-server.log || fail "smithing and automation" smoke-server.log
 grep -q "Eternia smoke: dragon builds OK" smoke-server.log || fail "dragon builds: $(grep -o "dragon builds FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: wild dragons and lairs OK" smoke-server.log || fail "wild dragons and lairs: $(grep -o "wild dragons and lairs FAILED.*" smoke-server.log | head -1)" smoke-server.log
@@ -80,6 +81,7 @@ grep -q "Eternia smoke: appearance OK" smoke-client.log || fail "the Appearance 
 grep -q "Eternia smoke: skill tabs OK" smoke-client.log || fail "the Ability, Tao and Physical tabs ignore clicks" smoke-client.log
 grep -q "Eternia smoke: soul tree cards OK" smoke-client.log || fail "soul tree: $(grep -o "soul tree cards FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep "Eternia smoke: bestiary" smoke-client.log | grep -q ", 0 missing" || fail "bestiary: $(grep -o "Eternia smoke: bestiary.*" smoke-client.log | head -1)" smoke-client.log
+grep -q "Eternia smoke: guide tab Help OK" smoke-client.log || fail "the beginner guide's tabs ignore clicks" smoke-client.log
 grep -q "natural ground OK" smoke-client.log || fail "quakes no longer know natural ground from built blocks" smoke-client.log
 grep -q "Eternia smoke: glory shop OK" smoke-client.log || fail "glory shop: $(grep -o "glory shop FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "gift themes OK" smoke-client.log || fail "the three abilities of a roll do not belong together" smoke-client.log

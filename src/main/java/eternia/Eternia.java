@@ -29,6 +29,7 @@ public final class Eternia {
         eternia.vfx.EnchantVisuals.register();
         eternia.sites.Sites.register(bus);
         eternia.rewards.Rewards.register(bus);
+        eternia.guide.Guide.register(bus);
         eternia.hunt.Hunts.register(bus);
         eternia.mythical.Mythical.register(bus);
         eternia.race.DragonLook.register(bus);
