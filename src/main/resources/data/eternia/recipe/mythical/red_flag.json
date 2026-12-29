@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RWW",
+    "RNW",
+    "R  "
+  ],
+  "key": {
+    "R": "minecraft:lightning_rod",
+    "W": "minecraft:red_wool",
+    "N": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "eternia:red_flag",
+    "count": 1
+  }
+}

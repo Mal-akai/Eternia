@@ -3,6 +3,7 @@ package eternia.codex;
 import eternia.creature.Roster;
 import eternia.mimic.Kind;
 import eternia.mythical.Aurelith;
+import eternia.mythical.Ohmen;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -74,6 +75,11 @@ final class Bestiary {
             + "\n**How to beat it:** {+break the crystals it puts on the ground, then hit the ones on its back} until it goes **Bankrupt**. It then lies helpless and takes triple damage."
             + "\n**How to call it:** put a lodestone under open sky, a gold block 3 blocks out on each of the 4 sides and an amethyst block 2 blocks out on each of the 4 diagonals. Then use a **Down Payment** on the lodestone.",
             Aurelith.HEALTH, facts(Aurelith.HEALTH, number(Aurelith.ATTACK), 0, "Only comes when called", "{-Attacks on sight}")));
+        out.add(new Entry(Section.MYTHICAL, "Ohmen",
+            "**The Short Circuit.** A bull struck by so much lightning that it kept some. Running charges it up, and the bar is its **Current**: {-at 100% it turns into a lightning bolt}, crosses the field again and again, and lands hard. Leave the circles."
+            + "\n**How to beat it:** put up **lightning rods** and {+make it charge past one}. All its Current runs into the ground and it goes down **Grounded**: helpless for 8 seconds, taking triple damage. A used rod needs a minute to cool, so bring several."
+            + "\n**How to call it:** put a lightning rod under open sky, a redstone block 3 blocks out on each of the 4 sides and a copper block 2 blocks out on each of the 4 diagonals. Then use a **Red Flag** on the rod.",
+            Ohmen.HEALTH, facts(Ohmen.HEALTH, number(Ohmen.ATTACK), 0, "Only comes when called", "{-Attacks on sight}")));
         dragons(out);
         var byName = new LinkedHashMap<String, Roster.Def>();
         for (var d : Roster.ALL.values()) byName.put(d.name(), d);

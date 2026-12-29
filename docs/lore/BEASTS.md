@@ -33,11 +33,13 @@
 >
 > ***Systemus***: Systemus is an entity made of pure magikas, without a physical body. It serves as the central control for the hive mind of magikas within the ecosystem. Systemus aids organisms in adjusting and utilizing their magical powers. It also regulates, creates, and has full control over tombs, vaults, and labyrinths. Acting as the brain of the entire ecosystem, Systemus ensures the efficient functioning of the magical world.
 
+**Only tiers 5 to 8 are being built.** GOD/Noxys, 29 Dec 2026: "you only need to make godly pets and below". Tiers 1 to 4 stay lore.
+
 ## Where the beasts in the mod fit
 
 Claude's proposal, not confirmed:
 
-- **7. Mythical Beasts:** Aurelith, the Living Hoard (`docs/MYTHICAL_BEASTS.md`).
+- **7. Mythical Beasts:** Aurelith, the Living Hoard, and Ohmen, the Short Circuit (`docs/MYTHICAL_BEASTS.md`).
 - **8. Bosses:** Eclipse Behemoth, Dawn Colossus, Behir, Purple Worm and Roc (`tier` 5 in `creatures.json`, a separate number that runs the other way), dungeon bosses, The Crypt Keeper, the Ender Dragon and the Wither.
 - **Not on the ladder:** dragons, which have ranks of their own, and all other creatures.
 
@@ -46,4 +48,4 @@ Claude's proposal, not confirmed:
 - **Titans.** On 26 Dec 2026 GOD/Noxys said the Titans were never created in this timeline, because Cain was never born. Tier 3 here is Titans, sons of Titanus. They have been asked whether these are the same.
 - **Titan is also a dragon rank** (`docs/lore/DRAGONS.md`). Rename it?
 - **Solstice** is named beside Systemus and Titanus as an artificial authority in `docs/Claude_Handoff.md`. Is it Equinox under an older name?
-- **Fights between beasts.** The game has no rule yet that keeps ranked beasts from fighting other kinds. Kept monsters do hunt each other (`docs/EVOLUTIONS.md`).
+- **Fights between beasts.** Mythical Beasts leave tier 5 creatures and each other alone. Nothing yet stops those creatures from starting it. Kept monsters do hunt each other (`docs/EVOLUTIONS.md`).

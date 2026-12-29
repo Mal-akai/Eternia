@@ -25,6 +25,12 @@ ROSE = ramp('24121c 47222e 6e3a42 97585a bd7f76 dfac98 f9dcc6')
 VIOLET = ramp('220a3e 45178a 6d2bc4 9450ec b983ff dbb8ff fbf1ff')
 SKIN = ramp('1d0f1e 351a30 55293f 7a3d4c 9f5654 c47a62 e3a878')         # wing skin: plum at the arm, amber at the rim
 BONE = ramp('5a3f22 8f6a30 c49a45 ecca74 fff2bd')
+COAT = ramp('0a0c14 141a29 212a3f 313e58 485770 687990 97a6b6')          # storm cloud, nearly black
+STONE = ramp('15171d 272b35 3d434f 575f6b 788089 a0a6ab d2d5d3')
+HORN = ramp('2b2320 4a3d35 6e5d4f 968270 bca990 dccdb4 f5ecd8')
+SPARK = ramp('0b1c4a 143a8f 1f5fd6 3f8cff 78b8ff b9deff f4fbff')
+# Lightning changes colour with its heat (docs/EFFECT_RULES.md): purple, blue, yellow, white. One set per glow level.
+HEATED = [ramp('1d0f4a 3a1f8f 5c38d6 8a5cff ac8bff d3c0ff f8f4ff'), SPARK, ramp('4a2c08 8f5a10 d6951a ffd92e ffe873 fff3b5 fffdf0'), ramp('2b3a5a 5f769c a3b8d6 dbe6f7 eef3ff f8faff ffffff')]
 
 def patch(i, j, seed):
     """-1..1 in ragged clusters of a few pixels, so tone changes read as chipped stone and not as noise."""
@@ -180,6 +186,87 @@ def aurelith():
     both(cluster, 'hoard{s}thigh', (30, 45, 34), (1, .7, .3), 18, ['gold', 'rose', 'gold', 'gold'], .6, 4); both(cluster, 'hoard{s}wrist', (147, 84, -31), (.25, 1, -.35), 15, ['gold', 'gold', 'gold'], .6, 2)
     return 'aurelith', aurelith_moves()
 
+# ---------------------------------------------------------------- Ohmen, the Short Circuit
+SPINE = [(0, 74, 54), (0, 82, 70), (0, 80, 90), (0, 69, 110), (0, 60, 130), (0, 62, 150), (0, 74, 167)]
+HORNS = [(11, 80, -72), (25, 85, -69), (37, 84, -73), (45, 79, -83), (48, 78, -96), (46, 84, -108), (41, 94, -115)]
+
+NAPE = (0, 70, -58)
+def tuft(b, o, s, rot=(0, 0, 0), piv=None):
+    """A mat of hair: only its sides are drawn, and their lower edges are ragged."""
+    box(b, o, s, 'fur', rot, piv, faces=FACES[:4])
+def ohmen():
+    bone('root', None, (0, 0, 0)); bone('body', 'root', (0, 64, 4)); bone('chest', 'body', (0, 70, -10)); bone('hips', 'body', (0, 64, 28))
+    bone('neck1', 'chest', (0, 74, -42)); bone('head', 'neck1', (0, 68, -60)); bone('lowerjaw', 'head', (0, 54, -74)); pairs('{s}horn', 'head', (12, 80, -72)); pairs('{s}earhorn', 'head', (13, 72, -64))
+    for i in range(6): bone(f'tail{i + 1}', f'tail{i}' if i else 'hips', SPINE[i])
+    pairs('{s}frontleg', 'chest', (20, 72, -28)); pairs('{s}frontfore', '{s}frontleg', (24, 40, -24)); pairs('{s}frontfoot', '{s}frontfore', (24, 11, -30))
+    pairs('{s}backleg', 'hips', (17, 66, 40)); pairs('{s}backfore', '{s}backleg', (21, 40, 30)); pairs('{s}backfoot', '{s}backfore', (21, 11, 42))
+    # Lightning glass: hit it and the charge leaks out.
+    bone('hoardhump', 'chest', (0, 104, -18)); bone('hoardback', 'body', (0, 90, 8)); bone('hoardhips', 'hips', (0, 82, 36)); bone('hoardbolt', 'tail6', SPINE[6])
+
+    # Trunk: all shoulder, falling away to narrow hips.
+    flank('chest', (0, 74, 2), (0, 76, -44), 54, 60, 'coat'); flank('chest', (0, 92, -6), (0, 92, -34), 36, 32, extra=2, mat='coat'); flank('body', (0, 67, 30), (0, 71, -4), 44, 46, 'coat'); flank('hips', (0, 63, 54), (0, 66, 26), 40, 42, 'coat')
+    for m in (1, -1):
+        for z, y, w, h in ((-44, 72, 22, 34), (-24, 64, 22, 40), (-4, 60, 18, 38)): tuft('chest', [27 * m - 2, y - 14, z], [4, h, w], [0, 0, 7 * m])
+        tuft('body', [21 * m - 1.5, 38, 6], [3, 26, 26], [0, 0, 5 * m]); tuft('hips', [18 * m - 1.5, 42, 28], [3, 22, 20], [0, 0, 5 * m])
+        for z, l, a in ((-40, 26, 30), (-22, 30, 34), (-2, 24, 30)): tuft('chest', [14 * m - 2, 80, z], [4, l, 20], [0, 0, a * m])
+    tuft('chest', [-20, 30, -48], [40, 34, 4], [10, 0, 0]); tuft('chest', [-15, 26, -40], [30, 30, 4], [4, 0, 0]); tuft('body', [-12, 34, 0], [24, 16, 4])
+    plate('chest', [22, 62, -46], [8, 34, 24], [0, 6, -12], vein=True); plate('hips', [16, 56, 34], [7, 26, 22], [0, 4, -10], vein=True)
+    # Neck and head: carried low, a stone brow made for walking through things.
+    flank('neck1', (0, 74, -40), (0, 68, -60), 38, 42, 'coat')
+    for m in (1, -1):
+        for z, l in ((-62, 34), (-50, 40)): tuft('neck1', [18 * m - 2, 84 - l, z], [4, l, 15], [0, 0, 9 * m])
+        tuft('neck1', [7 * m - 9, 84, -62], [18, 14, 26], [12, 0, 16 * m])
+    tuft('neck1', [-16, 30, -62], [32, 32, 4], [12, 0, 0]); tuft('neck1', [-12, 24, -54], [24, 32, 4], [6, 0, 0])
+    box('head', [-14, 58, -80], [28, 25, 22], 'coat'); box('head', [-12, 51, -92], [24, 22, 18], 'coat', [-14, 0, 0]); box('head', [-10, 47, -103], [20, 17, 16], 'plate', [-14, 0, 0])
+    box('head', [-11, 47, -106], [22, 11, 7], 'plate', [-14, 0, 0]); box('head', [-17, 76, -84], [34, 11, 19], 'plate', [-6, 0, 0], vein=True); box('head', [-7, 62, -98], [14, 20, 12], 'plate', [-38, 0, 0], vein=True)
+    for m in (1, -1):
+        box('head', [12.4 * m - 2, 65, -85], [4, 5.5, 8], 'spark', [0, 0, 0]); box('head', [12.8 * m - 2.4, 69.5, -86], [4.8, 4, 11], 'plate', [14, 0, 0])
+        box('head', [6 * m - 2, 49, -107.5], [4, 4, 3], 'spark')
+        tuft('head', [13 * m - 1.5, 44, -84], [3, 20, 16], [0, 0, 6 * m]); side = 'left' if m > 0 else 'right'
+        bar(f'{side}earhorn', (14 * m, 72, -63), (30 * m, 66, -58), 9, 4, 'coat'); tuft(f'{side}earhorn', [22 * m - 7, 54, -62], [14, 12, 3])
+        pts = [(x * m, y, z) for x, y, z in HORNS]
+        for i, w in enumerate((14, 12.5, 11, 9, 7, 4.5)):
+            p, q = pts[i], pts[i + 1]; bar(f'{side}horn', p, q, w * .8, w * 1.1, 'horn' if i < 4 else 'spark', 1.5); bar(f'{side}horn', p, q, w * 1.1, w * .8, 'horn' if i < 4 else 'spark', 1.2)
+        for i, (p, q) in enumerate((((8, 45, -108), (9, 38, -109)), ((9, 38, -109), (4, 33, -109)), ((4, 33, -109), (0, 32, -109)))):   # half of the ring through its nose
+            bar('head', (p[0] * m * .8, *p[1:]), (q[0] * m * .8, *q[1:]), 2.6, 2.6, 'spark', .6)
+    box('lowerjaw', [-9, 45, -96], [18, 7, 24], 'coat', [-8, 0, 0]); box('lowerjaw', [-7, 43, -100], [14, 6, 14], 'plate', [-8, 0, 0]); tuft('lowerjaw', [-7, 26, -92], [14, 20, 4]); tuft('lowerjaw', [-5, 24, -86], [10, 22, 4])
+    # Tail: a whip that ends in a bolt.
+    for i in range(6):
+        w = (17, 14, 12, 10, 9, 8)[i]; flank(f'tail{i + 1}', SPINE[i], SPINE[i + 1], w, w, 'coat', 1.5)
+        p, q = SPINE[i], SPINE[i + 1]; a = [q[k] + (p[k] - q[k]) * .16 for k in range(3)]; bar(f'tail{i + 1}', a, q, w + 2, w + 2, 'plate', 0, vein=False)
+        if i < 3: tuft(f'tail{i + 1}', [-1.5, (p[1] + q[1]) / 2 + w * .3, p[2]], [3, 9, 18], [0, 0, 180])
+    zig = [(0, 72, 164), (0, 102, 150), (0, 97, 176), (0, 130, 158), (0, 124, 184), (0, 166, 162)]
+    for i, w in enumerate((9, 14, 13, 12, 9)):
+        p, q = zig[i], zig[i + 1]; bar('hoardbolt', p, q, w * .5, w, 'spark', 2)
+        if i == 4: bar('hoardbolt', [(p[k] + q[k]) / 2 for k in range(3)], (0, 178, 155), 3.4, 5.5, 'spark', 0)
+    # Legs like gateposts, shins armoured, hair over the hooves.
+    limb('{s}frontleg', (21, 76, -28), (24, 38, -24), 22, 27, 'coat'); limb('{s}frontfore', (24, 42, -24), (24, 10, -30), 16, 17, 'coat')
+    limb('{s}backleg', (17, 68, 42), (21, 38, 30), 20, 27, 'coat'); limb('{s}backfore', (21, 42, 30), (21, 10, 42), 14, 15, 'coat')
+    plate('{s}frontfore', [17, 15, -41], [15, 24, 6], [-10, 0, 0], vein=True); plate('{s}backfore', [15, 14, 28], [13, 22, 5], [20, 0, 0], vein=True); plate('{s}frontleg', [30, 42, -38], [6, 26, 22], [0, 0, -5])
+    for s, m in (('left', 1), ('right', -1)):
+        for part, x, z, w in ((f'{s}frontfoot', 24, -32, 21), (f'{s}backfoot', 21, 41, 18)):
+            for k in (1, -1): box(part, [x * m + k * w * .26 - w * .23, 0, z - 13], [w * .46, 9, 21], 'hoof', [0, -k * 5, 0]); box(part, [x * m + k * w * .26 - w * .2, 0, z - 16], [w * .4, 6, 6], 'hoof', [0, -k * 8, 0])
+            box(part, [x * m - w * .1, 1, z - 12], [w * .2, 5, 16], 'spark'); box(part, [x * m - w * .42, 8, z - 9], [w * .84, 6, 17], 'coat')
+            tuft(part, [x * m - w * .5, 2, z - 11], [w, 13, 20]); tuft(part, [x * m - w * .6, 6, z - 12], [w * 1.2, 12, 23])
+        tuft(f'{s}frontleg', [24 * m - 13, 32, -40], [26, 18, 30]); tuft(f'{s}backleg', [20 * m - 11, 32, 18], [22, 18, 26])
+    # Lightning glass, grown where bolts have struck it.
+    cluster('hoardhump', (0, 102, -20), (0, .95, .3), 46, ['glass'] * 5, .5, .7)
+    for x, z, d, l in ((13, -34, (.7, 1, -.3), 27), (15, -10, (.8, 1, .35), 30), (0, 0, (0, 1, .8), 30), (0, -40, (0, 1, -.6), 22)):
+        for m in ((1, -1) if x else (1,)): cluster('hoardhump', (x * m, 100 if x else 101, z), (d[0] * m, *d[1:]), l, ['glass'] * 3, .55, x + z)
+    cluster('hoardback', (0, 90, 12), (0, 1, .5), 25, ['glass'] * 4, .6, 2); cluster('hoardback', (0, 87, 26), (0, 1, .6), 19, ['glass'] * 3, .6, 4); cluster('hoardhips', (0, 84, 40), (0, 1, .75), 15, ['glass'] * 3, .6, 1)
+    both(cluster, 'hoardhump', (28, 78, -30), (1, .55, .1), 18, ['glass'] * 3, .6, 3)
+    # A head this heavy is most of the threat: build it at a natural size, then enlarge it from the neck.
+    big = {'head', 'lowerjaw', 'lefthorn', 'righthorn', 'leftearhorn', 'rightearhorn'}; base = NAPE; grow = 1.3
+    def out(v): return [round(base[k] + (v[k] - base[k]) * grow + (0, -5, 0)[k], 2) for k in range(3)]
+    for name in big:
+        by[name]['pivot'] = out(by[name]['pivot'])
+        for c in by[name]['cubes']:
+            c['origin'] = out(c['origin']); c['size'] = [round(v * grow, 2) for v in c['size']]
+            if 'pivot' in c: c['pivot'] = out(c['pivot'])
+    return 'ohmen', ohmen_moves()
+def plate(b, o, s, rot=(0, 0, 0), **k):
+    for m in (1, -1): box(b.format(s='left' if m > 0 else 'right'), [o[0] if m > 0 else -o[0] - s[0], *o[1:]], s, 'plate', [rot[0], rot[1] * m, rot[2] * m], **k)
+
 # ---------------------------------------------------------------- painting
 def paint_web(w, h, info, seed):
     """Wing skin. Local x runs out along the wing, z runs back; both sides of the body share one drawing."""
@@ -228,23 +315,38 @@ def paint(w, h, mat, face, info, seed):
     for j in range(h):
         for i in range(w):
             down = j / max(1, h - 1) if facing == 0 else .4; chip = patch(i, j, seed); hot = 0
-            if mat in ('gold', 'rose', 'violet'):
-                r = {'gold': GOLD, 'rose': ROSE, 'violet': VIOLET}[mat]
+            if mat in ('gold', 'rose', 'violet', 'glass'):
+                r = {'gold': GOLD, 'rose': ROSE, 'violet': VIOLET, 'glass': SPARK}[mat]
                 t = {'north': 1 - (i + .5) / w, 'east': 1}.get(face, (i + .5) / w); t = info['start'] + (info['end'] - info['start']) * t
                 rim = i in (0, w - 1) and face == 'east' or j in (0, h - 1)
                 v = 1.5 + 3 * t + {'up': .8, 'north': .3, 'south': 0, 'down': -.6, 'east': 1.2}[face] + .8 * chip + (1.1 if rim else 0) + (.9 if (i + j * 2 + seed) % 9 < 2 else 0)
-                if t < .3 and chip + (t - .12) * 7 < 0: c = tone(HIDE, 1.6 + chip)          # still stained with the stone it broke through
+                if t < .3 and chip + (t - .12) * 7 < 0: c = tone(HORN if mat == 'glass' else HIDE, 1.6 + chip)          # still stained with the stone it broke through
                 else: c = tone(r, v); hot = max(1, int(255 * (1 - t * .92))) if v > 2 or mat == 'violet' else 0
-            elif mat == 'hide':
+            elif mat in ('hide', 'coat'):
                 g = smooth(i * .33, j * .42, seed); band = abs(g * 4 % 1 - .5) * 2           # grain curling like wood or cooled lava
-                v = 3 - 1.7 * down + facing * .8 + 1.2 * (band - .5) + .5 * chip; c = tone(HIDE, v)
-            elif mat == 'slab':
+                v = 3 - 1.7 * down + facing * .8 + 1.2 * (band - .5) + .5 * chip; c = tone(COAT if mat == 'coat' else HIDE, v)
+            elif mat in ('slab', 'plate'):
+                stone, seam = (SLAB, GOLD) if mat == 'slab' else (STONE, SPARK)
                 v = 3.2 - 1.6 * down + facing + 1.0 * chip + (1.5 if j == 0 and chip > -.6 else .7 if i == 0 else -1.3 if j == h - 1 or i == w - 1 else 0)
-                c = tone(SLAB, v)
+                c = tone(stone, v)
                 if crack and (i, j) in crack:
                     q, lit = crack[(i, j)]
-                    if q < .75 or q < 1.3 and lit > .7: c = tone(GOLD, 2.4 + 3.4 * lit - q); hot = max(1, int(210 * lit))
-                    else: c = tone(GOLD, .2 + lit * .9) if q < 1.7 else tone(SLAB, .4)
+                    if q < .75 or q < 1.3 and lit > .7: c = tone(seam, 2.4 + 3.4 * lit - q); hot = max(1, int(210 * lit))
+                    else: c = tone(seam, .2 + lit * .9) if q < 1.7 else tone(stone, .4)
+            elif mat == 'fur':                                   # locks of hair, each ending where it likes
+                best = None
+                for row in range(-1, h // 9 + 1):            # rows of overlapping locks, the lower ones underneath
+                    x = i + row * 3 + seed; lock = x // 5; k = x % 5; r = (lock * 7919 + row * 104729 + seed * 31) >> 3
+                    top = row * 9; end = top + 15 + r % 7 - abs(k - 2) * 2.5
+                    if top <= j <= end and end < h + 1: best = (k, (j - top) / (end - top), r); break
+                if best is None: continue
+                k, t, r = best; v = 1.5 + 3.5 * t + (.5, .9, .3, -.3, -1.2)[k] + (r % 5 - 2) * .35 - 1.1 * down; c = tone(COAT, v)
+            elif mat == 'horn':                                  # ringed, paler toward the tip
+                t = {'north': 1, 'south': 0, 'east': i / max(1, w - 1), 'west': 1 - i / max(1, w - 1)}.get(face, 1 - j / max(1, h - 1)); ring = round(t * max(w, h)) % 5
+                v = 2 + 1.6 * t + facing * .9 - down + .5 * chip + (-1.3 if ring == 0 else .5 if ring == 1 else 0); c = tone(HORN, v)
+            elif mat == 'hoof': c = tone(STONE, 2.6 - 2 * down + facing + .6 * chip + (1.2 if j == 0 else 0))
+            elif mat == 'spark':                                 # lightning itself: white inside, coloured at the rim
+                edge = min(i, w - 1 - i, j, h - 1 - j) / max(1, (min(w, h) - 1) / 2); c = tone(SPARK, 3.2 + 3 * edge + .5 * chip); hot = 255
             elif mat == 'belly':
                 k = (i if face in ('east', 'west') else j) % 6; c = tone(SLAB, (4.6, 3.8, 3.1, 2.4, 1.6, .4)[k] + .8 * chip + (0 if face == 'down' else .3) - down * .8)
                 if k == 5 and chip > .35: c = tone(GOLD, 2.2); hot = 60
@@ -365,6 +467,41 @@ def aurelith_moves():
     return A
 FURL = ((-52, -56, 30), (0, -34, 6), (0, -100, -8))         # x, y, z turns of the left arm, forearm and hand
 
+def ohmen_moves():
+    R, P, Z = 'rotation', 'position', 'scale'; A = {}
+    hold = lambda t, a, b, c, d: ease(t, a, b) * (1 - ease(t, c, d))
+    def wag(w, a, up=0): return {(f'tail{i}', R): (lambda i: lambda t: [up + 2 * S(w * t - i * .6), a * (.5 + i * .2) * S(w * t - i * .7), 0])(i) for i in range(1, 7)}
+    w = math.tau / 4
+    A['idle'] = clip(4, True, {**wag(w, 7), ('chest', Z): lambda t: [1 + .014 * S(w * t), 1 + .02 * S(w * t), 1], ('neck1', R): lambda t: [3 * S(w * t), 0, 0], ('head', R): lambda t: [2 * S(w * t - 1), 5 * S(w * t - .4), 0], ('{s}earhorn', R): lambda t: [0, 0, 9 * S(2 * w * t)], ('lowerjaw', R): lambda t: [2 + 2 * S(2 * w * t), 0, 0]})
+    def gait(length, stride, bob, phases, pitch=0, low=0):
+        w = math.tau / length
+        ch = {**wag(w, 6, 3 if low else 0), ('body', P): lambda t: [0, bob * S((1 if low else 2) * w * t), 0], ('body', R): lambda t: [pitch * S(w * t + 1), 0, (0 if low else 2) * S(w * t)], ('neck1', R): lambda t: [low - pitch * .8 * S(w * t + .8), 0, 0], ('head', R): lambda t: [low * .8 + 3 * S(2 * w * t), 0, 0]}
+        for leg, o in phases.items():
+            f = 1 if 'front' in leg else -1
+            ch[(leg + 'leg', R)] = (lambda o: lambda t: [stride * S(w * t + o), 0, 0])(o)
+            ch[(leg + 'fore', R)] = (lambda o, f: lambda t: [f * stride * 1.3 * max(0, -math.cos(w * t + o)), 0, 0])(o, f)
+            ch[(leg + 'foot', R)] = (lambda o, f: lambda t: [-stride * .6 * S(w * t + o), 0, 0])(o, f)
+        return ch
+    A['walk'] = clip(1.6, True, gait(1.6, 20, 1.3, {'leftfront': 0, 'rightback': .7, 'rightfront': math.pi, 'leftback': math.pi + .7}))
+    A['rush'] = clip(.6, True, gait(.6, 44, 5, {'leftfront': 0, 'rightfront': .5, 'leftback': math.pi, 'rightback': math.pi + .5}, 7, 8))
+    def act(length, extra): return clip(length, False, {**wag(math.tau / 2, 5), **extra})
+    A['gore'] = act(1.2, {('neck1', R): lambda t: [18 * pulse(t, 0, .4, .62) - 38 * pulse(t, .4, .65, 1.2), 0, 0], ('head', R): lambda t: [10 * pulse(t, 0, .4, .6) - 22 * pulse(t, .4, .68, 1.2), 14 * pulse(t, .3, .6, 1.1), 0], ('body', R): lambda t: [6 * pulse(t, 0, .4, .6) - 8 * pulse(t, .4, .65, 1.2), 0, 0], ('body', P): lambda t: [0, 0, 7 * pulse(t, 0, .35, .55) - 14 * pulse(t, .4, .62, 1.2)]})   # .6
+    A['kick'] = act(1.4, {('body', R): lambda t: [20 * pulse(t, .1, .7, 1.4), 0, 0], ('body', P): lambda t: [0, 9 * pulse(t, .1, .7, 1.4), -6 * pulse(t, .1, .7, 1.4)], ('{s}frontleg', R): lambda t: [-20 * pulse(t, .1, .7, 1.4), 0, 0], ('{s}backleg', R): lambda t: [-34 * pulse(t, 0, .35, .6) + 74 * pulse(t, .45, .72, 1.3), 0, 0], ('{s}backfore', R): lambda t: [-46 * pulse(t, 0, .35, .65), 0, 0], ('{s}backfoot', R): lambda t: [34 * pulse(t, .5, .72, 1.2), 0, 0], ('neck1', R): lambda t: [-12 * pulse(t, .1, .7, 1.4), 0, 0]})   # .7
+    A['stomp'] = act(1.8, {('body', R): lambda t: [-38 * pulse(t, 0, .8, 1.1) + 3 * pulse(t, 1, 1.15, 1.7), 0, 0], ('body', P): lambda t: [0, 20 * pulse(t, 0, .8, 1.1) - 3 * pulse(t, 1.05, 1.15, 1.6), 14 * pulse(t, 0, .8, 1.1)], ('{s}frontleg', R): lambda t: [-50 * pulse(t, .1, .8, 1.1), 0, 0], ('{s}frontfore', R): lambda t: [70 * pulse(t, .1, .7, 1.08), 0, 0], ('{s}backleg', R): lambda t: [36 * pulse(t, 0, .8, 1.1), 0, 0], ('neck1', R): lambda t: [-16 * pulse(t, .1, .8, 1.1) + 18 * pulse(t, 1, 1.15, 1.7), 0, 0], ('lowerjaw', R): lambda t: [24 * pulse(t, .2, .8, 1.3), 0, 0], **{(f'tail{i}', R): lambda t: [12 * pulse(t, 0, .8, 1.1), 0, 0] for i in range(1, 4)}})   # 1.1
+    A['paw'] = act(1.2, {('body', R): lambda t: [7 * ease(t, 0, .3), 0, 0], ('body', P): lambda t: [0, -4 * ease(t, 0, .3), 5 * ease(t, .5, 1.1)], ('neck1', R): lambda t: [9 * ease(t, 0, .35), 0, 0], ('head', R): lambda t: [8 * ease(t, 0, .35), 3 * S(t * 30), 0], ('leftfrontleg', R): lambda t: [-26 * abs(S(t * math.tau / .8)) + 6, 0, 0], ('leftfrontfore', R): lambda t: [44 * abs(S(t * math.tau / .8 + .5)), 0, 0], ('rightfrontleg', R): lambda t: [-7 * ease(t, 0, .3), 0, 0], ('{s}backleg', R): lambda t: [-7 * ease(t, 0, .3), 0, 0]})
+    A['skid'] = act(.8, {('body', R): lambda t: [-9 * pulse(t, 0, .2, .8), 0, 0], ('{s}frontleg', R): lambda t: [-34 * pulse(t, 0, .2, .8), 0, 0], ('{s}backleg', R): lambda t: [-26 * pulse(t, 0, .2, .8), 0, 0], ('neck1', R): lambda t: [-20 * pulse(t, 0, .25, .8), 0, 0]})
+    A['whip'] = act(1.8, {('body', R): lambda t: [0, 26 * pulse(t, 0, .6, .95) - 34 * pulse(t, .6, 1, 1.8), 0], ('neck1', R): lambda t: [0, -20 * pulse(t, 0, .6, .95) + 26 * pulse(t, .6, 1, 1.8), 0], **{(f'tail{i}', R): (lambda i: lambda t: [20 * pulse(t, 0, .6, 1.1), 24 * pulse(t, 0, .6, .95) - 40 * pulse(t, .6 + i * .02, .98 + i * .02, 1.75), 0])(i) for i in range(1, 7)}})   # 1
+    q = lambda t: hold(t, .1, .6, 1.5, 2)
+    A['call'] = act(2, {('neck1', R): lambda t: [-34 * q(t), 0, 0], ('head', R): lambda t: [-14 * q(t), 5 * S(t * 18) * hold(t, .6, .8, 1.3, 1.5), 0], ('lowerjaw', R): lambda t: [34 * hold(t, .5, .7, 1.4, 1.8), 0, 0], ('body', R): lambda t: [-7 * q(t), 0, 0], ('{s}frontleg', R): lambda t: [7 * q(t), 0, 0], ('{s}backleg', R): lambda t: [7 * q(t), 0, 0], ('hoardhump', Z): lambda t: [1 + .16 * q(t)] * 3, **{(f'tail{i}', R): lambda t: [17 * q(t), 0, 0] for i in range(1, 7)}})
+    A['overload'] = act(3, {('body', P): lambda t: [.5 * t * S(t * 33), -5 * ease(t, 0, .8), 0], ('neck1', R): lambda t: [11 * ease(t, 0, .8), 0, 0], ('head', R): lambda t: [8 * ease(t, 0, .8), t * 2 * S(t * 29), 0], ('{s}frontleg', R): lambda t: [-12 * ease(t, 0, .8), 0, -7 * ease(t, 0, .8)], ('{s}frontfore', R): lambda t: [16 * ease(t, 0, .8), 0, 0], ('{s}backleg', R): lambda t: [-10 * ease(t, 0, .8), 0, 0], ('hoardhump', Z): lambda t: [1 + .1 * t + .05 * abs(S(t * t * 4))] * 3, ('hoardbolt', Z): lambda t: [1 + .2 * t] * 3, **{(f'tail{i}', R): lambda t: [24 * ease(t, 0, 1), 0, 0] for i in range(1, 7)}})
+    A['bolt'] = clip(1, True, {('root', Z): lambda t: [.01, .01, .01]})
+    d = lambda t: ease(t, .1, .7)
+    fall = {('body', P): lambda t: [0, -32 * d(t) + 3 * pulse(t, .65, .85, 1.1), 0], ('body', R): lambda t: [0, 0, 6 * d(t)], ('{s}frontleg', R): lambda t: [-64 * d(t), 0, 8 * d(t)], ('{s}frontfore', R): lambda t: [72 * d(t), 0, 0], ('{s}backleg', R): lambda t: [-52 * d(t), 0, 6 * d(t)], ('{s}backfore', R): lambda t: [34 * d(t), 0, 0], ('{s}backfoot', R): lambda t: [16 * d(t), 0, 0], ('neck1', R): lambda t: [-16 * d(t), 0, 0], ('head', R): lambda t: [4 * d(t), 12 * d(t), 9 * d(t)], ('lowerjaw', R): lambda t: [18 * d(t), 0, 0]}
+    A['grounded'] = act(2, {**fall, ('hoardhump', Z): lambda t: [1 - .22 * d(t)] * 3, ('hoardbolt', Z): lambda t: [1 - .6 * d(t)] * 3, **{(f'tail{i}', R): lambda t: [(4 if i < 3 else 1) * d(t), 5 * d(t), 0] for i in range(1, 7)}})
+    A['arrive'] = act(2, {('root', Z): lambda t: [max(.01, ease(t, 0, .25))] * 3, ('body', P): lambda t: [0, -14 * pulse(t, .1, .35, 1.1), 0], ('{s}frontleg', R): lambda t: [-26 * pulse(t, .1, .35, 1.1), 0, 0], ('{s}frontfore', R): lambda t: [44 * pulse(t, .1, .35, 1.1), 0, 0], ('{s}backleg', R): lambda t: [-22 * pulse(t, .1, .35, 1.1), 0, 0], ('neck1', R): lambda t: [10 * pulse(t, .1, .4, 1) - 34 * hold(t, .7, 1.1, 1.6, 2), 0, 0], ('lowerjaw', R): lambda t: [34 * hold(t, .9, 1.1, 1.5, 1.9), 0, 0]})
+    A['death'] = act(5, {**{k: (lambda f: lambda t: f(max(0, t - 1.4)))(f) for k, f in fall.items()}, ('neck1', R): lambda t: [-36 * pulse(t, 0, .7, 1.8) - 14 * ease(t, 1.7, 2.6), 0, 0], ('hoardhump', Z): lambda t: [max(.05, 1 + .4 * pulse(t, 0, 2, 2.8) - .95 * ease(t, 2.4, 4))] * 3, ('hoardbolt', Z): lambda t: [max(.03, 1 - .97 * ease(t, 1.2, 2.4))] * 3})
+    return A
+
 # ---------------------------------------------------------------- a Deposit: gold it left in the ground, waiting to be withdrawn
 def deposit():
     bone('root', None, (0, 0, 0)); bone('hoard', 'root', (0, 0, 0))
@@ -373,7 +510,7 @@ def deposit():
     spin = {('hoard', 'scale'): lambda t: [1 + .04 * S(math.tau / 2 * t)] * 3}
     return 'gold_deposit', {'idle': clip(2, True, spin), 'grow': clip(.6, False, {('hoard', 'scale'): lambda t: [.3 + .7 * ease(t, 0, .4)] * 2 + [.3 + .7 * ease(t, 0, .4)], ('root', 'position'): lambda t: [0, -30 * (1 - ease(t, 0, .35)), 0]})}
 
-BEASTS = (aurelith, deposit)
+BEASTS = (aurelith, deposit, ohmen)
 
 # ---------------------------------------------------------------- items, recipe, loot, names
 def shard_icon(d, p, q, w, r):
@@ -388,28 +525,44 @@ def icon(name):
         d.polygon([(7, 4), (8, 4), (10, 7), (10, 8), (8, 11), (7, 11), (5, 8), (5, 7)], fill=VIOLET[3], outline=VIOLET[1]); d.line([(7, 6), (7, 8)], fill=VIOLET[6]); d.point((8, 6), fill=VIOLET[5])
     elif name == 'spare_change':
         shard_icon(d, (5, 13), (3, 5), 1.6, ROSE); shard_icon(d, (11, 13), (13, 6), 1.6, GOLD); shard_icon(d, (8, 14), (8, 1), 2.1, GOLD); d.line([(4, 14), (12, 14)], fill=SLAB[2]); d.line([(6, 15), (10, 15)], fill=SLAB[0])
+    elif name == 'red_flag':                                  # a rag on a copper pole, with a hole burnt through it
+        d.line([(3, 1), (3, 15)], fill=(122, 66, 44, 255)); d.line([(2, 1), (2, 14)], fill=(205, 124, 88, 255)); d.rectangle([1, 0, 4, 1], fill=(240, 170, 128, 255), outline=(122, 66, 44, 255))
+        rag = ramp('3f0a10 6f121a a81f25 d63a33 f0664e'); d.polygon([(4, 2), (9, 3), (14, 2), (13, 6), (15, 10), (10, 11), (4, 10)], fill=rag[2], outline=rag[0])
+        d.line([(5, 3), (9, 4), (12, 3)], fill=rag[4]); d.line([(5, 6), (9, 7), (12, 6)], fill=rag[3]); d.line([(5, 9), (9, 10), (13, 9)], fill=rag[1]); d.polygon([(10, 4), (8, 7), (10, 7), (9, 9)], fill=SPARK[5], outline=SPARK[3])
+    elif name == 'loose_wire':
+        d.line([(2, 13), (5, 14), (7, 11), (5, 8), (8, 6), (11, 8)], fill=(122, 66, 44, 255), width=3); d.line([(2, 13), (5, 14), (7, 11), (5, 8), (8, 6), (11, 8)], fill=(226, 146, 104, 255))
+        d.line([(11, 8), (12, 5), (14, 6), (14, 2)], fill=SPARK[3], width=2); d.line([(11, 8), (12, 5), (14, 6), (14, 2)], fill=SPARK[6]); d.point([(9, 3), (15, 9), (12, 11)], fill=SPARK[4])
+    elif name == 'main_breaker':                              # a switch that is a heart: lightning glass in an iron cradle
+        d.rounded_rectangle([1, 5, 14, 15], 2, fill=STONE[2], outline=STONE[0]); d.line([(3, 6), (12, 6)], fill=STONE[5]); d.rectangle([4, 9, 11, 13], fill=STONE[0]); d.line([(5, 11), (7, 10), (8, 12), (10, 11)], fill=SPARK[5]); d.point([(2, 7), (13, 7), (2, 13), (13, 13)], fill=STONE[6])
+        shard_icon(d, (7.5, 8), (7.5, 0), 2.4, SPARK); shard_icon(d, (4, 7), (2, 2), 1.3, SPARK); shard_icon(d, (11, 7), (13, 2), 1.3, SPARK)
     else:                                                     # the heart, still in its crust
         shard_icon(d, (5, 11), (1, 4), 1.6, GOLD); shard_icon(d, (10, 11), (14, 4), 1.6, GOLD); shard_icon(d, (7.5, 13), (7.5, 0), 2.6, VIOLET); shard_icon(d, (5, 13), (4, 6), 1.3, VIOLET); shard_icon(d, (10, 13), (11, 6), 1.3, VIOLET)
         d.polygon([(1, 11), (4, 10), (6, 12), (9, 12), (11, 10), (14, 11), (12, 15), (3, 15)], fill=SLAB[2], outline=SLAB[0]); d.line([(4, 12), (6, 14)], fill=GOLD[4]); d.line([(10, 13), (12, 12)], fill=GOLD[4]); d.point([(7, 13), (8, 13)], fill=SLAB[5])
     return im
 NAMES = {'itemGroup.eternia.mythical': 'Eternia • Mythical Beasts', 'entity.eternia.aurelith': 'Aurelith, the Living Hoard', 'entity.eternia.gold_deposit': 'Deposit',
-         'item.eternia.down_payment': 'Down Payment', 'item.eternia.spare_change': 'Spare Change', 'item.eternia.trust_fund': 'Trust Fund'}
+         'item.eternia.down_payment': 'Down Payment', 'item.eternia.spare_change': 'Spare Change', 'item.eternia.trust_fund': 'Trust Fund',
+         'entity.eternia.ohmen': 'Ohmen, the Short Circuit', 'item.eternia.red_flag': 'Red Flag', 'item.eternia.loose_wire': 'Loose Wire', 'item.eternia.main_breaker': 'Main Breaker'}
 def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + '\n')
 def goods():
     data = ASSETS.parents[1] / 'data/eternia'; (ASSETS / 'textures/item/mythical').mkdir(parents=True, exist_ok=True)
-    for name in ('down_payment', 'spare_change', 'trust_fund'):
+    for name in ('down_payment', 'spare_change', 'trust_fund', 'red_flag', 'loose_wire', 'main_breaker'):
         icon(name).save(ASSETS / f'textures/item/mythical/{name}.png')
         write(ASSETS / f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'eternia:item/{name}'}})
         write(ASSETS / f'models/item/{name}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'eternia:item/mythical/{name}'}})
-    write(data / 'recipe/mythical/down_payment.json', {'type': 'minecraft:crafting_shaped', 'pattern': ['GAG', 'ANA', 'GAG'], 'key': {'G': 'minecraft:gold_block', 'A': 'minecraft:amethyst_block', 'N': 'minecraft:nether_star'}, 'result': {'id': 'eternia:down_payment', 'count': 1}})
-    write(data / 'advancement/recipes/mythical/down_payment.json', {'parent': 'minecraft:recipes/root', 'criteria': {
-        'has_star': {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': 'minecraft:nether_star'}]}}},
-        'requirements': [['has_star']], 'rewards': {'recipes': ['eternia:mythical/down_payment']}})
+    for name, pattern, key in (('down_payment', ['GAG', 'ANA', 'GAG'], {'G': 'minecraft:gold_block', 'A': 'minecraft:amethyst_block', 'N': 'minecraft:nether_star'}),
+                               ('red_flag', ['RWW', 'RNW', 'R  '], {'R': 'minecraft:lightning_rod', 'W': 'minecraft:red_wool', 'N': 'minecraft:nether_star'})):
+        write(data / f'recipe/mythical/{name}.json', {'type': 'minecraft:crafting_shaped', 'pattern': pattern, 'key': key, 'result': {'id': f'eternia:{name}', 'count': 1}})
+        write(data / f'advancement/recipes/mythical/{name}.json', {'parent': 'minecraft:recipes/root', 'criteria': {
+            'has_star': {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': 'minecraft:nether_star'}]}}},
+            'requirements': [['has_star']], 'rewards': {'recipes': [f'eternia:mythical/{name}']}})
     def pool(item, low, high): return {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': item, **({} if low == high == 1 else {'modifier': [{'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': low, 'max': high}}]})}]}
     write(data / 'loot_table/entities/aurelith.json', {'type': 'minecraft:entity', 'pools': [pool('eternia:trust_fund', 1, 1), pool('eternia:spare_change', 12, 20), pool('minecraft:gold_block', 12, 24), pool('minecraft:amethyst_block', 8, 16)]})
+    write(data / 'loot_table/entities/ohmen.json', {'type': 'minecraft:entity', 'pools': [pool('eternia:main_breaker', 1, 1), pool('eternia:loose_wire', 12, 20), pool('minecraft:copper_block', 16, 32), pool('minecraft:redstone_block', 12, 24)]})
     lang = ASSETS / 'lang/en_us.json'; words = json.loads(lang.read_text()); words.update(NAMES); lang.write_text(json.dumps(words, indent=2, ensure_ascii=False) + '\n')
 
+def heated(atlas, level):
+    swap = dict(zip(SPARK, HEATED[level])); out = atlas.copy(); out.putdata([swap.get(c, c) for c in atlas.get_flattened_data()] if hasattr(atlas, 'get_flattened_data') else [swap.get(c, c) for c in atlas.getdata()]); return out
 def main():
     goods()
     out = ASSETS / 'textures/entity/mythical'; geos = ASSETS / 'geo/mythical'; moves = ASSETS / 'animations/mythical'
@@ -419,7 +572,7 @@ def main():
         tall = next(s for s in (64, 128, 256, 512, 1024) if s >= used + 1)
         atlas, heat = atlas.crop((0, 0, TEX, tall)), heat.crop((0, 0, TEX, tall)); atlas.save(out / f'{name}.png')
         for level, floor in enumerate((228, 150, 80, 1)):     # emptier beasts shine only where the heat map is hottest
-            glow = Image.new('RGBA', atlas.size); glow.paste(atlas, mask=heat.point(lambda v, f=floor: 255 if v >= f else 0)); glow.save(out / f'{name}_glow_{level}.png')
+            glow = Image.new('RGBA', atlas.size); glow.paste(heated(atlas, level) if name == 'ohmen' else atlas, mask=heat.point(lambda v, f=floor: 255 if v >= f else 0)); glow.save(out / f'{name}_glow_{level}.png')
         geo = {'format_version': '1.12.0', 'minecraft:geometry': [{'description': {'identifier': f'geometry.eternia.{name}', 'texture_width': TEX, 'texture_height': tall}, 'bones': bones}]}
         (geos / f'{name}.geo.json').write_text(json.dumps(geo, separators=(',', ':')) + '\n')
         (moves / f'{name}.animation.json').write_text(json.dumps({'format_version': '1.8.0', 'animations': clips}, separators=(',', ':')) + '\n')

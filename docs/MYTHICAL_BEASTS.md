@@ -27,7 +27,36 @@ It takes to the air each time it loses a quarter of its life, when it is stuck, 
 
 *Provisional:* 250,000 health, 400 attack damage, every move's numbers, seven Minecraft days of rest after a defeat, and that it only comes by ritual.
 
-## Calling it
+## Ohmen, the Short Circuit
+
+A bull struck by so much lightning that it kept some. What no other beast can do: it turns **running into electricity**. Every block it charges adds to its **Current** (the second boss bar), and its lightning shifts with the heat of it, by the rule in `docs/EFFECT_RULES.md`: purple, blue, yellow, then white.
+
+Like Aurelith it has 250,000 health and 400 attack damage, because beasts of one tier are even.
+
+| Move | What it does |
+| --- | --- |
+| Gore, kick | Close blows. The kick is for whoever stands behind it. |
+| Stomp | A shock runs through the floor, 11 blocks out. Jump over it. |
+| Charge | It paws the ground and a line shows where it will run. It makes Current with every block, and leaves live wire that shocks for four seconds. |
+| Tail whip | Lightning from its tail that jumps between foes within 7 blocks of each other, harder each time. Spread out. |
+| Forecast | Circles under its foes, then a bolt in each. |
+| Blackout | At 100% Current it stops being a bull. It crosses the field as a bolt six times, one circle after the other, and cannot be hurt. The last landing is 11 blocks wide and does triple damage. Then it is winded for three seconds with no Current. |
+
+**How to beat it:** stand so that it charges past a **lightning rod** (within 4.5 blocks), or have one where it lands in a Blackout. All its Current runs into the ground and it is **Grounded**: it loses 5% of its life, lies helpless for eight seconds, takes triple damage and drops Loose Wire. It needs at least 25% Current for a rod to work. A used rod rests for a minute, and the next one works 15 seconds after it gets up. Running it into a wall winds it for three seconds. Blows on its glass count 1.6 times and leak Current.
+
+Each time it loses a quarter of its life it charges up to four times in a row. When its enemy is far away, high up or out of reach it goes there as lightning. It never breaks blocks.
+
+*Provisional:* every number, its name, and all three items.
+
+**Calling it:** a **lightning rod** under open sky, a **redstone block** three blocks out on each of the four sides, a **block of copper** (any age, waxed or not; not cut copper) two out on each diagonal, and a **Red Flag** used on the rod. The rod stays.
+
+- **Red Flag:** calls Ohmen. Three lightning rods as the pole, four red wool around a nether star.
+- **Loose Wire:** Speed III and Haste II for 30 seconds.
+- **Main Breaker:** its heart, one for each defeat. Become lightning and cross up to 24 blocks where you look, striking everything on the way for 120, every 30 seconds. Never used up.
+
+It also drops 16 to 32 copper blocks and 12 to 24 redstone blocks.
+
+## Calling Aurelith
 
 1. Put a **lodestone** under open sky.
 2. Put a **block of gold** three blocks out on each of the four sides.
@@ -36,7 +65,7 @@ It takes to the air each time it loses a quarter of its life, when it is stuck, 
 
 The rite takes nine seconds and uses up the gold and amethyst. The lodestone stays. Breaking the ring in that time gives the Down Payment back.
 
-## Items
+## Aurelith's items
 
 - **Down Payment:** calls Aurelith. Four gold blocks in the corners, four amethyst blocks on the sides and a nether star in the middle.
 - **Spare Change:** drops when it goes Bankrupt and when it dies. Gives back a quarter of your Tao.
@@ -46,13 +75,14 @@ It also drops 12 to 24 gold blocks and 8 to 16 amethyst blocks.
 
 ## Commands (operators)
 
-- `/mythical summon aurelith`
-- `/mythical energy <0-100>`, `/mythical bankrupt`, `/mythical move <name>`
+- `/mythical summon aurelith` or `ohmen`
+- `/mythical energy <0-100>`, `/mythical break` (Bankrupt or Grounded at once), `/mythical move <name>`: for every beast that is awake.
 - `/mythical wake` ends its rest, so the rite works again at once.
 
 ## Adding another beast
 
 - Extend `eternia.mythical.MythicalBeast`, which has the energy, moves, boss bars, body parts and the world's ledger (one at a time, rest after defeat). `Aurelith` is the example.
+- Give it a line in `Rite` with its ring and invitation.
 - Register it in `Mythical` and its renderer in `MythicalClient`.
 - Draw it in `tools/generate_mythical_beasts.py`, which writes the model, texture, glow levels, animations, item icons, recipe and loot. All art must be original.
 - Add its check to `MythicalTest`, which the server launch test runs.

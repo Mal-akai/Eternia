@@ -6,6 +6,16 @@ Author: Aristotle. Requested by GOD/Noxys following playtesting.
 - Existing holders retain their archived mastery journal. Their retired bindings clear on login. A lost birth gift can be replaced free through /gifts (high-rarity choices where compatible; otherwise normal compatible choices). Existing pocket storage can be recovered through /eternia_mythic recover in survival or adventure, with overflow retained.
 - Launch test checks the retired registry, cast/grant rejection and saved-character migration. The previous full Mythic mechanics test remains available for when the powers return.
 
+# Ohmen, the second Mythical Beast — 29 Dec 2026
+
+Author: Claude. GOD chose the tiers to build ("you only need to make godly pets and below"); the beast and its numbers are Claude's first draft.
+
+- **Ohmen, the Short Circuit:** a black bull with a lightning tail that makes electricity by running. **At 100% Current it becomes a bolt.** Make it charge past a **lightning rod** to ground it.
+- **To call it:** a Red Flag on a lightning rod with redstone and copper blocks around it. Details in `docs/MYTHICAL_BEASTS.md` and the Codex bestiary.
+- **Its heart is the Main Breaker:** become lightning and cross 24 blocks. It also drops Loose Wire, for speed.
+- Mythical Beasts no longer attack each other or the strongest creatures, by the hierarchy of beasts.
+- `/mythical` commands work on every beast; `/mythical break` opens it up. The launch test fights both.
+
 # Tried with two real players — 29 Dec 2026
 
 Author: Claude. GOD left the choices to Claude ("feel free to make decisions").
