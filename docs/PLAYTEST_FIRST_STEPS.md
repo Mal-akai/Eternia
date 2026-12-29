@@ -3,7 +3,7 @@ Use a disposable fresh 26.3 world with only the newest candidate JAR and Java 25
 
 ## New player
 - Open creative inventory and search **Eternia** or navigate to its custom tab. Guidebook, coins, keys, ink, grimoire, scrolls, crystal tiers and tools should be visible.
-- `/eternia guide` or right-click Eternia Guidebook (`/give @s eternia_artisans:handbook`). Turn pages by clicking the left/right half. The first eight pages cover progression. Existing twenty-two artisan pages follow.
+- `/eternia guide` opens the step-by-step guide in the Codex. For the paper book, right-click the Eternia Guidebook (`/give @s eternia_artisans:handbook`). Turn pages by clicking the left/right half. The first eight pages cover progression. Existing twenty-two artisan pages follow.
 - `/eternia status` shows the server-authoritative reserves. J opens character screen; click each tab, pick anatomy parts, check Stats. Check `/eternia character`, `/eternia allocation`, `/eternia resistances`, `/eternia stats` if clicking does not work.
 - Natural physical points are trained in survival, not creative. The following operator-only test command grants 500 natural PP (ten ranks at the present prototype rank cost): `/eternia admin points @s 500`. Reopen J, select a body part, add ranks, Apply, exit and relog. Confirm the saved ranks and no refund.
 - Test Monarch development ONLY in a disposable world: `/eternia systemus return` changes the whole world. Then `/eternia admin workers @s 500` grants 500 free workers if the Monarch attached; do not use for normal play.

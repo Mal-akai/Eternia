@@ -139,6 +139,19 @@ public final class DungeonClearLedger {
       }
    }
 
+   /** How many dungeons of this rarity or better a player has cleared; 0 if the ledger can't be read. */
+   public static synchronized int clears(MinecraftServer server, UUID player, int from) {
+      try {
+         load(server);
+      } catch (IOException e) {
+         return 0;
+      }
+      DungeonClearLedger.Entry row = ENTRIES.get(player);
+      int n = 0;
+      if (row != null) for (int i = from; i < row.clears.length; i++) n += row.clears[i];
+      return n;
+   }
+
    public static synchronized int record(MinecraftServer server, ServerPlayer player, DungeonRarity tier) throws IOException {
       load(server);
       UUID id = player.getUUID();

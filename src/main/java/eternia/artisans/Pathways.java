@@ -30,7 +30,7 @@ public final class Pathways {
             .executes(c->character(c.getSource().getPlayerOrException(),0))
             .then(literal("character").executes(c->character(c.getSource().getPlayerOrException(),0)))
             .then(literal("guide").executes(c->{
-                PacketDistributor.sendToPlayer(c.getSource().getPlayerOrException(),new Signal(3,0,0,0,0,0,0,0));
+                PacketDistributor.sendToPlayer(c.getSource().getPlayerOrException(),new Signal(3,1,0,0,0,0,0,0));
                 return 1;
             }))
             .then(AdminCore.commands())

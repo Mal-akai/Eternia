@@ -150,12 +150,13 @@ public final class Bounties {
         Goal g = ALL.get(d.getStringOr("goal" + slot, ""));
         int state = d.getIntOr("state" + slot, OFFERED);
         switch (kind) {
-            case BountyAction.ACCEPT -> { if (state != OFFERED) return false; put(d, slot, g, ACTIVE, 0); }
+            case BountyAction.ACCEPT -> { if (state != OFFERED) return false; put(d, slot, g, ACTIVE, 0); eternia.guide.Guide.mark(p, "job"); }
             case BountyAction.ABANDON -> { if (state != ACTIVE) return false; put(d, slot, g, OFFERED, 0); }
             case BountyAction.CLAIM -> {
                 if (state != ACTIVE || have(p, d, slot, g) < g.count()) return false;
                 if (!g.hunt()) take(p, g::wants, g.count());
                 put(d, slot, g, PAID, 0);
+                eternia.guide.Guide.mark(p, "paid");
                 Rewards.give(p, Rewards.satchel(g.reward()));
                 p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, .7f, 1.2f);
                 p.sendSystemMessage(Component.literal("Bounty paid: " + g.name() + ". You earned 1 " + g.reward().title() + " Satchel!").withStyle(g.reward().color));

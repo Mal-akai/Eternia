@@ -151,6 +151,7 @@ public final class Smithy {
             if(!p.isCreative()&&w.quality()>=60)j.putInt("smithXP",Math.min(25,j.getIntOr("smithXP",0)+1));
             PlayerPoints.save(p);
             eternia.rewards.Rewards.give(p,out);
+            eternia.guide.Guide.mark(p,"forge");
             p.level().playSound(null,pos,SoundEvents.PLAYER_LEVELUP,SoundSource.BLOCKS,.5f,1.25f);
             p.sendSystemMessage(Component.literal("Forged "+out.getHoverName().getString()+" • "+w.quality()+"%"));
             return;

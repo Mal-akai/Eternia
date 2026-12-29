@@ -1,55 +1,283 @@
 package eternia.codex;
 
+import eternia.guide.Guide;
+import eternia.guide.Quest;
+import eternia.text.Emphasis;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
 
-/** How Eternia works, in brief. Controls come from the player's actual key settings. */
+/**
+ * The beginner guide, written for players who only skim. Quests: the whole game step by step, with the next step open.
+ * Keys: what every key does, from the player's own key settings. Help: short answers for when something goes wrong.
+ */
 final class GuidePanel extends Screen {
-    /** Pixels scrolled down, and the most there is to scroll (known once the page is drawn). */
-    private int scroll, most;
+    private static final String[] TABS = {"Quests", "Keys", "Help"};
+    private static final int TOP = 26, GREEN = 0xff93dbb6, SKY = 0xff9fd0ff, CELL = 18;
+    private int tab, scroll, max;
+    /** The level and the step the player opened by hand; "" closes, null follows the next step. */
+    private String level, step;
+    private boolean placed;
+
+    private record Hit(int x, int y, int w, int h, Runnable click) {}
+    private final List<Hit> hits = new ArrayList<>();
 
     GuidePanel() { super(Component.literal("Guide")); }
 
     private static String key(String id) {
-        var k = net.minecraft.client.KeyMapping.get(id);
+        var k = KeyMapping.get(id);
         return k == null ? "?" : k.getTranslatedKeyMessage().getString();
     }
 
+    /** Marked text with the player's own keys filled in. */
+    private static Component text(String s) {
+        var m = java.util.regex.Pattern.compile("%([a-z0-9_.]+)%").matcher(s);
+        return Emphasis.CHAT.of(m.replaceAll(r -> java.util.regex.Matcher.quoteReplacement(key(r.group(1)))));
+    }
+
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
-        int x = 10, y = 6 - scroll, w = width - 20;
-        String[][] parts = {
-            {"Controls", "Codex: " + key("key.eternia.character") + "   ·   Soul tree: " + key("key.eternia.skill_tree")
-                + "   ·   Skills: " + key("key.eternia.ability_1") + ", " + key("key.eternia.ability_2") + ", " + key("key.eternia.ability_3") + ", " + key("key.eternia.ability_4") + ", " + key("key.eternia.ability_5") + " (next loadout: " + key("key.eternia.loadout_next") + ")"
-                + "   ·   Word: " + key("key.eternia.word") + " (switch: " + key("key.eternia.word_next") + ")"},
-            {"Systemus", "Systemus seals your soul at **10 Tao**. Everything Systemus gives, it takes back when you ascend."},
-            {"Getting stronger", "**Fight, mine and use Stamina skills** to earn **Physical Points**. **Cast Mana skills and spells** to earn **Magika Points**. Each trains once every 5 seconds. {+A foe with 50 hearts or more doubles both.} "
-                + "**50 points = 1 rank.** Spend ranks in **Character**: Physical for the body, Circuits for magic. {-Ranks are permanent.} Points also raise your maximum Stamina and Mana, even after you spend them. "
-                + "Your birth decides which comes faster. Sprinting only trains you once your Tao seal lifts. Soul Tree points are separate."},
-            {"Soul tree", "Once the seal lifts, your Tao can grow. Every milestone of maximum Tao gives soul points for the soul tree: a stronger body, more Tao, Tao moves. At 100 Tao you gain Soul Sight."},
-            {"Your Word", "Every soul carries one Word, a verb no one else in the world holds. You learn it when your soul reaches 100 Tao, but it only answers you once you finish the soul tree and open the Nth."},
-            {"Universal Skills", "Skills anyone can learn, whatever their affinity, taught by sealed scrolls. Use one in hand, then assign the skill in Codex > Skills. A technique inherited from your body cannot be taught by a scroll."},
-            {"Tao", "Every creature has a soul. Slaying one takes part of its Tao; the rest returns to Gaia's sun. Killing the same kind over and over yields less."},
-            {"Abilities", "Abilities sit on your keys and show beside the hotbar. Techniques use Stamina, Magic Sense uses Mana, Tao moves use Tao. Every skill levels up with use, to 100. Levels 1, 10, 25, 50, 75 and 100 bring big buffs. Humans level skills twice as fast."},
-            {"Swordplay", "Hold " + key("key.use") + " with a sword to turn arrows aside. Hold " + key("key.eternia.sword_stab") + " to stab it into the ground against knockback, or into a wall as you fall to slide down it."},
-            {"Mythic abilities", "A Mythic ability runs on 4 charges and a strain meter instead of Mana or Tao. A night's sleep refills it; a minute of sitting still eases strain. The higher the strain, the likelier a malfunction. With no charges left it costs health and always malfunctions."},
-            {"Dragons", "Dragons grow through five ages, claim territories and guard their eggs. Read the Bestiary before you hunt one."},
-        };
-        for (String[] p : parts) {
-            g.text(font, p[0], x, y, Codex.GOLD, true);
-            y += 12;
-            y = g.textWithWordWrap(font, eternia.text.Emphasis.CHAT.of(p[1]), x, y, w, Codex.CREAM, false) + 8;
+        hits.clear();
+        for (int i = 0; i < TABS.length; i++) {
+            int x = tabX(i), right = tabX(i + 1) - 2, n = i;
+            boolean on = i == tab, hover = Codex.inside(mx, my, x, 4, right - x, 17);
+            g.fill(x, 4, right, 21, on ? 0xff3b3020 : hover ? 0xff2b2119 : Codex.PANEL);
+            if (on) g.fill(x, 20, right, 21, Codex.GOLD);
+            g.text(font, TABS[i], x + (right - x - font.width(TABS[i])) / 2, 9, on ? Codex.GOLD : Codex.CREAM, false);
+            hits.add(new Hit(x, 4, right - x, 17, () -> { tab = n; scroll = 0; }));
         }
-        most = Math.max(0, y + scroll - height);
-        scroll = Math.min(scroll, most);
-        if (most > 0) {
-            int bar = Math.max(12, height * height / (height + most)), top = (height - bar) * scroll / most;
+        g.enableScissor(0, TOP - 2, width, height);
+        int y = TOP - scroll;
+        y = switch (tab) { case 0 -> quests(g, mx, my, y); case 1 -> keys(g, y); default -> help(g, y); };
+        g.disableScissor();
+        max = Math.max(0, y + scroll - height);
+        scroll = Math.min(scroll, max);
+        if (max > 0) {
+            int h = height - TOP, bar = Math.max(10, h * h / (h + max)), top = TOP + (h - bar) * scroll / max;
             g.fill(width - 4, top, width - 2, top + bar, Codex.GOLD);
         }
     }
 
+    private int tabX(int i) { return 4 + i * (width - 8) / TABS.length; }
+    /** A click inside the scrolling part. */
+    private void hit(int x, int y, int w, int h, Runnable click) { hits.add(new Hit(x, y, w, h, click)); }
+    private boolean over(int mx, int my, int x, int y, int w, int h) { return my >= TOP && Codex.inside(mx, my, x, y, w, h); }
+
+    // ---- Quests ----
+
+    private int quests(GuiGraphicsExtractor g, int mx, int my, int y) {
+        var player = Minecraft.getInstance().player;
+        if (player == null) return y;
+        Set<String> done = Guide.done(player);
+        Quest next = Guide.next(done);
+        long finished = Quest.ALL.stream().filter(q -> done.contains(q.id())).count();
+        int w = width - 13;
+        // How far along the whole game you are.
+        g.text(font, text(next == null ? "{+You finished the whole guide! Now make your own story.}" : "Do the **gold** step. Then do the next one."), 5, y, Codex.CREAM, false);
+        String count = finished + " / " + Quest.ALL.size();
+        g.text(font, count, 5 + w - font.width(count), y, Codex.GOLD, false);
+        g.fill(5, y + 11, 5 + w, y + 14, 0xff3d3424);
+        g.fill(5, y + 11, 5 + (int) (w * finished / Quest.ALL.size()), y + 14, GREEN);
+        y += 19;
+        var levels = new LinkedHashMap<String, List<Quest>>();
+        for (Quest q : Quest.ALL) levels.computeIfAbsent(q.level(), l -> new ArrayList<>()).add(q);
+        String openLevel = level != null ? level : next == null ? "" : next.level(), openStep = step != null ? step : next == null ? "" : next.id();
+        for (var l : levels.entrySet()) {
+            String name = l.getKey();
+            int n = (int) l.getValue().stream().filter(q -> done.contains(q.id())).count(), all = l.getValue().size();
+            boolean open = name.equals(openLevel), hover = over(mx, my, 5, y, w, 17);
+            g.fill(5, y, 5 + w, y + 17, hover ? 0xff3b3020 : 0xff2a2215);
+            g.text(font, (open ? "▾ " : "▸ ") + name, 10, y + 5, n == all ? GREEN : Codex.GOLD, true);
+            String c = n == all ? "✔" : n + " / " + all;
+            g.text(font, c, w - 1 - font.width(c), y + 5, n == all ? GREEN : Codex.CREAM, false);
+            hit(5, y, w, 17, () -> { level = open ? "" : name; step = open || next == null || !next.level().equals(name) ? "" : null; });
+            y += 19;
+            if (!open) continue;
+            for (Quest q : l.getValue()) {
+                boolean finishedStep = done.contains(q.id()), now = q == next, big = q.id().equals(openStep);
+                int color = finishedStep ? GREEN : now ? Codex.GOLD : Codex.CREAM, top = y;
+                if (big && now && !placed) { placed = true; scroll = Math.max(0, y + scroll - TOP - 21); }
+                int bottom = big ? card(null, q, y, finishedStep) : y + 15;
+                boolean on = over(mx, my, 9, y, w - 4, 15);
+                g.fill(9, y, 5 + w, bottom, on && !big ? 0xff2b2119 : Codex.PANEL);
+                g.fill(9, y, now ? 12 : 11, bottom, color);
+                if (big) { card(g, q, y, finishedStep); if (!finishedStep) button(g, mx, my, q, bottom); }
+                else g.text(font, finishedStep ? "✔" : "☐", 16, y + 4, color, false);
+                g.text(font, Component.literal(q.title()).withStyle(s -> s.withBold(big)), big ? 40 : 28, big ? y + 8 : y + 4, color, false);
+                String note = finishedStep ? "Done" : now ? "DO THIS NOW" : "";
+                int noteX = 5 + w - 5 - font.width(note);
+                if (big && (now || finishedStep) && noteX > 48 + font.width(Component.literal(q.title()).withStyle(s -> s.withBold(true)))) g.text(font, note, noteX, y + 8, color, false);
+                hit(9, top, w - 4, big ? 24 : 15, () -> { level = name; step = big ? "" : q.id(); });
+                y = bottom + 2;
+            }
+            y += 3;
+        }
+        return y + 4;
+    }
+
+    private static final int BUTTON_W = 66, BUTTON_H = 14;
+    private void button(GuiGraphicsExtractor g, int mx, int my, Quest q, int bottom) {
+        int x = width - 8 - BUTTON_W - 5, y = bottom - BUTTON_H - 4;
+        boolean hover = over(mx, my, x, y, BUTTON_W, BUTTON_H);
+        g.fill(x, y, x + BUTTON_W, y + BUTTON_H, hover ? 0xff4a3d22 : 0xff2a2215);
+        g.outline(x, y, BUTTON_W, BUTTON_H, hover ? Codex.GOLD : 0xff73624d);
+        g.text(font, "I did this", x + (BUTTON_W - font.width("I did this")) / 2, y + 3, hover ? Codex.GOLD : Codex.MUTED, false);
+        hits.add(0, new Hit(x, y, BUTTON_W, BUTTON_H, () -> net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Guide.Tick(q.id()))));
+    }
+
+    /** An open step below its title. Returns its bottom; draws nothing without {@code g}. */
+    private int card(GuiGraphicsExtractor g, Quest q, int y, boolean done) {
+        if (g != null) g.fakeItem(stack(q.icon()), 18, y + 4);
+        int w = width - 8 - 34 - 8;
+        y += 25;
+        var player = Minecraft.getInstance().player;
+        int n = 1;
+        for (String s : q.steps()) {
+            y = line(g, "" + n++, Codex.GOLD, text(s), y, w) + 3;
+        }
+        if (q.id().equals("hunt") && !done) y = line(g, "", Codex.GOLD, text("**So far: " + Guide.kills(player) + " of 10**"), y, w) + 3;
+        if (!q.grid().isEmpty()) y = recipe(g, q.grid(), y + 1, w) + 5;
+        y = line(g, "TIP", SKY, text(q.tip()), y + 1, w) + 4;
+        return done ? y : y + BUTTON_H + 3;
+    }
+
+    private int line(GuiGraphicsExtractor g, String mark, int color, Component text, int y, int w) {
+        if (g == null) return y + font.wordWrapHeight(text, w);
+        g.text(font, Component.literal(mark).withStyle(s -> s.withBold(true)), 36 - font.width(mark) - mark.length(), y, color, false);
+        return g.textWithWordWrap(font, text, 42, y, w, mark.equals("TIP") ? SKY : Codex.CREAM, false);
+    }
+
+    /** The recipe as it lies in a crafting table, what it makes, and a shopping list. */
+    private int recipe(GuiGraphicsExtractor g, List<String> grid, int y, int w) {
+        int x = 42, bottom = y + 3 * CELL + 1, listX = x + 3 * CELL + 44, listY = y + 1;
+        Map<String, Integer> need = new LinkedHashMap<>();
+        for (String id : grid.subList(0, 9)) if (!id.isEmpty()) need.merge(id, 1, Integer::sum);
+        if (g != null) {
+            for (int i = 0; i < 9; i++) {
+                int cx = x + i % 3 * CELL, cy = y + i / 3 * CELL;
+                g.fill(cx, cy, cx + CELL - 1, cy + CELL - 1, 0xff3d3424);
+                if (!grid.get(i).isEmpty()) g.fakeItem(stack(grid.get(i)), cx, cy);
+            }
+            g.text(font, "→", x + 3 * CELL + 4, y + CELL + 5, Codex.GOLD, false);
+            g.fill(x + 3 * CELL + 15, y + CELL - 2, x + 3 * CELL + 36, y + 2 * CELL + 1, 0xff4a3d22);
+            g.fakeItem(stack(grid.get(9)), x + 3 * CELL + 18, y + CELL);
+        }
+        var lines = new ArrayList<Component>();
+        need.forEach((id, n) -> lines.add(Emphasis.CHAT.of("**" + n + "x** " + name(id))));
+        for (var l : lines) {
+            if (g == null) listY += font.wordWrapHeight(l, x + w - listX);
+            else listY = g.textWithWordWrap(font, l, listX, listY, x + w - listX, Codex.CREAM, false);
+            listY += 1;
+        }
+        return Math.max(bottom, listY);
+    }
+
+    private static String name(String id) {
+        return switch (id) {
+            case "minecraft:oak_planks" -> "planks (any wood)";
+            case "eternia:fire_mote" -> "motes (any kind)";
+            default -> stack(id).getHoverName().getString();
+        };
+    }
+    private static final Map<String, ItemStack> STACKS = new java.util.HashMap<>();
+    static ItemStack stack(String id) {
+        return STACKS.computeIfAbsent(id, i -> i.equals("eternia:skill_book") ? eternia.progress.Skills.book("spell_longstrider")
+            : new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(i))));
+    }
+
+    // ---- Keys ----
+
+    private static final String[][] KEYS = {
+        {"key.eternia.character", "**Open this book.** Everything about you is in here."},
+        {"key.inventory", "**Open your bag.** Wear armour and craft small things."},
+        {"key.eternia.ability_1", "**Use the skill in box 1.** At the start this is your power."},
+        {"key.eternia.ability_2", "**Use the skill in box 2.**"},
+        {"key.eternia.ability_3", "**Use the skill in box 3.**"},
+        {"key.eternia.ability_4", "**Use the skill in box 4.**"},
+        {"key.eternia.ability_5", "**Use the skill in box 5.**"},
+        {"key.eternia.loadout_next", "**Swap all 5 boxes** for another set. You have 3 sets."},
+        {"key.use", "**Hold it with a sword** to block. Block just before a hit for a **parry**!"},
+        {"key.eternia.sword_stab", "**Stab your sword into the ground** so nothing can push you. Falling next to a wall? Stab the **wall** and slide down."},
+        {"key.eternia.skill_tree", "**Open the Soul Tree.** You need it much later."},
+        {"key.eternia.word", "**Use your Word.** It wakes up much later."},
+        {"key.eternia.word_next", "**Pick another Word power.** Also for later."},
+    };
+
+    private int keys(GuiGraphicsExtractor g, int y) {
+        int cap = 0;
+        for (String[] k : KEYS) cap = Math.max(cap, font.width(key(k[0])));
+        cap = Math.min(cap + 10, 90);
+        for (String[] k : KEYS) {
+            var text = text(k[1]);
+            int w = width - cap - 30, h = Math.max(18, font.wordWrapHeight(text, w) + 8);
+            g.fill(5, y, width - 8, y + h, Codex.PANEL);
+            g.fill(9, y + 3, 9 + cap, y + 15, 0xff3b3020);
+            g.outline(9, y + 3, cap, 12, Codex.GOLD);
+            String name = font.plainSubstrByWidth(key(k[0]), cap - 4);
+            g.text(font, name, 9 + (cap - font.width(name)) / 2, y + 5, Codex.GOLD, false);
+            g.textWithWordWrap(font, text, cap + 16, y + 5, w, Codex.CREAM, false);
+            y += h + 2;
+        }
+        return g.textWithWordWrap(font, text("Want other keys? Press **Esc**, then **Options**, **Controls**, **Key Binds**. Look for **Eternia**."), 8, y + 4, width - 20, Codex.MUTED, false) + 6;
+    }
+
+    // ---- Help ----
+
+    private static final String[][] HELP = {
+        {"I died! What now?", "You wake up at your **bed**. {-Your things are where you died.} Go and get them **fast**: they vanish after 5 minutes. {+You keep your skills, levels and points.}"},
+        {"My skill does nothing", "**1.** Wait until its box is **bright** again.\n**2.** Look at your bars. You need enough **Stamina** or **Mana**.\n**3.** Look **at a monster** and go closer."},
+        {"What are the 3 bars?", "**Orange is Stamina.** You use it to run and fight. Stand still and it fills up.\n**Purple is Mana.** You use it for magic. It fills up slowly.\n**Teal is Tao,** the energy of your soul. Eat, or beat monsters. A seal keeps it at 10 for now.\n{-Are you a demon? Mana is your life. At 0 you die!}"},
+        {"How do I put a skill in a box?", "Press **%key.eternia.character%** and click **Skills**. Click the **skill**, then click a **box** at the bottom. **Right-click** a box to empty it."},
+        {"How do I get stronger?", "**1.** Use your **power** a lot. It levels up.\n**2.** **Fight and mine** for body points. **Use magic** for magic points. Spend them in **Character**.\n**3.** Make better **armour** and put **magic** on it."},
+        {"What can my body do?", "Press **%key.eternia.character%** and click **Racial**. It shows your body's own skills and what you can **turn into**."},
+        {"What is a satchel?", "A bag full of **loot**. Hold it and **right-click**. Get them from **monsters**, from **jobs**, and **1 every day**. Sometimes it turns into a **better one**!"},
+        {"What is a God Coin?", "The rarest money. It comes from **Legendary satchels**. Type **/glory shop** to spend it on a **new power**. {-The upgrade wheel can eat your items.}"},
+        {"I have a Mythic power", "It has **4 charges**. **Sleep** to fill them. Every use adds **strain**: too much, and your power goes wrong. **Sit still** for a minute to calm down. {-With 0 charges it hurts you.}"},
+        {"The ground is shaking!", "An **earthquake**! {+Run to a flat, open place.} Stay away from cliffs. Is a mountain **smoking**? {-Run! It is a volcano.}"},
+        {"I am too hot or too cold", "Click **World**. The **Today** page tells you what is wrong. **Hot?** Find shade or water. **Cold?** Stand near a fire and wear leather."},
+        {"I am lost", "**Before you leave home**, press **F3** and write down your **X** and **Z**. Later, walk until the numbers are the same again."},
+        {"What is my Word?", "A **secret power** deep in your soul. It wakes up **much later**. You can forget about it for now."},
+    };
+
+    private int help(GuiGraphicsExtractor g, int y) {
+        int w = width - 26;
+        for (String[] h : HELP) {
+            var parts = new ArrayList<Component>();
+            int bottom = y + 18;
+            for (String p : h[1].split("\n")) { var t = text(p); parts.add(t); bottom += font.wordWrapHeight(t, w) + 2; }
+            g.fill(5, y, width - 8, bottom + 2, Codex.PANEL);
+            g.fill(5, y, 7, bottom + 2, Codex.GOLD);
+            g.text(font, Component.literal(h[0]).withStyle(s -> s.withBold(true)), 12, y + 5, Codex.GOLD, false);
+            int at = y + 18;
+            for (var t : parts) at = g.textWithWordWrap(font, t, 12, at, w, Codex.CREAM, false) + 2;
+            y = bottom + 6;
+        }
+        return y;
+    }
+
+    // ---- Mouse ----
+
+    @Override public boolean mouseClicked(MouseButtonEvent e, boolean twice) {
+        for (var h : List.copyOf(hits))
+            if (Codex.inside(e.x(), e.y(), h.x(), h.y(), h.w(), h.h()) && (e.y() >= TOP || h.y() == 4)) { h.click().run(); return true; }
+        return false;
+    }
+
     @Override public boolean mouseScrolled(double x, double y, double sx, double sy) {
-        scroll = Math.clamp(scroll - (int) Math.signum(sy) * 20, 0, most);
+        scroll = Math.clamp(scroll - (int) Math.signum(sy) * 24, 0, max);
         return true;
     }
+
+    /** For the launch test. */
+    @Override public String toString() { return TABS[tab]; }
 }

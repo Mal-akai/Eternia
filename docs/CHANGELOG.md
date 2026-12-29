@@ -6,6 +6,16 @@ Author: Aristotle. Requested by GOD/Noxys following playtesting.
 - Existing holders retain their archived mastery journal. Their retired bindings clear on login. A lost birth gift can be replaced free through /gifts (high-rarity choices where compatible; otherwise normal compatible choices). Existing pocket storage can be recovered through /eternia_mythic recover in survival or adventure, with overflow retained.
 - Launch test checks the retired registry, cast/grant rejection and saved-character migration. The previous full Mythic mechanics test remains available for when the powers return.
 
+# Beginner guide — 29 Dec 2026
+
+Author: Claude. Requested by GOD: a guide for "8 year olds", "like a full videogame step by step", "simple and easy to understand".
+
+- `eternia.guide.Quest` holds the whole game as 33 short steps in 7 levels, from The One to the Labyrinth, with recipes drawn as a crafting grid.
+- `eternia.guide.Guide` ticks a step off when the player really does it, saves it with the player (kept after death) and names the next step in chat. "I did this" ticks one by hand. Existing players get credit for what the game can still see.
+- Codex > Guide is new: Quests, Keys (the player's own key settings) and Help. `/eternia guide` opens it. The paper Guidebook's first ten pages are rewritten in easy words and point to it.
+- `GuideTest` runs in the launch test: every step is watched, every recipe shown really crafts, and the numbers the guide names match the game. **Change a recipe or a number a step names, and update `Quest` too.**
+- No balance changes.
+
 # Complete workshop loop — 28 Dec 2026
 
 Author: Aristotle. Extends PR #120 for GOD/Noxys.

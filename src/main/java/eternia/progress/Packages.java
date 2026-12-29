@@ -144,6 +144,7 @@ public final class Packages {
             + (next.passive() == null ? "" : " " + next.passive().text)).withColor(0xffce71));
         p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE, net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1.2f);
         Progress.sync(p);
+        eternia.guide.Guide.mark(p, "evolve");
         return true;
     }
 
