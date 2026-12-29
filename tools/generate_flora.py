@@ -81,7 +81,7 @@ for k,(name,dye,colors,glow) in PLANTS.items():
     dump(A/'blockstates'/f'{k}.json',{'variants':{f'age={i}':{'model':f'eternia:block/flora/{k}_{i}'} for i in range(3)}})
     dump(A/'models/item'/f'{k}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'eternia:block/flora/{k}_2'}})
     dump(A/'items'/f'{k}.json',{'model':{'type':'minecraft:model','model':f'eternia:item/{k}'}})
-    dump(D/'loot_table/blocks'/f'{k}.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':f'eternia:{k}'}],'condition':{'type':'minecraft:all_of','terms':[{'type':'minecraft:block_state_property','block':f'eternia:{k}','properties':{'age':'2'}},{'type':'minecraft:survives_explosion'}]}}]})
+    dump(D/'loot_table/blocks'/f'{k}.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':f'eternia:{k}'}],'condition':{'type':'minecraft:survives_explosion'}}]})
     dump(D/'recipe/flora'/f'{k}_dye.json',{'type':'minecraft:crafting_shapeless','ingredients':[f'eternia:{k}'],'result':{'id':f'minecraft:{dye}_dye','count':2}})
     dump(D/'advancement/recipes/flora'/f'{k}_dye.json',{'parent':'minecraft:recipes/root','criteria':{'has_plant':{'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':f'eternia:{k}'}]}}},'rewards':{'recipes':[f'eternia:flora/{k}_dye']}})
     # Native plant entries must precede broad tags so stages remain meaningful.

@@ -136,6 +136,10 @@ public final class Flora {
         WildPlant(BlockBehaviour.Properties p,Kind kind){super(p);this.kind=kind;registerDefaultState(stateDefinition.any().setValue(AGE,0));}
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(AGE);}
         @Override protected boolean canSurvive(BlockState s,LevelReader l,BlockPos p){return soil(l.getBlockState(p.below()));}
+        // The 26.3 loot registry no longer has block_state_property. Filter maturity here before invoking the table.
+        @Override protected java.util.List<ItemStack> getDrops(BlockState s,net.minecraft.world.level.storage.loot.LootParams.Builder params){
+            return s.getValue(AGE)==2?super.getDrops(s,params):java.util.List.of();
+        }
         @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){
             return switch(s.getValue(AGE)){case 0->Block.box(4,0,4,12,5,12);case 1->Block.box(3,0,3,13,10,13);default->Block.box(2,0,2,14,15,14);};
         }

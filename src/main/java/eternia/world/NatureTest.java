@@ -34,6 +34,8 @@ public final class NatureTest {
             for(var k:Flora.Kind.values()){
                 var mature=Flora.state(k,2);var seed=Flora.state(k,0);
                 check(seed.canSurvive(l,pos)&&mature.canSurvive(l,pos),"soil support "+k.id);
+                check(net.minecraft.world.level.block.Block.getDrops(seed,l,pos,null,null,net.minecraft.world.item.ItemStack.EMPTY).isEmpty(),"immature blocks drop nothing "+k.id);
+                check(!net.minecraft.world.level.block.Block.getDrops(mature,l,pos,null,null,net.minecraft.world.item.ItemStack.EMPTY).isEmpty(),"mature blocks drop herb "+k.id);
                 check(eternia.forage.Foraging.plantFor(mature)!=null&&eternia.forage.Foraging.plantFor(seed)==null,"mature-only foraging "+k.id);
                 check(l.getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,Identifier.fromNamespaceAndPath("eternia","flora/"+k.id+"_dye"))).isPresent(),"recipe "+k.id);
                 l.setBlockAndUpdate(pos,mature);check(l.getBlockState(pos).equals(mature),"placement "+k.id);
