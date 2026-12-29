@@ -2,6 +2,8 @@
 
 A mythical beast is one of a kind: a unique creature with an absurd amount of magical energy. It hardly ever appears, or has to be called by a ritual (GOD/Noxys, 26 Dec 2026). Only one of each can live in a world at a time.
 
+Mythical Beasts are tier 7 of 8 in the hierarchy of beasts: `docs/lore/BEASTS.md`.
+
 Everything marked *provisional* below is Claude's first draft and waits for the owner's word.
 
 ## Aurelith, the Living Hoard
