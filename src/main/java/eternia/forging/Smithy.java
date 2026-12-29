@@ -102,13 +102,14 @@ public final class Smithy {
             case AETHER->Forging.AETHERIUM.get();case NTH->Forging.HIIHIIROKANE.get();
         };
     }
+    static Item grip(int kind){
+        return switch(kind){case 0->Items.OAK_PLANKS;case 1->Items.LEATHER;default->BuiltInRegistries.ITEM.getValue(id("heartwood"));};
+    }
     static Map<Item,Integer> bill(Plan plan){
         Map<Item,Integer> cost=new LinkedHashMap<>();
         for(Metal m:plan.mix())cost.merge(metal(m),1,Integer::sum);
         cost.merge(metal(plan.support()),1,Integer::sum);
-        cost.put(switch(plan.grip()){
-            case 0->Items.OAK_PLANKS;case 1->Items.LEATHER;default->BuiltInRegistries.ITEM.getValue(id("heartwood"));
-        },1);
+        cost.put(grip(plan.grip()),1);
         cost.put(Items.COAL,1);
         return cost;
     }

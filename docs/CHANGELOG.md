@@ -6,6 +6,15 @@ Author: Aristotle. Requested by GOD/Noxys following playtesting.
 - Existing holders retain their archived mastery journal. Their retired bindings clear on login. A lost birth gift can be replaced free through /gifts (high-rarity choices where compatible; otherwise normal compatible choices). Existing pocket storage can be recovered through /eternia_mythic recover in survival or adventure, with overflow retained.
 - Launch test checks the retired registry, cast/grant rejection and saved-character migration. The previous full Mythic mechanics test remains available for when the powers return.
 
+# Forging screens with real scenes — 29 Dec 2026
+
+Author: Claude. GOD/Noxys found the smithing menu "a little cheap and flat".
+
+- **Every step has its own painted scene:** a workbench with a drawing of your item, a brick hearth with a crucible over the coals, an anvil, a water trough and a turning grindstone, all in an oak and iron frame.
+- **It moves:** flames grow with the heat, metal glows in its real heat colour, hammer blows throw sparks, the bath bubbles and steams, and the grindstone sprays sparks while your timing is right.
+- **The design page shows real ingots and a large picture of what you will make.**
+- The rules, timing and buttons are the same.
+
 # Harder forging, stronger weapons, metals with powers — 29 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys: forging "feels really easy" and "the strength of the weapons is quite weak". The metals follow GOD/Noxys's notes. The numbers are Claude's and provisional.
