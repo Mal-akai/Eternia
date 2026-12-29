@@ -208,6 +208,8 @@ public final class ScienceTest {
 
     /** Weapons, the hoist, rails and the airship. The player stands at a, untouched by anything else. */
     private static void arms(ServerLevel l, BlockPos a, net.minecraft.server.level.ServerPlayer p) {
+        // On a used world the creatures of a chunk load in the background, and until then nothing in it can be hit.
+        l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(a), 1);
         check(near(Guns.Repeater.speed() * 20, 51.6, .1), "a spring gives back what the crank put in: " + Guns.Repeater.speed());
         // Rifle: load by holding, then a golem 5 blocks away takes the hit. Speed and energy fall on the way.
         var gun = new ItemStack(Science.RIFLE.get());
