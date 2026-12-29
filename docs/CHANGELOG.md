@@ -17,6 +17,14 @@ Author: Claude. GOD chose "Merge, improve top tiers later" for the 300 paths on 
 - `LawTest` runs in the launch test. `-Deternia.smoke.laws=1` films the big ones on a platform.
 - Provisional: every number, and the borrowed icons. Not tried with two real players.
 
+# First body rank costs 50 points — 29 Dec 2026
+
+Author: Claude. GOD left the choice to Claude after hearing that the first rank cost 150 points.
+
+- The two free ranks from a background and a body were counted as paid for, so the first earned rank took 150 points and the bar stood still for the first 100. They are free now, as `grantRank` always said, and every rank costs 50.
+- Existing characters get this too: points they already earned toward that hidden 100 turn into **up to 2 ranks to spend**. No rank, point or maximum Stamina is lost.
+- `Training.test` checks the price in the launch test.
+
 # Beginner guide — 29 Dec 2026
 
 Author: Claude. Requested by GOD: a guide for "8 year olds", "like a full videogame step by step", "simple and easy to understand".

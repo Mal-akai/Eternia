@@ -181,14 +181,18 @@ public final class PlayerPoints {
         return Meditation.get(p).save(new CompoundTag(), null).copy().getCompoundOrEmpty("players").getCompoundOrEmpty(p.getStringUUID());
     }
 
+    /** Writes down how many free ranks this soul already has. Call before its background changes. */
+    public static void settleGranted(ServerPlayer p) { d(p).putInt("grantedRanks", Cultivation.granted(d(p))); }
+
     /** One trained rank in a body stat, earned by a background (natural, not bought with points). */
     public static void grantRank(ServerPlayer p, int stat) {
         var d = d(p);
         int body = d.getIntOr("body", 0), rank = Body.rank(body, stat);
         if (rank >= 10) return;
         d.putInt("body", Circuits.replace(body, stat, rank + 1));
-        int nat = d.getIntOr("naturalBody", 0);
+        int nat = d.getIntOr("naturalBody", 0), granted = Cultivation.granted(d);
         d.putInt("naturalBody", Circuits.replace(nat, stat, Body.rank(nat, stat) + 1));
+        d.putInt("grantedRanks", granted + 1);
         dirty(p); Body.apply(p, d);
     }
 }

@@ -120,6 +120,19 @@ final class Training {
             d.remove("nextChannel");
             PlayerPoints.payMana(p, 5);
             if (Cultivation.workers(d) != workers + 6) failed.add("a strong foe doubles it");
+            // Ranks a player is born with are free: the first one they earn costs 50 points like every other.
+            var old = new CompoundTag();
+            old.putInt("cultivationVersion", 1); old.putString("background", "warrior");
+            old.putInt("body", 0x11); old.putInt("naturalBody", 0x11); old.putInt("naturalPP", 49);
+            if (Cultivation.freeRanks(old) != 0) failed.add("49 points are no rank yet");
+            old.putInt("naturalPP", 50);
+            if (Cultivation.freeRanks(old) != 1) failed.add("the first earned rank costs 50 points");
+            if (!Cultivation.invest(old, 0x12, 0, 0) || Cultivation.freeRanks(old) != 0) failed.add("a bought rank costs 50 points");
+            old.putInt("naturalPP", 100);
+            if (Cultivation.freeRanks(old) != 1) failed.add("the second earned rank costs 50 points");
+            int free = Cultivation.naturalFree(d);
+            PlayerPoints.grantRank(p, 0);
+            if (Cultivation.naturalFree(d) != free) failed.add("a granted rank costs nothing");
             p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
             d.remove("nextChannel");
             PlayerPoints.payMana(p, 5);
