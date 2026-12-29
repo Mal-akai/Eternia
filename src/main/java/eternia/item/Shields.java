@@ -97,6 +97,8 @@ public final class Shields {
     private static float hit(ServerPlayer p, ServerLevel l, net.minecraft.world.damagesource.DamageSource src) {
         p.removeAllEffects(); p.setHealth(p.getMaxHealth());
         p.damageCooldownTime = 0; p.setInvulnerableTime(0);
+        // A parry leaves the attacker reeling for a moment. This one is not in the world, so its time has to be moved on by hand.
+        if (src.getEntity() != null) src.getEntity().tickCount += 200;
         p.hurtServer(l, src, 20);
         return p.getMaxHealth() - p.getHealth();
     }

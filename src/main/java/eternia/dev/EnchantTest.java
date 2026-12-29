@@ -36,6 +36,7 @@ final class EnchantTest {
         LivingEntity foe = type.create(level, EntitySpawnReason.COMMAND);
         foe.setPos(p.getX() + 2, p.getY() + 30, p.getZ());
         ((Mob) foe).setNoAi(true);
+        foe.getPersistentData().putInt("eternia_awakened", -1);   // one in a while would join as an elite, whose element can shrug off fire
         level.addFreshEntity(foe);
         ItemStack held = p.getMainHandItem();
         p.setItemSlot(EquipmentSlot.MAINHAND, weapon);

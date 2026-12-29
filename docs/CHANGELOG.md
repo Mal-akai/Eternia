@@ -13,6 +13,52 @@ Author: Aristotle. Requested by GOD/Noxys following playtesting.
 - Existing holders retain their archived mastery journal. Their retired bindings clear on login. A lost birth gift can be replaced free through /gifts (high-rarity choices where compatible; otherwise normal compatible choices). Existing pocket storage can be recovered through /eternia_mythic recover in survival or adventure, with overflow retained.
 - Launch test checks the retired registry, cast/grant rejection and saved-character migration. The previous full Mythic mechanics test remains available for when the powers return.
 
+# Playtest menu — 29 Dec 2026
+
+Author: Claude. Requested by GOD: a temporary system that lets people test things easier, with resets.
+
+- **Off until an operator types /playtest on**, and for **operators only**. Nobody else can see the command, every press is checked again and logged. /playtest undo <player> puts a tester back.
+- **Press U or type /playtest** for a menu of every race, ability, item, creature, disaster and site, with search.
+- **Your character is saved before your first test.** Put me back returns items, race, powers, health and place. Other resets: heal, powers, new character, inventory, creatures, weather and disasters, dungeons.
+- Land broken by a disaster is not repaired. Adding buttons and taking the menu out: docs/PLAYTEST_MENU.md.
+
+# Science: Mana follows magnets and metals, and a technology tree — 29 Dec 2026
+
+Author: Claude. GOD put Claude in charge of the science and asked for it to be as accurate as possible. Rules, numbers and what real physics changed: [SCIENCE.md](SCIENCE.md).
+
+- **Mana is a force of nature.** Blocks of iron store it and leak it slowly. Copper and gold carry it. A magnet's south pole pulls it in, its north pole pushes it away. All of it comes from the land and goes back there.
+- **Hot iron lets go.** Put charged iron next to lava or fire and all its Mana comes out at once.
+- **Research Desk:** study one technology at a time. A shortcut quest makes each one 40% cheaper. Players with no powers can learn everything.
+- **Science page in the Codex:** 48 technologies in 8 ages. The first **eight** can be learned now: Machine Parts, Water and Wind Wheels, Lodestones, Lenses, Precision Tools, Steam Boiler, Iron Wards and the Mana Gauge.
+- **Turning power in watts:** a Wind Wheel, a Water Wheel or a Steam Boiler drives machines through Drive Shafts and Gearboxes. Use one with an empty hand to see how it is doing.
+- **Steam Boiler:** coal in a barrel underneath, water from a bucket. **Shut its safety valve or pour water on it when it is dry and hot, and it blows up.** That hurts people, not builds.
+- **Mana Pump** pushes Mana into iron past what a magnet can hold. **Lathe** makes Machine Parts by itself.
+- **Iron Wards** between you and a caster soak up 9 damage each, then they are full until you empty them.
+- **For admins:** `/science grant` and `/science clear` teach and forget technologies.
+- The launch test checks leaking, both poles, the cube law, shielding, copper lines, 770 °C, that no Mana is made or lost, shaft power, wheels, steam, the pump, the lathe, wards and research.
+
+# Sword fights between players: breaking guards, ripostes, plunges and duels
+
+Author: Claude. Asked for by GOD/Noxys (29 Dec 2026). Full rules: `docs/COMBAT_MECHANICS.md`.
+
+- **Guards break.** A sword used to stop every frontal blow for ever. Its guard is now a small bar that blows wear down; axes and falling blows do it twice as fast.
+- **A parry opens a riposte.** The attacker reels for a moment and your next blow is half as strong again. Haste II stays. Hammering right-click no longer parries.
+- **Parried shots fly back** at whoever fired them.
+- **Plunge:** hold C while falling onto a foe. It goes through a guard.
+- **`/duel NAME`:** a friendly fight. Nobody dies or loses items.
+- **Everyone sees it:** new poses for reeling and plunging, with sparks, sounds and a short message.
+- **Tested** with two real clients on a dedicated server, and in the launch test with two stand-in players.
+- **PROVISIONAL:** every number, and that monsters follow the same rules as players.
+
+# Forging screens with real scenes — 29 Dec 2026
+
+Author: Claude. GOD/Noxys found the smithing menu "a little cheap and flat".
+
+- **Every step has its own painted scene:** a workbench with a drawing of your item, a brick hearth with a crucible over the coals, an anvil, a water trough and a turning grindstone, all in an oak and iron frame.
+- **It moves:** flames grow with the heat, metal glows in its real heat colour, hammer blows throw sparks, the bath bubbles and steams, and the grindstone sprays sparks while your timing is right.
+- **The design page shows real ingots and a large picture of what you will make.**
+- The rules, timing and buttons are the same.
+
 # Harder forging, stronger weapons, metals with powers — 29 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys: forging "feels really easy" and "the strength of the weapons is quite weak". The metals follow GOD/Noxys's notes. The numbers are Claude's and provisional.
@@ -23,6 +69,18 @@ Author: Claude. Requested by GOD/Noxys: forging "feels really easy" and "the str
 - **Mythril** strengthens magic and Mana. **Star Metal** mends under open sky and is strongest at night. **Aetherium** brings Tao back. **Nth Metal** never breaks, turns magic that hits you into Tao, and lets you **step through walls** (sneak and right-click).
 - **Fallen stars drop Stardust.** Two Stardust and one Mythril make Star Metal. Aetherium is now made from Nth Metal and Star Metal. The old half Star Metal, half Mythril blend is called **Starsilver**.
 - Growth depends on how hard the blow is, 1 to 6 per second, so weak-mob farms make Ascendant gear more slowly.
+
+# Ohmen, the second Mythical Beast — 29 Dec 2026
+
+Author: Claude. GOD chose the tiers to build ("you only need to make godly pets and below"); the beast and its numbers are Claude's first draft.
+
+- **Ohmen, the Short Circuit:** a black bull with a lightning tail that makes electricity by running. **At 100% Current it becomes a bolt.** Make it charge past a **lightning rod** to ground it.
+- **Mythical Beasts now come by themselves, very rarely.** The summoning ritual is gone (GOD: "i want mythical beats to be a very rare natural spawn"). Aurelith comes to mountains and badlands, Ohmen to plains, savannas and windswept hills in a **thunderstorm**. Players nearby are told which way.
+- **A wild one is calm** until you come within 20 blocks or hurt it.
+- The Down Payment can no longer be made. **Using an old one gives back what it cost.**
+- **Its heart is the Main Breaker:** become lightning and cross 24 blocks. It also drops Loose Wire, for speed.
+- Mythical Beasts no longer attack each other or the strongest creatures, by the hierarchy of beasts.
+- `/mythical` commands work on every beast; `/mythical break` opens it up. The launch test fights both.
 
 # Tried with two real players — 29 Dec 2026
 
@@ -47,7 +105,6 @@ Author: Claude. GOD left the choices to Claude ("feel free to make decisions").
 - **Body doubles look like you.** Group Project bodies and shadow decoys now copy your race, wings, tail, horns and size.
 - **Casting poses show with Fresh Animations**, which used to draw over them.
 - The launch test checks health after coming back, the ghoul's kills, and an old site's repair.
-
 
 # Smithing checked and polished — 29 Dec 2026
 
@@ -909,6 +966,7 @@ Author: Claude. Asked for by GOD/Noxys.
 - **Eggs are easy to find:**
   - the 70 creature spawn eggs have a new **Eternia • Creatures** creative tab (before, they could only be reached with /give);
   - the Dragonkind tab now shows its dragon eggs without the "Operator Items" setting.
+
 # Character creation: one ability per roll, rarity shown; canon rarity ladder
 
 Author: Claude. Decided by GOD/Noxys.
@@ -1509,6 +1567,7 @@ Author: Claude, for Noxys. All costs, cooldowns and strengths are **provisional 
 - Launch test casts every Word ability in both forms and every Arts ability.
 - Word stages renamed Hidden / Awakened / Attuned (canon #43: True Soul and Enlightenment are late-game milestones, not 350 or 1,500 Tao). These Word kits are the provisional pre-ascension (Systemus) layer of #42.
 - Merged Aristotle's #41: 9 more learned Arts (Backstep, Edge Alignment, Low Sweep, Current Step, Stone Brace, Soft Landing, Antidote Veil, Quench, Lumen Mark), original pixel icons for the HUD and tree, cast effects, and a scrolling tree (45 nodes).
+
 # Dragonkind field atlas — original brass-bound journal (aristotle/dragon-field-atlas)
 - Replaced missing-image layout with responsive two-page field/brood index, original pixel seals, complete paginated text, visible close/navigation controls and SDL left-click/key constants. Preserves book item recognition and existing guide entry IDs.
 - Corrected inaccurate Curios instructions, clarified physical age vs soul capacity and current spawn-pool restrictions; no claim that the future realm ecology is live. Tested 28 entry IDs and pagination geometry at 320x180, 427x240, 480x270, 640x360 and 960x540; real book-use/GUI playtest pending.
@@ -1525,6 +1584,7 @@ Author: Claude. All costs, cooldowns and strengths are **provisional balance**.
 
 # Prototype Word verb correction (aristotle/word-verbs)
 - Converted BREATH→BREATHE, MOTION→PROPEL, REVELATION→UNCOVER, STILLNESS→STILL, MUSIC→RESONATE (Noxys-approved RESONATE), leaving confirmed named/historical Word records unchanged. All seven rollable IDs, native links, affinities and fuel rules preserved. Old keys remain read aliases for journals and runes; server player journals canonicalize without reroll. Disabled RESONATE candidate 1021 is folded into canonical ID 6 and reserved as a numeric read alias; no duplicate roll. Added tests for old names, hidden/revealed identity, old numeric alias and native affinity. No new abilities/authority granted.
+
 # 2026-12-19 — Dragonkind survival armory and original worn armor (Aristotle)
 
 - Added 150 native shaped recipes and recipe-book unlocks: 72 armor pieces, 54 weapons, 6 shields, 6 talismans, 6 lenses, 6 brooches. Native scales/parts and vanilla reinforcement materials only. Existing 12 wing recipes, items, appearance in inventory, stats, behavior and IDs untouched.
@@ -1537,6 +1597,7 @@ Author: Claude. All costs, cooldowns and strengths are **provisional balance**.
 - Native synced species selection, preserved 28-bone skeleton/animation clips, safe unknown-art fallback. No health, behavior, loot, stat, progression or species changes.
 - Original recessed side eyes, articulated ribbed cutout wings, claws, horns, scutes and tail silhouettes. Age scale remains; rare/female and individual age-stage models await another pass.
 - Includes reproducible generator, static validation and offline model preview; live in-game visual verification remains necessary.
+
 # 2026-12-19 — primordial ancestor dragon data (Aristotle, #27)
 
 - Tuned the two existing native species profiles as a first pass: Light is less offensive, faster, longer-range; Darkness has more aggressive damage/cooldown. Both retain stable IDs/age scaling; Darkness keeps display name, stable `withered` art ID and existing parts. Removed missing external dragonsteel loot from Darkness; provisional vanilla obsidian salvage. Disabled free passive HP regeneration on these two, pending food/paid Light healing. Kept stage HP/spirit/legacy MP/AP fields intact until the shared Tao ledger is reconciled; these are not final lore or stats.
@@ -1691,6 +1752,7 @@ Approved by Noxys (18 Dec 2026): remove time-based growth; repeated kills of the
 - Save data: adds the `harvest` compound to player journals. Old saves load unchanged (empty ledger).
 - Tests: `TaoTest` anti-farm assertions (full first kills, diminishing, floor, per-type, gradual recovery, bounded size). CI green.
 - Not done here: native creature souls (the reward budget is still the interim health-based value).
+
 # 2026-12-19 · Claude · Model renderer, placeholder dragon, automatic launch tests
 
 **Model engine in game (GeckoLib replacement).**
@@ -1719,6 +1781,7 @@ Status: IMPLEMENTED BUT NEEDS PLAYTEST for visuals (face orientation and sign co
 Author: Aristotle. 73 original held gear models for the ported item IDs, 12 original paletted atlases, 12 interim worn glider textures/equipment assets plus 12 WingRig atlas textures. Existing GUI model payloads unchanged. DragonWings binds the chest-slot equipment asset; no flight, combat, recipe or balance changes. See docs/art/DRAGON_GEAR.md and the offline preview. Local validation 73/73 existing GUI models preserved, all generated references and UV bounds checked; 26.3 CI/equip test pending. Full WingRig render-layer restoration is separate Claude integration work.
 
 - Creative inventory: expose all registered Dragonkind weapons, armor, shields and talismans (not just wings and parts), preserve operator egg policy. First CI identified missing Equippable package import; corrected to the current equipment namespace.
+
 # 2026-12-19 · Aristotle · Player-facing playability pass (#16)
 
 - `RuneScreen.java`: redesigned the energy HUD with clear Tao, Mana and Stamina rows, distinct symbols, native-Mana indication and over-saturation colour. Mana is the fuel, not the worker count. Meters are now top-left to preserve hotbar space.

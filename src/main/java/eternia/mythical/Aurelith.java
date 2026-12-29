@@ -3,8 +3,6 @@ package eternia.mythical;
 import eternia.combat.Anatomy;
 import eternia.model.Animator;
 import eternia.power.Element;
-import eternia.power.Hit;
-import eternia.vfx.ImpactFrame;
 import eternia.vfx.SpellFx;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +13,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -27,14 +24,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Aurelith, the Living Hoard: a dragon that swallowed so much energy that it began to grow out of its back. Gold is the
@@ -64,7 +57,7 @@ public final class Aurelith extends MythicalBeast {
     static final float CRACKS = 20;
     private static final EntityDataAccessor<Boolean> AIRBORNE = SynchedEntityData.defineId(Aurelith.class, EntityDataSerializers.BOOLEAN);
 
-    private int wait = 40, air, aloft, stuck, steep, alone, quarter = 4;
+    private int wait = 40, air, aloft, stuck, steep, quarter = 4;
     float cracks;
     private Vec3 aim;
     private record Planting(Vec3 at, int when) { }
@@ -82,6 +75,10 @@ public final class Aurelith extends MythicalBeast {
     @Override protected int length(int move) { return Move.values()[move].ticks; }
     Move now() { return Move.values()[Mth.clamp(move(), 0, Move.values().length - 1)]; }
     void begin(Move m) { begin(m.ordinal()); }
+    @Override Enum<?>[] moves() { return Move.values(); }
+    @Override void breakOpen(ServerLevel w) { bankrupt(w); }
+    /** Light, since the gold is its energy. */
+    @Override protected Element element() { return Element.LIGHT; }
     boolean airborne() { return entityData.get(AIRBORNE); }
 
     /** Heights and distances match the model (tools/generate_mythical_beasts.py), 16 pixels to a block. */
@@ -123,7 +120,7 @@ public final class Aurelith extends MythicalBeast {
     @Override protected boolean untouchable() { return now() == Move.EMERGE; }
 
     @Override protected void think(ServerLevel w) {
-        if (tickCount % 10 == 0) choose(w);
+        if (tickCount % 10 == 0) choose(w, ParticleTypes.WAX_ON);
         account(w);
         for (var it = plantings.iterator(); it.hasNext(); ) { var p = it.next(); if (tickCount >= p.when) { it.remove(); erupt(w, p.at); } }
         LivingEntity t = getTarget();
@@ -133,18 +130,6 @@ public final class Aurelith extends MythicalBeast {
         } else if (airborne()) fly(w, t);
         else walk(w, t);
         setYHeadRot(getYRot());
-    }
-
-    private void choose(ServerLevel w) {
-        LivingEntity best = null; double near = 72 * 72;
-        for (Player p : w.players()) if (fair(p) && p.distanceToSqr(this) < near) { near = p.distanceToSqr(this); best = p; }
-        if (best == null && fair(getLastHurtByMob()) && distanceToSqr(getLastHurtByMob()) < 72 * 72) best = getLastHurtByMob();
-        setTarget(best);
-        alone = best != null ? 0 : alone + 10;
-        if (alone >= 6000) {   // five minutes with nobody to collect from: it sinks back into the ground
-            w.sendParticles(ParticleTypes.WAX_ON, getX(), getY() + 3, getZ(), 120, 3, 3, 3, 4);
-            discard();
-        }
     }
 
     private void account(ServerLevel w) {
@@ -157,17 +142,9 @@ public final class Aurelith extends MythicalBeast {
 
     private List<Deposit> deposits(ServerLevel w) { return w.getEntitiesOfClass(Deposit.class, getBoundingBox().inflate(48), LivingEntity::isAlive); }
 
-    /** Turns toward a point by at most {@code most} degrees and returns how far off it still is. */
-    private float face(Vec3 at, float most) {
-        float want = (float) Math.toDegrees(Mth.atan2(at.z - getZ(), at.x - getX())) - 90f, off = Mth.wrapDegrees(want - getYRot());
-        setYRot(getYRot() + Mth.clamp(off, -most, most));
-        return Math.abs(Mth.wrapDegrees(want - getYRot()));
-    }
-    private void halt() { setDeltaMovement(getDeltaMovement().multiply(.4, 1, .4)); }
-
     private void walk(ServerLevel w, LivingEntity t) {
         setNoGravity(false);
-        if (t == null) { halt(); return; }
+        if (t == null) { roam(w); return; }
         double dist = Math.sqrt(distanceToSqr(t.getX(), getY(), t.getZ()));
         float off = face(t.position(), 3.5f);
         if (energy() >= 100) { begin(Move.OVERDRAFT); sound(SoundEvents.WARDEN_SONIC_CHARGE, 4, .5f); return; }
@@ -223,7 +200,7 @@ public final class Aurelith extends MythicalBeast {
             case OVERDRAFT -> overdraft(w, k);
             case EMERGE -> {
                 if (k % 4 == 0 && k < 34) { quakeDust(w, 5 + k * .12); sound(SoundEvents.WARDEN_EMERGE, 2, .6f); }
-                if (k == 30) { sound(SoundEvents.ENDER_DRAGON_GROWL, 8, .5f); SpellFx.spawn(w, position(), SpellFx.RING, GOLD, 22, 24, null, 0); shake(w, 48, 3, GOLD); announce(w); }
+                if (k == 30) { sound(SoundEvents.ENDER_DRAGON_GROWL, 8, .5f); SpellFx.spawn(w, position(), SpellFx.RING, GOLD, 22, 24, null, 0); shake(w, 48, 3, GOLD); announce(w, "AURELITH", ChatFormatting.GOLD, "The Living Hoard", ChatFormatting.LIGHT_PURPLE); }
             }
             case ROAR -> {
                 if (k == 16) { sound(SoundEvents.ENDER_DRAGON_GROWL, 6, .6f); SpellFx.spawn(w, position(), SpellFx.RING, VIOLET, 18, 20, null, 0); }
@@ -254,12 +231,6 @@ public final class Aurelith extends MythicalBeast {
         if (k % 10 == 2) sound(SoundEvents.FIRECHARGE_USE, 3, .5f);
         if (k % 5 == 0) for (LivingEntity e : foes(w, 46)) if (gap(e.getBoundingBox(), from, end) < 1.3) burn(w, e, .35f);
         if (k == 34 || k == 58) plantings.add(new Planting(ground(w, end), tickCount + 4));
-    }
-
-    /** Distance from the middle of a box to a line, less half the box. */
-    static double gap(AABB box, Vec3 a, Vec3 b) {
-        Vec3 c = box.getCenter(), ab = b.subtract(a); double s = ab.lengthSqr() < 1e-6 ? 0 : Mth.clamp(c.subtract(a).dot(ab) / ab.lengthSqr(), 0, 1);
-        return Math.max(0, c.distanceTo(a.add(ab.scale(s))) - (box.getXsize() + box.getYsize()) / 4);
     }
 
     // ---- the account --------------------------------------------------------------------------------------------
@@ -358,29 +329,7 @@ public final class Aurelith extends MythicalBeast {
         Vec3 v = getDeltaMovement();
         if (v.horizontalDistanceSqr() > .02) face(position().add(v), 5); else if (t != null) face(t.position(), 5);
     }
-    private static double floor(ServerLevel w, Vec3 at) { return w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(at.x), Mth.floor(at.z)); }
-    /** The first solid ground under a point, so Deposits grow on floors and not on roofs. */
-    private Vec3 ground(ServerLevel w, Vec3 at) {
-        return w.clip(new ClipContext(at.add(0, .6, 0), at.subtract(0, 24, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getLocation();
-    }
-
     // ---- blows ------------------------------------------------------------------------------------------------
-    private List<LivingEntity> foes(ServerLevel w, double range) {
-        return w.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(range), e -> fair(e) && e != this && !(e instanceof Deposit) && !(e instanceof MythicalBeast) && e.distanceTo(this) <= range + getBbWidth() / 2);
-    }
-    private void hitAround(ServerLevel w, Vec3 at, double r, float times, double knock) {
-        for (LivingEntity e : foes(w, 24)) if (e.getBoundingBox().distanceToSqr(at) <= r * r
-            && e.hurtServer(w, damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * times))) fling(e, position(), knock, .35);
-    }
-    /** Energy damage: Light, since the gold is its energy. */
-    private boolean burn(ServerLevel w, LivingEntity e, float times) {
-        var source = damageSources().indirectMagic(this, this); Hit.of(source).element(Element.LIGHT);
-        return e.hurtServer(w, source, (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * times);
-    }
-    private static void fling(LivingEntity e, Vec3 from, double strength, double up) {
-        Vec3 away = e.position().subtract(from).multiply(1, 0, 1); away = away.lengthSqr() < .01 ? new Vec3(1, 0, 0) : away.normalize();
-        e.push(away.x * strength, up, away.z * strength); shove(e);
-    }
     private void quake(ServerLevel w, Vec3 at, double r, float times) {
         sound(SoundEvents.GENERIC_EXPLODE.value(), 5, .6f); quakeDust(w, r * .7);
         SpellFx.spawn(w, at, SpellFx.RING, GOLD, (float) r, 14, null, 0); SpellFx.spawn(w, at, SpellFx.FRACTURE, GOLD, (float) r * .8f, 26, null, 0); shake(w, 20, 2, GOLD);
@@ -388,21 +337,6 @@ public final class Aurelith extends MythicalBeast {
             if (e.hurtServer(w, damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * times))) fling(e, at, .9, .75);
         }
     }
-    private void quakeDust(ServerLevel w, double r) {
-        var under = w.getBlockState(blockPosition().below());
-        if (!under.isAir()) w.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, under), getX(), getY() + .3, getZ(), 90, r * .5, .3, r * .5, .3);
-    }
-    private void sound(SoundEvent s, float volume, float pitch) { playSound(s, volume, pitch); }
-    private void shake(ServerLevel w, double range, int strength, int rgb) {
-        for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < range * range) PacketDistributor.sendToPlayer(p, new ImpactFrame(strength, rgb));
-    }
-    private void announce(ServerLevel w) {
-        for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < 96 * 96) {
-            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("The Living Hoard").withStyle(ChatFormatting.LIGHT_PURPLE)));
-            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("AURELITH").withStyle(ChatFormatting.GOLD)));
-        }
-    }
-
     // ---- the end ----------------------------------------------------------------------------------------------
     @Override protected void tickDeath() {
         setNoGravity(false); deathTime++;

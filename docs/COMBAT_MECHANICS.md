@@ -10,6 +10,8 @@ Asked for by GOD (25 Dec 2026). Works with every item in the `minecraft:swords` 
 | --- | --- | --- |
 | **Turn arrows aside** | Hold right-click | Arrows, tridents and thrown or spat projectiles from the front do nothing. |
 | **Stab the ground** | Hold **C** | Slows you hard while you are knocked back, on the ground or thrown up to 1.3 blocks above it. |
+| **Parry** | Raise the sword just before the hit | The attacker reels. Your next blow on them is half as strong again. A parried shot flies back. |
+| **Plunge** | Hold **C** while falling 3 or more blocks onto a foe | A heavy blow that goes through a guard. |
 | **Slide down a wall** | Hold **C** while falling beside a wall | The blade drags in the wall and slows the fall to about 3.5 blocks a second. |
 
 The stab key can be changed under Controls > Eternia.
@@ -17,11 +19,49 @@ The stab key can be changed under Controls > Eternia.
 ### Turning arrows aside
 
 - The guard covers 60 degrees to each side of where you look. A shield covers 90.
-- It costs the sword 1 durability per projectile, and you walk slowly while it is up, as with a shield.
+- It costs the sword 1 durability per block, and you walk slowly while it is up, as with a shield.
 - It stops frontal melee attacks as well as arrows and tridents. It does not stop magic, fireballs, explosions or piercing arrows. Those are still a shield's job.
 - An off-hand item that has a use keeps right-click: a shield is raised, a torch is placed, food is eaten.
 - Swords with a power on right-click keep it. Dragon greatswords guard with **sneak + right-click**. Sacred Relics that are swords guard with right-click, and their power stays on sneak + right-click.
-- A successful block in the first six ticks after the guard is up grants Haste II for two seconds, with a 1.5-second cooldown. The list of guarded damage types is the damage type tag `eternia:sword_deflects`.
+- The list of guarded damage types is the damage type tag `eternia:sword_deflects`.
+
+### Guards break
+
+Asked for by GOD (29 Dec 2026): flesh the parry out for fights between players. The same rules hold against monsters. Code: `eternia.combat.Guard`.
+
+- A sword's guard is a bar of 100 under the crosshair, shown while it is in use. It does not depend on Stamina, armour or ranks, so a new player and a veteran guard equally long.
+- A blow costs 15, plus 30 for each full health bar of damage it would have done, up to 45 more. An iron sword needs about 5 blows against 20 health; the strongest forged weapon needs 2. Weak, hurried clicks cost a seventh as much. A shot costs 8.
+- **Axes, and any blow struck while falling, cost double.** They are the answer to somebody who only guards.
+- At 0 the guard breaks: the fighter reels, cannot raise the sword for 2.5 seconds, and starts again at 50.
+- It comes back at 30 a second, one second after the last blocked blow, and not while the sword is up.
+- Shields have no bar. They keep vanilla's rules, including being knocked down by axes.
+
+### Parry and riposte
+
+- A block in the first six ticks after the guard is up is a parry. It costs no guard, gives 20 back, and grants Haste II for two seconds. It works with shields too.
+- A raise within 15 ticks of the last one cannot parry, so hammering right-click does not work. There are 30 ticks between parries.
+- The attacker **reels** for 1.25 seconds: slowed, and unable to strike or guard. They cannot be made to reel again for 2 seconds after that.
+- The one who parried has that long for one **riposte**, half as strong again. It needs a half-charged swing or better.
+- Bosses and monsters with 150 health or more do not reel, but a riposte still works on them.
+- A parried arrow, snowball or other shot flies straight back at whoever fired it, and counts as yours. Thrown tridents just stop.
+
+### Plunge
+
+- Damage is the weapon's own, plus 8% for each block fallen, up to 12 blocks.
+- Against a raised sword it breaks the guard instead of doing damage.
+- It takes half of the fall away, and works once every 3 seconds.
+
+### Friendly duels
+
+- `/duel NAME`, within 24 blocks. The other player clicks **ACCEPT** within 30 seconds, then there is a 3-second count. Code: `eternia.combat.Duel`.
+- Whoever would have died loses instead and stays alive with their items. Both get back at least the health they came with, and lose harmful effects.
+- Other players cannot hurt a duellist, and a duellist cannot hurt them. Every ability and item is allowed.
+- Leaving the 48-block circle, logging off or `/duel giveup` loses. After 5 minutes it is a draw. Wins are counted.
+- It needs player fights to be allowed on the server. `/kill` and the void still kill.
+
+### For other code
+
+`Guard.listen((player, move) -> ...)` reports guard, parry, riposte, arrow_return, guard_break, plunge, ground and wall. `Swordplay.stance` also has PLUNGE and REEL, which everyone sees as poses.
 
 ### Stabbing the ground
 

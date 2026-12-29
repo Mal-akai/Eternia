@@ -2,7 +2,14 @@ package eternia.mythical;
 
 import eternia.combat.Anatomy;
 import eternia.model.Animated;
+import eternia.power.Element;
+import eternia.power.Hit;
+import eternia.vfx.ImpactFrame;
+import java.util.List;
 import java.util.UUID;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -11,6 +18,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
@@ -20,12 +28,17 @@ import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.entity.PartEntity;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * A mythical beast: a one-of-a-kind creature with an absurd amount of magical energy (GOD/Noxys, 26 Dec 2026).
@@ -73,6 +86,9 @@ public abstract class MythicalBeast extends Monster implements Animated {
 
     @Override protected void customServerAiStep(ServerLevel w) {
         super.customServerAiStep(w);
+        if (forgotten) { discard(); return; }
+        if (tickCount % 200 == 0 && Ledger.of(w).holds(beast(), getUUID())) Ledger.of(w).awake(beast(), getUUID(), blockPosition(), w.getGameTime());
+        life.setVisible(getTarget() != null || move() != 0); store.setVisible(life.isVisible());
         if (move() != 0 && ++moveTicks > length(move())) begin(0);
         life.setProgress(Mth.clamp(getHealth() / getMaxHealth(), 0, 1));
         store.setProgress(energy() / 100f);
@@ -132,6 +148,7 @@ public abstract class MythicalBeast extends Monster implements Animated {
         float scale = (float) (getMaxHealth() / trueHealth()), before = getHealth();
         boolean hit = super.hurtServer(w, source, Anatomy.BEAST.of(zone) * amount * scale);
         // Judge a blow by what it did after every other rule, turned back into the attacker's numbers.
+        if (hit && source.getEntity() != null) angry = GRUDGE;
         if (hit) { float more = struck(w, zone, Math.max(0, before - getHealth()) / scale) * scale; if (more > 0 && isAlive()) setHealth(Math.max(.01f, getHealth() - more)); }
         return hit;
     }
@@ -143,7 +160,9 @@ public abstract class MythicalBeast extends Monster implements Animated {
     @Override public void stopSeenByPlayer(ServerPlayer p) { super.stopSeenByPlayer(p); life.removePlayer(p); store.removePlayer(p); }
     @Override public void onAddedToLevel() {
         super.onAddedToLevel();
-        if (level() instanceof ServerLevel w) Ledger.of(w).awake(beast(), getUUID(), blockPosition());
+        if (!(level() instanceof ServerLevel w)) return;
+        if (saved && !Ledger.of(w).holds(beast(), getUUID())) forgotten = true;   // given up while its land was unloaded; another may be about
+        else Ledger.of(w).awake(beast(), getUUID(), blockPosition(), w.getGameTime());
     }
     @Override public void remove(RemovalReason reason) {
         if (level() instanceof ServerLevel w && !isRemoved()) {
@@ -163,7 +182,99 @@ public abstract class MythicalBeast extends Monster implements Animated {
     @Override public boolean fireImmune() { return true; }
 
     @Override protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) { super.addAdditionalSaveData(out); out.putFloat("Energy", energy()); }
-    @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) { super.readAdditionalSaveData(in); setEnergy(in.getFloatOr("Energy", 0f)); }
+    @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) { super.readAdditionalSaveData(in); saved = true; setEnergy(in.getFloatOr("Energy", 0f)); }
+
+    /** What its energy blows count as. */
+    protected abstract Element element();
+    /** Beasts on the ladder (docs/lore/BEASTS.md) never fight another kind. */
+    static boolean ranked(LivingEntity e) { return e instanceof MythicalBeast || e instanceof eternia.creature.Beast b && b.def.tier() >= 5; }
+    /** The names of its moves, for the operator command. */
+    abstract Enum<?>[] moves();
+    /** Breaks it open, as if its crystal had been beaten in. */
+    abstract void breakOpen(ServerLevel w);
+
+    // ---- tools for its fight ----------------------------------------------------------------------------------
+    private boolean saved, forgotten;
+    /** A calm beast minds its own business until someone comes this close or hurts it. Then it hunts to SIGHT, and stays angry for GRUDGE ticks. */
+    static final int NOTICE = 20, SIGHT = 72, GRUDGE = 1200;
+    int angry; private int alone, graze; private Vec3 goal;
+    /** Wandering about while calm. */
+    protected void roam(ServerLevel w) {
+        if (--graze <= 0) {
+            graze = 200 + random.nextInt(400); double a = random.nextDouble() * Math.PI * 2, r = 10 + random.nextDouble() * 18;
+            goal = position().add(Math.cos(a) * r, 0, Math.sin(a) * r);
+        }
+        if (goal != null && goal.subtract(position()).horizontalDistance() > 3 && !horizontalCollision) {
+            float off = face(goal, 2); Vec3 look = Vec3.directionFromRotation(0, getYRot()), step = position().add(look.scale(7));
+            if (off > 40) { halt(); return; }
+            var ground = net.minecraft.core.BlockPos.containing(step.x, floor(w, step) - 1, step.z);
+            if (Math.abs(ground.getY() + 1 - getY()) < 3.5 && w.getFluidState(ground).isEmpty()) { setDeltaMovement(look.x * .13, getDeltaMovement().y, look.z * .13); return; }
+        }
+        goal = null; halt();
+    }
+    /** Turns toward a point by at most {@code most} degrees and returns how far off it still is. */
+    protected float face(Vec3 at, float most) {
+        float want = (float) Math.toDegrees(Mth.atan2(at.z - getZ(), at.x - getX())) - 90f, off = Mth.wrapDegrees(want - getYRot());
+        setYRot(getYRot() + Mth.clamp(off, -most, most));
+        return Math.abs(Mth.wrapDegrees(want - getYRot()));
+    }
+    protected void halt() { setDeltaMovement(getDeltaMovement().multiply(.4, 1, .4)); }
+
+    /** Distance from the middle of a box to a line, less half the box. */
+    static double gap(AABB box, Vec3 a, Vec3 b) {
+        Vec3 c = box.getCenter(), ab = b.subtract(a); double s = ab.lengthSqr() < 1e-6 ? 0 : Mth.clamp(c.subtract(a).dot(ab) / ab.lengthSqr(), 0, 1);
+        return Math.max(0, c.distanceTo(a.add(ab.scale(s))) - (box.getXsize() + box.getYsize()) / 4);
+    }
+
+    protected static double floor(ServerLevel w, Vec3 at) { return w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(at.x), Mth.floor(at.z)); }
+    /** The first solid ground under a point, so Deposits grow on floors and not on roofs. */
+    protected Vec3 ground(ServerLevel w, Vec3 at) {
+        return w.clip(new ClipContext(at.add(0, .6, 0), at.subtract(0, 24, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getLocation();
+    }
+
+    protected List<LivingEntity> foes(ServerLevel w, double range) {
+        return w.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(range), e -> fair(e) && e != this && !(e instanceof Deposit) && !ranked(e) && e.distanceTo(this) <= range + getBbWidth() / 2);
+    }
+    protected void hitAround(ServerLevel w, Vec3 at, double r, float times, double knock) {
+        for (LivingEntity e : foes(w, 24)) if (e.getBoundingBox().distanceToSqr(at) <= r * r
+            && e.hurtServer(w, damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * times))) fling(e, position(), knock, .35);
+    }
+    /** Energy damage of the beast's own element. */
+    protected boolean burn(ServerLevel w, LivingEntity e, float times) {
+        var source = damageSources().indirectMagic(this, this); Hit.of(source).element(element());
+        return e.hurtServer(w, source, (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * times);
+    }
+    protected static void fling(LivingEntity e, Vec3 from, double strength, double up) {
+        Vec3 away = e.position().subtract(from).multiply(1, 0, 1); away = away.lengthSqr() < .01 ? new Vec3(1, 0, 0) : away.normalize();
+        e.push(away.x * strength, up, away.z * strength); shove(e);
+    }
+    protected void quakeDust(ServerLevel w, double r) {
+        var under = w.getBlockState(blockPosition().below());
+        if (!under.isAir()) w.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, under), getX(), getY() + .3, getZ(), 90, r * .5, .3, r * .5, .3);
+    }
+    protected void sound(SoundEvent s, float volume, float pitch) { playSound(s, volume, pitch); }
+    protected void shake(ServerLevel w, double range, int strength, int rgb) {
+        for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < range * range) PacketDistributor.sendToPlayer(p, new ImpactFrame(strength, rgb));
+    }
+    protected void choose(ServerLevel w, ParticleOptions dust) {
+        LivingEntity best = null; double reach = angry > 0 ? SIGHT : NOTICE, near = reach * reach; boolean company = false; angry -= 10;
+        for (Player p : w.players()) if (fair(p)) { double d = p.distanceToSqr(this); company |= d < SIGHT * SIGHT; if (d < near) { near = d; best = p; } }
+        if (best == null && fair(getLastHurtByMob()) && distanceToSqr(getLastHurtByMob()) < SIGHT * SIGHT) best = getLastHurtByMob();
+        if (best != null) angry = GRUDGE;
+        setTarget(best);
+        alone = best != null || company ? 0 : alone + 10;
+        if (alone >= 6000) {   // five minutes with nobody about: it goes back to where it came from
+            w.sendParticles(dust, getX(), getY() + 3, getZ(), 120, 3, 3, 3, 4);
+            discard();
+        }
+    }
+
+    protected void announce(ServerLevel w, String name, ChatFormatting colour, String title, ChatFormatting under) {
+        for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < 96 * 96) {
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal(title).withStyle(under)));
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal(name).withStyle(colour)));
+        }
+    }
 
     /** Sends a push that was just given: players move themselves, so they have to be told. */
     static void shove(LivingEntity e) {

@@ -51,6 +51,24 @@ public final class Starfall {
         String ns=Math.abs(dz)*2<Math.abs(dx)?"":dz>0?"south":"north",ew=Math.abs(dx)*2<Math.abs(dz)?"":dx>0?"east":"west";
         return ns+ew;
     }
+    /** Sends a star down 24 to 48 blocks from this player. False if one is already falling or there is no open natural ground. */
+    static boolean launch(ServerLevel l,net.minecraft.server.level.ServerPlayer player){
+        if(l.dimension()!=Level.OVERWORLD||FLIGHTS.get(l)!=null)return false;
+        var rng=l.getRandom();
+        for(int i=0;i<12;i++){
+            int dx=rng.nextInt(97)-48,dz=rng.nextInt(97)-48;
+            if(dx*dx+dz*dz<24*24||dx*dx+dz*dz>48*48)continue;
+            var at=player.blockPosition().offset(dx,0,dz);
+            if(!l.isLoaded(at))continue;
+            at=at.atY(l.getHeight(Heightmap.Types.MOTION_BLOCKING,at.getX(),at.getZ()));
+            if(!safe(l,at))continue;
+            FLIGHTS.put(l,new Flight(at,l.getGameTime()+80,dx<0?-1:1));
+            for(var p:l.players())if(p.distanceToSqr(Vec3.atCenterOf(at))<96*96)
+                p.sendOverlayMessage(Emphasis.CHAT.of("A shooting star falls to the **"+way(p.position(),at)+"**!").withColor(0x93eeee));
+            return true;
+        }
+        return false;
+    }
     /** Operator event: same flight, safety and impact path as a natural shooting star. */
     public static String admin(net.minecraft.server.level.ServerPlayer p){
         var l=p.level();
@@ -78,19 +96,7 @@ public final class Starfall {
             var rng=l.getRandom();
             if(rng.nextInt(8)!=0)return;
             var player=l.players().get(rng.nextInt(l.players().size()));
-            if(player.isSpectator())return;
-            for(int i=0;i<12;i++){
-                int dx=rng.nextInt(97)-48,dz=rng.nextInt(97)-48;
-                if(dx*dx+dz*dz<24*24||dx*dx+dz*dz>48*48)continue;
-                var at=player.blockPosition().offset(dx,0,dz);
-                if(!l.isLoaded(at))continue;
-                at=at.atY(l.getHeight(Heightmap.Types.MOTION_BLOCKING,at.getX(),at.getZ()));
-                if(!safe(l,at))continue;
-                FLIGHTS.put(l,new Flight(at,now+80,dx<0?-1:1));
-                for(var p:l.players())if(p.distanceToSqr(Vec3.atCenterOf(at))<96*96)
-                    p.sendOverlayMessage(Emphasis.CHAT.of("A shooting star falls to the **"+way(p.position(),at)+"**!").withColor(0x93eeee));
-                break;
-            }
+            if(!player.isSpectator())launch(l,player);
             return;
         }
         var at=f.target;long left=f.ends-now;

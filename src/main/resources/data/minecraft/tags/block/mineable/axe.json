@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "eternia:bounty_board"
+    "eternia:bounty_board",
+    "eternia:research_desk",
+    "eternia:gearbox",
+    "eternia:wind_wheel",
+    "eternia:water_wheel"
   ]
 }

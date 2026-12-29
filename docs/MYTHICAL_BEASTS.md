@@ -1,8 +1,26 @@
 # Mythical beasts
 
-A mythical beast is one of a kind: a unique creature with an absurd amount of magical energy. It hardly ever appears, or has to be called by a ritual (GOD/Noxys, 26 Dec 2026). Only one of each can live in a world at a time.
+A mythical beast is one of a kind: a unique creature with an absurd amount of magical energy. It is **a very rare natural spawn**. There was a summoning ritual until 29 Dec 2026, when GOD/Noxys dropped it: "i dont like the ritual summoning we did i want mythical beats to be a very rare natural spawn". Only one of each can live in a world at a time.
+
+Mythical Beasts are tier 7 of 8 in the hierarchy of beasts: `docs/lore/BEASTS.md`.
 
 Everything marked *provisional* below is Claude's first draft and waits for the owner's word.
+
+## Where they come from
+
+| Beast | Home | When | Chance |
+| --- | --- | --- | --- |
+| Aurelith | Mountains and badlands | Any time | 1 in 300 for each minute a player spends there, about five hours of play |
+| Ohmen | Plains, savannas, windswept hills | Only in a thunderstorm | 1 in 20 for each minute of storm |
+
+- It arrives 56 to 100 blocks from a player, on open, fairly level, dry ground with nothing built on it. Everyone within 200 blocks is told which way.
+- Only one of each lives at a time. A defeated one rests for seven Minecraft days.
+- **It is calm.** It wanders about, without a boss bar, until someone comes within 20 blocks or hurts it. Then it hunts them for up to 72 blocks, and calms down a minute after it loses them.
+- It leaves after five minutes with nobody within 72 blocks. If its land is unloaded for three Minecraft days, another may come and the old one is gone.
+- None come in the first five days of a world, in Peaceful, or outside the Overworld.
+- Homes are the biome tags `eternia:mythical/aurelith` and `eternia:mythical/ohmen`; everything else is at the top of `Arrival`.
+
+*Provisional:* every number and both homes.
 
 ## Aurelith, the Living Hoard
 
@@ -21,22 +39,41 @@ The fight works like a bank account. The gold boss bar is its life and the purpl
 
 **How to beat it:** break the Deposits so it cannot save, and hit the crystals on its back. About 20 blows on them (more with more players) leave it **Bankrupt**: its Savings are emptied, it loses 5% of its life, lies helpless for nine seconds and takes triple damage. Blows on the crystals count double during the Overdraft warning.
 
-It takes to the air each time it loses a quarter of its life, when it is stuck, or when its enemy is far above or below. It never breaks blocks. If nobody is near for five minutes it leaves.
+It takes to the air each time it loses a quarter of its life, when it is stuck, or when its enemy is far above or below. It never breaks blocks.
 
-*Provisional:* 250,000 health, 400 attack damage, every move's numbers, seven Minecraft days of rest after a defeat, and that it only comes by ritual.
+*Provisional:* 250,000 health, 400 attack damage, every move's numbers.
 
-## Calling it
+## Ohmen, the Short Circuit
 
-1. Put a **lodestone** under open sky.
-2. Put a **block of gold** three blocks out on each of the four sides.
-3. Put a **block of amethyst** two blocks out on each of the four diagonals.
-4. Use a **Down Payment** on the lodestone.
+A bull struck by so much lightning that it kept some. What no other beast can do: it turns **running into electricity**. Every block it charges adds to its **Current** (the second boss bar), and its lightning shifts with the heat of it, by the rule in `docs/EFFECT_RULES.md`: purple, blue, yellow, then white.
 
-The rite takes nine seconds and uses up the gold and amethyst. The lodestone stays. Breaking the ring in that time gives the Down Payment back.
+Like Aurelith it has 250,000 health and 400 attack damage, because beasts of one tier are even.
 
-## Items
+| Move | What it does |
+| --- | --- |
+| Gore, kick | Close blows. The kick is for whoever stands behind it. |
+| Stomp | A shock runs through the floor, 11 blocks out. Jump over it. |
+| Charge | It paws the ground and a line shows where it will run. It makes Current with every block, and leaves live wire that shocks for four seconds. |
+| Tail whip | Lightning from its tail that jumps between foes within 7 blocks of each other, harder each time. Spread out. |
+| Forecast | Circles under its foes, then a bolt in each. |
+| Blackout | At 100% Current it stops being a bull. It crosses the field as a bolt six times, one circle after the other, and cannot be hurt. The last landing is 11 blocks wide and does triple damage. Then it is winded for three seconds with no Current. |
 
-- **Down Payment:** calls Aurelith. Four gold blocks in the corners, four amethyst blocks on the sides and a nether star in the middle.
+**How to beat it:** stand so that it charges past a **lightning rod** (within 4.5 blocks), or have one where it lands in a Blackout. All its Current runs into the ground and it is **Grounded**: it loses 5% of its life, lies helpless for eight seconds, takes triple damage and drops Loose Wire. It needs at least 25% Current for a rod to work. A used rod rests for a minute, and the next one works 15 seconds after it gets up. Running it into a wall winds it for three seconds. Blows on its glass count 1.6 times and leak Current.
+
+Each time it loses a quarter of its life it charges up to four times in a row. When its enemy is far away, high up or out of reach it goes there as lightning. It never breaks blocks.
+
+*Provisional:* every number, its name, and all three items.
+
+### Its items
+
+- **Loose Wire:** Speed III and Haste II for 30 seconds.
+- **Main Breaker:** its heart, one for each defeat. Become lightning and cross up to 24 blocks where you look, striking everything on the way for 120, every 30 seconds. Never used up.
+
+It also drops 16 to 32 copper blocks and 12 to 24 redstone blocks.
+
+## Aurelith's items
+
+- **Down Payment:** called Aurelith while there was a ritual. It can no longer be made. Using an old one gives back its gold, amethyst and nether star.
 - **Spare Change:** drops when it goes Bankrupt and when it dies. Gives back a quarter of your Tao.
 - **Trust Fund:** its heart, one for each defeat. Refills all of your Tao every ten minutes and is never used up.
 
@@ -44,13 +81,14 @@ It also drops 12 to 24 gold blocks and 8 to 16 amethyst blocks.
 
 ## Commands (operators)
 
-- `/mythical summon aurelith`
-- `/mythical energy <0-100>`, `/mythical bankrupt`, `/mythical move <name>`
-- `/mythical wake` ends its rest, so the rite works again at once.
+- `/mythical summon aurelith` or `ohmen`
+- `/mythical energy <0-100>`, `/mythical break` (Bankrupt or Grounded at once), `/mythical move <name>`: for every beast that is awake.
+- `/mythical wake` ends their rest, so they can come again at once.
 
 ## Adding another beast
 
 - Extend `eternia.mythical.MythicalBeast`, which has the energy, moves, boss bars, body parts and the world's ledger (one at a time, rest after defeat). `Aurelith` is the example.
+- Give it a line in `Arrival` with its chance, and a biome tag for its home.
 - Register it in `Mythical` and its renderer in `MythicalClient`.
 - Draw it in `tools/generate_mythical_beasts.py`, which writes the model, texture, glow levels, animations, item icons, recipe and loot. All art must be original.
 - Add its check to `MythicalTest`, which the server launch test runs.

@@ -361,6 +361,8 @@ public final class Mythic {
 
     // ---- rest --------------------------------------------------------------------------------------------------
 
+    /** Full charges and no strain, for the playtest menu. */
+    public static void rested(ServerPlayer p) { if (held(p) != null) { strain(p, 0); charges(p, Strain.CHARGES); } }
     static void longRest(ServerPlayer p) {
         if (held(p) == null) return;
         var st = state(p);

@@ -27,7 +27,7 @@ import org.joml.Vector3f;
 public final class SwordPose {
     private SwordPose() {}
 
-    private enum Kind { NONE, GUARD, GROUND, WALL, TWO_HANDED }
+    private enum Kind { NONE, GUARD, GROUND, WALL, PLUNGE, REEL, TWO_HANDED }
 
     /** The six parts a pose moves, and the root they hang from. */
     public record Body(ModelPart root, ModelPart head, ModelPart body, ModelPart rightArm, ModelPart leftArm, ModelPart rightLeg, ModelPart leftLeg) {}
@@ -46,6 +46,10 @@ public final class SwordPose {
     private static final Vector3f WALL_HILT = new Vector3f(-7.5f, -4.3f, -.8f), WALL_BLADE = new Vector3f(.1f, -.75f, -.66f).normalize();
     private static final Vector3f WALL_PALM = new Vector3f(6, 0, -4);
 
+    private static final Vector3f PLUNGE_HILT = new Vector3f(-.5f, 1.5f, -7.6f), PLUNGE_BLADE = new Vector3f(0, .98f, -.18f).normalize();
+    /** Thrown open: the sword knocked wide and behind. */
+    private static final Vector3f REEL_HILT = new Vector3f(-11.5f, -1, 1.5f), REEL_BLADE = new Vector3f(-.6f, -.6f, .55f).normalize(), REEL_HAND = new Vector3f(12, 3, -.5f);
+
     private static Player player(int id) {
         var level = Minecraft.getInstance().level;
         return level != null && level.getEntity(id) instanceof Player p ? p : null;
@@ -55,6 +59,8 @@ public final class SwordPose {
         return switch (Swordplay.stance(p)) {
             case GROUND -> Kind.GROUND;
             case WALL -> Kind.WALL;
+            case PLUNGE -> Kind.PLUNGE;
+            case REEL -> Kind.REEL;
             case NONE -> SwordplayClient.guarding(p) ? Kind.GUARD : TwoHanded.holds(p) ? Kind.TWO_HANDED : Kind.NONE;
         };
     }
@@ -135,6 +141,26 @@ public final class SwordPose {
                 reach(sword, mirror(GROUND_HILT, s), s, w);
                 reach(other, mirror(GROUND_HILT, s).sub(mirror(GROUND_BLADE, s).mul(1.8f)), -s, w);
             }
+            case PLUNGE -> {
+                // Dropping blade first: both hands on the hilt before the face, knees drawn up.
+                stand(m.root, 0, 0, 0, 0, 0, w);
+                stand(m.body, 0, 0, -1, .2f, 0, w);
+                place(m.head, 0, 0, -1, w);
+                place(sword, -5 * s, 2, -.6f, w); place(other, 5 * s, 2, -.6f, w);
+                stand(near, -2 * s, 11.8f, 1.4f, .7f, 0, w); stand(far, 2 * s, 11.2f, 1, -.7f, 0, w);
+                reach(sword, mirror(PLUNGE_HILT, s), s, w);
+                reach(other, mirror(PLUNGE_HILT, s).sub(mirror(PLUNGE_BLADE, s).mul(1.8f)), -s, w);
+            }
+            case REEL -> {
+                // Knocked back on the heels, chest open, arms flung wide.
+                stand(m.root, 0, 0, 0, 0, 0, w);
+                stand(m.body, 0, .5f, 3.6f, -.3f, 0, w);
+                stand(m.head, 0, .5f, 3.6f, -.35f, .12f * s, w);
+                place(sword, -5 * s, 2.4f, 3, w); place(other, 5 * s, 2.4f, 3, w);
+                stand(near, -2 * s, 12, 0, .35f, 0, w); stand(far, 2 * s, 12, 0, -.35f, 0, w);
+                reach(sword, mirror(REEL_HILT, s), s, w);
+                reach(other, mirror(REEL_HAND, s), -s, w);
+            }
             case WALL -> {
                 // Hanging off the blade: hips out, feet and the free palm braking on the wall.
                 stand(m.root, 0, 0, 0, 0, 0, w);
@@ -160,7 +186,7 @@ public final class SwordPose {
             pose.mulPose(new Matrix4f().rotateAround(new Quaternionf().slerp(unarm.mul(e.heldTurn), w), x, y, z));
             return;
         }
-        var want = new Vector3f(switch (e.kind) { case GUARD -> GUARD_BLADE; case GROUND -> GROUND_BLADE; default -> WALL_BLADE; });
+        var want = new Vector3f(switch (e.kind) { case GUARD -> GUARD_BLADE; case GROUND -> GROUND_BLADE; case PLUNGE -> PLUNGE_BLADE; case REEL -> REEL_BLADE; default -> WALL_BLADE; });
         if (e.kind == Kind.GUARD) want.rotateX(Mth.clamp(state.xRot * Mth.DEG_TO_RAD, -.8f, .5f) * .6f);
         want = mirror(want, s).rotate(unarm);
         var turn = new Quaternionf().slerp(new Quaternionf().rotationTo(BLADE, want), e.weight);

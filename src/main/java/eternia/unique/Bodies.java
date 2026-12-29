@@ -251,7 +251,7 @@ final class Bodies {
         }
         if (!(victim instanceof ServerPlayer p) || p.damageCooldownTime > 10 || e.getAmount() <= 0 || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
         var s = SPLIT.get(p.getUUID());
-        if (s == null || s.guard < Uniques.now(p.level())) return;
+        if (s == null || s.guard <= Uniques.now(p.level())) return;
         var b = nearest(p);
         if (b == null || b.distanceToSqr(p) > 256) return;
         s.guard = 0;

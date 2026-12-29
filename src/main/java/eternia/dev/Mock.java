@@ -37,12 +37,14 @@ public final class Mock {
     public static ServerPlayer again(ServerPlayer p) {
         var l = p.level(); var server = l.getServer(); var cookie = CommonListenerCookie.createInitial(p.getGameProfile(), false);
         double x = p.getX(), y = p.getY(), z = p.getZ();
-        leave(p);
+        out(p);
         var back = new ServerPlayer(server, l, cookie.gameProfile(), cookie.clientInformation());
         server.getPlayerList().loadPlayerData(new net.minecraft.server.players.NameAndId(cookie.gameProfile()))
             .ifPresent(saved -> back.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, l.registryAccess(), saved)));
         return enter(l, back, cookie, x, y, z);
     }
-    static boolean is(net.minecraft.world.entity.Entity e) { return e.getScoreboardName().startsWith(NAME); }
-    public static void leave(ServerPlayer p) { p.level().getServer().getPlayerList().remove(p); }
+    public static boolean is(net.minecraft.world.entity.Entity e) { return e.getScoreboardName().startsWith(NAME); }
+    /** Gone for good, with everything the world knew of them. */
+    public static void leave(ServerPlayer p) { out(p); eternia.artisans.PlayerPoints.forget(p); }
+    private static void out(ServerPlayer p) { p.level().getServer().getPlayerList().remove(p); }
 }

@@ -315,21 +315,55 @@ public final class SmokeClient {
             case 139 -> log(mc, "70-enchanting-book");
             case 140 -> { mc.gui.setScreen(null); op(mc, "gamemode spectator"); }
             case 141 -> { eternia.forging.SmithScreen.preview(0); log(mc, "71-smith-design"); }
-            case 142 -> { eternia.forging.SmithScreen.preview(1); log(mc, "72-smith-anvil"); }
-            case 143 -> { eternia.forging.SmithScreen.preview(2); log(mc, "73-smith-quench"); }
-            case 144 -> { eternia.forging.SmithScreen.preview(3); log(mc, "74-smith-grind"); }
-            case 145 -> {
+            case 142 -> { eternia.forging.SmithScreen.preview(5); log(mc, "72-smith-crucible"); }
+            case 143 -> { eternia.forging.SmithScreen.preview(1); log(mc, "73-smith-anvil"); }
+            case 144 -> { eternia.forging.SmithScreen.preview(2); log(mc, "74-smith-quench"); }
+            case 145 -> { eternia.forging.SmithScreen.preview(3); log(mc, "75-smith-grind"); }
+            case 146 -> { eternia.forging.SmithScreen.preview(4); log(mc, "76-smith-result"); }
+            case 147 -> {
                 mc.gui.setScreen(null); op(mc, "time set noon"); op(mc, "weather clear"); op(mc, "tp @s 0.5 260 0.5 180 8");
                 var server = mc.getSingleplayerServer();
                 server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.forging.WorkshopTest::display));
             }
-            case 146 -> log(mc, "75-forged-armour");
-            case 147 -> { eternia.world.NatureScreen.preview(2); log(mc, "76-nature-ecology"); }
-            case 148 -> { eternia.world.NatureScreen.preview(3); log(mc, "77-genesis"); }
-            case 149 -> { eternia.world.NatureScreen.preview(4); log(mc, "78-genesis-biomes"); }
-            case 150 -> { mc.gui.setScreen(null); LOG.info("Eternia UI step done"); }
+            case 148 -> log(mc, "77-forged-armour");
+            case 149 -> { eternia.world.NatureScreen.preview(2); log(mc, "78-nature-ecology"); }
+            case 150 -> { eternia.world.NatureScreen.preview(3); log(mc, "79-genesis"); }
+            case 151 -> { eternia.world.NatureScreen.preview(4); log(mc, "80-genesis-biomes"); }
+            case 152 -> {
+                mc.gui.setScreen(null);
+                op(mc, "gamemode creative"); op(mc, "tp @s 40.5 260 0.5 180 14"); op(mc, "fill 34 259 -8 48 259 4 minecraft:smooth_stone");
+                var server = mc.getSingleplayerServer();
+                server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::display));
+            }
+            case 153 -> { LOG.info("Eternia smoke: science page {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED to open"); log(mc, "81-technology-tree"); }
+            case 154 -> science(mc, "f1", 0, false);
+            case 155 -> { log(mc, "82-technology"); science(mc, "", cw - 50, true); }
+            case 156 -> { LOG.info("Eternia smoke: science after Study {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED"); log(mc, "83-studying"); science(mc, "", 30, true); }
+            case 157 -> science(mc, "m1", 0, false);
+            case 158 -> { log(mc, "84-build"); }
+            case 159 -> mc.gui.setScreen(null);
+            case 160 -> log(mc, "85-machines");
+            // The playtest menu, opened with its key; then a search, and a button pressed with a real click.
+            case 161 -> {
+                mc.gui.setScreen(null); op(mc, "gamemode creative"); op(mc, "playtest on");
+                var server = mc.getSingleplayerServer(); var me = new net.minecraft.server.players.NameAndId(mc.player.getGameProfile());
+                server.execute(() -> server.getPlayerList().op(me));
+            }
+            case 162 -> key(mc, InputConstants.KEY_U);
+            case 163 -> { LOG.info("Eternia smoke: playtest menu {}", eternia.playtest.TestClient.show(0, "") >= 8 ? "OK" : "FAILED"); log(mc, "86-playtest-reset"); }
+            case 164 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "87-playtest-abilities"); }
+            case 165 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "88-playtest-pressed"); }
+            case 166 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "89-playtest-done"); }
+            case 167 -> LOG.info("Eternia UI step done");
             default -> {}
         }
+    }
+
+    /** Clicks a technology on the tree, or a button at the foot of its page. */
+    private static void science(Minecraft mc, String id, int x, boolean foot) {
+        int cx = eternia.codex.Codex.contentX(), cy = eternia.codex.Codex.contentY(), w = eternia.codex.Codex.contentW(GW), h = eternia.codex.Codex.contentH(GH);
+        int[] at = foot ? new int[]{x, h - 12} : eternia.codex.SciencePanel.spot(id, w, h);
+        click(mc, cx + at[0], cy + at[1]);
     }
 
     /** Uses one of the test player's skills as if from a key. */

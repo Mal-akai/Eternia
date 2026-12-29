@@ -1,4 +1,18 @@
 {
+  "block.eternia.iron_ward": "Iron Ward",
+  "block.eternia.lathe": "Lathe",
+  "block.eternia.mana_pump": "Mana Pump",
+  "block.eternia.steam_boiler": "Steam Boiler",
+  "block.eternia.water_wheel": "Water Wheel",
+  "block.eternia.wind_wheel": "Wind Wheel",
+  "block.eternia.gearbox": "Gearbox",
+  "block.eternia.drive_shaft": "Drive Shaft",
+  "itemGroup.eternia.science": "Eternia Science",
+  "item.eternia.mana_gauge": "Mana Gauge",
+  "item.eternia.scholars_lens": "Scholar’s Lens",
+  "item.eternia.machine_parts": "Machine Parts",
+  "block.eternia.bar_magnet": "Bar Magnet",
+  "block.eternia.research_desk": "Research Desk",
   "item.eternia.sunpetal_remedy": "Sunpetal Remedy",
   "item.eternia.frostbell_tonic": "Frostbell Tonic",
   "item.eternia.rainreed_draught": "Rainreed Draught",
@@ -282,6 +296,7 @@
   "key.eternia.skill_tree": "Codex: Soul Tree",
   "key.eternia.word": "Speak your Word",
   "key.eternia.word_next": "Next Word ability",
+  "key.eternia.playtest": "Playtest menu (temporary)",
   "key.eternia.sword_stab": "Stab sword into ground or wall",
   "subtitles.eternia.ability.magika_cast": "Magika released",
   "subtitles.eternia.ability.magika_charge": "Magikas gather",
@@ -363,5 +378,8 @@
   "entity.eternia.earworm": "Earworm",
   "item.eternia.earworm_spawn_egg": "Earworm Spawn Egg",
   "entity.eternia.ghoul": "Ghoul",
-  "item.eternia.ghoul_spawn_egg": "Ghoul Spawn Egg"
+  "item.eternia.ghoul_spawn_egg": "Ghoul Spawn Egg",
+  "entity.eternia.ohmen": "Ohmen, the Short Circuit",
+  "item.eternia.loose_wire": "Loose Wire",
+  "item.eternia.main_breaker": "Main Breaker"
 }

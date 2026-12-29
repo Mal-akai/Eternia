@@ -31,6 +31,8 @@ final class Meditation extends SavedData {
     public CompoundTag save(CompoundTag root,HolderLookup.Provider lookup){root.put("players",players);root.put("scrolls",scrolls);root.put("regions",regions);root.putBoolean("systemus",systemus);return root;}
     /** Words held by any soul in this world. */
     java.util.Set<String> claimedWords(){return Soul.claimed(players);}
+    /** Launch tests: a test player who is done gives back their Word, or the real rolls would run short of them. */
+    public static void forget(ServerPlayer p){var db=get(p);db.players.remove(p.getStringUUID());db.setDirty();}
     static Meditation get(ServerPlayer p){
         return get(p.level().getServer());
     }

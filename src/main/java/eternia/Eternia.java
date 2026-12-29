@@ -17,6 +17,7 @@ public final class Eternia {
         new eternia.dragonkind.Dragonkind(bus);
         eternia.progress.Progress.register(bus);
         eternia.forging.Forging.register(bus);
+        eternia.science.Science.register(bus);
         eternia.forage.Foraging.register(bus);
         eternia.world.Seasons.register(bus);
         eternia.world.Flora.register(bus);
@@ -39,6 +40,7 @@ public final class Eternia {
         eternia.race.DemonLook.register(bus);
         eternia.race.Physiology.register();
         eternia.artisans.Daps.install();
+        eternia.playtest.Playtest.register(bus);   // temporary: the playtest menu
         eternia.dev.Smoke.install();
         if (Boolean.getBoolean("eternia.swordshots")) eternia.dev.SwordShots.install();
         eternia.dev.LegendaryProfiles.install();

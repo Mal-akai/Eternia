@@ -3,7 +3,7 @@ package eternia.artisans;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 
-final class Ambient {
+public final class Ambient {
     static final int CAP=160, TICKS=200;
     static String key(ServerPlayer p){
         var pos=p.chunkPosition();
@@ -41,4 +41,24 @@ final class Ambient {
         if(amount>0){db.regions.put(key,region);db.setDirty();}
         return amount;
     }
+    /** The land's own Mana, for machines and metal: how much there is, taking some, and giving some back (never past the cap). */
+    public static int land(net.minecraft.server.level.ServerLevel l,net.minecraft.core.BlockPos at){
+        return density(Meditation.get(l.getServer()).regions.getCompoundOrEmpty(place(l,at)),l.getServer().overworld().getGameTime());
+    }
+    public static int takeLand(net.minecraft.server.level.ServerLevel l,net.minecraft.core.BlockPos at,int requested){
+        var db=Meditation.get(l.getServer());String k=place(l,at);var region=db.regions.getCompoundOrEmpty(k);
+        int taken=draw(region,l.getServer().overworld().getGameTime(),requested);
+        if(taken>0){db.regions.put(k,region);db.setDirty();}
+        return taken;
+    }
+    public static void giveLand(net.minecraft.server.level.ServerLevel l,net.minecraft.core.BlockPos at,int amount){
+        var db=Meditation.get(l.getServer());String k=place(l,at);var region=db.regions.getCompoundOrEmpty(k);
+        long now=l.getServer().overworld().getGameTime();int before=density(region,now);
+        if(amount<=0||before>=CAP)return;
+        long part=Math.floorMod(now-region.getLongOr("time",0L),TICKS);
+        region.putInt("left",Math.min(CAP,before+amount));region.putLong("time",now-part);
+        db.regions.put(k,region);db.setDirty();
+    }
+    public static String place(net.minecraft.world.level.Level l,net.minecraft.core.BlockPos at){return "magika/"+key(l,at.getX()>>4,at.getZ()>>4);}
+    public static int landCap(){return CAP;}
 }
