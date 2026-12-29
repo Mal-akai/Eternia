@@ -114,12 +114,80 @@ final class Machines {
         }
     }
 
+    /** Lifts people up the chain that hangs from it. */
+    static final class Hoist extends Working {
+        Hoist(Properties p) { super(p); }
+        @Override protected void tick(BlockState s, ServerLevel l, BlockPos at, RandomSource r) {
+            boolean near = l.hasNearbyAlivePlayer(at.getX() + .5, at.getY() - Transport.CHAIN / 2d, at.getZ() + .5, Transport.CHAIN);
+            l.scheduleTick(at, this, near ? 1 : 20);
+            if (near) work(s, l, at);
+        }
+        @Override void work(BlockState s, ServerLevel l, BlockPos at) { Transport.hoist(l, at); }
+        @Override String report(BlockState s, ServerLevel l, BlockPos at) {
+            int n = Transport.chain(l, at);
+            if (n == 0) return "{-No chain.} Hang **iron chains** under it, up to **" + Transport.CHAIN + "**.";
+            double w = Works.of(l).stored(at) / 2;
+            return w < 1 ? "{-No power.} Join it to a wheel or boiler with **Drive Shafts**." : "{+Ready.} **" + n + " blocks** of chain, up to **" + one(Transport.speed(w * 2, 1)) + " metres a second**. Stand at the chain to rise, **sneak to go down**.";
+        }
+    }
+
+    /** Fires a ball when redstone reaches it. Powder and balls come out of a barrel underneath. */
+    static final class Cannon extends Working {
+        static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+        static final net.minecraft.world.level.block.state.properties.IntegerProperty AIM = net.minecraft.world.level.block.state.properties.IntegerProperty.create("aim", 0, 3);
+        static final BooleanProperty LIT = BlockStateProperties.POWERED;
+        Cannon(Properties p) { super(p); registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(AIM, 0).setValue(LIT, false)); }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, AIM, LIT); }
+        @Override public BlockState getStateForPlacement(BlockPlaceContext c) { return defaultBlockState().setValue(FACING, c.getHorizontalDirection()); }
+        @Override protected void onPlace(BlockState s, Level l, BlockPos at, BlockState old, boolean moved) {}
+        @Override protected void tick(BlockState s, ServerLevel l, BlockPos at, RandomSource r) {}
+        @Override void work(BlockState s, ServerLevel l, BlockPos at) {}
+        @Override protected void neighborChanged(BlockState s, Level level, BlockPos at, Block by, net.minecraft.world.level.redstone.Orientation o, boolean moved) {
+            if (!(level instanceof ServerLevel l)) return;
+            int power = l.getBestNeighborSignal(at);
+            if (power > 0 == s.getValue(LIT)) return;
+            l.setBlock(at, s.setValue(LIT, power > 0), 2);
+            if (power > 0) fire(l, at, s, (power + 4) / 5);
+        }
+        /** Energy goes with the powder, so speed goes with its square root: 40 metres a second for one. */
+        static double speed(int powder) { return 40 * Math.sqrt(powder); }
+        static double range(int powder, int aim) { double v = speed(powder); return v * v * Math.sin(Math.toRadians(aim * 30)) / 9.81; }
+        static Shots.Shot fire(ServerLevel l, BlockPos at, BlockState s, int powder) {
+            if (!(l.getBlockEntity(at.below()) instanceof Container box) || box.countItem(Items.GUNPOWDER) < 1 || box.countItem(Science.BALL.get()) < 1) {
+                l.playSound(null, at, net.minecraft.sounds.SoundEvents.DISPENSER_FAIL, net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
+                return null;
+            }
+            int n = Math.min(powder, box.countItem(Items.GUNPOWDER));
+            Works.take(box, Items.GUNPOWDER, n);
+            Works.take(box, Science.BALL.get(), 1);
+            box.setChanged();
+            var d = s.getValue(FACING);
+            double up = Math.toRadians(s.getValue(AIM) * 15);
+            var way = new net.minecraft.world.phys.Vec3(d.getStepX() * Math.cos(up), Math.sin(up), d.getStepZ() * Math.cos(up));
+            var from = net.minecraft.world.phys.Vec3.atCenterOf(at).add(way.scale(1.3));
+            var shot = new Shots.Shot(null, from, way.scale(speed(n) / 20), 15 * n, .0006, 2.5, Shots.soak(l, at, 4));
+            Shots.fire(l, shot);
+            l.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, from.x, from.y, from.z, 25, .2, .2, .2, .05);
+            l.playSound(null, at, net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE.value(), net.minecraft.sounds.SoundSource.BLOCKS, 3, .8f);
+            return shot;
+        }
+        @Override String report(BlockState s, ServerLevel l, BlockPos at) {
+            int aim = s.getValue(AIM);
+            String load = l.getBlockEntity(at.below()) instanceof Container c ? c.countItem(Items.GUNPOWDER) + " gunpowder, " + c.countItem(Science.BALL.get()) + " balls" : "{-needs a barrel underneath with gunpowder and Cannonballs}";
+            return "Aimed **" + aim * 15 + "° up**" + (aim > 0 ? ", up to **" + Math.round(range(1, aim)) + ", " + Math.round(range(2, aim)) + " or " + Math.round(range(3, aim)) + " blocks** with 1, 2 or 3 powder" : ", straight ahead") + " • " + load + " • **redstone** fires it";
+        }
+    }
+
     static String one(double n) { return String.format(Locale.ROOT, "%.1f", n); }
     static String watts(double w) { return w >= 1000 ? one(w / 1000) + " kW" : Math.round(w) + " W"; }
 
     /** A player used one of these. Returns what to tell them. */
     static String use(ServerPlayer p, Working block, BlockState s, BlockPos at) {
         var l = p.level();
+        if (block instanceof Cannon) {
+            s = s.cycle(Cannon.AIM);
+            l.setBlock(at, s, 2);
+        }
         if (block instanceof Boiler) {
             var works = Works.of(l);
             var b = works.boiler(at);

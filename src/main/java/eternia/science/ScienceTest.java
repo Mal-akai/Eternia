@@ -120,8 +120,8 @@ public final class ScienceTest {
             check(Research.knows(p, "m1"), "learned after its time");
             Research.ask(p, new ScienceSync.Ask("m1", 0));
             check(p.getInventory().countItem(Science.PARTS.get()) == 2 && p.getInventory().countItem(Items.IRON_INGOT) == 3 && p.getInventory().countItem(Items.COPPER_INGOT) == 1, "building pays its cost");
-            check(Research.grant(p, "all") == 7 && Research.knows(p, "p2"), "granting everything");
-            check(Research.clear(p, "m1") == 1 && !Research.knows(p, "m1") && Research.clear(p, "all") == 7, "clearing");
+            check(Research.grant(p, "all") == 11 && Research.knows(p, "p2"), "granting everything");
+            check(Research.clear(p, "m1") == 1 && !Research.knows(p, "m1") && Research.clear(p, "all") == 11, "clearing");
             // A spell from the east is caught by a ward on that side only, and a full ward lets the rest through.
             p.teleportTo(9.5, 290, 9.5);
             var ward = new BlockPos(11, 290, 9);
@@ -131,12 +131,13 @@ public final class ScienceTest {
             check(near(Wards.soak(l, p, east, 5), 5, 1e-9) && near(ManaField.held(l, ward), 10, 1e-9), "a ward takes 2 Mana per damage");
             check(near(Wards.soak(l, p, east, 10), 4, 1e-9), "a full ward lets the rest through");
             put(l, ward, Blocks.AIR);
+            arms(l, a, p);
             ManaField.of(l).step(l, l.getGameTime());
         } finally {
             Mock.leave(p);
             put(l, a.below(), Blocks.AIR); put(l, a.north(2), Blocks.AIR);
         }
-        return "science OK: 48 technologies, leaks, poles, cube law, shielding, copper lines, 770 degrees, shafts, wheels, pump, steam, lathe, wards, research; " + many.cells().size() + " wired blocks take " + String.format("%.1f", ms) + " ms a second";
+        return "science OK: 48 technologies, leaks, poles, cube law, shielding, copper lines, 770 degrees, shafts, wheels, pump, steam, lathe, wards, crossbow, rifle, cannon, hoist, fast rails, airship, research; " + many.cells().size() + " wired blocks take " + String.format("%.1f", ms) + " ms a second";
     }
 
     /** Shaft power, wheels, the pump, the lathe and the boiler. */
@@ -204,7 +205,110 @@ public final class ScienceTest {
         check(Works.windWheel(l, at, Direction.Axis.X) == 0, "a blocked wheel stands still");
         for (var q : BlockPos.betweenClosed(a.offset(-1, -1, -1), a.offset(6, 7, 3))) put(l, q, Blocks.AIR);
     }
+
+    /** Weapons, the hoist, rails and the airship. The player stands at a, untouched by anything else. */
+    private static void arms(ServerLevel l, BlockPos a, net.minecraft.server.level.ServerPlayer p) {
+        check(near(Guns.Repeater.speed() * 20, 51.6, .1), "a spring gives back what the crank put in: " + Guns.Repeater.speed());
+        // Rifle: load by holding, then a golem 5 blocks away takes the hit. Speed and energy fall on the way.
+        var gun = new ItemStack(Science.RIFLE.get());
+        give(p, Items.GUNPOWDER, 1); give(p, Science.COPPER_SHOT.get(), 1);
+        Science.RIFLE.get().finishUsingItem(gun, l, p);
+        check(Guns.loaded(gun).equals("c") && p.getInventory().countItem(Items.GUNPOWDER) == 0 && p.getInventory().countItem(Science.COPPER_SHOT.get()) == 0, "loading takes powder and shot");
+        p.setYRot(-90); p.setXRot(0);
+        var foe = net.minecraft.world.entity.EntityTypes.IRON_GOLEM.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        foe.setNoAi(true); foe.setNoGravity(true); foe.setPos(a.getX() + 5.5, a.getY(), a.getZ() + .5);
+        l.addFreshEntity(foe);
+        float health = foe.getHealth();
+        var shot = new Shots.Shot(p, p.getEyePosition(), p.getLookAngle().scale(Guns.Rifle.SPEED), Guns.Rifle.IRON, .0035, 0, 0);
+        for (int i = 0; i < 5 && Shots.fly(l, shot); i++) {}
+        check(near(health - foe.getHealth(), 20, .5), "a rifle hits for 20: " + (health - foe.getHealth()));
+        var far = new Shots.Shot(null, new net.minecraft.world.phys.Vec3(9.5, 300, 9.5), new net.minecraft.world.phys.Vec3(0, 10, 0), 20, .01, 0, 0);
+        Shots.fly(l, far);
+        check(near(far.v.y, 10 * Math.exp(-.1) - Shots.FALL, 1e-6) && near(far.hit(), 20 * Math.pow(far.v.length() / 10, 2), 1e-6), "drag and gravity: " + far.v);
+        // Two bolts five ticks apart both count.
+        foe.setHealth(100); foe.damageCooldownTime = 0;
+        for (int i = 0; i < 2; i++) {
+            var bolt = Guns.Repeater.shoot(l, p, new ItemStack(Science.REPEATER.get()), false);
+            foe.hurtServer(l, l.damageSources().arrow(bolt, p), 5);
+            bolt.discard();
+            for (int t = 0; t < Guns.Repeater.SHOT && foe.damageCooldownTime > 0; t++) foe.damageCooldownTime--;
+        }
+        check(near(foe.getHealth(), 90, .1), "a burst of bolts: " + foe.getHealth());
+        // Cannon: takes powder and ball, and three times the powder is not three times the speed.
+        var at = a.above(6);
+        put(l, at.below(), Blocks.BARREL);
+        put(l, at, Science.CANNON.get());
+        var box = (net.minecraft.world.Container) l.getBlockEntity(at.below());
+        box.setItem(0, new ItemStack(Items.GUNPOWDER, 5)); box.setItem(1, new ItemStack(Science.BALL.get(), 1));
+        var cannon = l.getBlockState(at).setValue(Machines.Cannon.FACING, Direction.EAST);
+        foe.setHealth(100); foe.damageCooldownTime = 0; foe.setPos(a.getX() + 5.5, a.getY() + 5, a.getZ() + .5);
+        var ball = Machines.Cannon.fire(l, at, cannon, 3);
+        check(ball != null && box.countItem(Items.GUNPOWDER) == 2 && box.countItem(Science.BALL.get()) == 0 && near(ball.muzzle * 20, 69.3, .1), "a cannon uses what it fires");
+        for (int i = 0; i < 40 && !foe.isDeadOrDying() && foe.getHealth() == 100; i++) Shots.tick(l);
+        check(foe.getHealth() < 60 && foe.getHealth() > 50, "a cannonball hits: " + foe.getHealth());
+        check(Machines.Cannon.fire(l, at, cannon, 1) == null, "no ball, no shot");
+        box.clearContent(); foe.discard();
+        put(l, at, Blocks.AIR); put(l, at.below(), Blocks.AIR);
+        // Hoist: 1 kilowatt lifts one person at about a metre a second, and the work comes out of what it was sent.
+        check(near(Transport.speed(1000, 1), 1.02, .01) && near(Transport.speed(1000, 2), .51, .01) && Transport.speed(1e6, 1) == Transport.FAST, "pulleys trade speed for load");
+        var hoist = new BlockPos(9, 298, 10);
+        put(l, hoist, Science.HOIST.get());
+        for (int i = 1; i < 9; i++) put(l, hoist.below(i), Blocks.IRON_CHAIN);
+        check(Transport.chain(l, hoist) == 8, "chain");
+        p.setShiftKeyDown(false); p.setOnGround(false); p.teleportTo(9.5, 290.5, 9.5);
+        Works.of(l).charge(hoist, 1000);
+        Transport.hoist(l, hoist);
+        check(near(p.getDeltaMovement().y, 1.02 / 20, .001) && near(Works.of(l).stored(hoist), 950, 1), "rising: " + p.getDeltaMovement() + ", " + Works.of(l).stored(hoist) + " joules left");
+        Works.of(l).charge(hoist, 0);
+        Transport.hoist(l, hoist);
+        check(p.getDeltaMovement().y == 0, "without power it holds");
+        for (int i = 0; i < 9; i++) put(l, hoist.below(i), Blocks.AIR);
+        // Fast rails: a cart's full speed counts on them, except just before they end.
+        var rail = a.east(3);
+        for (int i = 0; i < 6; i++) { put(l, rail.east(i).below(), Blocks.STONE); l.setBlock(rail.east(i), Science.RAIL.get().defaultBlockState().setValue(net.minecraft.world.level.block.RailBlock.SHAPE, net.minecraft.world.level.block.state.properties.RailShape.EAST_WEST), 2); }
+        var cart = net.minecraft.world.entity.EntityTypes.MINECART.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        cart.setPos(rail.getX() + .5, rail.getY() + .06, rail.getZ() + .5); cart.setDeltaMovement(.9, 0, 0);
+        double x = cart.getX();
+        Transport.more(l, cart);
+        check(near(cart.getX() - x, .5, .01), "a cart goes faster on fast rails: " + (cart.getX() - x));
+        cart.setPos(rail.getX() + 5.5, rail.getY() + .06, rail.getZ() + .5); cart.setDeltaMovement(.9, 0, 0);
+        x = cart.getX();
+        Transport.more(l, cart);
+        check(cart.getX() == x, "it brakes for the end of the line");
+        cart.discard();
+        for (int i = 0; i < 6; i++) { put(l, rail.east(i), Blocks.AIR); put(l, rail.east(i).below(), Blocks.AIR); }
+        // Airship: real balloons lift about 300 grams a cubic metre at 100 degrees.
+        check(near(Airship.lift(100) / Airship.VOLUME, .27, .01) && near(Airship.lift(Airship.balance(2)), Airship.SHIP + 2 * Airship.CREW, .01), "hot air lift: " + Airship.lift(100));
+        check(Airship.lift(100) > Airship.SHIP + Airship.SEATS * Airship.CREW, "it lifts a full crew");
+        var ship = new Airship(Science.AIRSHIP.get(), l);
+        ship.setPos(9.5, 292, 9.5);
+        var still = net.minecraft.world.phys.Vec3.ZERO;
+        var burn = new net.minecraft.world.entity.player.Input(false, false, false, false, true, false, false);
+        for (int i = 0; i < 20; i++) ship.fly(l, burn, still);
+        check(ship.heat() == 15 && ship.getY() < 292, "no coal, no lift: " + ship.heat());
+        ship.setItem(0, new ItemStack(Items.COAL, 16));
+        ship.setPos(9.5, 292, 9.5);
+        ship.heat(70);
+        double y = ship.getY();
+        for (int i = 0; i < 100; i++) ship.fly(l, burn, still);
+        check(ship.getY() > y + 3 && ship.heat() > 74 && ship.heat() < 76, "it stops falling and climbs: " + (ship.getY() - y) + " blocks at " + ship.heat());
+        check(near(16 - Works.count(ship.getItemStacks()) - ship.fuel / Works.COAL, 100 * Airship.BURNER / 20 / Works.COAL, .01), "coal burnt: " + Works.count(ship.getItemStacks()));
+        double z = ship.getZ();
+        ship.setYRot(0);
+        for (int i = 0; i < 400; i++) ship.fly(l, new net.minecraft.world.entity.player.Input(true, false, false, false, false, false, false), still);
+        check(ship.getZ() > z + 60 && ship.getZ() < z + 130, "engine: " + (ship.getZ() - z) + " blocks in 20 seconds");
+        ship.clearContent(); ship.discard();
+        p.teleportTo(9.5, 290, 9.5);
+    }
     private static void give(net.minecraft.server.level.ServerPlayer p, Item item, int n) { p.getInventory().add(new ItemStack(item, n)); }
+
+    /** Launch test, on the client: whether the pilot's own keys lit the burner. */
+    public static String flown(net.minecraft.world.entity.player.Player p) {
+        return p.getVehicle() instanceof Airship s && s.heat() > Airship.balance(0) + 1 ? "OK: " + s.report() : "FAILED: riding " + p.getVehicle() + (p.getVehicle() instanceof Airship s ? " at " + s.heat() : "");
+    }
+
+    /** Launch test: winds up the hoist from the picture below. */
+    public static void power(net.minecraft.server.level.ServerPlayer p) { Works.of(p.level()).charge(new BlockPos(41, 265, -12), 8000); }
 
     /** Launch-test picture: a desk, two charged cores joined by copper, and a magnet on each side. */
     public static void display(net.minecraft.server.level.ServerPlayer p) {
@@ -240,6 +344,17 @@ public final class ScienceTest {
         l.setBlock(north.offset(8, 1, 1), shaft.setValue(Machines.Shaft.AXIS, Direction.Axis.X), 3);
         if (l.getBlockEntity(north.offset(5, 0, 1)) instanceof net.minecraft.world.Container c) c.setItem(0, new ItemStack(Items.COAL, 16));
         var drum = Works.of(l).boiler(north.offset(5, 1, 1)); drum.water = 50; drum.temp = 150;
+        l.setBlock(north.offset(0, 0, -3), Blocks.BARREL.defaultBlockState(), 3);
+        l.setBlock(north.offset(0, 1, -3), Science.CANNON.get().defaultBlockState().setValue(Machines.Cannon.FACING, Direction.EAST).setValue(Machines.Cannon.AIM, 1), 3);
+        put(l, north.offset(4, 5, -3), Science.HOIST.get());
+        for (int i = 1; i < 5; i++) put(l, north.offset(4, 5 - i, -3), Blocks.IRON_CHAIN);
+        for (int x = -4; x < 12; x++) l.setBlock(north.offset(x, 0, -1), Science.RAIL.get().defaultBlockState().setValue(net.minecraft.world.level.block.RailBlock.SHAPE, net.minecraft.world.level.block.state.properties.RailShape.EAST_WEST), 2);
+        var ship = new Airship(Science.AIRSHIP.get(), l);
+        ship.setPos(north.getX() + 6, north.getY() + 4, north.getZ() - 12); ship.setYRot(60); ship.heat(Airship.balance(0)); ship.setItem(0, new ItemStack(Items.COAL, 16));
+        l.addFreshEntity(ship);
+        int slot = 0;
+        for (var i : java.util.List.of(Science.REPEATER, Science.RIFLE, Science.BOLT, Science.IRON_SHOT, Science.COPPER_SHOT, Science.BALL, Science.AIRSHIP_ITEM)) p.getInventory().setItem(slot++, new ItemStack(i.get()));
+        p.getInventory().setItem(7, new ItemStack(Science.HOIST.get())); p.getInventory().setItem(8, new ItemStack(Science.RAIL.get()));
         Research.grant(p, "m1");
         Research.sync(p, true);
     }
