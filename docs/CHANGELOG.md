@@ -11,7 +11,9 @@ Author: Aristotle. Requested by GOD/Noxys following playtesting.
 Author: Claude. GOD chose the tiers to build ("you only need to make godly pets and below"); the beast and its numbers are Claude's first draft.
 
 - **Ohmen, the Short Circuit:** a black bull with a lightning tail that makes electricity by running. **At 100% Current it becomes a bolt.** Make it charge past a **lightning rod** to ground it.
-- **To call it:** a Red Flag on a lightning rod with redstone and copper blocks around it. Details in `docs/MYTHICAL_BEASTS.md` and the Codex bestiary.
+- **Mythical Beasts now come by themselves, very rarely.** The summoning ritual is gone (GOD: "i want mythical beats to be a very rare natural spawn"). Aurelith comes to mountains and badlands, Ohmen to plains, savannas and windswept hills in a **thunderstorm**. Players nearby are told which way.
+- **A wild one is calm** until you come within 20 blocks or hurt it.
+- The Down Payment can no longer be made. **Using an old one gives back what it cost.**
 - **Its heart is the Main Breaker:** become lightning and cross 24 blocks. It also drops Loose Wire, for speed.
 - Mythical Beasts no longer attack each other or the strongest creatures, by the hierarchy of beasts.
 - `/mythical` commands work on every beast; `/mythical break` opens it up. The launch test fights both.

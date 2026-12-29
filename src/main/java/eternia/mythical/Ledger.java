@@ -23,8 +23,15 @@ final class Ledger extends SavedData {
         if (!data.contains(beast)) data.put(beast, new CompoundTag());
         return data.getCompoundOrEmpty(beast);
     }
-    void awake(String beast, UUID who, BlockPos at) {
-        var p = page(beast); p.putString("who", who.toString()); p.putLong("at", at.asLong()); setDirty();
+    void awake(String beast, UUID who, BlockPos at, long now) {
+        var p = page(beast); p.putString("who", who.toString()); p.putLong("at", at.asLong()); p.putLong("seen", now); setDirty();
+    }
+    boolean holds(String beast, UUID who) { return data.getCompoundOrEmpty(beast).getStringOr("who", "").equals(who.toString()); }
+    /** When the living one last ticked. A page from an older version starts counting now. */
+    long seen(String beast, long now) {
+        var p = page(beast);
+        if (!p.contains("seen")) { p.putLong("seen", now); setDirty(); }
+        return p.getLongOr("seen", now);
     }
     /** A second one that a command made must not write off the first, so only the beast on the page can close it. */
     void asleep(String beast, UUID who, long until) {

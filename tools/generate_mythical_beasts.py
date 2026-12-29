@@ -525,10 +525,6 @@ def icon(name):
         d.polygon([(7, 4), (8, 4), (10, 7), (10, 8), (8, 11), (7, 11), (5, 8), (5, 7)], fill=VIOLET[3], outline=VIOLET[1]); d.line([(7, 6), (7, 8)], fill=VIOLET[6]); d.point((8, 6), fill=VIOLET[5])
     elif name == 'spare_change':
         shard_icon(d, (5, 13), (3, 5), 1.6, ROSE); shard_icon(d, (11, 13), (13, 6), 1.6, GOLD); shard_icon(d, (8, 14), (8, 1), 2.1, GOLD); d.line([(4, 14), (12, 14)], fill=SLAB[2]); d.line([(6, 15), (10, 15)], fill=SLAB[0])
-    elif name == 'red_flag':                                  # a rag on a copper pole, with a hole burnt through it
-        d.line([(3, 1), (3, 15)], fill=(122, 66, 44, 255)); d.line([(2, 1), (2, 14)], fill=(205, 124, 88, 255)); d.rectangle([1, 0, 4, 1], fill=(240, 170, 128, 255), outline=(122, 66, 44, 255))
-        rag = ramp('3f0a10 6f121a a81f25 d63a33 f0664e'); d.polygon([(4, 2), (9, 3), (14, 2), (13, 6), (15, 10), (10, 11), (4, 10)], fill=rag[2], outline=rag[0])
-        d.line([(5, 3), (9, 4), (12, 3)], fill=rag[4]); d.line([(5, 6), (9, 7), (12, 6)], fill=rag[3]); d.line([(5, 9), (9, 10), (13, 9)], fill=rag[1]); d.polygon([(10, 4), (8, 7), (10, 7), (9, 9)], fill=SPARK[5], outline=SPARK[3])
     elif name == 'loose_wire':
         d.line([(2, 13), (5, 14), (7, 11), (5, 8), (8, 6), (11, 8)], fill=(122, 66, 44, 255), width=3); d.line([(2, 13), (5, 14), (7, 11), (5, 8), (8, 6), (11, 8)], fill=(226, 146, 104, 255))
         d.line([(11, 8), (12, 5), (14, 6), (14, 2)], fill=SPARK[3], width=2); d.line([(11, 8), (12, 5), (14, 6), (14, 2)], fill=SPARK[6]); d.point([(9, 3), (15, 9), (12, 11)], fill=SPARK[4])
@@ -541,21 +537,15 @@ def icon(name):
     return im
 NAMES = {'itemGroup.eternia.mythical': 'Eternia • Mythical Beasts', 'entity.eternia.aurelith': 'Aurelith, the Living Hoard', 'entity.eternia.gold_deposit': 'Deposit',
          'item.eternia.down_payment': 'Down Payment', 'item.eternia.spare_change': 'Spare Change', 'item.eternia.trust_fund': 'Trust Fund',
-         'entity.eternia.ohmen': 'Ohmen, the Short Circuit', 'item.eternia.red_flag': 'Red Flag', 'item.eternia.loose_wire': 'Loose Wire', 'item.eternia.main_breaker': 'Main Breaker'}
+         'entity.eternia.ohmen': 'Ohmen, the Short Circuit', 'item.eternia.loose_wire': 'Loose Wire', 'item.eternia.main_breaker': 'Main Breaker'}
 def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + '\n')
 def goods():
     data = ASSETS.parents[1] / 'data/eternia'; (ASSETS / 'textures/item/mythical').mkdir(parents=True, exist_ok=True)
-    for name in ('down_payment', 'spare_change', 'trust_fund', 'red_flag', 'loose_wire', 'main_breaker'):
+    for name in ('down_payment', 'spare_change', 'trust_fund', 'loose_wire', 'main_breaker'):
         icon(name).save(ASSETS / f'textures/item/mythical/{name}.png')
         write(ASSETS / f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'eternia:item/{name}'}})
         write(ASSETS / f'models/item/{name}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'eternia:item/mythical/{name}'}})
-    for name, pattern, key in (('down_payment', ['GAG', 'ANA', 'GAG'], {'G': 'minecraft:gold_block', 'A': 'minecraft:amethyst_block', 'N': 'minecraft:nether_star'}),
-                               ('red_flag', ['RWW', 'RNW', 'R  '], {'R': 'minecraft:lightning_rod', 'W': 'minecraft:red_wool', 'N': 'minecraft:nether_star'})):
-        write(data / f'recipe/mythical/{name}.json', {'type': 'minecraft:crafting_shaped', 'pattern': pattern, 'key': key, 'result': {'id': f'eternia:{name}', 'count': 1}})
-        write(data / f'advancement/recipes/mythical/{name}.json', {'parent': 'minecraft:recipes/root', 'criteria': {
-            'has_star': {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': 'minecraft:nether_star'}]}}},
-            'requirements': [['has_star']], 'rewards': {'recipes': [f'eternia:mythical/{name}']}})
     def pool(item, low, high): return {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': item, **({} if low == high == 1 else {'modifier': [{'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': low, 'max': high}}]})}]}
     write(data / 'loot_table/entities/aurelith.json', {'type': 'minecraft:entity', 'pools': [pool('eternia:trust_fund', 1, 1), pool('eternia:spare_change', 12, 20), pool('minecraft:gold_block', 12, 24), pool('minecraft:amethyst_block', 8, 16)]})
     write(data / 'loot_table/entities/ohmen.json', {'type': 'minecraft:entity', 'pools': [pool('eternia:main_breaker', 1, 1), pool('eternia:loose_wire', 12, 20), pool('minecraft:copper_block', 16, 32), pool('minecraft:redstone_block', 12, 24)]})

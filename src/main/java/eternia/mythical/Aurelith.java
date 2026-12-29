@@ -144,7 +144,7 @@ public final class Aurelith extends MythicalBeast {
 
     private void walk(ServerLevel w, LivingEntity t) {
         setNoGravity(false);
-        if (t == null) { halt(); return; }
+        if (t == null) { roam(w); return; }
         double dist = Math.sqrt(distanceToSqr(t.getX(), getY(), t.getZ()));
         float off = face(t.position(), 3.5f);
         if (energy() >= 100) { begin(Move.OVERDRAFT); sound(SoundEvents.WARDEN_SONIC_CHARGE, 4, .5f); return; }

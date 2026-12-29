@@ -29,12 +29,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
@@ -47,7 +48,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** Mythical beasts: registration, their items and the operator commands. Rules shared by all of them: {@link MythicalBeast}. */
 public final class Mythical {
     private Mythical() {}
-    /** How long a defeated beast rests before it can be called again: seven Minecraft days. */
+    /** How long a defeated beast rests before it can come again: seven Minecraft days. */
     static final long REST = 7 * 24000L;
     private static final int TRUST_FUND_WAIT = 12000;
 
@@ -62,9 +63,14 @@ public final class Mythical {
     public static final DeferredHolder<EntityType<?>, EntityType<Deposit>> DEPOSIT = ENTITIES.registerEntityType("gold_deposit", Deposit::new, MobCategory.MISC,
         b -> b.sized(1.4f, 2.2f).fireImmune().noSave().clientTrackingRange(8));
 
-    static final DeferredItem<Item> DOWN_PAYMENT = ITEMS.registerItem("down_payment", p -> new Note(p, "Something very large would like to talk about your account.",
-        "Use on a lodestone under open sky, with a gold block", "3 blocks out on each side and an amethyst block", "2 out on each diagonal. Bring friends.") {
-        @Override public InteractionResult useOn(UseOnContext c) { return call(Rite.AURELITH, c); }
+    /** Called Aurelith while there was a ritual. Nothing makes it any more; old ones give back what they cost. */
+    static final DeferredItem<Item> DOWN_PAYMENT = ITEMS.registerItem("down_payment", p -> new Note(p, "Aurelith no longer takes appointments.", "Use: get your gold, amethyst and nether star back.") {
+        @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+            p.getItemInHand(hand).shrink(1);
+            for (var back : List.of(new ItemStack(Blocks.GOLD_BLOCK, 4), new ItemStack(Blocks.AMETHYST_BLOCK, 4), new ItemStack(Items.NETHER_STAR))) p.getInventory().placeItemBackInInventory(back, net.minecraft.util.Prediction.SERVER_ONLY);
+            return InteractionResult.SUCCESS;
+        }
     }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     static final DeferredItem<Item> SPARE_CHANGE = ITEMS.registerItem("spare_change", p -> new Note(p, "It fell off the back of a dragon.", "Use: restores a quarter of your Tao.") {
         @Override public InteractionResult use(Level level, Player player, InteractionHand hand) { return spend(player, hand, .25, true); }
@@ -73,10 +79,6 @@ public final class Mythical {
         @Override public InteractionResult use(Level level, Player player, InteractionHand hand) { return spend(player, hand, 1, false); }
     }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
 
-    static final DeferredItem<Item> RED_FLAG = ITEMS.registerItem("red_flag", p -> new Note(p, "You saw it. You are going to wave it anyway.",
-        "Use on a lightning rod under open sky, with a redstone", "block 3 blocks out on each side and a copper block", "2 out on each diagonal. Bring more lightning rods.") {
-        @Override public InteractionResult useOn(UseOnContext c) { return call(Rite.OHMEN, c); }
-    }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     static final DeferredItem<Item> LOOSE_WIRE = ITEMS.registerItem("loose_wire", p -> new Note(p, "Do not lick it. Somebody always licks it.", "Use: Speed III and Haste II for 30 seconds.") {
         @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
@@ -115,17 +117,6 @@ public final class Mythical {
         return true;
     }
 
-    /** Uses an invitation on the centre of a ring. */
-    private static InteractionResult call(Rite.Calling who, UseOnContext c) {
-        if (!who.centre().test(c.getLevel().getBlockState(c.getClickedPos()))) return InteractionResult.PASS;
-        if (!(c.getLevel() instanceof ServerLevel w) || !(c.getPlayer() instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
-        Component no = Rite.refusal(who, w, c.getClickedPos());
-        if (no != null) { p.sendSystemMessage(no.copy().withStyle(ChatFormatting.GOLD)); return InteractionResult.FAIL; }
-        c.getItemInHand().consume(1, p);
-        Rite.begin(who, w, c.getClickedPos());
-        return InteractionResult.SUCCESS;
-    }
-
     private static InteractionResult spend(Player player, InteractionHand hand, double share, boolean usedUp) {
         ItemStack stack = player.getItemInHand(hand);
         if (player.getCooldowns().isOnCooldown(stack)) return InteractionResult.FAIL;
@@ -151,11 +142,10 @@ public final class Mythical {
         ENTITIES.register(bus);
         ITEMS.register(bus);
         TABS.register("mythical", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.eternia.mythical")).icon(() -> new ItemStack(TRUST_FUND.get()))
-            .displayItems((params, out) -> List.of(DOWN_PAYMENT, SPARE_CHANGE, TRUST_FUND, RED_FLAG, LOOSE_WIRE, MAIN_BREAKER).forEach(i -> out.accept(i.get()))).build());
+            .displayItems((params, out) -> List.of(SPARE_CHANGE, TRUST_FUND, LOOSE_WIRE, MAIN_BREAKER).forEach(i -> out.accept(i.get()))).build());
         TABS.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> { e.put(AURELITH.get(), Aurelith.attributes().build()); e.put(OHMEN.get(), Ohmen.attributes().build()); e.put(DEPOSIT.get(), net.minecraft.world.entity.Mob.createMobAttributes().build()); });
-        NeoForge.EVENT_BUS.addListener(Rite::tick);
-        NeoForge.EVENT_BUS.addListener(Rite::stopping);
+        NeoForge.EVENT_BUS.addListener(Arrival::tick);
         NeoForge.EVENT_BUS.addListener(Mythical::commands);
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) MythicalClient.install(bus);
     }
@@ -163,10 +153,10 @@ public final class Mythical {
     /** /mythical summon | energy | break | move | wake, for operators. All but summon act on whichever beasts are awake. */
     private static void commands(RegisterCommandsEvent event) {
         var summon = Commands.literal("summon");
-        for (Rite.Calling who : Rite.ALL) summon.then(Commands.literal(who.beast()).executes(c -> {
+        for (Arrival.Kind who : Arrival.ALL) summon.then(Commands.literal(who.beast()).executes(c -> {
             var there = Ledger.of(c.getSource().getLevel()).where(who.beast());
             if (there != null) { c.getSource().sendFailure(Component.literal(who.name() + " is already awake, near " + there.toShortString() + ". Use /mythical wake if it is lost.")); return 0; }
-            return Rite.wake(who, c.getSource().getLevel(), c.getSource().getPosition(), true) == null ? 0 : 1;
+            return Arrival.arrive(who, c.getSource().getLevel(), c.getSource().getPosition()) == null ? 0 : 1;
         }));
         var move = Commands.argument("name", StringArgumentType.word()).suggests((c, out) -> {
             each(c.getSource().getLevel(), a -> { for (Enum<?> m : a.moves()) if (m.name().toLowerCase(Locale.ROOT).startsWith(out.getRemainingLowerCase())) out.suggest(m.name().toLowerCase(Locale.ROOT)); });
@@ -182,7 +172,7 @@ public final class Mythical {
             .then(Commands.literal("energy").then(Commands.argument("percent", FloatArgumentType.floatArg(0, 100)).executes(c -> each(c.getSource().getLevel(), a -> a.setEnergy(FloatArgumentType.getFloat(c, "percent"))))))
             .then(Commands.literal("break").executes(open)).then(Commands.literal("bankrupt").executes(open))
             .then(Commands.literal("move").then(move))
-            .then(Commands.literal("wake").executes(c -> { for (Rite.Calling who : Rite.ALL) Ledger.of(c.getSource().getLevel()).wake(who.beast()); c.getSource().sendSuccess(() -> Component.literal("The mythical beasts can be called again."), true); return 1; })));
+            .then(Commands.literal("wake").executes(c -> { for (Arrival.Kind who : Arrival.ALL) Ledger.of(c.getSource().getLevel()).wake(who.beast()); c.getSource().sendSuccess(() -> Component.literal("The mythical beasts can come again."), true); return 1; })));
     }
     private static int each(ServerLevel w, Consumer<MythicalBeast> work) {
         var awake = new java.util.ArrayList<MythicalBeast>();

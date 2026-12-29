@@ -142,7 +142,7 @@ public final class Ohmen extends MythicalBeast {
     private void earn(float each) { if (last != null) setEnergy(energy() + (float) Math.min(3, position().subtract(last).horizontalDistance()) * each); }
 
     private void walk(ServerLevel w, LivingEntity t) {
-        if (t == null) { halt(); return; }
+        if (t == null) { roam(w); return; }
         double dist = Math.sqrt(distanceToSqr(t.getX(), getY(), t.getZ()));
         float off = face(t.position(), 5f);
         if (energy() >= 100) { begin(Move.BLACKOUT); sound(SoundEvents.WARDEN_SONIC_CHARGE, 4, .8f); return; }

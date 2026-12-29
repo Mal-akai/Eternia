@@ -86,6 +86,9 @@ public abstract class MythicalBeast extends Monster implements Animated {
 
     @Override protected void customServerAiStep(ServerLevel w) {
         super.customServerAiStep(w);
+        if (forgotten) { discard(); return; }
+        if (tickCount % 200 == 0 && Ledger.of(w).holds(beast(), getUUID())) Ledger.of(w).awake(beast(), getUUID(), blockPosition(), w.getGameTime());
+        life.setVisible(getTarget() != null || move() != 0); store.setVisible(life.isVisible());
         if (move() != 0 && ++moveTicks > length(move())) begin(0);
         life.setProgress(Mth.clamp(getHealth() / getMaxHealth(), 0, 1));
         store.setProgress(energy() / 100f);
@@ -145,6 +148,7 @@ public abstract class MythicalBeast extends Monster implements Animated {
         float scale = (float) (getMaxHealth() / trueHealth()), before = getHealth();
         boolean hit = super.hurtServer(w, source, Anatomy.BEAST.of(zone) * amount * scale);
         // Judge a blow by what it did after every other rule, turned back into the attacker's numbers.
+        if (hit && source.getEntity() != null) angry = GRUDGE;
         if (hit) { float more = struck(w, zone, Math.max(0, before - getHealth()) / scale) * scale; if (more > 0 && isAlive()) setHealth(Math.max(.01f, getHealth() - more)); }
         return hit;
     }
@@ -156,7 +160,9 @@ public abstract class MythicalBeast extends Monster implements Animated {
     @Override public void stopSeenByPlayer(ServerPlayer p) { super.stopSeenByPlayer(p); life.removePlayer(p); store.removePlayer(p); }
     @Override public void onAddedToLevel() {
         super.onAddedToLevel();
-        if (level() instanceof ServerLevel w) Ledger.of(w).awake(beast(), getUUID(), blockPosition());
+        if (!(level() instanceof ServerLevel w)) return;
+        if (saved && !Ledger.of(w).holds(beast(), getUUID())) forgotten = true;   // given up while its land was unloaded; another may be about
+        else Ledger.of(w).awake(beast(), getUUID(), blockPosition(), w.getGameTime());
     }
     @Override public void remove(RemovalReason reason) {
         if (level() instanceof ServerLevel w && !isRemoved()) {
@@ -176,7 +182,7 @@ public abstract class MythicalBeast extends Monster implements Animated {
     @Override public boolean fireImmune() { return true; }
 
     @Override protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) { super.addAdditionalSaveData(out); out.putFloat("Energy", energy()); }
-    @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) { super.readAdditionalSaveData(in); setEnergy(in.getFloatOr("Energy", 0f)); }
+    @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) { super.readAdditionalSaveData(in); saved = true; setEnergy(in.getFloatOr("Energy", 0f)); }
 
     /** What its energy blows count as. */
     protected abstract Element element();
@@ -188,7 +194,24 @@ public abstract class MythicalBeast extends Monster implements Animated {
     abstract void breakOpen(ServerLevel w);
 
     // ---- tools for its fight ----------------------------------------------------------------------------------
-    private int alone;
+    private boolean saved, forgotten;
+    /** A calm beast minds its own business until someone comes this close or hurts it. Then it hunts to SIGHT, and stays angry for GRUDGE ticks. */
+    static final int NOTICE = 20, SIGHT = 72, GRUDGE = 1200;
+    int angry; private int alone, graze; private Vec3 goal;
+    /** Wandering about while calm. */
+    protected void roam(ServerLevel w) {
+        if (--graze <= 0) {
+            graze = 200 + random.nextInt(400); double a = random.nextDouble() * Math.PI * 2, r = 10 + random.nextDouble() * 18;
+            goal = position().add(Math.cos(a) * r, 0, Math.sin(a) * r);
+        }
+        if (goal != null && goal.subtract(position()).horizontalDistance() > 3 && !horizontalCollision) {
+            float off = face(goal, 2); Vec3 look = Vec3.directionFromRotation(0, getYRot()), step = position().add(look.scale(7));
+            if (off > 40) { halt(); return; }
+            var ground = net.minecraft.core.BlockPos.containing(step.x, floor(w, step) - 1, step.z);
+            if (Math.abs(ground.getY() + 1 - getY()) < 3.5 && w.getFluidState(ground).isEmpty()) { setDeltaMovement(look.x * .13, getDeltaMovement().y, look.z * .13); return; }
+        }
+        goal = null; halt();
+    }
     /** Turns toward a point by at most {@code most} degrees and returns how far off it still is. */
     protected float face(Vec3 at, float most) {
         float want = (float) Math.toDegrees(Mth.atan2(at.z - getZ(), at.x - getX())) - 90f, off = Mth.wrapDegrees(want - getYRot());
@@ -234,12 +257,13 @@ public abstract class MythicalBeast extends Monster implements Animated {
         for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < range * range) PacketDistributor.sendToPlayer(p, new ImpactFrame(strength, rgb));
     }
     protected void choose(ServerLevel w, ParticleOptions dust) {
-        LivingEntity best = null; double near = 72 * 72;
-        for (Player p : w.players()) if (fair(p) && p.distanceToSqr(this) < near) { near = p.distanceToSqr(this); best = p; }
-        if (best == null && fair(getLastHurtByMob()) && distanceToSqr(getLastHurtByMob()) < 72 * 72) best = getLastHurtByMob();
+        LivingEntity best = null; double reach = angry > 0 ? SIGHT : NOTICE, near = reach * reach; boolean company = false; angry -= 10;
+        for (Player p : w.players()) if (fair(p)) { double d = p.distanceToSqr(this); company |= d < SIGHT * SIGHT; if (d < near) { near = d; best = p; } }
+        if (best == null && fair(getLastHurtByMob()) && distanceToSqr(getLastHurtByMob()) < SIGHT * SIGHT) best = getLastHurtByMob();
+        if (best != null) angry = GRUDGE;
         setTarget(best);
-        alone = best != null ? 0 : alone + 10;
-        if (alone >= 6000) {   // five minutes with nobody to fight: it goes back to where it came from
+        alone = best != null || company ? 0 : alone + 10;
+        if (alone >= 6000) {   // five minutes with nobody about: it goes back to where it came from
             w.sendParticles(dust, getX(), getY() + 3, getZ(), 120, 3, 3, 3, 4);
             discard();
         }
