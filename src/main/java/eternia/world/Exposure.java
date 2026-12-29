@@ -150,7 +150,8 @@ public final class Exposure {
             if (lv > 0) { set(p, lv - 1); p.sendSystemMessage(Component.literal("You wake rested. Exhaustion " + (lv - 1) + ".")); }
         }
         if (p.tickCount % 100 == 0) apply(p, level(p));
-        if (p.tickCount % CHECK_TICKS != 0 || p.isCreative() || p.isSpectator()) return;
+        // Tick 0 is the moment of joining. Launch tests tick players by hand, whose count stays at 0: without this, a cold world killed them.
+        if (p.tickCount == 0 || p.tickCount % CHECK_TICKS != 0 || p.isCreative() || p.isSpectator()) return;
         Kind k = exposed(p);
         if (k == Kind.NONE) { d.putInt("eternia_heat_run", 0); return; }
         int bonus = eternia.artisans.PlayerSouls.resistance(p, k == Kind.COLD);

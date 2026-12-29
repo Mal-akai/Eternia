@@ -159,6 +159,7 @@ public final class TestMenu {
         var e = page("World", "Disasters **change the land for good**. Use a test world.");
         put(e, "Day", "", "time set noon");
         put(e, "Night", "", "time set midnight");
+        put(e, "Nature Control", "Seasons, disasters, plants and land shaping, on one screen of their own.", "nature", CLOSE);
         put(e, "Clear sky", "", "weather clear");
         put(e, "Thunderstorm", "", "weather thunder");
         put(e, "Shooting star", "One lands within 48 blocks and leaves Star Metal.", "playtest star", CLOSE);

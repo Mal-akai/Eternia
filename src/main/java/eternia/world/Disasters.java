@@ -149,7 +149,7 @@ public final class Disasters {
             if (open && under.is(Blocks.WATER) && under.getFluidState().isSource() && l.getBlockState(top).isAir()
                 && st.dried.size() < 4096 && RNG.nextInt(c == Climate.DROUGHT ? 2 : 6) == 0) {
                 int water = 0;
-                for (Direction d : Direction.Plane.HORIZONTAL) if (l.getBlockState(ground.relative(d)).is(Blocks.WATER)) water++;
+                for (Direction d : Direction.Plane.HORIZONTAL) { if(!l.isLoaded(ground.relative(d)))return false; if (l.getBlockState(ground.relative(d)).is(Blocks.WATER)) water++; }
                 boolean shallow = !l.getBlockState(ground.below()).is(Blocks.WATER);
                 if (water <= 2 && shallow && Seasons.natural(l, ground)) {
                     l.setBlockAndUpdate(ground, Blocks.AIR.defaultBlockState()); st.dried.add(ground.asLong()); st.setDirty(); return true;
@@ -161,9 +161,12 @@ public final class Disasters {
             }
         } else if (!st.dried.isEmpty() && RNG.nextInt(3) == 0) {
             // The water comes back after the dry spell.
-            var it = st.dried.iterator();
-            BlockPos p = BlockPos.of(it.next());
-            if (l.isLoaded(p)) { it.remove(); if (l.getBlockState(p).isAir()) l.setBlockAndUpdate(p, Blocks.WATER.defaultBlockState()); st.setDirty(); }
+            for(int n=0,limit=Math.min(4,st.dried.size());n<limit;n++){
+                var it=st.dried.iterator();long id=it.next();it.remove();BlockPos p=BlockPos.of(id);
+                if(!l.isLoaded(p)||Influences.wet(l,p)<-.3f){st.dried.add(id);continue;}
+                if(l.getBlockState(p).isAir()&&Seasons.natural(l,p))l.setBlockAndUpdate(p,Blocks.WATER.defaultBlockState());
+                st.setDirty();
+            }
         }
         return false;
     }
@@ -216,8 +219,10 @@ public final class Disasters {
         q.center = center.immutable(); q.magnitude = Math.max(1, Math.min(STRONGEST, magnitude)); q.called = called;
         q.ticks = 100 + q.magnitude * 60; q.foreshock = fault == Fault.NONE || q.magnitude < 3 ? 0 : q.magnitude < 6 ? 100 : 200;
         Boundary b = plate(l, center.getX(), center.getZ()).boundary();
-        if (fault == null) fault = b == Boundary.COLLIDING || b == Boundary.NONE && RNG.nextBoolean() ? Fault.SMASH : Fault.SPLIT;
-        if (fault == Fault.SMASH && q.magnitude >= 5 && RNG.nextInt(3) == 0) fault = Fault.VOLCANO;
+        if (fault == null) {
+            fault = b == Boundary.COLLIDING || b == Boundary.NONE && RNG.nextBoolean() ? Fault.SMASH : Fault.SPLIT;
+            if (fault == Fault.SMASH && q.magnitude >= 5 && RNG.nextInt(3) == 0) fault = Fault.VOLCANO;
+        }
         q.fault = q.magnitude < RESHAPES ? Fault.NONE : fault;
         // The land breaks along the edge between the plates.
         double ex = plate(l, center.getX() + 8, center.getZ()).edge() - plate(l, center.getX() - 8, center.getZ()).edge(), ez = plate(l, center.getX(), center.getZ() + 8).edge() - plate(l, center.getX(), center.getZ() - 8).edge();
@@ -282,7 +287,7 @@ public final class Disasters {
                 if (q.ticks % 4 == 0) l.sendParticles(ParticleTypes.ASH, p.getX(), p.getY() + 1, p.getZ(), 6, 3, 1, 3, .01);
                 if (q.magnitude >= 3 && fall > .5 && q.ticks % 40 == 0 && p.onGround()) p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0, true, false));
                 // Landslides: loose ground and cliff edges near the player give way.
-                if (fall > .5) for (int k = 0; k < Math.min(8, q.magnitude - 1); k++) { int r = 12 + q.magnitude * 5; slide(l, p.blockPosition().offset(RNG.nextInt(2 * r + 1) - r, 0, RNG.nextInt(2 * r + 1) - r)); }
+                if (fall > .5 && !(q.called && q.fault==Fault.NONE)) for (int k = 0; k < Math.min(8, q.magnitude - 1); k++) { int r = 12 + q.magnitude * 5; slide(l, p.blockPosition().offset(RNG.nextInt(2 * r + 1) - r, 0, RNG.nextInt(2 * r + 1) - r)); }
             }
         }
     }
@@ -296,7 +301,7 @@ public final class Disasters {
         // Only a block on an edge: open air beside it and below that, so it really falls.
         Direction open = null;
         for (Direction d : Direction.Plane.HORIZONTAL)
-            if (l.getBlockState(top.relative(d)).isAir() && l.getBlockState(top.relative(d).below()).isAir()) open = d;
+            if (l.isLoaded(top.relative(d)) && l.getBlockState(top.relative(d)).isAir() && l.getBlockState(top.relative(d).below()).isAir()) open = d;
         if (open == null || !Seasons.natural(l, top)) return;
         BlockPos to = top.relative(open);
         l.setBlockAndUpdate(top, Blocks.AIR.defaultBlockState());

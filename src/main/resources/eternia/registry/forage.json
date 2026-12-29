@@ -1,6 +1,12 @@
 {
   "_doc": "In-world foraging (GOD/Noxys, 22 Dec). Each entry is one kind of forageable plant. Eternia's own plants are added here later: give their block ids (or a block tag with #), what they yield and what is left behind. spots = glowing pickable points on the plant; glow = their colour; ready = optional block state that must match (property=value); after = keep | remove | reset_age | <property>=<value>; yield counts are per spot; bonus is a chance per clean pick (picked while the spot is at its brightest).",
   "plants": [
+    {"id": "sunpetal","blocks": ["eternia:sunpetal"],"ready": "age=2","spots": 2,"glow": "#f4ca62","yield": [{"item": "eternia:sunpetal","min": 1,"max": 1}],"after": "age=0"},
+    {"id": "frostbell","blocks": ["eternia:frostbell"],"ready": "age=2","spots": 2,"glow": "#bce5ef","yield": [{"item": "eternia:frostbell","min": 1,"max": 1}],"after": "age=0"},
+    {"id": "rainreed","blocks": ["eternia:rainreed"],"ready": "age=2","spots": 2,"glow": "#84b761","yield": [{"item": "eternia:rainreed","min": 1,"max": 1}],"after": "age=0"},
+    {"id": "emberbloom","blocks": ["eternia:emberbloom"],"ready": "age=2","spots": 2,"glow": "#ed844b","yield": [{"item": "eternia:emberbloom","min": 1,"max": 1}],"after": "age=0"},
+    {"id": "moonwort","blocks": ["eternia:moonwort"],"ready": "age=2","spots": 2,"glow": "#c49bcf","yield": [{"item": "eternia:moonwort","min": 1,"max": 1}],"after": "age=0"},
+    {"id": "silverfern","blocks": ["eternia:silverfern"],"ready": "age=2","spots": 2,"glow": "#a9c5b5","yield": [{"item": "eternia:silverfern","min": 1,"max": 1}],"after": "age=0"},
     {"id": "sweet_berries", "blocks": ["minecraft:sweet_berry_bush"], "ready": "age=3", "spots": 4, "glow": "#e0304a",
      "yield": [{"item": "minecraft:sweet_berries", "min": 1, "max": 1}], "bonus": {"item": "minecraft:sweet_berries", "chance": 0.35}, "after": "age=1", "prickly": true},
     {"id": "sweet_berries_young", "blocks": ["minecraft:sweet_berry_bush"], "ready": "age=2", "spots": 2, "glow": "#e0304a",

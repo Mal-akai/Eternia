@@ -55,6 +55,7 @@ public final class Smoke {
         LOG.info("Eternia smoke: {}", eternia.guide.GuideTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.forging.WorkshopTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.science.ScienceTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.world.NatureTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.dragonkind.BodyTest.test(e.getServer().overworld()));
         run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16");   // the lair test below needs these chunks awake
         LOG.info("Eternia smoke: {}", eternia.mythical.MythicalTest.test(e.getServer().overworld()));

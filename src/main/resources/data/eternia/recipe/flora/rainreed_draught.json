@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:honeycomb",
+    "eternia:rainreed",
+    "eternia:silverfern"
+  ],
+  "result": {
+    "id": "eternia:rainreed_draught",
+    "count": 1
+  }
+}
