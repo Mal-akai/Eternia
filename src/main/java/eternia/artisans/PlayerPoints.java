@@ -184,6 +184,13 @@ public final class PlayerPoints {
     /** Writes down how many free ranks this soul already has. Call before its background changes. */
     public static void settleGranted(ServerPlayer p) { d(p).putInt("grantedRanks", Cultivation.granted(d(p))); }
 
+    /** Everything that shapes the body, at once: Tao and trained ranks, race, and the soul tree. */
+    public static void body(ServerPlayer p) {
+        Body.apply(p, d(p));
+        eternia.race.Physiology.passives(p, eternia.race.Physiology.race(p));
+        eternia.progress.Progress.apply(p);
+    }
+
     /** One trained rank in a body stat, earned by a background (natural, not bought with points). */
     public static void grantRank(ServerPlayer p, int stat) {
         var d = d(p);

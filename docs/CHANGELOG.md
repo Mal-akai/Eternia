@@ -6,6 +6,19 @@ Author: Aristotle. Requested by GOD/Noxys following playtesting.
 - Existing holders retain their archived mastery journal. Their retired bindings clear on login. A lost birth gift can be replaced free through /gifts (high-rarity choices where compatible; otherwise normal compatible choices). Existing pocket storage can be recovered through /eternia_mythic recover in survival or adventure, with overflow retained.
 - Launch test checks the retired registry, cast/grant rejection and saved-character migration. The previous full Mythic mechanics test remains available for when the powers return.
 
+# Old worlds, and bugs found on the way — 29 Dec 2026
+
+Author: Claude. GOD left the choices to Claude ("feel free to make decisions").
+
+- **Old worlds open safely.** Worlds saved with V0.11.566 and V0.11.651 were opened on this version with every item, block and creature of their day, and characters of nine races: no item, block or saved value was lost. Old enchantments keep their level and show Minecraft's names. Old half-demons become Cambions.
+- **Health is kept when you leave and come back.** Every login cut health above 20 down to 20, because the game loads health before the bonuses that raise it. `KeptHealth` saves it once a second and gives it back. **After death you come back with full health.**
+- **A sealed ghoul can be cured by its kills.** The seal holds a soul to 10 Tao, so the 1,000 Tao cure was out of reach. A kill now counts for its full worth, 35% of the creature's Tao, less for killing one kind over and over.
+- **Old crypts and vaults repair themselves** when a player comes within 4 chunks: stairs built backwards are turned, and plain zombie, skeleton and spider spawners of the site become ghouls, gargoyles, phase spiders and ettercaps. **No boss is added** to a site that was made without one. Ordinary dungeons are not touched.
+- **Body doubles look like you.** Group Project bodies and shadow decoys now copy your race, wings, tail, horns and size.
+- **Casting poses show with Fresh Animations**, which used to draw over them.
+- The launch test checks health after coming back, the ghoul's kills, and an old site's repair.
+
+
 # Smithing checked and polished — 29 Dec 2026
 
 Author: Claude. GOD/Noxys asked for a second look at Aristotle's metallurgy and forging (PRs #119, #120, #121).
@@ -21,6 +34,18 @@ Author: Claude. GOD/Noxys asked for a second look at Aristotle's metallurgy and 
 - **Forged armour** is drawn as metal plate in the alloy's colour instead of tinted leather.
 - **Workshop:** running machines glow and say what they are waiting for. Messages have their key facts in bold.
 - **Guide:** no longer mentions Mythic powers, which are retired for now.
+
+# Eight Mythic and Transcendent abilities of their own — 29 Dec 2026
+
+Author: Claude. GOD chose "Merge, improve top tiers later" for the 300 paths on 27 Dec; this is the first set of that later work.
+
+- New Mythics: Don't Mind If I Do, Encore, Simon Says, Snip Snip. New Transcendents: Absolutely Not, Even Stevens, The Floor Is Water, Red Light, Green Light. Five skills each, 40 in all, in `eternia.unique` (`Laws` holds what they share). Rules and prices: docs/lore/ABILITIES.md.
+- They take the place of Bottomless Reservoir, Resounding Chamber, Beacon of Command, Escape Artist, Last Citadel, Undying Spring, Ocean Heart and Unmoving World, and keep those ids (`path_WORD_tier`). A character who already had one gets the new skills on their keys at the next login. Roll odds and themes are unchanged.
+- `gift_paths.json` can now write a path's skills out (`native` or `do`) instead of naming catalog skills.
+- Exchanging an ability now ends whatever the old one still held.
+- `LawTest` runs in the launch test. `-Deternia.smoke.laws=1` films the big ones on a platform.
+- Provisional: every number, and the borrowed icons. Not tried with two real players.
+
 # First body rank costs 50 points — 29 Dec 2026
 
 Author: Claude. GOD left the choice to Claude after hearing that the first rank cost 150 points.

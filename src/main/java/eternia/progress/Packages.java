@@ -98,8 +98,11 @@ public final class Packages {
         for (var el : paths.getAsJsonArray("paths")) {
             var path = el.getAsJsonObject();
             String id = path.get("id").getAsString(), word = path.get("word").getAsString();
-            var skills = new ArrayList<Skill>();
-            for (var key : path.getAsJsonArray("skills")) {
+            var listed = path.getAsJsonArray("skills");
+            // A path with skills of its own (eternia.unique.Laws) writes them out; the others name catalog skills.
+            boolean written = listed.get(0).isJsonObject();
+            var skills = written ? own(listed) : new ArrayList<Skill>();
+            if (!written) for (var key : listed) {
                 var skill = java.util.Objects.requireNonNull(index.get(key.getAsString()), id);
                 int rank = Math.min((skills.size() + 1) / 2, AbilityLevel.LAST_TIER);
                 skills.add(new Skill(skill.id(), skill.name(), skill.cast(), rank));
@@ -162,7 +165,7 @@ public final class Packages {
     }
 
     /** Skills written for one ability: the first at birth, then one at each milestone. */
-    private static List<Skill> own(com.google.gson.JsonArray written) {
+    private static ArrayList<Skill> own(com.google.gson.JsonArray written) {
         var out = new ArrayList<Skill>();
         for (var el : written) {
             var s = el.getAsJsonObject();

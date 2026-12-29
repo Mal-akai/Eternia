@@ -125,6 +125,24 @@ Approved by GOD/Noxys (25 Dec 2026). The numbers are provisional.
 
 They evolve to Mythic as Territory, Death, Weather and Probability Lordship.
 
+### Mythic and Transcendent abilities with rules of their own
+Drafts by Claude (29 Dec 2026): names, rules and every number wait for GOD/Noxys. They replace eight of the hundred remixed paths at these two tiers. Weaknesses follow Superpower Wiki where it has the power (Power Absorption, Command Inducement, Severing, Negation, Ocean Manipulation, Stillness Manipulation).
+
+A Unique changes a fight and a Legendary changes a place. A **Mythic breaks one rule of the fight for its holder**. A **Transcendent makes a rule that everyone nearby lives by, its holder too**.
+
+| Ability | Tier | Word | Its one rule | Its price |
+| --- | --- | --- | --- | --- |
+| **Don't Mind If I Do** | Mythic | ABSORB | Strength, armour and life are borrowed from others. | Everything goes back, and what the dead lent is gone. |
+| **Encore** | Mythic | ECHO | Any blow you landed can land again. | Nothing here hits on its own, and an echo is never echoed. |
+| **Simon Says** | Mythic | GUIDE | A foe obeys your order. | One order at a time, never the same twice in a row. |
+| **Snip Snip** | Mythic | SEVER | Ties can be cut: anger, help, trouble. | They grow back, and your own blow makes a foe remember you. |
+| **Absolutely Not** | Transcendent | GUARD | What you refuse doesn't happen. | Nothing heals you for 5 seconds after each no. |
+| **Even Stevens** | Transcendent | MEND | Health is shared out, never made. | Someone always pays, sometimes you, and it can't kill. |
+| **The Floor Is Water** | Transcendent | BREATHE | Everyone here is under water. | Nothing to drown in water breathers and most undead; foes don't burn or fall there either. |
+| **Red Light, Green Light** | Transcendent | STILL | Nobody moves without permission. | It counts for you too, and standing still is safe. |
+
+They use Mana, not charges and strain: the Mythic engine is switched off together with Time, Space and Reality until those are redesigned.
+
 ## Character creation
 A soul sees **three abilities in total**: one offer, then up to two rerolls, each showing one new ability. Each offer shows the ability's name and rarity.
 

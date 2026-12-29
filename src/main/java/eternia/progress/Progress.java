@@ -53,6 +53,7 @@ public final class Progress {
         eternia.mythic.Mythic.register();
         Builds.register();
         Passive.register();
+        eternia.power.KeptHealth.register();
         eternia.unique.Uniques.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Progress::network);
@@ -422,7 +423,7 @@ public final class Progress {
     }
 
     /** Keeps each owned node's attribute bonuses on the player (and removes bonuses of nodes no longer owned). */
-    static void apply(ServerPlayer p) {
+    public static void apply(ServerPlayer p) {
         var owned = PlayerPoints.soulNodes(p);
         for (var node : TreeData.NODES.values()) {
             for (int i = 0; i < node.modifiers().size(); i++) {

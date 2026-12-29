@@ -211,6 +211,40 @@ public final class SitePiece extends StructurePiece {
         }
     }
 
+    // ---- sites built by an older version ------------------------------------------------------------------------
+
+    /**
+     * Crypts, vaults, labyrinths and towers from before 27 Dec 2026 have steps that face the wrong way and spawners of
+     * plain zombies, skeletons and spiders. Puts both right inside one chunk and touches nothing else, so what players
+     * built or took stays as it is. Safe to run again. Returns how many blocks it changed.
+     */
+    int renew(net.minecraft.server.level.ServerLevel l, net.minecraft.world.level.chunk.LevelChunk chunk) {
+        var at = chunk.getPos();
+        B b = new B(l, new BoundingBox(at.getMinBlockX(), l.getMinY(), at.getMinBlockZ(), at.getMaxBlockX(), l.getMaxY(), at.getMaxBlockZ()), seed, origin);
+        int changed = 0, steps = kind == Kind.CRYPT ? 12 : kind == Kind.VAULT ? 10 : 0;
+        for (int i = 0; i < steps; i++) for (int dx = -1; dx <= 1; dx++) {
+            BlockPos p = kind == Kind.CRYPT ? origin.offset(dx, -i, i - 2) : origin.offset(dx, -1 - i, i);
+            if (!b.box.isInside(p)) continue;
+            var st = l.getBlockState(p);
+            if (!st.is(Blocks.STONE_BRICK_STAIRS) || st.getValue(net.minecraft.world.level.block.StairBlock.FACING) != Direction.SOUTH) continue;
+            l.setBlock(p, st.setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.NORTH), 2); changed++;
+        }
+        for (BlockPos p : List.copyOf(chunk.getBlockEntitiesPos())) {
+            if (!boundingBox.isInside(p) || !(chunk.getBlockEntity(p) instanceof SpawnerBlockEntity s)) continue;
+            Foe foe = switch (s.saveWithoutMetadata(l.registryAccess()).getCompoundOrEmpty("SpawnData").getCompoundOrEmpty("entity").getStringOr("id", "")) {
+                case "minecraft:zombie" -> Foe.GHOUL;
+                case "minecraft:skeleton" -> Foe.GARGOYLE;
+                case "minecraft:spider" -> Foe.PHASE_SPIDER;
+                case "minecraft:cave_spider" -> Foe.ETTERCAP;
+                default -> null;
+            };
+            if (foe == null) continue;
+            b.spawner(p.getX(), p.getY(), p.getZ(), foe); s.setChanged();
+            l.sendBlockUpdated(p, s.getBlockState(), s.getBlockState(), 2); changed++;
+        }
+        return changed;
+    }
+
     // ---- monster den: a hollow mound with an entrance tunnel, bones, and the creatures that live there --------
 
     void den(B b) {

@@ -33,6 +33,27 @@ public final class Sites {
     public static void register(IEventBus bus) {
         TYPES.register(bus);
         PIECES.register(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) -> {
+            if (e.getServer().getTickCount() % 40 == 0) for (var p : e.getServer().getPlayerList().getPlayers()) renew(p.level(), p.chunkPosition());
+        });
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> SEEN.clear());
+    }
+
+    /** Overworld chunks already looked at since the server started. */
+    private static final java.util.Set<Long> SEEN = new java.util.HashSet<>();
+
+    /** Sites an older version built near a player get the steps and monsters new ones have, see {@link SitePiece#renew}. */
+    static int renew(net.minecraft.server.level.ServerLevel l, net.minecraft.world.level.ChunkPos near) {
+        if (l.dimension() != net.minecraft.world.level.Level.OVERWORLD) return 0;
+        int changed = 0;
+        for (int dx = -4; dx <= 4; dx++) for (int dz = -4; dz <= 4; dz++) {
+            var at = new net.minecraft.world.level.ChunkPos(near.x() + dx, near.z() + dz);
+            var chunk = l.getChunkSource().getChunkNow(at.x(), at.z());
+            if (chunk == null || !SEEN.add(at.pack())) continue;
+            for (var start : l.structureManager().startsForStructure(at.x(), at.z(), s -> s instanceof Site))
+                for (var piece : start.getPieces()) if (piece instanceof SitePiece site) changed += site.renew(l, chunk);
+        }
+        return changed;
     }
 
     /** One structure type for every kind of site; the JSON's "kind" picks the layout. */
@@ -84,6 +105,16 @@ public final class Sites {
                 l.getChunk(cx, cz);
                 var chunkBox = new net.minecraft.world.level.levelgen.structure.BoundingBox(cx << 4, bb.minY(), cz << 4, (cx << 4) + 15, bb.maxY(), (cz << 4) + 15);
                 piece.postProcess(l, l.structureManager(), l.getChunkSource().getGenerator(), l.getRandom(), chunkBox, new net.minecraft.world.level.ChunkPos(cx, cz), origin);
+            }
+            if (kinds[k] != SitePiece.Kind.DEN && kinds[k] != SitePiece.Kind.CAMP) {
+                // Make it look like one from an older version, then let the repair bring it up to date for the checks below.
+                for (var at : BlockPos.betweenClosed(bb.minX(), bb.minY(), bb.minZ(), bb.maxX(), bb.maxY(), bb.maxZ())) {
+                    var st = l.getBlockState(at);
+                    if (st.is(net.minecraft.world.level.block.Blocks.STONE_BRICK_STAIRS)) l.setBlock(at, st.setValue(net.minecraft.world.level.block.StairBlock.FACING, net.minecraft.core.Direction.SOUTH), 2);
+                    else if (l.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.SpawnerBlockEntity s)
+                        s.setEntityId(at.getX() % 2 == 0 ? net.minecraft.world.entity.EntityTypes.SKELETON : net.minecraft.world.entity.EntityTypes.CAVE_SPIDER, l.getRandom());
+                }
+                for (int cx = bb.minX() >> 4; cx <= bb.maxX() >> 4; cx++) for (int cz = bb.minZ() >> 4; cz <= bb.maxZ() >> 4; cz++) piece.renew(l, l.getChunk(cx, cz));
             }
             int chests = 0, spawners = 0, traps = 0, dug = 0, stairs = 0, blocked = 0, weak = 0;
             for (int bx = bb.minX(); bx <= bb.maxX(); bx++) for (int bz = bb.minZ(); bz <= bb.maxZ(); bz++) for (int by = bb.minY(); by <= bb.maxY(); by++) {

@@ -39,7 +39,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * ({@code word_abilities.json}, skills marked {@code native}); what a skill does is here. GOD/Noxys rated the four
  * Unique (24 Dec 2026). Legendary, by the same word a day later: House Rules ({@link Home}), Not Today ({@link Mortal}),
  * Local Forecast ({@link Forecast}) and What Are the Odds ({@link Odds}): they change a whole place, for everyone in it.
- * None of them makes or stores the thing it uses. PROVISIONAL: every number.
+ * Mythic and Transcendent: see {@link Laws}. None of them makes or stores the thing it uses. PROVISIONAL: every number.
  */
 public final class Uniques {
     private Uniques() {}
@@ -54,6 +54,7 @@ public final class Uniques {
     static {
         Weight.skills(SKILLS); Shade.skills(SKILLS); Bodies.skills(SKILLS); Contracts.skills(SKILLS);
         Home.skills(SKILLS); Mortal.skills(SKILLS); Forecast.skills(SKILLS); Odds.skills(SKILLS);
+        Laws.skills(SKILLS);
     }
 
     public static boolean is(String id) { return SKILLS.containsKey(id); }
@@ -98,6 +99,7 @@ public final class Uniques {
     static ServerPlayer online(ServerLevel l, UUID id) { return l.getServer().getPlayerList().getPlayer(id); }
 
     public static void register() {
+        Laws.register();
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> { Shade.tick(e.getServer()); Bodies.tick(); Contracts.tick(); Workers.tick(); Home.tick(); Mortal.tick(); Forecast.tick(); Odds.tick(); });
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) { Weight.tick(p); Shade.tick(p); Bodies.tick(p); Home.tick(p); Mortal.tick(p); Forecast.tick(p); Odds.tick(p); } });
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, (LivingIncomingDamageEvent e) -> {
@@ -136,5 +138,5 @@ public final class Uniques {
     }
 
     /** Ends everything this player holds, hides, splits or has agreed to. */
-    public static void leave(ServerPlayer p) { Weight.letGo(p); Shade.leave(p); Bodies.merge(p); Contracts.leave(p); Workers.leave(p); Home.leave(p); Mortal.leave(p); Forecast.leave(p); Odds.leave(p); }
+    public static void leave(ServerPlayer p) { Weight.letGo(p); Shade.leave(p); Bodies.merge(p); Contracts.leave(p); Workers.leave(p); Home.leave(p); Mortal.leave(p); Forecast.leave(p); Odds.leave(p); Laws.leave(p); }
 }

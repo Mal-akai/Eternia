@@ -245,6 +245,7 @@ public final class Smoke {
         if (!demonsTested && e.getServer().isDedicatedServer() && eternia.dragonkind.LairTest.ready(e.getServer().overworld())) {
             demonsTested = true;
             LOG.info("Eternia smoke: {}", eternia.race.DemonTest.test(e.getServer().overworld()));
+            LOG.info("Eternia smoke: {}", eternia.power.KeptHealth.test(e.getServer().overworld()));
             if (DEMONS) e.getServer().halt(false);
         }
         if (!lairsTested && eternia.dragonkind.LairTest.ready(e.getServer().overworld())) {

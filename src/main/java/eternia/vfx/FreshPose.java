@@ -6,7 +6,7 @@ import traben.entity_model_features.EMFAnimationApi;
 
 /**
  * Only loaded when Entity Model Features is installed (the mod that runs Fresh Animations). It animates the player after
- * the normal pose and overwrites it, so the sword poses are laid on again once it is done.
+ * the normal pose and overwrites it, so the sword and casting poses are laid on again once it is done.
  */
 public final class FreshPose extends EMFAnimationApi.EMFAnimationHook {
     private FreshPose() {}
@@ -20,6 +20,8 @@ public final class FreshPose extends EMFAnimationApi.EMFAnimationHook {
         var p = root.getAllVanillaPartsByNameEMF();
         ModelPart head = p.get("head"), body = p.get("body"), ra = p.get("right_arm"), la = p.get("left_arm"), rl = p.get("right_leg"), ll = p.get("left_leg");
         if (head == null || body == null || ra == null || la == null || rl == null || ll == null) return;
-        SwordPose.apply(new SwordPose.Body(root, head, body, ra, la, rl, ll), state);
+        var parts = new SwordPose.Body(root, head, body, ra, la, rl, ll);
+        SwordPose.apply(parts, state);
+        CastPoseClient.apply(parts, state);
     }
 }

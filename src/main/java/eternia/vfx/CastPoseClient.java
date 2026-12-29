@@ -47,4 +47,18 @@ public final class CastPoseClient {
             default -> null;
         };
     }
+
+    /** Lays the pose over whatever moved the arms before: the walking pose, or Fresh Animations (see {@link FreshPose}). */
+    public static void apply(SwordPose.Body m, net.minecraft.client.renderer.entity.state.HumanoidRenderState state) {
+        var pose = of(((PoseHolder) state).eternia$entity());
+        if (pose == null) return;
+        float[] a = angles((int) pose[0], pose[1]);
+        if (a == null) return;
+        float keep = 1f - weight(pose[1]);    // fade the walking swing out while the pose holds
+        var right = m.rightArm(); var left = m.leftArm();
+        right.xRot = right.xRot * keep + a[0]; right.yRot += a[1]; right.zRot += a[2];
+        left.xRot = left.xRot * keep + a[3]; left.yRot += a[4]; left.zRot += a[5];
+        m.body().yRot += a[6];
+        applied = true;
+    }
 }

@@ -163,6 +163,7 @@ public final class GiftRolls {
 
     public static void replace(ServerPlayer p, Offer next) {
         var j = PlayerPoints.journal(p);
+        eternia.unique.Uniques.leave(p);   // whatever the old ability still holds ends with it
         align(p, next);
         var old = new HashSet<>(Packages.skills(p));
         old.addAll(Mythic.skills(p));

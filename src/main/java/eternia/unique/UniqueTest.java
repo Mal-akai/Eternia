@@ -51,7 +51,7 @@ public final class UniqueTest {
     static boolean about(double a, double b) { if (Math.abs(a - b) < 0.05) return true; WRONG.add("(was " + a + ", wanted " + b + ")"); return false; }
 
     private static void clean() {
-        Uniques.leave(p); Bodies.forgetLost(p); Contracts.forgetAll(); Home.forget(p); Mortal.forgetAll(); Mortal.forget(p); Forecast.forgetAll(); Odds.forgetAll(); Odds.chance = () -> 0.99;
+        Uniques.leave(p); Bodies.forgetLost(p); Contracts.forgetAll(); Home.forget(p); Mortal.forgetAll(); Mortal.forget(p); Forecast.forgetAll(); Odds.forgetAll(); Laws.forgetAll(); Odds.chance = () -> 0.99;
         for (var e : MADE) e.discard();
         MADE.clear();
         p.removeAllEffects(); p.setShiftKeyDown(false); p.setSprinting(false);
@@ -83,7 +83,7 @@ public final class UniqueTest {
     static void later(int ticks) { Uniques.skipped += ticks; }
 
     /** Ends whatever the launch script's run through every ability left behind. */
-    public static void settle(ServerPlayer player) { Uniques.leave(player); Bodies.forgetLost(player); Contracts.forgetAll(); Home.forget(player); Mortal.forgetAll(); Mortal.forget(player); Forecast.forgetAll(); Odds.forgetAll(); }
+    public static void settle(ServerPlayer player) { Uniques.leave(player); Bodies.forgetLost(player); Contracts.forgetAll(); Home.forget(player); Mortal.forgetAll(); Mortal.forget(player); Forecast.forgetAll(); Odds.forgetAll(); Laws.leave(player); Laws.forgetAll(); }
 
     public static String test(ServerPlayer player) {
         WRONG.clear(); checks = 0; p = player; l = player.level();
@@ -115,7 +115,7 @@ public final class UniqueTest {
             Shade.light = (w, q) -> brightness;
             p.setGameMode(GameType.SURVIVAL);
             p.connection.markClientLoaded(); p.hasChangedDimension(); p.setInvulnerableTime(0);
-            weight(); shade(); bodies(); contracts(); LegendTest.run();
+            weight(); shade(); bodies(); contracts(); LegendTest.run(); LawTest.run();
             clean();
         } catch (Throwable t) {
             WRONG.add("the test stopped: " + t + " at " + List.of(t.getStackTrace()).stream().limit(4).toList());

@@ -61,6 +61,7 @@ public final class SmokeClient {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
         if (WingShots.ACTIVE) { WingShots.tick(mc); return; }
+        if (LawShots.ACTIVE) { LawShots.tick(mc); return; }
         if (DisasterShots.ACTIVE) { DisasterShots.tick(mc); return; }
         if (BreathShots.ACTIVE) { BreathShots.tick(mc); return; }
         if (WeatherShots.ACTIVE) { WeatherShots.tick(mc); return; }
@@ -205,7 +206,8 @@ public final class SmokeClient {
             // Sacred Relics: each held by a stand-in, then in the player's own hands.
             case 65 -> relics(mc);
             case 66 -> log(mc, "39-relics-held");
-            case 67 -> { op(mc, "gamemode survival"); hold(mc, "mjolnir", "aegis"); }
+            // The dragon the server test leaves loose at spawn can fly up here, so nothing may hurt the player until 89.
+            case 67 -> { op(mc, "effect give @s minecraft:resistance infinite 4 true"); op(mc, "gamemode survival"); hold(mc, "mjolnir", "aegis"); }
             case 68 -> { log(mc, "40-relic-mjolnir-aegis"); }
             case 69 -> { hold(mc, "aegis", ""); mc.options.keyUse.setDown(true); }
             case 70 -> { log(mc, "41-relic-aegis-raised"); }
@@ -325,14 +327,14 @@ public final class SmokeClient {
     }
 
     /** Uses one of the test player's skills as if from a key. */
-    private static void press(Minecraft mc, String skill) {
+    static void press(Minecraft mc, String skill) {
         var server = mc.getSingleplayerServer();
         if (server == null || mc.player == null) return;
         var id = mc.player.getUUID();
         server.execute(() -> { var p = server.getPlayerList().getPlayer(id); if (p != null) eternia.progress.Progress.smokePress(p, skill); });
     }
     /** Logs what the server sees around the test player. */
-    private static void tell(Minecraft mc, String what) {
+    static void tell(Minecraft mc, String what) {
         var server = mc.getSingleplayerServer();
         if (server == null || mc.player == null) return;
         var id = mc.player.getUUID();
@@ -443,7 +445,7 @@ public final class SmokeClient {
         return k == null ? "(not registered)" : k.getTranslatedKeyMessage().getString();
     }
 
-    private static void log(Minecraft mc, String name) {
+    static void log(Minecraft mc, String name) {
         var s = mc.gui.screen();
         String extra = s instanceof eternia.codex.Codex c ? " section " + c.section() + (c.character() == null ? "" : " with " + c.character().getClass().getSimpleName()) : "";
         LOG.info("Eternia UI step {} (screen: {}{})", name, s == null ? "none" : s.getClass().getSimpleName() + " '" + s.getTitle().getString() + "'", extra);
