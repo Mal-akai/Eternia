@@ -1,0 +1,45 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "eternia:minikin_baron",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "eternia:minikin_halo",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "eternia:rare_satchel",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:diamond",
+     "weight": 4,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 7
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:totem_of_undying",
+     "weight": 2
+    }
+   ]
+  }
+ ]
+}

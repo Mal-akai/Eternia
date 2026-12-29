@@ -1,10 +1,16 @@
 {
-  "replace": false,
-  "values": [
-    "eternia:bounty_board",
-    "eternia:research_desk",
-    "eternia:gearbox",
-    "eternia:wind_wheel",
-    "eternia:water_wheel"
-  ]
+ "replace": false,
+ "values": [
+  "eternia:boing_blue",
+  "eternia:boing_red",
+  "eternia:boing_stem",
+  "eternia:boing_sun",
+  "eternia:boing_violet",
+  "eternia:bounty_board",
+  "eternia:gearbox",
+  "eternia:gobbler",
+  "eternia:research_desk",
+  "eternia:water_wheel",
+  "eternia:wind_wheel"
+ ]
 }

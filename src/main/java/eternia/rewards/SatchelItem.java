@@ -40,6 +40,7 @@ public final class SatchelItem extends Item {
         ItemStack stack = p.getItemInHand(hand);
         stack.shrink(1);
         open(p, tier, starter, true);
+        eternia.fun.Coach.did(p, "satchel");
         if (starter) eternia.guide.Guide.mark(p, "satchel");
         p.getCooldowns().addCooldown(stack, 10);
         return InteractionResult.SUCCESS;

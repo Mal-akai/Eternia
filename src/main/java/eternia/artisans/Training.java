@@ -79,6 +79,8 @@ final class Training {
         if (now / cost > before / cost) {
             p.sendOverlayMessage(Emphasis.CHAT.of("{+" + kind.title + " rank ready!} Spend it: ").append(Component.keybind("key.eternia.character")));
             p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 1.2f);
+            eternia.fun.Fun.cheer(p, "LEVEL UP!", "{+" + kind.title + " rank ready!}", 0x88c65a);
+            eternia.fun.Fun.confetti(p.level(), p.position().add(0, 1.8, 0), 60);
         } else if (now % cost >= cost / 2 && before % cost < cost / 2) {
             p.sendOverlayMessage(Component.literal(kind.title + " training " + now % cost + " / " + cost).withColor(kind.color));
         }
