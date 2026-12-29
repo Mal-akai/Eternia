@@ -95,7 +95,7 @@ final class Starfall {
         l.playSound(null,at,SoundEvents.LIGHTNING_BOLT_THUNDER,SoundSource.AMBIENT,4f,1.6f);
         l.sendParticles(ParticleTypes.END_ROD,true,true,at.getX()+.5,at.getY()+1,at.getZ()+.5,65,.5,.5,.5,.25);
         for(var p:l.players())if(p.distanceToSqr(Vec3.atCenterOf(at))<96*96)
-            p.sendSystemMessage(Emphasis.CHAT.of("**Star Metal** landed at **X "+at.getX()+", Z "+at.getZ()+"**. {-It burns you with Mana for 34 seconds}, so wait, then mine it with an **iron pickaxe**.").withColor(0x96dddd));
+            p.sendSystemMessage(Emphasis.CHAT.of("**Stardust** landed at **X "+at.getX()+", Z "+at.getZ()+"**. {-It burns you with Mana for 34 seconds}, so wait, then mine it with an **iron pickaxe**.").withColor(0x96dddd));
     }
     static final class Fragment extends Block {
         Fragment(Properties p){super(p);}

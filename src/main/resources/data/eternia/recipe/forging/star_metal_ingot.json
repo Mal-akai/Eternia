@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:stardust",
+    "eternia:stardust",
+    "eternia:magisteel_ingot"
+  ],
+  "result": {
+    "id": "eternia:orichalcum_ingot",
+    "count": 1
+  }
+}

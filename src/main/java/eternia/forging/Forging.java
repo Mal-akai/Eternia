@@ -19,6 +19,9 @@ public final class Forging {
     public static final DeferredItem<Item> ORICHALCUM=ITEMS.registerSimpleItem("orichalcum_ingot");
     public static final DeferredItem<Item> ADAMANTITE=ITEMS.registerSimpleItem("adamantite_ingot");
     public static final DeferredItem<Item> HIIHIIROKANE=ITEMS.registerSimpleItem("hihiirokane_ingot");
+    /** What a fallen star leaves behind. With Mythril it makes Star Metal. */
+    public static final DeferredItem<Item> STARDUST=ITEMS.registerSimpleItem("stardust");
+    public static final DeferredItem<Item> AETHERIUM=ITEMS.registerSimpleItem("aetherium_ingot");
     public static final DeferredItem<Item> HILT=ITEMS.registerSimpleItem("relic_hilt");
     // Initial playtest damage/attack speed only. Engravings and unique relic authorities are a separate system.
     public static final DeferredItem<Item> ADAMANTITE_BLADE=ITEMS.registerSimpleItem("adamantite_blade",
@@ -30,12 +33,13 @@ public final class Forging {
         Stations.register(bus);
         Heritage.register(bus);
         Starfall.register(bus);
+        Metals.register();
         TABS.register("forging",()->CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.eternia.forging"))
             .icon(()->new ItemStack(HIIHIIROKANE_BLADE.get()))
             .displayItems((params,out)->{
-                out.accept(MAGISTEEL.get());out.accept(PURE.get());out.accept(ORICHALCUM.get());
-                out.accept(ADAMANTITE.get());out.accept(HIIHIIROKANE.get());out.accept(HILT.get());
+                out.accept(MAGISTEEL.get());out.accept(PURE.get());out.accept(STARDUST.get());out.accept(ORICHALCUM.get());
+                out.accept(ADAMANTITE.get());out.accept(HIIHIIROKANE.get());out.accept(AETHERIUM.get());out.accept(HILT.get());
                 Stations.ITEMS_BY_ID.values().forEach(i->out.accept(i.get()));
                 out.accept(ADAMANTITE_BLADE.get());out.accept(HIIHIIROKANE_BLADE.get());
             }).build());

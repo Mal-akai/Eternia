@@ -313,26 +313,28 @@ public final class SmokeClient {
             }
             case 139 -> log(mc, "70-enchanting-book");
             case 140 -> { mc.gui.setScreen(null); op(mc, "gamemode spectator"); }
-            case 141 -> { eternia.forging.SmithScreen.preview(false); log(mc, "71-smith-design"); }
-            case 142 -> { eternia.forging.SmithScreen.preview(true); log(mc, "72-smith-anvil"); }
-            case 143 -> {
+            case 141 -> { eternia.forging.SmithScreen.preview(0); log(mc, "71-smith-design"); }
+            case 142 -> { eternia.forging.SmithScreen.preview(1); log(mc, "72-smith-anvil"); }
+            case 143 -> { eternia.forging.SmithScreen.preview(2); log(mc, "73-smith-quench"); }
+            case 144 -> { eternia.forging.SmithScreen.preview(3); log(mc, "74-smith-grind"); }
+            case 145 -> {
                 mc.gui.setScreen(null); op(mc, "time set noon"); op(mc, "weather clear"); op(mc, "tp @s 0.5 260 0.5 180 8");
                 var server = mc.getSingleplayerServer();
                 server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.forging.WorkshopTest::display));
             }
-            case 144 -> log(mc, "73-forged-armour");
+            case 146 -> log(mc, "75-forged-armour");
             // The playtest menu, opened with its key; then a search, and a button pressed with a real click.
-            case 145 -> {
+            case 147 -> {
                 mc.gui.setScreen(null); op(mc, "gamemode creative"); op(mc, "playtest on");
                 var server = mc.getSingleplayerServer(); var me = new net.minecraft.server.players.NameAndId(mc.player.getGameProfile());
                 server.execute(() -> server.getPlayerList().op(me));
             }
-            case 146 -> key(mc, InputConstants.KEY_U);
-            case 147 -> { LOG.info("Eternia smoke: playtest menu {}", eternia.playtest.TestClient.show(0, "") >= 8 ? "OK" : "FAILED"); log(mc, "74-playtest-reset"); }
-            case 148 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "75-playtest-abilities"); }
-            case 149 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "76-playtest-pressed"); }
-            case 150 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "77-playtest-done"); }
-            case 151 -> LOG.info("Eternia UI step done");
+            case 148 -> key(mc, InputConstants.KEY_U);
+            case 149 -> { LOG.info("Eternia smoke: playtest menu {}", eternia.playtest.TestClient.show(0, "") >= 8 ? "OK" : "FAILED"); log(mc, "76-playtest-reset"); }
+            case 150 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "77-playtest-abilities"); }
+            case 151 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "78-playtest-pressed"); }
+            case 152 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "79-playtest-done"); }
+            case 153 -> LOG.info("Eternia UI step done");
             default -> {}
         }
     }

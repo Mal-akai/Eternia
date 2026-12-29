@@ -21,9 +21,9 @@ public final class WorkshopTest {
     public static void display(net.minecraft.server.level.ServerPlayer p){
         var world=p.level();
         var at=p.blockPosition();
-        String[] metals={"0000","3333","5555","6666"};
-        for(int i=0;i<4;i++){
-            var stand=new net.minecraft.world.entity.decoration.ArmorStand(world,at.getX()-2.5+i*1.6,at.getY(),at.getZ()-3.5);
+        String[] metals={"0000","3333","5555","6666","7777","8888"};
+        for(int i=0;i<metals.length;i++){
+            var stand=new net.minecraft.world.entity.decoration.ArmorStand(world,at.getX()-3.5+i*1.6,at.getY(),at.getZ()-3.5);
             stand.setNoGravity(true);stand.setShowArms(true);
             for(int tool=0;tool<TOOLS.length;tool++){
                 if(tool<3&&tool!=i%3)continue;
@@ -83,6 +83,32 @@ public final class WorkshopTest {
         lines.add(Heritage.progress(99));blade.set(DataComponents.LORE,new net.minecraft.world.item.component.ItemLore(lines));
         Heritage.grow(smith,blade,EquipmentSlot.MAINHAND,5);
         Heritage.grow(smith,blade,EquipmentSlot.MAINHAND,5);
+        // Older gear picks up today's numbers and keeps its growth.
+        var weak=Heritage.read(blade);weak.remove("forgeRev");blade.set(DataComponents.CUSTOM_DATA,CustomData.of(weak));
+        blade.set(DataComponents.ATTRIBUTE_MODIFIERS,new ItemStack(Items.IRON_SWORD).get(DataComponents.ATTRIBUTE_MODIFIERS));
+        var iron=Heritage.plan(blade);
+        Smithy.refresh(blade,iron);
+        double now=blade.get(DataComponents.ATTRIBUTE_MODIFIERS).compute(Attributes.ATTACK_DAMAGE,1,EquipmentSlot.MAINHAND);
+        check(Math.abs(now-iron.hit(60)*1.1)<.01,"an older blade has "+now+" damage after the refresh");
+        check(Smithy.honest(100,110)&&Smithy.honest(100,300)&&!Smithy.honest(200,100)&&!Smithy.honest(0,900),"forging clock");
+        // The metals' gifts, and the step through a wall.
+        var hand=smith.getMainHandItem();
+        smith.setItemSlot(EquipmentSlot.MAINHAND,Smithy.product(Plan.parse("0888800"),60,"Test","Nth Metal"));
+        check(Metals.pieces(smith,Metal.NTH)==1&&smith.getMainHandItem().has(DataComponents.UNBREAKABLE),"Nth blade");
+        var room=new net.minecraft.core.BlockPos(4,300,4);
+        world.getChunkAt(room);world.getChunkAt(room.south(12));
+        smith.snapTo(4.5,300,4.5,0,0);
+        for(int thick:new int[]{0,2,9}){
+            for(int z=0;z<9;z++)for(int y=0;y<2;y++)world.setBlock(room.offset(0,y,2+z),(z<thick?Blocks.STONE:Blocks.AIR).defaultBlockState(),2);
+            var to=Metals.beyond(smith);
+            check(thick==2?to!=null&&to.z>=8.3&&to.z<9.5:to==null,"phasing through "+thick+" blocks led to "+to);
+        }
+        for(int z=0;z<9;z++)for(int y=0;y<2;y++)world.setBlock(room.offset(0,y,2+z),Blocks.AIR.defaultBlockState(),2);
+        smith.setItemSlot(EquipmentSlot.MAINHAND,Smithy.product(Plan.parse("0777700"),60,"Test","Aetherium"));
+        check(Math.abs(Metals.magic(smith)-1.08)<.001,"Aetherium magic");
+        smith.setItemSlot(EquipmentSlot.MAINHAND,Smithy.product(Plan.parse("3777700"),60,"Test","Aetherium"));
+        check(Metals.magic(smith)==1,"a helmet in the hand gives nothing");
+        smith.setItemSlot(EquipmentSlot.MAINHAND,hand);
         smith.setGameMode(mode);
         check(Heritage.growth(blade).xp()==104&&!Heritage.read(blade).contains("growth")&&blade.get(DataComponents.LORE).lines().size()==before
             &&blade.getMaxDamage()==life+50,"older growth is carried over once: "+Heritage.growth(blade)+" "+blade.getMaxDamage());
@@ -100,6 +126,6 @@ public final class WorkshopTest {
         }
         for(var p:new net.minecraft.core.BlockPos[]{at,at.below(),at.east(2)})world.setBlock(p,Blocks.AIR.defaultBlockState(),2);
         check(String.join(" ",stars).equals("true true false false"),"stars land on open ground and grass, not on flowers or beside a house: "+String.join(" ",stars));
-        return "workshop OK: 11 recipes, 7 patterns, inventory conservation and salvage receipts";
+        return "workshop OK: 11 recipes, 7 patterns, inventory conservation, salvage receipts, older gear, metal gifts and phasing";
     }
 }
