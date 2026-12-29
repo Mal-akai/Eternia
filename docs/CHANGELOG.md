@@ -30,6 +30,19 @@ Author: Claude. GOD put Claude in charge of the science and asked for it to be a
 - **For admins:** `/science grant` and `/science clear` teach and forget technologies.
 - The launch test checks leaking, both poles, the cube law, shielding, copper lines, 770 °C, that no Mana is made or lost, shaft power, wheels, steam, the pump, the lathe, wards and research.
 
+# Sword fights between players: breaking guards, ripostes, plunges and duels
+
+Author: Claude. Asked for by GOD/Noxys (29 Dec 2026). Full rules: `docs/COMBAT_MECHANICS.md`.
+
+- **Guards break.** A sword used to stop every frontal blow for ever. Its guard is now a small bar that blows wear down; axes and falling blows do it twice as fast.
+- **A parry opens a riposte.** The attacker reels for a moment and your next blow is half as strong again. Haste II stays. Hammering right-click no longer parries.
+- **Parried shots fly back** at whoever fired them.
+- **Plunge:** hold C while falling onto a foe. It goes through a guard.
+- **`/duel NAME`:** a friendly fight. Nobody dies or loses items.
+- **Everyone sees it:** new poses for reeling and plunging, with sparks, sounds and a short message.
+- **Tested** with two real clients on a dedicated server, and in the launch test with two stand-in players.
+- **PROVISIONAL:** every number, and that monsters follow the same rules as players.
+
 # Harder forging, stronger weapons, metals with powers — 29 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys: forging "feels really easy" and "the strength of the weapons is quite weak". The metals follow GOD/Noxys's notes. The numbers are Claude's and provisional.

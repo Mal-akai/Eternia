@@ -36,6 +36,7 @@ grep -q "Eternia smoke: undead forms OK" smoke-server.log || fail "undead forms:
 grep -q "Eternia smoke: demonkind OK" smoke-server.log || fail "demonkind: $(grep -o "demonkind FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: hearts kept OK" smoke-server.log || fail "health after coming back: $(grep -o "hearts kept FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: playtest tools OK" smoke-server.log || fail "playtest menu: $(grep -o "playtest tools FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: guards and duels OK" smoke-server.log || fail "guards and duels: $(grep -o "guards and duels FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: tribes OK" smoke-server.log || fail "piglin and hoglin instincts: $(grep -o "tribes FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: common folk OK" smoke-server.log || fail "villagers: $(grep -o "common folk FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: disasters reshape the land OK" smoke-server.log || fail "disasters: $(grep -o "disasters reshape the land FAILED.*" smoke-server.log | head -1)" smoke-server.log
