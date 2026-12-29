@@ -25,7 +25,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.registries.*;
 
 /** Short flights are transient. The deposited fragment cools by saved block ticks. Never excavate a build. */
-final class Starfall {
+public final class Starfall {
     private static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks("eternia");
     private static final IntegerProperty HEAT=IntegerProperty.create("heat",0,12);
     private static final DeferredBlock<Block> ROCK=BLOCKS.registerBlock("star_fragment",Fragment::new,
@@ -68,6 +68,24 @@ final class Starfall {
             return true;
         }
         return false;
+    }
+    /** Operator event: same flight, safety and impact path as a natural shooting star. */
+    public static String admin(net.minecraft.server.level.ServerPlayer p){
+        var l=p.level();
+        if(l.dimension()!=Level.OVERWORLD||!p.createCommandSourceStack().permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))return "Operator only.";
+        if(FLIGHTS.containsKey(l))return "A shooting star is already falling.";
+        var rng=l.getRandom();
+        for(int i=0;i<48;i++){
+            int dx=rng.nextInt(65)-32,dz=rng.nextInt(65)-32;
+            if(dx*dx+dz*dz<16*16||dx*dx+dz*dz>32*32)continue;
+            var target=p.blockPosition().offset(dx,0,dz);
+            if(!l.isLoaded(target))continue;
+            target=l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING,target);
+            if(!safe(l,target))continue;
+            FLIGHTS.put(l,new Flight(target,l.getGameTime()+80,dx<0?-1:1));
+            return "Shooting star inbound at X "+target.getX()+" Z "+target.getZ()+".";
+        }
+        return "No safe meteor landing nearby; try open terrain.";
     }
     static void tick(LevelTickEvent.Post e){
         if(!(e.getLevel() instanceof ServerLevel l)||l.dimension()!=Level.OVERWORLD)return;

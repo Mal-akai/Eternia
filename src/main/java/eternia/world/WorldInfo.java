@@ -43,6 +43,10 @@ public final class WorldInfo {
         return "Approx. " + Math.round((t - Seasons.FREEZE) * 25) + "°C · " + feel + " here.";
     }
 
+    public static String soil() {
+        int wet=SeasonClock.clientSoil;
+        return wet<0?"":"Soil moisture: "+wet+"% ("+(wet<25?"parched":wet<45?"dry":wet<75?"moist":"saturated")+").";
+    }
     public static String influence() { return SeasonClock.clientInfluence; }
 
     /** Extreme weather where you stand and whether it is reaching you. Empty when the weather is ordinary. */

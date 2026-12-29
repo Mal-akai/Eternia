@@ -44,10 +44,11 @@ public final class Foraging {
     static final List<Plant> PLANTS = new ArrayList<>();
 
     static final class Session {
-        final BlockPos pos; final Plant plant; final float[] spots; int picked, misses, gathered; long started, last;
-        Session(BlockPos pos, Plant plant, float[] spots, long now) { this.pos = pos; this.plant = plant; this.spots = spots; this.started = now; }
+        final BlockPos pos; final Plant plant; final float[] spots; final ServerLevel level; final List<ItemStack> pending = new ArrayList<>(); int picked, misses, gathered; long started, last;
+        Session(ServerLevel level, BlockPos pos, Plant plant, float[] spots, long now) { this.level=level; this.pos = pos; this.plant = plant; this.spots = spots; this.started = now; }
         int count() { return spots.length / 4; }
         boolean done() { return Integer.bitCount(picked) >= count(); }
+        boolean nativeFlora() { return plant.after().equals("age=0") && plant.blocks().getFirst().startsWith("eternia:"); }
     }
     static final Map<UUID, Session> SESSIONS = new HashMap<>();
     static final int FUMBLES = 3;
@@ -131,18 +132,22 @@ public final class Foraging {
         ServerLevel level = p.level();
         BlockPos pos = e.getPos();
         Session s = SESSIONS.get(p.getUUID());
-        if (s != null && s.pos.equals(pos)) { e.setCanceled(true); pick(p, s); return; }
+        if (s != null && s.level==level && s.pos.equals(pos)) { e.setCanceled(true); pick(p, s); return; }
         if (!p.getMainHandItem().isEmpty()) return;
         BlockState state = level.getBlockState(pos);
         Plant plant = plantFor(state);
         if (plant == null) return;
         e.setCanceled(true);
+        if(SESSIONS.entrySet().stream().anyMatch(entry->!entry.getKey().equals(p.getUUID()) && entry.getValue().level==level && entry.getValue().pos.equals(pos))) {
+            p.sendOverlayMessage(Component.literal("Someone is already foraging this plant.")); return;
+        }
+        if(s!=null)end(p,s,s.picked!=0);
         start(p, pos, state, plant);
     }
 
     public static Session start(ServerPlayer p, BlockPos pos, BlockState state, Plant plant) {
         ServerLevel level = p.level();
-        Session s = new Session(pos, plant, spots(level, pos, state, plant), level.getGameTime());
+        Session s = new Session(level, pos, plant, spots(level, pos, state, plant), level.getGameTime());
         SESSIONS.put(p.getUUID(), s);
         level.playSound(null, pos, SoundEvents.AZALEA_LEAVES_HIT, SoundSource.PLAYERS, .7f, 1.1f);
         send(p, s, true);
@@ -184,7 +189,7 @@ public final class Foraging {
         BlockState state = level.getBlockState(s.pos);
         for (Yield y : s.plant.yields()) {
             int n = y.min() + level.getRandom().nextInt(Math.max(1, y.max() - y.min() + 1));
-            if (n > 0) pop(level, p, at, stack(y.item(), state, n));
+            if (n > 0) { var item=stack(y.item(),state,n); if(s.nativeFlora()) s.pending.add(item); else pop(level,p,at,item); }
             s.gathered += n;
         }
         if (clean && !s.plant.bonus().isEmpty() && level.getRandom().nextDouble() < s.plant.bonusChance()) {
@@ -196,7 +201,7 @@ public final class Foraging {
     }
 
     static boolean plantStillThere(ServerLevel level, Session s) {
-        return s.plant.blocks().stream().anyMatch(b -> matches(b, level.getBlockState(s.pos)));
+        return level==s.level && level.isLoaded(s.pos) && plantFor(level.getBlockState(s.pos))==s.plant;
     }
 
     static ItemStack stack(String id, BlockState state, int n) {
@@ -216,13 +221,15 @@ public final class Foraging {
     /** Ends a session. When the plant was worked (picked out or shaken loose), it takes its after-state. */
     static void end(ServerPlayer p, Session s, boolean worked) {
         SESSIONS.remove(p.getUUID());
-        ServerLevel level = p.level();
-        if (worked && Integer.bitCount(s.picked) > 0 || worked && s.misses >= FUMBLES) {
+        ServerLevel level = s.level;
+        if (plantStillThere(level,s) && worked && (Integer.bitCount(s.picked)>0 || s.misses>=FUMBLES)) {
             BlockState state = level.getBlockState(s.pos);
             String after = s.plant.after();
             if (after.equals("remove")) level.destroyBlock(s.pos, false, p);
             else if (after.contains("=")) set(level, s.pos, state, after);
             else if (after.equals("reset_age")) set(level, s.pos, state, "age=0");
+            if(s.nativeFlora() && level!=null && !plantStillThere(level,s))
+                for(ItemStack item:s.pending)pop(level,p,Vec3.atCenterOf(s.pos),item);
         }
         PacketDistributor.sendToPlayer(p, new ForageState(s.pos.asLong(), s.plant.glow(), s.spots, s.picked, s.misses, false, s.gathered));
     }

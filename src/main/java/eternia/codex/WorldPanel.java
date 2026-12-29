@@ -78,7 +78,7 @@ final class WorldPanel extends Screen {
         if (!climate.isEmpty()) y = card(g, "Climate", climate, false, 0xffe0a050, y);
         y = card(g, WorldInfo.season(), "**" + WorldInfo.day() + "**\n" + WorldInfo.next() + " " + WorldInfo.nextHint(), false, WorldInfo.seasonColor(), y);
         String influence = WorldInfo.influence();
-        y = card(g, "Where you stand", WorldInfo.here() + (influence.isEmpty() ? "" : "\n" + influence), false, Codex.GOLD, y);
+        y = card(g, "Where you stand", WorldInfo.here() + (WorldInfo.soil().isEmpty() ? "" : "\n" + WorldInfo.soil()) + (influence.isEmpty() ? "" : "\n" + influence), false, Codex.GOLD, y);
         return card(g, "The ground", WorldInfo.ground(), false, Codex.GOLD, y);
     }
 
