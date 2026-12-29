@@ -82,6 +82,7 @@ public final class MythicTest {
     }
 
     public static String test(ServerPlayer player) {
+        if (!WORLD_ORDER_ENABLED) return retiredTest(player);
         WRONG.clear(); checks = 0;
         p = player; l = (ServerLevel) player.level();
         var mode = p.gameMode.getGameModeForPlayer();
@@ -125,6 +126,58 @@ public final class MythicTest {
             p.setHealth(health);
         }
         return "mythic: " + (WRONG.isEmpty() ? "passed" : "FAILED") + " (" + (checks - WRONG.size()) + "/" + checks + " checks)" + (WRONG.isEmpty() ? "" : " " + WRONG);
+    }
+
+    /** Launch check for the retired release, including stale saved gifts and all loadouts. */
+    private static String retiredTest(ServerPlayer player) {
+        var j = eternia.artisans.PlayerPoints.journal(player);
+        var before = j.copy();
+        var keys = player.getData(eternia.progress.Progress.SLOTTED);
+        var pocket = player.getData(Pocket.ITEMS);
+        var inv = player.getInventory();
+        var inventory = new ArrayList<ItemStack>();
+        for (int i = 0; i < inv.getContainerSize(); i++) inventory.add(inv.getItem(i).copy());
+        var mode = player.gameMode.getGameModeForPlayer();
+        try {
+            if (!ALL.isEmpty()) throw new IllegalStateException("Retired powers still registered");
+            for (Power power : List.of(Timeline.POWER, Distance.POWER, Nonsense.POWER)) {
+                for (Skill skill : power.skills()) {
+                    if (eternia.progress.Abilities.ALL.containsKey(skill.id()) || cast(player, skill.id()))
+                        throw new IllegalStateException("Retired skill is playable: " + skill.id());
+                }
+                String first = power.skills().getFirst().id();
+                j.putString("mythic", power.id());
+                j.putString("gift", first);
+                j.putString("offer", power.id());
+                j.putInt("offerRoll", j.getIntOr("creationRerolls", 0) + 1);
+                player.setData(eternia.progress.Progress.SLOTTED, new ArrayList<>(List.of(first, "dash", first)));
+                if (held(player) != null || !eternia.progress.GiftRolls.saved(player).stream().noneMatch(o -> retired(o.id())))
+                    throw new IllegalStateException("Retired saved authority remains available");
+                retireSaved(player);
+                if (j.contains("mythic") || j.contains("gift") || !j.getBooleanOr("worldOrderReplacement", false)
+                        || !player.getData(eternia.progress.Progress.SLOTTED).equals(List.of("", "dash", "")))
+                    throw new IllegalStateException("Retired gift migration failed");
+                grant(player, power);
+                if (held(player) != null || j.contains("mythic")) throw new IllegalStateException("Retired grant succeeded");
+            }
+            player.setGameMode(GameType.SURVIVAL);
+            for (int i = 0; i < inv.getContainerSize(); i++) inv.setItem(i, new ItemStack(Items.COBBLESTONE, 64));
+            player.setData(Pocket.ITEMS, new ArrayList<>(List.of(new ItemStack(Items.DIAMOND, 3))));
+            if (Pocket.recover(player) != 1 || player.getData(Pocket.ITEMS).getFirst().getCount() != 3)
+                throw new IllegalStateException("Full inventory lost pocket contents");
+            inv.setItem(0, ItemStack.EMPTY);
+            if (Pocket.recover(player) != 0 || Pocket.recover(player) != 0 || !inv.getItem(0).is(Items.DIAMOND) || inv.getItem(0).getCount() != 3)
+                throw new IllegalStateException("Pocket recovery lost or duplicated items");
+            return "mythic: passed (three powers retired, saved skills cleared, pocket recovery safe)";
+        } finally {
+            player.setGameMode(mode);
+            for (int i = 0; i < inventory.size(); i++) inv.setItem(i, inventory.get(i));
+            player.setData(Pocket.ITEMS, pocket);
+            for (String key : List.copyOf(j.keySet())) j.remove(key);
+            j.merge(before);
+            player.setData(eternia.progress.Progress.SLOTTED, keys);
+            eternia.artisans.PlayerPoints.save(player);
+        }
     }
 
     private static void rules() {

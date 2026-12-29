@@ -136,6 +136,8 @@ public final class Creation {
         boolean exchange = !pending(p);
         var names = new ArrayList<String>(); var desc = new ArrayList<String>();
         var shown = GiftRolls.current(p);
+        if (notice.isEmpty() && PlayerPoints.journal(p).getBooleanOr("worldOrderReplacement", false))
+            notice = "{+Your retired Time, Space or Reality gift can be replaced free of charge.}";
         for (var pk : shown) {
             names.add(pk.name() + "  •  " + pk.rarity());
             desc.add(pk.preview());
@@ -205,6 +207,7 @@ public final class Creation {
 
     static String buy(ServerPlayer p, int price) {
         if (price != 2 && price != 6 && price != 10) return "Unknown price.";
+        if (PlayerPoints.journal(p).getBooleanOr("worldOrderReplacement", false)) return "Choose your free replacement first.";
         if (com.eternia.glory.shop.Purse.total(p) < price) return "Not enough God Coins.";
         var cards = GiftRolls.draw(p, price, List.of());
         if (cards.size() != 3) return "Too few new compatible gifts. No coins spent.";

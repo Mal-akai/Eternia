@@ -62,12 +62,22 @@ public final class Mythic {
     public record Power(String id, String name, String authority, String meter, String charge, String overclock, int color,
                         String description, List<Skill> skills, List<Malfunctions.Result> malfunctions) {}
 
+    /** The three New World Order powers are shelved until their redesign. */
+    public static final boolean WORLD_ORDER_ENABLED = false;
+
+    public static boolean retired(String id) {
+        return !WORLD_ORDER_ENABLED && (id.equals(Timeline.ID) || id.startsWith(Timeline.ID + "_")
+            || id.equals(Distance.ID) || id.startsWith(Distance.ID + "_")
+            || id.equals(Nonsense.ID) || id.startsWith(Nonsense.ID + "_"));
+    }
+
     public static final Map<String, Power> ALL = new LinkedHashMap<>();
     private static final Map<String, Skill> SKILLS = new HashMap<>();
     private static final Map<String, Power> OWNER = new HashMap<>();
 
     /** Called once while {@link Abilities} loads, so Mythic skills sit on keys like every other ability. */
     public static void install(Map<String, Ability> registry) {
+        if (!WORLD_ORDER_ENABLED) return;
         for (Power w : List.of(Timeline.POWER, Distance.POWER, Nonsense.POWER)) {
             if (w.malfunctions().size() != 20) throw new IllegalStateException(w.name() + " needs 20 malfunctions");
             ALL.put(w.id(), w);
@@ -103,6 +113,14 @@ public final class Mythic {
 
     public static void register() {
         var bus = NeoForge.EVENT_BUS;
+        Pocket.register(); // keep existing saved pocket inventories readable
+        if (!WORLD_ORDER_ENABLED) {
+            bus.addListener(Mythic::recoveryCommands);
+            bus.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
+                if (e.getEntity() instanceof ServerPlayer p) retireSaved(p);
+            });
+            return;
+        }
         bus.addListener(Mythic::tick);
         bus.addListener((ServerTickEvent.Post e) -> runLater(e.getServer()));
         bus.addListener(Mythic::commands);
@@ -115,7 +133,45 @@ public final class Mythic {
         Timeline.register();
         Nonsense.register();
         Malfunctions.register();
-        Pocket.register();
+    }
+
+    /** Park old authority progress, remove its active bindings and offer a replacement only for a lost birth gift. */
+    static void retireSaved(ServerPlayer p) {
+        var j = PlayerPoints.journal(p);
+        String old = j.getStringOr("mythic", ""), gift = j.getStringOr("gift", "");
+        if (retired(old)) {
+            j.putString("retiredWorldOrder", old);
+            j.remove("mythic");
+        }
+        if (retired(gift)) {
+            j.putString("retiredWorldOrderGift", gift);
+            j.putBoolean("worldOrderReplacement", true);
+            j.remove("gift");
+            p.sendSystemMessage(Component.literal("Your Time, Space or Reality ability has been retired for redesign. Open /gifts for a free replacement."));
+        }
+        var keys = new ArrayList<>(p.getData(Progress.SLOTTED));
+        if (keys.stream().anyMatch(Mythic::retired)) {
+            keys.replaceAll(k -> retired(k) ? "" : k);
+            p.setData(Progress.SLOTTED, keys);
+        }
+        if (retired(old) || retired(gift)) PlayerPoints.save(p);
+        if (p.getData(Pocket.ITEMS).stream().anyMatch(s -> !s.isEmpty()))
+            p.sendSystemMessage(Component.literal("Your stored pocket items are safe. Use /eternia_mythic recover to move them into your inventory."));
+    }
+
+    private static void recoveryCommands(RegisterCommandsEvent e) {
+        e.getDispatcher().register(Commands.literal("eternia_mythic")
+            .then(Commands.literal("recover").executes(c -> {
+                var p = c.getSource().getPlayerOrException();
+                if (p.isCreative() || p.isSpectator()) {
+                    c.getSource().sendFailure(Component.literal("Use recovery in survival or adventure mode."));
+                    return 0;
+                }
+                int left = Pocket.recover(p);
+                c.getSource().sendSuccess(() -> Component.literal(left == 0 ? "All pocket items recovered." :
+                    "Some items remain stored. Make inventory space and run recovery again."), false);
+                return 1;
+            })));
     }
 
     private static void forget(UUID id) {
@@ -200,6 +256,7 @@ public final class Mythic {
      * may do that). Null takes it away.
      */
     public static void grant(ServerPlayer p, Power w) {
+        if (w != null && !ALL.containsKey(w.id())) return;
         clearFlags(p);
         Malfunctions.land(p);
         PlayerPoints.journal(p).putString("mythic", w == null ? "" : w.id());
