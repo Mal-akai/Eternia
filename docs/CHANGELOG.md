@@ -6,6 +6,14 @@ Author: Aristotle. Requested by GOD/Noxys following playtesting.
 - Existing holders retain their archived mastery journal. Their retired bindings clear on login. A lost birth gift can be replaced free through /gifts (high-rarity choices where compatible; otherwise normal compatible choices). Existing pocket storage can be recovered through /eternia_mythic recover in survival or adventure, with overflow retained.
 - Launch test checks the retired registry, cast/grant rejection and saved-character migration. The previous full Mythic mechanics test remains available for when the powers return.
 
+# First body rank costs 50 points — 29 Dec 2026
+
+Author: Claude. GOD left the choice to Claude after hearing that the first rank cost 150 points.
+
+- The two free ranks from a background and a body were counted as paid for, so the first earned rank took 150 points and the bar stood still for the first 100. They are free now, as `grantRank` always said, and every rank costs 50.
+- Existing characters get this too: points they already earned toward that hidden 100 turn into **up to 2 ranks to spend**. No rank, point or maximum Stamina is lost.
+- `Training.test` checks the price in the launch test.
+
 # Beginner guide — 29 Dec 2026
 
 Author: Claude. Requested by GOD: a guide for "8 year olds", "like a full videogame step by step", "simple and easy to understand".

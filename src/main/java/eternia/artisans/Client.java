@@ -238,7 +238,7 @@ final class Client extends Screen {
         {"\u00a7lThe big guide is in","\u00a7lyour Codex.","","Press J and","click \u00a7lGuide\u00a7r.","","It tells you what to do","step by step, for the","whole game."},
         {"Look at the boxes near","your items. Each box","shows a \u00a7lkey\u00a7r and a skill.","","Your power is on \u00a7lR\u00a7r.","","Move skills in","\u00a7lCodex > Skills\u00a7r."},
         {"\u00a7lOrange: Stamina\u00a7r","Run and fight.","","\u00a7lPurple: Mana\u00a7r","Use magic.","","\u00a7lTeal: Tao\u00a7r","Your soul's energy.","Eat to fill it."},
-        {"\u00a7lFight and mine\u00a7r for","body points.","\u00a7lUse magic\u00a7r for","magic points.","","Rank 1 takes longest.","Spend ranks in","\u00a7lCodex > Character\u00a7r.","You can't undo it."},
+        {"\u00a7lFight and mine\u00a7r for","body points.","\u00a7lUse magic\u00a7r for","magic points.","","50 points = 1 rank.","Spend ranks in","\u00a7lCodex > Character\u00a7r.","You can't undo it."},
         {"A bag full of loot!","Hold it, right-click.","","Get them from","\u00a7lmonsters\u00a7r, from \u00a7ljobs\u00a7r","and","\u00a7l1 free every day\u00a7r."},
         {"Put your item and ink","in an enchanting table.","Pick a line, then","trace the pattern.","","\u00a7lBetter ink writes","\u00a7lstronger enchants.","Ink sac + glass bottle,","then crystal dust."},
         {"\u00a7lHold right-click\u00a7r with","a dungeon key to","see what is inside.","","\u00a7lRight-click again\u00a7r to","open the portal.","","Beat the guardian,","then \u00a7lget out fast\u00a7r!"},

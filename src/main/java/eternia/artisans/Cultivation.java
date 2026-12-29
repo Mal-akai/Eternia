@@ -44,11 +44,16 @@ final class Cultivation {
     static int naturalExpression(CompoundTag d){return d.getIntOr("nativeExpression",0);}
     static int physicalSkill(int skills){return Soul.rank(skills,0);}
     static int magicalSkills(int skills){return Soul.rank(skills,1)+Soul.rank(skills,2);}
+    /** Body ranks given for free by the background and the body, so they never count as paid for with points.
+     *  Characters made before these were counted (they have a background) were given two. */
+    static int granted(CompoundTag d){
+        return Math.clamp(d.getIntOr("grantedRanks",d.contains("background")?2:0),0,Body.used(d.getIntOr("naturalBody",0)));
+    }
     static int naturalSpent(CompoundTag d){
-        return RANK_COST*(Body.used(d.getIntOr("naturalBody",0))+d.getIntOr("naturalStride",0)+naturalExpression(d))+d.getIntOr("treeNatural",0);
+        return RANK_COST*(Body.used(d.getIntOr("naturalBody",0))-granted(d)+d.getIntOr("naturalStride",0)+naturalExpression(d))+d.getIntOr("treeNatural",0);
     }
     static int physicalSpent(CompoundTag d){
-        return RANK_COST*(Body.used(d.getIntOr("body",0))+physicalSkill(d.getIntOr("allocation",0))+naturalExpression(d))+d.getIntOr("treeNatural",0)+d.getIntOr("treeFused",0);
+        return RANK_COST*(Body.used(d.getIntOr("body",0))-granted(d)+physicalSkill(d.getIntOr("allocation",0))+naturalExpression(d))+d.getIntOr("treeNatural",0)+d.getIntOr("treeFused",0);
     }
     static int naturalFree(CompoundTag d){return Math.max(0,natural(d)-naturalSpent(d));}
     static int fusedFree(CompoundTag d){return Math.max(0,fused(d)-Math.max(0,physicalSpent(d)-naturalSpent(d)));}
