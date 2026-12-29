@@ -1,4 +1,10 @@
 {
+  "itemGroup.eternia.science": "Eternia Science",
+  "item.eternia.mana_gauge": "Mana Gauge",
+  "item.eternia.scholars_lens": "Scholar’s Lens",
+  "item.eternia.machine_parts": "Machine Parts",
+  "block.eternia.bar_magnet": "Bar Magnet",
+  "block.eternia.research_desk": "Research Desk",
   "block.eternia.power_hammer": "Power Hammer",
   "block.eternia.dismantling_table": "Dismantling Table",
   "block.eternia.engraving_table": "Engraving Table",

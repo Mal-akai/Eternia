@@ -6,6 +6,16 @@ Author: Aristotle. Requested by GOD/Noxys following playtesting.
 - Existing holders retain their archived mastery journal. Their retired bindings clear on login. A lost birth gift can be replaced free through /gifts (high-rarity choices where compatible; otherwise normal compatible choices). Existing pocket storage can be recovered through /eternia_mythic recover in survival or adventure, with overflow retained.
 - Launch test checks the retired registry, cast/grant rejection and saved-character migration. The previous full Mythic mechanics test remains available for when the powers return.
 
+# Science: Mana follows magnets and metals, and a technology tree — 29 Dec 2026
+
+Author: Claude. GOD put Claude in charge of the science and asked for it to be as accurate as possible. Rules, numbers and what real physics changed: [SCIENCE.md](SCIENCE.md).
+
+- **Mana is a force of nature.** Blocks of iron store it and leak it slowly. Copper and gold carry it. A magnet's south pole pulls it in, its north pole pushes it away. All of it comes from the land and goes back there.
+- **Hot iron lets go.** Put charged iron next to lava or fire and all its Mana comes out at once.
+- **Research Desk:** study one technology at a time. A shortcut quest makes each one 40% cheaper. Players with no powers can learn everything.
+- **Science page in the Codex:** 48 technologies in 8 ages. The first four can be learned now: Machine Parts, Lodestones (the Bar Magnet), Lenses (the Scholar's Lens) and the Mana Gauge.
+- The launch test checks leaking, both poles, the cube law, shielding, copper lines, 770 °C, that no Mana is made or lost, and research.
+
 # Tried with two real players — 29 Dec 2026
 
 Author: Claude. GOD left the choices to Claude ("feel free to make decisions").

@@ -321,9 +321,26 @@ public final class SmokeClient {
                 server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.forging.WorkshopTest::display));
             }
             case 144 -> log(mc, "73-forged-armour");
-            case 145 -> LOG.info("Eternia UI step done");
+            case 145 -> {
+                op(mc, "gamemode creative"); op(mc, "tp @s 40.5 260 0.5 180 14"); op(mc, "fill 34 259 -8 48 259 4 minecraft:smooth_stone");
+                var server = mc.getSingleplayerServer();
+                server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::display));
+            }
+            case 146 -> { LOG.info("Eternia smoke: science page {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED to open"); log(mc, "74-technology-tree"); }
+            case 147 -> science(mc, "f1", 0, false);
+            case 148 -> { log(mc, "75-technology"); science(mc, "", cw - 50, true); }
+            case 149 -> { LOG.info("Eternia smoke: science after Study {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED"); log(mc, "76-studying"); mc.gui.setScreen(null); }
+            case 150 -> log(mc, "77-magnets");
+            case 151 -> LOG.info("Eternia UI step done");
             default -> {}
         }
+    }
+
+    /** Clicks a technology on the tree, or a button at the foot of its page. */
+    private static void science(Minecraft mc, String id, int x, boolean foot) {
+        int cx = eternia.codex.Codex.contentX(), cy = eternia.codex.Codex.contentY(), w = eternia.codex.Codex.contentW(GW), h = eternia.codex.Codex.contentH(GH);
+        int[] at = foot ? new int[]{x, h - 12} : eternia.codex.SciencePanel.spot(id, w, h);
+        click(mc, cx + at[0], cy + at[1]);
     }
 
     /** Uses one of the test player's skills as if from a key. */

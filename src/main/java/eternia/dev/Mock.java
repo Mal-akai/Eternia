@@ -43,6 +43,6 @@ public final class Mock {
             .ifPresent(saved -> back.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, l.registryAccess(), saved)));
         return enter(l, back, cookie, x, y, z);
     }
-    static boolean is(net.minecraft.world.entity.Entity e) { return e.getScoreboardName().startsWith(NAME); }
+    public static boolean is(net.minecraft.world.entity.Entity e) { return e.getScoreboardName().startsWith(NAME); }
     public static void leave(ServerPlayer p) { p.level().getServer().getPlayerList().remove(p); }
 }
