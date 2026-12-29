@@ -215,6 +215,46 @@ final class ManaField extends SavedData {
         return n;
     }
 
+    /** What the last call to pump used, in joules. */
+    static double lastWork;
+    /**
+     * Shaft work moves Mana from the iron behind a pump, or from the land if there is none, into the iron in front, even
+     * uphill. The fuller the iron ahead compared with where the Mana comes from, the more work each point takes.
+     */
+    double pump(ServerLevel l, BlockPos from, BlockPos to, double joules) {
+        lastWork = 0;
+        double cap = Metals.capacity(l.getBlockState(to)), behind = Metals.capacity(l.getBlockState(from));
+        if (cap <= 0 || Metals.hot(l, to)) return 0;
+        long now = l.getGameTime();
+        var a = cells.get(from.asLong());
+        var b = cells.get(to.asLong());
+        double level = behind > 0 ? a == null ? 0 : a.mana / behind : 0, ahead = b == null ? 0 : b.mana / cap;
+        double each = Works.lift(level, ahead);
+        double n = Math.min(joules / each, cap * (1 - ahead));
+        if (behind > 0) n = Math.min(n, a == null ? 0 : a.mana);
+        else n = n < .001 ? 0 : fromLand(l, from, n);
+        if (n < .001) return 0;
+        if (behind > 0) a.mana -= n;
+        if (b == null) cells.put(to.asLong(), b = new Cell(0, now));
+        b.mana += n;
+        setDirty();
+        lastWork = n * each;
+        return n;
+    }
+
+    /** Iron draws a spell's Mana into itself. Returns how much it took before it was full. */
+    double soak(ServerLevel l, BlockPos at, double mana) {
+        if (Metals.hot(l, at)) return 0;
+        double cap = Metals.capacity(l.getBlockState(at));
+        var c = cells.get(at.asLong());
+        double take = Math.min(mana, cap - (c == null ? 0 : c.mana));
+        if (take <= 0) return 0;
+        if (c == null) cells.put(at.asLong(), c = new Cell(0, l.getGameTime()));
+        c.mana += take;
+        setDirty();
+        return take;
+    }
+
     /** The biggest charge within 24 blocks: where a gauge's needle points. */
     BlockPos strongest(BlockPos from) {
         BlockPos best = null;

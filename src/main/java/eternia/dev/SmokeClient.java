@@ -329,9 +329,12 @@ public final class SmokeClient {
             case 146 -> { LOG.info("Eternia smoke: science page {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED to open"); log(mc, "74-technology-tree"); }
             case 147 -> science(mc, "f1", 0, false);
             case 148 -> { log(mc, "75-technology"); science(mc, "", cw - 50, true); }
-            case 149 -> { LOG.info("Eternia smoke: science after Study {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED"); log(mc, "76-studying"); mc.gui.setScreen(null); }
-            case 150 -> log(mc, "77-magnets");
-            case 151 -> LOG.info("Eternia UI step done");
+            case 149 -> { LOG.info("Eternia smoke: science after Study {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED"); log(mc, "76-studying"); science(mc, "", 30, true); }
+            case 150 -> science(mc, "m1", 0, false);
+            case 151 -> { log(mc, "77-build"); }
+            case 152 -> mc.gui.setScreen(null);
+            case 153 -> log(mc, "78-machines");
+            case 154 -> LOG.info("Eternia UI step done");
             default -> {}
         }
     }

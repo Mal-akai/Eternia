@@ -38,6 +38,18 @@ public final class Science {
     static final DeferredBlock<BarMagnet> MAGNET = BLOCKS.registerBlock("bar_magnet", BarMagnet::new,
         () -> BlockBehaviour.Properties.of().strength(3f, 6f).sound(SoundType.METAL).noOcclusion());
     static final DeferredItem<BlockItem> DESK_ITEM = ITEMS.registerSimpleBlockItem(DESK), MAGNET_ITEM = ITEMS.registerSimpleBlockItem(MAGNET);
+    private static BlockBehaviour.Properties wood() { return BlockBehaviour.Properties.of().strength(2f).sound(SoundType.WOOD).noOcclusion(); }
+    private static BlockBehaviour.Properties metal() { return BlockBehaviour.Properties.of().strength(3f, 6f).sound(SoundType.METAL).noOcclusion(); }
+    static final DeferredBlock<Machines.Shaft> SHAFT = BLOCKS.registerBlock("drive_shaft", Machines.Shaft::new, Science::metal);
+    static final DeferredBlock<Block> GEARBOX = BLOCKS.registerBlock("gearbox", Block::new, Science::wood);
+    static final DeferredBlock<Machines.Wheel> WIND = BLOCKS.registerBlock("wind_wheel", p -> new Machines.Wheel(p, false), Science::wood);
+    static final DeferredBlock<Machines.Wheel> WATER = BLOCKS.registerBlock("water_wheel", p -> new Machines.Wheel(p, true), Science::wood);
+    static final DeferredBlock<Machines.Boiler> BOILER = BLOCKS.registerBlock("steam_boiler", Machines.Boiler::new, Science::metal);
+    static final DeferredBlock<Machines.Pump> PUMP = BLOCKS.registerBlock("mana_pump", Machines.Pump::new, Science::metal);
+    static final DeferredBlock<Machines.Lathe> LATHE = BLOCKS.registerBlock("lathe", Machines.Lathe::new, Science::metal);
+    static final DeferredBlock<Block> WARD = BLOCKS.registerBlock("iron_ward", Block::new,
+        () -> BlockBehaviour.Properties.of().strength(5f, 9f).sound(SoundType.METAL));
+    private static final java.util.List<DeferredItem<BlockItem>> MACHINES = java.util.stream.Stream.of(SHAFT, GEARBOX, WIND, WATER, BOILER, PUMP, LATHE, WARD).map(ITEMS::registerSimpleBlockItem).toList();
     static final DeferredItem<Item> PARTS = ITEMS.registerSimpleItem("machine_parts");
     static final DeferredItem<Item> LENS = ITEMS.registerSimpleItem("scholars_lens", () -> new Item.Properties().stacksTo(1));
     static final DeferredItem<Item> GAUGE = ITEMS.registerSimpleItem("mana_gauge", () -> new Item.Properties().stacksTo(1));
@@ -45,7 +57,7 @@ public final class Science {
     public static void register(IEventBus bus) {
         TABS.register("science", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.eternia.science"))
             .icon(() -> new ItemStack(GAUGE.get())).displayItems((params, out) -> {
-                out.accept(DESK_ITEM.get()); out.accept(PARTS.get()); out.accept(MAGNET_ITEM.get()); out.accept(LENS.get()); out.accept(GAUGE.get());
+                out.accept(DESK_ITEM.get()); out.accept(PARTS.get()); out.accept(MAGNET_ITEM.get()); MACHINES.forEach(m -> out.accept(m.get())); out.accept(LENS.get()); out.accept(GAUGE.get());
             }).build());
         BLOCKS.register(bus); ITEMS.register(bus); TABS.register(bus);
         bus.addListener((RegisterPayloadHandlersEvent e) -> {
@@ -58,6 +70,12 @@ public final class Science {
         game.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && !eternia.dev.Mock.is(p)) Research.sync(p, false); });
         game.addListener((LevelTickEvent.Post e) -> {
             if (e.getLevel() instanceof ServerLevel l && l.getGameTime() % ManaField.STEP == 0) ManaField.of(l).step(l, l.getGameTime());
+        });
+        game.addListener(Wards::hurt);
+        game.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent e) -> ScienceCommand.register(e.getDispatcher()));
+        game.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
+            if (e.getSource().getEntity() instanceof ServerPlayer p && !eternia.dev.Mock.is(p) && net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString().equals("eternia:steam_mephit"))
+                Research.quest(p, "p2");
         });
         game.addListener(Science::use);
         game.addListener(Science::look);
@@ -75,10 +93,13 @@ public final class Science {
         var held = e.getItemStack();
         boolean desk = state.is(DESK.get()) && !e.getEntity().isShiftKeyDown(), tool = held.is(LENS.get()) || held.is(GAUGE.get());
         boolean drink = held.isEmpty() && e.getEntity().isShiftKeyDown() && Metals.capacity(state) > 0;
-        if (!desk && !tool && !drink) return;
+        // An empty hand asks a machine how it is doing. A boiler also takes a bucket of water. Anything else is placed as usual.
+        var machine = state.getBlock() instanceof Machines.Working w && (held.isEmpty() || w instanceof Machines.Boiler && held.is(net.minecraft.world.item.Items.WATER_BUCKET)) ? w : null;
+        if (!desk && !tool && !drink && machine == null) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator()) return;
+        if (machine != null) { tell(p, Machines.use(p, machine, state, at)); return; }
         if (desk) { Research.sync(p, true); return; }
         if (held.is(LENS.get())) { tell(p, metal(p.level(), at)); return; }
         if (held.is(GAUGE.get())) { tell(p, Metals.capacity(state) > 0 ? charge(p.level(), at) : land(p)); return; }

@@ -17,6 +17,11 @@
     "eternia:engraving_table",
     "eternia:dismantling_table",
     "eternia:power_hammer",
-    "eternia:bar_magnet"
+    "eternia:bar_magnet",
+    "eternia:drive_shaft",
+    "eternia:steam_boiler",
+    "eternia:mana_pump",
+    "eternia:lathe",
+    "eternia:iron_ward"
   ]
 }

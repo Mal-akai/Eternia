@@ -27,6 +27,8 @@ public final class SciencePanel extends Screen {
 
     private Tech open;
     private int scroll, page, pageMax;
+    /** Where the Build buttons of the open page are. */
+    private final List<Integer> rows = new ArrayList<>();
 
     SciencePanel() { super(Component.literal("Science")); }
 
@@ -94,12 +96,11 @@ public final class SciencePanel extends Screen {
     }
 
     private int buttonY() { return height - 21; }
-    private boolean button(GuiGraphicsExtractor g, String text, int x, int w, int mx, int my, int color) {
-        boolean hover = Codex.inside(mx, my, x, buttonY(), w, 17);
-        g.fill(x, buttonY(), x + w, buttonY() + 17, color);
-        g.fill(x + 1, buttonY() + 1, x + w - 1, buttonY() + 16, hover ? 0xff3b3020 : 0xff2a2215);
-        g.text(font, text, x + (w - font.width(text)) / 2, buttonY() + 5, color, false);
-        return hover;
+    private void button(GuiGraphicsExtractor g, String text, int x, int y, int w, int mx, int my, int color) {
+        boolean hover = Codex.inside(mx, my, x, y, w, 17);
+        g.fill(x, y, x + w, y + 17, color);
+        g.fill(x + 1, y + 1, x + w - 1, y + 16, hover ? 0xff3b3020 : 0xff2a2215);
+        g.text(font, text, x + (w - font.width(text)) / 2, y + 5, color, false);
     }
 
     private static String bill(Map<String, Integer> bill, boolean quest) {
@@ -135,7 +136,19 @@ public final class SciencePanel extends Screen {
         y = line(g, "With Mana", t.mana(), y, 0xff7fd4ff);
         if (!known) y = line(g, "Shortcut quest", (quest ? "{+Done: 40% less to study.} " : "**40% less to study.** ") + t.quest(), y, Codex.GOLD);
         if (t.ready() && !known && !studying) y = line(g, "To study it", bill(t.samples(), quest) + " and **" + clock((int) Math.ceil(t.minutes() * 60 * (quest ? .6 : 1))) + "**", y, Codex.GOLD);
-        if (known) y = line(g, "To build " + (t.count() > 1 ? t.count() + " " : "") + new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(t.makes()))).getHoverName().getString(), bill(t.cost(), false), y, Codex.GOLD);
+        rows.clear();
+        for (int i = 0; i < t.builds().size(); i++) {
+            var b = t.builds().get(i);
+            var made = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(b.makes())));
+            String name = (b.count() > 1 ? b.count() + " " : "") + made.getHoverName().getString();
+            if (!known) { y = line(g, i == 0 ? "You can then build" : "", "**" + name + "**", y, Codex.GOLD) - (i < t.builds().size() - 1 ? 4 : 0); continue; }
+            g.item(made, 8, y);
+            g.text(font, name, 28, y, Codex.GOLD, false);
+            int end = g.textWithWordWrap(font, Emphasis.CHAT.of(bill(b.cost(), false)), 28, y + 10, width - 28 - (desk ? 72 : 12), Codex.CREAM, false);
+            if (desk) button(g, "Build", width - 64, y + 1, 54, my < buttonY() - 3 ? mx : -1, my, GREEN);
+            rows.add(y + 1);
+            y = Math.max(end, y + 18) + 6;
+        }
         g.disableScissor();
         pageMax = Math.max(0, y + page - buttonY() + 3);
         page = Math.min(page, pageMax);
@@ -143,9 +156,9 @@ public final class SciencePanel extends Screen {
             int h = buttonY() - 8, bar = Math.max(10, h * h / (h + pageMax)), top = 4 + (h - bar) * page / pageMax;
             g.fill(width - 4, top, width - 2, top + bar, Codex.GOLD);
         }
-        button(g, "Back", 8, 60, mx, my, Codex.MUTED);
+        button(g, "Back", 8, buttonY(), 60, mx, my, Codex.MUTED);
         if (known || next(t) && state.now().isEmpty()) {
-            if (desk) button(g, known ? "Build" : "Study", width - 100, 92, mx, my, GREEN);
+            if (desk) { if (!known) button(g, "Study", width - 100, buttonY(), 92, mx, my, GREEN); }
             else g.text(font, "Use a Research Desk", width - 12 - font.width("Use a Research Desk"), buttonY() + 5, RED, false);
         }
     }
@@ -157,8 +170,12 @@ public final class SciencePanel extends Screen {
         }
         if (Codex.inside(e.x(), e.y(), 8, buttonY(), 60, 17)) { open = null; return true; }
         boolean known = known(open.id());
-        if (desk && (known || next(open) && state.now().isEmpty()) && Codex.inside(e.x(), e.y(), width - 100, buttonY(), 92, 17)) {
-            ClientPacketDistributor.sendToServer(new ScienceSync.Ask(known, open.id()));
+        if (desk && known && e.y() < buttonY() - 3) for (int i = 0; i < rows.size(); i++) if (Codex.inside(e.x(), e.y(), width - 64, rows.get(i), 54, 17)) {
+            ClientPacketDistributor.sendToServer(new ScienceSync.Ask(open.id(), i));
+            return true;
+        }
+        if (desk && !known && next(open) && state.now().isEmpty() && Codex.inside(e.x(), e.y(), width - 100, buttonY(), 92, 17)) {
+            ClientPacketDistributor.sendToServer(new ScienceSync.Ask(open.id(), -1));
             return true;
         }
         return false;

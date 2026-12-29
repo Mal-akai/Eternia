@@ -25,13 +25,13 @@ final class Metals {
     private static final Map<String, Double> INGOTS = new HashMap<>();
     static {
         String[] list = {"iron_block:9", "heavy_weighted_pressure_plate:2", "iron_bars:.375", "iron_door:2", "iron_trapdoor:4", "anvil:31",
-            "chipped_anvil:31", "damaged_anvil:31", "cauldron:7", "hopper:5", "iron_chain:1.2"};
-        for (String s : list) { String[] p = s.split(":"); INGOTS.put(p[0], Double.parseDouble(p[1])); }
+            "chipped_anvil:31", "damaged_anvil:31", "cauldron:7", "hopper:5", "iron_chain:1.2", "eternia:iron_ward:9"};
+        for (String s : list) { int cut = s.lastIndexOf(':'); INGOTS.put(s.substring(0, cut), Double.parseDouble(s.substring(cut + 1))); }
     }
 
     private static String name(BlockState s) {
         var id = BuiltInRegistries.BLOCK.getKey(s.getBlock());
-        return id.getNamespace().equals("minecraft") ? id.getPath() : "";
+        return id.getNamespace().equals("minecraft") ? id.getPath() : id.toString();
     }
 
     /** The most Mana this block can hold; 0 for anything that is not ferromagnetic. */
@@ -41,6 +41,7 @@ final class Metals {
     static double conducts(BlockState s) {
         if (s.isAir() || capacity(s) > 0) return 0;
         String n = name(s);
+        if (n.indexOf(':') >= 0) return 0;   // metals of other mods and our own are listed above when they matter
         if (n.endsWith("_ore") || n.startsWith("raw_") || n.contains("torch") || n.contains("lantern") || n.contains("golem")) return 0;
         if (n.contains("copper") || n.equals("lightning_rod") || n.endsWith("_lightning_rod")) return 1;
         return n.equals("gold_block") || n.equals("light_weighted_pressure_plate") ? .69 : 0;

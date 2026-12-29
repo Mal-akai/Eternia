@@ -17,11 +17,11 @@ public record ScienceSync(List<String> known, List<String> quests, String now, i
         (b, s) -> { strings(b, s.known); strings(b, s.quests); b.writeUtf(s.now); b.writeVarInt(s.left); b.writeVarInt(s.total); b.writeBoolean(s.open); },
         b -> new ScienceSync(strings(b), strings(b), b.readUtf(), b.readVarInt(), b.readVarInt(), b.readBoolean()));
 
-    /** Client → server: study or build. The server checks everything. */
-    public record Ask(boolean build, String id) implements CustomPacketPayload {
+    /** Client → server: study (build is -1) or build one of its things. The server checks everything. */
+    public record Ask(String id, int build) implements CustomPacketPayload {
         public static final Type<Ask> TYPE = new Type<>(Identifier.fromNamespaceAndPath("eternia", "science_ask"));
         @Override public Type<Ask> type() { return TYPE; }
         public static final StreamCodec<RegistryFriendlyByteBuf, Ask> CODEC = StreamCodec.of(
-            (b, a) -> { b.writeBoolean(a.build); b.writeUtf(a.id); }, b -> new Ask(b.readBoolean(), b.readUtf(16)));
+            (b, a) -> { b.writeUtf(a.id); b.writeVarInt(a.build + 1); }, b -> new Ask(b.readUtf(16), b.readVarInt() - 1));
     }
 }

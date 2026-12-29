@@ -41,12 +41,16 @@ Everything on the tree follows from this table. A moving magnet pushes current t
 
 | Technology | Samples | Time | Shortcut | Builds |
 |---|---|---|---|---|
-| Machine Parts | 4 iron, 4 copper | 3 min | forge an item at 60% | 2 Machine Parts |
+| Machine Parts | 4 iron, 4 copper | 3 min | forge an item at 60% | 2 Machine Parts, 4 Drive Shafts, Gearbox |
+| Water and Wind Wheels | 16 oak planks, 2 parts | 5 min | stand in a thunderstorm for 2 minutes | Wind Wheel, Water Wheel, Mana Pump |
 | Lodestones | 4 iron, 1 lodestone | 4 min | use a compass on a lodestone | 2 Bar Magnets |
 | Lenses | 8 glass, 2 amethyst | 4 min | look through a spyglass | Scholar's Lens |
+| Precision Tools | 12 iron, 6 parts | 8 min | move 50 Mana with a pump | Lathe |
+| Steam Boiler | 16 coal, 8 iron, 8 copper | 8 min | kill a Steam Mephit | Steam Boiler |
+| Iron Wards | 2 iron blocks, 4 copper | 6 min | be hit by a magic attack | 2 Iron Wards |
 | Mana Gauge | 1 compass, 8 iron | 6 min | fill iron with a magnet | Mana Gauge |
 
-The other 44 are on the tree and marked as not in the game yet.
+The other 40 are on the tree and marked as not in the game yet. Admins: `/science grant|clear <players> <id|all>`.
 
 **Iron** holds 2 Mana per ingot in it (a block of iron 18, an anvil 62, a cauldron 14, a hopper 10, a trapdoor 8, a door 4 in each half). Copper and gold blocks, and lightning rods, carry it.
 
@@ -57,10 +61,27 @@ The other 44 are on the tree and marked as not in the game yet.
 - **Lava or fire** next to charged iron: it all comes out at once. Players nearby soak up what they can hold and are hurt by the rest.
 - **Sneak and use charged iron with an empty hand** to draw up to 10 Mana from it.
 
-Test values, chosen for play and not measured in any lab: 2 Mana per ingot, the 10 minute half-life, how fast lines work.
+### Turning power
+
+Power is counted in **watts**, once a second. Use any machine with an **empty hand** to read it.
+
+- **Drive Shafts** carry power along their length and lose 1% per block. A **Gearbox** passes it to all six sides and loses 3%. Machines at the end share it, and nothing is kept: power nobody uses is gone.
+- **Wind Wheel:** half the air's density × area × speed³ × 35% (no wheel can beat 59%, the Betz limit). Radius 1.5 m. The wind is 5 m/s on a clear day, 9 in rain and 16 in a storm, so about **190 W, 1.1 kW and 6.2 kW**, and more higher up. It needs open sky and 3 by 3 blocks of room, and shares the wind with wheels within 5 blocks. Overworld only.
+- **Water Wheel:** water per second × gravity × height of fall × 70%, at 0.1 m³ a second. **690 W** for each block of falling or flowing water beside it, up to 3. It must be flowing water one or two blocks from the axle, on the wheel's side.
+- **Steam Boiler:** coal in a barrel underneath, water from a bucket or a source block beside it (it turns water into steam, so it runs out). One coal is 24 MJ over 80 seconds: 300 kW of heat, of which 80% reaches the water. Steam at 180 °C has 10 bar of pressure. Work out of heat is half of the Carnot limit, 5 to 10%, like the engines of the 1800s: up to about **14 kW** without a break. A **Fire Mote** burns as long as 4 coal. A redstone signal stops it taking new fuel.
+  - The **safety valve** opens at 10 bar. Sneak and use to shut it: no steam is wasted, but it **bursts at 25 bar**.
+  - If it **runs dry** its plates glow. **Water on red-hot plates bursts it.** Bursting hurts people and leaves blocks alone.
+- **Mana Pump:** the work a still magnet cannot do. It takes Mana from the iron at its white end, or from the land if there is none, and pushes it into iron at its red end, past what a magnet holds. **2 kJ for each point, up to 6 kJ** when the iron ahead is full. Takes up to 4 kW.
+- **Lathe:** up to 1 kW, 20 kJ a set. A dropper on top with 2 iron and 1 copper, a barrel underneath: 3 Machine Parts, where a hand makes 2.
+
+### Iron Wards
+
+A ward is 9 ingots of iron plate, so it holds **18 Mana**. A spell that hurts someone within 3 blocks behind it (the ward stands between them and the caster) loses **2 Mana for each point of damage** to the ward. A full ward lets the rest through. Empty it again with copper, a north pole, a pump, or by drinking from it. Poison comes from inside the body, so a ward does nothing for it.
+
+Test values, chosen for play and not measured in any lab: 2 Mana per ingot, the 10 minute half-life, how fast lines work, 2 Mana per point of spell damage, 2 kJ per Mana, wind speeds.
 
 ## For developers
 
-Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. Launch test: `ScienceTest`.
+Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Wards` the iron wards. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
 
-Sources: symmetrical Maxwell equations and the force on a magnetic charge, arXiv physics/0508099. Fission energy and the neutrinos' share, arXiv 1212.6625. Curie temperatures, supermagnete.de.
+Sources: symmetrical Maxwell equations and the force on a magnetic charge, arXiv physics/0508099. Fission energy and the neutrinos' share, arXiv 1212.6625. Curie temperatures, supermagnete.de. Wind power, Betz limit, steam pressure against temperature and the Carnot limit are textbook formulas; the boiler uses the engineer's rule (T/100)⁴ bar, which gives 10.5 at 180 °C where steam tables say 10.0.

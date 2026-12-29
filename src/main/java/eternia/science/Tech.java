@@ -11,7 +11,9 @@ import java.util.Map;
 
 /** One technology, read from eternia/registry/technologies.json. The key is its branch letter and its age, such as w6. */
 public record Tech(String id, String name, String brief, String gives, String science, String mana, String quest, List<String> needs,
-                   int minutes, Map<String, Integer> samples, String makes, int count, Map<String, Integer> cost) {
+                   int minutes, Map<String, Integer> samples, List<Build> builds) {
+    /** Something the Research Desk builds once the technology is known. */
+    public record Build(String makes, int count, Map<String, Integer> cost) {}
     public record Age(String name, String about) {}
     public static final List<Age> AGES = new ArrayList<>();
     /** Branch letter to name, from top to bottom. */
@@ -37,11 +39,15 @@ public record Tech(String id, String name, String brief, String gives, String sc
                 var o = e.getAsJsonObject();
                 var needs = new ArrayList<String>();
                 o.getAsJsonArray("needs").forEach(n -> needs.add(n.getAsString()));
+                var builds = new ArrayList<Build>();
+                if (o.has("builds")) for (var b : o.getAsJsonArray("builds")) {
+                    var m = b.getAsJsonObject();
+                    builds.add(new Build(m.get("makes").getAsString(), m.get("count").getAsInt(), bill(m, "cost")));
+                }
                 String id = o.get("id").getAsString();
                 ALL.put(id, new Tech(id, o.get("name").getAsString(), o.get("short").getAsString(), o.get("gives").getAsString(),
                     o.get("science").getAsString(), o.get("mana").getAsString(), o.get("quest").getAsString(), List.copyOf(needs),
-                    o.has("minutes") ? o.get("minutes").getAsInt() : 0, bill(o, "samples"), o.has("makes") ? o.get("makes").getAsString() : "",
-                    o.has("count") ? o.get("count").getAsInt() : 0, bill(o, "cost")));
+                    o.has("minutes") ? o.get("minutes").getAsInt() : 0, bill(o, "samples"), List.copyOf(builds)));
             }
         } catch (Exception e) { throw new IllegalStateException("technologies.json", e); }
     }

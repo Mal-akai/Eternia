@@ -23,7 +23,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Each player studies one technology at a time. Progress lives in their journal, so it survives death. */
-final class Research {
+public final class Research {
     private Research() {}
     /** A shortcut quest takes this share off the samples and the time. */
     static final double SHORTCUT = .4;
@@ -87,9 +87,11 @@ final class Research {
         if (!atDesk(p)) { say(p, "{-Go to a Research Desk first.}"); return; }
         var j = PlayerPoints.journal(p);
         boolean known = knows(p, t.id());
-        if (a.build()) {
-            if (!known || !pay(p, t.cost(), false)) return;
-            Rewards.give(p, new ItemStack(item(t.makes()), t.count()));
+        if (a.build() >= 0) {
+            if (!known || a.build() >= t.builds().size()) return;
+            var b = t.builds().get(a.build());
+            if (!pay(p, b.cost(), false)) return;
+            Rewards.give(p, new ItemStack(item(b.makes()), b.count()));
             p.level().playSound(null, p.blockPosition(), SoundEvents.SMITHING_TABLE_USE, SoundSource.PLAYERS, .7f, 1.2f);
             return;
         }
@@ -124,6 +126,50 @@ final class Research {
         for (var p : l.players()) if (!p.isSpectator() && p.distanceToSqr(Vec3.atCenterOf(at)) < 256) quest(p, id);
     }
 
+    /** Mana went through a pump near these players. */
+    static void pumped(ServerLevel l, BlockPos at, double n) {
+        for (var p : l.players()) {
+            if (p.isSpectator() || p.distanceToSqr(Vec3.atCenterOf(at)) > 256) continue;
+            var j = PlayerPoints.journal(p);
+            double sum = j.getDoubleOr("sciPumped", 0);
+            if (sum >= 50) continue;
+            j.putDouble("sciPumped", sum + n);
+            PlayerPoints.save(p);
+            if (sum + n >= 50) quest(p, "m2");
+        }
+    }
+
+    /** For admins and test tools: teaches one technology, or all that can be studied when id is "all". Returns how many were new. */
+    public static int grant(ServerPlayer p, String id) {
+        var j = PlayerPoints.journal(p);
+        int n = 0;
+        for (var t : Tech.ALL.values()) if (t.ready() && (id.equals("all") || id.equals(t.id())) && add(j, "sciKnown", t.id())) {
+            n++;
+            if (j.getStringOr("sciNow", "").equals(t.id())) j.remove("sciNow");
+        }
+        PlayerPoints.save(p);
+        sync(p, false);
+        return n;
+    }
+    /** Forgets one technology with its shortcut and study time, or everything when id is "all". */
+    public static int clear(ServerPlayer p, String id) {
+        var j = PlayerPoints.journal(p);
+        int n = 0;
+        for (String key : List.of("sciKnown", "sciQuests")) {
+            var l = list(j, key);
+            int before = l.size();
+            l.removeIf(t -> id.equals("all") || id.equals(t));
+            if (key.equals("sciKnown")) n = before - l.size();
+            j.putString(key, String.join(",", l));
+        }
+        if (id.equals("all") || id.equals(j.getStringOr("sciNow", ""))) j.remove("sciNow");
+        if (id.equals("all") || id.equals("p1")) j.remove("sciStorm");
+        if (id.equals("all") || id.equals("m2")) j.remove("sciPumped");
+        PlayerPoints.save(p);
+        sync(p, false);
+        return n;
+    }
+
     /** Once a second: study, and look for the shortcuts a player can do anywhere. */
     static void tick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0 || !p.isAlive() || eternia.dev.Mock.is(p)) return;
@@ -134,6 +180,11 @@ final class Research {
         if (p.getMainHandItem().has(DataComponents.LODESTONE_TRACKER) || p.getOffhandItem().has(DataComponents.LODESTONE_TRACKER)) quest(p, "f1");
         var j = PlayerPoints.journal(p);
         if (j.getIntOr("smithXP", 0) > 0) quest(p, "m1");
+        if (p.level().isThundering() && p.level().canSeeSky(p.blockPosition()) && j.getIntOr("sciStorm", 0) < 120) {
+            int s = j.getIntOr("sciStorm", 0) + 1;
+            j.putInt("sciStorm", s);
+            if (s == 120) quest(p, "p1");
+        }
         String now = j.getStringOr("sciNow", "");
         if (now.isEmpty()) return;
         int left = j.getIntOr("sciLeft", 0) - 20;

@@ -13,8 +13,13 @@ Author: Claude. GOD put Claude in charge of the science and asked for it to be a
 - **Mana is a force of nature.** Blocks of iron store it and leak it slowly. Copper and gold carry it. A magnet's south pole pulls it in, its north pole pushes it away. All of it comes from the land and goes back there.
 - **Hot iron lets go.** Put charged iron next to lava or fire and all its Mana comes out at once.
 - **Research Desk:** study one technology at a time. A shortcut quest makes each one 40% cheaper. Players with no powers can learn everything.
-- **Science page in the Codex:** 48 technologies in 8 ages. The first four can be learned now: Machine Parts, Lodestones (the Bar Magnet), Lenses (the Scholar's Lens) and the Mana Gauge.
-- The launch test checks leaking, both poles, the cube law, shielding, copper lines, 770 °C, that no Mana is made or lost, and research.
+- **Science page in the Codex:** 48 technologies in 8 ages. The first **eight** can be learned now: Machine Parts, Water and Wind Wheels, Lodestones, Lenses, Precision Tools, Steam Boiler, Iron Wards and the Mana Gauge.
+- **Turning power in watts:** a Wind Wheel, a Water Wheel or a Steam Boiler drives machines through Drive Shafts and Gearboxes. Use one with an empty hand to see how it is doing.
+- **Steam Boiler:** coal in a barrel underneath, water from a bucket. **Shut its safety valve or pour water on it when it is dry and hot, and it blows up.** That hurts people, not builds.
+- **Mana Pump** pushes Mana into iron past what a magnet can hold. **Lathe** makes Machine Parts by itself.
+- **Iron Wards** between you and a caster soak up 9 damage each, then they are full until you empty them.
+- **For admins:** `/science grant` and `/science clear` teach and forget technologies.
+- The launch test checks leaking, both poles, the cube law, shielding, copper lines, 770 °C, that no Mana is made or lost, shaft power, wheels, steam, the pump, the lathe, wards and research.
 
 # Tried with two real players — 29 Dec 2026
 
