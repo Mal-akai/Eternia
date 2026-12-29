@@ -36,7 +36,7 @@ public final class SmithScreen extends Screen {
             for(int i=0;i<3;i++)while(demo.shape[i]>demo.target[i]&&demo.act(i)){}
             log=demo.log;
         }
-        receive(new Smithy.View(0,312,2,code,log,design,"",false));
+        receive(new Smithy.View(0,312,2,code,log,design,"",false,new net.minecraft.nbt.CompoundTag()));
     }
     static void receive(Smithy.View view){Minecraft.getInstance().gui.setScreen(new SmithScreen(view));}
     private SmithScreen(Smithy.View v){
@@ -83,10 +83,22 @@ public final class SmithScreen extends Screen {
         }
         center(g,view.split()?"Next station  •  "+Stations.next(work.stage+1):"Esc saves your work  •  "+RARITY[work.plan.tier()],201,MUTED);
     }
+    private String name(Plan plan){return view.names().getStringOr(plan.alloyKey(),plan.alloy());}
+    /** What the smith still lacks for this design, so nobody has to press the button to find out. */
+    private String missing(Plan plan){
+        var me=minecraft.player;
+        if(me==null||me.isCreative())return "";
+        var need=Smithy.bill(plan);
+        for(int i=0;i<36;i++){
+            var stack=me.getInventory().getItem(i);
+            if(!stack.isEmpty())need.computeIfPresent(stack.getItem(),(item,n)->n-stack.getCount());
+        }
+        return Smithy.lacking(need);
+    }
     private void design(GuiGraphicsExtractor g){
         int tool=recipe[0]-48;
         button(g,0,9,30,106,TOOLS[tool]+"  >");
-        label(g,"Click to cycle each part",125,35,MUTED);
+        label(g,"Left: next  •  Right: back",125,35,MUTED);
         label(g,(tool>=3?"Plate":tool==0?"Blade":"Head")+"  /  four equal ingot portions",10,56,WHITE);
         for(int i=0;i<4;i++){
             Metal m=METALS[recipe[i+1]-48];
@@ -100,11 +112,19 @@ public final class SmithScreen extends Screen {
         Plan plan=Plan.parse(new String(recipe));
         if(plan==null)center(g,"Use at most three metals in the mix.",139,RED);
         else{
-            center(g,plan.alloy()+"  •  "+RARITY[plan.tier()]+"  •  Runic +"+plan.rune(),138,TEAL);
-            center(g,(plan.armour()?"Armour "+plan.protection(60)+"  •  ":"")+"Life "+plan.life(60)+"  •  1 coal",152,WHITE);
+            center(g,name(plan)+"  •  "+RARITY[plan.tier()]+"  •  Runic +"+plan.rune(),138,TEAL);
+            center(g,(plan.armour()?"Armour "+plan.protection(60):String.format(java.util.Locale.ROOT,"Damage %.1f  •  Speed %.1f",plan.hit(60),plan.swing()))
+                +"  •  Durability "+plan.life(60),152,WHITE);
             button(g,7,50,175,202,waiting?"Heating…":"Spend materials & begin");
         }
-        center(g,hint.isEmpty()?"Last design saved automatically":hint,201,hint.isEmpty()?MUTED:RED);
+        String need=plan==null?"":missing(plan);
+        if(need.isEmpty()){
+            if(plan!=null)center(g,hint.isEmpty()?"You have everything  •  uses 1 coal":hint,201,hint.isEmpty()?TEAL:RED);
+        }else{
+            var lines=font.split(Component.literal(need),W-16);
+            for(int i=0;i<Math.min(2,lines.size());i++)
+                g.text(font,lines.get(i),x+(W-font.width(lines.get(i)))/2,y+(lines.size()==1?201:196+i*10),RED,false);
+        }
     }
     private void crucible(GuiGraphicsExtractor g){
         for(int row=0;row<6;row++)rect(g,70+row*6,85+row*8,162-row*12,8,0xff373f49+row*0x030302);
@@ -112,7 +132,7 @@ public final class SmithScreen extends Screen {
         rect(g,71,76,160,10,work.hot()?0xffffbb45:work.heat>work.ideal?0xfffff1c7:0xffbc5529);
         for(int i=0;i<work.slag;i++)rect(g,79+i*20,76+(int)(2*Math.sin(System.currentTimeMillis()/230.0+i)),10,6,INK);
         center(g,"Slag remaining  "+work.slag,134,GOLD);
-        center(g,"Skim and pour in the green heat range.",150,WHITE);
+        center(g,work.hot()?work.slag>0?"Good heat. Skim the slag.":"Good heat. Pour now!":work.heat<work.ideal?"Too cold. Press Heat.":"Too hot. Press Vent.",150,work.hot()?TEAL:RED);
         button(g,0,10,174,72,"Heat +10");button(g,1,86,174,65,"Vent -5");
         button(g,2,155,174,65,"Skim -5");if(work.slag==0)button(g,3,224,174,68,"Pour");
     }
@@ -129,7 +149,7 @@ public final class SmithScreen extends Screen {
         }
         long age=System.currentTimeMillis()-strike;
         if(age<210)for(int i=0;i<9;i++)rect(g,34+38*spark+(int)((i-4)*age/50),121-(int)(age*(i%3+1)/13),2,2,GOLD);
-        center(g,"Strike to white lines. Left 1 • Right 2",155,WHITE);
+        center(g,work.shaped()?"Perfect shape. Quench it!":work.hot()?"Strike to white lines. Left 1 • Right 2":work.heat<work.ideal?"Too cold. Press Reheat first.":"Too hot. Striking now costs quality.",155,work.shaped()?TEAL:work.hot()?WHITE:RED);
         button(g,14,12,173,124,"Reheat +10");
         button(g,15,142,173,148,work.shaped()?"Quench":"Accept uneven edge");
     }
@@ -162,7 +182,7 @@ public final class SmithScreen extends Screen {
     }
     private void result(GuiGraphicsExtractor g){
         int q=work.quality();
-        center(g,grade(q)+" "+work.plan.alloy()+" "+TOOLS[work.plan.tool()],34,TEAL);
+        center(g,grade(q)+" "+name(work.plan)+" "+TOOLS[work.plan.tool()],34,TEAL);
         for(int i=0;i<4;i++){
             label(g,STAGES[i],16,57+i*20,WHITE);
             rect(g,92,58+i*20,150,6,0xff333a42);

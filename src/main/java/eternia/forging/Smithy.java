@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -21,6 +22,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
@@ -41,13 +44,13 @@ public final class Smithy {
             (b,a)->{b.writeInt(a.ticket);b.writeInt(a.step);b.writeInt(a.key);b.writeUtf(a.plan,7);},
             b->new Input(b.readInt(),b.readInt(),b.readInt(),b.readUtf(7)));
     }
-    record View(int ticket,int seed,int level,String plan,String history,String last,String notice,boolean split) implements CustomPacketPayload {
+    record View(int ticket,int seed,int level,String plan,String history,String last,String notice,boolean split,CompoundTag names) implements CustomPacketPayload {
         static final Type<View> TYPE=new Type<>(id("smith_view"));
         public Type<View> type(){return TYPE;}
         static final StreamCodec<RegistryFriendlyByteBuf,View> CODEC=StreamCodec.of(
             (b,a)->{b.writeInt(a.ticket);b.writeInt(a.seed);b.writeInt(a.level);b.writeUtf(a.plan);
-                b.writeUtf(a.history);b.writeUtf(a.last);b.writeUtf(a.notice);b.writeBoolean(a.split);},
-            b->new View(b.readInt(),b.readInt(),b.readInt(),b.readUtf(7),b.readUtf(MAX),b.readUtf(7),b.readUtf(256),b.readBoolean()));
+                b.writeUtf(a.history);b.writeUtf(a.last);b.writeUtf(a.notice);b.writeBoolean(a.split);b.writeNbt(a.names);},
+            b->new View(b.readInt(),b.readInt(),b.readInt(),b.readUtf(7),b.readUtf(MAX),b.readUtf(7),b.readUtf(256),b.readBoolean(),Objects.requireNonNullElseGet(b.readNbt(),CompoundTag::new)));
     }
     static void register(IEventBus bus){
         bus.addListener((RegisterPayloadHandlersEvent e)->{
@@ -77,7 +80,7 @@ public final class Smithy {
         PlayerPoints.save(p);
         PacketDistributor.sendToPlayer(p,new View(ticket,j.getIntOr("smithSeed",0),Math.min(5,j.getIntOr("smithXP",0)/5),
             j.getStringOr("smithPlan",""),j.getStringOr("smithLog",""),j.getStringOr("smithLast","0000000"),message,
-            !p.level().getBlockState(BlockPos.of(j.getLongOr("smithPos",0L))).is(Blocks.SMITHING_TABLE)));
+            !p.level().getBlockState(BlockPos.of(j.getLongOr("smithPos",0L))).is(Blocks.SMITHING_TABLE),Heritage.of(p.level()).names()));
     }
     static Item metal(Metal m){
         return switch(m){
@@ -96,6 +99,12 @@ public final class Smithy {
         cost.put(Items.COAL,1);
         return cost;
     }
+    /** "Need 2 Star Metal, 1 Coal", or nothing when every count is covered. */
+    static String lacking(Map<Item,Integer> cost){
+        var parts=new ArrayList<String>();
+        cost.forEach((item,n)->{if(n>0)parts.add(n+" "+new ItemStack(item).getHoverName().getString().replace(" Ingot",""));});
+        return parts.isEmpty()?"":"Need "+String.join(", ",parts);
+    }
     private static String pay(ServerPlayer p,Plan plan){
         if(p.isCreative())return "";
         var cost=bill(plan);
@@ -104,8 +113,8 @@ public final class Smithy {
             var stack=inventory.getItem(i);
             if(!stack.isEmpty())cost.computeIfPresent(stack.getItem(),(item,n)->n-stack.getCount());
         }
-        for(var entry:cost.entrySet())if(entry.getValue()>0)
-            return "Missing "+entry.getValue()+" x "+new ItemStack(entry.getKey()).getHoverName().getString();
+        String missing=lacking(cost);
+        if(!missing.isEmpty())return missing;
         cost=bill(plan);
         for(int i=0;i<36;i++){
             var stack=inventory.getItem(i);
@@ -128,9 +137,10 @@ public final class Smithy {
         if(code.isEmpty()){
             Plan plan=Plan.parse(a.plan);
             if(a.step!=-1||plan==null||split&&!Stations.accepts(block,0))return;
+            j.putString("smithLast",a.plan);   // kept even when a metal is missing, so nobody has to pick it all again
             String missing=pay(p,plan);
             if(!missing.isEmpty()){show(p,missing);return;}
-            j.putString("smithPlan",a.plan);j.putString("smithLast",a.plan);j.putString("smithLog","");
+            j.putString("smithPlan",a.plan);j.putString("smithLog","");
             j.putInt("smithSeed",p.getRandom().nextInt());
             show(p,"");return;
         }
@@ -153,14 +163,14 @@ public final class Smithy {
             eternia.rewards.Rewards.give(p,out);
             eternia.guide.Guide.mark(p,"forge");
             p.level().playSound(null,pos,SoundEvents.PLAYER_LEVELUP,SoundSource.BLOCKS,.5f,1.25f);
-            p.sendSystemMessage(Component.literal("Forged "+out.getHoverName().getString()+" • "+w.quality()+"%"));
+            Heritage.say(p,"Forged **"+out.getHoverName().getString()+"** • {+"+grade(w.quality())+" "+w.quality()+"%}");
             return;
         }
         if(!w.act(a.key))return;
         j.putString("smithLog",w.log);
         if(split&&stage!=w.stage){
             j.remove("smithTicket");
-            p.sendSystemMessage(Component.literal("Work saved. Continue at the "+Stations.next(w.stage)+".").withColor(0xedbe7d));
+            Heritage.say(p,"Work saved. Next: the **"+Stations.next(w.stage)+"**.");
         }
         PlayerPoints.save(p);
         long now=p.level().getGameTime();
@@ -183,7 +193,7 @@ public final class Smithy {
     }
     static ItemStack product(Plan plan,int q,String maker,String alloy){
         int tool=plan.tool();
-        boolean high=plan.hardness()>=28;
+        boolean high=plan.high();
         var stack=new ItemStack(switch(tool){
             case 0->high?Items.DIAMOND_SWORD:Items.IRON_SWORD;
             case 1->high?Items.DIAMOND_PICKAXE:Items.IRON_PICKAXE;
@@ -203,6 +213,9 @@ public final class Smithy {
                 .withModifierAdded(Attributes.MOVEMENT_SPEED,new AttributeModifier(id(key+"_lining"),plan.mobility(),AttributeModifier.Operation.ADD_MULTIPLIED_BASE),slot);
             stack.set(DataComponents.ATTRIBUTE_MODIFIERS,armour);
             stack.set(DataComponents.DYED_COLOR,new DyedItemColor(plan.tint()));
+            // Plate, not leather: the iron armour's own pictures in the alloy's colour, so resource packs restyle it too.
+            stack.set(DataComponents.EQUIPPABLE,Equippable.builder(Heritage.slot(plan)).setEquipSound(SoundEvents.ARMOR_EQUIP_IRON)
+                .setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID,id("forged"))).build());
         }else{
         var hand=EquipmentSlotGroup.MAINHAND;
         var modifiers=stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,ItemAttributeModifiers.EMPTY)
@@ -219,17 +232,16 @@ public final class Smithy {
         tag.putString("maker",maker);
         tag.putString("smithPlan",plan.code());tag.putInt("quality",q);tag.putInt("runicBoost",plan.rune());
         stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
-        stack.set(DataComponents.CUSTOM_NAME,Component.literal(alloy+" "+TOOLS[tool]).withColor(plan.tint()));
+        stack.set(DataComponents.ITEM_NAME,Component.literal(alloy+" "+TOOLS[tool]).withColor(plan.tint()));
         var lore=new ArrayList<Component>();
         lore.add(Component.literal(RARITY[plan.tier()]+" • "+grade(q)+" "+q+"%").withColor(0xeec579));
         lore.add(Component.literal(plan.composition()));
         lore.add(Component.literal(plan.supportName()+": "+plan.support().label+" • "+GRIPS[plan.grip()]+" "+plan.gripName()));
         if(plan.rune()>0)lore.add(Component.literal("Runic amplification +"+plan.rune()).withColor(0x94f2ef));
         lore.add(Component.literal("Forged by "+maker));
-        lore.add(Heritage.progress(0));
-        stack.set(DataComponents.LORE,new ItemLore(lore));
-        if(plan.armour())return stack;
+        stack.set(DataComponents.LORE,new ItemLore(lore.stream().<Component>map(c->c.copy().withStyle(s->s.withItalic(false))).toList()));
         stack.set(DataComponents.ITEM_MODEL,id("forged_"+TOOLS[tool].toLowerCase(Locale.ROOT)));
+        if(plan.armour())return stack;
         stack.set(DataComponents.CUSTOM_MODEL_DATA,new CustomModelData(List.of(),List.of(),List.of(),
             List.of(plan.tint(),plan.support().color,new int[]{0x95633c,0x673f36,0x497d66}[plan.grip()])));
         return stack;

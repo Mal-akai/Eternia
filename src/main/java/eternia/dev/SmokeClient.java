@@ -313,7 +313,13 @@ public final class SmokeClient {
             case 140 -> { mc.gui.setScreen(null); op(mc, "gamemode spectator"); }
             case 141 -> { eternia.forging.SmithScreen.preview(false); log(mc, "71-smith-design"); }
             case 142 -> { eternia.forging.SmithScreen.preview(true); log(mc, "72-smith-anvil"); }
-            case 143 -> { mc.gui.setScreen(null); LOG.info("Eternia UI step done"); }
+            case 143 -> {
+                mc.gui.setScreen(null); op(mc, "time set noon"); op(mc, "weather clear"); op(mc, "tp @s 0.5 260 0.5 180 8");
+                var server = mc.getSingleplayerServer();
+                server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.forging.WorkshopTest::display));
+            }
+            case 144 -> log(mc, "73-forged-armour");
+            case 145 -> LOG.info("Eternia UI step done");
             default -> {}
         }
     }

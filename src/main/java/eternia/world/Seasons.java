@@ -270,7 +270,7 @@ public final class Seasons {
 
     static final TagKey<Block> BUILT = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("eternia", "built"));
     /** No built block (planks, bricks, glass, fences, beds, rails, crafted stone...) within three blocks. */
-    static boolean natural(ServerLevel l, BlockPos pos) {
+    public static boolean natural(ServerLevel l, BlockPos pos) {
         for (BlockPos q : BlockPos.betweenClosed(pos.offset(-3, -1, -3), pos.offset(3, 3, 3)))
             if (l.getBlockState(q).is(BUILT)) return false;
         return true;

@@ -63,8 +63,14 @@ public final class Smithing {
         int rune(){return Math.max(support==Metal.PURE?2:0,count(Metal.PURE)/2);}
         int life(int quality){
             int body=Arrays.stream(mix()).mapToInt(m->m.tough).sum();
-            return (int)Math.round((body*13+support.tough*(tool==0?9:5)+grip*22)*factor(quality));
+            int ranks=Arrays.stream(mix()).mapToInt(m->m.rank).sum();
+            // Rarer metal lasts longer, so a hand-forged Mythril or Star Metal blade outlives the one from a crafting table.
+            return (int)Math.round((body*13+support.tough*(tool==0?9:5)+grip*22)*(1+ranks*(armour()?.04:.2))*factor(quality));
         }
+        boolean high(){return hardness()>=28;}
+        /** What the item's tooltip will say: the vanilla base plus the forged bonus. */
+        double hit(int quality){return (switch(tool){case 0->high()?7:6;case 1->high()?5:4;default->9;})+damage(quality);}
+        double swing(){return (tool==0?1.6:tool==1?1.2:high()?1.0:.9)+speed();}
         double damage(int quality){return (hardness()/4.0-5)*.60+5*(factor(quality)-1);}
         double speed(){return (24-weight())*.012+grip*.055-(support.weight-5)*.012;}
         String composition(){

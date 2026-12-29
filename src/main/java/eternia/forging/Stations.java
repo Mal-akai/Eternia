@@ -49,6 +49,7 @@ public final class Stations {
     private static void station(String id,boolean machine){
         DeferredBlock<Block> block=BLOCKS.registerBlock(id,p->machine?new Machine(p):new Bench(p),
             ()->BlockBehaviour.Properties.of().strength(3.5f,6f).sound(SoundType.METAL)
+                .lightLevel(s->machine?s.getValue(RUNNING)?12:0:id.equals("alloy_crucible")||id.equals("smith_forge")?9:0)
                 .requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
         BY_ID.put(id,block);
         ITEMS_BY_ID.put(id,ITEMS.registerSimpleBlockItem(block));
@@ -67,11 +68,12 @@ public final class Stations {
         if(block instanceof Machine){
             boolean running=!state.getValue(RUNNING);
             if(running&&block==BY_ID.get("power_hammer").get()&&!p.isCreative()&&PlayerPoints.journal(p).getIntOr("smithXP",0)<10){
-                say(p,"Power hammer requires smith rank 3 (ten Standard or better projects).");return;
+                say(p,"{-Needs smith rank 3.} Forge **10** items at 60% or better first.");return;
             }
             p.level().setBlockAndUpdate(pos,state.setValue(RUNNING,running));
             if(running)p.level().scheduleTick(pos,block,20);
-            say(p,running?"Running. Place a supply dropper above and a collection barrel below.":"Stopped.");return;
+            String wrong=running?trouble(p.level(),pos,block==BY_ID.get("power_hammer").get()):"";
+            say(p,!running?"**Stopped.**":wrong.isEmpty()?"{+Running.}":"**Switched on, but waiting.** "+wrong);return;
         }
         if(block==BY_ID.get("casting_table").get()){pattern(p);return;}
         if(block==BY_ID.get("smith_forge").get()){repair(p);return;}
@@ -80,7 +82,7 @@ public final class Stations {
         Plan plan=Plan.parse(j.getStringOr("smithPlan",""));
         Work w=plan==null?null:Work.replay(plan,j.getIntOr("smithSeed",0),Math.min(5,j.getIntOr("smithXP",0)/5),j.getStringOr("smithLog",""));
         int stage=w==null?0:w.stage;
-        if(!accepts(block,stage)){say(p,"Continue at the "+next(stage)+".");return;}
+        if(!accepts(block,stage)){say(p,"{-Not this one yet.} Go to the **"+next(stage)+"**.");return;}
         Smithy.openAt(p,pos);
     }
     private static final class Bench extends Block {Bench(Properties p){super(p);}}
@@ -90,12 +92,12 @@ public final class Stations {
             Plan copy=Plan.parse(Heritage.read(held).getStringOr("pattern",""));
             if(copy!=null){
                 PlayerPoints.journal(p).putString("smithLast",copy.code());PlayerPoints.save(p);
-                say(p,"Design loaded. Open the crucible to use it.");return;
+                say(p,"{+Design loaded.} Open the **Alloy Crucible** or a **smithing table** to use it.");return;
             }
         }
         Plan plan=Heritage.plan(held);
         if(plan==null||!p.getOffhandItem().is(Items.PAPER)||p.getOffhandItem().has(DataComponents.CUSTOM_DATA)){
-            say(p,"Hold forged gear and plain paper in your offhand to copy it. Hold a pattern to learn it.");return;
+            say(p,"**To copy:** hold forged gear, with **plain paper** in your other hand. **To load:** hold a pattern.");return;
         }
         ItemStack paper=new ItemStack(Items.PAPER);
         var tag=new CompoundTag();tag.putString("pattern",plan.code());
@@ -109,26 +111,28 @@ public final class Stations {
     }
     private static void repair(ServerPlayer p){
         var held=p.getMainHandItem();Plan plan=Heritage.plan(held);
-        if(plan==null||held.getDamageValue()==0){say(p,"Hold damaged forged gear with its reinforcement metal in your offhand.");return;}
-        if(!p.getOffhandItem().is(Smithy.metal(plan.support()))){say(p,"Offhand needs a "+plan.support().label+" ingot.");return;}
+        if(plan==null){say(p,"**Hold damaged forged gear**, with 1 ingot of its "+"guard, binding or reinforcement metal in your other hand.");return;}
+        if(held.getDamageValue()==0){say(p,"{+It is not damaged.}");return;}
+        if(!p.getOffhandItem().is(Smithy.metal(plan.support()))){say(p,"{-Put 1 "+plan.support().label+" ingot in your other hand.}");return;}
         if(!p.isCreative())p.getOffhandItem().shrink(1);
         held.setDamageValue(Math.max(0,held.getDamageValue()-Math.max(1,held.getMaxDamage()/4)));
-        say(p,"Repaired. Runes and growth preserved.");
+        p.level().playSound(null,p.blockPosition(),SoundEvents.ANVIL_USE,SoundSource.BLOCKS,.5f,1.2f);
+        say(p,"{+Repaired.} "+(held.getMaxDamage()-held.getDamageValue())+" / "+held.getMaxDamage()+" durability. Enchantments and growth are kept.");
     }
     private static void salvage(ServerPlayer p,BlockPos pos){
         ItemStack held=p.getMainHandItem();Plan plan=Heritage.plan(held);
-        if(plan==null||p.isCreative()){say(p,"Hold a forged item in survival to inspect its salvage.");return;}
+        if(plan==null||p.isCreative()){say(p,"**Hold a forged item** in survival to see what it breaks down into.");return;}
         var data=Heritage.read(held);String serial=data.getStringOr("smithId","");
         var j=PlayerPoints.journal(p);long now=p.level().getGameTime();
-        boolean nth=data.getIntOr("growth",0)>=2000;
+        boolean nth=Heritage.growth(held).xp()>=2000;
         String key=serial+"@"+pos.asLong()+p.level().dimension().identifier();
         if(!p.isShiftKeyDown()||!key.equals(j.getStringOr("salvageOffer",""))||now>=j.getLongOr("salvageExpiry",0)){
             j.putString("salvageOffer",key);j.putLong("salvageExpiry",now+120);PlayerPoints.save(p);
-            say(p,"Destroy this item and all runes for "+(nth?"1 Nth Metal ingot":"1 "+plan.support().label+" ingot")+
-                "? Sneak + use again within 6 seconds to confirm.");return;
+            say(p,"{-This destroys the item and its enchantments for good.} You get **"+(nth?"1 Nth Metal ingot":"1 "+plan.support().label+" ingot")+
+                "**. To do it, **sneak and use again** within 6 seconds.");return;
         }
         j.remove("salvageOffer");PlayerPoints.save(p);
-        if(!Heritage.of(p.level()).redeem(serial)){say(p,"This item was already salvaged.");return;}
+        if(!Heritage.of(p.level()).redeem(serial)){say(p,"{-This item was already salvaged.}");return;}
         held.shrink(1);
         Rewards.give(p,new ItemStack(nth?Forging.HIIHIIROKANE.get():Smithy.metal(plan.support())));
     }
@@ -146,6 +150,23 @@ public final class Stations {
             }
             level.scheduleTick(pos,this,press?200:100);
         }
+    }
+    /** Why a machine that was just switched on will do nothing, or an empty string. */
+    private static String trouble(ServerLevel l,BlockPos pos,boolean press){
+        if(!(l.getBlockState(pos.above()).is(Blocks.DROPPER)&&l.getBlockEntity(pos.above()) instanceof Container in))return "Put a **dropper on top** and fill it.";
+        if(!l.getBlockState(pos.below()).is(Blocks.BARREL))return "Put a **barrel underneath** for what it makes.";
+        if(!press){
+            boolean ore=false;
+            for(int i=0;i<in.getContainerSize();i++){var s=in.getItem(i);ore|=s.is(Items.RAW_IRON)||s.is(Items.RAW_COPPER)||s.is(Items.RAW_GOLD);}
+            return !ore?"Put **raw iron, copper or gold** in the dropper.":in.countItem(Items.COAL)==0?"Put **coal** in the dropper.":"";
+        }
+        Plan plan=in.getItem(0).is(Items.PAPER)?Plan.parse(Heritage.read(in.getItem(0)).getStringOr("pattern","")):null;
+        if(plan==null)return "Put a **pattern** from the Casting Table in the dropper's **first slot**.";
+        if(!plan.automatable())return "{-This pattern must be forged by hand.} The hammer works iron, copper, gold and Mythril.";
+        var need=Smithy.bill(plan);
+        need.replaceAll((item,n)->n-in.countItem(item));
+        String lacking=Smithy.lacking(need);
+        return lacking.isEmpty()?"":"**"+lacking+"** in the dropper.";
     }
     /** Plan the entire transaction before touching either vanilla inventory. Never eject overflow. */
     static boolean cycle(Container input,Container output,boolean press,Heritage ledger){

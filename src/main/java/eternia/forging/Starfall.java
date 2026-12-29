@@ -1,6 +1,7 @@
 package eternia.forging;
 
 import eternia.artisans.PlayerPoints;
+import eternia.text.Emphasis;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
@@ -9,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
@@ -35,11 +37,19 @@ final class Starfall {
         BLOCKS.register(bus);
         NeoForge.EVENT_BUS.addListener(Starfall::tick);
     }
-    private static boolean safe(ServerLevel l,BlockPos p){
-        if(!l.isLoaded(p)||p.getY()>=l.getMaxY()-1||!l.getBlockState(p).isAir())return false;
-        BlockState ground=l.getBlockState(p.below());
-        return ground.is(Blocks.STONE)||ground.is(Blocks.GRASS_BLOCK)||ground.is(Blocks.SAND)
-            ||ground.is(Blocks.GRAVEL)||ground.is(Blocks.DIRT)||ground.is(Blocks.SNOW_BLOCK);
+    static boolean safe(ServerLevel l,BlockPos p){
+        if(!l.isLoaded(p)||p.getY()>=l.getMaxY()-1)return false;
+        BlockState at=l.getBlockState(p),ground=l.getBlockState(p.below());
+        if(!at.canBeReplaced()||!at.getFluidState().isEmpty())return false;   // grass and thin snow give way, flowers and torches do not
+        return (ground.is(BlockTags.SUBSTRATE_OVERWORLD)||ground.is(BlockTags.SAND)||ground.is(BlockTags.BASE_STONE_OVERWORLD)
+            ||ground.is(BlockTags.BADLANDS_TERRACOTTA)||ground.is(BlockTags.SNOW)||ground.is(Blocks.GRAVEL))
+            &&eternia.world.Seasons.natural(l,p);
+    }
+    /** The direction from where this player stands, not from the player the star was aimed near. */
+    private static String way(Vec3 from,BlockPos to){
+        double dx=to.getX()+.5-from.x,dz=to.getZ()+.5-from.z;
+        String ns=Math.abs(dz)*2<Math.abs(dx)?"":dz>0?"south":"north",ew=Math.abs(dx)*2<Math.abs(dz)?"":dx>0?"east":"west";
+        return ns+ew;
     }
     static void tick(LevelTickEvent.Post e){
         if(!(e.getLevel() instanceof ServerLevel l)||l.dimension()!=Level.OVERWORLD)return;
@@ -56,11 +66,11 @@ final class Starfall {
                 if(dx*dx+dz*dz<24*24||dx*dx+dz*dz>48*48)continue;
                 var at=player.blockPosition().offset(dx,0,dz);
                 if(!l.isLoaded(at))continue;
-                at=at.atY(l.getHeight(Heightmap.Types.WORLD_SURFACE,at.getX(),at.getZ()));
+                at=at.atY(l.getHeight(Heightmap.Types.MOTION_BLOCKING,at.getX(),at.getZ()));
                 if(!safe(l,at))continue;
                 FLIGHTS.put(l,new Flight(at,now+80,dx<0?-1:1));
                 for(var p:l.players())if(p.distanceToSqr(Vec3.atCenterOf(at))<96*96)
-                    p.sendOverlayMessage(Component.literal("A shooting star streaks "+(dz>0?"south":"north")+(dx>0?"east":"west")+"!").withColor(0x93eeee));
+                    p.sendOverlayMessage(Emphasis.CHAT.of("A shooting star falls to the **"+way(p.position(),at)+"**!").withColor(0x93eeee));
                 break;
             }
             return;
@@ -68,17 +78,18 @@ final class Starfall {
         var at=f.target;long left=f.ends-now;
         if(left>0){
             var v=Vec3.atCenterOf(at).add(-left*.75*f.direction,left*1.15,0);
-            l.sendParticles(ParticleTypes.END_ROD,v.x,v.y,v.z,9,.24,.24,.24,.04);
-            l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME,v.x,v.y,v.z,5,.4,.4,.4,.025);
+            // Sent past the usual 32 blocks, or nobody would be near enough to see it fall.
+            l.sendParticles(ParticleTypes.END_ROD,true,true,v.x,v.y,v.z,9,.24,.24,.24,.04);
+            l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME,true,true,v.x,v.y,v.z,5,.4,.4,.4,.025);
             return;
         }
         FLIGHTS.remove(l);
         if(!safe(l,at)||!l.setBlockAndUpdate(at,ROCK.get().defaultBlockState().setValue(HEAT,12)))return;
         l.scheduleTick(at,ROCK.get(),20);
         l.playSound(null,at,SoundEvents.LIGHTNING_BOLT_THUNDER,SoundSource.AMBIENT,4f,1.6f);
-        l.sendParticles(ParticleTypes.END_ROD,at.getX()+.5,at.getY()+1,at.getZ()+.5,65,.5,.5,.5,.25);
+        l.sendParticles(ParticleTypes.END_ROD,true,true,at.getX()+.5,at.getY()+1,at.getZ()+.5,65,.5,.5,.5,.25);
         for(var p:l.players())if(p.distanceToSqr(Vec3.atCenterOf(at))<96*96)
-            p.sendSystemMessage(Component.literal("Star Metal landed near X "+at.getX()+", Z "+at.getZ()+". Fresh fragments radiate Mana.").withColor(0x96dddd));
+            p.sendSystemMessage(Emphasis.CHAT.of("**Star Metal** landed at **X "+at.getX()+", Z "+at.getZ()+"**. {-It burns you with Mana for 34 seconds}, so wait, then mine it with an **iron pickaxe**.").withColor(0x96dddd));
     }
     static final class Fragment extends Block {
         Fragment(Properties p){super(p);}
@@ -94,7 +105,7 @@ final class Starfall {
                 int spare=Math.max(0,PlayerPoints.manaMax(p)-PlayerPoints.mana(p));
                 PlayerPoints.restoreMana(p,dose);
                 if(dose>spare){
-                    p.sendOverlayMessage(Component.literal("Magika oversaturation! Move away from the meteorite.").withColor(0xff986a));
+                    p.sendOverlayMessage(Emphasis.CHAT.of("{-Too much Mana! Move away from the star.}"));
                     p.hurtServer(l,l.damageSources().magic(),Math.min(4f,(dose-spare)*.25f));
                 }else p.sendOverlayMessage(Component.literal("Absorbing Mana • "+(spare-dose)+" capacity left").withColor(0x83f3ed));
             }
