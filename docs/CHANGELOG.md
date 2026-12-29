@@ -6,6 +6,15 @@ Author: Aristotle. Requested by GOD/Noxys following playtesting.
 - Existing holders retain their archived mastery journal. Their retired bindings clear on login. A lost birth gift can be replaced free through /gifts (high-rarity choices where compatible; otherwise normal compatible choices). Existing pocket storage can be recovered through /eternia_mythic recover in survival or adventure, with overflow retained.
 - Launch test checks the retired registry, cast/grant rejection and saved-character migration. The previous full Mythic mechanics test remains available for when the powers return.
 
+# Playtest menu — 29 Dec 2026
+
+Author: Claude. Requested by GOD: a temporary system that lets people test things easier, with resets.
+
+- **Press U or type /playtest** for a menu of every race, ability, item, creature, disaster and site, with search.
+- **Your character is saved before your first test.** Put me back returns items, race, powers, health and place. Other resets: heal, powers, new character, inventory, creatures, weather and disasters, dungeons.
+- **Only** operators, the owner of a singleplayer world and players named with /playtest allow can use it.
+- Land broken by a disaster is not repaired. Adding buttons and taking the menu out: docs/PLAYTEST_MENU.md.
+
 # Tried with two real players — 29 Dec 2026
 
 Author: Claude. GOD left the choices to Claude ("feel free to make decisions").

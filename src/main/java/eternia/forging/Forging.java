@@ -42,5 +42,7 @@ public final class Forging {
         ITEMS.register(bus);TABS.register(bus);
         eternia.relics.SacredRelics.register(bus);
     }
+    /** Calls a shooting star down near this player now, for the playtest menu. */
+    public static boolean star(net.minecraft.server.level.ServerPlayer p){return Starfall.launch(p.level(),p);}
     private Forging(){}
 }

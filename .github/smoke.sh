@@ -34,6 +34,7 @@ grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls:
 grep -q "Eternia smoke: undead forms OK" smoke-server.log || fail "undead forms: $(grep -o "undead forms FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: demonkind OK" smoke-server.log || fail "demonkind: $(grep -o "demonkind FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: hearts kept OK" smoke-server.log || fail "health after coming back: $(grep -o "hearts kept FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: playtest tools OK" smoke-server.log || fail "playtest menu: $(grep -o "playtest tools FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: tribes OK" smoke-server.log || fail "piglin and hoglin instincts: $(grep -o "tribes FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: common folk OK" smoke-server.log || fail "villagers: $(grep -o "common folk FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: disasters reshape the land OK" smoke-server.log || fail "disasters: $(grep -o "disasters reshape the land FAILED.*" smoke-server.log | head -1)" smoke-server.log
@@ -82,6 +83,8 @@ grep -q "Eternia smoke: appearance OK" smoke-client.log || fail "the Appearance 
 grep -q "Eternia smoke: skill tabs OK" smoke-client.log || fail "the Ability, Tao and Physical tabs ignore clicks" smoke-client.log
 grep -q "Eternia smoke: soul tree cards OK" smoke-client.log || fail "soul tree: $(grep -o "soul tree cards FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep "Eternia smoke: bestiary" smoke-client.log | grep -q ", 0 missing" || fail "bestiary: $(grep -o "Eternia smoke: bestiary.*" smoke-client.log | head -1)" smoke-client.log
+grep -q "Eternia smoke: playtest menu OK" smoke-client.log || fail "the playtest menu did not open with its key" smoke-client.log
+grep -q "Eternia smoke: playtest button OK" smoke-client.log || fail "a playtest button did nothing" smoke-client.log
 grep -q "Eternia smoke: guide tab Help OK" smoke-client.log || fail "the beginner guide's tabs ignore clicks" smoke-client.log
 grep -q "natural ground OK" smoke-client.log || fail "quakes no longer know natural ground from built blocks" smoke-client.log
 grep -q "Eternia smoke: glory shop OK" smoke-client.log || fail "glory shop: $(grep -o "glory shop FAILED.*" smoke-client.log | head -1)" smoke-client.log

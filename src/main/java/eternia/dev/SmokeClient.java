@@ -321,7 +321,14 @@ public final class SmokeClient {
                 server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.forging.WorkshopTest::display));
             }
             case 144 -> log(mc, "73-forged-armour");
-            case 145 -> LOG.info("Eternia UI step done");
+            // The playtest menu, opened with its key; then a search, and a button pressed with a real click.
+            case 145 -> { mc.gui.setScreen(null); op(mc, "gamemode creative"); }
+            case 146 -> key(mc, InputConstants.KEY_U);
+            case 147 -> { LOG.info("Eternia smoke: playtest menu {}", eternia.playtest.TestClient.show(0, "") >= 8 ? "OK" : "FAILED"); log(mc, "74-playtest-reset"); }
+            case 148 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "75-playtest-abilities"); }
+            case 149 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "76-playtest-pressed"); }
+            case 150 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "77-playtest-done"); }
+            case 151 -> LOG.info("Eternia UI step done");
             default -> {}
         }
     }

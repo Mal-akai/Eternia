@@ -203,6 +203,8 @@ public final class Packages {
     }
 
     /** A package is usable if its first skill exists. */
+    /** True for entries that are skills, not abilities. */
+    public static boolean isSkill(String id) { return SKILLS.contains(id); }
     static boolean usable(Pack p) { return !p.skills().isEmpty() && Abilities.ALL.containsKey(p.skills().get(0).cast()); }
 
     /** What this soul's own Word gives: its ability, or the catalog's packages while the Word still waits for its sheet. */
