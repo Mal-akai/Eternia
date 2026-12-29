@@ -3,14 +3,20 @@ package eternia.race;
 import eternia.artisans.PlayerPoints;
 import eternia.text.Emphasis;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.gossip.GossipType;
 import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /**
  * Soul deals: a gift that lasts until the signer dies, and then the soul is collected. Players are asked and can say no.
@@ -30,6 +36,7 @@ final class SoulDeal {
 
     static void register() {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (LivingDeathEvent e) -> { if (!e.isCanceled()) collect(e.getEntity()); });
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) settle(p); });
     }
 
     static Gift gift(ServerPlayer p) {
@@ -96,12 +103,36 @@ final class SoulDeal {
     }
     /** A Devil reads the small print: double. */
     private static int share(ServerPlayer p) { return Demon.kind(p) == DemonKind.DEVIL ? 2 : 1; }
-    private static void pay(net.minecraft.server.MinecraftServer server, String holder, int essence, String who) {
-        for (var p : server.getPlayerList().getPlayers()) if (p.getStringUUID().equals(holder) && Demon.is(p)) {
-            essence *= share(p);
-            Demon.feed(p, essence);
-            PlayerPoints.restoreMana(p, PlayerPoints.manaMax(p));
-            p.sendSystemMessage(Emphasis.CHAT.of("You collect the soul of **" + who + "**: {+" + essence + " essence and full Mana}."));
+    private static void pay(MinecraftServer server, String holder, int essence, String who) {
+        if (holder.isEmpty()) return;
+        for (var p : server.getPlayerList().getPlayers()) if (p.getStringUUID().equals(holder)) {
+            if (Demon.is(p)) paid(p, essence, "the soul of **" + who + "**");
+            return;
         }
+        Owed.of(server).add(holder, essence);   // away: it waits for them
+    }
+    private static void paid(ServerPlayer p, int essence, String what) {
+        essence *= share(p);
+        Demon.feed(p, essence);
+        PlayerPoints.restoreMana(p, PlayerPoints.manaMax(p));
+        p.sendSystemMessage(Emphasis.CHAT.of("You collect " + what + ": {+" + essence + " essence and full Mana}."));
+    }
+    /** Whoever signed and died while the demon was away. */
+    static void settle(ServerPlayer p) {
+        if (!Demon.is(p)) return;
+        int essence = Owed.of(p.level().getServer()).take(p.getStringUUID());
+        if (essence > 0) paid(p, essence, "the **souls** that came due while you were away");
+    }
+
+    /** Essence that waits for demons who are not here, by player id. */
+    static final class Owed extends SavedData {
+        private static final SavedDataType<Owed> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath("eternia", "souls_owed"), Owed::new,
+            CompoundTag.CODEC.xmap(Owed::new, o -> o.debts.copy()), null);
+        private final CompoundTag debts;
+        private Owed() { this(new CompoundTag()); }
+        private Owed(CompoundTag debts) { this.debts = debts.copy(); }
+        static Owed of(MinecraftServer server) { return server.overworld().getDataStorage().computeIfAbsent(TYPE); }
+        void add(String holder, int essence) { debts.putInt(holder, (int) Math.min(1_000_000L, debts.getIntOr(holder, 0) + (long) essence)); setDirty(); }
+        int take(String holder) { int n = debts.getIntOr(holder, 0); if (n > 0) { debts.remove(holder); setDirty(); } return n; }
     }
 }

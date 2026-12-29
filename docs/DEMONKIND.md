@@ -22,7 +22,7 @@ Each tier above the first also adds one heart. Tier, essence and birth survive d
 - **Possession** needs ghost form. Creatures roll; players are asked in chat and can end it with `/eterniasoul expel`. A worn creature takes the blows and strikes with its own strength.
 - **Command** works on `eternia:lesser_demons` (blazes, ghasts, vexes, magma cubes) and on demon players of a lower tier. Only Adjudicators get a roll.
 - **Spirit world** (`eternia:spirit_world`): the same land without the living. Free for Barons both ways; players sneaking beside them come along and are put back after 5 minutes.
-- **Soul deal:** a gift until death (3 hearts, 2 damage or 15% speed). When the signer dies, the demon collects all their Tao and 500 essence.
+- **Soul deal:** a gift until death (3 hearts, 2 damage or 15% speed). When the signer dies, the demon collects all their Tao and 500 essence, or finds the essence waiting at the next login.
 - **Judgement** needs a target below half health. Heaven heals the demon's side; hell (sneaking) gives Mana and double essence. Judged creatures leave no body to rise.
 
 ## Births

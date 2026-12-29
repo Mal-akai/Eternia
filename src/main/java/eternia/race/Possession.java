@@ -127,7 +127,8 @@ public final class Possession {
         var h = HOSTS.get(p);
         if (h == null) return;
         var body = h.body;
-        if (!body.isAlive() || body.isRemoved()) {
+        if (body.isRemoved() && !body.isDeadOrDying()) { leave(p, "Your body is gone."); return; }   // it left the game; nobody died
+        if (!body.isAlive()) {
             leave(p, "{-Your body died under you.}");
             p.hurtServer((ServerLevel) p.level(), p.damageSources().magic(), TORN);
             return;

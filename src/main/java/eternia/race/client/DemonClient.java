@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -33,7 +34,8 @@ public final class DemonClient {
         e.registerAvatarEntityModifier(new AvatarRenderStateModifier() {
             @Override public <T extends Avatar & net.minecraft.client.entity.ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
                 var look = avatar.getExistingDataOrNull(DemonLook.TYPE);
-                if (look != null && look.host() >= 0) state.setRenderData(INSIDE, true);
+                // Inside a creature, or inside another player: only the body shows, and no weapon floats above it.
+                if (look != null && look.host() >= 0 || avatar.getVehicle() instanceof Player) state.setRenderData(INSIDE, true);
             }
         });
     }

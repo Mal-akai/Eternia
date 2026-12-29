@@ -148,6 +148,7 @@ final class LawTest {
         check("your wolf shares", () -> { var w = mob(EntityTypes.WOLF, 2, 2); w.tame(p); w.setHealth(1); float all = p.getHealth() + 1; cast(id, 2); return about(Even.part(p), Even.part(w)) && about(p.getHealth() + w.getHealth(), all); });
         check("a trade swaps shares, never for the worse", () -> { var v = foe(0, 3); boolean bad = refused(id, 3); p.setHealth(p.getMaxHealth() / 4); cast(id, 3); return bad && about(Even.part(p), 1) && about(Even.part(v), 0.25); });
         check("what one feels, the others half feel, once", () -> { var a = foe(0, 3); var b = foe(3, 3); var c = foe(-3, 3); cast(id, 4); float first = hit(p, a, 8); return about(lost(a), first) && about(lost(b), first / 2) && about(lost(c), first / 2); });
+        check("one huge blow shares no more health than its victim had", () -> { var a = foe(0, 3); var weak = mob(EntityTypes.HUSK, 3, 3); float half = weak.getMaxHealth() / 2; cast(id, 4); hit(p, weak, 5000); return !weak.isAlive() && a.isAlive() && lost(a) > 0 && lost(a) <= half * 1.5f; });
         check("everyone even, the total unchanged, nobody dead", () -> {
             var a = foe(0, 3); var b = mob(EntityTypes.COW, 3, 3); b.setHealth(1); p.setHealth(2); float all = a.getHealth() + b.getHealth() + p.getHealth(); cast(id, 5);
             return about(Even.part(a), Even.part(p)) && about(Even.part(b), Even.part(p)) && about(a.getHealth() + b.getHealth() + p.getHealth(), all); });
