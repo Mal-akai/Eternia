@@ -84,14 +84,18 @@ final class Laws {
 
     /**
      * Someone who chose one of these paths before it had skills of its own: the old skills leave their keys and the new
-     * ones take their place, once.
+     * ones take their place, once. What they had stays in the journal (lawsOldGift, lawsOldKeys), so this can be undone.
      */
     static void welcome(ServerPlayer p) {
         var pack = Packages.owned(p); var j = PlayerPoints.journal(p);
         if (pack == null || !pack.id().startsWith("path_") || !Uniques.is(pack.skills().getFirst().cast()) || j.getStringOr("lawsKept", "").equals(pack.id())) return;
         j.putString("lawsKept", pack.id());
         boolean old = !Uniques.is(j.getStringOr("gift", ""));
-        if (old) j.putString("gift", pack.skills().getFirst().cast());
+        if (old) {
+            j.putString("lawsOldGift", j.getStringOr("gift", ""));
+            j.putString("lawsOldKeys", String.join(",", p.getData(Progress.SLOTTED)));   // empty keys stay empty entries
+            j.putString("gift", pack.skills().getFirst().cast());
+        }
         PlayerPoints.save(p);
         if (!old) return;
         var mine = Progress.owned(p);

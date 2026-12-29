@@ -42,7 +42,8 @@ final class LawTest {
         check("someone who had the old path gets the new skills on their keys, once", () -> {
             be(Encore.ID, 40); var j = PlayerPoints.journal(p); j.putString("gift", "ability_echo_second_impact_returning_pulse"); j.remove("lawsKept");
             p.setData(Progress.SLOTTED, new java.util.ArrayList<>(List.of("ability_echo_second_impact_echo_tap"))); Laws.welcome(p);
-            boolean moved = p.getData(Progress.SLOTTED).contains(Encore.ID + "_1") && !p.getData(Progress.SLOTTED).contains("ability_echo_second_impact_echo_tap") && !Progress.owned(p).contains("ability_echo_second_impact_returning_pulse");
+            boolean kept = j.getStringOr("lawsOldGift", "").equals("ability_echo_second_impact_returning_pulse") && j.getStringOr("lawsOldKeys", "").equals("ability_echo_second_impact_echo_tap") && Packages.mastery(p) == 40;
+            boolean moved = kept && p.getData(Progress.SLOTTED).contains(Encore.ID + "_1") && !p.getData(Progress.SLOTTED).contains("ability_echo_second_impact_echo_tap") && !Progress.owned(p).contains("ability_echo_second_impact_returning_pulse");
             p.setData(Progress.SLOTTED, new java.util.ArrayList<>()); Laws.welcome(p); return moved && !p.getData(Progress.SLOTTED).contains(Encore.ID + "_1"); });
         borrow(); encore(); simon(); snip(); no(); even(); sea(); lights();
     }
