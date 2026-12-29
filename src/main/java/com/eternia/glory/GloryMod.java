@@ -30,7 +30,10 @@ public final class GloryMod {
       () -> CreativeModeTab.builder()
          .title(Component.translatable("itemGroup.eternia_glory"))
          .icon(() -> new ItemStack((ItemLike)GOD_COIN.get()))
-         .displayItems((parameters, output) -> output.accept((ItemLike)GOD_COIN.get()))
+         .displayItems((parameters, output) -> {
+             for (var coin : eternia.economy.Money.Coin.values()) output.accept(eternia.economy.Money.item(coin));
+             output.accept((ItemLike)GOD_COIN.get());
+         })
          .build()
    );
 

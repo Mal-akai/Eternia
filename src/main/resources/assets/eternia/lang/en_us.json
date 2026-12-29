@@ -414,5 +414,10 @@
   "item.eternia.minikin_dragon": "Pocket Dragon",
   "item.eternia.minikin_baron": "Lil' Baron",
   "item.eternia.minikin_halo": "Halo",
-  "item.eternia.minikin_one": "The Tiny One"
+  "item.eternia.minikin_one": "The Tiny One",
+  "item.eternia.vesper_draught": "Gribble's Mystery Potion",
+  "item.eternia.copper_currency_coin": "Copper Coin",
+  "item.eternia.silver_currency_coin": "Silver Coin",
+  "item.eternia.gold_currency_coin": "Gold Coin",
+  "item.eternia.platinum_currency_coin": "Platinum Coin"
 }

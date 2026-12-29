@@ -109,6 +109,15 @@ public final class Creation {
     /** True while this player still has to make their wishes (only when Systemus is active). */
     public static boolean pending(ServerPlayer p) { return PlayerPoints.systemus(p) && !PlayerPoints.journal(p).getBooleanOr("created", false); }
 
+    /** Begin a fresh incarnation at world spawn rather than returning to the old character's death site. */
+    public static void rebirth(ServerPlayer p) {
+        var id=p.getUUID(); OPEN.remove(id); READY.remove(id); TICKETS.remove(id);
+        WhiteRoom.VISITORS.remove(id); WhiteRoom.resetVisit(p);
+        var world=p.level().getServer().overworld();var spawn=world.getRespawnData().pos();
+        p.teleportTo(world,spawn.getX()+.5,spawn.getY()+1,spawn.getZ()+.5,Set.of(),0,0,false);
+        tick(p);
+    }
+
     /**
      * Once a second: an uncreated soul is sent to the walkable White Room (the wishes open when it walks to the
      * figure). If the room cannot be reached, the wishes open once, in place. A made soul left in the room is sent back.

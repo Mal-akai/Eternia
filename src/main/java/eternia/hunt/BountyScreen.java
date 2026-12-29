@@ -11,7 +11,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 /** The bounty board's page: one notice per slot with its goal, progress, reward and button. */
 final class BountyScreen extends Screen {
     private static final int INK = 0xff3a2a1c, FADED = 0xff7a6448, PAPER = 0xffe6d6ac, WOOD = 0xff4e3420, EDGE = 0xff2a1a0e, GOLD = 0xffeac27c;
-    private static final int ROW = 42, HEAD = 24, BUTTON_W = 58, BUTTON_H = 14;
+    private static final int ROW = 48, HEAD = 24, BUTTON_W = 58, BUTTON_H = 14;
     private BountySync data;
     private long received = System.currentTimeMillis();
 
@@ -61,6 +61,7 @@ final class BountyScreen extends Screen {
         g.text(font, font.plainSubstrByWidth(r.name(), room), tx, y + 4, INK, false);
         var lines = font.split(Component.literal(r.task()), room);
         for (int i = 0; i < Math.min(2, lines.size()); i++) g.text(font, lines.get(i), tx, y + 15 + i * 10, FADED, false);
+        g.text(font,"+"+eternia.economy.Money.format(eternia.economy.Money.bountyValue(r.reward())),tx,y+35,INK,false);
         String right = paid ? "Paid" : r.state() == Bounties.ACTIVE ? r.have() + "/" + r.need() : tier.title();
         g.text(font, right, bx + (BUTTON_W - font.width(right)) / 2, y + 6, paid ? FADED : INK, false);
         int kind = kind(r);

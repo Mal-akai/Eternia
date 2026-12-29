@@ -24,11 +24,14 @@ public final class GloryCommands {
    }
 
    public static void register(RegisterCommandsEvent event) {
-      event.getDispatcher().register(tree());
+      event.getDispatcher().register(tree("glory"));
    }
 
-   private static LiteralArgumentBuilder<CommandSourceStack> tree() {
-      LiteralArgumentBuilder<CommandSourceStack> root = (LiteralArgumentBuilder<CommandSourceStack>)Commands.literal("glory")
+   /** All legacy divine commands are also available beneath /currency divine. */
+   public static LiteralArgumentBuilder<CommandSourceStack> divineTree() { return tree("divine"); }
+
+   private static LiteralArgumentBuilder<CommandSourceStack> tree(String name) {
+      LiteralArgumentBuilder<CommandSourceStack> root = (LiteralArgumentBuilder<CommandSourceStack>)Commands.literal(name)
          .executes(c -> balance((CommandSourceStack)c.getSource()));
       root.then(Commands.literal("shop").executes(c -> {
          ServerPlayer p = sender((CommandSourceStack)c.getSource());

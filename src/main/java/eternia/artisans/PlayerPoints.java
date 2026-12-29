@@ -187,6 +187,41 @@ public final class PlayerPoints {
         return Meditation.get(p).save(new CompoundTag(), null).copy().getCompoundOrEmpty("players").getCompoundOrEmpty(p.getStringUUID());
     }
 
+    /**
+     * RP death is different from an ordinary Minecraft death: no loot drops, no keepInventory bypass,
+     * no old starter kit, and no retained soul journal. Shared world and account permissions stay intact.
+     */
+    public static void reincarnate(ServerPlayer p) {
+        var next = AdminCore.resetData(d(p), true, Meditation.clock(p));
+        eternia.unique.Uniques.leave(p);
+        p.closeContainer();
+        p.stopUsingItem();
+        Meditation.cancel(p); Artisans.sessions.remove(p.getUUID()); Cultivation.positions.remove(p);
+        p.getInventory().clearContent();
+        p.getEnderChestInventory().clearContent();
+        p.experienceLevel=0; p.experienceProgress=0; p.totalExperience=0;
+        var currency=com.eternia.glory.GloryLedger.get(p.level().getServer());
+        currency.set(p.getUUID(),0);
+        currency.setOrdinary(p.getUUID(),0);
+        p.removeData(eternia.progress.Progress.SLOTTED);
+        p.removeData(eternia.power.Power.VITALS); p.removeData(eternia.power.Power.RESISTANCES);
+        p.removeData(eternia.evolution.Evolution.PAST);
+        eternia.guide.Guide.forget(p); eternia.hunt.Bounties.forget(p);
+        // Forget character-local Eternia flags, not other mods' data, operator tags or server permissions.
+        var persistent=p.getPersistentData();
+        for(String k:java.util.List.copyOf(persistent.keySet())) if(k.startsWith("eternia_"))persistent.remove(k);
+        var kept=persistent.getCompoundOrEmpty(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
+        for(String k:java.util.List.copyOf(kept.keySet())) if(k.startsWith("eternia_"))kept.remove(k);
+        p.removeAllEffects(); p.setAbsorptionAmount(0); p.clearFire();
+        p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);p.fallDistance=0;
+        p.getFoodData().setFoodLevel(20);p.getFoodData().setSaturation(5);
+        p.setRespawnPosition(null,false);
+        Meditation.replaceJournal(p,next);
+        body(p); fill(p); Resistance.sync(p); eternia.progress.Progress.sync(p);
+        p.setHealth(p.getMaxHealth());
+        eternia.creation.Creation.rebirth(p);
+    }
+
     /** Writes down how many free ranks this soul already has. Call before its background changes. */
     public static void settleGranted(ServerPlayer p) { d(p).putInt("grantedRanks", Cultivation.granted(d(p))); }
 

@@ -134,7 +134,7 @@ public final class Guide {
     /** For the launch test: how many ways a step is watched, how many steps are, and a fresh start. */
     static int watched(String id) { return (CHECKS.containsKey(id) ? 1 : 0) + (MARKED.contains(id) ? 1 : 0); }
     static int watched() { return CHECKS.size() + MARKED.size(); }
-    static void forget(ServerPlayer p) { p.removeData(DATA); }
+    public static void forget(ServerPlayer p) { p.removeData(DATA); }
     /** The first step not done yet, or null at the end of the guide. */
     public static Quest next(Set<String> done) { return Quest.ALL.stream().filter(q -> !done.contains(q.id())).findFirst().orElse(null); }
 
