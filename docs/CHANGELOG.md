@@ -6,6 +6,19 @@ Author: Aristotle. Requested by GOD/Noxys following playtesting.
 - Existing holders retain their archived mastery journal. Their retired bindings clear on login. A lost birth gift can be replaced free through /gifts (high-rarity choices where compatible; otherwise normal compatible choices). Existing pocket storage can be recovered through /eternia_mythic recover in survival or adventure, with overflow retained.
 - Launch test checks the retired registry, cast/grant rejection and saved-character migration. The previous full Mythic mechanics test remains available for when the powers return.
 
+# Sword fights between players: breaking guards, ripostes, plunges and duels
+
+Author: Claude. Asked for by GOD/Noxys (29 Dec 2026). Full rules: `docs/COMBAT_MECHANICS.md`.
+
+- **Guards break.** A sword used to stop every frontal blow for ever. Its guard is now a small bar that blows wear down; axes and falling blows do it twice as fast.
+- **A parry opens a riposte.** The attacker reels for a moment and your next blow is half as strong again. Haste II stays. Hammering right-click no longer parries.
+- **Parried shots fly back** at whoever fired them.
+- **Plunge:** hold C while falling onto a foe. It goes through a guard.
+- **`/duel NAME`:** a friendly fight. Nobody dies or loses items.
+- **Everyone sees it:** new poses for reeling and plunging, with sparks, sounds and a short message.
+- **Tested** with two real clients on a dedicated server, and in the launch test with two stand-in players.
+- **PROVISIONAL:** every number, and that monsters follow the same rules as players.
+
 # Harder forging, stronger weapons, metals with powers — 29 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys: forging "feels really easy" and "the strength of the weapons is quite weak". The metals follow GOD/Noxys's notes. The numbers are Claude's and provisional.

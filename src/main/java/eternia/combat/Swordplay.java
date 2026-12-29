@@ -31,6 +31,9 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -47,6 +50,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -76,8 +80,11 @@ public final class Swordplay {
     static final double WALL_DRAG = .7;
     /** Moving with the blade planted costs one durability per this many ticks. */
     static final int WEAR_TICKS = 10;
+    /** A plunge needs this much of a fall; each block of it, up to a limit, adds to the damage. */
+    static final double PLUNGE_FALL = 3, PLUNGE_MOST = 12, PLUNGE_GAIN = .08;
+    static final int PLUNGE_WAIT = 60;
 
-    public enum Stance { NONE, GROUND, WALL }
+    public enum Stance { NONE, GROUND, WALL, PLUNGE, REEL }
 
     private static Identifier id(String path) { return Identifier.fromNamespaceAndPath("eternia", path); }
 
@@ -91,29 +98,14 @@ public final class Swordplay {
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "eternia");
     /** Seen by everyone near the player, for the pose. Not saved. */
     private static final Supplier<AttachmentType<Stance>> STANCE = ATTACHMENTS.register("sword_stance",
-        () -> AttachmentType.builder(() -> Stance.NONE).sync(ByteBufCodecs.idMapper(i -> Stance.values()[Math.floorMod(i, 3)], Stance::ordinal)).build());
+        () -> AttachmentType.builder(() -> Stance.NONE).sync(ByteBufCodecs.idMapper(i -> Stance.values()[Math.floorMod(i, Stance.values().length)], Stance::ordinal)).build());
 
     /** Players holding the stab key, and how long the blade has been dragging. */
     private static final Map<ServerPlayer, Integer> HELD = new WeakHashMap<>();
 
-    private static final Map<ServerPlayer,Integer> PARRY = new WeakHashMap<>();
-    private static final Map<ServerPlayer,Integer> RECOVER = new WeakHashMap<>();
     public static void register(IEventBus bus) {
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Start e) -> {
-            var guard = e.getItem().get(DataComponents.BLOCKS_ATTACKS);
-            // The six ticks start once the guard is really up: an ordinary shield takes five ticks to rise.
-            if (e.getEntity() instanceof ServerPlayer p && guard != null) PARRY.put(p, p.tickCount + guard.blockDelayTicks() + 5);
-        });
-        // Reward an actual frontal block once per raise. Never negate hits that missed the guard.
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent e) -> {
-            if (!(e.getEntity() instanceof ServerPlayer p) || !e.getBlocked() || e.getBlockedDamage() <= 0) return;
-            Integer end = PARRY.remove(p);
-            if (end == null || end < p.tickCount || RECOVER.getOrDefault(p,0) > p.tickCount) return;
-            RECOVER.put(p,p.tickCount + 30);
-            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.HASTE,40,1));
-            p.level().playSound(null,p.blockPosition(),SoundEvents.TRIDENT_HIT_GROUND,SoundSource.PLAYERS,.8f,1.65f);
-            p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Parry • Haste II").withColor(0xffeac27c));
-        });
+        Guard.register(ATTACHMENTS);
+        Duel.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Swordplay::components);
         bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToServer(Stab.TYPE, Stab.CODEC, (m, c) -> {
@@ -121,6 +113,9 @@ public final class Swordplay {
         }));
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Swordplay::use);
         NeoForge.EVENT_BUS.addListener(Swordplay::tick);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (LivingIncomingDamageEvent e) -> {
+            if (plunging > 0 && e.getSource().getDirectEntity() instanceof ServerPlayer) { e.setAmount(Math.max(e.getAmount(), plunging)); plunging = 0; }
+        });
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) SwordplayClient.install(bus);
     }
 
@@ -156,6 +151,7 @@ public final class Swordplay {
     private static void use(PlayerInteractEvent.RightClickItem e) {
         var p = e.getEntity(); var stack = e.getItemStack();
         if (!stack.has(DataComponents.BLOCKS_ATTACKS) || !cutsLikeASword(stack.get(DataComponents.TOOL))) return;
+        if (e.getHand() == InteractionHand.MAIN_HAND && Guard.broken(p)) { e.setCanceled(true); e.setCancellationResult(InteractionResult.FAIL); return; }
         if (stack.getItem() instanceof SwordPower s ? s.powerOnUse(p) : OWN_USE.get(stack.getItem().getClass())) return;
         var off = p.getOffhandItem();
         boolean idle = off.isEmpty() || off.is(ItemTags.SWORDS) || off.has(DataComponents.DEATH_PROTECTION);
@@ -190,13 +186,14 @@ public final class Swordplay {
         if (!able(p)) return Stance.NONE;
         if (p.onGround()) return Stance.GROUND;
         if (vy < 0 && wall(p) != null) return Stance.WALL;
-        return solid(p, p.getBoundingBox().expandTowards(0, -GROUND_REACH, 0)) ? Stance.GROUND : Stance.NONE;
+        if (solid(p, p.getBoundingBox().expandTowards(0, -GROUND_REACH, 0))) return Stance.GROUND;
+        return vy < 0 && p.fallDistance >= PLUNGE_FALL ? Stance.PLUNGE : Stance.NONE;
     }
 
     /** One tick of drag. */
     static Vec3 drag(Stance s, boolean onGround, Vec3 v) {
         return switch (s) {
-            case NONE -> v;
+            case NONE, PLUNGE, REEL -> v;
             case WALL -> new Vec3(v.x, v.y < 0 ? v.y * WALL_DRAG : v.y, v.z);
             case GROUND -> { double k = onGround ? GROUND_DRAG : THROWN_DRAG; yield new Vec3(v.x * k, v.y > 0 ? v.y * LIFT_DRAG : v.y, v.z * k); }
         };
@@ -212,8 +209,13 @@ public final class Swordplay {
         Stance now = dragged == null ? Stance.NONE : find(p, v.y), before = stance(p);
         // A late movement packet reads as standing still in mid-air: keep hanging on the wall, and forgive nothing for it.
         if (before == Stance.WALL && dragged != null && v.y == 0 && find(p, -1) == Stance.WALL) return;
-        if (now != before) p.setData(STANCE, now);
-        if (now == Stance.NONE) return;
+        if (dragged != null && p.fallDistance >= PLUNGE_FALL && v.y < 0 && now != Stance.WALL && able(p) && plunge(p, v.y)) return;
+        if (Guard.reeling(p)) now = Stance.REEL;
+        if (now != before) {
+            p.setData(STANCE, now);
+            if (now == Stance.GROUND || now == Stance.WALL) Guard.did(p, now == Stance.WALL ? "wall" : "ground");
+        }
+        if (now != Stance.GROUND && now != Stance.WALL) return;
         double speed = now == Stance.WALL ? -v.y : v.horizontalDistance();
         if (now == Stance.WALL) p.fallDistance = Math.min(p.fallDistance, fallFor(speed));
         boolean entered = now != before, moving = speed > .06;
@@ -221,6 +223,32 @@ public final class Swordplay {
         HELD.put(p, ++dragged);
         if (entered || dragged % 2 == 0) sparks(p, now, entered);
         if (dragged % WEAR_TICKS == 0) p.getMainHandItem().hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
+    }
+
+    private static final Map<ServerPlayer, Integer> PLUNGED = new WeakHashMap<>();
+    /** The damage a plunge swells to, while its blow is being struck. */
+    private static float plunging;
+
+    /** Lands blade first on a foe below: a heavy blow that goes through a guard and takes half the fall with it. */
+    static boolean plunge(ServerPlayer p, double vy) {
+        if (PLUNGED.getOrDefault(p, 0) > p.tickCount) return false;
+        LivingEntity foe = null;
+        for (var x : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(.5, 0, .5).expandTowards(0, Math.min(vy, -.4) - .4, 0)))
+            if (x != p && x.isAlive() && !x.isSpectator() && x.isAttackable() && !p.isAlliedTo(x) && !(x instanceof Player o && !p.canHarmPlayer(o))
+                && !(x instanceof OwnableEntity pet && pet.getOwner() == p) && (foe == null || x.distanceToSqr(p) < foe.distanceToSqr(p))) foe = x;
+        if (foe == null) return false;
+        PLUNGED.put(p, p.tickCount + PLUNGE_WAIT);
+        float k = (float) (1 + PLUNGE_GAIN * Math.min(p.fallDistance, PLUNGE_MOST));
+        if (!Guard.smash(foe, p)) {
+            plunging = (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE) * k;
+            try { p.attack(foe); } finally { plunging = 0; }
+        }
+        p.fallDistance *= .5;
+        p.setDeltaMovement(p.getLookAngle().multiply(-.25, 0, -.25).add(0, .35, 0)); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));
+        Guard.sound(foe, SoundEvents.TRIDENT_HIT_GROUND, 1, .6f); Guard.sound(foe, SoundEvents.PLAYER_ATTACK_CRIT, 1, .6f);
+        p.level().sendParticles(ParticleTypes.CRIT, foe.getX(), foe.getY(1), foe.getZ(), 24, .3, .2, .3, .3);
+        Guard.did(p, "plunge");
+        return true;
     }
 
     private static void sparks(ServerPlayer p, Stance s, boolean entered) {
@@ -265,6 +293,7 @@ public final class Swordplay {
         for (String s : new String[]{"eternia_relics:kusanagi", "eternia:magisteel_sword"}) swords.add(BuiltInRegistries.ITEM.getValue(Identifier.parse(s)));
         for (Item item : swords) {
             var stack = new ItemStack(item);
+            Guard.forget(p);
             p.setItemInHand(InteractionHand.MAIN_HAND, stack); p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
             foe.setPos(p.position().add(ahead)); arrow.setPos(foe.position()); trident.setPos(foe.position());
             float lowered = hit(p, l, p.damageSources().arrow(arrow, foe));
@@ -311,6 +340,7 @@ public final class Swordplay {
         if (open != Stance.NONE || wall != Stance.WALL || side != Direction.NORTH || rising != Stance.NONE || ground != Stance.GROUND || stick != Stance.NONE)
             bad.add("stances: open " + open + ", wall " + wall + " " + side + ", rising " + rising + ", floor " + ground + ", stick " + stick);
         journal.putBoolean("created", created);
+        Guard.forget(p);
         p.setItemInHand(InteractionHand.MAIN_HAND, main); p.setItemInHand(InteractionHand.OFF_HAND, off);
         p.teleportTo(home.x, home.y, home.z); p.fallDistance = 0;
         p.setGameMode(mode); p.removeAllEffects(); p.setHealth(p.getMaxHealth());

@@ -61,6 +61,7 @@ public final class Smoke {
         // Well away from spawn, where the client half builds its own set.
         LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(e.getServer().overworld(), new net.minecraft.core.BlockPos(-3000, 64, -3000)));
         LOG.info("Eternia smoke: {}", eternia.world.DisasterTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.combat.GuardTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: summoned rig_test at spawn");
     }
 
