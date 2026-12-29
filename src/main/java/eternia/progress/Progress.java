@@ -198,6 +198,9 @@ public final class Progress {
         apply(p);
     }
 
+    /** Every skill is ready again at once. */
+    public static void recharged(ServerPlayer p) { COOLDOWNS.remove(p.getUUID()); sync(p); }
+
     /** Test hook for the launch test (same rules as a player click). */
     public static void smokeBuy(ServerPlayer p, String id) { buy(p, id); sync(p); }
     /** Test only: puts an ability on the first key and presses it, through the same rules as a real key press. */

@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"eternia:block/mana_pump"},"facing=east":{"model":"eternia:block/mana_pump","y":90},"facing=south":{"model":"eternia:block/mana_pump","y":180},"facing=west":{"model":"eternia:block/mana_pump","y":270},"facing=up":{"model":"eternia:block/mana_pump","x":270},"facing=down":{"model":"eternia:block/mana_pump","x":90}}}

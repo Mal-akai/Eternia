@@ -33,12 +33,15 @@ public final class Smoke {
     /** For working on demonkind: {@code DEMON_ONLY=1 ./gradlew runServer -Psmoke} runs only its test and stops, in about 20 seconds. */
     private static final boolean DEMONS = System.getenv("DEMON_ONLY") != null;
 
+    /** The same for the playtest menu: {@code PLAYTEST_ONLY=1 ./gradlew runServer -Psmoke}. */
+    private static final boolean PLAYTEST = System.getenv("PLAYTEST_ONLY") != null;
+
     private static void started(ServerStartedEvent e) {
         // Eternia's custom dimensions make vanilla flag the world as "experimental" and ask once before opening
         // it in singleplayer. Pre-confirm so the automated client can open the test world without a click.
         if (e.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
         if (Boolean.getBoolean("eternia.demonlook")) return;
-        if (DEMONS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
+        if (DEMONS || PLAYTEST) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
         LOG.info("Eternia smoke: {}", eternia.rewards.LootTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.dailyTest(e.getServer().overworld()));
         run(e.getServer(), "forceload add ~ ~");
@@ -51,6 +54,7 @@ public final class Smoke {
         LOG.info("Eternia smoke: {}", eternia.fun.FunTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.guide.GuideTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.forging.WorkshopTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.science.ScienceTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.dragonkind.BodyTest.test(e.getServer().overworld()));
         run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16");   // the lair test below needs these chunks awake
         LOG.info("Eternia smoke: {}", eternia.mythical.MythicalTest.test(e.getServer().overworld()));
@@ -62,6 +66,7 @@ public final class Smoke {
         // Well away from spawn, where the client half builds its own set.
         LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(e.getServer().overworld(), new net.minecraft.core.BlockPos(-3000, 64, -3000)));
         LOG.info("Eternia smoke: {}", eternia.world.DisasterTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.combat.GuardTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: summoned rig_test at spawn");
     }
 
@@ -245,6 +250,8 @@ public final class Smoke {
     private static void tick(ServerTickEvent.Post e) {
         if (!demonsTested && e.getServer().isDedicatedServer() && eternia.dragonkind.LairTest.ready(e.getServer().overworld())) {
             demonsTested = true;
+            LOG.info("Eternia smoke: {}", eternia.playtest.PlaytestTest.test(e.getServer().overworld()));
+            if (PLAYTEST) { LOG.info("Eternia smoke: {}", eternia.playtest.PlaytestTest.sweep(e.getServer().overworld())); e.getServer().halt(false); return; }
             LOG.info("Eternia smoke: {}", eternia.race.DemonTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.power.KeptHealth.test(e.getServer().overworld()));
             if (DEMONS) e.getServer().halt(false);

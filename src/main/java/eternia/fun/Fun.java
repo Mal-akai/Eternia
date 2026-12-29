@@ -123,6 +123,11 @@ public final class Fun {
         NeoForge.EVENT_BUS.addListener(BoingPatch::newChunk);
         NeoForge.EVENT_BUS.addListener(BoingShroom::land);
         NeoForge.EVENT_BUS.addListener(Fun::commands);
+        eternia.playtest.TestMenu.add("World", "Balloon present", "Floats down in front of you.", "fun call present", eternia.playtest.TestMenu.CLOSE);
+        eternia.playtest.TestMenu.add("World", "First present", "The one with a Gobbler in it.", "fun call first_present", eternia.playtest.TestMenu.CLOSE);
+        eternia.playtest.TestMenu.add("World", "Goldie", "The golden pig. Hit her 8 times.", "fun call goldie", eternia.playtest.TestMenu.CLOSE);
+        eternia.playtest.TestMenu.add("World", "Boing shrooms", "A patch 10 blocks ahead.", "fun call shrooms", eternia.playtest.TestMenu.CLOSE);
+        eternia.playtest.TestMenu.add("Me", "Start the coach over", "All key tips show again.", "fun tips on", eternia.playtest.TestMenu.CLOSE);
         Streak.register();
         Coach.register();
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) FunClient.install(bus);

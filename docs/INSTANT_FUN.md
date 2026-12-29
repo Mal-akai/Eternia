@@ -40,16 +40,16 @@ Beat the next monster within **8 seconds** and the screen shouts: DOUBLE, TRIPLE
 
 ## The coach
 
-Shows **one key and one short line at the moment it helps**: block, parry, dig in, slide down a wall, use your power, eat, open a satchel, read a scroll, break a Fate Cache, open a dungeon and more.
+Shows **one key and one short line at the moment it helps**: block, parry, plunge, dig in, slide down a wall, use your power, eat, open a satchel, read a scroll, break a Fate Cache, open a dungeon and more.
 
 - It draws the player's own key, or a mouse with the right button lit.
 - A tip is gone for good once the player **does it**, or after **3 showings**. At most one tip every 15 seconds.
 - `/fun tips off` and `/fun tips on`.
 
-**To teach something new,** add a line to `Coach.TIPS` and call `Coach.did(player, "id")` where the game sees the player do it.
+**To teach something new,** add a line to `Coach.TIPS` and call `Coach.did(player, "id")` where the game sees the player do it. Sword moves report themselves through `Guard.listen`.
 
 ## For testing
 
-Operators: `/fun call present`, `/fun call first_present`, `/fun call goldie`, `/fun call shrooms`. `-Deternia.funshots=true` plays through all of it on the smoke world for screenshots.
+The playtest menu's World page has buttons for all of it. Operators can also type `/fun call present`, `/fun call first_present`, `/fun call goldie`, `/fun call shrooms`. `-Deternia.funshots=true` plays through all of it on the smoke world for screenshots.
 
 Models, sprites, loot tables, recipes and names come from `tools/generate_fun.py`.

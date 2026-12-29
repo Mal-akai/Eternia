@@ -22,7 +22,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
-import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -50,6 +49,7 @@ public final class Coach {
 
     /** In order of urgency: the first that fits is shown. */
     static final java.util.List<Tip> TIPS = java.util.List.of(
+        new Tip("plunge", "key.eternia.sword_stab", "**HOLD** to {+PLUNGE}, sword first!", "", p -> sword(p) && !p.onGround() && p.fallDistance > 1.5 && p.fallDistance < 20 && preyBelow(p)),
         new Tip("wall", "key.eternia.sword_stab", "**HOLD** to slide down the wall!", "", p -> sword(p) && !p.onGround() && p.fallDistance > 3 && Swordplay.wall(p) != null),
         new Tip("ground", "key.eternia.sword_stab", "**HOLD** to dig in. You won't get {-thrown}!", "", p -> sword(p) && p.tickCount - state(p).thrown < 20),
         new Tip("eat", "key.use", "**HOLD FOOD** and **HOLD** this to heal!", "eat", p -> p.getHealth() < p.getMaxHealth() * .4f && p.canEat(false) && has(p, s -> s.has(DataComponents.FOOD))),
@@ -71,18 +71,11 @@ public final class Coach {
     static void register() {
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 5 == 0 && p.tickCount > 100) look(p); });
         NeoForge.EVENT_BUS.addListener((LivingKnockBackEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && e.getStrength() > .3f && !p.isBlocking()) state(p).thrown = p.tickCount; });
-        NeoForge.EVENT_BUS.addListener((LivingShieldBlockEvent e) -> {
-            if (!(e.getEntity() instanceof ServerPlayer p) || !e.getBlocked() || e.getBlockedDamage() <= 0) return;
-            // Blocked in the first moments after raising it: that is the parry.
-            if (done(p, "guard") && p.getTicksUsingItem() <= 11) did(p, "parry");
-            did(p, "guard");
-        });
+        eternia.combat.Guard.listen(Coach::did);
         NeoForge.EVENT_BUS.addListener((BreakBlockEvent e) -> { if (e.getPlayer() instanceof ServerPlayer p && e.getState().is(Rewards.FATE_CACHE.get())) did(p, "cache"); });
     }
 
     private static void look(ServerPlayer p) {
-        var stance = Swordplay.stance(p);
-        if (stance == Swordplay.Stance.GROUND) did(p, "ground"); else if (stance == Swordplay.Stance.WALL) did(p, "wall");
         var s = state(p);
         if (p.tickCount < s.quietUntil || Fun.data(p).getBooleanOr("quiet", false) || !Fun.playing(p) || p.isCreative()) return;
         var next = pick(p);
@@ -132,6 +125,9 @@ public final class Coach {
     /** A monster is after the player: at arm's length, or (if {@code far}) shooting from further off. */
     private static boolean threat(ServerPlayer p, boolean far) {
         return !p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(far ? 14 : 5), m -> m.getTarget() == p && (m instanceof RangedAttackMob || m.distanceTo(p) < 5) && m.hasLineOfSight(p)).isEmpty();
+    }
+    private static boolean preyBelow(ServerPlayer p) {
+        return !p.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(1.5, 0, 1.5).expandTowards(0, -12, 0), e -> e instanceof net.minecraft.world.entity.monster.Enemy && p.hasLineOfSight(e)).isEmpty();
     }
     private static boolean seesCache(ServerPlayer p) {
         return p.pick(7, 1, false) instanceof BlockHitResult hit && p.level().getBlockState(hit.getBlockPos()).is(Rewards.FATE_CACHE.get());

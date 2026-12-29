@@ -1,0 +1,67 @@
+package eternia.race;
+
+import eternia.artisans.PlayerPoints;
+import eternia.progress.Progress;
+import java.util.List;
+import net.minecraft.server.level.ServerPlayer;
+
+/** Temporary, for the playtest menu ({@link eternia.playtest.Playtest}): changes anyone into any race, whatever they were. */
+public final class PlaytestRace {
+    private PlaytestRace() {}
+    public static final List<String> ALL = List.of(Undeath.HUMAN, Birth.ELF, Birth.HALFLING, DragonBlood.LIZARDFOLK, "dragon", Vampire.VAMPIRE, Undeath.GHOUL, Undeath.SKELETON, "demon");
+    /** What the journal keeps about somebody's race, so a reset can put it back. */
+    public static final List<String> KEPT = List.of("race", Birth.AS, "leaning", Demon.KIND, "dragonHearts", "dragonTurned", "dragonKinds", "dragonLast");
+
+    public static String tier(int n) { return Demon.NAMES[n]; }
+
+    /** A plain living human with no trace of the race they were: no wings, ghost form, dragon blood or racial skills. */
+    public static void strip(ServerPlayer p) {
+        if (Physiology.ghost(p)) Physiology.setGhost(p, false);
+        if (Physiology.wings(p)) Physiology.setWings(p, false);
+        if (Undeath.undead(Physiology.race(p))) Undeath.become(p, Undeath.HUMAN);
+        var j = PlayerPoints.journal(p);
+        for (String k : List.of(Demon.TIER, Demon.ESSENCE, Demon.KIND, Demon.OFFER)) j.remove(k);
+        Birth.set(p, Undeath.HUMAN);
+        j.putString("skills", String.join(",", PlayerPoints.skills(p).stream().filter(s -> !Physiology.intrinsic(s) || s.startsWith("wish_")).toList()));
+        look(p);
+    }
+
+    /** Changes the race and hands over its racial skills. Demons start at tier 1; {@code /demonkind} raises them. */
+    public static boolean become(ServerPlayer p, String race) {
+        if (!ALL.contains(race)) return false;
+        strip(p);
+        if (Birth.humankind(race)) { Birth.set(p, race); Physiology.grant(p); }
+        else if (race.equals(Vampire.VAMPIRE)) Vampire.force(p);
+        else if (race.equals("demon")) Demon.set(p, 1, DemonKind.PLAIN);
+        else if (Undeath.undead(race)) Undeath.become(p, race);
+        else DragonBlood.force(p, race);
+        if (race.equals("dragon")) for (String s : Physiology.DRAGON_SKILLS) PlayerPoints.learn(p, s);
+        if (race.equals(DragonBlood.LIZARDFOLK)) for (String s : List.of("dragon_eye", "dragon_claw", "dragon_breath")) PlayerPoints.learn(p, s);
+        if (race.equals("demon")) for (String s : Demon.skills(p)) if (Demon.needs(p, s) <= 1) PlayerPoints.learn(p, s);
+        look(p);
+        PlayerPoints.fill(p);
+        Progress.sync(p);
+        return Physiology.race(p).equals(race);
+    }
+
+    /** All of a half-dragon's flight training, done. */
+    public static boolean trainFlight(ServerPlayer p) {
+        if (!Physiology.race(p).equals("dragon")) return false;
+        var j = PlayerPoints.journal(p);
+        j.putInt(NaturalWings.AIR, NaturalWings.FLIGHT_AT);
+        j.putInt(NaturalWings.FLAPS, NaturalWings.BOOSTS);
+        for (String k : List.of(NaturalWings.POWER, NaturalWings.BLOCK, NaturalWings.FLIGHT)) j.putBoolean(k, true);
+        PlayerPoints.save(p);
+        return true;
+    }
+
+    /** Puts body and looks in step with the journal, after it was changed or put back. */
+    public static void look(ServerPlayer p) {
+        String race = Physiology.race(p);
+        PlayerPoints.body(p);
+        RaceLook.update(p, race);
+        DragonLook.update(p, race);
+        RaceLook.appearance(p, race);
+        DemonLook.update(p);
+    }
+}

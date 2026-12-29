@@ -184,6 +184,9 @@ Proposal on the table: the six circuit pathways become the six branches, and eac
 - [ ] Noxys + Aristotle: Which races can a new player start as in the Chaos era? Human only, or also beastmen, dragonkin and others?
   - **PARTIAL:** Primordial Earth dominants: humans and dragons; beastmen rare, later mutated lineages include elves, halflings and vampires. **CONFIRMED (GOD/Noxys, 26 Dec 2026):** no dwarves or giants, because Adam died in the garden, so Cain was never born and the Titans were never created. Elves and halflings are born, see `docs/EVOLUTIONS.md`. Starting race availability is not finalized. Propose Human as the ordinary baseline, with rare compatible physiologies after exact definitions; no final evolutions as newborn rolls.
 
+- [x] Noxys: How are beasts ranked?
+  - **CONFIRMED (GOD/Noxys, 29 Dec 2026):** eight tiers from Prismagikas to Bosses, even in power within a tier, and beasts only fight their own kind. Full text and open questions: `docs/lore/BEASTS.md`.
+
 - [ ] Noxys + Aristotle: For each starting race: starting Tao, aptitude (physical or magical), innate traits, and how it evolves.
   - **OPEN:** Race tables must be authored separately. Humans have unlimited potential/relative adaptability and more accessible True Soul; bird lineages can fly, ordinary humans/dogs cannot; half-dragons and mutation lineages have real intrinsic traits. Do not invent uniform aptitude, starting Tao or evolution rules.
 

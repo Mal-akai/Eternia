@@ -1,0 +1,106 @@
+package eternia.mythical;
+
+import eternia.text.Emphasis;
+import eternia.world.Seasons;
+import java.util.List;
+import java.util.function.Supplier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
+/**
+ * How a mythical beast comes into the world: by itself, very rarely, in the land it belongs to. GOD/Noxys, 29 Dec 2026:
+ * "i want mythical beats to be a very rare natural spawn". There is no ritual.
+ *
+ * Once a minute one player is picked. If they are in a beast's home, it has a small chance to come. One of each at a
+ * time, and a defeated one rests first ({@link Ledger}). PROVISIONAL BALANCE: chances, homes and distances.
+ */
+final class Arrival {
+    /** @param storm it only comes in a thunderstorm; @param oneIn its chance each minute someone spends in its home */
+    record Kind(String beast, String name, Supplier<? extends EntityType<? extends MythicalBeast>> type, boolean storm, int oneIn, String sign, int arrival) {
+        /** The biomes it comes to: data/eternia/tags/worldgen/biome/mythical/. */
+        TagKey<Biome> home() { return TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("eternia", "mythical/" + beast)); }
+    }
+    static final Kind AURELITH = new Kind("aurelith", "Aurelith", Mythical.AURELITH, false, 300, "The ground groans. **Something enormous** digs itself out to the **", Aurelith.Move.EMERGE.ordinal());
+    static final Kind OHMEN = new Kind("ohmen", "Ohmen", Mythical.OHMEN, true, 20, "That lightning had hooves. **Something enormous** landed to the **", Ohmen.Move.ARRIVE.ordinal());
+    static final Kind[] ALL = {AURELITH, OHMEN};
+    /** A world this young is left alone; then ticks between tries, how far from the player it lands, who is told, and when an unseen one is given up. */
+    static final long YOUNG = 5 * 24000L, TRY = 1200, LOST = 3 * 24000L; static final int NEAR = 56, FAR = 100, HEARD = 200;
+    private Arrival() {}
+
+    static void tick(LevelTickEvent.Post e) {
+        if (!(e.getLevel() instanceof ServerLevel w) || w.dimension() != Level.OVERWORLD || w.getGameTime() % TRY != 0) return;
+        if (w.getGameTime() < YOUNG || w.getDifficulty() == Difficulty.PEACEFUL) return;
+        roll(w);
+    }
+    /** One minute's luck. */
+    static boolean roll(ServerLevel w) {
+        var players = w.players().stream().filter(p -> p.isAlive() && !p.isSpectator()).toList();
+        if (players.isEmpty()) return false;
+        RandomSource rng = w.getRandom(); ServerPlayer p = players.get(rng.nextInt(players.size()));
+        for (Kind k : ALL) if ((!k.storm || w.isThundering()) && rng.nextInt(k.oneIn) == 0 && w.getBiome(p.blockPosition()).is(k.home()) && free(w, k) && come(w, k, p, rng)) return true;
+        return false;
+    }
+
+    /** Whether this one may come: none is awake, and a defeated one has rested. One nobody has been near for days is given up. */
+    static boolean free(ServerLevel w, Kind k) {
+        Ledger book = Ledger.of(w); long now = w.getGameTime();
+        if (book.where(k.beast) != null && now - book.seen(k.beast, now) > LOST) book.wake(k.beast);
+        return book.where(k.beast) == null && book.rest(k.beast, now) <= 0;
+    }
+
+    /** Looks for room around a player and brings it there. */
+    static boolean come(ServerLevel w, Kind k, ServerPlayer p, RandomSource rng) {
+        for (int i = 0; i < 24; i++) {
+            double a = rng.nextDouble() * Math.PI * 2, r = NEAR + rng.nextDouble() * (FAR - NEAR);
+            BlockPos at = top(w, p.blockPosition().offset((int) (Math.cos(a) * r), 0, (int) (Math.sin(a) * r)));
+            if (!w.isPositionEntityTicking(at) || !w.getBiome(at).is(k.home()) || !fits(w, at)) continue;
+            if (arrive(k, w, Vec3.atBottomCenterOf(at)) == null) return false;
+            for (var q : w.players()) if (q.position().distanceTo(Vec3.atCenterOf(at)) < HEARD) q.sendSystemMessage(Emphasis.CHAT.of(k.sign + way(q.position(), at) + "**.").withColor(0xb9a7ff));
+            return true;
+        }
+        return false;
+    }
+    private static BlockPos top(ServerLevel w, BlockPos p) { return p.atY(w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getX(), p.getZ())); }
+
+    /** Fairly level, dry, open ground with nothing built on it. */
+    static boolean fits(ServerLevel w, BlockPos at) {
+        for (int x = -6; x <= 6; x += 6) for (int z = -6; z <= 6; z += 6) {
+            BlockPos q = at.offset(x, 0, z);
+            if (!w.isLoaded(q)) return false;
+            q = top(w, q);
+            if (Math.abs(q.getY() - at.getY()) > 3 || !w.canSeeSky(q) || !w.getFluidState(q.below()).isEmpty() || !Seasons.natural(w, q)) return false;
+        }
+        return true;
+    }
+    private static String way(Vec3 from, BlockPos to) {
+        double dx = to.getX() + .5 - from.x, dz = to.getZ() + .5 - from.z;
+        return (Math.abs(dz) * 2 < Math.abs(dx) ? "" : dz > 0 ? "south" : "north") + (Math.abs(dx) * 2 < Math.abs(dz) ? "" : dx > 0 ? "east" : "west");
+    }
+
+    /** The beast arrives here, throwing everyone clear. */
+    static MythicalBeast arrive(Kind who, ServerLevel w, Vec3 at) {
+        MythicalBeast a = who.type.get().create(w, EntitySpawnReason.EVENT);
+        if (a == null) return null;
+        ServerPlayer near = (ServerPlayer) w.getNearestPlayer(at.x, at.y, at.z, FAR + 20, false);
+        float yaw = near == null ? 0 : (float) Math.toDegrees(Math.atan2(near.getZ() - at.z, near.getX() - at.x)) - 90f;
+        a.snapTo(at.x, at.y, at.z, yaw, 0); a.setYBodyRot(yaw); a.setYHeadRot(yaw);
+        a.setEnergy(30); a.begin(who.arrival);
+        for (var p : w.getEntitiesOfClass(net.minecraft.world.entity.player.Player.class, a.getBoundingBox().inflate(7))) {
+            Vec3 out = p.position().subtract(at).multiply(1, 0, 1).normalize().scale(1.6); p.push(out.x, .6, out.z); MythicalBeast.shove(p);
+        }
+        return w.addFreshEntity(a) ? a : null;
+    }
+}
