@@ -30,6 +30,8 @@ public final class GloryLedger extends SavedData {
 
    private final Map<UUID, GloryLedger.PendingPhysicalCoin> pendingPhysicalCoins = new LinkedHashMap<>();
    private final Map<UUID, GloryLedger.Account> accounts = new HashMap<>();
+   // Ordinary coins share the account and save file, never the divine balance or wager ledger.
+   private final Map<UUID, Long> ordinaryBalances = new HashMap<>();
    private final Map<UUID, GloryLedger.LockedWager> wagers = new LinkedHashMap<>();
    private final Map<UUID, Map<UUID, GloryLedger.Receipt>> inbox = new HashMap<>();
    private long flipHeads;
@@ -59,6 +61,9 @@ public final class GloryLedger extends SavedData {
             } else {
                String name = e.getStringOr("name","");
                ledger.accounts.put(id, new GloryLedger.Account(id, name.isBlank() ? id.toString() : name, value));
+               long ordinary = e.getLongOr("ordinary_copper", 0L);
+               if (ordinary < 0L) GloryMod.LOGGER.error("Negative ordinary currency in account {}", id);
+               else if (ordinary > 0L) ledger.ordinaryBalances.put(id, ordinary);
             }
          } catch (RuntimeException var13) {
             GloryMod.LOGGER.error("Malformed Glory account record #{}", i, var13);
@@ -150,6 +155,7 @@ public final class GloryLedger extends SavedData {
          e.putString("uuid", a.id.toString());
          e.putString("name", a.name);
          e.putLong("balance", a.balance);
+         e.putLong("ordinary_copper", this.ordinaryBalance(a.id));
          entries.add(e);
       }
 
@@ -200,7 +206,7 @@ public final class GloryLedger extends SavedData {
       }
 
       root.put("pending_physical_coins", tosses);
-      root.putInt("schema", 4);
+      root.putInt("schema", 5);
       return root;
    }
 
@@ -255,6 +261,30 @@ public final class GloryLedger extends SavedData {
    public long balance(UUID id) {
       GloryLedger.Account a = this.accounts.get(id);
       return a == null ? 0L : a.balance;
+   }
+
+   /** Registered account's ordinary balance in copper units. Legacy accounts begin at zero. */
+   public long ordinaryBalance(UUID id) { return this.ordinaryBalances.getOrDefault(id, 0L); }
+
+   public void setOrdinary(UUID id, long amount) {
+      this.checkLedgerWritable();
+      GloryMath.requireNonnegative(amount);
+      if (!hasAccount(id)) throw new IllegalArgumentException("Unknown Eternia currency account");
+      if (amount == 0L) this.ordinaryBalances.remove(id);
+      else this.ordinaryBalances.put(id, amount);
+      this.setDirty();
+   }
+
+   /** Bank-to-bank transfer; both checks complete before mutating either account. */
+   public void transferOrdinary(UUID sender, UUID receiver, long amount) {
+      this.checkLedgerWritable();
+      GloryMath.requirePositive(amount);
+      if (sender.equals(receiver) || !hasAccount(sender) || !hasAccount(receiver))
+         throw new IllegalArgumentException("Invalid currency beneficiary");
+      long from = GloryMath.subtract(ordinaryBalance(sender), amount);
+      long to = GloryMath.add(ordinaryBalance(receiver), amount);
+      setOrdinary(sender, from);
+      setOrdinary(receiver, to);
    }
 
    public boolean hasAccount(UUID id) {

@@ -364,5 +364,9 @@
   "item.eternia.earworm_spawn_egg": "Earworm Spawn Egg",
   "entity.eternia.ghoul": "Ghoul",
   "item.eternia.ghoul_spawn_egg": "Ghoul Spawn Egg",
-  "item.eternia.vesper_draught": "Gribble's Mystery Potion"
+  "item.eternia.vesper_draught": "Gribble's Mystery Potion",
+  "item.eternia.copper_currency_coin": "Copper Coin",
+  "item.eternia.silver_currency_coin": "Silver Coin",
+  "item.eternia.gold_currency_coin": "Gold Coin",
+  "item.eternia.platinum_currency_coin": "Platinum Coin"
 }

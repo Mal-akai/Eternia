@@ -37,7 +37,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * Bounty board goals (eternia/registry/bounties.json). Every player has one goal per slot, drawn from the world
  * seed, the player and the Minecraft day. Unaccepted and paid goals change each day; an accepted goal stays until it
  * is paid or given up. Hunts count the player's own kills (not spawner mobs, like satchel drops); deliveries are
- * handed over when claimed. Each goal pays one satchel.
+ * handed over when claimed. Each goal pays one satchel and ordinary minted coins.
  * PROVISIONAL BALANCE: goals, counts and rewards are first playtest values.
  */
 public final class Bounties {
@@ -160,8 +160,10 @@ public final class Bounties {
                 put(d, slot, g, PAID, 0);
                 eternia.guide.Guide.mark(p, "paid");
                 Rewards.give(p, Rewards.satchel(g.reward()));
+                int pay=eternia.economy.Money.bountyValue(g.reward().ordinal());
+                eternia.economy.Money.reward(p,pay);
                 p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, .7f, 1.2f);
-                p.sendSystemMessage(Component.literal("Bounty paid: " + g.name() + ". You earned 1 " + g.reward().title() + " Satchel!").withStyle(g.reward().color));
+                p.sendSystemMessage(Component.literal("Bounty paid: " + g.name() + ". You earned 1 " + g.reward().title() + " Satchel and " + eternia.economy.Money.format(pay) + " coins!").withStyle(g.reward().color));
             }
             default -> { return false; }
         }

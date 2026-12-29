@@ -21,6 +21,7 @@ public final class Eternia {
         eternia.world.Seasons.register(bus);
         eternia.world.Flora.register(bus);
         eternia.vesper.Vesper.register(bus);
+        eternia.economy.Money.register(bus);
         eternia.world.NatureControl.register(bus);
         eternia.world.Disasters.register(bus);
         eternia.world.SkillWeather.register(bus);

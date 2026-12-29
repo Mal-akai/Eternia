@@ -63,6 +63,7 @@ public final class Smoke {
         LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(e.getServer().overworld(), new net.minecraft.core.BlockPos(-3000, 64, -3000)));
         LOG.info("Eternia smoke: {}", eternia.world.DisasterTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.vesper.Vesper.smoke(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.economy.Money.smoke(e.getServer().overworld()));
         LOG.info("Eternia smoke: summoned rig_test at spawn");
     }
 

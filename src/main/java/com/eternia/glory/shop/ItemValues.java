@@ -96,7 +96,7 @@ public final class ItemValues {
     }
 
     static boolean barred(Item item) {
-        return item == Items.AIR || item == GloryMod.GOD_COIN.get();
+        return item == Items.AIR || item == GloryMod.GOD_COIN.get() || eternia.economy.Money.isCoin(item);
     }
 
     /** What one item of this stack is worth on the wheel, or 0 if it can't be used. Wear lowers it. */

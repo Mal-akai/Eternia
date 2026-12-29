@@ -194,7 +194,9 @@ public final class PlayerPoints {
         p.getInventory().clearContent();
         p.getEnderChestInventory().clearContent();
         p.experienceLevel=0; p.experienceProgress=0; p.totalExperience=0;
-        com.eternia.glory.GloryLedger.get(p.level().getServer()).set(p.getUUID(),0);
+        var currency=com.eternia.glory.GloryLedger.get(p.level().getServer());
+        currency.set(p.getUUID(),0);
+        currency.setOrdinary(p.getUUID(),0);
         p.removeData(eternia.progress.Progress.SLOTTED);
         p.removeData(eternia.power.Power.VITALS); p.removeData(eternia.power.Power.RESISTANCES);
         p.removeData(eternia.evolution.Evolution.PAST);

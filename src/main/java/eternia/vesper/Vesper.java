@@ -1,6 +1,7 @@
 package eternia.vesper;
 
 import eternia.artisans.PlayerPoints;
+import eternia.economy.Money;
 import eternia.creation.Creation;
 import java.util.*;
 import java.util.function.Consumer;
@@ -49,10 +50,10 @@ public final class Vesper {
         "I remember every recipe perfectly. Which bottle I put it in? Not a clue!",
         "This one grants the power of a god! Or ears. I forget which.",
         "I invented an immortality potion yesterday. Hang on... was it immortality or instant mortality?",
-        "Thirty-two emeralds! I counted them twice. Once yesterday and once tomorrow.",
+        "Ten silver coins! I counted them twice. Once yesterday and once tomorrow.",
         "Labels? Brilliant idea! Remind me to invent those."
     };
-    private static final String RECORD="vesperFates", FATAL="vesperFinalPending", MERCHANT="eternia_vesper";
+    private static final String RECORD="vesperFates", FATAL="vesperFinalPending", MERCHANT="eternia_vesper", COIN_PRICE="eternia_gribble_coin_price";
     private static final DeferredRegister.Items ITEMS=DeferredRegister.createItems("eternia");
     private static final DeferredRegister<CreativeModeTab> TABS=DeferredRegister.create(Registries.CREATIVE_MODE_TAB,"eternia");
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS=DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES,"eternia");
@@ -158,16 +159,29 @@ public final class Vesper {
     private static void merchant(EntityJoinLevelEvent e) {
         // An uncommon replacement for a natural wandering trader. Already saved encounters never reroll their stock.
         if(!(e.getLevel() instanceof ServerLevel l)||!(e.getEntity() instanceof AbstractVillager trader)
-            ||trader.getType()!=EntityTypes.WANDERING_TRADER)return;
+            ||trader.getType()!=EntityTypes.WANDERING_TRADER||trader.entityTags().contains("eternia_coin_market"))return;
         // Preserve inventory and exhausted trades when an existing merchant from the previous build loads.
-        if(trader.entityTags().contains(MERCHANT)){nameMerchant(trader);return;}
+        if(trader.entityTags().contains(MERCHANT)){
+            nameMerchant(trader);
+            if(!trader.entityTags().contains(COIN_PRICE)){
+                var offers=trader.getOffers();
+                int uses=offers.isEmpty()?0:Math.min(3,offers.get(0).getUses());
+                price(trader);
+                for(int i=0;i<uses;i++)offers.get(0).increaseUses();
+            }
+            return;
+        }
         if(!e.loadedFromDisk()&&l.dimension()==Level.OVERWORLD&&l.getRandom().nextInt(5)==0) outfit(trader);
     }
     static void outfit(AbstractVillager trader) {
         trader.addTag(MERCHANT);
         nameMerchant(trader);
+        price(trader);
+    }
+    private static void price(AbstractVillager trader) {
         var offers=trader.getOffers();offers.clear();
-        offers.add(new MerchantOffer(new ItemCost(Items.EMERALD,32),new ItemStack(DRAUGHT.get()),3,0,0f));
+        offers.add(new MerchantOffer(new ItemCost(Money.item(Money.Coin.SILVER),10),new ItemStack(DRAUGHT.get()),3,0,0f));
+        trader.addTag(COIN_PRICE);
     }
     private static void nameMerchant(AbstractVillager trader) {
         trader.setCustomName(Component.literal(MERCHANT_NAME).withStyle(ChatFormatting.GOLD));
@@ -215,7 +229,7 @@ public final class Vesper {
         var trader=EntityTypes.WANDERING_TRADER.create(l,EntitySpawnReason.COMMAND);
         if(trader==null)throw new IllegalStateException("Gribble could not be created");
         outfit(trader);
-        if(!MERCHANT_NAME.equals(trader.getCustomName().getString())||trader.getOffers().size()!=1)
+        if(!MERCHANT_NAME.equals(trader.getCustomName().getString())||trader.getOffers().size()!=1||!trader.getOffers().get(0).getBaseCostA().is(Money.item(Money.Coin.SILVER)))
             throw new IllegalStateException("Gribble shop name or stock is missing");
         var original=trader.getOffers().get(0);
         nameMerchant(trader);
@@ -237,12 +251,13 @@ public final class Vesper {
             p.getInventory().setItem(0,new ItemStack(Items.DIAMOND,32));
             p.getEnderChestInventory().setItem(0,new ItemStack(Items.EMERALD,32));
             com.eternia.glory.GloryLedger.get(l.getServer()).set(p.getUUID(),5);
+            com.eternia.glory.GloryLedger.get(l.getServer()).setOrdinary(p.getUUID(),1000);
             PlayerPoints.learn(p,"dash");PlayerPoints.grant(p,50);
             apply(p,Fates.find("final_death"));
             if(!PlayerPoints.savedJournal(p).getBooleanOr(FATAL,false))throw new IllegalStateException("Gribble fatal roll not saved");
             if(!settleFatal(p)||!Creation.pending(p)||!eternia.creation.WhiteRoom.in(p)
                     ||!p.getInventory().isEmpty()||!p.getEnderChestInventory().isEmpty()
-                    ||com.eternia.glory.shop.Purse.bank(p)!=0||!PlayerPoints.skills(p).isEmpty()
+                    ||com.eternia.glory.shop.Purse.bank(p)!=0||Money.bank(p)!=0||!PlayerPoints.skills(p).isEmpty()
                     ||!owned(p).isEmpty()||p.getData(LOOK)!=0||settleFatal(p))
                 throw new IllegalStateException("Gribble reincarnation wipe failed");
             return report+"; persistence, duplicates, milk, and RP reset passed";

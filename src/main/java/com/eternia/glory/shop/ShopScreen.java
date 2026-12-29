@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import eternia.economy.Money;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -33,21 +34,21 @@ public final class ShopScreen extends Screen {
     private record Hit(int x, int y, int w, int h, Runnable run) {}
 
     final UpgradeSection wheel = new UpgradeSection();
-    final List<Section> sections = List.of(new BankSection(), new AbilitySection(), wheel);
+    final List<Section> sections = List.of(new BankSection(), new AbilitySection(), wheel, new OrdinaryBankSection());
     private final List<Hit> hits = new ArrayList<>();
     final Map<Item, Double> values = new HashMap<>();
     UpgradeOdds odds = UpgradeOdds.DEFAULT;
-    long bank, carried;
+    long bank, carried, ordinaryBank, ordinaryCarried;
     String notice = "";
-    private Section open = sections.getFirst();
+    private Section open = sections.getLast();
 
     ShopScreen(ShopOpen o) {
-        super(Component.literal("Glory shop"));
+        super(Component.literal("Eternia Currency"));
         update(o);
     }
 
     void update(ShopOpen o) {
-        odds = o.odds(); bank = o.bank(); carried = o.carried(); notice = o.notice();
+        odds = o.odds(); bank = o.bank(); carried = o.carried(); ordinaryBank = o.ordinaryBank(); ordinaryCarried = o.ordinaryCarried(); notice = o.notice();
         if (!o.values().isEmpty()) { values.clear(); values.putAll(o.values()); wheel.repriced(); }
     }
 
@@ -73,8 +74,9 @@ public final class ShopScreen extends Screen {
         g.fill(l, t, r, t + 22, INK);
         g.fill(l, t + 22, r, t + 23, 0xffbf9550);
         g.fill(l, t + 23, nav, b, 0xffdae8e9);
-        g.text(font, "Glory shop", l + 8, t + 7, GOLD, false);
-        String purse = "Bank " + number(bank) + "   Carried " + number(carried);
+        g.text(font, "Eternia Currency", l + 8, t + 7, GOLD, false);
+        String purse = open instanceof OrdinaryBankSection ? "Ordinary bank: "+number(ordinaryBank)+"c" : "God Coins: "+number(bank)+" bank / "+number(carried)+" carried";
+        purse=font.plainSubstrByWidth(purse,Math.max(0,r-l-142));
         g.text(font, purse, r - 8 - font.width(purse), t + 7, GOLD, false);
         int y = t + 29;
         for (Section s : sections) {
@@ -124,7 +126,7 @@ public final class ShopScreen extends Screen {
 
     // ---- The simple pages ----
     static final class BankSection implements Section {
-        public String name() { return "Bank"; }
+        public String name() { return "God Coins"; }
         public void draw(ShopScreen s, GuiGraphicsExtractor g, int mx, int my, int x, int y, int w, int h) {
             y = s.text(g, "**Your Glory bank**\nCoins in the bank are safe when you die. The shop spends **bank coins first**, then the ones you carry.", x, y, w) + 8;
             y = s.text(g, "In the bank: **" + number(s.bank) + "**\nCarried: **" + number(s.carried) + "**", x, y, w) + 8;
@@ -136,6 +138,33 @@ public final class ShopScreen extends Screen {
                 bx += 80;
             }
             s.text(g, s.notice, x, y + 26, w);
+        }
+    }
+
+    /** Ordinary cash is deliberately segregated from God Coins, even though both share a screen. */
+    static final class OrdinaryBankSection implements Section {
+        public String name(){return "Coin Bank";}
+        public void draw(ShopScreen s, GuiGraphicsExtractor g,int mx,int my,int x,int y,int w,int h){
+            y=s.text(g,"**Ordinary coin bank**\nCopper, silver, gold and platinum. These coins buy everyday goods, never divine powers.",x,y,w)+5;
+            int cell=Math.max(32,w/4);
+            int ix=x;
+            for (Money.Coin coin:Money.Coin.values()){
+                g.fakeItem(new net.minecraft.world.item.ItemStack(Money.item(coin)),ix+3,y);
+                g.text(s.font(),coin.value+"c",ix+21,y+5,SOFT,false);ix+=cell;
+            }
+            y+=23;
+            y=s.text(g,"Bank: **"+Money.format(s.ordinaryBank)+"**\nCarried: **"+Money.format(s.ordinaryCarried)+"**",x,y,w)+5;
+            int half=Math.max(60,(w-4)/2);
+            s.button(g,mx,my,x,y,half,18,"Deposit all",s.ordinaryCarried>0,()->s.send(new ShopAct("ordinary_deposit",Integer.MAX_VALUE)));
+            s.button(g,mx,my,x+half+4,y,half,18,"Make 10 silver",s.ordinaryCarried>=100,()->s.send(new ShopAct("ordinary_change",0)));
+            y+=23;
+            int step=Math.max(37,(w-8)/3);int bx=x;
+            for(int n:new int[]{10,100,1000}){
+                String name=n==10?"1 silver":n==100?"1 gold":"1 platinum";
+                s.button(g,mx,my,bx,y,step,18,"Take "+name,s.ordinaryBank>=n,()->s.send(new ShopAct("ordinary_withdraw",n)));
+                bx+=step+4;
+            }
+            s.text(g,s.notice,x,y+24,w);
         }
     }
 

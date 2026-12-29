@@ -118,6 +118,7 @@ public final class HuntTest {
         check(bad, "an unaccepted goal changes each day", !d.getStringOr("goal1", "").equals(before));
         kill(w, p, "worg", EntitySpawnReason.NATURAL);
         check(bad, "a finished hunt pays", Bounties.act(p, 0, BountyAction.CLAIM) && count(p, Rewards.satchel(Rewards.Tier.COMMON).getItem()) == 1);
+        check(bad, "common bounty coins paid", eternia.economy.Money.balance(p)==20);
         check(bad, "a hunt pays once", !Bounties.act(p, 0, BountyAction.CLAIM) && !Bounties.act(p, 0, BountyAction.ACCEPT));
         // A delivery takes exactly what it asked for, across stacks.
         Item hide = Parts.ITEMS.get("owlbear_hide").get();
@@ -127,6 +128,7 @@ public final class HuntTest {
         check(bad, "a short delivery is refused", !Bounties.act(p, 2, BountyAction.CLAIM) && count(p, hide) == 2);
         p.getInventory().setItem(20, new ItemStack(hide, 2));
         check(bad, "a delivery pays and keeps the change", Bounties.act(p, 2, BountyAction.CLAIM) && count(p, hide) == 1 && count(p, Rewards.satchel(Rewards.Tier.RARE).getItem()) == 1);
+        check(bad, "rare bounty coins paid exactly once", eternia.economy.Money.balance(p)==170);
         p.getInventory().clearContent();
         return Bounties.ALL.size() + " bounty goals, hunt and delivery paid";
     }
