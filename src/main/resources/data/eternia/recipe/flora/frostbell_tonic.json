@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:honeycomb",
+    "eternia:frostbell",
+    "eternia:moonwort"
+  ],
+  "result": {
+    "id": "eternia:frostbell_tonic",
+    "count": 1
+  }
+}

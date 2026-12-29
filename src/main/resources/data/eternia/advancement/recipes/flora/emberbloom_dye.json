@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_plant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "eternia:emberbloom"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "eternia:flora/emberbloom_dye"
+    ]
+  }
+}

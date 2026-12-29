@@ -1,3 +1,10 @@
+# Living World flora and Nature Control — 29 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
+- See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
+
 # Retire Time, Space and Reality — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys following playtesting.
@@ -1756,3 +1763,11 @@ The generated resources are checked in. Normal builds need no new dependencies. 
     node tools/verify_eternia_art.cjs
 
 Both ran locally. Repeating generation produced identical files. Check small inventory slots, held gear, upper and lower portal alignment, key orientation and dragon movement in the client before merging.
+
+# Genesis controls and Living World — 29 Dec 2026
+
+- Operator /nature, /genesis and /genesisui open the same five-tab control console.
+- Climate and disaster controls; six original climate-sensitive plants, soil moisture memory and Codex integration.
+- Genesis preview, protected landscaping, surface biome painting, bounded progress, pause/cancel and conditional session undo.
+- Herd, predator and shooting-star admin events; first local grazer migration.
+- Native biome paint is separate from surface landscaping. No donor-world imports or structural regeneration.

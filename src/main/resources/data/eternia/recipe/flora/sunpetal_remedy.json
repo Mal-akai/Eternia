@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:honeycomb",
+    "eternia:sunpetal",
+    "eternia:silverfern"
+  ],
+  "result": {
+    "id": "eternia:sunpetal_remedy",
+    "count": 1
+  }
+}
