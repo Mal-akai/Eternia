@@ -34,6 +34,18 @@ Author: Claude. GOD/Noxys asked for a second look at Aristotle's metallurgy and 
 - **Forged armour** is drawn as metal plate in the alloy's colour instead of tinted leather.
 - **Workshop:** running machines glow and say what they are waiting for. Messages have their key facts in bold.
 - **Guide:** no longer mentions Mythic powers, which are retired for now.
+
+# Eight Mythic and Transcendent abilities of their own — 29 Dec 2026
+
+Author: Claude. GOD chose "Merge, improve top tiers later" for the 300 paths on 27 Dec; this is the first set of that later work.
+
+- New Mythics: Don't Mind If I Do, Encore, Simon Says, Snip Snip. New Transcendents: Absolutely Not, Even Stevens, The Floor Is Water, Red Light, Green Light. Five skills each, 40 in all, in `eternia.unique` (`Laws` holds what they share). Rules and prices: docs/lore/ABILITIES.md.
+- They take the place of Bottomless Reservoir, Resounding Chamber, Beacon of Command, Escape Artist, Last Citadel, Undying Spring, Ocean Heart and Unmoving World, and keep those ids (`path_WORD_tier`). A character who already had one gets the new skills on their keys at the next login. Roll odds and themes are unchanged.
+- `gift_paths.json` can now write a path's skills out (`native` or `do`) instead of naming catalog skills.
+- Exchanging an ability now ends whatever the old one still held.
+- `LawTest` runs in the launch test. `-Deternia.smoke.laws=1` films the big ones on a platform.
+- Provisional: every number, and the borrowed icons. Not tried with two real players.
+
 # First body rank costs 50 points — 29 Dec 2026
 
 Author: Claude. GOD left the choice to Claude after hearing that the first rank cost 150 points.
