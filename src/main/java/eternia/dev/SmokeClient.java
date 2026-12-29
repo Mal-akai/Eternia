@@ -227,14 +227,13 @@ public final class SmokeClient {
                 } LOG.info("Eternia smoke: after maxout {} abilities owned", mc.getSingleplayerServer() == null ? -1
                 : mc.getSingleplayerServer().getPlayerList().getPlayers().stream().mapToInt(q -> eternia.progress.Progress.owned(q).size()).max().orElse(-1));
             }
-            // The Mythic meter beside the hotbar, a malfunction, and the ability's page with its locked skills.
-            case 82 -> { op(mc, "effect give @s slow_falling 60"); op(mc, "gamemode survival"); op(mc, "eternia_mythic grant personal_space"); op(mc, "eternia_mythic charges 2"); op(mc, "eternia_mythic strain 6"); }
-            case 83 -> { log(mc, "47-mythic-meter"); op(mc, "eternia_mythic malfunction 3"); }
-            case 84 -> { log(mc, "48-mythic-malfunction"); }
+            // New World Order powers are retired; inspect the ordinary skill page instead.
+            case 82 -> { op(mc, "effect give @s slow_falling 60"); op(mc, "gamemode survival"); }
+            case 83, 84 -> { }
             case 85 -> key(mc, InputConstants.KEY_J);
             case 86 -> section(mc, eternia.codex.Codex.SKILLS);
-            case 87 -> { click(mc, cx + 40, cy + 114); LOG.info("Eternia smoke: skills page with a Mythic ability {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "49-mythic-skills"); }
-            case 88 -> { key(mc, InputConstants.KEY_ESCAPE); op(mc, "eternia_mythic revoke"); }
+            case 87 -> { click(mc, cx + 40, cy + 114); LOG.info("Eternia smoke: skills page {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "49-skills"); }
+            case 88 -> key(mc, InputConstants.KEY_ESCAPE);
             // The Unique abilities with rules of their own, played live in a small stone room high up.
             case 89 -> { op(mc, "gamemode survival"); op(mc, "time set midnight"); op(mc, "fill -8 249 -12 8 258 12 minecraft:stone_bricks hollow"); op(mc, "fill -7 258 -11 7 258 11 minecraft:sea_lantern"); op(mc, "effect clear @s"); op(mc, "effect give @s minecraft:resistance 60 4 true"); op(mc, "tp @s 0.5 250 -2.5 0 5"); op(mc, "eternia_ability power_heavyweight 100"); }
             case 90 -> { op(mc, "summon minecraft:cow 0.5 250 1.5"); press(mc, "power_heavyweight_1"); }

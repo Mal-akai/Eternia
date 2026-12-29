@@ -1,3 +1,11 @@
+# Retire Time, Space and Reality — 29 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys following playtesting.
+
+- Déjà Vu, Personal Space and BULLSHIT and every child skill are temporarily disabled, including creation and exchange rolls, live casting and operator grants. Other abilities and ordinary spells retain their rules.
+- Existing holders retain their archived mastery journal. Their retired bindings clear on login. A lost birth gift can be replaced free through /gifts (high-rarity choices where compatible; otherwise normal compatible choices). Existing pocket storage can be recovered through /eternia_mythic recover in survival or adventure, with overflow retained.
+- Launch test checks the retired registry, cast/grant rejection and saved-character migration. The previous full Mythic mechanics test remains available for when the powers return.
+
 # Complete workshop loop — 28 Dec 2026
 
 Author: Aristotle. Extends PR #120 for GOD/Noxys.

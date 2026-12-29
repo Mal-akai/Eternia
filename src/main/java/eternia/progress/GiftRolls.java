@@ -18,7 +18,7 @@ public final class GiftRolls {
 
     public static boolean legal(ServerPlayer p, Offer o) {
         if (o == null) return false;
-        if (o.mythic() != null) return o.mythic() != Mythic.held(p);
+        if (o.mythic() != null) return Mythic.ALL.containsKey(o.id()) && o.mythic() != Mythic.held(p);
         String word = o.pack().word();
         return fixed(p) ? word.equals(PlayerWord.key(p))
             : PlayerWord.rollable(word) && !PlayerWord.takenByOthers(p).contains(word);
@@ -37,6 +37,13 @@ public final class GiftRolls {
 
     public static List<Offer> current(ServerPlayer p) {
         var hand = saved(p);
+        if (PlayerPoints.journal(p).getBooleanOr("worldOrderReplacement", false)) {
+            if (!hand.isEmpty()) return hand;
+            var replacement = draw(p, 10, List.of());
+            if (replacement.isEmpty()) replacement = draw(p, 0, List.of());
+            if (!replacement.isEmpty()) save(p, replacement, 10);
+            return replacement;
+        }
         if (hand.size() == SIZE || (!eternia.creation.Creation.pending(p) && !PlayerPoints.journal(p).contains("offer"))) return hand;
         int price = PlayerPoints.journal(p).getIntOr("offerPrice", 0);
         var full = draw(p, price, hand);
@@ -161,6 +168,7 @@ public final class GiftRolls {
         old.addAll(Mythic.skills(p));
         old.add(j.getStringOr("gift", ""));
         old.remove("");
+        j.remove("worldOrderReplacement");
         j.remove("package");
         j.remove("packageMastery");
         j.remove("abilityForm");

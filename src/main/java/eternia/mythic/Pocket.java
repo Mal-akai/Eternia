@@ -74,6 +74,19 @@ final class Pocket {
         return true;
     }
 
+    /** Retired power recovery: only move items that fit; the rest remain in the saved attachment. */
+    static int recover(ServerPlayer p) {
+        var remaining = new ArrayList<ItemStack>();
+        for (var old : p.getData(ITEMS)) {
+            if (old.isEmpty()) continue;
+            var stack = old.copy();
+            p.getInventory().add(stack);
+            if (!stack.isEmpty()) remaining.add(stack);
+        }
+        p.setData(ITEMS, remaining);
+        return remaining.size();
+    }
+
     /** Excess Baggage: everything inside is thrown out around the player, undamaged. */
     static int expel(ServerPlayer p) {
         if (p.containerMenu instanceof ChestMenu m && m.getContainer() instanceof Space) p.closeContainer();
