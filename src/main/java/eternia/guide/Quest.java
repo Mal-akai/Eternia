@@ -145,7 +145,7 @@ public record Quest(String level, String id, String icon, String title, List<Str
         q(HERO, "ten", "experience_bottle", "Get your power to level 10", "New skills open at level **10, 25, 50** and **75**.",
             "**Use your power** a lot. Every time you use it, it grows.",
             "See its level in **%key.eternia.character%**, then **Skills**.",
-            "{+At level 10 you get a new skill!} Put it on a key. Do you have a **Mythic** power? Get it to **Rank II**."),
+            "{+At level 10 you get a new skill!} Put it on a key."),
         q(HERO, "big", "eternia:owlbear_hide", "Beat a big monster", "Every monster has its own page in the **Bestiary**. Read it first!",
             "Press **%key.eternia.character%**, click **Bestiary**, then **By health**.",
             "Pick one with **60 health** or more, and see where it lives.",

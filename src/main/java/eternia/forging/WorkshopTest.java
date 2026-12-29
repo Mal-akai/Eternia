@@ -6,14 +6,36 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.Blocks;
 import static eternia.forging.Smithing.*;
 
 /** Dedicated launch test. Uses isolated inventories and a detached ledger. */
 public final class WorkshopTest {
     private static void check(boolean ok,String msg){if(!ok)throw new IllegalStateException("Smithing: "+msg);}
+    /** Launch-test picture: four forged suits, the workshop and a fallen star. */
+    public static void display(net.minecraft.server.level.ServerPlayer p){
+        var world=p.level();
+        var at=p.blockPosition();
+        String[] metals={"0000","3333","5555","6666"};
+        for(int i=0;i<4;i++){
+            var stand=new net.minecraft.world.entity.decoration.ArmorStand(world,at.getX()-2.5+i*1.6,at.getY(),at.getZ()-3.5);
+            stand.setNoGravity(true);stand.setShowArms(true);
+            for(int tool=0;tool<TOOLS.length;tool++){
+                if(tool<3&&tool!=i%3)continue;
+                var plan=Plan.parse(tool+metals[i]+"00");
+                stand.setItemSlot(Heritage.slot(plan),Smithy.product(plan,85,"Test",plan.alloy()));
+            }
+            world.addFreshEntity(stand);
+        }
+        int n=0;
+        for(var item:Stations.ITEMS_BY_ID.values())
+            world.setBlock(at.offset(n%6*2-5,n++/6*2,-7),item.get().getBlock().defaultBlockState(),2);
+    }
     public static String test(ServerLevel world){
         var recipes=world.getServer().getRecipeManager();
         for(String key:Stations.ITEMS_BY_ID.keySet())
@@ -38,10 +60,46 @@ public final class WorkshopTest {
             var item=out.getItem(0);
             check(plan.equals(Heritage.plan(item))&&item.getMaxDamage()==plan.life(60),"component round trip");
             if(i>=3)check(item.has(DataComponents.DYED_COLOR)&&item.has(DataComponents.EQUIPPABLE),"wearable");
+            else{
+                var stats=item.get(DataComponents.ATTRIBUTE_MODIFIERS);
+                for(String code:new String[]{i+"000000",i+"666662"}){
+                    var p=Plan.parse(code);
+                    var m=Smithy.product(p,85,"Test","Test").get(DataComponents.ATTRIBUTE_MODIFIERS);
+                    double hit=m.compute(Attributes.ATTACK_DAMAGE,1,EquipmentSlot.MAINHAND),swing=m.compute(Attributes.ATTACK_SPEED,4,EquipmentSlot.MAINHAND);
+                    check(Math.abs(hit-p.hit(85))<.01&&Math.abs(swing-p.swing())<.01,"the screen promises "+p.hit(85)+"/"+p.swing()+" but the item has "+hit+"/"+swing);
+                }
+            }
             String serial=Heritage.read(item).getStringOr("smithId","");
             check(ledger.redeem(serial)&&!ledger.redeem(serial),"one salvage per item");
         }
+        var smith=net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(world);
+        var mode=smith.gameMode.getGameModeForPlayer();
+        smith.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        var blade=Smithy.product(Plan.parse("0000000"),60,"Test","Iron");
+        int life=blade.getMaxDamage();
+        // An older item: growth in custom data, and as the last line of its description.
+        var old=Heritage.read(blade);old.putInt("growth",99);blade.set(DataComponents.CUSTOM_DATA,CustomData.of(old));
+        var lines=new java.util.ArrayList<>(blade.get(DataComponents.LORE).lines());int before=lines.size();
+        lines.add(Heritage.progress(99));blade.set(DataComponents.LORE,new net.minecraft.world.item.component.ItemLore(lines));
+        Heritage.grow(smith,blade,EquipmentSlot.MAINHAND,5);
+        Heritage.grow(smith,blade,EquipmentSlot.MAINHAND,5);
+        smith.setGameMode(mode);
+        check(Heritage.growth(blade).xp()==104&&!Heritage.read(blade).contains("growth")&&blade.get(DataComponents.LORE).lines().size()==before
+            &&blade.getMaxDamage()==life+50,"older growth is carried over once: "+Heritage.growth(blade)+" "+blade.getMaxDamage());
+        check(Heritage.GROWTH.get().ignoreSwapAnimation(),"growth makes the held item dip");
         check(Heritage.rank(99)==0&&Heritage.rank(100)==1&&Heritage.rank(500)==2&&Heritage.rank(2000)==3,"growth");
+        var at=new net.minecraft.core.BlockPos(4,300,4);
+        world.getChunkAt(at);
+        String[] stars=new String[4];
+        for(int i=0;i<4;i++){
+            var block=new net.minecraft.world.level.block.Block[]{Blocks.AIR,Blocks.SHORT_GRASS,Blocks.POPPY,Blocks.AIR}[i];
+            world.setBlock(at.below(),Blocks.GRASS_BLOCK.defaultBlockState(),2);
+            world.setBlock(at,block.defaultBlockState(),2);
+            world.setBlock(at.east(2),(i==3?Blocks.OAK_PLANKS:Blocks.AIR).defaultBlockState(),2);
+            stars[i]=String.valueOf(Starfall.safe(world,at));
+        }
+        for(var p:new net.minecraft.core.BlockPos[]{at,at.below(),at.east(2)})world.setBlock(p,Blocks.AIR.defaultBlockState(),2);
+        check(String.join(" ",stars).equals("true true false false"),"stars land on open ground and grass, not on flowers or beside a house: "+String.join(" ",stars));
         return "workshop OK: 11 recipes, 7 patterns, inventory conservation and salvage receipts";
     }
 }
