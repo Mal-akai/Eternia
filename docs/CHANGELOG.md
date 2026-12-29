@@ -6,6 +6,17 @@ Author: Aristotle. Requested by GOD/Noxys following playtesting.
 - Existing holders retain their archived mastery journal. Their retired bindings clear on login. A lost birth gift can be replaced free through /gifts (high-rarity choices where compatible; otherwise normal compatible choices). Existing pocket storage can be recovered through /eternia_mythic recover in survival or adventure, with overflow retained.
 - Launch test checks the retired registry, cast/grant rejection and saved-character migration. The previous full Mythic mechanics test remains available for when the powers return.
 
+# Instant fun: presents, a golden pig, bouncing mushrooms and a prize machine — 29 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys: "surface level content for the kiddos", things that need no knowledge and no trigger, and "players love gambling and gachas". Names and numbers are Claude's drafts. Everything about it: docs/INSTANT_FUN.md.
+
+- **Balloon presents** float down to you. Touch one and it bursts into prizes. The first comes after a minute.
+- **Goldie the golden pig** runs from you and spills treasure at every hit. **The 8th hit is the jackpot.**
+- **Boing shrooms:** giant mushrooms in new land that bounce you up to a chest.
+- **The Gobbler:** one Lucky Token, one prize. Five rarities, odds on the screen, **an Epic or better within 20 pulls**, and 12 Minikins to collect for a Mythic Satchel.
+- **Kill streaks** are cheered: DOUBLE, TRIPLE, RAMPAGE and up. **A rank that is ready to spend** is cheered too.
+- **The coach** shows which key to press when it helps: block, parry, dig in, slide down walls, use your power and more. `/fun tips off` turns it off.
+
 # Harder forging, stronger weapons, metals with powers — 29 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys: forging "feels really easy" and "the strength of the weapons is quite weak". The metals follow GOD/Noxys's notes. The numbers are Claude's and provisional.

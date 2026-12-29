@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "#eternia:minikins",
+  "#eternia:minikins",
+  "#eternia:minikins"
+ ],
+ "result": {
+  "id": "eternia:lucky_token",
+  "count": 2
+ }
+}

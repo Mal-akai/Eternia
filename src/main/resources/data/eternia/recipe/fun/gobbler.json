@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GLG",
+  "LSL",
+  "III"
+ ],
+ "key": {
+  "G": "minecraft:gold_ingot",
+  "L": "minecraft:glass",
+  "S": "minecraft:slime_ball",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "eternia:gobbler",
+  "count": 1
+ }
+}
