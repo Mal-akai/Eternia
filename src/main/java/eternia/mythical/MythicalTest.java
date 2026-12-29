@@ -21,6 +21,8 @@ public final class MythicalTest {
 
     public static String test(ServerLevel w) {
         BlockPos at = w.getRespawnData().pos().atY(230);
+        // On a used world the creatures of a chunk load in the background, and until then nothing in it can be hit.
+        w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 1);
         for (int x = -34; x <= 34; x++) for (int z = -34; z <= 34; z++) w.setBlock(at.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
         try { String gold = run(w, at); clear(w, at); return gold + "; " + ohmen(w, at); }
         catch (Exception e) { return "mythical beasts FAILED: " + e; }
