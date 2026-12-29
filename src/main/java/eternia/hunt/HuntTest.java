@@ -81,7 +81,7 @@ public final class HuntTest {
             else made.add(r.assemble(input).getItem());
         }
         if (n != 17) bad.add(n + " of 17 recipes loaded");
-        if (made.contains(eternia.forging.Forging.ORICHALCUM.get())) bad.add("Star Metal must only come from meteorites");
+        if (made.contains(eternia.forging.Forging.ORICHALCUM.get())) bad.add("Star Metal must only come from the stardust of fallen stars");
         for (String path : List.of("forging/orichalcum_ingot", "hunting/orichalcum_from_living_stone"))
             if (w.getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,Identifier.fromNamespaceAndPath("eternia",path))).isPresent())
                 bad.add("Star Metal recipe still loaded: " + path);

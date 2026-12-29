@@ -50,7 +50,7 @@ public final class Power {
         float amount = eternia.dev.EventHorizon.refraction(event) * Resistances.multiplier(target, source);
         // Magika circuits (general, any affinity): Power raises magical damage you deal; Ward lowers magical damage you take.
         boolean magical = source.is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC) || source.is(net.minecraft.world.damagesource.DamageTypes.MAGIC);
-        if (magical && source.getEntity() instanceof net.minecraft.server.level.ServerPlayer caster) amount *= (float) eternia.artisans.PlayerPoints.circuitPower(caster);
+        if (magical && source.getEntity() instanceof net.minecraft.server.level.ServerPlayer caster) amount *= (float) (eternia.artisans.PlayerPoints.circuitPower(caster) * eternia.forging.Metals.magic(caster));
         if (magical && target instanceof net.minecraft.server.level.ServerPlayer victim) amount *= (float) eternia.artisans.PlayerPoints.circuitWard(victim);
         Hit hit = Hit.read(source);
         // Dodge and critical hits (#28): every stat defaults to 0, so only gear and soul perks that raise them matter.

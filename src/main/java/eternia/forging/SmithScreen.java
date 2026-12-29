@@ -19,24 +19,36 @@ public final class SmithScreen extends Screen {
     private final ArrayList<Hit> hits=new ArrayList<>();
     private int x,y,mx,my;
     private boolean waiting;
-    private long strike;
+    private long strike,since=System.nanoTime();
+    /** Steps of waiting since the last press, the same count the server checks. */
+    private int waited(){return (int)Math.clamp((System.nanoTime()-since)/(UNIT*1000000L),0,LONGEST);}
+    private int wait;
     private int spark;
     private String hint;
     private record Hit(int x,int y,int w,int h,int key){
         boolean has(double a,double b){return a>=x&&b>=y&&a<x+w&&b<y+h;}
     }
     /** Smoke screenshots use an unpaid display-only fixture. No player inventory or journal edits. */
-    public static void preview(boolean hammer){
+    public static void preview(int stage){
         if(!eternia.dev.Smoke.ACTIVE)return;
-        String design="0335542", code=hammer?design:"", log="";
-        if(hammer){
+        String design="0335542",log="";
+        if(stage>0){
             Work demo=new Work(Plan.parse(design),312,2);
-            for(int i=0;i<32&&demo.slag>0;i++)demo.act(demo.hot()?2:demo.heat<demo.ideal?0:1);
-            demo.act(3);
-            for(int i=0;i<3;i++)while(demo.shape[i]>demo.target[i]&&demo.act(i)){}
-            log=demo.log;
+            for(int i=0,struck=0;i<150&&demo.stage<=stage&&(demo.stage<stage||stage==1&&struck<5||stage>1&&demo.steps<1);i++){
+                if(demo.stage==0){demo.act(4,demo.hot(4)?demo.slag>0?2:3:demo.heat(4)<demo.ideal?0:1);continue;}
+                if(demo.stage==1&&demo.shaped()){demo.act(1,15);continue;}
+                int k=2,wait=0;
+                if(demo.stage==1){
+                    k=0;while(demo.shape[k]<=demo.target[k])k++;
+                    if(demo.heat(30)<demo.ideal-demo.band){demo.act(4,14);continue;}
+                    struck++;
+                }
+                while(wait<400&&!demo.clean(wait,false))wait++;
+                demo.act(wait,k);
+            }
+            log=demo.log.toString();
         }
-        receive(new Smithy.View(0,312,2,code,log,design,"",false,new net.minecraft.nbt.CompoundTag()));
+        receive(new Smithy.View(0,312,2,stage>0?design:"",log,design,"",false,true,new net.minecraft.nbt.CompoundTag()));
     }
     static void receive(Smithy.View view){Minecraft.getInstance().gui.setScreen(new SmithScreen(view));}
     private SmithScreen(Smithy.View v){
@@ -59,6 +71,7 @@ public final class SmithScreen extends Screen {
         label(g,name,a+(w-font.width(name))/2,b+5,over?WHITE:GOLD);
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g,int mouseX,int mouseY,float delta){
+        wait=waited();
         x=(width-W)/2;y=(height-H)/2;mx=mouseX;my=mouseY;hits.clear();
         g.fill(0,0,width,height,0xa3090b10);
         rect(g,-2,-2,W+4,H+4,0xff896b46);rect(g,0,0,W,H,INK);
@@ -71,10 +84,10 @@ public final class SmithScreen extends Screen {
         for(int i=0;i<4;i++)rect(g,9+i*72,26,69,2,i<work.stage?TEAL:i==work.stage?GOLD:0xff3c4148);
         if(work.stage<2){
             int lo=work.ideal-work.band,hi=work.ideal+work.band;
-            label(g,"Heat "+work.heat+"  /  Work at "+lo+"–"+hi,11,35,work.hot()?TEAL:RED);
+            label(g,"Heat "+work.heat(wait)+"  /  Work at "+lo+"–"+hi,11,35,work.hot(wait)?TEAL:RED);
             rect(g,12,48,278,6,0xff513431);
             rect(g,12+lo*276/100,48,(hi-lo)*276/100,6,0xff388770);
-            rect(g,12+work.heat*276/100,46,2,10,WHITE);
+            rect(g,12+work.heat(wait)*276/100,46,2,10,WHITE);
         }
         switch(work.stage){
             case 0->crucible(g);
@@ -117,7 +130,7 @@ public final class SmithScreen extends Screen {
                 +"  •  Durability "+plan.life(60),152,WHITE);
             button(g,7,50,175,202,waiting?"Heating…":"Spend materials & begin");
         }
-        String need=plan==null?"":missing(plan);
+        String need=plan==null?"":plan.needsEnchantedForge()&&!view.enchanted()?"Needs an Engraving Table within 5 blocks":missing(plan);
         if(need.isEmpty()){
             if(plan!=null)center(g,hint.isEmpty()?"You have everything  •  uses 1 coal":hint,201,hint.isEmpty()?TEAL:RED);
         }else{
@@ -129,10 +142,10 @@ public final class SmithScreen extends Screen {
     private void crucible(GuiGraphicsExtractor g){
         for(int row=0;row<6;row++)rect(g,70+row*6,85+row*8,162-row*12,8,0xff373f49+row*0x030302);
         rect(g,65,80,172,10,0xff87929a);
-        rect(g,71,76,160,10,work.hot()?0xffffbb45:work.heat>work.ideal?0xfffff1c7:0xffbc5529);
+        rect(g,71,76,160,10,work.hot(wait)?0xffffbb45:work.heat(wait)>work.ideal?0xfffff1c7:0xffbc5529);
         for(int i=0;i<work.slag;i++)rect(g,79+i*20,76+(int)(2*Math.sin(System.currentTimeMillis()/230.0+i)),10,6,INK);
         center(g,"Slag remaining  "+work.slag,134,GOLD);
-        center(g,work.hot()?work.slag>0?"Good heat. Skim the slag.":"Good heat. Pour now!":work.heat<work.ideal?"Too cold. Press Heat.":"Too hot. Press Vent.",150,work.hot()?TEAL:RED);
+        center(g,work.hot(wait)?work.slag>0?"Good heat. Skim the slag.":"Good heat. Pour now!":work.heat(wait)<work.ideal?"Too cold. Press Heat.":"Too hot. Press Vent.",150,work.hot(wait)?TEAL:RED);
         button(g,0,10,174,72,"Heat +10");button(g,1,86,174,65,"Vent -5");
         button(g,2,155,174,65,"Skim -5");if(work.slag==0)button(g,3,224,174,68,"Pour");
     }
@@ -141,7 +154,7 @@ public final class SmithScreen extends Screen {
             int a=18+38*i,t=work.target[i]*8,h=work.shape[i]*8;
             Hit box=new Hit(x+a,y+59,35,79,i);hits.add(box);
             rect(g,a,59,35,79,box.has(mx,my)?0xff413b32:0xff232932);
-            rect(g,a+2,137-h,31,h,h==t?0xff57a899:h<t?0xffa54337:work.hot()?0xffef8736:0xff995533);
+            rect(g,a+2,137-h,31,h,h==t?0xff57a899:h<t?0xffa54337:work.hot(wait)?0xffef8736:0xff995533);
             rect(g,a+2,137-h,31,2,0xffffd58f);
             rect(g,a,137-t,35,2,WHITE);
             int diff=(h-t)/8;
@@ -149,36 +162,55 @@ public final class SmithScreen extends Screen {
         }
         long age=System.currentTimeMillis()-strike;
         if(age<210)for(int i=0;i<9;i++)rect(g,34+38*spark+(int)((i-4)*age/50),121-(int)(age*(i%3+1)/13),2,2,GOLD);
-        center(g,work.shaped()?"Perfect shape. Quench it!":work.hot()?"Strike to white lines. Left 1 • Right 2":work.heat<work.ideal?"Too cold. Press Reheat first.":"Too hot. Striking now costs quality.",155,work.shaped()?TEAL:work.hot()?WHITE:RED);
-        button(g,14,12,173,124,"Reheat +10");
-        button(g,15,142,173,148,work.shaped()?"Quench":"Accept uneven edge");
+        gauge(g,151,0xffb98a4e);
+        center(g,work.shaped()?"Perfect shape. Quench it!":!work.hot(wait)?work.heat(wait)<work.ideal?"Too cold. Press Reheat first.":"Too hot. Striking now costs quality."
+            :verdict("Click a bar when the hammer is in the green"),162,work.shaped()?TEAL:work.hot(wait)?tone():RED);
+        button(g,14,12,176,124,"Reheat +10");
+        button(g,15,142,176,148,work.shaped()?"Quench":"Accept uneven edge");
     }
+    /** The moving mark and the green zone it has to be in when the smith presses. */
+    private void gauge(GuiGraphicsExtractor g,int y,int back){
+        int goal=work.goal();double zone=work.zone(false);
+        rect(g,18,y,263,8,0xff232932);rect(g,18,y+3,263,2,back);
+        int from=(int)(263*Math.max(0,goal-zone)/100),to=(int)(263*Math.min(100,goal+zone)/100);
+        rect(g,18+from,y,to-from,8,0xff388770);
+        if(work.stage==1){   // a heavy blow needs the middle of the zone
+            double heavy=work.zone(true);
+            from=(int)(263*(goal-heavy)/100);to=(int)(263*(goal+heavy)/100);
+            rect(g,18+from,y+1,to-from,6,0xff57c39d);
+        }
+        rect(g,17+(int)(263*work.mark(wait)/100),y-2,3,12,WHITE);
+    }
+    private boolean fresh(){return work.lost>=0&&System.currentTimeMillis()-strike<700;}
+    private int tone(){return !fresh()?WHITE:work.lost==0?TEAL:RED;}
+    private String verdict(String otherwise){return !fresh()?otherwise:work.lost==0?"Clean!":"Mistimed  -"+work.lost;}
     private void finish(GuiGraphicsExtractor g){
         boolean bath=work.stage==2;
-        int target=bath?work.quenchTarget():work.edgeTarget(),value=bath?work.depth:work.angle;
-        center(g,(bath?"Immersion ":"Edge section ")+(work.steps+1)+" / "+(bath?3+work.plan.tier()/2:4),39,GOLD);
+        center(g,(bath?"Dip ":"Edge ")+(work.steps+1)+" / "+(bath?work.dipCount():4),39,GOLD);
+        double mark=work.mark(wait);
         if(bath){
-            rect(g,56,80,190,68,0xff25465c);
-            rect(g,56,80,190,2,0xff74daeb);
-            int tip=80+value*8;
-            rect(g,142,tip-44,18,44,0xffe49952);rect(g,145,tip-44,3,42,WHITE);
-            for(int i=0;i<=8;i++)rect(g,63,80+i*8,13,1,MUTED);
-            rect(g,59,80+target*8,184,2,TEAL);
+            // From white-hot through straw and purple to blue, as real steel does.
+            int[] colours={0xfffff0c0,0xffffc05a,0xffe8743a,0xffb8443c,0xff8a4a80,0xff4a5aa8,0xff2f4a6a};
+            rect(g,56,62,190,60,0xff25465c);rect(g,56,62,190,2,0xff74daeb);
+            int c=colours[Math.min(6,(int)(mark*7/100))];
+            rect(g,60,84,150,12,c);
+            for(int i=0;i<12;i++)rect(g,210+i,84+i/2,1,12-i,c);
+            for(int i=0;i<7;i++)rect(g,18+i*263/7,128,263/7+1,5,colours[i]);
         }else{
-            for(int row=-38;row<=38;row++){
-                int half=(int)Math.sqrt(38*38-row*row);
+            for(int row=-30;row<=30;row++){
+                int half=(int)Math.sqrt(30*30-row*row);
                 rect(g,151-half,102+row,half*2+1,1,0xff606975);
             }
-            rect(g,143,94,16,16,INK);
-            for(int i=0;i<91;i++){
-                rect(g,134+i,68+i*target/5,2,2,TEAL);
-                rect(g,134+i,63+i*value/5,2,5,GOLD);
+            rect(g,144,95,15,15,INK);
+            int lift=(int)((mark-work.goal())/11);
+            for(int i=0;i<120;i++){
+                rect(g,91+i,69,1,1,TEAL);
+                rect(g,91+i,68-lift+(i-60)*lift/60,1,3,Math.abs(mark-work.goal())<=work.zone(false)?0xfffff0c0:GOLD);
             }
         }
-        center(g,(bath?"Depth ":"Bevel ")+value+"  /  Target "+target,154,value==target?TEAL:WHITE);
-        button(g,1,9,174,85,bath?"Lift":"Shallower");
-        button(g,0,98,174,84,bath?"Lower":"Steeper");
-        button(g,2,186,174,107,bath?"Temper":"Grind");
+        gauge(g,136,bath?0xff3c4148:0xff606975);
+        center(g,verdict(bath?"Temper when the colour is in the green":"Grind when the edge is in the green"),154,tone());
+        button(g,2,75,176,152,bath?"Temper":"Grind");
     }
     private void result(GuiGraphicsExtractor g){
         int q=work.quality();
@@ -204,13 +236,15 @@ public final class SmithScreen extends Screen {
                     recipe[k]=(char)(48+Math.floorMod(recipe[k]-48+(right?-1:1),n));hint="";
                 }else if(Plan.parse(new String(recipe))!=null){
                     waiting=true;
-                    ClientPacketDistributor.sendToServer(new Smithy.Input(view.ticket(),-1,0,new String(recipe)));
+                    ClientPacketDistributor.sendToServer(new Smithy.Input(view.ticket(),-1,0,0,new String(recipe)));
                 }
             }else{
-                int step=work.log.length(),previous=work.stage;
-                if(work.stage==1&&k<7){strike=System.currentTimeMillis();spark=k;if(right)k+=7;}
-                if(k==16||work.act(k)){
-                    ClientPacketDistributor.sendToServer(new Smithy.Input(view.ticket(),step,k,""));
+                int step=work.actions,previous=work.stage,pause=waited();
+                if(work.stage==1&&k<7){spark=k;if(right)k+=7;}
+                if(k==16||work.act(pause,k)){
+                    since+=pause*(UNIT*1000000L);
+                    if(work.lost>=0)strike=System.currentTimeMillis();
+                    ClientPacketDistributor.sendToServer(new Smithy.Input(view.ticket(),step,pause,k,""));
                     if(k==16||view.split()&&work.stage!=previous)onClose();
                 }
             }

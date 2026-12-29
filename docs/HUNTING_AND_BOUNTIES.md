@@ -53,7 +53,7 @@ Parts drop only when a player makes the kill. Looting can add one more. Each par
 
 ## The metal chain
 
-These metals also have hunting recipes. Star Metal comes from fallen stars.
+These metals also have hunting recipes. Star Metal is made from the Stardust of fallen stars and Mythril.
 
 | Metal | Hunter's recipe | What the spoils replace |
 | --- | --- | --- |
