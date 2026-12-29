@@ -3,6 +3,7 @@ package com.eternia.glory.shop;
 import com.eternia.glory.GloryCommands;
 import com.eternia.glory.GloryInventory;
 import com.eternia.glory.GloryMod;
+import eternia.economy.Money;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiFunction;
@@ -24,6 +25,9 @@ public final class GloryShop {
     private GloryShop() {}
     private static final Map<String, BiFunction<ServerPlayer, ShopAct, String>> ACTIONS = new HashMap<>();
     static {
+        ACTIONS.put("ordinary_deposit", (p, a) -> Money.deposit(p, a.amount()==Integer.MAX_VALUE?Long.MAX_VALUE:a.amount()));
+        ACTIONS.put("ordinary_withdraw", (p, a) -> Money.withdraw(p, a.amount()));
+        ACTIONS.put("ordinary_change", (p, a) -> Money.exchange(p, Money.Coin.SILVER, 10)?"Changed into 10 silver coins.":"Not enough money or inventory space.");
         ACTIONS.put("deposit", (p, a) -> GloryCommands.shopDeposit(p, a.amount()));
         ACTIONS.put("withdraw", (p, a) -> GloryCommands.shopWithdraw(p, a.amount()));
         ACTIONS.put("gifts", (p, a) -> { eternia.creation.Creation.shop(p); return ""; });
@@ -48,7 +52,7 @@ public final class GloryShop {
     }
 
     private static ShopOpen state(ServerPlayer p, boolean open, Map<Item, Double> values, String notice) {
-        return new ShopOpen(open, ShopSettings.get(p.level().getServer()).odds(), Purse.bank(p), GloryInventory.count(p), values, notice);
+        return new ShopOpen(open, ShopSettings.get(p.level().getServer()).odds(), Purse.bank(p), GloryInventory.count(p), Money.bank(p), Money.balance(p), values, notice);
     }
 
     /** After an admin's change: everyone with the shop open sees the new odds and prices at once. */

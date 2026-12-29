@@ -43,6 +43,7 @@ public final class HalfDragonClient {
     static Identifier id(String path) { return Identifier.fromNamespaceAndPath("eternia", path); }
     static Identifier texture(String name) { return id("textures/entity/half_dragon/" + name + ".png"); }
 
+    static final ContextKey<Integer> MUTATION = new ContextKey<>(id("vesper_mutation"));
     static final ContextKey<Integer> STYLE = new ContextKey<>(id("appearance"));
     static final ModelLayerLocation ORNAMENTS = new ModelLayerLocation(id("appearance"), "main");
     static final ContextKey<Look> LOOK = new ContextKey<>(id("half_dragon"));
@@ -102,6 +103,8 @@ public final class HalfDragonClient {
     @SubscribeEvent static void state(RegisterRenderStateModifiersEvent e) {
         e.registerAvatarEntityModifier(new AvatarRenderStateModifier() {
             @Override public <T extends Avatar & ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
+                var mutation=avatar.getExistingDataOrNull(eternia.vesper.Vesper.LOOK);
+                if(!state.isSpectator&&mutation!=null&&mutation!=0)state.setRenderData(MUTATION,mutation);
                 var style = avatar.getExistingDataOrNull(eternia.race.RaceLook.STYLE);
                 if (!state.isSpectator && style != null && (style & 15) != 0)
                     state.setRenderData(STYLE, style);

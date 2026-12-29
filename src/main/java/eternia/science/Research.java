@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -180,6 +181,8 @@ public final class Research {
         if (p.getMainHandItem().has(DataComponents.LODESTONE_TRACKER) || p.getOffhandItem().has(DataComponents.LODESTONE_TRACKER)) quest(p, "f1");
         var j = PlayerPoints.journal(p);
         if (j.getIntOr("smithXP", 0) > 0) quest(p, "m1");
+        if (p.getY() > 250) quest(p, "b2");
+        if (p.getStats().getValue(Stats.CUSTOM.get(Stats.MINECART_ONE_CM)) >= 50_000) quest(p, "b1");
         if (p.level().isThundering() && p.level().canSeeSky(p.blockPosition()) && j.getIntOr("sciStorm", 0) < 120) {
             int s = j.getIntOr("sciStorm", 0) + 1;
             j.putInt("sciStorm", s);

@@ -135,7 +135,7 @@ final class Works extends SavedData {
         return out;
     }
     /** Watts a machine wants. */
-    static double demand(BlockState s) { return s.is(Science.PUMP.get()) ? 4000 : s.is(Science.LATHE.get()) ? 1000 : 0; }
+    static double demand(BlockState s) { return s.is(Science.PUMP.get()) || s.is(Science.HOIST.get()) ? 4000 : s.is(Science.LATHE.get()) ? 1000 : 0; }
 
     /** Splits up to this many watts over the machines that still want some, for one second. Returns what was used. */
     double send(ServerLevel l, BlockPos source, Direction.Axis only, double watts) {
@@ -165,7 +165,9 @@ final class Works extends SavedData {
     /** Half of the best any heat engine can do between the steam and the air it lets out into at 100 °C (Carnot). */
     static double efficiency(double temp) { return Math.max(0, .5 * (1 - 373.15 / (temp + 273.15))); }
 
-    private static double fuel(ItemStack s) {
+    /** Pieces of coal's worth of fuel in a list of items. */
+    static double count(Iterable<ItemStack> items) { double n = 0; for (var s : items) n += fuel(s) * s.getCount(); return n; }
+    static double fuel(ItemStack s) {
         if (s.is(Items.COAL) || s.is(Items.CHARCOAL)) return 1;
         if (s.is(Items.COAL_BLOCK)) return 9;
         return BuiltInRegistries.ITEM.getKey(s.getItem()).toString().equals("eternia:fire_mote") ? 4 : 0;
@@ -276,7 +278,7 @@ final class Works extends SavedData {
         }
         return empty;
     }
-    private static void take(Container c, net.minecraft.world.item.Item item, int n) {
+    static void take(Container c, net.minecraft.world.item.Item item, int n) {
         for (int i = 0; i < c.getContainerSize() && n > 0; i++) if (c.getItem(i).is(item)) n -= c.removeItem(i, n).getCount();
     }
     /** For the launch test. */

@@ -5,6 +5,16 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Science: Ages 1 and 2 are complete — 29 Dec 2026
+
+Author: Claude. All 12 technologies of the first two ages can be learned now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).
+
+- **Repeating Crossbow:** crank in 8 bolts, then shoot 4 a second.
+- **Rifle and Cannon:** slow, loud and strong. The Rifle hits for **20**, needs gunpowder and shot, and **monsters hear it**. Redstone fires the Cannon, and it never breaks blocks.
+- **Hoist:** a lift on iron chains that runs on turning power. **Sneak to go down.**
+- **Fast Rails:** minecarts go 20 blocks a second on straight track instead of 8.
+- **Airship:** 4 seats and a hold. **Put coal in, hold jump to rise, sprint to sink.**
+
 # Retire Time, Space and Reality — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys following playtesting.

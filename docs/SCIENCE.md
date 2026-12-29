@@ -45,12 +45,16 @@ Everything on the tree follows from this table. A moving magnet pushes current t
 | Water and Wind Wheels | 16 oak planks, 2 parts | 5 min | stand in a thunderstorm for 2 minutes | Wind Wheel, Water Wheel, Mana Pump |
 | Lodestones | 4 iron, 1 lodestone | 4 min | use a compass on a lodestone | 2 Bar Magnets |
 | Lenses | 8 glass, 2 amethyst | 4 min | look through a spyglass | Scholar's Lens |
+| Repeating Crossbow | 4 iron, 4 string | 4 min | kill something 30 blocks away with a crossbow | Repeating Crossbow, 16 Iron Bolts |
+| Hoists and Rails | 8 iron, 8 rails | 4 min | ride a minecart 500 blocks | Hoist, 16 Fast Rails |
+| Gunpowder Arms | 8 gunpowder, 8 iron, 2 parts | 8 min | survive a creeper blast | Rifle, Cannon, Iron and Copper Shot, Cannonballs |
+| Airships | 16 white wool, 8 coal, 4 parts | 8 min | climb above height 250 | Airship |
 | Precision Tools | 12 iron, 6 parts | 8 min | move 50 Mana with a pump | Lathe |
 | Steam Boiler | 16 coal, 8 iron, 8 copper | 8 min | kill a Steam Mephit | Steam Boiler |
 | Iron Wards | 2 iron blocks, 4 copper | 6 min | be hit by a magic attack | 2 Iron Wards |
 | Mana Gauge | 1 compass, 8 iron | 6 min | fill iron with a magnet | Mana Gauge |
 
-The other 40 are on the tree and marked as not in the game yet. Admins: `/science grant|clear <players> <id|all>`.
+That is all of Ages 1 and 2. The other 36 are on the tree and marked as not in the game yet. Admins: `/science grant|clear <players> <id|all>`.
 
 **Iron** holds 2 Mana per ingot in it (a block of iron 18, an anvil 62, a cauldron 14, a hopper 10, a trapdoor 8, a door 4 in each half). Copper and gold blocks, and lightning rods, carry it.
 
@@ -78,10 +82,22 @@ Power is counted in **watts**, once a second. Use any machine with an **empty ha
 
 A ward is 9 ingots of iron plate, so it holds **18 Mana**. A spell that hurts someone within 3 blocks behind it (the ward stands between them and the caster) loses **2 Mana for each point of damage** to the ward. A full ward lets the rest through. Empty it again with copper, a north pole, a pump, or by drinking from it. Poison comes from inside the body, so a ward does nothing for it.
 
+### Weapons
+
+- **Repeating Crossbow:** a hand crank gives about 100 watts, so 0.4 seconds of cranking puts 40 joules into the spring. A 30 gram bolt then leaves at √(2 × 40 / 0.03) = **51 m/s**. Hold to crank in up to 8, hold again to shoot 4 a second. About 5 damage each, and hits from its bolts do not wait for the usual half second. An **Iron Bolt** fired where the land has at least half its Mana takes 2 Mana along (+1 damage) and gives it to the land where it lands.
+- **Rifle:** 4 seconds to load 1 gunpowder and 1 shot. The ball leaves at **400 m/s**, falls at 9.81 m/s² and loses speed to the air. **20 damage** at the muzzle, less with the square of its speed: about 10 at 100 blocks. Iron Shot can take 6 Mana along (+3). **Copper is 14% denser**, so it keeps its speed better. Monsters within 32 blocks come to the noise.
+- **Cannon:** redstone fires it, from a barrel underneath. Signal 1 to 5 uses 1 gunpowder, 6 to 10 uses 2, more uses 3. **Energy goes with the powder, so speed goes with its square root:** 40, 57 or 69 m/s. 15 damage for each gunpowder, half of it within 2.5 blocks. Use it with an empty hand to raise the barrel by 15° up to 45°, where it reaches 163, 326 or 489 blocks before drag (the ball stops where chunks are not loaded). It never breaks blocks.
+
+### Moving about
+
+- **Hoist:** hang iron chains under it (up to 64) and give it power. Speed = power × 80% / weight: **1 kW lifts one person at 1 m/s**, two at half that, at most 4 m/s. Without power it holds you where you are. Sneak to go down.
+- **Fast Rails:** Minecraft holds carts to 8 m/s however hard they are pushed. On straight, level Fast Rails they go up to **20 m/s**. They still need powered rails to push them, and slow down by themselves before a bend, a slope or the end.
+- **Airship:** 4 seats, 27 slots, 2,200 m³ of air. Lift = volume × 1.2 kg × (1 − 288 K / inside temperature): **270 grams a cubic metre at 100 °C**. The ship weighs 250 kg and each person 80. Alone it floats level at **56 °C**. The burner gives 3 MW, so 1 coal lasts 8 seconds of burning, and warming it from cold takes about 5 coal. 2,900 kg of ship and air are slow to start and slow to stop. The engine reaches about 6 m/s on coal from the same hold. Storms carry it along. **Jump** burns, **Sprint** vents, WASD steers. The balloon is drawn smaller than 2,200 m³, or nobody could park it, and only the hull bumps into things.
+
 Test values, chosen for play and not measured in any lab: 2 Mana per ingot, the 10 minute half-life, how fast lines work, 2 Mana per point of spell damage, 2 kJ per Mana, wind speeds.
 
 ## For developers
 
-Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Wards` the iron wards. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
+Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Airship` the airship, `Wards` the iron wards. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
 
 Sources: symmetrical Maxwell equations and the force on a magnetic charge, arXiv physics/0508099. Fission energy and the neutrinos' share, arXiv 1212.6625. Curie temperatures, supermagnete.de. Wind power, Betz limit, steam pressure against temperature and the Carnot limit are textbook formulas; the boiler uses the engineer's rule (T/100)⁴ bar, which gives 10.5 at 180 °C where steam tables say 10.0.

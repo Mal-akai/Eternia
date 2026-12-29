@@ -22,6 +22,9 @@
     "eternia:steam_boiler",
     "eternia:mana_pump",
     "eternia:lathe",
-    "eternia:iron_ward"
+    "eternia:iron_ward",
+    "eternia:hoist",
+    "eternia:cannon",
+    "eternia:fast_rail"
   ]
 }

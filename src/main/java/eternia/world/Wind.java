@@ -29,7 +29,7 @@ public final class Wind {
     }
 
     /** The wind's direction (unit vector, horizontal), turning once around over about two in-game days. */
-    static Vec3 direction(long gameTime) {
+    public static Vec3 direction(long gameTime) {
         double a = gameTime / 48000.0 * Math.PI * 2;
         return new Vec3(Math.cos(a), 0, Math.sin(a));
     }
