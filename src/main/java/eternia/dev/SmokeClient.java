@@ -206,7 +206,8 @@ public final class SmokeClient {
             // Sacred Relics: each held by a stand-in, then in the player's own hands.
             case 65 -> relics(mc);
             case 66 -> log(mc, "39-relics-held");
-            case 67 -> { op(mc, "gamemode survival"); hold(mc, "mjolnir", "aegis"); }
+            // The dragon the server test leaves loose at spawn can fly up here, so nothing may hurt the player until 89.
+            case 67 -> { op(mc, "effect give @s minecraft:resistance infinite 4 true"); op(mc, "gamemode survival"); hold(mc, "mjolnir", "aegis"); }
             case 68 -> { log(mc, "40-relic-mjolnir-aegis"); }
             case 69 -> { hold(mc, "aegis", ""); mc.options.keyUse.setDown(true); }
             case 70 -> { log(mc, "41-relic-aegis-raised"); }
