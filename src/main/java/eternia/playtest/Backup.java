@@ -25,7 +25,7 @@ import net.neoforged.neoforge.attachment.AttachmentHolder;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-/** Who may use the playtest menu, and each tester's character from before the tests. Saved with the world. */
+/** Whether the playtest menu is on in this world, and each tester's character from before the tests. Saved with the world. */
 final class Backup extends SavedData {
     private static final SavedDataType<Backup> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath("eternia", "playtest"),
         Backup::new, CompoundTag.CODEC.xmap(Backup::new, b -> b.data), null);
@@ -36,11 +36,8 @@ final class Backup extends SavedData {
 
     private CompoundTag part(String name) { if (!data.contains(name)) data.put(name, new CompoundTag()); return data.getCompoundOrEmpty(name); }
 
-    boolean tester(UUID id) { return part("testers").contains(id.toString()); }
-    void tester(UUID id, boolean on) {
-        if (on) part("testers").putBoolean(id.toString(), true); else part("testers").remove(id.toString());
-        setDirty();
-    }
+    boolean on() { return data.getBooleanOr("on", false); }
+    void on(boolean on) { data.putBoolean("on", on); setDirty(); }
 
     boolean has(ServerPlayer p) { return part("saved").contains(p.getStringUUID()); }
 

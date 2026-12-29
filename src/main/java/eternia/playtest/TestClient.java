@@ -8,7 +8,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/** Client only: the U key and what the server sends. */
+/** Client only: the U key (it does nothing for someone who is not an operator) and what the server sends. */
 public final class TestClient {
     private TestClient() {}
     static final KeyMapping OPEN = new KeyMapping(TestClientKeys.OPEN, InputConstants.KEY_U, eternia.codex.Keys.CATEGORY);
@@ -17,7 +17,8 @@ public final class TestClient {
         bus.addListener((RegisterKeyMappingsEvent e) -> e.register(OPEN));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
             var mc = Minecraft.getInstance();
-            while (OPEN.consumeClick()) if (mc.player != null && mc.gui.screen() == null) mc.player.connection.sendCommand("playtest");
+            while (OPEN.consumeClick()) if (mc.player != null && mc.gui.screen() == null
+                && mc.player.connection.getCommands().getRoot().getChild("playtest") != null) mc.player.connection.sendCommand("playtest");
         });
     }
 

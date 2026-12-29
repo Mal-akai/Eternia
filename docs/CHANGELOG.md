@@ -10,9 +10,9 @@ Author: Aristotle. Requested by GOD/Noxys following playtesting.
 
 Author: Claude. Requested by GOD: a temporary system that lets people test things easier, with resets.
 
+- **Off until an operator types /playtest on**, and for **operators only**. Nobody else can see the command, every press is checked again and logged. /playtest undo <player> puts a tester back.
 - **Press U or type /playtest** for a menu of every race, ability, item, creature, disaster and site, with search.
 - **Your character is saved before your first test.** Put me back returns items, race, powers, health and place. Other resets: heal, powers, new character, inventory, creatures, weather and disasters, dungeons.
-- **Only** operators, the owner of a singleplayer world and players named with /playtest allow can use it.
 - Land broken by a disaster is not repaired. Adding buttons and taking the menu out: docs/PLAYTEST_MENU.md.
 
 # Tried with two real players — 29 Dec 2026

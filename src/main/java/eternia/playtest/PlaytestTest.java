@@ -20,6 +20,10 @@ public final class PlaytestTest {
     private PlaytestTest() {}
 
     private static final List<String> BAD = new ArrayList<>();
+    private static void rights(ServerPlayer p, boolean operator) {
+        var list = p.level().getServer().getPlayerList();
+        if (operator) list.op(p.nameAndId()); else list.deop(p.nameAndId());
+    }
     private static void check(boolean ok, String what) { if (!ok) BAD.add(what); }
     private static void press(ServerPlayer p, String command) { check(TestMenu.find(command) != null, "no button for " + command);
         String said = Playtest.press(p, command).getString();
@@ -30,7 +34,7 @@ public final class PlaytestTest {
     public static String sweep(ServerLevel l) {
         var at = l.getRespawnData().pos();
         var p = Mock.join(l, "sweeper", at.getX() + .5, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, at.getX(), at.getZ()) + 1, at.getZ() + .5);
-        Backup.of(l.getServer()).tester(p.getUUID(), true);
+        rights(p, true); Backup.of(l.getServer()).on(true);
         var refused = new ArrayList<String>();
         int pressed = 0;
         var spot = p.position();
@@ -46,7 +50,7 @@ public final class PlaytestTest {
             if (page.name().equals("Creatures")) Playtest.creatures(p);
             if (page.name().equals("Items")) p.getInventory().clearContent();
         }
-        Mock.leave(p);
+        rights(p, false); Mock.leave(p);
         return "playtest sweep pressed " + pressed + ", refused: " + String.join("\n  ", refused);
     }
 
@@ -70,12 +74,22 @@ public final class PlaytestTest {
                 }
             }
 
-            // Strangers may not press anything; people who were let in may.
+            // Two locks: the menu must be on in this world, and the player must be an operator. Everyone else cannot even see it.
+            var backup = Backup.of(l.getServer());
+            check(!backup.on(), "the menu was on in a new world");
+            backup.on(true);
             Playtest.press(p, "gamemode creative");
-            check(!p.isCreative() && !Backup.of(l.getServer()).has(p), "a stranger used the menu");
-            Backup.of(l.getServer()).tester(p.getUUID(), true);
+            check(!p.isCreative() && !backup.has(p), "a player who is no operator used the menu");
+            for (String c : List.of("playtest", "playtest on", "playtest heal", "playtest race elf", "playtest undo @s"))
+                check(commands.parse(c, p.createCommandSourceStack()).getContext().getNodes().isEmpty(), "a player who is no operator can see /" + c);
+            rights(p, true); backup.on(false);
+            Playtest.press(p, "gamemode creative");
+            p.level().getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack(), "playtest race elf");
+            check(!p.isCreative() && !backup.has(p) && !Physiology.race(p).equals("elf"), "the menu worked while it was off");
+            p.level().getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack(), "playtest on");
+            check(backup.on(), "an operator could not turn it on");
             Playtest.press(p, "op @s");
-            check(!p.createCommandSourceStack().permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER), "a command that is not on the menu ran");
+            check(!backup.has(p), "a command that is not on the menu ran");
 
             // A character with something to lose.
             p.getInventory().setItem(3, new ItemStack(Items.DIAMOND, 7));
@@ -145,13 +159,17 @@ public final class PlaytestTest {
             check(p.experienceLevel == 12 && p.getFoodData().getFoodLevel() == 9 && !p.isCreative() && keys.equals(p.getData(Progress.SLOTTED)), "put me back: xp, food, mode or keys " + p.getData(Progress.SLOTTED));
             check(Math.abs(p.getX() - x) < .01 && Math.abs(p.getY() - y) < .01, "put me back: place");
             check(Physiology.race(p).equals("elf") && !Backup.of(l.getServer()).has(p), "put me back: race or a save left behind");
-            Backup.of(l.getServer()).tester(p.getUUID(), false);
-            Playtest.press(p, "gamemode creative");
-            check(!p.isCreative(), "a removed tester still used the menu");
+            // Someone who loses their rights halfway: locked out at once, and an operator (here the server) can still undo their tests.
+            press(p, "gamemode creative");
+            rights(p, false); backup.on(false);
+            Playtest.press(p, "gamemode spectator");
+            check(p.isCreative(), "a player who lost their rights still used the menu");
+            l.getServer().getCommands().performPrefixedCommand(l.getServer().createCommandSourceStack(), "playtest undo " + p.getScoreboardName());
+            check(!p.isCreative() && !backup.has(p), "undo did not put them back");
         } catch (RuntimeException e) {
             eternia.dev.Smoke.LOG.error("playtest tools test failed", e);
             BAD.add(e.toString());
-        } finally { Mock.leave(p); }
+        } finally { Backup.of(l.getServer()).on(false); rights(p, false); Mock.leave(p); }
         return BAD.isEmpty() ? "playtest tools OK: " + buttons + " buttons" : "playtest tools FAILED: " + BAD;
     }
 }

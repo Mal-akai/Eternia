@@ -42,13 +42,16 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  * menu"). A clickable menu for playtesters. To take it out before a real release, see docs/PLAYTEST_MENU.md, or set
  * {@link #ENABLED} to false, which removes the key, the command and the messages.
  *
- * <p>Operators may use it, whoever owns a singleplayer world, and anyone an operator named with /playtest allow.
+ * <p>Locks (GOD: "can't be used unless op'd"): it is off in every world until an operator types /playtest on, and only
+ * operators can see or use the command, the menu and its buttons. Every press is checked again and written to the log.
  */
 public final class Playtest {
     private Playtest() {}
     public static final boolean ENABLED = true;
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("EterniaPlaytest");
     static final String DUMMY = "eternia_playtest_dummy";
-    static final Component NOT_YOU = Component.literal("The playtest menu is for testers. An operator can let you in: /playtest allow <your name>");
+    static final Component OFF = Component.literal("The playtest menu is off in this world. Turn it on with /playtest on");
+    static final Component NOT_YOU = Component.literal("Only operators can use the playtest menu.");
 
     public static void register(IEventBus bus) {
         if (!ENABLED) return;
@@ -63,10 +66,8 @@ public final class Playtest {
     }
 
     private static boolean operator(CommandSourceStack s) { return s.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER); }
-    static boolean allowed(ServerPlayer p) {
-        var server = p.level().getServer();
-        return operator(p.createCommandSourceStack()) || server.isSingleplayerOwner(p.nameAndId()) || Backup.of(server).tester(p.getUUID());
-    }
+    static boolean operator(ServerPlayer p) { return operator(p.createCommandSourceStack()); }
+    static boolean on(ServerPlayer p) { return Backup.of(p.level().getServer()).on(); }
 
     static void open(ServerPlayer p) {
         PacketDistributor.sendToPlayer(p, new TestMessages.Show(TestMenu.pages(), Component.empty()));
@@ -76,7 +77,13 @@ public final class Playtest {
     static Component press(ServerPlayer p, String command) {
         var e = TestMenu.find(command);
         if (e == null || !p.isAlive()) return Component.empty();
-        if (!allowed(p)) { p.sendSystemMessage(NOT_YOU); return NOT_YOU; }
+        if (!operator(p) || !on(p)) {
+            LOG.warn("{} tried a playtest button without {}: {}", p.getScoreboardName(), operator(p) ? "the menu being on" : "being an operator", command);
+            var no = operator(p) ? OFF : NOT_YOU;
+            p.sendSystemMessage(no);
+            return no;
+        }
+        LOG.info("{} pressed {}", p.getScoreboardName(), command.replace('\n', ';'));
         var said = new ArrayList<Component>();
         boolean undo = command.equals("playtest restore") || command.equals("playtest save");
         if (Creation.pending(p) && !undo && !command.startsWith("playtest race") && !command.equals("playtest skip"))
@@ -104,16 +111,18 @@ public final class Playtest {
     @FunctionalInterface private interface Work { String on(ServerPlayer p) throws com.mojang.brigadier.exceptions.CommandSyntaxException; }
     /** Text that starts with "!" means it did not work. */
     private static int run(CommandSourceStack s, Work work) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        String text = work.on(s.getPlayerOrException());
+        var p = s.getPlayerOrException();
+        if (!on(p)) { s.sendFailure(OFF); return 0; }
+        String text = work.on(p);
         if (text.startsWith("!")) { s.sendFailure(Component.literal(text.substring(1))); return 0; }
         s.sendSuccess(() -> Emphasis.CHAT.of(text), false);
         return 1;
     }
 
     private static void commands(RegisterCommandsEvent e) {
-        var root = Commands.literal("playtest").executes(c -> {
+        var root = Commands.literal("playtest").requires(Playtest::operator).executes(c -> {
             var p = c.getSource().getPlayerOrException();
-            if (!allowed(p)) { c.getSource().sendFailure(NOT_YOU); return 0; }
+            if (!on(p)) { c.getSource().sendFailure(OFF); return 0; }
             open(p);
             return 1;
         });
@@ -128,14 +137,14 @@ public final class Playtest {
         tool(root, "creatures", p -> "Removed **" + creatures(p) + "** creatures.");
         tool(root, "dummy", Playtest::dummy);
         tool(root, "star", p -> eternia.forging.Forging.star(p) ? "A star is falling." : "!No open natural ground within 48 blocks, or a star is already falling.");
-        root.then(Commands.literal("race").requires(Playtest::mayUse).then(Commands.argument("race", StringArgumentType.word())
+        root.then(Commands.literal("race").then(Commands.argument("race", StringArgumentType.word())
             .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(PlaytestRace.ALL, b))
             .executes(c -> run(c.getSource(), p -> {
                 String race = StringArgumentType.getString(c, "race");
                 if (Creation.pending(p) && !skip(p)) return "!Could not finish the character.";
                 return PlaytestRace.become(p, race) ? "You are now: **" + race + "**." : "!Unknown race.";
             }))));
-        root.then(Commands.literal("scroll").requires(Playtest::mayUse).then(Commands.argument("skill", StringArgumentType.word())
+        root.then(Commands.literal("scroll").then(Commands.argument("skill", StringArgumentType.word())
             .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Skills.universal(), b))
             .executes(c -> run(c.getSource(), p -> {
                 String id = StringArgumentType.getString(c, "skill");
@@ -143,25 +152,28 @@ public final class Playtest {
                 p.getInventory().placeItemBackInInventory(Skills.book(id), net.minecraft.util.Prediction.SERVER_ONLY);
                 return "Here is your scroll.";
             }))));
-        root.then(Commands.literal("site").requires(Playtest::mayUse).then(Commands.argument("site", StringArgumentType.word())
+        root.then(Commands.literal("site").then(Commands.argument("site", StringArgumentType.word())
             .executes(c -> run(c.getSource(), p -> site(p, StringArgumentType.getString(c, "site"))))));
         for (boolean on : new boolean[] {true, false})
-            root.then(Commands.literal(on ? "allow" : "deny").requires(Playtest::operator).then(Commands.argument("players", EntityArgument.players()).executes(c -> {
-                var who = EntityArgument.getPlayers(c, "players");
-                for (var p : who) {
-                    Backup.of(p.level().getServer()).tester(p.getUUID(), on);
-                    p.level().getServer().getCommands().sendCommands(p);
-                    p.sendSystemMessage(on ? Emphasis.CHAT.of("You are a **playtester** now. Open the menu with ").append(Component.keybind(TestClientKeys.OPEN).withStyle(net.minecraft.ChatFormatting.BOLD)).append(" or /playtest.")
-                        : Component.literal("You are no longer a playtester."));
-                }
-                c.getSource().sendSuccess(() -> Component.literal(who.size() + (on ? " may use the playtest menu." : " may no longer use the playtest menu.")), true);
-                return who.size();
-            })));
+            root.then(Commands.literal(on ? "on" : "off").executes(c -> {
+                Backup.of(c.getSource().getServer()).on(on);
+                c.getSource().sendSuccess(() -> on ? Emphasis.CHAT.of("The playtest menu is **on** in this world, for operators only. Open it with ").append(Component.keybind(TestClientKeys.OPEN).withStyle(net.minecraft.ChatFormatting.BOLD)).append(" or /playtest.")
+                    : Emphasis.CHAT.of("The playtest menu is **off** in this world."), true);
+                return 1;
+            }));
+        // For a tester who lost their rights, or who is still changed after the menu went off. Works while it is off.
+        root.then(Commands.literal("undo").then(Commands.argument("players", EntityArgument.players()).executes(c -> {
+            int done = 0;
+            for (var p : EntityArgument.getPlayers(c, "players")) if (Backup.of(c.getSource().getServer()).restore(p)) done++;
+            int n = done;
+            if (n == 0) c.getSource().sendFailure(Component.literal("None of them has anything to go back to."));
+            else c.getSource().sendSuccess(() -> Component.literal(n + (n == 1 ? " player is" : " players are") + " back to how they were before testing."), true);
+            return n;
+        })));
         e.getDispatcher().register(root);
     }
-    private static boolean mayUse(CommandSourceStack s) { return operator(s) || s.getEntity() instanceof ServerPlayer p && allowed(p); }
     private static void tool(LiteralArgumentBuilder<CommandSourceStack> root, String name, Work work) {
-        root.then(Commands.literal(name).requires(Playtest::mayUse).executes(c -> run(c.getSource(), work)));
+        root.then(Commands.literal(name).executes(c -> run(c.getSource(), work)));
     }
 
     /** Lets go of everything an ability holds in the world: shadows, contracts, bodies, flags. */

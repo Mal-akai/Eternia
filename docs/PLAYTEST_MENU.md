@@ -4,7 +4,8 @@ Try any part of Eternia without typing commands, then put yourself back. Made fo
 
 ## Use it
 
-- Press **U**, or type **`/playtest`**.
+- An operator turns it on once per world: **`/playtest on`**.
+- Then press **U**, or type **`/playtest`**.
 - **Your character is saved by itself** before your first test. **Reset > Put me back** returns your items, race, powers, health and place.
 - Buttons that delete or change a lot ask for a **second click**.
 - Every page has a **search box**.
@@ -21,13 +22,15 @@ Try any part of Eternia without typing commands, then put yourself back. Made fo
 
 **Resets cannot repair land.** Craters, mountains and built sites stay. Use a test world.
 
-## Who can use it
+## The locks
 
-- **Singleplayer:** the owner of the world, cheats or not.
-- **Servers:** operators, and players an operator names with **`/playtest allow <player>`** (`/playtest deny <player>` takes it back).
-- Everyone else is refused by the server. It only runs commands that are on the menu.
+1. **Off by default.** Every world starts with the menu off. An operator types **`/playtest on`** once per world, and `/playtest off` when testing is over.
+2. **Operators only.** In singleplayer that means a world with **cheats on**. Everyone else cannot see the command, and the key does nothing for them.
+3. **Checked on every press, by the server.** Someone who loses operator rights is locked out at once, even with the menu open.
+4. **Only commands that are on the menu run.** A changed client cannot send its own.
+5. **Every press is written to the server log**, with the player's name (`EterniaPlaytest`).
 
-A named tester can press every button, disasters included. They get no other operator commands.
+**`/playtest undo <player>`** puts someone back to how they were before testing. It works while the menu is off, and for players who are no longer operators.
 
 ## Add a button
 
@@ -44,7 +47,7 @@ TestMenu.add("World", "Neutrino bomb", "Lands 40 blocks ahead.", "mytech bomb", 
 
 ## Check it
 
-- The launch test checks every button's command, refusal of strangers, the resets and the saved character.
+- The launch test checks every button's command, that only operators get in and only while it is on, the resets and the saved character.
 - `PLAYTEST_ONLY=1 ./gradlew runServer -Psmoke` presses **every button** and lists the ones that refuse. The world it leaves is a mess (deep winter, floods, open dungeons), so do not run the client tests on it.
 
 ## Turn it off or remove it
