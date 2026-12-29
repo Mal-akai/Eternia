@@ -43,6 +43,15 @@ Author: Claude. Asked for by GOD/Noxys (29 Dec 2026). Full rules: `docs/COMBAT_M
 - **Tested** with two real clients on a dedicated server, and in the launch test with two stand-in players.
 - **PROVISIONAL:** every number, and that monsters follow the same rules as players.
 
+# Forging screens with real scenes — 29 Dec 2026
+
+Author: Claude. GOD/Noxys found the smithing menu "a little cheap and flat".
+
+- **Every step has its own painted scene:** a workbench with a drawing of your item, a brick hearth with a crucible over the coals, an anvil, a water trough and a turning grindstone, all in an oak and iron frame.
+- **It moves:** flames grow with the heat, metal glows in its real heat colour, hammer blows throw sparks, the bath bubbles and steams, and the grindstone sprays sparks while your timing is right.
+- **The design page shows real ingots and a large picture of what you will make.**
+- The rules, timing and buttons are the same.
+
 # Harder forging, stronger weapons, metals with powers — 29 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys: forging "feels really easy" and "the strength of the weapons is quite weak". The metals follow GOD/Noxys's notes. The numbers are Claude's and provisional.

@@ -94,6 +94,8 @@ public final class TestMenu {
         put(e, "Lift the soul seal", "Your Tao can grow past 10.", "eternia admin unseal @s");
         put(e, "+500 physical points", "Spend them in the Codex.", "eternia admin points @s 500");
         put(e, "1,000 Tao", "Sets your Tao to 1,000 of 1,000, which also earns soul points.", "eternia admin unseal @s\neternia admin tao @s 1000 1000");
+        put(e, "Learn every technology", "Fills the Science page of your Codex.", "science grant @s all");
+        put(e, "Forget every technology", "Studies and shortcut quests start over too.", "science clear @s all", CONFIRM);
         put(e, "64 God Coins", "For rolls and the Glory shop.", "give @s eternia_glory:god_coin 64");
         put(e, "Survival mode", "Creatures ignore you in Creative, so use this to be attacked.", "gamemode survival");
         put(e, "Creative mode", "Fly, and take any item.", "gamemode creative");
@@ -140,9 +142,10 @@ public final class TestMenu {
         put(e, "Practice dummy", "Stands still, never dies, and shows how hard you hit.", "playtest dummy", CLOSE);
         String far = "execute rotated ~ 0 positioned ^ ^ ^16 run ", near = "execute rotated ~ 0 positioned ^ ^1 ^6 run ";
         put(e, "Aurelith, the crystal dragon", "Use open ground.", far + "mythical summon aurelith", CLOSE);
-        put(e, "Aurelith: skip to its big blast", "Sets its savings to 100%. Hide behind something solid.", "mythical energy 100", CLOSE);
-        put(e, "Aurelith: stun it", "Bankrupts it.", "mythical bankrupt", CLOSE);
-        put(e, "Aurelith: allow it again", "If it is lost, or resting after a fight.", "mythical wake");
+        put(e, "Ohmen, the storm beast", "Use open ground.", far + "mythical summon ohmen", CLOSE);
+        put(e, "Mythical Beast: full energy", "Skips to its big blast. Hide behind something solid.", "mythical energy 100", CLOSE);
+        put(e, "Mythical Beast: stun it", "Breaks it open for a while.", "mythical bankrupt", CLOSE);
+        put(e, "Mythical Beasts: allow them again", "If one is lost, or resting after a fight.", "mythical wake");
         for (Kind k : Kind.values()) put(e, "Mimic: " + title(k.id()), "Hides as a " + k.box + " three blocks ahead of you.", "mimic hide " + k.id(), CLOSE);
         put(e, "Wild dragon", "One that belongs where you stand.", "dragonkind wild", CLOSE);
         for (String build : List.of("tank", "blitzer", "reaver", "powerhouse")) put(e, "Fire dragon, prime, " + build, "Drops loot.", far + "dragonkind hunt fire prime " + build, CLOSE);

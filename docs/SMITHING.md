@@ -18,6 +18,8 @@ Projects that were half done before this update go back to the anvil with their 
 
 Half Pure Mythril gives +1 to eligible ink inscriptions. A solid Pure Mythril head, guard or binding gives +2. Bonuses never stack above +2. Single-level enchantments, spell pages, blade seals and ink unlock requirements are unchanged. Anvil books do not add this bonus. Try a full inventory, two smiths using one table, a broken table, death, logout and restarting the server mid-project.
 
+The pictures of every step are painted by `tools/forge_screens.py` into `textures/gui/forge`; a resource pack can replace them. Fire, sparks, steam and the turning wheel are drawn by `SmithScreen`.
+
 ## The metals
 
 Sword damage is for a solid blade with an iron guard at 60% quality. Quality, mixes and the guard change it. Vanilla diamond is 7 and netherite 8.
