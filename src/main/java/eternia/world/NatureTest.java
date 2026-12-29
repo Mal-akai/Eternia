@@ -30,6 +30,7 @@ public final class NatureTest {
         try{
             l.setBlockAndUpdate(pos.below(),Blocks.GRASS_BLOCK.defaultBlockState());
             l.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());l.setBlockAndUpdate(pos.east(),Blocks.AIR.defaultBlockState());
+            check(l.getBlockState(pos.below()).is(Blocks.GRASS_BLOCK),"temporary soil pad: "+l.getBlockState(pos.below())+" at "+pos.below());
             for(var k:Flora.Kind.values()){
                 var mature=Flora.state(k,2);var seed=Flora.state(k,0);
                 check(seed.canSurvive(l,pos)&&mature.canSurvive(l,pos),"soil support "+k.id);

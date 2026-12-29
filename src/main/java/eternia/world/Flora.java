@@ -82,7 +82,7 @@ public final class Flora {
     }
     static BlockState state(Kind k,int age) { return PLANTS.get(k).get().defaultBlockState().setValue(AGE,age); }
     static boolean soil(BlockState s) {
-        return s.is(BlockTags.DIRT) || s.is(Blocks.SAND) || s.is(Blocks.RED_SAND) || s.is(Blocks.GRAVEL) || s.is(Blocks.MUD);
+        return s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.DIRT) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.PODZOL) || s.is(Blocks.ROOTED_DIRT) || s.is(BlockTags.DIRT) || s.is(Blocks.SAND) || s.is(Blocks.RED_SAND) || s.is(Blocks.GRAVEL) || s.is(Blocks.MUD);
     }
     static boolean fits(ServerLevel l,BlockPos pos,Kind k) {
         if (!l.isLoaded(pos) || pos.getY() >= l.getMaxY()-1 || !l.getBlockState(pos).isAir()

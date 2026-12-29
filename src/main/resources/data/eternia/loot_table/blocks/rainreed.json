@@ -9,18 +9,21 @@
           "name": "eternia:rainreed"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "eternia:rainreed",
-          "properties": {
-            "age": "2"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "block": "eternia:rainreed",
+            "properties": {
+              "age": "2"
+            },
+            "type": "minecraft:block_state_property"
+          },
+          {
+            "type": "minecraft:survives_explosion"
           }
-        },
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+        ]
+      }
     }
   ]
 }
