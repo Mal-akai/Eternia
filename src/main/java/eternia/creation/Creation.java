@@ -346,6 +346,7 @@ public final class Creation {
         if (kind.id().equals("human")) eternia.race.Birth.give(p, born);
         d.putString("firstLesson", seal.answer().scroll());
         d.putInt("lessonMask", 0);
+        PlayerPoints.settleGranted(p);
         d.putString("background", bg.id());
         d.putString("gift", gift);
         PlayerPoints.save(p);
