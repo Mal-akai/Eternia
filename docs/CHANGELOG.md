@@ -52,13 +52,14 @@ Author: Claude. GOD put Claude in charge of the science and asked for it to be a
 
 Author: Claude. Asked for by GOD/Noxys (29 Dec 2026). Full rules: `docs/COMBAT_MECHANICS.md`.
 
-- **Guards break.** A sword used to stop every frontal blow for ever. Its guard is now a small bar that blows wear down; axes and falling blows do it twice as fast.
+- **Blocking a blow takes timing.** A sword held up stops shots only. Raise it within 0.75 seconds before a blow to block, within 0.3 seconds to parry. Up to 300 ms of a player's delay is made up for, and everything is counted in server ticks.
+- **Guards break.** The guard is a small bar that blocked blows wear down; axes and falling blows do it twice as fast.
 - **A parry opens a riposte.** The attacker reels for a moment and your next blow is half as strong again. Haste II stays. Hammering right-click no longer parries.
 - **Parried shots fly back** at whoever fired them.
 - **Plunge:** hold C while falling onto a foe. It goes through a guard.
 - **`/duel NAME`:** a friendly fight. Nobody dies or loses items.
 - **Everyone sees it:** new poses for reeling and plunging, with sparks, sounds and a short message.
-- **Tested** with two real clients on a dedicated server, and in the launch test with two stand-in players.
+- **Tested** with two real clients on a dedicated server, with 0, 150, 300 and 500 ms of added delay and with a server at half speed, and in the launch test with two stand-in players.
 - **PROVISIONAL:** every number, and that monsters follow the same rules as players.
 
 # Forging screens with real scenes — 29 Dec 2026

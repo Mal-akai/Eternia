@@ -108,6 +108,7 @@ public final class Swordplay {
         Duel.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Swordplay::components);
+        bus.addListener(Guard::payloads);
         bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToServer(Stab.TYPE, Stab.CODEC, (m, c) -> {
             if (c.player() instanceof ServerPlayer p) { if (m.held()) HELD.putIfAbsent(p, 0); else HELD.remove(p); }
         }));
