@@ -26,6 +26,7 @@ grep -q "Done (" smoke-server.log || fail "server did not finish starting" smoke
 grep -q "Eternia smoke: hunts OK" smoke-server.log || fail "monster parts, recipes or bounties failed: $(grep -o "hunts FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: guide OK" smoke-server.log || fail "beginner guide: $(grep -o "guide FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: workshop OK" smoke-server.log || fail "smithing and automation" smoke-server.log
+grep -q "Eternia smoke: science OK" smoke-server.log || fail "mana physics or research: $(grep -o "Science: .*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: dragon builds OK" smoke-server.log || fail "dragon builds: $(grep -o "dragon builds FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: wild dragons and lairs OK" smoke-server.log || fail "wild dragons and lairs: $(grep -o "wild dragons and lairs FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: mythical beasts OK" smoke-server.log || fail "mythical beasts: $(grep -o "mythical beasts FAILED.*" smoke-server.log | head -1)" smoke-server.log
@@ -109,6 +110,7 @@ grep -q "Eternia smoke: birth roll passed" smoke-client.log || fail "birth roll 
 grep -q "Eternia smoke: builds: passed" smoke-client.log || fail "battery and weakness test did not pass" <(grep "Eternia smoke: builds" smoke-client.log)
 grep -q "Eternia smoke: uniques: passed" smoke-client.log || fail "Unique ability test did not pass" <(grep "Eternia smoke: uniques" smoke-client.log)
 grep -q "Eternia smoke: bounty board first notice accepted=true" smoke-client.log || fail "a bounty could not be accepted on the board screen" smoke-client.log
+grep -q "Eternia smoke: science after Study .*studying f1" smoke-client.log || fail "the Study button on the Science page: $(grep -o "science after.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: swordplay: .*OK" smoke-client.log || fail "sword moves: $(grep -o "swordplay: FAILED.*" smoke-client.log | head -1)" smoke-client.log
 [ "$code" -eq 124 ] || fail "client exited early" smoke-client.log
 echo "SMOKE client OK"

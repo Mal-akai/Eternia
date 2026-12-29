@@ -14,13 +14,13 @@ import net.minecraft.network.chat.Component;
  * keep working while their visual redesign happens section by section.
  */
 public final class Codex extends Screen implements CharacterPanel.Host {
-    public static final int CHARACTER = 0, SKILLS = 1, ARTS = 2, SOUL = 3, BESTIARY = 4, GUIDE = 5, WORLD = 6, SPELLS = 7, RACIAL = 8;
-    static final String[] NAMES = {"Character", "Skills", "Soul Tree", "Soul", "Bestiary", "Guide", "World", "Spells", "Racial"};
+    public static final int CHARACTER = 0, SKILLS = 1, ARTS = 2, SOUL = 3, BESTIARY = 4, GUIDE = 5, WORLD = 6, SPELLS = 7, RACIAL = 8, SCIENCE = 9;
+    static final String[] NAMES = {"Character", "Skills", "Soul Tree", "Soul", "Bestiary", "Guide", "World", "Spells", "Racial", "Science"};
     /** The sidebar from top to bottom. */
-    private static final int[] ORDER = {CHARACTER, RACIAL, SKILLS, SPELLS, ARTS, SOUL, BESTIARY, GUIDE, WORLD};
-    static final String[] GLYPHS = {"♙", "⚔", "✦", "☯", "❦", "✎", "◎", "✧", "♢"};
+    private static final int[] ORDER = {CHARACTER, RACIAL, SKILLS, SPELLS, ARTS, SOUL, SCIENCE, BESTIARY, GUIDE, WORLD};
+    static final String[] GLYPHS = {"♙", "⚔", "✦", "☯", "❦", "✎", "◎", "✧", "♢", "⚙"};
     static final String[] HINTS = {"Body, stats and resistances", "Your skills and your loadout", "Soul perks and Tao techniques", "Tao, Word and path",
-        "Every creature, by species or health", "How Eternia works", "Seasons, realms, places and dungeons", "Spells and your loadout", "Racial progression"};
+        "Every creature, by species or health", "How Eternia works", "Seasons, realms, places and dungeons", "Spells and your loadout", "Racial progression", "The technology tree"};
     static final int GOLD = 0xffeac27c, CREAM = 0xffeee6cd, MUTED = 0xffa39684, EDGE = 0xffbb986c, NIGHT = 0xf2120d0a, PANEL = 0xff1c1511;
     static final int SIDEBAR = 104, MARGIN = 10, HEADER = 24;
     /** Room at the foot of the sidebar for the species and subrace. */
@@ -58,6 +58,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
     }
 
     public static void open(int section, Screen character) {
+        SciencePanel.away();
         if (!shown(section)) section = SOUL;
         var mc = Minecraft.getInstance();
         var codex = new Codex(section, character);
@@ -93,6 +94,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
             case GUIDE -> new GuidePanel();
             case RACIAL -> new RacialPanel();
             case WORLD -> new WorldPanel();
+            case SCIENCE -> new SciencePanel();
             default -> new NoticePanel("Character", "Gathering your soul's record…");
         };
         return panels[i];
