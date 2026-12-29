@@ -199,6 +199,8 @@
     {
       "id": "eternia_relics:gae_bolg",
       "required": false
-    }
+    },
+    "eternia:stardust",
+    "eternia:aetherium_ingot"
   ]
 }
