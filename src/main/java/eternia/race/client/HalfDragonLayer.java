@@ -37,6 +37,21 @@ final class HalfDragonLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
                     light, LivingEntityRenderer.getOverlayCoords(state,0), null, -1, state.outlineColor);
             pose.popPose();
         }
+        Integer mutation=state.getRenderData(HalfDragonClient.MUTATION);
+        if(mutation!=null&&!state.isInvisible) {
+            var sheet=HalfDragonClient.id("textures/entity/vesper_mutations.png");
+            int overlay=LivingEntityRenderer.getOverlayCoords(state,0);
+            if((mutation&1)!=0&&state.headItem.isEmpty()&&state.wornHeadType==null) {
+                pose.pushPose(); getParentModel().head.translateAndRotate(pose);
+                out.submitModelPart(ornaments.getChild("vesperEars"),pose,RenderTypes.entityCutoutCull(sheet),light,overlay,null,-1,state.outlineColor);
+                pose.popPose();
+            }
+            if((mutation&6)!=0) {
+                pose.pushPose(); getParentModel().body.translateAndRotate(pose);
+                out.submitModelPart(ornaments.getChild((mutation&4)!=0?"vesperFox":"vesperCotton"),pose,RenderTypes.entityCutoutCull(sheet),light,overlay,null,-1,state.outlineColor);
+                pose.popPose();
+            }
+        }
         var look = state.getRenderData(HalfDragonClient.LOOK);
         if (look == null || state.isInvisible) return;
         int overlay = LivingEntityRenderer.getOverlayCoords(state, 0);

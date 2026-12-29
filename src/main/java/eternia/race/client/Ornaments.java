@@ -34,6 +34,19 @@ final class Ornaments {
                     .addBox(-.55f,-3,-.55f,1.1f,3,1.1f),PartPose.offsetAndRotation(0,-2.6f,0,.42f,0,-s*(bit==4?.95f:.55f)));
             }
         }
+        var ears=root.addOrReplaceChild("vesperEars",CubeListBuilder.create(),PartPose.ZERO);
+        for(int side:new int[]{-1,1}) ears.addOrReplaceChild("ear"+side,CubeListBuilder.create()
+            .texOffs(0,0).addBox(-1.1f,-7.5f,-.85f,2.2f,8,1.7f),
+            PartPose.offsetAndRotation(side*2.5f,-7,0,0,0,side*.18f));
+        root.addOrReplaceChild("vesperCotton",CubeListBuilder.create()
+            .texOffs(16,0).addBox(-1.8f,-1.8f,-.5f,3.6f,3.6f,3.6f),
+            PartPose.offset(0,10,2));
+        var fox=root.addOrReplaceChild("vesperFox",CubeListBuilder.create()
+            .texOffs(0,16).addBox(-1.5f,-1.5f,0,3,3,5),
+            PartPose.offsetAndRotation(0,10,1.7f,-.48f,0,0));
+        fox.addOrReplaceChild("tip",CubeListBuilder.create()
+            .texOffs(20,16).addBox(-1.8f,-1.8f,0,3.6f,3.6f,5),
+            PartPose.offsetAndRotation(0,0,4.4f,.50f,0,0));
         return LayerDefinition.create(mesh,64,64);
     }
 }

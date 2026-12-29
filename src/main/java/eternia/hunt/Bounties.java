@@ -81,6 +81,8 @@ public final class Bounties {
     static final Supplier<AttachmentType<CompoundTag>> DATA = ATTACHMENTS.register("bounties",
         () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC.fieldOf("bounties")).copyOnDeath().build());
 
+    public static void forget(ServerPlayer p) { p.removeData(DATA); }
+
     static void register(IEventBus bus) {
         ATTACHMENTS.register(bus);
         bus.addListener((RegisterPayloadHandlersEvent e) -> {

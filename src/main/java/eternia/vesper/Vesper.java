@@ -1,0 +1,180 @@
+package eternia.vesper;
+
+import eternia.artisans.PlayerPoints;
+import eternia.creation.Creation;
+import java.util.*;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.registries.*;
+import static net.minecraft.commands.Commands.*;
+
+public final class Vesper {
+    private Vesper() {}
+    private static final String RECORD="vesperFates", FATAL="vesperFinalPending", MERCHANT="eternia_vesper";
+    private static final DeferredRegister.Items ITEMS=DeferredRegister.createItems("eternia");
+    private static final DeferredRegister<CreativeModeTab> TABS=DeferredRegister.create(Registries.CREATIVE_MODE_TAB,"eternia");
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS=DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES,"eternia");
+    public static final Supplier<AttachmentType<Integer>> LOOK=ATTACHMENTS.register("vesper_look",
+        ()->AttachmentType.builder(()->0).sync(ByteBufCodecs.VAR_INT).build());
+    public static final DeferredItem<Draught> DRAUGHT=ITEMS.registerItem("vesper_draught",Draught::new,
+        ()->new Item.Properties().stacksTo(1).usingConvertsTo(Items.GLASS_BOTTLE)
+            .component(DataComponents.CONSUMABLE,Consumables.defaultDrink().build()));
+    public static void register(IEventBus bus) {
+        ITEMS.register(bus); ATTACHMENTS.register(bus);
+        TABS.register("vesper",()->CreativeModeTab.builder().title(Component.literal("Madame Vesper"))
+            .icon(()->new ItemStack(DRAUGHT.get())).displayItems((params,out)->out.accept(DRAUGHT.get())).build());
+        TABS.register(bus);
+        NeoForge.EVENT_BUS.addListener(Vesper::tick);
+        NeoForge.EVENT_BUS.addListener(Vesper::merchant);
+        NeoForge.EVENT_BUS.addListener(Vesper::commands);
+    }
+    /** All mystery bottles are identical; the server chooses a result only after consumption. */
+    public static final class Draught extends Item {
+        Draught(Properties p){super(p);}
+        @Override public InteractionResult use(Level level,Player player,InteractionHand hand) {
+            if (!player.isShiftKeyDown()) {
+                if(player instanceof ServerPlayer p) p.sendSystemMessage(Component.literal(
+                    "FINAL WARNING: this can erase your character, all progression and possessions. Crouch and hold use to accept.").withStyle(ChatFormatting.RED),true);
+                return InteractionResult.FAIL;
+            }
+            if(player instanceof ServerPlayer p && (!PlayerPoints.systemus(p)||Creation.pending(p)||p.isCreative()||p.isSpectator()
+                    ||PlayerPoints.journal(p).getBooleanOr(FATAL,false))) {
+                p.sendSystemMessage(Component.literal("Only a living, created survival character can drink this.").withStyle(ChatFormatting.RED),true);
+                return InteractionResult.FAIL;
+            }
+            return super.use(level,player,hand);
+        }
+        @Override public ItemStack finishUsingItem(ItemStack stack,Level level,LivingEntity who) {
+            if(who instanceof ServerPlayer p) {
+                if(!p.isShiftKeyDown()||!PlayerPoints.systemus(p)||Creation.pending(p)||p.isCreative()||p.isSpectator()
+                    ||PlayerPoints.journal(p).getBooleanOr(FATAL,false)) return stack;
+                var result=super.finishUsingItem(stack,level,who);
+                apply(p,Fates.roll(p.getRandom().nextInt(10000),p.getRandom(),owned(p)));
+                return result;
+            }
+            return super.finishUsingItem(stack,level,who);
+        }
+        @Override public void appendHoverText(ItemStack stack,TooltipContext context,TooltipDisplay display,Consumer<Component> lines,TooltipFlag flag) {
+            lines.accept(Component.literal("Unknown permanent fate. Even milk or ordinary death cannot undo it.").withStyle(ChatFormatting.LIGHT_PURPLE));
+            lines.accept(Component.literal("May cause irreversible RP death and character reset.").withStyle(ChatFormatting.RED));
+            lines.accept(Component.literal("Crouch + hold use to accept the risk.").withStyle(ChatFormatting.GRAY));
+        }
+    }
+    static Set<String> owned(ServerPlayer p) {
+        var result=new LinkedHashSet<String>();
+        for(String id:PlayerPoints.journal(p).getStringOr(RECORD,"").split(",")) if(Fates.find(id)!=null)result.add(id);
+        return result;
+    }
+    static void apply(ServerPlayer p,Fates.Fate f) {
+        if(f.kind()==Fates.Kind.DEATH) {
+            // Persist first. Wipe after item use completes, so the consumed bottle cannot reappear in the new inventory.
+            PlayerPoints.journal(p).putBoolean(FATAL,true); PlayerPoints.save(p);
+            p.sendSystemMessage(Component.literal("THE FINAL DRAUGHT • Your incarnation has ended.").withStyle(ChatFormatting.DARK_RED,ChatFormatting.BOLD));
+            return;
+        }
+        var current=owned(p);
+        boolean fresh=current.add(f.id());
+        PlayerPoints.journal(p).putString(RECORD,String.join(",",current));PlayerPoints.save(p);
+        enforce(p,current);
+        p.sendSystemMessage(Component.literal("VESPER • "+f.name()+" — "+f.description()+(fresh?" (Permanent)":" (Already part of your soul.)"))
+            .withStyle(f.kind()==Fates.Kind.CURSE?ChatFormatting.RED:ChatFormatting.LIGHT_PURPLE));
+    }
+    static Identifier modifier(Fates.Fate f,int index) {return Identifier.fromNamespaceAndPath("eternia","vesper_"+f.id()+"_"+index);}
+    static void enforce(ServerPlayer p,Set<String> current) {
+        int look=0;
+        for(var f:Fates.ALL) {
+            boolean active=current.contains(f.id());
+            if(active) look|=f.look();
+            for(int i=0;i<f.stats().size();i++){
+                var stat=f.stats().get(i);var attr=p.getAttribute(stat.attribute());if(attr==null)continue;
+                var id=modifier(f,i);
+                if(active && !attr.hasModifier(id))attr.addOrUpdateTransientModifier(new AttributeModifier(id,stat.value(),
+                    stat.multiplier()?AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL:AttributeModifier.Operation.ADD_VALUE));
+                else if(!active&&attr.hasModifier(id))attr.removeModifier(id);
+            }
+            if(active) for(var effect:f.effects()) {
+                var existing=p.getEffect(effect.effect());
+                if(existing==null||existing.getAmplifier()<effect.amplifier()||
+                    (existing.getAmplifier()==effect.amplifier()&&existing.getDuration()<300))
+                    p.addEffect(new MobEffectInstance(effect.effect(),400,effect.amplifier(),false,false,true));
+            }
+        }
+        if(p.getData(LOOK)!=look)p.setData(LOOK,look);
+        if(p.getHealth()>p.getMaxHealth())p.setHealth(p.getMaxHealth());
+    }
+    static void tick(PlayerTickEvent.Post e) {
+        if(!(e.getEntity() instanceof ServerPlayer p))return;
+        if(PlayerPoints.journal(p).getBooleanOr(FATAL,false)) {
+            enforce(p,Set.of()); PlayerPoints.reincarnate(p);return;
+        }
+        if(p.tickCount%20==0)enforce(p,owned(p));
+    }
+    private static void merchant(EntityJoinLevelEvent e) {
+        // An uncommon replacement for a natural wandering trader. Already saved encounters never reroll their stock.
+        if(e.loadedFromDisk()||!(e.getLevel() instanceof ServerLevel l)||!(e.getEntity() instanceof AbstractVillager trader)
+            ||trader.getType()!=EntityTypes.WANDERING_TRADER||trader.entityTags().contains(MERCHANT)||l.dimension()!=Level.OVERWORLD)return;
+        if(l.getRandom().nextInt(5)==0) outfit(trader);
+    }
+    static void outfit(AbstractVillager trader) {
+        trader.addTag(MERCHANT);
+        trader.setCustomName(Component.literal("Madame Vesper • Witch of Chance").withStyle(ChatFormatting.LIGHT_PURPLE));
+        trader.setCustomNameVisible(true);
+        var offers=trader.getOffers();offers.clear();
+        offers.add(new MerchantOffer(new ItemCost(Items.EMERALD,32),new ItemStack(DRAUGHT.get()),3,0,0f));
+    }
+    private static void commands(RegisterCommandsEvent e) {
+        e.getDispatcher().register(literal("vesper")
+            .then(literal("fate").executes(c->{
+                var p=c.getSource().getPlayerOrException();var ids=owned(p);
+                p.sendSystemMessage(Component.literal(ids.isEmpty()?"You have no Vesper fates.":"Permanent fates of your incarnation:"));
+                for(String id:ids){var f=Fates.find(id);p.sendSystemMessage(Component.literal(f.name()+" — "+f.description()));}
+                return 1;
+            }))
+            .then(literal("summon").requires(s->s.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
+                .executes(c->{
+                    var p=c.getSource().getPlayerOrException();var l=(ServerLevel)p.level();
+                    var trader=EntityTypes.WANDERING_TRADER.create(l,EntitySpawnReason.COMMAND);if(trader==null)return 0;
+                    outfit(trader);trader.snapTo(p.getX(),p.getY(),p.getZ()+2,p.getYRot(),0);
+                    trader.setDespawnDelay(48000);l.addFreshEntity(trader);return 1;
+                }))
+            .then(literal("test").requires(s->s.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
+                .then(argument("outcome",com.mojang.brigadier.arguments.StringArgumentType.word())
+                    .suggests((c,b)->{for(var f:Fates.ALL)if(f.id().startsWith(b.getRemainingLowerCase()))b.suggest(f.id());return b.buildFuture();})
+                    .then(literal("confirm").executes(c->{
+                        var p=c.getSource().getPlayerOrException();var f=Fates.find(com.mojang.brigadier.arguments.StringArgumentType.getString(c,"outcome"));
+                        if(f==null||!PlayerPoints.systemus(p)||Creation.pending(p))return 0;
+                        apply(p,f);return 1;
+                    }))))
+        );
+    }
+    public static String smoke(){return Fates.smoke();}
+}

@@ -62,6 +62,8 @@ public final class WhiteRoom {
 
     public static boolean in(net.minecraft.world.entity.player.Player p) { return p != null && p.level().dimension().equals(DIMENSION); }
 
+    static void resetVisit(ServerPlayer p) { NEAR.remove(p.getUUID()); LAST.remove(p.getUUID()); }
+
     /** Sends a soul to the White Room, remembering where it stood in the world. True if it went. */
     static boolean send(ServerPlayer p) {
         var room = p.level().getServer().getLevel(DIMENSION);
