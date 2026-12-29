@@ -133,10 +133,12 @@ public final class Vesper {
     }
     static void tick(PlayerTickEvent.Post e) {
         if(!(e.getEntity() instanceof ServerPlayer p))return;
-        if(PlayerPoints.journal(p).getBooleanOr(FATAL,false)) {
-            enforce(p,Set.of()); PlayerPoints.reincarnate(p);return;
-        }
+        if(settleFatal(p))return;
         if(p.tickCount%20==0)enforce(p,owned(p));
+    }
+    static boolean settleFatal(ServerPlayer p) {
+        if(!PlayerPoints.journal(p).getBooleanOr(FATAL,false))return false;
+        enforce(p,Set.of()); PlayerPoints.reincarnate(p);return true;
     }
     private static void merchant(EntityJoinLevelEvent e) {
         // An uncommon replacement for a natural wandering trader. Already saved encounters never reroll their stock.
@@ -176,5 +178,35 @@ public final class Vesper {
                     }))))
         );
     }
-    public static String smoke(){return Fates.smoke();}
+    /** Isolated mock character: no live player is wiped by a launch test. */
+    public static String smoke(ServerLevel l) {
+        var report=Fates.smoke();
+        if(!l.getServer().isDedicatedServer())return report;
+        var at=l.getRespawnData().pos();
+        ServerPlayer p=eternia.dev.Mock.join(l,"vesper",at.getX()+.5,at.getY()+2,at.getZ()+.5);
+        try {
+            if(!PlayerPoints.systemus(p))throw new IllegalStateException("Vesper test needs active Systemus");
+            PlayerPoints.body(p);
+            apply(p,Fates.find("rabbit"));apply(p,Fates.find("owl_sight"));apply(p,Fates.find("iron_heart"));
+            var hp=p.getMaxHealth();apply(p,Fates.find("iron_heart"));
+            if(hp!=p.getMaxHealth()||owned(p).size()!=3||p.getData(LOOK)!=3)
+                throw new IllegalStateException("Vesper duplicate/appearance");
+            p.removeAllEffects();enforce(p,owned(p));
+            if(!p.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION))throw new IllegalStateException("Vesper milk bypass");
+            p=eternia.dev.Mock.again(p);enforce(p,owned(p));
+            if(owned(p).size()!=3||p.getData(LOOK)!=3)throw new IllegalStateException("Vesper journal lost on relog");
+            p.getInventory().setItem(0,new ItemStack(Items.DIAMOND,32));
+            p.getEnderChestInventory().setItem(0,new ItemStack(Items.EMERALD,32));
+            com.eternia.glory.GloryLedger.get(l.getServer()).set(p.getUUID(),5);
+            PlayerPoints.learn(p,"dash");PlayerPoints.grant(p,50);
+            apply(p,Fates.find("final_death"));
+            if(!PlayerPoints.savedJournal(p).getBooleanOr(FATAL,false))throw new IllegalStateException("Vesper fatal roll not saved");
+            if(!settleFatal(p)||!Creation.pending(p)||!eternia.creation.WhiteRoom.in(p)
+                    ||!p.getInventory().isEmpty()||!p.getEnderChestInventory().isEmpty()
+                    ||com.eternia.glory.shop.Purse.bank(p)!=0||!PlayerPoints.skills(p).isEmpty()
+                    ||!owned(p).isEmpty()||p.getData(LOOK)!=0||settleFatal(p))
+                throw new IllegalStateException("Vesper reincarnation wipe failed");
+            return report+"; persistence, duplicates, milk, and RP reset passed";
+        } finally {eternia.dev.Mock.leave(p);}
+    }
 }
