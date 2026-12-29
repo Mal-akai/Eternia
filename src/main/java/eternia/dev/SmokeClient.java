@@ -238,8 +238,9 @@ public final class SmokeClient {
             }
             // New World Order powers are retired; inspect the ordinary skill page instead.
             case 82 -> { op(mc, "effect give @s slow_falling 60"); op(mc, "gamemode survival"); }
-            case 83, 84 -> { }
-            case 85 -> key(mc, InputConstants.KEY_J);
+            case 83 -> { eternia.world.NatureScreen.preview(0); log(mc, "47-nature-climate"); }
+            case 84 -> { eternia.world.NatureScreen.preview(1); log(mc, "48-nature-disasters"); }
+            case 85 -> { mc.gui.setScreen(null); key(mc, InputConstants.KEY_J); }
             case 86 -> section(mc, eternia.codex.Codex.SKILLS);
             case 87 -> { click(mc, cx + 40, cy + 114); LOG.info("Eternia smoke: skills page {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "49-skills"); }
             case 88 -> key(mc, InputConstants.KEY_ESCAPE);
@@ -323,7 +324,10 @@ public final class SmokeClient {
                 server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.forging.WorkshopTest::display));
             }
             case 146 -> log(mc, "75-forged-armour");
-            case 147 -> LOG.info("Eternia UI step done");
+            case 147 -> { eternia.world.NatureScreen.preview(2); log(mc, "76-nature-ecology"); }
+            case 148 -> { eternia.world.NatureScreen.preview(3); log(mc, "77-genesis"); }
+            case 149 -> { eternia.world.NatureScreen.preview(4); log(mc, "78-genesis-biomes"); }
+            case 150 -> { mc.gui.setScreen(null); LOG.info("Eternia UI step done"); }
             default -> {}
         }
     }
