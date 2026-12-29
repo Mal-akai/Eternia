@@ -180,6 +180,8 @@ public final class PlayerPoints {
     public static void save(ServerPlayer p) { dirty(p); }
     /** An empty journal, as /eternia admin reset gives: the same soul without its progress, or a new soul that has yet to be made. */
     public static void startOver(ServerPlayer p, boolean newSoul) { AdminCore.reset(p.createCommandSourceStack().withSuppressedOutput(), p, newSoul); }
+    /** Launch-test hook: the world forgets this player, which frees their Word for others. */
+    public static void forget(ServerPlayer p) { Meditation.forget(p); }
     /** Launch-test hook: this player's journal as the world save would write it. */
     public static CompoundTag savedJournal(ServerPlayer p) {
         return Meditation.get(p).save(new CompoundTag(), null).copy().getCompoundOrEmpty("players").getCompoundOrEmpty(p.getStringUUID());
