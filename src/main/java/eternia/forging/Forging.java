@@ -28,7 +28,7 @@ public final class Forging {
     public static void register(IEventBus bus){
         Smithy.register(bus);
         Stations.register(bus);
-        Heritage.register();
+        Heritage.register(bus);
         Starfall.register(bus);
         TABS.register("forging",()->CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.eternia.forging"))

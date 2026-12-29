@@ -18,6 +18,22 @@ Author: Claude. GOD left the choices to Claude ("feel free to make decisions").
 - **Casting poses show with Fresh Animations**, which used to draw over them.
 - The launch test checks health after coming back, the ghoul's kills, and an old site's repair.
 
+
+# Smithing checked and polished — 29 Dec 2026
+
+Author: Claude. GOD/Noxys asked for a second look at Aristotle's metallurgy and forging (PRs #119, #120, #121).
+
+- **Fixed:** falling stars could not be seen, because particles are only sent 32 blocks and stars fall further away than that. Everyone within 512 blocks now sees them.
+- **Fixed:** the direction of a falling star was given from one player's position and told to everybody.
+- **Fixed:** stars almost never landed on grass with plants, thin snow or in the badlands. They also keep three blocks away from buildings now.
+- **Fixed:** hand-forged tools of rare metal wore out sooner than the ones from a crafting table (Mythril 488 against 750, Star Metal 427 against 1,800). Durability now rises with the metal's rank.
+- **Fixed:** a missing ingot threw away the design you had just picked.
+- **Fixed:** the held weapon dipped out of view every time it gained growth. Growth has its own component; older items are carried over.
+- **Fixed:** one ore block could be placed and mined with Silk Touch again and again to train a pickaxe.
+- **Smithing screen:** damage, speed, everything you still need, your world's own alloy names, and plain advice when the metal is too cold or too hot.
+- **Forged armour** is drawn as metal plate in the alloy's colour instead of tinted leather.
+- **Workshop:** running machines glow and say what they are waiting for. Messages have their key facts in bold.
+- **Guide:** no longer mentions Mythic powers, which are retired for now.
 # First body rank costs 50 points — 29 Dec 2026
 
 Author: Claude. GOD left the choice to Claude after hearing that the first rank cost 150 points.
