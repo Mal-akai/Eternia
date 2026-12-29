@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-/** Launch test: Aurelith's art, its rite, and the whole account from Deposit to Overdraft to Bankrupt, high above spawn. */
+/** Launch test, high above spawn: the art, arrival, fight and defeat of every mythical beast. */
 public final class MythicalTest {
     private MythicalTest() {}
     private static void check(boolean ok, String what) { if (!ok) throw new IllegalStateException(what); }
@@ -22,14 +22,72 @@ public final class MythicalTest {
     public static String test(ServerLevel w) {
         BlockPos at = w.getRespawnData().pos().atY(230);
         for (int x = -34; x <= 34; x++) for (int z = -34; z <= 34; z++) w.setBlock(at.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
-        try { return run(w, at); }
+        try { String gold = run(w, at); clear(w, at); return gold + "; " + ohmen(w, at); }
         catch (Exception e) { return "mythical beasts FAILED: " + e; }
         finally {
-            Rite.ACTIVE.clear();
-            for (var e : w.getEntities((net.minecraft.world.entity.Entity) null, new AABB(at).inflate(90, 60, 90), x -> !(x instanceof net.minecraft.world.entity.player.Player))) e.discard();
-            for (int x = -34; x <= 34; x++) for (int z = -34; z <= 34; z++) for (int y = -1; y < 5; y++) w.setBlock(at.offset(x, y, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-            Ledger.of(w).wake("aurelith");
+            clear(w, at);
+            for (int x = -34; x <= 34; x++) for (int z = -34; z <= 34; z++) w.setBlock(at.offset(x, -1, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
         }
+    }
+    /** Empties the platform and forgets every beast. */
+    private static void clear(ServerLevel w, BlockPos at) {
+        for (var e : w.getEntities((net.minecraft.world.entity.Entity) null, new AABB(at).inflate(90, 60, 90), x -> !(x instanceof net.minecraft.world.entity.player.Player))) e.discard();
+        for (int x = -34; x <= 34; x++) for (int z = -34; z <= 34; z++) for (int y = 0; y < 6; y++) w.setBlock(at.offset(x, y, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        for (Arrival.Kind who : Arrival.ALL) Ledger.of(w).wake(who.beast());
+    }
+
+    private static String ohmen(ServerLevel w, BlockPos at) {
+        var clips = Assets.animations("eternia", "mythical/ohmen");
+        for (Ohmen.Move m : Ohmen.Move.values()) check(m.clip == null || clips.containsKey(m.clip), "no clip " + m.clip);
+        for (String c : new String[]{"idle", "walk", "rush", "death"}) check(clips.containsKey(c), "no clip " + c);
+        for (String t : new String[]{".png", "_glow_0.png", "_glow_1.png", "_glow_2.png", "_glow_3.png"}) check(exists("textures/entity/mythical/ohmen" + t), "no texture ohmen" + t);
+        for (var z : new Anatomy.Zone[]{Anatomy.Zone.HEAD, Anatomy.Zone.NECK, Anatomy.Zone.TAIL, Anatomy.Zone.CRYSTAL}) check(Anatomy.centre("eternia", "mythical/ohmen", z) != null, "Ohmen cannot be hit in the " + z);
+        for (String i : new String[]{"loose_wire", "main_breaker"}) check(exists("items/" + i + ".json") && exists("textures/item/mythical/" + i + ".png"), "no item art for " + i);
+
+        // It comes to plains and not to deserts.
+        var biomes = w.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME);
+        check(biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS).is(Arrival.OHMEN.home()) && !biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.DESERT).is(Arrival.OHMEN.home()), "Ohmen has the wrong home");
+        check(biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.JAGGED_PEAKS).is(Arrival.AURELITH.home()), "Aurelith has the wrong home");
+        Ohmen o = (Ohmen) Arrival.arrive(Arrival.OHMEN, w, Vec3.atBottomCenterOf(at)); check(o != null && Ledger.of(w).where("ohmen") != null && Ledger.of(w).where("aurelith") == null, "the ledger mixed up its beasts");
+        try { return fight(w, at, o); }
+        finally { o.discard(); }   // it may have run into a chunk where clear() cannot see it
+    }
+    private static String fight(ServerLevel w, BlockPos at, Ohmen o) {
+        // A charge makes Current and tramples what stands on its line.
+        LivingEntity mark = dummy(w, at.offset(0, 0, 4)); var blow = w.damageSources().mobAttack(mark);
+        o.begin(Ohmen.Move.NONE); o.snapTo(at.getX() + .5, at.getY(), at.getZ() - 25.5, 0, 0); o.setTarget(mark); o.setEnergy(0); o.setYBodyRot(0); o.setYHeadRot(0);
+        o.begin(Ohmen.Move.PAW);
+        for (int i = 0; i < 60 && o.now() != Ohmen.Move.SKID; i++) { o.setTarget(mark); o.setOnGround(true); o.tick(); }
+        float gained = o.energy(), hurt = mark.getMaxHealth() - mark.getHealth();
+        check(o.getZ() > at.getZ() && gained > 8, "a charge covered " + (o.getZ() - at.getZ() + 25) + " blocks for " + gained + " Current");
+        check(hurt > 300, "the charge took only " + hurt);
+
+        // The same charge past a lightning rod: Grounded.
+        mark.setHealth(1024); mark.snapTo(at.getX() + .5, at.getY(), at.getZ() + 20.5, 0, 0);
+        w.setBlockAndUpdate(at.offset(3, 0, 0), Blocks.LIGHTNING_ROD.waxed().unaffected().defaultBlockState());
+        o.snapTo(at.getX() + .5, at.getY(), at.getZ() - 25.5, 0, 0); o.setYBodyRot(0); o.setYHeadRot(0); o.setEnergy(60); o.begin(Ohmen.Move.PAW);
+        float before = o.getHealth();
+        for (int i = 0; i < 70 && o.now() != Ohmen.Move.GROUNDED; i++) { o.setTarget(mark); o.setOnGround(true); o.tick(); }
+        check(o.now() == Ohmen.Move.GROUNDED && o.energy() == 0, "a rod beside the charge did nothing: " + o.now() + " at " + o.position() + " with " + o.energy());
+        check(before - o.getHealth() > o.getMaxHealth() * .049, "being grounded was free");
+        o.damageCooldownTime = 0; before = o.getHealth(); o.hurtPart(w, Anatomy.Zone.TAIL, blow, 1000);
+        double lost = (before - o.getHealth()) / o.getMaxHealth() * o.trueHealth(); check(lost > 2000 && lost < 5400, "a blow while grounded took " + lost);
+        w.setBlockAndUpdate(at.offset(3, 0, 0), Blocks.AIR.defaultBlockState());
+
+        // Blackout: untouchable as a bolt, hits hard, and leaves it with nothing.
+        o.begin(Ohmen.Move.BLACKOUT); o.setEnergy(100); mark.setHealth(1024); boolean bolt = false;
+        for (int i = 0; i < 260 && o.now() != Ohmen.Move.DAZED; i++) {
+            o.setTarget(mark); o.tick();
+            if (o.now() == Ohmen.Move.BOLT && !bolt) { bolt = true; o.damageCooldownTime = 0; check(!o.hurtPart(w, Anatomy.Zone.HEAD, blow, 500), "it could be hurt as a bolt"); }
+        }
+        check(bolt && o.now() == Ohmen.Move.DAZED && o.energy() == 0, "Blackout ended as " + o.now() + " with " + o.energy());
+        float dark = mark.getMaxHealth() - mark.getHealth(); check(dark > 300, "Blackout took only " + dark);
+
+        o.setHealth(1); o.damageCooldownTime = 0; o.hurtPart(w, Anatomy.Zone.HEAD, blow, 100000); check(o.isDeadOrDying(), "Ohmen would not die");
+        for (int i = 0; i < 160 && !o.isRemoved(); i++) o.tickDeath();
+        check(o.isRemoved() && Ledger.of(w).rest("ohmen", w.getGameTime()) > Mythical.REST - 100, "a defeated Ohmen does not rest");
+        int hearts = w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(at).inflate(40), i -> i.getItem().is(Mythical.MAIN_BREAKER.get())).size(); check(hearts == 1, "it dropped " + hearts + " Main Breakers");
+        return "Ohmen made " + (int) gained + " Current in one charge, was grounded by a rod, Blackout " + (int) dark;
     }
 
     private static String run(ServerLevel w, BlockPos at) {
@@ -40,28 +98,19 @@ public final class MythicalTest {
         for (String b : new String[]{"aurelith", "gold_deposit"}) for (String t : new String[]{".png", "_glow_0.png", "_glow_1.png", "_glow_2.png", "_glow_3.png"}) check(exists("textures/entity/mythical/" + b + t), "no texture " + b + t);
         for (var z : Anatomy.Zone.values()) check(z == Anatomy.Zone.NONE || Anatomy.centre("eternia", "mythical/aurelith", z) != null, "cannot be hit in the " + z);
         for (String i : new String[]{"down_payment", "spare_change", "trust_fund"}) check(exists("items/" + i + ".json") && exists("textures/item/mythical/" + i + ".png"), "no item art for " + i);
-        check(w.getServer().getRecipeManager().getRecipes().stream().anyMatch(r -> r.id().identifier().toString().equals("eternia:mythical/down_payment")), "Down Payment has no recipe");
 
-        // The rite: refused without its ring, interrupted by breaking it, then carried through.
-        Ledger.of(w).wake("aurelith");
-        w.setBlockAndUpdate(at, Blocks.LODESTONE.defaultBlockState());
-        check(Rite.refusal(w, at) != null, "the rite began without its ring");
-        ring(w, at);
-        var no = Rite.refusal(w, at);
-        check(no == null, "the finished ring was refused: " + (no == null ? "" : no.getString()));
-        Rite.begin(w, at); Rite rite = Rite.ACTIVE.getFirst();
-        check(Rite.refusal(w, at) != null, "two rites at once");
-        w.setBlockAndUpdate(at.offset(3, 0, 0), Blocks.AIR.defaultBlockState());
-        check(play(rite) < 5 && Ledger.of(w).where("aurelith") == null, "a broken ring did not stop the rite");
-        check(w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(at).inflate(3), i -> i.getItem().is(Mythical.DOWN_PAYMENT.get())).size() == 1, "a broken rite kept the Down Payment");
-        ring(w, at); Rite.ACTIVE.clear(); Rite.begin(w, at);
-        int took = play(Rite.ACTIVE.getFirst());
-        check(took >= Rite.WAKE && w.getBlockState(at).is(Blocks.LODESTONE) && w.getBlockState(at.offset(3, 0, 0)).isAir() && w.getBlockState(at.offset(2, 0, 2)).isAir(), "the rite did not take its price");
-        var found = w.getEntitiesOfClass(Aurelith.class, new AABB(at).inflate(8));
-        check(found.size() == 1, "the rite woke " + found.size() + " Aureliths");
-        Rite.ACTIVE.clear();
-        Aurelith a = found.getFirst();
-        check(Rite.refusal(w, at) != null && Ledger.of(w).where("aurelith") != null, "a second Aurelith could be called");
+        // Coming by itself: only to natural open ground, and never two at once.
+        for (int x = -10; x <= 10; x++) for (int z = -10; z <= 10; z++) w.setBlock(at.offset(x, -1, z), Blocks.GRASS_BLOCK.defaultBlockState(), Block.UPDATE_CLIENTS);
+        check(Arrival.fits(w, at), "open grass was refused");
+        w.setBlockAndUpdate(at.offset(6, 0, 6), Blocks.OAK_PLANKS.defaultBlockState()); check(!Arrival.fits(w, at), "it would land on a house"); w.setBlockAndUpdate(at.offset(6, 0, 6), Blocks.AIR.defaultBlockState());
+        for (int y = 0; y < 5; y++) w.setBlockAndUpdate(at.offset(0, y, 6), Blocks.STONE.defaultBlockState()); check(!Arrival.fits(w, at), "it would land on a cliff");
+        for (int y = 0; y < 5; y++) w.setBlockAndUpdate(at.offset(0, y, 6), Blocks.AIR.defaultBlockState());
+        Ledger.of(w).wake("aurelith"); check(Arrival.free(w, Arrival.AURELITH), "nothing is awake, yet it may not come");
+        Aurelith a = (Aurelith) Arrival.arrive(Arrival.AURELITH, w, Vec3.atBottomCenterOf(at));
+        check(a != null && !Arrival.free(w, Arrival.AURELITH), "a second Aurelith could come");
+        // One that nobody has seen for days is given up.
+        Ledger.of(w).awake("aurelith", a.getUUID(), at, w.getGameTime() - Arrival.LOST - 1); check(Arrival.free(w, Arrival.AURELITH) && !Ledger.of(w).holds("aurelith", a.getUUID()), "a lost Aurelith blocks the next one");
+        Ledger.of(w).awake("aurelith", a.getUUID(), at, w.getGameTime());
         for (int i = 0; i < a.getParts().length; i++) check(a.getParts()[i].getId() == a.getId() + i + 1, "hit box ids are out of step");
 
         // Arriving: untouchable. Then two bystanders, one behind a wall.
@@ -99,22 +148,17 @@ public final class MythicalTest {
         lost = (before - a.getHealth()) / a.getMaxHealth() * a.trueHealth();
         check(lost > 3600 && lost < 5400, "a head shot while bankrupt took " + lost);
 
-        // Saved and defeated: it rests, and only then can it be called again.
+        // Saved and defeated: it rests, and only then can it come again.
         a.setHealth(1); a.damageCooldownTime = 0; a.hurtPart(w, Anatomy.Zone.HEAD, blow, 100000);
         check(a.isDeadOrDying(), "it would not die");
         for (int i = 0; i < 140 && !a.isRemoved(); i++) a.tickDeath();
         check(a.isRemoved() && Ledger.of(w).where("aurelith") == null && Ledger.of(w).rest("aurelith", w.getGameTime()) > Mythical.REST - 100, "a defeated Aurelith does not rest");
-        ring(w, at); check(Rite.refusal(w, at) != null, "a resting Aurelith could be called");
+        check(!Arrival.free(w, Arrival.AURELITH), "a resting Aurelith could come");
         int hearts = w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(at).inflate(12), i -> i.getItem().is(Mythical.TRUST_FUND.get())).size();
         check(hearts == 1, "it dropped " + hearts + " Trust Funds");
-        return "mythical beasts OK: rite " + took + " ticks, Overdraft " + (int) bare + " in the open and " + (int) covered + " behind cover, bankrupt after " + blows + " blows";
+        return "mythical beasts OK: Overdraft " + (int) bare + " in the open and " + (int) covered + " behind cover, bankrupt after " + blows + " blows";
     }
 
-    private static void ring(ServerLevel w, BlockPos at) {
-        for (int[] o : new int[][]{{0, -3}, {3, 0}, {0, 3}, {-3, 0}}) w.setBlockAndUpdate(at.offset(o[0], 0, o[1]), Blocks.GOLD_BLOCK.defaultBlockState());
-        for (int[] o : new int[][]{{2, -2}, {2, 2}, {-2, 2}, {-2, -2}}) w.setBlockAndUpdate(at.offset(o[0], 0, o[1]), Blocks.AMETHYST_BLOCK.defaultBlockState());
-    }
-    private static int play(Rite r) { int n = 1; while (!r.step()) if (++n > 1000) throw new IllegalStateException("the rite never ends"); return n; }
     private static LivingEntity dummy(ServerLevel w, BlockPos at) {
         var m = EntityTypes.IRON_GOLEM.create(w, EntitySpawnReason.COMMAND);
         m.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024); m.setHealth(1024); m.setNoAi(true); m.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5, 0, 0); w.addFreshEntity(m); return m;

@@ -368,5 +368,8 @@
   "entity.eternia.earworm": "Earworm",
   "item.eternia.earworm_spawn_egg": "Earworm Spawn Egg",
   "entity.eternia.ghoul": "Ghoul",
-  "item.eternia.ghoul_spawn_egg": "Ghoul Spawn Egg"
+  "item.eternia.ghoul_spawn_egg": "Ghoul Spawn Egg",
+  "entity.eternia.ohmen": "Ohmen, the Short Circuit",
+  "item.eternia.loose_wire": "Loose Wire",
+  "item.eternia.main_breaker": "Main Breaker"
 }

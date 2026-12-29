@@ -3,6 +3,7 @@ package eternia.codex;
 import eternia.creature.Roster;
 import eternia.mimic.Kind;
 import eternia.mythical.Aurelith;
+import eternia.mythical.Ohmen;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -72,8 +73,13 @@ final class Bestiary {
         out.add(new Entry(Section.MYTHICAL, "Aurelith",
             "**The Living Hoard.** Gold and amethyst grow out of its back because it holds more energy than any body should. The purple bar is its **Savings**: {-at 100% it explodes}, so hide behind something solid."
             + "\n**How to beat it:** {+break the crystals it puts on the ground, then hit the ones on its back} until it goes **Bankrupt**. It then lies helpless and takes triple damage."
-            + "\n**How to call it:** put a lodestone under open sky, a gold block 3 blocks out on each of the 4 sides and an amethyst block 2 blocks out on each of the 4 diagonals. Then use a **Down Payment** on the lodestone.",
-            Aurelith.HEALTH, facts(Aurelith.HEALTH, number(Aurelith.ATTACK), 0, "Only comes when called", "{-Attacks on sight}")));
+            + "\n**Where to find it:** it climbs out of the ground in **mountains** and **badlands**. {-Very rare}, and only one lives at a time. It is calm until you come within 20 blocks or hurt it.",
+            Aurelith.HEALTH, facts(Aurelith.HEALTH, number(Aurelith.ATTACK), 0, "Very rare, one at a time", "Calm until you come close")));
+        out.add(new Entry(Section.MYTHICAL, "Ohmen",
+            "**The Short Circuit.** A bull struck by so much lightning that it kept some. Running charges it up, and the bar is its **Current**: {-at 100% it turns into a lightning bolt}, crosses the field again and again, and lands hard. Leave the circles."
+            + "\n**How to beat it:** put up **lightning rods** and {+make it charge past one}. All its Current runs into the ground and it goes down **Grounded**: helpless for 8 seconds, taking triple damage. A used rod needs a minute to cool, so bring several."
+            + "\n**Where to find it:** it comes down with the lightning in **plains, savannas and windswept hills**, only in a **thunderstorm**. {-Very rare}, and only one lives at a time. It is calm until you come within 20 blocks or hurt it.",
+            Ohmen.HEALTH, facts(Ohmen.HEALTH, number(Ohmen.ATTACK), 0, "Very rare, one at a time", "Calm until you come close")));
         dragons(out);
         var byName = new LinkedHashMap<String, Roster.Def>();
         for (var d : Roster.ALL.values()) byName.put(d.name(), d);
