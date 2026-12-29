@@ -76,7 +76,7 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "Hit monsters with your **sword** and your **power**.",
             "Low on hearts? **Run away and eat.** That is smart, not scared.",
             "Monsters sometimes drop **satchels**. Pick them up and open them!"),
-        q(GROW, "rank", "golden_apple", "Make your body stronger", "The **first time takes the longest**. Fighting something **big** gives **double** points.",
+        q(GROW, "rank", "golden_apple", "Make your body stronger", "**50 points** make **1 rank**. Fighting something **big** gives **double** points.",
             "**Fight and mine** until you read **Body rank ready!**",
             "Press **%key.eternia.character%**, then click **Character**.",
             "Click a **body part**. Click **+**. Click **Apply**.",

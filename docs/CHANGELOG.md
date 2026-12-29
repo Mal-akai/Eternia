@@ -21,6 +21,13 @@ Author: Claude. GOD/Noxys asked for a second look at Aristotle's metallurgy and 
 - **Forged armour** is drawn as metal plate in the alloy's colour instead of tinted leather.
 - **Workshop:** running machines glow and say what they are waiting for. Messages have their key facts in bold.
 - **Guide:** no longer mentions Mythic powers, which are retired for now.
+# First body rank costs 50 points — 29 Dec 2026
+
+Author: Claude. GOD left the choice to Claude after hearing that the first rank cost 150 points.
+
+- The two free ranks from a background and a body were counted as paid for, so the first earned rank took 150 points and the bar stood still for the first 100. They are free now, as `grantRank` always said, and every rank costs 50.
+- Existing characters get this too: points they already earned toward that hidden 100 turn into **up to 2 ranks to spend**. No rank, point or maximum Stamina is lost.
+- `Training.test` checks the price in the launch test.
 
 # Beginner guide — 29 Dec 2026
 
