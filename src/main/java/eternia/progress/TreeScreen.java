@@ -146,7 +146,7 @@ final class TreeScreen extends Screen {
         String pts = s.free() + " soul points";
         g.text(font, pts, width - 12 - font.width(pts), 8, GREEN, true);
         int next = 100; while (next <= s.soulPeak()) next += next < 1000 ? 100 : 250;
-        g.text(font, s.sealed() ? "Sealed by Systemus. Opens when the seal lifts." : "Click a perk to raise it. More points at " + next + " max Tao.",
+        g.text(font, s.sealed() ? "Sealed by Systemus. Opens when the seal lifts." : "Click a perk to raise it. More points at " + next + " max Tao. Your soul: skills hit x" + Might.times(s.might().get(4) / 100.0) + ".",
             LEFT, 21, s.sealed() ? 0xffd4a05f : MUTED, false);
 
         tabs(font, width).forEach((id, t) -> {

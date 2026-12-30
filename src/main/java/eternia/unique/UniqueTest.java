@@ -98,6 +98,7 @@ public final class UniqueTest {
         // would save every body meant to die here, and then leave bare fists, which hit harder. A stick does neither.
         var main = p.getMainHandItem(); var off = p.getOffhandItem();
         p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(net.minecraft.world.item.Items.STICK)); p.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+        eternia.progress.Might.plain = true;   // these checks are about each skill's own numbers
         var stage = new HashMap<BlockPos, BlockState>();
         BlockPos floor = p.blockPosition().above(25);
         for (int x = -12; x <= 12; x++) for (int z = -12; z <= 12; z++) for (int y = 0; y <= 8; y++) {
@@ -120,7 +121,7 @@ public final class UniqueTest {
         } catch (Throwable t) {
             WRONG.add("the test stopped: " + t + " at " + List.of(t.getStackTrace()).stream().limit(4).toList());
         } finally {
-            crit.removeModifier(NO_CRIT);
+            crit.removeModifier(NO_CRIT); eternia.progress.Might.plain = false;
             Shade.light = light; Uniques.skipped = 0; Odds.chance = Odds.FAIR; Forecast.outside = net.minecraft.world.level.Level::canSeeSky;
             Forecast.set(l, sky, 6000);
             for (var e : MADE) e.discard();

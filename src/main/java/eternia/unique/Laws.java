@@ -161,7 +161,7 @@ final class Laws {
     static float hurt(ServerPlayer by, LivingEntity t, float amount) {
         float was = t.getHealth() + t.getAbsorptionAmount();
         t.damageCooldownTime = 0;
-        t.hurtServer((ServerLevel) t.level(), t == by ? by.damageSources().magic() : by.damageSources().indirectMagic(by, by), amount);
+        t.hurtServer((ServerLevel) t.level(), t == by ? by.damageSources().magic() : by.damageSources().indirectMagic(by, by), eternia.progress.Might.later(by, t, amount));
         t.damageCooldownTime = 0;
         return Math.max(0, was - Math.max(0, t.getHealth()) - t.getAbsorptionAmount());
     }

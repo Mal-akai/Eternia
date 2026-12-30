@@ -9,6 +9,10 @@ final class Tao {
     static boolean sealed(CompoundTag d){return d.getBooleanOr("sealed",false);}
     /** The maximum the soul can actually hold now (the seal included). Use this for players. */
     static int max(CompoundTag d){int m=capacity(d.getIntOr("tao",0));return sealed(d)?Math.min(m,SEAL):Math.min(CAP,m+Math.max(0,d.getIntOr("taoBonus",0)));}
+    /** The maximum that feeds the body and its skills: none while Systemus seals the soul. */
+    static int free(CompoundTag d){return sealed(d)?0:max(d);}
+    /** How much of every rank a free soul gives without any points, 0 to 1. */
+    static double share(CompoundTag d){return eternia.power.Scaling.share(free(d));}
     /** Seals a soul under Systemus once. Non-destructive: the old maximum is kept in preSealTao. */
     static boolean seal(CompoundTag d){
         if(d.getIntOr("sealVersion",0)>=1)return false;

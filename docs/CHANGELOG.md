@@ -5,6 +5,15 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Abilities and every stat can grow enough to kill dragons — 30 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys. Numbers are Claude's drafts. Everything about it: [SCALING.md](SCALING.md).
+
+- **Rarer abilities hit harder:** Transcendent skills deal **x3**, Mythic x2.5, Legendary x2, Unique x1.5, Epic x1.25. At most x1.25 against players.
+- **Points count for more:** Melee strength gives **+1 damage** a rank (was 0.5) and +6% on Stamina skills, Magika Power +10% a rank on every Mana skill (was 6%), and every body rank +1 health.
+- **A free soul grows without points:** at 10,000 Tao skills hit **x179**, health is **+5,196** and every body and circuit rank is full.
+- **Fixed:** Shatterpoint goes through armour, shields from skills hold, and the Soul Tree's Mana and Stamina perks fill your real pools.
+
 # Science: Ages 1 and 2 are complete — 29 Dec 2026
 
 Author: Claude. All 12 technologies of the first two ages can be learned now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).

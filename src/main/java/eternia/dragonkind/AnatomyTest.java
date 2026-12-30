@@ -11,6 +11,16 @@ import net.minecraft.world.phys.Vec3;
 public final class AnatomyTest {
     private AnatomyTest() {}
 
+    /** For other launch tests: a dragon of this age band (0 Wyrmling to 4 Titan) that only stands there. */
+    public static net.minecraft.world.entity.LivingEntity still(ServerLevel w, Vec3 at, int age) {
+        var d = spawn(w, at.x, at.y, at.z, "light");
+        d.configure(Profiles.live.get("light"), age);
+        d.setNoGravity(true); d.setHealth(d.getMaxHealth());
+        return d;
+    }
+    /** The Tao minimum of the rank a dragon of this age band has. */
+    public static int tao(int age) { return TaoRank.forBand(age).minimumTao; }
+
     static InfernoDragon spawn(ServerLevel w, double x, double y, double z, String id) {
         InfernoDragon d = Dragonkind.INFERNO.get().create(w, EntitySpawnReason.COMMAND);
         d.setBody(Body.REAVER);   // one build, so the numbers below are the same every run

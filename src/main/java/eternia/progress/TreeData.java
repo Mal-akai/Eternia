@@ -74,6 +74,13 @@ public final class TreeData {
         return owned.containsAll(node.requires());
     }
 
+    /** What the owned nodes add to one of Eternia's own stats. */
+    public static int stat(java.util.Collection<String> owned, String stat) {
+        double sum = 0;
+        for (String id : owned) { var n = NODES.get(id); if (n != null) for (var m : n.modifiers()) if (m.attribute().getNamespace().equals("eternia") && m.attribute().getPath().equals(stat)) sum += m.amount(); }
+        return (int) Math.round(sum);
+    }
+
     /** Sum of a soul perk ("tao_max", "tao_regen", "open_nth") over the owned nodes. */
     public static double perk(java.util.Collection<String> owned, String perk) {
         double sum = 0;

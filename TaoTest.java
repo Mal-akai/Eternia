@@ -99,7 +99,7 @@ public class TaoTest {
   assert Body.valid(2,0,200)&&!Body.valid(0x12,0,200)&&!Body.valid(2,1,200);
   assert Body.rank(2,1)==0 && Body.used(2)==2;
   assert !Body.valid(0xb,0,10000) && !Body.valid(11<<28,0,10000);
-  assert Body.healthBonus(200)==0&&Body.healthBonus(300)==2;
+  assert eternia.power.Scaling.health(200)==2;
   int all=0;
   for(int i=0;i<6;i++)all=Circuits.replace(all,i,Circuits.cap(i));
   assert Circuits.valid(all)&&Circuits.used(all)*5==200;
@@ -113,7 +113,7 @@ public class TaoTest {
   assert Resistance.multiplier(250000,false)==.5f && Resistance.multiplier(0,true)==0f;
   assert Resistance.next(500)==2500;
   var host=new CompoundTag();Tao.migrate(host,0);assert Cultivation.init(host);
-  assert !Cultivation.monarch(host)&&Cultivation.manaMax(host)==0&&Cultivation.staminaMax(host)==40;
+  assert !Cultivation.monarch(host)&&Cultivation.manaMax(host)==110&&Cultivation.staminaMax(host)==150; // the soul's own pool: 60 + 200/4
   assert !Cultivation.convert(host,1)&&!Cultivation.invest(host,0,0,1);
   host.putInt("naturalPP",100);
   assert Cultivation.invest(host,1,1,0); // natural physical rank + Stride
@@ -121,12 +121,12 @@ public class TaoTest {
   assert Cultivation.join(host)&&!Cultivation.join(host);
   assert Cultivation.convert(host,20);
   assert Tao.capacity(host.getIntOr("tao",0))==180&&Tao.current(host)==180;
-  assert Cultivation.workers(host)==200&&Cultivation.manaMax(host)==200&&Cultivation.mana(host)==0;
+  assert Cultivation.workers(host)==200&&Cultivation.manaMax(host)==305&&Cultivation.mana(host)==0;
   assert !Cultivation.convert(host,180);
   assert Cultivation.fuse(host,50)&&Cultivation.workers(host)==150;
   assert Cultivation.invest(host,2,1,1);
   assert Cultivation.workers(host)==100&&Cultivation.fused(host)==50;
-  assert Cultivation.manaMax(host)==150; // points built into a circuit still hold Mana
+  assert Cultivation.manaMax(host)==255; // points built into a circuit still hold Mana
   var trainee=host.copy();trainee.putInt("aptitude",2);
   int held=Cultivation.workers(trainee);
   assert Training.practise(trainee,Training.Kind.MAGIKA,1000)==3&&Cultivation.workers(trainee)==held+3;

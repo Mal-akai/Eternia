@@ -274,6 +274,13 @@ final class SkillsPanel extends Screen {
             }
             String fuel = a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase();
             String cost = eternia.mythic.Mythic.is(a.id()) ? eternia.mythic.Mythic.cost(a.id()) : MasteryRules.cost(a.cost(), level) + " " + fuel;
+            if (!a.id().startsWith("legend_")) {
+                var held = Packages.byId(s.pack());
+                boolean own = held != null && held.skills().stream().anyMatch(x -> x.cast().equals(a.id()));
+                double might = Might.shown(s, a, own, eternia.mythic.Mythic.is(a.id()) ? 0 : level);
+                if (might > 1.005) ty = g.textWithWordWrap(font, eternia.text.Emphasis.CHAT.of("{+Your power: x" + Might.times(might) + "} of what is written"
+                    + (own && s.might().get(3) > 100 ? ", x" + Might.times(s.might().get(3) / 100.0) + " from rarity" : "") + (s.might().get(4) > 100 && a.fuel() != Ability.Fuel.TAO ? ", x" + Might.times(s.might().get(4) / 100.0) + " from your soul" : "") + "."), dx, ty, dw, MUTED, false) + 3;
+            }
             ty = g.textWithWordWrap(font, Component.literal("Cost: " + cost), dx, ty, dw, SKY, false) + 2;
             g.text(font, "Recharge: " + Math.round(MasteryRules.cooldown(a.cooldownTicks(), level) / 2f) / 10f + " s", dx, ty, SKY, false); ty += 11;
             ty = g.textWithWordWrap(font, Component.literal("From: " + source(a.id())), dx, ty, dw, MUTED, false) + 2;
