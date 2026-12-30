@@ -60,7 +60,7 @@ final class SurprisePatch {
         for (int x=-2;x<=2;x++) for(int z=-2;z<=2;z++) {
             int d=Math.abs(x)+Math.abs(z);
             var p=c.offset(x,0,z);
-            if (kind==Kind.PETALS && d==3) parts.add(new Piece(p,(x*z>0?Blocks.CONCRETE.purple():Blocks.CONCRETE.blue()).defaultBlockState()));
+            if (kind==Kind.PETALS && d==3) parts.add(new Piece(p,(x*z>0?Blocks.FLOWERING_AZALEA_LEAVES:Blocks.AZALEA_LEAVES).defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT,true)));
             if (kind==Kind.CAIRN && d==3) parts.add(new Piece(p,(x*z>0?Blocks.POLISHED_DEEPSLATE:Blocks.SMOOTH_STONE).defaultBlockState()));
             if (d==2 && (x==0||z==0)) {
                 parts.add(new Piece(p,(kind==Kind.CAIRN?Blocks.POLISHED_DEEPSLATE:Blocks.MOSS_BLOCK).defaultBlockState()));
