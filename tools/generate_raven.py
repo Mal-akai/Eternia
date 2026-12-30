@@ -5,6 +5,7 @@ All art is original. Boxes are painted with the painter of generate_mimics.py, t
 Edit this script, not its outputs. Run from anywhere: python3 tools/generate_raven.py
 """
 import json
+from creature_materials import material_detail
 import generate_fun as gf
 from generate_mimics import A, R, Model, clip, keys, layout, ramp, wave, write
 
@@ -75,10 +76,11 @@ def touch_up(m, skin, glow):
                 for x in range(w):
                     p = (u + x, v + y)
                     if d == "feathers" and face in ("east", "west", "up"):
-                        if (x + 2 * (y % 2)) % 4 == 3: s[p] = (*R["raven"][1], 255)
-                        elif (x + 2 * (y % 2)) % 4 == 0: s[p] = (*R["raven"][4 if y < 2 else 3], 255)
+                        tone = 3.0 + material_detail("feathers",x,y,w,h,4) + (.7 if y==0 else -.5 if y==h-1 else 0)
+                        s[p] = (*R["raven"][max(0,min(5,round(tone)))],255)
                     elif d in ("wing", "wingtip") and face in ("up", "down"):
-                        s[p] = (*R["raven"][(3, 3, 2, 2, 1, 1)[min(y, 5)] + (1 if x % 2 and y < 4 else 0)], 255)
+                        tone = 3.5 - 1.4*y/max(1,h-1) + material_detail("feathers",x,y,w,h,5)
+                        s[p] = (*R["raven"][max(0,min(5,round(tone)))],255)
                         if d == "wingtip" and y == h - 1 and x % 2: s[p] = (0, 0, 0, 0)   # fingers
                     elif d == "tail" and face in ("up", "down") and y == h - 1 and x % 2: s[p] = (*R["raven"][4], 255)
         if d == "face":
@@ -105,3 +107,4 @@ def main():
     p.write_text(json.dumps(j, indent=2, ensure_ascii=False) + "\n")
 
 if __name__ == "__main__": main()
+

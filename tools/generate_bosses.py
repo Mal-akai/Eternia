@@ -7,6 +7,7 @@ the ones in generate_mythical_beasts.py: one model pixel is one texture pixel is
 """
 import json, math
 from PIL import Image, ImageDraw
+from creature_materials import material_detail
 import generate_mythical_beasts as g
 from generate_mythical_beasts import ASSETS, TEX, S, bar, bone, box, clip, ease, pairs, patch, pulse, ramp, smooth, tone, write
 
@@ -32,7 +33,7 @@ def paint(w, h, mat, face, info, seed):
         for i in range(w):
             down = j / max(1, h - 1) if side else .4; chip = patch(i, j, seed); rim = 1.1 if j == 0 else -1 if j == h - 1 else .4 if i == 0 else -.4 if i == w - 1 else 0; hot = 0
             if mat == 'crust':
-                v = 3.7 - 1.7 * down + lift + .55 * chip + rim * .7 + .5 * smooth(i * .5, j * .5, seed); c = tone(CRUST, v)
+                v = 3.8 - 2.0 * down + lift + .45 * chip + .85*material_detail('chitin',i,j,w,h,seed) + rim * .7 + .5 * smooth(i * .5, j * .5, seed); c = tone(CRUST, v)
                 if (i * 7 + j * 13 + seed * 5) % 23 == 0 and min(w, h) > 5: c = tone(CREAM, 3.6 - down)              # pale speckles
             elif mat == 'pincer':                             # coral at the wrist, cream at the biting edge
                 t = {'north': 1, 'south': 0, 'east': 1 - i / max(1, w - 1), 'west': i / max(1, w - 1)}.get(face, j / max(1, h - 1)) if info.get('tip') else 0
@@ -65,14 +66,14 @@ def paint(w, h, mat, face, info, seed):
             elif mat == 'soot': c = tone(TIMBER, .2 + .6 * chip)
             elif mat == 'leaf': c = tone(PATINA, 2.6 + 1.6 * chip + lift) if (i + j * 2) % 5 else tone(SOFT, 5)
             elif mat == 'bronze':
-                v = 3.4 - 1.1 * down + lift + .4 * chip + 1.6 * max(0, 1 - abs(i / max(1, w - 1) - .3) * 5) + rim * .6; run = smooth(i * .35, j * .12, 5) + chip * .3
+                v = 3.4 - 1.4 * down + lift + .35 * chip + .70*material_detail('metal',i,j,w,h,seed) + 1.6 * max(0, 1 - abs(i / max(1, w - 1) - .3) * 5) + rim * .6; run = smooth(i * .35, j * .12, 5) + chip * .3
                 c = tone(PATINA, 2.4 + chip) if run > .62 and down > .15 else tone(BRONZE, v)
             elif mat == 'rune':                               # a band of letters nobody taught it
                 k = (i + 1) % 5; letter = ('101010101', '111101100', '010111010', '110010011', '100111001')[(i // 5 * 2 + seed) % 5]; cell = k < 3 and 1 <= j <= 3 and letter[(j - 1) * 3 + k] == '1'
                 if side and cell: c = tone(MAGIC, 4.4 + chip); hot = 255
                 else: c = tone(BRONZE, 1.6 + lift + .4 * chip)
             elif mat == 'china':
-                v = 4.5 - 1.8 * down + lift + .2 * chip + 1.4 * max(0, 1 - abs(i / max(1, w - 1) - .28) * 6); c = tone(CHINA, v)
+                v = 4.5 - 2.2 * down + lift + .2 * chip + 1.4 * max(0, 1 - abs(i / max(1, w - 1) - .28) * 6); c = tone(CHINA, v)
                 if info.get('art') and side:                  # painted waves, with a sun above
                     wave = h * .62 + 1.8 * S(i * .7) + .8 * S(i * 1.9 + 1); q = j - wave
                     if -.5 <= q < 1 or 2.5 <= q < 3.4 or q > 5 and (i + j) % 3 == 0: c = tone(COBALT, 3 - down)
@@ -243,3 +244,4 @@ def main():
         print(f'{name}: {len(g.bones)} bones, {len(g.boxes)} boxes, {len(clips)} moves, texture {TEX}x{tall} used to row {used}')
 
 if __name__ == '__main__': main()
+

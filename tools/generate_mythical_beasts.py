@@ -11,6 +11,7 @@ Directions: +y up, the beast faces -z, +x is its left. Bone names are the contra
 import json, math
 from pathlib import Path
 from PIL import Image, ImageDraw
+from creature_materials import material_detail
 
 ASSETS = Path(__file__).resolve().parents[1] / 'src/main/resources/assets/eternia'
 TEX = 1024
@@ -324,10 +325,10 @@ def paint(w, h, mat, face, info, seed):
                 else: c = tone(r, v); hot = max(1, int(255 * (1 - t * .92))) if v > 2 or mat == 'violet' else 0
             elif mat in ('hide', 'coat'):
                 g = smooth(i * .33, j * .42, seed); band = abs(g * 4 % 1 - .5) * 2           # grain curling like wood or cooled lava
-                v = 3 - 1.7 * down + facing * .8 + 1.2 * (band - .5) + .5 * chip; c = tone(COAT if mat == 'coat' else HIDE, v)
+                v = 3.4 - 2.1 * down + facing * .8 + .9 * (band - .5) + .35 * chip + .85*material_detail('scales' if mat=='hide' else 'fur',i,j,w,h,seed); c = tone(COAT if mat == 'coat' else HIDE, v)
             elif mat in ('slab', 'plate'):
                 stone, seam = (SLAB, GOLD) if mat == 'slab' else (STONE, SPARK)
-                v = 3.2 - 1.6 * down + facing + 1.0 * chip + (1.5 if j == 0 and chip > -.6 else .7 if i == 0 else -1.3 if j == h - 1 or i == w - 1 else 0)
+                v = 3.4 - 2.0 * down + facing + .65 * chip + .8*material_detail('stone',i,j,w,h,seed) + (1.5 if j == 0 and chip > -.6 else .7 if i == 0 else -1.3 if j == h - 1 or i == w - 1 else 0)
                 c = tone(stone, v)
                 if crack and (i, j) in crack:
                     q, lit = crack[(i, j)]
@@ -340,7 +341,7 @@ def paint(w, h, mat, face, info, seed):
                     top = row * 9; end = top + 15 + r % 7 - abs(k - 2) * 2.5
                     if top <= j <= end and end < h + 1: best = (k, (j - top) / (end - top), r); break
                 if best is None: continue
-                k, t, r = best; v = 1.5 + 3.5 * t + (.5, .9, .3, -.3, -1.2)[k] + (r % 5 - 2) * .35 - 1.1 * down; c = tone(COAT, v)
+                k, t, r = best; v = 1.5 + 3.5 * t + .7*material_detail('fur',i,j,w,h,seed) + (.5, .9, .3, -.3, -1.2)[k] + (r % 5 - 2) * .35 - 1.1 * down; c = tone(COAT, v)
             elif mat == 'horn':                                  # ringed, paler toward the tip
                 t = {'north': 1, 'south': 0, 'east': i / max(1, w - 1), 'west': 1 - i / max(1, w - 1)}.get(face, 1 - j / max(1, h - 1)); ring = round(t * max(w, h)) % 5
                 v = 2 + 1.6 * t + facing * .9 - down + .5 * chip + (-1.3 if ring == 0 else .5 if ring == 1 else 0); c = tone(HORN, v)
@@ -569,3 +570,4 @@ def main():
         print(f'{name}: {len(bones)} bones, {len(boxes)} boxes, {len(clips)} moves, texture {TEX}x{tall} used to row {used}')
 
 if __name__ == '__main__': main()
+
