@@ -111,6 +111,11 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                 pose.translate(0, 0.1, 0);
                 flat(out, pose, RING, s.size * ease(f), rgb, alpha);
             }
+            case SpellFx.FRONT -> {
+                pose.rotate(Axis.YP, (float) Math.toRadians(-s.yaw));
+                pose.translate(0, 0, s.t * s.length - s.size);
+                front(out, pose, rgb, alpha, s.t);
+            }
             case SpellFx.PILLAR -> {
                 float r = s.size * (1f - 0.6f * f);
                 cylinder(out, pose, BEAM, r, s.length > 0 ? s.length : s.size * 8f, rgb, alpha, s.t);
@@ -613,6 +618,24 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
     }
 
     /** An open cylinder along +Y from 0 to h (both faces), texture scrolling upward. */
+    /** Four sheets of light, one behind the other, bent back at the sides like the piece of a huge circle, bright at the foot and gone at the top. */
+    private static void front(SubmitNodeCollector out, PoseStack pose, int rgb, float a, float t) {
+        final int STEPS = 24; final float WIDE = 260;
+        final float[] at = {-60, 0, 30, 170}, bright = {.6f, 1, .7f, 0};
+        for (int sheet = 0; sheet < 4; sheet++) {
+            final float back = -sheet * 5f, strong = a * (1 - sheet * .2f), drift = t * (.02f + sheet * .013f) + sheet * .37f;
+            final int color = sheet == 1 ? 0xffffff : rgb;
+            out.submitCustomGeometry(pose, RenderTypes.eyes(BEAM), (p, b) -> {
+                for (int i = 0; i < STEPS; i++) for (int k = 0; k < 3; k++) {
+                    float x0 = WIDE * (i * 2f / STEPS - 1), x1 = WIDE * ((i + 1) * 2f / STEPS - 1), z0 = back - x0 * x0 / 1400, z1 = back - x1 * x1 / 1400, u0 = i * .5f + drift, u1 = u0 + .5f;
+                    int low = argb(color, strong * bright[k]), high = argb(color, strong * bright[k + 1]);
+                    float v0 = at[k] / 40, v1 = at[k + 1] / 40;
+                    v(b, p, x0, at[k], z0, u0, v0, low); v(b, p, x0, at[k + 1], z0, u0, v1, high); v(b, p, x1, at[k + 1], z1, u1, v1, high); v(b, p, x1, at[k], z1, u1, v0, low);
+                    v(b, p, x1, at[k], z1, u1, v0, low); v(b, p, x1, at[k + 1], z1, u1, v1, high); v(b, p, x0, at[k + 1], z0, u0, v1, high); v(b, p, x0, at[k], z0, u0, v0, low);
+                }
+            });
+        }
+    }
     static void cylinder(SubmitNodeCollector out, PoseStack pose, Identifier tex, float r, float h, int rgb, float a, float t) {
         final boolean single = soft;
         if (r <= 0.005f || h <= 0) return;

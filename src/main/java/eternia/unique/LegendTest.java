@@ -37,10 +37,51 @@ final class LegendTest {
 
     static void run() {
         p = UniqueTest.p; l = UniqueTest.l;
-        company(); court(); home(); mortal(); forecast(); odds();
+        company(); court(); home(); mortal(); forecast(); odds(); lordships();
     }
     private static void evolve(String id) { be(id, 1000); PlayerPoints.journal(p).putInt("abilityForm", 1); }
     private static net.minecraft.world.entity.monster.zombie.Husk husk(double side, double ahead) { return mob(EntityTypes.HUSK, side, ahead); }
+
+    private static void lordships() {
+        evolve(Home.ID);
+        check("Ceasefire refuses creature damage in the home", () -> {
+            settle(); var h = husk(0, 2);
+            return cast(Home.ID, "form1_1") && hit(h, p, 4) == 0 && hit(p, h, 4) == 0;
+        });
+        check("Threshold permits harm within the home", () -> {
+            settle(); var h = husk(0, 2);
+            return cast(Home.ID, "form1_2") && hit(h, p, 4) > 0;
+        });
+        undoor();
+        evolve(Mortal.ID);
+        check("Death's Extension casts while a death is owed", () -> {
+            cast(Mortal.ID, 1); hit(husk(3, 3), p, 500);
+            return Mortal.owes(p) && cast(Mortal.ID, "form1_1");
+        });
+        check("Last Rites prevents healing below forty percent", () -> {
+            boolean ok = cast(Mortal.ID, "form1_2"); p.setHealth(2); p.heal(5);
+            return ok && p.getHealth() == 2;
+        });
+        evolve(Forecast.ID);
+        Forecast.outside = (w, q) -> true;
+        check("Tailwind grants slow falling and speed", () -> {
+            var h = husk(0, 3);
+            return cast(Forecast.ID, "form1_1") && h.hasEffect(MobEffects.SPEED) && h.hasEffect(MobEffects.SLOW_FALLING);
+        });
+        check("Borrowed Downpour grants fire resistance", () -> {
+            var h = husk(0, 3);
+            return cast(Forecast.ID, "form1_2") && h.hasEffect(MobEffects.FIRE_RESISTANCE);
+        });
+        evolve(Odds.ID);
+        check("Bad Beat makes both combatants miss", () -> {
+            var h = husk(0, 3);
+            return cast(Odds.ID, "form1_1") && hit(h, p, 4) == 0 && hit(p, h, 4) == 0;
+        });
+        check("House Always Wins gives each creature one miss and then a hit", () -> {
+            var h = husk(0, 3);
+            return cast(Odds.ID, "form1_2") && hit(h, p, 4) == 0 && hit(h, p, 4) > 0;
+        });
+    }
 
     private static void company() {
         String id = Bodies.ID;

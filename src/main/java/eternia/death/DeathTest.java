@@ -66,7 +66,7 @@ public final class DeathTest {
             p.tickCount++;
             SoulRun.tick(p);
             if (SoulRun.choosing(p)) return (i - SoulRun.READY) / 20.0;
-            if (!SoulRun.busy(p)) return -1;
+            if (!SoulRun.busy(p)) { check(SoulRun.shown == 0, "the gauge stays on the screen after the Reaper won"); return -1; }
             if (i < SoulRun.READY) continue;
             Vec3 off = SoulRun.next(p, lights).subtract(p.getEyePosition());
             Vec3 at = p.position().add(off.normalize().scale(Math.min(off.length(), speed / 20)));
@@ -145,6 +145,9 @@ public final class DeathTest {
             stage = "a dungeon that is over"; go(a, .5); a = die(a); go(a, 4.5); body = Fallen.list(a).get(0); body.putInt("zone", Zones.Zone.DEAD.ordinal()); body.putString("run", java.util.UUID.randomUUID().toString()); var door = new net.minecraft.nbt.CompoundTag(); Fallen.place(door, l, died.add(300, 0, 0)); body.put("door", door); step(a, 21);
             check(Fallen.zone(body) == Zones.Zone.WILD && !body.contains("run") && Fallen.at(body).distanceTo(died) > 299 && Fallen.stuck(a, body) == null && Fallen.ring(a) && packed(a), "kept its body: " + told(a));
 
+            stage = "a beast that is gone"; go(a, .5); a = die(a); go(a, 4.5); body = Fallen.list(a).get(0); body.putInt("zone", Zones.Zone.DEAD.ordinal()); body.putString("beast", "aurelith"); body.putString("beastId", java.util.UUID.randomUUID().toString()); step(a, 21);
+            check(Fallen.zone(body) == Zones.Zone.WILD && Fallen.at(body).distanceTo(died) < 2 && Fallen.ring(a) && packed(a), "still holds the body: " + told(a));
+
             stage = "a room that will not last"; var room = l.getServer().getLevel(eternia.progress.Sanctum.DIMENSION); pack(a);
             a.teleportTo(room, .5, 100, .5, Set.of(), 0, 0, true); a = die(a); body = Fallen.list(a).get(0);
             check(body.getStringOr("dim", "").equals("minecraft:overworld") && Fallen.zone(body) == Zones.Zone.SAFE, "left in " + body.getStringOr("dim", "")); body.putInt("zone", 1); step(a, 25);
@@ -169,6 +172,10 @@ public final class DeathTest {
             stage = "only soulbound things left"; b.getInventory().clearContent(); go(a, .5); pack(a); a.getInventory().setItem(5, relic.copy()); a = die(a, a.damageSources().playerAttack(b)); body = Fallen.list(a).get(0); go(a, 4.5);
             Loot.open(b, a, body); chest = b.containerMenu; for (int i = 0; i < 54; i++) chest.quickMoveStack(b, i); b.closeContainer();
             check(!Fallen.waiting(a), "a soulbound thing stayed in the body"); go(a, .5); step(a, 5); check(a.getInventory().getItem(5).is(Items.GOLDEN_SWORD) && !Fallen.waiting(a), "the soulbound sword is gone");
+            stage = "a soulbound thing in a bundle"; var bag = new ItemStack(Items.BUNDLE); bag.set(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS, net.minecraft.world.item.component.BundleContents.EMPTY.copyWithContents(java.util.stream.Stream.of(relic.copy())));   // a sword fills it
+            a.getInventory().clearContent(); a.getInventory().setItem(3, bag); a = die(a); body = Fallen.list(a).get(0); go(a, 4.5); step(a, 5);
+            check(a.getInventory().countItem(Items.GOLDEN_SWORD) == 1 && Fallen.items(a, body).size() == 1 && Fallen.items(a, body).get(0).get(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS).size() == 0, "left packed in the body: " + Fallen.list(a));
+            go(a, .5); step(a, 5);
             stage = "running away"; b.getInventory().clearContent(); a.getInventory().clearContent(); pack(a); a.getInventory().setItem(5, relic.copy()); a = die(a, a.damageSources().playerAttack(b)); go(a, 4.5); a = Mock.again(a);
             var dropped = l.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(AT).inflate(8));
             check(dropped.size() == 4 && !Fallen.waiting(a), "leaving the game saved the loot: " + dropped + Fallen.list(a)); dropped.forEach(Entity::discard);
@@ -178,14 +185,14 @@ public final class DeathTest {
             go(a, 4.5); Vec3 from = a.position();
             check(DeathNet.act(a, new DeathNet.Act(DeathNet.RUN, id)) && a.isSpectator(), "no ghost");
             double t = fly(a, SoulRun.GLIDE, true); check(t > 0, "caught at a walk with every light"); times += String.format("every light %.0fs", t);
-            check(SoulRun.finish(a, true) && !a.isSpectator() && a.position().distanceTo(died) < 1 && packed(a) && !Fallen.waiting(a), "did not stand up at the body but at " + a.position());
+            check(SoulRun.finish(a, true) && SoulRun.shown == 0 && !a.isSpectator() && a.position().distanceTo(died) < 1 && packed(a) && !Fallen.waiting(a), "did not stand up at the body but at " + a.position());
             float health = a.getHealth(); a.damageCooldownTime = 0; a.hurtServer(l, a.damageSources().generic(), 4); check(a.getHealth() == health && SoulRun.shielded(a), "not safe after standing up");
 
             stage = "a run home"; a = die(a); go(a, 4.5); SoulRun.start(a, Fallen.list(a).get(0));
             check(fly(a, SoulRun.DASH, false) < 0 && Fallen.waiting(a), "sprinting straight past the lights is enough");
             check(SoulRun.start(a, Fallen.list(a).get(0)), "no second try");
             t = fly(a, SoulRun.GLIDE, true); check(t > 0, "caught at a walk, second death");
-            check(SoulRun.finish(a, false) && a.gameMode.getGameModeForPlayer() == GameType.SURVIVAL && a.position().distanceTo(from) < .5 && packed(a), "home was " + a.position());
+            check(SoulRun.finish(a, false) && SoulRun.shown == 0 && a.gameMode.getGameModeForPlayer() == GameType.SURVIVAL && a.position().distanceTo(from) < .5 && packed(a), "home was " + a.position());
 
             stage = "the worst Reaper"; for (int i = 0; i < 5; i++) { a = die(a); go(a, 4.5); step(a, 5); }
             go(a, .5);

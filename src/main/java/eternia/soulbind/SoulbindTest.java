@@ -81,6 +81,14 @@ public final class SoulbindTest {
             stage = "a thief"; b.getInventory().setItem(4, hold(a)); inv.setItem(0, ItemStack.EMPTY); step(b, 20);
             check(b.getInventory().isEmpty(), "the thief keeps it"); step(a, 5);
             check(inv.countItem(Items.IRON_SWORD) == 1 && Soulbound.is(inv.getItem(0)), "it did not come home");
+            stage = "a thief with a packed bag"; var bag = new ItemStack(Items.BUNDLE); var mine = inv.getItem(0); inv.setItem(0, ItemStack.EMPTY);
+            bag.set(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS, net.minecraft.world.item.component.BundleContents.EMPTY.copyWithContents(java.util.stream.Stream.of(mine)));
+            var box = new ItemStack(Items.SHULKER_BOX); box.set(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.fromItems(java.util.List.of(new ItemStack(Items.APPLE), bag, new ItemStack(Items.STICK))));
+            b.getInventory().setItem(4, box); step(b, 20); step(a, 5);
+            var others = b.getInventory().getItem(4).get(net.minecraft.core.component.DataComponents.CONTAINER).itemCopies().toList();
+            check(inv.countItem(Items.IRON_SWORD) == 1 && Soulbound.is(inv.getItem(0)), "it stays packed away");
+            check(others.size() == 3 && others.get(0).is(Items.APPLE) && others.get(2).is(Items.STICK) && others.get(1).get(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS).size() == 0, "the thief's own things: " + others);
+            b.getInventory().clearContent();
             stage = "a thief while the owner is away"; var taken = inv.getItem(0); inv.setItem(0, ItemStack.EMPTY); b.getInventory().setItem(4, taken);
             l.getServer().getPlayerList().remove(a); step(b, 20); check(b.getInventory().isEmpty(), "the thief keeps it");
             a = Mock.again(a); inv = a.getInventory(); inv.setSelectedSlot(0); step(a, 5); check(inv.countItem(Items.IRON_SWORD) == 1, "it is lost while its owner is away");

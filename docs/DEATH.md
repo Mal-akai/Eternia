@@ -16,7 +16,8 @@ A big warning shows whenever you cross into another one.
 
 - **Reviving:** a friend holds right-click on your body for **3 seconds**. If you are still on the death screen you stand up right there with all your things. If you respawned already, you get a message with a link that brings you back to your body (`/body standup`).
 - The zone is the one you **died** in, and it stays with the body.
-- When a dungeon run ends, the bodies in it are thrown out in front of the door, so nothing is lost for good. Whoever is caught in the collapse finds their body out there at once. From then on they count as wild.
+- When a dungeon run ends or falls, the bodies in it are thrown out in front of the door, so nothing is lost for good. Whoever is caught in the collapse finds their body out there at once. From then on they count as wild.
+- **When a Mythical Beast dies or leaves,** the bodies near it count as wild. Whoever still waits on the death screen can be revived until they get up.
 - Operators can draw their own: `/zone set safe|wild|dead <radius>`, `/zone clear`. `/zone` tells anyone where they are. **A world without the capital has no safe zone until somebody draws one.**
 - Rentfree does not make a dead zone, because it is the boss for beginners.
 
@@ -36,7 +37,7 @@ A big warning shows whenever you cross into another one.
 - Leaving the game within those 60 seconds, with the killer within 48 blocks, drops what they could have looted.
 - In a safe zone nobody can loot.
 
-**What is soulbound:** up to 3 things you bound yourself in a ritual ([SOULBINDING.md](SOULBINDING.md)), the Raven Whistle and the Starter Satchel (item tag `eternia:soulbound`). **They never lie in the body at all:** you still have them when you wake up. Sacred Relics have to be bound like anything else.
+**What is soulbound:** up to 3 things you bound yourself in a ritual ([SOULBINDING.md](SOULBINDING.md)), the Raven Whistle and the Starter Satchel (item tag `eternia:soulbound`). **They never lie in the body at all,** not even packed in a bundle or a shulker box: you still have them when you wake up. Sacred Relics have to be bound like anything else.
 
 ## Ways to get it back
 

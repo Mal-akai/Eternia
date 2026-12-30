@@ -132,17 +132,19 @@ final class AbilityIcons {
         for (String pair : borrowed.split(" ")) { int eq = pair.indexOf('='); TILES.put("power_" + pair.substring(0, eq), TILES.get(pair.substring(eq + 1))); }
     }
 
-    /** PLACEHOLDER art too: the Mythic and Transcendent abilities with rules of their own. */
-    static {
-        String borrowed = "absorb_mythic_1=ABSORB absorb_mythic_2=SHELTER absorb_mythic_3=GUARD absorb_mythic_4=NOURISH absorb_mythic_5=GATHER "
-            + "echo_mythic_1=ECHO echo_mythic_2=RESONATE echo_mythic_3=REFLECT echo_mythic_4=DISRUPT echo_mythic_5=ROAR "
-            + "guide_mythic_1=GUIDE guide_mythic_2=LURE guide_mythic_3=WEAKEN guide_mythic_4=SPLIT guide_mythic_5=SILENCE "
-            + "sever_mythic_1=SEVER sever_mythic_2=RELEASE sever_mythic_3=SEAL sever_mythic_4=PIERCE sever_mythic_5=SPLIT "
-            + "guard_transcendent_1=GUARD guard_transcendent_2=REPEL guard_transcendent_3=RESTORE guard_transcendent_4=SEAL guard_transcendent_5=WARD "
-            + "mend_transcendent_1=BALANCE mend_transcendent_2=NOURISH mend_transcendent_3=PIVOT mend_transcendent_4=BIND mend_transcendent_5=MEND "
-            + "breathe_transcendent_1=BREATHE breathe_transcendent_2=GLIDE breathe_transcendent_3=PULL breathe_transcendent_4=HEAT breathe_transcendent_5=SURGE "
-            + "still_transcendent_1=FREEZE still_transcendent_2=STILL still_transcendent_3=HASTEN still_transcendent_4=REVEAL still_transcendent_5=SLOW";
-        for (String pair : borrowed.split(" ")) { int eq = pair.indexOf('='); TILES.put("path_" + pair.substring(0, eq), TILES.get(pair.substring(eq + 1))); }
+    /** Original individual glyphs for the eight paths with native combat laws. */
+    private static final Identifier LAW_ATLAS = Identifier.fromNamespaceAndPath("eternia", "textures/gui/law_atlas.png");
+    private static final String[] LAW_ROWS = {"path_absorb_mythic", "path_echo_mythic", "path_guide_mythic", "path_sever_mythic",
+        "path_guard_transcendent", "path_mend_transcendent", "path_breathe_transcendent", "path_still_transcendent"};
+    private static boolean law(GuiGraphicsExtractor g,String id,int x,int y,int size) {
+        for(int row=0;row<LAW_ROWS.length;row++){
+            String path=LAW_ROWS[row];int col=id.equals(path)?0:-1;
+            if(col<0&&id.startsWith(path+"_")&&id.length()==path.length()+2){
+                int n=id.charAt(id.length()-1)-'0';if(n>=1&&n<=5)col=n;
+            }
+            if(col>=0){PortGui.blit(g,LAW_ATLAS,x,y,size,size,col*TILE,row*TILE,TILE,TILE,96,128);return true;}
+        }
+        return false;
     }
 
     private AbilityIcons() {}
@@ -160,6 +162,7 @@ final class AbilityIcons {
     }
 
     static boolean draw(GuiGraphicsExtractor g, String id, int x, int y, int size) {
+        if (law(g,id,x,y,size)) return true;
         if (LordshipIcons.draw(g,id,x,y,size)) return true;
         Integer tile = TILES.get(id);
         if (tile == null) return spell(g, id, x, y, size);

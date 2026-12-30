@@ -25,7 +25,7 @@ Asked for by GOD/Noxys on 30 December 2026: "soulbound should be a ritual type t
 ## 3. What the bond does
 
 - **It stays with you when you die,** in its own slot. It is never in your body.
-- **Nobody else can have it.** Strangers can't pick it up, and out of their bags it flies home, even while you are not playing.
+- **Nobody else can have it.** Strangers can't pick it up, and out of their bags it flies home, even while you are not playing. **Hiding it in a bundle or a shulker box does not help them.**
 - It can't burn. From the void, or after 5 minutes on the ground, it comes home.
 - **It does not break for good.** It rests for 5 minutes and comes back with a quarter of its durability.
 - It mends 1% of its durability every minute you carry it.

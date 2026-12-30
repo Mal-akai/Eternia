@@ -18,7 +18,12 @@ final class ScienceCommand {
     static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("standup").executes(c -> stand(c.getSource().getPlayerOrException())));
         d.register(Commands.literal("science").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-            .then(branch("grant", Research::grant)).then(branch("clear", Research::clear)));
+            .then(branch("grant", Research::grant)).then(branch("clear", Research::clear))
+            .then(Commands.literal("void").then(Commands.literal("clear").executes(c -> {
+                int n = Voids.close(c.getSource().getLevel());
+                c.getSource().sendSuccess(() -> Component.literal(n == 0 ? "There is no Mana void in this world." : n + " Mana voids closed. The land has its Mana back, but stays as it is."), true);
+                return n;
+            }))));
     }
     /** What the button in a Soul Jar's offer runs. */
     private static int stand(ServerPlayer p) { String no = SoulJar.accept(p); if (no != null) p.sendSystemMessage(eternia.text.Emphasis.CHAT.of(no)); return no == null ? 1 : 0; }

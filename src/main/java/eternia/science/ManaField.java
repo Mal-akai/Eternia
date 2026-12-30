@@ -138,6 +138,7 @@ final class ManaField extends SavedData {
         if (c == null || !l.isLoaded(at)) return;
         double cap = Metals.capacity(l.getBlockState(at));
         if (cap <= 0) { toLand(l, at, c.mana); cells.remove(key); setDirty(); return; }   // mined or replaced
+        if (Voids.over(l, Vec3.atCenterOf(at))) { cells.remove(key); setDirty(); return; }   // a void draws it all out at once
         if (Metals.hot(l, at)) { burst(l, at, c.mana); cells.remove(key); setDirty(); return; }
         double pull = pull(l, at), dt = Math.max(0, now - c.time);
         boolean lines = conduct(l, at, c, cap, pull, now);
