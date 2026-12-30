@@ -16,6 +16,13 @@ public final class SeasonClock {
     private SeasonClock() {}
     public static final Set<Biome> SERVER = Collections.newSetFromMap(new IdentityHashMap<>()), CLIENT = Collections.newSetFromMap(new IdentityHashMap<>());
     public static volatile float serverOffset, clientOffset;
+    public static volatile boolean serverCapital,clientCapital;
+    public static float temperature(Biome b,net.minecraft.core.BlockPos p,float value){
+        boolean server=SERVER.contains(b),client=CLIENT.contains(b);
+        float temp=value+offset(b);
+        if(server?serverCapital:client&&clientCapital){temp+=1.4f*eternia.city.CityPlan.warmth(p.getX(),p.getZ());if(eternia.city.CityPlan.warm(p.getX(),p.getZ()))temp=Math.max(.8f,temp);}
+        return temp;
+    }
     /** Client-side look: 0 spring, 1 summer, 2 autumn, 3 winter; progress through it; climate event ordinal. */
     public static volatile int clientSeason = 0, clientClimate = 0;
     public static volatile float clientProgress = 0;

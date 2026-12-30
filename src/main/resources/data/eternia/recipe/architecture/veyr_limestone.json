@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:calcite",
+    "minecraft:sandstone"
+  ],
+  "result": {
+    "id": "eternia:veyr_limestone",
+    "count": 2
+  }
+}

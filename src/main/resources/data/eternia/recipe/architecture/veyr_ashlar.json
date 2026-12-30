@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:veyr_limestone",
+    "eternia:veyr_limestone",
+    "eternia:veyr_limestone",
+    "eternia:veyr_limestone"
+  ],
+  "result": {
+    "id": "eternia:veyr_ashlar",
+    "count": 4
+  }
+}

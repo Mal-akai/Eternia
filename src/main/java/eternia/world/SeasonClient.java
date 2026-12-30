@@ -15,7 +15,7 @@ final class SeasonClient {
         SeasonClock.CLIENT.clear();
         mc.level.registryAccess().lookupOrThrow(Registries.BIOME).listElements()
             .filter(h -> h.is(BiomeTags.IS_OVERWORLD)).forEach(h -> SeasonClock.CLIENT.add(h.value()));
-        SeasonClock.clientOffset = s.offset();
+        SeasonClock.clientOffset = s.offset(); SeasonClock.clientCapital=s.capital();
         SeasonClock.clientSeason = s.season(); SeasonClock.clientProgress = s.progress(); SeasonClock.clientClimate = s.climate();
         SeasonClock.clientDay = s.day(); SeasonClock.clientClimateLeft = s.climateLeftMs(); SeasonClock.clientFault = s.fault();
         SeasonClock.clientFaultEdge = s.faultEdge(); SeasonClock.clientActivity = s.activity(); SeasonClock.clientInfluence = s.influence(); SeasonClock.clientBody = s.body(); SeasonClock.clientSoil = s.soil();

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:white_carpet",
+    "minecraft:cyan_dye"
+  ],
+  "result": {
+    "id": "eternia:woven_rug",
+    "count": 3
+  }
+}

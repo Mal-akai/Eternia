@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eternia:block/spirit_garden/golden_sun_bush_2"
+  }
+}

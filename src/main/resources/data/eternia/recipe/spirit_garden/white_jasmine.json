@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:azure_bluet",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "eternia:white_jasmine",
+    "count": 2
+  }
+}

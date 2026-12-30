@@ -27,6 +27,32 @@ public final class PlayerPoints {
         var d = d(p); d.putInt("naturalPP", Math.min(Cultivation.POINT_CAP, Cultivation.natural(d) + Math.max(0, amount))); dirty(p);
     }
 
+    /** Raw natural balance and raw Magika credit, even while a Monarch is absent. No training, XP, or Tao price. */
+    public record SunDropGrant(int physical,int magika,boolean dormant) {}
+    static SunDropGrant sunDrop(CompoundTag d) {
+        Cultivation.init(d);
+        int body=Cultivation.natural(d), magic=Math.clamp(d.getIntOr("workers",0),0,Cultivation.POINT_CAP);
+        int pp=Math.min(1,Cultivation.POINT_CAP-body),mp=Math.min(1,Cultivation.POINT_CAP-magic);
+        d.putInt("naturalPP",body+pp);d.putInt("workers",magic+mp);
+        return new SunDropGrant(pp,mp,!Cultivation.monarch(d));
+    }
+    public static SunDropGrant goldenSunDrop(ServerPlayer p) { var grant=sunDrop(d(p));dirty(p);return grant; }
+    public static boolean canEatSunDrop(ServerPlayer p) {
+        var data=d(p);return Energy.survival(p)&&!eternia.creation.Creation.pending(p)
+            &&(Cultivation.natural(data)<Cultivation.POINT_CAP||data.getIntOr("workers",0)<Cultivation.POINT_CAP);
+    }
+    public static String testSunDrop() {
+        for(boolean monarch:new boolean[]{false,true})for(int n:new int[]{0,49,50000,Cultivation.POINT_CAP-1,Cultivation.POINT_CAP}){
+            var d=new CompoundTag();d.putInt("cultivationVersion",1);d.putBoolean("monarch",monarch);
+            d.putInt("naturalPP",n);d.putInt("workers",n);d.putInt("tao",100);d.putLong("nextWorkout",99999);
+            var g=sunDrop(d);int expected=Math.min(1,Cultivation.POINT_CAP-n);
+            if(g.physical!=expected||g.magika!=expected||g.dormant==monarch||Cultivation.natural(d)!=n+expected
+                ||d.getIntOr("workers",0)!=n+expected||d.getIntOr("tao",0)!=100||d.getLongOr("nextWorkout",0)!=99999)
+                throw new IllegalStateException("Golden Sun Drop fixed-point rule");
+        }
+        return "Golden Sun Drops OK: exact raw points, dormant Magika, cost and cap";
+    }
+
     /** Learned tree nodes, in purchase order. */
     public static List<String> nodes(ServerPlayer p) {
         var out = new ArrayList<String>();

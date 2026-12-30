@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_leaves",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "eternia:olive_shrub",
+    "count": 2
+  }
+}

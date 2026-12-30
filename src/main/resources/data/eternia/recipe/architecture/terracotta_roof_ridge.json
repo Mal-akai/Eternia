@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:terracotta_roof_tile",
+    "eternia:terracotta_roof_tile"
+  ],
+  "result": {
+    "id": "eternia:terracotta_roof_ridge",
+    "count": 3
+  }
+}
