@@ -211,8 +211,8 @@
       "minecraft:turtle_scute"
     ],
     "128": [
-      "eternia:worg_pelt",
-      "eternia:ooze_jelly",
+      "eternia:rakefox_pelt",
+      "eternia:cave_glaze",
       "eternia:heartwood"
     ],
     "256": [
@@ -221,12 +221,12 @@
       "minecraft:sponge"
     ],
     "384": [
-      "eternia:owlbear_hide",
-      "eternia:griffon_feather",
-      "eternia:phase_silk",
-      "eternia:ankheg_chitin",
+      "eternia:barkmaul_hide",
+      "eternia:sail_feather",
+      "eternia:gloam_thread",
+      "eternia:ploughback_chitin",
       "eternia:living_stone",
-      "eternia:manticore_spine",
+      "eternia:quillwing_quill",
       "eternia:fire_mote",
       "eternia:water_mote",
       "eternia:earth_mote",
@@ -241,9 +241,9 @@
       "minecraft:echo_shard"
     ],
     "1536": [
-      "eternia:bulette_plate",
-      "eternia:troll_blood",
-      "eternia:basilisk_eye",
+      "eternia:slateback_plate",
+      "eternia:warden_resin",
+      "eternia:sourglass_lens",
       "eternia:lightning_mote",
       "eternia:light_mote",
       "eternia:darkness_mote"
@@ -259,11 +259,11 @@
       "minecraft:netherite_upgrade_smithing_template"
     ],
     "6144": [
-      "eternia:chimera_horn",
-      "eternia:hydra_fang",
-      "eternia:behir_scale",
-      "eternia:purple_worm_tooth",
-      "eternia:roc_plume"
+      "eternia:pyre_antler_horn",
+      "eternia:delta_maw_fang",
+      "eternia:lattice_shard",
+      "eternia:dune_crown_tusk",
+      "eternia:sky_mantle_plume"
     ],
     "8192": [
       "eternia_dragonkind:acid_scale",

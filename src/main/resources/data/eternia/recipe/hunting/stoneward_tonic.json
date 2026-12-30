@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "eternia:basilisk_eye",
+    "eternia:sourglass_lens",
     "eternia:living_stone",
     "minecraft:glass_bottle"
   ],

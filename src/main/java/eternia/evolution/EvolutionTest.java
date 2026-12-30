@@ -125,11 +125,11 @@ public final class EvolutionTest {
             Mob ghoul = ghouls.get(0);
             check(Evolution.person(ghoul) && ghoul.typeHolder().is(net.minecraft.tags.EntityTypeTags.UNDEAD) && Growth.story(ghoul).meals() == 3, "the ghoul lost its past");
             Mob prey = put(w, o.offset(6, 0, 4), "minecraft:villager");
-            check(eternia.creature.CreatureTest.claw(w, ghoul, prey) && prey.hasEffect(eternia.power.Status.PARALYSIS), "a ghoul's claw does not paralyse");
+            check(eternia.creature.CreatureTest.claw(w, ghoul, prey) && prey.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS), "a ghoul's grave chill does not weaken");
             // One who has just been held is safe for a while, from every ghoul.
             Mob spared = put(w, o.offset(6, 0, 6), "minecraft:villager");
             spared.getPersistentData().merge(prey.getPersistentData());
-            check(eternia.creature.CreatureTest.claw(w, ghoul, spared) && !spared.hasEffect(eternia.power.Status.PARALYSIS), "a ghoul paralyses twice in a row");
+            check(eternia.creature.CreatureTest.claw(w, ghoul, spared) && !spared.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS), "a ghoul applies grave chill twice in a row");
             story(ghoul, 1, 3.1);
             Evolution.hunger(ghoul);
             bones = near(w, area, "minecraft:skeleton");

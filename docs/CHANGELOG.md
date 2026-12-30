@@ -58,6 +58,17 @@ Author: Aristotle. Requested by GOD/Noxys after v1 rejection.
 
 - 126 independently textured cuboids, animated by the vanilla humanoid pose. Layered mail, plates, trim and gems; four matching shaded icons rendered from the model. Replaced only the solid Mythril model hook and art. Preserved item IDs, original plans and stats. Generated and inspected exact geometry previews; original full server/client launch passed; worn animation inspection pending. See docs/art/MYTHRIL_ARMOUR.md.
 
+# Original creatures and Mana formulae — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Replace the 44 SRD-derived creatures with entirely new Eternia species, with new registry IDs, models, animations, textures, eggs, notes, depictions, drops and biome placement.
+- Convert the 15 adapted structured spells into original Mana formulae and remove six remaining overlapping legacy spell titles. Replace associated scroll recipes and references.
+- Reconnect monster parts, armour, minikins, bounties, science research, world sites and dungeon themes to the new content. This is intentionally save-breaking at Noxys's request; no legacy aliases.
+- Replace explicit SRD-derived combat/weather rules: regenerating Tao Wards, counterpressure surges, physical storm currents, gradual thermal load, ghoul Grave Chill and Lockjaw spring-shell recoil. Historical license credit is retained.
+
+- Fixed the stale Duskweaver loot item ID exposed by the initial launch test; refreshed against current main.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.

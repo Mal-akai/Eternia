@@ -50,7 +50,7 @@ For scale: cobblestone 1, iron 64, diamond 1024. **Items made from a priced item
 
 ## Guild provisions
 
-The Materials page sells a few common and uncommon crafting packs at fixed God Coin prices: four worg pelts, ooze jelly or heartwood for 2 coins; two phase silk, living stone or fire motes for 3. No dragon scales, rare parts or Epic trophies are sold directly; their upgrade-wheel prices are provisional. Server validates the exact pack and payment and refuses admin-banned materials. No fractional purchases or direct buyback.
+The Materials page sells a few common and uncommon crafting packs at fixed God Coin prices: four rakefox pelts, cave glaze or heartwood for 2 coins; two gloam thread, living stone or fire motes for 3. No dragon scales, rare parts or Epic trophies are sold directly; their upgrade-wheel prices are provisional. Server validates the exact pack and payment and refuses admin-banned materials. No fractional purchases or direct buyback.
 
 | Material | Value in cobblestones |
 |---|---:|

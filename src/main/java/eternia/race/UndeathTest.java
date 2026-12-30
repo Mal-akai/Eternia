@@ -81,11 +81,11 @@ public final class UndeathTest {
             eats(p, Items.COOKED_BEEF); check(p.getFoodData().getFoodLevel() == 13, "meat did not feed a ghoul");
             p.addEffect(new MobEffectInstance(MobEffects.POISON, 100)); check(!p.hasEffect(MobEffects.POISON), "a ghoul was poisoned");
 
-            // Bare claws rend and hold.
+            // Bare claws rend and chill.
             p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             float before = cow.getHealth();
             cow.hurtServer(l, l.damageSources().playerAttack(p), 1);
-            check(before - cow.getHealth() >= 1 + Undeath.CLAWS - 0.01f && cow.hasEffect(eternia.power.Status.PARALYSIS), "claws did " + (before - cow.getHealth()));
+            check(before - cow.getHealth() >= 1 + Undeath.CLAWS - 0.01f && cow.hasEffect(MobEffects.WEAKNESS), "claws did " + (before - cow.getHealth()) + ", chilled " + cow.hasEffect(MobEffects.WEAKNESS));
 
             // Three days without flesh, and a kill in between starts the count again.
             int day = (int) LifeStory.DAY / 20;

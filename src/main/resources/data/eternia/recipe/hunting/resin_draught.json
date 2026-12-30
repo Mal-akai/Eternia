@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:warden_resin",
+    "minecraft:glistering_melon_slice",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "eternia:resin_draught",
+    "count": 1
+  }
+}

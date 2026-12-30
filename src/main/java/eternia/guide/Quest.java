@@ -136,7 +136,7 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "**Hold left-click** and draw over the shape, from **gold** to **blue**.")
             .grid("- book - eternia_artisans:common_mana_crystal_dust amethyst_shard eternia_artisans:common_mana_crystal_dust smooth_stone smooth_stone smooth_stone", "enchanting_table"),
         q(MAGIC, "spell", "eternia:skill_book", "Learn a magic spell", "**Halflings** have almost no Mana, so they can't learn this one. Press **I did this** to skip it.",
-            "Mix **paper**, a **feather** and **sugar**. That makes the **Longstrider** scroll.",
+            "Mix **paper**, a **feather** and **sugar**. That makes the **Wayfarer's Pulse** scroll.",
             "**Right-click** the scroll to learn it.",
             "Press **%key.eternia.character%**, click **Spells**, and put it on a key. {+Now you can run fast!}")
             .grid("paper feather sugar - - - - - -", "eternia:skill_book"),
@@ -163,7 +163,7 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "**Use your power** a lot. Every time you use it, it grows.",
             "See its level in **%key.eternia.character%**, then **Skills**.",
             "{+At level 10 you get a new skill!} Put it on a key."),
-        q(HERO, "big", "eternia:owlbear_hide", "Beat a big monster", "Every monster has its own page in the **Bestiary**. Read it first!",
+        q(HERO, "big", "eternia:barkmaul_hide", "Beat a big monster", "Every monster has its own page in the **Bestiary**. Read it first!",
             "Press **%key.eternia.character%**, click **Bestiary**, then **By health**.",
             "Pick one with **60 health** or more, and see where it lives.",
             "Go and **beat it**. Big monsters drop **special parts** for better gear."),

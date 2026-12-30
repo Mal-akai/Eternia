@@ -73,7 +73,7 @@ final class WorldPanel extends Screen {
         String exposure = WorldInfo.exposure();
         if (!exposure.isEmpty()) y = card(g, "Extreme weather", exposure, false, exposure.contains("protected for now") ? GREEN : 0xffff7a6b, y);
         int tired = WorldInfo.exhaustion();
-        if (tired > 0) y = card(g, "Exhaustion " + tired + " of 6", "{-" + tired * 6 + "% slower and " + tired * 4 + "% weaker.} {+A full night's sleep removes one level.}", false, 0xffff7a6b, y);
+        if (tired > 0) y = card(g, "Exhaustion " + tired + " of 5", "{-" + eternia.world.Exposure.slower(tired) + "% slower and " + eternia.world.Exposure.weaker(tired) + "% weaker.} {+Shelter eases it, and a full night's sleep removes two levels.}", false, 0xffff7a6b, y);
         String climate = WorldInfo.climate();
         if (!climate.isEmpty()) y = card(g, "Climate", climate, false, 0xffe0a050, y);
         y = card(g, WorldInfo.season(), "**" + WorldInfo.day() + "**\n" + WorldInfo.next() + " " + WorldInfo.nextHint(), false, WorldInfo.seasonColor(), y);

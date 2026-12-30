@@ -146,8 +146,8 @@ final class Distance {
         sound(p, SoundEvents.WIND_CHARGE_BURST.value(), 1f, .7f);
     }
 
-    /** Uses of Quick Getaway per long rest: the D&D proficiency bonus. */
-    static int getaways(int rank) { return 2 + (rank - 1) / 2; }
+    /** Uses of Quick Getaway per night: three, plus one per three ability ranks. */
+    static int getaways(int rank) { return 3 + Math.max(0, rank - 1) / 3; }
 
     private static boolean getaway(ServerPlayer p, int rank) {
         int used = state(p).getIntOr("getaways", 0);

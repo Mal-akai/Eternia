@@ -98,7 +98,7 @@ public final class Fun {
     static final java.util.Set<String> ORIGINAL_KINS = new java.util.LinkedHashSet<>();
     static final java.util.Set<String> WOODLAND_KINS = new java.util.LinkedHashSet<>();
     static {
-        String[][] tiers = {{"goldie", "bitey", "bones", "shroom"}, {"owlbear", "slime", "bee"}, {"vampire", "dragon"}, {"baron", "halo"}, {"one"}};
+        String[][] tiers = {{"goldie", "bitey", "bones", "shroom"}, {"barkmaul", "slime", "bee"}, {"vampire", "dragon"}, {"baron", "halo"}, {"one"}};
         for (int t=0;t<tiers.length;t++) for(String k:tiers[t]) kin(k,t,false);
         String[] woodland={"sprout","raven","stag","ohmen","aurelith"};
         for (int t=0;t<woodland.length;t++) kin(woodland[t],t,true);
