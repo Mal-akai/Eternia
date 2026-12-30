@@ -613,19 +613,24 @@ public final class Capital {
      * when its actual mews chunk is loaded. Tagged dogs survive ordinary saves and cannot be adopted or attacked. */
     static void guildAnimals(ServerLevel l,int y){
         var at=new BlockPos(-24,y+1,-24);
-        if(!l.isLoaded(at)||!l.getBlockState(new BlockPos(-24,y+2,-21)).is(Building.block("cedar_table")))return;
+        // Creatures of a chunk load after its blocks. Looking too early finds nobody and adds a second pair of dogs that is saved for good.
+        if(!l.isLoaded(at)||!l.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.containing(at).pack())||!l.getBlockState(new BlockPos(-24,y+2,-21)).is(Building.block("cedar_table")))return;
         var room=new net.minecraft.world.phys.AABB(-30,y,-30,-17,y+8,-17);
         for(int i=0;i<2;i++){
             String tag="eternia_capital_dog_"+i;
-            if(!l.getEntitiesOfClass(net.minecraft.world.entity.animal.wolf.Wolf.class,room,w->w.entityTags().contains(tag)).isEmpty())continue;
+            var here=l.getEntitiesOfClass(net.minecraft.world.entity.animal.wolf.Wolf.class,room,w->w.entityTags().contains(tag));
+            for(int extra=1;extra<here.size();extra++)here.get(extra).discard();
+            if(!here.isEmpty()){sit(here.getFirst());continue;}
             var dog=EntityTypes.WOLF.create(l,EntitySpawnReason.COMMAND);
             if(dog==null)continue;
-            dog.addTag(tag);dog.addTag(RESIDENT);dog.setNoAi(true);dog.setPersistenceRequired();dog.setInSittingPose(true);
+            dog.addTag(tag);dog.addTag(RESIDENT);dog.setNoAi(true);dog.setPersistenceRequired();sit(dog);
             dog.setCustomName(Component.literal(i==0?"Guild Dog • Bramble":"Guild Dog • Flint"));
             dog.snapTo(i==0?-26.5:-21.5,y+1,-21.5,180,0);l.addFreshEntity(dog);
         }
         eternia.hunt.Raven.station(l,-23.5,y+3,-20.5);
     }
+    /** Only the order to sit is saved with a dog. Its pose alone is gone after a reload. */
+    private static void sit(net.minecraft.world.entity.animal.wolf.Wolf dog){dog.setOrderedToSit(true);dog.setInSittingPose(true);}
     private static final String[] GARDEN_PLANTS={"monstera","parlor_palm","trailing_ivy","bougainvillea","olive_shrub","young_cypress","lavender","white_jasmine","hibiscus","garden_hosta"};
     static String gardenPlant(int x,int z){return GARDEN_PLANTS[Math.floorMod(x*29+z*17,GARDEN_PLANTS.length)];}
     static void plant(ServerLevel l,int x,int y,int z,String id){l.setBlock(new BlockPos(x,y,z),eternia.world.SpiritGarden.decoration(id),FLAGS);}

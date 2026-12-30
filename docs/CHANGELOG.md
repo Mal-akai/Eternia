@@ -2121,12 +2121,14 @@ Author: Aristotle. Requested by GOD/Noxys.
 - New city lots: guild mews with decorative station raven and two dogs, inn, bakery and infirmary; more outdoor workers, household beds, and a shaded exercise courtyard. Existing ready worlds are untouched.
 - Files: CityPlan, Capital, Raven, CAPITAL.md. Existing quest/retrieval logic and version section are unchanged.
 - Verification: standalone CityPlan test passed; added live placement smoke checks. Full compile, server launch, generation and client playtest pending CI/review.
+
 # Original native path glyphs — 30 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.
 
 - 48 original pixel glyphs: eight native-law paths plus their 40 skills. Separate atlas keeps all legacy tiles and ability IDs unchanged. Files: AbilityIcons.java, tools/generate_law_icons.py, law_atlas.png and docs/art/law_icons_preview.png.
 - Generator verifies dimensions and 48 unique cells; preview inspected. Client render and CI pending.
+
 # Painted enchanting and Codex — 30 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys after the forge screens.
@@ -2134,6 +2136,7 @@ Author: Aristotle. Requested by GOD/Noxys after the forge screens.
 - Forge relief tools used to paint enchanting table, rune trace board, recessed slots, leather Codex frame and sidebar tabs. Nine-slice frame scales to GUI size; interaction bounds and existing content panels unchanged.
 - Files: PaintedMenus, EnchantingScreen, RuneScreen, Codex, tools/painted_menus.py and painted textures, docs/art/painted_menus_preview.png.
 - Generator ran, preview inspected; actual GUI scales, live client and CI pending. Existing sections only.
+
 # Ten additional native top-tier laws — 30 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys; first ten non-native Mythic/Transcendent paths in registry order.
@@ -2141,3 +2144,11 @@ Author: Aristotle. Requested by GOD/Noxys; first ten non-native Mythic/Transcend
 - Five personal exceptions (Unseen Rampart, Falling Star, Sky Reaver, Fleet of Foot, Heart of the Swarm) and five shared laws (Worldbreaker, Singularity, Sovereign Sky, Final Separation, Beyond Motion). Fifty native skills; all original path IDs retained. Uses existing saved-character migration.
 - Files: NextLaws.java, Laws.java, LawTest.java, gift_paths.json, tools/validate_native_laws.py, docs/NATIVE_LAWS_BATCH_2.md.
 - Static validation passes: 300 paths, 18 native top-tier paths, 82 remixes. Runtime tests added; full build and multiplayer balance pending. Provisional effect values, overlaps and visuals. Existing section, no version bump.
+
+
+# Fixes to Veyr and the ten new laws — 30 Dec 2026
+
+Author: Claude, while checking Aristotle's four pull requests (#161, #162, #165, #166).
+
+- Guild dogs no longer multiply. The check for missing dogs ran before the creatures of a loading chunk were there, so every so often two more were added and saved. It now waits, and removes extras. They also stay seated after a reload.
+- Sky Reaver's flight and hover, Sovereign Sky and the pushes and pulls of the new laws use a player's real movement. Before, they stopped a flying player dead four times a second.

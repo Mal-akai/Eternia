@@ -75,13 +75,15 @@ final class NextLaws {
         double f=Uniques.boss(e)?.35:1;
         e.setDeltaMovement(v.scale(f));Weight.moved(e);
     }
+    /** How it is really moving. A player's movement is decided on their own computer, so the server's delta for them is stale and would stop them dead. */
+    private static Vec3 motion(LivingEntity e){return e instanceof ServerPlayer p?p.getKnownMovement():e.getDeltaMovement();}
     private static Vec3 flat(Vec3 v){return v.multiply(1,0,1);}
     private static Vec3 unit(Vec3 v){return v.lengthSqr()<.0001?Vec3.ZERO:v.normalize();}
     private static Vec3 forward(ServerPlayer p){return unit(flat(p.getLookAngle()));}
     private static void launch(ServerPlayer p,Vec3 dir,double speed,double up){move(p,unit(flat(dir)).scale(speed).add(0,up,0));}
     private static void nudge(LivingEntity e,Vec3 at,double speed,boolean outward){
         var d=unit(flat(e.position().subtract(at))).scale(outward?speed:-speed);
-        if(d.lengthSqr()>0)move(e,d.add(0,Math.clamp(e.getDeltaMovement().y,-.6,.35),0));
+        if(d.lengthSqr()>0)move(e,d.add(0,Math.clamp(motion(e).y,-.6,.35),0));
     }
     private static void hurt(ServerPlayer p,LivingEntity t,float amount){if(eligible(p,t)&&!safe(p))Laws.hurt(p,t,amount);}
     private static boolean cast(ServerPlayer p,String id,int n,double power){
@@ -154,8 +156,8 @@ final class NextLaws {
         if(x.id.equals(STAR)&&eligible(p,x.anchor)&&p.isShiftKeyDown()&&x.anchor.distanceToSqr(p)>9&&x.anchor.distanceToSqr(p)<24*24)
             launch(p,x.anchor.position().subtract(p.position()),.65,.1);
         if(x.id.equals(SKY)){
-            if(x.mode==3&&!p.onGround())move(p,flat(p.getDeltaMovement()).scale(.6).add(0,.06,0));
-            if(x.mode==5&&!p.onGround())move(p,flat(p.getDeltaMovement()).add(0,p.isShiftKeyDown()?.28:Math.max(-.15,p.getDeltaMovement().y),0));
+            if(x.mode==3&&!p.onGround())move(p,flat(motion(p)).scale(.6).add(0,.06,0));
+            if(x.mode==5&&!p.onGround())move(p,flat(motion(p)).add(0,p.isShiftKeyDown()?.28:Math.max(-.15,motion(p).y),0));
             if(x.mode==4&&x.airborne&&p.onGround()){for(var t:foes(p,6))hurt(p,t,14);x.airborne=false;Laws.ring(p.level(),p.position(),6,ParticleTypes.CLOUD);}
         }
         if(x.id.equals(FLEET)){
@@ -191,7 +193,7 @@ final class NextLaws {
         }
         if(sky&&(f.mode==1||f.mode==2||f.mode==3||f.mode==5)){
             for(var e:Laws.around(f.level,f.at,f.radius))if(f.contains(e)){
-                var v=e.getDeltaMovement();double y=v.y;
+                var v=motion(e);double y=v.y;
                 if(f.mode==1)y=Math.max(-.12,y);
                 else if(f.mode==2)y=e.getY()<f.at.y+5?.25:Math.min(y,.05);
                 else if(f.mode==3)y=Math.clamp((f.at.y+2-e.getY())*.18,-.25,.25);

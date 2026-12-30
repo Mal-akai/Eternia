@@ -65,6 +65,13 @@ final class LawTest {
             p.hurtServer(l,l.damageSources().fall(),7);boolean held=p.getHealth()==was;
             later(1000);Laws.tick(p);return cast&&held&&!NextLaws.personallyActive(p,NextLaws.SKY);
         });
+        check("wingless flight keeps the way its owner is really flying",()->{
+            be(NextLaws.SKY,1000);boolean cast=cast(NextLaws.SKY,5);
+            p.setOnGround(false);p.setKnownMovement(new Vec3(.4,-.3,0));p.setDeltaMovement(Vec3.ZERO);
+            for(int i=0;i<5;i++){later(1);Laws.tick(p);}
+            boolean ok=cast&&about(p.getDeltaMovement().x,.4)&&about(p.getDeltaMovement().y,-.15);
+            p.setKnownMovement(Vec3.ZERO);p.setDeltaMovement(Vec3.ZERO);return ok;
+        });
         check("fleet requires stored strides before a burst",()->{
             be(NextLaws.FLEET,1000);return cast(NextLaws.FLEET,1)&&refused(NextLaws.FLEET,2)&&NextLaws.personallyActive(p,NextLaws.FLEET);
         });
