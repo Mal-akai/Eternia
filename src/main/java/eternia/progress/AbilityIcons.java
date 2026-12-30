@@ -160,6 +160,7 @@ final class AbilityIcons {
     }
 
     static boolean draw(GuiGraphicsExtractor g, String id, int x, int y, int size) {
+        if (LordshipIcons.draw(g,id,x,y,size)) return true;
         Integer tile = TILES.get(id);
         if (tile == null) return spell(g, id, x, y, size);
         PortGui.blit(g, ATLAS, x, y, size, size, (tile % COLS) * TILE, (tile / COLS) * TILE, TILE, TILE, WIDTH, HEIGHT);

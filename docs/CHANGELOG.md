@@ -1,3 +1,9 @@
+# Eight evolved Legendary Lordship skills — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Replace 8 generic damage skill definitions with native territory, death, weather and probability rules. Original evolved IDs and costs/cooldowns retained. Added original independent 8-icon atlas. Data prefix/ID comparison passed, build and gameplay review pending. See LORDSHIP_SKILLS.md.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.

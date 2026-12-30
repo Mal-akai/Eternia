@@ -73,6 +73,8 @@ final class Forecast {
         out.put(ID + "_3", new Uniques.Skill(Theme.WIND, (p, power) -> start(p, Kind.EYE, 10, power)));
         out.put(ID + "_4", new Uniques.Skill(Theme.ICE, (p, power) -> start(p, Kind.SNOW, 12, power)));
         out.put(ID + "_5", new Uniques.Skill(Theme.LIGHTNING, Forecast::actOfGod));
+        out.put(ID + "_form1_1", new Uniques.Skill(Theme.WIND, (p,power) -> weatherBlessing(p,true)));
+        out.put(ID + "_form1_2", new Uniques.Skill(Theme.WATER, (p,power) -> weatherBlessing(p,false)));
     }
 
     /** Whether the open sky is above a block; the launch test decides for itself, since light settles a few ticks late. */
@@ -89,6 +91,18 @@ final class Forecast {
         return true;
     }
 
+    private static boolean weatherBlessing(ServerPlayer p, boolean wind) {
+        if (!sky(p,false)) return false;
+        double radius=wind?14:18;
+        int ticks=wind?200:240;
+        for (var e:p.level().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(radius), e->e.isAlive()&&!e.isSpectator()&&open(e))) {
+            if (e.distanceToSqr(p)>radius*radius) continue;
+            if(wind) { Uniques.effect(e,MobEffects.SPEED,ticks,1); Uniques.effect(e,MobEffects.SLOW_FALLING,ticks,0); }
+            else { e.clearFire(); Uniques.effect(e,MobEffects.FIRE_RESISTANCE,ticks,0); }
+        }
+        Uniques.say(p,wind?"Tailwind: everyone under this sky rides it.":"Borrowed Downpour: everyone under this sky is drenched.");
+        return true;
+    }
     private static boolean change(ServerPlayer p) {
         var l = p.level();
         if (l.dimension() != Level.OVERWORLD) return Uniques.refuse(p, "This place has no weather");
