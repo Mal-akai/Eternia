@@ -59,6 +59,8 @@ public final class MightTest {
     private record Stage(String name, int tao, boolean sealed, boolean ranks, boolean practised) {}
     private static final List<Stage> STAGES = List.of(new Stage("new", 10, true, false, false), new Stage("all points", 10, true, true, true),
         new Stage("1,000 Tao", 1000, false, false, true), new Stage("5,000 Tao", 5000, false, false, true), new Stage("10,000 Tao", 10_000, false, false, true));
+    /** For each age of dragon, the stage of growth it is meant for, and how many such players. */
+    private static final int[] FIT = {1, 2, 3, 4, 4}, PARTY = {1, 1, 1, 1, 4};
     private static final int RANKS = 0xaaaaaaaa, CIRCUITS = 0x66666a;
 
     private static void stage(ServerPlayer p, Stage s, String ability) {
@@ -116,16 +118,27 @@ public final class MightTest {
             check(bully < 20, "a new player dies to one skill: " + bully);
             other.snapTo(at.x, at.y + 40, at.z, 0, 0);
 
-            for (int age : new int[]{0, 4}) {
-                int tao = AnatomyTest.tao(age);
+            // Dragons: one more age comes within reach at each stage of growth. Torso hits only, the toughest place that counts.
+            for (int age = 0; age < 5; age++) {
                 var d = AnatomyTest.still(l, at.add(0, 0, 9), age); made.add(d);
-                become(p, tao, false, song);
-                var moves = moves(p, d, song, 100);
-                int time = seconds(p, moves, d.getMaxHealth(), strike(p, d, 7));
-                log.append(String.format(Locale.ROOT, " | dragon %.0f HP at %d Tao: best skill %.0f, %d min alone", d.getMaxHealth(), tao, moves.get(0).damage, time / 60));
-                check(moves.get(0).damage > 0, "nothing hurts the " + tao + " dragon");
+                log.append(String.format(Locale.ROOT, " | dragon %d with %.0f health, minutes alone, bite, breath:", age, d.getMaxHealth()));
+                int[] time = new int[STAGES.size()];
+                for (int i = 0; i < time.length; i++) {
+                    var s = STAGES.get(i);
+                    stage(p, s, song);
+                    time[i] = seconds(p, moves(p, d, song, s.practised ? 100 : 0), d.getMaxHealth(), strike(p, d, 7));
+                    double[] harm = AnatomyTest.harm(l, at.add(0, 40, 9), age, p);
+                    log.append(String.format(Locale.ROOT, " [%s %.1f, %.0f + %.0f of %.0f]", s.name, time[i] / 60.0, harm[0], harm[1], p.getMaxHealth()));
+                    if (i == FIT[age]) {
+                        check(harm[0] > 0 && harm[0] <= p.getMaxHealth() * .35, "a bite at age " + age + " takes " + harm[0] + " from " + s.name);
+                        check(harm[1] > harm[0] && harm[1] <= p.getMaxHealth() * .9, "a breath at age " + age + " takes " + harm[1] + " from " + s.name);
+                    }
+                }
+                double fight = time[FIT[age]] / 60.0 / PARTY[age];
+                check(fight >= 1.5 && fight <= 15, "age " + age + " takes " + PARTY[age] + " player(s) at " + STAGES.get(FIT[age]).name + " " + fight + " min");
                 d.discard();
             }
+            WRONG.addAll(AnatomyTest.balance());
             // Everything below hits one very sturdy, unarmoured body.
             var husk = EntityTypes.HUSK.create(l, EntitySpawnReason.COMMAND); made.add(husk);
             husk.setNoAi(true); husk.setNoGravity(true); husk.snapTo(at.x, at.y, at.z + 5, 180, 0);

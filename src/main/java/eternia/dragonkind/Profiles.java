@@ -37,6 +37,17 @@ public final class Profiles {
             return new Range(TaoAffinity.find(id).label(),first.hp(),last.hp(),(int)first.attack(),(int)last.attack());
         }).toList();
     }
+    /** The numbers dragons had before they were fitted to what players can do (docs/SCALING.md). */
+    private static final Map<String,List<Stage>> RETIRED=retired();
+    static Map<String,List<Stage>> retired(){
+        try(var in=new InputStreamReader(Profiles.class.getResourceAsStream("/defaults/retired/stages.json"),java.nio.charset.StandardCharsets.UTF_8)){
+            return JSON.fromJson(in,new com.google.gson.reflect.TypeToken<Map<String,List<Stage>>>(){}.getType());
+        }catch(IOException ex){throw new UncheckedIOException(ex);}
+    }
+    /** A file nobody changed gets today's stages, a changed one keeps its own. */
+    static List<Stage> current(String id,List<Stage> saved){
+        return saved.equals(RETIRED.get(id))?defaults().get(id).stages():saved;
+    }
     static synchronized String load(Path path,boolean apply) throws IOException {
         Files.createDirectories(path);
         var builtins=defaults();
@@ -63,7 +74,7 @@ public final class Profiles {
                 // those empty lists so their wings are craftable. Preserve nonempty custom tables.
                 if(TYPES.contains(id)&&!LEGACY.contains(id)&&loaded.drops().isEmpty())
                     drops=JSON.toJsonTree(builtins.get(id).drops());
-                migrated.add("drops",drops);loaded=parse(migrated.toString(),id);
+                migrated.add("drops",drops);migrated.add("stages",JSON.toJsonTree(current(id,loaded.stages())));loaded=parse(migrated.toString(),id);
                 next.put(id,loaded);
             } catch(RuntimeException ex){throw new IOException(file+": "+ex.getMessage(),ex);}
         }

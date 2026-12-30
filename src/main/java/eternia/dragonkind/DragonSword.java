@@ -20,12 +20,12 @@ import eternia.power.Element;
 final class DragonSword extends Item implements eternia.combat.SwordPower {
     private final String species;
     DragonSword(Item.Properties p,String species) {
-        super(p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE,102,-2.8F).rarity(Rarity.EPIC).fireResistant()
+        super(p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE,10,-2.8F).rarity(Rarity.EPIC).fireResistant()
             .attributes(stats(species)));
         this.species=species;
     }
     private static net.minecraft.world.item.component.ItemAttributeModifiers stats(String id){
-        return Kit.melee(102, -2.8F)
+        return Kit.melee(10, -2.8F)
             .withModifierAdded(eternia.power.Stats.CRIT_CHANCE,
                 new AttributeModifier(Identifier.fromNamespaceAndPath(Dragonkind.ID,"fang_crit"),id.equals("inferno")?18:12,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND)
             .withModifierAdded(eternia.power.Stats.ACCURACY,
@@ -100,9 +100,9 @@ final class DragonSword extends Item implements eternia.combat.SwordPower {
                 if(storm)t.undodgeable();
                 if(species.equals("withered"))t.spiritual();
             }
-            float damage=(sun?380:rock?240:fire?330:ice?220:storm?320-n*35:480)*(full?1.25F:1);
+            float damage=(sun?25:rock?16:fire?22:ice?15:storm?21-n*2.3F:32)*(full?1.25F:1);
             n++;
-            if(!Kit.hurt(e,src,damage*Resonance.contact(species,e)))continue;
+            if(!Kit.hurt(e,src,(p instanceof net.minecraft.server.level.ServerPlayer by?eternia.progress.Might.later(by,e,damage):damage)*Resonance.contact(species,e)))continue;
             if(fire){
                 e.setRemainingFireTicks(Math.max(180,e.getRemainingFireTicks()));
                 Kit.knock(e,1.65,p.getX()-e.getX(),p.getZ()-e.getZ());
@@ -171,9 +171,9 @@ final class DragonSword extends Item implements eternia.combat.SwordPower {
             default -> "Spiritual strike • pierces barriers";
         }).withStyle(net.minecraft.ChatFormatting.GRAY));
         lines.add(Component.literal("Cast • full Tao affinity against dragons").withStyle(net.minecraft.ChatFormatting.AQUA));
-        lines.add(Component.literal("5,000 MP • 12s shared cooldown").withStyle(net.minecraft.ChatFormatting.GRAY));
+        lines.add(Component.literal("400 MP • 12s shared cooldown").withStyle(net.minecraft.ChatFormatting.GRAY));
         lines.add(Component.literal("Sneak to cast while carrying a dragon shield").withStyle(net.minecraft.ChatFormatting.GRAY));
-        lines.add(Component.literal("Full set • 3,500 MP, 8s, +25% cast damage").withStyle(net.minecraft.ChatFormatting.GRAY));
+        lines.add(Component.literal("Full set • 280 MP, 8s, +25% cast damage").withStyle(net.minecraft.ChatFormatting.GRAY));
         lines.add(Component.literal("Full set on hit • "+switch(species){
             case "earth" -> "Resistance I (2.5s)";case "light" -> "Cleanse poison, weakness and Wither";
             case "inferno" -> "Fire Resistance (8s)";

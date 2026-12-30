@@ -23,11 +23,11 @@ final class Combat {
     static boolean inferHeal(boolean cast,int recoveries,boolean self){
         return cast&&recoveries==1&&!self;
     }
-    static int cost(boolean full){return full?3500:5000;}
+    static int cost(boolean full){return full?280:400;}
     static boolean affordable(double mp,boolean full){return Double.isFinite(mp)&&mp>=cost(full);}
 
     static float breath(float multiplier,boolean sweep,double distance,double range){
-        return multiplier*(sweep?2.35F:1.55F)*falloff(distance,range);
+        return multiplier*(sweep?2F:1F)*falloff(distance,range);
     }
     static int crush(int stage,boolean connected,float loss){
         return connected&&loss>0?12+8*stage:0;

@@ -59,7 +59,39 @@ The test fails if one skill takes more than 45% of an equal's health, or if a ne
 - **Awakened monsters** (about 8 of 100 hostile spawns): Awakened +50% health and +25% damage (was +150% and +50%), Ascendant +150% and +50% (+400%, +100%), Sovereign +400% and +100% (+1,000%, +200%).
 - Ordinary Minecraft monsters keep their own numbers.
 
+## Dragons
+
+Fitted on 30 Dec 2026 so that **each age comes within reach at the next stage of growth**. Measured by the same launch test: iron armour, a sword that adds 7, hits on the **torso only** and nothing misses. **A hit on the head does about 3.6 times as much**, and a real fight has pauses, so read the minutes as a rough guide.
+
+| Age | Health | Attack | Meant for | Alone, at best | Also possible |
+|---|---|---|---|---|---|
+| Wyrmling | 800 (was 10,000) | 11 (150) | **all points spent** | 1.5 min | 4 new players, under a minute |
+| Youngling | 1,800 (25,000) | 16 (250) | **a free soul, 1,000 Tao** | 5 min | all points, 4 min |
+| Prime | 3,500 (50,000) | 22 (500) | **5,000 Tao** | 6 min | 3 with 1,000 Tao, 4 min |
+| Elder | 6,000 (100,000) | 32 (750) | **10,000 Tao** | 8 min | 4 with 5,000 Tao, 3 min |
+| Titan | 15,000 (250,000) | 40 (1,000) | **a group of full souls** | 22 min | 4 with 10,000 Tao, 6 min |
+
+- Dragons take 20, 25, 30, 35 and 40% less damage by age (was 50 to 85%), and armour is 6 to 16 (was 20 to 44, which stopped 80% of every sword blow). One hit still takes 12% of their health at most. **Fire and explosions now count for both rules** too; before, a bomb went past them.
+- Build, feeding and birth order change these numbers as before: a Tank is tougher, a Reaver hits harder, Light Dragons hit softer.
+- **A whole breath of the hardest hitting dragon** (Fire, Reaver) takes 7 of 60, 37 of 46, 42 of 70, 47 of 100 and 73 of 100 health from the player its age is meant for if they step into nothing else and never dodge. A last stand hits 50% harder (was 85%).
+- A dragon file in `config/eternia_dragonkind/dragons` that nobody changed gets the new numbers. One with its own numbers keeps them.
+
+## Dragon weapons, armour and wings
+
+They came from a game with thousands of health. **A dragon sword did 106 damage, enough to kill every player in one blow**, and its cast did up to 480 for 5,000 Mana.
+
+- **Weapons:** 6 to 15 damage at their old speeds, about a third stronger than netherite. **Cast:** 15 to 32, grows with the soul like a skill, players take 65% less. **400 Mana**, 280 with the full set.
+- **Armour:** light 18, normal 21, heavy 24 points in all (was 47, 64, 84). The heavy chest piece adds 8 health (60), the brooches 10 and 8 (100 and 80).
+- **Wings:** their powers did over 32,000 damage and still hit creatures only. Now 10 + one and a half times the wearer's own blow. **Light wings** mend 1 + 2% of health every 2 seconds (was 40 + 35%).
+
+## Science weapons
+
+Guns do not grow with their user, so a player without powers is about as strong with them as somebody at 1,000 Tao, and grown players outgrow them. Against dragons they fit as they are.
+
+- **One bullet, cannonball or car takes at most 45% of a player's full health.** A rifle (20) or coilgun (24) could kill a new player in one shot.
+- Bombs stay deadly on purpose: they are slow, loud, and anyone can stop them.
+
 ## Not decided
 
-- **Dragons are not fitted to this yet**, on GOD's word: they can be raised or lowered later. In the test a lone player with 1,000 Tao needs about 70 minutes for a Wyrmling (10,000 health), and a Titan (250,000) is out of reach for one player.
-- How a player leaves the points behind: [ASCENSION.md](ASCENSION.md).
+- Mythical beasts (250,000 health, 400 attack) are not fitted yet.
+- Whether dragon fights should be shorter or longer.

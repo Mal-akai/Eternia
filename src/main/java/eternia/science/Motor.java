@@ -167,7 +167,7 @@ final class Motor extends Craft {
         var pilot = getFirstPassenger();
         for (var e : l.getEntitiesOfClass(LivingEntity.class, getBoundingBox().expandTowards(speed.x / 20, 0, speed.z / 20).inflate(.1, 0, .1), e -> e.isAlive() && !e.isSpectator() && !isPassengerOfSameVehicle(e) && !e.isPassenger())) {
             if (pilot instanceof Player p && e instanceof Player o && !p.canHarmPlayer(o)) continue;
-            if (!e.hurtServer(l, l.damageSources().thrown(this, pilot), (float) (v * v / 40))) continue;
+            if (!e.hurtServer(l, l.damageSources().thrown(this, pilot), (float) (e instanceof net.minecraft.world.entity.player.Player ? eternia.power.Scaling.shot(v * v / 40, e.getMaxHealth()) : v * v / 40))) continue;
             e.push(speed.x / 20, .25, speed.z / 20);
             e.syncVelocity = true;
             speed = speed.multiply(mass / (mass + CREW), 1, mass / (mass + CREW));
