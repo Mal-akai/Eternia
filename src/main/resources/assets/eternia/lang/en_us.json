@@ -550,5 +550,10 @@
   "entity.eternia.rentfree": "Rentfree, the House Hunter",
   "entity.eternia.vacancy": "Empty Home",
   "item.eternia.mobile_home": "Mobile Home",
-  "item.eternia.boomerang_bell": "Boomerang Bell"
+  "item.eternia.boomerang_bell": "Boomerang Bell",
+  "item.eternia.minikin_sprout": "Wishing Sprout",
+  "item.eternia.minikin_raven": "Postmaster Raven",
+  "item.eternia.minikin_stag": "Little Ember Stag",
+  "item.eternia.minikin_ohmen": "Pocket Ohmen",
+  "item.eternia.minikin_aurelith": "Pocket Hoard"
 }

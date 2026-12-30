@@ -16,6 +16,11 @@
     },
     {
      "type": "minecraft:item",
+     "name": "eternia:minikin_ohmen",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
      "name": "eternia:rare_satchel",
      "weight": 6
     },
@@ -38,6 +43,21 @@
      "type": "minecraft:item",
      "name": "minecraft:totem_of_undying",
      "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:shulker_shell",
+     "weight": 2,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 2
+       }
+      }
+     ]
     }
    ]
   }

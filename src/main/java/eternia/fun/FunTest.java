@@ -23,7 +23,7 @@ public final class FunTest {
         var s = l.getRespawnData().pos();
         int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING, s.getX(), s.getZ());
         p.setPos(s.getX() + .5, y + 40, s.getZ() + .5);
-        for (String t : new String[]{"goldie_hit", "goldie_jackpot", "present", "first_present", "boing"}) check(bad, "nothing in fun/" + t, !Fun.loot(l, p, t).isEmpty());
+        for (String t : new String[]{"goldie_hit", "goldie_jackpot", "present", "first_present", "boing", "petals", "cairn"}) check(bad, "nothing in fun/" + t, !Fun.loot(l, p, t).isEmpty());
         check(bad, "the first present has no Gobbler", Fun.loot(l, p, "first_present").stream().anyMatch(i -> i.is(Fun.GOBBLER_ITEM.get())));
 
         // The Gobbler: every tier pays what it lists, the odds add up, and the promises hold.
@@ -40,7 +40,7 @@ public final class FunTest {
             String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(prize.getItem()).getPath();
             if (id.startsWith("minikin_") && Fun.MINIKINS.get(id.substring(8)) == t) found.add(id);
         }
-        check(bad, "Minikins found " + found.size(), found.size() == 12);
+        check(bad, "Minikins found " + found.size(), found.size() == Fun.MINIKINS.size());
         int worst = 0, dry = 0;
         for (int i = 0; i < 200; i++) { Gobbler.spin(p); Gobbler.deliver(p); dry = Fun.data(p).getIntOr("dry", 99); worst = Math.max(worst, dry); p.getInventory().clearContent(); }
         check(bad, worst + " pulls without an Epic", worst < Gobbler.PITY);
@@ -48,6 +48,7 @@ public final class FunTest {
         for (String k : Fun.MINIKINS.keySet()) { Gobbler.collect(p, k); Gobbler.collect(p, k); }
         check(bad, "a full set paid " + p.getInventory().countItem(eternia.rewards.Rewards.satchel(eternia.rewards.Rewards.Tier.MYTHIC).getItem()) + " Mythic Satchels",
             p.getInventory().countItem(eternia.rewards.Rewards.satchel(eternia.rewards.Rewards.Tier.MYTHIC).getItem()) == 1);
+        check(bad, "woodland set paid more than once", p.getInventory().countItem(eternia.rewards.Rewards.satchel(eternia.rewards.Rewards.Tier.EPIC).getItem()) == 1);
         p.getInventory().clearContent();
 
         // Goldie: eight hits, each with treasure, none counted twice, and nobody but a player can hurt her.
@@ -85,6 +86,19 @@ public final class FunTest {
         for (var low : BlockPos.betweenClosed(new BlockPos(c.getX() - 7, l.getMinY(), c.getZ() + 3), new BlockPos(c.getX() + 6, c.getY(), c.getZ() + 7))) if (l.getBlockState(low).getBlock() instanceof BoingShroom) l.setBlock(low, Blocks.AIR.defaultBlockState(), 2);
         for (int q = y - 1; q <= gy; q++) { var w = new BlockPos(c.getX() - 2, q, c.getZ() + 6); if (l.getBlockState(w).is(Fun.GOBBLER.get())) l.setBlock(w, Blocks.AIR.defaultBlockState(), 2); }
 
+        // A consumed cache must not be regenerated, even if the generation function is called again.
+        for (var kind : SurprisePatch.Kind.values()) {
+            var spot=c.offset(0,20,0);
+            for(var q:BlockPos.betweenClosed(spot.offset(-2,-1,-2),spot.offset(2,-1,2))) l.setBlock(q,Blocks.GRASS_BLOCK.defaultBlockState(),2);
+            check(bad,"new surprise "+kind,SurprisePatch.build(l,spot,kind,19));
+            if(l.getBlockEntity(spot) instanceof RandomizableContainerBlockEntity chest) {
+                check(bad,"surprise loot "+kind,chest.getLootTable()!=null);
+                chest.setLootTable(null);
+                check(bad,"surprise regenerated "+kind,!SurprisePatch.build(l,spot,kind,19)&&chest.getLootTable()==null);
+            } else check(bad,"missing surprise chest "+kind,false);
+            for(var q:BlockPos.betweenClosed(spot.offset(-2,-1,-2),spot.offset(2,1,2))) l.setBlock(q,Blocks.AIR.defaultBlockState(),2);
+        }
+
         // Streaks: a token for the first win and for the fifth in a row, but not for the next five.
         int n = 0;
         for (int i = 0; i < 5; i++) n = Streak.beaten(p, 100_000 + i * 20);
@@ -118,7 +132,7 @@ public final class FunTest {
             check(bad, "a skeleton against a sword: " + said(q), said(q).equals("guard"));
             skeleton.discard();
         } finally { eternia.dev.Mock.leave(q); }
-        return bad.isEmpty() ? "instant fun OK: 12 Minikins, longest wait for an Epic " + (worst + 1) + " pulls, " + tokens + " tokens from one pig and one present" : "instant fun FAILED: " + bad;
+        return bad.isEmpty() ?  "instant fun OK: "+Fun.MINIKINS.size()+" Minikins, two one-time surprise caches, longest wait for an Epic " + (worst + 1) + " pulls, " + tokens + " tokens from one pig and one present" : "instant fun FAILED: " + bad;
     }
 
     private static String said(net.minecraft.server.level.ServerPlayer p) { var t = Coach.pick(p); return t == null ? "nothing" : t.id(); }
