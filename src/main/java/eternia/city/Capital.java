@@ -386,9 +386,7 @@ public final class Capital {
                 if(a==10&&b==11)plant(l,x,y+7,z,"monstera");
                 if(a==8&&b==8)set(l,x,y+9,z,Building.block("bronze_pendant"));
             }
-            if(a==10&&(b==6||b==7))l.setBlock(new BlockPos(x,y+(tall?6:1),z),Blocks.BROWN_BED.defaultBlockState()
-                .setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH)
-                .setValue(net.minecraft.world.level.block.BedBlock.PART,b==6?net.minecraft.world.level.block.state.properties.BedPart.FOOT:net.minecraft.world.level.block.state.properties.BedPart.HEAD),FLAGS);
+            if(a==10&&(b==6||b==7))bed(l,x,y+(tall?6:1),z,"brown",b==7);
             if(a==5&&b==8)set(l,x,y+1,z,Building.block("cedar_table"));
             if(a==5&&b==9)set(l,x,y+1,z,Building.block("cedar_stool"));
             if(a==10&&b==5)set(l,x,y+1,z,Building.block("clay_amphora"));
@@ -401,7 +399,7 @@ public final class Capital {
         if(lot==CityPlan.Lot.GUILD_YARD){
             // Covered public mews. Beds, low partitions, a feeding basin and a raised raven roost.
             if(b>=8&&b<=11&&(a==4||a==5||a==10||a==11))set(l,x,y,z,Blocks.SPRUCE_PLANKS);
-            if(b==10&&(a==5||a==10))set(l,x,y+1,z,Blocks.BROWN_CARPET);
+            if(b==10&&(a==5||a==10))set(l,x,y+1,z,Building.block("woven_rug"));
             if(b==11&&(a==4||a==6||a==9||a==11))set(l,x,y+1,z,Building.block("clay_amphora"));
             if(b==8&&(a==4||a==11))set(l,x,y+1,z,Building.block("limestone_fountain_basin"));
             if(b==11&&a==8){set(l,x,y+1,z,Blocks.STRIPPED_SPRUCE_LOG);set(l,x,y+2,z,Building.block("cedar_table"));}
@@ -416,9 +414,7 @@ public final class Capital {
             if((a==5||a==10)&&b==8)set(l,x,y+1,z,Building.block("cedar_stool"));
             if(a>=7&&a<=8&&b>=6&&b<=10)set(l,x,y+1,z,Building.block("woven_rug"));
             // Decorative sleeping berths built from vanilla beds with correct head/foot states.
-            if((a==5||a==10)&&(b==9||b==10))l.setBlock(new BlockPos(x,y+6,z),Blocks.RED_BED.defaultBlockState()
-                .setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH)
-                .setValue(net.minecraft.world.level.block.BedBlock.PART,b==9?net.minecraft.world.level.block.state.properties.BedPart.FOOT:net.minecraft.world.level.block.state.properties.BedPart.HEAD),FLAGS);
+            if((a==5||a==10)&&(b==9||b==10))bed(l,x,y+6,z,"red",b==10);
             if(a==8&&b==11)set(l,x,y+6,z,Blocks.BOOKSHELF);
             if(a==8&&b==8){set(l,x,y+4,z,Building.block("bronze_pendant"));set(l,x,y+9,z,Building.block("bronze_pendant"));}
         }
@@ -431,9 +427,7 @@ public final class Capital {
             if(b==3&&a>=4&&a<=11)l.setBlock(new BlockPos(x,y+4,z),Building.facing("striped_awning",Direction.NORTH),FLAGS);
         }
         if(lot==CityPlan.Lot.INFIRMARY){
-            if((a==5||a==10)&&(b==9||b==10))l.setBlock(new BlockPos(x,y+1,z),Blocks.WHITE_BED.defaultBlockState()
-                .setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH)
-                .setValue(net.minecraft.world.level.block.BedBlock.PART,b==9?net.minecraft.world.level.block.state.properties.BedPart.FOOT:net.minecraft.world.level.block.state.properties.BedPart.HEAD),FLAGS);
+            if((a==5||a==10)&&(b==9||b==10))bed(l,x,y+1,z,"white",b==10);
             if(b==11&&a>=4&&a<=7){set(l,x,y+1,z,Building.block("cedar_counter"));set(l,x,y+2,z,Building.block("clay_amphora"));}
             if((a==4||a==11)&&b==7){set(l,x,y+1,z,Building.block("stone_planter"));plant(l,x,y+2,z,"lavender");}
             if(a==8&&b==7)set(l,x,y+5,z,Building.block("bronze_pendant"));
@@ -463,6 +457,21 @@ public final class Capital {
             String id=b==11?switch(a){case 4->"alloy_crucible";case 5->"smith_anvil";case 6->"quench_basin";case 7->"finishing_wheel";case 8->"assembly_table";case 9->"casting_table";case 10->"smith_forge";case 11->"engraving_table";default->""; }:"";
             if(!id.isEmpty())BuiltInRegistries.BLOCK.getOptional(Identifier.fromNamespaceAndPath("eternia",id)).ifPresent(block->set(l,x,y+1,z,block));
         }
+    }
+    /** 26.3 has changed the static names of dyed blocks. Resolve the registered bed if it exists,
+     * not a version-specific Blocks constant; otherwise provide a decorative sleeping berth. */
+    private static Block bedBlock(String color){
+        for(String name:new String[]{color+"_bed","bed"}){
+            var block=BuiltInRegistries.BLOCK.getOptional(Identifier.fromNamespaceAndPath("minecraft",name)).orElse(null);
+            if(block instanceof net.minecraft.world.level.block.BedBlock)return block;
+        }
+        return null;
+    }
+    private static void bed(ServerLevel l,int x,int y,int z,String color,boolean head){
+        var block=bedBlock(color);
+        if(block==null){l.setBlock(new BlockPos(x,y,z),Building.facing("ivory_settee",Direction.SOUTH),FLAGS);return;}
+        l.setBlock(new BlockPos(x,y,z),block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH)
+            .setValue(net.minecraft.world.level.block.BedBlock.PART,head?net.minecraft.world.level.block.state.properties.BedPart.HEAD:net.minecraft.world.level.block.state.properties.BedPart.FOOT),FLAGS);
     }
     /** Original subterranean public reading hall, built column-wise after the surface.
      *  Full stone shell isolates it from natural lava and caves. */
@@ -593,7 +602,7 @@ public final class Capital {
         column(l,y,21,26,o,o);
         if(!l.getBlockState(new BlockPos(o-24,y+2,o-21)).is(Building.block("cedar_table"))
             ||!l.getBlockState(new BlockPos(o+21,y+1,o-21)).is(Blocks.SMOKER)
-            ||!l.getBlockState(new BlockPos(o+21,y+1,o+25)).is(Blocks.WHITE_BED))throw new IllegalStateException("capital civic buildings");
+            ||!l.getBlockState(new BlockPos(o+21,y+1,o+25)).is(bedBlock("white")==null?Building.block("ivory_settee"):bedBlock("white")))throw new IllegalStateException("capital civic buildings");
         var merchant=EntityTypes.WANDERING_TRADER.create(l,EntitySpawnReason.COMMAND);
         if(merchant==null)throw new IllegalStateException("capital merchant creation");
         eternia.economy.Market.capitalShop(merchant);
