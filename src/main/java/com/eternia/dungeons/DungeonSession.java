@@ -503,6 +503,7 @@ public final class DungeonSession {
          try {
             int n = DungeonClearLedger.record(player.level().getServer(), player, this.rarity);
             this.countedClears.add(player.getUUID());
+            eternia.hunt.Bounties.cleared(player, this.rarity.ordinal());
             DungeonMessages.playerNotice(
                player,
                "CLEAR RECORDED",

@@ -66,6 +66,7 @@ public final class SmokeClient {
     public static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
+        if (RavenShots.ACTIVE) return;
         if (WingShots.ACTIVE) { WingShots.tick(mc); return; }
         if (LawShots.ACTIVE) { LawShots.tick(mc); return; }
         if (DisasterShots.ACTIVE) { DisasterShots.tick(mc); return; }
@@ -562,7 +563,7 @@ public final class SmokeClient {
         mc.mouseHandler.onButton(w, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0), 0);
     }
 
-    private static void click(Minecraft mc, double gx, double gy) {
+    static void click(Minecraft mc, double gx, double gy) {
         move(mc, gx, gy);
         long w = mc.getWindow().handle();
         mc.mouseHandler.onButton(w, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0), 1);

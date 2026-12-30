@@ -240,7 +240,7 @@ final class GuidePanel extends Screen {
         {"How do I put a skill in a box?", "Press **%key.eternia.character%** and click **Skills**. Click the **skill**, then click a **box** at the bottom. **Right-click** a box to empty it."},
         {"How do I get stronger?", "**1.** Use your **power** a lot. It levels up.\n**2.** **Fight and mine** for body points. **Use magic** for magic points. Spend them in **Character**.\n**3.** Make better **armour** and put **magic** on it."},
         {"What can my body do?", "Press **%key.eternia.character%** and click **Racial**. It shows your body's own skills and what you can **turn into**."},
-        {"What is a satchel?", "A bag full of **loot**. Hold it and **right-click**. Get them from **monsters**, from **jobs**, and **1 every day**. Sometimes it turns into a **better one**!"},
+        {"What is a satchel?", "A bag full of **loot**. Hold it and **right-click**. Get them from **monsters**, from **quests**, and **1 every day**. Sometimes it turns into a **better one**!"},
         {"Where is my money?", "Open **/currency shop** to use the ordinary Coin Bank or the separate God Coin bank. Exchange copper, silver, gold and platinum using **/currency exchange**. Earn coins from bounties and travelling merchants."},
         {"What is a God Coin?", "The rarest divine currency. It comes from **Legendary satchels**. Type **/glory shop** to spend it on a **new power**. {-The upgrade wheel can eat your items.}"},
         {"I have a Mythic power", "It has **4 charges**. **Sleep** to fill them. Every use adds **strain**: too much, and your power goes wrong. **Sit still** for a minute to calm down. {-With 0 charges it hurts you.}"},
