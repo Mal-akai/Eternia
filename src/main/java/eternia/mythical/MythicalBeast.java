@@ -176,8 +176,9 @@ public abstract class MythicalBeast extends Monster implements Animated {
     @Override public void onAddedToLevel() {
         super.onAddedToLevel();
         if (!(level() instanceof ServerLevel w)) return;
-        if (saved && !Ledger.of(w).holds(beast(), getUUID())) forgotten = true;   // given up while its land was unloaded; another may be about
-        else Ledger.of(w).awake(beast(), getUUID(), blockPosition(), w.getGameTime());
+        var book = Ledger.of(w);
+        if ((saved || book.where(beast()) != null) && !book.holds(beast(), getUUID())) forgotten = true;
+        else book.awake(beast(), getUUID(), blockPosition(), w.getGameTime());
     }
     @Override public void remove(RemovalReason reason) {
         if (level() instanceof ServerLevel w && !isRemoved()) {

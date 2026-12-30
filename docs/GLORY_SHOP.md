@@ -26,7 +26,7 @@
 
 ## Prices
 
-`glory_values.json` lists raw materials in cobblestones. Everything else costs the cheapest way to make it from its real recipes, modded recipes included. **An item with neither can't be gambled or won,** which keeps out ores, relics, spawn eggs, potions and God Coins. Dragon scales and monster parts have no price yet, so gear made from them is out until someone prices them.
+`glory_values.json` lists raw materials in cobblestones. Everything else costs the cheapest way to make it from its real recipes, modded recipes included. **An item with neither can't be gambled or won,** which keeps out ores, relics, spawn eggs, potions and God Coins. All 12 dragon scales and the 25 monster parts/motes now have base prices; recipe-derived gear follows automatically. Dragon hearts, blood, eyes and claws are deliberately still excluded.
 
 ## Balancing it as an admin
 
@@ -47,3 +47,15 @@ For operators. Changes apply at once, also for players with the shop open, and a
 | `/glory price list` | Everything admins changed |
 
 For scale: cobblestone 1, iron 64, diamond 1024. **Items made from a priced item get priced too:** pricing a dragon scale also adds its armour. God Coins can never go on the wheel.
+
+## Guild provisions
+
+The Materials page sells a few common and uncommon crafting packs at fixed God Coin prices: four worg pelts, ooze jelly or heartwood for 2 coins; two phase silk, living stone or fire motes for 3. No dragon scales, rare parts or Epic trophies are sold directly; their upgrade-wheel prices are provisional. Server validates the exact pack and payment and refuses admin-banned materials. No fractional purchases or direct buyback.
+
+| Material | Value in cobblestones |
+|---|---:|
+| Common monster part | 128 |
+| Uncommon monster part or mote | 384 |
+| Rare | 1536 |
+| Epic trophy | 6144 |
+| Dragon scale | 8192 |

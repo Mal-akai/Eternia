@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:magma_cream",
+    "minecraft:gold_ingot",
+    "minecraft:obsidian"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_infernal_sanctuary"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: Infernal Sanctuary",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/guard"
+    }
+  }
+}

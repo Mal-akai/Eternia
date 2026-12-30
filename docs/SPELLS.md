@@ -73,6 +73,26 @@ All balance numbers are playtest values. Maximum Mana is capacity. Cost and rech
 | Indoor Voice | Destruction | 60 | 44 | 14 | goat horn, note block | Roar for **8 sound damage** and throw nearby foes away within 6 blocks. You were asked to whisper. |
 | Overclocked Scales | Reinforcement | 72 | 56 | 24 | magma cream, rabbit foot, blaze powder | Flood your muscles with Mana for Strength II and Speed II for 8 seconds. |
 
+### Round 2 additions
+
+All new recipes also require paper. Existing spell IDs and traditions are unchanged (including both Colonoscopy spells).
+
+| Spell | Tradition | Mana cap / cost / recharge (s) | Ingredients | Effect |
+|---|---|---:|---|---|
+| Dreadful Manners | DEMONIC / Hex | 28 / 20 / 14 | fermented spider eye, glow ink sac, bowl | Expose a target within 14 blocks: Weakness II and Glowing for 8 seconds. Everyone can see their bad manners. |
+| Infernal Itch | DEMONIC / Hex | 40 / 28 / 18 | magma cream, cactus, string | A target within 14 blocks burns for 3 seconds and slows for 5 seconds. Don't scratch. |
+| Power Word Trip | DEMONIC / Hex | 36 / 25 / 17 | tripwire hook, rabbit foot, leather | Lift a target within 12 blocks and make it stumble with Slowness IV for 3 seconds. |
+| Emotional Damage | DEMONIC / Hex | 48 / 35 / 24 | poppy, fermented spider eye, ink sac | Inflict Weakness III for 10 seconds and Nausea for 6 on a target within 16 blocks. |
+| Curse of Squeaky Boots | DEMONIC / Hex | 35 / 24 / 20 | leather boots, note block, slime ball | Mark a creature within 16 blocks with Glowing for 15 seconds and slow its first 5 seconds. |
+| Infernal Sanctuary | DEMONIC / Blessing | 56 / 42 / 32 | magma cream, gold ingot, obsidian | Bless a target within 12 blocks with Resistance II and Fire Resistance for 12 seconds. |
+| Borrowed Breath | DEMONIC / Blessing | 34 / 26 / 30 | pufferfish, prismarine shard, string | Give another target Water Breathing for 45 seconds and Dolphin's Grace for 12. |
+| A Favour from Below | DEMONIC / Blessing | 64 / 48 / 35 | ghast tear, golden carrot, honeycomb | Restore 6 health to a target within 12 blocks and grant Regeneration II for 8 seconds. No contract or debt. |
+| Hex of Heavy Pockets | DEMONIC / Hex | 66 / 48 / 35 | iron ingot, iron nugget, fermented spider eye | Slow creatures within 4 blocks of your aim for 7 seconds and give Mining Fatigue II. Spares players. |
+| Blessing of the Bold | DEMONIC / Blessing | 44 / 32 / 26 | blaze powder, gold nugget, sugar | Grant a target within 12 blocks Strength II and Speed II for 8 seconds. |
+| Pocket Lighthouse | MAGIK | 24 / 16 / 30 | lantern, glow ink sac, glass | See in the dark for 35 seconds, but glow for 10 seconds. |
+| Verdant Bulwark | HIGH_MAGIK / Elven | 220 / 75 / 32 | moss block, oak sapling, amethyst shard, emerald | Summon a 12-point shield and gain Resistance I for 8 seconds. |
+| Wingbeat | DRACONIC / Destruction | 52 / 40 / 18 | phantom membrane, feather, copper ingot | Force creatures in a 7-block cone away with a mighty wingbeat. Slows them for 3 seconds. |
+
 ## Adding and testing spells
 
 Give each spell a unique `spell_` ID, a tradition in `magic`, a branch for specialized spells, Mana costs, target, theme and steps supported by `SpecPowers`. Keep the scroll seal in `ScrollArt` and `tools/first_breath/scrolls.py` aligned with the recipe. Supply an advancement for the recipe. A contract needs explicit server consent handling in `SpellPacts` and `Progress` before registration. Never apply contract benefits as ordinary steps.

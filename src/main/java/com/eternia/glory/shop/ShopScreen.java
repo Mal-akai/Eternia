@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import eternia.economy.Money;
+import eternia.client.PaintedChoices;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -34,7 +35,7 @@ public final class ShopScreen extends Screen {
     private record Hit(int x, int y, int w, int h, Runnable run) {}
 
     final UpgradeSection wheel = new UpgradeSection();
-    final List<Section> sections = List.of(new BankSection(), new AbilitySection(), wheel, new OrdinaryBankSection());
+    final List<Section> sections = List.of(new BankSection(), new AbilitySection(), wheel, new TrophySection(), new OrdinaryBankSection());
     private final List<Hit> hits = new ArrayList<>();
     final Map<Item, Double> values = new HashMap<>();
     UpgradeOdds odds = UpgradeOdds.DEFAULT;
@@ -70,10 +71,9 @@ public final class ShopScreen extends Screen {
         hits.clear();
         int l = (width - panelW()) / 2, t = (height - panelH()) / 2, r = l + panelW(), b = t + panelH(), nav = l + 84;
         g.fill(l + 3, t + 4, r + 3, b + 4, 0x40223648);
-        g.fill(l, t, r, b, 0xfff3f8f8);
-        g.fill(l, t, r, t + 22, INK);
-        g.fill(l, t + 22, r, t + 23, 0xffbf9550);
-        g.fill(l, t + 23, nav, b, 0xffdae8e9);
+        PaintedChoices.frame(g,l,t,r-l,b-t,false);
+        PaintedChoices.rail(g,l+2,t+2,r-l-4,21);
+        PaintedChoices.rail(g,l+2,t+24,nav-l-2,b-t-26);
         g.text(font, "Eternia Currency", l + 8, t + 7, GOLD, false);
         String purse = open instanceof OrdinaryBankSection ? "Ordinary bank: "+number(ordinaryBank)+"c" : "God Coins: "+number(bank)+" bank / "+number(carried)+" carried";
         purse=font.plainSubstrByWidth(purse,Math.max(0,r-l-142));
@@ -82,8 +82,7 @@ public final class ShopScreen extends Screen {
         for (Section s : sections) {
             boolean active = s == open;
             boolean hover = inside(mx, my, l + 4, y, 76, 24);
-            g.fill(l + 4, y, l + 80, y + 24, active ? INK : hover ? 0xffffffff : PALE);
-            if (active) g.fill(l + 4, y, l + 7, y + 24, GOLD);
+            PaintedChoices.card(g,l+4,y,76,24,false,active?2:hover?1:0);
             g.text(font, s.name(), l + 12, y + 8, active ? GOLD : INK, false);
             hits.add(new Hit(l + 4, y, 76, 24, () -> { if (open.idle()) { open = s; notice = ""; } }));
             y += 27;
@@ -103,8 +102,8 @@ public final class ShopScreen extends Screen {
 
     void button(GuiGraphicsExtractor g, int mx, int my, int x, int y, int w, int h, String label, boolean enabled, Runnable run) {
         boolean hover = enabled && inside(mx, my, x, y, w, h);
-        g.fill(x, y, x + w, y + h, !enabled ? 0xffcddbdd : hover ? SEA : INK);
-        g.text(font, label, x + (w - font.width(label)) / 2, y + (h - 7) / 2, enabled ? GOLD : SOFT, false);
+        PaintedChoices.card(g,x,y,w,h,false,!enabled?3:hover?1:2);
+        g.text(font, label, x + (w - font.width(label)) / 2, y + (h - 7) / 2, enabled&&!hover?GOLD:INK, false);
         if (enabled) area(x, y, w, h, run);
     }
 
@@ -165,6 +164,23 @@ public final class ShopScreen extends Screen {
                 bx+=step+4;
             }
             s.text(g,s.notice,x,y+24,w);
+        }
+    }
+
+    /** Small deterministic crafting supplies, deliberately not dragon scales or Epic trophies. */
+    static final class TrophySection implements Section {
+        public String name() { return "Materials"; }
+        public void draw(ShopScreen s, GuiGraphicsExtractor g, int mx, int my, int x, int y, int w, int h) {
+            y = s.text(g, "**Guild provisions** • Buy small crafting packs. Dragon scales and trophies stay on the upgrade wheel.", x, y, w) + 6;
+            for (var offer : TrophyMarket.OFFERS) {
+                g.fakeItem(new net.minecraft.world.item.ItemStack(offer.item()),x,y);
+                g.text(s.font(),offer.count()+" × "+offer.name(),x+21,y+5,INK,false);
+                int bw=72;
+                s.button(g,mx,my,x+w-bw,y,bw,18,offer.coins()+" God Coins",s.coins()>=offer.coins() && s.values.containsKey(offer.item()),
+                    () -> s.send(new ShopAct("materials_buy",0,1,offer.coins(),offer.id(),"")));
+                y+=20;
+            }
+            s.text(g,s.notice,x,y+4,w);
         }
     }
 

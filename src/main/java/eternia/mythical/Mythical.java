@@ -62,6 +62,8 @@ public final class Mythical {
         b -> b.sized(5f, 5.2f).eyeHeight(5f).fireImmune().clientTrackingRange(16).updateInterval(1));
     public static final DeferredHolder<EntityType<?>, EntityType<Ohmen>> OHMEN = ENTITIES.registerEntityType("ohmen", Ohmen::new, MobCategory.MONSTER,
         b -> b.sized(4.4f, 6.2f).eyeHeight(4.4f).fireImmune().clientTrackingRange(16).updateInterval(1));
+    public static final DeferredHolder<EntityType<?>, EntityType<Cindervow>> CINDERVOW = ENTITIES.registerEntityType("cindervow", Cindervow::new, MobCategory.MONSTER,
+        b -> b.sized(3.3f, 5.6f).eyeHeight(5.2f).fireImmune().clientTrackingRange(16).updateInterval(1));
     public static final DeferredHolder<EntityType<?>, EntityType<Deposit>> DEPOSIT = ENTITIES.registerEntityType("gold_deposit", Deposit::new, MobCategory.MISC,
         b -> b.sized(1.4f, 2.2f).fireImmune().noSave().clientTrackingRange(8));
 
@@ -99,6 +101,27 @@ public final class Mythical {
             if (!flash(p)) { p.sendSystemMessage(Component.literal("There is no room to go that way."), true); return InteractionResult.FAIL; }
             p.getCooldowns().addCooldown(p.getItemInHand(hand), 600);
             return InteractionResult.SUCCESS;
+        }
+    }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+
+    static final DeferredItem<Item> EMBER_ROOT = ITEMS.registerItem("ember_root", p -> new Note(p, "The forest will not forget.", "Use: Resistance II for 20 seconds.") {
+        @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            var stack = player.getItemInHand(hand);
+            if (player.getCooldowns().isOnCooldown(stack)) return InteractionResult.FAIL;
+            if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+            p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 400, 1));
+            p.getCooldowns().addCooldown(stack, 20); stack.consume(1, p); return InteractionResult.SUCCESS;
+        }
+    }, () -> new Item.Properties().rarity(Rarity.RARE).fireResistant());
+
+    static final DeferredItem<Item> CINDERHEART = ITEMS.registerItem("cinderheart", p -> new Note(p, "An ember of the forest's memory.", "Use: heal half your maximum health and clear Slowness.", "Once per minute. Never used up.") {
+        @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            var stack = player.getItemInHand(hand);
+            if (player.getCooldowns().isOnCooldown(stack)) return InteractionResult.FAIL;
+            if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+            p.heal(p.getMaxHealth() * .5f);
+            p.removeEffect(MobEffects.SLOWNESS);
+            p.getCooldowns().addCooldown(stack, 1200); return InteractionResult.SUCCESS;
         }
     }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
 
@@ -144,9 +167,9 @@ public final class Mythical {
         ENTITIES.register(bus);
         ITEMS.register(bus);
         TABS.register("mythical", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.eternia.mythical")).icon(() -> new ItemStack(TRUST_FUND.get()))
-            .displayItems((params, out) -> List.of(SPARE_CHANGE, TRUST_FUND, LOOSE_WIRE, MAIN_BREAKER).forEach(i -> out.accept(i.get()))).build());
+            .displayItems((params, out) -> List.of(SPARE_CHANGE, TRUST_FUND, LOOSE_WIRE, MAIN_BREAKER, EMBER_ROOT, CINDERHEART).forEach(i -> out.accept(i.get()))).build());
         TABS.register(bus);
-        bus.addListener((EntityAttributeCreationEvent e) -> { e.put(AURELITH.get(), Aurelith.attributes().build()); e.put(OHMEN.get(), Ohmen.attributes().build()); e.put(DEPOSIT.get(), net.minecraft.world.entity.Mob.createMobAttributes().build()); });
+        bus.addListener((EntityAttributeCreationEvent e) -> { e.put(AURELITH.get(), Aurelith.attributes().build()); e.put(OHMEN.get(), Ohmen.attributes().build()); e.put(CINDERVOW.get(), Cindervow.attributes().build()); e.put(DEPOSIT.get(), net.minecraft.world.entity.Mob.createMobAttributes().build()); });
         NeoForge.EVENT_BUS.addListener(Arrival::tick);
         NeoForge.EVENT_BUS.addListener(Mythical::commands);
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) MythicalClient.install(bus);

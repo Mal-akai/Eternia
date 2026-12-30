@@ -322,6 +322,29 @@ def paint(w, h, mat, face, info, seed):
                 v = 1.5 + 3 * t + {'up': .8, 'north': .3, 'south': 0, 'down': -.6, 'east': 1.2}[face] + .8 * chip + (1.1 if rim else 0) + (.9 if (i + j * 2 + seed) % 9 < 2 else 0)
                 if t < .3 and chip + (t - .12) * 7 < 0: c = tone(HORN if mat == 'glass' else HIDE, 1.6 + chip)          # still stained with the stone it broke through
                 else: c = tone(r, v); hot = max(1, int(255 * (1 - t * .92))) if v > 2 or mat == 'violet' else 0
+            elif mat in ('staghide','bark','staghoof','root','leaf','runic','ember'):
+                if mat == 'ember':
+                    c = tone(EMBER, 4.4 + facing + .6*chip + (1 if j==0 else 0)); hot = 255
+                elif mat in ('root','leaf'):
+                    c = tone(ROOT, 3.4 + facing - 1.3*down + .7*chip + (1 if i==w//2 else 0))
+                elif mat == 'staghoof':
+                    c = tone(CINDER, 1.9 + facing - .9*down + .6*chip)
+                elif mat == 'runic':
+                    c = tone(CINDER, 2.3 + facing - 1.2*down + .7*chip + (1 if j==0 or i==0 else 0))
+                    if min(w,h)>=7:
+                        u,v = (i+.5)/w,(j+.5)/h
+                        # Angular, deliberately fictional glyphs, with a core, split strokes, and an inset frame.
+                        g=info.get('glyph',0)
+                        diagonal = abs(abs(u-.5)-abs(v-.5)*.72)<.055
+                        stem = abs(u-.5)<.05 and .18<v<.84
+                        forks = abs(v-(.28+abs(u-.5)*(1 if g%2==0 else -.5)))<.055 and .18<u<.82
+                        if .16<u<.84 and .16<v<.84 and ((diagonal and g!=2) or stem or forks or (g==2 and abs(v-.68)<.045)):
+                            c=tone(EMBER,5.1 + .7*chip); hot=240
+                        elif (.08<u<.13 or .87<u<.92) and .12<v<.88:
+                            c=tone(EMBER,2.5); hot=70
+                else:
+                    grain = abs((i*.32 + 1.6*smooth(i*.15,j*.12,seed))%1-.5)*2
+                    c=tone(CINDER,2.6 + facing - 1.4*down + (1.7 if mat=='bark' else .8)*(grain-.5)+.7*chip+(1 if j==0 and mat=='bark' else 0))
             elif mat in ('hide', 'coat'):
                 g = smooth(i * .33, j * .42, seed); band = abs(g * 4 % 1 - .5) * 2           # grain curling like wood or cooled lava
                 v = 3 - 1.7 * down + facing * .8 + 1.2 * (band - .5) + .5 * chip; c = tone(COAT if mat == 'coat' else HIDE, v)
@@ -510,7 +533,107 @@ def deposit():
     spin = {('hoard', 'scale'): lambda t: [1 + .04 * S(math.tau / 2 * t)] * 3}
     return 'gold_deposit', {'idle': clip(2, True, spin), 'grow': clip(.6, False, {('hoard', 'scale'): lambda t: [.3 + .7 * ease(t, 0, .4)] * 2 + [.3 + .7 * ease(t, 0, .4)], ('root', 'position'): lambda t: [0, -30 * (1 - ease(t, 0, .35)), 0]})}
 
-BEASTS = (aurelith, deposit, ohmen)
+# ---------------------------------------------------------------- Cindervow, the Forest's Witness
+# Charcoal wood, pine-black hide, warm copper-orange runes; olive vines on raised geometry.
+CINDER = ramp('080b0b 131a18 202a27 303f39 42504a 57635a 748173')
+ROOT = ramp('14160c 262b14 3c4820 53622b 687b39 8b9a4b b0bd6b')
+EMBER = ramp('341207 692510 b74712 ec681b ff9527 ffc558 fff1a3')
+
+def cindervow():
+    bone('root', None, (0,0,0)); bone('body','root',(0,76,0))
+    bone('chest','body',(0,80,-28)); bone('hips','body',(0,73,32))
+    bone('neck1','chest',(0,81,-35)); bone('neck2','neck1',(0,106,-46))
+    bone('head','neck2',(0,119,-64)); bone('tail1','hips',(0,76,51))
+    pairs('{s}ear','head',(12,123,-60))
+    pairs('hoard{s}horn','head',(10,129,-57))
+    for kind, parent, p, q, r in (
+        ('front','chest',(16,75,-28),(15,40,-30),(15,12,-29)),
+        ('back','hips',(15,72,36),(19,40,24),(17,14,39))):
+        pairs('{s}'+kind+'leg',parent,p); pairs('{s}'+kind+'fore','{s}'+kind+'leg',q); pairs('{s}'+kind+'foot','{s}'+kind+'fore',r)
+        limb('{s}'+kind+'leg',p,q,13 if kind=='front' else 17,17,'staghide',2)
+        limb('{s}'+kind+'fore',q,r,8,10,'staghide',1)
+        limb('{s}'+kind+'foot',r,(r[0],4,r[2]-3),7,9,'bark',1)
+        for side,m in (('left',1),('right',-1)):
+            x,y,z=r; b=side+kind+'foot'
+            for toe in (-1,1): box(b,[m*x+toe*2.3-2,0,z-8],[4,5,11],'staghoof')
+            box(b,[m*x-4.9,4,z-5],[9.8,5,8],'bark')
+    # Chest is tall and deep. The rump tapers; no square horse silhouette.
+    flank('chest',(0,79,-8),(0,82,-38),43,51,'staghide')
+    flank('body',(0,75,25),(0,79,-12),43,37,'staghide')
+    flank('hips',(0,74,48),(0,76,20),34,37,'staghide')
+    flank('neck1',(0,81,-34),(0,107,-45),29,30,'staghide')
+    flank('neck2',(0,105,-45),(0,121,-61),20,24,'staghide')
+    # Dark bark collars, faceted and projecting. On each flank the amber glyphs are raised plates.
+    for side,m in (('left',1),('right',-1)):
+        def sx(x,w): return x if m>0 else -x-w
+        for j,(b,y,z,w,h,length) in enumerate((('chest',70,-38,5,22,22),('body',64,-11,5,25,23),('hips',62,25,5,20,19))):
+            x=20 if b!='hips' else 16
+            box(b,[sx(x,w),y,z],[w,h,length],'bark',[0,0,6*m])
+            box(b,[sx(x+4,2),y+3,z+3],[2,h-7,length-6],'runic',[0,0,6*m],glyph=j)
+        # Neck fur/wood layered fringe, broken edging, angular jaw.
+        for j in range(4):
+            bar('neck1',(m*(12-j*.9),94+j*5,-39-j*2),(m*(14-j*.5),84+j*5,-42-j*3),5,7,'bark',1)
+        box('head',[sx(10,5),115,-81],[5,12,17],'bark',[0,-m*9,0])
+        box('head',[sx(12,3),120,-79],[3,4,7],'ember')
+        box('head',[sx(14,2),120.3,-78.5],[2,2.2,2.5],'ember')
+        box('head',[sx(5,2),110,-93],[2,2,4],'staghoof')
+        ear=side+'ear'
+        bar(ear,(m*12,123,-60),(m*25,129,-57),6,5,'staghide',1)
+        bar(ear,(m*24,129,-57),(m*30,130,-52),4,3,'bark',.5)
+        bar(ear,(m*15,125,-61),(m*24,129,-58),3,2,'root',.2)
+        # Nine branching tines, rather than a bull's simple horns. Bark at base, copper rune rings and fiery tips.
+        horn='hoard'+side+'horn'
+        path=[(m*9,130,-58),(m*18,140,-53),(m*27,148,-43),(m*35,163,-32),(m*41,178,-26)]
+        for j,(a,b) in enumerate(zip(path,path[1:])):
+            bar(horn,a,b,7-j,7-j,'bark',.9)
+            mid=tuple((a[k]+b[k])*.5 for k in range(3)); bar(horn,mid,tuple(mid[k]+(b[k]-a[k])*.10 for k in range(3)),8-j,8-j,'ember',.2)
+        branches=[(path[1],(m*25,150,-65),(m*29,160,-72)),(path[2],(m*39,153,-50),(m*44,164,-51)),
+                  (path[2],(m*23,161,-39),(m*23,174,-42)),(path[3],(m*48,169,-32),(m*52,178,-29)),
+                  (path[3],(m*32,174,-18),(m*33,184,-15))]
+        for a,b,c in branches:
+            bar(horn,a,b,4,4,'bark',.6); bar(horn,b,c,3,3,'bark',.6)
+            tip=tuple(c[k]+(c[k]-b[k])*.18 for k in range(3)); bar(horn,tuple((b[k]+c[k])*.5 for k in range(3)),tip,2.6,2.6,'ember',.2)
+        # Vines cross the bark and wrap down the shoulder; separate geometry, not decals.
+        for i,(b,pts) in enumerate((
+            ('chest',[(m*13,104,-25),(m*21,96,-32),(m*25,87,-27),(m*22,74,-20),(m*24,63,-30)]),
+            ('body',[(m*9,93,8),(m*21,85,0),(m*24,74,3),(m*21,66,12),(m*19,60,18)]),
+            ('hips',[(m*10,91,33),(m*18,81,36),(m*21,74,45),(m*17,65,48)]))):
+            for j,(a,c) in enumerate(zip(pts,pts[1:])):
+                bar(b,a,c,3.3,3.3,'root',.7)
+                # each leaf has a dark root and a lit stem running through a separate moss-green shape.
+                p=tuple((a[k]+c[k])*.5 for k in range(3)); q=(p[0]+m*(5+j%2),p[1]-4,p[2]+(-1)**j*7)
+                bar(b,p,q,5,1.8,'leaf',.4)
+    # Skull, muzzle, forehead sigil; a short deer tail and tall flowing chest mane.
+    flank('head',(0,121,-62),(0,116,-82),25,23,'staghide')
+    flank('head',(0,116,-80),(0,113,-96),15,13,'staghide')
+    box('head',[-6.5,109,-99],[13,9,5],'staghoof')
+    box('head',[-7,122,-86],[14,7,13],'runic',[9,0,0],glyph=1)
+    box('chest',[-10,61,-47],[20,34,5],'runic',[10,0,0],glyph=2)
+    bar('tail1',(0,76,50),(0,80,62),12,10,'staghide',1)
+    bar('tail1',(0,80,62),(0,75,69),7,7,'bark',1)
+    R,P='rotation','position'
+    A={}
+    A['idle']=clip(4,True,{('chest','scale'):lambda t:[1+.012*S(math.tau*t/4),1+.014*S(math.tau*t/4),1],('head',R):lambda t:[3*S(t*math.tau/4),5*S(t*math.tau/4),0],('tail1',R):lambda t:[0,9*S(t*math.tau/4),0]})
+    gait={('body',P):lambda t:[0,1.4*abs(S(t*math.tau/1.4)),0],('neck1',R):lambda t:[-3*S(t*math.tau/1.4),0,0]}
+    for side in ('left','right'):
+        for leg in ('front','back'):
+            phase=0 if (side=='left')==(leg=='front') else math.pi
+            gait[(side+leg+'leg',R)]=(lambda phase:lambda t:[30*S(t*math.tau/1.4+phase),0,0])(phase)
+            gait[(side+leg+'fore',R)]=(lambda phase:lambda t:[-30*max(0,S(t*math.tau/1.4+phase)),0,0])(phase)
+            gait[(side+leg+'foot',R)]=(lambda phase:lambda t:[10*S(t*math.tau/1.4+phase),0,0])(phase)
+    A['walk']=clip(1.4,True,gait)
+    A['gore']=clip(1.5,False,{('neck1',R):lambda t:[40*pulse(t,0,.43,.65)-36*pulse(t,.42,.8,1.5),0,0],('head',R):lambda t:[-18*pulse(t,.45,.8,1.5),0,0],('body',P):lambda t:[0,0,-12*pulse(t,.4,.8,1.5)]})
+    A['stamp']=clip(1.9,False,{('body',R):lambda t:[-27*pulse(t,0,.82,1.12),0,0],('body',P):lambda t:[0,13*pulse(t,0,.8,1.12),0],('{s}frontleg',R):lambda t:[-41*pulse(t,0,.8,1.12),0,0],('{s}frontfore',R):lambda t:[52*pulse(t,0,.8,1.12),0,0],('head',R):lambda t:[19*pulse(t,.7,1.1,1.9),0,0]})
+    for name,length in [('rootwake',2.5),('witness',5)]:
+        A[name]=clip(length,False,{('neck1',R):lambda t,L=length:[-14*pulse(t,0,.6,L),0,0],('head',R):lambda t,L=length:[-10*pulse(t,0,.6,L),3*S(10*t)*pulse(t,.1,.7,L),0],('hoard{s}horn','scale'):lambda t,L=length:[1+.08*pulse(t,0,L*.72,L)]*3,('tail1',R):lambda t:[0,18*S(t*6),0]})
+    def fall(t): return ease(t,0,1)
+    down={('body',P):lambda t:[0,-32*fall(t),0],('body',R):lambda t:[0,0,7*fall(t)],('{s}frontleg',R):lambda t:[-40*fall(t),0,7*fall(t)],('{s}frontfore',R):lambda t:[68*fall(t),0,0],('{s}backleg',R):lambda t:[-38*fall(t),0,0],('{s}backfore',R):lambda t:[45*fall(t),0,0],('neck1',R):lambda t:[28*fall(t),0,0],('head',R):lambda t:[18*fall(t),0,4*fall(t)]}
+    A['shattered']=clip(2,False,down)
+    A['arrive']=clip(2.2,False,{('root','scale'):lambda t:[max(.02,ease(t,0,.65))]*3,('head',R):lambda t:[-18*pulse(t,.6,1.3,2.2),0,0]})
+    A['death']=clip(5.5,False,{**down,('body',R):lambda t:[0,0,75*ease(t,1,4)],('body',P):lambda t:[0,-32*fall(t)-8*ease(t,1,4),0]})
+    return 'cindervow',A
+
+BEASTS = (aurelith, deposit, ohmen, cindervow)
 
 # ---------------------------------------------------------------- items, recipe, loot, names
 def shard_icon(d, p, q, w, r):
@@ -531,24 +654,34 @@ def icon(name):
     elif name == 'main_breaker':                              # a switch that is a heart: lightning glass in an iron cradle
         d.rounded_rectangle([1, 5, 14, 15], 2, fill=STONE[2], outline=STONE[0]); d.line([(3, 6), (12, 6)], fill=STONE[5]); d.rectangle([4, 9, 11, 13], fill=STONE[0]); d.line([(5, 11), (7, 10), (8, 12), (10, 11)], fill=SPARK[5]); d.point([(2, 7), (13, 7), (2, 13), (13, 13)], fill=STONE[6])
         shard_icon(d, (7.5, 8), (7.5, 0), 2.4, SPARK); shard_icon(d, (4, 7), (2, 2), 1.3, SPARK); shard_icon(d, (11, 7), (13, 2), 1.3, SPARK)
+    elif name == 'ember_root':
+        d.line([(2,13),(5,9),(6,5),(9,2)],fill=ROOT[1],width=4); d.line([(2,13),(5,9),(6,5),(9,2)],fill=ROOT[4],width=2)
+        d.line([(5,9),(11,6),(14,2)],fill=EMBER[2],width=3); d.line([(5,9),(11,6),(14,2)],fill=EMBER[5])
+        d.line([(6,9),(10,12),(13,12)],fill=ROOT[3],width=2); d.point([(4,6),(9,5),(12,3)],fill=EMBER[6])
+    elif name == 'cinderheart':
+        d.polygon([(7,1),(12,3),(14,8),(12,12),(8,15),(3,12),(1,7),(4,3)],fill=CINDER[2],outline=CINDER[0])
+        d.polygon([(7,3),(10,5),(11,8),(8,12),(5,9),(5,5)],fill=EMBER[4],outline=EMBER[1])
+        d.line([(7,4),(6,7),(8,9),(8,11)],fill=EMBER[6],width=2)
+        d.line([(2,7),(4,6),(5,11),(9,13),(13,10)],fill=ROOT[4],width=2); d.point([(3,4),(11,5)],fill=ROOT[6])
     else:                                                     # the heart, still in its crust
         shard_icon(d, (5, 11), (1, 4), 1.6, GOLD); shard_icon(d, (10, 11), (14, 4), 1.6, GOLD); shard_icon(d, (7.5, 13), (7.5, 0), 2.6, VIOLET); shard_icon(d, (5, 13), (4, 6), 1.3, VIOLET); shard_icon(d, (10, 13), (11, 6), 1.3, VIOLET)
         d.polygon([(1, 11), (4, 10), (6, 12), (9, 12), (11, 10), (14, 11), (12, 15), (3, 15)], fill=SLAB[2], outline=SLAB[0]); d.line([(4, 12), (6, 14)], fill=GOLD[4]); d.line([(10, 13), (12, 12)], fill=GOLD[4]); d.point([(7, 13), (8, 13)], fill=SLAB[5])
     return im
 NAMES = {'itemGroup.eternia.mythical': 'Eternia • Mythical Beasts', 'entity.eternia.aurelith': 'Aurelith, the Living Hoard', 'entity.eternia.gold_deposit': 'Deposit',
          'item.eternia.down_payment': 'Down Payment', 'item.eternia.spare_change': 'Spare Change', 'item.eternia.trust_fund': 'Trust Fund',
-         'entity.eternia.ohmen': 'Ohmen, the Short Circuit', 'item.eternia.loose_wire': 'Loose Wire', 'item.eternia.main_breaker': 'Main Breaker'}
+         'entity.eternia.ohmen': 'Ohmen, the Short Circuit', 'item.eternia.loose_wire': 'Loose Wire', 'item.eternia.main_breaker': 'Main Breaker', 'entity.eternia.cindervow': 'Cindervow, the Forest’s Witness', 'item.eternia.ember_root': 'Ember Root', 'item.eternia.cinderheart': 'Cinderheart'}
 def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + '\n')
 def goods():
     data = ASSETS.parents[1] / 'data/eternia'; (ASSETS / 'textures/item/mythical').mkdir(parents=True, exist_ok=True)
-    for name in ('down_payment', 'spare_change', 'trust_fund', 'loose_wire', 'main_breaker'):
+    for name in ('down_payment', 'spare_change', 'trust_fund', 'loose_wire', 'main_breaker', 'ember_root', 'cinderheart'):
         icon(name).save(ASSETS / f'textures/item/mythical/{name}.png')
         write(ASSETS / f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'eternia:item/{name}'}})
         write(ASSETS / f'models/item/{name}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'eternia:item/mythical/{name}'}})
     def pool(item, low, high): return {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': item, **({} if low == high == 1 else {'modifier': [{'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': low, 'max': high}}]})}]}
     write(data / 'loot_table/entities/aurelith.json', {'type': 'minecraft:entity', 'pools': [pool('eternia:trust_fund', 1, 1), pool('eternia:spare_change', 12, 20), pool('minecraft:gold_block', 12, 24), pool('minecraft:amethyst_block', 8, 16)]})
     write(data / 'loot_table/entities/ohmen.json', {'type': 'minecraft:entity', 'pools': [pool('eternia:main_breaker', 1, 1), pool('eternia:loose_wire', 12, 20), pool('minecraft:copper_block', 16, 32), pool('minecraft:redstone_block', 12, 24)]})
+    write(data / 'loot_table/entities/cindervow.json', {'type': 'minecraft:entity', 'pools': [pool('eternia:cinderheart',1,1), pool('eternia:ember_root',12,20), pool('minecraft:rooted_dirt',16,32), pool('minecraft:orange_dye',12,24)]})
     lang = ASSETS / 'lang/en_us.json'; words = json.loads(lang.read_text()); words.update(NAMES); lang.write_text(json.dumps(words, indent=2, ensure_ascii=False) + '\n')
 
 def heated(atlas, level):

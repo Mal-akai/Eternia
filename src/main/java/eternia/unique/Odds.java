@@ -54,6 +54,32 @@ final class Odds {
         out.put(ID + "_3", new Uniques.Skill(Theme.PSYCHIC, Odds::beginner));
         out.put(ID + "_4", new Uniques.Skill(Theme.PSYCHIC, Odds::doubleOrNothing));
         out.put(ID + "_5", new Uniques.Skill(Theme.PSYCHIC, (p, power) -> whatAreTheOdds(p)));
+        out.put(ID + "_form1_1", new Uniques.Skill(Theme.PSYCHIC, (p,power) -> badBeat(p)));
+        out.put(ID + "_form1_2", new Uniques.Skill(Theme.PSYCHIC, (p,power) -> houseWins(p)));
+    }
+    private static boolean badBeat(ServerPlayer p) {
+        if (UNLUCKY.containsKey(p.getUUID())) return Uniques.refuse(p,"You have no luck left to trade");
+        var t=Abilities.target(p,20);
+        if(t==null || t==p) return Uniques.refuse(p,"Look at a creature to share a bad beat");
+        if(eternia.death.Zones.at(p.level(),p.position())==eternia.death.Zones.Zone.SAFE || eternia.death.Zones.at(p.level(),t.position())==eternia.death.Zones.Zone.SAFE) return Uniques.refuse(p,"Not in a safe zone");
+        int duration=200;
+        MISS.put(p.getUUID(),new Blows(2,now(p)+duration));
+        MISS.put(t.getUUID(),new Blows(2,now(t)+duration));
+        owe(p,duration);
+        Uniques.say(p,"You both miss the next two blows.");
+        return true;
+    }
+    private static boolean houseWins(ServerPlayer p) {
+        if (UNLUCKY.containsKey(p.getUUID())) return Uniques.refuse(p,"You have no luck left to trade");
+        if(eternia.death.Zones.at(p.level(),p.position())==eternia.death.Zones.Zone.SAFE) return Uniques.refuse(p,"Not in a safe zone");
+        int duration=240;
+        for(var e:p.level().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(RADIUS),e->e.isAlive()&&!e.isSpectator()&&!Doubles.is(e))) {
+            if(e.distanceToSqr(p)>RADIUS*RADIUS || eternia.death.Zones.at(p.level(),e.position())==eternia.death.Zones.Zone.SAFE) continue;
+            MISS.put(e.getUUID(),new Blows(1,now(e)+duration)); TRUE.put(e.getUUID(),new Blows(1,now(e)+duration));
+            if(e instanceof ServerPlayer o) Uniques.say(o,"One miss, then one true blow. The house always wins.");
+        }
+        owe(p,duration);
+        return true;
     }
     private static long now(LivingEntity e) { return Uniques.now(e.level()); }
     static boolean unlucky(LivingEntity e) { var s = UNLUCKY.get(e.getUUID()); return s != null && now(e) >= s.from && now(e) < s.until; }

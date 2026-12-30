@@ -24,13 +24,57 @@ public final class MythicalTest {
         // On a used world the creatures of a chunk load in the background, and until then nothing in it can be hit.
         w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 1);
         for (int x = -34; x <= 34; x++) for (int z = -34; z <= 34; z++) w.setBlock(at.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
-        try { String gold = run(w, at); clear(w, at); return gold + "; " + ohmen(w, at); }
+        try { String gold = run(w, at); clear(w, at); String storm = ohmen(w, at); clear(w, at); return gold + "; " + storm + "; " + cindervow(w, at); }
         catch (Exception e) { return "mythical beasts FAILED: " + e; }
         finally {
             clear(w, at);
             for (int x = -34; x <= 34; x++) for (int z = -34; z <= 34; z++) w.setBlock(at.offset(x, -1, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
         }
     }
+    private static String cindervow(ServerLevel w, BlockPos at) {
+        var clips = Assets.animations("eternia", "mythical/cindervow");
+        for (Cindervow.Move m : Cindervow.Move.values()) check(m.clip == null || clips.containsKey(m.clip), "no stag clip " + m.clip);
+        for (String c : new String[]{"idle","walk","death"}) check(clips.containsKey(c), "no stag clip " + c);
+        for (String suffix : new String[]{".png","_glow_0.png","_glow_1.png","_glow_2.png","_glow_3.png"})
+            check(exists("textures/entity/mythical/cindervow" + suffix), "missing stag texture " + suffix);
+        for (var zone : new Anatomy.Zone[]{Anatomy.Zone.HEAD,Anatomy.Zone.NECK,Anatomy.Zone.CRYSTAL,Anatomy.Zone.TAIL})
+            check(Anatomy.centre("eternia","mythical/cindervow",zone) != null,"missing stag anatomy " + zone);
+        var biomes = w.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME);
+        check(biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.FOREST).is(Arrival.CINDERVOW.home()) &&
+            !biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS).is(Arrival.CINDERVOW.home()),"wrong forest home");
+        Cindervow b = (Cindervow) Arrival.arrive(Arrival.CINDERVOW,w,Vec3.atBottomCenterOf(at));
+        check(b != null && !Arrival.free(w,Arrival.CINDERVOW) && b.trueHealth()==MythicalBeast.HEALTH &&
+            b.getAttributeValue(Attributes.ATTACK_DAMAGE)==MythicalBeast.ATTACK,"stag tier or ledger");
+        try {
+            check(Arrival.arrive(Arrival.CINDERVOW,w,Vec3.atBottomCenterOf(at.offset(10,0,0)))==null,"second stag arrived");
+            var mark=dummy(w,at.offset(0,0,8)); var evade=dummy(w,at.offset(0,0,-10));
+            b.begin(Cindervow.Move.NONE); b.setEnergy(0);
+            mark.setOnGround(true); b.remember(w,mark);
+            b.remember(w,mark); check(b.energy()==0,"idle footsteps fed the stag");
+            mark.snapTo(at.getX()+.5,at.getY(),at.getZ()+11.5,0,0); mark.setOnGround(true); b.remember(w,mark);
+            check(b.memories()==1 && b.energy()==8,"ground movement did not feed Memory");
+            // Rootwake hits an old position, not the current one. A bystander away from the trail is safe.
+            mark.snapTo(at.getX()+.5,at.getY(),at.getZ()+8.5,0,0);
+            b.arm(w,false); b.awaken(w,false);
+            check(mark.getHealth()<mark.getMaxHealth() && evade.getHealth()==evade.getMaxHealth(),"Rootwake missed the recorded trail or struck elsewhere");
+            mark.damageCooldownTime=0; mark.setHealth(1024); mark.setOnGround(true);
+            b.remember(w,mark);
+            mark.snapTo(at.getX()+.5,at.getY(),at.getZ()+14.5,0,0); mark.setOnGround(true); b.remember(w,mark);
+            mark.snapTo(at.getX()+.5,at.getY(),at.getZ()+8.5,0,0); b.setEnergy(100);
+            b.arm(w,true); b.awaken(w,true);
+            check(b.energy()==0 && b.memories()==0 && b.now()==Cindervow.Move.WINDED &&
+                mark.getHealth()<mark.getMaxHealth() && evade.getHealth()==evade.getMaxHealth(),"Witness failed to expend Memory or hit the trail");
+            float hp=b.getHealth(); b.breakOpen(w); check(b.now()==Cindervow.Move.SHATTERED && hp-b.getHealth()>=b.getMaxHealth()*.049,"crown did not break");
+            b.setHealth(1); b.damageCooldownTime=0; b.hurtPart(w,Anatomy.Zone.HEAD,w.damageSources().mobAttack(mark),100000);
+            check(b.isDeadOrDying(),"stag would not die");
+            for(int i=0;i<140&&!b.isRemoved();i++) b.tickDeath();
+            check(b.isRemoved() && !Arrival.free(w,Arrival.CINDERVOW) && Ledger.of(w).rest("cindervow",w.getGameTime())>Mythical.REST-100,"stag did not rest");
+            int hearts=w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new AABB(at).inflate(18),e->e.getItem().is(Mythical.CINDERHEART.get())).size();
+            check(hearts==1,"stag dropped "+hearts+" hearts");
+            return "Cindervow: forest home, bounded footprints, two attacks, duplicate guard, crown, single heart and rest OK";
+        } finally { b.discard(); }
+    }
+
     /** Empties the platform and forgets every beast. */
     private static void clear(ServerLevel w, BlockPos at) {
         for (var e : w.getEntities((net.minecraft.world.entity.Entity) null, new AABB(at).inflate(90, 60, 90), x -> !(x instanceof net.minecraft.world.entity.player.Player))) e.discard();

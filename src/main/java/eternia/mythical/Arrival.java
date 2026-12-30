@@ -35,7 +35,8 @@ final class Arrival {
     }
     static final Kind AURELITH = new Kind("aurelith", "Aurelith", Mythical.AURELITH, false, 300, "The ground groans. **Something enormous** digs itself out to the **", Aurelith.Move.EMERGE.ordinal());
     static final Kind OHMEN = new Kind("ohmen", "Ohmen", Mythical.OHMEN, true, 20, "That lightning had hooves. **Something enormous** landed to the **", Ohmen.Move.ARRIVE.ordinal());
-    static final Kind[] ALL = {AURELITH, OHMEN};
+    static final Kind CINDERVOW = new Kind("cindervow", "Cindervow", Mythical.CINDERVOW, false, 300, "Amber runes awaken in the trees. **Something enormous** watches from the **", Cindervow.Move.ARRIVE.ordinal());
+    static final Kind[] ALL = {AURELITH, OHMEN, CINDERVOW};
     /** A world this young is left alone; then ticks between tries, how far from the player it lands, who is told, and when an unseen one is given up. */
     static final long YOUNG = 5 * 24000L, TRY = 1200, LOST = 3 * 24000L; static final int NEAR = 56, FAR = 100, HEARD = 200;
     private Arrival() {}
@@ -92,6 +93,7 @@ final class Arrival {
 
     /** The beast arrives here, throwing everyone clear. */
     static MythicalBeast arrive(Kind who, ServerLevel w, Vec3 at) {
+        if (Ledger.of(w).where(who.beast) != null) return null;
         MythicalBeast a = who.type.get().create(w, EntitySpawnReason.EVENT);
         if (a == null) return null;
         ServerPlayer near = (ServerPlayer) w.getNearestPlayer(at.x, at.y, at.z, FAR + 20, false);

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:lantern",
+    "minecraft:glow_ink_sac",
+    "minecraft:glass"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_pocket_lighthouse"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: Pocket Lighthouse",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/sight"
+    }
+  }
+}

@@ -1,3 +1,63 @@
+# Four more Guild raven tales — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Four new four-letter Guild tales with Legendary finales, appended after all 93 old entries. Updated bounties registry and hunting guide. Validated JSON, unchanged prefix and unique IDs; rewards and ranks provisional, in-game pacing pending.
+
+# Thirteen new scroll spells — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Added ten Demonic hexes/blessings and one spell in each other tradition. Existing spell IDs preserved; the already playable colonoscopies remain general Magik. New recipes, recipe advancements, shared seals and advanced scroll loot. No new contract; all steps use the existing spell engine. Static checks of new entries, costs, unique recipes and operations passed; original server/client launches passed; refreshed launch exercises all thirteen cast handlers; all numbers provisional.
+
+# Dungeon room variety — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- DungeonSession: ordinary chamber layouts, trap bands, two trap effects, three-tile shared rune seals. SitePiece: crypt burial variants, labyrinth cache rotation and hazards, vault lever alcoves. Existing key locks, titles, IDs and guardian rewards retained. Static source review; original full server/client launch passed; actual traversal/redstone playtest pending. See docs/DUNGEON_ROOM_VARIETY.md.
+
+# Glory materials and provisions — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Price 25 monster parts/motes and all 12 dragon scales by rarity, keeping other dragon anatomy out. Added fixed-price Guild provisions section and checked server-side offer and payment. Registry IDs and uniqueness checked; added default pricing smoke assertions. UI and balance pending playtest.
+
+# Eight evolved Legendary Lordship skills — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Replace 8 generic damage skill definitions with native territory, death, weather and probability rules. Original evolved IDs and costs/cooldowns retained. Added original independent 8-icon atlas. Data prefix/ID comparison passed, original server/client launch passed; added eight cast assertions to the refreshed head. See LORDSHIP_SKILLS.md.
+
+# Cindervow, the Forest's Witness — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- New naturally arriving mythical black forest stag: original layered geometry, orange runes, vines, animations and reward sprites; same 40,000 HP/60 attack as Aurelith and Ohmen. Memory records bounded footprints, with telegraphed root eruptions and breakable crown. No ritual or summon item. Added duplicate-arrival guard and server launch assertions; balance provisional. See docs/MYTHICAL_BEASTS.md.
+
+# Painted Glory shop and gift choices — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Added forge-relief parchment, dark walnut, brass, embossed selection cards and socket states to the Glory shop and Systemus's gift/paid reroll pages. Nine-slice rendering preserves corner weight and existing input geometry, economy, offers, rarity descriptions and confirmation. Existing full client smoke includes these pages. No gameplay changes.
+
+# Twenty more Mythic and Transcendent abilities with skills of their own — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Twenty existing paths now have five native personal rules or symmetric fields apiece; all original ability IDs stay intact. Every new skill is rated and has original pixel art. Launch coverage casts all 100 and exercises each path. Numbers are provisional.
+
+# Woodland surprises and Gobbler collection expansion — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Added two one-time new-chunk surprise cache landmarks, five original Minikin sprites and a second collection reward, and more Gobbler prizes. Kept the original set reward, IDs, tier odds and pity. Added launch assertions for both caches including repeated generation after loot removal and both collection rewards. Balance provisional. See docs/INSTANT_FUN.md.
+
+# Solid Mythril armour v2: real geometry — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys after v1 rejection.
+
+- 126 independently textured cuboids, animated by the vanilla humanoid pose. Layered mail, plates, trim and gems; four matching shaded icons rendered from the model. Replaced only the solid Mythril model hook and art. Preserved item IDs, original plans and stats. Generated and inspected exact geometry previews; original full server/client launch passed; worn animation inspection pending. See docs/art/MYTHRIL_ARMOUR.md.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.
@@ -2202,3 +2262,4 @@ Author: Claude, while checking Aristotle's four pull requests (#161, #162, #165,
 - Sky Reaver's flight and hover, Sovereign Sky and the pushes and pulls of the new laws use a player's real movement. Before, they stopped a flying player dead four times a second.
 - The 50 new skills have their rarity in power_rarities.json. Without it they showed as "Unrated" and the client launch test failed; tools/validate_native_laws.py checks for it now.
 - Codex and enchanting table: the race name and the title no longer touch the painted frame.
+

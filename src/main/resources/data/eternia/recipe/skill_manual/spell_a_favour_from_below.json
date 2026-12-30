@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:ghast_tear",
+    "minecraft:golden_carrot",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_a_favour_from_below"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: A Favour from Below",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/spirit"
+    }
+  }
+}

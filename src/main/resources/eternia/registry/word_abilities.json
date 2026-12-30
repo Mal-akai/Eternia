@@ -4770,59 +4770,8 @@
      "name": "Territory Lordship",
      "build": "LORDSHIP",
      "skills": [
-      {
-       "id": "power_house_rules_form1_1",
-       "name": "Mind the Step",
-       "desc": "Everyone around you: deals 14 damage, throws them back.",
-       "cost": 42,
-       "cd": 40,
-       "target": "area",
-       "range": 8,
-       "radius": 8,
-       "theme": "EARTH",
-       "do": [
-        [
-         "damage",
-         14,
-         "EARTH"
-        ],
-        [
-         "push",
-         2,
-         0.4
-        ]
-       ]
-      },
-      {
-       "id": "power_house_rules_form1_2",
-       "name": "Full House",
-       "desc": "A place you look at: deals 16 damage, gives Slowness IV for 6 seconds, gives Weakness for 6 seconds.",
-       "cost": 58,
-       "cd": 70,
-       "target": "aimed_area",
-       "range": 20,
-       "radius": 6,
-       "theme": "EARTH",
-       "do": [
-        [
-         "damage",
-         16,
-         "EARTH"
-        ],
-        [
-         "effect",
-         "minecraft:slowness",
-         6,
-         3
-        ],
-        [
-         "effect",
-         "minecraft:weakness",
-         6,
-         0
-        ]
-       ]
-      }
+      {"id":"power_house_rules_form1_1","name":"Ceasefire","desc":"At your claimed home, for 8 seconds all creature-to-creature damage against anyone inside is refused, including damage you deal to yourself.","cost":42,"cd":40,"native":true},
+      {"id":"power_house_rules_form1_2","name":"Threshold","desc":"At your claimed home, for 12 seconds neither side can harm a creature across the border. Anyone can still cross it.","cost":58,"cd":70,"native":true}
      ],
      "passive": "ROOTED"
     }
@@ -4884,54 +4833,8 @@
      "name": "Death Lordship",
      "build": "LORDSHIP",
      "skills": [
-      {
-       "id": "power_not_today_form1_1",
-       "name": "Final Notice",
-       "desc": "Everyone around you: deals 14 darkness damage, gives Weakness for 6 seconds.",
-       "cost": 42,
-       "cd": 40,
-       "target": "area",
-       "range": 8,
-       "radius": 8,
-       "theme": "DARK",
-       "do": [
-        [
-         "damage",
-         14,
-         "DARKNESS"
-        ],
-        [
-         "effect",
-         "minecraft:weakness",
-         6,
-         1
-        ]
-       ]
-      },
-      {
-       "id": "power_not_today_form1_2",
-       "name": "Your Time Is Up",
-       "desc": "The creature you look at: deals 24 darkness damage, gives Slowness III for 6 seconds.",
-       "cost": 58,
-       "cd": 70,
-       "target": "aimed",
-       "range": 20,
-       "radius": 1,
-       "theme": "DARK",
-       "do": [
-        [
-         "damage",
-         24,
-         "DARKNESS"
-        ],
-        [
-         "effect",
-         "minecraft:slowness",
-         6,
-         2
-        ]
-       ]
-      }
+      {"id":"power_not_today_form1_1","name":"Death's Extension","desc":"If a death is owed, delay its deadline by 10 seconds. The debt and lost heart remain.","cost":42,"cd":40,"native":true},
+      {"id":"power_not_today_form1_2","name":"Last Rites","desc":"For 10 seconds within 14 blocks, living creatures below 40% health cannot be healed. Undead are exempt; everyone else is bound.","cost":58,"cd":70,"native":true}
      ],
      "passive": "CLEAN"
     }
@@ -4993,51 +4896,8 @@
      "name": "Weather Lordship",
      "build": "LORDSHIP",
      "skills": [
-      {
-       "id": "power_local_forecast_form1_1",
-       "name": "Severe Warning",
-       "desc": "A cone in front of you: deals 15 wind damage, throws them back.",
-       "cost": 42,
-       "cd": 35,
-       "target": "cone",
-       "range": 12,
-       "radius": 5,
-       "theme": "WIND",
-       "do": [
-        [
-         "damage",
-         15,
-         "WIND"
-        ],
-        [
-         "push",
-         2,
-         0.5
-        ]
-       ]
-      },
-      {
-       "id": "power_local_forecast_form1_2",
-       "name": "Category Five",
-       "desc": "Everyone around you: deals 16 wind damage, throws them into the air.",
-       "cost": 58,
-       "cd": 70,
-       "target": "area",
-       "range": 10,
-       "radius": 10,
-       "theme": "WIND",
-       "do": [
-        [
-         "damage",
-         16,
-         "WIND"
-        ],
-        [
-         "lift",
-         1.2
-        ]
-       ]
-      }
+      {"id":"power_local_forecast_form1_1","name":"Tailwind","desc":"In real rain or a storm, give all exposed creatures within 14 blocks Speed II and Slow Falling for 10 seconds.","cost":42,"cd":35,"native":true},
+      {"id":"power_local_forecast_form1_2","name":"Borrowed Downpour","desc":"In real rain or a storm, extinguish every exposed creature within 18 blocks and give Fire Resistance for 12 seconds. Roofs block it.","cost":58,"cd":70,"native":true}
      ],
      "passive": "SWIFT"
     }
@@ -5099,54 +4959,8 @@
      "name": "Probability Lordship",
      "build": "LORDSHIP",
      "skills": [
-      {
-       "id": "power_what_are_the_odds_form1_1",
-       "name": "Bad Beat",
-       "desc": "The creature you look at: deals 20 damage, gives Weakness II for 8 seconds.",
-       "cost": 42,
-       "cd": 35,
-       "target": "aimed",
-       "range": 18,
-       "radius": 1,
-       "theme": "PSYCHIC",
-       "do": [
-        [
-         "damage",
-         20,
-         "NONE"
-        ],
-        [
-         "effect",
-         "minecraft:weakness",
-         8,
-         1
-        ]
-       ]
-      },
-      {
-       "id": "power_what_are_the_odds_form1_2",
-       "name": "House Always Wins",
-       "desc": "Everyone around you: deals 15 damage, gives Slowness II for 8 seconds.",
-       "cost": 58,
-       "cd": 70,
-       "target": "area",
-       "range": 9,
-       "radius": 9,
-       "theme": "PSYCHIC",
-       "do": [
-        [
-         "damage",
-         15,
-         "NONE"
-        ],
-        [
-         "effect",
-         "minecraft:slowness",
-         8,
-         1
-        ]
-       ]
-      }
+      {"id":"power_what_are_the_odds_form1_1","name":"Bad Beat","desc":"You and the creature you look at both miss your next two blows within 10 seconds. You owe an equal period of bad luck.","cost":42,"cd":35,"native":true},
+      {"id":"power_what_are_the_odds_form1_2","name":"House Always Wins","desc":"Everyone within 12 blocks, including you, misses their next blow then has one boosted by 50% within 12 seconds. Your luck debt follows.","cost":58,"cd":70,"native":true}
      ],
      "passive": "TRUE_SHOT"
     }

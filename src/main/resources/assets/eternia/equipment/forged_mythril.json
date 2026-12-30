@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "eternia:forged_mythril"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "eternia:forged_mythril"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "eternia:forged_mythril"
+      }
+    ]
+  }
+}

@@ -163,14 +163,22 @@ final class Gobbler extends Block {
     }
 
     static void collect(ServerPlayer p, String kin) {
-        var have = kins(p);
+        if (!Fun.MINIKINS.containsKey(kin)) return;
+        var have=kins(p);
+        boolean original=have.containsAll(Fun.ORIGINAL_KINS), woodland=have.containsAll(Fun.WOODLAND_KINS);
         if (!have.add(kin)) return;
-        Fun.data(p).putString("minikins", String.join(",", have));
-        int all = Fun.MINIKINS.size();
-        p.sendSystemMessage(Emphasis.CHAT.of("{+New Minikin!} You have **" + have.size() + " of " + all + "**."));
-        if (have.size() < all) return;
-        Fun.give(p, Rewards.satchel(Rewards.Tier.MYTHIC));
-        Fun.cheer(p, "FULL SET!", "All 12 Minikins! {+A Mythic Satchel is yours!}", 0xb684de);
-        ((ServerLevel) p.level()).getServer().getPlayerList().broadcastSystemMessage(Component.literal("★ " + p.getScoreboardName() + " collected all 12 Minikins!").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD), false);
+        Fun.data(p).putString("minikins",String.join(",",have));
+        long count=have.stream().filter(Fun.MINIKINS::containsKey).count();
+        p.sendSystemMessage(Emphasis.CHAT.of("{+New Minikin!} You have **"+count+" of "+Fun.MINIKINS.size()+"**."));
+        // Existing complete original sets are already paid. Adding an expansion figure never pays that reward again.
+        if (!original && have.containsAll(Fun.ORIGINAL_KINS)) {
+            Fun.give(p,Rewards.satchel(Rewards.Tier.MYTHIC));
+            Fun.cheer(p,"ORIGINAL SET!","All 12 original Minikins! {+A Mythic Satchel is yours!}",0xb684de);
+            p.level().getServer().getPlayerList().broadcastSystemMessage(Component.literal("★ "+p.getScoreboardName()+" collected all 12 original Minikins!").withStyle(ChatFormatting.LIGHT_PURPLE,ChatFormatting.BOLD),false);
+        }
+        if (!woodland && have.containsAll(Fun.WOODLAND_KINS)) {
+            Fun.give(p,Rewards.satchel(Rewards.Tier.EPIC));
+            Fun.cheer(p,"WOODLAND SET!","All 5 woodland Minikins! {+An Epic Satchel is yours!}",0x8fcf84);
+        }
     }
 }

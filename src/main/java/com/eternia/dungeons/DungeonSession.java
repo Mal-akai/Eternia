@@ -132,6 +132,7 @@ public final class DungeonSession {
    private final Set<String> enteredRooms = new HashSet<>();
    private final Set<String> runeObjectives = new HashSet<>();
    private final Set<String> runeDiscovered = new HashSet<>();
+   private final Map<String, Integer> runeProgress = new HashMap<>();
    private boolean bonusCachePlaced = false;
    private final Set<BlockPos> oreNodes = new HashSet<>();
    private final Set<BlockPos> oreCrystals = new HashSet<>();
@@ -345,6 +346,7 @@ public final class DungeonSession {
                this.enteredRooms.clear();
                this.runeObjectives.clear();
                this.runeDiscovered.clear();
+      this.runeProgress.clear();
                this.bonusCachePlaced = false;
                this.oreNodes.clear();
                this.sanctuaryNotified.clear();
@@ -569,6 +571,7 @@ public final class DungeonSession {
       this.enteredRooms.clear();
       this.runeObjectives.clear();
       this.runeDiscovered.clear();
+      this.runeProgress.clear();
       this.bonusCachePlaced = false;
       this.dungeonMobs.clear();
       this.collapseFailed = false;
@@ -1036,11 +1039,13 @@ public final class DungeonSession {
                }
             }
 
+            // Distinct trap bands: the edge lanes are always walkable; markings are visible.
             int trapCount = 4 + rng.nextInt(3) + (this.rarity.ordinal() >= 3 ? 2 : 0);
 
             for (int i = 0; i < trapCount; i++) {
-               int tx = 5 + rng.nextInt(11);
-               int tz = 5 + rng.nextInt(11);
+               int pattern = Math.floorMod(cx.x() + 3 * cx.z() + at.floor(), 3);
+               int tx = pattern == 0 ? 7 + i % 7 : 5 + rng.nextInt(11);
+               int tz = pattern == 0 ? 7 : pattern == 1 ? 7 + (i % 2) * 6 : 5 + rng.nextInt(11);
                BlockPos plate = new BlockPos(bx + tx, this.floorBase(at.floor()) + 3, bz + tz);
                if (level.getBlockState(plate).isAir()) {
                   level.setBlock(plate, Blocks.CARPET.red().defaultBlockState(), 3);
@@ -1078,7 +1083,7 @@ public final class DungeonSession {
          if (level.getBlockState(plate).getBlock() == Blocks.CARPET.red()) {
             level.setBlock(plate, Blocks.AIR.defaultBlockState(), 3);
             this.trapsTriggered++;
-            int kind = Math.floorMod(plate.hashCode() ^ this.trapsTriggered ^ this.rarity.ordinal(), 6);
+            int kind = Math.floorMod(plate.hashCode() ^ this.trapsTriggered ^ this.rarity.ordinal(), 8);
             switch (kind) {
                case 0:
                   for (Direction d : Plane.HORIZONTAL) {
@@ -1100,6 +1105,17 @@ public final class DungeonSession {
                   player.hurt(level.damageSources().magic(), 7.0F + this.rarity.ordinal() * 5);
                   level.sendParticles(ParticleTypes.EXPLOSION, plate.getX() + 0.5, plate.getY() + 1, plate.getZ() + 0.5, 4, 0.5, 0.3, 0.5, 0.01);
                   player.sendSystemMessage(Component.literal("RUNE DETONATION! Find cover!").withStyle(ChatFormatting.RED), true);
+                  break;
+               case 6:
+                  player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100 + this.rarity.ordinal() * 20, 1));
+                  player.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 100, 1));
+                  player.sendSystemMessage(Component.literal("HEX PLATE! Your strength falters!").withStyle(ChatFormatting.RED), true);
+                  break;
+               case 7:
+                  player.setDeltaMovement(player.getDeltaMovement().add(0, 0.8, 0));
+                  player.needsSync = true;
+                  player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
+                  player.sendSystemMessage(Component.literal("SPRING RUNE! Watch your landing!").withStyle(ChatFormatting.RED), true);
                   break;
                case 3:
                default:
@@ -1636,12 +1652,13 @@ public final class DungeonSession {
             + this.runeDiscovered.size()
             + "/"
             + this.runeObjectives.size()
-            + (this.runeObjectives.isEmpty() ? " (no side seals on this layout)" : " | Explore marked side rooms for a guardian cache.");
+            + (this.runeObjectives.isEmpty() ? " (no side seals on this layout)" : " | Step on copper, iron, then amethyst in marked side rooms for a guardian cache.");
    }
 
    private void placeRuneObjectives(ServerLevel level) {
       this.runeObjectives.clear();
       this.runeDiscovered.clear();
+      this.runeProgress.clear();
       this.bonusCachePlaced = false;
       if (!this.encounterKind.isArena()) {
          List<DungeonSession.Position> options = new ArrayList<>();
@@ -1654,7 +1671,8 @@ public final class DungeonSession {
                   && c != layout.goal()
                   && (f != this.plan.sanctuaryFloor() || c != this.plan.sanctuary())
                   && (f != this.plan.floorCount() - 1 || c != this.plan.boss())
-                  && !layout.mainRoute().contains(c)) {
+                  && !layout.mainRoute().contains(c)
+                  && RoomGeometry.style(layout, c, this.plan.seed(), f) == RoomGeometry.Style.CHAMBER) {
                   options.add(new DungeonSession.Position(f, c));
                }
             }
@@ -1669,9 +1687,16 @@ public final class DungeonSession {
             int f = at.floor();
             String key = f + ":" + cx.x() + ":" + cx.z();
             this.runeObjectives.add(key);
-            BlockPos rune = new BlockPos(this.originX + cx.x() * 21 + 10, this.floorBase(f) + 2, this.originZ + cx.z() * 21 + 10);
-            level.setBlock(rune, Blocks.AMETHYST_BLOCK.defaultBlockState(), 3);
-            level.setBlock(rune.offset(0, 1, 0), Blocks.AIR.defaultBlockState(), 18);
+            // A three-rune floor sequence. Make the route through the central cross readable.
+            for (int step = 0; step < 3; step++) {
+               BlockPos rune = new BlockPos(this.originX + cx.x() * 21 + 7 + step * 3, this.floorBase(f) + 2, this.originZ + cx.z() * 21 + 10);
+               level.setBlock(rune, switch (step) { case 0 -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace("copper_block")).defaultBlockState(); case 1 -> Blocks.IRON_BLOCK.defaultBlockState(); default -> Blocks.AMETHYST_BLOCK.defaultBlockState(); }, 3);
+               for (int h = 1; h <= 2; h++) {
+                  BlockPos air = rune.above(h);
+                  this.traps.remove(air);
+                  level.setBlock(air, Blocks.AIR.defaultBlockState(), 18);
+               }
+            }
          }
       }
    }
@@ -1679,7 +1704,28 @@ public final class DungeonSession {
    private void discoverRune(ServerPlayer player, int floor, LabyrinthLayout.Cell c) {
       if (this.phase == DungeonSession.Phase.READY) {
          String key = floor + ":" + c.x() + ":" + c.z();
-         if (this.runeObjectives.contains(key) && this.runeDiscovered.add(key)) {
+         if (!this.runeObjectives.contains(key) || this.runeDiscovered.contains(key)) return;
+         // Share progress for the whole party, so one cache can never be duplicated.
+         int next = this.runeProgress.getOrDefault(key, 0);
+         int x = player.blockPosition().getX() - this.originX - c.x() * 21;
+         int z = player.blockPosition().getZ() - this.originZ - c.z() * 21;
+         if (z != 10 || player.blockPosition().getY() != this.floorBase(floor) + 3) return;
+         int step = x == 7 ? 0 : x == 10 ? 1 : x == 13 ? 2 : -1;
+         if (step < 0) return;
+         if (step != next) {
+            // Holding a just-completed tile does not reset the sequence.
+            if (step != next - 1) {
+               this.runeProgress.put(key, step == 0 ? 1 : 0);
+               player.sendSystemMessage(Component.literal("Rune order: copper, iron, amethyst.").withStyle(ChatFormatting.YELLOW), true);
+            }
+            return;
+         }
+         this.runeProgress.put(key, next + 1);
+         if (next < 2) {
+            player.sendSystemMessage(Component.literal("Seal " + (next + 1) + "/3 • copper → iron → amethyst").withStyle(ChatFormatting.AQUA), true);
+            return;
+         }
+         if (this.runeDiscovered.add(key)) {
             for (ServerPlayer p : player.level().getServer().getPlayerList().getPlayers()) {
                if (this.isDungeon(p)) {
                   p.sendSystemMessage(
@@ -1924,9 +1970,39 @@ public final class DungeonSession {
                }
 
                this.decorateCornerSetpieces(level, c, f, bx, bz, base, r);
+               this.roomFurniture(level, c, f, bx, bz, base);
             }
          }
       }
+   }
+
+   /** Three original, seed-stable combat layouts. Central cross and door mouths stay open.
+    * Only ordinary chambers get props; no boss, stair, entrance, sanctuary or winding hall changes. */
+   private void roomFurniture(ServerLevel level, LabyrinthLayout.Cell c, int f, int bx, int bz, int base) {
+      var layout = this.plan.floor(f);
+      if (c == layout.spawn() || c == layout.goal() || c == layout.safe()
+         || f == this.plan.sanctuaryFloor() && c == this.plan.sanctuary()
+         || f == this.plan.floorCount() - 1 && c == this.plan.boss()
+         || RoomGeometry.style(layout, c, this.plan.seed(), f) != RoomGeometry.Style.CHAMBER) return;
+      int style = Math.floorMod(this.plan.seed() ^ f * 7919L ^ c.x() * 19219L ^ c.z() * 41617L, 3);
+      for (int side : new int[]{-1, 1}) {
+         int x = 10 + side * 5;
+         for (int z : new int[]{6, 14}) {
+            if (style == 0) { // column court: line-of-sight blockers
+               for (int h = 3; h <= 5; h++) this.roomProp(level, bx+x, base+h, bz+z, Blocks.CHISELED_STONE_BRICKS);
+            } else if (style == 1) { // broken library: two short parallel shelves
+               for (int j = -1; j <= 1; j++) this.roomProp(level, bx+x, base+3, bz+z+j, Blocks.BOOKSHELF);
+            } else { // rings of low barricades, for ranged combat and flanking
+               for (int j = -1; j <= 1; j++) this.roomProp(level, bx+x+j, base+3, bz+z, Blocks.STONE_BRICK_SLAB);
+               this.roomProp(level, bx+x, base+4, bz+z, Blocks.LANTERN);
+            }
+         }
+      }
+   }
+
+   private void roomProp(ServerLevel l, int x, int y, int z, net.minecraft.world.level.block.Block block) {
+      BlockPos p = new BlockPos(x, y, z);
+      if (l.getBlockState(p).isAir()) l.setBlock(p, block.defaultBlockState(), 3);
    }
 
    private void decorateCornerSetpieces(ServerLevel level, LabyrinthLayout.Cell c, int floor, int bx, int bz, int base, Random r) {
