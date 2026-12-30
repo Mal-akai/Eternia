@@ -59,8 +59,14 @@ Everything on the tree follows from this table. A moving magnet pushes current t
 | Mind Scanner | 8 amethyst, 4 gold, 8 redstone | 10 min | look at 10 kinds of creature through a lens | Mind Scanner |
 | Arc Weapons | 16 copper, 2 iron blocks, 16 redstone, 4 amethyst | 12 min | kill a wet monster with lightning or a spell | Arc Gauntlet, Arc Coil |
 | Engines | 24 iron, 16 coal, 4 leather, 8 parts | 12 min | ride a horse for 1,000 blocks | Motorbike, Car, Motorboat |
+| Computers | 32 redstone, 8 gold, 16 amethyst, 8 parts | 16 min | write 10 different patterns at an enchanting table | Rune Computer |
+| Mana Batteries | 4 iron blocks, 16 copper, 2 Bar Magnets, 8 parts | 16 min | mine an Epic or rarer Mana Crystal deposit | Mana Battery, Power Drill |
+| Spell Breaker | 24 copper, 16 amethyst, 16 redstone, 8 parts | 16 min | hurt a caster in the middle of a spell | Spell Breaker |
+| Golem Minds | 4 iron blocks, 32 redstone, 1 carved pumpkin, 12 parts | 18 min | build an Iron Golem | Rune Golem, Order Tablet |
+| Coilgun | 4 copper blocks, 16 iron, 16 Iron Shot, 8 parts | 18 min | pick up a shot you fired | Coilgun |
+| Exo-Suit | 4 iron blocks, 24 copper, 4 Mythril, 16 parts | 20 min | wear a full set of forged armour | the four pieces of the Exo-Suit |
 
-That is all of Ages 1 to 3. The other 30 are on the tree and marked as not in the game yet. Admins: `/science grant|clear <players> <id|all>`.
+That is all of Ages 1 to 4. The other 24 are on the tree and marked as not in the game yet. Admins: `/science grant|clear <players> <id|all>`.
 
 **Iron** holds 2 Mana per ingot in it (a block of iron 18, an anvil 62, a cauldron 14, a hopper 10, a trapdoor 8, a door 4 in each half). Copper and gold blocks, and lightning rods, carry it.
 
@@ -131,11 +137,46 @@ They burn gas made from coal, as real cars did in the 1940s. **20% of the heat r
 - A car does about 30 m/s at best on a road and 22 on grass. Climbing a block costs the energy to lift the car. A motorboat reaches 12 m/s.
 - Running into something: v² / 40 damage (10 at 20 m/s), and the car slows by the momentum it gives. Hitting a wall at more than 10 m/s hurts everyone inside, v² / 100.
 
-Test values, chosen for play and not measured in any lab: 2 Mana per ingot, the 10 minute half-life, how fast lines work, 2 Mana per point of spell damage, 2 kJ per Mana, wind speeds.
+### Mana Batteries
+
+- Lifting Mana into iron takes up to 4 kJ a point, more the fuller it is, and letting it back gives the same. So the energy is **half of 4 kJ × Mana² / capacity**, like any capacitor. 40 ingots of iron hold 80 Mana and **160 kJ**. Half the Mana is only a quarter of the energy. It loses **5% each way**.
+- Its Mana comes from the land where it charges and goes back to the land where it is used. Land with no Mana cannot charge one.
+- **On a cable** it charges at up to 4 kW from what the machines leave over, and feeds them when they run short. **Mined, it keeps its charge.** In the bag it runs the things below, the emptiest first.
+- **Coal still holds 150 times as much** (24 MJ a piece). That is why cars and airships burn it. Real cars waited a century for good batteries for the same reason.
+- **Power Drill:** digs stone and earth at 12 (Netherite is 9), as deep as diamond. 500 J for each point of hardness, so one battery digs about 210 stone. Without power it barely scratches.
+
+### Coilgun
+
+The capacitors take **10 kW** while you hold the trigger, for up to 3 seconds. **30%** of that reaches a 20 gram slug: v = √(2 × 9,000 / 0.02) = **949 m/s**, and a quarter of the energy gives half the speed. **8 damage for each second of charge, 24 at most.** It passes through two bodies and stops at the third, and each one keeps 30% of its energy. Copper Shot stays in the barrel, for copper is not magnetic. It cracks because it is faster than sound, so monsters hear it, though only from 16 blocks. A shot that hits a wall can be picked up again.
+
+### Spell Breaker
+
+It beams messy arcana at 4 kW, up to 20 blocks. While it is on someone, **they cannot pay for anything with Mana**, scrolls and grimoires included, and an illager loses the spell it is working on. Monsters' magic damage comes to nothing, but noise only drowns out what is weaker than itself: anything with more than 200 health still does half. Stamina, Tao and blows still work. Walls stop it. One battery lasts 40 seconds.
+
+### Exo-Suit
+
+Protects a little better than iron (18 against 15). With all four pieces and a battery: **40% stronger blows, 30% faster, 25% faster digging, 2 block jumps, falls of 10 blocks unhurt, and steps up one block.** 30 W standing, 150 W walking, 400 W sprinting, so a battery walks 18 minutes. **Jump again in the air** for the jet: 120 kg thrown to 10 m/s is 6 kJ, and with 60% efficiency it takes 10. Without power the suit makes you **20% slower**. It is iron, so electromagnets pull it.
+
+### Rune Golem
+
+Its iron body is a battery: 160 kJ. It uses 200 W at work and 10 W at rest, so it works for **13 minutes** on one charge. Below 15% it walks to a Mana Battery within 16 blocks and fills up. The **Order Tablet** holds its orders: right-click the air for the job, blocks for the places, then the golem.
+
+- **Farm:** cuts ripe crops within 6 blocks, sows one seed again and brings the rest to a chest.
+- **Guard:** fights monsters within 16 blocks of its post (8 damage), and leaves creepers alone.
+- **Carry:** from one chest to another.
+- **Build:** copies anything up to 16 by 16 by 16 out of a chest of materials, for exactly the blocks it is made of. It never breaks anything, and leaves out what grows or stacks in one block (crops, candles, snow layers).
+
+It listens only to whoever built it. Sneak and use it with an empty hand to pick it up.
+
+### Rune Computer
+
+A magic circle is a sum. Use a **spell scroll** on it, and it does that sum: 50 J for each Mana at up to 1 kW, and never faster than a mage could recharge. The Mana comes out of **charged iron touching it**, the same amount a mage pays. With a **redstone signal** it casts at the nearest enemy it can see within 45° of its lens. It spares whoever loaded it. The spell keeps its written damage: a machine has no circuits, mastery or soul to add. It cannot run spells for the caster's own body, nor Draconic and Demonic ones, for iron only holds natural Mana.
+
+Test values, chosen for play and not measured in any lab: 2 Mana per ingot, the 10 minute half-life, how fast lines work, 2 Mana per point of spell damage, 2 kJ per Mana, wind speeds, what the suit and golems use, 500 J for each point of hardness (real rock takes thousands of times more).
 
 ## For developers
 
-Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
+Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards, `Packs` batteries and the drill, `Coilgun`, `Jammer` the Spell Breaker, `Suit` the Exo-Suit, `Worker` golems, `Computer` the Rune Computer. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
 
 Age 3 sources: resistivity of copper 1.72e-8 ohm metres (textbook); John Freau's rule for spark length is an empirical one from hobby Tesla coils; wood and coal gas cars of the 1940s.
 

@@ -73,12 +73,12 @@ final class Grid {
     /** Watts a machine takes from a cable. The old machines have a small motor for it. */
     static double wired(BlockState s) {
         if (s.is(Science.PUMP.get()) || s.is(Science.HOIST.get()) || s.is(Science.LATHE.get())) return Works.turned(s);
-        return s.is(Science.REFINERY.get()) ? REFINE : s.is(Science.COIL.get()) ? s.getValue(Coil.POWERED) ? FULL : 0
+        return s.is(Science.BATTERY.get()) ? Packs.CHARGE : s.is(Science.COMPUTER.get()) ? Computer.WATTS : s.is(Science.REFINERY.get()) ? REFINE : s.is(Science.COIL.get()) ? s.getValue(Coil.POWERED) ? FULL : 0
             : s.is(Science.ELECTROMAGNET.get()) ? Electromagnet.watts(Electromagnet.level(s)) + 4000 : 0;   // the rest is for the Mana it lifts
     }
     /** What a cable grows an arm to. */
     static boolean joins(BlockState s) {
-        return Metals.conducts(s) > 0 || Metals.capacity(s) > 0 || Works.turned(s) > 0 || s.is(Science.REFINERY.get()) || s.is(Science.COIL.get()) || s.is(Science.ELECTROMAGNET.get());
+        return Metals.conducts(s) > 0 || Metals.capacity(s) > 0 || Works.turned(s) > 0 || s.is(Science.BATTERY.get()) || s.is(Science.COMPUTER.get()) || s.is(Science.REFINERY.get()) || s.is(Science.COIL.get()) || s.is(Science.ELECTROMAGNET.get());
     }
 
     static final class Cable extends PipeBlock {
@@ -117,9 +117,12 @@ final class Grid {
         static void generate(ServerLevel l, BlockPos at, Direction front, Works works, ManaField field) {
             double turning = works.stored(at) * DYNAMO;
             var to = reach(l, at, Math.max(turning, 4000));
+            var packs = Packs.packs(l, to);
+            to.keySet().removeAll(packs.keySet());
             double wants = works.wants(l, to), used = 0;
-            if (wants > 1 && turning > .5) {
+            if (wants + works.wants(l, packs) > 1 && turning > .5) {
                 used = works.share(l, at, to, Math.min(turning, FULL));
+                used += works.share(l, at, packs, Math.min(turning, FULL) - used);   // batteries get what is left over
                 works.charge(at, works.stored(at) - used / DYNAMO);
             }
             double left = Math.min(FULL, wants) - used;
@@ -224,7 +227,7 @@ final class Grid {
         }
         /** Pieces of iron on a body: 8 for a golem, which is nothing else. */
         static int armour(LivingEntity e) {
-            if (e instanceof IronGolem) return 8;
+            if (e instanceof IronGolem || e instanceof Worker) return 8;
             if (e instanceof Player p && (p.isCreative() || p.isSpectator())) return 0;
             int n = 0;
             for (var slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) if (ferrous(e.getItemBySlot(slot))) n++;
@@ -235,8 +238,8 @@ final class Grid {
             return !s.isEmpty() && IRON.computeIfAbsent(s.getItem(), i -> {
                 if (i instanceof BlockItem b && Metals.capacity(b.getBlock().defaultBlockState()) > 0) return true;
                 String n = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i).getPath();
-                return n.startsWith("iron_") && !n.endsWith("_ore") || n.startsWith("chainmail_") || n.endsWith("bucket") || n.endsWith("minecart") || n.endsWith("rail")
-                    || List.of("shears", "flint_and_steel", "compass", "raw_iron", "machine_parts", "drive_shaft", "bar_magnet", "cannonball", "rifle").contains(n);
+                return n.startsWith("iron_") && !n.endsWith("_ore") || n.startsWith("chainmail_") || n.endsWith("bucket") || n.endsWith("minecart") || n.endsWith("rail") || n.startsWith("exo_")
+                    || List.of("shears", "flint_and_steel", "compass", "raw_iron", "machine_parts", "drive_shaft", "bar_magnet", "cannonball", "rifle", "coilgun", "mana_battery", "power_drill", "rune_golem").contains(n);
             });
         }
         @Override String report(BlockState s, ServerLevel l, BlockPos at) {

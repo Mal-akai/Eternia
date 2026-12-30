@@ -226,3 +226,103 @@ for where in ('block','item'):
     p=r/('data/minecraft/tags/'+where+'/rails.json');t=json.loads(p.read_text()) if p.exists() else {'values':[]}
     if 'eternia:fast_rail' not in t['values']:t['values'].append('eternia:fast_rail')
     p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(t,indent=2)+'\n')
+
+# ---- Age 4: batteries, the drill, the Coilgun, the Spell Breaker, the Exo-Suit, golems and the Rune Computer ----
+tex4=dict(tex3,particle=tex3['metal'],glow='minecraft:block/sea_lantern',teal='minecraft:block/oxidized_copper',plate='minecraft:block/light_gray_concrete',deep='minecraft:block/gray_concrete',rune='minecraft:block/amethyst_block')
+battery=[box(1,0,1,14,2,14,'stone'),box(3,2,3,10,11,10,'metal'),box(1,13,1,14,2,14,'stone'),box(5,15,5,6,1,6,'trim'),box(4,2.5,13,8,9,2,'white')]+[
+ box(2.5,3+i*2.6,2.5,11,1.2,11,'wire') for i in range(4)]+[box(x,2,z,1.5,11,1.5,'dark') for x in (1.5,13) for z in (1.5,13)]+[box(6.5,3,2.2,3,9.5,.4,'glow'),box(6,2.6,2.3,4,10.3,.3,'black')]
+computer=[box(0,0,0,16,2,16,'stone'),box(1,2,2,14,11,13,'deep'),box(0,13,1,16,2,15,'trim'),box(2,6.5,1.5,12,5.8,.6,'black'),box(2.6,7,1.3,10.8,4.8,.3,'glass'),box(1.5,2.5,1.4,13,3,.8,'metal')]+[
+ box(2.2+i*1.5,3.2+.9*(j),1.1,1,.6,.4,('gold','white','red')[(i+j)%3]) for i in range(8) for j in range(2)]+[
+ box(5.5,15,5.5,5,1,5,'stone'),box(6.5,16,6.5,3,3,3,'rune'),box(5.5,17,7.5,5,1,1,'gold'),box(7.5,17,5.5,1,1,5,'gold'),box(6.5,8,.4,3,3,1,'gold'),box(7,8.5,0,2,2,.6,'rune')]+[
+ box(.6,3+i*2.4,4,.5,1,9,'wire') for i in range(4)]+[box(14.9,3+i*2.4,4,.5,1,9,'wire') for i in range(4)]
+golem_body=[box(2.5,0,4.5,11,3,7,'deep'),box(1.5,3,3.5,13,8,9,'plate'),box(1,9,3,14,2.2,10,'trim'),box(5.5,4.2,3,5,4.6,.8,'stone'),box(6.3,5,2.7,3.4,3,.5,'glow'),box(4,3.5,12.3,8,6.5,2,'metal'),box(4.6,4.5,14.1,1.4,4.5,.6,'wire'),box(10,4.5,14.1,1.4,4.5,.6,'wire'),
+ box(3.5,11.2,4,9,7.2,8,'plate'),box(3,17,3.5,10,1.6,9,'trim'),box(4.4,13.4,3.6,7.2,2.6,.6,'black'),box(5,13.9,3.3,1.8,1.6,.5,'glow'),box(9.2,13.9,3.3,1.8,1.6,.5,'glow'),box(6.8,11.6,3.5,2.4,1,.7,'stone'),box(7.5,18.6,7.5,1,3,1,'metal'),box(7,21,7,2,2,2,'rune')]
+golem_arm=[box(5.8,5.6,5.6,4.4,4.8,4.8,'trim'),box(6.3,-1,6.2,3.4,7,3.6,'metal'),box(5.8,-5,5.6,4.4,4.4,4.8,'plate'),box(5.9,-6.4,5.4,1.4,1.8,2,'stone'),box(8.7,-6.4,5.4,1.4,1.8,2,'stone'),box(6.6,-6.4,8.6,2.8,1.8,1.6,'stone')]
+golem_leg=[box(6,3.5,6,4,4.5,4,'metal'),box(5.6,1.6,5.6,4.8,2.4,4.8,'trim'),box(5.3,0,4.4,5.4,1.8,7.2,'deep')]
+def shift(els,x,y,z=0,down=0):
+    import copy
+    out=copy.deepcopy(els)
+    for b in out:
+        for k in ('from','to'):b[k]=[b[k][0]+x,b[k][1]+y,b[k][2]+z]
+    return out
+def model(name,els,**more): write('assets/eternia/models/'+name,{'parent':'minecraft:block/block','textures':tex4,**more,'elements':els})
+def plain(name,at): write('assets/eternia/items/'+name,{'model':{'type':'minecraft:model','model':'eternia:'+at}})
+for name,els in (('mana_battery',battery),('rune_computer',computer)):
+    model('block/'+name,els);plain(name,'block/'+name)
+write('assets/eternia/blockstates/mana_battery',{'variants':{'':{'model':'eternia:block/mana_battery'}}})
+write('assets/eternia/blockstates/rune_computer',{'variants':{'facing=%s,powered=%s'%(f,p):{'model':'eternia:block/rune_computer',**turn[f]} for f in ('north','east','south','west') for p in ('false','true')}})
+write('data/eternia/loot_table/blocks/rune_computer',{'type':'minecraft:block','pools':[{'rolls':1,'condition':{'type':'minecraft:survives_explosion'},'entries':[{'type':'minecraft:item','name':'eternia:rune_computer'}]}]})
+write('data/eternia/loot_table/blocks/mana_battery',{'type':'minecraft:block'})   # the block hands itself back with its charge
+for name,els in (('body',golem_body),('arm',golem_arm),('leg',golem_leg)): model('block/rune_golem_'+name,els);plain('rune_golem_'+name,'block/rune_golem_'+name)
+whole=shift(golem_body,0,2)+shift(golem_arm,-8.4,6)+shift(golem_arm,8.4,6)+shift(golem_leg,-3.2,-6)+shift(golem_leg,3.2,-6)
+model('item/rune_golem',whole,display={'gui':{'rotation':[15,205,0],'translation':[0,-.5,0],'scale':[.52]*3},'ground':{'scale':[.3]*3},'fixed':{'scale':[.5]*3},'thirdperson_righthand':{'rotation':[75,45,0],'scale':[.3]*3},'firstperson_righthand':{'rotation':[0,205,0],'scale':[.3]*3}})
+plain('rune_golem','item/rune_golem')
+
+c=canvas('power_drill');d=c[1]
+d.polygon([(1,14),(4,9),(7,12),(3,15)],fill='#3a3d42',outline=O);d.polygon([(4,8),(8,4),(12,8),(8,12)],fill='#c08a2a',outline=O);d.line([(5,8),(8,5)],fill='#efc05a');d.line([(8,10),(10,8)],fill='#8a5f18')
+d.rectangle([7,7,8,8],fill='#6fd6ff');d.polygon([(9,4),(11,3),(13,5),(12,7)],fill='#7f8790',outline=O);d.polygon([(12,3),(15,0),(13,4)],fill='#dfe6ec',outline=O);d.point((13,2),fill='#ffffff');save(c,True)
+c=canvas('coilgun');d=c[1]
+d.line([(4,11),(14,1)],fill=O,width=5);d.line([(4,11),(14,1)],fill='#6c7278',width=3);d.line([(4,10),(13,1)],fill='#dfe3e6')
+for x,y in ((6,9),(9,6),(12,3)):d.line([(x-2,y-2),(x+2,y+2)],fill='#8d4730');d.line([(x-1,y-2),(x+2,y+1)],fill='#eda37f')
+d.polygon([(1,12),(4,9),(7,12),(4,15),(1,15)],fill='#3a3d42',outline=O);d.point((3,12),fill='#6fd6ff');d.point((4,13),fill='#6fd6ff');d.line([(8,11),(9,13)],fill=O,width=2);d.point((14,1),fill='#eafcff');save(c,True)
+c=canvas('spell_breaker');d=c[1]
+d.line([(2,14),(7,9)],fill=O,width=4);d.line([(2,14),(7,9)],fill='#8a5a35',width=2);d.polygon([(5,7),(9,11),(12,9),(7,4)],fill='#8b9199',outline=O);d.line([(6,7),(8,5)],fill='#e4e8ec')
+d.arc([5,-1,17,11],100,350,fill=O,width=3);d.arc([6,0,16,10],110,340,fill='#c8744f');d.line([(9,7),(12,4)],fill='#b07cff',width=2);d.point((13,3),fill='#f0e0ff')
+for x,y in ((14,5),(11,1),(15,2)):d.point((x,y),fill='#b07cff')
+save(c,True)
+c=canvas('order_tablet');d=c[1]
+d.rectangle([2,1,13,14],fill='#6c7278',outline=O);d.line([(3,2),(12,2)],fill='#b9bfc6');d.line([(3,2),(3,13)],fill='#b9bfc6');d.rectangle([4,3,11,12],fill='#2b3138')
+for x,y in ((5,4),(6,5),(5,6),(8,4),(8,5),(9,6),(5,9),(6,8),(7,9),(6,10),(9,9),(10,8),(10,10)):d.point((x,y),fill='#8fe8ff')
+d.rectangle([6,13,9,13],fill='#c8744f');save(c)
+# Exo-Suit icons: steel plates, copper struts, a blue lamp.
+S,L,D,C,CL,B='#8b9199','#dfe3e6','#565c63','#c8744f','#f0b08d','#6fd6ff'
+c=canvas('exo_helmet');d=c[1]
+d.polygon([(2,13),(2,6),(5,2),(10,2),(13,6),(13,13),(10,13),(10,10),(5,10),(5,13)],fill=S,outline=O);d.line([(4,5),(6,3),(9,3)],fill=L);d.rectangle([4,6,11,8],fill=O);d.rectangle([5,7,10,7],fill=B);d.line([(3,10),(3,12)],fill=C);d.line([(12,10),(12,12)],fill=C);d.point((8,2),fill=C);save(c)
+c=canvas('exo_chestplate');d=c[1]
+d.polygon([(1,3),(5,1),(6,3),(9,3),(10,1),(14,3),(14,8),(12,8),(12,14),(3,14),(3,8),(1,8)],fill=S,outline=O);d.line([(2,3),(4,2)],fill=L);d.line([(4,5),(4,12)],fill=L);d.line([(11,5),(11,13)],fill=D);d.ellipse([6,5,9,8],fill=B,outline=O);d.point((7,6),fill='#ffffff')
+d.line([(5,11),(10,11)],fill=C);d.line([(5,12),(10,12)],fill=CL);d.point((2,6),fill=C);d.point((13,6),fill=C);save(c)
+c=canvas('exo_leggings');d=c[1]
+d.polygon([(3,1),(12,1),(13,14),(9,14),(8,6),(7,6),(6,14),(2,14)],fill=S,outline=O);d.rectangle([4,2,11,3],fill=C);d.line([(4,2),(8,2)],fill=CL)
+for x in (4,11):d.line([(x,5),(x,12)],fill=D);d.rectangle([x-1,8,x+1,9],fill=C);d.point((x,8),fill=CL)
+d.line([(3,5),(3,7)],fill=L);save(c)
+c=canvas('exo_boots');d=c[1]
+for x in (1,9):
+    d.polygon([(x+1,3),(x+4,3),(x+4,9),(x+5,11),(x+5,13),(x,13),(x,9)],fill=S,outline=O);d.line([(x+2,4),(x+2,8)],fill=L);d.line([(x+1,10),(x+4,10)],fill=C);d.line([(x+1,14),(x+4,14)],fill=B)
+save(c)
+# Worn: the 64 by 32 sheet every armour uses. Plates over dark cloth, copper pistons down the limbs, a lamp in the chest.
+def worn(legs):
+    im=Image.new('RGBA',(64,32));d=ImageDraw.Draw(im)
+    def plate(x,y,w,h,base=S,lit=L,dim=D):
+        d.rectangle([x,y,x+w-1,y+h-1],fill=base)
+        if w>2 and h>2:d.line([(x,y),(x+w-1,y)],fill=lit);d.line([(x,y),(x,y+h-1)],fill=lit);d.line([(x,y+h-1),(x+w-1,y+h-1)],fill=dim);d.line([(x+w-1,y),(x+w-1,y+h-1)],fill=dim)
+    if not legs:
+        plate(8,0,8,8);plate(0,8,8,8);plate(8,8,8,8);plate(16,8,8,8);plate(24,8,8,8);plate(16,0,8,8,D,D,O)
+        d.rectangle([8,10,15,13],fill=O);d.rectangle([9,11,14,12],fill=B);d.line([(9,11),(11,11)],fill='#eafcff');d.rectangle([10,14,13,15],fill=D)
+        for x in (3,19):d.rectangle([x,10,x+2,13],fill=C);d.point((x,10),fill=CL)
+        d.rectangle([11,0,12,7],fill=C)
+        plate(20,16,8,4);plate(16,20,4,12);plate(20,20,8,12);plate(28,20,4,12);plate(32,20,8,12)
+        d.rectangle([22,22,25,25],fill=O);d.rectangle([23,23,24,24],fill=B);d.line([(21,28),(26,28)],fill=C);d.line([(21,29),(26,29)],fill=CL)
+        d.rectangle([34,21,37,29],fill='#3a3d42');d.rectangle([34,22,35,28],fill=C);d.rectangle([36,22,37,28],fill=C);d.line([(34,30),(37,30)],fill=B)
+        for x in (44,48):plate(x,16,4,4)
+        for x in (40,44,48,52):
+            plate(x,20,4,4);d.rectangle([x+1,24,x+2,28],fill=C);d.line([(x+1,24),(x+1,28)],fill=CL);plate(x,28,4,4)
+        plate(4,16,4,4);plate(8,16,4,4,D,D,O)          # boots
+        for x in (0,4,8,12):plate(x,26,4,6);d.line([(x,31),(x+3,31)],fill=B if x!=4 else D)
+    else:
+        for x,w in ((16,4),(20,8),(28,4),(32,8)):plate(x,27,w,5,D,S,O);d.line([(x,29),(x+w-1,29)],fill=C)
+        for x in (0,4,8,12):
+            d.rectangle([x,20,x+3,31],fill='#3a3d42');plate(x,20,4,5);d.rectangle([x+1,25,x+2,31],fill=C);d.line([(x+1,25),(x+1,31)],fill=CL)
+        plate(4,16,4,4);d.rectangle([4,24,7,26],fill=S);d.point((5,25),fill=B)
+    p=r/('assets/eternia/textures/entity/equipment/'+('humanoid_leggings' if legs else 'humanoid')+'/exo.png');im.save(p)
+worn(False);worn(True)
+write('assets/eternia/equipment/exo',{'layers':{'humanoid':[{'texture':'eternia:exo'}],'humanoid_leggings':[{'texture':'eternia:exo'}]}})
+write('data/eternia/tags/item/repairs/exo',{'values':['minecraft:iron_ingot']})
+write('data/eternia/tags/block/mineable/power_drill',{'values':['#minecraft:mineable/pickaxe','#minecraft:mineable/shovel']})
+s=lang.read_text()
+for k,v in {'block.eternia.mana_battery':'Mana Battery','block.eternia.rune_computer':'Rune Computer','item.eternia.power_drill':'Power Drill','item.eternia.coilgun':'Coilgun','item.eternia.spell_breaker':'Spell Breaker','item.eternia.exo_helmet':'Exo-Suit Helmet','item.eternia.exo_chestplate':'Exo-Suit Chestplate','item.eternia.exo_leggings':'Exo-Suit Leggings','item.eternia.exo_boots':'Exo-Suit Boots','item.eternia.rune_golem':'Rune Golem','entity.eternia.rune_golem':'Rune Golem','item.eternia.order_tablet':'Order Tablet'}.items():
+    if '"'+k+'"' not in s:s=s.replace('{\n','{\n  "'+k+'": "'+v+'",\n',1)
+lang.write_text(s);json.loads(s)
+p=r/'data/minecraft/tags/block/mineable/pickaxe.json';t=json.loads(p.read_text())
+for name in ('mana_battery','rune_computer'):
+    if 'eternia:'+name not in t['values']:t['values'].append('eternia:'+name)
+p.write_text(json.dumps(t,indent=2)+'\n')

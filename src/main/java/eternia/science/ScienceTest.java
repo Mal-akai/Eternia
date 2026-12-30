@@ -120,8 +120,8 @@ public final class ScienceTest {
             check(Research.knows(p, "m1"), "learned after its time");
             Research.ask(p, new ScienceSync.Ask("m1", 0));
             check(p.getInventory().countItem(Science.PARTS.get()) == 2 && p.getInventory().countItem(Items.IRON_INGOT) == 3 && p.getInventory().countItem(Items.COPPER_INGOT) == 1, "building pays its cost");
-            check(Research.grant(p, "all") == 17 && Research.knows(p, "p2"), "granting everything");
-            check(Research.clear(p, "m1") == 1 && !Research.knows(p, "m1") && Research.clear(p, "all") == 17, "clearing");
+            check(Research.grant(p, "all") == 23 && Research.knows(p, "p2"), "granting everything");
+            check(Research.clear(p, "m1") == 1 && !Research.knows(p, "m1") && Research.clear(p, "all") == 23, "clearing");
             // A spell from the east is caught by a ward on that side only, and a full ward lets the rest through.
             p.teleportTo(9.5, 290, 9.5);
             var ward = new BlockPos(11, 290, 9);
@@ -133,6 +133,7 @@ public final class ScienceTest {
             put(l, ward, Blocks.AIR);
             arms(l, a, p);
             current(l, a, p);
+            thinking(l, a, p);
             ManaField.of(l).step(l, l.getGameTime());
         } finally {
             Mock.leave(p);
@@ -434,6 +435,181 @@ public final class ScienceTest {
         l.addFreshEntity(g);
         return g;
     }
+    /** Age 4: batteries, the Coilgun, the Spell Breaker, the Exo-Suit, the Rune Computer and golems with orders. */
+    private static void thinking(ServerLevel l, BlockPos a, net.minecraft.server.level.ServerPlayer p) {
+        // Half of 4 kilojoules a point: 80 Mana are 160 kilojoules, and half the Mana is a quarter of that.
+        check(near(Packs.FULL, 160_000, 1e-6) && near(Packs.joules(40), 40_000, 1e-6) && near(Packs.mana(40_000), 40, 1e-9), "a battery's energy goes with the square of its Mana");
+        for (int x = -1; x < 12; x++) for (int z = -1; z < 6; z++) for (int y = 0; y < 6; y++) put(l, a.offset(x, y, z), Blocks.AIR);
+        var w = new Works();
+        var f = new ManaField();
+        put(l, a, Science.GENERATOR.get()); put(l, a.above(), Science.CABLE.get()); put(l, a.above(2), Science.BATTERY.get()); put(l, a.above().east(), Science.LATHE.get());
+        var pack = a.above(2);
+        Ambient.giveLand(l, a, 200);
+        double land = Ambient.land(l, a) + f.purse(l, a), given = 0;
+        w.charge(a.above().east(), 2000);   // the lathe has all it wants
+        for (int i = 0; i < 5; i++) { w.charge(a, 4000); Grid.Generator.generate(l, a, Direction.WEST, w, f); given += w.watts(a); Packs.Battery.work(l, pack, w, f); }
+        check(w.pack(pack) > given * .85 && w.pack(pack) < given * .96, "a battery takes what is left over: " + w.pack(pack) + " of " + given);
+        check(near(land - Ambient.land(l, a) - f.purse(l, a), Packs.mana(w.pack(pack)), .01), "its Mana comes out of the land");
+        put(l, a, Blocks.AIR);
+        double before = w.pack(pack);
+        w.charge(a.above().east(), 0); w.charge(pack, 0);
+        Packs.Battery.work(l, pack, w, f);
+        check(near(w.stored(a.above().east()), 2000, 2) && near(before - w.pack(pack), 2000 / Packs.KEEPS, 3), "it feeds a machine that runs short: " + w.stored(a.above().east()));
+        check(near(land - Ambient.land(l, a) - f.purse(l, a), Packs.mana(w.pack(pack)), .01), "and its Mana goes home");
+        // Mined, it keeps its charge.
+        Works.of(l).pack(pack, 50_000);
+        l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(a), 1);
+        l.removeBlock(pack, false);
+        var lying = l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(pack).inflate(2), e -> e.getItem().is(Science.BATTERY_ITEM.get()));
+        check(lying.size() == 1 && near(Packs.joules(lying.getFirst().getItem()), 50_000, 1), "a mined battery keeps its charge");
+        lying.forEach(net.minecraft.world.entity.Entity::discard);
+        put(l, a.above(), Blocks.AIR); put(l, a.above().east(), Blocks.AIR);
+
+        var bag = p.getInventory();
+        bag.clearContent();
+        check(!Packs.draw(l, p, 1), "nothing to draw from");
+        var one = Packs.joules(new ItemStack(Science.BATTERY_ITEM.get()), 10_000); var two = Packs.joules(new ItemStack(Science.BATTERY_ITEM.get()), 100_000);
+        bag.setItem(9, one); bag.setItem(10, two);
+        check(Packs.draw(l, p, 30_000) && Packs.joules(one) == 0 && near(Packs.joules(two), 80_000, 1) && !Packs.draw(l, p, 90_000), "the emptiest goes first: " + Packs.joules(two));
+
+        // Coilgun: 9 of 30 kilojoules reach a 20 gram slug. It goes through one body into the next.
+        check(near(Coilgun.speed(60), 949, 1) && near(Coilgun.speed(15) * 2, Coilgun.speed(60), .01), "a quarter of the energy is half the speed: " + Coilgun.speed(60));
+        p.teleportTo(9.5, 290, 9.5); p.setYRot(-90); p.setXRot(0);
+        var first = golem(l, a.getX() + 4.5, a.getY(), a.getZ() + .5);
+        var next = golem(l, a.getX() + 7.5, a.getY(), a.getZ() + .5);
+        var slug = Coilgun.fire(l, p, 60);
+        slug.mana = 0;
+        for (int i = 0; i < 3; i++) Shots.tick(l);
+        check(near(first.getHealth(), 76, .6) && near(next.getHealth(), 100 - 24 * .7, .8), "through one and into the next: " + first.getHealth() + ", " + next.getHealth());
+        put(l, a.east(3).above(), Blocks.STONE);
+        var shot = new Shots.Shot(p, p.getEyePosition(), p.getLookAngle().scale(20), 20, .0035, 0, 0);
+        shot.drop = Science.IRON_SHOT.get();
+        check(!Shots.fly(l, shot) && l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(a).inflate(5), e -> e.getItem().is(Science.IRON_SHOT.get())).size() == 1, "a slug can be picked up again");
+        l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(a).inflate(5)).forEach(net.minecraft.world.entity.Entity::discard);
+        put(l, a.east(3).above(), Blocks.AIR);
+        next.discard(); first.discard();
+
+        // Spell Breaker: an evoker halfway through a spell loses it, and its magic does nothing.
+        var mage = net.minecraft.world.entity.EntityTypes.EVOKER.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        mage.setNoAi(true); mage.setNoGravity(true); mage.setPos(a.getX() + 5.5, a.getY(), a.getZ() + .5);
+        l.addFreshEntity(mage);
+        mage.spellCastingTickCount = 40;
+        check(Jammer.casting(mage) && !Jammer.jams(mage), "an evoker casts");
+        double had = Packs.carried(p);
+        check(Jammer.Breaker.beam(l, p) && Jammer.jams(mage) && !mage.isCastingSpell() && near(had - Packs.carried(p), 800, 1), "the beam stops it");
+        var cow = golem(l, a.getX() + 4.5, a.getY(), a.getZ() + 3.5);
+        check(!cow.hurtServer(l, l.damageSources().indirectMagic(mage, mage), 5) && cow.hurtServer(l, l.damageSources().mobAttack(mage), 5), "no magic, but fists still work");
+        mage.discard(); cow.discard();
+
+        // Exo-Suit: strength for watts, dead weight without.
+        double plain = p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        for (int i = 0; i < 4; i++) p.setItemSlot(Suit.SLOTS[i], new ItemStack(Science.EXO.get(i).get()));
+        Suit.tick(p);
+        check(Suit.powered(p) && near(p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED), plain * 1.3, plain * .02), "a powered suit is quick: " + p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) + " from " + plain);
+        had = Packs.carried(p);
+        check(Suit.jet(l, p) && near(had - Packs.carried(p), 10_000, 1) && p.getDeltaMovement().y > .7, "the jet costs 10 kilojoules");
+        bag.clearContent();
+        for (int i = 0; i < 4; i++) p.setItemSlot(Suit.SLOTS[i], new ItemStack(Science.EXO.get(i).get()));
+        p.tickCount = 10;
+        Suit.tick(p);
+        check(!Suit.powered(p) && p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) < plain, "without power it is heavy");
+        for (var s : Suit.SLOTS) p.setItemSlot(s, ItemStack.EMPTY);
+        Suit.tick(p);
+        check(near(p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED), plain, 1e-6), "taken off, nothing is left of it");
+        p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+
+        // Rune Computer: works out Ray of Frost, pays with Mana from the iron beside it, and hits a zombie.
+        String frost = "spell_ray_of_frost";
+        check(Computer.refuse(frost) == null && Computer.refuse("second_wind") != null && Computer.refuse("spell_dawn_mend") != null, "which spells a machine can cast");
+        var real = Works.of(l);
+        put(l, a, Science.COMPUTER.get());
+        check(Computer.load(p, eternia.progress.Skills.book(frost), a).startsWith("{+Loaded"), "loading a scroll");
+        var foe = net.minecraft.world.entity.EntityTypes.ZOMBIE.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        foe.setNoAi(true); foe.setNoGravity(true); foe.setPos(a.getX() + 6.5, a.getY(), a.getZ() + 2.5);
+        l.addFreshEntity(foe);
+        put(l, a.below(), Blocks.IRON_BLOCK);
+        var field = new ManaField();
+        field.set(a.below(), 18, l.getGameTime());
+        boolean cast = false;
+        for (int i = 0; i < 10 && !cast; i++) { real.charge(a, 1000); cast = Computer.run(l, a, Direction.WEST, true, real, field); }
+        check(!cast && Computer.find(l, a, Direction.WEST, 18, "") == null, "it can't see behind itself");
+        for (int i = 0; i < 10 && !cast; i++) { real.charge(a, 1000); cast = Computer.run(l, a, Direction.EAST, true, real, field); }
+        check(cast && foe.getHealth() < foe.getMaxHealth() && near(field.get(a.below()), 10, 1e-6), "it casts for 8 Mana: " + cast + ", " + foe.getHealth() + ", " + field.get(a.below()));
+        // A kill by a machine has no player behind it, and nothing that rewards players may trip over that.
+        foe.setHealth(1); foe.damageCooldownTime = 0; cast = false;
+        for (int i = 0; i < 10 && !cast; i++) { real.charge(a, 1000); cast = Computer.run(l, a, Direction.EAST, true, real, field); }
+        check(cast && foe.isDeadOrDying(), "it can kill: " + foe.getHealth());
+        l.players().stream().filter(x -> x instanceof net.neoforged.neoforge.common.util.FakePlayer).forEach(x -> check(false, "the caster is not a player of this world"));
+        foe.discard();
+        l.removeBlock(a, false); put(l, a.below(), Blocks.AIR);
+        lying = l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(a).inflate(2));
+        check(lying.size() == 1 && Computer.scroll(lying.getFirst().getItem()).equals(frost), "the scroll comes back out: " + lying);
+        lying.forEach(net.minecraft.world.entity.Entity::discard);
+
+        golems(l, a);
+    }
+    private static void golems(ServerLevel l, BlockPos a) {
+        for (int x = -1; x < 13; x++) for (int z = -1; z < 7; z++) put(l, a.offset(x, -1, z), Blocks.STONE);
+        put(l, a, Blocks.CHEST); put(l, a.east(8), Blocks.CHEST);
+        var in = (net.minecraft.world.Container) l.getBlockEntity(a);
+        var out = (net.minecraft.world.Container) l.getBlockEntity(a.east(8));
+        in.setItem(0, new ItemStack(Items.APPLE, 40));
+        var g = Science.WORKER.get().create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        g.setPos(a.getX() + 1.5, a.getY(), a.getZ() + 1.5);
+        l.addFreshEntity(g);
+        var orders = Worker.Tablet.mark(Worker.Tablet.mark(new Worker.Orders(Worker.Job.CARRY, java.util.List.of()), a), a.east(8));
+        check(orders.ready() && Worker.Orders.read(orders.write()).equals(orders), "orders are kept: " + orders);
+        g.order(orders);
+        g.think(l);
+        check(in.countItem(Items.APPLE) == 40 && g.status.contains("power"), "no power, no work");
+        g.energy = 100_000;
+        g.think(l);
+        check(in.isEmpty() && g.hold.countItem(Items.APPLE) == 40 && near(g.energy, 100_000 - Worker.WORKS / 2, 1), "it takes what is in the chest: " + g.status);
+        g.setPos(a.getX() + 7.5, a.getY(), a.getZ() + 1.5);
+        g.think(l);
+        check(out.countItem(Items.APPLE) == 40 && g.hold.isEmpty(), "and brings it to the other: " + g.status);
+        out.clearContent();
+        // Farm: a ripe crop is cut and sown again.
+        var plot = a.offset(4, 0, 3);
+        put(l, plot.below(), Blocks.FARMLAND);
+        l.setBlock(plot, ((net.minecraft.world.level.block.CropBlock) Blocks.WHEAT).getStateForAge(7), 2);
+        g.setPos(plot.getX() - 1.5, a.getY(), plot.getZ() + .5);
+        g.order(new Worker.Orders(Worker.Job.FARM, java.util.List.of(plot, a)));
+        g.think(l);
+        check(g.hold.countItem(Items.WHEAT) == 1, "it harvests: " + g.status + ", " + l.getBlockState(plot));
+        put(l, plot, Blocks.AIR); put(l, plot.below(), Blocks.STONE);
+        g.hold.clearContent();
+        // Build: copies a small thing for exactly what it is made of.
+        BlockPos from = a.offset(0, 0, 5), to = a.offset(4, 0, 5);
+        put(l, from, Blocks.OAK_PLANKS); put(l, from.east(), Blocks.OAK_PLANKS); put(l, from.above(), Blocks.TORCH);
+        l.setBlock(from.east().above(), Blocks.OAK_SLAB.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.SLAB_TYPE, net.minecraft.world.level.block.state.properties.SlabType.DOUBLE), 2);
+        in.setItem(0, new ItemStack(Items.OAK_PLANKS, 5)); in.setItem(1, new ItemStack(Items.TORCH, 5)); in.setItem(2, new ItemStack(Items.OAK_SLAB, 5));
+        g.order(new Worker.Orders(Worker.Job.BUILD, java.util.List.of(a, from, from.east().above(), to)));
+        check(Worker.Tablet.size(g.orders) == null, "it fits: " + Worker.Tablet.size(g.orders));
+        for (int i = 0; i < 60 && !g.status.contains("Finished"); i++) { g.setPos(a.getX() + 2.5, a.getY(), a.getZ() + 2.5); g.think(l); }
+        check(l.getBlockState(to).is(Blocks.OAK_PLANKS) && l.getBlockState(to.above()).is(Blocks.TORCH) && l.getBlockState(to.east().above()).equals(l.getBlockState(from.east().above())), "it copies a building: " + g.status);
+        check(in.countItem(Items.OAK_PLANKS) == 3 && in.countItem(Items.TORCH) == 4 && in.countItem(Items.OAK_SLAB) == 3, "for what it is made of: " + in.countItem(Items.OAK_PLANKS) + ", " + in.countItem(Items.TORCH) + ", " + in.countItem(Items.OAK_SLAB));
+        // Guard: goes for a zombie. A battery beside it fills it up.
+        var foe = net.minecraft.world.entity.EntityTypes.ZOMBIE.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        foe.setNoAi(true); foe.setPos(a.getX() + 3.5, a.getY(), a.getZ() + 2.5);
+        l.addFreshEntity(foe);
+        g.setPos(a.getX() + 2.5, a.getY(), a.getZ() + 2.5);
+        g.order(new Worker.Orders(Worker.Job.GUARD, java.util.List.of(a.offset(2, 0, 2))));
+        g.tickCount = 20;
+        g.think(l);
+        check(g.getTarget() == foe && foe.getHealth() < foe.getMaxHealth(), "it guards: " + g.status + ", " + foe.getHealth());
+        foe.discard();
+        put(l, a.offset(3, 0, 3), Science.BATTERY.get());
+        Works.of(l).pack(a.offset(3, 0, 3), 50_000);
+        g.energy = 10_000;
+        g.think(l);
+        check(near(g.energy, 10_000 - Worker.WORKS / 2 + 7600, 1) && near(Works.of(l).pack(a.offset(3, 0, 3)), 42_000, 1), "it charges at a battery: " + g.energy);
+        g.discard();
+        in.clearContent(); out.clearContent();
+        for (var q : BlockPos.betweenClosed(a.offset(-1, -1, -1), a.offset(12, 3, 6))) put(l, q, Blocks.AIR);
+        l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(a).inflate(14)).forEach(net.minecraft.world.entity.Entity::discard);
+    }
+
     /** Drives each vehicle by itself along a track, with someone made of wood at the wheel. */
     private static void engines(ServerLevel l, BlockPos a) {
         var go = new net.minecraft.world.entity.player.Input(true, false, false, false, false, false, false);
@@ -554,6 +730,40 @@ public final class ScienceTest {
     }
 
     /** Launch test: winds up the hoist from the picture below. */
+    public static void clever(net.minecraft.server.level.ServerPlayer p) {
+        var l = p.level();
+        var at = new BlockPos(56, 260, 16);
+        for (int x = -7; x < 14; x++) for (int z = -5; z < 10; z++) { put(l, at.offset(x, -1, z), Blocks.SMOOTH_STONE); for (int y = 0; y < 6; y++) put(l, at.offset(x, y, z), Blocks.AIR); }
+        put(l, at, Science.BATTERY.get()); Works.of(l).pack(at, Packs.FULL);
+        for (int x = 1; x < 4; x++) l.setBlock(at.offset(x, 0, 0), Block.updateFromNeighbourShapes(Science.CABLE.get().defaultBlockState(), l, at.offset(x, 0, 0)), 3);
+        put(l, at.offset(4, -1, 0), Blocks.REDSTONE_BLOCK);
+        var brain = at.offset(4, 0, 0);
+        l.setBlock(brain, Science.COMPUTER.get().defaultBlockState().setValue(Computer.FACING, Direction.SOUTH).setValue(Computer.POWERED, true), 3);
+        put(l, at.offset(5, 0, 0), Blocks.IRON_BLOCK);
+        Works.of(l).program(brain, new Works.Program("spell_ray_of_frost", p.getStringUUID()));
+        ManaField.of(l).set(at.offset(5, 0, 0), 18, l.getGameTime());
+        var husk = net.minecraft.world.entity.EntityTypes.HUSK.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        husk.setNoAi(true); husk.setPos(at.getX() + 6.5, at.getY(), at.getZ() + 4.5); husk.addTag("smoke_age4");
+        l.addFreshEntity(husk);
+        for (int i = 0; i < 2; i++) {
+            var g = Science.WORKER.get().create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            g.setPos(at.getX() - 1 - i * 3.4, at.getY(), at.getZ() + 2); g.setYRot(-20); g.yBodyRot = -20; g.setYHeadRot(-20); g.energy = i == 0 ? Packs.FULL : 0; g.addTag("smoke_age4");
+            l.addFreshEntity(g);
+        }
+        var stand = net.minecraft.world.entity.EntityTypes.ARMOR_STAND.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        stand.setPos(at.getX() + 1.5, at.getY(), at.getZ() + 2.5);
+        for (int i = 0; i < 4; i++) stand.setItemSlot(Suit.SLOTS[i], new ItemStack(Science.EXO.get(i).get()));
+        stand.addTag("smoke_age4");
+        l.addFreshEntity(stand);
+        for (int i = 0; i < 4; i++) p.setItemSlot(Suit.SLOTS[i], new ItemStack(Science.EXO.get(i).get()));
+        p.getInventory().setItem(9, Packs.joules(new ItemStack(Science.BATTERY_ITEM.get()), Packs.FULL));
+        p.getInventory().setItem(0, new ItemStack(Science.COILGUN.get()));
+        p.getInventory().setItem(1, new ItemStack(Science.WORKER_ITEM.get()));
+        p.getInventory().setItem(2, new ItemStack(Science.BREAKER.get()));
+        p.getInventory().setItem(3, new ItemStack(Science.DRILL.get()));
+    }
+    /** What the launch test's player got out of a real jump and a real second press of the key. */
+    public static String jumped(double top) { return top > 263 ? "OK: up at " + Machines.one(top) : "FAILED: only at " + top; }
     public static void power(net.minecraft.server.level.ServerPlayer p) { Works.of(p.level()).charge(new BlockPos(41, 265, -12), 8000); }
 
     /** Launch-test picture: a desk, two charged cores joined by copper, and a magnet on each side. */

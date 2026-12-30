@@ -25,6 +25,9 @@ public final class SmokeClient {
 
     private static net.minecraft.world.phys.Vec3 home; private static float homeYaw;
 
+    /** The jet test: ticks left of two presses of the jump key, and how high the player got. */
+    private static int jump; private static double top;
+
     /** Runs a command as the test player with operator rights, through the integrated server's console. */
     static void op(Minecraft mc, String command) {
         var server = mc.getSingleplayerServer();
@@ -75,6 +78,7 @@ public final class SmokeClient {
             keyName("key.eternia.character")); }
         // Half a second into the skills page step, once it has been drawn: open a mastered skill's details for the screenshot.
         if (step == 15 && ticks % 50 == 10) click(mc, eternia.codex.Codex.contentX() + 60, eternia.codex.Codex.contentY() + 110);
+        if (jump > 0) { mc.options.keyJump.setDown(jump > 46 || jump < 40 && jump > 36); jump--; top = Math.max(top, mc.player.getY()); }
         if (++ticks < 700 || ticks % 50 != 0) return;
         int cw = eternia.codex.Codex.contentW(GW), ch = eternia.codex.Codex.contentH(GH);
         int cx = eternia.codex.Codex.contentX(), cy = eternia.codex.Codex.contentY();
@@ -388,18 +392,31 @@ public final class SmokeClient {
                 mc.options.keyUp.setDown(false); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
                 op(mc, "gamemode creative"); op(mc, "ride @s dismount"); op(mc, "tp @s 40.5 260 0.5 180 14");
             }
-            // The playtest menu, opened with its key; then a search, and a button pressed with a real click.
+            // Age 4: batteries, a Rune Computer, golems and the Exo-Suit.
             case 176 -> {
+                op(mc, "tp @s 58.5 260.4 24.5 180 12");
+                var server = mc.getSingleplayerServer();
+                server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::clever));
+            }
+            case 177 -> op(mc, "tp @s 58.5 260 23 180 10");
+            case 178 -> log(mc, "87d-age-4");
+            // The jet, with the real jump key: once from the ground, once more in the air.
+            case 179 -> { op(mc, "gamemode survival"); op(mc, "tp @s 58.5 260 22 180 0"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); }
+            case 180 -> { jump = 50; top = 0; }
+            case 181 -> { LOG.info("Eternia smoke: jet {}", eternia.science.ScienceTest.jumped(top)); log(mc, "87e-exo-suit"); }
+            case 182 -> { mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); op(mc, "clear @s"); op(mc, "gamemode creative"); op(mc, "kill @e[tag=smoke_age4]"); op(mc, "tp @s 40.5 260 0.5 180 14"); }
+            // The playtest menu, opened with its key; then a search, and a button pressed with a real click.
+            case 183 -> {
                 mc.gui.setScreen(null); op(mc, "gamemode creative"); op(mc, "playtest on");
                 var server = mc.getSingleplayerServer(); var me = new net.minecraft.server.players.NameAndId(mc.player.getGameProfile());
                 server.execute(() -> server.getPlayerList().op(me));
             }
-            case 177 -> key(mc, InputConstants.KEY_U);
-            case 178 -> { LOG.info("Eternia smoke: playtest menu {}", eternia.playtest.TestClient.show(0, "") >= 8 ? "OK" : "FAILED"); log(mc, "88-playtest-reset"); }
-            case 179 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "89-playtest-abilities"); }
-            case 180 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "90-playtest-pressed"); }
-            case 181 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "91-playtest-done"); }
-            case 182 -> LOG.info("Eternia UI step done");
+            case 184 -> key(mc, InputConstants.KEY_U);
+            case 185 -> { LOG.info("Eternia smoke: playtest menu {}", eternia.playtest.TestClient.show(0, "") >= 8 ? "OK" : "FAILED"); log(mc, "88-playtest-reset"); }
+            case 186 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "89-playtest-abilities"); }
+            case 187 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "90-playtest-pressed"); }
+            case 188 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "91-playtest-done"); }
+            case 189 -> LOG.info("Eternia UI step done");
             default -> {}
         }
     }

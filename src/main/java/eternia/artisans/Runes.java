@@ -125,6 +125,7 @@ final class Runes {
         if(e.getHand()!=InteractionHand.MAIN_HAND||(!stack.is(BOOKLET.get())&&!stack.is(SCROLL.get())))return;
         e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
         if(!(e.getEntity() instanceof ServerPlayer p)||p.isSpectator()||!p.isAlive())return;
+        if(eternia.science.Jammer.jams(p)){p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.WHY));return;}
         var data=tag(stack);int pages=data.getIntOr("pages",0),i=data.getIntOr("active",0);
         if(i<0||i>=Formula.values().length||(pages&(1<<i))==0)return;
         var f=Formula.values()[i];

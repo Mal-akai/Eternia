@@ -5,6 +5,18 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Science Age 4: batteries, golems and the Exo-Suit — 30 Dec 2026
+
+Author: Claude. Six more technologies, 24 of 48 now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).
+
+- **Mana Battery:** charge it on a cable, **mine it and carry it**. It runs everything below. **Power Drill:** faster than Netherite.
+- **Exo-Suit:** **40% stronger, 30% faster**, high jumps, and a **jet: jump again in the air**. Made for players without powers. Heavy when the battery is empty.
+- **Coilgun:** hold to charge, let go to fire. Up to **24 damage through 3 enemies**.
+- **Spell Breaker:** keep the beam on someone and **they can't cast with Mana**.
+- **Rune Golem and Order Tablet:** farms, guards, carries, or **copies a building** from a chest of materials.
+- **Rune Computer:** give it a **spell scroll**, charged iron and power, and **it casts the spell at your enemies**.
+- Shots that hit a wall can be **picked up again**.
+
 # Science Age 3: electricity, engines and arc weapons — 30 Dec 2026
 
 Author: Claude. Six more technologies, 18 of 48 now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).

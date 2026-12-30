@@ -155,6 +155,7 @@ public final class Enchanting {
         if(!free&&!saved)inks.shrink(1);
         p.awardStat(Stats.ENCHANT_ITEM);
         eternia.guide.Guide.mark(p,"enchant");
+        eternia.science.Research.traced(p,key);
         CriteriaTriggers.ENCHANTED_ITEM.trigger(p,out,level);
         tell(p,row.name.getString()+" written"+(saved&&!free?" • your craft saved the ink":""));
         return out;
