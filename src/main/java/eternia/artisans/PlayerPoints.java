@@ -142,6 +142,17 @@ public final class PlayerPoints {
     // ---- Soul tree ledger (Noxys, 20 Dec 2026): soul points come from maximum-Tao milestones after the seal lifts. ----
 
     public static boolean sealed(ServerPlayer p) { return Tao.sealed(d(p)); }
+    /** Whether this soul gave up its points for good. */
+    public static boolean ascended(ServerPlayer p) { return Tao.ascended(d(p)); }
+    /** Every trained rank, spent or not, {@link eternia.power.Scaling#MOST_RANKS} at most. */
+    public static int trained(ServerPlayer p) { return Cultivation.ranks(d(p)); }
+    /** All ranks and points become maximum Tao and the seal is gone. No way back. Returns the new maximum. */
+    public static int ascend(ServerPlayer p) {
+        int tao = Cultivation.ascend(d(p));
+        dirty(p); body(p); fill(p); eternia.progress.Progress.sync(p);
+        return tao;
+    }
+
     /** Launch-test hook: spend one Physical Point on a body stat through the real investment rules. */
     public static String testInvest(ServerPlayer p, int stat) {
         var d = d(p); int before = d.getIntOr("body", 0);

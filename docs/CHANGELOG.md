@@ -78,6 +78,16 @@ Author: Claude. Requested by GOD/Noxys. Numbers are Claude's drafts. Everything 
 - **Very high health shows as one row of hearts and a number.**
 - **Fixed:** Shatterpoint goes through armour, shields from skills hold, and the Soul Tree's Mana and Stamina perks fill your real pools.
 
+# Ascension: outgrow Systemus — 30 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys. The way to earn it and its numbers are Claude's drafts. Everything about it: [ASCENSION.md](ASCENSION.md).
+
+- **New page: Codex > Soul > Ascension.** Train **60 ranks** and do **any 3 of 10 great deeds**, then let go of Systemus.
+- **You lose every rank and point, for good.** Each rank becomes **20 maximum Tao**, and the **Soul Tree** and your **Word** open. Before this only an operator could lift the seal.
+- **Afterwards everything grows with your Tao.** Fighting, mining and casting feed your soul instead of earning points.
+- **A free soul holds much more Mana and Stamina:** 5,060 at 10,000 Tao instead of 1,060.
+- A last step in the guide, and two buttons in the playtest menu.
+
 # Science: Ages 1 and 2 are complete — 29 Dec 2026
 
 Author: Claude. All 12 technologies of the first two ages can be learned now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).

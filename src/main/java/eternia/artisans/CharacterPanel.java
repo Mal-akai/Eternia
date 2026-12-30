@@ -27,6 +27,7 @@ public final class CharacterPanel {
     public static int mana() { return RuneScreen.mana; }
     public static int manaMax() { return RuneScreen.manaMax; }
     public static boolean monarch() { return (RuneScreen.flags & 1) != 0; }
+    public static boolean ascended() { return (RuneScreen.flags & 8) != 0; }
     public static int freeRanks() { return RuneScreen.freeRanks; }
     /** Launch test: the open enchanting table's line for this enchantment and the points of its pattern, on screen. */
     public static double[][] enchantingPath(String key) {

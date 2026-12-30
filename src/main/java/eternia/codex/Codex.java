@@ -221,5 +221,6 @@ public final class Codex extends Screen implements CharacterPanel.Host {
 
     /** For the launch test. */
     public int section() { return section; }
+    public int[] soulButtonForTest() { return ((SoulPanel) panels[SOUL]).buttonForTest(); }
     public String openPanel() { return String.valueOf(panels[section]); }
 }

@@ -53,6 +53,7 @@ public final class Progress {
         eternia.mythic.Mythic.register();
         Builds.register();
         Might.register();
+        Ascension.register(bus);
         Passive.register();
         eternia.power.KeptHealth.register();
         eternia.unique.Uniques.register();
@@ -169,6 +170,7 @@ public final class Progress {
             case ProgressAction.WORD_NEXT -> eternia.word.Words.next(p);
             case ProgressAction.PRESET -> choosePreset(p, a.slot());
             case ProgressAction.EVOLVE -> Packages.evolve(p);
+            case ProgressAction.ASCEND -> Ascension.ascend(p);
             default -> {}
         }
         sync(p);
@@ -186,7 +188,7 @@ public final class Progress {
         if (node == null) return;
         var owned = PlayerPoints.soulNodes(p);
         if (owned.contains(id)) return;
-        if (PlayerPoints.sealed(p)) { refuse(p, Component.literal("Your soul is sealed by Systemus")); return; }
+        if (PlayerPoints.sealed(p)) { refuse(p, Component.literal("Your soul is sealed by Systemus. See Soul > Ascension")); return; }
         if (!TreeData.available(node, owned)) { refuse(p, Component.literal("Learn the connected perks first")); return; }
         if (PlayerPoints.soulPeak(p) < node.minTao()) { refuse(p, Component.literal("Your soul must hold " + node.minTao() + " Tao first")); return; }
         if (!PlayerPoints.buySoul(p, id, node.cost())) { refuse(p, Component.literal("Not enough soul points (" + node.cost() + " needed)")); return; }

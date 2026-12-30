@@ -23,6 +23,10 @@ final class Tao {
     }
     /** Lifts the seal (stand-in for ascension until it is designed). The soul grows from its sealed maximum. */
     static boolean unseal(CompoundTag d){if(!sealed(d))return false;d.putBoolean("sealed",false);return true;}
+    /** Whether this soul gave its points to Systemus for good (see {@link PlayerPoints#ascend}). */
+    static boolean ascended(CompoundTag d){return d.getBooleanOr("ascended",false);}
+    /** Something done instead of absorbed that makes the soul grow, in the same measure as absorbed Tao. */
+    static void exercise(CompoundTag d,int energy){d.putInt("assimilation",Math.min(CAP*20,d.getIntOr("assimilation",0)+Math.max(0,energy)));}
     // Stored balance deliberately may exceed capacity. Recovery is credited by explicit sources.
     static int current(CompoundTag d){return Math.clamp(d.getIntOr("taoLeft",0),0,STORE);}
     static int restore(CompoundTag d,int amount,boolean overflow){

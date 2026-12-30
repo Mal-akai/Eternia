@@ -48,6 +48,10 @@ final class CharacterScreen extends Screen {
     @Override public boolean isPauseScreen(){return false;}
     int max(){return RuneScreen.max>0?RuneScreen.max:cap;}
     boolean monarch(){return (RuneScreen.flags&1)!=0;}
+    /** A free soul has no points: the page shows what its Tao gives in place of ranks. */
+    boolean free(){return CharacterPanel.ascended();}
+    private static String ranks(double r){return String.format(java.util.Locale.ROOT,"%.1f",r);}
+    private double carried(int most){return most*eternia.power.Scaling.share(max());}
     int points(){return RuneScreen.freeRanks-(Body.used(body)-Body.used(baseBody))-(Soul.rank(skills,0)-Soul.rank(baseSkills,0))-(monarch()?0:Soul.rank(skills,1)-Soul.rank(baseSkills,1));}
     int workerBudget(){return RuneScreen.workers-Cultivation.CIRCUIT_COST*(Circuits.used(circuits)-Circuits.used(baseCircuits))-Cultivation.SKILL_COST*(Cultivation.magicalSkills(skills)-Cultivation.magicalSkills(baseSkills));}
     boolean dirty(){return body!=baseBody||skills!=baseSkills||circuits!=baseCircuits;}
@@ -74,7 +78,7 @@ final class CharacterScreen extends Screen {
         g.fill(0,0,W,H,0xffbb986c);g.fill(1,1,W-1,H-1,0xff1c1611);
         label(g,"E T E R N I A",10,9,GOLD);
         label(g,"TAO "+(RuneScreen.max>0?RuneScreen.tao:initialTao)+"/"+max(),109,9,CREAM);
-        String free="Ranks: "+points()+" body"+(monarch()?", "+workerBudget()/Cultivation.CIRCUIT_COST+" magika":" • Native");label(g,free,W-10-font.width(free),9,SKY);
+        String free=free()?"Ascended":"Ranks: "+points()+" body"+(monarch()?", "+workerBudget()/Cultivation.CIRCUIT_COST+" magika":" • Native");label(g,free,W-10-font.width(free),9,SKY);
         for(int j=0;j<SHOWN.length;j++)button(g,10+j*84,24,83,18,TABS[SHOWN[j]],true,tab==SHOWN[j],mx,my);
         if(tab==0)anatomy(g,mx,my);else if(tab==1)tree(g,mx,my);else if(tab==2)resist(g,mx,my);else stats(g);
         g.fill(10,204,348,205,EDGE);
@@ -82,17 +86,19 @@ final class CharacterScreen extends Screen {
             label(g,"Learned resistance is capped at 50%.",10,212,MUTED);
             button(g,286,209,62,16,"Refresh",true,false,mx,my);
         } else{
-            String tip=dirty()?"Permanent on Apply":(circuitView?workerBudget()<Cultivation.CIRCUIT_COST:points()<=0)?circuitView?monarch()?"Cast to earn circuit ranks":"Native souls build no circuits":"Fight and mine to earn ranks":"Select a body part or skill.";
+            String tip=free()?"No more points. Your Tao is your strength.":dirty()?"Permanent on Apply":(circuitView?workerBudget()<Cultivation.CIRCUIT_COST:points()<=0)?circuitView?monarch()?"Cast to earn circuit ranks":"Native souls build no circuits":"Fight and mine to earn ranks":"Select a body part or skill.";
             label(g,tip,10,212,dirty()?GOLD:MUTED);
-            button(g,185,209,77,16,"Clear draft",dirty(),false,mx,my);
-            button(g,267,209,81,16,"Apply",dirty(),false,mx,my);
+            if(!free()){
+                button(g,185,209,77,16,"Clear draft",dirty(),false,mx,my);
+                button(g,267,209,81,16,"Apply",dirty(),false,mx,my);
+            }
         }
         p.popMatrix();
     }
     void anatomy(GuiGraphicsExtractor g,int mx,int my){
         g.fill(10,47,147,202,PANEL);g.fill(152,47,348,202,PANEL);
         AnatomyArt.draw(g,part,circuitView,circuits,monarch(),mx,my);
-        String total=circuitView?(monarch()?5*Circuits.used(circuits)+" / 200 circuits":"No Monarch"):"Select a body part";
+        String total=free()?"Carried by your soul":circuitView?(monarch()?5*Circuits.used(circuits)+" / 200 circuits":"No Monarch"):"Select a body part";
         center(g,total,78,193,circuitView?SKY:GOLD);
         button(g,158,53,89,17,"Physical",true,!circuitView,mx,my);
         button(g,251,53,89,17,"Circuits",true,circuitView,mx,my);
@@ -100,6 +106,14 @@ final class CharacterScreen extends Screen {
         if(circuitView){
             label(g,Circuits.PARTS[part]+" • "+Circuits.NAMES[part],158,78,SKY);
             label(g,Circuits.DOMAIN[part]+" pathway",158,90,MUTED);
+            if(free()){
+                double has=part==1?0:carried(6);
+                bar(g,158,104,182,5,(int)(has*100),600,SKY);
+                label(g,part==1?"Your Mana grows with your Tao":"Like "+ranks(has)+" of 6 ranks",158,118,CREAM);
+                label(g,part==1?RuneScreen.manaMax+" maximum Mana":Circuits.EFFECT[part],158,138,MUTED);
+                grow(g,160);
+                return;
+            }
             int cr=Circuits.rank(circuits,part),max=Circuits.cap(part);
             bar(g,158,104,182,5,cr,max,SKY);
             for(int j=1;j<max;j++){
@@ -117,20 +131,30 @@ final class CharacterScreen extends Screen {
             }
         }else{
             label(g,Circuits.PARTS[part],158,78,GOLD);
-            String sturdy="Each rank: +2.5% health";
+            String sturdy=free()?"Soul: +"+Math.round(eternia.power.Scaling.health(max())*100)+"% health":"Each rank: +2.5% health";
             label(g,sturdy,340-font.width(sturdy),78,0xff9fe3a8);
+            if(free())grow(g,96);
+            else{
             progress(g,92,points(),RuneScreen.bodyPoints%Cultivation.RANK_COST,Cultivation.RANK_COST,GOLD);
             earn(g,"Fight and mine",RuneScreen.bodyGain,117);
+            }
             int[] attrs=Circuits.PHYSICAL[part];
             for(int k=0;k<attrs.length;k++){
                 int a=attrs[k],y=136+30*k,r=Body.rank(body,a);
                 label(g,Body.NAMES[a],158,y,CREAM);
                 label(g,physicalStep(a),158,y+17,MUTED);
+                if(free()){String has=ranks(carried(10))+" / 10";label(g,has,340-font.width(has),y,GOLD);continue;}
                 button(g,283,y+1,17,15,"−",r>Body.rank(baseBody,a),false,mx,my);
                 center(g,""+r,309,y+5,GOLD);
                 button(g,322,y+1,17,15,"+",r<10&&points()>0,false,mx,my);
             }
         }
+    }
+    /** How a free soul gets stronger. */
+    void grow(GuiGraphicsExtractor g,int y){
+        g.text(font,bold("It all grows with your Tao"),158,y,GOLD,false);
+        bar(g,158,y+12,182,5,max(),eternia.power.Scaling.FULL,SKY);
+        label(g,"Slay, fight, mine and cast",158,y+20,MUTED);
     }
     /** Ranks ready to spend, and how far the next one is. */
     void progress(GuiGraphicsExtractor g,int y,int ready,int have,int cost,int color){
@@ -224,6 +248,7 @@ final class CharacterScreen extends Screen {
             for(int i=0;i<xp.length;i++)if(box(x,y,10+(i/7)*173,48+(i%7)*21,166,19)){resIndex=i;return true;}
         }
         if(tab==0){
+            if(free()&&x>=280&&y>=110)return true;   // no ranks to buy
             if(box(x,y,158,53,89,17)){circuitView=false;return true;}
             if(box(x,y,251,53,89,17)){circuitView=true;return true;}
             AnatomyArt.Hit hit=AnatomyArt.hit(x,y,circuitView);

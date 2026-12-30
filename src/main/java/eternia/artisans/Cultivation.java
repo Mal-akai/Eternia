@@ -94,6 +94,7 @@ final class Cultivation {
     static boolean invest(CompoundTag d,int body,int skills,int circuits){
         int oldBody=d.getIntOr("body",0),oldSkills=d.getIntOr("allocation",0),oldCircuits=d.getIntOr("circuits",0);
         boolean mon=monarch(d);
+        if(Tao.ascended(d))return false;
         if(!ranksValid(body)||!skillsValid(skills)||!Circuits.valid(circuits)||
             !increasing(oldBody,body,8,4)||!increasing(oldSkills,skills,3,2)||!increasing(oldCircuits,circuits,6,4))return false;
         if(!mon&&(circuits!=0||Soul.rank(skills,2)!=0))return false;
@@ -118,7 +119,7 @@ final class Cultivation {
     }
     static boolean convert(CompoundTag d,int amount){
         int max=Tao.max(d),left=Tao.current(d);
-        if(!monarch(d)||amount<=0||amount>=max||amount>left||amount>(POINT_CAP-workers(d))/RATE)return false;
+        if(!monarch(d)||Tao.ascended(d)||amount<=0||amount>=max||amount>left||amount>(POINT_CAP-workers(d))/RATE)return false;
         int previous=mana(d);
         d.putInt("tao",max-amount);d.putInt("taoLeft",left-amount);
         d.putInt("workers",workers(d)+amount*RATE);
@@ -126,9 +127,22 @@ final class Cultivation {
         return true;
     }
     static boolean fuse(CompoundTag d,int amount){
-        if(!monarch(d)||amount<=0||amount>workers(d)||amount>POINT_CAP-fused(d))return false;
+        if(!monarch(d)||Tao.ascended(d)||amount<=0||amount>workers(d)||amount>POINT_CAP-fused(d))return false;
         d.putInt("workers",workers(d)-amount);d.putInt("fusedPP",fused(d)+amount);
         d.putInt("manaBalance",mana(d));return true;
+    }
+    /** Every rank this soul has trained, spent or not: what Systemus weighs, and what ascending boils down into Tao. */
+    static int ranks(CompoundTag d){
+        return Math.min(eternia.power.Scaling.MOST_RANKS,Body.used(d.getIntOr("body",0))+Circuits.used(d.getIntOr("circuits",0))+Soul.used(d.getIntOr("allocation",0))
+            +freeRanks(d)+workers(d)/CIRCUIT_COST);
+    }
+    /** The reset: every rank and point becomes maximum Tao, and Systemus' seal is gone for good. Returns the new maximum. */
+    static int ascend(CompoundTag d){
+        int tao=Math.min(Tao.CAP,eternia.power.Scaling.ascended(ranks(d))+(Tao.sealed(d)?0:Tao.capacity(d.getIntOr("tao",0))));
+        for(String k:new String[]{"body","naturalBody","naturalStride","naturalPP","fusedPP","workers","circuits","allocation","nativeExpression","grantedRanks",
+            "treeNodes","treeNatural","treeFused","assimilation","assimilateAge","overAge"})d.remove(k);
+        d.putBoolean("sealed",false);d.putBoolean("ascended",true);d.putInt("tao",tao);d.putInt("taoLeft",tao);
+        return tao;
     }
     static boolean payMana(CompoundTag d,int amount){
         if(amount<0||mana(d)<amount)return false;
@@ -167,6 +181,7 @@ final class Cultivation {
         d.putLong("lastExertion", Meditation.clock(p));
         if (PlayerPoints.systemus(p) && !Tao.sealed(d) && natural(d) < POINT_CAP) {
             int seconds = d.getIntOr("sprintSeconds",0) + 1;
+            if (seconds >= 300 && Tao.ascended(d)) { Tao.exercise(d, eternia.power.Scaling.POINT_ENERGY); seconds = 0; }
             if (seconds >= 300) {
                 int before = freeRanks(d);
                 d.putInt("naturalPP",natural(d)+1);
@@ -220,6 +235,7 @@ final class Cultivation {
     }
     static int temper(ServerPlayer p){
         var d=Meditation.journal(p);long now=Meditation.clock(p);
+        if(Tao.ascended(d)){Artisans.tell(p,"Your soul carries your body now. It grows with your Tao.");return 0;}
         if(!Energy.survival(p)||monarch(d)||Tao.max(d)<300||Tao.current(d)<10||now<d.getLongOr("temperReady",0L)){
             Artisans.tell(p,"Native body tempering requires 300 maximum Tao, 10 current Tao and a 30-second recovery.");return 0;
         }

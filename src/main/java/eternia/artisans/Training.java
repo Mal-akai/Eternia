@@ -47,7 +47,8 @@ final class Training {
     static int practise(CompoundTag d, Kind kind, long now) {
         if (now < d.getLongOr(kind.next, 0L) || kind == Kind.MAGIKA && !Cultivation.monarch(d)) return 0;
         int gain = kind.gain(d) * (struggling(d, now) ? STRONG_BONUS : 1);
-        kind.add(d, gain);
+        if (Tao.ascended(d)) Tao.exercise(d, gain * eternia.power.Scaling.POINT_ENERGY);   // no more points: the same training feeds the soul
+        else kind.add(d, gain);
         d.putLong(kind.next, now + PAUSE);
         return gain;
     }
@@ -57,7 +58,12 @@ final class Training {
         if (!Energy.survival(p)) return;
         var d = Meditation.journal(p);
         int before = kind.free(d), gained = practise(d, kind, Meditation.clock(p));
-        if (gained > 0) tell(p, d, kind, before, gained);
+        if (gained > 0 && Tao.ascended(d)) {
+            if (!d.getBooleanOr("taughtSoul", false)) {
+                d.putBoolean("taughtSoul", true);
+                p.sendSystemMessage(Emphasis.CHAT.of("**Fighting, mining and casting** now make your soul {+hold more Tao}. More Tao makes {+everything about you} stronger."));
+            }
+        } else if (gained > 0) tell(p, d, kind, before, gained);
         else if (kind == Kind.MAGIKA && !Cultivation.monarch(d) && PlayerPoints.systemus(p) && !d.getBooleanOr(kind.taught, false)) {
             d.putBoolean(kind.taught, true);
             p.sendSystemMessage(Emphasis.CHAT.of("Your soul has {-no Monarch}, so casting earns {-no Magika Points}. Your body still trains."));
@@ -122,6 +128,11 @@ final class Training {
             d.remove("nextChannel");
             PlayerPoints.payMana(p, 5);
             if (Cultivation.workers(d) != workers + 6) failed.add("a strong foe doubles it");
+            // After ascending, the same training feeds the soul: 20 energy make 1 maximum Tao.
+            d.putBoolean("ascended", true); d.remove("nextChannel"); d.remove("struggleUntil"); d.remove("assimilation");
+            PlayerPoints.payMana(p, 5);
+            if (Cultivation.workers(d) != workers + 6 || d.getIntOr("assimilation", 0) != 2 * eternia.power.Scaling.POINT_ENERGY) failed.add("a Mana skill feeds a free soul");
+            d.remove("ascended"); d.remove("assimilation");
             // Ranks a player is born with are free: the first one they earn costs 50 points like every other.
             var old = new CompoundTag();
             old.putInt("cultivationVersion", 1); old.putString("background", "warrior");

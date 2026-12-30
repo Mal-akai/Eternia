@@ -90,6 +90,7 @@ public final class Guide {
         CHECKS.put("harder", p -> clears(p, 1) > 0);
         CHECKS.put("nether", p -> p.level().dimension() == net.minecraft.world.level.Level.NETHER);
         CHECKS.put("end", p -> p.level().dimension() == net.minecraft.world.level.Level.END);
+        CHECKS.put("ascend", PlayerPoints::ascended);
         CHECKS.put("labyrinth", p -> clears(p, DungeonRarity.LEGENDARY.ordinal()) > 0);
     }
 
