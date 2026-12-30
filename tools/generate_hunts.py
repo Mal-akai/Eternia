@@ -131,7 +131,7 @@ def worn(base, trim, fur, seed):
     return one, two
 
 SETS = {"hunter": ("Hunter's", {"helmet": "Hood", "chestplate": "Vest", "leggings": "Leggings", "boots": "Boots"}, (133, 96, 58), (150, 190, 214), True),
-        "bulette": ("Landshark", {"helmet": "Helm", "chestplate": "Cuirass", "leggings": "Greaves", "boots": "Sabatons"}, (124, 137, 150), (226, 150, 62), False)}
+        "slateback": ("Slateback", {"helmet": "Helm", "chestplate": "Cuirass", "leggings": "Greaves", "boots": "Sabatons"}, (83, 111, 116), (196, 180, 107), False)}
 for n, (sid, (title, slots, base, trim, fur)) in enumerate(SETS.items()):
     for slot, noun in slots.items(): item(f"{sid}_{slot}", armour_icon(slot, base, trim), f"{title} {noun}")
     for layer, im in zip(("humanoid", "humanoid_leggings"), worn(base, trim, fur, 40 + n)):
@@ -139,7 +139,7 @@ for n, (sid, (title, slots, base, trim, fur)) in enumerate(SETS.items()):
     write(A / f"equipment/{sid}.json", {"layers": {k: [{"texture": f"eternia:{sid}"}] for k in ("humanoid", "humanoid_leggings")}})
 item("magisteel_sword", sword((132, 176, 214), (92, 104, 128), (122, 78, 42)), "Mythril Sword", "handheld")
 item("orichalcum_sword", sword((236, 160, 74), (150, 84, 40), (74, 50, 66)), "Star Metal Sword", "handheld")
-item("troll_draught", art("vial", (214, 74, 84), (138, 26, 44), 90), "Troll's-Blood Draught")
+item("resin_draught", art("vial", (214, 74, 84), (138, 26, 44), 90), "Resin Draught")
 item("stoneward_tonic", art("vial", (176, 186, 160), (92, 106, 84), 91), "Stoneward Tonic")
 
 # ---- bounty board block ---------------------------------------------------------------------------------------------
@@ -173,20 +173,20 @@ def extend(path, values):
     write(f, old, 1 if f.exists() and '\n "' in f.read_text() else 2)   # keep each file's own indent
 tag("eternia/tags/item/motes", by_art("mote"))
 tag("eternia/tags/item/hides", by_art("hide"))
-tag("eternia/tags/item/quenching", e("troll_blood", "ooze_jelly"))
-tag("eternia/tags/item/apex_parts", e("chimera_horn", "hydra_fang", "behir_scale", "purple_worm_tooth", "roc_plume"))
-tag("eternia/tags/item/repairs/hunter", ["#eternia:hides"]); tag("eternia/tags/item/repairs/bulette", e("bulette_plate"))
+tag("eternia/tags/item/quenching", e("warden_resin", "cave_glaze"))
+tag("eternia/tags/item/apex_parts", e("pyre_antler_horn", "delta_maw_fang", "lattice_shard", "dune_crown_tusk", "sky_mantle_plume"))
+tag("eternia/tags/item/repairs/hunter", ["#eternia:hides"]); tag("eternia/tags/item/repairs/slateback", e("slateback_plate"))
 tag("eternia/tags/item/repairs/magisteel", e("magisteel_ingot")); tag("eternia/tags/item/repairs/orichalcum", e("orichalcum_ingot"))
 for slot, t in (("helmet", "head_armor"), ("chestplate", "chest_armor"), ("leggings", "leg_armor"), ("boots", "foot_armor")): extend(f"minecraft/tags/item/{t}", e(*(f"{s}_{slot}" for s in SETS)))
 extend("minecraft/tags/item/swords", e("magisteel_sword", "orichalcum_sword"))
 extend("minecraft/tags/block/mineable/axe", e("bounty_board"))
-ARMOUR = [f"{s}_{slot}" for s in SETS for slot in ("helmet", "chestplate", "leggings", "boots")]; SWORDS = ["magisteel_sword", "orichalcum_sword"]; DRINKS = ["troll_draught", "stoneward_tonic"]
+ARMOUR = [f"{s}_{slot}" for s in SETS for slot in ("helmet", "chestplate", "leggings", "boots")]; SWORDS = ["magisteel_sword", "orichalcum_sword"]; DRINKS = ["resin_draught", "stoneward_tonic"]
 extend("eternia/tags/item/essence/kind/material", e(*(p["id"] for p in PARTS)))
 for p in PARTS:
     extend(f"eternia/tags/item/essence/affinity/{p['affinity']}", e(p["id"])); extend(f"eternia/tags/item/essence/rarity/{p['rarity']}", e(p["id"]))
 extend("eternia/tags/item/essence/kind/equipment", e(*ARMOUR, *SWORDS)); extend("eternia/tags/item/essence/kind/armor", e(*ARMOUR)); extend("eternia/tags/item/essence/kind/weapon", e(*SWORDS)); extend("eternia/tags/item/essence/kind/consumable", e(*DRINKS))
 extend("eternia/tags/item/essence/affinity/neutral", e(*ARMOUR, *SWORDS, *DRINKS))
-for r, names in (("uncommon", [a for a in ARMOUR if a.startswith("hunter")] + ["magisteel_sword"] + DRINKS), ("rare", [a for a in ARMOUR if a.startswith("bulette")] + ["orichalcum_sword"])): extend(f"eternia/tags/item/essence/rarity/{r}", e(*names))
+for r, names in (("uncommon", [a for a in ARMOUR if a.startswith("hunter")] + ["magisteel_sword"] + DRINKS), ("rare", [a for a in ARMOUR if a.startswith("slateback")] + ["orichalcum_sword"])): extend(f"eternia/tags/item/essence/rarity/{r}", e(*names))
 
 # ---- recipes --------------------------------------------------------------------------------------------------------
 def unlock(name, on):
@@ -197,20 +197,20 @@ def shaped(name, on, result, pattern, count=1, **key):
 def shapeless(name, on, result, *ingredients):
     write(D / f"recipe/hunting/{name}.json", {"type": "minecraft:crafting_shapeless", "ingredients": list(ingredients), "result": {"id": result, "count": 1}}); unlock(name, on)
 MAGI, PURE, ORI, ADA = e("magisteel_ingot", "pure_magisteel_ingot", "orichalcum_ingot", "adamantite_ingot")
-OWL, HIDE, SILK, FEATHER, PLATE, CHITIN, LEATHER = "eternia:owlbear_hide", "#eternia:hides", "eternia:phase_silk", "eternia:griffon_feather", "eternia:bulette_plate", "eternia:ankheg_chitin", "minecraft:leather"
+OWL, HIDE, SILK, FEATHER, PLATE, CHITIN, LEATHER = "eternia:barkmaul_hide", "#eternia:hides", "eternia:gloam_thread", "eternia:sail_feather", "eternia:slateback_plate", "eternia:ploughback_chitin", "minecraft:leather"
 shaped("hunter_helmet", HIDE, "eternia:hunter_helmet", ["HMH", "L L"], H=HIDE, M=MAGI, L=LEATHER)
 shaped("hunter_chestplate", OWL, "eternia:hunter_chestplate", ["H H", "OMO", "LHL"], H=HIDE, O=OWL, M=MAGI, L=LEATHER)
 shaped("hunter_leggings", SILK, "eternia:hunter_leggings", ["HMH", "S S", "L L"], H=HIDE, M=MAGI, S=SILK, L=LEATHER)
 shaped("hunter_boots", FEATHER, "eternia:hunter_boots", ["FMF", "H H"], H=HIDE, M=MAGI, F=FEATHER)
-shaped("bulette_helmet", PLATE, "eternia:bulette_helmet", ["COC", "P P"], C=CHITIN, O=ORI, P=PLATE)
-shaped("bulette_chestplate", PLATE, "eternia:bulette_chestplate", ["P P", "POP", "COC"], C=CHITIN, O=ORI, P=PLATE)
-shaped("bulette_leggings", PLATE, "eternia:bulette_leggings", ["POP", "C C", "P P"], C=CHITIN, O=ORI, P=PLATE)
-shaped("bulette_boots", PLATE, "eternia:bulette_boots", ["C C", "POP"], C=CHITIN, O=ORI, P=PLATE)
+shaped("slateback_helmet", PLATE, "eternia:slateback_helmet", ["COC", "P P"], C=CHITIN, O=ORI, P=PLATE)
+shaped("slateback_chestplate", PLATE, "eternia:slateback_chestplate", ["P P", "POP", "COC"], C=CHITIN, O=ORI, P=PLATE)
+shaped("slateback_leggings", PLATE, "eternia:slateback_leggings", ["POP", "C C", "P P"], C=CHITIN, O=ORI, P=PLATE)
+shaped("slateback_boots", PLATE, "eternia:slateback_boots", ["C C", "POP"], C=CHITIN, O=ORI, P=PLATE)
 shaped("magisteel_sword", MAGI, "eternia:magisteel_sword", ["M", "M", "W"], M=MAGI, W="eternia:heartwood")
-shaped("orichalcum_sword", ORI, "eternia:orichalcum_sword", [" O ", "SOS", " H "], O=ORI, S="eternia:manticore_spine", H="eternia:relic_hilt")
-shaped("manticore_arrows", "eternia:manticore_spine", "minecraft:arrow", ["S", "T", "F"], count=8, S="eternia:manticore_spine", T="minecraft:stick", F="minecraft:feather")
-shapeless("troll_draught", "eternia:troll_blood", "eternia:troll_draught", "eternia:troll_blood", "minecraft:glistering_melon_slice", "minecraft:glass_bottle")
-shapeless("stoneward_tonic", "eternia:basilisk_eye", "eternia:stoneward_tonic", "eternia:basilisk_eye", "eternia:living_stone", "minecraft:glass_bottle")
+shaped("orichalcum_sword", ORI, "eternia:orichalcum_sword", [" O ", "SOS", " H "], O=ORI, S="eternia:quillwing_quill", H="eternia:relic_hilt")
+shaped("quillwing_arrows", "eternia:quillwing_quill", "minecraft:arrow", ["S", "T", "F"], count=8, S="eternia:quillwing_quill", T="minecraft:stick", F="minecraft:feather")
+shapeless("resin_draught", "eternia:warden_resin", "eternia:resin_draught", "eternia:warden_resin", "minecraft:glistering_melon_slice", "minecraft:glass_bottle")
+shapeless("stoneward_tonic", "eternia:sourglass_lens", "eternia:stoneward_tonic", "eternia:sourglass_lens", "eternia:living_stone", "minecraft:glass_bottle")
 # The hunter's way up the metal chain: each metal has a second recipe that takes parts instead of its dearest input.
 shaped("magisteel_from_motes", "#eternia:motes", MAGI, [" I ", "EDE", " I "], count=2, I="minecraft:iron_ingot", E="#eternia:motes", D="eternia_artisans:common_mana_crystal_dust")
 shaped("pure_magisteel_quenched", "#eternia:quenching", PURE, [" Q ", "MGM", " Q "], Q="#eternia:quenching", M=MAGI, G="minecraft:gold_ingot")

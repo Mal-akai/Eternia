@@ -163,7 +163,7 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "**Use your power** a lot. Every time you use it, it grows.",
             "See its level in **%key.eternia.character%**, then **Skills**.",
             "{+At level 10 you get a new skill!} Put it on a key."),
-        q(HERO, "big", "eternia:owlbear_hide", "Beat a big monster", "Every monster has its own page in the **Bestiary**. Read it first!",
+        q(HERO, "big", "eternia:barkmaul_hide", "Beat a big monster", "Every monster has its own page in the **Bestiary**. Read it first!",
             "Press **%key.eternia.character%**, click **Bestiary**, then **By health**.",
             "Pick one with **60 health** or more, and see where it lives.",
             "Go and **beat it**. Big monsters drop **special parts** for better gear."),

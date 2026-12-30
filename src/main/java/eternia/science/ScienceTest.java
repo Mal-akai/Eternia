@@ -535,7 +535,7 @@ public final class ScienceTest {
         p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
 
         // Rune Computer: works out Ray of Frost, pays with Mana from the iron beside it, and hits a zombie.
-        String frost = "spell_ray_of_frost";
+        String frost = "spell_rime_splinter";
         check(Computer.refuse(frost) == null && Computer.refuse("second_wind") != null && Computer.refuse("spell_dawn_mend") != null, "which spells a machine can cast");
         var real = Works.of(l);
         put(l, a, Science.COMPUTER.get());
@@ -756,7 +756,7 @@ public final class ScienceTest {
         var brain = at.offset(4, 0, 0);
         l.setBlock(brain, Science.COMPUTER.get().defaultBlockState().setValue(Computer.FACING, Direction.SOUTH).setValue(Computer.POWERED, true), 3);
         put(l, at.offset(5, 0, 0), Blocks.IRON_BLOCK);
-        Works.of(l).program(brain, new Works.Program("spell_ray_of_frost", p.getStringUUID()));
+        Works.of(l).program(brain, new Works.Program("spell_rime_splinter", p.getStringUUID()));
         ManaField.of(l).set(at.offset(5, 0, 0), 18, l.getGameTime());
         var husk = net.minecraft.world.entity.EntityTypes.HUSK.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         husk.setNoAi(true); husk.setPos(at.getX() + 6.5, at.getY(), at.getZ() + 4.5); husk.addTag("smoke_age4");

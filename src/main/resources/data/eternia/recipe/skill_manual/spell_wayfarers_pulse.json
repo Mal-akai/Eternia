@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:feather",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_wayfarers_pulse"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: Wayfarer's Pulse",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/step"
+    }
+  }
+}

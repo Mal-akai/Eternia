@@ -96,7 +96,7 @@ public final class Fun {
     static final Map<String, Integer> MINIKINS = new LinkedHashMap<>();
     static final Map<String, DeferredItem<Item>> MINIKIN_ITEMS = new LinkedHashMap<>();
     static {
-        String[][] tiers = {{"goldie", "bitey", "bones", "shroom"}, {"owlbear", "slime", "bee"}, {"vampire", "dragon"}, {"baron", "halo"}, {"one"}};
+        String[][] tiers = {{"goldie", "bitey", "bones", "shroom"}, {"barkmaul", "slime", "bee"}, {"vampire", "dragon"}, {"baron", "halo"}, {"one"}};
         for (int t = 0; t < tiers.length; t++) for (String k : tiers[t]) {
             Rarity r = t >= 3 ? Rarity.EPIC : t == 2 ? Rarity.RARE : t == 1 ? Rarity.UNCOMMON : Rarity.COMMON;
             MINIKINS.put(k, t);

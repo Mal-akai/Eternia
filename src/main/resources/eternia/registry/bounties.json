@@ -1,98 +1,1150 @@
 {
- "_note": "Guild quests. One daily quest from every slot; slot \"story\" is the Guild's tales, told in this order. Kinds: hunt, deliver, explore, fish, mine, trade, breed, clear. Names, letters, counts and rewards are provisional (Claude). Ids are saved with players; add new tales at the end.",
+ "_note": "Guild quests. One daily quest from every slot; story quests are ordered. Original Eternia roster; this revision deliberately breaks old quest IDs.",
  "bounties": [
-  {"id": "restless_dead", "slot": "common", "kind": "hunt", "name": "Slay the restless dead", "targets": ["minecraft:zombie", "minecraft:husk", "minecraft:drowned", "minecraft:zombie_villager"], "count": 6, "reward": "common", "letter": "Graves are for lying in. Somebody should remind them."},
-  {"id": "old_bones", "slot": "common", "kind": "hunt", "name": "Break old bones", "targets": ["minecraft:skeleton", "minecraft:stray", "minecraft:bogged"], "count": 5, "reward": "common", "letter": "They rattle all night and nobody can sleep."},
-  {"id": "web_cutters", "slot": "common", "kind": "hunt", "name": "Cut down spiders", "targets": ["minecraft:spider", "minecraft:cave_spider"], "count": 5, "reward": "common", "letter": "The mill is one big web. The miller is stuck in it, but in good spirits."},
-  {"id": "short_fuse", "slot": "common", "kind": "hunt", "name": "Put out short fuses", "targets": ["minecraft:creeper"], "count": 3, "reward": "common", "letter": "Green, quiet, and it ends with a bang. Please stop them near our walls."},
-  {"id": "worg_trouble", "slot": "common", "kind": "hunt", "name": "Thin the worg packs", "targets": ["eternia:worg"], "count": 2, "reward": "common", "letter": "The sheep are down to three. The worgs look very well fed."},
-  {"id": "mephit_mischief", "slot": "common", "kind": "hunt", "name": "End mephit mischief", "targets": ["eternia:steam_mephit", "eternia:dust_mephit", "eternia:ice_mephit", "eternia:magma_mephit"], "count": 2, "reward": "common", "letter": "Little winged pests. One of them stole my hat."},
-  {"id": "iron_order", "slot": "common", "kind": "deliver", "name": "Fill the smith's iron order", "item": "minecraft:iron_ingot", "count": 8, "reward": "common", "letter": "The smith is out of iron and in a bad mood. Help with one, fix both."},
-  {"id": "camp_kitchen", "slot": "common", "kind": "deliver", "name": "Feed the camp kitchen", "item": "minecraft:bread", "count": 12, "reward": "common", "letter": "Twelve hungry guards and one stale bun. Hurry."},
-  {"id": "raiders", "slot": "uncommon", "kind": "hunt", "name": "Drive off raiders", "targets": ["minecraft:pillager", "minecraft:vindicator"], "count": 4, "reward": "uncommon", "letter": "Grey faces with crossbows are camping by the road."},
-  {"id": "tall_strangers", "slot": "uncommon", "kind": "hunt", "name": "Send the tall strangers home", "targets": ["minecraft:enderman"], "count": 3, "reward": "uncommon", "letter": "They take our fence posts and stare. Do not stare back."},
-  {"id": "broken_ground", "slot": "uncommon", "kind": "hunt", "name": "Stop the burrowers", "targets": ["eternia:ankheg"], "count": 1, "reward": "uncommon", "letter": "Something under the field eats the ploughs. The oxen refuse to go out."},
-  {"id": "wings_overhead", "slot": "uncommon", "kind": "hunt", "name": "Clear the skies", "targets": ["eternia:harpy", "eternia:griffon"], "count": 1, "reward": "uncommon", "letter": "Nobody can hang washing while those things circle."},
-  {"id": "mote_study", "slot": "uncommon", "kind": "deliver", "name": "Bring motes for study", "item": "#eternia:motes", "count": 3, "reward": "uncommon", "letter": "Our mage wants to look inside a spark. We have moved the curtains away."},
-  {"id": "winter_stock", "slot": "uncommon", "kind": "deliver", "name": "Stock pelts for winter", "item": "eternia:worg_pelt", "count": 3, "reward": "uncommon", "letter": "It bites, but its coat is lovely."},
-  {"id": "ooze_samples", "slot": "uncommon", "kind": "deliver", "name": "Collect ooze samples", "item": "eternia:ooze_jelly", "count": 3, "reward": "uncommon", "letter": "In a jar, please. In a JAR. Not in your pocket like last time."},
-  {"id": "owlbear_hunt", "slot": "rare", "kind": "hunt", "name": "Hunt an owlbear", "targets": ["eternia:owlbear"], "count": 1, "reward": "rare", "letter": "Half owl, half bear, all angry."},
-  {"id": "landshark", "slot": "rare", "kind": "hunt", "name": "Hunt the land shark", "targets": ["eternia:bulette"], "count": 1, "reward": "rare", "letter": "A shark that swims in dirt. We checked twice."},
-  {"id": "troll_toll", "slot": "rare", "kind": "hunt", "name": "End a troll's toll", "targets": ["eternia:troll"], "count": 1, "reward": "rare", "letter": "It asks for money. Nobody hired it."},
-  {"id": "stone_gaze", "slot": "rare", "kind": "hunt", "name": "Close a basilisk's eyes", "targets": ["eternia:basilisk"], "count": 1, "reward": "rare", "letter": "Do not look into its eyes. Look at its feet. It has eight."},
-  {"id": "tail_spikes", "slot": "rare", "kind": "hunt", "name": "Ground a manticore", "targets": ["eternia:manticore"], "count": 1, "reward": "rare", "letter": "If it turns its back on you, duck."},
-  {"id": "hide_order", "slot": "rare", "kind": "deliver", "name": "Fill the tanner's hide order", "item": "eternia:owlbear_hide", "count": 3, "reward": "rare", "letter": "The tanner wants owlbear. The owlbears do not want the tanner."},
-  {"id": "healers_request", "slot": "rare", "kind": "deliver", "name": "Answer the healer's request", "item": "eternia:troll_blood", "count": 2, "reward": "rare", "letter": "The healer says it closes any wound. It smells like the wound."},
-  {"id": "many_heads", "slot": "epic", "kind": "hunt", "name": "Bring down a many-headed terror", "targets": ["eternia:hydra", "eternia:chimera"], "count": 1, "reward": "epic", "letter": "Count the heads before and after. They cheat."},
-  {"id": "storm_crest", "slot": "epic", "kind": "hunt", "name": "Face the storm crest", "targets": ["eternia:thundercrest"], "count": 1, "reward": "epic", "letter": "Leave the metal hat at home."},
-  {"id": "armourers_commission", "slot": "epic", "kind": "deliver", "name": "Finish the armourer's commission", "item": "eternia:bulette_plate", "count": 6, "reward": "epic", "letter": "Armour made of land shark. The armourer cried a little when we asked."},
-  {"id": "trophy_hall", "slot": "epic", "kind": "deliver", "name": "Fill the trophy hall", "item": "#eternia:apex_parts", "count": 2, "reward": "epic", "letter": "The wall above the fire is empty, and guests have noticed."},
-  {"id": "living_legend", "slot": "epic", "kind": "hunt", "name": "Slay a living legend", "targets": ["eternia:behir", "eternia:purple_worm", "eternia:roc"], "count": 1, "reward": "legendary", "letter": "There are songs about it. None of them end well. Write a new one."},
-  {"id": "witch_hunt", "slot": "common", "kind": "hunt", "name": "Bad soup", "targets": ["minecraft:witch"], "count": 1, "reward": "common", "letter": "She says it is soup. Nobody who ate it agrees."},
-  {"id": "slime_time", "slot": "common", "kind": "hunt", "name": "Mop up the slimes", "targets": ["minecraft:slime"], "count": 4, "reward": "common", "letter": "They bounced through the laundry. All of it."},
-  {"id": "shrub_trim", "slot": "common", "kind": "hunt", "name": "Trim the hedges", "targets": ["eternia:awakened_shrub", "eternia:violet_fungus"], "count": 3, "reward": "common", "letter": "The hedge bit the gardener. Trim it."},
-  {"id": "blood_sippers", "slot": "common", "kind": "hunt", "name": "Swat the stirges", "targets": ["eternia:stirge"], "count": 3, "reward": "common", "letter": "Mosquitoes the size of cats. No, really."},
-  {"id": "hiss_and_peck", "slot": "common", "kind": "hunt", "name": "Mean chickens", "targets": ["eternia:cockatrice"], "count": 2, "reward": "common", "letter": "Looks like a chicken. Turns you to stone. Not a chicken."},
-  {"id": "rust_bugs", "slot": "common", "kind": "hunt", "name": "Save the armour", "targets": ["eternia:rust_monster", "eternia:gray_ooze"], "count": 2, "reward": "common", "letter": "They ate a whole suit of armour. The knight was still wearing it."},
-  {"id": "wool_order", "slot": "common", "kind": "deliver", "name": "Warm blankets", "item": "#minecraft:wool", "count": 8, "reward": "common", "task": "Deliver 8 wool of any colour", "letter": "Winter is coming and we have one blanket. We take turns."},
-  {"id": "coal_order", "slot": "common", "kind": "deliver", "name": "Keep the fires lit", "item": "minecraft:coal", "count": 16, "reward": "common", "letter": "The fire is out and the cook is crying."},
-  {"id": "arrow_order", "slot": "common", "kind": "deliver", "name": "Fill the quivers", "item": "minecraft:arrow", "count": 24, "reward": "common", "letter": "Our archers are down to throwing the bow."},
-  {"id": "leather_order", "slot": "common", "kind": "deliver", "name": "New boots", "item": "minecraft:leather", "count": 6, "reward": "common", "letter": "Six guards, eleven boots. You see the problem."},
-  {"id": "log_order", "slot": "common", "kind": "deliver", "name": "Mend the bridge", "item": "#minecraft:logs", "count": 24, "reward": "common", "task": "Deliver 24 logs of any wood", "letter": "There is a hole in the bridge and a cart in the hole."},
-  {"id": "fish_fry", "slot": "common", "kind": "fish", "name": "Fish for Friday", "item": "", "count": 5, "reward": "common", "task": "Catch 5 things with a fishing rod", "letter": "The cats and I are hungry. Mostly the cats."},
-  {"id": "coal_dust", "slot": "common", "kind": "mine", "name": "Dig for coal", "item": "#minecraft:coal_ores", "count": 12, "reward": "common", "task": "Mine 12 coal ore", "letter": "Any coal will do. You keep what you dig!"},
-  {"id": "copper_vein", "slot": "common", "kind": "mine", "name": "Dig for copper", "item": "#minecraft:copper_ores", "count": 12, "reward": "common", "task": "Mine 12 copper ore", "letter": "The Guild wants a shiny roof. You keep what you dig!"},
-  {"id": "full_barn", "slot": "common", "kind": "breed", "name": "Fill the barn", "item": "", "count": 3, "reward": "common", "task": "Feed 2 animals so they have a baby, 3 times", "letter": "The barn is empty and the farmer is lonely."},
-  {"id": "see_the_sea", "slot": "common", "kind": "explore", "name": "Look at the sea", "item": "#minecraft:is_ocean", "count": 1, "reward": "common", "task": "Go to an ocean", "letter": "Our map just says 'wet'. Go and check."},
-  {"id": "deep_breath", "slot": "common", "kind": "explore", "name": "Go down deep", "item": "below:0", "count": 1, "reward": "common", "task": "Go below height 0", "letter": "How deep is the ground? We have a bet on it."},
-  {"id": "spider_silk", "slot": "uncommon", "kind": "hunt", "name": "Web masters", "targets": ["eternia:ettercap"], "count": 2, "reward": "uncommon", "letter": "They herd spiders. Like sheep. Horrible, horrible sheep."},
-  {"id": "two_heads", "slot": "uncommon", "kind": "hunt", "name": "Two heads, one bone", "targets": ["eternia:death_dog"], "count": 2, "reward": "uncommon", "letter": "Two heads, and both of them bite."},
-  {"id": "stone_faces", "slot": "uncommon", "kind": "hunt", "name": "That statue moved", "targets": ["eternia:gargoyle"], "count": 2, "reward": "uncommon", "letter": "We did not buy any statues. Now there are two on the roof."},
-  {"id": "jelly_cubes", "slot": "uncommon", "kind": "hunt", "name": "Wobbly walls", "targets": ["eternia:gelatinous_cube", "eternia:ochre_jelly"], "count": 2, "reward": "uncommon", "letter": "If the corridor wobbles, do not walk into it."},
-  {"id": "blaze_rods", "slot": "uncommon", "kind": "hunt", "name": "Too hot to handle", "targets": ["minecraft:blaze"], "count": 4, "reward": "uncommon", "letter": "The smith wants fire that hits back."},
-  {"id": "night_flyers", "slot": "uncommon", "kind": "hunt", "name": "Sleepless nights", "targets": ["minecraft:phantom"], "count": 3, "reward": "uncommon", "letter": "Stay up late and they find you. For once, that is the plan."},
-  {"id": "gold_order", "slot": "uncommon", "kind": "deliver", "name": "Gild the guild", "item": "minecraft:gold_ingot", "count": 8, "reward": "uncommon", "letter": "The sign should be gold. It is just manners."},
-  {"id": "pearl_order", "slot": "uncommon", "kind": "deliver", "name": "The mage's marbles", "item": "minecraft:ender_pearl", "count": 4, "reward": "uncommon", "letter": "Our mage lost his marbles. These will do."},
-  {"id": "honey_order", "slot": "uncommon", "kind": "deliver", "name": "Sweet tooth", "item": "minecraft:honey_bottle", "count": 4, "reward": "uncommon", "letter": "For the bear we keep. Do not ask about the bear."},
-  {"id": "big_catch", "slot": "uncommon", "kind": "fish", "name": "The big catch", "item": "", "count": 12, "reward": "uncommon", "task": "Catch 12 things with a fishing rod", "letter": "Last man brought one boot. Do better."},
-  {"id": "iron_vein", "slot": "uncommon", "kind": "mine", "name": "Strike iron", "item": "#minecraft:iron_ores", "count": 20, "reward": "uncommon", "task": "Mine 20 iron ore", "letter": "Half the town needs nails. You keep what you dig!"},
-  {"id": "gold_vein", "slot": "uncommon", "kind": "mine", "name": "Strike gold", "item": "#minecraft:gold_ores", "count": 8, "reward": "uncommon", "task": "Mine 8 gold ore", "letter": "The dwarves say there is gold down there. The dwarves always say that."},
-  {"id": "good_deals", "slot": "uncommon", "kind": "trade", "name": "Shake hands", "item": "", "count": 6, "reward": "uncommon", "task": "Trade 6 times with villagers", "letter": "Be nice to the villagers. Buy something. Smile."},
-  {"id": "first_dive", "slot": "uncommon", "kind": "clear", "name": "Dungeon diver", "item": "common", "count": 1, "reward": "uncommon", "task": "Beat any dungeon", "letter": "A door opened where no door should be. Shut it from the inside, then come home."},
-  {"id": "sand_between", "slot": "uncommon", "kind": "explore", "name": "Hot sand", "item": "#c:is_desert", "count": 1, "reward": "uncommon", "task": "Go to a desert", "letter": "Count the camels. If there are none, write none."},
-  {"id": "snow_boots", "slot": "uncommon", "kind": "explore", "name": "Cold toes", "item": "#c:is_snowy", "count": 1, "reward": "uncommon", "task": "Go somewhere snowy", "letter": "Bring a coat. We lost the last scout's coat. And the scout. He is fine now."},
-  {"id": "jungle_drums", "slot": "uncommon", "kind": "explore", "name": "Jungle drums", "item": "#minecraft:is_jungle", "count": 1, "reward": "uncommon", "task": "Go to a jungle", "letter": "We hear drums at night. Go and see who is so happy."},
-  {"id": "ghost_spiders", "slot": "rare", "kind": "hunt", "name": "Now you see it", "targets": ["eternia:phase_spider"], "count": 1, "reward": "rare", "letter": "It walks through walls. Hit it when it is on your side of one."},
-  {"id": "white_wolves", "slot": "rare", "kind": "hunt", "name": "Winter's teeth", "targets": ["eternia:winter_wolf"], "count": 2, "reward": "rare", "letter": "Their breath freezes soup. We tested this by accident."},
-  {"id": "swamp_thing", "slot": "rare", "kind": "hunt", "name": "The swamp stood up", "targets": ["eternia:shambling_mound", "eternia:otyugh"], "count": 1, "reward": "rare", "letter": "The swamp got up and walked. Please make it sit down."},
-  {"id": "wild_elements", "slot": "rare", "kind": "hunt", "name": "Out of its element", "targets": ["eternia:fire_elemental", "eternia:water_elemental", "eternia:earth_elemental", "eternia:air_elemental"], "count": 2, "reward": "rare", "letter": "A mage sneezed in the middle of a spell. Here we are."},
-  {"id": "black_bones", "slot": "rare", "kind": "hunt", "name": "Black bones", "targets": ["minecraft:wither_skeleton"], "count": 4, "reward": "rare", "letter": "Tall, dark and very rude."},
-  {"id": "diamond_order", "slot": "rare", "kind": "deliver", "name": "A ring for the captain", "item": "minecraft:diamond", "count": 4, "reward": "rare", "letter": "The captain wants to propose. Be fast, before the courage runs out."},
-  {"id": "silk_order", "slot": "rare", "kind": "deliver", "name": "Invisible cloak", "item": "eternia:phase_silk", "count": 2, "reward": "rare", "letter": "The tailor will make a cloak nobody can see. We might be paying for nothing."},
-  {"id": "diamond_vein", "slot": "rare", "kind": "mine", "name": "Deep blue shine", "item": "#minecraft:diamond_ores", "count": 4, "reward": "rare", "task": "Mine 4 diamond ore", "letter": "They are at the bottom. They are always at the bottom. You keep what you dig!"},
-  {"id": "deeper_dive", "slot": "rare", "kind": "clear", "name": "Harder doors", "item": "uncommon", "count": 1, "reward": "rare", "task": "Beat an Uncommon dungeon or a harder one", "letter": "This one growled when we knocked."},
-  {"id": "through_fire", "slot": "rare", "kind": "explore", "name": "Through the fire", "item": "dim:minecraft:the_nether", "count": 1, "reward": "rare", "task": "Go to the Nether", "letter": "Go in, look around, come out. Do not nap in there."},
-  {"id": "top_of_world", "slot": "rare", "kind": "explore", "name": "Top of the world", "item": "above:180", "count": 1, "reward": "rare", "task": "Climb above height 180", "letter": "Tell us if you can see the sea from up there. Do not look down."},
-  {"id": "old_tree", "slot": "epic", "kind": "hunt", "name": "The oldest tree", "targets": ["eternia:treant"], "count": 1, "reward": "epic", "letter": "It is older than the kingdom, and it is angry about the axes."},
-  {"id": "walking_mountain", "slot": "epic", "kind": "hunt", "name": "The walking hill", "targets": ["eternia:basalt_warden", "eternia:eclipse_behemoth"], "count": 1, "reward": "epic", "letter": "The hill was on the left yesterday."},
-  {"id": "netherite_order", "slot": "epic", "kind": "deliver", "name": "A crown for a king", "item": "minecraft:netherite_ingot", "count": 1, "reward": "epic", "letter": "Someone important wants a hat that cannot burn."},
-  {"id": "rare_dive", "slot": "epic", "kind": "clear", "name": "Master of doors", "item": "rare", "count": 1, "reward": "epic", "task": "Beat a Rare dungeon or a harder one", "letter": "Three teams went in. Three teams ran out. Your turn."},
-  {"id": "last_sky", "slot": "epic", "kind": "explore", "name": "The last sky", "item": "dim:minecraft:the_end", "count": 1, "reward": "epic", "task": "Go to the End", "letter": "There is a place with no sun. Bring us a rock from it. Or just go."},
-  {"id": "wagon_1", "slot": "story", "kind": "explore", "name": "Follow the tracks", "item": "#minecraft:is_forest", "count": 1, "reward": "common", "task": "Go into a forest", "letter": "A wagon of ours left on Monday. On Tuesday only the horse came home. The tracks go into the trees. Be our eyes.", "tale": "The Missing Wagon", "rank": 0, "part": 1, "parts": 4},
-  {"id": "wagon_2", "slot": "story", "kind": "hunt", "name": "Webs on the wheels", "targets": ["minecraft:spider", "minecraft:cave_spider"], "count": 4, "reward": "common", "letter": "You found the wagon! It is wrapped up like a present, and the presents have eight legs. Clear them off.", "tale": "The Missing Wagon", "rank": 0, "part": 2, "parts": 4},
-  {"id": "wagon_3", "slot": "story", "kind": "deliver", "name": "Feed the driver", "item": "minecraft:bread", "count": 6, "reward": "common", "letter": "The driver is alive! He hid in a barrel for three days and ate the barrel. Send him some bread.", "tale": "The Missing Wagon", "rank": 0, "part": 3, "parts": 4},
-  {"id": "wagon_4", "slot": "story", "kind": "hunt", "name": "The thief's tail", "targets": ["eternia:worg", "minecraft:wolf", "minecraft:zombie"], "count": 5, "reward": "uncommon", "letter": "He says the dead walked out of the woods and cut the ropes, with wolves at their heels. Make that road safe.", "tale": "The Missing Wagon", "rank": 0, "part": 4, "parts": 4},
-  {"id": "bridge_1", "slot": "story", "kind": "mine", "name": "Iron for the bridge", "item": "#minecraft:iron_ores", "count": 8, "reward": "common", "task": "Mine 8 iron ore", "letter": "The old bridge fell down in the night. We need bolts, and you know where iron lives. Keep the iron, we just want the hole mapped.", "tale": "The Toll Bridge", "rank": 1, "part": 1, "parts": 4},
-  {"id": "bridge_2", "slot": "story", "kind": "deliver", "name": "Planks and patience", "item": "#minecraft:planks", "count": 64, "reward": "uncommon", "task": "Deliver 64 planks of any wood", "letter": "Good digging. Now wood. Odd thing: the old planks have bite marks.", "tale": "The Toll Bridge", "rank": 1, "part": 2, "parts": 4},
-  {"id": "bridge_3", "slot": "story", "kind": "explore", "name": "Wet feet", "item": "#minecraft:is_river", "count": 1, "reward": "uncommon", "task": "Go to a river", "letter": "The new bridge has bite marks now. Go to the river and see who is hungry.", "tale": "The Toll Bridge", "rank": 1, "part": 3, "parts": 4},
-  {"id": "bridge_4", "slot": "story", "kind": "hunt", "name": "The toll keeper", "targets": ["eternia:troll"], "count": 1, "reward": "rare", "letter": "A TROLL. Of course it is a troll. Tell it the bridge is free now.", "tale": "The Toll Bridge", "rank": 1, "part": 4, "parts": 4},
-  {"id": "bell_1", "slot": "story", "kind": "explore", "name": "A bell below", "item": "below:-40", "count": 1, "reward": "uncommon", "task": "Go below height -40", "letter": "Miners hear a bell under the hill, always at midnight. There is no church down there. Go deep and listen.", "tale": "The Bell Under the Hill", "rank": 3, "part": 1, "parts": 4},
-  {"id": "bell_2", "slot": "story", "kind": "hunt", "name": "The choir", "targets": ["minecraft:zombie", "minecraft:skeleton", "minecraft:husk", "minecraft:stray", "minecraft:bogged", "minecraft:zombie_villager", "minecraft:drowned", "eternia:ghoul"], "count": 15, "reward": "uncommon", "letter": "The bell rings and the dead get up. All of them. They seem to think it is time for work.", "tale": "The Bell Under the Hill", "rank": 3, "part": 2, "parts": 4},
-  {"id": "bell_3", "slot": "story", "kind": "deliver", "name": "Gold to seal it", "item": "minecraft:gold_ingot", "count": 12, "reward": "rare", "letter": "Our mage can seal the bell with gold. He says twelve bars. He also said that about lunch, but I believe him this time.", "tale": "The Bell Under the Hill", "rank": 3, "part": 3, "parts": 4},
-  {"id": "bell_4", "slot": "story", "kind": "clear", "name": "Ring it no more", "item": "uncommon", "count": 1, "reward": "epic", "task": "Beat an Uncommon dungeon or a harder one", "letter": "Go through the door behind the bell. Something in there pulls the rope. Let it know we are closed.", "tale": "The Bell Under the Hill", "rank": 3, "part": 4, "parts": 4},
-  {"id": "storm_1", "slot": "story", "kind": "explore", "name": "Where ravens will not fly", "item": "#minecraft:is_mountain", "count": 1, "reward": "rare", "task": "Go up into the mountains", "letter": "Your raven came home shaking. There is a storm on the peaks that does not move. Go and look, since your raven will not.", "tale": "The Storm Feather", "rank": 5, "part": 1, "parts": 4},
-  {"id": "storm_2", "slot": "story", "kind": "hunt", "name": "Lords of the wind", "targets": ["eternia:griffon", "eternia:harpy", "eternia:hippogriff", "eternia:air_elemental"], "count": 4, "reward": "rare", "letter": "Everything with wings up there has gone mad. Clear the sky so we can see what is behind the clouds.", "tale": "The Storm Feather", "rank": 5, "part": 2, "parts": 4},
-  {"id": "storm_3", "slot": "story", "kind": "deliver", "name": "Bottled thunder", "item": "eternia:lightning_mote", "count": 2, "reward": "epic", "letter": "Lightning calls to lightning. Bring motes and we will call it down to you. Yes, to YOU. You are welcome.", "tale": "The Storm Feather", "rank": 5, "part": 3, "parts": 4},
-  {"id": "storm_4", "slot": "story", "kind": "hunt", "name": "The Thundercrest", "targets": ["eternia:thundercrest", "eternia:roc"], "count": 1, "reward": "legendary", "letter": "It is awake and it knows your name. The whole Guild is at the window. Bring down the storm.", "tale": "The Storm Feather", "rank": 5, "part": 4, "parts": 4}
+  {
+   "id": "restless_dead",
+   "slot": "common",
+   "kind": "hunt",
+   "name": "Slay the restless dead",
+   "targets": [
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:drowned",
+    "minecraft:zombie_villager"
+   ],
+   "count": 6,
+   "reward": "common",
+   "letter": "Graves are for lying in. Somebody should remind them."
+  },
+  {
+   "id": "old_bones",
+   "slot": "common",
+   "kind": "hunt",
+   "name": "Break old bones",
+   "targets": [
+    "minecraft:skeleton",
+    "minecraft:stray",
+    "minecraft:bogged"
+   ],
+   "count": 5,
+   "reward": "common",
+   "letter": "They rattle all night and nobody can sleep."
+  },
+  {
+   "id": "web_cutters",
+   "slot": "common",
+   "kind": "hunt",
+   "name": "Cut down spiders",
+   "targets": [
+    "minecraft:spider",
+    "minecraft:cave_spider"
+   ],
+   "count": 5,
+   "reward": "common",
+   "letter": "The mill is one big web. The miller is stuck in it, but in good spirits."
+  },
+  {
+   "id": "short_fuse",
+   "slot": "common",
+   "kind": "hunt",
+   "name": "Put out short fuses",
+   "targets": [
+    "minecraft:creeper"
+   ],
+   "count": 3,
+   "reward": "common",
+   "letter": "Green, quiet, and it ends with a bang. Please stop them near our walls."
+  },
+  {
+   "id": "rakefox_trouble",
+   "slot": "common",
+   "kind": "hunt",
+   "name": "Thin the rakefox packs",
+   "targets": [
+    "eternia:rakefox"
+   ],
+   "count": 2,
+   "reward": "common",
+   "letter": "A pack has driven our sheep into the river. Rescue the flock before dawn."
+  },
+  {
+   "id": "mana_whorl_mischief",
+   "slot": "common",
+   "kind": "hunt",
+   "name": "Quiet the mana whorls",
+   "targets": [
+    "eternia:mistkite",
+    "eternia:grit_tick",
+    "eternia:rime_bud",
+    "eternia:kiln_tassel"
+   ],
+   "count": 2,
+   "reward": "common",
+   "letter": "Something bright is floating around the boiler. The engineer insists it is not part of the engine."
+  },
+  {
+   "id": "iron_order",
+   "slot": "common",
+   "kind": "deliver",
+   "name": "Fill the smith's iron order",
+   "item": "minecraft:iron_ingot",
+   "count": 8,
+   "reward": "common",
+   "letter": "The smith is out of iron and in a bad mood. Help with one, fix both."
+  },
+  {
+   "id": "camp_kitchen",
+   "slot": "common",
+   "kind": "deliver",
+   "name": "Feed the camp kitchen",
+   "item": "minecraft:bread",
+   "count": 12,
+   "reward": "common",
+   "letter": "Twelve hungry guards and one stale bun. Hurry."
+  },
+  {
+   "id": "raiders",
+   "slot": "uncommon",
+   "kind": "hunt",
+   "name": "Drive off raiders",
+   "targets": [
+    "minecraft:pillager",
+    "minecraft:vindicator"
+   ],
+   "count": 4,
+   "reward": "uncommon",
+   "letter": "Grey faces with crossbows are camping by the road."
+  },
+  {
+   "id": "tall_strangers",
+   "slot": "uncommon",
+   "kind": "hunt",
+   "name": "Send the tall strangers home",
+   "targets": [
+    "minecraft:enderman"
+   ],
+   "count": 3,
+   "reward": "uncommon",
+   "letter": "They take our fence posts and stare. Do not stare back."
+  },
+  {
+   "id": "broken_ground",
+   "slot": "uncommon",
+   "kind": "hunt",
+   "name": "Stop the burrowers",
+   "targets": [
+    "eternia:ploughback"
+   ],
+   "count": 1,
+   "reward": "uncommon",
+   "letter": "Something under the field eats the ploughs. The oxen refuse to go out."
+  },
+  {
+   "id": "wings_overhead",
+   "slot": "uncommon",
+   "kind": "hunt",
+   "name": "Clear the skies",
+   "targets": [
+    "eternia:cliff_sail",
+    "eternia:scree_hunter"
+   ],
+   "count": 1,
+   "reward": "uncommon",
+   "letter": "Nobody can hang washing while those things circle."
+  },
+  {
+   "id": "mote_study",
+   "slot": "uncommon",
+   "kind": "deliver",
+   "name": "Bring motes for study",
+   "item": "#eternia:motes",
+   "count": 3,
+   "reward": "uncommon",
+   "letter": "Our mage wants to look inside a spark. We have moved the curtains away."
+  },
+  {
+   "id": "winter_stock",
+   "slot": "uncommon",
+   "kind": "deliver",
+   "name": "Stock pelts for winter",
+   "item": "eternia:rakefox_pelt",
+   "count": 3,
+   "reward": "uncommon",
+   "letter": "It bites, but its coat is lovely."
+  },
+  {
+   "id": "ooze_samples",
+   "slot": "uncommon",
+   "kind": "deliver",
+   "name": "Collect ooze samples",
+   "item": "eternia:cave_glaze",
+   "count": 3,
+   "reward": "uncommon",
+   "letter": "In a jar, please. In a JAR. Not in your pocket like last time."
+  },
+  {
+   "id": "barkmaul_hunt",
+   "slot": "rare",
+   "kind": "hunt",
+   "name": "Hunt a barkmaul",
+   "targets": [
+    "eternia:barkmaul"
+   ],
+   "count": 1,
+   "reward": "rare",
+   "letter": "The orchard has hoofprints the size of dinner plates and a new gap in the fence."
+  },
+  {
+   "id": "slateback",
+   "slot": "rare",
+   "kind": "hunt",
+   "name": "Hunt the slateback",
+   "targets": [
+    "eternia:slateback"
+   ],
+   "count": 1,
+   "reward": "rare",
+   "letter": "One shell covered the whole road. The cart has been waiting since yesterday."
+  },
+  {
+   "id": "sap_warden_toll",
+   "slot": "rare",
+   "kind": "hunt",
+   "name": "Clear the sap warden",
+   "targets": [
+    "eternia:sap_warden"
+   ],
+   "count": 1,
+   "reward": "rare",
+   "letter": "A massive root creature has barricaded the bridge. The merchant has had enough."
+  },
+  {
+   "id": "stone_gaze",
+   "slot": "rare",
+   "kind": "hunt",
+   "name": "Collect a sourglass lens",
+   "targets": [
+    "eternia:sourglass"
+   ],
+   "count": 1,
+   "reward": "rare",
+   "letter": "Its throat glows before the bitter spray. Keep your distance from the mouth."
+  },
+  {
+   "id": "tail_spikes",
+   "slot": "rare",
+   "kind": "hunt",
+   "name": "Ground a quillwing",
+   "targets": [
+    "eternia:quillwing"
+   ],
+   "count": 1,
+   "reward": "rare",
+   "letter": "It has scattered sharp feather quills all over the roof. The carpenter refuses to climb up."
+  },
+  {
+   "id": "hide_order",
+   "slot": "rare",
+   "kind": "deliver",
+   "name": "Fill the tanner's hide order",
+   "item": "eternia:barkmaul_hide",
+   "count": 3,
+   "reward": "rare",
+   "letter": "The tanner wants a barkmaul hide. Bring it before it gets stiff."
+  },
+  {
+   "id": "healers_request",
+   "slot": "rare",
+   "kind": "deliver",
+   "name": "Answer the healer's request",
+   "item": "eternia:warden_resin",
+   "count": 2,
+   "reward": "rare",
+   "letter": "The healer says it closes any wound. It smells like the wound."
+  },
+  {
+   "id": "many_heads",
+   "slot": "epic",
+   "kind": "hunt",
+   "name": "Bring down a great beast",
+   "targets": [
+    "eternia:delta_maw",
+    "eternia:pyre_antler"
+   ],
+   "count": 1,
+   "reward": "epic",
+   "letter": "Two routes are closed: one by a crown of burning antlers, one by a violent marsh current."
+  },
+  {
+   "id": "storm_crest",
+   "slot": "epic",
+   "kind": "hunt",
+   "name": "Face the storm crest",
+   "targets": [
+    "eternia:thundercrest"
+   ],
+   "count": 1,
+   "reward": "epic",
+   "letter": "Leave the metal hat at home."
+  },
+  {
+   "id": "armourers_commission",
+   "slot": "epic",
+   "kind": "deliver",
+   "name": "Finish the armourer's commission",
+   "item": "eternia:slateback_plate",
+   "count": 6,
+   "reward": "epic",
+   "letter": "Six plates of slateback shell. The armourer says they will make a fine cuirass."
+  },
+  {
+   "id": "trophy_hall",
+   "slot": "epic",
+   "kind": "deliver",
+   "name": "Fill the trophy hall",
+   "item": "#eternia:apex_parts",
+   "count": 2,
+   "reward": "epic",
+   "letter": "The wall above the fire is empty, and guests have noticed."
+  },
+  {
+   "id": "living_legend",
+   "slot": "epic",
+   "kind": "hunt",
+   "name": "Slay a living legend",
+   "targets": [
+    "eternia:storm_lattice",
+    "eternia:dune_crown",
+    "eternia:sky_mantle"
+   ],
+   "count": 1,
+   "reward": "legendary",
+   "letter": "There are songs about it. None of them end well. Write a new one."
+  },
+  {
+   "id": "witch_hunt",
+   "slot": "common",
+   "kind": "hunt",
+   "name": "Bad soup",
+   "targets": [
+    "minecraft:witch"
+   ],
+   "count": 1,
+   "reward": "common",
+   "letter": "She says it is soup. Nobody who ate it agrees."
+  },
+  {
+   "id": "slime_time",
+   "slot": "common",
+   "kind": "hunt",
+   "name": "Mop up the slimes",
+   "targets": [
+    "minecraft:slime"
+   ],
+   "count": 4,
+   "reward": "common",
+   "letter": "They bounced through the laundry. All of it."
+  },
+  {
+   "id": "shrub_trim",
+   "slot": "common",
+   "kind": "hunt",
+   "name": "Trim the hedges",
+   "targets": [
+    "eternia:pocketroot",
+    "eternia:sporebell"
+   ],
+   "count": 3,
+   "reward": "common",
+   "letter": "The hedge bit the gardener. Trim it."
+  },
+  {
+   "id": "blood_sippers",
+   "slot": "common",
+   "kind": "hunt",
+   "name": "Swat the fen lanterns",
+   "targets": [
+    "eternia:fen_lantern"
+   ],
+   "count": 3,
+   "reward": "common",
+   "letter": "Follow the lanterns and you end up in the marsh. We need our own lamps back."
+  },
+  {
+   "id": "hiss_and_peck",
+   "slot": "common",
+   "kind": "hunt",
+   "name": "Dim the sunspines",
+   "targets": [
+    "eternia:sunspine"
+   ],
+   "count": 2,
+   "reward": "common",
+   "letter": "Something flashing in the fields has frightened the horses. Put an end to it."
+  },
+  {
+   "id": "rust_bugs",
+   "slot": "common",
+   "kind": "hunt",
+   "name": "Clear the mineral crawlers",
+   "targets": [
+    "eternia:ironburr",
+    "eternia:salt_slink"
+   ],
+   "count": 2,
+   "reward": "common",
+   "letter": "The miners cannot reach their ore pocket without being knocked off the ledge."
+  },
+  {
+   "id": "wool_order",
+   "slot": "common",
+   "kind": "deliver",
+   "name": "Warm blankets",
+   "item": "#minecraft:wool",
+   "count": 8,
+   "reward": "common",
+   "task": "Deliver 8 wool of any colour",
+   "letter": "Winter is coming and we have one blanket. We take turns."
+  },
+  {
+   "id": "coal_order",
+   "slot": "common",
+   "kind": "deliver",
+   "name": "Keep the fires lit",
+   "item": "minecraft:coal",
+   "count": 16,
+   "reward": "common",
+   "letter": "The fire is out and the cook is crying."
+  },
+  {
+   "id": "arrow_order",
+   "slot": "common",
+   "kind": "deliver",
+   "name": "Fill the quivers",
+   "item": "minecraft:arrow",
+   "count": 24,
+   "reward": "common",
+   "letter": "Our archers are down to throwing the bow."
+  },
+  {
+   "id": "leather_order",
+   "slot": "common",
+   "kind": "deliver",
+   "name": "New boots",
+   "item": "minecraft:leather",
+   "count": 6,
+   "reward": "common",
+   "letter": "Six guards, eleven boots. You see the problem."
+  },
+  {
+   "id": "log_order",
+   "slot": "common",
+   "kind": "deliver",
+   "name": "Mend the bridge",
+   "item": "#minecraft:logs",
+   "count": 24,
+   "reward": "common",
+   "task": "Deliver 24 logs of any wood",
+   "letter": "There is a hole in the bridge and a cart in the hole."
+  },
+  {
+   "id": "fish_fry",
+   "slot": "common",
+   "kind": "fish",
+   "name": "Fish for Friday",
+   "item": "",
+   "count": 5,
+   "reward": "common",
+   "task": "Catch 5 things with a fishing rod",
+   "letter": "The cats and I are hungry. Mostly the cats."
+  },
+  {
+   "id": "coal_dust",
+   "slot": "common",
+   "kind": "mine",
+   "name": "Dig for coal",
+   "item": "#minecraft:coal_ores",
+   "count": 12,
+   "reward": "common",
+   "task": "Mine 12 coal ore",
+   "letter": "Any coal will do. You keep what you dig!"
+  },
+  {
+   "id": "copper_vein",
+   "slot": "common",
+   "kind": "mine",
+   "name": "Dig for copper",
+   "item": "#minecraft:copper_ores",
+   "count": 12,
+   "reward": "common",
+   "task": "Mine 12 copper ore",
+   "letter": "The Guild wants a shiny roof. You keep what you dig!"
+  },
+  {
+   "id": "full_barn",
+   "slot": "common",
+   "kind": "breed",
+   "name": "Fill the barn",
+   "item": "",
+   "count": 3,
+   "reward": "common",
+   "task": "Feed 2 animals so they have a baby, 3 times",
+   "letter": "The barn is empty and the farmer is lonely."
+  },
+  {
+   "id": "see_the_sea",
+   "slot": "common",
+   "kind": "explore",
+   "name": "Look at the sea",
+   "item": "#minecraft:is_ocean",
+   "count": 1,
+   "reward": "common",
+   "task": "Go to an ocean",
+   "letter": "Our map just says 'wet'. Go and check."
+  },
+  {
+   "id": "deep_breath",
+   "slot": "common",
+   "kind": "explore",
+   "name": "Go down deep",
+   "item": "below:0",
+   "count": 1,
+   "reward": "common",
+   "task": "Go below height 0",
+   "letter": "How deep is the ground? We have a bet on it."
+  },
+  {
+   "id": "spider_silk",
+   "slot": "uncommon",
+   "kind": "hunt",
+   "name": "Harvest the loomback nests",
+   "targets": [
+    "eternia:loomback"
+   ],
+   "count": 2,
+   "reward": "uncommon",
+   "letter": "One of those six-legged things has woven the road into a rug."
+  },
+  {
+   "id": "two_heads",
+   "slot": "uncommon",
+   "kind": "hunt",
+   "name": "Scatter the dust jackals",
+   "targets": [
+    "eternia:dust_jackal"
+   ],
+   "count": 2,
+   "reward": "uncommon",
+   "letter": "The caravan has been chased in circles by scavengers."
+  },
+  {
+   "id": "stone_faces",
+   "slot": "uncommon",
+   "kind": "hunt",
+   "name": "Move the flint sentinels",
+   "targets": [
+    "eternia:flint_sentinel"
+   ],
+   "count": 2,
+   "reward": "uncommon",
+   "letter": "The mason did not build those walking piles of stone."
+  },
+  {
+   "id": "jelly_cubes",
+   "slot": "uncommon",
+   "kind": "hunt",
+   "name": "Clear the cave lungs",
+   "targets": [
+    "eternia:cave_lung",
+    "eternia:amber_drifter"
+   ],
+   "count": 2,
+   "reward": "uncommon",
+   "letter": "The tunnel keeps breathing stale air. The miners cannot get any work done."
+  },
+  {
+   "id": "blaze_rods",
+   "slot": "uncommon",
+   "kind": "hunt",
+   "name": "Too hot to handle",
+   "targets": [
+    "minecraft:blaze"
+   ],
+   "count": 4,
+   "reward": "uncommon",
+   "letter": "The smith wants fire that hits back."
+  },
+  {
+   "id": "night_flyers",
+   "slot": "uncommon",
+   "kind": "hunt",
+   "name": "Sleepless nights",
+   "targets": [
+    "minecraft:phantom"
+   ],
+   "count": 3,
+   "reward": "uncommon",
+   "letter": "Stay up late and they find you. For once, that is the plan."
+  },
+  {
+   "id": "gold_order",
+   "slot": "uncommon",
+   "kind": "deliver",
+   "name": "Gild the guild",
+   "item": "minecraft:gold_ingot",
+   "count": 8,
+   "reward": "uncommon",
+   "letter": "The sign should be gold. It is just manners."
+  },
+  {
+   "id": "pearl_order",
+   "slot": "uncommon",
+   "kind": "deliver",
+   "name": "The mage's marbles",
+   "item": "minecraft:ender_pearl",
+   "count": 4,
+   "reward": "uncommon",
+   "letter": "Our mage lost his marbles. These will do."
+  },
+  {
+   "id": "honey_order",
+   "slot": "uncommon",
+   "kind": "deliver",
+   "name": "Sweet tooth",
+   "item": "minecraft:honey_bottle",
+   "count": 4,
+   "reward": "uncommon",
+   "letter": "For the bear we keep. Do not ask about the bear."
+  },
+  {
+   "id": "big_catch",
+   "slot": "uncommon",
+   "kind": "fish",
+   "name": "The big catch",
+   "item": "",
+   "count": 12,
+   "reward": "uncommon",
+   "task": "Catch 12 things with a fishing rod",
+   "letter": "Last man brought one boot. Do better."
+  },
+  {
+   "id": "iron_vein",
+   "slot": "uncommon",
+   "kind": "mine",
+   "name": "Strike iron",
+   "item": "#minecraft:iron_ores",
+   "count": 20,
+   "reward": "uncommon",
+   "task": "Mine 20 iron ore",
+   "letter": "Half the town needs nails. You keep what you dig!"
+  },
+  {
+   "id": "gold_vein",
+   "slot": "uncommon",
+   "kind": "mine",
+   "name": "Strike gold",
+   "item": "#minecraft:gold_ores",
+   "count": 8,
+   "reward": "uncommon",
+   "task": "Mine 8 gold ore",
+   "letter": "The dwarves say there is gold down there. The dwarves always say that."
+  },
+  {
+   "id": "good_deals",
+   "slot": "uncommon",
+   "kind": "trade",
+   "name": "Shake hands",
+   "item": "",
+   "count": 6,
+   "reward": "uncommon",
+   "task": "Trade 6 times with villagers",
+   "letter": "Be nice to the villagers. Buy something. Smile."
+  },
+  {
+   "id": "first_dive",
+   "slot": "uncommon",
+   "kind": "clear",
+   "name": "Dungeon diver",
+   "item": "common",
+   "count": 1,
+   "reward": "uncommon",
+   "task": "Beat any dungeon",
+   "letter": "A door opened where no door should be. Shut it from the inside, then come home."
+  },
+  {
+   "id": "sand_between",
+   "slot": "uncommon",
+   "kind": "explore",
+   "name": "Hot sand",
+   "item": "#c:is_desert",
+   "count": 1,
+   "reward": "uncommon",
+   "task": "Go to a desert",
+   "letter": "Count the camels. If there are none, write none."
+  },
+  {
+   "id": "snow_boots",
+   "slot": "uncommon",
+   "kind": "explore",
+   "name": "Cold toes",
+   "item": "#c:is_snowy",
+   "count": 1,
+   "reward": "uncommon",
+   "task": "Go somewhere snowy",
+   "letter": "Bring a coat. We lost the last scout's coat. And the scout. He is fine now."
+  },
+  {
+   "id": "jungle_drums",
+   "slot": "uncommon",
+   "kind": "explore",
+   "name": "Jungle drums",
+   "item": "#minecraft:is_jungle",
+   "count": 1,
+   "reward": "uncommon",
+   "task": "Go to a jungle",
+   "letter": "We hear drums at night. Go and see who is so happy."
+  },
+  {
+   "id": "ghost_spiders",
+   "slot": "rare",
+   "kind": "hunt",
+   "name": "Light the gloam nests",
+   "targets": [
+    "eternia:gloam_spinner"
+   ],
+   "count": 1,
+   "reward": "rare",
+   "letter": "A pulse of darkness rolled out of a web. Keep a steady lantern."
+  },
+  {
+   "id": "white_wolves",
+   "slot": "rare",
+   "kind": "hunt",
+   "name": "Stop the glacier rams",
+   "targets": [
+    "eternia:glacier_ram"
+   ],
+   "count": 2,
+   "reward": "rare",
+   "letter": "They smashed the ice bridge with their crystal horns."
+  },
+  {
+   "id": "swamp_thing",
+   "slot": "rare",
+   "kind": "hunt",
+   "name": "The swamp stood up",
+   "targets": [
+    "eternia:bog_crown",
+    "eternia:mud_bell"
+   ],
+   "count": 1,
+   "reward": "rare",
+   "letter": "The swamp got up and walked. Please make it sit down."
+  },
+  {
+   "id": "wild_elements",
+   "slot": "rare",
+   "kind": "hunt",
+   "name": "Out of its element",
+   "targets": [
+    "eternia:furnace_heart",
+    "eternia:tide_lantern",
+    "eternia:fault_knuckle",
+    "eternia:wind_chime"
+   ],
+   "count": 2,
+   "reward": "rare",
+   "letter": "A mage sneezed in the middle of a spell. Here we are."
+  },
+  {
+   "id": "black_bones",
+   "slot": "rare",
+   "kind": "hunt",
+   "name": "Black bones",
+   "targets": [
+    "minecraft:wither_skeleton"
+   ],
+   "count": 4,
+   "reward": "rare",
+   "letter": "Tall, dark and very rude."
+  },
+  {
+   "id": "diamond_order",
+   "slot": "rare",
+   "kind": "deliver",
+   "name": "A ring for the captain",
+   "item": "minecraft:diamond",
+   "count": 4,
+   "reward": "rare",
+   "letter": "The captain wants to propose. Be fast, before the courage runs out."
+  },
+  {
+   "id": "silk_order",
+   "slot": "rare",
+   "kind": "deliver",
+   "name": "Invisible cloak",
+   "item": "eternia:gloam_thread",
+   "count": 2,
+   "reward": "rare",
+   "letter": "The tailor will make a cloak nobody can see. We might be paying for nothing."
+  },
+  {
+   "id": "diamond_vein",
+   "slot": "rare",
+   "kind": "mine",
+   "name": "Deep blue shine",
+   "item": "#minecraft:diamond_ores",
+   "count": 4,
+   "reward": "rare",
+   "task": "Mine 4 diamond ore",
+   "letter": "They are at the bottom. They are always at the bottom. You keep what you dig!"
+  },
+  {
+   "id": "deeper_dive",
+   "slot": "rare",
+   "kind": "clear",
+   "name": "Harder doors",
+   "item": "uncommon",
+   "count": 1,
+   "reward": "rare",
+   "task": "Beat an Uncommon dungeon or a harder one",
+   "letter": "This one growled when we knocked."
+  },
+  {
+   "id": "through_fire",
+   "slot": "rare",
+   "kind": "explore",
+   "name": "Through the fire",
+   "item": "dim:minecraft:the_nether",
+   "count": 1,
+   "reward": "rare",
+   "task": "Go to the Nether",
+   "letter": "Go in, look around, come out. Do not nap in there."
+  },
+  {
+   "id": "top_of_world",
+   "slot": "rare",
+   "kind": "explore",
+   "name": "Top of the world",
+   "item": "above:180",
+   "count": 1,
+   "reward": "rare",
+   "task": "Climb above height 180",
+   "letter": "Tell us if you can see the sea from up there. Do not look down."
+  },
+  {
+   "id": "old_tree",
+   "slot": "epic",
+   "kind": "hunt",
+   "name": "The canopy titan",
+   "targets": [
+    "eternia:canopy_titan"
+   ],
+   "count": 1,
+   "reward": "epic",
+   "letter": "The canopy is moving again. We need the old forest road back."
+  },
+  {
+   "id": "walking_mountain",
+   "slot": "epic",
+   "kind": "hunt",
+   "name": "The walking hill",
+   "targets": [
+    "eternia:basalt_warden",
+    "eternia:eclipse_behemoth"
+   ],
+   "count": 1,
+   "reward": "epic",
+   "letter": "The hill was on the left yesterday."
+  },
+  {
+   "id": "netherite_order",
+   "slot": "epic",
+   "kind": "deliver",
+   "name": "A crown for a king",
+   "item": "minecraft:netherite_ingot",
+   "count": 1,
+   "reward": "epic",
+   "letter": "Someone important wants a hat that cannot burn."
+  },
+  {
+   "id": "rare_dive",
+   "slot": "epic",
+   "kind": "clear",
+   "name": "Master of doors",
+   "item": "rare",
+   "count": 1,
+   "reward": "epic",
+   "task": "Beat a Rare dungeon or a harder one",
+   "letter": "Three teams went in. Three teams ran out. Your turn."
+  },
+  {
+   "id": "last_sky",
+   "slot": "epic",
+   "kind": "explore",
+   "name": "The last sky",
+   "item": "dim:minecraft:the_end",
+   "count": 1,
+   "reward": "epic",
+   "task": "Go to the End",
+   "letter": "There is a place with no sun. Bring us a rock from it. Or just go."
+  },
+  {
+   "id": "wagon_1",
+   "slot": "story",
+   "kind": "explore",
+   "name": "Follow the tracks",
+   "item": "#minecraft:is_forest",
+   "count": 1,
+   "reward": "common",
+   "task": "Go into a forest",
+   "letter": "A wagon of ours left on Monday. On Tuesday only the horse came home. The tracks go into the trees. Be our eyes.",
+   "tale": "The Missing Wagon",
+   "rank": 0,
+   "part": 1,
+   "parts": 4
+  },
+  {
+   "id": "wagon_2",
+   "slot": "story",
+   "kind": "hunt",
+   "name": "Webs on the wheels",
+   "targets": [
+    "minecraft:spider",
+    "minecraft:cave_spider"
+   ],
+   "count": 4,
+   "reward": "common",
+   "letter": "You found the wagon! It is wrapped up like a present, and the presents have eight legs. Clear them off.",
+   "tale": "The Missing Wagon",
+   "rank": 0,
+   "part": 2,
+   "parts": 4
+  },
+  {
+   "id": "wagon_3",
+   "slot": "story",
+   "kind": "deliver",
+   "name": "Feed the driver",
+   "item": "minecraft:bread",
+   "count": 6,
+   "reward": "common",
+   "letter": "The driver is alive! He hid in a barrel for three days and ate the barrel. Send him some bread.",
+   "tale": "The Missing Wagon",
+   "rank": 0,
+   "part": 3,
+   "parts": 4
+  },
+  {
+   "id": "wagon_4",
+   "slot": "story",
+   "kind": "hunt",
+   "name": "The thief's tail",
+   "targets": [
+    "eternia:rakefox",
+    "minecraft:wolf",
+    "minecraft:zombie"
+   ],
+   "count": 5,
+   "reward": "uncommon",
+   "letter": "He says the dead walked out of the woods and cut the ropes, with wolves at their heels. Make that road safe.",
+   "tale": "The Missing Wagon",
+   "rank": 0,
+   "part": 4,
+   "parts": 4
+  },
+  {
+   "id": "bridge_1",
+   "slot": "story",
+   "kind": "mine",
+   "name": "Iron for the bridge",
+   "item": "#minecraft:iron_ores",
+   "count": 8,
+   "reward": "common",
+   "task": "Mine 8 iron ore",
+   "letter": "The old bridge fell down in the night. We need bolts, and you know where iron lives. Keep the iron, we just want the hole mapped.",
+   "tale": "The Toll Bridge",
+   "rank": 1,
+   "part": 1,
+   "parts": 4
+  },
+  {
+   "id": "bridge_2",
+   "slot": "story",
+   "kind": "deliver",
+   "name": "Planks and patience",
+   "item": "#minecraft:planks",
+   "count": 64,
+   "reward": "uncommon",
+   "task": "Deliver 64 planks of any wood",
+   "letter": "Good digging. Now wood. Odd thing: the old planks have bite marks.",
+   "tale": "The Toll Bridge",
+   "rank": 1,
+   "part": 2,
+   "parts": 4
+  },
+  {
+   "id": "bridge_3",
+   "slot": "story",
+   "kind": "explore",
+   "name": "Wet feet",
+   "item": "#minecraft:is_river",
+   "count": 1,
+   "reward": "uncommon",
+   "task": "Go to a river",
+   "letter": "The new bridge has bite marks now. Go to the river and see who is hungry.",
+   "tale": "The Toll Bridge",
+   "rank": 1,
+   "part": 3,
+   "parts": 4
+  },
+  {
+   "id": "bridge_4",
+   "slot": "story",
+   "kind": "hunt",
+   "name": "The blocked bridge",
+   "targets": [
+    "eternia:sap_warden"
+   ],
+   "count": 1,
+   "reward": "rare",
+   "letter": "A sap warden has raised a wall of roots across the bridge. Make the road safe.",
+   "tale": "The Toll Bridge",
+   "rank": 1,
+   "part": 4,
+   "parts": 4
+  },
+  {
+   "id": "bell_1",
+   "slot": "story",
+   "kind": "explore",
+   "name": "A bell below",
+   "item": "below:-40",
+   "count": 1,
+   "reward": "uncommon",
+   "task": "Go below height -40",
+   "letter": "Miners hear a bell under the hill, always at midnight. There is no church down there. Go deep and listen.",
+   "tale": "The Bell Under the Hill",
+   "rank": 3,
+   "part": 1,
+   "parts": 4
+  },
+  {
+   "id": "bell_2",
+   "slot": "story",
+   "kind": "hunt",
+   "name": "The choir",
+   "targets": [
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "minecraft:husk",
+    "minecraft:stray",
+    "minecraft:bogged",
+    "minecraft:zombie_villager",
+    "minecraft:drowned",
+    "eternia:ghoul"
+   ],
+   "count": 15,
+   "reward": "uncommon",
+   "letter": "The bell rings and the dead get up. All of them. They seem to think it is time for work.",
+   "tale": "The Bell Under the Hill",
+   "rank": 3,
+   "part": 2,
+   "parts": 4
+  },
+  {
+   "id": "bell_3",
+   "slot": "story",
+   "kind": "deliver",
+   "name": "Gold to seal it",
+   "item": "minecraft:gold_ingot",
+   "count": 12,
+   "reward": "rare",
+   "letter": "Our mage can seal the bell with gold. He says twelve bars. He also said that about lunch, but I believe him this time.",
+   "tale": "The Bell Under the Hill",
+   "rank": 3,
+   "part": 3,
+   "parts": 4
+  },
+  {
+   "id": "bell_4",
+   "slot": "story",
+   "kind": "clear",
+   "name": "Ring it no more",
+   "item": "uncommon",
+   "count": 1,
+   "reward": "epic",
+   "task": "Beat an Uncommon dungeon or a harder one",
+   "letter": "Go through the door behind the bell. Something in there pulls the rope. Let it know we are closed.",
+   "tale": "The Bell Under the Hill",
+   "rank": 3,
+   "part": 4,
+   "parts": 4
+  },
+  {
+   "id": "storm_1",
+   "slot": "story",
+   "kind": "explore",
+   "name": "Where ravens will not fly",
+   "item": "#minecraft:is_mountain",
+   "count": 1,
+   "reward": "rare",
+   "task": "Go up into the mountains",
+   "letter": "Your raven came home shaking. There is a storm on the peaks that does not move. Go and look, since your raven will not.",
+   "tale": "The Storm Feather",
+   "rank": 5,
+   "part": 1,
+   "parts": 4
+  },
+  {
+   "id": "storm_2",
+   "slot": "story",
+   "kind": "hunt",
+   "name": "Lords of the wind",
+   "targets": [
+    "eternia:scree_hunter",
+    "eternia:cliff_sail",
+    "eternia:bloomwing",
+    "eternia:wind_chime"
+   ],
+   "count": 4,
+   "reward": "rare",
+   "letter": "Everything with wings up there has gone mad. Clear the sky so we can see what is behind the clouds.",
+   "tale": "The Storm Feather",
+   "rank": 5,
+   "part": 2,
+   "parts": 4
+  },
+  {
+   "id": "storm_3",
+   "slot": "story",
+   "kind": "deliver",
+   "name": "Bottled thunder",
+   "item": "eternia:lightning_mote",
+   "count": 2,
+   "reward": "epic",
+   "letter": "Lightning calls to lightning. Bring motes and we will call it down to you. Yes, to YOU. You are welcome.",
+   "tale": "The Storm Feather",
+   "rank": 5,
+   "part": 3,
+   "parts": 4
+  },
+  {
+   "id": "storm_4",
+   "slot": "story",
+   "kind": "hunt",
+   "name": "The Thundercrest",
+   "targets": [
+    "eternia:thundercrest",
+    "eternia:sky_mantle"
+   ],
+   "count": 1,
+   "reward": "legendary",
+   "letter": "It is awake and it knows your name. The whole Guild is at the window. Bring down the storm.",
+   "tale": "The Storm Feather",
+   "rank": 5,
+   "part": 4,
+   "parts": 4
+  }
  ]
 }

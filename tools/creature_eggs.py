@@ -54,60 +54,60 @@ def egg_texture(cr):
                     dot(x+i,y+j,palette[t])
                     if mirror: dot(15-x-i,y+j,palette[t])
     stamp(5,4,[".**","*.."],ivory)
-    if cid in ("worg","winter_wolf","death_dog","stonehare","owlbear"):
+    if cid in ("rakefox","glacier_ram","dust_jackal","stonehare","barkmaul"):
         stamp(2,1,["#...","#+#.","#*+#",".#-#"],base,True)
         stamp(4,9,["#*#",".*.",".-."],ivory,True)
     elif pattern == "bark" or cid in ("mossgrazer","brambleback"):
         stamp(1,0,["......#","##...#+","#+*##*+",".#++#+-","..#--#."],rgb("8abe43"),True)
         stamp(6,8,[".##.","#++#","#*##",".##."],rgb("bb7c39"))
-    elif cid in ("hydra","behir","frosthorn","radiant_stag","eclipse_behemoth","chimera","basilisk","troll"):
-        stamp(1,0,[".#...","#*...","#+.#.",".#+*#","..#-#"],ivory if cid != "behir" else accent,True)
-        if cid == "hydra": stamp(6,0,[".#..","#+#.","#*+#"],rgb("8ed95e"))
+    elif cid in ("delta maw","storm lattice","frosthorn","radiant_stag","eclipse_behemoth","pyre antler","sourglass","sap warden"):
+        stamp(1,0,[".#...","#*...","#+.#.",".#+*#","..#-#"],ivory if cid != "storm lattice" else accent,True)
+        if cid == "delta maw": stamp(6,0,[".#..","#+#.","#*+#"],rgb("8ed95e"))
     elif rig == "flyer" or pattern == "feathers":
-        stamp(0,4,["#....","**#..","-++#.",".#*+#","..++#",".#-+#","...#."],gold if cid=="roc" else accent,True)
-    elif cid in ("phase_spider","duskweaver","ettercap","ankheg","rust_monster","ashcrawler"):
+        stamp(0,4,["#....","**#..","-++#.",".#*+#","..++#",".#-+#","...#."],gold if cid=="sky mantle" else accent,True)
+    elif cid in ("gloam_spinner","duskweaver","loomback","ploughback","ironburr","ashcrawler"):
         stamp(0,6,[".##..","#.-##","..#..",".#-#.","#...#"],trim,True)
         stamp(4,6,["#+#.",".#*#"],accent,True)
     elif rig == "serpent":
         stamp(5,1,["...#..","..#+#.",".#*+-#","#*+--#"],accent)
         stamp(4,9,["#*#","#+.",".-."],ivory,True)
-    elif cid in ("xorn","earth_elemental","basalt_warden","dawn_colossus","flintmaw","bulette"):
-        stamp(2,2,[".#..","#*#.","#+#.","#+-#",".##."],gold if cid=="xorn" else accent,True)
+    elif cid in ("gem burrow","fault_knuckle","basalt_warden","dawn_colossus","flintmaw","slateback"):
+        stamp(2,2,[".#..","#*#.","#+#.","#+-#",".##."],gold if cid=="gem burrow" else accent,True)
     elif pattern in ("cracks","wisp") or cid == "embermantle":
         stamp(5,0,["...+..","..++..","..*+.+","+.*++-","+***+."],accent)
-    if pattern=="cracks" or cid in ("behir","thundercrest","embermantle"):
+    if pattern=="cracks" or cid in ("storm lattice","thundercrest","embermantle"):
         stamp(5,5,["...+..","..*...","..+...","+++*+.","...+.+","..*...","..+...","...+..","...+.."],accent)
     elif cid=="ghoul":
         stamp(4,6,["###.","#*+#",".##."],accent,True)
         stamp(5,11,["#*#*#*","#-#-#-"],ivory)
-    elif cid=="gelatinous_cube" or cid.endswith("ooze") or cid.endswith("jelly"):
+    elif cid=="cave_lung" or cid.endswith("ooze") or cid.endswith("jelly"):
         stamp(5,7,[".####.","#*+++#","#+--+#","#+--+#","#++++#",".####."],accent)
-    elif cid=="purple_worm":
+    elif cid=="dune_crown":
         stamp(4,7,[".######.","#*#**#*#","########","#*#**#*#",".######."],ivory)
-    elif cid=="xorn" or pattern in ("stars","glowlines","columns","wisp"):
+    elif cid=="gem burrow" or pattern in ("stars","glowlines","columns","wisp"):
         stamp(5,6,["..##..",".#*+#.","#*++-#",".#+-#.","..##.."],accent)
     elif pattern != "bark":
         stamp(4,7,["##..","#*+#",".##."],accent,True)
     # Distinguish creatures sharing the same rig in adjacent inventory slots.
-    if cid in ("roc","cockatrice","axe_beak","griffon","hippogriff","owlbear","thundercrest"):
+    if cid in ("sky mantle","sunspine","sunskipper","scree hunter","bloomwing","barkmaul","thundercrest"):
         stamp(6,8,["#**#",".++.",".-.."],gold)
-        if cid in ("roc","cockatrice","thundercrest"):
-            stamp(5,0,[".+..+.",".*+++.",".+**+.","..--.."],gold if cid=="roc" else rgb("ed5941"))
-    if cid in ("death_dog","worg","winter_wolf","troll","mirejaw"):
+        if cid in ("sky mantle","sunspine","thundercrest"):
+            stamp(5,0,[".+..+.",".*+++.",".+**+.","..--.."],gold if cid=="sky mantle" else rgb("ed5941"))
+    if cid in ("dust_jackal","rakefox","glacier_ram","sap warden","mirejaw"):
         stamp(4,10,["#*#.","#*..",".+.."],ivory,True)
-    if cid=="hydra":
+    if cid=="delta maw":
         stamp(0,4,[".###.","#*++#","##+#.","..#-#","..#-#"],rgb("72bd5b"),True)
-    if cid=="xorn":
+    if cid=="gem burrow":
         stamp(3,10,[".*.","*+#",".#."],rgb("52efce"))
         stamp(10,9,[".*.","*+#",".#."],rgb("ff496e"))
-    if cid in ("violet_fungus","cinder_slug","gray_ooze","ochre_jelly","gelatinous_cube"):
+    if cid in ("sporebell","cinder_slug","salt_slink","amber_drifter","cave_lung"):
         stamp(1,11,["..++.",".*++#","#++-#","####."],base,True)
-    if cid=="violet_fungus":
+    if cid=="sporebell":
         stamp(2,2,["...###","..#*++",".#++*+","#*++++","######"],rgb("b458e3"),True)
     if cid=="stonehare":
         stamp(3,0,["##.","#*#","#+#",".#-",".#-"],rgb("d99890"),True)
-    if cid in ("steam_mephit","ice_mephit","magma_mephit","dust_mephit"):
-        crest = {"steam_mephit":"dfe2ee", "ice_mephit":"59baff", "magma_mephit":"ffa134", "dust_mephit":"d79551"}[cid]
+    if cid in ("mistkite","rime_bud","kiln_tassel","grit_tick"):
+        crest = {"mistkite":"dfe2ee", "rime_bud":"59baff", "kiln_tassel":"ffa134", "grit_tick":"d79551"}[cid]
         stamp(4,0,["#...","#+#.","#*+#",".#-#"],rgb(crest),True)
     if cid in ("siltfin","reedstrider","thornrunner","riftadder","current_serpent"):
         stamp(0,7,["#...","#+##",".#*+",".#+-","..#."],accent,True)

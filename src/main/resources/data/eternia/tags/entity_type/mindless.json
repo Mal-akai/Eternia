@@ -58,51 +58,51 @@
       "required": false
     },
     {
-      "id": "eternia:gray_ooze",
+      "id": "eternia:salt_slink",
       "required": false
     },
     {
-      "id": "eternia:violet_fungus",
+      "id": "eternia:sporebell",
       "required": false
     },
     {
-      "id": "eternia:awakened_shrub",
+      "id": "eternia:pocketroot",
       "required": false
     },
     {
-      "id": "eternia:gelatinous_cube",
+      "id": "eternia:cave_lung",
       "required": false
     },
     {
-      "id": "eternia:ochre_jelly",
+      "id": "eternia:amber_drifter",
       "required": false
     },
     {
-      "id": "eternia:gargoyle",
+      "id": "eternia:flint_sentinel",
       "required": false
     },
     {
-      "id": "eternia:awakened_tree",
+      "id": "eternia:orchard_stride",
       "required": false
     },
     {
-      "id": "eternia:shambling_mound",
+      "id": "eternia:bog_crown",
       "required": false
     },
     {
-      "id": "eternia:fire_elemental",
+      "id": "eternia:furnace_heart",
       "required": false
     },
     {
-      "id": "eternia:water_elemental",
+      "id": "eternia:tide_lantern",
       "required": false
     },
     {
-      "id": "eternia:earth_elemental",
+      "id": "eternia:fault_knuckle",
       "required": false
     },
     {
-      "id": "eternia:air_elemental",
+      "id": "eternia:wind_chime",
       "required": false
     },
     {
@@ -114,7 +114,7 @@
       "required": false
     },
     {
-      "id": "eternia:magmin",
+      "id": "eternia:coal_crawler",
       "required": false
     },
     {

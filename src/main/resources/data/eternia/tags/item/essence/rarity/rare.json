@@ -3,16 +3,16 @@
   "values": [
     "eternia_artisans:rare_mana_crystal_dust",
     "eternia_dungeons:dungeon_key_rare",
-    "eternia:bulette_plate",
-    "eternia:troll_blood",
-    "eternia:basilisk_eye",
+    "eternia:slateback_plate",
+    "eternia:warden_resin",
+    "eternia:sourglass_lens",
     "eternia:lightning_mote",
     "eternia:light_mote",
     "eternia:darkness_mote",
-    "eternia:bulette_helmet",
-    "eternia:bulette_chestplate",
-    "eternia:bulette_leggings",
-    "eternia:bulette_boots",
+    "eternia:slateback_helmet",
+    "eternia:slateback_chestplate",
+    "eternia:slateback_leggings",
+    "eternia:slateback_boots",
     "eternia:orichalcum_sword"
   ]
 }

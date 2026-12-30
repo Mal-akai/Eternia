@@ -1,6 +1,0 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "eternia:item/creature/ochre_jelly_spawn_egg"
- }
-}

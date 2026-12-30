@@ -3,7 +3,7 @@
 > **Every name on this page is PROVISIONAL.** Claude chose them so the system could be built; Aristotle can rename any of them.
 > - **Parts and motes:** change `"name"` in `src/main/resources/eternia/registry/monster_parts.json` and run `python3 tools/generate_hunts.py`.
 > - **Gear:** change the names in `tools/generate_hunts.py` (`SETS` and the `item(...)` lines below it) and run it.
-> - Ids (`owlbear_hide`) are saved in worlds, so keep those.
+> - Ids (`barkmaul_hide`) are saved in worlds, so keep those.
 
 All numbers are first playtest values.
 
@@ -13,43 +13,43 @@ Parts drop only when a player makes the kill. Looting can add one more. Each par
 
 | Name (provisional) | Rarity | Dropped by |
 | --- | --- | --- |
-| Owlbear Hide | uncommon | Owlbear (1–3) |
-| Worg Pelt | common | Worg (1, 60%), Winter Wolf (1–2), Death Dog (1, 60%) |
-| Griffon Feather | uncommon | Griffon (1–2), Hippogriff (1–2, 80%), Harpy (1, 40%) |
-| Phase Silk | uncommon | Phase Spider (1–2), Ettercap (1, 50%), Duskweaver (1–2) |
-| Bulette Plate | rare | Bulette (2–4) |
-| Ankheg Chitin | uncommon | Ankheg (1–2) |
-| Living Stone | uncommon | Gargoyle (1, 60%), Xorn (1–2), Basalt Warden (2–4), Earth Elemental (1, 50%) |
-| Troll Blood | rare | Troll (1–2) |
-| Basilisk Eye | rare | Basilisk (1–2) |
-| Manticore Spine | uncommon | Manticore (2–4) |
-| Ooze Jelly | common | Gray Ooze (1, 70%), Ochre Jelly (1–2), Gelatinous Cube (1–3) |
-| Heartwood | common | Awakened Shrub (1, 50%), Awakened Tree (1–2), Treant (2–4), Shambling Mound (1, 50%) |
-| Chimera Horn | epic | Chimera (1–2) |
-| Hydra Fang | epic | Hydra (1–3) |
-| Behir Scale | epic | Behir (2–4) |
-| Purple Worm Tooth | epic | Purple Worm (2–4) |
-| Roc Plume | epic | Roc (2–4) |
-| Fire Mote | uncommon | Fire Elemental (1–3), Magma Mephit (1, 50%), Magmin (1, 50%), Embermantle (1–2), Cinder Slug (1, 40%) |
-| Water Mote | uncommon | Water Elemental (1–3), Steam Mephit (1, 50%), Current Serpent (1–2) |
-| Earth Mote | uncommon | Earth Elemental (1–3), Dust Mephit (1, 50%), Basalt Warden (1–2) |
-| Air Mote | uncommon | Air Elemental (1–3), Glasswing (1, 40%) |
-| Ice Mote | uncommon | Ice Mephit (1, 50%), Winter Wolf (1, 50%), Frosthorn (1–2) |
-| Lightning Mote | rare | Thundercrest (2–3), Behir (2–4) |
+| Barkmaul Hide | uncommon | Barkmaul (1–3) |
+| Rakefox Pelt | common | Rakefox (1, 60%), Glacier Ram (1–2), Dust Jackal (1, 60%) |
+| Sail Feather | uncommon | Scree Hunter (1–2), Bloomwing (1–2, 80%), Cliff Sail (1, 40%) |
+| Gloam Thread | uncommon | Gloam Spinner (1–2), Loomback (1, 50%), Duskweaver (1–2) |
+| Slateback Plate | rare | Slateback (2–4) |
+| Ploughback Chitin | uncommon | Ploughback (1–2) |
+| Living Stone | uncommon | Flint Sentinel (1, 60%), Gem Burrow (1–2), Basalt Warden (2–4), Fault Knuckle (1, 50%) |
+| Warden Resin | rare | Sap Warden (1–2) |
+| Sourglass Lens | rare | Sourglass (1–2) |
+| Quillwing Quill | uncommon | Quillwing (2–4) |
+| Cave Glaze | common | Salt Slink (1, 70%), Amber Drifter (1–2), Cave Lung (1–3) |
+| Heartwood | common | Pocketroot (1, 50%), Orchard Stride (1–2), Canopy Titan (2–4), Bog Crown (1, 50%) |
+| Pyre Antler Horn | epic | Pyre Antler (1–2) |
+| Delta Maw Fang | epic | Delta Maw (1–3) |
+| Lattice Shard | epic | Storm Lattice (2–4) |
+| Dune Crown Tusk | epic | Dune Crown (2–4) |
+| Sky Mantle Plume | epic | Sky Mantle (2–4) |
+| Fire Mote | uncommon | Furnace Heart (1–3), Kiln Tassel (1, 50%), Coal Crawler (1, 50%), Embermantle (1–2), Cinder Slug (1, 40%) |
+| Water Mote | uncommon | Tide Lantern (1–3), Mistkite (1, 50%), Current Serpent (1–2) |
+| Earth Mote | uncommon | Fault Knuckle (1–3), Grit Tick (1, 50%), Basalt Warden (1–2) |
+| Air Mote | uncommon | Wind Chime (1–3), Glasswing (1, 40%) |
+| Ice Mote | uncommon | Rime Bud (1, 50%), Glacier Ram (1, 50%), Frosthorn (1–2) |
+| Lightning Mote | rare | Thundercrest (2–3), Storm Lattice (2–4) |
 | Light Mote | rare | Starling Mote (1, 50%), Radiant Stag (2–3), Dawn Colossus (3–5) |
-| Darkness Mote | rare | Veilmote (1, 50%), Darkmantle (1, 35%), Hollow Ray (1–3), Eclipse Behemoth (3–5) |
+| Darkness Mote | rare | Veilmote (1, 50%), Shadeshell (1, 35%), Hollow Ray (1–3), Eclipse Behemoth (3–5) |
 
 ## Adventurer gear
 
 | Gear (provisional name) | Made from | Where it sits |
 | --- | --- | --- |
-| Hunter's Hood, Vest, Leggings, Boots | hides, Mythril, leather, plus Phase Silk (leggings) and Griffon Feathers (boots) | just above iron; each piece adds 2% speed |
-| Landshark Helm, Cuirass, Greaves, Sabatons | Bulette Plates, Ankheg Chitin, Star Metal | between diamond and netherite |
+| Hunter's Hood, Vest, Leggings, Boots | hides, Mythril, leather, plus Gloam Thread (leggings) and Scree Hunter Feathers (boots) | just above iron; each piece adds 2% speed |
+| Slateback Helm, Cuirass, Greaves, Sabatons | Slateback Plates, Ploughback Chitin, Star Metal | between diamond and netherite |
 | Mythril Sword | 2 Mythril, Heartwood | 6.5 damage |
-| Star Metal Sword | 2 Star Metal, 2 Manticore Spines, Relic Hilt | 7.5 damage (the Adamantite Blade does 9) |
-| Troll's-Blood Draught | Troll Blood, glistering melon, bottle | Regeneration for 45s |
-| Stoneward Tonic | Basilisk Eye, Living Stone, bottle | Resistance for 60s |
-| 8 arrows | Manticore Spine, stick, feather | |
+| Star Metal Sword | 2 Star Metal, 2 Quillwing Spines, Relic Hilt | 7.5 damage (the Adamantite Blade does 9) |
+| Resin Draught | Warden Resin, glistering melon, bottle | Regeneration for 45s |
+| Stoneward Tonic | Sourglass Lens, Living Stone, bottle | Resistance for 60s |
+| 8 arrows | Quillwing Quill, stick, feather | |
 
 ## The metal chain
 
@@ -58,10 +58,10 @@ These metals also have hunting recipes. Star Metal is made from the Stardust of 
 | Metal | Hunter's recipe | What the spoils replace |
 | --- | --- | --- |
 | Mythril ×2 | 2 iron, 2 motes, 1 common crystal dust | most of the crystal dust |
-| Pure Mythril | 2 Mythril, gold, 2 Troll Blood or Ooze Jelly | the uncommon crystal dust |
+| Pure Mythril | 2 Mythril, gold, 2 Warden Resin or Cave Glaze | the uncommon crystal dust |
 | Adamantite | 4 Pure Mythril, 4 Star Metal, 1 trophy | the netherite ingot |
 
-A **trophy** is a Chimera Horn, Hydra Fang, Behir Scale, Purple Worm Tooth or Roc Plume. Nth Metal is available in loot and cannot be crafted.
+A **trophy** is a Pyre Antler Horn, Delta Maw Fang, Lattice Shard, Dune Crown Tusk or Sky Mantle Plume. Nth Metal is available in loot and cannot be crafted.
 
 ## Guild quests and the raven
 
@@ -100,10 +100,10 @@ Told one letter at a time, in this order.
 
 | Tale | Rank | Letters |
 | --- | --- | --- |
-| The Missing Wagon | F | Go into a forest → Slay 4: Spider, Cave Spider → Deliver 6 Bread → Slay 5: Worg, Wolf, Zombie |
-| The Toll Bridge | E | Mine 8 iron ore → Deliver 64 planks of any wood → Go to a river → Slay 1: Troll |
+| The Missing Wagon | F | Go into a forest → Slay 4: Spider, Cave Spider → Deliver 6 Bread → Slay 5: Rakefox, Wolf, Zombie |
+| The Toll Bridge | E | Mine 8 iron ore → Deliver 64 planks of any wood → Go to a river → Slay 1: Sap Warden |
 | The Bell Under the Hill | C | Go below height -40 → Slay 15: Zombie, Skeleton, Husk, Stray, Bogged, Zombie Villager, Drowned, Ghoul → Deliver 12 Gold Ingot → Beat an Uncommon dungeon or a harder one |
-| The Storm Feather | A | Go up into the mountains → Slay 4: Griffon, Harpy, Hippogriff, Air Elemental → Deliver 2 Lightning Mote → Slay 1: Thundercrest, Roc |
+| The Storm Feather | A | Go up into the mountains → Slay 4: Scree Hunter, Cliff Sail, Bloomwing, Wind Chime → Deliver 2 Lightning Mote → Slay 1: Thundercrest, Sky Mantle |
 
 ### Daily quests
 
@@ -113,16 +113,16 @@ Told one letter at a time, in this order.
 | Common | Break old bones | Slay 5: Skeleton, Stray, Bogged |
 | Common | Cut down spiders | Slay 5: Spider, Cave Spider |
 | Common | Put out short fuses | Slay 3: Creeper |
-| Common | Thin the worg packs | Slay 2: Worg |
-| Common | End mephit mischief | Slay 2: Steam Mephit, Dust Mephit, Ice Mephit, Magma Mephit |
+| Common | Thin the rakefox packs | Slay 2: Rakefox |
+| Common | Quiet the mana whorls | Slay 2: Mistkite, Grit Tick, Rime Bud, Kiln Tassel |
 | Common | Fill the smith's iron order | Deliver 8 Iron Ingot |
 | Common | Feed the camp kitchen | Deliver 12 Bread |
 | Common | Bad soup | Slay 1: Witch |
 | Common | Mop up the slimes | Slay 4: Slime |
-| Common | Trim the hedges | Slay 3: Awakened Shrub, Violet Fungus |
-| Common | Swat the stirges | Slay 3: Stirge |
-| Common | Mean chickens | Slay 2: Cockatrice |
-| Common | Save the armour | Slay 2: Rust Monster, Gray Ooze |
+| Common | Trim the hedges | Slay 3: Pocketroot, Sporebell |
+| Common | Swat the stirges | Slay 3: Fen Lantern |
+| Common | Mean chickens | Slay 2: Sunspine |
+| Common | Save the armour | Slay 2: Ironburr, Salt Slink |
 | Common | Warm blankets | Deliver 8 wool of any colour |
 | Common | Keep the fires lit | Deliver 16 Coal |
 | Common | Fill the quivers | Deliver 24 Arrow |
@@ -136,15 +136,15 @@ Told one letter at a time, in this order.
 | Common | Go down deep | Go below height 0 |
 | Uncommon | Drive off raiders | Slay 4: Pillager, Vindicator |
 | Uncommon | Send the tall strangers home | Slay 3: Enderman |
-| Uncommon | Stop the burrowers | Slay 1: Ankheg |
-| Uncommon | Clear the skies | Slay 1: Harpy, Griffon |
+| Uncommon | Stop the burrowers | Slay 1: Ploughback |
+| Uncommon | Clear the skies | Slay 1: Cliff Sail, Scree Hunter |
 | Uncommon | Bring motes for study | Deliver 3 motes of any kind |
-| Uncommon | Stock pelts for winter | Deliver 3 Worg Pelt |
-| Uncommon | Collect ooze samples | Deliver 3 Ooze Jelly |
-| Uncommon | Web masters | Slay 2: Ettercap |
-| Uncommon | Two heads, one bone | Slay 2: Death Dog |
-| Uncommon | That statue moved | Slay 2: Gargoyle |
-| Uncommon | Wobbly walls | Slay 2: Gelatinous Cube, Ochre Jelly |
+| Uncommon | Stock pelts for winter | Deliver 3 Rakefox Pelt |
+| Uncommon | Collect ooze samples | Deliver 3 Cave Glaze |
+| Uncommon | Web masters | Slay 2: Loomback |
+| Uncommon | Two heads, one bone | Slay 2: Dust Jackal |
+| Uncommon | That statue moved | Slay 2: Flint Sentinel |
+| Uncommon | Wobbly walls | Slay 2: Cave Lung, Amber Drifter |
 | Uncommon | Too hot to handle | Slay 4: Blaze |
 | Uncommon | Sleepless nights | Slay 3: Phantom |
 | Uncommon | Gild the guild | Deliver 8 Gold Ingot |
@@ -158,30 +158,30 @@ Told one letter at a time, in this order.
 | Uncommon | Hot sand | Go to a desert |
 | Uncommon | Cold toes | Go somewhere snowy |
 | Uncommon | Jungle drums | Go to a jungle |
-| Rare | Hunt an owlbear | Slay 1: Owlbear |
-| Rare | Hunt the land shark | Slay 1: Bulette |
-| Rare | End a troll's toll | Slay 1: Troll |
-| Rare | Close a basilisk's eyes | Slay 1: Basilisk |
-| Rare | Ground a manticore | Slay 1: Manticore |
-| Rare | Fill the tanner's hide order | Deliver 3 Owlbear Hide |
-| Rare | Answer the healer's request | Deliver 2 Troll Blood |
-| Rare | Now you see it | Slay 1: Phase Spider |
-| Rare | Winter's teeth | Slay 2: Winter Wolf |
-| Rare | The swamp stood up | Slay 1: Shambling Mound, Otyugh |
-| Rare | Out of its element | Slay 2: Fire Elemental, Water Elemental, Earth Elemental, Air Elemental |
+| Rare | Hunt a barkmaul | Slay 1: Barkmaul |
+| Rare | Hunt the slateback | Slay 1: Slateback |
+| Rare | Clear the sap warden | Slay 1: Sap Warden |
+| Rare | Close a sourglass's eyes | Slay 1: Sourglass |
+| Rare | Ground a quillwing | Slay 1: Quillwing |
+| Rare | Fill the tanner's hide order | Deliver 3 Barkmaul Hide |
+| Rare | Answer the healer's request | Deliver 2 Warden Resin |
+| Rare | Now you see it | Slay 1: Gloam Spinner |
+| Rare | Winter's teeth | Slay 2: Glacier Ram |
+| Rare | The swamp stood up | Slay 1: Bog Crown, Mud Bell |
+| Rare | Out of its element | Slay 2: Furnace Heart, Tide Lantern, Fault Knuckle, Wind Chime |
 | Rare | Black bones | Slay 4: Wither Skeleton |
 | Rare | A ring for the captain | Deliver 4 Diamond |
-| Rare | Invisible cloak | Deliver 2 Phase Silk |
+| Rare | Invisible cloak | Deliver 2 Gloam Thread |
 | Rare | Deep blue shine | Mine 4 diamond ore |
 | Rare | Harder doors | Beat an Uncommon dungeon or a harder one |
 | Rare | Through the fire | Go to the Nether |
 | Rare | Top of the world | Climb above height 180 |
-| Epic | Bring down a many-headed terror | Slay 1: Hydra, Chimera |
+| Epic | Bring down a many-headed terror | Slay 1: Delta Maw, Pyre Antler |
 | Epic | Face the storm crest | Slay 1: Thundercrest |
-| Epic | Finish the armourer's commission | Deliver 6 Bulette Plate |
+| Epic | Finish the armourer's commission | Deliver 6 Slateback Plate |
 | Epic | Fill the trophy hall | Deliver 2 trophies |
-| Epic | Slay a living legend | Slay 1: Behir, Purple Worm, Roc (pays Legendary) |
-| Epic | The oldest tree | Slay 1: Treant |
+| Epic | Slay a living legend | Slay 1: Storm Lattice, Dune Crown, Sky Mantle (pays Legendary) |
+| Epic | The oldest tree | Slay 1: Canopy Titan |
 | Epic | The walking hill | Slay 1: Basalt Warden, Eclipse Behemoth |
 | Epic | A crown for a king | Deliver 1 Netherite Ingot |
 | Epic | Master of doors | Beat a Rare dungeon or a harder one |

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:fermented_spider_eye",
+    "minecraft:phantom_membrane",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_veiled_footfall"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: Veiled Footfall",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/shade"
+    }
+  }
+}

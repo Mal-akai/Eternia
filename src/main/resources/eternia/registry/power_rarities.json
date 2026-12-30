@@ -2093,7 +2093,7 @@
       "rarity": "COMMON",
       "status": "CONFIRMED_CATEGORY"
     },
-    "spell_fire_bolt": {
+    "spell_ember_pin": {
       "rarity": "COMMON",
       "status": "CONFIRMED_CATEGORY"
     },
@@ -2101,7 +2101,7 @@
       "rarity": "COMMON",
       "status": "CONFIRMED_CATEGORY"
     },
-    "spell_lightning_bolt": {
+    "spell_arc_needle": {
       "rarity": "COMMON",
       "status": "CONFIRMED_CATEGORY"
     },
@@ -2137,11 +2137,11 @@
       "rarity": "COMMON",
       "status": "CONFIRMED_CATEGORY"
     },
-    "spell_blink": {
+    "spell_foldstep": {
       "rarity": "COMMON",
       "status": "CONFIRMED_CATEGORY"
     },
-    "spell_haste": {
+    "spell_quicken_circuit": {
       "rarity": "COMMON",
       "status": "CONFIRMED_CATEGORY"
     },
@@ -2153,7 +2153,7 @@
       "rarity": "COMMON",
       "status": "CONFIRMED_CATEGORY"
     },
-    "spell_chain_lightning": {
+    "spell_static_bloom": {
       "rarity": "COMMON",
       "status": "CONFIRMED_CATEGORY"
     },
@@ -2181,7 +2181,7 @@
       "rarity": "COMMON",
       "status": "CONFIRMED_CATEGORY"
     },
-    "spell_feather_fall": {
+    "spell_wind_cradle": {
       "rarity": "COMMON",
       "status": "CONFIRMED_CATEGORY"
     },

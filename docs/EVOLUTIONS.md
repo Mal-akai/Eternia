@@ -21,7 +21,7 @@ Chosen by GOD/Noxys (26 Dec 2026). Undead are "more of a species rather than an 
 
 ## The ghoul
 
-Never spawned: every ghoul was a zombie that fed, so it keeps a zombie's height and stance: zombie, ghoul and skeleton should read as one body changing (GOD/Noxys). Based on the ghoul of the D&D SRD 5.2.1; model and texture are original (`tools/generate_ghoul.py`).
+Never spawned: every ghoul was a zombie that fed, so it keeps a zombie's height and stance: zombie, ghoul and skeleton should read as one body changing (GOD/Noxys). The name is traditional folklore; this is Eternia’s undead progression, with its own model and texture (`tools/generate_ghoul.py`).
 
 - **Claws paralyse** for 1.5 seconds. The victim is then safe from every ghoul's paralysis for 10 seconds, so a pack can't hold anyone in turns. Other undead are immune.
 - **It hunts:** players and villagers on sight, animals about once a day, and it pounces.

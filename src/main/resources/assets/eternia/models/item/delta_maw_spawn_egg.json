@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "eternia:item/creature/delta_maw_spawn_egg"
+ }
+}

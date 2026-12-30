@@ -109,7 +109,7 @@ public final class SitePiece extends StructurePiece {
 
     /** What the site spawners make. PROVISIONAL BALANCE: iron armour takes about five or six hits. */
     enum Foe {
-        GHOUL(36, 8), GARGOYLE(40, 9), DEATH_DOG(32, 8), ETTERCAP(36, 8), PHASE_SPIDER(40, 9);
+        GHOUL(36, 8), FLINT_SENTINEL(40, 9), DUST_JACKAL(32, 8), LOOMBACK(36, 8), GLOAM_SPINNER(40, 9);
         final double health, damage;
         Foe(double health, double damage) { this.health = health; this.damage = damage; }
         String id() { return name().toLowerCase(java.util.Locale.ROOT); }
@@ -233,9 +233,9 @@ public final class SitePiece extends StructurePiece {
             if (!boundingBox.isInside(p) || !(chunk.getBlockEntity(p) instanceof SpawnerBlockEntity s)) continue;
             Foe foe = switch (s.saveWithoutMetadata(l.registryAccess()).getCompoundOrEmpty("SpawnData").getCompoundOrEmpty("entity").getStringOr("id", "")) {
                 case "minecraft:zombie" -> Foe.GHOUL;
-                case "minecraft:skeleton" -> Foe.GARGOYLE;
-                case "minecraft:spider" -> Foe.PHASE_SPIDER;
-                case "minecraft:cave_spider" -> Foe.ETTERCAP;
+                case "minecraft:skeleton" -> Foe.FLINT_SENTINEL;
+                case "minecraft:spider" -> Foe.GLOAM_SPINNER;
+                case "minecraft:cave_spider" -> Foe.LOOMBACK;
                 default -> null;
             };
             if (foe == null) continue;
@@ -254,11 +254,11 @@ public final class SitePiece extends StructurePiece {
         float temp = biome.value().getBaseTemperature();
         boolean mountain = biome.is(BiomeTags.IS_MOUNTAIN) || biome.is(BiomeTags.IS_HILL);
         boolean wet = biome.is(BiomeTags.IS_JUNGLE) || biome.value().getBaseTemperature() > .7f && biome.value().getBaseTemperature() < 1f && b.rng.nextBoolean();
-        String[] residents = temp < .2f ? new String[]{"winter_wolf", "worg", "worg"}
-            : temp > 1.5f ? new String[]{"bulette", "ankheg", "ankheg"}
-            : mountain ? new String[]{"troll", "harpy", "harpy"}
-            : wet ? new String[]{"shambling_mound", "stirge", "stirge"}
-            : new String[]{"owlbear", "ettercap", "phase_spider"};
+        String[] residents = temp < .2f ? new String[]{"glacier_ram", "rakefox", "rakefox"}
+            : temp > 1.5f ? new String[]{"slateback", "ploughback", "ploughback"}
+            : mountain ? new String[]{"sap_warden", "cliff_sail", "cliff_sail"}
+            : wet ? new String[]{"bog_crown", "fen_lantern", "fen_lantern"}
+            : new String[]{"barkmaul", "loomback", "gloam_spinner"};
         BlockState shell = (temp < .2f ? Blocks.PACKED_ICE : temp > 1.5f ? Blocks.SANDSTONE : Blocks.MOSSY_COBBLESTONE).defaultBlockState();
         BlockState rough = (temp > 1.5f ? Blocks.SMOOTH_SANDSTONE : Blocks.COBBLESTONE).defaultBlockState();
         BlockState top = (temp < .2f ? Blocks.SNOW_BLOCK : temp > 1.5f ? Blocks.SAND : Blocks.COARSE_DIRT).defaultBlockState();
@@ -329,14 +329,14 @@ public final class SitePiece extends StructurePiece {
             int x = side < 0 ? ox - 6 : ox + 6;
             b.fill(x - 1, L + 1, cz - 1, x + 1, L + 1, cz + 1, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
             b.chest(x, L + 2, cz, side < 0 ? Direction.EAST : Direction.WEST, "crypt");
-            if (c++ % 2 == 0) b.spawner(x, L + 1, cz + 2, b.rng.nextBoolean() ? Foe.GHOUL : Foe.DEATH_DOG);
+            if (c++ % 2 == 0) b.spawner(x, L + 1, cz + 2, b.rng.nextBoolean() ? Foe.GHOUL : Foe.DUST_JACKAL);
             b.set(x - 2, L + 1, cz - 2, Blocks.SOUL_LANTERN.defaultBlockState());
         }
         // The vault at the end, its keeper's hoard and its guards.
         b.fill(ox - 2, L + 1, oz + 42, ox + 2, L + 1, oz + 44, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
         b.chest(ox - 1, L + 2, oz + 43, Direction.NORTH, "crypt_vault");
         b.chest(ox + 1, L + 2, oz + 43, Direction.NORTH, "crypt_vault");
-        b.spawner(ox - 4, L + 1, oz + 38, Foe.GARGOYLE);
+        b.spawner(ox - 4, L + 1, oz + 38, Foe.FLINT_SENTINEL);
         b.spawner(ox + 4, L + 1, oz + 38, Foe.GHOUL);
         b.creature("ghoul", ox, L + 1, oz + 40, 160, 14, "The Crypt Keeper");
         for (int i = 0; i < 14; i++) b.set(ox - 5 + b.rng.nextInt(11), L + 5 + b.rng.nextInt(2), oz + 35 + b.rng.nextInt(10), Blocks.COBWEB.defaultBlockState());
@@ -392,7 +392,7 @@ public final class SitePiece extends StructurePiece {
             int x0 = ox + i * C + 1, z0 = oz + j * C + 1, links1 = Integer.bitCount(links[i][j]);
             double roll = b.n(i, 7, j);
             if (links1 == 1 && roll < .5 && spawners < 6) {
-                Foe t = switch (spawners % 4) { case 0 -> Foe.GHOUL; case 1 -> Foe.PHASE_SPIDER; case 2 -> Foe.DEATH_DOG; default -> Foe.ETTERCAP; };
+                Foe t = switch (spawners % 4) { case 0 -> Foe.GHOUL; case 1 -> Foe.GLOAM_SPINNER; case 2 -> Foe.DUST_JACKAL; default -> Foe.LOOMBACK; };
                 b.spawner(x0 + 1, L + 1, z0 + 1, t); spawners++;
             } else if (links1 == 1 && chests < 6) { b.chest(x0 + 1, L + 1, z0 + 1, Direction.NORTH, "labyrinth"); chests++; }
             else if (links1 == 2 && roll < .2 && traps < 10) {
@@ -436,7 +436,7 @@ public final class SitePiece extends StructurePiece {
         b.chest(ox - 2, oy + 11, oz - 2, Direction.SOUTH, "tower");
         b.chest(ox - 2, oy + 1, oz + 2, Direction.EAST, "tower");
         b.set(ox - 2, oy + 1, oz, eternia.hunt.Hunts.BOARD.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, Direction.EAST));
-        b.spawner(ox - 1, oy + 6, oz, Foe.GARGOYLE);
+        b.spawner(ox - 1, oy + 6, oz, Foe.FLINT_SENTINEL);
         if (b.rng.nextBoolean()) b.set(ox + 1, oy + 1, oz - 1, eternia.rewards.Rewards.FATE_CACHE.get().defaultBlockState());
         b.set(ox, oy + 1, oz, Blocks.COBWEB.defaultBlockState());
     }
@@ -466,7 +466,7 @@ public final class SitePiece extends StructurePiece {
         b.creature("minecraft:pillager", ox + 2, oy, oz);
         b.creature("minecraft:pillager", ox - 2, oy, oz - 1);
         b.creature("minecraft:vindicator", ox, oy, oz + 3);
-        b.creature("worg", ox - 4, oy, oz + 3);
+        b.creature("rakefox", ox - 4, oy, oz + 3);
     }
 
     // ---- sealed vault: a shrine over stairs down to a door of unbreakable stone, opened only by a sealed key ---
@@ -504,7 +504,7 @@ public final class SitePiece extends StructurePiece {
         b.chest(ox + 1, L + 1, oz + 22, Direction.NORTH, "vault");
         b.chest(ox - 3, L, oz + 19, Direction.EAST, "vault");
         b.chest(ox + 3, L, oz + 19, Direction.WEST, "vault");
-        b.creature("basilisk", ox - 2, L, oz + 17, 120, 13, null);
-        b.creature("manticore", ox + 2, L, oz + 17, 120, 13, null);
+        b.creature("sourglass", ox - 2, L, oz + 17, 120, 13, null);
+        b.creature("quillwing", ox + 2, L, oz + 17, 120, 13, null);
     }
 }

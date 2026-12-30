@@ -326,7 +326,7 @@
       "radiusBlocks": 5,
       "geometry": "SELF"
     },
-    "spell_fire_bolt": {
+    "spell_ember_pin": {
       "motif": "EMBER",
       "shape": "aimed",
       "visualClass": "SPELL",
@@ -344,7 +344,7 @@
       "radiusBlocks": 5,
       "geometry": "TARGET_LINE"
     },
-    "spell_lightning_bolt": {
+    "spell_arc_needle": {
       "motif": "ARC",
       "shape": "aimed",
       "visualClass": "SPELL",
@@ -425,7 +425,7 @@
       "radiusBlocks": 5,
       "geometry": "SELF"
     },
-    "spell_blink": {
+    "spell_foldstep": {
       "motif": "BLINK",
       "shape": "self",
       "visualClass": "SPELL",
@@ -434,7 +434,7 @@
       "radiusBlocks": 5,
       "geometry": "SELF"
     },
-    "spell_haste": {
+    "spell_quicken_circuit": {
       "motif": "AURA",
       "shape": "self",
       "visualClass": "SPELL",
@@ -461,7 +461,7 @@
       "radiusBlocks": 4,
       "geometry": "TARGET_SPHERE"
     },
-    "spell_chain_lightning": {
+    "spell_static_bloom": {
       "motif": "CHAIN",
       "shape": "area",
       "visualClass": "SPELL",
@@ -524,7 +524,7 @@
       "radiusBlocks": 5,
       "geometry": "SELF"
     },
-    "spell_feather_fall": {
+    "spell_wind_cradle": {
       "motif": "AURA",
       "shape": "self",
       "visualClass": "SPELL",

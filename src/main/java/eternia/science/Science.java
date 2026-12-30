@@ -200,10 +200,10 @@ public final class Science {
         });
         game.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent e) -> ScienceCommand.register(e.getDispatcher()));
         game.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
-            if (e.getSource().getEntity() instanceof ServerPlayer p && !eternia.dev.Mock.is(p) && net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString().equals("eternia:steam_mephit"))
+            if (e.getSource().getEntity() instanceof ServerPlayer p && !eternia.dev.Mock.is(p) && net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString().equals("eternia:mistkite"))
                 Research.quest(p, "p2");
             if (e.getSource().getEntity() instanceof ServerPlayer p && !eternia.dev.Mock.is(p)) switch (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString()) {
-                case "eternia:phase_spider" -> Research.quest(p, "b6");
+                case "eternia:gloam_spinner" -> Research.quest(p, "b6");
                 case "eternia:dawn_colossus" -> Research.quest(p, "p6");
                 default -> {}
             }

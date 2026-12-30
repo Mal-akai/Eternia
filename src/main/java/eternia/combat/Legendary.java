@@ -148,9 +148,9 @@ public final class Legendary {
         return did;
     }
 
-    /** CI: a hydra shrugs off three slowing effects but not the fourth, and its legendary actions answer foes and run out each round. */
+    /** CI: a delta_maw shrugs off three slowing effects but not the fourth, and its legendary actions answer foes and run out each round. */
     public static String test(ServerLevel w, ServerPlayer player) {
-        var b = eternia.creature.Creatures.BEASTS.get("hydra").get().create(w, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        var b = eternia.creature.Creatures.BEASTS.get("delta_maw").get().create(w, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         var pig1 = net.minecraft.world.entity.EntityTypes.PIG.create(w, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         var pig2 = net.minecraft.world.entity.EntityTypes.PIG.create(w, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         if (b == null || pig1 == null || pig2 == null) return "legendary: could not spawn";
@@ -163,7 +163,7 @@ public final class Legendary {
         for (int i = 0; i < 4; i++) { b.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 200, 0)); took.append(b.hasEffect(MobEffects.SLOWNESS) ? "Y" : "n"); b.removeEffect(MobEffects.SLOWNESS); }
         boolean helpful = b.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
         String a1 = act(w, b, true), a2 = act(w, b, true), a3 = act(w, b, true);
-        String r = "legendary: hydra is legendary " + is(b) + ", effects taken " + took + " (resists 3 then one lands), helpful effect allowed " + helpful
+        String r = "legendary: delta_maw is legendary " + is(b) + ", effects taken " + took + " (resists 3 then one lands), helpful effect allowed " + helpful
             + ", " + resistances(b) + " resistances left; one round's actions: " + a1 + " / " + a2 + " / " + (a3.isEmpty() ? "spent" : a3)
             + "; a pig is not legendary " + !is(pig1);
         b.discard(); pig1.discard(); pig2.discard();

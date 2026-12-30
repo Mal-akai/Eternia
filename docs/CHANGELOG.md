@@ -1,5 +1,13 @@
 # Living World flora and Nature Control — 29 Dec 2026
 
+## Unreleased — Original creature roster and Mana formulae
+
+- Replace the 44 SRD-derived creatures with entirely new Eternia species, with new registry IDs, models, animations, textures, eggs, notes, depictions, drops and biome placement.
+- Convert the 15 adapted structured spells into original Mana formulae and remove six remaining overlapping legacy spell titles. Replace associated scroll recipes and references.
+- Reconnect monster parts, armour, minikins, bounties, science research, world sites and dungeon themes to the new content. This is intentionally save-breaking at Noxys's request; no legacy aliases.
+- Historical license credit remains while older adapted rules are audited separately.
+
+
 Author: Aristotle. Requested by GOD/Noxys.
 
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
