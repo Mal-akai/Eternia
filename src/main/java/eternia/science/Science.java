@@ -59,6 +59,20 @@ public final class Science {
     static final DeferredBlock<Grid.Electromagnet> ELECTROMAGNET = BLOCKS.registerBlock("electromagnet", Grid.Electromagnet::new, Science::metal);
     static final DeferredBlock<Grid.Refinery> REFINERY = BLOCKS.registerBlock("arcane_refinery", Grid.Refinery::new, Science::metal);
     static final DeferredBlock<Grid.Coil> COIL = BLOCKS.registerBlock("arc_coil", Grid.Coil::new, Science::metal);
+    static final DeferredBlock<Packs.Battery> BATTERY = BLOCKS.registerBlock("mana_battery", Packs.Battery::new,
+        () -> metal().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
+    static final DeferredBlock<Computer> COMPUTER = BLOCKS.registerBlock("rune_computer", Computer::new, () -> metal().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
+    static final DeferredItem<Packs.Pack> BATTERY_ITEM = ITEMS.registerItem("mana_battery", p -> new Packs.Pack(BATTERY.get(), p.stacksTo(1).useBlockDescriptionPrefix()));
+    private static final net.minecraft.tags.TagKey<Block> DRILLS = net.minecraft.tags.BlockTags.create(net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", "mineable/power_drill"));
+    static final DeferredItem<Packs.Drill> DRILL = ITEMS.registerItem("power_drill", p -> new Packs.Drill(p.tool(new net.minecraft.world.item.ToolMaterial(
+        net.minecraft.tags.BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1500, 12, 2, 10, Suit.PLATE.repairIngredient()), DRILLS, 2, -2.8f, 0)));
+    static final DeferredItem<Coilgun> COILGUN = ITEMS.registerItem("coilgun", p -> new Coilgun(p.durability(500)));
+    static final DeferredItem<Jammer.Breaker> BREAKER = ITEMS.registerItem("spell_breaker", p -> new Jammer.Breaker(p.stacksTo(1)));
+    private static DeferredItem<Suit.Plate> exo(String name, net.minecraft.world.item.equipment.ArmorType t) { return ITEMS.registerItem("exo_" + name, p -> new Suit.Plate(p.humanoidArmor(Suit.PLATE, t))); }
+    static final java.util.List<DeferredItem<Suit.Plate>> EXO = java.util.List.of(exo("helmet", net.minecraft.world.item.equipment.ArmorType.HELMET), exo("chestplate", net.minecraft.world.item.equipment.ArmorType.CHESTPLATE),
+        exo("leggings", net.minecraft.world.item.equipment.ArmorType.LEGGINGS), exo("boots", net.minecraft.world.item.equipment.ArmorType.BOOTS));
+    static final DeferredItem<Worker.Kit> WORKER_ITEM = ITEMS.registerItem("rune_golem", p -> new Worker.Kit(p.stacksTo(1)));
+    static final DeferredItem<Worker.Tablet> TABLET = ITEMS.registerItem("order_tablet", p -> new Worker.Tablet(p.stacksTo(1)));
     static final DeferredItem<Item> BOLT = ITEMS.registerSimpleItem("iron_bolt"), IRON_SHOT = ITEMS.registerSimpleItem("iron_shot"), COPPER_SHOT = ITEMS.registerSimpleItem("copper_shot"),
         BALL = ITEMS.registerSimpleItem("cannonball", () -> new Item.Properties().stacksTo(16));
     static final DeferredItem<Guns.Repeater> REPEATER = ITEMS.registerItem("repeating_crossbow", p -> new Guns.Repeater(p.durability(500)));
@@ -85,7 +99,9 @@ public final class Science {
     }
     static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<Motor>>
         CAR = motor("car", Motor.Kind.CAR, 1.9f, 1.3f), BIKE = motor("motorbike", Motor.Kind.BIKE, .9f, 1.1f), BOAT = motor("motorboat", Motor.Kind.BOAT, 1.8f, .7f);
-    private static final java.util.List<DeferredItem<BlockItem>> MACHINES = java.util.stream.Stream.of(SHAFT, GEARBOX, WIND, WATER, BOILER, PUMP, LATHE, WARD, HOIST, RAIL, CANNON, GENERATOR, CABLE, ELECTROMAGNET, REFINERY, COIL).map(ITEMS::registerSimpleBlockItem).toList();
+    static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<Worker>> WORKER =
+        ENTITIES.<Worker>registerEntityType("rune_golem", Worker::new, net.minecraft.world.entity.MobCategory.MISC, b -> b.sized(.9f, 1.7f).clientTrackingRange(10));
+    private static final java.util.List<DeferredItem<BlockItem>> MACHINES = java.util.stream.Stream.of(SHAFT, GEARBOX, WIND, WATER, BOILER, PUMP, LATHE, WARD, HOIST, RAIL, CANNON, GENERATOR, CABLE, ELECTROMAGNET, REFINERY, COIL, COMPUTER).map(ITEMS::registerSimpleBlockItem).toList();
     static final DeferredItem<Item> PARTS = ITEMS.registerSimpleItem("machine_parts");
     static final DeferredItem<Item> LENS = ITEMS.registerSimpleItem("scholars_lens", () -> new Item.Properties().stacksTo(1));
     static final DeferredItem<Item> GAUGE = ITEMS.registerSimpleItem("mana_gauge", () -> new Item.Properties().stacksTo(1));
@@ -93,11 +109,12 @@ public final class Science {
     public static void register(IEventBus bus) {
         TABS.register("science", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.eternia.science"))
             .icon(() -> new ItemStack(GAUGE.get())).displayItems((params, out) -> {
-                out.accept(DESK_ITEM.get()); out.accept(PARTS.get()); out.accept(MAGNET_ITEM.get()); MACHINES.forEach(m -> out.accept(m.get())); out.accept(LENS.get()); out.accept(GAUGE.get());
-                for (var i : java.util.List.of(REPEATER, BOLT, RIFLE, IRON_SHOT, COPPER_SHOT, BALL, GAUNTLET, SCANNER, CAR_ITEM, BIKE_ITEM, BOAT_ITEM, AIRSHIP_ITEM)) out.accept(i.get());
+                out.accept(DESK_ITEM.get()); out.accept(PARTS.get()); out.accept(MAGNET_ITEM.get()); MACHINES.forEach(m -> out.accept(m.get())); out.accept(BATTERY_ITEM.get()); out.accept(LENS.get()); out.accept(GAUGE.get());
+                for (var i : java.util.List.of(REPEATER, BOLT, RIFLE, IRON_SHOT, COPPER_SHOT, BALL, GAUNTLET, SCANNER, DRILL, COILGUN, BREAKER, EXO.get(0), EXO.get(1), EXO.get(2), EXO.get(3), WORKER_ITEM, TABLET, CAR_ITEM, BIKE_ITEM, BOAT_ITEM, AIRSHIP_ITEM)) out.accept(i.get());
             }).build());
         BLOCKS.register(bus); ITEMS.register(bus); TABS.register(bus); ENTITIES.register(bus);
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) ScienceClient.install(bus);
+        bus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) -> e.put(WORKER.get(), Worker.attributes().build()));
         bus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
             r.playToClient(ScienceSync.TYPE, ScienceSync.CODEC, (m, c) -> eternia.codex.SciencePanel.receive(m));
@@ -105,7 +122,10 @@ public final class Science {
         });
         var game = NeoForge.EVENT_BUS;
         game.addListener(Research::tick);
-        game.addListener((net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p && p.isAlive()) Minds.warn(p); });
+        game.addListener((net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p && p.isAlive()) { Minds.warn(p); Suit.tick(p); } });
+        game.addListener(Packs::dig);
+        game.addListener(Jammer::hurt);
+        game.addListener(Shots::found);
         game.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && !eternia.dev.Mock.is(p)) Research.sync(p, false); });
         game.addListener((LevelTickEvent.Post e) -> {
             if (e.getLevel() instanceof ServerLevel l && l.getGameTime() % ManaField.STEP == 0) ManaField.of(l).step(l, l.getGameTime());
@@ -117,6 +137,7 @@ public final class Science {
         game.addListener(Transport::cart);
         game.addListener((net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && p.isAlive() && e.getSource().getEntity() instanceof net.minecraft.world.entity.monster.Creeper && !eternia.dev.Mock.is(p)) Research.quest(p, "w2");
+            if (e.getSource().getEntity() instanceof ServerPlayer p && p != e.getEntity() && !eternia.dev.Mock.is(p) && Jammer.casting(e.getEntity())) Research.quest(p, "f4");
         });
         game.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent e) -> ScienceCommand.register(e.getDispatcher()));
         game.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
@@ -132,6 +153,7 @@ public final class Science {
             }
         });
         game.addListener((net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) -> {
+            if (e.getEntity() instanceof net.minecraft.world.entity.animal.golem.IronGolem g && g.isPlayerCreated() && g.tickCount < 2 && !e.loadedFromDisk() && e.getLevel() instanceof ServerLevel l) Research.nearby(l, g.blockPosition(), "s4");
             if (!(e.getEntity() instanceof net.minecraft.world.entity.LightningBolt b) || !(e.getLevel() instanceof ServerLevel l)) return;
             var at = BlockPos.containing(b.getX(), b.getY() - 1e-6, b.getZ());
             if (l.isLoaded(at) && l.getBlockState(at).getBlock() instanceof net.minecraft.world.level.block.LightningRodBlock) Research.nearby(l, at, "p3");
@@ -151,15 +173,18 @@ public final class Science {
         var state = l.getBlockState(at);
         var held = e.getItemStack();
         boolean desk = state.is(DESK.get()) && !e.getEntity().isShiftKeyDown(), tool = held.is(LENS.get()) || held.is(GAUGE.get()), fill = held.is(GAUNTLET.get()) && Metals.capacity(state) > 0 && !e.getEntity().isShiftKeyDown();
+        boolean spell = state.is(COMPUTER.get()) && !Computer.scroll(held).isEmpty(), tablet = held.is(TABLET.get());
         boolean drink = held.isEmpty() && e.getEntity().isShiftKeyDown() && Metals.capacity(state) > 0;
         // An empty hand asks a machine how it is doing. A boiler also takes a bucket of water. Anything else is placed as usual.
         var machine = state.getBlock() instanceof Machines.Working w && (held.isEmpty() || w instanceof Machines.Boiler && held.is(net.minecraft.world.item.Items.WATER_BUCKET)) ? w : null;
-        if (!desk && !tool && !drink && !fill && machine == null) return;
+        if (!desk && !tool && !drink && !fill && !spell && !tablet && machine == null) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator()) return;
         if (machine != null) { tell(p, Machines.use(p, machine, state, at)); return; }
         if (desk) { Research.sync(p, true); return; }
+        if (spell) { tell(p, Computer.load(p, held, at)); return; }
+        if (tablet) { tell(p, Worker.Tablet.click(p, held, at, e.getFace() == null ? net.minecraft.core.Direction.UP : e.getFace())); return; }
         if (fill) { tell(p, Arcs.Gauntlet.fill(p, held, at)); return; }
         if (held.is(LENS.get())) { tell(p, metal(p.level(), at)); return; }
         if (held.is(GAUGE.get())) { tell(p, Metals.capacity(state) > 0 ? charge(p.level(), at) : land(p)); return; }

@@ -30,6 +30,8 @@ final class Shots {
     static final class Shot {
         final Entity by; final double muzzle, damage, drag, splash;
         Vec3 at, v; int mana, age;
+        /** Bodies it can still go through, those it already hit, its trail, and what is left lying where it lands. */
+        int through; final java.util.Set<LivingEntity> struck = new java.util.HashSet<>(); ParticleOptions spark = ParticleTypes.CRIT; net.minecraft.world.item.Item drop;
         /** @param drag share of its speed lost per block flown; @param mana what an iron shot carries, already taken from the land */
         Shot(Entity by, Vec3 at, Vec3 v, double damage, double drag, double splash, int mana) {
             this.by = by; this.at = at; this.v = v; this.muzzle = v.length(); this.damage = damage; this.drag = drag; this.splash = splash; this.mana = mana;
@@ -57,14 +59,22 @@ final class Shots {
         if (wall.getType() != HitResult.Type.MISS) to = wall.getLocation();
         LivingEntity hit = null;
         double near = Double.MAX_VALUE;
-        for (var e : l.getEntitiesOfClass(LivingEntity.class, new AABB(s.at, to).inflate(1), e -> e != s.by && e.isAlive() && !e.isSpectator())) {
+        for (var e : l.getEntitiesOfClass(LivingEntity.class, new AABB(s.at, to).inflate(1), e -> e != s.by && !s.struck.contains(e) && e.isAlive() && !e.isSpectator())) {
             var box = e.getBoundingBox().inflate(.1 + s.splash / 10);
             var p = box.contains(s.at) ? java.util.Optional.of(s.at) : box.clip(s.at, to);
             if (p.isPresent() && p.get().distanceToSqr(s.at) < near) { near = p.get().distanceToSqr(s.at); hit = e; to = p.get(); }
         }
         double far = to.distanceTo(s.at);
-        for (double d = 1; d < far; d += s.splash > 0 ? .5 : 2) { var q = s.at.lerp(to, d / far); l.sendParticles(s.splash > 0 ? (ParticleOptions) ParticleTypes.LARGE_SMOKE : ParticleTypes.CRIT, q.x, q.y, q.z, 1, 0, 0, 0, 0); }
+        for (double d = 1; d < far; d += s.splash > 0 ? .5 : 2) { var q = s.at.lerp(to, d / far); l.sendParticles(s.splash > 0 ? (ParticleOptions) ParticleTypes.LARGE_SMOKE : s.spark, q.x, q.y, q.z, 1, 0, 0, 0, 0); }
         if (hit != null) hurt(l, s, hit, s.hit());
+        if (hit != null && s.through > 0) {   // a third of its energy stays behind, and all of its Mana
+            s.through--;
+            s.struck.add(hit);
+            s.at = to;
+            rest(l, s);
+            s.v = s.v.scale(Math.sqrt(.7));
+            return true;
+        }
         if (hit != null || wall.getType() != HitResult.Type.MISS) {
             if (s.splash > 0) {
                 var c = to;
@@ -75,6 +85,7 @@ final class Shots {
             } else l.sendParticles(ParticleTypes.SMOKE, to.x, to.y, to.z, 3, .05, .05, .05, .01);
             s.at = to;
             rest(l, s);
+            if (hit == null && s.drop != null) land(l, s, wall.getDirection().getUnitVec3());
             return false;
         }
         s.at = to;
@@ -86,6 +97,17 @@ final class Shots {
         e.hurtServer(l, s.by == null ? l.damageSources().generic() : l.damageSources().thrown(s.by, s.by), (float) damage);
     }
     private static void rest(ServerLevel l, Shot s) { if (s.mana > 0) Ambient.giveLand(l, BlockPos.containing(s.at), s.mana); s.mana = 0; }
+
+    /** Iron does not vanish. A shot that hits a wall can be dug out and used again. */
+    private static void land(ServerLevel l, Shot s, Vec3 off) {
+        var q = s.at.add(off.scale(.2));
+        var e = new net.minecraft.world.entity.item.ItemEntity(l, q.x, q.y, q.z, new net.minecraft.world.item.ItemStack(s.drop), 0, .1, 0);
+        if (s.by != null) e.getPersistentData().putString("eterniaSlug", s.by.getStringUUID());
+        l.addFreshEntity(e);
+    }
+    static void found(net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent.Post e) {
+        if (e.getPlayer() instanceof net.minecraft.server.level.ServerPlayer p && !eternia.dev.Mock.is(p) && e.getItemEntity().getPersistentData().getStringOr("eterniaSlug", "").equals(p.getStringUUID())) Research.quest(p, "w4");
+    }
 
     /** A gunshot can be heard: monsters nearby with nothing better to do come and look. */
     static void bang(ServerLevel l, Vec3 at, Entity by, double reach) {

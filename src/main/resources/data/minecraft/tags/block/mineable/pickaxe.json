@@ -56,6 +56,8 @@
     "eternia_artisans:dormant",
     "eternia_artisans:obsidian_grindstone",
     "eternia_dungeons:dungeon_ore_crystal",
-    "eternia_dungeons:ore_node"
+    "eternia_dungeons:ore_node",
+    "eternia:mana_battery",
+    "eternia:rune_computer"
   ]
 }

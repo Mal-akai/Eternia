@@ -132,6 +132,7 @@ final class Guns {
             var way = p.getLookAngle();
             // Copper is 14% denser than iron, so the air slows the same size of ball less.
             var shot = new Shots.Shot(p, p.getEyePosition(), way.scale(SPEED), IRON, iron ? .0035 : .0035 * 7.87 / 8.96, 0, iron ? Shots.soak(l, p.blockPosition(), 6) : 0);
+            if (!p.isCreative()) shot.drop = iron ? Science.IRON_SHOT.get() : Science.COPPER_SHOT.get();
             Shots.fire(l, shot);
             var at = p.getEyePosition().add(way.scale(1.2)).add(0, -.15, 0);
             l.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 10, .08, .08, .08, .03);

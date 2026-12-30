@@ -80,7 +80,7 @@ final class ManaField extends SavedData {
         return Math.clamp(best, -1, 1);
     }
 
-    private double fromLand(ServerLevel l, BlockPos at, double n) {
+    double fromLand(ServerLevel l, BlockPos at, double n) {
         String k = Ambient.place(l, at);
         double purse = change.getOrDefault(k, 0d);
         if (purse < n) purse += Ambient.takeLand(l, at, (int) Math.ceil(n - purse));
@@ -88,7 +88,7 @@ final class ManaField extends SavedData {
         change.put(k, purse - got);
         return got;
     }
-    private void toLand(ServerLevel l, BlockPos at, double n) {
+    void toLand(ServerLevel l, BlockPos at, double n) {
         String k = Ambient.place(l, at);
         double purse = change.getOrDefault(k, 0d) + n;
         int whole = (int) purse;

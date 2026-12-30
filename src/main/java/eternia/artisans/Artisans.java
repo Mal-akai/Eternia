@@ -418,6 +418,7 @@ public final class Artisans {
             }
         }
         if(end==Outcome.CONTINUE){prompt(p,j,find);return;}
+        if(j.mining&&end!=Outcome.SHATTER&&tier>=3)eternia.science.Research.dug(p);
         if(!j.mining||end==Outcome.SHATTER)closeJob(p);
         if(j.mining)exhaust(j,db);else {
             j.tool.shrink(1);

@@ -124,6 +124,7 @@ grep -q "Eternia smoke: science after Study .*studying f1" smoke-client.log || f
 grep -q "Eternia smoke: hoist OK" smoke-client.log || fail "riding the hoist: $(grep -o "hoist FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: airship OK" smoke-client.log || fail "flying the airship: $(grep -o "airship FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: car OK" smoke-client.log || fail "driving the car: $(grep -o "car FAILED.*" smoke-client.log | head -1)" smoke-client.log
+grep -q "Eternia smoke: jet OK" smoke-client.log || fail "the Exo-Suit's jet: $(grep -o "jet FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: swordplay: .*OK" smoke-client.log || fail "sword moves: $(grep -o "swordplay: FAILED.*" smoke-client.log | head -1)" smoke-client.log
 [ "$code" -eq 124 ] || fail "client exited early" smoke-client.log
 echo "SMOKE client OK"

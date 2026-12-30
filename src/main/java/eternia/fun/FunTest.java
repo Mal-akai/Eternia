@@ -78,7 +78,9 @@ public final class FunTest {
         int gy = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.getX() - 2, c.getZ() + 6) - 1;
         check(bad, "no Gobbler at the foot", l.getBlockState(new BlockPos(c.getX() - 2, gy, c.getZ() + 6)).is(Fun.GOBBLER.get()));
         for (var q : BlockPos.betweenClosed(c.offset(-8, 0, -8), c.offset(7, 16, 7))) if (!l.getBlockState(q).isAir()) { if (l.getBlockEntity(q) instanceof RandomizableContainerBlockEntity chest) chest.setLootTable(null); l.setBlock(q, Blocks.AIR.defaultBlockState(), 2); }
-        // The foot and the two low caps found real ground, far below this stage.
+        // So did the stems of the high caps: left standing, they get in the way of tests that need open air near spawn.
+        for (var stem : BlockPos.betweenClosed(new BlockPos(c.getX() - 7, y - 1, c.getZ() - 7), new BlockPos(c.getX() + 6, c.getY(), c.getZ() + 7))) if (l.getBlockState(stem).is(Fun.STEM.get())) l.setBlock(stem, Blocks.AIR.defaultBlockState(), 2);
+        // The Gobbler and the two low caps found real ground, far below this stage.
         for (var low : BlockPos.betweenClosed(new BlockPos(c.getX() - 7, l.getMinY(), c.getZ() + 3), new BlockPos(c.getX() + 6, c.getY(), c.getZ() + 7))) if (l.getBlockState(low).getBlock() instanceof BoingShroom) l.setBlock(low, Blocks.AIR.defaultBlockState(), 2);
         for (int q = y - 1; q <= gy; q++) { var w = new BlockPos(c.getX() - 2, q, c.getZ() + 6); if (l.getBlockState(w).is(Fun.GOBBLER.get())) l.setBlock(w, Blocks.AIR.defaultBlockState(), 2); }
 

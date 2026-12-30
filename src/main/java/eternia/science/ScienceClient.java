@@ -22,10 +22,57 @@ final class ScienceClient {
     private ScienceClient() {}
     static void install(IEventBus bus) { bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
         e.registerEntityRenderer(Science.AIRSHIP.get(), c -> new Ship<>(c, "airship_body", 4, 2));
+        e.registerEntityRenderer(Science.WORKER.get(), Golem::new);
         e.registerEntityRenderer(Science.CAR.get(), c -> new Ship<>(c, "car_body", 2.2f, 1.2f));
         e.registerEntityRenderer(Science.BIKE.get(), c -> new Ship<>(c, "motorbike_body", 1.6f, .5f));
         e.registerEntityRenderer(Science.BOAT.get(), c -> new Ship<>(c, "motorboat_body", 2.4f, 1));
     }); }
+
+    /** The golem, put together from a body, two arms and two legs that swing as it walks. */
+    private static final class Golem extends EntityRenderer<Worker, Golem.Pose> {
+        static final class Pose extends net.minecraft.client.renderer.entity.state.EntityRenderState {
+            final net.minecraft.client.renderer.item.ItemStackRenderState[] parts = {new net.minecraft.client.renderer.item.ItemStackRenderState(), new net.minecraft.client.renderer.item.ItemStackRenderState(), new net.minecraft.client.renderer.item.ItemStackRenderState()};
+            float yaw, walk, pace, arm, fall, shake; boolean awake;
+        }
+        private final ItemModelResolver models;
+        private final ItemStack[] parts = new ItemStack[3];
+        Golem(EntityRendererProvider.Context c) { super(c); models = c.getItemModelResolver(); shadowRadius = .5f; }
+        @Override public Pose createRenderState() { return new Pose(); }
+        @Override public void extractRenderState(Worker g, Pose out, float part) {
+            super.extractRenderState(g, out, part);
+            for (int i = 0; i < 3; i++) {
+                if (parts[i] == null) { parts[i] = new ItemStack(Science.WORKER_ITEM.get()); parts[i].set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("eternia", "rune_golem_" + new String[]{"body", "arm", "leg"}[i])); }
+                models.updateForNonLiving(out.parts[i], parts[i], ItemDisplayContext.NONE, g);
+            }
+            out.yaw = net.minecraft.util.Mth.rotLerp(part, g.yBodyRotO, g.yBodyRot);
+            out.walk = g.walkAnimation.position(part);
+            out.pace = Math.min(1, g.walkAnimation.speed(part));
+            out.arm = Math.max(0, g.arm - part) / 10;
+            out.fall = g.deathTime > 0 ? Math.min(1, (g.deathTime + part) / 20) : 0;
+            out.shake = g.hurtTime > 0 ? (float) Math.sin(g.hurtTime * 2) * 4 : 0;
+            out.awake = g.awake();
+        }
+        private static void part(net.minecraft.client.renderer.item.ItemStackRenderState item, Pose s, PoseStack pose, SubmitNodeCollector out, float x, float y, float turn) {
+            pose.pushPose();
+            pose.translate(x / 16, y / 16, 0);
+            pose.rotateDegrees(Axis.XP, turn);
+            item.submit(pose, out, s.lightCoords, OverlayTexture.NO_OVERLAY, s.outlineColor);
+            pose.popPose();
+        }
+        @Override public void submit(Pose s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
+            pose.pushPose();
+            pose.rotateDegrees(Axis.YP, 180 - s.yaw);
+            pose.rotateDegrees(Axis.ZP, s.fall * 90 + s.shake);
+            float step = (float) Math.sin(s.walk * .7f) * 35 * s.pace, down = s.awake ? 0 : -1.2f;   // with no power it slumps
+            part(s.parts[0], s, pose, out, 0, 16 + down, s.awake ? 0 : -14);
+            for (int side = -1; side < 2; side += 2) {
+                part(s.parts[1], s, pose, out, side * 8.4f, 20 + down, step * side + s.arm * s.arm * 110 + (s.awake ? 0 : 12));
+                part(s.parts[2], s, pose, out, side * 3.2f, 8, -step * side);
+            }
+            pose.popPose();
+            super.submit(s, pose, out, camera);
+        }
+    }
 
     private static final class State extends ThrownItemRenderState { float yaw, shake; }
     private static final class Ship<T extends Craft> extends EntityRenderer<T, State> {

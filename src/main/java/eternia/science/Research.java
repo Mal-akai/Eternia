@@ -135,6 +135,16 @@ public final class Research {
         if (list(j, "sciSeen").size() == 10) quest(p, "s3");
     }
 
+    /** An Epic deposit, or a rarer one, mined out whole. */
+    public static void dug(ServerPlayer p) { if (!eternia.dev.Mock.is(p)) quest(p, "p4"); }
+    /** A pattern traced by hand at an enchanting table, one more of the sums a computer will do. */
+    public static void traced(ServerPlayer p, String key) {
+        var j = PlayerPoints.journal(p);
+        if (eternia.dev.Mock.is(p) || list(j, "sciTraced").size() >= 10 || !add(j, "sciTraced", key)) return;
+        PlayerPoints.save(p);
+        if (list(j, "sciTraced").size() == 10) quest(p, "m4");
+    }
+
     /** Mana went through a pump near these players. */
     static void pumped(ServerLevel l, BlockPos at, double n) {
         for (var p : l.players()) {
@@ -174,6 +184,7 @@ public final class Research {
         if (id.equals("all") || id.equals(j.getStringOr("sciNow", ""))) j.remove("sciNow");
         if (id.equals("all") || id.equals("p1")) j.remove("sciStorm");
         if (id.equals("all") || id.equals("m2")) j.remove("sciPumped");
+        if (id.equals("all") || id.equals("m4")) j.remove("sciTraced");
         if (id.equals("all") || id.equals("s3")) j.remove("sciSeen");
         PlayerPoints.save(p);
         sync(p, false);
@@ -190,6 +201,9 @@ public final class Research {
         if (p.getMainHandItem().has(DataComponents.LODESTONE_TRACKER) || p.getOffhandItem().has(DataComponents.LODESTONE_TRACKER)) quest(p, "f1");
         var j = PlayerPoints.journal(p);
         if (j.getIntOr("smithXP", 0) > 0) quest(p, "m1");
+        boolean dressed = true;
+        for (var s : Suit.SLOTS) dressed &= BuiltInRegistries.ITEM.getKey(p.getItemBySlot(s).getItem()).getPath().startsWith("forged_");
+        if (dressed) quest(p, "b4");
         if (p.getY() > 250) quest(p, "b2");
         if (p.getStats().getValue(Stats.CUSTOM.get(Stats.HORSE_ONE_CM)) >= 100_000) quest(p, "b3");
         if (eternia.forging.Forging.pure(p.getMainHandItem())) quest(p, "m3");

@@ -58,7 +58,7 @@ final class Arcs {
         int n = 0;
         for (var slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             String id = BuiltInRegistries.ITEM.getKey(e.getItemBySlot(slot).getItem()).getPath();
-            if (id.startsWith("iron_") || id.startsWith("golden_") || id.startsWith("copper_") || id.startsWith("chainmail_") || id.startsWith("netherite_") || id.startsWith("forged_")) n++;
+            if (id.startsWith("iron_") || id.startsWith("golden_") || id.startsWith("copper_") || id.startsWith("chainmail_") || id.startsWith("netherite_") || id.startsWith("forged_") || id.startsWith("exo_")) n++;
         }
         return 1 - .1 * n;
     }
@@ -133,12 +133,13 @@ final class Arcs {
         static void tip(ItemStack s, Tip t) { CustomData.update(DataComponents.CUSTOM_DATA, s, x -> x.putInt("eterniaTip", t.ordinal())); }
 
         /** The body closest to where the player looks, inside a cone of about 12 degrees. */
-        static LivingEntity aim(ServerLevel l, Player p) {
+        static LivingEntity aim(ServerLevel l, Player p) { return aim(l, p, RANGE); }
+        static LivingEntity aim(ServerLevel l, Player p, double range) {
             var eye = p.getEyePosition();
             var look = p.getLookAngle();
-            return l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(RANGE), e -> e != p && e.isAlive() && !e.isSpectator() && e != p.getVehicle()
+            return l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(range), e -> e != p && e.isAlive() && !e.isSpectator() && e != p.getVehicle()
                     && !(e instanceof Player o && !p.canHarmPlayer(o)) && !(e instanceof net.minecraft.world.entity.TamableAnimal t && t.isOwnedBy(p)))
-                .stream().filter(e -> { var to = middle(e).subtract(eye); double d = to.length(); return d <= RANGE && (to.dot(look) / d > .978 || e.getBoundingBox().inflate(.2).clip(eye, eye.add(look.scale(RANGE))).isPresent()) && open(l, eye, middle(e), p); })
+                .stream().filter(e -> { var to = middle(e).subtract(eye); double d = to.length(); return d <= range && (to.dot(look) / d > .978 || e.getBoundingBox().inflate(.2).clip(eye, eye.add(look.scale(range))).isPresent()) && open(l, eye, middle(e), p); })
                 .min(Comparator.comparingDouble(e -> { var to = middle(e).subtract(eye); return -to.dot(look) / to.length() + to.length() / 100; })).orElse(null);
         }
         @Override public InteractionResult use(Level level, Player p, InteractionHand hand) {
