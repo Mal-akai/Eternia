@@ -2152,3 +2152,5 @@ Author: Claude, while checking Aristotle's four pull requests (#161, #162, #165,
 
 - Guild dogs no longer multiply. The check for missing dogs ran before the creatures of a loading chunk were there, so every so often two more were added and saved. It now waits, and removes extras. They also stay seated after a reload.
 - Sky Reaver's flight and hover, Sovereign Sky and the pushes and pulls of the new laws use a player's real movement. Before, they stopped a flying player dead four times a second.
+- The 50 new skills have their rarity in power_rarities.json. Without it they showed as "Unrated" and the client launch test failed; tools/validate_native_laws.py checks for it now.
+- Codex and enchanting table: the race name and the title no longer touch the painted frame.

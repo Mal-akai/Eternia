@@ -14,3 +14,6 @@ assert all(p['id'].endswith(('_mythic','_transcendent')) for p in native)
 source=(ROOT/'src/main/java/eternia/unique/NextLaws.java').read_text()
 assert all('"'+path+'"' in source for path in batch2)
 print(f'{len(paths)} paths; {len(native)} native, {sum(len(p["skills"]) for p in native)} native skills')
+rated=json.loads((ROOT/'src/main/resources/eternia/registry/power_rarities.json').read_text())['skills']
+unrated=[s['id'] for p in paths for s in p['skills'] if isinstance(s,dict) and s['id'] not in rated]
+assert not unrated,('no rarity in power_rarities.json',unrated)

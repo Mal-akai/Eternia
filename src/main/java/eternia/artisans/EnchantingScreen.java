@@ -48,7 +48,7 @@ final class EnchantingScreen extends AbstractContainerScreen<EnchantingMenu> {
     @Override protected void extractLabels(GuiGraphicsExtractor g,int mx,int my){
         // Drawn before the slots, relative to the window's corner.
         eternia.client.PaintedMenus.enchanting(g,0,0);
-        g.text(font,title.copy().withStyle(net.minecraft.ChatFormatting.BOLD),8,5,RuneScreen.GOLD,false);
+        g.text(font,title.copy().withStyle(net.minecraft.ChatFormatting.BOLD),8,6,RuneScreen.GOLD,false);
         for(var slot:menu.slots)box(g,slot.x,slot.y,16,16);
         int tier=Ink.tier(menu.ink());
         if(tier<0){
