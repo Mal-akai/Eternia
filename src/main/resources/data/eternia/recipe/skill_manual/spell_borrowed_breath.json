@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:pufferfish",
+    "minecraft:prismarine_shard",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_borrowed_breath"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: Borrowed Breath",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/water"
+    }
+  }
+}

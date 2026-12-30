@@ -1,3 +1,9 @@
+# Thirteen new scroll spells — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Added ten Demonic hexes/blessings and one spell in each other tradition. Existing spell IDs preserved; the already playable colonoscopies remain general Magik. New recipes, recipe advancements, shared seals and advanced scroll loot. No new contract; all steps use the existing spell engine. Static checks of new entries, costs, unique recipes and operations passed; full checker and CI pending; all numbers provisional.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.

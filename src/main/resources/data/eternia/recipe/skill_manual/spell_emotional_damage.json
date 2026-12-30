@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:poppy",
+    "minecraft:fermented_spider_eye",
+    "minecraft:ink_sac"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_emotional_damage"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: Emotional Damage",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/shade"
+    }
+  }
+}

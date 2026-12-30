@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:iron_ingot",
+    "minecraft:iron_nugget",
+    "minecraft:fermented_spider_eye"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_hex_of_heavy_pockets"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: Hex of Heavy Pockets",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/stone"
+    }
+  }
+}
