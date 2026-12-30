@@ -1,0 +1,359 @@
+package eternia.death;
+
+import com.eternia.glory.shop.Purse;
+import eternia.artisans.PlayerPoints;
+import eternia.fun.Fun;
+import eternia.text.Emphasis;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.decoration.Mannequin;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ResolvableProfile;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/**
+ * What is left of a player who died (GOD/Noxys, 29 Dec 2026: "a way for players to get their bodies back in a fun but
+ * balanced way rather than having to travel 5000 blocks away and dying 6 times on the way"). Everything they carried
+ * stays with the body, slot by slot, together with part of their Tao. Rules: docs/DEATH.md.
+ *
+ * <p>Bodies are saved inside their owner's own player data, so items and inventory are always written together and can
+ * be neither lost nor doubled by a crash. The figure lying in the world is only a picture of that record.
+ */
+public final class Fallen {
+    private Fallen() {}
+
+    /** Share of the Tao held that stays with the body, runs that may fail before it comes home anyway, and the fee in God Coins. */
+    static final double TAO = .2;
+    static final int TRIES = 3, FEE = 1;
+    /** Deaths this close together (ticks) make the Reaper faster, up to this many steps. */
+    static final int MEMORY = 20 * 60 * 20, WORST = 4;
+    private static final double TOUCH = 1.4, SEEN = 96;
+    private static final String KEPT = "eternia_fallen", MARK = "eternia_fallen";
+
+    /** The last solid, dry place each player stood on, outside dungeons and menu rooms. */
+    private record Place(ResourceKey<Level> dim, Vec3 at) {}
+    private static final Map<UUID, Place> SAFE = new HashMap<>();
+    /** What was in each slot at the moment of death, until the drops are gathered. */
+    private static final Map<ServerPlayer, ItemStack[]> WORN = new WeakHashMap<>();
+    /** The figures now in the world, by owner and body. */
+    private static final Map<String, Mannequin> FIGURES = new HashMap<>();
+    private static final Map<ServerPlayer, Integer> GREET = new WeakHashMap<>(), TOLD = new WeakHashMap<>();
+
+    static void register() {
+        var bus = NeoForge.EVENT_BUS;
+        bus.addListener(EventPriority.LOWEST, (LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && real(p)) dying(p); });
+        bus.addListener(EventPriority.LOWEST, (LivingDropsEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && real(p)) fall(p, e); });
+        bus.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && !e.isEndConquered() && !bodies(p).isEmpty()) GREET.put(p, 30); });
+        bus.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && !bodies(p).isEmpty()) p.sendSystemMessage(Emphasis.CHAT.of("**Your body is still waiting for you.** Press ").append(Component.keybind("key.eternia.body").withStyle(net.minecraft.ChatFormatting.GREEN, net.minecraft.ChatFormatting.BOLD)).append(" to get it back.")); });
+        bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { for (var b : list(p)) hide(p, b); SAFE.remove(p.getUUID()); } });
+        bus.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) tick(p); });
+        bus.addListener((EntityJoinLevelEvent e) -> { if (e.loadedFromDisk() && e.getEntity().entityTags().contains(MARK)) e.setCanceled(true); });
+        bus.addListener(Fallen::touched);
+    }
+    private static boolean real(ServerPlayer p) { return !(p instanceof FakePlayer); }
+
+    // ---- the record ------------------------------------------------------------------------------------------------
+
+    static CompoundTag data(ServerPlayer p) {
+        CompoundTag all = p.getPersistentData(), kept = all.getCompoundOrEmpty(Player.PERSISTED_NBT_TAG);
+        all.put(Player.PERSISTED_NBT_TAG, kept);
+        CompoundTag mine = kept.getCompoundOrEmpty(KEPT);
+        kept.put(KEPT, mine);
+        return mine;
+    }
+    private static ListTag bodies(ServerPlayer p) {
+        var d = data(p);
+        var l = d.getListOrEmpty("bodies");
+        d.put("bodies", l);
+        return l;
+    }
+    /** The bodies of this player, newest first. Each is the saved record itself: changing it changes the save. */
+    static List<CompoundTag> list(ServerPlayer p) {
+        var out = new ArrayList<CompoundTag>();
+        for (Tag t : bodies(p)) if (t instanceof CompoundTag c) out.add(0, c);
+        return out;
+    }
+    static CompoundTag find(ServerPlayer p, int id) { for (var b : list(p)) if (id(b) == id) return b; return null; }
+    public static boolean waiting(ServerPlayer p) { return !bodies(p).isEmpty(); }
+    static int id(CompoundTag b) { return b.getIntOr("id", 0); }
+    static Vec3 at(CompoundTag b) { return new Vec3(b.getDoubleOr("x", 0), b.getDoubleOr("y", 0), b.getDoubleOr("z", 0)); }
+    static ServerLevel level(ServerPlayer p, CompoundTag b) { return p.level().getServer().getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse(b.getStringOr("dim", "minecraft:overworld")))); }
+    static void place(CompoundTag b, ServerLevel l, Vec3 at) { b.putString("dim", l.dimension().identifier().toString()); b.putDouble("x", at.x); b.putDouble("y", at.y); b.putDouble("z", at.z); }
+    /** The Tao still in the body: a third of it is gone with every failed run. */
+    static int tao(CompoundTag b) { return b.getIntOr("tao", 0) * Math.max(0, TRIES - b.getIntOr("fails", 0)) / TRIES; }
+
+    private static Tag write(ServerPlayer p, ItemStack s) { return ItemStack.CODEC.encodeStart(p.registryAccess().createSerializationContext(NbtOps.INSTANCE), s).getOrThrow(); }
+    /** Empty when it can't be read (a mod is missing); such an item is left in the record. */
+    private static ItemStack read(ServerPlayer p, Tag t) { return t == null ? ItemStack.EMPTY : ItemStack.CODEC.parse(p.registryAccess().createSerializationContext(NbtOps.INSTANCE), t).result().orElse(ItemStack.EMPTY); }
+    /** Everything in the body, for the picture and the screen. */
+    static List<ItemStack> items(ServerPlayer p, CompoundTag b) {
+        var out = new ArrayList<ItemStack>();
+        var slots = b.getCompoundOrEmpty("slots");
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++) { var s = read(p, slots.get("" + i)); if (!s.isEmpty()) out.add(s); }
+        for (Tag t : b.getListOrEmpty("more")) { var s = read(p, t); if (!s.isEmpty()) out.add(s); }
+        return out;
+    }
+
+    // ---- dying -----------------------------------------------------------------------------------------------------
+
+    static void dying(ServerPlayer p) {
+        long now = p.level().getGameTime();
+        var d = data(p);
+        d.putInt("streak", now - d.getLongOr("last", -MEMORY) < MEMORY ? Math.min(WORST, d.getIntOr("streak", 0) + 1) : 0);
+        d.putLong("last", now);
+        var inv = p.getInventory();
+        var worn = new ItemStack[inv.getContainerSize()];
+        for (int i = 0; i < worn.length; i++) worn[i] = inv.getItem(i).copy();
+        WORN.put(p, worn);
+    }
+    /** How fast the Reaper is: 0 for a first death, up to {@link #WORST}. */
+    static int streak(ServerPlayer p) { var d = data(p); return p.level().getGameTime() - d.getLongOr("last", -MEMORY) < MEMORY ? d.getIntOr("streak", 0) : 0; }
+    static void calm(ServerPlayer p) { data(p).putInt("streak", 0); data(p).putLong("last", -MEMORY); }
+
+    private static void fall(ServerPlayer p, LivingDropsEvent e) {
+        var worn = WORN.remove(p);
+        var drops = new ArrayList<ItemStack>();
+        for (var i : e.getDrops()) if (!i.getItem().isEmpty()) drops.add(i.getItem().copy());
+        if (drops.isEmpty()) return;   // nothing carried, or the world keeps inventories: there is no body to fetch
+        e.getDrops().clear();
+        lay(p, drops, worn, p.getCombatTracker().getDeathMessage().getString());
+    }
+
+    /** Leaves a body holding these items where the player fell, or at the last safe place if that spot is lava, void or a passing dungeon. */
+    static CompoundTag lay(ServerPlayer p, List<ItemStack> items, ItemStack[] worn, String how) {
+        var b = new CompoundTag();
+        var d = data(p);
+        int id = d.getIntOr("next", 1);
+        d.putInt("next", id + 1);
+        b.putInt("id", id);
+        b.putString("how", how);
+        b.putFloat("yaw", p.getYRot());
+        var slots = new CompoundTag(); var more = new ListTag();
+        var left = new ArrayList<>(items);
+        for (int i = 0; worn != null && i < worn.length; i++) {
+            if (worn[i].isEmpty()) continue;
+            for (int k = 0; k < left.size(); k++) if (ItemStack.matches(left.get(k), worn[i])) { slots.put("" + i, write(p, left.remove(k))); break; }
+        }
+        for (var s : left) more.add(write(p, s));
+        b.put("slots", slots); b.put("more", more);
+        b.putInt("tao", PlayerPoints.leaveTao(p, TAO));
+        var spot = spot(p);
+        place(b, spot == null ? (ServerLevel) p.level() : p.level().getServer().getLevel(spot.dim), spot == null ? p.position() : spot.at);
+        bodies(p).add(b);
+        return b;
+    }
+
+    private static boolean passing(ResourceKey<Level> dim) {
+        return com.eternia.dungeons.DungeonRuntime.passing(dim) || dim.equals(eternia.creation.WhiteRoom.DIMENSION) || dim.equals(eternia.progress.Sanctum.DIMENSION);
+    }
+    private static boolean burning(ServerLevel l, BlockPos at) { return l.getFluidState(at).is(FluidTags.LAVA) || l.getFluidState(at.above()).is(FluidTags.LAVA); }
+
+    /** Where the body comes to rest. */
+    private static Place spot(ServerPlayer p) {
+        var l = (ServerLevel) p.level();
+        if (!passing(l.dimension())) {
+            var at = p.blockPosition();
+            if (l.isInWorldBounds(at) && !l.getFluidState(at).isEmpty() && !burning(l, at)) return new Place(l.dimension(), p.position());   // drifting in the water
+            for (int i = 0; i < 48 && l.isInWorldBounds(at.below(i)); i++) {
+                var under = at.below(i);
+                if (burning(l, under)) break;
+                var shape = l.getBlockState(under).getCollisionShape(l, under);
+                if (!shape.isEmpty()) return new Place(l.dimension(), new Vec3(p.getX(), i == 0 ? p.getY() : under.getY() + shape.max(net.minecraft.core.Direction.Axis.Y), p.getZ()));
+            }
+        }
+        var safe = SAFE.get(p.getUUID());
+        if (safe != null && p.level().getServer().getLevel(safe.dim) != null) return safe;
+        var world = p.level().getServer().overworld();
+        return new Place(world.dimension(), Vec3.atBottomCenterOf(world.getRespawnData().pos()));
+    }
+
+    // ---- every tick ------------------------------------------------------------------------------------------------
+
+    static void tick(ServerPlayer p) {
+        SoulRun.tick(p);
+        if (!p.isAlive()) return;
+        if (GREET.containsKey(p) && !eternia.creation.Creation.pending(p) && GREET.merge(p, -1, Integer::sum) <= 0) { GREET.remove(p); open(p); }
+        if (p.tickCount % 5 != 0) return;
+        var l = (ServerLevel) p.level();
+        if (p.tickCount % 20 == 0 && p.onGround() && !p.isSpectator() && !p.isInLava() && !p.isInWater() && !passing(l.dimension())) SAFE.put(p.getUUID(), new Place(l.dimension(), p.position()));
+        if (!waiting(p)) return;
+        for (var b : list(p)) {
+            if (!l.dimension().identifier().toString().equals(b.getStringOr("dim", ""))) continue;
+            double far = at(b).distanceTo(p.position());
+            if (p.tickCount % 20 == 0) { if (far < SEEN) show(p, l, b); else hide(p, b); }
+            if (far < SEEN && far > 3 && p.tickCount % 10 == 0) for (int i = 0; i < 6; i++) l.sendParticles(p, ParticleTypes.SOUL_FIRE_FLAME, true, true, at(b).x, at(b).y + 1 + i * 2.5, at(b).z, 1, .05, .6, .05, .003);
+            if (far < TOUCH && !p.isSpectator() && !SoulRun.busy(p)) { take(p, b, "You found your body!"); return; }
+        }
+    }
+
+    private static String key(ServerPlayer p, CompoundTag b) { return p.getStringUUID() + "/" + id(b); }
+
+    /** Puts the figure in the world, or back to where it belongs. */
+    static Mannequin show(ServerPlayer p, ServerLevel l, CompoundTag b) {
+        var at = at(b).add(0, .2, 0);   // a sleeping body is drawn half in the ground
+        if (!l.isPositionEntityTicking(BlockPos.containing(at))) return null;
+        var m = FIGURES.get(key(p, b));
+        if (m != null && !m.isRemoved() && m.level() == l) { if (m.position().distanceToSqr(at) > .01) m.snapTo(at.x, at.y, at.z, b.getFloatOr("yaw", 0), 0); return m; }
+        m = EntityTypes.MANNEQUIN.create(l, EntitySpawnReason.COMMAND);
+        if (m == null) return null;
+        var look = new CompoundTag();
+        look.putBoolean("hide_description", true); look.putBoolean("immovable", true); look.putBoolean("NoGravity", true); look.putBoolean("Invulnerable", true); look.putBoolean("Silent", true);
+        look.putString("pose", "sleeping");
+        m.load(TagValueInput.create(ProblemReporter.DISCARDING, p.registryAccess(), look));
+        m.setUUID(UUID.randomUUID());
+        m.setComponent(DataComponents.PROFILE, ResolvableProfile.createResolved(p.getGameProfile()));
+        m.setMainArm(p.getMainArm());
+        m.setCustomName(Component.literal(p.getScoreboardName() + "'s body")); m.setCustomNameVisible(true);
+        m.setGlowingTag(true);
+        var slots = b.getCompoundOrEmpty("slots");
+        for (var s : net.minecraft.world.entity.player.Inventory.EQUIPMENT_SLOT_MAPPING.int2ObjectEntrySet())
+            if (s.getValue().isArmor() && s.getValue() != net.minecraft.world.entity.EquipmentSlot.BODY) m.setItemSlot(s.getValue(), read(p, slots.get("" + s.getIntKey())));
+        eternia.race.RaceLook.copy(p, m);
+        m.addTag(MARK);
+        m.snapTo(at.x, at.y, at.z, b.getFloatOr("yaw", 0), 0); m.setYHeadRot(b.getFloatOr("yaw", 0));
+        FIGURES.put(key(p, b), m);
+        l.addFreshEntity(m);
+        return m;
+    }
+    static void hide(ServerPlayer p, CompoundTag b) { var m = FIGURES.remove(key(p, b)); if (m != null) m.discard(); }
+
+    // ---- getting it back -------------------------------------------------------------------------------------------
+
+    /** Gives back everything there is room for, each thing to its own slot if that is free. True when the body is empty and gone. */
+    static boolean take(ServerPlayer p, CompoundTag b, String cheer) {
+        var inv = p.getInventory();
+        var slots = b.getCompoundOrEmpty("slots"); var more = b.getListOrEmpty("more");
+        int given = 0;
+        for (String k : List.copyOf(slots.keySet())) {
+            int i = Integer.parseInt(k);
+            var s = read(p, slots.get(k));
+            if (s.isEmpty() || i >= inv.getContainerSize() || !inv.getItem(i).isEmpty()) continue;
+            inv.setItem(i, s); slots.remove(k); given++;
+        }
+        for (String k : List.copyOf(slots.keySet())) {
+            var s = read(p, slots.get(k));
+            if (s.isEmpty()) continue;
+            int before = s.getCount(); inv.add(s);
+            if (s.getCount() < before) given++;
+            if (s.isEmpty()) slots.remove(k); else slots.put(k, write(p, s));
+        }
+        for (int i = more.size() - 1; i >= 0; i--) {
+            var s = read(p, more.get(i));
+            if (s.isEmpty()) continue;
+            int before = s.getCount(); inv.add(s);
+            if (s.getCount() < before) given++;
+            if (s.isEmpty()) more.remove(i); else more.set(i, write(p, s));
+        }
+        p.inventoryMenu.broadcastChanges();
+        int tao = tao(b);
+        if (b.getIntOr("tao", 0) > 0) {
+            PlayerPoints.returnTao(p, tao);
+            b.remove("tao");
+        }
+        int left = slots.size() + more.size();
+        var l = (ServerLevel) p.level();
+        if (left > 0) {
+            if (given > 0 || p.tickCount - TOLD.getOrDefault(p, -100) >= 60) { TOLD.put(p, p.tickCount); tell(p, "{-Your bags are full.} **" + left + " more " + (left == 1 ? "thing is" : "things are") + "** safe in your body. Make room and touch it again."); }
+            if (given == 0) return false;
+        } else {
+            hide(p, b);
+            bodies(p).remove(b);
+        }
+        l.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, p.getX(), p.getY() + 1, p.getZ(), 40, .4, .8, .4, .25);
+        sound(p, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, .8f, 1.2f);
+        Fun.cheer(p, "GOT IT BACK!", cheer + (tao > 0 ? " {+" + tao + " Tao} returned." : ""), 0x7ff0e0);
+        eternia.fun.Coach.did(p, "body");
+        return left == 0;
+    }
+
+    /** Brings the body to its owner, wherever they are, and hands everything over. */
+    static void home(ServerPlayer p, CompoundTag b, String cheer) {
+        hide(p, b);
+        place(b, (ServerLevel) p.level(), p.position());
+        take(p, b, cheer);
+    }
+
+    static boolean pay(ServerPlayer p, CompoundTag b) {
+        if (!Purse.spend(p, FEE)) { tell(p, "{-You need " + FEE + " God Coin.}"); return false; }
+        home(p, b, "Paid with **" + FEE + " God Coin**.");
+        return true;
+    }
+
+    /** A friend who finds the body sends it home. The owner clicking their own picks it up from a little further away. */
+    private static void touched(PlayerInteractEvent.EntityInteract e) {
+        if (!(e.getEntity() instanceof ServerPlayer by) || !e.getTarget().entityTags().contains(MARK)) return;
+        e.setCanceled(true); e.setCancellationResult(InteractionResult.SUCCESS);
+        if (e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND || by.isSpectator() || !by.isAlive()) return;
+        for (var p : by.level().getServer().getPlayerList().getPlayers()) for (var b : list(p)) if (FIGURES.get(key(p, b)) == e.getTarget()) { found(by, p, b); return; }
+    }
+    static void found(ServerPlayer by, ServerPlayer p, CompoundTag b) {
+        if (by == p) { take(p, b, "You found your body!"); return; }
+        if (!p.isAlive() || SoulRun.busy(p) || eternia.creation.Creation.pending(p)) { tell(by, "**" + p.getScoreboardName() + "** is not back on their feet yet. Try again in a moment."); return; }
+        home(p, b, "**" + by.getScoreboardName() + "** sent your body home!");
+        Fun.cheer(by, "GOOD FRIEND!", "You sent **" + p.getScoreboardName() + "**'s body home.", 0xffdd63);
+    }
+
+    // ---- the screen ------------------------------------------------------------------------------------------------
+
+    static String where(ServerPlayer p, CompoundTag b) {
+        String dim = b.getStringOr("dim", "");
+        return dim.equals(p.level().dimension().identifier().toString()) ? "" : net.minecraft.util.StringUtil.isNullOrEmpty(dim) ? "?" : switch (dim) {
+            case "minecraft:overworld" -> "the Overworld"; case "minecraft:the_nether" -> "the Nether"; case "minecraft:the_end" -> "the End";
+            default -> words(Identifier.parse(dim).getPath());
+        };
+    }
+    private static String words(String path) { var out = new StringBuilder("the"); for (String w : path.replace('/', '_').split("_")) if (!w.isEmpty() && !w.equals("the")) out.append(' ').append(Character.toUpperCase(w.charAt(0))).append(w.substring(1)); return out.toString(); }
+
+    static void open(ServerPlayer p) {
+        var out = new ArrayList<DeathNet.Body>();
+        for (var b : list(p)) {
+            var items = items(p, b);
+            out.add(new DeathNet.Body(id(b), where(p, b), (int) at(b).distanceTo(p.position()), b.getStringOr("how", ""), tao(b), TRIES - b.getIntOr("fails", 0), items.subList(0, Math.min(DeathNet.SHOWN, items.size())), items.size()));
+            if (out.size() == DeathNet.MOST) break;
+        }
+        if (out.isEmpty()) { tell(p, "**You have no body to fetch.** When you die, your items wait safely in your body."); return; }
+        if (p.connection != null) PacketDistributor.sendToPlayer(p, new DeathNet.Open(out, (int) Math.min(9999, Purse.total(p)), streak(p), SoulRun.choosing(p)));
+    }
+
+    static void tell(ServerPlayer p, String text) { p.sendSystemMessage(Emphasis.CHAT.of(text)); }
+    static void sound(ServerPlayer p, SoundEvent s, float volume, float pitch) { p.level().playSound(null, p.getX(), p.getY(), p.getZ(), s, SoundSource.PLAYERS, volume, pitch); }
+}

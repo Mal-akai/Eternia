@@ -5,6 +5,16 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Get your body back: the Soul Run — 29 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys: "a way for players to be able to get their bodies back in a fun but balanced way rather than having to travel 5000 blocks away and dying 6 times on the way". Names and numbers are Claude's drafts. All rules: [DEATH.md](DEATH.md).
+
+- **Your items stay safe in your body** when you die. It never despawns and nobody can loot it. **20% of your Tao** waits there too.
+- **Soul Run (free):** become a ghost 140 blocks from your body, however far away it is, and **race the Reaper** to it. Grab the soul lights to knock him back.
+- **Or** pay **1 God Coin**, walk there, or let **a friend** touch the body and send it home.
+- Caught? You lose a bit of that Tao. After **3** tries the body comes home by itself. Dying again and again makes the Reaper faster.
+- **O** or `/body` opens the choice.
+
 # Science: Ages 1 and 2 are complete — 29 Dec 2026
 
 Author: Claude. All 12 technologies of the first two ages can be learned now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).
