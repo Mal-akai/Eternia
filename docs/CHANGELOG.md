@@ -23,6 +23,17 @@ Author: Claude. Found by dying in a real Epic dungeon, at a wild dragon's den an
 - The body screen says **"Go back into the dungeon"** instead of coordinates that mean nothing there.
 - Dying with nothing on you now says **"You lost nothing"**.
 
+# Soulbinding and dead zones with two real players: fixes — 30 Dec 2026
+
+Author: Claude. GOD left the choices to Claude. Found with two players on one server: the ritual, thieves, a Legendary dungeon and living Mythical Beasts.
+
+- **Fixed: a soulbound item inside a bundle or a shulker box could be looted.** It now stays with its owner, and it flies home out of a thief's boxes too.
+- **Fixed: your body stayed locked in a dead zone after the danger was over.** When the Mythical Beast dies or the dungeon falls, you can use the **Soul Run, dogs and the bell** again.
+- **Fixed: a Mythical Beast's name covered the DEAD ZONE warning.** The warning comes back once the name is gone.
+- **Fixed: without a bed you could wake up on the roof of the bell tower** in Veyr, with no way down.
+- **Fixed: a life-stealing bite on somebody with thorns** could kill you and leave you stuck on the death screen.
+- The ritual no longer shows stray signs before the first hit, and a line of the body screen fits again.
+
 # The guide teaches bosses, dead zones and soulbinding — 30 Dec 2026
 
 Author: Claude. GOD left the choice of work to Claude. Codex > Guide is 39 steps now.

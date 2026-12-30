@@ -145,6 +145,9 @@ public final class DeathTest {
             stage = "a dungeon that is over"; go(a, .5); a = die(a); go(a, 4.5); body = Fallen.list(a).get(0); body.putInt("zone", Zones.Zone.DEAD.ordinal()); body.putString("run", java.util.UUID.randomUUID().toString()); var door = new net.minecraft.nbt.CompoundTag(); Fallen.place(door, l, died.add(300, 0, 0)); body.put("door", door); step(a, 21);
             check(Fallen.zone(body) == Zones.Zone.WILD && !body.contains("run") && Fallen.at(body).distanceTo(died) > 299 && Fallen.stuck(a, body) == null && Fallen.ring(a) && packed(a), "kept its body: " + told(a));
 
+            stage = "a beast that is gone"; go(a, .5); a = die(a); go(a, 4.5); body = Fallen.list(a).get(0); body.putInt("zone", Zones.Zone.DEAD.ordinal()); body.putString("beast", "aurelith"); body.putString("beastId", java.util.UUID.randomUUID().toString()); step(a, 21);
+            check(Fallen.zone(body) == Zones.Zone.WILD && Fallen.at(body).distanceTo(died) < 2 && Fallen.ring(a) && packed(a), "still holds the body: " + told(a));
+
             stage = "a room that will not last"; var room = l.getServer().getLevel(eternia.progress.Sanctum.DIMENSION); pack(a);
             a.teleportTo(room, .5, 100, .5, Set.of(), 0, 0, true); a = die(a); body = Fallen.list(a).get(0);
             check(body.getStringOr("dim", "").equals("minecraft:overworld") && Fallen.zone(body) == Zones.Zone.SAFE, "left in " + body.getStringOr("dim", "")); body.putInt("zone", 1); step(a, 25);
@@ -169,6 +172,10 @@ public final class DeathTest {
             stage = "only soulbound things left"; b.getInventory().clearContent(); go(a, .5); pack(a); a.getInventory().setItem(5, relic.copy()); a = die(a, a.damageSources().playerAttack(b)); body = Fallen.list(a).get(0); go(a, 4.5);
             Loot.open(b, a, body); chest = b.containerMenu; for (int i = 0; i < 54; i++) chest.quickMoveStack(b, i); b.closeContainer();
             check(!Fallen.waiting(a), "a soulbound thing stayed in the body"); go(a, .5); step(a, 5); check(a.getInventory().getItem(5).is(Items.GOLDEN_SWORD) && !Fallen.waiting(a), "the soulbound sword is gone");
+            stage = "a soulbound thing in a bundle"; var bag = new ItemStack(Items.BUNDLE); bag.set(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS, net.minecraft.world.item.component.BundleContents.EMPTY.copyWithContents(java.util.stream.Stream.of(relic.copy())));   // a sword fills it
+            a.getInventory().clearContent(); a.getInventory().setItem(3, bag); a = die(a); body = Fallen.list(a).get(0); go(a, 4.5); step(a, 5);
+            check(a.getInventory().countItem(Items.GOLDEN_SWORD) == 1 && Fallen.items(a, body).size() == 1 && Fallen.items(a, body).get(0).get(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS).size() == 0, "left packed in the body: " + Fallen.list(a));
+            go(a, .5); step(a, 5);
             stage = "running away"; b.getInventory().clearContent(); a.getInventory().clearContent(); pack(a); a.getInventory().setItem(5, relic.copy()); a = die(a, a.damageSources().playerAttack(b)); go(a, 4.5); a = Mock.again(a);
             var dropped = l.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(AT).inflate(8));
             check(dropped.size() == 4 && !Fallen.waiting(a), "leaving the game saved the loot: " + dropped + Fallen.list(a)); dropped.forEach(Entity::discard);

@@ -8,6 +8,9 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -21,6 +24,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ContainerComponent;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 import net.neoforged.neoforge.common.NeoForge;
@@ -71,9 +75,9 @@ public final class Bonds extends SavedData {
             if (p.tickCount % 20 == 0) p.sendOverlayMessage(Emphasis.CHAT.of("**Soulbound to " + ItemSoul.data(e.getItemEntity().getItem()).getStringOr("owner", "?") + ".** It won't come with you."));
         });
         bus.addListener((EntityJoinLevelEvent e) -> { if (e.getEntity() instanceof ItemEntity i && !e.getLevel().isClientSide() && id(i.getItem()) != null) i.setPermanentlyInvulnerable(true); });
-        bus.addListener((ItemExpireEvent e) -> { var i = e.getEntity(); if (send(i.level().getServer(), i.getItem(), "lay on the ground for too long")) i.setItem(ItemStack.EMPTY); });
+        bus.addListener((ItemExpireEvent e) -> { var i = e.getEntity(); if (home(i.level().getServer(), i.getItem(), "lay on the ground for too long")) i.setItem(ItemStack.EMPTY); });
         bus.addListener((EntityLeaveLevelEvent e) -> {
-            if (e.getEntity() instanceof ItemEntity i && !e.getLevel().isClientSide() && i.getRemovalReason() != null && i.getRemovalReason().shouldDestroy() && i.getY() < e.getLevel().getMinY() - 32) send(i.level().getServer(), i.getItem(), "climbed out of the void");
+            if (e.getEntity() instanceof ItemEntity i && !e.getLevel().isClientSide() && i.getRemovalReason() != null && i.getRemovalReason().shouldDestroy() && i.getY() < e.getLevel().getMinY() - 32) home(i.level().getServer(), i.getItem(), "climbed out of the void");
         });
     }
 
@@ -149,6 +153,25 @@ public final class Bonds extends SavedData {
         all.setDirty();
         return true;
     }
+    /** Sends it, and whatever bound things are in it. True when it was bound itself. */
+    private static boolean home(MinecraftServer server, ItemStack s, String why) {
+        for (var x : unpack(s, x -> id(x) != null)) send(server, x, why);
+        return send(server, s, why);
+    }
+    /** Takes these things out of a bundle or a shulker box, and out of whatever is packed inside it. */
+    public static List<ItemStack> unpack(ItemStack bag, Predicate<ItemStack> which) {
+        var out = new ArrayList<ItemStack>();
+        unpack(bag, DataComponents.BUNDLE_CONTENTS, which, out); unpack(bag, DataComponents.CONTAINER, which, out);
+        return out;
+    }
+    private static <T extends ContainerComponent<T>> void unpack(ItemStack bag, DataComponentType<T> type, Predicate<ItemStack> which, List<ItemStack> out) {
+        T all = bag.get(type);
+        if (all == null) return;
+        int had = out.size();
+        var left = all.itemCopies().map(x -> { if (!x.isEmpty() && which.test(x)) { out.add(x); return ItemStack.EMPTY; } out.addAll(unpack(x, which)); return x; }).toList();
+        // A box keeps its things in their places, a bundle has no places.
+        if (out.size() > had) bag.set(type, all.copyWithContents(type == DataComponents.BUNDLE_CONTENTS ? left.stream().filter(x -> !x.isEmpty()) : left.stream()));
+    }
     private static Tag write(MinecraftServer server, ItemStack s) { return ItemStack.CODEC.encodeStart(server.registryAccess().createSerializationContext(NbtOps.INSTANCE), s).getOrThrow(); }
     private static ItemStack read(MinecraftServer server, Tag t) { return t == null ? ItemStack.EMPTY : ItemStack.CODEC.parse(server.registryAccess().createSerializationContext(NbtOps.INSTANCE), t).result().orElse(ItemStack.EMPTY); }
 
@@ -183,17 +206,22 @@ public final class Bonds extends SavedData {
         var server = p.level().getServer(); var inv = p.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             var s = inv.getItem(i);
+            if (!p.isCreative()) for (var x : unpack(s, x -> id(x) != null && !owner(server, id(x)).equals(p.getUUID()))) flee(p, x);
             if (!ItemSoul.has(s)) continue;
             var id = id(s);
             if (id == null) { forget(s); continue; }
             if (owner(server, id).equals(p.getUUID())) { if (p.tickCount % 1200 == 0 && s.isDamaged()) s.setDamageValue(s.getDamageValue() - Math.max(1, s.getMaxDamage() / 100)); continue; }
             if (p.isCreative()) continue;   // an operator has a look at it
-            String name = ItemSoul.name(s), whose = ItemSoul.data(s).getStringOr("owner", "?");
             inv.setItem(i, ItemStack.EMPTY);
-            send(server, s, "got away from **" + p.getScoreboardName() + "**");
-            tell(p, "**" + name + "** slips out of your hands and flies home to **" + whose + "**.");
-            p.level().sendParticles(ParticleTypes.SOUL, p.getX(), p.getY() + 1.2, p.getZ(), 16, .3, .4, .3, .05);
+            flee(p, s);
         }
+    }
+    /** Somebody else's thing leaves this player's bags. */
+    private static void flee(ServerPlayer p, ItemStack s) {
+        String name = ItemSoul.name(s), whose = ItemSoul.data(s).getStringOr("owner", "?");
+        send(p.level().getServer(), s, "got away from **" + p.getScoreboardName() + "**");
+        tell(p, "**" + name + "** slips out of your hands and flies home to **" + whose + "**.");
+        p.level().sendParticles(ParticleTypes.SOUL, p.getX(), p.getY() + 1.2, p.getZ(), 16, .3, .4, .3, .05);
     }
     private static void deliver(ServerPlayer p) {
         var all = of(p.level().getServer()); var mine = waiting(p);
