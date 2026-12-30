@@ -419,5 +419,7 @@
   "item.eternia.copper_currency_coin": "Copper Coin",
   "item.eternia.silver_currency_coin": "Silver Coin",
   "item.eternia.gold_currency_coin": "Gold Coin",
-  "item.eternia.platinum_currency_coin": "Platinum Coin"
+  "item.eternia.platinum_currency_coin": "Platinum Coin",
+  "entity.eternia.reaper": "The Reaper",
+  "key.eternia.body": "Get My Body Back"
 }

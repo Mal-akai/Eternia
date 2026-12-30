@@ -75,6 +75,7 @@ These are the four rules Aristotle flagged. Everything about scaling sits on top
   - **OPEN:** Tiff identity, location, price and expiry are not established in the verified Foundations/handoff. Do not invent Tiff’s role as canon. Proposal: death creates a unique recovery claim recording actually lost Tao; Tiff can redeem a claim once for a God Coin price, with configurable fraction/expiry. Never award more than the original loss or create Tao from currency by default.
 
 - [ ] Noxys: Keep inventory on death (as the old server ended up doing), or drop items?
+  - **BUILT, numbers and names provisional (29 Dec 2026):** GOD/Noxys asked for a fun, balanced way to get bodies back. Items and 20% of the held Tao stay with a safe body, fetched by a Soul Run, 1 God Coin, walking or a friend: `docs/DEATH.md`.
   - **PARTIAL:** Prior server did enable keep inventory (after corpse and amulet concerns); new pack policy is unconfirmed. Recommend keep inventory for early tests so death mechanics can be judged independently, then decide whether to enable item loss.
 
 - [ ] Noxys + Aristotle: Is spiritual injury its own thing (a wound on the soul that heals slowly), separate from losing Tao?

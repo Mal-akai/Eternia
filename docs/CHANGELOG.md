@@ -13,6 +13,16 @@ Author: Claude. Reported by GOD/Noxys from the player test.
 - **He can be seen from far away.** Walking about 20 blocks back used to put him outside the sky dome.
 - The launch test raises the sky after him and checks that he is still there.
 
+# Get your body back: the Soul Run — 29 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys: "a way for players to be able to get their bodies back in a fun but balanced way rather than having to travel 5000 blocks away and dying 6 times on the way". Names and numbers are Claude's drafts. All rules: [DEATH.md](DEATH.md).
+
+- **Your items stay safe in your body** when you die. It never despawns and nobody can loot it. **20% of your Tao** waits there too.
+- **Soul Run (free):** become a ghost 140 blocks from your body, however far away it is, and **race the Reaper** to it. Grab the soul lights to knock him back.
+- **Or** pay **1 God Coin**, walk there, or let **a friend** touch the body and send it home.
+- Caught? You lose a bit of that Tao. After **3** tries the body comes home by itself. Dying again and again makes the Reaper faster.
+- **O** or `/body` opens the choice.
+
 # Science: Ages 1 and 2 are complete — 29 Dec 2026
 
 Author: Claude. All 12 technologies of the first two ages can be learned now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).
