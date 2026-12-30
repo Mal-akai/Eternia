@@ -64,7 +64,7 @@ public final class Guide {
     /** Steps the player's own state shows. Steps without an entry here are in {@link #MARKED}. */
     private static final Map<String, Predicate<ServerPlayer>> CHECKS = new LinkedHashMap<>();
     /** Steps some other system reports with {@link #mark}. */
-    private static final Set<String> MARKED = Set.of("satchel", "eat", "hunt", "job", "paid", "raven", "enchant", "forge", "big", "evolve", "dragon");
+    private static final Set<String> MARKED = Set.of("satchel", "eat", "hunt", "block", "job", "paid", "raven", "enchant", "forge", "big", "evolve", "dragon");
     static {
         CHECKS.put("born", p -> !eternia.creation.Creation.pending(p));
         CHECKS.put("armour", p -> worn(p, EquipmentSlot.HEAD) && worn(p, EquipmentSlot.CHEST));
@@ -85,6 +85,7 @@ public final class Guide {
         CHECKS.put("ink", p -> has(p, s -> id(s).startsWith("eternia_artisans:") && id(s).endsWith("magic_ink")));
         CHECKS.put("spell", p -> PlayerPoints.skills(p).stream().anyMatch(s -> s.startsWith("spell_")));
         CHECKS.put("circuit", p -> journal(p, "circuits") != 0);
+        CHECKS.put("science", p -> !PlayerPoints.journal(p).getStringOr("sciKnown", "").isEmpty());
         CHECKS.put("ten", p -> Packages.level(p) >= 10 || eternia.mythic.Mythic.rank(p) >= 2);
         CHECKS.put("mythril", p -> has(p, s -> item(s, "eternia:magisteel_ingot")));
         CHECKS.put("harder", p -> clears(p, 1) > 0);

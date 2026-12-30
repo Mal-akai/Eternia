@@ -5,6 +5,16 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# The guide knows the new game — 30 Dec 2026
+
+Author: Claude. GOD left the choice of work to Claude ("always making progress"). Codex > Guide is 37 steps now.
+
+- **Two new steps:** block a hit (with a shield, or a sword at the right moment), and learn some science at a Research Desk.
+- **Corrected:** your things are **safe when you die**, in a dungeon too. **You can't break blocks in the city.** Holding up a sword stops arrows, not hits.
+- **New answers on the Help page:** how to win the Soul Run, presents and the golden pig, the Gobbler, and where the city is. The answer about money is short now.
+- **O** is on the Keys page. The Soul Tree, the Word and the Tao seal now point to the last step, Ascension.
+- `GuideTest` also checks the numbers the guide names for science and for getting your body back.
+
 # Fixes from play-testing 0.19 with two players — 30 Dec 2026
 
 Author: Claude. GOD left the choices to Claude. Two saved worlds from V0.11.566 and V0.11.651 also opened with nothing lost.

@@ -63,7 +63,7 @@ public final class Fallen {
 
     /** Share of the Tao held that stays with the body, runs that may fail before it comes home anyway, and the fee in God Coins. */
     static final double TAO = .2;
-    static final int TRIES = 3, FEE = 1;
+    public static final int TRIES = 3, FEE = 1;
     /** Deaths this close together (ticks) make the Reaper faster, up to this many steps. */
     static final int MEMORY = 20 * 60 * 20, WORST = 4;
     private static final double TOUCH = 1.4, SEEN = 96;

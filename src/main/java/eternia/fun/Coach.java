@@ -75,7 +75,9 @@ public final class Coach {
         NeoForge.EVENT_BUS.addListener((LivingKnockBackEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && e.getStrength() > .3f && !p.isBlocking()) state(p).thrown = p.tickCount; });
         eternia.combat.Guard.listen((p, move) -> {
             // "guard" is also an arrow stopped by a sword that is simply held up, which teaches nothing about timing.
-            did(p, move.equals("guard") && !shield(p) && fighter(p) ? "block" : move);
+            String met = move.equals("guard") && !shield(p) && fighter(p) ? "block" : move;
+            did(p, met);
+            if (met.equals("block") || met.equals("parry") || met.equals("guard") && shield(p)) Guide.mark(p, "block");
         });
         NeoForge.EVENT_BUS.addListener((BreakBlockEvent e) -> { if (e.getPlayer() instanceof ServerPlayer p && e.getState().is(Rewards.FATE_CACHE.get())) did(p, "cache"); });
     }

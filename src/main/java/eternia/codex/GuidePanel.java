@@ -42,7 +42,7 @@ final class GuidePanel extends Screen {
 
     /** Marked text with the player's own keys filled in. */
     private static Component text(String s) {
-        var m = java.util.regex.Pattern.compile("%([a-z0-9_.]+)%").matcher(s);
+        var m = java.util.regex.Pattern.compile("%([A-Za-z0-9_.]+)%").matcher(s);
         return Emphasis.CHAT.of(m.replaceAll(r -> java.util.regex.Matcher.quoteReplacement(key(r.group(1)))));
     }
 
@@ -206,10 +206,11 @@ final class GuidePanel extends Screen {
         {"key.eternia.ability_4", "**Use the skill in box 4.**"},
         {"key.eternia.ability_5", "**Use the skill in box 5.**"},
         {"key.eternia.loadout_next", "**Swap all 5 boxes** for another set. You have 3 sets."},
+        {"key.eternia.body", "**Did you die?** Get your things back."},
         {"key.use", "**Hold it with a sword** to stop **arrows**. {-Holding does not stop hits!} Press it **just before** a hit to block it. **Perfect timing** is a **parry**: they stumble, and your next hit is **stronger**. {-Missed? Wait a moment before you try again.}"},
         {"key.eternia.sword_stab", "**Stab your sword into the ground** so nothing can push you. Falling next to a wall? Stab the **wall** and slide down. Falling on a **monster**? Hold it to land **sword first**."},
-        {"key.eternia.skill_tree", "**Open the Soul Tree.** You need it much later."},
-        {"key.eternia.word", "**Use your Word.** It wakes up much later."},
+        {"key.eternia.skill_tree", "**Open the Soul Tree.** It works after the **last step** of the guide."},
+        {"key.eternia.word", "**Use your Word.** That is for the very end."},
         {"key.eternia.word_next", "**Pick another Word power.** Also for later."},
     };
 
@@ -234,22 +235,26 @@ final class GuidePanel extends Screen {
     // ---- Help ----
 
     private static final String[][] HELP = {
-        {"I died! What now?", "You wake up at your **bed**. {-Your things are where you died.} Go and get them **fast**: they vanish after 5 minutes. {+You keep your skills, levels and points.}"},
+        {"I died! What now?", "{+Your things are safe.} They wait in your **body** and never vanish. {+You keep your skills, levels and points.}\nPress **%key.eternia.body%** and pick one:\n**1. Soul Run.** It is free! You become a ghost and race to your body.\n**2. Pay 1 God Coin.** Your things come to you.\n**3. Walk there** and touch your body. A **friend** can click it too."},
+        {"How do I win the Soul Run?", "**Look** where you want to fly and hold **%key.forward%**. Hold **%key.sprint%** to go faster.\nFly through all **10 lights**. Each one pushes the {-Reaper} back. {-Miss one and he jumps closer!}\n**Caught?** You lose a little **Tao**. After **3 tries** your things come home by themselves."},
         {"My skill does nothing", "**1.** Wait until its box is **bright** again.\n**2.** Look at your bars. You need enough **Stamina** or **Mana**.\n**3.** Look **at a monster** and go closer."},
-        {"What are the 3 bars?", "**Orange is Stamina.** You use it to run and fight. Stand still and it fills up.\n**Purple is Mana.** You use it for magic. It fills up slowly.\n**Teal is Tao,** the energy of your soul. Eat, or beat monsters. A seal keeps it at 10 for now.\n{-Are you a demon? Mana is your life. At 0 you die!}"},
+        {"What are the 3 bars?", "**Orange is Stamina.** You use it to run and fight. Stand still and it fills up.\n**Purple is Mana.** You use it for magic. It fills up slowly.\n**Teal is Tao,** the energy of your soul. Eat, or beat monsters. A seal keeps it at 10 until the **last step** of the guide.\n{-Are you a demon? Mana is your life. At 0 you die!}"},
         {"How do I put a skill in a box?", "Press **%key.eternia.character%** and click **Skills**. Click the **skill**, then click a **box** at the bottom. **Right-click** a box to empty it."},
-        {"How do I get stronger?", "**1.** Use your **power** a lot. It levels up.\n**2.** **Fight and mine** for body points. **Use magic** for magic points. Spend them in **Character**.\n**3.** Make better **armour** and put **magic** on it."},
+        {"How do I get stronger?", "**1.** Use your **power** a lot. It levels up.\n**2.** **Fight and mine** for body points. **Use magic** for magic points. Spend them in **Character**.\n**3.** Make better **armour** and put **magic** on it.\n**4.** Much later you do the **last step** of the guide. Then your **soul** grows by itself, with no points."},
         {"What can my body do?", "Press **%key.eternia.character%** and click **Racial**. It shows your body's own skills and what you can **turn into**."},
         {"What is a satchel?", "A bag full of **loot**. Hold it and **right-click**. Get them from **monsters**, from **quests**, and **1 every day**. Sometimes it turns into a **better one**!"},
-        {"Where is my money?", "Open **/currency shop** to use the ordinary Coin Bank or the separate God Coin bank. Exchange copper, silver, gold and platinum using **/currency exchange**. Earn coins from bounties and travelling merchants."},
+        {"Where is my money?", "Type **/currency shop** to open your **bank**. You get coins from **quests** and **merchants**. The coins are **copper**, **silver**, **gold** and **platinum**. Platinum is worth the most."},
         {"What is a God Coin?", "The rarest divine currency. It comes from **Legendary satchels**. Type **/glory shop** to spend it on a **new power**. {-The upgrade wheel can eat your items.}"},
         {"I have a Mythic power", "It has **4 charges**. **Sleep** to fill them. Every use adds **strain**: too much, and your power goes wrong. **Sit still** for a minute to calm down. {-With 0 charges it hurts you.}"},
+        {"A present! A golden pig!", "**Present:** touch it. {+It is full of prizes!}\n**Golden pig:** hit it! Every hit drops treasure. **Hit 8** is the big one. It runs away after a while, so be quick."},
+        {"What is the Gobbler?", "A **prize machine**. Put it down and **right-click** it with a **Lucky Token**. {+You always win something.} Get tokens from **presents**, the **golden pig** and by beating **5 monsters in a row**."},
+        {"Where is the city?", "In a new world you start in **Veyr**. It is at **X 0, Z 0**. The **Guild** is west, the **market** is east, the **forge** is south. {+Monsters can't hurt you there.} {-You can't dig or build there.} No city? Then your world is older than the city."},
         {"The ground is shaking!", "An **earthquake**! {+Run to a flat, open place.} Stay away from cliffs. Is a mountain **smoking**? {-Run! It is a volcano.}"},
         {"Someone keeps blocking!", "A block lasts **less than a second**. **Wait**, then hit. Or hit **while you fall** from a jump, or use an **axe**: their guard breaks **twice as fast**."},
         {"Can I fight my friend?", "Yes! Type **/duel** and their name. They click **ACCEPT**. {+Nobody dies and nobody loses items.}"},
         {"I am too hot or too cold", "Click **World**. The **Today** page tells you what is wrong. **Hot?** Find shade or water. **Cold?** Stand near a fire and wear leather."},
         {"I am lost", "**Before you leave home**, press **F3** and write down your **X** and **Z**. Later, walk until the numbers are the same again."},
-        {"What is my Word?", "A **secret power** deep in your soul. It wakes up **much later**. You can forget about it for now."},
+        {"What is my Word?", "A **secret power** deep in your soul. You learn its name after the **last step** of the guide. You can forget about it for now."},
     };
 
     private int help(GuiGraphicsExtractor g, int y) {
