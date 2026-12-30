@@ -2093,3 +2093,12 @@ Both ran locally. Repeating generation produced identical files. Check small inv
 - Genesis preview, protected landscaping, surface biome painting, bounded progress, pause/cancel and conditional session undo.
 - Herd, predator and shooting-star admin events; first local grazer migration.
 - Native biome paint is separate from surface landscaping. No donor-world imports or structural regeneration.
+
+
+# Veyr civic quarter and guild mews — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- New city lots: guild mews with decorative station raven and two dogs, inn, bakery and infirmary; more outdoor workers, household beds, and a shaded exercise courtyard. Existing ready worlds are untouched.
+- Files: CityPlan, Capital, Raven, CAPITAL.md. Existing quest/retrieval logic and version section are unchanged.
+- Verification: standalone CityPlan test passed; added live placement smoke checks. Full compile, server launch, generation and client playtest pending CI/review.
