@@ -1,6 +1,5 @@
 package eternia.death;
 
-import com.eternia.glory.shop.Purse;
 import eternia.artisans.PlayerPoints;
 import eternia.fun.Fun;
 import eternia.text.Emphasis;
@@ -61,13 +60,14 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class Fallen {
     private Fallen() {}
 
-    /** Share of the Tao held that stays with the body, runs that may fail before it comes home anyway, and the fee in God Coins. */
+    /** Share of the Tao held that stays with the body, and runs that may fail before it comes home anyway. */
     static final double TAO = .2;
-    public static final int TRIES = 3, FEE = 1;
+    public static final int TRIES = 3;
     /** Deaths this close together (ticks) make the Reaper faster, up to this many steps. */
     static final int MEMORY = 20 * 60 * 20, WORST = 4;
     private static final double TOUCH = 1.4, SEEN = 96;
-    private static final String KEPT = "eternia_fallen", MARK = "eternia_fallen";
+    private static final String KEPT = "eternia_fallen";
+    static final String MARK = "eternia_fallen";
 
     /** The last solid, dry place each player stood on, outside dungeons and menu rooms. */
     private record Place(ResourceKey<Level> dim, Vec3 at) {}
@@ -82,9 +82,9 @@ public final class Fallen {
         var bus = NeoForge.EVENT_BUS;
         bus.addListener(EventPriority.LOWEST, (LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && real(p)) dying(p); });
         bus.addListener(EventPriority.LOWEST, (LivingDropsEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && real(p)) fall(p, e); });
-        bus.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && !e.isEndConquered() && !bodies(p).isEmpty()) GREET.put(p, 30); });
-        bus.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && !bodies(p).isEmpty()) p.sendSystemMessage(Emphasis.CHAT.of("**Your body is still waiting for you.** Press ").append(Component.keybind("key.eternia.body").withStyle(net.minecraft.ChatFormatting.GREEN, net.minecraft.ChatFormatting.BOLD)).append(" to get it back.")); });
-        bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { for (var b : list(p)) hide(p, b); SAFE.remove(p.getUUID()); } });
+        bus.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (!(e.getEntity() instanceof ServerPlayer p) || e.isEndConquered() || bodies(p).isEmpty()) return; var b = list(p).get(0); if (zone(b) == Zones.Zone.SAFE) return; if (Loot.held(p, b) > 0) tell(p, Loot.told(p, b)); else GREET.put(p, 30); });
+        bus.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && !bodies(p).isEmpty()) tell(p, KEY, "**Your body is still waiting for you.** Press ", " to get it back."); });
+        bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Loot.left(p); Dogs.gone(p); for (var b : list(p)) hide(p, b); SAFE.remove(p.getUUID()); } });
         bus.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) tick(p); });
         bus.addListener((EntityJoinLevelEvent e) -> { if (e.loadedFromDisk() && e.getEntity().entityTags().contains(MARK)) e.setCanceled(true); });
         bus.addListener(Fallen::touched);
@@ -121,9 +121,9 @@ public final class Fallen {
     /** The Tao still in the body: a third of it is gone with every failed run. */
     static int tao(CompoundTag b) { return b.getIntOr("tao", 0) * Math.max(0, TRIES - b.getIntOr("fails", 0)) / TRIES; }
 
-    private static Tag write(ServerPlayer p, ItemStack s) { return ItemStack.CODEC.encodeStart(p.registryAccess().createSerializationContext(NbtOps.INSTANCE), s).getOrThrow(); }
+    static Tag write(ServerPlayer p, ItemStack s) { return ItemStack.CODEC.encodeStart(p.registryAccess().createSerializationContext(NbtOps.INSTANCE), s).getOrThrow(); }
     /** Empty when it can't be read (a mod is missing); such an item is left in the record. */
-    private static ItemStack read(ServerPlayer p, Tag t) { return t == null ? ItemStack.EMPTY : ItemStack.CODEC.parse(p.registryAccess().createSerializationContext(NbtOps.INSTANCE), t).result().orElse(ItemStack.EMPTY); }
+    static ItemStack read(ServerPlayer p, Tag t) { return t == null ? ItemStack.EMPTY : ItemStack.CODEC.parse(p.registryAccess().createSerializationContext(NbtOps.INSTANCE), t).result().orElse(ItemStack.EMPTY); }
     /** Everything in the body, for the picture and the screen. */
     static List<ItemStack> items(ServerPlayer p, CompoundTag b) {
         var out = new ArrayList<ItemStack>();
@@ -138,8 +138,8 @@ public final class Fallen {
     static void dying(ServerPlayer p) {
         long now = p.level().getGameTime();
         var d = data(p);
-        d.putInt("streak", now - d.getLongOr("last", -MEMORY) < MEMORY ? Math.min(WORST, d.getIntOr("streak", 0) + 1) : 0);
-        d.putLong("last", now);
+        if (Zones.of(p) != Zones.Zone.SAFE) d.putInt("streak", now - d.getLongOr("last", -MEMORY) < MEMORY ? Math.min(WORST, d.getIntOr("streak", 0) + 1) : 0);
+        if (Zones.of(p) != Zones.Zone.SAFE) d.putLong("last", now);
         var inv = p.getInventory();
         var worn = new ItemStack[inv.getContainerSize()];
         for (int i = 0; i < worn.length; i++) worn[i] = inv.getItem(i).copy();
@@ -155,7 +155,7 @@ public final class Fallen {
         for (var i : e.getDrops()) if (!i.getItem().isEmpty()) drops.add(i.getItem().copy());
         if (drops.isEmpty()) return;   // nothing carried, or the world keeps inventories: there is no body to fetch
         e.getDrops().clear();
-        lay(p, drops, worn, p.getCombatTracker().getDeathMessage().getString());
+        Loot.claim(p, lay(p, drops, worn, p.getCombatTracker().getDeathMessage().getString()), e.getSource());
     }
 
     /** Leaves a body holding these items where the player fell, or at the last safe place if that spot is lava, void or a passing dungeon. */
@@ -175,8 +175,18 @@ public final class Fallen {
         }
         for (var s : left) more.add(write(p, s));
         b.put("slots", slots); b.put("more", more);
-        b.putInt("tao", PlayerPoints.leaveTao(p, TAO));
-        var spot = spot(p);
+        var died = (ServerLevel) p.level();
+        var zone = Zones.at(died, p.position());
+        b.putInt("tao", zone == Zones.Zone.SAFE ? 0 : PlayerPoints.leaveTao(p, TAO));
+        var spot = spot(p, zone == Zones.Zone.DEAD);
+        if (spot != null && !spot.dim.equals(died.dimension()) && zone == Zones.Zone.DEAD) zone = Zones.Zone.WILD;   // it fell out of there
+        b.putInt("zone", zone.ordinal());
+        var run = passing(died.dimension()) ? com.eternia.dungeons.DungeonRuntime.at(p.blockPosition()) : null;
+        if (zone == Zones.Zone.DEAD && run != null) {
+            b.putString("run", run.id.toString());
+            var out = spot(p, false); var door = new CompoundTag();   // remembered now: later the last safe place is where its owner wakes up
+            place(door, p.level().getServer().getLevel(out.dim), out.at); b.put("door", door);
+        }
         place(b, spot == null ? (ServerLevel) p.level() : p.level().getServer().getLevel(spot.dim), spot == null ? p.position() : spot.at);
         bodies(p).add(b);
         return b;
@@ -188,9 +198,9 @@ public final class Fallen {
     private static boolean burning(ServerLevel l, BlockPos at) { return l.getFluidState(at).is(FluidTags.LAVA) || l.getFluidState(at.above()).is(FluidTags.LAVA); }
 
     /** Where the body comes to rest. */
-    private static Place spot(ServerPlayer p) {
+    private static Place spot(ServerPlayer p, boolean stays) {
         var l = (ServerLevel) p.level();
-        if (!passing(l.dimension())) {
+        if (stays || !passing(l.dimension())) {
             var at = p.blockPosition();
             if (l.isInWorldBounds(at) && !l.getFluidState(at).isEmpty() && !burning(l, at)) return new Place(l.dimension(), p.position());   // drifting in the water
             for (int i = 0; i < 48 && l.isInWorldBounds(at.below(i)); i++) {
@@ -210,20 +220,51 @@ public final class Fallen {
 
     static void tick(ServerPlayer p) {
         SoulRun.tick(p);
-        if (!p.isAlive()) return;
+        if (p.tickCount % 10 == 0) Zones.look(p);
+        Dogs.tick(p);
+        if (p.tickCount % 20 == 0) for (var b : list(p)) {
+            if (zone(b) == Zones.Zone.SAFE) continue;
+            Loot.second(p, b);
+            collapse(p, b);
+            var there = level(p, b);
+            if (there != null) { if (watched(there, at(b))) show(p, there, b); else hide(p, b); }
+        }
+        if (!p.isAlive()) return;   // the body lies there already, but its owner still looks at the death screen
         if (GREET.containsKey(p) && !eternia.creation.Creation.pending(p) && GREET.merge(p, -1, Integer::sum) <= 0) { GREET.remove(p); open(p); }
         if (p.tickCount % 5 != 0) return;
         var l = (ServerLevel) p.level();
         if (p.tickCount % 20 == 0 && p.onGround() && !p.isSpectator() && !p.isInLava() && !p.isInWater() && !passing(l.dimension())) SAFE.put(p.getUUID(), new Place(l.dimension(), p.position()));
         if (!waiting(p)) return;
+        // Dying in a safe zone costs nothing: whoever wakes up has everything on again.
+        if (!p.isSpectator() && !eternia.creation.Creation.pending(p)) for (var b : list(p)) if (zone(b) == Zones.Zone.SAFE) { home(p, b, "You died in a **safe zone**. {+You lost nothing.}"); return; }
         for (var b : list(p)) {
-            var there = p.tickCount % 20 == 0 ? level(p, b) : null;
-            if (there != null) { if (watched(there, at(b))) show(p, there, b); else hide(p, b); }
             if (!l.dimension().identifier().toString().equals(b.getStringOr("dim", ""))) continue;
             double far = at(b).distanceTo(p.position());
             if (far < SEEN && far > 3 && p.tickCount % 10 == 0) for (int i = 0; i < 6; i++) l.sendParticles(p, ParticleTypes.SOUL_FIRE_FLAME, true, true, at(b).x, at(b).y + 1 + i * 2.5, at(b).z, 1, .05, .6, .05, .003);
             if (far < TOUCH && !p.isSpectator() && !SoulRun.busy(p)) { take(p, b, "You found your body!"); return; }
         }
+    }
+
+    /** The zone the owner died in, which says how the body can be had again. */
+    static Zones.Zone zone(CompoundTag b) { return Zones.Zone.of(b.getIntOr("zone", 1)); }
+    /** Why nothing can bring the body home now, or null: the killer has the first minute, and there are no shortcuts out of a dead zone. */
+    static String stuck(ServerPlayer p, CompoundTag b) {
+        return Loot.held(p, b) > 0 ? Loot.told(p, b) : zone(b) == Zones.Zone.DEAD ? "{-Your body lies in a dead zone.} **Walk there**, or let a **friend revive you**." : null;
+    }
+    /** A dungeon that is over throws out the bodies that lay in it. From then on they are like any other. */
+    private static void collapse(ServerPlayer p, CompoundTag b) {
+        String id = b.getStringOr("run", "");
+        if (id.isEmpty()) return;
+        var run = com.eternia.dungeons.DungeonRuntime.byId(UUID.fromString(id));
+        if (run != null && run.active()) return;
+        b.remove("run"); b.putInt("zone", Zones.Zone.WILD.ordinal());
+        Loot.close(p, b);
+        hide(p, b);
+        var door = b.getCompoundOrEmpty("door"); b.remove("door");
+        var l = door.isEmpty() ? null : level(p, door);
+        var world = p.level().getServer().overworld();
+        place(b, l == null ? world : l, l == null ? Vec3.atBottomCenterOf(world.getRespawnData().pos()) : at(door));
+        tell(p, KEY, "**The dungeon is gone** and threw out your body. {+You can get it back the easy way now.} Press ", ".");
     }
 
     /** Whether anybody is close enough to see it: a friend may be the first to get there. */
@@ -267,6 +308,7 @@ public final class Fallen {
 
     /** Gives back everything there is room for, each thing to its own slot if that is free. True when the body is empty and gone. */
     static boolean take(ServerPlayer p, CompoundTag b, String cheer) {
+        if (Loot.close(p, b)) return true;
         var inv = p.getInventory();
         var slots = b.getCompoundOrEmpty("slots"); var more = b.getListOrEmpty("more");
         int given = 0;
@@ -307,22 +349,24 @@ public final class Fallen {
         }
         l.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, p.getX(), p.getY() + 1, p.getZ(), 40, .4, .8, .4, .25);
         sound(p, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, .8f, 1.2f);
-        Fun.cheer(p, "GOT IT BACK!", cheer + (tao > 0 ? " {+" + tao + " Tao} returned." : ""), 0x7ff0e0);
+        Fun.cheer(p, zone(b) == Zones.Zone.SAFE ? "NO HARM DONE!" : "GOT IT BACK!", cheer + (tao > 0 ? " {+" + tao + " Tao} returned." : ""), 0x7ff0e0);
         eternia.fun.Coach.did(p, "body");
         return left == 0;
     }
 
+    /** An empty body is gone; the Tao in it goes back by itself. */
+    static void drop(ServerPlayer p, CompoundTag b) {
+        PlayerPoints.returnTao(p, tao(b));
+        hide(p, b);
+        bodies(p).remove(b);
+    }
+
     /** Brings the body to its owner, wherever they are, and hands everything over. */
     static void home(ServerPlayer p, CompoundTag b, String cheer) {
+        if (Loot.close(p, b)) return;
         hide(p, b);
         place(b, (ServerLevel) p.level(), p.position());
         take(p, b, cheer);
-    }
-
-    static boolean pay(ServerPlayer p, CompoundTag b) {
-        if (!Purse.spend(p, FEE)) { tell(p, "{-You need " + FEE + " God Coin.}"); return false; }
-        home(p, b, "Paid with **" + FEE + " God Coin**.");
-        return true;
     }
 
     /** A friend who finds the body sends it home. The owner clicking their own picks it up from a little further away. */
@@ -330,20 +374,92 @@ public final class Fallen {
         if (!(e.getEntity() instanceof ServerPlayer by) || !e.getTarget().entityTags().contains(MARK)) return;
         e.setCanceled(true); e.setCancellationResult(InteractionResult.SUCCESS);
         if (e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND || by.isSpectator() || !by.isAlive()) return;
-        for (var p : by.level().getServer().getPlayerList().getPlayers()) for (var b : list(p)) if (FIGURES.get(key(p, b)) == e.getTarget()) { if (!eternia.science.SoulJar.fill(by, by.getMainHandItem(), p, id(b))) found(by, p, b); return; }
+        for (var p : by.level().getServer().getPlayerList().getPlayers()) for (var b : list(p)) if (FIGURES.get(key(p, b)) == e.getTarget()) { if (!Loot.open(by, p, b) && !eternia.science.SoulJar.fill(by, by.getMainHandItem(), p, id(b)) && !(by != p && zone(b) == Zones.Zone.DEAD && raise(by, p, b))) found(by, p, b); return; }
     }
     static void found(ServerPlayer by, ServerPlayer p, CompoundTag b) {
         if (by == p) { eternia.science.Research.body(p); take(p, b, "You found your body!"); return; }
         if (!p.isAlive() || SoulRun.busy(p) || eternia.creation.Creation.pending(p)) { tell(by, "**" + p.getScoreboardName() + "** is not back on their feet yet. Try again in a moment."); return; }
+        if (Loot.held(p, b) > 0) { tell(by, "**" + b.getStringOr("killerName", "?") + "** can loot this body for **" + Loot.held(p, b) + " more seconds**. {+Guard it}, then send it home."); return; }
         home(p, b, "**" + by.getScoreboardName() + "** sent your body home!");
         Fun.cheer(by, "GOOD FRIEND!", "You sent **" + p.getScoreboardName() + "**'s body home.", 0xffdd63);
+    }
+
+    // ---- a friend's hand ---------------------------------------------------------------------------------------------
+
+    /** Ticks a friend holds right-click to revive somebody, and how long they are safe afterwards. */
+    static final int RAISE = 60, UP = 100;
+    private record Hand(UUID owner, int body, int since, int last) {}
+    private static final Map<ServerPlayer, Hand> HANDS = new WeakHashMap<>();
+    private record Offer(int body, UUID by, long until) {}
+    private static final Map<UUID, Offer> OFFERS = new HashMap<>();
+
+    /** One click of a friend who holds the button on a body in a dead zone. Always true. */
+    static boolean raise(ServerPlayer by, ServerPlayer p, CompoundTag b) {
+        if (Loot.held(p, b) > 0) { tell(by, "**" + b.getStringOr("killerName", "?") + "** can loot this body for **" + Loot.held(p, b) + " more seconds**. {+Guard it}, then revive them."); return true; }
+        var h = HANDS.get(by);
+        if (h == null || !h.owner.equals(p.getUUID()) || h.body != id(b) || by.tickCount - h.last > 10) h = new Hand(p.getUUID(), id(b), by.tickCount, by.tickCount);
+        h = new Hand(h.owner, h.body, h.since, by.tickCount);
+        HANDS.put(by, h);
+        int done = by.tickCount - h.since;
+        if (done < RAISE) {
+            by.sendOverlayMessage(Emphasis.CHAT.of("**Hold right-click** to revive **" + p.getScoreboardName() + "**  " + (done < 4 ? "" : "{+" + "|".repeat(done / 4) + "}") + "|".repeat((RAISE - done) / 4)));
+            by.level().sendParticles(ParticleTypes.SOUL, at(b).x, at(b).y + .5, at(b).z, 2, .4, .2, .4, .02);
+            return true;
+        }
+        HANDS.remove(by);
+        if (!p.isAlive()) {   // still at the death screen: up they get
+            p.connection.handleClientCommand(new net.minecraft.network.protocol.game.ServerboundClientCommandPacket(net.minecraft.network.protocol.game.ServerboundClientCommandPacket.Action.PERFORM_RESPAWN));
+            up(p.connection.player, id(b), by);
+            return true;
+        }
+        OFFERS.put(p.getUUID(), new Offer(id(b), by.getUUID(), p.level().getServer().overworld().getGameTime() + 600));
+        p.sendSystemMessage(Emphasis.CHAT.of("**" + by.getScoreboardName() + "** is at your body and can revive you there, {+with all your things}. ")
+            .append(Component.literal("[STAND UP]").withStyle(x -> x.withColor(0x7ff0e0).withBold(true).withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand("/body standup")))));
+        sound(p, SoundEvents.PLAYER_LEVELUP, 1, 1.4f);
+        tell(by, "**" + p.getScoreboardName() + "** already woke up elsewhere. They have **30 seconds** to say yes.");
+        return true;
+    }
+    private static String up(ServerPlayer p, int body, ServerPlayer by) {
+        var b = find(p, body);
+        var l = b == null ? null : level(p, b);
+        if (l == null) return "Your body is not out there any more.";
+        GREET.remove(p);
+        p.teleportTo(l, at(b).x, at(b).y, at(b).z, java.util.Set.of(), p.getYRot(), 0, true);
+        SoulRun.shield(p, UP);
+        take(p, b, "**" + by.getScoreboardName() + "** revived you!");
+        Fun.cheer(by, "GOOD FRIEND!", "You revived **" + p.getScoreboardName() + "**.", 0xffdd63);
+        return null;
+    }
+    /** The owner says yes to a friend at their body. Null when it worked, or why not. */
+    static String standup(ServerPlayer p) {
+        var o = OFFERS.get(p.getUUID());
+        var by = o == null ? null : p.level().getServer().getPlayerList().getPlayer(o.by);
+        var b = o == null ? null : find(p, o.body);
+        if (by == null || b == null || p.level().getServer().overworld().getGameTime() > o.until || !by.isAlive() || by.level() != level(p, b) || by.position().distanceTo(at(b)) > 16) return "Nobody is waiting at your body right now.";
+        String no = SoulRun.refusal(p);
+        if (no != null) return no;
+        OFFERS.remove(p.getUUID());
+        return up(p, o.body, by);
+    }
+
+    /** A Boomerang Bell: the newest body that can come does so at once. */
+    static boolean ring(ServerPlayer p) {
+        String no = SoulRun.refusal(p);
+        if (no == null && !waiting(p)) no = "**You have no body to call.** {+Keep the bell at home} for when you do.";
+        if (no == null) for (var b : list(p)) if (stuck(p, b) == null) {
+            p.level().playSound(null, p.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1.5f, 1.3f);
+            home(p, b, "**The bell** called it back.");
+            return true;
+        }
+        tell(p, no == null ? stuck(p, list(p).get(0)) : no);
+        return false;
     }
 
     /** A Soul Jar carried them to somebody: they stand up there with all their things. Null when it worked, or why not. */
     public static String bring(ServerPlayer p, int id, ServerLevel l, Vec3 at, String cheer) {
         var b = find(p, id);
         if (b == null) return "Your body is not out there any more.";
-        String no = SoulRun.refusal(p);
+        String no = Loot.held(p, b) > 0 ? Loot.told(p, b) : SoulRun.refusal(p);
         if (no != null) return no;
         p.teleportTo(l, at.x, at.y, at.z, java.util.Set.of(), p.getYRot(), 0, true);
         home(p, b, cheer);
@@ -357,7 +473,7 @@ public final class Fallen {
         GREET.remove(p);
         p.teleportTo(l, at.x, at.y, at.z, java.util.Set.of(), p.getYRot(), 0, true);
         var all = list(p);
-        if (!all.isEmpty()) home(p, all.get(0), cheer); else Fun.cheer(p, "STILL HERE!", cheer, 0x7fe9ff);
+        if (!all.isEmpty() && stuck(p, all.get(0)) == null) home(p, all.get(0), cheer); else Fun.cheer(p, "STILL HERE!", cheer, 0x7fe9ff);
         return null;
     }
 
@@ -376,13 +492,16 @@ public final class Fallen {
         var out = new ArrayList<DeathNet.Body>();
         for (var b : list(p)) {
             var items = items(p, b);
-            out.add(new DeathNet.Body(id(b), where(p, b), (int) at(b).distanceTo(p.position()), b.getStringOr("how", ""), tao(b), TRIES - b.getIntOr("fails", 0), items.subList(0, Math.min(DeathNet.SHOWN, items.size())), items.size()));
+            out.add(new DeathNet.Body(id(b), where(p, b), (int) at(b).distanceTo(p.position()), Loot.held(p, b) > 0 ? b.getStringOr("killerName", "?") + " can loot it for " + Loot.held(p, b) + " seconds" : b.getStringOr("how", ""), tao(b), TRIES - b.getIntOr("fails", 0), items.subList(0, Math.min(DeathNet.SHOWN, items.size())), items.size(), zone(b) == Zones.Zone.DEAD, (int) Math.floor(at(b).x) + " " + (int) Math.floor(at(b).y) + " " + (int) Math.floor(at(b).z), Dogs.away(p, b)));
             if (out.size() == DeathNet.MOST) break;
         }
         if (out.isEmpty()) { tell(p, "**You have no body to fetch.** When you die, your items wait safely in your body."); return; }
-        if (p.connection != null) PacketDistributor.sendToPlayer(p, new DeathNet.Open(out, (int) Math.min(9999, Purse.total(p)), streak(p), SoulRun.choosing(p)));
+        if (p.connection != null) PacketDistributor.sendToPlayer(p, new DeathNet.Open(out, (int) Math.min(Integer.MAX_VALUE, Dogs.purse(p)), Dogs.treats(p), streak(p), SoulRun.choosing(p)));
     }
 
+    static final String KEY = "key.eternia.body";
+    /** A line with a key in the middle of it. */
+    static void tell(ServerPlayer p, String key, String before, String after) { p.sendSystemMessage(Emphasis.CHAT.of(before).append(Component.keybind(key).withStyle(net.minecraft.ChatFormatting.GREEN, net.minecraft.ChatFormatting.BOLD)).append(after)); }
     static void tell(ServerPlayer p, String text) { p.sendSystemMessage(Emphasis.CHAT.of(text)); }
     static void sound(ServerPlayer p, SoundEvent s, float volume, float pitch) { p.level().playSound(null, p.getX(), p.getY(), p.getZ(), s, SoundSource.PLAYERS, volume, pitch); }
 }

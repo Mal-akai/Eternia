@@ -2,22 +2,54 @@
 
 Asked for by GOD/Noxys on 29 December 2026: "a way for players to be able to get their bodies back in a fun but balanced way rather than having to travel 5000 blocks away and dying 6 times on the way". Code: `eternia.death`. Art and names: `tools/generate_death.py`. All names and numbers are Claude's drafts.
 
+Looting, the three zones and the Guild's dogs were asked for by GOD/Noxys on 30 December 2026: "killing a player should let you loot their body except for soulbound stuff obviously", "maybe the guild dogs can fetch your stuff for you for a price or you can bribe them with bones or meat". The feeling to aim for: **relaxed at home, tense in the world, scary in the deep places.**
+
+## The three zones
+
+A big warning shows whenever you cross into another one.
+
+| Zone | Where | What dying means |
+| --- | --- | --- |
+| **Safe** | The capital, the White Room, a Sanctum | **You lose nothing.** Players can't hurt each other |
+| **Wild** | Everywhere else, and dungeons below Epic | Your body stays. Soul Run, dog, bell, friend or walk |
+| **Dead** | Dungeons of Epic and up, 40 blocks round a dragon's den, 64 round a living Mythical Beast, the Xenari world | **No Soul Run, no dog, no bell.** Walk back, or a friend revives you |
+
+- **Reviving:** a friend holds right-click on your body for **3 seconds**. If you are still on the death screen you stand up right there with all your things. If you respawned already, you get a message with a link that brings you back to your body (`/body standup`).
+- The zone is the one you **died** in, and it stays with the body.
+- When a dungeon run ends, the bodies in it are thrown out in front of the door, so nothing is lost for good. From then on they count as wild.
+- Operators can draw their own: `/zone set safe|wild|dead <radius>`, `/zone clear`. `/zone` tells anyone where they are. **A world without the capital has no safe zone until somebody draws one.**
+- Rentfree does not make a dead zone, because it is the boss for beginners.
+
 ## When you die
 
 - **Your body stays where you fell, with everything you carried.** Each thing goes back to its own slot later.
-- **It is safe.** It never despawns or burns, and nobody can loot it, not even the player who killed you.
-- If you fell into lava or the void, it lies at the **last solid ground** you stood on. If you died in a dungeon, it lies **outside**, where you last stood.
+- **It is safe from the world.** It never despawns or burns. **Only a player who killed you can loot it** (below).
+- If you fell into lava or the void, it lies at the **last solid ground** you stood on. In a dungeon below Epic it lies **outside**, where you last stood before going in.
 - The body also holds **20% of the Tao you had**.
 - Dying with nothing on you costs nothing and leaves no body. Worlds with `keepInventory` on have no bodies at all.
 
-## Four ways to get it back
+## When a player kills you
+
+- **The killer can loot your body:** right-click opens it like a chest. They take what they like, they can't put things in.
+- For **60 seconds** you can't call the body home (no Soul Run, dog, bell or friend). You can still walk up and take it. After that the killer can loot whatever has not gone home yet.
+- **Soulbound things never show up in there.** Neither does your Tao.
+- Leaving the game within those 60 seconds, with the killer within 48 blocks, drops what they could have looted.
+- In a safe zone nobody can loot.
+
+**What is soulbound:** the 12 whole Sacred Relics, the Raven Whistle and the Starter Satchel (item tag `eternia:soulbound`), and any single item an operator marks with `/body admin soulbind`. Their tooltip says so. Players have no way to soulbind things yet.
+
+## Ways to get it back
 
 | Way | Cost | How |
 | --- | --- | --- |
 | **Soul Run** | Free | Race the Reaper to your body as a ghost (below) |
-| **God Coin** | 1 God Coin, bank first | The body comes to you at once |
+| **Guild dog, paid** | 5 silver, bank first | It brings everything in **30 seconds** |
+| **Guild dog, bribed** | 8 bones or 4 pieces of meat | It brings everything in **90 seconds** |
+| **Boomerang Bell** | Used up | Ring it and the newest body comes at once. Craft it from 4 gold ingots, an ender pearl, a bone and a stick |
 | **Walk** | Free | Touch it. Close by, it glows and blue flames rise over it for you |
 | **A friend** | Free | They right-click your body and it goes home to you. They can see it wherever you are |
+
+One dog at a time. It keeps its errand when you log out. If the body is gone before it gets there, it turns round.
 
 The screen opens by itself after you respawn. **O** (or `/body`) opens it again at any time.
 
@@ -46,9 +78,11 @@ You can't set off in the middle of a fight or a duel, or inside a dungeon. Leavi
 - A ghost is a player in Spectator mode. Where they came from is saved under `ghost` until the run ends, and put right at the next login.
 - `DEATH_ONLY=1 ./gradlew runServer -Psmoke` runs only this test (30 s). The launch test wants "bodies OK".
 - Pictures: client with `-Deternia.deathshots=true -Deternia.smoke.step=9999` on the smoke world.
-- Playtest menu, page Me: **Leave my body far away** and **Calm the Reaper**. The first is also `/body admin far`.
+- Playtest menu, page Me: **Leave my body far away** and **Calm the Reaper**, and buttons for zones, the dog and soulbinding. Some are commands too: `/body admin far`, `/body admin dog` (the dog comes at once).
 
 ## Open questions
 
-- The older idea that Tiff sells back what death took: the 1 God Coin fee stands in for it, without a character.
-- Pickpocketing and looting between players are not in. Killing a player gives you none of their things.
+- The older idea that Tiff sells back what death took: the Guild's dogs stand in for it.
+- How players soulbind their own things. Idea: like attunement in D&D, up to 3 things each.
+- Pickpocketing is not in.
+- Drawn zones have no picture on a map yet.

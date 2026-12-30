@@ -95,9 +95,10 @@ public final class SoulRun {
     }
 
     static boolean start(ServerPlayer p, CompoundTag b) {
-        String no = refusal(p);
+        if (Loot.close(p, b)) return false;
+        String no = Fallen.stuck(p, b) != null ? Fallen.stuck(p, b) : Dogs.away(p, b) > 0 ? "**A dog is already on its way** with your things." : refusal(p);
         var l = Fallen.level(p, b);
-        if (no == null && l == null) no = "That world is gone. Pay " + Fallen.FEE + " God Coin to bring the body home.";
+        if (no == null && l == null) no = "That world is gone. **Send a Guild dog** for your body.";
         if (no != null) { Fallen.tell(p, no); return false; }
         Vec3 to = Fallen.at(b).add(0, .6, 0), from = to.add(LENGTH, 0, 0);
         double turn = p.getRandom().nextDouble() * Math.PI * 2;
@@ -323,6 +324,7 @@ public final class SoulRun {
     // ---- safe for a moment -----------------------------------------------------------------------------------------
 
     static boolean shielded(ServerPlayer p) { return SHIELDS.getOrDefault(p.getUUID(), 0L) > p.level().getGameTime(); }
+    static void shield(ServerPlayer p, int ticks) { SHIELDS.put(p.getUUID(), p.level().getGameTime() + ticks); }
     /** Whoever strikes first gives up their safety. */
     private static void drop(ServerPlayer p) { SHIELDS.remove(p.getUUID()); }
 

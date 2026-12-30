@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GPG",
+  "GBG",
+  " S "
+ ],
+ "key": {
+  "G": "minecraft:gold_ingot",
+  "P": "minecraft:ender_pearl",
+  "B": "minecraft:bone",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "eternia:boomerang_bell",
+  "count": 1
+ }
+}
