@@ -1,0 +1,5 @@
+# Mythril armour revision 2 — 30 Dec 2026
+
+Noxys rejected the flat approach. Solid Mythril only. 126 moving cuboids attached to the original humanoid bones; dark mail and leather base, raised shoulder lames, projecting breastplate and stepped helmet, articulated thigh guards, belt, bracers and protruding boot toes/soles. Each material has hand-authored original pixel shades; gems and trim occupy their own cubes. The model is selected only for the existing solid-Mythril item-model IDs on the four underlying leather items. No new item registry IDs or stats. Non-Mythril returns the original model. The bonus baby layer retains revision 1's flat fallback.
+
+Run `python tools/generate_mythril_3d.py` (Pillow and NumPy) to author the model, texture atlases, sprites and software turntable. See `mythril_armour_preview.png` and individual front/side/back PNGs. These are renders of the same exact cuboid data worn on a neutral block mannequin, not Minecraft screenshots. Verify real animation, resource pack/trim compatibility, custom extensions on vanilla leather and client smoke before merging.

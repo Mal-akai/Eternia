@@ -1,3 +1,9 @@
+# Solid Mythril armour v2: real geometry — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys after v1 rejection.
+
+- 126 independently textured cuboids, animated by the vanilla humanoid pose. Layered mail, plates, trim and gems; four matching shaded icons rendered from the model. Replaced only the solid Mythril model hook and art. Preserved item IDs, original plans and stats. Generated and inspected exact geometry previews; real-client build and worn animation pending. See docs/art/MYTHRIL_ARMOUR.md.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.
