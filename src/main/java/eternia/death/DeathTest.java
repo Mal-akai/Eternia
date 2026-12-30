@@ -80,6 +80,9 @@ public final class DeathTest {
             a = Mock.join(l, "fallen", AT.getX() + .5, AT.getY() + 1, AT.getZ() + .5);
             b = Mock.join(l, "friend", AT.getX() + .5, AT.getY() + 1, AT.getZ() - 3.5);
 
+            stage = "the city"; a.getPersistentData().putBoolean("eternia_capital_arrived", true);
+            check(eternia.city.Capital.arrived(a), "an old mark is not read"); a.getInventory().clearContent(); a = die(a);
+            check(eternia.city.Capital.arrived(a), "dying forgets the city, which would take everyone from their bed to it");
             stage = "dying"; go(a, .5); pack(a);
             PlayerPoints.journal(a).putInt("taoLeft", 10);
             Vec3 died = a.position();
@@ -118,7 +121,9 @@ public final class DeathTest {
             stage = "a room that will not last"; var room = l.getServer().getLevel(eternia.progress.Sanctum.DIMENSION); pack(a);
             a.teleportTo(room, .5, 100, .5, Set.of(), 0, 0, true); a = die(a); body = Fallen.list(a).get(0);
             check(body.getStringOr("dim", "").equals("minecraft:overworld"), "left in " + body.getStringOr("dim", ""));
-            stage = "a friend"; go(a, 4.5); Fallen.found(b, a, body); check(packed(a) && !Fallen.waiting(a), "the friend kept it");
+            stage = "a friend"; a.teleportTo(l, AT.getX() + 300, AT.getY(), AT.getZ(), Set.of(), 0, 0, true); step(a, 25);
+            check(!l.getEntitiesOfClass(net.minecraft.world.entity.decoration.Mannequin.class, new net.minecraft.world.phys.AABB(AT).inflate(8)).isEmpty(), "a friend beside it can't see the body while its owner is far away");
+            go(a, 4.5); Fallen.found(b, a, body); check(packed(a) && !Fallen.waiting(a), "the friend kept it");
 
             stage = "a run"; Fallen.calm(a); go(a, .5); a = die(a); body = Fallen.list(a).get(0); int id = Fallen.id(body);
             go(a, 4.5); Vec3 from = a.position();

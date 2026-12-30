@@ -213,23 +213,26 @@ final class Garden {
             for (var e : DECAYS.inside(l, at)) starve(l, e);
             return true;
         }
-        /** One second in it. Returns the max Mana lost for good. */
-        static int starve(ServerLevel l, LivingEntity e) {
+        /** One second in it. Whether there was still something to lose. */
+        static boolean starve(ServerLevel l, LivingEntity e) {
             l.sendParticles(ParticleTypes.ASH, e.getX(), e.getY() + e.getBbHeight() / 2, e.getZ(), 8, .3, .5, .3, 0);
             if (!(e instanceof ServerPlayer p)) {
                 var d = e.getPersistentData();
-                if (e instanceof Player || starved(e)) return 0;
+                if (e instanceof Player || starved(e)) return false;
                 d.putInt(STARVED, d.getIntOr(STARVED, 0) + 1);
-                return 1;
+                return true;
             }
             var j = PlayerPoints.journal(p);
-            int lost = j.getIntOr("labMana", 0), now = PlayerPoints.manaMax(p), whole = now - Math.min(0, lost), n = Math.min(Math.max(1, (int) Math.round(whole * STARVES)), now - (whole + 1) / 2);
-            if (n <= 0) { Research.decayed(p); p.sendOverlayMessage(Emphasis.CHAT.of("**Half your magikas are dead.** The rest can live on what the land gives.")); return 0; }
+            int lost = j.getIntOr("labMana", 0), now = PlayerPoints.manaMax(p), whole = now - Math.min(0, lost), left = now - (whole + 1) / 2;
+            if (left <= 0) { Research.decayed(p); p.sendOverlayMessage(Emphasis.CHAT.of("**Half your magikas are dead.** The rest can live on what the land gives.")); return false; }
+            double owed = j.getDoubleOr("labStarving", 0) + whole * STARVES;   // less than 1 a second for most people, so it adds up
+            int n = Math.min((int) (owed + 1e-9), left);
+            j.putDouble("labStarving", owed - n);
             j.putInt("labMana", lost - n);
             Research.decayed(p);
             PlayerPoints.save(p);
             p.sendOverlayMessage(Emphasis.CHAT.of("{-Your magikas are dying for good!} **" + (now - n) + "** max Mana left. **Get out, 12 blocks.**"));
-            return n;
+            return true;
         }
         /** Whether nothing is left in this creature that could do magic. */
         static boolean starved(LivingEntity e) { return !(e instanceof Player) && e.getPersistentData().getIntOr(STARVED, 0) >= CREATURE; }

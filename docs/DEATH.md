@@ -17,7 +17,7 @@ Asked for by GOD/Noxys on 29 December 2026: "a way for players to be able to get
 | **Soul Run** | Free | Race the Reaper to your body as a ghost (below) |
 | **God Coin** | 1 God Coin, bank first | The body comes to you at once |
 | **Walk** | Free | Touch it. Close by, it glows and blue flames rise over it for you |
-| **A friend** | Free | They right-click your body and it goes home to you |
+| **A friend** | Free | They right-click your body and it goes home to you. They can see it wherever you are |
 
 The screen opens by itself after you respawn. **O** (or `/body`) opens it again at any time.
 

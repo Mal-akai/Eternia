@@ -35,11 +35,23 @@ final class Metals {
     }
 
     /** The most Mana this block can hold; 0 for anything that is not ferromagnetic. */
-    static double capacity(BlockState s) { return s.isAir() ? 0 : INGOTS.getOrDefault(name(s), 0d) * PER_INGOT; }
+    static double capacity(BlockState s) { return of(s).holds; }
+
+    /** What was worked out once for each kind of block: lines of copper ask thousands of times a second. */
+    private record Metal(double holds, double conducts) {}
+    private static final Map<net.minecraft.world.level.block.Block, Metal> KNOWN = new java.util.concurrent.ConcurrentHashMap<>();
+    private static Metal of(BlockState s) {
+        var m = KNOWN.get(s.getBlock());
+        if (m == null) {
+            double holds = s.isAir() ? 0 : INGOTS.getOrDefault(name(s), 0d) * PER_INGOT;
+            KNOWN.put(s.getBlock(), m = new Metal(holds, s.isAir() || holds > 0 ? 0 : line(s)));
+        }
+        return m;
+    }
 
     /** How well a non-ferrous metal carries arcana, compared with copper (59.6 million siemens per metre at 20 °C); 0 if it does not. */
-    static double conducts(BlockState s) {
-        if (s.isAir() || capacity(s) > 0) return 0;
+    static double conducts(BlockState s) { return of(s).conducts; }
+    private static double line(BlockState s) {
         String n = name(s);
         if (n.equals("eternia:copper_cable")) return 1;
         if (n.indexOf(':') >= 0) return 0;   // metals of other mods and our own are listed above when they matter

@@ -123,6 +123,7 @@
   "attribute.eternia.max_stamina": "Max Stamina",
   "block.eternia.fate_cache": "Fate Cache",
   "block.eternia.still_water": "Still Water",
+  "death.attack.eternia.run_over": "%1$s was run over by %2$s",
   "death.attack.eternia.tao_poisoning": "%1$s was overwhelmed by Tao",
   "death.attack.eternia.tao_poisoning.player": "%1$s was overwhelmed by Tao while fighting %2$s",
   "effect.eternia.absorbing": "Absorbing",

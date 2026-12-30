@@ -46,6 +46,18 @@ public final class ScienceTest {
         f.step(l, now + (long) ManaField.HALF_LIFE);
         check(near(f.get(a), 8, .01), "half-life: " + f.get(a));
         check(near(Ambient.land(l, a) + f.purse(l, a) + f.get(a), 16, .01), "leaked Mana goes to the land: " + Ambient.land(l, a) + " + " + f.purse(l, a));
+        // Many blocks take turns: each has one a second, and none is left out.
+        var turns = new ManaField();
+        var row = new java.util.ArrayList<BlockPos>();
+        for (int i = 0; i < 45; i++) { var q = a.offset(i % 3 * 2 - 2, 6 + i / 9 * 2, i / 3 % 3 * 2 - 2); row.add(q); put(l, q, Blocks.IRON_BLOCK); turns.set(q, 16, now); }
+        for (int i = 0; i < 400; i++) turns.turn(l, now + (long) ManaField.HALF_LIFE + i % 19);
+        long left = row.stream().filter(q -> turns.get(q) > 9).count();
+        check(left == 0, left + " of 45 charged blocks never had their turn");
+        for (var q : row) put(l, q, Blocks.AIR);
+        // A Block of Star Metal works from the moment it is placed.
+        l.setBlock(a.above(5), Science.STAR.get().defaultBlockState(), 3);
+        check(ManaField.of(l).cells().contains(a.above(5).asLong()), "star metal is noticed when it is placed");
+        put(l, a.above(5), Blocks.AIR);
         // A south pole fills iron from the land and holds it; a north pole empties it 16 times as fast.
         var magnet = Science.MAGNET.get().defaultBlockState();
         l.setBlock(a.east(), magnet.setValue(BarMagnet.FACING, Direction.EAST), 2);
@@ -831,6 +843,12 @@ public final class ScienceTest {
         check(l.getBlockState(a).getValue(Atom.Bomb.FUSE) == 30, "armed");
         Atom.Bomb.use(p, a, l.getBlockState(a));
         check(l.getBlockState(a).getValue(Atom.Bomb.FUSE) == 0, "anyone can stop it");
+        // What set it off goes with it, or it would count as a build and the land round it would stay. A circuit that is not joined to it stays.
+        put(l, a.east(), Blocks.REDSTONE_BLOCK); put(l, a.east(2), Blocks.REDSTONE_BLOCK); put(l, a.west(), Blocks.OAK_PLANKS); put(l, a.west(3), Blocks.REDSTONE_BLOCK);
+        Atom.Bomb.unwire(l, a);
+        check(l.getBlockState(a.east()).isAir() && l.getBlockState(a.east(2)).isAir(), "the trigger is gone");
+        check(l.getBlockState(a.west()).is(Blocks.OAK_PLANKS) && l.getBlockState(a.west(3)).is(Blocks.REDSTONE_BLOCK), "nothing else is");
+        put(l, a.west(), Blocks.AIR); put(l, a.west(3), Blocks.AIR);
         put(l, a, Blocks.AIR);
 
         // It goes off: burnt and thrown in the open, spared the flash behind a wall, and the iron is empty.
@@ -1124,8 +1142,8 @@ public final class ScienceTest {
         // Decay: max Mana goes for good and stops at half, a creature's magic ends, and the lab heals.
         PlayerPoints.journal(p).remove("labMana");
         int mana = PlayerPoints.manaMax(p), secs = 0;
-        while (Garden.Decayer.starve(l, p) > 0 && secs < 2000) secs++;
-        check(PlayerPoints.manaMax(p) == (mana + 1) / 2 && secs >= Math.min(mana / 2, 90), "half of " + mana + " is left: " + PlayerPoints.manaMax(p) + " after " + secs);
+        while (Garden.Decayer.starve(l, p) && secs < 2000) secs++;
+        check(PlayerPoints.manaMax(p) == (mana + 1) / 2 && secs >= 90 && secs <= 110, "half of " + mana + " is left: " + PlayerPoints.manaMax(p) + " after " + secs);
         for (int i = 0; i < 20 && PlayerPoints.journal(p).getIntOr("labMana", 0) < 0; i++) Lab.take(p, Lab.MAGIKA);
         check(PlayerPoints.manaMax(p) == mana, "healed: " + PlayerPoints.manaMax(p));
         PlayerPoints.journal(p).remove("labMana");

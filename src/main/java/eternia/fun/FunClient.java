@@ -52,7 +52,7 @@ final class FunClient {
         if (mc.player == null || mc.gui.hud.isHidden() || mc.getCameraEntity() != mc.player) return;
         long now = System.currentTimeMillis();
         drawCheer(g, mc, now);
-        if (hint != null) { if (now - hintAt > hint.ticks() * 50L) hint = null; else drawHint(g, mc, now); }
+        if (hint != null) { if (now - hintAt > hint.ticks() * 50L || eternia.death.DeathClient.state()[0] > 0) hint = null; else drawHint(g, mc, now); }
     }
 
     /** Clear of the Tao, Mana and Stamina panel, which ends at about 76. */

@@ -121,7 +121,7 @@ A ward is 9 ingots of iron plate, so it holds **18 Mana**. A spell that hurts so
 ### Weapons
 
 - **Repeating Crossbow:** a hand crank gives about 100 watts, so 0.4 seconds of cranking puts 40 joules into the spring. A 30 gram bolt then leaves at √(2 × 40 / 0.03) = **51 m/s**. Hold to crank in up to 8, hold again to shoot 4 a second. About 5 damage each, and hits from its bolts do not wait for the usual half second. An **Iron Bolt** fired where the land has at least half its Mana takes 2 Mana along (+1 damage) and gives it to the land where it lands.
-- **Rifle:** 4 seconds to load 1 gunpowder and 1 shot. The ball leaves at **400 m/s**, falls at 9.81 m/s² and loses speed to the air. **20 damage** at the muzzle, less with the square of its speed: about 10 at 100 blocks. Iron Shot can take 6 Mana along (+3). **Copper is 14% denser**, so it keeps its speed better. Monsters within 32 blocks come to the noise. **On players, one shot takes at most 45% of their full health**; the same goes for cannons, coilguns and cars.
+- **Rifle:** 4 seconds to load 1 gunpowder and 1 shot. The ball leaves at **400 m/s**, falls at 9.81 m/s² and loses speed to the air. **20 damage** at the muzzle, less with the square of its speed: about 10 at 100 blocks. Iron Shot can take 6 Mana along (+3). **Copper is 14% denser**, so it keeps its speed better. A loaded gun has to be let go before it fires. Monsters within 32 blocks come to the noise. **On players, one shot takes at most 45% of their full health**; the same goes for cannons, coilguns and cars.
 - **Cannon:** redstone fires it, from a barrel underneath. Signal 1 to 5 uses 1 gunpowder, 6 to 10 uses 2, more uses 3. **Energy goes with the powder, so speed goes with its square root:** 40, 57 or 69 m/s. 15 damage for each gunpowder, half of it within 2.5 blocks. Use it with an empty hand to raise the barrel by 15° up to 45°, where it reaches 163, 326 or 489 blocks before drag (the ball stops where chunks are not loaded). It never breaks blocks.
 
 ### Moving about
@@ -233,7 +233,7 @@ Your body mends **0.25 Sv a minute**. In reality it takes weeks. **Walls and a r
 **Sneak and use it, or give it redstone: 30 loud seconds. Anyone can stop it by hand.** Then, in the order they come:
 
 1. **Flash.** Heat goes with the square of the distance (60 damage at 30 blocks, 15 at 60, 5 at 100) and needs a clear line. **Anything solid between you and it saves you.**
-2. **Crater**, 24 blocks out. Builds stay standing unless an admin allows it with `/disaster builds true`, as with earthquakes.
+2. **Crater**, 24 blocks out. Builds stay standing unless an admin allows it with `/disaster builds true`, as with earthquakes. **The redstone that is joined to the bomb goes first** and does not count as a build.
 3. **Shock wave**, at 340 m/s: 40 damage at 30 blocks, 9 at 60, 3 at 100, half behind a wall. You see it before you hear it.
 4. **Fallout** for 96 blocks. 20 Sv a minute in the middle after the first minute, less than your body mends after about 40.
 

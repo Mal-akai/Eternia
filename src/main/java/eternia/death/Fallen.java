@@ -217,12 +217,19 @@ public final class Fallen {
         if (p.tickCount % 20 == 0 && p.onGround() && !p.isSpectator() && !p.isInLava() && !p.isInWater() && !passing(l.dimension())) SAFE.put(p.getUUID(), new Place(l.dimension(), p.position()));
         if (!waiting(p)) return;
         for (var b : list(p)) {
+            var there = p.tickCount % 20 == 0 ? level(p, b) : null;
+            if (there != null) { if (watched(there, at(b))) show(p, there, b); else hide(p, b); }
             if (!l.dimension().identifier().toString().equals(b.getStringOr("dim", ""))) continue;
             double far = at(b).distanceTo(p.position());
-            if (p.tickCount % 20 == 0) { if (far < SEEN) show(p, l, b); else hide(p, b); }
             if (far < SEEN && far > 3 && p.tickCount % 10 == 0) for (int i = 0; i < 6; i++) l.sendParticles(p, ParticleTypes.SOUL_FIRE_FLAME, true, true, at(b).x, at(b).y + 1 + i * 2.5, at(b).z, 1, .05, .6, .05, .003);
             if (far < TOUCH && !p.isSpectator() && !SoulRun.busy(p)) { take(p, b, "You found your body!"); return; }
         }
+    }
+
+    /** Whether anybody is close enough to see it: a friend may be the first to get there. */
+    private static boolean watched(ServerLevel l, Vec3 at) {
+        for (var o : l.players()) if (o.position().distanceToSqr(at) < SEEN * SEEN) return true;
+        return false;
     }
 
     private static String key(ServerPlayer p, CompoundTag b) { return p.getStringUUID() + "/" + id(b); }
