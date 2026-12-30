@@ -155,7 +155,12 @@ public final class Fallen {
     private static void fall(ServerPlayer p, LivingDropsEvent e) {
         var worn = WORN.remove(p);
         var drops = new ArrayList<ItemStack>();
-        for (var i : e.getDrops()) if (!i.getItem().isEmpty() && !stays(p, i.getItem(), worn)) drops.add(i.getItem().copy());
+        if (worn != null) for (var s : worn) eternia.soulbind.Bonds.unpack(s, eternia.soulbind.Soulbound::is);   // as below, so that a bag is still known by its slot
+        for (var i : e.getDrops()) {
+            var s = i.getItem().copy();
+            for (var x : eternia.soulbind.Bonds.unpack(s, eternia.soulbind.Soulbound::is)) eternia.soulbind.Bonds.keep(p, x, -1);   // packed in a bundle or a box, it still stays
+            if (!s.isEmpty() && !stays(p, s, worn)) drops.add(s);
+        }
         e.getDrops().clear();
         if (drops.isEmpty()) return;   // nothing carried, or the world keeps inventories: there is no body to fetch
         Loot.claim(p, lay(p, drops, worn, p.getCombatTracker().getDeathMessage().getString()), e.getSource());
@@ -200,6 +205,8 @@ public final class Fallen {
             var out = spot(p, false); var door = new CompoundTag();   // remembered now: later the last safe place is where its owner wakes up
             place(door, p.level().getServer().getLevel(out.dim), out.at); b.put("door", door);
         }
+        var beast = zone == Zones.Zone.DEAD && run == null ? Zones.beast(died, p.position()) : null;
+        if (beast != null) { b.putString("beast", beast.beast()); b.putString("beastId", beast.getUUID().toString()); }
         place(b, spot == null ? (ServerLevel) p.level() : p.level().getServer().getLevel(spot.dim), spot == null ? p.position() : spot.at);
         bodies(p).add(b);
         return b;
@@ -239,6 +246,7 @@ public final class Fallen {
             if (zone(b) == Zones.Zone.SAFE) continue;
             Loot.second(p, b);
             collapse(p, b);
+            calmed(p, b);
             var there = level(p, b);
             if (there != null) { if (watched(there, at(b))) show(p, there, b); else hide(p, b); }
         }
@@ -269,7 +277,7 @@ public final class Fallen {
         String id = b.getStringOr("run", "");
         if (id.isEmpty()) return;
         var run = com.eternia.dungeons.DungeonRuntime.byId(UUID.fromString(id));
-        if (run != null && run.active()) return;
+        if (run != null && run.ready()) return;   // not only when the last of it is cleared away, a minute later: nobody can go in any more
         b.remove("run"); b.putInt("zone", Zones.Zone.WILD.ordinal());
         Loot.close(p, b);
         hide(p, b);
@@ -278,6 +286,17 @@ public final class Fallen {
         var world = p.level().getServer().overworld();
         place(b, l == null ? world : l, l == null ? Vec3.atBottomCenterOf(world.getRespawnData().pos()) : at(door));
         tell(p, KEY, "**The dungeon is gone** and threw out your body. {+You can get it back the easy way now.} Press ", ".");
+    }
+
+    /** Only a living beast makes a dead zone. Its owner may still wait on the death screen for a friend, who can revive them until they get up. */
+    private static void calmed(ServerPlayer p, CompoundTag b) {
+        if (!b.contains("beast") || !p.isAlive()) return;
+        var l = level(p, b);
+        if (l != null && eternia.mythical.MythicalBeast.lives(l, b.getStringOr("beast", ""), UUID.fromString(b.getStringOr("beastId", "")))) return;
+        b.remove("beast"); b.remove("beastId");
+        if (l != null && Zones.at(l, at(b)) == Zones.Zone.DEAD) return;   // the place is dangerous without it too
+        b.putInt("zone", Zones.Zone.WILD.ordinal());
+        tell(p, KEY, "**The beast is gone** from your body. {+You can get it back the easy way now.} Press ", ".");
     }
 
     /** Whether anybody is close enough to see it: a friend may be the first to get there. */

@@ -68,6 +68,7 @@ final class FunClient {
             if (mc.gui.screen() instanceof net.minecraft.client.gui.screens.LevelLoadingScreen || mc.gui.hud.titleTime > 0) return;
             cheerAt = now;
         }
+        if (mc.gui.hud.titleTime > 0 && now - cheerCame < 20000) { cheerAt = 0; return; }   // a title came up over it: once more from the start when that is gone
         long age = now - cheerAt, life = CHEERS.size() > 1 ? CHEER / 2 : CHEER;
         if (age > life) { CHEERS.poll(); cheerAt = now; return; }
         var c = CHEERS.peek();
