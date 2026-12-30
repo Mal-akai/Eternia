@@ -200,10 +200,12 @@ final class Cultivation {
         else if(Meditation.clock(p)-d.getLongOr("lastExertion",0L)>=40&&p.getFoodData().getFoodLevel()>0)
             d.putInt("stamina",Math.min(staminaMax(d),stamina(d)+Math.max(3,staminaMax(d)/40)));
         // Mana refills slowly on its own, a hundredth each second (Monarch workers refine their own share below).
-        if(mana(d)<manaMax(d))d.putInt("manaBalance",Math.min(manaMax(d),mana(d)+Math.max(2,manaMax(d)/100)));
+        // In a Mana void nothing comes back: whatever a body gathers runs straight out of it.
+        boolean hollow=eternia.science.Voids.over(p);
+        if(!hollow&&mana(d)<manaMax(d))d.putInt("manaBalance",Math.min(manaMax(d),mana(d)+Math.max(2,manaMax(d)/100)));
         mend(p,d);
         if(monarch(d)&&Tao.max(d)>50&&p.tickCount%(1200>>aptitude(d))==0)convert(d,1);
-        if(monarch(d)&&mana(d)<manaMax(d)&&Tao.current(d)>0&&p.tickCount%(aptitude(d)==0?160:aptitude(d)==1?100:60)==0){
+        if(!hollow&&monarch(d)&&mana(d)<manaMax(d)&&Tao.current(d)>0&&p.tickCount%(aptitude(d)==0?160:aptitude(d)==1?100:60)==0){
             // Existing workers refine SEPARATE spendable fuel from current Tao; no new workers
             // are created by this transaction and no maximum Tao is restored.
             int restored=Math.min(RATE,manaMax(d)-mana(d));

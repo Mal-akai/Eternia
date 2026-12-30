@@ -155,7 +155,7 @@ public final class Rite {
         if (pressed) press(p, r, period);
     }
     private static void score(ServerPlayer p, Run r) {
-        p.sendOverlayMessage(Emphasis.CHAT.of("**SNEAK** when the lights touch!  {+" + "●".repeat(r.hits) + "}" + "○".repeat(NEED - r.hits) + (r.misses > 0 ? "   {-" + "✖".repeat(r.misses) + "}" : "")));
+        p.sendOverlayMessage(Emphasis.CHAT.of("**SNEAK** when the lights touch!  " + (r.hits > 0 ? "{+" + "●".repeat(r.hits) + "}" : "") + "○".repeat(NEED - r.hits) + (r.misses > 0 ? "   {-" + "✖".repeat(r.misses) + "}" : "")));
     }
     /** What the player saw is as old as their connection is slow, and drawn two ticks behind. */
     private static void press(ServerPlayer p, Run r, int period) {

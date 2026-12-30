@@ -43,12 +43,12 @@ final class EnchantingScreen extends AbstractContainerScreen<EnchantingMenu> {
     }
     private void clear(){stroke.clear();drawing=passed=false;hint="";waiting=0;}
 
-    private void box(GuiGraphicsExtractor g,int x,int y,int w,int h){g.fill(x-1,y-1,x+w+1,y+h+1,0xff375267);g.fill(x,y,x+w,y+h,0xff0b1521);}
+    private void box(GuiGraphicsExtractor g,int x,int y,int w,int h){eternia.client.PaintedMenus.socket(g,x-1,y-1,w+2,h+2);}
     private String fit(String s,int w){return font.width(s)<=w?s:font.plainSubstrByWidth(s,w-font.width("…"))+"…";}
     @Override protected void extractLabels(GuiGraphicsExtractor g,int mx,int my){
         // Drawn before the slots, relative to the window's corner.
-        g.fill(-1,-1,W+1,H+1,0xff977554);g.fill(0,0,W,H,0xff101e29);
-        g.text(font,title.copy().withStyle(net.minecraft.ChatFormatting.BOLD),8,5,RuneScreen.GOLD,false);
+        eternia.client.PaintedMenus.enchanting(g,0,0);
+        g.text(font,title.copy().withStyle(net.minecraft.ChatFormatting.BOLD),8,6,RuneScreen.GOLD,false);
         for(var slot:menu.slots)box(g,slot.x,slot.y,16,16);
         int tier=Ink.tier(menu.ink());
         if(tier<0){
@@ -61,10 +61,10 @@ final class EnchantingScreen extends AbstractContainerScreen<EnchantingMenu> {
         list(g,mx-leftPos,my-topPos);
         var row=row();
         if(row==null||row.locked()!=null){
-            box(g,BOARD_X-64,BOARD_Y-64,129,129);
+            eternia.client.PaintedMenus.trace(g,BOARD_X-64,BOARD_Y-64);
             g.centeredText(font,"The pattern to trace",BOARD_X,BOARD_Y-8,RuneScreen.MUTED);
             g.centeredText(font,"shows up here",BOARD_X,BOARD_Y+4,RuneScreen.MUTED);
-        }else RuneScreen.board(g,BOARD_X,BOARD_Y,row.mark(),stroke,drawing,passed);
+        }else RuneScreen.board(g,BOARD_X,BOARD_Y,row.mark(),stroke,drawing,passed,true);
         details(g,row);
     }
     private void list(GuiGraphicsExtractor g,int mx,int my){
@@ -78,7 +78,7 @@ final class EnchantingScreen extends AbstractContainerScreen<EnchantingMenu> {
         boolean bar=rows.size()>SHOWN;int w=LIST_W-(bar?4:0);
         for(int i=0;i<SHOWN&&scroll+i<rows.size();i++){
             var r=rows.get(scroll+i);int y=LIST_Y+i*ROW;boolean on=r.key().equals(chosen);
-            if(on||at(mx,my)==scroll+i)g.fill(LIST_X,y,LIST_X+w,y+ROW,on?0xff2c5560:0xff1c3141);
+            if(on||at(mx,my)==scroll+i)g.fill(LIST_X,y,LIST_X+w,y+ROW,on?0xa8759c9c:0x70556879);
             g.text(font,fit(r.name().getString(),w-8),LIST_X+4,y+2,r.locked()!=null?0xff6f8290:on?RuneScreen.SKY:RuneScreen.CREAM,false);
             // The mark has the color of the ink it still needs.
             if(r.locked()!=null)g.fill(LIST_X,y+1,LIST_X+2,y+ROW-1,missing(r.locked()));

@@ -106,6 +106,7 @@ final class SkillsPanel extends Screen {
         if (pack != null && category == SkillCategory.ABILITY) {
             String group = "Lv " + AbilityLevel.of(s.mastery()) + "  " + pack.name();
             int tier = AbilityLevel.tier(s.mastery());
+            if (!Buffs.of(pack, 1).isEmpty()) out.add(new Row(group, "buffs:", "Always on"));
             if (Packages.next(pack) != null) out.add(new Row(group, "evolve:", AbilityLevel.of(s.mastery()) >= AbilityLevel.MAX ? "Evolve now" : "Evolution"));
             for (int i = 0; i < pack.skills().size(); i++) {
                 var sk = pack.skills().get(i);
@@ -168,6 +169,11 @@ final class SkillsPanel extends Screen {
         return out;
     }
 
+    /** What the ability's own buff takes off, in percent. */
+    private static int buff(Buffs.Kind kind) {
+        var s = ProgressClient.state; var pack = Packages.byId(s.pack());
+        return pack == null ? 0 : Buffs.of(pack, AbilityLevel.of(s.mastery())).getOrDefault(kind, 0);
+    }
     static int points(String id) { return ProgressClient.state.skillMastery().getOrDefault(id, 0); }
 
     /** A thin mastery bar; gold once the skill is mastered. */
@@ -244,7 +250,7 @@ final class SkillsPanel extends Screen {
             if (on || hover) g.fill(10, y, 10 + lw, y + ROW - 1, on ? 0xff3b2f17 : 0xff2b2119);
             if (!r.id().startsWith("word:") && !AbilityIcons.draw(g, r.id(), 12, y + 1, 16)) g.text(font, "✦", 16, y + 5, GOLD, false);
             int key = s.slots().indexOf(r.id());
-            int fuelColor = r.id().startsWith("word:") ? GOLD : r.id().equals("evolve:") ? GOLD : r.id().startsWith("locked:") || r.id().startsWith("sealed:") ? MUTED : eternia.mythic.Mythic.is(r.id()) ? 0xff000000 | eternia.mythic.Mythic.powerOf(r.id()).color() : switch (Abilities.ALL.get(r.id()).fuel()) { case STAMINA -> 0xffddae59; case MANA -> 0xff8aa6ff; case TAO -> 0xff4cbcb0; };
+            int fuelColor = r.id().startsWith("word:") ? GOLD : r.id().equals("evolve:") || r.id().equals("buffs:") ? GOLD : r.id().startsWith("locked:") || r.id().startsWith("sealed:") ? MUTED : eternia.mythic.Mythic.is(r.id()) ? 0xff000000 | eternia.mythic.Mythic.powerOf(r.id()).color() : switch (Abilities.ALL.get(r.id()).fuel()) { case STAMINA -> 0xffddae59; case MANA -> 0xff8aa6ff; case TAO -> 0xff4cbcb0; };
             g.fill(10, y + 2, 11, y + ROW - 3, fuelColor);
             g.text(font, r.name(), 32, y + 5, on ? GOLD : r.id().startsWith("locked:") ? MUTED : CREAM, false);
             if (points(r.id()) > 0) bar(g, 32, y + ROW - 4, lw - 28, points(r.id()));
@@ -281,16 +287,15 @@ final class SkillsPanel extends Screen {
                     + (next == 0 ? " Mastered." : " At level " + next + ": " + MasteryRules.buff(next) + (next == MasteryRules.CAP && Mastery.next(a.id()) != null ? ", and it evolves into " + Mastery.next(a.id()).name() : "") + ".")), dx, ty, dw, MUTED, false) + 4;
             }
             String fuel = a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase();
-            String cost = eternia.mythic.Mythic.is(a.id()) ? eternia.mythic.Mythic.cost(a.id()) : MasteryRules.cost(a.cost(), level) + " " + fuel;
+            String cost = eternia.mythic.Mythic.is(a.id()) ? eternia.mythic.Mythic.cost(a.id()) : MasteryRules.cost(a.cost(), level, buff(Buffs.Kind.THRIFT)) + " " + fuel;
             ty = g.textWithWordWrap(font, Component.literal("Cost: " + cost), dx, ty, dw, SKY, false) + 2;
-            g.text(font, "Recharge: " + Math.round(MasteryRules.cooldown(a.cooldownTicks(), level) / 2f) / 10f + " s", dx, ty, SKY, false); ty += 11;
+            g.text(font, "Recharge: " + Math.round(MasteryRules.cooldown(a.cooldownTicks(), level, buff(Buffs.Kind.READY)) / 2f) / 10f + " s", dx, ty, SKY, false); ty += 11;
             ty = g.textWithWordWrap(font, Component.literal("From: " + source(a.id())), dx, ty, dw, MUTED, false) + 2;
             var mine = Packages.byId(s.pack());
             if (mine != null && mine.skills().stream().anyMatch(x -> x.cast().equals(a.id())))
                 ty = g.textWithWordWrap(font, eternia.text.Emphasis.CHAT.of(mine.description()), dx, ty, dw, CREAM, false) + 4;
             if (mine != null && !mine.rules().text().isEmpty() && mine.skills().stream().anyMatch(x -> x.cast().equals(a.id())))
                 ty = g.textWithWordWrap(font, Component.literal(mine.rules().text() + (BuildClient.state.takes().isEmpty() ? "" : "\nYour energies: " + BuildClient.state.takes() + (BuildClient.state.kinds().size() > 1 ? ", each in its own tank." : ", mixed in one tank."))), dx, ty, dw, MUTED, false) + 2;
-            if (mine != null && mine.passive() != null && mine.skills().stream().anyMatch(x -> x.cast().equals(a.id()))) ty = g.textWithWordWrap(font, Component.literal("Always: " + mine.passive().text), dx, ty, dw, MUTED, false) + 2;
             int key = s.slots().indexOf(a.id());
             g.text(font, key >= 0 ? "On key: " + TreeScreen.keyName(key) : "Not on a key yet", dx, ty, key >= 0 ? GOLD : MUTED, false); ty += 11;
             g.disableScissor();
@@ -342,6 +347,16 @@ final class SkillsPanel extends Screen {
                 g.text(font, sk.name() + " (locked)", dx, ty, MUTED, true); ty += 12;
                 if (la != null) ty = g.textWithWordWrap(font, Component.literal(la.description()), dx, ty, dw, CREAM, false) + 6;
                 ty = g.textWithWordWrap(font, Component.literal("Unlocks when " + pack.name() + " reaches level " + need + " (now " + AbilityLevel.of(s.mastery()) + "). Use its skills to level it" + (s.human() ? "; humans do so twice as fast." : ".")), dx, ty, dw, SKY, false);
+            }
+        } else if ("buffs:".equals(selected)) {
+            var pack = Packages.byId(s.pack());
+            if (pack != null) {
+                int level = AbilityLevel.of(s.mastery());
+                g.text(font, "Always on", dx, ty, GOLD, true); ty += 12;
+                ty = g.textWithWordWrap(font, eternia.text.Emphasis.CHAT.of(pack.name() + " gives you this all the time. **No key, no cost.**"), dx, ty, dw, CREAM, false) + 6;
+                ty = g.textWithWordWrap(font, eternia.text.Emphasis.CHAT.of(String.join("\n", Buffs.now(pack, level))), dx, ty, dw, CREAM, false) + 6;
+                var later = Buffs.later(pack, level);
+                if (!later.isEmpty()) ty = g.textWithWordWrap(font, eternia.text.Emphasis.CHAT.of("It grows with every level (now " + level + "):\n" + String.join("\n", later)), dx, ty, dw, MUTED, false);
             }
         } else if ("evolve:".equals(selected)) {
             var pack = Packages.byId(s.pack());

@@ -2,7 +2,7 @@
 
 Author: Aristotle. Requested by GOD/Noxys.
 
-- DungeonSession: ordinary chamber layouts, trap bands, two trap effects, three-tile shared rune seals. SitePiece: crypt burial variants, labyrinth cache rotation and hazards, vault lever alcoves. Existing key locks, titles, IDs and guardian rewards retained. Static source review; build and actual traversal/redstone playtest pending. See docs/DUNGEON_ROOM_VARIETY.md.
+- DungeonSession: ordinary chamber layouts, trap bands, two trap effects, three-tile shared rune seals. SitePiece: crypt burial variants, labyrinth cache rotation and hazards, vault lever alcoves. Existing key locks, titles, IDs and guardian rewards retained. Static source review; original full server/client launch passed; actual traversal/redstone playtest pending. See docs/DUNGEON_ROOM_VARIETY.md.
 
 # Living World flora and Nature Control — 29 Dec 2026
 
@@ -10,6 +10,31 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
+
+# Every ability always gives buffs — 30 Dec 2026
+
+Author: Claude. Asked for by GOD/Noxys. Numbers are first drafts. Everything about it: [ABILITY_BUFFS.md](ABILITY_BUFFS.md).
+
+- **Every ability now gives a buff all the time,** with no key and no cost, and a **second one at level 25**. They fit the ability (fire: burns hurt less, healing: heals are stronger) and **grow with rarity and level**.
+- **At level 100,** an ability that can't evolve gains a special passive, such as "Falling never hurts you". Before, level 100 gave those abilities nothing.
+- See yours under **Codex > Skills > Always on**. The ability cards show them before you choose. Existing characters get theirs at once.
+
+# Soul Run: the distance gauge goes away — 30 Dec 2026
+
+Author: Claude. Reported by GOD.
+
+- **Fixed: the distance gauge stayed on the screen after the Reaper caught you.** It now goes away however the run ends.
+- **Fixed with it:** while the gauge was stuck, the **number keys and the mouse wheel** could not change your hotbar slot.
+
+# A far bigger Neutrino Bomb — 30 Dec 2026
+
+Author: Claude. Asked for by GOD/Noxys after the playtest. Numbers and formulas: [SCIENCE.md](SCIENCE.md#neutrino-bomb).
+
+- **It reaches 5,000 blocks now, not 64.** A wall of light rolls outward at **100 blocks a second**. Forests die, the soil turns to dust, and the hole in the middle is **64 blocks** deep instead of 18.
+- **Everyone within 5,000 blocks is warned** 30 seconds before, with their distance. **Anyone can still stop it by hand.** Land drained of Mana, another world and the capital are safe.
+- **It leaves a Mana void.** In it **nobody can use Mana or Tao, yours runs out in 10 seconds, and nothing comes back.** Fists, Stamina, guns and machines still work.
+- The void closes from its edge, 100 blocks each Minecraft day. **Admins:** `/science void clear`.
+- Builds stay standing. An armed bomb of any kind now goes off even if everybody runs far away; before, its clock stopped.
 
 # Danger zones tried in the real places: fixes — 30 Dec 2026
 
@@ -20,6 +45,17 @@ Author: Claude. Found by dying in a real Epic dungeon, at a wild dragon's den an
 - **Fixed: caught in a collapsing dungeon,** the game said a friend could revive you. Your body now lies **outside the door** at once.
 - The body screen says **"Go back into the dungeon"** instead of coordinates that mean nothing there.
 - Dying with nothing on you now says **"You lost nothing"**.
+
+# Soulbinding and dead zones with two real players: fixes — 30 Dec 2026
+
+Author: Claude. GOD left the choices to Claude. Found with two players on one server: the ritual, thieves, a Legendary dungeon and living Mythical Beasts.
+
+- **Fixed: a soulbound item inside a bundle or a shulker box could be looted.** It now stays with its owner, and it flies home out of a thief's boxes too.
+- **Fixed: your body stayed locked in a dead zone after the danger was over.** When the Mythical Beast dies or the dungeon falls, you can use the **Soul Run, dogs and the bell** again.
+- **Fixed: a Mythical Beast's name covered the DEAD ZONE warning.** The warning comes back once the name is gone.
+- **Fixed: without a bed you could wake up on the roof of the bell tower** in Veyr, with no way down.
+- **Fixed: a life-stealing bite on somebody with thorns** could kill you and leave you stuck on the death screen.
+- The ritual no longer shows stray signs before the first hit, and a line of the body screen fits again.
 
 # The guide teaches bosses, dead zones and soulbinding — 30 Dec 2026
 
@@ -2118,3 +2154,45 @@ Both ran locally. Repeating generation produced identical files. Check small inv
 - Genesis preview, protected landscaping, surface biome painting, bounded progress, pause/cancel and conditional session undo.
 - Herd, predator and shooting-star admin events; first local grazer migration.
 - Native biome paint is separate from surface landscaping. No donor-world imports or structural regeneration.
+
+
+# Veyr civic quarter and guild mews — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- New city lots: guild mews with decorative station raven and two dogs, inn, bakery and infirmary; more outdoor workers, household beds, and a shaded exercise courtyard. Existing ready worlds are untouched.
+- Files: CityPlan, Capital, Raven, CAPITAL.md. Existing quest/retrieval logic and version section are unchanged.
+- Verification: standalone CityPlan test passed; added live placement smoke checks. Full compile, server launch, generation and client playtest pending CI/review.
+
+# Original native path glyphs — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- 48 original pixel glyphs: eight native-law paths plus their 40 skills. Separate atlas keeps all legacy tiles and ability IDs unchanged. Files: AbilityIcons.java, tools/generate_law_icons.py, law_atlas.png and docs/art/law_icons_preview.png.
+- Generator verifies dimensions and 48 unique cells; preview inspected. Client render and CI pending.
+
+# Painted enchanting and Codex — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys after the forge screens.
+
+- Forge relief tools used to paint enchanting table, rune trace board, recessed slots, leather Codex frame and sidebar tabs. Nine-slice frame scales to GUI size; interaction bounds and existing content panels unchanged.
+- Files: PaintedMenus, EnchantingScreen, RuneScreen, Codex, tools/painted_menus.py and painted textures, docs/art/painted_menus_preview.png.
+- Generator ran, preview inspected; actual GUI scales, live client and CI pending. Existing sections only.
+
+# Ten additional native top-tier laws — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys; first ten non-native Mythic/Transcendent paths in registry order.
+
+- Five personal exceptions (Unseen Rampart, Falling Star, Sky Reaver, Fleet of Foot, Heart of the Swarm) and five shared laws (Worldbreaker, Singularity, Sovereign Sky, Final Separation, Beyond Motion). Fifty native skills; all original path IDs retained. Uses existing saved-character migration.
+- Files: NextLaws.java, Laws.java, LawTest.java, gift_paths.json, tools/validate_native_laws.py, docs/NATIVE_LAWS_BATCH_2.md.
+- Static validation passes: 300 paths, 18 native top-tier paths, 82 remixes. Runtime tests added; full build and multiplayer balance pending. Provisional effect values, overlaps and visuals. Existing section, no version bump.
+
+
+# Fixes to Veyr and the ten new laws — 30 Dec 2026
+
+Author: Claude, while checking Aristotle's four pull requests (#161, #162, #165, #166).
+
+- Guild dogs no longer multiply. The check for missing dogs ran before the creatures of a loading chunk were there, so every so often two more were added and saved. It now waits, and removes extras. They also stay seated after a reload.
+- Sky Reaver's flight and hover, Sovereign Sky and the pushes and pulls of the new laws use a player's real movement. Before, they stopped a flying player dead four times a second.
+- The 50 new skills have their rarity in power_rarities.json. Without it they showed as "Unrated" and the client launch test failed; tools/validate_native_laws.py checks for it now.
+- Codex and enchanting table: the race name and the title no longer touch the painted frame.

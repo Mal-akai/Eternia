@@ -74,7 +74,7 @@ final class Energy {
             Cultivation.tick(p,d);
             int max=Tao.max(d);
             int seconds=d.getIntOr("soulAgeSeconds",0)+1;d.putInt("soulAgeSeconds",seconds);
-            if(Tao.current(d)<=max&&p.level().dimensionType().hasSkyLight()&&p.level().isBrightOutside()
+            if(Tao.current(d)<=max&&!eternia.science.Voids.over(p)&&p.level().dimensionType().hasSkyLight()&&p.level().isBrightOutside()
                 &&!p.level().isRaining()&&p.level().canSeeSky(p.blockPosition().above()))Tao.restore(d,1,false);
             int mode=d.getIntOr("absorb",0);
             if(mode>0){
