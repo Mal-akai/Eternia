@@ -51,8 +51,11 @@ public final class MasteryRules {
     public static int saving(int level) { return reached(COST, level); }
 
     /** A skill that costs something never becomes free. */
-    public static int cost(int base, int level) { return base <= 0 ? base : Math.max(1, Math.round(base * (100 - saving(level)) / 100f)); }
-    public static int cooldown(int baseTicks, int level) { return Math.round(baseTicks * (100 - recharge(level)) / 100f); }
+    public static int cost(int base, int level) { return cost(base, level, 0); }
+    /** {@code more}: percent that something else takes off, added to what practice does ({@link Buffs}). */
+    static int cost(int base, int level, int more) { return base <= 0 ? base : Math.max(1, Math.round(base * (100 - saving(level) - more) / 100f)); }
+    public static int cooldown(int baseTicks, int level) { return cooldown(baseTicks, level, 0); }
+    static int cooldown(int baseTicks, int level, int more) { return Math.round(baseTicks * (100 - recharge(level) - more) / 100f); }
 
     /** What a milestone brings, in words. */
     static String buff(int milestone) {

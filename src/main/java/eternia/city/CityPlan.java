@@ -4,7 +4,7 @@ package eternia.city;
 public final class CityPlan {
     private CityPlan(){}
     public static final int MIN=-96, MAX=95, SIDE=192, TILES=SIDE/16, LOTS=TILES*TILES, COLUMNS=SIDE*SIDE;
-    public enum Lot { PLAZA, GUILD, MARKET, GRIBBLE, BANK, FORGE, LIBRARY, FARM, PARK, HOT_SPRING, TRAINING, HOME, VILLA, GARDEN, HARBOR, THEATRE, AQUARIUM }
+    public enum Lot { PLAZA, GUILD, MARKET, GRIBBLE, BANK, FORGE, LIBRARY, FARM, PARK, HOT_SPRING, TRAINING, HOME, VILLA, GARDEN, HARBOR, THEATRE, AQUARIUM, GUILD_YARD, INN, BAKERY, INFIRMARY }
     public static boolean inside(int x,int z){return x>=MIN&&x<=MAX&&z>=MIN&&z<=MAX;}
     public static int x(int column){return MIN+((column/256)%TILES)*16+column%16;}
     public static int z(int column){return MIN+(column/(256*TILES))*16+(column/16)%16;}
@@ -13,6 +13,10 @@ public final class CityPlan {
         int a=Math.floorDiv(x,16),b=Math.floorDiv(z,16);
         if(a>=-1&&a<=0&&b>=-1&&b<=0)return Lot.PLAZA;
         if(a==-2&&b==-1)return Lot.GUILD;
+        if(a==-2&&b==-2)return Lot.GUILD_YARD;
+        if(a==-2&&b==1)return Lot.INN;
+        if(a==1&&b==-2)return Lot.BAKERY;
+        if(a==1&&b==1)return Lot.INFIRMARY;
         if(a==1&&b==-1)return Lot.MARKET;
         if(a==1&&b==0)return Lot.GRIBBLE;
         if(a==-2&&b==0)return Lot.BANK;
@@ -35,7 +39,7 @@ public final class CityPlan {
     }
     /** Deterministic variety: a different silhouette and plaster palette per plot. */
     public static int homeStyle(int x,int z){return Math.floorMod(Math.floorDiv(x,16)*17+Math.floorDiv(z,16)*31,4);}
-    public static boolean twoStoreys(int x,int z){return lot(x,z)==Lot.VILLA||lot(x,z)==Lot.HOME&&(homeStyle(x,z)==1||homeStyle(x,z)==3);}
+    public static boolean twoStoreys(int x,int z){return lot(x,z)==Lot.INN||lot(x,z)==Lot.VILLA||lot(x,z)==Lot.HOME&&(homeStyle(x,z)==1||homeStyle(x,z)==3);}
     public static String plaster(int x,int z){return switch(homeStyle(x,z)){case 1->"ochre_plaster";case 2->"rose_plaster";case 3->"sage_plaster";default->"ivory_plaster";};}
     public static boolean road(int x,int z){int a=local(x),b=local(z);return a<2||a>13||b<2||b>13;}
     /** West terraces rise toward the forest; the eastern waterfront descends to the basin.
@@ -74,7 +78,7 @@ public final class CityPlan {
         }
         java.util.EnumMap<Lot,Integer> count=new java.util.EnumMap<>(Lot.class);
         for(int a=-TILES/2;a<TILES/2;a++)for(int b=-TILES/2;b<TILES/2;b++)count.merge(lot(a*16,b*16),1,Integer::sum);
-        for(Lot l:new Lot[]{Lot.GUILD,Lot.MARKET,Lot.GRIBBLE,Lot.BANK,Lot.FORGE,Lot.LIBRARY,Lot.HOT_SPRING,Lot.TRAINING})if(count.getOrDefault(l,0)!=1)throw new AssertionError(l);
+        for(Lot l:new Lot[]{Lot.GUILD,Lot.MARKET,Lot.GRIBBLE,Lot.BANK,Lot.FORGE,Lot.LIBRARY,Lot.HOT_SPRING,Lot.TRAINING,Lot.GUILD_YARD,Lot.INN,Lot.BAKERY,Lot.INFIRMARY})if(count.getOrDefault(l,0)!=1)throw new AssertionError(l);
         if(!tower(0,0)||tower(0,-8)||!inside(0,-8)||warmth(0,0)!=1||warmth(300,0)!=0||warmth(100,0)>=warmth(0,0))throw new AssertionError("tower/arrival/climate");
         var styles=new java.util.HashSet<String>();int tall=0;
         for(int a=-TILES/2;a<TILES/2;a++)for(int b=-TILES/2;b<TILES/2;b++)if(house(lot(a*16,b*16))){styles.add(plaster(a*16,b*16));if(twoStoreys(a*16,b*16))tall++;}
@@ -88,6 +92,7 @@ public final class CityPlan {
             if(pier(x,z))bridges++;
         }
         if(wet<800||bridges<100||count.getOrDefault(Lot.THEATRE,0)!=1||count.getOrDefault(Lot.AQUARIUM,0)!=1)throw new AssertionError("waterfront/theatre");
+        if(lot(-24,-24)!=Lot.GUILD_YARD||lot(-24,24)!=Lot.INN||lot(24,-24)!=Lot.BAKERY||lot(24,24)!=Lot.INFIRMARY||!twoStoreys(-24,24))throw new AssertionError("civic quarter");
         if(!archive(-6,32)||stairDepth(21)!=1||stairDepth(32)!=12||!stair(-5,21))throw new AssertionError("archive access");
         return "capital layout OK "+count+"; "+tall+" two-storey homes";
     }

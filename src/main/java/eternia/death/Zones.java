@@ -52,8 +52,12 @@ public final class Zones {
         if (l.dimension().equals(eternia.science.Stars.XENAR)) return Zone.DEAD;
         if (DungeonRuntime.passing(l.dimension())) { var run = DungeonRuntime.at(pos); return run != null && !run.collapsed() && run.rarity().ordinal() >= DungeonRarity.EPIC.ordinal() ? Zone.DEAD : Zone.WILD; }
         if (eternia.dragonkind.Dens.near(l, pos, DEN, DEN_BELOW, DEN_ABOVE)) return Zone.DEAD;
-        if (!l.getEntitiesOfClass(eternia.mythical.MythicalBeast.class, AABB.ofSize(at, BEAST * 2, BEAST * 2, BEAST * 2), e -> e.isAlive() && e.position().distanceTo(at) < BEAST).isEmpty()) return Zone.DEAD;
-        return Zone.WILD;
+        return beast(l, at) != null ? Zone.DEAD : Zone.WILD;
+    }
+    /** A living mythical beast close enough to make this its place, or null. */
+    static eternia.mythical.MythicalBeast beast(ServerLevel l, Vec3 at) {
+        var all = l.getEntitiesOfClass(eternia.mythical.MythicalBeast.class, AABB.ofSize(at, BEAST * 2, BEAST * 2, BEAST * 2), e -> e.isAlive() && e.position().distanceTo(at) < BEAST);
+        return all.isEmpty() ? null : all.getFirst();
     }
     public static Zone of(ServerPlayer p) { return at((ServerLevel) p.level(), p.position()); }
 
