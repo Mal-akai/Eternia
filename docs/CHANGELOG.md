@@ -5,6 +5,14 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Every ability always gives buffs — 30 Dec 2026
+
+Author: Claude. Asked for by GOD/Noxys. Numbers are first drafts. Everything about it: [ABILITY_BUFFS.md](ABILITY_BUFFS.md).
+
+- **Every ability now gives a buff all the time,** with no key and no cost, and a **second one at level 25**. They fit the ability (fire: burns hurt less, healing: heals are stronger) and **grow with rarity and level**.
+- **At level 100,** an ability that can't evolve gains a special passive, such as "Falling never hurts you". Before, level 100 gave those abilities nothing.
+- See yours under **Codex > Skills > Always on**. The ability cards show them before you choose. Existing characters get theirs at once.
+
 # Soul Run: the distance gauge goes away — 30 Dec 2026
 
 Author: Claude. Reported by GOD.

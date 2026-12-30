@@ -289,6 +289,7 @@ public final class PlayerPoints {
     /** Everything that shapes the body, at once: Tao and trained ranks, race, and the soul tree. */
     public static void body(ServerPlayer p) {
         Body.apply(p, d(p));
+        eternia.progress.Buffs.apply(p);
         eternia.race.Physiology.passives(p, eternia.race.Physiology.race(p));
         eternia.progress.Progress.apply(p);
     }

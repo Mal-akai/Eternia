@@ -74,7 +74,7 @@ final class SpellPacts {
             if (age < 0 || age >= 300 || p.isRemoved() || !p.isAlive() || p.isSpectator()
                 || !valid(p, other) || !ID.equals(Progress.slots(p).get(o.slot))
                 || !Progress.owned(p).contains(ID) || eternia.magic.Magic.blocked(p, ID) != null
-                || MasteryRules.cost(a.cost(), Mastery.level(p, ID)) != o.cost) break;
+                || Progress.cost(p, a) != o.cost) break;
             if (!accept) {
                 p.sendSystemMessage(Component.literal("Mutual Aid declined."));
                 other.sendSystemMessage(Component.literal("Pact declined."));
