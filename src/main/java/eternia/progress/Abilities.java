@@ -319,7 +319,7 @@ public final class Abilities {
     /** Living things near the player that the player may hurt. */
     public static java.util.List<LivingEntity> foes(ServerPlayer p, double radius) {
         return level(p).getEntitiesOfClass(LivingEntity.class, new AABB(p.blockPosition()).inflate(radius),
-            e -> e != p && e.isAlive() && !e.isSpectator() && !p.isAlliedTo(e) && e.distanceToSqr(p) <= radius * radius
+            e -> e != p && e.isAlive() && !e.isSpectator() && !eternia.death.Fallen.figure(e) && !p.isAlliedTo(e) && e.distanceToSqr(p) <= radius * radius
                 && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand)
                 && !(e instanceof ServerPlayer other && !p.canHarmPlayer(other)));
     }
@@ -331,7 +331,7 @@ public final class Abilities {
             net.minecraft.world.level.ClipContext.Fluid.NONE, p));
         end = block.getLocation();
         LivingEntity best = null; double bestDist = Double.MAX_VALUE;
-        for (LivingEntity e : level(p).getEntitiesOfClass(LivingEntity.class, new AABB(eye, end).inflate(1), e -> e != p && e.isAlive())) {
+        for (LivingEntity e : level(p).getEntitiesOfClass(LivingEntity.class, new AABB(eye, end).inflate(1), e -> e != p && e.isAlive() && !eternia.death.Fallen.figure(e))) {
             var hit = e.getBoundingBox().inflate(0.3).clip(eye, end);
             if (hit.isPresent() && eye.distanceToSqr(hit.get()) < bestDist) { bestDist = eye.distanceToSqr(hit.get()); best = e; }
         }

@@ -154,6 +154,7 @@ public final class GuardTest {
             check("blows count after it", blow() > 0, b.getHealth());
             b.damageCooldownTime = 0; b.hurtServer(l, b.damageSources().playerAttack(a), 5000);
             check("nobody dies in a duel", b.isAlive() && b.getHealth() == 30 && !Duel.fighting(a) && !Duel.fighting(b), b.getHealth());
+            check("the winner's next swing hurts", blow() == 0, b.getHealth()); Duel.TRUCES.clear(); check("the truce never ends", blow() > 0, b.getHealth());
             check("the win is kept", a.getPersistentData().getCompoundOrEmpty("PlayerPersisted").getIntOr("eternia_duel_wins", 0) == 1, a.getPersistentData());
         } catch (Exception x) { bad.add(x.toString()); eternia.dev.Smoke.LOG.error("guards and duels", x); }
         Mock.leave(a); Mock.leave(b);

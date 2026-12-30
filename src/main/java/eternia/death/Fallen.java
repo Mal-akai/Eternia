@@ -68,6 +68,8 @@ public final class Fallen {
     private static final double TOUCH = 1.4, SEEN = 96;
     private static final String KEPT = "eternia_fallen";
     static final String MARK = "eternia_fallen";
+    /** Whether this is only the picture of somebody's body. It is a living thing to the game, but nobody's foe and nothing to push around. */
+    public static boolean figure(net.minecraft.world.entity.Entity e) { return e instanceof Mannequin && e.entityTags().contains(MARK); }
 
     /** The last solid, dry place each player stood on, outside dungeons and menu rooms. */
     private record Place(ResourceKey<Level> dim, Vec3 at) {}

@@ -16,7 +16,7 @@ public enum Passive {
     FIREPROOF("Fire no longer burns you.", p -> { give(p, MobEffects.FIRE_RESISTANCE); p.clearFire(); }),
     FROSTPROOF("You can't freeze, and ice never slows you.", p -> { p.setTicksFrozen(0); p.removeEffect(MobEffects.SLOWNESS); }),
     CLEAR_SIGHT("You see in the dark and can't be blinded.", p -> { give(p, MobEffects.NIGHT_VISION); p.removeEffect(MobEffects.BLINDNESS); p.removeEffect(MobEffects.DARKNESS); }),
-    ROOTED("Standing on the ground, you take less damage.", p -> { if (p.onGround()) give(p, MobEffects.RESISTANCE); }),
+    ROOTED("Standing on the ground, you take 5% less damage.", p -> {}),
     UNNOTICED("Creatures only notice you at half the distance.", p -> {}),
     FEATHER("Falling never hurts you.", p -> {}),
     WATERBORN("You breathe and swim in water as if born there.", p -> { give(p, MobEffects.WATER_BREATHING); if (p.isInWater()) give(p, MobEffects.DOLPHINS_GRACE); }),
@@ -48,6 +48,7 @@ public enum Passive {
         p.fallDistance = 0;
         STEP.put(p, p.tickCount + 200);
     }
+    static boolean rooted(LivingIncomingDamageEvent e) { return e.getEntity() instanceof ServerPlayer p && p.onGround() && !e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) && of(p) == ROOTED; }
     static void register() {
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p)) return;
@@ -61,6 +62,7 @@ public enum Passive {
         });
         NeoForge.EVENT_BUS.addListener((LivingEvent.LivingVisibilityEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && of(p) == UNNOTICED) e.modifyVisibility(0.5); });
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e) -> {
+            if (rooted(e)) e.setAmount(e.getAmount() * .95f);   // not the Resistance effect: its 20% on top of other buffs decided duels (MightTest)
             if (e.getEntity() instanceof ServerPlayer p && e.getSource().is(DamageTypeTags.IS_FALL) && of(p) == FEATHER) e.setCanceled(true);
             else if (e.getSource().is(DamageTypeTags.IS_PROJECTILE) && e.getSource().getEntity() instanceof ServerPlayer p) {
                 double more = (of(p) == TRUE_SHOT ? .25 : 0) + Buffs.part(p, Buffs.Kind.ARROW);

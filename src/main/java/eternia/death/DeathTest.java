@@ -153,6 +153,7 @@ public final class DeathTest {
             check(body.getStringOr("dim", "").equals("minecraft:overworld") && Fallen.zone(body) == Zones.Zone.SAFE, "left in " + body.getStringOr("dim", "")); body.putInt("zone", 1); step(a, 25);
             stage = "a friend"; a.teleportTo(l, AT.getX() + 300, AT.getY(), AT.getZ(), Set.of(), 0, 0, true); step(a, 25);
             check(!l.getEntitiesOfClass(net.minecraft.world.entity.decoration.Mannequin.class, new net.minecraft.world.phys.AABB(AT).inflate(8)).isEmpty(), "a friend beside it can't see the body while its owner is far away");
+            check(eternia.progress.Abilities.foes(b, 24).stream().noneMatch(Fallen::figure), "a body counts as a foe");
             go(a, 4.5); Fallen.found(b, a, body); check(packed(a) && !Fallen.waiting(a), "the friend kept it");
 
             stage = "looting"; go(a, .5); go(b, -1.5); var relic = new ItemStack(Items.GOLDEN_SWORD); a.getInventory().setItem(5, relic); check(eternia.soulbind.Bonds.bind(a, relic), "could not bind it");

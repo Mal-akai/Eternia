@@ -13,6 +13,18 @@ Author: Claude. Asked for by GOD/Noxys. Numbers are first drafts. Everything abo
 - **At level 100,** an ability that can't evolve gains a special passive, such as "Falling never hurts you". Before, level 100 gave those abilities nothing.
 - See yours under **Codex > Skills > Always on**. The ability cards show them before you choose. Existing characters get theirs at once.
 
+# New abilities, buffs and the big bomb with two real players: fixes — 30 Dec 2026
+
+Author: Claude. GOD left the choices to Claude. Numbers are first drafts.
+
+- **Held Aloft now really holds you up,** and Wingless Flight drifts down softly. Before, you sank to the ground in 2 seconds. If either runs out in the air, you **fall slowly for 10 seconds**.
+- **Fixed: servers kicked players for flying** when a weightless skill or effect of more than 4 seconds ended.
+- **Shared laws tell everyone their rule**, such as "one hit a second", instead of only a name.
+- **Dead bodies no longer count as foes.** They blocked aimed skills and could be used as a living shield.
+- **Duels between equals are fairer:** "Standing on the ground, you take less damage" is now **5%** (was 20%). With other buffs it made fights up to 62% longer.
+- **After a duel there is a 10-second truce,** so a last swing can't really kill the loser.
+- The Neutrino Bomb has its own death message.
+
 # Soul Run: the distance gauge goes away — 30 Dec 2026
 
 Author: Claude. Reported by GOD.
