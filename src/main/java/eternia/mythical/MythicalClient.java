@@ -11,6 +11,7 @@ final class MythicalClient {
         bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerEntityRenderer(Mythical.AURELITH.get(), ctx -> new GeoRenderer<>(ctx, 3.5f));
             e.registerEntityRenderer(Mythical.OHMEN.get(), ctx -> new GeoRenderer<>(ctx, 3f));
+            e.registerEntityRenderer(Mythical.CINDERVOW.get(), ctx -> new GeoRenderer<>(ctx, 3f));
             e.registerEntityRenderer(Mythical.DEPOSIT.get(), ctx -> new GeoRenderer<>(ctx, .8f));
         });
     }

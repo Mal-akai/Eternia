@@ -28,6 +28,12 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - Replace 8 generic damage skill definitions with native territory, death, weather and probability rules. Original evolved IDs and costs/cooldowns retained. Added original independent 8-icon atlas. Data prefix/ID comparison passed, original server/client launch passed; added eight cast assertions to the refreshed head. See LORDSHIP_SKILLS.md.
 
+# Cindervow, the Forest's Witness — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- New naturally arriving mythical black forest stag: original layered geometry, orange runes, vines, animations and reward sprites; same 40,000 HP/60 attack as Aurelith and Ohmen. Memory records bounded footprints, with telegraphed root eruptions and breakable crown. No ritual or summon item. Added duplicate-arrival guard and server launch assertions; balance provisional. See docs/MYTHICAL_BEASTS.md.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.
