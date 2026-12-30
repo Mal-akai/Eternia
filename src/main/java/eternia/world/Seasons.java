@@ -121,7 +121,8 @@ public final class Seasons {
         int s = season(l).ordinal();
         double p = progress(l), blend = Math.max(0, (p - .75) / .25);
         float off = Disasters.seasonOffset(l, (float) (OFFSET[s] * (1 - blend) + OFFSET[(s + 1) % 4] * blend));
-        return base - height + off + Influences.heat(l, pos);
+        float t=base-height+off+Influences.heat(l,pos)+1.4f*eternia.city.Capital.warmth(l,pos);
+        return eternia.city.Capital.warm(l,pos)?Math.max(.8f,t):t;
     }
 
     public static void register(net.neoforged.bus.api.IEventBus bus) {
@@ -129,7 +130,7 @@ public final class Seasons {
             e.registrar("1").playToClient(SeasonSync.TYPE, SeasonSync.CODEC, (m, c) -> SeasonClient.receive(m)));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) sync(p.level().getServer().overworld(), p); });
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> { SeasonClock.SERVER.clear(); SeasonClock.serverOffset = 0; });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> { SeasonClock.SERVER.clear(); SeasonClock.serverOffset = 0; SeasonClock.serverCapital=false; });
         NeoForge.EVENT_BUS.addListener(Seasons::tick);
         NeoForge.EVENT_BUS.addListener(Seasons::crops);
         NeoForge.EVENT_BUS.addListener(Seasons::commands);
@@ -164,6 +165,7 @@ public final class Seasons {
         double p = progress(l), blend = Math.max(0, (p - .75) / .25);
         float off = Disasters.seasonOffset(l, (float) (OFFSET[s] * (1 - blend) + OFFSET[(s + 1) % 4] * blend));
         SeasonClock.serverOffset = off;
+        SeasonClock.serverCapital=eternia.city.Capital.enabled(l);
         int climate = Disasters.climate(l).ordinal();
         int dayOf = (int) Math.floorMod(day(l), DAYS) + 1;
         long left = climate == 0 ? 0 : state(l).climateEnd - elapsed(l);
@@ -173,13 +175,13 @@ public final class Seasons {
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(pl, new SeasonSync(off, s, (float) p, climate, dayOf, left,
                 plate.boundary().ordinal(), (int) plate.edge(), activity, influenceLine(l, pl.blockPosition()),
                 Exposure.level(pl) | Exposure.at(l, pl.blockPosition()).ordinal() << 4 | (Exposure.exposed(pl) == Exposure.Kind.NONE ? 0 : 1 << 6),
-                pl.level()==l ? Math.round(SoilMoisture.read(l,pl.blockPosition())*100) : -1));
+                pl.level()==l ? Math.round(SoilMoisture.read(l,pl.blockPosition())*100) : -1,pl.level()==l&&SeasonClock.serverCapital));
         }
     }
 
     static String influenceLine(ServerLevel l, BlockPos p) {
         var i = Influences.strongest(l, p);
-        if (i == null) return "";
+        if (i == null) return eternia.city.Capital.warm(l,p)?"Avalon geothermal reservoir warms and humidifies the land.":"";
         String does = i.heat() < -.3f ? "holds the land cold" : i.heat() > .3f ? (i.wet() < -.3f ? "parches the land" : "warms the land") : i.wet() > .3f ? "brings rain" : i.wet() < -.3f ? "dries the land" : "stirs the air";
         String s = Character.toUpperCase(i.label().charAt(0)) + i.label().substring(1) + " " + does + " here.";
         return s.length() > 120 ? s.substring(0, 120) : s;
@@ -313,6 +315,7 @@ public final class Seasons {
     static void crops(CropGrowEvent.Pre e) {
         if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != Level.OVERWORLD) return;
         if (e.getState().is(Blocks.SWEET_BERRY_BUSH)) return;
+        if(eternia.city.Capital.warm(l,e.getPos())){if(RNG.nextInt(3)==0)e.setResult(CropGrowEvent.Pre.Result.GROW);return;}
         Season s = season(l);
         float t = temperature(l, e.getPos());
         var climate = Disasters.climate(l);

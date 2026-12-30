@@ -36,12 +36,15 @@ public final class Smoke {
     /** The same for the playtest menu: {@code PLAYTEST_ONLY=1 ./gradlew runServer -Psmoke}. */
     private static final boolean PLAYTEST = System.getenv("PLAYTEST_ONLY") != null;
 
+    /** The same for death and bodies: {@code DEATH_ONLY=1 ./gradlew runServer -Psmoke}. */
+    private static final boolean BODIES = System.getenv("DEATH_ONLY") != null;
+
     private static void started(ServerStartedEvent e) {
         // Eternia's custom dimensions make vanilla flag the world as "experimental" and ask once before opening
         // it in singleplayer. Pre-confirm so the automated client can open the test world without a click.
         if (e.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
         if (Boolean.getBoolean("eternia.demonlook")) return;
-        if (DEMONS || PLAYTEST) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
+        if (DEMONS || PLAYTEST || BODIES) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
         LOG.info("Eternia smoke: {}", eternia.rewards.LootTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.dailyTest(e.getServer().overworld()));
         run(e.getServer(), "forceload add ~ ~");
@@ -75,7 +78,7 @@ public final class Smoke {
 
     /** When the test player joins: face north, slightly down, and place both creatures in plain view. */
     private static void joined(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) {
-        if (Mock.is(e.getEntity()) || DEMONS || Boolean.getBoolean("eternia.demonlook")) return;
+        if (Mock.is(e.getEntity()) || DEMONS || BODIES || Boolean.getBoolean("eternia.demonlook")) return;
         var server = e.getEntity().level().getServer();
         if (server == null) return;
         String who = e.getEntity().getScoreboardName();
@@ -255,6 +258,8 @@ public final class Smoke {
             demonsTested = true;
             LOG.info("Eternia smoke: {}", eternia.playtest.PlaytestTest.test(e.getServer().overworld()));
             if (PLAYTEST) { LOG.info("Eternia smoke: {}", eternia.playtest.PlaytestTest.sweep(e.getServer().overworld())); e.getServer().halt(false); return; }
+            LOG.info("Eternia smoke: {}", eternia.death.DeathTest.test(e.getServer().overworld()));
+            if (BODIES) { e.getServer().halt(false); return; }
             LOG.info("Eternia smoke: {}", eternia.progress.MightTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.progress.AscensionTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.race.DemonTest.test(e.getServer().overworld()));

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:cedar_table",
+    "count": 1
+  }
+}

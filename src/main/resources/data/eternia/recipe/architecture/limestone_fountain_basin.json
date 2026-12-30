@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:veyr_limestone",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "eternia:limestone_fountain_basin",
+    "count": 2
+  }
+}

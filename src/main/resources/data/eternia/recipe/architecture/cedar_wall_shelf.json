@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:cedar_wall_shelf",
+    "count": 3
+  }
+}

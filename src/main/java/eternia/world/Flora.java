@@ -103,6 +103,7 @@ public final class Flora {
     }
     /** Low-rate pioneer growth. Existing plants are not overwritten, and a patch never crowds out the forest. */
     static void column(ServerLevel l,BlockPos pos) {
+        SpiritGarden.wild(l,pos);
         if (Seasons.RNG.nextInt(180)!=0 || !l.getBlockState(pos).isAir()) return;
         float moisture = SoilMoisture.sample(l,pos);
         Kind[] kinds = Kind.values();

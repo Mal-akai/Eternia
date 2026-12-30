@@ -13,6 +13,7 @@ public final class NatureTest {
     private NatureTest(){}
     private static void check(boolean v,String message){if(!v)throw new IllegalStateException("Nature: "+message);}
     public static String test(ServerLevel l){
+        System.out.println("Eternia smoke: "+SpiritGarden.test());
         check(Flora.Kind.FROSTBELL.thrives(-.5f,.5f)&&!Flora.Kind.FROSTBELL.thrives(1f,.5f),"cold habitat");
         check(Flora.Kind.EMBERBLOOM.thrives(1.4f,.2f)&&!Flora.Kind.EMBERBLOOM.thrives(1.4f,.9f),"dry habitat");
         check(Flora.Kind.RAINREED.thrives(.65f,.8f)&&!Flora.Kind.RAINREED.thrives(.65f,.15f),"wet habitat");
@@ -30,6 +31,7 @@ public final class NatureTest {
         try{
             l.setBlockAndUpdate(pos.below(),Blocks.GRASS_BLOCK.defaultBlockState());
             l.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());l.setBlockAndUpdate(pos.east(),Blocks.AIR.defaultBlockState());
+            SpiritGarden.testBlock(l,pos);
             check(l.getBlockState(pos.below()).is(Blocks.GRASS_BLOCK),"temporary soil pad: "+l.getBlockState(pos.below())+" at "+pos.below());
             for(var k:Flora.Kind.values()){
                 var mature=Flora.state(k,2);var seed=Flora.state(k,0);

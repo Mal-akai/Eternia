@@ -23,6 +23,9 @@ public final class Eternia {
         eternia.world.Flora.register(bus);
         eternia.vesper.Vesper.register(bus);
         eternia.economy.Money.register(bus);
+        eternia.building.Building.register(bus);
+        eternia.world.SpiritGarden.register(bus);
+        eternia.city.Capital.register();
         eternia.world.NatureControl.register(bus);
         eternia.world.Disasters.register(bus);
         eternia.world.SkillWeather.register(bus);
@@ -37,6 +40,7 @@ public final class Eternia {
         eternia.guide.Guide.register(bus);
         eternia.hunt.Hunts.register(bus);
         eternia.fun.Fun.register(bus);
+        eternia.death.Death.register(bus);
         eternia.mythical.Mythical.register(bus);
         eternia.race.DragonLook.register(bus);
         eternia.race.RaceLook.register(bus);
@@ -46,6 +50,7 @@ public final class Eternia {
         eternia.playtest.Playtest.register(bus);   // temporary: the playtest menu
         eternia.dev.Smoke.install();
         if (Boolean.getBoolean("eternia.swordshots")) eternia.dev.SwordShots.install();
+        if (Boolean.getBoolean("eternia.deathshots")) eternia.dev.DeathShots.install();
         if (Boolean.getBoolean("eternia.funshots")) eternia.dev.FunShots.install();
         eternia.dev.LegendaryProfiles.install();
         NeoForge.EVENT_BUS.addListener(eternia.artisans.Pathways::register);

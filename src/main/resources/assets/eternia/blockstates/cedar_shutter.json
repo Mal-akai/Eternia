@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/cedar_shutter"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/cedar_shutter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/cedar_shutter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/cedar_shutter",
+      "y": 270
+    }
+  }
+}

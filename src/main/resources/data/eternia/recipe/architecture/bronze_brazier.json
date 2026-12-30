@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:copper_ingot",
+    "minecraft:charcoal",
+    "minecraft:stone"
+  ],
+  "result": {
+    "id": "eternia:bronze_brazier",
+    "count": 1
+  }
+}

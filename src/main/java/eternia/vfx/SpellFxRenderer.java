@@ -205,8 +205,15 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                 pose.pushPose(); pose.translate(0, 0.01, 0); pose.rotate(Axis.YP, (float) Math.toRadians(-s.t * 0.25)); flat(out, pose, MIRROR, s.size * 0.6f, rgb, alpha * 0.6f); pose.popPose();
             }
             // The White Room: the same idea in white, drawn with normal transparency (glow cannot show on white).
-            case SpellFx.THE_ONE -> OneModel.draw(out, pose, s.size, alpha, s.t);
-            case SpellFx.WHITE_SKY -> { pose.translate(s.ex, 0, s.ez); pose.rotate(Axis.YP, (float) Math.toRadians(s.t * 0.03)); soft = true; sphere(out, pose, WSKY, s.size, 0xffffff, alpha, 0); soft = false; }
+            case SpellFx.THE_ONE -> {
+                // The sky is a dome 44 blocks around the viewer. From far off he would stand outside it, hidden, so he is
+                // drawn smaller and nearer by the same amount, which looks exactly the same from the viewer's eye.
+                float near = Math.min(1f, 42f / (float) Math.sqrt(s.ex * s.ex + s.ez * s.ez + s.size * s.size));
+                pose.translate(s.ex, s.ey, s.ez); pose.scale(near, near, near); pose.translate(-s.ex, -s.ey, -s.ez);
+                OneModel.draw(out, pose, s.size, alpha, s.t);
+            }
+            // order(-1): the sky goes behind everything, whichever reached this client first. Otherwise it can cover The One.
+            case SpellFx.WHITE_SKY -> { pose.translate(s.ex, 0, s.ez); pose.rotate(Axis.YP, (float) Math.toRadians(s.t * 0.03)); soft = true; sphere(out.order(-1), pose, WSKY, s.size, 0xffffff, alpha, 0); soft = false; }
             case SpellFx.WHITE_MIRROR -> { pose.translate(0, 0.02, 0); soft = true; flat(out, pose, WMIRROR, s.size, 0xffffff, alpha); soft = false; }
             case SpellFx.WHITE_RING -> { pose.translate(0, 0.03, 0); soft = true; flat(out, pose, WRING, s.size * (0.15f + 0.85f * ease(f)), 0xffffff, alpha * (1f - f)); soft = false; }
             default -> { }
@@ -582,7 +589,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
     }
 
     /** A UV sphere, texture scrolling with {@code spin}. */
-    static void sphere(SubmitNodeCollector out, PoseStack pose, Identifier tex, float r, int rgb, float a, float spin) {
+    static void sphere(net.minecraft.client.renderer.OrderedSubmitNodeCollector out, PoseStack pose, Identifier tex, float r, int rgb, float a, float spin) {
         final boolean single = soft;
         if (r <= 0.01f) return;
         int c = argb(rgb, a);

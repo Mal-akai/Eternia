@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:allium",
+    "minecraft:fern"
+  ],
+  "result": {
+    "id": "eternia:lavender",
+    "count": 2
+  }
+}

@@ -19,7 +19,7 @@ final class SoilMoisture {
         var c=Disasters.climate(l);
         float base=c==Disasters.Climate.DROUGHT||c==Disasters.Climate.HEATWAVE?.08f:
             c==Disasters.Climate.DELUGE||l.isRaining()?.85f:baseline(l,p);
-        return Math.clamp(base+Influences.wet(l,p)*.65f,0f,1f);
+        return Math.clamp(base+Influences.wet(l,p)*.65f+eternia.city.Capital.warmth(l,p)*.35f,0f,1f);
     }
     static float approach(float from,float target,long steps){
         // At most one minute of catch-up on a visit. No offscreen simulation or instant transformation.

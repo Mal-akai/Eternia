@@ -12,7 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class BiomeTemperatureMixin {
     @Inject(method = "getTemperature(Lnet/minecraft/core/BlockPos;I)F", at = @At("RETURN"), cancellable = true, require = 0)
     private void eternia$season(BlockPos pos, int seaLevel, CallbackInfoReturnable<Float> cir) {
-        float shift = eternia.world.SeasonClock.offset((Biome) (Object) this);
-        if (shift != 0f) cir.setReturnValue(cir.getReturnValue() + shift);
+        float t=cir.getReturnValue();
+        float changed=eternia.world.SeasonClock.temperature((Biome)(Object)this,pos,t);
+        if(changed!=t)cir.setReturnValue(changed);
     }
 }
