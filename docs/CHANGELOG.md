@@ -46,6 +46,12 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - Added two one-time new-chunk surprise cache landmarks, five original Minikin sprites and a second collection reward, and more Gobbler prizes. Kept the original set reward, IDs, tier odds and pity. Added launch assertions for both caches including repeated generation after loot removal and both collection rewards. Balance provisional. See docs/INSTANT_FUN.md.
 
+# Solid Mythril armour v2: real geometry — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys after v1 rejection.
+
+- 126 independently textured cuboids, animated by the vanilla humanoid pose. Layered mail, plates, trim and gems; four matching shaded icons rendered from the model. Replaced only the solid Mythril model hook and art. Preserved item IDs, original plans and stats. Generated and inspected exact geometry previews; original full server/client launch passed; worn animation inspection pending. See docs/art/MYTHRIL_ARMOUR.md.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 # Twenty more Mythic and Transcendent abilities with skills of their own — 30 Dec 2026
