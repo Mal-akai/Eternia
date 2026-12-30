@@ -9,6 +9,7 @@ Edit this script, not its outputs. Run from anywhere: python3 tools/generate_gho
 import json, math
 from pathlib import Path
 from PIL import Image
+from creature_materials import material_detail
 from generate_mimics import Model, keys, wave, ramp
 
 A = Path(__file__).resolve().parents[1] / "src/main/resources/assets/eternia"
@@ -103,6 +104,10 @@ def tone(d, face, x, y, w, h):
         if side and y >= 4: t -= .5   # hollow cheeks
     elif d == "jaw": t -= .5
     elif d == "hair": t += (.6, -.3, .1)[x % 3]
+    if min(w,h)>=2:
+        if d in ("rag","belt","hair"): t += .7*material_detail("cloth",x,y,w,h,7)
+        elif d in ("muscle","limb","ribs","belly","face"): t += .55*material_detail("silk",x,y,w,h,11) - (.55 if side and y==h-1 else 0)
+        elif d in ("spine","claw","teeth_down"): t += .65*material_detail("horn",x,y,w,h,4)
     return t
 
 def paint(m):
@@ -182,3 +187,4 @@ def main():
     print("ghoul written")
 
 if __name__ == "__main__": main()
+

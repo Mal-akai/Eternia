@@ -9,6 +9,7 @@ Edit this script, not its outputs. Run from anywhere: python3 tools/generate_mim
 import json, math, random
 from pathlib import Path
 from PIL import Image
+from creature_materials import material_detail, cluster
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
 A, D = ROOT / "assets/eternia", ROOT / "data/eternia"
@@ -269,6 +270,15 @@ def tone(c, face, x, y, w, h, rng):
     elif d in ("petal_v", "petal_h"):
         k = x if w >= h else y
         t += (1.4, .3, -.6, .1)[k % 4]
+    # Material has its own relief. Broad clusters are more readable than single-pixel grit.
+    material = {"flesh":"silk", "gum":"silk", "chitin":"chitin", "iron":"metal", "brass":"metal",
+        "bark":"bark", "bone":"horn", "ivory":"horn", "clay":"stone", "worm":"scales",
+        "gold":"metal", "raven":"feathers", "cloak":"cloth", "lining":"cloth",
+        "blade":"metal", "leather":"fur", "sash":"cloth", "paper":"silk"}.get(c["mat"])
+    if material and min(w,h)>=2 and d not in ("maw","eyes","crack","record","throat_ring","eyeball"):
+        t += .70 * material_detail(material,x,y,w,h,len(c["mat"])+len(d))
+        if side and y==0: t += .5
+        if side and y==h-1 and h>3: t -= .65
     return t
 
 def paint(m):
@@ -459,3 +469,4 @@ def main():
     print(f"{len(MIMICS)} mimics written")
 
 if __name__ == "__main__": main()
+

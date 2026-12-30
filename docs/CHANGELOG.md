@@ -1,3 +1,11 @@
+# Creature texture overhaul — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Original face-aware 32px-per-block painting for 70 shared-rig creatures, plus improved Ghoul, 48 dragon looks, mimics, mythical beasts, bosses, Reaper, Raven and fun mobs. Xenari and Rune Golem get their own material tiles. Existing physics, stats, IDs, model topology, animations, eggs and loot are unchanged. Only golem part texture references are redirected to isolated materials.
+- All 131 living models passed local geometry/UV checks. 200 atlas PNGs (131 base skins and 69 emissive passes) and 12 science material tiles validated; Python generators compile. Before/after and preview images, generation commands and open in-game checks: [Creature textures](art/CREATURE_TEXTURES.md).
+- In-game day/night screenshots and CI still pending. Mesh anatomy improvements remain a separate task.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.

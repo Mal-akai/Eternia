@@ -621,84 +621,11 @@ def pack(cubes):
         if ok and th <= tw: return tw, tw
         tw *= 2
 
-def paint(cr, cubes, tw, th, seed):
-    L = cr["look"]; rnd = np.random.default_rng(seed)
-    img = np.zeros((th, tw, 4), dtype=float)
-    base, acc, belly, eye = hexrgb(L["base"]), hexrgb(L["accent"]), hexrgb(L["belly"]), hexrgb(L["eye"])
-    glow = hexrgb(L.get("glow", L["belly"])); wing = hexrgb(L.get("wing", L["accent"])); hornc = hexrgb(L.get("hornc", "#d8d0b8"))
-    pat = L.get("pattern", "plain")
-    for cb in cubes:
-        sx, sy, sz = cb["size"]; u, v = cb["uv"]; role = cb["role"]
-        col = {"body": base, "head": base, "leg": base * 0.85 + acc * 0.15, "limb": base * 0.9 + acc * 0.1,
-               "accent": acc, "ridge": acc, "horn": hornc, "glow": glow, "wing": wing, "belly": belly,
-               "snout": base * 0.7 + belly * 0.3, "moss": hexrgb("#5e7a34")}[role]
-        faces = {  # name: (x, y, w, h, light)
-            "up": (u + sz, v, sx, sz, 1.18), "down": (u + sz + sx, v, sx, sz, 0.6),
-            "north": (u + sz, v + sz, sx, sy, 1.0), "east": (u, v + sz, sz, sy, 0.88),
-            "south": (u + 2 * sz + sx, v + sz, sx, sy, 0.8), "west": (u + sz + sx, v + sz, sz, sy, 0.92)}
-        for fname, (fx, fy, fw, fh, light) in faces.items():
-            if fw <= 0 or fh <= 0: continue
-            yy, xx = np.mgrid[0:fh, 0:fw]
-            c = np.tile(col, (fh, fw, 1)).astype(float)
-            # Vertical gradient: lighter at the top of side faces, belly colour along the bottom of body cubes.
-            if fname in ("north", "south", "east", "west"):
-                t = yy / max(1, fh - 1)
-                c *= (1.08 - 0.22 * t)[..., None]
-                if role in ("body", "head") and fh >= 4:
-                    low = (t > 0.72)
-                    c[low] = c[low] * 0.35 + belly * 0.65
-            if fname == "down" and role in ("body", "head"): c = c * 0.3 + belly * 0.7
-            # Patterns.
-            n = rnd.random((fh, fw))
-            if role in ("body", "head", "leg", "limb"):
-                if pat == "mottle": c[n > 0.72] = c[n > 0.72] * 0.6 + acc * 0.4
-                elif pat == "speckle": c[n > 0.86] = c[n > 0.86] * 0.5 + belly * 0.5
-                elif pat == "stripes":
-                    m = ((xx + yy // 2) % 5 == 0); c[m] = c[m] * 0.5 + acc * 0.5
-                elif pat == "bands":
-                    m = (yy % 4 == 0) if fname in ("up", "down") else ((xx % 4) == 0); c[m] = c[m] * 0.45 + acc * 0.55
-                elif pat == "scales":
-                    m = ((xx + (yy % 2)) % 2 == 0) & (n > 0.4); c[m] *= 0.86
-                elif pat == "plates":
-                    m = (xx % 4 == 0) | (yy % 4 == 0); c[m] = c[m] * 0.55 + acc * 0.45
-                elif pat == "bark":
-                    m = (xx % 3 == 0) & (n > 0.3); c[m] = c[m] * 0.6 + acc * 0.4
-                elif pat == "shag":
-                    m = n > 0.6; c[m] *= 1.1; c[n < 0.15] *= 0.8
-                elif pat == "cracks":
-                    m = (n > 0.9) | (((xx * 3 + yy * 5) % 11) == 0); c[m] = glow
-                elif pat == "columns":
-                    m = (xx % 3 == 0); c[m] = c[m] * 0.6 + acc * 0.4; c[(n > 0.97)] = glow
-                elif pat == "glowlines":
-                    m = ((xx + yy) % 7 == 0) & (n > 0.3); c[m] = c[m] * 0.4 + glow * 0.6
-                elif pat == "stars": c[n > 0.92] = glow
-                elif pat == "wisp": c = c * (0.85 + 0.3 * n[..., None])
-                elif pat == "feathers":
-                    m = (yy % 3 == 0); c[m] *= 0.8; c[(xx % 5 == 0) & (yy % 3 == 1)] = acc
-                elif pat == "bristle":
-                    m = (n > 0.7) & (yy % 2 == 0); c[m] = c[m] * 0.5 + acc * 0.5
-                elif pat == "hollow":
-                    m = (n > 0.94); c[m] = glow
-            if role == "ridge" or role == "horn": c *= (1.1 - 0.3 * (yy / max(1, fh - 1)))[..., None]
-            if role == "wing":
-                m = (xx % 4 == 0) | (n > 0.9); c[m] = c[m] * 0.7 + acc * 0.3
-            c = c * (0.94 + 0.12 * rnd.random((fh, fw, 1))) * light
-            a = np.full((fh, fw, 1), 255.0)
-            if role == "wing" and L.get("wisp"): a[:] = 210
-            img[fy:fy + fh, fx:fx + fw, :3] = np.clip(c, 0, 255)
-            img[fy:fy + fh, fx:fx + fw, 3:] = a
-        # Eyes on the front of the head.
-        if role == "head":
-            fx, fy, fw, fh = u + sz, v + sz, sx, sy
-            ey = fy + max(0, int(fh * 0.3)); count = L.get("eyes", 2)
-            xs = [int(fw * 0.22), fw - 1 - int(fw * 0.22)] if fw >= 3 else [fw // 2]
-            if count == 4 and fw >= 5: xs += [int(fw * 0.38), fw - 1 - int(fw * 0.38)]
-            for i, ex in enumerate(xs):
-                yy_ = ey + (1 if i >= 2 else 0)
-                if 0 <= yy_ < th: img[yy_, fx + ex, :3] = eye; img[yy_, fx + ex, 3] = 255
-                if fh >= 6 and yy_ + 1 < th and i < 2:
-                    img[yy_ + 1, fx + ex, :3] = eye * 0.6
-    return Image.fromarray(img.astype(np.uint8), "RGBA")
+# Original face-aware material painter, shared with the rest of the bestiary.
+if __package__:
+    from .creature_materials import paint_creature as paint
+else:
+    from creature_materials import paint_creature as paint
 
 if __package__:
     from .creature_eggs import egg_texture
@@ -874,3 +801,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

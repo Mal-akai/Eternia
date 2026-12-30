@@ -11,6 +11,7 @@ To change a body edit BUILDS; for a colour edit ELEMENTS; for how an element liv
 import json, math, sys
 from pathlib import Path
 from PIL import Image
+from creature_materials import material_detail
 
 ASSETS = Path(__file__).resolve().parents[1] / 'src/main/resources/assets/eternia'
 RIG = json.loads((ASSETS / 'geo/graybox_dragon.geo.json').read_text())['minecraft:geometry'][0]['bones']
@@ -598,6 +599,10 @@ def web(w, h, x0, z0, rootward):
             near = min(abs(x - (x1 + (x2 - x1) * (z - z1) / (z2 - z1))) for (x1, z1), (x2, z2) in FINGERS)
             v = .4 + min(1, arm / 24) * 2.6 + min(near, 5) * .3 - (.9 if near < 1.6 else 0) + .55 * patch(int(x * 1.4), int(z) // 3, 5)
             if left < 5: v += (5 - left) * .45
+            # Tiny veins between the wing fingers, with shaded roots, never on cutout pixels.
+            if arm > 4 and left > 3:
+                vein = abs((z + x*.55 + math.sin(x*.55)*1.3) % 7 - 3.5)
+                v += -.55 if vein<.55 else .35 if vein<1.35 else 0
             c = rgb(EMBER[3]) if left < 1 else rgb(EMBER[2]) if left < 2 + patch(int(x), 0, 8) * .8 else None
             if style == 'manta':                           # pale spots on a dark back, like a ray
                 if left < 2: c = tone(WING, 5)
@@ -702,26 +707,25 @@ def mark(img, w, h, seed):
 
 def hide(style, i, j, w, h, down, facing, chip, seed):
     """Tone of one hide pixel for each kind of skin: which ramp, and how light."""
-    v = 3.7 - 2.1 * down + facing
+    v = 3.75 - 2.5 * down + facing + (.65 if j==0 else -.65 if j==h-1 and h>2 else 0)
     if style == 'wet':           # dark back, pale underside, soft ripples: hard to see from above or below
         return ROCK, v + .4 + .35 * chip + (.7 if (j + round(math.sin(i * .7 + seed) * 1.2)) % 6 == 0 else 0)
-    if style == 'silk': return ROCK, v + .5 + .5 * chip
+    if style == 'silk': return ROCK, v + .5 + .45 * chip + .65*material_detail('silk', i,j,w,h,seed)
     if style == 'fur':
-        lock = (j + i * 5 % 7) % 6; return ROCK, v + .8 + .8 * patch(i, j // 5, seed) + (-1.4 if lock == 5 else .7 if lock == 0 else 0)
+        return ROCK, v + .5 + .55 * patch(i, j // 5, seed) + 1.15*material_detail('fur',i,j,w,h,seed)
     if style == 'feather':
-        a, b = (i + j // 4 * 2) % 4, j % 4
-        return ROCK, v + 1 + .5 * chip + (-1.7 if b == 3 or b == 2 and a in (0, 3) else .8 if b == 0 else 0) + (.4 if a == 1 else 0)
+        return ROCK, v + .65 + .35 * chip + 1.1*material_detail('feathers',i,j,w,h,seed)
     if style == 'gilt': return BELLY, v + .2 + .6 * chip + (1.3 if j == 0 or i == 0 else -1.2 if j == h - 1 or i == w - 1 else 0)
     if style == 'bone': return BONE, 3 - 1.7 * down + facing * .8 + .8 * chip + (.8 if j == 0 else -1.2 if j == h - 1 else 0) - (1.6 if chip > .75 else 0)
     if style == 'gaunt':         # thin hide stretched over ribs
         return ROCK, v - 1.1 + .4 * chip + (-1 if (i + j // 4) % 5 == 4 else .5 if (i + j // 4) % 5 == 0 else 0)
     if style == 'bark':
-        g = (i + round(1.4 * patch(0, j // 3, seed))) % 4; return ROCK, v - .3 + .6 * chip + (-1.5 if g == 0 else .6 if g == 1 else 0) - (.7 if (j + i // 4 * 3) % 9 == 0 else 0)
+        return ROCK, v - .2 + .5 * chip + 1.1*material_detail('bark',i,j,w,h,seed)
     if style == 'mossrock':
         if facing > 0 and chip > -.45 or facing == 0 and j < 2 + 2.4 * patch(i, 0, seed): return MOSS, 2.4 + 1.5 * chip + (.8 if j == 0 else 0)
         return ROCK, v + 1.1 * chip + (-1.3 if j == h - 1 or i == w - 1 else 0)
     if style == 'scale':
-        a, b = (i + j) % 4, (i - j) % 4; return ROCK, v + .5 * chip + (-1.2 if a == 0 or b == 0 else .7 if a == 2 and b == 2 else 0)
+        return ROCK, v + .35 * chip + 1.2*material_detail('scales', i,j,w,h,seed)
     if style == 'dart':          # snake scales with a poison frog's warning blotches
         if patch(i, j, seed + 3) > .5: return WING, 3.6 - 1.4 * down + (-.9 if (i + j) % 4 == 0 else 0)
         return hide('scale', i, j, w, h, down, facing, chip, seed)
@@ -733,7 +737,7 @@ def hide(style, i, j, w, h, down, facing, chip, seed):
         return ROCK, v - .3 + .5 * chip + (1.6 if j == 0 else .7 if i == 0 else -1.2 if j == h - 1 or i == w - 1 else 0)
     if style == 'slagbody':      # the body under the plates: scales in shadow
         row = j // 3; seam = j % 3 == 2 or (i + row * 2) % 5 == 4
-        return ROCK, 2.7 - 1.5 * down + facing * .7 + .7 * chip - (1.1 if seam else 0) + (.6 if j % 3 == 0 and not seam else 0)
+        return ROCK, 2.9 - 1.5 * down + facing * .7 + .5 * chip + 1.2*material_detail('scales',i,j,w,h,seed)
     raise ValueError(style)
 
 def paint(w, h, mat, face, crk, seed):
@@ -868,3 +872,4 @@ def main():
         print(element + ':', '; '.join(report))
 
 if __name__ == '__main__': main()
+

@@ -587,3 +587,8 @@ for tag,names in (('mineable/pickaxe',AGE8),('needs_iron_tool',('star_engine','s
     for name in names:
         if 'eternia:'+name not in t['values']:t['values'].append('eternia:'+name)
     p.write_text(json.dumps(t,indent=2)+'\n')
+
+
+# Refresh the two item-part-rendered creature skins after generating their boxes.
+from science_creature_materials import main as paint_science_creatures
+paint_science_creatures(r / 'assets/eternia')

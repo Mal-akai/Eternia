@@ -7,6 +7,7 @@ Edit this script, not its outputs. Run from anywhere: python3 tools/generate_fun
 """
 import json, math, random
 from PIL import Image
+from creature_materials import material_detail
 import generate_mimics as gm
 from generate_mimics import A, D, SKIN, R, Model, clip, keys, layout, pack, paint, ramp, rot, wave, write
 
@@ -102,11 +103,29 @@ def touch_up(m, skin, glow):
                 for y in range(h):
                     for x in range(w):
                         cx, cy = abs(x - (w - 1) / 2), abs(y - (h - 1) / 2)
-                        if cx < 1.6 or (k in ("up", "down") and cy < 1.6): s[u + x, v + y] = (*R["sun"][4 if cx < .6 else 3], 255)
+                        if c["mat"] == "red":
+                            # Woven brocade and satin ribbon, the lit lip of the lid
+                            # and an actual wrapping-paper fold below it.
+                            ribbon = cx < 1.6 or (k in ("up", "down") and cy < 1.6)
+                            if ribbon:
+                                tone = 5 if cx < .6 else 3 if cx < 1.2 else 2
+                                s[u+x,v+y] = (*R["sun"][max(0,tone-(1 if y==h-1 else 0))],255)
+                            elif (x+y)%6 in (0,1) and (x-y)%6 in (0,1):
+                                s[u+x,v+y] = (*R["sun"][2 if (x+y)%6 else 3],255)
+                            else:
+                                tone=3+material_detail("cloth",x,y,w,h,4)*.7+(.7 if y==0 else -1.1 if y==h-1 else 0)
+                                s[u+x,v+y] = (*R["red"][max(0,min(5,round(tone)))],255)
+                        elif cx < 1.6 or (k in ("up", "down") and cy < 1.6): s[u + x, v + y] = (*R["sun"][4 if cx < .6 else 3], 255)
                         elif (x + y) % 5 == 0 and (x - y) % 5 == 0: s[u + x, v + y] = (*R["sun"][3], 255)
         elif d == "balloon":
             for k in ("north", "east", "south", "west"):
                 u, v, w, h = f[k]
+                for y in range(h):
+                    for x in range(w):
+                        cx,cy=(x-(w-1)/2)/max(1,w/2),(y-(h-1)/2)/max(1,h/2)
+                        tone=4.3-1.5*(cx*cx+cy*cy)-.85*y/max(1,h-1)
+                        if x in (0,w-1) or y==h-1:tone-=.65
+                        s[u+x,v+y]=(*R[c["mat"]][max(0,min(5,round(tone)))],255)
                 for x, y in ((1, 1), (2, 1), (1, 2)): s[u + x, v + y] = (*R[c["mat"]][5], 255)
         if c["mat"] == "gold":
             u, v, w, h = f["north"]
@@ -318,3 +337,4 @@ def main():
 
 ROOT_AXE = D.parent / "minecraft/tags/block/mineable/axe.json"
 if __name__ == "__main__": main()
+
