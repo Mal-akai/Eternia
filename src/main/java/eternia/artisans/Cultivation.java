@@ -200,7 +200,7 @@ final class Cultivation {
     static boolean mending;
     /** Health grows far past what food can heal, so a free soul mends its part of it once the fight is over. */
     static void mend(ServerPlayer p,CompoundTag d){
-        double extra=eternia.power.Scaling.health(Tao.free(d));
+        double extra=eternia.power.Scaling.health(Tao.free(d))*p.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
         if(extra<=0||p.getHealth()>=p.getMaxHealth()||p.getFoodData().getFoodLevel()<=0
             ||p.getLastHurtByMob()!=null&&p.tickCount-p.getLastHurtByMobTimestamp()<eternia.power.Scaling.MEND_WAIT
             ||p.getLastHurtMob()!=null&&p.tickCount-p.getLastHurtMobTimestamp()<eternia.power.Scaling.MEND_WAIT)return;

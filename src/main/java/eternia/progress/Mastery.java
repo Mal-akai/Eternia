@@ -73,6 +73,7 @@ public final class Mastery {
     /** The player whose practised skill is taking effect right now, and how much stronger it is (server thread only). */
     private static ServerPlayer casting;
     private static float boost = 1;
+    static float boost() { return boost; }
 
     static void register() {
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e) -> {

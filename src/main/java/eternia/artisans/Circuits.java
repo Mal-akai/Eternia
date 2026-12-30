@@ -8,12 +8,12 @@ final class Circuits {
     // General buffs that work for any character, any affinity, any ability (Noxys, 21 Dec 2026): no element bonuses.
     // Circuits are Systemus and never touch Tao; Tao buffs live in the Soul Tree only.
     static final String[] DOMAIN={"Focus","Reservoir","Power","Support","Flow","Ward"};
-    static final String[] EFFECT={"+8% duration of magical effects","+8 max Mana","+10% magical damage","+10% magical healing and shields","-5% Mana skill cooldowns","-6% magical damage taken"};
+    static final String[] EFFECT={"+8% duration of magical effects","+8 max Mana","+8% Mana skill damage","+10% magical healing and shields","-5% Mana skill cooldowns","-6% magical damage taken"};
     /** Multipliers from the circuits for anything magical the player does (see Progress / SpecPowers / Power). */
     /** The ranks built, or what a free soul gives by itself if that is more. They don't add up. */
     static double reach(CompoundTag d,int i){return Math.max(rank(d,i),6*Tao.share(d));}
     static double duration(CompoundTag d){return 1+0.08*reach(d,0);}
-    static double power(CompoundTag d){return 1+0.10*reach(d,2);}
+    static double power(CompoundTag d){return 1+eternia.power.Scaling.MAGIKA*reach(d,2);}
     static double support(CompoundTag d){return 1+0.10*reach(d,3);}
     static double cooldown(CompoundTag d){return Math.max(0.5,1-0.05*reach(d,4));}
     static double ward(CompoundTag d){return Math.max(0.4,1-0.06*reach(d,5));}

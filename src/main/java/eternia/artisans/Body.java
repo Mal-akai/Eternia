@@ -9,9 +9,7 @@ import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operati
 
 final class Body {
     static final String[] NAMES={"Speed & evasion","Jump & landing","Melee strength","Guard (armor)","Stability","Mining speed","Perception","Attack speed"};
-    static final String[] STEPS={"+5% speed","+0.04 jump","+1 damage","+1 armor","+5% resistance","+5% mining","+1 accuracy, +1% crit","+0.08 attack speed"};
-    /** Every trained rank, in any stat, also makes the body sturdier. */
-    static final double HEALTH_PER_RANK=1;
+    static final String[] STEPS={"+5% speed","+0.04 jump","+5% damage","+1 armor","+5% resistance","+5% mining","+1 accuracy, +1% crit","+0.08 attack speed"};
     static int rank(int mask,int i){return mask>>>(4*i)&15;}
     static int used(int mask){
         int sum=0;for(int i=0;i<NAMES.length;i++)sum+=rank(mask,i);return sum;
@@ -36,11 +34,12 @@ final class Body {
         if(!Cultivation.ranksValid(mask))mask=0;
         double[] r=new double[NAMES.length];
         for(int i=0;i<r.length;i++)r[i]=Math.max(rank(mask,i),10*Tao.share(d));
-        mod(p,Attributes.MAX_HEALTH,"tao_health",eternia.power.Scaling.health(soul)+used(mask)*HEALTH_PER_RANK,ADD_VALUE);
+        // Of the body's own health: hearts from a race or from gear are not multiplied.
+        mod(p,Attributes.MAX_HEALTH,"tao_health",p.getAttributeBaseValue(Attributes.MAX_HEALTH)*Math.max(eternia.power.Scaling.health(soul),used(mask)*eternia.power.Scaling.RANK_HEALTH),ADD_VALUE);
         mod(p,Attributes.MOVEMENT_SPEED,"tao_speed",r[0]*.05,ADD_MULTIPLIED_BASE);
         mod(p,Attributes.JUMP_STRENGTH,"tao_jump",r[1]*.04,ADD_VALUE);
-        mod(p,Attributes.ATTACK_DAMAGE,"tao_strength",r[2],ADD_VALUE);
-        mod(p,Attributes.ATTACK_DAMAGE,"soul_strength",eternia.power.Scaling.strength(soul),ADD_VALUE);
+        mod(p,Attributes.ATTACK_DAMAGE,"tao_strength",r[2]*eternia.power.Scaling.STRENGTH,ADD_MULTIPLIED_BASE);
+        mod(p,Attributes.ATTACK_DAMAGE,"soul_strength",eternia.power.Scaling.soul(soul),ADD_MULTIPLIED_BASE);
         mod(p,Attributes.ARMOR_TOUGHNESS,"tao_toughness",r[3]*.4,ADD_VALUE);
         mod(p,eternia.power.Stats.CRIT_DAMAGE,"tao_crit_damage",r[6]*.02,ADD_VALUE);
         mod(p,Attributes.ARMOR,"tao_armor",r[3],ADD_VALUE);

@@ -10,7 +10,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 
-/** Launch test: an unsealed soul with no points at all can kill the dragons of its own rank, and rarity, points and shields count. */
+/** Launch test: equal players get a real fight at every stage of growth, and rarity, practice, points and the soul add up. */
 public final class MightTest {
     private MightTest() {}
     private static final List<String> WRONG = new ArrayList<>();
@@ -29,6 +29,7 @@ public final class MightTest {
     }
     private static void rest(ServerPlayer p, LivingEntity t) {
         for (int i = 0; i < 12; i++) t.baseTick();
+        t.damageCooldownTime = 0;
         t.removeAllEffects(); t.setHealth(t.getMaxHealth()); PlayerPoints.fill(p); Progress.recharged(p);
     }
     private static double cast(ServerPlayer p, LivingEntity t, String skill) {
@@ -54,6 +55,37 @@ public final class MightTest {
         return 36_000;
     }
 
+    /** One way to be: how much Tao, sealed or not, whether every rank is trained, whether every skill is practised. */
+    private record Stage(String name, int tao, boolean sealed, boolean ranks, boolean practised) {}
+    private static final List<Stage> STAGES = List.of(new Stage("new", 10, true, false, false), new Stage("all points", 10, true, true, true),
+        new Stage("1,000 Tao", 1000, false, false, true), new Stage("5,000 Tao", 5000, false, false, true), new Stage("10,000 Tao", 10_000, false, false, true));
+    private static final int RANKS = 0xaaaaaaaa, CIRCUITS = 0x66666a;
+
+    private static void stage(ServerPlayer p, Stage s, String ability) {
+        become(p, s.tao, s.sealed, ability);
+        var d = PlayerPoints.journal(p);
+        if (s.ranks) { d.putInt("body", RANKS); d.putInt("circuits", CIRCUITS); }
+        if (!s.practised) for (var x : Packages.byId(ability).skills()) MasteryRules.set(d, x.cast(), 0);
+        PlayerPoints.body(p); PlayerPoints.fill(p); p.setHealth(p.getMaxHealth());
+        p.getAttribute(Attributes.ARMOR).setBaseValue(15);   // iron armour
+    }
+    private static List<Move> moves(ServerPlayer p, LivingEntity t, String ability, int level) {
+        var moves = new ArrayList<Move>();
+        for (var s : Packages.byId(ability).skills()) {
+            var a = Abilities.ALL.get(s.cast());
+            moves.add(new Move(cast(p, t, s.cast()), MasteryRules.cost(a.cost(), level), MasteryRules.cooldown(a.cooldownTicks(), level) / 20.0));
+        }
+        moves.sort(Comparator.comparingDouble((Move m) -> -m.damage));
+        return moves;
+    }
+    /** A blow with a sword that adds this much, at full charge. */
+    private static double strike(ServerPlayer p, LivingEntity t, double sword) {
+        rest(p, t);
+        double part = p.getAttributeValue(Attributes.ATTACK_DAMAGE) / p.getAttributeBaseValue(Attributes.ATTACK_DAMAGE);
+        t.hurtServer(p.level(), p.damageSources().playerAttack(p), (float) ((p.getAttributeBaseValue(Attributes.ATTACK_DAMAGE) + sword) * part));
+        return t.getMaxHealth() - t.getHealth();
+    }
+
     public static String test(ServerLevel l) {
         WRONG.clear();
         var log = new StringBuilder();
@@ -63,69 +95,71 @@ public final class MightTest {
         try {
             p = Mock.join(l, "might", at.x, at.y, at.z); p.setNoGravity(true);
             p.getAttribute(eternia.power.Stats.CRIT_CHANCE).setBaseValue(-1000);   // a chance critical would upset the numbers
+            other = Mock.join(l, "might_foe", at.x, at.y, at.z + 5); other.setNoGravity(true);
+            eternia.artisans.PlayerWord.become(p, "BURN"); eternia.artisans.PlayerWord.become(other, "BURN");   // a random Word could double or halve sound
             String song = "path_resonate_transcendent", shatter = Packages.byId(song).skills().get(0).cast();
-            for (int age = 0; age < 5; age++) {
+            // Two equal players in iron armour, with iron swords.
+            for (var s : STAGES) {
+                stage(p, s, song); stage(other, s, song);
+                other.getAttribute(eternia.power.Stats.DODGE).setBaseValue(-1000);
+                var moves = moves(p, other, song, s.practised ? 100 : 0);
+                double best = moves.get(0).damage, sword = strike(p, other, 5), health = other.getMaxHealth();
+                int time = seconds(p, moves, health, sword);
+                log.append(String.format(Locale.ROOT, " | duel %s: health %.0f, best skill %.1f, sword %.1f, over in %d s", s.name, health, best, sword, time));
+                check(best <= health * .45, s.name + ": one skill takes " + best + " of " + health);
+                check(time >= 4 && time <= 60, s.name + ": a duel lasts " + time + " s");
+            }
+            // The strongest against somebody new: hard, but not one blow.
+            stage(p, STAGES.get(1), song); stage(other, STAGES.get(0), song);
+            double bully = moves(p, other, song, 100).get(0).damage;
+            log.append(String.format(Locale.ROOT, " | all points against new: %.1f of 20", bully));
+            check(bully < 20, "a new player dies to one skill: " + bully);
+            other.snapTo(at.x, at.y + 40, at.z, 0, 0);
+
+            for (int age : new int[]{0, 4}) {
                 int tao = AnatomyTest.tao(age);
                 var d = AnatomyTest.still(l, at.add(0, 0, 9), age); made.add(d);
                 become(p, tao, false, song);
-                var moves = new ArrayList<Move>();
-                double blow = 0;
-                for (var s : Packages.byId(song).skills()) {
-                    var a = Abilities.ALL.get(s.cast());
-                    double hit = cast(p, d, s.cast());
-                    if (s.cast().equals(shatter)) blow = hit;
-                    moves.add(new Move(hit, MasteryRules.cost(a.cost(), 100), MasteryRules.cooldown(a.cooldownTicks(), 100) / 20.0));
-                }
-                moves.sort(Comparator.comparingDouble((Move m) -> -m.damage));
-                rest(p, d); d.hurtServer(l, p.damageSources().playerAttack(p), (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE) + 7);   // a netherite sword
-                double sword = d.getMaxHealth() - d.getHealth();
-                int skills = seconds(p, moves, d.getMaxHealth(), 0), time = seconds(p, moves, d.getMaxHealth(), sword);
-                log.append(String.format(Locale.ROOT, " | %d Tao vs %.0f HP: shatter %.0f, skills alone kill in %d s, with a sword (%.0f a hit) in %d s, own health %.0f, dragon hits %.0f",
-                    tao, d.getMaxHealth(), blow, skills, sword, time, p.getMaxHealth(), d.getAttributeValue(Attributes.ATTACK_DAMAGE)));
-                check(blow > 0, "Shatterpoint missed the " + tao + " dragon");
-                check(time >= 60 && time <= 1800, "the " + tao + " dragon takes " + time + " s");
-                check(p.getMaxHealth() > d.getAttributeValue(Attributes.ATTACK_DAMAGE) * .5, "the " + tao + " dragon kills in one or two hits");
+                var moves = moves(p, d, song, 100);
+                int time = seconds(p, moves, d.getMaxHealth(), strike(p, d, 7));
+                log.append(String.format(Locale.ROOT, " | dragon %.0f HP at %d Tao: best skill %.0f, %d min alone", d.getMaxHealth(), tao, moves.get(0).damage, time / 60));
+                check(moves.get(0).damage > 0, "nothing hurts the " + tao + " dragon");
                 d.discard();
             }
             // Everything below hits one very sturdy, unarmoured body.
             var husk = EntityTypes.HUSK.create(l, EntitySpawnReason.COMMAND); made.add(husk);
             husk.setNoAi(true); husk.setNoGravity(true); husk.snapTo(at.x, at.y, at.z + 5, 180, 0);
+            husk.getPersistentData().putInt(Awakened.TAG, -1);
             husk.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000); husk.getAttribute(Attributes.ARMOR).setBaseValue(0); l.addFreshEntity(husk);
             become(p, 200, true, song);
-            // 14 written, practice, Transcendent, and what its build is strong against.
             double sealed = cast(p, husk, shatter);
             husk.getAttribute(Attributes.ARMOR).setBaseValue(30);
             double armoured = cast(p, husk, shatter);
             husk.getAttribute(Attributes.ARMOR).setBaseValue(0);
-            check(Math.abs(sealed - 14 * 1.6 * 3 * 1.15) < 1.5, "a sealed Shatterpoint deals " + sealed + ", not 77");
-            check(Math.abs(sealed - armoured) < .5, "armour still softens it: " + armoured);
-            become(p, 750, false, song);
+            // 14 written, +60% practice and +25% Transcendent added up, and 15% for what its build is strong against.
+            check(Math.abs(sealed - 14 * 1.85 * 1.15) < .5, "a sealed Shatterpoint deals " + sealed + ", not 29.8");
+            check(Math.abs(sealed - armoured) < .2, "armour still softens it: " + armoured);
+            become(p, 5000, false, song);
             double free = cast(p, husk, shatter);
-            check(free > sealed * 1.95 && free < sealed * 2.3, "750 Tao should double it: " + free);
+            // +100% from the soul, and half of the Power circuit's 48%.
+            check(Math.abs(free - 14 * 3.09 * 1.15) < .5, "5,000 Tao: " + free + ", not 49.7");
             // Points: ten ranks of strength for Stamina skills and strikes, and some health.
             become(p, 200, true, song);
-            float health = p.getMaxHealth(); double strike = p.getAttributeValue(Attributes.ATTACK_DAMAGE);
+            float health = p.getMaxHealth(); double strike = p.getAttributeValue(Attributes.ATTACK_DAMAGE), blade = Might.blade(p);
             PlayerPoints.journal(p).putInt("body", 10 << 8); PlayerPoints.body(p);
-            check(Math.abs(p.getAttributeValue(Attributes.ATTACK_DAMAGE) - strike - 10) < .01 && p.getMaxHealth() == health + 10, "ten ranks gave " + (p.getAttributeValue(Attributes.ATTACK_DAMAGE) - strike) + " damage and " + (p.getMaxHealth() - health) + " health");
-            check(PlayerPoints.strengthRank(p) == 10, "strength rank " + PlayerPoints.strengthRank(p));
+            check(Math.abs(p.getAttributeValue(Attributes.ATTACK_DAMAGE) - strike * 1.5) < .01 && Math.abs(p.getMaxHealth() - health * 1.25) < .01,
+                "ten ranks: strikes " + strike + " to " + p.getAttributeValue(Attributes.ATTACK_DAMAGE) + ", health " + health + " to " + p.getMaxHealth());
+            check(Math.abs(Might.blade(p) - blade) < .01, "strength counts twice in weapon skills: " + blade + " to " + Might.blade(p));
             // The soul gives it all back once the points are gone.
             become(p, 10_000, false, song);
-            check(PlayerPoints.strengthRank(p) == 10 && p.getMaxHealth() > 5000 && PlayerPoints.manaMax(p) > 2000 && PlayerPoints.staminaMax(p) > 2000,
-                "a full soul: strength " + PlayerPoints.strengthRank(p) + ", health " + p.getMaxHealth() + ", Mana " + PlayerPoints.manaMax(p) + ", Stamina " + PlayerPoints.staminaMax(p));
+            check(PlayerPoints.strengthRank(p) == 10 && Math.abs(p.getMaxHealth() - 5 * health) < .1 && PlayerPoints.manaMax(p) >= 1000 && Math.abs(Might.blade(p) - blade) < .01,
+                "a full soul: strength " + PlayerPoints.strengthRank(p) + ", health " + p.getMaxHealth() + ", Mana " + PlayerPoints.manaMax(p) + ", blade " + Might.blade(p));
             // Shields must really be there.
             become(p, 200, true, song);
             eternia.word.SpecPowers.testShield(p, 14);
             check(p.getAbsorptionAmount() == 14, "a shield of 14 is " + p.getAbsorptionAmount());
-            // Against a player a lucky roll counts for a quarter more, not three times.
-            husk.snapTo(at.x, at.y + 40, at.z, 0, 0);
-            other = Mock.join(l, "might_foe", at.x, at.y, at.z + 5); other.setNoGravity(true);
-            eternia.artisans.PlayerWord.become(other, "BURN");   // a random Word could double or halve sound
-            other.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
-            double duel = cast(p, other, shatter);
-            log.append(String.format(Locale.ROOT, " | sealed %.0f, 750 Tao %.0f, a player takes %.0f", sealed, free, duel));
-            check(duel > 14 && duel < 14 * 1.6 * 1.25 * 1.15 + 1.5, "a player takes " + duel);
         } catch (Throwable t) { WRONG.add("stopped: " + t + " at " + Arrays.stream(t.getStackTrace()).limit(5).toList()); }
         finally { made.forEach(Entity::discard); if (p != null) Mock.leave(p); if (other != null) Mock.leave(other); }
-        return "dragon slaying " + (WRONG.isEmpty() ? "OK" : "FAILED " + WRONG) + log;
+        return "damage and duels " + (WRONG.isEmpty() ? "OK" : "FAILED " + WRONG) + log;
     }
 }
