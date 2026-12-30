@@ -9,6 +9,9 @@
     "eternia:atom_bomb",
     "eternia:fusion_reactor",
     "eternia:neutrino_bomb",
-    "eternia:nth_forge"
+    "eternia:nth_forge",
+    "eternia:star_engine",
+    "eternia:second_self",
+    "eternia:singularity_bomb"
   ]
 }

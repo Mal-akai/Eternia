@@ -149,8 +149,42 @@ public final class Research {
         if (soul.capacity() >= 200) quest(p, "p7");
         if (PlayerPoints.journal(p).getBooleanOr("wordKnown", false)) quest(p, "s7");
         if (p.tickCount % 100 == 0 && p.getInventory().countItem(eternia.forging.Forging.HIIHIIROKANE.get()) > 0) quest(p, "m7");
-        if (p.tickCount % 100 == 0 && eternia.artisans.Ambient.land(p.level(), p.blockPosition()) == 0) quest(p, "f7");
+        if (p.tickCount % 100 == 0 && p.getInventory().countItem(Science.PART.get()) > 0) quest(p, "m8");
+        if (p.tickCount % 1200 == 0) Xenari.visit(p);
+        if (p.tickCount % 100 == 0 && !p.level().dimension().equals(Stars.XENAR) && eternia.artisans.Ambient.land(p.level(), p.blockPosition()) == 0) quest(p, "f7");
         if (p.tickCount % 100 == 0 && Ring.MOTES.stream().allMatch(m -> p.getInventory().countItem(Ring.mote(m)) > 0)) quest(p, "m6");
+    }
+    /** Every kind of power plant that ran near each player, and when. */
+    private static final Map<ServerPlayer, Map<net.minecraft.world.level.block.Block, Long>> PLANTS = new java.util.WeakHashMap<>();
+    private static final int KINDS = 6;
+    static void plant(ServerLevel l, BlockPos at, net.minecraft.world.level.block.state.BlockState s) {
+        if (!s.is(Science.WIND.get()) && !s.is(Science.WATER.get()) && !s.is(Science.BOILER.get()) && !s.is(Science.GENERATOR.get()) && !s.is(Science.REACTOR.get()) && !s.is(Science.FUSION.get())) return;
+        for (var p : l.players()) {
+            if (p.distanceToSqr(Vec3.atCenterOf(at)) > 96 * 96 || eternia.dev.Mock.is(p)) continue;
+            var seen = PLANTS.computeIfAbsent(p, k -> new java.util.HashMap<>());
+            seen.put(s.getBlock(), l.getGameTime());
+            if (seen.size() < KINDS) continue;
+            seen.values().removeIf(t -> t < l.getGameTime() - 100);
+            if (seen.size() == KINDS) quest(p, "p8");
+        }
+    }
+    /** One more second alive in a Decaying Field. */
+    static void decayed(ServerPlayer p) {
+        var j = PlayerPoints.journal(p);
+        int n = j.getIntOr("sciDecay", 0) + 1;
+        if (n > 30) return;
+        j.putInt("sciDecay", n);
+        if (n == 30 && !eternia.dev.Mock.is(p)) quest(p, "w8");
+    }
+    /** Takes this many ticks off what is being studied, and names it. Null when nothing is. */
+    static String hurry(ServerPlayer p, int ticks) {
+        var j = PlayerPoints.journal(p);
+        var t = Tech.ALL.get(j.getStringOr("sciNow", ""));
+        if (t == null) return null;
+        j.putInt("sciLeft", Math.max(20, j.getIntOr("sciLeft", 0) - ticks));
+        PlayerPoints.save(p);
+        sync(p, false);
+        return t.name();
     }
     static void uranium(ServerPlayer p) {
         var j = PlayerPoints.journal(p);
@@ -211,6 +245,7 @@ public final class Research {
         if (id.equals("all") || id.equals("p1")) j.remove("sciStorm");
         if (id.equals("all") || id.equals("m2")) j.remove("sciPumped");
         if (id.equals("all") || id.equals("m4")) j.remove("sciTraced");
+        if (id.equals("all") || id.equals("w8")) j.remove("sciDecay");
         if (id.equals("all") || id.equals("s3")) j.remove("sciSeen");
         PlayerPoints.save(p);
         sync(p, false);

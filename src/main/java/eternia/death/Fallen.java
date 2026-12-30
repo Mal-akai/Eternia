@@ -343,6 +343,17 @@ public final class Fallen {
         return null;
     }
 
+    /** A Second Self calls them: they wake up there, with the things of their newest body if there is one. Null when it worked, or why not. */
+    public static String wake(ServerPlayer p, ServerLevel l, Vec3 at, String cheer) {
+        String no = SoulRun.refusal(p);
+        if (no != null) return no;
+        GREET.remove(p);
+        p.teleportTo(l, at.x, at.y, at.z, java.util.Set.of(), p.getYRot(), 0, true);
+        var all = list(p);
+        if (!all.isEmpty()) home(p, all.get(0), cheer); else Fun.cheer(p, "STILL HERE!", cheer, 0x7fe9ff);
+        return null;
+    }
+
     // ---- the screen ------------------------------------------------------------------------------------------------
 
     static String where(ServerPlayer p, CompoundTag b) {

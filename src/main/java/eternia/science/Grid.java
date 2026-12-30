@@ -73,12 +73,12 @@ final class Grid {
     /** Watts a machine takes from a cable. The old machines have a small motor for it. */
     static double wired(BlockState s) {
         if (s.is(Science.PUMP.get()) || s.is(Science.HOIST.get()) || s.is(Science.LATHE.get())) return Works.turned(s);
-        return s.is(Science.BATTERY.get()) ? Packs.CHARGE : s.is(Science.NTH_FORGE.get()) || s.is(Science.CORE.get()) ? 20e3 : s.is(Science.NULLIFIER.get()) ? Garden.Nullifier.WATTS : s.is(Science.DECAYER.get()) ? Garden.Decayer.WATTS : s.is(Science.NTH_READER.get()) ? 4000 : s.is(Science.FUSION.get()) ? Ring.Fusion.HEATER : s.is(Science.SMASHER.get()) ? Ring.Smasher.WATTS : s.is(Science.PAD.get()) ? Pads.WATTS : s.is(Science.SATURATOR.get()) ? Fields.Saturator.WATTS : s.is(Science.PACIFIER.get()) || s.is(Science.FOUNDRY.get()) ? 8000 : s.is(Science.READER.get()) || s.is(Science.LAB.get()) ? 4000 : s.is(Science.COMPUTER.get()) ? Computer.WATTS : s.is(Science.REFINERY.get()) ? REFINE : s.is(Science.COIL.get()) ? s.getValue(Coil.POWERED) ? FULL : 0
+        return s.is(Science.BATTERY.get()) ? Packs.CHARGE : s.is(Science.NTH_FORGE.get()) || s.is(Science.CORE.get()) ? 20e3 : s.is(Science.NULLIFIER.get()) ? Garden.Nullifier.WATTS : s.is(Science.DECAYER.get()) ? Garden.Decayer.WATTS : s.is(Science.NTH_READER.get()) ? 4000 : s.is(Science.EMITTER.get()) ? Stars.Emitter.MOST : s.is(Science.SECOND.get()) ? Second.WATTS : s.is(Science.FUSION.get()) ? Ring.Fusion.HEATER : s.is(Science.SMASHER.get()) ? Ring.Smasher.WATTS : s.is(Science.PAD.get()) ? Pads.WATTS : s.is(Science.SATURATOR.get()) ? Fields.Saturator.WATTS : s.is(Science.PACIFIER.get()) || s.is(Science.FOUNDRY.get()) ? 8000 : s.is(Science.READER.get()) || s.is(Science.LAB.get()) ? 4000 : s.is(Science.COMPUTER.get()) ? Computer.WATTS : s.is(Science.REFINERY.get()) ? REFINE : s.is(Science.COIL.get()) ? s.getValue(Coil.POWERED) ? FULL : 0
             : s.is(Science.ELECTROMAGNET.get()) ? Electromagnet.watts(Electromagnet.level(s)) + 4000 : 0;   // the rest is for the Mana it lifts
     }
     /** What a cable grows an arm to. */
     static boolean joins(BlockState s) {
-        return Metals.conducts(s) > 0 || Metals.capacity(s) > 0 || Works.turned(s) > 0 || wired(s) > 0 || s.is(Science.REACTOR.get()) || s.is(Science.FUSION.get()) || s.is(Science.BATTERY.get()) || s.is(Science.COMPUTER.get()) || s.is(Science.REFINERY.get()) || s.is(Science.COIL.get()) || s.is(Science.ELECTROMAGNET.get());
+        return Metals.conducts(s) > 0 || Metals.capacity(s) > 0 || Works.turned(s) > 0 || wired(s) > 0 || s.is(Science.REACTOR.get()) || s.is(Science.FUSION.get()) || s.is(Science.ENGINE.get()) || s.is(Science.BATTERY.get()) || s.is(Science.COMPUTER.get()) || s.is(Science.REFINERY.get()) || s.is(Science.COIL.get()) || s.is(Science.ELECTROMAGNET.get());
     }
 
     static class Cable extends PipeBlock {

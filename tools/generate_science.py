@@ -508,3 +508,82 @@ for tag,names in (('mineable/pickaxe',AGE7),('needs_iron_tool',('nth_forge',))):
     for name in names:
         if 'eternia:'+name not in t['values']:t['values'].append('eternia:'+name)
     p.write_text(json.dumps(t,indent=2)+'\n')
+# ---- Age 8: solid light, the Star Engine, the Anti-Energy Field, the Second Self, the Singularity Bomb, the Starship and the Xenari ----
+r_block=r/'assets/eternia/textures/block'
+def flat(name,paint):
+    im=Image.new('RGBA',(16,16));paint(ImageDraw.Draw(im));im.save(r_block/(name+'.png'))
+def lightpaint(d):
+    d.rectangle([0,0,15,15],fill=(110,225,255,92))
+    for i in range(0,16,4):d.line([(i,0),(i,15)],fill=(170,240,255,120));d.line([(0,i),(15,i)],fill=(170,240,255,120))
+    d.rectangle([0,0,15,15],outline=(214,250,255,190))
+flat('hard_light',lightpaint)
+def skin(d):   # Xenari skin: smooth, pale lilac, with fine lines of light under it
+    d.rectangle([0,0,15,15],fill='#a99bd0')
+    for x,y in ((1,2),(6,5),(12,3),(3,10),(9,12),(14,8),(5,14)):d.line([(x,y),(x+1,y)],fill='#bfb3e0')
+    for x,y in ((4,1),(10,7),(2,6),(13,13),(7,9)):d.point((x,y),fill='#8f80bb')
+    d.line([(8,0),(8,15)],fill='#9a8cc6')
+flat('xenari_skin',skin)
+def cloth(d):
+    d.rectangle([0,0,15,15],fill='#2b2f4a')
+    for y in (3,8,13):d.line([(0,y),(15,y)],fill='#363c60')
+    d.line([(7,0),(7,15)],fill='#7fe9ff');d.line([(8,0),(8,15)],fill='#3f9fc4')
+flat('xenari_cloth',cloth)
+def eye(d):
+    d.rectangle([0,0,15,15],fill='#0c1020');d.rectangle([2,3,13,12],fill='#123048');d.rectangle([4,5,9,9],fill='#7fe9ff');d.rectangle([5,5,6,6],fill='#f2feff')
+flat('xenari_eye',eye)
+tex8=dict(tex7,light='eternia:block/hard_light',skin='eternia:block/xenari_skin',cloth='eternia:block/xenari_cloth',eye='eternia:block/xenari_eye',hull='minecraft:block/white_concrete',edge='minecraft:block/light_gray_concrete',cyan='minecraft:block/light_blue_concrete',crying='minecraft:block/crying_obsidian',black='minecraft:block/black_concrete',mirror='minecraft:block/light_blue_stained_glass')
+def model8(name,els,**more): write('assets/eternia/models/'+name,{'parent':'minecraft:block/block','textures':tex8,**more,'elements':els})
+write('assets/eternia/models/block/hard_light',{'parent':'minecraft:block/cube_all','textures':{'all':'eternia:block/hard_light'}})
+write('assets/eternia/blockstates/hard_light',{'variants':{'':{'model':'eternia:block/hard_light'}}})
+# Faces north: three lenses in a white shell. A lamp on top says bridge (flat) or wall (upright).
+emit=[box(0,0,1,16,16,15,'hull'),box(1,1,0,14,14,1,'edge')]+[box(x,6,-.6,3,4,1,'cyan') for x in (2,6.5,11)]+[box(-.2,4,4,.4,1,10,'cyan'),box(15.8,4,4,.4,1,10,'cyan'),box(3,16,3,10,.4,10,'edge')]
+model8('block/hard_light_emitter',emit+[box(4,16.4,7,8,.5,2,'cyan')]);model8('block/hard_light_emitter_wall',emit+[box(7,16.4,4,2,2,8,'cyan')])
+write('assets/eternia/blockstates/hard_light_emitter',{'variants':{'facing=%s,wall=%s'%(f,w):{'model':'eternia:block/hard_light_emitter'+('_wall' if w=='true' else ''),**turn[f]} for f in ('north','east','south','west') for w in ('false','true')}})
+# A dish that looks straight up, gold inside, on a white foot.
+engine=[box(0,0,0,16,2,16,'edge'),box(4,2,4,8,4,8,'hull'),box(5.5,3,3.7,5,2,8.6,'cyan'),box(3.7,3,5.5,8.6,2,5,'cyan'),box(2,6,2,12,1.5,12,'gold'),box(0,7.5,0,16,2,2,'hull'),box(0,7.5,14,16,2,2,'hull'),box(0,7.5,2,2,2,12,'hull'),box(14,7.5,2,2,2,12,'hull'),
+ box(2,7.5,2,12,.4,12,'sun'),box(7.4,7.5,7.4,1.2,7,1.2,'edge'),box(6.4,14,6.4,3.2,1.6,3.2,'cyan')]+[box(x,9.5,z,1.4,4,1.4,'gold') for x in (.4,14.2) for z in (.4,14.2)]
+# A cage of crying obsidian that holds nothing at all.
+dorm=[box(0,0,0,16,3,16,'black'),box(0,13,0,16,3,16,'black'),box(5,5,5,6,6,6,'crying'),box(6.5,3,6.5,3,2,3,'pale'),box(6.5,11,6.5,3,2,3,'pale'),box(3,16,3,10,.4,10,'rune')]+[box(x,3,z,2.4,10,2.4,'crying') for x in (.6,13) for z in (.6,13)]
+# A body of white plates sits with folded arms and waits, an Aetherium spine up its back.
+second=[box(1,0,1,14,2,14,'edge'),box(4,2,9,8,14,3,'hull'),box(4.5,2,4,3,4,6,'edge'),box(8.5,2,4,3,4,6,'edge'),box(4,6,5,8,7,5,'hull'),box(6.6,8.6,4.6,2.8,2.8,.6,'cyan'),box(2.4,7,5.4,1.8,5.6,3.4,'edge'),box(11.8,7,5.4,1.8,5.6,3.4,'edge'),
+ box(2.8,6.6,3,2.4,1.8,4,'edge'),box(10.8,6.6,3,2.4,1.8,4,'edge'),box(5.2,13.4,4.6,5.6,5.6,5.6,'hull'),box(5.8,15.2,4.2,4.4,1.6,.6,'cyan'),box(7.2,2,12,1.6,16,1,'nth'),box(5.6,4,12,4.8,1,1.4,'gold'),box(5.6,9,12,4.8,1,1.4,'gold'),box(5.6,14,12,4.8,1,1.4,'gold')]
+# Three rings round something black.
+hole=[box(3,0,3,10,1.6,10,'edge'),box(5,5,5,6,6,6,'black'),box(5.8,4.2,5.8,4.4,7.6,4.4,'black')]+[box(1,7.4,a,14,1.2,1.2,'gold') for a in (1,13.8)]+[box(a,7.4,2.2,1.2,1.2,11.6,'gold') for a in (1,13.8)]+[
+ box(7.4,1.4,a,1.2,13.4,1.2,'nth') for a in (2,12.8)]+[box(7.4,a,3.2,1.2,1.2,9.6,'nth') for a in (1.4,13.6)]+[box(2.6,a,7.4,10.8,1.2,1.2,'cyan') for a in (2.6,12.4)]+[box(a,3.8,7.4,1.2,8.6,1.2,'cyan') for a in (2.6,12.2)]
+AGE8=('hard_light_emitter','star_engine','anti_energy_field','second_self','singularity_bomb')
+for name,els in (('star_engine',engine),('anti_energy_field',dorm),('second_self',second),('singularity_bomb',hole)):
+    model8('block/'+name,els)
+    write('assets/eternia/blockstates/'+name,{'variants':{'':{'model':'eternia:block/'+name}}})
+for name in AGE8:
+    plain(name,'block/'+name)
+    write('data/eternia/loot_table/blocks/'+name,{'type':'minecraft:block','pools':[{'rolls':1,'condition':{'type':'minecraft:survives_explosion'},'entries':[{'type':'minecraft:item','name':'eternia:'+name}]}]})
+# The Starship points north: a white wedge with a glass nose, two stub wings and two fusion drives.
+ship=[box(5,3,1,6,2,13,'hull'),box(5.6,5,5,4.8,.5,7.5,'edge'),box(6,3.4,-1.6,4,1.4,3,'hull'),box(5.7,5,1.6,4.6,1.5,3.4,'mirror'),box(5,5,1.4,.5,1,11,'hull'),box(10.5,5,1.4,.5,1,11,'hull'),box(5.4,5,12.4,5.2,2.6,1.6,'hull'),
+ box(1,3.4,7,4,.8,5,'hull'),box(11,3.4,7,4,.8,5,'hull'),box(-.4,3.2,8,1.5,1.2,5,'cyan'),box(14.9,3.2,8,1.5,1.2,5,'cyan'),box(3.4,3.2,10,2,2,5,'edge'),box(10.6,3.2,10,2,2,5,'edge'),box(3.7,3.5,14.8,1.4,1.4,.6,'cyan'),box(10.9,3.5,14.8,1.4,1.4,.6,'cyan'),
+ box(7.6,7.4,11.6,.8,2.4,2.6,'cyan'),box(6.2,2.6,3,3.6,.5,8,'edge'),box(4,2,4,.8,1,.8,'edge'),box(11.2,2,4,.8,1,.8,'edge'),box(7.6,2,12,.8,1,.8,'edge')]
+write('assets/eternia/models/block/starship_body',{'textures':tex8,'elements':ship});plain('starship_body','block/starship_body')
+model8('item/starship',ship,display={'gui':{'rotation':[30,225,0],'scale':[.62,.62,.62],'translation':[0,1.4,0]},'ground':{'scale':[.4,.4,.4]},'firstperson_righthand':{'rotation':[0,45,0],'scale':[.4,.4,.4]},'thirdperson_righthand':{'rotation':[70,45,0],'scale':[.4,.4,.4]}});plain('starship','item/starship')
+# The Xenari, part by part. Every part is drawn round (8,8,8), which is the joint it turns on.
+model8('block/xenari_body',[box(5.4,3,6.6,5.2,10,2.8,'cloth'),box(4.6,10.4,6.2,6.8,2.6,3.6,'cloth'),box(5.8,1,6.8,4.4,2.4,2.4,'skin'),box(5,-2.6,6.3,6,4.4,3.4,'cloth'),box(7.2,13,7.2,1.6,3,1.6,'skin'),box(6.9,9,6.2,2.2,2.2,.6,'cyan')])
+model8('block/xenari_head',[box(6,8,5.8,4,2,4,'skin'),box(5.3,9.6,5.4,5.4,4,5.4,'skin'),box(5.7,13.4,6.4,4.6,1.6,5.2,'skin'),box(6.3,14,8.6,3.4,1.4,4.2,'skin'),box(5.5,10.2,5.1,1.9,1.9,.5,'eye'),box(8.6,10.2,5.1,1.9,1.9,.5,'eye'),box(7.7,12.4,5.2,.6,1,.4,'cyan')])
+model8('block/xenari_arm',[box(7.2,1.4,7.2,1.6,7.2,1.6,'cloth'),box(7.3,-5.2,7.3,1.4,6.8,1.4,'skin'),box(7,-2.4,7,2,1.2,2,'cyan'),box(7.1,-7.6,7.4,.5,2.6,.6,'skin'),box(7.8,-7.9,7.4,.5,2.8,.6,'skin'),box(8.4,-7.4,7.4,.5,2.4,.6,'skin')])
+model8('block/xenari_leg',[box(7,.4,7,2,8,2,'cloth'),box(7.2,-6.6,7.4,1.6,7.2,1.6,'cloth'),box(6.9,-8,6,2.2,1.6,3.6,'edge')])
+for n in ('body','head','arm','leg'):plain('xenari_'+n,'block/xenari_'+n)
+c=canvas('sun_mirror');d=c[1]
+d.polygon([(8,0),(14,4),(14,11),(8,15),(1,11),(1,4)],fill='#f2c84b',outline=O);d.polygon([(8,2),(12,5),(12,10),(8,13),(3,10),(3,5)],fill='#ffeaa0');d.line([(4,9),(9,4)],fill='#ffffff');d.line([(6,10),(11,5)],fill='#fff8dc');d.rectangle([7,7,8,8],fill='#6f7780');save(c)
+c=canvas('xenari_part');d=c[1]
+d.polygon([(3,4),(8,1),(13,4),(13,11),(8,14),(3,11)],fill='#e8eaf0',outline=O);d.line([(4,5),(8,3)],fill='#ffffff');d.ellipse([5,5,10,10],fill='#123048',outline='#7fe9ff');d.rectangle([7,7,8,8],fill='#f2feff')
+for x,y in ((4,10),(11,5),(8,12)):d.point((x,y),fill='#7fe9ff')
+d.line([(12,12),(14,14)],fill='#a99bd0');d.point((2,13),fill='#7fe9ff');save(c)
+c=canvas('light_blade');d=c[1]
+d.line([(4,11),(14,1)],fill='#7fe9ff',width=3);d.line([(5,10),(14,1)],fill='#f4ffff');d.polygon([(1,12),(4,9),(7,12),(4,15)],fill='#e8eaf0',outline=O);d.line([(1,14),(3,12)],fill='#4a5262',width=2);d.point((4,12),fill='#7fe9ff');d.point((14,1),fill='#ffffff');save(c,True)
+s=lang.read_text()
+for k,v in {**{'block.eternia.'+k:v for k,v in dict(hard_light_emitter='Hard Light Emitter',hard_light='Hard Light',star_engine='Star Engine',anti_energy_field='Anti-Energy Field',second_self='Second Self',singularity_bomb='Singularity Bomb').items()},
+ **{'item.eternia.'+k:v for k,v in dict(sun_mirror='Sun Mirror',xenari_part='Xenari Part',light_blade='Light Blade',starship='Starship').items()},'entity.eternia.xenari':'Xenari','entity.eternia.starship':'Starship','biome.eternia.xenar':'Xenar'}.items():
+    if '"'+k+'"' not in s:s=s.replace('{\n','{\n  "'+k+'": "'+v+'",\n',1)
+lang.write_text(s);json.loads(s)
+for tag,names in (('mineable/pickaxe',AGE8),('needs_iron_tool',('star_engine','second_self','singularity_bomb'))):
+    p=r/('data/minecraft/tags/block/'+tag+'.json');t=json.loads(p.read_text())
+    for name in names:
+        if 'eternia:'+name not in t['values']:t['values'].append('eternia:'+name)
+    p.write_text(json.dumps(t,indent=2)+'\n')

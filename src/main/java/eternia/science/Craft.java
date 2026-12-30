@@ -57,6 +57,7 @@ abstract class Craft extends VehicleEntity implements HasCustomInventoryScreen, 
     @Override protected InterpolationHandler createInterpolationHandler() { return LinearInterpolationHandler.create(this, 3); }
 
     final boolean stoke(double joules) {
+        if (Stars.Dormancy.sleeps(level(), position())) return false;
         while (fuel < joules) {
             boolean found = false;
             for (int i = 0; i < hold.size() && !found; i++) {

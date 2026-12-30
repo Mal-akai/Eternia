@@ -52,6 +52,7 @@ public final class FunTest {
 
         // Goldie: eight hits, each with treasure, none counted twice, and nobody but a player can hurt her.
         var at = p.position();
+        l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(BlockPos.containing(at)), 2); // creatures of a used world load in the background and can't be found until then
         var g = Fun.GOLDIE.get().create(l, EntitySpawnReason.COMMAND);
         g.setPos(at); l.addFreshEntity(g);
         check(bad, "Goldie burns", !g.hurtServer(l, l.damageSources().lava(), 100));

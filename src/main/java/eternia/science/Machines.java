@@ -37,7 +37,14 @@ final class Machines {
     abstract static class Working extends Block {
         Working(Properties p) { super(p); }
         @Override protected void onPlace(BlockState s, Level l, BlockPos at, BlockState old, boolean moved) { if (!old.is(this)) l.scheduleTick(at, this, 20); }
-        @Override protected void tick(BlockState s, ServerLevel l, BlockPos at, RandomSource r) { l.scheduleTick(at, this, 20); work(s, l, at); }
+        @Override protected void tick(BlockState s, ServerLevel l, BlockPos at, RandomSource r) {
+            l.scheduleTick(at, this, 20);
+            if (!(this instanceof Stars.Dormancy) && Stars.Dormancy.sleeps(l, net.minecraft.world.phys.Vec3.atCenterOf(at))) { Works.of(l).saw(at, 0); return; }
+            work(s, l, at);
+            if (Works.of(l).watts(at) > 1) Research.plant(l, at, s);
+        }
+        /** A sneaking player uses it with an empty hand. Returns what to say, or null when that does nothing special. */
+        String sneak(net.minecraft.server.level.ServerPlayer p, BlockState s, BlockPos at) { return null; }
         abstract void work(BlockState s, ServerLevel l, BlockPos at);
         abstract String report(BlockState s, ServerLevel l, BlockPos at);
         @Override protected void affectNeighborsAfterRemoval(BlockState s, ServerLevel l, BlockPos at, boolean moved) { if (!l.getBlockState(at).is(this)) Works.of(l).forget(at); }

@@ -49,6 +49,7 @@ final class Garden {
             for (var q : all.keySet()) if (Vec3.atCenterOf(q).distanceToSqr(at) <= RANGE * RANGE) return true;
             return false;
         }
+        void clear() { up.clear(); }
         /** Holds it for the next second and a half, and draws its edge. */
         void hold(ServerLevel l, BlockPos at, ParticleOptions edge) {
             up.computeIfAbsent(l, k -> new HashMap<>()).put(at.immutable(), l.getGameTime() + 30);
@@ -223,8 +224,9 @@ final class Garden {
             }
             var j = PlayerPoints.journal(p);
             int lost = j.getIntOr("labMana", 0), now = PlayerPoints.manaMax(p), whole = now - Math.min(0, lost), n = Math.min(Math.max(1, (int) Math.round(whole * STARVES)), now - (whole + 1) / 2);
-            if (n <= 0) { p.sendOverlayMessage(Emphasis.CHAT.of("**Half your magikas are dead.** The rest can live on what the land gives.")); return 0; }
+            if (n <= 0) { Research.decayed(p); p.sendOverlayMessage(Emphasis.CHAT.of("**Half your magikas are dead.** The rest can live on what the land gives.")); return 0; }
             j.putInt("labMana", lost - n);
+            Research.decayed(p);
             PlayerPoints.save(p);
             p.sendOverlayMessage(Emphasis.CHAT.of("{-Your magikas are dying for good!} **" + (now - n) + "** max Mana left. **Get out, 12 blocks.**"));
             return n;

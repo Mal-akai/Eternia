@@ -23,6 +23,8 @@ final class ScienceClient {
     static void install(IEventBus bus) { bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
         e.registerEntityRenderer(Science.AIRSHIP.get(), c -> new Ship<>(c, "airship_body", 4, 2));
         e.registerEntityRenderer(Science.WORKER.get(), Golem::new);
+        e.registerEntityRenderer(Science.STARSHIP.get(), c -> new Ship<>(c, "starship_body", 5, 2));
+        e.registerEntityRenderer(Science.XENARI.get(), Visitor::new);
         e.registerEntityRenderer(Science.CAR.get(), c -> new Ship<>(c, "car_body", 2.2f, 1.2f));
         e.registerEntityRenderer(Science.BIKE.get(), c -> new Ship<>(c, "motorbike_body", 1.6f, .5f));
         e.registerEntityRenderer(Science.BOAT.get(), c -> new Ship<>(c, "motorboat_body", 2.4f, 1));
@@ -68,6 +70,56 @@ final class ScienceClient {
             for (int side = -1; side < 2; side += 2) {
                 part(s.parts[1], s, pose, out, side * 8.4f, 20 + down, step * side + s.arm * s.arm * 110 + (s.awake ? 0 : 12));
                 part(s.parts[2], s, pose, out, side * 3.2f, 8, -step * side);
+            }
+            pose.popPose();
+            super.submit(s, pose, out, camera);
+        }
+    }
+
+    /** A Xenari: a slender body whose head follows what it looks at, long arms and long legs. */
+    private static final class Visitor extends EntityRenderer<Xenari, Visitor.Pose> {
+        private static final String[] NAMES = {"body", "head", "arm", "leg"};
+        static final class Pose extends net.minecraft.client.renderer.entity.state.EntityRenderState {
+            final net.minecraft.client.renderer.item.ItemStackRenderState[] parts = {new net.minecraft.client.renderer.item.ItemStackRenderState(), new net.minecraft.client.renderer.item.ItemStackRenderState(), new net.minecraft.client.renderer.item.ItemStackRenderState(), new net.minecraft.client.renderer.item.ItemStackRenderState()};
+            float yaw, look, nod, walk, pace, fall, breath;
+        }
+        private final ItemModelResolver models;
+        private final ItemStack[] parts = new ItemStack[4];
+        Visitor(EntityRendererProvider.Context c) { super(c); models = c.getItemModelResolver(); shadowRadius = .35f; }
+        @Override public Pose createRenderState() { return new Pose(); }
+        @Override public void extractRenderState(Xenari g, Pose out, float part) {
+            super.extractRenderState(g, out, part);
+            for (int i = 0; i < 4; i++) {
+                if (parts[i] == null) { parts[i] = new ItemStack(Science.PART.get()); parts[i].set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("eternia", "xenari_" + NAMES[i])); }
+                models.updateForNonLiving(out.parts[i], parts[i], ItemDisplayContext.NONE, g);
+            }
+            out.yaw = net.minecraft.util.Mth.rotLerp(part, g.yBodyRotO, g.yBodyRot);
+            out.look = Math.clamp(net.minecraft.util.Mth.wrapDegrees(net.minecraft.util.Mth.rotLerp(part, g.yHeadRotO, g.yHeadRot) - out.yaw), -75, 75);
+            out.nod = g.getXRot(part);
+            out.walk = g.walkAnimation.position(part);
+            out.pace = Math.min(1, g.walkAnimation.speed(part));
+            out.fall = g.deathTime > 0 ? Math.min(1, (g.deathTime + part) / 20) : 0;
+            out.breath = (float) Math.sin((g.tickCount + part) * .07f);
+        }
+        private static void part(net.minecraft.client.renderer.item.ItemStackRenderState item, Pose s, PoseStack pose, SubmitNodeCollector out, float x, float y, float turn, float side, float tilt) {
+            pose.pushPose();
+            pose.translate(x / 16, y / 16, 0);
+            pose.rotateDegrees(Axis.YP, turn);
+            pose.rotateDegrees(Axis.XP, side);
+            pose.rotateDegrees(Axis.ZP, tilt);
+            item.submit(pose, out, s.lightCoords, OverlayTexture.NO_OVERLAY, s.outlineColor);
+            pose.popPose();
+        }
+        @Override public void submit(Pose s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
+            pose.pushPose();
+            pose.rotateDegrees(Axis.YP, 180 - s.yaw);
+            pose.rotateDegrees(Axis.ZP, s.fall * 90);
+            float step = (float) Math.sin(s.walk * .6f) * 30 * s.pace, lift = s.breath * .15f;
+            part(s.parts[0], s, pose, out, 0, 21 + lift, 0, 0, 0);
+            part(s.parts[1], s, pose, out, 0, 28.5f + lift, -s.look, -s.nod, 0);
+            for (int side = -1; side < 2; side += 2) {
+                part(s.parts[2], s, pose, out, side * 4.2f, 26 + lift, 0, step * side, side * (4 + s.breath));
+                part(s.parts[3], s, pose, out, side * 1.8f, 16, 0, -step * side, 0);
             }
             pose.popPose();
             super.submit(s, pose, out, camera);

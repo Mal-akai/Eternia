@@ -53,6 +53,7 @@ final class Packs {
     }
     /** Takes this much from the batteries a player carries, the emptiest first, or nothing if they hold too little. Its Mana runs back into the land. */
     static boolean draw(ServerLevel l, Player p, double joules) {
+        if (Stars.Dormancy.sleeps(p)) return false;
         if (p.isCreative()) return true;
         if (carried(p) < joules) return false;
         var bag = p.getInventory();

@@ -77,8 +77,20 @@ Everything on the tree follows from this table. A moving magnet pushes current t
 | Soul Jar | 16 soul sand, 32 amethyst, 12 gold, 1 Mana Battery | 26 min | die, then get back to the spot where you fell | Soul Jar |
 | Neutrino Bomb | 4 Enriched Uranium, 4 Star Metal, 8 iron blocks, 24 parts | 36 min | set off an Atom Bomb | Neutrino Bomb |
 | Teleport Pads | 8 ender pearls, 32 amethyst, 16 gold, 20 parts | 30 min | kill a Phase Spider | 2 Teleport Pads |
+| Nth Forge | 1 Nth Metal Ingot, 4 Star Metal Ingot, 8 iron block, 24 parts | 30 min | hold an Nth Metal ingot | Nth Forge |
+| Garden Core | 1 Aetherium Ingot, 4 Star Metal Ingot, 2 gold block, 24 parts | 30 min | reach 200 maximum Tao | Garden Core |
+| Nullifying Field | 4 Electromagnet, 4 diamond, 4 redstone block, 24 parts | 30 min | stand on land with no Mana left in it | Nullifying Field |
+| Nth Reader | 1 Nth Metal Ingot, 8 amethyst block, 1 Soul Reader, 20 parts | 32 min | learn your own Word | Nth Reader |
+| Decaying Field | 1 Block of Star Metal, 4 Electromagnet, 16 soul sand, 24 parts | 34 min | set off a Neutrino Bomb | Decaying Field |
+| Phase Suit | 1 Nth Metal Ingot, 8 ender pearl, 4 Star Metal Ingot, 24 parts | 34 min | bring an Nth Metal ingot to the Teleport Pads | Phase Suit Chestplate |
+| Hard Light | 1 Aetherium Ingot, 8 sea lantern, 4 diamond, 28 parts | 36 min | recover a working Xenari part | Hard Light Emitter, Light Blade |
+| Star Engine | 2 Aetherium Ingot, 4 gold block, 32 glass, 32 parts | 40 min | run all six kinds of power plant at once, close to you | Star Engine, 4 Sun Mirror |
+| Anti-Energy Field | 1 Aetherium Ingot, 4 Electromagnet, 8 crying obsidian, 28 parts | 36 min | be hit by a Xenari weapon | Anti-Energy Field |
+| Second Self | 2 Aetherium Ingot, 1 Soul Jar, 2 echo shard, 32 parts | 40 min | read your own Word with the Nth Reader | Second Self |
+| Singularity Bomb | 2 Aetherium Ingot, 1 Nth Metal Ingot, 8 Enriched Uranium, 32 parts | 44 min | survive 30 seconds inside a Decaying Field | Singularity Bomb |
+| Starship | 3 Aetherium Ingot, 16 iron block, 4 Heavy Hydrogen, 40 parts | 44 min | meet a Xenari in peace | Starship |
 
-That is all of Ages 1 to 6. The other 12 are on the tree and marked as not in the game yet. Admins: `/science grant|clear <players> <id|all>`.
+That is the whole tree: 48 technologies in 8 ages. Admins: `/science grant|clear <players> <id|all>`.
 
 **Iron** holds 2 Mana per ingot in it (a block of iron 18, an anvil 62, a cauldron 14, a hopper 10, a trapdoor 8, a door 4 in each half). Copper and gold blocks, and lightning rods, carry it.
 
@@ -333,11 +345,58 @@ A chest plate for the Exo-Suit. Electrons tunnel through walls, but for a person
 - Every **10 seconds one blow, shot or spell goes straight through you**, for 10 kJ. Falls, fire and drowning don't.
 - It needs the **whole suit**, and does everything the Exo-Suit chest plate does.
 
+### Hard Light
+
+Two beams of light that are strong enough push on each other, and a lattice of them holds a person up. The **Hard Light Emitter** throws a **bridge 3 wide** or a **wall 4 high**, up to **24 blocks** long, the way you face when you place it. Sneak and use it to change between them, redstone turns it off. Each block of light takes 50 W, so a full wall takes 4.8 kW. **It is gone 2 to 3 seconds after the power is.** It never appears inside anyone.
+
+The **Light Blade** never wears out. Each hit takes **1.5 kJ** from the Mana Battery you carry, and without power it does 1 damage.
+
+### Star Engine
+
+Sunlight near the Earth carries 1,361 watts on every square metre. A **Sun Mirror** has 60 square metres, and about 60% of that arrives, so each one gives **50 kW**. Use up to **40** on the engine and they fly to the sun: **2 MW**, at night and in the rain too. It needs **open sky**. Break the engine and the mirrors come back down.
+
+### Anti-Energy Field
+
+Energy can't be destroyed, but it can be locked away. Within **12 blocks** everything that runs on energy obeys it: machines, batteries, energy weapons, the Xenari's shields and bombs that count down. **Magic works in it.** Sneak and use it to change its kind:
+
+- **Nullifying:** they stop.
+- **Pacifying:** they work half the time.
+- **Decaying:** they stop, batteries lose 1% a second for good, and Xenari are hurt.
+
+It would switch itself off if it ran on energy, so it runs on **charged iron** beside it: 0.2 Mana a second. A full Iron Block lasts 90 seconds.
+
+### Second Self
+
+A soul is a pattern, and a spine of Aetherium can carry it. **Sneak and use it** to give it yours, and fill it with 10 kW for 5 minutes (3 MJ). **The next time you die you wake up beside it with everything you carried.** Then it has to fill up again. It works across worlds, not inside an Anti-Energy Field, and it can be broken. Each player has one.
+
+### Singularity Bomb
+
+Enough energy in one point bends space shut around it. A hole this small shines itself away in moments (Hawking radiation), so it closes by itself. It has the same 30 seconds that **anyone can stop by hand**.
+
+- For **8 seconds** it pulls in everything within **32 blocks**. **Nobody gets away on foot.** In the middle it does 40 damage four times a second.
+- **It eats the land within 14 blocks.** Builds stay unless an admin allows it with `/disaster builds true`.
+- Then it snaps shut: up to 300 damage, nothing at 12 blocks.
+- An **Anti-Energy Field** stops its clock.
+
+### Starship and Xenar
+
+It seats **6** and burns **Heavy Hydrogen**, 10 minutes a cell. Jump climbs, Sprint comes down. **Above height 420** it leaves the world with everybody aboard, and arrives at **Xenar**. Climb above the sky there to come home. Without fuel it glides down.
+
+**Xenar** is the world of the Xenari: grey stone, violet sea, amethyst. **It has no Mana**, so nothing comes back to a mage there, and everyone weighs **half**.
+
+### The Xenari
+
+They have no magikas and never had any. All they do they do with energy, which is why they came: somebody split the atom. **On about one night in two, one comes down near a player who knows an Age 5 technology**, and leaves in the morning. They harm nobody who does not harm them.
+
+- **Say hello with an empty hand.** The first time, you get a **Xenari Part**. Right-click it while you study: **10 minutes less**.
+- They give **2 parts for Star Metal, 1 for Mythril**.
+- If you attack one, all of them close by join in. A shield takes the first **40 damage** and fills again after 8 seconds of peace, and a shot does **9**. An Anti-Energy Field switches both off.
+
 Test values, chosen for play and not measured in any lab: how much heat a block of graphite or water stands for, what each dose does, the size of the bomb, 2 Mana per ingot, the 10 minute half-life, how fast lines work, 2 Mana per point of spell damage, 2 kJ per Mana, wind speeds, what the suit and golems use, 500 J for each point of hardness (real rock takes thousands of times more).
 
 ## For developers
 
-Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards, `Packs` batteries and the drill, `Coilgun`, `Jammer` the Spell Breaker, `Suit` the Exo-Suit, `Worker` golems, `Computer` the Rune Computer, `Atom` the reactor, the bomb and radiation, `Fields` the Pacifying Field and the foundry, `Reader` the Soul Reader, `Lab` the Gene Lab, `Ring` the smasher and fusion, `Pads` the Teleport Pads, `Neutrino` its bomb, `SoulJar`, `Garden` everything of Age 7 (its reader is `Reader.Deep`). The Oversaturation Field is in `Fields`. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
+Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards, `Packs` batteries and the drill, `Coilgun`, `Jammer` the Spell Breaker, `Suit` the Exo-Suit, `Worker` golems, `Computer` the Rune Computer, `Atom` the reactor, the bomb and radiation, `Fields` the Pacifying Field and the foundry, `Reader` the Soul Reader, `Lab` the Gene Lab, `Ring` the smasher and fusion, `Pads` the Teleport Pads, `Neutrino` its bomb, `SoulJar`, `Garden` everything of Age 7 (its reader is `Reader.Deep`), `Stars` Age 8's light, engine, field and bomb, `Second` the Second Self, `Starship`, `Xenari`; their world is `data/eternia/dimension/xenar.json`. The Oversaturation Field is in `Fields`. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
 
 Age 3 sources: resistivity of copper 1.72e-8 ohm metres (textbook); John Freau's rule for spark length is an empirical one from hobby Tesla coils; wood and coal gas cars of the 1940s.
 
@@ -346,5 +405,7 @@ Age 5 sources: the Way-Wigner decay rule, 6 to 7% decay heat after shutdown and 
 Age 6 sources: beam rigidity p = 0.3 B r is the textbook rule for ring accelerators; ignition by alpha heating, a fifth of deuterium-tritium fusion energy staying in the plasma, and about 150 million °C as the working point are the usual design values for tokamaks. Here heavy hydrogen alone behaves like that mix.
 
 Age 7 sources: tungsten's melting point and the drift of heavy ions in fast fields are textbook values; tunnelling odds fall exponentially with mass and thickness.
+
+Age 8 sources: the solar constant (1,361 W/m²), light pushing on light (photon-photon scattering) and Hawking radiation are textbook physics. Solid light, the Second Self and the Anti-Energy Field are invented.
 
 Sources: symmetrical Maxwell equations and the force on a magnetic charge, arXiv physics/0508099. Fission energy and the neutrinos' share, arXiv 1212.6625. Curie temperatures, supermagnete.de. Wind power, Betz limit, steam pressure against temperature and the Carnot limit are textbook formulas; the boiler uses the engineer's rule (T/100)⁴ bar, which gives 10.5 at 180 °C where steam tables say 10.0.

@@ -432,18 +432,29 @@ public final class SmokeClient {
             case 191 -> { op(mc, "tp @s 121.5 260.4 24 180 14"); var server = mc.getSingleplayerServer(); server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::garden)); }
             case 192 -> op(mc, "tp @s 120.9 260.4 22.9 180 8");
             case 193 -> log(mc, "87i-age-7");
+            case 194 -> { op(mc, "kill @e[tag=smoke_age4]"); op(mc, "tp @s 141.5 260.4 24 180 14"); var server = mc.getSingleplayerServer(); server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::stars)); }
+            case 195 -> op(mc, "tp @s 140.6 260.4 23.6 180 4");
+            case 196 -> log(mc, "87j-age-8");
+            // The Xenari's own world, from above.
+            case 197 -> op(mc, "execute in eternia:xenar run tp @s 40 200 40 180 20");
+            case 198 -> {
+                LOG.info("Eternia smoke: xenar {}", mc.level.dimension().equals(eternia.science.Stars.XENAR) ? "OK" : "FAILED");
+                op(mc, "execute positioned 40 0 34 positioned over motion_blocking run summon eternia:xenari ~ ~ ~");
+                op(mc, "execute positioned 40 0 40 positioned over motion_blocking run tp @s ~ ~9 ~ 180 15");
+            }
+            case 199 -> { log(mc, "87k-xenar"); }
             // The playtest menu, opened with its key; then a search, and a button pressed with a real click.
-            case 194 -> {
-                op(mc, "clear @s"); op(mc, "kill @e[tag=smoke_age4]"); mc.gui.setScreen(null); op(mc, "gamemode creative"); op(mc, "playtest on");
+            case 200 -> {
+                op(mc, "execute in minecraft:overworld run tp @s 140.6 260.4 23.6 180 4"); op(mc, "clear @s"); op(mc, "kill @e[tag=smoke_age4]"); mc.gui.setScreen(null); op(mc, "gamemode creative"); op(mc, "playtest on");
                 var server = mc.getSingleplayerServer(); var me = new net.minecraft.server.players.NameAndId(mc.player.getGameProfile());
                 server.execute(() -> server.getPlayerList().op(me));
             }
-            case 195 -> key(mc, InputConstants.KEY_U);
-            case 196 -> { LOG.info("Eternia smoke: playtest menu {}", eternia.playtest.TestClient.show(0, "") >= 8 ? "OK" : "FAILED"); log(mc, "88-playtest-reset"); }
-            case 197 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "89-playtest-abilities"); }
-            case 198 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "90-playtest-pressed"); }
-            case 199 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "91-playtest-done"); }
-            case 200 -> LOG.info("Eternia UI step done");
+            case 201 -> key(mc, InputConstants.KEY_U);
+            case 202 -> { LOG.info("Eternia smoke: playtest menu {}", eternia.playtest.TestClient.show(0, "") >= 8 ? "OK" : "FAILED"); log(mc, "88-playtest-reset"); }
+            case 203 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "89-playtest-abilities"); }
+            case 204 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "90-playtest-pressed"); }
+            case 205 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "91-playtest-done"); }
+            case 206 -> LOG.info("Eternia UI step done");
             default -> {}
         }
     }
