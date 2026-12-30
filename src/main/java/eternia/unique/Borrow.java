@@ -86,7 +86,7 @@ final class Borrow {
         var t = Laws.foe(p, 8);
         if (t == null) return Uniques.refuse(p, "Nobody close enough to share with you");
         float took = Laws.hurt(p, t, (float) (12 * share(t)));
-        p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + took));
+        if (p.isAlive()) p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + took));   // their thorns may have killed the thief, and the dead must stay at 0 to get up again
         Laws.puff(t, ParticleTypes.HEART, 5);
         return true;
     }
