@@ -3,6 +3,7 @@ package eternia.progress;
 import eternia.artisans.PlayerPoints;
 import eternia.dev.Mock;
 import eternia.dragonkind.AnatomyTest;
+import eternia.mythical.MythicalTest;
 import java.util.*;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.server.level.*;
@@ -97,6 +98,7 @@ public final class MightTest {
         try {
             p = Mock.join(l, "might", at.x, at.y, at.z); p.setNoGravity(true);
             p.getAttribute(eternia.power.Stats.CRIT_CHANCE).setBaseValue(-1000);   // a chance critical would upset the numbers
+            p.getAttribute(eternia.power.Stats.DODGE).setBaseValue(-1000);
             other = Mock.join(l, "might_foe", at.x, at.y, at.z + 5); other.setNoGravity(true);
             eternia.artisans.PlayerWord.become(p, "BURN"); eternia.artisans.PlayerWord.become(other, "BURN");   // a random Word could double or halve sound
             String song = "path_resonate_transcendent", shatter = Packages.byId(song).skills().get(0).cast();
@@ -139,6 +141,23 @@ public final class MightTest {
                 d.discard();
             }
             WRONG.addAll(AnatomyTest.balance());
+            // The two mythical beasts: equals, for a group of six full souls, and never a blow without warning that takes half their health.
+            double[] alone = new double[2];
+            for (int n = 0; n < 2; n++) {
+                var b = MythicalTest.still(l, at.add(0, 0, 14), n == 0 ? "aurelith" : "ohmen"); made.add(b);
+                log.append(" | ").append(b.beast()).append(" with ").append((int) b.trueHealth()).append(" health, minutes alone, blow, energy, warned:");
+                for (int i = 1; i < STAGES.size(); i++) {
+                    var s = STAGES.get(i);
+                    MythicalTest.calm(b); stage(p, s, song);
+                    alone[n] = seconds(p, moves(p, b, song, 100), b.getMaxHealth(), strike(p, b, 7)) / 60.0;
+                    double[] harm = MythicalTest.harm(b, p);
+                    log.append(String.format(Locale.ROOT, " [%s %.1f, %.0f + %.0f + %.0f of %.0f]", s.name, alone[n], harm[0], harm[1], harm[2], p.getMaxHealth()));
+                    if (i == STAGES.size() - 1) check(harm[0] > 5 && harm[1] < p.getMaxHealth() * .5 && harm[2] > p.getMaxHealth() * .5, b.beast() + " hits a full soul for " + Arrays.toString(harm));
+                }
+                check(alone[n] / 6 >= 5 && alone[n] / 6 <= 15, b.beast() + " takes six full souls " + alone[n] / 6 + " min");
+                b.discard();
+            }
+            check(Math.abs(alone[0] / alone[1] - 1) < .25, "the beasts are not even: " + Arrays.toString(alone));
             // Everything below hits one very sturdy, unarmoured body.
             var husk = EntityTypes.HUSK.create(l, EntitySpawnReason.COMMAND); made.add(husk);
             husk.setNoAi(true); husk.setNoGravity(true); husk.snapTo(at.x, at.y, at.z + 5, 180, 0);

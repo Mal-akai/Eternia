@@ -17,6 +17,14 @@ Author: Claude. The last six technologies: **the tree is complete, 48 of 48**. N
 - **Second Self:** fill it with power, and **the next time you die you wake up beside it with all your things**.
 - **Singularity Bomb:** pulls in everything within 32 blocks. 30 seconds that **anyone can stop by hand**. Builds stay standing.
 
+# Aurelith and Ohmen can be beaten — 30 Dec 2026
+
+Author: Claude. Numbers: [MYTHICAL_BEASTS.md](MYTHICAL_BEASTS.md).
+
+- **Both have 40,000 health and 60 attack** (was 250,000 and 400). They are **equals**, one step above a Titan dragon, and meant for **about six players with full souls**.
+- **Main Breaker** does 25 damage instead of 120. It grows with your soul, and players take 65% less.
+- A black hole no longer kills a Mythical Beast outright.
+
 # Dragons you can beat — 30 Dec 2026
 
 Author: Claude. Numbers and how they were measured: [SCALING.md](SCALING.md).

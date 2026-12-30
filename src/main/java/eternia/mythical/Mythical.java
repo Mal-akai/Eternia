@@ -51,6 +51,8 @@ public final class Mythical {
     /** How long a defeated beast rests before it can come again: seven Minecraft days. */
     static final long REST = 7 * 24000L;
     private static final int TRUST_FUND_WAIT = 12000;
+    /** What the Main Breaker does on its way. It grows with the soul, and players take less, like from a skill. */
+    private static final float SURGE = 25;
 
     private static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities("eternia");
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("eternia");
@@ -110,7 +112,7 @@ public final class Mythical {
         Vec3 up = new Vec3(0, 1, 0), end = to;
         for (LivingEntity e : w.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().expandTowards(to.subtract(from)).inflate(2), e -> e != p && MythicalBeast.fair(e) && !e.isAlliedTo(p)
                 && !(e instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isOwnedBy(p)) && !(e instanceof Player other && !p.canHarmPlayer(other))))
-            if (MythicalBeast.gap(e.getBoundingBox(), from.add(up), end.add(up)) < 1) { var source = w.damageSources().indirectMagic(p, p); Hit.of(source).element(Element.LIGHTNING); e.hurtServer(w, source, 120); }
+            if (MythicalBeast.gap(e.getBoundingBox(), from.add(up), end.add(up)) < 1) { var source = w.damageSources().indirectMagic(p, p); Hit.of(source).element(Element.LIGHTNING); e.hurtServer(w, source, eternia.progress.Might.later(p, e, SURGE)); }
         p.stopRiding(); p.teleportTo(to.x, to.y, to.z); p.resetFallDistance();
         SpellFx.spawn(w, from.add(up), SpellFx.ARC, Ohmen.HEAT[1], 1.2f, 12, to.subtract(from), (float) to.distanceTo(from));
         w.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 1.2f, 1.4f);

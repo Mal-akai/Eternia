@@ -22,6 +22,23 @@ Everything marked *provisional* below is Claude's first draft and waits for the 
 
 *Provisional:* every number and both homes.
 
+## How strong they are
+
+**40,000 health and 60 attack, the same for every Mythical Beast** (it was 250,000 and 400). That is one step above a Titan dragon (15,000 and 40) and leaves room for the tiers above: a Divine Creature needs ten players.
+
+Measured by the launch test in iron armour, with hits on the body that never miss:
+
+| Player | Alone, at best | Plain blow | Energy blow | Overdraft / last Blackout landing |
+| --- | --- | --- | --- | --- |
+| Free soul, 5,000 Tao (70 health) | 50 min | 22 | 25 | 99 / 75 |
+| **Free soul, 10,000 Tao (100 health)** | 33 min | 13 | 20 | 77 / 58 |
+
+- **Meant for about six full souls: 5 to 6 minutes at best**, longer in a real fight. Breaking one open (triple damage, 5% of its life) makes it shorter.
+- The two big blasts come with a warning. Smaller souls die to them in the open.
+- Neutrino Bombs and Singularity Bombs do their written damage to a beast now. Before, a black hole killed one outright.
+
+*Provisional:* all of it.
+
 ## Aurelith, the Living Hoard
 
 Other dragons sleep on a hoard. Aurelith became its own. Gold and amethyst grow out of its back because it holds far more energy than any body should, and the surplus turns solid. By the lore no person may both make and store the same energy. Aurelith does both, which is what makes it mythical, and why it bursts if it is left to save for too long.
@@ -37,17 +54,17 @@ The fight works like a bank account. The gold boss bar is its life and the purpl
 | Margin Call | Purple gravity drags everyone in, then it slams. |
 | Overdraft | At 100% Savings: five seconds of warning, then a blast 26 blocks wide each way. Behind something solid you take a fifth of it. |
 
-**How to beat it:** break the Deposits so it cannot save, and hit the crystals on its back. About 20 blows on them (more with more players) leave it **Bankrupt**: its Savings are emptied, it loses 5% of its life, lies helpless for nine seconds and takes triple damage. Blows on the crystals count double during the Overdraft warning.
+**How to beat it:** break the Deposits so it cannot save, and hit the crystals on its back. About 15 to 40 blows on them, fewer the harder you hit (more with more players) leave it **Bankrupt**: its Savings are emptied, it loses 5% of its life, lies helpless for nine seconds and takes triple damage. Blows on the crystals count double during the Overdraft warning.
 
 It takes to the air each time it loses a quarter of its life, when it is stuck, or when its enemy is far above or below. It never breaks blocks.
 
-*Provisional:* 250,000 health, 400 attack damage, every move's numbers.
+*Provisional:* every move's numbers.
 
 ## Ohmen, the Short Circuit
 
 A bull struck by so much lightning that it kept some. What no other beast can do: it turns **running into electricity**. Every block it charges adds to its **Current** (the second boss bar), and its lightning shifts with the heat of it, by the rule in `docs/EFFECT_RULES.md`: purple, blue, yellow, then white.
 
-Like Aurelith it has 250,000 health and 400 attack damage, because beasts of one tier are even.
+Like Aurelith it has 40,000 health and 60 attack damage, because beasts of one tier are even.
 
 | Move | What it does |
 | --- | --- |
@@ -67,7 +84,7 @@ Each time it loses a quarter of its life it charges up to four times in a row. W
 ### Its items
 
 - **Loose Wire:** Speed III and Haste II for 30 seconds.
-- **Main Breaker:** its heart, one for each defeat. Become lightning and cross up to 24 blocks where you look, striking everything on the way for 120, every 30 seconds. Never used up.
+- **Main Breaker:** its heart, one for each defeat. Become lightning and cross up to 24 blocks where you look, striking everything on the way for 25 (more as your soul grows, 65% less on players), every 30 seconds. Never used up.
 
 It also drops 16 to 32 copper blocks and 12 to 24 redstone blocks.
 
