@@ -16,6 +16,16 @@ Author: Claude. Name, look and numbers are first drafts. Everything about it: [B
 - **Prize: the Mobile Home.** Hide in a house for 3 seconds and take **80% less damage**.
 - It has a page in the Codex and buttons in the playtest menu.
 
+# Demons have marks on their skin — 30 Dec 2026
+
+Author: Claude. The design and names are first drafts. Details: [DEMONKIND.md](DEMONKIND.md#marks).
+
+- **You can see how strong a demon is.** Tier 1 has marks on **one forearm**. Every tier spreads them: arms, chest and back, legs and face, and at tier 5 the brow.
+- **They glow at night,** more with every tier.
+- **Seven patterns, in the colour of the demon's birth:** cracks, rings (Virtues), thorns (Sins), smoke (Djinn), vines (Fae), small print (Devils) and stripes (Diablo).
+- **You see them on your own hand** too. **Armor covers them.**
+- Fixed: in first person, a vampire's or ghoul's own arm no longer vanishes behind its dead skin.
+
 # The guide knows the new game — 30 Dec 2026
 
 Author: Claude. GOD left the choice of work to Claude ("always making progress"). Codex > Guide is 37 steps now.

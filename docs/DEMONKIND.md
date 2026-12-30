@@ -25,6 +25,20 @@ Each tier above the first also adds one heart. Tier, essence and birth survive d
 - **Soul deal:** a gift until death (3 hearts, 2 damage or 15% speed). When the signer dies, the demon collects all their Tao and 500 essence, or finds the essence waiting at the next login.
 - **Judgement** needs a target below half health. Heaven heals the demon's side; hell (sneaking) gives Mana and double essence. Judged creatures leave no body to rise.
 
+## Marks
+
+Every demon has marks on the skin. **How far they reach shows the tier, pattern and colour show the birth.** Armour covers them, invisibility hides them, and nobody can switch them off. (Claude's design, 30 Dec 2026.)
+
+| Tier | Marks on |
+|---|---|
+| I | one forearm |
+| II | both arms |
+| III | also chest and back |
+| IV | also legs and cheeks |
+| V | also the brow, with a glow round every line |
+
+At night a mark is never darker than light level 3 x tier, so a Baron's burn in the dark. Patterns: **cracks** (Cambion), **rings** (Virtues), **thorns** (Sins), **smoke** (Djinn), **vine** (Fae), **small print** (Devil), **stripes** (Diablo). `tools/generate_demon_marks.py` draws them; `eternia.race.client.DemonMarks` puts them on.
+
 ## Births
 
 Rolled once when a soul first enters the White Room and shown there. A White Room reroll rolls it again; so does the paid race reroll, which living demons can buy too (4 God Coins). A reroll keeps tier and essence. Demons from before this are plain Cambions.
@@ -59,4 +73,4 @@ Rolled once when a soul first enters the White Room and shown there. A White Roo
 
 ## For testing
 
-`/demonkind <players> <tier 1-5> [birth]` (operators) makes demons of any tier. The launch test is `eternia.race.DemonTest`; `DEMON_ONLY=1 ./gradlew runServer -Psmoke` runs it alone. `-Deternia.demonlook=true` on the client saves pictures of the halos, a worn ravager and the spirit world.
+`/demonkind <players> <tier 1-5> [birth]` (operators) makes demons of any tier. The launch test is `eternia.race.DemonTest`; `DEMON_ONLY=1 ./gradlew runServer -Psmoke` runs it alone. `-Deternia.demonlook=true` on the client saves pictures of the halos, a worn ravager, the marks and the spirit world; add `-Deternia.demonmarks=true` for the marks alone.

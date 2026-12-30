@@ -45,7 +45,7 @@ public final class Lineage {
     public static String demon(String race) {
         if (!base(race).equals("demon")) return "";
         var kind = kind(race);
-        return "**Mana is your life:** {-at 0 you die}\n" + (kind == DemonKind.PLAIN ? "" : kind.power + "\n" + (kind.shared().isEmpty() ? "" : kind.shared() + "\n"));
+        return "**Mana is your life:** {-at 0 you die}\n**Marks on your skin** show your tier: higher tiers have more\n" + (kind == DemonKind.PLAIN ? "" : kind.power + "\n" + (kind.shared().isEmpty() ? "" : kind.shared() + "\n"));
     }
 
     /** Subraces a White Room choice ("human", "demon" or "dragon") can be born as. */

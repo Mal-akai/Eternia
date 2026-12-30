@@ -16,7 +16,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /**
  * Test pictures of demonkind, only with -Deternia.demonlook=true in a singleplayer world: the fourteen halos, a demon
- * wearing a ravager, a walk through a wall, the spirit world and the White Room page. Saves run/screenshots/demon-*.png.
+ * wearing a ravager, a walk through a wall, the spirit world, the marks on their skin and the White Room page. -Deternia.demonmarks=true takes only the last two. Saves run/screenshots/demon-*.png.
  */
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
 final class DemonShots {
@@ -27,6 +27,7 @@ final class DemonShots {
     @SubscribeEvent static void tick(ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
         if (!ACTIVE || mc.player == null || mc.level == null || ++ticks % 20 != 0) return;
+        if (ticks == 160 && Boolean.getBoolean("eternia.demonmarks")) ticks = 800;
         switch (ticks / 20) {
             case 2 -> server(mc, p -> { eternia.artisans.PlayerPoints.journal(p).putBoolean("created", true); eternia.artisans.PlayerPoints.save(p); });
             case 4 -> {
@@ -52,10 +53,17 @@ final class DemonShots {
             case 29 -> { mc.options.keyUp.setDown(false); Smoke.LOG.info("Eternia demon phasing {}: z {}", mc.player.getZ() > 5 && mc.player.getY() > 179.9 ? "OK" : "FAILED", mc.player.position()); }
             case 30 -> server(mc, p -> { Smoke.LOG.info("Eternia demon phasing on the server: {}", p.position()); DemonTest.ghost(p, false); });
             case 31 -> { SmokeClient.op(mc, "execute in eternia:spirit_world run tp @s 0 140 0 0 15"); SmokeClient.op(mc, "gamemode creative"); mc.player.getAbilities().flying = true; mc.player.onUpdateAbilities(); }
-            case 40 -> { shot(mc, "spirit-world"); hud(mc, false); eternia.creation.WhiteRoomScreen.previewKind(1); }
-            case 42 -> { shot(mc, "white-room"); eternia.codex.Codex.open(eternia.codex.Codex.RACIAL); }
-            case 45 -> shot(mc, "codex");
-            case 46 -> { Smoke.LOG.info("Eternia demon pictures done"); mc.stop(); }
+            // The marks: every tier from the front, every pattern from both sides, at night, and on the hand.
+            case 40 -> { shot(mc, "spirit-world"); SmokeClient.op(mc, "demonkind @s 5 plain"); SmokeClient.op(mc, "execute in minecraft:overworld run fill -14 180 -14 14 190 20 minecraft:air"); SmokeClient.op(mc, "clear @s"); SmokeClient.op(mc, "execute in minecraft:overworld run tp @s 0 180.5 -1 0 0"); mc.player.getAbilities().flying = true; mc.player.onUpdateAbilities(); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(40); }
+            case 43 -> server(mc, p -> marks(p, false));
+            case 45 -> { shot(mc, "marks"); SmokeClient.op(mc, "time set 18000"); }
+            case 47 -> { shot(mc, "marks-night"); SmokeClient.op(mc, "time set 2000"); SmokeClient.op(mc, "tp @e[type=minecraft:mannequin] 0 -100 0"); server(mc, p -> marks(p, true)); }
+            case 49 -> { shot(mc, "marks-back"); SmokeClient.op(mc, "tp @e[type=minecraft:mannequin] 0 -100 0"); hud(mc, false); }
+            case 51 -> { shot(mc, "marks-hand"); server(mc, p -> eternia.race.PlaytestRace.become(p, eternia.race.Vampire.VAMPIRE)); }
+            case 53 -> { shot(mc, "vampire-hand"); server(mc, p -> eternia.race.PlaytestRace.become(p, "demon")); mc.options.fov().set(70); eternia.creation.WhiteRoomScreen.previewKind(1); }
+            case 55 -> { shot(mc, "white-room"); eternia.codex.Codex.open(eternia.codex.Codex.RACIAL); }
+            case 58 -> shot(mc, "codex");
+            case 59 -> { Smoke.LOG.info("Eternia demon pictures done"); mc.stop(); }
             default -> {}
         }
     }
@@ -70,6 +78,20 @@ final class DemonShots {
             m.setNoGravity(true); m.setYBodyRot(180); m.setYHeadRot(180);
             m.setCustomName(Component.literal(k.title)); m.setCustomNameVisible(true);
             m.setData(DemonLook.TYPE, new DemonLook(1, k.id(), false, -1));
+            p.level().addFreshEntity(m);
+        }
+    }
+
+    /** Below: a plain demon of every tier. Above: one Baron of each pattern. */
+    private static void marks(ServerPlayer p, boolean back) {
+        var kinds = new DemonKind[] {DemonKind.PLAIN, DemonKind.PATIENCE, DemonKind.GREED, DemonKind.DJINN, DemonKind.FAE, DemonKind.DEVIL, DemonKind.DIABLO};
+        for (int i = 0; i < 12; i++) {
+            boolean tiers = i < 5;
+            var m = EntityTypes.MANNEQUIN.create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            float yaw = back ? 0 : 180;
+            m.snapTo(tiers ? 2.6 - i * 1.3 : 3.9 - (i - 5) * 1.3, tiers ? 180 : 182.4, 8, yaw, 0);
+            m.setNoGravity(true); m.setYBodyRot(yaw); m.setYHeadRot(yaw);
+            m.setData(DemonLook.TYPE, new DemonLook(tiers ? i + 1 : 5, tiers ? "" : kinds[i - 5].id(), false, -1));
             p.level().addFreshEntity(m);
         }
     }
