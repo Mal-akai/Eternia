@@ -51,7 +51,7 @@ final class Mortal {
     private static final Map<UUID, Long> OWED = new HashMap<>();
     private record Fallen(EntityType<?> type, ServerLevel level, Vec3 at, long when, Map<EquipmentSlot, ItemStack> gear) {}
     private static final List<Fallen> FALLEN = new ArrayList<>();
-    private record Zone(ServerPlayer by, ServerLevel level, Vec3 at, double radius, long until, boolean lives, Set<LivingEntity> owed) {
+    private record Zone(ServerPlayer by, ServerLevel level, Vec3 at, double radius, long until, boolean lives, float healLimit, Set<LivingEntity> owed) {
         boolean holds(LivingEntity e) { return e.level() == level && e.position().distanceToSqr(at) <= radius * radius; }
     }
     private static final List<Zone> ZONES = new ArrayList<>();
@@ -62,8 +62,17 @@ final class Mortal {
         out.put(ID + "_3", new Uniques.Skill(Theme.DARK, Mortal::fiveMinutes));
         out.put(ID + "_4", new Uniques.Skill(Theme.DARK, (p, power) -> zone(p, 10, Uniques.ticks(8, power), false, "Last call. Nobody near death here can be healed")));
         out.put(ID + "_5", new Uniques.Skill(Theme.DARK, (p, power) -> zone(p, 12, Uniques.ticks(8, power), true, "For a moment, nobody here can die")));
+        out.put(ID + "_form1_1", new Uniques.Skill(Theme.DARK, (p,power) -> extension(p)));
+        out.put(ID + "_form1_2", new Uniques.Skill(Theme.DARK, (p,power) -> eternia.death.Zones.at(p.level(),p.position())==eternia.death.Zones.Zone.SAFE ? Uniques.refuse(p,"Not in a safe zone") : zone(p,14,200,false,.4f,"Last Rites: no healing below forty percent here")));
     }
 
+    private static boolean extension(ServerPlayer p) {
+        var until=OWED.get(p.getUUID());
+        if (until==null || until<=Uniques.now(p.level())) return Uniques.refuse(p,"No death waits for you");
+        OWED.put(p.getUUID(),until+200);
+        Uniques.say(p,"Ten more seconds. Death has not forgotten you.");
+        return true;
+    }
     static boolean undead(LivingEntity e) { return eternia.race.Undeath.is(e) || Doubles.is(e); }
     static boolean owes(ServerPlayer p) { return OWED.containsKey(p.getUUID()); }
 
@@ -103,9 +112,10 @@ final class Mortal {
         best.level.sendParticles(ParticleTypes.SOUL, m.getX(), m.getY() + 0.5, m.getZ(), 20, 0.4, 0.6, 0.4, 0.04);
         return true;
     }
-    private static boolean zone(ServerPlayer p, double radius, int ticks, boolean lives, String text) {
+    private static boolean zone(ServerPlayer p, double radius, int ticks, boolean lives, String text) { return zone(p,radius,ticks,lives,.2f,text); }
+    private static boolean zone(ServerPlayer p, double radius, int ticks, boolean lives, float healLimit, String text) {
         for (var z : List.copyOf(ZONES)) if (z.by == p && z.lives == lives) return Uniques.refuse(p, "That is already happening");
-        ZONES.add(new Zone(p, p.level(), p.position(), radius, Uniques.now(p.level()) + ticks, lives, new LinkedHashSet<>()));
+        ZONES.add(new Zone(p, p.level(), p.position(), radius, Uniques.now(p.level()) + ticks, lives, healLimit, new LinkedHashSet<>()));
         for (var o : p.level().players()) if (o.position().distanceToSqr(p.position()) <= radius * radius) Uniques.say(o, text);
         return true;
     }
@@ -151,8 +161,8 @@ final class Mortal {
     }
     static void heal(LivingHealEvent e) {
         var who = e.getEntity();
-        if (who.getHealth() >= who.getMaxHealth() * 0.2f || undead(who)) return;
-        for (var z : ZONES) if (!z.lives && z.holds(who)) { e.setCanceled(true); return; }
+        if (undead(who)) return;
+        for (var z : ZONES) if (!z.lives && z.holds(who) && who.getHealth() < who.getMaxHealth() * z.healLimit && (z.healLimit<=.2f || eternia.death.Zones.at((ServerLevel)who.level(),who.position())!=eternia.death.Zones.Zone.SAFE)) { e.setCanceled(true); return; }
     }
 
     private static void paid(ServerPlayer p) { OWED.remove(p.getUUID()); PlayerPoints.journal(p).remove(WAITS); PlayerPoints.save(p); }

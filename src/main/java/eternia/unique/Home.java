@@ -59,7 +59,7 @@ final class Home {
         final ServerPlayer owner; final ServerLevel level; final BlockPos door;
         final EnumSet<Rule> rules = EnumSet.noneOf(Rule.class);
         /** The second rule and the shut border of Because I Said So, and who was on which side. */
-        Rule extra; long shut, shoes;
+        Rule extra; long shut, shoes, ceasefire, threshold;
         final Map<UUID, Boolean> side = new HashMap<>(); final Map<UUID, Vec3> last = new HashMap<>();
         final Map<UUID, Long> banned = new HashMap<>();
         final Set<UUID> guests = new HashSet<>();
@@ -85,7 +85,18 @@ final class Home {
         out.put(ID + "_3", new Uniques.Skill(Theme.SPACE, Home::shoesOff));
         out.put(ID + "_4", new Uniques.Skill(Theme.SPACE, Home::getOut));
         out.put(ID + "_5", new Uniques.Skill(Theme.SPACE, Home::saidSo));
+        out.put(ID + "_form1_1", new Uniques.Skill(Theme.SPACE, (p,power) -> lordship(p,true)));
+        out.put(ID + "_form1_2", new Uniques.Skill(Theme.SPACE, (p,power) -> lordship(p,false)));
     }
+    private static boolean lordship(ServerPlayer p, boolean peace) {
+        if (!atHome(p)) return Uniques.refuse(p, "You only make the rules at home");
+        var c=CLAIMS.get(p.getUUID());
+        long now=Uniques.now(c.level);
+        if (peace) { c.ceasefire=now+160; tell(c,"Ceasefire. Nobody here may be hurt by another creature."); }
+        else { c.threshold=now+240; tell(c,"Threshold. No harm across the border."); }
+        return true;
+    }
+
     static Rule next(ServerPlayer p) { return NEXT.getOrDefault(p.getUUID(), Rule.FIRE); }
     static boolean atHome(ServerPlayer p) { var c = CLAIMS.get(p.getUUID()); return c != null && c.holds(p); }
     static boolean bans(LivingEntity e, Rule r) { for (var c : CLAIMS.values()) if (c.bans(r) && c.holds(e)) return true; return false; }
@@ -278,6 +289,14 @@ final class Home {
     // ---- events ----
 
     static void incoming(LivingIncomingDamageEvent e) {
+        if (e.getSource().getEntity() instanceof LivingEntity by && !e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            for (var c : CLAIMS.values()) {
+                if (c.level != e.getEntity().level()) continue;
+                long now=Uniques.now(c.level);
+                boolean victim=c.holds(e.getEntity()), attacker=c.holds(by);
+                if (c.ceasefire>now && victim || c.threshold>now && victim!=attacker) { e.setCanceled(true); return; }
+            }
+        }
         if ((e.getSource().is(DamageTypeTags.IS_FIRE) || Hit.read(e.getSource()).element() == Element.FIRE) && bans(e.getEntity(), Rule.FIRE)) e.setCanceled(true);
     }
     static void heal(LivingHealEvent e) { if (bans(e.getEntity(), Rule.HEALING)) e.setCanceled(true); }

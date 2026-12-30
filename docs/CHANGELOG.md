@@ -22,6 +22,12 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - Price 25 monster parts/motes and all 12 dragon scales by rarity, keeping other dragon anatomy out. Added fixed-price Guild provisions section and checked server-side offer and payment. Registry IDs and uniqueness checked; added default pricing smoke assertions. UI and balance pending playtest.
 
+# Eight evolved Legendary Lordship skills — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Replace 8 generic damage skill definitions with native territory, death, weather and probability rules. Original evolved IDs and costs/cooldowns retained. Added original independent 8-icon atlas. Data prefix/ID comparison passed, original server/client launch passed; added eight cast assertions to the refreshed head. See LORDSHIP_SKILLS.md.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.
