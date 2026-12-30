@@ -32,6 +32,7 @@ public final class GloryShop {
         ACTIONS.put("withdraw", (p, a) -> GloryCommands.shopWithdraw(p, a.amount()));
         ACTIONS.put("gifts", (p, a) -> { eternia.creation.Creation.shop(p); return ""; });
         ACTIONS.put("upgrade", GloryShop::upgrade);
+        ACTIONS.put("materials_buy", TrophyMarket::buy);
     }
 
     public static void register(IEventBus bus) {
@@ -126,6 +127,7 @@ public final class GloryShop {
         try {
             var v = ItemValues.of(p.level().getServer());
             java.util.function.ToDoubleFunction<String> price = id -> v.getOrDefault(BuiltInRegistries.ITEM.getValue(Identifier.parse(id)), 0.0);
+            if (price.applyAsDouble("eternia_dragonkind:inferno_scale") != 8192 || price.applyAsDouble("eternia:owlbear_hide") != 384 || price.applyAsDouble("eternia:hydra_fang") != 6144) bad.add("material defaults");
             if (Math.abs(price.applyAsDouble("minecraft:iron_block") - 9 * price.applyAsDouble("minecraft:iron_ingot")) > .01) bad.add("iron block");
             if (price.applyAsDouble("minecraft:netherite_sword") <= price.applyAsDouble("minecraft:diamond_sword") + price.applyAsDouble("minecraft:netherite_ingot") - .01) bad.add("netherite sword");
             for (String none : new String[]{"minecraft:diamond_ore", "minecraft:bedrock", "minecraft:potion", "minecraft:enchanted_book", "minecraft:zombie_spawn_egg", "eternia_glory:god_coin", "eternia_relics:mjolnir"})

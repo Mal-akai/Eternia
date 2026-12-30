@@ -34,7 +34,7 @@ public final class ShopScreen extends Screen {
     private record Hit(int x, int y, int w, int h, Runnable run) {}
 
     final UpgradeSection wheel = new UpgradeSection();
-    final List<Section> sections = List.of(new BankSection(), new AbilitySection(), wheel, new OrdinaryBankSection());
+    final List<Section> sections = List.of(new BankSection(), new AbilitySection(), wheel, new TrophySection(), new OrdinaryBankSection());
     private final List<Hit> hits = new ArrayList<>();
     final Map<Item, Double> values = new HashMap<>();
     UpgradeOdds odds = UpgradeOdds.DEFAULT;
@@ -165,6 +165,23 @@ public final class ShopScreen extends Screen {
                 bx+=step+4;
             }
             s.text(g,s.notice,x,y+24,w);
+        }
+    }
+
+    /** Small deterministic crafting supplies, deliberately not dragon scales or Epic trophies. */
+    static final class TrophySection implements Section {
+        public String name() { return "Materials"; }
+        public void draw(ShopScreen s, GuiGraphicsExtractor g, int mx, int my, int x, int y, int w, int h) {
+            y = s.text(g, "**Guild provisions** • Buy small crafting packs. Dragon scales and trophies stay on the upgrade wheel.", x, y, w) + 6;
+            for (var offer : TrophyMarket.OFFERS) {
+                g.fakeItem(new net.minecraft.world.item.ItemStack(offer.item()),x,y);
+                g.text(s.font(),offer.count()+" × "+offer.name(),x+21,y+5,INK,false);
+                int bw=72;
+                s.button(g,mx,my,x+w-bw,y,bw,18,offer.coins()+" God Coins",s.coins()>=offer.coins() && s.values.containsKey(offer.item()),
+                    () -> s.send(new ShopAct("materials_buy",0,1,offer.coins(),offer.id(),"")));
+                y+=20;
+            }
+            s.text(g,s.notice,x,y+4,w);
         }
     }
 
