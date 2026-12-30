@@ -347,6 +347,8 @@ public final class SitePiece extends StructurePiece {
                 b.fill(x-1, L+1, cz-2, x+1, L+1, cz-2, Blocks.BONE_BLOCK.defaultBlockState());
                 b.set(x, L+2, cz-2, Blocks.SKELETON_SKULL.defaultBlockState());
                 b.cacheGate(x-side*2,L+1,cz,side<0?Direction.EAST:Direction.WEST);
+                for(int z : new int[]{cz-1,cz+1}) b.fill(x-1,L+2,z,x+1,L+3,z,Blocks.IRON_BARS.defaultBlockState());
+                b.fill(x+side,L+2,cz-1,x+side,L+3,cz+1,Blocks.IRON_BARS.defaultBlockState());
             } else if (variant == 1) { // dart aisle, visible plate and bypass
                 int px = x-side*2;
                 b.set(px, L+1, cz-2, Blocks.STONE_PRESSURE_PLATE.defaultBlockState());
@@ -423,7 +425,11 @@ public final class SitePiece extends StructurePiece {
                 Direction face = (links[i][j] & 1) != 0 ? Direction.EAST : (links[i][j] & 2) != 0 ? Direction.SOUTH : (links[i][j] & 4) != 0 ? Direction.WEST : Direction.NORTH;
                 int cx1=x0+1-face.getStepX(), cz1=z0+1-face.getStepZ();
                 b.chest(cx1, L+1, cz1, face, "labyrinth");
-                if (roll > .7) b.cacheGate(cx1+face.getStepX(), L+1, cz1+face.getStepZ(), face);
+                if (roll > .7) {
+                    b.cacheGate(cx1+face.getStepX(), L+1, cz1+face.getStepZ(), face);
+                    var flank=face.getClockWise();
+                    for(int sign:new int[]{-1,1}) b.fill(cx1+flank.getStepX()*sign,L+1,cz1+flank.getStepZ()*sign,cx1+flank.getStepX()*sign,L+2,cz1+flank.getStepZ()*sign,Blocks.IRON_BARS.defaultBlockState());
+                }
                 chests++; }
             else if (links1 == 2 && roll < .2 && traps < 10) {
                 // Plate by a solid wall, a dispenser in that wall aimed at it.
@@ -541,6 +547,7 @@ public final class SitePiece extends StructurePiece {
         for (int side : new int[]{-1, 1}) {
             int x=ox+side*3;
             for (int z : new int[]{oz+18,oz+20}) b.fill(x,L,z,x,L+1,z,Blocks.IRON_BARS.defaultBlockState());
+            b.fill(ox+side*4,L,oz+18,ox+side*4,L+1,oz+20,Blocks.IRON_BARS.defaultBlockState());
             b.cacheGate(ox+side*2,L,oz+19,side<0?Direction.EAST:Direction.WEST);
             b.set(ox+side*2,L-1,oz+19,Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
             b.set(ox+side*4,L,oz+17,Blocks.MAGMA_BLOCK.defaultBlockState());

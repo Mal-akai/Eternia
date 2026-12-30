@@ -1690,7 +1690,7 @@ public final class DungeonSession {
             // A three-rune floor sequence. Make the route through the central cross readable.
             for (int step = 0; step < 3; step++) {
                BlockPos rune = new BlockPos(this.originX + cx.x() * 21 + 7 + step * 3, this.floorBase(f) + 2, this.originZ + cx.z() * 21 + 10);
-               level.setBlock(rune, switch (step) { case 0 -> Blocks.COPPER_BLOCK.defaultBlockState(); case 1 -> Blocks.IRON_BLOCK.defaultBlockState(); default -> Blocks.AMETHYST_BLOCK.defaultBlockState(); }, 3);
+               level.setBlock(rune, switch (step) { case 0 -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace("copper_block")).defaultBlockState(); case 1 -> Blocks.IRON_BLOCK.defaultBlockState(); default -> Blocks.AMETHYST_BLOCK.defaultBlockState(); }, 3);
                for (int h = 1; h <= 2; h++) {
                   BlockPos air = rune.above(h);
                   this.traps.remove(air);
@@ -1709,7 +1709,7 @@ public final class DungeonSession {
          int next = this.runeProgress.getOrDefault(key, 0);
          int x = player.blockPosition().getX() - this.originX - c.x() * 21;
          int z = player.blockPosition().getZ() - this.originZ - c.z() * 21;
-         if (z != 10 || player.blockPosition().getY() != this.floorBase(f) + 3) return;
+         if (z != 10 || player.blockPosition().getY() != this.floorBase(floor) + 3) return;
          int step = x == 7 ? 0 : x == 10 ? 1 : x == 13 ? 2 : -1;
          if (step < 0) return;
          if (step != next) {
