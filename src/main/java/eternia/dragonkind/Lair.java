@@ -24,7 +24,7 @@ final class Lair {
 
     static final int ROUND = 120, RADIUS = 32, HEIGHT = 14;
     /** One blow is this share of the dragon's attack, but never more than HURT of the victim's full health before bonuses. */
-    static final float SHARE = .12f, HURT = .35f;
+    static final float SHARE = 1.2f, HURT = .35f;
 
     /** ERUPT: one blow on marked ground. CLOUD: marked ground stays dangerous for a while. HALL: everyone in the lair who doesn't do what the hint says. MEND: heals the dragon unless it is hit first. */
     enum Shape { ERUPT, CLOUD, HALL, MEND }

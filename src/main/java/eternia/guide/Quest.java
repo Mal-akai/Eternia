@@ -177,7 +177,7 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "**Throw one** and follow it. It shows you the way to a **stronghold**.",
             "Fill the **portal** with eyes and **jump in**."),
         q(LEGEND, "dragon", "dragon_head", "Beat a dragon", "Hear a **roar**? A dragon just landed near you. Dragons never live **close to where the world starts**.",
-            "Even a baby dragon has {-10,000 health}. **Bring friends!**",
+            "Even a baby dragon has {-800 health}. **Bring friends!**",
             "Read about it in the **Bestiary**: what it breathes and what hurts it.",
             "Fight it **away from its den**. {-The den fights too!}"),
         q(LEGEND, "labyrinth", "eternia_dungeons:dungeon_key_legendary", "Beat the Labyrinth", "This is the **hardest dungeon** in the game: **10 floors**.",

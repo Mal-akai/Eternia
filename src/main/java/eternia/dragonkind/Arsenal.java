@@ -26,14 +26,14 @@ import static eternia.power.Stats.ACCURACY;
 final class Arsenal {
     static Identifier key(String path){return Identifier.fromNamespaceAndPath(Dragonkind.ID,path);}
     enum Form {
-        SHORTSWORD(63,1.95f,12,25,"Duel • +18% damage while the offhand is empty"),
-        LONGSWORD(89,1.55f,15,28,"Longsword • extended reach (+0.6 blocks)"),
-        DAGGER(44,2.6f,26,8,"Ambush • +65% damage from behind, shorter reach"),
-        AXE(131,.88f,8,18,"Split • +1% damage per target armor point, up to 30%"),
-        SPEAR(78,1.42f,10,32,"Reach • +30% beyond 3 blocks, −25% inside 2"),
-        SCYTHE(83,1.18f,9,14,"Reap • wide sweeps, +35% below 35% target health"),
-        PICKAXE(42,1.25f,5,10,"Excavate • extra block reach and faster mining"),
-        SICKLE(53,2.1f,17,20,"Hook • +35% against a moving target • tills soil");
+        SHORTSWORD(5,1.95f,12,25,"Duel • +18% damage while the offhand is empty"),
+        LONGSWORD(8,1.55f,15,28,"Longsword • extended reach (+0.6 blocks)"),
+        DAGGER(3,2.6f,26,8,"Ambush • +65% damage from behind, shorter reach"),
+        AXE(11,.88f,8,18,"Split • +1% damage per target armor point, up to 30%"),
+        SPEAR(7,1.42f,10,32,"Reach • +30% beyond 3 blocks, −25% inside 2"),
+        SCYTHE(8,1.18f,9,14,"Reap • wide sweeps, +35% below 35% target health"),
+        PICKAXE(2,1.25f,5,10,"Excavate • extra block reach and faster mining"),
+        SICKLE(4,2.1f,17,20,"Hook • +35% against a moving target • tills soil");
         final int damage,crit,precision;
         final float speed;
         final String hint;
@@ -53,7 +53,7 @@ final class Arsenal {
     static void armor(String species){
         for(boolean heavy:new boolean[]{false,true}){
             String id=species+(heavy?"_heavy":"_light");
-            var material=Kit.armor(id,heavy?18:9,heavy?29:15,heavy?23:12,heavy?14:8,heavy?11:5,heavy?.22f:.06f,heavy);
+            var material=Kit.armor(id,heavy?4:3,heavy?9:7,heavy?7:5,heavy?4:3,heavy?4:2,heavy?.22f:.06f,heavy);
             for(var slot:List.of(ArmorType.HELMET,ArmorType.CHESTPLATE,ArmorType.LEGGINGS,ArmorType.BOOTS)){
                 Engine.materials.add(Engine.ITEMS.registerItem(id+"_"+slot.name().toLowerCase(Locale.ROOT),
                     p->new Plate(p,material,slot,heavy,id)));
@@ -78,8 +78,8 @@ final class Arsenal {
             var m=speed(material.createAttributes(type),id,heavy?-.045:.04,group);
             return switch(type){
                 case HELMET -> add(m,heavy?Attributes.ARMOR_TOUGHNESS:eternia.power.Stats.ACCURACY,id+"_focus",heavy?2:12,group);
-                case CHESTPLATE -> add(m,heavy?Attributes.MAX_HEALTH:Attributes.ATTACK_SPEED,id+"_core",heavy?60:.15,group);
-                case LEGGINGS -> add(m,heavy?Attributes.ATTACK_DAMAGE:Attributes.SNEAKING_SPEED,id+"_stance",heavy?8:.25,group);
+                case CHESTPLATE -> add(m,heavy?Attributes.MAX_HEALTH:Attributes.ATTACK_SPEED,id+"_core",heavy?8:.15,group);
+                case LEGGINGS -> add(m,heavy?Attributes.ATTACK_DAMAGE:Attributes.SNEAKING_SPEED,id+"_stance",heavy?1:.25,group);
                 case BOOTS -> add(m,heavy?Attributes.STEP_HEIGHT:Attributes.SAFE_FALL_DISTANCE,id+"_stride",heavy?.5:5,group);
                 default -> m;
             };
@@ -117,24 +117,24 @@ final class Arsenal {
     static ItemAttributeModifiers charmStats(String id,boolean eye){
         var m=ItemAttributeModifiers.EMPTY;
         if(eye){
-            m=add(m,Attributes.ARMOR,"lens_cost",-6,OFFHAND);
+            m=add(m,Attributes.ARMOR,"lens_cost",-3,OFFHAND);
             return switch(id){
                 case "light" -> add(m,Attributes.ATTACK_SPEED,"solar",.35,OFFHAND);
                 case "earth" -> add(m,Attributes.BLOCK_INTERACTION_RANGE,"quarry",1.5,OFFHAND);
                 case "inferno" -> add(m,CRIT_CHANCE,"ember",16,OFFHAND);
                 case "glacial" -> add(m,Attributes.ENTITY_INTERACTION_RANGE,"rime",.75,OFFHAND);
                 case "tempest" -> add(m,eternia.power.Stats.ACCURACY,"gale",28,OFFHAND);
-                default -> add(m,Attributes.ATTACK_DAMAGE,"hollow",14,OFFHAND);
+                default -> add(m,Attributes.ATTACK_DAMAGE,"hollow",2,OFFHAND);
             };
         }
         m=add(m,Attributes.ATTACK_SPEED,"brooch_cost",-.18,OFFHAND);
         return switch(id){
-            case "light" -> add(m,Attributes.MAX_HEALTH,"dawn",100,OFFHAND);
-            case "earth" -> add(m,Attributes.ARMOR,"stone",10,OFFHAND);
-            case "inferno" -> add(m,Attributes.ARMOR_TOUGHNESS,"basalt",8,OFFHAND);
+            case "light" -> add(m,Attributes.MAX_HEALTH,"dawn",10,OFFHAND);
+            case "earth" -> add(m,Attributes.ARMOR,"stone",4,OFFHAND);
+            case "inferno" -> add(m,Attributes.ARMOR_TOUGHNESS,"basalt",4,OFFHAND);
             case "glacial" -> add(m,Attributes.KNOCKBACK_RESISTANCE,"ice",.35,OFFHAND);
             case "tempest" -> speed(m,"wind",.14,OFFHAND);
-            default -> add(m,Attributes.MAX_HEALTH,"bone",80,OFFHAND);
+            default -> add(m,Attributes.MAX_HEALTH,"bone",8,OFFHAND);
         };
     }
     static Item weapon(Item.Properties base,Gear gear){

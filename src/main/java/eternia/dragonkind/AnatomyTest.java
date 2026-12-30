@@ -18,6 +18,43 @@ public final class AnatomyTest {
         d.setNoGravity(true); d.setHealth(d.getMaxHealth());
         return d;
     }
+    /** For other launch tests: health this player loses to one bite, and to a whole breath, of a fire dragon of this age. */
+    public static double[] harm(ServerLevel w, Vec3 at, int age, net.minecraft.world.entity.player.Player p) {
+        var d = spawn(w, at.x, at.y, at.z, "inferno");
+        d.configure(Profiles.live.get("inferno"), age); d.setNoGravity(true);
+        d.getAttribute(eternia.power.Stats.CRIT_CHANCE).setBaseValue(-1000);
+        double[] lost = new double[2];
+        // Extra health only while measuring, so the player lives through it.
+        var spare = new net.minecraft.world.entity.ai.attributes.AttributeModifier(Kit.key("test_spare"), 1000, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE);
+        var max = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        max.addTransientModifier(spare);
+        for (int kind = 0; kind < 2; kind++) {
+            p.setHealth(p.getMaxHealth()); p.setAbsorptionAmount(0); p.damageCooldownTime = 0;
+            d.strike(p, kind == 0 ? .72f : Combat.breath(d.profile.multiplier(), false, 5, d.profile.range()), kind == 1, 0);
+            lost[kind] = (p.getMaxHealth() - p.getHealth()) * (kind == 0 ? 1 : 3);   // a breath reaches the same victim three times
+        }
+        max.removeModifier(spare); d.discard(); p.clearFire(); p.removeAllEffects(); p.setHealth(p.getMaxHealth());
+        return lost;
+    }
+    /** What is wrong with dragon files and dragon gear, or nothing. */
+    public static java.util.List<String> balance() {
+        var wrong = new java.util.ArrayList<String>();
+        for (String id : Profiles.SPECIES) {
+            var now = Profiles.defaults().get(id).stages();
+            if (!Profiles.current(id, Profiles.retired().get(id)).equals(now)) wrong.add(id + " keeps its old numbers in old worlds");
+            var own = new java.util.ArrayList<>(Profiles.retired().get(id)); own.set(0, now.get(0));
+            if (!Profiles.current(id, own).equals(own)) wrong.add(id + " loses numbers somebody chose");
+        }
+        for (var m : Engine.materials) {
+            double[] sum = new double[2];
+            m.get().components().getOrDefault(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS, net.minecraft.world.item.component.ItemAttributeModifiers.EMPTY).modifiers().forEach(e -> {
+                if (e.attribute().is(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)) sum[0] += e.modifier().amount();
+                if (e.attribute().is(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH)) sum[1] += e.modifier().amount();
+            });
+            if (sum[0] > 16 || sum[1] > 10) wrong.add(m.get() + " gives " + sum[0] + " damage and " + sum[1] + " health");
+        }
+        return wrong;
+    }
     /** The Tao minimum of the rank a dragon of this age band has. */
     public static int tao(int age) { return TaoRank.forBand(age).minimumTao; }
 

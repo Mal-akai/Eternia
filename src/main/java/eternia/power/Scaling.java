@@ -50,6 +50,9 @@ public final class Scaling {
     public static final double MAGIKA = .08;
     /** The part of a skill's damage that reaches another player, so that no skill ends a duel in one or two blows. */
     public static final double DUEL = .35;
+    /** The most one gunshot, cannonball or car may take from a player, as a part of their full health. */
+    public static final double SHOT = .45;
+    public static double shot(double damage, double health) { return Math.min(damage, SHOT * health); }
 
     /** Out of a fight a free soul mends this part of its extra health each second. */
     public static final double MEND = .02;
