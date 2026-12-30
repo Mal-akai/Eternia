@@ -165,6 +165,7 @@ public final class UndeadClient {
         }
         arm.resetPose();
         arm.zRot = right ? .1f : -.1f;
-        e.getSubmitNodeCollector().submitModelPart(arm, e.getPoseStack(), type, e.getLightCoords(), OverlayTexture.NO_OVERLAY, null);
+        // After the living arm, which the clear parts of a see-through layer would otherwise hide.
+        e.getSubmitNodeCollector().order(1).submitModelPart(arm, e.getPoseStack(), type, e.getLightCoords(), OverlayTexture.NO_OVERLAY, null);
     }
 }

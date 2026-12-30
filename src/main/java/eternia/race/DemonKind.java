@@ -47,6 +47,20 @@ public enum DemonKind {
     public boolean sin() { return family == Family.SIN; }
     public boolean legend() { return virtue() || sin(); }
 
+    /** The pattern of the marks on their skin, one for each family and each common birth. */
+    private String marks() {
+        return switch (this) {
+            case DJINN -> "smoke";
+            case FAE -> "vine";
+            case DEVIL -> "contract";
+            case DIABLO -> "stripes";
+            default -> virtue() ? "grace" : sin() ? "thorns" : "cracks";
+        };
+    }
+    /** A Diablo's own brown would vanish on skin, so its stripes are ember. */
+    public int markColor() { return this == DIABLO ? 0xff7a35 : color; }
+    public String markTexture(int tier, boolean slim) { return "textures/entity/demon_marks/" + marks() + "_" + Math.clamp(tier, 1, 5) + (slim ? "_slim" : "") + ".png"; }
+
     public static DemonKind of(String id) {
         for (var k : values()) if (k.id().equals(id)) return k;
         return PLAIN;

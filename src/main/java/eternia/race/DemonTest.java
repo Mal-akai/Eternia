@@ -76,6 +76,8 @@ public final class DemonTest {
             souls(a, b, l, alive);
             legends(a, b, l, alive);
             common(a, b, l, alive);
+            for (var k : DemonKind.values()) for (int t = Demon.CAMBION; t <= Demon.BARON; t++) for (boolean slim : new boolean[] {false, true})
+                check(DemonTest.class.getResource("/assets/eternia/" + k.markTexture(t, slim)) != null, "no marks for " + k + " tier " + t);
             return "demonkind OK (5 tiers, " + Demon.NEEDS[Demon.BARON] + " essence to the top, " + eternia.progress.Abilities.DATA_SKILLS.keySet().stream().filter(x -> x.startsWith("demon_")).count() + " skills, 14 legends, 4 common births)";
         } catch (RuntimeException e) {
             com.mojang.logging.LogUtils.getLogger().error("demonkind test", e);

@@ -58,6 +58,9 @@ public final class Demon {
         "**Exorcism**, **Possession** and **high demon arts**.",
         "**Command** lesser demons, **walk between worlds**, make **soul deals**, pass **Judgement** and see souls."};
 
+    /** Where the marks on the skin have spread to. */
+    private static final String[] MARKS = {"", "one forearm", "both arms", "your chest and back", "your legs and face", "your brow, and they burn in the dark"};
+
     // ---- state -------------------------------------------------------------------------------------------------
 
     public static boolean is(ServerPlayer p) { return Physiology.race(p).equals(RACE); }
@@ -109,6 +112,7 @@ public final class Demon {
         l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + 1, p.getZ(), 80, .5, .9, .5, .06);
         l.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.PLAYERS, .5f, 1.5f);
         p.sendSystemMessage(Emphasis.CHAT.of("The souls you took make you more. You are a **" + NAMES[tier] + "** now, tier **" + tier + "**.\n" + GAINS[tier]
+            + "\n**Your marks** spread to " + MARKS[tier] + "."
             + "\nUnlock new skills in **Codex > Racial**.").withStyle(ChatFormatting.LIGHT_PURPLE));
     }
 
