@@ -62,6 +62,13 @@ public final class Capital {
         p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("**Welcome to Veyr**, the city above Avalon! **Adventurer's Guild:** west of the plaza. **Market:** east. **Forge:** south."));
         return true;
     }
+    /** Without a bed, players wake up within 10 blocks of the plaza's middle, where the tower stands. Nobody can climb down from its roof. */
+    static boolean offRoof(ServerPlayer p){
+        ServerLevel l=p.level();if(p.getRespawnConfig()!=null||!zone(l,p.blockPosition()))return false;
+        int floor=state(l).floor;if(p.getY()<=floor+CityPlan.grade(p.getBlockX(),p.getBlockZ())+4)return false;
+        p.teleportTo(l,.5,floor+1,-7.5,Set.of(),180,0,false);
+        return true;
+    }
     private static final String ARRIVED="eternia_capital_arrived";
     private static void seen(ServerPlayer p){var all=p.getPersistentData();var kept=all.getCompoundOrEmpty(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);kept.putBoolean(ARRIVED,true);all.put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG,kept);}
     /** Kept through death: whoever has been here respawns at their own bed. Before 0.19.1 the mark was lost with every death. */
@@ -82,6 +89,7 @@ public final class Capital {
             if(Boolean.getBoolean("eternia.smoke"))smoke(l);
         });
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e)->tick(e.getServer().overworld()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent e)->{if(!e.isEndConquered()&&e.getEntity() instanceof ServerPlayer p)offRoof(p);});
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e)->{
             if(!(e.getEntity() instanceof ServerPlayer p)||p.tickCount%20!=0||p.isSpectator()||arrived(p))return;
             if(p.level().dimension()==Level.OVERWORLD&&!eternia.creation.Creation.pending(p)&&ready(p.level()))arrive(p);

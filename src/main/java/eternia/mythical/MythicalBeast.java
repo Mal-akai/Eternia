@@ -75,6 +75,8 @@ public abstract class MythicalBeast extends Monster implements Animated {
 
     /** The name it goes by in the ledger, models and commands. */
     public abstract String beast();
+    /** Whether this very beast still lives somewhere, its land loaded or not. */
+    public static boolean lives(ServerLevel any, String beast, UUID who) { return Ledger.of(any).holds(beast, who); }
     /** The health it is meant to have. Minecraft stops at 1,024, so damage is scaled down to match. */
     public abstract double trueHealth();
     /** Every beast of this tier is even (docs/lore/BEASTS.md): one step above a Titan dragon, below the divine beasts that need ten players. */
