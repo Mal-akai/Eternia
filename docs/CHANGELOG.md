@@ -2093,3 +2093,12 @@ Both ran locally. Repeating generation produced identical files. Check small inv
 - Genesis preview, protected landscaping, surface biome painting, bounded progress, pause/cancel and conditional session undo.
 - Herd, predator and shooting-star admin events; first local grazer migration.
 - Native biome paint is separate from surface landscaping. No donor-world imports or structural regeneration.
+
+
+# Ten additional native top-tier laws — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys; first ten non-native Mythic/Transcendent paths in registry order.
+
+- Five personal exceptions (Unseen Rampart, Falling Star, Sky Reaver, Fleet of Foot, Heart of the Swarm) and five shared laws (Worldbreaker, Singularity, Sovereign Sky, Final Separation, Beyond Motion). Fifty native skills; all original path IDs retained. Uses existing saved-character migration.
+- Files: NextLaws.java, Laws.java, LawTest.java, gift_paths.json, tools/validate_native_laws.py, docs/NATIVE_LAWS_BATCH_2.md.
+- Static validation passes: 300 paths, 18 native top-tier paths, 82 remixes. Runtime tests added; full build and multiplayer balance pending. Provisional effect values, overlaps and visuals. Existing section, no version bump.
