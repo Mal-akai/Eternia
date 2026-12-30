@@ -41,7 +41,7 @@ final class Engine {
         }
 
         for(String id:TYPES){
-            var armor=Kit.armor(id,14,22,18,10,8F,.15F,true);
+            var armor=Kit.armor(id,4,8,6,3,3F,.15F,true);
             for(var slot:List.of(net.minecraft.world.item.equipment.ArmorType.HELMET,net.minecraft.world.item.equipment.ArmorType.CHESTPLATE,net.minecraft.world.item.equipment.ArmorType.LEGGINGS,net.minecraft.world.item.equipment.ArmorType.BOOTS)){
                 String name=slot.name().toLowerCase(Locale.ROOT);
                 materials.add(ITEMS.registerItem(id+"_"+name,p->new DragonArmor(p,armor,slot,id,q->q.durability(2400).fireResistant().rarity(Rarity.EPIC))));

@@ -31,6 +31,15 @@ Author: Claude. The last six technologies: **the tree is complete, 48 of 48**. N
 - **Second Self:** fill it with power, and **the next time you die you wake up beside it with all your things**.
 - **Singularity Bomb:** pulls in everything within 32 blocks. 30 seconds that **anyone can stop by hand**. Builds stay standing.
 
+# Dragons you can beat — 30 Dec 2026
+
+Author: Claude. Numbers and how they were measured: [SCALING.md](SCALING.md).
+
+- **Every dragon age is now meant for a stage of growth.** Wyrmling 800 health (was 10,000), Youngling 1,800, Prime 3,500, Elder 6,000, **Titan 15,000 (was 250,000)**. They hit softer too, so a grown player survives a breath.
+- **Dragon weapons no longer kill players in one blow:** 6 to 15 damage instead of up to 135. Armour, brooches and wings are fitted the same way, and casts cost **400 Mana** instead of 5,000.
+- **One gunshot, cannonball or car takes at most 45% of a player's health.**
+- Old worlds get the new dragon numbers unless somebody changed the dragon files.
+
 # Science Age 7: the Garden — 30 Dec 2026
 
 Author: Claude. Six more technologies, 42 of 48 now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).

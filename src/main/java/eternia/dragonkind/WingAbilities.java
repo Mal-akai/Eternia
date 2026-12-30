@@ -126,8 +126,8 @@ final class WingAbilities {
     private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> IMPACT=
         net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE,
             net.minecraft.resources.Identifier.fromNamespaceAndPath(Dragonkind.ID,"wing_impact"));
-    private static float power(ServerPlayer p,LivingEntity victim){
-        return WingBalance.power(p.getAttributeValue(Attributes.ATTACK_DAMAGE),victim.getMaxHealth());
+    private static float power(ServerPlayer p){
+        return WingBalance.power(p.getAttributeValue(Attributes.ATTACK_DAMAGE));
     }
     private static boolean hit(ServerPlayer p,Mob target,Signature art,float strength){
         return hit(p,target,art,strength,false);
@@ -141,7 +141,7 @@ final class WingAbilities {
             magic.barrierBypass(2F);
             magic.undodgeable();
         }
-        float amount=power(p,target)*strength;
+        float amount=power(p)*strength;
         float before=target.getHealth();
         boolean accepted=Kit.hurt(target,source,amount);
         if(p.entityTags().contains("wingdebug")){
@@ -507,7 +507,7 @@ final class WingAbilities {
             }
         }
         if(e.getNewDamage()>0&&e.getEntity() instanceof Mob m&&e.getSource().is(DamageTypes.PLAYER_ATTACK)&&e.getSource().getDirectEntity() instanceof ServerPlayer p&&active(p)&&hostile(p,m)&&DragonWings.affinity(p).equals("lightning")){
-            State s=state(p);if(s.charge>=40&&ready(p,80)){s.charge=0;pose(p,s.braced);Impact.send(p.level(),m.position(),5,Signature.ARC);p.level().sendParticles(ParticleTypes.ELECTRIC_SPARK,m.getX(),m.getEyeY(),m.getZ(),42,.8,1,.8,.24);e.setNewDamage(e.getNewDamage()+power(p,m));p.playSound(SoundEvents.TRIDENT_THUNDER.value(),.53f,1.55f);}
+            State s=state(p);if(s.charge>=40&&ready(p,80)){s.charge=0;pose(p,s.braced);Impact.send(p.level(),m.position(),5,Signature.ARC);p.level().sendParticles(ParticleTypes.ELECTRIC_SPARK,m.getX(),m.getEyeY(),m.getZ(),42,.8,1,.8,.24);e.setNewDamage(e.getNewDamage()+power(p));p.playSound(SoundEvents.TRIDENT_THUNDER.value(),.53f,1.55f);}
         }
     }
 }

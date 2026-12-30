@@ -103,7 +103,7 @@ final class Shots {
     }
     private static void hurt(ServerLevel l, Shot s, LivingEntity e, double damage) {
         if (s.by instanceof Player p && e instanceof Player other && !p.canHarmPlayer(other)) return;
-        e.hurtServer(l, s.by == null ? l.damageSources().generic() : named(l.damageSources().thrown(s.by, s.by), "death.attack.arrow"), (float) damage);
+        e.hurtServer(l, s.by == null ? l.damageSources().generic() : named(l.damageSources().thrown(s.by, s.by), "death.attack.arrow"), (float) (e instanceof Player ? eternia.power.Scaling.shot(damage, e.getMaxHealth()) : damage));
     }
     private static void rest(ServerLevel l, Shot s) { if (s.mana > 0) Ambient.giveLand(l, BlockPos.containing(s.at), s.mana); s.mana = 0; }
 

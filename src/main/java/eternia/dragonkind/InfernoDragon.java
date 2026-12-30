@@ -388,7 +388,8 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         return landed;
     }
     private boolean hurtServerZoned(ServerLevel hurtLevel,DamageSource src,float amount){
-        if(src.getEntity()!=null)amount=body().soften(amount*(1-stats().reduction())*(eggThief!=null?.8f:1f),getMaxHealth()*profile.hitCap());
+        // Blasts and fire count too: only the void and /kill go straight through.
+        if(!src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY))amount=body().soften(amount*(1-stats().reduction())*(eggThief!=null?.8f:1f),getMaxHealth()*profile.hitCap());
         float hpBefore=getHealth();
         boolean result=super.hurtServer(hurtLevel,src,amount);
         if(result&&src.getEntity() instanceof Player hitter&&level() instanceof ServerLevel&&eligible(hitter)){
@@ -436,8 +437,8 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     double rank(){
         var e=eternia.power.Vitals.of(this);
         double ep=e==null?(double)stats().mp()+stats().ap():Math.max(0,e.appraisal());
-        return (1+age*.55+getScale()*.45+Math.sqrt(getAttributeValue(Attributes.ATTACK_DAMAGE)/150)
-            +Math.sqrt(getMaxHealth()/10000.)+Math.log1p(ep/2000000.))*(.55+.45*vitality());
+        return (1+age*.55+getScale()*.45+Math.sqrt(getAttributeValue(Attributes.ATTACK_DAMAGE)/11)
+            +Math.sqrt(getMaxHealth()/800.)+Math.log1p(ep/2000000.))*(.55+.45*vitality());
     }
     boolean kin(InfernoDragon other){return life.relative(this,other)||family!=null&&family.equals(other.family);}
     boolean friendly(InfernoDragon other){return kin(other)||Ecology.compatible(this,other);}
@@ -655,7 +656,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             var affinity=TaoAffinity.find(profile.id());var defence=TaoAffinity.find(foe.profile.id());
             if(affinity!=null){double elemental=affinity.contactDamageTo(defence);if(elemental==0)return;amount*=(float)elemental;}
         }
-        amount*=eggThief!=null?1.5F:desperate?1.85F:enraged?1.15F:1;
+        amount*=eggThief!=null?1.5F:desperate?1.5F:enraged?1.15F:1;
         if(target instanceof Player){String set=DragonSword.suit(target);if(set!=null)amount*=set.equals(profile.id())?.75F:.88F;}
         float before=target.getHealth(),shield=target.getAbsorptionAmount();
         boolean landed;
