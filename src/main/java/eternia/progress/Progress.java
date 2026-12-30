@@ -311,6 +311,7 @@ public final class Progress {
         if (ability.fuel() == Ability.Fuel.MANA && eternia.science.Jammer.jams(p)) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.WHY)); return; }
         if (ability.fuel() != Ability.Fuel.STAMINA && eternia.science.Jammer.bursts(p)) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.nulls(p) ? eternia.science.Jammer.NULLED : eternia.science.Jammer.BURST)); return; }
         if (refusal != null) { p.sendOverlayMessage(Component.literal(refusal)); return; }
+        if (eternia.race.Physiology.stopped(p, ability.id())) return;
         if (eternia.unique.Uniques.again(p, ability.id())) return;   // letting go, or changing a choice
         long now = p.level().getGameTime();
         var mine = COOLDOWNS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());

@@ -36,6 +36,11 @@ final class Shifts {
         share(who, share);
     }
     static boolean has(String name, LivingEntity who) { return ACTIVE.stream().anyMatch(s -> s.who == who && s.name.equals(name)); }
+    /** Game ticks until it ends by itself; 0 without one. */
+    static long left(String name, LivingEntity who) {
+        for (var s : ACTIVE) if (s.who == who && s.name.equals(name)) return s.until - who.level().getGameTime();
+        return 0;
+    }
     static void end(String name, LivingEntity who) {
         for (var s : List.copyOf(ACTIVE)) if (s.who == who && s.name.equals(name)) { ACTIVE.remove(s); undo(s); }
     }

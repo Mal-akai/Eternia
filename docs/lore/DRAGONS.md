@@ -26,7 +26,16 @@ Facts marked **CANON** come from GOD/Noxys. Everything marked **PROPOSAL** was w
 | **Dragon Wings** | active | Wings unfold from the back for real flight: a controllable glide with flaps, and a slow hover. Drains stamina while flapping. |
 | **Dragon Breath** | active | A cone of the dragon's element (fire, frost, lightning and so on) from the mouth. Costs Tao, with a long cooldown. |
 | **Dragon's Presence** | active | Dragon aura. Creatures weaker than you falter, slow down and may flee. Stronger ones notice you. |
-| **Dragonification** | ultimate (later) | Full transformation into a dragon form for a short time. It unlocks with rank and growth, not at the start. |
+| **Dragonification** | ultimate | Full transformation into a dragon of their own element for a short time. It unlocks with rank and growth, not at the start. |
+
+### Dragonification
+*Built 30 Dec 2026. All of it is a PROPOSAL, with first playtest numbers.*
+- **How to get it:** **True Flight**, and **40 trained ranks** or a free soul. Then unlock it in Codex > Racial.
+- **For 30 seconds** (40 once mastered) you are a real dragon, and everyone sees it. **80 Mana, 3 minutes recharge.** Cast again to change back early.
+- **Stronger:** +30% health, +20% melee damage, +10% speed, +4 armour, free flight without Stamina, 1 block more reach. Dragon Breath reaches **13 blocks** (9) for 12 damage (10), Tail Sweep **5 blocks** (3). Your own element does **half damage** to you. Whatever you hold adds to your bite as usual.
+- **Weaker:** the body is **2 blocks wide**, so it is easy to hit and does not fit through doors. It needs open space to begin. Afterwards you are **worn out for 10 seconds** (Weakness and Slowness).
+- **The look** is a wild dragon's, smaller, in your element. The build shows what you trained most: guard is a **Tank**, speed a **Blitzer**, strength a **Reaver**, and a free soul is a **Powerhouse**. The numbers are the same for all.
+- Code: `eternia.race.DragonForm`, drawn by `eternia.race.client.DragonFormClient`. `-Deternia.dragonform=true` takes test pictures. The playtest menu has a button under Races.
 
 Limits: half-bloods feel hunger more (a dragon body runs hot), and Dragon's Presence makes stealth around animals harder while it is active.
 

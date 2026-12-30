@@ -85,6 +85,10 @@ They came from a game with thousands of health. **A dragon sword did 106 damage,
 - **Armour:** light 18, normal 21, heavy 24 points in all (was 47, 64, 84). The heavy chest piece adds 8 health (60), the brooches 10 and 8 (100 and 80).
 - **Wings:** their powers did over 32,000 damage and still hit creatures only. Now 10 + one and a half times the wearer's own blow. **Light wings** mend 1 + 2% of health every 2 seconds (was 40 + 35%).
 
+## Dragon form
+
+Half-dragons can turn into a dragon for 30 seconds every 3 minutes: **+30% health and +20% melee damage**. Skills do not get stronger, apart from Dragon Breath (12 in place of 10). A bigger target, no way through doors and 10 weak seconds afterwards are the price. Details: [DRAGONS.md](lore/DRAGONS.md#dragonification).
+
 ## Science weapons
 
 Guns do not grow with their user, so a player without powers is about as strong with them as somebody at 1,000 Tao, and grown players outgrow them. Against dragons they fit as they are.

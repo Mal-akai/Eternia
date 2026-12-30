@@ -14,7 +14,7 @@ Try any part of Eternia without typing commands, then put yourself back. Made fo
 | --- | --- |
 | Reset | Put me back, save me now, heal, reset powers, new character, empty inventory, remove creatures and drops, calm the world, close dungeons |
 | Me | Max everything, soul seal, points, game mode, trained flight |
-| Races | Become any race with its racial skills |
+| Races | Become any race with its racial skills, or a dragon |
 | Abilities | Any ability as your own at level 100 |
 | Items | Every Eternia item, and skill scrolls |
 | Creatures | Every creature, dragons, beasts, a practice dummy that shows your damage |

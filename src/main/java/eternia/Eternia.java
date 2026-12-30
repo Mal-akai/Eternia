@@ -44,6 +44,7 @@ public final class Eternia {
         eternia.mythical.Mythical.register(bus);
         eternia.boss.Bosses.register(bus);
         eternia.race.DragonLook.register(bus);
+        eternia.race.DragonForm.register(bus);
         eternia.race.RaceLook.register(bus);
         eternia.race.DemonLook.register(bus);
         eternia.race.Physiology.register();

@@ -80,6 +80,12 @@ public record RaceSync(String race, String born, List<Row> rows) implements Cust
                 rows.add(new Row(id, a.name(), a.description() + (wrong == null ? "" : " " + wrong), wrong != null ? "Locked" : learned.contains(id) ? "Learned" : "Unlock", -1));
                 continue;
             }
+            if (id.equals(DragonForm.ID)) {
+                String wrong = DragonForm.missing(p);
+                boolean has = learned.contains(id);
+                rows.add(new Row(id, a.name(), a.description() + (has || wrong == null ? "" : " " + wrong), has ? "Learned" : wrong != null ? "Locked" : "Unlock", has ? -1 : DragonForm.progress(p)));
+                continue;
+            }
             boolean tail = id.equals("dragon_tail") && !learned.contains("dragon_claw");
             rows.add(new Row(id,a.name(),a.description() + (tail ? " Requires Dragon Claw." : ""),
                 learned.contains(id) ? "Learned" : tail ? "Locked" : "Unlock",-1));

@@ -117,7 +117,7 @@ public final class HalfDragonClient {
                     // A crafted Dragonkind set brings its own wings and tail; any other glider replaces only the wings.
                     look.stage() >= DragonLook.HIDE && !(state.chestEquipment.getItem() instanceof eternia.dragonkind.DragonWings),
                     full && state.headItem.isEmpty() && state.wornHeadType == null,   // not through a carved pumpkin or mob head
-                    look.stage() == DragonLook.HIDE,
+                    look.stage() == DragonLook.HIDE || eternia.race.DragonForm.in(avatar),   // in dragon form only the first-person arm is drawn
                     pose(avatar, state, look.open())));
             }
         });

@@ -118,6 +118,20 @@
    ]
   },
   {
+   "id": "dragonification",
+   "name": "Dragonification",
+   "desc": "**Turn into a real dragon for 30 seconds.** Fly freely, **+30% health**, +20% melee damage, longer breath and tail. You need **open space**, and you are worn out for 10 seconds after.",
+   "fuel": "MANA",
+   "cost": 80,
+   "cd": 180,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "TAO",
+   "act": "dragonification",
+   "do": []
+  },
+  {
    "id": "demon_dematerialize",
    "name": "Dematerialize",
    "desc": "Toggle **ghost form**: blades pass through you, magic hits **twice as hard**. Drains Mana. From **Constable** you also walk through walls.",
