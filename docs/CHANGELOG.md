@@ -5,7 +5,6 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
-<<<<<<< HEAD
 # V0.12.0, and new version numbers — 30 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys. Rules: [VERSIONS.md](VERSIONS.md).
@@ -31,7 +30,7 @@ Author: Claude. Requested by GOD/Noxys: "a way for players to be able to get the
 - **Or** pay **1 God Coin**, walk there, or let **a friend** touch the body and send it home.
 - Caught? You lose a bit of that Tao. After **3** tries the body comes home by itself. Dying again and again makes the Reaper faster.
 - **O** or `/body` opens the choice.
-=======
+
 # Percentages, fairer duels and gentler dungeons — 30 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys. Numbers are Claude's drafts. Everything about it: [SCALING.md](SCALING.md).
@@ -43,7 +42,6 @@ Author: Claude. Requested by GOD/Noxys. Numbers are Claude's drafts. Everything 
 - **Awakened, Ascendant and Sovereign monsters** have less health and damage.
 - **Very high health shows as one row of hearts and a number.**
 - **Fixed:** Shatterpoint goes through armour, shields from skills hold, and the Soul Tree's Mana and Stamina perks fill your real pools.
->>>>>>> origin/claude/project-thread-wxqrmk
 
 # Science: Ages 1 and 2 are complete — 29 Dec 2026
 

@@ -114,8 +114,8 @@ jobs:
           title="Eternia V$VERSION"
           case "$VERSION" in *.0) title="$title: $SECTION" ;; esac
           # Two merges close together: the older one must not become "Latest" if it finishes second.
-          newest=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
-          latest=false; [ "$newest" = "$GITHUB_SHA" ] && latest=true
+          now=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null) || now=v0
+          latest=false; [ "$(printf '%s\n' "$now" "v$VERSION" | sort -V | tail -1)" = "v$VERSION" ] && latest=true
           gh release create "v$VERSION" "Eternia_V$VERSION.jar" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest="$latest" \
             --title "$title" \
             --notes "Passed the build, the tests and the server and client launch tests. Download the .jar below and put it in your mods folder. Made from commit ${GITHUB_SHA::7}."
