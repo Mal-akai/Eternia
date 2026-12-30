@@ -67,6 +67,7 @@ public final class DragonFormTest {
             Progress.smokePress(p, DragonForm.ID);
             check(DragonForm.in(p) && PlayerPoints.mana(p) < mana, "did not turn");
             check(p.getBbWidth() > 1.9f && p.getBbHeight() > 2.1f, "a dragon is " + p.getBbWidth() + " by " + p.getBbHeight());
+            check(p.getAttachments().get(net.minecraft.world.entity.EntityAttachment.NAME_TAG, 0, 0).y > 2.8, "the name is inside the dragon's head");
             check(near(p.getMaxHealth(), health * 1.3) && near(p.getHealth(), p.getMaxHealth() / 2), "health " + health + " became " + p.getMaxHealth() + ", now " + p.getHealth());
             check(p.getAttributeValue(Attributes.ATTACK_DAMAGE) > bite * 1.05 && p.getAttributeValue(Attributes.ATTACK_DAMAGE) <= bite * 1.21 && p.getAttributeValue(Attributes.ARMOR) == armor + 4, "bite " + bite + " became " + p.getAttributeValue(Attributes.ATTACK_DAMAGE));
             check(p.mayFly() && Physiology.wings(p), "it cannot fly");

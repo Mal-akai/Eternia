@@ -68,13 +68,25 @@ public final class BossTest {
         for (int i = 0; i < 160; i++) c.tick();
         check(c.home() == Home.NONE, "it found a home that was not there");
 
+        // A home goes round whoever hides in it, however big they are.
+        Vacancy round = Bosses.VACANCY.get().create(w, EntitySpawnReason.EVENT); round.snapTo(foe.position()); w.addFreshEntity(round); round.wear(foe, 40);
+        check(round.modelScale() > 1.4f, "a home of size " + round.modelScale() + " round an iron golem"); round.discard();
+
         // Left alone it starts over.
         foe.discard(); for (int i = 0; i < 1000; i++) c.tick();
         check(c.home() != Home.NONE && c.getHealth() == c.getMaxHealth() && c.spares(w).size() == 2, "it did not settle down: " + c.home() + ", " + c.getHealth() + " health, " + c.spares(w).size() + " spares");
         c.gather(3); check(Math.abs(c.getMaxHealth() - Rentfree.HEALTH * 2.2) < 1 && c.getHealth() == c.getMaxHealth(), "three players make it " + c.getMaxHealth());
-        c.settle(w); c.evict(w); c.damageCooldownTime = 0; c.hurtServer(w, w.damageSources().genericKill(), Float.MAX_VALUE);
+        c.settle(w);
+        // A friend who joins late makes it tougher, once, and it stays as hurt as it was. Whoever only watches does not count.
+        var one = eternia.dev.Mock.join(w, "crab1", at.getX() + 3, at.getY(), at.getZ()); var two = eternia.dev.Mock.join(w, "crab2", at.getX() - 3, at.getY(), at.getZ());
+        try {
+            c.provoke(one); check(c.getMaxHealth() == Rentfree.HEALTH, "someone who only watches made it " + c.getMaxHealth());
+            c.evict(w); c.setHealth(c.getMaxHealth() * .6f); float share = c.getHealth() / c.getMaxHealth(); check(share < .7f, "it was not hurt"); c.provoke(two); c.provoke(one); c.provoke(two);
+            check(Math.abs(c.getMaxHealth() - Rentfree.HEALTH * 1.6) < 1 && Math.abs(c.getHealth() / c.getMaxHealth() - share) < .01, "a late friend made it " + c.getHealth() + " of " + c.getMaxHealth());
+        } finally { eternia.dev.Mock.leave(one); eternia.dev.Mock.leave(two); }
+        c.damageCooldownTime = 0; c.hurtServer(w, w.damageSources().genericKill(), Float.MAX_VALUE);
         for (int i = 0; i < 70 && !c.isRemoved(); i++) c.tick();
-        check(c.isRemoved() && w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(at).inflate(20), e -> e.getItem().is(Bosses.MOBILE_HOME.get())).size() == 1, "it left no Mobile Home");
+        check(c.isRemoved() && w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(at).inflate(20), e -> e.getItem().is(Bosses.MOBILE_HOME.get())).stream().mapToInt(e -> e.getItem().getCount()).sum() == 2, "it did not leave a Mobile Home for each of the two");
         return "bosses OK (Rentfree found a new home in " + ticks + " ticks)";
     }
 }

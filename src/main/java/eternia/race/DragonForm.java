@@ -18,6 +18,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityAttachment;
+import net.minecraft.world.entity.EntityAttachments;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -51,7 +53,8 @@ public final class DragonForm {
     static final float BREATH_DAMAGE = 12;
     /** What a half-dragon's frame is scaled by; the form's own size is written for it. */
     private static final float FRAME = 1.12f;
-    private static final EntityDimensions SIZE = EntityDimensions.scalable(2, 2.2f).withEyeHeight(1.95f);
+    private static final EntityDimensions SIZE = EntityDimensions.scalable(2, 2.2f).withEyeHeight(1.95f)
+        .withAttachments(EntityAttachments.builder().attach(EntityAttachment.NAME_TAG, 0, 3.25f, 0));   // the name above the raised head, not inside it
     private static final String SHIFT = "dragon_form", WINGS = "eternia_wings_before";
     private static final Identifier FANGS = Physiology.id("dragon_form_bite"), HASTE = Physiology.id("dragon_form_pace");
 
