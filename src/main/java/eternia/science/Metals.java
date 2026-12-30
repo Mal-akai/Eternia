@@ -41,6 +41,7 @@ final class Metals {
     static double conducts(BlockState s) {
         if (s.isAir() || capacity(s) > 0) return 0;
         String n = name(s);
+        if (n.equals("eternia:copper_cable")) return 1;
         if (n.indexOf(':') >= 0) return 0;   // metals of other mods and our own are listed above when they matter
         if (n.endsWith("_ore") || n.startsWith("raw_") || n.contains("torch") || n.contains("lantern") || n.contains("golem")) return 0;
         if (n.contains("copper") || n.equals("lightning_rod") || n.endsWith("_lightning_rod")) return 1;

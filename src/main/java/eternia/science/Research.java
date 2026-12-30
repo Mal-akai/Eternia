@@ -127,6 +127,14 @@ public final class Research {
         for (var p : l.players()) if (!p.isSpectator() && p.distanceToSqr(Vec3.atCenterOf(at)) < 256) quest(p, id);
     }
 
+    /** A look through the lens at a kind of creature this player had not looked at before. */
+    static void studied(ServerPlayer p, net.minecraft.world.entity.LivingEntity e) {
+        var j = PlayerPoints.journal(p);
+        if (list(j, "sciSeen").size() >= 10 || !add(j, "sciSeen", BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString())) return;
+        PlayerPoints.save(p);
+        if (list(j, "sciSeen").size() == 10) quest(p, "s3");
+    }
+
     /** Mana went through a pump near these players. */
     static void pumped(ServerLevel l, BlockPos at, double n) {
         for (var p : l.players()) {
@@ -166,6 +174,7 @@ public final class Research {
         if (id.equals("all") || id.equals(j.getStringOr("sciNow", ""))) j.remove("sciNow");
         if (id.equals("all") || id.equals("p1")) j.remove("sciStorm");
         if (id.equals("all") || id.equals("m2")) j.remove("sciPumped");
+        if (id.equals("all") || id.equals("s3")) j.remove("sciSeen");
         PlayerPoints.save(p);
         sync(p, false);
         return n;
@@ -182,6 +191,8 @@ public final class Research {
         var j = PlayerPoints.journal(p);
         if (j.getIntOr("smithXP", 0) > 0) quest(p, "m1");
         if (p.getY() > 250) quest(p, "b2");
+        if (p.getStats().getValue(Stats.CUSTOM.get(Stats.HORSE_ONE_CM)) >= 100_000) quest(p, "b3");
+        if (eternia.forging.Forging.pure(p.getMainHandItem())) quest(p, "m3");
         if (p.getStats().getValue(Stats.CUSTOM.get(Stats.MINECART_ONE_CM)) >= 50_000) quest(p, "b1");
         if (p.level().isThundering() && p.level().canSeeSky(p.blockPosition()) && j.getIntOr("sciStorm", 0) < 120) {
             int s = j.getIntOr("sciStorm", 0) + 1;

@@ -25,6 +25,11 @@
     "eternia:iron_ward",
     "eternia:hoist",
     "eternia:cannon",
-    "eternia:fast_rail"
+    "eternia:fast_rail",
+    "eternia:copper_cable",
+    "eternia:arcana_generator",
+    "eternia:electromagnet",
+    "eternia:arcane_refinery",
+    "eternia:arc_coil"
   ]
 }

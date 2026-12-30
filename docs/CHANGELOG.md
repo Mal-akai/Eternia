@@ -5,6 +5,18 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Science Age 3: electricity, engines and arc weapons — 30 Dec 2026
+
+Author: Claude. Six more technologies, 18 of 48 now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).
+
+- **Arcana Generator and Copper Cable:** turning shafts or flowing Mana make electricity. Cable carries it **round corners to any machine**.
+- **Electromagnet:** up to **8 times a Bar Magnet**. **Redstone swaps its poles.** It pulls in loose iron, golems and people in iron armour.
+- **Arcane Refinery:** 2 raw ore make 3 ingots, **or 4 with charged iron beside it**. Makes Pure Mythril without gold or crystal dust.
+- **Mind Scanner:** shows what a creature feels and fears. **Hold it and it warns you who wants to hurt you, and where they are.**
+- **Arc Gauntlet:** lightning that jumps, fire or ice, for players with no powers. **Fill it on charged iron.**
+- **Arc Coil:** strikes whatever is nearest, **you too**. Redstone switches it on.
+- **Car, Motorbike and Motorboat:** put in coal, press W. **Roads are faster than grass, ice is slippery, and walls hurt.**
+
 # Science: Ages 1 and 2 are complete — 29 Dec 2026
 
 Author: Claude. All 12 technologies of the first two ages can be learned now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).

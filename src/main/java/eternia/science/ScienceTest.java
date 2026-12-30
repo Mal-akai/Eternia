@@ -120,8 +120,8 @@ public final class ScienceTest {
             check(Research.knows(p, "m1"), "learned after its time");
             Research.ask(p, new ScienceSync.Ask("m1", 0));
             check(p.getInventory().countItem(Science.PARTS.get()) == 2 && p.getInventory().countItem(Items.IRON_INGOT) == 3 && p.getInventory().countItem(Items.COPPER_INGOT) == 1, "building pays its cost");
-            check(Research.grant(p, "all") == 11 && Research.knows(p, "p2"), "granting everything");
-            check(Research.clear(p, "m1") == 1 && !Research.knows(p, "m1") && Research.clear(p, "all") == 11, "clearing");
+            check(Research.grant(p, "all") == 17 && Research.knows(p, "p2"), "granting everything");
+            check(Research.clear(p, "m1") == 1 && !Research.knows(p, "m1") && Research.clear(p, "all") == 17, "clearing");
             // A spell from the east is caught by a ward on that side only, and a full ward lets the rest through.
             p.teleportTo(9.5, 290, 9.5);
             var ward = new BlockPos(11, 290, 9);
@@ -132,12 +132,13 @@ public final class ScienceTest {
             check(near(Wards.soak(l, p, east, 10), 4, 1e-9), "a full ward lets the rest through");
             put(l, ward, Blocks.AIR);
             arms(l, a, p);
+            current(l, a, p);
             ManaField.of(l).step(l, l.getGameTime());
         } finally {
             Mock.leave(p);
             put(l, a.below(), Blocks.AIR); put(l, a.north(2), Blocks.AIR);
         }
-        return "science OK: 48 technologies, leaks, poles, cube law, shielding, copper lines, 770 degrees, shafts, wheels, pump, steam, lathe, wards, crossbow, rifle, cannon, hoist, fast rails, airship, research; " + many.cells().size() + " wired blocks take " + String.format("%.1f", ms) + " ms a second";
+        return "science OK: 48 technologies, leaks, poles, cube law, shielding, copper lines, 770 degrees, shafts, wheels, pump, steam, lathe, wards, crossbow, rifle, cannon, hoist, fast rails, airship, electricity, electromagnets, refining, minds, arcs, engines, research; " + many.cells().size() + " wired blocks take " + String.format("%.1f", ms) + " ms a second";
     }
 
     /** Shaft power, wheels, the pump, the lathe and the boiler. */
@@ -302,11 +303,254 @@ public final class ScienceTest {
         ship.clearContent(); ship.discard();
         p.teleportTo(9.5, 290, 9.5);
     }
+
+    /** Age 3: electricity and what runs on it, the scanner, the gauntlet and the engines. */
+    private static void current(ServerLevel l, BlockPos a, net.minecraft.server.level.ServerPlayer p) {
+        // 10 metres of cable at 16 kilowatts: 67 amperes through .14 ohms lose 610 watts.
+        check(near(16000 * (1 - Grid.arrives(16000, 10)), Math.pow(16000 / 240., 2) * Grid.OHMS * 10, 1e-6) && near(Grid.OHMS, .01376, 1e-5), "cable heat goes with the square of the current");
+        var w = new Works();
+        var gen = Science.GENERATOR.get().defaultBlockState().setValue(Grid.Generator.FACING, Direction.WEST);   // white end to the east
+        l.setBlock(a, gen, 2);
+        for (int i = 1; i < 4; i++) put(l, a.above(i), Science.CABLE.get());
+        put(l, a.above(3).south(), Science.CABLE.get());
+        put(l, a.above(3).south(2), Science.LATHE.get());
+        put(l, a.above(4), Science.REFINERY.get());
+        var to = Grid.reach(l, a, 4000);
+        check(to.size() == 2 && near(to.get(a.above(4)), Grid.arrives(4000, 3), 1e-9), "cable turns corners and finds machines: " + to);
+        check(Works.reach(l, a, null).isEmpty(), "cable carries no turning power");
+        var f = new ManaField();
+        w.charge(a, 3000);
+        Grid.Generator.generate(l, a, Direction.WEST, w, f);
+        double got = w.stored(a.above(4)) + w.stored(a.above(3).south(2));
+        check(got > 2650 && got < 2700 && near(w.stored(a), 0, 1), "nine tenths of the work comes out: " + got);
+        // Mana running through it: 18 kilojoules per full block at most, never more than the pump put in.
+        put(l, a.east(), Blocks.IRON_BLOCK);
+        f.set(a.east(), 18, l.getGameTime());
+        double made = 0;
+        for (int i = 0; i < 400; i++) { w.charge(a.above(4), 0); w.charge(a.above(3).south(2), 0); Grid.Generator.generate(l, a, Direction.WEST, w, f); made += w.watts(a); }
+        double pumped = 0;
+        for (double n = 0; n < 18; n += .1) pumped += .1 * Works.lift(0, n / 18);
+        check(made > 15000 && made < pumped * .5 && f.get(a.east()) < 1, "Mana gives back less than it cost: " + made + " of " + pumped);
+        l.setBlock(a.east(2), Science.MAGNET.get().defaultBlockState().setValue(BarMagnet.FACING, Direction.EAST), 2);
+        f.set(a.east(), 18, l.getGameTime());
+        check(f.fall(l, a.east(), a.west(), 1e5) == 0, "a magnet's own Mana gives no power");
+        put(l, a.east(2), Blocks.AIR);
+        // Refinery: 2 raw iron make 3 ingots, or 4 with a point of Mana to sort them.
+        var mill = a.above(4);
+        put(l, mill.above(), Blocks.DROPPER);
+        put(l, mill.below(), Blocks.BARREL);
+        var in = (net.minecraft.world.Container) l.getBlockEntity(mill.above());
+        var out = (net.minecraft.world.Container) l.getBlockEntity(mill.below());
+        in.setItem(0, new ItemStack(Items.RAW_IRON, 4));
+        for (int i = 0; i < 10; i++) { w.charge(mill, 4000); Grid.Refinery.refine(l, mill, w, f); }
+        check(out.countItem(Items.IRON_INGOT) == 3 && in.countItem(Items.RAW_IRON) == 2, "40 kilojoules refine 2 raw iron: " + out.countItem(Items.IRON_INGOT));
+        put(l, mill.east(), Blocks.IRON_BLOCK);
+        f.set(mill.east(), 10, l.getGameTime());
+        for (int i = 0; i < 10; i++) { w.charge(mill, 4000); Grid.Refinery.refine(l, mill, w, f); }
+        check(out.countItem(Items.IRON_INGOT) == 7 && near(f.get(mill.east()), 9, 1e-6), "Mana sorts the ore: " + out.countItem(Items.IRON_INGOT));
+        in.setItem(0, new ItemStack(eternia.forging.Forging.MAGISTEEL.get(), 2));
+        for (int i = 0; i < 30; i++) { w.charge(mill, 4000); Grid.Refinery.refine(l, mill, w, f); }
+        check(out.countItem(eternia.forging.Forging.PURE.get()) == 1, "Pure Mythril");
+        in.clearContent(); out.clearContent();
+        for (var q : BlockPos.betweenClosed(a.offset(-1, 0, 0), a.offset(2, 5, 2))) put(l, q, Blocks.AIR);
+
+        // Electromagnet: four times the power for twice the pull; redstone swaps its poles; the coil pays for what it lifts.
+        check(near(Grid.Electromagnet.watts(8), 4000, 1e-9) && near(Grid.Electromagnet.strength(1000), 4, 1e-9), "field and current");
+        var real = Works.of(l);
+        var coil = a.east(2);
+        var magnet = Science.ELECTROMAGNET.get().defaultBlockState().setValue(Grid.Electromagnet.FACING, Direction.EAST).setValue(Grid.Electromagnet.LEVEL, 3);
+        put(l, a, Blocks.IRON_BLOCK);
+        l.setBlock(coil, magnet, 2);
+        check(ManaField.pull(l, a) == 0, "no current, no pull");
+        real.charge(coil, 4000);
+        ((Grid.Electromagnet) Science.ELECTROMAGNET.get()).work(magnet, l, coil);
+        check(near(ManaField.pull(l, a), 1, 1e-9) && real.stored(coil) == 0, "8 magnets at 2 blocks pull like one that touches: " + ManaField.pull(l, a));
+        var field = new ManaField();
+        Ambient.giveLand(l, a, 100);
+        field.set(a, 0, l.getGameTime() - 20);
+        field.step(l, l.getGameTime());
+        check(field.get(a) == 0, "no work, no Mana: " + field.get(a));
+        real.charge(coil, 4000);
+        field.set(a, 0, l.getGameTime() - 20);
+        field.step(l, l.getGameTime());
+        check(field.get(a) > 1 && near(4000 - real.stored(coil), field.get(a) * 4000 * field.get(a) / 18, 1), "lifting Mana is work: " + field.get(a) + " for " + (4000 - real.stored(coil)));
+        l.setBlock(coil, magnet.setValue(Grid.Electromagnet.POWERED, true), 2);
+        check(ManaField.pull(l, a) < -.9, "swapped poles push: " + ManaField.pull(l, a));
+        l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(a), 1);
+        put(l, a, Blocks.AIR);
+        var nail = new net.minecraft.world.entity.item.ItemEntity(l, coil.getX() - 1.5, coil.getY() + .4, coil.getZ() + .5, new ItemStack(Items.IRON_INGOT), 0, 0, 0);
+        var stick = new net.minecraft.world.entity.item.ItemEntity(l, coil.getX() - 1.5, coil.getY() + .4, coil.getZ() + .5, new ItemStack(Items.COPPER_INGOT), 0, 0, 0);
+        l.addFreshEntity(nail); l.addFreshEntity(stick);
+        Grid.Electromagnet.drag(l, coil, Direction.WEST, 8);
+        check(nail.getDeltaMovement().x > .1 && stick.getDeltaMovement().x == 0, "iron is pulled and copper is not: " + nail.getDeltaMovement());
+        nail.discard(); stick.discard();
+        put(l, coil, Blocks.AIR);
+        real.forget(coil);
+
+        // Arcs. A wet golem takes half as much again; metal clothes help; the coil leaves idle air alone.
+        check(near(Grid.Coil.spark(16000), 5.46, .01), "Freau's rule");
+        var first = golem(l, a.getX() + 4.5, a.getY(), a.getZ() + .5);
+        var next = golem(l, a.getX() + 7.5, a.getY(), a.getZ() + .5);
+        p.teleportTo(9.5, 290, 9.5); p.setYRot(-90); p.setXRot(0);
+        var glove = new ItemStack(Science.GAUNTLET.get());
+        check(!Arcs.Gauntlet.fire(l, p, glove, first), "no Mana, no arc");
+        Arcs.Gauntlet.mana(glove, 100);
+        check(near(Arcs.Gauntlet.mana(glove), 54, 1e-9) && Arcs.Gauntlet.aim(l, p) == first, "it aims at the nearest in sight: " + Arcs.Gauntlet.aim(l, p));
+        double done = Arcs.strike(l, p.getEyePosition(), first, 6, Arcs.Tip.LIGHTNING, l.damageSources().indirectMagic(p, p), 3, e -> true);
+        check(near(done, 6 + 4.2, .01) && first.getHealth() < 95 && next.getHealth() < 97, "lightning jumps on: " + done);
+        first.damageCooldownTime = 0;
+        check(Arcs.Gauntlet.fire(l, p, glove, first) && near(Arcs.Gauntlet.mana(glove), 42, .01), "2 Mana a point: " + Arcs.Gauntlet.mana(glove));
+        Arcs.Gauntlet.tip(glove, Arcs.Tip.ICE);
+        first.damageCooldownTime = 0;
+        Arcs.strike(l, p.getEyePosition(), first, 6, Arcs.Tip.ICE, l.damageSources().indirectMagic(p, p), 1, e -> true);
+        check(first.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS), "ice slows");
+        first.damageCooldownTime = 0;
+        float before = first.getHealth();
+        check(Arcs.discharge(l, new net.minecraft.world.phys.Vec3(a.getX() + 4.5, a.getY() + 4, a.getZ() + .5), 5, 8) && first.getHealth() < before, "a coil strikes what is near");
+        put(l, a.east(4).above(4), Blocks.LIGHTNING_ROD.weathering().unaffected());
+        before = first.getHealth(); first.damageCooldownTime = 0;
+        check(Arcs.discharge(l, new net.minecraft.world.phys.Vec3(a.getX() + 4.5, a.getY() + 5.2, a.getZ() + .5), 5, 8) && first.getHealth() == before, "a lightning rod takes it");
+        put(l, a.east(4).above(4), Blocks.AIR);
+        next.discard();
+        check(!Arcs.discharge(l, new net.minecraft.world.phys.Vec3(a.getX() + 4.5, a.getY() + 9, a.getZ() + .5), 5, 8), "nothing in reach");
+
+        // Minds.
+        check(Minds.threats(p).isEmpty(), "a calm golem is no threat");
+        first.setTarget(p);
+        check(Minds.wants(first) == p && Minds.read(first, p).contains("you") && Minds.side(p, first).equals("ahead"), "it reads who is angry: " + Minds.read(first, p) + ", " + Minds.side(p, first));
+        p.setYRot(90);
+        check(Minds.side(p, first).equals("behind you"), "behind: " + Minds.side(p, first));
+        first.discard();
+        var cat = net.minecraft.world.entity.EntityTypes.CREEPER.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        check(Minds.fears(cat).stream().anyMatch(s -> s.toLowerCase(java.util.Locale.ROOT).contains("cat")), "creepers fear cats: " + Minds.fears(cat));
+        for (int i = 0; i < 10; i++) Research.studied(p, java.util.List.of(net.minecraft.world.entity.EntityTypes.COW, net.minecraft.world.entity.EntityTypes.PIG).get(i % 2).create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND));
+        check(Research.list(PlayerPoints.journal(p), "sciSeen").size() == 2, "each kind counts once");
+
+        engines(l, a);
+    }
+    private static net.minecraft.world.entity.animal.golem.IronGolem golem(ServerLevel l, double x, double y, double z) {
+        var g = net.minecraft.world.entity.EntityTypes.IRON_GOLEM.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        g.setNoAi(true); g.setNoGravity(true); g.setPos(x, y, z);
+        l.addFreshEntity(g);
+        return g;
+    }
+    /** Drives each vehicle by itself along a track, with someone made of wood at the wheel. */
+    private static void engines(ServerLevel l, BlockPos a) {
+        var go = new net.minecraft.world.entity.player.Input(true, false, false, false, false, false, false);
+        var stop = new net.minecraft.world.entity.player.Input(false, false, false, false, true, false, false);
+        var no = net.minecraft.world.entity.player.Input.EMPTY;
+        int z0 = a.getZ() + 3;
+        for (int x = -2; x < 4; x++) for (int z = 0; z < 100; z++) { l.getChunkAt(new BlockPos(a.getX() + x, 280, z0 + z)); put(l, new BlockPos(a.getX() + x, 280, z0 + z), Blocks.SMOOTH_STONE); }
+        var car = Science.CAR.get().create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        car.setPos(a.getX() + .5, 281, z0 + 3); car.setYRot(0);
+        var dummy = net.minecraft.world.entity.EntityTypes.ARMOR_STAND.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        dummy.setPos(car.position());
+        l.addFreshEntity(car); l.addFreshEntity(dummy);
+        check(dummy.startRiding(car, true, false), "someone gets in");
+        for (int i = 0; i < 20; i++) car.drive(l, go);
+        check(car.speed.z == 0 && car.onGround(), "no coal, no drive: " + car.speed + " at " + car.position());
+        car.setItem(0, new ItemStack(Items.COAL, 2));
+        for (int i = 0; i < 100; i++) car.drive(l, go);
+        double five = car.speed.z, half = .5 * 980 * five * five;
+        check(five > 9 && five < 15 && half < 5 * Motor.Kind.CAR.power, "5 seconds of 20 kilowatts: " + five + " m/s");
+        check(near((2 - car.coal()) * Works.COAL, 5 * 20000 / .2, 100), "coal burnt: " + (2 - car.coal()));
+        double z = car.getZ();
+        for (int i = 0; i < 100 && car.speed.z > .1; i++) car.drive(l, stop);
+        double brake = car.getZ() - z, rule = five * five / (2 * .72 * Motor.G);
+        check(brake > rule * .8 && brake < rule * 1.2, "braking distance: " + brake + " against " + rule);
+        // It climbs one block and stops at two.
+        for (int x = -2; x < 4; x++) { put(l, new BlockPos(a.getX() + x, 281, z0 + 70), Blocks.SMOOTH_STONE); for (int y = 281; y < 284; y++) put(l, new BlockPos(a.getX() + x, y, z0 + 80), Blocks.SMOOTH_STONE); }
+        car.setPos(a.getX() + .5, 281, z0 + 60); car.speed = new net.minecraft.world.phys.Vec3(0, 0, 8);
+        double top = 0;
+        for (int i = 0; i < 60; i++) { car.drive(l, go); top = Math.max(top, car.getY()); }
+        check(near(top, 282, .05) && car.getZ() > z0 + 72 && car.getZ() < z0 + 80, "over a step and up to a wall: " + car.position() + ", highest " + top);
+        // Someone in the way at 15 metres a second takes 225 / 40.
+        for (int x = -2; x < 4; x++) put(l, new BlockPos(a.getX() + x, 281, z0 + 70), Blocks.AIR);
+        l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(new BlockPos(a.getX(), 281, z0 + 50)), 1);
+        var foe = golem(l, a.getX() + .5, 281, z0 + 50);
+        car.setPos(a.getX() + .5, 281, z0 + 47); car.speed = new net.minecraft.world.phys.Vec3(0, 0, 15);
+        for (int i = 0; i < 4; i++) car.drive(l, no);
+        check(foe.getHealth() < 96 && foe.getHealth() > 93 && car.speed.z < 14.5, "run over: " + foe.getHealth() + ", " + car.speed);
+        foe.discard();
+        // Steering at speed on ice slides; on stone the car goes where it points.
+        var left = new net.minecraft.world.entity.player.Input(false, false, true, false, false, false, false);
+        double[] slip = new double[2];
+        for (int ice = 0; ice < 2; ice++) {
+            if (ice == 1) for (int x = -2; x < 4; x++) for (int q = 0; q < 60; q++) put(l, new BlockPos(a.getX() + x, 280, z0 + q), Blocks.PACKED_ICE);
+            car.setPos(a.getX() + .5, 281, z0 + 5); car.setYRot(0); car.speed = new net.minecraft.world.phys.Vec3(0, 0, 8);
+            for (int i = 0; i < 4; i++) car.drive(l, left);
+            for (int i = 0; i < 4; i++) car.drive(l, no);
+            var ahead = net.minecraft.world.phys.Vec3.directionFromRotation(0, car.getYRot());
+            slip[ice] = Math.abs(car.speed.x * ahead.z - car.speed.z * ahead.x) / Math.max(.01, Math.abs(car.getYRot()));
+        }
+        check(slip[1] > slip[0] * 1.5 + .005, "ice slides: " + slip[0] + " and " + slip[1]);
+        car.clearContent(); dummy.stopRiding(); car.discard();
+        // The boat floats, and is faster than rowing.
+        for (int x = -4; x < 6; x++) for (int y = 279; y < 282; y++) for (int q = 0; q < 90; q++) put(l, new BlockPos(a.getX() + x, y, z0 + q), y == 279 || x == -4 || x == 5 || q == 0 || q == 89 ? Blocks.SMOOTH_STONE : Blocks.WATER);
+        var boat = Science.BOAT.get().create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        boat.setPos(a.getX() + 1, 282, z0 + 4); boat.setYRot(0);
+        l.addFreshEntity(boat);
+        dummy.setPos(boat.position());
+        check(dummy.startRiding(boat, true, false), "someone gets aboard");
+        boat.setItem(0, new ItemStack(Items.COAL, 2));
+        for (int i = 0; i < 60; i++) boat.drive(l, no);
+        double floats = boat.getY();
+        for (int i = 0; i < 130; i++) boat.drive(l, go);
+        check(floats > 281.7 && floats < 281.9 && near(boat.getY(), floats, .05), "it floats level: " + floats + ", " + boat.getY());
+        check(boat.speed.z > 9 && boat.speed.z < 12.1, "12 metres a second at most: " + boat.speed);
+        boat.clearContent(); dummy.stopRiding(); boat.discard(); dummy.discard();
+        for (int x = -4; x < 6; x++) for (int q = 0; q < 100; q++) for (int y = 283; y > 278; y--) l.setBlock(new BlockPos(a.getX() + x, y, z0 + q), Blocks.AIR.defaultBlockState(), 2 | 16);
+    }
     private static void give(net.minecraft.server.level.ServerPlayer p, Item item, int n) { p.getInventory().add(new ItemStack(item, n)); }
 
     /** Launch test, on the client: whether the pilot's own keys lit the burner. */
     public static String flown(net.minecraft.world.entity.player.Player p) {
         return p.getVehicle() instanceof Airship s && s.heat() > Airship.balance(0) + 1 ? "OK: " + s.report() : "FAILED: riding " + p.getVehicle() + (p.getVehicle() instanceof Airship s ? " at " + s.heat() : "");
+    }
+
+    /** Launch test, on the client: whether the driver's own keys drove the car. */
+    public static String driven(net.minecraft.world.entity.player.Player p) {
+        return p.getVehicle() instanceof Motor m && p.getX() > 64 ? "OK: " + m.position() : "FAILED: riding " + p.getVehicle() + " at " + p.position();
+    }
+    /** Launch-test picture of Age 3: a boiler, a generator, cable, a magnet, a refinery, an Arc Coil at work, and the vehicles on a road. */
+    public static void electric(net.minecraft.server.level.ServerPlayer p) {
+        var l = p.level();
+        var at = new BlockPos(56, 260, -4);
+        for (int x = -4; x < 80; x++) for (int z = -5; z < 10; z++) { put(l, at.offset(x, -1, z), z > 1 && z < 8 ? Blocks.POLISHED_ANDESITE : Blocks.SMOOTH_STONE); for (int y = 0; y < 6; y++) put(l, at.offset(x, y, z), Blocks.AIR); }
+        put(l, at, Blocks.BARREL);
+        if (l.getBlockEntity(at) instanceof net.minecraft.world.Container c) c.setItem(0, new ItemStack(Items.COAL, 32));
+        put(l, at.above(), Science.BOILER.get());
+        var drum = Works.of(l).boiler(at.above()); drum.water = 50; drum.temp = 178;
+        l.setBlock(at.offset(1, 1, 0), Science.SHAFT.get().defaultBlockState().setValue(Machines.Shaft.AXIS, Direction.Axis.X), 3);
+        l.setBlock(at.offset(2, 1, 0), Science.GENERATOR.get().defaultBlockState().setValue(Grid.Generator.FACING, Direction.SOUTH), 3);
+        for (int x = 2; x < 12; x++) l.setBlock(at.offset(x, 2, 0), Block.updateFromNeighbourShapes(Science.CABLE.get().defaultBlockState(), l, at.offset(x, 2, 0)), 3);
+        l.setBlock(at.offset(4, 1, 0), Science.ELECTROMAGNET.get().defaultBlockState().setValue(Grid.Electromagnet.FACING, Direction.WEST).setValue(Grid.Electromagnet.LEVEL, 2), 3);
+        put(l, at.offset(5, 1, 0), Blocks.IRON_BLOCK);
+        put(l, at.offset(7, 0, 1), Blocks.BARREL); put(l, at.offset(7, 1, 1), Science.REFINERY.get()); put(l, at.offset(7, 2, 1), Blocks.DROPPER);
+        put(l, at.offset(7, 1, 0), Science.CABLE.get()); put(l, at.offset(8, 1, 0), Science.CABLE.get());
+        if (l.getBlockEntity(at.offset(7, 2, 1)) instanceof net.minecraft.world.Container c) c.setItem(0, new ItemStack(Items.RAW_IRON, 64));
+        put(l, at.offset(11, 0, 0), Blocks.REDSTONE_BLOCK);
+        l.setBlock(at.offset(11, 1, 0), Science.COIL.get().defaultBlockState().setValue(Grid.Coil.POWERED, true), 3);
+        put(l, at.offset(11, 2, 0), Blocks.AIR);
+        put(l, at.offset(10, 1, 0), Science.CABLE.get());
+        for (int x = 2; x < 12; x++) for (int y = 1; y < 3; y++) if (l.getBlockState(at.offset(x, y, 0)).is(Science.CABLE.get())) l.setBlock(at.offset(x, y, 0), Block.updateFromNeighbourShapes(l.getBlockState(at.offset(x, y, 0)), l, at.offset(x, y, 0)), 3);
+        golem(l, at.getX() + 13.5, at.getY(), at.getZ() - 1.5);
+        int x = 0;
+        for (var type : java.util.List.of(Science.CAR, Science.BIKE, Science.BOAT)) {
+            var m = type.get().create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            m.setPos(at.getX() + 1.5 + 4 * x++, at.getY() + .01, at.getZ() + 4); m.setYRot(-60);
+            m.setItem(0, new ItemStack(Items.COAL, 16));
+            l.addFreshEntity(m);
+        }
+        var drive = Science.CAR.get().create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        drive.setPos(at.getX() - 2, at.getY() + .01, at.getZ() + 7); drive.setYRot(-90); drive.setItem(0, new ItemStack(Items.COAL, 16)); drive.addTag("smoke_drive");
+        l.addFreshEntity(drive);
+        int slot = 0;
+        var glove = new ItemStack(Science.GAUNTLET.get()); Arcs.Gauntlet.mana(glove, 40);
+        p.getInventory().setItem(slot++, glove);
+        for (var i : java.util.List.of(Science.SCANNER, Science.CAR_ITEM, Science.BIKE_ITEM, Science.BOAT_ITEM)) p.getInventory().setItem(slot++, new ItemStack(i.get()));
+        for (var b : java.util.List.of(Science.CABLE, Science.GENERATOR, Science.ELECTROMAGNET, Science.REFINERY)) p.getInventory().setItem(slot++, new ItemStack(b.get()));
+        p.getInventory().setSelectedSlot(0);
     }
 
     /** Launch test: winds up the hoist from the picture below. */

@@ -28,6 +28,11 @@ public final class Forging {
         ()->new Item.Properties().sword(ToolMaterial.NETHERITE,4.0f,-2.4f).fireResistant());
     public static final DeferredItem<Item> HIIHIIROKANE_BLADE=ITEMS.registerSimpleItem("hihiirokane_blade",
         ()->new Item.Properties().sword(ToolMaterial.NETHERITE,5.0f,-2.4f).fireResistant());
+    /** Whether this was forged with any Pure Mythril in it. */
+    public static boolean pure(ItemStack stack){
+        var plan=stack.isEmpty()?null:Heritage.plan(stack);
+        return plan!=null&&(java.util.Arrays.asList(plan.mix()).contains(Smithing.Metal.PURE)||plan.support()==Smithing.Metal.PURE);
+    }
     public static void register(IEventBus bus){
         Smithy.register(bus);
         Stations.register(bus);
