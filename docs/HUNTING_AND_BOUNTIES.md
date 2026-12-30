@@ -105,6 +105,13 @@ Told one letter at a time, in this order.
 | The Bell Under the Hill | C | Go below height -40 → Slay 15: Zombie, Skeleton, Husk, Stray, Bogged, Zombie Villager, Drowned, Ghoul → Deliver 12 Gold Ingot → Beat an Uncommon dungeon or a harder one |
 | The Storm Feather | A | Go up into the mountains → Slay 4: Griffon, Harpy, Hippogriff, Air Elemental → Deliver 2 Lightning Mote → Slay 1: Thundercrest, Roc |
 
+| The Lantern That Walked | A | Lanterns → ocean → drowned → Rare+ dungeon |
+| The Baker's Stone | A | Bread → gargoyles or xorn → living stone → bulette |
+| The Empty Throne | S | Deep mines → undead → gold → Epic+ dungeon |
+| The Sky Is Falling | S | High altitude → flyers → lightning motes → roc |
+
+The four new tales follow The Storm Feather. Each final letter pays a Legendary reward through the existing Guild system.
+
 ### Daily quests
 
 | Slot | Quest | Task |

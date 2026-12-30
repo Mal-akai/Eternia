@@ -1,3 +1,9 @@
+# Four more Guild raven tales — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Four new four-letter Guild tales with Legendary finales, appended after all 93 old entries. Updated bounties registry and hunting guide. Validated JSON, unchanged prefix and unique IDs; rewards and ranks provisional, in-game pacing pending.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.
