@@ -20,6 +20,16 @@ Author: Claude. Reported by GOD.
 - **Fixed: the distance gauge stayed on the screen after the Reaper caught you.** It now goes away however the run ends.
 - **Fixed with it:** while the gauge was stuck, the **number keys and the mouse wheel** could not change your hotbar slot.
 
+# A far bigger Neutrino Bomb — 30 Dec 2026
+
+Author: Claude. Asked for by GOD/Noxys after the playtest. Numbers and formulas: [SCIENCE.md](SCIENCE.md#neutrino-bomb).
+
+- **It reaches 5,000 blocks now, not 64.** A wall of light rolls outward at **100 blocks a second**. Forests die, the soil turns to dust, and the hole in the middle is **64 blocks** deep instead of 18.
+- **Everyone within 5,000 blocks is warned** 30 seconds before, with their distance. **Anyone can still stop it by hand.** Land drained of Mana, another world and the capital are safe.
+- **It leaves a Mana void.** In it **nobody can use Mana or Tao, yours runs out in 10 seconds, and nothing comes back.** Fists, Stamina, guns and machines still work.
+- The void closes from its edge, 100 blocks each Minecraft day. **Admins:** `/science void clear`.
+- Builds stay standing. An armed bomb of any kind now goes off even if everybody runs far away; before, its clock stopped.
+
 # Danger zones tried in the real places: fixes — 30 Dec 2026
 
 Author: Claude. Found by dying in a real Epic dungeon, at a wild dragon's den and in the Xenari world.

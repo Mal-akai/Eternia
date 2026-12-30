@@ -46,7 +46,9 @@ public final class Jammer {
     /** A player shaped arcana. For a second after that, hurting them counts as interrupting. */
     public static void cast(ServerPlayer p) { CAST.put(p, p.level().getGameTime()); }
     /** Whether an Oversaturation Field is bursting this one's magikas: then nothing leaves the body, Tao included. */
-    public static boolean bursts(LivingEntity e) { return Fields.Saturator.over(e) || nulls(e); }
+    public static boolean bursts(LivingEntity e) { return Fields.Saturator.over(e) || nulls(e) || Voids.over(e); }
+    /** Why nothing leaves this one's body. */
+    public static String why(LivingEntity e) { return nulls(e) ? NULLED : Fields.Saturator.over(e) ? BURST : Voids.WHY; }
     /** Whether a Nullifying Field has switched this one's magikas off: no Mana, no Tao, and no strength that was trained into them. */
     public static boolean nulls(LivingEntity e) { return Garden.NULLS.over(e); }
     public static final String NULLED = "{-A Nullifying Field has switched your magikas off!} **Fists, Stamina and machines still work.**";
