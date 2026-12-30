@@ -2,6 +2,7 @@ package eternia.death;
 
 import eternia.artisans.PlayerPoints;
 import eternia.dev.Mock;
+import eternia.soulbind.Soulbound;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
@@ -41,7 +42,7 @@ public final class DeathTest {
     }
     private static void go(ServerPlayer p, double z) { p.teleportTo((ServerLevel) AT_LEVEL, AT.getX() + .5, AT.getY() + 1, AT.getZ() + z, Set.of(), 0, 0, true); p.setOnGround(true); }
     private static ServerLevel AT_LEVEL;
-    private static void step(ServerPlayer p, int ticks) { for (int i = 0; i < ticks; i++) { p.tickCount++; Fallen.tick(p); } }
+    private static void step(ServerPlayer p, int ticks) { for (int i = 0; i < ticks; i++) { p.tickCount++; Fallen.tick(p); eternia.soulbind.Bonds.tick(p); } }
     private static void pack(ServerPlayer p) {
         var inv = p.getInventory(); inv.clearContent();
         var sword = new ItemStack(Items.DIAMOND_SWORD); sword.setDamageValue(77);
@@ -151,14 +152,14 @@ public final class DeathTest {
             check(!l.getEntitiesOfClass(net.minecraft.world.entity.decoration.Mannequin.class, new net.minecraft.world.phys.AABB(AT).inflate(8)).isEmpty(), "a friend beside it can't see the body while its owner is far away");
             go(a, 4.5); Fallen.found(b, a, body); check(packed(a) && !Fallen.waiting(a), "the friend kept it");
 
-            stage = "looting"; go(a, .5); go(b, -1.5); var relic = new ItemStack(Items.GOLDEN_SWORD); Soulbound.bind(relic, true); a.getInventory().setItem(5, relic);
+            stage = "looting"; go(a, .5); go(b, -1.5); var relic = new ItemStack(Items.GOLDEN_SWORD); a.getInventory().setItem(5, relic); check(eternia.soulbind.Bonds.bind(a, relic), "could not bind it");
             int before = taoOf(a); b.getInventory().clearContent(); a = die(a, a.damageSources().playerAttack(b)); body = Fallen.list(a).get(0); go(a, 4.5);
             check(Loot.held(a, body) == 60 && !SoulRun.start(a, body) && a.gameMode.getGameModeForPlayer() == GameType.SURVIVAL, "called away at once, held " + Loot.held(a, body));
             a.getInventory().setItem(9, new ItemStack(Items.BONE, 64)); check(!Dogs.send(a, body, true) && !Fallen.ring(a) && a.getInventory().countItem(Items.BONE) == 64, "fetched at once"); a.getInventory().clearContent();
             check(!Loot.open(a, a, body) && Loot.open(b, a, body), "the killer can't open it");
             var chest = b.containerMenu; int things = 0; for (int i = 0; i < 54; i++) { check(!Soulbound.is(chest.getSlot(i).getItem()), "a soulbound thing is on offer"); if (chest.getSlot(i).hasItem()) things++; }
             check(things == 4 && !chest.getSlot(50).mayPlace(relic), things + " things on offer");
-            chest.quickMoveStack(b, 0); check(b.getInventory().countItem(Items.DIAMOND_SWORD) == 1 && Fallen.items(a, body).size() == 4, "the sword is in two places or none: " + Fallen.list(a));
+            chest.quickMoveStack(b, 0); check(b.getInventory().countItem(Items.DIAMOND_SWORD) == 1 && Fallen.items(a, body).size() == 3, "the sword is in two places or none: " + Fallen.list(a));
             go(a, .5); step(a, 5);   // the owner walks up while the killer still looks
             check(b.containerMenu != chest && a.getInventory().countItem(Items.DIAMOND_SWORD) == 0 && a.getInventory().getItem(5).is(Items.GOLDEN_SWORD) && a.getInventory().countItem(Items.BREAD) == 33 && !Fallen.waiting(a) && taoOf(a) == before, "the rest: " + told(a));
             check(!chest.stillValid(b), "the screen still works after the owner took the body");
@@ -167,10 +168,10 @@ public final class DeathTest {
             check(!Fallen.waiting(a) && a.getInventory().isEmpty() && taoOf(a) == before && b.getInventory().countItem(Items.BREAD) == 33 && b.getInventory().countItem(Items.SHIELD) == 1, "looting everything left " + told(a));
             stage = "only soulbound things left"; b.getInventory().clearContent(); go(a, .5); pack(a); a.getInventory().setItem(5, relic.copy()); a = die(a, a.damageSources().playerAttack(b)); body = Fallen.list(a).get(0); go(a, 4.5);
             Loot.open(b, a, body); chest = b.containerMenu; for (int i = 0; i < 54; i++) chest.quickMoveStack(b, i); b.closeContainer();
-            check(Fallen.items(a, body).size() == 1 && Loot.held(a, body) == 0, "still held after it was looted"); go(a, .5); step(a, 5); check(a.getInventory().getItem(5).is(Items.GOLDEN_SWORD) && !Fallen.waiting(a), "the soulbound sword is gone");
+            check(!Fallen.waiting(a), "a soulbound thing stayed in the body"); go(a, .5); step(a, 5); check(a.getInventory().getItem(5).is(Items.GOLDEN_SWORD) && !Fallen.waiting(a), "the soulbound sword is gone");
             stage = "running away"; b.getInventory().clearContent(); a.getInventory().clearContent(); pack(a); a.getInventory().setItem(5, relic.copy()); a = die(a, a.damageSources().playerAttack(b)); go(a, 4.5); a = Mock.again(a);
             var dropped = l.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(AT).inflate(8));
-            check(dropped.size() == 4 && Fallen.waiting(a) && Fallen.items(a, Fallen.list(a).get(0)).size() == 1, "leaving the game saved the loot: " + dropped + Fallen.list(a)); dropped.forEach(Entity::discard);
+            check(dropped.size() == 4 && !Fallen.waiting(a), "leaving the game saved the loot: " + dropped + Fallen.list(a)); dropped.forEach(Entity::discard);
             go(a, .5); step(a, 5); check(a.getInventory().countItem(Items.GOLDEN_SWORD) == 1 && a.getInventory().countItem(Items.BREAD) == 0, "after leaving: " + told(a)); go(b, -3.5); a.getInventory().clearContent(); pack(a);
 
             stage = "a run"; Fallen.calm(a); go(a, .5); a = die(a); body = Fallen.list(a).get(0); int id = Fallen.id(body);

@@ -1,5 +1,6 @@
 package eternia.death;
 
+import eternia.soulbind.Soulbound;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

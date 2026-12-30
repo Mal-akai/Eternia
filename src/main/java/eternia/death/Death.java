@@ -53,14 +53,12 @@ public final class Death {
             r.playToServer(DeathNet.Act.TYPE, DeathNet.Act.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) DeathNet.act(p, m); });
         });
         Fallen.register();
-        Soulbound.register();
         Zones.register();
         SoulRun.register();
         NeoForge.EVENT_BUS.addListener(Death::commands);
         eternia.playtest.TestMenu.add("Me", "Leave my body far away", "Your items wait 400 blocks from here. Then get them back.", "body admin far", eternia.playtest.TestMenu.CLOSE);
         eternia.playtest.TestMenu.add("Me", "Calm the Reaper", "It forgets how often you died lately.", "body admin calm", eternia.playtest.TestMenu.CLOSE);
         eternia.playtest.TestMenu.add("Me", "Guild dog, come back now", "No waiting for your things.", "body admin dog", eternia.playtest.TestMenu.CLOSE);
-        eternia.playtest.TestMenu.add("Me", "Soulbind what I hold", "Nobody can loot it from your body. Again to undo.", "body admin soulbind", eternia.playtest.TestMenu.CLOSE);
         bus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent e) -> { if (e.getTabKey().equals(net.minecraft.world.item.CreativeModeTabs.TOOLS_AND_UTILITIES)) e.accept(BELL.get()); });
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) DeathClient.install(bus);
     }
@@ -72,14 +70,6 @@ public final class Death {
         admin.then(Commands.literal("calm").executes(c -> { Fallen.calm(c.getSource().getPlayerOrException()); return 1; }));
         root.then(Commands.literal("standup").executes(c -> { var p = c.getSource().getPlayerOrException(); String no = Fallen.standup(p); if (no != null) Fallen.tell(p, no); return no == null ? 1 : 0; }));
         admin.then(Commands.literal("dog").executes(c -> { Dogs.hurry(c.getSource().getPlayerOrException()); return 1; }));
-        admin.then(Commands.literal("soulbind").executes(c -> {
-            var p = c.getSource().getPlayerOrException(); var s = p.getMainHandItem();
-            if (s.isEmpty()) { Fallen.tell(p, "**Hold the item** you want to bind."); return 0; }
-            boolean on = !Soulbound.is(s);
-            Soulbound.bind(s, on);
-            Fallen.tell(p, Soulbound.is(s) ? "**Soulbound.** {+Nobody can loot it from your body.}" : "**Not soulbound any more.**");
-            return 1;
-        }));
         e.getDispatcher().register(root.then(admin));
     }
 
@@ -89,10 +79,10 @@ public final class Death {
         var inv = p.getInventory();
         var worn = new ItemStack[inv.getContainerSize()];
         var items = new ArrayList<ItemStack>();
-        for (int i = 0; i < worn.length; i++) { worn[i] = inv.getItem(i).copy(); if (!worn[i].isEmpty()) items.add(worn[i].copy()); }
+        for (int i = 0; i < worn.length; i++) { worn[i] = inv.getItem(i).copy(); if (eternia.soulbind.Soulbound.is(worn[i])) worn[i] = ItemStack.EMPTY; if (!worn[i].isEmpty()) items.add(worn[i].copy()); }
         if (items.isEmpty()) { Fallen.tell(p, "**Carry something first.**"); return false; }
         var b = Fallen.lay(p, items, worn, p.getScoreboardName() + " tested the Reaper");
-        inv.clearContent();
+        for (int i = 0; i < worn.length; i++) if (!worn[i].isEmpty()) inv.setItem(i, ItemStack.EMPTY);
         var l = (ServerLevel) p.level();
         int x = p.getBlockX() + 400, z = p.getBlockZ();
         l.getChunk(x >> 4, z >> 4);

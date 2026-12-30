@@ -96,10 +96,9 @@ def entity(name, m, anims):
     folder = A / "textures/entity/death"; folder.mkdir(parents=True, exist_ok=True)
     skin.save(folder / f"{name}.png"); glow.save(folder / f"{name}_glow.png")
 
-def soul_light():
+def soul_light(tones=((24, 74, 120), (40, 140, 190), (92, 214, 232), (180, 250, 246), (255, 255, 255))):
     """A small flame with a face-less, friendly spark in it, 16x16."""
     im = Image.new("RGBA", (16, 16))
-    tones = [(24, 74, 120), (40, 140, 190), (92, 214, 232), (180, 250, 246), (255, 255, 255)]
     for y in range(16):
         for x in range(16):
             cx, cy = x - 7.5, y - 9.5
@@ -133,6 +132,9 @@ def main():
     p = A / "textures/item/death"; p.mkdir(parents=True, exist_ok=True); soul_light().save(p / "soul_light.png"); bell().save(p / "boomerang_bell.png")
     write(A / "items/soul_light.json", {"model": {"type": "minecraft:model", "model": "eternia:item/soul_light"}})
     write(A / "models/item/soul_light.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "eternia:item/death/soul_light"}})
+    soul_light(((112, 58, 14), (190, 112, 24), (240, 180, 54), (255, 230, 138), (255, 255, 240))).save(p / "soul_light_gold.png")   # the player's own, in the soulbinding ritual
+    write(A / "items/soul_light_gold.json", {"model": {"type": "minecraft:model", "model": "eternia:item/soul_light_gold"}})
+    write(A / "models/item/soul_light_gold.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "eternia:item/death/soul_light_gold"}})
     write(A / "items/boomerang_bell.json", {"model": {"type": "minecraft:model", "model": "eternia:item/boomerang_bell"}})
     write(A / "models/item/boomerang_bell.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "eternia:item/death/boomerang_bell"}})
     write(A.parents[1] / "data/eternia/recipe/boomerang_bell.json", {"type": "minecraft:crafting_shaped", "pattern": ["GPG", "GBG", " S "], "key": {"G": "minecraft:gold_ingot", "P": "minecraft:ender_pearl", "B": "minecraft:bone", "S": "minecraft:stick"}, "result": {"id": "eternia:boomerang_bell", "count": 1}})

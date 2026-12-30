@@ -32,11 +32,11 @@ A big warning shows whenever you cross into another one.
 
 - **The killer can loot your body:** right-click opens it like a chest. They take what they like, they can't put things in.
 - For **60 seconds** you can't call the body home (no Soul Run, dog, bell or friend). You can still walk up and take it. After that the killer can loot whatever has not gone home yet.
-- **Soulbound things never show up in there.** Neither does your Tao.
+- **Soulbound things are never in there.** Neither is your Tao.
 - Leaving the game within those 60 seconds, with the killer within 48 blocks, drops what they could have looted.
 - In a safe zone nobody can loot.
 
-**What is soulbound:** the 12 whole Sacred Relics, the Raven Whistle and the Starter Satchel (item tag `eternia:soulbound`), and any single item an operator marks with `/body admin soulbind`. Their tooltip says so. Players have no way to soulbind things yet.
+**What is soulbound:** up to 3 things you bound yourself in a ritual ([SOULBINDING.md](SOULBINDING.md)), the Raven Whistle and the Starter Satchel (item tag `eternia:soulbound`). **They never lie in the body at all:** you still have them when you wake up. Sacred Relics have to be bound like anything else.
 
 ## Ways to get it back
 
@@ -78,11 +78,10 @@ You can't set off in the middle of a fight or a duel, or inside a dungeon. Leavi
 - A ghost is a player in Spectator mode. Where they came from is saved under `ghost` until the run ends, and put right at the next login.
 - `DEATH_ONLY=1 ./gradlew runServer -Psmoke` runs only this test (30 s). The launch test wants "bodies OK".
 - Pictures: client with `-Deternia.deathshots=true -Deternia.smoke.step=9999` on the smoke world.
-- Playtest menu, page Me: **Leave my body far away** and **Calm the Reaper**, and buttons for zones, the dog and soulbinding. Some are commands too: `/body admin far`, `/body admin dog` (the dog comes at once).
+- Playtest menu, page Me: **Leave my body far away** and **Calm the Reaper**, and buttons for zones and the dog. Some are commands too: `/body admin far`, `/body admin dog` (the dog comes at once).
 
 ## Open questions
 
 - The older idea that Tiff sells back what death took: the Guild's dogs stand in for it.
-- How players soulbind their own things. Idea: like attunement in D&D, up to 3 things each.
 - Pickpocketing is not in.
 - Drawn zones have no picture on a map yet.
