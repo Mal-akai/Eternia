@@ -16,39 +16,23 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-import java.util.Random;
 
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
 /**
- * Extreme cold and extreme heat, and the Exhaustion condition they cause. These follow the D&D 5e (SRD 5.2.1)
- * rules, adapted to Minecraft time.
- *
- * <p>Exposure:
- * <ul>
- * <li><b>Extreme cold</b> is where the season's temperature falls below {@link #COLD}. Each check, an exposed
- * creature makes a DC 10 Constitution save, and on a failure gains one level of Exhaustion. Warm clothes (three or
- * more leather pieces), shelter (no open sky), a fire nearby, or real cold resistance all mean an automatic success.</li>
- * <li><b>Extreme heat</b> is where it rises above {@link #HEAT}, in daylight under open sky. The save is DC 5, and the
- * DC rises by 1 for each check in a row. It is rolled with disadvantage in metal body armour. Shade, standing in
- * water, or fire resistance mean an automatic success. Drinking water resets the count.</li>
- * </ul>
- *
- * <p>Exhaustion (SRD 2024) is cumulative from level 1 to 6. Each level costs 6% movement speed and 4% attack damage,
- * the Minecraft equivalent of -5 ft speed and -2 on d20 tests. At level 6 the creature dies. A full night's sleep
- * (a Long Rest) removes one level.
- *
- * <p>PROVISIONAL BALANCE: a check every {@link #CHECK_TICKS} ticks (2.5 minutes, about three in-game hours) stands
- * in for D&D's hourly save.
+ * Thermal load in the living world. Unprotected heat and cold build deterministic strain
+ * based on the temperature beyond a comfortable range, armour and elemental resistance.
+ * Each 100 points raises thermal fatigue. Shelter and sleep recover fatigue. Severe,
+ * sustained exposure hurts at maximum fatigue instead of causing an instant death.
  */
 public final class Exposure {
     private Exposure() {}
 
     public static final float COLD = -.6f, HEAT = 1.6f;
-    static final int CHECK_TICKS = 3000;
-    static final double SPEED_PER_LEVEL = -.06, DAMAGE_PER_LEVEL = -.04;
-    static final Random RNG = new Random();
+    static final int CHECK_TICKS = 1200;
+    static final double[] SPEED_LOSS = {0, -.04, -.09, -.16, -.24, -.34};
+    static final double[] DAMAGE_LOSS = {0, -.03, -.07, -.12, -.19, -.28};
     private static final net.minecraft.resources.Identifier SPEED = net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", "exhaustion_speed"),
         DAMAGE = net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", "exhaustion_damage");
 
@@ -58,26 +42,22 @@ public final class Exposure {
         NeoForge.EVENT_BUS.addListener(Exposure::tick);
         NeoForge.EVENT_BUS.addListener(Exposure::commands);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Finish e) -> {
-            if (e.getEntity() instanceof ServerPlayer p && e.getItem().is(Items.POTION)) p.getPersistentData().putInt("eternia_heat_run", 0);
+            if (e.getEntity() instanceof ServerPlayer p && e.getItem().is(Items.POTION)) p.getPersistentData().putInt("eternia_thermal_load", 0);
         });
     }
 
-    public static int level(ServerPlayer p) { return Math.clamp(p.getPersistentData().getIntOr("eternia_exhaustion", 0), 0, 6); }
+    public static int level(ServerPlayer p) { return Math.clamp(p.getPersistentData().getIntOr("eternia_exhaustion", 0), 0, 5); }
 
     public static void set(ServerPlayer p, int level) {
-        level = Math.clamp(level, 0, 6);
+        level = Math.clamp(level, 0, 5);
         p.getPersistentData().putInt("eternia_exhaustion", level);
         apply(p, level);
-        if (level >= 6 && !p.isCreative() && !p.isSpectator()) {
-            p.getPersistentData().putInt("eternia_exhaustion", 0);
-            apply(p, 0);
-            p.hurt(p.damageSources().starve(), Float.MAX_VALUE);
-        }
+
     }
 
     static void apply(ServerPlayer p, int level) {
-        mod(p, Attributes.MOVEMENT_SPEED, SPEED, level * SPEED_PER_LEVEL);
-        mod(p, Attributes.ATTACK_DAMAGE, DAMAGE, level * DAMAGE_PER_LEVEL);
+        mod(p, Attributes.MOVEMENT_SPEED, SPEED, SPEED_LOSS[level]);
+        mod(p, Attributes.ATTACK_DAMAGE, DAMAGE, DAMAGE_LOSS[level]);
     }
 
     private static void mod(ServerPlayer p, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a, net.minecraft.resources.Identifier id, double amount) {
@@ -132,44 +112,46 @@ public final class Exposure {
         return false;
     }
 
-    /** A Constitution save: d20 plus the bonus against the DC; disadvantage rolls twice and keeps the lower. */
-    static boolean save(int dc, int bonus, boolean disadvantage) {
-        int r = 1 + RNG.nextInt(20);
-        if (disadvantage) r = Math.min(r, 1 + RNG.nextInt(20));
-        return r + bonus >= dc;
+    /** Thermal load added during a minute outdoors. */
+    static int load(float temperature, Kind kind, int resistance, boolean heavyArmour) {
+        float severity = kind == Kind.COLD ? COLD - temperature : temperature - HEAT;
+        int pressure = 24 + Math.round(Math.max(0, severity) * 32);
+        if (kind == Kind.HEAT && heavyArmour) pressure += 16;
+        return Math.clamp(pressure - 8 * Math.max(0, resistance), 8, 80);
     }
 
     static void tick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         var d = p.getPersistentData();
-        // Long Rest: a full night's sleep removes one level.
+        // A night's sleep recovers two levels and clears stored thermal load.
         if (p.isSleepingLongEnough()) d.putBoolean("eternia_rested", true);
         else if (!p.isSleeping() && d.getBooleanOr("eternia_rested", false)) {
             d.remove("eternia_rested");
             int lv = level(p);
-            if (lv > 0) { set(p, lv - 1); p.sendSystemMessage(Component.literal("You wake rested. Exhaustion " + (lv - 1) + ".")); }
+            d.putInt("eternia_thermal_load", 0);
+            if (lv > 0) { set(p, Math.max(0, lv - 2)); p.sendSystemMessage(Component.literal("You wake rested. Thermal fatigue " + level(p) + ".")); }
         }
         if (p.tickCount % 100 == 0) apply(p, level(p));
         // Tick 0 is the moment of joining. Launch tests tick players by hand, whose count stays at 0: without this, a cold world killed them.
         if (p.tickCount == 0 || p.tickCount % CHECK_TICKS != 0 || p.isCreative() || p.isSpectator()) return;
         Kind k = exposed(p);
-        if (k == Kind.NONE) { d.putInt("eternia_heat_run", 0); return; }
-        int bonus = eternia.artisans.PlayerSouls.resistance(p, k == Kind.COLD);
-        boolean ok;
-        if (k == Kind.COLD) ok = save(10, bonus, false);
-        else {
-            int run = d.getIntOr("eternia_heat_run", 0);
-            ok = save(5 + run, bonus, metalArmour(p));
-            d.putInt("eternia_heat_run", run + 1);
-        }
-        if (ok) {
-            p.sendSystemMessage(Component.literal(k == Kind.COLD ? "The cold bites, but you endure it." : "The heat presses down, but you endure it."), true);
+        if (k == Kind.NONE) {
+            int stored = d.getIntOr("eternia_thermal_load", 0);
+            if (stored > 0) d.putInt("eternia_thermal_load", Math.max(0, stored - 40));
+            else if (level(p) > 0) { set(p, level(p) - 1); p.sendSystemMessage(Component.literal("Shelter eases your thermal fatigue."), true); }
             return;
         }
-        int lv = level(p) + 1;
-        p.sendSystemMessage(Component.literal((k == Kind.COLD ? "The cold seeps into you." : "The heat saps your strength.") + " Exhaustion " + lv
-            + (lv >= 6 ? "." : lv >= 4 ? ". Find shelter, warmth or rest soon." : ".")));
-        set(p, lv);
+        int bonus = eternia.artisans.PlayerSouls.resistance(p, k == Kind.COLD);
+        int total = d.getIntOr("eternia_thermal_load", 0) + load(Seasons.temperature((ServerLevel)p.level(), p.blockPosition()), k, bonus, metalArmour(p));
+        if (total < 100) {
+            d.putInt("eternia_thermal_load", total);
+            p.sendSystemMessage(Component.literal("Thermal load " + total + "% — seek shelter."), true);
+            return;
+        }
+        d.putInt("eternia_thermal_load", total - 100);
+        if (level(p) >= 5) p.hurt(p.damageSources().starve(), 4f);
+        else set(p, level(p) + 1);
+        p.sendSystemMessage(Component.literal("Thermal fatigue " + level(p) + " — find shelter or rest."), true);
     }
 
     static void commands(RegisterCommandsEvent e) {
@@ -177,7 +159,7 @@ public final class Exposure {
         e.getDispatcher().register(literal("exhaustion").executes(c -> {
                 var p = c.getSource().getPlayerOrException();
                 int lv = level(p);
-                c.getSource().sendSuccess(() -> Component.literal("Exhaustion " + lv + (lv == 0 ? " (none)." : " (" + Math.round(-lv * SPEED_PER_LEVEL * 100) + "% slower, " + Math.round(-lv * DAMAGE_PER_LEVEL * 100) + "% weaker). Sleep through a night to recover one level.")), false);
+                c.getSource().sendSuccess(() -> Component.literal("Exhaustion " + lv + (lv == 0 ? " (none)." : " (" + Math.round(-SPEED_LOSS[lv] * 100) + "% slower, " + Math.round(-DAMAGE_LOSS[lv] * 100) + "% weaker). Shelter recovers fatigue; sleeping recovers two levels.")), false);
                 return lv; })
             .then(literal("set").requires(op).then(argument("level", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 5)).executes(c -> {
                 var p = c.getSource().getPlayerOrException();
@@ -196,15 +178,13 @@ public final class Exposure {
         double during = speed.getValue();
         set(p, old);
         double after = speed.getValue();
-        int passes = 0;
-        for (int i = 0; i < 2000; i++) if (save(10, 0, false)) passes++;
-        int hard = 0;
-        for (int i = 0; i < 2000; i++) if (save(10, 0, true)) hard++;
+        int coldLoad = load(COLD - 1, Kind.COLD, 0, false);
+        int hotLoad = load(HEAT + 1, Kind.HEAT, 0, true);
         BlockPos here = p.blockPosition();
         Influences.sustain(l, "test:blizzard", "a test blizzard", here, 24, -2.5f, 0, 60_000);
         Kind cold = at(l, here);
         Influences.remove(l, "test:blizzard");
-        return String.format("exposure: speed %.3f -> exhaustion 3 %.3f -> %.3f; DC10 saves %d%% (disadvantage %d%%); blizzard here is %s, after %s",
-            before, during, after, passes / 20, hard / 20, cold, at(l, here));
+        return String.format("exposure: speed %.3f -> exhaustion 3 %.3f -> %.3f; thermal load cold %d%% (hot metal armour %d%%); blizzard here is %s, after %s",
+            before, during, after, coldLoad, hotLoad, cold, at(l, here));
     }
 }

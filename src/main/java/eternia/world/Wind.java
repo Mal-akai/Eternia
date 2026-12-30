@@ -10,16 +10,13 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import java.util.Random;
 
 /**
- * Strong wind, from the D&D 5e weather rules (SRD 5.2.1): ranged weapon attacks are made at disadvantage. In
- * Minecraft this means projectiles fired under open sky during a thunderstorm are pushed off course and slowed.
- * The wind blows from a direction that turns slowly over the storm, so a skilled archer can learn to aim into it.
- * The same happens during a deluge. Underground, under a roof, and in clear weather, nothing changes.
- * PROVISIONAL BALANCE: spread and drift are first playtest values.
+ * Exposed arrows inherit a fraction of the local storm current. A tailwind helps,
+ * a headwind slows and a crosswind bends the path. Roofs and caves block the current.
  */
 public final class Wind {
     private Wind() {}
 
-    static final double SPREAD = .09, DRIFT = .05, SLOW = .85;
+    static final double TURBULENCE = .025, CURRENT = .12, DRAG = .08;
     static final Random RNG = new Random();
 
     public static void register() { NeoForge.EVENT_BUS.addListener(Wind::join); NeoForge.EVENT_BUS.addListener(LocalHeat::glide); }
@@ -38,8 +35,10 @@ public final class Wind {
     static Vec3 gust(Vec3 v, long gameTime, Random r) {
         double s = v.length();
         if (s < 1e-4) return v;
-        Vec3 jitter = new Vec3(r.nextGaussian(), r.nextGaussian() * .5, r.nextGaussian()).scale(SPREAD * s);
-        return v.add(jitter).add(direction(gameTime).scale(DRIFT * s)).scale(SLOW);
+        Vec3 current = direction(gameTime);
+        double headwind = Math.max(0, -v.normalize().dot(current));
+        Vec3 jitter = new Vec3(r.nextGaussian(), r.nextGaussian() * .35, r.nextGaussian()).scale(TURBULENCE * s);
+        return v.scale(1 - DRAG * headwind).add(current.scale(CURRENT * s)).add(jitter);
     }
 
     static void join(EntityJoinLevelEvent e) {

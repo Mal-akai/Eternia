@@ -7,7 +7,7 @@ The designs here are new and share only the idea. **Every name, number and chanc
 
 | Mimic | Pretends to be | Health | Bite | Its trick |
 | --- | --- | --- | --- | --- |
-| **Lockjaw** | a chest | 44 | 6 | Holds your hand, swallows up to 16 of a stackable item from your pack (never gear, never what you hold), and reels you in with its tongue |
+| **Lockjaw** | a chest | 44 | 6 | Snaps open and throws intruders away, swallows up to 16 of a stackable item from your pack (never gear, never what you hold), and sends a shell pulse towards distant foes |
 | **Crackpot** | a decorated pot | 26 | 4 and poison | Leaps at you. Once, under 40% health, it runs off to hide again. Fire doesn't hurt it |
 | **Earworm** | a jukebox | 38 | 5 | Plays a tune that hurts, makes you dizzy and pulls you closer |
 

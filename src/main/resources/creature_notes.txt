@@ -68,4 +68,4 @@ Canopy Titan|This old-growth root colossus walks on massive pillars beneath an i
 Storm Lattice|A rare storm-born colossus is held together by a lattice of glowing mineral rods; static arcs leap across the gaps in its body.\n\nDanger: *****  (hostile, overworld)
 Dune Crown|A colossal desert beetle with a crown of mineral horns sweeps dunes into ridges in search of buried water.\n\nDanger: *****  (hostile, overworld)
 Sky Mantle|An enormous airborne filter-feeder harvests mana from high clouds with sail-like wings. A passing wingbeat generates a destructive crosswind.\n\nDanger: *****  (hostile, overworld)
-Ghoul|An undead body that has recovered enough Tao through feeding to stop decaying. Its claw briefly arrests living movement. It no longer burns in sunlight.\n\nDanger: **...  (hostile, overworld)
+Ghoul|An undead body that has recovered enough Tao through feeding to stop decaying. Its claw saps the strength of living foes without stopping their movement. It no longer burns in sunlight.\n\nDanger: **...  (hostile, overworld)

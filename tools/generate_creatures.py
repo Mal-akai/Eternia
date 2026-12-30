@@ -222,9 +222,9 @@ c('sky_mantle', 'Sky Mantle', 'flyer', 3.8, 2.4, 'hostile', 'overworld', ['minec
 
 # The dead (GOD/Noxys, 26 Dec 2026: undead are a species of their own). It is never spawned: a zombie that feeds becomes one,
 # see docs/EVOLUTIONS.md. tools/generate_ghoul.py draws it. Keep it last, so the others keep their seeds.
-c("ghoul", "Ghoul", "biped", 0.6, 1.95, "hostile", "overworld", [], 2, ["melee", "pounce", "paralyze", "eats_people"],
+c("ghoul", "Ghoul", "biped", 0.6, 1.95, "hostile", "overworld", [], 2, ["melee", "pounce", "eats_people"],
   ["minecraft:rotten_flesh", "minecraft:bone"],
-  "An undead body that has recovered enough Tao through feeding to stop decaying. Its claw briefly arrests living movement. It no longer burns in sunlight.",
+  "An undead body that has recovered enough Tao through feeding to stop decaying. Its claw saps the strength of living foes without stopping their movement. It no longer burns in sunlight.",
   dict(base="#8b8590", accent="#4e4654", belly="#a8a0a4", eye="#f0c860"), spawns=False, art=False)
 
 # Provisional balance by tier (delegated; see issue #1).

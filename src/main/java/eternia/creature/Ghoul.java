@@ -1,6 +1,6 @@
 package eternia.creature;
 
-import eternia.power.Status;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -15,12 +15,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * A zombie that fed (docs/EVOLUTIONS.md). Its claws paralyse as in D&D, but never twice in a row: the victim always
- * gets time to answer.
+ * A zombie that fed (docs/EVOLUTIONS.md). Its grave chill weakens the living, without immobilising them.
  */
 public class Ghoul extends Beast implements Enemy {
     /** PROVISIONAL BALANCE: how long a claw holds, and how long the victim is safe from the next one. */
-    static final int HOLD = 30, SAFE = 200;
+    static final int CHILL = 80, SAFE = 160;
     /** Kept on the victim, so a pack can't hold someone in turns. */
     private static final String SAFE_UNTIL = "eternia_ghoul_safe";
 
@@ -33,15 +32,15 @@ public class Ghoul extends Beast implements Enemy {
 
     @Override void carry(LivingEntity t) {
         super.carry(t);
-        hold(this, t);
+        graveChill(this, t);
     }
 
-    /** A claw that paralyses, a creature's or a player's. */
-    public static void hold(LivingEntity by, LivingEntity t) {
+    /** An undead claw briefly saps living strength. */
+    public static void graveChill(LivingEntity by, LivingEntity t) {
         long now = by.level().getGameTime();
         if (now < t.getPersistentData().getLongOr(SAFE_UNTIL, 0L) || eternia.race.Undeath.is(t)) return;
         t.getPersistentData().putLong(SAFE_UNTIL, now + SAFE);
-        t.addEffect(new MobEffectInstance(Status.PARALYSIS, HOLD, 0), by);
+        t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, CHILL, 1), by);
     }
 
     @Override protected SoundEvent getAmbientSound() { return SoundEvents.HUSK_AMBIENT; }

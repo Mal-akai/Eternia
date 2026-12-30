@@ -23,7 +23,7 @@ Chosen by GOD/Noxys (26 Dec 2026). Undead are "more of a species rather than an 
 
 Never spawned: every ghoul was a zombie that fed, so it keeps a zombie's height and stance: zombie, ghoul and skeleton should read as one body changing (GOD/Noxys). The name is traditional folklore; this is Eternia’s undead progression, with its own model and texture (`tools/generate_ghoul.py`).
 
-- **Claws paralyse** for 1.5 seconds. The victim is then safe from every ghoul's paralysis for 10 seconds, so a pack can't hold anyone in turns. Other undead are immune.
+- **Grave chill:** claws weaken living foes (Weakness II) for four seconds, with eight seconds of immunity to the next chill. Other undead are immune.
 - **It hunts:** players and villagers on sight, animals about once a day, and it pounces.
 - **Sunlight** doesn't burn it.
 - **It still has to eat.** After 3 days without a meal it rots to a skeleton like any zombie.
@@ -52,7 +52,7 @@ Creepers don't join in, and nobody challenges something with more than twice its
 | Ghoul | What they were born as | It has taken 1,000 Tao from its kills (or as much as it can hold, if that is more) and sleeps through a night. Each kill counts for its full worth, 35% of the creature's Tao and less for killing one kind over and over, even while The One's seal holds the soul to 10 Tao |
 
 - **Both:** the undead leave them alone until struck, bosses excepted. No drowning, poison or hunger sickness. Light hurts half as much again, and powers against the undead work on them.
-- **Ghoul:** bare claws deal 3 more damage and paralyse like the creature's. Only meat and fish feed it, and a kill gives 3 food.
+- **Ghoul:** bare claws deal 3 more damage and apply grave chill like the creature's. Only meat and fish feed it, and a kill gives 3 food.
 - **Skeleton:** never hungry and heals slowly, arrows deal a quarter more, 2 hearts fewer, burns in sunlight without a helmet.
 - **What stays:** abilities, skills, points and the Wish. Humankind's double mastery is lost until they are human again.
 - **Only humankind turns.** Half-dragons and half-demons can't be infected.

@@ -2052,7 +2052,6 @@
    "attacks": [
     "melee",
     "pounce",
-    "paralyze",
     "eats_people"
    ],
    "health": 18,

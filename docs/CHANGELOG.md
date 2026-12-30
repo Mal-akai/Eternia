@@ -5,7 +5,7 @@
 - Replace the 44 SRD-derived creatures with entirely new Eternia species, with new registry IDs, models, animations, textures, eggs, notes, depictions, drops and biome placement.
 - Convert the 15 adapted structured spells into original Mana formulae and remove six remaining overlapping legacy spell titles. Replace associated scroll recipes and references.
 - Reconnect monster parts, armour, minikins, bounties, science research, world sites and dungeon themes to the new content. This is intentionally save-breaking at Noxys's request; no legacy aliases.
-- Historical license credit remains while older adapted rules are audited separately.
+- Replace explicit SRD-derived combat/weather rules: regenerating Tao Wards, counterpressure surges, physical storm currents, gradual thermal load, ghoul Grave Chill and Lockjaw spring-shell recoil. Historical license credit is retained.
 
 
 Author: Aristotle. Requested by GOD/Noxys.
