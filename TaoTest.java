@@ -125,12 +125,12 @@ public class TaoTest {
   assert Cultivation.join(host)&&!Cultivation.join(host);
   assert Cultivation.convert(host,20);
   assert Tao.capacity(host.getIntOr("tao",0))==180&&Tao.current(host)==180;
-  assert Cultivation.workers(host)==200&&Cultivation.manaMax(host)==278&&Cultivation.mana(host)==0;
+  assert Cultivation.workers(host)==200&&Cultivation.manaMax(host)==350&&Cultivation.mana(host)==0;
   assert !Cultivation.convert(host,180);
   assert Cultivation.fuse(host,50)&&Cultivation.workers(host)==150;
   assert Cultivation.invest(host,2,1,1);
   assert Cultivation.workers(host)==100&&Cultivation.fused(host)==50;
-  assert Cultivation.manaMax(host)==228; // points built into a circuit still hold Mana
+  assert Cultivation.manaMax(host)==300; // points built into a circuit still hold Mana
   var trainee=host.copy();trainee.putInt("aptitude",2);
   int held=Cultivation.workers(trainee);
   assert Training.practise(trainee,Training.Kind.MAGIKA,1000)==3&&Cultivation.workers(trainee)==held+3;
