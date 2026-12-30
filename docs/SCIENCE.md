@@ -21,7 +21,7 @@ Everything on the tree follows from this table. A moving magnet pushes current t
 - **Ferromagnetic metals** (iron, steel, nickel, cobalt) store Mana and leak it slowly, like a stone that glows after sunlight.
 - **All other metals** store none and carry it, as well as they carry electricity: silver 106% of copper, copper 100%, gold 69%.
 - **Arcana** takes its element from its outlet. People shape it without thinking, machines by calculation, with circles and runes.
-- **Mana is conserved.** It is moved, never made. The land's own Mana is where it comes from and where it goes.
+- **Mana is conserved.** It is moved, never made. The land's own Mana is where it comes from and where it goes. The one exception is a Neutrino Bomb, which breaks pairs of opposite charges into plain energy.
 
 ## Corrections to the notes
 
@@ -304,10 +304,23 @@ Correction 3 at work: magnets with the same pole turned inward cancel in the mid
 
 An Atom Bomb in a jacket of Star Metal, with the same 30 seconds that **anyone can stop by hand**. Splitting atoms gives about 5% of its energy to neutrinos. They fly through whole planets. Here they feel Mana, and the jacket calls it in.
 
-- **Harm goes with the Mana in the land:** 400 in the middle of full land, 150 at half the Mana and 32 blocks, nothing at 64 blocks. Armour is made of molecules too, so it does not help.
-- **No wall helps. Land drained of Mana does.** Under 5% nothing happens at all. Magnets or spells can drain a shelter beforehand.
-- **Within 18 blocks matter itself comes apart** and leaves a clean hole with a glowing edge. Within 5 blocks of anything built, land stays, unless an admin allows it with `/disaster builds true`. Bedrock and water stay.
+**The wave.** Each molecule they tear apart shakes the Mana around it, and that tears the next one. So the break runs outward through the land's own Mana, **5,000 blocks in every direction at 100 blocks a second**, until it is too thin to go on. **Everyone within 5,000 blocks is warned when the clock starts**, with their distance and how long the wave takes to reach them.
+
+- **Harm goes with the Mana in the land:** 400 in the middle, 256 at 1,000 blocks, 100 at 2,500, 16 at 4,000, and half of that where the land has half its Mana. Armour is made of molecules too, so it does not help.
+- **No wall helps. Land drained of Mana does.** Under 5% nothing happens there at all, not even to the grass. Magnets or spells can drain a shelter beforehand: one piece of land is 64 by 64 blocks and holds 160 Mana. Another world is safe as well, and so is the capital.
+- **Within 64 blocks matter itself comes apart** and leaves a clean hole with a glowing edge. Out to 1,200 blocks the top of the land is carried off, up to 6 blocks deep. **Out to 5,000 everything that grows is gone** and the soil is dust. Within 5 blocks of anything built, land stays, unless an admin allows it with `/disaster builds true`. Bedrock and water stay.
 - No blast, no fire, no fallout.
+
+**The Mana void.** All the Mana the wave ran through is gone: it turned into the energy that broke things. Land without any is a hole that Mana runs into, so for as long as you stand in it:
+
+- **Nothing that uses Mana or Tao can be cast**, by players or creatures.
+- **Your Mana and Tao run out of you** in about 10 seconds, and **neither comes back**, by itself, from the land or from the sun. Maximums don't change.
+- Charged iron is empty at once, and Mana given to the land is gone.
+- **Fists, Stamina, guns and machines work as always.** A Mana Battery is sealed, so it keeps its charge.
+
+It stays whole for one Minecraft day, then **closes from its edge, 100 blocks a day**, so the middle is free after 51 days (17 hours of play). The land behind the edge starts at nothing and fills at its usual pace. What grew there does not come back by itself. Admins: `/science void clear` closes every void in the world you are in.
+
+Nothing far away is loaded for any of this: a void is a circle and a time, and land is changed when somebody comes near it.
 
 ### Soul Jar
 
@@ -396,7 +409,7 @@ Test values, chosen for play and not measured in any lab: how much heat a block 
 
 ## For developers
 
-Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards, `Packs` batteries and the drill, `Coilgun`, `Jammer` the Spell Breaker, `Suit` the Exo-Suit, `Worker` golems, `Computer` the Rune Computer, `Atom` the reactor, the bomb and radiation, `Fields` the Pacifying Field and the foundry, `Reader` the Soul Reader, `Lab` the Gene Lab, `Ring` the smasher and fusion, `Pads` the Teleport Pads, `Neutrino` its bomb, `SoulJar`, `Garden` everything of Age 7 (its reader is `Reader.Deep`), `Stars` Age 8's light, engine, field and bomb, `Second` the Second Self, `Starship`, `Xenari`; their world is `data/eternia/dimension/xenar.json`. The Oversaturation Field is in `Fields`. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
+Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards, `Packs` batteries and the drill, `Coilgun`, `Jammer` the Spell Breaker, `Suit` the Exo-Suit, `Worker` golems, `Computer` the Rune Computer, `Atom` the reactor, the bomb and radiation, `Fields` the Pacifying Field and the foundry, `Reader` the Soul Reader, `Lab` the Gene Lab, `Ring` the smasher and fusion, `Pads` the Teleport Pads, `Neutrino` its bomb, `Voids` its wave and the Mana void it leaves, `SoulJar`, `Garden` everything of Age 7 (its reader is `Reader.Deep`), `Stars` Age 8's light, engine, field and bomb, `Second` the Second Self, `Starship`, `Xenari`; their world is `data/eternia/dimension/xenar.json`. The Oversaturation Field is in `Fields`. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
 
 Age 3 sources: resistivity of copper 1.72e-8 ohm metres (textbook); John Freau's rule for spark length is an empirical one from hobby Tesla coils; wood and coal gas cars of the 1940s.
 

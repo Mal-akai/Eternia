@@ -454,7 +454,16 @@ public final class SmokeClient {
             case 203 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "89-playtest-abilities"); }
             case 204 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "90-playtest-pressed"); }
             case 205 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "91-playtest-done"); }
-            case 206 -> LOG.info("Eternia UI step done");
+            // A Neutrino Bomb in real land: before, the wave coming, what it leaves, and the hole in the middle.
+            case 206 -> { if (mc.gui.screen() != null) mc.gui.screen().onClose(); op(mc, "gamemode creative"); op(mc, "time set noon"); op(mc, "weather clear"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::woods)); }
+            case 210 -> log(mc, "92-before");
+            case 211 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> eternia.science.ScienceTest.wave(p, 420)));
+            case 212 -> log(mc, "93-wave");
+            case 218 -> { log(mc, "94-void"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> LOG.info("Eternia smoke: {}", eternia.science.ScienceTest.aftermath(p)))); }
+            case 219 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::brink));
+            case 224 -> { log(mc, "95-hole"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> LOG.info("Eternia smoke: {}", eternia.science.ScienceTest.aftermath(p)))); }
+            case 225 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> eternia.science.ScienceTest.calm(p)));
+            case 226 -> LOG.info("Eternia UI step done");
             default -> {}
         }
     }

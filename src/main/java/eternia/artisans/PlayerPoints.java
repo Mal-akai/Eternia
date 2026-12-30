@@ -129,13 +129,23 @@ public final class PlayerPoints {
         var d = d(p); d.putInt("stamina", Math.min(Cultivation.staminaMax(d), Cultivation.stamina(d) + Math.max(0, n))); dirty(p);
     }
     public static void restoreMana(ServerPlayer p, int n) {
+        if (eternia.science.Voids.over(p)) return;   // whatever gives it, a void takes it at once
         var d = d(p); int now = Cultivation.mana(d), then = Math.min(Cultivation.manaMax(d), now + Math.max(0, n));
         if (then != now) { d.putInt("manaBalance", then); dirty(p); }
+    }
+    /** Mana and Tao run out into land that has none: this share (0 to 1) of what fits goes at once. Nothing is earned by it and no maximum changes. */
+    public static void drain(ServerPlayer p, double share) {
+        var d = d(p); int mana = Cultivation.mana(d), tao = Tao.current(d);
+        if (mana == 0 && tao == 0) return;
+        d.putInt("manaBalance", Math.max(0, mana - Math.max(3, (int) Math.ceil(Cultivation.manaMax(d) * share))));
+        d.putInt("taoLeft", Math.max(0, tao - Math.max(3, (int) Math.ceil(Math.max(tao, Tao.max(d)) * share))));
+        dirty(p);
     }
     /** A newborn starts with full Stamina and Mana. */
     public static void fill(ServerPlayer p) { var d = d(p); d.putInt("stamina", Cultivation.staminaMax(d)); d.putInt("manaBalance", Cultivation.manaMax(d)); dirty(p); }
     /** Refills up to this share (0 to 1) of the soul's Tao, never past its maximum. Returns how much came back. */
     public static int restoreTao(ServerPlayer p, double share) {
+        if (eternia.science.Voids.over(p)) return 0;
         int got = Tao.restore(d(p), (int) Math.ceil(Tao.max(d(p)) * share), false); if (got > 0) dirty(p); return got;
     }
     /** Whether Magika (Mana) is open to this player: canon gates it behind the Monarch route. */

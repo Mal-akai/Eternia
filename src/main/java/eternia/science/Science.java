@@ -175,7 +175,7 @@ public final class Science {
         });
         var game = NeoForge.EVENT_BUS;
         game.addListener(Research::tick);
-        game.addListener((net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p && p.isAlive()) { Minds.warn(p); Suit.tick(p); Second.tick(p); if (p.tickCount % 20 == 0 && !eternia.dev.Mock.is(p)) { Atom.second(p); SoulJar.second(p); Stars.weigh(p); Research.earns(p); } } });
+        game.addListener((net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p && p.isAlive()) { Minds.warn(p); Suit.tick(p); Second.tick(p); if (p.tickCount % 20 == 0 && !eternia.dev.Mock.is(p)) { Voids.second(p); Atom.second(p); SoulJar.second(p); Stars.weigh(p); Research.earns(p); } } });
         game.addListener(Packs::dig);
         game.addListener(Jammer::hurt);
         game.addListener(Fields.Pacifier::hurt);
