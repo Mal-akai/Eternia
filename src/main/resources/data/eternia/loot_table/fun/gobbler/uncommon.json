@@ -21,6 +21,11 @@
     },
     {
      "type": "minecraft:item",
+     "name": "eternia:minikin_raven",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
      "name": "eternia:common_satchel",
      "weight": 5
     },
@@ -80,6 +85,26 @@
         "type": "minecraft:uniform",
         "min": 2,
         "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:name_tag",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:lead",
+     "weight": 3,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
        }
       }
      ]

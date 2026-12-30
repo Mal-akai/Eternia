@@ -40,6 +40,12 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - Added forge-relief parchment, dark walnut, brass, embossed selection cards and socket states to the Glory shop and Systemus's gift/paid reroll pages. Nine-slice rendering preserves corner weight and existing input geometry, economy, offers, rarity descriptions and confirmation. Existing full client smoke includes these pages. No gameplay changes.
 
+# Woodland surprises and Gobbler collection expansion — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Added two one-time new-chunk surprise cache landmarks, five original Minikin sprites and a second collection reward, and more Gobbler prizes. Kept the original set reward, IDs, tier odds and pity. Added launch assertions for both caches including repeated generation after loot removal and both collection rewards. Balance provisional. See docs/INSTANT_FUN.md.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.

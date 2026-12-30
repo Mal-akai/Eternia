@@ -17,6 +17,8 @@ Fun that needs **no knowledge and no trigger**. Asked for by GOD/Noxys on 29 Dec
 
 **Boing shrooms:** four giant mushrooms that throw you from one to the next, with a **chest on the highest** and a **Gobbler at the foot**. About 1 in 110 new chunks is picked, and the patch grows if the spot is open and fairly flat. Only new land gets them. A cap always throws you about 8 blocks up; **sneak to stop**. The landing after a bounce never hurts. The blocks can be picked up and built with.
 
+**Petal caches** and **wish cairns:** two small new-chunk landmarks, each about 1 in 220 chunks (only when the entire 5×5 footprint is clear natural ground). One is surrounded by violet-blue petals and azaleas, the other by stone and lanterns. Each chest holds tokens, supplies and satchels. No entity spawns; the generation check refuses a footprint with any existing feature, so reopening or reloading it cannot refresh its loot.
+
 ## The Gobbler
 
 A prize machine. **One Lucky Token, one prize, never nothing.** Tokens are only found by playing, and cannot be bought with God Coins or anything else.
@@ -32,7 +34,7 @@ A prize machine. **One Lucky Token, one prize, never nothing.** Tokens are only 
 
 **Tokens:** Goldie (2 or 3), presents (1 or 2), a shroom chest (2 or 3), your first win, and 5 monsters in a row (once every 5 minutes).
 
-**Minikins:** 12 little figures. The first full set pays a **Mythic Satchel**, once. Any 3 craft into 2 tokens.
+**Minikins:** 17 little figures, split into two independent series. The original 12 still pay a **Mythic Satchel**, once. Five new woodland figures (Wishing Sprout, Postmaster Raven, Little Ember Stag, Pocket Ohmen and Pocket Hoard) pay an **Epic Satchel** on first completion. Existing completed original sets never pay their reward again. Any 3 craft into 2 tokens. New prizes include firework rockets, glow ink, leads, name tags, experience bottles, shulker shells and nether stars. Tier odds and pity are unchanged.
 
 ## Kill streaks
 
@@ -51,6 +53,6 @@ Shows **one key and one short line at the moment it helps**: block, parry, plung
 
 ## For testing
 
-The playtest menu's World page has buttons for all of it. Operators can also type `/fun call present`, `/fun call first_present`, `/fun call goldie`, `/fun call shrooms`. `-Deternia.funshots=true` plays through all of it on the smoke world for screenshots.
+The playtest menu's World page has buttons for all of it. Operators can also type `/fun call present`, `/fun call first_present`, `/fun call goldie`, `/fun call shrooms`, `/fun call petals`, `/fun call cairn`. `-Deternia.funshots=true` plays through all of it on the smoke world for screenshots.
 
 Models, sprites, loot tables, recipes and names come from `tools/generate_fun.py`.

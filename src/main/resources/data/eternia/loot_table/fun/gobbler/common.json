@@ -26,6 +26,11 @@
     },
     {
      "type": "minecraft:item",
+     "name": "eternia:minikin_sprout",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
      "name": "minecraft:cookie",
      "weight": 3,
      "modifier": [
@@ -110,6 +115,36 @@
         "type": "minecraft:uniform",
         "min": 4,
         "max": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:firework_rocket",
+     "weight": 3,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 6,
+        "max": 12
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:glow_ink_sac",
+     "weight": 2,
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
        }
       }
      ]

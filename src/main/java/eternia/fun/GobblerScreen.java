@@ -16,7 +16,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 /** The Gobbler's screen: a reel that runs past the marker, one big button, the odds, and the Minikins found so far. */
 final class GobblerScreen extends Screen {
-    private static final int W = 270, H = 190, CELL = 30;
+    private static final int W = 270, H = 212, CELL = 30;
     private static final int WOOD = 0xff3a2618, DARK = 0xff20140c, EDGE = 0xff140b06, BRASS = 0xffbb986c, CREAM = 0xfffff4dc, SOFT = 0xffc8b48c;
     static final int[] COLORS = {0xffb0a898, 0xff6fcf6a, 0xff55b8f0, 0xffc77df0, 0xffffb52e};
     private static final String[] NAMES = {"Common", "Uncommon", "Rare", "Epic", "Legendary"};
@@ -88,15 +88,17 @@ final class GobblerScreen extends Screen {
         }
         x = l + 9;
         ItemStack over = ItemStack.EMPTY;
-        g.text(font, "Minikins " + at.kins().stream().filter(k -> !k.isEmpty()).count() + "/" + Fun.MINIKINS.size(), l + 9, t + 154, SOFT, false);
+        g.text(font, "Minikins " + at.kins().stream().filter(Fun.MINIKINS::containsKey).count() + "/" + Fun.MINIKINS.size(), l + 9, t + 154, SOFT, false);
+        int i=0;
         for (var e : Fun.MINIKIN_ITEMS.entrySet()) {
+            int yy=t+166+(i/12)*21; x=l+9+(i%12)*21; i++;
             boolean have = at.kins().contains(e.getKey());
-            g.fill(x, t + 166, x + 20, t + 186, DARK);
-            g.outline(x, t + 166, 20, 20, have ? COLORS[Fun.MINIKINS.get(e.getKey())] : 0xff4a3626);
+            g.fill(x, yy, x + 20, yy + 20, DARK);
+            g.outline(x, yy, 20, 20, have ? COLORS[Fun.MINIKINS.get(e.getKey())] : 0xff4a3626);
             var stack = new ItemStack(e.getValue().get());
-            if (have) { g.item(stack, x + 2, t + 168); if (mx >= x && mx < x + 20 && my >= t + 166 && my < t + 186) over = stack; }
-            else g.centeredText(font, "?", x + 10, t + 172, 0xff6a5040);
-            x += 21;
+            if (have) { g.item(stack, x + 2, yy + 2); if (mx >= x && mx < x + 20 && my >= yy && my < yy + 20) over = stack; }
+            else g.centeredText(font, "?", x + 10, yy + 6, 0xff6a5040);
+
         }
         super.extractRenderState(g, mx, my, dt);
         if (!over.isEmpty()) g.setTooltipForNextFrame(font, over, mx, my);

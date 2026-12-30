@@ -231,6 +231,13 @@ MINIKINS = {
     "halo": ("Halo", 3, "gold", dict(y="sun", s="rose", w="white", e=E, h="gold"), ["...yyyyy", "...y....", "...hhhhh", "..hhhhhh", "..hssshs", "w.hsesss", "wwhsesss", "wwwsssss", ".wwwwwww", "..wwwwwy", "...wwwww"]),
     "one": ("The Tiny One", 4, "violet", dict(n="dark", s=(255, 255, 255), v="violet", b="blue", e=(255, 244, 190)), ["......vv", "....vvnn", "...vnnsn", "...vnnnn", "..vneenn", "..vnnnnn", "...vnnnn", "..vvnsnn", ".vsnnnnb", ".vvnnbbs", "..vvnnnn"]),
 }
+MINIKINS.update({
+    "sprout": ("Wishing Sprout", 0, "green", dict(g="green", b="bark", y="sun", r="rose", e=E), ["....g...", "...gg...", "...ggg..", ".ggggggg", "..ggyg..", "...ggg..", "....b...", "...bebb.", "...bbbb.", "..bbbbbb", "..bbbbbb"]),
+    "raven": ("Postmaster Raven", 1, "iron", dict(k="black", b="blue", y="sun", e=E, w="ivory"), ["....kk..", "...kkkkk", "...kebkk", "...kkkkk", ".kkkkkyy", ".kkkbkkk", "..kkkwww", "..kkkwww", "...kkkww", "...kkkkk", "....y..y"]),
+    "stag": ("Little Ember Stag", 2, "green", dict(k="black", y="sun", b="bark", g="green", e=E, r="red"), ["..y..b..", "..yb.b..", "...byb..", "....bk..", "..kkkkyk", "..kekkkk", "..kykkkk", "...kkgkk", "..kkkkkk", "..kgk.kk", "..kk..kk"]),
+    "ohmen": ("Pocket Ohmen", 3, "blue", dict(k="black", i="iron", b="blue", e=E, y="sun"), ["..b..b..", "..bb.b..", "...bib..", "...iiikk", "..kkkkkk", "..kebkkk", ".bkkkbbb", "..kkbbkk", "..kkkkkk", "..kk..kk", "..kk..kk"]),
+    "aurelith": ("Pocket Hoard", 4, "gold", dict(k="black", g="gold", v="violet", e=E, y="sun"), ["....g...", "..g.gg..", "..ggvg..", "g.kgvggk", "ggkkkkkk", ".gkekkkk", "..gkkgvk", "..kggvgg", ".kkgkkgg", "..kkk.kk", "..gg..gg"]),
+})
 TIER = ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"]
 
 def token():
@@ -272,12 +279,14 @@ def loot():
     table("fun/present", pool(entry("eternia:lucky_token", 1, 1, 2)), pool(*treats), pool(*toys, rolls=(1, 2)), pool(*riches), pool(entry("eternia:common_satchel"), chance=.5))
     table("fun/first_present", pool(entry("eternia:gobbler")), pool(entry("eternia:lucky_token", 1, 3, 4)), pool(entry("eternia:party_popper", 1, 4, 5)), pool(entry("cookie", 1, 8, 12)), pool(entry("golden_apple")))
     table("fun/boing", pool(entry("eternia:lucky_token", 1, 2, 3)), pool(*treats), pool(*toys), pool(*riches, rolls=2))
+    table("fun/petals", pool(entry("eternia:lucky_token",1,2,3)), pool(entry("eternia:common_satchel",3),entry("eternia:uncommon_satchel",1)), pool(*treats), pool(*toys))
+    table("fun/cairn", pool(entry("eternia:lucky_token",1,2,4)), pool(entry("eternia:uncommon_satchel",2),entry("eternia:common_satchel",4)), pool(*riches, rolls=2), pool(*toys))
     kins = lambda t: [entry(f"eternia:minikin_{k}", 3) for k, v in MINIKINS.items() if v[1] == t]
-    table("fun/gobbler/common", pool(*kins(0), entry("cookie", 3, 6, 12), entry("eternia:party_popper", 4, 3, 5), entry("iron_ingot", 4, 4, 8), entry("arrow", 3, 16, 32), entry("cooked_beef", 3, 4, 8), entry("wind_charge", 3, 4, 8)))
-    table("fun/gobbler/uncommon", pool(*kins(1), entry("eternia:common_satchel", 5), entry("gold_ingot", 4, 4, 8), entry("golden_carrot", 3, 6, 12), entry("ender_pearl", 3, 2, 5), entry("eternia:lucky_token", 4, 2, 2)))
-    table("fun/gobbler/rare", pool(*kins(2), entry("eternia:uncommon_satchel", 6), entry("diamond", 4, 1, 3), entry("golden_apple", 3, 2, 3), entry("eternia:lucky_token", 3, 4, 4)))
-    table("fun/gobbler/epic", pool(*kins(3), entry("eternia:rare_satchel", 6), entry("diamond", 4, 4, 7), entry("totem_of_undying", 2)))
-    table("fun/gobbler/legendary", pool(entry("eternia:minikin_one", 4), entry("eternia:epic_satchel", 6), entry("enchanted_golden_apple", 2, 2, 2), entry("netherite_ingot", 2)))
+    table("fun/gobbler/common", pool(*kins(0), entry("cookie", 3, 6, 12), entry("eternia:party_popper", 4, 3, 5), entry("iron_ingot", 4, 4, 8), entry("arrow", 3, 16, 32), entry("cooked_beef", 3, 4, 8), entry("wind_charge", 3, 4, 8), entry("firework_rocket", 3, 6, 12), entry("glow_ink_sac", 2, 2, 4)))
+    table("fun/gobbler/uncommon", pool(*kins(1), entry("eternia:common_satchel", 5), entry("gold_ingot", 4, 4, 8), entry("golden_carrot", 3, 6, 12), entry("ender_pearl", 3, 2, 5), entry("eternia:lucky_token", 4, 2, 2), entry("name_tag", 2), entry("lead", 3, 2, 4)))
+    table("fun/gobbler/rare", pool(*kins(2), entry("eternia:uncommon_satchel", 6), entry("diamond", 4, 1, 3), entry("golden_apple", 3, 2, 3), entry("eternia:lucky_token", 3, 4, 4), entry("experience_bottle", 3, 8, 16)))
+    table("fun/gobbler/epic", pool(*kins(3), entry("eternia:rare_satchel", 6), entry("diamond", 4, 4, 7), entry("totem_of_undying", 2), entry("shulker_shell", 2, 2, 2)))
+    table("fun/gobbler/legendary", pool(*kins(4), entry("eternia:epic_satchel", 6), entry("enchanted_golden_apple", 2, 2, 2), entry("netherite_ingot", 2), entry("nether_star", 1)))
     for b in BLOCKS: write(D / f"loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "condition": {"type": "minecraft:survives_explosion"}, "entries": [{"type": "minecraft:item", "name": f"eternia:{b}"}]}]})
 
 CAPS = {"red": "Red", "blue": "Blue", "sun": "Golden", "violet": "Violet"}

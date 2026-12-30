@@ -95,13 +95,20 @@ public final class Fun {
     /** The Minikins, commonest first, with the Gobbler tier each comes from. */
     static final Map<String, Integer> MINIKINS = new LinkedHashMap<>();
     static final Map<String, DeferredItem<Item>> MINIKIN_ITEMS = new LinkedHashMap<>();
+    static final java.util.Set<String> ORIGINAL_KINS = new java.util.LinkedHashSet<>();
+    static final java.util.Set<String> WOODLAND_KINS = new java.util.LinkedHashSet<>();
     static {
         String[][] tiers = {{"goldie", "bitey", "bones", "shroom"}, {"owlbear", "slime", "bee"}, {"vampire", "dragon"}, {"baron", "halo"}, {"one"}};
-        for (int t = 0; t < tiers.length; t++) for (String k : tiers[t]) {
-            Rarity r = t >= 3 ? Rarity.EPIC : t == 2 ? Rarity.RARE : t == 1 ? Rarity.UNCOMMON : Rarity.COMMON;
-            MINIKINS.put(k, t);
-            MINIKIN_ITEMS.put(k, ITEMS.registerItem("minikin_" + k, p -> new Noted(p, "**Minikin.** Collect all **12** for a **Mythic Satchel**. Craft any **3** into **2 Lucky Tokens**."), () -> new Item.Properties().rarity(r)));
-        }
+        for (int t=0;t<tiers.length;t++) for(String k:tiers[t]) kin(k,t,false);
+        String[] woodland={"sprout","raven","stag","ohmen","aurelith"};
+        for (int t=0;t<woodland.length;t++) kin(woodland[t],t,true);
+    }
+    private static void kin(String k,int t,boolean woodland) {
+        Rarity r=t>=3?Rarity.EPIC:t==2?Rarity.RARE:t==1?Rarity.UNCOMMON:Rarity.COMMON;
+        MINIKINS.put(k,t);
+        (woodland?WOODLAND_KINS:ORIGINAL_KINS).add(k);
+        String set=woodland?"Woodland series: collect all **5** for an **Epic Satchel**.":"Original series: collect all **12** for a **Mythic Satchel**.";
+        MINIKIN_ITEMS.put(k,ITEMS.registerItem("minikin_"+k,p->new Noted(p,"**Minikin.** "+set+" Craft any **3** into **2 Lucky Tokens**."),()->new Item.Properties().rarity(r)));
     }
 
     public static void register(IEventBus bus) {
@@ -118,15 +125,18 @@ public final class Fun {
             r.playToServer(Gobbler.Pull.TYPE, Gobbler.Pull.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) Gobbler.pull(p); });
         });
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) { BoingShroom.tick(p); if (p.tickCount % 20 == 0) second(p); } });
-        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> { Gobbler.tick(e.getServer()); BoingPatch.tick(e.getServer().overworld()); });
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> { Gobbler.tick(e.getServer()); BoingPatch.tick(e.getServer().overworld()); SurprisePatch.tick(e.getServer().overworld()); });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) Gobbler.deliver(p); });
         NeoForge.EVENT_BUS.addListener(BoingPatch::newChunk);
+        NeoForge.EVENT_BUS.addListener(SurprisePatch::newChunk);
         NeoForge.EVENT_BUS.addListener(BoingShroom::land);
         NeoForge.EVENT_BUS.addListener(Fun::commands);
         eternia.playtest.TestMenu.add("World", "Balloon present", "Floats down in front of you.", "fun call present", eternia.playtest.TestMenu.CLOSE);
         eternia.playtest.TestMenu.add("World", "First present", "The one with a Gobbler in it.", "fun call first_present", eternia.playtest.TestMenu.CLOSE);
         eternia.playtest.TestMenu.add("World", "Goldie", "The golden pig. Hit her 8 times.", "fun call goldie", eternia.playtest.TestMenu.CLOSE);
         eternia.playtest.TestMenu.add("World", "Boing shrooms", "A patch 10 blocks ahead.", "fun call shrooms", eternia.playtest.TestMenu.CLOSE);
+        eternia.playtest.TestMenu.add("World","Petal cache","A small flower-ring treasure cache.","fun call petals",eternia.playtest.TestMenu.CLOSE);
+        eternia.playtest.TestMenu.add("World","Wish cairn","A little lantern cairn with a chest.","fun call cairn",eternia.playtest.TestMenu.CLOSE);
         eternia.playtest.TestMenu.add("Me", "Start the coach over", "All key tips show again.", "fun tips on", eternia.playtest.TestMenu.CLOSE);
         Streak.register();
         Coach.register();
@@ -233,6 +243,10 @@ public final class Fun {
         admin.then(Commands.literal("shrooms").executes(c -> {
             var p = c.getSource().getPlayerOrException();
             return BoingPatch.build((ServerLevel) p.level(), p.blockPosition().relative(p.getDirection(), 10), p.getRandom().nextLong()) ? 1 : 0;
+        }));
+        for (var kind : SurprisePatch.Kind.values()) admin.then(Commands.literal(kind.loot).executes(c -> {
+            var p=c.getSource().getPlayerOrException(); var pos=ground(p,8,14);
+            return pos!=null && SurprisePatch.build((ServerLevel)p.level(),pos,kind,p.getRandom().nextLong())?1:0;
         }));
         root.then(admin);
         e.getDispatcher().register(root);
