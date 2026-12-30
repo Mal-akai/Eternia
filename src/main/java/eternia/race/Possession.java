@@ -61,6 +61,8 @@ public final class Possession {
         bus.addListener((EntityJoinLevelEvent e) -> { if (e.loadedFromDisk() && e.getEntity() instanceof Mob m && m.getPersistentData().getBooleanOr(MARK, false)) free(m); });
     }
 
+    /** Whether a demon is inside this body. */
+    public static boolean within(LivingEntity body) { return rider(body) != null; }
     /** Inside anyone at all. */
     public static boolean busy(ServerPlayer p) { return HOSTS.containsKey(p); }
     /** The creature this demon wears as a body, or null. */

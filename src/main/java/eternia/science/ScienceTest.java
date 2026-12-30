@@ -120,8 +120,8 @@ public final class ScienceTest {
             check(Research.knows(p, "m1"), "learned after its time");
             Research.ask(p, new ScienceSync.Ask("m1", 0));
             check(p.getInventory().countItem(Science.PARTS.get()) == 2 && p.getInventory().countItem(Items.IRON_INGOT) == 3 && p.getInventory().countItem(Items.COPPER_INGOT) == 1, "building pays its cost");
-            check(Research.grant(p, "all") == 23 && Research.knows(p, "p2"), "granting everything");
-            check(Research.clear(p, "m1") == 1 && !Research.knows(p, "m1") && Research.clear(p, "all") == 23, "clearing");
+            check(Research.grant(p, "all") == 35 && Research.knows(p, "p2"), "granting everything");
+            check(Research.clear(p, "m1") == 1 && !Research.knows(p, "m1") && Research.clear(p, "all") == 35, "clearing");
             // A spell from the east is caught by a ward on that side only, and a full ward lets the rest through.
             p.teleportTo(9.5, 290, 9.5);
             var ward = new BlockPos(11, 290, 9);
@@ -134,6 +134,8 @@ public final class ScienceTest {
             arms(l, a, p);
             current(l, a, p);
             thinking(l, a, p);
+            atoms(l, a, p);
+            particles(l, a, p);
             ManaField.of(l).step(l, l.getGameTime());
         } finally {
             Mock.leave(p);
@@ -762,6 +764,318 @@ public final class ScienceTest {
         p.getInventory().setItem(2, new ItemStack(Science.BREAKER.get()));
         p.getInventory().setItem(3, new ItemStack(Science.DRILL.get()));
     }
+    /** The reactor's heat, fallout, the bomb's reach, the foundry, the field, the Soul Reader and the Gene Lab. */
+    private static void atoms(ServerLevel l, BlockPos a, net.minecraft.server.level.ServerPlayer p) {
+        for (int x = -2; x < 12; x++) for (int z = -2; z < 6; z++) for (int y = 0; y < 6; y++) put(l, a.offset(x, y, z), Blocks.AIR);
+        // Enough water: it settles near 340 °C and gives a third of its heat.
+        var r = new Atom.Core(); r.fuel = Atom.ROD;
+        double made = 0;
+        for (int i = 0; i < 1200; i++) made = Atom.burn(r, 8, 10, 1);
+        check(r.temp > 280 && r.temp < 420 && made > 100e3 && made < 142e3, "a cooled reactor: " + r.temp + " degrees, " + made + " watts");
+        // Rods in: the splitting stops at once, but what it left behind goes on giving heat.
+        Atom.burn(r, 8, 10, 0);
+        check(r.power == 0 && r.decay > 15e3, "decay heat: " + r.decay);
+        for (int i = 0; i < 300; i++) Atom.burn(r, 8, 10, 0);
+        check(r.temp < 200, "water carries the decay heat away: " + r.temp);
+        // No water: it melts, and pulling the rods in too late does not save it.
+        r = new Atom.Core(); r.fuel = Atom.ROD;
+        int secs = 0;
+        while (r.temp < Atom.MELTS && secs < 600) { Atom.burn(r, 8, 0, 1); secs++; }
+        check(secs > 40 && secs < 400, "a dry reactor melts after " + secs + " seconds");
+        r = new Atom.Core(); r.fuel = Atom.ROD;
+        for (int i = 0; i < 1200; i++) Atom.burn(r, 4, 5, 1);
+        check(r.temp < 420 && r.power > 150e3, "half the graphite is half the fire: " + r.temp + ", " + r.power);
+        r = new Atom.Core(); r.fuel = 5;
+        for (int i = 0; i < 200; i++) Atom.burn(r, 8, 10, 1);
+        check(r.fuel == 0 && r.power < 1, "without fuel it goes out");
+        // The real block: rods held out by redstone, fuel from above, a cable at the side.
+        var w = new Works(); var at = new Atom();
+        put(l, a.above(), Science.REACTOR.get()); put(l, a, Blocks.BARREL); put(l, a.above(2), Blocks.DROPPER);
+        ((net.minecraft.world.Container) l.getBlockEntity(a.above(2))).setItem(0, new ItemStack(Science.ROD_ITEM.get(), 2));
+        for (int x = -1; x < 2; x++) for (int z = -1; z < 2; z++) if (x != 0 && z != 0) for (int y = 0; y < 3; y++) put(l, a.offset(x, y, z), y == 2 ? Blocks.GLASS : Science.GRAPHITE.get());
+        for (int x = -1; x < 2; x++) for (int z = -1; z < 2; z++) if (x != 0 ^ z != 0) for (int y = 0; y < 3; y += 2) put(l, a.offset(x, y, z), Blocks.WATER);
+        put(l, a.above().south(), Blocks.WATER); put(l, a.above().north(), Blocks.WATER);
+        put(l, a.above().east(), Science.CABLE.get()); put(l, a.above().east(2), Science.FOUNDRY.get());
+        Atom.Reactor.run(l, a.above(), at, w);
+        check(at.core(a.above()).fuel > 0 && at.core(a.above()).power == 0, "no signal, no fire");
+        put(l, a.above().west(), Blocks.REDSTONE_BLOCK);
+        for (int i = 0; i < 300; i++) { w.charge(a.above().east(2), 0); Atom.Reactor.run(l, a.above(), at, w); }
+        var core = at.core(a.above());
+        check(core.temp > 250 && core.temp < 700 && near(w.stored(a.above().east(2)), 16000, 1), "it runs a machine: " + core.temp + " degrees, " + w.stored(a.above().east(2)));
+        // Its shine: full through a gap, nearly none behind a wall, and none without one.
+        for (var q : BlockPos.betweenClosed(a.offset(-1, 0, -1), a.offset(1, 2, 1))) put(l, q, Blocks.AIR);
+        put(l, a, Blocks.AIR);
+
+        // Fallout: seven times the wait, a tenth of the danger. A closed room keeps out all but a hundredth.
+        check(near(Atom.fades(7) / Atom.fades(1), .1, .01) && near(Atom.fades(49), .01, .001), "seven and ten: " + Atom.fades(7));
+        at = new Atom();
+        long now = l.getGameTime();
+        var up8 = a.above(12);
+        at.fallout(up8, 40, 10, now - 1200);
+        var here = net.minecraft.world.phys.Vec3.atBottomCenterOf(up8);
+        check(near(at.rate(l, here), 10, .1), "in the open: " + at.rate(l, here));
+        for (var d : Direction.values()) if (d != Direction.DOWN) put(l, up8.above().relative(d), Blocks.STONE);
+        check(near(at.rate(l, here), .1, .002), "in a shelter: " + at.rate(l, here));
+        for (var d : Direction.values()) if (d != Direction.DOWN) put(l, up8.above().relative(d), Blocks.AIR);
+        check(at.rate(l, here.add(41, 0, 0)) == 0, "outside it");
+        check(Atom.flash(30) > 55 && Atom.flash(100) < 7 && Atom.push(30) > 39 && Atom.push(100) > 2 && Atom.push(100) < 5 && Atom.push(200) == 0, "the bomb by distance");
+        p.setHealth(p.getMaxHealth());
+        Atom.dose(p, 4.5);
+        Atom.sicken(p, Atom.dose(p));
+        check(p.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS), "a sick body is weak");
+        // The bomb can be stopped.
+        put(l, a, Science.BOMB.get());
+        Atom.Bomb.arm(l, a, l.getBlockState(a));
+        check(l.getBlockState(a).getValue(Atom.Bomb.FUSE) == 30, "armed");
+        Atom.Bomb.use(p, a, l.getBlockState(a));
+        check(l.getBlockState(a).getValue(Atom.Bomb.FUSE) == 0, "anyone can stop it");
+        put(l, a, Blocks.AIR);
+
+        // It goes off: burnt and thrown in the open, spared the flash behind a wall, and the iron is empty.
+        l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(a), 2);
+        var gone = new java.util.ArrayList<net.minecraft.world.entity.Mob>();
+        for (int i = 0; i < 2; i++) {
+            var m = net.minecraft.world.entity.EntityTypes.IRON_GOLEM.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            m.setNoAi(true); m.setPos(a.getX() + (i == 0 ? 20 : -20) + .5, a.getY(), a.getZ() + .5);
+            m.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000); m.setHealth(1000);
+            l.addFreshEntity(m); gone.add(m);
+        }
+        for (int y = 0; y < 5; y++) for (int z = -2; z < 3; z++) put(l, a.offset(-17, y, z), Blocks.STONE);
+        put(l, a.east(6), Blocks.IRON_BLOCK); ManaField.of(l).set(a.east(6), 18, now);
+        boolean play = p.gameMode.isSurvival();
+        p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        Atom.blow(l, a);
+        double flash = 1000 - gone.get(0).getHealth(), shade = 1000 - gone.get(1).getHealth();
+        while (!Atom.BLASTS.get(l).isEmpty()) Atom.blasts(l);
+        double open = 1000 - gone.get(0).getHealth(), wall = 1000 - gone.get(1).getHealth();
+        check(flash > 60 && shade == 0 && open > flash + 40 && wall > 20 && wall < open / 2, "the bomb: " + flash + " and " + shade + " by the flash, " + open + " and " + wall + " in all");
+        check(ManaField.held(l, a.east(6)) == 0 && Atom.of(l).open(l, here) > 5, "the iron is empty and the land shines");
+        if (play) p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        gone.forEach(net.minecraft.world.entity.Entity::discard);
+        for (int y = 0; y < 5; y++) for (int z = -2; z < 3; z++) put(l, a.offset(-17, y, z), Blocks.AIR);
+        put(l, a.east(6), Blocks.AIR);
+        Atom.of(l).clear();
+
+        // The foundry: one Stardust, one Mythril and 8 Mana.
+        w = new Works(); var f = new ManaField();
+        put(l, a, Blocks.BARREL); put(l, a.above(), Science.FOUNDRY.get()); put(l, a.above(2), Blocks.DROPPER); put(l, a.above().east(), Blocks.IRON_BLOCK);
+        var top = (net.minecraft.world.Container) l.getBlockEntity(a.above(2));
+        top.setItem(0, new ItemStack(eternia.forging.Forging.STARDUST.get(), 2)); top.setItem(1, new ItemStack(eternia.forging.Forging.MAGISTEEL.get(), 2));
+        f.set(a.above().east(), 12, now);
+        for (int i = 0; i < 101; i++) { w.charge(a.above(), 8000); Fields.Foundry.run(l, a.above(), w, f); }
+        check(((net.minecraft.world.Container) l.getBlockEntity(a)).countItem(eternia.forging.Forging.ORICHALCUM.get()) == 1 && near(f.get(a.above().east()), 4, 1e-6) && top.countItem(eternia.forging.Forging.STARDUST.get()) == 1, "one Star Metal, and it waits for more Mana");
+        for (int y = 0; y < 3; y++) put(l, a.above(y), Blocks.AIR);
+        put(l, a.above().east(), Blocks.AIR);
+        put(l, a, Science.STAR.get());
+        check(near(Metals.capacity(l.getBlockState(a)), 90, 1e-9) && near(ManaField.pull(l, a), .6, 1e-9), "Star Metal draws Mana in by itself");
+        put(l, a, Blocks.AIR);
+
+        // The field: cold first, then blows and magic are halved, and shots are not.
+        w = new Works();
+        check(!Fields.Pacifier.run(l, a, w), "no field without power");
+        boolean up = false;
+        int cool = 0;
+        while (!up && cool < 60) { w.charge(a, 8000); up = Fields.Pacifier.run(l, a, w); cool++; }
+        check(up && cool >= 30 && cool <= 32 && Fields.Pacifier.in(p), "superconducting after " + cool);
+        var src = l.damageSources();
+        check(Fields.Pacifier.living(src.playerAttack(p)) && Fields.Pacifier.living(src.indirectMagic(p, p)) && !Fields.Pacifier.living(src.thrown(p, p)), "muscle and magic, not machines");
+        var hit = new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(p, new net.neoforged.neoforge.common.damagesource.DamageContainer(src.playerAttack(p), 10));
+        Fields.Pacifier.hurt(hit);
+        check(near(hit.getAmount(), 5, 1e-6), "half: " + hit.getAmount());
+
+        // The Soul Reader writes a book, and keeps the Word to itself.
+        w = new Works();
+        put(l, a, Blocks.IRON_BLOCK); f.set(a, 12, now);
+        l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(a), 1);
+        p.teleportTo(a.getX() + .5, a.getY(), a.getZ() + 2.5);
+        put(l, a.south().below(), Blocks.STONE); put(l, a.south(2).below(), Blocks.STONE);
+        ItemStack record = null;
+        for (int i = 0; i < 12 && record == null; i++) { w.charge(a.south(), 4000); record = Reader.run(l, a.south(), Direction.SOUTH, w, f); }
+        check(record != null && near(f.get(a), 2, 1e-6), "a soul was read: " + Reader.seat(l, a.south(), Direction.SOUTH));
+        String word = eternia.artisans.PlayerWord.held(p);
+        var lines = Reader.read(l, p);
+        check(lines.size() >= 10 && lines.stream().noneMatch(x -> !word.isEmpty() && x.is().contains(word)) && lines.getLast().is().startsWith("\u2592"), "the Word stays blank: " + lines);
+        w.charge(a.south(), 4000);
+        check(Reader.run(l, a.south(), Direction.SOUTH, w, f) == null, "nobody is read twice without stepping off");
+        l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(a).inflate(4)).forEach(net.minecraft.world.entity.Entity::discard);
+        put(l, a, Blocks.AIR); put(l, a.south().below(), Blocks.AIR); put(l, a.south(2).below(), Blocks.AIR);
+
+        // The Gene Lab: a cat's gene, one at a time, and healthy blood that cures.
+        for (var g : Lab.GENES.entrySet()) check(p.getAttribute(g.getValue().what()) != null && net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse(g.getKey())), "gene " + g.getKey());
+        w = Works.of(l);
+        p.setHealth(p.getMaxHealth());
+        var syringe = new ItemStack(Science.SYRINGE.get());
+        var cat = net.minecraft.world.entity.EntityTypes.CAT.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        Lab.Syringe.draw(p, syringe, cat);
+        check(Lab.held(syringe).equals("minecraft:cat") && Lab.load(p, syringe, a).startsWith("{+") && Lab.held(syringe).isEmpty(), "a sample goes in");
+        ItemStack serum = null;
+        put(l, a, Science.LAB.get());
+        for (int i = 0; i < 61 && serum == null; i++) { w.charge(a, 4000); serum = Lab.run(l, a, w); }
+        check(serum != null && Lab.held(serum).equals("minecraft:cat"), "a serum grows");
+        Lab.take(p, "minecraft:cat"); Lab.take(p, "minecraft:horse");
+        check(!p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.FALL_DAMAGE_MULTIPLIER).hasModifier(Lab.GENE) && p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).hasModifier(Lab.GENE), "one borrowed gene at a time");
+        int mana = PlayerPoints.manaMax(p);
+        for (int i = 0; i < 4; i++) Lab.take(p, Lab.MAGIKA);
+        check(PlayerPoints.manaMax(p) == mana + 120, "three doses of magikas: " + mana + " to " + PlayerPoints.manaMax(p));
+        String race = eternia.race.Physiology.race(p);
+        eternia.race.Birth.set(p, "human");
+        Lab.take(p, Lab.ELF);
+        check(eternia.race.Physiology.race(p).equals("elf"), "an elf now");
+        eternia.race.Undeath.become(p, eternia.race.Undeath.GHOUL);
+        Atom.dose(p, 5);
+        Lab.take(p, Lab.SELF);
+        check(eternia.race.Physiology.race(p).equals("elf") && Atom.dose(p) == 0 && !p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).hasModifier(Lab.GENE), "cured: " + eternia.race.Physiology.race(p));
+        PlayerPoints.journal(p).remove("labMana");
+        eternia.race.Birth.set(p, race.isEmpty() ? "human" : race);
+        l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(a).inflate(4)).forEach(net.minecraft.world.entity.Entity::discard);
+        l.removeBlock(a, false);
+    }
+
+    /** For a look at a real blast: an armed bomb with two seconds left. */
+    public static void bomb(net.minecraft.server.level.ServerPlayer p, int far) {
+        var l = p.level();
+        var at = l.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.blockPosition().north(far));
+        l.setBlock(at, Science.BOMB.get().defaultBlockState().setValue(Atom.Bomb.FUSE, 2), 3);
+        l.scheduleTick(at, Science.BOMB.get(), 20);
+    }
+
+    /** The ring, fusion, the Oversaturation Field, the pads, the Neutrino Bomb and the Soul Jar. */
+    private static void particles(ServerLevel l, BlockPos a, net.minecraft.server.level.ServerPlayer p) {
+        long now = l.getGameTime();
+        for (int x = -2; x < 12; x++) for (int z = -2; z < 6; z++) for (int y = 0; y < 6; y++) put(l, a.offset(x, y, z), Blocks.AIR);
+        // The ring: 6 by 6 has 20 blocks round it. Open or forked, it does not count.
+        for (int i = 0; i < 6; i++) for (var q : new BlockPos[]{a.offset(i, 1, -1), a.offset(i, 1, 4), a.offset(0, 1, i - 1), a.offset(5, 1, i - 1)}) put(l, q, Science.PIPE.get());
+        var hub = a.offset(2, 1, -1);
+        put(l, hub, Science.SMASHER.get());
+        check(Ring.Smasher.ring(l, hub) == 20 && near(Ring.Smasher.energy(20), 7.64, .01), "a ring of " + Ring.Smasher.ring(l, hub) + " gives " + Ring.Smasher.energy(20));
+        put(l, a.offset(3, 1, 0), Science.PIPE.get());
+        check(Ring.Smasher.ring(l, hub) == 0, "a fork");
+        put(l, a.offset(3, 1, 0), Blocks.AIR); put(l, a.offset(5, 1, 2), Blocks.AIR);
+        check(Ring.Smasher.ring(l, hub) == 0, "a gap");
+        put(l, a.offset(5, 1, 2), Science.PIPE.get());
+        check(Ring.Smasher.pieces(Ring.Smasher.energy(12)) == 0 && Ring.Smasher.pieces(Ring.Smasher.energy(20)) == 1 && Ring.Smasher.pieces(Ring.Smasher.energy(48)) == 3 && Ring.Smasher.pieces(60) == 4, "bigger rings, more pieces");
+        for (String m : Ring.MOTES) check(Ring.mote(m) != Items.AIR, "mote " + m);
+        put(l, hub.below(), Blocks.BARREL); put(l, hub.above(), Blocks.DROPPER);
+        var in = (net.minecraft.world.Container) l.getBlockEntity(hub.above());
+        in.setItem(0, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Identifier.parse("eternia_artisans:rare_mana_crystal_dust")), 2));
+        in.setItem(1, new ItemStack(Ring.mote("ice")));
+        var w = new Works();
+        for (int i = 0; i < 40; i++) { w.charge(hub, Ring.Smasher.WATTS); Ring.Smasher.run(l, hub, w); }
+        check(((net.minecraft.world.Container) l.getBlockEntity(hub.below())).countItem(Ring.mote("ice")) == 1 && in.getItem(0).getCount() == 1, "dust became an ice mote");
+        for (var q : BlockPos.betweenClosed(a.offset(0, 0, -1), a.offset(5, 2, 4))) l.removeBlock(q, false);
+        l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(a).inflate(8)).forEach(net.minecraft.world.entity.Entity::discard);
+
+        // Fusion: lit by 100 kW, then it carries itself. Without its field, or with too weak a one, it is out.
+        var r = new Atom.Core(); r.temp = 0; r.fuel = Ring.Fusion.CELL;
+        int secs = 0;
+        while (r.temp < Ring.Fusion.LIT * 1.2 && secs < 600) { Ring.Fusion.burn(r, 64, 100e3); secs++; }
+        check(secs > 15 && secs < 200, "lit after " + secs + " seconds, at " + r.temp);
+        double made = 0;
+        for (int i = 0; i < 600; i++) made = Ring.Fusion.burn(r, 64, 0);
+        check(r.temp > 150 && r.temp < 220 && made > 400e3 && made < 500e3, "it burns by itself: " + r.temp + " million degrees, " + made + " watts");
+        Ring.Fusion.burn(r, 0, 0);
+        check(r.temp == 0 && Ring.Fusion.burn(r, 64, 0) == 0, "the field fails and it is out");
+        for (int i = 0; i < 600; i++) Ring.Fusion.burn(r, 32, 100e3);
+        check(r.temp < 40, "half the field never lights it: " + r.temp);
+
+        // The Oversaturation Field: power and Mana, then nobody shapes any.
+        w = new Works(); var f = new ManaField();
+        put(l, a, Science.SATURATOR.get()); put(l, a.above(), Blocks.IRON_BLOCK);
+        p.teleportTo(a.getX() + 2.5, a.getY(), a.getZ() + .5);
+        w.charge(a, 6000);
+        check(!Fields.Saturator.run(l, a, w, f) && !Jammer.bursts(p), "no Mana, no field");
+        f.set(a.above(), 1, now);
+        check(Fields.Saturator.run(l, a, w, f) && near(f.get(a.above()), .8, 1e-6) && Jammer.bursts(p) && Jammer.jams(p), "one pulse stops all casting");
+        put(l, a, Blocks.AIR); put(l, a.above(), Blocks.AIR);
+
+        // The pads: linked, charged, and through after three seconds. Whoever arrives has to step off first.
+        w = new Works();
+        var far = a.offset(8, 0, 0);
+        put(l, a, Science.PAD.get()); put(l, far, Science.PAD.get());
+        Pads.link(p, a, w);
+        check(Pads.link(p, far, w).startsWith("{+Linked") && far.equals(Pads.other(w, a)) && a.equals(Pads.other(w, far)), "linked both ways");
+        check(near(Pads.cost(1000), 120e3, 1), "a thousand blocks: " + Pads.cost(1000));
+        var cow = net.minecraft.world.entity.EntityTypes.COW.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        cow.setNoAi(true); cow.setPos(a.getX() + .5, a.getY() + .4, a.getZ() + .5);
+        l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(a), 2);
+        p.teleportTo(a.getX() + .5, a.getY() + 3, a.getZ() + 4.5);
+        l.addFreshEntity(cow);
+        int went = 0;
+        for (int i = 0; i < 8 && went == 0; i++) { w.charge(a, Pads.WATTS); went = Pads.run(l, a, w); }
+        check(went == 1 && cow.distanceToSqr(far.getX() + .5, far.getY() + .4, far.getZ() + .5) < .1, "the cow went through: " + went + " " + cow.position());
+        for (int i = 0; i < 8; i++) { w.charge(far, Pads.WATTS); check(Pads.run(l, far, w) == 0, "it does not bounce back"); }
+        cow.discard();
+        l.removeBlock(a, false); l.removeBlock(far, false);
+
+        // Neutrinos hit only where there is Mana, and no wall is in their way.
+        check(Neutrino.harm(1, 0) == 400 && Neutrino.harm(1, 64) == 0 && Neutrino.harm(0, 0) == 0 && near(Neutrino.harm(.5, 32), 150, .1), "harm by Mana and distance");
+        boolean play = p.gameMode.isSurvival();
+        p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        var foe = net.minecraft.world.entity.EntityTypes.IRON_GOLEM.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        foe.setNoAi(true); foe.setNoGravity(true); foe.setPos(a.getX() + 4.5, a.getY(), a.getZ() + .5);
+        foe.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000); foe.setHealth(1000);
+        l.addFreshEntity(foe);
+        for (int y = 0; y < 4; y++) for (int z = -1; z < 3; z++) put(l, a.offset(2, y, z), Blocks.STONE);
+        eternia.artisans.Ambient.takeLand(l, a, 1000);
+        Neutrino.blow(l, a);
+        check(foe.getHealth() == 1000, "drained land is safe: " + foe.getHealth());
+        while (!Neutrino.FADING.get(l).isEmpty()) Neutrino.step(l);
+        check(l.getBlockState(a.offset(2, 0, 0)).is(Blocks.STONE), "and so is what stands on it");
+        eternia.artisans.Ambient.giveLand(l, a, 1000);
+        double full = Neutrino.share(l, a);
+        Neutrino.blow(l, a);
+        check(full > .9 && foe.getHealth() < 1000 - 300, "a wall does not help: " + full + ", " + foe.getHealth());
+        while (!Neutrino.FADING.get(l).isEmpty()) Neutrino.step(l);
+        check(l.getBlockState(a.offset(2, 0, 0)).isAir(), "stone comes apart: " + l.getBlockState(a.offset(2, 0, 0)));
+        foe.discard();
+        eternia.artisans.Ambient.takeLand(l, a, 1000);
+        if (play) p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        for (int y = 0; y < 4; y++) for (int z = -1; z < 3; z++) put(l, a.offset(2, y, z), Blocks.AIR);
+
+        // The jar takes a friend's soul only with power, and lets it go without.
+        var jar = new ItemStack(Science.JAR.get());
+        var friend = eternia.dev.Mock.join(l, "friend", a.getX() + .5, a.getY() + 3, a.getZ() + 4.5);
+        try {
+            p.getInventory().clearContent();
+            check(SoulJar.fill(p, jar, friend, 1) && SoulJar.held(jar) == null, "no power, no soul");
+            p.getInventory().add(Packs.joules(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Identifier.parse("eternia:mana_battery"))), 1200));
+            p.getInventory().add(jar);
+            jar = java.util.stream.IntStream.range(0, p.getInventory().getContainerSize()).mapToObj(p.getInventory()::getItem).filter(x -> x.is(Science.JAR.get())).findFirst().orElseThrow();
+            check(SoulJar.fill(p, jar, friend, 1) && SoulJar.held(jar) != null && SoulJar.held(jar).who().equals(friend.getUUID()), "a soul in the jar");
+            SoulJar.second(p);
+            check(SoulJar.held(jar) != null, "held while the power lasts");
+            SoulJar.second(p); SoulJar.second(p);
+            check(SoulJar.held(jar) == null, "gone with the power");
+        } finally { eternia.dev.Mock.leave(friend); p.getInventory().clearContent(); }
+    }
+
+    /** Launch-test picture: Age 6, with a small ring. */
+    public static void colliding(net.minecraft.server.level.ServerPlayer p) {
+        var l = p.level();
+        var at = new BlockPos(100, 260, 16);
+        for (int x = -7; x < 12; x++) for (int z = -8; z < 10; z++) { put(l, at.offset(x, -1, z), Blocks.SMOOTH_STONE); for (int y = 0; y < 6; y++) put(l, at.offset(x, y, z), Blocks.AIR); }
+        for (int i = 0; i < 6; i++) for (var q : new BlockPos[]{at.offset(i - 2, 0, -6), at.offset(i - 2, 0, -1), at.offset(-2, 0, i - 6), at.offset(3, 0, i - 6)}) l.setBlock(q, Science.PIPE.get().defaultBlockState(), 3);
+        l.setBlock(at.offset(0, 0, -1), Science.SMASHER.get().defaultBlockState(), 3);
+        int x = -3;
+        for (var b : java.util.List.of(Science.FUSION, Science.SATURATOR, Science.PAD, Science.NEUTRINO)) { put(l, at.offset(x, 0, 2), b.get()); x += 2; }
+        p.getInventory().setItem(0, new ItemStack(Science.JAR.get())); p.getInventory().setItem(1, new ItemStack(Science.DEUTERIUM.get())); p.getInventory().setItem(2, new ItemStack(Science.PIPE.get()));
+    }
+
+    /** Launch-test picture: Age 5, with a running reactor. */
+    public static void splitting(net.minecraft.server.level.ServerPlayer p) {
+        var l = p.level();
+        var at = new BlockPos(80, 260, 16);
+        for (int x = -7; x < 14; x++) for (int z = -5; z < 10; z++) { put(l, at.offset(x, -1, z), Blocks.SMOOTH_STONE); for (int y = 0; y < 6; y++) put(l, at.offset(x, y, z), Blocks.AIR); }
+        int x = -5;
+        for (var b : java.util.List.of(Science.FOUNDRY, Science.READER, Science.LAB, Science.REACTOR, Science.PACIFIER, Science.BOMB)) { put(l, at.offset(x, 0, 0), b.get()); x += 2; }
+        l.setBlock(at.offset(-3, 0, 0), Science.READER.get().defaultBlockState().setValue(Reader.FACING, Direction.SOUTH), 3);
+        put(l, at.offset(7, 0, 0), Science.STAR.get()); put(l, at.offset(8, 0, 0), Science.GRAPHITE.get()); put(l, at.offset(9, 0, 0), Science.URANIUM_ORE.get());
+        int slot = 0;
+        for (var i : java.util.List.of(Science.GEIGER, Science.SYRINGE, Science.URANIUM, Science.ENRICHED, Science.ROD_ITEM, Science.SPENT_ROD)) p.getInventory().setItem(slot++, new ItemStack(i.get()));
+        p.getInventory().setItem(6, Lab.holding(Science.SERUM.get(), "minecraft:cat"));
+        p.getInventory().setItem(7, Reader.book(p.getName().getString(), Reader.read(l, p)));
+    }
+
     /** What the launch test's player got out of a real jump and a real second press of the key. */
     public static String jumped(double top) { return top > 263 ? "OK: up at " + Machines.one(top) : "FAILED: only at " + top; }
     public static void power(net.minecraft.server.level.ServerPlayer p) { Works.of(p.level()).charge(new BlockPos(41, 265, -12), 8000); }

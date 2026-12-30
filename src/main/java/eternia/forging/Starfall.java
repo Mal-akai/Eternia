@@ -134,7 +134,7 @@ public final class Starfall {
                 }else p.sendOverlayMessage(Component.literal("Absorbing Mana • "+(spare-dose)+" capacity left").withColor(0x83f3ed));
             }
             l.setBlockAndUpdate(pos,state.setValue(HEAT,heat-1));
-            if(heat>1)l.scheduleTick(pos,this,60);
+            if(heat>1)l.scheduleTick(pos,this,60);else eternia.science.Research.star(l,pos);
         }
     }
 }

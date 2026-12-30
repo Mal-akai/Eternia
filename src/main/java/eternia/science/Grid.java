@@ -73,15 +73,17 @@ final class Grid {
     /** Watts a machine takes from a cable. The old machines have a small motor for it. */
     static double wired(BlockState s) {
         if (s.is(Science.PUMP.get()) || s.is(Science.HOIST.get()) || s.is(Science.LATHE.get())) return Works.turned(s);
-        return s.is(Science.BATTERY.get()) ? Packs.CHARGE : s.is(Science.COMPUTER.get()) ? Computer.WATTS : s.is(Science.REFINERY.get()) ? REFINE : s.is(Science.COIL.get()) ? s.getValue(Coil.POWERED) ? FULL : 0
+        return s.is(Science.BATTERY.get()) ? Packs.CHARGE : s.is(Science.FUSION.get()) ? Ring.Fusion.HEATER : s.is(Science.SMASHER.get()) ? Ring.Smasher.WATTS : s.is(Science.PAD.get()) ? Pads.WATTS : s.is(Science.SATURATOR.get()) ? Fields.Saturator.WATTS : s.is(Science.PACIFIER.get()) || s.is(Science.FOUNDRY.get()) ? 8000 : s.is(Science.READER.get()) || s.is(Science.LAB.get()) ? 4000 : s.is(Science.COMPUTER.get()) ? Computer.WATTS : s.is(Science.REFINERY.get()) ? REFINE : s.is(Science.COIL.get()) ? s.getValue(Coil.POWERED) ? FULL : 0
             : s.is(Science.ELECTROMAGNET.get()) ? Electromagnet.watts(Electromagnet.level(s)) + 4000 : 0;   // the rest is for the Mana it lifts
     }
     /** What a cable grows an arm to. */
     static boolean joins(BlockState s) {
-        return Metals.conducts(s) > 0 || Metals.capacity(s) > 0 || Works.turned(s) > 0 || s.is(Science.BATTERY.get()) || s.is(Science.COMPUTER.get()) || s.is(Science.REFINERY.get()) || s.is(Science.COIL.get()) || s.is(Science.ELECTROMAGNET.get());
+        return Metals.conducts(s) > 0 || Metals.capacity(s) > 0 || Works.turned(s) > 0 || wired(s) > 0 || s.is(Science.REACTOR.get()) || s.is(Science.FUSION.get()) || s.is(Science.BATTERY.get()) || s.is(Science.COMPUTER.get()) || s.is(Science.REFINERY.get()) || s.is(Science.COIL.get()) || s.is(Science.ELECTROMAGNET.get());
     }
 
-    static final class Cable extends PipeBlock {
+    static class Cable extends PipeBlock {
+        /** Whether it reaches out to this neighbour. */
+        boolean meets(BlockState by, Direction d) { return joins(by); }
         Cable(Properties p) {
             super(4, p);
             var s = defaultBlockState();
@@ -91,11 +93,11 @@ final class Grid {
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(NORTH, EAST, SOUTH, WEST, UP, DOWN); }
         @Override public BlockState getStateForPlacement(BlockPlaceContext c) {
             var s = defaultBlockState();
-            for (var d : Direction.values()) s = s.setValue(PROPERTY_BY_DIRECTION.get(d), joins(c.getLevel().getBlockState(c.getClickedPos().relative(d))));
+            for (var d : Direction.values()) s = s.setValue(PROPERTY_BY_DIRECTION.get(d), meets(c.getLevel().getBlockState(c.getClickedPos().relative(d)), d));
             return s;
         }
         @Override protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos at, Direction d, BlockPos q, BlockState by, RandomSource r) {
-            return s.setValue(PROPERTY_BY_DIRECTION.get(d), joins(by));
+            return s.setValue(PROPERTY_BY_DIRECTION.get(d), meets(by, d));
         }
         @Override protected boolean propagatesSkylightDown(BlockState s) { return true; }
     }
@@ -257,7 +259,9 @@ final class Grid {
         static List<Recipe> recipes() {
             return List.of(new Recipe(Items.RAW_IRON, 2, Items.IRON_INGOT, 3, 2, 4, 40e3), new Recipe(Items.RAW_COPPER, 2, Items.COPPER_INGOT, 3, 2, 4, 40e3),
                 new Recipe(Items.RAW_GOLD, 2, Items.GOLD_INGOT, 3, 2, 4, 40e3),
-                new Recipe(eternia.forging.Forging.MAGISTEEL.get(), 3, eternia.forging.Forging.PURE.get(), 1, 2, 1, 120e3));
+                new Recipe(eternia.forging.Forging.MAGISTEEL.get(), 3, eternia.forging.Forging.PURE.get(), 1, 2, 1, 120e3),
+                new Recipe(Items.COAL, 8, Science.GRAPHITE_ITEM.get(), 1, 8, 1, 200e3), new Recipe(Science.URANIUM.get(), 8, Science.ENRICHED.get(), 1, 6, 1, 2e6),
+                new Recipe(Items.ICE, 8, Science.DEUTERIUM.get(), 1, 8, 1, 1e6));   // heavy water freezes at 3.8 degrees, so ice is where to look for it
         }
         Refinery(Properties p) { super(p); }
         static Recipe next(Container in) { for (var r : recipes()) if (in.countItem(r.in) >= Math.min(r.n, r.sortedN)) return r; return null; }
@@ -289,11 +293,11 @@ final class Grid {
             works.cut(at, done);
         }
         @Override String report(BlockState s, ServerLevel l, BlockPos at) {
-            if (!(l.getBlockEntity(at.above()) instanceof Container in)) return "Put a **dropper on top** with raw iron, copper, gold or Mythril Ingots.";
+            if (!(l.getBlockEntity(at.above()) instanceof Container in)) return "Put a **dropper on top** with raw iron, copper, gold, Mythril Ingots, **coal** for graphite, **raw uranium** to enrich it, or **ice** for Heavy Hydrogen.";
             if (!(l.getBlockEntity(at.below()) instanceof Container out)) return "Put a **barrel underneath**.";
             var r = next(in);
             boolean mana = charged(l, at, ManaField.of(l)) != null;
-            if (r == null || in.countItem(r.in) < (mana ? r.sortedN : r.n)) return "It needs **2 raw iron, copper or gold**, or **Mythril Ingots**, on top.";
+            if (r == null || in.countItem(r.in) < (mana ? r.sortedN : r.n)) return "It needs **2 raw iron, copper or gold**, **Mythril Ingots**, **8 coal**, **8 raw uranium** or **8 ice** on top.";
             if (Works.space(out, r.out, r.sortedMakes) < 0) return "{-The barrel is full.}";
             double w = Works.of(l).watts(at);
             return (w > 0 ? "{+Refining} with **" + Machines.watts(w) + "** of 4.0 kW" : "{-No power.} Run **Copper Cable** to it")

@@ -143,6 +143,7 @@ public final class Undeath {
         RaceLook.update(p, race);
         var l = (ServerLevel) p.level();
         boolean living = !undead(race);
+        if (living && was.equals(GHOUL)) eternia.science.Research.cured(l, p.blockPosition());
         l.sendParticles(living ? ParticleTypes.HAPPY_VILLAGER : race.equals(GHOUL) ? ParticleTypes.SOUL : ParticleTypes.ASH, p.getX(), p.getY() + 1, p.getZ(), 30, .4, .7, .4, .02);
         l.playSound(null, p.blockPosition(), living ? SoundEvents.ZOMBIE_VILLAGER_CONVERTED : race.equals(GHOUL) ? SoundEvents.HUSK_CONVERTED_TO_ZOMBIE : SoundEvents.SKELETON_AMBIENT, SoundSource.PLAYERS, 1, .8f);
         switch (race) {

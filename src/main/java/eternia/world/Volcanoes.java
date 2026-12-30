@@ -208,7 +208,7 @@ public final class Volcanoes {
                 else { site.open = true; Upheaval.start(level, at, new Upheaval.Bowl(at.getX(), at.getZ(), r, 5 + size * .9, RNG.nextLong()), false, fill); }
                 boom(1);
             }
-            if (age >= lasts) return false;
+            if (age >= lasts) { for (ServerPlayer p : Disasters.near(level, at, 250)) eternia.science.Research.erupted(p); return false; }
             if (age - blast > 260 + RNG.nextInt(200)) boom(.7);
             boolean slow = level.getServer().getAverageTickTimeNanos() > SkillWeather.BUSY * 1e6;
             if (age % 2 == 0) puffs(level, ParticleTypes.LAVA, x, y, z, 5, crater() * .4, 1, .2);
@@ -367,7 +367,7 @@ public final class Volcanoes {
 
     // ---- boulders and ash --------------------------------------------------------------------------------------
     /** Block displays that move by themselves on the player's side: cheap to send, and big enough to see from far away. */
-    private static final class Flying { ServerLevel level; Display.BlockDisplay e; Vec3 from, to; double high; int age, time, radius; Vector3f drift; float grown; boolean puff; }
+    private static final class Flying { int rise; ServerLevel level; Display.BlockDisplay e; Vec3 from, to; double high; int age, time, radius; Vector3f drift; float grown; boolean puff; }
     private static final List<Flying> FLYING = new ArrayList<>();
 
     private static Display.BlockDisplay display(ServerLevel l, Vec3 at, BlockState s, float scale, int glow) {
@@ -394,6 +394,32 @@ public final class Volcanoes {
         f.drift = new Vector3f((float) (Math.cos(a) * out + wind.x), (float) ((burst > 0 ? .55 : 1) * (45 + size * 7) * (.85 + RNG.nextDouble() * .3)), (float) (Math.sin(a) * out + wind.z));
         f.grown = (float) ((4.5 + size * .8) * (.6 + RNG.nextDouble() * .8));
         f.e = display(l, at.add(RNG.nextGaussian() * 3, 0, RNG.nextGaussian() * 3), ASH[RNG.nextInt(ASH.length)].defaultBlockState(), 2 + size * .3f, 0);
+        if (f.e != null) FLYING.add(f);
+    }
+
+    /** The cloud of an atom bomb: a ball of fire that rises on a stem of dust and rolls out into a cap. */
+    public static void mushroom(ServerLevel l, Vec3 at) {
+        for (ServerPlayer p : Disasters.near(l, BlockPos.containing(at), 400)) PacketDistributor.sendToPlayer(p, new Quake((float) (3 * Math.max(0, 1 - p.position().distanceTo(at) / 500)), 60));
+        for (int i = 0; i < 34; i++) {   // the stem
+            double up = i / 33.0, a = RNG.nextDouble() * Math.PI * 2, out = 2 + 3 * Math.abs(up - .4);
+            puff(l, at, new Vector3f((float) (Math.cos(a) * out), (float) (4 + up * 48), (float) (Math.sin(a) * out)), 4, 8.5f, ASH[RNG.nextInt(ASH.length)], 6, 420);
+        }
+        for (int ring = 0; ring < 3; ring++) for (int i = 0, n = 10 + ring * 7; i < n; i++) {   // the cap, highest in the middle
+            double a = Math.PI * 2 * (i + RNG.nextDouble() * .6) / n, out = 5 + ring * 8.5;
+            puff(l, at, new Vector3f((float) (Math.cos(a) * out), (float) (62 - ring * ring * 2.6 + RNG.nextDouble() * 4), (float) (Math.sin(a) * out)), 5, 14 - ring * 2, ASH[RNG.nextInt(ASH.length)], 9, 420);
+        }
+        for (int i = 0; i < 26; i++) {   // skirts of dust that run along the ground
+            double a = Math.PI * 2 * i / 26;
+            puff(l, at, new Vector3f((float) (Math.cos(a) * 34), 3 + RNG.nextFloat() * 3, (float) (Math.sin(a) * 34)), 3, 6.5f, ASH[RNG.nextInt(ASH.length)], 5, 420);
+        }
+        for (int i = 0; i < 22; i++) {   // the fire inside
+            double a = RNG.nextDouble() * Math.PI * 2, out = RNG.nextDouble() * 13;
+            puff(l, at, new Vector3f((float) (Math.cos(a) * out), 14 + RNG.nextFloat() * 32, (float) (Math.sin(a) * out)), 9, 2, RNG.nextInt(3) == 0 ? Blocks.MAGMA_BLOCK : Blocks.SHROOMLIGHT, 15, 70);
+        }
+    }
+    private static void puff(ServerLevel l, Vec3 at, Vector3f drift, float from, float grown, Block look, int light, int time) {
+        Flying f = new Flying(); f.level = l; f.puff = true; f.time = time; f.rise = time > 100 ? 110 : 0; f.drift = drift; f.grown = grown;
+        f.e = display(l, at.add(RNG.nextGaussian() * 2, 0, RNG.nextGaussian() * 2), look.defaultBlockState(), from, light);
         if (f.e != null) FLYING.add(f);
     }
 
@@ -429,7 +455,7 @@ public final class Volcanoes {
             f.age++;
             if (f.e.isRemoved()) { FLYING.remove(f); continue; }
             if (f.puff) {
-                if (f.age == 6) move(f, f.drift, f.grown, f.time > 100 ? f.time - 56 : f.time - 8);   // once every player has seen it small
+                if (f.age == 6) move(f, f.drift, f.grown, f.rise > 0 ? f.rise : f.time > 100 ? f.time - 56 : f.time - 8);   // once every player has seen it small
                 else if (f.time > 100 && f.age == f.time - 45) move(f, new Vector3f(f.drift).mul(1.2f), .1f, 45);
                 else if (f.age > f.time) { f.e.discard(); FLYING.remove(f); }
                 continue;

@@ -58,6 +58,21 @@
     "eternia_dungeons:dungeon_ore_crystal",
     "eternia_dungeons:ore_node",
     "eternia:mana_battery",
-    "eternia:rune_computer"
+    "eternia:rune_computer",
+    "eternia:uranium_ore",
+    "eternia:graphite_block",
+    "eternia:star_metal_block",
+    "eternia:atomic_reactor",
+    "eternia:atom_bomb",
+    "eternia:pacifying_field",
+    "eternia:star_metal_foundry",
+    "eternia:soul_reader",
+    "eternia:gene_lab",
+    "eternia:particle_smasher",
+    "eternia:beam_pipe",
+    "eternia:fusion_reactor",
+    "eternia:oversaturation_field",
+    "eternia:teleport_pad",
+    "eternia:neutrino_bomb"
   ]
 }

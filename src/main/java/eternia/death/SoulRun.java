@@ -270,6 +270,7 @@ public final class SoulRun {
         if (perfect) { p.setHealth(p.getMaxHealth()); p.getFoodData().setFoodLevel(Math.max(14, p.getFoodData().getFoodLevel())); }
         if (here) SHIELDS.put(p.getUUID(), p.level().getGameTime() + SHIELD);
         if (b == null) return true;
+        if (here) eternia.science.Research.body(p);
         if (here) Fallen.take(p, b, "{+Nothing can hurt you for 10 seconds.}"); else Fallen.home(p, b, "Everything came home with you.");
         return true;
     }

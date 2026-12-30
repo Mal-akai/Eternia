@@ -41,10 +41,13 @@ public final class Jammer {
     private static final Map<LivingEntity, Long> JAMMED = new WeakHashMap<>(), CAST = new WeakHashMap<>();
 
     /** Whether this one can shape no arcana right now. */
-    public static boolean jams(LivingEntity e) { return JAMMED.getOrDefault(e, 0L) > e.level().getGameTime(); }
+    public static boolean jams(LivingEntity e) { return JAMMED.getOrDefault(e, 0L) > e.level().getGameTime() || bursts(e); }
     public static final String WHY = "{-A Spell Breaker drowns out your Mana!} **Get out of its beam.**";
     /** A player shaped arcana. For a second after that, hurting them counts as interrupting. */
     public static void cast(ServerPlayer p) { CAST.put(p, p.level().getGameTime()); }
+    /** Whether an Oversaturation Field is bursting this one's magikas: then nothing leaves the body, Tao included. */
+    public static boolean bursts(LivingEntity e) { return Fields.Saturator.over(e); }
+    public static final String BURST = "{-An Oversaturation Field bursts your magikas!} Nothing leaves your body. **Fists and Stamina still work.**";
     static boolean casting(LivingEntity e) {
         return e instanceof SpellcasterIllager s && s.isCastingSpell() || e instanceof ServerPlayer && e.level().getGameTime() - CAST.getOrDefault(e, -100L) <= 20;
     }
@@ -63,7 +66,7 @@ public final class Jammer {
     static void hurt(LivingIncomingDamageEvent e) {
         var s = e.getSource();
         if ((s.is(DamageTypes.MAGIC) || s.is(DamageTypes.INDIRECT_MAGIC)) && s.getEntity() instanceof LivingEntity by && s.getDirectEntity() == by && !(by instanceof Player) && by != e.getEntity() && jams(by)) {
-            if (by.getMaxHealth() > LOUD) e.setAmount(e.getAmount() / 2); else e.setCanceled(true);
+            if (by.getMaxHealth() > LOUD && !bursts(by)) e.setAmount(e.getAmount() / 2); else e.setCanceled(true);
         }
     }
 
