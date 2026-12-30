@@ -113,6 +113,7 @@ public final class Worker extends AbstractGolem {
 
     /** Half a second of work. */
     void think(ServerLevel l) {
+        if (Stars.Dormancy.sleeps(this)) { status = "{-Asleep in an Anti-Energy Field}"; entityData.set(AWAKE, false); getNavigation().stop(); setTarget(null); return; }
         boolean busy = energy > 0 && orders.ready();
         double watts = busy && !charging ? WORKS : IDLES, had = energy;
         energy = Math.max(0, energy - watts / 2);

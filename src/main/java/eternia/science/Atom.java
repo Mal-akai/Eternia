@@ -163,6 +163,7 @@ final class Atom extends SavedData {
     static void step(ServerLevel l) {
         blasts(l);
         Neutrino.step(l);
+        Stars.step(l);
         if (l.getGameTime() % 200 != 0) return;
         var a = of(l);
         if (a.zones.isEmpty()) return;
@@ -324,6 +325,7 @@ final class Atom extends SavedData {
         @Override protected void tick(BlockState s, ServerLevel l, BlockPos at, RandomSource r) {
             int left = s.getValue(FUSE);
             if (left == 0) return;
+            if (Stars.Dormancy.sleeps(l, Vec3.atCenterOf(at))) { l.scheduleTick(at, this, 20); return; }   // the clock stands still
             if (left == 1) { l.setBlock(at, Blocks.AIR.defaultBlockState(), 3); go(l, at); return; }
             l.setBlock(at, s.setValue(FUSE, left - 1), 2);
             l.scheduleTick(at, this, 20);

@@ -5,6 +5,18 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Science Age 8: the Xenari — 30 Dec 2026
+
+Author: Claude. The last six technologies: **the tree is complete, 48 of 48**. Numbers and formulas: [SCIENCE.md](SCIENCE.md).
+
+- **The Xenari:** aliens with no magic. From Age 5 on they come down on some nights to look at you. **They are friendly. Say hello with an empty hand** for a Xenari Part, which makes studying 10 minutes shorter. **Hit one and they fight back.**
+- **Starship:** seats 6, burns Heavy Hydrogen. **Climb above height 420** to reach **Xenar**, their world: **no Mana, half the weight**.
+- **Star Engine:** launch up to 40 Sun Mirrors for **2 MW**, day and night.
+- **Hard Light Emitter:** a bridge or wall of solid light. **Light Blade:** a sword that runs on a Mana Battery.
+- **Anti-Energy Field:** within 12 blocks **machines, batteries and energy weapons stop. Magic still works.**
+- **Second Self:** fill it with power, and **the next time you die you wake up beside it with all your things**.
+- **Singularity Bomb:** pulls in everything within 32 blocks. 30 seconds that **anyone can stop by hand**. Builds stay standing.
+
 # Science Age 7: the Garden — 30 Dec 2026
 
 Author: Claude. Six more technologies, 42 of 48 now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).

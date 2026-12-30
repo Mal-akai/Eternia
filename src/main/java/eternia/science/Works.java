@@ -52,12 +52,25 @@ final class Works extends SavedData {
     Program program(BlockPos at) { return programs.get(at.asLong()); }
     void program(BlockPos at, Program p) { if (p == null) programs.remove(at.asLong()); else programs.put(at.asLong(), p); setDirty(); }
 
+    /** What batteries at these places hold trickles away as heat, a hundredth of a full one. Their Mana goes back to the land. */
+    void leak(ServerLevel l, java.util.function.Predicate<BlockPos> where) {
+        for (var e : packs.entrySet()) {
+            var at = BlockPos.of(e.getKey());
+            if (e.getValue() <= 0 || !where.test(at) || !l.isLoaded(at) || !l.getBlockState(at).is(Science.BATTERY.get())) continue;
+            double left = Math.max(0, e.getValue() - Packs.FULL / 100);
+            ManaField.of(l).toLand(l, at, Packs.mana(e.getValue()) - Packs.mana(left));
+            e.setValue(left);
+            setDirty();
+        }
+    }
+
     Works() {}
     private Works(CompoundTag t) {
         for (String k : t.keySet()) {
             var c = t.getCompoundOrEmpty(k);
-            if (c.contains("pack")) { packs.put(Long.parseLong(k), c.getDoubleOr("pack", 0)); continue; }
-            if (c.contains("spell")) { programs.put(Long.parseLong(k), new Program(c.getStringOr("spell", ""), c.getStringOr("owner", ""))); continue; }
+            if (c.contains("pack")) packs.put(Long.parseLong(k), c.getDoubleOr("pack", 0));
+            if (c.contains("spell")) programs.put(Long.parseLong(k), new Program(c.getStringOr("spell", ""), c.getStringOr("owner", "")));
+            if (c.contains("pack") || c.contains("spell")) continue;
             var b = new Boiler();
             b.temp = c.getDoubleOr("temp", 15); b.water = c.getDoubleOr("water", 0); b.burn = c.getDoubleOr("burn", 0); b.heat = c.getDoubleOr("heat", 0); b.shut = c.getBooleanOr("shut", false);
             boilers.put(Long.parseLong(k), b);
@@ -71,9 +84,11 @@ final class Works extends SavedData {
             t.put(Long.toString(k), c);
         });
         packs.forEach((k, n) -> { var c = new CompoundTag(); c.putDouble("pack", n); t.put(Long.toString(k), c); });
-        programs.forEach((k, n) -> { var c = new CompoundTag(); c.putString("spell", n.spell); c.putString("owner", n.owner); t.put(Long.toString(k), c); });
+        programs.forEach((k, n) -> { var c = t.getCompoundOrEmpty(Long.toString(k)); c.putString("spell", n.spell); c.putString("owner", n.owner); t.put(Long.toString(k), c); });
         return t;
     }
+    /** For the launch test: whether this place comes back whole from a save. */
+    boolean saved(BlockPos at) { var w = new Works(write()); return w.pack(at) == pack(at) && program(at).equals(w.program(at)); }
     double watts(BlockPos at) { return seen.getOrDefault(at.asLong(), 0d); }
     Boiler boiler(BlockPos at) { return boilers.computeIfAbsent(at.asLong(), k -> new Boiler()); }
     void forget(BlockPos at) { if (boilers.remove(at.asLong()) != null | packs.remove(at.asLong()) != null | programs.remove(at.asLong()) != null) setDirty(); stored.remove(at.asLong()); seen.remove(at.asLong()); cut.remove(at.asLong()); }

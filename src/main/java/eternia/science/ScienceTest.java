@@ -120,8 +120,8 @@ public final class ScienceTest {
             check(Research.knows(p, "m1"), "learned after its time");
             Research.ask(p, new ScienceSync.Ask("m1", 0));
             check(p.getInventory().countItem(Science.PARTS.get()) == 2 && p.getInventory().countItem(Items.IRON_INGOT) == 3 && p.getInventory().countItem(Items.COPPER_INGOT) == 1, "building pays its cost");
-            check(Research.grant(p, "all") == 41 && Research.knows(p, "p2"), "granting everything");
-            check(Research.clear(p, "m1") == 1 && !Research.knows(p, "m1") && Research.clear(p, "all") == 41, "clearing");
+            check(Research.grant(p, "all") == 47 && Research.knows(p, "p2"), "granting everything");
+            check(Research.clear(p, "m1") == 1 && !Research.knows(p, "m1") && Research.clear(p, "all") == 47, "clearing");
             // A spell from the east is caught by a ward on that side only, and a full ward lets the rest through.
             p.teleportTo(9.5, 290, 9.5);
             var ward = new BlockPos(11, 290, 9);
@@ -137,6 +137,7 @@ public final class ScienceTest {
             atoms(l, a, p);
             particles(l, a, p);
             garden(l, a, p);
+            stars(l, a, p);
             ManaField.of(l).step(l, l.getGameTime());
         } finally {
             Mock.leave(p);
@@ -1175,6 +1176,165 @@ public final class ScienceTest {
         if (!play) p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
         for (int x = -2; x < 12; x++) for (int z = -2; z < 6; z++) put(l, a.offset(x, -1, z), Blocks.AIR);
     }
+
+    /** Solid light, the Star Engine, sleeping energy, the Second Self, the hole, the ship and the Xenari. */
+    private static void stars(ServerLevel l, BlockPos a, net.minecraft.server.level.ServerPlayer p) {
+        long now = l.getGameTime();
+        for (int x = -2; x < 12; x++) for (int z = -3; z < 6; z++) for (int y = -1; y < 7; y++) put(l, a.offset(x, y, z), y < 0 ? Blocks.STONE : Blocks.AIR);
+        p.teleportTo(a.getX() + 30.5, a.getY(), a.getZ() + .5);
+        // A bridge 3 wide that stops at a wall, a wall 4 high, and nothing without power.
+        var w = new Works(); var f = new ManaField();
+        var light = Science.EMITTER.get().defaultBlockState().setValue(Stars.Emitter.FACING, Direction.EAST);
+        l.setBlock(a, light, 3);
+        for (int z = -1; z < 2; z++) for (int y = 0; y < 5; y++) put(l, a.offset(6, y, z), Blocks.STONE);
+        check(Stars.Emitter.run(light, l, a, w) == 0, "no power, no light");
+        w.charge(a, 6000);
+        int n = Stars.Emitter.run(light, l, a, w);
+        check(n == 15 && near(w.stored(a), 6000 - 750, 1e-6) && l.getBlockState(a.offset(5, 0, 1)).is(Science.HARD_LIGHT.get()) && !l.getBlockState(a.offset(5, 0, 1)).getCollisionShape(l, a.offset(5, 0, 1)).isEmpty(), "a bridge: " + n);
+        for (int x = 1; x < 6; x++) for (int z = -1; z < 2; z++) put(l, a.offset(x, 0, z), Blocks.AIR);
+        n = Stars.Emitter.run(light.setValue(Stars.Emitter.WALL, true), l, a, w);
+        check(n == 20 && l.getBlockState(a.offset(3, 3, 0)).is(Science.HARD_LIGHT.get()), "a wall: " + n);
+        for (int x = 1; x < 7; x++) for (int z = -1; z < 2; z++) for (int y = 0; y < 5; y++) put(l, a.offset(x, y, z), Blocks.AIR);
+        put(l, a, Blocks.AIR);
+
+        // The engine: 50 kW for each mirror, open sky, no more than 40, and they come home when it is taken down.
+        put(l, a, Science.ENGINE.get()); put(l, a.east(), Science.CABLE.get()); put(l, a.east(2), Science.NTH_FORGE.get());
+        check(near(Stars.Engine.MIRROR, 50e3, 100), "a mirror: " + Stars.Engine.MIRROR);
+        for (int i = 0; i < 41; i++) Stars.Engine.launch(l, a, w);
+        check(Stars.Engine.mirrors(w, a) == 40, "forty mirrors: " + Stars.Engine.mirrors(w, a));
+        double made = Stars.Engine.run(l, a, w);
+        check(near(made, 2e6, 2000) && w.stored(a.east(2)) > 30e3, "two megawatts: " + made + ", " + w.stored(a.east(2)));
+        put(l, a.above(3), Blocks.STONE);
+        check(Stars.Engine.run(l, a, w) == 0, "not through a roof");
+        for (var q : new BlockPos[]{a.above(3), a, a.east(), a.east(2)}) put(l, q, Blocks.AIR);
+
+        // Works remembers a place with both a pattern and a charge.
+        w = new Works(); w.pack(a, 7); w.program(a, new Works.Program("x", "y"));
+        check(w.saved(a), "a charge and a pattern in one place are both saved");
+
+        Garden.NULLS.clear(); Garden.DECAYS.clear();
+        // Energy asleep: machines stand still, batteries give nothing, half of it in the milder one, and magic does not care.
+        w = new Works();
+        put(l, a.above(), Blocks.IRON_BLOCK); f.set(a.above(), 5, now);
+        p.teleportTo(a.getX() + 3.5, a.getY(), a.getZ() + .5);
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        var bag = p.getInventory(); bag.clearContent();
+        var pack = Packs.joules(new ItemStack(Science.BATTERY_ITEM.get()), 60_000);
+        bag.setItem(9, pack);
+        check(Packs.draw(l, p, 1000), "awake");
+        check(Stars.Dormancy.run(l, a, 0, w, f) && near(f.get(a.above()), 4.8, 1e-6) && !Packs.draw(l, p, 1000) && Stars.Dormancy.sleeps(p) && !Jammer.jams(p), "asleep, but not the magic");
+        put(l, a.east(), Science.CORE.get());
+        Works.of(l).charge(a.east(), 20e3);
+        l.getBlockState(a.east()).tick(l, a.east(), l.getRandom());
+        check(near(Works.of(l).stored(a.east()), 20e3, 1), "a machine stands still");
+        put(l, a.east(), Blocks.AIR);
+        double had = Packs.joules(bag.getItem(9));
+        Stars.Dormancy.run(l, a, 2, w, f);
+        check(near(had - Packs.joules(bag.getItem(9)), Packs.FULL / 100, 1), "a battery leaks: " + had + " to " + Packs.joules(bag.getItem(9)));
+
+        // A Xenari: its shield takes the first 40, and has none in the field. It greets, and gives one part once.
+        var x = Science.XENARI.get().create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        x.setNoAi(true); x.setPos(a.getX() + 4.5, a.getY(), a.getZ() + 3.5);
+        l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(a), 2);
+        l.addFreshEntity(x);
+        x.hurtServer(l, l.damageSources().generic(), 10);
+        check(x.getHealth() < x.getMaxHealth() && x.shield == Xenari.SHIELD, "asleep it can't shield: " + x.getHealth() + ", " + x.shield);
+        Stars.Dormancy.UP.clear();
+        x.setHealth(x.getMaxHealth()); x.damageCooldownTime = 0;
+        x.hurtServer(l, l.damageSources().generic(), 30);
+        check(x.getHealth() == x.getMaxHealth() && near(x.shield, 10, .01), "the shield takes it: " + x.shield);
+        x.damageCooldownTime = 0;
+        x.hurtServer(l, l.damageSources().generic(), 30);
+        check(x.getHealth() < x.getMaxHealth() && x.shield == 0, "and then it is down: " + x.getHealth());
+        PlayerPoints.journal(p).remove("sciXenari");
+        bag.clearContent();
+        x.greet(p); x.greet(p);
+        check(bag.countItem(Science.PART.get()) == 1, "one present: " + bag.countItem(Science.PART.get()));
+        bag.clearContent();
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(eternia.forging.Forging.ORICHALCUM.get(), 2));
+        x.interact(p, net.minecraft.world.InteractionHand.MAIN_HAND, x.position());
+        check(bag.countItem(Science.PART.get()) == 2 && bag.countItem(eternia.forging.Forging.ORICHALCUM.get()) == 1, "two parts for Star Metal: " + bag.countItem(Science.PART.get()));
+        bag.clearContent();
+        x.discard();
+        PlayerPoints.journal(p).putString("sciNow", "p8"); PlayerPoints.journal(p).putInt("sciLeft", 48000);
+        check("Star Engine".equals(Research.hurry(p, Xenari.Part.LEARNS)) && PlayerPoints.journal(p).getIntOr("sciLeft", 0) == 36000, "a part teaches ten minutes");
+        PlayerPoints.journal(p).remove("sciNow");
+        put(l, a.above(), Blocks.AIR);
+
+        // The Second Self calls its owner only when it is full.
+        w = Works.of(l);
+        put(l, a, Science.SECOND.get());
+        check(Second.link(p, a, w).startsWith("{+"), "linked");
+        for (int i = 0; i < 299; i++) { w.charge(a, Second.WATTS); Second.run(l, a, w); }
+        p.teleportTo(a.getX() + 30.5, a.getY(), a.getZ() + .5);
+        check(Second.wake(p) != null && p.getX() > a.getX() + 20, "not full yet");
+        w.charge(a, Second.WATTS); Second.run(l, a, w);
+        String no = Second.wake(p);
+        check(no == null && p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(a)) < 6 && w.pack(a) == 0, "awake beside it: " + no + ", " + p.position());
+        l.removeBlock(a, false);
+        check(Second.wake(p) != null && Second.wake(p) == null, "gone, and said once");
+        l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(a).inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
+
+        // The hole pulls harder the nearer you are, kills what falls in, eats 14 blocks of land and shuts.
+        check(Stars.force(4) > Stars.force(16) && Stars.force(16) > Stars.force(28) && Stars.force(32) == 0 && Stars.force(12) > .06, "it pulls: " + Stars.force(4) + ", " + Stars.force(16));
+        p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        var pig = net.minecraft.world.entity.EntityTypes.PIG.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        pig.setNoAi(true); pig.setNoGravity(true); pig.setPos(a.getX() + 1, a.getY() + 1, a.getZ() + 1);
+        l.addFreshEntity(pig);
+        put(l, a.offset(9, 0, 0), Blocks.STONE);
+        var hole = new Stars.Hole(a);
+        int age = 0;
+        while (Stars.pull(l, hole) && age < 500) age++;
+        check(age == Stars.LASTS - 1 && !pig.isAlive(), "it shuts after " + age + ", and the pig is gone");
+        while (!Neutrino.FADING.get(l).isEmpty()) Neutrino.step(l);
+        check(l.getBlockState(a.offset(9, 0, 0)).isAir() && l.getBlockState(a.below()).isAir(), "the land is gone");
+        pig.discard();
+
+        // The ship crosses above the sky with its crew, to a world without Mana, and it needs fuel to fly.
+        var xenar = l.getServer().getLevel(Stars.XENAR);
+        check(xenar != null, "Xenar is there");
+        check(Ambient.land(xenar, a) == 0 && Ambient.takeLand(xenar, a, 10) == 0, "no Mana on Xenar");
+        var ship = new Starship(Science.STARSHIP.get(), l);
+        ship.setPos(a.getX() + .5, a.getY() + 40, a.getZ() + .5);
+        l.addFreshEntity(ship);
+        var up = new net.minecraft.world.entity.player.Input(true, false, false, false, true, false, false);
+        for (int i = 0; i < 20; i++) ship.fly(l, up);
+        check(ship.getY() < a.getY() + 40, "no fuel, no flight");
+        ship.setItem(0, new ItemStack(Science.DEUTERIUM.get(), 2));
+        double low = ship.getY();
+        for (int i = 0; i < 60; i++) ship.fly(l, up);
+        check(ship.getY() > low + 25 && near(ship.left(), 1200 - 3, .1), "it climbs: " + (ship.getY() - low) + ", " + ship.left());
+        var cow = net.minecraft.world.entity.EntityTypes.COW.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        cow.setPos(ship.position()); l.addFreshEntity(cow);
+        check(cow.startRiding(ship, true, true), "a cow aboard");
+        var there = ship.cross(l);
+        check(there instanceof Starship s && s.level() == xenar && near(s.getY(), Starship.ARRIVES, .1) && s.getPassengers().size() == 1 && near(s.left(), 1197, .1), "it arrives with its crew and its fuel: " + there + " " + (there == null ? "" : there.getPassengers()));
+        there.getPassengers().forEach(net.minecraft.world.entity.Entity::discard);
+        ((Starship) there).clearContent();
+        there.discard();
+        for (int px = -2; px < 12; px++) for (int z = -3; z < 6; z++) put(l, a.offset(px, -1, z), Blocks.AIR);
+    }
+
+    /** Launch-test picture: Age 8 on solid light, with a Xenari and a ship. */
+    public static void stars(net.minecraft.server.level.ServerPlayer p) {
+        var l = p.level();
+        var at = new BlockPos(140, 260, 16);
+        for (int x = -7; x < 10; x++) for (int z = -10; z < 10; z++) { put(l, at.offset(x, -1, z), Blocks.SMOOTH_STONE); for (int y = 0; y < 7; y++) put(l, at.offset(x, y, z), Blocks.AIR); }
+        int x = -4;
+        for (var b : java.util.List.of(Science.ENGINE, Science.DORMANCY, Science.SECOND, Science.SINGULARITY)) { put(l, at.offset(x, 0, 2), b.get()); x += 2; }
+        l.setBlock(at.offset(4, 0, 2), Science.EMITTER.get().defaultBlockState().setValue(Stars.Emitter.FACING, Direction.EAST).setValue(Stars.Emitter.WALL, true), 3);
+        Works.of(l).charge(at.offset(4, 0, 2), 200e3);
+        var man = Science.XENARI.get().create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        man.setNoAi(true); man.setPos(at.getX() + 2.2, at.getY(), at.getZ() + 4.2); man.setYRot(0); man.setYHeadRot(0); man.setYBodyRot(0); man.addTag("smoke_age4");
+        l.addFreshEntity(man);
+        var ship = new Starship(Science.STARSHIP.get(), l);
+        ship.setPos(at.getX() - .5, at.getY() + 2.4, at.getZ() - 4); ship.setYRot(35); ship.addTag("smoke_age4"); ship.setNoGravity(true);
+        l.addFreshEntity(ship);
+        p.getInventory().clearContent();
+        p.getInventory().setItem(0, new ItemStack(Science.LIGHT_BLADE.get())); p.getInventory().setItem(1, new ItemStack(Science.PART.get())); p.getInventory().setItem(2, new ItemStack(Science.MIRROR.get())); p.getInventory().setItem(3, new ItemStack(Science.STARSHIP_ITEM.get()));
+    }
+
+    /** Launch-test picture: Age 7    }
 
     /** Launch-test picture: Age 7, and the Phase Suit on its wearer. */
     public static void garden(net.minecraft.server.level.ServerPlayer p) {

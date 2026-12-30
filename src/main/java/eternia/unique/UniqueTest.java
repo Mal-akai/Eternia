@@ -43,7 +43,7 @@ public final class UniqueTest {
     static BlockPos feet;
     static Vec3 home;
 
-    private static final AttributeModifier NO_CRIT = new AttributeModifier(Identifier.fromNamespaceAndPath("eternia", "test_no_crit"), -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+    private static final AttributeModifier NO_CHANCE = new AttributeModifier(Identifier.fromNamespaceAndPath("eternia", "test_no_chance"), -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     static void check(String what, BooleanSupplier ok) {
         checks++;
         try { clean(); if (!ok.getAsBoolean()) WRONG.add(what); } catch (Throwable t) { WRONG.add(what + " threw " + t + " at " + List.of(t.getStackTrace()).stream().limit(3).toList()); }
@@ -111,7 +111,10 @@ public final class UniqueTest {
         var light = Shade.light; var sky = Forecast.here(l);
         // The launch script buys a perk with a small critical chance; a chance critical would upset the checks that compare two blows.
         var crit = p.getAttribute(eternia.power.Stats.CRIT_CHANCE);
-        crit.addTransientModifier(NO_CRIT);
+        crit.addTransientModifier(NO_CHANCE);
+        // Points and backgrounds give a small chance to dodge, and a blow that misses upsets the checks that need it to land.
+        var dodge = p.getAttribute(eternia.power.Stats.DODGE);
+        dodge.addTransientModifier(NO_CHANCE);
         try {
             Shade.light = (w, q) -> brightness;
             p.setGameMode(GameType.SURVIVAL);
@@ -121,7 +124,7 @@ public final class UniqueTest {
         } catch (Throwable t) {
             WRONG.add("the test stopped: " + t + " at " + List.of(t.getStackTrace()).stream().limit(4).toList());
         } finally {
-            crit.removeModifier(NO_CRIT); eternia.progress.Might.plain = false;
+            crit.removeModifier(NO_CHANCE); dodge.removeModifier(NO_CHANCE); eternia.progress.Might.plain = false;
             Shade.light = light; Uniques.skipped = 0; Odds.chance = Odds.FAIR; Forecast.outside = net.minecraft.world.level.Level::canSeeSky;
             Forecast.set(l, sky, 6000);
             for (var e : MADE) e.discard();

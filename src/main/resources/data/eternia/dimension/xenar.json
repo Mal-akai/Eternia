@@ -1,0 +1,11 @@
+{
+  "type": "eternia:xenar",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "eternia:xenar",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "eternia:xenar"
+    }
+  }
+}

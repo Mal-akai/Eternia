@@ -64,9 +64,12 @@ final class Neutrino {
     /** A ball of land that turns to dust from the middle outward, a shell at a time. */
     static final class Fade {
         final BlockPos at; final long seed; double r;
+        /** How far it goes, and whether it takes land without Mana as well. */
+        final double size; final boolean all;
         /** Which 4 by 4 by 4 pieces of land are free of anything built. */
         final Map<Long, Boolean> free = new HashMap<>();
-        Fade(BlockPos at, long seed) { this.at = at; this.seed = seed; }
+        Fade(BlockPos at, long seed) { this.at = at; this.seed = seed; size = SPHERE; all = false; }
+        Fade(BlockPos at, long seed, double size) { this.at = at; this.seed = seed; this.size = size; all = true; }
     }
     static final Map<ServerLevel, List<Fade>> FADING = new WeakHashMap<>();
 
@@ -83,15 +86,16 @@ final class Neutrino {
     static boolean wear(ServerLevel l, Fade f) {
         double from = f.r, to = f.r += .5;
         int n = (int) Math.ceil(to) + 1;
-        boolean edge = to >= SPHERE;
+        boolean edge = to >= f.size;
         for (int x = -n; x <= n; x++) for (int z = -n; z <= n; z++) for (int y = -n; y <= n; y++) {
             double d = Math.sqrt(x * x + y * y + z * z);
             if (d < from || d >= (edge ? to + 1 : to)) continue;
             var q = f.at.offset(x, y, z);
             if (!l.isLoaded(q)) continue;
             var s = l.getBlockState(q);
-            if (s.isAir() || s.getDestroySpeed(l, q) < 0 || !s.getFluidState().isEmpty() || share(l, q) < .05 || !free(l, f, q)) continue;
+            if (s.isAir() || s.getDestroySpeed(l, q) < 0 || !s.getFluidState().isEmpty() || !f.all && share(l, q) < .05 || !free(l, f, q)) continue;
             if (edge) {
+                if (f.all) continue;   // a hole leaves a clean cut
                 if (s.isCollisionShapeFullBlock(l, q) && l.getRandom().nextInt(3) == 0) l.setBlock(q, Blocks.MAGMA_BLOCK.defaultBlockState(), 2);
                 continue;
             }

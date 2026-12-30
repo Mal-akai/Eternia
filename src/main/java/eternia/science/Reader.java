@@ -78,6 +78,7 @@ class Reader extends Machines.Working {
             return null;
         }
         look.last = look.id;
+        if (deep && who instanceof ServerPlayer p && !eternia.dev.Mock.is(p)) Research.quest(p, "s8");
         double left = MANA;
         for (var d : Direction.values()) if (left > 1e-6) left -= field.spend(l, at.relative(d), left);
         var record = book(who.getName().getString(), deep ? deeper(l, who) : read(l, who));

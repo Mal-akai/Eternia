@@ -78,6 +78,11 @@
     "eternia:garden_core",
     "eternia:nullifying_field",
     "eternia:decaying_field",
-    "eternia:nth_reader"
+    "eternia:nth_reader",
+    "eternia:hard_light_emitter",
+    "eternia:star_engine",
+    "eternia:anti_energy_field",
+    "eternia:second_self",
+    "eternia:singularity_bomb"
   ]
 }
