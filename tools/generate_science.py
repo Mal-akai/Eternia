@@ -58,26 +58,56 @@ for y,h,n in ((9.5,1.2,5),(10.7,1.6,8),(12.3,2.6,11),(14.9,8,13),(22.9,2.8,11),(
     k=n*.42
     airship+=[box(8-k,y,8-n,2*k,h,2*n,'sail'),box(8-n,y,8-k,2*n,h,2*k,'sail'),box(8-n*.75,y+.01,8-n*.75,n*1.5,h-.02,n*1.5,'stripe')]
 airship+=[box(7.6,28.7,7.6,.8,.6,.8,'gold')]
+# ---- Age 3. The generator and the electromagnet have the bar magnet's poles: north (red) to -z.
+def about(b,axis,angle,o=(8,8,8)):b['rotation']={'origin':list(o),'axis':axis,'angle':angle};return b
+generator=[box(1,0,2,14,2,12,'stone'),box(3,3,3,10,10,10,'metal'),box(2.5,2.5,4.5,11,11,1.5,'wire'),box(2.5,2.5,7.25,11,11,1.5,'wire'),box(2.5,2.5,10,11,11,1.5,'wire'),
+ box(4.5,4.5,0,7,7,3,'red'),box(4.5,4.5,13,7,7,3,'white'),box(0,6,6,16,4,4,'metal'),box(6,13,6,4,3,4,'trim'),box(6,0,6,4,3,4,'dark')]
+electromagnet=[box(4.5,4.5,0,7,7,1.5,'red'),box(4.5,4.5,14.5,7,7,1.5,'white'),box(5.5,5.5,1.5,5,5,13,'metal'),box(2.5,2.5,1.5,11,11,1,'dark'),box(2.5,2.5,13.5,11,11,1,'dark')]+[box(3+.4*(i%2),3+.4*(i%2),2.5+i*1.1,10-.8*(i%2),10-.8*(i%2),1.1,'wire') for i in range(10)]
+refinery=[box(0,0,0,16,3,16,'stone'),box(1,3,1,14,8,14,'glass'),box(.5,3,.5,1.5,9,1.5,'metal'),box(14,3,.5,1.5,9,1.5,'metal'),box(.5,3,14,1.5,9,1.5,'metal'),box(14,3,14,1.5,9,1.5,'metal'),
+ box(0,11,0,16,2,16,'metal'),box(5,13,5,6,3,6,'trim'),box(3,4,.8,1.5,8,.4,'gold'),box(11.5,4,.8,1.5,8,.4,'trim'),box(6,4,.8,4,3,.5,'red'),box(6.5,4.5,.7,3,2,.3,'black')]+[box(x,12.9,z,1.5,1.6,1.5,'wire') for x in (2,12.5) for z in (2,12.5)]
+coil=[box(1,0,1,14,2,14,'stone'),box(3,2,3,10,2,10,'dark'),box(6,4,6,4,14,4,'white')]+[box(5.4,4.6+i*1.5,5.4,5.2,.9,5.2,'wire') for i in range(9)]+[
+ box(4,18.5,4,8,3,8,'metal'),box(2.5,19,5,11,2,6,'metal'),box(5,19,2.5,6,2,11,'metal'),box(7,21.5,7,2,3,2,'trim')]
+def wheel(x,y,z,n,w,t='black'):   # an octagon of three slabs on an axle along x, n across the radius
+    k=n*.41
+    return [box(x,y-k,z-n,w,2*k,2*n,t),box(x,y-n,z-k,w,2*n,2*k,t),box(x+.01,y-n*.75,z-n*.75,w-.02,n*1.5,n*1.5,t),box(x-.12,y-n*.45,z-n*.45,w+.24,n*.9,n*.9,'metal')]
+car=[box(2.5,1.6,-4,11,1,24,'dark'),box(3.5,2.6,-4,9,3.6,8,'paint'),box(3.9,6.2,-3.6,8.2,.6,7.6,'paint'),box(4,2.8,-4.6,8,3.2,.7,'metal')]+[box(4.6+i*1.4,3,-4.75,.5,2.8,.2,'black') for i in range(5)]+[
+ box(2.2,4,-4.8,1.8,1.8,1.4,'metal'),box(12,4,-4.8,1.8,1.8,1.4,'metal'),box(2.5,4.3,-5,1.2,1.2,.3,'gold'),box(12.3,4.3,-5,1.2,1.2,.3,'gold'),
+ box(1.6,2.6,4,1,3.2,12.5,'paint'),box(13.4,2.6,4,1,3.2,12.5,'paint'),box(2.6,2.6,3.6,10.8,3.6,.8,'paint'),box(2.6,2.6,16,10.8,3.2,3.6,'paint'),box(3.2,5.8,16.4,9.6,.5,2.9,'dark'),
+ about(box(2.4,6,3.8,11.2,3.4,.35,'glass'),'x',-22.5,(8,6,4)),
+ box(3,2.6,7,4.2,1,3.4,'seat'),box(8.8,2.6,7,4.2,1,3.4,'seat'),box(3,2.6,10.2,4.2,4.2,.9,'seat'),box(8.8,2.6,10.2,4.2,4.2,.9,'seat'),box(3,2.6,12.2,10,1,2.8,'seat'),box(3,2.6,14.9,10,4.2,1,'seat'),
+ about(box(3.6,5.4,5.4,2.6,.3,2.6,'black'),'x',45,(4.9,5.5,6.7)),box(4.7,4.4,5,.5,1.4,1.4,'metal'),
+ box(-.2,4.2,-3.4,2.8,.6,5.6,'paint'),box(13.4,4.2,-3.4,2.8,.6,5.6,'paint'),box(-.2,4.2,12.8,2.8,.6,5.6,'paint'),box(13.4,4.2,12.8,2.8,.6,5.6,'paint'),box(.2,1.8,2.2,2,.5,10.6,'dark'),box(13.8,1.8,2.2,2,.5,10.6,'dark'),
+ box(4,1.4,19.6,8,1,.8,'metal'),box(11,1.2,19,1,1,2.2,'metal'),box(3,3.6,19.5,1.4,1.2,.3,'red'),box(11.6,3.6,19.5,1.4,1.2,.3,'red')]
+for z in (-.6,15.6):
+    for x in (.1,13.9):car+=wheel(x,2.2,z,2.2,2)
+bike=wheel(7.2,3.6,-2,3.6,1.6)+wheel(7.2,3.6,17,3.6,1.6)+[about(box(7.6,3.4,-2.6,.8,9,1.2,'metal'),'x',22.5,(8,3.6,-2)),box(7,3,4,2,1.2,12,'dark'),box(6.2,3,5,3.6,4,5,'metal'),box(5.9,6.2,6,4.2,.6,3,'wire'),
+ box(6.4,7.4,1.6,3.2,2.6,6,'paint'),box(6.8,10,2.4,2.4,.4,4,'gold'),box(6.4,7.4,7.8,3.2,1.2,8,'seat'),box(3.2,12,.6,9.6,.7,.7,'black'),box(7,10.4,-1.4,2,2,1.4,'metal'),box(7.3,10.7,-1.7,1.4,1.4,.4,'gold'),
+ box(5,2.6,8,1,1,9,'metal'),box(6.8,7.4,13,2.4,.6,6,'paint'),box(4.6,4,12,1.8,3.4,4.4,'seat'),box(9.6,4,12,1.8,3.4,4.4,'seat'),box(7.2,5,18.6,1.6,1.4,2.2,'red')]
+motorboat=[box(3,0,-1,10,1,18,'wood'),box(2,.8,0,1.1,3.6,17,'paint'),box(12.9,.8,0,1.1,3.6,17,'paint'),box(2.6,.8,16.4,10.8,3.6,1,'paint'),box(3,.8,-3,10,3.4,3.2,'paint'),box(4.4,1,-5,7.2,3,2.2,'paint'),box(6,1.4,-6.6,4,2.4,1.8,'paint'),
+ box(1.8,4.3,-.2,1.5,.4,17.6,'white'),box(12.7,4.3,-.2,1.5,.4,17.6,'white'),box(3,4.1,-3,10,.3,3.4,'wood'),about(box(3.2,4.2,.4,9.6,2.8,.3,'glass'),'x',-22.5,(8,4.2,.5)),
+ box(5.6,1,3.6,4.8,.9,2.6,'seat'),box(5.6,1,6,4.8,3,.7,'seat'),box(3.2,1,9.4,9.6,.9,2.6,'seat'),box(5.6,1,13,4.8,3.6,3.4,'metal'),box(6,4.6,13.4,4,.6,2.6,'trim'),box(7.3,5.2,14,1.4,2.2,1.4,'stone'),
+ box(7.4,-1,17.2,1.2,4.6,1,'metal'),box(6,-1.2,18.2,4,.8,.3,'gold'),box(7.6,-2.8,18.2,.8,4,.3,'gold'),about(box(6.9,3,1.4,2.2,.3,2.2,'black'),'x',45,(8,3.1,2.5))]
 tex.update(black='minecraft:block/black_concrete',stripe='minecraft:block/red_wool',sail='minecraft:block/white_wool',fire='minecraft:block/orange_concrete')
+tex3=dict(tex,paint='minecraft:block/red_terracotta',seat='minecraft:block/brown_wool',wire='minecraft:block/copper_block')   # what Age 3 adds
 im=Image.new('RGB',(16,16),'#a9adb2');d=ImageDraw.Draw(im)
 d.rectangle([0,0,15,15],outline='#5d6268');d.line([(1,1),(14,1)],fill='#d9dcdf');d.line([(1,1),(1,14)],fill='#d9dcdf');d.line([(2,14),(14,14)],fill='#7c8288');d.line([(14,2),(14,14)],fill='#7c8288')
 d.rectangle([5,5,10,10],fill='#7c8288',outline='#5d6268');d.rectangle([6,6,9,9],fill='#c8744f');d.line([(6,6),(9,6)],fill='#eda37f');d.rectangle([7,7,8,8],fill='#3f6f86')
 for x,y in ((3,3),(12,3),(3,12),(12,12)):d.point((x,y),fill='#4a4f55');d.point((x-1,y-1),fill='#eef0f2')
 p=r/'assets/eternia/textures/block/iron_ward.png';p.parent.mkdir(parents=True,exist_ok=True);im.save(p)
 big={'gui':{'rotation':[20,60,0],'scale':[.3]*3},'ground':{'scale':[.2]*3},'fixed':{'rotation':[0,90,0],'scale':[.33]*3},'thirdperson_righthand':{'rotation':[75,45,0],'translation':[0,2.5,0],'scale':[.2]*3},'firstperson_righthand':{'rotation':[0,45,0],'scale':[.2]*3}}
-for name,els in (('research_desk',desk),('bar_magnet',magnet),('drive_shaft',shaft),('gearbox',gearbox),('steam_boiler',boiler),('mana_pump',pump),('lathe',lathe),('wind_wheel',wind(0)),('water_wheel',water(0)),('iron_ward',None),('hoist',hoist),('cannon',cannon(0))):
+for name,els in (('research_desk',desk),('bar_magnet',magnet),('drive_shaft',shaft),('gearbox',gearbox),('steam_boiler',boiler),('mana_pump',pump),('lathe',lathe),('wind_wheel',wind(0)),('water_wheel',water(0)),('iron_ward',None),('hoist',hoist),('cannon',cannon(0)),('arcana_generator',generator),('electromagnet',electromagnet),('arcane_refinery',refinery),('arc_coil',coil)):
     b='eternia:block/'+name
     if els is None: write('assets/eternia/models/block/'+name,{'parent':'minecraft:block/cube_all','textures':{'all':b}})
     else:
-        base={'parent':'minecraft:block/block','textures':tex if name in ('research_desk','gearbox','wind_wheel','water_wheel') else {**tex,'particle':tex['metal']}}
+        base={'parent':'minecraft:block/block','textures':tex if name in ('research_desk','gearbox','wind_wheel','water_wheel') else {**(tex3 if name in ('arcana_generator','electromagnet','arcane_refinery','arc_coil') else tex),'particle':tex['metal']}}
         write('assets/eternia/models/block/'+name,{**base,**({'display':big} if 'wheel' in name else {}),'elements':els})
         if 'wheel' in name: write('assets/eternia/models/block/'+name+'_turned',{**base,'elements':wind(45) if name=='wind_wheel' else water(22.5)})
     write('assets/eternia/items/'+name,{'model':{'type':'minecraft:model','model':b}})
     write('data/eternia/loot_table/blocks/'+name,{'type':'minecraft:block','pools':[{'rolls':1,'condition':{'type':'minecraft:survives_explosion'},'entries':[{'type':'minecraft:item','name':'eternia:'+name}]}]})
 write('assets/eternia/blockstates/research_desk',{'variants':{'':{'model':'eternia:block/research_desk'}}})
 turn=dict(north={},east={'y':90},south={'y':180},west={'y':270},up={'x':270},down={'x':90})
-for name in ('bar_magnet','mana_pump'): write('assets/eternia/blockstates/'+name,{'variants':{'facing='+k:{'model':'eternia:block/'+name,**v} for k,v in turn.items()}})
-for name in ('gearbox','steam_boiler','lathe','iron_ward','hoist'): write('assets/eternia/blockstates/'+name,{'variants':{'':{'model':'eternia:block/'+name}}})
+for name in ('bar_magnet','mana_pump','arcana_generator'): write('assets/eternia/blockstates/'+name,{'variants':{'facing='+k:{'model':'eternia:block/'+name,**v} for k,v in turn.items()}})
+for name in ('gearbox','steam_boiler','lathe','iron_ward','hoist','arcane_refinery'): write('assets/eternia/blockstates/'+name,{'variants':{'':{'model':'eternia:block/'+name}}})
 write('assets/eternia/blockstates/drive_shaft',{'variants':{'axis='+k:{'model':'eternia:block/drive_shaft',**v} for k,v in dict(x={'x':90,'y':90},y={},z={'x':90}).items()}})
 for name in ('wind_wheel','water_wheel'):
     write('assets/eternia/blockstates/'+name,{'variants':{'axis=%s,turn=%s'%(a,t):{'model':'eternia:block/'+name+('_turned' if t=='true' else ''),**({'y':90} if a=='z' else {})} for a in 'xz' for t in ('false','true')}})
@@ -87,6 +117,24 @@ for a in (1,2,3): write('assets/eternia/models/block/cannon_%d'%a,{'parent':'min
 write('assets/eternia/blockstates/cannon',{'variants':{'aim=%d,facing=%s,powered=%s'%(a,f,p):{'model':'eternia:block/cannon'+('_%d'%a if a else ''),**turn[f]} for a in range(4) for f in ('north','east','south','west') for p in ('false','true')}})
 write('assets/eternia/models/block/airship_body',{'textures':tex,'elements':airship})
 write('assets/eternia/items/airship_body',{'model':{'type':'minecraft:model','model':'eternia:block/airship_body'}})
+write('assets/eternia/blockstates/arc_coil',{'variants':{'powered=%s'%p:{'model':'eternia:block/arc_coil'} for p in ('false','true')}})
+back=dict(north='south',south='north',east='west',west='east',up='down',down='up')
+write('assets/eternia/blockstates/electromagnet',{'variants':{'facing=%s,powered=%s,strength=%d'%(f,p,n):{'model':'eternia:block/electromagnet'+('_swapped' if p=='true' else ''),**turn[f]} for f in turn for p in ('false','true') for n in range(4)}})
+write('assets/eternia/models/block/electromagnet_swapped',{'parent':'eternia:block/electromagnet','textures':{'red':tex['white'],'white':tex['red']}})
+# Copper cable: a bound core and an arm to each side it joins.
+ends=dict(tex3,particle=tex3['wire'],wool='minecraft:block/brown_wool')
+write('assets/eternia/models/block/copper_cable',{'parent':'minecraft:block/block','textures':ends,'elements':[box(6,6,6,4,4,4,'wool'),box(5.75,5.75,7.25,4.5,4.5,1.5,'wire')]})
+write('assets/eternia/models/block/copper_cable_arm',{'textures':ends,'elements':[box(6.5,6.5,0,3,3,6,'wool'),box(6.25,6.25,2,3.5,3.5,1,'wire')]})
+write('assets/eternia/blockstates/copper_cable',{'multipart':[{'apply':{'model':'eternia:block/copper_cable'}}]+[{'when':{k:'true'},'apply':{'model':'eternia:block/copper_cable_arm',**v}} for k,v in turn.items()]})
+write('assets/eternia/models/item/copper_cable',{'parent':'minecraft:block/block','textures':ends,'elements':[box(6,6,0,4,4,16,'wool')]+[box(5.7,5.7,z,4.6,4.6,1.4,'wire') for z in (0,3.6,7.3,11,14.6)]})
+write('assets/eternia/items/copper_cable',{'model':{'type':'minecraft:model','model':'eternia:item/copper_cable'}})
+write('data/eternia/loot_table/blocks/copper_cable',{'type':'minecraft:block','pools':[{'rolls':1,'condition':{'type':'minecraft:survives_explosion'},'entries':[{'type':'minecraft:item','name':'eternia:copper_cable'}]}]})
+for name,els in (('car',car),('motorbike',bike),('motorboat',motorboat)):
+    write('assets/eternia/models/block/'+name+'_body',{'textures':tex3,'elements':els,'display':{'gui':{'rotation':[25,215,0],'scale':[.5]*3}}})
+    write('assets/eternia/items/'+name+'_body',{'model':{'type':'minecraft:model','model':'eternia:block/'+name+'_body'}})
+    # In the bag the vehicle is its own picture.
+    write('assets/eternia/models/item/'+name,{'parent':'minecraft:block/block','textures':tex3,'elements':els,'display':{'gui':{'rotation':[25,215,0],'translation':[0,1.5 if name!='motorbike' else 0,0],'scale':[.52]*3},'ground':{'scale':[.3]*3},'fixed':{'rotation':[0,90,0],'scale':[.5]*3},'thirdperson_righthand':{'rotation':[75,45,0],'translation':[0,2.5,0],'scale':[.25]*3},'firstperson_righthand':{'rotation':[0,45,0],'scale':[.25]*3}}})
+    write('assets/eternia/items/'+name,{'model':{'type':'minecraft:model','model':'eternia:item/'+name}})
 # Fast Rail: steel rails on close dark sleepers, drawn from above.
 def rail(name,bend):
     im=Image.new('RGBA',(16,16));d=ImageDraw.Draw(im)
@@ -150,11 +198,27 @@ d.polygon([(1,12),(5,8),(8,9),(4,15),(1,15)],fill='#8a5a35',outline=O);d.line([(
 c=canvas('airship');d=c[1]
 d.ellipse([1,0,14,10],fill='#efe9dc',outline=O);d.rectangle([6,1,9,9],fill='#b03a2e');d.arc([2,1,13,9],150,280,fill='#ffffff');d.line([(4,9),(5,12)],fill=O);d.line([(11,9),(10,12)],fill=O)
 d.rectangle([4,12,11,15],fill=O);d.rectangle([5,12,10,14],fill='#8a5a35');d.line([(5,12),(10,12)],fill='#b98250');save(c)
+c=canvas('arc_gauntlet');d=c[1]
+# A leather cuff wound with copper, steel knuckles, and a spark between two prongs.
+d.polygon([(1,11),(5,7),(10,12),(6,15),(3,15)],fill='#6e4526',outline=O)
+for a,b in (((2,12),(5,15)),((4,10),(7,13)),((6,8),(9,12))):d.line([a,b],fill='#c8744f');d.point(a,fill='#f0b08d')
+d.polygon([(5,7),(8,3),(12,3),(13,8),(10,12)],fill='#8b9199',outline=O);d.line([(7,6),(9,4),(11,4)],fill='#e4e8ec');d.line([(10,10),(12,8)],fill='#5d6268');d.line([(8,8),(11,5)],fill='#5d6268');d.line([(9,9),(12,6)],fill='#5d6268')
+d.rectangle([8,6,9,7],fill='#6fd6ff');d.point((8,6),fill='#ffffff')
+d.line([(9,2),(10,0)],fill='#c8744f');d.line([(13,5),(15,4)],fill='#c8744f')
+for x,y in ((11,1),(12,2),(13,1),(14,2),(15,3)):d.point((x,y),fill='#9fe4ff')
+d.point((13,2),fill='#ffffff');d.point((12,1),fill='#ffffff')
+save(c)
+c=canvas('mind_scanner');d=c[1]
+d.arc([1,0,14,13],180,360,fill=O,width=3);d.arc([2,1,13,12],185,355,fill='#c8744f');d.line([(1,7),(1,10)],fill=O,width=2);d.line([(14,7),(14,10)],fill=O,width=2)
+for x in (0,12):d.ellipse([x,8,x+3,12],fill='#a9adb2',outline=O)
+d.rectangle([4,7,11,15],fill=O);d.rectangle([5,8,10,12],fill='#17303c');d.rectangle([5,13,10,14],fill='#8a5a35');d.point((6,13),fill='#ff6a55');d.point((9,13),fill='#c8744f')
+for x,y in ((5,10),(6,10),(7,8),(8,12),(9,10),(10,10),(7,9),(8,11)):d.point((x,y),fill='#8dffb0')
+save(c)
 lang=r/'assets/eternia/lang/en_us.json';s=lang.read_text()
-for k,v in {'block.eternia.research_desk':'Research Desk','block.eternia.bar_magnet':'Bar Magnet','block.eternia.drive_shaft':'Drive Shaft','block.eternia.gearbox':'Gearbox','block.eternia.wind_wheel':'Wind Wheel','block.eternia.water_wheel':'Water Wheel','block.eternia.steam_boiler':'Steam Boiler','block.eternia.mana_pump':'Mana Pump','block.eternia.lathe':'Lathe','block.eternia.iron_ward':'Iron Ward','block.eternia.hoist':'Hoist','block.eternia.cannon':'Cannon','block.eternia.fast_rail':'Fast Rail','item.eternia.repeating_crossbow':'Repeating Crossbow','item.eternia.iron_bolt':'Iron Bolt','item.eternia.rifle':'Rifle','item.eternia.iron_shot':'Iron Shot','item.eternia.copper_shot':'Copper Shot','item.eternia.cannonball':'Cannonball','item.eternia.airship':'Airship','entity.eternia.airship':'Airship','item.eternia.machine_parts':'Machine Parts','item.eternia.scholars_lens':'Scholar’s Lens','item.eternia.mana_gauge':'Mana Gauge','itemGroup.eternia.science':'Eternia Science'}.items():
+for k,v in {'block.eternia.research_desk':'Research Desk','block.eternia.bar_magnet':'Bar Magnet','block.eternia.drive_shaft':'Drive Shaft','block.eternia.gearbox':'Gearbox','block.eternia.wind_wheel':'Wind Wheel','block.eternia.water_wheel':'Water Wheel','block.eternia.steam_boiler':'Steam Boiler','block.eternia.mana_pump':'Mana Pump','block.eternia.lathe':'Lathe','block.eternia.iron_ward':'Iron Ward','block.eternia.hoist':'Hoist','block.eternia.cannon':'Cannon','block.eternia.fast_rail':'Fast Rail','item.eternia.repeating_crossbow':'Repeating Crossbow','item.eternia.iron_bolt':'Iron Bolt','item.eternia.rifle':'Rifle','item.eternia.iron_shot':'Iron Shot','item.eternia.copper_shot':'Copper Shot','item.eternia.cannonball':'Cannonball','item.eternia.airship':'Airship','entity.eternia.airship':'Airship','item.eternia.machine_parts':'Machine Parts','item.eternia.scholars_lens':'Scholar’s Lens','item.eternia.mana_gauge':'Mana Gauge','block.eternia.copper_cable':'Copper Cable','block.eternia.arcana_generator':'Arcana Generator','block.eternia.electromagnet':'Electromagnet','block.eternia.arcane_refinery':'Arcane Refinery','block.eternia.arc_coil':'Arc Coil','item.eternia.arc_gauntlet':'Arc Gauntlet','item.eternia.mind_scanner':'Mind Scanner','item.eternia.car':'Car','entity.eternia.car':'Car','item.eternia.motorbike':'Motorbike','entity.eternia.motorbike':'Motorbike','item.eternia.motorboat':'Motorboat','entity.eternia.motorboat':'Motorboat','itemGroup.eternia.science':'Eternia Science'}.items():
     if '"'+k+'"' not in s:s=s.replace('{\n','{\n  "'+k+'": "'+v+'",\n',1)
 lang.write_text(s);json.loads(s)
-for tool,name in [('axe',n) for n in ('research_desk','gearbox','wind_wheel','water_wheel')]+[('pickaxe',n) for n in ('bar_magnet','drive_shaft','steam_boiler','mana_pump','lathe','iron_ward','hoist','cannon','fast_rail')]:
+for tool,name in [('axe',n) for n in ('research_desk','gearbox','wind_wheel','water_wheel')]+[('pickaxe',n) for n in ('bar_magnet','drive_shaft','steam_boiler','mana_pump','lathe','iron_ward','hoist','cannon','fast_rail','copper_cable','arcana_generator','electromagnet','arcane_refinery','arc_coil')]:
     p=r/('data/minecraft/tags/block/mineable/'+tool+'.json');t=json.loads(p.read_text()) if p.exists() else {'values':[]}
     if 'eternia:'+name not in t['values']:t['values'].append('eternia:'+name)
     p.write_text(json.dumps(t,indent=2)+'\n')

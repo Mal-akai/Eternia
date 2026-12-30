@@ -97,7 +97,7 @@ final class Machines {
             if (Metals.capacity(l.getBlockState(to)) <= 0) return "{-Nothing to fill.} Its **red end** must touch **iron**.";
             double w = Works.of(l).watts(at);
             if (w > 0) return "{+Pumping} with **" + watts(w) + "**. " + Science.charge(l, to);
-            return Works.of(l).stored(at) < 1 ? "{-No power.} Join it to a wheel or boiler with **Drive Shafts**." : "{-Not moving.} The iron is full, or there is no Mana to take.";
+            return Works.of(l).stored(at) < 1 ? "{-No power.} Join it to a wheel or boiler with **Drive Shafts**, or to a generator with **Copper Cable**." : "{-Not moving.} The iron is full, or there is no Mana to take.";
         }
     }
 
@@ -108,9 +108,9 @@ final class Machines {
             if (!(l.getBlockEntity(at.above()) instanceof Container in)) return "Put a **dropper on top** with iron and copper ingots.";
             if (!(l.getBlockEntity(at.below()) instanceof Container out)) return "Put a **barrel underneath** for the parts.";
             if (!Works.stock(in)) return "It needs **2 iron ingots** and **1 copper ingot** on top.";
-            if (Works.space(out) < 0) return "{-The barrel is full.}";
+            if (Works.space(out, Science.PARTS.get(), 3) < 0) return "{-The barrel is full.}";
             double w = Works.of(l).watts(at);
-            return w > 0 ? "{+Cutting} with **" + watts(w) + "** of 1.0 kW." : "{-No power.} Join it to a wheel or boiler with **Drive Shafts**.";
+            return w > 0 ? "{+Cutting} with **" + watts(w) + "** of 1.0 kW." : "{-No power.} Join it to a wheel or boiler with **Drive Shafts**, or to a generator with **Copper Cable**.";
         }
     }
 
@@ -127,7 +127,7 @@ final class Machines {
             int n = Transport.chain(l, at);
             if (n == 0) return "{-No chain.} Hang **iron chains** under it, up to **" + Transport.CHAIN + "**.";
             double w = Works.of(l).stored(at) / 2;
-            return w < 1 ? "{-No power.} Join it to a wheel or boiler with **Drive Shafts**." : "{+Ready.} **" + n + " blocks** of chain, up to **" + one(Transport.speed(w * 2, 1)) + " metres a second**. Stand at the chain to rise, **sneak to go down**.";
+            return w < 1 ? "{-No power.} Join it to a wheel or boiler with **Drive Shafts**, or to a generator with **Copper Cable**." : "{+Ready.} **" + n + " blocks** of chain, up to **" + one(Transport.speed(w * 2, 1)) + " metres a second**. Stand at the chain to rise, **sneak to go down**.";
         }
     }
 
@@ -186,6 +186,10 @@ final class Machines {
         var l = p.level();
         if (block instanceof Cannon) {
             s = s.cycle(Cannon.AIM);
+            l.setBlock(at, s, 2);
+        }
+        if (block instanceof Grid.Electromagnet) {
+            s = s.cycle(Grid.Electromagnet.LEVEL);
             l.setBlock(at, s, 2);
         }
         if (block instanceof Boiler) {
