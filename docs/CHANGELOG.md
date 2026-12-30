@@ -2127,3 +2127,10 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - 48 original pixel glyphs: eight native-law paths plus their 40 skills. Separate atlas keeps all legacy tiles and ability IDs unchanged. Files: AbilityIcons.java, tools/generate_law_icons.py, law_atlas.png and docs/art/law_icons_preview.png.
 - Generator verifies dimensions and 48 unique cells; preview inspected. Client render and CI pending.
+# Painted enchanting and Codex — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys after the forge screens.
+
+- Forge relief tools used to paint enchanting table, rune trace board, recessed slots, leather Codex frame and sidebar tabs. Nine-slice frame scales to GUI size; interaction bounds and existing content panels unchanged.
+- Files: PaintedMenus, EnchantingScreen, RuneScreen, Codex, tools/painted_menus.py and painted textures, docs/art/painted_menus_preview.png.
+- Generator ran, preview inspected; actual GUI scales, live client and CI pending. Existing sections only.
