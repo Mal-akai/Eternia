@@ -123,14 +123,12 @@ public final class Codex extends Screen implements CharacterPanel.Host {
 
     private void frame(GuiGraphicsExtractor g, int mx, int my, float dt) {
         // Frame.
-        g.fill(MARGIN - 2, MARGIN - 2, width - MARGIN + 2, height - MARGIN + 2, EDGE);
-        g.fill(MARGIN - 1, MARGIN - 1, width - MARGIN + 1, height - MARGIN + 1, NIGHT);
-        stars(g);
+        eternia.client.PaintedMenus.codex(g,MARGIN-2,MARGIN-2,width-2*MARGIN+4,height-2*MARGIN+4);
         g.text(font, "E T E R N I A   ·   C O D E X", MARGIN + 8, MARGIN + 8, GOLD, true);
         String sub = "✦ Appearance";
         // In the header, where no page's text can run into it.
         int version = width - MARGIN - 18 - font.width(sub) - font.width(VERSION);
-        g.text(font, VERSION, version, MARGIN + 8, 0xff5e5143, false);
+        g.text(font, VERSION, version, MARGIN + 8, MUTED, false);
         if (MARGIN + 170 + font.width(HINTS[section]) + 8 < version) g.text(font, HINTS[section], MARGIN + 170, MARGIN + 8, MUTED, false);
         g.text(font, sub, width - MARGIN - 8 - font.width(sub), MARGIN + 8, GOLD, false);
         g.horizontalLine(MARGIN + 4, width - MARGIN - 5, MARGIN + HEADER - 4, 0xff3d3424);
@@ -140,8 +138,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
             if (!shown(i)) continue;
             int x = sectionX(), y = sectionY(i);
             boolean on = i == section, hover = inside(mx, my, x, y, SECTION_W, rowHeight());
-            g.fill(x, y, x + SECTION_W, y + rowHeight(), on ? 0xff2a2215 : hover ? 0xff2b2119 : 0xff1e1712);
-            if (on) g.fill(x, y, x + 2, y + rowHeight(), GOLD);
+            eternia.client.PaintedMenus.tab(g,x,y,SECTION_W,rowHeight(),on,hover);
             g.text(font, GLYPHS[i], x + 7, y + (rowHeight() - 8) / 2, on ? GOLD : CREAM, false);
             g.text(font, NAMES[i], x + 20, y + (rowHeight() - 8) / 2, on ? GOLD : CREAM, false);
         }
@@ -164,18 +161,6 @@ public final class Codex extends Screen implements CharacterPanel.Host {
         p.extractRenderState(g, mx - cx, my - cy, dt);
         g.pose().popMatrix();
         g.disableScissor();
-    }
-
-    /** A faint fixed starfield behind the frame. */
-    private void stars(GuiGraphicsExtractor g) {
-        long seed = 0x5eed;
-        for (int i = 0; i < 90; i++) {
-            seed = seed * 6364136223846793005L + 1442695040888963407L;
-            int x = MARGIN + (int) ((seed >>> 33) % Math.max(1, width - 2 * MARGIN));
-            int y = MARGIN + (int) ((seed >>> 13) % Math.max(1, height - 2 * MARGIN));
-            int a = 0x30 + (int) ((seed >>> 50) & 0x3f);
-            g.fill(x, y, x + 1, y + 1, (a << 24) | 0xdfe8ff);
-        }
     }
 
     static boolean inside(double mx, double my, int x, int y, int w, int h) { return mx >= x && my >= y && mx < x + w && my < y + h; }

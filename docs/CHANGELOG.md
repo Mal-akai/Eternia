@@ -2093,3 +2093,12 @@ Both ran locally. Repeating generation produced identical files. Check small inv
 - Genesis preview, protected landscaping, surface biome painting, bounded progress, pause/cancel and conditional session undo.
 - Herd, predator and shooting-star admin events; first local grazer migration.
 - Native biome paint is separate from surface landscaping. No donor-world imports or structural regeneration.
+
+
+# Painted enchanting and Codex — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys after the forge screens.
+
+- Forge relief tools used to paint enchanting table, rune trace board, recessed slots, leather Codex frame and sidebar tabs. Nine-slice frame scales to GUI size; interaction bounds and existing content panels unchanged.
+- Files: PaintedMenus, EnchantingScreen, RuneScreen, Codex, tools/painted_menus.py and painted textures, docs/art/painted_menus_preview.png.
+- Generator ran, preview inspected; actual GUI scales, live client and CI pending. Existing sections only.
