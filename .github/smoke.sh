@@ -75,6 +75,9 @@ echo "--- client run arguments"; grep -i "quickplay" build/moddev/clientRunProgr
 echo "--- client (exit $code)"; show smoke-client.log
 check_crash smoke-client.log
 grep -q "\-atlas" smoke-client.log || fail "client never loaded textures (graphics did not start)" smoke-client.log
+# The One must stand in front of the White Room's sky even when the sky arrived later: his dark leg, not pale sky (78), is here.
+leg=$(convert screens/ui-16-the-one-close.png -crop 16x16+580+440 +repage -colorspace Gray -format '%[fx:int(100*mean)]' info: 2>/dev/null)
+[ "${leg:-100}" -lt 50 ] || fail "The One is invisible in the White Room (brightness ${leg:-no picture})" smoke-client.log
 grep -q "Eternia smoke: enchantment visuals OK" smoke-client.log || fail "enchantment visuals: $(grep -o "enchantment visuals FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: enchanting table OK" smoke-client.log || fail "enchanting table: $(grep -o "enchanting table FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: enchanting by hand OK" smoke-client.log || fail "a traced pattern did not enchant the item on the screen" smoke-client.log

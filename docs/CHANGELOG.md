@@ -5,6 +5,14 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# The One is visible again — 29 Dec 2026
+
+Author: Claude. Reported by GOD/Noxys from the player test.
+
+- **The One no longer vanishes in the White Room.** His new body does not hide what is behind it from later drawing, so when the white sky reached a player's game after him, it painted over him. The sky is now always drawn first.
+- **He can be seen from far away.** Walking about 20 blocks back used to put him outside the sky dome.
+- The launch test raises the sky after him and checks that he is still there.
+
 # Science: Ages 1 and 2 are complete — 29 Dec 2026
 
 Author: Claude. All 12 technologies of the first two ages can be learned now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).
