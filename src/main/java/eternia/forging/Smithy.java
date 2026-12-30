@@ -209,6 +209,7 @@ public final class Smithy {
     /** Raise when the numbers below change: older gear picks up the new ones the next time it is worn or held. */
     static final int REVISION=2;
     static void refresh(ItemStack stack,Plan plan){
+        if(plan.armour())mythrilLook(stack,plan);
         var tag=Heritage.read(stack);
         if(tag.getIntOr("forgeRev",1)>=REVISION)return;
         int q=tag.getIntOr("quality",60),rank=Heritage.rank(Heritage.growth(stack).xp());
@@ -216,6 +217,17 @@ public final class Smithy {
         stack.set(DataComponents.MAX_DAMAGE,Math.max(stack.getMaxDamage(),plan.life(q)+50*rank));
         tag.putInt("forgeRev",REVISION);
         stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
+    }
+    /** First art prototype: solid Mythril plate only. All alloys and other metals retain their existing visuals.
+     *  Existing forged pieces migrate their visual components next time worn, without rewriting their plan or stats. */
+    static void mythrilLook(ItemStack stack,Plan plan){
+        if(!plan.armour()||plan.count(Metal.MYTHRIL)!=4)return;
+        var model=id("mythril_"+TOOLS[plan.tool()].toLowerCase(Locale.ROOT));
+        if(model.equals(stack.get(DataComponents.ITEM_MODEL)))return;
+        stack.set(DataComponents.ITEM_MODEL,model);
+        stack.remove(DataComponents.DYED_COLOR);
+        stack.set(DataComponents.EQUIPPABLE,Equippable.builder(Heritage.slot(plan)).setEquipSound(SoundEvents.ARMOR_EQUIP_IRON)
+            .setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID,id("forged_mythril"))).build());
     }
     /** The item's own modifiers with every forged number written fresh, for this quality and this many growth stages. */
     static ItemAttributeModifiers stats(Plan plan,int q,int rank,ItemAttributeModifiers from){
@@ -276,7 +288,7 @@ public final class Smithy {
         lore.add(Component.literal("Forged by "+maker));
         stack.set(DataComponents.LORE,new ItemLore(lore.stream().<Component>map(c->c.copy().withStyle(s->s.withItalic(false))).toList()));
         stack.set(DataComponents.ITEM_MODEL,id("forged_"+TOOLS[tool].toLowerCase(Locale.ROOT)));
-        if(plan.armour())return stack;
+        if(plan.armour()){mythrilLook(stack,plan);return stack;}
         stack.set(DataComponents.CUSTOM_MODEL_DATA,new CustomModelData(List.of(),List.of(),List.of(),
             List.of(plan.tint(),plan.support().color,new int[]{0x95633c,0x673f36,0x497d66}[plan.grip()])));
         return stack;

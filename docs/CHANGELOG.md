@@ -2093,3 +2093,12 @@ Both ran locally. Repeating generation produced identical files. Check small inv
 - Genesis preview, protected landscaping, surface biome painting, bounded progress, pause/cancel and conditional session undo.
 - Herd, predator and shooting-star admin events; first local grazer migration.
 - Native biome paint is separate from surface landscaping. No donor-world imports or structural regeneration.
+
+
+# Solid Mythril forged armour prototype — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys: one metal first, review before expanding.
+
+- Original Mythril armour UVs and four custom inventory sprites; item/equipment models selected on solid Mythril plans only. Existing solid Mythril worn armour migrates appearance without changing saved plan, quality or stats. All other materials retain current visuals.
+- Files: Smithy, tools/generate_mythril_armour.py, forged_mythril equipment assets and mythril item models/textures, docs/art/mythril_armour_preview.png.
+- Generated and inspected atlas preview; client and CI pending. No new section/version bump.
