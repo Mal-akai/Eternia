@@ -53,8 +53,14 @@ Everything on the tree follows from this table. A moving magnet pushes current t
 | Steam Boiler | 16 coal, 8 iron, 8 copper | 8 min | kill a Steam Mephit | Steam Boiler |
 | Iron Wards | 2 iron blocks, 4 copper | 6 min | be hit by a magic attack | 2 Iron Wards |
 | Mana Gauge | 1 compass, 8 iron | 6 min | fill iron with a magnet | Mana Gauge |
+| Arcana Generator | 24 copper, 12 iron, 16 redstone, 6 parts | 12 min | see lightning hit a lightning rod | Arcana Generator, 16 Copper Cable |
+| Electromagnets | 12 iron, 12 copper, 1 Bar Magnet | 10 min | fill a block of iron completely | Electromagnet |
+| Arcane Refining | 16 raw iron, 16 raw copper, 2 Mythril, 4 parts | 12 min | forge with Pure Mythril, then hold it | Arcane Refinery |
+| Mind Scanner | 8 amethyst, 4 gold, 8 redstone | 10 min | look at 10 kinds of creature through a lens | Mind Scanner |
+| Arc Weapons | 16 copper, 2 iron blocks, 16 redstone, 4 amethyst | 12 min | kill a wet monster with lightning or a spell | Arc Gauntlet, Arc Coil |
+| Engines | 24 iron, 16 coal, 4 leather, 8 parts | 12 min | ride a horse for 1,000 blocks | Motorbike, Car, Motorboat |
 
-That is all of Ages 1 and 2. The other 36 are on the tree and marked as not in the game yet. Admins: `/science grant|clear <players> <id|all>`.
+That is all of Ages 1 to 3. The other 30 are on the tree and marked as not in the game yet. Admins: `/science grant|clear <players> <id|all>`.
 
 **Iron** holds 2 Mana per ingot in it (a block of iron 18, an anvil 62, a cauldron 14, a hopper 10, a trapdoor 8, a door 4 in each half). Copper and gold blocks, and lightning rods, carry it.
 
@@ -94,10 +100,43 @@ A ward is 9 ingots of iron plate, so it holds **18 Mana**. A spell that hurts so
 - **Fast Rails:** Minecraft holds carts to 8 m/s however hard they are pushed. On straight, level Fast Rails they go up to **20 m/s**. They still need powered rails to push them, and slow down by themselves before a bend, a slope or the end.
 - **Airship:** 4 seats, 27 slots, 2,200 m³ of air. Lift = volume × 1.2 kg × (1 − 288 K / inside temperature): **270 grams a cubic metre at 100 °C**. The ship weighs 250 kg and each person 80. Alone it floats level at **56 °C**. The burner gives 3 MW, so 1 coal lasts 8 seconds of burning, and warming it from cold takes about 5 coal. 2,900 kg of ship and air are slow to start and slow to stop. The engine reaches about 6 m/s on coal from the same hold. Storms carry it along. **Jump** burns, **Sprint** vents, WASD steers. The balloon is drawn smaller than 2,200 m³, or nobody could park it, and only the hull bumps into things.
 
+### Electricity
+
+- **Arcana Generator:** takes up to 16 kW from a shaft and turns **90%** into electricity at 240 volts. Its mirror half works on Mana: put charged iron at the **white end**, and as the Mana runs out of the red end it gives up to 4 kJ a point, times the difference in level. That is always less than a pump spent to lift it, and Mana that a magnet holds in place gives nothing.
+- **Copper Cable** carries power round corners, to every machine it touches. Loss = current² × resistance: a metre of 2.5 mm² copper is 0.0069 ohms each way. **10 blocks at 16 kW lose 4%, at 4 kW 1%.** Blocks of copper are so thick that they lose next to nothing. The Mana Pump, Hoist and Lathe have a small motor and run on cable too. Cable carries Mana as any copper does, so keep it off iron you want to keep charged.
+- **Electromagnet:** set to 1, 2, 4 or 8 times a Bar Magnet. The field goes with the current and the heat with its square: **62.5 W, 250 W, 1 kW or 4 kW**. It works up to 6 blocks away by the same cube law, and no pull can fill iron past full. **Redstone swaps the poles.** Lifting Mana into iron is work, and it takes that from the cable as well (up to 4 kJ a point), so switching one on and off makes no free power. Either pole pulls **loose iron things**, iron golems, and people in iron armour.
+- **Arcane Refinery:** 4 kW. Dropper on top, barrel underneath. 2 raw iron, copper or gold make **3 ingots for 40 kJ**. With charged iron beside it, 1 Mana a batch sorts the ore and it makes **4**. **3 Mythril make 1 Pure Mythril for 120 kJ, or 2 with Mana.**
+
+### Arc weapons
+
+- **Arc Coil:** a Tesla coil. Sparks are as long as John Freau's rule says real ones are: 1.7 inches times the root of the watts, **5.5 blocks at 16 kW**. Once a second it strikes the nearest thing, **whoever that is**, for 1 damage per 2 kJ (8 at most), and jumps to 2 more. It needs a redstone signal, uses nothing while nobody is near, and a **lightning rod** that is closer takes the spark.
+- **Arc Gauntlet:** 27 ingots of iron hold **54 Mana**. It fills from charged iron, or 3 a second from land that has at least half its Mana. **6 damage up to 12 blocks, every 1.2 seconds, for 2 Mana a point.** That Mana goes back to the land where it lands. The tip decides the element: copper for **lightning** (jumps to 2 more monsters, losing 30% each time), blaze powder for **fire** (burns one), packed ice for **ice** (slows up to 3). It is arcana, so Iron Wards stop it.
+- Lightning does **half as much again to anything wet**, and jumps 6 blocks from it instead of 4. **Metal armour helps against it**, 10% a piece: it leads the current round the body, like the suits of people who work on live power lines.
+
+### Mind Scanner
+
+Brains run on electric signals, and people shape arcana without thinking. Use it on a creature to read what it is really doing: angry and at whom, afraid, hungry, in love, holding a grudge, and what it runs from. While it is in either hand it warns of anything within 24 blocks that wants to hurt you, through walls, and says where it is. The mindless have targets but no feelings. For players it goes by whom they hit in the last 10 seconds.
+
+### Engines
+
+They burn gas made from coal, as real cars did in the 1940s. **20% of the heat reaches the wheels.** Force = power / speed, so they pull hard at first and less later.
+
+| | Empty | Power | Seats | One coal lasts |
+|---|---|---|---|---|
+| Car | 900 kg | 20 kW | 4 | 4 minutes |
+| Motorbike | 180 kg | 10 kW | 2 | 8 minutes |
+| Motorboat | 300 kg | 20 kW, half lost at the propeller | 3 | 4 minutes |
+
+- **The ground matters.** Grip and rolling loss: road 0.8 and 1.5%, gravel and paths 0.6 and 3%, soft ground 0.5 and 6%, sand and snow 0.35 and 15%, ice 0.1 and 1%. Tyres cannot push, brake or turn harder than their grip, so braking distance grows with the square of the speed and ice makes you slide.
+- A car does about 30 m/s at best on a road and 22 on grass. Climbing a block costs the energy to lift the car. A motorboat reaches 12 m/s.
+- Running into something: v² / 40 damage (10 at 20 m/s), and the car slows by the momentum it gives. Hitting a wall at more than 10 m/s hurts everyone inside, v² / 100.
+
 Test values, chosen for play and not measured in any lab: 2 Mana per ingot, the 10 minute half-life, how fast lines work, 2 Mana per point of spell damage, 2 kJ per Mana, wind speeds.
 
 ## For developers
 
-Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Airship` the airship, `Wards` the iron wards. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
+Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
+
+Age 3 sources: resistivity of copper 1.72e-8 ohm metres (textbook); John Freau's rule for spark length is an empirical one from hobby Tesla coils; wood and coal gas cars of the 1940s.
 
 Sources: symmetrical Maxwell equations and the force on a magnetic charge, arXiv physics/0508099. Fission energy and the neutrinos' share, arXiv 1212.6625. Curie temperatures, supermagnete.de. Wind power, Betz limit, steam pressure against temperature and the Carnot limit are textbook formulas; the boiler uses the engineer's rule (T/100)⁴ bar, which gives 10.5 at 180 °C where steam tables say 10.0.

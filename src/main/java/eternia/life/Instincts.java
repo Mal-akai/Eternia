@@ -97,7 +97,12 @@ public final class Instincts {
         mind.threat = from;
         mind.afraidUntil = m.level().getGameTime() + ticks;
     }
-    static boolean afraid(Mob m) { return m.hasData(MIND) && m.level().getGameTime() < m.getData(MIND).afraidUntil; }
+    /** Kept going by magic or by simple urges: there is no mind to read. */
+    public static boolean mindless(LivingEntity m) { return m.typeHolder().is(MINDLESS); }
+    public static boolean hungry(LivingEntity m) { var s = Growth.story(m); return !s.unwritten() && s.hungry(m.level().getGameTime()); }
+    /** Whether it still holds what this player did against them. */
+    public static boolean resents(LivingEntity m, LivingEntity who) { var s = Growth.story(m); return m.level().getGameTime() < s.grudgeUntil() && s.grudge().filter(who.getUUID()::equals).isPresent(); }
+    public static boolean afraid(Mob m) { return m.hasData(MIND) && m.level().getGameTime() < m.getData(MIND).afraidUntil; }
 
     private static void hurt(LivingDamageEvent.Post e) {
         if (!(e.getEntity() instanceof PathfinderMob m) || !(m.level() instanceof ServerLevel w) || !m.isAlive()) return;

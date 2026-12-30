@@ -61,13 +61,18 @@ final class ManaField extends SavedData {
     static double pull(ServerLevel l, BlockPos at) {
         double best = 0;
         for (var d : Direction.values())
-            for (int r = 1; r <= REACH; r++) {
+            for (int r = 1; r <= Grid.Electromagnet.REACH; r++) {
                 var q = at.relative(d, r);
                 if (!l.isLoaded(q)) break;
                 var s = l.getBlockState(q);
                 if (s.getBlock() instanceof BarMagnet) {
                     var north = s.getValue(BarMagnet.FACING);
-                    if (north.getAxis() == d.getAxis() && !Metals.hot(l, q)) best += (north == d ? 1 : -1) / (double) (r * r * r);
+                    if (r <= REACH && north.getAxis() == d.getAxis() && !Metals.hot(l, q)) best += (north == d ? 1 : -1) / (double) (r * r * r);
+                    break;
+                }
+                if (s.getBlock() instanceof Grid.Electromagnet) {
+                    var north = s.getValue(Grid.Electromagnet.FACING);
+                    if (north.getAxis() == d.getAxis() && !Metals.hot(l, q)) best += (north == d ? 1 : -1) * Grid.Electromagnet.now(l, q, s) / (r * r * r);
                     break;
                 }
                 if (Metals.capacity(s) > 0) break;   // iron in between draws the field into itself
@@ -95,8 +100,8 @@ final class ManaField extends SavedData {
     void notice(BlockPos at, long now) { if (cells.putIfAbsent(at.asLong(), new Cell(0, now)) == null) setDirty(); }
 
     /** The iron a south pole at this place faces, or null. */
-    static BlockPos iron(ServerLevel l, BlockPos magnet, Direction south) {
-        for (int r = 1; r <= REACH; r++) {
+    static BlockPos iron(ServerLevel l, BlockPos magnet, Direction south, int reach) {
+        for (int r = 1; r <= reach; r++) {
             var q = magnet.relative(south, r);
             if (!l.isLoaded(q)) return null;
             var s = l.getBlockState(q);
@@ -118,7 +123,10 @@ final class ManaField extends SavedData {
             double pull = pull(l, at), dt = Math.max(0, now - c.time);
             boolean lines = conduct(l, at, c, cap, pull, now);
             double rest = Math.max(0, pull) * cap;
-            if (c.mana < rest) c.mana += fromLand(l, at, (rest - c.mana) * (1 - Math.exp(-dt / FILL)));
+            if (c.mana < rest) {
+                double n = (rest - c.mana) * (1 - Math.exp(-dt / FILL));
+                c.mana += fromLand(l, at, Grid.Electromagnet.lift(l, at, n, 0, (c.mana + n) / cap));
+            }
             else {
                 double half = HALF_LIFE / (1 + NORTH * Math.max(0, -pull) + (lines ? AERIAL : 0));
                 double lost = (c.mana - rest) * (1 - Math.pow(2, -dt / half));
@@ -130,6 +138,7 @@ final class ManaField extends SavedData {
             if (c.mana < .05 && pull <= 0) { toLand(l, at, c.mana); cells.remove(key); continue; }
             double fill = c.mana / cap;
             if (pull > 0 && fill > .95) Research.nearby(l, at, "s2");
+            if (fill > .98 && cap >= 18) Research.nearby(l, at, "f3");
             glow(l, at, fill);
         }
     }
@@ -177,6 +186,10 @@ final class ManaField extends SavedData {
             double lost = flow * Math.min(.5, e.getValue() * .004);   // resistance: a longer line loses more on the way
             flow = Math.min(flow, room - b.mana + lost);
             if (flow <= lost) continue;
+            double lifted = Grid.Electromagnet.lift(l, at, flow, (a.mana - flow) / cap, (b.mana + flow) / room);
+            lost *= lifted / flow;
+            flow = lifted;
+            if (flow <= 0) continue;
             a.mana -= flow;
             b.mana += flow - lost;
             toLand(l, from, lost);
@@ -239,6 +252,43 @@ final class ManaField extends SavedData {
         b.mana += n;
         setDirty();
         lastWork = n * each;
+        return n;
+    }
+
+    /**
+     * Mana runs downhill through a coil, from the iron behind into the iron ahead or out into the land, and does work on
+     * the way. A magnet that holds it in place counts against it. Returns the joules it gave.
+     */
+    double fall(ServerLevel l, BlockPos from, BlockPos to, double joules) {
+        double behind = Metals.capacity(l.getBlockState(from)), cap = Metals.capacity(l.getBlockState(to));
+        var a = cells.get(from.asLong());
+        if (behind <= 0 || a == null || a.mana <= 0 || Metals.hot(l, from)) return 0;
+        var b = cells.get(to.asLong());
+        double drop = a.mana / behind - pull(l, from) - (cap <= 0 ? 0 : (b == null ? 0 : b.mana) / cap - pull(l, to));
+        drop = Math.min(drop, a.mana / behind);   // magnets never add work of their own
+        if (drop <= .02) return 0;
+        double n = Math.min(joules / (4000 * drop), Math.min(a.mana, behind * drop * .25));
+        if (cap > 0) n = Math.min(n, Metals.hot(l, to) ? 0 : cap - (b == null ? 0 : b.mana));
+        if (n < .001) return 0;
+        double each = 4000 * Math.max(0, drop - n / 2 / behind - (cap > 0 ? n / 2 / cap : 0));   // the levels draw together while it runs
+        a.mana -= n;
+        if (cap > 0) { if (b == null) cells.put(to.asLong(), b = new Cell(0, l.getGameTime())); b.mana += n; } else toLand(l, to, n);
+        setDirty();
+        return n * each;
+    }
+    /** Uses some of what a block holds. It goes back to the land. */
+    double spend(ServerLevel l, BlockPos at, double n) {
+        double got = draw(at, n);
+        toLand(l, at, got);
+        return got;
+    }
+    /** Takes Mana out of a block, for something that will hold it. */
+    double draw(BlockPos at, double n) {
+        var c = cells.get(at.asLong());
+        if (c == null) return 0;
+        n = Math.min(n, c.mana);
+        c.mana -= n;
+        setDirty();
         return n;
     }
 

@@ -62,7 +62,7 @@ final class Works extends SavedData {
     }
     double watts(BlockPos at) { return seen.getOrDefault(at.asLong(), 0d); }
     Boiler boiler(BlockPos at) { return boilers.computeIfAbsent(at.asLong(), k -> new Boiler()); }
-    void forget(BlockPos at) { if (boilers.remove(at.asLong()) != null) setDirty(); stored.remove(at.asLong()); seen.remove(at.asLong()); }
+    void forget(BlockPos at) { if (boilers.remove(at.asLong()) != null) setDirty(); stored.remove(at.asLong()); seen.remove(at.asLong()); cut.remove(at.asLong()); }
 
     // ---- wheels ----
 
@@ -127,19 +127,27 @@ final class Works extends SavedData {
             var r = queue.poll();
             if (!l.isLoaded(r.at) || !been.add(r.at.asLong())) continue;
             var s = l.getBlockState(r.at);
-            if (demand(s) > 0) { out.put(r.at, r.share); continue; }
+            if (turned(s) > 0) { out.put(r.at, r.share); continue; }
             if (!open(s, r.from)) { been.remove(r.at.asLong()); continue; }
             if (s.is(Science.GEARBOX.get())) for (var d : Direction.values()) queue.add(new Reach(r.at.relative(d), d, r.share * .97));
             else queue.add(new Reach(r.at.relative(r.from), r.from, r.share * .99));
         }
         return out;
     }
-    /** Watts a machine wants. */
-    static double demand(BlockState s) { return s.is(Science.PUMP.get()) || s.is(Science.HOIST.get()) ? 4000 : s.is(Science.LATHE.get()) ? 1000 : 0; }
+    /** Watts a machine can take from a shaft. */
+    static double turned(BlockState s) { return s.is(Science.PUMP.get()) || s.is(Science.HOIST.get()) ? 4000 : s.is(Science.LATHE.get()) ? 1000 : s.is(Science.GENERATOR.get()) ? Grid.FULL : 0; }
+    /** Watts it wants from shafts or cables. */
+    static double demand(BlockState s) { return Math.max(turned(s), Grid.wired(s)); }
 
     /** Splits up to this many watts over the machines that still want some, for one second. Returns what was used. */
     double send(ServerLevel l, BlockPos source, Direction.Axis only, double watts) {
-        var to = reach(l, source, only);
+        double used = share(l, source, reach(l, source, only), watts);
+        seen.put(source.asLong(), used);
+        return used;
+    }
+    /** Joules it takes at the source to fill every machine on the line. */
+    double wants(ServerLevel l, Map<BlockPos, Double> to) { double n = 0; for (var e : to.entrySet()) n += Math.max(0, room(l, e.getKey())) / e.getValue(); return n; }
+    double share(ServerLevel l, BlockPos source, Map<BlockPos, Double> to, double watts) {
         double left = watts;
         for (int round = 0; round < 3 && left > .5; round++) {
             var hungry = to.keySet().stream().filter(q -> room(l, q) > 1).toList();
@@ -151,7 +159,6 @@ final class Works extends SavedData {
                 left -= give;
             }
         }
-        seen.put(source.asLong(), watts - left);
         return watts - left;
     }
     private double room(ServerLevel l, BlockPos at) { return 2 * demand(l.getBlockState(at)) - stored.getOrDefault(at.asLong(), 0d); }
@@ -248,7 +255,7 @@ final class Works extends SavedData {
     void lathe(ServerLevel l, BlockPos at) {
         double have = stored.getOrDefault(at.asLong(), 0d);
         double done = cut.getOrDefault(at.asLong(), 0d);
-        boolean ready = l.getBlockEntity(at.above()) instanceof Container in && l.getBlockEntity(at.below()) instanceof Container out && stock(in) && space(out) >= 0;
+        boolean ready = l.getBlockEntity(at.above()) instanceof Container in && l.getBlockEntity(at.below()) instanceof Container out && stock(in) && space(out, Science.PARTS.get(), 3) >= 0;
         double used = ready ? Math.min(have, 1000) : 0;
         stored.put(at.asLong(), have - used);
         seen.put(at.asLong(), used);
@@ -258,10 +265,8 @@ final class Works extends SavedData {
             var in = (Container) l.getBlockEntity(at.above());
             var out = (Container) l.getBlockEntity(at.below());
             take(in, Items.IRON_INGOT, 2); take(in, Items.COPPER_INGOT, 1);
-            int slot = space(out);
-            var made = new ItemStack(Science.PARTS.get(), 3 + out.getItem(slot).getCount());
-            out.setItem(slot, made);
-            in.setChanged(); out.setChanged();
+            put(out, Science.PARTS.get(), 3);
+            in.setChanged();
             l.playSound(null, at, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, .5f, 1.3f);
         }
         if (used > 0) l.sendParticles(ParticleTypes.CRIT, at.getX() + .5, at.getY() + 1, at.getZ() + .5, 2, .2, .1, .2, .05);
@@ -269,19 +274,28 @@ final class Works extends SavedData {
     }
     private final Map<Long, Double> cut = new HashMap<>();
     static boolean stock(Container in) { return in.countItem(Items.IRON_INGOT) >= 2 && in.countItem(Items.COPPER_INGOT) >= 1; }
-    static int space(Container out) {
+    /** The slot of a container that can take this many more of an item, or -1. */
+    static int space(Container out, net.minecraft.world.item.Item item, int n) {
         int empty = -1;
         for (int i = 0; i < out.getContainerSize(); i++) {
             var s = out.getItem(i);
-            if (s.is(Science.PARTS.get()) && s.getCount() + 3 <= s.getMaxStackSize()) return i;
+            if (s.is(item) && s.getCount() + n <= s.getMaxStackSize()) return i;
             if (s.isEmpty() && empty < 0) empty = i;
         }
         return empty;
     }
+    static void put(Container out, net.minecraft.world.item.Item item, int n) {
+        int slot = space(out, item, n);
+        if (slot < 0) return;
+        out.setItem(slot, new ItemStack(item, n + out.getItem(slot).getCount()));
+        out.setChanged();
+    }
     static void take(Container c, net.minecraft.world.item.Item item, int n) {
         for (int i = 0; i < c.getContainerSize() && n > 0; i++) if (c.getItem(i).is(item)) n -= c.removeItem(i, n).getCount();
     }
-    /** For the launch test. */
+    double cut(BlockPos at) { return cut.getOrDefault(at.asLong(), 0d); }
+    void cut(BlockPos at, double joules) { cut.put(at.asLong(), joules); }
+    void saw(BlockPos at, double watts) { seen.put(at.asLong(), watts); }
     void charge(BlockPos at, double joules) { stored.put(at.asLong(), joules); }
     double stored(BlockPos at) { return stored.getOrDefault(at.asLong(), 0d); }
 }

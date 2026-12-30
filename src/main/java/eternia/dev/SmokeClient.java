@@ -368,18 +368,38 @@ public final class SmokeClient {
                 mc.options.keyJump.setDown(false); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
                 op(mc, "gamemode creative"); op(mc, "ride @s dismount"); op(mc, "tp @s 40.5 260 0.5 180 14");
             }
-            // The playtest menu, opened with its key; then a search, and a button pressed with a real click.
+            // Age 3: machines on cable, vehicles, and a drive with the real W key.
             case 168 -> {
+                op(mc, "tp @s 61.5 260.2 6.5 180 14");
+                var server = mc.getSingleplayerServer();
+                server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::electric));
+            }
+            case 169 -> op(mc, "tp @s 61.5 260.2 2.5 180 14");
+            case 170 -> log(mc, "87b-electricity");
+            case 171 -> op(mc, "tp @s 59 260 5.4 205 14");
+            case 172 -> log(mc, "87b-vehicles");
+            case 173 -> {
+                op(mc, "gamemode survival"); op(mc, "tp @s 54 260 3"); op(mc, "ride @s mount @e[tag=smoke_drive,limit=1]");
+                mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); mc.options.keyUp.setDown(true);
+            }
+            case 174 -> log(mc, "87c-car");
+            case 175 -> {
+                LOG.info("Eternia smoke: car {}", eternia.science.ScienceTest.driven(mc.player));
+                mc.options.keyUp.setDown(false); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+                op(mc, "gamemode creative"); op(mc, "ride @s dismount"); op(mc, "tp @s 40.5 260 0.5 180 14");
+            }
+            // The playtest menu, opened with its key; then a search, and a button pressed with a real click.
+            case 176 -> {
                 mc.gui.setScreen(null); op(mc, "gamemode creative"); op(mc, "playtest on");
                 var server = mc.getSingleplayerServer(); var me = new net.minecraft.server.players.NameAndId(mc.player.getGameProfile());
                 server.execute(() -> server.getPlayerList().op(me));
             }
-            case 169 -> key(mc, InputConstants.KEY_U);
-            case 170 -> { LOG.info("Eternia smoke: playtest menu {}", eternia.playtest.TestClient.show(0, "") >= 8 ? "OK" : "FAILED"); log(mc, "88-playtest-reset"); }
-            case 171 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "89-playtest-abilities"); }
-            case 172 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "90-playtest-pressed"); }
-            case 173 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "91-playtest-done"); }
-            case 174 -> LOG.info("Eternia UI step done");
+            case 177 -> key(mc, InputConstants.KEY_U);
+            case 178 -> { LOG.info("Eternia smoke: playtest menu {}", eternia.playtest.TestClient.show(0, "") >= 8 ? "OK" : "FAILED"); log(mc, "88-playtest-reset"); }
+            case 179 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "89-playtest-abilities"); }
+            case 180 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "90-playtest-pressed"); }
+            case 181 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "91-playtest-done"); }
+            case 182 -> LOG.info("Eternia UI step done");
             default -> {}
         }
     }

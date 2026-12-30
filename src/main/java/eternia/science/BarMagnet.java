@@ -24,7 +24,7 @@ final class BarMagnet extends Block {
     }
     @Override protected void onPlace(BlockState s, Level l, BlockPos at, BlockState old, boolean moved) { l.scheduleTick(at, this, ManaField.STEP); }
     @Override protected void tick(BlockState s, ServerLevel l, BlockPos at, RandomSource r) {
-        var iron = ManaField.iron(l, at, s.getValue(FACING).getOpposite());
+        var iron = ManaField.iron(l, at, s.getValue(FACING).getOpposite(), ManaField.REACH);
         if (iron != null) ManaField.of(l).notice(iron, l.getGameTime());
         l.scheduleTick(at, this, ManaField.STEP);
     }
