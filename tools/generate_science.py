@@ -416,3 +416,49 @@ for tag,names in (('mineable/pickaxe',AGE5),('needs_iron_tool',AGE5[:4]+('atom_b
     for name in names:
         if 'eternia:'+name not in t['values']:t['values'].append('eternia:'+name)
     p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(t,indent=2)+'\n')
+
+# ---- Age 6: the smasher and its ring, fusion, the Oversaturation Field, Teleport Pads, the Neutrino Bomb and the Soul Jar ----
+tex6=dict(tex5,void='minecraft:block/obsidian',blue='minecraft:block/blue_concrete',lit='minecraft:block/pearlescent_froglight_side',sun='minecraft:block/ochre_froglight_side',end='minecraft:block/purpur_block')
+def model6(name,els,**more): write('assets/eternia/models/'+name,{'parent':'minecraft:block/block','textures':tex6,**more,'elements':els})
+# Barrel-shaped detector: rings of different metals round the place where the beams meet, open on all four sides.
+smasher=[box(0,0,0,16,2,16,'stone'),box(1,2,1,14,2,14,'metal'),box(1,12,1,14,2,14,'metal'),box(0,14,0,16,2,16,'deep')]+[box(x,2,z,4,12,4,'blue') for x in (.5,11.5) for z in (.5,11.5)]+[
+ box(x,5,z,3.4,1,3.4,'gold') for x in (.3,12.3) for z in (.3,12.3)]+[box(x,10,z,3.4,1,3.4,'gold') for x in (.3,12.3) for z in (.3,12.3)]+[box(5,5,5,6,6,6,'void'),box(6.5,6.5,4.6,3,3,6.8,'lit'),box(4.6,6.5,6.5,6.8,3,3,'lit'),
+ box(4.5,4.5,0,7,7,1.5,'plate'),box(4.5,4.5,14.5,7,7,1.5,'plate'),box(0,4.5,4.5,1.5,7,7,'plate'),box(14.5,4.5,4.5,1.5,7,7,'plate'),box(6,14.6,6,4,1.5,4,'trim')]
+# A doughnut of plasma inside coils that stand round it like ribs.
+fusion=[box(0,0,0,16,2,16,'stone'),box(6.5,2,6.5,3,12,3,'wire'),box(3,6,3,10,4,2.5,'sun'),box(3,6,10.5,10,4,2.5,'sun'),box(3,6,5.5,2.5,4,5,'sun'),box(10.5,6,5.5,2.5,4,5,'sun'),box(0,14,0,16,2,16,'deep'),box(5,15.2,5,6,.8,6,'gold')]+[
+ e for x in (1,13) for z in (1,13) for e in (box(x,2,z,2,12,2,'metal'),box(x-.3,7,z-.3,2.6,2,2.6,'red'))]+[e for a in (7,) for e in (box(a,3,1,2,10,1.6,'trim'),box(a,3,13.4,2,10,1.6,'trim'),box(1,3,a,1.6,10,2,'trim'),box(13.4,3,a,1.6,10,2,'trim'))]
+# Four red poles, all turned inward, and the Mana they squeeze.
+saturator=[box(0,0,0,16,3,16,'stone'),box(2,3,2,12,1,12,'metal'),box(6,5,6,4,8,4,'rune'),box(5.4,8,5.4,5.2,2,5.2,'lit')]+[e for a,b,w,d in ((1,6,2,4),(13,6,2,4),(6,1,4,2),(6,13,4,2)) for e in (box(a,4,b,w,7,d,'white'),)]+[
+ box(3,5,6.5,2.4,5,3,'red'),box(10.6,5,6.5,2.4,5,3,'red'),box(6.5,5,3,3,5,2.4,'red'),box(6.5,5,10.6,3,5,2.4,'red'),box(5,13,5,6,1.2,6,'gold')]
+pad=[box(0,0,0,16,3,16,'deep'),box(1,3,1,14,1.5,14,'metal'),box(2.5,4.5,2.5,11,.7,11,'void'),box(3.5,5,3.5,9,.5,9,'end'),box(5,5.3,5,6,.5,6,'lit')]+[box(x,3,z,2.4,3,2.4,'gold') for x in (0,13.6) for z in (0,13.6)]+[box(6.5,3.4,-.1,3,1.4,.6,'glow'),box(6.5,3.4,15.5,3,1.4,.6,'glow'),box(-.1,3.4,6.5,.6,1.4,3,'glow'),box(15.5,3.4,6.5,.6,1.4,3,'glow')]
+# The Atom Bomb's casing, with a jacket of Star Metal that calls the Mana in.
+neutrino=[box(1,0,2,14,2,3,'dark'),box(1,0,11,14,2,3,'dark'),box(3,2,1.5,10,10,11,'plate'),box(4,3,.5,8,8,1,'star'),box(5,4,-.1,6,6,.7,'lit'),box(2.5,3,3.5,11,8,2,'star'),box(2.5,3,7.5,11,8,2,'star'),box(4,1.5,3.5,8,11,2,'star'),box(4,1.5,7.5,8,11,2,'star'),
+ box(4.5,3.5,12.5,7,7,2,'deep'),box(2.5,6.6,13,11,.8,3,'metal'),box(7.6,1.8,13,.8,10.4,3,'metal'),box(5.5,12.2,4.5,5,1,4,'stone'),box(6.2,13,5.2,1,.5,1,'red'),box(8.6,13,5.2,1,.5,1,'blue')]
+for name,els in (('particle_smasher',smasher),('fusion_reactor',fusion),('oversaturation_field',saturator),('teleport_pad',pad),('neutrino_bomb',neutrino)):
+    model6('block/'+name,els);plain(name,'block/'+name);write('assets/eternia/blockstates/'+name,{'variants':{'':{'model':'eternia:block/'+name}}})
+model6('block/beam_pipe',[box(5.5,5.5,5.5,5,5,5,'plate')])
+write('assets/eternia/models/block/beam_pipe_arm',{'textures':tex6,'elements':[box(6,6,0,4,4,6,'plate'),box(5,5,1.6,6,6,2.6,'blue'),box(4.7,7.2,1.9,6.6,1.6,2,'trim')]})
+write('assets/eternia/blockstates/beam_pipe',{'multipart':[{'apply':{'model':'eternia:block/beam_pipe'}}]+[{'when':{k:'true'},'apply':{'model':'eternia:block/beam_pipe_arm',**v}} for k,v in turn.items()]})
+model6('item/beam_pipe',[box(6,6,0,4,4,16,'plate'),box(5,5,2,6,6,4,'blue'),box(5,5,10,6,6,4,'blue'),box(4.7,7.2,3,6.6,1.6,2,'trim'),box(4.7,7.2,11,6.6,1.6,2,'trim')]);plain('beam_pipe','item/beam_pipe')
+AGE6=('particle_smasher','beam_pipe','fusion_reactor','oversaturation_field','teleport_pad','neutrino_bomb')
+for name in AGE6:write('data/eternia/loot_table/blocks/'+name,{'type':'minecraft:block','pools':[{'rolls':1,'condition':{'type':'minecraft:survives_explosion'},'entries':[{'type':'minecraft:item','name':'eternia:'+name}]}]})
+c=canvas('heavy_hydrogen');d=c[1]
+d.rectangle([5,1,10,3],fill='#b9bfc6',outline=O);d.rectangle([4,4,11,14],fill='#dfe5ea',outline=O);d.rectangle([5,6,10,12],fill='#2d7fd6');d.line([(5,6),(10,6)],fill='#8fd0ff');d.line([(5,5),(5,13)],fill='#ffffff')
+for x,y in ((7,8),(8,8),(7,10),(9,10)):d.point((x,y),fill='#e6f6ff')
+d.line([(4,13),(11,13)],fill='#7d858d');save(c)
+c=canvas('soul_jar');d=c[1]
+d.rectangle([5,1,10,3],fill='#e0b13a',outline=O);d.rectangle([3,4,12,14],fill='#163238',outline=O);d.line([(4,5),(4,13)],fill='#8fe9e2');d.ellipse([6,7,9,12],fill='#49e0d4');d.point([(7,9),(8,9)],fill='#e9ffff')
+d.line([(7,6),(8,5)],fill='#49e0d4');d.line([(4,14),(11,14)],fill='#b07f22');d.rectangle([2,8,3,10],fill='#cf4038');d.rectangle([12,8,13,10],fill='#cf4038');save(c)
+s=lang.read_text()
+for k,v in {**{'block.eternia.'+k:v for k,v in dict(particle_smasher='Particle Smasher',beam_pipe='Beam Pipe',fusion_reactor='Fusion Reactor',oversaturation_field='Oversaturation Field',teleport_pad='Teleport Pad',neutrino_bomb='Neutrino Bomb').items()},
+ **{'item.eternia.'+k:v for k,v in dict(heavy_hydrogen='Heavy Hydrogen',soul_jar='Soul Jar').items()}}.items():
+    if '"'+k+'"' not in s:s=s.replace('{\n','{\n  "'+k+'": "'+v+'",\n',1)
+lang.write_text(s);json.loads(s)
+p=r/'data/minecraft/tags/block/mineable/pickaxe.json';t=json.loads(p.read_text())
+for name in AGE6:
+    if 'eternia:'+name not in t['values']:t['values'].append('eternia:'+name)
+p.write_text(json.dumps(t,indent=2)+'\n')
+p=r/'data/minecraft/tags/block/needs_iron_tool.json';t=json.loads(p.read_text())
+for name in ('fusion_reactor','neutrino_bomb'):
+    if 'eternia:'+name not in t['values']:t['values'].append('eternia:'+name)
+p.write_text(json.dumps(t,indent=2)+'\n')

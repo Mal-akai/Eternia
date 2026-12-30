@@ -67,6 +67,12 @@
     "eternia:pacifying_field",
     "eternia:star_metal_foundry",
     "eternia:soul_reader",
-    "eternia:gene_lab"
+    "eternia:gene_lab",
+    "eternia:particle_smasher",
+    "eternia:beam_pipe",
+    "eternia:fusion_reactor",
+    "eternia:oversaturation_field",
+    "eternia:teleport_pad",
+    "eternia:neutrino_bomb"
   ]
 }

@@ -89,6 +89,47 @@ final class Fields {
     }
 
     /**
+     * Magnets with the same pole turned inward on every side cancel out in the middle, so this one has to pulse: each
+     * pulse drives Mana inward before it can get away again. Magikas overeat on it and burst before they can shape any.
+     */
+    static final class Saturator extends Machines.Working {
+        static final double RANGE = 12, WATTS = 6000, MANA = .2;
+        Saturator(Properties p) { super(p); }
+        private static final Map<ServerLevel, Map<BlockPos, Long>> UP = new WeakHashMap<>();
+        static boolean over(Entity e) {
+            var all = e.level() instanceof ServerLevel l ? UP.get(l) : null;
+            if (all == null || all.isEmpty()) return false;
+            all.values().removeIf(until -> until < e.level().getGameTime());
+            var at = e.position().add(0, e.getBbHeight() / 2, 0);
+            for (var q : all.keySet()) if (Vec3.atCenterOf(q).distanceToSqr(at) <= RANGE * RANGE) return true;
+            return false;
+        }
+        @Override void work(BlockState s, ServerLevel l, BlockPos at) { run(l, at, Works.of(l), ManaField.of(l)); }
+        /** One pulse a second. Returns whether it had the power and the Mana for it. */
+        static boolean run(ServerLevel l, BlockPos at, Works works, ManaField field) {
+            works.saw(at, 0);
+            if (works.stored(at) < WATTS * .9 || Computer.iron(at, field) < MANA) return false;
+            works.saw(at, WATTS);
+            works.charge(at, Math.max(0, works.stored(at) - WATTS));
+            double left = MANA;   // it goes back to the land from every magika that bursts
+            for (var d : Direction.values()) if (left > 1e-6) left -= field.spend(l, at.relative(d), left);
+            UP.computeIfAbsent(l, k -> new HashMap<>()).put(at.immutable(), l.getGameTime() + 30);
+            var c = Vec3.atCenterOf(at);
+            for (int i = 0; i < 28; i++) {
+                double a = Math.PI * 2 * i / 28;
+                l.sendParticles(ParticleTypes.WITCH, c.x + Math.cos(a) * RANGE, c.y + .4, c.z + Math.sin(a) * RANGE, 1, .1, .5, .1, 0);
+            }
+            if (l.getGameTime() % 40 < 20) l.playSound(null, at, SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS, .8f, 1.6f);
+            return true;
+        }
+        @Override String report(BlockState s, ServerLevel l, BlockPos at) {
+            var works = Works.of(l);
+            if (works.watts(at) > 1) return "{+Pulsing.} Within **12 blocks** nobody can use **Mana or Tao**. **Fists, Stamina, machines and guns still work.**";
+            return Computer.iron(at, ManaField.of(l)) < MANA ? "{-No Mana.} Put **charged iron** beside it. A full Iron Block lasts **90 seconds**." : "{-Not enough power.} Run **Copper Cable** to it: 6 kW.";
+        }
+    }
+
+    /**
      * Stars make gold and uranium by flooding iron with neutrons as they die. This does a little of it with a strong field
      * and Mana, so one pinch of stardust goes as far as two in a forge.
      */

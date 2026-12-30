@@ -120,8 +120,8 @@ public final class ScienceTest {
             check(Research.knows(p, "m1"), "learned after its time");
             Research.ask(p, new ScienceSync.Ask("m1", 0));
             check(p.getInventory().countItem(Science.PARTS.get()) == 2 && p.getInventory().countItem(Items.IRON_INGOT) == 3 && p.getInventory().countItem(Items.COPPER_INGOT) == 1, "building pays its cost");
-            check(Research.grant(p, "all") == 29 && Research.knows(p, "p2"), "granting everything");
-            check(Research.clear(p, "m1") == 1 && !Research.knows(p, "m1") && Research.clear(p, "all") == 29, "clearing");
+            check(Research.grant(p, "all") == 35 && Research.knows(p, "p2"), "granting everything");
+            check(Research.clear(p, "m1") == 1 && !Research.knows(p, "m1") && Research.clear(p, "all") == 35, "clearing");
             // A spell from the east is caught by a ward on that side only, and a full ward lets the rest through.
             p.teleportTo(9.5, 290, 9.5);
             var ward = new BlockPos(11, 290, 9);
@@ -135,6 +135,7 @@ public final class ScienceTest {
             current(l, a, p);
             thinking(l, a, p);
             atoms(l, a, p);
+            particles(l, a, p);
             ManaField.of(l).step(l, l.getGameTime());
         } finally {
             Mock.leave(p);
@@ -936,6 +937,128 @@ public final class ScienceTest {
         var at = l.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.blockPosition().north(far));
         l.setBlock(at, Science.BOMB.get().defaultBlockState().setValue(Atom.Bomb.FUSE, 2), 3);
         l.scheduleTick(at, Science.BOMB.get(), 20);
+    }
+
+    /** The ring, fusion, the Oversaturation Field, the pads, the Neutrino Bomb and the Soul Jar. */
+    private static void particles(ServerLevel l, BlockPos a, net.minecraft.server.level.ServerPlayer p) {
+        long now = l.getGameTime();
+        for (int x = -2; x < 12; x++) for (int z = -2; z < 6; z++) for (int y = 0; y < 6; y++) put(l, a.offset(x, y, z), Blocks.AIR);
+        // The ring: 6 by 6 has 20 blocks round it. Open or forked, it does not count.
+        for (int i = 0; i < 6; i++) for (var q : new BlockPos[]{a.offset(i, 1, -1), a.offset(i, 1, 4), a.offset(0, 1, i - 1), a.offset(5, 1, i - 1)}) put(l, q, Science.PIPE.get());
+        var hub = a.offset(2, 1, -1);
+        put(l, hub, Science.SMASHER.get());
+        check(Ring.Smasher.ring(l, hub) == 20 && near(Ring.Smasher.energy(20), 7.64, .01), "a ring of " + Ring.Smasher.ring(l, hub) + " gives " + Ring.Smasher.energy(20));
+        put(l, a.offset(3, 1, 0), Science.PIPE.get());
+        check(Ring.Smasher.ring(l, hub) == 0, "a fork");
+        put(l, a.offset(3, 1, 0), Blocks.AIR); put(l, a.offset(5, 1, 2), Blocks.AIR);
+        check(Ring.Smasher.ring(l, hub) == 0, "a gap");
+        put(l, a.offset(5, 1, 2), Science.PIPE.get());
+        check(Ring.Smasher.pieces(Ring.Smasher.energy(12)) == 0 && Ring.Smasher.pieces(Ring.Smasher.energy(20)) == 1 && Ring.Smasher.pieces(Ring.Smasher.energy(48)) == 3 && Ring.Smasher.pieces(60) == 4, "bigger rings, more pieces");
+        for (String m : Ring.MOTES) check(Ring.mote(m) != Items.AIR, "mote " + m);
+        put(l, hub.below(), Blocks.BARREL); put(l, hub.above(), Blocks.DROPPER);
+        var in = (net.minecraft.world.Container) l.getBlockEntity(hub.above());
+        in.setItem(0, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Identifier.parse("eternia_artisans:rare_mana_crystal_dust")), 2));
+        in.setItem(1, new ItemStack(Ring.mote("ice")));
+        var w = new Works();
+        for (int i = 0; i < 40; i++) { w.charge(hub, Ring.Smasher.WATTS); Ring.Smasher.run(l, hub, w); }
+        check(((net.minecraft.world.Container) l.getBlockEntity(hub.below())).countItem(Ring.mote("ice")) == 1 && in.getItem(0).getCount() == 1, "dust became an ice mote");
+        for (var q : BlockPos.betweenClosed(a.offset(0, 0, -1), a.offset(5, 2, 4))) l.removeBlock(q, false);
+        l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(a).inflate(8)).forEach(net.minecraft.world.entity.Entity::discard);
+
+        // Fusion: lit by 100 kW, then it carries itself. Without its field, or with too weak a one, it is out.
+        var r = new Atom.Core(); r.temp = 0; r.fuel = Ring.Fusion.CELL;
+        int secs = 0;
+        while (r.temp < Ring.Fusion.LIT * 1.2 && secs < 600) { Ring.Fusion.burn(r, 64, 100e3); secs++; }
+        check(secs > 15 && secs < 200, "lit after " + secs + " seconds, at " + r.temp);
+        double made = 0;
+        for (int i = 0; i < 600; i++) made = Ring.Fusion.burn(r, 64, 0);
+        check(r.temp > 150 && r.temp < 220 && made > 400e3 && made < 500e3, "it burns by itself: " + r.temp + " million degrees, " + made + " watts");
+        Ring.Fusion.burn(r, 0, 0);
+        check(r.temp == 0 && Ring.Fusion.burn(r, 64, 0) == 0, "the field fails and it is out");
+        for (int i = 0; i < 600; i++) Ring.Fusion.burn(r, 32, 100e3);
+        check(r.temp < 40, "half the field never lights it: " + r.temp);
+
+        // The Oversaturation Field: power and Mana, then nobody shapes any.
+        w = new Works(); var f = new ManaField();
+        put(l, a, Science.SATURATOR.get()); put(l, a.above(), Blocks.IRON_BLOCK);
+        p.teleportTo(a.getX() + 2.5, a.getY(), a.getZ() + .5);
+        w.charge(a, 6000);
+        check(!Fields.Saturator.run(l, a, w, f) && !Jammer.bursts(p), "no Mana, no field");
+        f.set(a.above(), 1, now);
+        check(Fields.Saturator.run(l, a, w, f) && near(f.get(a.above()), .8, 1e-6) && Jammer.bursts(p) && Jammer.jams(p), "one pulse stops all casting");
+        put(l, a, Blocks.AIR); put(l, a.above(), Blocks.AIR);
+
+        // The pads: linked, charged, and through after three seconds. Whoever arrives has to step off first.
+        w = new Works();
+        var far = a.offset(8, 0, 0);
+        put(l, a, Science.PAD.get()); put(l, far, Science.PAD.get());
+        Pads.link(p, a, w);
+        check(Pads.link(p, far, w).startsWith("{+Linked") && far.equals(Pads.other(w, a)) && a.equals(Pads.other(w, far)), "linked both ways");
+        check(near(Pads.cost(1000), 120e3, 1), "a thousand blocks: " + Pads.cost(1000));
+        var cow = net.minecraft.world.entity.EntityTypes.COW.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        cow.setNoAi(true); cow.setPos(a.getX() + .5, a.getY() + .4, a.getZ() + .5);
+        l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(a), 2);
+        p.teleportTo(a.getX() + .5, a.getY() + 3, a.getZ() + 4.5);
+        l.addFreshEntity(cow);
+        int went = 0;
+        for (int i = 0; i < 8 && went == 0; i++) { w.charge(a, Pads.WATTS); went = Pads.run(l, a, w); }
+        check(went == 1 && cow.distanceToSqr(far.getX() + .5, far.getY() + .4, far.getZ() + .5) < .1, "the cow went through: " + went + " " + cow.position());
+        for (int i = 0; i < 8; i++) { w.charge(far, Pads.WATTS); check(Pads.run(l, far, w) == 0, "it does not bounce back"); }
+        cow.discard();
+        l.removeBlock(a, false); l.removeBlock(far, false);
+
+        // Neutrinos hit only where there is Mana, and no wall is in their way.
+        check(Neutrino.harm(1, 0) == 400 && Neutrino.harm(1, 64) == 0 && Neutrino.harm(0, 0) == 0 && near(Neutrino.harm(.5, 32), 150, .1), "harm by Mana and distance");
+        boolean play = p.gameMode.isSurvival();
+        p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        var foe = net.minecraft.world.entity.EntityTypes.IRON_GOLEM.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        foe.setNoAi(true); foe.setNoGravity(true); foe.setPos(a.getX() + 4.5, a.getY(), a.getZ() + .5);
+        foe.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000); foe.setHealth(1000);
+        l.addFreshEntity(foe);
+        for (int y = 0; y < 4; y++) for (int z = -1; z < 3; z++) put(l, a.offset(2, y, z), Blocks.STONE);
+        eternia.artisans.Ambient.takeLand(l, a, 1000);
+        Neutrino.blow(l, a);
+        check(foe.getHealth() == 1000, "drained land is safe: " + foe.getHealth());
+        while (!Neutrino.FADING.get(l).isEmpty()) Neutrino.step(l);
+        check(l.getBlockState(a.offset(2, 0, 0)).is(Blocks.STONE), "and so is what stands on it");
+        eternia.artisans.Ambient.giveLand(l, a, 1000);
+        double full = Neutrino.share(l, a);
+        Neutrino.blow(l, a);
+        check(full > .9 && foe.getHealth() < 1000 - 300, "a wall does not help: " + full + ", " + foe.getHealth());
+        while (!Neutrino.FADING.get(l).isEmpty()) Neutrino.step(l);
+        check(l.getBlockState(a.offset(2, 0, 0)).isAir(), "stone comes apart: " + l.getBlockState(a.offset(2, 0, 0)));
+        foe.discard();
+        eternia.artisans.Ambient.takeLand(l, a, 1000);
+        if (play) p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        for (int y = 0; y < 4; y++) for (int z = -1; z < 3; z++) put(l, a.offset(2, y, z), Blocks.AIR);
+
+        // The jar takes a friend's soul only with power, and lets it go without.
+        var jar = new ItemStack(Science.JAR.get());
+        var friend = eternia.dev.Mock.join(l, "friend", a.getX() + .5, a.getY() + 3, a.getZ() + 4.5);
+        try {
+            p.getInventory().clearContent();
+            check(SoulJar.fill(p, jar, friend, 1) && SoulJar.held(jar) == null, "no power, no soul");
+            p.getInventory().add(Packs.joules(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Identifier.parse("eternia:mana_battery"))), 1200));
+            p.getInventory().add(jar);
+            jar = java.util.stream.IntStream.range(0, p.getInventory().getContainerSize()).mapToObj(p.getInventory()::getItem).filter(x -> x.is(Science.JAR.get())).findFirst().orElseThrow();
+            check(SoulJar.fill(p, jar, friend, 1) && SoulJar.held(jar) != null && SoulJar.held(jar).who().equals(friend.getUUID()), "a soul in the jar");
+            SoulJar.second(p);
+            check(SoulJar.held(jar) != null, "held while the power lasts");
+            SoulJar.second(p); SoulJar.second(p);
+            check(SoulJar.held(jar) == null, "gone with the power");
+        } finally { eternia.dev.Mock.leave(friend); p.getInventory().clearContent(); }
+    }
+
+    /** Launch-test picture: Age 6, with a small ring. */
+    public static void colliding(net.minecraft.server.level.ServerPlayer p) {
+        var l = p.level();
+        var at = new BlockPos(100, 260, 16);
+        for (int x = -7; x < 12; x++) for (int z = -8; z < 10; z++) { put(l, at.offset(x, -1, z), Blocks.SMOOTH_STONE); for (int y = 0; y < 6; y++) put(l, at.offset(x, y, z), Blocks.AIR); }
+        for (int i = 0; i < 6; i++) for (var q : new BlockPos[]{at.offset(i - 2, 0, -6), at.offset(i - 2, 0, -1), at.offset(-2, 0, i - 6), at.offset(3, 0, i - 6)}) l.setBlock(q, Science.PIPE.get().defaultBlockState(), 3);
+        l.setBlock(at.offset(0, 0, -1), Science.SMASHER.get().defaultBlockState(), 3);
+        int x = -3;
+        for (var b : java.util.List.of(Science.FUSION, Science.SATURATOR, Science.PAD, Science.NEUTRINO)) { put(l, at.offset(x, 0, 2), b.get()); x += 2; }
+        p.getInventory().setItem(0, new ItemStack(Science.JAR.get())); p.getInventory().setItem(1, new ItemStack(Science.DEUTERIUM.get())); p.getInventory().setItem(2, new ItemStack(Science.PIPE.get()));
     }
 
     /** Launch-test picture: Age 5, with a running reactor. */

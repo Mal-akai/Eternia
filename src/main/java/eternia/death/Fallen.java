@@ -323,13 +323,24 @@ public final class Fallen {
         if (!(e.getEntity() instanceof ServerPlayer by) || !e.getTarget().entityTags().contains(MARK)) return;
         e.setCanceled(true); e.setCancellationResult(InteractionResult.SUCCESS);
         if (e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND || by.isSpectator() || !by.isAlive()) return;
-        for (var p : by.level().getServer().getPlayerList().getPlayers()) for (var b : list(p)) if (FIGURES.get(key(p, b)) == e.getTarget()) { found(by, p, b); return; }
+        for (var p : by.level().getServer().getPlayerList().getPlayers()) for (var b : list(p)) if (FIGURES.get(key(p, b)) == e.getTarget()) { if (!eternia.science.SoulJar.fill(by, by.getMainHandItem(), p, id(b))) found(by, p, b); return; }
     }
     static void found(ServerPlayer by, ServerPlayer p, CompoundTag b) {
-        if (by == p) { take(p, b, "You found your body!"); return; }
+        if (by == p) { eternia.science.Research.body(p); take(p, b, "You found your body!"); return; }
         if (!p.isAlive() || SoulRun.busy(p) || eternia.creation.Creation.pending(p)) { tell(by, "**" + p.getScoreboardName() + "** is not back on their feet yet. Try again in a moment."); return; }
         home(p, b, "**" + by.getScoreboardName() + "** sent your body home!");
         Fun.cheer(by, "GOOD FRIEND!", "You sent **" + p.getScoreboardName() + "**'s body home.", 0xffdd63);
+    }
+
+    /** A Soul Jar carried them to somebody: they stand up there with all their things. Null when it worked, or why not. */
+    public static String bring(ServerPlayer p, int id, ServerLevel l, Vec3 at, String cheer) {
+        var b = find(p, id);
+        if (b == null) return "Your body is not out there any more.";
+        String no = SoulRun.refusal(p);
+        if (no != null) return no;
+        p.teleportTo(l, at.x, at.y, at.z, java.util.Set.of(), p.getYRot(), 0, true);
+        home(p, b, cheer);
+        return null;
     }
 
     // ---- the screen ------------------------------------------------------------------------------------------------

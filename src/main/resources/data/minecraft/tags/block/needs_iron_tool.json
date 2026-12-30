@@ -6,6 +6,8 @@
     "eternia:graphite_block",
     "eternia:star_metal_block",
     "eternia:atomic_reactor",
-    "eternia:atom_bomb"
+    "eternia:atom_bomb",
+    "eternia:fusion_reactor",
+    "eternia:neutrino_bomb"
   ]
 }

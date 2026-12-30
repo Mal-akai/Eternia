@@ -16,9 +16,12 @@ import net.minecraft.server.level.ServerPlayer;
 final class ScienceCommand {
     private ScienceCommand() {}
     static void register(CommandDispatcher<CommandSourceStack> d) {
+        d.register(Commands.literal("standup").executes(c -> stand(c.getSource().getPlayerOrException())));
         d.register(Commands.literal("science").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
             .then(branch("grant", Research::grant)).then(branch("clear", Research::clear)));
     }
+    /** What the button in a Soul Jar's offer runs. */
+    private static int stand(ServerPlayer p) { String no = SoulJar.accept(p); if (no != null) p.sendSystemMessage(eternia.text.Emphasis.CHAT.of(no)); return no == null ? 1 : 0; }
     private static LiteralArgumentBuilder<CommandSourceStack> branch(String name, ToIntBiFunction<ServerPlayer, String> act) {
         return Commands.literal(name).then(Commands.argument("players", EntityArgument.players()).then(Commands.argument("technology", StringArgumentType.word())
             .suggests((c, b) -> SharedSuggestionProvider.suggest(Stream.concat(Stream.of("all"), Tech.ALL.values().stream().filter(Tech::ready).map(Tech::id)), b))

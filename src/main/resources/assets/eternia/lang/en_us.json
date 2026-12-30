@@ -1,4 +1,12 @@
 {
+  "item.eternia.soul_jar": "Soul Jar",
+  "item.eternia.heavy_hydrogen": "Heavy Hydrogen",
+  "block.eternia.neutrino_bomb": "Neutrino Bomb",
+  "block.eternia.teleport_pad": "Teleport Pad",
+  "block.eternia.oversaturation_field": "Oversaturation Field",
+  "block.eternia.fusion_reactor": "Fusion Reactor",
+  "block.eternia.beam_pipe": "Beam Pipe",
+  "block.eternia.particle_smasher": "Particle Smasher",
   "item.eternia.gene_serum": "Gene Serum",
   "item.eternia.syringe": "Syringe",
   "item.eternia.geiger_counter": "Geiger Counter",

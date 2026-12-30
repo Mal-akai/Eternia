@@ -5,6 +5,17 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Science Age 6: fusion, neutrinos and teleporting — 30 Dec 2026
+
+Author: Claude. Six more technologies, 36 of 48 now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).
+
+- **Neutrino Bomb** (GOD's idea): takes everything apart where there is Mana. **No wall helps. Land drained of Mana is safe.** Anyone can stop its 30 seconds by hand.
+- **Teleport Pads:** link two, stand on one for **3 seconds**. Takes people, animals and cargo up to **5,800 blocks**.
+- **Fusion Reactor:** **475 kW** and it can never melt. Held by Electromagnets, lit by an Atomic Reactor.
+- **Particle Smasher:** build a ring of Beam Pipe. **Mana Crystal Dust becomes motes** of any element, more with a bigger ring.
+- **Oversaturation Field:** within 12 blocks **nobody can use Mana or Tao**. Fists and guns still work.
+- **Soul Jar:** carry a dead friend's soul and let them **stand up beside you with all their things**.
+
 # Science Age 5: the atom, the soul and the gene — 30 Dec 2026
 
 Author: Claude. Six more technologies, 30 of 48 now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).

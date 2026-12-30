@@ -79,6 +79,7 @@ final class Atom extends SavedData {
     }
     Core core(BlockPos at) { return cores.computeIfAbsent(at.asLong(), k -> new Core()); }
 
+    void forget(BlockPos at) { if (cores.remove(at.asLong()) != null) setDirty(); }
     // ---- fallout ----
 
     /** The Way-Wigner rule: seven times the wait, a tenth of the danger. */
@@ -161,6 +162,7 @@ final class Atom extends SavedData {
     /** Once a second: old zones go, and animals and monsters in hot ground near players fall sick as well. */
     static void step(ServerLevel l) {
         blasts(l);
+        Neutrino.step(l);
         if (l.getGameTime() % 200 != 0) return;
         var a = of(l);
         if (a.zones.isEmpty()) return;
@@ -282,7 +284,7 @@ final class Atom extends SavedData {
     static final class Blast { final Vec3 at; double r; Blast(Vec3 at) { this.at = at; } }
     static final Map<ServerLevel, List<Blast>> BLASTS = new java.util.WeakHashMap<>();
 
-    static final class Bomb extends Block {
+    static class Bomb extends Block {
         /** Seconds left; 0 while it is safe. */
         static final IntegerProperty FUSE = IntegerProperty.create("fuse", 0, 30);
         Bomb(Properties p) { super(p); registerDefaultState(defaultBlockState().setValue(FUSE, 0)); }
@@ -293,9 +295,19 @@ final class Atom extends SavedData {
         static void arm(ServerLevel l, BlockPos at, BlockState s) {
             l.setBlock(at, s.setValue(FUSE, 30), 3);
             l.scheduleTick(at, s.getBlock(), 20);
-            tell(l, at, "{-An Atom Bomb is counting down} at **X " + at.getX() + ", Y " + at.getY() + ", Z " + at.getZ() + "**! **30 seconds.** {+Use it with an empty hand to stop it.}");
+            tell(l, at, "{-" + s.getBlock().getName().getString() + " counting down} at **X " + at.getX() + ", Y " + at.getY() + ", Z " + at.getZ() + "**! **30 seconds.** {+Use it with an empty hand to stop it.}");
         }
         private static void tell(ServerLevel l, BlockPos at, String text) { for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < 256 * 256) p.sendSystemMessage(Emphasis.CHAT.of(text)); }
+        /** Who armed each bomb by hand. */
+        private static final Map<BlockPos, java.util.UUID> ARMED = new HashMap<>();
+        String warning() { return "**Atom Bomb.** {-Nothing within 100 blocks is safe.}"; }
+        void go(ServerLevel l, BlockPos at) {
+            blow(l, at);
+            var by = ARMED.remove(at);
+            for (var p : l.players()) if (p.getUUID().equals(by) && !eternia.dev.Mock.is(p)) Research.quest(p, "w6");
+            eternia.world.Disasters.crater(l, at, CRATER, 11);
+            eternia.world.Volcanoes.mushroom(l, Vec3.atCenterOf(at));
+        }
         /** An empty hand arms it, and anyone's hand stops it again. */
         static String use(ServerPlayer p, BlockPos at, BlockState s) {
             var l = p.level();
@@ -304,14 +316,15 @@ final class Atom extends SavedData {
                 tell(l, at, "{+" + p.getName().getString() + " stopped the bomb.}");
                 return "{+Stopped.} It is safe again.";
             }
-            if (!p.isShiftKeyDown()) return "**Atom Bomb.** {-Nothing within 100 blocks is safe.} **Sneak and use** it, or give it **redstone**, to start **30 seconds**.";
+            if (!p.isShiftKeyDown()) return ((Bomb) s.getBlock()).warning() + " **Sneak and use** it, or give it **redstone**, to start **30 seconds**.";
             arm(l, at, s);
+            ARMED.put(at.immutable(), p.getUUID());
             return "{-30 seconds.} Run, and get something solid between you and it.";
         }
         @Override protected void tick(BlockState s, ServerLevel l, BlockPos at, RandomSource r) {
             int left = s.getValue(FUSE);
             if (left == 0) return;
-            if (left == 1) { l.setBlock(at, Blocks.AIR.defaultBlockState(), 3); blow(l, at); eternia.world.Disasters.crater(l, at, CRATER, 11); eternia.world.Volcanoes.mushroom(l, Vec3.atCenterOf(at)); return; }
+            if (left == 1) { l.setBlock(at, Blocks.AIR.defaultBlockState(), 3); go(l, at); return; }
             l.setBlock(at, s.setValue(FUSE, left - 1), 2);
             l.scheduleTick(at, this, 20);
             l.playSound(null, at, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.BLOCKS, 6, left <= 10 ? 2 : 1);

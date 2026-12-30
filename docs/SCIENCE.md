@@ -71,8 +71,14 @@ Everything on the tree follows from this table. A moving magnet pushes current t
 | Soul Reader | 32 amethyst, 8 gold, 8 soul sand, 1 Mind Scanner | 24 min | get hurt by a Phantom or a Vex | Soul Reader |
 | Atom Bomb | 12 Raw Uranium, 8 TNT, 8 iron blocks, 16 parts | 28 min | survive a volcano erupting | Atom Bomb, Geiger Counter |
 | Gene Lab | 8 glass bottles, 1 golden apple, 16 amethyst, 16 redstone, 12 parts | 22 min | cure a ghoul or a zombie villager | Gene Lab, Syringe |
+| Particle Smasher | 4 Electromagnets, 4 copper blocks, 4 Rare Mana Crystal Dust, 16 parts | 26 min | carry one of every mote at once | Particle Smasher, 8 Beam Pipe |
+| Fusion Reactor | 8 Electromagnets, 2 Enriched Uranium, 8 blue ice, 24 parts | 30 min | defeat a Dawn Colossus | Fusion Reactor |
+| Oversaturation Field | 2 Electromagnets, 6 iron blocks, 4 redstone blocks, 16 parts | 26 min | hold more Tao than your soul has room for | Oversaturation Field |
+| Soul Jar | 16 soul sand, 32 amethyst, 12 gold, 1 Mana Battery | 26 min | die, then get back to the spot where you fell | Soul Jar |
+| Neutrino Bomb | 4 Enriched Uranium, 4 Star Metal, 8 iron blocks, 24 parts | 36 min | set off an Atom Bomb | Neutrino Bomb |
+| Teleport Pads | 8 ender pearls, 32 amethyst, 16 gold, 20 parts | 30 min | kill a Phase Spider | 2 Teleport Pads |
 
-That is all of Ages 1 to 5. The other 18 are on the tree and marked as not in the game yet. Admins: `/science grant|clear <players> <id|all>`.
+That is all of Ages 1 to 6. The other 12 are on the tree and marked as not in the game yet. Admins: `/science grant|clear <players> <id|all>`.
 
 **Iron** holds 2 Mana per ingot in it (a block of iron 18, an anvil 62, a cauldron 14, a hopper 10, a trapdoor 8, a door 4 in each half). Copper and gold blocks, and lightning rods, carry it.
 
@@ -251,14 +257,60 @@ Fill a **Syringe** from an animal, or sneak and use it for your own blood. The l
 
 **Your own blood** as it is **cures radiation, every bad effect and ghouls**, and takes a borrowed gene out. Edit it in the lab first with an **Amethyst Block** (humankind becomes an elf), a **Golden Carrot** (a halfling) or an **Echo Shard** (40 more max Mana for good, 3 times at most).
 
+### Particle Smasher
+
+Magnets hold a beam in its ring, and **the bigger the ring, the faster the beam**. Energy in GeV is 0.3 × field (8 tesla) × radius in metres, the rule real accelerators are built by. Lay **Beam Pipe** flat, out of one side of the Smasher and back into another, with no gaps and no forks.
+
+| Ring | Energy | Motes from one Mana Crystal Dust |
+|---|---|---|
+| 16 blocks | 6.1 GeV | 1 |
+| 32 | 12.2 | 2 |
+| 48 | 18.3 | 3 |
+| 64 and up | 24.4 | 4 |
+
+Dropper with the dust on top, barrel underneath, 12 kW, 40 seconds each. **A mote lying in the dropper sets the element** and is not used up. The land's Mana is not touched: it comes out of the crystal. CERN's ring is 27 km round for the same reason.
+
+### Fusion Reactor
+
+Hydrogen nuclei stick together when they are hot enough, and give off more than splitting uranium. **Heavy Hydrogen** comes out of the Arcane Refinery: 8 ice make one. Real heavy water freezes at 3.8 °C, so ice is where to look for it.
+
+- **Electromagnets hold it.** They must run and touch the core, any of the 26 places, with the strength of **64 Bar Magnets** in all. The grip goes with the square of the field: at half, it never lights. **16 magnets at strength 4 use half the power of 8 at strength 8.**
+- **100 kW light it**, which takes an Atomic Reactor close by (cable loses a lot at that power; copper blocks lose next to nothing). At **90 million °C** it heats itself and the heater switches off. The heart of the Sun has 15 million.
+- It settles near 180 million °C and gives about **475 kW** of electricity. One Heavy Hydrogen lasts an hour.
+- **It can't melt.** There is only a pinch of fuel inside. If the magnets fail, it is simply out.
+- It gives off neutrons while it burns, so close it in like the other one. There is no waste and no fallout.
+
+### Oversaturation Field
+
+Correction 3 at work: magnets with the same pole turned inward cancel in the middle, so it has to pulse. Every pulse drives Mana into the magikas of everyone within **12 blocks** until they burst. **Nobody can use Mana or Tao there**, whoever built it included. Monsters' magic does nothing, however big they are. **Fists, Stamina, machines and guns still work.** 6 kW, and 0.2 Mana a second from charged iron beside it, so a full Iron Block lasts 90 seconds.
+
+### Teleport Pads
+
+**Sneak and use one, then the other.** Same world only. Stand on it for 3 seconds. Quantum mechanics allows no copy of an unknown state (the no-cloning theorem), so the original is always gone. A jump costs **20 kJ and 100 J for each block**, for everybody and everything on the pad: people, animals, monsters, items. A pad charges at 10 kW and holds 600 kJ, which is 5,800 blocks. Whoever arrives has to step off before they can go back. The other pad needs 2 blocks of room above it.
+
+### Neutrino Bomb
+
+An Atom Bomb in a jacket of Star Metal, with the same 30 seconds that **anyone can stop by hand**. Splitting atoms gives about 5% of its energy to neutrinos. They fly through whole planets. Here they feel Mana, and the jacket calls it in.
+
+- **Harm goes with the Mana in the land:** 400 in the middle of full land, 150 at half the Mana and 32 blocks, nothing at 64 blocks. Armour is made of molecules too, so it does not help.
+- **No wall helps. Land drained of Mana does.** Under 5% nothing happens at all. Magnets or spells can drain a shelter beforehand.
+- **Within 18 blocks matter itself comes apart** and leaves a clean hole with a glowing edge. Within 5 blocks of anything built, land stays, unless an admin allows it with `/disaster builds true`. Bedrock and water stay.
+- No blast, no fire, no fallout.
+
+### Soul Jar
+
+Arcana keeps the shape a soul gave it while a field that keeps flipping holds it, as in a real ion trap. **Use it on the body of a friend who died**, then right-click where they are needed. They get a question in chat, and if they press **[STAND UP]** they are there with everything they had. It takes **500 W** from a Mana Battery you carry, 5 minutes each. **When the power is gone, the soul slips out** and is back at its body. Nobody is moved without saying yes, or out of a fight or a dungeon.
+
 Test values, chosen for play and not measured in any lab: how much heat a block of graphite or water stands for, what each dose does, the size of the bomb, 2 Mana per ingot, the 10 minute half-life, how fast lines work, 2 Mana per point of spell damage, 2 kJ per Mana, wind speeds, what the suit and golems use, 500 J for each point of hardness (real rock takes thousands of times more).
 
 ## For developers
 
-Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards, `Packs` batteries and the drill, `Coilgun`, `Jammer` the Spell Breaker, `Suit` the Exo-Suit, `Worker` golems, `Computer` the Rune Computer, `Atom` the reactor, the bomb and radiation, `Fields` the Pacifying Field and the foundry, `Reader` the Soul Reader, `Lab` the Gene Lab. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
+Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards, `Packs` batteries and the drill, `Coilgun`, `Jammer` the Spell Breaker, `Suit` the Exo-Suit, `Worker` golems, `Computer` the Rune Computer, `Atom` the reactor, the bomb and radiation, `Fields` the Pacifying Field and the foundry, `Reader` the Soul Reader, `Lab` the Gene Lab, `Ring` the smasher and fusion, `Pads` the Teleport Pads, `Neutrino` its bomb, `SoulJar`. The Oversaturation Field is in `Fields`. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
 
 Age 3 sources: resistivity of copper 1.72e-8 ohm metres (textbook); John Freau's rule for spark length is an empirical one from hobby Tesla coils; wood and coal gas cars of the 1940s.
 
 Age 5 sources: the Way-Wigner decay rule, 6 to 7% decay heat after shutdown and the 4 Sv median lethal dose are textbook values; electromagnetic sorting of uranium is how the calutrons at Oak Ridge worked.
+
+Age 6 sources: beam rigidity p = 0.3 B r is the textbook rule for ring accelerators; ignition by alpha heating, a fifth of deuterium-tritium fusion energy staying in the plasma, and about 150 million °C as the working point are the usual design values for tokamaks. Here heavy hydrogen alone behaves like that mix.
 
 Sources: symmetrical Maxwell equations and the force on a magnetic charge, arXiv physics/0508099. Fission energy and the neutrinos' share, arXiv 1212.6625. Curie temperatures, supermagnete.de. Wind power, Betz limit, steam pressure against temperature and the Carnot limit are textbook formulas; the boiler uses the engineer's rule (T/100)⁴ bar, which gives 10.5 at 180 °C where steam tables say 10.0.

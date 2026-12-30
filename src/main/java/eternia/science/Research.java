@@ -139,6 +139,14 @@ public final class Research {
     public static void star(ServerLevel l, BlockPos at) { nearby(l, at, "m5"); }
     public static void erupted(ServerPlayer p) { if (p.isAlive() && !eternia.dev.Mock.is(p)) quest(p, "w5"); }
     public static void cured(ServerLevel l, BlockPos at) { nearby(l, at, "b5"); }
+    /** Someone is back at the spot where they fell. */
+    public static void body(ServerPlayer p) { if (!eternia.dev.Mock.is(p)) quest(p, "s6"); }
+    /** Once a second: more Tao than the soul has room for, and one of every mote. */
+    static void earns(ServerPlayer p) {
+        var soul = eternia.life.Souls.of(p);
+        if (soul.current() > soul.capacity()) quest(p, "f6");
+        if (p.tickCount % 100 == 0 && Ring.MOTES.stream().allMatch(m -> p.getInventory().countItem(Ring.mote(m)) > 0)) quest(p, "m6");
+    }
     static void uranium(ServerPlayer p) {
         var j = PlayerPoints.journal(p);
         int n = j.getIntOr("sciUranium", 0);
