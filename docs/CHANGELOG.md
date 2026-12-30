@@ -34,6 +34,12 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - New naturally arriving mythical black forest stag: original layered geometry, orange runes, vines, animations and reward sprites; same 40,000 HP/60 attack as Aurelith and Ohmen. Memory records bounded footprints, with telegraphed root eruptions and breakable crown. No ritual or summon item. Added duplicate-arrival guard and server launch assertions; balance provisional. See docs/MYTHICAL_BEASTS.md.
 
+# Painted Glory shop and gift choices — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Added forge-relief parchment, dark walnut, brass, embossed selection cards and socket states to the Glory shop and Systemus's gift/paid reroll pages. Nine-slice rendering preserves corner weight and existing input geometry, economy, offers, rarity descriptions and confirmation. Existing full client smoke includes these pages. No gameplay changes.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.

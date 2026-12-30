@@ -143,7 +143,7 @@ final class UpgradeSection implements ShopScreen.Section {
             int index = i < 27 ? i + 9 : i - 27, sx = x + i % 9 * ROW, sy = gy + i / 9 * ROW + (i >= 27 ? 3 : 0);
             ItemStack stack = shown.get(index);
             boolean usable = ItemValues.worth(stack, s.values) > 0, hover = ShopScreen.inside(mx, my, sx, sy, ROW, ROW);
-            g.fill(sx, sy, sx + 16, sy + 16, index == slot && !in.isEmpty() ? 0xffbf9550 : hover && usable ? 0xffffffff : 0xffc6d6d8);
+            eternia.client.PaintedChoices.card(g,sx,sy,16,16,false,index==slot&&!in.isEmpty()?2:hover&&usable?1:0);
             if (stack.isEmpty()) continue;
             g.item(stack, sx, sy);
             g.itemDecorations(font, stack, sx, sy);
@@ -163,7 +163,7 @@ final class UpgradeSection implements ShopScreen.Section {
             Item item = list.get(top + i);
             int ry = listY + i * ROW;
             boolean active = item == target, hover = ShopScreen.inside(mx, my, right, ry, rw, ROW - 1);
-            g.fill(right, ry, right + rw, ry + ROW - 1, active ? ShopScreen.INK : hover ? 0xffffffff : ShopScreen.PALE);
+            eternia.client.PaintedChoices.card(g,right,ry,rw,ROW-1,false,active?2:hover?1:0);
             g.item(new ItemStack(item), right, ry);
             String odds = in.isEmpty() ? "" : UpgradeOdds.percent(chance(s, item));
             int room = rw - 24 - font.width(odds);
@@ -195,15 +195,14 @@ final class UpgradeSection implements ShopScreen.Section {
     /** Minus and plus around a number. Holding Shift steps by ten. */
     private static void stepper(ShopScreen s, GuiGraphicsExtractor g, int mx, int my, int x, int y, int w, String label, boolean less, boolean more, java.util.function.IntConsumer change) {
         int step = Minecraft.getInstance().hasShiftDown() ? 10 : 1;
-        g.fill(x, y, x + w, y + 16, ShopScreen.PALE);
+        eternia.client.PaintedChoices.card(g,x,y,w,16,false,0);
         s.button(g, mx, my, x, y, 18, 16, "-", less, () -> change.accept(-step));
         s.button(g, mx, my, x + w - 18, y, 18, 16, "+", more, () -> change.accept(step));
         g.text(s.font(), label, x + (w - s.font().width(label)) / 2, y + 4, ShopScreen.INK, false);
     }
 
     private static void well(GuiGraphicsExtractor g, int x, int y) {
-        g.fill(x, y, x + 18, y + 18, 0xffbf9550);
-        g.fill(x + 1, y + 1, x + 17, y + 17, 0xffc6d6d8);
+        eternia.client.PaintedChoices.card(g,x,y,18,18,false,0);
     }
 
     private void wheel(GuiGraphicsExtractor g, int cx, int cy, double chance) {
