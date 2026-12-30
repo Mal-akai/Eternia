@@ -12,6 +12,7 @@ Author: Claude. Requested by GOD/Noxys. Numbers are Claude's drafts. Everything 
 - **Rarer abilities hit harder:** Transcendent skills deal **x3**, Mythic x2.5, Legendary x2, Unique x1.5, Epic x1.25. At most x1.25 against players.
 - **Points count for more:** Melee strength gives **+1 damage** a rank (was 0.5) and +6% on Stamina skills, Magika Power +10% a rank on every Mana skill (was 6%), and every body rank +1 health.
 - **A free soul grows without points:** at 10,000 Tao skills hit **x179**, health is **+5,196** and every body and circuit rank is full.
+- **Very high health shows as one row of hearts and a number**, not a wall of hearts.
 - **Fixed:** Shatterpoint goes through armour, shields from skills hold, and the Soul Tree's Mana and Stamina perks fill your real pools.
 
 # Science: Ages 1 and 2 are complete — 29 Dec 2026

@@ -62,6 +62,7 @@ public final class MightTest {
         ServerPlayer p = null, other = null; var made = new ArrayList<Entity>();
         try {
             p = Mock.join(l, "might", at.x, at.y, at.z); p.setNoGravity(true);
+            p.getAttribute(eternia.power.Stats.CRIT_CHANCE).setBaseValue(-1000);   // a chance critical would upset the numbers
             String song = "path_resonate_transcendent", shatter = Packages.byId(song).skills().get(0).cast();
             for (int age = 0; age < 5; age++) {
                 int tao = AnatomyTest.tao(age);
@@ -118,6 +119,7 @@ public final class MightTest {
             // Against a player a lucky roll counts for a quarter more, not three times.
             husk.snapTo(at.x, at.y + 40, at.z, 0, 0);
             other = Mock.join(l, "might_foe", at.x, at.y, at.z + 5); other.setNoGravity(true);
+            eternia.artisans.PlayerWord.become(other, "BURN");   // a random Word could double or halve sound
             other.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
             double duel = cast(p, other, shatter);
             log.append(String.format(Locale.ROOT, " | sealed %.0f, 750 Tao %.0f, a player takes %.0f", sealed, free, duel));

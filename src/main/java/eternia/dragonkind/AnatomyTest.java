@@ -27,6 +27,7 @@ public final class AnatomyTest {
         d.snapTo(x, y, z, 0, 0);
         d.setYBodyRot(0); d.yBodyRotO = 0; d.setYHeadRot(0);
         d.setNoAi(true);
+        d.getPersistentData().putInt("eternia_awakened", -1);   // one in a while would join with an awakened soul and far more health
         w.addFreshEntity(d);
         var sp = Profiles.live.get(id);
         if (sp != null) d.configure(sp, 2);

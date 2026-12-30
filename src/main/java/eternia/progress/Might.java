@@ -90,7 +90,10 @@ public final class Might {
     public static double blade(ServerPlayer p) {
         var a = p.getAttribute(Attributes.ATTACK_DAMAGE);
         var soul = a.getModifier(SOUL_STRENGTH);
-        return Math.max(0, a.getValue() - (soul == null ? 0 : soul.amount())) / Math.sqrt(now == null ? 1 : now.soul);
+        // The soul's part of the flat strength, so that what multiplies the whole (a split body, a potion) stays right.
+        double flat = a.getBaseValue(), part = soul == null ? 0 : soul.amount();
+        for (var m : a.getModifiers()) if (m.operation() == net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE) flat += m.amount();
+        return Math.max(0, flat <= part ? 0 : a.getValue() * (1 - part / flat)) / Math.sqrt(now == null ? 1 : now.soul);
     }
 
     /** For the skill page, in percent: Mana, Stamina and Tao skills, then the ability's rarity and the soul alone. */
@@ -98,8 +101,8 @@ public final class Might {
         return java.util.List.of(percent(soul(p) * PlayerPoints.circuitPower(p) * eternia.forging.Metals.magic(p)),
             percent(soul(p) * (1 + Scaling.STRENGTH_SKILL * PlayerPoints.strengthRank(p))), percent(Math.sqrt(soul(p)) * PlayerPoints.circuitPower(p) * eternia.forging.Metals.magic(p)), percent(rarity(p)), percent(soul(p)));
     }
-    /** 3, 2.5 or 179: short enough to read at a glance. */
-    public static String times(double f) { return f >= 100 ? "" + Math.round(f) : new java.text.DecimalFormat("0.##", java.text.DecimalFormatSymbols.getInstance(java.util.Locale.ROOT)).format(f); }
+    /** 3, 2.5 or 45: short enough to read at a glance. */
+    public static String times(double f) { return f >= 10 ? "" + Math.round(f) : new java.text.DecimalFormat("0.##", java.text.DecimalFormatSymbols.getInstance(java.util.Locale.ROOT)).format(f); }
     /** On the client: how hard a skill hits next to its written numbers, practice included. */
     static double shown(ProgressSync s, Ability a, boolean own, int level) {
         return s.might().get(a.fuel() == Ability.Fuel.STAMINA ? 1 : a.fuel() == Ability.Fuel.MANA ? 0 : 2) / 100.0 * (own ? s.might().get(3) / 100.0 : 1) * (1 + MasteryRules.power(level) / 100);

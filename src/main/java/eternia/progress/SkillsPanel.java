@@ -14,6 +14,8 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
  * slot to put it there; right-click a slot to clear it. Keys themselves are changed in Options > Controls (Eternia).
  */
 final class SkillsPanel extends Screen {
+    /** Only skills that do harm show what multiplies it. */
+    private static final java.util.regex.Pattern HURTS = java.util.regex.Pattern.compile("(?i)damage|hurt|strike|hit");
     static final int CREAM = 0xffeee6cd, GOLD = 0xffeac27c, MUTED = 0xff978a78, SKY = 0xff9fd0ff, PANEL = 0xff201914, LINE = 0xff47392c;
     private final boolean spells;
     private static final SkillCategory[] TABS = { SkillCategory.ABILITY, SkillCategory.TAO, SkillCategory.PHYSICAL };
@@ -265,6 +267,13 @@ final class SkillsPanel extends Screen {
             if (AbilityIcons.draw(g, a.id(), dx, ty, 24)) ty += 28;
             int points = points(a.id()), level = MasteryRules.level(points), next = MasteryRules.next(level);
             ty = g.textWithWordWrap(font, Component.literal(a.name()), dx, ty, dw, GOLD, true) + 3;
+            if (!a.id().startsWith("legend_") && HURTS.matcher(a.description()).find()) {
+                var held = Packages.byId(s.pack());
+                boolean own = held != null && held.skills().stream().anyMatch(x -> x.cast().equals(a.id()));
+                double might = Might.shown(s, a, own, eternia.mythic.Mythic.is(a.id()) ? 0 : level);
+                if (might > 1.005) ty = g.textWithWordWrap(font, eternia.text.Emphasis.CHAT.of("{+Your damage: x" + Might.times(might) + "} of what is written"
+                    + (own && s.might().get(3) > 100 ? ", x" + Might.times(s.might().get(3) / 100.0) + " from rarity" : "") + (s.might().get(4) > 100 && a.fuel() != Ability.Fuel.TAO ? ", x" + Might.times(s.might().get(4) / 100.0) + " from your soul" : "") + "."), dx, ty, dw, MUTED, false) + 6;
+            }
             ty = g.textWithWordWrap(font, eternia.text.Emphasis.CHAT.of(a.description()), dx, ty, dw, CREAM, false) + 6;
             if (!eternia.mythic.Mythic.is(a.id())) {   // Mythic skills grow by rank instead
                 g.text(font, "Level " + level + " / " + MasteryRules.CAP + (s.human() ? "  x" + MasteryRules.HUMAN : ""), dx, ty, GOLD, false); ty += 11;
@@ -274,13 +283,6 @@ final class SkillsPanel extends Screen {
             }
             String fuel = a.fuel().name().charAt(0) + a.fuel().name().substring(1).toLowerCase();
             String cost = eternia.mythic.Mythic.is(a.id()) ? eternia.mythic.Mythic.cost(a.id()) : MasteryRules.cost(a.cost(), level) + " " + fuel;
-            if (!a.id().startsWith("legend_")) {
-                var held = Packages.byId(s.pack());
-                boolean own = held != null && held.skills().stream().anyMatch(x -> x.cast().equals(a.id()));
-                double might = Might.shown(s, a, own, eternia.mythic.Mythic.is(a.id()) ? 0 : level);
-                if (might > 1.005) ty = g.textWithWordWrap(font, eternia.text.Emphasis.CHAT.of("{+Your power: x" + Might.times(might) + "} of what is written"
-                    + (own && s.might().get(3) > 100 ? ", x" + Might.times(s.might().get(3) / 100.0) + " from rarity" : "") + (s.might().get(4) > 100 && a.fuel() != Ability.Fuel.TAO ? ", x" + Might.times(s.might().get(4) / 100.0) + " from your soul" : "") + "."), dx, ty, dw, MUTED, false) + 3;
-            }
             ty = g.textWithWordWrap(font, Component.literal("Cost: " + cost), dx, ty, dw, SKY, false) + 2;
             g.text(font, "Recharge: " + Math.round(MasteryRules.cooldown(a.cooldownTicks(), level) / 2f) / 10f + " s", dx, ty, SKY, false); ty += 11;
             ty = g.textWithWordWrap(font, Component.literal("From: " + source(a.id())), dx, ty, dw, MUTED, false) + 2;
