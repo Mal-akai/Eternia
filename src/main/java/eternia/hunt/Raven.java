@@ -27,7 +27,7 @@ import net.minecraft.world.phys.Vec3;
  * {@link Ravens} knows, so losing it loses nothing. On purpose not a LivingEntity: no skill, monster or blow can aim at it.
  */
 public final class Raven extends Entity implements Animated {
-    static final int PERCH = 0, GO = 1, COME = 2;
+    static final int PERCH = 0, GO = 1, COME = 2, STATION = 3;
     private static final EntityDataAccessor<Integer> OWNER = SynchedEntityData.defineId(Raven.class, EntityDataSerializers.INT), MODE = SynchedEntityData.defineId(Raven.class, EntityDataSerializers.INT);
     /** Ticks since the mode last changed. */
     int age;
@@ -48,6 +48,15 @@ public final class Raven extends Entity implements Animated {
         return r;
     }
 
+    /** A decorative Guild bird, independent of all player quest and delivery data. */
+    public static void station(ServerLevel l,double x,double y,double z) {
+        var room=new net.minecraft.world.phys.AABB(x-1,y-1,z-1,x+1,y+1,z+1);
+        if(!l.getEntitiesOfClass(Raven.class,room,r->r.mode()==STATION).isEmpty())return;
+        var r=new Raven(Ravens.RAVEN.get(),l);
+        r.entityData.set(MODE,STATION);
+        r.snapTo(x,y,z,180,0);
+        l.addFreshEntity(r);
+    }
     int mode() { return entityData.get(MODE); }
     Player owner() { return level().getEntity(entityData.get(OWNER)) instanceof Player p ? p : null; }
 
@@ -76,6 +85,7 @@ public final class Raven extends Entity implements Animated {
     @Override public void tick() {
         super.tick();
         age++;
+        if(mode()==STATION)return;
         var p = owner();
         if (level() instanceof ServerLevel l) {
             if (!(p instanceof ServerPlayer sp) || p.isRemoved() || p.level() != l) { discard(); return; }

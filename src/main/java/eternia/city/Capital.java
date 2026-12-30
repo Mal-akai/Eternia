@@ -42,10 +42,10 @@ public final class Capital {
     private static final int FLAGS=Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE|Block.UPDATE_SKIP_ON_PLACE;
     static final class State extends SavedData {
         static final SavedDataType<State> TYPE=new SavedDataType<>(Identifier.fromNamespaceAndPath("eternia","capital"),State::new,CompoundTag.CODEC.xmap(State::load,State::save),null);
-        boolean decided,enabled,ready;
+        boolean decided,enabled,ready,neighborhood;
         int floor,cursor,residents;
-        static State load(CompoundTag n){State s=new State();s.decided=n.getBooleanOr("decided",false);s.enabled=n.getBooleanOr("enabled",false);s.ready=n.getBooleanOr("ready",false);s.floor=n.getIntOr("floor",0);s.cursor=Math.clamp(n.getIntOr("cursor",0),0,CityPlan.COLUMNS);s.residents=Math.clamp(n.getIntOr("residents",0),0,CityPlan.LOTS);return s;}
-        CompoundTag save(){var n=new CompoundTag();n.putBoolean("decided",decided);n.putBoolean("enabled",enabled);n.putBoolean("ready",ready);n.putInt("floor",floor);n.putInt("cursor",cursor);n.putInt("residents",residents);return n;}
+        static State load(CompoundTag n){State s=new State();s.decided=n.getBooleanOr("decided",false);s.enabled=n.getBooleanOr("enabled",false);s.ready=n.getBooleanOr("ready",false);s.neighborhood=n.getBooleanOr("neighborhood",false);s.floor=n.getIntOr("floor",0);s.cursor=Math.clamp(n.getIntOr("cursor",0),0,CityPlan.COLUMNS);s.residents=Math.clamp(n.getIntOr("residents",0),0,CityPlan.LOTS);return s;}
+        CompoundTag save(){var n=new CompoundTag();n.putBoolean("decided",decided);n.putBoolean("enabled",enabled);n.putBoolean("ready",ready);n.putBoolean("neighborhood",neighborhood);n.putInt("floor",floor);n.putInt("cursor",cursor);n.putInt("residents",residents);return n;}
     }
     private static State state(ServerLevel l){return l.getServer().overworld().getDataStorage().computeIfAbsent(State.TYPE);}
     public static boolean generating(ServerLevel l){State s=state(l);return s.enabled&&!s.ready;}
@@ -77,7 +77,7 @@ public final class Capital {
             s.decided=true;
             // Game time is monotonic, unlike /time. Test worlds retain their pre-existing smoke fixtures.
             s.enabled=l.getGameTime()==0&&!Boolean.getBoolean("eternia.smoke");
-            if(s.enabled){l.getChunk(0,0);s.floor=Math.clamp(l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,0,0),65,l.getMaxY()-48);}
+            if(s.enabled){s.neighborhood=true;l.getChunk(0,0);s.floor=Math.clamp(l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,0,0),65,l.getMaxY()-48);}
             s.setDirty();
             if(Boolean.getBoolean("eternia.smoke"))smoke(l);
         });
@@ -87,7 +87,7 @@ public final class Capital {
             if(p.level().dimension()==Level.OVERWORLD&&!eternia.creation.Creation.pending(p)&&ready(p.level()))arrive(p);
         });
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e)->e.getDispatcher().register(Commands.literal("capital")
-            .executes(c->{var l=c.getSource().getServer().overworld();var s=state(l);c.getSource().sendSuccess(()->Component.literal(!s.enabled?"Capital not enabled in this existing world.":s.ready?"Capital at 0, 0. Guild: -24,-8; bank: -24,8; market: 24,-8; Gribble: 24,8; forge: 8,24. Archive stairs: -6,21. Aquarium: 85,56. Theatre: -72,-24.":"Capital generation: "+s.cursor+"/"+CityPlan.COLUMNS),false);return 1;})
+            .executes(c->{var l=c.getSource().getServer().overworld();var s=state(l);c.getSource().sendSuccess(()->Component.literal(!s.enabled?"Capital not enabled in this existing world.":s.ready?"Capital at 0, 0. Guild: -24,-8; guild mews: -24,-24; inn: -24,24; bakery: 24,-24; infirmary: 24,24; bank: -24,8; market: 24,-8; Gribble: 24,8; forge: 8,24. Archive stairs: -6,21. Aquarium: 85,56. Theatre: -72,-24.":"Capital generation: "+s.cursor+"/"+CityPlan.COLUMNS),false);return 1;})
             .then(Commands.literal("visit").requires(c->c.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).executes(c->arrive(c.getSource().getPlayerOrException())?1:0))));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.EntityTickEvent.Post e)->{
             if(!(e.getEntity() instanceof AbstractVillager v)||!(v.level() instanceof ServerLevel l)||!v.entityTags().contains(RESIDENT)||v.tickCount%100!=0)return;
@@ -114,7 +114,13 @@ public final class Capital {
             if(e.getLevel() instanceof ServerLevel l)e.getAffectedBlocks().removeIf(p->zone(l,p));
         });
         NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.EntityInteract e)->{
-            if(e.getHand()!=InteractionHand.MAIN_HAND||!(e.getEntity() instanceof ServerPlayer p)||!(e.getTarget() instanceof AbstractVillager v)||!v.entityTags().contains(RESIDENT))return;
+            if(e.getHand()!=InteractionHand.MAIN_HAND||!(e.getEntity() instanceof ServerPlayer p))return;
+            if(e.getTarget() instanceof net.minecraft.world.entity.animal.wolf.Wolf w&&w.entityTags().contains(RESIDENT)){
+                e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
+                p.sendSystemMessage(Component.literal("The Guild dogs are resting between searches. Press O to request one."));
+                return;
+            }
+            if(!(e.getTarget() instanceof AbstractVillager v)||!v.entityTags().contains(RESIDENT))return;
             if(v.entityTags().contains(BANKER)){e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);com.eternia.glory.shop.GloryShop.open(p);return;}
             if(v.getType()==EntityTypes.WANDERING_TRADER){
                 long day=p.level().getGameTime()/24000;var data=v.getPersistentData();
@@ -124,6 +130,12 @@ public final class Capital {
             e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
             p.sendSystemMessage(Component.literal(switch(CityPlan.lot(v.getBlockX(),v.getBlockZ())){
                 case GUILD->"Registrar: Take a quest from the board behind me. Finish your first one and the Guild sends you a raven of your own. If you die out there, press O: our dogs fetch your things for 5 silver, or for bones.";
+                case GUILD_YARD->"Kennel Keeper: The Guild's dogs can bring back your fallen gear. Press O to request a retrieval. The ravens carry your quests and rewards.";
+                case INN->"Innkeeper: You are welcome to rest here. The upstairs rooms and common tables are open to travellers.";
+                case BAKERY->"Baker: The city's farms supply our ovens. The market to the south has provisions for sale.";
+                case INFIRMARY->"Healer: This is a quiet place to rest. The Codex explains remedies and resistances.";
+                case FARM->"Farmer: You may harvest and replant the crops. Leave something growing for the next traveller.";
+                case THEATRE->"Storyteller: Pull up a seat. There is always a story to tell about old Avalon.";
                 case FORGE->"Master Smith: Use the alloy crucible first, then the smith's anvil, quench basin, finishing wheel and assembly table.";
                 case LIBRARY->"Archivist: Open the Codex to learn about spells, skills, races and progression.";
                 default->"Citizen: The beacon has stood here since the fall of Avalon. Stay close to the walls until you are ready.";
@@ -131,7 +143,8 @@ public final class Capital {
         });
     }
     static void tick(ServerLevel l){
-        State s=state(l);if(!s.enabled||s.ready)return;
+        State s=state(l);if(!s.enabled)return;
+        if(s.ready){if(s.neighborhood&&l.getGameTime()%100==0)guildAnimals(l,s.floor);return;}
         // Keep each tick bounded by columns and elapsed wall time. At most a single new chunk per batch.
         long until=System.nanoTime()+8_000_000L;
         if(s.cursor<CityPlan.COLUMNS){
@@ -234,7 +247,12 @@ public final class Capital {
             return;
         }
         if(lot==CityPlan.Lot.TRAINING){
+            // Safe-city exercise court: non-combat targets, seating, shade and water.
             set(l,x,y,z,Blocks.PACKED_MUD);
+            if(b==3&&a>=4&&a<=11)l.setBlock(new BlockPos(x,y+1,z),Building.facing("cedar_bench",Direction.SOUTH),FLAGS);
+            if((a==3||a==12)&&b==3)for(int h=1;h<=3;h++)set(l,x,y+h,z,Building.block("limestone_column"));
+            if(b==3&&a>=3&&a<=12)l.setBlock(new BlockPos(x,y+4,z),Building.facing("cedar_pergola",Direction.EAST),FLAGS);
+            if(a==3&&b==8)set(l,x,y+1,z,Building.block("limestone_fountain_basin"));
             if(b==11&&a>=4&&a<=11){set(l,x,y+1,z,Blocks.HAY_BLOCK);set(l,x,y+2,z,Blocks.TARGET);}
             return;
         }
@@ -290,7 +308,8 @@ public final class Capital {
         // Mediterranean houses and public porticos, with deliberately varied heights and warm plaster.
         boolean tall=CityPlan.twoStoreys(logicalX,logicalZ),home=CityPlan.house(lot);
         int top=tall?10:6;
-        Block plaster=Building.block(home?CityPlan.plaster(logicalX,logicalZ):"ivory_plaster");
+        Block plaster=Building.block(home?CityPlan.plaster(logicalX,logicalZ):switch(lot){
+            case GUILD_YARD,INFIRMARY->"sage_plaster";case BAKERY->"ochre_plaster";case INN->"rose_plaster";default->"ivory_plaster";});
         if(a>=2&&a<=13&&b>=2&&b<=13){
             if(a>=3&&a<=12&&b>=3&&b<=12)set(l,x,y,z,Building.block(home?"veyr_limestone":"veyr_mosaic"));
             boolean wall=(a==3||a==12)&&b>=4&&b<=12|| (b==4||b==12)&&a>=3&&a<=12;
@@ -367,6 +386,7 @@ public final class Capital {
                 if(a==10&&b==11)plant(l,x,y+7,z,"monstera");
                 if(a==8&&b==8)set(l,x,y+9,z,Building.block("bronze_pendant"));
             }
+            if(a==10&&(b==6||b==7))bed(l,x,y+(tall?6:1),z,"brown",b==7);
             if(a==5&&b==8)set(l,x,y+1,z,Building.block("cedar_table"));
             if(a==5&&b==9)set(l,x,y+1,z,Building.block("cedar_stool"));
             if(a==10&&b==5)set(l,x,y+1,z,Building.block("clay_amphora"));
@@ -375,6 +395,42 @@ public final class Capital {
             if(b==3&&(a==6||a==9))l.setBlock(new BlockPos(x,y+3,z),Building.facing("cedar_shutter",Direction.NORTH),FLAGS);
             if(b==3&&(a==4||a==11))for(int h=2;h<=4;h++)l.setBlock(new BlockPos(x,y+h,z),Blocks.VINE.defaultBlockState().setValue(BlockStateProperties.SOUTH,true),FLAGS);
             if(a==11&&b==3)set(l,x,y+1,z,Building.block("clay_amphora"));
+        }
+        if(lot==CityPlan.Lot.GUILD_YARD){
+            // Covered public mews. Beds, low partitions, a feeding basin and a raised raven roost.
+            if(b>=8&&b<=11&&(a==4||a==5||a==10||a==11))set(l,x,y,z,Blocks.SPRUCE_PLANKS);
+            if(b==10&&(a==5||a==10))set(l,x,y+1,z,Building.block("woven_rug"));
+            if(b==11&&(a==4||a==6||a==9||a==11))set(l,x,y+1,z,Building.block("clay_amphora"));
+            if(b==8&&(a==4||a==11))set(l,x,y+1,z,Building.block("limestone_fountain_basin"));
+            if(b==11&&a==8){set(l,x,y+1,z,Blocks.STRIPPED_SPRUCE_LOG);set(l,x,y+2,z,Building.block("cedar_table"));}
+            if(b==11&&(a==7||a==9))set(l,x,y+2,z,Building.block("stacked_books"));
+            if(b==6&&a==4)set(l,x,y+1,z,Building.block("cedar_counter"));
+            if(b==6&&a==11)set(l,x,y+1,z,Building.block("clay_amphora"));
+            if(a==8&&b==7)set(l,x,y+5,z,Building.block("bronze_pendant"));
+        }
+        if(lot==CityPlan.Lot.INN){
+            if(b==11&&a>=4&&a<=7)set(l,x,y+1,z,Building.block("cedar_counter"));
+            if((a==5||a==10)&&(b==7||b==9)){set(l,x,y+1,z,Building.block("cedar_table"));set(l,x,y+2,z,Building.block("clay_amphora"));}
+            if((a==5||a==10)&&b==8)set(l,x,y+1,z,Building.block("cedar_stool"));
+            if(a>=7&&a<=8&&b>=6&&b<=10)set(l,x,y+1,z,Building.block("woven_rug"));
+            // Decorative sleeping berths built from vanilla beds with correct head/foot states.
+            if((a==5||a==10)&&(b==9||b==10))bed(l,x,y+6,z,"red",b==10);
+            if(a==8&&b==11)set(l,x,y+6,z,Blocks.BOOKSHELF);
+            if(a==8&&b==8){set(l,x,y+4,z,Building.block("bronze_pendant"));set(l,x,y+9,z,Building.block("bronze_pendant"));}
+        }
+        if(lot==CityPlan.Lot.BAKERY){
+            if(b==11&&a>=4&&a<=7)set(l,x,y+1,z,a==5?Blocks.SMOKER:a==6?Blocks.FURNACE:Building.block("cedar_counter"));
+            if(b==11&&a>=8&&a<=11)set(l,x,y+1,z,Blocks.HAY_BLOCK);
+            if(b==7&&a>=4&&a<=6)set(l,x,y+1,z,Building.block("cedar_counter"));
+            if(a==5&&b==6)set(l,x,y+1,z,Building.block("clay_amphora"));
+            if(a==10&&b==7)set(l,x,y+1,z,Building.block("cedar_table"));
+            if(b==3&&a>=4&&a<=11)l.setBlock(new BlockPos(x,y+4,z),Building.facing("striped_awning",Direction.NORTH),FLAGS);
+        }
+        if(lot==CityPlan.Lot.INFIRMARY){
+            if((a==5||a==10)&&(b==9||b==10))bed(l,x,y+1,z,"white",b==10);
+            if(b==11&&a>=4&&a<=7){set(l,x,y+1,z,Building.block("cedar_counter"));set(l,x,y+2,z,Building.block("clay_amphora"));}
+            if((a==4||a==11)&&b==7){set(l,x,y+1,z,Building.block("stone_planter"));plant(l,x,y+2,z,"lavender");}
+            if(a==8&&b==7)set(l,x,y+5,z,Building.block("bronze_pendant"));
         }
         if(lot==CityPlan.Lot.MARKET||lot==CityPlan.Lot.GRIBBLE){
             if(b==3&&a>=4&&a<=11)l.setBlock(new BlockPos(x,y+4,z),Building.facing("striped_awning",Direction.NORTH),FLAGS);
@@ -401,6 +457,21 @@ public final class Capital {
             String id=b==11?switch(a){case 4->"alloy_crucible";case 5->"smith_anvil";case 6->"quench_basin";case 7->"finishing_wheel";case 8->"assembly_table";case 9->"casting_table";case 10->"smith_forge";case 11->"engraving_table";default->""; }:"";
             if(!id.isEmpty())BuiltInRegistries.BLOCK.getOptional(Identifier.fromNamespaceAndPath("eternia",id)).ifPresent(block->set(l,x,y+1,z,block));
         }
+    }
+    /** 26.3 has changed the static names of dyed blocks. Resolve the registered bed if it exists,
+     * not a version-specific Blocks constant; otherwise provide a decorative sleeping berth. */
+    private static Block bedBlock(String color){
+        for(String name:new String[]{color+"_bed","bed"}){
+            var block=BuiltInRegistries.BLOCK.getOptional(Identifier.fromNamespaceAndPath("minecraft",name)).orElse(null);
+            if(block instanceof net.minecraft.world.level.block.BedBlock)return block;
+        }
+        return null;
+    }
+    private static void bed(ServerLevel l,int x,int y,int z,String color,boolean head){
+        var block=bedBlock(color);
+        if(block==null){l.setBlock(new BlockPos(x,y,z),Building.facing("ivory_settee",Direction.SOUTH),FLAGS);return;}
+        l.setBlock(new BlockPos(x,y,z),block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH)
+            .setValue(net.minecraft.world.level.block.BedBlock.PART,head?net.minecraft.world.level.block.state.properties.BedPart.HEAD:net.minecraft.world.level.block.state.properties.BedPart.FOOT),FLAGS);
     }
     /** Original subterranean public reading hall, built column-wise after the surface.
      *  Full stone shell isolates it from natural lava and caves. */
@@ -493,9 +564,9 @@ public final class Capital {
     /** The normal CI world is not replaced; exercise real blocks in a remote scratch chunk. */
     static void smoke(ServerLevel l){
         String plan=CityPlan.test();
-        State sample=new State();sample.decided=true;sample.enabled=true;sample.cursor=257;sample.floor=85;sample.residents=2;
+        State sample=new State();sample.decided=true;sample.enabled=true;sample.neighborhood=true;sample.cursor=257;sample.floor=85;sample.residents=2;
         State copy=State.load(sample.save());
-        if(!copy.decided||!copy.enabled||copy.ready||copy.cursor!=257||copy.floor!=85||copy.residents!=2)throw new IllegalStateException("capital save roundtrip");
+        if(!copy.decided||!copy.enabled||!copy.neighborhood||copy.ready||copy.cursor!=257||copy.floor!=85||copy.residents!=2)throw new IllegalStateException("capital save roundtrip");
         int o=3200;l.getChunk(o>>4,o>>4);int y=Math.clamp(l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,o,o),65,l.getMaxY()-48);
         column(l,y,0,0,o,o);
         column(l,y,-26,-6,o,o);
@@ -525,11 +596,35 @@ public final class Capital {
             ||!l.getBlockState(new BlockPos(o-20,y-12,o+25)).is(Blocks.POLISHED_DEEPSLATE)
             ||!l.getBlockState(new BlockPos(o+8,y-12,o+29)).is(Blocks.SPRUCE_PLANKS))
             throw new IllegalStateException("capital waterfront/archive");
+        column(l,y,-24,-21,o,o);
+        column(l,y,21,-21,o,o);
+        column(l,y,21,25,o,o);
+        column(l,y,21,26,o,o);
+        if(!l.getBlockState(new BlockPos(o-24,y+2,o-21)).is(Building.block("cedar_table"))
+            ||!l.getBlockState(new BlockPos(o+21,y+1,o-21)).is(Blocks.SMOKER)
+            ||!l.getBlockState(new BlockPos(o+21,y+1,o+25)).is(bedBlock("white")==null?Building.block("ivory_settee"):bedBlock("white")))throw new IllegalStateException("capital civic buildings");
         var merchant=EntityTypes.WANDERING_TRADER.create(l,EntitySpawnReason.COMMAND);
         if(merchant==null)throw new IllegalStateException("capital merchant creation");
         eternia.economy.Market.capitalShop(merchant);
         if(merchant.getOffers().size()!=6)throw new IllegalStateException("capital merchant stock");
         System.out.println("Eternia smoke: "+plan+"; save and live tower/guild/forge/market OK");
+    }
+    /** Station animals are scenery, never a second delivery or retrieval mechanic. A no-save raven is restored only
+     * when its actual mews chunk is loaded. Tagged dogs survive ordinary saves and cannot be adopted or attacked. */
+    static void guildAnimals(ServerLevel l,int y){
+        var at=new BlockPos(-24,y+1,-24);
+        if(!l.isLoaded(at)||!l.getBlockState(new BlockPos(-24,y+2,-21)).is(Building.block("cedar_table")))return;
+        var room=new net.minecraft.world.phys.AABB(-30,y,-30,-17,y+8,-17);
+        for(int i=0;i<2;i++){
+            String tag="eternia_capital_dog_"+i;
+            if(!l.getEntitiesOfClass(net.minecraft.world.entity.animal.wolf.Wolf.class,room,w->w.entityTags().contains(tag)).isEmpty())continue;
+            var dog=EntityTypes.WOLF.create(l,EntitySpawnReason.COMMAND);
+            if(dog==null)continue;
+            dog.addTag(tag);dog.addTag(RESIDENT);dog.setNoAi(true);dog.setPersistenceRequired();dog.setInSittingPose(true);
+            dog.setCustomName(Component.literal(i==0?"Guild Dog • Bramble":"Guild Dog • Flint"));
+            dog.snapTo(i==0?-26.5:-21.5,y+1,-21.5,180,0);l.addFreshEntity(dog);
+        }
+        eternia.hunt.Raven.station(l,-23.5,y+3,-20.5);
     }
     private static final String[] GARDEN_PLANTS={"monstera","parlor_palm","trailing_ivy","bougainvillea","olive_shrub","young_cypress","lavender","white_jasmine","hibiscus","garden_hosta"};
     static String gardenPlant(int x,int z){return GARDEN_PLANTS[Math.floorMod(x*29+z*17,GARDEN_PLANTS.length)];}
@@ -550,7 +645,7 @@ public final class Capital {
             }
             return;
         }
-        if(lot==CityPlan.Lot.PLAZA||lot==CityPlan.Lot.FARM||lot==CityPlan.Lot.PARK||lot==CityPlan.Lot.HOT_SPRING||lot==CityPlan.Lot.TRAINING||lot==CityPlan.Lot.GARDEN||lot==CityPlan.Lot.HARBOR||lot==CityPlan.Lot.THEATRE||lot==CityPlan.Lot.AQUARIUM)return;
+        if(lot==CityPlan.Lot.PLAZA||lot==CityPlan.Lot.PARK||lot==CityPlan.Lot.HOT_SPRING||lot==CityPlan.Lot.TRAINING||lot==CityPlan.Lot.GARDEN||lot==CityPlan.Lot.HARBOR||lot==CityPlan.Lot.AQUARIUM)return;
         l.getChunk(x>>4,z>>4);
         String tag="eternia_capital_"+x+"_"+z;
         if(!l.getEntitiesOfClass(AbstractVillager.class,new net.minecraft.world.phys.AABB(x-7,y-1,z-7,x+8,y+10,z+8),v->v.entityTags().contains(tag)).isEmpty())return;
@@ -560,12 +655,15 @@ public final class Capital {
         if(trader==null)return;
         trader.addTag(tag);trader.addTag(RESIDENT);trader.setNoAi(!CityPlan.house(lot));trader.setPersistenceRequired();
         trader.getPersistentData().putInt("capital_home_x",x);trader.getPersistentData().putInt("capital_home_z",z);
-        trader.snapTo(x+.5,y+1,z+.5,180,0);
+        int seatX=x,seatZ=z;
+        if(lot==CityPlan.Lot.FARM){seatX=x-5;seatZ=z-5;}
+        if(lot==CityPlan.Lot.THEATRE){seatX=x;seatZ=z+4;}
+        trader.snapTo(seatX+.5,y+(lot==CityPlan.Lot.THEATRE?2:1),seatZ+.5,180,0);
         if(lot==CityPlan.Lot.GRIBBLE)eternia.vesper.Vesper.capitalShop(trader);
         else if(lot==CityPlan.Lot.MARKET)eternia.economy.Market.capitalShop(trader);
         else {
             trader.addTag("eternia_coin_market"); // do not replace the resident with a random itinerant trader
-            trader.setCustomName(Component.literal(switch(lot){case BANK->"City Banker";case GUILD->"Guild Registrar";case FORGE->"Master Smith";case LIBRARY->"Archivist";default->"Veyr Resident";}));
+            trader.setCustomName(Component.literal(switch(lot){case BANK->"City Banker";case GUILD->"Guild Registrar";case FORGE->"Master Smith";case LIBRARY->"Archivist";case GUILD_YARD->"Kennel Keeper";case INN->"Innkeeper";case BAKERY->"Baker";case INFIRMARY->"Healer";case FARM->"Farmer";case THEATRE->"Storyteller";default->"Veyr Resident";}));
             trader.setCustomNameVisible(!CityPlan.house(lot));
             if(lot==CityPlan.Lot.BANK)trader.addTag(BANKER);
         }
