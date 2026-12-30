@@ -24,9 +24,19 @@ public final class Scaling {
     /** Every rank of the body, in any stat, adds this much maximum health; all 80 make +200%. */
     public static final double RANK_HEALTH = .025;
     /** What a free soul's Mana and Stamina hold in place of what Systemus lent it. */
-    public static int pool(int tao) { return 60 + tao / 10; }
+    public static int pool(int tao) { return 60 + tao / 2; }
     /** How much of every rank that points can buy the soul gives by itself, 0 to 1. */
     public static double share(int tao) { return Math.clamp(tao / (double) FULL, 0, 1); }
+
+    // ---- Ascension: leaving Systemus and its points for the soul (eternia.progress.Ascension). ----
+    /** Trained ranks and great deeds that make somebody more than Systemus can hold. */
+    public static final int ASCEND_RANKS = 60, ASCEND_DEEDS = 3;
+    /** All 80 body ranks and 40 circuit ranks. Points past them add nothing. */
+    public static final int MOST_RANKS = 120;
+    /** The Tao a soul begins with once its ranks are boiled down into it: 1,300 with 60 ranks, 2,500 with all. */
+    public static int ascended(int ranks) { return 100 + 20 * Math.clamp(ranks, 0, MOST_RANKS); }
+    /** What training is worth after that: a Physical or Magika Point becomes this much energy, and 20 make 1 maximum Tao. */
+    public static final int POINT_ENERGY = 10;
 
     /** What the rarity of an ability adds to its own skills. */
     public static double rarity(PowerRarity r) {

@@ -105,7 +105,7 @@ final class Energy {
         var pool=Runes.pool(p);
         var v=new Signal(32,0,pool.current(),pool.max(),Ambient.local(p),0,0,0);
         if(!v.equals(last.put(p,v)))PacketDistributor.sendToPlayer(p,v);
-        var d=pool.data();var state=new Signal(43,(Cultivation.monarch(d)?1:0)|(Meditation.get(p).systemus?2:0)|(Martial.ready(p,d)?4:0),
+        var d=pool.data();var state=new Signal(43,(Cultivation.monarch(d)?1:0)|(Meditation.get(p).systemus?2:0)|(Martial.ready(p,d)?4:0)|(Tao.ascended(d)?8:0),
             Cultivation.stamina(d),Cultivation.staminaMax(d),Cultivation.mana(d),Cultivation.manaMax(d),
             Cultivation.freeRanks(d),Cultivation.workers(d),Ambient.magika(p));
         if(!state.equals(lastPools.put(p,state)))PacketDistributor.sendToPlayer(p,state);

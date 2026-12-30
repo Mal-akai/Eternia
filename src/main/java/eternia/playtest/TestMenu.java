@@ -92,6 +92,8 @@ public final class TestMenu {
         var e = page("Me", "Powers and game mode, for **you only**.");
         put(e, "Max everything", "Full Tao, every stat at rank 10, the whole Soul Tree and every skill.", "eternia admin maxout");
         put(e, "Lift the soul seal", "Your Tao can grow past 10.", "eternia admin unseal @s");
+        put(e, "Ready to ascend", "Gives 60 ranks and 3 great deeds. Then see Codex > Soul > Ascension.", "eternia admin ascend ready @s");
+        put(e, "Ascend now", "Every rank and point becomes Tao and your soul takes over.", "eternia admin ascend now @s", CONFIRM);
         put(e, "+500 physical points", "Spend them in the Codex.", "eternia admin points @s 500");
         put(e, "1,000 Tao", "Sets your Tao to 1,000 of 1,000, which also earns soul points.", "eternia admin unseal @s\neternia admin tao @s 1000 1000");
         put(e, "Learn every technology", "Fills the Science page of your Codex.", "science grant @s all");

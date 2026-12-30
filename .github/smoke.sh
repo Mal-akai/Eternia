@@ -36,6 +36,7 @@ grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "
 grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls: $(grep -o "living souls FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: undead forms OK" smoke-server.log || fail "undead forms: $(grep -o "undead forms FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: damage and duels OK" smoke-server.log || fail "damage and fights between players: $(grep -o "damage and duels FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: ascension OK" smoke-server.log || fail "outgrowing Systemus: $(grep -o "ascension FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: demonkind OK" smoke-server.log || fail "demonkind: $(grep -o "demonkind FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: hearts kept OK" smoke-server.log || fail "health after coming back: $(grep -o "hearts kept FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: playtest tools OK" smoke-server.log || fail "playtest menu: $(grep -o "playtest tools FAILED.*" smoke-server.log | head -1)" smoke-server.log
@@ -85,6 +86,7 @@ grep -q "Eternia smoke: mastery ok" smoke-client.log || fail "skill mastery test
 grep -q "Eternia smoke: drew eternia:textures/entity/rig_test" smoke-client.log || fail "model renderer never drew the Rig Test creature" smoke-client.log
 grep -q "Eternia smoke: undead players OK" smoke-client.log || fail "undead players: $(grep -o "undead players FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: appearance OK" smoke-client.log || fail "the Appearance menu did not save a choice" smoke-client.log
+grep -q "Eternia smoke: ascension tab OK" smoke-client.log || fail "the Soul page's Ascension tab ignores clicks" smoke-client.log
 grep -q "Eternia smoke: skill tabs OK" smoke-client.log || fail "the Ability, Tao and Physical tabs ignore clicks" smoke-client.log
 grep -q "Eternia smoke: soul tree cards OK" smoke-client.log || fail "soul tree: $(grep -o "soul tree cards FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep "Eternia smoke: bestiary" smoke-client.log | grep -q ", 0 missing" || fail "bestiary: $(grep -o "Eternia smoke: bestiary.*" smoke-client.log | head -1)" smoke-client.log

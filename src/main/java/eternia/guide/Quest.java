@@ -178,7 +178,11 @@ public record Quest(String level, String id, String icon, String title, List<Str
         q(LEGEND, "labyrinth", "eternia_dungeons:dungeon_key_legendary", "Beat the Labyrinth", "This is the **hardest dungeon** in the game: **10 floors**.",
             "Find **3 key pieces**: one in a **labyrinth ruin**, one in a **crypt**, one in a **sealed vault**.",
             "Carry all 3. Use one on an **enchanting table** to make the **Legendary key**.",
-            "Open it with your friends and **beat the guardian**."));
+            "Open it with your friends and **beat the guardian**."),
+        q(LEGEND, "ascend", "end_crystal", "Let your soul take over", "{-You can't undo it.} All your ranks turn into **Tao**. The more ranks, the more Tao!",
+            "Train **" + eternia.power.Scaling.ASCEND_RANKS + " ranks**. Body ranks and circuit ranks both count.",
+            "Do **" + eternia.power.Scaling.ASCEND_DEEDS + " great deeds**. Press **%key.eternia.character%**, click **Soul**, then **Ascension** to see the list.",
+            "Press **Let go of Systemus**. {+Now your soul makes you stronger, with no points!}"));
 
     public static Quest of(String id) { return ALL.stream().filter(q -> q.id().equals(id)).findFirst().orElse(null); }
 }

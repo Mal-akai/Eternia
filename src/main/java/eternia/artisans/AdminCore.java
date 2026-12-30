@@ -38,7 +38,7 @@ final class AdminCore {
                 })))))
             // Playtest (GOD/Noxys, 22 Dec: "how can i test all the abilities max out"): everything on, for yourself.
             .then(literal("maxout").executes(c->maxout(c.getSource(),c.getSource().getPlayerOrException())))
-            // Stand-in for ascension (canon #43: real trigger not designed yet): lift or restore the Systemus seal.
+            // Lift or restore the Systemus seal and nothing else: the points stay. Players do it by ascending (below).
             .then(literal("unseal").then(argument("player",EntityArgument.player()).executes(c->{
                 var p=EntityArgument.getPlayer(c,"player");var d=Meditation.journal(p);
                 if(!Tao.unseal(d)){c.getSource().sendFailure(Component.literal("That soul is not sealed"));return 0;}
@@ -46,9 +46,16 @@ final class AdminCore {
                 p.sendSystemMessage(Component.literal("SYSTEMUS • The seal on your soul lifts. Your Tao may grow again.").withColor(0xffce71));
                 return inspect(c.getSource(),p);
             })))
+            // The real thing: /eternia admin ascend ready <player> gives what it takes, /eternia admin ascend now <player> does it.
+            .then(literal("ascend")
+                .then(literal("ready").then(argument("player",EntityArgument.player()).executes(c->eternia.progress.Ascension.prepare(EntityArgument.getPlayer(c,"player")))))
+                .then(literal("now").then(argument("player",EntityArgument.player()).executes(c->{
+                    if(eternia.progress.Ascension.force(EntityArgument.getPlayer(c,"player")))return 1;
+                    c.getSource().sendFailure(Component.literal("That soul has already ascended"));return 0;
+                }))))
             .then(literal("seal").then(argument("player",EntityArgument.player()).executes(c->{
                 var p=EntityArgument.getPlayer(c,"player");var d=Meditation.journal(p);
-                d.putBoolean("sealed",true);if(Tao.current(d)>Tao.SEAL)d.putInt("taoLeft",Tao.SEAL);
+                d.putBoolean("sealed",true);d.remove("ascended");if(Tao.current(d)>Tao.SEAL)d.putInt("taoLeft",Tao.SEAL);
                 Meditation.get(p).setDirty();Body.apply(p,d);Energy.sync(p);return inspect(c.getSource(),p);
             })))
             .then(literal("points").then(argument("player",EntityArgument.player())
@@ -92,6 +99,7 @@ final class AdminCore {
             source.sendFailure(Component.literal("Workers require an attached Monarch. Native souls use natural physical points."));
             return 0;
         }
+        if(Tao.ascended(d)){source.sendFailure(Component.literal("That soul has ascended: points mean nothing to it. Use /eternia admin tao."));return 0;}
         int before=workers?Cultivation.workers(d):Cultivation.natural(d);
         int added=Math.min(amount,Cultivation.POINT_CAP-before);
         if(added<=0){source.sendFailure(Component.literal("Testing balance is already at the safety cap."));return 0;}
@@ -115,6 +123,7 @@ final class AdminCore {
             if(old.contains("monarchPolicy"))next.putString("monarchPolicy",Cultivation.policy(old).name());
             next.putBoolean("monarchDestroyed",Cultivation.destroyed(old));
         }
+        next.putString("deeds",""); // a fresh start: old kills and wins are not counted again
         Tao.migrate(next,now);Cultivation.init(next);
         return next;
     }

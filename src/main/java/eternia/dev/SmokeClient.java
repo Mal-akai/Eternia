@@ -68,7 +68,7 @@ public final class SmokeClient {
         if (ticks < 0) { ticks = 0; LOG.info("Eternia smoke: key codes J={} K={} R={} mouse left={} right={}  character key bound to {}", InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_R, InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT,
             keyName("key.eternia.character")); }
         // Half a second into the skills page step, once it has been drawn: open a mastered skill's details for the screenshot.
-        if (step == 15 && ticks % 50 == 10) click(mc, eternia.codex.Codex.contentX() + 60, eternia.codex.Codex.contentY() + 110);
+        if (step == 15 && codexPage == 0 && ticks % 50 == 10) click(mc, eternia.codex.Codex.contentX() + 60, eternia.codex.Codex.contentY() + 110);
         if (++ticks < 700 || ticks % 50 != 0) return;
         int cw = eternia.codex.Codex.contentW(GW), ch = eternia.codex.Codex.contentH(GH);
         int cx = eternia.codex.Codex.contentX(), cy = eternia.codex.Codex.contentY();
@@ -106,7 +106,21 @@ public final class SmokeClient {
             case 7 -> { move(mc, cx + vigor[0], cy + vigor[1]); log(mc, "08-soul-tree-hover"); }
             case 8 -> { click(mc, cx + vigor[0], cy + vigor[1]); log(mc, "09-soul-tree-bought"); }
             case 9 -> { section(mc, eternia.codex.Codex.SKILLS); LOG.info("Eternia smoke: skills page lists {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "09b-skills"); }
-            case 10 -> { section(mc, eternia.codex.Codex.SOUL); log(mc, "10-soul"); }
+            // The Soul page and its Ascension tab. -Deternia.ascend=true goes through with it, which the rest of the script could not use.
+            case 10 -> {
+                if (codexPage == 0) { section(mc, eternia.codex.Codex.SOUL); log(mc, "10-soul"); }
+                else if (codexPage == 1) {
+                    click(mc, cx + 140, cy + 10);
+                    String open = ((eternia.codex.Codex) mc.gui.screen()).openPanel();
+                    LOG.info("Eternia smoke: ascension tab {}", open.equals("Ascension") ? "OK" : "FAILED " + open); log(mc, "10-soul-ascension");
+                }
+                else if (codexPage == 2) { op(mc, "gamemode creative @s"); op(mc, "eternia admin ascend ready @s"); log(mc, "10-soul-ready"); }
+                else if (codexPage < 5) { int[] b = ((eternia.codex.Codex) mc.gui.screen()).soulButtonForTest(); click(mc, cx + b[0], cy + b[1]); log(mc, "10-soul-press" + codexPage); }
+                else if (codexPage == 5) { LOG.info("Eternia smoke: ascended {}", eternia.progress.Ascension.shown); log(mc, "10-soul-free"); }
+                else if (codexPage == 6) { section(mc, eternia.codex.Codex.CHARACTER); click(mc, ox + 51 * cs, oy + 33 * cs); log(mc, "10-character-free"); }
+                else { click(mc, ox + 51 * cs, oy + 33 * cs); click(mc, ox + 295 * cs, oy + 61 * cs); log(mc, "10-circuits-free"); }
+                if (codexPage++ < (Boolean.getBoolean("eternia.ascend") ? 7 : 1)) step--; else codexPage = 0;
+            }
             // Bestiary: the first page, a species opened with a real click, then the ranking by health.
             case 11 -> {
                 if (codexPage == 0) { section(mc, eternia.codex.Codex.BESTIARY); log(mc, "11-bestiary"); }
