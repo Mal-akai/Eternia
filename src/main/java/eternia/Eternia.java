@@ -49,6 +49,7 @@ public final class Eternia {
         if (Boolean.getBoolean("eternia.swordshots")) eternia.dev.SwordShots.install();
         if (Boolean.getBoolean("eternia.deathshots")) eternia.dev.DeathShots.install();
         if (Boolean.getBoolean("eternia.funshots")) eternia.dev.FunShots.install();
+        if (Boolean.getBoolean("eternia.ravenshots")) eternia.dev.RavenShots.install();
         eternia.dev.LegendaryProfiles.install();
         NeoForge.EVENT_BUS.addListener(eternia.artisans.Pathways::register);
         NeoForge.EVENT_BUS.addListener(eternia.item.ItemEssence::commands);

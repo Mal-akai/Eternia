@@ -64,7 +64,7 @@ public final class Guide {
     /** Steps the player's own state shows. Steps without an entry here are in {@link #MARKED}. */
     private static final Map<String, Predicate<ServerPlayer>> CHECKS = new LinkedHashMap<>();
     /** Steps some other system reports with {@link #mark}. */
-    private static final Set<String> MARKED = Set.of("satchel", "eat", "hunt", "job", "paid", "enchant", "forge", "big", "evolve", "dragon");
+    private static final Set<String> MARKED = Set.of("satchel", "eat", "hunt", "job", "paid", "raven", "enchant", "forge", "big", "evolve", "dragon");
     static {
         CHECKS.put("born", p -> !eternia.creation.Creation.pending(p));
         CHECKS.put("armour", p -> worn(p, EquipmentSlot.HEAD) && worn(p, EquipmentSlot.CHEST));

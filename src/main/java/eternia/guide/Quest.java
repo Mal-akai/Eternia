@@ -81,13 +81,18 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "Press **%key.eternia.character%**, then click **Character**.",
             "Click a **body part**. Click **+**. Click **Apply**.",
             "{-You can't undo it}, so read what it gives you first."),
-        q(GROW, "job", "eternia:bounty_board", "Take a job", "The board has **4 jobs**. You get **new ones every 20 minutes**.",
+        q(GROW, "job", "eternia:bounty_board", "Take a quest", "The board has **4 daily quests** and **1 tale**. You get **new quests every 20 minutes**.",
             "Make a **Bounty Board**. Put it down and **right-click** it.",
-            "Press **Accept** on the **top job**. {+It is the easiest one.}")
+            "Click the **top quest**, then press **Accept**. {+It is the easiest one.}")
             .grid("oak_planks oak_planks oak_planks oak_planks paper oak_planks stick - stick", "eternia:bounty_board"),
-        q(GROW, "paid", "eternia:common_satchel", "Finish the job", "**Harder jobs pay better satchels.** The bottom job pays the best one.",
-            "**Do** what the job says.",
+        q(GROW, "paid", "eternia:common_satchel", "Finish the quest", "**Harder quests pay better satchels.** **Guild points** raise your rank, and a higher rank pays **more coins**.",
+            "**Do** what the quest says.",
             "Go back to the board and press **Claim**. {+You get a satchel!}"),
+        q(GROW, "raven", "eternia:raven_whistle", "Call your raven", "It rests out of sight if you **sneak** and **right-click** the whistle. **Lost the whistle?** Open a bounty board and you get a new one.",
+            "After your first quest the Guild sends you a **raven**. {+It is yours!}",
+            "**Right-click** the **Raven Whistle**. Take a new quest **from anywhere**.",
+            "Finish it. Your raven **flies off with the proof** and **comes back with your reward**.",
+            "Did the quest ask for **items**? Use the whistle again and press **Send the raven**."),
 
         q(DUNGEON, "ready", "shield", "Get ready", "Playing with **friends**? Bring them! They can use the same portal.",
             "Wear **4 pieces of armour**: helmet, chestplate, leggings and boots.",
