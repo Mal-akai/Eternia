@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:book",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "eternia:stacked_books",
+    "count": 2
+  }
+}

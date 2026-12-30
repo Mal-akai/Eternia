@@ -173,6 +173,7 @@ public final class Vesper {
         }
         if(!e.loadedFromDisk()&&l.dimension()==Level.OVERWORLD&&l.getRandom().nextInt(5)==0) outfit(trader);
     }
+    public static void capitalShop(AbstractVillager trader) {outfit(trader);}
     static void outfit(AbstractVillager trader) {
         trader.addTag(MERCHANT);
         nameMerchant(trader);

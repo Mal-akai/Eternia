@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:veyr_limestone",
+    "minecraft:cyan_dye"
+  ],
+  "result": {
+    "id": "eternia:veyr_frieze",
+    "count": 2
+  }
+}

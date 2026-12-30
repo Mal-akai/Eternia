@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:brick",
+    "minecraft:dirt",
+    "minecraft:clay_ball"
+  ],
+  "result": {
+    "id": "eternia:ceramic_flower_box",
+    "count": 2
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    " L "
+  ],
+  "key": {
+    "L": "eternia:veyr_limestone"
+  },
+  "result": {
+    "id": "eternia:limestone_column_capital",
+    "count": 4
+  }
+}

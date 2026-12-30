@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:veyr_limestone",
+    "minecraft:quartz"
+  ],
+  "result": {
+    "id": "eternia:limestone_cornice",
+    "count": 3
+  }
+}

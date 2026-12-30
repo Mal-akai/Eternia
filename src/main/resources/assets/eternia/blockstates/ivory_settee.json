@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/ivory_settee"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/ivory_settee",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/ivory_settee",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/ivory_settee",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:flowering_azalea_leaves",
+    "minecraft:pink_petals"
+  ],
+  "result": {
+    "id": "eternia:bougainvillea",
+    "count": 2
+  }
+}
