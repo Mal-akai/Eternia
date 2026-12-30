@@ -65,10 +65,12 @@ final class LegendTest {
         evolve(Forecast.ID);
         Forecast.outside = (w, q) -> true;
         check("Tailwind grants slow falling and speed", () -> {
+            Forecast.set(l, Forecast.Weather.RAIN, 6000);
             var h = husk(0, 3);
             return cast(Forecast.ID, "form1_1") && h.hasEffect(MobEffects.SPEED) && h.hasEffect(MobEffects.SLOW_FALLING);
         });
         check("Borrowed Downpour grants fire resistance", () -> {
+            Forecast.set(l, Forecast.Weather.RAIN, 6000);
             var h = husk(0, 3);
             return cast(Forecast.ID, "form1_2") && h.hasEffect(MobEffects.FIRE_RESISTANCE);
         });
