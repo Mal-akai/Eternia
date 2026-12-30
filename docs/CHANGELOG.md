@@ -26,6 +26,7 @@ Author: Claude. An idea from the lore, built with first draft numbers. Details: 
 - **Unlock it last** in Codex > Racial: it takes **True Flight** and **40 trained ranks** (or a free soul).
 - **Your training shows:** guard makes you a bulky Tank, speed a lean Blitzer, strength a Reaver. A free soul is a Powerhouse.
 - Playtest menu > Races has a button for it.
+- Fixed: now and then, blows on a Mythical Beast landed on the wrong body part.
 - Fixed: a Diablo can now end Beast Form early by casting it again, as its text always said.
 
 # Demons have marks on their skin — 30 Dec 2026

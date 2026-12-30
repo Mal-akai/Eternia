@@ -33,7 +33,11 @@ public final class DragonFormTest {
         try {
             p = Mock.join(l, "dragon", at.getX() + .5, at.getY() + 1, at.getZ() + .5);
             o = Mock.join(l, "knight", at.getX() + .5, at.getY() + 1, at.getZ() + 6.5);
-            for (var x : new ServerPlayer[] {p, o}) x.getAttribute(eternia.power.Stats.DODGE).setBaseValue(-100);
+            for (var x : new ServerPlayer[] {p, o}) {
+                x.getAttribute(eternia.power.Stats.DODGE).setBaseValue(-100);
+                x.getAttribute(eternia.power.Stats.CRIT_CHANCE).setBaseValue(-100);   // humans get 2%
+                PlayerPoints.journal(x).putString("package", "");   // a random birth ability can soften or dodge a blow
+            }
             Birth.set(o, "human");
             // Earned last: after True Flight, and forty ranks or a free soul.
             PlaytestRace.become(p, "dragon");
@@ -66,7 +70,8 @@ public final class DragonFormTest {
             check(near(p.getMaxHealth(), health * 1.3) && near(p.getHealth(), p.getMaxHealth() / 2), "health " + health + " became " + p.getMaxHealth() + ", now " + p.getHealth());
             check(p.getAttributeValue(Attributes.ATTACK_DAMAGE) > bite * 1.05 && p.getAttributeValue(Attributes.ATTACK_DAMAGE) <= bite * 1.21 && p.getAttributeValue(Attributes.ARMOR) == armor + 4, "bite " + bite + " became " + p.getAttributeValue(Attributes.ATTACK_DAMAGE));
             check(p.mayFly() && Physiology.wings(p), "it cannot fly");
-            check(native_ > 0 && near(struck(p, o, own), native_ / 2) && near(struck(p, o, other), foreign), "its own element: " + native_ + " and " + struck(p, o, own) + ", another: " + foreign + " and " + struck(p, o, other));
+            float half = struck(p, o, own), same = struck(p, o, other);
+            check(native_ > 0 && near(half, native_ / 2) && near(same, foreign), "its own element: " + own + " " + native_ + " and " + half + ", another: " + foreign + " and " + same);
 
             // Breath reaches further than it did, and never takes half of an equal's life.
             p.teleportTo(at.getX() + .5, at.getY() + 1, at.getZ() - 4.5); p.setYRot(0); p.setYHeadRot(0); p.setXRot(5);
