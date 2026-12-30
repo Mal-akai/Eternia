@@ -214,6 +214,11 @@ public final class Disasters {
     /** One bowl blown out of the land, hot at the bottom. Builds are left standing, as with every disaster. */
     /** Whether nothing that somebody built is within r blocks, or builds may be wrecked. */
     public static boolean wild(ServerLevel l, BlockPos at, int r) { return Upheaval.wild(l, at, r); }
+    private static final net.minecraft.server.level.TicketType HOLD = new net.minecraft.server.level.TicketType(100L, net.minecraft.server.level.TicketType.FLAG_LOADING | net.minecraft.server.level.TicketType.FLAG_SIMULATION | net.minecraft.server.level.TicketType.FLAG_KEEP_DIMENSION_ACTIVE);
+    /** Keeps the land round this spot loaded and running for five more seconds. */
+    public static void hold(ServerLevel l, BlockPos at, int chunks) { l.getChunkSource().addTicketWithRadius(HOLD, net.minecraft.world.level.ChunkPos.containing(at), chunks); }
+    /** Shakes one player's view, for things that are no quake. */
+    public static void shake(ServerPlayer p, float strength, int ticks) { net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new Quake(strength, ticks)); }
     public static void crater(ServerLevel l, BlockPos at, double radius, double deep) { Upheaval.start(l, at, new Upheaval.Bowl(at.getX(), at.getZ(), radius, deep, RNG.nextLong()), false, null); }
 
     /** A quake that does what the plates here do. */

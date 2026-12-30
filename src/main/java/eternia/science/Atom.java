@@ -163,6 +163,7 @@ final class Atom extends SavedData {
     static void step(ServerLevel l) {
         blasts(l);
         Neutrino.step(l);
+        Voids.step(l);
         Stars.step(l);
         if (l.getGameTime() % 200 != 0) return;
         var a = of(l);
@@ -296,9 +297,17 @@ final class Atom extends SavedData {
         static void arm(ServerLevel l, BlockPos at, BlockState s) {
             l.setBlock(at, s.setValue(FUSE, 30), 3);
             l.scheduleTick(at, s.getBlock(), 20);
+            eternia.world.Disasters.hold(l, at, 2);
             tell(l, at, "{-" + s.getBlock().getName().getString() + " counting down} at **X " + at.getX() + ", Y " + at.getY() + ", Z " + at.getZ() + "**! **30 seconds.** {+Use it with an empty hand to stop it.}");
+            var bomb = (Bomb) s.getBlock();
+            for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < bomb.hears() * bomb.hears() && bomb.advice(p, at) instanceof String line) p.sendSystemMessage(Emphasis.CHAT.of(line));
         }
-        private static void tell(ServerLevel l, BlockPos at, String text) { for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < 256 * 256) p.sendSystemMessage(Emphasis.CHAT.of(text)); }
+        private static void tell(ServerLevel l, BlockPos at, String text) { for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < Math.pow(heard(l, at), 2)) p.sendSystemMessage(Emphasis.CHAT.of(text)); }
+        /** How far its warnings go: as far as its harm. */
+        double hears() { return 256; }
+        /** One more line for each who hears it start, or null. */
+        String advice(ServerPlayer p, BlockPos at) { return null; }
+        private static double heard(ServerLevel l, BlockPos at) { return l.getBlockState(at).getBlock() instanceof Bomb b ? b.hears() : 256; }
         /** Who armed each bomb by hand. */
         private static final Map<BlockPos, java.util.UUID> ARMED = new HashMap<>();
         String warning() { return "**Atom Bomb.** {-Nothing within 100 blocks is safe.}"; }
@@ -344,12 +353,13 @@ final class Atom extends SavedData {
         @Override protected void tick(BlockState s, ServerLevel l, BlockPos at, RandomSource r) {
             int left = s.getValue(FUSE);
             if (left == 0) return;
+            eternia.world.Disasters.hold(l, at, 2);   // the clock goes on when everybody has run
             if (Stars.Dormancy.sleeps(l, Vec3.atCenterOf(at))) { l.scheduleTick(at, this, 20); return; }   // the clock stands still
             if (left == 1) { l.setBlock(at, Blocks.AIR.defaultBlockState(), 3); unwire(l, at); go(l, at); return; }
             l.setBlock(at, s.setValue(FUSE, left - 1), 2);
             l.scheduleTick(at, this, 20);
             l.playSound(null, at, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.BLOCKS, 6, left <= 10 ? 2 : 1);
-            if (left <= 11) for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < 200 * 200) p.sendOverlayMessage(Emphasis.CHAT.of("{-" + (left - 1) + "}"));
+            if (left <= 11) for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < Math.pow(Math.max(200, hears() > 256 ? hears() : 0), 2)) p.sendOverlayMessage(Emphasis.CHAT.of("{-" + (left - 1) + "}"));
         }
     }
     /** Heat goes with the square of the distance, and only where there is a clear line to it. */

@@ -31,6 +31,8 @@ public final class DeathClient {
     private static long started;
     private static Vec3 drift = Vec3.ZERO;
     private static int lights; private static long lit;
+    /** Ticks since the server last spoke of the run. It does so every 2, so a long silence means that the run is over. */
+    private static int quiet;
 
     static void install(IEventBus bus) {
         bus.addListener((RegisterKeyMappingsEvent e) -> e.register(KEY));
@@ -41,6 +43,7 @@ public final class DeathClient {
         game.addListener((ClientTickEvent.Pre e) -> {
             var mc = Minecraft.getInstance();
             if (mc.player == null) return;
+            if (run.phase() > 0 && !mc.isPaused() && ++quiet > 60) run = DeathNet.Hud.OFF;
             if (run.phase() > 0 && mc.player.isSpectator()) steer(mc);
             while (KEY.consumeClick()) if (mc.gui.screen() == null) ClientPacketDistributor.sendToServer(new DeathNet.Act(DeathNet.ASK, 0));
             // A ghost has no use for the spectator's menu, which would let them visit other players.
@@ -84,12 +87,12 @@ public final class DeathClient {
         if (run.phase() == 0 && h.phase() > 0) { started = System.currentTimeMillis(); lights = 0; drift = Vec3.ZERO; }
         if (h.lights() > lights) lit = System.currentTimeMillis();
         lights = h.lights();
-        run = h;
+        run = h; quiet = 0;
     }
 
     private static void draw(GuiGraphicsExtractor g, DeltaTracker partial) {
         var mc = Minecraft.getInstance();
-        if (run.phase() == 0 || mc.player == null || mc.gui.hud.isHidden()) return;
+        if (run.phase() == 0 || mc.player == null || !mc.player.isSpectator() || mc.gui.hud.isHidden()) return;
         int w = g.guiWidth(), h = g.guiHeight();
         long now = System.currentTimeMillis();
         // The world seen from the other side: cold, darker at the edges, red when the Reaper is close.

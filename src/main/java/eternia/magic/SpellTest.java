@@ -66,6 +66,15 @@ public final class SpellTest {
             for (var drop : level.getEntitiesOfClass(ItemEntity.class, one.getBoundingBox().inflate(3))) { found++; drop.discard(); }
             if (found != 1) bad.add("40 checkups in a day found " + found + " things, not 1");
 
+            // Exercise all thirteen additional spell definitions through their real cast handlers.
+            for (String id : new String[]{"spell_dreadful_manners", "spell_infernal_itch", "spell_power_word_trip", "spell_emotional_damage", "spell_curse_of_the_squeaky_boots", "spell_infernal_sanctuary", "spell_borrowed_breath", "spell_a_favour_from_below", "spell_hex_of_heavy_pockets", "spell_blessing_of_the_bold", "spell_pocket_lighthouse", "spell_verdant_bulwark", "spell_wingbeat"}) {
+                for (var old : husk) old.discard();
+                husk.clear(); pair(p, husk);
+                var skill = Abilities.ALL.get(id);
+                if (skill == null) { bad.add("missing " + id); continue; }
+                try { skill.cast().apply(p); } catch (RuntimeException failure) { bad.add(id + " threw " + failure); }
+            }
+
             // Two new ones: a creature that was just hurt shrugs off part of the next blow.
             for (var h : husk) h.discard();
             husk.clear(); pair(p, husk);

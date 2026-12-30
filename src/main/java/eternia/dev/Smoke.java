@@ -98,6 +98,7 @@ public final class Smoke {
         // Exercise the skill tree through the real server rules: points, purchases, prerequisites and abilities.
         var player = server.getPlayerList().getPlayerByName(who);
         if (player != null) {
+            eternia.progress.Buffs.quiet = true;   // the ability is rolled at random; BuffTest tries every buff on its own
             // Character creation (#34): Systemus is on by default, so a new soul waits in the White Room.
             LOG.info("Eternia smoke: {}", eternia.creation.WhiteRoom.test(server));
             String first = eternia.artisans.PlayerWord.key(player);
@@ -237,6 +238,7 @@ public final class Smoke {
             run(server, String.format(java.util.Locale.ROOT, "tp %s %.3f %.3f %.3f %.1f %.1f", who, ox, oy, oz, oyaw, opitch));
             player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(player));
             player.setHealth(player.getMaxHealth());
+            eternia.progress.Buffs.quiet = false;
         }
         LOG.info("Eternia smoke: placed creatures in front of {}", who);
     }
@@ -262,6 +264,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.death.DeathTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.soulbind.SoulbindTest.test(e.getServer().overworld()));
             if (BODIES) { e.getServer().halt(false); return; }
+            LOG.info("Eternia smoke: {}", eternia.progress.BuffTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.progress.MightTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.progress.AscensionTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.race.DragonFormTest.test(e.getServer().overworld()));

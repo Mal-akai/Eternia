@@ -127,7 +127,9 @@ final class SkyScience {
             SpellFx.spawn(l, at, kind, 0xffffff, 1, life, dir, length, -1);
     }
     static void clear(ServerLevel l) {
-        for (var e : l.getAllEntities()) if (e instanceof SpellFx f && f.kind() >= SpellFx.TORNADO && f.kind() <= SpellFx.STARS) f.discard();
+        var old = new java.util.ArrayList<SpellFx>();   // never remove while reading the live list: that can go in circles for ever
+        for (var e : l.getAllEntities()) if (e instanceof SpellFx f && f.kind() >= SpellFx.TORNADO && f.kind() <= SpellFx.STARS) old.add(f);
+        old.forEach(SpellFx::discard);
     }
 
     private static boolean raining(ServerLevel l, BlockPos at) {
