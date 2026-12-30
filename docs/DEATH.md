@@ -12,11 +12,11 @@ A big warning shows whenever you cross into another one.
 | --- | --- | --- |
 | **Safe** | The capital, the White Room, a Sanctum | **You lose nothing.** Players can't hurt each other |
 | **Wild** | Everywhere else, and dungeons below Epic | Your body stays. Soul Run, dog, bell, friend or walk |
-| **Dead** | Dungeons of Epic and up, 40 blocks round a dragon's den, 64 round a living Mythical Beast, the Xenari world | **No Soul Run, no dog, no bell.** Walk back, or a friend revives you |
+| **Dead** | Dungeons of Epic and up, 60 blocks round a dragon's den (its entrance too), 64 round a living Mythical Beast, the Xenari world | **No Soul Run, no dog, no bell.** Walk back, or a friend revives you |
 
 - **Reviving:** a friend holds right-click on your body for **3 seconds**. If you are still on the death screen you stand up right there with all your things. If you respawned already, you get a message with a link that brings you back to your body (`/body standup`).
 - The zone is the one you **died** in, and it stays with the body.
-- When a dungeon run ends, the bodies in it are thrown out in front of the door, so nothing is lost for good. From then on they count as wild.
+- When a dungeon run ends, the bodies in it are thrown out in front of the door, so nothing is lost for good. Whoever is caught in the collapse finds their body out there at once. From then on they count as wild.
 - Operators can draw their own: `/zone set safe|wild|dead <radius>`, `/zone clear`. `/zone` tells anyone where they are. **A world without the capital has no safe zone until somebody draws one.**
 - Rentfree does not make a dead zone, because it is the boss for beginners.
 

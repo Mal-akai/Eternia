@@ -23,7 +23,8 @@ final class FunClient {
     private static final long CHEER = 2200;
 
     private static final ArrayDeque<Cheer> CHEERS = new ArrayDeque<>();
-    private static long cheerAt;
+    /** When the first cheer in the queue was first drawn, 0 while it waits, and when a cheer came in last. */
+    private static long cheerAt, cheerCame;
     private static Coach.Hint hint;
     private static long hintAt;
 
@@ -41,7 +42,8 @@ final class FunClient {
     }
 
     static void cheer(Cheer c) {
-        if (CHEERS.isEmpty()) cheerAt = System.currentTimeMillis();
+        cheerCame = System.currentTimeMillis();
+        if (CHEERS.isEmpty()) cheerAt = 0;
         else if (CHEERS.size() > 2) CHEERS.removeLast();   // never a long queue: the newest matters more
         CHEERS.add(c);
     }
@@ -60,6 +62,12 @@ final class FunClient {
 
     private static void drawCheer(GuiGraphicsExtractor g, Minecraft mc, long now) {
         if (CHEERS.isEmpty()) return;
+        if (cheerAt == 0) {
+            // Nobody sees it behind the loading screen of another world, or under the title of a dungeon. Then it waits, but not for ever.
+            if (now - cheerCame > 20000) { CHEERS.clear(); return; }
+            if (mc.gui.screen() instanceof net.minecraft.client.gui.screens.LevelLoadingScreen || mc.gui.hud.titleTime > 0) return;
+            cheerAt = now;
+        }
         long age = now - cheerAt, life = CHEERS.size() > 1 ? CHEER / 2 : CHEER;
         if (age > life) { CHEERS.poll(); cheerAt = now; return; }
         var c = CHEERS.peek();

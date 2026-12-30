@@ -86,7 +86,7 @@ final class BodyScreen extends Screen {
         }
         if (!at.choose() && b.dead()) {
             g.centeredText(font, Emphasis.CHAT.of("{-DEAD ZONE: no shortcuts!}"), l + W / 2, t + 84, PALE);
-            g.centeredText(font, Emphasis.CHAT.of("**Walk there** and touch your body: **" + b.spot() + "**"), l + W / 2, t + 104, PALE);
+            g.centeredText(font, Emphasis.CHAT.of(b.spot().isEmpty() ? "**Go back into the dungeon** and touch your body." : "**Walk there** and touch it: **" + b.spot() + "**"), l + W / 2, t + 104, PALE);
             g.centeredText(font, Emphasis.CHAT.of("A **friend** can hold right-click to {+revive you}."), l + W / 2, t + 120, PALE);
         } else if (!at.choose() && b.dog() > 0) {
             g.centeredText(font, Emphasis.CHAT.of("{+A Guild dog is on its way!}"), l + W / 2, t + 90, PALE);
