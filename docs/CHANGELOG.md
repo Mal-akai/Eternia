@@ -1,3 +1,9 @@
+# Dungeon room variety — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- DungeonSession: ordinary chamber layouts, trap bands, two trap effects, three-tile shared rune seals. SitePiece: crypt burial variants, labyrinth cache rotation and hazards, vault lever alcoves. Existing key locks, titles, IDs and guardian rewards retained. Static source review; build and actual traversal/redstone playtest pending. See docs/DUNGEON_ROOM_VARIETY.md.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.

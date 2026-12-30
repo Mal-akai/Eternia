@@ -179,6 +179,17 @@ public final class SitePiece extends StructurePiece {
             tag.putShort("SpawnCount", (short) 2); tag.putShort("MaxNearbyEntities", (short) 4); tag.putShort("Delay", (short) 20);
             s.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, l.registryAccess(), tag));
         }
+        /** Optional cache gate. Directly adjacent floor lever powers both halves of a vanilla iron door.
+         * No block entities or mutable puzzle data: chunk generation is deterministic. */
+        void cacheGate(int x, int y, int z, Direction facing) {
+            var door = Blocks.IRON_DOOR.defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.FACING, facing);
+            set(x, y, z, door.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));
+            set(x, y+1, z, door.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+            var side = facing.getClockWise();
+            int ix=x+side.getStepX(), iz=z+side.getStepZ();
+            set(ix, y, iz, Blocks.LEVER.defaultBlockState().setValue(net.minecraft.world.level.block.LeverBlock.FACE, net.minecraft.world.level.block.state.properties.AttachFace.FLOOR));
+            set(ix, y-1, iz, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
+        }
         void dartTrap(int x, int y, int z, Direction facing) {
             BlockPos p = new BlockPos(x, y, z);
             if (!box.isInside(p)) return;
@@ -331,6 +342,20 @@ public final class SitePiece extends StructurePiece {
             b.chest(x, L + 2, cz, side < 0 ? Direction.EAST : Direction.WEST, "crypt");
             if (c++ % 2 == 0) b.spawner(x, L + 1, cz + 2, b.rng.nextBoolean() ? Foe.GHOUL : Foe.DEATH_DOG);
             b.set(x - 2, L + 1, cz - 2, Blocks.SOUL_LANTERN.defaultBlockState());
+            int variant = Math.floorMod((int)(seed ^ cz * 31L ^ side * 17L), 3);
+            if (variant == 0) { // sarcophagus gallery, only the side chamber
+                b.fill(x-1, L+1, cz-2, x+1, L+1, cz-2, Blocks.BONE_BLOCK.defaultBlockState());
+                b.set(x, L+2, cz-2, Blocks.SKELETON_SKULL.defaultBlockState());
+                b.cacheGate(x-side*2,L+1,cz,side<0?Direction.EAST:Direction.WEST);
+            } else if (variant == 1) { // dart aisle, visible plate and bypass
+                int px = x-side*2;
+                b.set(px, L+1, cz-2, Blocks.STONE_PRESSURE_PLATE.defaultBlockState());
+                b.dartTrap(px, L+1, cz-3, Direction.SOUTH);
+            } else { // burial web chamber with a lit safe side
+                b.set(x-1,L+1,cz-2,Blocks.COBWEB.defaultBlockState());
+                b.set(x+1,L+2,cz+1,Blocks.COBWEB.defaultBlockState());
+                b.set(x+2,L+1,cz+2,Blocks.LANTERN.defaultBlockState());
+            }
         }
         // The vault at the end, its keeper's hoard and its guards.
         b.fill(ox - 2, L + 1, oz + 42, ox + 2, L + 1, oz + 44, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
@@ -394,7 +419,12 @@ public final class SitePiece extends StructurePiece {
             if (links1 == 1 && roll < .5 && spawners < 6) {
                 Foe t = switch (spawners % 4) { case 0 -> Foe.GHOUL; case 1 -> Foe.PHASE_SPIDER; case 2 -> Foe.DEATH_DOG; default -> Foe.ETTERCAP; };
                 b.spawner(x0 + 1, L + 1, z0 + 1, t); spawners++;
-            } else if (links1 == 1 && chests < 6) { b.chest(x0 + 1, L + 1, z0 + 1, Direction.NORTH, "labyrinth"); chests++; }
+            } else if (links1 == 1 && chests < 6) { // Rotate the cache to the closed edge; the way back remains clear.
+                Direction face = (links[i][j] & 1) != 0 ? Direction.EAST : (links[i][j] & 2) != 0 ? Direction.SOUTH : (links[i][j] & 4) != 0 ? Direction.WEST : Direction.NORTH;
+                int cx1=x0+1-face.getStepX(), cz1=z0+1-face.getStepZ();
+                b.chest(cx1, L+1, cz1, face, "labyrinth");
+                if (roll > .7) b.cacheGate(cx1+face.getStepX(), L+1, cz1+face.getStepZ(), face);
+                chests++; }
             else if (links1 == 2 && roll < .2 && traps < 10) {
                 // Plate by a solid wall, a dispenser in that wall aimed at it.
                 for (int d = 0; d < 4; d++) {
@@ -403,7 +433,10 @@ public final class SitePiece extends StructurePiece {
                     if (dx[d] != 0) { px = dx[d] > 0 ? x0 + C - 2 : x0; pz = z0 + 1; } else { pz = dz[d] > 0 ? z0 + C - 2 : z0; px = x0 + 1; }
                     b.set(px, L + 1, pz, Blocks.STONE_PRESSURE_PLATE.defaultBlockState());
                     Direction face = d == 0 ? Direction.WEST : d == 1 ? Direction.NORTH : d == 2 ? Direction.EAST : Direction.SOUTH;
-                    b.dartTrap(px + dx[d], L + 1, pz + dz[d], face);
+                    if (roll < .08) {
+                        b.set(px, L+1, pz, Blocks.COBWEB.defaultBlockState());
+                        b.set(px, L, pz, Blocks.MAGMA_BLOCK.defaultBlockState());
+                    } else b.dartTrap(px + dx[d], L + 1, pz + dz[d], face);
                     traps++; break;
                 }
             }
@@ -504,6 +537,14 @@ public final class SitePiece extends StructurePiece {
         b.chest(ox + 1, L + 1, oz + 22, Direction.NORTH, "vault");
         b.chest(ox - 3, L, oz + 19, Direction.EAST, "vault");
         b.chest(ox + 3, L, oz + 19, Direction.WEST, "vault");
+        // Two treasure alcoves: an accessible lever beside each gate. No changes to the sealed key lock.
+        for (int side : new int[]{-1, 1}) {
+            int x=ox+side*3;
+            for (int z : new int[]{oz+18,oz+20}) b.fill(x,L,z,x,L+1,z,Blocks.IRON_BARS.defaultBlockState());
+            b.cacheGate(ox+side*2,L,oz+19,side<0?Direction.EAST:Direction.WEST);
+            b.set(ox+side*2,L-1,oz+19,Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
+            b.set(ox+side*4,L,oz+17,Blocks.MAGMA_BLOCK.defaultBlockState());
+        }
         b.creature("basilisk", ox - 2, L, oz + 17, 120, 13, null);
         b.creature("manticore", ox + 2, L, oz + 17, 120, 13, null);
     }
