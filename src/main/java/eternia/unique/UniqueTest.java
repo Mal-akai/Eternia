@@ -98,6 +98,7 @@ public final class UniqueTest {
         // would save every body meant to die here, and then leave bare fists, which hit harder. A stick does neither.
         var main = p.getMainHandItem(); var off = p.getOffhandItem();
         p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(net.minecraft.world.item.Items.STICK)); p.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+        eternia.progress.Might.plain = true;   // these checks are about each skill's own numbers
         var stage = new HashMap<BlockPos, BlockState>();
         BlockPos floor = p.blockPosition().above(25);
         for (int x = -12; x <= 12; x++) for (int z = -12; z <= 12; z++) for (int y = 0; y <= 8; y++) {
@@ -120,7 +121,7 @@ public final class UniqueTest {
         } catch (Throwable t) {
             WRONG.add("the test stopped: " + t + " at " + List.of(t.getStackTrace()).stream().limit(4).toList());
         } finally {
-            crit.removeModifier(NO_CRIT);
+            crit.removeModifier(NO_CRIT); eternia.progress.Might.plain = false;
             Shade.light = light; Uniques.skipped = 0; Odds.chance = Odds.FAIR; Forecast.outside = net.minecraft.world.level.Level::canSeeSky;
             Forecast.set(l, sky, 6000);
             for (var e : MADE) e.discard();
@@ -231,7 +232,7 @@ public final class UniqueTest {
             return p.isAlive() && p.getHealth() > 0 && Bodies.others(p).isEmpty() && about(p.getMaxHealth(), max / 2); });
         check("a pile-on is worth one whole you, split or not", () -> {
             be(id, 1000); var a = mob(EntityTypes.HUSK, 0, 4); a.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200); a.getAttribute(Attributes.ARMOR).setBaseValue(0); a.setHealth(200);
-            double strong = p.getAttributeValue(Attributes.ATTACK_DAMAGE); boolean alone = refused(id, 4); cast(id, 1); cast(id, 4); float dealt = 200 - a.getHealth();
+            double strong = eternia.progress.Might.blade(p); boolean alone = refused(id, 4); cast(id, 1); cast(id, 4); float dealt = 200 - a.getHealth();
             return alone && dealt >= strong + 5.9 && dealt <= (strong + 6) * 1.6; });
         check("you can't hurt your own body", () -> { cast(id, 1); return hit(p, Bodies.others(p).get(0), 5) == 0; });
         check("a body walks up to your foe and strikes", () -> {
@@ -253,7 +254,7 @@ public final class UniqueTest {
         check("a punishment not chosen in time is gone", () -> { var h = mob(EntityTypes.HUSK, 0, 3); hit(h, p, 1); cast(id, 1); later(1); hit(h, p, 1); later(200); return refused(id, 5); });
         check("breaking your own deal costs double and silences you", () -> {
             var h = mob(EntityTypes.HUSK, 0, 3); hit(h, p, 1); cast(id, 1); later(1); p.setHealth(p.getMaxHealth()); hit(p, h, 1);
-            return p.getMaxHealth() - p.getHealth() >= 4 && refused(id, 1); });
+            return p.getMaxHealth() - p.getHealth() >= 3.8 && refused(id, 1); });   // 4, less the little a free soul wards off
         check("the ban binds you too", () -> {
             var h = mob(EntityTypes.HUSK, 0, 3); hit(h, p, 1); cast(id, 2); Contracts.tick(); boolean on = Contracts.dealt(h, Contracts.Kind.BAN);
             later(40); p.setSprinting(true); Contracts.tick(); return on && !Contracts.dealt(h, Contracts.Kind.BAN) && refused(id, 2); });

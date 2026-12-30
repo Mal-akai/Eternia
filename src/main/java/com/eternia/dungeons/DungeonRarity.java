@@ -6,10 +6,10 @@ import net.minecraft.world.BossEvent.BossBarColor;
 
 public enum DungeonRarity {
    COMMON("Common", "minecraft:chests/abandoned_mineshaft", 1, 1800, 300, 80.0, 8.0, ChatFormatting.GRAY, BossBarColor.WHITE),
-   UNCOMMON("Uncommon", "minecraft:chests/desert_pyramid", 2, 1620, 240, 160.0, 13.0, ChatFormatting.GREEN, BossBarColor.GREEN),
-   RARE("Rare", "minecraft:chests/ancient_city", 3, 1440, 180, 350.0, 23.0, ChatFormatting.AQUA, BossBarColor.BLUE),
-   EPIC("Epic", "minecraft:chests/bastion_treasure", 4, 1260, 120, 800.0, 38.0, ChatFormatting.LIGHT_PURPLE, BossBarColor.PURPLE),
-   LEGENDARY("Legendary", "minecraft:chests/end_city_treasure", 5, 1080, 90, 24000.0, 350.0, ChatFormatting.GOLD, BossBarColor.YELLOW);
+   UNCOMMON("Uncommon", "minecraft:chests/desert_pyramid", 2, 1620, 240, 160.0, 11.0, ChatFormatting.GREEN, BossBarColor.GREEN),
+   RARE("Rare", "minecraft:chests/ancient_city", 3, 1440, 180, 300.0, 15.0, ChatFormatting.AQUA, BossBarColor.BLUE),
+   EPIC("Epic", "minecraft:chests/bastion_treasure", 4, 1260, 120, 550.0, 20.0, ChatFormatting.LIGHT_PURPLE, BossBarColor.PURPLE),
+   LEGENDARY("Legendary", "minecraft:chests/end_city_treasure", 5, 1080, 90, 2500.0, 30.0, ChatFormatting.GOLD, BossBarColor.YELLOW);
 
    public final String displayName;
    public final String lootTable;

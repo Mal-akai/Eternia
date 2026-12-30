@@ -64,6 +64,16 @@ public final class PlayerPoints {
     public static int staminaMax(ServerPlayer p) { return Cultivation.staminaMax(d(p)); }
     public static int mana(ServerPlayer p) { return Cultivation.mana(d(p)); }
     public static int manaMax(ServerPlayer p) { return Cultivation.manaMax(d(p)); }
+    /** Rank of Melee strength, or what the soul gives in its place. */
+    public static double strengthRank(ServerPlayer p) { return Body.reach(d(p), 2); }
+    /** Whether the soul is mending a rested body right now. */
+    public static boolean mending() { return Cultivation.mending; }
+    /** What the soul tree adds to the Mana and Stamina that skills are paid with. */
+    public static void treePools(ServerPlayer p, int mana, int stamina) {
+        var d = d(p);
+        if (d.getIntOr("treeMana", 0) == mana && d.getIntOr("treeStamina", 0) == stamina) return;
+        d.putInt("treeMana", mana); d.putInt("treeStamina", stamina); dirty(p);
+    }
     /** Magika circuit multipliers (general, any affinity): effect duration, magical damage, healing/shields, Mana cooldowns, magical damage taken. */
     public static double circuitDuration(ServerPlayer p) { return Circuits.duration(d(p)); }
     public static double circuitPower(ServerPlayer p) { return Circuits.power(d(p)); }

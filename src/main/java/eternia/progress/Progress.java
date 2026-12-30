@@ -52,6 +52,7 @@ public final class Progress {
         eternia.creation.Creation.register();
         eternia.mythic.Mythic.register();
         Builds.register();
+        Might.register();
         Passive.register();
         eternia.power.KeptHealth.register();
         eternia.unique.Uniques.register();
@@ -142,6 +143,7 @@ public final class Progress {
     private static void tick(PlayerTickEvent.Post e) {
         if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) {
             var nodes = PlayerPoints.soulNodes(p);
+            PlayerPoints.treePools(p, TreeData.stat(nodes, "max_mana"), TreeData.stat(nodes, "max_stamina"));
             int before = PlayerPoints.soulEarned(p);
             if (PlayerPoints.soulTick(p, TreeData.perk(nodes, "tao_max"), TreeData.perk(nodes, "tao_regen"))) {
                 int gained = PlayerPoints.soulEarned(p) - before;
@@ -311,7 +313,10 @@ public final class Progress {
         long[] cd = mine.get(ability.id());
         if (cd != null && cd[0] > now) { p.sendOverlayMessage(Component.literal(ability.name() + " is recharging (" + ((cd[0] - now) / 20 + 1) + "s)")); return; }
         if (eternia.mythic.Mythic.is(ability.id())) {   // charges and strain instead of Stamina, Mana or Tao
-            if (eternia.mythic.Mythic.cast(p, ability.id())) {
+            boolean went;
+            Might.begin(p, ability);
+            try { went = eternia.mythic.Mythic.cast(p, ability.id()); } finally { Might.end(); }
+            if (went) {
                 mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
                 eternia.creation.Creation.practice(p, ability.id());
             }
@@ -339,9 +344,10 @@ public final class Progress {
             ability.fuel() == Ability.Fuel.STAMINA, aimedAt));
         eternia.word.SpecPowers.begin(p, ability.fuel() == Ability.Fuel.MANA);
         var build = Builds.begin(p, ability.id());
+        Might.begin(p, ability);
         boolean hit, fight = Mastery.fighting(p);
         eternia.race.Legends.casting(p);
-        try { hit = pact ? SpellPacts.seal(p, signer) : Mastery.cast(p, ability); } finally { eternia.race.Legends.casting(null); eternia.word.SpecPowers.end(); Builds.end(); }
+        try { hit = pact ? SpellPacts.seal(p, signer) : Mastery.cast(p, ability); } finally { eternia.race.Legends.casting(null); eternia.word.SpecPowers.end(); Builds.end(); Might.end(); }
         if (eternia.race.Demon.refused() && !hit) return;   // it said why itself
         if (!hit && eternia.unique.Uniques.is(ability.id()) && eternia.unique.Uniques.refused()) return;   // it said why itself
         // No creature in sight is not a reason to refuse (Noxys): the move still goes off where you look, to show it
@@ -460,7 +466,7 @@ public final class Progress {
             PlayerPoints.stamina(p), PlayerPoints.mana(p), eternia.life.Souls.of(p).current(), PlayerPoints.monarch(p),
             eternia.word.Words.revealed(p), eternia.word.Words.stage(p), wordCd[0], wordCd[1], eternia.word.Words.selectedIndex(p), skills(p), PlayerPoints.sealed(p), PlayerPoints.soulPeak(p), PlayerPoints.systemus(p), preset(p),
             Packages.owned(p) == null ? "" : Packages.owned(p).id(), Packages.mastery(p),
-            MasteryRules.all(PlayerPoints.journal(p)), Mastery.human(p), eternia.race.Demon.shown(p)));
+            MasteryRules.all(PlayerPoints.journal(p)), Mastery.human(p), eternia.race.Demon.shown(p), Might.shown(p)));
     }
 
 }

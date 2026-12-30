@@ -265,6 +265,8 @@ public final class Packages {
     public static String preview(Pack pack) {
         var lines = new ArrayList<String>();
         lines.add(pack.description());
+        double might = Might.rarity(pack);
+        if (might > 0) lines.add("{+" + PowerRarity.ability(pack.id().split("@")[0]).rarity().label() + ": +" + Might.percent(might) + "% damage on its skills.}");
         String rules = pack.rules().text();
         if (!rules.isEmpty()) lines.add(rules.replaceAll("(?m)^(Weaker: .+|Price: .+)$", "{-$1}").replaceAll("(?m)^(Stronger: .+)$", "{+$1}"));
         var later = new ArrayList<String>();

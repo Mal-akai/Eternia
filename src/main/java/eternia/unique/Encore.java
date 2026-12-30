@@ -45,23 +45,26 @@ final class Encore {
     private static void play(ServerPlayer p, LivingEntity t, float amount) {
         if (Laws.gone(t, p)) return;
         echo = true;
-        try { Laws.hurt(p, t, amount); } finally { echo = false; }
+        try { eternia.progress.Might.exact(() -> Laws.hurt(p, t, amount)); } finally { echo = false; }
         Laws.puff(t, ParticleTypes.NOTE, 6);
         t.level().playSound(null, t.blockPosition(), SoundEvents.NOTE_BLOCK_BASEDRUM.value(), SoundSource.PLAYERS, 1f, 0.8f);
     }
+
+    /** The written limit of an echo, lifted as far as the ability itself is. */
+    private static float most(ServerPlayer p, float limit, float amount) { return Math.min((float) (limit * eternia.progress.Might.reach(p)), amount); }
 
     private static boolean encore(ServerPlayer p) {
         var all = notes(p);
         if (all.isEmpty()) return Uniques.refuse(p, "Nothing to repeat. Hit something first");
         var n = all.getLast();
-        play(p, n.who, Math.min(35, n.amount));
+        play(p, n.who, most(p, 35, n.amount));
         return true;
     }
     private static boolean stuck(ServerPlayer p) {
         var all = notes(p);
         if (all.isEmpty()) return Uniques.refuse(p, "Nothing to repeat. Hit something first");
         var n = all.getLast();
-        float each = Math.min(10, n.amount * 0.35f);
+        float each = most(p, 10, n.amount * 0.35f);
         for (int i = 1; i <= 6; i++) Laws.later(p, i * 30, () -> play(p, n.who, each));
         Uniques.say(p, Laws.name(n.who) + " can't get it out of its head");
         return true;
@@ -71,7 +74,7 @@ final class Encore {
         for (var n : notes(p)) total.merge(n.who, n.amount, Float::sum);
         if (total.isEmpty()) return Uniques.refuse(p, "Nothing to repeat. Hit something first");
         HEARD.remove(p.getUUID());
-        total.forEach((t, amount) -> play(p, t, Math.min(50, amount * 0.6f)));
+        total.forEach((t, amount) -> play(p, t, most(p, 50, amount * 0.6f)));
         return true;
     }
 
@@ -79,14 +82,14 @@ final class Encore {
         float amount = e.getHealthDamage();
         if (echo || amount <= 0) return;
         if (e.getEntity() instanceof ServerPlayer p && e.getSource().getEntity() != p && ANSWERING.getOrDefault(p.getUUID(), 0L) > Uniques.now(p.level()))
-            for (var t : Laws.foes(p, 6)) play(p, t, Math.min(20, amount));
+            for (var t : Laws.foes(p, 6)) play(p, t, most(p, 20, amount));
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getEntity() == p || !Uniques.holds(p, ID)) return;
         var hit = e.getEntity();
         var all = HEARD.computeIfAbsent(p.getUUID(), k -> new ArrayList<>());
         all.add(new Note(hit, amount, Uniques.now(p.level())));
         if (all.size() > 60) all.removeFirst();
         if (SINGING.getOrDefault(p.getUUID(), 0L) > Uniques.now(p.level())) Laws.later(p, 15, () -> Laws.foes(p, 24).stream().filter(x -> x != hit && x.distanceToSqr(hit) < 64)
-            .min(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(hit))).ifPresent(x -> play(p, x, Math.min(20, amount * 0.6f))));
+            .min(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(hit))).ifPresent(x -> play(p, x, most(p, 20, amount * 0.6f))));
     }
     static void leave(ServerPlayer p) { HEARD.remove(p.getUUID()); SINGING.remove(p.getUUID()); ANSWERING.remove(p.getUUID()); }
     static void forgetAll() { HEARD.clear(); SINGING.clear(); ANSWERING.clear(); }

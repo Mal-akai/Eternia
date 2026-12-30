@@ -25,12 +25,12 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class Awakened {
     private Awakened() {}
 
-    /** Rank: name, chance out of 1000 per hostile spawn, health and damage multipliers, book drop chance. */
+    /** Rank: name, chance out of 1000 per hostile spawn, what it adds to health and damage (0.5 is +50%), book drop chance. */
     record Rank(String name, int chance, double health, double damage, double speed, float book, int xp, int color) {}
     static final List<Rank> RANKS = List.of(
-        new Rank("Awakened", 60, 1.5, 0.5, 0.05, 0.25f, 20, 0x9fd7ff),
-        new Rank("Ascendant", 15, 4.0, 1.0, 0.10, 0.6f, 60, 0xffce71),
-        new Rank("Sovereign", 3, 10.0, 2.0, 0.15, 1.0f, 200, 0xff6a6a));
+        new Rank("Awakened", 60, 0.5, 0.25, 0.05, 0.25f, 20, 0x9fd7ff),
+        new Rank("Ascendant", 15, 1.5, 0.5, 0.10, 0.6f, 60, 0xffce71),
+        new Rank("Sovereign", 3, 4.0, 1.0, 0.15, 1.0f, 200, 0xff6a6a));
     static final String[] ELEMENTS = {"FIRE", "ICE", "LIGHTNING", "WATER", "EARTH", "WIND", "LIGHT", "DARK"};
     static final String TAG = "eternia_awakened", ELEMENT = "eternia_awakened_element";
 

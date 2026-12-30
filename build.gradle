@@ -47,6 +47,7 @@ sourceSets.test.java {
     include 'eternia/mythic/**'
     include 'eternia/progress/**'
     include 'eternia/forging/**'
+    include 'eternia/power/**'
     include 'com/eternia/glory/shop/**'
 }
 tasks.register('taoTest', JavaExec) {
@@ -91,6 +92,15 @@ tasks.register('masteryTest', JavaExec) {
     enableAssertions = true
 }
 tasks.named('check') { dependsOn 'masteryTest' }
+
+// How far skills, health and strikes grow with the soul; part of `check`.
+tasks.register('scalingTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'eternia.power.ScalingTest'
+    enableAssertions = true
+}
+tasks.named('check') { dependsOn 'scalingTest' }
 
 // The upgrade wheel's odds; part of `check`.
 tasks.register('upgradeTest', JavaExec) {

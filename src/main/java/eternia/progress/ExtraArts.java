@@ -32,7 +32,7 @@ final class ExtraArts {
             if (!blade(p)) return reject(p, "Edge Alignment needs a sword or axe");
             LivingEntity t = Abilities.target(p, Math.min(4, p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE)));
             if (t == null) return reject(p, "Aim at a foe within reach");
-            if (!t.hurtServer(Abilities.level(p), p.damageSources().playerAttack(p), 1.25f * (float)p.getAttributeValue(Attributes.ATTACK_DAMAGE))) return false;
+            if (!t.hurtServer(Abilities.level(p), p.damageSources().playerAttack(p), 1.25f * (float) Might.blade(p))) return false;
             Abilities.sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, 0.9f, 1.5f);
             return true;
         }));

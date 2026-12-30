@@ -5,6 +5,7 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+<<<<<<< HEAD
 # The One is visible again — 29 Dec 2026
 
 Author: Claude. Reported by GOD/Noxys from the player test.
@@ -22,6 +23,19 @@ Author: Claude. Requested by GOD/Noxys: "a way for players to be able to get the
 - **Or** pay **1 God Coin**, walk there, or let **a friend** touch the body and send it home.
 - Caught? You lose a bit of that Tao. After **3** tries the body comes home by itself. Dying again and again makes the Reaper faster.
 - **O** or `/body` opens the choice.
+=======
+# Percentages, fairer duels and gentler dungeons — 30 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys. Numbers are Claude's drafts. Everything about it: [SCALING.md](SCALING.md).
+
+- **Damage grows in percentages that add up:** rarity up to **+25%**, practice +60%, strength or Magika about +50%, a free soul up to +200%.
+- **Players take 65% less from skills**, so no single skill decides a duel.
+- **Health grows too:** +2.5% for every body rank, and up to +400% from a free soul.
+- **Key dungeon monsters hit much less hard:** a Common one deals **5 instead of 15**, its guardian **8 instead of 32**. Higher keys drop even more.
+- **Awakened, Ascendant and Sovereign monsters** have less health and damage.
+- **Very high health shows as one row of hearts and a number.**
+- **Fixed:** Shatterpoint goes through armour, shields from skills hold, and the Soul Tree's Mana and Stamina perks fill your real pools.
+>>>>>>> origin/claude/project-thread-wxqrmk
 
 # Science: Ages 1 and 2 are complete — 29 Dec 2026
 
