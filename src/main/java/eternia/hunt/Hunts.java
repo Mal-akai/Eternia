@@ -108,12 +108,14 @@ public final class Hunts {
     static List<Item> all() {
         var out = new ArrayList<Item>();
         out.add(BOARD_ITEM.get());
+        out.add(Ravens.WHISTLE.get());
         GEAR.values().forEach(i -> out.add(i.get()));
         Parts.ITEMS.values().forEach(i -> out.add(i.get()));
         return out;
     }
 
     public static void register(IEventBus bus) {
+        Ravens.register(bus);   // before the item registry closes: it adds the whistle
         BLOCKS.register(bus);
         ITEMS.register(bus);
         TABS.register("hunting", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.eternia.hunting"))

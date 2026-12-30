@@ -26,7 +26,12 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
+import net.neoforged.neoforge.event.entity.player.TradeWithVillagerEvent;
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -34,34 +39,58 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
- * Bounty board goals (eternia/registry/bounties.json). Every player has one goal per slot, drawn from the world
- * seed, the player and the Minecraft day. Unaccepted and paid goals change each day; an accepted goal stays until it
- * is paid or given up. Hunts count the player's own kills (not spawner mobs, like satchel drops); deliveries are
- * handed over when claimed. Each goal pays one satchel and ordinary minted coins.
- * PROVISIONAL BALANCE: goals, counts and rewards are first playtest values.
+ * Guild quests (eternia/registry/bounties.json), read on a bounty board or from the {@link Ravens raven}. Every player has
+ * one daily quest per slot, drawn from the world seed, the player and the Minecraft day. Unaccepted and paid quests
+ * change each day; an accepted one stays until it is paid or given up. The last slot tells the Guild's tales, letter by
+ * letter, as the player's Guild rank allows. Deeds count once a quest is accepted (kills never from spawners, like satchel
+ * drops); deliveries are handed over with the proof. Each quest pays a satchel, ordinary minted coins and Guild points.
+ * PROVISIONAL BALANCE: quests, counts, ranks and rewards are first playtest values.
  */
 public final class Bounties {
     private Bounties() {}
 
-    static final String[] SLOTS = {"common", "uncommon", "rare", "epic"};
-    static final int OFFERED = 0, ACTIVE = 1, PAID = 2;
+    static final String[] SLOTS = {"common", "uncommon", "rare", "epic", "story"};
+    static final int STORY = 4;
+    /** LOCKED is only ever shown, for a tale that needs a higher rank or has no next letter. */
+    static final int OFFERED = 0, ACTIVE = 1, PAID = 2, SENT = 3, LOCKED = 4;
     static final int DAY = 24000;
+    static final String[] RANKS = {"F", "E", "D", "C", "B", "A", "S"};
+    /** Guild points each rank needs. */
+    static final int[] NEEDS = {0, 4, 12, 30, 60, 110, 180};
+    /** Guild points for a quest, by reward tier. */
+    private static final int[] POINTS = {1, 2, 4, 8, 12, 12};
 
-    record Goal(String id, String slot, boolean hunt, String name, List<Identifier> targets, String item, int count, Rewards.Tier reward) {
+    record Goal(String id, String slot, String kind, String name, List<Identifier> targets, String item, int count, Rewards.Tier reward, String letter, String words, String tale, int rank) {
+        boolean hunt() { return kind.equals("hunt"); }
+        boolean deliver() { return kind.equals("deliver"); }
         boolean wants(ItemStack s) {
-            return !hunt && (item.startsWith("#") ? s.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.parse(item.substring(1))))
+            return deliver() && (item.startsWith("#") ? s.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.parse(item.substring(1))))
                 : BuiltInRegistries.ITEM.getKey(s.getItem()).toString().equals(item));
         }
         /** What to do, in words: "Slay 2: Harpy, Griffon" or "Deliver 3 Owlbear Hide". */
         String task() {
-            if (hunt) return "Slay " + count + ": " + String.join(", ", targets.stream().map(t -> BuiltInRegistries.ENTITY_TYPE.getValue(t).getDescription().getString()).toList());
+            if (!words.isEmpty()) return words;
+            if (hunt()) return "Slay " + count + ": " + String.join(", ", targets.stream().map(t -> BuiltInRegistries.ENTITY_TYPE.getValue(t).getDescription().getString()).toList());
             String what = switch (item) { case "#eternia:motes" -> "elemental motes of any kind"; case "#eternia:apex_parts" -> "trophies (chimera, hydra, behir, purple worm or roc)";
                 default -> new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(item))).getHoverName().getString(); };
             return "Deliver " + count + " " + what;
         }
+        /** For "explore": whether the player stands in the place. A biome tag, "dim:id", "above:y" or "below:y". */
+        boolean here(ServerPlayer p) {
+            var l = p.level();
+            if (item.startsWith("#")) return l.getBiome(p.blockPosition()).is(biome());
+            String rest = item.substring(item.indexOf(':') + 1);
+            if (item.startsWith("dim:")) return l.dimension().identifier().toString().equals(rest);
+            if (l.dimension() != net.minecraft.world.level.Level.OVERWORLD) return false;
+            return item.startsWith("above:") ? p.getY() > Integer.parseInt(rest) : p.getY() < Integer.parseInt(rest);
+        }
+        net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome> biome() { return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME, Identifier.parse(item.substring(1))); }
+        net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> blocks() { return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, Identifier.parse(item.substring(1))); }
     }
 
     static final Map<String, Goal> ALL = load();
+    /** The tales' letters in the order they are told. */
+    static final List<Goal> TALES = ALL.values().stream().filter(g -> g.slot().equals("story")).toList();
 
     private static Map<String, Goal> load() {
         var out = new LinkedHashMap<String, Goal>();
@@ -70,18 +99,20 @@ public final class Bounties {
             var targets = new ArrayList<Identifier>();
             if (o.has("targets")) for (var t : o.getAsJsonArray("targets")) targets.add(Identifier.parse(t.getAsString()));
             String id = o.get("id").getAsString();
-            out.put(id, new Goal(id, o.get("slot").getAsString(), o.get("kind").getAsString().equals("hunt"), o.get("name").getAsString(), List.copyOf(targets),
-                o.has("item") ? o.get("item").getAsString() : "", o.get("count").getAsInt(), Rewards.Tier.valueOf(o.get("reward").getAsString().toUpperCase(Locale.ROOT))));
+            out.put(id, new Goal(id, o.get("slot").getAsString(), o.get("kind").getAsString(), o.get("name").getAsString(), List.copyOf(targets),
+                text(o, "item"), o.get("count").getAsInt(), Rewards.Tier.valueOf(o.get("reward").getAsString().toUpperCase(Locale.ROOT)), text(o, "letter"), text(o, "task"),
+                o.has("tale") ? o.get("tale").getAsString() + ", letter " + o.get("part").getAsInt() + " of " + o.get("parts").getAsInt() : "", o.has("rank") ? o.get("rank").getAsInt() : 0));
         }
         return out;
     }
+    private static String text(com.google.gson.JsonObject o, String key) { return o.has(key) ? o.get(key).getAsString() : ""; }
 
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "eternia");
-    /** The player's board: the day it was drawn, then goal, state and progress per slot. Kept on death. */
+    /** The player's quests: the day they were drawn, then goal, state and progress per slot; "tale" letters finished, "esteem" (Guild points) and the raven's part ({@link Ravens}). Kept on death. */
     static final Supplier<AttachmentType<CompoundTag>> DATA = ATTACHMENTS.register("bounties",
         () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC.fieldOf("bounties")).copyOnDeath().build());
 
-    public static void forget(ServerPlayer p) { p.removeData(DATA); }
+    public static void forget(ServerPlayer p) { p.removeData(DATA); Ravens.gone(p); }
 
     static void register(IEventBus bus) {
         ATTACHMENTS.register(bus);
@@ -91,23 +122,41 @@ public final class Bounties {
             r.playToServer(BountyAction.TYPE, BountyAction.CODEC, Bounties::action);
         });
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Bounties::slain);   // last, so a prevented death never counts
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (ItemFishedEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) did(p, "fish", g -> true); });
+        NeoForge.EVENT_BUS.addListener((TradeWithVillagerEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) did(p, "trade", g -> true); });
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (BabyEntitySpawnEvent e) -> { if (e.getCausedByPlayer() instanceof ServerPlayer p) did(p, "breed", g -> true); });
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (BreakBlockEvent e) -> { if (e.getPlayer() instanceof ServerPlayer p) mined(p, e.getState()); });
+        NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 40 == 0 && p.hasData(DATA) && Ravens.can(p)) did(p, "explore", g -> g.here(p)); });
     }
 
     static long today(ServerPlayer p) { return p.level().getServer().overworld().getGameTime() / DAY; }
 
-    /** The player's goals, with a new day's goals drawn first where they are due. */
+    static Goal goal(CompoundTag d, int slot) { return ALL.get(d.getStringOr("goal" + slot, "")); }
+
+    /** The player's quests, with a new day's drawn first where they are due. */
     static CompoundTag board(ServerPlayer p) {
         CompoundTag d = p.getData(DATA);
         long day = today(p);
         boolean fresh = d.getLongOr("day", -1L) != day;
-        for (int i = 0; i < SLOTS.length; i++) {
-            Goal old = ALL.get(d.getStringOr("goal" + i, ""));
-            if (old != null && (!fresh || d.getIntOr("state" + i, OFFERED) == ACTIVE)) continue;
+        for (int i = 0; i < STORY; i++) {
+            Goal old = goal(d, i);
+            int state = d.getIntOr("state" + i, OFFERED);
+            if (old != null && (!fresh || state == ACTIVE || state == SENT)) continue;
             put(d, i, draw(p, day, i, old), OFFERED, 0);
+        }
+        int told = d.getIntOr("tale", 0), state = d.getIntOr("state" + STORY, OFFERED);
+        if (goal(d, STORY) == null || state != ACTIVE && state != SENT) {
+            Goal next = told < TALES.size() && TALES.get(told).rank() <= rank(d) ? TALES.get(told) : null;
+            if (next != null) put(d, STORY, next, OFFERED, 0);
+            else { d.remove("goal" + STORY); d.putInt("state" + STORY, OFFERED); d.putInt("have" + STORY, 0); }
         }
         d.putLong("day", day);
         return d;
     }
+
+    static int rank(CompoundTag d) { int e = d.getIntOr("esteem", 0), r = 0; while (r + 1 < NEEDS.length && e >= NEEDS[r + 1]) r++; return r; }
+    /** Coins grow 10% with every Guild rank. */
+    static int coins(CompoundTag d, Goal g) { return eternia.economy.Money.bountyValue(g.reward().ordinal()) * (10 + rank(d)) / 10; }
 
     static void put(CompoundTag d, int slot, Goal g, int state, int have) { d.putString("goal" + slot, g.id()); d.putInt("state" + slot, state); d.putInt("have" + slot, have); }
 
@@ -121,53 +170,132 @@ public final class Bounties {
 
     static int have(ServerPlayer p, CompoundTag d, int slot, Goal g) {
         if (d.getIntOr("state" + slot, OFFERED) == PAID) return g.count();
-        if (g.hunt()) return Math.min(g.count(), d.getIntOr("have" + slot, 0));
+        if (d.getIntOr("state" + slot, OFFERED) == SENT) return g.count();
+        if (!g.deliver()) return Math.min(g.count(), d.getIntOr("have" + slot, 0));
         int n = 0;
         for (int i = 0; i < p.getInventory().getContainerSize() && n < g.count(); i++) { ItemStack s = p.getInventory().getItem(i); if (g.wants(s)) n += s.getCount(); }
         return Math.min(g.count(), n);
     }
 
+    /** Shows the quest page. {@code pos} is the board, or null when the raven brings it. */
     static void open(ServerPlayer p, BlockPos pos) {
         CompoundTag d = board(p);
+        if (pos != null && Ravens.owned(d) && !d.getBooleanOr("fresh", false) && !Ravens.carries(p)) {
+            Rewards.give(p, new ItemStack(Ravens.WHISTLE.get()));
+            p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("Lost your whistle? The Guild gives you **a new Raven Whistle**."));
+        }
         var rows = new ArrayList<BountySync.Row>();
         for (int i = 0; i < SLOTS.length; i++) {
-            Goal g = ALL.get(d.getStringOr("goal" + i, ""));
-            rows.add(new BountySync.Row(g.name(), g.task(), g.reward().ordinal(), d.getIntOr("state" + i, OFFERED), have(p, d, i, g), g.count()));
+            Goal g = goal(d, i);
+            if (g == null) {
+                int told = d.getIntOr("tale", 0);
+                boolean over = told >= TALES.size();
+                String need = over ? "" : RANKS[TALES.get(told).rank()];
+                rows.add(new BountySync.Row(over ? "No more tales yet" : "A new tale", over ? "You finished every tale!" : "Reach **Guild rank " + need + "** to read it.",
+                    over ? "The Guild is writing down what you did. It needs more ink." : "This letter is sealed. The wax says: for rank " + need + " only.", "", 0, 0, 0, LOCKED, 0, 1));
+                continue;
+            }
+            rows.add(new BountySync.Row(g.name(), g.task(), g.letter(), g.tale(), g.reward().ordinal(), coins(d, g), POINTS[g.reward().ordinal()], d.getIntOr("state" + i, OFFERED), have(p, d, i, g), g.count()));
         }
-        int left = (int) ((DAY - p.level().getServer().overworld().getGameTime() % DAY) / 20);
-        PacketDistributor.sendToPlayer(p, new BountySync(pos, left, rows));
+        int left = (int) ((DAY - p.level().getServer().overworld().getGameTime() % DAY) / 20), rank = rank(d);
+        PacketDistributor.sendToPlayer(p, new BountySync(pos == null ? BlockPos.ZERO : pos, pos == null, left, Ravens.owned(d), Ravens.secondsAway(p, d), Ravens.name(d),
+            rank, d.getIntOr("esteem", 0), rank + 1 < NEEDS.length ? NEEDS[rank + 1] : 0, rows));
     }
 
     private static void action(BountyAction a, IPayloadContext ctx) {
         if (!(ctx.player() instanceof ServerPlayer p) || !p.isAlive() || p.isSpectator()) return;
-        if (!p.level().isLoaded(a.pos()) || p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(a.pos())) > 100 || !p.level().getBlockState(a.pos()).is(Hunts.BOARD.get())) return;
-        act(p, a.slot(), a.kind());
-        open(p, a.pos());
+        if (a.raven() ? !Ravens.owned(board(p)) || !Ravens.can(p)
+            : !p.level().isLoaded(a.pos()) || p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(a.pos())) > 100 || !p.level().getBlockState(a.pos()).is(Hunts.BOARD.get())) return;
+        if (a.kind() == BountyAction.CLAIM && a.raven()) Ravens.send(p, board(p), a.slot());
+        else act(p, a.slot(), a.kind());
+        open(p, a.raven() ? null : a.pos());
     }
 
-    /** Applies one board action. Returns whether anything changed. */
+    /** Applies one action at a board. Returns whether anything changed. */
     static boolean act(ServerPlayer p, int slot, int kind) {
         if (slot < 0 || slot >= SLOTS.length) return false;
         CompoundTag d = board(p);
-        Goal g = ALL.get(d.getStringOr("goal" + slot, ""));
+        Goal g = goal(d, slot);
+        if (g == null) return false;
         int state = d.getIntOr("state" + slot, OFFERED);
         switch (kind) {
             case BountyAction.ACCEPT -> { if (state != OFFERED) return false; put(d, slot, g, ACTIVE, 0); eternia.guide.Guide.mark(p, "job"); }
             case BountyAction.ABANDON -> { if (state != ACTIVE) return false; put(d, slot, g, OFFERED, 0); }
             case BountyAction.CLAIM -> {
-                if (state != ACTIVE || have(p, d, slot, g) < g.count()) return false;
-                if (!g.hunt()) take(p, g::wants, g.count());
-                put(d, slot, g, PAID, 0);
-                eternia.guide.Guide.mark(p, "paid");
-                Rewards.give(p, Rewards.satchel(g.reward()));
-                int pay=eternia.economy.Money.bountyValue(g.reward().ordinal());
-                eternia.economy.Money.reward(p,pay);
+                if (!pack(p, d, slot)) return false;
+                pay(p, d, slot);
                 p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, .7f, 1.2f);
-                p.sendSystemMessage(Component.literal("Bounty paid: " + g.name() + ". You earned 1 " + g.reward().title() + " Satchel and " + eternia.economy.Money.format(pay) + " coins!").withStyle(g.reward().color));
             }
             default -> { return false; }
         }
         return true;
+    }
+
+    /** Whether some quest that is not a delivery is finished and waits to be told. */
+    static boolean finished(ServerPlayer p, CompoundTag d) {
+        for (int i = 0; i < SLOTS.length; i++) { Goal g = goal(d, i); if (g != null && !g.deliver() && d.getIntOr("state" + i, OFFERED) == ACTIVE && have(p, d, i, g) >= g.count()) return true; }
+        return false;
+    }
+
+    /** Hands in the proof of a finished quest (and a delivery's items). It must be paid next, now or by the raven. */
+    static boolean pack(ServerPlayer p, CompoundTag d, int slot) {
+        if (slot < 0 || slot >= SLOTS.length) return false;
+        Goal g = goal(d, slot);
+        if (g == null || d.getIntOr("state" + slot, OFFERED) != ACTIVE || have(p, d, slot, g) < g.count()) return false;
+        if (g.deliver()) take(p, g::wants, g.count());
+        put(d, slot, g, SENT, 0);
+        return true;
+    }
+
+    /** The reward of a quest whose proof was handed in. */
+    static void pay(ServerPlayer p, CompoundTag d, int slot) {
+        Goal g = goal(d, slot);
+        if (g == null || d.getIntOr("state" + slot, OFFERED) != SENT) return;
+        put(d, slot, g, PAID, 0);
+        eternia.guide.Guide.mark(p, "paid");
+        Rewards.give(p, Rewards.satchel(g.reward()));
+        int pay = coins(d, g), points = POINTS[g.reward().ordinal()];
+        eternia.economy.Money.reward(p, pay);
+        p.sendSystemMessage(Component.literal("Quest paid: " + g.name() + ". You earned 1 " + g.reward().title() + " Satchel, " + eternia.economy.Money.format(pay) + " and " + points + (points == 1 ? " Guild point!" : " Guild points!")).withStyle(g.reward().color));
+        if (slot == STORY) d.putInt("tale", d.getIntOr("tale", 0) + 1);
+        esteem(p, d, points);
+        if (slot == STORY) {   // the next letter comes at once
+            board(p);
+            Goal next = goal(d, STORY);
+            p.sendSystemMessage(eternia.text.Emphasis.CHAT.of(next != null ? "The tale goes on: **" + next.name() + "**." : "{+You finished the tale!}"));
+        }
+        Ravens.earn(p, d);
+    }
+
+    /** Adds Guild points. A new rank gives a satchel, better coins and a faster raven, and may open the next tale. */
+    static void esteem(ServerPlayer p, CompoundTag d, int points) {
+        int before = rank(d);
+        d.putInt("esteem", d.getIntOr("esteem", 0) + points);
+        int now = rank(d);
+        for (int r = before + 1; r <= now; r++) Rewards.give(p, Rewards.satchel(Rewards.Tier.values()[Math.min(4, 1 + r / 2)]));
+        if (now == before) return;
+        eternia.fun.Fun.cheer(p, "GUILD RANK " + RANKS[now] + "!", "Quests pay {+" + now * 10 + "% more coins} and your raven is **faster**.", 0x6fe08a);
+        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("{+You are Guild rank " + RANKS[now] + "!} You got a **satchel**, **" + now * 10 + "% more coins** for every quest, and a raven that is back in **" + Ravens.trip(d) / 20 + " seconds**."));
+        board(p);
+    }
+
+    /** Playtest: new daily quests now, and every quest finished. */
+    static void redraw(ServerPlayer p) {
+        CompoundTag d = board(p);
+        for (int i = 0; i < STORY; i++) if (d.getIntOr("state" + i, OFFERED) != SENT) { put(d, i, draw(p, p.getRandom().nextLong(), i, goal(d, i)), OFFERED, 0); }
+    }
+    static int finishAll(ServerPlayer p) {
+        CompoundTag d = board(p);
+        int n = 0;
+        for (int i = 0; i < SLOTS.length; i++) {
+            Goal g = goal(d, i);
+            int state = d.getIntOr("state" + i, OFFERED);
+            if (g == null || state == PAID || state == SENT) continue;
+            put(d, i, g, ACTIVE, g.count());
+            if (g.deliver()) for (var item : BuiltInRegistries.ITEM) { var s = new ItemStack(item, 1); if (g.wants(s)) { s.setCount(Math.min(g.count(), s.getMaxStackSize())); int left = g.count(); while (left > 0) { var part = s.copyWithCount(Math.min(left, s.getMaxStackSize())); left -= part.getCount(); Rewards.give(p, part); } break; } }
+            n++;
+        }
+        return n;
     }
 
     private static void take(ServerPlayer p, Predicate<ItemStack> what, int n) {
@@ -185,15 +313,34 @@ public final class Bounties {
     static void credit(ServerPlayer p, LivingEntity dead) {
         if (dead instanceof Mob m && (m.getSpawnType() == EntitySpawnReason.SPAWNER || m.getSpawnType() == EntitySpawnReason.TRIAL_SPAWNER)) return;
         if (!p.hasData(DATA)) return;
-        CompoundTag d = p.getData(DATA);
         Identifier type = BuiltInRegistries.ENTITY_TYPE.getKey(dead.getType());
+        did(p, "hunt", g -> g.targets().contains(type));
+    }
+
+    private static void mined(ServerPlayer p, net.minecraft.world.level.block.state.BlockState ore) {
+        if (p.isCreative() || !p.hasData(DATA)) return;
+        // Ore that comes out whole could be put down and mined again.
+        var silk = p.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH);
+        if (p.getMainHandItem().getEnchantmentLevel(silk) > 0) return;
+        did(p, "mine", g -> ore.is(g.blocks()));
+    }
+
+    /** A dungeon was beaten with a key of this rarity (0 is Common). */
+    public static void cleared(ServerPlayer p, int rarity) { did(p, "clear", g -> rarity >= com.eternia.dungeons.DungeonRarity.valueOf(g.item().toUpperCase(Locale.ROOT)).ordinal()); }
+
+    /** Counts one deed for every accepted quest of this kind that it fits. */
+    static void did(ServerPlayer p, String kind, Predicate<Goal> fits) {
+        if (!p.hasData(DATA)) return;
+        CompoundTag d = p.getData(DATA);
         for (int i = 0; i < SLOTS.length; i++) {
-            Goal g = ALL.get(d.getStringOr("goal" + i, ""));
+            Goal g = goal(d, i);
             int have = d.getIntOr("have" + i, 0);
-            if (g == null || !g.hunt() || d.getIntOr("state" + i, OFFERED) != ACTIVE || have >= g.count() || !g.targets().contains(type)) continue;
+            if (g == null || !g.kind().equals(kind) || d.getIntOr("state" + i, OFFERED) != ACTIVE || have >= g.count() || !fits.test(g)) continue;
             d.putInt("have" + i, ++have);
             boolean done = have >= g.count();
-            p.sendOverlayMessage(Component.literal(g.name() + ": " + have + "/" + g.count() + (done ? ". Return to a bounty board for your reward!" : "")).withStyle(done ? ChatFormatting.GOLD : ChatFormatting.YELLOW));
+            String then = !done ? "" : !Ravens.owned(d) ? ". Return to a bounty board for your reward!" : Ravens.home(d) ? ". Your raven tells the Guild!" : ". Your raven tells the Guild when it is back!";
+            p.sendOverlayMessage(Component.literal(g.name() + ": " + have + "/" + g.count() + then).withStyle(done ? ChatFormatting.GOLD : ChatFormatting.YELLOW));
+            if (done) p.level().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, .6f, .9f);
         }
     }
 }

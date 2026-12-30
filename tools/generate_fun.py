@@ -112,7 +112,7 @@ def touch_up(m, skin, glow):
             u, v, w, h = f["north"]
             if w > 3: g[u + 1, v] = s[u + 1, v] = (*R["gold"][5], 255)
 
-def entity(name, m, anims):
+def entity(name, m, anims, folder="fun"):
     pack(m.cubes)
     for b in m.bones:
         mine = [{"origin": [round(v, 2) for v in c["origin"]], "size": list(c["size"]), "uv": {f: {"uv": [r[0], r[1]], "uv_size": [r[2], r[3]]} for f, r in layout(c).items()}} for c in m.cubes if c["bone"] == b["name"]]
@@ -120,7 +120,7 @@ def entity(name, m, anims):
     write(A / f"geo/{name}.geo.json", {"format_version": "1.12.0", "minecraft:geometry": [{"description": {"identifier": f"geometry.eternia.{name}", "texture_width": SKIN, "texture_height": SKIN}, "bones": m.bones}]})
     write(A / f"animations/{name}.animation.json", anims)
     skin, glow = paint(m); touch_up(m, skin, glow)
-    folder = A / "textures/entity/fun"; folder.mkdir(parents=True, exist_ok=True)
+    folder = A / f"textures/entity/{folder}"; folder.mkdir(parents=True, exist_ok=True)
     skin.save(folder / f"{name}.png"); glow.save(folder / f"{name}_glow.png")
 
 # ---- blocks --------------------------------------------------------------------------------------------------------

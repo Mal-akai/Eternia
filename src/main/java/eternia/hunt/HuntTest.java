@@ -30,7 +30,7 @@ public final class HuntTest {
         var bad = new ArrayList<String>();
         ServerPlayer p = FakePlayerFactory.get(w, new com.mojang.authlib.GameProfile(java.util.UUID.fromString("e7e12a1a-0000-4000-8000-00000000b0a2"), "BountyTester"));
         String drops, recipes, bounties;
-        try { drops = drops(w, p, bad); recipes = recipes(w, bad); bounties = bounties(w, p, bad); }
+        try { drops = drops(w, p, bad); recipes = recipes(w, bad); bounties = bounties(w, p, bad) + "; " + raven(w, bad); }
         catch (Exception e) { eternia.dev.Smoke.LOG.error("hunt test failed", e); return "hunts FAILED " + e; }
         return (bad.isEmpty() ? "hunts OK: " : "hunts FAILED " + bad + ": ") + drops + "; " + recipes + "; " + bounties;
     }
@@ -85,15 +85,23 @@ public final class HuntTest {
         for (String path : List.of("forging/orichalcum_ingot", "hunting/orichalcum_from_living_stone"))
             if (w.getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,Identifier.fromNamespaceAndPath("eternia",path))).isPresent())
                 bad.add("Star Metal recipe still loaded: " + path);
-        for (Item i : Hunts.all()) if (!used.contains(i) && !made.contains(i)) bad.add(BuiltInRegistries.ITEM.getKey(i) + " is neither crafted nor used");
+        for (Item i : Hunts.all()) if (i != Ravens.WHISTLE.get() && !used.contains(i) && !made.contains(i)) bad.add(BuiltInRegistries.ITEM.getKey(i) + " is neither crafted nor used");
         return n + " recipes craft";
     }
 
     private static String bounties(ServerLevel w, ServerPlayer p, List<String> bad) {
         for (var g : Bounties.ALL.values()) {
             for (Identifier t : g.targets()) if (!BuiltInRegistries.ENTITY_TYPE.containsKey(t)) bad.add("bounty " + g.id() + " hunts unknown " + t);
-            if (!g.hunt() && BuiltInRegistries.ITEM.stream().noneMatch(i -> g.wants(new ItemStack(i)))) bad.add("bounty " + g.id() + " wants unknown " + g.item());
+            if (g.deliver() && BuiltInRegistries.ITEM.stream().noneMatch(i -> g.wants(new ItemStack(i)))) bad.add("bounty " + g.id() + " wants unknown " + g.item());
             if (g.hunt() == g.targets().isEmpty()) bad.add("bounty " + g.id() + " has no target");
+            switch (g.kind()) {
+                case "hunt", "deliver", "fish", "trade", "breed" -> { }
+                case "clear" -> com.eternia.dungeons.DungeonRarity.valueOf(g.item().toUpperCase(java.util.Locale.ROOT));
+                case "mine" -> check(bad, "bounty " + g.id() + " mines nothing", BuiltInRegistries.BLOCK.stream().anyMatch(b -> b.defaultBlockState().is(g.blocks())));
+                case "explore" -> { if (g.item().startsWith("#")) check(bad, "bounty " + g.id() + " has no such place", w.registryAccess().lookupOrThrow(Registries.BIOME).get(g.biome()).filter(t -> t.size() > 0).isPresent()); else g.here(p); }
+                default -> bad.add("bounty " + g.id() + " is of no known kind " + g.kind());
+            }
+            check(bad, "bounty " + g.id() + " says nothing", !g.letter().isEmpty() && g.task().split("\\*\\*", -1).length % 2 == 1 && g.letter().length() < 190);
         }
         p.getInventory().clearContent();
         p.removeData(Bounties.DATA);
@@ -131,6 +139,85 @@ public final class HuntTest {
         check(bad, "rare bounty coins paid exactly once", eternia.economy.Money.balance(p)==170);
         p.getInventory().clearContent();
         return Bounties.ALL.size() + " bounty goals, hunt and delivery paid";
+    }
+
+    /** The raven's whole day, with a player who leaves while it is on its way. */
+    private static String raven(ServerLevel w, List<String> bad) {
+        var at = w.getRespawnData().pos();
+        var p = eternia.dev.Mock.join(w, "raven", at.getX() + .5, at.getY() + 2, at.getZ() + .5);
+        try {
+            p.getInventory().clearContent();
+            var d = Bounties.board(p);
+            Bounties.put(d, 0, Bounties.ALL.get("worg_trouble"), Bounties.ACTIVE, 2);
+            check(bad, "nobody without a raven can send one", !Ravens.send(p, d, 0));
+            Ravens.tick(p);
+            check(bad, "a raven came unasked", Ravens.bird(p) == null);
+            Bounties.act(p, 0, BountyAction.CLAIM);
+            check(bad, "the first quest earns the raven", Ravens.owned(d) && !Ravens.home(d) && count(p, Ravens.WHISTLE.get()) == 0);
+            d.putLong("back", Ravens.now(p));
+            fly(p, bad, "with its whistle");
+            check(bad, "the raven brings its whistle", Ravens.home(d) && count(p, Ravens.WHISTLE.get()) == 1);
+            // It leaves by itself with a finished hunt, and the reward survives a logout.
+            Bounties.put(d, 1, Bounties.ALL.get("raiders"), Bounties.ACTIVE, 4);
+            Bounties.put(d, 2, Bounties.ALL.get("hide_order"), Bounties.ACTIVE, 0);
+            Ravens.bird(p).age = 100;
+            Ravens.tick(p);
+            var bird = Ravens.bird(p);
+            check(bad, "the raven leaves with the proof", bird != null && bird.mode() == Raven.GO && d.getIntOr("state1", -1) == Bounties.SENT && Ravens.secondsAway(p, d) > 50);
+            for (int i = 0; i < 60 && bird != null && !bird.isRemoved(); i++) bird.tick();
+            check(bad, "the raven flies out of sight", bird != null && bird.isRemoved());
+            int before = count(p, Rewards.satchel(Rewards.Tier.UNCOMMON).getItem());
+            Ravens.tick(p);
+            check(bad, "no reward before it is back", Ravens.bird(p) == null && before == 0);
+            d.putLong("day", Bounties.today(p) - 1);
+            Bounties.board(p);
+            check(bad, "a quest on its way outlives the day", d.getIntOr("state1", -1) == Bounties.SENT);
+            p = eternia.dev.Mock.again(p);
+            d = p.getData(Bounties.DATA);
+            d.putLong("back", Ravens.now(p));
+            fly(p, bad, "with the reward");
+            check(bad, "the raven pays once", count(p, Rewards.satchel(Rewards.Tier.UNCOMMON).getItem()) == 1 && d.getIntOr("state1", -1) == Bounties.PAID && Ravens.home(d));
+            // A delivery only goes when it is sent, and takes its items along.
+            Item hide = Parts.ITEMS.get("owlbear_hide").get();
+            p.getInventory().add(new ItemStack(hide, 4));
+            Ravens.bird(p).age = 100;
+            Ravens.tick(p);
+            check(bad, "the raven took a delivery unasked", Ravens.home(d) && count(p, hide) == 4);
+            check(bad, "a delivery is sent", Ravens.send(p, d, 2) && count(p, hide) == 1 && !Ravens.send(p, d, 2));
+            d.putLong("back", Ravens.now(p));
+            fly(p, bad, "again");
+            check(bad, "a delivery is paid", count(p, Rewards.satchel(Rewards.Tier.RARE).getItem()) >= 1);
+            // Every letter of every tale can be reached and finished, and the ranks open them.
+            int letters = 0;
+            for (; letters < 40; letters++) {
+                Bounties.board(p);
+                var g = Bounties.goal(d, Bounties.STORY);
+                if (g == null) { if (d.getIntOr("tale", 0) >= Bounties.TALES.size() || Bounties.rank(d) == 6) break; Bounties.esteem(p, d, Bounties.NEEDS[Bounties.rank(d) + 1] - d.getIntOr("esteem", 0)); continue; }
+                check(bad, g.id() + " came out of turn", g == Bounties.TALES.get(d.getIntOr("tale", 0)) && g.rank() <= Bounties.rank(d));
+                Bounties.put(d, Bounties.STORY, g, Bounties.ACTIVE, g.count());
+                if (g.deliver()) Bounties.put(d, Bounties.STORY, g, Bounties.SENT, 0); else Bounties.pack(p, d, Bounties.STORY);
+                Bounties.pay(p, d, Bounties.STORY);
+            }
+            check(bad, "the tales stop at letter " + d.getIntOr("tale", 0), d.getIntOr("tale", 0) == Bounties.TALES.size());
+            check(bad, "a high rank pays more", Bounties.coins(d, Bounties.ALL.get("worg_trouble")) == 20 * (10 + Bounties.rank(d)) / 10 && Bounties.rank(d) > 3);
+            // Places and deeds.
+            Bounties.put(d, 0, Bounties.ALL.get("deep_breath"), Bounties.ACTIVE, 0);
+            Bounties.did(p, "explore", Bounties.ALL.get("deep_breath")::equals);
+            check(bad, "a place is found", d.getIntOr("have0", 0) == 1);
+            Bounties.put(d, 1, Bounties.ALL.get("first_dive"), Bounties.ACTIVE, 0);
+            Bounties.put(d, 2, Bounties.ALL.get("deeper_dive"), Bounties.ACTIVE, 0);
+            Bounties.cleared(p, 0);
+            check(bad, "a Common dungeon counts only where it should", d.getIntOr("have1", 0) == 1 && d.getIntOr("have2", 0) == 0);
+            return "raven earned, sent and back, " + Bounties.TALES.size() + " letters told";
+        } finally { eternia.dev.Mock.leave(p); check(bad, "the raven stays behind", Ravens.bird(p) == null); }
+    }
+
+    private static void fly(ServerPlayer p, List<String> bad, String why) {
+        Ravens.tick(p);
+        var b = Ravens.bird(p);
+        check(bad, "the raven comes " + why, b != null && b.mode() == Raven.COME);
+        for (int i = 0; b != null && i < 150 && b.mode() == Raven.COME; i++) b.tick();
+        check(bad, "the raven lands " + why, b != null && b.mode() == Raven.PERCH && b.distanceTo(p) < 2);
     }
 
     private static void check(List<String> bad, String what, boolean ok) { if (!ok) bad.add(what); }
