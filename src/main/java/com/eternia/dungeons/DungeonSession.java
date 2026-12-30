@@ -236,6 +236,11 @@ public final class DungeonSession {
       return this.phase == DungeonSession.Phase.READY && !this.collapseFailed;
    }
 
+   /** Whether it fell in on whoever was still inside. Nothing is left to go back to. */
+   public boolean collapsed() {
+      return this.collapseFailed;
+   }
+
    public boolean active() {
       return this.phase != DungeonSession.Phase.IDLE;
    }

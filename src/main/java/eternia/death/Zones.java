@@ -23,7 +23,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * How much dying costs, by where you are (GOD/Noxys, 30 Dec 2026): nothing in a safe zone; a body to fetch in the wild;
@@ -41,8 +40,8 @@ public final class Zones {
         static Zone of(int i) { return values()[Math.clamp(i, 0, 2)]; }
     }
 
-    /** Blocks around a dragon's den and around a living mythical beast that count as theirs. */
-    static final int DEN = 40, DEN_HEIGHT = 20, BEAST = 64;
+    /** Blocks around a dragon's den and around a living mythical beast that count as theirs. A dug den lies 40 blocks from its mouth and 18 below it, and the dragon keeps watch up there. */
+    static final int DEN = 60, DEN_BELOW = 20, DEN_ABOVE = 45, BEAST = 64;
 
     /** The zone of a place. What an operator drew wins over everything else; the newest drawing wins over older ones. */
     public static Zone at(ServerLevel l, Vec3 at) {
@@ -51,10 +50,14 @@ public final class Zones {
         var pos = BlockPos.containing(at);
         if (eternia.city.Capital.zone(l, pos) || l.dimension().equals(eternia.creation.WhiteRoom.DIMENSION) || l.dimension().equals(eternia.progress.Sanctum.DIMENSION)) return Zone.SAFE;
         if (l.dimension().equals(eternia.science.Stars.XENAR)) return Zone.DEAD;
-        if (DungeonRuntime.passing(l.dimension())) { var run = DungeonRuntime.at(pos); return run != null && run.rarity().ordinal() >= DungeonRarity.EPIC.ordinal() ? Zone.DEAD : Zone.WILD; }
-        if (eternia.dragonkind.Dens.near(l, pos, DEN, DEN_HEIGHT)) return Zone.DEAD;
-        if (!l.getEntitiesOfClass(eternia.mythical.MythicalBeast.class, AABB.ofSize(at, BEAST * 2, BEAST * 2, BEAST * 2), e -> e.isAlive() && e.position().distanceTo(at) < BEAST).isEmpty()) return Zone.DEAD;
-        return Zone.WILD;
+        if (DungeonRuntime.passing(l.dimension())) { var run = DungeonRuntime.at(pos); return run != null && !run.collapsed() && run.rarity().ordinal() >= DungeonRarity.EPIC.ordinal() ? Zone.DEAD : Zone.WILD; }
+        if (eternia.dragonkind.Dens.near(l, pos, DEN, DEN_BELOW, DEN_ABOVE)) return Zone.DEAD;
+        return beast(l, at) != null ? Zone.DEAD : Zone.WILD;
+    }
+    /** A living mythical beast close enough to make this its place, or null. */
+    static eternia.mythical.MythicalBeast beast(ServerLevel l, Vec3 at) {
+        var all = l.getEntitiesOfClass(eternia.mythical.MythicalBeast.class, AABB.ofSize(at, BEAST * 2, BEAST * 2, BEAST * 2), e -> e.isAlive() && e.position().distanceTo(at) < BEAST);
+        return all.isEmpty() ? null : all.getFirst();
     }
     public static Zone of(ServerPlayer p) { return at((ServerLevel) p.level(), p.position()); }
 
@@ -73,7 +76,6 @@ public final class Zones {
         boolean first = s == null;
         if (first) SEEN.put(p, s = new Seen());
         s.zone = now; s.since = p.tickCount;
-        if (p.connection != null) PacketDistributor.sendToPlayer(p, new DeathNet.Here(now.ordinal()));
         if (first && now == Zone.WILD) return;   // where most of the world is
         Fun.cheer(p, now.title, now.line, now.color);
         if (now == Zone.DEAD) { Fallen.sound(p, SoundEvents.BELL_BLOCK, 1, .5f); Fallen.sound(p, SoundEvents.WARDEN_HEARTBEAT, 1.5f, .8f); }

@@ -26,11 +26,13 @@ public final class DeathClient {
     private DeathClient() {}
     static final KeyMapping KEY = new KeyMapping("key.eternia.body", InputConstants.KEY_O, eternia.codex.Keys.CATEGORY);
     private static DeathNet.Hud run = DeathNet.Hud.OFF;
-    /** The zone the player is in, see {@link Zones.Zone}. */
+    /** The zone the player died in, see {@link Zones.Zone}, or {@link DeathNet#NO_BODY}. */
     static int zone = 1;
     private static long started;
     private static Vec3 drift = Vec3.ZERO;
     private static int lights; private static long lit;
+    /** Ticks since the server last spoke of the run. It does so every 2, so a long silence means that the run is over. */
+    private static int quiet;
 
     static void install(IEventBus bus) {
         bus.addListener((RegisterKeyMappingsEvent e) -> e.register(KEY));
@@ -41,6 +43,7 @@ public final class DeathClient {
         game.addListener((ClientTickEvent.Pre e) -> {
             var mc = Minecraft.getInstance();
             if (mc.player == null) return;
+            if (run.phase() > 0 && !mc.isPaused() && ++quiet > 60) run = DeathNet.Hud.OFF;
             if (run.phase() > 0 && mc.player.isSpectator()) steer(mc);
             while (KEY.consumeClick()) if (mc.gui.screen() == null) ClientPacketDistributor.sendToServer(new DeathNet.Act(DeathNet.ASK, 0));
             // A ghost has no use for the spectator's menu, which would let them visit other players.
@@ -50,7 +53,7 @@ public final class DeathClient {
         game.addListener((ScreenEvent.Render.Post e) -> {
             if (!(e.getScreen() instanceof DeathScreen s)) return;
             var font = Minecraft.getInstance().font;
-            e.getGuiGraphics().centeredText(font, Emphasis.CHAT.of(zone == 0 ? "{+Safe zone! You lost nothing.}" : zone == 2 ? "{-Dead zone!} **Wait here:** {+a friend can revive you.}" : byPlayer(s) ? "**They can loot your body!** {+Soulbound things stay yours.}" : "**Your stuff is safe!** It waits in your body. {+You can get it back.}"), s.width / 2, s.height / 4 + 122, 0xffffffff);
+            e.getGuiGraphics().centeredText(font, Emphasis.CHAT.of(zone == DeathNet.NO_BODY ? "{+You lost nothing.}" : zone == 0 ? "{+Safe zone! You lost nothing.}" : zone == 2 ? "{-Dead zone!} **Wait here:** {+a friend can revive you.}" : byPlayer(s) ? "**They can loot your body!** {+Soulbound things stay yours.}" : "**Your stuff is safe!** It waits in your body. {+You can get it back.}"), s.width / 2, s.height / 4 + 122, 0xffffffff);
         });
     }
 
@@ -84,12 +87,12 @@ public final class DeathClient {
         if (run.phase() == 0 && h.phase() > 0) { started = System.currentTimeMillis(); lights = 0; drift = Vec3.ZERO; }
         if (h.lights() > lights) lit = System.currentTimeMillis();
         lights = h.lights();
-        run = h;
+        run = h; quiet = 0;
     }
 
     private static void draw(GuiGraphicsExtractor g, DeltaTracker partial) {
         var mc = Minecraft.getInstance();
-        if (run.phase() == 0 || mc.player == null || mc.gui.hud.isHidden()) return;
+        if (run.phase() == 0 || mc.player == null || !mc.player.isSpectator() || mc.gui.hud.isHidden()) return;
         int w = g.guiWidth(), h = g.guiHeight();
         long now = System.currentTimeMillis();
         // The world seen from the other side: cold, darker at the edges, red when the Reaper is close.

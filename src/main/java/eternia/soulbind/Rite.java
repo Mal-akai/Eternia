@@ -39,9 +39,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * lights touch fuses them a little; {@link #NEED} times and they are one. The item never leaves its owner's hand (what
  * floats is a picture), so nothing can be lost when it is broken off.
  */
-final class Rite {
+public final class Rite {
     private Rite() {}
-    static final int NEED = 5, MISSES = 3, CANDLES = 4;
+    public static final int NEED = 5, MISSES = 3, CANDLES = 4;
     private static final int LIMIT = 1200, EARLY = 5, LATE = 6;
     private static final double REACH = 6, COST = .1;
     /** Ticks from one touch to the next, faster each time. */
@@ -155,7 +155,7 @@ final class Rite {
         if (pressed) press(p, r, period);
     }
     private static void score(ServerPlayer p, Run r) {
-        p.sendOverlayMessage(Emphasis.CHAT.of("**SNEAK** when the lights touch!  {+" + "●".repeat(r.hits) + "}" + "○".repeat(NEED - r.hits) + (r.misses > 0 ? "   {-" + "✖".repeat(r.misses) + "}" : "")));
+        p.sendOverlayMessage(Emphasis.CHAT.of("**SNEAK** when the lights touch!  " + (r.hits > 0 ? "{+" + "●".repeat(r.hits) + "}" : "") + "○".repeat(NEED - r.hits) + (r.misses > 0 ? "   {-" + "✖".repeat(r.misses) + "}" : "")));
     }
     /** What the player saw is as old as their connection is slow, and drawn two ticks behind. */
     private static void press(ServerPlayer p, Run r, int period) {

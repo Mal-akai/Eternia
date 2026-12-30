@@ -144,7 +144,10 @@ public final class Fallen {
         var worn = new ItemStack[inv.getContainerSize()];
         for (int i = 0; i < worn.length; i++) worn[i] = inv.getItem(i).copy();
         WORN.put(p, worn);
+        tellScreen(p, DeathNet.NO_BODY);   // until there is one
     }
+    /** What the line on the death screen goes by. */
+    private static void tellScreen(ServerPlayer p, int zone) { if (p.connection != null) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new DeathNet.Here(zone)); }
     /** How fast the Reaper is: 0 for a first death, up to {@link #WORST}. */
     static int streak(ServerPlayer p) { var d = data(p); return p.level().getGameTime() - d.getLongOr("last", -MEMORY) < MEMORY ? d.getIntOr("streak", 0) : 0; }
     static void calm(ServerPlayer p) { data(p).putInt("streak", 0); data(p).putLong("last", -MEMORY); }
@@ -152,7 +155,12 @@ public final class Fallen {
     private static void fall(ServerPlayer p, LivingDropsEvent e) {
         var worn = WORN.remove(p);
         var drops = new ArrayList<ItemStack>();
-        for (var i : e.getDrops()) if (!i.getItem().isEmpty() && !stays(p, i.getItem(), worn)) drops.add(i.getItem().copy());
+        if (worn != null) for (var s : worn) eternia.soulbind.Bonds.unpack(s, eternia.soulbind.Soulbound::is);   // as below, so that a bag is still known by its slot
+        for (var i : e.getDrops()) {
+            var s = i.getItem().copy();
+            for (var x : eternia.soulbind.Bonds.unpack(s, eternia.soulbind.Soulbound::is)) eternia.soulbind.Bonds.keep(p, x, -1);   // packed in a bundle or a box, it still stays
+            if (!s.isEmpty() && !stays(p, s, worn)) drops.add(s);
+        }
         e.getDrops().clear();
         if (drops.isEmpty()) return;   // nothing carried, or the world keeps inventories: there is no body to fetch
         Loot.claim(p, lay(p, drops, worn, p.getCombatTracker().getDeathMessage().getString()), e.getSource());
@@ -190,12 +198,15 @@ public final class Fallen {
         var spot = spot(p, zone == Zones.Zone.DEAD);
         if (spot != null && !spot.dim.equals(died.dimension()) && zone == Zones.Zone.DEAD) zone = Zones.Zone.WILD;   // it fell out of there
         b.putInt("zone", zone.ordinal());
+        tellScreen(p, zone.ordinal());
         var run = passing(died.dimension()) ? com.eternia.dungeons.DungeonRuntime.at(p.blockPosition()) : null;
         if (zone == Zones.Zone.DEAD && run != null) {
             b.putString("run", run.id.toString());
             var out = spot(p, false); var door = new CompoundTag();   // remembered now: later the last safe place is where its owner wakes up
             place(door, p.level().getServer().getLevel(out.dim), out.at); b.put("door", door);
         }
+        var beast = zone == Zones.Zone.DEAD && run == null ? Zones.beast(died, p.position()) : null;
+        if (beast != null) { b.putString("beast", beast.beast()); b.putString("beastId", beast.getUUID().toString()); }
         place(b, spot == null ? (ServerLevel) p.level() : p.level().getServer().getLevel(spot.dim), spot == null ? p.position() : spot.at);
         bodies(p).add(b);
         return b;
@@ -235,6 +246,7 @@ public final class Fallen {
             if (zone(b) == Zones.Zone.SAFE) continue;
             Loot.second(p, b);
             collapse(p, b);
+            calmed(p, b);
             var there = level(p, b);
             if (there != null) { if (watched(there, at(b))) show(p, there, b); else hide(p, b); }
         }
@@ -265,7 +277,7 @@ public final class Fallen {
         String id = b.getStringOr("run", "");
         if (id.isEmpty()) return;
         var run = com.eternia.dungeons.DungeonRuntime.byId(UUID.fromString(id));
-        if (run != null && run.active()) return;
+        if (run != null && run.ready()) return;   // not only when the last of it is cleared away, a minute later: nobody can go in any more
         b.remove("run"); b.putInt("zone", Zones.Zone.WILD.ordinal());
         Loot.close(p, b);
         hide(p, b);
@@ -274,6 +286,17 @@ public final class Fallen {
         var world = p.level().getServer().overworld();
         place(b, l == null ? world : l, l == null ? Vec3.atBottomCenterOf(world.getRespawnData().pos()) : at(door));
         tell(p, KEY, "**The dungeon is gone** and threw out your body. {+You can get it back the easy way now.} Press ", ".");
+    }
+
+    /** Only a living beast makes a dead zone. Its owner may still wait on the death screen for a friend, who can revive them until they get up. */
+    private static void calmed(ServerPlayer p, CompoundTag b) {
+        if (!b.contains("beast") || !p.isAlive()) return;
+        var l = level(p, b);
+        if (l != null && eternia.mythical.MythicalBeast.lives(l, b.getStringOr("beast", ""), UUID.fromString(b.getStringOr("beastId", "")))) return;
+        b.remove("beast"); b.remove("beastId");
+        if (l != null && Zones.at(l, at(b)) == Zones.Zone.DEAD) return;   // the place is dangerous without it too
+        b.putInt("zone", Zones.Zone.WILD.ordinal());
+        tell(p, KEY, "**The beast is gone** from your body. {+You can get it back the easy way now.} Press ", ".");
     }
 
     /** Whether anybody is close enough to see it: a friend may be the first to get there. */
@@ -491,7 +514,7 @@ public final class Fallen {
     static String where(ServerPlayer p, CompoundTag b) {
         String dim = b.getStringOr("dim", "");
         return dim.equals(p.level().dimension().identifier().toString()) ? "" : net.minecraft.util.StringUtil.isNullOrEmpty(dim) ? "?" : switch (dim) {
-            case "minecraft:overworld" -> "the Overworld"; case "minecraft:the_nether" -> "the Nether"; case "minecraft:the_end" -> "the End";
+            case "minecraft:overworld" -> "the Overworld"; case "minecraft:the_nether" -> "the Nether"; case "minecraft:the_end" -> "the End"; case "eternia:xenar" -> "the Xenari world";
             default -> words(Identifier.parse(dim).getPath());
         };
     }
@@ -501,7 +524,7 @@ public final class Fallen {
         var out = new ArrayList<DeathNet.Body>();
         for (var b : list(p)) {
             var items = items(p, b);
-            out.add(new DeathNet.Body(id(b), where(p, b), (int) at(b).distanceTo(p.position()), Loot.held(p, b) > 0 ? b.getStringOr("killerName", "?") + " can loot it for " + Loot.held(p, b) + " seconds" : b.getStringOr("how", ""), tao(b), TRIES - b.getIntOr("fails", 0), items.subList(0, Math.min(DeathNet.SHOWN, items.size())), items.size(), zone(b) == Zones.Zone.DEAD, (int) Math.floor(at(b).x) + " " + (int) Math.floor(at(b).y) + " " + (int) Math.floor(at(b).z), Dogs.away(p, b)));
+            out.add(new DeathNet.Body(id(b), where(p, b), (int) at(b).distanceTo(p.position()), Loot.held(p, b) > 0 ? b.getStringOr("killerName", "?") + " can loot it for " + Loot.held(p, b) + " seconds" : b.getStringOr("how", ""), tao(b), TRIES - b.getIntOr("fails", 0), items.subList(0, Math.min(DeathNet.SHOWN, items.size())), items.size(), zone(b) == Zones.Zone.DEAD, b.contains("run") ? "" : (int) Math.floor(at(b).x) + " " + (int) Math.floor(at(b).y) + " " + (int) Math.floor(at(b).z), Dogs.away(p, b)));
             if (out.size() == DeathNet.MOST) break;
         }
         if (out.isEmpty()) { tell(p, "**You have no body to fetch.** When you die, your items wait safely in your body."); return; }

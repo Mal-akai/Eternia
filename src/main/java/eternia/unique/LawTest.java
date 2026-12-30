@@ -45,7 +45,59 @@ final class LawTest {
             boolean kept = j.getStringOr("lawsOldGift", "").equals("ability_echo_second_impact_returning_pulse") && j.getStringOr("lawsOldKeys", "").equals("ability_echo_second_impact_echo_tap") && Packages.mastery(p) == 40;
             boolean moved = kept && p.getData(Progress.SLOTTED).contains(Encore.ID + "_1") && !p.getData(Progress.SLOTTED).contains("ability_echo_second_impact_echo_tap") && !Progress.owned(p).contains("ability_echo_second_impact_returning_pulse");
             p.setData(Progress.SLOTTED, new java.util.ArrayList<>()); Laws.welcome(p); return moved && !p.getData(Progress.SLOTTED).contains(Encore.ID + "_1"); });
-        borrow(); encore(); simon(); snip(); no(); even(); sea(); lights();
+        borrow(); encore(); simon(); snip(); no(); even(); sea(); lights(); next();
+    }
+    private static void next(){
+        check("five more Mythics and Transcendents use native skills",()->all(PowerRarity.MYTHIC,NextLaws.RAMPART,NextLaws.STAR,NextLaws.SKY,NextLaws.FLEET,NextLaws.SWARM)
+            &&all(PowerRarity.TRANSCENDENT,NextLaws.WORLD,NextLaws.SINGULARITY,NextLaws.SOVEREIGN,NextLaws.SEPARATION,NextLaws.MOTION));
+        check("rampart stores a blow and releases force; expiry restores the attribute",()->{
+            be(NextLaws.RAMPART,1000);var v=foe(0,3);double previous=p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
+            boolean ok=cast(NextLaws.RAMPART,1)&&p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)>=previous;
+            hit(v,p,8);ok&=cast(NextLaws.RAMPART,3)&&v.getDeltaMovement().z>0;
+            later(500);Laws.tick(p);return ok&&about(p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE),previous);
+        });
+        check("falling star accelerates the owner toward a mark",()->{
+            be(NextLaws.STAR,1000);var v=foe(0,5);
+            return cast(NextLaws.STAR,1)&&cast(NextLaws.STAR,2)&&p.getDeltaMovement().z>0&&v.getDeltaMovement().horizontalDistance()<.01;
+        });
+        check("sky reaver fall immunity expires",()->{
+            be(NextLaws.SKY,1000);float was=p.getHealth();boolean cast=cast(NextLaws.SKY,1);
+            p.hurtServer(l,l.damageSources().fall(),7);boolean held=p.getHealth()==was;
+            later(1000);Laws.tick(p);return cast&&held&&!NextLaws.personallyActive(p,NextLaws.SKY);
+        });
+        check("wingless flight keeps the way its owner is really flying",()->{
+            be(NextLaws.SKY,1000);boolean cast=cast(NextLaws.SKY,5);
+            p.setOnGround(false);p.setKnownMovement(new Vec3(.4,-.3,0));p.setDeltaMovement(Vec3.ZERO);
+            for(int i=0;i<5;i++){later(1);Laws.tick(p);}
+            boolean ok=cast&&about(p.getDeltaMovement().x,.4)&&about(p.getDeltaMovement().y,-.15);
+            p.setKnownMovement(Vec3.ZERO);p.setDeltaMovement(Vec3.ZERO);return ok;
+        });
+        check("fleet requires stored strides before a burst",()->{
+            be(NextLaws.FLEET,1000);return cast(NextLaws.FLEET,1)&&refused(NextLaws.FLEET,2)&&NextLaws.personallyActive(p,NextLaws.FLEET);
+        });
+        check("swarm spends finite links",()->{
+            be(NextLaws.SWARM,1000);var v=foe(0,4);float was=v.getHealth();
+            return cast(NextLaws.SWARM,1)&&cast(NextLaws.SWARM,5)&&v.getHealth()<was&&refused(NextLaws.SWARM,5);
+        });
+        check("worldbreaker pushes occupants outwards",()->{
+            be(NextLaws.WORLD,1000);var v=foe(0,4);boolean cast=cast(NextLaws.WORLD,1);Laws.tick();
+            return cast&&v.getDeltaMovement().z>0&&NextLaws.fieldActive(p,NextLaws.WORLD);
+        });
+        check("singularity draws occupants inward",()->{
+            be(NextLaws.SINGULARITY,1000);var v=foe(0,4);boolean cast=cast(NextLaws.SINGULARITY,1);Laws.tick();return cast&&v.getDeltaMovement().z<0;
+        });
+        check("sovereign sky lifts the owner too",()->{
+            be(NextLaws.SOVEREIGN,1000);var v=foe(0,4);boolean cast=cast(NextLaws.SOVEREIGN,2);Laws.tick();
+            return cast&&v.getDeltaMovement().y>0&&p.getDeltaMovement().y>0;
+        });
+        check("separation stops damage across the boundary both ways",()->{
+            be(NextLaws.SEPARATION,1000);var v=foe(0,10);boolean cast=cast(NextLaws.SEPARATION,1);
+            return cast&&hit(v,p,6)==0&&hit(p,v,6)==0;
+        });
+        check("beyond motion permits one blow per second including the caster",()->{
+            be(NextLaws.MOTION,1000);var v=foe(0,4);boolean cast=cast(NextLaws.MOTION,1);
+            boolean held=hit(p,v,5)>0&&hit(p,v,5)==0;later(21);return cast&&held&&hit(p,v,5)>0;
+        });
     }
     private static boolean all(PowerRarity rarity, String... ids) {
         return List.of(ids).stream().allMatch(x -> { var pack = Packages.ALL.get(x); be(x, 0); boolean one = Packages.skills(p).size() == 1; be(x, 1000);
