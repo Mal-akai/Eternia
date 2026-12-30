@@ -155,10 +155,19 @@ public final class Fallen {
     private static void fall(ServerPlayer p, LivingDropsEvent e) {
         var worn = WORN.remove(p);
         var drops = new ArrayList<ItemStack>();
-        for (var i : e.getDrops()) if (!i.getItem().isEmpty()) drops.add(i.getItem().copy());
-        if (drops.isEmpty()) return;   // nothing carried, or the world keeps inventories: there is no body to fetch
+        for (var i : e.getDrops()) if (!i.getItem().isEmpty() && !stays(p, i.getItem(), worn)) drops.add(i.getItem().copy());
         e.getDrops().clear();
+        if (drops.isEmpty()) return;   // nothing carried, or the world keeps inventories: there is no body to fetch
         Loot.claim(p, lay(p, drops, worn, p.getCombatTracker().getDeathMessage().getString()), e.getSource());
+    }
+
+    /** Soulbound things don't lie down with the body: they are there again when their owner wakes up. */
+    private static boolean stays(ServerPlayer p, ItemStack s, ItemStack[] worn) {
+        if (!eternia.soulbind.Soulbound.is(s)) return false;
+        int slot = -1;
+        for (int i = 0; worn != null && i < worn.length && slot < 0; i++) if (ItemStack.matches(worn[i], s)) { slot = i; worn[i] = ItemStack.EMPTY; }
+        eternia.soulbind.Bonds.keep(p, s, slot);
+        return true;
     }
 
     /** Leaves a body holding these items where the player fell, or at the last safe place if that spot is lava, void or a passing dungeon. */

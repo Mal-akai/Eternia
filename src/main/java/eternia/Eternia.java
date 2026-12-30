@@ -41,6 +41,7 @@ public final class Eternia {
         eternia.hunt.Hunts.register(bus);
         eternia.fun.Fun.register(bus);
         eternia.death.Death.register(bus);
+        eternia.soulbind.Soulbound.register();
         eternia.mythical.Mythical.register(bus);
         eternia.boss.Bosses.register(bus);
         eternia.race.DragonLook.register(bus);
@@ -53,6 +54,7 @@ public final class Eternia {
         eternia.dev.Smoke.install();
         if (Boolean.getBoolean("eternia.swordshots")) eternia.dev.SwordShots.install();
         if (Boolean.getBoolean("eternia.deathshots")) eternia.dev.DeathShots.install();
+        if (Boolean.getBoolean("eternia.soulshots")) eternia.dev.SoulShots.install();
         if (Boolean.getBoolean("eternia.funshots")) eternia.dev.FunShots.install();
         if (Boolean.getBoolean("eternia.ravenshots")) eternia.dev.RavenShots.install();
         eternia.dev.LegendaryProfiles.install();

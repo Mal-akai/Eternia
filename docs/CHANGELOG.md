@@ -15,6 +15,16 @@ Author: Claude. Found by dying in a real Epic dungeon, at a wild dragon's den an
 - The body screen says **"Go back into the dungeon"** instead of coordinates that mean nothing there.
 - Dying with nothing on you now says **"You lost nothing"**.
 
+# Soulbinding — 30 Dec 2026
+
+Author: Claude. Asked for by GOD/Noxys: a ritual, limited slots, and items that get a soul from long use and repairs. Numbers, names and voices are first drafts. Everything about it: [SOULBINDING.md](SOULBINDING.md).
+
+- **Your gear can get a soul.** Use it for a long time and **repair it 3 times**, and it **wakes up** with a name and a mood of its own. It talks, too.
+- **Bind it in a ritual:** right-click a **soul campfire** with **4 lit candles** around it, and **sneak when the two lights touch**, 5 times.
+- **Soulbound things stay with you when you die.** Nobody can loot, steal or pick them up: they fly home. When they break, they rest for 5 minutes and come back.
+- **You have 3 soul slots,** 4 once you have ascended. **/soulbound** shows them and lets one go.
+- **Changed: Sacred Relics are not soulbound by themselves any more.** Their soul is awake already, so you can bind them right away, but each one takes a slot. **Unbound relics can be looted.**
+
 # Danger zones, looting and guild dogs — 30 Dec 2026
 
 Author: Claude. The zones, looting and dogs were asked for by GOD/Noxys; borders, prices and names are first drafts. Everything about it: [DEATH.md](DEATH.md).
