@@ -41,12 +41,12 @@ public final class Might {
     public static void end() { now = null; }
 
     /** What the soul adds: nothing while Systemus seals it. */
-    public static double soul(ServerPlayer p) { return PlayerPoints.sealed(p) ? 0 : Scaling.soul(PlayerPoints.taoBase(p)); }
+    public static double soul(ServerPlayer p) { return PlayerPoints.sealed(p) || eternia.science.Jammer.nulls(p) ? 0 : Scaling.soul(PlayerPoints.taoBase(p)); }
     /** Tao skills already grow with the soul by themselves, so they get half. */
     static double soul(ServerPlayer p, Ability.Fuel fuel) { return fuel == Ability.Fuel.TAO ? soul(p) / 2 : soul(p); }
-    static double strength(ServerPlayer p) { return Scaling.STRENGTH * PlayerPoints.strengthRank(p); }
+    static double strength(ServerPlayer p) { return eternia.science.Jammer.nulls(p) ? 0 : Scaling.STRENGTH * PlayerPoints.strengthRank(p); }
     /** What circuits and magical metals add to anything magical. */
-    static double magika(ServerPlayer p) { return PlayerPoints.circuitPower(p) - 1 + eternia.forging.Metals.magic(p) - 1; }
+    static double magika(ServerPlayer p) { return eternia.science.Jammer.nulls(p) ? 0 : PlayerPoints.circuitPower(p) - 1 + eternia.forging.Metals.magic(p) - 1; }
     static double rarity(ServerPlayer p) { return rarity(Packages.owned(p)); }
     /** An evolved ability keeps the rarity it was born with. */
     static double rarity(Packages.Pack pack) {

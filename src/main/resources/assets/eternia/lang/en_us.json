@@ -1,4 +1,10 @@
 {
+  "item.eternia.phase_chestplate": "Phase Suit Chestplate",
+  "block.eternia.nth_reader": "Nth Reader",
+  "block.eternia.decaying_field": "Decaying Field",
+  "block.eternia.nullifying_field": "Nullifying Field",
+  "block.eternia.garden_core": "Garden Core",
+  "block.eternia.nth_forge": "Nth Forge",
   "item.eternia.soul_jar": "Soul Jar",
   "item.eternia.heavy_hydrogen": "Heavy Hydrogen",
   "block.eternia.neutrino_bomb": "Neutrino Bomb",

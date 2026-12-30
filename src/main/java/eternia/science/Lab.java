@@ -167,6 +167,12 @@ final class Lab extends Machines.Working {
             case MAGIKA -> {
                 int n = j.getIntOr("labMana", 0);
                 if (n >= GROWN * MOST) return "{-Your body has no room for more.}";
+                if (n < 0) {   // what a Decaying Field killed grows back first, and faster
+                    int back = Math.max(5 * GROWN, PlayerPoints.manaMax(p) / 4);
+                    j.putInt("labMana", Math.min(0, n + back));
+                    PlayerPoints.save(p);
+                    return "{+Your magikas grow back.} " + (n + back < 0 ? "**" + -(n + back) + " max Mana** is still missing." : "You are whole again.");
+                }
                 j.putInt("labMana", n + GROWN);
                 PlayerPoints.save(p);
                 return "{+" + GROWN + " more max Mana.} " + (MOST - 1 - n / GROWN) + " more can take hold.";

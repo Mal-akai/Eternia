@@ -104,8 +104,14 @@ public final class Metals {
         e.setCanceled(true);e.setCancellationResult(InteractionResult.CONSUME);
         if(p instanceof ServerPlayer sp)phase(sp,stack);
     }
+    /** Steps through the wall in front, for anything that can reach the Nth dimension. The item then has to rest. */
+    public static boolean step(ServerPlayer p,ItemStack stack){return phase(p,stack);}
     static boolean phase(ServerPlayer p,ItemStack stack){
         if(p.isPassenger()||p.getCooldowns().isOnCooldown(stack))return false;
+        if(p.level().dimension().identifier().getNamespace().equals("eternia_dungeons")){   // or every key and guardian could be walked past
+            p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of("{-A dungeon's walls reach into the Nth dimension too.}"));
+            return false;
+        }
         Vec3 to=beyond(p);
         if(to==null){
             p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of("{-No open space within "+PHASE+" blocks on the other side.}"));

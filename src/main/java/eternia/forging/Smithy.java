@@ -81,7 +81,7 @@ public final class Smithy {
     static boolean honest(long claimed,long elapsed){return claimed<=elapsed+40&&claimed>=elapsed-240;}
     /** The enchanted forge that the metals of the Garden ask for. */
     static boolean enchanted(net.minecraft.server.level.ServerLevel l,BlockPos pos){
-        for(var q:BlockPos.betweenClosed(pos.offset(-5,-2,-5),pos.offset(5,2,5)))if(l.getBlockState(q).is(Stations.engraver()))return true;
+        for(var q:BlockPos.betweenClosed(pos.offset(-5,-2,-5),pos.offset(5,2,5)))if(l.getBlockState(q).is(Stations.engraver())||l.getBlockState(q).is(eternia.science.Science.nthForge()))return true;
         return false;
     }
     private static void show(ServerPlayer p,String message){

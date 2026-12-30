@@ -95,7 +95,7 @@ final class Fields {
     static final class Saturator extends Machines.Working {
         static final double RANGE = 12, WATTS = 6000, MANA = .2;
         Saturator(Properties p) { super(p); }
-        private static final Map<ServerLevel, Map<BlockPos, Long>> UP = new WeakHashMap<>();
+        static final Map<ServerLevel, Map<BlockPos, Long>> UP = new WeakHashMap<>();
         static boolean over(Entity e) {
             var all = e.level() instanceof ServerLevel l ? UP.get(l) : null;
             if (all == null || all.isEmpty()) return false;

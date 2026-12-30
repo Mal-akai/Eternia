@@ -95,6 +95,7 @@ final class Pads extends Machines.Working {
             if (held < each) break;
             held -= each;
             ARRIVED.put(e.getUUID(), to);
+            if (e instanceof ServerPlayer p && !eternia.dev.Mock.is(p) && p.getInventory().countItem(eternia.forging.Forging.HIIHIIROKANE.get()) > 0) Research.quest(p, "b7");
             e.teleportTo(to.getX() + .5, to.getY() + .4, to.getZ() + .5);
             went++;
         }

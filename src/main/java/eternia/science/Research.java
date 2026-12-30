@@ -123,8 +123,9 @@ public final class Research {
         say(p, "{+Shortcut found!} **" + Tech.ALL.get(id).name() + "** now costs **40%** less to study.");
         sync(p, false);
     }
-    static void nearby(ServerLevel l, BlockPos at, String id) {
-        for (var p : l.players()) if (!p.isSpectator() && p.distanceToSqr(Vec3.atCenterOf(at)) < 256) quest(p, id);
+    static void nearby(ServerLevel l, BlockPos at, String id) { nearby(l, at, id, 16); }
+    static void nearby(ServerLevel l, BlockPos at, String id, double far) {
+        for (var p : l.players()) if (!p.isSpectator() && p.distanceToSqr(Vec3.atCenterOf(at)) < far * far) quest(p, id);
     }
 
     /** A look through the lens at a kind of creature this player had not looked at before. */
@@ -145,6 +146,10 @@ public final class Research {
     static void earns(ServerPlayer p) {
         var soul = eternia.life.Souls.of(p);
         if (soul.current() > soul.capacity()) quest(p, "f6");
+        if (soul.capacity() >= 200) quest(p, "p7");
+        if (PlayerPoints.journal(p).getBooleanOr("wordKnown", false)) quest(p, "s7");
+        if (p.tickCount % 100 == 0 && p.getInventory().countItem(eternia.forging.Forging.HIIHIIROKANE.get()) > 0) quest(p, "m7");
+        if (p.tickCount % 100 == 0 && eternia.artisans.Ambient.land(p.level(), p.blockPosition()) == 0) quest(p, "f7");
         if (p.tickCount % 100 == 0 && Ring.MOTES.stream().allMatch(m -> p.getInventory().countItem(Ring.mote(m)) > 0)) quest(p, "m6");
     }
     static void uranium(ServerPlayer p) {

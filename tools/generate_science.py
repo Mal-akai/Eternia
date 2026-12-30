@@ -462,3 +462,49 @@ p=r/'data/minecraft/tags/block/needs_iron_tool.json';t=json.loads(p.read_text())
 for name in ('fusion_reactor','neutrino_bomb'):
     if 'eternia:'+name not in t['values']:t['values'].append('eternia:'+name)
 p.write_text(json.dumps(t,indent=2)+'\n')
+# ---- Age 7: the Nth Forge, the Garden Core, the two fields that end magic, the Nth Reader and the Phase Suit ----
+tex7=dict(tex6,pale='minecraft:block/quartz_block_side',nth='minecraft:block/pearlescent_froglight_side',leaf='minecraft:block/flowering_azalea_leaves',moss='minecraft:block/moss_block',dead='minecraft:block/soul_soil',bone='minecraft:block/bone_block_side',spark='minecraft:block/diamond_block',ember='minecraft:block/magma')
+def model7(name,els,**more): write('assets/eternia/models/'+name,{'parent':'minecraft:block/block','textures':tex7,**more,'elements':els})
+# A pale crucible held by four golden claws, with a star's light in it.
+nthforge=[box(0,0,0,16,3,16,'deep'),box(1,3,1,14,1,14,'gold'),box(3,4,3,10,4,10,'void'),box(3.5,8,3.5,9,.6,9,'sun'),box(2,7,2,12,2,1.5,'pale'),box(2,7,12.5,12,2,1.5,'pale'),box(2,7,3.5,1.5,2,9,'pale'),box(12.5,7,3.5,1.5,2,9,'pale'),
+ box(6,10.5,6,4,2,4,'nth'),box(0,14,0,16,2,16,'pale'),box(4,13,4,8,1,8,'gold')]+[e for x in (.4,13.1) for z in (.4,13.1) for e in (box(x,4,z,2.5,10,2.5,'gold'),box(x+.5,5,z+.5,1.5,8,1.5,'nth'))]
+# A light between two halves of a golden shell, with a little of the Garden growing at its foot.
+gardencore=[box(0,0,0,16,2,16,'pale'),box(1,2,1,14,1.2,14,'moss'),box(4.5,5,4.5,7,7,7,'sun'),box(6.8,3,6.8,2.4,10,2.4,'nth'),box(0,14,0,16,2,16,'pale'),box(4,13,4,8,1,8,'gold'),box(7,3,7,2,2,2,'gold')]+[box(x,2,z,2,12,2,'gold') for x in (.5,13.5) for z in (.5,13.5)]+[
+ box(1.5,3.2,6,2,2.4,4,'leaf'),box(12.5,3.2,6,2,3,4,'leaf'),box(6,3.2,1.5,4,1.8,2,'leaf'),box(6,3.2,12.5,4,2.8,2,'leaf')]
+# Coils facing each other crosswise round a needle that can't decide.
+nullifier=[box(0,0,0,16,3,16,'stone'),box(2,3,2,12,1,12,'plate'),box(7,4,7,2,10,2,'spark'),box(6,7.5,6,4,3,4,'glow'),box(5,14,5,6,1.4,6,'plate')]+[box(x,4,4,2.2,9,8,'white') for x in (1.2,12.6)]+[box(4,4,z,8,9,2.2,'deep') for z in (1.2,12.6)]+[
+ box(x,6,5,.8,5,6,'spark') for x in (.7,14.5)]+[box(5,6,z,6,5,.8,'spark') for z in (.7,14.5)]
+# One long south pole over soul soil, in ribs of bone.
+decayer=[box(0,0,0,16,3,16,'stone'),box(2,3,2,12,1.4,12,'dead'),box(5.5,4.4,5.5,5,8,5,'white'),box(5,11,5,6,1.4,6,'void'),box(6.5,12.4,6.5,3,2.6,3,'rune'),box(7.2,15,7.2,1.6,1,1.6,'void')]+[
+ e for a in (2,12.5) for b in (5,9.4) for e in (box(a,4,b,1.5,8,1.6,'bone'),box(b,4,a,1.6,8,1.5,'bone'))]+[box(2,11,5,2.8,1.4,6,'bone'),box(11.2,11,5,2.8,1.4,6,'bone'),box(5,11,2,6,1.4,2.8,'bone'),box(5,11,11.2,6,1.4,2.8,'bone')]
+# The Soul Reader's arch, taller and pale, looking out of an eye of Nth Metal. It faces north.
+nthreader=[box(0,0,2,16,2,14,'deep'),box(1,2,6,14,12,9,'pale'),box(0,14,3,16,2,13,'gold'),box(1,2,3,2.5,12,3,'gold'),box(12.5,2,3,2.5,12,3,'gold'),box(4,4.5,5.2,8,7,1,'void'),box(5,6,4.6,6,4,1,'nth'),box(7,7,4.2,2,2,.8,'void'),
+ box(3.6,2.4,5.4,8.8,1,.8,'rune'),box(15,4,8,.7,7,4,'nth'),box(.3,4,8,.7,7,4,'nth'),box(4,4,14.8,8,7,.8,'deep')]
+AGE7=('nth_forge','garden_core','nullifying_field','decaying_field','nth_reader')
+for name,els in zip(AGE7,(nthforge,gardencore,nullifier,decayer,nthreader)):
+    model7('block/'+name,els);plain(name,'block/'+name)
+    if name!='nth_reader':write('assets/eternia/blockstates/'+name,{'variants':{'':{'model':'eternia:block/'+name}}})
+    write('data/eternia/loot_table/blocks/'+name,{'type':'minecraft:block','pools':[{'rolls':1,'condition':{'type':'minecraft:survives_explosion'},'entries':[{'type':'minecraft:item','name':'eternia:'+name}]}]})
+write('assets/eternia/blockstates/nth_reader',{'variants':{'facing='+f:{'model':'eternia:block/nth_reader',**turn[f]} for f in ('north','east','south','west')}})
+# The Phase Suit: the Exo-Suit's plate over a frame that is not quite here.
+S,L,D,C,CL,B='#6a5f86','#d9cff5','#3a3352','#e2b64a','#fbe7a6','#f2c8ff'
+c=canvas('phase_chestplate');d=c[1]
+d.polygon([(1,3),(5,1),(6,3),(9,3),(10,1),(14,3),(14,8),(12,8),(12,14),(3,14),(3,8),(1,8)],fill=S,outline=O);d.line([(2,3),(4,2)],fill=L);d.line([(4,5),(4,12)],fill=L);d.line([(11,5),(11,13)],fill=D)
+d.polygon([(7,4),(8,4),(10,7),(8,10),(7,10),(5,7)],fill=B,outline=C);d.rectangle([7,6,8,8],fill='#ffffff');d.line([(5,12),(10,12)],fill=C);d.point((2,6),fill=C);d.point((13,6),fill=C);d.point((1,11),fill=B);d.point((14,12),fill=B);save(c)
+im=Image.open(r/'assets/eternia/textures/entity/equipment/humanoid/exo.png').convert('RGBA');px=im.load()
+swap={'8b9199':S,'dfe3e6':L,'565c63':D,'c8744f':C,'f0b08d':CL,'6fd6ff':B,'3a3d42':'#2a2440'}
+for y in range(32):
+    for x in range(64):
+        k='%02x%02x%02x'%px[x,y][:3]
+        if px[x,y][3] and k in swap:px[x,y]=tuple(int(swap[k][i:i+2],16) for i in (1,3,5))+(255,)
+im.save(r/'assets/eternia/textures/entity/equipment/humanoid/phase.png')
+write('assets/eternia/equipment/phase',{'layers':{'humanoid':[{'texture':'eternia:phase'}]}})
+s=lang.read_text()
+for k,v in {**{'block.eternia.'+k:v for k,v in dict(nth_forge='Nth Forge',garden_core='Garden Core',nullifying_field='Nullifying Field',decaying_field='Decaying Field',nth_reader='Nth Reader').items()},'item.eternia.phase_chestplate':'Phase Suit Chestplate'}.items():
+    if '"'+k+'"' not in s:s=s.replace('{\n','{\n  "'+k+'": "'+v+'",\n',1)
+lang.write_text(s);json.loads(s)
+for tag,names in (('mineable/pickaxe',AGE7),('needs_iron_tool',('nth_forge',))):
+    p=r/('data/minecraft/tags/block/'+tag+'.json');t=json.loads(p.read_text())
+    for name in names:
+        if 'eternia:'+name not in t['values']:t['values'].append('eternia:'+name)
+    p.write_text(json.dumps(t,indent=2)+'\n')
