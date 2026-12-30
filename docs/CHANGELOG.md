@@ -1,3 +1,9 @@
+# Painted Glory shop and gift choices — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Added forge-relief parchment, dark walnut, brass, embossed selection cards and socket states to the Glory shop and Systemus's gift/paid reroll pages. Nine-slice rendering preserves corner weight and existing input geometry, economy, offers, rarity descriptions and confirmation. Existing full client smoke includes these pages. No gameplay changes.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.

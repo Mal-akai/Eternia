@@ -234,9 +234,15 @@ public final class WhiteRoomScreen extends Screen {
             default -> "Seal your three wishes";
         };
         g.fill(l + 3, t + 4, r + 3, b + 4, 0x40223648);
-        g.fill(l, t, r, b, 0xf7f3f8f8);
-        g.fill(l, t, r, head, INK);
-        g.fill(l, head, r, head + 1, 0xffbf9550);
+        boolean painted = stage==2 || stage==6;
+        if (painted) {
+            eternia.client.PaintedChoices.frame(g,l,t,r-l,b-t,true);
+            eternia.client.PaintedChoices.rail(g,l+2,t+2,r-l-4,head-t-1);
+        } else {
+            g.fill(l, t, r, b, 0xf7f3f8f8);
+            g.fill(l, t, r, head, INK);
+            g.fill(l, head, r, head + 1, 0xffbf9550);
+        }
         g.text(font, title, l + 30, t + 10, GOLD, false);
         // Three points for the wishes, with a teal jewel below each completed wish.
         for (int i = 0; i < 3; i++) {
@@ -249,13 +255,17 @@ public final class WhiteRoomScreen extends Screen {
         int x = l + 13;
         if (choosing()) {
             x = split() + 10;
-            g.fill(l, head + 1, split(), b - 30, 0xffdae8e9);
+            if (painted) eternia.client.PaintedChoices.rail(g,l+2,head+2,split()-l-2,b-32-head);
+            else g.fill(l, head + 1, split(), b - 30, 0xffdae8e9);
             for (int i = 0; i < count(); i++) {
                 int y = rowY(i), w = split() - l - 10, h = rowH() - 2;
                 boolean active = selected() == i;
                 boolean hover = inside(mx, my, l + 5, y, w, h);
-                g.fill(l + 5, y, l + 5 + w, y + h, active ? INK : hover ? 0xffffffff : 0xffedf5f5);
-                if (active) g.fill(l + 5, y, l + 8, y + h, GOLD);
+                if (painted) eternia.client.PaintedChoices.card(g,l+5,y,w,h,true,active?2:hover?1:0);
+                else {
+                    g.fill(l + 5, y, l + 5 + w, y + h, active ? INK : hover ? 0xffffffff : 0xffedf5f5);
+                    if (active) g.fill(l + 5, y, l + 8, y + h, GOLD);
+                }
                 String name = stage == 6 ? PLANS[i + firstPlan()] + (i + firstPlan() == 0 ? " (" + data.rerollsLeft() + ")" : "  /  " + PRICES[i + firstPlan()] + " GC")
                     : stage == 1 ? FirstBreath.KINDS.get(i).name() + "\n" + String.join(", ", eternia.race.Lineage.births(FirstBreath.KINDS.get(i).id()).stream().map(eternia.race.Lineage::subrace).toList())
                     : stage == 4 ? kind().answers().get(i).label()
@@ -284,7 +294,8 @@ public final class WhiteRoomScreen extends Screen {
             g.fill(r - 7, head + 9, r - 5, head + 9 + track, 0xffc1d5d5);
             g.fill(r - 7, start, r - 5, start + thumb, SEA);
         }
-        g.fill(l, b - 30, r, b, 0xffe1ebef);
+        if (painted) eternia.client.PaintedChoices.rail(g,l+2,b-30,r-l-4,28);
+        else g.fill(l, b - 30, r, b, 0xffe1ebef);
         if (stage > 0) button(g, mx, my, l + 5, 52, data.exchange() && !replacing && (stage == 2 || data.names().isEmpty()) ? "Close" : "Back", !waiting);
         if (stage == 2 && !preview && !replacing)
             button(g, mx, my, l + 61, 104, "Reroll options", !waiting);
@@ -296,8 +307,10 @@ public final class WhiteRoomScreen extends Screen {
     void button(GuiGraphicsExtractor g, int mx, int my, int x, int w, String label, boolean enabled) {
         int y = bottom() - 24;
         boolean hover = enabled && inside(mx, my, x, y, w, 18);
-        g.fill(x, y, x + w, y + 18, !enabled ? 0xffcddbdd : hover ? SEA : INK);
-        g.text(font, label, x + (w - font.width(label)) / 2, y + 5, enabled ? GOLD : SOFT, false);
+        boolean painted = stage==2 || stage==6;
+        if (painted) eternia.client.PaintedChoices.card(g,x,y,w,18,true,!enabled?3:hover?1:2);
+        else g.fill(x, y, x + w, y + 18, !enabled ? 0xffcddbdd : hover ? SEA : INK);
+        g.text(font, label, x + (w - font.width(label)) / 2, y + 5, painted?(enabled&&!hover?GOLD:INK):enabled?GOLD:SOFT, false);
     }
 
     @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
