@@ -112,8 +112,12 @@ public class TaoTest {
   assert Resistance.tier(250000)==5&&Resistance.tier(Integer.MAX_VALUE)==5;
   assert Resistance.multiplier(250000,false)==.5f && Resistance.multiplier(0,true)==0f;
   assert Resistance.next(500)==2500;
+  var free=new CompoundTag();Tao.migrate(free,0);Cultivation.init(free);Tao.seal(free);free.putBoolean("monarch",true); // ascending: 3 ranks and 50 unspent points of each kind
+  free.putInt("naturalPP",150);free.putInt("naturalBody",2);free.putInt("body",2);free.putInt("circuits",1);free.putInt("workers",50);
+  assert Cultivation.ranks(free)==5&&Cultivation.ascend(free)==200&&Tao.max(free)==200&&!Tao.sealed(free)&&Cultivation.ranks(free)==0;
+  assert !Tao.seal(free)&&!Cultivation.invest(free,1,0,0)&&!Cultivation.convert(free,1)&&!Cultivation.fuse(free,0);
   var host=new CompoundTag();Tao.migrate(host,0);assert Cultivation.init(host);
-  assert !Cultivation.monarch(host)&&Cultivation.manaMax(host)==80&&Cultivation.staminaMax(host)==120; // the soul's own pool: 60 + 200/10
+  assert !Cultivation.monarch(host)&&Cultivation.manaMax(host)==160&&Cultivation.staminaMax(host)==200; // the soul's own pool: 60 + 200/2
   assert !Cultivation.convert(host,1)&&!Cultivation.invest(host,0,0,1);
   host.putInt("naturalPP",100);
   assert Cultivation.invest(host,1,1,0); // natural physical rank + Stride
