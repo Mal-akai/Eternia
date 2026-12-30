@@ -42,6 +42,7 @@ public final class Eternia {
         eternia.fun.Fun.register(bus);
         eternia.death.Death.register(bus);
         eternia.mythical.Mythical.register(bus);
+        eternia.boss.Bosses.register(bus);
         eternia.race.DragonLook.register(bus);
         eternia.race.RaceLook.register(bus);
         eternia.race.DemonLook.register(bus);
