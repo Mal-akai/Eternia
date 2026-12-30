@@ -260,6 +260,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.playtest.PlaytestTest.test(e.getServer().overworld()));
             if (PLAYTEST) { LOG.info("Eternia smoke: {}", eternia.playtest.PlaytestTest.sweep(e.getServer().overworld())); e.getServer().halt(false); return; }
             LOG.info("Eternia smoke: {}", eternia.death.DeathTest.test(e.getServer().overworld()));
+            LOG.info("Eternia smoke: {}", eternia.soulbind.SoulbindTest.test(e.getServer().overworld()));
             if (BODIES) { e.getServer().halt(false); return; }
             LOG.info("Eternia smoke: {}", eternia.progress.MightTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.progress.AscensionTest.test(e.getServer().overworld()));

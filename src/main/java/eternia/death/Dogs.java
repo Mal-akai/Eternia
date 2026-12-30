@@ -2,6 +2,7 @@ package eternia.death;
 
 import eternia.economy.Money;
 import eternia.fun.Fun;
+import eternia.soulbind.Soulbound;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;

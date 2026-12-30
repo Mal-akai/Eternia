@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "eternia.soulbind.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BrokenGearMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

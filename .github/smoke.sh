@@ -40,6 +40,7 @@ grep -q "Eternia smoke: ascension OK" smoke-server.log || fail "outgrowing Syste
 grep -q "Eternia smoke: dragon form OK" smoke-server.log || fail "dragon form: $(grep -o "dragon form FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: demonkind OK" smoke-server.log || fail "demonkind: $(grep -o "demonkind FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: bodies OK" smoke-server.log || fail "bodies of dead players: $(grep -o "bodies FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: soulbinding OK" smoke-server.log || fail "soulbinding: $(grep -o "soulbinding FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: hearts kept OK" smoke-server.log || fail "health after coming back: $(grep -o "hearts kept FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: playtest tools OK" smoke-server.log || fail "playtest menu: $(grep -o "playtest tools FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: guards and duels OK" smoke-server.log || fail "guards and duels: $(grep -o "guards and duels FAILED.*" smoke-server.log | head -1)" smoke-server.log

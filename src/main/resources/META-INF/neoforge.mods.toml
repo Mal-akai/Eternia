@@ -15,6 +15,8 @@ config="eternia_enchant.mixins.json"
 config="eternia_limits.mixins.json"
 [[mixins]]
 config="eternia_race.mixins.json"
+[[mixins]]
+config="eternia_soulbind.mixins.json"
 [[dependencies.eternia]]
 modId="neoforge"
 type="required"

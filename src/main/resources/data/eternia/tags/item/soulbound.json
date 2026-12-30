@@ -1,18 +1,6 @@
 {
  "replace": false,
  "values": [
-  "eternia_relics:mjolnir",
-  "eternia_relics:gungnir",
-  "eternia_relics:kusanagi",
-  "eternia_relics:ruyi_jingu_bang",
-  "eternia_relics:tyrfing",
-  "eternia_relics:carnwennan",
-  "eternia_relics:houyi_bow",
-  "eternia_relics:aegis",
-  "eternia_relics:rod_of_asclepius",
-  "eternia_relics:xiuhcoatl",
-  "eternia_relics:zomorrodnegar",
-  "eternia_relics:sharur",
   "eternia:raven_whistle",
   "eternia:starter_satchel"
  ]

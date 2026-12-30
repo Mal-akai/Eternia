@@ -5,6 +5,16 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Soulbinding — 30 Dec 2026
+
+Author: Claude. Asked for by GOD/Noxys: a ritual, limited slots, and items that get a soul from long use and repairs. Numbers, names and voices are first drafts. Everything about it: [SOULBINDING.md](SOULBINDING.md).
+
+- **Your gear can get a soul.** Use it for a long time and **repair it 3 times**, and it **wakes up** with a name and a mood of its own. It talks, too.
+- **Bind it in a ritual:** right-click a **soul campfire** with **4 lit candles** around it, and **sneak when the two lights touch**, 5 times.
+- **Soulbound things stay with you when you die.** Nobody can loot, steal or pick them up: they fly home. When they break, they rest for 5 minutes and come back.
+- **You have 3 soul slots,** 4 once you have ascended. **/soulbound** shows them and lets one go.
+- **Changed: Sacred Relics are not soulbound by themselves any more.** Their soul is awake already, so you can bind them right away, but each one takes a slot. **Unbound relics can be looted.**
+
 # Danger zones, looting and guild dogs — 30 Dec 2026
 
 Author: Claude. The zones, looting and dogs were asked for by GOD/Noxys; borders, prices and names are first drafts. Everything about it: [DEATH.md](DEATH.md).
