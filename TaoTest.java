@@ -112,8 +112,12 @@ public class TaoTest {
   assert Resistance.tier(250000)==5&&Resistance.tier(Integer.MAX_VALUE)==5;
   assert Resistance.multiplier(250000,false)==.5f && Resistance.multiplier(0,true)==0f;
   assert Resistance.next(500)==2500;
+  var free=new CompoundTag();Tao.migrate(free,0);Cultivation.init(free);Tao.seal(free);free.putBoolean("monarch",true); // ascending: 3 ranks and 50 unspent points of each kind
+  free.putInt("naturalPP",150);free.putInt("naturalBody",2);free.putInt("body",2);free.putInt("circuits",1);free.putInt("workers",50);
+  assert Cultivation.ranks(free)==5&&Cultivation.ascend(free)==200&&Tao.max(free)==200&&!Tao.sealed(free)&&Cultivation.ranks(free)==0;
+  assert !Tao.seal(free)&&!Cultivation.invest(free,1,0,0)&&!Cultivation.convert(free,1)&&!Cultivation.fuse(free,0);
   var host=new CompoundTag();Tao.migrate(host,0);assert Cultivation.init(host);
-  assert !Cultivation.monarch(host)&&Cultivation.manaMax(host)==80&&Cultivation.staminaMax(host)==120; // the soul's own pool: 60 + 200/10
+  assert !Cultivation.monarch(host)&&Cultivation.manaMax(host)==160&&Cultivation.staminaMax(host)==200; // the soul's own pool: 60 + 200/2
   assert !Cultivation.convert(host,1)&&!Cultivation.invest(host,0,0,1);
   host.putInt("naturalPP",100);
   assert Cultivation.invest(host,1,1,0); // natural physical rank + Stride
@@ -121,12 +125,12 @@ public class TaoTest {
   assert Cultivation.join(host)&&!Cultivation.join(host);
   assert Cultivation.convert(host,20);
   assert Tao.capacity(host.getIntOr("tao",0))==180&&Tao.current(host)==180;
-  assert Cultivation.workers(host)==200&&Cultivation.manaMax(host)==278&&Cultivation.mana(host)==0;
+  assert Cultivation.workers(host)==200&&Cultivation.manaMax(host)==350&&Cultivation.mana(host)==0;
   assert !Cultivation.convert(host,180);
   assert Cultivation.fuse(host,50)&&Cultivation.workers(host)==150;
   assert Cultivation.invest(host,2,1,1);
   assert Cultivation.workers(host)==100&&Cultivation.fused(host)==50;
-  assert Cultivation.manaMax(host)==228; // points built into a circuit still hold Mana
+  assert Cultivation.manaMax(host)==300; // points built into a circuit still hold Mana
   var trainee=host.copy();trainee.putInt("aptitude",2);
   int held=Cultivation.workers(trainee);
   assert Training.practise(trainee,Training.Kind.MAGIKA,1000)==3&&Cultivation.workers(trainee)==held+3;
