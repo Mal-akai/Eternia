@@ -5,6 +5,15 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# The guide teaches bosses, dead zones and soulbinding — 30 Dec 2026
+
+Author: Claude. GOD left the choice of work to Claude. Codex > Guide is 39 steps now.
+
+- **Two new steps:** beat your first boss (Rentfree), and bind an item to your soul.
+- **Dragons and the Labyrinth:** the steps warn that there is **no Soul Run** there, and that a friend can revive you.
+- **Corrected on the Help page:** a player who kills you **can take your things**, and `/duel` is the safe way to fight a friend.
+- `GuideTest` checks the prices of the Guild dog and the numbers of the ritual.
+
 # Soulbinding — 30 Dec 2026
 
 Author: Claude. Asked for by GOD/Noxys: a ritual, limited slots, and items that get a soul from long use and repairs. Numbers, names and voices are first drafts. Everything about it: [SOULBINDING.md](SOULBINDING.md).

@@ -29,10 +29,10 @@ import net.minecraft.world.phys.Vec3;
  * them with bones or meat"). Like the raven, what counts is in the owner's data and the animal only shows it, so nothing
  * is lost when somebody logs out. PROVISIONAL: every number.
  */
-final class Dogs {
+public final class Dogs {
     private Dogs() {}
     /** The price in copper, the bribes, and the ticks a dog is away for each. */
-    static final int PRICE = 50, BONES = 8, MEAT = 4, PAID = 600, BRIBED = 1800;
+    public static final int PRICE = 50, BONES = 8, MEAT = 4, PAID = 600, BRIBED = 1800;
     /** How long it sits with you once it has brought your things, in ticks. */
     private static final int SITS = 60;
     private static final String KEPT = "dog";

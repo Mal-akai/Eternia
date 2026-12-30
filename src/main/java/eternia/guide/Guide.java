@@ -64,7 +64,7 @@ public final class Guide {
     /** Steps the player's own state shows. Steps without an entry here are in {@link #MARKED}. */
     private static final Map<String, Predicate<ServerPlayer>> CHECKS = new LinkedHashMap<>();
     /** Steps some other system reports with {@link #mark}. */
-    private static final Set<String> MARKED = Set.of("satchel", "eat", "hunt", "block", "job", "paid", "raven", "enchant", "forge", "big", "evolve", "dragon");
+    private static final Set<String> MARKED = Set.of("satchel", "eat", "hunt", "block", "job", "paid", "raven", "enchant", "forge", "big", "soul", "evolve", "dragon");
     static {
         CHECKS.put("born", p -> !eternia.creation.Creation.pending(p));
         CHECKS.put("armour", p -> worn(p, EquipmentSlot.HEAD) && worn(p, EquipmentSlot.CHEST));
@@ -89,6 +89,7 @@ public final class Guide {
         CHECKS.put("ten", p -> Packages.level(p) >= 10 || eternia.mythic.Mythic.rank(p) >= 2);
         CHECKS.put("mythril", p -> has(p, s -> item(s, "eternia:magisteel_ingot")));
         CHECKS.put("harder", p -> clears(p, 1) > 0);
+        CHECKS.put("boss", p -> has(p, s -> item(s, "eternia:mobile_home")));
         CHECKS.put("nether", p -> p.level().dimension() == net.minecraft.world.level.Level.NETHER);
         CHECKS.put("end", p -> p.level().dimension() == net.minecraft.world.level.Level.END);
         CHECKS.put("ascend", PlayerPoints::ascended);

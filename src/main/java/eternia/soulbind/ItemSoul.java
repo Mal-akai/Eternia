@@ -26,7 +26,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class ItemSoul {
     private ItemSoul() {}
     /** Ticks between two uses that count, how many it takes, and how many repairs. */
-    static final int PACE = 400, USES = 120, REPAIRS = 3;
+    public static final int PACE = 400, USES = 120, REPAIRS = 3;
     static final String CANT = "**Only gear can have a soul:** weapons, tools, armour and shields.";
     private static final String KEY = "eternia_soul";
     private static final TagKey<Item> BORN_AWAKE = TagKey.create(Registries.ITEM, Soulbound.id("born_awake"));

@@ -39,9 +39,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * lights touch fuses them a little; {@link #NEED} times and they are one. The item never leaves its owner's hand (what
  * floats is a picture), so nothing can be lost when it is broken off.
  */
-final class Rite {
+public final class Rite {
     private Rite() {}
-    static final int NEED = 5, MISSES = 3, CANDLES = 4;
+    public static final int NEED = 5, MISSES = 3, CANDLES = 4;
     private static final int LIMIT = 1200, EARLY = 5, LATE = 6;
     private static final double REACH = 6, COST = .1;
     /** Ticks from one touch to the next, faster each time. */
