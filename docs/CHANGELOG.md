@@ -2134,3 +2134,10 @@ Author: Aristotle. Requested by GOD/Noxys after the forge screens.
 - Forge relief tools used to paint enchanting table, rune trace board, recessed slots, leather Codex frame and sidebar tabs. Nine-slice frame scales to GUI size; interaction bounds and existing content panels unchanged.
 - Files: PaintedMenus, EnchantingScreen, RuneScreen, Codex, tools/painted_menus.py and painted textures, docs/art/painted_menus_preview.png.
 - Generator ran, preview inspected; actual GUI scales, live client and CI pending. Existing sections only.
+# Ten additional native top-tier laws — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys; first ten non-native Mythic/Transcendent paths in registry order.
+
+- Five personal exceptions (Unseen Rampart, Falling Star, Sky Reaver, Fleet of Foot, Heart of the Swarm) and five shared laws (Worldbreaker, Singularity, Sovereign Sky, Final Separation, Beyond Motion). Fifty native skills; all original path IDs retained. Uses existing saved-character migration.
+- Files: NextLaws.java, Laws.java, LawTest.java, gift_paths.json, tools/validate_native_laws.py, docs/NATIVE_LAWS_BATCH_2.md.
+- Static validation passes: 300 paths, 18 native top-tier paths, 82 remixes. Runtime tests added; full build and multiplayer balance pending. Provisional effect values, overlaps and visuals. Existing section, no version bump.
