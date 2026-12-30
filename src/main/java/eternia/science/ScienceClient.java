@@ -20,7 +20,20 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 /** Client-only: draws each vehicle from one item model, made bigger. */
 final class ScienceClient {
     private ScienceClient() {}
-    static void install(IEventBus bus) { bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
+    private static boolean used, wait;
+    /** A gun that has just been loaded must be let go before it fires. Otherwise whoever holds the button to load it shoots at once. */
+    private static void trigger() {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        var p = mc.player;
+        boolean using = p != null && p.isUsingItem(), gun = p != null && Guns.loads(p.getMainHandItem().isEmpty() ? p.getOffhandItem() : p.getMainHandItem());
+        if (!mc.options.keyUse.isDown()) wait = false;
+        else if (gun && used && !using) wait = true;
+        used = using;
+    }
+    static void install(IEventBus bus) {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Pre e) -> trigger());
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.InputEvent.InteractionKeyMappingTriggered e) -> { if (wait && e.isUseItem()) { e.setCanceled(true); e.setSwingHand(false); } });
+        bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
         e.registerEntityRenderer(Science.AIRSHIP.get(), c -> new Ship<>(c, "airship_body", 4, 2));
         e.registerEntityRenderer(Science.WORKER.get(), Golem::new);
         e.registerEntityRenderer(Science.STARSHIP.get(), c -> new Ship<>(c, "starship_body", 5, 2));

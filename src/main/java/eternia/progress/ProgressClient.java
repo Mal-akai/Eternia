@@ -37,6 +37,7 @@ public final class ProgressClient {
         eternia.mythic.MythicClient.install();
         BuildClient.install();
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(HealthBar::draw);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(eternia.text.Notices::draw);
         if (Boolean.getBoolean("eternia.smoke")) net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(eternia.dev.SmokeClient::tick);
     }
 
@@ -80,8 +81,8 @@ public final class ProgressClient {
     }
 
     /** Ability slots to the right of the hotbar: name initial, key, and a recharge shade. */
-    private static void hud(RenderGuiLayerEvent.Post e) {
-        if (!e.getName().equals(VanillaGuiLayers.HOTBAR)) return;
+    private static void hud(RenderGuiLayerEvent.Pre e) {
+        if (!e.getName().equals(VanillaGuiLayers.SELECTED_ITEM_NAME)) return;   // hearts, armour and food are drawn by now, so their height is known
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.player.isSpectator() || mc.gui.hud.isHidden()) return;
         if (mc.getCameraEntity() != mc.player) return;   // a cutscene owns the camera (Dreams Menu arrival): no HUD
@@ -92,7 +93,13 @@ public final class ProgressClient {
         GuiGraphicsExtractor g = e.getGuiGraphics();
         int x = g.guiWidth() / 2 + 98, y = g.guiHeight() - 22;
         int barW = s.slots().size() * 22 + (s.word().isEmpty() ? 0 : 26);
-        if (x + barW > g.guiWidth() - 2) { x = g.guiWidth() / 2 - barW / 2; y = g.guiHeight() - 64; } // narrow screens: above the hotbar
+        if (x + barW > g.guiWidth() - 2) {   // narrow screens: above the hearts, and what Minecraft writes there goes above this
+            var hud = mc.gui.hud;
+            int up = Math.max(hud.leftHeight, hud.rightHeight);
+            x = g.guiWidth() / 2 - barW / 2;
+            y = g.guiHeight() - up - 14;
+            hud.leftHeight = up + 32;
+        }
         g.text(mc.font, "" + (s.preset() + 1), x - 8, y + 6, 0xff7f8f9a, true);
         double elapsed = (System.currentTimeMillis() - receivedAt) / 50.0;
         for (int i = 0; i < s.slots().size(); i++) {

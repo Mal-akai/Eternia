@@ -104,6 +104,10 @@ final class Guns {
         @Override public int getBarColor(ItemStack s) { return loaded(s).isEmpty() ? super.getBarColor(s) : 0x7fd4ff; }
     }
 
+    /** Whether it is being loaded, or was until just now. The crossbow's cranking counts, its shooting does not. */
+    static boolean loads(ItemStack s) {
+        return s.getItem() instanceof Rifle || s.getItem() instanceof Repeater && s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBooleanOr("eterniaCrank", false);
+    }
     /** Muzzle-loader: 400 metres a second, four seconds to load. */
     static final class Rifle extends Item {
         static final int LOAD = 80;

@@ -67,7 +67,7 @@ public final class Science {
         GRAPHITE = BLOCKS.registerBlock("graphite_block", Block::new, () -> BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops().sound(SoundType.BASALT));
     static final DeferredBlock<Atom.Reactor> REACTOR = BLOCKS.registerBlock("atomic_reactor", Atom.Reactor::new, () -> heavy().lightLevel(s -> 7));
     static final DeferredBlock<Atom.Bomb> BOMB = BLOCKS.registerBlock("atom_bomb", Atom.Bomb::new, Science::heavy);
-    static final DeferredBlock<Block> STAR = BLOCKS.registerBlock("star_metal_block", Block::new, () -> metal().strength(6f, 12f).requiresCorrectToolForDrops().lightLevel(s -> 5));
+    static final DeferredBlock<Block> STAR = BLOCKS.registerBlock("star_metal_block", StarMetal::new, () -> metal().randomTicks().strength(6f, 12f).requiresCorrectToolForDrops().lightLevel(s -> 5));
     static final DeferredBlock<Neutrino.Bomb> NEUTRINO = BLOCKS.registerBlock("neutrino_bomb", Neutrino.Bomb::new, Science::heavy);
     static final DeferredBlock<Pads> PAD = BLOCKS.registerBlock("teleport_pad", Pads::new, () -> metal().lightLevel(s -> 6));
     static final DeferredBlock<Fields.Saturator> SATURATOR = BLOCKS.registerBlock("oversaturation_field", Fields.Saturator::new, Science::metal);
@@ -186,7 +186,7 @@ public final class Science {
         game.addListener(Shots::found);
         game.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && !eternia.dev.Mock.is(p)) { Research.sync(p, false); Lab.settle(p); } });
         game.addListener((LevelTickEvent.Post e) -> {
-            if (e.getLevel() instanceof ServerLevel l && l.getGameTime() % ManaField.STEP == 0) ManaField.of(l).step(l, l.getGameTime());
+            if (e.getLevel() instanceof ServerLevel l) ManaField.of(l).turn(l, l.getGameTime());
             if (e.getLevel() instanceof ServerLevel l) { Shots.tick(l); Atom.step(l); }
         });
         game.addListener(Wards::hurt);

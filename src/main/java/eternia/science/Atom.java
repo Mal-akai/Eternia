@@ -309,6 +309,25 @@ final class Atom extends SavedData {
             eternia.world.Disasters.crater(l, at, CRATER, 11);
             eternia.world.Volcanoes.mushroom(l, Vec3.atCenterOf(at));
         }
+        /** Whatever carried the signal goes first. Left alone it would count as a build, and builds keep the land round them whole. */
+        static void unwire(ServerLevel l, BlockPos at) {
+            var queue = new java.util.ArrayDeque<BlockPos>(List.of(at));
+            var been = new java.util.HashSet<BlockPos>(queue);
+            while (!queue.isEmpty() && been.size() < 512) {
+                var from = queue.poll();
+                for (var q : BlockPos.betweenClosed(from.offset(-1, -1, -1), from.offset(1, 1, 1))) {
+                    if (!q.closerThan(at, CRATER) || !l.isLoaded(q) || !signals(l.getBlockState(q)) || !been.add(q.immutable())) continue;
+                    queue.add(q.immutable());
+                }
+            }
+            been.remove(at);
+            for (var q : been) l.setBlock(q, Blocks.AIR.defaultBlockState(), 2 | Block.UPDATE_SUPPRESS_DROPS);
+        }
+        private static boolean signals(BlockState s) {
+            var b = s.getBlock();
+            return b instanceof net.minecraft.world.level.block.RedstoneWireBlock || b instanceof net.minecraft.world.level.block.PoweredBlock || b instanceof net.minecraft.world.level.block.RedstoneTorchBlock || b instanceof net.minecraft.world.level.block.DiodeBlock
+                || b instanceof net.minecraft.world.level.block.LeverBlock || b instanceof net.minecraft.world.level.block.ButtonBlock || b instanceof net.minecraft.world.level.block.BasePressurePlateBlock || b instanceof net.minecraft.world.level.block.ObserverBlock;
+        }
         /** An empty hand arms it, and anyone's hand stops it again. */
         static String use(ServerPlayer p, BlockPos at, BlockState s) {
             var l = p.level();
@@ -326,7 +345,7 @@ final class Atom extends SavedData {
             int left = s.getValue(FUSE);
             if (left == 0) return;
             if (Stars.Dormancy.sleeps(l, Vec3.atCenterOf(at))) { l.scheduleTick(at, this, 20); return; }   // the clock stands still
-            if (left == 1) { l.setBlock(at, Blocks.AIR.defaultBlockState(), 3); go(l, at); return; }
+            if (left == 1) { l.setBlock(at, Blocks.AIR.defaultBlockState(), 3); unwire(l, at); go(l, at); return; }
             l.setBlock(at, s.setValue(FUSE, left - 1), 2);
             l.scheduleTick(at, this, 20);
             l.playSound(null, at, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.BLOCKS, 6, left <= 10 ? 2 : 1);

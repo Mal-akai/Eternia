@@ -92,9 +92,18 @@ final class Shots {
         s.v = s.v.scale(Math.exp(-s.drag * far)).add(0, -FALL, 0);
         return true;
     }
+    /** The same blow with words of its own for whoever dies of it. */
+    static net.minecraft.world.damagesource.DamageSource named(net.minecraft.world.damagesource.DamageSource s, String key) {
+        return new net.minecraft.world.damagesource.DamageSource(s.typeHolder(), s.getDirectEntity(), s.getEntity()) {
+            @Override public net.minecraft.network.chat.Component getLocalizedDeathMessage(LivingEntity victim) {
+                var by = getEntity() == null ? getDirectEntity() : getEntity();
+                return by == null ? super.getLocalizedDeathMessage(victim) : net.minecraft.network.chat.Component.translatable(key, victim.getDisplayName(), by.getDisplayName());
+            }
+        };
+    }
     private static void hurt(ServerLevel l, Shot s, LivingEntity e, double damage) {
         if (s.by instanceof Player p && e instanceof Player other && !p.canHarmPlayer(other)) return;
-        e.hurtServer(l, s.by == null ? l.damageSources().generic() : l.damageSources().thrown(s.by, s.by), (float) damage);
+        e.hurtServer(l, s.by == null ? l.damageSources().generic() : named(l.damageSources().thrown(s.by, s.by), "death.attack.arrow"), (float) damage);
     }
     private static void rest(ServerLevel l, Shot s) { if (s.mana > 0) Ambient.giveLand(l, BlockPos.containing(s.at), s.mana); s.mana = 0; }
 

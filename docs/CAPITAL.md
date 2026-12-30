@@ -4,7 +4,7 @@ Provisional city name: **Veyr**. The Tower to Heaven and Beacon survived Ragnar'
 ## Generation and persistence
 - New ordinary Overworld saves (zero elapsed game ticks at server start) receive a one-time, 192×192 district spanning -96…95 on both horizontal axes, with the tower at 0,0. Existing played worlds are marked disabled, not modified. CI smoke worlds deliberately opt out of automatic placement.
 - Uses center terrain height with a minimum 65, cuts columns and fills foundations, grading west to +6 and east to -6 through the streets, builds one chunk's columns at a time with a column/time budget. This can still be slow on mountains or when a new chunk must be synchronously generated. Saved data records progress and resumes on ordinary restart; not a transactional crash rollback system.
-- World spawn is changed only on completion. Tutorial graduates wait in the White Room until completion and arrive in the plaza. First-time non-tutorial players are also directed to the new capital.
+- World spawn is changed only on completion. Tutorial graduates wait in the White Room until completion and arrive in the plaza. First-time non-tutorial players are also directed to the new capital, once: the mark is kept through death, so afterwards everyone wakes up in their own bed.
 - /capital reports progress/locations; OP /capital visit goes to the plaza once ready. No destructive generate command for existing worlds.
 - City Plan uses separate layout logic; it is not yet a general WorldEdit/NBT import tool.
 

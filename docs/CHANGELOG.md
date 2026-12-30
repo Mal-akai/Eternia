@@ -5,6 +5,20 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Fixes from play-testing 0.19 with two players — 30 Dec 2026
+
+Author: Claude. GOD left the choices to Claude. Two saved worlds from V0.11.566 and V0.11.651 also opened with nothing lost.
+
+- **Dying no longer sends you to the city.** After the first visit you wake up in **your own bed** again.
+- **A friend can now see and click your body** when you are far away. Before, only its owner made it show.
+- **Bombs set off by redstone dig their crater.** The redstone counted as a build, and builds protect the land round them. Now whatever is wired to the bomb goes with it. **Real builds and the city still stay standing.**
+- **Lots of charged iron no longer freezes the server.** 1,681 charged blocks on a copper floor: worst tick **955 ms before, 17 ms now**.
+- **Star Metal Blocks draw Mana as soon as you place them.**
+- **Guns no longer fire the moment they are loaded.** Let go, then click to fire.
+- **The Decaying Field drains weak players at the same pace as strong ones:** 100 seconds to half. It took 18 seconds from someone with 36 Mana.
+- **Long messages above the hotbar wrap** instead of running off both sides of the screen, and **extra hearts no longer cover the skill keys**.
+- New death messages: **was shot by**, **was run over by**.
+
 # Science Age 8: the Xenari — 30 Dec 2026
 
 Author: Claude. The last six technologies: **the tree is complete, 48 of 48**. Numbers and formulas: [SCIENCE.md](SCIENCE.md).

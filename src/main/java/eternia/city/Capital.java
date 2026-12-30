@@ -57,10 +57,18 @@ public final class Capital {
     public static float warmth(ServerLevel l,BlockPos p){return l.dimension()==Level.OVERWORLD&&state(l).enabled?CityPlan.warmth(p.getX(),p.getZ()):0;}
     public static boolean arrive(ServerPlayer p){
         ServerLevel l=p.level().getServer().overworld();State s=state(l);if(!s.ready)return false;
-        p.teleportTo(l,.5,s.floor+1,-7.5,Set.of(),0,0,false);
-        p.getPersistentData().putBoolean("eternia_capital_arrived",true);
-        p.sendSystemMessage(Component.literal("Welcome to Veyr, the city above Avalon. Find the Adventurer's Guild west of the plaza, the market east, or the forge south."));
+        p.teleportTo(l,.5,s.floor+1,-7.5,Set.of(),180,0,false);   // the tower stands right behind them
+        seen(p);
+        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("**Welcome to Veyr**, the city above Avalon! **Adventurer's Guild:** west of the plaza. **Market:** east. **Forge:** south."));
         return true;
+    }
+    private static final String ARRIVED="eternia_capital_arrived";
+    private static void seen(ServerPlayer p){var all=p.getPersistentData();var kept=all.getCompoundOrEmpty(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);kept.putBoolean(ARRIVED,true);all.put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG,kept);}
+    /** Kept through death: whoever has been here respawns at their own bed. Before 0.19.1 the mark was lost with every death. */
+    public static boolean arrived(ServerPlayer p){
+        var all=p.getPersistentData();
+        if(all.getBooleanOr(ARRIVED,false)){all.remove(ARRIVED);seen(p);}
+        return all.getCompoundOrEmpty(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG).getBooleanOr(ARRIVED,false);
     }
     public static void register(){
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e)->{
@@ -75,7 +83,7 @@ public final class Capital {
         });
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e)->tick(e.getServer().overworld()));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e)->{
-            if(!(e.getEntity() instanceof ServerPlayer p)||p.tickCount%20!=0||p.isSpectator()||p.getPersistentData().getBooleanOr("eternia_capital_arrived",false))return;
+            if(!(e.getEntity() instanceof ServerPlayer p)||p.tickCount%20!=0||p.isSpectator()||arrived(p))return;
             if(p.level().dimension()==Level.OVERWORLD&&!eternia.creation.Creation.pending(p)&&ready(p.level()))arrive(p);
         });
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e)->e.getDispatcher().register(Commands.literal("capital")

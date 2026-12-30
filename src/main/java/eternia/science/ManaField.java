@@ -111,42 +111,60 @@ final class ManaField extends SavedData {
         return null;
     }
 
-    void step(ServerLevel l, long now) {
-        if (cells.isEmpty()) return;
-        for (long key : new ArrayList<>(cells.keySet())) {
-            var at = BlockPos.of(key);
-            var c = cells.get(key);
-            if (c == null || !l.isLoaded(at)) continue;
-            double cap = Metals.capacity(l.getBlockState(at));
-            if (cap <= 0) { toLand(l, at, c.mana); cells.remove(key); setDirty(); continue; }   // mined or replaced
-            if (Metals.hot(l, at)) { burst(l, at, c.mana); cells.remove(key); setDirty(); continue; }
-            double pull = pull(l, at), dt = Math.max(0, now - c.time);
-            boolean lines = conduct(l, at, c, cap, pull, now);
-            double rest = Math.max(0, pull) * cap;
-            if (c.mana < rest) {
-                double n = (rest - c.mana) * (1 - Math.exp(-dt / FILL));
-                c.mana += fromLand(l, at, Grid.Electromagnet.lift(l, at, n, 0, (c.mana + n) / cap));
-            }
-            else {
-                double half = HALF_LIFE / (1 + NORTH * Math.max(0, -pull) + (lines ? AERIAL : 0));
-                double lost = (c.mana - rest) * (1 - Math.pow(2, -dt / half));
-                c.mana -= lost;
-                toLand(l, at, lost);
-            }
-            c.time = now;
-            setDirty();
-            if (c.mana < .05 && pull <= 0) { toLand(l, at, c.mana); cells.remove(key); continue; }
-            double fill = c.mana / cap;
-            if (pull > 0 && fill > .95) Research.nearby(l, at, "s2");
-            if (fill > .98 && cap >= 18) Research.nearby(l, at, "f3");
-            glow(l, at, fill);
+    /** Milliseconds a tick may spend on charged iron. A huge works simply fills and evens out more slowly. */
+    private static final double BUDGET = 3;
+    private final ArrayDeque<Long> round = new ArrayDeque<>();
+    private long begun; private int share;
+    /** Every charged block has its turn once a second, a twentieth of them each tick. */
+    void turn(ServerLevel l, long now) {
+        if (round.isEmpty()) {
+            if (cells.isEmpty() || now - begun < STEP && now >= begun) return;
+            round.addAll(cells.keySet());
+            begun = now;
+            share = (round.size() + STEP - 1) / STEP;
         }
+        long until = System.nanoTime() + (long) (BUDGET * 1e6);
+        for (int i = 0; i < share && !round.isEmpty(); i++) {
+            step(l, now, round.poll());
+            if (System.nanoTime() > until) return;
+        }
+    }
+    /** The whole field at once, for the launch test. */
+    void step(ServerLevel l, long now) { for (long key : new ArrayList<>(cells.keySet())) step(l, now, key); }
+
+    private void step(ServerLevel l, long now, long key) {
+        var at = BlockPos.of(key);
+        var c = cells.get(key);
+        if (c == null || !l.isLoaded(at)) return;
+        double cap = Metals.capacity(l.getBlockState(at));
+        if (cap <= 0) { toLand(l, at, c.mana); cells.remove(key); setDirty(); return; }   // mined or replaced
+        if (Metals.hot(l, at)) { burst(l, at, c.mana); cells.remove(key); setDirty(); return; }
+        double pull = pull(l, at), dt = Math.max(0, now - c.time);
+        boolean lines = conduct(l, at, c, cap, pull, now);
+        double rest = Math.max(0, pull) * cap;
+        if (c.mana < rest) {
+            double n = (rest - c.mana) * (1 - Math.exp(-dt / FILL));
+            c.mana += fromLand(l, at, Grid.Electromagnet.lift(l, at, n, 0, (c.mana + n) / cap));
+        }
+        else {
+            double half = HALF_LIFE / (1 + NORTH * Math.max(0, -pull) + (lines ? AERIAL : 0));
+            double lost = (c.mana - rest) * (1 - Math.pow(2, -dt / half));
+            c.mana -= lost;
+            toLand(l, at, lost);
+        }
+        c.time = now;
+        setDirty();
+        if (c.mana < .05 && pull <= 0) { toLand(l, at, c.mana); cells.remove(key); return; }
+        double fill = c.mana / cap;
+        if (pull > 0 && fill > .95) Research.nearby(l, at, "s2");
+        if (fill > .98 && cap >= 18) Research.nearby(l, at, "f3");
+        glow(l, at, fill);
     }
 
     /** Sparks on the outside of the block, more of them the fuller it is. */
-    private static void glow(ServerLevel l, BlockPos at, double fill) {
+    private void glow(ServerLevel l, BlockPos at, double fill) {
         var r = l.getRandom();
-        for (int i = (int) (fill * 8 + r.nextDouble()); i > 0; i--) {
+        for (int i = (int) (fill * 8 * Math.min(1, 100d / cells.size()) + r.nextDouble()); i > 0; i--) {   // fewer from each when there are many
             var d = Direction.getRandom(r);
             double[] v = {r.nextDouble() - .5, r.nextDouble() - .5, r.nextDouble() - .5};
             v[d.getAxis().ordinal()] = .56 * d.getAxisDirection().getStep();
