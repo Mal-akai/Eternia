@@ -55,6 +55,7 @@ public final class Progress {
         Might.register();
         Ascension.register(bus);
         Passive.register();
+        Buffs.register();
         eternia.power.KeptHealth.register();
         eternia.unique.Uniques.register();
         ATTACHMENTS.register(bus);
@@ -297,6 +298,9 @@ public final class Progress {
         setSlots(p, slots);
     }
 
+    /** What a skill costs this player now. */
+    static int cost(ServerPlayer p, Ability a) { return MasteryRules.cost(a.cost(), Mastery.level(p, a.id()), Buffs.percent(p, Buffs.Kind.THRIFT)); }
+
     static void cast(ServerPlayer p, int slot) { cast(p, slot, null); }
 
     static void cast(ServerPlayer p, int slot, ServerPlayer signer) {
@@ -309,7 +313,7 @@ public final class Progress {
         if (refusal == null) refusal = eternia.race.Demon.blocked(p, ability.id());
         if (refusal == null) refusal = eternia.race.Legends.silenced(p, ability);
         if (ability.fuel() == Ability.Fuel.MANA && eternia.science.Jammer.jams(p)) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.WHY)); return; }
-        if (ability.fuel() != Ability.Fuel.STAMINA && eternia.science.Jammer.bursts(p)) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.nulls(p) ? eternia.science.Jammer.NULLED : eternia.science.Jammer.BURST)); return; }
+        if (ability.fuel() != Ability.Fuel.STAMINA && eternia.science.Jammer.bursts(p)) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.why(p))); return; }
         if (refusal != null) { p.sendOverlayMessage(Component.literal(refusal)); return; }
         if (eternia.race.Physiology.stopped(p, ability.id())) return;
         if (eternia.unique.Uniques.again(p, ability.id())) return;   // letting go, or changing a choice
@@ -327,7 +331,7 @@ public final class Progress {
             }
             return;
         }
-        int level = Mastery.level(p, ability.id()), cost = MasteryRules.cost(ability.cost(), level);
+        int level = Mastery.level(p, ability.id()), cost = cost(p, ability);
         boolean overcharge = eternia.magic.Magic.overcharge(p, ability.id());
         if (overcharge) cost *= 2;
         if (!canPay(p, ability, cost)) {
@@ -360,7 +364,7 @@ public final class Progress {
         if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(ability.name() + " can't be used right now")); return; }
         pay(p, ability, cost);
         if (ability.fuel() == Ability.Fuel.MANA) eternia.science.Jammer.cast(p);
-        int rest = MasteryRules.cooldown(ability.cooldownTicks(), level);
+        int rest = MasteryRules.cooldown(ability.cooldownTicks(), level, Buffs.percent(p, Buffs.Kind.READY));
         if (ability.fuel() == Ability.Fuel.MANA) rest = (int) Math.round(rest * PlayerPoints.circuitCooldown(p));
         if (build != null) { if (build.slow()) rest *= 2; Builds.done(build); }
         rest = (int) (rest * eternia.unique.Uniques.recharge(p));

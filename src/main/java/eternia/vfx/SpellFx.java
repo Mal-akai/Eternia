@@ -34,6 +34,8 @@ public class SpellFx extends Entity {
     public static final int BREATH = 48;
     /** Whirlwinds and sky sights, drawn by {@link SkyFx}. For a rainbow, length is how many degrees its centre lies below the horizon. */
     public static final int TORNADO = 49, RAINBOW = 50, AURORA = 51, STARS = 52;
+    /** The front of a Neutrino Bomb's wave: a wall of light that starts {@code size} blocks behind this spot and runs over it along {@code dir}, {@code length} blocks a tick. */
+    public static final int FRONT = 53;
 
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, "eternia");
     public static final DeferredHolder<EntityType<?>, EntityType<SpellFx>> TYPE = ENTITIES.register("spell_fx", () ->

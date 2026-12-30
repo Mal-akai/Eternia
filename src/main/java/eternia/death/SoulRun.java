@@ -171,7 +171,7 @@ public final class SoulRun {
                 if (r.age >= CHOOSE) { finish(p, false); return; }
             }
         }
-        if (r.age % 2 == 0 || r.age == 1) hud(p, r);
+        if (RUNS.get(p.getUUID()) == r && (r.age % 2 == 0 || r.age == 1)) hud(p, r);   // not after the Reaper just ended it, or the gauge would come back for good
     }
 
     private static void fly(ServerPlayer p, Run r) {
@@ -307,7 +307,7 @@ public final class SoulRun {
     /** Ends any run and makes the player whole again, at the place written down when they became a ghost. */
     static void back(ServerPlayer p) {
         clear(p);
-        if (p.connection != null) PacketDistributor.sendToPlayer(p, DeathNet.Hud.OFF);
+        show(p, DeathNet.Hud.OFF);
         var d = Fallen.data(p);
         if (!d.contains(GHOST)) { if (p.isSpectator()) p.setGameMode(GameType.SURVIVAL); return; }   // their old life was wiped meanwhile
         var g = d.getCompoundOrEmpty(GHOST).copy();
@@ -332,13 +332,18 @@ public final class SoulRun {
         if (p.connection != null) p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundEntityPacket(net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(s), net.minecraft.sounds.SoundSource.PLAYERS, p, 1, pitch, p.getRandom().nextLong()));
     }
     private static void hud(ServerPlayer p, Run r) {
-        if (p.connection == null) return;
         int count = r.phase == Phase.READY ? 3 - r.age / 20 : 0;
-        PacketDistributor.sendToPlayer(p, new DeathNet.Hud(r.phase.ordinal() + 1, count, r.got, (float) p.getEyePosition().distanceTo(r.hunter), (float) p.getEyePosition().distanceTo(r.to)));
+        show(p, new DeathNet.Hud(r.phase.ordinal() + 1, count, r.got, (float) p.getEyePosition().distanceTo(r.hunter), (float) p.getEyePosition().distanceTo(r.to)));
+    }
+    private static void show(ServerPlayer p, DeathNet.Hud h) {
+        shown = h.phase();
+        if (p.connection != null) PacketDistributor.sendToPlayer(p, h);
     }
 
     // ---- launch test hooks -----------------------------------------------------------------------------------------
 
+    /** What the last player told about their run was told: 0 is that it is over. */
+    static int shown;
     /** Where the Reaper is. */
     public static Vec3 behind(ServerPlayer p) { var r = RUNS.get(p.getUUID()); return r == null ? p.position() : r.hunter; }
     /** Where a clever ghost would fly next. */

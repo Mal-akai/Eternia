@@ -77,8 +77,8 @@ public final class SmokeClient {
         if (WeatherShots.ACTIVE) { WeatherShots.tick(mc); return; }
         if (ticks < 0) { ticks = 0; LOG.info("Eternia smoke: key codes J={} K={} R={} mouse left={} right={}  character key bound to {}", InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_R, InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT,
             keyName("key.eternia.character")); }
-        // Half a second into the skills page step, once it has been drawn: open a mastered skill's details for the screenshot.
-        if (step == 15 && codexPage == 0 && ticks % 50 == 10) click(mc, eternia.codex.Codex.contentX() + 60, eternia.codex.Codex.contentY() + 110);
+        // Half a second into the skills page step, once it has been drawn: open what the ability always gives, for the screenshot.
+        if (step == 15 && codexPage == 0 && ticks % 50 == 10) click(mc, eternia.codex.Codex.contentX() + 60, eternia.codex.Codex.contentY() + 66);
         if (jump > 0) { mc.options.keyJump.setDown(jump > 46 || jump < 40 && jump > 36); jump--; top = Math.max(top, mc.player.getY()); }
         if (++ticks < 700 || ticks % 50 != 0) return;
         int cw = eternia.codex.Codex.contentW(GW), ch = eternia.codex.Codex.contentH(GH);
@@ -454,7 +454,16 @@ public final class SmokeClient {
             case 203 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "89-playtest-abilities"); }
             case 204 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "90-playtest-pressed"); }
             case 205 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "91-playtest-done"); }
-            case 206 -> LOG.info("Eternia UI step done");
+            // A Neutrino Bomb in real land: before, the wave coming, what it leaves, and the hole in the middle.
+            case 206 -> { if (mc.gui.screen() != null) mc.gui.screen().onClose(); op(mc, "gamemode creative"); op(mc, "time set noon"); op(mc, "weather clear"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::woods)); }
+            case 210 -> log(mc, "92-before");
+            case 211 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> eternia.science.ScienceTest.wave(p, 420)));
+            case 212 -> log(mc, "93-wave");
+            case 218 -> { log(mc, "94-void"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> LOG.info("Eternia smoke: {}", eternia.science.ScienceTest.aftermath(p)))); }
+            case 219 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::brink));
+            case 224 -> { log(mc, "95-hole"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> LOG.info("Eternia smoke: {}", eternia.science.ScienceTest.aftermath(p)))); }
+            case 225 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> eternia.science.ScienceTest.calm(p)));
+            case 226 -> LOG.info("Eternia UI step done");
             default -> {}
         }
     }

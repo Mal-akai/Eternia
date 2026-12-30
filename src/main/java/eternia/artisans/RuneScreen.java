@@ -118,7 +118,11 @@ final class RuneScreen extends Screen {
     }
     /** The drawing area: the pattern to follow, where to start and which way, and what has been drawn so far. */
     static void board(GuiGraphicsExtractor g,int cx,int cy,int mark,java.util.List<Glyph.P> stroke,boolean drawing,boolean passed){
-        g.fill(cx-64,cy-64,cx+65,cy+65,0xff0b1521);
+        board(g,cx,cy,mark,stroke,drawing,passed,false);
+    }
+    static void board(GuiGraphicsExtractor g,int cx,int cy,int mark,java.util.List<Glyph.P> stroke,boolean drawing,boolean passed,boolean painted){
+        if(painted)eternia.client.PaintedMenus.trace(g,cx-64,cy-64);
+        else g.fill(cx-64,cy-64,cx+65,cy+65,0xff0b1521);
         circle(g,cx,cy,60,0xff375267);circle(g,cx,cy,55,0xff203541);
         line(g,cx-57,cy,cx+57,cy,1,0xff1e3141);line(g,cx,cy-57,cx,cy+57,1,0xff1e3141);
         var shape=Glyph.guide(mark);
