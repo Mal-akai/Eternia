@@ -5,6 +5,17 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# The first boss: Rentfree, the House Hunter — 30 Dec 2026
+
+Author: Claude. Name, look and numbers are first drafts. Everything about it: [BOSSES.md](BOSSES.md).
+
+- **A giant hermit crab that wears buildings.** It lives on **beaches** and comes by itself, from the second day on. **A message tells you when one is near.** It leaves you alone until you hit it.
+- **Break its house, then hit the soft crab.** It runs for one of its **two spare houses**. **Smash those first** and it has nowhere to go.
+- **Each house fights in its own way:** the cottage throws embers, the bell sends rings along the floor, the teapot pours boiling tea.
+- **Made for one player in iron armor**, long before dragons. Every friend who helps makes it tougher.
+- **Prize: the Mobile Home.** Hide in a house for 3 seconds and take **80% less damage**.
+- It has a page in the Codex and buttons in the playtest menu.
+
 # The guide knows the new game — 30 Dec 2026
 
 Author: Claude. GOD left the choice of work to Claude ("always making progress"). Codex > Guide is 37 steps now.

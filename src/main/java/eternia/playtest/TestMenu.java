@@ -143,6 +143,8 @@ public final class TestMenu {
         var e = page("Creatures", "They appear in front of you. Go **Survival** to be attacked.");
         put(e, "Practice dummy", "Stands still, never dies, and shows how hard you hit.", "playtest dummy", CLOSE);
         String far = "execute rotated ~ 0 positioned ^ ^ ^16 run ", near = "execute rotated ~ 0 positioned ^ ^1 ^6 run ";
+        put(e, "Rentfree, the house crab", "Boss. Calm until you hit it.", near.replace("^ ^1 ^6", "^ ^ ^9") + "boss summon rentfree", CLOSE);
+        put(e, "Rentfree: break its house", "It runs for the nearest spare one.", "boss evict", CLOSE);
         put(e, "Aurelith, the crystal dragon", "Use open ground.", far + "mythical summon aurelith", CLOSE);
         put(e, "Ohmen, the storm beast", "Use open ground.", far + "mythical summon ohmen", CLOSE);
         put(e, "Mythical Beast: full energy", "Skips to its big blast. Hide behind something solid.", "mythical energy 100", CLOSE);

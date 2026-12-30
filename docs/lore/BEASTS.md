@@ -40,7 +40,7 @@
 Claude's proposal, not confirmed:
 
 - **7. Mythical Beasts:** Aurelith, the Living Hoard, and Ohmen, the Short Circuit (`docs/MYTHICAL_BEASTS.md`).
-- **8. Bosses:** Eclipse Behemoth, Dawn Colossus, Behir, Purple Worm and Roc (`tier` 5 in `creatures.json`, a separate number that runs the other way), dungeon bosses, The Crypt Keeper, the Ender Dragon and the Wither.
+- **8. Bosses:** Rentfree, the House Hunter, the first one made for this tier (`docs/BOSSES.md`). Also Eclipse Behemoth, Dawn Colossus, Behir, Purple Worm and Roc (`tier` 5 in `creatures.json`, a separate number that runs the other way), dungeon bosses, The Crypt Keeper, the Ender Dragon and the Wither.
 - **Not on the ladder:** dragons, which have ranks of their own, and all other creatures.
 
 ## Open questions
