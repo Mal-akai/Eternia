@@ -2093,3 +2093,11 @@ Both ran locally. Repeating generation produced identical files. Check small inv
 - Genesis preview, protected landscaping, surface biome painting, bounded progress, pause/cancel and conditional session undo.
 - Herd, predator and shooting-star admin events; first local grazer migration.
 - Native biome paint is separate from surface landscaping. No donor-world imports or structural regeneration.
+
+
+# Original native path glyphs — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- 48 original pixel glyphs: eight native-law paths plus their 40 skills. Separate atlas keeps all legacy tiles and ability IDs unchanged. Files: AbilityIcons.java, tools/generate_law_icons.py, law_atlas.png and docs/art/law_icons_preview.png.
+- Generator verifies dimensions and 48 unique cells; preview inspected. Client render and CI pending.
