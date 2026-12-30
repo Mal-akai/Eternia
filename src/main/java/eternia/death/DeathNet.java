@@ -14,15 +14,15 @@ final class DeathNet {
     /** Items shown on the screen, and bodies listed on it. */
     static final int SHOWN = 16, MOST = 20;
 
-    /** {@code where}: "" in this world, else its name. {@code tries}: runs left before the body comes home by itself. */
-    record Body(int id, String where, int far, String how, int tao, int tries, List<ItemStack> items, int count) {
+    /** {@code where}: "" in this world, else its name. {@code tries}: runs left before the body comes home by itself. {@code dead}: it lies in a dead zone, {@code spot}. {@code dog}: seconds until a dog brings it. */
+    record Body(int id, String where, int far, String how, int tao, int tries, List<ItemStack> items, int count, boolean dead, String spot, int dog) {
         static final StreamCodec<RegistryFriendlyByteBuf, Body> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Body::id, ByteBufCodecs.STRING_UTF8, Body::where, ByteBufCodecs.VAR_INT, Body::far, ByteBufCodecs.STRING_UTF8, Body::how,
-            ByteBufCodecs.VAR_INT, Body::tao, ByteBufCodecs.VAR_INT, Body::tries, ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list(SHOWN)), Body::items, ByteBufCodecs.VAR_INT, Body::count, Body::new);
+            ByteBufCodecs.VAR_INT, Body::tao, ByteBufCodecs.VAR_INT, Body::tries, ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list(SHOWN)), Body::items, ByteBufCodecs.VAR_INT, Body::count, ByteBufCodecs.BOOL, Body::dead, ByteBufCodecs.STRING_UTF8, Body::spot, ByteBufCodecs.VAR_INT, Body::dog, Body::new);
     }
-    /** {@code choose}: the ghost stands at the body and has to say where to wake up. */
-    record Open(List<Body> bodies, int coins, int streak, boolean choose) implements CustomPacketPayload {
+    /** {@code purse}: copper in the bank and on hand. {@code treats}: enough bones or meat for a dog. {@code choose}: the ghost stands at the body and has to say where to wake up. */
+    record Open(List<Body> bodies, int purse, boolean treats, int streak, boolean choose) implements CustomPacketPayload {
         static final Type<Open> TYPE = new Type<>(Death.id("body"));
-        static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = StreamCodec.composite(Body.CODEC.apply(ByteBufCodecs.list(MOST)), Open::bodies, ByteBufCodecs.VAR_INT, Open::coins, ByteBufCodecs.VAR_INT, Open::streak, ByteBufCodecs.BOOL, Open::choose, Open::new);
+        static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = StreamCodec.composite(Body.CODEC.apply(ByteBufCodecs.list(MOST)), Open::bodies, ByteBufCodecs.VAR_INT, Open::purse, ByteBufCodecs.BOOL, Open::treats, ByteBufCodecs.VAR_INT, Open::streak, ByteBufCodecs.BOOL, Open::choose, Open::new);
         @Override public Type<Open> type() { return TYPE; }
     }
     /** {@code phase}: 0 no run, 1 getting ready, 2 flying, 3 at the body. */
@@ -33,7 +33,14 @@ final class DeathNet {
         @Override public Type<Hud> type() { return TYPE; }
     }
 
-    static final int ASK = 0, RUN = 1, PAY = 2, HERE = 3, HOME = 4;
+    /** The zone the player is in now. */
+    record Here(int zone) implements CustomPacketPayload {
+        static final Type<Here> TYPE = new Type<>(Death.id("death_zone"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Here> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Here::zone, Here::new);
+        @Override public Type<Here> type() { return TYPE; }
+    }
+
+    static final int ASK = 0, RUN = 1, DOG = 2, HERE = 3, HOME = 4, BRIBE = 5;
     record Act(int what, int body) implements CustomPacketPayload {
         static final Type<Act> TYPE = new Type<>(Death.id("body_act"));
         static final StreamCodec<RegistryFriendlyByteBuf, Act> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Act::what, ByteBufCodecs.VAR_INT, Act::body, Act::new);
@@ -46,9 +53,9 @@ final class DeathNet {
         switch (a.what) {
             case ASK -> { if (!SoulRun.busy(p) || SoulRun.choosing(p)) Fallen.open(p); return true; }
             case RUN -> { return b != null && SoulRun.start(p, b); }
-            case PAY -> {
+            case DOG, BRIBE -> {
                 if (b == null || p.isSpectator() || eternia.creation.Creation.pending(p)) return false;
-                return Fallen.pay(p, b);
+                return Dogs.send(p, b, a.what == BRIBE);
             }
             case HERE, HOME -> { return SoulRun.finish(p, a.what == HERE); }
             default -> { return false; }

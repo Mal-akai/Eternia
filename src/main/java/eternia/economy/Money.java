@@ -134,6 +134,14 @@ public final class Money {
         // Both plans complete before either inventory changes. All callers execute on the server thread.
         commit(from,nextA);commit(to,nextB);return true;
     }
+    /** Takes a fee, from the bank first and then from what is carried. False, and nothing taken, when it can't be paid. */
+    public static boolean charge(ServerPlayer p,long amount){
+        if(!canBank(p)||amount<=0)return false;
+        long saved=Math.min(bank(p),amount),rest=amount-saved;
+        if(rest>0){var before=snapshot(p);if(total(before)<rest)return false;var after=plan(before,total(before)-rest,null,0);if(after==null)return false;commit(p,after);}
+        if(saved>0)ledger(p).setOrdinary(p.getUUID(),bank(p)-saved);
+        return true;
+    }
     /** Bounty rewards create ordinary money, not God Coins. No crafting recipe can create new money. */
     public static int bountyValue(int tier){return switch(tier){case 0->20;case 1->50;case 2->150;default->400;};}
     public static void reward(ServerPlayer p,int amount){

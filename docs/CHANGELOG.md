@@ -5,6 +5,18 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Danger zones, looting and guild dogs — 30 Dec 2026
+
+Author: Claude. The zones, looting and dogs were asked for by GOD/Noxys; borders, prices and names are first drafts. Everything about it: [DEATH.md](DEATH.md).
+
+- **Safe zones:** in the capital **you lose nothing when you die**, and players can't hurt each other.
+- **The wild:** your body stays where you fell, like before.
+- **Dead zones:** Epic dungeons and up, dragon dens, Mythical Beasts and the Xenari world. **No shortcuts there.** Walk back, or **a friend holds right-click on your body to revive you**.
+- **A big warning** shows when you cross into another zone.
+- **Kill a player and you can loot their body.** **Soulbound things stay theirs:** Sacred Relics, the Raven Whistle and the Starter Satchel.
+- **Guild dogs fetch your body:** 5 silver, or a bribe of 8 bones or 4 meat. This takes the place of the God Coin payment.
+- **New item, the Boomerang Bell:** ring it and your body comes home at once.
+
 # Bosses and dragons with friends: fixes — 30 Dec 2026
 
 Author: Claude. Found by playing with two real players on one server. GOD left the choices to Claude.

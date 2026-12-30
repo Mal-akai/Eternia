@@ -1,6 +1,5 @@
 package eternia.death;
 
-import com.eternia.glory.GloryMod;
 import eternia.artisans.PlayerPoints;
 import eternia.dev.Mock;
 import java.util.List;
@@ -26,14 +25,19 @@ public final class DeathTest {
     private static void check(boolean ok, String what) { if (!ok) throw new IllegalStateException(what); }
     private static BlockPos AT = BlockPos.ZERO;
 
-    private static ServerPlayer die(ServerPlayer p) {
-        p.connection.markClientLoaded(); p.hasChangedDimension(); p.damageCooldownTime = 0; p.setInvulnerableTime(0);
-        p.hurtServer((ServerLevel) p.level(), p.damageSources().genericKill(), Float.MAX_VALUE);
-        check(!p.isAlive(), "would not die, health " + p.getHealth() + ", loaded " + p.connection.hasClientLoaded() + ", moving " + p.isChangingDimension() + " at " + p.position());
+    private static ServerPlayer die(ServerPlayer p) { return die(p, p.damageSources().genericKill()); }
+    private static ServerPlayer die(ServerPlayer p, net.minecraft.world.damagesource.DamageSource by) {
+        kill(p, by);
         p.connection.handleClientCommand(new net.minecraft.network.protocol.game.ServerboundClientCommandPacket(net.minecraft.network.protocol.game.ServerboundClientCommandPacket.Action.PERFORM_RESPAWN));
         var next = p.connection.player;
         next.connection.markClientLoaded(); next.hasChangedDimension(); next.setInvulnerableTime(0);
         return next;
+    }
+    private static void kill(ServerPlayer p, net.minecraft.world.damagesource.DamageSource by) {
+        SoulRun.shield(p, 0);
+        p.connection.markClientLoaded(); p.hasChangedDimension(); p.damageCooldownTime = 0; p.setInvulnerableTime(0);
+        p.hurtServer((ServerLevel) p.level(), by, by.getEntity() == null ? Float.MAX_VALUE : 200);   // a bigger blow would break the chestplate
+        check(!p.isAlive(), "would not die, health " + p.getHealth() + ", loaded " + p.connection.hasClientLoaded() + ", moving " + p.isChangingDimension() + " at " + p.position());
     }
     private static void go(ServerPlayer p, double z) { p.teleportTo((ServerLevel) AT_LEVEL, AT.getX() + .5, AT.getY() + 1, AT.getZ() + z, Set.of(), 0, 0, true); p.setOnGround(true); }
     private static ServerLevel AT_LEVEL;
@@ -113,17 +117,61 @@ public final class DeathTest {
             a.teleportTo(l, AT.getX() + .5, l.getMinY() - 40, AT.getZ() + .5, Set.of(), 0, 0, true);
             a = die(a); body = Fallen.list(a).get(0);
             check(Fallen.at(body).distanceTo(died) < 2, "lost in the void at " + Fallen.at(body));
-            stage = "paying"; go(a, 4.5);
-            check(!DeathNet.act(a, new DeathNet.Act(DeathNet.PAY, Fallen.id(body))) && Fallen.waiting(a), "came home for free");
-            a.getInventory().setItem(9, new ItemStack(GloryMod.GOD_COIN.get(), 2));
-            check(DeathNet.act(a, new DeathNet.Act(DeathNet.PAY, Fallen.id(body))) && packed(a) && a.getInventory().countItem(GloryMod.GOD_COIN.get()) == 1 && !Fallen.waiting(a), "the coin bought nothing");
+            stage = "a dog for coins"; go(a, 4.5); int id0 = Fallen.id(body);
+            check(!DeathNet.act(a, new DeathNet.Act(DeathNet.DOG, id0)) && !DeathNet.act(a, new DeathNet.Act(DeathNet.BRIBE, id0)) && !Dogs.out(a), "a dog that works for free");
+            eternia.economy.Money.reward(a, Dogs.PRICE + 7);
+            check(DeathNet.act(a, new DeathNet.Act(DeathNet.DOG, id0)) && eternia.economy.Money.balance(a) == 7 && Dogs.away(a, body) == Dogs.PAID / 20, "paid, and left with " + eternia.economy.Money.balance(a) + ", away " + Dogs.away(a, body));
+            check(!SoulRun.start(a, body) && !Dogs.send(a, body, false), "a run or a second dog at the same time"); step(a, 100); check(Fallen.waiting(a), "back too early");
+            a.getInventory().clearContent(); Dogs.hurry(a); step(a, 140); check(packed(a) && !Fallen.waiting(a) && !Dogs.out(a), "the dog brought " + told(a));
+            stage = "a dog for bones, over a logout"; go(a, .5); a = die(a); go(a, 4.5); a.getInventory().setItem(9, new ItemStack(Items.BONE, Dogs.BONES + 1));
+            check(Dogs.send(a, Fallen.list(a).get(0), true) && a.getInventory().countItem(Items.BONE) == 1, "bones left " + a.getInventory().countItem(Items.BONE)); a.getInventory().clearContent(); step(a, 20);
+            a = Mock.again(a); go(a, 4.5); check(Dogs.out(a), "the dog forgot, " + told(a) + Fallen.data(a)); Dogs.hurry(a); step(a, 200); check(packed(a) && !Fallen.waiting(a), "after a logout the dog brought " + told(a));
+            check(l.getEntitiesOfClass(net.minecraft.world.entity.animal.wolf.Wolf.class, new net.minecraft.world.phys.AABB(AT).inflate(24), w -> w.entityTags().contains(Fallen.MARK)).isEmpty(), "a dog stayed behind");
+            stage = "the bell"; check(!Fallen.ring(a), "a bell for nothing"); go(a, .5); a = die(a); go(a, 4.5); check(Fallen.ring(a) && packed(a), "the bell brought " + told(a));
+
+            stage = "a safe zone"; var zones = Zones.Drawn.of(l); zones.draw(l, a.position(), Zones.Zone.SAFE, 12); Fallen.calm(a); int whole = taoOf(a);
+            float well = a.getHealth(); a.damageCooldownTime = 0; a.hurtServer(l, a.damageSources().playerAttack(b), 3); check(a.getHealth() == well, "players can fight in a safe zone");
+            go(a, .5); a = die(a); go(a, 4.5); step(a, 10); check(packed(a) && !Fallen.waiting(a) && taoOf(a) == whole && Fallen.streak(a) == 0, "a death in a safe zone cost something: " + told(a));
+            zones.wipe(l, a.position());
+            stage = "a dead zone"; zones.draw(l, a.position(), Zones.Zone.DEAD, 12); go(a, .5); a = die(a); body = Fallen.list(a).get(0); go(a, 4.5); a.getInventory().setItem(9, new ItemStack(Items.BONE, 64));
+            check(!SoulRun.start(a, body) && !Dogs.send(a, body, true) && !Fallen.ring(a) && a.getInventory().countItem(Items.BONE) == 64, "a shortcut out of a dead zone"); a.getInventory().clearContent();
+            for (int i = 0; i <= Fallen.RAISE; i += 4) { b.tickCount += 4; Fallen.raise(b, a, body); } check(Fallen.waiting(a) && Fallen.standup(b) != null, "pulled out without asking");
+            check(Fallen.standup(a) == null && packed(a) && a.position().distanceTo(Fallen.at(body)) < 1, "said yes: " + told(a));
+            stage = "revived at once"; go(a, .5); kill(a, a.damageSources().genericKill()); body = Fallen.list(a).get(0); for (int i = 0; i <= Fallen.RAISE; i += 4) { b.tickCount += 4; Fallen.raise(b, a, body); }
+            a = a.connection.player; a.connection.markClientLoaded(); a.hasChangedDimension(); a.setInvulnerableTime(0);
+            check(a.isAlive() && packed(a) && !Fallen.waiting(a) && a.position().distanceTo(died) < 2 && SoulRun.shielded(a), "revived: " + told(a)); zones.wipe(l, a.position()); check(Zones.of(a) == Zones.Zone.WILD, "still " + Zones.of(a));
+
+            stage = "a dungeon that is over"; go(a, .5); a = die(a); go(a, 4.5); body = Fallen.list(a).get(0); body.putInt("zone", Zones.Zone.DEAD.ordinal()); body.putString("run", java.util.UUID.randomUUID().toString()); var door = new net.minecraft.nbt.CompoundTag(); Fallen.place(door, l, died.add(300, 0, 0)); body.put("door", door); step(a, 21);
+            check(Fallen.zone(body) == Zones.Zone.WILD && !body.contains("run") && Fallen.at(body).distanceTo(died) > 299 && Fallen.stuck(a, body) == null && Fallen.ring(a) && packed(a), "kept its body: " + told(a));
 
             stage = "a room that will not last"; var room = l.getServer().getLevel(eternia.progress.Sanctum.DIMENSION); pack(a);
             a.teleportTo(room, .5, 100, .5, Set.of(), 0, 0, true); a = die(a); body = Fallen.list(a).get(0);
-            check(body.getStringOr("dim", "").equals("minecraft:overworld"), "left in " + body.getStringOr("dim", ""));
+            check(body.getStringOr("dim", "").equals("minecraft:overworld") && Fallen.zone(body) == Zones.Zone.SAFE, "left in " + body.getStringOr("dim", "")); body.putInt("zone", 1); step(a, 25);
             stage = "a friend"; a.teleportTo(l, AT.getX() + 300, AT.getY(), AT.getZ(), Set.of(), 0, 0, true); step(a, 25);
             check(!l.getEntitiesOfClass(net.minecraft.world.entity.decoration.Mannequin.class, new net.minecraft.world.phys.AABB(AT).inflate(8)).isEmpty(), "a friend beside it can't see the body while its owner is far away");
             go(a, 4.5); Fallen.found(b, a, body); check(packed(a) && !Fallen.waiting(a), "the friend kept it");
+
+            stage = "looting"; go(a, .5); go(b, -1.5); var relic = new ItemStack(Items.GOLDEN_SWORD); Soulbound.bind(relic, true); a.getInventory().setItem(5, relic);
+            int before = taoOf(a); b.getInventory().clearContent(); a = die(a, a.damageSources().playerAttack(b)); body = Fallen.list(a).get(0); go(a, 4.5);
+            check(Loot.held(a, body) == 60 && !SoulRun.start(a, body) && a.gameMode.getGameModeForPlayer() == GameType.SURVIVAL, "called away at once, held " + Loot.held(a, body));
+            a.getInventory().setItem(9, new ItemStack(Items.BONE, 64)); check(!Dogs.send(a, body, true) && !Fallen.ring(a) && a.getInventory().countItem(Items.BONE) == 64, "fetched at once"); a.getInventory().clearContent();
+            check(!Loot.open(a, a, body) && Loot.open(b, a, body), "the killer can't open it");
+            var chest = b.containerMenu; int things = 0; for (int i = 0; i < 54; i++) { check(!Soulbound.is(chest.getSlot(i).getItem()), "a soulbound thing is on offer"); if (chest.getSlot(i).hasItem()) things++; }
+            check(things == 4 && !chest.getSlot(50).mayPlace(relic), things + " things on offer");
+            chest.quickMoveStack(b, 0); check(b.getInventory().countItem(Items.DIAMOND_SWORD) == 1 && Fallen.items(a, body).size() == 4, "the sword is in two places or none: " + Fallen.list(a));
+            go(a, .5); step(a, 5);   // the owner walks up while the killer still looks
+            check(b.containerMenu != chest && a.getInventory().countItem(Items.DIAMOND_SWORD) == 0 && a.getInventory().getItem(5).is(Items.GOLDEN_SWORD) && a.getInventory().countItem(Items.BREAD) == 33 && !Fallen.waiting(a) && taoOf(a) == before, "the rest: " + told(a));
+            check(!chest.stillValid(b), "the screen still works after the owner took the body");
+            stage = "looting it all"; b.getInventory().clearContent(); a.getInventory().clearContent(); pack(a); a = die(a, a.damageSources().playerAttack(b)); body = Fallen.list(a).get(0); go(a, 4.5);
+            Loot.open(b, a, body); chest = b.containerMenu; for (int i = 0; i < 54; i++) chest.quickMoveStack(b, i); b.closeContainer();
+            check(!Fallen.waiting(a) && a.getInventory().isEmpty() && taoOf(a) == before && b.getInventory().countItem(Items.BREAD) == 33 && b.getInventory().countItem(Items.SHIELD) == 1, "looting everything left " + told(a));
+            stage = "only soulbound things left"; b.getInventory().clearContent(); go(a, .5); pack(a); a.getInventory().setItem(5, relic.copy()); a = die(a, a.damageSources().playerAttack(b)); body = Fallen.list(a).get(0); go(a, 4.5);
+            Loot.open(b, a, body); chest = b.containerMenu; for (int i = 0; i < 54; i++) chest.quickMoveStack(b, i); b.closeContainer();
+            check(Fallen.items(a, body).size() == 1 && Loot.held(a, body) == 0, "still held after it was looted"); go(a, .5); step(a, 5); check(a.getInventory().getItem(5).is(Items.GOLDEN_SWORD) && !Fallen.waiting(a), "the soulbound sword is gone");
+            stage = "running away"; b.getInventory().clearContent(); a.getInventory().clearContent(); pack(a); a.getInventory().setItem(5, relic.copy()); a = die(a, a.damageSources().playerAttack(b)); go(a, 4.5); a = Mock.again(a);
+            var dropped = l.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(AT).inflate(8));
+            check(dropped.size() == 4 && Fallen.waiting(a) && Fallen.items(a, Fallen.list(a).get(0)).size() == 1, "leaving the game saved the loot: " + dropped + Fallen.list(a)); dropped.forEach(Entity::discard);
+            go(a, .5); step(a, 5); check(a.getInventory().countItem(Items.GOLDEN_SWORD) == 1 && a.getInventory().countItem(Items.BREAD) == 0, "after leaving: " + told(a)); go(b, -3.5); a.getInventory().clearContent(); pack(a);
 
             stage = "a run"; Fallen.calm(a); go(a, .5); a = die(a); body = Fallen.list(a).get(0); int id = Fallen.id(body);
             go(a, 4.5); Vec3 from = a.position();
@@ -160,7 +208,7 @@ public final class DeathTest {
 
             stage = "a world that keeps things"; l.getGameRules().set(GameRules.KEEP_INVENTORY, true, l.getServer());
             a = die(a); check(!Fallen.waiting(a) && packed(a), "keepInventory lost something");
-            return "bodies OK (walk, coin, friend, void, full bags, relog, keepInventory; " + times + ")";
+            return "bodies OK (walk, dogs, bell, friend, zones, looting, void, full bags, relog, keepInventory; " + times + ")";
         } catch (RuntimeException e) {
             com.mojang.logging.LogUtils.getLogger().error("bodies test", e);
             return "bodies FAILED: " + stage + ": " + e.getMessage();

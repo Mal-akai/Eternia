@@ -26,6 +26,8 @@ public final class DeathClient {
     private DeathClient() {}
     static final KeyMapping KEY = new KeyMapping("key.eternia.body", InputConstants.KEY_O, eternia.codex.Keys.CATEGORY);
     private static DeathNet.Hud run = DeathNet.Hud.OFF;
+    /** The zone the player is in, see {@link Zones.Zone}. */
+    static int zone = 1;
     private static long started;
     private static Vec3 drift = Vec3.ZERO;
     private static int lights; private static long lit;
@@ -48,8 +50,17 @@ public final class DeathClient {
         game.addListener((ScreenEvent.Render.Post e) -> {
             if (!(e.getScreen() instanceof DeathScreen s)) return;
             var font = Minecraft.getInstance().font;
-            e.getGuiGraphics().centeredText(font, Emphasis.CHAT.of("**Your stuff is safe!** It waits in your body. {+You can get it back.}"), s.width / 2, s.height / 4 + 122, 0xffffffff);
+            e.getGuiGraphics().centeredText(font, Emphasis.CHAT.of(zone == 0 ? "{+Safe zone! You lost nothing.}" : zone == 2 ? "{-Dead zone!} **Wait here:** {+a friend can revive you.}" : byPlayer(s) ? "**They can loot your body!** {+Soulbound things stay yours.}" : "**Your stuff is safe!** It waits in your body. {+You can get it back.}"), s.width / 2, s.height / 4 + 122, 0xffffffff);
         });
+    }
+
+    /** Whether the line on the death screen names another player as the one who did it. */
+    private static boolean byPlayer(DeathScreen s) {
+        var mc = Minecraft.getInstance();
+        if (mc.getConnection() == null || mc.player == null || s.causeOfDeath == null || !(s.causeOfDeath.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t)) return false;
+        for (int i = 1; i < t.getArgs().length; i++) if (t.getArgs()[i] instanceof net.minecraft.network.chat.Component c)
+            for (var o : mc.getConnection().getOnlinePlayers()) if (!o.getProfile().id().equals(mc.player.getUUID()) && c.getString().equals(o.getProfile().name())) return true;
+        return false;
     }
 
     /** For the launch script: phase and lights of the run, blocks to the Reaper and to the body, and a press on a button of the open screen. */

@@ -109,13 +109,35 @@ def soul_light():
     for x, y in ((2, 4), (13, 6), (12, 2)): im.putpixel((x, y), (*tones[3], 255))
     return im
 
+def bell():
+    """A small golden bell in a bent wooden boomerang, 16x16."""
+    im = Image.new("RGBA", (16, 16)); px = im.putpixel
+    wood, gold = [(58, 34, 20), (112, 68, 36), (160, 104, 56), (204, 150, 88)], [(92, 54, 14), (176, 112, 26), (232, 176, 52), (255, 226, 124), (255, 250, 214)]
+    for i in range(7):                                                    # two arms, meeting at the top
+        for s in (-1, 1):
+            x, y = 7.5 + s * (i + .5), 1 + i * .75
+            for k in range(3): px((int(x), int(y) + k), (*wood[(3, 2, 1)[k]], 255))
+            px((int(x), int(y) + 3), (*wood[0], 255))
+    for s in (0, 15): px((s if s else 0, 6), (*wood[0], 255))
+    rows = {5: 1, 6: 2, 7: 3, 8: 3, 9: 3, 10: 4, 11: 4, 12: 5}
+    for y, w in rows.items():
+        for x in range(8 - w, 8 + w):
+            t = (x - (8 - w)) / (2 * w - 1)
+            px((x, y), (*gold[0 if x in (8 - w, 7 + w) or y == 12 and t > .8 else 4 if .2 < t < .32 and y < 10 else 3 if t < .42 else 2 if t < .7 else 1], 255))
+    for x in range(3, 13): px((x, 13), (*gold[1 if x % 3 else 0], 255))
+    for x, y in ((7, 14), (8, 14), (7, 15), (8, 15)): px((x, y), (*gold[1 if x == 8 else 2], 255))
+    return im
+
 def main():
     entity("reaper", reaper(), reaper_moves())
-    p = A / "textures/item/death"; p.mkdir(parents=True, exist_ok=True); soul_light().save(p / "soul_light.png")
+    p = A / "textures/item/death"; p.mkdir(parents=True, exist_ok=True); soul_light().save(p / "soul_light.png"); bell().save(p / "boomerang_bell.png")
     write(A / "items/soul_light.json", {"model": {"type": "minecraft:model", "model": "eternia:item/soul_light"}})
     write(A / "models/item/soul_light.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "eternia:item/death/soul_light"}})
+    write(A / "items/boomerang_bell.json", {"model": {"type": "minecraft:model", "model": "eternia:item/boomerang_bell"}})
+    write(A / "models/item/boomerang_bell.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "eternia:item/death/boomerang_bell"}})
+    write(A.parents[1] / "data/eternia/recipe/boomerang_bell.json", {"type": "minecraft:crafting_shaped", "pattern": ["GPG", "GBG", " S "], "key": {"G": "minecraft:gold_ingot", "P": "minecraft:ender_pearl", "B": "minecraft:bone", "S": "minecraft:stick"}, "result": {"id": "eternia:boomerang_bell", "count": 1}})
     p = A / "lang/en_us.json"; j = json.loads(p.read_text())
-    j.update({"entity.eternia.reaper": "The Reaper", "key.eternia.body": "Get My Body Back"})
+    j.update({"entity.eternia.reaper": "The Reaper", "key.eternia.body": "Get My Body Back", "item.eternia.boomerang_bell": "Boomerang Bell"})
     p.write_text(json.dumps(j, indent=2, ensure_ascii=False) + "\n")
 
 if __name__ == "__main__": main()

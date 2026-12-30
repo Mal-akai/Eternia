@@ -57,7 +57,7 @@ public final class GuideTest {
         var parts = eternia.science.Tech.ALL.get("m1");
         check(bad, "Machine Parts are not 3 minutes for 4 iron and 4 copper", parts.minutes() == 3 && parts.samples().equals(java.util.Map.of("minecraft:iron_ingot", 4, "minecraft:copper_ingot", 4)));
         check(bad, "there are not 48 things to study", eternia.science.Tech.ALL.size() == 48);
-        check(bad, "a body does not come home after 3 tries, or for 1 God Coin", eternia.death.Fallen.TRIES == 3 && eternia.death.Fallen.FEE == 1);
+        check(bad, "a body does not come home after 3 tries", eternia.death.Fallen.TRIES == 3);
         check(bad, "Labyrinth is not 10 floors", DungeonRarity.LEGENDARY.floors() == 10);
     }
 

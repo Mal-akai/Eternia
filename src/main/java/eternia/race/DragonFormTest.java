@@ -39,6 +39,7 @@ public final class DragonFormTest {
                 PlayerPoints.journal(x).putString("package", "");   // a random birth ability can soften or dodge a blow
             }
             Birth.set(o, "human");
+            PlayerPoints.journal(o).putString("word", "CREATE");   // a Word without an element: a water Word is immune to an ice dragon, and Words are random
             // Earned last: after True Flight, and forty ranks or a free soul.
             PlaytestRace.become(p, "dragon");
             var j = PlayerPoints.journal(p);
