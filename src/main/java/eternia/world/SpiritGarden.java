@@ -48,7 +48,7 @@ public final class SpiritGarden {
     private static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks("eternia");
     private static final DeferredRegister.Items ITEMS=DeferredRegister.createItems("eternia");
     private static final DeferredRegister<CreativeModeTab> TABS=DeferredRegister.create(Registries.CREATIVE_MODE_TAB,"eternia");
-    private static final EnumMap<Kind,DeferredBlock<Block>> PLANTS=new EnumMap<>(Kind.class);
+    private static final EnumMap<Kind,DeferredBlock<GardenPlant>> PLANTS=new EnumMap<>(Kind.class);
     private static final DeferredItem<SunDrop> BERRY=ITEMS.registerItem("golden_sun_drop",SunDrop::new,
         ()->new Item.Properties().food(new FoodProperties(2,.5f,true)).rarity(Rarity.RARE));
     public static void register(IEventBus bus){

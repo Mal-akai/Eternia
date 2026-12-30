@@ -550,7 +550,7 @@ public final class Capital {
         if(lot==CityPlan.Lot.GRIBBLE||lot==CityPlan.Lot.MARKET){var merchant=EntityTypes.WANDERING_TRADER.create(l,EntitySpawnReason.COMMAND);if(merchant==null)return;merchant.setDespawnDelay(0);trader=merchant;}
         else trader=EntityTypes.VILLAGER.create(l,EntitySpawnReason.COMMAND);
         if(trader==null)return;
-        trader.addTag(tag);trader.addTag(RESIDENT);trader.setNoAi(!CityPlan.house(lot));trader.setPersistenceRequired();trader.setInvulnerable(true);
+        trader.addTag(tag);trader.addTag(RESIDENT);trader.setNoAi(!CityPlan.house(lot));trader.setPersistenceRequired();
         trader.getPersistentData().putInt("capital_home_x",x);trader.getPersistentData().putInt("capital_home_z",z);
         trader.snapTo(x+.5,y+1,z+.5,180,0);
         if(lot==CityPlan.Lot.GRIBBLE)eternia.vesper.Vesper.capitalShop(trader);

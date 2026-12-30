@@ -417,9 +417,6 @@
   "item.eternia.minikin_one": "The Tiny One",
   "item.eternia.vesper_draught": "Gribble's Mystery Potion",
   "item.eternia.copper_currency_coin": "Copper Coin",
-  "item.eternia.silver_currency_coin": "Silver Coin",
-  "item.eternia.gold_currency_coin": "Gold Coin",
-  "item.eternia.platinum_currency_coin": "Platinum Coin",
   "itemGroup.eternia.architecture": "Eternia Building & Furniture",
   "block.eternia.veyr_limestone": "Veyr Limestone",
   "block.eternia.veyr_ashlar": "Limestone Ashlar",
@@ -473,5 +470,8 @@
   "block.eternia.cedar_wall_shelf": "Cedar Display Shelf",
   "block.eternia.stacked_books": "Stacked Books",
   "block.eternia.woven_rug": "Aegean Woven Rug",
-  "block.eternia.bronze_pendant": "Bronze Pendant Light"
+  "block.eternia.bronze_pendant": "Bronze Pendant Light",
+  "item.eternia.silver_currency_coin": "Silver Coin",
+  "item.eternia.gold_currency_coin": "Gold Coin",
+  "item.eternia.platinum_currency_coin": "Platinum Coin"
 }
