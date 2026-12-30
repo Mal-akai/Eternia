@@ -2121,3 +2121,9 @@ Author: Aristotle. Requested by GOD/Noxys.
 - New city lots: guild mews with decorative station raven and two dogs, inn, bakery and infirmary; more outdoor workers, household beds, and a shaded exercise courtyard. Existing ready worlds are untouched.
 - Files: CityPlan, Capital, Raven, CAPITAL.md. Existing quest/retrieval logic and version section are unchanged.
 - Verification: standalone CityPlan test passed; added live placement smoke checks. Full compile, server launch, generation and client playtest pending CI/review.
+# Original native path glyphs — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- 48 original pixel glyphs: eight native-law paths plus their 40 skills. Separate atlas keeps all legacy tiles and ability IDs unchanged. Files: AbilityIcons.java, tools/generate_law_icons.py, law_atlas.png and docs/art/law_icons_preview.png.
+- Generator verifies dimensions and 48 unique cells; preview inspected. Client render and CI pending.
