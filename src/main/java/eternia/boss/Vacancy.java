@@ -82,6 +82,7 @@ public final class Vacancy extends Mob implements Animated {
     @Override public String modelName() { return "boss/vacancy"; }
     @Override public String texturePath() { return "textures/entity/boss/vacancy.png"; }
     @Override public String glowPath() { return "textures/entity/boss/vacancy_glow.png"; }
-    @Override public float modelScale() { return worn() ? .85f : 1; }
+    /** Big enough to go round whoever is inside, a dragon too, so everyone sees that they are safe. */
+    @Override public float modelScale() { if (!worn()) return 1; Entity who = wearer(); return .85f + (who == null ? 0 : Math.max(0, who.getBbWidth() - .6f) * .8f); }
     @Override public void animate(Animator.Layer body, float ticks) { body.play(home() == Home.NONE ? "cottage" : home().id, ticks); }
 }

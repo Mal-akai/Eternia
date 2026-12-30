@@ -72,7 +72,7 @@ public final class Rentfree extends Monster implements Animated {
         walls = new ServerBossEvent(UUID.randomUUID(), Component.empty(), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
     private final List<Drop> drops = new ArrayList<>();
     private final List<Wave> waves = new ArrayList<>();
-    private final Set<UUID> run = new HashSet<>();
+    private final Set<UUID> run = new HashSet<>(), fighters = new HashSet<>();
     private Vec3 heading = Vec3.ZERO, goal, den;
     private Vacancy wanted;
     private float solid = (float) WALLS;
@@ -149,16 +149,17 @@ public final class Rentfree extends Monster implements Animated {
     void provoke(LivingEntity by) {
         if (by == this || !Home.fair(by)) return;
         if (angry <= 0 && getTarget() == null && level() instanceof ServerLevel w) {
-            int n = 0; for (ServerPlayer p : w.players()) if (Home.fair(p) && p.distanceToSqr(this) < 32 * 32) n++;
-            gather(n);
             for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < SIGHT * SIGHT) {
                 p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("The House Hunter").withStyle(ChatFormatting.GOLD)));
                 p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("RENTFREE").withStyle(ChatFormatting.RED)));
             }
         }
         angry = GRUDGE; if (getTarget() == null) setTarget(by);
+        if (by instanceof ServerPlayer && fighters.add(by.getUUID()) && fighters.size() > people()) gather(fighters.size());
     }
-    /** More players, a tougher crab: 60% more for each one after the first. */
+    /** How many players it is as tough as now. */
+    private int people() { return (int) Math.round((crowd - 1) / COMPANY) + 1; }
+    /** More players, a tougher crab: 60% more for each one after the first, also when a friend joins late. How hurt it is stays the same. */
     void gather(int players) {
         double was = crowd; crowd = 1 + COMPANY * (Mth.clamp(players, 1, CROWD) - 1);
         float share = getHealth() / getMaxHealth(); getAttribute(Attributes.MAX_HEALTH).setBaseValue(HEALTH * crowd);
@@ -187,7 +188,7 @@ public final class Rentfree extends Monster implements Animated {
     private void bars() {
         boolean on = getTarget() != null || now() == Move.EVICTED; life.setVisible(on); walls.setVisible(on && home() != Home.NONE);
         life.setProgress(Mth.clamp(getHealth() / getMaxHealth(), 0, 1)); walls.setProgress(Mth.clamp(solid / strength(), 0, 1));
-        life.setName(home() != Home.NONE ? getType().getDescription() : Component.literal(now() == Move.EVICTED ? "Rentfree is homeless: hit it now!" : wanted != null ? "Rentfree is running for a new home: smash it first!" : "Rentfree, homeless"));
+        life.setName(home() != Home.NONE ? getType().getDescription() : Component.literal(now() == Move.EVICTED ? "Homeless! Hit it now!" : wanted != null ? "Smash the house it runs for!" : "Rentfree, homeless"));
         walls.setName(Component.literal("Its " + home().title.toLowerCase(java.util.Locale.ROOT) + ": break it"));
     }
     private void choose(ServerLevel w) {
@@ -203,7 +204,7 @@ public final class Rentfree extends Monster implements Animated {
     }
     /** Left alone, it mends itself and finds new homes, so a lost fight starts over. */
     void settle(ServerLevel w) {
-        angry = 0; gather(1); absolute = true; try { setHealth(getMaxHealth()); } finally { absolute = false; }
+        angry = 0; fighters.clear(); gather(1); absolute = true; try { setHealth(getMaxHealth()); } finally { absolute = false; }
         if (home() == Home.NONE) { var v = spares(w); if (v.isEmpty()) home(Home.COTTAGE); else { home(v.getFirst().home()); v.getFirst().shatter(w); } }
         solid = strength(); furnish(w);
     }
@@ -368,6 +369,11 @@ public final class Rentfree extends Monster implements Animated {
     private void halt() { setDeltaMovement(getDeltaMovement().multiply(.4, 1, .4)); }
     static double floor(ServerLevel w, Vec3 at) { return w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(at.x), Mth.floor(at.z)); }
 
+    /** A home for everyone who fought, up to as many as made it tougher. */
+    @Override protected void dropCustomDeathLoot(ServerLevel w, DamageSource source, boolean byPlayer) {
+        super.dropCustomDeathLoot(w, source, byPlayer);
+        for (int i = 1; i < Math.min(people(), CROWD); i++) spawnAtLocation(w, Bosses.MOBILE_HOME.get());
+    }
     @Override protected void tickDeath() {
         deathTime++;
         if (!(level() instanceof ServerLevel w)) return;

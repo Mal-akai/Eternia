@@ -15,7 +15,7 @@ A giant hermit crab that wears buildings. **What no other beast does: it changes
 | Health | 200, and 80 for each home it wears |
 | An empty home | 32 |
 | Attack | 6 |
-| Every player after the first, up to 4 | 60% more health and walls |
+| Every player who hits it after the first, up to 4 | 60% more health and walls, also when they join late. It stays as hurt as it was |
 
 | Move | What it does |
 | --- | --- |
@@ -31,7 +31,7 @@ While it uses a house's own attack it stands still, so that is a good time to hi
 
 **Where:** beaches, on the surface, from the second day of a world. Once a minute, each player has a 1 in 4 chance that one digs itself out on a beach 20 to 52 blocks away. After that the same player waits a day for the next one. A message gives the direction. It is calm until someone hits it or one of its homes, and it goes home (and heals) 10 seconds after everyone has left. Unbeaten, it leaves after three days. It never breaks blocks.
 
-**Loot:** the **Mobile Home** (hide in a house for 3 seconds: 80% less damage, hardly any walking, every 45 seconds, never used up), 10 to 16 iron, 6 to 10 gold, 2 to 4 diamonds, 1 or 2 nautilus shells.
+**Loot:** the **Mobile Home** (hide in a house for 3 seconds: 80% less damage, hardly any walking, every 45 seconds, never used up), 10 to 16 iron, 6 to 10 gold, 2 to 4 diamonds, 1 or 2 nautilus shells. A group gets **one Mobile Home per player who fought**, up to 4 (Claude's choice); the rest does not grow.
 
 *Provisional:* its name, every number, the homes, the place and the loot.
 

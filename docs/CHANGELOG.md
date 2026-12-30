@@ -5,6 +5,16 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Bosses and dragons with friends: fixes — 30 Dec 2026
+
+Author: Claude. Found by playing with two real players on one server. GOD left the choices to Claude.
+
+- **Rentfree gives a Mobile Home to everyone who fought,** up to 4. Before, a group got only one.
+- **Fixed: a friend who joined the fight late did not make Rentfree tougher.** Now it counts who hits it, and players who only watch don't count.
+- **Fixed: boss health bars covered the Tao, Mana and Stamina panel.** They sit side by side now.
+- **Fixed: a dragon's name was hidden inside its head.** Now it floats above, so you can see who it is.
+- **Fixed: a Mobile Home vanished inside a dragon.** The house now grows to fit its owner.
+
 # The first boss: Rentfree, the House Hunter — 30 Dec 2026
 
 Author: Claude. Name, look and numbers are first drafts. Everything about it: [BOSSES.md](BOSSES.md).
