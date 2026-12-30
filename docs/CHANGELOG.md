@@ -13,6 +13,13 @@ Author: Claude. Asked for by GOD/Noxys. Numbers are first drafts. Everything abo
 - **At level 100,** an ability that can't evolve gains a special passive, such as "Falling never hurts you". Before, level 100 gave those abilities nothing.
 - See yours under **Codex > Skills > Always on**. The ability cards show them before you choose. Existing characters get theirs at once.
 
+# Soul Run: the distance gauge goes away — 30 Dec 2026
+
+Author: Claude. Reported by GOD.
+
+- **Fixed: the distance gauge stayed on the screen after the Reaper caught you.** It now goes away however the run ends.
+- **Fixed with it:** while the gauge was stuck, the **number keys and the mouse wheel** could not change your hotbar slot.
+
 # Danger zones tried in the real places: fixes — 30 Dec 2026
 
 Author: Claude. Found by dying in a real Epic dungeon, at a wild dragon's den and in the Xenari world.

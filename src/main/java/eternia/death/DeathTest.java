@@ -66,7 +66,7 @@ public final class DeathTest {
             p.tickCount++;
             SoulRun.tick(p);
             if (SoulRun.choosing(p)) return (i - SoulRun.READY) / 20.0;
-            if (!SoulRun.busy(p)) return -1;
+            if (!SoulRun.busy(p)) { check(SoulRun.shown == 0, "the gauge stays on the screen after the Reaper won"); return -1; }
             if (i < SoulRun.READY) continue;
             Vec3 off = SoulRun.next(p, lights).subtract(p.getEyePosition());
             Vec3 at = p.position().add(off.normalize().scale(Math.min(off.length(), speed / 20)));
@@ -185,14 +185,14 @@ public final class DeathTest {
             go(a, 4.5); Vec3 from = a.position();
             check(DeathNet.act(a, new DeathNet.Act(DeathNet.RUN, id)) && a.isSpectator(), "no ghost");
             double t = fly(a, SoulRun.GLIDE, true); check(t > 0, "caught at a walk with every light"); times += String.format("every light %.0fs", t);
-            check(SoulRun.finish(a, true) && !a.isSpectator() && a.position().distanceTo(died) < 1 && packed(a) && !Fallen.waiting(a), "did not stand up at the body but at " + a.position());
+            check(SoulRun.finish(a, true) && SoulRun.shown == 0 && !a.isSpectator() && a.position().distanceTo(died) < 1 && packed(a) && !Fallen.waiting(a), "did not stand up at the body but at " + a.position());
             float health = a.getHealth(); a.damageCooldownTime = 0; a.hurtServer(l, a.damageSources().generic(), 4); check(a.getHealth() == health && SoulRun.shielded(a), "not safe after standing up");
 
             stage = "a run home"; a = die(a); go(a, 4.5); SoulRun.start(a, Fallen.list(a).get(0));
             check(fly(a, SoulRun.DASH, false) < 0 && Fallen.waiting(a), "sprinting straight past the lights is enough");
             check(SoulRun.start(a, Fallen.list(a).get(0)), "no second try");
             t = fly(a, SoulRun.GLIDE, true); check(t > 0, "caught at a walk, second death");
-            check(SoulRun.finish(a, false) && a.gameMode.getGameModeForPlayer() == GameType.SURVIVAL && a.position().distanceTo(from) < .5 && packed(a), "home was " + a.position());
+            check(SoulRun.finish(a, false) && SoulRun.shown == 0 && a.gameMode.getGameModeForPlayer() == GameType.SURVIVAL && a.position().distanceTo(from) < .5 && packed(a), "home was " + a.position());
 
             stage = "the worst Reaper"; for (int i = 0; i < 5; i++) { a = die(a); go(a, 4.5); step(a, 5); }
             go(a, .5);
