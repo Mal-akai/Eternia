@@ -5,6 +5,17 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# V0.13.0: the Guild and its ravens — 30 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys: "a raven pet from the guild or something that delivers quests sends the proof of completion and then comes back with the reward". Names and numbers are Claude's drafts. All rules: [HUNTING_AND_BOUNTIES.md](HUNTING_AND_BOUNTIES.md).
+
+- **Your first finished quest earns you a raven.** It sits on your shoulder, brings new quests, flies off with the proof and comes back a minute later with your reward. The **Raven Whistle** opens your quests anywhere.
+- **66 more quests, 93 in all.** New kinds: explore, fish, mine, trade, raise animals, beat dungeons.
+- **4 tales** told letter by letter, from a missing wagon to the storm on the peaks.
+- **Guild ranks F to S:** satchels, more coins and a faster raven.
+- The **Adventurer's Guild in Veyr** has the same board, and its Registrar tells you about the raven.
+- **New quest page** with a letter for every quest. The beginner guide has a raven step.
+
 # V0.12.0, and new version numbers — 30 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys. Rules: [VERSIONS.md](VERSIONS.md).
