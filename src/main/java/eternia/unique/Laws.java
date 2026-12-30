@@ -55,6 +55,8 @@ final class Laws {
         bus.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) welcome(p); });
         bus.addListener((ServerTickEvent.Post e) -> tick());
         bus.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) tick(p); });
+        // The game kicks whoever floats for four seconds. It waits while they weigh nothing, but goes on counting, and kicked them the moment their weight came back.
+        bus.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p && p.connection != null && p.getGravity() < .079) p.connection.resetFlyingTicks(); });
         bus.addListener(EventPriority.HIGH, (LivingIncomingDamageEvent e) -> {
             if (!(e.getEntity().level() instanceof ServerLevel) || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
             No.incoming(e);
@@ -146,7 +148,7 @@ final class Laws {
     /** The player, every player near them and their own animals. */
     static List<LivingEntity> company(ServerPlayer p, double r) { return around(p.level(), p.position(), r).stream().filter(e -> e == p || e instanceof ServerPlayer || p.isAlliedTo(e) || pet(p, e)).toList(); }
     static List<LivingEntity> around(ServerLevel l, Vec3 at, double r) {
-        return l.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r + 1), e -> e.isAlive() && !(e instanceof ArmorStand) && !Doubles.is(e) && e.position().distanceToSqr(at) <= r * r
+        return l.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r + 1), e -> e.isAlive() && !(e instanceof ArmorStand) && !eternia.death.Fallen.figure(e) && !Doubles.is(e) && e.position().distanceToSqr(at) <= r * r
             && !(e instanceof ServerPlayer o && (o.isSpectator() || o.isCreative())));
     }
     /** Shots in the air here. A hook on a fishing line is not one. */

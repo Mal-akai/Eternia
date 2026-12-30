@@ -54,6 +54,13 @@ public final class Duel {
         boolean started() { return age >= COUNT; }
     }
     static final Map<UUID, Fight> FIGHTS = new HashMap<>();
+    /** Ticks in which two who just fought cannot hurt each other: whoever is still swinging must not really kill the loser. */
+    static final int TRUCE = 200;
+    static final Map<java.util.Set<UUID>, Integer> TRUCES = new HashMap<>();
+    private static boolean truce(net.minecraft.world.entity.Entity a, net.minecraft.world.entity.Entity b) {
+        if (TRUCES.isEmpty() || a == b || !(a instanceof ServerPlayer p) || !(b instanceof ServerPlayer)) return false;
+        return TRUCES.getOrDefault(java.util.Set.of(a.getUUID(), b.getUUID()), 0) > p.level().getServer().getTickCount();
+    }
 
     static void register() {
         IEventBus bus = NeoForge.EVENT_BUS;
@@ -113,6 +120,7 @@ public final class Duel {
 
     static void begin(ServerPlayer a, ServerPlayer b) {
         OFFERS.removeIf(o -> o.from.equals(a.getUUID()) || o.to.equals(a.getUUID()) || o.from.equals(b.getUUID()) || o.to.equals(b.getUUID()));
+        TRUCES.remove(java.util.Set.of(a.getUUID(), b.getUUID()));
         var f = new Fight(a, b);
         FIGHTS.put(a.getUUID(), f); FIGHTS.put(b.getUUID(), f);
         for (var p : List.of(a, b)) p.sendSystemMessage(Component.empty().append(bold("Duel!")).append(" First to run out of health loses. Stay within " + (int) ARENA + " blocks. ").append(bold("/duel giveup")).append(" ends it."));
@@ -140,7 +148,7 @@ public final class Duel {
         var f = FIGHTS.get(e.getEntity().getUUID());
         if (f == null || by == e.getEntity()) {
             // A duellist cannot hurt other players either.
-            if (f == null && e.getEntity() instanceof Player && by instanceof Player a && fighting(a)) e.setCanceled(true);
+            if (f == null && e.getEntity() instanceof Player && by instanceof Player a && (fighting(a) || truce(a, e.getEntity()))) e.setCanceled(true);
             return;
         }
         if (by instanceof Player a && FIGHTS.get(a.getUUID()) != f || by != null && !f.started()) e.setCanceled(true);
@@ -158,6 +166,8 @@ public final class Duel {
     private static void finish(Fight f, ServerPlayer winner, String how) {
         FIGHTS.remove(f.a.getUUID()); FIGHTS.remove(f.b.getUUID());
         restore(f.a, f.healthA); restore(f.b, f.healthB);
+        int now = f.a.level().getServer().getTickCount();
+        TRUCES.values().removeIf(until -> until <= now); TRUCES.put(java.util.Set.of(f.a.getUUID(), f.b.getUUID()), now + TRUCE);
         MutableComponent news;
         if (winner == null) news = Component.empty().append("The duel between ").append(bold(f.a.getScoreboardName())).append(" and ").append(bold(f.b.getScoreboardName())).append(" is a ").append(bold("draw")).append(".");
         else {
@@ -168,6 +178,7 @@ public final class Duel {
             Guard.sound(winner, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, .6f, 1);
         }
         for (var p : f.a.level().getServer().getPlayerList().getPlayers()) if (p == f.a || p == f.b || p.level() == f.a.level() && p.distanceTo(f.a) < 64) p.sendSystemMessage(news);
+        for (var p : List.of(f.a, f.b)) p.sendSystemMessage(Component.empty().append(bold("Truce:")).append(" you two can't hurt each other for ").append(bold(TRUCE / 20 + " seconds")).append("."));
     }
 
     private static void restore(ServerPlayer p, float health) {

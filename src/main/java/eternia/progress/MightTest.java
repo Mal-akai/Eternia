@@ -89,6 +89,39 @@ public final class MightTest {
         return t.getMaxHealth() - t.getHealth();
     }
 
+    /** Two equals with every point: whichever always-on buffs one of them has, on attack or on defence, they may not decide the fight. */
+    private static void fair(ServerPlayer p, ServerPlayer other, String song, StringBuilder log) {
+        String foe = "path_echo_transcendent", mine = Packages.byId(song).word(), theirs = Packages.byId(foe).word();
+        var was = java.util.Map.copyOf(Buffs.WORDS); boolean quiet = Buffs.quiet;
+        var none = new Buffs.Set(Buffs.Kind.MINE, Buffs.Kind.BREATH, Passive.CLEAN);   // nothing for a fight
+        try {
+            Buffs.quiet = false;
+            double even = 0, longest = 0, shortest = 9; Buffs.Set tough = none, strong = none;
+            var sets = new ArrayList<Buffs.Set>(new java.util.LinkedHashSet<>(was.values())); sets.add(0, none);
+            for (var set : sets) for (boolean attack : new boolean[]{true, false}) {
+                Buffs.WORDS.put(mine, attack ? set : none); Buffs.WORDS.put(theirs, attack ? none : set);
+                stage(p, STAGES.get(1), song); stage(other, STAGES.get(1), foe);
+                p.getAttribute(eternia.power.Stats.CRIT_CHANCE).setBaseValue(-1000); other.getAttribute(eternia.power.Stats.DODGE).setBaseValue(-1000);
+                java.util.function.ToDoubleFunction<Buffs.Kind> has = k -> Buffs.part(p, k);
+                double each = 1 + .5 * has.applyAsDouble(Buffs.Kind.CRIT);   // chances count as what they come to on average
+                each *= 1 - Buffs.part(other, Buffs.Kind.DODGE);
+                if (Buffs.passive(Packages.owned(other), 100) == Passive.ROOTED && !other.onGround()) each *= .95;   // this test hangs in the air
+                double hit = each;
+                var moves = moves(p, other, song, 100).stream().map(m -> new Move(m.damage * hit, (int) Math.round(m.cost * (1 - has.applyAsDouble(Buffs.Kind.THRIFT))), m.rest * (1 - has.applyAsDouble(Buffs.Kind.READY)))).toList();
+                double blow = strike(p, other, 5) * hit * (1 + has.applyAsDouble(Buffs.Kind.SWING));
+                // Ten times the health: a duel is counted in whole seconds, and this shows small differences.
+                double lasts = seconds(p, moves, other.getMaxHealth() * 10.0, blow);
+                if (even == 0) even = lasts;
+                double part = lasts / even;
+                if (part > longest) { longest = part; tough = set; }
+                if (part < shortest) { shortest = part; strong = set; }
+                if (part > 1.3 || part < .8) log.append(String.format(Locale.ROOT, " | %s %s %.2f", set, attack ? "attacks" : "defends", part));
+            }
+            log.append(String.format(Locale.ROOT, " | buffs in a duel: at most %.2f times as long (%s), at least %.2f (%s)", longest, tough, shortest, strong));
+            check(longest <= 1.4 && shortest >= .7, "a buff decides duels: " + longest + " " + tough + ", " + shortest + " " + strong);
+        } finally { Buffs.WORDS.clear(); Buffs.WORDS.putAll(was); Buffs.quiet = quiet; stage(p, STAGES.get(1), song); stage(other, STAGES.get(1), song); }
+    }
+
     public static String test(ServerLevel l) {
         WRONG.clear();
         var log = new StringBuilder();
@@ -118,6 +151,7 @@ public final class MightTest {
             double bully = moves(p, other, song, 100).get(0).damage;
             log.append(String.format(Locale.ROOT, " | all points against new: %.1f of 20", bully));
             check(bully < 20, "a new player dies to one skill: " + bully);
+            fair(p, other, song, log);
             other.snapTo(at.x, at.y + 40, at.z, 0, 0);
 
             // Dragons: one more age comes within reach at each stage of growth. Torso hits only, the toughest place that counts.

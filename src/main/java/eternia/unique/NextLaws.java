@@ -34,7 +34,7 @@ final class NextLaws {
         FLEET="path_hasten_mythic", SWARM="path_gather_mythic";
     static final String WORLD="path_push_transcendent", SINGULARITY="path_pull_transcendent",
         SOVEREIGN="path_lift_transcendent", SEPARATION="path_sever_transcendent", MOTION="path_hasten_transcendent";
-    private static final Identifier ANCHOR=Identifier.fromNamespaceAndPath("eternia","unseen_rampart");
+    private static final Identifier ANCHOR=Identifier.fromNamespaceAndPath("eternia","unseen_rampart"),WEIGHTLESS=Identifier.fromNamespaceAndPath("eternia","sky_reaver");
     private static final Map<UUID,Personal> PERSONAL=new LinkedHashMap<>();
     private static final Map<UUID,Field> FIELDS=new LinkedHashMap<>();
     private static final class Personal {
@@ -124,6 +124,8 @@ final class NextLaws {
         if(n==3)move(p,new Vec3(0,.05,0));
         if(n==4){x.airborne=true;move(p,forward(p).scale(.55).add(0,-1.2,0));}
         if(n==5)move(p,new Vec3(0,.45,0));
+        var g=p.getAttribute(Attributes.GRAVITY);
+        if(g!=null&&(n==3||n==5))g.addOrUpdateTransientModifier(new AttributeModifier(WEIGHTLESS,n==3?-1:-.9,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         return say(p,switch(n){case 1->"Sky Reaver: the fall cannot hurt you";case 2->"Sky step";case 3->"Held in the air";case 4->"Meteor descent";default->"Crouch to rise, release to drift";});
     }
     private static boolean fleet(ServerPlayer p,int n,double power){
@@ -156,8 +158,9 @@ final class NextLaws {
         if(x.id.equals(STAR)&&eligible(p,x.anchor)&&p.isShiftKeyDown()&&x.anchor.distanceToSqr(p)>9&&x.anchor.distanceToSqr(p)<24*24)
             launch(p,x.anchor.position().subtract(p.position()),.65,.1);
         if(x.id.equals(SKY)){
-            if(x.mode==3&&!p.onGround())move(p,flat(motion(p)).scale(.6).add(0,.06,0));
-            if(x.mode==5&&!p.onGround())move(p,flat(motion(p)).add(0,p.isShiftKeyDown()?.28:Math.max(-.15,motion(p).y),0));
+            // Almost no weight in between: a push every few ticks alone does not hold anybody up.
+            if(x.mode==3&&!p.onGround())move(p,flat(motion(p)).scale(.6));
+            if(x.mode==5&&!p.onGround())move(p,flat(motion(p)).add(0,p.isShiftKeyDown()?.16:Math.max(-.1,motion(p).y),0));
             if(x.mode==4&&x.airborne&&p.onGround()){for(var t:foes(p,6))hurt(p,t,14);x.airborne=false;Laws.ring(p.level(),p.position(),6,ParticleTypes.CLOUD);}
         }
         if(x.id.equals(FLEET)){
@@ -173,7 +176,7 @@ final class NextLaws {
         if(id.equals(SINGULARITY)&&n==2){at=at.add(forward(p).scale(6));if(safe(p.level(),at))return need(p,"The centre cannot be in a safe zone");}
         int seconds=n==5?14:10;
         var f=new Field(p,id,n,at,radius,Uniques.ticks(seconds,power));FIELDS.put(p.getUUID(),f);
-        Laws.ring(f.level,f.at,f.radius,ParticleTypes.END_ROD);Laws.tell(f.level,f.at,f.radius,"LAW • "+lawName(id,n)+" — everyone inside, including the caster");
+        Laws.ring(f.level,f.at,f.radius,ParticleTypes.END_ROD);Laws.tell(f.level,f.at,f.radius,"LAW • "+lawName(id,n)+": "+rule(id,n));
         return true;
     }
     private static String lawName(String id,int n){return switch(id){
@@ -182,6 +185,14 @@ final class NextLaws {
         case SOVEREIGN->switch(n){case 1->"Gentle Gravity";case 2->"Rising Tide";case 3->"Common Altitude";case 4->"Upward Shots";default->"Sovereign Sky";};
         case SEPARATION->switch(n){case 1->"No Crossing";case 2->"Cut the Arrow";case 3->"No Pursuit";case 4->"No Recovery";default->"Final Separation";};
         default->switch(n){case 1->"One Beat";case 2->"Recovery Beat";case 3->"Strike on the Beat";case 4->"Healing Beat";default->"Beyond Motion";};
+    };}
+    /** What it means for whoever stands in it. The others never saw the skill's description. */
+    private static String rule(String id,int n){return switch(id){
+        case WORLD->switch(n){case 1->"everyone is pushed out";case 2->"every hit throws both apart";case 3->"shots bend outward";case 4->"a big push every 2 seconds";default->"pushed out, shots bend, hits throw both";};
+        case SINGULARITY->switch(n){case 1,2->"everyone is pulled to the middle";case 3->"shots bend to the middle";case 4->"every hit pulls both together";default->"everyone and every shot is pulled in";};
+        case SOVEREIGN->switch(n){case 1->"slow falls that never hurt";case 2->"everyone floats 5 blocks up";case 3->"everyone floats 2 blocks up";case 4->"shots fly upward";default->"everyone floats, falls never hurt";};
+        case SEPARATION->switch(n){case 1->"no attack crosses the ring";case 2->"no shot crosses the ring";case 3->"monsters can't hunt across the ring";case 4->"nobody here can heal";default->"no attack crosses the ring, nobody heals";};
+        default->switch(n){case 1->"one hit a second";case 2->"after being hit, wait 1.5 seconds to attack";case 3->"attack only when the ring flashes";case 4->"heal only when the ring flashes";default->"attack and heal only when the ring flashes";};
     };}
     private static void tickField(Field f){
         long time=Uniques.now(f.level)-f.start;
@@ -270,11 +281,17 @@ final class NextLaws {
     }
     static void tick(ServerPlayer p){
         var x=PERSONAL.get(p.getUUID());if(x==null)return;
-        if(!ownerActive(x)){leavePersonal(p);return;}
+        if(!ownerActive(x)){
+            leavePersonal(p);
+            // It ran out high up: down gently, not to their death.
+            if(x.id.equals(SKY)&&(x.mode==3||x.mode==5)&&p.isAlive()&&!p.onGround())p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.SLOW_FALLING,200,0,false,false,true));
+            return;
+        }
         if(Uniques.now(p.level())%5==0)tickPersonal(x);
     }
     private static void leavePersonal(ServerPlayer p){
         PERSONAL.remove(p.getUUID());var a=p.getAttribute(Attributes.KNOCKBACK_RESISTANCE);if(a!=null)a.removeModifier(ANCHOR);
+        var g=p.getAttribute(Attributes.GRAVITY);if(g!=null)g.removeModifier(WEIGHTLESS);
     }
     static void leave(ServerPlayer p){leavePersonal(p);FIELDS.remove(p.getUUID());}
     static void forgetAll(){for(var x:List.copyOf(PERSONAL.values()))leavePersonal(x.owner);FIELDS.clear();}

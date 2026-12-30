@@ -45,6 +45,8 @@ import net.minecraft.world.phys.Vec3;
 public final class Voids extends SavedData {
     /** How far it goes, blocks a tick, how long it stays whole, and how many ticks each block of its edge takes to close. */
     static final double RANGE = 5000, SPEED = 5;
+    /** As final as falling out of the world, but it says what happened. */
+    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> WAVE = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath("eternia", "neutrino"));
     static final long WHOLE = 24000, CLOSES = 240;
     /** Ticks for a point of the land's Mana to come back, as {@link Ambient} counts it. */
     private static final int POINT = 200;
@@ -200,7 +202,7 @@ public final class Voids extends SavedData {
         float harm = harm(share(l, x.blockPosition(), h), d);
         if (harm < 1) { if (p != null) p.sendSystemMessage(Emphasis.CHAT.of("{+The wave went straight through you.} There was hardly any Mana here for it to break.")); return; }
         x.damageCooldownTime = 0;
-        x.hurtServer(l, l.damageSources().fellOutOfWorld(), harm);   // armour and wards are made of molecules too
+        x.hurtServer(l, l.damageSources().source(WAVE), harm);   // armour and wards are made of molecules too
         l.sendParticles(ParticleTypes.WHITE_ASH, x.getX(), x.getY() + x.getBbHeight() / 2, x.getZ(), 60, x.getBbWidth() / 2, x.getBbHeight() / 2, x.getBbWidth() / 2, .02);
     }
 

@@ -69,7 +69,7 @@ Asked for by GOD (29 Dec 2026): flesh the parry out for fights between players. 
 - `/duel NAME`, within 24 blocks. The other player clicks **ACCEPT** within 30 seconds, then there is a 3-second count. Code: `eternia.combat.Duel`.
 - Whoever would have died loses instead and stays alive with their items. Both get back at least the health they came with, and lose harmful effects.
 - Other players cannot hurt a duellist, and a duellist cannot hurt them. Every ability and item is allowed.
-- Leaving the 48-block circle, logging off or `/duel giveup` loses. After 5 minutes it is a draw. Wins are counted.
+- Leaving the 48-block circle, logging off or `/duel giveup` loses. After 5 minutes it is a draw. Wins are counted. **For 10 seconds afterwards the two can't hurt each other**, so a last swing never really kills.
 - It needs player fights to be allowed on the server. `/kill` and the void still kill.
 
 ### For other code
