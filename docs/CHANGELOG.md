@@ -10,6 +10,12 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - Added ten Demonic hexes/blessings and one spell in each other tradition. Existing spell IDs preserved; the already playable colonoscopies remain general Magik. New recipes, recipe advancements, shared seals and advanced scroll loot. No new contract; all steps use the existing spell engine. Static checks of new entries, costs, unique recipes and operations passed; original server/client launches passed; refreshed launch exercises all thirteen cast handlers; all numbers provisional.
 
+# Dungeon room variety — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- DungeonSession: ordinary chamber layouts, trap bands, two trap effects, three-tile shared rune seals. SitePiece: crypt burial variants, labyrinth cache rotation and hazards, vault lever alcoves. Existing key locks, titles, IDs and guardian rewards retained. Static source review; original full server/client launch passed; actual traversal/redstone playtest pending. See docs/DUNGEON_ROOM_VARIETY.md.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.
