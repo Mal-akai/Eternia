@@ -5,6 +5,13 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Soul Run: the distance gauge goes away — 30 Dec 2026
+
+Author: Claude. Reported by GOD.
+
+- **Fixed: the distance gauge stayed on the screen after the Reaper caught you.** It now goes away however the run ends.
+- **Fixed with it:** while the gauge was stuck, the **number keys and the mouse wheel** could not change your hotbar slot.
+
 # Danger zones tried in the real places: fixes — 30 Dec 2026
 
 Author: Claude. Found by dying in a real Epic dungeon, at a wild dragon's den and in the Xenari world.
