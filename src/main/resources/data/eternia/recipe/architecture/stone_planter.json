@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:veyr_limestone",
+    "minecraft:dirt"
+  ],
+  "result": {
+    "id": "eternia:stone_planter",
+    "count": 2
+  }
+}

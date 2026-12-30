@@ -106,7 +106,7 @@ final class Simon {
             if (e.getEntity().damageCooldownTime > 10) return;
             e.setCanceled(true);
             turning = true;
-            try { Laws.hurt(g.by, by, Math.min(40, e.getAmount())); } finally { turning = false; }
+            try { float back = (float) Math.min(40 * eternia.progress.Might.reach(g.by), e.getAmount()); eternia.progress.Might.exact(() -> Laws.hurt(g.by, by, back)); } finally { turning = false; }
             if (by instanceof ServerPlayer o) Uniques.say(o, "Simon didn't say!");
             return;
         }

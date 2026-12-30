@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:poppy",
+    "minecraft:jungle_leaves"
+  ],
+  "result": {
+    "id": "eternia:hibiscus",
+    "count": 2
+  }
+}

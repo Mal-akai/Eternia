@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:sand",
+    "minecraft:clay_ball",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "eternia:rose_plaster",
+    "count": 4
+  }
+}

@@ -108,6 +108,10 @@ final class Borrow {
     private static void set(LivingEntity e, Holder<Attribute> what, Identifier id, double by, Operation how) {
         var a = e.getAttribute(what);
         if (a == null) return;
+        // The loan is what the strength is really worth, so the percentages of whoever carries it must not raise it again.
+        double all = 1;
+        if (how == Operation.ADD_VALUE) for (var m : a.getModifiers()) if (m.operation() == Operation.ADD_MULTIPLIED_BASE) all += m.amount();
+        if (all > 0) by /= all;
         if (Math.abs(by) < 1e-4) a.removeModifier(id); else a.addOrUpdateTransientModifier(new AttributeModifier(id, by, how));
     }
     private static Identifier owed(ServerPlayer p) { return Identifier.fromNamespaceAndPath("eternia", "lent_" + p.getUUID()); }

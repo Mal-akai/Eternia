@@ -27,6 +27,32 @@ public final class PlayerPoints {
         var d = d(p); d.putInt("naturalPP", Math.min(Cultivation.POINT_CAP, Cultivation.natural(d) + Math.max(0, amount))); dirty(p);
     }
 
+    /** Raw natural balance and raw Magika credit, even while a Monarch is absent. No training, XP, or Tao price. */
+    public record SunDropGrant(int physical,int magika,boolean dormant) {}
+    static SunDropGrant sunDrop(CompoundTag d) {
+        Cultivation.init(d);
+        int body=Cultivation.natural(d), magic=Math.clamp(d.getIntOr("workers",0),0,Cultivation.POINT_CAP);
+        int pp=Math.min(1,Cultivation.POINT_CAP-body),mp=Math.min(1,Cultivation.POINT_CAP-magic);
+        d.putInt("naturalPP",body+pp);d.putInt("workers",magic+mp);
+        return new SunDropGrant(pp,mp,!Cultivation.monarch(d));
+    }
+    public static SunDropGrant goldenSunDrop(ServerPlayer p) { var grant=sunDrop(d(p));dirty(p);return grant; }
+    public static boolean canEatSunDrop(ServerPlayer p) {
+        var data=d(p);return Energy.survival(p)&&!eternia.creation.Creation.pending(p)
+            &&(Cultivation.natural(data)<Cultivation.POINT_CAP||data.getIntOr("workers",0)<Cultivation.POINT_CAP);
+    }
+    public static String testSunDrop() {
+        for(boolean monarch:new boolean[]{false,true})for(int n:new int[]{0,49,50000,Cultivation.POINT_CAP-1,Cultivation.POINT_CAP}){
+            var d=new CompoundTag();d.putInt("cultivationVersion",1);d.putBoolean("monarch",monarch);
+            d.putInt("naturalPP",n);d.putInt("workers",n);d.putInt("tao",100);d.putLong("nextWorkout",99999);
+            var g=sunDrop(d);int expected=Math.min(1,Cultivation.POINT_CAP-n);
+            if(g.physical!=expected||g.magika!=expected||g.dormant==monarch||Cultivation.natural(d)!=n+expected
+                ||d.getIntOr("workers",0)!=n+expected||d.getIntOr("tao",0)!=100||d.getLongOr("nextWorkout",0)!=99999)
+                throw new IllegalStateException("Golden Sun Drop fixed-point rule");
+        }
+        return "Golden Sun Drops OK: exact raw points, dormant Magika, cost and cap";
+    }
+
     /** Learned tree nodes, in purchase order. */
     public static List<String> nodes(ServerPlayer p) {
         var out = new ArrayList<String>();
@@ -64,6 +90,16 @@ public final class PlayerPoints {
     public static int staminaMax(ServerPlayer p) { return Cultivation.staminaMax(d(p)); }
     public static int mana(ServerPlayer p) { return Cultivation.mana(d(p)); }
     public static int manaMax(ServerPlayer p) { return Cultivation.manaMax(d(p)); }
+    /** Rank of Melee strength, or what the soul gives in its place. */
+    public static double strengthRank(ServerPlayer p) { return Body.reach(d(p), 2); }
+    /** Whether the soul is mending a rested body right now. */
+    public static boolean mending() { return Cultivation.mending; }
+    /** What the soul tree adds to the Mana and Stamina that skills are paid with. */
+    public static void treePools(ServerPlayer p, int mana, int stamina) {
+        var d = d(p);
+        if (d.getIntOr("treeMana", 0) == mana && d.getIntOr("treeStamina", 0) == stamina) return;
+        d.putInt("treeMana", mana); d.putInt("treeStamina", stamina); dirty(p);
+    }
     /** Magika circuit multipliers (general, any affinity): effect duration, magical damage, healing/shields, Mana cooldowns, magical damage taken. */
     public static double circuitDuration(ServerPlayer p) { return Circuits.duration(d(p)); }
     public static double circuitPower(ServerPlayer p) { return Circuits.power(d(p)); }
@@ -75,6 +111,18 @@ public final class PlayerPoints {
     public static boolean payMana(ServerPlayer p, int n) { boolean ok = Cultivation.payMana(d(p), n); if (ok) { dirty(p); if (n > 0) Training.exercise(p, Training.Kind.MAGIKA); } return ok; }
     /** Launch test for how points are earned. */
     public static String testTraining(ServerPlayer p) { return Training.test(p); }
+    /** Death: this share (0 to 1) of the Tao held now stays with the body. Returns how much. */
+    public static int leaveTao(ServerPlayer p, double share) {
+        var d = d(p); int now = Tao.current(d), left = (int) Math.floor(now * share);
+        if (left > 0) { d.putInt("taoLeft", now - left); dirty(p); }
+        return left;
+    }
+    /** The Tao comes back with the body. What the soul has no room for goes to Gaia's sun. */
+    public static void returnTao(ServerPlayer p, int amount) {
+        int got = Tao.restore(d(p), amount, false);
+        if (got > 0) dirty(p);
+        eternia.life.GaiaSun.get(p.level().getServer()).overflow(amount - got);
+    }
     public static void restoreStamina(ServerPlayer p, int n) {
         var d = d(p); d.putInt("stamina", Math.min(Cultivation.staminaMax(d), Cultivation.stamina(d) + Math.max(0, n))); dirty(p);
     }

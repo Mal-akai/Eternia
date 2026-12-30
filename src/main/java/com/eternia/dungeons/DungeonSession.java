@@ -808,7 +808,7 @@ public final class DungeonSession {
                               AttributeInstance health = mob.getAttribute(Attributes.MAX_HEALTH);
                               if (health != null) {
                                  health.setBaseValue(
-                                    new double[]{30.0, 80.0, 200.0, 440.0, 1200.0}[this.rarity.ordinal()]
+                                    new double[]{24.0, 40.0, 70.0, 110.0, 180.0}[this.rarity.ordinal()]
                                        * (this.modifier == DungeonModifier.CURSED_ENEMIES ? 1.25 : 1.0)
                                        * DungeonKeyShaping.healthScale(this.plan.seed())
                                  );
@@ -819,12 +819,12 @@ public final class DungeonSession {
                               if (mob.getAttribute(Attributes.ATTACK_DAMAGE) != null) {
                                  AttributeInstance attack = mob.getAttribute(Attributes.ATTACK_DAMAGE);
                                  attack.setBaseValue(
-                                    new double[]{5.0, 12.0, 24.0, 48.0, 95.0}[this.rarity.ordinal()] * DungeonV2Balance.current().ordinaryMelee()
+                                    new double[]{5.0, 7.0, 10.0, 14.0, 20.0}[this.rarity.ordinal()] * DungeonV2Balance.current().ordinaryMelee()
                                  );
                               }
 
                               if (mob.getAttribute(Attributes.ARMOR) != null) {
-                                 mob.getAttribute(Attributes.ARMOR).setBaseValue(new double[]{0.0, 3.0, 7.0, 14.0, 25.0}[this.rarity.ordinal()]);
+                                 mob.getAttribute(Attributes.ARMOR).setBaseValue(new double[]{0.0, 2.0, 5.0, 8.0, 12.0}[this.rarity.ordinal()]);
                               }
 
                               mob.addTag("eternia_dungeons_summoned");
@@ -1108,7 +1108,7 @@ public final class DungeonSession {
                         AttributeInstance ambushAttack = enemy.getAttribute(Attributes.ATTACK_DAMAGE);
                         if (ambushAttack != null) {
                            ambushAttack.setBaseValue(
-                              new double[]{5.0, 12.0, 24.0, 48.0, 95.0}[this.rarity.ordinal()] * DungeonV2Balance.current().ordinaryMelee()
+                              new double[]{5.0, 7.0, 10.0, 14.0, 20.0}[this.rarity.ordinal()] * DungeonV2Balance.current().ordinaryMelee()
                            );
                         }
 

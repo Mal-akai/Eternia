@@ -178,7 +178,7 @@ final class Contracts {
     }
     private static void punish(ServerLevel l, LivingEntity e, ServerPlayer by, Penalty how, float pain) {
         switch (how) {
-            case PAIN -> { e.damageCooldownTime = 0; settling = true; try { e.hurtServer(l, by == null ? l.damageSources().magic() : l.damageSources().indirectMagic(by, by), pain); } finally { settling = false; } }
+            case PAIN -> { e.damageCooldownTime = 0; settling = true; try { e.hurtServer(l, by == null ? l.damageSources().magic() : l.damageSources().indirectMagic(by, by), eternia.progress.Might.later(by, e, pain)); } finally { settling = false; } }
             case WEIGHT -> Uniques.effect(e, MobEffects.SLOWNESS, 120, 3);
             case SKILL -> { if (e instanceof ServerPlayer o) Progress.loseSkill(o, 300); Uniques.effect(e, MobEffects.WEAKNESS, 160, 1); }
         }
@@ -249,13 +249,13 @@ final class Contracts {
             float half = e.getAmount() / 2;
             e.setAmount(half);
             settling = true;
-            try { other.hurtServer((ServerLevel) other.level(), e.getSource(), half); } finally { settling = false; }
+            try { eternia.progress.Might.exact(() -> other.hurtServer((ServerLevel) other.level(), e.getSource(), half)); } finally { settling = false; }
             return;
         }
     }
 
     static void heal(LivingHealEvent e) {
-        if (settling || e.getAmount() <= 0) return;
+        if (settling || e.getAmount() <= 0 || eternia.artisans.PlayerPoints.mending()) return;
         var who = e.getEntity();
         for (var d : List.copyOf(DEALS)) {
             if (!d.binds(who)) continue;

@@ -14,7 +14,7 @@ public record ProgressSync(int free, List<String> nodes, List<String> slots, Lis
                            int stamina, int mana, int tao, boolean monarch,
                            String word, int wordStage, int wordLeft, int wordTotal, int wordSelected,
                            List<String> skills, boolean sealed, int soulPeak, boolean systemus, int preset,
-                           String pack, int mastery, Map<String, Integer> skillMastery, boolean human, String race) implements CustomPacketPayload {
+                           String pack, int mastery, Map<String, Integer> skillMastery, boolean human, String race, List<Integer> might) implements CustomPacketPayload {
     public static final Type<ProgressSync> TYPE = new Type<>(Identifier.fromNamespaceAndPath("eternia", "progress_sync"));
     @Override public Type<ProgressSync> type() { return TYPE; }
 
@@ -34,9 +34,9 @@ public record ProgressSync(int free, List<String> nodes, List<String> slots, Lis
                     b.writeUtf(s.word == null ? "" : s.word, MAX); b.writeVarInt(s.wordStage); b.writeVarInt(s.wordLeft); b.writeVarInt(s.wordTotal); b.writeVarInt(s.wordSelected + 1);
                     strings(b, s.skills); b.writeBoolean(s.sealed); b.writeVarInt(s.soulPeak); b.writeBoolean(s.systemus); b.writeVarInt(s.preset);
                     b.writeUtf(s.pack == null ? "" : s.pack, MAX); b.writeVarInt(s.mastery);
-                    counts(b, s.skillMastery); b.writeBoolean(s.human); b.writeUtf(s.race, MAX); },
+                    counts(b, s.skillMastery); b.writeBoolean(s.human); b.writeUtf(s.race, MAX); ints(b, s.might); },
         b -> new ProgressSync(b.readVarInt(), strings(b), strings(b), ints(b), ints(b), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean(),
             b.readUtf(MAX), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt() - 1,
             strings(b), b.readBoolean(), b.readVarInt(), b.readBoolean(), b.readVarInt(), b.readUtf(MAX), b.readVarInt(),
-            counts(b), b.readBoolean(), b.readUtf(MAX)));
+            counts(b), b.readBoolean(), b.readUtf(MAX), ints(b)));
 }

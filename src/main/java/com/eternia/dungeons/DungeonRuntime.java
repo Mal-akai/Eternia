@@ -41,6 +41,8 @@ public final class DungeonRuntime {
    private static final ResourceKey<Level> LEGACY_DIMENSION = ResourceKey.create(
       Registries.DIMENSION, Identifier.fromNamespaceAndPath("eternia_dungeons", "labyrinth")
    );
+   /** A dungeon world: whatever is left in it is gone when the run ends. */
+   public static boolean passing(ResourceKey<Level> dimension) { return dimension.equals(DIMENSION) || dimension.equals(LEGACY_DIMENSION); }
    public static final int MAX_CONCURRENT = 3;
    private static final int TOTAL_BLOCK_BUDGET = 1600;
    private static final int GLOBAL_MONSTER_CAP = 210;

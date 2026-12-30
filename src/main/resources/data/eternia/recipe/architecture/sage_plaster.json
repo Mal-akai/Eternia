@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:sand",
+    "minecraft:clay_ball",
+    "minecraft:cyan_dye"
+  ],
+  "result": {
+    "id": "eternia:sage_plaster",
+    "count": 4
+  }
+}

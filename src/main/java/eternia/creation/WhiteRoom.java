@@ -81,6 +81,9 @@ public final class WhiteRoom {
     /** Returns a soul to where it arrived from (or the world spawn). */
     static void back(ServerPlayer p) {
         var server = p.level().getServer();
+        // A finished soul waits in the safe room until the new capital is complete.
+        if (eternia.city.Capital.generating(server.overworld())) return;
+        if (eternia.city.Capital.arrive(p)) { NEAR.remove(p.getUUID()); LAST.remove(p.getUUID()); eternia.rewards.Rewards.starter(p); return; }
         var d = PlayerPoints.journal(p);
         ServerLevel to = server.getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse(d.getStringOr("returnDim", "minecraft:overworld"))));
         if (to == null || to.dimension().equals(DIMENSION)) to = server.overworld();
@@ -118,6 +121,14 @@ public final class WhiteRoom {
         var found = room.getEntitiesOfClass(eternia.vfx.SpellFx.class, new net.minecraft.world.phys.AABB(at, at).inflate(6), e -> e.kind() == kind);
         for (int i = 1; i < found.size(); i++) found.get(i).discard();
         if (found.isEmpty()) eternia.vfx.SpellFx.spawn(room, at, kind, 0xffffff, size, 20 * 60 * 20, null, 0);
+    }
+
+    /** Launch test: takes the sky away; {@link #scenery} raises a new one within a second, now later than The One. */
+    public static void testLateSky(net.minecraft.server.MinecraftServer server) {
+        var room = server.getLevel(DIMENSION);
+        if (room == null) return;
+        var at = new net.minecraft.world.phys.Vec3(0.5, FLOOR, 0.5);
+        for (var sky : room.getEntitiesOfClass(eternia.vfx.SpellFx.class, new net.minecraft.world.phys.AABB(at, at).inflate(6), e -> e.kind() == eternia.vfx.SpellFx.WHITE_SKY)) sky.discard();
     }
 
     /** Rooms made by older builds had a white floor, water carpet and block planets: clear them once, for good. */

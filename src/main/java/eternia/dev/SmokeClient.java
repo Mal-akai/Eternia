@@ -57,6 +57,12 @@ public final class SmokeClient {
         });
     }
 
+    /** Raises the White Room's sky again, so that it reaches the client after The One does. */
+    static void lateSky(Minecraft mc) {
+        var server = mc.getSingleplayerServer();
+        if (server != null) server.execute(() -> eternia.creation.WhiteRoom.testLateSky(server));
+    }
+
     public static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
@@ -137,7 +143,7 @@ public final class SmokeClient {
             case 15 -> { key(mc, InputConstants.KEY_ESCAPE); home = mc.player.position(); homeYaw = mc.player.getYRot(); whiteRoom(mc, 0.5, -62, 0.5, 0f, -8f); }
             // The White Room as the player sees it (sky, lake, The One): screenshots for visual review.
             case 16 -> log(mc, "15-white-room");
-            case 17 -> { whiteRoom(mc, 6.5, -62, 8.5, 25f, -28f); }
+            case 17 -> { whiteRoom(mc, 6.5, -62, 8.5, 25f, -28f); lateSky(mc); }
             case 18 -> log(mc, "16-the-one-close");
             case 19 -> { whiteRoom(mc, -14.5, -62, 10.5, -60f, -10f); }
             case 20 -> log(mc, "17-the-one-side");

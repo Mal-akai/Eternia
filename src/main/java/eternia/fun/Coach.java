@@ -58,6 +58,7 @@ public final class Coach {
         new Tip("parry", "key.use", "Press at the **LAST MOMENT** to {+PARRY}!", "", p -> blocker(p) && done(p, shield(p) ? "guard" : "block") && fighter(p)),
         new Tip("power", "key.eternia.ability_1", "Use your {+SUPER POWER}!", "power", p -> threat(p, true)),
         new Tip("cache", "key.attack", "**BREAK IT!** Treasure... or {-trouble}?", "", Coach::seesCache),
+        new Tip("body", "key.eternia.body", "**GET YOUR STUFF BACK!** Become a {+ghost}!", "", eternia.death.Fallen::waiting),
         new Tip("satchel", "key.use", "**HOLD THE SATCHEL** and press this. {+Free loot!}", "", p -> has(p, s -> s.getItem() instanceof SatchelItem)),
         new Tip("scroll", "key.use", "**HOLD THE SCROLL** and press this. {+New skill!}", "scroll", p -> has(p, s -> id(s).equals("eternia:skill_book"))),
         new Tip("gobbler", "key.use", "**PUT DOWN** the Gobbler and {+feed it}!", "", p -> has(p, s -> s.is(Fun.GOBBLER_ITEM.get()))),

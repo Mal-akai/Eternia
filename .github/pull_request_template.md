@@ -2,6 +2,13 @@
 
 Describe the feature, fix, content or artwork, and link the relevant issue.
 
+## New section, or a fix?
+
+- [ ] **New section of the mod:** I raised the number in `version.txt` and named the section there.
+- [ ] **Fix or small change:** I left `version.txt` alone.
+
+(Rules: `docs/VERSIONS.md`.)
+
 ## Testing
 
 - Build / test commands and results:

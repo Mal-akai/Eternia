@@ -146,7 +146,7 @@ final class Bodies {
         if (t == null) return false;
         if (Doubles.owner(t) == p) return Uniques.refuse(p, "That is you");
         int n = others(p).size() + 1;
-        float each = (float) (p.getAttributeValue(Attributes.ATTACK_DAMAGE) + 6.0 / n);   // your strength is already divided
+        float each = (float) (eternia.progress.Might.blade(p) + 6.0 / n);   // your strength is already divided
         for (int i = 0; i < n; i++) {
             var at = t.position().add(Vec3.directionFromRotation(0, p.getYRot() + 180 + i * 360f / n).scale(1.4 + t.getBbWidth() / 2));
             var who = i == 0 ? p : others(p).get(i - 1);
@@ -259,7 +259,7 @@ final class Bodies {
         Vec3 at = p.position().add(e.getSource().getEntity() == null ? Vec3.ZERO : e.getSource().getEntity().position().subtract(p.position()).normalize());
         if (p.level().noCollision(b, b.getBoundingBox().move(at.subtract(b.position())))) b.snapTo(at.x, at.y, at.z, b.getYRot(), 0);
         b.damageCooldownTime = 0;
-        b.hurtServer(p.level(), e.getSource(), e.getAmount());
+        eternia.progress.Might.exact(() -> b.hurtServer(p.level(), e.getSource(), e.getAmount()));
     }
 
     /** The body you are in dies, but you still have another one. */

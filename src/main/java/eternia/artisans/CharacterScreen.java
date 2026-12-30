@@ -117,13 +117,15 @@ final class CharacterScreen extends Screen {
             }
         }else{
             label(g,Circuits.PARTS[part],158,78,GOLD);
+            String sturdy="Each rank: +2.5% health";
+            label(g,sturdy,340-font.width(sturdy),78,0xff9fe3a8);
             progress(g,92,points(),RuneScreen.bodyPoints%Cultivation.RANK_COST,Cultivation.RANK_COST,GOLD);
             earn(g,"Fight and mine",RuneScreen.bodyGain,117);
             int[] attrs=Circuits.PHYSICAL[part];
             for(int k=0;k<attrs.length;k++){
                 int a=attrs[k],y=136+30*k,r=Body.rank(body,a);
                 label(g,Body.NAMES[a],158,y,CREAM);
-                label(g,physicalStep(a),158,y+14,MUTED);
+                label(g,physicalStep(a),158,y+17,MUTED);
                 button(g,283,y+1,17,15,"−",r>Body.rank(baseBody,a),false,mx,my);
                 center(g,""+r,309,y+5,GOLD);
                 button(g,322,y+1,17,15,"+",r<10&&points()>0,false,mx,my);
@@ -146,6 +148,9 @@ final class CharacterScreen extends Screen {
         return switch(a){
             case 0 -> "+5% speed, +0.5 dodge";
             case 1 -> "+0.04 jump, +0.5 fall";
+            case 2 -> "+5% strikes and Stamina skills";
+            case 3 -> "+1 armor, +0.4 toughness";
+            case 6 -> "+1 aim, +1% crit, +2% crit damage";
             case 7 -> "+0.08 attack speed";
             default -> Body.STEPS[a]+" / rank";
         };

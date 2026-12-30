@@ -39,7 +39,7 @@ public final class Abilities {
             return true;
         }));
         add(new Ability("ground_slam", "Fault Strike", "Strike the ground: damage and throw back nearby enemies.", Ability.Fuel.STAMINA, 35, 160, p -> {
-            float damage = 4f + 0.5f * (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE);
+            float damage = 4f + 0.5f * (float) Might.blade(p);
             int hit = 0;
             for (LivingEntity e : foes(p, 4.5)) {
                 if (e.hurtServer(level(p), p.damageSources().playerAttack(p), damage)) hit++;
@@ -109,7 +109,7 @@ public final class Abilities {
         add(new Ability("technique_driving_blow", "Driving Blow", "A heavy follow-through strike on the foe in front of you.", Ability.Fuel.STAMINA, 18, 60, p -> {
             LivingEntity t = target(p, p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE));
             if (t == null) return false;
-            t.hurtServer(level(p), p.damageSources().playerAttack(p), (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE) + 2f);
+            t.hurtServer(level(p), p.damageSources().playerAttack(p), (float) Might.blade(p) + 2f);
             push(t, p.position(), 0.45, 0.1);
             sound(p, SoundEvents.ANVIL_LAND, 0.9f, 0.8f);
             return true;

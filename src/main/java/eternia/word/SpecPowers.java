@@ -132,7 +132,7 @@ public final class SpecPowers {
         var level = WordPowers.level(p);
         switch (op) {
             case "damage" -> {
-                float amount = (float) (s.get(1).getAsDouble() * m + (s.size() > 3 && s.get(3).getAsString().equals("attack") ? p.getAttributeValue(Attributes.ATTACK_DAMAGE) : 0));
+                float amount = (float) (s.get(1).getAsDouble() * m + (s.size() > 3 && s.get(3).getAsString().equals("attack") ? eternia.progress.Might.blade(p) : 0));
                 Element el = s.size() > 2 ? Element.valueOf(s.get(2).getAsString()) : Element.NONE;
                 for (var e : targets) {
                     if (e == p) continue;
@@ -149,7 +149,7 @@ public final class SpecPowers {
             case "freeze" -> { for (var e : targets) if (e != p) e.setTicksFrozen(Math.max(e.getTicksFrozen(), e.getTicksRequiredToFreeze() + (int) (s.get(1).getAsDouble() * 20 * m))); }
             case "heal" -> { for (var e : targets) e.heal((float) (s.get(1).getAsDouble() * m * SUPPORT)); }
             case "selfheal" -> p.heal((float) (s.get(1).getAsDouble() * m * SUPPORT));
-            case "shield" -> p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), (float) (s.get(1).getAsDouble() * m * SUPPORT)));
+            case "shield" -> shield(p, s.get(1).getAsDouble() * m * SUPPORT * eternia.progress.Might.shield());
             case "cleanse" -> { for (var e : targets) WordPowers.cleanse(e); }
             case "stamina" -> eternia.artisans.PlayerPoints.restoreStamina(p, (int) (s.get(1).getAsDouble() * m));
             case "forget" -> WordPowers.forget(p, s.get(1).getAsDouble());
@@ -174,6 +174,17 @@ public final class SpecPowers {
             case "race" -> eternia.race.Physiology.act(p, s.get(1).getAsString());
             default -> { }
         }
+    }
+
+    /** Launch test. */
+    public static void testShield(ServerPlayer p, double amount) { shield(p, amount); }
+    /** How long a shield holds, in ticks, if nothing breaks it. */
+    static final int SHIELD = 600;
+    /** Extra health in front of the player's own. Minecraft only allows it while an effect makes room for it. */
+    static void shield(ServerPlayer p, double amount) {
+        float had = p.getAbsorptionAmount();
+        p.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.ABSORPTION, SHIELD, Math.clamp((int) Math.ceil(amount / 4) - 1, 0, 255)));
+        p.setAbsorptionAmount((float) Math.max(had, amount));
     }
 
     /** Foes within {@code r} in front of the player (120 degrees). */

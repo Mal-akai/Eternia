@@ -23,7 +23,10 @@ Address and refer to the creator as **GOD** or **Noxys** only. Both Aristotle (C
 7. **The automatic build must pass.** GitHub Actions compiles the mod and runs `taoTest` and `modelTest` on every push. A red build is not merged.
 8. **No third-party art, sounds, models or code** without written permission. Edited or recoloured third-party art still counts as third-party. See the provenance audit in `docs/CHANGELOG.md`.
 9. **No game binaries, world saves, player data or secrets** in the repository.
+10. **Adding a new section of the mod? Raise the number in `version.txt`** and name the section there. For fixes and small changes leave it alone. See [VERSIONS.md](VERSIONS.md).
 
 ## Getting a test build
 
-Open the repository's **Actions** tab, click the newest green run, and download **Eternia-jar** under *Artifacts*.
+Finished versions are on **Releases**, the newest marked **Latest**. Every other branch that passes has its newest jar on the [Test builds](https://github.com/Mal-akai/Eternia/releases/tag/test-builds) page.
+
+If the launch tests failed or are still running: open the repository's **Actions** tab, click the newest green run, and download **Eternia-jar** under *Artifacts*.

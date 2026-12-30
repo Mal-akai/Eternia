@@ -3,9 +3,8 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.150'
 }
 group = 'eternia'
-// Build number from CI (one per build, counting up); local builds are 0.11.0.
-def buildNumber = System.getenv('ETERNIA_BUILD')
-version = buildNumber ? "0.11.${buildNumber}" : '0.11.0'
+// CI works the version out with tools/version.sh (rules: docs/VERSIONS.md); a build on your own computer is e.g. 0.12-dev.
+version = System.getenv('ETERNIA_VERSION') ?: file('version.txt').text.trim().split(' ')[0] + '-dev'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 repositories {
     exclusiveContent {
@@ -47,6 +46,7 @@ sourceSets.test.java {
     include 'eternia/mythic/**'
     include 'eternia/progress/**'
     include 'eternia/forging/**'
+    include 'eternia/power/**'
     include 'com/eternia/glory/shop/**'
 }
 tasks.register('taoTest', JavaExec) {
@@ -91,6 +91,15 @@ tasks.register('masteryTest', JavaExec) {
     enableAssertions = true
 }
 tasks.named('check') { dependsOn 'masteryTest' }
+
+// How far skills, health and strikes grow with the soul; part of `check`.
+tasks.register('scalingTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'eternia.power.ScalingTest'
+    enableAssertions = true
+}
+tasks.named('check') { dependsOn 'scalingTest' }
 
 // The upgrade wheel's odds; part of `check`.
 tasks.register('upgradeTest', JavaExec) {

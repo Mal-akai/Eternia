@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:veyr_limestone",
+    "minecraft:stone_brick_slab"
+  ],
+  "result": {
+    "id": "eternia:limestone_arch_right",
+    "count": 2
+  }
+}

@@ -123,7 +123,7 @@ final class Forecast {
         var s = by.level().damageSources().indirectMagic(by, by);
         Hit.of(s).element(el);
         e.damageCooldownTime = 0;
-        e.hurtServer(by.level(), s, (float) amount);
+        e.hurtServer(by.level(), s, eternia.progress.Might.later(by, e, (float) amount));
     }
     /** The flash and the sound; what it hurts is decided by the skill, and it never burns a building. */
     private static void bolt(ServerLevel l, Vec3 at) {

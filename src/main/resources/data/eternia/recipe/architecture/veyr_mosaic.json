@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:veyr_limestone",
+    "minecraft:terracotta",
+    "minecraft:cyan_dye"
+  ],
+  "result": {
+    "id": "eternia:veyr_mosaic",
+    "count": 3
+  }
+}

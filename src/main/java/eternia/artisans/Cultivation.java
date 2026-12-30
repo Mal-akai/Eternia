@@ -60,13 +60,13 @@ final class Cultivation {
     // A rank comes from a single source. Partial natural/fused balances cannot be combined.
     static int freeRanks(CompoundTag d){return naturalFree(d)/RANK_COST+fusedFree(d)/RANK_COST;}
     /** Systemus assistance (#42/#45): while it seals a soul it also supplies a base Stamina and Mana pool, so a new
-     *  character can use skills from the first day. PROVISIONAL sizes. Lost with the seal (ascension). */
+     *  character can use skills from the first day. PROVISIONAL sizes. Once the seal is gone the soul supplies its own ({@link eternia.power.Scaling#pool}). */
     static final int ASSIST_STAMINA=60, ASSIST_MANA=60;
-    static int staminaMax(CompoundTag d){return (int)Math.min(100000,(40L+natural(d)+fused(d)+(Tao.sealed(d)?ASSIST_STAMINA:0))*(d.getStringOr("race","").equals(eternia.race.Vampire.VAMPIRE)?1:eternia.race.Birth.stamina(birth(d))));}
+    static int staminaMax(CompoundTag d){return (int)Math.min(100000,(40L+natural(d)+fused(d)+(Tao.sealed(d)?ASSIST_STAMINA:eternia.power.Scaling.pool(Tao.free(d)))+d.getIntOr("treeStamina",0))*(d.getStringOr("race","").equals(eternia.race.Vampire.VAMPIRE)?1:eternia.race.Birth.stamina(birth(d))));}
     static int stamina(CompoundTag d){return Math.clamp(d.getIntOr("stamina",0),0,staminaMax(d));}
     /** Magika Points built into circuits. They still hold Mana, as spent Physical Points still hold Stamina. */
     static int bound(CompoundTag d){return monarch(d)?CIRCUIT_COST*Circuits.used(d.getIntOr("circuits",0))+SKILL_COST*magicalSkills(d.getIntOr("allocation",0)):0;}
-    static int manaMax(CompoundTag d){return eternia.race.Demon.mana(d,(int)Math.round((workers(d)+bound(d)+(Tao.sealed(d)?ASSIST_MANA:0)+Circuits.mana(d))*eternia.race.Birth.mana(birth(d))*eternia.race.DragonBlood.mana(d)));}
+    static int manaMax(CompoundTag d){return eternia.race.Demon.mana(d,(int)Math.round((workers(d)+bound(d)+(Tao.sealed(d)?ASSIST_MANA:eternia.power.Scaling.pool(Tao.free(d)))+d.getIntOr("treeMana",0)+Circuits.mana(d))*eternia.race.Birth.mana(birth(d))*eternia.race.DragonBlood.mana(d)));}
     static int mana(CompoundTag d){return Math.clamp(d.getIntOr("manaBalance",0),0,manaMax(d));}
     static boolean init(CompoundTag d){
         if(d.getIntOr("cultivationVersion",0)==1)return false;
@@ -183,9 +183,10 @@ final class Cultivation {
         boolean mobile=p.isSprinting()&&p.onGround()&&!p.isPassenger()&&travel>0.16&&travel<100;
         if(mobile)sprint(p,d);
         else if(Meditation.clock(p)-d.getLongOr("lastExertion",0L)>=40&&p.getFoodData().getFoodLevel()>0)
-            d.putInt("stamina",Math.min(staminaMax(d),stamina(d)+3));
-        // Systemus-assisted Mana refills slowly on its own (Monarch workers refine their own share below).
-        if(Tao.sealed(d)&&mana(d)<manaMax(d)&&p.tickCount%20==0)d.putInt("manaBalance",Math.min(manaMax(d),mana(d)+2));
+            d.putInt("stamina",Math.min(staminaMax(d),stamina(d)+Math.max(3,staminaMax(d)/40)));
+        // Mana refills slowly on its own, a hundredth each second (Monarch workers refine their own share below).
+        if(mana(d)<manaMax(d))d.putInt("manaBalance",Math.min(manaMax(d),mana(d)+Math.max(2,manaMax(d)/100)));
+        mend(p,d);
         if(monarch(d)&&Tao.max(d)>50&&p.tickCount%(1200>>aptitude(d))==0)convert(d,1);
         if(monarch(d)&&mana(d)<manaMax(d)&&Tao.current(d)>0&&p.tickCount%(aptitude(d)==0?160:aptitude(d)==1?100:60)==0){
             // Existing workers refine SEPARATE spendable fuel from current Tao; no new workers
@@ -194,6 +195,17 @@ final class Cultivation {
             d.putInt("taoLeft",Tao.current(d)-1);
             d.putInt("manaBalance",mana(d)+restored);
         }
+    }
+    /** The soul closing the wounds of a rested body right now. It is no choice of the player's, so it breaks no contract. */
+    static boolean mending;
+    /** Health grows far past what food can heal, so a free soul mends its part of it once the fight is over. */
+    static void mend(ServerPlayer p,CompoundTag d){
+        double extra=eternia.power.Scaling.health(Tao.free(d))*p.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if(extra<=0||p.getHealth()>=p.getMaxHealth()||p.getFoodData().getFoodLevel()<=0
+            ||p.getLastHurtByMob()!=null&&p.tickCount-p.getLastHurtByMobTimestamp()<eternia.power.Scaling.MEND_WAIT
+            ||p.getLastHurtMob()!=null&&p.tickCount-p.getLastHurtMobTimestamp()<eternia.power.Scaling.MEND_WAIT)return;
+        mending=true;
+        try{p.heal((float)(extra*eternia.power.Scaling.MEND));}finally{mending=false;}
     }
     static int convert(ServerPlayer p,int amount,boolean fusion){
         var d=Meditation.journal(p);

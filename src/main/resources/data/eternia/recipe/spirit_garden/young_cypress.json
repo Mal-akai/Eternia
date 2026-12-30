@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_sapling",
+    "minecraft:spruce_leaves"
+  ],
+  "result": {
+    "id": "eternia:young_cypress",
+    "count": 2
+  }
+}
