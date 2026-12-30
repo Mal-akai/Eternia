@@ -15,6 +15,15 @@ Author: Claude. Found by dying in a real Epic dungeon, at a wild dragon's den an
 - The body screen says **"Go back into the dungeon"** instead of coordinates that mean nothing there.
 - Dying with nothing on you now says **"You lost nothing"**.
 
+# The guide teaches bosses, dead zones and soulbinding — 30 Dec 2026
+
+Author: Claude. GOD left the choice of work to Claude. Codex > Guide is 39 steps now.
+
+- **Two new steps:** beat your first boss (Rentfree), and bind an item to your soul.
+- **Dragons and the Labyrinth:** the steps warn that there is **no Soul Run** there, and that a friend can revive you.
+- **Corrected on the Help page:** a player who kills you **can take your things**, and `/duel` is the safe way to fight a friend.
+- `GuideTest` checks the prices of the Guild dog and the numbers of the ritual.
+
 # Soulbinding — 30 Dec 2026
 
 Author: Claude. Asked for by GOD/Noxys: a ritual, limited slots, and items that get a soul from long use and repairs. Numbers, names and voices are first drafts. Everything about it: [SOULBINDING.md](SOULBINDING.md).

@@ -185,6 +185,7 @@ final class GuidePanel extends Screen {
     private static String name(String id) {
         return switch (id) {
             case "minecraft:oak_planks" -> "planks (any wood)";
+            case "minecraft:oak_log" -> "logs (any wood)";
             case "eternia:fire_mote" -> "motes (any kind)";
             default -> stack(id).getHoverName().getString();
         };
@@ -235,8 +236,8 @@ final class GuidePanel extends Screen {
     // ---- Help ----
 
     private static final String[][] HELP = {
-        {"I died! What now?", "{+Your things are safe.} They wait in your **body** and never vanish. {+You keep your skills, levels and points.}\nPress **%key.eternia.body%** and pick one:\n**1. Soul Run.** It is free! You become a ghost and race to your body.\n**2. Send a Guild dog** for **5 silver**, or bribe one with **8 bones** or **4 meat**.\n**3. Walk there** and touch your body. A **friend** can click it too."},
-        {"What are the zones?", "{+Safe zone,} the city: you lose **nothing** if you die, and nobody can fight you.\n**Wild zone,** most of the world: you leave a **body**. {-A player who kills you can loot it!} **Soulbound** things stay yours.\n{-Dead zone,} dragon dens, Epic dungeons and worse: **no Soul Run, no dogs.** Walk back, or a **friend holds right-click** on your body to revive you."},
+        {"I died! What now?", "{+Your things wait in your body and never vanish.} Monsters can't take them. {+You keep your skills, levels and points.}\nPress **%key.eternia.body%** and pick one:\n**1. Soul Run.** It is free! You become a ghost and race to your body.\n**2. Send a Guild dog** for **5 silver**, or bribe one with **8 bones** or **4 meat**.\n**3. Walk there** and touch your body. A **friend** can click it too.\n{-Did a player kill you?} They can take your things! For **1 minute** only **you** can fetch your body: walk there."},
+        {"What are the zones?", "{+Safe zone,} the city: you lose **nothing** if you die, and nobody can fight you.\n**Wild zone,** most of the world: you leave a **body**. {-A player who kills you can loot it!} **Soulbound** things stay yours.\n{-Dead zone,} dragon dens, Epic dungeons and worse: **no Soul Run, no dogs.** Walk back, or a **friend holds right-click** on your body to revive you.\nA **big warning** tells you when you walk into another zone."},
         {"How do I keep an item forever?", "Give it a **soul**, then **bind** it!\n**1.** **Use** it a lot and **repair it 3 times**. Point at it to see its soul grow. One day {+it wakes up!}\n**2.** Put down a **soul campfire** and **4 lit candles** around it.\n**3.** Right-click the fire with the item. Two lights fly in circles. Press **%key.sneak%** when they **touch**. Do it **5 times**.\n{+It stays with you when you die, and nobody can take it.} You can bind **3 things**. Type **/soulbound** to see them or let one go."},
         {"How do I win the Soul Run?", "**Look** where you want to fly and hold **%key.forward%**. Hold **%key.sprint%** to go faster.\nFly through all **10 lights**. Each one pushes the {-Reaper} back. {-Miss one and he jumps closer!}\n**Caught?** You lose a little **Tao**. After **3 tries** your things come home by themselves."},
         {"My skill does nothing", "**1.** Wait until its box is **bright** again.\n**2.** Look at your bars. You need enough **Stamina** or **Mana**.\n**3.** Look **at a monster** and go closer."},
@@ -250,10 +251,10 @@ final class GuidePanel extends Screen {
         {"I have a Mythic power", "It has **4 charges**. **Sleep** to fill them. Every use adds **strain**: too much, and your power goes wrong. **Sit still** for a minute to calm down. {-With 0 charges it hurts you.}"},
         {"A present! A golden pig!", "**Present:** touch it. {+It is full of prizes!}\n**Golden pig:** hit it! Every hit drops treasure. **Hit 8** is the big one. It runs away after a while, so be quick."},
         {"What is the Gobbler?", "A **prize machine**. Put it down and **right-click** it with a **Lucky Token**. {+You always win something.} Get tokens from **presents**, the **golden pig** and by beating **5 monsters in a row**."},
-        {"Where is the city?", "In a new world you start in **Veyr**. It is at **X 0, Z 0**. The **Guild** is west, the **market** is east, the **forge** is south. {+Monsters can't hurt you there.} {-You can't dig or build there.} No city? Then your world is older than the city."},
+        {"Where is the city?", "In a new world you start in **Veyr**. It is at **X 0, Z 0**. The **Guild** is west, the **market** is east, the **forge** is south. {+Monsters can't hurt you there, and you lose nothing if you die.} {-You can't dig or build there.} No city? Then your world is older than the city."},
         {"The ground is shaking!", "An **earthquake**! {+Run to a flat, open place.} Stay away from cliffs. Is a mountain **smoking**? {-Run! It is a volcano.}"},
         {"Someone keeps blocking!", "A block lasts **less than a second**. **Wait**, then hit. Or hit **while you fall** from a jump, or use an **axe**: their guard breaks **twice as fast**."},
-        {"Can I fight my friend?", "Yes! Type **/duel** and their name. They click **ACCEPT**. {+Nobody dies and nobody loses items.}"},
+        {"Can I fight my friend?", "Yes! Type **/duel** and their name. They click **ACCEPT**. {+Nobody dies and nobody loses items.} {-Without /duel it is a real fight, and the winner can take your things!}"},
         {"I am too hot or too cold", "Click **World**. The **Today** page tells you what is wrong. **Hot?** Find shade or water. **Cold?** Stand near a fire and wear leather."},
         {"I am lost", "**Before you leave home**, press **F3** and write down your **X** and **Z**. Later, walk until the numbers are the same again."},
         {"What is my Word?", "A **secret power** deep in your soul. You learn its name after the **last step** of the guide. You can forget about it for now."},
