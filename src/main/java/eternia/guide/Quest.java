@@ -36,7 +36,7 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "Find the **Starter Satchel** in your items.",
             "**Hold it** and **right-click**.",
             "Loot! Open the **small satchels** inside too."),
-        q(WAKE, "armour", "iron_chestplate", "Put on your armour", "**Hold right-click** with a sword or a shield to block hits.",
+        q(WAKE, "armour", "iron_chestplate", "Put on your armour", "Lost your way? Press **%key.eternia.character%** and click **Guide**. The **gold** step is always the next one.",
             "Press **%key.inventory%** to open your bag.",
             "Hold **Shift** and **click** your helmet and your chestplate.",
             "Put your **sword** in the bottom row."),
@@ -53,6 +53,7 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "Try all of them **one time**. {+You win another scroll!}"),
 
         q(LIVE, "tools", "wooden_pickaxe", "Make a pickaxe", "Click the **green book** in your bag. It shows you every recipe you can make.",
+            "In the city? **Walk out of it** first. {-You can't break blocks in the city.}",
             "**Hold left-click** on a tree to get **logs**.",
             "Press **%key.inventory%**. Turn logs into **planks**, and planks into **sticks**.",
             "Put **4 planks** in the small square. That makes a **crafting table**.",
@@ -61,7 +62,7 @@ public record Quest(String level, String id, String icon, String title, List<Str
         q(LIVE, "eat", "cooked_beef", "Eat some food", "Food fills your **Tao** too. That is the energy of your soul.",
             "Hurt? Hungry? **Hold food** and **hold right-click**.",
             "Need more food? Cows, pigs and chickens drop **meat**. **Cook it** in a furnace."),
-        q(LIVE, "sleep", "red_bed", "Sleep in a bed", "**Did you die?** You wake up at your **bed**. Go back fast and pick up your things!",
+        q(LIVE, "sleep", "red_bed", "Sleep in a bed", "**Did you die?** You wake up at your **bed**. {+Your things are safe.} Press **%key.eternia.body%** to get them back.",
             "Get **3 wool** from sheep. All 3 must be the **same colour**.",
             "Make a **bed** and put it down **inside a house**.",
             "When it gets dark, **right-click the bed**. {-Monsters come out at night!}")
@@ -76,13 +77,18 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "Hit monsters with your **sword** and your **power**.",
             "Low on hearts? **Run away and eat.** That is smart, not scared.",
             "Monsters sometimes drop **satchels**. Pick them up and open them!"),
-        q(GROW, "rank", "golden_apple", "Make your body stronger", "**50 points** make **1 rank**. Fighting something **big** gives **double** points.",
+        q(GROW, "block", "shield", "Block a hit", "Block at the **very last moment** for a **parry**! The monster stumbles, and your next hit is **stronger**.",
+            "Make a **shield**. Hold it and press **%key.swapOffhand%** to put it in your **other hand**.",
+            "A monster comes close? **Hold right-click.** The shield {+stops the hit}!",
+            "**Only a sword?** Holding it up stops **arrows**, {-not hits}. Press right-click **just before** the hit.")
+            .grid("oak_planks iron_ingot oak_planks oak_planks oak_planks oak_planks - oak_planks -", "shield"),
+        q(GROW, "rank", "golden_apple", "Make your body stronger", "**50 points** make **1 rank**. Every body rank gives you {+more health} too. Fighting something **big** gives **double** points.",
             "**Fight and mine** until you read **Body rank ready!**",
             "Press **%key.eternia.character%**, then click **Character**.",
             "Click a **body part**. Click **+**. Click **Apply**.",
             "{-You can't undo it}, so read what it gives you first."),
         q(GROW, "job", "eternia:bounty_board", "Take a quest", "The board has **4 daily quests** and **1 tale**. You get **new quests every 20 minutes**.",
-            "Make a **Bounty Board**. Put it down and **right-click** it.",
+            "Make a **Bounty Board**. Put it down and **right-click** it. The **Guild** in the city has one too.",
             "Click the **top quest**, then press **Accept**. {+It is the easiest one.}")
             .grid("oak_planks oak_planks oak_planks oak_planks paper oak_planks stick - stick", "eternia:bounty_board"),
         q(GROW, "paid", "eternia:common_satchel", "Finish the quest", "**Harder quests pay better satchels.** **Guild points** raise your rank, and a higher rank pays **more coins**.",
@@ -94,10 +100,10 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "Finish it. Your raven **flies off with the proof** and **comes back with your reward**.",
             "Did the quest ask for **items**? Use the whistle again and press **Send the raven**."),
 
-        q(DUNGEON, "ready", "shield", "Get ready", "Playing with **friends**? Bring them! They can use the same portal.",
+        q(DUNGEON, "ready", "shield", "Get ready", "**If you die in there**, your things wait **outside**, where you walked in. {+Nothing is lost.} **Friends** can use the same portal.",
             "Wear **4 pieces of armour**: helmet, chestplate, leggings and boots.",
             "Bring a **sword**, a **shield**, **10 food** and some **torches**.",
-            "Leave your best treasure in a **chest** at home. {-If you die in there, your things drop in there.}"),
+            "**Sleep in your bed** first. If you die, you wake up there."),
         q(DUNGEON, "enter", "eternia_dungeons:dungeon_key_common", "Open a dungeon", "Your **Starter Satchel** had a key in it. No key? Make one like this.",
             "Hold the **Common key**. **Hold right-click** for 2 seconds.",
             "**Right-click** again. Wait for the **portal**.",
@@ -105,7 +111,7 @@ public record Quest(String level, String id, String icon, String title, List<Str
             .grid("- iron_ingot - iron_ingot amethyst_shard iron_ingot - iron_ingot -", "eternia_dungeons:dungeon_key_common"),
         q(DUNGEON, "clear", "wither_skeleton_skull", "Beat the guardian", "Too hard? Some dungeons have a **sanctuary** room. Its swirl takes you home **safe**.",
             "Find the **stairs** and go down. You have **30 minutes**.",
-            "The boss is called the **guardian**. **Block or step back** when it swings, then hit it.",
+            "The boss is called the **guardian**. **Hold up your shield** or step back when it swings. Then hit it.",
             "You won? {-The dungeon falls down in 5 minutes!} **Open the chests**, then **run into the portal**."),
 
         q(MAGIC, "crystal", "eternia_artisans:uncut", "Dig up a magic crystal", "Go **deep**, where the stone is **dark**. Press **F3** to see your height: **Y must be below -5**.",
@@ -147,6 +153,12 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "Press **Collect equipment**. {+You made that!}")
             .grid("iron_ingot iron_ingot - oak_planks oak_planks - oak_planks oak_planks -", "smithing_table"),
 
+        q(HERO, "science", "eternia:research_desk", "Learn some science", "You can study **48 things**: cars, robots, even a **spaceship**! See them all in **%key.eternia.character%**, then **Science**.",
+            "Make a **Research Desk**. Put it down and **right-click** it.",
+            "Click **Machine Parts**, then **Study**. It takes **4 iron** and **4 copper ingots**.",
+            "Now go and play. {+In 3 minutes you know it!} Did you forge something already? Then it is **faster and cheaper**.",
+            "Go back to the desk. Click **Machine Parts**, then **Build**.")
+            .grid("glass book copper_ingot oak_planks oak_planks oak_planks oak_planks - oak_planks", "eternia:research_desk"),
         q(HERO, "ten", "experience_bottle", "Get your power to level 10", "New skills open at level **10, 25, 50** and **75**.",
             "**Use your power** a lot. Every time you use it, it grows.",
             "See its level in **%key.eternia.character%**, then **Skills**.",

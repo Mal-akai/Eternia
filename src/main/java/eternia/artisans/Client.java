@@ -241,7 +241,7 @@ final class Client extends Screen {
         {"\u00a7lFight and mine\u00a7r for","body points.","\u00a7lUse magic\u00a7r for","magic points.","","50 points = 1 rank.","Spend ranks in","\u00a7lCodex > Character\u00a7r.","You can't undo it."},
         {"A bag full of loot!","Hold it, right-click.","","Get them from","\u00a7lmonsters\u00a7r, from \u00a7lquests\u00a7r","and","\u00a7l1 free every day\u00a7r."},
         {"Put your item and ink","in an enchanting table.","Pick a line, then","trace the pattern.","","\u00a7lBetter ink writes","\u00a7lstronger enchants.","Ink sac + glass bottle,","then crystal dust."},
-        {"\u00a7lHold right-click\u00a7r with","a dungeon key to","see what is inside.","","\u00a7lRight-click again\u00a7r to","open the portal.","","Beat the guardian,","then \u00a7lget out fast\u00a7r!"},
+        {"\u00a7lHold right-click\u00a7r with","a dungeon key to","see what is inside.","","\u00a7lRight-click again\u00a7r to","open the portal.","","Beat the guardian,","then \u00a7lget out fast\u00a7r!","Dead? Press \u00a7lO\u00a7r."},
         {"Make a \u00a7lBounty Board\u00a7r:","5 planks, 1 paper,","2 sticks.","","\u00a7lAccept\u00a7r a quest, do it,","press \u00a7lClaim\u00a7r.","","Your first one earns you","a \u00a7lraven\u00a7r. It brings quests","and rewards to you!"},
         {"\u00a7lEmpty hand, sneak,","\u00a7lright-click\u00a7r a","smithing table.","","You need 5 ingots,","1 oak plank or leather,","and 1 coal.","","Esc saves your work."},
         {"\u00a7lSneak + right-click\u00a7r a","player with an empty","hand. They do it back.","Or type /dap <player>.","","A good dap fills","your \u00a7lstamina\u00a7r."}
