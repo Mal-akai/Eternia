@@ -21,7 +21,7 @@ public final class Might {
     /** What a free soul and Melee strength add to every plain strike. */
     public static final Identifier SOUL_STRENGTH = Identifier.fromNamespaceAndPath("eternia", "soul_strength"), STRENGTH = Identifier.fromNamespaceAndPath("eternia", "tao_strength");
 
-    /** Parts of the written number, added up: the ability's rarity, the body or circuits behind it, the soul. */
+    /** Parts of the written number, added up: the ability's rarity, the body or circuits and the ability's own buff behind it, the soul. */
     private record Cast(ServerPlayer caster, double rarity, double trained, double soul, boolean mana) {}
     private static Cast now;
     private static int exact;
@@ -34,7 +34,7 @@ public final class Might {
 
     static void begin(ServerPlayer p, Ability a) {
         now = plain ? null : new Cast(p, eternia.mythic.Mythic.is(a.id()) ? Scaling.rarity(PowerRarity.MYTHIC) : mine(p, a.id()) ? rarity(p) : 0,
-            a.fuel() == Ability.Fuel.STAMINA ? strength(p) : 0, soul(p, a.fuel()), a.fuel() == Ability.Fuel.MANA);
+            (a.fuel() == Ability.Fuel.STAMINA ? strength(p) : 0) + Buffs.part(p, Buffs.Kind.SKILL), soul(p, a.fuel()), a.fuel() == Ability.Fuel.MANA);
     }
     /** A Word is the pinnacle: as strong as the highest rarity, with the whole soul behind it. */
     public static void word(ServerPlayer p) { now = plain ? null : new Cast(p, Scaling.rarity(PowerRarity.TRANSCENDENT), 0, soul(p), false); }
@@ -84,7 +84,7 @@ public final class Might {
     /** For harm an ability does after its cast, such as a trap or a tide: the cast itself is no longer there to raise it. */
     public static float later(ServerPlayer by, LivingEntity target, float amount) {
         return now != null || exact > 0 || plain || by == null || by == target ? amount
-            : (float) (amount * (1 + rarity(by) + soul(by) + magika(by)) / (1 + magika(by)) * duel(target));   // hit() adds the circuits
+            : (float) (amount * (1 + rarity(by) + Buffs.part(by, Buffs.Kind.SKILL) + soul(by) + magika(by)) / (1 + magika(by)) * duel(target));   // hit() adds the circuits
     }
 
     /** What a shield made by the skill being cast is multiplied by. */
@@ -92,13 +92,13 @@ public final class Might {
 
     /**
      * What the weapon in hand adds to a skill, without the percentages of Melee strength and the soul: the skill gets
-     * those itself, and they must not count twice.
+     * those itself, and they must not count twice. An ability's buff on strikes is for strikes only.
      */
     public static double blade(ServerPlayer p) {
         var a = p.getAttribute(Attributes.ATTACK_DAMAGE);
         double all = 1, ours = 0;
         for (var m : a.getModifiers()) if (m.operation() == net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE) all += m.amount();
-        for (var id : new Identifier[]{STRENGTH, SOUL_STRENGTH}) { var m = a.getModifier(id); if (m != null) ours += m.amount(); }
+        for (var id : new Identifier[]{STRENGTH, SOUL_STRENGTH, Buffs.id("strike")}) { var m = a.getModifier(id); if (m != null) ours += m.amount(); }
         return all <= 0 ? 0 : a.getValue() * (all - ours) / all;
     }
 
@@ -110,12 +110,14 @@ public final class Might {
     static String shown(ProgressSync s, Ability a, boolean own, int level) {
         int practice = Math.round(MasteryRules.power(level)), rarity = own ? s.might().get(3) : 0, soul = a.fuel() == Ability.Fuel.TAO ? s.might().get(2) / 2 : s.might().get(2),
             trained = switch (a.fuel()) { case MANA -> s.might().get(0); case STAMINA -> s.might().get(1); case TAO -> 0; };
-        int all = practice + rarity + soul + trained;
+        var pack = Packages.byId(s.pack());
+        int buff = pack == null ? 0 : Buffs.of(pack, AbilityLevel.of(s.mastery())).getOrDefault(Buffs.Kind.SKILL, 0), all = practice + rarity + soul + trained + buff;
         if (all <= 0) return "";
         var parts = new java.util.ArrayList<String>();
         if (practice > 0) parts.add("practice " + practice + "%");
         if (rarity > 0) parts.add("rarity " + rarity + "%");
         if (trained > 0) parts.add((a.fuel() == Ability.Fuel.MANA ? "Magika " : "strength ") + trained + "%");
+        if (buff > 0) parts.add("always-on buff " + buff + "%");
         if (soul > 0) parts.add("soul " + soul + "%");
         return "{+Your damage: +" + all + "%}\n" + String.join(", ", parts) + ".";
     }

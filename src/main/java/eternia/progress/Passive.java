@@ -11,7 +11,7 @@ import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-/** Always on, from the Word behind an Embodiment, Lordship or Vessel. The text never names the Word. PROVISIONAL. */
+/** Always on, from the Word behind an Embodiment, Lordship or Vessel, or an ability that can't evolve and is level 100 ({@link Buffs}). The text never names the Word. PROVISIONAL. */
 public enum Passive {
     FIREPROOF("Fire no longer burns you.", p -> { give(p, MobEffects.FIRE_RESISTANCE); p.clearFire(); }),
     FROSTPROOF("You can't freeze, and ice never slows you.", p -> { p.setTicksFrozen(0); p.removeEffect(MobEffects.SLOWNESS); }),
@@ -40,7 +40,7 @@ public enum Passive {
         if (has == null || has.getAmplifier() == 0 && has.getDuration() < 240) p.addEffect(new MobEffectInstance(effect, 300, 0, true, false, false));
     }
 
-    static Passive of(ServerPlayer p) { var pack = Packages.owned(p); return pack == null ? null : pack.passive(); }
+    static Passive of(ServerPlayer p) { return Buffs.passive(Packages.owned(p), Packages.level(p)); }
     static void second(ServerPlayer p) { var mine = of(p); if (mine != null) mine.second.accept(p); }
 
     private static final java.util.Map<ServerPlayer,Integer> STEP = new java.util.WeakHashMap<>();
@@ -62,7 +62,10 @@ public enum Passive {
         NeoForge.EVENT_BUS.addListener((LivingEvent.LivingVisibilityEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && of(p) == UNNOTICED) e.modifyVisibility(0.5); });
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p && e.getSource().is(DamageTypeTags.IS_FALL) && of(p) == FEATHER) e.setCanceled(true);
-            else if (e.getSource().is(DamageTypeTags.IS_PROJECTILE) && e.getSource().getEntity() instanceof ServerPlayer p && of(p) == TRUE_SHOT) e.setAmount(e.getAmount() * 1.25f);
+            else if (e.getSource().is(DamageTypeTags.IS_PROJECTILE) && e.getSource().getEntity() instanceof ServerPlayer p) {
+                double more = (of(p) == TRUE_SHOT ? .25 : 0) + Buffs.part(p, Buffs.Kind.ARROW);
+                if (more > 0) e.setAmount((float) (e.getAmount() * (1 + more)));
+            }
         });
     }
 }

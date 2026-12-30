@@ -116,7 +116,7 @@ public final class SmokeClient {
             case 6 -> { section(mc, eternia.codex.Codex.ARTS); LOG.info("Eternia smoke: soul tree cards {}", eternia.progress.ProgressClient.treeCardsForTest()); log(mc, "07-soul-tree"); }
             case 7 -> { move(mc, cx + vigor[0], cy + vigor[1]); log(mc, "08-soul-tree-hover"); }
             case 8 -> { click(mc, cx + vigor[0], cy + vigor[1]); log(mc, "09-soul-tree-bought"); }
-            case 9 -> { section(mc, eternia.codex.Codex.SKILLS); LOG.info("Eternia smoke: skills page lists {}", eternia.progress.ProgressClient.skillRowsForTest()); log(mc, "09b-skills"); }
+            case 9 -> { section(mc, eternia.codex.Codex.SKILLS); LOG.info("Eternia smoke: skills page lists {}", eternia.progress.ProgressClient.skillRowsForTest()); click(mc, cx + 60, cy + 66); log(mc, "09b-skills"); }
             // The Soul page and its Ascension tab. -Deternia.ascend=true goes through with it, which the rest of the script could not use.
             case 10 -> {
                 if (codexPage == 0) { section(mc, eternia.codex.Codex.SOUL); log(mc, "10-soul"); }

@@ -269,6 +269,8 @@ public final class Packages {
         if (might > 0) lines.add("{+" + PowerRarity.ability(pack.id().split("@")[0]).rarity().label() + ": +" + Might.percent(might) + "% damage on its skills.}");
         String rules = pack.rules().text();
         if (!rules.isEmpty()) lines.add(rules.replaceAll("(?m)^(Weaker: .+|Price: .+)$", "{-$1}").replaceAll("(?m)^(Stronger: .+)$", "{+$1}"));
+        String buffs = Buffs.preview(pack);
+        if (!buffs.isEmpty()) lines.add(buffs);
         var later = new ArrayList<String>();
         for (var skill : pack.skills().stream().sorted(java.util.Comparator.comparingInt(Skill::tier)).toList()) {
             // Use the registered cast for actual costs and effects.
@@ -345,6 +347,7 @@ public final class Packages {
             }
             Progress.sync(p);
         }
+        if (after > before || level == AbilityLevel.MAX && was < level) Buffs.say(p, pack.name() + " now always gives you:");
     }
 
     /** Launch-test: catalog size, usable packages, and a full unlock run on {@code p}. */
