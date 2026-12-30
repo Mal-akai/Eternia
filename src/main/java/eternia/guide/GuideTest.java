@@ -58,6 +58,8 @@ public final class GuideTest {
         check(bad, "Machine Parts are not 3 minutes for 4 iron and 4 copper", parts.minutes() == 3 && parts.samples().equals(java.util.Map.of("minecraft:iron_ingot", 4, "minecraft:copper_ingot", 4)));
         check(bad, "there are not 48 things to study", eternia.science.Tech.ALL.size() == 48);
         check(bad, "a body does not come home after 3 tries", eternia.death.Fallen.TRIES == 3);
+        check(bad, "a Guild dog is not 5 silver, 8 bones or 4 meat", eternia.death.Dogs.PRICE == 50 && eternia.death.Dogs.BONES == 8 && eternia.death.Dogs.MEAT == 4);
+        check(bad, "binding is not 3 repairs, 4 candles, 5 touches and 3 things", eternia.soulbind.ItemSoul.REPAIRS == 3 && eternia.soulbind.Rite.CANDLES == 4 && eternia.soulbind.Rite.NEED == 5 && eternia.soulbind.Bonds.SLOTS == 3);
         check(bad, "Labyrinth is not 10 floors", DungeonRarity.LEGENDARY.floors() == 10);
     }
 

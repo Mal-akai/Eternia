@@ -39,7 +39,7 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
  */
 public final class Bonds extends SavedData {
     /** Things one soul can hold, as in D&D, and one more once it has outgrown Systemus. */
-    static final int SLOTS = 3;
+    public static final int SLOTS = 3;
     /** Ticks a broken item rests. */
     static final int REST = 6000;
 
@@ -107,6 +107,7 @@ public final class Bonds extends SavedData {
         ItemSoul.edit(s, d -> { d.putString("bond", id.toString()); d.putString("owner", p.getScoreboardName()); });
         var all = of(p.level().getServer());
         all.bonds.put(id, new Bond(p.getUUID(), item.equals(soul) ? item : item + " (" + soul + ")")); all.setDirty();
+        eternia.guide.Guide.mark(p, "soul");
         eternia.fun.Fun.cheer(p, "SOULBOUND!", "**" + soul + "** is yours for good. {+" + used(p) + " of " + slots(p) + "} soul slots used.", 0x7ff0e0);
         ItemSoul.say(p, s, ItemSoul.Mood.BOUND);
         return true;
