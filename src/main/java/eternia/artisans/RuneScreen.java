@@ -30,7 +30,7 @@ final class RuneScreen extends Screen {
         // Leave the mounted jump meter available while charging.
         if(mc.player.getJumpRidingScale()<=0)e.setCanceled(true);
         var g=e.getGuiGraphics();
-        int x=8,y=8,w=Math.min(152,g.guiWidth()-16);
+        int x=8,y=8,w=Math.min(Math.clamp(g.guiWidth()/2-91-12,106,152),g.guiWidth()-16);   // beside the boss bars, not under them
         if(w<106)return;
         int row=23;
         g.fill(x-1,y-1,x+w+1,y+3*row+1,0xff56442e);
