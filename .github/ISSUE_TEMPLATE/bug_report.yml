@@ -9,7 +9,7 @@ body:
     id: build
     attributes:
       label: Eternia build
-      description: "Exact JAR filename or version (for example Eternia_V0.11.123.jar)."
+      description: "Exact JAR filename or version (for example Eternia_V0.12.3.jar)."
     validations:
       required: true
   - type: input

@@ -6,6 +6,14 @@ Author: Aristotle. Requested by GOD/Noxys.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
 <<<<<<< HEAD
+# V0.12.0, and new version numbers — 30 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys. Rules: [VERSIONS.md](VERSIONS.md).
+
+- **V0.12.0** holds the three entries below: the death system, percentages and gentler dungeons, and The One made visible.
+- **The middle number goes up for each new section**, the last one for fixes. A pull request with a new section changes `version.txt`.
+- **Test builds use no number** and share one "Test builds" page. The newest finished version is marked **Latest**.
+
 # The One is visible again — 29 Dec 2026
 
 Author: Claude. Reported by GOD/Noxys from the player test.

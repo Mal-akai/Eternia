@@ -25,9 +25,9 @@ These are design pillars, not a list of features guaranteed to work in the lates
 | Java | 25 |
 | Dependencies | Standalone Eternia |
 
-1. Open [Releases](https://github.com/Mal-akai/Eternia/releases) and download the newest `Eternia_V0.11.N.jar` (each build is numbered).
+1. Open the [latest release](https://github.com/Mal-akai/Eternia/releases/latest) and download its `.jar`. The middle number goes up with each new section of the mod ([how versions work](docs/VERSIONS.md)).
 2. Install the matching NeoForge/Minecraft version and put the Eternia JAR in the mods folder. Client and server must use the same build.
-3. Create a fresh test world. Record the exact build number when reporting problems.
+3. Create a fresh test world. Record the exact version when reporting problems.
 
 Development artifacts are temporary and may contain unfinished or failing gameplay. A passing build does not guarantee every feature works.
 
