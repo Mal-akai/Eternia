@@ -148,6 +148,7 @@ public final class TestMenu {
         put(e, "Rentfree: break its house", "It runs for the nearest spare one.", "boss evict", CLOSE);
         put(e, "Aurelith, the crystal dragon", "Use open ground.", far + "mythical summon aurelith", CLOSE);
         put(e, "Ohmen, the storm beast", "Use open ground.", far + "mythical summon ohmen", CLOSE);
+        put(e, "Cindervow, the ember stag", "Use open ground.", far + "mythical summon cindervow", CLOSE);
         put(e, "Mythical Beast: full energy", "Skips to its big blast. Hide behind something solid.", "mythical energy 100", CLOSE);
         put(e, "Mythical Beast: stun it", "Breaks it open for a while.", "mythical bankrupt", CLOSE);
         put(e, "Mythical Beasts: allow them again", "If one is lost, or resting after a fight.", "mythical wake");
