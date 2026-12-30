@@ -4,6 +4,12 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - Four new four-letter Guild tales with Legendary finales, appended after all 93 old entries. Updated bounties registry and hunting guide. Validated JSON, unchanged prefix and unique IDs; rewards and ranks provisional, in-game pacing pending.
 
+# Thirteen new scroll spells — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Added ten Demonic hexes/blessings and one spell in each other tradition. Existing spell IDs preserved; the already playable colonoscopies remain general Magik. New recipes, recipe advancements, shared seals and advanced scroll loot. No new contract; all steps use the existing spell engine. Static checks of new entries, costs, unique recipes and operations passed; original server/client launches passed; refreshed launch exercises all thirteen cast handlers; all numbers provisional.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.

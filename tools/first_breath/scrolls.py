@@ -34,6 +34,19 @@ dump(reg/'first_breath.json',dict(skills=rows))
 families={'frost':'ice_lance|frost|blizzard','storm':'lightning|thunder','flame':'fire|flame|heat|meteor','water':'water','wind':'wind|feather|fall|landing','stone':'stone|ground|patient|iron_body','shade':'shadow|poison|drain|intimidate|feint','sight':'sense|night','guard':'guard|shield|stance|iron_skin|barrier|stand|counter|second_skin','step':'dash|step|leap|lunge|stride|blink|haste','spirit':'holy|cure|meditate|cry|adrenaline|gravity'}
 # Explicit spell seals override generic keyword matches.
 spell_seals={
+ 'spell_wingbeat':'wind',
+ 'spell_verdant_bulwark':'guard',
+ 'spell_pocket_lighthouse':'sight',
+ 'spell_blessing_of_the_bold':'spirit',
+ 'spell_hex_of_heavy_pockets':'stone',
+ 'spell_a_favour_from_below':'spirit',
+ 'spell_borrowed_breath':'water',
+ 'spell_infernal_sanctuary':'guard',
+ 'spell_curse_of_the_squeaky_boots':'storm',
+ 'spell_emotional_damage':'shade',
+ 'spell_power_word_trip':'stone',
+ 'spell_infernal_itch':'flame',
+ 'spell_dreadful_manners':'shade',
  'spell_darkvision':'sight',
  'spell_water_breathing':'water',
  'spell_entangle':'stone',

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:moss_block",
+    "minecraft:oak_sapling",
+    "minecraft:amethyst_shard",
+    "minecraft:emerald"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_verdant_bulwark"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: Verdant Bulwark",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/guard"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:fermented_spider_eye",
+    "minecraft:glow_ink_sac",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_dreadful_manners"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: Dreadful Manners",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/shade"
+    }
+  }
+}

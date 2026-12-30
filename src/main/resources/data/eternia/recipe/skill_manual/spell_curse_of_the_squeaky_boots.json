@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:leather_boots",
+    "minecraft:note_block",
+    "minecraft:slime_ball"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_curse_of_the_squeaky_boots"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: Curse of Squeaky Boots",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/storm"
+    }
+  }
+}

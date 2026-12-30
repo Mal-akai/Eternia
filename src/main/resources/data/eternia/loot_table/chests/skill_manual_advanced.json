@@ -318,6 +318,279 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "spell_dreadful_manners"
+                },
+                "minecraft:custom_name": {
+                  "text": "Spell Scroll: Dreadful Manners",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/shade"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "spell_infernal_itch"
+                },
+                "minecraft:custom_name": {
+                  "text": "Spell Scroll: Infernal Itch",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/flame"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "spell_power_word_trip"
+                },
+                "minecraft:custom_name": {
+                  "text": "Spell Scroll: Power Word Trip",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/stone"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "spell_emotional_damage"
+                },
+                "minecraft:custom_name": {
+                  "text": "Spell Scroll: Emotional Damage",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/shade"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "spell_curse_of_the_squeaky_boots"
+                },
+                "minecraft:custom_name": {
+                  "text": "Spell Scroll: Curse of Squeaky Boots",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/storm"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "spell_infernal_sanctuary"
+                },
+                "minecraft:custom_name": {
+                  "text": "Spell Scroll: Infernal Sanctuary",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/guard"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "spell_borrowed_breath"
+                },
+                "minecraft:custom_name": {
+                  "text": "Spell Scroll: Borrowed Breath",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/water"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "spell_a_favour_from_below"
+                },
+                "minecraft:custom_name": {
+                  "text": "Spell Scroll: A Favour from Below",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/spirit"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "spell_hex_of_heavy_pockets"
+                },
+                "minecraft:custom_name": {
+                  "text": "Spell Scroll: Hex of Heavy Pockets",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/stone"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "spell_blessing_of_the_bold"
+                },
+                "minecraft:custom_name": {
+                  "text": "Spell Scroll: Blessing of the Bold",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/spirit"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "spell_pocket_lighthouse"
+                },
+                "minecraft:custom_name": {
+                  "text": "Spell Scroll: Pocket Lighthouse",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/sight"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "spell_verdant_bulwark"
+                },
+                "minecraft:custom_name": {
+                  "text": "Spell Scroll: Verdant Bulwark",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/guard"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternia:skill_book",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "skill": "spell_wingbeat"
+                },
+                "minecraft:custom_name": {
+                  "text": "Spell Scroll: Wingbeat",
+                  "color": "gold",
+                  "italic": false
+                },
+                "minecraft:item_model": "eternia:scroll/wind"
+              }
+            }
+          ]
         }
       ]
     }
