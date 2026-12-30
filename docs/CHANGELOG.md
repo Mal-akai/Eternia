@@ -1,3 +1,9 @@
+# Cindervow, the Forest's Witness — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- New naturally arriving mythical black forest stag: original layered geometry, orange runes, vines, animations and reward sprites; same 40,000 HP/60 attack as Aurelith and Ohmen. Memory records bounded footprints, with telegraphed root eruptions and breakable crown. No ritual or summon item. Added duplicate-arrival guard and server launch assertions; balance provisional. See docs/MYTHICAL_BEASTS.md.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.

@@ -12,13 +12,14 @@ Everything marked *provisional* below is Claude's first draft and waits for the 
 | --- | --- | --- | --- |
 | Aurelith | Mountains and badlands | Any time | 1 in 300 for each minute a player spends there, about five hours of play |
 | Ohmen | Plains, savannas, windswept hills | Only in a thunderstorm | 1 in 20 for each minute of storm |
+| Cindervow | Forests, birch forests, dark forests, taigas | Any time | 1 in 300 for each minute a player spends there |
 
 - It arrives 56 to 100 blocks from a player, on open, fairly level, dry ground with nothing built on it. Everyone within 200 blocks is told which way.
 - Only one of each lives at a time. A defeated one rests for seven Minecraft days.
 - **It is calm.** It wanders about, without a boss bar, until someone comes within 20 blocks or hurts it. Then it hunts them for up to 72 blocks, and calms down a minute after it loses them.
 - It leaves after five minutes with nobody within 72 blocks. If its land is unloaded for three Minecraft days, another may come and the old one is gone.
 - None come in the first five days of a world, in Peaceful, or outside the Overworld.
-- Homes are the biome tags `eternia:mythical/aurelith` and `eternia:mythical/ohmen`; everything else is at the top of `Arrival`.
+- Homes are the biome tags `eternia:mythical/aurelith`  and `eternia:mythical/ohmen`, plus `eternia:mythical/cindervow`; everything else is at the top of `Arrival`.
 
 *Provisional:* every number and both homes.
 
@@ -96,9 +97,25 @@ It also drops 16 to 32 copper blocks and 12 to 24 redstone blocks.
 
 It also drops 12 to 24 gold blocks and 8 to 16 amethyst blocks.
 
+## Cindervow, the Forest's Witness
+
+A charcoal-black stag with copper-orange runes and real, twisting vines. Its antlers resemble ancient branches rather than ordinary horns. The second bar is **Memory**: Cindervow remembers the recent footsteps of grounded enemies and draws power from those old places. Standing still or flying does not feed it; there is no persistent root entity, placed block, ritual, or summoning item.
+
+| Move | What it does |
+| --- | --- |
+| Gore | A forward antler sweep. |
+| Stamp | An orange pulse through the ground; jumping avoids it. |
+| Rootwake | The four most recent footprints glow, then roots erupt there. |
+| The Forest Remembers | At full Memory, its bounded list of up to 16 footprints glows for over three seconds before a powerful eruption. Move away from **old** tracks. A creature can only be struck once, even if circles overlap. |
+| Crown shattered | Repeated blows on the runic antlers drain Memory and eventually shatter the crown. It loses 5% of its life and takes triple damage for eight seconds. |
+
+Like every other beast of its tier: 40,000 health, 60 attack, seven-day rest, one per world. The crown grants Ember Roots, and the defeat drops one **Cinderheart** (heal half maximum health, clear Slowness every minute, reusable), plus Ember Roots (Resistance II for 20 seconds), rooted dirt and orange dye.
+
+*Provisional:* name, moves, counterplay, loot and numerical balance. No ritual exists.
+
 ## Commands (operators)
 
-- `/mythical summon aurelith` or `ohmen`
+- `/mythical summon aurelith` or `ohmen` or `cindervow`
 - `/mythical energy <0-100>`, `/mythical break` (Bankrupt or Grounded at once), `/mythical move <name>`: for every beast that is awake.
 - `/mythical wake` ends their rest, so they can come again at once.
 
