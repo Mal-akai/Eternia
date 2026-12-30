@@ -40,6 +40,12 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - Added forge-relief parchment, dark walnut, brass, embossed selection cards and socket states to the Glory shop and Systemus's gift/paid reroll pages. Nine-slice rendering preserves corner weight and existing input geometry, economy, offers, rarity descriptions and confirmation. Existing full client smoke includes these pages. No gameplay changes.
 
+# Twenty more Mythic and Transcendent abilities with skills of their own — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Twenty existing paths now have five native personal rules or symmetric fields apiece; all original ability IDs stay intact. Every new skill is rated and has original pixel art. Launch coverage casts all 100 and exercises each path. Numbers are provisional.
+
 # Woodland surprises and Gobbler collection expansion — 30 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.
@@ -53,12 +59,6 @@ Author: Aristotle. Requested by GOD/Noxys after v1 rejection.
 - 126 independently textured cuboids, animated by the vanilla humanoid pose. Layered mail, plates, trim and gems; four matching shaded icons rendered from the model. Replaced only the solid Mythril model hook and art. Preserved item IDs, original plans and stats. Generated and inspected exact geometry previews; original full server/client launch passed; worn animation inspection pending. See docs/art/MYTHRIL_ARMOUR.md.
 
 # Living World flora and Nature Control — 29 Dec 2026
-
-# Twenty more Mythic and Transcendent abilities with skills of their own — 30 Dec 2026
-
-Author: Aristotle. Requested by GOD/Noxys.
-
-- Twenty existing paths now have five native personal rules or symmetric fields apiece; all original ability IDs stay intact. Every new skill is rated and has original pixel art. Launch coverage casts all 100 and exercises each path. Numbers are provisional.
 
 Author: Aristotle. Requested by GOD/Noxys.
 
