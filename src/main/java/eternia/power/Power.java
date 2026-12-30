@@ -50,9 +50,11 @@ public final class Power {
         float amount = eternia.dev.EventHorizon.refraction(event) * Resistances.multiplier(target, source);
         // Magika circuits (general, any affinity): Power raises magical damage you deal; Ward lowers magical damage you take.
         boolean magical = source.is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC) || source.is(net.minecraft.world.damagesource.DamageTypes.MAGIC);
-        if (magical && source.getEntity() instanceof net.minecraft.server.level.ServerPlayer caster) amount *= (float) (eternia.artisans.PlayerPoints.circuitPower(caster) * eternia.forging.Metals.magic(caster));
+        // A skill also takes the rarity of its ability, the body behind it and the soul (Might).
+        amount *= (float) eternia.progress.Might.hit(source, target, magical);
         if (magical && target instanceof net.minecraft.server.level.ServerPlayer victim) amount *= (float) eternia.artisans.PlayerPoints.circuitWard(victim);
         Hit hit = Hit.read(source);
+        if (hit.armourBypass() > 0) event.addReductionModifier(net.neoforged.neoforge.common.damagesource.DamageContainer.Reduction.ARMOR, (container, less) -> less * (1 - hit.armourBypass()));
         // Dodge and critical hits (#28): every stat defaults to 0, so only gear and soul perks that raise them matter.
         // Crits only for player attackers for now (Dragonkind dragons resolve their own crits).
         LivingEntity attacker = source.getEntity() instanceof LivingEntity l ? l : null;

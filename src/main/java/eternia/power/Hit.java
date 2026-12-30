@@ -18,7 +18,7 @@ public final class Hit {
     private static final Hit PLAIN = new Hit();
 
     private Element element = Element.NONE;
-    private float resistBypass, barrierBypass;
+    private float resistBypass, barrierBypass, armourBypass;
     private boolean undodgeable, spiritual;
     private Order order = Order.ORDINARY;
 
@@ -30,6 +30,8 @@ public final class Hit {
     public Hit element(Element e) { element = e == null ? Element.NONE : e; return this; }
     public Hit resistBypass(float levels) { resistBypass = Math.max(0, levels); return this; }
     public Hit barrierBypass(float levels) { barrierBypass = Math.max(0, levels); return this; }
+    /** The part of the target's worn armour this hit ignores, 0 to 1. */
+    public Hit armourBypass(float part) { armourBypass = Math.clamp(part, 0, 1); return this; }
     public Hit undodgeable() { undodgeable = true; return this; }
     /** The hit also wounds the soul (Spirit). */
     public Hit spiritual() { spiritual = true; return this; }
@@ -37,6 +39,7 @@ public final class Hit {
 
     public Element element() { return element; }
     public float resistBypass() { return resistBypass; }
+    public float armourBypass() { return armourBypass; }
     public float barrierBypass() { return barrierBypass; }
     public boolean isUndodgeable() { return undodgeable; }
     public Order order() { return order; }

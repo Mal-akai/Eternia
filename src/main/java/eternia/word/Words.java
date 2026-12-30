@@ -106,7 +106,10 @@ public final class Words {
         if (!p.isCreative() && soul.current() < cost) { p.sendOverlayMessage(Component.literal("Not enough Tao (" + cost + " needed)")); return; }
         eternia.vfx.PowerVisuals.consume(p);
         eternia.vfx.CastPose.play(p, eternia.power.Vfx.aimed(p, 24) != null ? eternia.vfx.CastPose.THRUST : eternia.vfx.CastPose.RAISE);
-        if (!x.cast().apply(p, enlightened) && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal("Nothing answers your Word")); return; }
+        boolean answered;
+        eternia.progress.Might.word(p);
+        try { answered = x.cast().apply(p, enlightened); } finally { eternia.progress.Might.end(); }
+        if (!answered && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal("Nothing answers your Word")); return; }
         if (!p.isCreative()) soul.drain(cost);
         mine.put(idx, new long[]{now + x.cooldownTicks(), x.cooldownTicks()});
         if (eternia.vfx.PowerVisuals.consume(p)) return;

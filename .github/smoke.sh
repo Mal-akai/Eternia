@@ -35,7 +35,9 @@ grep -q "Eternia smoke: mythical beasts OK" smoke-server.log || fail "mythical b
 grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "mimics FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls: $(grep -o "living souls FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: undead forms OK" smoke-server.log || fail "undead forms: $(grep -o "undead forms FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: damage and duels OK" smoke-server.log || fail "damage and fights between players: $(grep -o "damage and duels FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: demonkind OK" smoke-server.log || fail "demonkind: $(grep -o "demonkind FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: bodies OK" smoke-server.log || fail "bodies of dead players: $(grep -o "bodies FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: hearts kept OK" smoke-server.log || fail "health after coming back: $(grep -o "hearts kept FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: playtest tools OK" smoke-server.log || fail "playtest menu: $(grep -o "playtest tools FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: guards and duels OK" smoke-server.log || fail "guards and duels: $(grep -o "guards and duels FAILED.*" smoke-server.log | head -1)" smoke-server.log
@@ -75,6 +77,9 @@ echo "--- client run arguments"; grep -i "quickplay" build/moddev/clientRunProgr
 echo "--- client (exit $code)"; show smoke-client.log
 check_crash smoke-client.log
 grep -q "\-atlas" smoke-client.log || fail "client never loaded textures (graphics did not start)" smoke-client.log
+# The One must stand in front of the White Room's sky even when the sky arrived later: his dark leg, not pale sky (78), is here.
+leg=$(convert screens/ui-16-the-one-close.png -crop 16x16+575+430 +repage -colorspace Gray -format '%[fx:int(100*mean)]' info: 2>/dev/null)
+[ "${leg:-100}" -lt 50 ] || fail "The One is invisible in the White Room (brightness ${leg:-no picture})" smoke-client.log
 grep -q "Eternia smoke: enchantment visuals OK" smoke-client.log || fail "enchantment visuals: $(grep -o "enchantment visuals FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: enchanting table OK" smoke-client.log || fail "enchanting table: $(grep -o "enchanting table FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: enchanting by hand OK" smoke-client.log || fail "a traced pattern did not enchant the item on the screen" smoke-client.log

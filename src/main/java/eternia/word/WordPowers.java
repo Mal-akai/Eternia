@@ -89,7 +89,7 @@ public final class WordPowers {
             var t = aimed(p, 12);
             if (t == null) return false;
             var src = p.damageSources().playerAttack(p);
-            Hit.of(src).resistBypass(1).barrierBypass(1);
+            Hit.of(src).resistBypass(1).barrierBypass(1).armourBypass(.8f);
             t.hurtServer(level(p), src, en ? 12f : 6f);
             if (en) t.addEffect(new MobEffectInstance(Status.FATAL_POISON, 80, 0), p);
             level(p).sendParticles(ParticleTypes.SWEEP_ATTACK, t.getX(), t.getY() + t.getBbHeight() / 2, t.getZ(), 1, 0, 0, 0, 0);
@@ -249,7 +249,7 @@ public final class WordPowers {
                 level(p).sendParticles(ParticleTypes.SWEEP_ATTACK, t.getX(), t.getY() + 1, t.getZ(), 2, 0.3, 0.3, 0.3, 0); return true; })
             .cap("Severing Arc", "One cut through everything in front of you; armour barely helps.", 35, 12, (p, en) -> {
                 int n = 0;
-                for (var e : front(p, 6, 0.3)) { var src = p.damageSources().playerAttack(p); Hit.of(src).resistBypass(1).barrierBypass(1); e.hurtServer(level(p), src, 9f); if (++n >= 6) break; }
+                for (var e : front(p, 6, 0.3)) { var src = p.damageSources().playerAttack(p); Hit.of(src).resistBypass(1).barrierBypass(1).armourBypass(.8f); e.hurtServer(level(p), src, 9f); if (++n >= 6) break; }
                 sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, 0.7f); fx(p, ParticleTypes.SWEEP_ATTACK, 4); return n > 0; });
         kit("HASTEN")
             .two("Blur", "Burst forward faster than the eye.", "Further, and you stay quick.", 10, 4, (p, en) -> {
@@ -379,7 +379,7 @@ public final class WordPowers {
                 fx(p, ParticleTypes.NOTE, 15); return true; })
             .cap("Shatterpoint", "Find what you look at's breaking frequency: huge sound damage through armour.", 40, 16, (p, en) -> {
                 var t = foe(p, 16); if (t == null) return false;
-                var src = p.damageSources().playerAttack(p); Hit.of(src).element(Element.SOUND).resistBypass(1);
+                var src = p.damageSources().playerAttack(p); Hit.of(src).element(Element.SOUND).resistBypass(1).armourBypass(1);
                 t.hurtServer(level(p), src, 14f); eff(p, t, MobEffects.NAUSEA, 120, 0);
                 level(p).sendParticles(ParticleTypes.SONIC_BOOM, t.getX(), t.getY() + 1, t.getZ(), 1, 0, 0, 0, 0); sound(p, SoundEvents.WARDEN_SONIC_BOOM, 0.8f); return true; });
 
@@ -427,7 +427,8 @@ public final class WordPowers {
         kit("ECHO")
             .ex("Echo Strike", "Your last blow strikes again, at what you look at.", "The echo is louder.", 1, 15, 6, (p, en) -> {
                 Float last = LAST_DEALT.get(p.getUUID()); if (last == null) return false;
-                return one(foe(p, 16), t -> hurt(p, t, Math.min(last * (en ? 1.2f : 1f), en ? 30f : 20f), Element.SOUND)); })
+                float most = (float) ((en ? 30 : 20) * eternia.progress.Might.reach(p));
+                return one(foe(p, 16), t -> eternia.progress.Might.exact(() -> hurt(p, t, Math.min(last * (en ? 1.2f : 1f), most), Element.SOUND))); })
             .two("Echolocation", "Hear the shape of the world: every creature nearby glows and you see in the dark.", "Further.", 10, 15, (p, en) -> {
                 for (var e : near(p, en ? 40 : 24, true)) e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0), p);
                 p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0)); return true; })
@@ -438,7 +439,7 @@ public final class WordPowers {
                 for (var e : near(p, 7)) { hurt(p, e, en ? 5f : 3f, Element.FIRE); eff(p, e, MobEffects.WEAKNESS, 100, 0); eff(p, e, MobEffects.SLOWNESS, 100, 0); }
                 p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 300, 0)); fx(p, ParticleTypes.SMALL_FLAME, 40); weather(p, eternia.power.Vfx.Theme.FIRE, 7); return true; })
             .cap("Melting Point", "Heat what you look at past its melting point: heavy fire damage through armour.", 40, 14, (p, en) -> one(foe(p, 18), t -> {
-                var src = p.damageSources().playerAttack(p); Hit.of(src).element(Element.FIRE).resistBypass(0.5f);
+                var src = p.damageSources().playerAttack(p); Hit.of(src).element(Element.FIRE).resistBypass(0.5f).armourBypass(1);
                 t.hurtServer(level(p), src, 13f); t.setRemainingFireTicks(Math.max(t.getRemainingFireTicks(), 120)); fx(p, ParticleTypes.LAVA, 10); }));
         kit("COOL")
             .ex("Chill", "Chill what you look at: it slows and starts to freeze.", "Colder.", 1, 10, 5, (p, en) -> one(foe(p, 16), t -> { eff(p, t, MobEffects.SLOWNESS, 100, en ? 2 : 1); t.setTicksFrozen(t.getTicksRequiredToFreeze() + 60); hurt(p, t, 2f, Element.ICE); }))
@@ -513,7 +514,7 @@ public final class WordPowers {
         kit("TEMPER")
             .ex("Temper Body", "Temper yourself: harder and stronger for a while.", "Longer.", 1, 15, 30, (p, en) -> { p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, en ? 600 : 300, 0)); p.addEffect(new MobEffectInstance(Status.STRENGTHEN, en ? 600 : 300, 0)); return true; })
             .two("Tempered Strike", "A blow tempered to a fine edge, at the foe in front of you.", "Harder.", 15, 6, (p, en) -> one(foe(p, p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE) + 1), t -> {
-                hurt(p, t, (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE) + (en ? 7f : 4f), null); sound(p, SoundEvents.ANVIL_LAND, 1.6f); }))
+                hurt(p, t, (float) eternia.progress.Might.blade(p) + (en ? 7f : 4f), null); sound(p, SoundEvents.ANVIL_LAND, 1.6f); }))
             .cap("Forged in Fire", "Become forged steel: strong, hard and unburnable.", 45, 50, (p, en) -> {
                 p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 300, 0)); p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 300, 1)); p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 300, 1));
                 fx(p, ParticleTypes.FLAME, 30); sound(p, SoundEvents.ANVIL_LAND, 0.7f); return true; });

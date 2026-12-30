@@ -64,6 +64,16 @@ public final class PlayerPoints {
     public static int staminaMax(ServerPlayer p) { return Cultivation.staminaMax(d(p)); }
     public static int mana(ServerPlayer p) { return Cultivation.mana(d(p)); }
     public static int manaMax(ServerPlayer p) { return Cultivation.manaMax(d(p)); }
+    /** Rank of Melee strength, or what the soul gives in its place. */
+    public static double strengthRank(ServerPlayer p) { return Body.reach(d(p), 2); }
+    /** Whether the soul is mending a rested body right now. */
+    public static boolean mending() { return Cultivation.mending; }
+    /** What the soul tree adds to the Mana and Stamina that skills are paid with. */
+    public static void treePools(ServerPlayer p, int mana, int stamina) {
+        var d = d(p);
+        if (d.getIntOr("treeMana", 0) == mana && d.getIntOr("treeStamina", 0) == stamina) return;
+        d.putInt("treeMana", mana); d.putInt("treeStamina", stamina); dirty(p);
+    }
     /** Magika circuit multipliers (general, any affinity): effect duration, magical damage, healing/shields, Mana cooldowns, magical damage taken. */
     public static double circuitDuration(ServerPlayer p) { return Circuits.duration(d(p)); }
     public static double circuitPower(ServerPlayer p) { return Circuits.power(d(p)); }
@@ -75,6 +85,18 @@ public final class PlayerPoints {
     public static boolean payMana(ServerPlayer p, int n) { boolean ok = Cultivation.payMana(d(p), n); if (ok) { dirty(p); if (n > 0) Training.exercise(p, Training.Kind.MAGIKA); } return ok; }
     /** Launch test for how points are earned. */
     public static String testTraining(ServerPlayer p) { return Training.test(p); }
+    /** Death: this share (0 to 1) of the Tao held now stays with the body. Returns how much. */
+    public static int leaveTao(ServerPlayer p, double share) {
+        var d = d(p); int now = Tao.current(d), left = (int) Math.floor(now * share);
+        if (left > 0) { d.putInt("taoLeft", now - left); dirty(p); }
+        return left;
+    }
+    /** The Tao comes back with the body. What the soul has no room for goes to Gaia's sun. */
+    public static void returnTao(ServerPlayer p, int amount) {
+        int got = Tao.restore(d(p), amount, false);
+        if (got > 0) dirty(p);
+        eternia.life.GaiaSun.get(p.level().getServer()).overflow(amount - got);
+    }
     public static void restoreStamina(ServerPlayer p, int n) {
         var d = d(p); d.putInt("stamina", Math.min(Cultivation.staminaMax(d), Cultivation.stamina(d) + Math.max(0, n))); dirty(p);
     }

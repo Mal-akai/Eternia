@@ -83,7 +83,7 @@ final class Even {
         for (var c : CHAINS.values()) if (c.all.contains(e.getEntity()) && Uniques.now(c.by.level()) < c.until) {
             float half = Math.min(e.getHealthDamage(), e.getEntity().getMaxHealth()) * 0.5f;   // nobody shares more health than there was
             sharing = true;
-            try { for (var o : List.copyOf(c.all)) if (o != e.getEntity() && !Laws.gone(o, c.by)) { Laws.hurt(c.by, o, half); Laws.puff(o, ParticleTypes.DAMAGE_INDICATOR, 3); } } finally { sharing = false; }
+            try { for (var o : List.copyOf(c.all)) if (o != e.getEntity() && !Laws.gone(o, c.by)) { eternia.progress.Might.exact(() -> Laws.hurt(c.by, o, half)); Laws.puff(o, ParticleTypes.DAMAGE_INDICATOR, 3); } } finally { sharing = false; }
             return;
         }
     }

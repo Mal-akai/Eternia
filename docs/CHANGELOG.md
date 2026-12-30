@@ -5,6 +5,44 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# V0.12.0, and new version numbers — 30 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys. Rules: [VERSIONS.md](VERSIONS.md).
+
+- **V0.12.0** holds the three entries below: the death system, percentages and gentler dungeons, and The One made visible.
+- **The middle number goes up for each new section**, the last one for fixes. A pull request with a new section changes `version.txt`.
+- **Test builds use no number** and share one "Test builds" page. The newest finished version is marked **Latest**.
+
+# The One is visible again — 29 Dec 2026
+
+Author: Claude. Reported by GOD/Noxys from the player test.
+
+- **The One no longer vanishes in the White Room.** His new body does not hide what is behind it from later drawing, so when the white sky reached a player's game after him, it painted over him. The sky is now always drawn first.
+- **He can be seen from far away.** Walking about 20 blocks back used to put him outside the sky dome.
+- The launch test raises the sky after him and checks that he is still there.
+
+# Get your body back: the Soul Run — 29 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys: "a way for players to be able to get their bodies back in a fun but balanced way rather than having to travel 5000 blocks away and dying 6 times on the way". Names and numbers are Claude's drafts. All rules: [DEATH.md](DEATH.md).
+
+- **Your items stay safe in your body** when you die. It never despawns and nobody can loot it. **20% of your Tao** waits there too.
+- **Soul Run (free):** become a ghost 140 blocks from your body, however far away it is, and **race the Reaper** to it. Grab the soul lights to knock him back.
+- **Or** pay **1 God Coin**, walk there, or let **a friend** touch the body and send it home.
+- Caught? You lose a bit of that Tao. After **3** tries the body comes home by itself. Dying again and again makes the Reaper faster.
+- **O** or `/body` opens the choice.
+
+# Percentages, fairer duels and gentler dungeons — 30 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys. Numbers are Claude's drafts. Everything about it: [SCALING.md](SCALING.md).
+
+- **Damage grows in percentages that add up:** rarity up to **+25%**, practice +60%, strength or Magika about +50%, a free soul up to +200%.
+- **Players take 65% less from skills**, so no single skill decides a duel.
+- **Health grows too:** +2.5% for every body rank, and up to +400% from a free soul.
+- **Key dungeon monsters hit much less hard:** a Common one deals **5 instead of 15**, its guardian **8 instead of 32**. Higher keys drop even more.
+- **Awakened, Ascendant and Sovereign monsters** have less health and damage.
+- **Very high health shows as one row of hearts and a number.**
+- **Fixed:** Shatterpoint goes through armour, shields from skills hold, and the Soul Tree's Mana and Stamina perks fill your real pools.
+
 # Science: Ages 1 and 2 are complete — 29 Dec 2026
 
 Author: Claude. All 12 technologies of the first two ages can be learned now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).

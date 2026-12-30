@@ -120,6 +120,14 @@ public final class WhiteRoom {
         if (found.isEmpty()) eternia.vfx.SpellFx.spawn(room, at, kind, 0xffffff, size, 20 * 60 * 20, null, 0);
     }
 
+    /** Launch test: takes the sky away; {@link #scenery} raises a new one within a second, now later than The One. */
+    public static void testLateSky(net.minecraft.server.MinecraftServer server) {
+        var room = server.getLevel(DIMENSION);
+        if (room == null) return;
+        var at = new net.minecraft.world.phys.Vec3(0.5, FLOOR, 0.5);
+        for (var sky : room.getEntitiesOfClass(eternia.vfx.SpellFx.class, new net.minecraft.world.phys.AABB(at, at).inflate(6), e -> e.kind() == eternia.vfx.SpellFx.WHITE_SKY)) sky.discard();
+    }
+
     /** Rooms made by older builds had a white floor, water carpet and block planets: clear them once, for good. */
     static void modernize(ServerLevel room) {
         if (!room.getBlockState(new BlockPos(3, FLOOR, 3)).is(STILL_WATER.get()) && room.getBlockState(new BlockPos(3, FLOOR - 1, 3)).is(Blocks.BARRIER)) return;
