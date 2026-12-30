@@ -109,7 +109,7 @@ final class Suit {
         return true;
     }
 
-    static final class Plate extends Item {
+    static class Plate extends Item {
         Plate(Properties p) { super(p); }
         @Override public void appendHoverText(ItemStack s, TooltipContext c, TooltipDisplay d, Consumer<Component> out, TooltipFlag f) {
             for (String line : List.of("Wear **all 4 pieces** and carry a charged **Mana Battery**:", "{+40% stronger}, {+30% faster}, digs {+25% faster}, jumps **2 blocks**, falls **10** unhurt.",

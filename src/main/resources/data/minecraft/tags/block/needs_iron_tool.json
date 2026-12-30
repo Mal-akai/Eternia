@@ -8,6 +8,7 @@
     "eternia:atomic_reactor",
     "eternia:atom_bomb",
     "eternia:fusion_reactor",
-    "eternia:neutrino_bomb"
+    "eternia:neutrino_bomb",
+    "eternia:nth_forge"
   ]
 }

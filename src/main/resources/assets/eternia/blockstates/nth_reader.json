@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"eternia:block/nth_reader"},"facing=east":{"model":"eternia:block/nth_reader","y":90},"facing=south":{"model":"eternia:block/nth_reader","y":180},"facing=west":{"model":"eternia:block/nth_reader","y":270}}}

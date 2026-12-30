@@ -301,16 +301,50 @@ An Atom Bomb in a jacket of Star Metal, with the same 30 seconds that **anyone c
 
 Arcana keeps the shape a soul gave it while a field that keeps flipping holds it, as in a real ion trap. **Use it on the body of a friend who died**, then right-click where they are needed. They get a question in chat, and if they press **[STAND UP]** they are there with everything they had. It takes **500 W** from a Mana Battery you carry, 5 minutes each. **When the power is gone, the soul slips out** and is back at its body. Nobody is moved without saying yes, or out of a fight or a dungeon.
 
+### Nth Forge
+
+Nth Metal is a fragment of the Garden and **swallows heat**, so no fire softens it. A star can. Within **3 blocks of a Fusion Reactor that burns by itself**, with 20 kW, a dropper on top and a barrel underneath, **1 Nth Metal and 3 Star Metal become 3 Aetherium** in 30 seconds. A Smithing Table makes 2 of the same. While it works, the metal drinks 3 million degrees a second out of the plasma: a reactor with its full field carries one forge, and a weak one goes out. A **Smithing Table within 5 blocks** counts as an enchanted forge, so Aetherium and Nth Metal can be worked there. Nothing makes Nth Metal itself.
+
+### Garden Core
+
+Nth Metal turns any energy into Tao. **A fifth always ends up as heat** (correction 9). It drinks 20 kW from a cable, and what the cable does not bring it takes from **charged iron** beside it at 2 kJ for 1 Mana. **8 kJ make 1 Tao**, so it makes 2 a second at full power, holds 200, and gives everyone **within 8 blocks** up to 5 a second. **It fills a soul and never raises its maximum.** That still has to be earned. Two cores can't feed each other: only 80% comes through each time.
+
+### Nullifying Field
+
+It flips ten million times a second. Mana is heavy, so it only shivers in place, the way heavy ions do in a fast field, and **Mana that can't move does nothing**. Within **12 blocks**: no spells, no Tao, **good effects end** (a beacon's come back outside), and blows lose what training, circuits and the soul add to them. **Muscle, weapons, Stamina, machines and guns are as they were.** Whoever built it is in it too. It needs no Mana, but 15 kW.
+
+### Decaying Field
+
+One south pole that never lets up strips the Mana from magikas, and they starve. Within **12 blocks**, at 8 kW:
+
+- **Players lose half a percent of their max Mana every second, for good, down to half.** That is about 100 seconds, with a warning on screen the whole time.
+- **Creatures lose their magic for good** after 1 minute.
+- **It can be healed.** A serum of your own blood with an **Echo Shard**, from the Gene Lab, grows back a quarter of what you have (200 at least). Only a whole body can grow extra magikas.
+
+### Nth Reader
+
+The Soul Reader with an eye of Nth Metal, which reaches below the soul. Its Soul Record also has **the Word**, what it means, its affinity and how awakened it is. Nothing can be measured without disturbing it, so **whoever is read always feels it**: a warning in chat and a spinning head, and **8 seconds to step off**. Nth Energy is not in the mod yet, so it is not in the record.
+
+### Phase Suit
+
+A chest plate for the Exo-Suit. Electrons tunnel through walls, but for a person the odds are hopeless. Charged Nth Metal goes round the wall instead, through the Nth dimension.
+
+- **Sneak and right-click a wall with an empty hand** to step through, up to **6 blocks** thick, every 12 seconds. 20 kJ from a Mana Battery you carry. Bedrock and dungeon walls stop it.
+- Every **10 seconds one blow, shot or spell goes straight through you**, for 10 kJ. Falls, fire and drowning don't.
+- It needs the **whole suit**, and does everything the Exo-Suit chest plate does.
+
 Test values, chosen for play and not measured in any lab: how much heat a block of graphite or water stands for, what each dose does, the size of the bomb, 2 Mana per ingot, the 10 minute half-life, how fast lines work, 2 Mana per point of spell damage, 2 kJ per Mana, wind speeds, what the suit and golems use, 500 J for each point of hardness (real rock takes thousands of times more).
 
 ## For developers
 
-Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards, `Packs` batteries and the drill, `Coilgun`, `Jammer` the Spell Breaker, `Suit` the Exo-Suit, `Worker` golems, `Computer` the Rune Computer, `Atom` the reactor, the bomb and radiation, `Fields` the Pacifying Field and the foundry, `Reader` the Soul Reader, `Lab` the Gene Lab, `Ring` the smasher and fusion, `Pads` the Teleport Pads, `Neutrino` its bomb, `SoulJar`. The Oversaturation Field is in `Fields`. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
+Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards, `Packs` batteries and the drill, `Coilgun`, `Jammer` the Spell Breaker, `Suit` the Exo-Suit, `Worker` golems, `Computer` the Rune Computer, `Atom` the reactor, the bomb and radiation, `Fields` the Pacifying Field and the foundry, `Reader` the Soul Reader, `Lab` the Gene Lab, `Ring` the smasher and fusion, `Pads` the Teleport Pads, `Neutrino` its bomb, `SoulJar`, `Garden` everything of Age 7 (its reader is `Reader.Deep`). The Oversaturation Field is in `Fields`. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
 
 Age 3 sources: resistivity of copper 1.72e-8 ohm metres (textbook); John Freau's rule for spark length is an empirical one from hobby Tesla coils; wood and coal gas cars of the 1940s.
 
 Age 5 sources: the Way-Wigner decay rule, 6 to 7% decay heat after shutdown and the 4 Sv median lethal dose are textbook values; electromagnetic sorting of uranium is how the calutrons at Oak Ridge worked.
 
 Age 6 sources: beam rigidity p = 0.3 B r is the textbook rule for ring accelerators; ignition by alpha heating, a fifth of deuterium-tritium fusion energy staying in the plasma, and about 150 million °C as the working point are the usual design values for tokamaks. Here heavy hydrogen alone behaves like that mix.
+
+Age 7 sources: tungsten's melting point and the drift of heavy ions in fast fields are textbook values; tunnelling odds fall exponentially with mass and thickness.
 
 Sources: symmetrical Maxwell equations and the force on a magnetic charge, arXiv physics/0508099. Fission energy and the neutrinos' share, arXiv 1212.6625. Curie temperatures, supermagnete.de. Wind power, Betz limit, steam pressure against temperature and the Carnot limit are textbook formulas; the boiler uses the engineer's rule (T/100)⁴ bar, which gives 10.5 at 180 °C where steam tables say 10.0.

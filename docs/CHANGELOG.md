@@ -5,6 +5,17 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Science Age 7: the Garden — 30 Dec 2026
+
+Author: Claude. Six more technologies, 42 of 48 now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).
+
+- **Phase Suit:** a chest plate for the Exo-Suit. **Sneak and right-click a wall to walk through it.** Every 10 seconds **one blow goes straight through you**.
+- **Nullifying Field:** within 12 blocks **magic is off**: no Mana, no Tao, no good effects, no trained strength. **Fists and guns still work.**
+- **Decaying Field:** kills max Mana **for good, down to half**. **A Gene Lab with an Echo Shard heals it.**
+- **Nth Reader:** reads anyone's **Word**. They always feel it and can step off.
+- **Garden Core:** turns electricity or Mana into **Tao** for everyone within 8 blocks. It never raises your maximum.
+- **Nth Forge:** beside a burning Fusion Reactor, **3 Aetherium instead of 2**.
+
 # Science Age 6: fusion, neutrinos and teleporting — 30 Dec 2026
 
 Author: Claude. Six more technologies, 36 of 48 now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).

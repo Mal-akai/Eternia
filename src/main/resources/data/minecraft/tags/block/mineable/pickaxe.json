@@ -73,6 +73,11 @@
     "eternia:fusion_reactor",
     "eternia:oversaturation_field",
     "eternia:teleport_pad",
-    "eternia:neutrino_bomb"
+    "eternia:neutrino_bomb",
+    "eternia:nth_forge",
+    "eternia:garden_core",
+    "eternia:nullifying_field",
+    "eternia:decaying_field",
+    "eternia:nth_reader"
   ]
 }

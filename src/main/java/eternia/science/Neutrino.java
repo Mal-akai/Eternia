@@ -34,7 +34,7 @@ final class Neutrino {
     static final class Bomb extends Atom.Bomb {
         Bomb(Properties p) { super(p); }
         @Override String warning() { return "**Neutrino Bomb.** {-No wall helps.} **Only land drained of Mana is safe**, or 64 blocks."; }
-        @Override void go(ServerLevel l, BlockPos at) { blow(l, at); }
+        @Override void go(ServerLevel l, BlockPos at) { Research.nearby(l, at, "w7", RANGE * 2); blow(l, at); }
     }
 
     /** How full of Mana the land is here, from 0 to 1. It is what neutrinos hit. */

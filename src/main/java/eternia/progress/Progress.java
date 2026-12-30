@@ -309,7 +309,7 @@ public final class Progress {
         if (refusal == null) refusal = eternia.race.Demon.blocked(p, ability.id());
         if (refusal == null) refusal = eternia.race.Legends.silenced(p, ability);
         if (ability.fuel() == Ability.Fuel.MANA && eternia.science.Jammer.jams(p)) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.WHY)); return; }
-        if (ability.fuel() != Ability.Fuel.STAMINA && eternia.science.Jammer.bursts(p)) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.BURST)); return; }
+        if (ability.fuel() != Ability.Fuel.STAMINA && eternia.science.Jammer.bursts(p)) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.nulls(p) ? eternia.science.Jammer.NULLED : eternia.science.Jammer.BURST)); return; }
         if (refusal != null) { p.sendOverlayMessage(Component.literal(refusal)); return; }
         if (eternia.unique.Uniques.again(p, ability.id())) return;   // letting go, or changing a choice
         long now = p.level().getGameTime();

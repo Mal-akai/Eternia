@@ -120,8 +120,8 @@ public final class ScienceTest {
             check(Research.knows(p, "m1"), "learned after its time");
             Research.ask(p, new ScienceSync.Ask("m1", 0));
             check(p.getInventory().countItem(Science.PARTS.get()) == 2 && p.getInventory().countItem(Items.IRON_INGOT) == 3 && p.getInventory().countItem(Items.COPPER_INGOT) == 1, "building pays its cost");
-            check(Research.grant(p, "all") == 35 && Research.knows(p, "p2"), "granting everything");
-            check(Research.clear(p, "m1") == 1 && !Research.knows(p, "m1") && Research.clear(p, "all") == 35, "clearing");
+            check(Research.grant(p, "all") == 41 && Research.knows(p, "p2"), "granting everything");
+            check(Research.clear(p, "m1") == 1 && !Research.knows(p, "m1") && Research.clear(p, "all") == 41, "clearing");
             // A spell from the east is caught by a ward on that side only, and a full ward lets the rest through.
             p.teleportTo(9.5, 290, 9.5);
             var ward = new BlockPos(11, 290, 9);
@@ -136,6 +136,7 @@ public final class ScienceTest {
             thinking(l, a, p);
             atoms(l, a, p);
             particles(l, a, p);
+            garden(l, a, p);
             ManaField.of(l).step(l, l.getGameTime());
         } finally {
             Mock.leave(p);
@@ -1047,6 +1048,150 @@ public final class ScienceTest {
             SoulJar.second(p); SoulJar.second(p);
             check(SoulJar.held(jar) == null, "gone with the power");
         } finally { eternia.dev.Mock.leave(friend); p.getInventory().clearContent(); }
+    }
+
+    /** The Nth Forge, the Garden Core, the two fields that end magic, the Nth Reader and the Phase Suit. */
+    private static void garden(ServerLevel l, BlockPos a, net.minecraft.server.level.ServerPlayer p) {
+        long now = l.getGameTime();
+        for (int x = -2; x < 12; x++) for (int z = -2; z < 6; z++) for (int y = -1; y < 6; y++) put(l, a.offset(x, y, z), y < 0 ? Blocks.STONE : Blocks.AIR);
+        l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(a), 2);
+        var nth = eternia.forging.Forging.HIIHIIROKANE.get(); var star = eternia.forging.Forging.ORICHALCUM.get(); var aether = eternia.forging.Forging.AETHERIUM.get();
+
+        // The forge: cold next to a dead reactor, 3 Aetherium next to a burning one, and it takes the reactor's heat.
+        var w = new Works(); var atoms = new Atom();
+        put(l, a, Blocks.BARREL); put(l, a.above(), Science.NTH_FORGE.get()); put(l, a.above(2), Blocks.DROPPER); put(l, a.offset(3, 1, 0), Science.FUSION.get());
+        var top = (net.minecraft.world.Container) l.getBlockEntity(a.above(2)); var barrel = (net.minecraft.world.Container) l.getBlockEntity(a);
+        top.setItem(0, new ItemStack(nth, 2)); top.setItem(1, new ItemStack(star, 8));
+        for (int i = 0; i < 40; i++) { w.charge(a.above(), 20e3); Garden.Forge.run(l, a.above(), atoms, w); }
+        check(barrel.countItem(aether) == 0, "no star, no Aetherium");
+        atoms.core(a.offset(3, 1, 0)).temp = 190;
+        for (int i = 0; i < 30; i++) { w.charge(a.above(), 20e3); Garden.Forge.run(l, a.above(), atoms, w); }
+        check(barrel.countItem(aether) == 3 && top.countItem(nth) == 1 && top.countItem(star) == 5 && near(atoms.core(a.offset(3, 1, 0)).temp, 100, .01), "three Aetherium: " + barrel.countItem(aether) + ", " + atoms.core(a.offset(3, 1, 0)).temp);
+        // A reactor that is fed carries the forge without going out.
+        var r = new Atom.Core(); r.fuel = Ring.Fusion.CELL; r.temp = 180;
+        for (int i = 0; i < 900; i++) { Ring.Fusion.burn(r, 64, 0); r.temp -= Garden.Forge.DRINKS; }
+        check(r.temp > Ring.Fusion.LIT + 10, "the star keeps burning: " + r.temp);
+        for (int y = 0; y < 3; y++) l.removeBlock(a.above(y), false);
+        l.removeBlock(a.offset(3, 1, 0), false);
+        l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(a).inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
+
+        // The core: a fifth is lost, it fills and never overfills, and iron can feed it too.
+        Fields.Saturator.UP.clear();   // the one from the last test has a second left
+        w = new Works(); var f = new ManaField();
+        put(l, a, Science.CORE.get());
+        p.teleportTo(a.getX() + 30.5, a.getY(), a.getZ() + .5);
+        for (int i = 0; i < 10; i++) { w.charge(a, 20e3); Garden.Core.run(l, a, w, f); }
+        check(near(w.cut(a), 20, 1e-6), "200 kJ are 20 Tao: " + w.cut(a));
+        put(l, a.above(), Blocks.IRON_BLOCK); f.set(a.above(), 18, now);
+        w.charge(a, 0);
+        Garden.Core.run(l, a, w, f);
+        check(near(f.get(a.above()), 8, 1e-6) && near(w.cut(a), 22, 1e-6), "ten Mana are two Tao: " + f.get(a.above()) + ", " + w.cut(a));
+        f.set(a.above(), 0, now); w.charge(a, 0);
+        p.teleportTo(a.getX() + 2.5, a.getY(), a.getZ() + .5);
+        PlayerPoints.leaveTao(p, 1);
+        var soul = eternia.life.Souls.of(p);
+        check(soul.current() == 0, "an empty soul");
+        int gave = 0;
+        for (int i = 0; i < 40; i++) { w.charge(a, 20e3); gave += Garden.Core.run(l, a, w, f); }
+        soul = eternia.life.Souls.of(p);
+        check(soul.current() == Math.min(soul.capacity(), gave) && gave >= Math.min(soul.capacity(), 90) && gave <= soul.capacity(), "it fills a soul: " + gave + " of " + soul.capacity());
+        put(l, a, Blocks.AIR); put(l, a.above(), Blocks.AIR);
+
+        // Magic switched off: no casting, no good effects, and only muscle in a blow. All of it is back outside.
+        w = new Works();
+        var weapon = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        weapon.removeModifier(eternia.progress.Might.STRENGTH);
+        double plain = weapon.getValue();
+        weapon.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(eternia.progress.Might.STRENGTH, .5, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SPEED, 2000)); p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 200));
+        w.charge(a, 1000);
+        check(!Garden.Nullifier.run(l, a, w) && !Jammer.nulls(p), "no power, no field");
+        w.charge(a, Garden.Nullifier.WATTS);
+        boolean play = p.gameMode.isSurvival();
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        check(Garden.Nullifier.run(l, a, w) && Jammer.nulls(p) && Jammer.bursts(p) && Jammer.jams(p), "magic is off");
+        check(!p.hasEffect(net.minecraft.world.effect.MobEffects.SPEED) && p.hasEffect(net.minecraft.world.effect.MobEffects.POISON), "good effects stop, poison does not");
+        p.removeAllEffects();
+        var src = l.damageSources();
+        var blow = new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(p, new net.neoforged.neoforge.common.damagesource.DamageContainer(src.playerAttack(p), (float) weapon.getValue()));
+        Garden.Nullifier.hurt(blow);
+        check(near(blow.getAmount(), plain, .01) && weapon.getValue() > plain, "only muscle: " + blow.getAmount() + " of " + weapon.getValue() + ", untrained " + plain);
+        p.teleportTo(a.getX() + 20.5, a.getY(), a.getZ() + .5);
+        check(!Jammer.nulls(p), "and outside it is back");
+        weapon.removeModifier(eternia.progress.Might.STRENGTH);
+
+        // Decay: max Mana goes for good and stops at half, a creature's magic ends, and the lab heals.
+        PlayerPoints.journal(p).remove("labMana");
+        int mana = PlayerPoints.manaMax(p), secs = 0;
+        while (Garden.Decayer.starve(l, p) > 0 && secs < 2000) secs++;
+        check(PlayerPoints.manaMax(p) == (mana + 1) / 2 && secs >= Math.min(mana / 2, 90), "half of " + mana + " is left: " + PlayerPoints.manaMax(p) + " after " + secs);
+        for (int i = 0; i < 20 && PlayerPoints.journal(p).getIntOr("labMana", 0) < 0; i++) Lab.take(p, Lab.MAGIKA);
+        check(PlayerPoints.manaMax(p) == mana, "healed: " + PlayerPoints.manaMax(p));
+        PlayerPoints.journal(p).remove("labMana");
+        var witch = net.minecraft.world.entity.EntityTypes.WITCH.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        for (int i = 0; i < 59; i++) Garden.Decayer.starve(l, witch);
+        check(!Jammer.jams(witch), "not yet");
+        Garden.Decayer.starve(l, witch);
+        check(Jammer.jams(witch), "a creature without magic");
+
+        // The Nth Reader names the Word, and whoever is read feels it.
+        String word = eternia.artisans.PlayerWord.key(p);
+        var lines = Reader.deeper(l, p);
+        check(lines.stream().anyMatch(x -> x.is().equals(word)) && lines.stream().noneMatch(x -> x.is().startsWith("\u2592")), "the Word: " + lines);
+        check(eternia.forging.Forging.AETHERIUM.get() != Items.AIR && Science.NTH_READER.get().deep() && !Science.READER.get().deep(), "deep and not so deep");
+        w = new Works(); f.set(a, 0, now);
+        put(l, a, Blocks.IRON_BLOCK); f.set(a, 12, now);
+        Reader.run(l, a.south(), Direction.SOUTH, w, f, true);   // nobody there, so it forgets whom it read before
+        p.teleportTo(a.getX() + .5, a.getY(), a.getZ() + 2.5);
+        ItemStack record = null;
+        for (int i = 0; i < 12 && record == null; i++) { w.charge(a.south(), 4000); record = Reader.run(l, a.south(), Direction.SOUTH, w, f, true); }
+        check(record != null && p.hasEffect(net.minecraft.world.effect.MobEffects.NAUSEA), "read, and felt");
+        p.removeAllEffects();
+        put(l, a, Blocks.AIR);
+        l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(a).inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
+
+        // The suit: through a wall for 20 kJ, and one blow in ten seconds meets nobody.
+        var bag = p.getInventory();
+        bag.clearContent();
+        var plates = java.util.List.of(Science.EXO.get(0).get(), Science.PHASE.get(), Science.EXO.get(2).get(), Science.EXO.get(3).get());
+        for (int i = 0; i < 4; i++) p.setItemSlot(Suit.SLOTS[i], new ItemStack(plates.get(i)));
+        check(Suit.full(p) && Garden.Phase.worn(p), "a whole suit");
+        var pack = Packs.joules(new ItemStack(Science.BATTERY_ITEM.get()), 60_000);
+        bag.setItem(9, pack);
+        for (int y = 0; y < 4; y++) for (int z = -1; z < 4; z++) for (int x = 3; x < 5; x++) put(l, a.offset(x, y, z), Blocks.STONE);
+        p.teleportTo(a.getX() + 2.5, a.getY(), a.getZ() + 1.5); p.setYRot(-90); p.setXRot(0);
+        String said = Garden.Phase.step(p);
+        check(said == null && p.getX() > a.getX() + 5 && near(Packs.joules(bag.getItem(9)), 40_000, 1), "through the wall: " + said + ", " + p.position() + ", " + Packs.joules(bag.getItem(9)));
+        p.removeAllEffects();
+        var foe = net.minecraft.world.entity.EntityTypes.ZOMBIE.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        var one = new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(p, new net.neoforged.neoforge.common.damagesource.DamageContainer(src.mobAttack(foe), 6));
+        Garden.Phase.hurt(one);
+        var two = new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(p, new net.neoforged.neoforge.common.damagesource.DamageContainer(src.mobAttack(foe), 6));
+        Garden.Phase.hurt(two);
+        check(one.isCanceled() && !two.isCanceled() && near(Packs.joules(bag.getItem(9)), 30_000, 1), "one blow passes, the next does not");
+        for (var s : Suit.SLOTS) p.setItemSlot(s, ItemStack.EMPTY);
+        bag.clearContent();
+        for (int y = 0; y < 4; y++) for (int z = -1; z < 4; z++) for (int x = 3; x < 5; x++) put(l, a.offset(x, y, z), Blocks.AIR);
+        if (!play) p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        for (int x = -2; x < 12; x++) for (int z = -2; z < 6; z++) put(l, a.offset(x, -1, z), Blocks.AIR);
+    }
+
+    /** Launch-test picture: Age 7, and the Phase Suit on its wearer. */
+    public static void garden(net.minecraft.server.level.ServerPlayer p) {
+        var l = p.level();
+        var at = new BlockPos(120, 260, 16);
+        for (int x = -7; x < 10; x++) for (int z = -8; z < 10; z++) { put(l, at.offset(x, -1, z), Blocks.SMOOTH_STONE); for (int y = 0; y < 6; y++) put(l, at.offset(x, y, z), Blocks.AIR); }
+        int x = -4;
+        for (var b : java.util.List.of(Science.NTH_FORGE, Science.CORE, Science.NULLIFIER, Science.DECAYER, Science.NTH_READER)) { put(l, at.offset(x, 0, 2), b.get()); x += 2; }
+        l.setBlock(at.offset(4, 0, 2), Science.NTH_READER.get().defaultBlockState().setValue(Reader.FACING, Direction.SOUTH), 3);
+        var plates = java.util.List.of(Science.EXO.get(0).get(), Science.PHASE.get(), Science.EXO.get(2).get(), Science.EXO.get(3).get());
+        var stand = net.minecraft.world.entity.EntityTypes.ARMOR_STAND.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        stand.setPos(at.getX() + 2.5, at.getY(), at.getZ() + 4.5); stand.setYRot(0);
+        for (int i = 0; i < 4; i++) stand.setItemSlot(Suit.SLOTS[i], new ItemStack(plates.get(i)));
+        stand.addTag("smoke_age4");
+        l.addFreshEntity(stand);
+        p.getInventory().clearContent();
+        p.getInventory().setItem(0, new ItemStack(Science.PHASE.get()));
     }
 
     /** Launch-test picture: Age 6, with a small ring. */
