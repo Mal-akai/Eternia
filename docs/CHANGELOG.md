@@ -1,3 +1,9 @@
+# Glory materials and provisions — 30 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys.
+
+- Price 25 monster parts/motes and all 12 dragon scales by rarity, keeping other dragon anatomy out. Added fixed-price Guild provisions section and checked server-side offer and payment. Registry IDs and uniqueness checked; added default pricing smoke assertions. UI and balance pending playtest.
+
 # Living World flora and Nature Control — 29 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.
