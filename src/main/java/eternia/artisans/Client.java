@@ -232,17 +232,17 @@ final class Client extends Screen {
     /** The first ten pages, in few and easy words. The whole walkthrough is in the Codex (eternia.guide.Quest). */
     static final String[] START_HEADINGS={
         "Start here","Your skills","Your 3 bars","Get stronger",
-        "Satchels","Magic on gear","Dungeons","Jobs","Make your own gear","Dap your friends"
+        "Satchels","Magic on gear","Dungeons","Quests","Make your own gear","Dap your friends"
     };
     static final String[][] START_LINES={
         {"\u00a7lThe big guide is in","\u00a7lyour Codex.","","Press J and","click \u00a7lGuide\u00a7r.","","It tells you what to do","step by step, for the","whole game."},
         {"Look at the boxes near","your items. Each box","shows a \u00a7lkey\u00a7r and a skill.","","Your power is on \u00a7lR\u00a7r.","","Move skills in","\u00a7lCodex > Skills\u00a7r."},
         {"\u00a7lOrange: Stamina\u00a7r","Run and fight.","","\u00a7lPurple: Mana\u00a7r","Use magic.","","\u00a7lTeal: Tao\u00a7r","Your soul's energy.","Eat to fill it."},
         {"\u00a7lFight and mine\u00a7r for","body points.","\u00a7lUse magic\u00a7r for","magic points.","","50 points = 1 rank.","Spend ranks in","\u00a7lCodex > Character\u00a7r.","You can't undo it."},
-        {"A bag full of loot!","Hold it, right-click.","","Get them from","\u00a7lmonsters\u00a7r, from \u00a7ljobs\u00a7r","and","\u00a7l1 free every day\u00a7r."},
+        {"A bag full of loot!","Hold it, right-click.","","Get them from","\u00a7lmonsters\u00a7r, from \u00a7lquests\u00a7r","and","\u00a7l1 free every day\u00a7r."},
         {"Put your item and ink","in an enchanting table.","Pick a line, then","trace the pattern.","","\u00a7lBetter ink writes","\u00a7lstronger enchants.","Ink sac + glass bottle,","then crystal dust."},
         {"\u00a7lHold right-click\u00a7r with","a dungeon key to","see what is inside.","","\u00a7lRight-click again\u00a7r to","open the portal.","","Beat the guardian,","then \u00a7lget out fast\u00a7r!"},
-        {"Make a \u00a7lBounty Board\u00a7r:","5 planks, 1 paper,","2 sticks.","","Press \u00a7lAccept\u00a7r, do the","job, press \u00a7lClaim\u00a7r.","You get a satchel.","New jobs come every","20 minutes."},
+        {"Make a \u00a7lBounty Board\u00a7r:","5 planks, 1 paper,","2 sticks.","","\u00a7lAccept\u00a7r a quest, do it,","press \u00a7lClaim\u00a7r.","","Your first one earns you","a \u00a7lraven\u00a7r. It brings quests","and rewards to you!"},
         {"\u00a7lEmpty hand, sneak,","\u00a7lright-click\u00a7r a","smithing table.","","You need 5 ingots,","1 oak plank or leather,","and 1 coal.","","Esc saves your work."},
         {"\u00a7lSneak + right-click\u00a7r a","player with an empty","hand. They do it back.","Or type /dap <player>.","","A good dap fills","your \u00a7lstamina\u00a7r."}
     };

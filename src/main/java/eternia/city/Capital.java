@@ -115,7 +115,7 @@ public final class Capital {
             }
             e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
             p.sendSystemMessage(Component.literal(switch(CityPlan.lot(v.getBlockX(),v.getBlockZ())){
-                case GUILD->"Registrar: Take a hunting contract from the board behind me. Bring supplies before leaving the city.";
+                case GUILD->"Registrar: Take a quest from the board behind me. Finish your first one and the Guild sends you a raven of your own.";
                 case FORGE->"Master Smith: Use the alloy crucible first, then the smith's anvil, quench basin, finishing wheel and assembly table.";
                 case LIBRARY->"Archivist: Open the Codex to learn about spells, skills, races and progression.";
                 default->"Citizen: The beacon has stood here since the fall of Avalon. Stay close to the walls until you are ready.";

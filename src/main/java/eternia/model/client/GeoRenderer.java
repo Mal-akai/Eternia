@@ -16,16 +16,17 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * Draws any {@link Animated} living entity with Eternia's model engine (replaces GeckoLib's renderer).
+ * Draws any {@link Animated} entity with Eternia's model engine (replaces GeckoLib's renderer).
  *
  * Each frame: the entity picks its animation, the animator builds the pose, the rig solves bone matrices,
  * and the baked mesh is submitted as custom geometry with the entity texture. One animator per entity,
  * kept only while the entity is loaded on this client.
  */
-public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRenderer<E, GeoRenderer.State> {
+public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, GeoRenderer.State> {
 
     public static class State extends LivingEntityRenderState {
         Mesh mesh;
@@ -80,9 +81,11 @@ public class GeoRenderer<E extends LivingEntity & Animated> extends EntityRender
         state.own = skin.isEmpty() ? null : skin.get(null);
         state.borrowed = skin;
         state.modelScale = entity.modelScale();
-        state.bodyRot = Mth.rotLerp(partialTicks, entity.yBodyRotO, entity.yBodyRot);
-        state.deathTime = entity.deathTime > 0 && !entity.ownDeath() ? entity.deathTime + partialTicks : 0;
-        state.hasRedOverlay = entity.hurtTime > 0 || entity.deathTime > 0 && !entity.ownDeath();
+        if (entity instanceof LivingEntity l) {
+            state.bodyRot = Mth.rotLerp(partialTicks, l.yBodyRotO, l.yBodyRot);
+            state.deathTime = l.deathTime > 0 && !entity.ownDeath() ? l.deathTime + partialTicks : 0;
+            state.hasRedOverlay = l.hurtTime > 0 || l.deathTime > 0 && !entity.ownDeath();
+        } else state.bodyRot = Mth.rotLerp(partialTicks, entity.yRotO, entity.getYRot());
     }
 
     /** Empty when the whole model wears the entity's own texture, as nearly all do. */

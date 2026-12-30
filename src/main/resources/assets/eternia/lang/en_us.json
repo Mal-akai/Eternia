@@ -500,5 +500,7 @@
   "item.eternia.gold_currency_coin": "Gold Coin",
   "item.eternia.platinum_currency_coin": "Platinum Coin",
   "entity.eternia.reaper": "The Reaper",
-  "key.eternia.body": "Get My Body Back"
+  "key.eternia.body": "Get My Body Back",
+  "entity.eternia.raven": "Guild Raven",
+  "item.eternia.raven_whistle": "Raven Whistle"
 }

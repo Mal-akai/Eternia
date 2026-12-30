@@ -17,6 +17,17 @@ Author: Claude. Six more technologies, 24 of 48 now. Numbers and formulas: [SCIE
 - **Rune Computer:** give it a **spell scroll**, charged iron and power, and **it casts the spell at your enemies**.
 - Shots that hit a wall can be **picked up again**.
 
+# V0.14.0: the Guild and its ravens — 30 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys: "a raven pet from the guild or something that delivers quests sends the proof of completion and then comes back with the reward". Names and numbers are Claude's drafts. All rules: [HUNTING_AND_BOUNTIES.md](HUNTING_AND_BOUNTIES.md).
+
+- **Your first finished quest earns you a raven.** It sits on your shoulder, brings new quests, flies off with the proof and comes back a minute later with your reward. The **Raven Whistle** opens your quests anywhere.
+- **66 more quests, 93 in all.** New kinds: explore, fish, mine, trade, raise animals, beat dungeons.
+- **4 tales** told letter by letter, from a missing wagon to the storm on the peaks.
+- **Guild ranks F to S:** satchels, more coins and a faster raven.
+- The **Adventurer's Guild in Veyr** has the same board, and its Registrar tells you about the raven.
+- **New quest page** with a letter for every quest. The beginner guide has a raven step.
+
 # Science Age 3: electricity, engines and arc weapons — 30 Dec 2026
 
 Author: Claude. Six more technologies, 18 of 48 now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).
