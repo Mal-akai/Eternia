@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:jungle_sapling",
+    "minecraft:fern"
+  ],
+  "result": {
+    "id": "eternia:parlor_palm",
+    "count": 2
+  }
+}

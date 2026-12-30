@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:vine",
+    "minecraft:oak_leaves"
+  ],
+  "result": {
+    "id": "eternia:trailing_ivy",
+    "count": 2
+  }
+}

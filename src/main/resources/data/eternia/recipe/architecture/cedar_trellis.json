@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:stick",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "eternia:cedar_trellis",
+    "count": 4
+  }
+}

@@ -81,6 +81,9 @@ public final class WhiteRoom {
     /** Returns a soul to where it arrived from (or the world spawn). */
     static void back(ServerPlayer p) {
         var server = p.level().getServer();
+        // A finished soul waits in the safe room until the new capital is complete.
+        if (eternia.city.Capital.generating(server.overworld())) return;
+        if (eternia.city.Capital.arrive(p)) { NEAR.remove(p.getUUID()); LAST.remove(p.getUUID()); eternia.rewards.Rewards.starter(p); return; }
         var d = PlayerPoints.journal(p);
         ServerLevel to = server.getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse(d.getStringOr("returnDim", "minecraft:overworld"))));
         if (to == null || to.dimension().equals(DIMENSION)) to = server.overworld();

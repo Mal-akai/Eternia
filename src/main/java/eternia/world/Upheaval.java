@@ -299,6 +299,7 @@ final class Upheaval {
 
     /** True if nothing built is within r blocks (always true when builds may be wrecked). */
     static boolean wild(ServerLevel l, BlockPos c, int r) {
+        if(eternia.city.Capital.intersects(l,c,r))return false;
         if (Seasons.state(l).wreckBuilds) return true;
         for (int i = c.getX() - r >> 4; i <= c.getX() + r >> 4; i++) for (int k = c.getZ() - r >> 4; k <= c.getZ() + r >> 4; k++) {
             LevelChunk ch = l.getChunkSource().getChunkNow(i, k);
@@ -319,7 +320,7 @@ final class Upheaval {
     private static BlockState get(Job j, int x, int y, int z) { return j.level.getBlockState(AT.set(x, y, z)); }
     private static void set(Job j, int x, int y, int z, BlockState s) {
         BlockState was = j.level.getBlockState(AT.set(x, y, z));
-        if (was == s || was.is(Blocks.BEDROCK)) return;
+        if (was == s || was.is(Blocks.BEDROCK)||eternia.city.Capital.zone(j.level,AT)) return;
         if (was.hasBlockEntity()) j.level.destroyBlock(AT.immutable(), true);   // a chest spills what it holds
         // Neighbours of a felled trunk are told, so that leaves left behind wither like any others.
         j.level.setBlock(AT, s, was.is(net.minecraft.tags.BlockTags.LOGS) ? FLAGS & ~Block.UPDATE_KNOWN_SHAPE : FLAGS);

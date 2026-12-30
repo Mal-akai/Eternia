@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:jungle_leaves",
+    "minecraft:fern"
+  ],
+  "result": {
+    "id": "eternia:monstera",
+    "count": 2
+  }
+}
