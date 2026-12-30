@@ -211,6 +211,9 @@ public final class Disasters {
     /** How far away a quake is felt. */
     static double felt(int magnitude) { return magnitude * 360; }
 
+    /** One bowl blown out of the land, hot at the bottom. Builds are left standing, as with every disaster. */
+    public static void crater(ServerLevel l, BlockPos at, double radius, double deep) { Upheaval.start(l, at, new Upheaval.Bowl(at.getX(), at.getZ(), radius, deep, RNG.nextLong()), false, null); }
+
     /** A quake that does what the plates here do. */
     public static void quake(ServerLevel l, BlockPos center, int magnitude) { quake(l, center, magnitude, null, false); }
 

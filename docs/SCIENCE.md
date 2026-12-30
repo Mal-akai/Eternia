@@ -65,8 +65,14 @@ Everything on the tree follows from this table. A moving magnet pushes current t
 | Golem Minds | 4 iron blocks, 32 redstone, 1 carved pumpkin, 12 parts | 18 min | build an Iron Golem | Rune Golem, Order Tablet |
 | Coilgun | 4 copper blocks, 16 iron, 16 Iron Shot, 8 parts | 18 min | pick up a shot you fired | Coilgun |
 | Exo-Suit | 4 iron blocks, 24 copper, 4 Mythril, 16 parts | 20 min | wear a full set of forged armour | the four pieces of the Exo-Suit |
+| Star Metal Foundry | 2 Stardust, 4 Mythril, 4 iron blocks, 12 parts | 22 min | wait beside a fallen star until it cools | Star Metal Foundry, Star Metal Block |
+| Atomic Reactor | 6 Raw Uranium, 6 iron blocks, 4 coal blocks, 16 parts | 24 min | mine 5 Uranium Ore | Atomic Reactor, Fuel Rod, Geiger Counter |
+| Pacifying Field | 32 copper, 8 gold, 4 blue ice, 1 Electromagnet | 22 min | weaken an enemy with a potion | Pacifying Field |
+| Soul Reader | 32 amethyst, 8 gold, 8 soul sand, 1 Mind Scanner | 24 min | get hurt by a Phantom or a Vex | Soul Reader |
+| Atom Bomb | 12 Raw Uranium, 8 TNT, 8 iron blocks, 16 parts | 28 min | survive a volcano erupting | Atom Bomb, Geiger Counter |
+| Gene Lab | 8 glass bottles, 1 golden apple, 16 amethyst, 16 redstone, 12 parts | 22 min | cure a ghoul or a zombie villager | Gene Lab, Syringe |
 
-That is all of Ages 1 to 4. The other 24 are on the tree and marked as not in the game yet. Admins: `/science grant|clear <players> <id|all>`.
+That is all of Ages 1 to 5. The other 18 are on the tree and marked as not in the game yet. Admins: `/science grant|clear <players> <id|all>`.
 
 **Iron** holds 2 Mana per ingot in it (a block of iron 18, an anvil 62, a cauldron 14, a hopper 10, a trapdoor 8, a door 4 in each half). Copper and gold blocks, and lightning rods, carry it.
 
@@ -172,12 +178,87 @@ It listens only to whoever built it. Sneak and use it with an empty hand to pick
 
 A magic circle is a sum. Use a **spell scroll** on it, and it does that sum: 50 J for each Mana at up to 1 kW, and never faster than a mage could recharge. The Mana comes out of **charged iron touching it**, the same amount a mage pays. With a **redstone signal** it casts at the nearest enemy it can see within 45° of its lens. It spares whoever loaded it. The spell keeps its written damage: a machine has no circuits, mastery or soul to add. It cannot run spells for the caster's own body, nor Draconic and Demonic ones, for iron only holds natural Mana.
 
-Test values, chosen for play and not measured in any lab: 2 Mana per ingot, the 10 minute half-life, how fast lines work, 2 Mana per point of spell damage, 2 kJ per Mana, wind speeds, what the suit and golems use, 500 J for each point of hardness (real rock takes thousands of times more).
+### Uranium
+
+Uranium Ore lies in stone and deepslate below height 24, **only in land that was new when this version came**. It needs an iron pickaxe. The Arcane Refinery makes two more things:
+
+- **8 coal make 1 Graphite Block** (200 kJ). Baked hot enough, coal lines up into graphite, which slows neutrons down.
+- **8 Raw Uranium make 1 Enriched Uranium** (2 MJ), or 6 with charged iron beside it. Only 0.7% of real uranium splits easily. Magnets bend the lighter kind a little more than the heavier, and that sorts them, slowly.
+
+### Atomic Reactor
+
+One block. What touches it (all 26 places) decides how it runs. Dropper with **Fuel Rods** on top, barrel for the spent ones underneath.
+
+- **Graphite makes heat:** 50 kW a block, up to 8 blocks and **400 kW**.
+- **Water carries it off:** 40 kW a source block at 300 °C, so 8 graphite want **10 water**. A third becomes electricity: about **130 kW**, more than 30 generators.
+- **Redstone draws the control rods OUT.** The strength of the signal is how far. No signal, no fire: if anything fails, it stops by itself.
+- **It goes on giving off heat after it stops**, up to 6% of what it ran at, for what splitting leaves behind still decays. Keep the water.
+- **It melts at 1,200 °C.** From 700 °C it rings a bell and warns everyone within 48 blocks. A meltdown is an explosion, fallout for 48 blocks, and all iron within 10 blocks lets go of its Mana. It breaks no blocks except itself.
+- **Close it in.** It shines through every gap in its shell. A rod lasts **4 hours** at full power, and Spent Fuel Rods shine too: 0.3 Sv a minute each in your bag.
+- Hot uranium swallows more of its own neutrons, so it holds itself back a little (the Doppler effect).
+
+### Radiation
+
+Decay runs **60 times as fast** as in reality: an hour of fallout passes in a minute. Strength falls with **time to the power of −1.2** (the Way-Wigner rule): seven times the wait, a tenth of the danger.
+
+| Dose | What it does |
+|---|---|
+| 1 Sv | sickness: Hunger |
+| 2 Sv | Weakness as well |
+| 4 Sv | Slowness, and 1 damage every 5 seconds. In reality this kills half of all people without help |
+| 6 Sv | 3 damage every 2 seconds |
+
+Your body mends **0.25 Sv a minute**. In reality it takes weeks. **Walls and a roof keep out 99%.** An Exo-Suit halves it: it keeps the dust off, but gamma rays pass. The **Geiger Counter** shows how much there is and how much you took. Dying gives you a clean body. Animals and monsters fall sick as well. The undead do not.
+
+### Atom Bomb
+
+**Sneak and use it, or give it redstone: 30 loud seconds. Anyone can stop it by hand.** Then, in the order they come:
+
+1. **Flash.** Heat goes with the square of the distance (60 damage at 30 blocks, 15 at 60, 5 at 100) and needs a clear line. **Anything solid between you and it saves you.**
+2. **Crater**, 24 blocks out. Builds stay standing unless an admin allows it with `/disaster builds true`, as with earthquakes.
+3. **Shock wave**, at 340 m/s: 40 damage at 30 blocks, 9 at 60, 3 at 100, half behind a wall. You see it before you hear it.
+4. **Fallout** for 96 blocks. 20 Sv a minute in the middle after the first minute, less than your body mends after about 40.
+
+Iron within 40 blocks goes past 770 °C and lets go of its Mana, so the land there is full of it. It is a very small bomb. A real one of the first kind would take 1,500 blocks in every direction.
+
+### Star Metal Foundry
+
+Elements heavier than iron are made in floods of neutrons, where stars die or collide. **1 Stardust and 1 Mythril make 1 Star Metal** for 8 Mana and 400 kJ. A forge needs 2 Stardust. A **Star Metal Block** holds 90 Mana and draws it from the land by itself.
+
+### Pacifying Field
+
+A superconductor lets no field line move, which is why a magnet hangs still above one. Magikas are tiny magnets, so they stick as well. Within **12 blocks**, blows and magic do **half damage** and good effects run out **twice as fast**, for everyone. **Machines and guns have no magikas and don't notice.** 8 kW for 30 seconds to cool it, then 1.5 kW, for a current in a superconductor meets no resistance.
+
+### Soul Reader
+
+A magnet draws Mana through whoever stands in front of it, their soul bends the stream, and the machine writes down the shape: 8 seconds, 4 kW, and 10 Mana from charged iron beside it. The **Soul Record** says species, Tao, Mana, Stamina, affinity, birth ability, skills, radiation, curses, and whether **someone else is in there**. For creatures: Tao, potential and origin. **The Word stays blank.** Step off and it stops, so nobody is read by accident.
+
+### Gene Lab
+
+Fill a **Syringe** from an animal, or sneak and use it for your own blood. The lab copies one gene (240 kJ, a minute at 4 kW) into a **Serum**. A body has room for **one borrowed gene**, and it stays after death.
+
+| Sample | Gene |
+|---|---|
+| cat, ocelot | half damage from falls |
+| horse, donkey, camel | 10% faster on foot |
+| rabbit, goat, frog | jump half a block higher |
+| dolphin, squid, cod, salmon | swim about as fast as you walk |
+| turtle, axolotl | hold your breath 4 times as long |
+| armadillo | 3 more armour |
+| cow, mooshroom, hoglin, ravager, Iron Golem | blows push you 40% less |
+| strider, magma cube, blaze | stop burning 3 times as fast |
+| wolf, fox | 10% stronger blows |
+
+**Your own blood** as it is **cures radiation, every bad effect and ghouls**, and takes a borrowed gene out. Edit it in the lab first with an **Amethyst Block** (humankind becomes an elf), a **Golden Carrot** (a halfling) or an **Echo Shard** (40 more max Mana for good, 3 times at most).
+
+Test values, chosen for play and not measured in any lab: how much heat a block of graphite or water stands for, what each dose does, the size of the bomb, 2 Mana per ingot, the 10 minute half-life, how fast lines work, 2 Mana per point of spell damage, 2 kJ per Mana, wind speeds, what the suit and golems use, 500 J for each point of hardness (real rock takes thousands of times more).
 
 ## For developers
 
-Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards, `Packs` batteries and the drill, `Coilgun`, `Jammer` the Spell Breaker, `Suit` the Exo-Suit, `Worker` golems, `Computer` the Rune Computer. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
+Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards, `Packs` batteries and the drill, `Coilgun`, `Jammer` the Spell Breaker, `Suit` the Exo-Suit, `Worker` golems, `Computer` the Rune Computer, `Atom` the reactor, the bomb and radiation, `Fields` the Pacifying Field and the foundry, `Reader` the Soul Reader, `Lab` the Gene Lab. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
 
 Age 3 sources: resistivity of copper 1.72e-8 ohm metres (textbook); John Freau's rule for spark length is an empirical one from hobby Tesla coils; wood and coal gas cars of the 1940s.
+
+Age 5 sources: the Way-Wigner decay rule, 6 to 7% decay heat after shutdown and the 4 Sv median lethal dose are textbook values; electromagnetic sorting of uranium is how the calutrons at Oak Ridge worked.
 
 Sources: symmetrical Maxwell equations and the force on a magnetic charge, arXiv physics/0508099. Fission energy and the neutrinos' share, arXiv 1212.6625. Curie temperatures, supermagnete.de. Wind power, Betz limit, steam pressure against temperature and the Carnot limit are textbook formulas; the boiler uses the engineer's rule (T/100)⁴ bar, which gives 10.5 at 180 °C where steam tables say 10.0.

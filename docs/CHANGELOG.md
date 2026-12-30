@@ -5,6 +5,19 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Science Age 5: the atom, the soul and the gene — 30 Dec 2026
+
+Author: Claude. Six more technologies, 30 of 48 now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).
+
+- **Uranium Ore**, deep down, **only in new land**.
+- **Atomic Reactor:** about **130 kW** for 4 hours on one rod. Build its shell from graphite and water. **Without water it melts.**
+- **Radiation and the Geiger Counter:** walls and a roof keep out 99%. **4 sieverts can kill you.**
+- **Atom Bomb:** 30 seconds that **anyone can stop by hand**, then a flash, a crater, a shock wave, a mushroom cloud and fallout. **Get something solid between you and it.** Builds stay standing.
+- **Pacifying Field:** blows and magic do **half damage** within 12 blocks. **Guns and machines don't notice.**
+- **Soul Reader:** writes a **Soul Record** of anyone who stands in front of it, possession included. The Word stays blank.
+- **Gene Lab:** cures **radiation and ghouls**, borrows a gene from an animal, makes you an **elf or halfling**, or adds max Mana.
+- **Star Metal Foundry:** Star Metal for **half the Stardust**.
+
 # Science Age 4: batteries, golems and the Exo-Suit — 30 Dec 2026
 
 Author: Claude. Six more technologies, 24 of 48 now. Numbers and formulas: [SCIENCE.md](SCIENCE.md).

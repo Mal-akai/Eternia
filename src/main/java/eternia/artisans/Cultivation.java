@@ -66,7 +66,7 @@ final class Cultivation {
     static int stamina(CompoundTag d){return Math.clamp(d.getIntOr("stamina",0),0,staminaMax(d));}
     /** Magika Points built into circuits. They still hold Mana, as spent Physical Points still hold Stamina. */
     static int bound(CompoundTag d){return monarch(d)?CIRCUIT_COST*Circuits.used(d.getIntOr("circuits",0))+SKILL_COST*magicalSkills(d.getIntOr("allocation",0)):0;}
-    static int manaMax(CompoundTag d){return eternia.race.Demon.mana(d,(int)Math.round((workers(d)+bound(d)+(Tao.sealed(d)?ASSIST_MANA:eternia.power.Scaling.pool(Tao.free(d)))+d.getIntOr("treeMana",0)+Circuits.mana(d))*eternia.race.Birth.mana(birth(d))*eternia.race.DragonBlood.mana(d)));}
+    static int manaMax(CompoundTag d){return eternia.race.Demon.mana(d,(int)Math.round((workers(d)+bound(d)+(Tao.sealed(d)?ASSIST_MANA:eternia.power.Scaling.pool(Tao.free(d)))+d.getIntOr("treeMana",0)+Circuits.mana(d))*eternia.race.Birth.mana(birth(d))*eternia.race.DragonBlood.mana(d))+d.getIntOr("labMana",0));}
     static int mana(CompoundTag d){return Math.clamp(d.getIntOr("manaBalance",0),0,manaMax(d));}
     static boolean init(CompoundTag d){
         if(d.getIntOr("cultivationVersion",0)==1)return false;

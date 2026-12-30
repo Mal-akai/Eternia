@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
-    "eternia:star_fragment"
+    "eternia:star_fragment",
+    "eternia:uranium_ore",
+    "eternia:graphite_block",
+    "eternia:star_metal_block",
+    "eternia:atomic_reactor",
+    "eternia:atom_bomb"
   ]
 }

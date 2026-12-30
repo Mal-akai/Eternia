@@ -135,6 +135,19 @@ public final class Research {
         if (list(j, "sciSeen").size() == 10) quest(p, "s3");
     }
 
+    /** A fallen star has gone cold while they waited, a volcano is done with them, and a ghoul lives again. */
+    public static void star(ServerLevel l, BlockPos at) { nearby(l, at, "m5"); }
+    public static void erupted(ServerPlayer p) { if (p.isAlive() && !eternia.dev.Mock.is(p)) quest(p, "w5"); }
+    public static void cured(ServerLevel l, BlockPos at) { nearby(l, at, "b5"); }
+    static void uranium(ServerPlayer p) {
+        var j = PlayerPoints.journal(p);
+        int n = j.getIntOr("sciUranium", 0);
+        if (n >= 5 || eternia.dev.Mock.is(p)) return;
+        j.putInt("sciUranium", ++n);
+        PlayerPoints.save(p);
+        if (n == 5) quest(p, "p5");
+    }
+
     /** An Epic deposit, or a rarer one, mined out whole. */
     public static void dug(ServerPlayer p) { if (!eternia.dev.Mock.is(p)) quest(p, "p4"); }
     /** A pattern traced by hand at an enchanting table, one more of the sums a computer will do. */

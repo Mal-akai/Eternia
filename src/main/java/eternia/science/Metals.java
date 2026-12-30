@@ -25,7 +25,7 @@ final class Metals {
     private static final Map<String, Double> INGOTS = new HashMap<>();
     static {
         String[] list = {"iron_block:9", "heavy_weighted_pressure_plate:2", "iron_bars:.375", "iron_door:2", "iron_trapdoor:4", "anvil:31",
-            "chipped_anvil:31", "damaged_anvil:31", "cauldron:7", "hopper:5", "iron_chain:1.2", "eternia:iron_ward:9"};
+            "chipped_anvil:31", "damaged_anvil:31", "cauldron:7", "hopper:5", "iron_chain:1.2", "eternia:iron_ward:9", "eternia:star_metal_block:45"};
         for (String s : list) { int cut = s.lastIndexOf(':'); INGOTS.put(s.substring(0, cut), Double.parseDouble(s.substring(cut + 1))); }
     }
 

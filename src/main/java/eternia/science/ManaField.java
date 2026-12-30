@@ -59,7 +59,7 @@ final class ManaField extends SavedData {
 
     /** Pull of the magnets in line with this block: +1 against a south pole, -1 against a north pole, fading with the cube of distance. */
     static double pull(ServerLevel l, BlockPos at) {
-        double best = 0;
+        double best = l.getBlockState(at).is(Science.STAR.get()) ? .6 : 0;   // Star Metal is its own south pole
         for (var d : Direction.values())
             for (int r = 1; r <= Grid.Electromagnet.REACH; r++) {
                 var q = at.relative(d, r);
@@ -215,6 +215,20 @@ final class ManaField extends SavedData {
             }
             if (dose >= 1) e.hurtServer(l, l.damageSources().magic(), (float) Math.min(10, dose * .4));
         }
+    }
+
+    /** Great heat goes over the land: every piece of iron within reach drops its Mana. Returns how much came out. */
+    double scorch(ServerLevel l, BlockPos at, double reach) {
+        double sum = 0;
+        for (long k : List.copyOf(cells.keySet())) {
+            var q = BlockPos.of(k);
+            if (!q.closerThan(at, reach)) continue;
+            double had = cells.remove(k).mana;
+            sum += had;
+            burst(l, q, had);
+        }
+        setDirty();
+        return sum;
     }
 
     /** Drinking from charged iron with an empty hand. Returns how much was taken. */
