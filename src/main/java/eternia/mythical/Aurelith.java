@@ -50,7 +50,6 @@ public final class Aurelith extends MythicalBeast {
     static final int GOLD = 0xffc93c, VIOLET = 0xb070ff;
     /** The woven surface that light effects wear. */
     private static final int LIGHT = eternia.power.Vfx.Theme.LIGHT.ordinal();
-    public static final double HEALTH = 250_000, ATTACK = 400;
     /** Seconds from the start of Overdraft to the blast, how far it reaches, and how much of it solid cover lets through. */
     static final int FUSE = 100; static final double BLAST = 26; static final float COVERED = .2f;
     /** Crack points that bankrupt it: about 20 solid blows for one player, and half as many again for each ally. */
@@ -288,7 +287,7 @@ public final class Aurelith extends MythicalBeast {
         if (now() == Move.BANKRUPT) return raw * 2;                                   // on top of the blow itself: triple
         if (zone != Anatomy.Zone.CRYSTAL || raw <= 0) return 0;
         // Counted in blows, not in health, so weak and strong fighters can both break it.
-        cracks += Mth.clamp(raw / 60f, .3f, 3f) * (now() == Move.OVERDRAFT ? 2 : 1);
+        cracks += Mth.clamp(raw / 20f, .5f, 1.5f) * (now() == Move.OVERDRAFT ? 2 : 1);
         w.sendParticles(ParticleTypes.WAX_ON, heart().x, heart().y, heart().z, 14, 1.4, 1.2, 1.4, 4);
         sound(SoundEvents.AMETHYST_BLOCK_BREAK, 2, .5f + cracks * .03f);
         long allies = w.players().stream().filter(p -> fair(p) && p.distanceToSqr(this) < 48 * 48).count();

@@ -48,6 +48,8 @@ public final class BuildTest {
         p.setHealth(p.getMaxHealth()); p.damageCooldownTime = 0;
         return pack;
     }
+    private static final net.minecraft.world.entity.ai.attributes.AttributeModifier STAND = new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+        net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", "test_stand"), -1000, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE);
     private static float lost(LivingEntity e, DamageSource s, float amount) {
         e.setHealth(e.getMaxHealth()); e.damageCooldownTime = 0;
         float was = e.getHealth();
@@ -98,6 +100,7 @@ public final class BuildTest {
             p.removeAllEffects(); p.clearFire();
             p.teleportTo(l, home.x, home.y, home.z, java.util.Set.of(), 0, 0, false);
             p.setOnGround(true);
+            p.getAttribute(eternia.power.Stats.DODGE).addTransientModifier(STAND);   // one dodge in a while upset the checks that need a blow to land
             for (var e : List.of(foe, cow)) { e.setNoAi(true); e.snapTo(home.x + (e == foe ? 0 : 2), home.y, home.z + 3, 180, 0); e.setOnGround(true); l.addFreshEntity(e); }
             for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) foe.setItemSlot(slot, net.minecraft.world.item.ItemStack.EMPTY);
             run(foe, cow, floor.above());
@@ -105,6 +108,7 @@ public final class BuildTest {
             WRONG.add("the test stopped: " + t + " at " + List.of(t.getStackTrace()).stream().limit(4).toList());
         } finally {
             Builds.end();
+            p.getAttribute(eternia.power.Stats.DODGE).removeModifier(STAND);
             foe.discard(); cow.discard();
             stage.forEach((q, s) -> l.setBlock(q, s, Block.UPDATE_CLIENTS));
             for (String k : List.copyOf(journal.keySet())) journal.remove(k);

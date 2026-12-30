@@ -68,6 +68,8 @@ public abstract class MythicalBeast extends Monster implements Animated {
     public abstract String beast();
     /** The health it is meant to have. Minecraft stops at 1,024, so damage is scaled down to match. */
     public abstract double trueHealth();
+    /** Every beast of this tier is even (docs/lore/BEASTS.md): one step above a Titan dragon, below the divine beasts that need ten players. */
+    public static final double HEALTH = 40_000, ATTACK = 60;
     /** Parts that stick out of the main hit box. Called once, while the beast is being built. */
     protected abstract Part[] parts();
     /** Damage that got through to a part, already scaled for that part; {@code raw} is what the attacker dealt. */
@@ -143,7 +145,9 @@ public abstract class MythicalBeast extends Monster implements Animated {
         return hurtPart(w, Anatomy.zoneOf(this, modelNamespace(), modelName(), 1f, source), source, amount);
     }
     public boolean hurtPart(ServerLevel w, Anatomy.Zone zone, DamageSource source, float amount) {
-        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurtServer(w, source, amount);
+        // Only /kill and the void below the world are absolute. Neutrinos and black holes do their written damage and no more.
+        if (source.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && getY() < w.getMinY()) return super.hurtServer(w, source, amount);
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurtServer(w, source, (float) (amount * getMaxHealth() / trueHealth()));
         if (source.getEntity() == this || untouchable() || isDeadOrDying()) return false;
         float scale = (float) (getMaxHealth() / trueHealth()), before = getHealth();
         boolean hit = super.hurtServer(w, source, Anatomy.BEAST.of(zone) * amount * scale);
@@ -182,7 +186,7 @@ public abstract class MythicalBeast extends Monster implements Animated {
     @Override public boolean fireImmune() { return true; }
 
     @Override protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) { super.addAdditionalSaveData(out); out.putFloat("Energy", energy()); }
-    @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) { super.readAdditionalSaveData(in); saved = true; setEnergy(in.getFloatOr("Energy", 0f)); }
+    @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) { super.readAdditionalSaveData(in); saved = true; getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(ATTACK); setEnergy(in.getFloatOr("Energy", 0f)); }
 
     /** What its energy blows count as. */
     protected abstract Element element();

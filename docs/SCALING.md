@@ -75,6 +75,7 @@ Fitted on 30 Dec 2026 so that **each age comes within reach at the next stage of
 - Build, feeding and birth order change these numbers as before: a Tank is tougher, a Reaver hits harder, Light Dragons hit softer.
 - **A whole breath of the hardest hitting dragon** (Fire, Reaver) takes 7 of 60, 37 of 46, 42 of 70, 47 of 100 and 73 of 100 health from the player its age is meant for if they step into nothing else and never dodge. A last stand hits 50% harder (was 85%).
 - A dragon file in `config/eternia_dragonkind/dragons` that nobody changed gets the new numbers. One with its own numbers keeps them.
+- **Mythical Beasts** come after the Titan: 40,000 health, 60 attack, for about six full souls. See [MYTHICAL_BEASTS.md](MYTHICAL_BEASTS.md).
 
 ## Dragon weapons, armour and wings
 
@@ -93,5 +94,4 @@ Guns do not grow with their user, so a player without powers is about as strong 
 
 ## Not decided
 
-- Mythical beasts (250,000 health, 400 attack) are not fitted yet.
 - Whether dragon fights should be shorter or longer.

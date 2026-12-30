@@ -62,7 +62,7 @@ public final class MythicalTest {
         for (int i = 0; i < 60 && o.now() != Ohmen.Move.SKID; i++) { o.setTarget(mark); o.setOnGround(true); o.tick(); }
         float gained = o.energy(), hurt = mark.getMaxHealth() - mark.getHealth();
         check(o.getZ() > at.getZ() && gained > 8, "a charge covered " + (o.getZ() - at.getZ() + 25) + " blocks for " + gained + " Current");
-        check(hurt > 300, "the charge took only " + hurt);
+        check(hurt > MythicalBeast.ATTACK, "the charge took only " + hurt);
 
         // The same charge past a lightning rod: Grounded.
         mark.setHealth(1024); mark.snapTo(at.getX() + .5, at.getY(), at.getZ() + 20.5, 0, 0);
@@ -83,7 +83,7 @@ public final class MythicalTest {
             if (o.now() == Ohmen.Move.BOLT && !bolt) { bolt = true; o.damageCooldownTime = 0; check(!o.hurtPart(w, Anatomy.Zone.HEAD, blow, 500), "it could be hurt as a bolt"); }
         }
         check(bolt && o.now() == Ohmen.Move.DAZED && o.energy() == 0, "Blackout ended as " + o.now() + " with " + o.energy());
-        float dark = mark.getMaxHealth() - mark.getHealth(); check(dark > 300, "Blackout took only " + dark);
+        float dark = mark.getMaxHealth() - mark.getHealth(); check(dark > MythicalBeast.ATTACK, "Blackout took only " + dark);
 
         o.setHealth(1); o.damageCooldownTime = 0; o.hurtPart(w, Anatomy.Zone.HEAD, blow, 100000); check(o.isDeadOrDying(), "Ohmen would not die");
         for (int i = 0; i < 160 && !o.isRemoved(); i++) o.tickDeath();
@@ -138,7 +138,7 @@ public final class MythicalTest {
         for (int i = 0; i <= Aurelith.FUSE && a.energy() > 0; i++) a.customServerAiStep(w);
         float bare = open.getMaxHealth() - open.getHealth(), covered = hidden.getMaxHealth() - hidden.getHealth();
         check(a.energy() == 0, "Overdraft did not spend the energy");
-        check(bare > 400 && covered < bare * .4, "Overdraft took " + bare + " in the open and " + covered + " behind cover");
+        check(bare > 2 * MythicalBeast.ATTACK && covered < bare * .4, "Overdraft took " + bare + " in the open and " + covered + " behind cover");
 
         // Bankrupt: enough blows to the crystal stop it, cost it a twentieth of its life and triple what it takes.
         a.begin(Aurelith.Move.NONE); a.setEnergy(90);
@@ -159,6 +159,28 @@ public final class MythicalTest {
         int hearts = w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(at).inflate(12), i -> i.getItem().is(Mythical.TRUST_FUND.get())).size();
         check(hearts == 1, "it dropped " + hearts + " Trust Funds");
         return "mythical beasts OK: Overdraft " + (int) bare + " in the open and " + (int) covered + " behind cover, bankrupt after " + blows + " blows";
+    }
+
+    /** For other launch tests: a beast that only stands there, side on, so that a blow at its middle lands on the torso. */
+    public static MythicalBeast still(ServerLevel w, Vec3 at, String beast) {
+        MythicalBeast b = (beast.equals("ohmen") ? Mythical.OHMEN : Mythical.AURELITH).get().create(w, EntitySpawnReason.COMMAND);
+        b.setNoAi(true); b.setNoGravity(true); b.snapTo(at.x, at.y, at.z, 90, 0); b.setYBodyRot(90); b.setYHeadRot(90); w.addFreshEntity(b);
+        return b;
+    }
+    public static void calm(MythicalBeast b) { b.begin(0); if (b instanceof Aurelith a) a.cracks = 0; }
+    /** Health this player loses to a plain blow, an ordinary energy blow, and the one that announces itself (Overdraft or a Blackout landing). */
+    public static double[] harm(MythicalBeast b, net.minecraft.world.entity.player.Player p) {
+        var spare = new net.minecraft.world.entity.ai.attributes.AttributeModifier(net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", "test_spare"), 1000, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE);
+        var max = p.getAttribute(Attributes.MAX_HEALTH); max.addTransientModifier(spare);
+        double[] lost = new double[3]; ServerLevel w = (ServerLevel) p.level();
+        for (int i = 0; i < 3; i++) {
+            p.setHealth(p.getMaxHealth()); p.setAbsorptionAmount(0); p.damageCooldownTime = 0;
+            if (i == 0) p.hurtServer(w, w.damageSources().mobAttack(b), (float) b.getAttributeValue(Attributes.ATTACK_DAMAGE));
+            else b.burn(w, p, i == 1 ? 1 : b instanceof Aurelith ? 4 : 3);
+            lost[i] = p.getMaxHealth() - p.getHealth();
+        }
+        max.removeModifier(spare); p.clearFire(); p.removeAllEffects(); p.setHealth(p.getMaxHealth());
+        return lost;
     }
 
     private static LivingEntity dummy(ServerLevel w, BlockPos at) {

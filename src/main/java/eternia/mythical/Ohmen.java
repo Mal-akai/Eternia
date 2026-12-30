@@ -52,8 +52,6 @@ public final class Ohmen extends MythicalBeast {
     }
     /** Lightning by heat, one for each glow level. */
     static final int[] HEAT = {0x8a5cff, 0x3f8cff, 0xffd92e, 0xf4f6ff};
-    /** Even with Aurelith: beasts of one tier are equals (docs/lore/BEASTS.md). */
-    public static final double HEALTH = 250_000, ATTACK = 400;
     /** How close a rod must be, the Current it needs before a rod can take it, ticks a used rod rests, and ticks before another one works. */
     static final double ROD_REACH = 4.5; static final float ROD_NEEDS = 25; static final int ROD_REST = 1200, INSULATED = 300;
     /** Blackout: this many crossings, one every GAP ticks, each marked LEAD ticks ahead; the landing gets longer. */
