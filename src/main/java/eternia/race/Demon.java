@@ -272,7 +272,7 @@ public final class Demon {
     }
 
     /** The code behind a skill with an "act" in race_skills.json. */
-    public static boolean act(ServerPlayer p, String what) { refused = false; return DemonArts.act(p, what); }
+    public static boolean act(ServerPlayer p, String what) { refused = false; return what.equals(DragonForm.ID) ? DragonForm.cast(p) : DemonArts.act(p, what); }
 
     private static boolean refused;
     /** Says why a skill does nothing; the player then pays nothing. */

@@ -16,6 +16,7 @@ public final class PlaytestRace {
 
     /** A plain living human with no trace of the race they were: no wings, ghost form, dragon blood or racial skills. */
     public static void strip(ServerPlayer p) {
+        DragonForm.end(p);
         if (Physiology.ghost(p)) Physiology.setGhost(p, false);
         if (Physiology.wings(p)) Physiology.setWings(p, false);
         if (Undeath.undead(Physiology.race(p))) Undeath.become(p, Undeath.HUMAN);
@@ -54,6 +55,9 @@ public final class PlaytestRace {
         PlayerPoints.save(p);
         return true;
     }
+
+    /** Dragonification, whatever was trained. */
+    public static boolean dragon(ServerPlayer p) { return DragonForm.in(p) || DragonForm.cast(p); }
 
     /** Puts body and looks in step with the journal, after it was changed or put back. */
     public static void look(ServerPlayer p) {

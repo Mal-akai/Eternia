@@ -105,8 +105,13 @@ public final class UndeathTest {
             boolean sealed = j.getBooleanOr("sealed", false); int left = j.getIntOr("taoLeft", 0);
             var ledger = j.getCompoundOrEmpty("harvest").copy();
             j.putBoolean("sealed", true); j.putInt("taoLeft", 10); j.remove("harvest");
-            Mob prey = mob(p, EntityTypes.HUSK);
-            int worth = (int) (eternia.life.Souls.of(prey).current() * eternia.life.Extraction.ORDINARY_KILL.efficiency);
+            // Souls differ from husk to husk, and a weak one is worth no more than the seal allows: look for a richer one.
+            Mob prey; int worth, tries = 0;
+            do {
+                prey = mob(p, EntityTypes.HUSK);
+                worth = (int) (eternia.life.Souls.of(prey).current() * eternia.life.Extraction.ORDINARY_KILL.efficiency);
+                if (worth <= 10) prey.discard();
+            } while (worth <= 10 && ++tries < 50);
             eternia.life.Souls.harvestKill(prey, p);
             j.putBoolean("sealed", sealed); j.putInt("taoLeft", left); j.put("harvest", ledger);
             check(worth > 10 && Undeath.state(p).getIntOr("tao", 0) == worth, "a kill worth " + worth + " Tao counted as " + Undeath.state(p).getIntOr("tao", 0));

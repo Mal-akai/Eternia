@@ -16,6 +16,19 @@ Author: Claude. Name, look and numbers are first drafts. Everything about it: [B
 - **Prize: the Mobile Home.** Hide in a house for 3 seconds and take **80% less damage**.
 - It has a page in the Codex and buttons in the playtest menu.
 
+# Half-dragons can turn into a dragon — 30 Dec 2026
+
+Author: Claude. An idea from the lore, built with first draft numbers. Details: [DRAGONS.md](lore/DRAGONS.md#dragonification).
+
+- **Dragonification: be a real dragon for 30 seconds,** in your own element. Other players see the dragon too.
+- **Free flight, +30% health, +20% melee damage,** and longer Dragon Breath and Tail Sweep.
+- **The price:** you need open space, you don't fit through doors, and you are **worn out for 10 seconds** afterwards.
+- **Unlock it last** in Codex > Racial: it takes **True Flight** and **40 trained ranks** (or a free soul).
+- **Your training shows:** guard makes you a bulky Tank, speed a lean Blitzer, strength a Reaver. A free soul is a Powerhouse.
+- Playtest menu > Races has a button for it.
+- Fixed: now and then, blows on a Mythical Beast landed on the wrong body part.
+- Fixed: a Diablo can now end Beast Form early by casting it again, as its text always said.
+
 # Demons have marks on their skin — 30 Dec 2026
 
 Author: Claude. The design and names are first drafts. Details: [DEMONKIND.md](DEMONKIND.md#marks).

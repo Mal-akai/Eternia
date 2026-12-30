@@ -36,6 +36,13 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
         float modelScale = 1f;
         Map<Identifier, boolean[]> borrowed = Map.of();   // bones drawn with another texture, by texture
         boolean[] own;          // bones drawn with the entity's texture; null for all
+
+        void pose(String ns, String name, GeoModel model, Rig rig) {
+            int n = model.bones.size();
+            bones = new float[n * 12];
+            for (int b = 0; b < n; b++) rig.matrix(b, bones, b * 12);
+            mesh = Assets.mesh(ns, name);
+        }
     }
 
     private static final class Instance {
@@ -70,11 +77,7 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
         in.animator.pose(in.pose, ticks);
         in.rig.solve(in.pose);
         entity.posed(model, in.rig, partialTicks);
-        int n = model.bones.size();
-        float[] bones = new float[n * 12];
-        for (int b = 0; b < n; b++) in.rig.matrix(b, bones, b * 12);
-        state.bones = bones;
-        state.mesh = Assets.mesh(ns, name);
+        state.pose(ns, name, model, in.rig);
         state.texture = Identifier.fromNamespaceAndPath(ns, entity.texturePath());
         state.glow = entity.glowPath() == null ? null : Identifier.fromNamespaceAndPath(ns, entity.glowPath());
         var skin = skins.computeIfAbsent(name, k -> skins(entity, model));
@@ -102,6 +105,14 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         if (state.mesh == null) return;
+        if (eternia.dev.Smoke.ACTIVE && ++smokeFrames == 60)
+            eternia.dev.Smoke.LOG.info("Eternia smoke: drew {} for 60 frames ({} quads)", state.texture, state.mesh.quads());
+        draw(state, poseStack, collector);
+        super.submit(state, poseStack, collector, camera);
+    }
+
+    /** Only the model, without a name tag: also for creatures that are drawn in place of something else ({@link GeoPuppet}). */
+    static void draw(State state, PoseStack poseStack, SubmitNodeCollector collector) {
         poseStack.pushPose();
         poseStack.rotate(Axis.YP, (float) Math.toRadians(180f - state.bodyRot));
         if (state.deathTime > 0) {
@@ -114,8 +125,6 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
         final boolean[] own = state.own;
         final int light = state.lightCoords;
         final int overlay = OverlayTexture.pack(0f, state.hasRedOverlay);
-        if (eternia.dev.Smoke.ACTIVE && ++smokeFrames == 60)
-            eternia.dev.Smoke.LOG.info("Eternia smoke: drew {} for 60 frames ({} quads)", state.texture, mesh.quads());
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(state.texture), (pose, buffer) -> draw(mesh, m, own, pose, buffer, light, overlay));
         state.borrowed.forEach((texture, bones) -> {
             if (texture != null) collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(texture), (pose, buffer) -> draw(mesh, m, bones, pose, buffer, light, overlay));
@@ -123,7 +132,6 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
         if (state.glow != null)
             collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(state.glow), (pose, buffer) -> draw(mesh, m, own, pose, buffer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY));
         poseStack.popPose();
-        super.submit(state, poseStack, collector, camera);
     }
 
     private static void draw(Mesh mesh, float[] m, boolean[] only, PoseStack.Pose pose, VertexConsumer buffer, int light, int overlay) {

@@ -49,7 +49,7 @@ import java.util.List;
 public final class Physiology {
     private Physiology() {}
 
-    public static final List<String> DRAGON_SKILLS = List.of("dragon_eye", "dragon_claw", "dragon_wings", "dragon_breath", "dragons_presence", "dragon_tail");
+    public static final List<String> DRAGON_SKILLS = List.of("dragon_eye", "dragon_claw", "dragon_wings", "dragon_breath", "dragons_presence", "dragon_tail", DragonForm.ID);
 
     static final Identifier ARMOR = id("race_armor"), TOUGH = id("race_toughness"), HEALTH = id("race_health"), STRENGTH = id("race_strength"),
         SIZE = id("race_size"), MANA = id("race_mana"), STAMINA = id("race_stamina"), SPEED = id("race_speed"),
@@ -63,6 +63,7 @@ public final class Physiology {
         NeoForge.EVENT_BUS.addListener(Physiology::attack);
         Undeath.register();
         DragonBlood.register();
+        DragonForm.register();
         Vampire.register();
         Demon.register();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) grant(p); });
@@ -94,6 +95,7 @@ public final class Physiology {
         if (r.equals("demon")) { Demon.tick(p); Possession.tick(p); if (p.tickCount % 20 == 0) DemonArts.second(p); }
         else if (ghost(p)) { Possession.leave(p, null); Phasing.out(p); setGhost(p, false); }   // no longer a demon
         if (p.tickCount % 10 == 1) DemonLook.update(p);
+        DragonForm.tick(p, r);
         NaturalWings.tick(p);
     }
 
@@ -188,6 +190,12 @@ public final class Physiology {
         p.sendSystemMessage(Component.literal(on ? "Wings spread. Jump in the air to glide. See Racial Progression for upgrades." : "Your wings fold away.").withStyle(ChatFormatting.GOLD), true);
     }
 
+    /** Casting a form again ends it, whatever its recharge says. */
+    public static boolean stopped(ServerPlayer p, String skill) {
+        if (skill.equals(DragonForm.ID) && DragonForm.in(p)) { DragonForm.end(p); return true; }
+        return skill.equals("demon_beast") && Shifts.has("beast", p) && Demon.act(p, "beast");
+    }
+
     // ---- active skills (called from race_skills.json) ----------------------------------------------------------
 
     public static void act(ServerPlayer p, String what) {
@@ -210,9 +218,10 @@ public final class Physiology {
             case "tail" -> {
                 if (!race(p).equals("dragon")) return;
                 NaturalWings.sweep(p);
+                double reach = DragonForm.in(p) ? DragonForm.TAIL : 3;
                 var source = p.damageSources().playerAttack(p);
-                for (LivingEntity t : l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(3, 1, 3))) {
-                    if (t == p || !t.isAlive() || t.isSpectator() || t.distanceToSqr(p) > 9 || p.isAlliedTo(t)
+                for (LivingEntity t : l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(reach, 1, reach))) {
+                    if (t == p || !t.isAlive() || t.isSpectator() || t.distanceToSqr(p) > reach * reach || p.isAlliedTo(t)
                         || !p.hasLineOfSight(t) || t instanceof ServerPlayer other && !p.canHarmPlayer(other)
                         || t instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isOwnedBy(p)) continue;
                     if (t.hurtServer(l, source, 8f))
@@ -244,24 +253,27 @@ public final class Physiology {
         }
     }
 
-    /** A cone of the dragon's own element, 9 blocks long. */
+    /** A cone of the dragon's own element, 9 blocks long, and longer and stronger in dragon form. */
     static void breath(ServerPlayer p, ServerLevel l) {
         eternia.power.Element el = element(p);
+        boolean form = DragonForm.in(p);
+        double far = form ? DragonForm.BREATH : 9;
         Vec3 look = p.getLookAngle(), eye = p.getEyePosition();
         var src = p.damageSources().indirectMagic(p, p);
         eternia.power.Hit.of(src).element(el);
-        for (LivingEntity t : l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(9), x -> x != p && x.isAlive())) {
+        for (LivingEntity t : l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(far), x -> x != p && x.isAlive())) {
             Vec3 to = t.position().add(0, t.getBbHeight() / 2, 0).subtract(eye);
-            if (to.length() > 9 || to.normalize().dot(look) < .75) continue;
-            t.hurtServer(l, src, 10f);
+            if (to.length() > far || to.normalize().dot(look) < .75) continue;
+            t.hurtServer(l, src, form ? DragonForm.BREATH_DAMAGE : 10f);
             if (el == eternia.power.Element.FIRE) t.setRemainingFireTicks(Math.max(t.getRemainingFireTicks(), 80));
             if (el == eternia.power.Element.ICE) t.setTicksFrozen(t.getTicksRequiredToFreeze() + 80);
         }
         // The same cartoon breath as the dragons', in the colours of their exact affinity, from just below the eyes.
         var affinity = DragonBlood.affinity(p);
-        eternia.vfx.SpellFx.spawn(l, eye.add(look.scale(.9)).add(0, -.35, 0), eternia.vfx.SpellFx.BREATH, 0xffffff, .8f, 22, look, 8.2f,
+        eternia.vfx.SpellFx.spawn(l, form ? DragonForm.mouth(p) : eye.add(look.scale(.9)).add(0, -.35, 0), eternia.vfx.SpellFx.BREATH, 0xffffff, form ? 1f : .8f, 22, look, form ? 11f : 8.2f,
             eternia.vfx.BreathStyle.of(affinity == null ? "fire" : affinity.key()).ordinal());
-        l.playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_SHOOT, SoundSource.PLAYERS, 1f, 1.2f);
+        DragonForm.breathed(p);
+        l.playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_SHOOT, SoundSource.PLAYERS, 1f, form ? .9f : 1.2f);
     }
 
     /** The half-dragon's breath element: their Word's affinity, or fire. */

@@ -37,7 +37,7 @@ public final class NaturalWings {
         var add = AttributeModifier.Operation.ADD_VALUE;
         var flight = p.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
         boolean lifted = flight != null && flight.hasModifier(LIFT);
-        boolean fly = open && j.getBooleanOr(FLIGHT, false);
+        boolean fly = open && (j.getBooleanOr(FLIGHT, false) || DragonForm.in(p));
         if (open != has(p, GLIDE)) Physiology.mod(p, NeoForgeMod.GLIDING_FLIGHT, GLIDE, open ? 1 : 0, add);
         marker(p, THRUST, open && j.getBooleanOr(POWER, false));
         marker(p, GUARD, open && j.getBooleanOr(BLOCK, false));
@@ -67,7 +67,7 @@ public final class NaturalWings {
             j.putInt(AIR, j.getIntOr(AIR, 0) + 1);
             PlayerPoints.save(p);
         }
-        if (p.getAbilities().flying && j.getBooleanOr(FLIGHT, false)
+        if (p.getAbilities().flying && !DragonForm.in(p) && j.getBooleanOr(FLIGHT, false)
             && !eternia.power.Vitals.of(p).spendStamina(eternia.progress.MasteryRules.cost(4, eternia.progress.Mastery.level(p, "dragon_wings"))))
             Physiology.setWings(p, false);
     }

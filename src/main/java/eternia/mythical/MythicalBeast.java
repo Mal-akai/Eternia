@@ -55,9 +55,18 @@ public abstract class MythicalBeast extends Monster implements Animated {
 
     protected MythicalBeast(EntityType<? extends MythicalBeast> type, Level level) {
         super(type, level);
-        parts = parts();   // each part takes the next entity id, which setId repeats on the client
+        // Each part takes the next entity id, which setId repeats on the client. Creatures loading in the background take
+        // ids too: when one got in between, start over with a new row, or blows would land on the wrong part.
+        Part[] row = parts();
+        while (!level.isClientSide() && !inStep(row)) { super.setId(level.getNextEntityId()); row = parts(); }
+        parts = row;
         life.setName(getDisplayName());
         setPersistenceRequired();
+    }
+
+    private boolean inStep(Part[] row) {
+        for (int i = 0; i < row.length; i++) if (row[i].getId() != getId() + i + 1) return false;
+        return true;
     }
 
     private static ServerBossEvent bar(BossEvent.BossBarColor colour) {

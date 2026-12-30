@@ -92,6 +92,8 @@ public final class PlayerPoints {
     public static int manaMax(ServerPlayer p) { return Cultivation.manaMax(d(p)); }
     /** Rank of Melee strength, or what the soul gives in its place. */
     public static double strengthRank(ServerPlayer p) { return Body.reach(d(p), 2); }
+    /** Rank of one of the 8 body stats, or what the soul gives in its place. */
+    public static int bodyRank(ServerPlayer p, int stat) { return (int) Body.reach(d(p), stat); }
     /** Whether the soul is mending a rested body right now. */
     public static boolean mending() { return Cultivation.mending; }
     /** What the soul tree adds to the Mana and Stamina that skills are paid with. */
