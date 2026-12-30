@@ -5,6 +5,16 @@ Author: Aristotle. Requested by GOD/Noxys.
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
 - See docs/LIVING_WORLD.md for controls, test scope and provisional rates.
 
+# Danger zones tried in the real places: fixes — 30 Dec 2026
+
+Author: Claude. Found by dying in a real Epic dungeon, at a wild dragon's den and in the Xenari world.
+
+- **Fixed: you could not see the DEAD ZONE warning** when you came into a dungeon or another world. It now waits for the loading screen and the dungeon's own title.
+- **Fixed: the entrance of a dragon's den was on the border of its dead zone.** The zone now reaches **60 blocks** round the den.
+- **Fixed: caught in a collapsing dungeon,** the game said a friend could revive you. Your body now lies **outside the door** at once.
+- The body screen says **"Go back into the dungeon"** instead of coordinates that mean nothing there.
+- Dying with nothing on you now says **"You lost nothing"**.
+
 # Danger zones, looting and guild dogs — 30 Dec 2026
 
 Author: Claude. The zones, looting and dogs were asked for by GOD/Noxys; borders, prices and names are first drafts. Everything about it: [DEATH.md](DEATH.md).

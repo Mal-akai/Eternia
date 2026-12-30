@@ -144,7 +144,10 @@ public final class Fallen {
         var worn = new ItemStack[inv.getContainerSize()];
         for (int i = 0; i < worn.length; i++) worn[i] = inv.getItem(i).copy();
         WORN.put(p, worn);
+        tellScreen(p, DeathNet.NO_BODY);   // until there is one
     }
+    /** What the line on the death screen goes by. */
+    private static void tellScreen(ServerPlayer p, int zone) { if (p.connection != null) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new DeathNet.Here(zone)); }
     /** How fast the Reaper is: 0 for a first death, up to {@link #WORST}. */
     static int streak(ServerPlayer p) { var d = data(p); return p.level().getGameTime() - d.getLongOr("last", -MEMORY) < MEMORY ? d.getIntOr("streak", 0) : 0; }
     static void calm(ServerPlayer p) { data(p).putInt("streak", 0); data(p).putLong("last", -MEMORY); }
@@ -181,6 +184,7 @@ public final class Fallen {
         var spot = spot(p, zone == Zones.Zone.DEAD);
         if (spot != null && !spot.dim.equals(died.dimension()) && zone == Zones.Zone.DEAD) zone = Zones.Zone.WILD;   // it fell out of there
         b.putInt("zone", zone.ordinal());
+        tellScreen(p, zone.ordinal());
         var run = passing(died.dimension()) ? com.eternia.dungeons.DungeonRuntime.at(p.blockPosition()) : null;
         if (zone == Zones.Zone.DEAD && run != null) {
             b.putString("run", run.id.toString());
@@ -482,7 +486,7 @@ public final class Fallen {
     static String where(ServerPlayer p, CompoundTag b) {
         String dim = b.getStringOr("dim", "");
         return dim.equals(p.level().dimension().identifier().toString()) ? "" : net.minecraft.util.StringUtil.isNullOrEmpty(dim) ? "?" : switch (dim) {
-            case "minecraft:overworld" -> "the Overworld"; case "minecraft:the_nether" -> "the Nether"; case "minecraft:the_end" -> "the End";
+            case "minecraft:overworld" -> "the Overworld"; case "minecraft:the_nether" -> "the Nether"; case "minecraft:the_end" -> "the End"; case "eternia:xenar" -> "the Xenari world";
             default -> words(Identifier.parse(dim).getPath());
         };
     }
@@ -492,7 +496,7 @@ public final class Fallen {
         var out = new ArrayList<DeathNet.Body>();
         for (var b : list(p)) {
             var items = items(p, b);
-            out.add(new DeathNet.Body(id(b), where(p, b), (int) at(b).distanceTo(p.position()), Loot.held(p, b) > 0 ? b.getStringOr("killerName", "?") + " can loot it for " + Loot.held(p, b) + " seconds" : b.getStringOr("how", ""), tao(b), TRIES - b.getIntOr("fails", 0), items.subList(0, Math.min(DeathNet.SHOWN, items.size())), items.size(), zone(b) == Zones.Zone.DEAD, (int) Math.floor(at(b).x) + " " + (int) Math.floor(at(b).y) + " " + (int) Math.floor(at(b).z), Dogs.away(p, b)));
+            out.add(new DeathNet.Body(id(b), where(p, b), (int) at(b).distanceTo(p.position()), Loot.held(p, b) > 0 ? b.getStringOr("killerName", "?") + " can loot it for " + Loot.held(p, b) + " seconds" : b.getStringOr("how", ""), tao(b), TRIES - b.getIntOr("fails", 0), items.subList(0, Math.min(DeathNet.SHOWN, items.size())), items.size(), zone(b) == Zones.Zone.DEAD, b.contains("run") ? "" : (int) Math.floor(at(b).x) + " " + (int) Math.floor(at(b).y) + " " + (int) Math.floor(at(b).z), Dogs.away(p, b)));
             if (out.size() == DeathNet.MOST) break;
         }
         if (out.isEmpty()) { tell(p, "**You have no body to fetch.** When you die, your items wait safely in your body."); return; }

@@ -26,7 +26,7 @@ public final class DeathClient {
     private DeathClient() {}
     static final KeyMapping KEY = new KeyMapping("key.eternia.body", InputConstants.KEY_O, eternia.codex.Keys.CATEGORY);
     private static DeathNet.Hud run = DeathNet.Hud.OFF;
-    /** The zone the player is in, see {@link Zones.Zone}. */
+    /** The zone the player died in, see {@link Zones.Zone}, or {@link DeathNet#NO_BODY}. */
     static int zone = 1;
     private static long started;
     private static Vec3 drift = Vec3.ZERO;
@@ -50,7 +50,7 @@ public final class DeathClient {
         game.addListener((ScreenEvent.Render.Post e) -> {
             if (!(e.getScreen() instanceof DeathScreen s)) return;
             var font = Minecraft.getInstance().font;
-            e.getGuiGraphics().centeredText(font, Emphasis.CHAT.of(zone == 0 ? "{+Safe zone! You lost nothing.}" : zone == 2 ? "{-Dead zone!} **Wait here:** {+a friend can revive you.}" : byPlayer(s) ? "**They can loot your body!** {+Soulbound things stay yours.}" : "**Your stuff is safe!** It waits in your body. {+You can get it back.}"), s.width / 2, s.height / 4 + 122, 0xffffffff);
+            e.getGuiGraphics().centeredText(font, Emphasis.CHAT.of(zone == DeathNet.NO_BODY ? "{+You lost nothing.}" : zone == 0 ? "{+Safe zone! You lost nothing.}" : zone == 2 ? "{-Dead zone!} **Wait here:** {+a friend can revive you.}" : byPlayer(s) ? "**They can loot your body!** {+Soulbound things stay yours.}" : "**Your stuff is safe!** It waits in your body. {+You can get it back.}"), s.width / 2, s.height / 4 + 122, 0xffffffff);
         });
     }
 

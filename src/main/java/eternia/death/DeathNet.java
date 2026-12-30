@@ -14,7 +14,7 @@ final class DeathNet {
     /** Items shown on the screen, and bodies listed on it. */
     static final int SHOWN = 16, MOST = 20;
 
-    /** {@code where}: "" in this world, else its name. {@code tries}: runs left before the body comes home by itself. {@code dead}: it lies in a dead zone, {@code spot}. {@code dog}: seconds until a dog brings it. */
+    /** {@code where}: "" in this world, else its name. {@code tries}: runs left before the body comes home by itself. {@code dead}: it lies in a dead zone, {@code spot} ("" in a dungeon). {@code dog}: seconds until a dog brings it. */
     record Body(int id, String where, int far, String how, int tao, int tries, List<ItemStack> items, int count, boolean dead, String spot, int dog) {
         static final StreamCodec<RegistryFriendlyByteBuf, Body> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Body::id, ByteBufCodecs.STRING_UTF8, Body::where, ByteBufCodecs.VAR_INT, Body::far, ByteBufCodecs.STRING_UTF8, Body::how,
             ByteBufCodecs.VAR_INT, Body::tao, ByteBufCodecs.VAR_INT, Body::tries, ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list(SHOWN)), Body::items, ByteBufCodecs.VAR_INT, Body::count, ByteBufCodecs.BOOL, Body::dead, ByteBufCodecs.STRING_UTF8, Body::spot, ByteBufCodecs.VAR_INT, Body::dog, Body::new);
@@ -34,6 +34,7 @@ final class DeathNet {
     }
 
     /** The zone the player is in now. */
+    static final int NO_BODY = 3;
     record Here(int zone) implements CustomPacketPayload {
         static final Type<Here> TYPE = new Type<>(Death.id("death_zone"));
         static final StreamCodec<RegistryFriendlyByteBuf, Here> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Here::zone, Here::new);
