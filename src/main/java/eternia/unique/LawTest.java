@@ -45,7 +45,7 @@ final class LawTest {
             boolean kept = j.getStringOr("lawsOldGift", "").equals("ability_echo_second_impact_returning_pulse") && j.getStringOr("lawsOldKeys", "").equals("ability_echo_second_impact_echo_tap") && Packages.mastery(p) == 40;
             boolean moved = kept && p.getData(Progress.SLOTTED).contains(Encore.ID + "_1") && !p.getData(Progress.SLOTTED).contains("ability_echo_second_impact_echo_tap") && !Progress.owned(p).contains("ability_echo_second_impact_returning_pulse");
             p.setData(Progress.SLOTTED, new java.util.ArrayList<>()); Laws.welcome(p); return moved && !p.getData(Progress.SLOTTED).contains(Encore.ID + "_1"); });
-        borrow(); encore(); simon(); snip(); no(); even(); sea(); lights(); next();
+        borrow(); encore(); simon(); snip(); no(); even(); sea(); lights(); next(); ThirdLawTest.run();
     }
     private static void next(){
         check("five more Mythics and Transcendents use native skills",()->all(PowerRarity.MYTHIC,NextLaws.RAMPART,NextLaws.STAR,NextLaws.SKY,NextLaws.FLEET,NextLaws.SWARM)
@@ -237,3 +237,4 @@ final class LawTest {
             return green && Lights.red(p) && lost(a) > 0 && lost(b) == 0 && p.getHealth() < p.getMaxHealth() && p.hasEffect(Status.PARALYSIS); });
     }
 }
+

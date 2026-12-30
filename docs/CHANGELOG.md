@@ -1,5 +1,8 @@
 # Living World flora and Nature Control — 29 Dec 2026
 
+## Native Mythic / Transcendent skills — third batch
+- Twenty existing paths now have five native personal rules or symmetric fields apiece; all original ability IDs stay intact. Every new skill is rated and has original pixel art. Launch coverage casts all 100 and exercises each path. Numbers are provisional.
+
 Author: Aristotle. Requested by GOD/Noxys.
 
 - Added six climate-sensitive native flora, growth stages, foraging and dyes, persistent regional moisture and an operator-only Nature Control screen for seasons, climate, local influences, disasters and flora testing. Bounded the season sampler across players.
@@ -2202,3 +2205,4 @@ Author: Claude, while checking Aristotle's four pull requests (#161, #162, #165,
 - Sky Reaver's flight and hover, Sovereign Sky and the pushes and pulls of the new laws use a player's real movement. Before, they stopped a flying player dead four times a second.
 - The 50 new skills have their rarity in power_rarities.json. Without it they showed as "Unrated" and the client launch test failed; tools/validate_native_laws.py checks for it now.
 - Codex and enchanting table: the race name and the title no longer touch the painted frame.
+
