@@ -31,6 +31,8 @@ public final class CataclysmTest {
         var p = Mock.join(level, "shaper", at.getX() + .5, level.getMaxY() - 40, at.getZ() + .5);
         try {
             wrong.addAll(alone(p, CataclysmTest::skills));
+            var sky = level.getWeatherData();
+            if (sky.getClearWeatherTime() > 0 && !sky.isRaining()) wrong.add("the test left a clear sky that ends in a storm");
             wrong.addAll(eternia.world.CataclysmTest.land(p));
         } catch (Throwable t) { wrong.add("stopped: " + t + " at " + List.of(t.getStackTrace()).stream().limit(5).toList()); }
         finally { Mock.leave(p); }
@@ -38,7 +40,7 @@ public final class CataclysmTest {
     }
 
     private static void skills() {
-        var sky = Forecast.here(l);
+        var sky = l.getWeatherData(); int clear = sky.getClearWeatherTime(), rain = sky.getRainTime(), thunder = sky.getThunderTime(); boolean wet = sky.isRaining(), loud = sky.isThundering();
         for (String id : Cataclysms.IDS) {
             check(id + " is a Transcendent with five skills of its own", () -> {
                 var pack = Packages.ALL.get(id);
@@ -58,7 +60,8 @@ public final class CataclysmTest {
                 });
             }
         }
-        Forecast.set(l, sky, 6000);
+        // The timers too: when a clear sky that was asked for runs out, Minecraft starts a thunderstorm at once, and later tests need calm air.
+        sky.setClearWeatherTime(clear); sky.setRainTime(rain); sky.setThunderTime(thunder); sky.setRaining(wet); sky.setThundering(loud);
         check("a borrowed star strikes hard, goes when dropped, and leaves the old weapon in the bag", () -> {
             be(Cataclysms.STAR, 1000); p.getInventory().clearContent(); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
             if (!cast(Cataclysms.STAR, 1)) return false;
