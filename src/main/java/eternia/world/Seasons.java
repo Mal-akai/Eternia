@@ -121,8 +121,8 @@ public final class Seasons {
         int s = season(l).ordinal();
         double p = progress(l), blend = Math.max(0, (p - .75) / .25);
         float off = Disasters.seasonOffset(l, (float) (OFFSET[s] * (1 - blend) + OFFSET[(s + 1) % 4] * blend));
-        float t=base-height+off+Influences.heat(l,pos)+1.4f*eternia.city.Capital.warmth(l,pos);
-        return eternia.city.Capital.warm(l,pos)?Math.max(.8f,t):t;
+        float t=base-height+off+Influences.heat(l,pos);
+        return eternia.city.Capital.enabled(l)?eternia.city.CityPlan.mild(t,pos.getX(),pos.getZ()):t;
     }
 
     public static void register(net.neoforged.bus.api.IEventBus bus) {

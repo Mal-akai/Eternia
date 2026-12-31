@@ -20,7 +20,7 @@ public final class SeasonClock {
     public static float temperature(Biome b,net.minecraft.core.BlockPos p,float value){
         boolean server=SERVER.contains(b),client=CLIENT.contains(b);
         float temp=value+offset(b);
-        if(server?serverCapital:client&&clientCapital){temp+=1.4f*eternia.city.CityPlan.warmth(p.getX(),p.getZ());if(eternia.city.CityPlan.warm(p.getX(),p.getZ()))temp=Math.max(.8f,temp);}
+        if(server?serverCapital:client&&clientCapital)temp=eternia.city.CityPlan.mild(temp,p.getX(),p.getZ());
         return temp;
     }
     /** Client-side look: 0 spring, 1 summer, 2 autumn, 3 winter; progress through it; climate event ordinal. */

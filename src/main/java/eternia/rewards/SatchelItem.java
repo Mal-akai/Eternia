@@ -74,7 +74,7 @@ public final class SatchelItem extends Item {
             Rewards.give(p, s);
         }
         String name = starter ? "Starter Satchel" : tier.title() + " Satchel";
-        p.sendSystemMessage(Component.literal("You opened " + article(tier) + " " + name + ": ").withStyle(tier.color).append(list));
+        p.sendSystemMessage(Component.literal("You opened " + (starter ? "a" : article(tier)) + " " + name + ": ").withStyle(tier.color).append(list));
         if (show) {
             l.playSound(null, p.blockPosition(), SoundEvents.BUNDLE_DROP_CONTENTS, SoundSource.PLAYERS, 1f, 1f);
             l.playSound(null, p.blockPosition(), tier.ordinal() >= 3 ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, tier.ordinal() >= 3 ? .7f : 1f, 1f);
