@@ -129,11 +129,13 @@ public abstract class Town {
     public static boolean rising(ServerLevel l, BlockPos p) { var t = at(l, p); return t != null && !t.ready(l); }
     static boolean stands(ServerLevel l, String city) { var t = of(city); return t == null ? Capital.ready(l.getServer().overworld()) : t.ready(l); }
     public static String called(String city) { var t = of(city); return t == null ? "Veyr" : t.name; }
-    /** Where someone of this trade takes travellers now: wagons from Veyr to Ordel and to Keldran, a barge on to Thessa, wagons from all of them but Veyr to Harth, and back. Empty if nowhere. */
+    /** Where someone of this trade takes travellers now: wagons from Veyr to Ordel and to Keldran, a barge on to Thessa, wagons from all of them but Veyr to Harth, from Veyr and Ordel up to Serevan, and back. Empty if nowhere. */
     public static List<String> trips(ServerLevel l, String city, String role) {
         var all = switch (city + " " + role) {
-            case "veyr wagoner" -> List.of(stands(l, "ordel") ? "ordel" : "thessa", "keldran");
-            case "ordel wagoner", "keldran wagoner" -> List.of("veyr", "harth");
+            case "veyr wagoner" -> List.of(stands(l, "ordel") ? "ordel" : "thessa", "keldran", "serevan");
+            case "ordel wagoner" -> List.of("veyr", "harth", "serevan");
+            case "keldran wagoner" -> List.of("veyr", "harth");
+            case "serevan wagoner" -> List.of("veyr", "ordel");
             case "thessa broker" -> List.of("harth");
             case "harth wagoner" -> List.of("ordel", "thessa", "keldran");
             case "ordel harbourmaster" -> List.of("thessa");
@@ -142,8 +144,8 @@ public abstract class Town {
         };
         return stands(l, city) ? all.stream().filter(to -> stands(l, to)).toList() : List.of();
     }
-    /** Towards Veyr nobody pays: no one is stranded without a coin. From Harth nobody ever does. */
-    public static boolean homeward(String city, String to) { return to.equals("veyr") || city.equals("harth") || city.equals("thessa") && !to.equals("harth"); }
+    /** Towards Veyr nobody pays: no one is stranded without a coin. From Harth and from Serevan nobody ever does. */
+    public static boolean homeward(String city, String to) { return to.equals("veyr") || city.equals("harth") || city.equals("serevan") || city.equals("thessa") && !to.equals("harth"); }
     public static boolean travel(ServerPlayer p, String from, String to) { var t = of(to); return t == null ? Capital.arrive(p) : t.arrive(p, t.landing(from)); }
     /** The place where travellers from that city get off. */
     protected abstract String landing(String from);

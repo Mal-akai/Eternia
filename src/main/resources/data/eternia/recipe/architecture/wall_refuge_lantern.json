@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:hanging_refuge_lantern",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:wall_refuge_lantern",
+    "count": 1
+  }
+}

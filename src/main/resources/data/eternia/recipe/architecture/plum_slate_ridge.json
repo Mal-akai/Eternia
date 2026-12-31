@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:plum_slates",
+    "eternia:plum_slates"
+  ],
+  "result": {
+    "id": "eternia:plum_slate_ridge",
+    "count": 3
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/night_thick_shutters"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/night_thick_shutters",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/night_thick_shutters",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/night_thick_shutters",
+      "y": 270
+    }
+  }
+}

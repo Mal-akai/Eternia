@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:iron_nugget",
+    "minecraft:red_wool"
+  ],
+  "result": {
+    "id": "eternia:rescue_sled",
+    "count": 1
+  }
+}

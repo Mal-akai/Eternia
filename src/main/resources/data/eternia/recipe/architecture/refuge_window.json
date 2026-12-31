@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass",
+    "minecraft:spruce_planks",
+    "minecraft:torch"
+  ],
+  "result": {
+    "id": "eternia:refuge_window",
+    "count": 2
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:iron_ingot",
+    "minecraft:spruce_slab"
+  ],
+  "result": {
+    "id": "eternia:shovel_rack",
+    "count": 2
+  }
+}

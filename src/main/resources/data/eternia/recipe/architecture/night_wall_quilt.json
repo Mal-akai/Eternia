@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:blue_wool",
+    "minecraft:blue_wool",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:night_wall_quilt",
+    "count": 2
+  }
+}

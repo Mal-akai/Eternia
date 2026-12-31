@@ -1,7 +1,7 @@
 # The crossroads in the forest — Harth
 The fifth city, after [Aristotle's lore](lore/HARTH.md): seven small wards that agreed on a road, a scale and a bed for whoever comes through. Nobody rules it, and no player can. The Convener keeps the list of speakers for a year.
 
-Code: `eternia/city/harth` on top of `eternia/city/town`, which every city shares ([ORDEL.md](ORDEL.md), "For developers"). Blocks: 58 pieces made by `tools/harth_props.py` and `tools/generate_architecture.py`. People: `registry/cast_harth.json` and `registry/folk_harth.json`.
+Code: `eternia/city/harth` on top of `eternia/city/town`, which every city shares (houses that look for a street: `Lanes`) ([ORDEL.md](ORDEL.md), "For developers"). Blocks: 58 pieces made by `tools/harth_props.py` and `tools/generate_architecture.py`. People: `registry/cast_harth.json` and `registry/folk_harth.json`.
 
 ## Where it stands
 - In gentle, wooded hills away from the sea, 640 to 4,000 blocks from Veyr, on land nobody has been to. It is looked for once the cities before it stand or have no place. `/harth` says where it is.

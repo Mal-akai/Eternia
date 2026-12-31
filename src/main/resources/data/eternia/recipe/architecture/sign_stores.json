@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "eternia:sign_stores",
+    "count": 2
+  }
+}

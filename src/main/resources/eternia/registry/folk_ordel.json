@@ -155,7 +155,7 @@
   "wagoner": {
    "title": "Wagoner",
    "about": ["Veyr to Ordel, Ordel to Veyr. The horses know the way. I'm here for the conversation.", "I've been stuck in every hole on that road. I've named them."],
-   "tip": ["**The first ride to Ordel is free.** After that it's **1 silver**, and friends pay less. The ride back to Veyr is **always free**.", "I drive to **Harth** too, up in the forest. First ride free. The way back always is."],
+   "tip": ["**The first ride to Ordel is free.** After that it's **1 silver**, and friends pay less. The ride back to Veyr is **always free**.", "I drive to **Harth** in the forest too, and up to **Serevan** in the snow. First ride free. The way back always is."],
    "work": ["Easy, girl.", "All aboard! No? Fine.", "That axle's got a week."],
    "trades": ["2 silver > 1 minecraft:lead x4", "1 silver > 2 minecraft:hay_block x6", "6 silver > 1 minecraft:saddle x1"]
   },

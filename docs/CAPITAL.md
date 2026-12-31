@@ -49,6 +49,6 @@ Deep natural magma caverns, buried Avalon dungeons, a natural tropical biome and
 - `./gradlew runServer -PveyrLayoutCheck` on a new world: builds the whole city, then checks that everyone is there once, the crests hang and the places of people are free, and stops. Run it again on the same world to check a restart. It writes `run/veyr-layout-roster.txt`; delete that with the world.
 - Minecraft smoke startup: checks save-data roundtrip and real block placement for a tower column, guild board and forge, aquarium water, pier deck, archive staircase and grotto boardwalk, plus the ordinary currency merchant stock in scratch chunks. The full city generation, client visuals, restarts and many-seed terrain adaptability require a dedicated world playtest.
 
-**The other cities:** a wagoner at the stables by the south gate drives to [Ordel](ORDEL.md); from there a ship goes on to [Thessa](THESSA.md) and a wagon to [Harth](HARTH.md).
+**The other cities:** a wagoner at the stables by the south gate drives to [Ordel](ORDEL.md), [Keldran](KELDRAN.md) and [Serevan](SEREVAN.md); from Ordel a ship goes on to [Thessa](THESSA.md) and a wagon to [Harth](HARTH.md).
 
 **The people:** who lives where follows from this plan, see [PEOPLE.md](PEOPLE.md) and `city/Citizens.java`.

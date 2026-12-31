@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_trapdoor",
+    "minecraft:spruce_trapdoor",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "eternia:wine_thick_shutters",
+    "count": 2
+  }
+}

@@ -5,7 +5,7 @@ import net.minecraft.util.RandomSource;
 /** What someone looks like, packed into one number: skin, hair, eyes, beard, clothes and their colour, long ears, and the badge of a Great House. */
 public record Look(int skin, int hair, int colour, int eyes, int beard, int suit, int dye, boolean ears, int badge) {
     public static final String[] HAIR = {"short", "parted", "long", "tied", "shaggy", "bob", "balding"}, BEARDS = {"", "full", "long", "whiskers"},
-        SUITS = {"tunic", "patched", "gown", "aproned", "smith", "healer", "scholar", "guard", "royalguard", "doublet", "ballgown", "merchant", "farmer", "sailor", "hunter", "regal", "clerk", "king", "coat", "robe", "oilcoat", "sash", "riverwatch", "deckhand", "signal", "forgecoat", "rescue", "roadcoat", "waykeeper"};
+        SUITS = {"tunic", "patched", "gown", "aproned", "smith", "healer", "scholar", "guard", "royalguard", "doublet", "ballgown", "merchant", "farmer", "sailor", "hunter", "regal", "clerk", "king", "coat", "robe", "oilcoat", "sash", "riverwatch", "deckhand", "signal", "forgecoat", "rescue", "roadcoat", "waykeeper", "winterwool", "passwatch"};
     /** The badges, by number: 0 is none. Their order is that of the houses in cast.json. */
     public static final String[] BADGES = {"", "bastion", "lantern", "mercy", "hearth", "measure", "arch", "anvil", "horizon"};
     public static final int[] SKINS = {0xffe0c4, 0xf6d0ac, 0xe8b88e, 0xcd966e, 0xa8744e, 0x865a3c, 0x684430, 0x4e3226},

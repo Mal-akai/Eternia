@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:spruce_planks",
+    "minecraft:black_dye"
+  ],
+  "result": {
+    "id": "eternia:budget_board",
+    "count": 2
+  }
+}

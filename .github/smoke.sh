@@ -44,6 +44,7 @@ grep -q "Eternia smoke: ordel OK" smoke-server.log || fail "the city Ordel: $(gr
 grep -q "Eternia smoke: thessa OK" smoke-server.log || fail "the city Thessa: $(grep -o "thessa FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: keldran OK" smoke-server.log || fail "the city Keldran: $(grep -o "keldran FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: harth OK" smoke-server.log || fail "the city Harth: $(grep -o "harth FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: serevan OK" smoke-server.log || fail "the city Serevan: $(grep -o "serevan FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: great houses OK" smoke-server.log || fail "citizens and Great Houses: $(grep -o "great houses FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "mimics FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls: $(grep -o "living souls FAILED.*" smoke-server.log | head -1)" smoke-server.log

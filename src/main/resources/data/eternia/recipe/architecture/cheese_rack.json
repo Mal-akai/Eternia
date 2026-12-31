@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:milk_bucket",
+    "minecraft:spruce_slab",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:cheese_rack",
+    "count": 2
+  }
+}

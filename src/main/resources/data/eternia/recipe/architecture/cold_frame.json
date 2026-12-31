@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:glass",
+    "minecraft:dirt"
+  ],
+  "result": {
+    "id": "eternia:cold_frame",
+    "count": 2
+  }
+}
