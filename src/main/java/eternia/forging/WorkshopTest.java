@@ -59,7 +59,7 @@ public final class WorkshopTest {
             check(Stations.cycle(in,out,true,ledger)&&!in.getItem(0).isEmpty()&&in.getItem(2).isEmpty(),"press");
             var item=out.getItem(0);
             check(plan.equals(Heritage.plan(item))&&item.getMaxDamage()==plan.life(60),"component round trip");
-            if(i>=3)check(item.has(DataComponents.DYED_COLOR)&&item.has(DataComponents.EQUIPPABLE),"wearable");
+            if(i>=3)check(item.has(DataComponents.EQUIPPABLE)&&!item.has(DataComponents.DYED_COLOR),"solid iron wearable");
             else{
                 var stats=item.get(DataComponents.ATTRIBUTE_MODIFIERS);
                 for(String code:new String[]{i+"000000",i+"666662"}){
@@ -73,6 +73,17 @@ public final class WorkshopTest {
             check(ledger.redeem(serial)&&!ledger.redeem(serial),"one salvage per item");
         }
         var smith=net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(world);
+        String[] looks={"iron","copper","gold","mythril","pure_mythril","star_metal","adamantite","aetherium","nth_metal"};
+        for(int m=0;m<looks.length;m++)for(int i=3;i<=6;i++){
+            var p=Plan.parse(i+String.valueOf(m).repeat(4)+"00");
+            var suit=Smithy.product(p,85,"Test",looks[m]);var slot=Heritage.slot(p);
+            check(Smithy.id(looks[m]+"_"+TOOLS[i].toLowerCase(java.util.Locale.ROOT)).equals(suit.get(DataComponents.ITEM_MODEL)),"solid plate visual "+p.code());
+            var previous=smith.getItemBySlot(slot);smith.setItemSlot(slot,suit);
+            check(ItemStack.isSameItemSameComponents(smith.getItemBySlot(slot),suit)&&suit.has(DataComponents.EQUIPPABLE),"worn solid plate "+p.code());
+            smith.setItemSlot(slot,previous);
+        }
+        var mixed=Smithy.product(Plan.parse("4035500"),85,"Test","Alloy");
+        check(mixed.has(DataComponents.DYED_COLOR)&&Smithy.id("forged_chestplate").equals(mixed.get(DataComponents.ITEM_MODEL)),"mixed alloy keeps dyed visual");
         var mode=smith.gameMode.getGameModeForPlayer();
         smith.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         var blade=Smithy.product(Plan.parse("0000000"),60,"Test","Iron");

@@ -6,10 +6,16 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 import numpy as np
 import math
+import sys
+
+# The original Adamantite design is the default. Every other solid metal has a distinct silhouette.
+VARIANTS={"adamantite":"Adamantite","iron":"Iron","copper":"Copper","gold":"Gold","pure_mythril":"PureMythril","star_metal":"StarMetal","aetherium":"Aetherium","nth_metal":"NthMetal"}
+metal=sys.argv[1] if len(sys.argv)>1 else "adamantite"
+cls=VARIANTS[metal]+"Armor"
 
 ROOT=Path('.')
 ASSET=ROOT/'src/main/resources/assets/eternia'
-JAVA=ROOT/'src/main/java/eternia/forging/AdamantiteArmor.java'
+JAVA=ROOT/'src/main/java/eternia/forging'/f'{cls}.java'
 ART=ROOT/'docs/art'
 boxes=[]
 # Attach each cuboid to a named animated humanoid part. Minecraft units, Y down, front is -Z.
@@ -147,6 +153,66 @@ for side in (-1,1):
     box('FEET',part,'greave_face',(-1.65,6.6,-3.55),(3,4,1),'bright')
     box('FEET',part,'greave_rune',(-.5,7.05,-4.1),(1,3,1),'gem')
 
+# Each set changes its actual geometry, not only its colour. The early metals are compact
+# low-profile harnesses; higher metals have projecting motifs and individually layered plates.
+if metal!='adamantite':
+    heavy=('visor_lower','visor_lip','breathing_bar','jaw_guard','jaw_edge','crown_central','forged_solar','sternum_flange','back_spine_cap','heavy_outer','shoulder_rivet','gauntlet','armoured_knee','greave_face','greave_rune')
+    boxes[:]=[b for b in boxes if not b['name'].startswith(heavy)]
+    if metal in ('iron','copper','gold'):
+        boxes[:]=[b for b in boxes if not b['name'].startswith(('brow_gem','heart_gem','gem_highlight','buckle_gem','brow_mount','gem_socket','side_rail','outer_lame_2','outer_rim_2'))]
+        if metal=='iron':
+            head('nasal_guard',(-.55,-6.2,-5.95),(1,5,1),'bright')
+            for side in (-1,1):
+                part='right_arm' if side==-1 else 'left_arm'; x=-3 if side==-1 else -1
+                box('CHEST',part,'iron_rivet_strip',(x-.55,.45,-2.9),(5,1,1),'bright')
+            body('CHEST','central_strap',(-.6,1.6,-4.3),(1,8,1),'leather')
+        if metal=='copper':
+            head('bronze_mask',(-3.1,-4.2,-5.6),(6,2,1),'bright')
+            for side in (-1,1):
+                part='right_arm' if side==-1 else 'left_arm'; x=-3 if side==-1 else -1
+                box('CHEST',part,'patina_crest',(x+.1,-4.65,-2.2),(4,2,5),'trim')
+                box('CHEST',part,'bracer_banding',(x-.7,6,-3.1),(5,2,1),'trim')
+            body('CHEST','bronze_medallion',(-1.5,3,-5.1),(3,3,1),'trim')
+        if metal=='gold':
+            for x in (-3,-1,1,3):
+                head('royal_crown_tooth_'+str(x),(x-.35,-10.1,-4.9),(1,3,1),'bright')
+            body('CHEST','sun_disc',(-2.1,1.9,-5.35),(4,4,1),'bright')
+            body('CHEST','sun_nucleus',(-1.1,2.9,-5.9),(2,2,1),'gem')
+    elif metal=='pure_mythril':
+        boxes[:]=[b for b in boxes if not b['name'].startswith(('outer_lame_2','outer_rim_2','nape_trim','crown_ridge'))]
+        head('aerial_crown',(-.55,-11,-3.1),(1,3,6),'spark')
+        for side in (-1,1):
+            part='right_arm' if side==-1 else 'left_arm'; x=-5 if side==-1 else 3
+            box('CHEST',part,'winglet',(x,-3.5,-1.9),(2,2,4),'bright')
+            box('CHEST',part,'winglet_tip',(x-.65 if side==-1 else x+1.5,-4.15,-.9),(1,2,2),'gem')
+    elif metal=='star_metal':
+        for x in (-3,0,3):
+            head('orbit_prong_'+str(x),(x-.5,-10,-4.3),(1,3,2),'gem')
+        body('CHEST','star_v',(-.55,1,-6),(1,7,1),'spark');body('CHEST','star_h',(-3.05,4,-6.1),(6,1,1),'spark')
+        for side in (-1,1):
+            part='right_arm' if side==-1 else 'left_arm'; x=-4.9 if side==-1 else 3.0
+            box('CHEST',part,'stellar_spike',(x,-4.6,-1.45),(2,3,3),'gem')
+            box('CHEST',part,'stellar_tip',(x+.4,-5.15,-.45),(1,1,1),'spark')
+    elif metal=='aetherium':
+        head('halo_ridge',(-4.15,-10.1,3.4),(8,1,2),'trim')
+        for side in (-1,1):
+            part='right_arm' if side==-1 else 'left_arm'; x=-5.5 if side==-1 else 3.5
+            for i in range(3):
+                box('CHEST',part,'aether_fin_'+str(i),(x+(-.4 if side==-1 else .25)*i,-4.25-i*.35,-2.4+i*1.5),(2,2,1),'bright' if i%2==0 else 'gem')
+        body('CHEST','floating_keel',(-.6,.4,-5.5),(1,8,1),'spark')
+    elif metal=='nth_metal':
+        head('dimension_crown',(-3.65,-10.1,-3.65),(7,2,7),'bright')
+        for side in (-1,1):
+            x=-5.2 if side==-1 else 4.2
+            head('crown_horn_'+str(side),(x,-10.7,-2.1),(2,3,4),'gold')
+            head('crown_horn_tip_'+str(side),(x+.55,-12,-.8),(1,2,2),'gem')
+            part='right_arm' if side==-1 else 'left_arm'; x=-5.3 if side==-1 else 3.4
+            box('CHEST',part,'rift_pauldron',(x,-4.5,-2.55),(3,4,5),'gold')
+            box('CHEST',part,'rift_inset',(x-.1 if side==-1 else x+2.1,-3.65,-1.9),(1,3,3),'gem')
+        body('CHEST','rift_seal',(-2.2,2,-6),(4,4,1),'gold')
+        body('CHEST','rift_core',(-1.2,3,-6.5),(2,2,1),'gem')
+        body('CHEST','rift_glint',(-.7,3.35,-7),(1,1,1),'spark')
+
 # UV atlas: every cube gets its own tile, no overlaps. LayerDefinition 256x256; image is 512x512 (2× detail).
 UV=256; SCALE=2
 def faces(w,h,d):return {'top':(d,0,w,d),'bottom':(d+w,0,w,d),'left':(0,d,d,h),'front':(d,d,w,h),'right':(d+w,d,d,h),'back':(d*2+w,d,w,h)}
@@ -164,6 +230,19 @@ PAL={
  'skin':('80573e','b78964','e1bc8b','5c3d2c'),
  'hair':('182232','34475b','606b78','0d1523'),
  'eye':('25344b','394b68','b6d6e9','172437')}
+# Four-tone palette per alloy, with material-specific shade, mid, highlight and deep edge.
+# The graphics use the same paint routine as Adamantite and have no one-colour tint overlays.
+sets={
+ 'iron':('6a625f','b0a7a0','e6e0d8','45434a','cbc6b9','4e4240','9a9690','e5dad0'),
+ 'copper':('9b4929','dc8650','ffcd9f','51342d','73bda3','317b70','bfedd5','ffe5b7'),
+ 'gold':('ac6b21','e5ae3d','fff0ab','623a19','d68f2c','753b1d','ef6945','ffe6b5'),
+ 'pure_mythril':('655a9c','c7b9f4','f5eeff','3a365c','addde9','4f5d9c','b8fcff','ffffff'),
+ 'star_metal':('1e6871','50b7c1','c0fff0','163a48','3a9c9f','193e79','8dfafa','ffffff'),
+ 'aetherium':('7c8aaf','d7e6fc','ffffff','45517c','c7b4ed','7b6db5','d1b9ff','ffffff'),
+ 'nth_metal':('b38a2d','edc658','fff3ab','472e28','9c7336','342b46','fce18c','fffad9')}
+if metal in sets:
+    dark,mid,hi,deep,trim,shadow,gem,spark=sets[metal]
+    PAL.update(plate=(dark,mid,hi,deep),bright=(mid,hi,spark,dark),shadow=(deep,dark,mid,shadow),trim=(deep,trim,hi,dark),gold=(dark,trim,hi,deep),gem=(shadow,gem,spark,deep),spark=(gem,spark,'ffffff',shadow))
 def blend(a,b,t):return tuple(round(x*(1-t)+y*t) for x,y in zip(a,b))
 def paint(mat,face,w,h):
     dark,mid,hi,deep=map(rgb,PAL[mat]);W=w*SCALE;H=h*SCALE
@@ -200,7 +279,7 @@ for b in boxes:
         atlas.alpha_composite(tex,((u+fx)*SCALE,(v+fy)*SCALE))
     u+=tw;row=max(row,th)
 for layer in ['humanoid','humanoid_leggings']:
-    p=ASSET/'textures/entity/equipment'/layer/'forged_adamantite.png';p.parent.mkdir(parents=True,exist_ok=True);atlas.save(p,optimize=True)
+    p=ASSET/'textures/entity/equipment'/layer/f'forged_{metal}.png';p.parent.mkdir(parents=True,exist_ok=True);atlas.save(p,optimize=True)
 
 # Source from native model coordinates above. Only the exact existing visual component triggers it.
 prefix='''package eternia.forging;
@@ -236,7 +315,7 @@ lines+=['''            default -> { }
     }
 }
 ''']
-JAVA.parent.mkdir(parents=True,exist_ok=True);JAVA.write_text('\n'.join(lines))
+JAVA.parent.mkdir(parents=True,exist_ok=True);JAVA.write_text('\n'.join(lines).replace('AdamantiteArmor',cls).replace("Adamantite's distinct heavy plate geometry",VARIANTS[metal]+' layered plate geometry'))
 
 # Preview: software orthographic renderer of exact cuboids and atlas. No guessed 2D silhouette.
 OFF={'head':(0,0,0),'body':(0,0,0),'right_arm':(-5,2,0),'left_arm':(5,2,0),'right_leg':(-1.9,12,0),'left_leg':(1.9,12,0)}
@@ -288,12 +367,12 @@ def render(objects,yaw,pitch=7,W=480,H=650,scale=None):
 ART.mkdir(parents=True,exist_ok=True)
 full=mannequin()+boxes
 views=[render(full,yaw,7,420,630,16.5) for yaw in (0,45,180)]
-for name,img in zip(('front','three_quarter','back'),views):img.save(ART/f'adamantite_{name}.png',optimize=True)
+for name,img in zip(('front','three_quarter','back'),views):img.save(ART/f'{metal}_{name}.png',optimize=True)
 # Item previews are renders of the same mesh on the pose convention used above (no invented silhouettes).
 icons=[]
 for slot,name in [('HEAD','helmet'),('CHEST','chestplate'),('LEGS','leggings'),('FEET','boots')]:
     obj=[b for b in boxes if b['slot']==slot];icon=render(obj,-28,16,128,128).resize((32,32),Image.Resampling.LANCZOS)
-    p=ASSET/'textures/item/forging'/f'adamantite_{name}.png';p.parent.mkdir(parents=True,exist_ok=True);icon.save(p,optimize=True);icons.append(icon)
+    p=ASSET/'textures/item/forging'/f'{metal}_{name}.png';p.parent.mkdir(parents=True,exist_ok=True);icon.save(p,optimize=True);icons.append(icon)
 # Composite for the review PR.
 sheet=Image.new('RGB',(1360,890),'#17151e');draw=ImageDraw.Draw(sheet)
 try:
@@ -301,7 +380,7 @@ try:
     font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',17)
     small=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',13)
 except OSError:title=font=small=ImageFont.load_default()
-draw.text((36,22),'ADAMANTITE  •  Heavy plate',font=title,fill='#e6f7f8')
+draw.text((36,22),metal.replace('_',' ').upper()+'  •  Forged plate',font=title,fill='#e6f7f8')
 draw.text((38,72),'Worn model turntable   /   Original armour cuboids   /   Original heavy forge geometry',font=font,fill='#aea2c3')
 for i,(name,img) in enumerate(zip(('FRONT','THREE QUARTER','BACK'),views)):
     x=26+i*443;draw.rounded_rectangle((x,112,x+420,750),radius=9,fill='#27242f',outline='#50485d',width=1)
@@ -310,5 +389,5 @@ for i,(name,img) in enumerate(zip(('FRONT','THREE QUARTER','BACK'),views)):
     sheet.paste(img,(x,104),img);draw.text((x+14,124),name,font=font,fill='#d6c9e8')
 for i,(name,icon) in enumerate(zip(('HELMET','CHESTPLATE','LEGGINGS','BOOTS'),icons)):
     x=160+i*300;ico=icon.resize((80,80),Image.Resampling.NEAREST);sheet.paste(ico,(x,774),ico);draw.text((x+88,807),name,font=small,fill='#e4f7fa')
-sheet.save(ART/'adamantite_armour_preview.png',optimize=True)
+sheet.save(ART/f'{metal}_armour_preview.png',optimize=True)
 print(len(boxes),'independent worn cuboids; UV rows used',v+row,'/',UV)

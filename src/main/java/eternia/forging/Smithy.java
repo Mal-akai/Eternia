@@ -218,11 +218,16 @@ public final class Smithy {
         tag.putInt("forgeRev",REVISION);
         stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
     }
-    /** Solid Mythril and Adamantite plates only. All alloys and other metals retain their existing visuals.
+    /** All solid forged metals get their own layered plate. Mixed alloys retain their colourable visuals.
      *  Existing forged pieces migrate their visual components next time worn, without rewriting their plan or stats. */
     static void mythrilLook(ItemStack stack,Plan plan){
         if(!plan.armour())return;
-        String metal=plan.count(Metal.MYTHRIL)==4?"mythril":plan.count(Metal.ADAMANT)==4?"adamantite":null;
+        String metal=null;
+        for(Metal type:METALS)if(plan.count(type)==4){metal=switch(type){
+            case IRON->"iron";case COPPER->"copper";case GOLD->"gold";
+            case MYTHRIL->"mythril";case PURE->"pure_mythril";case STAR->"star_metal";
+            case ADAMANT->"adamantite";case AETHER->"aetherium";case NTH->"nth_metal";
+        };break;}
         if(metal==null)return;
         var model=id(metal+"_"+TOOLS[plan.tool()].toLowerCase(Locale.ROOT));
         if(model.equals(stack.get(DataComponents.ITEM_MODEL)))return;
