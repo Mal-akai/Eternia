@@ -7260,6 +7260,406 @@
     "path_nourish_transcendent_5": {
       "rarity": "TRANSCENDENT",
       "status": "PROVISIONAL"
+    },
+    "path_reveal_transcendent_1": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_reveal_transcendent_2": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_reveal_transcendent_3": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_reveal_transcendent_4": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_reveal_transcendent_5": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_hide_mythic_1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_hide_mythic_2": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_hide_mythic_3": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_hide_mythic_4": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_hide_mythic_5": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_hide_transcendent_1": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_hide_transcendent_2": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_hide_transcendent_3": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_hide_transcendent_4": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_hide_transcendent_5": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_resonate_mythic_1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_resonate_mythic_2": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_resonate_mythic_3": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_resonate_mythic_4": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_resonate_mythic_5": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_resonate_transcendent_1": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_resonate_transcendent_2": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_resonate_transcendent_3": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_resonate_transcendent_4": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_resonate_transcendent_5": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_weaken_mythic_1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_weaken_mythic_2": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_weaken_mythic_3": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_weaken_mythic_4": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_weaken_mythic_5": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_weaken_transcendent_1": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_weaken_transcendent_2": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_weaken_transcendent_3": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_weaken_transcendent_4": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_weaken_transcendent_5": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_guide_transcendent_1": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_guide_transcendent_2": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_guide_transcendent_3": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_guide_transcendent_4": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_guide_transcendent_5": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_release_mythic_1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_release_mythic_2": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_release_mythic_3": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_release_mythic_4": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_release_mythic_5": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_release_transcendent_1": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_release_transcendent_2": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_release_transcendent_3": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_release_transcendent_4": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_release_transcendent_5": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_seal_mythic_1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_seal_mythic_2": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_seal_mythic_3": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_seal_mythic_4": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_seal_mythic_5": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_seal_transcendent_1": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_seal_transcendent_2": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_seal_transcendent_3": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_seal_transcendent_4": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_seal_transcendent_5": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_sense_mythic_1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_sense_mythic_2": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_sense_mythic_3": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_sense_mythic_4": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_sense_mythic_5": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_sense_transcendent_1": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_sense_transcendent_2": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_sense_transcendent_3": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_sense_transcendent_4": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_sense_transcendent_5": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_echo_transcendent_1": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_echo_transcendent_2": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_echo_transcendent_3": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_echo_transcendent_4": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_echo_transcendent_5": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_heat_mythic_1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_heat_mythic_2": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_heat_mythic_3": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_heat_mythic_4": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_heat_mythic_5": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_cool_mythic_1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_cool_mythic_2": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_cool_mythic_3": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_cool_mythic_4": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_cool_mythic_5": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_shape_mythic_1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_shape_mythic_2": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_shape_mythic_3": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_shape_mythic_4": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_shape_mythic_5": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_shape_transcendent_1": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_shape_transcendent_2": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_shape_transcendent_3": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_shape_transcendent_4": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_shape_transcendent_5": {
+      "rarity": "TRANSCENDENT",
+      "status": "PROVISIONAL"
+    },
+    "path_shrink_mythic_1": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_shrink_mythic_2": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_shrink_mythic_3": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_shrink_mythic_4": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
+    },
+    "path_shrink_mythic_5": {
+      "rarity": "MYTHIC",
+      "status": "PROVISIONAL"
     }
   }
 }

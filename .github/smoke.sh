@@ -23,6 +23,7 @@ check_crash smoke-server.log
 grep -q "Eternia smoke: daily OK" smoke-server.log || fail "daily satchel: $(grep -o "daily FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: loot OK" smoke-server.log || fail "loot tables: $(grep -o "loot FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Done (" smoke-server.log || fail "server did not finish starting" smoke-server.log
+grep -q "Eternia smoke: material connections OK" smoke-server.log || fail "material connections: $(grep -o "material connections FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: hunts OK" smoke-server.log || fail "monster parts, recipes or bounties failed: $(grep -o "hunts FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: instant fun OK" smoke-server.log || fail "instant fun: $(grep -o "instant fun FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: guide OK" smoke-server.log || fail "beginner guide: $(grep -o "guide FAILED.*" smoke-server.log | head -1)" smoke-server.log
@@ -37,6 +38,7 @@ grep -q "Eternia smoke: people OK" smoke-server.log || fail "people of Veyr: $(g
 grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "mimics FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls: $(grep -o "living souls FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: undead forms OK" smoke-server.log || fail "undead forms: $(grep -o "undead forms FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: fourth laws OK" smoke-server.log || fail "fourth native laws: $(grep -o "fourth laws FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: abilities and the world OK" smoke-server.log || fail "abilities that act on the world: $(grep -o "abilities and the world FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: ability buffs OK" smoke-server.log || fail "passive buffs of abilities: $(grep -o "ability buffs FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: damage and duels OK" smoke-server.log || fail "damage and fights between players: $(grep -o "damage and duels FAILED.*" smoke-server.log | head -1)" smoke-server.log

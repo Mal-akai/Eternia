@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle",
+    "eternia_artisans:epic_mana_crystal_dust",
+    {
+      "neoforge:ingredient_type": "eternia_artisans:cut_gem",
+      "tier": 3
+    },
+    "eternia_dragonkind:light_scale",
+    "eternia:lattice_shard",
+    "#eternia:connections/cold"
+  ],
+  "result": {
+    "id": "eternia_artisans:epic_magic_ink",
+    "count": 2
+  }
+}

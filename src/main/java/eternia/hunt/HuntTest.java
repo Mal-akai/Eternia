@@ -137,8 +137,20 @@ public final class HuntTest {
         p.getInventory().setItem(20, new ItemStack(hide, 2));
         check(bad, "a delivery pays and keeps the change", Bounties.act(p, 2, BountyAction.CLAIM) && count(p, hide) == 1 && count(p, Rewards.satchel(Rewards.Tier.RARE).getItem()) == 1);
         check(bad, "rare bounty coins paid exactly once", eternia.economy.Money.balance(p)==170);
+        int newOrders=0;
+        for(String id:List.of("apothecary_stock","scribe_pigments","gem_lapidary","wyrm_archive","lens_order","field_herbs")){
+            var g=Bounties.ALL.get(id);int slot=java.util.Arrays.asList(Bounties.SLOTS).indexOf(g.slot());
+            p.getInventory().clearContent();
+            Bounties.put(d,slot,g,Bounties.OFFERED,0);
+            var material=BuiltInRegistries.ITEM.stream().filter(i->g.wants(new ItemStack(i))).findFirst().orElseThrow();
+            p.getInventory().setItem(5,new ItemStack(material,g.count()+1));
+            check(bad,"new order accept "+id,Bounties.act(p,slot,BountyAction.ACCEPT));
+            check(bad,"new order delivery "+id,Bounties.act(p,slot,BountyAction.CLAIM)&&count(p,material)==1);
+            check(bad,"new order paid twice "+id,!Bounties.act(p,slot,BountyAction.CLAIM));
+            newOrders++;
+        }
         p.getInventory().clearContent();
-        return Bounties.ALL.size() + " bounty goals, hunt and delivery paid";
+        return Bounties.ALL.size() + " bounty goals, hunt and delivery paid; "+newOrders+" new material orders paid once";
     }
 
     /** The raven's whole day, with a player who leaves while it is on its way. */

@@ -134,7 +134,9 @@ public final class MightTest {
             p.getAttribute(eternia.power.Stats.DODGE).setBaseValue(-1000);
             other = Mock.join(l, "might_foe", at.x, at.y, at.z + 5); other.setNoGravity(true);
             eternia.artisans.PlayerWord.become(p, "BURN"); eternia.artisans.PlayerWord.become(other, "BURN");   // a random Word could double or halve sound
-            String song = "path_resonate_transcendent", shatter = Packages.byId(song).skills().get(0).cast();
+            String song = "path_resonate_transcendent";
+            // Worldsong now starts with a restorative chord. Test the original Shatterpoint on a path that still owns it.
+            String harmonic = "path_resonate_legendary", shatter = Packages.byId(harmonic).skills().stream().filter(x -> x.name().equals("Shatterpoint")).findFirst().orElseThrow().cast();
             // Two equal players in iron armour, with iron swords.
             for (var s : STAGES) {
                 stage(p, s, song); stage(other, s, song);
@@ -197,18 +199,25 @@ public final class MightTest {
             husk.setNoAi(true); husk.setNoGravity(true); husk.snapTo(at.x, at.y, at.z + 5, 180, 0);
             husk.getPersistentData().putInt(Awakened.TAG, -1);
             husk.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000); husk.getAttribute(Attributes.ARMOR).setBaseValue(0); l.addFreshEntity(husk);
-            become(p, 200, true, song);
+            become(p, 200, true, harmonic);
             double sealed = cast(p, husk, shatter);
             husk.getAttribute(Attributes.ARMOR).setBaseValue(30);
             double armoured = cast(p, husk, shatter);
             husk.getAttribute(Attributes.ARMOR).setBaseValue(0);
-            // 14 written, +60% practice and +25% Transcendent added up, and 15% for what its build is strong against.
-            check(Math.abs(sealed - 14 * 1.85 * 1.15) < .5, "a sealed Shatterpoint deals " + sealed + ", not 29.8");
+            // 14 written, +60% practice and +15% Legendary added up, and 15% for what its build is strong against.
+            check(Math.abs(sealed - 14 * 1.75 * 1.15) < .5, "a sealed Shatterpoint deals " + sealed + ", not 28.2");
             check(Math.abs(sealed - armoured) < .2, "armour still softens it: " + armoured);
-            become(p, 5000, false, song);
+            become(p, 5000, false, harmonic);
             double free = cast(p, husk, shatter);
             // +100% from the soul, and half of the Power circuit's 48%.
-            check(Math.abs(free - 14 * 3.09 * 1.15) < .5, "5,000 Tao: " + free + ", not 49.7");
+            check(Math.abs(free - 14 * 2.99 * 1.15) < .5, "5,000 Tao: " + free + ", not 48.1");
+            // Exercise the new native damaging chord, rather than confusing its first healing move with Shatterpoint.
+            String chord = "path_resonate_transcendent_2";
+            become(p, 200, true, song);
+            double chordSealed = cast(p, husk, chord);
+            become(p, 5000, false, song);
+            double chordFree = cast(p, husk, chord);
+            check(chordSealed > 10 && chordFree > chordSealed, "native Dissonant Circle scales: " + chordSealed + " to " + chordFree);
             // Points: ten ranks of strength for Stamina skills and strikes, and some health.
             become(p, 200, true, song);
             float health = p.getMaxHealth(); double strike = p.getAttributeValue(Attributes.ATTACK_DAMAGE), blade = Might.blade(p);
