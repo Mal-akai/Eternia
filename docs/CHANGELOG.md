@@ -1,3 +1,11 @@
+# Plain words for thirty top abilities — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys (important info in bold, easy to skim).
+
+- **Thirty Mythic and Transcendent abilities say what they do in plain words**, the important part in bold, the numbers taken from the code. Before: "Duration: 10s before power scaling".
+- When somebody opens one of these rings, everyone in it now reads **the rule they are standing in**, not only its name.
+- Only texts changed: ids, numbers and rules are the same.
+
 # Pictures for 619 more skills — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.

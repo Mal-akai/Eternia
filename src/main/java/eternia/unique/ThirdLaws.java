@@ -94,12 +94,12 @@ final class ThirdLaws {
     private static boolean shot(LivingIncomingDamageEvent e){return e.getSource().getDirectEntity() instanceof Projectile||e.getSource().is(DamageTypeTags.IS_PROJECTILE);}
     private static boolean melee(LivingIncomingDamageEvent e){return e.getSource().getEntity() instanceof LivingEntity a&&e.getSource().getDirectEntity()==a;}
     private static boolean cast(ServerPlayer p,String id,int mode,double power){
-        if(safe(p))return Uniques.refuse(p,"Combat laws are dormant in a safe zone");
+        if(safe(p))return Uniques.refuse(p,"Nothing works in a safe place");
         State old=state(p);float reserve=old!=null&&old.id.equals(id)?old.charge:0;
         leave(p);State s=new State(p,id,mode,power);s.charge=reserve;if(old!=null&&old.id.equals(id))s.attacker=old.attacker;STATES.put(p.getUUID(),s);
         if(s.field){
             Laws.ring(s.l,s.at,s.radius,ParticleTypes.END_ROD);
-            Laws.tell(s.l,s.at,s.radius,"LAW • "+name(id,mode)+" — everyone inside, including the caster");
+            Laws.tell(s.l,s.at,s.radius,name(id,mode)+": "+rule(id,mode));
         }else{
             if(id.equals(HOST)||id.equals(STRIDE)&&s.mode(4)) anchor(p,1);
             if(id.equals(STRIDE)) cleanseStride(s);
@@ -132,6 +132,20 @@ final class ThirdLaws {
             case HALL->new String[]{"Arrow Mirror","Glass Guard","Blast Mirror","Stored Reflection","Hall of Mirrors"}[n-1];
             case RETURN->new String[]{"Blade Return","Arrow Return","Any Return","Heavy Price","Perfect Return"}[n-1];
             default->new String[]{"Clear Eye","Invisible Watch","Nearest Lantern","Truth Strike","All-Seeing Beacon"}[n-1];};
+    }
+    /** What it means for whoever stands in it. The others never saw the skill's description. */
+    private static String rule(String id,int n){
+        return switch(id){
+            case TEMPEST->new String[]{"company softens blows","whoever stands alone hits harder","company softens shots","whoever stands alone heals half","stay together or suffer"}[n-1];
+            case CHAINS->new String[]{"no blow from more than 6 blocks away","no shot from more than 3 blocks away","whoever stands alone can't heal","monsters can't hunt from afar","come close to fight or heal"}[n-1];
+            case FOREST->new String[]{"half your healing goes to the nearest one hurt","whoever stands alone can't heal","half your healing is shared","half your healing goes to whoever is worst off","healing is shared, alone you can't heal"}[n-1];
+            case STANDING->new String[]{"everyone survives one killing blow","everyone survives one killing blow from close combat","everyone survives one killing shot","with company you survive one killing blow","everyone survives one killing blow, then can't heal"}[n-1];
+            case HOLY->new String[]{"one good effect each","one bad effect each","one good and one bad effect each","good effects keep bad ones out, and the other way round","one effect at a time"}[n-1];
+            case CINDERS->new String[]{"whoever deals damage catches fire","whoever gets hurt catches fire","whoever burns hits harder","fire does 4 damage at most","every fight here burns"}[n-1];
+            case WINTER->new String[]{"whoever stands still freezes","whoever stands alone freezes","whoever is very cold takes more damage","every blow chills both","keep moving, stay together"}[n-1];
+            case DUSK->new String[]{"hitting the same target again does less","the same close blow again does less","the same shot again does less","healing again too soon does half","everything you repeat does less"}[n-1];
+            case RETURN->new String[]{"close blows hurt whoever deals them","shots hurt whoever fires them","damage hurts whoever deals it","damage badly hurts whoever deals it","damage hurts whoever deals it"}[n-1];
+            default->"it counts for everyone here";};
     }
     private static void anchor(ServerPlayer p,double strength){
         var a=p.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
