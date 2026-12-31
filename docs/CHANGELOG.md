@@ -19,6 +19,13 @@ Author: Claude. Reported by GOD/Noxys: "chubby laggy messes with no visuals".
 - **Dragons move like living things again.** Lost in the move to 26.3 and now back: the head and neck **follow you**, the body **leans into turns**, feet find uneven ground, eyes blink, and sleeping dragons lower their heads. The tail sways.
 - **Tanks and Powerhouses are slimmer,** with longer necks. New dragons are Tanks **20%** of the time (was 30%).
 - **Fixed: a dragon that changed its model while in view** kept the joints of the old one and was pulled out of shape.
+# Shooting stars that light up the sky — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- `StarfallFx` draws the falling star and its landing as pixel art instead of particles: a white-hot head, a banded tail from cyan to violet, wound ribbons, rings, then a column of fire, a crown of light, shock rings, smoke and splinters. It comes in flatter and from any direction; landing shakes the view within 72 blocks. A thin shaft of light marks the stone while it is hot. Smoke and small stars follow the Particles setting and the frame rate. Damage, drops and how often stars fall are unchanged.
+- The fallen star block is a new 3D model: cracked crust over a shimmering core, with crystals, in three heats, and it now gives light. Art: `tools/generate_starfall.py`. Pictures: `-Deternia.smoke.star=true`.
+
 # Neutrino Bomb: a smaller circle and a bigger show — 31 Dec 2026
 
 Author: Claude. Asked for by GOD/Noxys: 5,000 blocks was too much. Numbers: [SCIENCE.md](SCIENCE.md#neutrino-bomb).
