@@ -84,7 +84,7 @@ final class Talk {
             if (c.sells()) out.add(o("shop", "Show me your goods", "buy and sell"));
             switch (who.role()) {
                 case "cook" -> out.add(o("meal", "A hot meal, please", cost(p, who, MEAL) + ", heals over time"));
-                case "wagoner" -> { String to = other(who); if (eternia.city.ordel.Ordel.wagons(p.level(), to)) out.add(o("ride", "Take me to " + to, rides(p) == 0 ? "the first ride is free" : cost(p, who, RIDE))); }
+                case "wagoner" -> { String to = other(who); if (eternia.city.ordel.Ordel.wagons(p.level(), to)) out.add(o("ride", "Take me to " + to, to.equals("Veyr") ? "free, nobody is left behind" : rides(p) == 0 ? "the first ride is free" : cost(p, who, RIDE))); }
                 case "innkeeper" -> { out.add(o("meal", "A hot meal, please", cost(p, who, MEAL) + ", heals over time")); out.add(o("night", "A bed for a while", Bonds.done(p, "inn", "night") ? "tomorrow again" : cost(p, who, NIGHT) + ", full Mana and Stamina")); }
                 case "healer" -> out.add(o("heal", "Heal me", Bounties.rankOf(p) < AUDIENCE ? "free for you" : cost(p, who, HEAL)));
                 case "smith" -> out.add(o("mend", "Mend what I'm holding", mendable(p) ? cost(p, who, mendCost(p.getMainHandItem())) : "hold something worn"));
@@ -352,17 +352,17 @@ final class Talk {
     }
 
     private static int rides(ServerPlayer p) { return Bonds.with(p, "wagon").getIntOr("rides", 0); }
-    /** The wagon between the cities. The first ride is free. */
+    /** The wagon between the cities. The first ride to Ordel is free, and so is every ride back: nobody is stranded without a coin. */
     private static void ride(ServerPlayer p, AbstractVillager v, Persona who) {
         String to = other(who); int n = rides(p);
         if (!eternia.city.ordel.Ordel.wagons(p.level(), to)) { show(p, v, "Not today. {-The road is closed.}"); return; }
         if (p.isPassenger() || p.getVehicle() != null) { show(p, v, "One thing at a time. **Get down from that** first."); return; }
-        if (n > 0 && !pays(p, who, RIDE)) { show(p, v, "That's **" + cost(p, who, RIDE) + "**, and you haven't got it. {-The horses don't take promises.}"); return; }
+        if (n > 0 && to.equals("Ordel") && !pays(p, who, RIDE)) { show(p, v, "That's **" + cost(p, who, RIDE) + "**, and you haven't got it. {-The horses don't take promises.}"); return; }
         var b = Bonds.with(p, "wagon"); b.putInt("rides", n + 1); Bonds.put(p, "wagon", b);
         shut(p, v); if (v instanceof Citizen c) c.goodbye(p);
         boolean there = to.equals("Ordel") ? eternia.city.ordel.Ordel.arrive(p, "wagons") : eternia.city.Capital.arrive(p);
         if (there) p.level().playSound(null, p.blockPosition(), SoundEvents.HORSE_GALLOP, SoundSource.NEUTRAL, 1, .9f);
-        if (there && n == 0) p.sendSystemMessage(Emphasis.CHAT.of(to.equals("Ordel") ? "**The way back:** the wagoner in the wagon house, right here. From now on a ride costs **" + Money.format(RIDE) + "**." : "**The way back to Ordel:** the wagoner at Veyr's stables. From now on a ride costs **" + Money.format(RIDE) + "**."));
+        if (there && n == 0) p.sendSystemMessage(Emphasis.CHAT.of(to.equals("Ordel") ? "**The way back:** the wagoner in the wagon house, right here. **Going back is always free.** The next ride to Ordel costs **" + Money.format(RIDE) + "**." : "**The way back to Ordel:** the wagoner at Veyr's stables. The next ride there costs **" + Money.format(RIDE) + "**."));
     }
 
     /** The Crown's thanks: once for every Guild rank from D up. */

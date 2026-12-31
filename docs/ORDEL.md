@@ -25,7 +25,7 @@ North is -Z. x and z count from the middle of the bridge (`/ordel` gives it). 22
 49 homes stand in between. There are no walls: Ordel trusts its river and its watch.
 
 ## Getting there
-The **wagoner** at Veyr's stables by the south gate drives to Ordel, and one at Ordel's wagon house drives back. The first ride is free, then 10 copper. `/ordel` tells everyone where it stands.
+The **wagoner** at Veyr's stables by the south gate drives to Ordel, and one at Ordel's wagon house drives back. The first ride to Ordel is free, then 1 silver. The ride back is always free, so nobody is stranded. `/ordel` tells everyone where it stands.
 
 ## People
 177 people, 22 of them named, with 25 favours of their own, city news and four stories. They live by the same rules as the people of Veyr ([PEOPLE.md](PEOPLE.md)): `Ordelians` keeps their list and their roster and hands everyone else on to Veyr's.
