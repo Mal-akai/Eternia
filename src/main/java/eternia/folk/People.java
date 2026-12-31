@@ -35,15 +35,11 @@ public final class People {
         ENTITIES.register(bus);
         Bonds.register(bus);
         Civic.register(bus);
-        Crown.register();
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(CITIZEN.get(), Citizen.attributes().build()));
         bus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
             r.playToClient(TalkSync.TYPE, TalkSync.CODEC, (m, c) -> eternia.folk.client.TalkScreen.receive(m));
             r.playToClient(HouseSync.TYPE, HouseSync.CODEC, (m, c) -> eternia.folk.client.HouseScreen.receive(m));
-            r.playToClient(CrownSync.TYPE, CrownSync.CODEC, (m, c) -> eternia.folk.client.CrownScreen.receive(m));
-            r.playToClient(CrownSync.Head.TYPE, CrownSync.Head.CODEC, (m, c) -> eternia.folk.client.CrownLook.receive(m.ruler()));
-            r.playToServer(CrownSync.Vote.TYPE, CrownSync.Vote.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) CrownSync.vote(p, m.id()); });
             r.playToServer(HouseSync.Ask.TYPE, HouseSync.Ask.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) Civic.send(p, m.house(), true); });
             r.playToServer(TalkSync.Pick.TYPE, TalkSync.Pick.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) Talk.pick(p, m.entity(), m.option()); });
         });

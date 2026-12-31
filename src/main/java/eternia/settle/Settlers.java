@@ -107,7 +107,6 @@ final class Settlers implements Citizen.Town {
         if (!c.who().role().equals(p.role)) fit(l, s, p, c);
         return true;
     }
-    @Override public List<String[]> voters() { return others.voters(); }
 
     // ---- places ----
 
