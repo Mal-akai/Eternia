@@ -38,7 +38,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * Existing worlds get an explicit disabled state: never silently overwrite their builds. */
 public final class Capital {
     private Capital(){}
-    private static final String RESIDENT="eternia_capital_resident", BANKER="eternia_capital_banker";
+    static final String RESIDENT="eternia_capital_resident", BANKER="eternia_capital_banker";
     private static final int FLAGS=Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE|Block.UPDATE_SKIP_ON_PLACE;
     static final class State extends SavedData {
         static final SavedDataType<State> TYPE=new SavedDataType<>(Identifier.fromNamespaceAndPath("eternia","capital"),State::new,CompoundTag.CODEC.xmap(State::load,State::save),null);
@@ -55,6 +55,7 @@ public final class Capital {
     /** True where the walled city with its quarters stands, so that CityPlan describes what is there. False in worlds that still have the first Veyr. */
     public static boolean modern(ServerLevel l){return state(l).layout>1;}
     private static boolean within(State s,int x,int z){return s.layout>1?CityPlan.inside(x,z):CityPlan.First.inside(x,z);}
+    static int floor(ServerLevel l){return state(l).floor;}
     static int grade(ServerLevel l,int x,int z){return state(l).layout>1?CityPlan.grade(x,z):CityPlan.First.grade(x,z);}
     public static boolean zone(ServerLevel l,BlockPos p){
         if(l.dimension()!=Level.OVERWORLD||!CityPlan.inside(p.getX(),p.getZ()))return false;
@@ -113,7 +114,7 @@ public final class Capital {
                     c.getSource().sendSuccess(()->eternia.text.Emphasis.CHAT.of("**Veyr is being rebuilt.** It takes about a minute. /capital shows how far it is."),true);return 1;
                 })))));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.EntityTickEvent.Post e)->{
-            if(!(e.getEntity() instanceof AbstractVillager v)||!(v.level() instanceof ServerLevel l)||!v.entityTags().contains(RESIDENT)||v.tickCount%100!=0)return;
+            if(!(e.getEntity() instanceof AbstractVillager v)||v instanceof eternia.folk.Citizen c&&!c.slot.isEmpty()||!(v.level() instanceof ServerLevel l)||!v.entityTags().contains(RESIDENT)||v.tickCount%100!=0)return;   // citizens walk about
             var d=v.getPersistentData();int x=d.getIntOr("capital_home_x",v.getBlockX()),z=d.getIntOr("capital_home_z",v.getBlockZ());
             if(!zone(l,v.blockPosition())||Math.abs(v.getBlockX()-x)>24||Math.abs(v.getBlockZ()-z)>24){
                 var pos=new BlockPos(x,state(l).floor+grade(l,x,z)+1,z);if(l.dimension()==Level.OVERWORLD&&l.isLoaded(pos))v.snapTo(x+.5,pos.getY(),z+.5,180,0);
@@ -146,7 +147,7 @@ public final class Capital {
                 p.sendSystemMessage(Component.literal("The Guild dogs are resting between searches. Press O to request one."));
                 return;
             }
-            if(!(e.getTarget() instanceof AbstractVillager v)||!v.entityTags().contains(RESIDENT))return;
+            if(!(e.getTarget() instanceof AbstractVillager v)||!v.entityTags().contains(RESIDENT)||v instanceof eternia.folk.Citizen)return;   // citizens speak for themselves
             if(v.entityTags().contains(BANKER)){e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);com.eternia.glory.shop.GloryShop.open(p);return;}
             if(v.getType()==EntityTypes.WANDERING_TRADER){
                 long day=p.level().getGameTime()/24000;var data=v.getPersistentData();
@@ -669,26 +670,17 @@ public final class Capital {
             }
             return;
         }
-        if(lot==CityPlan.Lot.PLAZA||lot==CityPlan.Lot.PARK||lot==CityPlan.Lot.HOT_SPRING||lot==CityPlan.Lot.TRAINING||lot==CityPlan.Lot.GARDEN||lot==CityPlan.Lot.HARBOR||lot==CityPlan.Lot.AVENUE||lot==CityPlan.Lot.ROYAL_GARDEN||lot==CityPlan.Lot.WALL||lot==CityPlan.Lot.GATEHOUSE||lot==CityPlan.Lot.GREEN||lot==CityPlan.Lot.OUTSIDE)return;
+        if(lot!=CityPlan.Lot.GRIBBLE)return;   // everyone else: Citizens
         l.getChunk(x>>4,z>>4);
         String tag="eternia_capital_"+x+"_"+z;
         if(!l.getEntitiesOfClass(AbstractVillager.class,new net.minecraft.world.phys.AABB(x-7,y-1,z-7,x+8,y+10,z+8),v->v.entityTags().contains(tag)).isEmpty())return;
-        AbstractVillager trader;
-        if(lot==CityPlan.Lot.GRIBBLE||lot==CityPlan.Lot.MARKET){var merchant=EntityTypes.WANDERING_TRADER.create(l,EntitySpawnReason.COMMAND);if(merchant==null)return;merchant.setDespawnDelay(0);trader=merchant;}
-        else trader=EntityTypes.VILLAGER.create(l,EntitySpawnReason.COMMAND);
+        var trader=EntityTypes.WANDERING_TRADER.create(l,EntitySpawnReason.COMMAND);
         if(trader==null)return;
-        trader.addTag(tag);trader.addTag(RESIDENT);trader.setNoAi(!CityPlan.house(lot));trader.setPersistenceRequired();
+        trader.setDespawnDelay(0);trader.addTag(tag);trader.addTag(RESIDENT);trader.setNoAi(true);trader.setPersistenceRequired();
         trader.getPersistentData().putInt("capital_home_x",x);trader.getPersistentData().putInt("capital_home_z",z);
         int[] seat=CityPlan.station(x,z);int seatX=seat[0],seatZ=seat[1];
-        trader.snapTo(seatX+.5,y+(lot==CityPlan.Lot.THEATRE?2:1),seatZ+.5,180,0);
-        if(lot==CityPlan.Lot.GRIBBLE)eternia.vesper.Vesper.capitalShop(trader);
-        else if(lot==CityPlan.Lot.MARKET)eternia.economy.Market.capitalShop(trader);
-        else {
-            trader.addTag("eternia_coin_market"); // do not replace the resident with a random itinerant trader
-            trader.setCustomName(Component.literal(switch(lot){case BANK->"City Banker";case GUILD->"Guild Registrar";case FORGE->"Master Smith";case LIBRARY->"Archivist";case GUILD_YARD->"Kennel Keeper";case INN->"Innkeeper";case BAKERY->"Baker";case INFIRMARY->"Healer";case FARM->"Farmer";case THEATRE->"Storyteller";default->"Veyr Resident";}));
-            trader.setCustomNameVisible(!CityPlan.house(lot));
-            if(lot==CityPlan.Lot.BANK)trader.addTag(BANKER);
-        }
+        trader.snapTo(seatX+.5,y+1,seatZ+.5,180,0);
+        eternia.vesper.Vesper.capitalShop(trader);
         l.addFreshEntity(trader);
     }
 }

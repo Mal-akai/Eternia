@@ -111,6 +111,13 @@ public final class PlayerPoints {
     /** Using a Stamina skill trains the body, and a Mana skill trains Magika (see {@link Training}). */
     public static boolean payStamina(ServerPlayer p, int n) { boolean ok = Cultivation.payStamina(d(p), n); if (ok) { dirty(p); if (n > 0) Training.exercise(p, Training.Kind.BODY); } return ok; }
     public static boolean payMana(ServerPlayer p, int n) { boolean ok = Cultivation.payMana(d(p), n); if (ok) { dirty(p); if (n > 0) Training.exercise(p, Training.Kind.MAGIKA); } return ok; }
+    /** A lesson from a teacher: worth this many exercises at once. Returns false if it teaches this soul nothing. */
+    public static boolean lesson(ServerPlayer p, boolean magika, int worth) {
+        var kind = magika ? Training.Kind.MAGIKA : Training.Kind.BODY;
+        if (magika && !Cultivation.monarch(d(p))) return false;
+        for (int i = 0; i < worth; i++) { d(p).remove(kind.next); Training.exercise(p, kind); }
+        return true;
+    }
     /** Launch test for how points are earned. */
     public static String testTraining(ServerPlayer p) { return Training.test(p); }
     /** Death: this share (0 to 1) of the Tao held now stays with the body. Returns how much. */

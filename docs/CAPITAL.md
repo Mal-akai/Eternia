@@ -40,3 +40,5 @@ Deep natural magma caverns, buried Avalon dungeons, a natural tropical biome and
 ## Verification
 - java src/main/java/eternia/city/CityPlan.java: all 36,864 columns cover the plan once, service placement, arrival, radial heat decay, terrace grades, shoreline area, pier and archive access.
 - Minecraft smoke startup: checks save-data roundtrip and real block placement for a tower column, guild board and forge, aquarium water, pier deck, archive staircase and grotto boardwalk, plus the ordinary currency merchant stock in scratch chunks. The full city generation, client visuals, restarts and many-seed terrain adaptability require a dedicated world playtest.
+
+**The people:** who lives where follows from this plan, see [PEOPLE.md](PEOPLE.md) and `city/Citizens.java`.
