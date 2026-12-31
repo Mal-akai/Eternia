@@ -45,6 +45,14 @@ public enum Stuff {
         if (id.equals("stonecutter") || id.equals("grindstone") || id.equals("gravel") || STONES.stream().anyMatch(id::contains)) return STONE;
         return WOODS.stream().anyMatch(id::contains) ? WOOD : null;
     }
+    /** What a block is really worth, for whatever a player can build again and again and then take apart: the wand, copies and mending. */
+    static int cost(BlockState s) {
+        String id = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
+        if (id.endsWith("anvil")) return 31;
+        return switch (id) {
+            case "hay_block" -> 18; case "bell" -> 24; case "cauldron" -> 7; case "hopper" -> 5; case "iron_trapdoor", "bookshelf", "amethyst_block" -> 4; case "iron_door", "iron_chain", "smithing_table" -> 2;
+            default -> id.endsWith("copper_chest") ? 8 : id.endsWith("_wool") ? 3 : s.is(net.minecraft.tags.BlockTags.LOGS) ? 4 : 1; };
+    }
     static boolean second(BlockState s) {
         return s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER || s.hasProperty(BlockStateProperties.BED_PART) && s.getValue(BlockStateProperties.BED_PART) == BedPart.HEAD;
     }

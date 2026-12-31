@@ -141,7 +141,7 @@ final class Perils {
         if (over || s.ruined) finish(l, s, n);
     }
     /** Everything is over: how it went goes into the city's book. */
-    private static void finish(ServerLevel l, Settlement s, Now n) {
+    static void finish(ServerLevel l, Settlement s, Now n) {
         n.bar.removeAllPlayers(); NOW.remove(s.id); for (var id : n.foes) if (l.getEntity(id) instanceof Mob m) m.discard();
         for (var x : s.sites) if (x.done && Crew.loaded(l, s, x)) Crew.look(l, s, x);
         if (s.ruined) return;

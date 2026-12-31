@@ -10,6 +10,17 @@ Author: Claude. Requested by GOD/Noxys.
 - Broken blocks are mended by your builders. **Beating raiders pays coins** and makes everyone proud.
 - For testing: raiders, earthquake and storm buttons under World in the playtest menu (key U).
 
+# Fairer cities with more than one player — 31 Dec 2026
+
+Author: Claude. GOD left the choices to Claude.
+
+- Played with two real players: two founders, a friend, a stranger, raids and a claimed ruin.
+- **Goods no longer multiply.** The Builder's Wand and copied plans took 1 wood for a log that gave 4 back, and 1 wood for a hay bale worth 9 food. The wand, copies and repairs now pay what a block is worth.
+- **Strangers can't carry your city off.** What they break of a building drops nothing.
+- **A friend can be removed while they are away** with `/settlement friend`.
+- Giving up a city in the middle of a raid ends the raid. Its bar and its raiders used to stay.
+- A bomb can't take the **City Banner** or the **City Store** away for good.
+
 # Pictures for 619 more skills — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
