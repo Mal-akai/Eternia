@@ -1,3 +1,12 @@
+# Five sovereign city lore bibles — 31 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
+
+- Ordel, Thessa, Keldran, Harth and Serevan now have distinct full lore bibles in `docs/lore/`: civic institutions, present leaders, history, people, economies, food, culture, architecture, and opening conflicts with choices rather than scripted outcomes.
+- `docs/lore/REGIONAL_CITIES.md` links them to Veyr's existing 72 AF chronology, eight trade links, populations, visitor identities and future build order; no new road or allegiances were assumed.
+- These are reviewable authored consequences of the original regional simulation, not a second numeric simulation or an authorization to build cities or implement politics.
+- Validation: local cross-document links, six-city population total, document structure, chronology/route continuity and `git diff --check`. No gameplay files changed.
+
 # Every ability icon on a dark plate — 30 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
