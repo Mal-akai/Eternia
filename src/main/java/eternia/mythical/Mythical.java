@@ -68,6 +68,8 @@ public final class Mythical {
         b -> b.sized(5.2f, 5.5f).eyeHeight(4.0f).fireImmune().clientTrackingRange(16).updateInterval(1));
     public static final DeferredHolder<EntityType<?>, EntityType<Encore>> ENCORE = ENTITIES.registerEntityType("encore", Encore::new, MobCategory.MONSTER,
         b -> b.sized(3.4f, 5.4f).eyeHeight(5f).fireImmune().clientTrackingRange(16).updateInterval(1));
+    public static final DeferredHolder<EntityType<?>, EntityType<Moltilda>> MOLTILDA = ENTITIES.registerEntityType("moltilda", Moltilda::new, MobCategory.MONSTER,
+        b -> b.sized(4.4f, 2.9f).eyeHeight(2.6f).fireImmune().clientTrackingRange(16).updateInterval(1));
     public static final DeferredHolder<EntityType<?>, EntityType<Deposit>> DEPOSIT = ENTITIES.registerEntityType("gold_deposit", Deposit::new, MobCategory.MISC,
         b -> b.sized(1.4f, 2.2f).fireImmune().noSave().clientTrackingRange(8));
 
@@ -168,6 +170,26 @@ public final class Mythical {
         }
     }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
 
+    static final DeferredItem<Item> HOT_TAKE = ITEMS.registerItem("hot_take", p -> new Note(p, "Nobody asked for it.", "Use: Strength II for 20 seconds", "and Fire Resistance for 45 seconds.") {
+        @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (player.getCooldowns().isOnCooldown(stack)) return InteractionResult.FAIL;
+            if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+            p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 400, 1)); p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 900, 0));
+            p.getCooldowns().addCooldown(stack, 20); stack.consume(1, p);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.LAVA_POP, SoundSource.PLAYERS, 1, .8f);
+            return InteractionResult.SUCCESS;
+        }
+    }, () -> new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    static final DeferredItem<Item> FLOOR_PLAN = ITEMS.registerItem("floor_plan", p -> new Note(p, "Moltilda's heart. The plan is lava.", "Use: the floor within 8 blocks is lava for 4 seconds.", "It burns every enemy not standing on something.", "Once a minute. It is never used up.") {
+        @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            if (player.getCooldowns().isOnCooldown(player.getItemInHand(hand))) return InteractionResult.FAIL;
+            if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+            FloorPlan.draw(p); p.getCooldowns().addCooldown(p.getItemInHand(hand), FloorPlan.WAIT);
+            return InteractionResult.SUCCESS;
+        }
+    }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+
     /** The Main Breaker: to where you look, as lightning. False when there is no room to arrive. */
     static boolean flash(ServerPlayer p) {
         ServerLevel w = p.level(); Vec3 from = p.position(), look = p.getLookAngle(), eye = p.getEyePosition();
@@ -213,12 +235,12 @@ public final class Mythical {
         ENTITIES.register(bus);
         ITEMS.register(bus);
         TABS.register("mythical", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.eternia.mythical")).icon(() -> new ItemStack(TRUST_FUND.get()))
-            .displayItems((params, out) -> List.of(SPARE_CHANGE, TRUST_FUND, LOOSE_WIRE, MAIN_BREAKER, EMBER_ROOT, CINDERHEART, PRISM_SHARD, PRISMHEART, STAGE_PLUME, LAST_WORD).forEach(i -> out.accept(i.get()))).build());
+            .displayItems((params, out) -> List.of(SPARE_CHANGE, TRUST_FUND, LOOSE_WIRE, MAIN_BREAKER, EMBER_ROOT, CINDERHEART, PRISM_SHARD, PRISMHEART, STAGE_PLUME, LAST_WORD, HOT_TAKE, FLOOR_PLAN).forEach(i -> out.accept(i.get()))).build());
         TABS.register(bus);
-        bus.addListener((EntityAttributeCreationEvent e) -> { e.put(AURELITH.get(), Aurelith.attributes().build()); e.put(OHMEN.get(), Ohmen.attributes().build()); e.put(CINDERVOW.get(), Cindervow.attributes().build()); e.put(NACREVEIL.get(), Nacreveil.attributes().build()); e.put(ENCORE.get(), Encore.attributes().build()); e.put(DEPOSIT.get(), net.minecraft.world.entity.Mob.createMobAttributes().build()); });
+        bus.addListener((EntityAttributeCreationEvent e) -> { e.put(AURELITH.get(), Aurelith.attributes().build()); e.put(OHMEN.get(), Ohmen.attributes().build()); e.put(CINDERVOW.get(), Cindervow.attributes().build()); e.put(NACREVEIL.get(), Nacreveil.attributes().build()); e.put(ENCORE.get(), Encore.attributes().build()); e.put(MOLTILDA.get(), Moltilda.attributes().build()); e.put(DEPOSIT.get(), net.minecraft.world.entity.Mob.createMobAttributes().build()); });
         NeoForge.EVENT_BUS.addListener(Arrival::tick);
         NeoForge.EVENT_BUS.addListener(Mythical::commands);
-        LastWord.install();
+        LastWord.install(); FloorPlan.install();
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) MythicalClient.install(bus);
     }
 

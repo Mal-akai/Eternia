@@ -46,7 +46,8 @@ final class Arrival {
     static final Kind CINDERVOW = new Kind("cindervow", "Cindervow", Mythical.CINDERVOW, When.ANY, 300, "Amber runes awaken in the trees. **Something enormous** watches from the **", Cindervow.Move.ARRIVE.ordinal());
     static final Kind NACREVEIL = new Kind("nacreveil", "Nacreveil", Mythical.NACREVEIL, When.ANY, 300, "The snow scatters into a thousand prisms. **Something enormous** refracts light to the **", Nacreveil.Move.ARRIVE.ordinal());
     static final Kind ENCORE = new Kind("encore", "Encore", Mythical.ENCORE, When.DAWN, 25, "The sun came up twice. **Something enormous** made its entrance to the **", Encore.Move.ARRIVE.ordinal());
-    static final Kind[] ALL = {AURELITH, OHMEN, CINDERVOW, NACREVEIL, ENCORE};
+    static final Kind MOLTILDA = new Kind("moltilda", "Moltilda", Mythical.MOLTILDA, When.ANY, 300, "The sand is bubbling. **Something enormous** surfaces to the **", Moltilda.Move.ARRIVE.ordinal());
+    static final Kind[] ALL = {AURELITH, OHMEN, CINDERVOW, NACREVEIL, ENCORE, MOLTILDA};
     /** A world this young is left alone; then ticks between tries, how far from the player it lands, who is told, and when an unseen one is given up. */
     static final long YOUNG = 5 * 24000L, TRY = 1200, LOST = 3 * 24000L; static final int NEAR = 56, FAR = 100, HEARD = 200;
     private Arrival() {}

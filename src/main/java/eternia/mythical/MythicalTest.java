@@ -24,7 +24,7 @@ public final class MythicalTest {
         // On a used world the creatures of a chunk load in the background, and until then nothing in it can be hit.
         w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 1);
         for (int x = -34; x <= 34; x++) for (int z = -34; z <= 34; z++) w.setBlock(at.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
-        try { String gold = run(w, at); clear(w, at); String storm = ohmen(w, at); clear(w, at); String stag=cindervow(w,at); clear(w,at); String prism = nacreveil(w, at); clear(w, at); return gold + "; " + storm + "; " + stag + "; " + prism + "; " + encore(w, at); }
+        try { String gold = run(w, at); clear(w, at); String storm = ohmen(w, at); clear(w, at); String stag=cindervow(w,at); clear(w,at); String prism = nacreveil(w, at); clear(w, at); return gold + "; " + storm + "; " + stag + "; " + prism + "; " + encore(w, at) + "; " + again(w, at); }
         catch (Exception e) { return "mythical beasts FAILED: " + e; }
         finally {
             clear(w, at);
@@ -219,6 +219,60 @@ public final class MythicalTest {
     }
 
     /** Empties the platform and forgets every beast. */
+    private static String again(ServerLevel w, BlockPos at) { clear(w, at); return moltilda(w, at); }
+    private static String moltilda(ServerLevel w, BlockPos at) {
+        art("moltilda", Moltilda.Move.values(), m -> ((Moltilda.Move) m).clip, java.util.List.of("idle", "walk", "dash", "death"),
+            java.util.List.of(Anatomy.Zone.HEAD, Anatomy.Zone.NECK, Anatomy.Zone.TAIL, Anatomy.Zone.CRYSTAL, Anatomy.Zone.LEGS), "hot_take", "floor_plan");
+        check(exists("textures/entity/mythical/moltilda_set.png"), "no stone skin");
+        check(lives(w, Arrival.MOLTILDA, net.minecraft.world.level.biome.Biomes.DESERT) && !lives(w, Arrival.MOLTILDA, net.minecraft.world.level.biome.Biomes.PLAINS), "Moltilda has the wrong home");
+        Moltilda b = (Moltilda) Arrival.arrive(Arrival.MOLTILDA, w, Vec3.atBottomCenterOf(at));
+        check(b != null && b.trueHealth() == MythicalBeast.HEALTH && b.getAttributeValue(Attributes.ATTACK_DAMAGE) == MythicalBeast.ATTACK, "Moltilda's tier");
+        try {
+            LivingEntity foe = dummy(w, at.offset(0, 0, 12)); var blade = w.damageSources().mobAttack(foe);
+            var fire = w.damageSources().indirectMagic(foe, foe); eternia.power.Hit.of(fire).element(eternia.power.Element.FIRE); var ice = w.damageSources().indirectMagic(foe, foe); eternia.power.Hit.of(ice).element(eternia.power.Element.ICE);
+            check(!b.hurtPart(w, Anatomy.Zone.HEAD, blade, 500), "Moltilda could be hurt while arriving");
+            b.begin(Moltilda.Move.NONE); double steel = lost(w, b, blade); float heat = b.energy(); double burnt = lost(w, b, fire);
+            check(steel > 0 && Math.abs(burnt / steel - Moltilda.FIREPROOF) < .05 && b.energy() > heat, "fire took " + burnt + " against " + steel + ", Heat " + heat + " to " + b.energy());
+            // Under the ground: through a wall, and out on the far side under her foe, with every block where it was.
+            for (int x = -6; x <= 6; x++) for (int y = 0; y < 5; y++) w.setBlock(at.offset(x, y, 6), Blocks.SMOOTH_STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            b.snapTo(at.getX() + .5, at.getY(), at.getZ() - 2.5, 0, 0); b.setTarget(foe); b.angry = 1200; b.begin(Moltilda.Move.SINK); boolean dived = false; double deep = 0; float unhurt = foe.getHealth();
+            for (int i = 0; i < 260 && !(dived && b.now() != Moltilda.Move.SWIM && b.now() != Moltilda.Move.BREACH); i++) {
+                b.setTarget(foe); b.tick(); if (b.now() == Moltilda.Move.SWIM && !dived) { dived = true; b.setEnergy(50); deep = lost(w, b, blade); check(b.getBbHeight() < 1.5, "she swims " + b.getBbHeight() + " tall"); }
+            }
+            check(dived && b.getZ() > at.getZ() + 7 && foe.getHealth() < unhurt, "she swam to " + b.position().subtract(Vec3.atBottomCenterOf(at)) + " and her foe kept " + foe.getHealth() + " of " + unhurt);
+            check(Math.abs(deep / steel - Moltilda.DEEP) < .05 && !b.noPhysics && !b.isNoGravity() && b.getBbHeight() > 2.5, "under the ground a blow took " + deep + " against " + steel);
+            for (int x = -6; x <= 6; x++) for (int y = 0; y < 5; y++) { check(w.getBlockState(at.offset(x, y, 6)).is(Blocks.SMOOTH_STONE), "she broke the wall"); w.setBlock(at.offset(x, y, 6), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS); }
+            // The floor is lava, except on top of something.
+            b.begin(Moltilda.Move.NONE); b.setEnergy(100); b.begin(Moltilda.Move.LAVA); b.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5, 0, 0);
+            LivingEntity safe = dummy(w, at.offset(9, 1, 0)); w.setBlock(at.offset(9, 0, 0), Blocks.SMOOTH_STONE.defaultBlockState(), Block.UPDATE_CLIENTS); foe.snapTo(at.getX() + .5, at.getY(), at.getZ() + 12.5, 0, 0); foe.setHealth(1024); foe.damageCooldownTime = 0;
+            check(Moltilda.high(w, safe) && !Moltilda.high(w, foe), "who stands on something");
+            for (int i = 0; i < Moltilda.POURED + 2; i++) { b.tick(); foe.damageCooldownTime = safe.damageCooldownTime = 0; }
+            float burned = 1024 - foe.getHealth(), spared = safe.getMaxHealth() - safe.getHealth(); w.setBlock(at.offset(9, 0, 0), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+            check(burned > MythicalBeast.ATTACK && spared == 0 && b.energy() <= 31, "the lava took " + burned + " on the floor and " + spared + " on a block, Heat " + b.energy());
+            b.setEnergy(100); b.begin(Moltilda.Move.LAVA); b.setEnergy(52); b.chill(w, 5); check(b.now() == Moltilda.Move.NONE, "cold did not stop the lava: " + b.now());
+            // Snowballs until she sets.
+            float before = b.getHealth(); int balls = 0; b.setEnergy(40); var ball = new net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball(w, foe, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SNOWBALL));
+            while (b.now() != Moltilda.Move.SET && balls++ < 60) { b.hurtPart(w, Anatomy.Zone.HEAD, w.damageSources().thrown(ball, foe), 0); b.tickCount += 4; }
+            check(b.now() == Moltilda.Move.SET && balls >= 8 && balls < 40 && before - b.getHealth() > b.getMaxHealth() * .049, balls + " snowballs left her " + b.now());
+            double open = lost(w, b, blade); check(open > steel * 2.4, "set solid, a blow took " + open + " against " + steel);
+            for (int i = 0; i < 200 && b.now() == Moltilda.Move.SET; i++) { b.setTarget(null); b.tick(); }
+            b.begin(Moltilda.Move.NONE); b.setEnergy(5); b.chill(w, 50); check(b.now() == Moltilda.Move.NONE && b.energy() == 0, "she set twice in a row"); double cold = lost(w, b, ice); check(cold > steel * .9, "ice took " + cold);
+            var out = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, w.registryAccess()); b.setHealth(b.getMaxHealth() * .7f); b.setTarget(null); b.tick(); check(b.molted() == 1 && b.now() == Moltilda.Move.MOLT, "no molt at a quarter: " + b.now()); b.addAdditionalSaveData(out);
+            var copy = Mythical.MOLTILDA.get().create(w, EntitySpawnReason.COMMAND); copy.readAdditionalSaveData(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, w.registryAccess(), out.buildResult())); check(copy.molted() == 1, "a reload forgot the molt");
+            b.begin(Moltilda.Move.NONE); b.damageCooldownTime = 0; b.hurtPart(w, Anatomy.Zone.HEAD, blade, 1_000_000); check(b.isDeadOrDying(), "Moltilda would not die");
+            for (int i = 0; i < 140 && !b.isRemoved(); i++) b.tickDeath();
+            check(b.isRemoved() && Ledger.of(w).rest("moltilda", w.getGameTime()) > Mythical.REST - 100, "a defeated Moltilda does not rest");
+            int hearts = w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(at).inflate(40), i -> i.getItem().is(Mythical.FLOOR_PLAN.get())).size(); check(hearts == 1, "she dropped " + hearts + " Floor Plans");
+            var p = eternia.dev.Mock.join(w, "architect", at.getX() + .5, at.getY(), at.getZ() + 8.5); float drawn;
+            try {
+                var hand = net.minecraft.world.InteractionHand.MAIN_HAND; var heart = new net.minecraft.world.item.ItemStack(Mythical.FLOOR_PLAN.get()); p.setItemInHand(hand, heart); foe.setHealth(1024);
+                check(heart.getItem().use(w, p, hand).consumesAction() && heart.getCount() == 1 && !heart.getItem().use(w, p, hand).consumesAction(), "the Floor Plan's wait");
+                FloorPlan.pulse(p, w, 10); drawn = 1024 - foe.getHealth(); check(drawn > 0 && p.getHealth() == p.getMaxHealth(), "the Floor Plan took " + drawn);
+            } finally { eternia.dev.Mock.leave(p); }
+            return "Moltilda swam through a wall, set after " + balls + " snowballs, lava " + Math.round(burned) + ", Floor Plan " + Math.round(drawn);
+        } finally { if (!b.isRemoved()) b.discard(); }
+    }
+
     private static void clear(ServerLevel w, BlockPos at) {
         for (var e : w.getEntities((net.minecraft.world.entity.Entity) null, new AABB(at).inflate(90, 60, 90), x -> !(x instanceof net.minecraft.world.entity.player.Player))) e.discard();
         for (int x = -34; x <= 34; x++) for (int z = -34; z <= 34; z++) for (int y = 0; y < 6; y++) w.setBlock(at.offset(x, y, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);

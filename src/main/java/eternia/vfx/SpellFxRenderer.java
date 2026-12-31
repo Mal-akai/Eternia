@@ -37,7 +37,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
     static final int LIGHT = 0xF000F0;
 
     public static class State extends EntityRenderState {
-        int kind, color, life, style = -1; float size, length, t, yaw, pitch, face, ex, ey, ez, gx, gy, gz; boolean hidden;
+        int kind, color, life, style = -1; float size, length, t, yaw, pitch, face, ex, ey, ez, gx, gy, gz; boolean hidden; float[] ground;
         /** Under a tornado: the block and its map colour, and a place in the open above it for light. */
         net.minecraft.world.level.block.state.BlockState under; int dust; net.minecraft.core.BlockPos above;
     }
@@ -54,6 +54,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
         s.t = e.tickCount + partial; s.yaw = e.getYRot(); s.pitch = e.getXRot();
         // Scenery pieces are unique: if a second copy exists on the same spot, only the oldest is drawn.
         s.hidden = false;
+        s.ground = null; if (s.kind == SpellFx.MOLTEN) { if (e.ground == null) e.ground = LavaFx.survey(e); s.ground = e.ground; }
         if (s.kind == SpellFx.TORNADO) {   // it wanders: where it is now, down on the ground
             var way = eternia.world.Twister.path(s.t, s.yaw);
             s.gx = (float) way.x; s.gz = (float) way.z;
@@ -86,6 +87,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
         if (StarfallFx.draws(s.kind)) { StarfallFx.draw(out, pose, s); return; }
         if (s.hidden) return;
         if (SkyFx.draws(s.kind)) { SkyFx.draw(out, pose, s); return; }
+        if (s.kind == SpellFx.MOLTEN) { LavaFx.draw(out, pose, s); return; }
         if (s.kind == SpellFx.FRONT) { NeutrinoFx.draw(out, pose, s); return; }
         float f = Math.min(1f, s.t / s.life);                       // 0 → 1 over the effect's life
         float fadeIn = Math.min(1f, s.t / 4f), fadeOut = Math.min(1f, (s.life - s.t) / 6f);

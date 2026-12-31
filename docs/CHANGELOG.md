@@ -7,6 +7,16 @@ Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
 - These are reviewable authored consequences of the original regional simulation, not a second numeric simulation or an authorization to build cities or implement politics.
 - Validation: local cross-document links, six-city population total, document structure, chronology/route continuity and `git diff --check`. No gameplay files changed.
 
+# Moltilda, the lava salamander — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).
+
+- **A sixth Mythical Beast.** Moltilda lives in deserts and badlands and **swims through solid ground**. No block is changed.
+- **Fire feeds her, cold stops her.** Ice, water, rain and even snowballs cool her until she sets solid and cannot move.
+- **The Floor Is Lava:** when she is hot enough, it is. Stand on a block.
+- New items: **Hot Take** and her heart, the **Floor Plan**.
+- New effect for skills to use: lava that flows over the real ground and down its steps (`SpellFx.MOLTEN`).
+
 # Encore, the phoenix — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).

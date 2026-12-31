@@ -15,13 +15,14 @@ Everything marked *provisional* below is Claude's first draft and waits for the 
 | Cindervow | Forests, birch forests, dark forests, taigas | Any time | 1 in 300 for each minute a player spends there |
 | Nacreveil | Snowy plains, ice spikes, snowy taiga, frozen peaks | Any time | 1 in 300 for each minute a player spends there |
 | Encore | Savannas, sunflower plains, meadows, cherry groves, sparse jungles | Only at sunrise | 1 in 25 for each minute of sunrise |
+| Moltilda | Deserts and badlands | Any time | 1 in 300 for each minute a player spends there |
 
 - It arrives 56 to 100 blocks from a player, on open, fairly level, dry ground with nothing built on it. Everyone within 200 blocks is told which way.
 - Only one of each lives at a time. A defeated one rests for seven Minecraft days.
 - **It is calm.** It wanders about, without a boss bar, until someone comes within 20 blocks or hurts it. Then it hunts them for up to 72 blocks, and calms down a minute after it loses them.
 - It leaves after five minutes with nobody within 72 blocks. If its land is unloaded for three Minecraft days, another may come and the old one is gone.
 - None come in the first five days of a world, in Peaceful, or outside the Overworld.
-- Homes are the biome tags `eternia:mythical/aurelith`  and `eternia:mythical/ohmen`, plus `eternia:mythical/cindervow`, `eternia:mythical/nacreveil` and `eternia:mythical/encore`; everything else is at the top of `Arrival`.
+- Homes are the biome tags `eternia:mythical/aurelith`  and `eternia:mythical/ohmen`, plus `eternia:mythical/cindervow`, `eternia:mythical/nacreveil`, `eternia:mythical/encore` and `eternia:mythical/moltilda`; everything else is at the top of `Arrival`.
 
 *Provisional:* every number and both homes.
 
@@ -158,10 +159,34 @@ It never breaks or lights blocks. It has 40,000 health and 60 attack, like its p
 
 *Provisional:* its name, every number, both items and its home.
 
+## Moltilda, the Slow Burn
+
+A lava salamander: basalt plates over living rock, a pale belly, a sail and tail fin of volcanic glass, axolotl gills of fire, and a crater on her shoulders ringed with peridots. What no other beast can do: **she swims through solid ground**, hills and walls included, with only her sail and eyes showing. No block is ever changed.
+
+The second bar is her **Heat**. It rises by itself, with every foe she burns, and with fire thrown at her. Fire does her 75% less harm.
+
+| Move | What it does |
+| --- | --- |
+| Chomp, sweep | Close blows. The sweep throws everyone around her back. |
+| Spit | Lumps of lava on marked spots, one for each foe. They leave pools that burn. Flyers are hit in the air. |
+| Swim and breach | She sinks, swims after someone leaving a molten trail, and bursts out of a marked circle five blocks wide. She turns slowly, so step aside late. While she is under, blows do 60% less. |
+| Molt | Each time she loses a quarter of her life her crust flies off onto marked spots, then she breaches up to three times in a row. |
+| The Floor Is Lava | At 100% Heat. After four seconds the ground within 24 blocks burns for three. **Stand on top of a block**, jump, fly or ride something. Cooling her below 50% before it pours stops it. |
+
+**How to beat her:** cold. Ice and water skills, splash bottles, snowballs, rain and standing in water all lower her Heat; each fighter in a group counts a little less. At 0% she **sets solid**: she loses 5% of her life, is a statue for eight seconds and takes triple damage. For 25 seconds after that she is still steaming, cold does 70% less and she cannot set again. The crater on her back takes 60% more.
+
+She has 40,000 health and 60 attack, like her peers.
+
+**Hot Take:** Strength II for 20 seconds and Fire Resistance for 45; used up. **Floor Plan:** her heart, one for each defeat. For four seconds the floor within 8 blocks of where you stood is lava to your enemies, unless they stand on something. Once a minute, never used up. She also drops 12 to 20 Hot Takes, 16 to 32 magma blocks, 12 to 24 obsidian and 8 to 16 diamonds.
+
+Her lava is `SpellFx.MOLTEN` (`LavaFx`): a drawn skin over the real blocks, which any other skill can use too.
+
+*Provisional:* her name, every number, both items and her home.
+
 ## Commands (operators)
 
-- `/mythical summon aurelith` or `ohmen` or `cindervow` or `nacreveil` or `encore`
-- `/mythical energy <0-100>`, `/mythical break` (Bankrupt, Grounded or Snuffed at once), `/mythical move <name>`: for every beast that is awake.
+- `/mythical summon aurelith` or `ohmen` or `cindervow` or `nacreveil` or `encore` or `moltilda`
+- `/mythical energy <0-100>`, `/mythical break` (Bankrupt, Grounded, Snuffed or Set at once), `/mythical move <name>`: for every beast that is awake.
 - `/mythical wake` ends their rest, so they can come again at once.
 
 ## Adding another beast
