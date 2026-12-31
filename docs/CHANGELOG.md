@@ -6,6 +6,15 @@ Author: Claude. Requested by GOD/Noxys.
 - Words that had no icon show the picture of their first skill.
 - They are shaded sculptures: `tools/skill_icons/icons.txt` says what each one is made of, `python3 tools/generate_skill_icons.py` draws them. Only Mythic and Transcendent abilities that are still remixes have no art yet.
 
+# Goldie's Den, the Gamble page of the shop — 31 Dec 2026
+
+Author: Claude. GOD/Noxys planned gambling when asking for the shop: "players love gambling and gachas".
+
+- **Three games in `/glory shop` > Gamble** (or `/glory gamble`): Critter Derby, Dragon Heist and Lucky Reels, for God Coins or ordinary coins earned in the game. Real creatures act in them.
+- **Every chance is shown and is the one that is rolled.** 95 of every 100 coins come back in the long run, never more than 100.
+- Admins set each game, the largest bets, or close the Den: `/glory gamble`. See `docs/GLORY_SHOP.md`.
+- New test: `gambleTest`, part of `check`.
+
 # Five sovereign city lore bibles — 31 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
@@ -25,6 +34,18 @@ Author: Claude, from Aristotle's palace and House Bastion samples. Requested by 
 - **Streets**: kerbs, banners on lamp posts, crates and pots, four signposts at the plaza, name boards on shops and public buildings.
 - Noticeboards no longer hang in the air or over windows.
 - **Cities that already stand keep their rooms.** A new world has the new ones, or an operator uses `/capital rebuild confirm`.
+
+# New land no longer freezes the server, and fixes from two players — 31 Dec 2026
+
+Author: Claude. GOD left the choices to Claude.
+
+- **Travelling into new land no longer freezes everybody.** Seasons, weather and presents looked at land that was not made yet, and the server stood still until it was, for several seconds after a long teleport (8 in the worst case, on a busy test machine). They now skip it (`eternia.world.Loaded`).
+- **Several players can talk to the same citizen.** Each has a page and a friendship of their own. A shop serves **one customer at a time**; the next one is asked to wait.
+- **Healing and shields "for everyone near" leave out the player you are fighting:** your opponent in a duel, or someone you wounded who wounded you, both within 10 seconds.
+- **The forged warhammer has its look back.** It was a purple block. It also fits the hand and the slot now.
+- **Rune puzzle in dungeons:** only stepping onto a rune counts, so a friend who waits on one no longer resets the order.
+- A demon can't wear a citizen of Veyr. The talk page shows a seated king whole and without the tool someone holds in front of their face.
+- Tried with two real players: joining a Great House at the same moment, worlds from six older versions, rebuilding an old city, 46 Mythic and Transcendent abilities, a jackal pack, 65 creatures and forged armour. The full city takes about 20 of the 50 ms a tick may take.
 
 # Moltilda, the lava salamander — 31 Dec 2026
 

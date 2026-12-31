@@ -86,7 +86,7 @@ final class Neutrino {
     static boolean wear(ServerLevel l, Fade f) {
         // The middle stays loaded until it is done, also when everybody has run.
         eternia.world.Disasters.hold(l, f.at, (int) Math.ceil(f.size / 16) + 1);
-        if (!l.isLoaded(f.at)) return true;
+        if (!eternia.world.Loaded.at(l, f.at)) return true;
         if (f.hole != null && l.getServer().overworld().getGameTime() < f.hole.born) return true;
         double from = f.r, to = f.r += Math.min(.5, EACH / (4 * Math.PI * Math.max(1, f.r * f.r)));
         boolean edge = to >= f.size;
@@ -106,7 +106,7 @@ final class Neutrino {
         return !edge;
     }
     private static void turn(ServerLevel l, Fade f, BlockPos q, boolean edge, Map<Long, Boolean> shares) {
-        if (!l.isLoaded(q)) return;
+        if (!eternia.world.Loaded.at(l, q)) return;
         var s = l.getBlockState(q);
         if (s.isAir() || s.getDestroySpeed(l, q) < 0 || !s.getFluidState().isEmpty()) return;
         if (!f.all && shares.computeIfAbsent(net.minecraft.world.level.ChunkPos.pack(q.getX() >> 4, q.getZ() >> 4), k -> Voids.share(l, q, f.hole) < .05) || !free(l, f, q)) return;

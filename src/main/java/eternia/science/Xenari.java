@@ -160,7 +160,7 @@ public final class Xenari extends PathfinderMob implements RangedAttackMob {
     static Xenari land(ServerLevel l, ServerPlayer p) {
         double turn = l.getRandom().nextDouble() * Math.PI * 2, far = 20 + l.getRandom().nextInt(12);
         var at = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.blockPosition().offset((int) (Math.cos(turn) * far), 0, (int) (Math.sin(turn) * far)));
-        if (!l.isLoaded(at) || !l.getFluidState(at.below()).isEmpty()) return null;
+        if (!eternia.world.Loaded.at(l, at) || !l.getFluidState(at.below()).isEmpty()) return null;
         var x = Science.XENARI.get().create(l, EntitySpawnReason.EVENT);
         x.visitor = true;
         x.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5, p.getYRot() + 180, 0);

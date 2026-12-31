@@ -43,7 +43,7 @@ final class SurprisePatch {
             var q=QUEUE.get(l); if (q==null) return;
             s=q.pollFirst(); if (q.isEmpty()) QUEUE.remove(l);
         }
-        if (s==null || !l.hasChunk(s.x,s.z)) return;
+        if (s==null || !eternia.world.Loaded.chunk(l, s.x,s.z)) return;
         int x=(s.x<<4)+5,z=(s.z<<4)+5;
         build(l,new BlockPos(x,l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z),z),s.kind,s.seed);
     }
@@ -53,7 +53,7 @@ final class SurprisePatch {
         // Entire footprint is checked before the first block is written; a previously opened chest cannot be refilled.
         for (int x=-2;x<=2;x++) for(int z=-2;z<=2;z++) {
             BlockPos p=c.offset(x,0,z);
-            if (!l.isLoaded(p) || !l.getBlockState(p).isAir() || !l.getBlockState(p.above()).isAir()) return false;
+            if (!eternia.world.Loaded.at(l, p) || !l.getBlockState(p).isAir() || !l.getBlockState(p.above()).isAir()) return false;
             BlockState g=l.getBlockState(p.below());
             if (!g.is(BlockTags.SUBSTRATE_OVERWORLD) && !g.is(BlockTags.SAND) && !g.is(Blocks.SNOW)) return false;
         }
@@ -67,8 +67,8 @@ final class SurprisePatch {
                 parts.add(new Piece(p.above(),(kind==Kind.CAIRN?Blocks.LANTERN:Blocks.AZALEA).defaultBlockState()));
             }
         }
-        for (var p:parts) l.setBlock(p.position,p.state,2);
-        l.setBlock(c,Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING,Direction.SOUTH),2);
+        for (var p:parts) l.setBlock(p.position,p.state,18);   // 16: neighbours are not asked, they may not be made yet
+        l.setBlock(c,Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING,Direction.SOUTH),18);
         if (l.getBlockEntity(c) instanceof RandomizableContainerBlockEntity chest) {
             chest.setLootTable(ResourceKey.create(Registries.LOOT_TABLE,Fun.id("fun/"+kind.loot)),seed);
             return true;

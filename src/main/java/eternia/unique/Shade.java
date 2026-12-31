@@ -123,7 +123,7 @@ final class Shade {
     private static void show(ServerLevel l, BlockPos q, BlockState as, ServerPlayer except) {
         for (var o : l.players()) if (o != except && o.blockPosition().closerThan(q, 96)) o.connection.send(new ClientboundBlockUpdatePacket(q, as));
     }
-    private static void uncover(Patch z) { for (var q : z.lamps) if (z.level.isLoaded(q)) show(z.level, q, z.level.getBlockState(q), null); }
+    private static void uncover(Patch z) { for (var q : z.lamps) if (eternia.world.Loaded.at(z.level, q)) show(z.level, q, z.level.getBlockState(q), null); }
 
     private static boolean whereWasI(ServerPlayer p, double power) {
         var t = Abilities.target(p, 20);
@@ -164,7 +164,7 @@ final class Shade {
         for (var b : BlockPos.betweenClosed(q.offset(-1, 0, -1), q.offset(1, 1, 1))) { var s = l.getBlockState(b); if (s.canOcclude() && !s.hasBlockEntity()) seen.merge(s.getBlock(), 1, Integer::sum); }
         return seen.entrySet().stream().max(Map.Entry.comparingByValue()).map(x -> x.getKey().defaultBlockState()).orElse(Blocks.AIR.defaultBlockState());
     }
-    private static void reveal(Secret x) { for (var q : x.blocks) if (x.level.isLoaded(q)) show(x.level, q, x.level.getBlockState(q), null); }
+    private static void reveal(Secret x) { for (var q : x.blocks) if (eternia.world.Loaded.at(x.level, q)) show(x.level, q, x.level.getBlockState(q), null); }
 
     private static boolean tagAlong(ServerPlayer p, double power) {
         var t = Abilities.aimed(p, 8);
@@ -233,7 +233,7 @@ final class Shade {
             return true;
         });
         SECRETS.removeIf(x -> {
-            boolean over = Uniques.now(x.level) >= x.until || x.level.isLoaded(x.blocks.get(0)) && (x.level.getBlockState(x.blocks.get(0)).isAir() || !darkBlock(x.level, x.blocks.get(0)));
+            boolean over = Uniques.now(x.level) >= x.until || eternia.world.Loaded.at(x.level, x.blocks.get(0)) && (x.level.getBlockState(x.blocks.get(0)).isAir() || !darkBlock(x.level, x.blocks.get(0)));
             if (over) { reveal(x); Uniques.say(x.by, "What you hid can be seen again"); }
             else if (x.level.getGameTime() % 40 == 0) for (var q : x.blocks) show(x.level, q, x.shown, x.by);
             return over;

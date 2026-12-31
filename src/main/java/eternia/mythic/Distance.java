@@ -49,7 +49,7 @@ final class Distance {
     static boolean fits(ServerPlayer p, Vec3 at) {
         var l = p.level();
         var feet = BlockPos.containing(at);
-        return l.hasChunkAt(feet) && l.getWorldBorder().isWithinBounds(feet) && at.y > l.getMinY() && l.noCollision(p, p.getBoundingBox().move(at.subtract(p.position())))
+        return eternia.world.Loaded.column(l, feet) && l.getWorldBorder().isWithinBounds(feet) && at.y > l.getMinY() && l.noCollision(p, p.getBoundingBox().move(at.subtract(p.position())))
             && !l.getFluidState(feet).is(net.minecraft.tags.FluidTags.LAVA);
     }
 

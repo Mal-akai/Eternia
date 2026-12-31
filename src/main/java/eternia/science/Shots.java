@@ -54,7 +54,7 @@ final class Shots {
     /** One tick of flight. False when it is over. */
     static boolean fly(ServerLevel l, Shot s) {
         var to = s.at.add(s.v);
-        if (++s.age > 200 || !l.isLoaded(BlockPos.containing(to)) || to.y < l.getMinY()) { rest(l, s); return false; }
+        if (++s.age > 200 || !eternia.world.Loaded.at(l, BlockPos.containing(to)) || to.y < l.getMinY()) { rest(l, s); return false; }
         var wall = l.clip(new ClipContext(s.at, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
         if (wall.getType() != HitResult.Type.MISS) to = wall.getLocation();
         LivingEntity hit = null;

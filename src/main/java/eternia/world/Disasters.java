@@ -150,7 +150,7 @@ public final class Disasters {
             if (open && under.is(Blocks.WATER) && under.getFluidState().isSource() && l.getBlockState(top).isAir()
                 && st.dried.size() < 4096 && RNG.nextInt(c == Climate.DROUGHT ? 2 : 6) == 0) {
                 int water = 0;
-                for (Direction d : Direction.Plane.HORIZONTAL) { if(!l.isLoaded(ground.relative(d)))return false; if (l.getBlockState(ground.relative(d)).is(Blocks.WATER)) water++; }
+                for (Direction d : Direction.Plane.HORIZONTAL) { if(!Loaded.at(l, ground.relative(d)))return false; if (l.getBlockState(ground.relative(d)).is(Blocks.WATER)) water++; }
                 boolean shallow = !l.getBlockState(ground.below()).is(Blocks.WATER);
                 if (water <= 2 && shallow && Seasons.natural(l, ground)) {
                     l.setBlockAndUpdate(ground, Blocks.AIR.defaultBlockState()); st.dried.add(ground.asLong()); st.setDirty(); return true;
@@ -164,7 +164,7 @@ public final class Disasters {
             // The water comes back after the dry spell.
             for(int n=0,limit=Math.min(4,st.dried.size());n<limit;n++){
                 var it=st.dried.iterator();long id=it.next();it.remove();BlockPos p=BlockPos.of(id);
-                if(!l.isLoaded(p)||Influences.wet(l,p)<-.3f){st.dried.add(id);continue;}
+                if(!Loaded.at(l, p)||Influences.wet(l,p)<-.3f){st.dried.add(id);continue;}
                 if(l.getBlockState(p).isAir()&&Seasons.natural(l,p))l.setBlockAndUpdate(p,Blocks.WATER.defaultBlockState());
                 st.setDirty();
             }
@@ -264,7 +264,7 @@ public final class Disasters {
     static BlockPos summit(ServerLevel l, BlockPos c, int r) {
         BlockPos best = null;
         for (int i = -r; i <= r; i += 2) for (int k = -r; k <= r; k += 2) {
-            if (!l.isLoaded(c.offset(i, 0, k))) continue;
+            if (!Loaded.at(l, c.offset(i, 0, k))) continue;
             int y = Upheaval.ground(l, c.getX() + i, c.getZ() + k);
             if (y != Integer.MIN_VALUE && (best == null || y > best.getY())) best = new BlockPos(c.getX() + i, y, c.getZ() + k);
         }
@@ -304,7 +304,7 @@ public final class Disasters {
     }
 
     static void slide(ServerLevel l, BlockPos near) {
-        if (!l.isLoaded(near)) return;
+        if (!Loaded.at(l, near)) return;
         BlockPos top = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, near).below();
         BlockState b = l.getBlockState(top);
         boolean loose = b.is(Blocks.GRAVEL) || b.is(Blocks.SAND) || b.is(Blocks.RED_SAND) || b.is(Blocks.DIRT) || b.is(Blocks.GRASS_BLOCK) || b.is(Blocks.COARSE_DIRT);
@@ -312,7 +312,7 @@ public final class Disasters {
         // Only a block on an edge: open air beside it and below that, so it really falls.
         Direction open = null;
         for (Direction d : Direction.Plane.HORIZONTAL)
-            if (l.isLoaded(top.relative(d)) && l.getBlockState(top.relative(d)).isAir() && l.getBlockState(top.relative(d).below()).isAir()) open = d;
+            if (Loaded.at(l, top.relative(d)) && l.getBlockState(top.relative(d)).isAir() && l.getBlockState(top.relative(d).below()).isAir()) open = d;
         if (open == null || !Seasons.natural(l, top)) return;
         BlockPos to = top.relative(open);
         l.setBlockAndUpdate(top, Blocks.AIR.defaultBlockState());
@@ -325,7 +325,7 @@ public final class Disasters {
         BlockPos best = null;
         for (int i = -4; i <= 4; i++) for (int j = -4; j <= 4; j++) {
             BlockPos c = near.offset(i * 32, 0, j * 32);
-            if (!l.isLoaded(c)) continue;
+            if (!Loaded.at(l, c)) continue;
             BlockPos top = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c);
             if (top.getY() < 110 || !l.getBiome(top).is(BiomeTags.IS_MOUNTAIN)) continue;
             if (!anyMountain && plate(l, top.getX(), top.getZ()).boundary() != Boundary.COLLIDING) continue;

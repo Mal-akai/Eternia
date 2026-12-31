@@ -103,7 +103,7 @@ public final class SkillWeather {
         if (kind == null || power < LEAST_POWER || l.dimension() != Level.OVERWORLD) return;
         if (!Seasons.state(l).skillWeather) return;
         BlockPos at = BlockPos.containing(where.x, where.y + .1, where.z);
-        if (!l.isLoaded(at) || !l.canSeeSky(at.above())) return;   // no weather in a cave or a house
+        if (!Loaded.at(l, at) || !l.canSeeSky(at.above())) return;   // no weather in a cave or a house
         int radius = Math.clamp((int) Math.round(power) + SPILL, SMALLEST, LARGEST);
         long now = System.currentTimeMillis(), until = now + (45 + 5L * radius) * 1000;
         String key = "skill:" + who + ":" + kind.name().toLowerCase();
@@ -166,7 +166,7 @@ public final class SkillWeather {
         double grown = Math.min(1, .3 + .7 * (now - z.from) / 10_000.0), r = z.radius * grown * Math.sqrt(Seasons.RNG.nextDouble()), a = Seasons.RNG.nextDouble() * Math.PI * 2;
         BlockPos near = z.at.offset((int) Math.round(Math.cos(a) * r), 0, (int) Math.round(Math.sin(a) * r));
         ServerLevel l = z.level;
-        if (!l.isLoaded(near)) return;
+        if (!Loaded.at(l, near)) return;
         BlockPos top = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, near), ground = top.below();
         if (Math.abs(top.getY() - z.at.getY()) > z.radius || !l.canSeeSky(top)) return;
         BlockState at = l.getBlockState(top), under = l.getBlockState(ground);
@@ -202,7 +202,7 @@ public final class SkillWeather {
         for (int k = 0; k < share && !z.made.isEmpty(); k++) {
             long column = z.made.removeLong(z.made.size() - 1);
             BlockPos top = BlockPos.of(column);
-            if (!z.level.isLoaded(top)) continue;   // melts at the season's own pace when someone comes back
+            if (!Loaded.at(z.level, top)) continue;   // melts at the season's own pace when someone comes back
             if (Seasons.temperature(z.level, top) < Seasons.FREEZE) {
                 // Another ice area may be what keeps it cold: then that one takes it back later.
                 for (Zone o : ZONES) if (o != z && o.kind == Kind.ICE && !o.over(now) && o.made.size() < MOST_BLOCKS && o.at.atY(0).closerThan(top.atY(0), o.radius + 1)) { o.made.add(column); break; }
