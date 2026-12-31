@@ -106,6 +106,7 @@ grep -q "Eternia UI step done" smoke-client.log || fail "the client never finish
 grep -q "Unable to bake .*'eternia" smoke-client.log && fail "a model of ours is broken and shows as a purple block: $(grep -o "Unable to bake .*'eternia.*" smoke-client.log | head -1)" smoke-client.log
 # Tests that run when the player joins: in both halves.
 grep -q "Eternia smoke: enchantment visuals OK" smoke-client.log || fail "enchantment visuals: $(grep -o "enchantment visuals FAILED.*" smoke-client.log | head -1)" smoke-client.log
+grep -q "Eternia smoke: effect colours OK" smoke-client.log || fail "effect colours: $(grep -o "effect colours FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: enchanting table OK" smoke-client.log || fail "enchanting table: $(grep -o "enchanting table FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: skill weather OK" smoke-client.log || fail "skill weather: $(grep -o "skill weather FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep "Eternia smoke: keys:" smoke-client.log | grep -qv FAILED || fail "dungeon keys, stairs or monsters: $(grep -o "keys:.*" smoke-client.log | head -1)" smoke-client.log
