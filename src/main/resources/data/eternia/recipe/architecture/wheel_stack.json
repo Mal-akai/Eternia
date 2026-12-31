@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:cart_wheel",
+    "eternia:cart_wheel"
+  ],
+  "result": {
+    "id": "eternia:wheel_stack",
+    "count": 1
+  }
+}

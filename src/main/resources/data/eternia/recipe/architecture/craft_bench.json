@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_planks",
+    "minecraft:leather"
+  ],
+  "result": {
+    "id": "eternia:craft_bench",
+    "count": 2
+  }
+}

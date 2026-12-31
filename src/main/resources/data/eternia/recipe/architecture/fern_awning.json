@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:green_wool",
+    "minecraft:white_wool",
+    "minecraft:birch_slab"
+  ],
+  "result": {
+    "id": "eternia:fern_awning",
+    "count": 2
+  }
+}

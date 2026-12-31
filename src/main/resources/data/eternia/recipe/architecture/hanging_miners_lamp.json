@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:miners_lamp",
+    "minecraft:iron_nugget",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "eternia:hanging_miners_lamp",
+    "count": 1
+  }
+}

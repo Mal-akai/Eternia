@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:leather",
+    "minecraft:leather",
+    "minecraft:birch_planks"
+  ],
+  "result": {
+    "id": "eternia:saddle_stand",
+    "count": 1
+  }
+}

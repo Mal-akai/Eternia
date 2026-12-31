@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:birch_planks",
+    "minecraft:birch_planks",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:sawn_boards",
+    "count": 3
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_planks",
+    "minecraft:leather",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "eternia:boot_rack",
+    "count": 1
+  }
+}

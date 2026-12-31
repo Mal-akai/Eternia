@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:shale_wall",
+    "minecraft:white_wool"
+  ],
+  "result": {
+    "id": "eternia:wash_trough",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:rust_shingles",
+    "eternia:rust_shingles",
+    "eternia:rust_shingles"
+  ],
+  "result": {
+    "id": "eternia:rust_shingle_slope",
+    "count": 4
+  }
+}

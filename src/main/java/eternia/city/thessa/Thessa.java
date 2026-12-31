@@ -76,7 +76,7 @@ public final class Thessa extends Town {
             case "inn" -> n % 3 == 0 ? Townsfolk.around(at.get("tavern").in(), n, 2) : Townsfolk.around(at.get("inn").in(), n, 3);
             case "theatre" -> Townsfolk.around(at.get("tavern").door(), n, 3);
             case "plaza" -> n % 3 == 0 ? Townsfolk.around(at.get("terrace").door(), n, 2) : n % 3 == 1 ? Townsfolk.around(at.get("plaza").door(), n, 4) : new int[] {n % 2 == 0 ? -7 : 27, 24 + n % 24};   // the terrace, the compass, the piers
-            case "exchange", "clinic", "guild", "bank", "smithy", "bakery", "shipyard", "glassworks", "highstore", "light", "chandler", "gardens", "court" -> at.get(kind).in();
+            case "exchange", "clinic", "guild", "bank", "smithy", "bakery", "shipyard", "glassworks", "highstore", "light", "chandler", "gardens", "court", "brokers" -> at.get(kind).in();
             case "berths", "barge" -> at.get("berths").in();
             default -> null;
         };

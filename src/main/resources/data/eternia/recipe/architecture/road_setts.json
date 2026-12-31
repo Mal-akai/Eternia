@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cobblestone",
+    "minecraft:dirt",
+    "minecraft:gravel"
+  ],
+  "result": {
+    "id": "eternia:road_setts",
+    "count": 4
+  }
+}

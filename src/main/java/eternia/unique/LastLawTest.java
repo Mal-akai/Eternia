@@ -136,7 +136,10 @@ public final class LastLawTest {
             boolean full = about(hit(p, a, 5), was * 1.4); hit(a, p, 1); return full && Rule.of(p, Hushes.Drums.class).beats == 3; });
         check("every third blow misses", () -> { be(Hushes.BEAT, 1000); var a = foe(0, 3); cast(Hushes.BEAT, 3); return hit(a, p, 2) > 0 && hit(a, p, 2) > 0 && hit(a, p, 2) == 0 && hit(a, p, 2) > 0; });
         check("in airplane mode nobody has skills or magic", () -> { be(Hushes.NOISE, 1000); var a = foe(0, 3); boolean before = Uniques.muted(p) == null; cast(Hushes.NOISE, 2); boolean off = Uniques.muted(p) != null && magic(a, p, 6) == 0 && hit(a, p, 6) > 0; pass(500); return before && off && Uniques.muted(p) == null; });
-        check("wrong numbers set monsters on each other", () -> { be(Hushes.NOISE, 1000); var a = mob(EntityTypes.HUSK, 0, 3); var b = mob(EntityTypes.HUSK, 1, 4); boolean each = false; cast(Hushes.NOISE, 3); for (int i = 0; i < 12 && !each; i++) { pass(41 / 3); each = a.getTarget() == b || b.getTarget() == a; } return each; });
+        check("wrong numbers set monsters on each other", () -> {   // each call picks somebody by chance, you or the other one: about one cast in a thousand never gets it right
+            var a = mob(EntityTypes.HUSK, 0, 3); var b = mob(EntityTypes.HUSK, 1, 4); boolean each = false;
+            for (int casts = 0; casts < 4 && !each; casts++) { be(Hushes.NOISE, 1000); if (!cast(Hushes.NOISE, 3)) return false; for (int i = 0; i < 12 && !each; i++) { pass(41 / 3); each = a.getTarget() == b || b.getTarget() == a; } }
+            return each; });
         check("weapons slip, fists don't", () -> {
             be(Hushes.NOISE, 1000); var a = foe(0, 3); float was = hit(a, p, 6); p.setHealth(p.getMaxHealth()); cast(Hushes.NOISE, 4); a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY); float fist = hit(a, p, 6);
             a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD)); return fist > was * 1.2 && hit(a, p, 6) < was * .6; });

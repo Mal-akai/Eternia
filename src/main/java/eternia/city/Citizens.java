@@ -132,7 +132,7 @@ public final class Citizens implements Citizen.Town {
         String[] stalls = {"greengrocer", "fishmonger", "baker", "florist", "butcher", "apothecary", "greengrocer", "tailor"};
         int k = 0;
         for (var p : of(Lot.STALLS)) { var at = CityPlan.stalls(p[0], p[1]); for (int i : new int[] {0, 3}) order.add(staff("stall" + k, stalls[k++ % stalls.length], "", at[i])); }
-        order.add(staff("wagons", "wagoner", "", door(Lot.STABLE, 0)));   // the way to Ordel
+        order.add(staff("wagons", "wagoner", "", door(Lot.STABLE, 0)));   // the way to Ordel and Keldran
         int ragged = 173 - of(Lot.AVENUE).size();   // the first of them is Jorin; the others have the numbers they had when the city was new, which friendships are kept under
         for (var p : of(Lot.AVENUE)) order.add(new Slot(p == of(Lot.AVENUE).getFirst() ? "jorin" : "ragged" + ragged++, "ragged", "", CityPlan.door(p[0], p[1]), CityPlan.door(p[0], p[1]), "", 0));
         var map = new LinkedHashMap<String, Slot>();
@@ -249,7 +249,7 @@ public final class Citizens implements Citizen.Town {
             case "patrol" -> { var all = List.copyOf(Streets.NODES.keySet()); long q = all.get(n * 31 % all.size()); yield new int[] {(int) (q >> 32), (int) q}; }
             case "guild" -> station(Lot.GUILD); case "infirmary" -> station(Lot.INFIRMARY); case "bank" -> station(Lot.BANK); case "forge" -> station(Lot.FORGE);
             case "library" -> station(Lot.LIBRARY); case "training" -> station(Lot.TRAINING); case "palace" -> station(Lot.PALACE);
-            case "wagons" -> eternia.city.town.Town.trip(l, "veyr", "wagoner") != null ? door(Lot.STABLE, 0) : null;
+            case "wagons" -> !eternia.city.town.Town.trips(l, "veyr", "wagoner").isEmpty() ? door(Lot.STABLE, 0) : null;
             default -> {
                 // A Great House by its id, or wherever the person with this id or trade works.
                 if (kind.startsWith("house_")) { for (var p : of(Lot.MANOR)) if (CityPlan.court(p[0], p[1]).equals(kind.substring(6))) yield CityPlan.station(p[0], p[1]); }

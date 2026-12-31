@@ -69,9 +69,9 @@ public abstract class Town {
     // ---- what each city says for itself ----
 
     public abstract Plan plan();
-    /** The top block of the water, seen from the street; it lies level with the sea of the world. */
+    /** The top block of the water, seen from the street; it lies level with the sea of the world, unless the city chooses its own {@link Search#floor}. */
     protected abstract int water();
-    /** What it costs to stand here, using {@link Search#height}: 0 is perfect, NaN means the time is up. Sets {@link Search#turned}. */
+    /** What it costs to stand here, using {@link Search#height}: 0 is perfect, NaN means the time is up. Sets {@link Search#turned}, and {@link Search#floor} if the city does not lie by the sea. */
     protected abstract double cost(Search s, int x, int z, double give, long until);
     /** Whether this climate suits the city. */
     protected abstract boolean mild(Holder<Biome> biome, float warmth);
@@ -129,19 +129,21 @@ public abstract class Town {
     public static boolean rising(ServerLevel l, BlockPos p) { var t = at(l, p); return t != null && !t.ready(l); }
     static boolean stands(ServerLevel l, String city) { var t = of(city); return t == null ? Capital.ready(l.getServer().overworld()) : t.ready(l); }
     public static String called(String city) { var t = of(city); return t == null ? "Veyr" : t.name; }
-    /** Where someone of this trade takes travellers now: a wagon from Veyr to Ordel, a barge on to Thessa, and back. Null if nowhere. */
-    public static String trip(ServerLevel l, String city, String role) {
-        String to = switch (city + " " + role) {
-            case "veyr wagoner" -> stands(l, "ordel") ? "ordel" : "thessa";
-            case "ordel wagoner" -> "veyr";
-            case "ordel harbourmaster" -> "thessa";
-            case "thessa harbourmaster" -> stands(l, "ordel") ? "ordel" : "veyr";
-            default -> "";
+    /** Where someone of this trade takes travellers now: wagons from Veyr to Ordel and to Keldran, a barge on to Thessa, wagons from all of them but Veyr to Harth, and back. Empty if nowhere. */
+    public static List<String> trips(ServerLevel l, String city, String role) {
+        var all = switch (city + " " + role) {
+            case "veyr wagoner" -> List.of(stands(l, "ordel") ? "ordel" : "thessa", "keldran");
+            case "ordel wagoner", "keldran wagoner" -> List.of("veyr", "harth");
+            case "thessa broker" -> List.of("harth");
+            case "harth wagoner" -> List.of("ordel", "thessa", "keldran");
+            case "ordel harbourmaster" -> List.of("thessa");
+            case "thessa harbourmaster" -> List.of(stands(l, "ordel") ? "ordel" : "veyr");
+            default -> List.<String>of();
         };
-        return !to.isEmpty() && stands(l, city) && stands(l, to) ? to : null;
+        return stands(l, city) ? all.stream().filter(to -> stands(l, to)).toList() : List.of();
     }
-    /** Towards Veyr nobody pays: no one is stranded without a coin. */
-    public static boolean homeward(String city, String to) { return to.equals("veyr") || city.equals("thessa"); }
+    /** Towards Veyr nobody pays: no one is stranded without a coin. From Harth nobody ever does. */
+    public static boolean homeward(String city, String to) { return to.equals("veyr") || city.equals("harth") || city.equals("thessa") && !to.equals("harth"); }
     public static boolean travel(ServerPlayer p, String from, String to) { var t = of(to); return t == null ? Capital.arrive(p) : t.arrive(p, t.landing(from)); }
     /** The place where travellers from that city get off. */
     protected abstract String landing(String from);
@@ -205,7 +207,7 @@ public abstract class Town {
     }
     /** How to get here, in a few words. */
     private String road(ServerLevel l) {
-        for (String[] w : new String[][] {{"veyr", "wagoner", "The **wagoner** at Veyr's stables, by the south gate, takes you there."}, {"ordel", "harbourmaster", "The **ferry master** on Ordel's quay takes you there."}}) if (id.equals(trip(l, w[0], w[1]))) return " " + w[2];
+        for (String[] w : new String[][] {{"veyr", "wagoner", "The **wagoner** at Veyr's stables, by the south gate, takes you there."}, {"ordel", "harbourmaster", "The **ferry master** on Ordel's quay takes you there."}, {"ordel", "wagoner", "The **wagoner** in Ordel takes you there."}, {"thessa", "broker", "The **broker** in Thessa's Foreign Row finds you a cart there."}}) if (trips(l, w[0], w[1]).contains(id)) return " " + w[2];
         return " It can be walked to.";
     }
     String status(ServerLevel l) {
@@ -390,7 +392,9 @@ public abstract class Town {
         final ServerLevel l; private final int ox, oz; public final int sea;
         private final Map<Long, Double> land = new HashMap<>(); private final Map<Long, byte[]> regions = new HashMap<>();
         private final Path folder; private final net.minecraft.world.level.biome.BiomeResolver climate;
-        private int ring = 0, next = 0, wait; private double best = Double.MAX_VALUE; private int bx, bz, bt; public int turned; private List<int[]> order; private boolean found;
+        private int ring = 0, next = 0, wait; private double best = Double.MAX_VALUE; private int bx, bz, bt; public int turned;
+        /** Where the streets lie. Set before every {@link Town#cost}, from the sea; a city in the hills sets another height there, like {@link #turned}. */
+        public int floor; private int bf; private List<int[]> order; private boolean found;
         private final long began = System.nanoTime(); private long spent;
         Search(ServerLevel l) {
             this.l = l; sea = l.getSeaLevel() - 1;
@@ -413,7 +417,7 @@ public abstract class Town {
                     var q = order.get(next); double cost = weigh(q[0], q[1], until);
                     if (Double.isNaN(cost)) return false;   // go on with the same place next tick
                     next++;
-                    if (cost < best) { best = cost; bx = q[0]; bz = q[1]; bt = turned; }
+                    if (cost < best) { best = cost; bx = q[0]; bz = q[1]; bt = turned; bf = floor; }
                 }
                 return false;
             } finally { spent += System.nanoTime() - t; }
@@ -429,7 +433,7 @@ public abstract class Town {
             if (give <= 0) return Double.MAX_VALUE;
             int r = -Plan.MIN + SKIRT + 16;
             for (int a = -r; a <= r; a += 32) for (int b = -r; b <= r; b += 32) if (seen(ox + x + a >> 4, oz + z + b >> 4)) return Double.MAX_VALUE;
-            turned = 0;
+            turned = 0; floor = sea - water();
             double all = cost(this, x, z, give, until);
             if (Double.isNaN(all) || all >= give) return Double.isNaN(all) ? all : Double.MAX_VALUE;
             for (int a = -r; a <= r; a += 16) for (int b = -r; b <= r; b += 16) if (seen(ox + x + a >> 4, oz + z + b >> 4)) return Double.MAX_VALUE;
@@ -468,7 +472,7 @@ public abstract class Town {
         void settle(State s) {
             var log = LogUtils.getLogger();
             if (found) {
-                s.x = ox + bx >> 4 << 4; s.z = oz + bz >> 4 << 4; s.floor = sea - water(); s.turn = bt;
+                s.x = ox + bx >> 4 << 4; s.z = oz + bz >> 4 << 4; s.floor = bf; s.turn = bt;
                 // Look at the land as it is on disk now, not as it was when the search began.
                 l.getChunkSource().chunkMap.synchronize(true).join(); regions.clear();
                 s.river = river(s);

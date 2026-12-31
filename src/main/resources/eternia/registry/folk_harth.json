@@ -1,0 +1,1011 @@
+{
+ "_doc": "What Harth says, sells and asks for, laid over folk.json: roles with the same id replace only the parts named here, for Harthen. docs/PEOPLE.md explains the parts, docs/HARTH.md the city.",
+ "family": [
+  "Alder",
+  "Ashdown",
+  "Barkley",
+  "Bramble",
+  "Brook",
+  "Carter",
+  "Coppice",
+  "Crossley",
+  "Fernley",
+  "Fielding",
+  "Forester",
+  "Greenway",
+  "Hazel",
+  "Hedger",
+  "Holt",
+  "Hornbeam",
+  "Lindenwood",
+  "Mosswell",
+  "Oakes",
+  "Pathfinder",
+  "Rowan",
+  "Saddler",
+  "Spokes",
+  "Thicket",
+  "Underwood",
+  "Waymark",
+  "Wheeler",
+  "Woodrow"
+ ],
+ "roles": {
+  "resident": {
+   "title": "Harthen",
+   "about": [
+    "I fix things, I carry things, and I vote on things. It's a full week.",
+    "My house was a shed and then a stable and then a house. You can still smell all three.",
+    "I moved here for one night. That was nineteen years ago. The stew was good."
+   ],
+   "tip": [
+    "**Homes are open to everyone.** Come in, sit down, but {-nothing in Harth can be broken or taken}.",
+    "Follow the **finger posts**. If two of them disagree, follow the older one."
+   ],
+   "work": [
+    "Which way are you going?",
+    "Keep a copy.",
+    "Mind the cart!"
+   ]
+  },
+  "child": {
+   "about": [
+    "I've got a tree! It's THIS big! It's called Gerald.",
+    "I can walk the whole palisade. On TOP. Don't tell.",
+    "My mum is a delegate. I had to vote on bedtime. I lost."
+   ],
+   "tip": [
+    "If you put your ear on the bridge you can hear a cart before you see it."
+   ],
+   "work": [
+    "Bags I be the horse!",
+    "No locked road! You HAVE to let me through!",
+    "Tag! You're a tree!"
+   ]
+  },
+  "guard": {
+   "title": "Waykeeper",
+   "about": [
+    "We walk the road, count the bridges and bring people home. Mostly the same people.",
+    "I'm not here to stop you. I'm here to find you."
+   ],
+   "tip": [
+    "**No fighting in Harth.** Nobody can hurt you here, and you can't hurt anyone either.",
+    "Lost? **Ask me for the way** and I'll light up the path."
+   ],
+   "work": [
+    "Road's clear.",
+    "Lantern's lit.",
+    "Bridge is good."
+   ]
+  },
+  "farmer": {
+   "about": [
+    "Beans, barley, and one very rude goat."
+   ],
+   "tip": [
+    "Wild plants glow for a moment when they're ripe. **Pick them right then** for a little extra."
+   ],
+   "work": [
+    "Grow, will you?",
+    "Not the beans, goat!"
+   ]
+  },
+  "gardener": {
+   "about": [
+    "I do the green bits between the houses. It's all green bits."
+   ],
+   "tip": [
+    "Look **under** big trees. That's where the good mushrooms hide. {-And the bad ones.}"
+   ],
+   "work": [
+    "There you are, weed.",
+    "Moss is just a slow carpet."
+   ]
+  },
+  "porter": {
+   "title": "Loader",
+   "about": [
+    "Up on the cart, down off the cart. I've travelled a great deal and never left the yard."
+   ],
+   "tip": [
+    "Carry less than you think you need. {-Everything in your bag can end up on the ground.}"
+   ],
+   "work": [
+    "Heavy side first!",
+    "Who packed this, a badger?",
+    "Two more and it's soup."
+   ]
+  },
+  "healer": {
+   "title": "Brookside Nurse",
+   "about": [
+    "Splinters, blisters and one man who sat on a hive."
+   ],
+   "tip": [
+    "I close any wound and clear any poison. {+Free for Guild rank F and E.}"
+   ],
+   "work": [
+    "This won't hurt. ME, I mean."
+   ]
+  },
+  "smith": {
+   "title": "Tyre Smith",
+   "about": [
+    "I put the iron on the wood. One's hot, one burns. You learn to be quick."
+   ],
+   "tip": [
+    "Use the **forge**, then the **anvil**, the **quench basin**, the **finishing wheel** and the **assembly table**."
+   ],
+   "work": [
+    "Hot! Hot! HOT!",
+    "Hiss. Best sound there is."
+   ]
+  },
+  "baker": {
+   "about": [
+    "Oat rolls, honey bread, mushroom pie. In that order, all before dawn."
+   ],
+   "tip": [
+    "**Travel cake** keeps for a month. Nobody's ever proved it. {+It's always gone.}"
+   ],
+   "work": [
+    "Honey bread!",
+    "Pie! Still angry! Mind your tongue!"
+   ],
+   "trades": [
+    "16 minecraft:wheat > 1 silver x10",
+    "1 silver > 7 minecraft:bread x8",
+    "2 silver > 3 minecraft:pumpkin_pie x4",
+    "1 silver > 12 minecraft:cookie x6",
+    "1 silver > 2 eternia:bread_crate x4"
+   ]
+  },
+  "greengrocer": {
+   "about": [
+    "If it grew, I sell it. If it's still growing, wait a bit."
+   ],
+   "tip": [
+    "Red mushrooms with white dots: {-look, don't lick}."
+   ],
+   "work": [
+    "Apples! Beets! A turnip with a FACE!"
+   ]
+  },
+  "tailor": {
+   "title": "Coat Maker",
+   "about": [
+    "Two coats. One for the rain and one for the hearing. Every Harthen has two coats."
+   ],
+   "tip": [
+    "Bring me wool, I pay for it."
+   ],
+   "work": [
+    "Hold still, that's your good side.",
+    "A pocket for the pocket..."
+   ],
+   "trades": [
+    "12 minecraft:white_wool > 1 silver x4",
+    "8 minecraft:leather > 1 silver x4",
+    "1 silver > 8 minecraft:green_wool x4",
+    "1 silver > 8 minecraft:orange_wool x4",
+    "1 silver > 3 eternia:fern_awning x4",
+    "1 silver > 2 eternia:harth_banner x4",
+    "1 silver > 3 eternia:route_ribbons x4",
+    "1 silver > 2 eternia:blanket_stack x4"
+   ]
+  },
+  "bookseller": {
+   "title": "Bookbinder",
+   "about": [
+    "Contracts, mostly. I put flowers on the cover. It helps."
+   ],
+   "tip": [
+    "Ink, paper and patience: that's all **enchanting** is."
+   ],
+   "work": [
+    "Glue. Wait. Glue."
+   ]
+  },
+  "lampmaker": {
+   "title": "Way Lantern Maker",
+   "about": [
+    "One lamp every forty steps. That's how far you can go before you start to sing to yourself."
+   ],
+   "tip": [
+    "{-Never carry only one light.}"
+   ],
+   "work": [
+    "Lit. Lit. Lovely.",
+    "There's a moth. There's always a moth."
+   ],
+   "trades": [
+    "1 silver > 3 eternia:way_lantern x8",
+    "1 silver > 3 eternia:hanging_way_lantern x8",
+    "1 silver > 3 eternia:wall_way_lantern x8",
+    "1 silver > 2 eternia:candle_rack x4",
+    "1 silver > 8 minecraft:lantern x6",
+    "1 silver > 8 minecraft:candle x6"
+   ]
+  },
+  "official": {
+   "title": "Ward Delegate",
+   "about": [
+    "Two of us from every ward. One for the money and one for the shouting. We take turns."
+   ],
+   "tip": [
+    "Anyone may read what the city spends. **It's in the Registry.**"
+   ],
+   "work": [
+    "Seconded!",
+    "I object. I forget to what."
+   ]
+  },
+  "archivist": {
+   "title": "Registry Clerk",
+   "about": [
+    "Paper, dust, tea."
+   ],
+   "tip": [
+    "Open the **Codex** when you don't know something."
+   ],
+   "work": [
+    "Filed."
+   ]
+  },
+  "captain": {
+   "title": "Chief of the Waykeepers",
+   "about": [
+    "Boots, blankets, bridges."
+   ],
+   "tip": [
+    "Follow the **markers**."
+   ],
+   "work": [
+    "All home?"
+   ]
+  },
+  "registrar": {
+   "title": "Guild Registrar",
+   "about": [
+    "One Guild, five cities, no days off."
+   ],
+   "tip": [
+    "Take a quest from the **board**."
+   ],
+   "work": [
+    "Next!"
+   ]
+  },
+  "innkeeper": {
+   "title": "Host",
+   "about": [
+    "Three lanterns, twelve beds."
+   ],
+   "tip": [
+    "A **night's rest** gives back all your Mana and Stamina."
+   ],
+   "work": [
+    "Supper!"
+   ]
+  },
+  "banker": {
+   "title": "Teller",
+   "about": [
+    "Two books, one answer."
+   ],
+   "tip": [
+    "**Banked coins stay yours when you die.**"
+   ],
+   "work": [
+    "And ten."
+   ]
+  },
+  "storyteller": {
+   "title": "Road Singer",
+   "about": [
+    "I walk in, I sing, I walk out. If they throw bread, I stay."
+   ],
+   "tip": [
+    "Ask me for **a story**. All of them are true. Some of them haven't happened yet."
+   ],
+   "work": [
+    "Ohhh, the wheel came off at NOON...",
+    "This next one's about a mule."
+   ]
+  },
+  "cook": {
+   "title": "Tavern Cook",
+   "about": [
+    "Root soup. If you find a root you don't know, that's a guest."
+   ],
+   "tip": [
+    "A **hot meal** heals you for a while."
+   ],
+   "work": [
+    "Who wants the crispy bit?"
+   ]
+  },
+  "teacher": {
+   "about": [
+    "Letters in the morning, numbers at noon, and after that they climb out of the window."
+   ],
+   "tip": [
+    "Every **skill** you use gets better by itself."
+   ],
+   "work": [
+    "That's a very nice horse. Now write the WORD horse.",
+    "Down from there!"
+   ]
+  },
+  "weigher": {
+   "title": "Weigh Clerk",
+   "about": [
+    "Say the weight out loud, write it twice, and never look at the man's face."
+   ],
+   "tip": [
+    "The scale's open to everybody. **It's free.** It's also merciless."
+   ],
+   "work": [
+    "Eleven stone. And a cat.",
+    "Off the scale, please, sir. You're not freight."
+   ]
+  },
+  "merchant": {
+   "title": "Carrier",
+   "about": [
+    "I don't make anything. I don't grow anything. I just know where it's WANTED."
+   ],
+   "tip": [
+    "A half-empty cart is the most expensive thing in Harth."
+   ],
+   "work": [
+    "Going west! Room for two crates and a joke!"
+   ]
+  },
+  "wheelwright": {
+   "title": "Cartwright",
+   "about": [
+    "Hub, spoke, rim. Do it wrong and you'll hear about it for miles."
+   ],
+   "tip": [
+    "Look at the **left** wheel first. It's always the left one."
+   ],
+   "work": [
+    "Give it a spin!"
+   ],
+   "trades": [
+    "24 minecraft:oak_log > 1 silver x4",
+    "1 silver > 2 eternia:cart_wheel x6",
+    "1 silver > 2 eternia:wheel_stack x4",
+    "2 silver > 1 eternia:wheel_bench x3",
+    "1 silver > 2 eternia:timber_stack x4"
+   ]
+  },
+  "wagoner": {
+   "tip": [
+    "**Rides from Harth cost nothing.** Ordel, Thessa, Keldran, wherever the horses feel like going."
+   ],
+   "about": [
+    "Three roads and I've been stuck on every one."
+   ],
+   "work": [
+    "Easy, girl.",
+    "Mind your hat!"
+   ]
+  },
+  "mason": {
+   "title": "Road Mender",
+   "about": [
+    "You walk on my work all day and never once say hello to it."
+   ],
+   "tip": [
+    "I sell **setts, field stone and shingles**, the same this city is built of."
+   ],
+   "work": [
+    "Bump. Found it.",
+    "One more stone. One more. One."
+   ],
+   "trades": [
+    "1 silver > 16 eternia:road_setts x12",
+    "1 silver > 16 eternia:gathered_stone x12",
+    "1 silver > 16 eternia:mossy_gathered_stone x8",
+    "1 silver > 12 eternia:gathered_stone_steps x8",
+    "1 silver > 16 eternia:rust_shingles x8",
+    "1 silver > 12 eternia:rust_shingle_slope x8",
+    "1 silver > 16 eternia:moss_shingles x8",
+    "1 silver > 12 eternia:moss_shingle_slope x8",
+    "1 silver > 2 eternia:finger_post x4",
+    "1 silver > 2 eternia:distance_stone x4"
+   ]
+  }
+ },
+ "new_roles": {
+  "forester": {
+   "title": "Forester",
+   "about": [
+    "I know which mushroom is lunch. I know which mushroom is a funeral."
+   ],
+   "tip": [
+    "Cut one, **plant two**."
+   ],
+   "work": [
+    "Knock knock. Anybody nesting?",
+    "Smell that? Rain by four."
+   ],
+   "trades": [
+    "16 minecraft:brown_mushroom > 1 silver x4",
+    "1 silver > 4 minecraft:oak_sapling x6",
+    "1 silver > 4 minecraft:birch_sapling x6",
+    "1 silver > 4 minecraft:spruce_sapling x6",
+    "1 silver > 4 minecraft:dark_oak_sapling x4",
+    "1 silver > 2 eternia:seedling_tray x4",
+    "1 silver > 2 eternia:mushroom_crate x4",
+    "1 silver > 4 eternia:leaf_marker x4"
+   ]
+  },
+  "courier": {
+   "title": "Courier",
+   "about": [
+    "It'll be there Thursday. I don't say which."
+   ],
+   "tip": [
+    "**Many people here want something carried.** Ask around, it pays."
+   ],
+   "work": [
+    "Out of the way, it's perishable!"
+   ],
+   "trades": [
+    "2 silver > 1 minecraft:compass x3",
+    "1 silver > 2 minecraft:map x4",
+    "1 silver > 2 eternia:satchel_hooks x4",
+    "1 silver > 2 eternia:letter_rack x4",
+    "1 silver > 2 eternia:parcel_stack x4",
+    "2 silver > 1 eternia:dispatch_board x3"
+   ]
+  },
+  "beekeeper": {
+   "title": "Beekeeper",
+   "about": [
+    "They work, I take the credit."
+   ],
+   "tip": [
+    "**Smoke first**, then honey."
+   ],
+   "work": [
+    "Bzz. That's 'hello'. I think."
+   ],
+   "trades": [
+    "1 silver > 3 minecraft:honey_bottle x6",
+    "1 silver > 4 minecraft:honeycomb x6",
+    "1 silver > 8 minecraft:candle x6",
+    "2 silver > 1 minecraft:beehive x2",
+    "1 silver > 2 eternia:bee_skep x4"
+   ]
+  },
+  "saddler": {
+   "title": "Saddler",
+   "about": [
+    "The horse tries it on first. The rider can get used to it."
+   ],
+   "tip": [
+    "A **saddle** makes a horse listen. It doesn't make it agree."
+   ],
+   "work": [
+    "Smells like money and cow.",
+    "One more stitch."
+   ],
+   "trades": [
+    "8 minecraft:leather > 1 silver x6",
+    "5 silver > 1 minecraft:saddle x2",
+    "2 silver > 3 minecraft:lead x4",
+    "4 silver > 1 minecraft:leather_horse_armor x2",
+    "1 silver > 2 eternia:harness_rack x4",
+    "1 silver > 2 eternia:saddle_stand x4"
+   ]
+  },
+  "joiner": {
+   "title": "Joiner",
+   "about": [
+    "No nails. If you see a nail, that's a visitor."
+   ],
+   "tip": [
+    "I sell **boards, daub and carved ash**, the same these houses are made of."
+   ],
+   "work": [
+    "Measure twice, swear once.",
+    "Fits like a cat in a box."
+   ],
+   "trades": [
+    "24 minecraft:birch_log > 1 silver x4",
+    "1 silver > 16 eternia:honey_boards x8",
+    "1 silver > 16 eternia:umber_boards x8",
+    "1 silver > 16 eternia:weathered_boards x8",
+    "1 silver > 8 eternia:carved_ash x8",
+    "1 silver > 16 eternia:cream_daub x8",
+    "1 silver > 12 eternia:ash_framed_daub x8",
+    "1 silver > 4 eternia:fern_leaf_shutters x6",
+    "1 silver > 4 eternia:rust_leaf_shutters x6"
+   ]
+  },
+  "sawyer": {
+   "title": "Sawyer",
+   "about": [
+    "I've got nine and a half fingers. Everyone asks. Nobody buys anything."
+   ],
+   "tip": [
+    "Look for the **green stamp** on the end of a log. {-No stamp, no board.}"
+   ],
+   "work": [
+    "Timber! Sorry. Habit.",
+    "Mind the teeth."
+   ],
+   "trades": [
+    "32 minecraft:spruce_log > 1 silver x4",
+    "1 silver > 24 minecraft:oak_planks x8",
+    "1 silver > 24 minecraft:birch_planks x8",
+    "1 silver > 24 minecraft:spruce_planks x8",
+    "1 silver > 3 eternia:sawn_boards x4",
+    "1 silver > 8 eternia:palisade x6",
+    "1 silver > 8 eternia:wattle_fence x6",
+    "1 silver > 12 eternia:boardwalk x6"
+   ]
+  },
+  "charburner": {
+   "title": "Charcoal Burner",
+   "about": [
+    "You light a fire and then you stop it burning. For a week. It's very annoying for the fire."
+   ],
+   "tip": [
+    "**Charcoal** is as good as coal, and nobody has to go down a hole for it."
+   ],
+   "work": [
+    "Don't open it. DON'T. ...You opened it.",
+    "I'm not dirty. I'm seasoned."
+   ],
+   "trades": [
+    "24 minecraft:oak_log > 1 silver x4",
+    "1 silver > 12 minecraft:charcoal x8",
+    "1 silver > 2 minecraft:campfire x4",
+    "1 silver > 24 minecraft:torch x6"
+   ]
+  },
+  "preserver": {
+   "title": "Preserver",
+   "about": [
+    "Summer, in a jar. I've got nine hundred summers in here."
+   ],
+   "tip": [
+    "Good food is the cheapest armour. **Never leave a city hungry.**"
+   ],
+   "work": [
+    "Lid! LID!",
+    "This one's plum. Or beet. It's a surprise."
+   ],
+   "trades": [
+    "16 minecraft:sweet_berries > 1 silver x4",
+    "16 minecraft:apple > 2 silver x4",
+    "1 silver > 2 minecraft:honey_bottle x4",
+    "1 silver > 4 minecraft:baked_potato x6",
+    "1 silver > 2 eternia:preserve_shelf x4",
+    "1 silver > 2 eternia:apple_crate x4"
+   ]
+  }
+ },
+ "news": {
+  "harth": [
+   "The council voted on the **Road Compact** again. Seven to seven. Mira's framing that one, too.",
+   "The **wagoner** drives to Ordel, Thessa and Keldran. {+It's free.} There's a hen. Don't sit on the hen.",
+   "A blue cart is missing a wheel. Silas blames Bren, Bren blames Silas, and the cart just stands there.",
+   "**Nila** has two hundred baby oaks at Mossgate. You can visit. Walk like a cat.",
+   "The **sawmill** will sell you boards if they've got the green stamp. If they haven't, he'll sell you a long look.",
+   "There's a **reading hour** in the round hall. They read the new rules out loud. I go for the biscuits.",
+   "Raddock gave a stranger his own coat. He's been complaining about it for a month. He looks so happy.",
+   "The three **arbiters** sit at the Bound Stones. The door's open. It hasn't got a door.",
+   "Somebody put a hat on the distance stone. We voted. It stays.",
+   "Cenn raced the wagon to Keldran. The wagon won. The wagon says so, anyway."
+  ],
+  "always": [
+   "The **Guild board** hangs in the Guild, on Lantern Row. Same rank and same raven as in Veyr.",
+   "Put your coins in the **bank** before you leave. {-What you carry can be lost when you die.}",
+   "If you die out there, press **O**. The Guild's dogs fetch your things.",
+   "A bed and a hot meal at **the Three Lanterns** and you wake up like new.",
+   "If you see a chest where no chest should be, {-kick it first}. Some of them bite.",
+   "{-Past the last marker} the wood isn't ours any more. Take a light. Take two."
+  ],
+  "summer": [
+   "**Summer.** Dust on the road, honey on the bread, and everybody's working in their shirt."
+  ],
+  "winter": [
+   "**Winter.** The wheels freeze to the ground. {-Kick first, then pull.} Not the horse."
+  ],
+  "spring": [
+   "**Spring.** Leaf Return! The children are putting names on the trees again. Poor trees."
+  ],
+  "night": [
+   "There's a lantern every forty steps. {+If you can't see the next one, turn round.}",
+   "That sound in the wood is an owl. We've agreed that it's an owl."
+  ],
+  "veyr": [
+   "**Harth** is where three roads meet, in the forest. They've got no king, no lord and no front door on the town hall.",
+   "You sign for EVERYTHING in **Harth**. I bought a pear there. I've got a copy.",
+   "The wagoner in Harth **drives you for free**. The catch is a hen. You'll see."
+  ]
+ },
+ "bubbles": [
+  "Keep a copy.",
+  "No locked road.",
+  "Which way are you going?",
+  "A little shelter goes a long way."
+ ],
+ "exchanges": [
+  [
+   "Which way are you going?",
+   "Home.",
+   "That's not a way, that's a place."
+  ],
+  [
+   "I've got eight votes.",
+   "For what?",
+   "I don't know yet. But I've got EIGHT."
+  ],
+  [
+   "Is that your cart?",
+   "It's a third my cart.",
+   "Which third?",
+   "The third that's broken."
+  ],
+  [
+   "Did you keep a copy?",
+   "Of what?",
+   "...Oh dear."
+  ],
+  [
+   "Smells like rain.",
+   "That's the charcoal.",
+   "Smells like burnt rain."
+  ],
+  [
+   "My tree's taller than your tree.",
+   "Yours is standing on a hill.",
+   "So's he."
+  ],
+  [
+   "Nice wheel.",
+   "It's not mine.",
+   "Whose is it?",
+   "That's the question, isn't it."
+  ],
+  [
+   "Silas smiled at me.",
+   "What did he want?",
+   "I've been checking my pockets since."
+  ],
+  [
+   "Who's Gerald?",
+   "Which one?"
+  ]
+ ],
+ "stories": [
+  [
+   "The Three Who Stayed",
+   "After the Fall three people came down three roads, and all of them stopped here, because it was raining.",
+   "**Fen** had a cart. **Tamsin** could make a barrel. **Hollis** could write. There was one shed. It had half a roof.",
+   "They didn't like each other. So they wrote down who sleeps where, who cooks, and that {+anybody may leave}. Nobody did.",
+   "The shed's gone. We've still got the paper. That's Harth."
+  ],
+  [
+   "The Bridge of Nobody",
+   "In the year fourteen a rich yard offered to rebuild the bridge. All of it. They only wanted a small gate.",
+   "**Vessa Pine** kept the crossing. She said: 'Then it's a door.' And she sat down in the middle of it. For nineteen days.",
+   "People brought her soup. Then they brought planks, because they were there anyway. On the twentieth day there was a bridge.",
+   "{+Nobody owns it.} That's the name on the stone. Go and look."
+  ],
+  [
+   "Orrin's Stones",
+   "In the Long Winter **Orrin Fell** walked the north road every day. Nobody asked him to. He put a stone wherever somebody had got lost.",
+   "People laughed. It was a lot of stones.",
+   "Then the big snow came, and there was no road. Only the tops of the stones. {+Forty people came home along them.}",
+   "Orrin wasn't one of them. {-The last stone is his.} You touch it when you go past. Everybody does."
+  ],
+  [
+   "The Man Who Sold a Door",
+   "A man sold a house in Harth. He sold it to Ann, and he sold it to Bert, and he sold it to Ann's mother.",
+   "They all came to the Bound Stones with a paper. Three papers. All real, all signed, all on the same day.",
+   "Anwen read them. All of them. To the end. The house had no door. He'd forgotten to put a door in ANY of the papers.",
+   "'You've sold three people a house,' she said. 'And none of them may go in. {+Give it back.} And build a door.' He makes doors now. They're very good."
+  ]
+ ],
+ "favours": [
+  {
+   "id": "h_compact",
+   "roles": [
+    "mira"
+   ],
+   "to": "lena",
+   "coins": 40,
+   "ask": "Silas has sent me a plan for the roads. Eleven pages. Take it to **Lena Ashford** and see how far she gets before she shouts.",
+   "reply": "'Members may load first.' Page TWO. ...Tell Mira he was polite this time. And tell her {-no}."
+  },
+  {
+   "id": "h_compact_back",
+   "roles": [
+    "lena"
+   ],
+   "to": "bracken",
+   "coins": 40,
+   "ask": "Fine. A fee on the **crane**, not on the road. That's my offer. Bring it to **Silas Bracken** and watch his moustache.",
+   "reply": "On the crane? Hm. HM. That's... not stupid. Don't tell her. Tell her I'm {-furious}. No. Tell her I'm reading it."
+  },
+  {
+   "id": "h_missing_wheel",
+   "roles": [
+    "bracken"
+   ],
+   "to": "alder",
+   "coins": 35,
+   "ask": "One wheel short on the blue cart. Go and ask **Bren Aldertree** what he did with it. Nicely. I wasn't.",
+   "reply": "I've got the note! 'Arrived on three wheels.' HIS driver signed it! ...Here, show him. And tell him the new one's nearly done. I started it anyway."
+  },
+  {
+   "id": "h_new_wheel",
+   "roles": [
+    "alder"
+   ],
+   "item": "minecraft:oak_log",
+   "count": 16,
+   "coins": 45,
+   "ask": "New wheel, old problem: I'm out of oak. **16 oak logs**. Straight ones.",
+   "thanks": "Look at that grain. That'll roll to the sea and back. I might even fix MY cart."
+  },
+  {
+   "id": "h_two_copies",
+   "roles": [
+    "anwen"
+   ],
+   "to": "emere",
+   "coins": 40,
+   "ask": "Two copies of one agreement. One says six silver, one says nine. Both look honest. Ask **Elsi Mere** for the third.",
+   "reply": "Six. It says six, dear, and there's soup on it. Somebody turned the other one **upside down**. It isn't fraud. It's stupidity. Tell Anwen it's cheaper."
+  },
+  {
+   "id": "h_bridge_oak",
+   "roles": [
+    "merric"
+   ],
+   "to": "rook",
+   "coins": 30,
+   "ask": "The bridge book says 'some planks'. SOME. Go and ask **Rook Vell** for a number.",
+   "reply": "Forty-two. From the north grove, cut last winter, stamped. I can tell him their {-names} if he likes."
+  },
+  {
+   "id": "h_green_mark",
+   "roles": [
+    "rook"
+   ],
+   "item": "minecraft:oak_sapling",
+   "count": 12,
+   "coins": 45,
+   "ask": "A load came through without a mark. For every one they cut, one goes in. **12 oak saplings**, and I'll stop glaring.",
+   "thanks": "Hm. Good roots. ...That was me smiling. You missed it."
+  },
+  {
+   "id": "h_blankets",
+   "roles": [
+    "brinak"
+   ],
+   "item": "minecraft:white_wool",
+   "count": 12,
+   "coins": 50,
+   "ask": "A convoy's coming, it's raining and I'm out of blankets. **12 white wool**. Any colour. White's just the one you find.",
+   "thanks": "Twelve people, dry and snoring. {+That's the best sound in the world.} That and 'seconds, please'."
+  },
+  {
+   "id": "h_raddocks_pillows",
+   "roles": [
+    "brinak"
+   ],
+   "to": "raddock",
+   "coins": 25,
+   "ask": "Raddock says I owe him pillows. Tell **Raddock Fin** I'll trade him: one pillow for every guest he's sent me 'because he's full'.",
+   "reply": "That's... I'd owe HER pillows. ...Who told her? Tell her we're even. Tell her I was full. I was VERY full."
+  },
+  {
+   "id": "h_wayhouse_map",
+   "roles": [
+    "rennet"
+   ],
+   "to": "cenn",
+   "coins": 35,
+   "ask": "The rain moved the ford. My map says one thing and the river says another. Have **Cenn Fox** draw it in, that one's been there.",
+   "reply": "Here, here, and NOT here. I found that one with Left. Trouble stayed dry. Tell Rennet the shelter at the oak is out of matches again."
+  },
+  {
+   "id": "h_matches",
+   "roles": [
+    "rennet"
+   ],
+   "item": "minecraft:torch",
+   "count": 16,
+   "coins": 30,
+   "ask": "Somebody took the lights from three shelters. **16 torches**, and nobody sits in the dark tonight.",
+   "thanks": "One on every hook. You won't hear a thank you from whoever needs them. So: thank you."
+  },
+  {
+   "id": "h_old_licence",
+   "roles": [
+    "emere"
+   ],
+   "to": "jessa",
+   "coins": 90,
+   "ask": "A man says this old licence from Veyr gives him the whole north road. Somebody should ask **Jessa Whitlock**. She's in Veyr. She'll laugh first.",
+   "reply": "HA! ...Sorry. It's from **48**. It gave him the road for one winter, and he had to {-shovel} it. Tell Elsi: he owes us twenty-three years of shovelling."
+  },
+  {
+   "id": "h_thessa_scales",
+   "roles": [
+    "corl"
+   ],
+   "to": "tessa",
+   "coins": 70,
+   "ask": "Thessa's bench wants to see our receipt form. Take it to **Tessa Halewick**. Don't fold it. Don't smudge it. Don't breathe on it.",
+   "reply": "Goods, number, price, two names. That's all? No small line? ...I want to live in this piece of paper. Tell them **yes**."
+  },
+  {
+   "id": "h_readers_bench",
+   "roles": [
+    "quillt"
+   ],
+   "to": "yara",
+   "coins": 30,
+   "ask": "I explained it for an hour and he still didn't understand. Could you ask **Yara Flood** how she does it?",
+   "reply": "Tell Tavi: say the **last page first**. People want to know how it ends. Then they'll listen to how it got there. And no voices."
+  },
+  {
+   "id": "h_ink",
+   "roles": [
+    "quillt",
+    "bookseller"
+   ],
+   "item": "minecraft:ink_sac",
+   "count": 4,
+   "coins": 25,
+   "ask": "I'm out of ink. It's all on my sleeve. **4 ink sacs**? I'd write you a thank-you note, but.",
+   "thanks": "Dear friend. Thank you. Yours, a much happier sleeve."
+  },
+  {
+   "id": "h_book_cart",
+   "roles": [
+    "vellin"
+   ],
+   "item": "minecraft:book",
+   "count": 6,
+   "coins": 40,
+   "ask": "For the reading cart! I need **6 books**. They can be boring. I'll do the exciting voice.",
+   "thanks": "Six! That's a library! That's nearly a library! I'm going to ring the BELL!"
+  },
+  {
+   "id": "h_seed_labels",
+   "roles": [
+    "nila"
+   ],
+   "item": "minecraft:paper",
+   "count": 8,
+   "coins": 20,
+   "ask": "The rain washed my labels off. I've got two hundred trees and no idea who's who. **8 paper**.",
+   "thanks": "You're Oak. You're Birch. And you... you're Gerald. Hello again, Gerald."
+  },
+  {
+   "id": "h_lime_trees",
+   "roles": [
+    "joren"
+   ],
+   "to": "rook",
+   "coins": 30,
+   "ask": "Somebody painted a cross on the lime trees by the hives. Ask **Rook Vell** if they're being cut. {-Please say no.}",
+   "reply": "Cut? That cross means **don't**. It's a KEEP cross. ...I should perhaps have used a different sign. Tell the bees I'm sorry."
+  },
+  {
+   "id": "h_honey_jars",
+   "roles": [
+    "joren",
+    "beekeeper"
+   ],
+   "item": "minecraft:glass_bottle",
+   "count": 12,
+   "coins": 30,
+   "ask": "The girls have been busy and I've run out of glass. **12 glass bottles**.",
+   "thanks": "Listen to them pour. That's June. That one's July."
+  },
+  {
+   "id": "h_apples",
+   "roles": [
+    "preed",
+    "preserver"
+   ],
+   "item": "minecraft:apple",
+   "count": 16,
+   "coins": 45,
+   "ask": "The jars are ready and the tree isn't. **16 apples** from anywhere. I'll pretend they're mine.",
+   "thanks": "Not bad. Not MINE. But not bad."
+  },
+  {
+   "id": "h_housing",
+   "roles": [
+    "mara"
+   ],
+   "to": "mira",
+   "coins": 35,
+   "ask": "I've written down who sleeps where, and how many to a bed. Give it to **Mira Fenbrook**. She's to read it before she eats.",
+   "reply": "Nine in one room? In FLINT LANE? ...Right. It goes on the list for tonight. **At the top.** Tell Mara I didn't eat."
+  },
+  {
+   "id": "h_soap",
+   "roles": [
+    "mara"
+   ],
+   "item": "minecraft:slime_ball",
+   "count": 8,
+   "coins": 35,
+   "ask": "No fat, no soap. No soap, no mercy. **8 slimeballs**. They work. Don't ask.",
+   "thanks": "Green soap! Smells like a frog's wedding. Cleans like nothing else."
+  },
+  {
+   "id": "h_egg",
+   "roles": [
+    "hob"
+   ],
+   "item": "minecraft:hay_block",
+   "count": 2,
+   "coins": 25,
+   "ask": "Margaret's laid nothing for a week and she blames the hay. **2 hay bales**. Fresh. She'll know.",
+   "thanks": "She's sitting! She's sitting! Shh! ...It's an egg! It's an EGG!"
+  },
+  {
+   "id": "h_hot_iron",
+   "roles": [
+    "smith",
+    "wheelwright"
+   ],
+   "item": "minecraft:iron_ingot",
+   "count": 8,
+   "coins": 50,
+   "ask": "Tyres. Six of them. By tonight. **8 iron ingots** and I'll be nearly on time.",
+   "thanks": "In the fire, on the wheel, into the water. TSSSSS. Beautiful."
+  },
+  {
+   "id": "h_splinters",
+   "roles": [
+    "ivy"
+   ],
+   "item": "minecraft:honey_bottle",
+   "count": 6,
+   "coins": 45,
+   "ask": "I need something for blisters. **6 honey bottles**. If I ask Joren myself we'll talk about bees until dark.",
+   "thanks": "Sticky, sweet and it works. Like my husband."
+  },
+  {
+   "id": "h_gerald",
+   "roles": [
+    "child"
+   ],
+   "item": "minecraft:water_bucket",
+   "count": 1,
+   "coins": 12,
+   "ask": "My tree is thirsty and I'm not allowed near the brook. Can you bring **1 water bucket**? His name's Gerald.",
+   "thanks": "Drink, Gerald! ...He says thank you. He says it slowly."
+  },
+  {
+   "id": "h_mushrooms",
+   "roles": [
+    "resident",
+    "cook"
+   ],
+   "item": "minecraft:brown_mushroom",
+   "count": 8,
+   "coins": 20,
+   "ask": "Pie tonight, and no mushrooms. **8 brown mushrooms**. BROWN ones. We had a bad Tuesday.",
+   "thanks": "Brown, brown, brown... good. Everyone lives."
+  }
+ ]
+}
