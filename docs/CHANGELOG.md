@@ -1,3 +1,11 @@
+# Pictures for 619 more skills — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **619 skills have their own picture** instead of a star or a letter: the skills of 70 Words, the evolved forms, the element powers, the wishes, the named legends and the last spells. No two look alike.
+- Words that had no icon show the picture of their first skill.
+- They are shaded sculptures: `tools/skill_icons/icons.txt` says what each one is made of, `python3 tools/generate_skill_icons.py` draws them. Only Mythic and Transcendent abilities that are still remixes have no art yet.
+
 # Five sovereign city lore bibles — 31 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
@@ -22,6 +30,14 @@ Author: Claude. Requested by GOD/Noxys.
 - Twelve Mythic and Transcendent abilities that were mixes of older skills have five skills of their own, with 72 icons: Fun Size, Event Horizon, Rise and Shine, Supernova, Rust in Peace, Sea of Acid, Fault Line, Tag You're It, Inevitable Hunt, Meteor Step, Unstoppable Force and Living Forge. 24 mixes are left.
 - They reach into other systems: gear repair and gear souls, smelting, mining, monster parts, spawning, the sun. Table: docs/LAST_LAWS.md.
 - Whoever had one of them keeps the ability, gets the new skills on their keys and is told once. Numbers provisional; not hand-played.
+
+# Faster checks on GitHub — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys: "i want things to be added to the mod faster".
+
+- The launch tests close the game when their tests are over, instead of waiting for a fixed time limit (`SMOKE_STOP`, set by `.github/smoke.sh`). A client that does not reach the end of its tour now fails; before, its last steps were sometimes cut off unnoticed.
+- The client's tour runs in two halves at the same time, `smoke (client-1)` and `smoke (client-2)`. **A new check in `.github/smoke.sh` goes with the half that has its step** (the second half begins at step 94, which is `case 89` in `SmokeClient`). `smoke.sh client` still runs the whole tour.
+- The launch tests start together with the build. A newer push to a branch cancels that branch's older run; runs on `main` are never cancelled.
 
 # Every ability icon on a dark plate — 30 Dec 2026
 

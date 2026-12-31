@@ -29,7 +29,7 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 final class Havens {
     private Havens() {}
     static final String LINE = "path_ward_mythic", HOLY = "path_ward_transcendent", LEGION = "path_fortify_mythic", BASTION = "path_fortify_transcendent", HAVEN = "path_shelter_mythic", MOUNTAIN = "path_shelter_transcendent";
-    private static final int BLUE = 0x7fb8ff, GOLD = 0xffe08a, RED = 0xff7a5a, STONE = 0xc9b79a, WARM = 0xffc27a, ROCK = 0xa79c8c;
+    private static final int BLUE = 0x7fb8ff, GOLD = 0xffe08a, RED = 0xff7a5a, STONE = 0xc9b79a, WARM = 0xffc27a, ROCK = 0xa79c8c, LINE_OF_STONE = 0xffb060;
 
     static void skills(Map<String, Uniques.Skill> out) {
         put(out, LINE, Theme.LIGHT, Havens::doNotDisturb, Havens::welcomeMat, Havens::password, Havens::membersOnly, Havens::threshold);
@@ -90,7 +90,7 @@ final class Havens {
         Rule.start(new Line(p, LINE + "_4", 6, ticks)); return say(p, "Friends only. Foes and their shots stay outside");
     }
     private static boolean threshold(ServerPlayer p, double power) {
-        int ticks = Uniques.ticks(12, power); fx(p, p.position(), SpellFx.DOME, BLUE, 9, ticks, 0); fx(p, p.position(), SpellFx.RING, BLUE, 11, 16, 0); shake(p, p.position(), 24, 1, 12); sound(p, p.position(), SoundEvents.BEACON_POWER_SELECT, 1.8f, .7f);
+        int ticks = Uniques.ticks(12, power); fx(p, p.position(), SpellFx.DOME, BLUE, 9, ticks, 0); fx(p, p.position(), SpellFx.FIELD, BLUE, 9, ticks, 0); fx(p, p.position(), SpellFx.RING, BLUE, 11, 16, 0); shake(p, p.position(), 24, 1, 12); sound(p, p.position(), SoundEvents.BEACON_POWER_SELECT, 1.8f, .7f);
         strike(p, p.position(), 11, 18 * power, Element.LIGHT, e -> away(e, p.position(), 1.6, .5));
         Rule.start(new Line(p, LINE + "_5", 9, ticks) { @Override void incoming(LivingIncomingDamageEvent e, LivingEntity who, LivingEntity from) { if (from != null && in(who) && !foe(by, who) && foe(by, from)) { if (in(from) || Uniques.boss(from)) e.setAmount(e.getAmount() / 2); else e.setCanceled(true); } } });
         return true;
@@ -181,7 +181,7 @@ final class Havens {
         strike(p, p.position(), 10, 14 * power, Element.NONE, e -> away(e, p.position(), 1, .3));
         Rule.start(new Rule(p, LEGION + "_5", 12, ticks) {
             private final Map<UUID, Long> told = new HashMap<>();
-            @Override void tick() { for (var e : friends()) Rule.lend(e, Attributes.KNOCKBACK_RESISTANCE, "legion", 1, AttributeModifier.Operation.ADD_VALUE, 8); }
+            @Override void tick() { if (beat(0, 20)) fx(by, at, SpellFx.FIELD, RED, r, 24, 0); for (var e : friends()) Rule.lend(e, Attributes.KNOCKBACK_RESISTANCE, "legion", 1, AttributeModifier.Operation.ADD_VALUE, 8); }
             @Override void incoming(LivingIncomingDamageEvent e, LivingEntity who, LivingEntity from) {
                 if (from == null || !in(who) || foe(by, who)) return;
                 e.setAmount(e.getAmount() * .65f);
@@ -241,7 +241,7 @@ final class Havens {
         }
     }
     private static boolean bastion(ServerPlayer p, double power) {
-        int ticks = Uniques.ticks(12, power); fx(p, p.position(), SpellFx.DOME, STONE, 13, ticks, 0); fx(p, p.position(), SpellFx.WARD, STONE, 13, ticks, 0); sound(p, p.position(), SoundEvents.IRON_DOOR_CLOSE, 2.4f, .4f); shake(p, p.position(), 30, 1, 16);
+        int ticks = Uniques.ticks(12, power); fx(p, p.position(), SpellFx.DOME, STONE, 13, ticks, 0); fx(p, p.position(), SpellFx.FIELD, LINE_OF_STONE, 13, ticks, 0); fx(p, p.position(), SpellFx.WARD, STONE, 13, ticks, 0); sound(p, p.position(), SoundEvents.IRON_DOOR_CLOSE, 2.4f, .4f); shake(p, p.position(), 30, 1, 16);
         Rule.start(new Wall(p, ticks, power)); Laws.tell(p.level(), p.position(), 18, "One wall for everyone here, foes too. When it falls, foes had better be gone"); return true;
     }
 
@@ -331,7 +331,7 @@ final class Havens {
         sound(p, p.position(), SoundEvents.GENERIC_DRINK.value(), 1.4f, .7f); return say(p, "Everyone brought something. It's soup now");
     }
     private static boolean mountain(ServerPlayer p, double power) {
-        int ticks = Uniques.ticks(14, power); fx(p, p.position(), SpellFx.DOME, ROCK, 14, ticks, 0); fx(p, p.position(), SpellFx.FRACTURE, ROCK, 14, ticks, 0); shake(p, p.position(), 40, 1.6, 24); sound(p, p.position(), SoundEvents.WARDEN_EMERGE, 1.6f, .6f);
+        int ticks = Uniques.ticks(14, power); fx(p, p.position(), SpellFx.DOME, ROCK, 14, ticks, 0); fx(p, p.position(), SpellFx.FIELD, LINE_OF_STONE, 14, ticks, 0); fx(p, p.position(), SpellFx.FRACTURE, ROCK, 14, ticks, 0); shake(p, p.position(), 40, 1.6, 24); sound(p, p.position(), SoundEvents.WARDEN_EMERGE, 1.6f, .6f);
         Rule.start(new Rule(p, MOUNTAIN + "_5", 14, ticks) {
             { lean(); }
             private void lean() { for (var e : everyone()) { Rule.part(e, Attributes.MOVEMENT_SPEED, "mountain", Uniques.boss(e) ? -.2 : -.4, 8); Rule.lend(e, Attributes.KNOCKBACK_RESISTANCE, "mountain", 1, AttributeModifier.Operation.ADD_VALUE, 8); } }

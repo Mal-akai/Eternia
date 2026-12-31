@@ -190,6 +190,7 @@ final class Springs {
         Rule.start(new Rule(p, PAD + "_5", 12, ticks) {
             private boolean back;
             { follows = true; }
+            @Override void tick() { if (beat(0, 20)) fx(by, at, SpellFx.FIELD, PINK, r, 24, 0); }
             @Override void soak(LivingDamageEvent.Pre e, LivingEntity who, LivingEntity from) {
                 if (back || !in(who) || foe(by, who)) return;
                 float half = e.getNewDamage() / 2; e.setNewDamage(half);
@@ -240,7 +241,7 @@ final class Springs {
         return true;
     }
     private static boolean weightless(ServerPlayer p, double power) {
-        int ticks = Uniques.ticks(9, power); fx(p, p.position(), SpellFx.DOME, SKY, 14, ticks, 0); fx(p, p.position(), SpellFx.VORTEX, SKY, 14, 60, 0); sound(p, p.position(), SoundEvents.BEACON_POWER_SELECT, 2, 1.8f);
+        int ticks = Uniques.ticks(9, power); fx(p, p.position(), SpellFx.DOME, SKY, 14, ticks, 0); fx(p, p.position(), SpellFx.FIELD, SKY, 14, ticks, 0); fx(p, p.position(), SpellFx.VORTEX, SKY, 14, 60, 0); sound(p, p.position(), SoundEvents.BEACON_POWER_SELECT, 2, 1.8f);
         Rule.start(new Rule(p, FLOAT + "_5", 14, ticks) {
             private final Set<UUID> up = new HashSet<>();
             { lift(); }
