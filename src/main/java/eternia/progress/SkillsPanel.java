@@ -209,7 +209,7 @@ final class SkillsPanel extends Screen {
     /** Where the Evolve button is drawn, or -1. */
     private int evolveY = -1;
     int listW() { return Math.min(170, width / 2 - 8); }
-    static final int ROW = 18;
+    static final int ROW = 21;
     int top() { return spells ? 22 : 43; }
     int tabX(int i) { return 8 + (width - 16) * i / TABS.length; }
 
@@ -248,12 +248,12 @@ final class SkillsPanel extends Screen {
             if (y + ROW <= top()) { y += ROW; continue; }
             boolean on = r.id().equals(selected), hover = mx >= 10 && mx < 10 + lw && my >= y && my < y + ROW && my < bottom;
             if (on || hover) g.fill(10, y, 10 + lw, y + ROW - 1, on ? 0xff3b2f17 : 0xff2b2119);
-            if (!r.id().startsWith("word:") && !AbilityIcons.draw(g, r.id(), 12, y + 1, 16)) g.text(font, "✦", 16, y + 5, GOLD, false);
+            if (!r.id().startsWith("word:")) AbilityIcons.drawOr(g, font, r.id(), "✦", r.id().startsWith("locked:") || r.id().startsWith("sealed:") ? MUTED : GOLD, 13, y + 2);
             int key = s.slots().indexOf(r.id());
             int fuelColor = r.id().startsWith("word:") ? GOLD : r.id().equals("evolve:") || r.id().equals("buffs:") ? GOLD : r.id().startsWith("locked:") || r.id().startsWith("sealed:") ? MUTED : eternia.mythic.Mythic.is(r.id()) ? 0xff000000 | eternia.mythic.Mythic.powerOf(r.id()).color() : switch (Abilities.ALL.get(r.id()).fuel()) { case STAMINA -> 0xffddae59; case MANA -> 0xff8aa6ff; case TAO -> 0xff4cbcb0; };
             g.fill(10, y + 2, 11, y + ROW - 3, fuelColor);
-            g.text(font, r.name(), 32, y + 5, on ? GOLD : r.id().startsWith("locked:") ? MUTED : CREAM, false);
-            if (points(r.id()) > 0) bar(g, 32, y + ROW - 4, lw - 28, points(r.id()));
+            g.text(font, r.name(), 35, y + 5, on ? GOLD : r.id().startsWith("locked:") ? MUTED : CREAM, false);
+            if (points(r.id()) > 0) bar(g, 35, y + ROW - 4, lw - 31, points(r.id()));
             if (key >= 0) { String k = TreeScreen.keyName(key); g.text(font, k, 10 + lw - 4 - font.width(k), y + 5, GOLD, false); }
             if (r.id().startsWith("word:")) { String k = "Word"; g.text(font, k, 10 + lw - 4 - font.width(k), y + 5, 0xff8a7a50, false); }
             y += ROW;
@@ -325,10 +325,10 @@ final class SkillsPanel extends Screen {
             g.outline(x, sy, w, 22, selected != null && Abilities.ALL.containsKey(selected) ? GOLD : LINE);
             String id = i < s.slots().size() ? s.slots().get(i) : "";
             var slotted = Abilities.ALL.get(id);
-            if (slotted != null) AbilityIcons.draw(g, id, x + 3, sy + 3, 16);
+            if (slotted != null) AbilityIcons.drawOr(g, font, id, "✦", GOLD, x + 3, sy + 3);
             String label = TreeScreen.keyName(i) + ": " + (slotted == null ? "empty" : slotted.name());
-            if (font.width(label) > w - 24) label = TreeScreen.keyName(i) + (slotted == null ? ": -" : "");
-            g.text(font, label, x + 22, sy + 7, slotted == null ? MUTED : CREAM, false);
+            if (font.width(label) > w - 26) label = TreeScreen.keyName(i) + (slotted == null ? ": -" : "");
+            g.text(font, label, x + 24, sy + 7, slotted == null ? MUTED : CREAM, false);
         }
         String keys = "Change keys: Options > Controls > Key Binds > Eternia";
         if (font.width(keys) + font.width("Loadout") + 80 < width) g.text(font, keys, width - 10 - font.width(keys), slotsY() - 11, MUTED, false);
