@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 R=Path(__file__).resolve().parents[1]
-OUT=R/'src/main/resources/assets/eternia/textures/gui/cataclysm_atlas.png'
+OUT=R/'tools/icon_glyphs/cataclysm_atlas.png'   # then tools/icon_plates.py
 K='#211b2b';W='#fff8da';LAVA='#ff7a24';HOT='#ffd45a';RED='#b8361f';ROCK='#6b5560';ROCKL='#957a80'
 EARTH='#9a6a3c';EARTHL='#d8a45a';GRASS='#6aa344';ICE='#bfefff';ICEM='#6fb4dc';ICED='#3d74ad';CLOUD='#d5dfea';CLOUDM='#8b9ab0'
 BOLT='#ffe264';WIND='#a9c3cf';WINDD='#5f7f92';STEEL='#d5f7fa';STEELM='#58b9c8';GOLD='#e8b04a';LEAF='#9be36b';LEAFD='#4b9440';WOOD='#8a5a35';PINK='#ff9ec4'

@@ -1,6 +1,5 @@
 package eternia.progress;
 
-import eternia.port.PortGui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 
@@ -14,7 +13,7 @@ final class CataclysmIcons {
             if (!id.startsWith(ROWS[row])) continue;
             int col = id.equals(ROWS[row]) ? 0 : id.length() == ROWS[row].length() + 2 ? id.charAt(id.length() - 1) - '0' : -1;
             if (col < 0 || col > 5) return false;
-            PortGui.blit(g, ATLAS, x, y, size, size, col * 16, row * 16, 16, 16, 96, 96);
+            AbilityIcons.plate(g, ATLAS, x, y, size, col, row, 6, 6);
             return true;
         }
         return false;

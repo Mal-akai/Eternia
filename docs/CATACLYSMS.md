@@ -22,6 +22,6 @@ Six Transcendent abilities that used to be remixes now have five skills of their
 - The called sword is gone after 60 seconds, when dropped, or in anyone else's hands.
 - An operator can switch volcanoes, quakes, seasons and called stars off: `/disaster powers false`.
 
-Code: `eternia.unique.Cataclysms` (skills), `eternia.world.Cataclysm` (what they may do to the world), `eternia.unique.Conjured` (the sword). Launch check: `CataclysmTest` ("abilities and the world OK"); `ABILITY_ONLY=1 ./gradlew runServer -Psmoke` runs it alone in under a minute. Icons: `tools/generate_cataclysm_icons.py`.
+Code: `eternia.unique.Cataclysms` (skills), `eternia.world.Cataclysm` (what they may do to the world), `eternia.unique.Conjured` (the sword). Launch check: `CataclysmTest` ("abilities and the world OK"); `ABILITY_ONLY=1 ./gradlew runServer -Psmoke` runs it alone in under a minute. Icons: `tools/generate_cataclysm_icons.py`, then `tools/icon_plates.py`.
 
 Try one: `/eternia_ability path_heat_transcendent 100`.
