@@ -121,7 +121,7 @@ public final class SettleScreen extends Screen {
     private int home(GuiGraphicsExtractor g, int x, int y, int w) {
         // What is wrong comes first, then what to do next.
         String lacks = str("lacks"); int trouble = num("trouble");
-        if (!lacks.isEmpty()) y = wrap(g, "{-Your builders need " + lacks.toLowerCase(java.util.Locale.ROOT) + ".} Wait, bring some, or order it at the **Trade Post**.", x, y, w, INK) + 5;
+        if (!lacks.isEmpty()) y = wrap(g, "{-Your builders ran out of " + lacks.toLowerCase(java.util.Locale.ROOT) + ".} " + (num("rate_" + lacks.toLowerCase(java.util.Locale.ROOT)) > 0 ? "Wait, or" : "Nobody here can find any, so") + " put **" + switch (lacks) { case "Wood" -> "logs"; case "Stone" -> "cobblestone"; case "Metal" -> "iron or copper"; default -> "food"; } + "** in the **City Store**. A **Trade Post** orders it for coins.", x, y, w, INK) + 5;
         if (trouble > 0) y = wrap(g, trouble == 1 ? "{-Something is broken} (" + num("damage") + "%). Your builders mend it." : trouble == 2 ? "{-People are unhappy.} Hold the mouse over **Mood** to see why." : "{-People are about to leave!} When the last one goes, it falls to **ruin**.", x, y, w, INK) + 5;
         if (num("beds") <= num("people") && num("people") < num("most")) y = wrap(g, "**No free beds.** Build a **Tent** or **Cottage** and more people come.", x, y, w, INK) + 5;
         if (!str("next").isEmpty()) {
@@ -193,8 +193,8 @@ public final class SettleScreen extends Screen {
             bar(g, x + 20, y + 1, w - 82, has / (float) room, 0xff4f8a3f, Shown.title(k) + " " + has + " / " + room);
             button(g, x + w - 58, y + 1, 58, "Take 16", has >= Shown.sixteen(k), "take", k, 0, "Costs **" + Shown.sixteen(k) + " " + k + "**."); y += 19;
         }
-        y += 4; button(g, x, y, w, num("carries") > 0 ? "Put in everything useful I carry (+" + num("carries") + ")" : "You carry nothing the store needs", num("carries") > 0, "put", "", 0, "Logs, planks, stone, iron, copper and food. {+Your hotbar is left alone.}"); y += 20;
-        y = wrap(g, "**Your builders take what they need from here.** You can also right-click the store with a stack in your hand.", x, y, w, INK) + 4;
+        y += 4; button(g, x, y, w, num("carries") > 0 ? "Put in everything useful I carry (+" + num("carries") + ")" : "Nothing in your bag for the store", num("carries") > 0, "put", "", 0, "Logs, planks, stone, iron, copper and food. {+Your hotbar is left alone.}"); y += 20;
+        y = wrap(g, "**Your builders take what they need from here.** Bring **logs, planks, stone, iron, copper or food**. {-Your bottom row is left alone:} hold a stack from it and **right-click the store**.", x, y, w, INK) + 4;
         return wrap(g, "**Builder's Wand:** hold a block in your other hand and click two corners to build walls and floors. The store pays.", x, y, w, INK);
     }
 

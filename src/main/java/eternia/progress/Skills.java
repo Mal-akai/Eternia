@@ -121,7 +121,9 @@ public final class Skills {
             Progress.sync(p);
             if (!p.isCreative()) stack.shrink(1);
             level.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 1f);
-            p.sendSystemMessage(Component.literal("You learned " + a.name() + ". Assign it to a key in Codex > Skills.").withColor(0xffeac27c));
+            int box = Progress.slots(p).indexOf(id);
+            var where = box < 0 ? Component.literal("Put it on a key in Codex > Skills.") : Component.literal("Its key is ").append(Component.keybind("key.eternia.ability_" + (box + 1)).withStyle(net.minecraft.ChatFormatting.BOLD)).append(".");
+            p.sendSystemMessage(Component.literal("You learned ").append(Component.literal(a.name()).withStyle(net.minecraft.ChatFormatting.BOLD)).append(". ").append(where).withColor(0xffeac27c));
             return InteractionResult.CONSUME;
         }
 

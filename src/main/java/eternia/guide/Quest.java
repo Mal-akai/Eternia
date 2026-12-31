@@ -199,8 +199,8 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "**Right-click** your **Builder's Wand**, pick a building and **place** it. {+They build it for you!}")
             .grid("gold_ingot white_wool gold_ingot white_wool book white_wool - oak_log -", "eternia:city_banner"),
         q(HERO, "village", "red_bed", "Grow your camp into a village", "Not enough wood? Build a **Trade Post** and **order it from Veyr** for coins.",
-            "**Beds bring people.** Build a **Cottage**.",
-            "Build a **Woodcutters' Lodge**, a **Quarry** and a **Farm**.",
+            "Build a **Cottage** (beds bring people), a **Woodcutters' Lodge**, a **Quarry** and a **Farm**.",
+            "Want it fast? Put **3 stacks of logs**, **4 stacks of cobblestone** and **10 iron ingots** in the **City Store**.",
             "Click the banner, then **Become a Village**. {+New buildings unlock!}",
             "{-No food, or broken houses nobody mends? People leave.} Keep the **City Store** filled."),
 
