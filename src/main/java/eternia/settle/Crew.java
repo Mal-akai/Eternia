@@ -82,10 +82,10 @@ final class Crew {
             stroke(l, s, at); return true;
         }
         if (!Ground.natural(now) && !now.is(Blocks.FIRE) && !(now.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock)) return true;   // somebody built here: leave it
-        var stuff = Stuff.of(want);
-        if (stuff != null && !Stuff.second(want) && s.has(stuff) < 1) { s.lacks = stuff; return false; }
+        var stuff = Stuff.of(want); int cost = x.done || s.designs.containsKey(x.plan) ? Stuff.cost(want) : 1;
+        if (stuff != null && !Stuff.second(want) && s.has(stuff) < cost) { s.lacks = stuff; return false; }
         if (!want.getCollisionShape(l, at).isEmpty() && !l.getEntitiesOfClass(Player.class, new AABB(at)).isEmpty()) return false;
-        if (stuff != null && !Stuff.second(want)) s.add(stuff, -1);
+        if (stuff != null && !Stuff.second(want)) s.add(stuff, -cost);
         s.lacks = null;
         put(l, at, want);
         // A door and a bed go up whole.
@@ -142,6 +142,11 @@ final class Crew {
     /** A friend took this out themselves: it stays out. */
     static void taken(Settlement s, BlockPos at) {
         for (var x : s.sites) { if (!x.done || !x.at.closerThan(at, 40)) continue; for (var c : s.plan(x).cells()) if (counts(c.state()) && x.world(c.at()).equals(at)) { x.left.add(c.at().asLong()); return; } }
+    }
+    /** Whether the store would pay to put this block back. */
+    static boolean mends(Settlement s, BlockPos at, BlockState now) {
+        for (var x : s.sites) if (x.at.closerThan(at, 40)) for (var c : s.plan(x).cells()) if (counts(c.state()) && now.is(c.state().getBlock()) && x.world(c.at()).equals(at)) return !x.left.contains(c.at().asLong());
+        return false;
     }
     /** Where a builder stands for this building: round its edge, a new spot now and then. */
     static BlockPos side(Settlement s, Settlement.Site x, int n) {
