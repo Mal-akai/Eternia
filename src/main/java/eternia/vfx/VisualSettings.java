@@ -66,5 +66,7 @@ public final class VisualSettings {
     }
     /** How many of the extras to draw, 0 to about 1.6. */
     static float amount() { return strain >= 2 ? 0 : quality().amount / (strain + 1); }
+    /** Between the fewest (Effects on Low) and the most (OVERDRIVE) of something the plain effect is made of. */
+    static int count(int few, int many) { return Math.round(few + (many - few) * Math.min(1, amount() / 1.6f)); }
     static int shows() { return strain >= 2 ? 0 : quality().shows / (strain + 1); }
 }

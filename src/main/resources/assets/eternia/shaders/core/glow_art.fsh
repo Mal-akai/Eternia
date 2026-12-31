@@ -1,0 +1,41 @@
+#version 330
+#extension GL_ARB_separate_shader_objects : require
+
+// The painted effects (textures/fx/art). Grey in the picture is heat: cold smoke covers what is behind it, then come the
+// deep tone of the element, its own colour, and white-hot light that is added to the scene.
+
+#include <minecraft:fog.glsl>
+#include <minecraft:dynamictransforms.glsl>
+
+uniform sampler2D Sampler0;
+
+layout(location = 0) in float sphericalVertexDistance;
+layout(location = 1) in float cylindricalVertexDistance;
+layout(location = 2) in vec4 vertexColor;
+layout(location = 6) in vec2 texCoord0;
+
+layout(location = 0) out vec4 fragColor;
+
+void main() {
+    vec4 tex = texture(Sampler0, texCoord0);
+    vec4 tint = vertexColor * ColorModulator;
+    float thick = tex.a * tint.a * (1.0 - total_fog_value(sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd));
+    if (thick < 0.004) discard;
+#ifdef SOLID
+    if (thick < 0.55) discard;
+#endif
+    vec3 c = tint.rgb;
+    float hi = max(c.r, max(c.g, c.b)), lo = min(c.r, min(c.g, c.b)), mid = c.r + c.g + c.b - hi - lo;
+    // Darkness does not burn white: it smoulders.
+    float heat = tex.r * mix(0.62, 1.0, smoothstep(0.30, 0.52, hi));
+    float pale = smoothstep(0.35, 0.75, lo);   // light, wind and healing have no soot in them
+    // The deep tone: orange turns red, sky blue royal blue, as Glow.deep does.
+    float low = lo * mix(0.70, 0.45, smoothstep(0.12, 0.5, (hi - lo) / max(hi, 0.001))), less = low + (mid - lo) / max(hi - lo, 0.001) * mix(0.42, 0.85, pale) * (hi - low), high = hi * mix(0.70, 1.0, smoothstep(0.12, 0.5, (hi - lo) / max(hi, 0.001)));
+    vec3 deep = low + (high - low) * step(hi - 0.001, c) + (less - low) * step(lo + 0.001, c) * (1.0 - step(hi - 0.001, c));
+    vec3 color = deep * mix(mix(0.10, 0.55, pale), mix(0.34, 0.75, pale), smoothstep(0.0, 0.22, heat));
+    color = mix(color, deep, smoothstep(0.20, 0.42, heat));
+    color = mix(color, c, smoothstep(0.42, 0.66, heat));
+    color = mix(color, c * 0.4 + 0.6, smoothstep(0.66, 0.86, heat));
+    color = mix(color, vec3(1.0), smoothstep(0.86, 1.0, heat));
+    fragColor = vec4(color * thick, thick * mix(0.96, COVER, smoothstep(0.15, 0.65, heat)));
+}
