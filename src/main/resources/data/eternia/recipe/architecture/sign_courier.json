@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:birch_slab",
+    "minecraft:goat_horn"
+  ],
+  "result": {
+    "id": "eternia:sign_courier",
+    "count": 2
+  }
+}

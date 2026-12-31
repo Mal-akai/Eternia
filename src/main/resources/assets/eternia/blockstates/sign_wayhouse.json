@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/sign_wayhouse"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/sign_wayhouse",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/sign_wayhouse",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/sign_wayhouse",
+      "y": 270
+    }
+  }
+}

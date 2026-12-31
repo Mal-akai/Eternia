@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "eternia:block/architecture/rust_shingles"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:cart_wheel",
+    "minecraft:oak_planks"
+  ],
+  "result": {
+    "id": "eternia:wheel_bench",
+    "count": 1
+  }
+}

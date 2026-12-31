@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:birch_slab",
+    "minecraft:lead"
+  ],
+  "result": {
+    "id": "eternia:sign_carriers",
+    "count": 2
+  }
+}

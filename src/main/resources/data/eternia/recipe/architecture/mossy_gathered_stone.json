@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:gathered_stone",
+    "minecraft:moss_block"
+  ],
+  "result": {
+    "id": "eternia:mossy_gathered_stone",
+    "count": 1
+  }
+}

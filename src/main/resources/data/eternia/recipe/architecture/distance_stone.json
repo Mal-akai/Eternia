@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:gathered_stone",
+    "minecraft:stone_slab"
+  ],
+  "result": {
+    "id": "eternia:distance_stone",
+    "count": 2
+  }
+}

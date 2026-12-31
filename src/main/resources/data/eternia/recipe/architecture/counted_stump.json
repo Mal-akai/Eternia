@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:birch_log",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "eternia:counted_stump",
+    "count": 1
+  }
+}

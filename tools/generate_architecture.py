@@ -231,6 +231,8 @@ import thessa_props
 thessa_props.add_props(add, B, noise, M, E, TEX, textures)
 import keldran_props
 keldran_props.add_props(add, B, noise, M, E, TEX, textures)
+import harth_props
+harth_props.add_props(add, B, noise, M, E, TEX, textures)
 faces=('north','south','east','west','up','down')
 def texref(t):return t if ':' in t else 'eternia:block/architecture/'+t
 for id,s in specs.items():

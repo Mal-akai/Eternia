@@ -163,6 +163,18 @@
     "eternia:stew_pot",
     "eternia:wash_trough",
     "eternia:gear_toy",
-    "eternia:mended_kettle"
+    "eternia:mended_kettle",
+    "eternia:gathered_stone",
+    "eternia:mossy_gathered_stone",
+    "eternia:gathered_stone_steps",
+    "eternia:cream_daub",
+    "eternia:road_setts",
+    "eternia:ring_stone",
+    "eternia:distance_stone",
+    "eternia:warning_stone",
+    "eternia:open_ring",
+    "eternia:way_lantern",
+    "eternia:hanging_way_lantern",
+    "eternia:wall_way_lantern"
   ]
 }

@@ -300,6 +300,23 @@ def hills():
     s.o("jacket", lambda f, x, y, w, h: ((176, 58, 48) if (x + y) % 5 else (138, 42, 38)) if side(f) and y == 9 else None)
     s.d(over, lambda f, x, y, w, h: (GREY, 0) if side(f) and y < 3 else None).o("brim", every(LEATHER, .1)).o("top", lambda f, x, y, w, h: (255, 226, 132) if f == "north" and w // 2 - 1 <= x <= w // 2 and h // 2 - 1 <= y <= h // 2 else (LEATHER, .7) if f == "up" or y > 0 else None).belt().done()
 
+OLIVE = ramp("23261a", "343a26", "4a5234", "636d45", "808a5a", "a0a877")
+def road():
+    """Harth dresses for three roads: a waxed travel coat with a short cape and a satchel, and the Waykeepers in olive with a brass marker."""
+    arms, sleeves, legs, over = "rarm larm", "rsleeve lsleeve", "rleg lleg", "rpants lpants"
+    # The coat is dyed, open below the belt; the cape is a tone lighter with a leather hem, the satchel hangs on the left.
+    s = Suit("roadcoat").trousers(BROWN).boots(LEATHER, 7).d("body", every(GREY, -.1)).d(arms, rows(GREY, 0, 10, 0, False)).o("body", neck(LINEN, .4))
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .7 - (.5 if x % 3 == 2 and side(f) else 0)) if f == "up" or side(f) and y < 5 and not (f == "north" and x in (3, 4) and y < 3) else (GREY, .1) if side(f) and y >= 9 and not (f == "north" and x in (3, 4)) else None)
+    s.d(sleeves, lambda f, x, y, w, h: (GREY, .7) if f == "up" or side(f) and y < 4 else None).o(sleeves, lambda f, x, y, w, h: (LEATHER, .5) if side(f) and y == 4 else None).o(arms, rows(LEATHER, 8, 10, .4, False))
+    s.d(over, lambda f, x, y, w, h: (GREY, 0 - (.6 if x == 2 else 0)) if side(f) and y < 7 and not (f == "north" and x in (1, 2)) else None)
+    s.o("jacket", lambda f, x, y, w, h: (LEATHER, .5) if side(f) and y == 5 else GOLD[4] if f == "north" and (x, y) == (4, 3) else (LEATHER, .9) if f == "north" and 5 <= y <= 8 and x == 8 - y + 2 or f == "south" and 5 < y < 9 and x == y - 3 else None)
+    s.o("jacket", lambda f, x, y, w, h: (LEATHER, .2 + (.7 if y == 9 else 0)) if f == "north" and x <= 1 and 8 <= y <= 11 or f in ("east", "west") and 9 <= y <= 11 and f == "east" else None).belt(LEATHER, 8).done()
+    # Olive wool, a dyed short cape, and the open ring in brass on the chest. A flat hat with a leather band.
+    s = Suit("waykeeper").trousers(DARK).boots(LEATHER, 5).o("body", every(OLIVE, .2)).o(arms, rows(OLIVE, 0, 10, .3, False)).o(arms, lambda f, x, y, w, h: (OLIVE, .7) if f == "up" else None).o(over, lambda f, x, y, w, h: (OLIVE, 0) if side(f) and y < 4 and not (f == "north" and x in (1, 2)) else None)
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .5 - (.5 if (x + y) % 4 == 0 else 0)) if f == "up" or f in ("east", "west") and y < 5 or f == "south" and y < 8 or f == "north" and y < 4 and (x < 2 or x > 5) else None).d(sleeves, lambda f, x, y, w, h: (GREY, .5) if f == "up" or side(f) and y < 3 else None)
+    s.o(sleeves, rows(LEATHER, 8, 11, .2, False)).o("jacket", lambda f, x, y, w, h: GOLD[4] if f == "north" and (x, y) in ((3, 3), (4, 3), (2, 4), (2, 5), (5, 5), (3, 6), (4, 6)) else GREEN[4] if f == "north" and (x, y) in ((3, 4), (3, 5), (4, 5)) else None)
+    s.o("brim", every(OLIVE, -.2)).o("top", lambda f, x, y, w, h: (OLIVE, .4) if f == "up" or y > 1 else None).o("top", rows(LEATHER, 4, 5, .4)).belt(LEATHER, 9).done()
+
 TEAL = (92, 206, 196)
 def badges():
     """The eight Great Houses, six by six on the chest: told apart by shape first and colour second."""
@@ -339,6 +356,6 @@ def sheet(path):
     out.resize((out.width * 5, out.height * 5), Image.NEAREST).save(path)
 
 OUT.mkdir(parents=True, exist_ok=True)
-people(); hair(); clothes(); court(); river(); sea(); hills(); badges()
+people(); hair(); clothes(); court(); river(); sea(); hills(); road(); badges()
 print(len(LAYERS), "layers")
 if len(sys.argv) > 1: sheet(sys.argv[1])

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:birch_planks",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:way_lantern",
+    "count": 1
+  }
+}

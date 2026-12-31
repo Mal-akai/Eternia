@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:copper_ingot",
+    "minecraft:copper_ingot",
+    "minecraft:oak_leaves"
+  ],
+  "result": {
+    "id": "eternia:open_ring",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:carved_ash",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:leaf_gable",
+    "count": 2
+  }
+}

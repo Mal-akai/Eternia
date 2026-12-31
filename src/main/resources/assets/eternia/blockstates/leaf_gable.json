@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/leaf_gable"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/leaf_gable",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/leaf_gable",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/leaf_gable",
+      "y": 270
+    }
+  }
+}
