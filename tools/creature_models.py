@@ -7,7 +7,7 @@ Models only: python3 tools/creature_models.py [id ...]   (needs Pillow). All art
 import json, math, sys
 from pathlib import Path
 from sculpt import R, P, Sculpt, arc, beast_moves, clip, hump, legs, lerp, ramp, CLAW, IVORY, MOSS, NOSE
-import creatures_grassland, creatures_sky, creatures_wilds
+import creatures_deep, creatures_grassland, creatures_sky, creatures_wilds
 
 ASSETS = Path(__file__).resolve().parents[1] / 'src/main/resources/assets/eternia'
 S, C = math.sin, math.cos
@@ -229,7 +229,7 @@ def delta_maw():
               ('tail', R): lambda t: (0, 24 * hump(t, 0, .2, .4) - 24 * hump(t, .3, .48, .7), 0), ('seg1', R): lambda t: (-3 * hump(t, .1, .3, .6), 0, 0)}
     return a, {'idle': clip(breath, True, idle, .17), 'walk': clip(pace, True, walk, .14), 'attack': clip(.7, False, strike, .05)}
 
-SCULPTED = {f.__name__: f for f in (barkmaul, rakefox, canopy_titan, delta_maw, *creatures_grassland.ALL, *creatures_wilds.ALL, *creatures_sky.ALL)}
+SCULPTED = {f.__name__: f for f in (barkmaul, rakefox, canopy_titan, delta_maw, *creatures_grassland.ALL, *creatures_wilds.ALL, *creatures_sky.ALL, *creatures_deep.ALL)}
 
 def write(path, obj): path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps(obj, separators=(',', ':')) + '\n')
 def draw(cid):
