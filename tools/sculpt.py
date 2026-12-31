@@ -155,3 +155,133 @@ class Sculpt:
             mat, w, h, light, seed, _ = key; img, glow = self.paint(w, h, mat, light, jobs[key], seed); atlas.paste(img, at[key]); shine.paste(glow, at[key]); lit |= glow.getbbox() is not None
             for c, f in spots[key]: c['uv'][f] = {'uv': list(at[key]), 'uv_size': [w, h]}
         return atlas, shine if lit else None
+
+# ---------------------------------------------------------------- shared colours, dark to light
+IVORY = ramp('4a3420 7a5a38 a98658 d0b181 ead6ab faf0d2')
+CLAW = ramp('17120f 2b221c 43372d 63523f 8a7558 b39d78')
+MOSS = ramp('18240f 26391a 385225 4f6e30 6c8d3f 8fae55 b7cc79')
+NOSE = ramp('0d0a0b 1b1516 2c2324 453738 665354')
+
+# ---------------------------------------------------------------- moves
+def clip(length, loop, tracks, step=.1):
+    """tracks: (bone, channel) -> fn(t) giving x, y, z. {s} drives both sides, the right one mirrored."""
+    out = {}; n = max(1, round(length / step))
+    for (name, channel), fn in tracks.items():
+        for s, m in ((('l', 1), ('r', -1)) if '{s}' in name else (('', 1),)):
+            keys = {}
+            for i in range(n + 1):
+                t = i * length / n; x, y, z = fn(0. if loop and i == n else t)
+                if m < 0: x, y, z = (x, -y, -z) if channel == 'rotation' else (-x, y, z)
+                keys[f'{round(t, 3):g}'] = [round(x, 2) + 0., round(y, 2) + 0., round(z, 2) + 0.]
+            out.setdefault(name.format(s=s), {})[channel] = keys
+    return {'loop': loop, 'animation_length': length, 'bones': out}
+def hump(t, a, peak, b):
+    """0 at a, 1 at peak, 0 at b, soft at both ends."""
+    x = (t - a) / (peak - a) if t < peak else (b - t) / (b - peak); x = max(0, min(1, x)); return x * x * (3 - 2 * x)
+R, P = 'rotation', 'position'
+S, C = math.sin, math.cos
+
+def beast_moves(stride=26, pace=.8, lift=34, breath=3., tail=(), sway=8, ears=0, head_low=0, extra=None, blow=1.):
+    """Four legs with knees: the lower leg folds while the leg swings forward, the back rolls and the tail follows late."""
+    w, u = math.tau / pace, math.tau / breath; walk, idle = {}, {}
+    for leg, off in (('leg_fl', 0), ('leg_br', .08), ('leg_fr', .5), ('leg_bl', .58)):
+        ph = off * math.tau
+        walk[leg, R] = lambda t, ph=ph: (stride * S(w * t + ph), 0, 0)
+        walk[leg + '_low', R] = lambda t, ph=ph: (lift * max(0, -C(w * t + ph)), 0, 0)
+        walk[leg + '_paw', R] = lambda t, ph=ph: (-stride * .55 * S(w * t + ph) + 8 * max(0, -C(w * t + ph)), 0, 0)
+    walk['body', P] = lambda t: (0, .55 * S(2 * w * t), 0); walk['body', R] = lambda t: (.9 * S(2 * w * t + 1), 0, 1.6 * S(w * t))
+    walk['head', R] = lambda t: (head_low + 2.5 * S(2 * w * t + 2), 1.5 * S(w * t), 0)
+    idle['body', P] = lambda t: (0, .22 * S(u * t), 0); idle['head', R] = lambda t: (head_low * .4 + 2.2 * S(u * t - .6), 4 * S(u * t * 1), 0)
+    for i, b in enumerate(tail):
+        walk[b, R] = lambda t, i=i: (2 * S(2 * w * t - i), sway * S(w * t - i * .8), 0); idle[b, R] = lambda t, i=i: (1.5 * S(u * t - i * .5), sway * .8 * S(u * t - i * .7), 0)
+    if ears:
+        walk['ear_{s}', R] = lambda t: (ears * .5 * S(2 * w * t), 0, 0); idle['ear_{s}', R] = lambda t: (0, 0, ears * hump(t, breath * .55, breath * .62, breath * .72))
+    strike = {('head', R): lambda t: (-20 * blow * hump(t, 0, .18, .34) + 20 * blow * hump(t, .2, .36, .6), 0, 0), ('head', P): lambda t: (0, 0, -2.2 * hump(t, .15, .36, .6)),
+              ('jaw', R): lambda t: (30 * hump(t, .05, .26, .42), 0, 0), ('body', R): lambda t: (-4 * hump(t, 0, .18, .36) + 5 * hump(t, .2, .38, .6), 0, 0), ('body', P): lambda t: (0, 0, -1.8 * hump(t, .15, .36, .6))}
+    moves = {'idle': (breath, True, idle), 'walk': (pace, True, walk), 'attack': (.6, False, strike)}
+    for k, v in (extra or {}).items(): moves[k][2].update(v)
+    return {k: clip(l, loop, tr, .05 if k == 'attack' else pace / 10 if k == 'walk' else .15) for k, (l, loop, tr) in moves.items()}
+
+def legs(a, front, back):
+    """Bones for four legs with knee and paw: front, back = (hip, knee, ankle)."""
+    for end, (hip, knee, ankle) in (('f', front), ('b', back)):
+        n = 'leg_' + end + '{s}'; a.bone(n, 'body', hip); a.bone(n + '_low', n, knee); a.bone(n + '_paw', n + '_low', ankle)
+
+
+def crawl_moves(chain, amp=5, grow=2, pace=1., breath=3., lag=.8, feet=(), step=24, extra=None):
+    """A wave that runs down the body, for fish, lizards and serpents. feet: (bone, phase 0..1, side)."""
+    w, u = math.tau / pace, math.tau / breath; walk, idle = {}, {}
+    for i, b in enumerate(chain): walk[b, R] = lambda t, i=i: (0, (amp + grow * i) * S(w * t - i * lag), 0); idle[b, R] = lambda t, i=i: (0, (amp + grow * i) * .3 * S(u * t - i * lag), 0)
+    walk['head', R] = lambda t: (0, amp * .8 * S(w * t + 1), 0); idle['head', R] = lambda t: (2 * S(u * t), 3 * S(u * t + 1), 0); idle['jaw', R] = lambda t: (3 + 3 * S(u * t), 0, 0)
+    for b, ph, m in feet: walk[b, R] = lambda t, ph=ph * math.tau, m=m: (0, step * S(w * t + ph), m * step * .5 * max(0, -C(w * t + ph)))
+    strike = {('head', R): lambda t: (-16 * hump(t, 0, .18, .34) + 12 * hump(t, .2, .36, .6), 0, 0), ('head', P): lambda t: (0, 0, -2.5 * hump(t, .12, .34, .6)), ('jaw', R): lambda t: (32 * hump(t, .02, .24, .42), 0, 0)}
+    moves = {'idle': (breath, True, idle), 'walk': (pace, True, walk), 'attack': (.6, False, strike)}
+    for k, v in (extra or {}).items(): moves[k][2].update(v)
+    return {k: clip(l, loop, tr, .05 if k == 'attack' else l / 10 if k == 'walk' else .15) for k, (l, loop, tr) in moves.items()}
+
+# ---------------------------------------------------------------- shared parts
+def limbs(a, front, back, mats, paw, claws=3, claw='claw', wide=1.25, long=.62):
+    """Four jointed legs. front, back = (hip, knee, ankle, thickness above, thickness below); mats = above, below, foot; paw = width, height, length."""
+    legs(a, front[:3], back[:3])
+    for end, (hip, knee, ankle, w0, w1) in (('f', front), ('b', back)):
+        n = 'leg_' + end + '{s}'; w, h, l = paw; x, y, z = ankle
+        a.leg(n, (hip[0], hip[1] + w0 * .2, hip[2]), knee, w0, w0 * wide, mats[0]); a.leg(n + '_low', knee, (x, h * .7, z), w1, w1 * 1.15, mats[1], t=-.2)
+        a.box(n + '_paw', [x - w / 2, 0, z - l * long], [w, h, l], mats[2], t=-.2)
+        for i in range(claws):
+            a.horn(n + '_paw', arc((x + (i - (claws - 1) / 2) * w / max(1, claws) * 1.05, h * .55, z - l * long + .3), (0, .1, -1), (0, -.7, -.7), 2, w * .24), w * .26, w * .14, claw)
+def eyes(a, bone, x, y, z, size=1.6, mat='eye', socket='nose', yaw=-10):
+    """An eye on each side of a head whose half width is x, in a dark socket."""
+    a.box(bone, [x - 1.1, y, z], [1.5, size, size], mat, [0, yaw, 0], both=True, slit=0 if size < 2.5 else 1); m = .25 if size < 1.6 else .5; a.box(bone, [x - 1.1, y - m, z - .2], [1.2, size + 2 * m, size + .2 + m], socket, [0, yaw, 0], both=True)
+def spider_legs(a, body, spots, reach, knee, w, mats, spike=None):
+    """Arched legs. spots: (name, x, y, z, aim -1 forward .. 1 back, phase). Returns the feet for crawl_moves."""
+    feet = []
+    for n, x, y, z, aim, ph in spots:
+        k = (x + reach * .5, knee, z + reach * .45 * aim); m = (x + reach * .85, knee * .45, z + reach * .8 * aim); f = (x + reach, .3, z + reach * 1.05 * aim)
+        a.bone(n, body, (x, y, z)); a.bone(n + '_low', n, k); a.bar(n, (x, y, z), k, w, w, mats[0], .5); a.bar(n, (x, y, z), k, w * 1.4, w * .7, mats[0], .1, t=.4); a.horn(n + '_low', [k, m, f], w * .95, w * .5, mats[1])
+        if spike: a.horn(n + '_low', arc(k, (.6, 1, aim * .4), (.4, 1, aim), 2, w * .8), w * .6, w * .3, spike)
+        feet += [(n.format(s='l'), ph, 1), (n.format(s='r'), ph + .5, -1)]
+    return feet
+def biped_moves(stride=26, pace=1., breath=3., arms=20, lean=4, extra=None):
+    """Two legs and two arms: arm_{s}, arm_{s}_low, leg_{s}, leg_{s}_low, body, head. It strikes with both arms."""
+    w, u = math.tau / pace, math.tau / breath; walk, idle = {}, {}
+    for s, ph, m in (('l', 0, 1), ('r', math.pi, -1)):
+        walk['leg_' + s, R] = lambda t, ph=ph: (stride * S(w * t + ph), 0, 0); walk['leg_' + s + '_low', R] = lambda t, ph=ph: (stride * 1.2 * max(0, -C(w * t + ph)), 0, 0)
+        walk['arm_' + s, R] = lambda t, ph=ph: (-arms * S(w * t + ph), 0, 0); walk['arm_' + s + '_low', R] = lambda t, ph=ph: (-arms * .5 - arms * .4 * S(w * t + ph), 0, 0)
+        idle['arm_' + s, R] = lambda t, m=m: (2 * S(u * t), 0, m * (2 + 2 * S(u * t))); idle['arm_' + s + '_low', R] = lambda t: (-6 - 3 * S(u * t), 0, 0)
+    walk['body', R] = lambda t: (lean + S(2 * w * t), 4 * S(w * t), 0); walk['body', P] = lambda t: (0, .6 * S(2 * w * t), 0); walk['head', R] = lambda t: (-lean, -3 * S(w * t), 0)
+    idle['body', R] = lambda t: (1.2 * S(u * t), 0, 0); idle['head', R] = lambda t: (1.5 * S(u * t + 1), 5 * S(u * t), 0)
+    strike = {('arm_{s}', R): lambda t: (-150 * hump(t, 0, .22, .42) + 10 * hump(t, .3, .42, .6), 0, 10 * hump(t, 0, .22, .4)), ('arm_{s}_low', R): lambda t: (-30 * hump(t, 0, .18, .34), 0, 0),
+              ('body', R): lambda t: (-12 * hump(t, 0, .2, .36) + 22 * hump(t, .22, .4, .6), 0, 0), ('head', R): lambda t: (8 * hump(t, 0, .2, .4), 0, 0)}
+    moves = {'idle': (breath, True, idle), 'walk': (pace, True, walk), 'attack': (.6, False, strike)}
+    for k, v in (extra or {}).items(): moves[k][2].update(v)
+    return {k: clip(l, loop, tr, .05 if k == 'attack' else l / 10 if k == 'walk' else .15) for k, (l, loop, tr) in moves.items()}
+def fly_moves(amp=32, pace=.8, glide=1.6, tail=(), bob=.8, dive=18, extra=None):
+    """Wings on wing_{s} and wing_{s}_tip (the tip lags behind), feet tucked while it moves."""
+    w, u = math.tau / pace, math.tau / glide; walk, idle = {}, {}
+    for d, v, k in ((walk, w, 1), (idle, u, .8)):
+        d['wing_{s}', R] = lambda t, v=v, k=k: (0, 0, -6 - amp * k * S(v * t)); d['wing_{s}_tip', R] = lambda t, v=v, k=k: (0, 0, -amp * .7 * k * S(v * t - 1)); d['body', P] = lambda t, v=v: (0, -bob * C(v * t), 0)
+        for i, b in enumerate(tail): d[b, R] = lambda t, v=v, i=i: (5 * S(v * t - 1 - i * .7), 0, 0)
+    walk['body', R] = lambda t: (6 + 2 * S(w * t), 0, 0); walk['foot_{s}', R] = lambda t: (55, 0, 0); walk['head', R] = lambda t: (-5, 0, 0); idle['head', R] = lambda t: (3 * S(u * t), 6 * S(u * t), 0); idle['foot_{s}', R] = lambda t: (10 + 5 * S(u * t), 0, 0)
+    strike = {('body', R): lambda t: (-dive * hump(t, 0, .18, .34) + dive * hump(t, .2, .38, .6), 0, 0), ('wing_{s}', R): lambda t: (0, 0, -60 * hump(t, 0, .2, .36) + 24 * hump(t, .24, .4, .6)), ('jaw', R): lambda t: (30 * hump(t, .02, .24, .42), 0, 0), ('foot_{s}', R): lambda t: (-40 * hump(t, .1, .34, .6), 0, 0), ('head', R): lambda t: (10 * hump(t, .2, .38, .6), 0, 0)}
+    moves = {'idle': (glide, True, idle), 'walk': (pace, True, walk), 'attack': (.6, False, strike)}
+    for k, v in (extra or {}).items(): moves[k][2].update(v)
+    return {k: clip(l, loop, tr, .05 if k == 'attack' else l / 10) for k, (l, loop, tr) in moves.items()}
+def feathers(a, shoulder, wrist, tip, chord, mats, thick=2, n=4, m=5):
+    """A bird's wing in three layers. mats = arm, coverts, long feathers, tips of the long feathers (or None)."""
+    arm, cover, long, end = mats; a.bone('wing_{s}', 'body', shoulder); a.bone('wing_{s}_tip', 'wing_{s}', wrist)
+    a.bar('wing_{s}', shoulder, wrist, thick, thick, arm, .4); a.bar('wing_{s}_tip', wrist, tip, thick * .8, thick * .8, arm, .3)
+    for b, p, q, k, l0, l1, f0, f1 in (('wing_{s}', shoulder, wrist, n, chord * .8, chord, 0, 6), ('wing_{s}_tip', wrist, tip, m, chord, chord * .72, 12, 62)):
+        w = math.dist(p, q) / k + .7
+        for i in range(k):
+            t = i / max(1, k - 1); x, y, z = lerp(p, q, (i + .5) / k); l = l0 + (l1 - l0) * t; r = f0 + (f1 - f0) * t; o = lambda s, dy, h: ([x - w / 2, y - dy, z], [w, h, s])
+            a.box(b, *o(l, .3 + .12 * (i % 2), .35), long, [0, r, 0], [x, y, z], t=-.3 + .3 * (i % 2))
+            if end: a.box(b, [x - w / 2 - .02, y - .36 - .12 * (i % 2), z + l * .76], [w + .04, .5, l * .27], end, [0, r, 0], [x, y, z])
+            a.box(b, *o(l * .62, -.1 - .1 * (i % 2), .4), cover, [2, r, 0], [x, y, z], t=.1 + .3 * (i % 2)); a.box(b, *o(l * .34, -.5 - .1 * (i % 2), .5), arm, [3, r, 0], [x, y, z], t=.4)
+def sails(a, shoulder, wrist, tip, chord, arm, web, rays=3, thick=1.2, droop=0):
+    """Wings of thin skin: an arm, stiff rays and a sheet between them."""
+    a.bone('wing_{s}', 'body', shoulder); a.bone('wing_{s}_tip', 'wing_{s}', wrist); a.bar('wing_{s}', shoulder, wrist, thick, thick, arm, .2); a.bar('wing_{s}_tip', wrist, tip, thick * .8, thick * .8, arm, .2)
+    for b, p, q, l in (('wing_{s}', shoulder, wrist, chord), ('wing_{s}_tip', wrist, tip, chord * .8)):
+        n = 3; w = (q[0] - p[0]) / n
+        for i in range(n):
+            x, y, z = lerp(p, q, i / n); ll = l * (1 - (.3 * i / n if b.endswith('tip') else 0)) * (.86 if i % 2 else 1); r = (6 + 9 * i) if b.endswith('tip') else 2 * i
+            a.box(b, [x, y - .15, z], [w + .2, .3, ll], web, [droop, r, 0], [x, y, z], rays=max(1, rays)); a.bar(b, (x, y, z), (x, y - ll * math.sin(math.radians(droop)), z + ll * 1.04), thick * .45, thick * .45, arm) if i == 0 else None

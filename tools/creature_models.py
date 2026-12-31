@@ -6,58 +6,11 @@ Models only: python3 tools/creature_models.py [id ...]   (needs Pillow). All art
 """
 import json, math, sys
 from pathlib import Path
-from sculpt import Sculpt, arc, lerp, ramp, rnd
+from sculpt import R, P, Sculpt, arc, beast_moves, clip, hump, legs, lerp, ramp, CLAW, IVORY, MOSS, NOSE
+import creatures_deep, creatures_grassland, creatures_sky, creatures_wilds
 
 ASSETS = Path(__file__).resolve().parents[1] / 'src/main/resources/assets/eternia'
 S, C = math.sin, math.cos
-IVORY = ramp('4a3420 7a5a38 a98658 d0b181 ead6ab faf0d2')
-CLAW = ramp('17120f 2b221c 43372d 63523f 8a7558 b39d78')
-MOSS = ramp('18240f 26391a 385225 4f6e30 6c8d3f 8fae55 b7cc79')
-NOSE = ramp('0d0a0b 1b1516 2c2324 453738 665354')
-
-# ---------------------------------------------------------------- moves
-def clip(length, loop, tracks, step=.1):
-    """tracks: (bone, channel) -> fn(t) giving x, y, z. {s} drives both sides, the right one mirrored."""
-    out = {}; n = max(1, round(length / step))
-    for (name, channel), fn in tracks.items():
-        for s, m in ((('l', 1), ('r', -1)) if '{s}' in name else (('', 1),)):
-            keys = {}
-            for i in range(n + 1):
-                t = i * length / n; x, y, z = fn(0. if loop and i == n else t)
-                if m < 0: x, y, z = (x, -y, -z) if channel == 'rotation' else (-x, y, z)
-                keys[f'{round(t, 3):g}'] = [round(x, 2) + 0., round(y, 2) + 0., round(z, 2) + 0.]
-            out.setdefault(name.format(s=s), {})[channel] = keys
-    return {'loop': loop, 'animation_length': length, 'bones': out}
-def hump(t, a, peak, b):
-    """0 at a, 1 at peak, 0 at b, soft at both ends."""
-    x = (t - a) / (peak - a) if t < peak else (b - t) / (b - peak); x = max(0, min(1, x)); return x * x * (3 - 2 * x)
-R, P = 'rotation', 'position'
-
-def beast_moves(stride=26, pace=.8, lift=34, breath=3., tail=(), sway=8, ears=0, head_low=0, extra=None, blow=1.):
-    """Four legs with knees: the lower leg folds while the leg swings forward, the back rolls and the tail follows late."""
-    w, u = math.tau / pace, math.tau / breath; walk, idle = {}, {}
-    for leg, off in (('leg_fl', 0), ('leg_br', .08), ('leg_fr', .5), ('leg_bl', .58)):
-        ph = off * math.tau
-        walk[leg, R] = lambda t, ph=ph: (stride * S(w * t + ph), 0, 0)
-        walk[leg + '_low', R] = lambda t, ph=ph: (lift * max(0, -C(w * t + ph)), 0, 0)
-        walk[leg + '_paw', R] = lambda t, ph=ph: (-stride * .55 * S(w * t + ph) + 8 * max(0, -C(w * t + ph)), 0, 0)
-    walk['body', P] = lambda t: (0, .55 * S(2 * w * t), 0); walk['body', R] = lambda t: (.9 * S(2 * w * t + 1), 0, 1.6 * S(w * t))
-    walk['head', R] = lambda t: (head_low + 2.5 * S(2 * w * t + 2), 1.5 * S(w * t), 0)
-    idle['body', P] = lambda t: (0, .22 * S(u * t), 0); idle['head', R] = lambda t: (head_low * .4 + 2.2 * S(u * t - .6), 4 * S(u * t * 1), 0)
-    for i, b in enumerate(tail):
-        walk[b, R] = lambda t, i=i: (2 * S(2 * w * t - i), sway * S(w * t - i * .8), 0); idle[b, R] = lambda t, i=i: (1.5 * S(u * t - i * .5), sway * .8 * S(u * t - i * .7), 0)
-    if ears:
-        walk['ear_{s}', R] = lambda t: (ears * .5 * S(2 * w * t), 0, 0); idle['ear_{s}', R] = lambda t: (0, 0, ears * hump(t, breath * .55, breath * .62, breath * .72))
-    strike = {('head', R): lambda t: (-20 * blow * hump(t, 0, .18, .34) + 20 * blow * hump(t, .2, .36, .6), 0, 0), ('head', P): lambda t: (0, 0, -2.2 * hump(t, .15, .36, .6)),
-              ('jaw', R): lambda t: (30 * hump(t, .05, .26, .42), 0, 0), ('body', R): lambda t: (-4 * hump(t, 0, .18, .36) + 5 * hump(t, .2, .38, .6), 0, 0), ('body', P): lambda t: (0, 0, -1.8 * hump(t, .15, .36, .6))}
-    moves = {'idle': (breath, True, idle), 'walk': (pace, True, walk), 'attack': (.6, False, strike)}
-    for k, v in (extra or {}).items(): moves[k][2].update(v)
-    return {k: clip(l, loop, tr, .05 if k == 'attack' else pace / 10 if k == 'walk' else .15) for k, (l, loop, tr) in moves.items()}
-
-def legs(a, front, back):
-    """Bones for four legs with knee and paw: front, back = (hip, knee, ankle)."""
-    for end, (hip, knee, ankle) in (('f', front), ('b', back)):
-        n = 'leg_' + end + '{s}'; a.bone(n, 'body', hip); a.bone(n + '_low', n, knee); a.bone(n + '_paw', n + '_low', ankle)
 
 # ---------------------------------------------------------------- Barkmaul: a walking rampart of bark with digging paws
 def barkmaul():
@@ -276,7 +229,7 @@ def delta_maw():
               ('tail', R): lambda t: (0, 24 * hump(t, 0, .2, .4) - 24 * hump(t, .3, .48, .7), 0), ('seg1', R): lambda t: (-3 * hump(t, .1, .3, .6), 0, 0)}
     return a, {'idle': clip(breath, True, idle, .17), 'walk': clip(pace, True, walk, .14), 'attack': clip(.7, False, strike, .05)}
 
-SCULPTED = {f.__name__: f for f in (barkmaul, rakefox, canopy_titan, delta_maw)}
+SCULPTED = {f.__name__: f for f in (barkmaul, rakefox, canopy_titan, delta_maw, *creatures_grassland.ALL, *creatures_wilds.ALL, *creatures_sky.ALL, *creatures_deep.ALL)}
 
 def write(path, obj): path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps(obj, separators=(',', ':')) + '\n')
 def draw(cid):
