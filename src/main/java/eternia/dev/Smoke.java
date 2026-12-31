@@ -42,12 +42,16 @@ public final class Smoke {
     /** The same for dust jackals: {@code JACKAL_ONLY=5 ./gradlew runServer -Psmoke} runs it five times, because they are unpredictable. */
     private static final boolean JACKALS = System.getenv("JACKAL_ONLY") != null;
 
+    /** The same for the people of Veyr: {@code PEOPLE_ONLY=1 ./gradlew runServer -Psmoke}. */
+    private static final boolean PEOPLE = System.getenv("PEOPLE_ONLY") != null;
+
     private static void started(ServerStartedEvent e) {
         // Eternia's custom dimensions make vanilla flag the world as "experimental" and ask once before opening
         // it in singleplayer. Pre-confirm so the automated client can open the test world without a click.
         if (e.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
         if (Boolean.getBoolean("eternia.demonlook")) return;
         if (DEMONS || PLAYTEST || BODIES) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
+        if (PEOPLE) { LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (JACKALS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); for (int i = Integer.parseInt(System.getenv("JACKAL_ONLY")); i > 0; i--) LOG.info("Eternia smoke: {}", eternia.creature.JackalTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         LOG.info("Eternia smoke: {}", eternia.rewards.LootTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.dailyTest(e.getServer().overworld()));
@@ -72,6 +76,7 @@ public final class Smoke {
         LOG.info("Eternia smoke: {}", eternia.life.LifeTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.life.TribeTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.life.FolkTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.evolution.EvolutionTest.test(e.getServer().overworld()));
         // Well away from spawn, where the client half builds its own set.
         LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(e.getServer().overworld(), new net.minecraft.core.BlockPos(-3000, 64, -3000)));

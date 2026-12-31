@@ -12,7 +12,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * What a player shares with each person they have met, and the one favour they are doing. Kept through death.
  * Points come from talking (once a day), presents (once a day) and favours, so friends are made over days.
  */
-final class Bonds {
+public final class Bonds {
     private Bonds() {}
     static final int CHAT = 2, GIFT_LOVED = 8, GIFT = 3, FAVOUR = 6, MOST = 100;
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "eternia");
@@ -32,6 +32,10 @@ final class Bonds {
     static int points(ServerPlayer p, String key) { return all(p).getCompoundOrEmpty("who").getCompoundOrEmpty(key).getIntOr("n", 0); }
     static int level(int points) { int l = 0; while (l + 1 < Lines.LEVELS.size() && points >= Lines.LEVELS.get(l + 1).at()) l++; return l; }
     static int level(ServerPlayer p, String key) { return level(points(p, key)); }
+
+    public static String title(int level) { return Lines.LEVELS.get(Math.clamp(level, 0, Lines.LEVELS.size() - 1)).title(); }
+    /** The points this level starts at; the last one stands for every level above. */
+    public static int needs(int level) { return Lines.LEVELS.get(Math.clamp(level, 0, Lines.LEVELS.size() - 1)).at(); }
 
     /** True once a Minecraft day for this person and thing. */
     static boolean first(ServerPlayer p, String key, String what) {

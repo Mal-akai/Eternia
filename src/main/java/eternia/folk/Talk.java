@@ -42,23 +42,26 @@ final class Talk {
     static final int AUDIENCE = 2;
 
     /** An open page: the person, and what could be answered when it was sent. */
-    private record Page(AbstractVillager with, List<String> can, int story, int part) {}
+    private record Page(AbstractVillager with, List<String> can, int story, int part, String text) {}
     private static final Map<UUID, Page> OPEN = new HashMap<>();
 
     static void open(ServerPlayer p, AbstractVillager v) {
         if (p.isSpectator() || !v.isAlive()) return;
         var who = Persona.of(v);
+        if (OPEN.get(p.getUUID()) instanceof Page old && old.with != v) close(p);
         if (v instanceof Citizen c) {
             if (c.talker != null && c.talker != p) { p.sendOverlayMessage(Emphasis.CHAT.of("**" + who.first() + "** is talking to someone.")); return; }
             c.talkTo(p);
         }
-        OPEN.put(p.getUUID(), new Page(v, List.of(), 0, 0));
+        OPEN.put(p.getUUID(), new Page(v, List.of(), 0, 0, ""));
         String carried = delivered(p, who);
         var r = p.getRandom();
         boolean asleep = v.isSleeping();
         show(p, v, carried != null ? carried : asleep ? "Zzz... huh? {you}? It's the middle of the night..." : who.line(Bonds.level(p, who.key()) >= 2 ? "friend" : "hello", r, you(p)));
         voice(v, SoundEvents.VILLAGER_AMBIENT);
     }
+    /** For the launch test: the last words this player heard. */
+    static String said(ServerPlayer p) { var page = OPEN.get(p.getUUID()); return page == null ? "" : page.text; }
     static void close(ServerPlayer p) {
         var page = OPEN.remove(p.getUUID());
         if (page != null && page.with instanceof Citizen c) c.goodbye(p);
@@ -106,7 +109,7 @@ final class Talk {
     private static void show(ServerPlayer p, AbstractVillager v, String text, List<TalkSync.Option> options, int story, int part) {
         var who = Persona.of(v);
         int points = Bonds.points(p, who.key());
-        OPEN.put(p.getUUID(), new Page(v, options.stream().map(TalkSync.Option::id).toList(), story, part));
+        OPEN.put(p.getUUID(), new Page(v, options.stream().map(TalkSync.Option::id).toList(), story, part, text));
         PacketDistributor.sendToPlayer(p, new TalkSync(v.getId(), who.name(), who.title(), Lines.text(Lines.temper(who.temper()), "title"), points, Bonds.level(points), who.say(text, you(p)), options));
     }
     private static void shut(ServerPlayer p, AbstractVillager v) { PacketDistributor.sendToPlayer(p, new TalkSync(v.getId(), "", "", "", 0, 0, "", List.of())); OPEN.remove(p.getUUID()); }
@@ -309,7 +312,7 @@ final class Talk {
                 if (!s.isDamaged()) return "**Hold the worn thing in your hand** and I'll see to it.";
                 int copper = mendCost(s);
                 if (!pays(p, who, copper)) return poor.formatted(cost(p, who, copper));
-                s.setDamageValue(0);
+                p.getMainHandItem().setDamageValue(0);   // not s: paying swaps the whole bag for a counted copy
                 l.playSound(null, c.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.NEUTRAL, .7f, 1.1f);
                 return "Clang, clang... there. {+Good as new.} Now stop hitting rocks with it.";
             }

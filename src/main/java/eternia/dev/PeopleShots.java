@@ -1,0 +1,76 @@
+package eternia.dev;
+
+import eternia.folk.Citizen;
+import eternia.folk.client.TalkScreen;
+import java.util.HashMap;
+import java.util.Map;
+import net.minecraft.client.Minecraft;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.common.NeoForge;
+
+/**
+ * Client-only, with -Deternia.peopleshots=true and a world that has Veyr (./gradlew runClient -Pworld=NAME): a day in the city, with
+ * "Eternia UI step NAME" logged for screenshots, and how far everyone near the player walked and who got stuck. -Deternia.peopleshots.from=N starts later.
+ */
+public final class PeopleShots {
+    private PeopleShots() {}
+    private record Shot(String name, String time, double x, double y, double z, float yaw, float pitch) {}
+    private static final Shot[] SHOTS = {
+        new Shot("crowd", "noon", 0, 0, 0, 0, 0),
+        new Shot("plaza", "3000", 0.5, 6, 40, 180, 18), new Shot("market", "6200", 30, 3, 42, 215, 12), new Shot("palace", "3500", -0.5, 5, -86, 180, 12),
+        new Shot("manors", "9000", -60, 7, -52, 150, 20), new Shot("homes", "1400", -50, 6, 8, 90, 18), new Shot("inn", "12500", -24.5, 3, 18, 0, 15), new Shot("evening", "11500", 12, 4, 12, 135, 12), new Shot("night", "16000", -56, 3, 8, 90, 15)};
+    private static int t = -1, shot = Integer.getInteger("eternia.peopleshots.from", 0);
+    private static final Map<Integer, net.minecraft.world.phys.Vec3> SEEN = new HashMap<>();
+
+    public static void install() { NeoForge.EVENT_BUS.addListener(PeopleShots::tick); }
+    private static void step(String name) { Smoke.LOG.info("Eternia UI step {}", name); }
+    private static void op(String s) { SmokeClient.op(Minecraft.getInstance(), s); }
+
+    private static void tick(ClientTickEvent.Post e) {
+        var mc = Minecraft.getInstance(); var server = mc.getSingleplayerServer();
+        if (mc.player == null || mc.level == null || server == null) return;
+        if (t % 10 == 0) mc.gui.hud.getChat().clearMessages(true);
+        if (++t == 20) server.execute(() -> { var p = server.getPlayerList().getPlayers().getFirst(); eternia.creation.Creation.complete(p, 0, "warrior"); });
+        if (t == 60) { op("gamemode spectator"); op("weather clear"); op("gamerule spawn_mobs false"); op("disaster natural false"); }
+        if (t < 80) return;
+        int k = (t - 80) % 280;
+        if (shot >= SHOTS.length) { if (k == 20) mc.stop(); return; }
+        var s = SHOTS[shot];
+        if (k == 0) {
+            mc.gui.setScreen(null);
+            int floor = eternia.city.Capital.ready(server.overworld()) ? eternia.city.Citizens.floor(server.overworld()) : 64;
+            op("time set " + s.time);
+            if (shot == 0) { op("fill -12 200 -4 12 200 14 minecraft:smooth_stone"); op("execute in minecraft:overworld run tp @s 0.5 201 0.5 0 0"); op("gamemode creative"); }
+            else { op("gamemode spectator"); op("execute in minecraft:overworld run tp @s " + s.x + " " + (floor + s.y + 1) + " " + s.z + " " + s.yaw + " " + s.pitch); }
+        }
+        if (shot == 0) crowd(mc, k);
+        if (k == 60) server.execute(() -> { SEEN.clear(); server.overworld().getAllEntities().forEach(x -> { if (x instanceof Citizen c) SEEN.put(c.getId(), c.position()); }); });
+        if (k == 240 || k == 255) step(s.name + (k == 240 ? "" : "-2"));
+        if (k == 262) server.execute(() -> {
+            int all = 0, near = 0, moved = 0, sit = 0, bed = 0, late = 0; var stuck = new StringBuilder();
+            for (var x : server.overworld().getAllEntities()) if (x instanceof Citizen c) {
+                all++; if (c.act() == Citizen.SIT) sit++; if (c.isSleeping()) bed++;
+                if (c.distanceTo(server.getPlayerList().getPlayers().getFirst()) > 64) continue;
+                near++;
+                var was = SEEN.get(c.getId()); if (was != null && was.distanceTo(c.position()) > 3) moved++;
+                if (c.late() > 100 || c.isInWall()) { late++; stuck.append(' ').append(c.slot).append('@').append(c.blockPosition().toShortString().replace(" ", "")).append(c.isInWall() ? "(wall)" : ""); }
+            }
+            Smoke.LOG.info("Eternia people {}: {} people, {} near, {} walked, {} sit, {} sleep, {} held up:{}", s.name, all, near, moved, sit, bed, late, stuck);
+        });
+        if (k == 279) shot++;
+    }
+    private static void crowd(Minecraft mc, int k) {
+        switch (k) {
+            case 30 -> op("people admin crowd");
+            case 100 -> { op("tp @s 0.5 201 1.5 0 8"); step("crowd-a"); }
+            case 130 -> { op("tp @s 0.5 204 0.5 0 25"); }
+            case 155 -> { step("crowd-b"); op("tp @s -4.5 201 2.8 0 6"); }
+            case 175 -> { for (var x : mc.level.entitiesForRendering()) if (x instanceof Citizen c && c.getX() < -3.2 && c.getX() > -6 && c.getZ() < 5.5) { mc.gameMode.interact(mc.player, c, new net.minecraft.world.phys.EntityHitResult(c), net.minecraft.world.InteractionHand.MAIN_HAND); break; } }
+            case 205 -> { step("talk"); if (mc.gui.screen() instanceof TalkScreen s && s.spot("chat") instanceof int[] at) SmokeClient.click(mc, at[0], at[1]); }
+            case 232 -> step("talk-2");
+            case 236 -> { mc.gui.setScreen(null); }
+            case 275 -> op("people admin clear");
+            default -> { }
+        }
+    }
+}

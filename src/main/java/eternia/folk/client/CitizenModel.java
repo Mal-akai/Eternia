@@ -1,0 +1,82 @@
+package eternia.folk.client;
+
+import eternia.folk.Citizen;
+import eternia.folk.Look;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.util.Mth;
+
+/** A player's body with room for a hat, a skirt, a cloak, a ponytail and long ears. Where each part is painted: tools/generate_citizens.py. */
+final class CitizenModel extends HumanoidModel<CitizenModel.State> {
+    static final class State extends HumanoidRenderState {
+        Look look = Look.of(0);
+        int packed, act, id;
+        boolean child;
+        java.util.List<net.minecraft.util.FormattedCharSequence> bubble = java.util.List.of();
+    }
+    private final ModelPart brim, top, skirt, cloak, tail, plume, leftEar, rightEar;
+
+    CitizenModel(ModelPart root) {
+        super(root);
+        brim = head.getChild("brim"); top = head.getChild("top"); tail = head.getChild("tail"); plume = head.getChild("plume"); leftEar = head.getChild("left_ear"); rightEar = head.getChild("right_ear");
+        skirt = body.getChild("skirt"); cloak = body.getChild("cloak");
+    }
+
+    static LayerDefinition layer() {
+        var mesh = PlayerModel.createMesh(CubeDeformation.NONE, false);
+        var head = mesh.getRoot().getChild("head"); var body = mesh.getRoot().getChild("body");
+        head.addOrReplaceChild("brim", CubeListBuilder.create().texOffs(64, 0).addBox(-7, -7, -7, 14, 1, 14), PartPose.ZERO);
+        head.addOrReplaceChild("top", CubeListBuilder.create().texOffs(64, 15).addBox(-4.5f, -11.6f, -4.5f, 9, 5, 9, new CubeDeformation(.15f)), PartPose.ZERO);
+        head.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(104, 15).addBox(-1.5f, 0, -1, 3, 8, 2), PartPose.offset(0, -6, 5));
+        head.addOrReplaceChild("plume", CubeListBuilder.create().texOffs(104, 15).addBox(-1.5f, 0, -1, 3, 8, 2), PartPose.offsetAndRotation(0, -9.5f, 1, 1.15f, 0, 0));
+        head.addOrReplaceChild("left_ear", CubeListBuilder.create().texOffs(104, 32).addBox(0, -1, 0, 1, 2, 5), PartPose.offsetAndRotation(4, -4, -1, .35f, .45f, 0));
+        head.addOrReplaceChild("right_ear", CubeListBuilder.create().texOffs(104, 32).mirror().addBox(-1, -1, 0, 1, 2, 5), PartPose.offsetAndRotation(-4, -4, -1, .35f, -.45f, 0));
+        body.addOrReplaceChild("skirt", CubeListBuilder.create().texOffs(64, 43).addBox(-4.5f, 0, -3, 9, 11, 6), PartPose.offset(0, 11, 0));
+        body.addOrReplaceChild("cloak", CubeListBuilder.create().texOffs(96, 43).addBox(-5, 0, 0, 10, 16, 1), PartPose.offset(0, 0, 2.3f));
+        return LayerDefinition.create(mesh, 128, 64);
+    }
+
+    private static boolean skirted(String suit) { return switch (suit) { case "gown", "healer", "scholar", "ballgown", "regal" -> true; default -> false; }; }
+
+    @Override public void setupAnim(State s) {
+        super.setupAnim(s);
+        String suit = Look.SUITS[s.look.suit()];
+        boolean gown = skirted(suit), sit = s.act == Citizen.SIT;
+        brim.visible = top.visible = suit.equals("merchant") || suit.equals("farmer");
+        cloak.visible = switch (suit) { case "royalguard", "doublet", "hunter", "regal" -> !sit; default -> false; };
+        plume.visible = suit.equals("royalguard");
+        tail.visible = !plume.visible && Look.HAIR[s.look.hair()].equals("tied");
+        leftEar.visible = rightEar.visible = s.look.ears();
+        skirt.visible = gown;
+        // Children have big heads for their size.
+        if (s.child) head.xScale = head.yScale = head.zScale = 1.25f;
+        float walk = Math.min(1, s.walkAnimationSpeed);
+        cloak.xRot = .08f + walk * .55f + Mth.sin(s.ageInTicks * .06f + s.id) * .02f;
+        tail.xRot = Math.max(0, .12f + walk * .5f - head.xRot);
+        if (gown) {
+            // A step under a long skirt is a short one, and the cloth goes with it.
+            rightLeg.xRot *= .45f; leftLeg.xRot *= .45f;
+            skirt.xRot = Mth.sin(s.walkAnimationPos * .66f) * walk * .12f;
+            skirt.zRot = Mth.cos(s.walkAnimationPos * .66f) * walk * .05f;
+        }
+        float t = s.ageInTicks + s.id * 7;
+        if (sit) {
+            rightLeg.xRot = leftLeg.xRot = -1.42f; rightLeg.yRot = .12f; leftLeg.yRot = -.12f; rightLeg.zRot = leftLeg.zRot = 0;
+            rightArm.xRot = leftArm.xRot = -.62f; rightArm.zRot = -.05f; leftArm.zRot = .05f;
+            if (gown) { skirt.xRot = -1.35f; skirt.zRot = 0; }
+        } else if (s.act == Citizen.CHAT) {
+            // Both hands help to talk, never quite together.
+            rightArm.xRot = -.75f + Mth.sin(t * .19f) * .28f; rightArm.zRot = .1f + Mth.sin(t * .13f) * .16f;
+            leftArm.xRot = -.35f + Math.max(0, Mth.sin(t * .11f)) * -.55f; leftArm.zRot = -.1f - Mth.sin(t * .17f) * .1f;
+            head.xRot += Mth.sin(t * .23f) * .05f; head.zRot = Mth.sin(t * .09f) * .06f;
+        } else if (s.act == Citizen.WAVE) {
+            leftArm.xRot = -.25f; leftArm.zRot = -2.55f + Mth.sin(t * .55f) * .32f;
+        }
+    }
+}

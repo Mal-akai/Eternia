@@ -2,7 +2,7 @@
 """The people of Veyr: skin, eyes, hair, beards and clothes, each as a layer of one 128x64 texture.
 
 The game lays them over each other and colours them (eternia.folk.client.Wardrobe), so a few files make thousands of people.
-Left half: an ordinary player skin. Right half: hat brim, hat, crown, skirt, cloak, ponytail, bun and ears.
+Left half: an ordinary player skin. Right half: hat brim, hat, skirt, cloak, ponytail and ears.
 Layers named dye_*, hair_*, beard_*, skin and iris are grey and get their colour in the game; the others keep their own.
 The layout matches src/main/java/eternia/folk/client/CitizenModel.java: change both together.
 Original art. Edit this script, not its outputs. Run from anywhere: python3 tools/generate_citizens.py [sheet.png]
@@ -16,8 +16,8 @@ PARTS = {  # name: (u, v, x, y, z)
     "head": (0, 0, 8, 8, 8), "hat": (32, 0, 8, 8, 8), "body": (16, 16, 8, 12, 4), "jacket": (16, 32, 8, 12, 4),
     "rarm": (40, 16, 4, 12, 4), "rsleeve": (40, 32, 4, 12, 4), "larm": (32, 48, 4, 12, 4), "lsleeve": (48, 48, 4, 12, 4),
     "rleg": (0, 16, 4, 12, 4), "rpants": (0, 32, 4, 12, 4), "lleg": (16, 48, 4, 12, 4), "lpants": (0, 48, 4, 12, 4),
-    "brim": (64, 0, 14, 1, 14), "top": (64, 15, 9, 5, 9), "crown": (64, 29, 10, 4, 10), "skirt": (64, 43, 9, 11, 6),
-    "tail": (104, 15, 3, 8, 2), "bun": (104, 25, 4, 4, 3), "ear": (104, 32, 1, 2, 5), "cloak": (96, 43, 10, 16, 1)}
+    "brim": (64, 0, 14, 1, 14), "top": (64, 15, 9, 5, 9), "skirt": (64, 43, 9, 11, 6),
+    "tail": (104, 15, 3, 8, 2), "ear": (104, 32, 1, 2, 5), "cloak": (96, 43, 10, 16, 1)}
 LIGHT = {"up": .8, "north": .2, "east": -.1, "west": -.3, "south": -.3, "down": -1.2}
 GREY = [(86, 84, 92), (118, 116, 122), (150, 148, 152), (184, 182, 184), (214, 212, 212), (238, 237, 235)]
 SKIN = [(150, 128, 126), (182, 160, 156), (208, 188, 182), (230, 214, 208), (246, 234, 228), (255, 247, 242)]
@@ -118,7 +118,7 @@ def hair():
             l.paint("hat", lambda f, x, y, w, h: (fn(f, x, y, w, h) and (GREY, .7) if f == "up" else fn(f, x, y + (name not in ("long", "bob")), w, h)) if noise(x, y, 7, len(name)) > .12 else None)
         if name == "long":   # down over the shoulders
             l.paint("jacket", lambda f, x, y, w, h: (GREY, -.2 - (x % 3 == 0) * .6) if f == "south" and 0 < x < 7 and y < 5 - (x % 2) else (GREY, .2) if f == "up" and y > 1 else None)
-        l.paint("tail bun", lambda f, x, y, w, h: (GREY, .1 - (x % 2) * .6))
+        l.paint("tail", lambda f, x, y, w, h: (GREY, .1 - (x % 2) * .6))
         l.save("hair_" + name)
     brow = lambda f, x, y, w, h: (GREY, -.6) if f == "north" and y == 3 and x in (1, 2, 5, 6) else None
     Layer().paint("head", brow).save("brows")
@@ -219,9 +219,6 @@ def clothes():
     s.o("body", middle(GOLD, 3, 5, .2)).o("skirt", lambda f, x, y, w, h: (GOLD, .2) if f == "north" and x in (4,) or side(f) and y == 10 else None).o(sleeves, rows(WHITE, 8, 10, .3))
     spots = lambda f, x, y, w, h: DARK[1] if (x * 3 + y * 2) % 7 == 0 else (WHITE, .5)
     s.o("jacket", lambda f, x, y, w, h: spots(f, x, y, w, h) if f == "up" or side(f) and y < 3 else None).o("cloak", lambda f, x, y, w, h: spots(f, x, y, w, h) if side(f) and (y >= 14 or x in (0, 9)) else None).belt(GOLD).done()
-    crown = lambda f, x, y, w, h: ((150, 40, 60) if y == 2 and x % 4 == 1 else (GOLD, .8)) if side(f) and (y >= 2 or x % 3 == 0 and y >= 1 or x % 6 == 3) else None
-    Layer().paint("crown", crown).save("crown")
-
     s = Suit("clerk").trousers(DARK).boots(DARK, 10).o("body", every(LINEN, .7)).o(arms, rows(LINEN, 0, 10, .6)).o(arms, shoulders(LINEN)).d("jacket", lambda f, x, y, w, h: (GREY, .2) if f != "down" and not (f == "north" and x in (3, 4) and y < 6) and y < 11 else None)
     s.o("jacket", lambda f, x, y, w, h: GOLD[4] if f == "north" and (x, y) in ((1, 3), (2, 3), (1, 4), (2, 4), (3, 7), (3, 9)) else None).o("body", lambda f, x, y, w, h: (150, 44, 44) if f == "north" and x in (3, 4) and 0 < y < 5 else None).o(sleeves, rows(DARK, 5, 6, .4)).done()
 

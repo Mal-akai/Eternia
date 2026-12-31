@@ -103,6 +103,8 @@ public final class Citizen extends AbstractVillager {
     public Persona who() { return who; }
     public int look() { return entityData.get(LOOK); }
     public int act() { return entityData.get(ACT); }
+    /** For the picture run: how long they have been trying to reach the next corner, in ticks. */
+    public int late() { return late; }
     public String bubble() { return entityData.get(BUBBLE); }
     private void act(int a) { if (act() != a) entityData.set(ACT, a); }
 
@@ -234,7 +236,7 @@ public final class Citizen extends AbstractVillager {
             case "work" -> {
                 if (roams() ? r.nextInt(4) == 0 : r.nextInt(14) == 0) stroll(l, roams() ? 5 : 2, WALK);
                 if (r.nextInt(3) == 0 && !getMainHandItem().isEmpty() && !getMainHandItem().is(Items.IRON_SPEAR)) {
-                    swing(InteractionHand.MAIN_HAND);
+                    swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
                     if (who.role().equals("smith")) { playSound(SoundEvents.ANVIL_LAND, .15f, 1.4f + r.nextFloat() * .3f); }
                 }
                 if (r.nextInt(45) == 0) say(Lines.pick(Lines.strings(Lines.role(who.role()), "work"), r), 70);
@@ -280,7 +282,7 @@ public final class Citizen extends AbstractVillager {
         return false;
     }
     private boolean bed(ServerLevel l) {
-        for (var q : BlockPos.withinManhattan(blockPosition(), 8, 5, 8)) {
+        for (var q : BlockPos.betweenClosed(blockPosition().offset(-8, -1, -8), blockPosition().offset(8, 5, 8))) {
             var s = l.getBlockState(q);
             if (s.getBlock() instanceof BedBlock && s.getValue(BedBlock.PART) == BedPart.HEAD && !s.getValue(BedBlock.OCCUPIED)) { stand(); getNavigation().stop(); return startSleeping(q.immutable()); }
         }
