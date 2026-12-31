@@ -134,6 +134,12 @@ public class Beast extends PathfinderMob implements Animated {
     @Override public String modelNamespace() { return "eternia"; }
     @Override public String modelName() { return def.id(); }
     @Override public String texturePath() { return "textures/entity/creature/" + def.id() + ".png"; }
+    /** Eyes, sap and spots that shine in the dark: only creatures whose art has such a picture. */
+    private static final java.util.Map<String, Boolean> SHINES = new java.util.concurrent.ConcurrentHashMap<>();
+    @Override public String glowPath() {
+        String path = "textures/entity/creature/" + def.id() + "_glow.png";
+        return SHINES.computeIfAbsent(path, p -> Beast.class.getResource("/assets/eternia/" + p) != null) ? path : null;
+    }
     @Override public void animate(Animator.Layer body, float ageInTicks) {
         double dx = getX() - xo, dz = getZ() - zo, dy = def.flies() || def.swims() ? getY() - yo : 0;
         double speed = Math.sqrt(dx * dx + dz * dz + dy * dy);
