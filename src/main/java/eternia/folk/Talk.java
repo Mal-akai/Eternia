@@ -55,6 +55,7 @@ final class Talk {
         }
         OPEN.put(p.getUUID(), new Page(v, List.of(), 0, 0, ""));
         String carried = delivered(p, who);
+        if (carried == null) carried = Civic.delivered(p, who);
         var r = p.getRandom();
         boolean asleep = v.isSleeping();
         show(p, v, carried != null ? carried : asleep ? "Zzz... huh? {you}? It's the middle of the night..." : who.line(Bonds.level(p, who.key()) >= 2 ? "friend" : "hello", r, you(p)));
@@ -93,6 +94,7 @@ final class Talk {
                 case "seneschal" -> out.add(o("audience", "I ask for an audience", "Guild rank " + Bounties.rankName(AUDIENCE) + " and up"));
                 default -> { }
             }
+            CivicTalk.menu(p, who, out);
             if (who.story() != null && !who.story().ask().isEmpty()) out.add(o("ask", "May I ask you something?", ""));
         }
         out.add(o("chat", "How are you?", ""));
@@ -106,14 +108,14 @@ final class Talk {
         return out;
     }
 
-    private static void show(ServerPlayer p, AbstractVillager v, String text) { show(p, v, text, menu(p, v, Persona.of(v)), 0, 0); }
-    private static void show(ServerPlayer p, AbstractVillager v, String text, List<TalkSync.Option> options, int story, int part) {
+    static void show(ServerPlayer p, AbstractVillager v, String text) { show(p, v, text, menu(p, v, Persona.of(v)), 0, 0); }
+    static void show(ServerPlayer p, AbstractVillager v, String text, List<TalkSync.Option> options, int story, int part) {
         var who = Persona.of(v);
         int points = Bonds.points(p, who.key());
         OPEN.put(p.getUUID(), new Page(v, options.stream().map(TalkSync.Option::id).toList(), story, part, text));
         PacketDistributor.sendToPlayer(p, new TalkSync(v.getId(), who.name(), who.title(), Lines.text(Lines.temper(who.temper()), "title"), points, Bonds.level(points), who.say(text, you(p)), options));
     }
-    private static void shut(ServerPlayer p, AbstractVillager v) { PacketDistributor.sendToPlayer(p, new TalkSync(v.getId(), "", "", "", 0, 0, "", List.of())); OPEN.remove(p.getUUID()); }
+    static void shut(ServerPlayer p, AbstractVillager v) { PacketDistributor.sendToPlayer(p, new TalkSync(v.getId(), "", "", "", 0, 0, "", List.of())); OPEN.remove(p.getUUID()); }
 
     /** The player's answer. Anything that was not offered, or is out of reach by now, does nothing. */
     static void pick(ServerPlayer p, int entity, String id) {
@@ -125,6 +127,7 @@ final class Talk {
         var who = Persona.of(v);
         var r = p.getRandom();
         if (id.startsWith("way:")) { way(p, v, id.substring(4)); return; }
+        if (id.startsWith("civic:")) { CivicTalk.pick(p, v, who, id); return; }
         if (id.startsWith("ask")) { ask(p, v, who, id); return; }
         switch (id) {
             case "bye" -> { if (v instanceof Citizen c) c.say(who.line("bye", r, you(p)), 60); var with = v; shut(p, with); if (with instanceof Citizen c) c.goodbye(p); }
@@ -157,6 +160,7 @@ final class Talk {
                 var options = new ArrayList<TalkSync.Option>();
                 // Whoever waits for your message comes first.
                 if (Lines.favour(Bonds.favour(p).getStringOr("id", "")) instanceof Lines.Favour f && f.carries()) options.add(o("way:to_" + f.to(), "To " + title(f.to()), ""));
+                if (Civic.letter(p) instanceof Lines.Favour f) options.add(o("way:to_" + f.to(), "To " + title(f.to()), ""));
                 for (var w : WAYS.entrySet()) options.add(o("way:" + w.getKey(), w.getValue(), ""));
                 options.add(o("houses", "A Great House", "eight of them"));
                 show(p, v, "Where do you want to go?", ways(p, v, options), 0, 0);
@@ -243,13 +247,13 @@ final class Talk {
         show(p, v, "Thank you, {you}! " + (f.carries() ? "**" + whom(f.to()) + "**, remember." : "**" + f.what() + "**. I'll be here, or at home at night."));
     }
     /** Who a favour leads to: a trade, or one person by their id. */
-    private static String title(String to) { var c = Cast.PEOPLE.get(to); return c != null ? c.name() : Lines.text(Lines.role(to), "title"); }
-    private static String whom(String to) { var c = Cast.PEOPLE.get(to); return c != null ? c.name() + ", " + c.title() : "the " + title(to); }
+    static String title(String to) { var c = Cast.PEOPLE.get(to); return c != null ? c.name() : Lines.text(Lines.role(to), "title"); }
+    static String whom(String to) { var c = Cast.PEOPLE.get(to); return c != null ? c.name() + ", " + c.title() : "the " + title(to); }
+    static int have(ServerPlayer p, Lines.Favour f) { int n = 0; for (int i = 0; i < 36; i++) if (f.wants(p.getInventory().getItem(i))) n += p.getInventory().getItem(i).getCount(); return n; }
     /** Takes what was asked for, all of it or nothing. */
-    private static boolean take(ServerPlayer p, Lines.Favour f) {
-        int have = 0; var bag = p.getInventory();
-        for (int i = 0; i < 36; i++) if (f.wants(bag.getItem(i))) have += bag.getItem(i).getCount();
-        if (have < f.count()) return false;
+    static boolean take(ServerPlayer p, Lines.Favour f) {
+        var bag = p.getInventory();
+        if (have(p, f) < f.count()) return false;
         int left = f.count();
         for (int i = 0; i < 36 && left > 0; i++) if (f.wants(bag.getItem(i))) { int n = Math.min(left, bag.getItem(i).getCount()); bag.getItem(i).shrink(n); left -= n; }
         bag.setChanged();
@@ -259,10 +263,12 @@ final class Talk {
     private static String paid(ServerPlayer p, Lines.Favour f, Persona from) {
         Bonds.favour(p, null);
         Bonds.first(p, from.key(), "favour");
-        Money.reward(p, f.coins());
+        int copper = Civic.coins(p, f.coins());
+        Money.reward(p, copper);
         boolean point = Bonds.counts(p);
         if (point) Bounties.esteem(p, 1);
-        return "{+You got " + Money.format(f.coins()) + (point ? " and 1 Guild point" : "") + ".}";
+        int merit = Civic.helped(p, from);
+        return "{+You got " + Money.format(copper) + (point ? merit > 0 ? ", 1 Guild point" : " and 1 Guild point" : "") + (merit > 0 ? " and " + merit + " Merit" : "") + ".}";
     }
     /** Words carried to this person: they answer, and pay for the one who sent them. Null if there were none. */
     private static String delivered(ServerPlayer p, Persona who) {
@@ -442,11 +448,13 @@ final class Talk {
             if (l.isThundering()) can.add("thunder"); else if (l.isRaining()) can.add("rain");
             if (l.isDarkOutside()) can.add("night");
             if (rank >= 3) can.add("rank");
+            if (Civic.noble(p)) can.add("noble");
+            if (Civic.house(p) != null) can.add(Civic.house(p).id().equals(Cast.houseOf(who.key())) ? "housemate" : "house");
             if (p.getMainHandItem().is(net.minecraft.tags.ItemTags.SWORDS) || p.getMainHandItem().is(net.minecraft.tags.ItemTags.AXES)) can.add("weapon");
         }
         String key = can.isEmpty() ? "" : can.get(r.nextInt(can.size()));
         if (key.isEmpty() || !key.equals("hurt") && r.nextInt(3) == 0) return who.say(Lines.pick(Lines.strings(Lines.temper(who.temper()), "bubble").stream().filter(s -> !s.contains("{you}") || level > 0).toList(), r), you(p));
-        return Lines.pick(Lines.strings(see, key), r).replace("{you}", you(p)).replace("{rank}", Bounties.rankName(rank));
+        return Lines.pick(Lines.strings(see, key), r).replace("{you}", you(p)).replace("{rank}", Bounties.rankName(rank)).replace("{house}", Civic.house(p) == null ? "" : Civic.house(p).name());
     }
     static void forget(ServerPlayer p) { close(p); TRAILS.remove(p.getUUID()); Citizen.forget(p.getUUID()); }
 }

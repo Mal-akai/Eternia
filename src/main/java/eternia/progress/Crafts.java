@@ -34,13 +34,13 @@ public final class Crafts {
 
         final int least, most; private final String text;
         Kind(int least, int most, String text) { this.least = least; this.most = most; this.text = text; }
-        String text(int n) { return text.formatted(n).replace("rank(s)", n == 1 ? "rank" : "ranks"); }
+        public String text(int n) { return text.formatted(n).replace("rank(s)", n == 1 ? "rank" : "ranks"); }
     }
 
-    /** How much of this kind the player's ability gives now; 0 for any other kind. */
+    /** How much of this kind the player's ability gives now, plus what their Great House adds. */
     static int of(ServerPlayer p, Kind kind) {
         var pack = Packages.owned(p); var set = Buffs.set(pack);
-        return set == null || set.craft() != kind || Buffs.off(p) ? 0 : Buffs.craftAt(pack, Packages.level(p));
+        return (set == null || set.craft() != kind || Buffs.off(p) ? 0 : Buffs.craftAt(pack, Packages.level(p))) + eternia.folk.Civic.craft(p, kind.name());
     }
     public static double part(ServerPlayer p, Kind kind) { return of(p, kind) / 100.0; }
 

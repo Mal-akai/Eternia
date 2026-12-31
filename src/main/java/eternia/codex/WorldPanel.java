@@ -21,6 +21,8 @@ final class WorldPanel extends Screen {
     private static final List<Card> CARDS = load();
     private static final int TOP = 26, GREEN = 0xff93dbb6;
     private int tab, scroll, max;
+    /** From where to where the card about Veyr stands. */
+    private final int[] city = new int[2];
 
     WorldPanel() { super(Component.literal("World")); }
 
@@ -74,6 +76,8 @@ final class WorldPanel extends Screen {
         if (!exposure.isEmpty()) y = card(g, "Extreme weather", exposure, false, exposure.contains("protected for now") ? GREEN : 0xffff7a6b, y);
         int tired = WorldInfo.exhaustion();
         if (tired > 0) y = card(g, "Exhaustion " + tired + " of 5", "{-" + eternia.world.Exposure.slower(tired) + "% slower and " + eternia.world.Exposure.weaker(tired) + "% weaker.} {+Shelter eases it, and a full night's sleep removes two levels.}", false, 0xffff7a6b, y);
+        String[] veyr = eternia.folk.client.HouseScreen.summary();
+        if (veyr != null) { city[0] = y; y = card(g, "Veyr: " + veyr[0], veyr[1] + "\n**Click here** for the Great Houses.", false, Codex.GOLD, y); city[1] = y - 6; }
         String climate = WorldInfo.climate();
         if (!climate.isEmpty()) y = card(g, "Climate", climate, false, 0xffe0a050, y);
         y = card(g, WorldInfo.season(), "**" + WorldInfo.day() + "**\n" + WorldInfo.next() + " " + WorldInfo.nextHint(), false, WorldInfo.seasonColor(), y);
@@ -103,6 +107,7 @@ final class WorldPanel extends Screen {
     @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent e, boolean twice) {
         for (int i = 0; i < TABS.length; i++)
             if (Codex.inside(e.x(), e.y(), tabX(i), 4, tabX(i + 1) - tabX(i) - 2, 17)) { tab = i; scroll = 0; return true; }
+        if (tab == 0 && e.y() >= TOP && e.y() >= city[0] && e.y() < city[1]) { eternia.folk.client.HouseScreen.ask(""); return true; }
         return false;
     }
 
