@@ -89,7 +89,7 @@ public final class DisasterTest {
         var job = new Upheaval.Job(l, at, shape, true, null);
         for (int i = 0; i < 2000 && Upheaval.work(job, 1000, Integer.MAX_VALUE); i++) { /* until it is done */ }
     }
-    private static BlockPos land(ServerLevel l) {
+    static BlockPos land(ServerLevel l) {
         for (int i = 0; i < 200; i++) {
             int x = 5000 + i * 96; boolean good = true;
             for (int dx = -64; dx <= 64 && good; dx += 32) for (int dz = -64; dz <= 64; dz += 32) {
