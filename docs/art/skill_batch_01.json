@@ -1,0 +1,704 @@
+{
+  "glyphs": [
+    {
+      "id": "art_whirlwind",
+      "name": "Whirlwind",
+      "subject": "blade",
+      "accent": "swirl",
+      "theme": "PHYSICAL"
+    },
+    {
+      "id": "art_lunge",
+      "name": "Lunge",
+      "subject": "blade",
+      "accent": "thrust",
+      "theme": "PHYSICAL"
+    },
+    {
+      "id": "art_backstep",
+      "name": "Backstep",
+      "subject": "boot",
+      "accent": "back",
+      "theme": "WIND"
+    },
+    {
+      "id": "art_iron_body",
+      "name": "Iron Body",
+      "subject": "torso",
+      "accent": "rivet",
+      "theme": "EARTH"
+    },
+    {
+      "id": "art_battle_cry",
+      "name": "Battle Cry",
+      "subject": "horn",
+      "accent": "rays",
+      "theme": "SOUND"
+    },
+    {
+      "id": "art_intimidate",
+      "name": "Intimidate",
+      "subject": "skull",
+      "accent": "aura",
+      "theme": "DARK"
+    },
+    {
+      "id": "art_cleave",
+      "name": "Cleave",
+      "subject": "axe",
+      "accent": "slash",
+      "theme": "PHYSICAL"
+    },
+    {
+      "id": "art_rising_strike",
+      "name": "Rising Strike",
+      "subject": "fist",
+      "accent": "rise",
+      "theme": "PHYSICAL"
+    },
+    {
+      "id": "art_skull_bash",
+      "name": "Skull Bash",
+      "subject": "skull",
+      "accent": "impact",
+      "theme": "PHYSICAL"
+    },
+    {
+      "id": "art_adrenaline",
+      "name": "Adrenaline",
+      "subject": "heart",
+      "accent": "bolt",
+      "theme": "PHYSICAL"
+    },
+    {
+      "id": "art_leap",
+      "name": "Great Leap",
+      "subject": "boot",
+      "accent": "rise",
+      "theme": "WIND"
+    },
+    {
+      "id": "art_ground_pound",
+      "name": "Ground Pound",
+      "subject": "fist",
+      "accent": "crack",
+      "theme": "EARTH"
+    },
+    {
+      "id": "art_second_skin",
+      "name": "Second Skin",
+      "subject": "torso",
+      "accent": "shield",
+      "theme": "EARTH"
+    },
+    {
+      "id": "art_hamstring",
+      "name": "Hamstring",
+      "subject": "blade",
+      "accent": "cut",
+      "theme": "PHYSICAL"
+    },
+    {
+      "id": "art_last_stand",
+      "name": "Last Stand",
+      "subject": "shield",
+      "accent": "heart",
+      "theme": "PHYSICAL"
+    },
+    {
+      "id": "art_meditate",
+      "name": "Meditate",
+      "subject": "lotus",
+      "accent": "breath",
+      "theme": "TAO"
+    },
+    {
+      "id": "spell_ember_pin",
+      "name": "Ember Pin",
+      "subject": "flame",
+      "accent": "thrust",
+      "theme": "FIRE"
+    },
+    {
+      "id": "spell_ice_lance",
+      "name": "Ice Lance",
+      "subject": "shard",
+      "accent": "thrust",
+      "theme": "ICE"
+    },
+    {
+      "id": "spell_water_jet",
+      "name": "Water Jet",
+      "subject": "droplet",
+      "accent": "thrust",
+      "theme": "WATER"
+    },
+    {
+      "id": "spell_stone_bullet",
+      "name": "Stone Bullet",
+      "subject": "boulder",
+      "accent": "trail",
+      "theme": "EARTH"
+    },
+    {
+      "id": "spell_wind_cutter",
+      "name": "Wind Cutter",
+      "subject": "crescent",
+      "accent": "slash",
+      "theme": "WIND"
+    },
+    {
+      "id": "spell_flame_wall",
+      "name": "Flame Burst",
+      "subject": "flame",
+      "accent": "rays",
+      "theme": "FIRE"
+    },
+    {
+      "id": "spell_frost_nova",
+      "name": "Frost Nova",
+      "subject": "snow",
+      "accent": "burst",
+      "theme": "ICE"
+    },
+    {
+      "id": "spell_holy_light",
+      "name": "Holy Light",
+      "subject": "cross",
+      "accent": "rays",
+      "theme": "LIGHT"
+    },
+    {
+      "id": "spell_shadow_bind",
+      "name": "Shadow Bind",
+      "subject": "chain",
+      "accent": "knot",
+      "theme": "DARK"
+    },
+    {
+      "id": "spell_barrier",
+      "name": "Barrier",
+      "subject": "shield",
+      "accent": "ring",
+      "theme": "TAO"
+    },
+    {
+      "id": "spell_foldstep",
+      "name": "Foldstep",
+      "subject": "portal",
+      "accent": "back",
+      "theme": "TAO"
+    },
+    {
+      "id": "spell_quicken_circuit",
+      "name": "Quicken Circuit",
+      "subject": "bolt",
+      "accent": "circuit",
+      "theme": "LIGHTNING"
+    },
+    {
+      "id": "spell_cure",
+      "name": "Cure",
+      "subject": "vial",
+      "accent": "cross",
+      "theme": "NATURE"
+    },
+    {
+      "id": "spell_gravity",
+      "name": "Gravity",
+      "subject": "orb",
+      "accent": "fall",
+      "theme": "DARK"
+    },
+    {
+      "id": "spell_static_bloom",
+      "name": "Static Bloom",
+      "subject": "bolt",
+      "accent": "burst",
+      "theme": "LIGHTNING"
+    },
+    {
+      "id": "spell_meteor",
+      "name": "Meteor",
+      "subject": "boulder",
+      "accent": "flame",
+      "theme": "FIRE"
+    },
+    {
+      "id": "spell_blizzard",
+      "name": "Blizzard",
+      "subject": "snow",
+      "accent": "swirl",
+      "theme": "ICE"
+    },
+    {
+      "id": "spell_heat_sense",
+      "name": "Heat Sense",
+      "subject": "eye",
+      "accent": "flame",
+      "theme": "FIRE"
+    },
+    {
+      "id": "spell_danger_sense",
+      "name": "Danger Sense",
+      "subject": "eye",
+      "accent": "alert",
+      "theme": "TAO"
+    },
+    {
+      "id": "spell_night_eye",
+      "name": "Night Eye",
+      "subject": "eye",
+      "accent": "moon",
+      "theme": "DARK"
+    },
+    {
+      "id": "spell_water_walk",
+      "name": "Aquatic Grace",
+      "subject": "boot",
+      "accent": "water",
+      "theme": "WATER"
+    },
+    {
+      "id": "spell_wind_cradle",
+      "name": "Wind Cradle",
+      "subject": "feather",
+      "accent": "cradle",
+      "theme": "WIND"
+    },
+    {
+      "id": "spell_poison_cloud",
+      "name": "Poison Mist",
+      "subject": "cloud",
+      "accent": "skull",
+      "theme": "NATURE"
+    },
+    {
+      "id": "spell_soul_drain",
+      "name": "Soul Drain",
+      "subject": "heart",
+      "accent": "pull",
+      "theme": "DARK"
+    },
+    {
+      "id": "dragon_eye",
+      "name": "Dragon Eye",
+      "subject": "dragon_eye",
+      "accent": "glint",
+      "theme": "TAO"
+    },
+    {
+      "id": "dragon_claw",
+      "name": "Dragon Claw",
+      "subject": "claws",
+      "accent": "slash",
+      "theme": "PHYSICAL"
+    },
+    {
+      "id": "dragon_wings",
+      "name": "Dragon Wings",
+      "subject": "wings",
+      "accent": "rise",
+      "theme": "WIND"
+    },
+    {
+      "id": "dragon_tail",
+      "name": "Tail Sweep",
+      "subject": "tail",
+      "accent": "swirl",
+      "theme": "WIND"
+    },
+    {
+      "id": "dragon_breath",
+      "name": "Dragon Breath",
+      "subject": "dragon_head",
+      "accent": "flame",
+      "theme": "FIRE"
+    },
+    {
+      "id": "dragons_presence",
+      "name": "Dragon's Presence",
+      "subject": "dragon_head",
+      "accent": "rays",
+      "theme": "TAO"
+    },
+    {
+      "id": "dragonification",
+      "name": "Dragonification",
+      "subject": "dragon_head",
+      "accent": "wings",
+      "theme": "TAO"
+    },
+    {
+      "id": "demon_dematerialize",
+      "name": "Dematerialize",
+      "subject": "ghost",
+      "accent": "fade",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_mana_sense",
+      "name": "Mana Sense",
+      "subject": "eye",
+      "accent": "orb",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_art_hellspark",
+      "name": "Hellspark",
+      "subject": "flame",
+      "accent": "bolt",
+      "theme": "FIRE"
+    },
+    {
+      "id": "demon_art_pickpocket",
+      "name": "Pickpocket the Soul",
+      "subject": "hand",
+      "accent": "orb",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_art_dread",
+      "name": "Dread Parade",
+      "subject": "skull",
+      "accent": "swarm",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_art_step",
+      "name": "Umbral Step",
+      "subject": "boot",
+      "accent": "portal",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_magic_sight",
+      "name": "Magical Sight",
+      "subject": "eye",
+      "accent": "circuit",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_art_grave",
+      "name": "Grave Hands",
+      "subject": "hands",
+      "accent": "rise",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_art_nightfall",
+      "name": "Nightfall Decree",
+      "subject": "moon",
+      "accent": "fall",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_exorcism",
+      "name": "Exorcism",
+      "subject": "ghost",
+      "accent": "cross",
+      "theme": "LIGHT"
+    },
+    {
+      "id": "demon_possess",
+      "name": "Possession",
+      "subject": "mask",
+      "accent": "arrow",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_command",
+      "name": "Command",
+      "subject": "crown",
+      "accent": "chain",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_threshold",
+      "name": "Between Worlds",
+      "subject": "portal",
+      "accent": "key",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_deal",
+      "name": "Soul Deal",
+      "subject": "scroll",
+      "accent": "flame",
+      "theme": "FIRE"
+    },
+    {
+      "id": "demon_judge",
+      "name": "Judgement",
+      "subject": "scales",
+      "accent": "cross",
+      "theme": "LIGHT"
+    },
+    {
+      "id": "demon_soul_sight",
+      "name": "Soul Sight",
+      "subject": "heart",
+      "accent": "eye",
+      "theme": "TAO"
+    },
+    {
+      "id": "demon_death_ward",
+      "name": "Death Ward",
+      "subject": "skull",
+      "accent": "shield",
+      "theme": "LIGHT"
+    },
+    {
+      "id": "demon_humility",
+      "name": "Bow Your Head",
+      "subject": "crown",
+      "accent": "fall",
+      "theme": "PSYCHIC"
+    },
+    {
+      "id": "demon_charity",
+      "name": "Take Mine",
+      "subject": "hands",
+      "accent": "heart",
+      "theme": "HEALING"
+    },
+    {
+      "id": "demon_chastity",
+      "name": "Hands Off",
+      "subject": "hand",
+      "accent": "shield",
+      "theme": "LIGHT"
+    },
+    {
+      "id": "demon_kindness",
+      "name": "Be Nice",
+      "subject": "heart",
+      "accent": "aura",
+      "theme": "PSYCHIC"
+    },
+    {
+      "id": "demon_temperance",
+      "name": "That's Enough",
+      "subject": "chalice",
+      "accent": "seal",
+      "theme": "LIGHT"
+    },
+    {
+      "id": "demon_patience",
+      "name": "I Saw That Coming",
+      "subject": "hourglass",
+      "accent": "eye",
+      "theme": "PSYCHIC"
+    },
+    {
+      "id": "demon_diligence",
+      "name": "Get To Work",
+      "subject": "hammer",
+      "accent": "bolt",
+      "theme": "HEALING"
+    },
+    {
+      "id": "demon_pride",
+      "name": "Know Your Place",
+      "subject": "crown",
+      "accent": "rays",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_greed",
+      "name": "Mine Now",
+      "subject": "hand",
+      "accent": "coin",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_lust",
+      "name": "Love Me",
+      "subject": "heart",
+      "accent": "chain",
+      "theme": "PSYCHIC"
+    },
+    {
+      "id": "demon_envy",
+      "name": "Anything You Can Do",
+      "subject": "mask",
+      "accent": "echo",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_gluttony",
+      "name": "Eat Magic",
+      "subject": "jaws",
+      "accent": "orb",
+      "theme": "DARK"
+    },
+    {
+      "id": "demon_wrath",
+      "name": "Say That Again",
+      "subject": "fist",
+      "accent": "flame",
+      "theme": "FIRE"
+    },
+    {
+      "id": "demon_sloth",
+      "name": "Five More Minutes",
+      "subject": "hourglass",
+      "accent": "ice",
+      "theme": "ICE"
+    },
+    {
+      "id": "demon_wish",
+      "name": "Your Wish, My Problem",
+      "subject": "lamp",
+      "accent": "rays",
+      "theme": "LIGHT"
+    },
+    {
+      "id": "demon_prank",
+      "name": "Harmless Prank",
+      "subject": "mask",
+      "accent": "spark",
+      "theme": "PSYCHIC"
+    },
+    {
+      "id": "demon_beast",
+      "name": "Beast Form",
+      "subject": "claws",
+      "accent": "fangs",
+      "theme": "PHYSICAL"
+    },
+    {
+      "id": "spell_rime_splinter",
+      "name": "Rime Splinter",
+      "subject": "shard",
+      "accent": "ice",
+      "theme": "ICE"
+    },
+    {
+      "id": "spell_wayfarers_pulse",
+      "name": "Wayfarer's Pulse",
+      "subject": "boot",
+      "accent": "pulse",
+      "theme": "WIND"
+    },
+    {
+      "id": "spell_campfire_spark",
+      "name": "Campfire Spark",
+      "subject": "campfire",
+      "accent": "spark",
+      "theme": "FIRE"
+    },
+    {
+      "id": "spell_hammer_echo",
+      "name": "Hammer Echo",
+      "subject": "hammer",
+      "accent": "echo",
+      "theme": "SOUND"
+    },
+    {
+      "id": "spell_aions_tactical_withdrawal",
+      "name": "Aion's Tactical Withdrawal",
+      "subject": "boot",
+      "accent": "smoke",
+      "theme": "WIND"
+    },
+    {
+      "id": "spell_floor_tax",
+      "name": "Floor Tax",
+      "subject": "coin",
+      "accent": "crack",
+      "theme": "EARTH"
+    },
+    {
+      "id": "spell_lesser_public_humiliation",
+      "name": "Lesser Public Humiliation",
+      "subject": "face",
+      "accent": "rise",
+      "theme": "LIGHT"
+    },
+    {
+      "id": "spell_recreational_sneezing",
+      "name": "Recreational Sneezing",
+      "subject": "face",
+      "accent": "wind",
+      "theme": "WIND"
+    },
+    {
+      "id": "spell_glimmer_sight",
+      "name": "Glimmer Sight",
+      "subject": "eye",
+      "accent": "glint",
+      "theme": "LIGHT"
+    },
+    {
+      "id": "spell_river_gills",
+      "name": "River Gills",
+      "subject": "gills",
+      "accent": "water",
+      "theme": "WATER"
+    },
+    {
+      "id": "spell_root_tide",
+      "name": "Root Tide",
+      "subject": "root",
+      "accent": "wave",
+      "theme": "EARTH"
+    },
+    {
+      "id": "spell_sapbound_renewal",
+      "name": "Sapbound Renewal",
+      "subject": "leaf",
+      "accent": "heart",
+      "theme": "LIGHT"
+    },
+    {
+      "id": "spell_prism_shear",
+      "name": "Prism Shear",
+      "subject": "prism",
+      "accent": "slash",
+      "theme": "LIGHT"
+    },
+    {
+      "id": "spell_veiled_footfall",
+      "name": "Veiled Footfall",
+      "subject": "boot",
+      "accent": "veil",
+      "theme": "DARK"
+    },
+    {
+      "id": "spell_favour_of_cinders",
+      "name": "Favour of Cinders",
+      "subject": "shield",
+      "accent": "flame",
+      "theme": "LIGHT"
+    },
+    {
+      "id": "spell_debt_of_ashes",
+      "name": "Debt of Ashes",
+      "subject": "scroll",
+      "accent": "fall",
+      "theme": "DARK"
+    },
+    {
+      "id": "spell_mutual_aid",
+      "name": "Mutual Aid",
+      "subject": "hands",
+      "accent": "cross",
+      "theme": "LIGHT"
+    },
+    {
+      "id": "spell_glacier_stamp",
+      "name": "Glacier Stamp",
+      "subject": "shard",
+      "accent": "crack",
+      "theme": "ICE"
+    },
+    {
+      "id": "magic_sense",
+      "name": "Magic Sense",
+      "subject": "eye",
+      "accent": "mist",
+      "theme": "TAO"
+    }
+  ]
+}

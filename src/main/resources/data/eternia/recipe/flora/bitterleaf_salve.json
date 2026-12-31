@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:bitterleaf",
+    "minecraft:honeycomb",
+    "minecraft:glass_bottle",
+    "eternia:bitterleaf"
+  ],
+  "result": {
+    "id": "eternia:bitterleaf_salve",
+    "count": 1
+  }
+}

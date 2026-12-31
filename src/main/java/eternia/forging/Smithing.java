@@ -23,7 +23,7 @@ public final class Smithing {
         }
     }
     static final Metal[] METALS=Metal.values();
-    static final String[] TOOLS={"Sword","Pickaxe","Axe","Helmet","Chestplate","Leggings","Boots"};
+    static final String[] TOOLS={"Sword","Pickaxe","Axe","Helmet","Chestplate","Leggings","Boots","Dagger","Warhammer"};
     static final String[] GRIPS={"Oak","Leather","Heartwood"};
     static final String[] RARITY={"Common","Uncommon","Rare","Epic","Legendary","Mythic","Transcendent"};
     static final String[] STAGES={"Crucible","Anvil","Quench","Grindstone","Finished"};
@@ -40,8 +40,9 @@ public final class Smithing {
     // Four equal measures, with at most three distinct metals. The guard or binding costs one extra.
     record Plan(int tool,Metal a,Metal b,Metal c,Metal d,Metal support,int grip){
         Metal[] mix(){return new Metal[]{a,b,c,d};}
-        boolean armour(){return tool>=3;}
-        String supportName(){return armour()?"Reinforcement":tool==0?"Guard":"Binding";}
+        boolean armour(){return tool>=3&&tool<=6;}
+        boolean sword(){return tool==0||tool==7;}
+        String supportName(){return armour()?"Reinforcement":sword()?"Guard":"Binding";}
         String gripName(){return armour()?"Lining":"Grip";}
         String alloyKey(){
             char[] m=code().substring(1,5).toCharArray();
@@ -72,14 +73,17 @@ public final class Smithing {
             int body=Arrays.stream(mix()).mapToInt(m->m.tough).sum();
             int ranks=Arrays.stream(mix()).mapToInt(m->m.rank).sum();
             // Rarer metal lasts longer, so a hand-forged Mythril or Star Metal blade outlives the one from a crafting table.
-            return (int)Math.round((body*13+support.tough*(tool==0?9:5)+grip*22)*(1+ranks*(armour()?.04:.2))*factor(quality));
+            return (int)Math.round((body*13+support.tough*(sword()?9:5)+grip*22)*(1+ranks*(armour()?.04:.2))*factor(quality));
         }
         boolean high(){return hardness()>=28;}
-        double swing(){return (tool==0?1.6:tool==1?1.2:high()?1.0:.9)+speed();}
+        double swing(){return (tool==0?1.6:tool==1?1.2:tool==7?2.4:tool==8?.7:high()?1.0:.9)+speed();}
         /** Full attack damage, as the tooltip shows it. The metal decides most of it and craftsmanship the rest. */
-        double hit(int quality){
-            double edge=Arrays.stream(mix()).mapToInt(m->m.edge).average().orElseThrow()*(tool==0?1:tool==1?.6:1.35);
-            return Math.round((edge+support.hard*.1)*factor(quality)*10)/10.0;
+        double hit(int quality){return hit(quality,0);}
+        double hit(int quality,int growth){
+            double edge=Arrays.stream(mix()).mapToInt(m->m.edge).average().orElseThrow()*
+                (tool==0?1:tool==1?.6:tool==7?.60:tool==8?1.55:1.35);
+            // Quality and evolution are percentages of the same written edge, never multiplied together.
+            return Math.round((edge+support.hard*.1)*(factor(quality)+.1*growth)*10)/10.0;
         }
         double speed(){return (24-weight())*.012+grip*.055-(support.weight-5)*.012;}
         /** Nth Metal is a fragment of the Garden: nothing solid made of it wears out, and it only yields to an enchanted forge. */
@@ -100,7 +104,7 @@ public final class Smithing {
         }
         String code(){return ""+tool+a.ordinal()+b.ordinal()+c.ordinal()+d.ordinal()+support.ordinal()+grip;}
         static Plan parse(String s){
-            if(!s.matches("[0-6][0-8]{5}[0-2]"))return null;
+            if(!s.matches("[0-8][0-8]{5}[0-2]"))return null;
             var p=new Plan(s.charAt(0)-48,METALS[s.charAt(1)-48],METALS[s.charAt(2)-48],
                 METALS[s.charAt(3)-48],METALS[s.charAt(4)-48],METALS[s.charAt(5)-48],s.charAt(6)-48);
             return Arrays.stream(p.mix()).distinct().count()<=3?p:null;
@@ -128,7 +132,7 @@ public final class Smithing {
             Random random=new Random(seed);
             slag=2+hard/2+random.nextInt(2);
             int[][] designs={{6,6,5,5,4,3,1},{1,3,5,7,5,3,1},{3,4,5,6,6,6,5},
-                {3,5,6,7,6,5,3},{6,7,5,4,5,7,6},{7,6,5,2,5,6,7},{5,5,2,1,2,5,5}};
+                {3,5,6,7,6,5,3},{6,7,5,4,5,7,6},{7,6,5,2,5,6,7},{5,5,2,1,2,5,5},{4,4,3,3,2,2,1},{7,7,4,3,4,7,7}};
             for(int i=0;i<7;i++){
                 target[i]=designs[p.tool][i];
                 shape[i]=Math.min(9,target[i]+1+random.nextInt(2+hard/2));

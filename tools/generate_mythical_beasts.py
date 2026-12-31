@@ -322,6 +322,9 @@ def paint(w, h, mat, face, info, seed):
                 v = 1.5 + 3 * t + {'up': .8, 'north': .3, 'south': 0, 'down': -.6, 'east': 1.2}[face] + .8 * chip + (1.1 if rim else 0) + (.9 if (i + j * 2 + seed) % 9 < 2 else 0)
                 if t < .3 and chip + (t - .12) * 7 < 0: c = tone(HORN if mat == 'glass' else HIDE, 1.6 + chip)          # still stained with the stone it broke through
                 else: c = tone(r, v); hot = max(1, int(255 * (1 - t * .92))) if v > 2 or mat == 'violet' else 0
+            elif mat in ('nacre','navy'):
+                grain=abs((i*.3+1.3*smooth(i*.14,j*.11,seed))%1-.5)*2
+                c=tone(NACRE if mat=='nacre' else NAVY,3.8+facing-1.5*down+.8*chip+.7*(grain-.5)+(1 if j==0 else -.6 if j==h-1 else 0))
             elif mat in ('staghide','bark','staghoof','root','leaf','runic','ember'):
                 if mat == 'ember':
                     c = tone(EMBER, 4.4 + facing + .6*chip + (1 if j==0 else 0)); hot = 255
@@ -633,7 +636,86 @@ def cindervow():
     A['death']=clip(5.5,False,{**down,('body',R):lambda t:[0,0,75*ease(t,1,4)],('body',P):lambda t:[0,-32*fall(t)-8*ease(t,1,4),0]})
     return 'cindervow',A
 
-BEASTS = (aurelith, deposit, ohmen, cindervow)
+NACRE = ramp('526779 8196a9 a9becd cadce4 e1eced f3f8f6 fffffc')
+NAVY = ramp('080f24 14233d 1f3456 304b6d 49688a 718ca5 a8bdd1')
+
+def nacreveil():
+    bone('root',None,(0,0,0)); bone('body','root',(0,52,3))
+    bone('chest','body',(0,54,-25)); bone('hips','body',(0,50,30))
+    bone('neck1','chest',(0,60,-36)); bone('head','neck1',(0,67,-58))
+    bone('jaw','head',(0,60,-58)); bone('hoard','body',(0,76,8))
+    flank('body',(0,52,30),(0,56,-22),66,44,'nacre')
+    flank('hips',(0,48,51),(0,52,24),48,36,'nacre')
+    flank('chest',(0,54,-12),(0,59,-40),54,40,'navy')
+    flank('neck1',(0,59,-32),(0,67,-58),34,30,'nacre')
+    flank('head',(0,68,-49),(0,68,-69),37,27,'nacre')
+    flank('head',(0,67,-65),(0,63,-96),23,17,'nacre')
+    flank('head',(0,64,-93),(0,61,-103),16,11,'navy')
+    flank('jaw',(0,60,-62),(0,55,-95),21,9,'navy')
+    flank('jaw',(0,55,-91),(0,58,-102),15,7,'nacre')
+    for side,m in (('left',1),('right',-1)):
+        def pos(p): return (m*p[0],p[1],p[2])
+        def sx(x,w): return x if m>0 else -x-w
+        # White, overlapping cheek shields reveal the dark mouth slit and bright ice-blue eyes.
+        bar('head',pos((15,71,-52)),pos((12,68,-79)),7,10,'navy',1)
+        box('head',[sx(14,3),67,-69],[3,5,10],'spark',[0,m*7,0])
+        bar('head',pos((16,75,-50)),pos((12,72,-71)),7,5,'nacre',1)
+        box('head',[sx(7,2),63,-98],[2,3,4],'navy')
+        for z in (-72,-79,-86):
+            bar('jaw',pos((7,59,z)),pos((7,62,z-1)),2.8,2.8,'nacre',.4)
+        # Chitin overlapping the sides, with raised ridges at each seam.
+        for i,z in enumerate((-29,-11,8,27,41)):
+            b='chest' if i==0 else 'hips' if i>=3 else 'body'
+            x=22 if i in (0,4) else 29
+            bar(b,pos((x,66,z-8)),pos((x+3,43,z+3)),7,15,'navy',1)
+            bar(b,pos((x+2,68,z-8)),pos((x+4,49,z+1)),7,12,'nacre',1)
+        # Eight independent, three-jointed, bowed limbs. Ivory scutes over navy joints.
+        for i,(z,kz,fz) in enumerate(((-32,-57,-72),(-12,-31,-39),(11,22,30),(33,55,72))):
+            p=pos((24,54,z));q=pos((56+(-1 if i in (0,3) else 5),74,kz))
+            r=pos((75,12,fz));t=pos((83,1,fz+(-4 if i<2 else 4)))
+            leg=side+'leg'+str(i); shin=leg+'_shin'; foot=leg+'_foot'
+            bone(leg,'body',p);bone(shin,leg,q);bone(foot,shin,r)
+            flank(leg,p,q,14,13,'navy',1)
+            pp=tuple(p[k]+(q[k]-p[k])*.12 for k in range(3)); qq=tuple(p[k]+(q[k]-p[k])*.87 for k in range(3))
+            bar(leg,pp,qq,12,17,'nacre',1)
+            flank(shin,q,r,10,12,'navy',1)
+            joint=tuple(q[k]+(r[k]-q[k])*.33 for k in range(3))
+            bar(shin,q,joint,11,14,'nacre',1)
+            low=tuple(q[k]+(r[k]-q[k])*.72 for k in range(3))
+            bar(shin,low,r,7,10,'nacre',.6)
+            bar(foot,r,t,7,8,'navy',.6)
+            bar(foot,t,pos((86,0,fz+(-7 if i<2 else 7))),4,5,'nacre',.4)
+            box(leg,[q[0]-5,q[1]-4,q[2]-5],[10,8,10],'navy')
+    # Mineral growths are individual angled hexagonal prisms, with multiple crystal shoulders.
+    for seed,(p,d,size) in enumerate((((0,75,-16),(0,1,-.3),28),((0,77,14),(0,1,.1),40),((0,69,43),(0,1,.35),24),((19,68,7),(.65,1,0),26),((-19,68,7),(-.65,1,0),25))):
+        cluster('hoard',p,d,size,['glass','glass','glass','glass'],.55,seed+3)
+    R,P='rotation','position'; A={}
+    A['idle']=clip(4,True,{('body','scale'):lambda t:[1+.012*S(t*math.tau/4),1+.018*S(t*math.tau/4),1],('head',R):lambda t:[2*S(t*math.tau/4),5*S(t*math.tau/4),0]})
+    gait={('body',P):lambda t:[0,1.2*abs(S(t*math.tau/1.2)),0],('head',R):lambda t:[2*S(t*math.tau/1.2),0,0]}
+    for side in ('left','right'):
+        for i in range(4):
+            name=side+'leg'+str(i); phase=0 if ((i%2==0)==(side=='left')) else math.pi; m=1 if side=='left' else -1
+            gait[(name,R)]=(lambda p,m:lambda t:[0,18*S(t*math.tau/1.2+p),m*9*max(0,S(t*math.tau/1.2+p))])(phase,m)
+            gait[(name+'_shin',R)]=(lambda p,m:lambda t:[0,0,-m*20*max(0,S(t*math.tau/1.2+p))])(phase,m)
+    A['walk']=clip(1.2,True,gait)
+    A['bite']=clip(1.6,False,{('neck1',R):lambda t:[-14*pulse(t,0,.45,.65)+18*pulse(t,.5,.8,1.6),0,0],('jaw',R):lambda t:[-36*pulse(t,.14,.65,.85),0,0],('body',P):lambda t:[0,0,-8*pulse(t,.42,.8,1.6)]})
+    pinch={('body',P):lambda t:[0,8*pulse(t,0,.8,1.1),0]}
+    for i in (0,1):
+        pinch[('{s}leg'+str(i),R)]=lambda t:[0,-32*pulse(t,0,.9,1.3),24*pulse(t,0,.8,1.1)]
+        pinch[('{s}leg'+str(i)+'_shin',R)]=lambda t:[0,50*pulse(t,.4,1.1,2),-22*pulse(t,0,.8,1.1)]
+    A['pincer']=clip(2,False,pinch)
+    for name,L in [('prism',2.9),('kaleidoscope',5.2)]:
+        A[name]=clip(L,False,{('head',R):lambda t,L=L:[-18*pulse(t,0,L*.64,L),8*S(t*4)*pulse(t,.2,L*.6,L),0],('hoard','scale'):lambda t,L=L:[1+.07*pulse(t,0,L*.66,L)]*3,('body',P):lambda t,L=L:[0,3*pulse(t,0,L*.65,L),0]})
+    crouch={('body',P):lambda t:[0,-20*ease(t,0,.8),0],('neck1',R):lambda t:[14*ease(t,0,.8),0,0],('head',R):lambda t:[18*ease(t,0,.8),0,0]}
+    for i in range(4):
+        crouch[('{s}leg'+str(i),R)]=lambda t:[0,0,15*ease(t,0,.8)]
+        crouch[('{s}leg'+str(i)+'_shin',R)]=lambda t:[0,0,-24*ease(t,0,.8)]
+    A['cracked']=clip(3,False,crouch)
+    A['arrive']=clip(2.2,False,{('root','scale'):lambda t:[max(.02,ease(t,0,.75))]*3,('head',R):lambda t:[-10*pulse(t,.6,1.3,2.2),0,0]})
+    A['death']=clip(6.5,False,{**crouch,('body',R):lambda t:[0,0,38*ease(t,1,5)],('body',P):lambda t:[0,-20*ease(t,0,.8)-10*ease(t,1,5),0]})
+    return 'nacreveil',A
+
+BEASTS = (aurelith, deposit, ohmen, cindervow, nacreveil)
 
 # ---------------------------------------------------------------- items, recipe, loot, names
 def shard_icon(d, p, q, w, r):
@@ -663,18 +745,24 @@ def icon(name):
         d.polygon([(7,3),(10,5),(11,8),(8,12),(5,9),(5,5)],fill=EMBER[4],outline=EMBER[1])
         d.line([(7,4),(6,7),(8,9),(8,11)],fill=EMBER[6],width=2)
         d.line([(2,7),(4,6),(5,11),(9,13),(13,10)],fill=ROOT[4],width=2); d.point([(3,4),(11,5)],fill=ROOT[6])
+    elif name == 'prism_shard':
+        shard_icon(d,(5,14),(10,1),3,SPARK); d.line([(5,12),(9,4)],fill=NACRE[6]); d.point([(2,5),(13,11)],fill=SPARK[5])
+    elif name == 'prismheart':
+        d.polygon([(7,1),(12,3),(15,8),(12,13),(8,15),(3,12),(1,7),(4,2)],fill=NAVY[2],outline=NAVY[0])
+        d.line([(2,7),(4,3),(7,2)],fill=NACRE[5],width=2); d.line([(9,13),(13,10),(13,6)],fill=NACRE[4],width=2)
+        shard_icon(d,(5,12),(8,2),2.8,SPARK); shard_icon(d,(10,11),(13,5),1.5,SPARK)
     else:                                                     # the heart, still in its crust
         shard_icon(d, (5, 11), (1, 4), 1.6, GOLD); shard_icon(d, (10, 11), (14, 4), 1.6, GOLD); shard_icon(d, (7.5, 13), (7.5, 0), 2.6, VIOLET); shard_icon(d, (5, 13), (4, 6), 1.3, VIOLET); shard_icon(d, (10, 13), (11, 6), 1.3, VIOLET)
         d.polygon([(1, 11), (4, 10), (6, 12), (9, 12), (11, 10), (14, 11), (12, 15), (3, 15)], fill=SLAB[2], outline=SLAB[0]); d.line([(4, 12), (6, 14)], fill=GOLD[4]); d.line([(10, 13), (12, 12)], fill=GOLD[4]); d.point([(7, 13), (8, 13)], fill=SLAB[5])
     return im
 NAMES = {'itemGroup.eternia.mythical': 'Eternia • Mythical Beasts', 'entity.eternia.aurelith': 'Aurelith, the Living Hoard', 'entity.eternia.gold_deposit': 'Deposit',
          'item.eternia.down_payment': 'Down Payment', 'item.eternia.spare_change': 'Spare Change', 'item.eternia.trust_fund': 'Trust Fund',
-         'entity.eternia.ohmen': 'Ohmen, the Short Circuit', 'item.eternia.loose_wire': 'Loose Wire', 'item.eternia.main_breaker': 'Main Breaker', 'entity.eternia.cindervow': 'Cindervow, the Forest’s Witness', 'item.eternia.ember_root': 'Ember Root', 'item.eternia.cinderheart': 'Cinderheart'}
+         'entity.eternia.ohmen': 'Ohmen, the Short Circuit', 'item.eternia.loose_wire': 'Loose Wire', 'item.eternia.main_breaker': 'Main Breaker', 'entity.eternia.cindervow': 'Cindervow, the Forest’s Witness', 'item.eternia.ember_root': 'Ember Root', 'item.eternia.cinderheart': 'Cinderheart', 'entity.eternia.nacreveil': 'Nacreveil, the Prism Weaver', 'item.eternia.prism_shard': 'Prism Shard', 'item.eternia.prismheart': 'Prismheart'}
 def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + '\n')
 def goods():
     data = ASSETS.parents[1] / 'data/eternia'; (ASSETS / 'textures/item/mythical').mkdir(parents=True, exist_ok=True)
-    for name in ('down_payment', 'spare_change', 'trust_fund', 'loose_wire', 'main_breaker', 'ember_root', 'cinderheart'):
+    for name in ('down_payment', 'spare_change', 'trust_fund', 'loose_wire', 'main_breaker', 'ember_root', 'cinderheart', 'prism_shard', 'prismheart'):
         icon(name).save(ASSETS / f'textures/item/mythical/{name}.png')
         write(ASSETS / f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'eternia:item/{name}'}})
         write(ASSETS / f'models/item/{name}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'eternia:item/mythical/{name}'}})
@@ -682,6 +770,7 @@ def goods():
     write(data / 'loot_table/entities/aurelith.json', {'type': 'minecraft:entity', 'pools': [pool('eternia:trust_fund', 1, 1), pool('eternia:spare_change', 12, 20), pool('minecraft:gold_block', 12, 24), pool('minecraft:amethyst_block', 8, 16)]})
     write(data / 'loot_table/entities/ohmen.json', {'type': 'minecraft:entity', 'pools': [pool('eternia:main_breaker', 1, 1), pool('eternia:loose_wire', 12, 20), pool('minecraft:copper_block', 16, 32), pool('minecraft:redstone_block', 12, 24)]})
     write(data / 'loot_table/entities/cindervow.json', {'type': 'minecraft:entity', 'pools': [pool('eternia:cinderheart',1,1), pool('eternia:ember_root',12,20), pool('minecraft:rooted_dirt',16,32), pool('minecraft:orange_dye',12,24)]})
+    write(data / 'loot_table/entities/nacreveil.json', {'type': 'minecraft:entity', 'pools': [pool('eternia:prismheart',1,1), pool('eternia:prism_shard',12,20), pool('minecraft:amethyst_block',12,24), pool('minecraft:quartz_block',12,24)]})
     lang = ASSETS / 'lang/en_us.json'; words = json.loads(lang.read_text()); words.update(NAMES); lang.write_text(json.dumps(words, indent=2, ensure_ascii=False) + '\n')
 
 def heated(atlas, level):

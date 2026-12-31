@@ -182,8 +182,8 @@ final class Heritage extends SavedData {
         if(read(stack).contains("growth")||oldLine(stack.getOrDefault(DataComponents.LORE,ItemLore.EMPTY).lines()))modernize(stack);
         stack.set(GROWTH.get(),new Growth(xp,now+20));
         if(rank(xp)==rank(was))return;
-        stack.set(DataComponents.ATTRIBUTE_MODIFIERS,Smithy.stats(plan,read(stack).getIntOr("quality",60),rank(xp),
-            stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,ItemAttributeModifiers.EMPTY)));
+        stack.set(DataComponents.ATTRIBUTE_MODIFIERS,Inlays.stats(stack,plan,Smithy.stats(plan,read(stack).getIntOr("quality",60),rank(xp),
+            stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,ItemAttributeModifiers.EMPTY))));
         stack.set(DataComponents.MAX_DAMAGE,stack.getMaxDamage()+50);
         String gain2=plan.armour()?"+0.5 armour toughness":plan.tool()==1?"+10% damage, faster mining":"+10% damage";
         say(p,"**"+stack.getHoverName().getString()+"** is now {+"+NAMES[rank(xp)]+"}: "+gain2+" and +50 durability.");

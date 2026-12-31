@@ -26,7 +26,7 @@ public final class WorkshopTest {
             var stand=new net.minecraft.world.entity.decoration.ArmorStand(world,at.getX()-3.5+i*1.6,at.getY(),at.getZ()-3.5);
             stand.setNoGravity(true);stand.setShowArms(true);
             for(int tool=0;tool<TOOLS.length;tool++){
-                if(tool<3&&tool!=i%3)continue;
+                if(tool>=7||tool<3&&tool!=i%3)continue;
                 var plan=Plan.parse(tool+metals[i]+"00");
                 stand.setItemSlot(Heritage.slot(plan),Smithy.product(plan,85,"Test",plan.alloy()));
             }
@@ -35,6 +35,24 @@ public final class WorkshopTest {
         int n=0;
         for(var item:Stations.ITEMS_BY_ID.values())
             world.setBlock(at.offset(n%6*2-5,n++/6*2,-7),item.get().getBlock().defaultBlockState(),2);
+    }
+    private static void swingNewForms(ServerLevel world){
+        var y=world.getMaxY()-36;
+        var a=eternia.dev.Mock.join(world,"forger",8.5,y,6.5);
+        var b=eternia.dev.Mock.join(world,"forge_target",8.5,y,8.5);
+        try{
+            b.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
+            for(int form:new int[]{7,8}){
+                var weapon=Smithy.product(Plan.parse(form+"888800"),85,"Test","Nth Metal");
+                a.setItemSlot(EquipmentSlot.MAINHAND,weapon);
+                var at=a.position();
+                for(int i=0;i<30;i++){eternia.world.Exposure.set(a,0);a.doTick();a.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);}
+                a.setPos(at);a.setYRot(0);a.setOnGround(true);a.fallDistance=0;
+                b.setHealth(b.getMaxHealth());b.damageCooldownTime=0;b.setInvulnerableTime(0);
+                float had=b.getHealth();a.attack(b);float damage=had-b.getHealth();
+                check(damage>0&&damage<=b.getMaxHealth()*.45f+.01f,"actual "+TOOLS[form]+" duel hit: "+damage);
+            }
+        }finally{eternia.dev.Mock.leave(b);eternia.dev.Mock.leave(a);}
     }
     public static String test(ServerLevel world){
         var recipes=world.getServer().getRecipeManager();
@@ -59,7 +77,7 @@ public final class WorkshopTest {
             check(Stations.cycle(in,out,true,ledger)&&!in.getItem(0).isEmpty()&&in.getItem(2).isEmpty(),"press");
             var item=out.getItem(0);
             check(plan.equals(Heritage.plan(item))&&item.getMaxDamage()==plan.life(60),"component round trip");
-            if(i>=3)check(item.has(DataComponents.DYED_COLOR)&&item.has(DataComponents.EQUIPPABLE),"wearable");
+            if(i>=3&&i<=6)check(item.has(DataComponents.DYED_COLOR)&&item.has(DataComponents.EQUIPPABLE),"wearable");
             else{
                 var stats=item.get(DataComponents.ATTRIBUTE_MODIFIERS);
                 for(String code:new String[]{i+"000000",i+"666662"}){
@@ -89,12 +107,46 @@ public final class WorkshopTest {
         var iron=Heritage.plan(blade);
         Smithy.refresh(blade,iron);
         double now=blade.get(DataComponents.ATTRIBUTE_MODIFIERS).compute(Attributes.ATTACK_DAMAGE,1,EquipmentSlot.MAINHAND);
-        check(Math.abs(now-iron.hit(60)*1.1)<.01,"an older blade has "+now+" damage after the refresh");
+        check(Math.abs(now-iron.hit(60,1))<.01,"an older blade has "+now+" damage after the refresh");
         check(Smithy.honest(100,110)&&Smithy.honest(100,300)&&!Smithy.honest(200,100)&&!Smithy.honest(0,900),"forging clock");
         // The metals' gifts, and the step through a wall.
         var hand=smith.getMainHandItem();
         smith.setItemSlot(EquipmentSlot.MAINHAND,Smithy.product(Plan.parse("0888800"),60,"Test","Nth Metal"));
         check(Metals.pieces(smith,Metal.NTH)==1&&smith.getMainHandItem().has(DataComponents.UNBREAKABLE),"Nth blade");
+        // Registry blades (including old-world stacks) actually advertise the lore damage.
+        for(var id:new String[]{"eternia:hihiirokane_blade","eternia:adamantite_blade","eternia:magisteel_sword","eternia:orichalcum_sword"}){
+            var item=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(id)));
+            var p=Metals.metalPlan(item);
+            check(p!=null&&Math.abs(item.get(DataComponents.ATTRIBUTE_MODIFIERS).compute(Attributes.ATTACK_DAMAGE,1,EquipmentSlot.MAINHAND)-p.hit(60))<.01,id+" damage: "+item.get(DataComponents.ATTRIBUTE_MODIFIERS).compute(Attributes.ATTACK_DAMAGE,1,EquipmentSlot.MAINHAND));
+            check(Heritage.plan(item)==null,"legacy shortcut cannot produce a salvage receipt");
+        }
+        check(new ItemStack(Forging.HIIHIIROKANE_BLADE.get()).has(DataComponents.UNBREAKABLE),"legacy Nth durability");
+        check(Metals.swallowed(20,5,true)==4&&Metals.swallowed(20,5,false)==8&&Metals.duelDamage(100,20)==9,"duel and absorption caps");
+        var socket=Smithy.product(Plan.parse("0888800"),85,"Test","Nth Metal");
+        var gem=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse("eternia_artisans:gem")),2);
+        var gemTag=new CompoundTag();gemTag.putInt("tier",3);gemTag.putInt("quality",8500);gemTag.putInt("mp",500);
+        gem.set(DataComponents.CUSTOM_DATA,CustomData.of(gemTag));
+        check(Inlays.install(socket,gem,false).isEmpty()&&gem.getCount()==1,"socket consumes one gem");
+        check(!Inlays.install(socket,gem,false).isEmpty()&&gem.getCount()==1,"repeat gem refused");
+        for(String id:new String[]{"eternia_dragonkind:inferno_claw","eternia:pyre_antler_horn"}){
+            var part=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(id)));
+            check(Inlays.install(socket,part,false).isEmpty()&&part.isEmpty(),"socket part "+id);
+        }
+        var installed=socket.get(DataComponents.ATTRIBUTE_MODIFIERS);
+        var saved=Heritage.read(socket); saved.putInt("forgeRev",0); socket.set(DataComponents.CUSTOM_DATA,CustomData.of(saved));
+        Smithy.refresh(socket,Heritage.plan(socket));Smithy.refresh(socket,Heritage.plan(socket));
+        check(installed.equals(socket.get(DataComponents.ATTRIBUTE_MODIFIERS)),"inlay refresh is idempotent");
+        var ops=world.registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+        socket=ItemStack.CODEC.parse(ops,ItemStack.CODEC.encodeStart(ops,socket).getOrThrow()).getOrThrow();
+        check(installed.equals(socket.get(DataComponents.ATTRIBUTE_MODIFIERS))&&!Inlays.install(socket,gem,false).isEmpty(),"inlay survives saved-item reload");
+        var plate=Smithy.product(Plan.parse("4666600"),85,"Test","Adamantite");
+        for(String id:new String[]{"eternia_dragonkind:inferno_scale","eternia:barkmaul_hide"}){
+            var part=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(id)));
+            check(Inlays.install(plate,part,false).isEmpty()&&part.isEmpty(),"armour socket "+id);
+        }
+        smith.setItemSlot(EquipmentSlot.MAINHAND,socket);
+        check(Math.abs(Inlays.magic(smith)-.05)<.001,"gem magic");
+        smith.setItemSlot(EquipmentSlot.MAINHAND,Smithy.product(Plan.parse("0888800"),60,"Test","Nth Metal"));
         var room=new net.minecraft.core.BlockPos(4,300,4);
         world.getChunkAt(room);world.getChunkAt(room.south(12));
         smith.snapTo(4.5,300,4.5,0,0);
@@ -126,6 +178,7 @@ public final class WorkshopTest {
         }
         for(var p:new net.minecraft.core.BlockPos[]{at,at.below(),at.east(2)})world.setBlock(p,Blocks.AIR.defaultBlockState(),2);
         check(String.join(" ",stars).equals("true true false false"),"stars land on open ground and grass, not on flowers or beside a house: "+String.join(" ",stars));
-        return "workshop OK: 11 recipes, 7 patterns, inventory conservation, salvage receipts, older gear, metal gifts and phasing";
+        swingNewForms(world);
+        return "workshop OK: 11 recipes, 9 patterns, actual dagger and warhammer duel hits, inventory conservation, salvage receipts, older gear, metal gifts and phasing";
     }
 }

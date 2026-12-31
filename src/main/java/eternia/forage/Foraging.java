@@ -255,6 +255,42 @@ public final class Foraging {
         if (!s.pos.closerToCenterThan(p.position(), 6) || level.getGameTime() - s.started > 20 * 60 || !plantStillThere(level, s)) end(p, s, false);
     }
 
+    /** Real aimed harvest of a native plant, including abandonment and a repeated end/reload-state check. */
+    public static void testNative(ServerPlayer p,BlockPos pos){
+        var level=p.level();var mature=level.getBlockState(pos);
+        var plant=plantFor(mature);
+        if(plant==null||!plant.after().equals("age=0"))throw new IllegalStateException("Native forage not registered: "+mature);
+        var bounds=new net.minecraft.world.phys.AABB(pos).inflate(3);
+        var item=mature.getBlock().asItem();
+        java.util.function.Supplier<java.util.List<ItemEntity>> drops=()->level.getEntitiesOfClass(ItemEntity.class,bounds,e->e.getItem().is(item));
+        int initial=drops.get().size();
+        p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        for(boolean complete:new boolean[]{false,true}){
+            Session s=start(p,pos,mature,plant);
+            for(int i=0;i<(complete?s.count():1);i++){
+                int spot=0;while((s.picked&(1<<spot))!=0)spot++;
+                p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,
+                    new Vec3(pos.getX()+s.spots[spot*4],pos.getY()+s.spots[spot*4+1],pos.getZ()+s.spots[spot*4+2]));
+                s.last=-100;
+                if(pick(p,s)<0)throw new IllegalStateException("Could not pick native "+plant.id());
+            }
+            if(!complete){
+                end(p,s,false);
+                if(drops.get().size()!=initial||!level.getBlockState(pos).equals(mature))throw new IllegalStateException("Abandoned native harvest paid out "+plant.id());
+            }else{
+                if(drops.get().size()!=initial+s.count()||plantFor(level.getBlockState(pos))!=null)
+                    throw new IllegalStateException("Native harvest failed to reset once "+plant.id());
+                // Serializing the actual reset block state is what a saved chunk persists; no session owns a payout now.
+                var ops=level.registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+                var codec=net.minecraft.world.level.block.state.BlockState.CODEC;
+                var reset=codec.parse(ops,codec.encodeStart(ops,level.getBlockState(pos)).getOrThrow()).getOrThrow();
+                level.setBlockAndUpdate(pos,reset);end(p,s,true);
+                if(drops.get().size()!=initial+s.count()||plantFor(reset)!=null)throw new IllegalStateException("Native harvest paid twice "+plant.id());
+                drops.get().forEach(ItemEntity::discard);
+            }
+        }
+    }
+
     /** Smoke test: a ripe berry bush, one aimed pick at a spot and one grab at air. */
     public static String test(ServerPlayer p) {
         ServerLevel level = p.level();

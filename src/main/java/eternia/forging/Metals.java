@@ -42,11 +42,23 @@ public final class Metals {
         bus.addListener((PlayerTickEvent.Post e)->{if(e.getEntity() instanceof ServerPlayer p&&p.tickCount%100==0&&p.isAlive()&&!p.isSpectator())pulse(p);});
         bus.addListener(EventPriority.HIGHEST,Metals::use);
         bus.addListener(Metals::absorb);
+        bus.addListener(EventPriority.LOWEST,Metals::duel);
     }
 
+    /** Legacy ready-made swords get their metal gifts, not a forge serial, growth or salvage entitlement. */
+    static Plan metalPlan(ItemStack stack){
+        Plan plan=Heritage.plan(stack);
+        if(plan!=null)return plan;
+        if(stack.is(Forging.HIIHIIROKANE_BLADE.get()))return Plan.parse("0888800");
+        if(stack.is(Forging.ADAMANTITE_BLADE.get()))return Plan.parse("0666600");
+        var key=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        if(key.equals("eternia:magisteel_sword"))return Plan.parse("0333300");
+        if(key.equals("eternia:orichalcum_sword"))return Plan.parse("0555500");
+        return null;
+    }
     /** The gear that is in its proper place: a helmet carried in the hand gives nothing. */
     private static Plan worn(Player p,EquipmentSlot slot){
-        var plan=Heritage.plan(p.getItemBySlot(slot));
+        var plan=metalPlan(p.getItemBySlot(slot));
         return plan!=null&&Heritage.slot(plan)==slot?plan:null;
     }
     /** How many full pieces of these metals the player wears and holds, 0 to 5. */
@@ -63,7 +75,7 @@ public final class Metals {
 
     /** Multiplies the magic damage this player deals. */
     public static double magic(ServerPlayer p){
-        return 1+MYTHRIL_MAGIC*pieces(p,Metal.MYTHRIL,Metal.PURE)+AETHER_MAGIC*pieces(p,Metal.AETHER)
+        return 1+Inlays.magic(p)+MYTHRIL_MAGIC*pieces(p,Metal.MYTHRIL,Metal.PURE)+AETHER_MAGIC*pieces(p,Metal.AETHER)
             +STAR_MAGIC*pieces(p,Metal.STAR)*(starlit(p)?2:1);
     }
 
@@ -74,7 +86,7 @@ public final class Metals {
             var plan=worn(p,slot);
             if(plan==null)continue;
             var stack=p.getItemBySlot(slot);
-            Smithy.refresh(stack,plan);
+            if(Heritage.plan(stack)!=null)Smithy.refresh(stack,plan);
             star+=plan.count(Metal.STAR)/4.0;
             // The Sun is a star too, so daylight mends as well as the night sky does.
             if(plan.count(Metal.STAR)>0&&stack.isDamaged()&&sky(p))stack.setDamageValue(Math.max(0,stack.getDamageValue()-2*plan.count(Metal.STAR)));
@@ -86,20 +98,30 @@ public final class Metals {
         if(mythril>=2&&p.hasEffect(MobEffects.WITHER))p.removeEffect(MobEffects.WITHER);
     }
 
-    /** Nth Metal swallows part of a magical blow and turns it into Tao. */
+    /** Garden metal absorbs actual incoming energy, not a flat reward for being hit. */
+    static double swallowed(double damage,double pieces,boolean duel){
+        return Math.max(0,damage)*Math.min(duel?.20:.40,.08*pieces);
+    }
     private static void absorb(LivingDamageEvent.Pre e){
-        if(!(e.getEntity() instanceof ServerPlayer p)||!e.getSource().is(DamageTypes.MAGIC)&&!e.getSource().is(DamageTypes.INDIRECT_MAGIC))return;
-        double nth=pieces(p,Metal.NTH);
-        if(nth<=0||e.getNewDamage()<=0)return;
-        e.setNewDamage((float)(e.getNewDamage()*(1-.1*nth)));
-        PlayerPoints.restoreTao(p,.01*nth);
+        if(!(e.getEntity() instanceof ServerPlayer p)||e.getSource().is(DamageTypes.GENERIC_KILL)||e.getSource().is(DamageTypes.FELL_OUT_OF_WORLD))return;
+        double taken=swallowed(e.getNewDamage(),pieces(p,Metal.NTH),e.getSource().getEntity() instanceof Player);
+        if(taken<=0)return;
+        e.setNewDamage((float)(e.getNewDamage()-taken));
+        // Restore only existing Tao, capped per hit; no max-Tao growth or free energy from nullified hits.
+        PlayerPoints.restoreTao(p,Math.min(.01,taken/Math.max(1,PlayerPoints.taoBase(p))));
+    }
+    static float duelDamage(float amount,float maxHealth){return Math.min(amount,maxHealth*.45f);}
+    private static void duel(LivingDamageEvent.Pre e){
+        if(e.getEntity() instanceof Player target&&e.getSource().is(DamageTypes.PLAYER_ATTACK)
+            &&e.getSource().getDirectEntity() instanceof ServerPlayer attacker&&metalPlan(attacker.getMainHandItem())!=null)
+            e.setNewDamage(duelDamage(e.getNewDamage(),target.getMaxHealth()));
     }
 
     /** Sneak and right-click with a blade or tool that is at least half Nth Metal. */
     private static void use(PlayerInteractEvent.RightClickItem e){
         var p=e.getEntity();var stack=e.getItemStack();
         if(e.getHand()!=InteractionHand.MAIN_HAND||!p.isShiftKeyDown())return;
-        var plan=Heritage.plan(stack);
+        var plan=metalPlan(stack);
         if(plan==null||plan.armour()||plan.count(Metal.NTH)<2)return;
         e.setCanceled(true);e.setCancellationResult(InteractionResult.CONSUME);
         if(p instanceof ServerPlayer sp)phase(sp,stack);
@@ -154,7 +176,7 @@ public final class Metals {
         if(plan.count(Metal.MYTHRIL)+plan.count(Metal.PURE)>0)out.add("Mythril: stronger magic, faster Mana");
         if(plan.count(Metal.STAR)>0)out.add("Star Metal: mends under open sky, magic grows at night");
         if(plan.count(Metal.AETHER)>0)out.add("Aetherium: magic flows, Tao returns");
-        if(plan.count(Metal.NTH)>0)out.add("Nth Metal: turns magic that hits you into Tao");
+        if(plan.count(Metal.NTH)>0)out.add("Nth Metal: absorbs incoming energy into Tao");
         if(plan.count(Metal.NTH)>=2&&!plan.armour())out.add("Sneak + right-click: step through a wall");
         if(plan.eternal())out.add("Never breaks");
         return out;

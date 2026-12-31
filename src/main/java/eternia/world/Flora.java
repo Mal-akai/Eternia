@@ -48,7 +48,17 @@ public final class Flora {
         RAINREED("rainreed", "Rainreed", .12f, 1.5f, .60f, 1f),
         EMBERBLOOM("emberbloom", "Emberbloom", .95f, 3f, 0f, .55f),
         MOONWORT("moonwort", "Moonwort", .05f, .85f, .25f, .9f),
-        SILVERFERN("silverfern", "Silverfern", .22f, 1.1f, .40f, 1f);
+        SILVERFERN("silverfern", "Silverfern", .22f, 1.1f, .40f, 1f),
+        BLOODBERRY("bloodberry", "Bloodberry", .25f, 1.1f, .35f, .85f),
+        MISTCAP("mistcap", "Mistcap", .05f, .85f, .65f, 1f),
+        SWIFTMINT("swiftmint", "Swiftmint", .35f, 1.3f, .25f, .7f),
+        IRONROOT("ironroot", "Ironroot", -.2f, 1.1f, .1f, .55f),
+        CLOUDTHISTLE("cloudthistle", "Cloudthistle", -.7f, .5f, .15f, .75f),
+        DAWNLOTUS("dawnlotus", "Dawnlotus", .6f, 1.7f, .75f, 1f),
+        BITTERLEAF("bitterleaf", "Bitterleaf", .30f, 1.2f, .35f, .8f),
+        SILTBULB("siltbulb", "Siltbulb", .15f, 1.3f, .55f, 1f),
+        AZUREBLOOM("azurebloom", "Azurebloom", -.25f, .8f, .30f, .85f),
+        SOULCLOVER("soulclover", "Soulclover", .15f, .85f, .45f, .9f);
         public final String id, label;
         final float low, high, dry, wet;
         Kind(String id, String label, float low, float high, float dry, float wet) {
@@ -62,6 +72,60 @@ public final class Flora {
         REMEDIES.add(ITEMS.registerItem(id,Item::new,()->new Item.Properties().stacksTo(16).usingConvertsTo(Items.GLASS_BOTTLE)
             .component(DataComponents.CONSUMABLE,Consumables.defaultDrink().onConsume(new ApplyStatusEffectsConsumeEffect(effect.get())).build())));
     }
+    /** Each prepared herb has a real use and a fixed effect, never a permanent stat increase. */
+    enum Preparation {
+        BLOODBERRY_JAM("bloodberry_jam","Regeneration I • 8 seconds",false),
+        MISTCAP_STEW("mistcap_stew","Night Vision • 90 seconds",false),
+        SWIFTMINT_TEA("swiftmint_tea","Speed I • 45 seconds",true),
+        IRONROOT_BROTH("ironroot_broth","Haste I • 45 seconds",true),
+        CLOUDTHISTLE_TEA("cloudthistle_tea","Slow Falling • 30 seconds",true),
+        DAWNLOTUS_DRAUGHT("dawnlotus_draught","Absorption I • 45 seconds",true),
+        BITTERLEAF_SALVE("bitterleaf_salve","Clears Poison and Nausea",true),
+        SILTBULB_ROAST("siltbulb_roast","Restores 10% max Stamina (up to 30)",false),
+        AZUREBLOOM_ESSENCE("azurebloom_essence","Monarch: restores 8% max Mana (up to 40)",true),
+        SOULCLOVER_ELIXIR("soulclover_elixir","Free soul: restores 0.5% max Tao (no growth)",true),
+        EMBERBLOOM_INFUSION("emberbloom_infusion","Fire Resistance • 45 seconds",true),
+        MOONWORT_TEA("moonwort_tea","Invisibility • 20 seconds",true),
+        SILVERFERN_SALVE("silverfern_salve","Clears Wither and Blindness",true);
+        final String id,description;final boolean drink;
+        Preparation(String id,String description,boolean drink){this.id=id;this.description=description;this.drink=drink;}
+        MobEffectInstance effect(){return switch(this){
+            case BLOODBERRY_JAM->new MobEffectInstance(MobEffects.REGENERATION,160,0);
+            case MISTCAP_STEW->new MobEffectInstance(MobEffects.NIGHT_VISION,1800,0);
+            case SWIFTMINT_TEA->new MobEffectInstance(MobEffects.SPEED,900,0);
+            case IRONROOT_BROTH->new MobEffectInstance(MobEffects.HASTE,900,0);
+            case CLOUDTHISTLE_TEA->new MobEffectInstance(MobEffects.SLOW_FALLING,600,0);
+            case DAWNLOTUS_DRAUGHT->new MobEffectInstance(MobEffects.ABSORPTION,900,0);
+            case EMBERBLOOM_INFUSION->new MobEffectInstance(MobEffects.FIRE_RESISTANCE,900,0);
+            case MOONWORT_TEA->new MobEffectInstance(MobEffects.INVISIBILITY,400,0);
+            default->null;
+        };}
+        void apply(net.minecraft.server.level.ServerPlayer p){
+            var effect=effect();if(effect!=null)p.addEffect(effect);
+            switch(this){
+                case BITTERLEAF_SALVE->{p.removeEffect(MobEffects.POISON);p.removeEffect(MobEffects.NAUSEA);}
+                case SILVERFERN_SALVE->{p.removeEffect(MobEffects.WITHER);p.removeEffect(MobEffects.BLINDNESS);}
+                case SILTBULB_ROAST->eternia.artisans.PlayerPoints.restoreStamina(p,Math.min(30,(int)Math.ceil(eternia.artisans.PlayerPoints.staminaMax(p)*.10)));
+                case AZUREBLOOM_ESSENCE->{if(eternia.artisans.PlayerPoints.monarch(p))eternia.artisans.PlayerPoints.restoreMana(p,Math.min(40,(int)Math.ceil(eternia.artisans.PlayerPoints.manaMax(p)*.08)));}
+                case SOULCLOVER_ELIXIR->{if(!eternia.artisans.PlayerPoints.sealed(p))eternia.artisans.PlayerPoints.restoreTao(p,.005);}
+                default->{}
+            }
+        }
+    }
+    private static final Map<Preparation,DeferredItem<Herbal>> PREPARED=new EnumMap<>(Preparation.class);
+    static class Herbal extends Item {
+        final Preparation preparation;
+        Herbal(Properties p,Preparation preparation){super(p);this.preparation=preparation;}
+        @Override public ItemStack finishUsingItem(ItemStack stack,Level level,net.minecraft.world.entity.LivingEntity who){
+            var result=super.finishUsingItem(stack,level,who);
+            if(who instanceof net.minecraft.server.level.ServerPlayer p)preparation.apply(p);
+            return result;
+        }
+        @Override public void appendHoverText(ItemStack stack,TooltipContext context,net.minecraft.world.item.component.TooltipDisplay display,
+            java.util.function.Consumer<Component> lines,net.minecraft.world.item.TooltipFlag flag){
+            lines.accept(Component.literal(preparation.description).withColor(0x9cd7b4));
+        }
+    }
     static {
         for (Kind kind : Kind.values()) {
             var block = BLOCKS.registerBlock(kind.id, properties -> new WildPlant(properties, kind),
@@ -71,15 +135,23 @@ public final class Flora {
         remedy("sunpetal_remedy",()->new MobEffectInstance(MobEffects.REGENERATION,120,0));
         remedy("frostbell_tonic",()->new MobEffectInstance(MobEffects.FIRE_RESISTANCE,400,0));
         remedy("rainreed_draught",()->new MobEffectInstance(MobEffects.WATER_BREATHING,600,0));
+        for(var prep:Preparation.values())PREPARED.put(prep,ITEMS.registerItem(prep.id,p->new Herbal(p,prep),()->{
+            var props=new Item.Properties().stacksTo(16);
+            if(prep.drink)return props.usingConvertsTo(Items.GLASS_BOTTLE).component(DataComponents.CONSUMABLE,Consumables.defaultDrink().build());
+            props.food(new net.minecraft.world.food.FoodProperties(2,.6f,true));
+            if(prep==Preparation.MISTCAP_STEW)props.usingConvertsTo(Items.BOWL);
+            return props;
+        }));
     }
     public static void register(IEventBus bus) {
         BLOCKS.register(bus); ITEMS.register(bus);
         TABS.register("flora", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.eternia.flora"))
             .icon(() -> new ItemStack(PLANTS.get(Kind.SUNPETAL).get()))
-            .displayItems((params,out) -> {PLANTS.values().forEach(b -> out.accept(b.get()));REMEDIES.forEach(item->out.accept(item.get()));}).build());
+            .displayItems((params,out) -> {PLANTS.values().forEach(b -> out.accept(b.get()));REMEDIES.forEach(item->out.accept(item.get()));PREPARED.values().forEach(item->out.accept(item.get()));}).build());
         TABS.register(bus);
     }
+    static ItemStack prepared(Preparation prep){return new ItemStack(PREPARED.get(prep).get());}
     static BlockState state(Kind k,int age) { return PLANTS.get(k).get().defaultBlockState().setValue(AGE,age); }
     static boolean soil(BlockState s) {
         return s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.DIRT) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.PODZOL) || s.is(Blocks.ROOTED_DIRT) || s.is(BlockTags.DIRT) || s.is(Blocks.SAND) || s.is(Blocks.RED_SAND) || s.is(Blocks.GRAVEL) || s.is(Blocks.MUD);
@@ -93,7 +165,7 @@ public final class Flora {
     static boolean habitat(ServerLevel l,BlockPos pos,Kind k,float moisture) {
         float t=Seasons.temperature(l,pos);
         if (!k.thrives(t,moisture)) return false;
-        if (k == Kind.RAINREED) {
+        if (k == Kind.RAINREED || k == Kind.DAWNLOTUS || k == Kind.SILTBULB) {
             if (l.getBlockState(pos.below()).is(Blocks.MUD)) return true;
             for (Direction d:Direction.Plane.HORIZONTAL)
                 if (l.isLoaded(pos.below().relative(d)) && l.getBlockState(pos.below().relative(d)).is(Blocks.WATER)) return true;
@@ -111,6 +183,7 @@ public final class Flora {
         for(int n=0;n<kinds.length;n++){
             Kind k=kinds[(start+n)%kinds.length];
             if (!fits(l,pos,k) || !habitat(l,pos,k,moisture)) continue;
+            if((k==Kind.SOULCLOVER||k==Kind.AZUREBLOOM||k==Kind.DAWNLOTUS)&&Seasons.RNG.nextInt(4)!=0)continue;
             int count=0;
             for(BlockPos q:BlockPos.betweenClosed(pos.offset(-3,-1,-3),pos.offset(3,1,3))) {
                 if(!l.isLoaded(q)) return;
