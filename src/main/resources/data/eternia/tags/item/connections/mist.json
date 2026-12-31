@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "eternia:moonwort",
+    "eternia:rainreed",
+    {
+      "id": "eternia:mistcap",
+      "required": false
+    },
+    {
+      "id": "eternia:cloudthistle",
+      "required": false
+    }
+  ]
+}

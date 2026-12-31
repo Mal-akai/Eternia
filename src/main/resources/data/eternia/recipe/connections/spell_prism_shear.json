@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "eternia:light_mote",
+    {
+      "neoforge:ingredient_type": "eternia_artisans:cut_gem",
+      "tier": 2
+    },
+    "#eternia:connections/pigments"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_prism_shear"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: Prism Shear",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/strike"
+    }
+  }
+}

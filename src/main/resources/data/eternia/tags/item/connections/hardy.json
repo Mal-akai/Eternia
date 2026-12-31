@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "eternia:silverfern",
+    "eternia:frostbell",
+    {
+      "id": "eternia:ironroot",
+      "required": false
+    },
+    {
+      "id": "eternia:siltbulb",
+      "required": false
+    }
+  ]
+}

@@ -1389,6 +1389,72 @@
       "rank": 6,
       "part": 4,
       "parts": 4
+    },
+    {
+      "id": "apothecary_stock",
+      "slot": "common",
+      "kind": "deliver",
+      "name": "Stock the apothecary",
+      "item": "#eternia:connections/spring",
+      "count": 5,
+      "reward": "common",
+      "task": "Deliver 5 restorative herbs (Sunpetal, Silverfern, Dawnlotus or Bitterleaf)",
+      "letter": "The healers have run out of fresh herbs. Bring something that will help."
+    },
+    {
+      "id": "scribe_pigments",
+      "slot": "uncommon",
+      "kind": "deliver",
+      "name": "Supply the ink makers",
+      "item": "#eternia:connections/pigments",
+      "count": 6,
+      "reward": "uncommon",
+      "task": "Deliver 6 pigments (Emberbloom, Silverfern, Azurebloom or Bloodberry)",
+      "letter": "The scribes are running out of colour. Fresh petals and berries will do."
+    },
+    {
+      "id": "gem_lapidary",
+      "slot": "rare",
+      "kind": "deliver",
+      "name": "Fill the lapidary order",
+      "item": "eternia_artisans:gem",
+      "count": 2,
+      "reward": "rare",
+      "task": "Deliver 2 cut gems of any grade",
+      "letter": "The lapidary needs stones for focusing circuits. Rough deposits cannot be used."
+    },
+    {
+      "id": "wyrm_archive",
+      "slot": "epic",
+      "kind": "deliver",
+      "name": "Supply the dragon archivist",
+      "item": "#eternia:connections/dragon_scales",
+      "count": 3,
+      "reward": "epic",
+      "task": "Deliver 3 dragon scales (Glacial, Earth, Light or Tempest)",
+      "letter": "The archivist will compare the way different scales bend mana. Do not bring the dragon."
+    },
+    {
+      "id": "lens_order",
+      "slot": "rare",
+      "kind": "deliver",
+      "name": "Bring a scrying lens",
+      "item": "eternia:sourglass_lens",
+      "count": 2,
+      "reward": "rare",
+      "task": "Deliver 2 Sourglass Lenses",
+      "letter": "The mages have a solution to their optics problem, if someone can brave the caves."
+    },
+    {
+      "id": "field_herbs",
+      "slot": "uncommon",
+      "kind": "deliver",
+      "name": "Stock the field infirmary",
+      "item": "#eternia:connections/swift",
+      "count": 6,
+      "reward": "uncommon",
+      "task": "Deliver 6 field herbs (Rainreed, Sunpetal, Swiftmint or Soulclover)",
+      "letter": "Scouts are preparing for a long journey. Bring fresh field herbs."
     }
   ]
 }

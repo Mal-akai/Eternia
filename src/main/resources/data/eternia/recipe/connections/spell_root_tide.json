@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "eternia:heartwood",
+    "eternia:earth_mote",
+    "#eternia:connections/hardy"
+  ],
+  "result": {
+    "id": "eternia:skill_book",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "skill": "spell_root_tide"
+      },
+      "minecraft:custom_name": {
+        "text": "Spell Scroll: Root Tide",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:item_model": "eternia:scroll/stone"
+    }
+  }
+}
