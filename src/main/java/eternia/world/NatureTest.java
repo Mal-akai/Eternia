@@ -47,15 +47,19 @@ public final class NatureTest {
             // Consume each product through the actual Item finish-use path.
             var journal=eternia.artisans.PlayerPoints.journal(herbalist);
             journal.putBoolean("sealed",false);journal.putBoolean("monarch",true);
-            journal.putInt("tao",1000);journal.putInt("taoLeft",100);
+            journal.putInt("tao",1000);journal.putInt("taoBonus",0);journal.putInt("taoLeft",100);
             journal.putInt("manaBalance",0);journal.putInt("stamina",0);
             for(var prep:Flora.Preparation.values()){
                 check(l.getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,Identifier.fromNamespaceAndPath("eternia","flora/"+prep.id))).isPresent(),"preparation recipe "+prep.id);
                 var stack=Flora.prepared(prep);
                 if(prep==Flora.Preparation.BITTERLEAF_SALVE)herbalist.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,100,0));
                 if(prep==Flora.Preparation.SILVERFERN_SALVE)herbalist.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER,100,0));
+                var container=prep.drink?net.minecraft.world.item.Items.GLASS_BOTTLE:prep==Flora.Preparation.MISTCAP_STEW?net.minecraft.world.item.Items.BOWL:null;
+                int prior=container==null?0:herbalist.getInventory().countItem(container);
                 var result=stack.getItem().finishUsingItem(stack,l,herbalist);
-                check(prep.drink?result.is(net.minecraft.world.item.Items.GLASS_BOTTLE):prep==Flora.Preparation.MISTCAP_STEW?result.is(net.minecraft.world.item.Items.BOWL):result.isEmpty(),"consumed "+prep.id);
+                int returned=container==null?0:herbalist.getInventory().countItem(container)-prior+(result.is(container)?result.getCount():0);
+                check(container==null?result.isEmpty():returned==1&&!result.is(Flora.prepared(prep).getItem()),"consumed "+prep.id+": result "+result+", returned containers "+returned);
+
                 var effect=prep.effect();
                 if(effect!=null){check(herbalist.hasEffect(effect.getEffect()),"effect "+prep.id);herbalist.removeEffect(effect.getEffect());}
                 if(prep==Flora.Preparation.BITTERLEAF_SALVE)check(!herbalist.hasEffect(net.minecraft.world.effect.MobEffects.POISON),"cleansed poison");

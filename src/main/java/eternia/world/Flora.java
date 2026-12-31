@@ -138,8 +138,9 @@ public final class Flora {
         for(var prep:Preparation.values())PREPARED.put(prep,ITEMS.registerItem(prep.id,p->new Herbal(p,prep),()->{
             var props=new Item.Properties().stacksTo(16);
             if(prep.drink)return props.usingConvertsTo(Items.GLASS_BOTTLE).component(DataComponents.CONSUMABLE,Consumables.defaultDrink().build());
+            props.food(new net.minecraft.world.food.FoodProperties(2,.6f,true));
             if(prep==Preparation.MISTCAP_STEW)props.usingConvertsTo(Items.BOWL);
-            return props.food(new net.minecraft.world.food.FoodProperties(2,.6f,true));
+            return props;
         }));
     }
     public static void register(IEventBus bus) {
