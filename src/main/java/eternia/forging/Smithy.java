@@ -224,16 +224,23 @@ public final class Smithy {
         tag.putInt("forgeRev",REVISION);
         stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
     }
-    /** First art prototype: solid Mythril plate only. All alloys and other metals retain their existing visuals.
+    /** All solid forged metals get their own layered plate. Mixed alloys retain their colourable visuals.
      *  Existing forged pieces migrate their visual components next time worn, without rewriting their plan or stats. */
     static void mythrilLook(ItemStack stack,Plan plan){
-        if(!plan.armour()||plan.count(Metal.MYTHRIL)!=4)return;
-        var model=id("mythril_"+TOOLS[plan.tool()].toLowerCase(Locale.ROOT));
+        if(!plan.armour())return;
+        String metal=null;
+        for(Metal type:METALS)if(plan.count(type)==4){metal=switch(type){
+            case IRON->"iron";case COPPER->"copper";case GOLD->"gold";
+            case MYTHRIL->"mythril";case PURE->"pure_mythril";case STAR->"star_metal";
+            case ADAMANT->"adamantite";case AETHER->"aetherium";case NTH->"nth_metal";
+        };break;}
+        if(metal==null)return;
+        var model=id(metal+"_"+TOOLS[plan.tool()].toLowerCase(Locale.ROOT));
         if(model.equals(stack.get(DataComponents.ITEM_MODEL)))return;
         stack.set(DataComponents.ITEM_MODEL,model);
         stack.remove(DataComponents.DYED_COLOR);
         stack.set(DataComponents.EQUIPPABLE,Equippable.builder(Heritage.slot(plan)).setEquipSound(SoundEvents.ARMOR_EQUIP_IRON)
-            .setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID,id("forged_mythril"))).build());
+            .setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID,id("forged_"+metal))).build());
     }
     /** The item's own modifiers with every forged number written fresh, for this quality and this many growth stages. */
     static ItemAttributeModifiers stats(Plan plan,int q,int rank,ItemAttributeModifiers from){
