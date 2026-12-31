@@ -14,6 +14,15 @@ Author: Claude. Requested by GOD/Noxys.
 - **72 new blocks to build with:** basalt, shale and clay tiles, framed plaster, shutters, miner's lamps, ore carts, forges and more. The mason and the carpenter sell them, or you craft them.
 - Keldran is only built on land nobody has ever been to. A world with no fitting hills goes without.
 
+# Veyr stays an NPC city — 31 Dec 2026
+
+Author: Claude. Decided by GOD/Noxys: running a city or a house would be boring admin work.
+
+- **No player can rule Veyr any more.** Elections, `/crown`, the gold crown, petitions and feasts are gone. **King Ilyan rules.**
+- **You keep everything else:** citizen, house ranks up to **Steward**, **Noble of Veyr**, Merit and rewards. No player can be Head of a house.
+- The bonus from a ruler's two promises is gone too. Your own house's bonus stays.
+- In worlds where a player ruled, Ilyan is back on the throne by himself.
+
 # Thessa, the harbour city — 31 Dec 2026
 
 Author: Claude, from Aristotle's Thessa lore. Requested by GOD/Noxys.

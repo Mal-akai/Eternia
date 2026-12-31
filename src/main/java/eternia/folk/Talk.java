@@ -91,10 +91,9 @@ final class Talk {
                 case "storyteller" -> out.add(o("story", "Tell me a story", ""));
                 case "banker" -> out.add(o("bank", "Open my account", ""));
                 case "guard", "captain" -> out.add(o("ways", "Which way is...?", "lights the path"));
-                case "seneschal" -> out.add(o("audience", Crown.rules(p) ? "Thank me for my Guild rank" : "I ask for an audience", "Guild rank " + Bounties.rankName(AUDIENCE) + " and up"));
+                case "seneschal" -> out.add(o("audience", "I ask for an audience", "Guild rank " + Bounties.rankName(AUDIENCE) + " and up"));
                 default -> { }
             }
-            CrownTalk.menu(p, who, out);
             CivicTalk.menu(p, who, out);
             if (who.story() != null && !who.story().ask().isEmpty()) out.add(o("ask", "May I ask you something?", ""));
         }
@@ -114,7 +113,7 @@ final class Talk {
         var who = Persona.of(v);
         int points = Bonds.points(p, who.key());
         OPEN.put(p.getUUID(), new Page(v, options.stream().map(TalkSync.Option::id).toList(), story, part, text));
-        PacketDistributor.sendToPlayer(p, new TalkSync(v.getId(), who.name(), who.title(), Lines.text(Lines.temper(who.temper()), "title"), points, Bonds.level(points), who.say(Crown.plain(text), you(p)), options));
+        PacketDistributor.sendToPlayer(p, new TalkSync(v.getId(), who.name(), who.title(), Lines.text(Lines.temper(who.temper()), "title"), points, Bonds.level(points), who.say(text, you(p)), options));
     }
     static void shut(ServerPlayer p, AbstractVillager v) { PacketDistributor.sendToPlayer(p, new TalkSync(v.getId(), "", "", "", 0, 0, "", List.of())); OPEN.remove(p.getUUID()); }
 
@@ -131,7 +130,6 @@ final class Talk {
         if (id.startsWith("way:")) { way(p, v, id.substring(4)); return; }
         if (id.startsWith("ride:")) { ride(p, v, who, id.substring(5)); return; }
         if (id.startsWith("civic:")) { CivicTalk.pick(p, v, who, id); return; }
-        if (id.startsWith("crown:")) { CrownTalk.pick(p, v, who, id); return; }
         if (id.startsWith("ask")) { ask(p, v, who, id); return; }
         switch (id) {
             case "bye" -> { if (v instanceof Citizen c) c.say(who.line("bye", r, you(p)), 60); var with = v; shut(p, with); if (with instanceof Citizen c) c.goodbye(p); }
@@ -469,7 +467,7 @@ final class Talk {
         int kind = r.nextInt(3);
         if (kind == 1 && there != null) return Lines.pick(Lines.strings(here, who.city()), r);
         if (kind == 1 && !who.village() && r.nextInt(5) == 0) { var known = Town.ALL.stream().filter(t -> t.ready(l)).toList(); if (!known.isEmpty()) return Lines.pick(Lines.strings(Lines.CITIES.get(known.get(r.nextInt(known.size())).id).getAsJsonObject("news"), "veyr"), r); }
-        if (kind == 1 && !who.village()) { var veyr = new ArrayList<>(Crown.current(Lines.strings(from, "veyr"))); for (int i = 0; i < 3; i++) veyr.addAll(Crown.news(l.getServer())); return Lines.pick(veyr, r); }
+        if (kind == 1 && !who.village()) return Lines.pick(Lines.strings(from, "veyr"), r);
         return kind == 0 ? Lines.pick(all, r) : Lines.pick(Lines.strings(here, "always"), r);
     }
 
@@ -487,7 +485,6 @@ final class Talk {
             if (l.isThundering()) can.add("thunder"); else if (l.isRaining()) can.add("rain");
             if (l.isDarkOutside()) can.add("night");
             if (rank >= 3) can.add("rank");
-            if (Crown.rules(p)) return Lines.pick(Lines.strings(see, "ruler"), r).replace("{ruler}", Crown.named(l.getServer()));
             if (Civic.noble(p)) can.add("noble");
             if (Civic.house(p) != null) can.add(Civic.house(p).id().equals(Cast.houseOf(who.key())) ? "housemate" : "house");
             if (p.getMainHandItem().is(net.minecraft.tags.ItemTags.SWORDS) || p.getMainHandItem().is(net.minecraft.tags.ItemTags.AXES)) can.add("weapon");
