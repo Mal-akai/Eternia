@@ -1,6 +1,6 @@
 """Sculpted creatures of deserts, badlands, snow, swamps and dark forests. See tools/creature_models.py."""
 import math
-from sculpt import R, P, Sculpt, arc, beast_moves, biped_moves, crawl_moves, eyes, hump, legs, lerp, limbs, ramp, spider_legs, CLAW, IVORY, MOSS, NOSE
+from sculpt import R, P, Sculpt, arc, beast_moves, biped_moves, clip, crawl_moves, eyes, hump, legs, lerp, limbs, ramp, spider_legs, CLAW, IVORY, MOSS, NOSE
 S, C, TAU = math.sin, math.cos, math.tau
 BASE = {'claw': ('horn', CLAW), 'horn': ('horn', IVORY), 'nose': ('plate', NOSE), 'moss': ('leaf', MOSS)}
 AMBER = ('eye', ramp('140a04 8a4b08 e89a1c ffd050 fff0a8'))
@@ -32,7 +32,14 @@ def dust_jackal():
     a.fringe('body', 2.9, 12, -6, 7, 3.4, 'coat', 6)
     a.body('tail', [(0, 12.8, 7, 3.4, 3.4), (0, 12, 13, 6.4, 6)], 'coat'); a.body('tail2', [(0, 12, 12.6, 7, 6.6), (0, 13.6, 18, 7.4, 7), (0, 16.4, 23, 4.4, 4.4)], 'coat', t=.2); a.body('tail2', [(0, 16.4, 23, 3.4, 3.4), (0, 18.6, 26.4, 1.8, 1.8)], 'dark')
     for y, z, r in ((16, 14, -110), (17.4, 18, -100), (18.8, 21.6, -80)): a.lock('tail2', (0, y, z), 6, 4.6, 'pale', [r, 0, 0]); a.lock('tail2', (2.6, y - 2.6, z), 4, 4, 'coat', [-60, 40, 0], both=True, t=.5)
-    return a, beast_moves(stride=36, pace=.6, lift=50, breath=2.6, tail=['tail', 'tail2'], sway=14, ears=24, extra={'attack': {('neck', R): lambda t: (-12 * hump(t, 0, .16, .3) + 20 * hump(t, .2, .36, .6), 0, 0)}})
+    moves = beast_moves(stride=36, pace=.6, lift=50, breath=2.6, tail=['tail', 'tail2'], sway=14, ears=24, extra={'attack': {('neck', R): lambda t: (-12 * hump(t, 0, .16, .3) + 20 * hump(t, .2, .36, .6), 0, 0)}})
+    up = lambda t: min(hump(t, 0, .5, 9), hump(t, -9, 2.5, 3))            # nose to the sky, held, and down again
+    moves['howl'] = clip(3, False, {('neck', R): lambda t: (-26 * up(t), 0, 0), ('head', R): lambda t: (-34 * up(t), 5 * up(t) * S(2.4 * t), 0), ('jaw', R): lambda t: (24 * up(t) + 2 * up(t) * S(30 * t), 0, 0), ('body', P): lambda t: (0, -.8 * up(t), .6 * up(t)),
+        ('ear_{s}', R): lambda t: (-38 * up(t), 0, 0), ('tail', R): lambda t: (-22 * up(t), 0, 0), ('tail2', R): lambda t: (-14 * up(t), 6 * S(4 * t), 0)}, .08)
+    k = math.tau / .25                                                    # four "ha" a second, rocking from side to side
+    moves['laugh'] = clip(2, True, {('neck', R): lambda t: (-14 + 7 * S(k * t), 0, 0), ('head', R): lambda t: (-12 + 9 * S(k * t + .8), 10 * S(math.pi * t), 9 * S(math.pi * t)), ('jaw', R): lambda t: (17 + 13 * S(k * t), 0, 0), ('body', P): lambda t: (0, .7 * S(k * t), 0),
+        ('body', R): lambda t: (0, 0, 3 * S(math.pi * t)), ('ear_{s}', R): lambda t: (-20 + 10 * S(k * t), 0, 0), ('tail', R): lambda t: (10, 26 * S(math.tau * t), 0), ('tail2', R): lambda t: (6, 22 * S(math.tau * t - .8), 0)}, .05)
+    return a, moves
 
 def flintmaw():
     """A squat scavenger with a flint-lined shell cracker for a face."""

@@ -109,7 +109,7 @@ public final class SitePiece extends StructurePiece {
 
     /** What the site spawners make. PROVISIONAL BALANCE: iron armour takes about five or six hits. */
     enum Foe {
-        GHOUL(36, 8), FLINT_SENTINEL(40, 9), DUST_JACKAL(32, 8), LOOMBACK(36, 8), GLOAM_SPINNER(40, 9);
+        GHOUL(36, 8), FLINT_SENTINEL(40, 9), DUST_JACKAL(40, 8), LOOMBACK(36, 8), GLOAM_SPINNER(40, 9);
         final double health, damage;
         Foe(double health, double damage) { this.health = health; this.damage = damage; }
         String id() { return name().toLowerCase(java.util.Locale.ROOT); }
