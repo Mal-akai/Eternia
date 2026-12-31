@@ -268,6 +268,7 @@ public final class Smoke {
         if (!demonsTested && e.getServer().isDedicatedServer() && eternia.dragonkind.LairTest.ready(e.getServer().overworld())) {
             demonsTested = true;
             LOG.info("Eternia smoke: {}", eternia.unique.CataclysmTest.test(e.getServer().overworld()));
+            LOG.info("Eternia smoke: {}", eternia.unique.FourthLawTest.test(e.getServer().overworld()));
             if (ABILITIES) { LOG.info("Eternia smoke: {}", eternia.progress.BuffTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.progress.MightTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
             LOG.info("Eternia smoke: {}", eternia.playtest.PlaytestTest.test(e.getServer().overworld()));
             if (PLAYTEST) { LOG.info("Eternia smoke: {}", eternia.playtest.PlaytestTest.sweep(e.getServer().overworld())); e.getServer().halt(false); return; }
