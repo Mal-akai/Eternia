@@ -20,6 +20,8 @@ final class Wardrobe {
         SKINS.values().forEach(textures::release);
         SKINS.clear(); LAYERS.clear();
     }
+    /** Set on a look: eyes shut. */
+    static final int ASLEEP = 1 << 30;
     static Identifier skin(int packed) { return SKINS.computeIfAbsent(packed, Wardrobe::sew); }
 
     private static Identifier sew(int packed) {
@@ -27,7 +29,7 @@ final class Wardrobe {
         int[] out = new int[W * H];
         int hair = Look.COLOURS[look.colour()];
         String suit = Look.SUITS[look.suit()];
-        put(out, "skin", Look.SKINS[look.skin()]); put(out, "eyes", WHITE); put(out, "iris", Look.EYES[look.eyes()]); put(out, "brows", hair);
+        put(out, "skin", Look.SKINS[look.skin()]); if ((packed & ASLEEP) == 0) { put(out, "eyes", WHITE); put(out, "iris", Look.EYES[look.eyes()]); } put(out, "brows", hair);
         put(out, "hair_" + Look.HAIR[look.hair()], hair);
         if (look.beard() > 0) put(out, "beard_" + Look.BEARDS[look.beard()], hair);
         put(out, "dye_" + suit, Look.DYES[look.dye()]); put(out, "cloth_" + suit, WHITE);

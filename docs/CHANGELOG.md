@@ -4,6 +4,17 @@ Author: Claude. Requested by GOD/Noxys.
 
 - All 1,010 ability, skill and spell icons stand on the dark eight-sided plate of the evolved Lordship skills, with a rim in the icon's own colour. Skills without art get an empty plate in the colour of their fuel. Bare 16px glyphs are kept in tools/icon_glyphs; `python3 tools/icon_plates.py` makes the 20px game textures. The icon generators now write glyphs there. Skill list rows are 21px high.
 
+# The people of Veyr — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys: "flesh out the npcs way way more".
+
+- **172 people live in Veyr**, with human bodies, names, tempers, families, homes and jobs. They work, shop, sit in the inn, watch the theatre and go to bed. They talk to each other and notice who walks by.
+- **A talk page** with a portrait and a friendship bar: chats, news, presents, favours that pay coins, and stories. Friends give discounts and satchels.
+- **Useful services:** meals and beds, healing, mending, free daily lessons, guards who light the way, and the Crown's thanks for every Guild rank from D.
+- **Twelve kinds of shops and the market stalls are staffed**, each with their own goods.
+- **Every villager in the world** has a name and can be talked to: sneak and right-click.
+- Rules, numbers and how to add people: `docs/PEOPLE.md`.
+
 # Four more Guild raven tales — 30 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.

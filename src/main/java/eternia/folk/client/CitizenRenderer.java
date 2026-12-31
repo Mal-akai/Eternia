@@ -23,7 +23,7 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
     private static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("eternia", "citizen"), "main");
     private static final int WIDE = 130, PAPER = 0xe8f4ead0, INK = 0xff3a2a1c;
     /** Bubbles are read from close by. */
-    private static final double HEARD = 20 * 20;
+    private static final double HEARD = 20 * 20, NAMED = 9 * 9;
 
     CitizenRenderer(EntityRendererProvider.Context c) { super(c, new CitizenModel(c.bakeLayer(LAYER)), .45f); }
 
@@ -40,8 +40,12 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
         s.child = c.getScale() < .7f;
         String said = c.bubble();
         s.bubble = said.isEmpty() || s.distanceToCameraSq > HEARD ? java.util.List.of() : getFont().split(Component.literal(said), WIDE);
+        s.isDiscrete = true;
+        if (c.isSleeping()) { s.packed |= Wardrobe.ASLEEP; s.rightHandItemState.clear(); s.leftHandItemState.clear(); }
         if (!s.bubble.isEmpty()) s.nameTag = null;   // one thing at a time over their head
     }
+    /** Names from close by and never through a wall, or a street would be nothing but names. */
+    @Override protected boolean shouldShowName(Citizen c, double far) { return far < NAMED && super.shouldShowName(c, far); }
     @Override public Identifier getTextureLocation(CitizenModel.State s) { return Wardrobe.skin(s.packed); }
 
     /** Sitting: the hips rest on the seat instead of the feet. */

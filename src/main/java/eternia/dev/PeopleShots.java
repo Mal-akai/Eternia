@@ -17,8 +17,8 @@ public final class PeopleShots {
     private record Shot(String name, String time, double x, double y, double z, float yaw, float pitch) {}
     private static final Shot[] SHOTS = {
         new Shot("crowd", "noon", 0, 0, 0, 0, 0),
-        new Shot("plaza", "3000", 0.5, 6, 40, 180, 18), new Shot("market", "6200", 30, 3, 42, 215, 12), new Shot("palace", "3500", -0.5, 5, -86, 180, 12),
-        new Shot("manors", "9000", -60, 7, -52, 150, 20), new Shot("homes", "1400", -50, 6, 8, 90, 18), new Shot("inn", "12500", -24.5, 3, 18, 0, 15), new Shot("evening", "11500", 12, 4, 12, 135, 12), new Shot("night", "16000", -56, 3, 8, 90, 15)};
+        new Shot("plaza", "3000", 0.5, 6, 40, 180, 18), new Shot("market", "6200", 0.5, 5, 49, 180, 22), new Shot("palace", "3500", -0.5, 5, -86, 180, 12),
+        new Shot("manors", "9000", -60, 7, -52, 150, 20), new Shot("homes", "1400", -54, 4, 0.5, 90, 14), new Shot("inn", "12500", -29.5, 1.2, 20, -40, 8), new Shot("evening", "11500", 12, 4, 12, 135, 12), new Shot("night", "16000", -56, 3, 8, 90, 15)};
     private static int t = -1, shot = Integer.getInteger("eternia.peopleshots.from", 0);
     private static final Map<Integer, net.minecraft.world.phys.Vec3> SEEN = new HashMap<>();
 
@@ -41,23 +41,42 @@ public final class PeopleShots {
             int floor = eternia.city.Capital.ready(server.overworld()) ? eternia.city.Citizens.floor(server.overworld()) : 64;
             op("time set " + s.time);
             if (shot == 0) { op("fill -12 200 -4 12 200 14 minecraft:smooth_stone"); op("execute in minecraft:overworld run tp @s 0.5 201 0.5 0 0"); op("gamemode creative"); }
-            else { op("gamemode spectator"); op("execute in minecraft:overworld run tp @s " + s.x + " " + (floor + s.y + 1) + " " + s.z + " " + s.yaw + " " + s.pitch); }
+            else { op("execute in minecraft:overworld run tp @s " + s.x + " " + (floor + s.y + 1) + " " + s.z + " " + s.yaw + " " + s.pitch); }
+            server.execute(() -> { var p = server.getPlayerList().getPlayers().getFirst(); p.setGameMode(net.minecraft.world.level.GameType.CREATIVE); p.getAbilities().flying = shot > 0; p.onUpdateAbilities(); p.getInventory().clearContent(); });   // people only walk for someone who is there
         }
+        if (mc.gui.hud.isHidden() == (shot == 0)) mc.gui.hud.toggle();
         if (shot == 0) crowd(mc, k);
+        if (shot == 1 && k == 10) op("people admin clear");
         if (k == 60) server.execute(() -> { SEEN.clear(); server.overworld().getAllEntities().forEach(x -> { if (x instanceof Citizen c) SEEN.put(c.getId(), c.position()); }); });
         if (k == 240 || k == 255) step(s.name + (k == 240 ? "" : "-2"));
         if (k == 262) server.execute(() -> {
             int all = 0, near = 0, moved = 0, sit = 0, bed = 0, late = 0; var stuck = new StringBuilder();
             for (var x : server.overworld().getAllEntities()) if (x instanceof Citizen c) {
+                if (c.late() > 200) Smoke.LOG.info("Eternia stuck {}", why(server.overworld(), c));
                 all++; if (c.act() == Citizen.SIT) sit++; if (c.isSleeping()) bed++;
                 if (c.distanceTo(server.getPlayerList().getPlayers().getFirst()) > 64) continue;
                 near++;
                 var was = SEEN.get(c.getId()); if (was != null && was.distanceTo(c.position()) > 3) moved++;
-                if (c.late() > 100 || c.isInWall()) { late++; stuck.append(' ').append(c.slot).append('@').append(c.blockPosition().toShortString().replace(" ", "")).append(c.isInWall() ? "(wall)" : ""); }
+                if (c.late() > 200 || c.isInWall()) { late++; stuck.append(' ').append(c.slot).append('@').append(c.blockPosition().toShortString().replace(" ", "")).append(c.way()).append(c.isInWall() ? "(wall)" : ""); }
             }
             Smoke.LOG.info("Eternia people {}: {} people, {} near, {} walked, {} sit, {} sleep, {} held up:{}", s.name, all, near, moved, sit, bed, late, stuck);
         });
         if (k == 279) shot++;
+    }
+    /** What stands round someone who does not get on, and how far their path goes. */
+    private static String why(net.minecraft.server.level.ServerLevel l, Citizen c) {
+        var out = new StringBuilder(c.slot + " at " + c.position() + " " + c.way() + " busy " + c.busy());
+        var path = c.getNavigation().getPath();
+        out.append(path == null ? " no path" : " path " + path.getNextNodeIndex() + "/" + path.getNodeCount() + " to " + path.getEndNode() + " reach " + path.canReach());
+        for (int dz = -5; dz <= 5; dz++) {
+            out.append('\n');
+            for (int dx = -7; dx <= 7; dx++) {
+                var p = c.blockPosition().offset(dx, 0, dz);
+                boolean low = !l.getBlockState(p).getCollisionShape(l, p).isEmpty(), high = !l.getBlockState(p.above()).getCollisionShape(l, p.above()).isEmpty();
+                out.append(dx == 0 && dz == 0 ? '@' : low ? high ? '#' : 'o' : high ? '^' : l.getEntitiesOfClass(Citizen.class, new net.minecraft.world.phys.AABB(p)).isEmpty() ? '.' : 'c');
+            }
+        }
+        return out.toString();
     }
     private static void crowd(Minecraft mc, int k) {
         switch (k) {
@@ -65,7 +84,7 @@ public final class PeopleShots {
             case 100 -> { op("tp @s 0.5 201 1.5 0 8"); step("crowd-a"); }
             case 130 -> { op("tp @s 0.5 204 0.5 0 25"); }
             case 155 -> { step("crowd-b"); op("tp @s -4.5 201 2.8 0 6"); }
-            case 175 -> { for (var x : mc.level.entitiesForRendering()) if (x instanceof Citizen c && c.getX() < -3.2 && c.getX() > -6 && c.getZ() < 5.5) { mc.gameMode.interact(mc.player, c, new net.minecraft.world.phys.EntityHitResult(c), net.minecraft.world.InteractionHand.MAIN_HAND); break; } }
+            case 175 -> { Citizen c = null; for (var x : mc.level.entitiesForRendering()) if (x instanceof Citizen o && (c == null || o.distanceTo(mc.player) < c.distanceTo(mc.player))) c = o; if (c != null) { mc.gameMode.interact(mc.player, c, new net.minecraft.world.phys.EntityHitResult(c), net.minecraft.world.InteractionHand.MAIN_HAND); } }
             case 205 -> { step("talk"); if (mc.gui.screen() instanceof TalkScreen s && s.spot("chat") instanceof int[] at) SmokeClient.click(mc, at[0], at[1]); }
             case 232 -> step("talk-2");
             case 236 -> { mc.gui.setScreen(null); }

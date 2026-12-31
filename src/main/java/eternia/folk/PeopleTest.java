@@ -114,6 +114,12 @@ public final class PeopleTest {
             check(who.village() && !who.name().isBlank() && Persona.of(v).equals(who), "a villager without a name");
             Talk.open(p, v); Talk.pick(p, v.getId(), "chat");
             check(Bonds.points(p, who.key()) == Bonds.CHAT, "a villager cannot be talked to");
+
+            // A villager of the first Veyr becomes someone, with the same job at the same spot.
+            var old = EntityTypes.VILLAGER.create(l, EntitySpawnReason.COMMAND); old.snapTo(at.getX() + 5.5, 300, at.getZ() + 1.5, 0, 0); old.addTag("eternia_capital_resident"); old.setCustomName(net.minecraft.network.chat.Component.literal("Master Smith")); l.addFreshEntity(old);
+            eternia.city.Citizens.replace(l, old);
+            var now = l.getEntitiesOfClass(Citizen.class, old.getBoundingBox().inflate(.2)); made.addAll(now);
+            check(old.isRemoved() && now.size() == 1 && now.getFirst().who().role().equals("smith") && now.getFirst().entityTags().contains("eternia_capital_resident"), "the old smith became " + now);
             return "people OK (" + Lines.at("roles").size() + " trades, " + goods + " goods, " + Lines.FAVOURS.size() + " favours; " + eternia.city.Citizens.test() + ")";
         } catch (Exception e) {
             eternia.dev.Smoke.LOG.error("people", e);

@@ -66,7 +66,7 @@ public final class People {
                 }
                 return i;
             }))
-            .then(Commands.literal("clear").executes(c -> { int n = 0; for (var x : c.getSource().getLevel().getAllEntities()) if (x.entityTags().contains("eternia_test_people")) { x.discard(); n++; } return n; }))
+            .then(Commands.literal("clear").executes(c -> { var all = new java.util.ArrayList<net.minecraft.world.entity.Entity>(); for (var x : c.getSource().getLevel().getAllEntities()) if (x.entityTags().contains("eternia_test_people")) all.add(x); all.forEach(net.minecraft.world.entity.Entity::discard); return all.size(); }))
             .then(Commands.literal("friends").executes(c -> {
                 var p = c.getSource().getPlayerOrException();
                 var all = p.level().getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(8));

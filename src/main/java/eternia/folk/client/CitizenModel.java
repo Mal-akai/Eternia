@@ -48,7 +48,7 @@ final class CitizenModel extends HumanoidModel<CitizenModel.State> {
         super.setupAnim(s);
         String suit = Look.SUITS[s.look.suit()];
         boolean gown = skirted(suit), sit = s.act == Citizen.SIT;
-        brim.visible = top.visible = suit.equals("merchant") || suit.equals("farmer");
+        brim.visible = top.visible = (suit.equals("merchant") || suit.equals("farmer")) && (s.packed & Wardrobe.ASLEEP) == 0;
         cloak.visible = switch (suit) { case "royalguard", "doublet", "hunter", "regal" -> !sit; default -> false; };
         plume.visible = suit.equals("royalguard");
         tail.visible = !plume.visible && Look.HAIR[s.look.hair()].equals("tied");

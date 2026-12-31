@@ -177,7 +177,7 @@ public final class Citizens implements Citizen.Town {
     }
 
     private static final Map<String, String> OLD = Map.of("Guild Registrar", "registrar", "Master Smith", "smith", "Archivist", "archivist", "Kennel Keeper", "keeper", "Innkeeper", "innkeeper", "Healer", "healer", "Farmer", "farmer", "Storyteller", "storyteller", "City Banker", "banker", "Capital Provisioner", "merchant");
-    private static void replace(ServerLevel l, AbstractVillager v) {
+    public static void replace(ServerLevel l, AbstractVillager v) {
         String was = v.getCustomName() == null ? "" : v.getCustomName().getString(), role = was.equals("Baker") ? "baker" : OLD.getOrDefault(was, "resident");
         var c = People.CITIZEN.get().create(l, EntitySpawnReason.CONVERSION);
         if (c == null) return;
@@ -194,10 +194,16 @@ public final class Citizens implements Citizen.Town {
 
     // ---- places ----
 
-    /** The free spot to stand on in this column. Until the chunk is there, where the street would be. */
+    /** The free spot to stand on here, or the nearest one beside it on the same floor: never the top of a counter. Until the chunk is there, where the street would be. */
     static BlockPos ground(ServerLevel l, int[] at) {
         var p = new BlockPos(at[0], Capital.floor(l) + CityPlan.grade(at[0], at[1]) + 1, at[1]);
-        if (l.hasChunkAt(p)) for (int dy = 0; dy <= 6; dy++) { var q = Citizen.clear(l, p.above(dy)); if (q != null) return q; }
+        if (!l.hasChunkAt(p)) return p;
+        for (int r = 0; r <= 4; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
+            if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+            var c = p.offset(dx, 0, dz);
+            if (l.hasChunkAt(c) && Citizen.clear(l, c) instanceof BlockPos q && q.getY() <= p.getY() + (r == 0 ? 1 : 0)) return q;
+        }
+        for (int dy = 1; dy <= 6; dy++) if (Citizen.clear(l, p.above(dy)) instanceof BlockPos q) return q;   // on a stage or a dais
         return p;
     }
     @Override public BlockPos place(ServerLevel l, Citizen c, String kind, int turn) {

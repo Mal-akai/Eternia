@@ -85,7 +85,7 @@ public final class TalkScreen extends Screen {
             // Close enough for a face: the belt is where the picture ends.
             float tall = Math.max(.5f, e.getBbHeight());
             int size = Math.round((floor - y) * .78f / tall * 1.35f);
-            InventoryScreen.extractEntityInInventoryFollowsMouse(g, x + 3, y + 3, x + w - 3, floor, size, -.27f * tall, mx, my, e);
+            InventoryScreen.extractEntityInInventoryFollowsMouse(g, x + 3, y + 3, x + w - 3, floor, size, .27f * tall, mx, my, e);
         }
         g.text(font, data.temper(), x + 5, floor + 4, FADED, false);
         String level = Bonds.title(data.level());

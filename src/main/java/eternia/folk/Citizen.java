@@ -104,7 +104,9 @@ public final class Citizen extends AbstractVillager {
     public int look() { return entityData.get(LOOK); }
     public int act() { return entityData.get(ACT); }
     /** For the picture run: how long they have been trying to reach the next corner, in ticks. */
-    public int late() { return late; }
+    public int late() { return route.isEmpty() ? 0 : late + misses * 1000; }
+    public String busy() { return (talker != null ? "talk " : "") + (partner != null ? "gossip " : "") + act(); }
+    public String way() { return plan + (route.isEmpty() ? "" : ">" + route.peek().toShortString().replace(" ", "")); }
     public String bubble() { return entityData.get(BUBBLE); }
     private void act(int a) { if (act() != a) entityData.set(ACT, a); }
 
@@ -202,9 +204,11 @@ public final class Citizen extends AbstractVillager {
         double dx = next.getX() + .5 - getX(), dz = next.getZ() + .5 - getZ();
         if (dx * dx + dz * dz < (route.size() > 1 ? 5 : 1.6) && Math.abs(next.getY() - getY()) < 3) { route.poll(); late = 0; getNavigation().stop(); if (route.isEmpty()) return; next = route.peek(); }
         late += 5;
-        if (late > 260) {   // something is in the way
+        if (late % 80 == 0) getNavigation().stop();   // look for another way round
+        if (late > 120 && route.size() == 1 && dx * dx + dz * dz < 9 && Math.abs(next.getY() - getY()) < 2) { route.clear(); late = 0; getNavigation().stop(); return; }   // close enough: someone else stands there
+        if (late > 300) {   // something is in the way
             late = 0; misses++;
-            if (misses > 2 || l.getNearestPlayer(this, 12) == null) { if (l.hasChunkAt(next)) put(next); misses = 0; }
+            if (misses > 1 || l.getNearestPlayer(this, 12) == null) { if (l.hasChunkAt(next)) put(next); misses = 0; }
             else getNavigation().stop();
         }
         if (getNavigation().isDone() && l.hasChunkAt(next)) getNavigation().moveTo(next.getX() + .5, next.getY(), next.getZ() + .5, who.role().equals("child") ? RUN : WALK);
