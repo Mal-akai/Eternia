@@ -136,7 +136,7 @@ public final class Disasters {
     }
 
     /** Sets the weather the same way the /weather command does (seconds). */
-    static void weather(ServerLevel l, String args) {
+    public static void weather(ServerLevel l, String args) {
         var server = l.getServer();
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "weather " + args);
     }
@@ -247,6 +247,7 @@ public final class Disasters {
     /** The foreshock is over: the land starts to move. */
     private static void upheave(ServerLevel l, QuakeEvent q) {
         q.started = true;
+        if (!q.called && q.magnitude >= 4) eternia.settle.Settle.quaked(l, q.center, q.magnitude);
         for (Volcanoes.Site s : List.copyOf(Volcanoes.sites(l)))   // a strong quake can wake a sleeping volcano
             if (q.magnitude >= 5 && !s.active && q.fault != Fault.NONE && s.at.distSqr(q.center) < 500 * 500 && RNG.nextInt(4) == 0) Volcanoes.wake(l, s.at, s.size, 1200 + RNG.nextInt(2400), q.called);
         switch (q.fault) {

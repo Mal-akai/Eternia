@@ -1,3 +1,15 @@
+# Dangers for your city, and what stops them — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Raiders, earthquakes and storms** come for a Village, Town or City. You get **3 minutes of warning**, and they only come while you or a friend are there. A drought or a hard winter now costs your farms too.
+- **Every danger has an answer from science and one from magic:** Arc Tower or Ward Stone, Steadying Engine or Stone Circle, Glasshouse or Hearth Shrine. An engineer or a mage has to work there. Build both for the best protection.
+- **Science needs research, magic needs spells you know.**
+- New **Safety** page at the banner: what threatens you, what protects you, what is missing.
+- **The city's book** remembers the great days, and people talk about them, even in Veyr.
+- Broken blocks are mended by your builders. **Beating raiders pays coins** and makes everyone proud.
+- For testing: raiders, earthquake and storm buttons under World in the playtest menu (key U).
+
 # Pictures for 619 more skills — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
@@ -13,6 +25,16 @@ Author: Claude. Requested by GOD/Noxys.
 - **New shops:** rivets and chain, boots, a sharpener, a foundry that buys raw ore, charcoal, copper, a carpenter, and Bramble's, where nothing is scrap until it has been checked twice.
 - **72 new blocks to build with:** basalt, shale and clay tiles, framed plaster, shutters, miner's lamps, ore carts, forges and more. The mason and the carpenter sell them, or you craft them.
 - Keldran is only built on land nobody has ever been to. A world with no fitting hills goes without.
+
+# Brighter, flashier magic — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys ("huge flashy visuals").
+
+- **Every spell and ability effect is much brighter and more colourful.** They were drawn with a dark, dirty rim since the move to Minecraft 26.3; now they are made of light.
+- **Hits are big moments:** explosions, rays, shock rings, sparks and light on the ground, each in the colour of its element. Real flames, tall ice, lightning with branches, black smoke for Darkness.
+- **Bolts fly almost twice as fast**, so the hit shows closer to when it does its damage. Damage and reach are the same as before.
+- **New page: Options, Eternia Visuals.** Effects from Low to OVERDRIVE, brightness, colour, screen flashes, camera shake and view distance. **On a slow PC, press Slow PC.** Effects also ease off by themselves while the game runs slowly.
+- Not changed: dragon breath, shooting stars, weather, blocks and items.
 
 # Your own city: the settlers' camp — 31 Dec 2026
 

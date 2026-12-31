@@ -10,10 +10,10 @@ public final class Shown {
     private Shown() {}
     public static final String[] STUFF = {"wood", "stone", "food", "metal"};
     public static final int CLAIM = Rules.CLAIM;
-    public record Kind(String id, String title, String icon, int stage, String gives, int[] cost) {}
+    public record Kind(String id, String title, String icon, int stage, String gives, int[] cost, String guard, String way) {}
     public static List<Kind> kinds(String land) {
         var out = new ArrayList<Kind>();
-        for (var k : Rules.KINDS.values()) { var c = Plans.get(k.id(), land).cost(); out.add(new Kind(k.id(), k.title(), k.icon(), k.stage(), k.gives(), new int[] {c.getOrDefault(Stuff.WOOD, 0), c.getOrDefault(Stuff.STONE, 0), c.getOrDefault(Stuff.FOOD, 0), c.getOrDefault(Stuff.METAL, 0)})); }
+        for (var k : Rules.KINDS.values()) { var c = Plans.get(k.id(), land).cost(); out.add(new Kind(k.id(), k.title(), k.icon(), k.stage(), k.gives(), new int[] {c.getOrDefault(Stuff.WOOD, 0), c.getOrDefault(Stuff.STONE, 0), c.getOrDefault(Stuff.FOOD, 0), c.getOrDefault(Stuff.METAL, 0)}, k.guard(), k.way())); }
         return out;
     }
     public static ItemStack icon(String id) { return new ItemStack(Rules.item(id)); }

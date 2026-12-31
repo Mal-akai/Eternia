@@ -72,7 +72,7 @@ public final class Citizen extends AbstractVillager {
     private static final EntityDataAccessor<Integer> ACT = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> BUBBLE = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.STRING);
     /** People who can always be found at their place, day and night, because players need them. The others have a day of their own. */
-    static final java.util.Set<String> ROAMS = java.util.Set.of("resident", "ragged", "child", "elder", "gardener", "sweeper", "porter", "sailor", "farmer", "storyteller", "woodcutter", "quarrier", "miner", "apprentice");
+    static final java.util.Set<String> ROAMS = java.util.Set.of("resident", "ragged", "child", "elder", "gardener", "sweeper", "porter", "sailor", "farmer", "storyteller", "woodcutter", "quarrier", "miner", "engineer", "mage", "apprentice");
 
     /** People who hold a thing because it is theirs, not to work with it. */
     private static final java.util.Set<String> IDLE_HANDS = java.util.Set.of("monarch", "househead", "deputy", "official", "envoy", "elder", "harbourmaster", "captain", "housefolk", "wagoner", "weigher");
@@ -133,7 +133,7 @@ public final class Citizen extends AbstractVillager {
         setPersistenceRequired();
         String holds = p.story() == null ? "" : p.story().holds();
         setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(!holds.isEmpty() ? Lines.item(holds) : switch (p.role()) {
-            case "guard", "royalguard" -> Items.IRON_SPEAR; case "woodcutter" -> Items.IRON_AXE; case "quarrier", "miner" -> Items.IRON_PICKAXE; case "builder" -> Items.IRON_SHOVEL; case "trader" -> Items.WRITABLE_BOOK; case "captain" -> Items.IRON_SWORD; case "smith" -> Items.MACE; case "farmer" -> Items.IRON_HOE; case "sailor" -> Items.FISHING_ROD;
+            case "guard", "royalguard" -> Items.IRON_SPEAR; case "woodcutter" -> Items.IRON_AXE; case "quarrier", "miner" -> Items.IRON_PICKAXE; case "builder" -> Items.IRON_SHOVEL; case "trader" -> Items.WRITABLE_BOOK; case "engineer" -> Items.SPYGLASS; case "mage" -> Items.BLAZE_ROD; case "captain" -> Items.IRON_SWORD; case "smith" -> Items.MACE; case "farmer" -> Items.IRON_HOE; case "sailor" -> Items.FISHING_ROD;
             case "gardener" -> Items.SHEARS; case "sweeper" -> Items.BRUSH; case "baker" -> Items.BREAD; case "archivist", "bookseller", "courtmage" -> Items.BOOK; case "registrar", "seneschal" -> Items.WRITABLE_BOOK;
             case "trainer" -> Items.BOW; case "butcher" -> Items.IRON_AXE; case "florist" -> Items.POPPY; case "innkeeper", "cook" -> Items.BOWL; case "miller" -> Items.WHEAT; case "mason" -> Items.BRICK; case "wheelwright", "boatwright", "shipwright" -> Items.IRON_AXE; case "glassblower" -> Items.GLASS_BOTTLE; case "ropemaker" -> Items.LEAD; case "chandler" -> Items.COMPASS; case "broker" -> Items.MAP; case "lightkeeper" -> Items.LANTERN; case "teacher" -> Items.BOOK; case "wagoner" -> Items.LEAD; case "seedkeeper" -> Items.WHEAT_SEEDS; case "apothecary" -> Items.GLASS_BOTTLE; case "carpenter" -> Items.STICK; case "nailer" -> Items.IRON_NUGGET; case "leatherworker" -> Items.LEATHER; case "grinder" -> Items.FLINT; case "founder" -> Items.IRON_INGOT; case "collier" -> Items.CHARCOAL; case "coppersmith" -> Items.COPPER_INGOT; case "finisher" -> Items.BRUSH; default -> Items.AIR; }));
         getOffers().clear();   // another trade, another shelf
