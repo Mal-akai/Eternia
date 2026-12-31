@@ -248,6 +248,7 @@ final class GuidePanel extends Screen {
         {"What is a satchel?", "A bag full of **loot**. Hold it and **right-click**. Get them from **monsters**, from **quests**, and **1 every day**. Sometimes it turns into a **better one**!"},
         {"Where is my money?", "Type **/currency shop** to open your **bank**. You get coins from **quests** and **merchants**. The coins are **copper**, **silver**, **gold** and **platinum**. Platinum is worth the most."},
         {"What is a God Coin?", "The rarest divine currency. It comes from **Legendary satchels**. Type **/glory shop** to spend it on a **new power**. {-The upgrade wheel can eat your items.}"},
+        {"Can I gamble?", "Yes! Type **/glory gamble**. Bet on a **race**, rob a **sleeping dragon** or spin the **reels**. The page shows **every chance**. {-Only bet coins you can lose.}"},
         {"I have a Mythic power", "It has **4 charges**. **Sleep** to fill them. Every use adds **strain**: too much, and your power goes wrong. **Sit still** for a minute to calm down. {-With 0 charges it hurts you.}"},
         {"A present! A golden pig!", "**Present:** touch it. {+It is full of prizes!}\n**Golden pig:** hit it! Every hit drops treasure. **Hit 8** is the big one. It runs away after a while, so be quick."},
         {"What is the Gobbler?", "A **prize machine**. Put it down and **right-click** it with a **Lucky Token**. {+You always win something.} Get tokens from **presents**, the **golden pig** and by beating **5 monsters in a row**."},

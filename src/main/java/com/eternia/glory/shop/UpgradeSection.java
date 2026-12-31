@@ -193,7 +193,7 @@ final class UpgradeSection implements ShopScreen.Section {
     }
 
     /** Minus and plus around a number. Holding Shift steps by ten. */
-    private static void stepper(ShopScreen s, GuiGraphicsExtractor g, int mx, int my, int x, int y, int w, String label, boolean less, boolean more, java.util.function.IntConsumer change) {
+    static void stepper(ShopScreen s, GuiGraphicsExtractor g, int mx, int my, int x, int y, int w, String label, boolean less, boolean more, java.util.function.IntConsumer change) {
         int step = Minecraft.getInstance().hasShiftDown() ? 10 : 1;
         eternia.client.PaintedChoices.card(g,x,y,w,16,false,0);
         s.button(g, mx, my, x, y, 18, 16, "-", less, () -> change.accept(-step));

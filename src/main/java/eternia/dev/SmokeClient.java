@@ -319,155 +319,163 @@ public final class SmokeClient {
             case 129 -> { com.eternia.glory.shop.ShopShots.spin(mc); log(mc, "65-shop-spinning"); }
             case 130 -> {}
             case 131 -> log(mc, "66-shop-result");
+            // Goldie's Den: a race, a heist (leaving with the loot if the first grab worked) and a spin.
+            case 132 -> com.eternia.glory.shop.ShopShots.den(mc, 0);
+            case 133 -> log(mc, "66a-den-derby");
+            case 134 -> op(mc, "glory gamble heist 10");   // so that it nearly always wakes up
+            case 135 -> { com.eternia.glory.shop.ShopShots.den(mc, 1); log(mc, "66b-den-heist"); }
+            case 136 -> com.eternia.glory.shop.ShopShots.den(mc, 1);
+            case 137 -> op(mc, "glory gamble reset");
+            case 138 -> { com.eternia.glory.shop.ShopShots.den(mc, 2); log(mc, "66c-den-reels"); }
             // The enchanting table, opened with a real right-click. The pattern is drawn with the real mouse.
-            case 132 -> {
+            case 139 -> {
                 mc.gui.setScreen(null); op(mc, "tp @s 0.5 250 0.5 0 20"); op(mc, "effect give @s minecraft:resistance infinite 5 true"); op(mc, "gamemode survival"); op(mc, "clear @s");
                 op(mc, "fill -4 249 -4 4 249 4 minecraft:smooth_stone"); op(mc, "fill -4 250 -4 4 253 4 minecraft:air"); op(mc, "setblock 0 250 2 minecraft:enchanting_table");
                 op(mc, "item replace entity @s hotbar.0 with minecraft:diamond_sword[enchantments={sharpness:2}]"); op(mc, "item replace entity @s hotbar.1 with eternia_artisans:epic_magic_ink 4");
                 op(mc, "item replace entity @s hotbar.2 with minecraft:book 3"); op(mc, "item replace entity @s hotbar.3 with eternia_artisans:magic_ink 2");
             }
-            case 133 -> {
+            case 140 -> {
                 var table = mc.player.blockPosition().south(2);
                 mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND,
                     new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(table), net.minecraft.core.Direction.NORTH, table, false));
             }
-            case 134 -> log(mc, "67-enchanting-empty");
-            case 135 -> { quickMove(mc, 0); quickMove(mc, 1); }
-            case 136 -> { var path = eternia.artisans.CharacterPanel.enchantingPath("minecraft:sharpness"); if (path.length > 0) click(mc, path[0][0], path[0][1]); log(mc, "68-enchanting-pick"); }
-            case 137 -> trace(mc, eternia.artisans.CharacterPanel.enchantingPath("minecraft:sharpness"));
-            case 138 -> {
+            case 141 -> log(mc, "67-enchanting-empty");
+            case 142 -> { quickMove(mc, 0); quickMove(mc, 1); }
+            case 143 -> { var path = eternia.artisans.CharacterPanel.enchantingPath("minecraft:sharpness"); if (path.length > 0) click(mc, path[0][0], path[0][1]); log(mc, "68-enchanting-pick"); }
+            case 144 -> trace(mc, eternia.artisans.CharacterPanel.enchantingPath("minecraft:sharpness"));
+            case 145 -> {
                 var made = mc.player.containerMenu.getSlot(0).getItem();
                 boolean ok = made.getEnchantments().entrySet().stream().anyMatch(n -> n.getIntValue() == 4) && mc.player.containerMenu.getSlot(1).getItem().getCount() == 3;
                 LOG.info("Eternia smoke: enchanting by hand {} {} with {} left", ok ? "OK" : "FAILED", made.getEnchantments(), mc.player.containerMenu.getSlot(1).getItem());
                 log(mc, "69-enchanting-done"); quickMove(mc, -2); quickMove(mc, -1); quickMove(mc, 2); quickMove(mc, 3);
             }
-            case 139 -> log(mc, "70-enchanting-book");
-            case 140 -> { mc.gui.setScreen(null); op(mc, "gamemode spectator"); }
-            case 141 -> { eternia.forging.SmithScreen.preview(0); log(mc, "71-smith-design"); }
-            case 142 -> { eternia.forging.SmithScreen.preview(5); log(mc, "72-smith-crucible"); }
-            case 143 -> { eternia.forging.SmithScreen.preview(1); log(mc, "73-smith-anvil"); }
-            case 144 -> { eternia.forging.SmithScreen.preview(2); log(mc, "74-smith-quench"); }
-            case 145 -> { eternia.forging.SmithScreen.preview(3); log(mc, "75-smith-grind"); }
-            case 146 -> { eternia.forging.SmithScreen.preview(4); log(mc, "76-smith-result"); }
-            case 147 -> {
+            case 146 -> log(mc, "70-enchanting-book");
+            case 147 -> { mc.gui.setScreen(null); op(mc, "gamemode spectator"); }
+            case 148 -> { eternia.forging.SmithScreen.preview(0); log(mc, "71-smith-design"); }
+            case 149 -> { eternia.forging.SmithScreen.preview(5); log(mc, "72-smith-crucible"); }
+            case 150 -> { eternia.forging.SmithScreen.preview(1); log(mc, "73-smith-anvil"); }
+            case 151 -> { eternia.forging.SmithScreen.preview(2); log(mc, "74-smith-quench"); }
+            case 152 -> { eternia.forging.SmithScreen.preview(3); log(mc, "75-smith-grind"); }
+            case 153 -> { eternia.forging.SmithScreen.preview(4); log(mc, "76-smith-result"); }
+            case 154 -> {
                 mc.gui.setScreen(null); op(mc, "time set noon"); op(mc, "weather clear"); op(mc, "tp @s 0.5 260 0.5 180 8");
                 var server = mc.getSingleplayerServer();
                 server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.forging.WorkshopTest::display));
             }
-            case 148 -> log(mc, "77-forged-armour");
-            case 149 -> { eternia.world.NatureScreen.preview(2); log(mc, "78-nature-ecology"); }
-            case 150 -> { eternia.world.NatureScreen.preview(3); log(mc, "79-genesis"); }
-            case 151 -> { eternia.world.NatureScreen.preview(4); log(mc, "80-genesis-biomes"); }
-            case 152 -> {
+            case 155 -> log(mc, "77-forged-armour");
+            case 156 -> { eternia.world.NatureScreen.preview(2); log(mc, "78-nature-ecology"); }
+            case 157 -> { eternia.world.NatureScreen.preview(3); log(mc, "79-genesis"); }
+            case 158 -> { eternia.world.NatureScreen.preview(4); log(mc, "80-genesis-biomes"); }
+            case 159 -> {
                 mc.gui.setScreen(null);
                 op(mc, "gamemode creative"); op(mc, "tp @s 40.5 260 0.5 180 14"); op(mc, "fill 34 259 -8 48 259 4 minecraft:smooth_stone");
                 var server = mc.getSingleplayerServer();
                 server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::display));
             }
-            case 153 -> { LOG.info("Eternia smoke: science page {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED to open"); log(mc, "81-technology-tree"); }
-            case 154 -> science(mc, "f1", 0, false);
-            case 155 -> { log(mc, "82-technology"); science(mc, "", cw - 50, true); }
-            case 156 -> { LOG.info("Eternia smoke: science after Study {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED"); log(mc, "83-studying"); science(mc, "", 30, true); }
-            case 157 -> science(mc, "m1", 0, false);
-            case 158 -> { log(mc, "84-build"); }
-            case 159 -> mc.gui.setScreen(null);
-            case 160 -> log(mc, "85-machines");
-            case 161 -> op(mc, "tp @s 41.5 260 -7.5 180 -8");
-            case 162 -> log(mc, "86-lift-cannon-airship");
-            case 163 -> {   // step up to the lift, with power waiting in it
+            case 160 -> { LOG.info("Eternia smoke: science page {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED to open"); log(mc, "81-technology-tree"); }
+            case 161 -> science(mc, "f1", 0, false);
+            case 162 -> { log(mc, "82-technology"); science(mc, "", cw - 50, true); }
+            case 163 -> { LOG.info("Eternia smoke: science after Study {}", mc.gui.screen() instanceof eternia.codex.Codex c ? c.openPanel() : "FAILED"); log(mc, "83-studying"); science(mc, "", 30, true); }
+            case 164 -> science(mc, "m1", 0, false);
+            case 165 -> { log(mc, "84-build"); }
+            case 166 -> mc.gui.setScreen(null);
+            case 167 -> log(mc, "85-machines");
+            case 168 -> op(mc, "tp @s 41.5 260 -7.5 180 -8");
+            case 169 -> log(mc, "86-lift-cannon-airship");
+            case 170 -> {   // step up to the lift, with power waiting in it
                 op(mc, "gamemode survival"); op(mc, "tp @s 40.4 260 -11.5 180 0");
                 var server = mc.getSingleplayerServer();
                 server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::power));
             }
-            case 164 -> LOG.info("Eternia smoke: hoist {}", mc.player.getY() > 262.5 && mc.player.getY() < 263.5 ? "OK" : "FAILED: the player is at " + mc.player.position());
+            case 171 -> LOG.info("Eternia smoke: hoist {}", mc.player.getY() > 262.5 && mc.player.getY() < 263.5 ? "OK" : "FAILED: the player is at " + mc.player.position());
             // Fly the airship with the real jump key.
-            case 165 -> {
+            case 172 -> {
                 op(mc, "gamemode survival"); op(mc, "ride @s mount @e[type=eternia:airship,limit=1,sort=nearest]");
                 mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); mc.options.keyJump.setDown(true);
             }
-            case 166 -> log(mc, "87-airship");
-            case 167 -> {
+            case 173 -> log(mc, "87-airship");
+            case 174 -> {
                 LOG.info("Eternia smoke: airship {}", eternia.science.ScienceTest.flown(mc.player));
                 mc.options.keyJump.setDown(false); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
                 op(mc, "gamemode creative"); op(mc, "ride @s dismount"); op(mc, "tp @s 40.5 260 0.5 180 14");
             }
             // Age 3: machines on cable, vehicles, and a drive with the real W key.
-            case 168 -> {
+            case 175 -> {
                 op(mc, "tp @s 61.5 260.2 6.5 180 14");
                 var server = mc.getSingleplayerServer();
                 server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::electric));
             }
-            case 169 -> op(mc, "tp @s 61.5 260.2 2.5 180 14");
-            case 170 -> log(mc, "87b-electricity");
-            case 171 -> op(mc, "tp @s 59 260 5.4 205 14");
-            case 172 -> log(mc, "87b-vehicles");
-            case 173 -> {
+            case 176 -> op(mc, "tp @s 61.5 260.2 2.5 180 14");
+            case 177 -> log(mc, "87b-electricity");
+            case 178 -> op(mc, "tp @s 59 260 5.4 205 14");
+            case 179 -> log(mc, "87b-vehicles");
+            case 180 -> {
                 op(mc, "gamemode survival"); op(mc, "tp @s 54 260 3"); op(mc, "ride @s mount @e[tag=smoke_drive,limit=1]");
                 mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); mc.options.keyUp.setDown(true);
             }
-            case 174 -> log(mc, "87c-car");
-            case 175 -> {
+            case 181 -> log(mc, "87c-car");
+            case 182 -> {
                 LOG.info("Eternia smoke: car {}", eternia.science.ScienceTest.driven(mc.player));
                 mc.options.keyUp.setDown(false); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
                 op(mc, "gamemode creative"); op(mc, "ride @s dismount"); op(mc, "tp @s 40.5 260 0.5 180 14");
             }
             // Age 4: batteries, a Rune Computer, golems and the Exo-Suit.
-            case 176 -> {
+            case 183 -> {
                 op(mc, "tp @s 58.5 260.4 24.5 180 12");
                 var server = mc.getSingleplayerServer();
                 server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::clever));
             }
-            case 177 -> op(mc, "tp @s 58.5 260 23 180 10");
-            case 178 -> log(mc, "87d-age-4");
+            case 184 -> op(mc, "tp @s 58.5 260 23 180 10");
+            case 185 -> log(mc, "87d-age-4");
             // The jet, with the real jump key: once from the ground, once more in the air.
-            case 179 -> { op(mc, "gamemode survival"); op(mc, "tp @s 58.5 260 22 180 0"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); }
-            case 180 -> { jump = 50; top = 0; }
-            case 181 -> { LOG.info("Eternia smoke: jet {}", eternia.science.ScienceTest.jumped(top)); log(mc, "87e-exo-suit"); }
-            case 182 -> { mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); op(mc, "clear @s"); op(mc, "gamemode creative"); op(mc, "kill @e[tag=smoke_age4]"); op(mc, "tp @s 40.5 260 0.5 180 14"); }
+            case 186 -> { op(mc, "gamemode survival"); op(mc, "tp @s 58.5 260 22 180 0"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); }
+            case 187 -> { jump = 50; top = 0; }
+            case 188 -> { LOG.info("Eternia smoke: jet {}", eternia.science.ScienceTest.jumped(top)); log(mc, "87e-exo-suit"); }
+            case 189 -> { mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); op(mc, "clear @s"); op(mc, "gamemode creative"); op(mc, "kill @e[tag=smoke_age4]"); op(mc, "tp @s 40.5 260 0.5 180 14"); }
             // Age 5: the reactor and the machines round it, and a Soul Record opened by hand.
-            case 183 -> { op(mc, "tp @s 81.5 260.4 24 180 14"); var server = mc.getSingleplayerServer(); server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::splitting)); }
-            case 184 -> op(mc, "tp @s 81.5 260 22 180 16");
-            case 185 -> { log(mc, "87f-age-5"); mc.player.getInventory().setSelectedSlot(7); }
-            case 186 -> { var server = mc.getSingleplayerServer(); server.execute(() -> server.getPlayerList().getPlayers().forEach(p -> p.openItemGui(p.getInventory().getItem(7), net.minecraft.world.InteractionHand.MAIN_HAND))); }
-            case 187 -> { LOG.info("Eternia smoke: soul record {}", mc.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.BookViewScreen ? "OK" : "FAILED"); log(mc, "87g-soul-record"); }
-            case 188 -> { if (mc.gui.screen() != null) mc.gui.screen().onClose(); op(mc, "tp @s 101.5 260.4 24 180 14"); var server = mc.getSingleplayerServer(); server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::colliding)); }
-            case 189 -> { op(mc, "weather clear"); op(mc, "time set noon"); op(mc, "tp @s 100.5 261.6 22 180 26"); }
-            case 190 -> log(mc, "87h-age-6");
-            case 191 -> { op(mc, "tp @s 121.5 260.4 24 180 14"); var server = mc.getSingleplayerServer(); server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::garden)); }
-            case 192 -> op(mc, "tp @s 120.9 260.4 22.9 180 8");
-            case 193 -> log(mc, "87i-age-7");
-            case 194 -> { op(mc, "kill @e[tag=smoke_age4]"); op(mc, "tp @s 141.5 260.4 24 180 14"); var server = mc.getSingleplayerServer(); server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::stars)); }
-            case 195 -> op(mc, "tp @s 140.6 260.4 23.6 180 4");
-            case 196 -> log(mc, "87j-age-8");
+            case 190 -> { op(mc, "tp @s 81.5 260.4 24 180 14"); var server = mc.getSingleplayerServer(); server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::splitting)); }
+            case 191 -> op(mc, "tp @s 81.5 260 22 180 16");
+            case 192 -> { log(mc, "87f-age-5"); mc.player.getInventory().setSelectedSlot(7); }
+            case 193 -> { var server = mc.getSingleplayerServer(); server.execute(() -> server.getPlayerList().getPlayers().forEach(p -> p.openItemGui(p.getInventory().getItem(7), net.minecraft.world.InteractionHand.MAIN_HAND))); }
+            case 194 -> { LOG.info("Eternia smoke: soul record {}", mc.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.BookViewScreen ? "OK" : "FAILED"); log(mc, "87g-soul-record"); }
+            case 195 -> { if (mc.gui.screen() != null) mc.gui.screen().onClose(); op(mc, "tp @s 101.5 260.4 24 180 14"); var server = mc.getSingleplayerServer(); server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::colliding)); }
+            case 196 -> { op(mc, "weather clear"); op(mc, "time set noon"); op(mc, "tp @s 100.5 261.6 22 180 26"); }
+            case 197 -> log(mc, "87h-age-6");
+            case 198 -> { op(mc, "tp @s 121.5 260.4 24 180 14"); var server = mc.getSingleplayerServer(); server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::garden)); }
+            case 199 -> op(mc, "tp @s 120.9 260.4 22.9 180 8");
+            case 200 -> log(mc, "87i-age-7");
+            case 201 -> { op(mc, "kill @e[tag=smoke_age4]"); op(mc, "tp @s 141.5 260.4 24 180 14"); var server = mc.getSingleplayerServer(); server.execute(() -> server.getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::stars)); }
+            case 202 -> op(mc, "tp @s 140.6 260.4 23.6 180 4");
+            case 203 -> log(mc, "87j-age-8");
             // The Xenari's own world, from above.
-            case 197 -> op(mc, "execute in eternia:xenar run tp @s 40 200 40 180 20");
-            case 198 -> {
+            case 204 -> op(mc, "execute in eternia:xenar run tp @s 40 200 40 180 20");
+            case 205 -> {
                 LOG.info("Eternia smoke: xenar {}", mc.level.dimension().equals(eternia.science.Stars.XENAR) ? "OK" : "FAILED");
                 op(mc, "execute positioned 40 0 34 positioned over motion_blocking run summon eternia:xenari ~ ~ ~");
                 op(mc, "execute positioned 40 0 40 positioned over motion_blocking run tp @s ~ ~9 ~ 180 15");
             }
-            case 199 -> { log(mc, "87k-xenar"); }
+            case 206 -> { log(mc, "87k-xenar"); }
             // The playtest menu, opened with its key; then a search, and a button pressed with a real click.
-            case 200 -> {
+            case 207 -> {
                 op(mc, "execute in minecraft:overworld run tp @s 140.6 260.4 23.6 180 4"); op(mc, "clear @s"); op(mc, "kill @e[tag=smoke_age4]"); mc.gui.setScreen(null); op(mc, "gamemode creative"); op(mc, "playtest on");
                 var server = mc.getSingleplayerServer(); var me = new net.minecraft.server.players.NameAndId(mc.player.getGameProfile());
                 server.execute(() -> server.getPlayerList().op(me));
             }
-            case 201 -> key(mc, InputConstants.KEY_U);
-            case 202 -> { LOG.info("Eternia smoke: playtest menu {}", eternia.playtest.TestClient.show(0, "") >= 8 ? "OK" : "FAILED"); log(mc, "88-playtest-reset"); }
-            case 203 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "89-playtest-abilities"); }
-            case 204 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "90-playtest-pressed"); }
-            case 205 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "91-playtest-done"); }
+            case 208 -> key(mc, InputConstants.KEY_U);
+            case 209 -> { LOG.info("Eternia smoke: playtest menu {}", eternia.playtest.TestClient.show(0, "") >= 8 ? "OK" : "FAILED"); log(mc, "88-playtest-reset"); }
+            case 210 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "89-playtest-abilities"); }
+            case 211 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "90-playtest-pressed"); }
+            case 212 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "91-playtest-done"); }
             // A Neutrino Bomb in real land: before, the wave coming, what it leaves, and the hole in the middle.
-            case 206 -> { if (mc.gui.screen() != null) mc.gui.screen().onClose(); op(mc, "gamemode creative"); op(mc, "time set noon"); op(mc, "weather clear"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::woods)); }
-            case 210 -> log(mc, "92-before");
-            case 211 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> eternia.science.ScienceTest.wave(p, 120)));
-            case 212 -> log(mc, "93-wave");
-            case 218 -> { log(mc, "94-void"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> LOG.info("Eternia smoke: {}", eternia.science.ScienceTest.aftermath(p)))); }
-            case 219 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::brink));
-            case 224 -> { log(mc, "95-hole"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> LOG.info("Eternia smoke: {}", eternia.science.ScienceTest.aftermath(p)))); }
-            case 225 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> eternia.science.ScienceTest.calm(p)));
-            case 226 -> done(mc);
+            case 213 -> { if (mc.gui.screen() != null) mc.gui.screen().onClose(); op(mc, "gamemode creative"); op(mc, "time set noon"); op(mc, "weather clear"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::woods)); }
+            case 217 -> log(mc, "92-before");
+            case 218 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> eternia.science.ScienceTest.wave(p, 120)));
+            case 219 -> log(mc, "93-wave");
+            case 225 -> { log(mc, "94-void"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> LOG.info("Eternia smoke: {}", eternia.science.ScienceTest.aftermath(p)))); }
+            case 226 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::brink));
+            case 231 -> { log(mc, "95-hole"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> LOG.info("Eternia smoke: {}", eternia.science.ScienceTest.aftermath(p)))); }
+            case 232 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> eternia.science.ScienceTest.calm(p)));
+            case 233 -> done(mc);
             default -> {}
         }
     }
