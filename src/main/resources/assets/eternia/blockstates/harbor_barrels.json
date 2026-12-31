@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/harbor_barrels"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/harbor_barrels",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/harbor_barrels",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/harbor_barrels",
+      "y": 270
+    }
+  }
+}

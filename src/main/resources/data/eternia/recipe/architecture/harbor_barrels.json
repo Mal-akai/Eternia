@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:barrel",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:harbor_barrels",
+    "count": 2
+  }
+}

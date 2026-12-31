@@ -101,6 +101,61 @@ def embers():
    d.point((x+dx+1,y+dy),fill=(255,181,70))
  return im
 textures={'embers':embers(),'limestone':limestone(),'ashlar':ashlar(),'ivory_plaster':plaster('ivory',(226,216,191)),'ochre_plaster':plaster('ochre',(206,164,94)),'rose_plaster':plaster('rose',(186,120,94)),'sage_plaster':plaster('sage',(115,153,135)),'roof_tile':roof(),'fluted':flutes(),'frieze':frieze(),'mosaic':mosaic(),'cedar':wood(),'clay':clay(),'cloth':cloth(),'bronze':noise('bronze',(111,94,55),7)}
+# Royal, noble, market and street pieces for the city's quarters.
+def marble():
+ im=noise('marble',(232,229,222),4);d=ImageDraw.Draw(im)
+ for pts in [[(0,7),(6,10),(11,9),(17,15),(25,14),(31,19)],[(4,31),(9,25),(16,26),(22,21)],[(20,0),(23,4),(31,6)]]:
+  d.line(pts,fill=(203,198,190));d.line([(x,y+1) for x,y in pts],fill=(243,241,236))
+ d.line([(12,9),(16,14)],fill=(206,172,98))
+ for y in (0,31):d.line((0,y,31,y),fill=(210,206,197))
+ return im
+def gold():
+ im=noise('gold',(203,158,66),6);d=ImageDraw.Draw(im)
+ for y,c in [(1,(240,206,119)),(2,(222,181,88)),(14,(146,104,40)),(17,(240,206,119)),(30,(138,98,38))]:d.line((0,y,31,y),fill=c)
+ return im
+def azure_roof():
+ im=roof();px=im.load()
+ for y in range(32):
+  for x in range(32):
+   r,g,b=px[x,y];px[x,y]=(int(g*.62),int(g*.95+12),int(min(255,r*.78+22)))
+ return im
+def striped(a,b):
+ im=cloth();d=ImageDraw.Draw(im)
+ for x in range(0,32,8):d.rectangle((x,0,x+7,31),fill=a if x%16==0 else b)
+ for y in range(0,32,4):d.line((0,y,31,y),fill=tuple((i+j)//2 for i,j in zip(a,b)))
+ return im
+def hanging(name,base,mark):
+ im=noise(name,base,4);d=ImageDraw.Draw(im);hi=tuple(min(255,v+26) for v in base);lo=tuple(max(0,v-30) for v in base)
+ for x in (6,14,23):d.line((x,0,x,31),fill=lo)
+ for x in (8,17,25):d.line((x,0,x,31),fill=hi)
+ for x in (0,1,30,31):d.line((x,0,x,31),fill=(203,158,66))
+ if mark=='tower':   # the Tower to Heaven under its star, the city's own sign
+  d.rectangle((13,13,18,24),fill=(222,181,88));d.rectangle((11,24,20,26),fill=(240,206,119));d.rectangle((12,11,19,13),fill=(240,206,119))
+  for x,y in [(15,4),(16,4),(15,5),(16,5),(14,6),(17,6),(15,7),(16,7),(13,5),(18,5),(15,2),(16,2)]:d.point((x,y),fill=(250,226,150))
+ if mark=='wave':
+  for y in (8,15,22):d.line([(5,y+2),(9,y-1),(13,y+2),(17,y-1),(21,y+2),(26,y-1)],fill=(226,222,208),width=2)
+ return im
+def hedge():
+ r=random.Random(91);im=noise('hedge',(58,98,46),9);d=ImageDraw.Draw(im)
+ for _ in range(90):
+  x,y=r.randrange(32),r.randrange(32);c=r.choice([(43,78,37),(78,124,57),(94,142,66),(50,88,41)])
+  d.point((x,y),fill=c);d.point(((x+1)%32,y),fill=c)
+ return im
+def heap(name,colors):
+ r=random.Random(name);im=noise(name,tuple(v//2 for v in colors[0]),5);d=ImageDraw.Draw(im)
+ for y in range(-2,32,6):
+  for x in range(-2,32,6):
+   c=r.choice(colors);o=3 if (y//6)%2 else 0
+   d.ellipse((x+o,y,x+o+5,y+5),fill=c,outline=tuple(int(v*.62) for v in c));d.point((x+o+2,y+1),fill=tuple(min(255,v+45) for v in c))
+ return im
+def washing():
+ im=Image.new('RGB',(32,32),(226,222,208));d=ImageDraw.Draw(im)
+ for i,c in enumerate([(226,222,208),(122,150,168),(184,112,92),(207,175,108)]):
+  d.rectangle((i*8,0,i*8+7,31),fill=c);d.line((i*8+5,2,i*8+5,31),fill=tuple(int(v*.88) for v in c));d.line((i*8,0,i*8+7,0),fill=(96,68,44))
+ return im
+textures.update({'marble':marble(),'gold':gold(),'azure_roof':azure_roof(),'cloth_crimson':striped((150,44,42),(232,219,188)),'cloth_golden':striped((204,150,58),(232,219,188)),'cloth_green':striped((82,120,74),(232,219,188)),
+ 'banner_royal':hanging('royal',(140,32,40),'tower'),'banner_noble':hanging('noble',(44,70,122),'tower'),'banner_harbor':hanging('harbor',(38,104,110),'wave'),'carpet_royal':hanging('carpet',(146,34,42),''),
+ 'hedge':hedge(),'apples':heap('apples',[(186,48,38),(206,74,44),(160,38,36)]),'greens':heap('greens',[(104,146,66),(214,128,50),(126,168,80)]),'loaves':heap('loaves',[(196,140,76),(178,118,60),(214,160,92)]),'catch':heap('catch',[(128,150,164),(152,172,180),(104,126,146)]),'washing':washing()})
 for n,im in textures.items():im.save(TEX/(n+'.png'))
 # (x1,y1,z1,x2,y2,z2,texture) – same geometry generates model and collision data.
 def B(x,y,z,X,Y,Z,t):return (x,y,z,X,Y,Z,t)
@@ -146,6 +201,27 @@ add('cedar_wall_shelf','Cedar Display Shelf',[B(0,5,0,16,7,9,'cedar'),B(0,3,0,2,
 add('stacked_books','Stacked Books',[B(3,0,3,13,2,13,'rose_plaster'),B(4,2,4,12,4,14,'ivory_plaster'),B(2,4,3,12,6,12,'sage_plaster')],[M+'book']*2+[M+'paper'],count=2)
 add('woven_rug','Aegean Woven Rug',[B(0,0,0,16,1,16,'mosaic')],[M+'white_carpet',M+'cyan_dye'],count=3)
 add('bronze_pendant','Bronze Pendant Light',[B(7,10,7,9,16,9,'bronze'),B(4,8,4,12,10,12,'bronze'),B(5,3,5,11,8,11,'embers'),B(4,1,4,12,3,12,'bronze')],[M+'lantern',M+'copper_ingot'],light=14)
+add('royal_marble','Royal Marble',full('marble'),[M+'quartz',M+'calcite',M+'gold_nugget'],count=4)
+add('gilded_marble','Gilded Marble Trim',[B(0,0,0,16,5,16,'marble'),B(0,5,0,16,11,16,'gold'),B(0,11,0,16,16,16,'marble')],[E+'royal_marble',M+'gold_ingot'],count=4)
+add('azure_roof_tile','Azure Roof Tiles',full('azure_roof'),[E+'terracotta_roof_tile',M+'blue_dye'],count=1)
+add('azure_roof_slope','Azure Roof Slope',[B(0,0,0,16,8,16,'azure_roof'),B(0,8,0,16,16,8,'azure_roof')],[E+'azure_roof_tile']*3,count=4,rotate=True)
+for who,dye in [('royal','red'),('noble','blue'),('harbor','cyan')]:
+ # The cloth hangs flat on the wall behind it; FACING is the side it is seen from.
+ add(who+'_banner',who.title()+' Standard',[B(0,14,14,16,16,16,'gold'),B(1,0,14,15,14,15,'banner_'+who)],[M+'white_wool',M+dye+'_dye',M+'gold_nugget'],count=2,wood=True,rotate=True)
+add('royal_carpet','Royal Carpet',[B(0,0,0,16,1,16,'carpet_royal')],[M+'red_carpet',M+'gold_nugget'],count=3,wood=True,rotate=True)
+add('royal_throne','High Throne',[B(1,0,2,15,7,15,'marble'),B(2,7,2,14,9,12,'carpet_royal'),B(0,7,2,2,12,12,'gold'),B(14,7,2,16,12,12,'gold'),B(1,7,12,15,16,15,'carpet_royal'),B(0,0,15,16,16,16,'gold')],[E+'royal_marble',M+'gold_ingot',M+'red_wool'],rotate=True)
+add('trimmed_hedge','Trimmed Hedge',full('hedge'),[M+'oak_leaves',M+'bone_meal'],count=2,wood=True)
+add('bronze_railing','Bronze Railing',[B(x,0,7,x+1,14,9,'bronze') for x in (1,5,10,14)]+[B(0,3,7,16,4,9,'bronze'),B(0,12,7,16,13,9,'bronze')],[M+'copper_ingot',M+'iron_bars'],count=4,rotate=True)
+add('bronze_lamp_post','Bronze Lamp Post',[B(5,0,5,11,3,11,'bronze'),B(7,3,7,9,16,9,'bronze')],[M+'copper_ingot',M+'stick'],count=2)
+add('bronze_street_lamp','Bronze Street Lamp',[B(7,0,7,9,3,9,'bronze'),B(5,3,5,11,4,11,'bronze'),B(6,4,6,10,10,10,'embers'),B(5,4,5,6,10,6,'bronze'),B(10,4,5,11,10,6,'bronze'),B(5,4,10,6,10,11,'bronze'),B(10,4,10,11,10,11,'bronze'),B(4,10,4,12,11,12,'bronze'),B(6,11,6,10,13,10,'bronze')],[M+'copper_ingot',M+'lantern',M+'stick'],light=15)
+for id,name,t,food in [('apple_crate','Crate of Apples','apples','apple'),('garden_crate','Crate of Vegetables','greens','carrot'),('bread_crate','Crate of Loaves','loaves','bread'),('fish_crate','Crate of Fish','catch','cod')]:
+ add(id,name,[B(0,0,0,16,2,16,'cedar'),B(0,2,0,16,10,2,'cedar'),B(0,2,14,16,10,16,'cedar'),B(0,2,2,2,10,14,'cedar'),B(14,2,2,16,10,14,'cedar'),B(2,2,2,14,9,14,t),B(4,9,4,12,11,12,t)],[M+'spruce_planks',M+food],wood=True)
+for id,name,t,dye in [('crimson_awning','Crimson Striped Awning','cloth_crimson','red'),('golden_awning','Golden Striped Awning','cloth_golden','yellow'),('green_awning','Green Striped Awning','cloth_green','green')]:
+ add(id,name,[B(0,12,0,16,15,16,t),B(0,9,0,16,12,1,t),B(0,11,15,16,12,16,'cedar')],[M+'white_wool',M+dye+'_wool',M+'stick'],count=2,wood=True,rotate=True)
+add('washing_line','Washing Line',[B(0,14,7,16,15,8,'cedar'),B(1,4,7,6,14,8,'washing'),B(7,2,7,11,14,8,'washing'),B(12,6,7,15,14,8,'washing')],[M+'string',M+'white_wool',M+'stick'],count=2,wood=True,rotate=True)
+add('marble_knight_base','Marble Knight (Lower Half)',[B(1,0,1,15,4,15,'marble'),B(4,4,5,7,16,11,'marble'),B(9,4,5,12,16,11,'marble'),B(7,4,2,9,16,4,'gold')],[E+'royal_marble',M+'iron_sword'],rotate=True)
+add('marble_knight','Marble Knight (Upper Half)',[B(4,0,5,12,8,11,'marble'),B(1,1,5,4,8,10,'marble'),B(12,1,5,15,8,10,'marble'),B(3,0,2,13,2,5,'marble'),B(7,2,2,9,4,4,'gold'),B(5,9,5,11,15,11,'marble'),B(7,8,6,9,9,10,'marble'),B(7,14,3,9,16,12,'gold')],[E+'royal_marble',M+'iron_helmet'],rotate=True)
+add('harbor_barrels','Stacked Cargo',[B(0,0,0,8,9,8,'cedar'),B(8,0,1,15,8,8,'clay'),B(1,0,9,12,7,16,'cedar'),B(3,7,9,11,13,16,'cedar'),B(0,9,1,6,12,7,'cloth')],[M+'barrel',M+'string'],count=2,wood=True,rotate=True)
 faces=('north','south','east','west','up','down')
 def texref(t):return t if ':' in t else 'eternia:block/architecture/'+t
 for id,s in specs.items():

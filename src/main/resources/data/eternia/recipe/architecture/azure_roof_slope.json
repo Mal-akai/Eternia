@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:azure_roof_tile",
+    "eternia:azure_roof_tile",
+    "eternia:azure_roof_tile"
+  ],
+  "result": {
+    "id": "eternia:azure_roof_slope",
+    "count": 4
+  }
+}
