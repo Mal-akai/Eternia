@@ -152,8 +152,8 @@ final class Laws {
     static boolean friend(ServerPlayer p, LivingEntity e) { return e == p || p.isAlliedTo(e) || pet(p, e) || e instanceof ServerPlayer o && !p.canHarmPlayer(o); }
     static List<LivingEntity> foes(ServerPlayer p, double r) { return Abilities.foes(p, r).stream().filter(e -> !Doubles.is(e) && !friend(p, e)).toList(); }
     static LivingEntity foe(ServerPlayer p, double range) { var t = Abilities.target(p, range); return t == null || Doubles.is(t) || friend(p, t) ? null : t; }
-    /** The player, every player near them and their own animals. */
-    static List<LivingEntity> company(ServerPlayer p, double r) { return around(p.level(), p.position(), r).stream().filter(e -> e == p || e instanceof ServerPlayer || p.isAlliedTo(e) || pet(p, e)).toList(); }
+    /** The player, every player near them except one they are fighting, and their own animals. */
+    static List<LivingEntity> company(ServerPlayer p, double r) { return around(p.level(), p.position(), r).stream().filter(e -> e == p || e instanceof ServerPlayer && !eternia.combat.Duel.rivals(p, e) || p.isAlliedTo(e) || pet(p, e)).toList(); }
     static List<LivingEntity> around(ServerLevel l, Vec3 at, double r) {
         return l.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r + 1), e -> e.isAlive() && !(e instanceof ArmorStand) && !eternia.death.Fallen.figure(e) && !Doubles.is(e) && e.position().distanceToSqr(at) <= r * r
             && !(e instanceof ServerPlayer o && (o.isSpectator() || o.isCreative())));

@@ -25,6 +25,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -62,8 +63,28 @@ public final class Duel {
         return TRUCES.getOrDefault(java.util.Set.of(a.getUUID(), b.getUUID()), 0) > p.level().getServer().getTickCount();
     }
 
+    /** The server tick at which the first of these two last wounded the second. One stray blast between friends is not a fight; wounds both ways are. */
+    static final Map<List<UUID>, Integer> WOUNDS = new HashMap<>();
+    private static final int GRUDGE = 200;
+    /** True for two players who are fighting each other: in a duel, or both wounded by the other in the last 10 seconds. Healing and shields "for everyone near" leave a rival out. */
+    public static boolean rivals(net.minecraft.world.entity.Entity a, net.minecraft.world.entity.Entity b) {
+        if (a == b || !(a instanceof ServerPlayer p) || !(b instanceof ServerPlayer o)) return false;
+        var f = FIGHTS.get(p.getUUID());
+        if (f != null && f == FIGHTS.get(o.getUUID())) return true;
+        int now = p.level().getServer().getTickCount();
+        return fresh(p, o, now) && fresh(o, p, now);
+    }
+    private static boolean fresh(Player by, Player at, int now) { Integer t = WOUNDS.get(List.of(by.getUUID(), at.getUUID())); return t != null && now >= t && now - t < GRUDGE; }
+    private static void wounded(LivingDamageEvent.Post e) {
+        if (e.getHealthDamage() <= 0 || !(e.getEntity() instanceof ServerPlayer hit) || !(e.getSource().getEntity() instanceof ServerPlayer by) || by == hit) return;
+        int now = by.level().getServer().getTickCount();
+        WOUNDS.values().removeIf(t -> now - t >= GRUDGE || t > now);
+        WOUNDS.put(List.of(by.getUUID(), hit.getUUID()), now);
+    }
+
     static void register() {
         IEventBus bus = NeoForge.EVENT_BUS;
+        bus.addListener(Duel::wounded);
         bus.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(Commands.literal("duel")
             .then(Commands.literal("accept").then(Commands.argument("player", EntityArgument.player()).executes(c -> accept(c.getSource(), EntityArgument.getPlayer(c, "player")))))
             .then(Commands.literal("giveup").executes(c -> {

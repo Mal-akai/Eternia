@@ -157,7 +157,7 @@ public final class Flora {
         return s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.DIRT) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.PODZOL) || s.is(Blocks.ROOTED_DIRT) || s.is(BlockTags.DIRT) || s.is(Blocks.SAND) || s.is(Blocks.RED_SAND) || s.is(Blocks.GRAVEL) || s.is(Blocks.MUD);
     }
     static boolean fits(ServerLevel l,BlockPos pos,Kind k) {
-        if (!l.isLoaded(pos) || pos.getY() >= l.getMaxY()-1 || !l.getBlockState(pos).isAir()
+        if (!Loaded.at(l, pos) || pos.getY() >= l.getMaxY()-1 || !l.getBlockState(pos).isAir()
             || !soil(l.getBlockState(pos.below())) || !l.canSeeSky(pos) || !Seasons.natural(l,pos.below())) return false;
         return k == Kind.EMBERBLOOM || !l.getBlockState(pos.below()).is(Blocks.SAND) && !l.getBlockState(pos.below()).is(Blocks.RED_SAND);
     }
@@ -168,7 +168,7 @@ public final class Flora {
         if (k == Kind.RAINREED || k == Kind.DAWNLOTUS || k == Kind.SILTBULB) {
             if (l.getBlockState(pos.below()).is(Blocks.MUD)) return true;
             for (Direction d:Direction.Plane.HORIZONTAL)
-                if (l.isLoaded(pos.below().relative(d)) && l.getBlockState(pos.below().relative(d)).is(Blocks.WATER)) return true;
+                if (Loaded.at(l, pos.below().relative(d)) && l.getBlockState(pos.below().relative(d)).is(Blocks.WATER)) return true;
             return false;
         }
         return true;
@@ -186,7 +186,7 @@ public final class Flora {
             if((k==Kind.SOULCLOVER||k==Kind.AZUREBLOOM||k==Kind.DAWNLOTUS)&&Seasons.RNG.nextInt(4)!=0)continue;
             int count=0;
             for(BlockPos q:BlockPos.betweenClosed(pos.offset(-3,-1,-3),pos.offset(3,1,3))) {
-                if(!l.isLoaded(q)) return;
+                if(!Loaded.at(l, q)) return;
                 if(l.getBlockState(q).getBlock() instanceof WildPlant) count++;
             }
             if(count<3) l.setBlockAndUpdate(pos,state(k,0));
@@ -198,7 +198,7 @@ public final class Flora {
         for(int r=2;r<=10;r++) for(int dx=-r;dx<=r;dx++) for(int dz=-r;dz<=r;dz++){
             if(Math.max(Math.abs(dx),Math.abs(dz))!=r)continue;
             BlockPos q=center.offset(dx,0,dz);
-            if(!l.isLoaded(q))continue;
+            if(!Loaded.at(l, q))continue;
             BlockPos top=l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,q);
             if(Math.abs(top.getY()-center.getY())>5 || !fits(l,top,k))continue;
             if(l.setBlockAndUpdate(top,state(k,2)))return top;

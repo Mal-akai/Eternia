@@ -653,10 +653,10 @@ public final class WordPowers {
                 && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand));
     }
 
-    /** The player and, within {@code r}, other players (0 = only the player). */
+    /** The player and, within {@code r}, other players (0 = only the player), but not one they are fighting. */
     static List<LivingEntity> allies(ServerPlayer p, double r) {
         var out = new ArrayList<LivingEntity>(); out.add(p);
-        if (r > 0) for (var o : level(p).players()) if (o != p && o.distanceToSqr(p) <= r * r && !o.isSpectator()) out.add(o);
+        if (r > 0) for (var o : level(p).players()) if (o != p && o.distanceToSqr(p) <= r * r && !o.isSpectator() && !eternia.combat.Duel.rivals(p, o)) out.add(o);
         return out;
     }
 

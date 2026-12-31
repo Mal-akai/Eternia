@@ -145,7 +145,7 @@ public final class Dogs {
             var from = BlockPos.containing(p.getX() - Math.sin(turn) * far, p.getY(), p.getZ() + Math.cos(turn) * far);
             for (int y : new int[]{0, 1, -1, 2, -2, 3, -3, -4, 4}) {
                 var at = from.above(y);
-                if (l.isLoaded(at) && l.getBlockState(at).getCollisionShape(l, at).isEmpty() && l.getBlockState(at.above()).getCollisionShape(l, at.above()).isEmpty() && l.getFluidState(at).isEmpty()
+                if (eternia.world.Loaded.at(l, at) && l.getBlockState(at).getCollisionShape(l, at).isEmpty() && l.getBlockState(at.above()).getCollisionShape(l, at.above()).isEmpty() && l.getFluidState(at).isEmpty()
                     && l.getBlockState(at.below()).isFaceSturdy(l, at.below(), net.minecraft.core.Direction.UP)) return Vec3.atBottomCenterOf(at);
             }
         }
