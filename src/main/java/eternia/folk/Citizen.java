@@ -301,7 +301,7 @@ public final class Citizen extends AbstractVillager {
             stoodAt = blockPosition();
             getNavigation().stop(); setNoGravity(true); setDeltaMovement(0, 0, 0);
             var face = s.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ? s.getValue(BlockStateProperties.HORIZONTAL_FACING) : net.minecraft.core.Direction.SOUTH;
-            if (s.getBlock() instanceof StairBlock) face = face.getOpposite();
+            if (s.getBlock() instanceof StairBlock || s.is(eternia.building.Building.block("ivory_settee"))) face = face.getOpposite();
             snapTo(q.getX() + .5, q.getY() + .5, q.getZ() + .5, face.toYRot(), 0);
             setYBodyRot(face.toYRot()); setYHeadRot(face.toYRot());
             act(SIT);

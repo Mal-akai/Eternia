@@ -112,7 +112,7 @@ public final class Citizens implements Citizen.Town {
         order.add(named("thalen", new int[] {28, -99}));
         order.add(named("delphine", new int[] {17, -95}));
         order.add(named("marigold", new int[] {-26, -93}));
-        order.add(named("marin", new int[] {7, -92}));
+        order.add(named("marin", new int[] {9, -92}));
         // People with a story who are out and about. Marek and Willa rent a room.
         order.add(named("selka", door(Lot.STALLS, 0)));
         order.add(named("runa", station(Lot.WAREHOUSE)));

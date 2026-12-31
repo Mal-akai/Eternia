@@ -35,6 +35,17 @@ Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
 - These are reviewable authored consequences of the original regional simulation, not a second numeric simulation or an authorization to build cities or implement politics.
 - Validation: local cross-document links, six-city population total, document structure, chronology/route continuity and `git diff --check`. No gameplay files changed.
 
+# The rooms and streets of Veyr — 31 Dec 2026
+
+Author: Claude, from Aristotle's palace and House Bastion samples. Requested by GOD/Noxys.
+
+- **Every room in Veyr is furnished**, both floors: the palace, the eight Great Houses, every shop, every home, the inn and all public buildings. 70 rooms are drawn as small text floor plans.
+- **Each Great House is its own place**: its own wall colours, floor, roof line, garden and hall. Its crest hangs on both sides of the front door, outside and inside.
+- **The palace** has a throne hall with a woven Tower behind the thrones, a banquet hall, a council room, royal rooms and a gallery with labelled pieces.
+- **Streets**: kerbs, banners on lamp posts, crates and pots, four signposts at the plaza, name boards on shops and public buildings.
+- Noticeboards no longer hang in the air or over windows.
+- **Cities that already stand keep their rooms.** A new world has the new ones, or an operator uses `/capital rebuild confirm`.
+
 # New land no longer freezes the server, and fixes from two players — 31 Dec 2026
 
 Author: Claude. GOD left the choices to Claude.
