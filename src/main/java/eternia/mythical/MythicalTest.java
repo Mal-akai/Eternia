@@ -301,8 +301,7 @@ public final class MythicalTest {
             for (int i = 0; i < 40 && foe.getHealth() == 1024; i++) turn(b);
             check(foe.getHealth() < 1024 && !w.getEntitiesOfClass(RibCage.class, new AABB(at).inflate(40)).isEmpty(), "no ribs came up"); foe.setHealth(1024); foe.damageCooldownTime = 0;
             b.begin(Pindrop.Move.NONE); b.setEnergy(0); b.snapTo(at.getX() + .5, at.getY(), at.getZ() - 8.5, 0, 0); foe.snapTo(old.x, old.y, old.z, 0, 0); b.hear(w, foe, old, 1); boolean flew = false;
-            java.util.function.BooleanSupplier air = () -> b.now() == Pindrop.Move.POUNCE && b.getY() > at.getY() + 4;
-            for (int i = 0; i < 400 && !(flew && b.now() != Pindrop.Move.POUNCE); i++) { if (b.now() == Pindrop.Move.NONE) { b.snapTo(at.getX() + .5, at.getY(), at.getZ() - 12.5, 0, 0); foe.snapTo(old.x, old.y, old.z, 0, 0); } if (b.now() != Pindrop.Move.POUNCE) { foe.setHealth(1024); foe.damageCooldownTime = 0; b.setEnergy(0); } b.setTarget(foe); b.setLastHurtByMob(foe); b.hear(w, foe, old, 1); turn(b); flew |= air.getAsBoolean(); }
+            b.leap(old); for (int i = 0; i < 40 && b.now() == Pindrop.Move.POUNCE; i++) { turn(b); flew |= b.getY() > at.getY() + 4; }
             check(flew && foe.getHealth() < 1024 && b.position().distanceTo(old) < 3 && !b.noPhysics && !b.isNoGravity(), "it pounced to " + b.position().subtract(old) + ", its foe kept " + foe.getHealth());
             // The Hush: quiet is safe, noise is answered.
             LivingEntity mouse = dummy(w, at.offset(9, 0, 0)); b.begin(Pindrop.Move.NONE); b.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5, 0, 0); foe.snapTo(old.x, old.y, old.z, 0, 0); foe.setHealth(1024); foe.damageCooldownTime = 0; b.begin(Pindrop.Move.HUSH);

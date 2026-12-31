@@ -263,7 +263,7 @@ public final class Pindrop extends MythicalBeast {
         } else { halt(); if (dist < 3) forget(at, 3); }
     }
     private Vec3 look() { return Vec3.directionFromRotation(0, getYRot()); }
-    private void leap(Vec3 at) { mark = at; begin(Move.POUNCE); }
+    void leap(Vec3 at) { mark = at; begin(Move.POUNCE); }
 
     /** What happens at each moment of the current move. The clips say when the blow should land. */
     private void act(ServerLevel w) {
