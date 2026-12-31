@@ -80,7 +80,7 @@ public final class GloryShop {
 
     // ---- The upgrade wheel ----
     private static String upgrade(ServerPlayer p, ShopAct a) {
-        double roll = p.getRandom().nextDouble();
+        double roll = com.eternia.glory.GloryMath.LUCK.nextDouble();
         String problem = upgrade(p, a, roll);
         if (!problem.isEmpty()) PacketDistributor.sendToPlayer(p, new ShopSpin(false, -1, 0));
         return problem;
