@@ -34,10 +34,13 @@ public final class People {
     public static void register(IEventBus bus) {
         ENTITIES.register(bus);
         Bonds.register(bus);
+        Civic.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(CITIZEN.get(), Citizen.attributes().build()));
         bus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
             r.playToClient(TalkSync.TYPE, TalkSync.CODEC, (m, c) -> eternia.folk.client.TalkScreen.receive(m));
+            r.playToClient(HouseSync.TYPE, HouseSync.CODEC, (m, c) -> eternia.folk.client.HouseScreen.receive(m));
+            r.playToServer(HouseSync.Ask.TYPE, HouseSync.Ask.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) Civic.send(p, m.house(), true); });
             r.playToServer(TalkSync.Pick.TYPE, TalkSync.Pick.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) Talk.pick(p, m.entity(), m.option()); });
         });
         TestMenu.add("World", "Meet the people", "One of every trade, in a row in front of you.", "people admin crowd", TestMenu.CLOSE);

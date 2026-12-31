@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# A newer push to a branch cancels its older run. Never on main: every merge there is a version of its own.
+concurrency:
+  group: build-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
 # Version numbers (docs/VERSIONS.md): a merge into main is a new version, Eternia_V0.12.3.jar.
 # Every other branch only gets a test build without a number, kept on one "Test builds" page.
 
@@ -36,7 +41,7 @@ jobs:
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v5
         with:
-          cache-read-only: false
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}   # saving takes up to 30 s; branches use main's
       - name: Build and test
         run: ./gradlew build taoTest modelTest flightTest --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
@@ -46,43 +51,34 @@ jobs:
           if-no-files-found: error
 
   smoke:
-    # Launches the game for real: a dedicated server and a client on a virtual screen.
-    needs: build
+    # Launches the game for real: a dedicated server, and a client on a virtual screen whose tour is split in two halves.
+    # Starts together with the build, which nothing here needs.
     runs-on: ubuntu-latest
-    permissions:
-      contents: write   # only to publish client screenshots to the ci-screens branch
     timeout-minutes: 40
-    env:
-      ETERNIA_VERSION: ${{ needs.build.outputs.version }}
     strategy:
       fail-fast: false
       matrix:
-        side: [server, client]
+        side: [server, client-1, client-2]
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # the version counts main's merges
+      - name: Work out the version
+        run: echo "ETERNIA_VERSION=$(tools/version.sh ${{ github.ref == 'refs/heads/main' && 'main' || 'test' }})" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v5
         with:
-          cache-read-only: false
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}   # saving takes up to 30 s; branches use main's
       - name: Virtual screen and software OpenGL
-        if: matrix.side == 'client'
+        if: matrix.side != 'server'
         run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libgles2 mesa-utils mesa-vulkan-drivers imagemagick xdotool x11-utils
       - name: Prepare run files
         run: ./gradlew prepareClientRun prepareServerRun --no-daemon -q || ./gradlew classes --no-daemon -q
       - name: Launch ${{ matrix.side }}
-        run: bash .github/smoke.sh ${{ matrix.side }} ${{ matrix.side == 'client' && 660 || 300 }}
-      - name: Publish client screenshots to the ci-screens branch
-        continue-on-error: true   # screenshots are a convenience; a push race must not fail the build
-        if: always() && matrix.side == 'client'
-        run: |
-          [ -d screens ] && [ -n "$(ls screens)" ] || exit 0
-          mkdir /tmp/pub && cp screens/*.png /tmp/pub/ && cp smoke-client.log /tmp/pub/ 2>/dev/null; cd /tmp/pub
-          git init -q && git checkout -q -b ci-screens
-          git -c user.name=ci -c user.email=ci@localhost add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm "Smoke screenshots ${GITHUB_SHA::7} run ${GITHUB_RUN_ID}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-screens
+        run: bash .github/smoke.sh ${{ matrix.side }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -92,6 +88,34 @@ jobs:
             run/crash-reports/
             run/logs/latest.log
           if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.side != 'server'
+        with:
+          name: screens-${{ matrix.side }}
+          path: |
+            screens/*.png
+            smoke-${{ matrix.side }}.log
+          if-no-files-found: ignore
+
+  screens:
+    # Puts both halves' screenshots on the ci-screens branch. A convenience: the release does not wait for it.
+    needs: smoke
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    continue-on-error: true   # a push race must not fail the build
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: screens-*
+          path: got
+      - name: Publish client screenshots to the ci-screens branch
+        run: |
+          mkdir /tmp/pub && find got -type f -exec cp {} /tmp/pub/ \; && cd /tmp/pub && [ -n "$(ls)" ] || exit 0
+          git init -q && git checkout -q -b ci-screens
+          git -c user.name=ci -c user.email=ci@localhost add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm "Smoke screenshots ${GITHUB_SHA::7} run ${GITHUB_RUN_ID}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-screens
 
   release:
     # A build that passed everything becomes a downloadable plain .jar on the Releases page.

@@ -132,6 +132,7 @@ public final class PeopleTest {
             // Two at once: each has a page and a friendship of their own, and nobody is thrown out of a shop by the next customer.
             q = Mock.join(l, "people_two", at.getX() + 2.5, 300, at.getZ() + 1.5);
             var baker = stand(l, "baker", at.east(3), 90); made.add(baker);
+            check(baker.typeHolder().is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", "cannot_be_possessed"))), "a demon could wear someone nobody can hurt");
             Talk.open(p, baker); Talk.open(q, baker);
             check(!Talk.said(q).isEmpty() && !Talk.said(p).isEmpty(), "the baker talks to one at a time");
             say(q, baker, "chat");

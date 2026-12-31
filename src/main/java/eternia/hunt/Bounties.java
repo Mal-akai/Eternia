@@ -161,8 +161,8 @@ public final class Bounties {
     public static String rankName(int rank) { return RANKS[rank]; }
     /** Guild points for a good deed that was no quest. */
     public static void esteem(ServerPlayer p, int points) { esteem(p, board(p), points); }
-    /** Coins grow 10% with every Guild rank. */
-    static int coins(CompoundTag d, Goal g) { return eternia.economy.Money.bountyValue(g.reward().ordinal()) * (10 + rank(d)) / 10; }
+    /** Coins grow 10% with every Guild rank, and House Measure adds its part. */
+    static int coins(ServerPlayer p, CompoundTag d, Goal g) { return eternia.economy.Money.bountyValue(g.reward().ordinal()) * (100 + 10 * rank(d) + eternia.folk.Civic.craft(p, "")) / 100; }
 
     static void put(CompoundTag d, int slot, Goal g, int state, int have) { d.putString("goal" + slot, g.id()); d.putInt("state" + slot, state); d.putInt("have" + slot, have); }
 
@@ -201,7 +201,7 @@ public final class Bounties {
                     over ? "The Guild is writing down what you did. It needs more ink." : "This letter is sealed. The wax says: for rank " + need + " only.", "", 0, 0, 0, LOCKED, 0, 1));
                 continue;
             }
-            rows.add(new BountySync.Row(g.name(), g.task(), g.letter(), g.tale(), g.reward().ordinal(), coins(d, g), POINTS[g.reward().ordinal()], d.getIntOr("state" + i, OFFERED), have(p, d, i, g), g.count()));
+            rows.add(new BountySync.Row(g.name(), g.task(), g.letter(), g.tale(), g.reward().ordinal(), coins(p, d, g), POINTS[g.reward().ordinal()], d.getIntOr("state" + i, OFFERED), have(p, d, i, g), g.count()));
         }
         int left = (int) ((DAY - p.level().getServer().overworld().getGameTime() % DAY) / 20), rank = rank(d);
         PacketDistributor.sendToPlayer(p, new BountySync(pos == null ? BlockPos.ZERO : pos, pos == null, left, Ravens.owned(d), Ravens.secondsAway(p, d), Ravens.name(d),
@@ -260,7 +260,7 @@ public final class Bounties {
         put(d, slot, g, PAID, 0);
         eternia.guide.Guide.mark(p, "paid");
         Rewards.give(p, Rewards.satchel(g.reward()));
-        int pay = coins(d, g), points = POINTS[g.reward().ordinal()];
+        int pay = coins(p, d, g), points = POINTS[g.reward().ordinal()];
         eternia.economy.Money.reward(p, pay);
         p.sendSystemMessage(Component.literal("Quest paid: " + g.name() + ". You earned 1 " + g.reward().title() + " Satchel, " + eternia.economy.Money.format(pay) + " and " + points + (points == 1 ? " Guild point!" : " Guild points!")).withStyle(g.reward().color));
         if (slot == STORY) d.putInt("tale", d.getIntOr("tale", 0) + 1);

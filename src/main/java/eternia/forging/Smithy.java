@@ -183,6 +183,7 @@ public final class Smithy {
             PlayerPoints.save(p);
             eternia.rewards.Rewards.give(p,out);
             eternia.guide.Guide.mark(p,"forge");
+            eternia.folk.Civic.did(p,"forge");
             p.level().playSound(null,pos,SoundEvents.PLAYER_LEVELUP,SoundSource.BLOCKS,.5f,1.25f);
             Heritage.say(p,"Forged **"+out.getHoverName().getString()+"** • {+"+grade(w.quality())+" "+w.quality()+"%}");
             return;
