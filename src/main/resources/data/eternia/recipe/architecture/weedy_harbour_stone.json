@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:harbour_stone",
+    "minecraft:kelp"
+  ],
+  "result": {
+    "id": "eternia:weedy_harbour_stone",
+    "count": 1
+  }
+}

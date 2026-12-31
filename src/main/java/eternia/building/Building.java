@@ -76,6 +76,8 @@ public final class Building {
             forms=Map.of(Direction.NORTH,form,Direction.EAST,shape(boxes,1),Direction.SOUTH,shape(boxes,2),Direction.WEST,shape(boxes,3));
         }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(BlockStateProperties.HORIZONTAL_FACING);}
+        @Override public BlockState rotate(BlockState s,net.minecraft.world.level.block.Rotation way){return s.setValue(BlockStateProperties.HORIZONTAL_FACING,way.rotate(s.getValue(BlockStateProperties.HORIZONTAL_FACING)));}
+        @Override public BlockState mirror(BlockState s,net.minecraft.world.level.block.Mirror way){return s.rotate(way.getRotation(s.getValue(BlockStateProperties.HORIZONTAL_FACING)));}
         @Override public BlockState getStateForPlacement(BlockPlaceContext c){return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,c.getHorizontalDirection().getOpposite());}
         @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos at,CollisionContext c){return forms.get(s.getValue(BlockStateProperties.HORIZONTAL_FACING));}
     }

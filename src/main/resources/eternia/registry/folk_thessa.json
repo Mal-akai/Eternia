@@ -1,0 +1,286 @@
+{
+ "_doc": "What Thessa says, sells and asks for, laid over folk.json: roles with the same id replace only the parts named here, for Thessans. docs/PEOPLE.md explains the parts, docs/THESSA.md the city.",
+ "family": ["Anchorage", "Barnacle", "Bellweather", "Bosun", "Capstan", "Cordwain", "Fathom", "Foremast", "Gullwing", "Halyard", "Harbinger", "Jetty", "Keelson", "Kettering", "Landfall", "Marlin", "Oakum", "Pike", "Quayle", "Rigger", "Saltwell", "Sandpiper", "Seawright", "Shoal", "Spindrift", "Tarbox", "Topsail", "Wharton"],
+ "roles": {
+  "resident": {
+   "title": "Thessan",
+   "about": ["I live up there. Third row, blue door. No, the OTHER blue door.", "My grandmother carried stones for the breakwater. She pointed hers out to me every Sunday.", "I carry, I count, I mend. In the evening I sit on the roof and tell the ships what they're doing wrong."],
+   "tip": ["**Homes are open to everyone.** Come in, sit down, but {-nothing in Thessa can be broken or taken}.", "If a house has a **flat roof**, there's a ladder upstairs. Best seat in the city."],
+   "work": ["Not my tide.", "Stairs. Always stairs.", "May your load be dry."]
+  },
+  "child": {
+   "about": ["My boat won **First Sail**! It sank, but it sank FIRST.", "I know how many steps there are. It's MANY.", "I'm not allowed on the slips. I'm VERY not allowed."],
+   "tip": ["The lamp on the headland can see you. Even in bed."],
+   "work": ["Race you to the top!", "I'm the pirate. No, YOU'RE the tax.", "Bong! Bong! Storm!"]
+  },
+  "guard": {
+   "title": "Signal Watch",
+   "about": ["Day watch, night watch, gull watch. I made up the last one.", "I've pulled eleven people out of this harbour. Nine of them twice."],
+   "tip": ["**No fighting in Thessa.** Nobody can hurt you here, and you can't hurt anyone either.", "Lost? **Ask me for the way** and I'll light up the path."],
+   "work": ["All clear.", "Off the edge, please.", "Lamp's lit."]
+  },
+  "sailor": {
+   "title": "Deckhand",
+   "about": ["On land I walk funny. At sea EVERYONE walks funny.", "The blue ship at the middle pier, that's mine. I mean I scrub it."],
+   "tip": ["Fish bite faster in the **rain**.", "Don't whistle on board. {-The wind thinks you're calling it.}"],
+   "work": ["Heave!", "Hooo-oh!", "Who tied this? A cat?"]
+  },
+  "porter": {
+   "title": "Docker",
+   "about": ["Up the hoist it's the rope that works. Down here it's me.", "Two white hooks. That's us. We were here before the paint."],
+   "tip": ["Carry less than you think you need. {-Everything in your bag can end up on the ground.}"],
+   "work": ["Mind your back!", "Berth two!", "Lift with the knees."]
+  },
+  "gardener": {
+   "about": ["Beans, salt, wind. Two of them hate the third."],
+   "tip": ["Wild plants glow for a moment when they're ripe. **Pick them right then** for a little extra."],
+   "work": ["Hold on, little one.", "Shoo! That's a bean, not a gull."]
+  },
+  "healer": {
+   "title": "Harbour Nurse",
+   "about": ["Hooks, ropes, anchors, hammocks. You wouldn't believe the hammocks."],
+   "tip": ["I close any wound and clear any poison. {+Free for Guild rank F and E.}"],
+   "work": ["Hold still. Stiller.", "And how did the crate get up there?"]
+  },
+  "smith": {
+   "title": "Anchorsmith",
+   "about": ["Chains and hooks. If my work is boring, everybody lives."],
+   "tip": ["Use the **forge**, then the **anvil**, the **quench basin**, the **finishing wheel** and the **assembly table**."],
+   "work": ["Hold, you beauty.", "One link. Next link."]
+  },
+  "fishmonger": {
+   "about": ["It was swimming this morning. It had plans."],
+   "tip": ["Pufferfish: {-don't}."],
+   "work": ["Herring! Mackerel! Something with legs!", "Fresh! It winked at me!"],
+   "trades": ["8 minecraft:cod > 1 silver x6", "1 silver > 6 minecraft:cooked_cod x8", "1 silver > 5 minecraft:cooked_salmon x6", "1 silver > 2 eternia:lobster_pot x4", "1 silver > 2 eternia:net_frame x4", "2 silver > 2 eternia:fish_crate x4"]
+  },
+  "baker": {
+   "about": ["Flatbread, onion pie, ship's biscuit. The last one is also a hammer."],
+   "tip": ["Good food is the cheapest armour. **Never leave a city hungry.**"],
+   "work": ["Onion pie!", "Bread!"],
+   "trades": ["16 minecraft:wheat > 1 silver x10", "1 silver > 7 minecraft:bread x8", "2 silver > 3 minecraft:pumpkin_pie x4", "1 silver > 12 minecraft:cookie x6", "1 silver > 2 eternia:bread_crate x4"]
+  },
+  "greengrocer": {
+   "about": ["The lemons came by ship. So did the price."],
+   "tip": ["If it's green and it's here, somebody carried it. **Say thank you to a docker.**"],
+   "work": ["Pickles! Limes! No scurvy!"]
+  },
+  "tailor": {
+   "title": "Coat and Stripe Tailor",
+   "about": ["Stripes. If you fall in, we see you. If you don't, you look good."],
+   "tip": ["Bring me wool, I pay for it."],
+   "work": ["Arms up. Breathe in. Now live like that."],
+   "trades": ["12 minecraft:white_wool > 1 silver x4", "1 silver > 8 minecraft:blue_wool x4", "1 silver > 8 minecraft:light_blue_wool x4", "1 silver > 3 eternia:sailcloth_awning x4", "1 silver > 2 eternia:thessa_banner x4"]
+  },
+  "bookseller": {
+   "title": "Chart Seller",
+   "about": ["This chart is exact. It's exactly what a man told me in a bar."],
+   "tip": ["Ink, paper and patience: that's all **enchanting** is."],
+   "work": ["Don't fold it! ...You folded it."]
+  },
+  "potter": {
+   "about": ["Clay remembers your thumbs."],
+   "tip": ["Old **pots in the wild** are worth a look inside. {-Some look back.}"],
+   "work": ["Slowly... slowly..."],
+   "trades": ["12 minecraft:clay_ball > 1 silver x6", "1 silver > 2 minecraft:decorated_pot x4", "1 silver > 3 eternia:clay_amphora x4", "1 silver > 4 eternia:ceramic_flower_box x4", "1 silver > 16 eternia:indigo_tiles x8", "1 silver > 16 eternia:indigo_tile_slope x8"]
+  },
+  "lampmaker": {
+   "about": ["Brass, glass, a wick. The rest is nerves."],
+   "tip": ["{-Never carry only one light.}"],
+   "work": ["Lit. Lit. Lit. Lovely."],
+   "trades": ["1 silver > 3 eternia:harbour_lamp x8", "1 silver > 3 eternia:hanging_harbour_lamp x8", "1 silver > 3 eternia:wall_harbour_lamp x8", "2 silver > 1 eternia:tide_clock x3", "1 silver > 8 minecraft:lantern x6"]
+  },
+  "apothecary": {
+   "about": ["For the stomach, for the skin, and for whatever you ate in Foreign Row."],
+   "tip": ["Carry one **healing potion** for every hour you mean to stay out."],
+   "work": ["Shake it. Not like that."]
+  },
+  "official": {
+   "title": "Officer of the Republic",
+   "about": ["I was picked by people who can un-pick me. It keeps you polite."],
+   "tip": ["Anyone may read the city's books. **They're in the Exchange.**"],
+   "work": ["Read the small line.", "Noted."]
+  },
+  "archivist": {
+   "title": "Observer",
+   "about": ["I look at things until they change."],
+   "tip": ["Open the **Codex** when you don't know something."],
+   "work": ["Hm. Higher."]
+  },
+  "courtmage": {
+   "title": "Inspector",
+   "about": ["Small magic, strict hands."],
+   "tip": ["**One free lesson a day.**"],
+   "work": ["Not signed. Not signed. Signed."]
+  },
+  "captain": {
+   "title": "Captain of the Signal Watch",
+   "about": ["Ropes, lamps, bells."],
+   "tip": ["Bell means **uphill**."],
+   "work": ["Report!"]
+  },
+  "harbourmaster": {
+   "title": "Harbour Master",
+   "about": ["The tide is my boss."],
+   "tip": ["**Going home is always free.**"],
+   "work": ["Cast off!"]
+  },
+  "registrar": {
+   "title": "Guild Registrar",
+   "about": ["One Guild, three cities, no days off."],
+   "tip": ["Take a quest from the **board**."],
+   "work": ["Next!"]
+  },
+  "innkeeper": {
+   "title": "Innkeeper",
+   "about": ["Beds, stew, songs."],
+   "tip": ["A **night's rest** gives back all your Mana and Stamina."],
+   "work": ["Supper!"]
+  },
+  "banker": {
+   "title": "Teller",
+   "about": ["Same bank, same coins, sea view."],
+   "tip": ["**Banked coins stay yours when you die.**"],
+   "work": ["And ten."]
+  },
+  "storyteller": {
+   "title": "Tavern Singer",
+   "about": ["Forty songs, all of them about a boat that sinks. People love it. People are strange."],
+   "tip": ["Ask me for **a story**. The sad ones cost extra. Kidding. {-They cost you.}"],
+   "work": ["And DOWN she went...", "Everybody! Second verse!"]
+  },
+  "cook": {
+   "title": "Tavern Cook",
+   "about": ["Fish stew. If it's Friday, fish pie. If I'm cross, fish."],
+   "tip": ["A **hot meal** heals you for a while."],
+   "work": ["Order! ...Who ordered 'surprise'?"]
+  },
+  "teacher": {
+   "about": ["Today: knots. Yesterday: knots. Nobody asks about tomorrow."],
+   "tip": ["Every **skill** you use gets better by itself."],
+   "work": ["Boats DOWN, eyes UP.", "That's not a knot, that's a tangle with ambition."]
+  },
+  "weigher": {
+   "title": "Weigh Clerk",
+   "about": ["Two scales. If they disagree, I have a very long day."],
+   "tip": ["One weight for everyone, from here to **Ordel**."],
+   "work": ["Next on the scale!"]
+  },
+  "mason": {
+   "title": "Bricklayer of Glass Lane",
+   "about": ["We paint our bricks. The salt eats the paint, we paint again. My son will paint them too."],
+   "tip": ["I sell **painted brick and harbour stone**, the same this city is built of."],
+   "work": ["Second coat!", "Straight-ish."],
+   "trades": ["1 silver > 16 eternia:chalk_brick x12", "1 silver > 16 eternia:worn_chalk_brick x8", "1 silver > 16 eternia:ochre_brick x8", "1 silver > 16 eternia:quay_red_brick x8", "1 silver > 16 eternia:harbour_stone x12", "1 silver > 12 eternia:harbour_steps x8", "1 silver > 8 eternia:harbour_parapet x8", "1 silver > 2 eternia:compass_stone x6"]
+  }
+ },
+ "new_roles": {
+  "shipwright": {
+   "title": "Shipwright",
+   "about": ["You start with a tree and an argument. In the end there's a ship."],
+   "tip": ["A **boat** is the quickest road there is."],
+   "work": ["Plank!", "Knock, knock. Still wood."],
+   "trades": ["24 minecraft:spruce_log > 1 silver x4", "1 silver > 1 minecraft:spruce_boat x4", "3 silver > 1 minecraft:spruce_chest_boat x2", "1 silver > 16 eternia:tarred_planks x8", "1 silver > 16 eternia:indigo_clapboard x8", "1 silver > 16 eternia:seaglass_clapboard x8", "1 silver > 16 eternia:chalk_clapboard x8", "1 silver > 16 eternia:silver_shingles x8", "1 silver > 12 eternia:silver_shingle_slope x8"]
+  },
+  "sailmaker": {
+   "title": "Sailmaker",
+   "about": ["Wind is free. Catching it isn't."],
+   "tip": ["Two rows of stitches. {-One is a wish.}"],
+   "work": ["Pull it flat!", "Thread!"],
+   "trades": ["24 minecraft:string > 1 silver x4", "1 silver > 12 eternia:sailcloth x8", "1 silver > 3 eternia:sail_bolts x4", "1 silver > 6 eternia:signal_flags x6", "2 silver > 1 eternia:sailmakers_bench x2"]
+  },
+  "glassblower": {
+   "title": "Glassblower",
+   "about": ["It's sand that got excited."],
+   "tip": ["Bring me **sand**. I pay for sand. It's a wonderful country."],
+   "work": ["Turn, turn, turn...", "Don't sneeze."],
+   "trades": ["32 minecraft:sand > 1 silver x6", "1 silver > 12 minecraft:glass_bottle x8", "1 silver > 16 minecraft:glass x8", "2 silver > 2 eternia:vessel_shelf x4", "1 silver > 2 eternia:sealed_jars x6"]
+  },
+  "ropemaker": {
+   "title": "Ropemaker",
+   "about": ["I walk backwards for a living. Forty paces. I've never once seen where I'm going."],
+   "tip": ["A rope is only as good as **the worst bit**. Same as people."],
+   "work": ["Twist! Hold! Twist!", "Don't cut through the walk!"],
+   "trades": ["20 minecraft:string > 1 silver x4", "1 silver > 3 minecraft:lead x6", "1 silver > 12 eternia:hoist_rope x6", "1 silver > 3 eternia:rope_spool x4", "1 silver > 3 eternia:draped_net x4", "1 silver > 2 eternia:hoist_beam x4", "2 silver > 1 eternia:hoisted_net x4"]
+  },
+  "chandler": {
+   "title": "Ship Chandler",
+   "about": ["If a ship needs it, I've got it. If I haven't got it, it doesn't need it."],
+   "tip": ["{-Don't go out there without a compass.} That's advice and also a sale."],
+   "work": ["Lamps, line, luck!", "One careful owner. He's fine."],
+   "trades": ["2 silver > 1 minecraft:compass x3", "3 silver > 1 minecraft:spyglass x2", "2 silver > 1 minecraft:fishing_rod x3", "2 silver > 1 eternia:anchor x3", "2 silver > 1 eternia:ships_wheel x3", "1 silver > 2 eternia:buoy x6", "1 silver > 2 eternia:mooring_post x6", "2 silver > 1 eternia:model_boat x4"]
+  },
+  "cooper": {
+   "title": "Cooper",
+   "about": ["Staves, hoops, no nails. It's a miracle, and I do six a day."],
+   "tip": ["**Salt keeps** what a barrel holds."],
+   "work": ["Tap. Tap. Tap-tap.", "She leaks? She's SHY."],
+   "trades": ["1 silver > 4 minecraft:barrel x6", "1 silver > 2 eternia:salt_barrel x6", "1 silver > 8 eternia:cargo_crate x6", "1 silver > 3 eternia:cargo_stack x6", "2 silver > 2 eternia:sealed_bin x4"]
+  },
+  "broker": {
+   "title": "Far Road Broker",
+   "about": ["I find a cart for your crate, or a crate for your cart. I've married two people that way."],
+   "tip": ["The road out of **Foreign Row** goes inland. Take water, take friends."],
+   "work": ["Two carts for Harth!", "What's that in hill tongue?"],
+   "trades": ["1 silver > 4 minecraft:map x6", "2 silver > 1 minecraft:saddle x2", "1 silver > 2 minecraft:lead x4", "2 silver > 1 eternia:route_board x4", "1 silver > 2 eternia:sign_roads x4"]
+  },
+  "lightkeeper": {
+   "title": "Keeper of the Light",
+   "about": ["A hundred and nothing steps, every evening. I've never once met anyone up there. It's perfect."],
+   "tip": ["The **ladder** goes all the way up. The view goes all the way out."],
+   "work": ["Up we go.", "Shine, you old thing."]
+  }
+ },
+ "news": {
+  "thessa": ["The delegates kept **Selwyn Marr** as First Factor. By one vote. He says it was the right one.", "There's a fight about **one more berth**. Selwyn wants it, Calder would pay for it, Nera wants to read it first.", "**Perri's stall** by the plaza. The small ones. Trust me.", "The ship on the slip **still has no name**. The children have a list. It's mostly their own names.", "The **bricklayer in Glass Lane** sells the painted brick. Red, yellow, white. My aunt did her privy in it.", "Go up to **the light** at sunset. Take the ladder slowly. Then take it slowly again, down.", "The clock on the Exchange and the clock on the quay don't agree. {-Don't} mention it to Erol.", "The **harbour master** takes you up to Ordel. They give you soup there. They give everyone soup there.", "A man tried to buy the breakwater. Tessa asked him which end.", "The big blue one at the middle pier has been 'leaving tomorrow' since Tuesday."],
+  "always": ["The **Guild board** hangs in the Guild, in Foreign Row. Same rank and same raven as in Veyr.", "Put your coins in the **bank** before you leave. {-What you carry can be lost when you die.}", "If you die out there, press **O**. The Guild's dogs fetch your things.", "A bed and a hot meal at **the Late Arrival** and you wake up like new.", "If you see a chest where no chest should be, {-kick it first}. Some of them bite.", "A **boat** is quicker than any horse, and it eats less."],
+  "summer": ["**Summer.** The paint is dry, the fish isn't, and everyone sleeps on the roof."],
+  "winter": ["**Winter.** Half the ships, twice the soup. {-Mind the ice on the steps.}"],
+  "spring": ["**Spring.** First Sail! Little boats in the pool, big flags on the quay, and somebody always falls in."],
+  "night": ["When the Exchange goes dark, look up. {+The light on the headland never does.}", "You can hear the ropes talk at night. They mostly complain."],
+  "veyr": ["There's a city **by the sea**, past Ordel. The whole place is stairs. My legs hurt when I think about it.", "**Thessa**. That's where the blue glass comes from. And Selka. Selka comes from there. You can tell.", "In Thessa they don't have a king, they have a man with a **badge**. It's pinned on. Imagine."]
+ },
+ "bubbles": ["May your load be dry.", "Not my tide.", "Read the small line.", "A fair berth is worth a fine hat."],
+ "exchanges": [
+  ["Is that your ship?", "That's everyone's ship.", "Then who's scrubbing it?"],
+  ["Nice hat.", "It was a sail.", "It's still a sail."],
+  ["The tide's late.", "The tide is never late.", "Then I'm early? ME?"],
+  ["Selwyn says one more berth.", "Nera says for whom.", "Dyra says get out from under the crane."],
+  ["How many steps to your door?", "Ninety-one.", "And back?", "Nobody's ever gone back."],
+  ["My gull stole a pie.", "YOUR gull?", "He's mine when he's got pie."],
+  ["Did the ship come in?", "Which one?", "Any. I'm hungry."],
+  ["Your accent is funny.", "You're the one with the accent.", "...Are we BOTH from Harth?"]
+ ],
+ "stories": [
+  ["The Needle", "The first winter, there was a beach, a pot, and one torn sail. That was the whole city.", "**Norrin Pike** sat down and sewed. No house, no fire, in the rain. Somebody asked him what for. The ship was gone.", "He said: 'The next one will need it.' {+The next one did.} The needle's in the Exchange. It's bent. That's from us. We leaned on it rather a lot."],
+  ["The Woman Who Said No", "In the Long Winter bread was worth more than silver. The store on the hill had bread.", "A man came to **Maud Kest** with a chest. She could have bought the whole street. He opened it. It lit up her face, they say.", "She said: 'Lovely. Can you eat it?' And she shut the door and went on counting. {+Nobody starved that year.} The chest is a bench now. You can sit on it."],
+  ["The Empty Berth", "In the year twelve, Glass Lane burned in one night. The workshops, the tools, the winter's work.", "In the morning people from Ordel came down the river with grain. Nobody had sent for them. They'd seen the light in the sky and {-thought it was dawn}.", "Since then we keep one berth free on that day. No ship may take it. It's for whoever comes without being asked."],
+  ["The Man Who Bought the Sea", "A rich man came with a paper. He'd bought the sea, he said, all of it, from a gentleman in Harth.", "The bench read it. Every line. It was a very good paper. So **Tessa** gave him a bucket.", "'It's yours,' she said. 'Take it home.' He's still here. He runs the pickle stall. {+Nice man, really.}"]
+ ],
+ "favours": [
+  {"id": "t_one_more_berth", "roles": ["selwyn"], "to": "nera", "coins": 40, "ask": "I've got two plans for one new berth. Take both to **Nera Coil** and ask her which one she hates less.", "reply": "This one gives his friends the morning tide. This one doesn't. ...He put them in the right order. Tell him I noticed."},
+  {"id": "t_the_inspection", "roles": ["nera"], "to": "rielle", "coins": 35, "ask": "Calder's plan says the old piles will carry it. Says WHO? Ask **Rielle Sorn** if anybody's touched them.", "reply": "The third pile sounds like a carrot. Nobody asked me. Now somebody has. Tell her: **not without new oak.**"},
+  {"id": "t_new_oak", "roles": ["calder", "finn"], "item": "minecraft:oak_log", "count": 24, "coins": 60, "ask": "New piles, she says. Fine. New piles. **24 oak logs**, and not one with a bend in it.", "thanks": "Straight as a judge. That's half a pier, that is."},
+  {"id": "t_cargo_not_here", "roles": ["whinn"], "to": "erol", "coins": 35, "ask": "The paper says forty sacks came in. I count thirty-two. Ask **Erol Bay** where eight sacks went. Kindly. The first time.", "reply": "Forty? No, no. Thirty-two landed, eight are still on the river. Somebody wrote down the **hope**, not the sacks."},
+  {"id": "t_reserve", "roles": ["whinn"], "item": "minecraft:wheat", "count": 32, "coins": 50, "ask": "Eight short is eight short. **32 wheat** from anywhere honest, and the last line on my board isn't red any more.", "thanks": "Three hundred and forty. Hear that? That's four hundred people not worrying."},
+  {"id": "t_two_scales", "roles": ["marda"], "to": "tessa", "coins": 35, "ask": "Harth's paper and ours say the same thing in different words. Get **Tessa Halewick** to say so out loud.", "reply": "Same weight, same date, prettier handwriting. The bench finds that {+both are true}. Next!"},
+  {"id": "t_wrong_label", "roles": ["issen"], "to": "vett", "coins": 30, "ask": "One tray left here with the wrong label. My fault, or Vett's. Ask **Vett Glass**. {-Don't scare the child.}", "reply": "Oh no. Oh no oh no. It was me. I'll run after it. I'll RUN. ...Is he angry? He's never angry. That's the worst part!"},
+  {"id": "t_clean_sand", "roles": ["issen", "vett"], "item": "minecraft:sand", "count": 24, "coins": 35, "ask": "This batch went cloudy. Sea sand does that. **24 sand**, washed or not, and we start again.", "thanks": "Listen to it! Like rain. This will sing."},
+  {"id": "t_before_the_bell", "roles": ["rusk"], "item": "minecraft:coal", "count": 12, "coins": 35, "ask": "The signal lamp burns through oil like a drunk through stories. **12 coal** will see it through the week.", "thanks": "Good. If you ever see that light from the water, you paid for a bit of it."},
+  {"id": "t_calm_sea", "roles": ["kora"], "to": "rusk", "coins": 30, "ask": "The gulls are sitting down. All of them. Tell **Rusk Nale**. Say it calmly. He won't be.", "reply": "ALL of them? ...Right. Ropes, lamps, boats. If nothing happens we'll call it practice. **Thank you.**"},
+  {"id": "t_stranger_sail", "roles": ["sena"], "to": "tavi", "coins": 30, "ask": "A stranger's sail came in, torn in three. The girl who mended it has no papers. Show **Tavi Chalk** this seam.", "reply": "Look at that! You can't even find it! No papers? **This** is papers. Tell Sena I'll vouch for her. ...Oh. I hate that word. I'll do it anyway."},
+  {"id": "t_open_compass", "roles": ["tovin"], "to": "perri", "coins": 30, "ask": "They want to give Perri the **Open Compass** for feeding the quay all winter. Somebody has to tell **Perri Salt**.", "reply": "A MEDAL? For SOUP? ...I'm not crying, it's the onions. Is it heavy? Can I hang the ladle on it?"},
+  {"id": "t_factors_letter", "roles": ["selka"], "to": "selwyn", "coins": 90, "ask": "A letter for our First Factor in Thessa, **Selwyn Marr**. Wagon to Ordel, then the barge. {-Don't get it wet.} It's about a lamp.", "reply": "From Selka! Veyr wants to build our lamps, and we'd build their hinges. **Equal terms, printed twice.** She's better at this than I am."},
+  {"id": "t_factor_answer", "roles": ["selwyn"], "to": "damar", "coins": 70, "ask": "Take this to **Damar Rook** in Ordel. We're sending the jars. All of them. Checked. He'll want to frame it.", "reply": "Checked. CHECKED! Do you know how long I've waited for that word? Tell him the flour leaves tonight."},
+  {"id": "t_eleven_coppers", "roles": ["marda"], "to": "orran", "coins": 25, "ask": "Eleven coppers are missing from the lamp fund. Ask **Orran Jet**. He'll know. He always knows. It's unsettling.", "reply": "Eleven? They rolled under my drawer in spring. I kept them company. Here, tell her they're **fine**."},
+  {"id": "t_song", "roles": ["elsi"], "to": "ternwick", "coins": 70, "ask": "I need a new song. There's a storyteller in Ordel, **Ternwick Moss**. Bring me one. A true one, if he's got it.", "reply": "A TRUE one? ...I have a true one. It's short. It's about a duck. Tell her the duck lives at the end, she worries."},
+  {"id": "t_no_flour", "roles": ["ashen"], "item": "minecraft:potato", "count": 16, "coins": 35, "ask": "The ship's late, the oven's hot and I've got nothing to put in it. **16 potatoes**. I'll think of something.", "thanks": "Potato bread. My grandfather swore by it. He swore AT it. Same thing."},
+  {"id": "t_beans", "roles": ["wella"], "item": "minecraft:stick", "count": 16, "coins": 15, "ask": "The wind took my bean poles. **16 sticks**, and please don't tell Petra how I tied them.", "thanks": "Up you go, my darlings. Hold hands."},
+  {"id": "t_hooks", "roles": ["dyra", "porter"], "item": "minecraft:iron_ingot", "count": 6, "coins": 40, "ask": "Hook's bent. I said it would bend. Nobody listens until it bends. **6 iron ingots**.", "thanks": "That'll hold. If anyone says 'it'll hold', that's MY line now."},
+  {"id": "t_squid", "roles": ["tovin", "bookseller"], "item": "minecraft:ink_sac", "count": 6, "coins": 35, "ask": "We're out of ink. In a harbour. Full of squid. **6 ink sacs**, I beg you.", "thanks": "The republic can continue."},
+  {"id": "t_first_sail", "roles": ["child"], "item": "minecraft:paper", "count": 2, "coins": 10, "ask": "First Sail is coming and my boat has no sail! **2 paper**! I'll name it after you! Or after my cat!", "thanks": "It's called after my cat. Sorry. It's a very good cat."},
+  {"id": "t_kelp", "roles": ["sailor", "innkeeper"], "item": "minecraft:kelp", "count": 12, "coins": 20, "ask": "You know what's good for a bad back? Kelp. Hot kelp. **12 kelp**. Don't ask where I put it.", "thanks": "Ahhhh. Ohhh. Don't look."},
+  {"id": "t_stripes", "roles": ["resident", "sailor"], "item": "minecraft:white_wool", "count": 6, "coins": 25, "ask": "I fell in the blue paint. All of me. I need **6 white wool** and nobody can know.", "thanks": "Stripes! See? On purpose. All of it."},
+  {"id": "t_bandage", "roles": ["healer", "apothecary"], "item": "minecraft:string", "count": 6, "coins": 25, "ask": "Three hook hands before lunch. **6 string** for stitches, quick.", "thanks": "Lovely. He can keep the finger."}
+ ]
+}

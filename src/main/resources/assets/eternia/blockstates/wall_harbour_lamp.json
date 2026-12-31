@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/wall_harbour_lamp"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/wall_harbour_lamp",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/wall_harbour_lamp",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/wall_harbour_lamp",
+      "y": 270
+    }
+  }
+}

@@ -15,6 +15,16 @@ Author: Claude. Decided by GOD/Noxys: running a city or a house would be boring 
 - The bonus from a ruler's two promises is gone too. Your own house's bonus stays.
 - In worlds where a player ruled, Ilyan is back on the throne by himself.
 
+# Thessa, the harbour city — 31 Dec 2026
+
+Author: Claude, from Aristotle's Thessa lore. Requested by GOD/Noxys.
+
+- **A third city stands by the sea**, 640 to 4,000 blocks from Veyr: tall painted houses on terraces, a long quay, ships at the piers, a shipyard, a glassworks and a striped lighthouse on the headland. **It always faces the water.**
+- **Sail there:** talk to the harbour master at Ordel's quay. **The first crossing is free**, later ones cost 1 silver. The way back is always free. `/thessa` says where the city is.
+- **163 people** live there, 23 of them with a story, and they have **24 favours** of their own. Sailors and signal keepers have new clothes.
+- **57 new blocks:** chalk and painted brick, sailcloth, harbour lamps, cargo, ropes, nets, glass and more.
+- Thessa is only built on land nobody has ever been to. A world with no fitting coast goes without.
+
 # Pindrop, the giant of sculk and bone — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).

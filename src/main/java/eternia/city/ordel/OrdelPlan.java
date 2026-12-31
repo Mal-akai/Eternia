@@ -1,12 +1,11 @@
 package eternia.city.ordel;
 
 import eternia.city.ordel.Builder.Style;
-import eternia.city.ordel.Canvas.Frame;
-import java.util.ArrayDeque;
+import eternia.city.town.Canvas;
+import eternia.city.town.Canvas.Frame;
+import eternia.city.town.Plan;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Ordel, the city of the Two Banks, from docs/lore/ORDEL.md. The river runs from north to south through the middle, 0, 0 is
@@ -14,23 +13,9 @@ import java.util.Map;
  * its water, its height or its trade is. West: Millbank, the market and Commons Rise, Repair Row, Reed Quay. East: Quietbank,
  * High Steps, Sedgeward, and the Green Rows all round. How to add to it: docs/ORDEL.md.
  */
-public final class OrdelPlan {
-    public static final int MIN = -112, SIDE = 224, MAX = MIN + SIDE - 1;
+public final class OrdelPlan extends Plan {
     /** The top block of the river, seen from the street. */
     public static final int WATER = -3, BED = -7;
-
-    /** Somewhere to go: the street in front of it and a free spot inside. */
-    public record Place(String id, int[] door, int[] in) {}
-    public final Canvas c = new Canvas(MIN, SIDE);
-    public final Map<String, Place> places = new LinkedHashMap<>();
-    /** The homes, in the order they were built, by the names of their places. */
-    public final List<String> homes = new ArrayList<>();
-    public final List<int[]> fields = new ArrayList<>(), posts = new ArrayList<>(), greens = new ArrayList<>();
-    /** What does not fit: two buildings on one spot, a door without a street. Empty in a sound plan. */
-    public final List<String> faults = new ArrayList<>();
-    private final String[] taken = new String[SIDE * SIDE];
-    /** Which place each spot under a roof belongs to. */
-    private final String[] rooms = new String[SIDE * SIDE];
     private int count;
 
     private static OrdelPlan plan;
@@ -39,10 +24,12 @@ public final class OrdelPlan {
 
     /** The middle of the river. */
     public static int river(int z) { return (int) Math.round(6 * Math.sin(z / 34.0)); }
+    /** Where the river leaves the city: its middle at the northern and the southern edge. */
+    @Override public int[] mouths() { return new int[] {river(MIN - 1), river(MAX + 1)}; }
     static int west(int z) { return -44 + (int) Math.round(3 * Math.sin(z / 26.0)); }
     static int east(int z) { return 43 + (int) Math.round(3 * Math.sin(z / 30.0 + 1)); }
     static boolean basin(int x, int z) { return x >= -36 && x <= river(z) && z >= 71 && z <= 97; }
-    public static boolean wet(int x, int z) { return Math.abs(x - river(z)) <= 7 || basin(x, z); }
+    @Override public boolean wet(int x, int z) { return Math.abs(x - river(z)) <= 7 || basin(x, z); }
 
     private OrdelPlan() {
         land(); streets();
@@ -68,7 +55,7 @@ public final class OrdelPlan {
             c.ground(x, z, g);
         }
     }
-    private void pave(int x, int z, int kind) {
+    @Override protected void pave(int x, int z, int kind) {
         if (!c.in(x, z) || wet(x, z)) return;
         c.street(x, z, true);
         int r = (Canvas.hash(Math.floorDiv(x + Canvas.hash(z, 1, 2), 3), Math.floorDiv(z + Canvas.hash(x, 2, 2), 3), 9) + Canvas.hash(x, z, 4)) % 12;
@@ -102,39 +89,6 @@ public final class OrdelPlan {
         for (int x = -40; x <= river(98) - 9; x++) pave(x, 98, 3);
     }
 
-    // ---- putting buildings down ----
-
-    private Frame lot(String what, int x0, int z0, int face, int w, int d) {
-        var f = new Frame(c, x0, z0, face, w, d);
-        int sx = face % 2 == 0 ? w : d, sz = face % 2 == 0 ? d : w;
-        for (int x = x0; x < x0 + sx; x++) for (int z = z0; z < z0 + sz; z++) {
-            if (!c.in(x, z)) { faults.add(what + " leaves the map"); return f; }
-            int i = (z - MIN) * SIDE + x - MIN;
-            if (taken[i] != null) { faults.add(what + " stands on " + taken[i] + " at " + x + ", " + z); return f; }
-            if (wet(x, z)) { faults.add(what + " stands in the river at " + x + ", " + z); return f; }
-            if (c.street(x, z)) { faults.add(what + " stands on a street at " + x + ", " + z); return f; }
-            if (c.ground(x, z) != f.base) { faults.add(what + " stands on a slope at " + x + ", " + z); return f; }
-            taken[i] = what;
-        }
-        return f;
-    }
-    /** Remembers a place and joins its door to the nearest street in front of it. */
-    private void place(String id, Frame f, int door, int inA, int inB) {
-        for (int a = 0; a < f.w; a++) for (int b = 0; b < f.d; b++) rooms[(f.z(a, b) - MIN) * SIDE + f.x(a, b) - MIN] = id;
-        int[] step = null;
-        for (int b = -1; b >= -16; b--) {
-            int x = f.x(door, b), z = f.z(door, b);
-            if (c.street(x, z)) { step = new int[] {x, z}; break; }
-        }
-        if (step == null) { faults.add(id + " has no street before its door"); return; }
-        for (int b = -1; b >= -16; b--) {
-            int x = f.x(door, b), z = f.z(door, b);
-            if (c.street(x, z)) break;
-            for (int a = -1; a <= 0; a++) { int px = f.x(door + a, b), pz = f.z(door + a, b); if (!c.street(px, pz) && taken[(pz - MIN) * SIDE + px - MIN] == null) pave(px, pz, 1); }
-        }
-        places.put(id, new Place(id, new int[] {f.x(door, -2), f.z(door, -2)}, new int[] {f.x(inA, inB), f.z(inA, inB)}));
-        if (!c.street(f.x(door, -2), f.z(door, -2))) places.put(id, new Place(id, step, new int[] {f.x(inA, inB), f.z(inA, inB)}));
-    }
     private Frame house(int x0, int z0, int face, int w, int d, int floors, String id) {
         int n = count++;
         var f = lot(id.isEmpty() ? "home " + n : id, x0, z0, face, w, d); var s = Style.of(n * 5 + 1);
@@ -288,7 +242,7 @@ public final class OrdelPlan {
         for (int a = 20; a <= 22; a++) for (int b = 13; b <= 14; b++) for (int h = 7; h <= 24; h++) if (b == 13 || a != 21) f.put(a, h, b, h % 6 == 5 ? Builder.BAND : h > 21 ? Builder.OLD : Builder.BRICK);
         f.put(21, 24, 14, "campfire[lit=true,facing=north]"); f.put(21, 23, 14, "hay_block");
         f.put(20, 2, 14, "furnace", 'F'); f.put(21, 2, 14, "blast_furnace", 'F'); f.put(22, 2, 14, "e:copper_cookpot");
-        place("commons", f, 6, 12, 5); places.put("treasury", new Place("treasury", places.get("commons").door, new int[] {f.x(21, 5), f.z(21, 5)})); places.put("registry", new Place("registry", places.get("commons").door, new int[] {f.x(3, 5), f.z(3, 5)}));
+        place("commons", f, 6, 12, 5); places.put("treasury", new Place("treasury", places.get("commons").door(), new int[] {f.x(21, 5), f.z(21, 5)})); places.put("registry", new Place("registry", places.get("commons").door(), new int[] {f.x(3, 5), f.z(3, 5)}));
         // The covered walk down to the market.
         for (int x = -52; x <= -44; x++) for (int z : new int[] {-22, -14}) if (x % 4 == 0) for (int y = c.ground(x, z) + 1; y <= 6; y++) c.add(x, y, z, "stripped_dark_oak_log");
         for (int x = -53; x <= -43; x++) for (int z = -23; z <= -13; z++) { int up = Math.min(z + 23, -13 - z); if (up == 5) c.set(x, 7 + up, z, "e:river_slate_ridge[facing=east]"); else c.set(x, 7 + up, z, (Canvas.hash(x, z, 6) == 0 ? Builder.MOSSY : Builder.SLATE) + "_slope[facing=" + (z < -18 ? "south" : "north") + "]"); }
@@ -625,7 +579,6 @@ public final class OrdelPlan {
         }
         for (int[] p : new int[][] {{-17, -5}, {17, 5}, {-48, 5}, {48, -5}, {55, -44}, {-42, 67}}) posts.add(p);
     }
-    private String taken(int x, int z) { return c.in(x, z) ? taken[(z - MIN) * SIDE + x - MIN] : null; }
     private void lampBeside(int x, int z) { if (c.in(x, z) && !c.street(x, z) && !wet(x, z) && taken(x, z) == null && c.free(x, c.ground(x, z) + 3, z)) Builder.lamp(c, x, z); }
     private void bench(int x, int z, String way) { if (c.in(x, z) && !c.street(x, z) && taken(x, z) == null) c.add(x, c.ground(x, z) + 1, z, "e:cedar_bench[facing=" + way + "]"); }
     private void trees() {
@@ -643,54 +596,8 @@ public final class OrdelPlan {
         }
     }
 
-    // ---- ways ----
+    // ---- checks ----
 
-    /** The place whose walls stand round this spot, or null out of doors. */
-    public Place room(int x, int z) { String id = c.in(x, z) ? rooms[(z - MIN) * SIDE + x - MIN] : null; return id == null ? null : places.get(id); }
-    /** The whole way: out of one door, along the streets and in at the other. */
-    public List<int[]> walk(int x, int z, int tx, int tz) {
-        var from = room(x, z); var to = room(tx, tz); var out = new ArrayList<int[]>();
-        if (from != null && from == to) return out;
-        int[] a = from == null ? new int[] {x, z} : from.door, b = to == null ? new int[] {tx, tz} : to.door;
-        if (from != null) out.add(a);
-        out.addAll(way(a[0], a[1], b[0], b[1]));
-        if (to != null) out.add(b);
-        return out;
-    }
-    /** From corner to corner along the streets, the shortest way that keeps off the edges; empty if there is none. */
-    public List<int[]> way(int x, int z, int tx, int tz) {
-        int from = nearest(x, z), to = nearest(tx, tz);
-        if (from < 0 || to < 0) return List.of();
-        int[] came = new int[SIDE * SIDE]; java.util.Arrays.fill(came, -1); came[from] = from;
-        var next = new ArrayDeque<Integer>(); next.add(from);
-        while (!next.isEmpty() && came[to] < 0) {
-            int k = next.poll(), kx = k % SIDE + MIN, kz = k / SIDE + MIN;
-            for (int i = 0; i < 4; i++) { int nx = kx + Canvas.DX[i], nz = kz + Canvas.DZ[i]; if (!c.street(nx, nz) || Math.abs(c.ground(nx, nz) - c.ground(kx, kz)) > 1) continue; int n = (nz - MIN) * SIDE + nx - MIN; if (came[n] < 0) { came[n] = k; next.add(n); } }
-        }
-        if (came[to] < 0) return List.of();
-        var all = new ArrayList<int[]>(); for (int k = to; ; k = came[k]) { all.addFirst(new int[] {k % SIDE + MIN, k / SIDE + MIN}); if (k == from) break; }
-        // Every spot that can be walked to in a straight line from the last one is left out.
-        var out = new ArrayList<int[]>(); int at = 0; out.add(all.getFirst());
-        while (at < all.size() - 1) { int far = Math.min(all.size() - 1, at + 14); while (far > at + 1 && !clear(all.get(at), all.get(far))) far--; at = far; out.add(all.get(at)); }
-        return out;
-    }
-    private boolean clear(int[] a, int[] b) {
-        int n = Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])) * 2, g = c.ground(a[0], a[1]);
-        for (int i = 1; i <= n; i++) { int x = Math.round(a[0] + (b[0] - a[0]) * (float) i / n), z = Math.round(a[1] + (b[1] - a[1]) * (float) i / n); if (!c.street(x, z) || Math.abs(c.ground(x, z) - g) > 1) return false; g = c.ground(x, z); }
-        return true;
-    }
-    private int nearest(int x, int z) {
-        for (int r = 0; r < 24; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) if (Math.max(Math.abs(dx), Math.abs(dz)) == r && c.street(x + dx, z + dz)) return (z + dz - MIN) * SIDE + x + dx - MIN;
-        return -1;
-    }
-
-    /** Checks without a world: nothing overlaps, and every door can be reached from the Crossing. */
-    public static String test() {
-        var p = get(); var faults = new ArrayList<>(p.faults);
-        for (var q : p.places.values()) if (p.way(0, 0, q.door[0], q.door[1]).isEmpty()) faults.add("no way from the Crossing to " + q.id);
-        for (var q : p.places.values()) if (q.id.startsWith("home") || q.id.equals("clinic")) { int g = p.c.ground(q.in[0], q.in[1]); if (!p.c.free(q.in[0], g + 2, q.in[1]) && !p.c.get(q.in[0], g + 2, q.in[1]).contains("carpet")) faults.add("someone stands in the furniture of " + q.id); }
-        if (!faults.isEmpty()) throw new AssertionError(String.join("\n", faults));
-        return "Ordel OK: " + p.places.size() + " places, " + p.homes.size() + " homes, " + p.c.palette().size() + " kinds of block, " + p.c.signs.size() + " signs";
-    }
-    public static void main(String[] a) { System.out.println(test()); }
+    @Override public String check() { return test("Ordel", new int[] {0, 0}, "clinic"); }
+    public static void main(String[] a) { System.out.println(get().check()); }
 }

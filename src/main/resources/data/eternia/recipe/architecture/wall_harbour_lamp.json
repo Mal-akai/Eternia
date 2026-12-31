@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:hanging_harbour_lamp",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:wall_harbour_lamp",
+    "count": 1
+  }
+}

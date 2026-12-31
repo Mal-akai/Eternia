@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:sailcloth",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:sail_bolts",
+    "count": 2
+  }
+}

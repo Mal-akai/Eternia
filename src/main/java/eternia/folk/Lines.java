@@ -23,15 +23,18 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 
-/** Everything people say, sell and ask for: eternia/registry/folk.json, and what is different in Ordel: folk_ordel.json. */
+/** Everything people say, sell and ask for: eternia/registry/folk.json, and what is different in another city: folk_ordel.json and its like. */
 final class Lines {
     private Lines() {}
-    static final JsonObject ALL = read("folk.json"), ORDEL = read("folk_ordel.json");
-    /** The trades of Ordel by their usual ids: what folk.json says, with the parts that Ordel tells differently on top. */
+    static final JsonObject ALL = read("folk.json");
+    /** The other cities by their ids, in the order they were founded in this mod. A new one goes here, and gets a folk_ and a cast_ file. */
+    static final Map<String, JsonObject> CITIES = new java.util.LinkedHashMap<>();
+    /** Their trades, as "ordel smith": what folk.json says, with the parts that the city tells differently on top. */
     private static final Map<String, JsonObject> THERE = new HashMap<>();
     static {
-        for (var e : ORDEL.getAsJsonObject("new_roles").entrySet()) ALL.getAsJsonObject("roles").add(e.getKey(), e.getValue());   // trades that began in Ordel, known everywhere
-        for (var e : ORDEL.getAsJsonObject("roles").entrySet()) { var o = at("roles", e.getKey()).deepCopy(); for (var part : e.getValue().getAsJsonObject().entrySet()) o.add(part.getKey(), part.getValue()); THERE.put(e.getKey(), o); }
+        for (String city : new String[] {"ordel", "thessa"}) CITIES.put(city, read("folk_" + city + ".json"));
+        for (var c : CITIES.values()) for (var e : c.getAsJsonObject("new_roles").entrySet()) ALL.getAsJsonObject("roles").add(e.getKey(), e.getValue());   // trades that began there, known everywhere
+        CITIES.forEach((city, c) -> { for (var e : c.getAsJsonObject("roles").entrySet()) { var o = at("roles", e.getKey()).deepCopy(); for (var part : e.getValue().getAsJsonObject().entrySet()) o.add(part.getKey(), part.getValue()); THERE.put(city + " " + e.getKey(), o); } });
     }
     static final List<String> TEMPERS = List.copyOf(ALL.getAsJsonObject("tempers").keySet());
 
@@ -52,8 +55,8 @@ final class Lines {
         boolean wants(ItemStack s) { return !carries() && matches(item, s); }
         String what() { return count + " " + (item.startsWith("#") ? item.substring(item.indexOf(':') + 1).replace('_', ' ') : new ItemStack(Lines.item(item)).getHoverName().getString()); }
     }
-    /** Those of Veyr and the villages first, then those of Ordel. */
-    static final List<Favour> FAVOURS = java.util.stream.Stream.concat(favours(ALL, "veyr").stream(), favours(ORDEL, "ordel").stream()).toList();
+    /** Those of Veyr and the villages first, then those of the other cities. */
+    static final List<Favour> FAVOURS = java.util.stream.Stream.concat(favours(ALL, "veyr").stream(), CITIES.entrySet().stream().flatMap(c -> favours(c.getValue(), c.getKey()).stream())).toList();
     private static List<Favour> favours(JsonObject from, String city) { return array(from, "favours").asList().stream().map(JsonElement::getAsJsonObject).map(o -> favour(o, city)).toList(); }
     static Favour favour(JsonObject o) { return favour(o, "veyr"); }
     private static Favour favour(JsonObject o, String city) {
@@ -75,9 +78,9 @@ final class Lines {
 
     static JsonObject role(String id) { var o = at("roles", id); return o != null ? o : at("roles", "resident"); }
     /** The trade of this person, as their city tells it. */
-    static JsonObject role(Persona who) { var o = who.city().equals("ordel") ? THERE.get(who.role()) : null; return o != null ? o : role(who.role()); }
+    static JsonObject role(Persona who) { var o = THERE.get(who.city() + " " + who.role()); return o != null ? o : role(who.role()); }
     /** Lists such as exchanges and stories, of one city. */
-    static List<List<String>> lists(String key, String city) { return lists(city.equals("ordel") ? ORDEL : ALL, key); }
+    static List<List<String>> lists(String key, String city) { return lists(CITIES.getOrDefault(city, ALL), key); }
     static JsonObject temper(String id) { var o = at("tempers", id); return o != null ? o : at("tempers", "cheerful"); }
     private static List<List<String>> lists(JsonObject from, String key) { return array(from, key).asList().stream().map(e -> e.getAsJsonArray().asList().stream().map(JsonElement::getAsString).toList()).toList(); }
 

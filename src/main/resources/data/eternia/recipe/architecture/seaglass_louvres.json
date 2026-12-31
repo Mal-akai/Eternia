@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_trapdoor",
+    "minecraft:cyan_dye"
+  ],
+  "result": {
+    "id": "eternia:seaglass_louvres",
+    "count": 2
+  }
+}

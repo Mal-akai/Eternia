@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_slab",
+    "minecraft:shield"
+  ],
+  "result": {
+    "id": "eternia:sign_wards",
+    "count": 2
+  }
+}

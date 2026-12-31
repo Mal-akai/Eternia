@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:barrel",
+    "minecraft:string",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:hoisted_net",
+    "count": 1
+  }
+}

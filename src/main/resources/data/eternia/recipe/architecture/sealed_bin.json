@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:barrel",
+    "minecraft:copper_ingot",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "id": "eternia:sealed_bin",
+    "count": 2
+  }
+}

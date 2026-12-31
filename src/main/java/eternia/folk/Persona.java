@@ -21,10 +21,10 @@ public record Persona(String key, String name, String temper, String role, Strin
     Cast story() { return village ? null : Cast.at(key); }
     /** What they say of this kind: their own words if they have some, else those of their trade. */
     List<String> lines(String kind) { var c = story(); var own = c == null ? List.<String>of() : c.own(kind); return own.isEmpty() ? Lines.strings(village ? Lines.role(role) : Lines.role(this), kind) : own; }
-    /** Where they live: "ordel", or "veyr" for everyone else. Everyone in Ordel has a place whose id begins with its name. */
+    /** Where they live: "ordel" or another drawn city, or "veyr" for everyone else. Their places begin with the name of their city. */
     String city() { return city(key); }
     /** Which city the owner of this key lives in. Villagers count for Veyr here; ask {@link #village} first. */
-    static String city(String key) { return key.startsWith("ordel_") ? "ordel" : "veyr"; }
+    static String city(String key) { for (String city : Lines.CITIES.keySet()) if (key.startsWith(city + "_")) return city; return "veyr"; }
 
     static Persona of(AbstractVillager v) {
         if (v instanceof Citizen c) return c.who();

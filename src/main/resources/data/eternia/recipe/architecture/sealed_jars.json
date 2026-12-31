@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:honeycomb",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:sealed_jars",
+    "count": 2
+  }
+}

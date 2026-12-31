@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:cargo_crate",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:cargo_stack",
+    "count": 2
+  }
+}

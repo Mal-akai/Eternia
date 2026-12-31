@@ -1,6 +1,7 @@
 package eternia.folk;
 
 import eternia.artisans.PlayerPoints;
+import eternia.city.town.Town;
 import eternia.economy.Money;
 import eternia.hunt.Bounties;
 import eternia.race.Physiology;
@@ -81,7 +82,7 @@ final class Talk {
             if (c.sells()) out.add(o("shop", "Show me your goods", "buy and sell"));
             switch (who.role()) {
                 case "cook" -> out.add(o("meal", "A hot meal, please", cost(p, who, MEAL) + ", heals over time"));
-                case "wagoner" -> { String to = other(who); if (eternia.city.ordel.Ordel.wagons(p.level(), to)) out.add(o("ride", "Take me to " + to, to.equals("Veyr") ? "free, nobody is left behind" : rides(p) == 0 ? "the first ride is free" : cost(p, who, RIDE))); }
+                case "wagoner", "harbourmaster" -> { String to = Town.trip(p.level(), who.city(), who.role()); if (to != null) out.add(o("ride", "Take me to " + Town.called(to), Town.homeward(who.city(), to) ? "free, nobody is left behind" : rides(p, to) == 0 ? "the first ride is free" : cost(p, who, RIDE))); }
                 case "innkeeper" -> { out.add(o("meal", "A hot meal, please", cost(p, who, MEAL) + ", heals over time")); out.add(o("night", "A bed for a while", Bonds.done(p, "inn", "night") ? "tomorrow again" : cost(p, who, NIGHT) + ", full Mana and Stamina")); }
                 case "healer" -> out.add(o("heal", "Heal me", Bounties.rankOf(p) < AUDIENCE ? "free for you" : cost(p, who, HEAL)));
                 case "smith" -> out.add(o("mend", "Mend what I'm holding", mendable(p) ? cost(p, who, mendCost(p.getMainHandItem())) : "hold something worn"));
@@ -165,8 +166,8 @@ final class Talk {
                 // Whoever waits for your message comes first.
                 if (Lines.favour(Bonds.favour(p).getStringOr("id", "")) instanceof Lines.Favour f && f.carries()) options.add(o("way:to_" + f.to(), "To " + title(f.to()), ""));
                 if (Civic.letter(p) instanceof Lines.Favour f) options.add(o("way:to_" + f.to(), "To " + title(f.to()), ""));
-                for (var w : (who.city().equals("ordel") ? THERE : WAYS).entrySet()) options.add(o("way:" + w.getKey(), w.getValue(), ""));
-                if (!who.city().equals("ordel")) options.add(o("houses", "A Great House", "eight of them"));
+                for (var w : WAYS.get(who.city()).entrySet()) options.add(o("way:" + w.getKey(), w.getValue(), ""));
+                if (who.city().equals("veyr")) options.add(o("houses", "A Great House", "eight of them"));
                 show(p, v, "Where do you want to go?", ways(p, v, options), 0, 0);
             }
             case "houses" -> show(p, v, "They stand left and right of the palace. **Which one?**", ways(p, v, new ArrayList<>(Cast.HOUSES.values().stream().map(h -> o("way:house_" + h.id(), h.name(), "")).toList())), 0, 0);
@@ -257,9 +258,8 @@ final class Talk {
     /** How to find them: a guard shows the way, and the wagon goes there first if they live in the other city. */
     private static String where(Persona from, String to) {
         var c = Cast.PEOPLE.get(to);
-        return c == null || c.city().equals(from.city()) ? "**Ask a guard** for the way." : "They are in **" + other(from) + "**: take the **wagon**, then ask a guard.";
+        return c == null || c.city().equals(from.city()) ? "**Ask a guard** for the way." : "They are in **" + Town.called(c.city()) + "**: a **wagon** or a **barge** goes that way. Then ask a guard.";
     }
-    private static String other(Persona who) { return who.city().equals("ordel") ? "Veyr" : "Ordel"; }
     static int have(ServerPlayer p, Lines.Favour f) { int n = 0; for (int i = 0; i < 36; i++) if (f.wants(p.getInventory().getItem(i))) n += p.getInventory().getItem(i).getCount(); return n; }
     /** Takes what was asked for, all of it or nothing. */
     static boolean take(ServerPlayer p, Lines.Favour f) {
@@ -353,18 +353,21 @@ final class Talk {
         }
     }
 
-    private static int rides(ServerPlayer p) { return Bonds.with(p, "wagon").getIntOr("rides", 0); }
-    /** The wagon between the cities. The first ride to Ordel is free, and so is every ride back: nobody is stranded without a coin. */
+    /** Rides are counted by where they go. The wagon to Ordel came first, hence its short name. */
+    private static String ticket(String to) { return to.equals("ordel") ? "wagon" : "ride_" + to; }
+    private static int rides(ServerPlayer p, String to) { return Bonds.with(p, ticket(to)).getIntOr("rides", 0); }
+    /** The wagon and the barge between the cities. The first ride out is free, and so is every ride back: nobody is stranded without a coin. */
     private static void ride(ServerPlayer p, AbstractVillager v, Persona who) {
-        String to = other(who); int n = rides(p);
-        if (!eternia.city.ordel.Ordel.wagons(p.level(), to)) { show(p, v, "Not today. {-The road is closed.}"); return; }
+        String to = Town.trip(p.level(), who.city(), who.role()); boolean boat = !who.role().equals("wagoner");
+        if (to == null) { show(p, v, boat ? "Not today. {-The water is closed.}" : "Not today. {-The road is closed.}"); return; }
         if (p.isPassenger() || p.getVehicle() != null) { show(p, v, "One thing at a time. **Get down from that** first."); return; }
-        if (n > 0 && to.equals("Ordel") && !pays(p, who, RIDE)) { show(p, v, "That's **" + cost(p, who, RIDE) + "**, and you haven't got it. {-The horses don't take promises.}"); return; }
-        var b = Bonds.with(p, "wagon"); b.putInt("rides", n + 1); Bonds.put(p, "wagon", b);
+        boolean home = Town.homeward(who.city(), to); int n = rides(p, to);
+        if (n > 0 && !home && !pays(p, who, RIDE)) { show(p, v, "That's **" + cost(p, who, RIDE) + "**, and you haven't got it. " + (boat ? "{-The tide doesn't take promises.}" : "{-The horses don't take promises.}")); return; }
         shut(p, v); if (v instanceof Citizen c) c.goodbye(p);
-        boolean there = to.equals("Ordel") ? eternia.city.ordel.Ordel.arrive(p, "wagons") : eternia.city.Capital.arrive(p);
-        if (there) p.level().playSound(null, p.blockPosition(), SoundEvents.HORSE_GALLOP, SoundSource.NEUTRAL, 1, .9f);
-        if (there && n == 0) p.sendSystemMessage(Emphasis.CHAT.of(to.equals("Ordel") ? "**The way back:** the wagoner in the wagon house, right here. **Going back is always free.** The next ride to Ordel costs **" + Money.format(RIDE) + "**." : "**The way back to Ordel:** the wagoner at Veyr's stables. The next ride there costs **" + Money.format(RIDE) + "**."));
+        if (!Town.travel(p, who.city(), to)) return;
+        var b = Bonds.with(p, ticket(to)); b.putInt("rides", n + 1); Bonds.put(p, ticket(to), b);
+        p.level().playSound(null, p.blockPosition(), boat ? SoundEvents.BOAT_PADDLE_WATER : SoundEvents.HORSE_GALLOP, SoundSource.NEUTRAL, 1, .9f);
+        if (n == 0 && !home) p.sendSystemMessage(Emphasis.CHAT.of("**The way back:** " + (boat ? "the harbour master" : "the wagoner") + ", right here. **Going back is always free.** The next ride to " + Town.called(to) + " costs **" + Money.format(RIDE) + "**."));
     }
 
     /** The Crown's thanks: once for every Guild rank from D up. */
@@ -396,7 +399,7 @@ final class Talk {
         options.add(o("back", "Never mind", ""));
         return options;
     }
-    private static String place(String to) { return to.startsWith("house_") ? Cast.HOUSES.get(to.substring(6)).name() : to.startsWith("to_") ? title(to.substring(3)) : WAYS.getOrDefault(to, THERE.get(to)); }
+    private static String place(Persona from, String to) { return to.startsWith("house_") ? Cast.HOUSES.get(to.substring(6)).name() : to.startsWith("to_") ? title(to.substring(3)) : WAYS.get(from.city()).get(to); }
 
     /** The questions this person answers, and the answer to one of them. */
     private static void ask(ServerPlayer p, AbstractVillager v, Persona who, String id) {
@@ -407,13 +410,13 @@ final class Talk {
         show(p, v, id.equals("ask") ? "Ask away." : all.get(Integer.parseInt(id.substring(4))).get(1), options, 0, 0);
     }
 
-    /** What a guard can lead to, in Veyr and in Ordel. */
-    static final Map<String, String> WAYS = new java.util.LinkedHashMap<>(), THERE = new java.util.LinkedHashMap<>();
+    /** What a guard can lead to, by city. */
+    static final Map<String, Map<String, String>> WAYS = new HashMap<>();
+    private static void ways(String city, String... all) { var to = new java.util.LinkedHashMap<String, String>(); for (int i = 0; i < all.length; i += 2) to.put(all[i], all[i + 1]); WAYS.put(city, to); }
     static {
-        String[] there = {"commons", "The Commons Hall", "clinic", "The clinic", "inn", "The inn", "guild", "The Guild", "bank", "The bank", "market", "The market", "smithy", "The smithy", "mason", "Bricks and slates", "dispensary", "The dispensary", "kitchen", "The public kitchen", "seedhouse", "The seed house", "mill", "The mill", "quay", "The boats", "wagons", "The wagons to Veyr"};
-        for (int i = 0; i < there.length; i += 2) THERE.put(there[i], there[i + 1]);
-        String[] all = {"guild", "The Guild", "infirmary", "The infirmary", "inn", "The inn", "bank", "The bank", "forge", "The forge", "market", "The market", "library", "The library", "training", "The training yard", "theatre", "The theatre", "palace", "The palace", "wagons", "The wagons to Ordel"};
-        for (int i = 0; i < all.length; i += 2) WAYS.put(all[i], all[i + 1]);
+        ways("ordel", "commons", "The Commons Hall", "clinic", "The clinic", "inn", "The inn", "guild", "The Guild", "bank", "The bank", "market", "The market", "smithy", "The smithy", "mason", "Bricks and slates", "dispensary", "The dispensary", "kitchen", "The public kitchen", "seedhouse", "The seed house", "mill", "The mill", "quay", "The boats", "wagons", "The wagons to Veyr");
+        ways("thessa", "exchange", "The Exchange", "berths", "The ferry", "clinic", "The clinic", "inn", "The inn", "guild", "The Guild", "bank", "The bank", "market", "The market", "smithy", "The smithy", "court", "The bricklayer", "chandler", "The chandlery", "glassworks", "The glassworks", "shipyard", "The ships on the slips", "highstore", "The High Store", "gardens", "The Wind Gardens", "light", "The light");
+        ways("veyr", "guild", "The Guild", "infirmary", "The infirmary", "inn", "The inn", "bank", "The bank", "forge", "The forge", "market", "The market", "library", "The library", "training", "The training yard", "theatre", "The theatre", "palace", "The palace", "wagons", "The wagons to Ordel");
     }
     private record Trail(List<Vec3> dots, long until) {}
     private static final Map<UUID, Trail> TRAILS = new HashMap<>();
@@ -431,7 +434,7 @@ final class Talk {
         }
         TRAILS.put(p.getUUID(), new Trail(dots, l.getGameTime() + 1200));
         int far = (int) Math.sqrt(p.blockPosition().distSqr(to));
-        show(p, v, place(place) + "? {+Follow the lights.} It's **" + far + " blocks** " + side(to.getX() - p.getX(), to.getZ() - p.getZ()) + ".");
+        show(p, v, place(Persona.of((Citizen) v), place) + "? {+Follow the lights.} It's **" + far + " blocks** " + side(to.getX() - p.getX(), to.getZ() - p.getZ()) + ".");
     }
     static String side(double x, double z) { return Math.abs(x) > Math.abs(z) ? x > 0 ? "east" : "west" : z > 0 ? "south" : "north"; }
     /** The lights that lead there, seen only by the one who asked, brightest just ahead. */
@@ -449,22 +452,22 @@ final class Talk {
     static String news(ServerPlayer p, Persona who, RandomSource r) {
         var l = p.level();
         var all = new ArrayList<String>();
-        boolean ordel = who.city().equals("ordel");
-        var from = Lines.at("news"); var here = Lines.ORDEL.getAsJsonObject("news");
+        var there = Lines.CITIES.get(who.city());
+        var from = Lines.at("news"); var here = there == null ? from : there.getAsJsonObject("news");
         String season = Seasons.season(l).name().toLowerCase(Locale.ROOT);
-        all.addAll(Lines.strings(ordel && here.has(season) ? here : from, season));
+        all.addAll(Lines.strings(here.has(season) ? here : from, season));
         var climate = Disasters.climate(l);
         if (climate != Disasters.Climate.NONE) { all.addAll(Lines.strings(from, climate.name())); all.addAll(Lines.strings(from, climate.name())); }
         if (l.isRaining()) all.addAll(Lines.strings(from, "rain"));
-        if (l.isDarkOutside() && !who.village()) all.addAll(Lines.strings(ordel ? here : from, "night"));
+        if (l.isDarkOutside() && !who.village()) all.addAll(Lines.strings(here, "night"));
         if (Bonds.level(p, who.key()) >= 2 && !who.village()) all.addAll(Lines.strings(from, "friend"));
         for (var other : p.level().getServer().getPlayerList().getPlayers()) if (other != p && Bounties.rankOf(other) > 0) all.add("**" + you(other) + "** made Guild rank **" + Bounties.rankName(Bounties.rankOf(other)) + "**. Are you going to let that stand?");
         // One in three is about today, one about the city, the rest are things worth knowing.
         int kind = r.nextInt(3);
-        if (kind == 1 && ordel) return Lines.pick(Lines.strings(here, "ordel"), r);
-        if (kind == 1 && !who.village() && r.nextInt(5) == 0 && eternia.city.ordel.Ordel.wagons(l, "Ordel")) return Lines.pick(Lines.strings(here, "veyr"), r);
+        if (kind == 1 && there != null) return Lines.pick(Lines.strings(here, who.city()), r);
+        if (kind == 1 && !who.village() && r.nextInt(5) == 0) { var known = Town.ALL.stream().filter(t -> t.ready(l)).toList(); if (!known.isEmpty()) return Lines.pick(Lines.strings(Lines.CITIES.get(known.get(r.nextInt(known.size())).id).getAsJsonObject("news"), "veyr"), r); }
         if (kind == 1 && !who.village()) return Lines.pick(Lines.strings(from, "veyr"), r);
-        return kind == 0 ? Lines.pick(all, r) : Lines.pick(Lines.strings(ordel ? here : from, "always"), r);
+        return kind == 0 ? Lines.pick(all, r) : Lines.pick(Lines.strings(here, "always"), r);
     }
 
     /** What someone says about a player who walks by. */
@@ -486,7 +489,7 @@ final class Talk {
             if (p.getMainHandItem().is(net.minecraft.tags.ItemTags.SWORDS) || p.getMainHandItem().is(net.minecraft.tags.ItemTags.AXES)) can.add("weapon");
         }
         String key = can.isEmpty() ? "" : can.get(r.nextInt(can.size()));
-        if (key.isEmpty() || !key.equals("hurt") && r.nextInt(3) == 0) return who.say(who.city().equals("ordel") && r.nextInt(4) == 0 ? Lines.pick(Lines.strings(Lines.ORDEL, "bubbles"), r) : Lines.pick(Lines.strings(Lines.temper(who.temper()), "bubble").stream().filter(s -> !s.contains("{you}") || level > 0).toList(), r), you(p));
+        if (key.isEmpty() || !key.equals("hurt") && r.nextInt(3) == 0) return who.say(Lines.CITIES.containsKey(who.city()) && r.nextInt(4) == 0 ? Lines.pick(Lines.strings(Lines.CITIES.get(who.city()), "bubbles"), r) : Lines.pick(Lines.strings(Lines.temper(who.temper()), "bubble").stream().filter(s -> !s.contains("{you}") || level > 0).toList(), r), you(p));
         return Lines.pick(Lines.strings(see, key), r).replace("{you}", you(p)).replace("{rank}", Bounties.rankName(rank)).replace("{house}", Civic.house(p) == null ? "" : Civic.house(p).name());
     }
     static void forget(ServerPlayer p) { close(p); TRAILS.remove(p.getUUID()); Citizen.forget(p.getUUID()); }
