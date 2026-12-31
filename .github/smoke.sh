@@ -42,6 +42,7 @@ grep -q "Eternia smoke: dust jackals OK" smoke-server.log || fail "dust jackals:
 grep -q "Eternia smoke: people OK" smoke-server.log || fail "people of Veyr: $(grep -o "people FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: ordel OK" smoke-server.log || fail "the city Ordel: $(grep -o "ordel FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: thessa OK" smoke-server.log || fail "the city Thessa: $(grep -o "thessa FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: settlements OK" smoke-server.log || fail "settlements of players: $(grep -o "settlements FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: great houses OK" smoke-server.log || fail "citizens and Great Houses: $(grep -o "great houses FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "mimics FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls: $(grep -o "living souls FAILED.*" smoke-server.log | head -1)" smoke-server.log
