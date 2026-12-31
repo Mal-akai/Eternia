@@ -27,6 +27,26 @@ Author: Claude. GOD left the choices to Claude.
 - A demon can't wear a citizen of Veyr. The talk page shows a seated king whole and without the tool someone holds in front of their face.
 - Tried with two real players: joining a Great House at the same moment, worlds from six older versions, rebuilding an old city, 46 Mythic and Transcendent abilities, a jackal pack, 65 creatures and forged armour. The full city takes about 20 of the 50 ms a tick may take.
 
+# Moltilda, the lava salamander — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).
+
+- **A sixth Mythical Beast.** Moltilda lives in deserts and badlands and **swims through solid ground**. No block is changed.
+- **Fire feeds her, cold stops her.** Ice, water, rain and even snowballs cool her until she sets solid and cannot move.
+- **The Floor Is Lava:** when she is hot enough, it is. Stand on a block.
+- New items: **Hot Take** and her heart, the **Floor Plan**.
+- New effect for skills to use: lava that flows over the real ground and down its steps (`SpellFx.MOLTEN`).
+
+# Encore, the phoenix — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).
+
+- **A fifth Mythical Beast.** Encore comes by itself, only at sunrise, over savannas, meadows and other sunny land. Same strength as the other four.
+- **It dies four times.** Put its coals out in time and it wakes helpless. Fail, and it is reborn used to whatever hurt it most. The colour of its fire tells you what.
+- **Showstopper:** the whole stage burns except in the spotlights. Get into one.
+- New items: **Stage Plume** and its heart, **The Last Word**, which refuses death once.
+- Beasts can now have an hour of their own (`Arrival.When`), and Ascension counts new beasts by itself.
+
 # Citizens and Great Houses — 31 Dec 2026
 
 Author: Claude, from Aristotle's Veyr lore. Requested by GOD/Noxys.
