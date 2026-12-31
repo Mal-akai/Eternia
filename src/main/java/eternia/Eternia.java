@@ -37,6 +37,7 @@ public final class Eternia {
         eternia.city.town.Town.ALL.add(new eternia.city.serevan.Serevan());
         eternia.city.town.Town.register();
         eternia.settle.Settle.register(bus);
+        eternia.land.Lands.register(bus);
         eternia.world.NatureControl.register(bus);
         eternia.world.Disasters.register(bus);
         eternia.world.SkillWeather.register(bus);

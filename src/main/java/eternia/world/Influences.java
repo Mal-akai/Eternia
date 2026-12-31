@@ -67,6 +67,13 @@ public final class Influences {
         return Math.max(-1, Math.min(1, w));
     }
 
+    /** The climate as this place feels it: a machine or a rite that works against a drought or a hard winter takes it away here. */
+    public static Disasters.Climate felt(ServerLevel l, BlockPos p) {
+        var c = Disasters.climate(l); float h = heat(l, p), w = wet(l, p);
+        boolean eased = switch (c) { case DROUGHT -> w > .25; case HEATWAVE -> h < -.4 || w > .25; case COLD_SNAP, LONG_WINTER, YEAR_WITHOUT_SUMMER -> h > .4; case DELUGE -> w < -.25; default -> false; };
+        return eased ? Disasters.Climate.NONE : c;
+    }
+
     /** The strongest influence here, for the Codex. */
     public static Influence strongest(ServerLevel l, BlockPos p) {
         Influence best = null; float score = 0;

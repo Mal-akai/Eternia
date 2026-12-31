@@ -471,6 +471,7 @@ final class Talk {
         int kind = r.nextInt(3);
         if (kind == 1 && there != null) return Lines.pick(Lines.strings(here, who.city()), r);
         if (kind == 1 && !who.village() && r.nextInt(5) == 0) { var known = Town.ALL.stream().filter(t -> t.ready(l)).toList(); if (!known.isEmpty()) return Lines.pick(Lines.strings(Lines.CITIES.get(known.get(r.nextInt(known.size())).id).getAsJsonObject("news"), "veyr"), r); }
+        if (r.nextInt(6) == 0 && eternia.land.Chronicle.gossip(l, r) instanceof String told) return told;
         if (r.nextInt(6) == 0 && eternia.settle.Settle.gossip(l, r) instanceof String told) return told;
         if (kind == 1 && !who.village()) return Lines.pick(Lines.strings(from, "veyr"), r);
         return kind == 0 ? Lines.pick(all, r) : Lines.pick(Lines.strings(here, "always"), r);
@@ -481,6 +482,7 @@ final class Talk {
         var who = c.who(); var r = p.getRandom(); var l = p.level();
         int level = Bonds.level(p, who.key()), rank = Bounties.rankOf(p);
         var see = Lines.at("see");
+        if (r.nextInt(4) == 0 && eternia.land.Chronicle.greet(p, r) instanceof String known) return known;
         var can = new ArrayList<String>();
         if (p.getHealth() < p.getMaxHealth() * .4f) can.add("hurt");
         else if (level >= 1 && r.nextInt(3) > 0) return who.line("bubble", r, you(p));

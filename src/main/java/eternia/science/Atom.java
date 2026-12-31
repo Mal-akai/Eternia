@@ -89,6 +89,8 @@ final class Atom extends SavedData {
     /** For operators and tests: the land is clean again. Returns how many places were not. */
     int clear() { int n = zones.size(); zones.clear(); setDirty(); return n; }
 
+    int clean(java.util.function.Predicate<Zone> which) { int n = zones.size(); if (zones.removeIf(which)) setDirty(); return n - zones.size(); }
+
     /** Sieverts a minute at this spot, before anything shields it. */
     double open(ServerLevel l, Vec3 at) {
         double sum = 0;
@@ -313,10 +315,14 @@ final class Atom extends SavedData {
         String warning() { return "**Atom Bomb.** {-Nothing within 100 blocks is safe.}"; }
         void go(ServerLevel l, BlockPos at) {
             blow(l, at);
-            var by = ARMED.remove(at);
-            for (var p : l.players()) if (p.getUUID().equals(by) && !eternia.dev.Mock.is(p)) Research.quest(p, "w6");
+            for (var p : l.players()) if (p.getUUID().equals(ARMED.get(at)) && !eternia.dev.Mock.is(p)) Research.quest(p, "w6");
             eternia.world.Disasters.crater(l, at, CRATER, 11);
             eternia.world.Volcanoes.mushroom(l, Vec3.atCenterOf(at));
+        }
+        /** The world knows who did this. */
+        private static void remember(ServerLevel l, BlockPos at, String bomb) {
+            var by = ARMED.remove(at); var p = by == null ? null : l.getServer().getPlayerList().getPlayer(by);
+            if (p != null) eternia.land.Chronicle.deed(p, "bomb", "**" + p.getGameProfile().name() + "** set off {-a " + bomb + "} at " + at.getX() + ", " + at.getZ() + ".", "set off a " + bomb);
         }
         /** Whatever carried the signal goes first. Left alone it would count as a build, and builds keep the land round them whole. */
         static void unwire(ServerLevel l, BlockPos at) {
@@ -355,7 +361,7 @@ final class Atom extends SavedData {
             if (left == 0) return;
             eternia.world.Disasters.hold(l, at, 2);   // the clock goes on when everybody has run
             if (Stars.Dormancy.sleeps(l, Vec3.atCenterOf(at))) { l.scheduleTick(at, this, 20); return; }   // the clock stands still
-            if (left == 1) { l.setBlock(at, Blocks.AIR.defaultBlockState(), 3); unwire(l, at); go(l, at); return; }
+            if (left == 1) { l.setBlock(at, Blocks.AIR.defaultBlockState(), 3); unwire(l, at); go(l, at); remember(l, at, ((Bomb) s.getBlock()).getName().getString()); return; }
             l.setBlock(at, s.setValue(FUSE, left - 1), 2);
             l.scheduleTick(at, this, 20);
             l.playSound(null, at, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.BLOCKS, 6, left <= 10 ? 2 : 1);

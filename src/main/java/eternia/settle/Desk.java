@@ -51,7 +51,7 @@ final class Desk {
         s.stuff[Stuff.WOOD.ordinal()] = 220; s.stuff[Stuff.STONE.ordinal()] = 120; s.stuff[Stuff.FOOD.ordinal()] = 60; s.stuff[Stuff.METAL.ordinal()] = 10;
         Settlements.of(l).next++; Settlements.of(l).all.add(s);
         for (int i = 0; i < 4; i++) Life.arrive(l, s);
-        s.write(l, "**" + s.ownerName + "** planted the banner. It began with 4 people."); s.clock = 1; s.tell(s.ownerName + " planted the banner. **" + s.name + "** began.");
+        s.write(l, "**" + s.ownerName + "** planted the banner. It began with 4 people."); s.clock = 1; s.tell(s.ownerName + " planted the banner. **" + s.name + "** began."); eternia.land.Chronicle.deed(p, "city", "**" + s.ownerName + "** founded **" + s.name + "**.", "founded " + s.name);
         Settlements.of(l).setDirty();
         p.getInventory().placeItemBackInInventory(new ItemStack(Settle.WAND.get()), net.minecraft.util.Prediction.SERVER_ONLY);
         eternia.fun.Fun.cheer(p, s.name.toUpperCase(java.util.Locale.ROOT), "**4 settlers** are here. {+They build by themselves!}", 0xffd75e);
