@@ -11,8 +11,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 
 /**
  * The public register of every city: which players are its citizens, and what they are there. It is a copy of what each
- * player keeps themselves ({@link Civic}), so that people who are offline can still be listed, and later vote and stand
- * for office. One part per city, by its id, so that another city can keep a register with ranks of its own.
+ * player keeps themselves ({@link Civic}), so that people who are offline can still be listed. One part per city, by its id, so that another city can keep a register with ranks of its own.
  */
 public final class Register extends SavedData {
     private static final SavedDataType<Register> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath("eternia", "civic_register"),

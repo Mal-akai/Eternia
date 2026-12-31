@@ -16,6 +16,27 @@ Author: Claude. Requested by GOD/Noxys ("huge flashy visuals").
 - **New page: Options, Eternia Visuals.** Effects from Low to OVERDRIVE, brightness, colour, screen flashes, camera shake and view distance. **On a slow PC, press Slow PC.** Effects also ease off by themselves while the game runs slowly.
 - Not changed: dragon breath, shooting stars, weather, blocks and items.
 
+# Your own city: the settlers' camp — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Craft a City Banner** (2 gold ingots, 3 wool, a book, a log) and plant it on open, flat ground. **Four settlers** walk in, put up a City Store and two tents, and start gathering.
+- **They do the work.** They bring wood, stone, food and metal to the City Store and build block by block. You pick what and where with the **Builder's Wand**. It also fills walls and floors from the store, and copies something you built yourself.
+- **Camp, Village, Town, City:** 16 buildings, drawn in the wood and stone of six kinds of land, with trodden paths between them. Up to 36 people, each with a bed, a job and things to say.
+- **Trade Post:** order wood, stone, food and metal **from Veyr for coins**, and sell what you have too much of. It arrives at once.
+- **Mood:** food, beds, an inn, a garden. **Damage is mended by your builders.** With no food or no repairs people leave, and an empty city becomes a **ruin** that anyone can claim.
+- **Time only counts while you or a friend are playing.** `/settlement` opens the page; `/settlement name` and `/settlement friend` do what they say.
+- Two new steps in the guide. For testing: six buttons under World in the playtest menu (key U).
+
+# Veyr stays an NPC city — 31 Dec 2026
+
+Author: Claude. Decided by GOD/Noxys: running a city or a house would be boring admin work.
+
+- **No player can rule Veyr any more.** Elections, `/crown`, the gold crown, petitions and feasts are gone. **King Ilyan rules.**
+- **You keep everything else:** citizen, house ranks up to **Steward**, **Noble of Veyr**, Merit and rewards. No player can be Head of a house.
+- The bonus from a ruler's two promises is gone too. Your own house's bonus stays.
+- In worlds where a player ruled, Ilyan is back on the throne by himself.
+
 # Thessa, the harbour city — 31 Dec 2026
 
 Author: Claude, from Aristotle's Thessa lore. Requested by GOD/Noxys.

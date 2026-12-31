@@ -1,0 +1,28 @@
+{
+  "_doc": "What people say in settlements that players founded. Laid out like folk_ordel.json. {you} is the player.",
+  "family": ["Firststone", "Newacre", "Tentwright", "Longwalk", "Mossfoot", "Kindling", "Farrow", "Underpine", "Quickspade", "Lowhill", "Bramblegate", "Marsh", "Oakhand", "Dunn", "Wayland", "Copperpot"],
+  "roles": {
+    "resident": {"about": ["I left Veyr with one bag. {+Best idea I ever had.}", "Nobody here asks who your grandfather was. We're all new."], "tip": ["We build by ourselves. **You pick what and where.**", "If the City Store runs dry, {-nothing gets built or mended}."], "work": ["Mind the wet paint.", "Home sweet mud.", "Is that ours too?"], "trades": []},
+    "farmer": {"about": ["First harvest on new ground. The soil's still deciding about us."], "tip": ["**No food, no smiles.** Two farmers feed sixteen people."], "work": ["Come on, grow.", "Shoo! Shoo, bird!", "New dirt smells better."], "trades": []},
+    "guard": {"about": ["I watch the dark so the others can sleep. The dark mostly watches back."], "tip": ["A guard up a **Watchtower** shoots what comes within {+32 blocks}."], "work": ["All quiet.", "Who goes there? Oh. It's you.", "I can see my tent from here."], "trades": []},
+    "innkeeper": {"about": ["Every town starts with a fire and somebody selling soup next to it."], "work": ["Soup's on!", "Boots OFF.", "One more, then bed."], "trades": []},
+    "smith": {"about": ["Give me iron and an hour. Give me coffee and it's half."], "work": ["Hot, hot, hot!", "That'll hold.", "Hand me that. No, the other that."], "trades": []},
+    "official": {"about": ["I count things. Then I count them again, because somebody moved them."], "tip": ["Everything we own is on **your city page**. Click the {+City Banner}."], "work": ["Forty-one. Forty-two...", "Sign here. And here.", "Who took my quill?"], "trades": []}
+  },
+  "new_roles": {
+    "woodcutter": {"title": "Woodcutter", "about": ["I take one tree in ten and plant two. We'd like to still live in a forest next year."], "tip": ["Everything we cut goes to the **City Store**."], "work": ["Timber! ...Just kidding.", "One more swing.", "Splinters. Always splinters."], "trades": []},
+    "quarrier": {"title": "Quarry Worker", "about": ["Rocks don't argue. That's what I like about rocks."], "tip": ["Running low on **stone**? Build a second **Quarry**."], "work": ["Heave!", "That's a good one.", "My back's a rock too."], "trades": []},
+    "miner": {"title": "Miner", "about": ["It's dark, it's wet and it's full of iron. I love it."], "tip": ["Only a **Mine** brings {+metal}. Or you order it from Veyr."], "work": ["Mind your head.", "Canary's fine. Canary's fine.", "Did you hear a creak?"], "trades": []},
+    "builder": {"title": "Builder", "about": ["You draw the line, I put the wall on it. That's the deal."], "tip": ["Use the **Builder's Wand** to show me where. {-No materials, no wall.}"], "work": ["Left a bit. LEFT.", "Measure twice, hammer once.", "Pass me that beam!", "Ow. Thumb."], "trades": []},
+    "trader": {"title": "Trader", "about": ["Veyr has everything. Veyr also has a price for everything."], "tip": ["Short on something big? **Order it.** The wagon goes straight to the City Store."], "work": ["Wagon's here!", "Fresh from Veyr!", "I can do you a price."], "trades": []}
+  },
+  "news": {
+    "settle": ["We're **{stage}** now, and there are **{people}** of us.", "Somebody saw smoke in the hills. It was our chimney.", "They're talking about us in Veyr, I hear.", "The founder was here today. That's you! You were here today."],
+    "always": ["**Keep the City Store full** and everything else follows.", "If something breaks, our builders mend it. **If nobody mends it, people leave.**", "Short on wood? **The Trade Post orders it from Veyr.** It costs coins, not days."],
+    "night": ["Get inside. **We have no walls yet**, just opinions.", "A **Watchtower** would help me sleep. Just saying."]
+  },
+  "bubbles": ["Good to see you, boss.", "Mind the wet paint.", "We built that!", "One day this is all streets."],
+  "favours": [],
+  "exchanges": [["Which tent is yours?", "The one that leaks.", "They all leak."], ["When's the inn done?", "When you stop asking and start carrying."], ["I miss the city.", "This IS the city.", "...I miss chairs."], ["Did you hear the wolves?", "That was Dunn snoring."], ["What'll we call this street?", "It's a path.", "Path Street it is."], ["We should have a flag.", "We have a flag.", "We should have TWO flags."]],
+  "stories": [["The first night", "The first night it rained. We had one tent and nine arguments.", "By morning there was still one tent, but it had a floor, a stove and a sign saying **NO MUD**.", "That's how you know it'll be a town one day. **People don't write signs for a camp.**"]]
+}

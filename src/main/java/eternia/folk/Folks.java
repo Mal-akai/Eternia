@@ -9,12 +9,10 @@ public final class Folks {
 
     /** Goes up when the people of Veyr change, so that a city which is already there changes with them. */
     public static final int EDITION = 2;
-    /** The two who may wear the crown are made anew when it changes heads. */
-    public static int edition(String slot) { return Crown.RIVALS.containsKey(slot) ? EDITION + 1000 * Crown.changes() : EDITION; }
 
     public static void dress(Citizen c, long seed, String slot, String role, String name, String family, int seat) {
-        c.edition = edition(slot);
-        if (Cast.at(slot) instanceof Cast s) { c.become(new Persona(slot, s.name(), s.temper(), s.role().equals("monarch") && !Crown.rules(s.id()) ? "elder" : s.role(), s.kin(), false), s.look(), s.size(), true); return; }
+        c.edition = EDITION;
+        if (Cast.at(slot) instanceof Cast s) { c.become(new Persona(slot, s.name(), s.temper(), s.role(), s.kin(), false), s.look(), s.size(), true); return; }
         String city = Persona.city(slot);
         var r = RandomSource.create(seed ^ slot.hashCode() * 0x9E3779B97F4A7C15L);
         var home = RandomSource.create(seed ^ (family.isEmpty() ? slot : family).hashCode() * 0xC2B2AE3D27D4EB4FL);
@@ -37,9 +35,9 @@ public final class Folks {
             case "ragged" -> "patched"; case "child" -> r.nextBoolean() ? "tunic" : "gown";
             case "guard" -> "guard"; case "royalguard" -> "royalguard"; case "captain" -> "royalguard"; case "seneschal" -> "regal"; case "monarch" -> "king"; case "househead" -> "robe"; case "official", "deputy" -> "clerk"; case "envoy", "elder" -> "doublet";
             case "housefolk" -> trade(Cast.member(slot)); case "harbourmaster" -> "sailor";
-            case "courtmage", "archivist", "bookseller", "mapmaker" -> "scholar"; case "registrar", "banker", "jeweller" -> "clerk"; case "keeper", "trainer" -> "hunter"; case "smith", "armourer", "potter" -> "smith";
+            case "courtmage", "archivist", "bookseller", "mapmaker" -> "scholar"; case "registrar", "banker", "jeweller" -> "clerk"; case "keeper", "trainer", "woodcutter" -> "hunter"; case "smith", "quarrier", "miner", "armourer", "potter" -> "smith";
             case "innkeeper", "baker", "butcher", "greengrocer", "teaseller" -> "aproned"; case "healer", "apothecary" -> "healer"; case "farmer", "gardener" -> "farmer"; case "sailor", "fishmonger" -> "sailor";
-            case "merchant", "tailor", "toymaker", "lampmaker" -> "merchant"; case "storyteller" -> "doublet"; case "florist" -> "gown"; default -> r.nextInt(5) < 2 ? "gown" : "tunic"; };
+            case "merchant", "trader", "tailor", "toymaker", "lampmaker" -> "merchant"; case "storyteller" -> "doublet"; case "florist" -> "gown"; default -> r.nextInt(5) < 2 ? "gown" : "tunic"; };
         if (city.equals("ordel")) suit = river(role, suit, r); else if (city.equals("thessa")) suit = sea(role, suit, r);
         // The city's guards wear its terracotta, the palace's its blue.
         int dye = role.equals("guard") ? 0 : role.equals("royalguard") ? 2 : role.equals("captain") ? 7 : role.equals("seneschal") ? 5 : Cast.member(slot) instanceof Cast.House h ? h.dye() : -1;
