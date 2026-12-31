@@ -25,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 final class LastLaws {
     private LastLaws() {}
 
-    static void skills(Map<String, Uniques.Skill> out) { Sizes.skills(out); Glows.skills(out); Rusts.skills(out); Chases.skills(out); Rushes.skills(out); }
+    static void skills(Map<String, Uniques.Skill> out) { Sizes.skills(out); Glows.skills(out); Rusts.skills(out); Chases.skills(out); Rushes.skills(out); Hushes.skills(out); Truths.skills(out); Points.skills(out); Havens.skills(out); Springs.skills(out); }
 
     /** The foe a player looks at, or else the one closest to where they look. */
     static LivingEntity pick(ServerPlayer p, double range) {

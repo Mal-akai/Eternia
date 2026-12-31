@@ -38,7 +38,12 @@ final class LawShots {
     }
     private static void platform(Minecraft mc) { mc.gui.setScreen(null); SmokeClient.op(mc, "gamemode survival"); SmokeClient.op(mc, "effect clear @s"); SmokeClient.op(mc, "effect give @s minecraft:resistance infinite 4 true"); SmokeClient.op(mc, "fill -20 249 -20 20 249 20 minecraft:stone_bricks"); SmokeClient.op(mc, "fill -20 250 -20 20 256 20 minecraft:air"); SmokeClient.op(mc, "time set noon"); SmokeClient.op(mc, "weather clear"); SmokeClient.op(mc, "tp @s 0.5 250 -8.5 0 18"); }
     private static void film(Minecraft mc, String[] list, int second) {
-        if (second < 3) { if (second == 0) platform(mc); return; }
+        if (second < 3) {
+            if (second != 0) return;
+            platform(mc);   // with things under the floor for the abilities that see through it
+            SmokeClient.op(mc, "fill -4 246 -6 -2 247 -4 minecraft:diamond_ore"); SmokeClient.op(mc, "fill 3 247 -3 4 247 -1 minecraft:gold_ore"); SmokeClient.op(mc, "setblock 0 247 -2 minecraft:dispenser"); SmokeClient.op(mc, "setblock 2 247 -6 minecraft:spawner");
+            return;
+        }
         int which = (second - 3) / 7; if (which >= list.length) { if ((second - 3) % 7 == 0) SmokeClient.log(mc, "laws-done"); return; }
         String id = list[which];
         switch ((second - 3) % 7) {

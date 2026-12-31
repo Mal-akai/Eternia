@@ -7,6 +7,14 @@ Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
 - These are reviewable authored consequences of the original regional simulation, not a second numeric simulation or an authorization to build cities or implement politics.
 - Validation: local cross-document links, six-city population total, document structure, chronology/route continuity and `git diff --check`. No gameplay files changed.
 
+# The last 24 mixed abilities have skills of their own — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **All 100 Mythic and Transcendent abilities now have five skills of their own, with icons.** The last 24: Rhythm Thief, Total Interference, Voiceless Dominion, Deafening Silence, Truth Bearer, Veil of Lies Broken, Scales of Judgment, Equilibrium, One Mind, Single Point, Silent Advance, Wind of Relief, Inviolable Threshold, Hallowed Ground, Unbroken Legion, Eternal Bastion, Wandering Haven, Mountain Sanctuary, Impact Sanctuary, Weightless World, Wellspring, Return to Grace, Breath of Peace and Bountiful Harvest.
+- They reach into ores, mimics, traps, forging, crops, food, exhaustion and skills themselves. Table: docs/LAST_LAWS.md.
+- Whoever had one of them keeps the ability, gets the new skills on their keys and is told once. Numbers provisional; not hand-played, not tried with two real players.
+
 # Twelve more top abilities with skills of their own — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.

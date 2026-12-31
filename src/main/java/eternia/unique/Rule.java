@@ -59,6 +59,8 @@ abstract class Rule {
     void heal(LivingHealEvent e) {}
     boolean refuses(MobEffectEvent.Applicable e) { return false; }
     void target(LivingChangeTargetEvent e) {}
+    /** Why this player can't use skills now, or null. */
+    String mutes(ServerPlayer p) { return null; }
     void dies(LivingDeathEvent e) {}
     void drops(LivingDropsEvent e) {}
 
@@ -146,6 +148,7 @@ abstract class Rule {
     static void healAll(LivingHealEvent e) { for (var x : List.copyOf(ALL)) if (x.level == e.getEntity().level() && !e.isCanceled()) x.heal(e); }
     static boolean refusesAll(MobEffectEvent.Applicable e) { for (var x : List.copyOf(ALL)) if (x.level == e.getEntity().level() && x.refuses(e)) return true; return false; }
     static void targetAll(LivingChangeTargetEvent e) { for (var x : List.copyOf(ALL)) if (x.level == e.getEntity().level() && !e.isCanceled()) x.target(e); }
+    static String mutesAll(ServerPlayer p) { if (!ALL.isEmpty() && !quiet(p)) for (var x : ALL) if (x.level == p.level()) { String why = x.mutes(p); if (why != null) return why; } return null; }
     static void diesAll(LivingDeathEvent e) { for (var x : List.copyOf(ALL)) if (x.level == e.getEntity().level() && !e.isCanceled()) x.dies(e); }
     static void dropsAll(LivingDropsEvent e) { for (var x : List.copyOf(ALL)) if (x.level == e.getEntity().level() && !e.isCanceled()) x.drops(e); }
     static void leave(ServerPlayer p) { stop(x -> x.by == p, false); giveBack(x -> x.who == p); }

@@ -26,7 +26,11 @@ public final class LastLawTest {
     /** The skills that hurt whoever stands three or four blocks ahead, without anyone striking a blow. */
     private static final Map<String, String> HARM = Map.ofEntries(
         Map.entry(Sizes.TINY, "45"), Map.entry(Sizes.HOLE, "135"), Map.entry(Glows.DAWN, "15"), Map.entry(Glows.NOVA, "125"), Map.entry(Rusts.TIDE, "235"), Map.entry(Rusts.ACID, "1345"),
-        Map.entry(Rusts.FAULT, "1245"), Map.entry(Chases.TAG, "25"), Map.entry(Chases.FATE, "135"), Map.entry(Rushes.METEOR, "345"), Map.entry(Rushes.FORCE, "15"), Map.entry(Rushes.FORGE, "25"));
+        Map.entry(Rusts.FAULT, "1245"), Map.entry(Chases.TAG, "25"), Map.entry(Chases.FATE, "135"), Map.entry(Rushes.METEOR, "345"), Map.entry(Rushes.FORCE, "15"), Map.entry(Rushes.FORGE, "25"),
+        Map.entry(Hushes.BEAT, "145"), Map.entry(Hushes.NOISE, "15"), Map.entry(Hushes.HUSH, "15"), Map.entry(Hushes.QUIET, "15"), Map.entry(Truths.TRUTH, "15"), Map.entry(Truths.VEIL, "1245"),
+        Map.entry(Truths.JUDGE, "145"), Map.entry(Truths.EVEN, "145"), Map.entry(Points.MIND, "15"), Map.entry(Points.POINT, "1345"), Map.entry(Points.STROLL, "15"), Map.entry(Points.WIND, "15"),
+        Map.entry(Havens.LINE, "125"), Map.entry(Havens.HOLY, "145"), Map.entry(Havens.LEGION, "15"), Map.entry(Havens.BASTION, "35"), Map.entry(Havens.HAVEN, "35"), Map.entry(Havens.MOUNTAIN, "15"),
+        Map.entry(Springs.WELL, "5"), Map.entry(Springs.GRACE, "25"), Map.entry(Springs.PAD, "15"), Map.entry(Springs.FLOAT, "15"), Map.entry(Springs.PEACE, "15"), Map.entry(Springs.FEAST, "15"));
 
     private static LivingEntity foe(double side, double ahead) { var f = mob(EntityTypes.HUSK, side, ahead); f.getAttribute(Attributes.MAX_HEALTH).setBaseValue(90); f.setHealth(90); return f; }
     private static void pass(int ticks) { for (int i = 0; i < ticks; i++) { later(1); Laws.tick(); } }
@@ -37,7 +41,7 @@ public final class LastLawTest {
         var at = level.getRespawnData().pos();
         var p = Mock.join(level, "last_laws", at.getX() + .5, level.getMaxY() - 40, at.getZ() + .5);
         try {
-            var wrong = alone(p, () -> { every(); each(); });
+            var wrong = alone(p, () -> { every(); each(); more(); rest(); });
             return "last laws " + (wrong.isEmpty() ? "OK: " + HARM.size() + " abilities" : "FAILED " + wrong);
         } catch (Throwable t) { return "last laws FAILED stopped: " + t + " at " + List.of(t.getStackTrace()).stream().limit(5).toList(); }
         finally { Mock.leave(p); }
@@ -57,6 +61,7 @@ public final class LastLawTest {
                     var bag = p.getInventory(); bag.clearContent(); bag.setItem(9, new ItemStack(Items.RAW_IRON, 5));
                     var pick = new ItemStack(Items.IRON_PICKAXE); pick.setDamageValue(100); bag.setItem(0, pick); bag.setSelectedSlot(0);
                     if (id.equals(Chases.TAG) && skill == 2) { if (!cast(id, 1)) return false; p.teleportTo(home.x, home.y, home.z + .5); }
+                    if (id.equals(Springs.FEAST) && skill == 3) { l.setBlock(feet.offset(2, -1, 2), Blocks.FARMLAND.defaultBlockState(), 2); l.setBlock(feet.offset(2, 0, 2), ((net.minecraft.world.level.block.CropBlock) Blocks.WHEAT).getStateForAge(7), 2); }
                     boolean dig = id.equals(Rusts.TIDE) && skill == 4; if (dig) p.setXRot(90);
                     boolean went = cast(id, skill); p.setXRot(0);
                     if (!went) return false;
@@ -67,7 +72,8 @@ public final class LastLawTest {
                     if (should && !hurt) return false;
                     pass(12000);
                     return Rule.ALL.isEmpty() && a.getAttributeValue(Attributes.SCALE) == a.getAttributeBaseValue(Attributes.SCALE) && p.getAttributeValue(Attributes.SCALE) == p.getAttributeBaseValue(Attributes.SCALE)
-                        && Rule.lent(p, Attributes.ARMOR, "naked") == 0 && Rule.lent(p, Attributes.FRICTION_MODIFIER, "brakes") == 0;
+                        && Rule.lent(p, Attributes.ARMOR, "naked") == 0 && Rule.lent(p, Attributes.FRICTION_MODIFIER, "brakes") == 0
+                        && a.getAttributeValue(Attributes.GRAVITY) == a.getAttributeBaseValue(Attributes.GRAVITY) && p.getAttributeValue(Attributes.GRAVITY) == p.getAttributeBaseValue(Attributes.GRAVITY) && p.getAttributeValue(Attributes.BOUNCINESS) == p.getAttributeBaseValue(Attributes.BOUNCINESS);
                 });
             }
         }
@@ -118,5 +124,96 @@ public final class LastLawTest {
             be(Rushes.FORGE, 1000); var bag = p.getInventory(); bag.clearContent(); var pick = new ItemStack(Items.IRON_PICKAXE); pick.setDamageValue(100); bag.setSelectedSlot(0); bag.setItem(0, pick); bag.setItem(9, new ItemStack(Items.RAW_IRON, 30));
             boolean ok = cast(Rushes.FORGE, 3) && bag.getItem(0).getDamageValue() < 70 && cast(Rushes.FORGE, 4); int iron = bag.countItem(Items.IRON_INGOT), raw = bag.countItem(Items.RAW_IRON); bag.clearContent(); return ok && iron == 24 && raw == 6; });
         check("fire heals a living forge", () -> { be(Rushes.FORGE, 1000); cast(Rushes.FORGE, 5); p.setHealth(5); later(12); p.damageCooldownTime = 0; p.hurtServer(l, l.damageSources().onFire(), 4); return p.getHealth() >= 6.9; });
+    }
+
+    // ---- the second twelve ----
+
+    private static float magic(LivingEntity by, LivingEntity at, float n) { float was = at.getHealth(); at.damageCooldownTime = 0; at.hurtServer(l, l.damageSources().indirectMagic(by, by), n); return was - at.getHealth(); }
+    private static void more() {
+        check("a hiccup swallows one blow", () -> { be(Hushes.BEAT, 1000); var a = foe(0, 3); cast(Hushes.BEAT, 1); return hit(a, p, 6) == 0 && hit(a, p, 6) > 0; });
+        check("a drum solo grows and being hit costs beats", () -> {
+            be(Hushes.BEAT, 1000); var a = foe(0, 3); float was = hit(p, a, 5); cast(Hushes.BEAT, 2); for (int i = 0; i < 5; i++) { later(8); hit(p, a, 1); }
+            boolean full = about(hit(p, a, 5), was * 1.4); hit(a, p, 1); return full && Rule.of(p, Hushes.Drums.class).beats == 3; });
+        check("every third blow misses", () -> { be(Hushes.BEAT, 1000); var a = foe(0, 3); cast(Hushes.BEAT, 3); return hit(a, p, 2) > 0 && hit(a, p, 2) > 0 && hit(a, p, 2) == 0 && hit(a, p, 2) > 0; });
+        check("in airplane mode nobody has skills or magic", () -> { be(Hushes.NOISE, 1000); var a = foe(0, 3); boolean before = Uniques.muted(p) == null; cast(Hushes.NOISE, 2); boolean off = Uniques.muted(p) != null && magic(a, p, 6) == 0 && hit(a, p, 6) > 0; pass(500); return before && off && Uniques.muted(p) == null; });
+        check("wrong numbers set monsters on each other", () -> { be(Hushes.NOISE, 1000); var a = mob(EntityTypes.HUSK, 0, 3); var b = mob(EntityTypes.HUSK, 1, 4); boolean each = false; cast(Hushes.NOISE, 3); for (int i = 0; i < 12 && !each; i++) { pass(41 / 3); each = a.getTarget() == b || b.getTarget() == a; } return each; });
+        check("weapons slip, fists don't", () -> {
+            be(Hushes.NOISE, 1000); var a = foe(0, 3); float was = hit(a, p, 6); p.setHealth(p.getMaxHealth()); cast(Hushes.NOISE, 4); a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY); float fist = hit(a, p, 6);
+            a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD)); return fist > was * 1.2 && hit(a, p, 6) < was * .6; });
+        check("nothing heals in total interference", () -> { be(Hushes.NOISE, 1000); foe(0, 3); cast(Hushes.NOISE, 5); p.setHealth(5); p.heal(5); return p.getHealth() == 5 && Uniques.muted(p) != null; });
+        check("the voiceless have no magic, you do", () -> { be(Hushes.HUSH, 1000); var a = foe(0, 3); cast(Hushes.HUSH, 5); return magic(a, p, 6) == 0 && magic(p, a, 6) > 0 && Uniques.muted(p) == null; });
+        check("an indoor voice strikes the unaware hard, once", () -> { be(Hushes.HUSH, 1000); var a = foe(0, 3); ((net.minecraft.world.entity.Mob) a).setTarget(null); float was = hit(p, a, 4); ((net.minecraft.world.entity.Mob) a).setTarget(null); cast(Hushes.HUSH, 4); boolean hard = hit(p, a, 4) > was * 2.2; return hard && about(hit(p, a, 4), was); });
+        check("a pin drops louder when nobody is near", () -> { be(Hushes.QUIET, 1000); var a = foe(0, 3); cast(Hushes.QUIET, 1); float alone = 90 - a.getHealth(); a.setHealth(90); foe(1, 4); cast(Hushes.QUIET, 1); return about(alone, 2 * (90 - a.getHealth())); });
+        check("the loudest is punished, you too", () -> { be(Hushes.QUIET, 1000); var a = foe(0, 3); cast(Hushes.QUIET, 3); hit(p, a, 10); pass(61); return about(p.getMaxHealth() - p.getHealth(), 7); });
+        check("nothing hurts in a moment of silence", () -> { be(Hushes.QUIET, 1000); var a = foe(0, 3); cast(Hushes.QUIET, 4); return hit(p, a, 9) == 0 && hit(a, p, 9) == 0 && magic(p, a, 9) == 0; });
+        check("a blow breaks the deafening silence", () -> { be(Hushes.QUIET, 1000); var a = foe(0, 3); cast(Hushes.QUIET, 5); pass(21); float one = 90 - a.getHealth(); pass(60); a.setHealth(90); hit(p, a, 1); a.setHealth(90); pass(20); return one > 0 && about(90 - a.getHealth(), one); });
+        check("show yourself finds the invisible and a mimic", () -> {
+            be(Truths.TRUTH, 1000); var a = foe(0, 6); a.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 600)); var q = feet.offset(3, 0, 3); boolean made = eternia.mimic.MimicTest.hide(l, q);
+            cast(Truths.TRUTH, 1); boolean gone = l.getBlockState(q).isAir(); l.getEntitiesOfClass(eternia.mimic.Mimic.class, p.getBoundingBox().inflate(16)).forEach(m -> { m.setRemoved(net.minecraft.world.entity.Entity.RemovalReason.DISCARDED); }); return made && gone && !a.hasEffect(MobEffects.INVISIBILITY) && a.hasEffect(MobEffects.GLOWING); });
+        check("ores shine through rock, and go dark again", () -> {
+            be(Truths.TRUTH, 1000); var q = feet.offset(2, -3, 2); l.setBlock(q, Blocks.DIAMOND_ORE.defaultBlockState(), 2); cast(Truths.TRUTH, 2); var lit = Rule.of(p, Truths.Lit.class); boolean on = lit != null && lit.lights.size() == 1 && lit.lights.getFirst().isAlive() && lit.lights.getFirst().isCurrentlyGlowing(); var light = on ? lit.lights.getFirst() : null;
+            pass(1500); l.setBlock(q, Blocks.AIR.defaultBlockState(), 2); return on && light.isRemoved(); });
+        check("trap radar finds a dispenser and a spawner", () -> { be(Truths.TRUTH, 1000); var a = feet.offset(2, -3, 2); var b = feet.offset(-2, -3, 2); l.setBlock(a, Blocks.DISPENSER.defaultBlockState(), 2); l.setBlock(b, Blocks.SPAWNER.defaultBlockState(), 2); cast(Truths.TRUTH, 4); var lit = Rule.of(p, Truths.Lit.class); boolean two = lit != null && lit.lights.size() == 2; Rule.forgetAll(); for (var q : List.of(a, b)) l.setBlock(q, Blocks.AIR.defaultBlockState(), 2); return two; });
+        check("truth hurts more for each good effect", () -> { be(Truths.VEIL, 1000); var a = foe(0, 3); cast(Truths.VEIL, 2); float plain = 90 - a.getHealth(); a.setHealth(90); a.addEffect(new MobEffectInstance(MobEffects.SPEED, 600)); a.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 600)); cast(Truths.VEIL, 2); return about((90 - a.getHealth()) / plain, 19 / 11.); });
+        check("nobody dodges with nothing up their sleeve", () -> { be(Truths.VEIL, 1000); cast(Truths.VEIL, 3); return p.getAttributeValue(eternia.power.Stats.DODGE) <= 0 && !p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 100)); });
+        check("a dare leaves those who strike alone", () -> { be(Truths.VEIL, 1000); var a = foe(0, 3); cast(Truths.VEIL, 4); for (int i = 0; i < 5; i++) { pass(12); hit(a, p, .5f); } boolean spared = a.getHealth() == 90; pass(61); return spared && a.getHealth() < 90; });
+        check("no barrier stands without lies", () -> { be(Truths.VEIL, 1000); var a = foe(0, 3); a.getAttribute(Attributes.ARMOR).setBaseValue(20); p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 2)); cast(Truths.VEIL, 5); return p.getAbsorptionAmount() == 0 && about(a.getAttributeValue(Attributes.ARMOR), 10); });
+        check("what they do to you they get too", () -> { be(Truths.JUDGE, 1000); var a = foe(0, 3); cast(Truths.JUDGE, 2); float n = hit(a, p, 7); pass(2); return n > 0 && a.getHealth() < 90 - n * .5; });
+        check("the more foes, the stronger", () -> { be(Truths.JUDGE, 1000); var a = foe(0, 3); foe(1, 4); foe(-1, 4); float was = hit(p, a, 10); cast(Truths.JUDGE, 3); return about(hit(p, a, 10), was * 1.24); });
+        check("a trade swaps effects", () -> { be(Truths.JUDGE, 1000); var a = foe(0, 3); a.addEffect(new MobEffectInstance(MobEffects.SPEED, 600)); p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 600)); return cast(Truths.JUDGE, 4) && p.hasEffect(MobEffects.SPEED) && !a.hasEffect(MobEffects.SPEED) && a.hasEffect(MobEffects.WEAKNESS) && !p.hasEffect(MobEffects.WEAKNESS); });
+        check("a reality check makes a brute plain, for a while", () -> { be(Truths.EVEN, 1000); var a = foe(0, 3); a.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(20); a.getAttribute(Attributes.ARMOR).setBaseValue(20); cast(Truths.EVEN, 1); boolean plain = about(a.getAttributeValue(Attributes.ATTACK_DAMAGE), 3) && about(a.getAttributeValue(Attributes.ARMOR), 2); pass(600); return plain && about(a.getAttributeValue(Attributes.ATTACK_DAMAGE), 20); });
+        check("every blow does exactly six", () -> { be(Truths.EVEN, 1000); var a = foe(0, 3); cast(Truths.EVEN, 2); return about(hit(p, a, 60), 6) && about(hit(a, p, 1), 6); });
+        check("whoever strikes pays half", () -> { be(Truths.EVEN, 1000); var a = foe(0, 3); cast(Truths.EVEN, 3); float n = hit(p, a, 10); pass(2); return about(p.getMaxHealth() - p.getHealth(), n); });
+        check("the healthiest pays", () -> { be(Truths.EVEN, 1000); var a = foe(0, 3); p.setHealth(p.getMaxHealth() / 2); cast(Truths.EVEN, 5); pass(21); return a.getHealth() < 90 && about(p.getHealth(), p.getMaxHealth() / 2); });
+        check("a deep breath doubles one blow", () -> { be(Points.MIND, 1000); var a = foe(0, 3); float was = hit(p, a, 5); cast(Points.MIND, 3); later(105); return about(hit(p, a, 5), was * 2) && about(hit(p, a, 5), was); });
+        check("eyes on the prize", () -> { be(Points.MIND, 1000); var a = foe(0, 3); var b = foe(3, 1); float was = hit(p, a, 10); cast(Points.MIND, 1); return about(hit(p, a, 10), was * 1.3) && about(hit(p, b, 10), was * .75); });
+        check("in the zone heats the forge", () -> { be(Points.MIND, 1000); eternia.progress.Crafts.forged(p); int before = eternia.progress.Crafts.smith(p); boolean ok = cast(Points.MIND, 4) && eternia.progress.Crafts.smith(p) == before + 5; eternia.progress.Crafts.forged(p); return ok; });
+        check("tunnel vision spares everyone but the first", () -> { be(Points.POINT, 1000); var a = foe(0, 3); var b = foe(1, 4); cast(Points.POINT, 2); return hit(p, a, 5) > 0 && hit(p, b, 5) == 0 && hit(p, a, 5) > 0; });
+        check("point blank hurts most up close", () -> { be(Points.POINT, 1000); var a = foe(0, 2); cast(Points.POINT, 4); float near = 90 - a.getHealth(); a.discard(); var b = foe(0, 13); cast(Points.POINT, 4); return near > (90 - b.getHealth()) * 2; });
+        check("blows spoil the single point", () -> { be(Points.POINT, 1000); var a = foe(0, 5); cast(Points.POINT, 5); pass(62); float full = 90 - a.getHealth(); a.setHealth(90); cast(Points.POINT, 5); hit(a, p, 1); hit(a, p, 1); pass(62); return full > 30 && about((90 - a.getHealth()) / full, .6); });
+        check("don't blink puts you behind them", () -> { be(Points.STROLL, 1000); var a = foe(0, 5); a.setYRot(180); a.setYHeadRot(180); return cast(Points.STROLL, 1) && p.getZ() > a.getZ() + 1; });
+        check("a statue hardly feels it", () -> { be(Points.STROLL, 1000); var a = foe(0, 3); float was = hit(a, p, 10); p.setHealth(p.getMaxHealth()); cast(Points.STROLL, 2); return !Points.still(p) || about(hit(a, p, 10), was * .3); });
+        check("foes stand while you walk", () -> { be(Points.STROLL, 1000); var a = foe(0, 3); cast(Points.STROLL, 5); pass(11); boolean held = a.hasEffect(eternia.power.Status.PARALYSIS); a.removeEffect(eternia.power.Status.PARALYSIS); p.setSprinting(true); pass(21); boolean free = !a.hasEffect(eternia.power.Status.PARALYSIS); p.setSprinting(false); return held && free; });
+        check("nothing slows whoever is in no hurry", () -> { be(Points.STROLL, 1000); cast(Points.STROLL, 4); return !p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100)) && p.addEffect(new MobEffectInstance(MobEffects.SPEED, 100)); });
+        check("fresh air cures and rests", () -> { be(Points.WIND, 1000); p.addEffect(new MobEffectInstance(MobEffects.POISON, 600)); eternia.world.Exposure.set(p, 2); cast(Points.WIND, 2); boolean ok = !p.hasEffect(MobEffects.POISON) && eternia.world.Exposure.level(p) == 1; eternia.world.Exposure.set(p, 0); return ok; });
+        check("a blow spread thin", () -> { be(Points.WIND, 1000); var a = foe(0, 3); float was = hit(a, p, 10); p.setHealth(p.getMaxHealth()); cast(Points.WIND, 4); float now = hit(a, p, 10); pass(2); return about(now, was * .6) && a.getHealth() < 90; });
+        check("no bad effects in a wind of relief", () -> { be(Points.WIND, 1000); cast(Points.WIND, 5); return !p.addEffect(new MobEffectInstance(MobEffects.POISON, 100)) && p.addEffect(new MobEffectInstance(MobEffects.SPEED, 100)); });
+    }
+
+    // ---- the last twelve ----
+
+    private static void rest() {
+        check("a welcome mat catches whoever steps on it", () -> { be(Havens.LINE, 1000); cast(Havens.LINE, 2); var m = Rule.ALL.getLast(); pass(20); boolean waits = !Rule.ALL.isEmpty(); var a = foe(0, 3); a.teleportTo(m.at.x, m.at.y, m.at.z); pass(2); return waits && a.getHealth() < 90 && a.hasEffect(eternia.power.Status.PARALYSIS); });
+        check("a password stops one big blow", () -> { be(Havens.LINE, 1000); var a = foe(0, 3); cast(Havens.LINE, 3); return hit(a, p, 9) == 0 && hit(a, p, 9) > 0 && !p.addEffect(new MobEffectInstance(MobEffects.POISON, 100)) && p.addEffect(new MobEffectInstance(MobEffects.POISON, 100)); });
+        check("foes can't stay past the line", () -> { be(Havens.LINE, 1000); var a = foe(0, 3); var x = arrow(a, 0, 5.5); x.setOwner(a); a.teleportTo(home.x, home.y, home.z + 9); cast(Havens.LINE, 4); pass(1); boolean shot = x.getDeltaMovement().z > -.2; x.discard(); a.teleportTo(home.x, home.y, home.z + 4); pass(1); return shot && a.getDeltaMovement().z > .3; });
+        check("whoever was hit can't be hit again at once", () -> { be(Havens.HOLY, 1000); var a = foe(0, 3); cast(Havens.HOLY, 2); boolean one = hit(p, a, 5) > 0 && hit(p, a, 5) == 0; later(31); return one && hit(p, a, 5) > 0; });
+        check("nobody hits whoever is down", () -> { be(Havens.HOLY, 1000); var a = foe(0, 3); cast(Havens.HOLY, 3); a.setHealth(20); return hit(p, a, 5) == 0; });
+        check("nobody dies on hallowed ground", () -> { be(Havens.HOLY, 1000); var a = foe(0, 3); cast(Havens.HOLY, 5); hit(p, a, 500); boolean foe = a.isAlive() && a.getHealth() == 1; hit(a, p, 500); boolean me = p.isAlive() && p.getHealth() == 1; p.setHealth(p.getMaxHealth()); return foe && me; });
+        check("a raised banner makes blows harder", () -> { be(Havens.LEGION, 1000); var a = foe(0, 3); float was = hit(p, a, 10); cast(Havens.LEGION, 3); return about(hit(p, a, 10), was * 1.2); });
+        check("the legion strikes back", () -> { be(Havens.LEGION, 1000); var a = foe(0, 3); cast(Havens.LEGION, 5); a.setHealth(90); a.teleportTo(home.x, home.y, home.z + 3); hit(a, p, 3); pass(2); return a.getHealth() < 90; });
+        check("brick by brick up to six", () -> { be(Havens.BASTION, 1000); var a = foe(0, 3); float was = hit(a, p, 5); cast(Havens.BASTION, 1); for (int i = 0; i < 9; i++) { p.setHealth(p.getMaxHealth()); later(6); hit(a, p, 1); } p.setHealth(p.getMaxHealth()); return about(hit(a, p, 5), was * .4); });
+        check("nothing hurts across the drawbridge", () -> { be(Havens.BASTION, 1000); var a = foe(0, 3); var b = foe(0, 13); cast(Havens.BASTION, 4); return hit(p, a, 5) > 0 && hit(p, b, 5) == 0 && hit(b, p, 5) == 0; });
+        check("the wall takes it all until it falls", () -> { be(Havens.BASTION, 1000); var a = foe(0, 3); cast(Havens.BASTION, 5); var w = Rule.of(p, Havens.Wall.class); boolean stands = hit(p, a, 20) == 0 && w.left < 120; w.left = 1; hit(a, p, 9); pass(1); return stands && a.getHealth() < 80 && Rule.of(p, Havens.Wall.class) == null; });
+        check("under a roof the weather doesn't tire you", () -> { be(Havens.HAVEN, 1000); eternia.world.Exposure.set(p, 3); boolean before = Uniques.weatherproof(p); cast(Havens.HAVEN, 2); boolean ok = !before && Uniques.weatherproof(p) && eternia.world.Exposure.level(p) == 2; eternia.world.Exposure.set(p, 0); return ok; });
+        check("a second press comes home, once", () -> { be(Havens.HAVEN, 1000); cast(Havens.HAVEN, 4); later(30); p.teleportTo(home.x + 9, home.y, home.z); String id = Havens.HAVEN + "_4"; boolean went = Uniques.again(p, id); return went && p.position().distanceTo(home) < .5 && !Uniques.again(p, id); });
+        check("friends of a haven can't be hurt, its keeper a little", () -> { be(Havens.HAVEN, 1000); var a = foe(0, 3); float was = hit(a, p, 10); p.setHealth(p.getMaxHealth()); cast(Havens.HAVEN, 5); return about(hit(a, p, 10), was * .6); });
+        check("nobody shoots in a cave", () -> { be(Havens.MOUNTAIN, 1000); var a = foe(0, 6); var x = arrow(a, 0, 5); cast(Havens.MOUNTAIN, 2); boolean ok = x.getDeltaMovement().horizontalDistance() < .2 || x.isRemoved(); x.discard(); return ok && a.getAttributeValue(Attributes.GRAVITY) > a.getAttributeBaseValue(Attributes.GRAVITY) * 2; });
+        check("thick walls soften what comes from far", () -> { be(Havens.MOUNTAIN, 1000); var a = foe(0, 3); var b = foe(0, 9); float was = hit(b, p, 10); p.setHealth(p.getMaxHealth()); cast(Havens.MOUNTAIN, 3); float far = hit(b, p, 10); p.setHealth(p.getMaxHealth()); return about(far, was * .4) && hit(a, p, 10) > was * .9; });
+        check("second wind gives half back", () -> { be(Springs.WELL, 1000); var a = foe(0, 3); cast(Springs.WELL, 2); hit(a, p, 8); float low = p.getHealth(), lost = p.getMaxHealth() - low; pass(401); return about(p.getHealth() - low, lost / 2); });
+        check("a save point gives health back", () -> { be(Springs.GRACE, 1000); cast(Springs.GRACE, 1); p.setHealth(4); pass(162); return p.getHealth() == p.getMaxHealth(); });
+        check("a big blow is done over, a small one isn't", () -> { be(Springs.GRACE, 1000); var a = foe(0, 3); cast(Springs.GRACE, 3); hit(p, a, 5); pass(32); boolean small = a.getHealth() < 90; a.setHealth(90); hit(p, a, 60); boolean low = a.getHealth() < 65; pass(32); return small && low && a.getHealth() > 88; });
+        check("a mulligan costs a quarter", () -> { be(Springs.GRACE, 1000); cast(Springs.GRACE, 4); return about(p.getHealth(), p.getMaxHealth() * .75); });
+        check("an airbag opens once", () -> { be(Springs.PAD, 1000); var a = foe(0, 3); float was = hit(a, p, 10); p.setHealth(p.getMaxHealth()); cast(Springs.PAD, 2); boolean soft = about(hit(a, p, 10), was * .15); p.setHealth(p.getMaxHealth()); return soft && about(hit(a, p, 10), was); });
+        check("falling doesn't hurt on a trampoline", () -> { be(Springs.PAD, 1000); cast(Springs.PAD, 3); p.damageCooldownTime = 0; p.hurtServer(l, l.damageSources().fall(), 9); return p.getHealth() == p.getMaxHealth() && p.getAttributeValue(Attributes.BOUNCINESS) > .5; });
+        check("half of a blow bounces back", () -> { be(Springs.PAD, 1000); var a = foe(0, 3); float was = hit(a, p, 10); p.setHealth(p.getMaxHealth()); cast(Springs.PAD, 5); a.teleportTo(home.x, home.y, home.z + 3); a.setHealth(90); boolean half = about(hit(a, p, 10), was / 2); pass(2); return half && a.getHealth() < 90; });
+        check("everything comes down after weightless world", () -> { be(Springs.FLOAT, 1000); var a = foe(0, 3); cast(Springs.FLOAT, 5); pass(1); boolean light = a.getAttributeValue(Attributes.GRAVITY) < a.getAttributeBaseValue(Attributes.GRAVITY) * .1 && a.getHealth() == 90; pass(181); return light && a.getHealth() < 75; });
+        check("whoever yawns wakes when hit", () -> { be(Springs.PEACE, 1000); var a = foe(0, 3); cast(Springs.PEACE, 3); boolean asleep = a.hasEffect(eternia.power.Status.PARALYSIS); hit(p, a, 1); return asleep && !a.hasEffect(eternia.power.Status.PARALYSIS); });
+        check("counting to ten heals, a blow breaks it", () -> { be(Springs.PEACE, 1000); var a = foe(0, 6); p.setHealth(5); cast(Springs.PEACE, 4); pass(61); boolean up = p.getHealth() > 7; hit(p, a, 1); pass(2); float now = p.getHealth(); pass(60); return up && p.getHealth() == now; });
+        check("monsters keep the peace until your side breaks it", () -> { be(Springs.PEACE, 1000); var a = (net.minecraft.world.entity.Mob) foe(0, 3); cast(Springs.PEACE, 5); a.setTarget(p); boolean calm = a.getTarget() == null && hit(a, p, 5) == 0; hit(p, a, 1); return calm && hit(a, p, 5) > 0; });
+        check("harvest home brings crops in and sows again", () -> {
+            be(Springs.FEAST, 1000); p.getInventory().clearContent(); var q = feet.offset(2, 0, 2); l.setBlock(q.below(), Blocks.FARMLAND.defaultBlockState(), 2); l.setBlock(q, ((net.minecraft.world.level.block.CropBlock) Blocks.WHEAT).getStateForAge(7), 2);
+            boolean ok = cast(Springs.FEAST, 3) && p.getInventory().countItem(Items.WHEAT) >= 1 && l.getBlockState(q).is(Blocks.WHEAT) && !((net.minecraft.world.level.block.CropBlock) Blocks.WHEAT).isMaxAge(l.getBlockState(q)) && refused(Springs.FEAST, 3);
+            l.setBlock(q, Blocks.AIR.defaultBlockState(), 2); floor(); p.getInventory().clearContent(); return ok; });
+        check("leftovers feed you", () -> { be(Springs.FEAST, 1000); var a = foe(0, 3); cast(Springs.FEAST, 4); p.setHealth(5); a.setHealth(1); hit(p, a, 9); return p.getHealth() >= 7.9; });
     }
 }

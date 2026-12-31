@@ -379,6 +379,15 @@ public final class Volcanoes {
         e.setPos(at); l.addFreshEntity(e);
         return e;
     }
+    /** A block that shines through rock. Never saved; whoever asks for it takes it away again. */
+    public static Display glint(ServerLevel l, BlockPos at, BlockState s, int rgb) {
+        var e = DEBRIS.get().create(l, EntitySpawnReason.EVENT);
+        if (e == null) return null;
+        e.setBlockState(s); e.setViewRange(2); e.setBrightnessOverride(net.minecraft.util.Brightness.FULL_BRIGHT); e.setGlowColorOverride(rgb); e.setGlowingTag(true);
+        e.setTransformation(new Transformation(new Vector3f(.01f), new Quaternionf(), new Vector3f(.98f), new Quaternionf()));
+        e.setPos(at.getX(), at.getY(), at.getZ()); l.addFreshEntity(e);
+        return e;
+    }
     private static Quaternionf turn() { return new Quaternionf().rotationXYZ(RNG.nextFloat() * 6, RNG.nextFloat() * 6, RNG.nextFloat() * 6); }
     /** A cube of this size, turned about its own middle. */
     private static Transformation shape(Vector3f at, float scale, Quaternionf q) {
