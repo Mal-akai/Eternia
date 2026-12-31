@@ -96,6 +96,7 @@ grep -q "Eternia smoke: drew eternia:textures/entity/rig_test" smoke-client.log 
 grep -q "Eternia smoke: undead players OK" smoke-client.log || fail "undead players: $(grep -o "undead players FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: appearance OK" smoke-client.log || fail "the Appearance menu did not save a choice" smoke-client.log
 grep -q "Eternia smoke: ascension tab OK" smoke-client.log || fail "the Soul page's Ascension tab ignores clicks" smoke-client.log
+grep -q "Eternia smoke: skill glyphs OK" smoke-client.log || fail "new skill glyph IDs or atlas missing" smoke-client.log
 grep -q "Eternia smoke: skill tabs OK" smoke-client.log || fail "the Ability, Tao and Physical tabs ignore clicks" smoke-client.log
 grep -q "Eternia smoke: soul tree cards OK" smoke-client.log || fail "soul tree: $(grep -o "soul tree cards FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep "Eternia smoke: bestiary" smoke-client.log | grep -q ", 0 missing" || fail "bestiary: $(grep -o "Eternia smoke: bestiary.*" smoke-client.log | head -1)" smoke-client.log
