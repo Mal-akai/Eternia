@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:basalt",
+    "minecraft:cobblestone"
+  ],
+  "result": {
+    "id": "eternia:basalt_ashlar",
+    "count": 2
+  }
+}

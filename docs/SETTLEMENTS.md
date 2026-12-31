@@ -5,9 +5,9 @@ A player plants a **City Banner**, settlers come, gather and build. The player d
 Package `eternia.settle`. Numbers: `Rules` and `eternia/registry/settlements.json`. Words: `folk_settle.json`. Art, models and recipes: `python3 tools/generate_settlements.py`.
 
 ## Founding
-- Overworld, open and flat ground, 160 blocks from the cities and 220 from the next settlement. One settlement for each player; friends can be added with `/settlement friend`.
+- Overworld, open and flat ground, 160 blocks from the cities and 220 from the next settlement. One settlement for each player; friends can be added with `/settlement friend`. The same command removes one, also while they are away.
 - It begins with 4 people, 220 wood, 120 stone, 60 food, 10 metal and a plan for a City Store and two tents. That camp stands after about 5 minutes.
-- The banner and the store can't be broken. Giving up is a button on the page.
+- The banner and the store can't be broken. Giving up is a button on the page. If a bomb or a spell takes them away anyway, they come back within a second (`Life.keep`).
 
 ## Stages
 | Stage | People | Reach | Needs |
@@ -22,9 +22,10 @@ Package `eternia.settle`. Numbers: `Rules` and `eternia/registry/settlements.jso
 - **Building:** one block at a time from the store, 10 ticks a stroke for each builder. Natural ground, trees and plants are cleared; nothing a player built is ever replaced. A finished building gets a path to the banner.
 - **Trade Post:** lots of 64 (16 for metal) for 30, 20, 60 and 60 copper; selling pays 5, 5, 10 and 20. Orders arrive at once.
 - **Mood** 0 to 100 from food, beds, houses instead of tents, inn, well, garden, hall, towers, and damage. From 45 new people come when a bed is free. Under 25 they leave, one by one.
-- **Damage:** builders look at every loaded building and mend it with materials from the store. What the founder or a friend takes off stays off.
+- **Damage:** builders look at every loaded building and mend it with materials from the store. What the founder or a friend takes off stays off. Someone who isn't a friend can break a block of a standing building but gets nothing for it (`Crew.mends`).
 - **Ruin:** when the last one leaves. Buildings stay. Anyone can claim it for 1 gold, and four people come back.
 - **Time** counts only while the founder or a friend plays, at half speed while nobody is near.
+- **What a block costs:** 1 in the first building of a plan. The wand, copied plans and mending pay what it is really worth (`Stuff.cost`: logs 4, hay 18, wool 3, a bell 24, an anvil 31), or goods would multiply. A block added to `Stuff` that can be taken apart again needs its price there.
 
 ## Dangers
 From **Village** on. Always announced **3 minutes** before, only while the founder or a friend is within 128 blocks, the first after 20 minutes and then every 35 to 65. People without a post go home. `Perils` holds the rules, `Guards` what the towers do.

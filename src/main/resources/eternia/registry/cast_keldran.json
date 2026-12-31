@@ -1,0 +1,367 @@
+{
+ "_doc": "The named people of Keldran, from docs/lore/KELDRAN.md. Same rules as cast.json: ids never change, saves and friendships use the slots. Tavren Underhill lives in Veyr and is not here twice.",
+ "city": "keldran",
+ "government": "artisan_assembly",
+ "people": {
+  "nera_coalwick": {
+   "slot": "keldran_nera",
+   "name": "Nera Coalwick",
+   "title": "First Hand of Keldran",
+   "role": "official",
+   "temper": "proud",
+   "kin": "Derrik",
+   "size": 0.98,
+   "look": "4 tied 6 0 - forgecoat 7",
+   "holds": "minecraft:writable_book",
+   "hello": ["Show me your hands. Good. They've done something.", "Come in. Mind the fire, it was here first."],
+   "about": ["I grew up in a charcoal seller's house. Everything I owned was black. It saved on washing.", "I can feel how warm a thing is, a hair better than you. It's handy for bread. It didn't get me this chair."],
+   "tip": ["The **twelve benches** are all the same height. Somebody measured. I was that somebody.", "Got a complaint? **Petitions, right side of the fire.** {+Everybody gets heard}, even the ones who whistle."],
+   "chat": ["Show me who pays if it fails.", "We sell shovels to half the world. {-You can't eat a shovel.} I've had to say that in a speech.", "A tool is finished when someone can use it, not when its maker stops admiring it.", "Six benches for the crafts, six for the streets. When they all agree, I check the stew."],
+   "work": ["Who pays if it fails?", "Slower. It's a roof, not a race."],
+   "ask": [
+    ["Are you the queen of Keldran?", "{-No.} I'm the **First Hand**. Three years, and they can take the chair back any time. It's a plain chair, so nobody's tempted."],
+    ["What is the Deep Contract?", "A rich company wants our deepest seam, **alone**, for years. They'd pay with grain. We need grain. {-We also need to still own the hill afterwards.}"],
+    ["What does 'No hand works alone' mean?", "It means somebody else tied your rope. Say thank you."]
+   ]
+  },
+  "torven": {
+   "slot": "keldran_torven",
+   "name": "Torven Pike",
+   "title": "Mining Delegate",
+   "role": "official",
+   "temper": "brave",
+   "kin": "Vena",
+   "size": 1.03,
+   "look": "3 shaggy 6 3 full forgecoat 10",
+   "holds": "minecraft:iron_pickaxe",
+   "hello": ["You're letting the warm out.", "You're not from the company, are you? No. Your boots are honest."],
+   "about": ["My father dug here, and his mother. I've got six workshops waiting on my ore and a pump that coughs."],
+   "tip": ["**Nobody goes past the bars** without a lamp and a number. Not you, not me, not Nera."],
+   "chat": ["A shutdown without wages is also a kind of danger.", "People think I like the company. I like **pumps**. The company has pumps.", "This cap's been mended nine times. It's more mend than cap. It still keeps the rain off."],
+   "work": ["Number? Lamp? Right, go.", "That pump. Hear that? It's not supposed to do that."],
+   "ask": [
+    ["Why do you want the Deep Contract?", "Because the low gallery floods every spring and I've got nothing left to pay for it. Let them pay. **Our inspectors, our water, our rules.** I'm not selling the hill. I'm renting out the wet bit."],
+    ["Is the mine dangerous?", "It's a mine. That's why there's a **bell**."]
+   ]
+  },
+  "maela": {
+   "slot": "keldran_maela",
+   "name": "Maela Voss",
+   "title": "Delegate of the Hearth Terraces",
+   "role": "official",
+   "temper": "grumpy",
+   "kin": "Kerris",
+   "size": 1.0,
+   "look": "5 bob 3 1 - coat 1",
+   "holds": "minecraft:book",
+   "hello": ["Name, street, trouble. In that order.", "If this is about the washing lines, get in line."],
+   "about": ["My father was under a beam for two hours. He got better. The bills didn't.", "I keep the housing book. I know which roofs leak. {-All of them}, a bit."],
+   "tip": ["Before you sign anything in this town, take it to **the benches** by the big stairs. Someone will read it with you. {+Free.}"],
+   "chat": ["A contract isn't fair because the two richest people agreed.", "They say I'm against the mine. I'm against {-one door with one man holding the key}.", "Grain for work. Sounds nice. What do you get when you can't work?"],
+   "work": ["Read it out. Louder.", "Who wrote 'reasonable'? What's reasonable?"],
+   "ask": [
+    ["What do you want instead of the Deep Contract?", "A **small** one. One gallery, two years, more than one buyer, and the grain in a different paper. If it works, we talk. If not, we still have a town."]
+   ]
+  },
+  "siv": {
+   "slot": "keldran_siv",
+   "name": "Siv Brindle",
+   "title": "Technical Witness",
+   "role": "official",
+   "temper": "dreamy",
+   "kin": "Janek",
+   "size": 0.97,
+   "look": "1 bob 7 3 - scholar 10",
+   "holds": "minecraft:spyglass",
+   "hello": ["Hm? Oh. A person. I was listening to the chimney.", "Stand there. No, there. Good. That board creaks at sixty kilos."],
+   "about": ["I sign when something is safe. In thirty years I've signed four hundred things. I've refused nine hundred."],
+   "tip": ["{-If two of us haven't signed it, don't stand under it.}", "The three **Witnesses** answer to the town, not to the benches. That's why nobody sits with us at lunch."],
+   "chat": ["We know the good seam by measuring the bad one too.", "Everything is a bridge. Some things just don't know it yet.", "I broke a beam yesterday. On purpose. Lovely sound. Very informative."],
+   "work": ["Again. With more weight.", "It holds. Today."],
+   "ask": [
+    ["Who are the Witnesses?", "**Three** of us. I look at walls, Kerris looks at plates, Brenn looks at numbers. If one says no, it's no."]
+   ]
+  },
+  "kerris": {
+   "slot": "keldran_kerris",
+   "name": "Kerris Tallow",
+   "title": "Welfare Witness",
+   "role": "official",
+   "temper": "cheerful",
+   "kin": "Oren",
+   "size": 1.01,
+   "look": "0 long 4 2 - aproned 4",
+   "holds": "minecraft:bread",
+   "hello": ["Have you eaten? Don't lie to me, I was a baker.", "Come in, come in! It's the **Relief Table**, not a court."],
+   "about": ["I baked for twelve years. Now I count bread instead of making it. It smells worse, but it feeds more people."],
+   "tip": ["What's in store is **written on the board**. How much, how long. Anyone can read it. That's how you stop a rumour."],
+   "chat": ["I sacked a clerk for being rude to a widow. He was right about the form. {-He was wrong about everything else.}", "Forty more sacks and I'd sleep. I've said forty since spring. Every time we get forty, I say forty.", "Ivara Reed kept this town alive with a spoon and a list. I've got her list. Still looking for the spoon."],
+   "work": ["One each, two for the little ones.", "Forty more sacks."],
+   "ask": [
+    ["What was the winter debt?", "In the year **30** the snow shut us in. Veyr sent grain. Their wagons froze to our gate. We promised to mend whatever they break, and {+we still do}. It's not a debt. It's what neighbours are."]
+   ]
+  },
+  "brenn": {
+   "slot": "keldran_brenn",
+   "name": "Brenn Evers",
+   "title": "Accounts Witness",
+   "role": "official",
+   "temper": "greedy",
+   "kin": "Nera",
+   "size": 1.0,
+   "look": "2 short 3 5 whiskers clerk 10",
+   "holds": "minecraft:gold_nugget",
+   "hello": ["Ah. You know something. I can tell.", "Sit. That'll be one secret. I'm joking. Mostly."],
+   "about": ["Every coin this town spends passes my desk. I wave at them. Some never wave back."],
+   "tip": ["Company money is not money. **Silver is money.** Ask for silver."],
+   "chat": ["I trade in favours, gossip and tea. {-Never in numbers.} The numbers are for everybody.", "Someone's buying up last year's grain slips. Quietly. I do love it when people are quiet.", "I once found a mistake of one copper. It took three days. Best three days of my life."],
+   "work": ["Carry the one...", "And who signed THIS?"],
+   "ask": [
+    ["Would you sign a false account?", "{-Never.} I'll bend a rule until it squeaks. But the book is **the book**."]
+   ]
+  },
+  "vena": {
+   "slot": "keldran_vena",
+   "name": "Vena Shale",
+   "title": "Captain of the Rescue Watch",
+   "role": "captain",
+   "temper": "brave",
+   "kin": "Torven",
+   "size": 1.0,
+   "look": "4 tied 3 5 - rescue 4",
+   "holds": "minecraft:bell",
+   "hello": ["Two rings: come. Three rings: run. No rings: hello.", "You're standing in the way out. Everyone does it once."],
+   "about": ["I've got nineteen ropes, twelve lamps and one bell. And thirty people who run TOWARDS the noise."],
+   "tip": ["If you hear **the bell**, clear the stairs. You don't have to help. {+Just don't be where we need to be.}", "**No fighting in Keldran.** We have enough holes in people."],
+   "chat": ["Last winter we had to ask Harth for help. They came. I should be glad. I'm working on it.", "I count everyone who goes in. I've never once stopped counting at supper.", "We practise on Tuesdays. The cat has been rescued forty-one times."],
+   "work": ["Rope. Lamp. Partner. Again.", "Clear the stairs!"],
+   "ask": [
+    ["What does the bell mean?", "It means **every hand**. The cook runs, Nera runs, the company man would run too if he knew what was good for him."]
+   ]
+  },
+  "kora_fern": {
+   "slot": "keldran_kora",
+   "name": "Kora Fern",
+   "title": "Healer of the Recovery Rooms",
+   "role": "healer",
+   "temper": "cheerful",
+   "kin": "Fenn",
+   "size": 0.97,
+   "look": "2 tied 1 1 - healer 1",
+   "holds": "",
+   "hello": ["Sit, breathe, tell me where. In that order.", "Oh good, you walked in. I like it when they walk in."],
+   "about": ["I learned in **Ordel**. They taught me two hundred herbs. Up here it's mostly thumbs."],
+   "tip": ["I close any wound and clear any poison. {+Free for Guild rank F and E.}"],
+   "chat": ["A master came to ask how his smith's back is. I said: 'Ask his back.' {-I don't tell on people.}", "Everyone here says 'it's nothing' first. Then they faint.", "Resting is work. I've got it on a sign. Nobody rests long enough to read it."],
+   "work": ["Hold still. Stiller.", "And how long has it been 'nothing'?"],
+   "ask": [
+    ["Why do you hide the names?", "Because if the boss knows your lungs are bad, you suddenly get the bad jobs. Or none. **What's said in here stays in here.**"]
+   ]
+  },
+  "derrik": {
+   "slot": "keldran_derrik",
+   "name": "Derrik Rusk",
+   "title": "Master Finisher",
+   "role": "finisher",
+   "temper": "grumpy",
+   "kin": "Hale",
+   "size": 1.01,
+   "look": "3 balding 7 2 full forgecoat 13",
+   "holds": "minecraft:brush",
+   "hello": ["Don't touch the shelf. Those are the BAD ones.", "If you came to praise something, praise the hinge."],
+   "about": ["Thirty years of finishing. I've kept every piece that went wrong. It's a big shelf."],
+   "tip": ["Look at **the left wall** in here. Every failure has a label: who, when, why. Mine are the ones at eye height."],
+   "chat": ["A scratch on the back tells you more than a shine on the front.", "Hale has a gift. He can feel a crack. {-He can't feel when to shut up.}", "No, I'm not related to the Rusk who built this place. People are always so let down."],
+   "work": ["Again. From the start.", "That's not finished. That's tired."],
+   "ask": [
+    ["Tell me about the hammer that broke.", "Split on the third swing. Everyone blamed the apprentice. It was {-the iron}. I'd passed it myself. It hangs over my bench now, so I see it every morning."]
+   ]
+  },
+  "hale": {
+   "slot": "keldran_hale",
+   "name": "Hale Garnet",
+   "title": "Apprentice",
+   "role": "apprentice",
+   "temper": "proud",
+   "kin": "Edda",
+   "size": 0.94,
+   "look": "1 shaggy 4 5 - forgecoat 0",
+   "holds": "minecraft:iron_nugget",
+   "hello": ["You've come to the right man. I'm the best in my year. There are three of us.", "Hand me that. No, the heavy one. I can tell which."],
+   "about": ["I can feel a crack inside iron. Just like that. I touch it and my teeth itch."],
+   "tip": ["Tools wear out. **Mend them before they break**, any smith does it."],
+   "chat": ["Derrik says I'm 'loud for someone so new'. I think that's a compliment.", "I found a bad bar yesterday. Then I dropped it on the good ones. So.", "Edda writes everything down. I just KNOW it. She's right more often. {-Don't tell her.}"],
+   "work": ["Teeth itch. Bad bar.", "I've GOT it. I haven't got it."],
+   "ask": []
+  },
+  "edda": {
+   "slot": "keldran_edda",
+   "name": "Edda Cinder",
+   "title": "Apprentice Carpenter",
+   "role": "carpenter",
+   "temper": "shy",
+   "kin": "Hale",
+   "size": 0.96,
+   "look": "0 tied 5 2 - aproned 8",
+   "holds": "minecraft:stick",
+   "hello": ["Oh! Hello. One moment, I'm in the middle of a number.", "Careful, that's wet. That's also wet."],
+   "about": ["I haven't got a gift. I've got a pencil. It works every day."],
+   "tip": ["Every prop in the mine has a number, and every number has a page. {+I wrote the pages.}"],
+   "chat": ["They always say 'Hale and Edda'. Never 'Edda and Hale'. I've written it down.", "Wood talks before it breaks. Iron doesn't. That's why I like wood.", "I measured the big stairs. Every step's the same, but one. I'm not saying which."],
+   "work": ["Nineteen and a half... nineteen and a HALF.", "Next page."],
+   "ask": []
+  },
+  "pella": {
+   "slot": "keldran_pella",
+   "name": "Pella Hollow",
+   "title": "Keeper of the Water",
+   "role": "waterkeeper",
+   "temper": "grumpy",
+   "kin": "Leta",
+   "size": 1.0,
+   "look": "5 long 0 2 - coat 6",
+   "holds": "minecraft:glass_bottle",
+   "hello": ["Which side did you drink from? WHICH SIDE?", "Don't rinse that there. Or there."],
+   "about": ["I take six jars a day out of the Redbank. Some are clear. Some are {-lunch}."],
+   "tip": ["**North of the wall is clean, south is used.** The three ponds let the clay sink. {-Don't swim in them}, I beg you."],
+   "chat": ["The richest workshop dirties the most. So I write the richest workshop down the most. They sent me a cake. I tested it.", "Water doesn't care who your uncle is.", "That stream goes into the hill in the east and nobody knows where it comes out. I dream about it."],
+   "work": ["Clear. Clear. ...Hello, what are YOU?", "Lid ON."],
+   "ask": [
+    ["Who is dirtying the water?", "I've got jars, dates and a name. I'll read it out at the next assembly. {+With the jars.}"]
+   ]
+  },
+  "oren": {
+   "slot": "keldran_oren",
+   "name": "Oren Birk",
+   "title": "Cook of the Kitchen of Moss",
+   "role": "cook",
+   "temper": "cheerful",
+   "kin": "Tilda",
+   "size": 1.04,
+   "look": "4 short 3 0 full aproned 9",
+   "holds": "minecraft:bowl",
+   "hello": ["Bowl! Have you got a bowl? Take a bowl.", "Sit anywhere. Not there, that's Fenn's. He won't say so. He'll just look at you."],
+   "about": ["This pot's been on since my grandfather's time. We wash it on Sundays. {-Around the stew.}"],
+   "tip": ["A **hot meal** heals you for a while. **An empty stomach makes a poor craftsman.** That's on the wall, and it's true."],
+   "chat": ["They offered to pay me in company paper. I offered them paper soup.", "I've got the household bench in the assembly. I bring biscuits. We win a lot of votes.", "No two bowls are the same here. If yours is the same as his, one of you has stolen it."],
+   "work": ["Who wants the crust?", "More beans! Always more beans!"],
+   "ask": [
+    ["What's in the coalpot stew?", "Beans, cabbage, onion, potato, meat if the week was kind. {-No coal.} Everyone asks."]
+   ]
+  },
+  "janek": {
+   "slot": "keldran_janek",
+   "name": "Janek Reed",
+   "title": "Master of the Assay",
+   "role": "assayer",
+   "temper": "proud",
+   "kin": "Siv",
+   "size": 0.99,
+   "look": "2 parted 7 3 - scholar 9",
+   "holds": "minecraft:amethyst_shard",
+   "hello": ["I don't sell, I don't buy, I don't guess.", "Put it on the counter. Step back. Thank you."],
+   "about": ["Give me a bar and an hour, and I'll tell you what it is. Give me a merchant and an hour, and I'll tell you what he hoped it was."],
+   "tip": ["{-Never ask the seller what it's worth.} Ask **here**. That's the whole idea of the place."],
+   "chat": ["A label is a promise with a corner that can be peeled off.", "Three young ones learn from me. They're quicker than I was. I check their work twice, then I go home and worry.", "Somebody brought me a 'star metal' spoon. It was a spoon."],
+   "work": ["Ninety-one parts. Not ninety-two.", "Label it."],
+   "ask": [
+    ["Is there star metal in the hill?", "{-No.} Iron, copper, coal, and a great deal of hill. People who say otherwise are selling a map."]
+   ]
+  },
+  "bryn": {
+   "slot": "keldran_bryn",
+   "name": "Bryn Sable",
+   "title": "Harth Carrier",
+   "role": "carrier",
+   "temper": "cheerful",
+   "kin": "Rill",
+   "size": 1.0,
+   "look": "6 tied 3 1 - oilcoat 1",
+   "holds": "minecraft:lead",
+   "hello": ["Fresh off the west road! I've still got half of it on me.", "You look like someone with something to send."],
+   "about": ["I learned to drive in **Harth**. Trees on both sides, and somebody's cousin at every bridge."],
+   "tip": ["The road to Harth **isn't open for passengers yet**. The wagon to **Veyr** is, just ask the wagoner outside."],
+   "chat": ["If one company owns all the carts, then one company owns the road. {-Then you walk.}", "I know every place to mend a wheel between here and the forest. I know most of the dogs, too.", "A wheel never breaks near a village. It waits."],
+   "work": ["Two for Harth, one for wherever!", "That's not tied. That's a suggestion."],
+   "ask": [
+    ["What is Harth like?", "Big forest, small doors, everybody argues about money and then pays for your supper. You'll like it."]
+   ]
+  },
+  "leta": {
+   "slot": "keldran_leta",
+   "name": "Leta Bracken",
+   "title": "Seed Keeper",
+   "role": "seedkeeper",
+   "temper": "proud",
+   "kin": "Pella",
+   "size": 0.96,
+   "look": "6 long 6 0 - farmer 4",
+   "holds": "minecraft:beetroot_seeds",
+   "hello": ["Shut the door! They feel the draught!", "You may look. You may not advise."],
+   "about": ["I grow potatoes on a rock. Don't tell ME it can't be done."],
+   "tip": ["Wild plants glow for a moment when they're ripe. **Pick them right then** for a little extra."],
+   "chat": ["They asked me: can the hill feed the town? I said {-no}. They asked if I could say it more nicely. I said no.", "Tilda wants a flower that likes snow. I gave her a pot and a corner. She talks to it.", "That frost took my beans in the third week of June. June! I've written to nobody, because who would you write to?"],
+   "work": ["Grow, you stubborn thing.", "That's a weed. No. That's a carrot. Sorry."],
+   "ask": [
+    ["Why can't Keldran feed itself?", "Count the fields. Now count the roofs. **Tools go out, grain comes in.** If the road shuts, we've got one winter. That's not a secret, it's on the board."]
+   ]
+  },
+  "fenn": {
+   "slot": "keldran_fenn",
+   "name": "Fenn Ash",
+   "title": "Keeper of the Memorial",
+   "role": "caretaker",
+   "temper": "dreamy",
+   "kin": "Kora",
+   "size": 0.98,
+   "look": "1 long 7 2 long patched 10",
+   "holds": "minecraft:lantern",
+   "hello": ["Sit down, if you like. You don't have to say anything.", "Mind the third stone. The moss is new."],
+   "about": ["I put up the props in that mine for forty years. Now I look after the ones they didn't hold for."],
+   "tip": ["In winter we leave **a lamp** here for every name. You can bring one. You don't need to know any of them."],
+   "chat": ["People ask if it's sad work. It's gardening, mostly. With reading.", "I was born just after the Fall. I don't remember the first winter. My mother remembered it for me.", "The forge goes quiet at sundown. That's my favourite noise."],
+   "work": ["There. That's you clean again, Mera.", "Evening, everyone."],
+   "ask": [
+    ["Who are the names?", "Everyone we lost under the hill since the year **three**. And one dog. {+It was a very good dog.}"]
+   ]
+  },
+  "tilda": {
+   "slot": "keldran_tilda",
+   "name": "Tilda Sorn",
+   "title": "Kitchen Helper",
+   "role": "child",
+   "temper": "cheerful",
+   "kin": "Oren",
+   "size": 0.7,
+   "look": "0 bob 4 1 - patched 1",
+   "holds": "minecraft:poppy",
+   "hello": ["Hello! Do you want a carrot? I've got NINE.", "Shh. It's sleeping. It's a seed."],
+   "about": ["I carry the onions. When I'm big I'll make a flower that likes snow. Or be tall. I haven't decided."],
+   "tip": ["If Oren says 'just a small bowl', {-he's lying}. Hold it with both hands."],
+   "chat": ["I named my seed Gerald.", "Everybody asks what my gift is. I can carry nine carrots. NINE.", "Fenn lets me light the lamps. I'm very careful. I only dropped one."],
+   "work": ["Onions coming through!", "Good night, Gerald."],
+   "ask": [
+    ["How is Gerald?", "He's GREEN! At the top! Leta says that's 'promising'. She never says that!"]
+   ]
+  },
+  "rill": {
+   "slot": "keldran_rill",
+   "name": "Rill Bramble",
+   "title": "Mender of Things",
+   "role": "mender",
+   "temper": "cheerful",
+   "kin": "Bryn",
+   "size": 1.0,
+   "look": "7 shaggy 3 0 - patched 4",
+   "holds": "minecraft:copper_ingot",
+   "hello": ["Don't throw that away! What is it?", "Welcome to Bramble's! Sit on anything that doesn't move."],
+   "about": ["I walk behind the carts and pick up what falls off. Then I sell it back to the carts. {+Everyone's happy.}"],
+   "tip": ["**It isn't scrap until someone has checked it twice.** I check it four times. I'm lonely."],
+   "chat": ["This kettle's got three owners' dents in it. You can't BUY that.", "The Fair of Broken Things is mine, really. Last year a mended kettle beat a giant sword. I cried on the kettle.", "A shovel with a new handle and a new blade. Same shovel? I say yes. Edda says I owe her a page."],
+   "work": ["Ooh. OOH. What's THIS?", "Tap, tap... it LIVES!"],
+   "ask": [
+    ["What's the oldest thing you've mended?", "A hoe from the year **one**. Somebody's still using it. I check on it. Like an aunt."]
+   ]
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:minecart",
+    "minecraft:coal"
+  ],
+  "result": {
+    "id": "eternia:coal_cart",
+    "count": 1
+  }
+}

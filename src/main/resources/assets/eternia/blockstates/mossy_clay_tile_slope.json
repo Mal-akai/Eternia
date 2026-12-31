@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/mossy_clay_tile_slope"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/mossy_clay_tile_slope",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/mossy_clay_tile_slope",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/mossy_clay_tile_slope",
+      "y": 270
+    }
+  }
+}

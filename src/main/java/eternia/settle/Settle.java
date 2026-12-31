@@ -5,7 +5,6 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import eternia.playtest.TestMenu;
 import eternia.text.Emphasis;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -63,7 +62,10 @@ public final class Settle {
             if (!(e.getPlayer() instanceof ServerPlayer p) || p.level().dimension() != Level.OVERWORLD) return;
             var s = Settlements.at(p.level(), e.getPos(), 8); if (s == null) return;
             if (e.getState().is(BANNER.get()) || e.getState().is(STORE.get())) { e.setCanceled(true); Wand.say(p, "{-It stays.} To give up the settlement, use its **page**."); return; }
-            if (!s.ruined && s.friend(p.getUUID()) && Stuff.of(e.getState()) != null) Crew.taken(s, e.getPos());
+            if (s.ruined || Stuff.of(e.getState()) == null) return;
+            if (s.friend(p.getUUID())) Crew.taken(s, e.getPos());
+            // The store pays to put it back, so a stranger can break it but not carry it off.
+            else if (!p.isCreative() && Crew.mends(s, e.getPos(), e.getState())) { e.setCanceled(true); p.level().destroyBlock(e.getPos(), false, p); Wand.say(p, "This belongs to **" + s.name + "**. {-You get nothing for it.}"); }
         });
         game.addListener(Settle::commands);
         TestMenu.add("World", "Found a settlement", "Plants a City Banner where you stand. Pick a flat, open place.", "settlement admin found", TestMenu.CLOSE);
@@ -119,14 +121,26 @@ public final class Settle {
                 if (n.isEmpty() || n.length() > 24) return "{-A name has 1 to 24 letters.}";
                 s.name = n; Settlements.of(l).setDirty(); return "It is called **" + n + "** now.";
             }))))
-            .then(Commands.literal("friend").then(Commands.argument("player", EntityArgument.player()).executes(c -> { var q = EntityArgument.getPlayer(c, "player"); return run(c, (p, l, s) -> {
-                if (!p.getUUID().equals(s.owner) || q == p) return "Only **" + s.ownerName + "** can add friends.";
-                boolean had = s.friends.remove(q.getUUID()) != null; if (!had) s.friends.put(q.getUUID(), q.getGameProfile().name()); Settlements.of(l).setDirty();
-                return "**" + q.getGameProfile().name() + "** " + (had ? "{-can no longer give orders here.}" : "{+can give orders here now.}");
-            }); })))
+            .then(Commands.literal("friend").then(Commands.argument("player", StringArgumentType.word()).suggests((c, b) -> {
+                var names = new java.util.TreeSet<>(c.getSource().getOnlinePlayerNames());
+                if (c.getSource().getEntity() instanceof ServerPlayer p && Settlements.owned(p.level(), p.getUUID()) instanceof Settlement s) names.addAll(s.friends.values());
+                return net.minecraft.commands.SharedSuggestionProvider.suggest(names, b);
+            }).executes(c -> run(c, (p, l, s) -> friend(p, s, StringArgumentType.getString(c, "player"))))))
             .then(admin));
     }
 
+    /** Adds a friend who is in the game, or removes one, who need not be. */
+    static String friend(ServerPlayer p, Settlement s, String name) {
+        if (!p.getUUID().equals(s.owner)) return "Only **" + s.ownerName + "** can add friends.";
+        var old = s.friends.entrySet().stream().filter(x -> x.getValue().equalsIgnoreCase(name)).findFirst().orElse(null);
+        var q = p.level().getServer().getPlayerList().getPlayerByName(name);
+        if (q == p) return "You already lead it.";
+        if (old == null && q == null) return "{-Nobody called " + name + " is here.} A new friend has to be in the game.";
+        boolean had = old != null ? s.friends.remove(old.getKey()) != null : s.friends.remove(q.getUUID()) != null;
+        if (!had) s.friends.put(q.getUUID(), q.getGameProfile().name());
+        Settlements.of(p.level()).setDirty();
+        return "**" + (old != null ? old.getValue() : q.getGameProfile().name()) + "** " + (had ? "{-can no longer give orders here.}" : "{+can give orders here now.}");
+    }
     static String found(ServerPlayer p, BlockPos at) {
         var l = p.level(); l.setBlock(at, BANNER.get().defaultBlockState(), 3);
         String no = Desk.found(l, p, at); if (no != null) { l.removeBlock(at, false); p.sendSystemMessage(Emphasis.CHAT.of(no)); }

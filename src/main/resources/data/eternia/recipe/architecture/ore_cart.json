@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:minecart",
+    "minecraft:raw_iron"
+  ],
+  "result": {
+    "id": "eternia:ore_cart",
+    "count": 1
+  }
+}

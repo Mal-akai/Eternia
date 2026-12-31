@@ -162,7 +162,7 @@ final class Desk {
 
     /** A click on the page. Returns what to say. */
     static String act(ServerPlayer p, Settlement s, String what, String with, int n) {
-        var l = p.level(); var k = Stuff.of(with);
+        var l = p.level().getServer().overworld(); var k = Stuff.of(with);   // orders come from other dimensions too
         if (s.ruined) return what.equals("claim") ? claim(p, s) : "{-This is a ruin.}";
         if (!s.friend(p.getUUID())) return "{-This is not your settlement.}";
         switch (what) {

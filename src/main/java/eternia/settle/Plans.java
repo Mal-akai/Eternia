@@ -54,7 +54,7 @@ final class Plans {
             low = low == null ? at : BlockPos.min(low, at); high = high == null ? at : BlockPos.max(high, at);
             out.add(new Cell(at, s));
             var stuff = s.isAir() || Stuff.second(s) ? null : Stuff.of(s);
-            if (stuff != null) cost.merge(stuff, 1, Integer::sum);
+            if (stuff != null) cost.merge(stuff, id.startsWith("own") ? Stuff.cost(s) : 1, Integer::sum);
             if (s.getBlock() instanceof BedBlock && Stuff.second(s)) beds.add(at);
         }
         out.sort(Comparator.<Cell>comparingInt(c -> turn(c.state)).thenComparingInt(c -> c.state.isAir() ? -c.at.getY() : c.at.getY()).thenComparingInt(c -> c.at.getZ()).thenComparingInt(c -> (c.at.getZ() & 1) == 0 ? c.at.getX() : -c.at.getX()));

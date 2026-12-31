@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bricks",
+    "minecraft:charcoal"
+  ],
+  "result": {
+    "id": "eternia:kiln_brick",
+    "count": 1
+  }
+}

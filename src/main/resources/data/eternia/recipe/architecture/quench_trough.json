@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_planks",
+    "minecraft:iron_nugget",
+    "minecraft:clay_ball"
+  ],
+  "result": {
+    "id": "eternia:quench_trough",
+    "count": 1
+  }
+}

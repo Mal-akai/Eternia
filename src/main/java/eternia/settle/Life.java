@@ -33,12 +33,18 @@ final class Life {
         long now = l.getGameTime();
         for (var s : List.copyOf(Settlements.of(l).all)) {
             boolean second = (now + s.id * 7L) % 20 == 0;
+            if (second) keep(l, s);
             if (s.ruined) { if (second) ruin(l, s); continue; }
             boolean awake = players(l, s).stream().findAny().isPresent();
             if (Perils.now(s) == null) Crew.tick(l, s, awake ? 1 : 0);
             if (second) { if (awake) { second(l, s); Perils.second(l, s); Guards.second(l, s); } Settlers.tend(l, s); Settlements.of(l).setDirty(); }
             if (now % 30 == 0) watch(l, s);
         }
+    }
+    /** Puts the banner and the store back where a bomb or a spell took them away: without a banner nobody could claim a ruin. */
+    static void keep(ServerLevel l, Settlement s) {
+        if (near(l, s) && !l.getBlockState(s.banner).is(Settle.BANNER.get())) l.setBlock(s.banner, Settle.BANNER.get().defaultBlockState(), Block.UPDATE_ALL);
+        for (var x : s.sites) if (x.done && x.plan.equals("store") && Loaded.column(l, x.at)) for (var c : s.plan(x).cells()) if (c.state().is(Settle.STORE.get())) { var at = x.world(c.at()); if (Loaded.at(l, at) && !l.getBlockState(at).is(Settle.STORE.get())) l.setBlock(at, x.state(c.state()), Block.UPDATE_ALL); }
     }
     /** The founder and friends who are in the game now. */
     static List<ServerPlayer> players(ServerLevel l, Settlement s) { return l.getServer().getPlayerList().getPlayers().stream().filter(p -> s.friend(p.getUUID())).toList(); }
@@ -119,6 +125,7 @@ final class Life {
         for (var p : s.people) Settlers.gone(l, p);
         s.write(l, "{-The last one left. The city fell to ruin.}"); s.peril = null;
         s.people.clear(); s.ruined = true; s.owner = null; s.friends.clear(); s.trouble = 0;
+        if (Perils.now(s) instanceof Perils.Now n) Perils.finish(l, s, n);
     }
 
     /** Tells the founder when it gets better or worse, once for each step. */

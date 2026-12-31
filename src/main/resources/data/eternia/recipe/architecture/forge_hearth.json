@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:kiln_brick",
+    "minecraft:charcoal",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "eternia:forge_hearth",
+    "count": 1
+  }
+}

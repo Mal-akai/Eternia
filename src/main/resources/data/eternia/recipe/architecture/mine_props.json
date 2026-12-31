@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_log",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:mine_props",
+    "count": 2
+  }
+}

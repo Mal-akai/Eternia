@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:basalt_ashlar",
+    "minecraft:moss_block"
+  ],
+  "result": {
+    "id": "eternia:mossy_basalt_ashlar",
+    "count": 1
+  }
+}

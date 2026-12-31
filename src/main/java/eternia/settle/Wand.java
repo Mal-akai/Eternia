@@ -101,16 +101,16 @@ public final class Wand extends Item {
         var l = p.level(); var stuff = Stuff.of(want);
         if (stuff == null || !want.isCollisionShapeFullBlock(l, a) || l.isOutsideBuildHeight(a) || l.isOutsideBuildHeight(b)) { say(p, "{-That can't be built from the store.} Hold **planks, logs, stone or bricks**."); return 0; }
         if (all > FILL || longest > LONG) { say(p, "{-Too big.} At most **" + FILL + " blocks**, and " + LONG + " in a row."); return 0; }
-        int n = 0;
+        int n = 0, cost = Stuff.cost(want);
         for (var q : BlockPos.betweenClosed(BlockPos.min(a, b), BlockPos.max(a, b))) {
             var now = l.getBlockState(q);
             if (!now.canBeReplaced() || !eternia.world.Loaded.at(l, q) || !l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(q)).isEmpty()) continue;
-            if (s.has(stuff) < 1 && !p.isCreative()) break;
-            if (!p.isCreative()) s.add(stuff, -1);
+            if (s.has(stuff) < cost && !p.isCreative()) break;
+            if (!p.isCreative()) s.add(stuff, -cost);
             l.setBlock(q, want, Block.UPDATE_ALL); n++;
         }
         if (n > 0) l.playSound(null, b, want.getSoundType(l, b, p).getPlaceSound(), SoundSource.BLOCKS, 1, .8f);
-        say(p, (n == 0 ? "{-Nothing was built.}" : "{+" + n + " blocks} built.") + " The store has **" + (int) s.has(stuff) + " " + stuff.id() + "** left.");
+        say(p, (n == 0 ? "{-Nothing was built.}" : "{+" + n + " blocks} built.") + (cost > 1 ? " **" + cost + " " + stuff.id() + "** each." : "") + " The store has **" + (int) s.has(stuff) + " " + stuff.id() + "** left.");
         return n;
     }
 

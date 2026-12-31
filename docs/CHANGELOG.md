@@ -22,6 +22,17 @@ Author: Claude. Requested by GOD/Noxys.
 - Broken blocks are mended by your builders. **Beating raiders pays coins** and makes everyone proud.
 - For testing: raiders, earthquake and storm buttons under World in the playtest menu (key U).
 
+# Fairer cities with more than one player — 31 Dec 2026
+
+Author: Claude. GOD left the choices to Claude.
+
+- Played with two real players: two founders, a friend, a stranger, raids and a claimed ruin.
+- **Goods no longer multiply.** The Builder's Wand and copied plans took 1 wood for a log that gave 4 back, and 1 wood for a hay bale worth 9 food. The wand, copies and repairs now pay what a block is worth.
+- **Strangers can't carry your city off.** What they break of a building drops nothing.
+- **A friend can be removed while they are away** with `/settlement friend`.
+- Giving up a city in the middle of a raid ends the raid. Its bar and its raiders used to stay.
+- A bomb can't take the **City Banner** or the **City Store** away for good.
+
 # Pictures for 619 more skills — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
@@ -29,6 +40,14 @@ Author: Claude. Requested by GOD/Noxys.
 - **619 skills have their own picture** instead of a star or a letter: the skills of 70 Words, the evolved forms, the element powers, the wishes, the named legends and the last spells. No two look alike.
 - Words that had no icon show the picture of their first skill.
 - They are shaded sculptures: `tools/skill_icons/icons.txt` says what each one is made of, `python3 tools/generate_skill_icons.py` draws them. Only Mythic and Transcendent abilities that are still remixes have no art yet.
+
+# Keldran, the forge city — 31 Dec 2026
+- **A fourth city.** Keldran lies in a bowl in the hills: three terraces round a square with the Common Anvil, smoking chimneys, a mine at the top and snow on the ridge.
+- **Ride there:** talk to the **wagoner** at Veyr's stables, by the south gate, who now goes to **Ordel and Keldran**. **The first ride is free**, later ones cost 1 silver. The way back is always free. `/keldran` says where the city is.
+- **198 people live there**, 19 of them with a name and a story, with 29 new favours. Ask a miner for a story, bring Tilda something for Gerald, or carry a message for Tavren Underhill in Veyr.
+- **New shops:** rivets and chain, boots, a sharpener, a foundry that buys raw ore, charcoal, copper, a carpenter, and Bramble's, where nothing is scrap until it has been checked twice.
+- **72 new blocks to build with:** basalt, shale and clay tiles, framed plaster, shutters, miner's lamps, ore carts, forges and more. The mason and the carpenter sell them, or you craft them.
+- Keldran is only built on land nobody has ever been to. A world with no fitting hills goes without.
 
 # Brighter, flashier magic — 31 Dec 2026
 
