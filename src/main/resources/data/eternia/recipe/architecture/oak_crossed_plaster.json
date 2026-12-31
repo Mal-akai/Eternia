@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:oak_framed_plaster",
+    "minecraft:stick",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:oak_crossed_plaster",
+    "count": 1
+  }
+}

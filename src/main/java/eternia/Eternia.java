@@ -26,8 +26,11 @@ public final class Eternia {
         eternia.building.Building.register(bus);
         eternia.world.SpiritGarden.register(bus);
         eternia.city.Capital.register();
+        if (Boolean.getBoolean("eternia.veyrLayoutCheck")) eternia.city.VeyrLayoutCheck.install();
         eternia.folk.People.register(bus);
         eternia.city.Citizens.register();
+        eternia.city.ordel.Ordel.register();
+        eternia.city.ordel.Ordelians.register();
         eternia.world.NatureControl.register(bus);
         eternia.world.Disasters.register(bus);
         eternia.world.SkillWeather.register(bus);

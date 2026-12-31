@@ -87,7 +87,7 @@ final class NextLaws {
     }
     private static void hurt(ServerPlayer p,LivingEntity t,float amount){if(eligible(p,t)&&!safe(p))Laws.hurt(p,t,amount);}
     private static boolean cast(ServerPlayer p,String id,int n,double power){
-        if(safe(p))return need(p,"Combat laws are dormant in a safe zone");
+        if(safe(p))return need(p,"Nothing works in a safe place");
         return switch(id){
             case RAMPART->rampart(p,n,power);case STAR->star(p,n,power);case SKY->sky(p,n,power);case FLEET->fleet(p,n,power);case SWARM->swarm(p,n,power);
             default->field(p,id,n,power);
@@ -98,24 +98,24 @@ final class NextLaws {
         if(n==1||n==2){
             var x=personal(p,RAMPART);double stored=x==null?0:x.charge;x=begin(p,RAMPART,n==1?12:8,power);x.charge=stored;x.mode=n;
             var a=p.getAttribute(Attributes.KNOCKBACK_RESISTANCE);if(a!=null)a.addOrUpdateTransientModifier(new AttributeModifier(ANCHOR,1,AttributeModifier.Operation.ADD_VALUE));
-            return say(p,n==1?"Unseen Rampart: your incoming force is stored":"Counterfort: the next hit is softened; force is stored");
+            return say(p,n==1?"Unseen Rampart: blows now store force":"Counterfort: the next blow is softened");
         }
         var x=personal(p,RAMPART);
-        if(x==null||x.charge<3)return need(p,"Brace against a hit first to store force");
+        if(x==null||x.charge<3)return need(p,"You have no force yet: brace and get hit");
         if(n==3){var t=foe(p,10);if(t==null)return need(p,"Look at a foe to release the force");nudge(t,p.position(),Math.min(2.1,.5+x.charge*.08),true);hurt(p,t,(float)Math.min(14,x.charge*.75));x.charge=0;}
         else if(n==4){launch(p,forward(p).scale(-1),.8+x.charge*.045,.25);x.charge=0;}
-        else{var all=foes(p,8);if(all.isEmpty())return need(p,"No foes close enough for the stored pressure");for(var t:all){nudge(t,p.position(),Math.min(2.2,.65+x.charge*.075),true);hurt(p,t,(float)Math.min(12,x.charge*.6));}x.charge=0;}
-        return say(p,"Stored force released");
+        else{var all=foes(p,8);if(all.isEmpty())return need(p,"No foes near you");for(var t:all){nudge(t,p.position(),Math.min(2.2,.65+x.charge*.075),true);hurt(p,t,(float)Math.min(12,x.charge*.6));}x.charge=0;}
+        return say(p,"Force released");
     }
     private static boolean star(ServerPlayer p,int n,double power){
-        if(n==1){var t=foe(p,18);if(t==null)return need(p,"Look at a living anchor");var x=begin(p,STAR,15,power);x.anchor=t;return say(p,"Falling Star: crouch to draw yourself toward "+Laws.name(t));}
-        var x=personal(p,STAR);if(x==null||!eligible(p,x.anchor)||x.anchor.distanceToSqr(p)>24*24)return need(p,"Mark a living anchor within reach first");
+        if(n==1){var t=foe(p,18);if(t==null)return need(p,"Look at a foe");var x=begin(p,STAR,15,power);x.anchor=t;return say(p,"Falling Star: crouch to fall towards "+Laws.name(t));}
+        var x=personal(p,STAR);if(x==null||!eligible(p,x.anchor)||x.anchor.distanceToSqr(p)>24*24)return need(p,"Mark a foe with Falling Star first");
         var to=x.anchor.position().subtract(p.position());var f=unit(flat(to));
         if(n==2){launch(p,to,1.35,.18);return say(p,"Gravity changes direction");}
         if(n==3){launch(p,new Vec3(-f.z,0,f.x),1.55,.3);return say(p,"Slingshot");}
-        if(n==4){if(to.lengthSqr()>25)return need(p,"Get within five blocks of your anchor");hurt(p,x.anchor,18);move(p,new Vec3(0,.38,0));return say(p,"Starfall");}
+        if(n==4){if(to.lengthSqr()>25)return need(p,"Get within 5 blocks of your mark");hurt(p,x.anchor,18);move(p,new Vec3(0,.38,0));return say(p,"Starfall");}
         var back=x.home.subtract(p.position());if(back.lengthSqr()<1)return need(p,"You are still at your starting point");
-        launch(p,back,1.65,.35);return say(p,"Drawn back toward your starting point");
+        launch(p,back,1.65,.35);return say(p,"Back to where you started");
     }
     private static boolean sky(ServerPlayer p,int n,double power){
         if(n==4&&p.onGround())return need(p,"Take to the air before you dive");
@@ -129,29 +129,29 @@ final class NextLaws {
         return say(p,switch(n){case 1->"Sky Reaver: the fall cannot hurt you";case 2->"Sky step";case 3->"Held in the air";case 4->"Meteor descent";default->"Crouch to rise, release to drift";});
     }
     private static boolean fleet(ServerPlayer p,int n,double power){
-        if(n==1){var old=personal(p,FLEET);double charge=old==null?0:old.charge;var x=begin(p,FLEET,20,power);x.charge=charge;return say(p,"Fleet of Foot: every stride banks speed");}
+        if(n==1){var old=personal(p,FLEET);double charge=old==null?0:old.charge;var x=begin(p,FLEET,20,power);x.charge=charge;return say(p,"Fleet of Foot: run to store strides");}
         var x=personal(p,FLEET);double cost=switch(n){case 2->3;case 3->4;case 4->6;default->8;};
-        if(x==null||x.charge<cost)return need(p,"Run to bank "+(int)cost+" strides first");
+        if(x==null||x.charge<cost)return need(p,"You need "+(int)cost+" strides: use Running Start and run");
         double used=n==5?x.charge:cost;x.charge-=used;
         if(n==3)launch(p,forward(p).scale(-1),1.45,.25);
         else if(n==4){Laws.unhold(p);launch(p,forward(p),1.6,.3);}
         else if(n==5){launch(p,forward(p),Math.min(2.4,1.1+used*.07),.35);Uniques.effect(p,MobEffects.SPEED,100,1);}
         else launch(p,forward(p),1.3,.15);
-        return say(p,"Stored stride spent");
+        return say(p,"Strides spent");
     }
     private static boolean swarm(ServerPlayer p,int n,double power){
-        if(n==1){var nearby=foes(p,12).stream().limit(3).toList();if(nearby.isEmpty())return need(p,"There is no swarm around you");var x=begin(p,SWARM,18,power);x.links.addAll(nearby);for(var t:nearby)Laws.puff(t,ParticleTypes.ENCHANT,8);return say(p,"Heart of the Swarm: three living links may guard you");}
+        if(n==1){var nearby=foes(p,12).stream().limit(3).toList();if(nearby.isEmpty())return need(p,"No foes near you");var x=begin(p,SWARM,18,power);x.links.addAll(nearby);for(var t:nearby)Laws.puff(t,ParticleTypes.ENCHANT,8);return say(p,"Heart of the Swarm: each tie softens one blow");}
         var x=personal(p,SWARM);
-        if(x==null&&n==2){if(foe(p,16)==null)return need(p,"Find a living foe");x=begin(p,SWARM,18,power);}
-        if(x==null)return need(p,"Gather living links first");
+        if(x==null&&n==2){if(foe(p,16)==null)return need(p,"Look at a foe");x=begin(p,SWARM,18,power);}
+        if(x==null)return need(p,"Tie foes to you first");
         x.links.removeIf(t->!eligible(p,t)||t.distanceToSqr(p)>24*24);
-        if(n==2){var t=foe(p,16);if(t==null||x.links.contains(t)||x.links.size()>=4)return need(p,"Find a new foe; four links at most");x.links.add(t);Laws.puff(t,ParticleTypes.ENCHANT,12);return say(p,"A new link joins the swarm");}
-        if(x.links.isEmpty())return need(p,"No living links remain");
+        if(n==2){var t=foe(p,16);if(t==null||x.links.contains(t)||x.links.size()>=4)return need(p,"Look at a new foe. Four ties at most");x.links.add(t);Laws.puff(t,ParticleTypes.ENCHANT,12);return say(p,"One more tie");}
+        if(x.links.isEmpty())return need(p,"No ties left");
         var first=x.links.removeFirst();
         if(n==3){float was=first.getHealth();hurt(p,first,10);float took=Math.min(8,Math.max(0,was-first.getHealth()));if(took>0)p.heal(took);}
         else if(n==4){launch(p,first.position().subtract(p.position()),1.5,.3);}
         else{hurt(p,first,12);for(var t:List.copyOf(x.links))hurt(p,t,12);x.links.clear();}
-        return say(p,"Living link spent");
+        return say(p,"Tie spent");
     }
     private static void tickPersonal(Personal x){
         var p=x.owner;var now=Uniques.now(p.level());
@@ -173,10 +173,10 @@ final class NextLaws {
     // ---- Transcendents: one local law for every participant, including its author ----
     private static boolean field(ServerPlayer p,String id,int n,double power){
         Vec3 at=p.position();double radius=n==5?14:n==1?8:11;
-        if(id.equals(SINGULARITY)&&n==2){at=at.add(forward(p).scale(6));if(safe(p.level(),at))return need(p,"The centre cannot be in a safe zone");}
+        if(id.equals(SINGULARITY)&&n==2){at=at.add(forward(p).scale(6));if(safe(p.level(),at))return need(p,"The middle can't be in a safe place");}
         int seconds=n==5?14:10;
         var f=new Field(p,id,n,at,radius,Uniques.ticks(seconds,power));FIELDS.put(p.getUUID(),f);
-        Laws.ring(f.level,f.at,f.radius,ParticleTypes.END_ROD);Laws.tell(f.level,f.at,f.radius,"LAW • "+lawName(id,n)+": "+rule(id,n));
+        Laws.ring(f.level,f.at,f.radius,ParticleTypes.END_ROD);Laws.tell(f.level,f.at,f.radius,lawName(id,n)+": "+rule(id,n));
         return true;
     }
     private static String lawName(String id,int n){return switch(id){

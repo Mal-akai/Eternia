@@ -10,6 +10,7 @@ Everything they say, sell and ask for: `src/main/resources/eternia/registry/folk
 - **186 citizens in Veyr**, in human bodies: a family in every home, a Great House in every manor, King Ilyan and his court in the palace, someone behind every counter and stall, guards on every post and four on patrol.
 - Everyone has a **name, a temper** (8 of them), a job, a home, a family and a look of their own: 8 skins, 7 kinds of hair, 10 hair colours, 3 beards, 20 outfits in 12 colours. Some are **elves or halflings**.
 - The same place in the same world always gives the same person. Someone who goes missing is replaced by the same person.
+- **Several players can talk to the same person at once.** Each has their own page and friendship. A shop serves one customer at a time; a second one is asked to wait.
 - Every **villager** in the world has a name and a temper too. **Sneak and right-click** to talk; right-click still trades.
 
 ## The named people
@@ -28,7 +29,7 @@ From Aristotle's [Veyr lore](lore/VEYR.md), set **72 years after Avalon fell**: 
 
 - 41 people have a name, a look, lines and favours of their own: the King, eight Heads, stewards, the court, five envoys, old King Marek, and everyone behind an important counter. Sera, Garran and Oswin are who they were, with the same services.
 - **There is exactly one of each**, also after a restart. A city that already stands gets its new people by itself, and friendships with people who stay are kept.
-- They answer questions ("May I ask you something?") and their favours follow the opening story: beams, wards, grain, stall fees. Nothing is decided by them yet. Players can **become citizens and join a house**: [HOUSES.md](HOUSES.md). Voting and becoming king are **not in the game**.
+- They answer questions ("May I ask you something?") and their favours follow the opening story: beams, wards, grain, stall fees. Nothing is decided by them yet. Players can **become citizens and join a house**: [HOUSES.md](HOUSES.md). They can also **vote and become ruler**: [ELECTIONS.md](ELECTIONS.md).
 - A guard shows the way to every house, and to the person your message is for.
 
 ## Their day
@@ -71,6 +72,7 @@ Presents: nothing rare or unstackable is ever taken, and dirt or cobblestone is 
 | Seneschal | The oath of a citizen. The Crown's thanks: coins and a satchel once for every Guild rank from D |
 | Storyteller | Stories, legends included |
 | Banker | The bank |
+| Speaker (Vera) | Standing for election, the debate, the ballot |
 | Heads of the houses | First task, daily house work |
 | Everyone | News: season, disasters, other players' ranks, and tips |
 
@@ -86,4 +88,5 @@ Citizens pay **5% less** for services.
 - **Looks** are grey layers in `textures/entity/citizen`, coloured and stacked in the game by `Wardrobe`. They are made by `tools/generate_citizens.py`.
 - Test: `PEOPLE_ONLY=1 ./gradlew runServer -Psmoke` (30 seconds). Pictures of a day: a world with Veyr, then `runClient -Pworld=NAME` with `-Deternia.peopleshots=true`.
 - Operators: `/people admin crowd` (one of every job), `cast` (everyone with a name), `clear`, `friends`, `roll`. They are also in the playtest menu under World.
+- **Ordel**, the second city, has its own people: `cast_ordel.json`, `folk_ordel.json` and `city/ordel/Ordelians.java`. See [ORDEL.md](ORDEL.md). Citizenship, Merit and the citizens' prices are Veyr's alone.
 - Worlds with the first Veyr: the people there get names, bodies and the talk page, but stand at their place until `/capital rebuild confirm`.

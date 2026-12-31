@@ -40,11 +40,14 @@ grep -q "Eternia smoke: wild dragons and lairs OK" smoke-server.log || fail "wil
 grep -q "Eternia smoke: mythical beasts OK" smoke-server.log || fail "mythical beasts: $(grep -o "mythical beasts FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: dust jackals OK" smoke-server.log || fail "dust jackals: $(grep -o "dust jackals FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: people OK" smoke-server.log || fail "people of Veyr: $(grep -o "people FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: ordel OK" smoke-server.log || fail "the city Ordel: $(grep -o "ordel FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: great houses OK" smoke-server.log || fail "citizens and Great Houses: $(grep -o "great houses FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: elections OK" smoke-server.log || fail "elections in Veyr: $(grep -o "elections FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "mimics FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls: $(grep -o "living souls FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: undead forms OK" smoke-server.log || fail "undead forms: $(grep -o "undead forms FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: fourth laws OK" smoke-server.log || fail "fourth native laws: $(grep -o "fourth laws FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: last laws OK" smoke-server.log || fail "last native laws: $(grep -o "last laws FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: abilities and the world OK" smoke-server.log || fail "abilities that act on the world: $(grep -o "abilities and the world FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: ability buffs OK" smoke-server.log || fail "passive buffs of abilities: $(grep -o "ability buffs FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: damage and duels OK" smoke-server.log || fail "damage and fights between players: $(grep -o "damage and duels FAILED.*" smoke-server.log | head -1)" smoke-server.log
@@ -99,6 +102,7 @@ echo "--- client (exit $code)"; show smoke-client.log
 check_crash smoke-client.log
 grep -q "\-atlas" smoke-client.log || fail "client never loaded textures (graphics did not start)" smoke-client.log
 grep -q "Eternia UI step done" smoke-client.log || fail "the client never finished its tour (exit $code; 124 = out of time)" smoke-client.log
+grep -q "Unable to bake .*'eternia" smoke-client.log && fail "a model of ours is broken and shows as a purple block: $(grep -o "Unable to bake .*'eternia.*" smoke-client.log | head -1)" smoke-client.log
 # Tests that run when the player joins: in both halves.
 grep -q "Eternia smoke: enchantment visuals OK" smoke-client.log || fail "enchantment visuals: $(grep -o "enchantment visuals FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: enchanting table OK" smoke-client.log || fail "enchanting table: $(grep -o "enchanting table FAILED.*" smoke-client.log | head -1)" smoke-client.log

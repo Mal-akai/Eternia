@@ -45,7 +45,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /**
- * Someone who lives in Veyr, in a human body. Once a second they look round and
+ * Someone who lives in Veyr or Ordel, in a human body. Once a second they look round and
  * decide, and walking follows the streets from corner to corner. Where nobody is near, they are simply put where they
  * would be by now. Who they are is a {@link Persona}, how they look a {@link Look}, what they say {@link Lines}.
  */
@@ -57,6 +57,8 @@ public final class Citizen extends AbstractVillager {
         List<BlockPos> route(ServerLevel l, BlockPos from, BlockPos to);
         /** False when this citizen has no place here any more: then they leave. */
         boolean keeps(ServerLevel l, Citizen who);
+        /** Everyone who lives here: their place in the city and their trade. */
+        default List<String[]> voters() { return List.of(); }
     }
     public static Town town;
 
@@ -69,7 +71,7 @@ public final class Citizen extends AbstractVillager {
     static final java.util.Set<String> ROAMS = java.util.Set.of("resident", "ragged", "child", "elder", "gardener", "sweeper", "porter", "sailor", "farmer", "storyteller");
 
     /** People who hold a thing because it is theirs, not to work with it. */
-    private static final java.util.Set<String> IDLE_HANDS = java.util.Set.of("monarch", "househead", "deputy", "official", "envoy", "elder", "harbourmaster", "captain", "housefolk");
+    private static final java.util.Set<String> IDLE_HANDS = java.util.Set.of("monarch", "househead", "deputy", "official", "envoy", "elder", "harbourmaster", "captain", "housefolk", "wagoner", "weigher");
 
     private Persona who = new Persona("", "Someone", "cheerful", "resident", "", false);
     /** The place in the town's list this person fills, or empty for one who only stands about. */
@@ -83,15 +85,17 @@ public final class Citizen extends AbstractVillager {
     private BlockPos goal;
     private int late, misses, bubbleLeft, waveLeft, restock = -1;
     private BlockPos stoodAt;
-    ServerPlayer talker;
-    private int talkLeft;
+    /** Everyone who has this person's page open, and how many more ticks each of them is waited for. Several can talk at once. */
+    private final Map<ServerPlayer, Integer> talkers = new java.util.LinkedHashMap<>();
+    /** The one who was answered last. */
+    private ServerPlayer facing;
     private long greetAt;
     private List<String> script = List.of();
     private Citizen partner;
     private int step;
     private static final Map<UUID, Long> GREETED = new HashMap<>();
 
-    public Citizen(EntityType<? extends Citizen> type, Level level) { super(type, level); }
+    public Citizen(EntityType<? extends Citizen> type, Level level) { super(type, level); getNavigation().setCanOpenDoors(true); }
     static AttributeSupplier.Builder attributes() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.MOVEMENT_SPEED, .23).add(Attributes.STEP_HEIGHT, 1).add(Attributes.FOLLOW_RANGE, 32);
     }
@@ -110,7 +114,7 @@ public final class Citizen extends AbstractVillager {
     public int act() { return entityData.get(ACT); }
     /** For the picture run: how long they have been trying to reach the next corner, in ticks. */
     public int late() { return route.isEmpty() ? 0 : late + misses * 1000; }
-    public String busy() { return (talker != null ? "talk " : "") + (partner != null ? "gossip " : "") + act(); }
+    public String busy() { return (talking() ? "talk " : "") + (partner != null ? "gossip " : "") + act(); }
     public String way() { return plan + (route.isEmpty() ? "" : ">" + route.peek().toShortString().replace(" ", "")); }
     public String bubble() { return entityData.get(BUBBLE); }
     private void act(int a) { if (act() != a) entityData.set(ACT, a); }
@@ -127,12 +131,12 @@ public final class Citizen extends AbstractVillager {
         setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(!holds.isEmpty() ? Lines.item(holds) : switch (p.role()) {
             case "guard", "royalguard" -> Items.IRON_SPEAR; case "captain" -> Items.IRON_SWORD; case "smith" -> Items.MACE; case "farmer" -> Items.IRON_HOE; case "sailor" -> Items.FISHING_ROD;
             case "gardener" -> Items.SHEARS; case "sweeper" -> Items.BRUSH; case "baker" -> Items.BREAD; case "archivist", "bookseller", "courtmage" -> Items.BOOK; case "registrar", "seneschal" -> Items.WRITABLE_BOOK;
-            case "trainer" -> Items.BOW; case "butcher" -> Items.IRON_AXE; case "florist" -> Items.POPPY; case "innkeeper" -> Items.BOWL; case "apothecary" -> Items.GLASS_BOTTLE; default -> Items.AIR; }));
+            case "trainer" -> Items.BOW; case "butcher" -> Items.IRON_AXE; case "florist" -> Items.POPPY; case "innkeeper", "cook" -> Items.BOWL; case "miller" -> Items.WHEAT; case "mason" -> Items.BRICK; case "wheelwright", "boatwright" -> Items.IRON_AXE; case "teacher" -> Items.BOOK; case "wagoner" -> Items.LEAD; case "seedkeeper" -> Items.WHEAT_SEEDS; case "apothecary" -> Items.GLASS_BOTTLE; default -> Items.AIR; }));
         getOffers().clear();   // another trade, another shelf
         setDropChance(EquipmentSlot.MAINHAND, 0);
     }
     boolean roams() { return ROAMS.contains(who.role()); }
-    boolean sells() { return !Lines.strings(Lines.at("roles", who.role()), "trades").isEmpty(); }
+    boolean sells() { return Lines.at("roles", who.role()) != null && !Lines.strings(Lines.role(who), "trades").isEmpty(); }
 
     @Override protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
@@ -153,7 +157,7 @@ public final class Citizen extends AbstractVillager {
         super.customServerAiStep(l);
         if (bubbleLeft > 0 && --bubbleLeft == 0) entityData.set(BUBBLE, "");
         if (waveLeft > 0 && --waveLeft == 0 && act() == WAVE) act(STAND);
-        if (talker != null) { attend(); return; }
+        if (talking()) { attend(); return; }
         if (isTrading()) { getNavigation().stop(); getLookControl().setLookAt(getTradingPlayer(), 30, 30); return; }
         if (!route.isEmpty() && tickCount % 5 == 0) walk(l);
         if ((tickCount + getId()) % 20 == 0) think(l);
@@ -161,11 +165,15 @@ public final class Citizen extends AbstractVillager {
 
     private void attend() {
         getNavigation().stop();
-        if (talker.isRemoved() || !talker.isAlive() || talker.level() != level() || talker.distanceToSqr(this) > 49 || --talkLeft <= 0) { talker = null; if (act() == CHAT) act(STAND); return; }
-        if (act() != SIT && !isSleeping()) { act(CHAT); getLookControl().setLookAt(talker, 30, 30); }
+        talkers.replaceAll((p, left) -> left - 1);
+        talkers.entrySet().removeIf(t -> t.getKey().isRemoved() || !t.getKey().isAlive() || t.getKey().level() != level() || t.getKey().distanceToSqr(this) > 49 || t.getValue() <= 0);
+        if (!talking()) { facing = null; if (act() == CHAT) act(STAND); return; }
+        if (!talkers.containsKey(facing)) facing = talkers.keySet().iterator().next();
+        if (act() != SIT && !isSleeping()) { act(CHAT); getLookControl().setLookAt(facing, 30, 30); }
     }
-    void talkTo(ServerPlayer p) { talker = p; talkLeft = 1200; script = List.of(); entityData.set(BUBBLE, ""); }
-    void goodbye(ServerPlayer p) { if (talker == p) { talker = null; if (act() != SIT && !isSleeping()) { act(WAVE); waveLeft = 30; } } }
+    boolean talking() { return !talkers.isEmpty(); }
+    void talkTo(ServerPlayer p) { talkers.put(p, 1200); facing = p; script = List.of(); entityData.set(BUBBLE, ""); }
+    void goodbye(ServerPlayer p) { if (talkers.remove(p) != null && !talking() && act() != SIT && !isSleeping()) { act(WAVE); waveLeft = 30; } }
 
     /** What they are doing at this hour. The offset keeps the whole street from moving at once. */
     static String plan(String role, long clock, int offset, boolean rain) {
@@ -187,7 +195,7 @@ public final class Citizen extends AbstractVillager {
         long clock = l.getOverworldClockTime();
         int turn = (int) (clock / 24000) + (who.role().equals("guard") ? (int) (clock / 1500) : 0);
         String now = plan(who.role(), clock, offset, l.isRaining());
-        if (who.role().equals("guard") && slot.startsWith("patrol")) now = "patrol";
+        if (who.role().equals("guard") && slot.contains("patrol")) now = "patrol";
         if (now.equals("leisure")) now = Persona.LEISURE[Math.floorMod(who.key().hashCode() / 7 + turn, Persona.LEISURE.length)];
         if (!(now + turn).equals(plan) || goal == null) {
             var to = town.place(l, this, now, turn);
@@ -201,7 +209,7 @@ public final class Citizen extends AbstractVillager {
         }
         boolean lonely = l.getNearestPlayer(this, FAR) == null;
         if (!route.isEmpty() || distanceToSqr(goal.getX() + .5, goal.getY(), goal.getZ() + .5) > 100 && act() != SIT && !isSleeping()) {
-            if (lonely) { if (l.hasChunkAt(goal)) { put(goal); route.clear(); } }
+            if (lonely) { if (eternia.world.Loaded.column(l, goal)) { put(goal); route.clear(); } }
             else if (route.isEmpty()) route.addAll(town.route(l, blockPosition(), goal));
             greet(l);
             return;
@@ -219,10 +227,10 @@ public final class Citizen extends AbstractVillager {
         if (late > 120 && route.size() == 1 && dx * dx + dz * dz < 9 && Math.abs(next.getY() - getY()) < 2) { route.clear(); late = 0; getNavigation().stop(); return; }   // close enough: someone else stands there
         if (late > 300) {   // something is in the way
             late = 0; misses++;
-            if (misses > 1 || l.getNearestPlayer(this, 12) == null) { if (l.hasChunkAt(next)) put(next); misses = 0; }
+            if (misses > 1 || l.getNearestPlayer(this, 12) == null) { if (eternia.world.Loaded.column(l, next)) put(next); misses = 0; }
             else getNavigation().stop();
         }
-        if (getNavigation().isDone() && l.hasChunkAt(next)) getNavigation().moveTo(next.getX() + .5, next.getY(), next.getZ() + .5, who.role().equals("child") ? RUN : WALK);
+        if (getNavigation().isDone() && eternia.world.Loaded.column(l, next)) getNavigation().moveTo(next.getX() + .5, next.getY(), next.getZ() + .5, who.role().equals("child") ? RUN : WALK);
     }
     private void put(BlockPos p) { stand(); snapTo(p.getX() + .5, p.getY(), p.getZ() + .5, getYRot(), 0); getNavigation().stop(); }
 
@@ -245,7 +253,7 @@ public final class Citizen extends AbstractVillager {
             case "inn", "theatre", "garden" -> { if (act() != SIT && !seat(l) && r.nextInt(6) == 0) stroll(l, 4, WALK); }
             case "play" -> {
                 stroll(l, 7, RUN);
-                if (r.nextInt(12) == 0) say(Lines.pick(Lines.strings(Lines.role("child"), "work"), r), 50);
+                if (r.nextInt(12) == 0) say(Lines.pick(who.lines("work"), r), 50);
                 return;
             }
             case "work" -> {
@@ -267,11 +275,12 @@ public final class Citizen extends AbstractVillager {
         var to = clear(l, at.offset(getRandom().nextInt(reach * 2 + 1) - reach, 0, getRandom().nextInt(reach * 2 + 1) - reach));
         if (to != null) getNavigation().moveTo(to.getX() + .5, to.getY(), to.getZ() + .5, speed);
     }
-    /** The spot itself, or one a step higher or lower, with ground below and room to stand; or null. */
+    /** The spot itself, or one a step higher or lower, with ground below (no table or counter) and room to stand; or null. */
     public static BlockPos clear(ServerLevel l, BlockPos p) {
         for (int dy : new int[] {0, 1, -1}) {
             var q = p.above(dy);
-            if (l.getBlockState(q).getCollisionShape(l, q).isEmpty() && l.getFluidState(q).isEmpty() && l.getBlockState(q.above()).getCollisionShape(l, q.above()).isEmpty() && !l.getBlockState(q.below()).getCollisionShape(l, q.below()).isEmpty()) return q;
+            if (l.getBlockState(q).getCollisionShape(l, q).isEmpty() && l.getFluidState(q).isEmpty() && l.getBlockState(q.above()).getCollisionShape(l, q.above()).isEmpty() && !l.getBlockState(q.below()).getCollisionShape(l, q.below()).isEmpty()
+                && !eternia.building.Building.furniture(l.getBlockState(q.below()), l, q.below())) return q;
         }
         return null;
     }
@@ -294,7 +303,7 @@ public final class Citizen extends AbstractVillager {
             stoodAt = blockPosition();
             getNavigation().stop(); setNoGravity(true); setDeltaMovement(0, 0, 0);
             var face = s.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ? s.getValue(BlockStateProperties.HORIZONTAL_FACING) : net.minecraft.core.Direction.SOUTH;
-            if (s.getBlock() instanceof StairBlock) face = face.getOpposite();
+            if (s.getBlock() instanceof StairBlock || s.is(eternia.building.Building.block("ivory_settee"))) face = face.getOpposite();
             snapTo(q.getX() + .5, q.getY() + .5, q.getZ() + .5, face.toYRot(), 0);
             setYBodyRot(face.toYRot()); setYHeadRot(face.toYRot());
             act(SIT);
@@ -320,15 +329,15 @@ public final class Citizen extends AbstractVillager {
     /** A few words with whoever stands close, when a player is there to hear them. */
     private void gossip(ServerLevel l) {
         if (l.getNearestPlayer(this, 18) == null) return;
-        for (var c : l.getEntitiesOfClass(Citizen.class, getBoundingBox().inflate(4, 1, 4), c -> c != this && c.partner == null && c.talker == null && c.route.isEmpty() && !c.isSleeping() && !c.isTrading())) {
-            var all = Lines.lists("exchanges");
+        for (var c : l.getEntitiesOfClass(Citizen.class, getBoundingBox().inflate(4, 1, 4), c -> c != this && c.partner == null && !c.talking() && c.route.isEmpty() && !c.isSleeping() && !c.isTrading())) {
+            var all = Lines.lists("exchanges", who.city());
             script = all.get(getRandom().nextInt(all.size())); step = 0; partner = c; c.partner = this; c.script = List.of(); c.step = 0;
             converse(l);
             return;
         }
     }
     private void converse(ServerLevel l) {
-        if (partner.isRemoved() || partner.partner != this || partner.talker != null || distanceToSqr(partner) > 64 || ++step > 30) { var p = partner; partner = null; if (p.partner == this) p.partner = null; if (act() == CHAT) act(STAND); return; }
+        if (partner.isRemoved() || partner.partner != this || partner.talking() || distanceToSqr(partner) > 64 || ++step > 30) { var p = partner; partner = null; if (p.partner == this) p.partner = null; if (act() == CHAT) act(STAND); return; }
         getNavigation().stop();
         getLookControl().setLookAt(partner, 30, 30);
         if (script.isEmpty()) return;   // the other one leads
@@ -362,15 +371,18 @@ public final class Citizen extends AbstractVillager {
 
     // ---- trade and the rest of a body ----
 
+    /** Another player at the counter, or null. Opening the shelves for a second one would shut them for both. */
+    Player serving(ServerPlayer than) { return isTrading() && getTradingPlayer() != than ? getTradingPlayer() : null; }
     /** Shelves fill up again every morning, and friends pay less. */
     void trade(ServerPlayer p) {
+        if (serving(p) != null) return;
         int day = (int) Bonds.today(p);
         var all = getOffers();
-        if (all.isEmpty()) all.addAll(Lines.trades(who.role()));
+        if (all.isEmpty()) all.addAll(Lines.trades(Lines.role(who)));
         if (restock != day) { restock = day; all.forEach(MerchantOffer::resetUses); }
         int level = Bonds.level(p, who.key());
         for (var o : all) { o.resetSpecialPriceDiff(); if (level >= 2 && o.getBaseCostA().getCount() > 2) o.addToSpecialPriceDiff(-Math.max(1, Math.round(o.getBaseCostA().getCount() * (level >= 3 ? .2f : .1f)))); }
-        talker = null;
+        talkers.remove(p);
         setTradingPlayer(p);
         openTradingScreen(p, Component.literal(who.name()), 1);
     }

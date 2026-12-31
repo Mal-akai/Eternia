@@ -87,7 +87,7 @@ public final class Civic {
         p.refreshTabListName();
         send(p, "", false);
     }
-    public static boolean citizen(ServerPlayer p) { return of(p).getLongOr("citizen", 0) > 0; }
+    public static boolean citizen(ServerPlayer p) { return p.hasData(DATA) && p.getData(DATA).getCompoundOrEmpty(CITY).getLongOr("citizen", 0) > 0; }
     public static boolean noble(ServerPlayer p) { return of(p).getLongOr("noble", 0) > 0; }
     public static int merit(ServerPlayer p) { return of(p).getIntOr("merit", 0); }
     /** The player's Great House, or null. */
@@ -100,10 +100,12 @@ public final class Civic {
     /** "Noble of Veyr", "Fellow of House Hearth", "Citizen of Veyr", or "". */
     public static String title(ServerPlayer p) {
         var h = house(p);
-        return noble(p) ? "Noble of Veyr" : h != null ? RANKS[rank(p)] + " of " + h.name() : citizen(p) ? "Citizen of Veyr" : "";
+        return Crown.rules(p) ? Crown.title(p.level().getServer()) : noble(p) ? "Noble of Veyr" : h != null ? RANKS[rank(p)] + " of " + h.name() : citizen(p) ? "Citizen of Veyr" : "";
     }
-    /** What the player's house adds to this kind of {@link eternia.progress.Crafts}, in its own unit. */
-    public static int craft(ServerPlayer p, String kind) {
+    /** What the player's house and the ruler's promises add to this kind of {@link eternia.progress.Crafts}, in its own unit. */
+    public static int craft(ServerPlayer p, String kind) { return perk(p, kind) + Crown.craft(p, kind); }
+    /** The house's own part of it. */
+    static int perk(ServerPlayer p, String kind) {
         var h = house(p); if (h == null) return 0;
         var gives = Houses.ALL.get(h.id());
         return gives.craft().equals(kind) ? gives.perk()[rank(p)] : 0;
@@ -112,7 +114,10 @@ public final class Civic {
     public static int coins(ServerPlayer p, int copper) { return copper + Math.round(copper * craft(p, "") / 100f); }
 
     /** A new character has done nothing for the city yet. */
-    public static void forget(ServerPlayer p) { p.removeData(DATA); p.removeData(Bonds.DATA); publish(p); }
+    public static void forget(ServerPlayer p) { p.removeData(DATA); p.removeData(Bonds.DATA); publish(p); Crown.gone(p); }
+    /** Merit for serving the city itself. An operator's way to a citizen, too. */
+    static void serve(ServerPlayer p, int merit) { grant(p); earn(p, of(p), merit, 0); }
+    static void mark(ServerPlayer p, String what) { var t = of(p); t.putBoolean(what, true); save(p, t); }
 
     // ---- merit and service ----
 
@@ -148,7 +153,7 @@ public final class Civic {
 
     /** A favour done for someone in Veyr. Returns the Merit it gave: only the first few of a day count. */
     static int helped(ServerPlayer p, Persona who) {
-        if (who.village()) return 0;
+        if (who.village() || !who.city().equals("veyr")) return 0;
         var t = of(p); var d = today(p, t); int n = d.getIntOr("favours", 0);
         if (n >= FAVOURS_A_DAY) return 0;
         d.putInt("favours", n + 1); t.put("today", d);
@@ -210,7 +215,7 @@ public final class Civic {
     static int witnesses(ServerPlayer p) {
         String mine = of(p).getStringOr("house", ""); int n = 0;
         var who = Bonds.all(p).getCompoundOrEmpty("who");
-        for (String key : who.keySet()) if (!village(key) && Bonds.level(p, key) >= 2 && (mine.isEmpty() || !mine.equals(Cast.houseOf(key)))) n++;
+        for (String key : who.keySet()) if (!village(key) && Persona.city(key).equals("veyr") && Bonds.level(p, key) >= 2 && (mine.isEmpty() || !mine.equals(Cast.houseOf(key)))) n++;
         return n;
     }
     /** Villagers' friendships are kept under their id, those of Veyr's people under their place in the city. */
@@ -278,6 +283,7 @@ public final class Civic {
         if (!eternia.city.Capital.modern(l)) return "{-This world has the first Veyr, without the Great Houses.} An operator can build the new one with **/capital rebuild**.";
         var t = of(p); var letter = letter(p); String trial = t.getStringOr("trial", "");
         if (letter != null) return "Talk to **" + Talk.whom(letter.to()) + "**. A guard shows you the way.";
+        String crown = Crown.next(p); if (!crown.isEmpty()) return crown;
         if (!citizen(p)) return trusted(p) ? "Ask **Oswin Vale** in the palace to make you a **citizen**." : "**Do favours for people in Veyr** (" + merit(p) / FAVOUR + " of 3). Then you can become a **citizen**.";
         var mine = house(p);
         if (mine == null) return !trial.isEmpty() ? "Bring **" + Houses.ALL.get(trial).trial().what() + "** to **" + head(trial).name() + "** in the hall of " + Cast.HOUSES.get(trial).name() + "."
@@ -316,8 +322,8 @@ public final class Civic {
         game.addListener((PlayerEvent.TabListNameFormat e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p) || !citizen(p)) return;
             var h = house(p); var name = e.getDisplayName() == null ? Component.literal(Talk.you(p)) : e.getDisplayName().copy();
-            String tag = (noble(p) ? "Noble" : "") + (noble(p) && h != null ? ", " : "") + (h != null ? h.name().replace("House ", "") : "");
-            if (!tag.isEmpty()) e.setDisplayName(name.append(Component.literal(" (" + tag + ")").withColor(noble(p) ? 0xffd35a : 0xc8b48c)));
+            String tag = Crown.rules(p) ? Crown.title(p.level().getServer()) : (noble(p) ? "Noble" : "") + (noble(p) && h != null ? ", " : "") + (h != null ? h.name().replace("House ", "") : "");
+            if (!tag.isEmpty()) e.setDisplayName(name.append(Component.literal(" (" + tag + ")").withColor(noble(p) || Crown.rules(p) ? 0xffd35a : 0xc8b48c)));
         });
         // A house's crest on a wall is its book.
         game.addListener((PlayerInteractEvent.RightClickBlock e) -> {

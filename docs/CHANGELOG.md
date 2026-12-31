@@ -15,6 +15,46 @@ Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used 
 - New items: **Inside Voice** (monsters do not notice you) and its heart, **Quiet, Please**.
 - Fixed: the launch test of Moltilda's Floor Plan failed on some world seeds, because it burned a golem that had already died.
 
+# Ordel, the second city — 31 Dec 2026
+
+Author: Claude, from Aristotle's Ordel lore. Requested by GOD/Noxys.
+
+- **A second city stands on a river**, 640 to 4,000 blocks from Veyr: red brick, slate roofs, painted timber, a bridge, a water mill, a market, a clinic and a college. It has no walls and no king.
+- **Take the wagon** from Veyr's stables by the south gate. **The first ride is free**, later ones cost 1 silver. The ride back is always free. `/ordel` says where the city is.
+- **177 people** live there, 22 of them with a story, and they have **25 favours** of their own.
+- **46 new blocks:** river brick, slate roofs, half-timber, awnings, lanterns, crates and more.
+- **Worlds that already exist get it too**, but only on land nobody has ever been to. Nothing players built or saw is changed. A world with no fitting land goes without.
+- Townspeople, also in Veyr, no longer stand on counters and tables.
+
+# Elections: become ruler of Veyr — 31 Dec 2026
+
+Author: Claude, from Aristotle's Veyr lore. Requested by GOD/Noxys.
+
+- **Become ruler of Veyr, by vote.** With 300 Merit, talk to Vera Fairweather in the palace, promise two things and win more than half.
+- **The whole city votes:** 158 people and every player who is a citizen, one vote each. Ask people for their vote and listen to what worries them, or win them over in a debate.
+- **King Ilyan and Rhen Ashdown stand against you.** If Ilyan loses, he goes back to House Lantern. Being strong doesn't help.
+- **A ruler's two promises help every citizen**, such as more crops or better forging. Nothing helps in a fight.
+- **Ruling:** a petition to decide every day, feasts, your own title, and a gold crown on your head.
+- `/crown` shows who rules and is the ballot box. It works alone (an election takes an hour of play) and on a server (24 hours).
+- Rules, numbers and data: `docs/ELECTIONS.md`.
+
+# Goldie's Den, the Gamble page of the shop — 31 Dec 2026
+
+Author: Claude. GOD/Noxys planned gambling when asking for the shop: "players love gambling and gachas".
+
+- **Three games in `/glory shop` > Gamble** (or `/glory gamble`): Critter Derby, Dragon Heist and Lucky Reels, for God Coins or ordinary coins earned in the game. Real creatures act in them.
+- **Every chance is shown and is the one that is rolled.** 95 of every 100 coins come back in the long run, never more than 100.
+- Admins set each game, the largest bets, or close the Den: `/glory gamble`. See `docs/GLORY_SHOP.md`.
+- New test: `gambleTest`, part of `check`.
+
+# Plain words for thirty top abilities — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys (important info in bold, easy to skim).
+
+- **Thirty Mythic and Transcendent abilities say what they do in plain words**, the important part in bold, the numbers taken from the code. Before: "Duration: 10s before power scaling".
+- When somebody opens one of these rings, everyone in it now reads **the rule they are standing in**, not only its name.
+- Only texts changed: ids, numbers and rules are the same.
+
 # Five sovereign city lore bibles — 31 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
@@ -23,6 +63,46 @@ Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
 - `docs/lore/REGIONAL_CITIES.md` links them to Veyr's existing 72 AF chronology, eight trade links, populations, visitor identities and future build order; no new road or allegiances were assumed.
 - These are reviewable authored consequences of the original regional simulation, not a second numeric simulation or an authorization to build cities or implement politics.
 - Validation: local cross-document links, six-city population total, document structure, chronology/route continuity and `git diff --check`. No gameplay files changed.
+
+# The last 24 mixed abilities have skills of their own — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **All 100 Mythic and Transcendent abilities now have five skills of their own, with icons.** The last 24: Rhythm Thief, Total Interference, Voiceless Dominion, Deafening Silence, Truth Bearer, Veil of Lies Broken, Scales of Judgment, Equilibrium, One Mind, Single Point, Silent Advance, Wind of Relief, Inviolable Threshold, Hallowed Ground, Unbroken Legion, Eternal Bastion, Wandering Haven, Mountain Sanctuary, Impact Sanctuary, Weightless World, Wellspring, Return to Grace, Breath of Peace and Bountiful Harvest.
+- They reach into ores, mimics, traps, forging, crops, food, exhaustion and skills themselves. Table: docs/LAST_LAWS.md.
+- **Playing together:** a player you aren't fighting counts as a friend for the rings of these 36, on a team or not. A duel or a blow in the last 30 seconds makes you rivals; group healing of all top abilities then skips them.
+- Whoever had one of them keeps the ability, gets the new skills on their keys and is told once. Numbers provisional; not hand-played, not tried with two real players.
+
+# Twelve more top abilities with skills of their own — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- Twelve Mythic and Transcendent abilities that were mixes of older skills have five skills of their own, with 72 icons: Fun Size, Event Horizon, Rise and Shine, Supernova, Rust in Peace, Sea of Acid, Fault Line, Tag You're It, Inevitable Hunt, Meteor Step, Unstoppable Force and Living Forge. 24 mixes are left.
+- They reach into other systems: gear repair and gear souls, smelting, mining, monster parts, spawning, the sun. Table: docs/LAST_LAWS.md.
+- Whoever had one of them keeps the ability, gets the new skills on their keys and is told once. Numbers provisional; not hand-played.
+
+# The rooms and streets of Veyr — 31 Dec 2026
+
+Author: Claude, from Aristotle's palace and House Bastion samples. Requested by GOD/Noxys.
+
+- **Every room in Veyr is furnished**, both floors: the palace, the eight Great Houses, every shop, every home, the inn and all public buildings. 70 rooms are drawn as small text floor plans.
+- **Each Great House is its own place**: its own wall colours, floor, roof line, garden and hall. Its crest hangs on both sides of the front door, outside and inside.
+- **The palace** has a throne hall with a woven Tower behind the thrones, a banquet hall, a council room, royal rooms and a gallery with labelled pieces.
+- **Streets**: kerbs, banners on lamp posts, crates and pots, four signposts at the plaza, name boards on shops and public buildings.
+- Noticeboards no longer hang in the air or over windows.
+- **Cities that already stand keep their rooms.** A new world has the new ones, or an operator uses `/capital rebuild confirm`.
+
+# New land no longer freezes the server, and fixes from two players — 31 Dec 2026
+
+Author: Claude. GOD left the choices to Claude.
+
+- **Travelling into new land no longer freezes everybody.** Seasons, weather and presents looked at land that was not made yet, and the server stood still until it was, for several seconds after a long teleport (8 in the worst case, on a busy test machine). They now skip it (`eternia.world.Loaded`).
+- **Several players can talk to the same citizen.** Each has a page and a friendship of their own. A shop serves **one customer at a time**; the next one is asked to wait.
+- **Healing and shields "for everyone near" leave out the player you are fighting:** your opponent in a duel, or someone you wounded who wounded you, both within 10 seconds.
+- **The forged warhammer has its look back.** It was a purple block. It also fits the hand and the slot now.
+- **Rune puzzle in dungeons:** only stepping onto a rune counts, so a friend who waits on one no longer resets the order.
+- A demon can't wear a citizen of Veyr. The talk page shows a seated king whole and without the tool someone holds in front of their face.
+- Tried with two real players: joining a Great House at the same moment, worlds from six older versions, rebuilding an old city, 46 Mythic and Transcendent abilities, a jackal pack, 65 creatures and forged armour. The full city takes about 20 of the 50 ms a tick may take.
 
 # Moltilda, the lava salamander — 31 Dec 2026
 

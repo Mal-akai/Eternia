@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:moss_shutters",
+    "minecraft:dirt",
+    "minecraft:poppy"
+  ],
+  "result": {
+    "id": "eternia:moss_window_box",
+    "count": 1
+  }
+}

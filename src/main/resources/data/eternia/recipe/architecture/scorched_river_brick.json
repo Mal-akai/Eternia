@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:river_brick",
+    "minecraft:charcoal"
+  ],
+  "result": {
+    "id": "eternia:scorched_river_brick",
+    "count": 1
+  }
+}

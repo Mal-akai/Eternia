@@ -54,7 +54,7 @@ final class GenesisBrush {
         var l=p.level();radius=Math.clamp(radius,16,MAX_RADIUS);
         for(int i=0;i<72;i++){
             double a=i*Math.PI*2/72;int x=at.getX()+(int)Math.round(radius*Math.cos(a)),z=at.getZ()+(int)Math.round(radius*Math.sin(a));
-            var q= new BlockPos(x,at.getY(),z);if(!l.isLoaded(q))continue;
+            var q= new BlockPos(x,at.getY(),z);if(!Loaded.at(l, q))continue;
             int y=l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);
             l.sendParticles(p,ParticleTypes.END_ROD,true,true,x+.5,y+.4,z+.5,1,0,0,0,0);
         }
@@ -101,7 +101,7 @@ final class GenesisBrush {
         };
     }
     static boolean safe(ServerLevel l,BlockPos p){
-        return p.getY()>l.getMinY()+2&&p.getY()<l.getMaxY()-2&&l.isLoaded(p)&&
+        return p.getY()>l.getMinY()+2&&p.getY()<l.getMaxY()-2&&Loaded.at(l, p)&&
             Seasons.natural(l,p)&&l.getEntitiesOfClass(LivingEntity.class,new AABB(p)).isEmpty();
     }
     static void put(ServerLevel l,Job j,BlockPos p,BlockState next){
@@ -110,7 +110,7 @@ final class GenesisBrush {
         if(l.setBlockAndUpdate(p,next)){j.changes.add(new Change(p.immutable(),old,next));j.changed++;}
     }
     static boolean column(ServerLevel l,Job j,int dx,int dz){
-        BlockPos q=j.center.offset(dx,0,dz);if(!l.isLoaded(q))return false;
+        BlockPos q=j.center.offset(dx,0,dz);if(!Loaded.at(l, q))return false;
         if(j.brush.biome())return paintColumn(l,j,q);
         BlockPos top=l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,q);
         BlockPos base=top.below();var floor=l.getBlockState(base);
@@ -150,7 +150,7 @@ final class GenesisBrush {
             .unwrapKey().map(k->k.identifier().toString()).orElse("");
     }
     static boolean paint(ServerLevel l,BlockPos q,String id){
-        if(!l.isLoaded(q)||!id.matches("[a-z0-9_.-]+:[a-z0-9_./-]+"))return false;
+        if(!Loaded.at(l, q)||!id.matches("[a-z0-9_.-]+:[a-z0-9_./-]+"))return false;
         var end=q.offset(3,3,3);
         String cmd="fillbiome "+q.getX()+" "+q.getY()+" "+q.getZ()+" "+end.getX()+" "+end.getY()+" "+end.getZ()+" "+id;
         var server=l.getServer();
@@ -162,7 +162,7 @@ final class GenesisBrush {
         if(Math.floorMod(q.getX(),4)!=0||Math.floorMod(q.getZ(),4)!=0)return true;
         for(int dx:new int[]{0,3})for(int dz:new int[]{0,3}){
             var corner=q.offset(dx,0,dz);
-            if(!inside(corner.getX()-j.center.getX(),corner.getZ()-j.center.getZ(),j.radius)||!l.isLoaded(corner))return false;
+            if(!inside(corner.getX()-j.center.getX(),corner.getZ()-j.center.getZ(),j.radius)||!Loaded.at(l, corner))return false;
             var top=l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,corner);
             if(!Seasons.natural(l,top))return false;
         }
@@ -185,14 +185,14 @@ final class GenesisBrush {
             for(int n=0;n<(j.biomes.isEmpty()?64:2)&&j.undoCursor>0;n++){
                 if(j.undoCursor>j.changes.size()){
                     int index=j.undoCursor-j.changes.size()-1;var biome=j.biomes.get(index);
-                    if(!l.isLoaded(biome.pos())){j.undoing=false;return;}
+                    if(!Loaded.at(l, biome.pos())){j.undoing=false;return;}
                     j.undoCursor--;
                     if(!biomeAt(l,biome.pos()).equals(biome.after())||!paint(l,biome.pos(),biome.before()))j.conflicts++;
                     else j.biomes.remove(index);
                     continue;
                 }
                 var c=j.changes.get(j.undoCursor-1);
-                if(!l.isLoaded(c.pos())){j.undoing=false;return;}
+                if(!Loaded.at(l, c.pos())){j.undoing=false;return;}
                 j.undoCursor--;
                 if(!l.getBlockState(c.pos()).equals(c.after())||!safe(l,c.pos())){j.conflicts++;continue;}
                 l.setBlockAndUpdate(c.pos(),c.before());

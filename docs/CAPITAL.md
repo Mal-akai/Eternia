@@ -32,6 +32,13 @@ The guild mews (-24,-24) has a covered roost, two resting dogs and a keeper; the
 
 No guaranteed invulnerability: the city blocks ordinary PvP/attacker damage, new hostile mob joins, most building placement/breaking and explosion block damage, and tectonic terrain edits. Fall, lava, status damage, Gribble's RP-death effect and direct custom mutations can still be dangerous. Operators in creative can edit.
 
+## Rooms and streets (since 0.27)
+- `RoomPlans` holds every room as a text floor plan, one word for each column of blocks; its class comment lists the words. `Rooms` turns words into blocks. To change a room, change its plan. `java src/main/java/eternia/city/RoomPlans.java` checks sizes, words and that people can walk, in a few seconds.
+- `RoomPlans` also gives each Great House its colours, floor, garden and roof mark. `Quarters.manor` builds all eight from it.
+- `house_<id>_crest` hangs beside the door of each hall at eye height: outside at (14, 17) and (17, 17) from the plot's north-west corner, inside at (14, 15) and (17, 15), and once at the gate. A right-click on it opens the house book (docs/HOUSES.md).
+- A plan must leave the places in `Citizens` (its `SPOTS`, for the halls) free, because people stand there.
+- Four signposts stand at the corners of the plaza (`Quarters.POSTS`).
+
 ## Geothermal climate
 Local heat decays over 260 blocks. Within 140 blocks, temperature is floored at 0.8 (Eternia/vanilla temperature units), including winter. The living-world moisture target rises; capital crops skip the normal seasonal growth restriction. Coordinates are synced to the vanilla temperature hook via a capital-enabled flag on the existing season packet. The local warm climate is a mechanic, not merely a visual shader.
 The harbour is an artificial enclosed basin, not an ocean on every seed. The tank gallery contains a glass enclosure with coral, kelp and tropical fish. Beneath the core library, a two-block-wide staircase descends into the old Avalon archive and connects to a geothermal grotto with a fenced boardwalk, contained water, a sealed lava vent, crystal masonry and hanging cave vines. These are public decorative areas, not new dungeons or loot sources. Their vertical footprint is included in city protection.
@@ -39,6 +46,9 @@ Deep natural magma caverns, buried Avalon dungeons, a natural tropical biome and
 
 ## Verification
 - java src/main/java/eternia/city/CityPlan.java: all 36,864 columns cover the plan once, service placement, arrival, radial heat decay, terrace grades, shoreline area, pier and archive access.
+- `./gradlew runServer -PveyrLayoutCheck` on a new world: builds the whole city, then checks that everyone is there once, the crests hang and the places of people are free, and stops. Run it again on the same world to check a restart. It writes `run/veyr-layout-roster.txt`; delete that with the world.
 - Minecraft smoke startup: checks save-data roundtrip and real block placement for a tower column, guild board and forge, aquarium water, pier deck, archive staircase and grotto boardwalk, plus the ordinary currency merchant stock in scratch chunks. The full city generation, client visuals, restarts and many-seed terrain adaptability require a dedicated world playtest.
+
+**The other city:** a wagoner at the stables by the south gate drives to [Ordel](ORDEL.md).
 
 **The people:** who lives where follows from this plan, see [PEOPLE.md](PEOPLE.md) and `city/Citizens.java`.

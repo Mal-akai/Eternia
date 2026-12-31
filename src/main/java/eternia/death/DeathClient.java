@@ -40,7 +40,7 @@ public final class DeathClient {
         bus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(Death.id("soul_run"), DeathClient::draw));
         var game = NeoForge.EVENT_BUS;
         game.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> run = DeathNet.Hud.OFF);
-        game.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> eternia.folk.client.HouseScreen.leave());
+        game.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> { eternia.folk.client.HouseScreen.leave(); eternia.folk.client.CrownLook.receive(""); });
         game.addListener((ClientTickEvent.Pre e) -> {
             var mc = Minecraft.getInstance();
             if (mc.player == null) return;

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cobbled_deepslate",
+    "minecraft:clay_ball"
+  ],
+  "result": {
+    "id": "eternia:river_slate",
+    "count": 2
+  }
+}

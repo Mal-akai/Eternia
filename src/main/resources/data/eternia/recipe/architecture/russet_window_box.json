@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:russet_shutters",
+    "minecraft:dirt",
+    "minecraft:poppy"
+  ],
+  "result": {
+    "id": "eternia:russet_window_box",
+    "count": 1
+  }
+}

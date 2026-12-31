@@ -79,8 +79,13 @@ public final class Uniques {
     static boolean has(ServerPlayer p, eternia.progress.Passive passive) { var pack = Packages.owned(p); return pack != null && pack.passive() == passive; }
     /** Too big to be bought, thrown out or killed by a borrowed death. */
     static boolean boss(LivingEntity e) { return e.typeHolder().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES) || e.getMaxHealth() > 100 && !(e instanceof ServerPlayer); }
-    /** Weather doesn't touch someone who moves it. */
-    public static boolean weatherproof(ServerPlayer p) { return holds(p, Forecast.ID); }
+    /** Heat and cold don't tire someone who moves the weather, or who is under Wandering Haven's roof. */
+    public static boolean weatherproof(ServerPlayer p) { return holds(p, Forecast.ID) || Havens.roofed(p); }
+
+    /** Why somebody's ability keeps this player from using skills now, or null. */
+    public static String muted(ServerPlayer p) { return Rule.mutesAll(p); }
+    /** The sun can't burn this one now (Dawn Shield's Sunscreen). */
+    public static boolean shaded(LivingEntity e) { return Glows.shaded(e); }
 
     /** Lets the launch test move time forward. */
     static long skipped;

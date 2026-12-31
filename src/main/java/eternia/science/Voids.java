@@ -178,7 +178,7 @@ public final class Voids extends SavedData {
     static void meet(ServerLevel l, Hole h, LivingEntity x, double d) {
         if (x instanceof Player p && p.isSpectator()) return;
         var p = x instanceof ServerPlayer s ? s : null;
-        if (eternia.city.Capital.zone(l, x.blockPosition())) { if (p != null) p.sendSystemMessage(Emphasis.CHAT.of("{+Veyr's wards held the wave back.}")); return; }
+        if (eternia.city.Capital.zone(l, x.blockPosition())) { if (p != null) p.sendSystemMessage(Emphasis.CHAT.of("{+The city's wards held the wave back.}")); return; }
         if (p != null) {
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new eternia.vfx.ImpactFrame(3, 0xdff4ff));
             eternia.world.Disasters.shake(p, 3, 60);

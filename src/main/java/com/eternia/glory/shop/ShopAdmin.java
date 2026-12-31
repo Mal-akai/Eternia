@@ -14,7 +14,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 
-/** Operators balance the wheel while the server runs: /glory odds and /glory price. Saved with the world. */
+/** Operators balance the shop while the server runs: /glory odds, /glory price and /glory gamble. Saved with the world. */
 public final class ShopAdmin {
     private ShopAdmin() {}
 
@@ -29,6 +29,7 @@ public final class ShopAdmin {
             })))
             .then(Commands.literal("reset").executes(c -> odds(c, UpgradeOdds.DEFAULT))));
 
+        glory.then(gamble());
         glory.then(admin("price")
             .then(Commands.literal("list").executes(ShopAdmin::list))
             .then(Commands.argument("item", IdentifierArgument.id())
@@ -38,6 +39,48 @@ public final class ShopAdmin {
                     .executes(c -> price(c, DoubleArgumentType.getDouble(c, "value"), true))))
                 .then(Commands.literal("ban").executes(c -> price(c, ShopSettings.BANNED, true)))
                 .then(Commands.literal("reset").executes(c -> price(c, null, true)))));
+    }
+
+    /** /glory gamble opens the Den for anyone; what follows it is for operators. */
+    static LiteralArgumentBuilder<CommandSourceStack> gamble() {
+        return Commands.literal("gamble").executes(c -> GloryShop.open(c.getSource().getPlayerOrException(), "Gamble") ? 1 : 0)
+            .then(admin("odds").executes(c -> { rules(c, "The Den now: "); return 1; }))
+            .then(share("derby", (g, v) -> new Gamble(v, g.heist(), g.reels(), g.maxDivine(), g.maxCoins(), g.open())))
+            .then(share("heist", (g, v) -> new Gamble(g.derby(), v, g.reels(), g.maxDivine(), g.maxCoins(), g.open())))
+            .then(share("reels", (g, v) -> new Gamble(g.derby(), g.heist(), v, g.maxDivine(), g.maxCoins(), g.open())))
+            .then(most("maxgod", Gamble.DIVINE_LIMIT, (g, v) -> new Gamble(g.derby(), g.heist(), g.reels(), v, g.maxCoins(), g.open())))
+            .then(most("maxcoins", Gamble.COIN_LIMIT, (g, v) -> new Gamble(g.derby(), g.heist(), g.reels(), g.maxDivine(), v, g.open())))
+            .then(admin("on").executes(c -> open(c, true))).then(admin("off").executes(c -> open(c, false)))
+            .then(admin("reset").executes(c -> gamble(c, Gamble.DEFAULT)));
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> share(String name, BiFunction<Gamble, Double, Gamble> change) {
+        return admin(name).then(Commands.argument("percent", DoubleArgumentType.doubleArg(10, 100))
+            .executes(c -> gamble(c, change.apply(settings(c).gamble(), DoubleArgumentType.getDouble(c, "percent") / 100))));
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> most(String name, int limit, BiFunction<Gamble, Integer, Gamble> change) {
+        return admin(name).then(Commands.argument("bet", IntegerArgumentType.integer(1, limit))
+            .executes(c -> gamble(c, change.apply(settings(c).gamble(), IntegerArgumentType.getInteger(c, "bet")))));
+    }
+
+    private static int open(CommandContext<CommandSourceStack> c, boolean open) {
+        var g = settings(c).gamble();
+        return gamble(c, new Gamble(g.derby(), g.heist(), g.reels(), g.maxDivine(), g.maxCoins(), open));
+    }
+
+    private static int gamble(CommandContext<CommandSourceStack> c, Gamble next) {
+        settings(c).gamble(next);
+        GloryMod.LOGGER.warn("Glory SHOP ADMIN {} set gambling {}", c.getSource().getTextName(), next);
+        GloryShop.refresh(c.getSource().getServer());
+        rules(c, "Saved. The Den now: ");
+        return 1;
+    }
+
+    private static void rules(CommandContext<CommandSourceStack> c, String lead) {
+        var g = settings(c).gamble();
+        say(c, lead + (g.open() ? "{+open}" : "{-closed}") + ". Given back in the long run: derby **" + number(g.derby() * 100) + "%**, heist **" + number(g.heist() * 100) + "%**, reels **"
+            + number(g.reels() * 100) + "%**. Largest bet: **" + g.maxDivine() + " God Coins** or **" + eternia.economy.Money.format(g.maxCoins()) + "**.");
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> admin(String name) {

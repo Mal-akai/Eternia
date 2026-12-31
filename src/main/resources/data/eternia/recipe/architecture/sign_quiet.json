@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_slab",
+    "minecraft:fern"
+  ],
+  "result": {
+    "id": "eternia:sign_quiet",
+    "count": 2
+  }
+}

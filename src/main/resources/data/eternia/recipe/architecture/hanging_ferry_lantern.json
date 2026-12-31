@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:cobbled_deepslate",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:hanging_ferry_lantern",
+    "count": 1
+  }
+}

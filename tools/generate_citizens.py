@@ -245,6 +245,27 @@ def court():
     s.d(sleeves, rows(GREY, 6, 10, .4)).o(sleeves, rows(LINEN, 9, 10, .4)).o("body", neck(LINEN, .6)).o("jacket", lambda f, x, y, w, h: (LINEN, .5) if f in ("north", "south") and x in (0, 7) and y < 12 or f == "up" and x in (0, 7) else None)
     s.o("skirt", lambda f, x, y, w, h: (LINEN, .3) if side(f) and y == 10 else None).belt(BROWN).done()
 
+OILCLOTH = ramp("2a2a22", "3f3f31", "5a5842", "777355", "938e6c", "b0aa86")
+def river():
+    """Ordel dresses for the weather: a dyed oilcloth coat and hat, the brown coat and sash of an office, and a watch that can swim."""
+    arms, sleeves, legs, over = "rarm larm", "rsleeve lsleeve", "rleg lleg", "rpants lpants"
+    def shoulders(r, t=.5): return lambda f, x, y, w, h: (r, t) if f == "up" else None
+    # A long coat with a cape over the shoulders, wooden toggles, high boots and a hat that lets the rain run off.
+    s = Suit("oilcoat").trousers(BROWN).boots(LEATHER, 6).d("body", every(GREY, 0)).d(arms, rows(GREY, 0, 10, .2, False)).d(arms, shoulders(GREY, .5)).o("body", neck(LINEN, .3))
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .6) if f == "up" or side(f) and y < 4 and not (f == "north" and x in (3, 4) and y < 2) else (GREY, .1) if side(f) and y >= 5 and not (f == "north" and x == 4) else None)
+    s.d(over, lambda f, x, y, w, h: (GREY, .1 - (.6 if x == 1 else 0)) if side(f) and y < 5 else None).o("jacket", lambda f, x, y, w, h: LEATHER[4] if f == "north" and x in (3, 4) and y in (5, 7) else (OILCLOTH, -.4) if side(f) and y == 4 else None)
+    s.d(sleeves, rows(GREY, 7, 10, .5)).d("brim", every(GREY, .2)).d("top", lambda f, x, y, w, h: (GREY, .4) if f == "up" or y > 0 else None).o("top", rows(OILCLOTH, 4, 5, 0)).belt(LEATHER, 9).done()
+    # The working coat of someone who was elected: cuffs rolled up, a narrow sash across, a pen in the pocket.
+    s = Suit("sash").trousers(DARK).boots(LEATHER, 7).o("body", lambda f, x, y, w, h: (LINEN, .4) if f == "north" and x in (3, 4) and y < 7 else (BROWN, .4 - (.6 if y in (6, 9) else 0))).o(arms, rows(BROWN, 0, 6, .3, False)).o(arms, shoulders(BROWN, .6)).o(arms, rows(LINEN, 6, 8, .5))
+    s.o(over, lambda f, x, y, w, h: (BROWN, .1) if side(f) and y < 4 and not (f == "north" and x in (0, 3)) else None)
+    s.o(sleeves, rows(BROWN, 5, 7, .9)).d("jacket", lambda f, x, y, w, h: (GREY, .9) if f == "north" and abs((x * 1.4 + 1) - y) < 1.3 or f == "south" and abs(((7 - x) * 1.4 + 1) - y) < 1.3 else None)
+    s.o("jacket", lambda f, x, y, w, h: WHITE[5] if f == "north" and (x, y) in ((6, 3), (6, 4)) else GOLD[4] if f == "north" and (x, y) == (6, 2) else None).belt(LEATHER, 10).done()
+    # Quilted cloth, a cork vest and a flat steel hat; on the chest a white bridge over a wave.
+    s = Suit("riverwatch").trousers(DARK).boots(LEATHER, 5).d("body", lambda f, x, y, w, h: (GREY, .1 - ((x + y) % 3 == 0) * .7)).d(arms, lambda f, x, y, w, h: (GREY, .2 - ((x + y) % 3 == 0) * .7) if f == "up" or side(f) and y < 9 else None)
+    s.o(sleeves, rows(LEATHER, 7, 11, .2, False)).o("jacket", lambda f, x, y, w, h: (FUR, .7 - (y % 3 == 2) * .8) if f == "up" or f in ("north", "south") and 0 < x < 7 and y < 9 or f in ("east", "west") and 1 < y < 9 else None)
+    s.o("jacket", lambda f, x, y, w, h: WHITE[5] if f == "north" and (y == 3 and 2 <= x <= 5 or y == 4 and x in (1, 2, 5, 6)) else (86, 132, 190) if f == "north" and y == 6 and 1 <= x <= 6 and x % 3 else None)
+    s.d(over, lambda f, x, y, w, h: (GREY, 0) if side(f) and y < 3 else None).o("brim", every(STEEL, .1)).o("top", lambda f, x, y, w, h: (STEEL, .5) if f == "up" or y > 1 else None).belt().done()
+
 TEAL = (92, 206, 196)
 def badges():
     """The eight Great Houses, six by six on the chest: told apart by shape first and colour second."""
@@ -284,6 +305,6 @@ def sheet(path):
     out.resize((out.width * 5, out.height * 5), Image.NEAREST).save(path)
 
 OUT.mkdir(parents=True, exist_ok=True)
-people(); hair(); clothes(); court(); badges()
+people(); hair(); clothes(); court(); river(); badges()
 print(len(LAYERS), "layers")
 if len(sys.argv) > 1: sheet(sys.argv[1])

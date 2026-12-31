@@ -48,6 +48,7 @@ final class Laws {
     static void skills(Map<String, Uniques.Skill> out) {
         Borrow.skills(out); Encore.skills(out); Simon.skills(out); Snip.skills(out);
         No.skills(out); Even.skills(out); Sea.skills(out); Lights.skills(out); NextLaws.skills(out); ThirdLaws.skills(out); Cataclysms.skills(out); FourthLaws.skills(out);
+        LastLaws.skills(out);
     }
 
     static void register() {
@@ -68,17 +69,20 @@ final class Laws {
             if (!e.isCanceled()) NextLaws.incoming(e);
             if (!e.isCanceled()) ThirdLaws.incoming(e);
             if (!e.isCanceled()) FourthLaws.incoming(e);
+            if (!e.isCanceled()) Rule.incomingAll(e);
         });
+        bus.addListener(EventPriority.LOWEST, (LivingDamageEvent.Pre e) -> { if (e.getEntity().level() instanceof ServerLevel && !e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) Rule.soakAll(e); });
         bus.addListener((LivingDamageEvent.Post e) -> {
             if (!(e.getEntity().level() instanceof ServerLevel)) return;
-            Encore.dealt(e); Even.dealt(e); Snip.dealt(e); No.dealt(e); NextLaws.dealt(e); ThirdLaws.dealt(e);
+            quarrel(e); Encore.dealt(e); Even.dealt(e); Snip.dealt(e); No.dealt(e); NextLaws.dealt(e); ThirdLaws.dealt(e); Rule.dealtAll(e);
         });
         bus.addListener(EventPriority.LOW, (LivingHealEvent e) -> {
             if (e.getEntity().level() instanceof ServerLevel && (No.unhealed(e.getEntity()) || Snip.unhealed(e.getEntity()) || NextLaws.unhealed(e.getEntity()))) e.setCanceled(true);
             if (!e.isCanceled()) ThirdLaws.heal(e);
+            if (!e.isCanceled() && e.getEntity().level() instanceof ServerLevel) Rule.healAll(e);
         });
         bus.addListener((MobEffectEvent.Applicable e) -> {
-            if (e.getEntity().level() instanceof ServerLevel && (No.refuses(e) || Snip.refuses(e) || ThirdLaws.refuses(e) || FourthLaws.refuses(e))) e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+            if (e.getEntity().level() instanceof ServerLevel && (No.refuses(e) || Snip.refuses(e) || ThirdLaws.refuses(e) || FourthLaws.refuses(e) || Rule.refusesAll(e))) e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
         });
         bus.addListener((LivingChangeTargetEvent e) -> {
             var t = e.getNewAboutToBeSetTarget();
@@ -86,10 +90,13 @@ final class Laws {
             if (!e.isCanceled()) NextLaws.target(e);
             if (!e.isCanceled()) ThirdLaws.target(e);
             if (!e.isCanceled()) FourthLaws.target(e);
+            if (!e.isCanceled() && e.getNewAboutToBeSetTarget() != null) Rule.targetAll(e);
         });
         bus.addListener((ExplosionEvent.Start e) -> { if (e.getLevel() instanceof ServerLevel l && No.still(l, e.getExplosion().center())) e.setCanceled(true); });
         Conjured.register();
-        bus.addListener(EventPriority.HIGH, (LivingDeathEvent e) -> ThirdLaws.dies(e));
+        bus.addListener((net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck e) -> Glows.spawns(e));
+        bus.addListener(EventPriority.HIGH, (LivingDeathEvent e) -> { ThirdLaws.dies(e); if (!e.isCanceled()) Rule.diesAll(e); });
+        bus.addListener((net.neoforged.neoforge.event.entity.living.LivingDropsEvent e) -> Rule.dropsAll(e));
         bus.addListener(EventPriority.LOWEST, (LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) leave(p); });
     }
 
@@ -124,16 +131,16 @@ final class Laws {
             QUEUE.removeIf(x -> x.at <= Uniques.now(x.by.level()) && due.add(x));
             for (var x : due) if (x.by.isAlive() && !x.by.isRemoved()) x.what.run();
         }
-        Simon.tick(); Snip.tick(); No.tick(); Even.tick(); Sea.tick(); Lights.tick(); NextLaws.tick(); ThirdLaws.tick(); FourthLaws.tick();
+        Simon.tick(); Snip.tick(); No.tick(); Even.tick(); Sea.tick(); Lights.tick(); NextLaws.tick(); ThirdLaws.tick(); FourthLaws.tick(); Rule.tickAll();
     }
     static void tick(ServerPlayer p) { Borrow.tick(p); Sea.tick(p); Lights.tick(p); NextLaws.tick(p); ThirdLaws.tick(p); }
 
     static void leave(ServerPlayer p) {
         QUEUE.removeIf(x -> x.by == p);
-        Borrow.leave(p); Encore.leave(p); Simon.leave(p); Snip.leave(p); No.leave(p); Even.leave(p); Sea.leave(p); Lights.leave(p); NextLaws.leave(p); ThirdLaws.leave(p); FourthLaws.leave(p);
+        Borrow.leave(p); Encore.leave(p); Simon.leave(p); Snip.leave(p); No.leave(p); Even.leave(p); Sea.leave(p); Lights.leave(p); NextLaws.leave(p); ThirdLaws.leave(p); FourthLaws.leave(p); Rule.leave(p);
     }
     /** Launch test only. */
-    static void forgetAll() { QUEUE.clear(); Borrow.forgetAll(); Encore.forgetAll(); Simon.forgetAll(); Snip.forgetAll(); No.forgetAll(); Even.forgetAll(); Sea.forgetAll(); Lights.forgetAll(); NextLaws.forgetAll(); ThirdLaws.forgetAll(); FourthLaws.forgetAll(); }
+    static void forgetAll() { QUEUE.clear(); FEUDS.clear(); eternia.combat.Duel.forgive(); Borrow.forgetAll(); Encore.forgetAll(); Simon.forgetAll(); Snip.forgetAll(); No.forgetAll(); Even.forgetAll(); Sea.forgetAll(); Lights.forgetAll(); NextLaws.forgetAll(); ThirdLaws.forgetAll(); FourthLaws.forgetAll(); Rule.forgetAll(); }
 
     // ---- what they share ----
 
@@ -152,8 +159,24 @@ final class Laws {
     static boolean friend(ServerPlayer p, LivingEntity e) { return e == p || p.isAlliedTo(e) || pet(p, e) || e instanceof ServerPlayer o && !p.canHarmPlayer(o); }
     static List<LivingEntity> foes(ServerPlayer p, double r) { return Abilities.foes(p, r).stream().filter(e -> !Doubles.is(e) && !friend(p, e)).toList(); }
     static LivingEntity foe(ServerPlayer p, double range) { var t = Abilities.target(p, range); return t == null || Doubles.is(t) || friend(p, t) ? null : t; }
-    /** The player, every player near them and their own animals. */
-    static List<LivingEntity> company(ServerPlayer p, double r) { return around(p.level(), p.position(), r).stream().filter(e -> e == p || e instanceof ServerPlayer || p.isAlliedTo(e) || pet(p, e)).toList(); }
+    /** For rings that burn and heal at once: Duel.rivals, or one has struck the other in the last 30 seconds. Wider, so that nobody is burned and healed by the same ring. */
+    private static final int GRUDGE = 600;
+    private static final Map<java.util.Set<java.util.UUID>, Long> FEUDS = new java.util.HashMap<>();
+    static boolean rivals(ServerPlayer p, ServerPlayer o) {
+        if (p == o) return false;
+        if (eternia.combat.Duel.rivals(p, o)) return true;
+        Long last = FEUDS.get(java.util.Set.of(p.getUUID(), o.getUUID()));
+        return last != null && Uniques.now(p.level()) - last < GRUDGE && p.canHarmPlayer(o);
+    }
+    /** A ring that burns both of them must not keep a quarrel alive for ever: magic starts one, but only blows and shots make it last. */
+    private static void quarrel(LivingDamageEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer v) || !(e.getSource().getEntity() instanceof ServerPlayer by) || v == by || e.getInflictedDamage() <= 0) return;
+        if (rivals(by, v) && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC)) return;
+        FEUDS.values().removeIf(at -> Uniques.now(v.level()) - at >= GRUDGE);
+        FEUDS.put(java.util.Set.of(v.getUUID(), by.getUUID()), Uniques.now(v.level()));
+    }
+    /** The player, every player near them who isn't fighting them, and their own animals. */
+    static List<LivingEntity> company(ServerPlayer p, double r) { return around(p.level(), p.position(), r).stream().filter(e -> e == p || e instanceof ServerPlayer o && !rivals(p, o) || p.isAlliedTo(e) || pet(p, e)).toList(); }
     static List<LivingEntity> around(ServerLevel l, Vec3 at, double r) {
         return l.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r + 1), e -> e.isAlive() && !(e instanceof ArmorStand) && !eternia.death.Fallen.figure(e) && !Doubles.is(e) && e.position().distanceToSqr(at) <= r * r
             && !(e instanceof ServerPlayer o && (o.isSpectator() || o.isCreative())));

@@ -203,6 +203,13 @@ public final class Progress {
         apply(p);
     }
 
+    /** Skills that are recharging are ready this many ticks sooner, or later if it is below 0. */
+    public static void hurry(ServerPlayer p, int ticks) {
+        var mine = COOLDOWNS.get(p.getUUID()); long now = p.level().getGameTime();
+        if (mine == null) return;
+        mine.replaceAll((id, cd) -> cd[0] <= now ? cd : new long[]{cd[0] - ticks, Math.max(cd[1], cd[0] - ticks - now)});
+        sync(p);
+    }
     /** Every skill is ready again at once. */
     public static void recharged(ServerPlayer p) { COOLDOWNS.remove(p.getUUID()); sync(p); }
 
@@ -312,6 +319,7 @@ public final class Progress {
         String refusal = eternia.magic.Magic.blocked(p, ability.id());
         if (refusal == null) refusal = eternia.race.Demon.blocked(p, ability.id());
         if (refusal == null) refusal = eternia.race.Legends.silenced(p, ability);
+        if (refusal == null) refusal = eternia.unique.Uniques.muted(p);
         if (ability.fuel() == Ability.Fuel.MANA && eternia.science.Jammer.jams(p)) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.WHY)); return; }
         if (ability.fuel() != Ability.Fuel.STAMINA && eternia.science.Jammer.bursts(p)) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.why(p))); return; }
         if (refusal != null) { p.sendOverlayMessage(Component.literal(refusal)); return; }

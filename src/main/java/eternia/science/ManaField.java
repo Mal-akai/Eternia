@@ -63,7 +63,7 @@ final class ManaField extends SavedData {
         for (var d : Direction.values())
             for (int r = 1; r <= Grid.Electromagnet.REACH; r++) {
                 var q = at.relative(d, r);
-                if (!l.isLoaded(q)) break;
+                if (!eternia.world.Loaded.at(l, q)) break;
                 var s = l.getBlockState(q);
                 if (s.getBlock() instanceof BarMagnet) {
                     var north = s.getValue(BarMagnet.FACING);
@@ -103,7 +103,7 @@ final class ManaField extends SavedData {
     static BlockPos iron(ServerLevel l, BlockPos magnet, Direction south, int reach) {
         for (int r = 1; r <= reach; r++) {
             var q = magnet.relative(south, r);
-            if (!l.isLoaded(q)) return null;
+            if (!eternia.world.Loaded.at(l, q)) return null;
             var s = l.getBlockState(q);
             if (Metals.capacity(s) > 0) return q;
             if (s.getBlock() instanceof BarMagnet) return null;
@@ -135,7 +135,7 @@ final class ManaField extends SavedData {
     private void step(ServerLevel l, long now, long key) {
         var at = BlockPos.of(key);
         var c = cells.get(key);
-        if (c == null || !l.isLoaded(at)) return;
+        if (c == null || !eternia.world.Loaded.at(l, at)) return;
         double cap = Metals.capacity(l.getBlockState(at));
         if (cap <= 0) { toLand(l, at, c.mana); cells.remove(key); setDirty(); return; }   // mined or replaced
         if (Voids.over(l, Vec3.atCenterOf(at))) { cells.remove(key); setDirty(); return; }   // a void draws it all out at once
@@ -186,7 +186,7 @@ final class ManaField extends SavedData {
             var s = queue.poll();
             for (var d : Direction.values()) {
                 var q = s.at.relative(d);
-                if (!l.isLoaded(q) || seen.contains(q.asLong())) continue;
+                if (!eternia.world.Loaded.at(l, q) || seen.contains(q.asLong())) continue;
                 var state = l.getBlockState(q);
                 double good = Metals.conducts(state);
                 if (good > 0 && s.ohms < LINE) { line = true; seen.add(q.asLong()); queue.add(new Stop(q, s.ohms + 1 / good)); }

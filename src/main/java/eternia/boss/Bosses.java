@@ -128,7 +128,7 @@ public final class Bosses {
     /** Dry, fairly level sand with nothing built on it. */
     static boolean fits(ServerLevel w, BlockPos at) {
         for (int x = -2; x <= 2; x += 2) for (int z = -2; z <= 2; z += 2) {
-            BlockPos q = at.offset(x, 0, z); if (!w.isLoaded(q)) return false; q = top(w, q);
+            BlockPos q = at.offset(x, 0, z); if (!eternia.world.Loaded.at(w, q)) return false; q = top(w, q);
             if (Math.abs(q.getY() - at.getY()) > 1 || !w.getFluidState(q.below()).isEmpty()) return false;
         }
         return w.canSeeSky(at) && Seasons.natural(w, at);

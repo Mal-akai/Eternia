@@ -117,7 +117,7 @@ final class Atom extends SavedData {
             var r = e.getValue();
             var q = BlockPos.of(e.getKey());
             double d = Vec3.atCenterOf(q).distanceToSqr(at.add(0, 1, 0));
-            if (r.power + r.decay < 1000 || d > 144 || !l.isLoaded(q)) continue;
+            if (r.power + r.decay < 1000 || d > 144 || !eternia.world.Loaded.at(l, q)) continue;
             sum += (r.power + r.decay) / HEAT * leaks(l, q) * 6 / Math.max(1, d / 4);
         }
         return sum < .0005 ? 0 : sum;
@@ -325,7 +325,7 @@ final class Atom extends SavedData {
             while (!queue.isEmpty() && been.size() < 512) {
                 var from = queue.poll();
                 for (var q : BlockPos.betweenClosed(from.offset(-1, -1, -1), from.offset(1, 1, 1))) {
-                    if (!q.closerThan(at, CRATER) || !l.isLoaded(q) || !signals(l.getBlockState(q)) || !been.add(q.immutable())) continue;
+                    if (!q.closerThan(at, CRATER) || !eternia.world.Loaded.at(l, q) || !signals(l.getBlockState(q)) || !been.add(q.immutable())) continue;
                     queue.add(q.immutable());
                 }
             }
