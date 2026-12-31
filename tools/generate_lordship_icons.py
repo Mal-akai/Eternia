@@ -1,10 +1,9 @@
 from PIL import Image,ImageDraw
 from pathlib import Path
-out=Path('src/main/resources/assets/eternia/textures/gui/lordship_atlas.png'); im=Image.new('RGBA',(128,16))
+out=Path('tools/icon_glyphs/lordship_atlas.png'); im=Image.new('RGBA',(128,16))
 def tile(i, palette, lines, polys):
   a=Image.new('RGBA',(16,16));d=ImageDraw.Draw(a)
   dark,mid,hi=palette
-  d.polygon([(3,0),(12,0),(15,3),(15,12),(12,15),(3,15),(0,12),(0,3)],fill='#14202a',outline=dark)
   for xy,c in polys:d.polygon(xy,fill=palette[c],outline=dark)
   for xy,c,w in lines:d.line(xy,fill=palette[c],width=w)
   im.alpha_composite(a,(i*16,0))
@@ -18,3 +17,4 @@ tile(5,blue,[([(5,8),(4,11)],2,1), ([(8,8),(7,12)],2,1), ([(11,8),(10,11)],2,1)]
 tile(6,red,[([(3,12),(12,3)],2,1)], [([(3,3),(8,3),(8,8),(3,8)],1), ([(8,8),(13,8),(13,13),(8,13)],1)])
 tile(7,red,[([(2,8),(14,8)],2,1)], [([(2,3),(7,3),(7,7),(2,7)],1), ([(9,9),(14,9),(14,13),(9,13)],1), ([(4,4),(5,4),(5,5),(4,5)],2), ([(11,10),(12,10),(12,11),(11,11)],2)])
 im.save(out)
+import icon_plates; icon_plates.build('lordship_atlas')   # the game's texture: the same glyphs on their plates

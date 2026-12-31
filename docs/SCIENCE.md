@@ -304,11 +304,11 @@ Correction 3 at work: magnets with the same pole turned inward cancel in the mid
 
 An Atom Bomb in a jacket of Star Metal, with the same 30 seconds that **anyone can stop by hand**. Splitting atoms gives about 5% of its energy to neutrinos. They fly through whole planets. Here they feel Mana, and the jacket calls it in.
 
-**The wave.** Each molecule they tear apart shakes the Mana around it, and that tears the next one. So the break runs outward through the land's own Mana, **5,000 blocks in every direction at 100 blocks a second**, until it is too thin to go on. **Everyone within 5,000 blocks is warned when the clock starts**, with their distance and how long the wave takes to reach them.
+**The circle.** Each molecule they tear apart shakes the Mana around it, and that tears the next one. So the break runs outward through the land's own Mana until it is too thin: **128 blocks**, in 4 seconds. For a second and a half before it, light is drawn in from the whole circle. **Everyone within 400 blocks is told when the clock starts** whether they are inside the circle, and how far they have to run.
 
-- **Harm goes with the Mana in the land:** 400 in the middle, 256 at 1,000 blocks, 100 at 2,500, 16 at 4,000, and half of that where the land has half its Mana. Armour is made of molecules too, so it does not help.
-- **No wall helps. Land drained of Mana does.** Under 5% nothing happens there at all, not even to the grass. Magnets or spells can drain a shelter beforehand: one piece of land is 64 by 64 blocks and holds 160 Mana. Another world is safe as well, and so is the capital.
-- **Within 64 blocks matter itself comes apart** and leaves a clean hole with a glowing edge. Out to 1,200 blocks the top of the land is carried off, up to 6 blocks deep. **Out to 5,000 everything that grows is gone** and the soil is dust. Within 5 blocks of anything built, land stays, unless an admin allows it with `/disaster builds true`. Bedrock and water stay.
+- **Harm goes with the Mana in the land:** 400 × share of Mana × (1 − (distance / 128)²). That is 400 in the middle, 300 at 64 blocks and 156 at 100. Armour is made of molecules too, so it does not help.
+- **No wall helps. Land drained of Mana does.** Under 5% nothing happens there at all. One piece of land is 64 by 64 blocks and holds 160 Mana. Another world is safe as well, and so is the capital.
+- **Within 64 blocks matter itself comes apart** and leaves a clean hole with a glowing edge. **Outside the hole the land is not touched.** Within 5 blocks of anything built, land stays, unless an admin allows it with `/disaster builds true`. Bedrock and water stay.
 - No blast, no fire, no fallout.
 
 **The Mana void.** All the Mana the wave ran through is gone: it turned into the energy that broke things. Land without any is a hole that Mana runs into, so for as long as you stand in it:
@@ -318,7 +318,7 @@ An Atom Bomb in a jacket of Star Metal, with the same 30 seconds that **anyone c
 - Charged iron is empty at once, and Mana given to the land is gone.
 - **Fists, Stamina, guns and machines work as always.** A Mana Battery is sealed, so it keeps its charge.
 
-It stays whole for one Minecraft day, then **closes from its edge, 100 blocks a day**, so the middle is free after 51 days (17 hours of play). The land behind the edge starts at nothing and fills at its usual pace. What grew there does not come back by itself. Admins: `/science void clear` closes every void in the world you are in.
+It stays whole for one Minecraft day, then **closes from its edge, about 21 blocks a day**, so the middle is free after 7 days (a bit over 2 hours of play). The land behind the edge starts at nothing and fills at its usual pace. Admins: `/science void clear` closes every void in the world you are in.
 
 Nothing far away is loaded for any of this: a void is a circle and a time, and land is changed when somebody comes near it.
 
