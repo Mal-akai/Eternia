@@ -1,5 +1,4 @@
 package eternia.progress;
-import eternia.port.PortGui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 
@@ -19,7 +18,7 @@ final class LordshipIcons {
             default -> -1;
         };
         if(tile<0)return false;
-        PortGui.blit(g,ATLAS,x,y,size,size,16*tile,0,16,16,128,16);
+        AbilityIcons.plate(g,ATLAS,x,y,size,tile,0,8,1);
         return true;
     }
 }

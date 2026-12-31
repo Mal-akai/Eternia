@@ -1,3 +1,9 @@
+# Every ability icon on a dark plate — 30 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- All 1,010 ability, skill and spell icons stand on the dark eight-sided plate of the evolved Lordship skills, with a rim in the icon's own colour. Skills without art get an empty plate in the colour of their fuel. Bare 16px glyphs are kept in tools/icon_glyphs; `python3 tools/icon_plates.py` makes the 20px game textures. The icon generators now write glyphs there. Skill list rows are 21px high.
+
 # Four more Guild raven tales — 30 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.
