@@ -154,5 +154,6 @@ if part 2; then
   grep -q "Eternia smoke: car OK" smoke-client.log || fail "driving the car: $(grep -o "car FAILED.*" smoke-client.log | head -1)" smoke-client.log
   grep -q "Eternia smoke: jet OK" smoke-client.log || fail "the Exo-Suit's jet: $(grep -o "jet FAILED.*" smoke-client.log | head -1)" smoke-client.log
   grep -q "Eternia smoke: soul record OK" smoke-client.log || fail "opening a Soul Record" smoke-client.log
+  [ "$(grep -c "Eternia smoke: mana void OK" smoke-client.log)" -ge 2 ] || fail "what a Neutrino Bomb leaves: $(grep -o "mana void FAILED.*" smoke-client.log | head -1)" smoke-client.log
 fi
 echo "SMOKE $side OK"
