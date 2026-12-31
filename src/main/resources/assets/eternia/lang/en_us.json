@@ -665,5 +665,9 @@
   "item.eternia.last_word": "The Last Word",
   "entity.eternia.moltilda": "Moltilda, the Slow Burn",
   "item.eternia.hot_take": "Hot Take",
-  "item.eternia.floor_plan": "Floor Plan"
+  "item.eternia.floor_plan": "Floor Plan",
+  "entity.eternia.pindrop": "Pindrop, the Big Quiet",
+  "item.eternia.inside_voice": "Inside Voice",
+  "item.eternia.quiet_please": "Quiet, Please",
+  "entity.eternia.rib_cage": "Rib Cage"
 }

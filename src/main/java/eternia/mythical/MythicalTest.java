@@ -219,7 +219,7 @@ public final class MythicalTest {
     }
 
     /** Empties the platform and forgets every beast. */
-    private static String again(ServerLevel w, BlockPos at) { clear(w, at); return moltilda(w, at); }
+    private static String again(ServerLevel w, BlockPos at) { clear(w, at); String salamander = moltilda(w, at); clear(w, at); return salamander + "; " + pindrop(w, at); }
     private static String moltilda(ServerLevel w, BlockPos at) {
         art("moltilda", Moltilda.Move.values(), m -> ((Moltilda.Move) m).clip, java.util.List.of("idle", "walk", "dash", "death"),
             java.util.List.of(Anatomy.Zone.HEAD, Anatomy.Zone.NECK, Anatomy.Zone.TAIL, Anatomy.Zone.CRYSTAL, Anatomy.Zone.LEGS), "hot_take", "floor_plan");
@@ -265,13 +265,83 @@ public final class MythicalTest {
             int hearts = w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(at).inflate(40), i -> i.getItem().is(Mythical.FLOOR_PLAN.get())).size(); check(hearts == 1, "she dropped " + hearts + " Floor Plans");
             var p = eternia.dev.Mock.join(w, "architect", at.getX() + .5, at.getY(), at.getZ() + 8.5); float drawn;
             try {
-                var hand = net.minecraft.world.InteractionHand.MAIN_HAND; var heart = new net.minecraft.world.item.ItemStack(Mythical.FLOOR_PLAN.get()); p.setItemInHand(hand, heart); foe.setHealth(1024);
+                var hand = net.minecraft.world.InteractionHand.MAIN_HAND; var heart = new net.minecraft.world.item.ItemStack(Mythical.FLOOR_PLAN.get()); p.setItemInHand(hand, heart); foe.discard(); foe = dummy(w, at.offset(0, 0, 12));   // the old one may have died of her once, and the dead cannot burn
                 check(heart.getItem().use(w, p, hand).consumesAction() && heart.getCount() == 1 && !heart.getItem().use(w, p, hand).consumesAction(), "the Floor Plan's wait");
                 FloorPlan.pulse(p, w, 10); drawn = 1024 - foe.getHealth(); check(drawn > 0 && p.getHealth() == p.getMaxHealth(), "the Floor Plan took " + drawn);
             } finally { eternia.dev.Mock.leave(p); }
             return "Moltilda swam through a wall, set after " + balls + " snowballs, lava " + Math.round(burned) + ", Floor Plan " + Math.round(drawn);
         } finally { if (!b.isRemoved()) b.discard(); }
     }
+
+    private static String pindrop(ServerLevel w, BlockPos at) {
+        art("pindrop", Pindrop.Move.values(), m -> ((Pindrop.Move) m).clip, java.util.List.of("idle", "walk", "dash", "death"),
+            java.util.List.of(Anatomy.Zone.HEAD, Anatomy.Zone.NECK, Anatomy.Zone.TAIL, Anatomy.Zone.CRYSTAL, Anatomy.Zone.LEGS), "inside_voice", "quiet_please");
+        check(exists("textures/entity/mythical/rib_cage.png") && Assets.animations("eternia", "mythical/rib_cage").containsKey("snap"), "no rib cage");
+        check(lives(w, Arrival.PINDROP, net.minecraft.world.level.biome.Biomes.SWAMP) && lives(w, Arrival.PINDROP, net.minecraft.world.level.biome.Biomes.PALE_GARDEN) && !lives(w, Arrival.PINDROP, net.minecraft.world.level.biome.Biomes.PLAINS), "Pindrop has the wrong home");
+        Pindrop b = (Pindrop) Arrival.arrive(Arrival.PINDROP, w, Vec3.atBottomCenterOf(at));
+        check(b != null && b.trueHealth() == MythicalBeast.HEALTH && b.getAttributeValue(Attributes.ATTACK_DAMAGE) == MythicalBeast.ATTACK, "Pindrop's tier");
+        var p = eternia.dev.Mock.join(w, "librarian", at.getX() + .5, at.getY(), at.getZ() + 12.5); p.setPermanentlyInvulnerable(true);   // in the middle of everything below
+        try {
+            LivingEntity foe = dummy(w, at.offset(0, 0, 12)); var blade = w.damageSources().mobAttack(foe); var step = net.minecraft.world.level.gameevent.GameEvent.STEP;
+            check(!b.hurtPart(w, Anatomy.Zone.HEAD, blade, 500), "Pindrop could be hurt while arriving");
+            b.begin(Pindrop.Move.NONE); double steel = lost(w, b, blade), chest = 0; b.damageCooldownTime = 0; float was = b.getHealth(); b.hurtPart(w, Anatomy.Zone.CRYSTAL, blade, 100); chest = (was - b.getHealth()) / b.getMaxHealth() * b.trueHealth();
+            check(steel > 0 && chest > steel * 1.03, "the drum took " + chest + " against " + steel);
+            // Sneaking and wool are silent, running is not, and a snowball is heard where it lands.
+            p.setShiftKeyDown(true); w.gameEvent(p, step, p.position()); check(b.thinks(p) == null, "it heard someone sneak");
+            p.setShiftKeyDown(false); w.gameEvent(step, p.position(), net.minecraft.world.level.gameevent.GameEvent.Context.of(p, Blocks.WOOL.white().defaultBlockState())); check(b.thinks(p) == null, "it heard steps on wool");
+            Quiet.whisper(p); w.gameEvent(p, step, p.position()); check(b.thinks(p) == null, "it heard an Inside Voice");
+            w.gameEvent(p, net.minecraft.world.level.gameevent.GameEvent.BLOCK_PLACE, p.position()); check(p.position().equals(b.thinks(p)), "it did not hear a block being placed");
+            // Struck where it was heard, not where it is.
+            Vec3 old = foe.position(); b.setEnergy(0); b.snapTo(at.getX() + .5, at.getY(), at.getZ() + 5.5, 0, 0); LivingEntity there = dummy(w, at.offset(0, 0, 12)); foe.snapTo(at.getX() + 13.5, at.getY(), at.getZ() + 5.5, 0, 0);
+            b.setLastHurtByMob(foe); b.setTarget(foe); b.hear(w, foe, old, 1); b.begin(Pindrop.Move.KNUCKLE); foe.setHealth(1024);
+            for (int i = 0; i < 20; i++) { b.hear(w, foe, old, 1); turn(b); }
+            check(foe.getHealth() == 1024 && there.getHealth() < 1024, "the fist left " + foe.getHealth() + " and " + there.getHealth() + " where the noise was"); there.discard();
+            // The cage and the pounce, also at the noise.
+            foe.snapTo(old.x, old.y, old.z, 0, 0); b.snapTo(at.getX() + .5, at.getY(), at.getZ() - 8.5, 0, 0); foe.damageCooldownTime = 0; b.hear(w, foe, old, 1); b.begin(Pindrop.Move.CAGE);
+            for (int i = 0; i < 40 && foe.getHealth() == 1024; i++) turn(b);
+            check(foe.getHealth() < 1024 && !w.getEntitiesOfClass(RibCage.class, new AABB(at).inflate(40)).isEmpty(), "no ribs came up"); foe.setHealth(1024); foe.damageCooldownTime = 0;
+            b.begin(Pindrop.Move.NONE); b.setEnergy(0); b.snapTo(at.getX() + .5, at.getY(), at.getZ() - 8.5, 0, 0); foe.snapTo(old.x, old.y, old.z, 0, 0); b.hear(w, foe, old, 1); boolean flew = false;
+            java.util.function.BooleanSupplier air = () -> b.now() == Pindrop.Move.POUNCE && b.getY() > at.getY() + 4;
+            for (int i = 0; i < 400 && !(flew && b.now() != Pindrop.Move.POUNCE); i++) { if (b.now() == Pindrop.Move.NONE) { b.snapTo(at.getX() + .5, at.getY(), at.getZ() - 12.5, 0, 0); foe.snapTo(old.x, old.y, old.z, 0, 0); } if (b.now() != Pindrop.Move.POUNCE) { foe.setHealth(1024); foe.damageCooldownTime = 0; b.setEnergy(0); } b.setTarget(foe); b.setLastHurtByMob(foe); b.hear(w, foe, old, 1); turn(b); flew |= air.getAsBoolean(); }
+            check(flew && foe.getHealth() < 1024 && b.position().distanceTo(old) < 3 && !b.noPhysics && !b.isNoGravity(), "it pounced to " + b.position().subtract(old) + ", its foe kept " + foe.getHealth());
+            // The Hush: quiet is safe, noise is answered.
+            LivingEntity mouse = dummy(w, at.offset(9, 0, 0)); b.begin(Pindrop.Move.NONE); b.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5, 0, 0); foe.snapTo(old.x, old.y, old.z, 0, 0); foe.setHealth(1024); foe.damageCooldownTime = 0; b.begin(Pindrop.Move.HUSH);
+            for (int i = 0; i < 20; i++) { b.setTarget(foe); b.setLastHurtByMob(foe); b.hear(w, foe, foe.position(), 2); turn(b); } check(foe.getHealth() == 1024 && b.din() == 0, "no grace at the start of the Hush");
+            for (int i = 0; i < 60; i++) { turn(b); if (i == 20) b.hear(w, foe, foe.position(), 2); }
+            float shrieked = 1024 - foe.getHealth(); check(b.now() == Pindrop.Move.HUSH && shrieked >= MythicalBeast.ATTACK * .9 && mouse.getHealth() == 1024, "in the Hush the loud one lost " + shrieked + ", the quiet one kept " + mouse.getHealth() + ", " + b.now()); mouse.discard();
+            for (int i = 0; i < 120 && b.now() == Pindrop.Move.HUSH; i++) turn(b); check(b.now() != Pindrop.Move.DEAF && b.energy() <= 25, "a quiet Hush ended as " + b.now());
+            // Two real bells, rung over and over, do not wear it down alone; three do.
+            var change = net.minecraft.world.level.gameevent.GameEvent.BLOCK_CHANGE; int[] bells = {0};
+            for (int n = 1; n <= 3; n += 2) {
+                b.begin(Pindrop.Move.HUSH); b.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5, 0, 0); for (int i = 0; i < 31; i++) turn(b); was = b.getHealth();
+                for (int i = 0; i < n; i++) w.setBlock(at.offset(-9, 0, i * 3), Blocks.BELL.defaultBlockState(), Block.UPDATE_CLIENTS);
+                for (int r = 0; r < 8 && b.now() == Pindrop.Move.HUSH; r++) { for (int i = 0; i < n; i++) { w.gameEvent(p, change, at.offset(-9, 0, i * 3)); bells[0]++; } for (int i = 0; i < 12 && b.now() == Pindrop.Move.HUSH; i++) turn(b); }
+                check(b.now() == (n == 1 ? Pindrop.Move.HUSH : Pindrop.Move.DEAF), n + " bells left it " + b.now() + " with a din of " + b.din());
+                if (n == 1) bells[0] = 0; else check(was - b.getHealth() > b.getMaxHealth() * .049, "being deafened was free");
+            }
+            for (int i = 0; i < 3; i++) w.setBlock(at.offset(-9, 0, i * 3), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+            double open = lost(w, b, blade); check(open > steel * 2.4, "deafened, a blow took " + open + " against " + steel);
+            for (int i = 0; i < 200 && b.now() == Pindrop.Move.DEAF; i++) turn(b); b.begin(Pindrop.Move.NONE); b.setTarget(foe); b.setEnergy(0); for (int i = 0; i < 12; i++) { b.tickCount += 20; b.hear(w, foe, foe.position(), 12); } check(b.energy() == 0, "its ears do not ring: " + b.energy());
+            b.setHealth(b.getMaxHealth() * .7f); turn(b); check(b.outbursts() == 1 && b.now() == Pindrop.Move.WAIL, "no outburst at a quarter: " + b.now());
+            var out = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, w.registryAccess()); b.addAdditionalSaveData(out);
+            var copy = Mythical.PINDROP.get().create(w, EntitySpawnReason.COMMAND); copy.readAdditionalSaveData(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, w.registryAccess(), out.buildResult())); check(copy.outbursts() == 1, "a reload forgot the outburst");
+            b.begin(Pindrop.Move.NONE); b.damageCooldownTime = 0; b.hurtPart(w, Anatomy.Zone.HEAD, blade, 1_000_000); check(b.isDeadOrDying(), "Pindrop would not die");
+            for (int i = 0; i < 140 && !b.isRemoved(); i++) b.tickDeath();
+            check(b.isRemoved() && Ledger.of(w).rest("pindrop", w.getGameTime()) > Mythical.REST - 100, "a defeated Pindrop does not rest");
+            int hearts = w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(at).inflate(40), i -> i.getItem().is(Mythical.QUIET_PLEASE.get())).size(); check(hearts == 1, "it dropped " + hearts + " hearts");
+            // Its two items.
+            p.setPermanentlyInvulnerable(false); p.setHealth(p.getMaxHealth());   // nothing hunts what it cannot hurt
+            var hand = net.minecraft.world.InteractionHand.MAIN_HAND; var raider = EntityTypes.VINDICATOR.create(w, EntitySpawnReason.COMMAND); raider.snapTo(p.getX() + 3, p.getY(), p.getZ(), 0, 0); w.addFreshEntity(raider);
+            var whistle = new net.minecraft.world.item.ItemStack(Mythical.INSIDE_VOICE.get(), 2); p.setItemInHand(hand, whistle); check(whistle.getItem().use(w, p, hand).consumesAction() && whistle.getCount() == 1, "Inside Voice");
+            raider.setTarget(p); check(raider.getTarget() == null, "a vindicator noticed an Inside Voice"); raider.setLastHurtByMob(p); raider.setTarget(p); check(raider.getTarget() == p, "a vindicator forgave being hit");
+            var heart = new net.minecraft.world.item.ItemStack(Mythical.QUIET_PLEASE.get()); p.setItemInHand(hand, heart); check(heart.getItem().use(w, p, hand).consumesAction() && heart.getCount() == 1 && !heart.getItem().use(w, p, hand).consumesAction(), "the wait of Quiet, Please");
+            float hp = raider.getHealth(); foe.damageCooldownTime = 0; foe.hurtServer(w, w.damageSources().mobAttack(raider), 3); check(raider.getHealth() < hp, "Quiet, Please let a vindicator fight");
+            return "Pindrop heard no sneaking, struck the noise, shriek " + Math.round(shrieked) + ", deaf after " + bells[0] + " rings of three bells, both items OK";
+        } finally { eternia.dev.Mock.leave(p); if (!b.isRemoved()) b.discard(); }
+    }
+
+    /** A tick by hand: the world counts them, not the creature. */
+    private static void turn(MythicalBeast b) { b.tickCount++; b.tick(); }
 
     private static void clear(ServerLevel w, BlockPos at) {
         for (var e : w.getEntities((net.minecraft.world.entity.Entity) null, new AABB(at).inflate(90, 60, 90), x -> !(x instanceof net.minecraft.world.entity.player.Player))) e.discard();

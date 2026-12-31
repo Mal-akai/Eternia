@@ -70,6 +70,10 @@ public final class Mythical {
         b -> b.sized(3.4f, 5.4f).eyeHeight(5f).fireImmune().clientTrackingRange(16).updateInterval(1));
     public static final DeferredHolder<EntityType<?>, EntityType<Moltilda>> MOLTILDA = ENTITIES.registerEntityType("moltilda", Moltilda::new, MobCategory.MONSTER,
         b -> b.sized(4.4f, 2.9f).eyeHeight(2.6f).fireImmune().clientTrackingRange(16).updateInterval(1));
+    public static final DeferredHolder<EntityType<?>, EntityType<Pindrop>> PINDROP = ENTITIES.registerEntityType("pindrop", Pindrop::new, MobCategory.MONSTER,
+        b -> b.sized(4.4f, 6.2f).eyeHeight(5.2f).fireImmune().clientTrackingRange(16).updateInterval(1));
+    public static final DeferredHolder<EntityType<?>, EntityType<RibCage>> RIB_CAGE = ENTITIES.registerEntityType("rib_cage", RibCage::new, MobCategory.MISC,
+        b -> b.sized(.5f, 3f).fireImmune().noSave().clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<Deposit>> DEPOSIT = ENTITIES.registerEntityType("gold_deposit", Deposit::new, MobCategory.MISC,
         b -> b.sized(1.4f, 2.2f).fireImmune().noSave().clientTrackingRange(8));
 
@@ -190,6 +194,24 @@ public final class Mythical {
         }
     }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
 
+    static final DeferredItem<Item> INSIDE_VOICE = ITEMS.registerItem("inside_voice", p -> new Note(p, "A whistle. It does the opposite.", "Use: monsters do not notice you for 30 seconds,", "unless you hit them. Your steps make no sound.") {
+        @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (player.getCooldowns().isOnCooldown(stack)) return InteractionResult.FAIL;
+            if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+            Quiet.whisper(p); p.getCooldowns().addCooldown(stack, 20); stack.consume(1, p);
+            return InteractionResult.SUCCESS;
+        }
+    }, () -> new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    static final DeferredItem<Item> QUIET_PLEASE = ITEMS.registerItem("quiet_please", p -> new Note(p, "Pindrop's heart. It is still listening.", "Use: for 8 seconds, any enemy within 10 blocks", "who hurts someone is shrieked at.", "Once a minute. It is never used up.") {
+        @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            if (player.getCooldowns().isOnCooldown(player.getItemInHand(hand))) return InteractionResult.FAIL;
+            if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+            Quiet.please(p); p.getCooldowns().addCooldown(p.getItemInHand(hand), Quiet.WAIT);
+            return InteractionResult.SUCCESS;
+        }
+    }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+
     /** The Main Breaker: to where you look, as lightning. False when there is no room to arrive. */
     static boolean flash(ServerPlayer p) {
         ServerLevel w = p.level(); Vec3 from = p.position(), look = p.getLookAngle(), eye = p.getEyePosition();
@@ -235,12 +257,12 @@ public final class Mythical {
         ENTITIES.register(bus);
         ITEMS.register(bus);
         TABS.register("mythical", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.eternia.mythical")).icon(() -> new ItemStack(TRUST_FUND.get()))
-            .displayItems((params, out) -> List.of(SPARE_CHANGE, TRUST_FUND, LOOSE_WIRE, MAIN_BREAKER, EMBER_ROOT, CINDERHEART, PRISM_SHARD, PRISMHEART, STAGE_PLUME, LAST_WORD, HOT_TAKE, FLOOR_PLAN).forEach(i -> out.accept(i.get()))).build());
+            .displayItems((params, out) -> List.of(SPARE_CHANGE, TRUST_FUND, LOOSE_WIRE, MAIN_BREAKER, EMBER_ROOT, CINDERHEART, PRISM_SHARD, PRISMHEART, STAGE_PLUME, LAST_WORD, HOT_TAKE, FLOOR_PLAN, INSIDE_VOICE, QUIET_PLEASE).forEach(i -> out.accept(i.get()))).build());
         TABS.register(bus);
-        bus.addListener((EntityAttributeCreationEvent e) -> { e.put(AURELITH.get(), Aurelith.attributes().build()); e.put(OHMEN.get(), Ohmen.attributes().build()); e.put(CINDERVOW.get(), Cindervow.attributes().build()); e.put(NACREVEIL.get(), Nacreveil.attributes().build()); e.put(ENCORE.get(), Encore.attributes().build()); e.put(MOLTILDA.get(), Moltilda.attributes().build()); e.put(DEPOSIT.get(), net.minecraft.world.entity.Mob.createMobAttributes().build()); });
+        bus.addListener((EntityAttributeCreationEvent e) -> { e.put(AURELITH.get(), Aurelith.attributes().build()); e.put(OHMEN.get(), Ohmen.attributes().build()); e.put(CINDERVOW.get(), Cindervow.attributes().build()); e.put(NACREVEIL.get(), Nacreveil.attributes().build()); e.put(ENCORE.get(), Encore.attributes().build()); e.put(MOLTILDA.get(), Moltilda.attributes().build()); e.put(PINDROP.get(), Pindrop.attributes().build()); e.put(RIB_CAGE.get(), net.minecraft.world.entity.Mob.createMobAttributes().build()); e.put(DEPOSIT.get(), net.minecraft.world.entity.Mob.createMobAttributes().build()); });
         NeoForge.EVENT_BUS.addListener(Arrival::tick);
         NeoForge.EVENT_BUS.addListener(Mythical::commands);
-        LastWord.install(); FloorPlan.install();
+        LastWord.install(); FloorPlan.install(); Pindrop.install(); Quiet.install();
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) MythicalClient.install(bus);
     }
 
