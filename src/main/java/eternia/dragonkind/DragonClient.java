@@ -14,5 +14,9 @@ public final class DragonClient {
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Dragonkind.INFERNO.get(), ctx -> new eternia.model.client.GeoRenderer<>(ctx, 2.0f));
     }
+    /** A resource pack may light other pixels. */
+    @SubscribeEvent public static void reload(net.neoforged.neoforge.client.event.AddClientReloadListenersEvent event) {
+        event.addListener(Identifier.fromNamespaceAndPath("eternia", "model_glow"), (net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> eternia.model.client.GeoRenderer.forget());
+    }
     // The breath is drawn by BreathView.
 }
