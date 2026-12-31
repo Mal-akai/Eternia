@@ -155,6 +155,11 @@ public final class Bounties {
     }
 
     static int rank(CompoundTag d) { int e = d.getIntOr("esteem", 0), r = 0; while (r + 1 < NEEDS.length && e >= NEEDS[r + 1]) r++; return r; }
+    /** For other systems: this player's Guild rank, 0 (F) to 6 (S), and its letter. */
+    public static int rankOf(ServerPlayer p) { return rank(p.getData(DATA)); }
+    public static String rankName(int rank) { return RANKS[rank]; }
+    /** Guild points for a good deed that was no quest. */
+    public static void esteem(ServerPlayer p, int points) { esteem(p, board(p), points); }
     /** Coins grow 10% with every Guild rank. */
     static int coins(CompoundTag d, Goal g) { return eternia.economy.Money.bountyValue(g.reward().ordinal()) * (10 + rank(d)) / 10; }
 

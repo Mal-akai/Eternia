@@ -59,7 +59,8 @@ public final class Disasters {
         Climate(String title, float heat) { this.title = title; this.heat = heat; }
     }
 
-    static Climate climate(ServerLevel l) {
+    /** The climate event that holds now, NONE most of the time. */
+    public static Climate climate(ServerLevel l) {
         var st = Seasons.state(l);
         if (st.climate.isEmpty() || Seasons.elapsed(l) > st.climateEnd) return Climate.NONE;
         try { return Climate.valueOf(st.climate); } catch (IllegalArgumentException e) { return Climate.NONE; }
