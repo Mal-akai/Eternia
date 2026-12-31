@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:white_wool",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:washing_line",
+    "count": 2
+  }
+}

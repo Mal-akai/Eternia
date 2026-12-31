@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:copper_ingot",
+    "minecraft:lantern",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:bronze_street_lamp",
+    "count": 1
+  }
+}

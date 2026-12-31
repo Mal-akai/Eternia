@@ -5,6 +5,7 @@ import eternia.creature.Roster;
 import eternia.mimic.Kind;
 import eternia.mythical.Aurelith;
 import eternia.mythical.Cindervow;
+import eternia.mythical.Nacreveil;
 import eternia.mythical.Ohmen;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -87,6 +88,11 @@ final class Bestiary {
             + "\n**How to beat it:** {+hit its antlers} until the crown is **Shattered**. It is then helpless for 8 seconds and takes double damage. Hits on the antlers also lower its Memory."
             + "\n**Where to find it:** it walks out of **forests and taigas**. {-Very rare}, and only one lives at a time. It is calm until you come within 20 blocks or hurt it.",
             Cindervow.HEALTH, facts(Cindervow.HEALTH, number(Cindervow.ATTACK), 0, "Very rare, one at a time", "Calm until you come close")));
+        out.add(new Entry(Section.MYTHICAL, "Nacreveil",
+            "**The Prism Weaver.** A white and midnight-blue beast on eight spider legs, with crystals on its back. Every **new direction** you hit it from cuts a facet, and the newest facet splits its light into two beams. The bar is its **Refraction**: {-at eight facets it fires sixteen beams at once}. Stand between them or behind something solid."
+            + "\n**How to beat it:** keep hitting from **one side**, and {+strike the crystals} until they **fracture**. It is then helpless for 8 seconds and takes double damage."
+            + "\n**Where to find it:** **snowy plains, ice spikes, snowy taigas and frozen peaks**. {-Very rare}, and only one lives at a time. It is calm until you come within 20 blocks or hurt it.",
+            Nacreveil.HEALTH, facts(Nacreveil.HEALTH, number(Nacreveil.ATTACK), 0, "Very rare, one at a time", "Calm until you come close")));
         out.add(new Entry(Section.BOSS, "Rentfree",
             "**The House Hunter.** A giant hermit crab that wears buildings. While it has a house, {-every hit lands on the house}. The house also fights: the **cottage** throws embers, the **bell** sends rings along the floor (jump), the **teapot** pours boiling tea (walk around it)."
             + "\n**How to beat it:** {+break its house, then hit the soft crab}. It takes 50% more damage and runs for one of its **two spare houses**. {+Smash the spare ones first} and it has nowhere to go. Make it dash into a wall to crack its house faster."

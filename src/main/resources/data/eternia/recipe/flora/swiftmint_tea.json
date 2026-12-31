@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:swiftmint",
+    "minecraft:honeycomb",
+    "minecraft:glass_bottle",
+    "eternia:swiftmint"
+  ],
+  "result": {
+    "id": "eternia:swiftmint_tea",
+    "count": 1
+  }
+}

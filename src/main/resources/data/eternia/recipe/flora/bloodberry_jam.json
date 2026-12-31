@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:bloodberry",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "eternia:bloodberry_jam",
+    "count": 1
+  }
+}

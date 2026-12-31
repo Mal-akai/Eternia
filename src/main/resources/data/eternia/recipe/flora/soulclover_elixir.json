@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:soulclover",
+    "minecraft:glow_berries",
+    "minecraft:glass_bottle",
+    "eternia:soulclover"
+  ],
+  "result": {
+    "id": "eternia:soulclover_elixir",
+    "count": 1
+  }
+}

@@ -37,13 +37,24 @@ public final class MythrilArmor extends Model<HumanoidRenderState> {
         register(event, Items.LEATHER_BOOTS, EquipmentSlot.FEET, "mythril_boots");
     }
     private static void register(RegisterClientExtensionsEvent event, Item item, EquipmentSlot slot, String path) {
-        var id=Identifier.fromNamespaceAndPath("eternia",path);
-        var cache=new WeakHashMap<Model<?>, MythrilArmor>();
+        String suffix=path.substring("mythril".length());
+        var caches=new java.util.HashMap<String,WeakHashMap<Model<?>, MythrilArmor>>();
         event.registerItem(new IClientItemExtensions() {
             @Override public Model getGenericArmorModel(ItemStack stack, EquipmentClientInfo.LayerType type, Model original) {
                 boolean correct=slot==EquipmentSlot.LEGS ? type==EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS : type==EquipmentClientInfo.LayerType.HUMANOID;
-                if (!correct || !id.equals(stack.get(DataComponents.ITEM_MODEL)) || !(original instanceof HumanoidModel<?> worn)) return original;
-                return cache.computeIfAbsent(worn, key -> new MythrilArmor(worn,shape(slot).bakeRoot()));
+                if (!correct || !(original instanceof HumanoidModel<?> worn)) return original;
+                var selected=stack.get(DataComponents.ITEM_MODEL);
+                if(selected==null||!selected.getNamespace().equals("eternia")||!selected.getPath().endsWith(suffix))return original;
+                String metal=selected.getPath().substring(0,selected.getPath().length()-suffix.length());
+                java.util.function.Function<EquipmentSlot,LayerDefinition> geometry=switch(metal){
+                    case "iron"->IronArmor::shape;case "copper"->CopperArmor::shape;case "gold"->GoldArmor::shape;
+                    case "mythril"->MythrilArmor::shape;case "pure_mythril"->PureMythrilArmor::shape;
+                    case "star_metal"->StarMetalArmor::shape;case "adamantite"->AdamantiteArmor::shape;
+                    case "aetherium"->AetheriumArmor::shape;case "nth_metal"->NthMetalArmor::shape;
+                    default->null;
+                };
+                if(geometry==null)return original;
+                return caches.computeIfAbsent(metal,key->new WeakHashMap<>()).computeIfAbsent(worn,key->new MythrilArmor(worn,geometry.apply(slot).bakeRoot()));
             }
         },item);
     }

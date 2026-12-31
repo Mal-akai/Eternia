@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:royal_marble",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "eternia:gilded_marble",
+    "count": 4
+  }
+}

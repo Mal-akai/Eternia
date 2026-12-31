@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:copper_ingot",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:bronze_lamp_post",
+    "count": 2
+  }
+}

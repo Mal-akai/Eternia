@@ -218,13 +218,13 @@ public final class SmithScreen extends Screen {
         Plan plan=Plan.parse(new String(recipe));
         piece(g,plan,60);
         button(g,0,13,117,90,TOOLS[tool]+"  >");
-        label(g,(tool>=3?"Plate":tool==0?"Blade":"Head")+": four ingots",114,28,WHITE);
+        label(g,(tool>=3&&tool<=6?"Plate":(tool==0||tool==7)?"Blade":"Head")+": four ingots",114,28,WHITE);
         for(int i=0;i<4;i++){
             Metal m=METALS[recipe[i+1]-48];
             socket(g,i+1,112+i%2*92,38+i/2*27,new ItemStack(Smithy.metal(m)),m.label,m.color);
         }
-        label(g,tool>=3?"Reinforcement":tool==0?"Guard":"Binding",114,94,WHITE);
-        label(g,tool>=3?"Lining":"Grip",206,94,WHITE);
+        label(g,tool>=3&&tool<=6?"Reinforcement":(tool==0||tool==7)?"Guard":"Binding",114,94,WHITE);
+        label(g,tool>=3&&tool<=6?"Lining":"Grip",206,94,WHITE);
         Metal support=METALS[recipe[5]-48];
         socket(g,5,112,104,new ItemStack(Smithy.metal(support)),support.label,support.color);
         socket(g,6,204,104,new ItemStack(Smithy.grip(recipe[6]-48)),recipe[6]=='0'?"Oak plank":GRIPS[recipe[6]-48],0xb98654);
@@ -348,7 +348,7 @@ public final class SmithScreen extends Screen {
             g.fillGradient(x+56,y+66,x+246,y+118,0xff2f6a86,0xff0f2438);
             for(int i=0;i<9;i++)rect(g,56+Math.floorMod(i*47+(int)(now/60),182),78+i*4,8+i%3*5,1,0x407fc4dc);
             glow(g,151,92,86,c,.25+.6*hot);
-            tint(g,"pieces",76,71,0,tool*44,150,44,150,308,c);
+            tint(g,"pieces",76,71,0,tool*44,150,44,150,396,c);
             for(int i=0;i<26;i++){   // bubbles come off the hot metal
                 int span=600+i*131%700;double t=(now+i*397L)%span/(double)span;
                 if(i<6+20*hot)rect(g,82+i*53%138,104-(int)(t*36),1+i%2,1+i%2,0xc0d8f4ff);
@@ -360,7 +360,7 @@ public final class SmithScreen extends Screen {
             glow(g,151,66,60,good?0xffc860:FIRE,good?.6:.2);
             art(g,"wheel",115,64,(int)(now/40%8)*73,0,73,73,584,73);
             var pose=g.pose();pose.pushMatrix();pose.translate(x+151,y+57);pose.rotate((float)(off*.006));
-            eternia.port.PortGui.blitTint(g,Identifier.fromNamespaceAndPath("eternia","textures/gui/forge/pieces.png"),-75,-22,0,tool*44,150,44,150,308,mix(tone(work.plan),0xe8e4dc,.4));
+            eternia.port.PortGui.blitTint(g,Identifier.fromNamespaceAndPath("eternia","textures/gui/forge/pieces.png"),-75,-22,0,tool*44,150,44,150,396,mix(tone(work.plan),0xe8e4dc,.4));
             pose.popMatrix();
             for(int i=0;i<(good?7:2);i++)sparks(g,155,66,(now+i*90)%630,good?7:3,(int)((now+i*90)/630)*7+i,good?170:90,true);
         }

@@ -23,11 +23,22 @@ public final class Forging {
     public static final DeferredItem<Item> STARDUST=ITEMS.registerSimpleItem("stardust");
     public static final DeferredItem<Item> AETHERIUM=ITEMS.registerSimpleItem("aetherium_ingot");
     public static final DeferredItem<Item> HILT=ITEMS.registerSimpleItem("relic_hilt");
-    // Initial playtest damage/attack speed only. Engravings and unique relic authorities are a separate system.
+    // Legacy registry weapons retain their IDs. Match a standard native-metal sword.
     public static final DeferredItem<Item> ADAMANTITE_BLADE=ITEMS.registerSimpleItem("adamantite_blade",
-        ()->new Item.Properties().sword(ToolMaterial.NETHERITE,4.0f,-2.4f).fireResistant());
+        ()->new Item.Properties().sword(ToolMaterial.NETHERITE,0f,-2.4f).attributes(legacyStats(24.5,1.6)).fireResistant());
     public static final DeferredItem<Item> HIIHIIROKANE_BLADE=ITEMS.registerSimpleItem("hihiirokane_blade",
-        ()->new Item.Properties().sword(ToolMaterial.NETHERITE,5.0f,-2.4f).fireResistant());
+        ()->new Item.Properties().sword(ToolMaterial.NETHERITE,0f,-2.4f).attributes(legacyStats(36.5,1.6)).fireResistant()
+            .component(net.minecraft.core.component.DataComponents.UNBREAKABLE,net.minecraft.util.Unit.INSTANCE));
+    /** Explicit final tooltip numbers, not a guess at a vanilla material's attack-damage contribution. */
+    public static net.minecraft.world.item.component.ItemAttributeModifiers legacyStats(double damage,double speed){
+        var add=net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE;
+        var slot=net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND;
+        return net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+            .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE,
+                new net.minecraft.world.entity.ai.attributes.AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID,damage-1,add),slot)
+            .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED,
+                new net.minecraft.world.entity.ai.attributes.AttributeModifier(Item.BASE_ATTACK_SPEED_ID,speed-4,add),slot).build();
+    }
     /** Whether this was forged with any Pure Mythril in it. */
     public static boolean pure(ItemStack stack){
         var plan=stack.isEmpty()?null:Heritage.plan(stack);

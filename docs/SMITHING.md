@@ -2,7 +2,7 @@
 
 Sneak and use a smithing table with an empty main hand. Ordinary use still opens vanilla smithing. Bring five metal ingots, one oak plank, leather or Heartwood, and one coal in the main inventory. Creative skips the cost.
 
-1. **Design.** Select a sword, pickaxe, axe, helmet, chestplate, leggings or boots. Left/right clicks cycle forward/back. Each of the first four ingots is 25% of the blade or head. Use up to three different metals there. The fifth makes the guard or binding. Starting consumes materials once. Escape pauses the project. Return to any smithing table to resume.
+1. **Design.** Select a sword, pickaxe, axe, helmet, chestplate, leggings, boots, dagger or warhammer. Left/right clicks cycle forward/back. Each of the first four ingots is 25% of the blade or head. Use up to three different metals there. The fifth makes the guard or binding. Starting consumes materials once. Escape pauses the project. Return to any smithing table to resume.
 2. **Crucible.** Heat or vent until the marker sits in the green band. Skimming removes a piece of slag and cools the crucible. Pour while hot.
 3. **Anvil.** The metal **cools while you think**. A marker swings along the bar: strike a column while it is in the green. A left strike removes one unit; a heavy right strike removes two, but its green is smaller. A mistimed blow costs quality. Reheat before the metal is too cold. Stop at the white mark on each column: going past it leaves a flaw.
 4. **Quench.** Press Temper while the colour is in the green, once per dip.
@@ -36,14 +36,14 @@ Sword damage is for a solid blade with an iron guard at 60% quality. Quality, mi
 | Aetherium | 1 Nth Metal and 3 Star Metal make 2 | 28.5 | magic and Tao |
 | Nth Metal | mythic satchels, or salvage from an Ascendant item | 36.5 | never breaks, steps through walls |
 
-A Perfect blade does half as much again. Axes hit 35% harder than swords and slower.
+A Perfect blade does +50% of its written damage. Axes hit 35% harder than swords and slower. Daggers have 60% of the edge damage but swing at 2.4 base speed; warhammers have 155% of the edge and swing at 0.7. Evolution adds +10% of the original damage per stage, separately from quality.
 
 Every quarter of a piece counts for a quarter of its gift, and all worn pieces add up. A piece only counts where it belongs, so a helmet in the hand does nothing.
 
 - **Mythril and Pure Mythril:** +4% magic damage and 1% of full Mana every five seconds per piece. With two full pieces, Wither is cleared.
 - **Star Metal:** +5% magic damage per piece, doubled at night under open sky. It mends itself and feeds Mana under open sky when it does not rain (the Sun is a star too).
 - **Aetherium:** +8% magic damage and Tao back every five seconds.
-- **Nth Metal:** each piece turns 10% of magic damage that hits you into Tao. A solid piece **never breaks**. A tool or blade that is at least half Nth Metal lets you **sneak and right-click to step through a wall** up to 6 blocks thick, with a 12 second cooldown. Bedrock and the like stop it.
+- **Nth Metal:** each piece absorbs 8% of incoming damage (40% total, 20% in PvP) into current Tao, never maximum Tao; the void and /kill still work. A solid piece **never breaks**. A tool or blade that is at least half Nth Metal lets you **sneak and right-click to step through a wall** up to 6 blocks thick, with a 12 second cooldown. Bedrock and the like stop it.
 
 **Aetherium and Nth Metal need an enchanted forge:** an Engraving Table within 5 blocks of the smithing table.
 
@@ -85,3 +85,15 @@ Rarer metal lasts longer: durability rises with the rank of each of the four por
 ## Scope
 
 Provisional tuning. Three original shared tool models use separate head, fitting and grip tints. Equipment uses vanilla iron or diamond bases and their repair rules. Check models in hand, on the ground and in inventory. The armour silhouette uses the vanilla iron model. Appearance, machine cadence, quality and growth rates need multiplayer playtesting. Materials retain old registry IDs. Do not install alongside a second Eternia jar.
+
+## Round 4: weapon balance and material inlays
+
+The legacy Nth Metal Blade was still a netherite template showing 9 damage. The original item ID now gives 36.5, is unbreakable, absorbs energy and can phase. Ready-made Adamantite, Mythril and Star Metal weapons now show 24.5, 13.5 and 18.5 respectively. Legacy gear does not acquire a forged serial or become salvageable. The ready-made Nth blade now takes four Nth ingots rather than one. Existing forged designs keep their seven-character format; dagger (7) and warhammer (8) are appended. A plain hit from any metal weapon against a player is capped at 45% maximum health after protection. It remains full strength against monsters.
+
+**Inlays:** sneak-right-click the Assembly Table with a Standard or better forged item in the main hand and a catalyst in the offhand. Every piece has three independent sockets. A successful fit consumes exactly one catalyst; filled sockets cannot be replaced or double-applied. Runes, evolution, enchantments and alloy are retained.
+
+- Rare or higher cut Mana Crystal: at least 50% quality and 100 energy. Adds 4–8% magic damage (20% total across equipped pieces), and +1 eligible ink level, never beyond +2.
+- Dragon claw (weapon) adds +8% strike damage; dragon scale (armour) adds +5% written plate protection.
+- Apex creature trophy (weapon) adds +5% strike damage; monster hide (armour) adds 0.5 toughness.
+
+The two strike percentages add together and with other base-attribute bonuses. Nothing is generated by the sockets when a chunk reloads; socket state belongs to the item. Smithing is not a new source of Nth Metal.
