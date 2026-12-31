@@ -7,36 +7,47 @@ import net.minecraft.util.RandomSource;
 public final class Folks {
     private Folks() {}
 
+    /** Goes up when the people of Veyr change, so that a city which is already there changes with them. */
+    public static final int EDITION = 2;
+
     public static void dress(Citizen c, long seed, String slot, String role, String name, String family, int seat) {
+        c.edition = EDITION;
+        if (Cast.at(slot) instanceof Cast s) { c.become(new Persona(slot, s.name(), s.temper(), s.role(), s.kin(), false), s.look(), s.size(), true); return; }
         var r = RandomSource.create(seed ^ slot.hashCode() * 0x9E3779B97F4A7C15L);
         var home = RandomSource.create(seed ^ (family.isEmpty() ? slot : family).hashCode() * 0xC2B2AE3D27D4EB4FL);
         r.nextInt(); home.nextInt();
         // A family shares its people and its name.
         int kind = home.nextInt(100);
         String people = kind < 12 ? "elf" : kind < 24 ? "halfling" : "human";
-        boolean child = role.equals("child"), noble = role.equals("noble") || family.startsWith("house"), elf = people.equals("elf"), guard = role.endsWith("guard") || role.equals("captain");
+        boolean child = role.equals("child"), elf = people.equals("elf"), guard = role.endsWith("guard") || role.equals("captain");
         if (guard && people.equals("halfling")) people = "human";
-        String last = noble ? "of House " + Lines.strings(Lines.at("names"), "house").get(Math.floorMod(number(family), 8)) : Lines.pick(Lines.strings(Lines.at("names"), "family"), home);
+        String last = Lines.pick(Lines.strings(Lines.at("names"), "family"), home);
         var kin = new String[] {Persona.name(home, people), Persona.name(home, people), Persona.name(home, people)};
         for (int i = 0; i < 9 && (kin[1].equals(kin[0]) || kin[2].equals(kin[0]) || kin[2].equals(kin[1])); i++) { kin[1] = Persona.name(home, people); kin[2] = Persona.name(home, people); }
+        while (Cast.named(kin[0] + " " + last) || Cast.named(kin[1] + " " + last) || Cast.named(kin[2] + " " + last)) last = Lines.pick(Lines.strings(Lines.at("names"), "family"), home);
         String first = family.isEmpty() ? Persona.name(r, people) : kin[Math.clamp(seat, 0, 2)];
+        while (Cast.named(first + " " + last)) first = Persona.name(r, people);   // there is only one of each
         String full = name.isEmpty() ? first + " " + last : name.contains(" ") ? name : name + " " + last;
         String temper = switch (role) { case "trainer", "captain" -> "brave"; case "seneschal" -> "proud"; case "ragged" -> "dreamy"; case "banker" -> "greedy"; case "healer" -> "cheerful"; default -> Lines.TEMPERS.get(r.nextInt(Lines.TEMPERS.size())); };
-        if (role.equals("noble") && r.nextInt(3) == 0) temper = "proud";
         String suit = switch (role) {
-            case "ragged" -> "patched"; case "child" -> noble ? r.nextBoolean() ? "ballgown" : "doublet" : r.nextBoolean() ? "tunic" : "gown";
-            case "guard" -> "guard"; case "royalguard" -> "royalguard"; case "captain" -> "royalguard"; case "noble" -> r.nextBoolean() ? "doublet" : "ballgown"; case "seneschal" -> "regal";
+            case "ragged" -> "patched"; case "child" -> r.nextBoolean() ? "tunic" : "gown";
+            case "guard" -> "guard"; case "royalguard" -> "royalguard"; case "captain" -> "royalguard"; case "seneschal" -> "regal"; case "monarch" -> "king"; case "househead" -> "robe"; case "official", "deputy" -> "clerk"; case "envoy", "elder" -> "doublet";
+            case "housefolk" -> trade(Cast.member(slot)); case "harbourmaster" -> "sailor";
             case "courtmage", "archivist", "bookseller", "mapmaker" -> "scholar"; case "registrar", "banker", "jeweller" -> "clerk"; case "keeper", "trainer" -> "hunter"; case "smith", "armourer", "potter" -> "smith";
             case "innkeeper", "baker", "butcher", "greengrocer", "teaseller" -> "aproned"; case "healer", "apothecary" -> "healer"; case "farmer", "gardener" -> "farmer"; case "sailor", "fishmonger" -> "sailor";
             case "merchant", "tailor", "toymaker", "lampmaker" -> "merchant"; case "storyteller" -> "doublet"; case "florist" -> "gown"; default -> r.nextInt(5) < 2 ? "gown" : "tunic"; };
         // The city's guards wear its terracotta, the palace's its blue.
-        int dye = role.equals("guard") ? 0 : role.equals("royalguard") ? 2 : role.equals("captain") ? 7 : role.equals("seneschal") ? 5 : noble ? Math.floorMod(number(family) * 5, 9) : -1;
+        int dye = role.equals("guard") ? 0 : role.equals("royalguard") ? 2 : role.equals("captain") ? 7 : role.equals("seneschal") ? 5 : Cast.member(slot) instanceof Cast.House h ? h.dye() : -1;
         var look = Look.roll(r, suit, dye, elf, child, !child && r.nextInt(6) == 0);
-        if (suit.equals("ballgown") || suit.equals("gown")) look = new Look(look.skin(), new int[] {2, 3, 5}[r.nextInt(3)], look.colour(), look.eyes(), 0, look.suit(), look.dye(), look.ears());
-        if (role.equals("trainer")) look = new Look(3, 4, 6, 3, 2, look.suit(), 1, false);   // Garran, grey and weathered
+        if (suit.equals("ballgown") || suit.equals("gown")) look = new Look(look.skin(), new int[] {2, 3, 5}[r.nextInt(3)], look.colour(), look.eyes(), 0, look.suit(), look.dye(), look.ears(), 0);
+        if (Cast.member(slot) instanceof Cast.House h) look = new Look(look.skin(), look.hair(), look.colour(), look.eyes(), look.beard(), look.suit(), look.dye(), look.ears(), Cast.badge(h.id()));
+        if (role.equals("trainer")) look = new Look(3, 4, 6, 3, 2, look.suit(), 1, false, 0);   // Garran, grey and weathered
         double size = child ? .55 + r.nextInt(12) / 100.0 : (people.equals("halfling") ? .72 : elf ? 1.04 : .95) + r.nextInt(7) / 100.0;
         String other = family.isEmpty() || family.startsWith("old_") ? kin[1] : kin[seat == 0 ? 1 : 0];
         c.become(new Persona(slot, full, temper, role, other, false), look, size, !Citizen.ROAMS.contains(role) || role.equals("storyteller"));
     }
-    private static int number(String s) { int n = 0; for (char ch : s.toCharArray()) if (Character.isDigit(ch)) n = n * 10 + ch - '0'; return n; }
+    /** Members of a house dress for its work, not in a uniform. */
+    private static String trade(Cast.House h) {
+        return h == null ? "clerk" : switch (h.id()) { case "bastion" -> "hunter"; case "lantern" -> "scholar"; case "mercy" -> "healer"; case "hearth" -> "aproned"; case "anvil" -> "smith"; case "arch" -> "tunic"; case "horizon" -> "coat"; default -> "clerk"; };
+    }
 }

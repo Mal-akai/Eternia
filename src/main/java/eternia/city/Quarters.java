@@ -460,7 +460,7 @@ final class Quarters {
     /** One 32x32 estate: a hedge, a formal front garden and a two-storey house that looks south towards the city. */
     private static void manor(Pen p){
         int[] m=CityPlan.manor(p.X,p.Z);int i=p.X-m[0],q=p.Z-m[1],v=i<16?15-i:i-16;
-        boolean bastion=m[0]==-80&&m[1]==-112;
+        boolean bastion=CityPlan.court(p.X,p.Z).equals("bastion");
         int style=Math.floorMod(m[0]/32*3+m[1]/32*5,4);
         String plaster=switch(style){case 1->"rose_plaster";case 2->"sage_plaster";case 3->"ochre_plaster";default->"ivory_plaster";};
         p.put(0,Blocks.GRASS_BLOCK);
@@ -496,10 +496,11 @@ final class Quarters {
         boolean body=v<=8&&q>=4&&q<=16;
         if(body){
             boolean wall=v==8||q==4||q==16;
-            p.put(0,wall?"veyr_ashlar":(i+q)%2==0?"royal_marble":"veyr_mosaic");
+            if(bastion&&!wall)p.put(0,(i+q)%5==0?Blocks.POLISHED_ANDESITE:Blocks.SMOOTH_STONE);
+            else p.put(0,wall?"veyr_ashlar":(i+q)%2==0?"royal_marble":"veyr_mosaic");
             boolean stairs=i==8&&q>=10&&q<=15;
             if(!wall){
-                if(!(i==8&&q>=11))p.put(6,"veyr_limestone");
+                if(!(i==8&&q>=11)){if(bastion)p.put(6,Blocks.SMOOTH_STONE);else p.put(6,"veyr_limestone");}
                 if(stairs){int h=16-q;for(int f=1;f<h;f++)p.put(f,"veyr_ashlar");p.put(h,Blocks.SMOOTH_SANDSTONE_STAIRS,N);}
                 if(i==9&&q>=12&&q<=15)p.put(7,"bronze_railing",E);
                 p.put(top,"ivory_plaster");
@@ -509,7 +510,7 @@ final class Quarters {
                 if(door)continue;
                 boolean window=(h==2||h==3||h==8||h==9)&&(v==8?q==7||q==10||q==13:v==3||v==6);
                 boolean quoin=v==8&&(q==4||q==16);
-                p.put(h,h==1?"veyr_ashlar":h==6||h==top?"veyr_frieze":quoin?"royal_marble":plaster);
+                p.put(h,h==1||bastion&&h==7?"veyr_ashlar":h==6||h==top?"veyr_frieze":quoin?"royal_marble":plaster);
                 if(window)p.put(h,Blocks.GLASS);
             }
         }
@@ -746,6 +747,7 @@ final class Quarters {
         if(u==9&&(z==-90||z==-94))p.put(1,"cedar_bench",in);
         if(p.X==5&&z==-89){p.put(1,"charter_lectern",S);p.put(2,"civic_noticeboard",S);}
         if(p.X==-6&&z==-89){p.put(1,"writing_desk",S);p.put(3,"civic_noticeboard",S);}
+        if(p.X==5&&z==-101)p.put(1,"writing_desk",W); // Oswin's established station is 4,-101.
         if(p.X==12&&z==-87)p.plaque(3,N,"FREE CROWN","Public petitions","Council & gallery","through east wing");
         if(p.X==-13&&z==-87)p.plaque(3,N,"RECEPTION","Ask the Seneschal","Charter open","to all citizens");
     }
@@ -765,12 +767,16 @@ final class Quarters {
         if(u>=20&&u<=26&&z>=-103&&z<=-101){p.put(1,"cedar_table");if((u+z)%4==0)p.put(2,"stacked_books");}
         if(u>=20&&u<=26&&u%2==0&&(z==-104||z==-100)){
             p.put(1,"council_chair",z==-104?S:N);
-            if(z==-104)p.put(4,"house_"+new String[]{"bastion","lantern","mercy","hearth"}[(u-20)/2]+"_crest",S);
         }
+        if(z==-105&&u>=20&&u<=26&&u%2==0)p.put(4,"house_"+new String[]{"bastion","lantern","mercy","hearth"}[(u-20)/2]+"_crest",S);
         if(z==-91&&u>=23&&u<=29&&u%2==1)p.put(4,"house_"+new String[]{"measure","arch","anvil","horizon"}[(u-23)/2]+"_crest",N);
         if(u==17&&z==-101)p.put(1,"charter_lectern",E);
         if(u==28&&z==-102)p.put(1,"council_chair",W);
         if(u==29&&z==-95){p.put(1,"writing_desk",W);p.put(3,"civic_noticeboard",W);}
+        // Civic hearing and record desks beside, not on, the established court stations.
+        if(u==24&&z==-98)p.put(1,"writing_desk",W);
+        if(u==18&&z==-95)p.put(1,"writing_desk",W);
+        if(u==29&&z==-99)p.put(1,"cedar_drawer_cabinet",W);
         if((u==19||u==26)&&(z==-102||z==-95))p.put(5,"royal_chandelier");
         if(u>=23&&u<=28&&z==-91)p.fill(1,2,Blocks.BOOKSHELF);
     }

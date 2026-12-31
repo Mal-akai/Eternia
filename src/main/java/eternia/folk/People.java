@@ -41,7 +41,8 @@ public final class People {
             r.playToServer(TalkSync.Pick.TYPE, TalkSync.Pick.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) Talk.pick(p, m.entity(), m.option()); });
         });
         TestMenu.add("World", "Meet the people", "One of every trade, in a row in front of you.", "people admin crowd", TestMenu.CLOSE);
-        TestMenu.add("World", "Send them away", "Only the row from the button above.", "people admin clear");
+        TestMenu.add("World", "Meet the court", "The King, the Great Houses and everyone else with a story, in front of you.", "people admin cast", TestMenu.CLOSE);
+        TestMenu.add("World", "Send them away", "Only the rows from the buttons above.", "people admin clear");
         TestMenu.add("World", "Make them my friends", "Everyone within 8 blocks becomes a dear friend.", "people admin friends");
         var game = NeoForge.EVENT_BUS;
         game.addListener(People::commands);
@@ -52,20 +53,33 @@ public final class People {
         game.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) Talk.forget(p); });
     }
 
-    /** For operators: /people admin crowd, clear, friends. */
+    /** The next one in rows of ten in front of a player. */
+    private static void row(ServerPlayer p, int i, String as, String role) {
+        var l = p.level(); var ahead = p.getDirection();
+        var at = p.blockPosition().relative(ahead, 4 + i / 10 * 2).relative(ahead.getClockWise(), i % 10 * 2 - 9);
+        var free = Citizen.clear(l, at);
+        PeopleTest.stand(l, as, role, free == null ? at : free, ahead.getOpposite().toYRot());
+    }
+
+    /** For operators: /people admin crowd, cast, clear, friends, and roll, which says who is missing in the city. */
     private static void commands(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("people").then(Commands.literal("admin").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
             .then(Commands.literal("crowd").executes(c -> {
-                var p = c.getSource().getPlayerOrException(); var l = p.level();
-                var ahead = p.getDirection(); var right = ahead.getClockWise();
                 int i = 0;
-                for (String role : Lines.at("roles").keySet()) {
-                    var at = p.blockPosition().relative(ahead, 4 + i / 10 * 2).relative(right, i % 10 * 2 - 9); i++;
-                    var free = Citizen.clear(l, at);
-                    PeopleTest.stand(l, role, free == null ? at : free, ahead.getOpposite().toYRot());
-                }
+                for (String role : Lines.at("roles").keySet()) row(c.getSource().getPlayerOrException(), i++, "stand_" + role, role);
                 return i;
             }))
+            .then(Commands.literal("cast").executes(c -> {
+                int i = 0;
+                for (var x : Cast.PEOPLE.values()) row(c.getSource().getPlayerOrException(), i++, x.slot(), x.role());
+                return i;
+            }))
+            .then(Commands.literal("heads").executes(c -> {   // the King and the eight Heads side by side, for a picture
+                int i = 0;
+                for (var x : Cast.PEOPLE.values()) if (x.role().equals("monarch") || x.role().equals("househead")) row(c.getSource().getPlayerOrException(), i++, x.slot(), x.role());
+                return i;
+            }))
+            .then(Commands.literal("roll").executes(c -> { String roll = eternia.city.Citizens.roll(c.getSource().getServer().overworld()); c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal(roll), false); return 1; }))
             .then(Commands.literal("clear").executes(c -> { var all = new java.util.ArrayList<net.minecraft.world.entity.Entity>(); for (var x : c.getSource().getLevel().getAllEntities()) if (x.entityTags().contains("eternia_test_people")) all.add(x); all.forEach(net.minecraft.world.entity.Entity::discard); return all.size(); }))
             .then(Commands.literal("friends").executes(c -> {
                 var p = c.getSource().getPlayerOrException();

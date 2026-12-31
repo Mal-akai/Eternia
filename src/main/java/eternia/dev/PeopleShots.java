@@ -18,7 +18,8 @@ public final class PeopleShots {
     private static final Shot[] SHOTS = {
         new Shot("crowd", "noon", 0, 0, 0, 0, 0),
         new Shot("plaza", "11300", -13, 1.5, 16, 215, 6), new Shot("market", "6200", -0.5, 1.6, 47, 180, 4), new Shot("palace", "3500", -0.5, 2, -94, 180, 12),
-        new Shot("manors", "9000", -60, 7, -52, 150, 20), new Shot("homes", "1400", -54, 4, 0.5, 90, 14), new Shot("inn", "12500", -9, 2.2, 13, 200, 8), new Shot("evening", "11500", 12, 4, 12, 135, 12), new Shot("night", "16000", -56, 3, 8, 90, 15)};
+        new Shot("manors", "9000", -60, 7, -52, 150, 20), new Shot("homes", "1400", -54, 4, 0.5, 90, 14), new Shot("inn", "12500", -9, 2.2, 13, 200, 8), new Shot("evening", "11500", 12, 4, 12, 135, 12), new Shot("night", "16000", -56, 3, 8, 90, 15),
+        new Shot("cast", "noon", 0, 0, 0, 0, 0), new Shot("king", "3500", .5, 7.4, -101.2, 180, -4), new Shot("bastion", "3500", -64.5, 6.4, -98.5, 180, 4), new Shot("hearth", "3500", -64.5, 3.4, -66.5, 180, 4)};
     private static int t = -1, shot = Integer.getInteger("eternia.peopleshots.from", 0);
     private static final Map<Integer, net.minecraft.world.phys.Vec3> SEEN = new HashMap<>();
 
@@ -34,19 +35,21 @@ public final class PeopleShots {
         if (t == 60) { op("gamemode spectator"); op("weather clear"); op("gamerule spawn_mobs false"); op("disaster natural false"); }
         if (t < 80) return;
         int k = (t - 80) % 280;
-        if (shot >= SHOTS.length) { if (k == 20) mc.stop(); return; }
+        if (shot >= Integer.getInteger("eternia.peopleshots.to", SHOTS.length)) { if (k == 20) mc.stop(); return; }
         var s = SHOTS[shot];
         if (k == 0) {
             mc.gui.setScreen(null);
             int floor = eternia.city.Capital.ready(server.overworld()) ? eternia.city.Citizens.floor(server.overworld()) : 64;
             op("time set " + s.time);
-            if (shot == 0) { op("fill -12 200 -4 12 200 14 minecraft:smooth_stone"); op("execute in minecraft:overworld run tp @s 0.5 201 0.5 0 0"); op("gamemode creative"); }
+            if (sky()) { op("fill -12 200 -4 12 200 14 minecraft:smooth_stone"); op("execute in minecraft:overworld run tp @s 0.5 201 0.5 0 0"); op("gamemode creative"); }
             else { op("execute in minecraft:overworld run tp @s " + s.x + " " + (floor + s.y + 1) + " " + s.z + " " + s.yaw + " " + s.pitch); }
-            server.execute(() -> { var p = server.getPlayerList().getPlayers().getFirst(); p.setGameMode(net.minecraft.world.level.GameType.CREATIVE); p.getAbilities().flying = shot > 0; p.onUpdateAbilities(); p.getInventory().clearContent(); });   // people only walk for someone who is there
+            server.execute(() -> { var p = server.getPlayerList().getPlayers().getFirst(); p.setGameMode(net.minecraft.world.level.GameType.CREATIVE); p.getAbilities().flying = !sky(); p.onUpdateAbilities(); p.getInventory().clearContent(); });   // people only walk for someone who is there
         }
-        if (mc.gui.hud.isHidden() == (shot == 0)) mc.gui.hud.toggle();
+        if (mc.gui.hud.isHidden() == (sky() || shot == 10)) mc.gui.hud.toggle();
         if (shot == 0) crowd(mc, k);
-        if (shot == 1 && k == 10) op("people admin clear");
+        if (shot == 9) cast(k);
+        if (shot == 10) king(mc, k);
+        if ((shot == 1 || shot == 10) && k == 10) op("people admin clear");
         if (k == 60) server.execute(() -> { SEEN.clear(); server.overworld().getAllEntities().forEach(x -> { if (x instanceof Citizen c) SEEN.put(c.getId(), c.position()); }); });
         if (k == 240 || k == 255) step(s.name + (k == 240 ? "" : "-2"));
         if (k == 262) server.execute(() -> {
@@ -78,6 +81,29 @@ public final class PeopleShots {
         }
         return out.toString();
     }
+    /** These two stand on a floor in the sky, with rows of people in front of the player. */
+    private static boolean sky() { return shot == 0 || shot == 9; }
+    private static void cast(int k) {
+        switch (k) {
+            case 30 -> { op("tp @s 0.5 201 -2.5 0 2"); op("people admin heads"); }
+            case 60 -> step("heads-1");
+            case 80 -> op("tp @s -5.5 201 -2.5 0 2");
+            case 110 -> { step("heads-2"); op("tp @s 6.5 201 -2.5 0 2"); }
+            case 140 -> step("heads-3");
+            default -> { }
+        }
+    }
+    private static void king(Minecraft mc, int k) {
+        switch (k) {
+            case 130 -> step("king-sits");
+            case 150 -> { for (var x : mc.level.entitiesForRendering()) if (x instanceof Citizen c && c.getName().getString().startsWith("King Ilyan")) mc.gameMode.interact(mc.player, c, new net.minecraft.world.phys.EntityHitResult(c), net.minecraft.world.InteractionHand.MAIN_HAND); }
+            case 180 -> { step("king-talk"); click(mc, "ask"); }
+            case 205 -> click(mc, "ask:0");
+            case 238 -> step("king-asked");
+            default -> { }
+        }
+    }
+    private static void click(Minecraft mc, String answer) { if (mc.gui.screen() instanceof TalkScreen s && s.spot(answer) instanceof int[] at) SmokeClient.click(mc, at[0], at[1]); }
     private static void crowd(Minecraft mc, int k) {
         switch (k) {
             case 30 -> op("people admin crowd");

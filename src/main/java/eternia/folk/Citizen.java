@@ -66,11 +66,16 @@ public final class Citizen extends AbstractVillager {
     private static final EntityDataAccessor<Integer> ACT = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> BUBBLE = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.STRING);
     /** People who can always be found at their place, day and night, because players need them. The others have a day of their own. */
-    static final java.util.Set<String> ROAMS = java.util.Set.of("resident", "ragged", "child", "noble", "gardener", "sweeper", "porter", "sailor", "farmer", "storyteller");
+    static final java.util.Set<String> ROAMS = java.util.Set.of("resident", "ragged", "child", "elder", "gardener", "sweeper", "porter", "sailor", "farmer", "storyteller");
+
+    /** People who hold a thing because it is theirs, not to work with it. */
+    private static final java.util.Set<String> IDLE_HANDS = java.util.Set.of("monarch", "househead", "deputy", "official", "envoy", "elder", "harbourmaster", "captain", "housefolk");
 
     private Persona who = new Persona("", "Someone", "cheerful", "resident", "", false);
     /** The place in the town's list this person fills, or empty for one who only stands about. */
     public String slot = "";
+    /** Which {@link Folks#EDITION} of the city's people made them. */
+    public int edition;
     public BlockPos home = BlockPos.ZERO, work = BlockPos.ZERO;
 
     private final Deque<BlockPos> route = new ArrayDeque<>();
@@ -118,10 +123,12 @@ public final class Citizen extends AbstractVillager {
         setCustomName(Component.literal(named ? p.name() + ", " + p.title() : p.name()));
         setCustomNameVisible(named);
         setPersistenceRequired();
-        setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(switch (p.role()) {
+        String holds = p.story() == null ? "" : p.story().holds();
+        setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(!holds.isEmpty() ? Lines.item(holds) : switch (p.role()) {
             case "guard", "royalguard" -> Items.IRON_SPEAR; case "captain" -> Items.IRON_SWORD; case "smith" -> Items.MACE; case "farmer" -> Items.IRON_HOE; case "sailor" -> Items.FISHING_ROD;
             case "gardener" -> Items.SHEARS; case "sweeper" -> Items.BRUSH; case "baker" -> Items.BREAD; case "archivist", "bookseller", "courtmage" -> Items.BOOK; case "registrar", "seneschal" -> Items.WRITABLE_BOOK;
             case "trainer" -> Items.BOW; case "butcher" -> Items.IRON_AXE; case "florist" -> Items.POPPY; case "innkeeper" -> Items.BOWL; case "apothecary" -> Items.GLASS_BOTTLE; default -> Items.AIR; }));
+        getOffers().clear();   // another trade, another shelf
         setDropChance(EquipmentSlot.MAINHAND, 0);
     }
     boolean roams() { return ROAMS.contains(who.role()); }
@@ -130,13 +137,13 @@ public final class Citizen extends AbstractVillager {
     @Override protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
         out.putString("key", who.key()); out.putString("name", who.name()); out.putString("temper", who.temper()); out.putString("role", who.role()); out.putString("kin", who.kin());
-        out.putString("slot", slot); out.putInt("look", look()); out.store("home", BlockPos.CODEC, home); out.store("work", BlockPos.CODEC, work); out.putInt("restock", restock);
+        out.putString("slot", slot); out.putInt("look", look()); out.store("home", BlockPos.CODEC, home); out.store("work", BlockPos.CODEC, work); out.putInt("restock", restock); out.putInt("edition", edition);
     }
     @Override protected void readAdditionalSaveData(ValueInput in) {
         super.readAdditionalSaveData(in);
         who = new Persona(in.getStringOr("key", getStringUUID()), in.getStringOr("name", "Someone"), in.getStringOr("temper", "cheerful"), in.getStringOr("role", "resident"), in.getStringOr("kin", ""), false);
         slot = in.getStringOr("slot", ""); entityData.set(LOOK, in.getIntOr("look", 0));
-        home = in.read("home", BlockPos.CODEC).orElse(blockPosition()); work = in.read("work", BlockPos.CODEC).orElse(blockPosition()); restock = in.getIntOr("restock", -1);
+        home = in.read("home", BlockPos.CODEC).orElse(blockPosition()); work = in.read("work", BlockPos.CODEC).orElse(blockPosition()); restock = in.getIntOr("restock", -1); edition = in.getIntOr("edition", 0);
         setNoGravity(false);
     }
 
@@ -158,7 +165,7 @@ public final class Citizen extends AbstractVillager {
         if (act() != SIT && !isSleeping()) { act(CHAT); getLookControl().setLookAt(talker, 30, 30); }
     }
     void talkTo(ServerPlayer p) { talker = p; talkLeft = 1200; script = List.of(); entityData.set(BUBBLE, ""); }
-    void goodbye(ServerPlayer p) { if (talker == p) { talker = null; act(WAVE); waveLeft = 30; } }
+    void goodbye(ServerPlayer p) { if (talker == p) { talker = null; if (act() != SIT && !isSleeping()) { act(WAVE); waveLeft = 30; } } }
 
     /** What they are doing at this hour. The offset keeps the whole street from moving at once. */
     static String plan(String role, long clock, int offset, boolean rain) {
@@ -185,7 +192,11 @@ public final class Citizen extends AbstractVillager {
         if (!(now + turn).equals(plan) || goal == null) {
             var to = town.place(l, this, now, turn);
             plan = now + turn;
-            if (to != null && !to.equals(goal)) { goal = to; stand(); route.clear(); route.addAll(town.route(l, blockPosition(), to)); late = misses = 0; }
+            if (to != null && !to.equals(goal)) { 
+                boolean there = !roams() && distanceToSqr(to.getX() + .5, to.getY(), to.getZ() + .5) < 81;   // just woken up at their place
+                goal = to; stand(); route.clear(); late = misses = 0;
+                if (!there) route.addAll(town.route(l, blockPosition(), to));
+            }
             if (goal == null) goal = blockPosition();
         }
         boolean lonely = l.getNearestPlayer(this, FAR) == null;
@@ -238,12 +249,13 @@ public final class Citizen extends AbstractVillager {
                 return;
             }
             case "work" -> {
+                if (who.role().equals("monarch") && (act() == SIT || seat(l, s -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().equals("royal_throne"), BlockPos.betweenClosed(work.offset(-6, -1, -8), work.offset(6, 6, 8))))) { if (r.nextInt(30) == 0) say(Lines.pick(who.lines("work"), r), 70); break; }
                 if (roams() ? r.nextInt(4) == 0 : r.nextInt(14) == 0) stroll(l, roams() ? 5 : 2, WALK);
-                if (r.nextInt(3) == 0 && !getMainHandItem().isEmpty() && !getMainHandItem().is(Items.IRON_SPEAR)) {
+                if (r.nextInt(3) == 0 && !IDLE_HANDS.contains(who.role()) && !getMainHandItem().isEmpty() && !getMainHandItem().is(Items.IRON_SPEAR)) {
                     swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
                     if (who.role().equals("smith")) { playSound(SoundEvents.ANVIL_LAND, .15f, 1.4f + r.nextFloat() * .3f); }
                 }
-                if (r.nextInt(45) == 0) say(Lines.pick(Lines.strings(Lines.role(who.role()), "work"), r), 70);
+                if (r.nextInt(45) == 0) say(Lines.pick(who.lines("work"), r), 70);
             }
             default -> { if (r.nextInt(5) == 0) stroll(l, 7, WALK); }
         }
@@ -269,11 +281,16 @@ public final class Citizen extends AbstractVillager {
         return id.endsWith("settee") || id.endsWith("bench") || id.endsWith("stool") || id.endsWith("chair");
     }
     private boolean seat(ServerLevel l) {
-        var r = getRandom();
-        for (int i = 0; i < 24; i++) {
-            var q = blockPosition().offset(r.nextInt(9) - 4, r.nextInt(3) - 1, r.nextInt(9) - 4);
+        var r = getRandom(); var near = new java.util.ArrayList<BlockPos>();
+        for (int i = 0; i < 24; i++) near.add(blockPosition().offset(r.nextInt(9) - 4, r.nextInt(3) - 1, r.nextInt(9) - 4));
+        return seat(l, Citizen::seat, near);
+    }
+    /** Sits down on the first of these places that is a free seat of this kind. */
+    private boolean seat(ServerLevel l, java.util.function.Predicate<BlockState> kind, Iterable<BlockPos> places) {
+        for (var place : places) {
+            var q = place.immutable();
             var s = l.getBlockState(q);
-            if (!seat(s) || !l.getBlockState(q.above()).getCollisionShape(l, q.above()).isEmpty() || !l.getEntitiesOfClass(Citizen.class, new net.minecraft.world.phys.AABB(q), c -> c != this).isEmpty()) continue;
+            if (!kind.test(s) || !l.getBlockState(q.above()).getCollisionShape(l, q.above()).isEmpty() || !l.getEntitiesOfClass(Citizen.class, new net.minecraft.world.phys.AABB(q), c -> c != this).isEmpty()) continue;
             stoodAt = blockPosition();
             getNavigation().stop(); setNoGravity(true); setDeltaMovement(0, 0, 0);
             var face = s.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ? s.getValue(BlockStateProperties.HORIZONTAL_FACING) : net.minecraft.core.Direction.SOUTH;

@@ -3,15 +3,33 @@
 Requested by GOD/Noxys, 31 Dec 2026: "we also need to flesh out the npcs way way more".
 
 Code: `eternia/folk` (who people are, talking, their day) and `eternia/city/Citizens.java` (who lives where in Veyr).
-Everything they say, sell and ask for: `src/main/resources/eternia/registry/folk.json`.
+Everything they say, sell and ask for: `src/main/resources/eternia/registry/folk.json`. The named people and the Great Houses: `src/main/resources/eternia/registry/cast.json`.
 
 ## Who they are
 
-- **172 citizens in Veyr**, in human bodies: a family in every home, a noble house in every manor, a court in the palace, someone behind every counter and stall, guards on every post and four on patrol.
-- Everyone has a **name, a temper** (8 of them), a job, a home, a family and a look of their own: 8 skins, 7 kinds of hair, 10 hair colours, 3 beards, 17 outfits in 12 colours. Some are **elves or halflings**.
+- **186 citizens in Veyr**, in human bodies: a family in every home, a Great House in every manor, King Ilyan and his court in the palace, someone behind every counter and stall, guards on every post and four on patrol.
+- Everyone has a **name, a temper** (8 of them), a job, a home, a family and a look of their own: 8 skins, 7 kinds of hair, 10 hair colours, 3 beards, 20 outfits in 12 colours. Some are **elves or halflings**.
 - The same place in the same world always gives the same person. Someone who goes missing is replaced by the same person.
 - Every **villager** in the world has a name and a temper too. **Sneak and right-click** to talk; right-click still trades.
-- The palace throne is **empty** and kept by a Seneschal. No king or queen is named: that is for the owner to decide.
+
+## The named people
+
+From Aristotle's [Veyr lore](lore/VEYR.md), set **72 years after Avalon fell**: nobody in the city saw it burn.
+
+- **King Ilyan** sits on the throne and talks to anyone who walks up. He is elected, and the crown is never inherited.
+- **Eight Great Houses** have the eight manors. They are working halls that people join, **not families**. Members wear the badge.
+
+| West of the palace | East of the palace |
+| --- | --- |
+| Bastion: **Rhen Ashdown** (beside the palace) | Measure: **Cosima Copperpot** (beside the palace) |
+| Lantern: **Maelis Inkwell** (outer north) | Arch: **Dorin Stonebridge** (outer north) |
+| Hearth: **Nessa Millstone** (inner south) | Anvil: **Brina Emberly** (inner south) |
+| Mercy: **Elowen Hollybrook** (outer south) | Horizon: **Quill Ravensworth** (outer south) |
+
+- 41 people have a name, a look, lines and favours of their own: the King, eight Heads, stewards, the court, five envoys, old King Marek, and everyone behind an important counter. Sera, Garran and Oswin are who they were, with the same services.
+- **There is exactly one of each**, also after a restart. A city that already stands gets its new people by itself, and friendships with people who stay are kept.
+- They answer questions ("May I ask you something?") and their favours follow the opening story: beams, wards, grain, stall fees. Nothing is decided by them yet. Joining a house, voting and becoming king are **not in the game**.
+- A guard shows the way to every house, and to the person your message is for.
 
 ## Their day
 
@@ -49,7 +67,7 @@ Presents: nothing rare or unstackable is ever taken, and dirt or cobblestone is 
 | Healer (Sera) | Full health, no more bad effects. Free below Guild rank D, then 15 copper |
 | Smith | Mends what you hold, up to 60 copper |
 | Trainer (Garran), Court Mage | One free lesson a day: Physical or Magika experience |
-| Guards, Captain | Show the way with a trail of light |
+| Guards, Captain | Show the way with a trail of light, to places, Great Houses and whoever your message is for |
 | Seneschal | The Crown's thanks: coins and a satchel once for every Guild rank from D |
 | Storyteller | Stories, legends included |
 | Banker | The bank |
@@ -58,8 +76,11 @@ Presents: nothing rare or unstackable is ever taken, and dirt or cobblestone is 
 ## For developers
 
 - **A new job:** add it to `roles` in `folk.json`, give it clothes in `Folks.dress` and a place in `Citizens.plan`.
+- **A named person:** add them to `people` in `cast.json` with an id that never changes, and give them a place in `Citizens.plan` (`named(id, spot)`). A favour can name them by id in `roles` or `to`. `monarch` says who wears the crown; person, office and house are separate on purpose.
+- Which house has which manor: `CityPlan.court(x, z)`. **When rooms change**, people find the nearest free spot by themselves; move them in `SPOTS` or `plan` if it is the wrong side of the room. The King looks for a `royal_throne` near his place and stands if there is none.
+- When the list of people changes, raise `Folks.EDITION`, so that cities which already stand change with it. `/people admin roll` says who is missing or there twice (load the city first).
 - A trade is a line: `"16 minecraft:wheat > 1 silver x4"` means pay, get, times a day.
 - **Looks** are grey layers in `textures/entity/citizen`, coloured and stacked in the game by `Wardrobe`. They are made by `tools/generate_citizens.py`.
 - Test: `PEOPLE_ONLY=1 ./gradlew runServer -Psmoke` (30 seconds). Pictures of a day: a world with Veyr, then `runClient -Pworld=NAME` with `-Deternia.peopleshots=true`.
-- Operators: `/people admin crowd` (one of every job), `clear`, `friends`. They are also in the playtest menu under World.
+- Operators: `/people admin crowd` (one of every job), `cast` (everyone with a name), `clear`, `friends`, `roll`. They are also in the playtest menu under World.
 - Worlds with the first Veyr: the people there get names, bodies and the talk page, but stand at their place until `/capital rebuild confirm`.

@@ -222,6 +222,41 @@ def clothes():
     s = Suit("clerk").trousers(DARK).boots(DARK, 10).o("body", every(LINEN, .7)).o(arms, rows(LINEN, 0, 10, .6)).o(arms, shoulders(LINEN)).d("jacket", lambda f, x, y, w, h: (GREY, .2) if f != "down" and not (f == "north" and x in (3, 4) and y < 6) and y < 11 else None)
     s.o("jacket", lambda f, x, y, w, h: GOLD[4] if f == "north" and (x, y) in ((1, 3), (2, 3), (1, 4), (2, 4), (3, 7), (3, 9)) else None).o("body", lambda f, x, y, w, h: (150, 44, 44) if f == "north" and x in (3, 4) and 0 < y < 5 else None).o(sleeves, rows(DARK, 5, 6, .4)).done()
 
+def court():
+    """The King's mantle, a long officer's coat and a plain long robe, for the people with a story."""
+    arms, sleeves, legs, over = "rarm larm", "rsleeve lsleeve", "rleg lleg", "rpants lpants"
+    hands = lambda n: rows(GREY, 0, n, .5, False)
+    def shoulders(r, t=.5): return lambda f, x, y, w, h: (r, t) if f == "up" else None
+
+    # Ivory with the dye over it, gold only at the edges, ink on one cuff, and a circlet no thicker than a finger.
+    s = Suit("king").o(legs, rows(LEATHER, 8, 12, 0, True)).o("body", every(LINEN, .7)).o(arms, rows(LINEN, 0, 10, .7)).o(arms, shoulders(LINEN, .8)).o("skirt", lambda f, x, y, w, h: (LINEN, .8 - (.8 if x % 4 == 3 and side(f) else 0)))
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .3) if f == "up" or f in ("north", "south") and (x < 2 or x > 5) or f in ("east", "west") else None)
+    s.o("jacket", lambda f, x, y, w, h: (GOLD, .1) if f in ("north", "south") and x in (2, 5) and y < 11 else None).d(sleeves, rows(GREY, 0, 5, .3)).d(sleeves, shoulders(GREY, .4)).o(sleeves, rows(GOLD, 5, 6, .1))
+    s.d("skirt", lambda f, x, y, w, h: (GREY, .1) if side(f) and (f in ("east", "west") or x < 2 or x > w - 3) else None).o("skirt", lambda f, x, y, w, h: (GOLD, 0) if side(f) and y == 10 or f in ("north", "south") and x in (2, w - 3) else None)
+    s.d("cloak", every(GREY, 0)).o("cloak", lambda f, x, y, w, h: (GOLD, -.2) if side(f) and (y >= 15 or x in (0, 9)) else (LINEN, .8) if f == "up" or y < 2 else None).belt(GOLD)
+    s.o("rarm", lambda f, x, y, w, h: NAVY[1] if f in ("north", "west") and y == 9 and x in (1, 2) or f == "north" and (x, y) == (2, 8) else None)
+    s.o("hat", lambda f, x, y, w, h: (GOLD, .6) if side(f) and y == 2 or f == "north" and y == 1 and x in (3, 4) else None).o("head", lambda f, x, y, w, h: TEAL if f == "north" and y == 2 and x == 3 else None).done()
+
+    s = Suit("coat").trousers(DARK).boots(LEATHER, 5).o("body", lambda f, x, y, w, h: (LINEN, .4) if f == "north" and x in (3, 4) and y < 3 else None).d("body", lambda f, x, y, w, h: (GREY, .1) if not (f == "north" and x in (3, 4) and y < 3) else None).d(arms, hands(9)).d(arms, shoulders(GREY, .4))
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .4) if f == "up" or side(f) and y == 0 or f in ("north", "south") and y >= 9 and x not in (3, 4) or f in ("east", "west") and y >= 9 else None).d(over, lambda f, x, y, w, h: (GREY, .1) if side(f) and y < 6 and not (f == "north" and x == 0) else None)
+    s.o("jacket", lambda f, x, y, w, h: STEEL[5] if f == "north" and x == 5 and y in (4, 6) else None).o(sleeves, rows(LEATHER, 8, 11, .2)).belt(LEATHER, 8).done()
+
+    s = Suit("robe").o(legs, rows(LEATHER, 9, 12, 0, True)).d("body", every(GREY, .2)).d(arms, hands(10)).d(arms, shoulders(GREY, .5)).d("skirt", lambda f, x, y, w, h: (GREY, .2 - (.7 if x % 3 == 1 and side(f) else 0)))
+    s.d(sleeves, rows(GREY, 6, 10, .4)).o(sleeves, rows(LINEN, 9, 10, .4)).o("body", neck(LINEN, .6)).o("jacket", lambda f, x, y, w, h: (LINEN, .5) if f in ("north", "south") and x in (0, 7) and y < 12 or f == "up" and x in (0, 7) else None)
+    s.o("skirt", lambda f, x, y, w, h: (LINEN, .3) if side(f) and y == 10 else None).belt(BROWN).done()
+
+TEAL = (92, 206, 196)
+def badges():
+    """The eight Great Houses, six by six on the chest: told apart by shape first and colour second."""
+    ink = {".": None, "g": (232, 196, 92), "c": (196, 112, 60), "w": (246, 240, 224), "t": (64, 150, 148), "s": (176, 188, 198), "b": (52, 62, 84), "r": (200, 74, 74), "o": (240, 128, 48), "k": (44, 38, 36), "l": (150, 120, 190), "e": (120, 160, 104), "u": (112, 206, 214), "n": (120, 86, 56)}
+    art = {
+        "bastion": "bssssb bsbbsb bsbbsb bsbbsb .bssb. ..bb..", "lantern": "..gg.. .gwwg. .gwwg. wwggww wlwwlw wwwwww", "mercy": "e.w.w. ew.w.w .wwwww .wwrww ..wwww ..www.",
+        "hearth": "g.g.g. g.g.g. .ggg.. cccccc cccccc .cccc.", "measure": "gggggg g.gg.g gggggg cc.gcc ...g.. .gggg.", "arch": ".wwww. ww..ww w....w w....w w....w tttttt",
+        "anvil": "...o.. .ssss. ...n.. kkkkk. ..kkk. .kkkkk", "horizon": "..gg.. .g..g. g.gg.g uuuuuu eennee ennnne"}
+    for name, rows_ in art.items():
+        grid = rows_.split()
+        Layer().paint("jacket", lambda f, x, y, w, h: ink[grid[y - 2][x - 1]] if f == "north" and 1 <= x <= 6 and 2 <= y <= 7 else None).save("badge_" + name)
+
 def sheet(path):
     """A flat look at whole people: front and back, straight from the layers."""
     def tint(img, c):
@@ -249,6 +284,6 @@ def sheet(path):
     out.resize((out.width * 5, out.height * 5), Image.NEAREST).save(path)
 
 OUT.mkdir(parents=True, exist_ok=True)
-people(); hair(); clothes()
+people(); hair(); clothes(); court(); badges()
 print(len(LAYERS), "layers")
 if len(sys.argv) > 1: sheet(sys.argv[1])

@@ -8,7 +8,7 @@ North is -Z. The tower stands at 0,0; everyone arrives beside it, looking north 
 | --- | --- | --- |
 | **City walls** | outer face at -128 and 127 | 10 blocks high with a walkway, 34 towers with ladders, gates west (-128, 0), south (0, 128) and east (128, 0) |
 | **Royal quarter** | -48…47, -112…-49 | Palace with throne hall, banquet hall, council room, royal chambers, gallery; formal garden and fountain in front |
-| **Noble quarter** | both sides of the palace, z below -48 | Eight manors, each in its own hedged 32x32 garden |
+| **The Eight Courts** | both sides of the palace, z below -48 | The eight Great Houses (`CityPlan.court`), each in its own hedged 32x32 garden |
 | **Centre** | -48…47, -48…47 | Guild, bank, forge, library, inn, bakery, infirmary, two merchants, twelve different shops, 32 open stalls on eight market plots |
 | **Homes** | x below -48, z above -48 | 35 homes in streets that face each other, two village greens with wells |
 | **Harbour** | x from 80 | One basin on each side of a causeway, piers, two ships; warehouses and the aquarium on the way there |
@@ -16,7 +16,7 @@ North is -Z. The tower stands at 0,0; everyone arrives beside it, looking north 
 
 Two terraces climb north (+3, +6), one climbs west (+3), the harbour lies at -3. Stairs replace the jumps wherever a street changes height. Outside the walls the land is shaped for 16 blocks, one block per step, so every gate can be walked through.
 
-Who lives on the throne is **not decided**: that is lore for the owner.
+King Ilyan sits on the throne. Who lives here: docs/PEOPLE.md.
 
 ## Generation and persistence
 - New ordinary Overworld saves (zero elapsed game ticks at server start) get the city once. Existing worlds without a capital are marked disabled, not modified. CI smoke worlds opt out.
