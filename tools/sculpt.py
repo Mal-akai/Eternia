@@ -255,3 +255,33 @@ def biped_moves(stride=26, pace=1., breath=3., arms=20, lean=4, extra=None):
     moves = {'idle': (breath, True, idle), 'walk': (pace, True, walk), 'attack': (.6, False, strike)}
     for k, v in (extra or {}).items(): moves[k][2].update(v)
     return {k: clip(l, loop, tr, .05 if k == 'attack' else l / 10 if k == 'walk' else .15) for k, (l, loop, tr) in moves.items()}
+def fly_moves(amp=32, pace=.8, glide=1.6, tail=(), bob=.8, dive=18, extra=None):
+    """Wings on wing_{s} and wing_{s}_tip (the tip lags behind), feet tucked while it moves."""
+    w, u = math.tau / pace, math.tau / glide; walk, idle = {}, {}
+    for d, v, k in ((walk, w, 1), (idle, u, .8)):
+        d['wing_{s}', R] = lambda t, v=v, k=k: (0, 0, -6 - amp * k * S(v * t)); d['wing_{s}_tip', R] = lambda t, v=v, k=k: (0, 0, -amp * .7 * k * S(v * t - 1)); d['body', P] = lambda t, v=v: (0, -bob * C(v * t), 0)
+        for i, b in enumerate(tail): d[b, R] = lambda t, v=v, i=i: (5 * S(v * t - 1 - i * .7), 0, 0)
+    walk['body', R] = lambda t: (6 + 2 * S(w * t), 0, 0); walk['foot_{s}', R] = lambda t: (55, 0, 0); walk['head', R] = lambda t: (-5, 0, 0); idle['head', R] = lambda t: (3 * S(u * t), 6 * S(u * t), 0); idle['foot_{s}', R] = lambda t: (10 + 5 * S(u * t), 0, 0)
+    strike = {('body', R): lambda t: (-dive * hump(t, 0, .18, .34) + dive * hump(t, .2, .38, .6), 0, 0), ('wing_{s}', R): lambda t: (0, 0, -60 * hump(t, 0, .2, .36) + 24 * hump(t, .24, .4, .6)), ('jaw', R): lambda t: (30 * hump(t, .02, .24, .42), 0, 0), ('foot_{s}', R): lambda t: (-40 * hump(t, .1, .34, .6), 0, 0), ('head', R): lambda t: (10 * hump(t, .2, .38, .6), 0, 0)}
+    moves = {'idle': (glide, True, idle), 'walk': (pace, True, walk), 'attack': (.6, False, strike)}
+    for k, v in (extra or {}).items(): moves[k][2].update(v)
+    return {k: clip(l, loop, tr, .05 if k == 'attack' else l / 10) for k, (l, loop, tr) in moves.items()}
+def feathers(a, shoulder, wrist, tip, chord, mats, thick=2, n=4, m=5):
+    """A bird's wing in three layers. mats = arm, coverts, long feathers, tips of the long feathers (or None)."""
+    arm, cover, long, end = mats; a.bone('wing_{s}', 'body', shoulder); a.bone('wing_{s}_tip', 'wing_{s}', wrist)
+    a.bar('wing_{s}', shoulder, wrist, thick, thick, arm, .4); a.bar('wing_{s}_tip', wrist, tip, thick * .8, thick * .8, arm, .3)
+    for b, p, q, k, l0, l1, f0, f1 in (('wing_{s}', shoulder, wrist, n, chord * .8, chord, 0, 6), ('wing_{s}_tip', wrist, tip, m, chord, chord * .72, 12, 62)):
+        w = math.dist(p, q) / k + .7
+        for i in range(k):
+            t = i / max(1, k - 1); x, y, z = lerp(p, q, (i + .5) / k); l = l0 + (l1 - l0) * t; r = f0 + (f1 - f0) * t; o = lambda s, dy, h: ([x - w / 2, y - dy, z], [w, h, s])
+            a.box(b, *o(l, .3 + .12 * (i % 2), .35), long, [0, r, 0], [x, y, z], t=-.3 + .3 * (i % 2))
+            if end: a.box(b, [x - w / 2 - .02, y - .36 - .12 * (i % 2), z + l * .76], [w + .04, .5, l * .27], end, [0, r, 0], [x, y, z])
+            a.box(b, *o(l * .62, -.1 - .1 * (i % 2), .4), cover, [2, r, 0], [x, y, z], t=.1 + .3 * (i % 2)); a.box(b, *o(l * .34, -.5 - .1 * (i % 2), .5), arm, [3, r, 0], [x, y, z], t=.4)
+def sails(a, shoulder, wrist, tip, chord, arm, web, rays=3, thick=1.2, droop=0):
+    """Wings of thin skin: an arm, stiff rays and a sheet between them."""
+    a.bone('wing_{s}', 'body', shoulder); a.bone('wing_{s}_tip', 'wing_{s}', wrist); a.bar('wing_{s}', shoulder, wrist, thick, thick, arm, .2); a.bar('wing_{s}_tip', wrist, tip, thick * .8, thick * .8, arm, .2)
+    for b, p, q, l in (('wing_{s}', shoulder, wrist, chord), ('wing_{s}_tip', wrist, tip, chord * .8)):
+        n = 3; w = (q[0] - p[0]) / n
+        for i in range(n):
+            x, y, z = lerp(p, q, i / n); ll = l * (1 - (.3 * i / n if b.endswith('tip') else 0)) * (.86 if i % 2 else 1); r = (6 + 9 * i) if b.endswith('tip') else 2 * i
+            a.box(b, [x, y - .15, z], [w + .2, .3, ll], web, [droop, r, 0], [x, y, z], rays=max(1, rays)); a.bar(b, (x, y, z), (x, y - ll * math.sin(math.radians(droop)), z + ll * 1.04), thick * .45, thick * .45, arm) if i == 0 else None
