@@ -201,8 +201,8 @@ Use stable identifiers and names, independent of world seed, for these principal
 | **Vera Fairweather** | Assembly Speaker, elected from Hearthward; independent of house office | Warm in private, strict about procedure. Public petitions and debates. |
 | **Thalen Oakhart** (elf) | Charter magistrate | Patient, refuses snap judgments; court and records chamber. |
 | **Delphine Greaves** | Crown Auditor | Restless, meticulous, willing to scrutinize any house. Treasury office; works with Measure, reports independently. |
-| **Ivo Ashdown** | Court Mage, technical adviser; unrelated to entitlement | Wry and cautious, teaches Magikas as public duty. Study / court, existing lesson service. Avoid suggesting surname confers Bastion power. |
-| **Garrick Stonebridge** | Watch Captain | Commands city patrols, answers to institutions rather than party loyalties. Gatehouse and training route; existing directions service. |
+| **Ivo Whitlock** | Court Mage, technical adviser; unrelated to entitlement | Wry and cautious, teaches Magikas as public duty. Study / court, existing lesson service. Avoid suggesting surname confers Bastion power. |
+| **Garrick Wendel** | Watch Captain | Commands city patrols, answers to institutions rather than party loyalties. Gatehouse and training route; existing directions service. |
 | **Marigold Barleymow** (halfling) | Palace steward / hospitality | Coordinates cooks, seating and ordinary palace workers. Kitchen, banquet hall. |
 | **Marek** | Former elected monarch, retired | Lives modestly in Hearthward, walks the square and attends public discussions. No command privilege. |
 | **Neris Brightwater** | Former rival of Marek, now a respected researcher | Mythic public ability to generate limited fresh water (exact authority/source pending); prefers water reliability to glamorous projects. Lantern / public lectures. Not a duplicate of any other office. |
@@ -211,7 +211,7 @@ Use stable identifiers and names, independent of world seed, for these principal
 | **Gribble** (existing) | Owner of Gribble's Grabables | Idiot savant, absurd potion merchant; accepts existing trades, no invented royal blood or political title. Keep shop identity and lore, even if his politics are a mystery. |
 | **Miren Quickwater** | Guild Registrar | Methodical, sees outsiders make names for themselves every day; guild office and notices; preserve bounty and rank systems. |
 | **Cerin Ravensworth** | Archivist | Protective of fragile Avalon material, loves stories but labels inference as inference. Library / Underarchive. |
-| **Tobin Apple­yard** | Bakery owner | Cheerful and knows everyone's breakfast. Bakery, rivalrous but friendly with Hearth cooks. |
+| **Tobin Appleyard** | Bakery owner | Cheerful and knows everyone's breakfast. Bakery, rivalrous but friendly with Hearth cooks. |
 | **Petra Vintner** | Innkeeper | Observes quiet concerns and visiting trade; inn, preserve meals/rest service. |
 | **Joss Larkspur** | City banker | Believes a trustworthy ledger holds a city together. Bank, preserve existing currency UI. |
 | **Bixby Quickwater** (halfling) | Kennel keeper | Knows every hound's habits; guild mews, preserve animals. |
