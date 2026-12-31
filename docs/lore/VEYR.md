@@ -254,6 +254,8 @@ Veyr's Measure officials certify weights and authorized coinage. Metal and magic
 
 ## 8. Other cities and the region
 
+For the five distinct regional lore bibles and the shared trade/political continuity index, see [The Six Cities](REGIONAL_CITIES.md).
+
 The initial trial simulated six communities through twelve six-year periods, then used trade flows and public-trust/resource scores to estimate relationships. Populations below are approximate lore-scale outcomes; they are not required loaded NPC counts. The geographic connection network is illustrative and should be realized over procedural terrain, not fixed global coordinates.
 
 | City | ~Population | Government | Specialization | Relationship with Veyr |
