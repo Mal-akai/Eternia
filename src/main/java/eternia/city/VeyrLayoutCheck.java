@@ -1,0 +1,74 @@
+package eternia.city;
+
+import eternia.building.Building;
+import eternia.folk.Citizen;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.TreeMap;
+import java.util.TreeSet;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/** Opt-in integration test for a normal new city, not the smoke fixture or an old save. */
+public final class VeyrLayoutCheck {
+    private VeyrLayoutCheck() {}
+    private static boolean loaded, finished;
+    private static int ticks;
+    private static final Path ROSTER=Path.of("veyr-layout-roster.txt");
+
+    public static void install() { NeoForge.EVENT_BUS.addListener(VeyrLayoutCheck::tick); }
+
+    private static void block(ServerLevel l,int x,int z,int h,String id){
+        var at=new BlockPos(x,Capital.floor(l)+CityPlan.grade(x,z)+h,z);
+        if(!l.getBlockState(at).is(Building.block(id)))throw new IllegalStateException(id+" missing at "+at+": "+l.getBlockState(at));
+    }
+
+    private static void tick(ServerTickEvent.Post event){
+        if(finished)return;
+        var server=event.getServer();var l=server.overworld();
+        if(!Capital.ready(l))return;
+        if(!loaded){
+            server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(),"forceload add -128 -128 127 127");
+            loaded=true;
+        }
+        if(++ticks%100!=0||ticks<600)return;
+        var expected=new TreeSet<String>();for(var s:Citizens.all())expected.add(s.id());
+        var found=new TreeMap<String,String>();
+        for(var e:l.getAllEntities()){
+            String id=null;
+            if(e instanceof Citizen c&&!c.slot.isEmpty())id=c.slot;
+            else if(e.entityTags().contains(Capital.RESIDENT)&&e.entityTags().contains("eternia_vesper"))id="__gribble";
+            if(id!=null&&found.put(id,e.getUUID().toString())!=null)throw new IllegalStateException("Veyr duplicate: "+id);
+        }
+        expected.add("__gribble");
+        if(!found.keySet().containsAll(expected)){
+            if(ticks%600==0){expected.removeAll(found.keySet());System.out.println("Veyr layout: waiting for "+expected);}
+            return;
+        }
+        if(!found.keySet().equals(expected))throw new IllegalStateException("Unexpected resident IDs: "+found.keySet());
+        block(l,0,-106,3,"royal_throne");
+        block(l,5,-89,1,"charter_lectern");
+        block(l,20,-104,1,"council_chair");
+        block(l,28,-102,1,"council_chair");
+        block(l,-25,-91,2,"copper_cookpot");
+        block(l,25,-105,8,"ceremonial_display_case");
+        block(l,-58,-105,1,"bastion_weapon_display");
+        block(l,-62,-107,1,"cartographers_table");
+        block(l,-72,-95,4,"house_bastion_banner");
+        try{
+            var contents=found.toString();
+            if(Files.exists(ROSTER)){
+                if(!Files.readString(ROSTER).equals(contents))throw new IllegalStateException("Resident identities changed after restart");
+                System.out.println("Veyr layout RESTART OK: "+found.size()+" unique resident identities retained");
+                server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(),"forceload remove all");
+            }else{
+                Files.writeString(ROSTER,contents);
+                System.out.println("Veyr layout FRESH OK: "+found.size()+" unique resident identities and placed props");
+            }
+        }catch(java.io.IOException e){throw new IllegalStateException(e);}
+        finished=true;
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(),"stop");
+    }
+}
