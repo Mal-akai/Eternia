@@ -1,0 +1,1 @@
+{"variants":{"facing=south":{"model":"eternia:block/city_store"},"facing=west":{"model":"eternia:block/city_store","y":90},"facing=north":{"model":"eternia:block/city_store","y":180},"facing=east":{"model":"eternia:block/city_store","y":270}}}
