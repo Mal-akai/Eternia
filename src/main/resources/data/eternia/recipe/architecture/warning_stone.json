@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:fieldstone",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "id": "eternia:warning_stone",
+    "count": 2
+  }
+}

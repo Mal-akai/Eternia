@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:birch_slab",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "eternia:sign_free_hands",
+    "count": 2
+  }
+}

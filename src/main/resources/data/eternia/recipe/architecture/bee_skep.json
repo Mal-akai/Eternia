@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "eternia:bee_skep",
+    "count": 1
+  }
+}

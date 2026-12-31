@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:birch_slab",
+    "minecraft:fern"
+  ],
+  "result": {
+    "id": "eternia:sign_green_mark",
+    "count": 2
+  }
+}

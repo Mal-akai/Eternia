@@ -131,6 +131,18 @@
     "eternia:harbour_lamp",
     "eternia:hanging_harbour_lamp",
     "eternia:wall_harbour_lamp",
-    "eternia:harbour_parapet"
+    "eternia:harbour_parapet",
+    "eternia:fieldstone",
+    "eternia:mossy_fieldstone",
+    "eternia:fieldstone_steps",
+    "eternia:cream_daub",
+    "eternia:road_setts",
+    "eternia:ring_stone",
+    "eternia:distance_stone",
+    "eternia:warning_stone",
+    "eternia:open_ring",
+    "eternia:way_lantern",
+    "eternia:hanging_way_lantern",
+    "eternia:wall_way_lantern"
   ]
 }

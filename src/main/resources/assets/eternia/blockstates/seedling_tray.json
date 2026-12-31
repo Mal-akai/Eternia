@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/seedling_tray"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/seedling_tray",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/seedling_tray",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/seedling_tray",
+      "y": 270
+    }
+  }
+}

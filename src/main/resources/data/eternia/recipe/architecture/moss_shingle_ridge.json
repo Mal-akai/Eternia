@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:moss_shingles",
+    "eternia:moss_shingles"
+  ],
+  "result": {
+    "id": "eternia:moss_shingle_ridge",
+    "count": 3
+  }
+}

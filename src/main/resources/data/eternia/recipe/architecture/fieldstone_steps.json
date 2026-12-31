@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:fieldstone",
+    "eternia:fieldstone",
+    "eternia:fieldstone"
+  ],
+  "result": {
+    "id": "eternia:fieldstone_steps",
+    "count": 4
+  }
+}

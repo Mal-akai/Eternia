@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_sapling",
+    "minecraft:dirt",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:seedling_tray",
+    "count": 2
+  }
+}

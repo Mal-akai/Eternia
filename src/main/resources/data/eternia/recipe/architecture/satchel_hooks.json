@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:leather",
+    "minecraft:stick",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:satchel_hooks",
+    "count": 2
+  }
+}

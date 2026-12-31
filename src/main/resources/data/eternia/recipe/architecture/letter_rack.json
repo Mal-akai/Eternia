@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:birch_planks",
+    "minecraft:paper",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:letter_rack",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "eternia:block/architecture/fieldstone"
+    }
+  }
+}
