@@ -26,6 +26,7 @@ public final class Eternia {
         eternia.building.Building.register(bus);
         eternia.world.SpiritGarden.register(bus);
         eternia.city.Capital.register();
+        if (Boolean.getBoolean("eternia.veyrLayoutCheck")) eternia.city.VeyrLayoutCheck.install();
         eternia.folk.People.register(bus);
         eternia.city.Citizens.register();
         eternia.world.NatureControl.register(bus);
@@ -58,6 +59,7 @@ public final class Eternia {
         if (Boolean.getBoolean("eternia.deathshots")) eternia.dev.DeathShots.install();
         if (Boolean.getBoolean("eternia.soulshots")) eternia.dev.SoulShots.install();
         if (Boolean.getBoolean("eternia.funshots")) eternia.dev.FunShots.install();
+        if (Boolean.getBoolean("eternia.veyrLayoutTour")) eternia.dev.VeyrLayoutTour.install();
         if (Boolean.getBoolean("eternia.peopleshots")) eternia.dev.PeopleShots.install();
         if (Boolean.getBoolean("eternia.ravenshots")) eternia.dev.RavenShots.install();
         eternia.dev.LegendaryProfiles.install();
