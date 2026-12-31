@@ -38,10 +38,10 @@ public final class Folks {
             case "courtmage", "archivist", "bookseller", "mapmaker" -> "scholar"; case "registrar", "banker", "jeweller" -> "clerk"; case "keeper", "trainer" -> "hunter"; case "smith", "armourer", "potter" -> "smith";
             case "innkeeper", "baker", "butcher", "greengrocer", "teaseller" -> "aproned"; case "healer", "apothecary" -> "healer"; case "farmer", "gardener" -> "farmer"; case "sailor", "fishmonger" -> "sailor";
             case "merchant", "tailor", "toymaker", "lampmaker" -> "merchant"; case "storyteller" -> "doublet"; case "florist" -> "gown"; default -> r.nextInt(5) < 2 ? "gown" : "tunic"; };
-        if (city.equals("ordel")) suit = river(role, suit, r); else if (city.equals("thessa")) suit = sea(role, suit, r); else if (city.equals("harth")) suit = road(role, suit, r);
+        if (city.equals("ordel")) suit = river(role, suit, r); else if (city.equals("thessa")) suit = sea(role, suit, r); else if (city.equals("keldran")) suit = hills(role, suit, r); else if (city.equals("harth")) suit = road(role, suit, r);
         // The city's guards wear its terracotta, the palace's its blue.
         int dye = role.equals("guard") ? 0 : role.equals("royalguard") ? 2 : role.equals("captain") ? 7 : role.equals("seneschal") ? 5 : Cast.member(slot) instanceof Cast.House h ? h.dye() : -1;
-        if (city.equals("ordel")) dye = role.equals("guard") ? 12 : RIVER[r.nextInt(RIVER.length)]; else if (city.equals("thessa")) dye = role.equals("guard") ? 13 : SEA[r.nextInt(SEA.length)]; else if (city.equals("harth")) dye = role.equals("guard") ? 1 : WOOD[r.nextInt(WOOD.length)];
+        if (city.equals("ordel")) dye = role.equals("guard") ? 12 : RIVER[r.nextInt(RIVER.length)]; else if (city.equals("thessa")) dye = role.equals("guard") ? 13 : SEA[r.nextInt(SEA.length)]; else if (city.equals("keldran")) dye = role.equals("guard") ? 4 : HILLS[r.nextInt(HILLS.length)]; else if (city.equals("harth")) dye = role.equals("guard") ? 1 : WOOD[r.nextInt(WOOD.length)];
         var look = Look.roll(r, suit, dye, elf, child, !child && r.nextInt(6) == 0);
         if (suit.equals("ballgown") || suit.equals("gown")) look = new Look(look.skin(), new int[] {2, 3, 5}[r.nextInt(3)], look.colour(), look.eyes(), 0, look.suit(), look.dye(), look.ears(), 0);
         if (Cast.member(slot) instanceof Cast.House h) look = new Look(look.skin(), look.hair(), look.colour(), look.eyes(), look.beard(), look.suit(), look.dye(), look.ears(), Cast.badge(h.id()));
@@ -66,6 +66,16 @@ public final class Folks {
         return switch (role) {
             case "guard" -> "signal"; case "sailor", "porter" -> r.nextInt(4) == 0 ? "sailor" : "deckhand"; case "official", "broker" -> "coat"; case "shipwright", "ropemaker", "sailmaker", "cooper", "cook" -> "aproned"; case "glassblower", "mason" -> "smith"; case "lightkeeper" -> "oilcoat";
             case "chandler" -> "merchant"; case "teacher" -> "scholar"; case "weigher" -> "deckhand"; case "resident" -> switch (r.nextInt(4)) { case 0 -> "deckhand"; case 1 -> "coat"; default -> usual; }; default -> usual;
+        };
+    }
+    /** Rust, ochre, moss, soot and undyed wool: colours that hide the smoke. */
+    private static final int[] HILLS = {0, 0, 4, 8, 8, 10, 1, 7, 9, 4};
+    /** Keldran wears leather that sparks bounce off, everything with a patch, and the rescue watch a rope across the chest. */
+    private static String hills(String role, String usual, RandomSource r) {
+        return switch (role) {
+            case "guard" -> "rescue"; case "smith", "founder", "collier", "nailer", "finisher", "grinder", "coppersmith" -> "forgecoat"; case "miner" -> r.nextInt(4) == 0 ? "patched" : "forgecoat"; case "apprentice" -> r.nextBoolean() ? "aproned" : "forgecoat";
+            case "carpenter", "leatherworker", "cook", "miller" -> "aproned"; case "mason", "wheelwright" -> "smith"; case "teacher", "archivist", "assayer" -> "scholar"; case "wagoner", "porter", "weigher" -> r.nextBoolean() ? "oilcoat" : "coat";
+            case "resident" -> switch (r.nextInt(4)) { case 0 -> "forgecoat"; case 1 -> "patched"; default -> usual; }; default -> usual;
         };
     }
     /** Fern, rust, ochre, cream and bark, and now and then a plum. */

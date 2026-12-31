@@ -132,7 +132,7 @@ public final class Citizens implements Citizen.Town {
         String[] stalls = {"greengrocer", "fishmonger", "baker", "florist", "butcher", "apothecary", "greengrocer", "tailor"};
         int k = 0;
         for (var p : of(Lot.STALLS)) { var at = CityPlan.stalls(p[0], p[1]); for (int i : new int[] {0, 3}) order.add(staff("stall" + k, stalls[k++ % stalls.length], "", at[i])); }
-        order.add(staff("wagons", "wagoner", "", door(Lot.STABLE, 0)));   // the way to Ordel
+        order.add(staff("wagons", "wagoner", "", door(Lot.STABLE, 0)));   // the way to Ordel and Keldran
         int ragged = 173 - of(Lot.AVENUE).size();   // the first of them is Jorin; the others have the numbers they had when the city was new, which friendships are kept under
         for (var p : of(Lot.AVENUE)) order.add(new Slot(p == of(Lot.AVENUE).getFirst() ? "jorin" : "ragged" + ragged++, "ragged", "", CityPlan.door(p[0], p[1]), CityPlan.door(p[0], p[1]), "", 0));
         var map = new LinkedHashMap<String, Slot>();
