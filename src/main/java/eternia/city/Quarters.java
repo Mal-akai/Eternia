@@ -35,11 +35,10 @@ final class Quarters {
         void plaque(int h,Direction face,String... lines){
             put(h,Blocks.SPRUCE_WALL_SIGN,face);
             if(l.getBlockEntity(new BlockPos(wx,y+h,wz)) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign){
-                net.minecraft.network.chat.Component empty=net.minecraft.network.chat.Component.empty();
-                var blank=java.util.Collections.nCopies(4,empty);
-                var text=new net.minecraft.world.level.block.entity.SignText(blank,blank,net.minecraft.world.item.DyeColor.BLACK,false);
-                for(int n=0;n<Math.min(4,lines.length);n++)text=text.setMessage(n,net.minecraft.network.chat.Component.literal(lines[n]));
-                sign.setText(text,true);sign.setWaxed(true);sign.setChanged();
+                java.util.List<net.minecraft.network.chat.Component> messages=new java.util.ArrayList<>();
+                for(int n=0;n<4;n++)messages.add(net.minecraft.network.chat.Component.literal(n<lines.length?lines[n]:""));
+                var text=new net.minecraft.world.level.block.entity.SignText(messages,messages,net.minecraft.world.item.DyeColor.BLACK,false);
+                sign.setText(text,net.minecraft.world.level.block.entity.SignTextSlot.FRONT);sign.setWaxed(true);sign.setChanged();
             }
         }
         void plant(int h,String id){Capital.plant(l,wx,y+h,wz,id);}
