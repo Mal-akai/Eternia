@@ -15,7 +15,7 @@ import net.minecraft.world.entity.npc.villager.Villager;
 public record Persona(String key, String name, String temper, String role, String kin, boolean village) {
     static final String[] LEISURE = {"inn", "theatre", "garden", "plaza"};
 
-    String title() { return village ? switch (role) { case "resident" -> "Villager"; case "child" -> "Child"; default -> Lines.text(Lines.role(role), "title").replace("Master ", "").replace("Huntsman and Trainer", "Fletcher"); } : Lines.text(Lines.role(role), "title"); }
+    String title() { String own = Lines.text(Lines.at("principals", key), "title"); if (!village && !own.isEmpty()) return own; return village ? switch (role) { case "resident" -> "Villager"; case "child" -> "Child"; default -> Lines.text(Lines.role(role), "title").replace("Master ", "").replace("Huntsman and Trainer", "Fletcher"); } : Lines.text(Lines.role(role), "title"); }
 
     static Persona of(AbstractVillager v) {
         if (v instanceof Citizen c) return c.who();
@@ -36,6 +36,7 @@ public record Persona(String key, String name, String temper, String role, Strin
 
     /** Fills in the names a line leaves open. */
     String say(String line, String you) { return line.replace("{you}", you).replace("{me}", first()).replace("{kin}", kin.isEmpty() ? "my neighbour" : kin); }
-    String line(String from, RandomSource r, String you) { return say(Lines.pick(Lines.strings(Lines.temper(temper), from), r), you); }
+    List<String> personal(String from) { return village ? List.of() : Lines.strings(Lines.at("principals", key), from); }
+    String line(String from, RandomSource r, String you) { var own = personal(from); return say(Lines.pick(own.isEmpty() ? Lines.strings(Lines.temper(temper), from) : own, r), you); }
     List<String> likes() { return Lines.strings(Lines.temper(temper), "gifts"); }
 }

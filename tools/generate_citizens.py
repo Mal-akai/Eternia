@@ -222,6 +222,19 @@ def clothes():
     s = Suit("clerk").trousers(DARK).boots(DARK, 10).o("body", every(LINEN, .7)).o(arms, rows(LINEN, 0, 10, .6)).o(arms, shoulders(LINEN)).d("jacket", lambda f, x, y, w, h: (GREY, .2) if f != "down" and not (f == "north" and x in (3, 4) and y < 6) and y < 11 else None)
     s.o("jacket", lambda f, x, y, w, h: GOLD[4] if f == "north" and (x, y) in ((1, 3), (2, 3), (1, 4), (2, 4), (3, 7), (3, 9)) else None).o("body", lambda f, x, y, w, h: (150, 44, 44) if f == "north" and x in (3, 4) and 0 < y < 5 else None).o(sleeves, rows(DARK, 5, 6, .4)).done()
 
+    # The elected Crown's office clothing, deliberately not the guard helmet or a divine crown.
+    s = Suit("free_crown").trousers(DARK).boots(LEATHER, 9).o("body", every(LINEN, .7)).o(arms, rows(LINEN, 0, 9, .4)).o(arms, shoulders(LINEN))
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .4) if f == "up" or side(f) and (f != "north" or x in (0,1,6,7)) else None)
+    s.d("cloak", every(GREY, .1)).o("cloak", lambda f, x, y, w, h: (GOLD, .1) if side(f) and (x in (0,9) or y == 15) else None)
+    s.o("jacket", lambda f, x, y, w, h: (GOLD, .4) if f == "north" and (x in (1,6) and y < 7 or y == 2 and x in (2,5)) else None)
+    s.o("hat", lambda f, x, y, w, h: (GOLD, .3) if side(f) and (y == 2 or f == "north" and x in (3,4) and y == 1) else None)
+    s.o("rsleeve", lambda f, x, y, w, h: (DARK, .2) if side(f) and y == 9 and x == 1 else None).belt(GOLD).done()
+
+    # Rhen's field coat, not a palace guard uniform. Silver gate badge, practical boots, uncovered hair.
+    s = Suit("bastion_head").trousers(DARK).boots(LEATHER, 7).d("body", every(GREY, .1)).d(arms, hands(10)).d(sleeves, rows(GREY, 0, 9, .2))
+    s.o("jacket", lambda f, x, y, w, h: (STEEL, .5) if f == "north" and (x in (2,5) and 3 <= y <= 6 or y == 3 and 2 <= x <= 5) else None)
+    s.o(sleeves, rows(STEEL, 8, 9, .2)).belt(STEEL).done()
+
 def sheet(path):
     """A flat look at whole people: front and back, straight from the layers."""
     def tint(img, c):

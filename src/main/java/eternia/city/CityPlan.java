@@ -97,6 +97,14 @@ public final class CityPlan {
     public static final int[][] POSTS={{-119,-5},{-119,4},{118,-5},{118,4},{-6,118},{5,118},{-6,-52},{5,-52},{-7,-83},{6,-83}};
     /** North-west corner {x,z} of the 32x32 estate that holds this column. */
     public static int[] manor(int x,int z){return new int[]{Math.floorDiv(x-16,32)*32+16,Math.floorDiv(z-16,32)*32+16};}
+    /** Stable legacy manor slot and civic affiliation; corners are the actual 32x32 estates.
+     * The inner northern courts (Bastion and Measure) flank the Crown. */
+    public record HouseCourt(int slot, String id, int x, int z) {}
+    public static final java.util.List<HouseCourt> HOUSE_COURTS = java.util.List.of(
+        new HouseCourt(0, "lantern", -112, -112), new HouseCourt(1, "bastion", -80, -112),
+        new HouseCourt(2, "measure", 48, -112), new HouseCourt(3, "arch", 80, -112),
+        new HouseCourt(4, "hearth", -112, -80), new HouseCourt(5, "mercy", -80, -80),
+        new HouseCourt(6, "anvil", 48, -80), new HouseCourt(7, "horizon", 80, -80));
     /** One plot of every building, for things that exist once per building: false on the other plots of the palace and the manors. */
     public static boolean anchor(int x,int z){
         int a=Math.floorDiv(x,16),b=Math.floorDiv(z,16);

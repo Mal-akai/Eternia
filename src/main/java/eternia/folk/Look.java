@@ -5,7 +5,7 @@ import net.minecraft.util.RandomSource;
 /** What someone looks like, packed into one number: skin, hair, eyes, beard, clothes and their colour, and long ears. */
 public record Look(int skin, int hair, int colour, int eyes, int beard, int suit, int dye, boolean ears) {
     public static final String[] HAIR = {"short", "parted", "long", "tied", "shaggy", "bob", "balding"}, BEARDS = {"", "full", "long", "whiskers"},
-        SUITS = {"tunic", "patched", "gown", "aproned", "smith", "healer", "scholar", "guard", "royalguard", "doublet", "ballgown", "merchant", "farmer", "sailor", "hunter", "regal", "clerk"};
+        SUITS = {"tunic", "patched", "gown", "aproned", "smith", "healer", "scholar", "guard", "royalguard", "doublet", "ballgown", "merchant", "farmer", "sailor", "hunter", "regal", "clerk", "free_crown", "bastion_head"};
     public static final int[] SKINS = {0xffe0c4, 0xf6d0ac, 0xe8b88e, 0xcd966e, 0xa8744e, 0x865a3c, 0x684430, 0x4e3226},
         COLOURS = {0x463022, 0x6a4a2e, 0xbe8c46, 0x28242a, 0x96461f, 0xd8b878, 0x82786e, 0xd8d6d2, 0x5a2a20, 0xe8dcc0},
         EYES = {0x5a3a22, 0x46684a, 0x4a6f9a, 0x6e6a62, 0x7a5a90, 0xa07030},

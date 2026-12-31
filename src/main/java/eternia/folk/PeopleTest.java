@@ -54,6 +54,22 @@ public final class PeopleTest {
             }
             for (String t : Lines.TEMPERS) for (String w : Lines.strings(Lines.temper(t), "gifts")) check(w.startsWith("#") || Lines.item(w) != Items.AIR, t + " likes " + w);
 
+            var profiles = Lines.at("principals");
+            var unique = new HashSet<String>();
+            for (var entry : profiles.entrySet()) {
+                var profile = entry.getValue().getAsJsonObject();
+                check(unique.add(Lines.text(profile, "name")), "duplicate principal " + entry.getKey());
+                for (String line : new String[] {"hello", "chat", "about", "tip", "work"})
+                    check(!Lines.strings(profile, line).isEmpty(), entry.getKey() + " missing " + line);
+                check(Lines.TEMPERS.contains(Lines.text(profile, "temper")), entry.getKey() + " unknown temper");
+            }
+            // Appearance and name remain unchanged across world seeds, unlike background citizens.
+            var named = stand(l, "monarch", at.east(4), 90); made.add(named);
+            Folks.dress(named, 123, "king_ilyan", "monarch", "", "", 0);
+            int kingLook = named.look();
+            Folks.dress(named, 987, "king_ilyan", "monarch", "", "", 0);
+            check(named.who().name().equals("Ilyan") && kingLook == named.look(), "Ilyan changed with the seed");
+            check(!Folks.reconcile(named, 222, "king_ilyan", "monarch", "", "", 0), "Ilyan unnecessarily replaced");
             floor(l, at, true);
             p = Mock.join(l, "people", at.getX() + .5, 300, at.getZ() + .5);
             var healer = stand(l, "healer", at.east(1), 90); made.add(healer);

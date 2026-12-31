@@ -29,7 +29,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
  * Who lives in Veyr and where. The list follows from {@link CityPlan}, so it moves with the layout: families in every
- * home, a noble house in every manor, a court in the palace, someone behind every counter and guards on every post.
+ * home, a civic house hall in every former manor, a court in the palace, someone behind every counter and guards on every post.
  * People who go missing come back, and one who is no longer on the list leaves.
  */
 public final class Citizens implements Citizen.Town {
@@ -65,7 +65,12 @@ public final class Citizens implements Citizen.Town {
 
     public static void register() {
         Citizen.town = new Citizens();
-        NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post e) -> { if (e.getLevel() instanceof ServerLevel l && l.dimension() == Level.OVERWORLD) tick(l); });
+        NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post e) -> {
+            if (e.getLevel() instanceof ServerLevel l && l.dimension() == Level.OVERWORLD) {
+                tick(l);
+                if (Boolean.getBoolean("eternia.veyrCast")) CastRestartTest.tick(l);
+            }
+        });
         // The first Veyr had villagers who stood still. Whoever still lives there gets a body and a name as well.
         NeoForge.EVENT_BUS.addListener((EntityTickEvent.Post e) -> {
             if (e.getEntity() instanceof AbstractVillager v && !(v instanceof Citizen) && v.tickCount == 20 && v.level() instanceof ServerLevel l && v.entityTags().contains(Capital.RESIDENT) && !v.entityTags().contains("eternia_vesper") && Capital.ready(l) && !Capital.modern(l)) replace(l, v);
@@ -91,18 +96,25 @@ public final class Citizens implements Citizen.Town {
             for (int i = 0; i < 2; i++, n++) { String job = jobs[n % jobs.length]; order.add(new Slot(family + "_" + i, job, "", at, job(job, n), family, i)); }
             if (home % 3 != 0) order.add(new Slot(family + "_child", "child", "", at, at, family, 2));
         }
-        int house = 0;
-        for (var p : of(Lot.MANOR)) {
-            String family = "house" + house++;
-            int[] at = CityPlan.station(p[0], p[1]), out = CityPlan.door(p[0], p[1]);
-            for (int i = 0; i < 2; i++) order.add(new Slot(family + "_" + i, "noble", "", at, i == 0 ? out : at, family, i));
-            if (house % 2 == 0) order.add(new Slot(family + "_child", "child", "", at, at, family, 2));
+        for (var court : CityPlan.HOUSE_COURTS) {
+            String id = "house" + court.slot(); // persisted roster & friendship IDs, not family names
+            int[] at = CityPlan.station(court.x() + 8, court.z() + 8);
+            if (CityPlan.lot(at[0], at[1]) != Lot.MANOR) throw new IllegalStateException("house court " + court.id());
+            order.add(staff(id + "_0", "house_head", Folks.principalName(id + "_0"), at));
+            order.add(staff(id + "_1", "house_member", Folks.principalName(id + "_1"), new int[] {at[0] + 3, at[1] + 3}));
+            // Convert the old hereditary child slots into ordinary adult hall assistants, retaining IDs.
+            if (court.slot() % 2 == 1) order.add(staff(id + "_child", "house_member", "", new int[] {at[0] - 3, at[1] + 3}));
         }
         // The court.
         int[] throne = station(Lot.PALACE);
-        order.add(staff("seneschal", "seneschal", "Oswin Vale", throne));
-        order.add(staff("courtmage", "courtmage", "", new int[] {throne[0] - 8, throne[1] + 3}));
-        order.add(staff("captain", "captain", "", new int[] {throne[0] - 4, throne[1] + 6}));
+        order.add(staff("king_ilyan", "monarch", "Ilyan", new int[] {0, -102}));
+        order.add(staff("seneschal", "seneschal", "Oswin Vale", new int[] {4, -90}));
+        order.add(staff("courtmage", "courtmage", "Ivo Whitlock", new int[] {throne[0] - 8, throne[1] + 3}));
+        order.add(staff("captain", "captain", "Garrick Wendel", new int[] {throne[0] - 4, throne[1] + 6}));
+        order.add(staff("assembly_speaker", "speaker", "Vera Fairweather", new int[] {18, -98}));
+        order.add(staff("charter_magistrate", "magistrate", "Thalen Oakhart", new int[] {27, -98}));
+        order.add(staff("crown_auditor", "auditor", "Delphine Greaves", new int[] {20, -94}));
+        order.add(staff("palace_steward", "steward", "Marigold Barleymow", new int[] {-20, -94}));
         for (int i = 0; i < CityPlan.POSTS.length; i++) order.add(staff("post" + i, i < 6 ? "guard" : "royalguard", "", CityPlan.POSTS[i]));
         for (int i = 0; i < 4; i++) order.add(staff("patrol" + i, "guard", "", new int[] {0, -12}));
         // Behind every counter. Garran and Sera are old friends of the campaign.
@@ -156,6 +168,24 @@ public final class Citizens implements Citizen.Town {
             if (l.hasChunkAt(at) && l.areEntitiesLoaded(ChunkPos.containing(at).pack())) move(l, r, s, at);
         }
     }
+    /** Test-only snapshot of the authoritative named roster after all city chunks have loaded. */
+    static Map<String, UUID> principalSnapshot(ServerLevel l) {
+        plan();
+        var found = new java.util.TreeMap<String, UUID>();
+        var names = new java.util.HashSet<String>();
+        for (var e : l.getAllEntities()) if (e instanceof Citizen c && !Folks.principalName(c.slot).isEmpty()) {
+            if (!names.add(c.who().name()) || found.put(c.slot, c.getUUID()) != null)
+                throw new IllegalStateException("duplicate principal: " + c.slot);
+            if (!c.who().name().equals(Folks.principalName(c.slot)) || !c.who().role().equals(slots.get(c.slot).role))
+                throw new IllegalStateException("wrong principal profile: " + c.slot);
+        }
+        for (var s : order) if (!Folks.principalName(s.id).isEmpty()) {
+            if (!found.containsKey(s.id)) return Map.of();
+            var e = roster(l).all.get(s.id);
+            if (e == null || !e.id.equals(found.get(s.id))) throw new IllegalStateException("principal roster mismatch: " + s.id);
+        }
+        return found;
+    }
     static Citizen move(ServerLevel l, Roster r, Slot s, BlockPos at) {
         var c = People.CITIZEN.get().create(l, EntitySpawnReason.EVENT);
         if (c == null) return null;
@@ -172,7 +202,11 @@ public final class Citizens implements Citizen.Town {
         plan();
         var r = roster(l); var s = slots.get(c.slot); var e = r.all.get(c.slot);
         if (s == null || e == null || !e.id.equals(c.getUUID())) return false;
-        if (!e.at.closerThan(c.blockPosition(), 8)) { r.all.put(c.slot, new Roster.Entry(e.id, c.blockPosition())); r.setDirty(); }
+        // Update older entities in place, preserving their original UUID and player friendship key.
+        if (Folks.reconcile(c, l.getSeed(), s.id, s.role, s.name, s.family, s.seat)) {
+            c.home = ground(l, s.home); c.work = ground(l, s.work);
+        }
+        if (!ChunkPos.containing(e.at).equals(ChunkPos.containing(c.blockPosition())) || !e.at.closerThan(c.blockPosition(), 8)) { r.all.put(c.slot, new Roster.Entry(e.id, c.blockPosition())); r.setDirty(); }
         return true;
     }
 
@@ -297,6 +331,14 @@ public final class Citizens implements Citizen.Town {
     public static String test() {
         plan();
         int far = 0;
+        var heads = new java.util.HashSet<String>(); var names = new java.util.HashSet<String>();
+        for (var s : order) {
+            String named = Folks.principalName(s.id);
+            if (!named.isEmpty() && !names.add(named)) throw new IllegalStateException("duplicate principal " + named);
+            if (s.role.equals("house_head") && !heads.add(Folks.principalHouse(s.id))) throw new IllegalStateException("duplicate house head " + s.id);
+        }
+        if (heads.size() != 8 || heads.contains("") || !names.containsAll(java.util.Set.of("Ilyan","Rhen Ashdown","Sera","Garran","Oswin Vale","Garrick Wendel","Cerin Ravensworth")))
+            throw new IllegalStateException("principal roster " + names);
         for (var s : order) {
             for (int[] at : new int[][] {s.home, s.work}) if (!CityPlan.inside(at[0], at[1]) || CityPlan.water(at[0], at[1])) throw new IllegalStateException(s.id + " stands at " + at[0] + ", " + at[1]);
             var way = Streets.way(s.home[0], s.home[1], s.work[0], s.work[1]);

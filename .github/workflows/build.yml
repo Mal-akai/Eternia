@@ -74,6 +74,9 @@ jobs:
         run: ./gradlew prepareClientRun prepareServerRun --no-daemon -q || ./gradlew classes --no-daemon -q
       - name: Launch ${{ matrix.side }}
         run: bash .github/smoke.sh ${{ matrix.side }} ${{ matrix.side == 'client' && 660 || 300 }}
+      - name: Fresh Veyr and persistent named cast
+        if: matrix.side == 'server'
+        run: bash .github/veyr-cast.sh
       - name: Publish client screenshots to the ci-screens branch
         continue-on-error: true   # screenshots are a convenience; a push race must not fail the build
         if: always() && matrix.side == 'client'
@@ -89,6 +92,7 @@ jobs:
           name: smoke-${{ matrix.side }}-log
           path: |
             smoke-*.log
+            veyr-cast-*.log
             run/crash-reports/
             run/logs/latest.log
           if-no-files-found: ignore

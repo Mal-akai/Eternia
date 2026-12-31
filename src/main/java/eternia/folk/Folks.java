@@ -7,7 +7,32 @@ import net.minecraft.util.RandomSource;
 public final class Folks {
     private Folks() {}
 
+    public static String principalName(String slot) { return Lines.text(Lines.at("principals", slot), "name"); }
+    public static String principalHouse(String slot) { return Lines.text(Lines.at("principals", slot), "house"); }
+    private static Look principalLook(com.google.gson.JsonObject p) {
+        var a = p.getAsJsonArray("look");
+        return new Look(a.get(0).getAsInt(), a.get(1).getAsInt(), a.get(2).getAsInt(), a.get(3).getAsInt(),
+            a.get(4).getAsInt(), Look.suit(a.get(5).getAsString()), a.get(6).getAsInt(), a.get(7).getAsBoolean());
+    }
+    private static boolean reserved(String full, String slot) {
+        var all = Lines.at("principals");
+        return all.entrySet().stream().anyMatch(e -> !e.getKey().equals(slot) && Lines.text(e.getValue().getAsJsonObject(), "name").equals(full));
+    }
+    /** Refresh a principal saved before the named cast arrived, or a legacy hereditary manor slot.
+     * No new entity, no new friendship key; no effect on ordinary residents. */
+    public static boolean reconcile(Citizen c, long seed, String slot, String role, String name, String family, int seat) {
+        var p = Lines.at("principals", slot);
+        boolean change = !c.who().role().equals(role) || (p != null && (!c.who().name().equals(principalName(slot)) || c.look() != principalLook(p).pack())) || reserved(c.who().name(), slot);
+        if (change) dress(c, seed, slot, role, name, family, seat);
+        return change;
+    }
     public static void dress(Citizen c, long seed, String slot, String role, String name, String family, int seat) {
+        var authored = Lines.at("principals", slot);
+        if (authored != null) {
+            c.become(new Persona(slot, principalName(slot), Lines.text(authored, "temper"), role, "", false),
+                principalLook(authored), authored.get("size").getAsDouble(), true);
+            return;
+        }
         var r = RandomSource.create(seed ^ slot.hashCode() * 0x9E3779B97F4A7C15L);
         var home = RandomSource.create(seed ^ (family.isEmpty() ? slot : family).hashCode() * 0xC2B2AE3D27D4EB4FL);
         r.nextInt(); home.nextInt();
@@ -21,11 +46,13 @@ public final class Folks {
         for (int i = 0; i < 9 && (kin[1].equals(kin[0]) || kin[2].equals(kin[0]) || kin[2].equals(kin[1])); i++) { kin[1] = Persona.name(home, people); kin[2] = Persona.name(home, people); }
         String first = family.isEmpty() ? Persona.name(r, people) : kin[Math.clamp(seat, 0, 2)];
         String full = name.isEmpty() ? first + " " + last : name.contains(" ") ? name : name + " " + last;
+        // A procedural person never accidentally shares a principal's complete name.
+        if (reserved(full, slot)) full = first + " of Hearthward";
         String temper = switch (role) { case "trainer", "captain" -> "brave"; case "seneschal" -> "proud"; case "ragged" -> "dreamy"; case "banker" -> "greedy"; case "healer" -> "cheerful"; default -> Lines.TEMPERS.get(r.nextInt(Lines.TEMPERS.size())); };
         if (role.equals("noble") && r.nextInt(3) == 0) temper = "proud";
         String suit = switch (role) {
             case "ragged" -> "patched"; case "child" -> noble ? r.nextBoolean() ? "ballgown" : "doublet" : r.nextBoolean() ? "tunic" : "gown";
-            case "guard" -> "guard"; case "royalguard" -> "royalguard"; case "captain" -> "royalguard"; case "noble" -> r.nextBoolean() ? "doublet" : "ballgown"; case "seneschal" -> "regal";
+            case "guard" -> "guard"; case "royalguard" -> "royalguard"; case "captain" -> "royalguard"; case "house_member" -> "clerk"; case "noble" -> r.nextBoolean() ? "doublet" : "ballgown"; case "seneschal" -> "regal";
             case "courtmage", "archivist", "bookseller", "mapmaker" -> "scholar"; case "registrar", "banker", "jeweller" -> "clerk"; case "keeper", "trainer" -> "hunter"; case "smith", "armourer", "potter" -> "smith";
             case "innkeeper", "baker", "butcher", "greengrocer", "teaseller" -> "aproned"; case "healer", "apothecary" -> "healer"; case "farmer", "gardener" -> "farmer"; case "sailor", "fishmonger" -> "sailor";
             case "merchant", "tailor", "toymaker", "lampmaker" -> "merchant"; case "storyteller" -> "doublet"; case "florist" -> "gown"; default -> r.nextInt(5) < 2 ? "gown" : "tunic"; };

@@ -49,7 +49,7 @@ final class CitizenModel extends HumanoidModel<CitizenModel.State> {
         String suit = Look.SUITS[s.look.suit()];
         boolean gown = skirted(suit), sit = s.act == Citizen.SIT;
         brim.visible = top.visible = (suit.equals("merchant") || suit.equals("farmer")) && (s.packed & Wardrobe.ASLEEP) == 0;
-        cloak.visible = switch (suit) { case "royalguard", "doublet", "hunter", "regal" -> !sit; default -> false; };
+        cloak.visible = switch (suit) { case "royalguard", "doublet", "hunter", "regal", "free_crown" -> !sit; default -> false; };
         plume.visible = suit.equals("royalguard");
         tail.visible = !plume.visible && Look.HAIR[s.look.hair()].equals("tied");
         leftEar.visible = rightEar.visible = s.look.ears();

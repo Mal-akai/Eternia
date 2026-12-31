@@ -243,7 +243,7 @@ public final class Citizen extends AbstractVillager {
                     swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
                     if (who.role().equals("smith")) { playSound(SoundEvents.ANVIL_LAND, .15f, 1.4f + r.nextFloat() * .3f); }
                 }
-                if (r.nextInt(45) == 0) say(Lines.pick(Lines.strings(Lines.role(who.role()), "work"), r), 70);
+                if (r.nextInt(45) == 0) say(Lines.pick(who.personal("work").isEmpty() ? Lines.strings(Lines.role(who.role()), "work") : who.personal("work"), r), 70);
             }
             default -> { if (r.nextInt(5) == 0) stroll(l, 7, WALK); }
         }

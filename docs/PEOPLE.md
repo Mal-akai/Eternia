@@ -7,11 +7,14 @@ Everything they say, sell and ask for: `src/main/resources/eternia/registry/folk
 
 ## Who they are
 
-- **172 citizens in Veyr**, in human bodies: a family in every home, a noble house in every manor, a court in the palace, someone behind every counter and stall, guards on every post and four on patrol.
+- Citizens in Veyr include families in homes, eight independent civic house halls (not hereditary families), a named court in the palace, someone behind every counter and stall, guards on every post and four on patrol.
 - Everyone has a **name, a temper** (8 of them), a job, a home, a family and a look of their own: 8 skins, 7 kinds of hair, 10 hair colours, 3 beards, 17 outfits in 12 colours. Some are **elves or halflings**.
 - The same place in the same world always gives the same person. Someone who goes missing is replaced by the same person.
 - Every **villager** in the world has a name and a temper too. **Sneak and right-click** to talk; right-click still trades.
-- The palace throne is **empty** and kept by a Seneschal. No king or queen is named: that is for the owner to decide.
+- **King Ilyan** is the elected monarch at 72 AF (72 years after Avalon fell). Oswin Vale remains Seneschal and handles the existing Guild audience service. The eight House Heads are civic officials, not inherited nobility. Rhen Ashdown is the one Head of Bastion, and is the same person who opposed Ilyan in the election. No election, membership or power-granting mechanics are added.
+- Principal profiles use the stable slot key, with authored names, outfits, house affiliation and dialogue in `folk.json`. The old house slots and friendship keys are retained; old hereditary children in the manors become adult clerks. Ordinary home families remain unchanged.
+- Manor corners are fixed in `CityPlan.HOUSE_COURTS`: Lantern (-112,-112), Bastion (-80,-112), Measure (48,-112), Arch (80,-112), Hearth (-112,-80), Mercy (-80,-80), Anvil (48,-80), Horizon (80,-80). The geometry is two rows of four, with Bastion and Measure closest to the palace. Sera and Garran remain at the infirmary and training yard rather than being duplicated in their houses.
+- Oswin (62), Garrick (48), Sera (46), and Cerin (37) know Avalon through elders and records, not their own eyewitness accounts. Existing service role IDs remain intact. NPC reconciliation updates existing entities, not buildings.
 
 ## Their day
 

@@ -161,6 +161,7 @@ final class Talk {
         }
     }
     private static List<String> about(Persona who, String key) {
+        var personal = who.personal(key); if (!personal.isEmpty()) return personal;
         var own = Lines.strings(Lines.role(who.role()), key);
         return who.village() && (key.equals("tip") || who.role().equals("resident")) ? Lines.strings(Lines.at("village"), key) : own;
     }
