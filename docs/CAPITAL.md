@@ -32,10 +32,10 @@ The guild mews (-24,-24) has a covered roost, two resting dogs and a keeper; the
 
 No guaranteed invulnerability: the city blocks ordinary PvP/attacker damage, new hostile mob joins, most building placement/breaking and explosion block damage, and tectonic terrain edits. Fall, lava, status damage, Gribble's RP-death effect and direct custom mutations can still be dangerous. Operators in creative can edit.
 
-## Rooms and streets (since 0.26)
+## Rooms and streets (since 0.27)
 - `RoomPlans` holds every room as a text floor plan, one word for each column of blocks; its class comment lists the words. `Rooms` turns words into blocks. To change a room, change its plan. `java src/main/java/eternia/city/RoomPlans.java` checks sizes, words and that people can walk, in a few seconds.
 - `RoomPlans` also gives each Great House its colours, floor, garden and roof mark. `Quarters.manor` builds all eight from it.
-- `house_<id>_crest` hangs beside the door of each hall at eye height: outside at (14, 17) and (17, 17) from the plot's north-west corner, inside at (14, 15) and (17, 15), and once at the gate.
+- `house_<id>_crest` hangs beside the door of each hall at eye height: outside at (14, 17) and (17, 17) from the plot's north-west corner, inside at (14, 15) and (17, 15), and once at the gate. A right-click on it opens the house book (docs/HOUSES.md).
 - A plan must leave the places in `Citizens` (its `SPOTS`, for the halls) free, because people stand there.
 - Four signposts stand at the corners of the plaza (`Quarters.POSTS`).
 

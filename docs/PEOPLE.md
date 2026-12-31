@@ -28,7 +28,7 @@ From Aristotle's [Veyr lore](lore/VEYR.md), set **72 years after Avalon fell**: 
 
 - 41 people have a name, a look, lines and favours of their own: the King, eight Heads, stewards, the court, five envoys, old King Marek, and everyone behind an important counter. Sera, Garran and Oswin are who they were, with the same services.
 - **There is exactly one of each**, also after a restart. A city that already stands gets its new people by itself, and friendships with people who stay are kept.
-- They answer questions ("May I ask you something?") and their favours follow the opening story: beams, wards, grain, stall fees. Nothing is decided by them yet. Joining a house, voting and becoming king are **not in the game**.
+- They answer questions ("May I ask you something?") and their favours follow the opening story: beams, wards, grain, stall fees. Nothing is decided by them yet. Players can **become citizens and join a house**: [HOUSES.md](HOUSES.md). Voting and becoming king are **not in the game**.
 - A guard shows the way to every house, and to the person your message is for.
 
 ## Their day
@@ -68,10 +68,13 @@ Presents: nothing rare or unstackable is ever taken, and dirt or cobblestone is 
 | Smith | Mends what you hold, up to 60 copper |
 | Trainer (Garran), Court Mage | One free lesson a day: Physical or Magika experience |
 | Guards, Captain | Show the way with a trail of light, to places, Great Houses and whoever your message is for |
-| Seneschal | The Crown's thanks: coins and a satchel once for every Guild rank from D |
+| Seneschal | The oath of a citizen. The Crown's thanks: coins and a satchel once for every Guild rank from D |
 | Storyteller | Stories, legends included |
 | Banker | The bank |
+| Heads of the houses | First task, daily house work |
 | Everyone | News: season, disasters, other players' ranks, and tips |
+
+Citizens pay **5% less** for services.
 
 ## For developers
 

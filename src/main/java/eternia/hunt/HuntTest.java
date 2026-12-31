@@ -211,7 +211,7 @@ public final class HuntTest {
                 Bounties.pay(p, d, Bounties.STORY);
             }
             check(bad, "the tales stop at letter " + d.getIntOr("tale", 0), d.getIntOr("tale", 0) == Bounties.TALES.size());
-            check(bad, "a high rank pays more", Bounties.coins(d, Bounties.ALL.get("rakefox_trouble")) == 20 * (10 + Bounties.rank(d)) / 10 && Bounties.rank(d) > 3);
+            check(bad, "a high rank pays more", Bounties.coins(p, d, Bounties.ALL.get("rakefox_trouble")) == 20 * (10 + Bounties.rank(d)) / 10 && Bounties.rank(d) > 3);
             // Places and deeds.
             Bounties.put(d, 0, Bounties.ALL.get("deep_breath"), Bounties.ACTIVE, 0);
             Bounties.did(p, "explore", Bounties.ALL.get("deep_breath")::equals);
