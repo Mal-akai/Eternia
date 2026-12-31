@@ -27,6 +27,16 @@ Author: Claude, from Aristotle's Ordel lore. Requested by GOD/Noxys.
 - **Worlds that already exist get it too**, but only on land nobody has ever been to. Nothing players built or saw is changed. A world with no fitting land goes without.
 - Townspeople, also in Veyr, no longer stand on counters and tables.
 
+# Two players in the Den, the houses and the dungeons — 31 Dec 2026
+
+Author: Claude. GOD left the choices to Claude.
+
+- **Played with two real players:** Goldie's Den, coin-flip wagers, the Great Houses, the dungeon rune puzzle and the last 36 Mythic and Transcendent abilities.
+- **Coins are safe:** dying, leaving, a server restart and a server crash in the middle of a heist neither lose nor double a coin. The bank is now saved whenever a player leaves, so a crash can't give back what was already taken out.
+- **Pressing "Leave" twice** in the Dragon Heist no longer places a new bet.
+- **Nobody can work out the next roll:** the Den, the upgrade wheel and coin flips roll with a random source that clients never see.
+- **Dungeons open again** in worlds whose dungeon files name monsters that left the mod. A theme that names a missing monster uses the theme's own one, and problems are written to the server log.
+
 # Elections: become ruler of Veyr — 31 Dec 2026
 
 Author: Claude, from Aristotle's Veyr lore. Requested by GOD/Noxys.
