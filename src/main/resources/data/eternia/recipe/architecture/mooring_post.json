@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_log",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:mooring_post",
+    "count": 2
+  }
+}

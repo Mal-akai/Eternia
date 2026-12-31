@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:river_brick",
+    "minecraft:moss_block"
+  ],
+  "result": {
+    "id": "eternia:old_river_brick",
+    "count": 1
+  }
+}

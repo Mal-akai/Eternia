@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_fence",
+    "minecraft:brick"
+  ],
+  "result": {
+    "id": "eternia:ferry_lantern",
+    "count": 2
+  }
+}

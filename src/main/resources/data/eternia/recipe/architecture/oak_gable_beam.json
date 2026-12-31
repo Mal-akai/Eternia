@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:dark_oak_log",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:oak_gable_beam",
+    "count": 3
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_trapdoor",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "eternia:river_shutters",
+    "count": 2
+  }
+}

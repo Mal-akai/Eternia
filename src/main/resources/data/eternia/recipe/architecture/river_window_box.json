@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:river_shutters",
+    "minecraft:dirt",
+    "minecraft:poppy"
+  ],
+  "result": {
+    "id": "eternia:river_window_box",
+    "count": 1
+  }
+}

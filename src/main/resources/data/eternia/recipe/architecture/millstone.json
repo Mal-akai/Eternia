@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:smooth_stone",
+    "minecraft:smooth_stone",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:millstone",
+    "count": 1
+  }
+}
