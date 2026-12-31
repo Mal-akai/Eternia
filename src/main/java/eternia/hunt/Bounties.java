@@ -71,7 +71,7 @@ public final class Bounties {
         String task() {
             if (!words.isEmpty()) return words;
             if (hunt()) return "Slay " + count + ": " + String.join(", ", targets.stream().map(t -> BuiltInRegistries.ENTITY_TYPE.getValue(t).getDescription().getString()).toList());
-            String what = switch (item) { case "#eternia:motes" -> "elemental motes of any kind"; case "#eternia:apex_parts" -> "trophies (pyre_antler, delta_maw, storm_lattice, purple worm or sky_mantle)";
+            String what = switch (item) { case "#eternia:motes" -> "elemental motes of any kind"; case "#eternia:apex_parts" -> "trophies (Pyre Antler, Delta Maw, Storm Lattice, Dune Crown or Sky Mantle)";
                 default -> new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(item))).getHoverName().getString(); };
             return "Deliver " + count + " " + what;
         }

@@ -15,6 +15,7 @@ import json, math, random
 from pathlib import Path
 import numpy as np
 from PIL import Image
+import creature_models
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
 ASSETS = ROOT / "assets/eternia"
@@ -691,7 +692,16 @@ def detail_geometry(g, cr):
             add(x+w/2,y+h,z+(i+.5)*d/5,max(1,w*.13),max(2,h*.36),max(1,d*.13),"horn")
 
 def draw(cr, seed):
-    """Model, texture, animations and egg picture from the shared rigs."""
+    """Model, texture, animations and egg picture: hand-sculpted (tools/creature_models.py) or from the shared rigs."""
+    cid = cr["id"]
+    if cid in creature_models.SCULPTED: creature_models.draw(cid)
+    else: rigged(cr, seed)
+    # Spawn egg.
+    egg = f"{cid}_spawn_egg"
+    egg_texture(cr).save(ASSETS / f"textures/item/creature/{egg}.png") if (ASSETS / "textures/item/creature").exists() else \
+        ((ASSETS / "textures/item/creature").mkdir(parents=True), egg_texture(cr).save(ASSETS / f"textures/item/creature/{egg}.png"))
+
+def rigged(cr, seed):
     cid = cr["id"]; g = Geo(); RIGS[cr["rig"]](g, cr)
     detail_geometry(g, cr)
     tw, th = pack(g.cubes)
@@ -708,10 +718,6 @@ def draw(cr, seed):
         "description": {"identifier": f"geometry.eternia.{cid}", "texture_width": tw, "texture_height": th},
         "bones": g.bones}]})
     write(ASSETS / f"animations/{cid}.animation.json", animations(cr["rig"], cr))
-    # Spawn egg.
-    egg = f"{cid}_spawn_egg"
-    egg_texture(cr).save(ASSETS / f"textures/item/creature/{egg}.png") if (ASSETS / "textures/item/creature").exists() else \
-        ((ASSETS / "textures/item/creature").mkdir(parents=True), egg_texture(cr).save(ASSETS / f"textures/item/creature/{egg}.png"))
 
 # The Bestiary's sections. A creature missing here stops the generator, so nobody can forget it.
 SPECIES = {'brambleback': 'beast', 'reedstrider': 'beast', 'mossgrazer': 'beast', 'stonehare': 'beast', 'siltfin': 'beast', 'flintmaw': 'beast', 'frosthorn': 'beast', 'radiant_stag': 'beast', 'eclipse_behemoth': 'beast', 'thornrunner': 'beast', 'ashcrawler': 'beast', 'glasswing': 'flier', 'hollow_ray': 'flier', 'thundercrest': 'flier', 'mirejaw': 'serpent', 'riftadder': 'serpent', 'current_serpent': 'serpent', 'amberwing': 'insect', 'duskweaver': 'insect', 'cinder_slug': 'elemental', 'embermantle': 'elemental', 'veilmote': 'elemental', 'starling_mote': 'elemental', 'basalt_warden': 'elemental', 'dawn_colossus': 'elemental', 'rootlurker': 'plant', 'ghoul': 'undead', 'fen_lantern': 'insect', 'salt_slink': 'serpent', 'sporebell': 'plant', 'pocketroot': 'plant', 'sunskipper': 'beast', 'ironburr': 'insect', 'shadeshell': 'monstrosity', 'mistkite': 'elemental', 'grit_tick': 'elemental', 'rime_bud': 'elemental', 'kiln_tassel': 'elemental', 'coal_crawler': 'elemental', 'sunspine': 'serpent', 'rakefox': 'beast', 'ploughback': 'insect', 'cave_lung': 'monstrosity', 'amber_drifter': 'monstrosity', 'loomback': 'insect', 'dust_jackal': 'beast', 'cliff_sail': 'flier', 'bloomwing': 'flier', 'scree_hunter': 'flier', 'flint_sentinel': 'elemental', 'orchard_stride': 'plant', 'barkmaul': 'beast', 'sourglass': 'serpent', 'quillwing': 'flier', 'glacier_ram': 'beast', 'slateback': 'monstrosity', 'gloam_spinner': 'insect', 'bog_crown': 'plant', 'furnace_heart': 'elemental', 'tide_lantern': 'elemental', 'fault_knuckle': 'elemental', 'wind_chime': 'elemental', 'gem_burrow': 'elemental', 'mud_bell': 'monstrosity', 'sap_warden': 'plant', 'pyre_antler': 'monstrosity', 'delta_maw': 'serpent', 'canopy_titan': 'plant', 'storm_lattice': 'elemental', 'dune_crown': 'monstrosity', 'sky_mantle': 'flier'}
