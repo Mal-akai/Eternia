@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:dawnlotus",
+    "minecraft:glistering_melon_slice",
+    "minecraft:glass_bottle",
+    "eternia:dawnlotus"
+  ],
+  "result": {
+    "id": "eternia:dawnlotus_draught",
+    "count": 1
+  }
+}

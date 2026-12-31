@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:azurebloom",
+    "minecraft:amethyst_shard",
+    "minecraft:glass_bottle",
+    "eternia:azurebloom"
+  ],
+  "result": {
+    "id": "eternia:azurebloom_essence",
+    "count": 1
+  }
+}

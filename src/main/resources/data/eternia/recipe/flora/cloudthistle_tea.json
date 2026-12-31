@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:cloudthistle",
+    "minecraft:honeycomb",
+    "minecraft:glass_bottle",
+    "eternia:cloudthistle"
+  ],
+  "result": {
+    "id": "eternia:cloudthistle_tea",
+    "count": 1
+  }
+}

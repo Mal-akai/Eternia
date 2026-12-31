@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:mistcap",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "eternia:mistcap_stew",
+    "count": 1
+  }
+}
