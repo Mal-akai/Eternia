@@ -372,6 +372,7 @@ public final class Progress {
         if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(ability.name() + " can't be used right now")); return; }
         pay(p, ability, cost);
         if (ability.fuel() == Ability.Fuel.MANA) eternia.science.Jammer.cast(p);
+        eternia.mythical.Pindrop.overhear(p);
         int rest = MasteryRules.cooldown(ability.cooldownTicks(), level, Buffs.percent(p, Buffs.Kind.READY));
         if (ability.fuel() == Ability.Fuel.MANA) rest = (int) Math.round(rest * PlayerPoints.circuitCooldown(p));
         if (build != null) { if (build.slow()) rest *= 2; Builds.done(build); }

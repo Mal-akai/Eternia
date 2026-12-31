@@ -15,6 +15,8 @@ final class MythicalClient {
             e.registerEntityRenderer(Mythical.NACREVEIL.get(), ctx -> new GeoRenderer<>(ctx, 3.5f));
             e.registerEntityRenderer(Mythical.ENCORE.get(), ctx -> new GeoRenderer<>(ctx, 3f));
             e.registerEntityRenderer(Mythical.MOLTILDA.get(), ctx -> new GeoRenderer<>(ctx, 3f));
+            e.registerEntityRenderer(Mythical.PINDROP.get(), ctx -> new GeoRenderer<>(ctx, 3.5f));
+            e.registerEntityRenderer(Mythical.RIB_CAGE.get(), ctx -> new GeoRenderer<>(ctx, 0f));
             e.registerEntityRenderer(Mythical.DEPOSIT.get(), ctx -> new GeoRenderer<>(ctx, .8f));
         });
     }

@@ -28,12 +28,12 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * time, and a defeated one rests first ({@link Ledger}). PROVISIONAL BALANCE: chances, homes and distances.
  */
 final class Arrival {
-    /** The hours a beast keeps. Dawn is from the first light until the sun is clear of the ground. */
+    /** The hours a beast keeps. Dawn is from the first light until the sun is clear of the ground, night while the stars are out. */
     enum When {
-        ANY, STORM, DAWN;
+        ANY, STORM, DAWN, NIGHT;
         boolean now(ServerLevel w) {
             long hour = Math.floorMod(w.getOverworldClockTime(), 24000L);
-            return this == ANY || (this == STORM ? w.isThundering() : hour >= 22800 || hour < 1200);
+            return this == ANY || (this == STORM ? w.isThundering() : this == NIGHT ? hour >= 13000 && hour < 23000 : hour >= 22800 || hour < 1200);
         }
     }
     /** @param oneIn its chance each minute someone spends in its home at the right time */
@@ -47,7 +47,8 @@ final class Arrival {
     static final Kind NACREVEIL = new Kind("nacreveil", "Nacreveil", Mythical.NACREVEIL, When.ANY, 300, "The snow scatters into a thousand prisms. **Something enormous** refracts light to the **", Nacreveil.Move.ARRIVE.ordinal());
     static final Kind ENCORE = new Kind("encore", "Encore", Mythical.ENCORE, When.DAWN, 25, "The sun came up twice. **Something enormous** made its entrance to the **", Encore.Move.ARRIVE.ordinal());
     static final Kind MOLTILDA = new Kind("moltilda", "Moltilda", Mythical.MOLTILDA, When.ANY, 300, "The sand is bubbling. **Something enormous** surfaces to the **", Moltilda.Move.ARRIVE.ordinal());
-    static final Kind[] ALL = {AURELITH, OHMEN, CINDERVOW, NACREVEIL, ENCORE, MOLTILDA};
+    static final Kind PINDROP = new Kind("pindrop", "Pindrop", Mythical.PINDROP, When.NIGHT, 120, "The frogs have stopped. **Something enormous** is listening to the **", Pindrop.Move.ARRIVE.ordinal());
+    static final Kind[] ALL = {AURELITH, OHMEN, CINDERVOW, NACREVEIL, ENCORE, MOLTILDA, PINDROP};
     /** A world this young is left alone; then ticks between tries, how far from the player it lands, who is told, and when an unseen one is given up. */
     static final long YOUNG = 5 * 24000L, TRY = 1200, LOST = 3 * 24000L; static final int NEAR = 56, FAR = 100, HEARD = 200;
     private Arrival() {}
@@ -78,7 +79,7 @@ final class Arrival {
         for (int i = 0; i < 24; i++) {
             double a = rng.nextDouble() * Math.PI * 2, r = NEAR + rng.nextDouble() * (FAR - NEAR);
             BlockPos at = top(w, p.blockPosition().offset((int) (Math.cos(a) * r), 0, (int) (Math.sin(a) * r)));
-            if (!w.isPositionEntityTicking(at) || !w.getBiome(at).is(k.home()) || !fits(w, at)) continue;
+            if (!w.isPositionEntityTicking(at) || !w.getBiome(at).is(k.home()) || !(k == PINDROP ? squeezes(w, at) : fits(w, at))) continue;
             if (arrive(k, w, Vec3.atBottomCenterOf(at)) == null) return false;
             for (var q : w.players()) if (q.position().distanceTo(Vec3.atCenterOf(at)) < HEARD) q.sendSystemMessage(Emphasis.CHAT.of(k.sign + way(q.position(), at) + "**.").withColor(0xb9a7ff));
             return true;
@@ -94,6 +95,17 @@ final class Arrival {
             if (!eternia.world.Loaded.at(w, q)) return false;
             q = top(w, q);
             if (Math.abs(q.getY() - at.getY()) > 3 || !w.canSeeSky(q) || !w.getFluidState(q.below()).isEmpty() || !Seasons.natural(w, q)) return false;
+        }
+        return true;
+    }
+    /** Pindrop digs itself out between trees and puddles, where nothing else would fit: the middle must be dry, a third of the ground around it may be wet, and leaves do not matter. */
+    static boolean squeezes(ServerLevel w, BlockPos at) {
+        int bad = 0;
+        for (int x = -4; x <= 4; x += 4) for (int z = -4; z <= 4; z += 4) {
+            BlockPos q = at.offset(x, 0, z);
+            if (!w.isLoaded(q)) return false;
+            q = top(w, q); boolean off = Math.abs(q.getY() - at.getY()) > 3 || !w.getFluidState(q.below()).isEmpty();
+            if (!Seasons.natural(w, q) || off && (x == 0 && z == 0 || ++bad > 3)) return false;
         }
         return true;
     }

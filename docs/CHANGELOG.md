@@ -16,6 +16,15 @@ Author: Claude, from Aristotle's Thessa lore. Requested by GOD/Noxys.
 - **57 new blocks:** chalk and painted brick, sailcloth, harbour lamps, cargo, ropes, nets, glass and more.
 - Thessa is only built on land nobody has ever been to. A world with no fitting coast goes without.
 
+# Pindrop, the giant of sculk and bone — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).
+
+- **A seventh Mythical Beast.** Pindrop comes at **night** to swamps, mangrove swamps and pale gardens. It has no eyes: **it strikes where it last heard you**. Sneak, or throw a snowball somewhere else.
+- **The Hush:** when it has heard too much, all sound is gone for 8 seconds. **Do not make a noise**, or ring enough bells to deafen it.
+- New items: **Inside Voice** (monsters do not notice you) and its heart, **Quiet, Please**.
+- Fixed: the launch test of Moltilda's Floor Plan failed on some world seeds, because it burned a golem that had already died.
+
 # Ordel, the second city — 31 Dec 2026
 
 Author: Claude, from Aristotle's Ordel lore. Requested by GOD/Noxys.
@@ -26,6 +35,16 @@ Author: Claude, from Aristotle's Ordel lore. Requested by GOD/Noxys.
 - **46 new blocks:** river brick, slate roofs, half-timber, awnings, lanterns, crates and more.
 - **Worlds that already exist get it too**, but only on land nobody has ever been to. Nothing players built or saw is changed. A world with no fitting land goes without.
 - Townspeople, also in Veyr, no longer stand on counters and tables.
+
+# Two players in the Den, the houses and the dungeons — 31 Dec 2026
+
+Author: Claude. GOD left the choices to Claude.
+
+- **Played with two real players:** Goldie's Den, coin-flip wagers, the Great Houses, the dungeon rune puzzle and the last 36 Mythic and Transcendent abilities.
+- **Coins are safe:** dying, leaving, a server restart and a server crash in the middle of a heist neither lose nor double a coin. The bank is now saved whenever a player leaves, so a crash can't give back what was already taken out.
+- **Pressing "Leave" twice** in the Dragon Heist no longer places a new bet.
+- **Nobody can work out the next roll:** the Den, the upgrade wheel and coin flips roll with a random source that clients never see.
+- **Dungeons open again** in worlds whose dungeon files name monsters that left the mod. A theme that names a missing monster uses the theme's own one, and problems are written to the server log.
 
 # Elections: become ruler of Veyr — 31 Dec 2026
 

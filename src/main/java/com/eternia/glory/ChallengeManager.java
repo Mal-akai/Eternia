@@ -125,7 +125,7 @@ public final class ChallengeManager {
          } else {
             GloryLedger ledger = GloryLedger.get(server);
             if (ledger.balance(invite.challenger()) >= invite.stake() && ledger.balance(invite.challengee()) >= invite.stake()) {
-               boolean resultHeads = challengee.getRandom().nextBoolean();
+               boolean resultHeads = GloryMath.LUCK.nextBoolean();
 
                GloryLedger.LockedWager lock;
                try {

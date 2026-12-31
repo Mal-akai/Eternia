@@ -70,7 +70,7 @@ public final class CoinFlipManager {
                return false;
             } else {
                switchServer(server);
-               boolean heads = player.getRandom().nextBoolean();
+               boolean heads = GloryMath.LUCK.nextBoolean();   // players bet on these too
                boolean divine = player.getRandom().nextInt(256) == 0;
                ServerLevel level = player.level();
                CoinFlipManager.TossSpace space = locate(player, PENDING.stream().filter(f -> f.playerId.equals(player.getUUID())).count());
@@ -255,7 +255,7 @@ public final class CoinFlipManager {
                return false;
             } else {
                Vec3 at = new Vec3(pending.x(), pending.y(), pending.z());
-               if (!level.hasChunkAt(BlockPos.containing(at))) {
+               if (!eternia.world.Loaded.column(level, BlockPos.containing(at))) {
                   return false;
                } else if (level.getEntity(id) != null) {
                   ledger.finishPhysicalCoin(id);

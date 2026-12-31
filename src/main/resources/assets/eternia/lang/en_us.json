@@ -767,5 +767,9 @@
   "block.eternia.sign_ledger": "Sign of the Blue Ledger Exchange",
   "block.eternia.sign_roads": "Sign of the Far Road Brokers",
   "block.eternia.sign_wards": "Sign of the Harbourward Fellowship",
-  "block.eternia.harbour_parapet": "Harbour Parapet"
+  "block.eternia.harbour_parapet": "Harbour Parapet",
+  "entity.eternia.pindrop": "Pindrop, the Big Quiet",
+  "item.eternia.inside_voice": "Inside Voice",
+  "item.eternia.quiet_please": "Quiet, Please",
+  "entity.eternia.rib_cage": "Rib Cage"
 }
