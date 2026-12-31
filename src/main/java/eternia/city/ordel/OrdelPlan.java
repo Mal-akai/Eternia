@@ -29,6 +29,8 @@ public final class OrdelPlan {
     /** What does not fit: two buildings on one spot, a door without a street. Empty in a sound plan. */
     public final List<String> faults = new ArrayList<>();
     private final String[] taken = new String[SIDE * SIDE];
+    /** Which place each spot under a roof belongs to. */
+    private final String[] rooms = new String[SIDE * SIDE];
     private int count;
 
     private static OrdelPlan plan;
@@ -118,6 +120,7 @@ public final class OrdelPlan {
     }
     /** Remembers a place and joins its door to the nearest street in front of it. */
     private void place(String id, Frame f, int door, int inA, int inB) {
+        for (int a = 0; a < f.w; a++) for (int b = 0; b < f.d; b++) rooms[(f.z(a, b) - MIN) * SIDE + f.x(a, b) - MIN] = id;
         int[] step = null;
         for (int b = -1; b >= -16; b--) {
             int x = f.x(door, b), z = f.z(door, b);
@@ -238,7 +241,7 @@ public final class OrdelPlan {
         var t = lot("waterwrights", -42, -62, 3, 15, 12); Builder.hall(t, 6, false, new Style("river", "river", "e:ivory_plaster", Builder.BRICK), "oak_planks", 2, true);
         t.put(3, 2, 6, "e:architects_drafting_table", 'F'); t.put(4, 2, 6, "e:cartographers_table", 'F'); t.put(11, 2, 6, "e:cartographers_table", 'F'); t.put(3, 2, 7, "e:cedar_stool"); t.put(11, 2, 7, "e:cedar_stool");
         t.put(1, 2, 10, "bookshelf"); t.put(1, 3, 10, "bookshelf"); t.put(2, 2, 10, "e:cedar_drawer_cabinet", 'F'); t.put(13, 2, 10, "cauldron"); t.put(12, 2, 10, "water_cauldron[level=3]"); t.put(11, 2, 10, "water_cauldron[level=2]"); t.put(10, 2, 10, "water_cauldron[level=1]");
-        t.put(7, 4, 10, "e:ordel_banner", 'F'); t.put(13, 2, 2, "e:harbour_rope_coil", 'F'); t.put(1, 2, 2, "e:smith_tool_rack", 'R'); t.put(4, 5, -1, "e:sign_water", 'L'); t.sign(10, 4, -1, 'F', "WATERWRIGHT", "FELLOWSHIP", "", "Water Board");
+        t.put(7, 4, 10, "e:ordel_banner", 'F'); t.put(13, 2, 2, "e:harbour_rope_coil"); t.put(1, 2, 2, "e:smith_tool_rack", 'R'); t.put(4, 5, -1, "e:sign_water", 'L'); t.sign(10, 4, -1, 'F', "WATERWRIGHT", "FELLOWSHIP", "", "Water Board");
         place("waterwrights", t, 7, 7, 5);
         home(-42, -45, 3, 2);
         Builder.yard(c, -65, -89, -62, -68, 1);
@@ -336,6 +339,7 @@ public final class OrdelPlan {
                 if ((dx == -1 || dx == 2) && dz != 1) for (int y = 1; y <= 3; y++) c.set(x + dx, y, z + dz, "spruce_fence");
             }
             int front = south ? z + 2 : z, back = south ? z : z + 2;
+            places.put("stall" + i, new Place("stall" + i, new int[] {x, south ? z + 4 : z - 2}, new int[] {x, z + 1}));
             c.set(x, 1, front, "e:cedar_counter[facing=" + (south ? "south" : "north") + "]"); c.set(x + 1, 1, front, "e:cedar_counter[facing=" + (south ? "south" : "north") + "]");
             c.set(x, 2, front, goods[i][0]); c.set(x + 1, 2, front, i % 2 == 0 ? "e:merchant_balance[facing=" + (south ? "south" : "north") + "]" : goods[i][0]); c.set(x + 1, 1, back, goods[i][1]);
             places.put("stall" + i, new Place("stall" + i, new int[] {x, south ? front + 1 : front - 1}, new int[] {x, z + 1}));
@@ -396,7 +400,7 @@ public final class OrdelPlan {
             for (int k = 1; k <= h; k++) if (!(b == 0 && (i == 6 || i == 5)) && !(e && (i == 3 || i == 9) && k == 3)) r.put(i, k, b, k == h || r.hash(i + k, b, 3) == 0 ? "e:scorched_river_brick" : "e:old_river_brick");
             if (!e && r.hash(i, b, 6) == 0) r.put(i, 1, b, r.hash(i, b * 3, 2) == 0 ? "fern" : "short_grass");
         }
-        for (int i = 1; i < 12; i++) r.beam(i, i < 7 ? 1 + i / 2 : 4, 7, "e:charred_beam", 'R'); for (int i = 1; i < 12; i++) r.put(i, i < 7 ? 1 + i / 2 : 4, 7, "e:charred_beam");
+        for (int i = 1; i < 12; i++) r.put(i, i < 7 ? 1 + i / 2 : 4, 7, "e:charred_beam");
         r.put(2, 1, 9, "e:charred_beam"); r.put(2, 2, 9, "e:charred_beam"); r.put(10, 1, 3, "e:charred_beam"); r.put(9, 1, 3, "e:charred_beam");
         for (int i = 2; i <= 10; i += 2) { r.put(i, 1, -2, "e:river_brick"); r.put(i, 2, -2, "e:ferry_lantern_top"); }
         r.put(6, 1, 4, "e:memorial_plinth"); r.put(6, 2, 4, "candle[candles=4,lit=true]"); r.sign(3, 2, -1, 'F', "REPAIR ROW", "66 AF", "eleven shops,", "every name kept");
@@ -422,7 +426,7 @@ public final class OrdelPlan {
     private void quay() {
         var f = lot("carriers", -21, 38, 1, 15, 12); Builder.hall(f, 8, false, new Style("oak", "river", "e:ivory_plaster", Builder.BRICK), "spruce_planks", 2, true);
         for (int a = 2; a <= 12; a++) if (a != 7) f.put(a, 2, 7, "e:cedar_counter", 'F'); f.put(4, 3, 7, "e:stacked_books"); f.put(10, 3, 7, "e:merchant_balance", 'F'); f.put(3, 2, 10, "e:cartographers_table", 'F'); f.put(11, 2, 10, "e:cedar_drawer_cabinet", 'F'); f.put(12, 2, 10, "e:cedar_drawer_cabinet", 'F'); f.put(6, 2, 10, "bookshelf"); f.put(6, 3, 10, "bookshelf");
-        f.put(1, 2, 2, "e:harbour_rope_coil", 'F'); f.put(13, 2, 2, "e:harbor_barrels", 'F'); f.put(1, 2, 4, "e:cedar_bench", 'R'); f.put(13, 2, 4, "e:cedar_bench", 'L'); f.put(7, 5, 10, "e:ordel_banner", 'F'); f.sign(4, 4, -1, 'F', "CARRIERS'", "EXCHANGE", "ferry & freight", ""); f.put(11, 5, -1, "e:sign_oars", 'L');
+        f.put(1, 2, 2, "e:harbour_rope_coil"); f.put(13, 2, 2, "e:harbor_barrels", 'F'); f.put(1, 2, 4, "e:cedar_bench", 'R'); f.put(13, 2, 4, "e:cedar_bench", 'L'); f.put(7, 5, 10, "e:ordel_banner", 'F'); f.sign(4, 4, -1, 'F', "CARRIERS'", "EXCHANGE", "ferry & freight", ""); f.put(11, 5, -1, "e:sign_oars", 'L');
         place("carriers", f, 7, 7, 9);
         for (int[] at : new int[][] {{-37, 38, 13}, {-37, 53, 9}}) {
             var w = lot("warehouse " + at[1], at[0], at[1], 3, at[2], 12); Builder.hall(w, 7, true, Style.of(at[1]), "spruce_planks", 3, false);
@@ -448,13 +452,13 @@ public final class OrdelPlan {
         // Jetties and boats.
         for (int z : new int[] {79, 89}) for (int x = -36; x <= -20; x++) for (int dz = -1; dz <= 1; dz++) { c.set(x, 0, z + dz, "spruce_planks"); c.ground(x, z + dz, 0); c.street(x, z + dz, true); if (dz != 0 && x % 5 == 0) { for (int y = BED; y < 0; y++) c.set(x, y, z + dz, "spruce_log"); c.set(x, 1, z + dz, x == -20 ? "e:ferry_lantern_top" : "e:mooring_post"); } }
         Builder.barge(c, -34, 74, false, 15, WATER, "e:grain_sacks[facing=north]", "cyan_wool"); Builder.barge(c, -33, 84, false, 13, WATER, "barrel[facing=up]", ""); Builder.barge(c, -30, 94, false, 11, WATER, "hay_block", "green_wool");
-        for (int z = 73; z <= 96; z += 5) c.set(-39, 1, z, z % 2 == 0 ? "e:harbor_barrels[facing=east]" : "e:harbour_rope_coil[facing=east]");
+        for (int z = 73; z <= 96; z += 5) c.set(-39, 1, z, z % 2 == 0 ? "e:harbor_barrels[facing=east]" : "e:harbour_rope_coil");
         for (int z = 72; z <= 96; z += 6) c.set(-37, 1, z, "e:mooring_post");
         // The hoist that swings cargo ashore.
         for (int y = 1; y <= 7; y++) c.set(-38, y, 84, "stripped_dark_oak_log"); for (int x = -37; x <= -33; x++) c.set(x, 7, 84, "stripped_dark_oak_log[axis=x]"); for (int y = 4; y <= 6; y++) c.set(-33, y, 84, "iron_chain[axis=y]"); c.set(-33, 3, 84, "e:grain_sacks[facing=north]");
         // The ferry waits on the east bank.
         var o = lot("boathouse", -36, 100, 0, 15, 11); Builder.hall(o, 6, true, Style.of(5), "spruce_planks", 5, true);
-        for (int b = 3; b <= 9; b++) for (int a = 3; a <= 5; a++) o.put(a, 2, b, a == 4 ? "spruce_planks" : "spruce_stairs[facing=" + Canvas.SIDE[o.side(a == 3 ? 'L' : 'R')] + "]"); o.put(12, 2, 9, "e:smith_tool_rack", 'F'); o.put(10, 2, 9, "crafting_table"); o.put(13, 2, 5, "e:harbour_rope_coil", 'L'); o.put(13, 2, 4, "barrel[facing=up]");
+        for (int b = 3; b <= 9; b++) for (int a = 3; a <= 5; a++) o.put(a, 2, b, a == 4 ? "spruce_planks" : "spruce_stairs[facing=" + Canvas.SIDE[o.side(a == 3 ? 'L' : 'R')] + "]"); o.put(12, 2, 9, "e:smith_tool_rack", 'F'); o.put(10, 2, 9, "crafting_table"); o.put(13, 2, 5, "e:harbour_rope_coil"); o.put(13, 2, 4, "barrel[facing=up]");
         place("boathouse", o, 7, 8, 5);
         home(-59, 68, 1, 2); home(-59, 77, 1, 2); home(-59, 86, 1, 2);
     }
@@ -514,7 +518,7 @@ public final class OrdelPlan {
             boolean e = a == 0 || b == 0 || a == 6 || b == 6, corner = (a == 0 || a == 6) && (b == 0 || b == 6), mid = a == 3 || b == 3;
             if (h == 0) t.put(a, h, b, Builder.OLD); else if (h == 6 || h == 11) t.put(a, h, b, e ? Builder.BAND : "spruce_planks"); else if (e && h < 12) t.put(a, h, b, mid && !corner && (h == 8 || h == 9 || h == 3) && !(b == 0) ? "glass_pane" : corner || h < 3 ? Builder.OLD : Builder.BRICK); else if (e && h == 12) t.put(a, h, b, corner ? "stripped_dark_oak_log" : "spruce_fence"); else if (corner && h < 15) t.put(a, h, b, "stripped_dark_oak_log");
         }
-        t.door(3, 0, 1, "dark_oak", false); for (int h = 1; h <= 11; h++) t.put(3, h, 5, "ladder", 'F'); t.put(1, 1, 5, "e:bastion_weapon_display", 'F'); t.put(5, 1, 5, "e:harbour_rope_coil", 'F'); t.put(5, 1, 1, "e:cedar_table"); t.put(3, 12, 3, "e:bronze_brazier"); t.sign(1, 3, -1, 'F', "", "WATCH", "ring for help", "");
+        t.door(3, 0, 1, "dark_oak", false); for (int h = 1; h <= 11; h++) t.put(3, h, 5, "ladder", 'F'); t.put(1, 1, 5, "e:bastion_weapon_display", 'F'); t.put(5, 1, 5, "e:harbour_rope_coil"); t.put(5, 1, 1, "e:cedar_table"); t.put(3, 12, 3, "e:bronze_brazier"); t.sign(1, 3, -1, 'F', "", "WATCH", "ring for help", "");
         Builder.roof(t, 15, true, -1, -1, 7, 7); Builder.gable(t, 15, 0, 6, 0, new Style("oak", "moss", "", ""), true); Builder.gable(t, 15, 0, 6, 6, new Style("oak", "moss", "", ""), false);
         t.put(5, 13, 1, "bell[attachment=floor,facing=north]"); t.put(5, 12, 1, "stripped_dark_oak_log"); place("watch", t, 3, 3, 2);
         // The public kitchen: long tables under a roof, a pot that is never quite empty.
@@ -604,6 +608,7 @@ public final class OrdelPlan {
         for (int z : new int[] {24, -26}) Builder.barge(c, river(z) + (z > 0 ? 3 : -3), z, true, 9, WATER, z > 0 ? "e:harbor_barrels[facing=north]" : "e:apple_crate", "");
     }
     private void streetFurniture() {
+        places.put("market", new Place("market", new int[] {-28, -14}, new int[] {-26, -14})); places.put("quay", new Place("quay", new int[] {-38, 79}, new int[] {-33, 79}));
         for (int z = MIN + 6; z <= MAX - 6; z += 12) {
             for (int[] s : new int[][] {{west(z) - 3, z}, {west(z + 6) + 3, z + 6}, {east(z) + 3, z}, {east(z + 6) - 3, z + 6}, {river(z) - 12, z}, {river(z + 6) + 12, z + 6}, {-80, z}, {79, z + 6}}) lampBeside(s[0], s[1]);
             if (Math.abs(z) < 64) { bench(river(z + 3) - 12, z + 3, "east"); bench(river(z + 3) + 12, z + 3, "west"); }
@@ -640,6 +645,18 @@ public final class OrdelPlan {
 
     // ---- ways ----
 
+    /** The place whose walls stand round this spot, or null out of doors. */
+    public Place room(int x, int z) { String id = c.in(x, z) ? rooms[(z - MIN) * SIDE + x - MIN] : null; return id == null ? null : places.get(id); }
+    /** The whole way: out of one door, along the streets and in at the other. */
+    public List<int[]> walk(int x, int z, int tx, int tz) {
+        var from = room(x, z); var to = room(tx, tz); var out = new ArrayList<int[]>();
+        if (from != null && from == to) return out;
+        int[] a = from == null ? new int[] {x, z} : from.door, b = to == null ? new int[] {tx, tz} : to.door;
+        if (from != null) out.add(a);
+        out.addAll(way(a[0], a[1], b[0], b[1]));
+        if (to != null) out.add(b);
+        return out;
+    }
     /** From corner to corner along the streets, the shortest way that keeps off the edges; empty if there is none. */
     public List<int[]> way(int x, int z, int tx, int tz) {
         int from = nearest(x, z), to = nearest(tx, tz);

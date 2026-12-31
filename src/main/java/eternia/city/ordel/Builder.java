@@ -128,7 +128,7 @@ final class Builder {
         f.put(1, 2, t, "e:cedar_table"); f.put(1, 3, t, n % 4 == 0 ? "e:stacked_books" : n % 4 == 1 ? "e:bread_crate" : n % 4 == 2 ? "potted_azure_bluet" : "e:ceramic_plate_stack");
         f.put(1, 2, t - 1, "e:cedar_stool"); f.put(1, 2, t + 1, "e:cedar_stool"); f.put(2, 2, t, "e:cedar_bench", 'R');
         f.put(m, 4, d / 2, "e:hanging_ferry_lantern"); f.put(m, 2, 2, n % 2 == 0 ? "blue_carpet" : "green_carpet");
-        f.add(w - 2, 2, 1, n % 3 == 0 ? "e:grain_sacks" : n % 3 == 1 ? "e:wicker_basket" : "e:harbour_rope_coil", 'F');
+        if (n % 3 == 2) f.add(w - 2, 2, 1, "e:harbour_rope_coil"); else f.add(w - 2, 2, 1, n % 3 == 0 ? "e:grain_sacks" : "e:wicker_basket", 'F');
         f.add(1, 2, 1, "e:open_grain_sack");
         if (n % 2 == 1) f.add(w - 2, 2, 2, "loom", 'L');
         String[] beds = {"blue", "green", "white", "brown", "light_gray"};

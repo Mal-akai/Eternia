@@ -57,11 +57,13 @@ public final class Capital {
     private static boolean within(State s,int x,int z){return s.layout>1?CityPlan.inside(x,z):CityPlan.First.inside(x,z);}
     static int floor(ServerLevel l){return state(l).floor;}
     static int grade(ServerLevel l,int x,int z){return state(l).layout>1?CityPlan.grade(x,z):CityPlan.First.grade(x,z);}
-    public static boolean zone(ServerLevel l,BlockPos p){
+    /** Inside one of the cities: Veyr, or Ordel far away from it. Nothing is broken, blown up or hunted there. */
+    public static boolean zone(ServerLevel l,BlockPos p){return veyr(l,p)||eternia.city.ordel.Ordel.zone(l,p);}
+    private static boolean veyr(ServerLevel l,BlockPos p){
         if(l.dimension()!=Level.OVERWORLD||!CityPlan.inside(p.getX(),p.getZ()))return false;
         State s=state(l);return s.enabled&&within(s,p.getX(),p.getZ())&&p.getY()>=s.floor+(CityPlan.undercity(p.getX(),p.getZ())?-17:grade(l,p.getX(),p.getZ())-4);
     }
-    public static boolean intersects(ServerLevel l,BlockPos p,int r){if(l.dimension()!=Level.OVERWORLD||!state(l).enabled)return false;int min=modern(l)?CityPlan.MIN:CityPlan.First.MIN,max=modern(l)?CityPlan.MAX:CityPlan.First.MAX;return p.getX()+r>=min&&p.getX()-r<=max&&p.getZ()+r>=min&&p.getZ()-r<=max;}
+    public static boolean intersects(ServerLevel l,BlockPos p,int r){if(eternia.city.ordel.Ordel.intersects(l,p,r))return true;if(l.dimension()!=Level.OVERWORLD||!state(l).enabled)return false;int min=modern(l)?CityPlan.MIN:CityPlan.First.MIN,max=modern(l)?CityPlan.MAX:CityPlan.First.MAX;return p.getX()+r>=min&&p.getX()-r<=max&&p.getZ()+r>=min&&p.getZ()-r<=max;}
     public static boolean warm(ServerLevel l,BlockPos p){return l.dimension()==Level.OVERWORLD&&CityPlan.warm(p.getX(),p.getZ())&&state(l).enabled;}
     public static float warmth(ServerLevel l,BlockPos p){return l.dimension()==Level.OVERWORLD&&state(l).enabled?CityPlan.warmth(p.getX(),p.getZ()):0;}
     public static boolean arrive(ServerPlayer p){
@@ -73,7 +75,7 @@ public final class Capital {
     }
     /** Without a bed, players wake up within 10 blocks of the plaza's middle, where the tower stands. Nobody can climb down from its roof. */
     static boolean offRoof(ServerPlayer p){
-        ServerLevel l=p.level();if(p.getRespawnConfig()!=null||!zone(l,p.blockPosition()))return false;
+        ServerLevel l=p.level();if(p.getRespawnConfig()!=null||!veyr(l,p.blockPosition()))return false;
         int floor=state(l).floor;if(p.getY()<=floor+grade(l,p.getBlockX(),p.getBlockZ())+4)return false;
         p.teleportTo(l,.5,floor+1,-7.5,Set.of(),180,0,false);
         return true;
@@ -116,7 +118,7 @@ public final class Capital {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.EntityTickEvent.Post e)->{
             if(!(e.getEntity() instanceof AbstractVillager v)||v instanceof eternia.folk.Citizen c&&!c.slot.isEmpty()||!(v.level() instanceof ServerLevel l)||!v.entityTags().contains(RESIDENT)||v.tickCount%100!=0)return;   // citizens walk about
             var d=v.getPersistentData();int x=d.getIntOr("capital_home_x",v.getBlockX()),z=d.getIntOr("capital_home_z",v.getBlockZ());
-            if(!zone(l,v.blockPosition())||Math.abs(v.getBlockX()-x)>24||Math.abs(v.getBlockZ()-z)>24){
+            if(!veyr(l,v.blockPosition())||Math.abs(v.getBlockX()-x)>24||Math.abs(v.getBlockZ()-z)>24){
                 var pos=new BlockPos(x,state(l).floor+grade(l,x,z)+1,z);if(l.dimension()==Level.OVERWORLD&&l.isLoaded(pos))v.snapTo(x+.5,pos.getY(),z+.5,180,0);
             }
         });
@@ -126,7 +128,7 @@ public final class Capital {
             if(e.getLevel() instanceof ServerLevel l&&e.getEntity().getType().getCategory()==MobCategory.MONSTER&&zone(l,e.getEntity().blockPosition()))e.setCanceled(true);
         });
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e)->{
-            if(e.getEntity() instanceof ServerPlayer p&&generating(p.level())&&zone(p.level(),p.blockPosition()))e.setCanceled(true);   // walls grow around whoever watches a rebuild
+            if(e.getEntity() instanceof ServerPlayer p&&(generating(p.level())||!eternia.city.ordel.Ordel.ready(p.level()))&&zone(p.level(),p.blockPosition()))e.setCanceled(true);   // walls grow around whoever watches a rebuild
             else if(e.getEntity().level() instanceof ServerLevel l&&zone(l,e.getEntity().blockPosition())&&
                 (e.getEntity().entityTags().contains(RESIDENT)||e.getEntity() instanceof ServerPlayer&&e.getSource().getEntity()!=null))e.setCanceled(true);
             else if(e.getSource().getEntity() instanceof ServerPlayer p&&zone(p.level(),p.blockPosition())&&e.getEntity() instanceof ServerPlayer)e.setCanceled(true);

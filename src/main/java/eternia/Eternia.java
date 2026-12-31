@@ -28,6 +28,8 @@ public final class Eternia {
         eternia.city.Capital.register();
         eternia.folk.People.register(bus);
         eternia.city.Citizens.register();
+        eternia.city.ordel.Ordel.register();
+        eternia.city.ordel.Ordelians.register();
         eternia.world.NatureControl.register(bus);
         eternia.world.Disasters.register(bus);
         eternia.world.SkillWeather.register(bus);

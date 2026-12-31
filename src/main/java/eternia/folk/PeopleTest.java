@@ -46,8 +46,10 @@ public final class PeopleTest {
         try {
             int goods = 0;
             for (String role : Lines.at("roles").keySet()) {
-                goods += Lines.trades(role).size();
+                goods += Lines.trades(Lines.role(role)).size();
                 for (String part : new String[] {"about", "work"}) check(!Lines.strings(Lines.role(role), part).isEmpty(), role + " has nothing to say for " + part);
+                var there = new Persona("ordel_x", "Someone", "cheerful", role, "", false);
+                goods += there.lines("trades").equals(Lines.strings(Lines.role(role), "trades")) ? 0 : Lines.trades(Lines.role(there)).size();   // what Ordel sells instead
             }
             for (var f : Lines.FAVOURS) {
                 check(f.coins() > 0 && !f.ask().isEmpty() && f.roles().stream().allMatch(r -> Lines.at("roles", r) != null || Cast.PEOPLE.containsKey(r)), "favour " + f.id());
