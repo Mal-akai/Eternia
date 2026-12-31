@@ -283,6 +283,7 @@ public final class Research {
             j.remove("sciNow");
             var t = Tech.ALL.get(now);
             eternia.folk.Civic.did(p, "study");
+            if (t != null && t.age() >= 5) eternia.land.Chronicle.first(p, "study:" + now, "**" + p.getGameProfile().name() + "** was the **first** to understand the **" + t.name() + "**.", "first understood the " + t.name());
             if (t != null) say(p, "{+You learned " + t.name() + "!} Use a **Research Desk** to build it.");
             p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, .6f, 1.4f);
         }

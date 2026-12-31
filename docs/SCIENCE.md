@@ -407,6 +407,15 @@ They have no magikas and never had any. All they do they do with energy, which i
 
 Test values, chosen for play and not measured in any lab: how much heat a block of graphite or water stands for, what each dose does, the size of the bomb, 2 Mana per ingot, the 10 minute half-life, how fast lines work, 2 Mana per point of spell damage, 2 kJ per Mana, wind speeds, what the suit and golems use, 500 J for each point of hardness (real rock takes thousands of times more).
 
+### Volcano Tap
+Built with the Atomic Reactor's technology. Within 48 blocks of a volcano's summit it gives 500 kW while the volcano sleeps and 1 MW while it is awake, times 0.6 (size 1) to 1.5 (size 10). Several taps share one mountain. Water goes down, steam comes up, and the heat that leaves can't build pressure: a sleeping volcano sleeps on, a waking one does not erupt again and dozes off within 5 minutes. A running eruption has to end first. Real geothermal plants give a few megawatts for each well; that they calm a volcano is only an idea engineers have looked at.
+
+### Weather Machine
+Built with the Fusion Reactor's technology. 300 kW for warmer, colder, wetter or drier air within 128 blocks, weaker with less power and nothing below 100 kW. Real weather holds far more energy than any machine, so this is Mana's work: it nudges the air and the land does the rest.
+
+### Land Shaper
+Built with the Garden Core's technology. 40 kJ for each column of land, up to 20 columns a second (800 kW). Thin cable loses `P·R/V²` of its power, which is a fifth for every block at 800 kW. Solid copper blocks carry it with next to no loss. What it does: [LAND.md](LAND.md).
+
 ## For developers
 
 Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards, `Packs` batteries and the drill, `Coilgun`, `Jammer` the Spell Breaker, `Suit` the Exo-Suit, `Worker` golems, `Computer` the Rune Computer, `Atom` the reactor, the bomb and radiation, `Fields` the Pacifying Field and the foundry, `Reader` the Soul Reader, `Lab` the Gene Lab, `Ring` the smasher and fusion, `Pads` the Teleport Pads, `Neutrino` its bomb, `Voids` its wave and the Mana void it leaves, `SoulJar`, `Garden` everything of Age 7 (its reader is `Reader.Deep`), `Stars` Age 8's light, engine, field and bomb, `Second` the Second Self, `Starship`, `Xenari`; their world is `data/eternia/dimension/xenar.json`. The Oversaturation Field is in `Fields`. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.

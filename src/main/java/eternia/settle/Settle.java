@@ -79,6 +79,11 @@ public final class Settle {
 
     /** The world's own earthquakes reach the settlements too. */
     public static void quaked(ServerLevel l, BlockPos center, int magnitude) { Perils.quaked(l, center, magnitude); }
+    /** Why nobody may change the land here because of a settlement, or null. */
+    public static String keeps(ServerPlayer p, BlockPos mid, int r) {
+        for (var s : Settlements.of(p.level()).all) if (!s.ruined && !s.friend(p.getUUID()) && s.near(mid, r)) return "{-Too close to " + s.name + ".} Only its own people may change the land there.";
+        return null;
+    }
     /** What people in other places tell about a settlement of players, or null when there is nothing to tell. */
     public static String gossip(ServerLevel l, net.minecraft.util.RandomSource r) {
         var all = Settlements.of(l).all.stream().filter(s -> !s.book.isEmpty()).toList(); if (all.isEmpty()) return null;

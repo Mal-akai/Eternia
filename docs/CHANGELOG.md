@@ -1,3 +1,15 @@
+# Change the land, and the world remembers — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Land Shaper** (technology Garden Core): turns land into **meadow, forest, desert, marsh or snowfield**, raises **hills**, digs **lakes**, levels ground and **heals** what bombs and volcanoes left, fallout and Mana voids too. Up to 96 blocks wide. It uses up to **800 kW**, so the great power plants finally have work.
+- **Weather Machine** (Fusion Reactor): warmer, colder, wetter or drier within **128 blocks**. It keeps drought and hard winters away from your city's farms. 300 kW.
+- **Volcano Tap** (Atomic Reactor): up to **1.5 MW** out of a volcano, and it **stays asleep** while the tap runs.
+- **Rite Stone:** the same with magic. It asks for **Mana, a gift and 3 spells you know**, and can lull a volcano. Friends can give Mana too.
+- **The world remembers.** Every land you make gets a **name** that visitors see. Great deeds go into the **Chronicle** (type **/chronicle**): cities founded, raiders beaten, dragons and mythical beasts defeated, bombs, volcanoes calmed, late technologies learned first. **People talk about them** and recognise you.
+- Builds, cities, lakes and dungeons are never changed. In someone's settlement only its own people can shape the land.
+- For testing: buttons under World in the playtest menu (key U), such as "Forest here".
+
 # Dangers for your city, and what stops them — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.

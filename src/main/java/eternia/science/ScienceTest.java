@@ -1251,6 +1251,9 @@ public final class ScienceTest {
         check(Stars.Engine.mirrors(w, a) == 40, "forty mirrors: " + Stars.Engine.mirrors(w, a));
         double made = Stars.Engine.run(l, a, w);
         check(near(made, 2e6, 2000) && w.stored(a.east(2)) > 30e3, "two megawatts: " + made + ", " + w.stored(a.east(2)));
+        // A Land Shaper on solid copper gets nearly all of it, one on thin cable hardly anything.
+        put(l, a.east(), Blocks.COPPER_BLOCK.weathering().unaffected()); put(l, a.east(2), Science.SHAPER.get()); w = new Works(); w.pack(a, 40); Stars.Engine.run(l, a, w);
+        check(w.stored(a.east(2)) > 1.4e6, "a Land Shaper on solid copper gets " + w.stored(a.east(2)));
         put(l, a.above(3), Blocks.STONE);
         check(Stars.Engine.run(l, a, w) == 0, "not through a roof");
         for (var q : new BlockPos[]{a.above(3), a, a.east(), a.east(2)}) put(l, q, Blocks.AIR);

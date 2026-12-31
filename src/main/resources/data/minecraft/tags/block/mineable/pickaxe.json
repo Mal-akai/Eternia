@@ -131,6 +131,10 @@
     "eternia:harbour_lamp",
     "eternia:hanging_harbour_lamp",
     "eternia:wall_harbour_lamp",
-    "eternia:harbour_parapet"
+    "eternia:harbour_parapet",
+    "eternia:weather_machine",
+    "eternia:land_shaper",
+    "eternia:volcano_tap",
+    "eternia:rite_stone"
   ]
 }
