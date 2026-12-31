@@ -60,7 +60,7 @@ final class Grid {
             var s = queue.poll();
             for (var d : Direction.values()) {
                 var q = s.at.relative(d);
-                if (!l.isLoaded(q) || been.contains(q.asLong())) continue;
+                if (!eternia.world.Loaded.at(l, q) || been.contains(q.asLong())) continue;
                 var state = l.getBlockState(q);
                 if (Metals.conducts(state) > 0) {
                     been.add(q.asLong());
@@ -196,7 +196,7 @@ final class Grid {
         static BlockPos on(ServerLevel l, BlockPos at) {
             for (var d : Direction.values()) for (int r = 1; r <= REACH; r++) {
                 var q = at.relative(d, r);
-                if (!l.isLoaded(q)) break;
+                if (!eternia.world.Loaded.at(l, q)) break;
                 var s = l.getBlockState(q);
                 if (s.getBlock() instanceof Electromagnet && s.getValue(FACING).getAxis() == d.getAxis() && s.getValue(FACING) == d != s.getValue(POWERED)) return q;
                 if (s.getBlock() instanceof BarMagnet || s.getBlock() instanceof Electromagnet || Metals.capacity(s) > 0) break;

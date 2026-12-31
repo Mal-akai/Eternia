@@ -201,7 +201,7 @@ public final class Foraging {
     }
 
     static boolean plantStillThere(ServerLevel level, Session s) {
-        return level==s.level && level.isLoaded(s.pos) && plantFor(level.getBlockState(s.pos))==s.plant;
+        return level==s.level && eternia.world.Loaded.at(level, s.pos) && plantFor(level.getBlockState(s.pos))==s.plant;
     }
 
     static ItemStack stack(String id, BlockState state, int n) {

@@ -41,8 +41,13 @@ final class BoingPatch {
 
     static void tick(ServerLevel l) {
         long[] c; synchronized (FRESH) { c = FRESH.poll(); }
-        if (c == null || !l.hasChunk((int) c[0], (int) c[1])) return;
+        if (c == null) return;
         int x = (int) (c[0] << 4) + 8, z = (int) (c[1] << 4) + 8;
+        // It reaches into the chunks next door. Until they are made it waits, instead of making the server wait.
+        if (!eternia.world.Loaded.area(l, new BlockPos(x - 16, 0, z - 16), new BlockPos(x + 16, 0, z + 16))) {
+            synchronized (FRESH) { if (FRESH.size() < 512) FRESH.add(c); }
+            return;
+        }
         var middle = new BlockPos(x, l.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), z);
         if (good(l, middle)) build(l, middle, c[0] * 31 + c[1]);
     }

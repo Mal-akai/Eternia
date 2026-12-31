@@ -32,6 +32,7 @@ public final class TalkScreen extends Screen {
         } else if (!s.options().isEmpty()) mc.gui.setScreen(new TalkScreen(s));
     }
 
+    boolean with(net.minecraft.world.entity.Entity e) { return e.getId() == data.entity(); }
     @Override public boolean isPauseScreen() { return false; }
     /** The server forgets the talk however the page was closed. */
     @Override public void removed() { if (!told) { told = true; ClientPacketDistributor.sendToServer(new TalkSync.Pick(data.entity(), "")); } super.removed(); }
@@ -85,7 +86,7 @@ public final class TalkScreen extends Screen {
             // Close enough for a face: the belt is where the picture ends.
             float tall = Math.max(.5f, e.getBbHeight());
             int size = Math.round((floor - y) * .78f / tall * 1.35f);
-            InventoryScreen.extractEntityInInventoryFollowsMouse(g, x + 3, y + 3, x + w - 3, floor, size, .27f * tall, mx, my, e);
+            InventoryScreen.extractEntityInInventoryFollowsMouse(g, x + 3, y + 3, x + w - 3, floor, size, .27f * tall - (e instanceof eternia.folk.Citizen c && c.act() == eternia.folk.Citizen.SIT ? .62f * e.getScale() : 0), mx, my, e);
         }
         g.text(font, data.temper(), x + 5, floor + 4, FADED, false);
         String level = Bonds.title(data.level());

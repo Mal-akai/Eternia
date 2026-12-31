@@ -220,7 +220,7 @@ public final class Science {
             if (e.getEntity() instanceof net.minecraft.world.entity.animal.golem.IronGolem g && g.isPlayerCreated() && g.tickCount < 2 && !e.loadedFromDisk() && e.getLevel() instanceof ServerLevel l) Research.nearby(l, g.blockPosition(), "s4");
             if (!(e.getEntity() instanceof net.minecraft.world.entity.LightningBolt b) || !(e.getLevel() instanceof ServerLevel l)) return;
             var at = BlockPos.containing(b.getX(), b.getY() - 1e-6, b.getZ());
-            if (l.isLoaded(at) && l.getBlockState(at).getBlock() instanceof net.minecraft.world.level.block.LightningRodBlock) Research.nearby(l, at, "p3");
+            if (eternia.world.Loaded.at(l, at) && l.getBlockState(at).getBlock() instanceof net.minecraft.world.level.block.LightningRodBlock) Research.nearby(l, at, "p3");
         });
         game.addListener((net.neoforged.neoforge.event.entity.living.MobEffectEvent.Added e) -> {
             if (e.getEntity() != e.getEffectSource() && e.getEffectInstance().is(net.minecraft.world.effect.MobEffects.WEAKNESS)
