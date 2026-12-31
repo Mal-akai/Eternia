@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 R=Path(__file__).resolve().parents[1]
-OUT=R/'src/main/resources/assets/eternia/textures/gui/third_law_atlas.png'
+OUT=R/'tools/icon_glyphs/third_law_atlas.png'
 # Family motif / light / middle / mode-specific symbolic accents
 ROWS=[
  ('storm','#b8f3e5','#438981',['people','bolt','arrow','heart','eye']),
@@ -116,3 +116,4 @@ for r,(mot,hi,mid,acc) in enumerate(ROWS):
 assert len({atlas.crop((c*16,r*16,c*16+16,r*16+16)).tobytes() for r in range(20) for c in range(6)})==120
 OUT.parent.mkdir(parents=True,exist_ok=True);atlas.save(OUT,optimize=True)
 print('120 distinct original 16px sprites:',OUT)
+import icon_plates; icon_plates.build('third_law_atlas')   # the game's texture: the same glyphs on their plates

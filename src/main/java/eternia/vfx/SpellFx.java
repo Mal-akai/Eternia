@@ -34,7 +34,7 @@ public class SpellFx extends Entity {
     public static final int BREATH = 48;
     /** Whirlwinds and sky sights, drawn by {@link SkyFx}. For a rainbow, length is how many degrees its centre lies below the horizon. */
     public static final int TORNADO = 49, RAINBOW = 50, AURORA = 51, STARS = 52;
-    /** The front of a Neutrino Bomb's wave: a wall of light that starts {@code size} blocks behind this spot and runs over it along {@code dir}, {@code length} blocks a tick. */
+    /** The whole show of a Neutrino Bomb, from its middle: {@code size} is its circle, {@code length} how many blocks a tick its wall runs, {@code style} how many ticks it draws light in first ({@link NeutrinoFx}). */
     public static final int FRONT = 53;
     /** A shooting star on its way to this spot, and what happens when it gets there; drawn by {@link StarfallFx}. Its yaw is the way it flies. */
     public static final int FALLING_STAR = 54, STAR_IMPACT = 55;

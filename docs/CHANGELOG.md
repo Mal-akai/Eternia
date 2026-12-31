@@ -1,3 +1,9 @@
+# Every ability icon on a dark plate — 30 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- All 1,010 ability, skill and spell icons stand on the dark eight-sided plate of the evolved Lordship skills, with a rim in the icon's own colour. Skills without art get an empty plate in the colour of their fuel. Bare 16px glyphs are kept in tools/icon_glyphs; `python3 tools/icon_plates.py` makes the 20px game textures. The icon generators now write glyphs there. Skill list rows are 21px high.
+
 # Four more Guild raven tales — 30 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.
@@ -10,6 +16,15 @@ Author: Claude. Requested by GOD/Noxys.
 
 - `StarfallFx` draws the falling star and its landing as pixel art instead of particles: a white-hot head, a banded tail from cyan to violet, wound ribbons, rings, then a column of fire, a crown of light, shock rings, smoke and splinters. It comes in flatter and from any direction; landing shakes the view within 72 blocks. A thin shaft of light marks the stone while it is hot. Smoke and small stars follow the Particles setting and the frame rate. Damage, drops and how often stars fall are unchanged.
 - The fallen star block is a new 3D model: cracked crust over a shimmering core, with crystals, in three heats, and it now gives light. Art: `tools/generate_starfall.py`. Pictures: `-Deternia.smoke.star=true`.
+
+# Neutrino Bomb: a smaller circle and a bigger show — 31 Dec 2026
+
+Author: Claude. Asked for by GOD/Noxys: 5,000 blocks was too much. Numbers: [SCIENCE.md](SCIENCE.md#neutrino-bomb).
+
+- **It reaches 128 blocks now, not 5,000.** Inside the circle almost nothing survives. Outside it **you are safe**, and the warning tells you which side you are on.
+- **The land outside the 64-block hole stays green.** Nothing is scorched any more.
+- **The Mana void fills the same circle** and closes in 7 Minecraft days. Voids from the last version shrink to this size by themselves. Land they already scorched stays as it is.
+- **New look:** the sky goes dark, light rushes in, then a dome, a pillar into the sky with halos, lightning, and a ring of light that runs to the edge.
 
 # Dust jackals steal, laugh and howl — 30 Dec 2026
 
