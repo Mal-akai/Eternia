@@ -84,13 +84,18 @@ public final class Smithy {
         for(var q:BlockPos.betweenClosed(pos.offset(-5,-2,-5),pos.offset(5,2,5)))if(l.getBlockState(q).is(Stations.engraver())||l.getBlockState(q).is(eternia.science.Science.nthForge()))return true;
         return false;
     }
+    /** Smith rank from practice, plus what the ability lends. A project keeps the rank it was begun with, or its replay would change. */
+    static int level(ServerPlayer p){
+        var j=PlayerPoints.journal(p);int own=Math.min(5,j.getIntOr("smithXP",0)/5);
+        return j.getStringOr("smithPlan","").isEmpty()?own+eternia.progress.Crafts.smith(p):j.getIntOr("smithLevel",own);
+    }
     private static void show(ServerPlayer p,String message){
         var j=PlayerPoints.journal(p);
         int ticket=p.getRandom().nextInt();
         j.putInt("smithTicket",ticket);
         PlayerPoints.save(p);
         CLOCKS.put(p.getUUID(),new long[]{System.nanoTime(),0});
-        PacketDistributor.sendToPlayer(p,new View(ticket,j.getIntOr("smithSeed",0),Math.min(5,j.getIntOr("smithXP",0)/5),
+        PacketDistributor.sendToPlayer(p,new View(ticket,j.getIntOr("smithSeed",0),level(p),
             j.getStringOr("smithPlan",""),j.getStringOr("smithTimed",""),j.getStringOr("smithLast","0000000"),message,
             !p.level().getBlockState(BlockPos.of(j.getLongOr("smithPos",0L))).is(Blocks.SMITHING_TABLE),enchanted(p.level(),BlockPos.of(j.getLongOr("smithPos",0L))),Heritage.of(p.level()).names()));
     }
@@ -155,6 +160,7 @@ public final class Smithy {
             if(plan.needsEnchantedForge()&&!enchanted(p.level(),pos)){show(p,"Too hard for this fire. Put an Engraving Table within 5 blocks.");return;}
             String missing=pay(p,plan);
             if(!missing.isEmpty()){show(p,missing);return;}
+            j.putInt("smithLevel",level(p));eternia.progress.Crafts.forged(p);
             j.putString("smithPlan",a.plan);j.remove("smithLog");j.putString("smithTimed","");
             j.putInt("smithSeed",p.getRandom().nextInt());
             show(p,"");return;
@@ -163,7 +169,7 @@ public final class Smithy {
         if(a.step*2!=history.length())return;
         Plan plan=Plan.parse(code);
         if(plan==null)return;
-        Work w=Work.replay(plan,j.getIntOr("smithSeed",0),Math.min(5,j.getIntOr("smithXP",0)/5),history);
+        Work w=Work.replay(plan,j.getIntOr("smithSeed",0),level(p),history);
         if(w==null)return;
         int stage=w.stage;
         if(split&&!Stations.accepts(block,stage))return;
@@ -172,7 +178,7 @@ public final class Smithy {
             if(p.getInventory().getFreeSlot()<0){show(p,"Clear an inventory slot to collect.");return;}
             var out=product(p,w);
             Heritage.discover(p,out,plan);
-            j.remove("smithPlan");j.remove("smithTimed");j.remove("smithSeed");j.remove("smithTicket");
+            j.remove("smithPlan");j.remove("smithLevel");j.remove("smithTimed");j.remove("smithSeed");j.remove("smithTicket");
             if(!p.isCreative()&&w.quality()>=60)j.putInt("smithXP",Math.min(25,j.getIntOr("smithXP",0)+1));
             PlayerPoints.save(p);
             eternia.rewards.Rewards.give(p,out);

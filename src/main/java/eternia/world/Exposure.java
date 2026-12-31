@@ -147,6 +147,7 @@ public final class Exposure {
         }
         int bonus = eternia.artisans.PlayerSouls.resistance(p, k == Kind.COLD);
         int total = d.getIntOr("eternia_thermal_load", 0) + load(Seasons.temperature((ServerLevel)p.level(), p.blockPosition()), k, bonus, metalArmour(p));
+        total -= (int) Math.round((total - d.getIntOr("eternia_thermal_load", 0)) * eternia.progress.Crafts.part(p, eternia.progress.Crafts.Kind.CLIMATE));
         if (total < 100) {
             d.putInt("eternia_thermal_load", total);
             p.sendSystemMessage(Component.literal("Thermal load " + total + "% — seek shelter."), true);

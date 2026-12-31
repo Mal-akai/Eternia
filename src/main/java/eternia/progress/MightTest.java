@@ -93,7 +93,7 @@ public final class MightTest {
     private static void fair(ServerPlayer p, ServerPlayer other, String song, StringBuilder log) {
         String foe = "path_echo_transcendent", mine = Packages.byId(song).word(), theirs = Packages.byId(foe).word();
         var was = java.util.Map.copyOf(Buffs.WORDS); boolean quiet = Buffs.quiet;
-        var none = new Buffs.Set(Buffs.Kind.MINE, Buffs.Kind.BREATH, Passive.CLEAN);   // nothing for a fight
+        var none = new Buffs.Set(Buffs.Kind.MINE, Buffs.Kind.BREATH, Passive.CLEAN, Crafts.Kind.INK);   // nothing for a fight
         try {
             Buffs.quiet = false;
             double even = 0, longest = 0, shortest = 9; Buffs.Set tough = none, strong = none;
