@@ -76,6 +76,7 @@ public final class Lands {
         TestMenu.add("World", "Give me a Rite Stone", "In survival you need **3 spells**: Max everything under Me teaches them.", "give @s eternia:rite_stone");
         for (var x : new String[] {"Forest", "Desert", "Snowfield", "Lake", "Hill"}) TestMenu.add("World", x + " here", "Shapes 60 blocks of land around you at once.", "land shape " + x.toLowerCase(Locale.ROOT) + " 30", TestMenu.CLOSE);
         TestMenu.add("World", "Give me the land machines", "Land Shaper, Weather Machine, Volcano Tap, and a Star Engine with mirrors and copper to run them.", "give @s eternia:land_shaper\ngive @s eternia:weather_machine\ngive @s eternia:volcano_tap\ngive @s eternia:star_engine\ngive @s eternia:sun_mirror 40\ngive @s copper_block 64");
+        TestMenu.add("World", "Give me the mining machines", "A Drill Rig, a Blower and Air Tubes, and a Star Engine to run them.", "give @s eternia:drill_rig\ngive @s eternia:blower 2\ngive @s eternia:air_tube 32\ngive @s eternia:star_engine\ngive @s eternia:sun_mirror 40\ngive @s copper_block 32\ngive @s barrel 8");
         TestMenu.add("World", "Finish shaping the land", "Every machine and rite within 100 blocks is done at once.", "land finish", TestMenu.CLOSE);
         TestMenu.add("World", "Open the Chronicle", "What the world remembers.", "chronicle", TestMenu.CLOSE);
     }

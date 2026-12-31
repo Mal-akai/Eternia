@@ -86,6 +86,18 @@ public final class Settle {
         for (var s : Settlements.of(p.level()).all) if (!s.ruined && !s.friend(p.getUUID()) && s.near(mid, r)) return "{-Too close to " + s.name + ".} Only its own people may change the land there.";
         return null;
     }
+    /** Whether this block is a City Store. */
+    public static boolean store(net.minecraft.world.level.block.state.BlockState s) { return s.is(STORE.get()); }
+    /** A machine brings something to a City Store. Returns how many it takes; it only takes them when {@code really}, and never touches the stack. */
+    public static int deliver(ServerLevel l, BlockPos at, ItemStack x, boolean really) {
+        for (var s : Settlements.of(l).all) if (!s.ruined && s.near(at, 0)) {
+            var k = Stuff.of(x); if (k == null) return 0;
+            int each = Stuff.value(x), n = (int) Math.min(x.getCount(), Math.max(0, s.room() - s.has(k)) / each);
+            if (really && n > 0) { s.add(k, n * each); Settlements.of(l).setDirty(); }
+            return n;
+        }
+        return 0;
+    }
     /** What people in other places tell about a settlement of players, or null when there is nothing to tell. */
     public static String gossip(ServerLevel l, net.minecraft.util.RandomSource r) {
         var all = Settlements.of(l).all.stream().filter(s -> !s.book.isEmpty()).toList(); if (all.isEmpty()) return null;

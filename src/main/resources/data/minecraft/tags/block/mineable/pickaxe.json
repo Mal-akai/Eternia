@@ -208,6 +208,9 @@
     "eternia:memory_lamp",
     "eternia:cairn",
     "eternia:remembrance_stone",
-    "eternia:broth_kettle"
+    "eternia:broth_kettle",
+    "eternia:drill_rig",
+    "eternia:blower",
+    "eternia:air_tube"
   ]
 }

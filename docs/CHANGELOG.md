@@ -27,6 +27,16 @@ Author: Claude. GOD left the choices to Claude.
 - **A Village is raided by 5 Pillagers** instead of 7 raiders with Vindicators. They break things half as fast, and at most 35 blocks instead of 70.
 - Raids on Towns and Cities are as hard as before.
 
+# Machines that mine and carry for you — 31 Dec 2026
+
+Author: Claude. A first part, before GOD has chosen it. Everything about it and what may come next: [AUTOMATION.md](AUTOMATION.md).
+
+- **Drill Rig** (technology Mana Batteries): brings up **every ore in 3 by 3 chunks** by itself and **leaves no holes**. Put a chest beside it and give it power: **more power, more ore**, up to 2 MW.
+- When the ore is gone it goes on **below the bedrock, for ever**, for 10 times the power.
+- **Blower and Air Tubes** (Arcane Refining): carry items between chests and machines and **sort them by themselves**. An **item frame** on a chest says what goes in it. They fill your **City Store** too.
+- Your builds are safe, and nobody can drill in someone else's city. A **redstone signal** switches them off.
+- For testing: "Give me the mining machines" under World in the playtest menu (key U).
+
 # Dangers for your city, and what stops them — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
