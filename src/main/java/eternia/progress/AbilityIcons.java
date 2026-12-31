@@ -179,7 +179,7 @@ final class AbilityIcons {
     }
 
     static boolean draw(GuiGraphicsExtractor g, String id, int x, int y, int size) {
-        if (law(g,id,x,y,size) || LordshipIcons.draw(g,id,x,y,size) || ThirdLawIcons.draw(g,id,x,y,size)) return true;
+        if (law(g,id,x,y,size) || LordshipIcons.draw(g,id,x,y,size) || ThirdLawIcons.draw(g,id,x,y,size) || CataclysmIcons.draw(g,id,x,y,size)) return true;
         Integer tile = TILES.get(id);
         if (tile == null) return spell(g, id, x, y, size);
         plate(g, ATLAS, x, y, size, tile % COLS, tile / COLS, COLS, ROWS);

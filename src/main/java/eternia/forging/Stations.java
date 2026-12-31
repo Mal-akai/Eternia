@@ -81,7 +81,7 @@ public final class Stations {
         if(block==BY_ID.get("dismantling_table").get()){salvage(p,pos);return;}
         var j=PlayerPoints.journal(p);
         Plan plan=Plan.parse(j.getStringOr("smithPlan",""));
-        Work w=plan==null?null:Work.replay(plan,j.getIntOr("smithSeed",0),Math.min(5,j.getIntOr("smithXP",0)/5),j.getStringOr("smithTimed",""));
+        Work w=plan==null?null:Work.replay(plan,j.getIntOr("smithSeed",0),Smithy.level(p),j.getStringOr("smithTimed",""));
         int stage=w==null?0:w.stage;
         if(!accepts(block,stage)){say(p,"{-Not this one yet.} Go to the **"+next(stage)+"**.");return;}
         Smithy.openAt(p,pos);

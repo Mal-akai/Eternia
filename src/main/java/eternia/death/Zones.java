@@ -43,6 +43,10 @@ public final class Zones {
     /** Blocks around a dragon's den and around a living mythical beast that count as theirs. A dug den lies 40 blocks from its mouth and 18 below it, and the dragon keeps watch up there. */
     static final int DEN = 60, DEN_BELOW = 20, DEN_ABOVE = 45, BEAST = 64;
 
+    /** Whether a safe zone that an operator drew comes this near. */
+    public static boolean safeWithin(ServerLevel l, Vec3 at, int near) { return at(l, at) == Zone.SAFE || Drawn.of(l).safe(l, at, near); }
+    /** Launch tests only: draws a zone, or wipes the ones here when {@code zone} is null. */
+    public static void test(ServerLevel l, Vec3 at, Zone zone, int r) { if (zone == null) Drawn.of(l).wipe(l, at); else Drawn.of(l).draw(l, at, zone, r); }
     /** The zone of a place. What an operator drew wins over everything else; the newest drawing wins over older ones. */
     public static Zone at(ServerLevel l, Vec3 at) {
         var drawn = Drawn.of(l).find(l, at);
@@ -99,6 +103,11 @@ public final class Zones {
             var all = list();
             for (int i = all.size() - 1; i >= 0; i--) if (all.get(i) instanceof CompoundTag z && holds(z, l, at)) return Zone.of(z.getIntOr("zone", 1));
             return null;
+        }
+        boolean safe(ServerLevel l, Vec3 at, int near) {
+            for (Tag t : list()) if (t instanceof CompoundTag z && Zone.of(z.getIntOr("zone", 1)) == Zone.SAFE && z.getStringOr("dim", "").equals(l.dimension().identifier().toString())
+                && Math.hypot(at.x - z.getDoubleOr("x", 0), at.z - z.getDoubleOr("z", 0)) <= near + z.getIntOr("r", 0)) return true;
+            return false;
         }
         void draw(ServerLevel l, Vec3 at, Zone zone, int r) {
             var z = new CompoundTag(); var all = list().copy();

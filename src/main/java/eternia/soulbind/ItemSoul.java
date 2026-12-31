@@ -89,7 +89,7 @@ public final class ItemSoul {
             if (wear >= s.getMaxDamage() * .9 && p.tickCount - seen.said > 2400) { seen.said = p.tickCount; say(p, s, Mood.TIRED); }
             return;
         }
-        if (p.tickCount - seen.counted[i] < PACE) return;
+        if (p.tickCount - seen.counted[i] < PACE / (1 + eternia.progress.Crafts.part(p, eternia.progress.Crafts.Kind.SOUL))) return;
         seen.counted[i] = p.tickCount;
         mended(p, s);   // what was repaired since the last time, before the wear is written anew
         int before = percent(s);

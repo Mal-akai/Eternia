@@ -62,8 +62,8 @@ public final class Seasons {
     public static final class State extends SavedData {
         static final SavedDataType<State> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath("eternia", "living_world"), State::new,
             CompoundTag.CODEC.xmap(State::load, State::save), null);
-        long offsetDays, epoch, climateEnd, lastSeason = Long.MIN_VALUE; int wetTicks;
-        String climate = ""; boolean disasters = true, skillWeather = true, wreckBuilds = false;
+        long offsetDays, epoch, turned, climateEnd, lastSeason = Long.MIN_VALUE; int wetTicks;
+        String climate = ""; boolean disasters = true, skillWeather = true, wreckBuilds = false, powers = true;
         final java.util.LinkedHashMap<Long, SoilMoisture.Cell> soil = new java.util.LinkedHashMap<>();
         final java.util.List<Volcanoes.Site> volcanoes = new java.util.ArrayList<>();
         final java.util.List<Influences.Influence> influences = new java.util.ArrayList<>();
@@ -76,7 +76,7 @@ public final class Seasons {
             s.lastSeason = t.getLongOr("lastSeason", Long.MIN_VALUE);
             for (long l : t.getLongArray("eroded").orElse(new long[0])) if(s.eroded.size()<8192) s.eroded.add(l);
             for (long l : t.getLongArray("dried").orElse(new long[0])) s.dried.add(l);
-            s.wreckBuilds = t.getBooleanOr("wreckBuilds", false); Volcanoes.load(t.getListOrEmpty("volcanoes"), s.volcanoes);
+            s.wreckBuilds = t.getBooleanOr("wreckBuilds", false); s.powers = t.getBooleanOr("powers", true); s.turned = t.getLongOr("turned", 0); Volcanoes.load(t.getListOrEmpty("volcanoes"), s.volcanoes);
             Influences.load(t.getListOrEmpty("influences"), s.influences);
             SoilMoisture.load(t.getListOrEmpty("soil"), s.soil);
             for (long l : t.getLongArray("flood").orElse(new long[0])) s.flood.add(l);
@@ -89,7 +89,7 @@ public final class Seasons {
             t.putString("climate", climate); t.putLong("climateEnd", climateEnd); t.putBoolean("disasters", disasters); t.putBoolean("skillWeather", skillWeather); t.putLong("lastSeason", lastSeason);
             t.putLongArray("eroded",eroded.stream().mapToLong(Long::longValue).toArray());
             t.putLongArray("dried", dried.stream().mapToLong(Long::longValue).toArray());
-            t.putBoolean("wreckBuilds", wreckBuilds); t.put("volcanoes", Volcanoes.save(volcanoes));
+            t.putBoolean("wreckBuilds", wreckBuilds); t.putBoolean("powers", powers); t.putLong("turned", turned); t.put("volcanoes", Volcanoes.save(volcanoes));
             t.put("influences", Influences.save(influences));
             t.put("soil", SoilMoisture.save(soil));
             t.putLongArray("flood", flood.stream().mapToLong(Long::longValue).toArray());

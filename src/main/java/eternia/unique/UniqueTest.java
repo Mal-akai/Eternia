@@ -142,6 +142,23 @@ public final class UniqueTest {
         return "uniques: " + (WRONG.isEmpty() ? "passed" : "FAILED") + " (" + (checks - WRONG.size()) + "/" + checks + " checks)" + (WRONG.isEmpty() ? "" : " " + WRONG);
     }
 
+    /** Some checks on a stone stage of their own round a player nobody is behind. Returns what was wrong. */
+    static List<String> alone(ServerPlayer player, Runnable all) {
+        WRONG.clear(); checks = 0; p = player; l = player.level();
+        BlockPos floor = p.blockPosition();
+        for (BlockPos q : BlockPos.betweenClosed(floor.offset(-14, 0, -14), floor.offset(14, 0, 14))) l.setBlock(q, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        feet = floor.above(); home = Vec3.atBottomCenterOf(feet);
+        eternia.progress.Might.plain = true;
+        for (var a : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(a).addTransientModifier(NO_CHANCE);
+        try { all.run(); clean(); }
+        finally {
+            eternia.progress.Might.plain = false; Uniques.skipped = 0; Odds.chance = Odds.FAIR;
+            for (var a : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(a).removeModifier(NO_CHANCE);
+            for (BlockPos q : BlockPos.betweenClosed(floor.offset(-14, 0, -14), floor.offset(14, 0, 14))) l.setBlock(q, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
+        return List.copyOf(WRONG);
+    }
+
     private static void weight() {
         String id = Weight.ID;
         be(id, 1000);
