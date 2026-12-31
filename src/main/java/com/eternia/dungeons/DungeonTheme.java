@@ -37,10 +37,10 @@ public enum DungeonTheme {
 
    public String enemyFamily() {
       return switch (this) {
-         case CRYPT -> "Ghouls • Gelatinous Cubes";
+         case CRYPT -> "Ghouls • Cave Lungs";
          case OSSUARY -> "Flint Sentinels • Dust Jackals";
          case WEBBED_DEPTHS -> "Loombacks • Gloam Spinners";
-         case LUSH_GROTTO -> "Shambling Mounds • Thornrunners";
+         case LUSH_GROTTO -> "Bog Crowns • Thornrunners";
       };
    }
 
