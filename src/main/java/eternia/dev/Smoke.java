@@ -256,6 +256,10 @@ public final class Smoke {
         LOG.info("Eternia smoke: placed creatures in front of {}", who);
     }
 
+    /** Set by .github/smoke.sh: the game closes itself once its tests are over, so nobody waits for a time limit. */
+    static final boolean STOP = System.getenv("SMOKE_STOP") != null;
+    private static int rest;
+
     private static boolean lairsTested, demonsTested;
 
     /**
@@ -296,5 +300,11 @@ public final class Smoke {
         eternia.dragonkind.BreathTest.tick();
         String pulse = eternia.creature.CreatureTest.tick();
         if (pulse != null) LOG.info("Eternia smoke: {}", pulse);
+        // Ten quiet seconds with every creature awake, then a normal stop, which saves the world for the client.
+        if (STOP && e.getServer().isDedicatedServer() && demonsTested && lairsTested && ++rest == 200) {
+            e.getServer().setWeatherParameters(0, 0, false, false);   // the ability tests leave a minute of rain, and the client's weather test needs a calm sky
+            LOG.info("Eternia smoke: server tests finished");
+            e.getServer().halt(false);
+        }
     }
 }
