@@ -30,6 +30,7 @@ public final class Eternia {
         eternia.folk.People.register(bus);
         eternia.city.Citizens.register();
         eternia.city.town.Town.ALL.add(new eternia.city.ordel.Ordel());
+        eternia.city.town.Town.ALL.add(new eternia.city.thessa.Thessa());
         eternia.city.town.Town.register();
         eternia.world.NatureControl.register(bus);
         eternia.world.Disasters.register(bus);

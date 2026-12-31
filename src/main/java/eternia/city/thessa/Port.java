@@ -87,7 +87,7 @@ final class Port {
     static void chimney(Frame f, int a, int b, int from, int to) { for (int h = from; h <= to; h++) f.put(a, h, b, h > to - 1 ? STONE : RED); f.put(a, to + 1, b, "flower_pot"); }
     static void lamp(Canvas c, int x, int z) {
         int g = c.ground(x, z); if (!c.free(x, g + 1, z)) return;
-        c.set(x, g + 1, z, "polished_andesite_wall"); c.set(x, g + 2, z, "e:bronze_pole"); c.set(x, g + 3, z, "e:harbour_lamp");
+        c.set(x, g + 1, z, "andesite_wall"); c.set(x, g + 2, z, "e:bronze_pole"); c.set(x, g + 3, z, "e:harbour_lamp");
     }
     /** A beam out of the wall with a rope, and what hangs on it. */
     static void hoist(Frame f, int a, int h, int out, int rope, String load) {

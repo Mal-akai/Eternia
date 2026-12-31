@@ -417,6 +417,7 @@ final class Talk {
     private static void ways(String city, String... all) { var to = new java.util.LinkedHashMap<String, String>(); for (int i = 0; i < all.length; i += 2) to.put(all[i], all[i + 1]); WAYS.put(city, to); }
     static {
         ways("ordel", "commons", "The Commons Hall", "clinic", "The clinic", "inn", "The inn", "guild", "The Guild", "bank", "The bank", "market", "The market", "smithy", "The smithy", "mason", "Bricks and slates", "dispensary", "The dispensary", "kitchen", "The public kitchen", "seedhouse", "The seed house", "mill", "The mill", "quay", "The boats", "wagons", "The wagons to Veyr");
+        ways("thessa", "exchange", "The Exchange", "berths", "The ferry", "clinic", "The clinic", "inn", "The inn", "guild", "The Guild", "bank", "The bank", "market", "The market", "smithy", "The smithy", "court", "The bricklayer", "chandler", "The chandlery", "glassworks", "The glassworks", "shipyard", "The ships on the slips", "highstore", "The High Store", "gardens", "The Wind Gardens", "light", "The light");
         ways("veyr", "guild", "The Guild", "infirmary", "The infirmary", "inn", "The inn", "bank", "The bank", "forge", "The forge", "market", "The market", "library", "The library", "training", "The training yard", "theatre", "The theatre", "palace", "The palace", "wagons", "The wagons to Ordel");
     }
     private record Trail(List<Vec3> dots, long until) {}
