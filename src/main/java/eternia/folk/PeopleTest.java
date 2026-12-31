@@ -22,9 +22,10 @@ public final class PeopleTest {
     private static void check(boolean ok, String what) { if (!ok) throw new IllegalStateException(what); }
 
     /** Someone with this role who only stands about: no place in the city's list. */
-    static Citizen stand(ServerLevel l, String role, BlockPos at, float yaw) {
+    static Citizen stand(ServerLevel l, String role, BlockPos at, float yaw) { return stand(l, "stand_" + role, role, at, yaw); }
+    static Citizen stand(ServerLevel l, String as, String role, BlockPos at, float yaw) {
         var c = People.CITIZEN.get().create(l, EntitySpawnReason.COMMAND);
-        Folks.dress(c, l.getSeed(), "stand_" + role, role, "", role.equals("child") || role.equals("noble") ? "house1" : "", 0);
+        Folks.dress(c, l.getSeed(), as, role, "", role.equals("child") ? "home1" : "", 0);
         c.home = c.work = at;
         c.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5, yaw, 0); c.setYBodyRot(yaw); c.setYHeadRot(yaw);
         c.addTag("eternia_test_people");
@@ -49,10 +50,19 @@ public final class PeopleTest {
                 for (String part : new String[] {"about", "work"}) check(!Lines.strings(Lines.role(role), part).isEmpty(), role + " has nothing to say for " + part);
             }
             for (var f : Lines.FAVOURS) {
-                check(f.coins() > 0 && !f.ask().isEmpty() && f.roles().stream().allMatch(r -> Lines.at("roles", r) != null), "favour " + f.id());
-                check(f.carries() ? Lines.at("roles", f.to()) != null : f.item().startsWith("#") || Lines.item(f.item()) != Items.AIR, "favour " + f.id() + " asks for " + f.item());
+                check(f.coins() > 0 && !f.ask().isEmpty() && f.roles().stream().allMatch(r -> Lines.at("roles", r) != null || Cast.PEOPLE.containsKey(r)), "favour " + f.id());
+                check(f.carries() ? Lines.at("roles", f.to()) != null || Cast.PEOPLE.containsKey(f.to()) : f.item().startsWith("#") || Lines.item(f.item()) != Items.AIR, "favour " + f.id() + " asks for " + f.item());
             }
             for (String t : Lines.TEMPERS) for (String w : Lines.strings(Lines.temper(t), "gifts")) check(w.startsWith("#") || Lines.item(w) != Items.AIR, t + " likes " + w);
+
+            // Everyone with a story: words, a trade, a thing to hold and a face of their own.
+            var faces = new HashSet<Integer>();
+            for (var c : Cast.PEOPLE.values()) {
+                check(Lines.at("roles", c.role()) != null && Lines.at("tempers", c.temper()) != null && (c.house().isEmpty() || Cast.HOUSES.containsKey(c.house())), c.name() + " is no one the city knows");
+                check(!c.own("chat").isEmpty() && (c.holds().isEmpty() || Lines.item(c.holds()) != Items.AIR), c.name() + " has nothing to say or holds nothing");
+                check(faces.add(c.look().pack()) && Look.of(c.look().pack()).equals(c.look()), c.name() + " has someone else's face");
+                check(c.house().equals(Look.BADGES[c.look().badge()]), c.name() + " wears the badge of " + Look.BADGES[c.look().badge()]);
+            }
 
             floor(l, at, true);
             p = Mock.join(l, "people", at.getX() + .5, 300, at.getZ() + .5);
@@ -104,6 +114,20 @@ public final class PeopleTest {
             check(Bonds.favour(p).isEmpty() && Money.balance(p) >= had + f.coins() && Bounties.esteem(p) == guild + 1, "favour " + f.id() + ": coins " + had + " to " + Money.balance(p) + ", said: " + Talk.said(p));
             say(p, asks, "favour");
             check(Bonds.favour(p).isEmpty() && Bonds.done(p, asks.who().key(), "favour"), "a second favour in a day");
+
+            // The King answers what he is asked, and a message for him arrives at him and nobody else.
+            var king = stand(l, Cast.MONARCH, "monarch", at.east(4), 90); made.add(king);
+            var smithy = stand(l, "forge", "smith", at.east(5), 90); made.add(smithy);
+            check(king.who().name().equals("King Ilyan") && king.who().first().equals("King Ilyan") && smithy.who().name().equals("Marten Kettleblack"), "the cast: " + king.who() + ", " + smithy.who());
+            var note = new net.minecraft.nbt.CompoundTag(); note.putString("id", "roof"); note.putString("from", "dorin"); note.putString("name", "Dorin");
+            Bonds.favour(p, note);
+            Talk.open(p, smithy);
+            check(!Bonds.favour(p).isEmpty(), "the smith took the King's message");
+            Talk.open(p, king);
+            check(Bonds.favour(p).isEmpty() && Talk.said(p).startsWith("Every beam") && Bonds.points(p, "dorin") == Bonds.FAVOUR, "the King was told, and said: " + Talk.said(p));
+            say(p, king, "ask", "ask:0");
+            check(Talk.said(p).contains("vote"), "asked how he became king: " + Talk.said(p));
+            Talk.open(p, smith);
 
             // Friends pay less.
             Bonds.add(p, smith.who().key(), 100);

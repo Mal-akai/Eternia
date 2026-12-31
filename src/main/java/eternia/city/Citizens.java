@@ -1,6 +1,7 @@
 package eternia.city;
 
 import eternia.city.CityPlan.Lot;
+import eternia.folk.Cast;
 import eternia.folk.Citizen;
 import eternia.folk.Folks;
 import eternia.folk.People;
@@ -29,7 +30,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
  * Who lives in Veyr and where. The list follows from {@link CityPlan}, so it moves with the layout: families in every
- * home, a noble house in every manor, a court in the palace, someone behind every counter and guards on every post.
+ * home, a Great House in every manor, the King and his court in the palace, someone behind every counter and guards on every post.
  * People who go missing come back, and one who is no longer on the list leaves.
  */
 public final class Citizens implements Citizen.Town {
@@ -91,23 +92,37 @@ public final class Citizens implements Citizen.Town {
             for (int i = 0; i < 2; i++, n++) { String job = jobs[n % jobs.length]; order.add(new Slot(family + "_" + i, job, "", at, job(job, n), family, i)); }
             if (home % 3 != 0) order.add(new Slot(family + "_child", "child", "", at, at, family, 2));
         }
-        int house = 0;
+        // The Great Houses: the Head in the middle of the hall, then whoever else belongs there, and members up to three.
         for (var p : of(Lot.MANOR)) {
-            String family = "house" + house++;
-            int[] at = CityPlan.station(p[0], p[1]), out = CityPlan.door(p[0], p[1]);
-            for (int i = 0; i < 2; i++) order.add(new Slot(family + "_" + i, "noble", "", at, i == 0 ? out : at, family, i));
-            if (house % 2 == 0) order.add(new Slot(family + "_child", "child", "", at, at, family, 2));
+            int[] m = CityPlan.manor(p[0], p[1]);
+            String house = CityPlan.court(p[0], p[1]);
+            var there = COURTS.get(house);
+            for (int i = 0; i < SPOTS.length; i++) {
+                int[] at = {m[0] + SPOTS[i][0], m[1] + SPOTS[i][1]};
+                order.add(i < there.size() ? named(there.get(i), at) : staff(house + "_" + i, "housefolk", "", at));
+            }
         }
-        // The court.
+        // The court. The King finds the throne by himself.
         int[] throne = station(Lot.PALACE);
-        order.add(staff("seneschal", "seneschal", "Oswin Vale", throne));
-        order.add(staff("courtmage", "courtmage", "", new int[] {throne[0] - 8, throne[1] + 3}));
-        order.add(staff("captain", "captain", "", new int[] {throne[0] - 4, throne[1] + 6}));
+        order.add(named("ilyan", new int[] {0, throne[1]}));
+        order.add(named("oswin", throne));
+        order.add(named("ivo", new int[] {-4, -98}));
+        order.add(named("garrick", new int[] {4, -80}));
+        order.add(named("vera", new int[] {22, -98}));
+        order.add(named("thalen", new int[] {28, -99}));
+        order.add(named("delphine", new int[] {17, -95}));
+        order.add(named("marigold", new int[] {-26, -93}));
+        order.add(named("marin", new int[] {7, -92}));
+        // People with a story who are out and about. Marek and Willa rent a room.
+        order.add(named("selka", door(Lot.STALLS, 0)));
+        order.add(named("runa", station(Lot.WAREHOUSE)));
+        order.add(new Slot("marek", "elder", "", home(1), door(Lot.STALLS, 1), "", 0));
+        order.add(new Slot("willa", "gardener", "", home(4), job("gardener", 3), "", 0));
         for (int i = 0; i < CityPlan.POSTS.length; i++) order.add(staff("post" + i, i < 6 ? "guard" : "royalguard", "", CityPlan.POSTS[i]));
         for (int i = 0; i < 4; i++) order.add(staff("patrol" + i, "guard", "", new int[] {0, -12}));
-        // Behind every counter. Garran and Sera are old friends of the campaign.
-        String[] desks = {"GUILD", "registrar", "", "GUILD_YARD", "keeper", "", "BANK", "banker", "", "INN", "innkeeper", "", "BAKERY", "baker", "", "INFIRMARY", "healer", "Sera", "LIBRARY", "archivist", "",
-            "FORGE", "smith", "", "TRAINING", "trainer", "Garran", "THEATRE", "storyteller", "", "MARKET", "merchant", ""};
+        // Behind every counter. Garran and Sera are old friends of the campaign. The cast has names for these places.
+        String[] desks = {"GUILD", "registrar", "", "GUILD_YARD", "keeper", "", "BANK", "banker", "", "INN", "innkeeper", "", "BAKERY", "baker", "", "INFIRMARY", "healer", "", "LIBRARY", "archivist", "",
+            "FORGE", "smith", "", "TRAINING", "trainer", "", "THEATRE", "storyteller", "", "MARKET", "merchant", ""};
         for (int i = 0; i < desks.length; i += 3) order.add(staff(desks[i].toLowerCase(java.util.Locale.ROOT), desks[i + 1], desks[i + 2], station(Lot.valueOf(desks[i]))));
         for (var p : of(Lot.SHOP)) {
             var kind = CityPlan.shop(p[0], p[1]);
@@ -117,11 +132,19 @@ public final class Citizens implements Citizen.Town {
         String[] stalls = {"greengrocer", "fishmonger", "baker", "florist", "butcher", "apothecary", "greengrocer", "tailor"};
         int k = 0;
         for (var p : of(Lot.STALLS)) { var at = CityPlan.stalls(p[0], p[1]); for (int i : new int[] {0, 3}) order.add(staff("stall" + k, stalls[k++ % stalls.length], "", at[i])); }
-        for (var p : of(Lot.AVENUE)) order.add(new Slot("ragged" + order.size(), "ragged", "", CityPlan.door(p[0], p[1]), CityPlan.door(p[0], p[1]), "", 0));
+        int ragged = 173 - of(Lot.AVENUE).size();   // the first of them is Jorin; the others have the numbers they had when the city was new, which friendships are kept under
+        for (var p : of(Lot.AVENUE)) order.add(new Slot(p == of(Lot.AVENUE).getFirst() ? "jorin" : "ragged" + ragged++, "ragged", "", CityPlan.door(p[0], p[1]), CityPlan.door(p[0], p[1]), "", 0));
         var map = new LinkedHashMap<String, Slot>();
         for (var s : order) if (map.put(s.id, s) != null) throw new IllegalStateException("two people for " + s.id);
         slots = map;
     }
+    /** Who is found in which Great House, the Head first. Sera, Garran, Cerin and Marten have work elsewhere. */
+    private static final Map<String, List<String>> COURTS = Map.of("bastion", List.of("rhen", "tallis"), "lantern", List.of("maelis", "alden", "neris"), "mercy", List.of("elowen"), "hearth", List.of("nessa", "tansy"),
+        "measure", List.of("cosima", "pascal"), "arch", List.of("dorin", "katrin"), "anvil", List.of("brina", "tavren"), "horizon", List.of("quill", "liora", "jessa"));
+    private static final int[][] SPOTS = {{15, 9}, {13, 12}, {18, 13}};
+    private static Slot named(String id, int[] at) { var c = Cast.PEOPLE.get(id); return new Slot(c.slot(), c.role(), "", at, at, "", 0); }
+    private static int[] home(int n) { var p = of(Lot.HOME).get(n); return CityPlan.station(p[0], p[1]); }
+    private static int[] door(Lot lot, int n) { var p = of(lot).get(n); return CityPlan.door(p[0], p[1]); }
     private static Slot staff(String id, String role, String name, int[] at) { return new Slot(id, role, name, at, at, "", 0); }
     private static List<int[]> of(Lot lot) { return plots.getOrDefault(lot, List.of()); }
     private static int[] station(Lot lot) { var p = of(lot).getFirst(); return CityPlan.station(p[0], p[1]); }
@@ -172,6 +195,8 @@ public final class Citizens implements Citizen.Town {
         plan();
         var r = roster(l); var s = slots.get(c.slot); var e = r.all.get(c.slot);
         if (s == null || e == null || !e.id.equals(c.getUUID())) return false;
+        // A city from before its people had a story: the same places, but not all of the same people.
+        if (c.edition != Folks.EDITION) { Folks.dress(c, l.getSeed(), s.id, s.role, s.name, s.family, s.seat); c.home = ground(l, s.home); c.work = ground(l, s.work); }
         if (!e.at.closerThan(c.blockPosition(), 8)) { r.all.put(c.slot, new Roster.Entry(e.id, c.blockPosition())); r.setDirty(); }
         return true;
     }
@@ -218,12 +243,21 @@ public final class Citizens implements Citizen.Town {
             case "inn" -> around(station(Lot.INN), n, 3);
             case "theatre" -> { var p = of(Lot.THEATRE).getFirst(); yield around(CityPlan.at(p[0], p[1], 8, 9), n, 3); }
             case "garden" -> { var p = pick(join(Lot.PARK, Lot.GREEN), n); yield CityPlan.station(p[0], p[1]); }
-            case "play" -> { var p = s != null && s.family.startsWith("house") ? pick(of(Lot.AVENUE), n) : pick(of(Lot.GREEN), n); yield around(CityPlan.station(p[0], p[1]), n, 2); }
+            case "play" -> { var p = pick(of(Lot.GREEN), n); yield around(CityPlan.station(p[0], p[1]), n, 2); }
             case "plaza" -> around(new int[] {n % 2 == 0 ? -9 : 9, n % 3 == 0 ? -9 : 9}, n, 3);
             case "patrol" -> { var all = List.copyOf(Streets.NODES.keySet()); long q = all.get(n * 31 % all.size()); yield new int[] {(int) (q >> 32), (int) q}; }
             case "guild" -> station(Lot.GUILD); case "infirmary" -> station(Lot.INFIRMARY); case "bank" -> station(Lot.BANK); case "forge" -> station(Lot.FORGE);
             case "library" -> station(Lot.LIBRARY); case "training" -> station(Lot.TRAINING); case "palace" -> station(Lot.PALACE);
-            default -> null;
+            default -> {
+                // A Great House by its id, or wherever the person with this id or trade works.
+                if (kind.startsWith("house_")) { for (var p : of(Lot.MANOR)) if (CityPlan.court(p[0], p[1]).equals(kind.substring(6))) yield CityPlan.station(p[0], p[1]); }
+                if (kind.startsWith("to_")) {
+                    var who = Cast.PEOPLE.get(kind.substring(3));
+                    if (who != null) yield slots.get(who.slot()).work;
+                    for (var x : order) if (x.role.equals(kind.substring(3))) yield x.work;
+                }
+                yield null;
+            }
         };
         return at == null ? null : ground(l, at);
     }
@@ -293,6 +327,16 @@ public final class Citizens implements Citizen.Town {
         }
     }
 
+    /** Who is there twice, and who with a story is not there, among everyone whose ground is loaded. */
+    public static String roll(ServerLevel l) {
+        plan();
+        var seen = new HashMap<String, Integer>();
+        for (var e : l.getAllEntities()) if (e instanceof Citizen c && !c.slot.isEmpty()) seen.merge(c.slot, 1, Integer::sum);
+        var twice = seen.entrySet().stream().filter(e -> e.getValue() > 1).map(Map.Entry::getKey).toList();
+        var gone = Cast.PEOPLE.values().stream().filter(c -> !seen.containsKey(c.slot())).map(Cast::name).toList();
+        return seen.size() + " of " + order.size() + " people here, twice: " + twice + ", missing: " + gone;
+    }
+
     /** Checks without a world: everyone has a place, and can walk from it to everywhere they go. */
     public static String test() {
         plan();
@@ -303,6 +347,14 @@ public final class Citizens implements Citizen.Town {
             int[] at = null;
             for (var p : way) { if (at != null) far = Math.max(far, Math.abs(p[0] - at[0]) + Math.abs(p[1] - at[1])); at = p; }
         }
+        // One of each, and one place for each.
+        for (var who : Cast.PEOPLE.values()) {
+            var s = slots.get(who.slot());
+            if (s == null || !s.role.equals(who.role())) throw new IllegalStateException(who.name() + " has no place as " + who.role());
+        }
+        if (!Cast.PEOPLE.containsKey(Cast.MONARCH) || order.stream().filter(s -> s.role.equals("monarch")).count() != 1 || order.stream().filter(s -> s.role.equals("househead")).count() != 8) throw new IllegalStateException("the Crown or a Great House has no head");
+        for (var p : of(Lot.MANOR)) if (!Cast.HOUSES.containsKey(CityPlan.court(p[0], p[1]))) throw new IllegalStateException("no house " + CityPlan.court(p[0], p[1]));
+        if (of(Lot.MANOR).stream().map(p -> CityPlan.court(p[0], p[1])).distinct().count() != 8) throw new IllegalStateException("two estates for one house");
         if (Streets.NODES.size() < 120 || far > 40) throw new IllegalStateException(Streets.NODES.size() + " corners, longest leg " + far);
         return order.size() + " people, " + Streets.NODES.size() + " corners, longest leg " + far;
     }
