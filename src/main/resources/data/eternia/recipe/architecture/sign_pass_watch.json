@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:lantern"
+  ],
+  "result": {
+    "id": "eternia:sign_pass_watch",
+    "count": 2
+  }
+}

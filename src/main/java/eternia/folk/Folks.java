@@ -38,10 +38,10 @@ public final class Folks {
             case "courtmage", "archivist", "bookseller", "mapmaker", "mage" -> "scholar"; case "registrar", "banker", "jeweller" -> "clerk"; case "keeper", "trainer", "woodcutter" -> "hunter"; case "smith", "quarrier", "miner", "engineer", "armourer", "potter" -> "smith";
             case "innkeeper", "baker", "butcher", "greengrocer", "teaseller" -> "aproned"; case "healer", "apothecary" -> "healer"; case "farmer", "gardener" -> "farmer"; case "sailor", "fishmonger" -> "sailor";
             case "merchant", "trader", "tailor", "toymaker", "lampmaker" -> "merchant"; case "storyteller" -> "doublet"; case "florist" -> "gown"; default -> r.nextInt(5) < 2 ? "gown" : "tunic"; };
-        if (city.equals("ordel")) suit = river(role, suit, r); else if (city.equals("thessa")) suit = sea(role, suit, r); else if (city.equals("keldran")) suit = hills(role, suit, r); else if (city.equals("harth")) suit = road(role, suit, r);
+        if (city.equals("ordel")) suit = river(role, suit, r); else if (city.equals("thessa")) suit = sea(role, suit, r); else if (city.equals("keldran")) suit = hills(role, suit, r); else if (city.equals("harth")) suit = road(role, suit, r); else if (city.equals("serevan")) suit = pass(role, suit, r);
         // The city's guards wear its terracotta, the palace's its blue.
         int dye = role.equals("guard") ? 0 : role.equals("royalguard") ? 2 : role.equals("captain") ? 7 : role.equals("seneschal") ? 5 : Cast.member(slot) instanceof Cast.House h ? h.dye() : -1;
-        if (city.equals("ordel")) dye = role.equals("guard") ? 12 : RIVER[r.nextInt(RIVER.length)]; else if (city.equals("thessa")) dye = role.equals("guard") ? 13 : SEA[r.nextInt(SEA.length)]; else if (city.equals("keldran")) dye = role.equals("guard") ? 4 : HILLS[r.nextInt(HILLS.length)]; else if (city.equals("harth")) dye = role.equals("guard") ? 1 : WOOD[r.nextInt(WOOD.length)];
+        if (city.equals("ordel")) dye = role.equals("guard") ? 12 : RIVER[r.nextInt(RIVER.length)]; else if (city.equals("thessa")) dye = role.equals("guard") ? 13 : SEA[r.nextInt(SEA.length)]; else if (city.equals("keldran")) dye = role.equals("guard") ? 4 : HILLS[r.nextInt(HILLS.length)]; else if (city.equals("harth")) dye = role.equals("guard") ? 1 : WOOD[r.nextInt(WOOD.length)]; else if (city.equals("serevan")) dye = role.equals("guard") ? 12 : SNOW[r.nextInt(SNOW.length)];
         var look = Look.roll(r, suit, dye, elf, child, !child && r.nextInt(6) == 0);
         if (suit.equals("ballgown") || suit.equals("gown")) look = new Look(look.skin(), new int[] {2, 3, 5}[r.nextInt(3)], look.colour(), look.eyes(), 0, look.suit(), look.dye(), look.ears(), 0);
         if (Cast.member(slot) instanceof Cast.House h) look = new Look(look.skin(), look.hair(), look.colour(), look.eyes(), look.beard(), look.suit(), look.dye(), look.ears(), Cast.badge(h.id()));
@@ -86,6 +86,15 @@ public final class Folks {
             case "guard" -> "waykeeper"; case "wagoner", "courier", "merchant" -> "roadcoat"; case "porter" -> r.nextInt(3) == 0 ? "roadcoat" : "tunic"; case "official" -> "sash"; case "forester" -> "hunter"; case "beekeeper" -> "farmer"; case "farmer" -> r.nextInt(5) < 2 ? "farmer" : r.nextInt(2) == 0 ? "aproned" : "tunic";
             case "saddler", "joiner", "sawyer", "charburner", "wheelwright", "mason" -> "smith"; case "preserver", "cook", "lampmaker" -> "aproned"; case "teacher" -> "scholar"; case "weigher" -> "clerk";
             case "gardener" -> r.nextInt(3) == 0 ? "farmer" : "tunic"; case "resident", "tailor" -> r.nextInt(5) < 2 ? "roadcoat" : usual; default -> usual;
+        };
+    }
+    /** Deep blue, burgundy, slate, undyed wool, and one yellow scarf that everybody borrows. */
+    private static final int[] SNOW = {2, 2, 7, 7, 12, 10, 13, 9, 3, 4};
+    /** Serevan wears wool, and more wool over it, with sheepskin at the cuffs; the Watch has the same coat in slate blue. */
+    private static String pass(String role, String usual, RandomSource r) {
+        return switch (role) {
+            case "guard" -> "passwatch"; case "wagoner", "merchant", "toolwright" -> "roadcoat"; case "porter", "herder" -> r.nextInt(3) == 0 ? "patched" : "winterwool"; case "official" -> "sash"; case "farmer" -> r.nextInt(3) == 0 ? "farmer" : "winterwool"; case "gardener", "keeper", "elder", "child" -> "winterwool";
+            case "cook", "lampmaker" -> "aproned"; case "mason", "wheelwright" -> "smith"; case "teacher" -> "scholar"; case "weigher" -> "clerk"; case "resident", "tailor" -> r.nextInt(5) < 3 ? "winterwool" : usual; default -> usual;
         };
     }
     /** Members of a house dress for its work, not in a uniform. */

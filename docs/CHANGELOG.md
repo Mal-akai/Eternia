@@ -41,6 +41,18 @@ Author: Claude. Requested by GOD/Noxys.
 - Words that had no icon show the picture of their first skill.
 - They are shaded sculptures: `tools/skill_icons/icons.txt` says what each one is made of, `python3 tools/generate_skill_icons.py` draws them. Only Mythic and Transcendent abilities that are still remixes have no art yet.
 
+# Serevan, the city in the mountain pass — 31 Dec 2026
+
+Author: Claude, from Aristotle's Serevan lore. Requested by GOD/Noxys.
+
+- **The sixth and last city.** An old wall closes a pass between two peaks, and behind it the city steps down the mountain in terraces. **Two dark towers and a lit window** over the gate: you can see it from far away.
+- **Ride there:** the **wagoner** in Veyr or Ordel. **The first ride is free**, later ones cost 1 silver. **Every ride out of Serevan is free.** `/serevan` says where it is.
+- **Walk on the wall:** the steps are behind the gate, left and right. The **High Walk** leads up to the beacon.
+- **153 people live there**, 25 of them with a name and a story, with **28 new favours**. Find four missing blankets, settle the Winter Safeguard, or bring Kett some blue for the sky.
+- **Need a bed?** The Open Refuge costs nothing.
+- **74 new blocks to build with:** dark pass stone in three ages, slates with and without snow, painted beams, glowing windows, quilts, sleds, cairns, lamps and more.
+- **Nobody rules Serevan**, and no player can. It is only built on land nobody has ever been to.
+
 # Harth, the crossroads in the forest — 31 Dec 2026
 
 Author: Claude, from Aristotle's Harth lore. Requested by GOD/Noxys.

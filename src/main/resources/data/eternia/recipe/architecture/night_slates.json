@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:deepslate_tiles",
+    "minecraft:deepslate_tiles",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "eternia:night_slates",
+    "count": 2
+  }
+}

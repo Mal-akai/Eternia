@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cobbled_deepslate",
+    "minecraft:cobbled_deepslate",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "eternia:pass_stone",
+    "count": 4
+  }
+}

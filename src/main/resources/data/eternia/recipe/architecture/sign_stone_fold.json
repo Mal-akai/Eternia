@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:milk_bucket"
+  ],
+  "result": {
+    "id": "eternia:sign_stone_fold",
+    "count": 2
+  }
+}

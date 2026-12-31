@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:grain_bin",
+    "count": 2
+  }
+}

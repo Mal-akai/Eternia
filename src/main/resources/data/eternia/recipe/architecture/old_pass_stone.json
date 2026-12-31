@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:pass_stone",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "eternia:old_pass_stone",
+    "count": 1
+  }
+}

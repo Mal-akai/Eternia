@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:red_wool",
+    "minecraft:bread",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:winter_parcels",
+    "count": 2
+  }
+}

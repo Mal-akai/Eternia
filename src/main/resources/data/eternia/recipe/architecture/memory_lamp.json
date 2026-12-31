@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:hewn_pass_stone",
+    "minecraft:candle"
+  ],
+  "result": {
+    "id": "eternia:memory_lamp",
+    "count": 2
+  }
+}

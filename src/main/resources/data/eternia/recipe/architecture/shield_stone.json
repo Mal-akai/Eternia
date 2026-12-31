@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:hewn_pass_stone",
+    "minecraft:iron_ingot",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "id": "eternia:shield_stone",
+    "count": 1
+  }
+}

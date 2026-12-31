@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:copper_ingot",
+    "minecraft:spruce_slab",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:key_rack",
+    "count": 2
+  }
+}

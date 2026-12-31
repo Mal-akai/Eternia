@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:night_slates",
+    "eternia:night_slates",
+    "eternia:night_slates"
+  ],
+  "result": {
+    "id": "eternia:night_slate_slope",
+    "count": 4
+  }
+}
