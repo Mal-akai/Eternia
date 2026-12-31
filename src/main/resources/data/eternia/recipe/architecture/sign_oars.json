@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_slab",
+    "minecraft:oak_boat"
+  ],
+  "result": {
+    "id": "eternia:sign_oars",
+    "count": 2
+  }
+}

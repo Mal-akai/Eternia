@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cyan_wool",
+    "minecraft:gray_wool",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:oilcloth_awning",
+    "count": 2
+  }
+}

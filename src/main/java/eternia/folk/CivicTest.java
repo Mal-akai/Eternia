@@ -52,7 +52,7 @@ public final class CivicTest {
             p = Mock.join(l, "civic", at.getX() + .5, 300, at.getZ() + .5);
             var stage = at.east(2);
             var people = new java.util.HashMap<String, Citizen>();
-            for (var c : Cast.PEOPLE.values()) { var z = PeopleTest.stand(l, c.slot(), c.role(), stage, 90); z.setNoAi(true); people.put(c.id(), z); made.add(z); }
+            for (var c : Cast.PEOPLE.values()) if (c.city().equals("veyr")) { var z = PeopleTest.stand(l, c.slot(), c.role(), stage, 90); z.setNoAi(true); people.put(c.id(), z); made.add(z); }
             var oswin = people.get("oswin"); var nessa = people.get("nessa"); var maelis = people.get("maelis");
 
             // No oath without help, no house without the oath.
@@ -61,10 +61,12 @@ public final class CivicTest {
             // Favours give Merit: three make a citizen, five count in a day, a villager's none.
             var friend = new Persona("test_civic", "Test Person", "cheerful", "resident", "Kin", false);
             check(Civic.helped(p, new Persona(java.util.UUID.randomUUID().toString(), "V", "cheerful", "resident", "", true)) == 0, "a villager's favour counted for Veyr");
+            check(Civic.helped(p, new Persona("ordel_damar", "D", "cheerful", "resident", "", false)) == 0, "a favour in Ordel counted for Veyr");
             for (int i = 0; i < 3; i++) Civic.helped(p, friend);
             check(Civic.merit(p) == Civic.OATH && Civic.trusted(p), "three favours gave " + Civic.merit(p));
             say(p, oswin, "civic:oath", "civic:swear"); check(Civic.citizen(p), "the oath was refused: " + Talk.said(p));
             check(Bonds.price(p, "nobody", 100) == 95, "a citizen pays " + Bonds.price(p, "nobody", 100));
+            check(Bonds.price(p, "ordel_nobody", 100) == 100, "Veyr's citizens pay less in Ordel");
             for (int i = 0; i < 4; i++) Civic.helped(p, friend);
             check(Civic.merit(p) == 5 * Civic.FAVOUR, "seven favours in a day gave " + Civic.merit(p));
             check(Register.citizens(l.getServer(), "veyr").get(p.getUUID()) instanceof Register.Entry e && e.house().isEmpty(), "the register does not know the new citizen");
@@ -122,7 +124,7 @@ public final class CivicTest {
             // The honour asks for Merit and for friends from outside the house.
             var thalen = people.get("thalen");
             while (Civic.merit(p) < Civic.HONOUR) { newDay(p); for (var w : Civic.work(p, "hearth")) Civic.worked(p, w); }
-            Bonds.add(p, "nessa", 100); Bonds.add(p, "tansy", 100); Bonds.add(p, java.util.UUID.randomUUID().toString(), 100); Bonds.add(p, "dorin", 40); Bonds.add(p, "home1_0", 40);
+            Bonds.add(p, "nessa", 100); Bonds.add(p, "tansy", 100); Bonds.add(p, java.util.UUID.randomUUID().toString(), 100); Bonds.add(p, "dorin", 40); Bonds.add(p, "home1_0", 40); Bonds.add(p, "ordel_damar", 100);
             check(Civic.witnesses(p) == 2, Civic.witnesses(p) + " witnesses");
             say(p, thalen, "civic:honour"); check(!Civic.noble(p), "ennobled by their own house");
             Bonds.add(p, "marek", 40); say(p, thalen, "civic:honour");

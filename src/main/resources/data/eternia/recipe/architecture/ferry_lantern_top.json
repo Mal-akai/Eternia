@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:cobbled_deepslate",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:ferry_lantern_top",
+    "count": 1
+  }
+}

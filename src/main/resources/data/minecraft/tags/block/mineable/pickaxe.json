@@ -102,6 +102,18 @@
     "eternia:merchant_balance",
     "eternia:memorial_plinth",
     "eternia:royal_chandelier",
-    "eternia:ceremonial_display_case"
+    "eternia:ceremonial_display_case",
+    "eternia:river_brick",
+    "eternia:old_river_brick",
+    "eternia:scorched_river_brick",
+    "eternia:river_brick_band",
+    "eternia:river_brick_steps",
+    "eternia:river_brick_parapet",
+    "eternia:river_slate",
+    "eternia:mossy_river_slate",
+    "eternia:river_slate_slope",
+    "eternia:mossy_river_slate_slope",
+    "eternia:river_slate_ridge",
+    "eternia:millstone"
   ]
 }

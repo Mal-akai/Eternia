@@ -4,7 +4,7 @@ A player can become ruler of Veyr, by vote. The lore behind it is the Charter in
 
 ## The rules in short
 
-- **Everyone in the city has one vote:** about 157 grown people of Veyr, and every player who is a citizen. Nobody's vote counts more.
+- **Everyone in the city has one vote:** about 158 grown people of Veyr, and every player who is a citizen. Nobody's vote counts more.
 - **Being strong doesn't help.** The city looks at what you promise, what you did for it, and whether you listen.
 - **The crown gives no strength in a fight.** It is gold on your head, no item and no armour.
 - It works alone and on a full server.

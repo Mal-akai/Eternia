@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:blue_dye",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "eternia:ordel_banner",
+    "count": 2
+  }
+}

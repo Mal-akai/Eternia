@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/river_slate_ridge"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/river_slate_ridge",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/river_slate_ridge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/river_slate_ridge",
+      "y": 270
+    }
+  }
+}

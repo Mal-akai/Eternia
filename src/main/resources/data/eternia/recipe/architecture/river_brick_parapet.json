@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:river_brick",
+    "minecraft:calcite",
+    "minecraft:calcite"
+  ],
+  "result": {
+    "id": "eternia:river_brick_parapet",
+    "count": 3
+  }
+}

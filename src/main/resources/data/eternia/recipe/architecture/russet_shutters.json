@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_trapdoor",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "eternia:russet_shutters",
+    "count": 2
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_planks",
+    "minecraft:glass_bottle",
+    "minecraft:fern"
+  ],
+  "result": {
+    "id": "eternia:medicine_shelf",
+    "count": 1
+  }
+}
