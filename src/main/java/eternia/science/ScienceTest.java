@@ -1028,7 +1028,7 @@ public final class ScienceTest {
         l.removeBlock(a, false); l.removeBlock(far, false);
 
         // The wave breaks only what has Mana, no wall is in its way, and it leaves none behind.
-        check(Voids.harm(1, 0) == 400 && Voids.harm(1, 5000) == 0 && Voids.harm(0, 0) == 0 && near(Voids.harm(.5, 2500), 50, .1), "harm by Mana and distance");
+        check(Voids.harm(1, 0) == 400 && Voids.harm(1, 128) == 0 && Voids.harm(0, 0) == 0 && near(Voids.harm(.5, 64), 150, .1), "harm by Mana and distance");
         Voids.close(l);
         boolean play = p.gameMode.isSurvival();
         p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
@@ -1039,16 +1039,16 @@ public final class ScienceTest {
         for (int y = 0; y < 4; y++) for (int z = -1; z < 3; z++) put(l, a.offset(2, y, z), Blocks.STONE);
         eternia.artisans.Ambient.takeLand(l, a, 1000);
         long t = l.getServer().overworld().getGameTime();
-        var none = new Voids.Hole(a.getX(), a.getZ(), t, 1, new byte[0]);
+        var none = new Voids.Hole(a.getX(), a.getZ(), t);
         Voids.meet(l, none, foe, 4);
         check(foe.getHealth() == 1000 && Voids.share(l, a, none) < .05, "drained land is safe: " + foe.getHealth());
         eternia.artisans.Ambient.giveLand(l, a, 1000);
         p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-        p.teleportTo(a.getX() + .5, a.getY(), a.getZ() + 2.5);
+        p.teleportTo(a.getX() + .5, a.getY(), a.getZ() + 1.5);
         eternia.artisans.PlayerPoints.fill(p);
         Fields.Saturator.UP.clear();
         check(eternia.artisans.PlayerPoints.mana(p) > 0 && !Voids.over(p) && !Jammer.bursts(p), "whole land");
-        var hole = Neutrino.blow(l, a);
+        var hole = Neutrino.blow(l, a, 0);
         double full = Voids.share(l, a, hole);
         Voids.meet(l, hole, foe, 4);
         check(full > .9 && foe.getHealth() < 1000 - 300, "a wall does not help: " + full + ", " + foe.getHealth());
@@ -1061,19 +1061,16 @@ public final class ScienceTest {
         check(eternia.artisans.PlayerPoints.mana(p) == 0 && eternia.artisans.PlayerPoints.restoreTao(p, .5) == 0, "nothing gives it back in there");
         eternia.artisans.Ambient.giveLand(l, a, 100);
         check(eternia.artisans.Ambient.land(l, a) == 0 && eternia.artisans.Ambient.takeLand(l, a, 5) == 0, "the land has none and takes none");
-        check(hole.over(100, t + 100) && !hole.over(2000, t + 100) && hole.over(4900, t + 1100) && !hole.over(4900, t + 24000 + 25000) && hole.over(100, t + 24000 + 25000), "it runs outward, and closes from the edge");
+        check(hole.over(16, t + 20) && !hole.over(100, t + 20) && hole.over(120, t + 100) && !hole.over(120, t + 34000) && hole.over(40, t + 34000) && !hole.over(1, t + 24000 * 7) && !hole.over(129, t + 100), "it runs outward, and closes from the edge");
         // Its middle first; the test stage is small, so a short stretch of it is enough.
         while (Neutrino.FADING.get(l).getLast().r < 14) Neutrino.step(l);
         Neutrino.FADING.get(l).clear();
         check(l.getBlockState(a.offset(2, 0, 0)).isAir(), "stone comes apart: " + l.getBlockState(a.offset(2, 0, 0)));
-        var saved = new Voids.Hole(hole.x, hole.z, hole.born, hole.seed, hole.seen);
-        saved.finish((hole.x >> 4) + 312, (hole.z >> 4) - 312);
-        check(saved.done((hole.x >> 4) + 312, (hole.z >> 4) - 312) && !saved.done((hole.x >> 4) + 311, (hole.z >> 4) - 312), "it knows which land it has seen to");
         // A whole herd dies at once: what it drops must not send the wave round in circles.
         var herd = new java.util.ArrayList<net.minecraft.world.entity.LivingEntity>();
         for (int i = 0; i < 300; i++) { var c = net.minecraft.world.entity.EntityTypes.COW.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND); c.setNoAi(true); c.setNoGravity(true); c.setPos(a.getX() + 1.5 + i % 5, a.getY() + 1, a.getZ() + .5); l.addFreshEntity(c); herd.add(c); }
         p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
-        Voids.front(l, hole, t + 2);
+        Voids.front(l, hole, t + 4);
         check(herd.stream().noneMatch(x -> x.isAlive()), "a herd in one tick: " + herd.stream().filter(x -> x.isAlive()).count() + " left");
         herd.forEach(net.minecraft.world.entity.Entity::discard);
         l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(a).inflate(12)).forEach(net.minecraft.world.entity.Entity::discard);
@@ -1429,12 +1426,12 @@ public final class ScienceTest {
     public static void wave(net.minecraft.server.level.ServerPlayer p, int west) {
         var l = p.level(); int x = p.getBlockX() - west, z = p.getBlockZ();
         l.getChunk(x >> 4, z >> 4);
-        Neutrino.blow(l, l.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)));
+        Neutrino.blow(l, l.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)), Neutrino.GATHERS);
     }
     /** What the void and the land look like to the one standing there, and how long a tick takes. */
     public static String aftermath(net.minecraft.server.level.ServerPlayer p) {
         var l = p.level(); var q = l.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, p.blockPosition()).below();
-        return "mana void " + (Voids.over(p) && eternia.artisans.Ambient.land(l, p.blockPosition()) == 0 && !l.getBlockState(q).is(Blocks.GRASS_BLOCK) ? "OK" : "FAILED") + ": " + l.getBlockState(q).getBlock().getName().getString() + " underfoot, "
+        return "mana void " + (Voids.over(p) && eternia.artisans.Ambient.land(l, p.blockPosition()) == 0 ? "OK" : "FAILED") + ": " + l.getBlockState(q).getBlock().getName().getString() + " underfoot, "
             + String.format(java.util.Locale.ROOT, "%.1f", l.getServer().getAverageTickTimeNanos() / 1e6) + " ms a tick";
     }
     public static void calm(net.minecraft.server.level.ServerPlayer p) { Voids.close(p.level()); }
