@@ -260,7 +260,7 @@ public final class Moltilda extends MythicalBeast {
         Vec3 now = getDeltaMovement().multiply(1, 0, 1), go = now.lengthSqr() < .01 ? look() : now.normalize();
         double turn = Mth.atan2(to.z, to.x) - Mth.atan2(go.z, go.x); turn = Mth.clamp(Math.atan2(Math.sin(turn), Math.cos(turn)), -.13, .13);   // she turns like a boat: step aside late
         go = go.yRot((float) -turn).scale(molted >= 2 ? .74 : .62);
-        if (!w.isLoaded(BlockPos.containing(position().add(go.scale(4))))) { begin(Move.BREACH); return; }
+        if (!eternia.world.Loaded.at(w, BlockPos.containing(position().add(go.scale(4))))) { begin(Move.BREACH); return; }
         setDeltaMovement(go.x, Mth.clamp(surface(position()) - getY(), -.6, .6), go.z); setYRot((float) Math.toDegrees(Mth.atan2(go.z, go.x)) - 90);
         if (k % 5 == 0) melt(w, position(), 1.7, 60);
         if (k % 8 == 0) sound(SoundEvents.LAVA_AMBIENT, 3, .7f);

@@ -133,6 +133,8 @@ public final class DungeonSession {
    private final Set<String> runeObjectives = new HashSet<>();
    private final Set<String> runeDiscovered = new HashSet<>();
    private final Map<String, Integer> runeProgress = new HashMap<>();
+   /** The rune each player stands on. Only stepping onto one counts: a friend who waits on the first must not start it over for everyone. */
+   private final Map<UUID, String> runeStood = new HashMap<>();
    private boolean bonusCachePlaced = false;
    private final Set<BlockPos> oreNodes = new HashSet<>();
    private final Set<BlockPos> oreCrystals = new HashSet<>();
@@ -347,6 +349,7 @@ public final class DungeonSession {
                this.runeObjectives.clear();
                this.runeDiscovered.clear();
       this.runeProgress.clear();
+      this.runeStood.clear();
                this.bonusCachePlaced = false;
                this.oreNodes.clear();
                this.sanctuaryNotified.clear();
@@ -572,6 +575,7 @@ public final class DungeonSession {
       this.runeObjectives.clear();
       this.runeDiscovered.clear();
       this.runeProgress.clear();
+      this.runeStood.clear();
       this.bonusCachePlaced = false;
       this.dungeonMobs.clear();
       this.collapseFailed = false;
@@ -1659,6 +1663,7 @@ public final class DungeonSession {
       this.runeObjectives.clear();
       this.runeDiscovered.clear();
       this.runeProgress.clear();
+      this.runeStood.clear();
       this.bonusCachePlaced = false;
       if (!this.encounterKind.isArena()) {
          List<DungeonSession.Position> options = new ArrayList<>();
@@ -1709,9 +1714,9 @@ public final class DungeonSession {
          int next = this.runeProgress.getOrDefault(key, 0);
          int x = player.blockPosition().getX() - this.originX - c.x() * 21;
          int z = player.blockPosition().getZ() - this.originZ - c.z() * 21;
-         if (z != 10 || player.blockPosition().getY() != this.floorBase(floor) + 3) return;
-         int step = x == 7 ? 0 : x == 10 ? 1 : x == 13 ? 2 : -1;
-         if (step < 0) return;
+         int step = z != 10 || player.blockPosition().getY() != this.floorBase(floor) + 3 ? -1 : x == 7 ? 0 : x == 10 ? 1 : x == 13 ? 2 : -1;
+         if (step < 0) { this.runeStood.remove(player.getUUID()); return; }
+         if ((key + ":" + step).equals(this.runeStood.put(player.getUUID(), key + ":" + step))) return;
          if (step != next) {
             // Holding a just-completed tile does not reset the sequence.
             if (step != next - 1) {

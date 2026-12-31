@@ -38,7 +38,7 @@ final class LocalHeat {
         for (Direction d : Direction.Plane.HORIZONTAL) {
             for (int n = 1; n <= 8; n++) {
                 BlockPos q = floor.relative(d, n);
-                if (!l.isLoaded(q) || !copper(l.getBlockState(q))) break;
+                if (!Loaded.at(l, q) || !copper(l.getBlockState(q))) break;
                 if (hot(l.getBlockState(q.below()))) return true;
             }
         }
@@ -87,10 +87,10 @@ final class LocalHeat {
             || p.isCreative() || p.isSpectator() || p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(e.getPos())) > 64) return;
         ServerLevel l = p.level();
         BlockPos at = e.getPos();
-        if (!l.isLoaded(at) || !l.getBlockState(at).is(BlockTags.BASE_STONE_OVERWORLD)) return;
+        if (!Loaded.at(l, at) || !l.getBlockState(at).is(BlockTags.BASE_STONE_OVERWORLD)) return;
         for (Direction d : Direction.values()) {
             BlockPos q = at.relative(d);
-            if (l.isLoaded(q) && l.getFluidState(q).is(FluidTags.LAVA)) {
+            if (Loaded.at(l, q) && l.getFluidState(q).is(FluidTags.LAVA)) {
                 p.sendSystemMessage(Component.literal("The stone is scorching hot.").withColor(0xff7744), true);
                 return;
             }
@@ -109,7 +109,7 @@ final class LocalHeat {
         if (!l.canSeeSky(here) || Exposure.at(l, here) != Exposure.Kind.HEAT) return;
         for (int i = 0; i < 12; i++) {
             BlockPos q = here.offset(a.getRandom().nextInt(17) - 8, 0, a.getRandom().nextInt(17) - 8);
-            if (!l.isLoaded(q) || l.canSeeSky(q) || !l.getBlockState(q).isAir() || !l.getBlockState(q.above()).isAir()) continue;
+            if (!Loaded.at(l, q) || l.canSeeSky(q) || !l.getBlockState(q).isAir() || !l.getBlockState(q.above()).isAir()) continue;
             var floor = l.getBlockState(q.below());
             if (!floor.isFaceSturdy(l, q.below(), Direction.UP) || hot(floor) || floor.is(Blocks.CACTUS)) continue;
             a.getNavigation().moveTo(q.getX() + .5, q.getY(), q.getZ() + .5, .9);

@@ -56,7 +56,7 @@ final class Works extends SavedData {
     void leak(ServerLevel l, java.util.function.Predicate<BlockPos> where) {
         for (var e : packs.entrySet()) {
             var at = BlockPos.of(e.getKey());
-            if (e.getValue() <= 0 || !where.test(at) || !l.isLoaded(at) || !l.getBlockState(at).is(Science.BATTERY.get())) continue;
+            if (e.getValue() <= 0 || !where.test(at) || !eternia.world.Loaded.at(l, at) || !l.getBlockState(at).is(Science.BATTERY.get())) continue;
             double left = Math.max(0, e.getValue() - Packs.FULL / 100);
             ManaField.of(l).toLand(l, at, Packs.mana(e.getValue()) - Packs.mana(left));
             e.setValue(left);
@@ -154,7 +154,7 @@ final class Works extends SavedData {
         for (var d : Direction.values()) if (only == null || d.getAxis() == only) queue.add(new Reach(source.relative(d), d, 1));
         while (!queue.isEmpty() && been.size() < 512) {
             var r = queue.poll();
-            if (!l.isLoaded(r.at) || !been.add(r.at.asLong())) continue;
+            if (!eternia.world.Loaded.at(l, r.at) || !been.add(r.at.asLong())) continue;
             var s = l.getBlockState(r.at);
             if (turned(s) > 0) { out.put(r.at, r.share); continue; }
             if (!open(s, r.from)) { been.remove(r.at.asLong()); continue; }

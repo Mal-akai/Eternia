@@ -67,7 +67,7 @@ final class SkyScience {
     private static void answer(ServerLevel l, java.util.UUID who, Vfx.Theme theme, Vec3 where, ServerPlayer p) {
         if (l.dimension() != Level.OVERWORLD || !Seasons.state(l).skillWeather) return;
         BlockPos column = BlockPos.containing(where);
-        if (!l.isLoaded(column)) return;
+        if (!Loaded.at(l, column)) return;
         BlockPos at = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, column);
         float warm = Seasons.temperature(l, at);
         boolean raining = raining(l, at), damp = damp(l, at);

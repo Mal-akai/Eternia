@@ -211,7 +211,7 @@ public final class Bounties {
     private static void action(BountyAction a, IPayloadContext ctx) {
         if (!(ctx.player() instanceof ServerPlayer p) || !p.isAlive() || p.isSpectator()) return;
         if (a.raven() ? !Ravens.owned(board(p)) || !Ravens.can(p)
-            : !p.level().isLoaded(a.pos()) || p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(a.pos())) > 100 || !p.level().getBlockState(a.pos()).is(Hunts.BOARD.get())) return;
+            : !eternia.world.Loaded.at(p.level(), a.pos()) || p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(a.pos())) > 100 || !p.level().getBlockState(a.pos()).is(Hunts.BOARD.get())) return;
         if (a.kind() == BountyAction.CLAIM && a.raven()) Ravens.send(p, board(p), a.slot());
         else act(p, a.slot(), a.kind());
         open(p, a.raven() ? null : a.pos());
