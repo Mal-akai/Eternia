@@ -65,13 +65,14 @@ public final class Keldran extends Town {
         for (int i = 0; i < 3; i++) b.one("patrol" + i, "guard", b.door("market"));
     }
     private int[] job(Townsfolk.Book b, String role, int n) {
-        String[] shops = {"market", "laundry", "greens", "kitchen", "books", "bakery", "clinic", "tailor", "ponds", "relief"}, loads = {"depot", "granary", "foundry", "charcoal", "sheds0", "mill"}, pits = {"mine", "sheds0", "sheds1", "racks"}, learn = {"toolyard", "school", "smithy", "carpenter", "patterns", "samples"};
+        int k = n * 5 / 12;   // the trades come round every twelve people
+        String[] shops = {"market", "laundry", "greens", "kitchen", "books", "bakery", "clinic", "tailor", "ponds", "relief"}, loads = {"depot", "granary", "foundry", "charcoal", "sheds", "mill"}, pits = {"mine", "sheds", "racks", "timber"}, learn = {"toolyard", "school", "smithy", "carpenter", "patterns", "samples"};
         return switch (role) {
             case "gardener" -> plan().fields.get(n * 7 % plan().fields.size());
-            case "miner" -> b.door(pits[n % pits.length]);
-            case "porter" -> b.door(loads[n % loads.length]);
-            case "apprentice" -> b.door(learn[n % learn.length]);
-            default -> b.door(shops[n % shops.length]);
+            case "miner" -> b.door(pits[k % pits.length]);
+            case "porter" -> b.door(loads[k % loads.length]);
+            case "apprentice" -> b.door(learn[k % learn.length]);
+            default -> b.door(shops[k % shops.length]);
         };
     }
     @Override protected int[] spot(String kind, int n) {
