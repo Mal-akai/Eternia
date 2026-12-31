@@ -7,7 +7,7 @@ They live in deserts and badlands in packs of two or three, and guard crypts and
 | What it does | Rules |
 | --- | --- |
 | **Warning howl** | The first jackal to notice a player stops and howls for 3 seconds, heard 64 blocks away. The pack gathers, and nobody attacks until it ends. Once per player every 90 seconds. |
-| **Dust cloak** | While stalking, only its two glowing eyes and a little sand show. Looking straight at it within 9 blocks, or hitting it, uncovers it. |
+| **Dust cloak** | While stalking, it is a rolling cloud of dust with two glowing eyes (`DustVeil`). Looking straight at it within 9 blocks, or hitting it, uncovers it. |
 | **Pounce** | It goes round the player and pounces from behind, or straight in when it has been watched for 6 seconds. |
 | **Theft** | A pounce that lands, or a bite in the back, takes one item from the bag: up to 16 of a stack. Gear, enchanted and rare things tempt it most, blocks least. A pack robs a player once every 10 seconds at most. |
 | **Mirage** | The thief splits into three. The two false ones hold the same item, vanish at one blow or after 10 seconds, and drop nothing. **Only the real one drips gold sparks.** |

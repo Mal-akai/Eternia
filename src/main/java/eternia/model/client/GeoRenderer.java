@@ -18,6 +18,7 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Draws any {@link Animated} entity with Eternia's model engine (replaces GeckoLib's renderer).
@@ -37,7 +38,9 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
         Map<Identifier, boolean[]> borrowed = Map.of();   // bones drawn with another texture, by texture
         boolean[] own;          // bones drawn with the entity's texture; null for all
 
-        boolean veiled;         // only the glow texture is drawn
+        float veil;             // how thick the dust round it is
+        Vec3 back = Vec3.ZERO;  // where the dust trails
+        Vec3[] eyes;            // left, right, and which way it looks
         final net.minecraft.client.renderer.item.ItemStackRenderState held = new net.minecraft.client.renderer.item.ItemStackRenderState();
         final float[] mouth = new float[3];
 
@@ -90,7 +93,8 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
         state.own = skin.isEmpty() ? null : skin.get(null);
         state.borrowed = skin;
         state.modelScale = entity.modelScale();
-        state.veiled = entity.veiled() && state.glow != null;
+        state.veil = entity.veil(partialTicks);
+        if (state.veil > 0) veil(entity, state, model, in.rig);
         int jaw = entity.held().isEmpty() ? -1 : model.indexOf("jaw");
         if (jaw < 0) state.held.clear();
         else {
@@ -121,7 +125,23 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
         if (eternia.dev.Smoke.ACTIVE && ++smokeFrames == 60)
             eternia.dev.Smoke.LOG.info("Eternia smoke: drew {} for 60 frames ({} quads)", state.texture, state.mesh.quads());
         draw(state, poseStack, collector);
+        if (state.veil > 0) eternia.vfx.DustVeil.draw(collector, poseStack, state.ageInTicks, state.veil, state.boundingBoxWidth, state.boundingBoxHeight, state.lightCoords,
+            state.back, camera.pos.subtract(state.x, state.y, state.z), state.eyes);
         super.submit(state, poseStack, collector, camera);
+    }
+
+    /** Everything the dust needs, turned the way the creature stands but measured from its feet in the world's directions. */
+    private void veil(E entity, State state, GeoModel model, Rig rig) {
+        state.back = new Vec3(entity.xo - entity.getX(), 0, entity.zo - entity.getZ()).scale(5);
+        int head = model.indexOf("head"); float[] eye = entity.eye(); state.eyes = null;
+        if (head < 0 || eye == null) return;
+        float yaw = (float) Math.toRadians(180f - (entity instanceof LivingEntity l ? l.yBodyRot : entity.getYRot())); float[] at = new float[3];
+        Vec3[] out = new Vec3[3];
+        for (int i = 0; i < 3; i++) {
+            rig.locate(head, i == 0 ? eye[0] : i == 1 ? -eye[0] : 0, eye[1], eye[2] - (i == 2 ? 16 : 0), at);
+            out[i] = new Vec3(at[0], at[1], at[2]).scale(state.modelScale).yRot(yaw);
+        }
+        out[2] = out[2].subtract(out[0].add(out[1]).scale(.5)).normalize(); state.eyes = out;
     }
 
     /** Only the model, without a name tag: also for creatures that are drawn in place of something else ({@link GeoPuppet}). */
@@ -137,19 +157,20 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
         final float[] m = state.bones;
         final boolean[] own = state.own;
         final int light = state.lightCoords;
+        final boolean hidden = state.veil > .7f;
         final int overlay = OverlayTexture.pack(0f, state.hasRedOverlay);
-        if (!state.veiled) collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(state.texture), (pose, buffer) -> draw(mesh, m, own, pose, buffer, light, overlay));
+        if (!hidden) collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(state.texture), (pose, buffer) -> draw(mesh, m, own, pose, buffer, light, overlay));
         state.borrowed.forEach((texture, bones) -> {
-            if (texture != null && !state.veiled) collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(texture), (pose, buffer) -> draw(mesh, m, bones, pose, buffer, light, overlay));
+            if (texture != null && !hidden) collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(texture), (pose, buffer) -> draw(mesh, m, bones, pose, buffer, light, overlay));
         });
-        if (!state.held.isEmpty()) {
+        if (!state.held.isEmpty() && !hidden) {
             poseStack.pushPose();
             poseStack.translate(state.mouth[0], state.mouth[1] - .15f, state.mouth[2]);
             poseStack.scale(1.3f, 1.3f, 1.3f);
             state.held.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
             poseStack.popPose();
         }
-        if (state.glow != null)
+        if (state.glow != null && !hidden)
             collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(state.glow), (pose, buffer) -> draw(mesh, m, own, pose, buffer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY));
         poseStack.popPose();
     }
