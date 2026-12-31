@@ -255,6 +255,22 @@ public abstract class MythicalBeast extends Monster implements Animated {
         for (LivingEntity e : foes(w, 24)) if (e.getBoundingBox().distanceToSqr(at) <= r * r
             && e.hurtServer(w, damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * times))) fling(e, position(), knock, .35);
     }
+    protected int fighters(ServerLevel w) { return (int) Mth.clamp(w.players().stream().filter(p -> fair(p) && p.distanceToSqr(this) < 48 * 48).count(), 1, 8); }
+    protected void tell(ServerLevel w, String line) { for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < SIGHT * SIGHT) p.sendSystemMessage(eternia.text.Emphasis.CHAT.of(line), true); }
+    protected int strike(ServerLevel w, double range, float times, double knock, double up, java.util.function.Predicate<LivingEntity> who) {
+        int n = 0;
+        for (LivingEntity e : foes(w, range)) if (who.test(e) && e.hurtServer(w, damageSources().mobAttack(this), (float) ATTACK * times)) { fling(e, position(), knock, up); n++; }
+        return n;
+    }
+    /** Where the ground ends above or below a point, whatever is in the way. */
+    protected double surface(Vec3 at) {
+        var p = net.minecraft.core.BlockPos.containing(at.x, at.y + .3, at.z).mutable();
+        for (int i = 0; i < 40 && solid(p); i++) p.move(0, 1, 0);
+        for (int i = 0; i < 40 && !solid(p.below()); i++) p.move(0, -1, 0);
+        var top = level().getBlockState(p.below()).getCollisionShape(level(), p.below());
+        return top.isEmpty() ? at.y : p.getY() - 1 + top.max(net.minecraft.core.Direction.Axis.Y);
+    }
+    protected boolean solid(net.minecraft.core.BlockPos p) { return !level().getBlockState(p).getCollisionShape(level(), p).isEmpty(); }
     /** Energy damage of the beast's own element. */
     protected boolean burn(ServerLevel w, LivingEntity e, float times) {
         var source = damageSources().indirectMagic(this, this); Hit.of(source).element(element());
@@ -272,9 +288,11 @@ public abstract class MythicalBeast extends Monster implements Animated {
     protected void shake(ServerLevel w, double range, int strength, int rgb) {
         for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < range * range) PacketDistributor.sendToPlayer(p, new ImpactFrame(strength, rgb));
     }
+    /** Whether a calm beast takes note of a player who is this close. */
+    protected boolean notices(Player p) { return true; }
     protected void choose(ServerLevel w, ParticleOptions dust) {
         LivingEntity best = null; double reach = angry > 0 ? SIGHT : NOTICE, near = reach * reach; boolean company = false; angry -= 10;
-        for (Player p : w.players()) if (fair(p)) { double d = p.distanceToSqr(this); company |= d < SIGHT * SIGHT; if (d < near) { near = d; best = p; } }
+        for (Player p : w.players()) if (fair(p)) { double d = p.distanceToSqr(this); company |= d < SIGHT * SIGHT; if (d < near && (angry > 0 || notices(p))) { near = d; best = p; } }
         if (best == null && fair(getLastHurtByMob()) && distanceToSqr(getLastHurtByMob()) < SIGHT * SIGHT) best = getLastHurtByMob();
         if (best != null) angry = GRUDGE;
         setTarget(best);

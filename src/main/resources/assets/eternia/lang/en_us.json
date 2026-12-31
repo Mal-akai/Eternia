@@ -839,5 +839,9 @@
   "block.eternia.sign_finishing": "Sign of the Finishing Bench",
   "block.eternia.sign_masonry": "Sign of the Masonry Bench",
   "block.eternia.sign_hauling": "Sign of the Hauling Bench",
-  "block.eternia.sign_household": "Sign of the Household Bench"
+  "block.eternia.sign_household": "Sign of the Household Bench",
+  "entity.eternia.pindrop": "Pindrop, the Big Quiet",
+  "item.eternia.inside_voice": "Inside Voice",
+  "item.eternia.quiet_please": "Quiet, Please",
+  "entity.eternia.rib_cage": "Rib Cage"
 }

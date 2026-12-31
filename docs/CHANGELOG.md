@@ -16,6 +16,15 @@ Author: Claude, from Aristotle's Thessa lore. Requested by GOD/Noxys.
 - **57 new blocks:** chalk and painted brick, sailcloth, harbour lamps, cargo, ropes, nets, glass and more.
 - Thessa is only built on land nobody has ever been to. A world with no fitting coast goes without.
 
+# Pindrop, the giant of sculk and bone — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).
+
+- **A seventh Mythical Beast.** Pindrop comes at **night** to swamps, mangrove swamps and pale gardens. It has no eyes: **it strikes where it last heard you**. Sneak, or throw a snowball somewhere else.
+- **The Hush:** when it has heard too much, all sound is gone for 8 seconds. **Do not make a noise**, or ring enough bells to deafen it.
+- New items: **Inside Voice** (monsters do not notice you) and its heart, **Quiet, Please**.
+- Fixed: the launch test of Moltilda's Floor Plan failed on some world seeds, because it burned a golem that had already died.
+
 # Ordel, the second city — 31 Dec 2026
 
 Author: Claude, from Aristotle's Ordel lore. Requested by GOD/Noxys.
