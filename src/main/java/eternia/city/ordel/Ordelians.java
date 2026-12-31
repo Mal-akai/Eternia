@@ -155,8 +155,6 @@ public final class Ordelians implements Citizen.Town {
         return true;
     }
 
-    /** Only the people of Veyr vote for the ruler of Veyr. */
-    @Override public List<String[]> voters() { return veyr.voters(); }
 
     // ---- places ----
 

@@ -9,12 +9,10 @@ public final class Folks {
 
     /** Goes up when the people of Veyr change, so that a city which is already there changes with them. */
     public static final int EDITION = 2;
-    /** The two who may wear the crown are made anew when it changes heads. */
-    public static int edition(String slot) { return Crown.RIVALS.containsKey(slot) ? EDITION + 1000 * Crown.changes() : EDITION; }
 
     public static void dress(Citizen c, long seed, String slot, String role, String name, String family, int seat) {
-        c.edition = edition(slot);
-        if (Cast.at(slot) instanceof Cast s) { c.become(new Persona(slot, s.name(), s.temper(), s.role().equals("monarch") && !Crown.rules(s.id()) ? "elder" : s.role(), s.kin(), false), s.look(), s.size(), true); return; }
+        c.edition = EDITION;
+        if (Cast.at(slot) instanceof Cast s) { c.become(new Persona(slot, s.name(), s.temper(), s.role(), s.kin(), false), s.look(), s.size(), true); return; }
         var r = RandomSource.create(seed ^ slot.hashCode() * 0x9E3779B97F4A7C15L);
         var home = RandomSource.create(seed ^ (family.isEmpty() ? slot : family).hashCode() * 0xC2B2AE3D27D4EB4FL);
         r.nextInt(); home.nextInt();

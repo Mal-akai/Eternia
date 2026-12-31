@@ -57,8 +57,6 @@ public final class Citizen extends AbstractVillager {
         List<BlockPos> route(ServerLevel l, BlockPos from, BlockPos to);
         /** False when this citizen has no place here any more: then they leave. */
         boolean keeps(ServerLevel l, Citizen who);
-        /** Everyone who lives here: their place in the city and their trade. */
-        default List<String[]> voters() { return List.of(); }
     }
     public static Town town;
 

@@ -6,6 +6,15 @@ Author: Claude. Requested by GOD/Noxys.
 - Words that had no icon show the picture of their first skill.
 - They are shaded sculptures: `tools/skill_icons/icons.txt` says what each one is made of, `python3 tools/generate_skill_icons.py` draws them. Only Mythic and Transcendent abilities that are still remixes have no art yet.
 
+# Veyr stays an NPC city — 31 Dec 2026
+
+Author: Claude. Decided by GOD/Noxys: running a city or a house would be boring admin work.
+
+- **No player can rule Veyr any more.** Elections, `/crown`, the gold crown, petitions and feasts are gone. **King Ilyan rules.**
+- **You keep everything else:** citizen, house ranks up to **Steward**, **Noble of Veyr**, Merit and rewards. No player can be Head of a house.
+- The bonus from a ruler's two promises is gone too. Your own house's bonus stays.
+- In worlds where a player ruled, Ilyan is back on the throne by himself.
+
 # Ordel, the second city — 31 Dec 2026
 
 Author: Claude, from Aristotle's Ordel lore. Requested by GOD/Noxys.
