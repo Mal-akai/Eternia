@@ -4,9 +4,9 @@ A dragon's **build** decides its size, shape and strengths. Its **element** deci
 
 | Build | Shape | Good at | Share of dragons |
 | --- | --- | --- | --- |
-| Tank | Fat, bulky, armoured, club tail | Takes 1.6 times the damage to kill, but slow | 30% |
-| Blitzer | Thin and lean | 35% faster, shorter pauses between attacks, easier to kill | 30% |
-| Reaver | Normal size, fit | 30% stronger attacks | 30% |
+| Tank | Fat, bulky, armoured, club tail | Takes 1.6 times the damage to kill, but slow | 20% |
+| Blitzer | Thin and lean | 35% faster, shorter pauses between attacks, easier to kill | 35% |
+| Reaver | Normal size, fit | 30% stronger attacks | 35% |
 | Powerhouse | Very big, an alpha | Tough and strong, no weakness | 10% |
 
 The numbers are a first draft in `eternia.dragonkind.Body`. Toughness divides damage because grown dragons already sit at Minecraft's limit of 30 armor.

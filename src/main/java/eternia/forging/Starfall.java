@@ -2,6 +2,7 @@ package eternia.forging;
 
 import eternia.artisans.PlayerPoints;
 import eternia.text.Emphasis;
+import eternia.vfx.SpellFx;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
@@ -28,10 +29,14 @@ import net.neoforged.neoforge.registries.*;
 public final class Starfall {
     private static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks("eternia");
     private static final IntegerProperty HEAT=IntegerProperty.create("heat",0,12);
-    private static final DeferredBlock<Block> ROCK=BLOCKS.registerBlock("star_fragment",Fragment::new,
+    /** Ticks until a landed star is cold: the first step after 20, then eleven more. */
+    private static final int COOLING=20+11*60;
+    private static final DeferredBlock<Fragment> ROCK=BLOCKS.registerBlock("star_fragment",Fragment::new,
         ()->BlockBehaviour.Properties.of().strength(8f,24f).requiresCorrectToolForDrops()
-            .sound(SoundType.DEEPSLATE).pushReaction(PushReaction.IMMOVEABLE));
-    private record Flight(BlockPos target,long ends,int direction){}
+            .sound(SoundType.DEEPSLATE).pushReaction(PushReaction.IMMOVEABLE)
+            .noOcclusion().lightLevel(s->s.getValue(HEAT)>0?9+s.getValue(HEAT)/2:7));
+    private record Flight(BlockPos target,long ends){}
+    private static final int FALL=80;
     private static final Map<ServerLevel,Flight> FLIGHTS=new WeakHashMap<>();
     static void register(IEventBus bus){
         BLOCKS.register(bus);
@@ -51,6 +56,19 @@ public final class Starfall {
         String ns=Math.abs(dz)*2<Math.abs(dx)?"":dz>0?"south":"north",ew=Math.abs(dx)*2<Math.abs(dz)?"":dx>0?"east":"west";
         return ns+ew;
     }
+    /** The whole flight is one effect that waits at the landing place; {@link SpellFx#starPath} says where the star is. */
+    private static void fall(ServerLevel l,BlockPos at){
+        FLIGHTS.put(l,new Flight(at,l.getGameTime()+FALL));
+        double a=l.getRandom().nextDouble()*Math.PI*2;
+        SpellFx.spawn(l,Vec3.atCenterOf(at),SpellFx.FALLING_STAR,0xffffff,1,FALL,new Vec3(Math.cos(a),0,Math.sin(a)),0);
+    }
+    /** For local pictures: a star falls here and three stones of different heat stand beside {@code stones}. */
+    public static void film(ServerLevel l,BlockPos at,BlockPos stones){
+        if(at!=null)fall(l,at);
+        if(stones!=null)for(int i=0;i<3;i++)l.setBlock(stones.offset(i*2-2,0,0),ROCK.get().defaultBlockState().setValue(HEAT,new int[]{12,4,0}[i]),2);
+    }
+    /** True while this is a fallen star that still burns. */
+    public static boolean hot(BlockState s){return s.is(ROCK.get())&&s.getValue(HEAT)>0;}
     /** Sends a star down 24 to 48 blocks from this player. False if one is already falling or there is no open natural ground. */
     static boolean launch(ServerLevel l,net.minecraft.server.level.ServerPlayer player){
         if(l.dimension()!=Level.OVERWORLD||FLIGHTS.get(l)!=null)return false;
@@ -62,7 +80,7 @@ public final class Starfall {
             if(!l.isLoaded(at))continue;
             at=at.atY(l.getHeight(Heightmap.Types.MOTION_BLOCKING,at.getX(),at.getZ()));
             if(!safe(l,at))continue;
-            FLIGHTS.put(l,new Flight(at,l.getGameTime()+80,dx<0?-1:1));
+            fall(l,at);
             for(var p:l.players())if(p.distanceToSqr(Vec3.atCenterOf(at))<96*96)
                 p.sendOverlayMessage(Emphasis.CHAT.of("A shooting star falls to the **"+way(p.position(),at)+"**!").withColor(0x93eeee));
             return true;
@@ -84,7 +102,7 @@ public final class Starfall {
             if(!l.isLoaded(target))continue;
             target=l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING,target);
             if(!safe(l,target))continue;
-            FLIGHTS.put(l,new Flight(target,l.getGameTime()+80,dx<0?-1:1));
+            fall(l,target);
             return "Shooting star inbound at X "+target.getX()+" Z "+target.getZ()+".";
         }
         return "No safe meteor landing nearby; try open terrain.";
@@ -103,17 +121,19 @@ public final class Starfall {
         }
         var at=f.target;long left=f.ends-now;
         if(left>0){
-            var v=Vec3.atCenterOf(at).add(-left*.75*f.direction,left*1.15,0);
-            // Sent past the usual 32 blocks, or nobody would be near enough to see it fall.
-            l.sendParticles(ParticleTypes.END_ROD,true,true,v.x,v.y,v.z,9,.24,.24,.24,.04);
-            l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME,true,true,v.x,v.y,v.z,5,.4,.4,.4,.025);
+            if(left==26)l.playSound(null,at,SoundEvents.TRIDENT_RIPTIDE_3.value(),SoundSource.AMBIENT,5f,.5f);
             return;
         }
         FLIGHTS.remove(l);
         if(!safe(l,at)||!l.setBlockAndUpdate(at,ROCK.get().defaultBlockState().setValue(HEAT,12)))return;
         l.scheduleTick(at,ROCK.get(),20);
         l.playSound(null,at,SoundEvents.LIGHTNING_BOLT_THUNDER,SoundSource.AMBIENT,4f,1.6f);
-        l.sendParticles(ParticleTypes.END_ROD,true,true,at.getX()+.5,at.getY()+1,at.getZ()+.5,65,.5,.5,.5,.25);
+        l.playSound(null,at,SoundEvents.GENERIC_EXPLODE.value(),SoundSource.AMBIENT,4f,.6f);
+        SpellFx.spawn(l,Vec3.atCenterOf(at),SpellFx.STAR_IMPACT,0xffffff,1,COOLING,null,0);
+        for(var p:l.players()){
+            double near=1-Math.sqrt(p.distanceToSqr(Vec3.atCenterOf(at)))/72;
+            if(near>0)eternia.world.Disasters.shake(p,(float)(.4+1.4*near),24);
+        }
         for(var p:l.players())if(p.distanceToSqr(Vec3.atCenterOf(at))<96*96)
             p.sendSystemMessage(Emphasis.CHAT.of("**Stardust** landed at **X "+at.getX()+", Z "+at.getZ()+"**. {-It burns you with Mana for 34 seconds}, so wait, then mine it with an **iron pickaxe**.").withColor(0x96dddd));
     }

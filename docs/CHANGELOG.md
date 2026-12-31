@@ -17,6 +17,22 @@ Author: Claude. Requested by GOD/Noxys.
 - Six remixed Transcendents (Heat, Split, Cool, Disperse, Temper, Nourish) have five skills of their own, with icons: volcano, earthquake, winter, storm, called swords and falling stars, spring. Limits and the operator switch `/disaster powers`: docs/CATACLYSMS.md.
 - Every ability gives something beyond the fight by its Word: smith ranks, saved ink, more ore, monster parts or crops, faster plants, less exposure, faster gear souls: docs/ABILITY_BUFFS.md. Words need a `craft` line in ability_buffs.json. Numbers provisional; not hand-played.
 
+# Dragons fixed: slimmer, alive, smoother — 30 Dec 2026
+
+Author: Claude. Reported by GOD/Noxys: "chubby laggy messes with no visuals".
+
+- **Fixed: a big dragon vanished when you stood close.** The game only looked at its middle, so a Titan's neck or wings over your head were never drawn. This held for every creature with an Eternia model.
+- **Less lag:** four dragons fighting a player they could not reach took **14.7 ms** of every server tick, now **5.7 ms**. The path search judged the same blocks hundreds of times (`Pathfinding`). Dragons are also cheaper to draw: **about 45% more frames** with four on screen in a test without a graphics card.
+- **Dragons move like living things again.** Lost in the move to 26.3 and now back: the head and neck **follow you**, the body **leans into turns**, feet find uneven ground, eyes blink, and sleeping dragons lower their heads. The tail sways.
+- **Tanks and Powerhouses are slimmer,** with longer necks. New dragons are Tanks **20%** of the time (was 30%).
+- **Fixed: a dragon that changed its model while in view** kept the joints of the old one and was pulled out of shape.
+# Shooting stars that light up the sky — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- `StarfallFx` draws the falling star and its landing as pixel art instead of particles: a white-hot head, a banded tail from cyan to violet, wound ribbons, rings, then a column of fire, a crown of light, shock rings, smoke and splinters. It comes in flatter and from any direction; landing shakes the view within 72 blocks. A thin shaft of light marks the stone while it is hot. Smoke and small stars follow the Particles setting and the frame rate. Damage, drops and how often stars fall are unchanged.
+- The fallen star block is a new 3D model: cracked crust over a shimmering core, with crystals, in three heats, and it now gives light. Art: `tools/generate_starfall.py`. Pictures: `-Deternia.smoke.star=true`.
+
 # Neutrino Bomb: a smaller circle and a bigger show — 31 Dec 2026
 
 Author: Claude. Asked for by GOD/Noxys: 5,000 blocks was too much. Numbers: [SCIENCE.md](SCIENCE.md#neutrino-bomb).

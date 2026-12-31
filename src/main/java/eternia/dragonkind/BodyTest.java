@@ -114,7 +114,7 @@ public final class BodyTest {
 
             int[] seen = new int[Body.values().length];
             for (int i = 0; i < 2000; i++) seen[Body.roll(w.getRandom()).ordinal()]++;
-            check(seen[Body.POWERHOUSE.ordinal()] > 100 && seen[Body.POWERHOUSE.ordinal()] < 320 && seen[Body.TANK.ordinal()] > 450, "odds are off");
+            check(seen[Body.POWERHOUSE.ordinal()] > 100 && seen[Body.POWERHOUSE.ordinal()] < 320 && seen[Body.TANK.ordinal()] > 300 && seen[Body.TANK.ordinal()] < 520, "odds are off");
             int same = 0, alpha = 0;
             for (int i = 0; i < 2000; i++) {
                 if (Body.inherit(w.getRandom(), Body.TANK, Body.TANK) == Body.TANK) same++;

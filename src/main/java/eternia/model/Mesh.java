@@ -24,6 +24,30 @@ public final class Mesh {
 
     public int quads() { return data.length / QUAD; }
 
+    /** How far the model reaches from its feet at rest, sideways and up, in blocks. */
+    public float reach() {
+        float far = 0;
+        for (int p = 0; p < data.length; p += QUAD) for (int v = p; v < p + 20; v += 5)
+            far = Math.max(far, data[v] * data[v] + data[v + 1] * data[v + 1] + data[v + 2] * data[v + 2]);
+        return (float) Math.sqrt(far);
+    }
+
+    /** Only the quads {@code keep} accepts, given where each one's four corners are in the texture: u, v, u, v... */
+    public Mesh only(java.util.function.Predicate<float[]> keep) {
+        int n = start.length - 1, kept = 0;
+        int[] starts = new int[n + 1];
+        float[] out = new float[data.length], uv = new float[8];
+        for (int b = 0; b < n; b++) {
+            starts[b] = kept;
+            for (int q = start[b]; q < start[b + 1]; q++) {
+                for (int k = 0; k < 4; k++) { uv[k * 2] = data[q * QUAD + k * 5 + 3]; uv[k * 2 + 1] = data[q * QUAD + k * 5 + 4]; }
+                if (keep.test(uv)) System.arraycopy(data, q * QUAD, out, kept++ * QUAD, QUAD);
+            }
+        }
+        starts[n] = kept;
+        return new Mesh(starts, java.util.Arrays.copyOf(out, kept * QUAD));
+    }
+
     public static Mesh bake(GeoModel model) {
         var quads = new ArrayList<float[]>();
         int n = model.bones.size();
