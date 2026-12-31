@@ -1,3 +1,12 @@
+# Effects drawn like a cartoon — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Every spell effect is redrawn** in a hand-drawn style: clear shapes, a few flat colours and a **dark outline**. Flames curl, explosions are round billows, water has solid drops, lightning is sharp. They no longer look like photos.
+- **Dragon breath of all 12 elements** has the same shape as before, but far finer art: strands in the fire, cracks in the ice, stones, bubbles, foam. Your own breath as a half-dragon too.
+- **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
+- Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
+
 # Change the land, and the world remembers — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
@@ -9,6 +18,14 @@ Author: Claude. Requested by GOD/Noxys.
 - **The world remembers.** Every land you make gets a **name** that visitors see. Great deeds go into the **Chronicle** (type **/chronicle**): cities founded, raiders beaten, dragons and mythical beasts defeated, bombs, volcanoes calmed, late technologies learned first. **People talk about them** and recognise you.
 - Builds, cities, lakes and dungeons are never changed. In someone's settlement only its own people can shape the land.
 - For testing: buttons under World in the playtest menu (key U), such as "Forest here".
+
+# An easier first camp and first raid — 31 Dec 2026
+
+Author: Claude. GOD left the choices to Claude.
+
+- **A new camp starts with 400 wood and 20 metal** instead of 220 and 10. That is all the metal its first four buildings need.
+- **A Village is raided by 5 Pillagers** instead of 7 raiders with Vindicators. They break things half as fast, and at most 35 blocks instead of 70.
+- Raids on Towns and Cities are as hard as before.
 
 # Machines that mine and carry for you — 31 Dec 2026
 

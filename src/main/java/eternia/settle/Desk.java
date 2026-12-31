@@ -48,7 +48,7 @@ final class Desk {
         s.name = NAMES[Math.floorMod(at.hashCode() * 31 + s.id, NAMES.length)];
         if (!pitch(l, s, "store")) return "{-No flat, dry ground for a City Store close by.} Try a more open place.";
         pitch(l, s, "tent"); pitch(l, s, "tent");
-        s.stuff[Stuff.WOOD.ordinal()] = 220; s.stuff[Stuff.STONE.ordinal()] = 120; s.stuff[Stuff.FOOD.ordinal()] = 60; s.stuff[Stuff.METAL.ordinal()] = 10;
+        s.stuff[Stuff.WOOD.ordinal()] = 400; s.stuff[Stuff.STONE.ordinal()] = 120; s.stuff[Stuff.FOOD.ordinal()] = 60; s.stuff[Stuff.METAL.ordinal()] = 20;
         Settlements.of(l).next++; Settlements.of(l).all.add(s);
         for (int i = 0; i < 4; i++) Life.arrive(l, s);
         s.write(l, "**" + s.ownerName + "** planted the banner. It began with 4 people."); s.clock = 1; s.tell(s.ownerName + " planted the banner. **" + s.name + "** began."); eternia.land.Chronicle.deed(p, "city", "**" + s.ownerName + "** founded **" + s.name + "**.", "founded " + s.name);
