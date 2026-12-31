@@ -72,6 +72,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
         if (s.kind == SpellFx.WHITE_SKY || s.kind == SpellFx.THE_ONE || s.kind == SpellFx.SKY || s.kind == SpellFx.MIRROR)
             for (var o : e.level().getEntitiesOfClass(SpellFx.class, e.getBoundingBox().inflate(3), x -> x != e && x.kind() == e.kind()))
                 if (o.getId() < e.getId()) { s.hidden = true; break; }
+        if (s.kind == SpellFx.STAR_IMPACT) s.hidden = !eternia.forging.Starfall.hot(e.level().getBlockState(e.blockPosition()));   // only its marker light
         var me = net.minecraft.client.Minecraft.getInstance().player;   // billboards turn to face the viewer
         if (me != null) {
             s.face = (float) Math.toDegrees(Math.atan2(me.getX() - e.getX(), me.getZ() - e.getZ()));
@@ -82,6 +83,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
     }
 
     @Override public void submit(State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
+        if (StarfallFx.draws(s.kind)) { StarfallFx.draw(out, pose, s); return; }
         if (s.hidden) return;
         if (SkyFx.draws(s.kind)) { SkyFx.draw(out, pose, s); return; }
         if (s.kind == SpellFx.FRONT) { NeutrinoFx.draw(out, pose, s); return; }

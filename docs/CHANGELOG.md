@@ -10,6 +10,13 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - Four new four-letter Guild tales with Legendary finales, appended after all 93 old entries. Updated bounties registry and hunting guide. Validated JSON, unchanged prefix and unique IDs; rewards and ranks provisional, in-game pacing pending.
 
+# Shooting stars that light up the sky — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- `StarfallFx` draws the falling star and its landing as pixel art instead of particles: a white-hot head, a banded tail from cyan to violet, wound ribbons, rings, then a column of fire, a crown of light, shock rings, smoke and splinters. It comes in flatter and from any direction; landing shakes the view within 72 blocks. A thin shaft of light marks the stone while it is hot. Smoke and small stars follow the Particles setting and the frame rate. Damage, drops and how often stars fall are unchanged.
+- The fallen star block is a new 3D model: cracked crust over a shimmering core, with crystals, in three heats, and it now gives light. Art: `tools/generate_starfall.py`. Pictures: `-Deternia.smoke.star=true`.
+
 # Neutrino Bomb: a smaller circle and a bigger show — 31 Dec 2026
 
 Author: Claude. Asked for by GOD/Noxys: 5,000 blocks was too much. Numbers: [SCIENCE.md](SCIENCE.md#neutrino-bomb).

@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "eternia:block/star_fragment"
-    }
-  }
-}
+{"variants":{"heat=0":{"model":"eternia:block/star_fragment_cold"},"heat=1":{"model":"eternia:block/star_fragment_warm"},"heat=2":{"model":"eternia:block/star_fragment_warm"},"heat=3":{"model":"eternia:block/star_fragment_warm"},"heat=4":{"model":"eternia:block/star_fragment_warm"},"heat=5":{"model":"eternia:block/star_fragment_warm"},"heat=6":{"model":"eternia:block/star_fragment_warm"},"heat=7":{"model":"eternia:block/star_fragment_hot"},"heat=8":{"model":"eternia:block/star_fragment_hot"},"heat=9":{"model":"eternia:block/star_fragment_hot"},"heat=10":{"model":"eternia:block/star_fragment_hot"},"heat=11":{"model":"eternia:block/star_fragment_hot"},"heat=12":{"model":"eternia:block/star_fragment_hot"}}}
