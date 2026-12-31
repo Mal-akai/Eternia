@@ -33,6 +33,16 @@ Author: Claude. GOD left the choices to Claude.
 - Giving up a city in the middle of a raid ends the raid. Its bar and its raiders used to stay.
 - A bomb can't take the **City Banner** or the **City Store** away for good.
 
+# Real artwork for spells — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys ("better artwork", "those flame textures look like a ps2 game").
+
+- **Fire and explosions are animated now, picture by picture:** flames that lick and curl, fireballs that crack, cool down and turn to smoke.
+- **Every element hits in its own way:** water splashes up, lightning forks, ice grows real crystals and throws shards, earth splits the ground and hurls rock, Darkness bursts in black smoke.
+- **New magic circles**, finely drawn, with **the sign of the element** in the middle.
+- New sword slashes, shock waves, beams, whirlpools and poison clouds. Effects no longer show their pixels up close, and clouds in the sky no longer show through an explosion.
+- Damage and reach are the same as before. The settings under Options, Eternia Visuals still turn it all down.
+
 # Pictures for 619 more skills — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.

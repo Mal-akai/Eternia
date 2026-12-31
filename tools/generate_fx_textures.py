@@ -126,21 +126,7 @@ def streak():
         for y in range(h): px[x, y] = (255, 255, 255, int(255 * v))
     save(img, 'streak')
 
-def tongue():
-    """One anime flame: a hard-edged tongue with a hot heart, foot at the bottom."""
-    w, h, n = 64, 128, 4
-    img = Image.new('L', (w * n, h * n)); d = ImageDraw.Draw(img)
-    for k, val in ((1, 120), (.74, 190), (.42, 255)):
-        left, right = [], []
-        for i in range(61):
-            u = i / 60; wide = k * (.47 * math.sin(math.pi * min(1, u * .8 + .2)) ** .8 * (1 - u) ** .45) * w * n
-            mid = (w / 2 + math.sin(u * 5.2) * 7 * u) * n; y = (h - 2 - u * (h - 6) * (.35 + .65 * k)) * n
-            left.append((mid - wide, y)); right.append((mid + wide, y))
-        d.polygon(left + right[::-1], fill=val)
-    a = img.resize((w, h), Image.LANCZOS)
-    Image.merge('RGBA', (Image.new('L', (w, h), 255),) * 3 + (a,)).save(os.path.join(OUT, 'tongue.png'))
-
-streak(); tongue()
+streak()
 
 # The light is all in the alpha channel and the colour is plain white. (These pictures were once black at the edges, for a
 # kind of blending the game no longer uses for them; that drew a dark, dirty rim round every effect.)
