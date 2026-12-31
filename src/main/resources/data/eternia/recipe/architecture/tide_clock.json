@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:clock",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "eternia:tide_clock",
+    "count": 1
+  }
+}

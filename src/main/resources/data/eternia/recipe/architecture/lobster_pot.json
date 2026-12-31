@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:string",
+    "minecraft:string",
+    "minecraft:kelp"
+  ],
+  "result": {
+    "id": "eternia:lobster_pot",
+    "count": 2
+  }
+}

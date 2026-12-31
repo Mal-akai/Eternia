@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_planks",
+    "minecraft:oak_planks",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "id": "eternia:chalk_clapboard",
+    "count": 2
+  }
+}

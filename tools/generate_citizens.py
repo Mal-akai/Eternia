@@ -266,6 +266,21 @@ def river():
     s.o("jacket", lambda f, x, y, w, h: WHITE[5] if f == "north" and (y == 3 and 2 <= x <= 5 or y == 4 and x in (1, 2, 5, 6)) else (86, 132, 190) if f == "north" and y == 6 and 1 <= x <= 6 and x % 3 else None)
     s.d(over, lambda f, x, y, w, h: (GREY, 0) if side(f) and y < 3 else None).o("brim", every(STEEL, .1)).o("top", lambda f, x, y, w, h: (STEEL, .5) if f == "up" or y > 1 else None).belt().done()
 
+SALT = ramp("8f8c80", "b4b0a2", "d2cebf", "e6e2d4", "f2efe4", "fbf9f2")
+def sea():
+    """Thessa dresses for the quay: a striped shirt with braces, and the Signal Watch in a short coat and a yellow storm hat."""
+    arms, sleeves, legs, over = "rarm larm", "rsleeve lsleeve", "rleg lleg", "rpants lpants"
+    stripe = lambda f, x, y, w, h: (GREY, .1) if side(f) and y % 2 == 1 else None
+    # Stripes in the wearer's colour, trousers rolled up over bare feet in short boots, a knotted scarf and a rope belt.
+    s = Suit("deckhand").trousers(NAVY).o(legs, rows(LINEN, 8, 9, .2)).boots(LEATHER, 10).o("body", lambda f, x, y, w, h: None if side(f) and y % 2 else (SALT, .1)).o(arms, lambda f, x, y, w, h: (SALT, .1) if side(f) and y < 7 and y % 2 == 0 else None).o(arms, lambda f, x, y, w, h: (SALT, .6) if f == "up" else None).d("body", stripe).d(arms, lambda f, x, y, w, h: stripe(f, x, y, w, h) if y < 7 else None)
+    s.o("jacket", lambda f, x, y, w, h: (LEATHER, .3) if f in ("north", "south") and x in (1, 6) and y < 9 or f == "up" and x in (1, 6) else None)
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .8) if f == "north" and (y == 0 and 1 < x < 6 or y == 1 and x in (3, 4) or y == 2 and x == 3) or f == "south" and y == 0 and 1 < x < 6 else None).belt(FUR, 9).done()
+    # A short double-breasted coat, two rows of brass, a white cross belt for the rope, and a hat that turns the rain.
+    s = Suit("signal").trousers(DARK).boots(LEATHER, 5).d("body", every(GREY, 0)).d(arms, rows(GREY, 0, 9, .1, False)).d(arms, lambda f, x, y, w, h: (GREY, .6) if f == "up" else None).o(sleeves, rows(SALT, 8, 9, .4)).o(sleeves, rows(LEATHER, 9, 11, .1, False))
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .5) if f == "up" or side(f) and (y < 2 or y >= 9) and not (f == "north" and x in (3, 4) and y < 2) else None).o("body", neck(SALT, .5))
+    s.o("jacket", lambda f, x, y, w, h: GOLD[4] if f == "north" and x in (2, 5) and y in (3, 5, 7) else (SALT, .5) if f == "south" and abs(x - y * .8) < .9 and y < 9 else None)
+    s.o("brim", every(GOLD, -.1)).o("top", lambda f, x, y, w, h: (GOLD, .3) if f == "up" or y > 1 else None).o("top", rows(NAVY, 4, 5, .3)).belt(LEATHER, 8).done()
+
 TEAL = (92, 206, 196)
 def badges():
     """The eight Great Houses, six by six on the chest: told apart by shape first and colour second."""
@@ -305,6 +320,6 @@ def sheet(path):
     out.resize((out.width * 5, out.height * 5), Image.NEAREST).save(path)
 
 OUT.mkdir(parents=True, exist_ok=True)
-people(); hair(); clothes(); court(); river(); badges()
+people(); hair(); clothes(); court(); river(); sea(); badges()
 print(len(LAYERS), "layers")
 if len(sys.argv) > 1: sheet(sys.argv[1])

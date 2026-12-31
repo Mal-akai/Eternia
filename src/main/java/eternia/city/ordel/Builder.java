@@ -1,6 +1,7 @@
 package eternia.city.ordel;
 
-import eternia.city.ordel.Canvas.Frame;
+import eternia.city.town.Canvas;
+import eternia.city.town.Canvas.Frame;
 
 /**
  * How Ordel builds: old brick at the foot, russet brick below, painted timber and lime plaster above, a steep slate roof

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:indigo_tiles",
+    "eternia:indigo_tiles"
+  ],
+  "result": {
+    "id": "eternia:indigo_tile_ridge",
+    "count": 3
+  }
+}

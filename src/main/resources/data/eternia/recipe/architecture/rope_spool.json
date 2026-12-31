@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_planks",
+    "minecraft:string",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:rope_spool",
+    "count": 2
+  }
+}

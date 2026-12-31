@@ -135,7 +135,7 @@
    "chat": ["If the barge isn't ready, neither is your plan.", "My grandmother shot the weir in a washtub. The tub is still missing.", "A carter from Harth says his sack weighs ten stone. My scale says nine. His sack has a hole. That's the story, that's the whole story.", "I'm not short. The barges are tall."],
    "work": ["Cast off!", "Eleven minutes late!", "Watch your fingers!"],
    "ask": [
-    ["Where do the barges go?", "Down to **Thessa** and the sea with flour, back up with salt and stories. {-No passengers yet.} The last one fed my lunch to a goose."]
+    ["Where do the barges go?", "Down to **Thessa** and the sea with flour, back up with salt and stories. **I take passengers now**, just ask. The last one fed my lunch to a goose."]
    ]
   },
   "jassa": {

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:harbour_stone",
+    "minecraft:calcite",
+    "minecraft:calcite"
+  ],
+  "result": {
+    "id": "eternia:harbour_parapet",
+    "count": 3
+  }
+}

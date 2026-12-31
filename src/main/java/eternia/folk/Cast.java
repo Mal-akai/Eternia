@@ -12,7 +12,7 @@ import java.util.Map;
 
 /**
  * The people of Veyr who have a story, and the eight Great Houses: eternia/registry/cast.json, from docs/lore/VEYR.md.
- * Those of Ordel, which has neither houses nor a crown, are in cast_ordel.json.
+ * Those of Ordel, which has neither houses nor a crown, are in cast_ordel.json, and every other city has a file of its own too.
  * There is one place in the city for each of them, so there is one of each. An office, a house and a person are three
  * different things: who is king is a line of its own, and nobody's family name says anything about a house.
  */
@@ -31,7 +31,7 @@ public record Cast(String id, String slot, String name, String title, String rol
             var o = e.getValue().getAsJsonObject();
             HOUSES.put(e.getKey(), new House(e.getKey(), Lines.text(o, "name"), Lines.text(o, "motto"), Lines.text(o, "about"), o.get("dye").getAsInt()));
         }
-        for (var all : List.of(ALL, read("cast_ordel.json"))) for (var e : all.getAsJsonObject("people").entrySet()) {
+        for (var all : java.util.stream.Stream.concat(java.util.stream.Stream.of(ALL), Lines.CITIES.keySet().stream().map(c -> read("cast_" + c + ".json"))).toList()) for (var e : all.getAsJsonObject("people").entrySet()) {
             String id = e.getKey(); var o = e.getValue().getAsJsonObject();
             String house = Lines.text(o, "house"), people = o.has("people") ? Lines.text(o, "people") : "human";
             var c = new Cast(id, o.has("slot") ? Lines.text(o, "slot") : id, Lines.text(o, "name"), Lines.text(o, "title"), Lines.text(o, "role"), house, people, Lines.text(o, "temper"), Lines.text(o, "kin"),

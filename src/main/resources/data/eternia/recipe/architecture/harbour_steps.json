@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:harbour_stone",
+    "eternia:harbour_stone",
+    "eternia:harbour_stone"
+  ],
+  "result": {
+    "id": "eternia:harbour_steps",
+    "count": 4
+  }
+}

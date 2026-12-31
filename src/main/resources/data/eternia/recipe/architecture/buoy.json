@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_planks",
+    "minecraft:red_dye",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "eternia:buoy",
+    "count": 2
+  }
+}

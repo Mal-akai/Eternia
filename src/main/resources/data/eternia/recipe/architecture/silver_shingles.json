@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:light_gray_dye"
+  ],
+  "result": {
+    "id": "eternia:silver_shingles",
+    "count": 2
+  }
+}
