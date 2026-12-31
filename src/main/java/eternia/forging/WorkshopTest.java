@@ -99,7 +99,7 @@ public final class WorkshopTest {
         for(var id:new String[]{"eternia:hihiirokane_blade","eternia:adamantite_blade","eternia:magisteel_sword","eternia:orichalcum_sword"}){
             var item=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(id)));
             var p=Metals.metalPlan(item);
-            check(p!=null&&Math.abs(item.get(DataComponents.ATTRIBUTE_MODIFIERS).compute(Attributes.ATTACK_DAMAGE,1,EquipmentSlot.MAINHAND)-p.hit(60))<.01,id+" damage");
+            check(p!=null&&Math.abs(item.get(DataComponents.ATTRIBUTE_MODIFIERS).compute(Attributes.ATTACK_DAMAGE,1,EquipmentSlot.MAINHAND)-p.hit(60))<.01,id+" damage: "+item.get(DataComponents.ATTRIBUTE_MODIFIERS).compute(Attributes.ATTACK_DAMAGE,1,EquipmentSlot.MAINHAND));
             check(Heritage.plan(item)==null,"legacy shortcut cannot produce a salvage receipt");
         }
         check(new ItemStack(Forging.HIIHIIROKANE_BLADE.get()).has(DataComponents.UNBREAKABLE),"legacy Nth durability");
