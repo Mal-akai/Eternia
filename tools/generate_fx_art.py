@@ -13,7 +13,6 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy.ndimage import map_coordinates, gaussian_filter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fx_fluid import Fluid, noise
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'assets', 'eternia', 'textures', 'fx', 'art')
 
@@ -31,8 +30,17 @@ def spread(heat, alpha):
     k = (alpha > .02).astype(np.float32); s = gaussian_filter(heat * k, 2) / np.maximum(gaussian_filter(k, 2), 1e-4)
     return np.where(k > 0, heat, s)
 
+# How much a picture is smoothed before it is saved: the game draws it in flat tones, which want large clear shapes.
+CALM = {'splash': 1.6, 'slash': 2.2, 'shock': 2.2, 'swirl': 3.5, 'beam': 1.6, 'rock': 1.6, 'ice': .8}
+
+CRISP = ('puff', 'bolt', 'zap', 'shock', 'splash', 'slash')      # thin things: a sharp edge leaves room for only a thin outline
+SOOTY = ('boom_0', 'boom_1', 'rock')                     # only these hold cold, grey tones
+
 def save(name, frames, cols):
     """frames: list of (heat, alpha), all the same size, laid out in rows."""
+    if name in CALM: m = 'wrap' if name in TILES + ('rock',) else 'nearest'; frames = [(gaussian_filter(e, CALM[name], mode=m), gaussian_filter(a, CALM[name] * .7, mode=m)) for e, a in frames]
+    if name in CRISP: frames = [(e, np.clip((a - .46) * 4 if name in ('bolt', 'zap') else (a - .18) * 2.6, 0, 1)) for e, a in frames]
+    if name not in SOOTY: frames = [(np.maximum(e, .31), a) for e, a in frames]
     h, w = frames[0][0].shape; rows = (len(frames) + cols - 1) // cols
     H = np.zeros((rows * h, cols * w)); A = np.zeros_like(H)
     for i, (e, a) in enumerate(frames):
@@ -126,8 +134,8 @@ def puff(name, seed):
     yy, xx = np.mgrid[0:ss, 0:ss] / ss * 2 - 1; r = np.hypot(xx, yy); pics = []
     for f in range(frames):
         t = (f + .5) / frames; e = .6 + .4 * t ** .6
-        Z, C, Q = lumps(ss, [(v[0] * d * e, v[1] * d * e - .05 * t, v[2] * d * e, q * (.75 + .3 * t), t * 1.4, i) for v, d, q, i in P], cl, .42, 2.2); L = shade(Z, ss)
-        L = gaussian_filter(L, 5); heat = .20 + .46 * L * (.6 + .4 * S(C, .05, .5)) + .10 * S(Q, .6, 1)
+        Z, C, Q = lumps(ss, [(v[0] * d * e, v[1] * d * e - .05 * t, v[2] * d * e, q * (.75 + .3 * t), t * 1.4, i) for v, d, q, i in P], cl, .14, 1.4); L = shade(Z, ss)
+        L = gaussian_filter(L, 5); heat = .36 + .62 * L * (1 - .45 * S(Q, .5, 1)) - .10 * S(Q, .6, 1)
         hole = cl(xx * 3 + 4, yy * 3 + 9, np.full((ss, ss), t * 1.6 + 2, np.float32)); a = (Z > -8) * np.clip((hole * 1.0 + .55 * (1 - r) + .16 - 1.2 * S(t, .3, 1.15)) * 2, 0, 1) * np.exp(-(r / .66) ** 4) * (1 - .6 * S(gaussian_filter(Q, 3), .5, 1.)) * (1 - S(r, .9, 1.))
         pics.append(small(gaussian_filter(heat, 3), gaussian_filter(a, 3), n, n))
     save(name, pics, 4)
@@ -234,7 +242,7 @@ def shock(name, seed):
     d = np.clip((v - (.9 - reach)) / np.maximum(reach, .05), 0, 1.2); wisps = S(d * 1.25 + .42 * m + .28 * q - .42, 0, .8) * d ** 1.4 * (v < .9)
     front = np.exp(-((v - .885 + .008 * q) / .022) ** 2); hair = np.exp(-((v - .955 + .006 * n) / .008) ** 2) * .5
     a = np.clip(np.maximum(wisps * .85, front) + hair, 0, 1) * (1 - S(v, .975, 1.)) * S(v, 0, .08)
-    save(name, [(np.clip(.16 + .5 * wisps + .12 * m * wisps + .8 * front + .5 * hair, 0, 1), a)], 1)
+    save(name, [(np.clip(.40 + .35 * wisps + .8 * front + .4 * hair, 0, 1), a)], 1)
 
 def surge(name, seed):
     """A low wall of licking energy, foot at the bottom; repeats sideways."""
@@ -251,7 +259,7 @@ def beam(name, seed):
         c = g.uniform(0, w); f1, f2 = g.integers(1, 4), g.integers(2, 6); p1, p2 = g.uniform(0, 6.283, 2); amp = g.uniform(8, 26); wd = g.uniform(1.4, 5)
         x = c + amp * np.sin(Y / h * 6.283 * f1 + p1) + amp * .4 * np.sin(Y / h * 6.283 * f2 + p2) + 5 * n; d = np.abs((X - x + w / 2) % w - w / 2)
         q = np.maximum(q, np.exp(-(d / wd) ** 2) * g.uniform(.65, 1) + .45 * np.exp(-(d / (wd * 4)) ** 2))
-    base = .30 + .16 * n; a = np.clip(base + q * .9, .12, 1); save(name, [(np.clip(.28 + .12 * n + .7 * q, 0, 1), a)], 1)
+    base = .30 + .16 * n; a = np.full((h, w), 1.); save(name, [(np.clip(.51 + .08 * n + .5 * q, 0, 1), a)], 1)
 
 # ---- solid things ----
 def ice(name, seed):

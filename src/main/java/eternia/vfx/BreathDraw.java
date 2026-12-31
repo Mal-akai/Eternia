@@ -38,6 +38,7 @@ public final class BreathDraw {
     private static final int WIDE = 1024, HIGH = 2048, SMALL = 1280, FLARES = 1792;
 
     private static final Map<BreathStyle, Identifier> SHEETS = new EnumMap<>(BreathStyle.class);
+    private static final Identifier HALO = SpellFxRenderer.tex("glow");
     private static Identifier sheet(BreathStyle s) { return SHEETS.computeIfAbsent(s, k -> SpellFxRenderer.tex("breath/" + k.key())); }
 
     /** The real half-width of the cone, {@code d} blocks along it (the same as the server's hit test). */
@@ -46,7 +47,7 @@ public final class BreathDraw {
     public static void submit(SubmitNodeCollector out, PoseStack pose, Shot shot) {
         if (shot.over > FADE || shot.mouth.distanceToSqr(shot.end) < .04) return;
         out.submitCustomGeometry(pose, RenderTypes.entityCutout(sheet(shot.style), false), (p, b) -> new Pen(p, b, shot, false).all());
-        out.submitCustomGeometry(pose, Glow.type(sheet(shot.style), shot.style == BreathStyle.DARKNESS ? 0 : 0xffffff), (p, b) -> new Pen(p, b, shot, true).halos());
+        out.submitCustomGeometry(pose, Glow.type(HALO, shot.style == BreathStyle.DARKNESS ? 0 : 0xffffff), (p, b) -> new Pen(p, b, shot, true).halos());
     }
 
     private static final class Pen {
@@ -398,7 +399,7 @@ public final class BreathDraw {
         void halo(Vec3 c, double half, int color, int alpha) {
             double away = c.length(); if (away < 1.5 || alpha <= 0) return;
             Vec3 view = c.scale(1 / away), x = view.cross(new Vec3(0, 1, .01)).normalize().scale(half), y = x.cross(view);
-            quad(c.subtract(x).add(y), c.add(x).add(y), c.add(x).subtract(y), c.subtract(x).subtract(y), 128.5f, 1664.5f, 255.5f, 1664.5f, 255.5f, 1791.5f, 128.5f, 1791.5f, color, (int) (alpha * Math.min(1, (away - 1.5) / 4)));
+            quad(c.subtract(x).add(y), c.add(x).add(y), c.add(x).subtract(y), c.subtract(x).subtract(y), 0, 0, WIDE, 0, WIDE, HIGH, 0, HIGH, color, (int) (alpha * Math.min(1, (away - 1.5) / 4)));
         }
 
         /** A piece of a band, painted with the strands of one layer that run along it: a and b at one end, c and d at the other. */

@@ -26,9 +26,9 @@ void main() {
     float thick = tex.a * tint.a * (1.0 - total_fog_value(sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd));
     if (thick < 0.004) discard;
 #ifdef CEL
-    // Drawn like a cartoon: it wears away from its edges instead of turning see-through.
-    float cut = mix(0.80, 0.32, clamp(tint.a, 0.0, 1.0)), shape = band(tex.a, cut);
-    thick = shape * min(1.0, thick / max(tex.a * tint.a, 0.001));
+    // Drawn like a cartoon: it wears away from its edges first, and only then turns see-through.
+    float cut = mix(0.52, 0.32, clamp(tint.a, 0.0, 1.0)), shape = band(tex.a, cut);
+    thick = shape * smoothstep(0.0, 0.55, tint.a) * min(1.0, thick / max(tex.a * tint.a, 0.001));
     if (shape < 0.02) discard;
 #endif
 #ifdef SOLID
@@ -54,7 +54,7 @@ void main() {
     vec3 hot = c + mid3 * 0.62 * (hi - c) + low3 * 0.22 * (hi - c);
     color = mix(color, mix(hot, vec3(1.0), 0.08), band(heat, 0.66));
     color = mix(color, mix(hot, vec3(1.0), 0.72), band(heat, 0.84));
-    color = mix(mix(vec3(0.10), deep * mix(0.30, 0.62, pale), max(pale, band(heat, 0.22))), color, band(tex.a, cut + 0.30));
+    color = mix(mix(vec3(0.10), deep * mix(0.30, 0.62, pale), max(pale, band(heat, 0.22))), color, band(tex.a, cut + 0.26));
     fragColor = vec4(color * thick, thick * mix(1.0, 0.86, band(heat, 0.66)));
 #else
     vec3 color = deep * mix(mix(0.10, 0.55, pale), mix(0.34, 0.75, pale), smoothstep(0.0, 0.22, heat));

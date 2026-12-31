@@ -49,8 +49,8 @@ public final class Glow {
         return (solid ? made.withShaderDefine("SOLID") : made).build(); }
 
     private static final Function<Identifier, RenderType> TYPES = types("eternia_glow", PIPELINE), ARTS = types("eternia_glow_art", ART), SOLIDS = types("eternia_glow_solid", SOLID), CELS = types("eternia_glow_cel", CEL), CEL_SOLIDS = types("eternia_glow_cel_solid", CEL_SOLID);
-    /** Fire, blasts and smoke are drawn like a cartoon: flat tones and an outline. */
-    private static boolean cel(Identifier tex) { String p = tex.getPath(); return p.contains("art/fire") || p.contains("art/boom") || p.contains("art/puff") || p.contains("art/surge"); }
+    /** The painted pictures are drawn like a cartoon, in flat tones with an outline; only the fine lines of magic circles, seals and cracks are pure light. */
+    private static boolean cel(Identifier tex) { String p = tex.getPath(); return p.contains("fx/art/") && !p.contains("art/circle") && !p.contains("art/seals") && !p.contains("art/cracks"); }
     private static Function<Identifier, RenderType> types(String name, RenderPipeline pipeline) { return Util.memoize(tex -> RenderType.create(name,
         RenderSetup.builder(pipeline).setOitPipelines(RenderPipelines.OIT_EYES).withTexture("Sampler0", tex).createRenderSetup())); }
     /** Shader packs swap out the game's own drawing and may not know ours, so with one of their loaders the game's is used. */

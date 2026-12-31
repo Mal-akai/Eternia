@@ -157,7 +157,7 @@ def lick(e, k, tones):
     """A flame pointing up the picture, burning thinner and breaking apart from k = 0 to 7."""
     t = k / 7
     if e not in ('ice', 'light', 'lightning', 'earth'):
-        heat, a = art('fire_0' if e in ('fire', 'darkness', 'psychic') else 'fire_1', (k * 3 + 2) % 32, 8, 4, .32); eat = .5 + .5 * np.clip(GRAIN[3] * .8, -1, 1)
+        heat, a = art('fire_0' if e in ('fire', 'darkness', 'psychic') else 'fire_1', (k * 3 + 2) % 32, 8, 4); eat = .5 + .5 * np.clip(GRAIN[3] * .8, -1, 1)
         return inked(heat, a - t * .7 * eat, tones, .3, .5, 1.12 - .3 * t)
     n = np.random.default_rng(7).random(8)                               # hard, straight tongues
     def tongue(x, top, base, w): b = (yy - top) / (base - top); return (b > 0) & (b < 1.1) & (np.abs(xx - x) < w * np.clip(b, 0, 1) ** .85 * np.sqrt(np.clip((1.1 - b) / .4, 0, 1)))
@@ -276,7 +276,9 @@ def edge(k, w=640, h=360):
     return Image.fromarray(out, 'RGBA')
 
 def save(img, name):
-    p = os.path.join(OUT, name + '.png'); img.save(p, optimize=True)
+    p = os.path.join(OUT, name + '.png')
+    if name in TONES: img = img.quantize(256, Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)      # few tones, so a palette costs nothing but saves most of the size
+    img.save(p, optimize=True)
     with open(p + '.mcmeta', 'w') as f: f.write('{ "texture": { "blur": true, "clamp": true } }\n')
 
 def make(e): img = sheet(e); save(img, e); return img
