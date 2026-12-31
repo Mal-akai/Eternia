@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:royal_marble",
+    "minecraft:iron_sword"
+  ],
+  "result": {
+    "id": "eternia:marble_knight_base",
+    "count": 1
+  }
+}

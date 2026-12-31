@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:yellow_wool",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:golden_awning",
+    "count": 2
+  }
+}
