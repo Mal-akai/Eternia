@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stone",
+    "minecraft:stone",
+    "minecraft:prismarine_shard"
+  ],
+  "result": {
+    "id": "eternia:harbour_stone",
+    "count": 4
+  }
+}

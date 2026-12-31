@@ -77,6 +77,8 @@ public final class Canvas {
         public void add(int a, int h, int b, String block) { c.add(x(a, b), base + h, z(a, b), block); }
         /** A block that looks one way. */
         public void put(int a, int h, int b, String block, char way) { put(a, h, b, block + "[facing=" + SIDE[side(way)] + "]"); }
+        /** With its direction only if the block has one. */
+        public void put(int a, int h, int b, String block, char way, boolean turns) { if (turns) put(a, h, b, block, way); else put(a, h, b, block); }
         public void add(int a, int h, int b, String block, char way) { add(a, h, b, block + "[facing=" + SIDE[side(way)] + "]"); }
         public boolean free(int a, int h, int b) { return c.free(x(a, b), base + h, z(a, b)); }
         /** Beams: 'R' along the front, 'B' into the building. */

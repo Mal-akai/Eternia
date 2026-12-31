@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_trapdoor",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "eternia:indigo_louvres",
+    "count": 2
+  }
+}

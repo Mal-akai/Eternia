@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:copper_ingot",
+    "minecraft:oak_planks"
+  ],
+  "result": {
+    "id": "eternia:ships_wheel",
+    "count": 1
+  }
+}

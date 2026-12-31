@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bricks",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "eternia:quay_red_brick",
+    "count": 1
+  }
+}

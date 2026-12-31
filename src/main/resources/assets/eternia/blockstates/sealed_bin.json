@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/sealed_bin"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/sealed_bin",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/sealed_bin",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/sealed_bin",
+      "y": 270
+    }
+  }
+}

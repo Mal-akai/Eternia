@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "eternia:block/architecture/hoisted_net"
+    }
+  }
+}
