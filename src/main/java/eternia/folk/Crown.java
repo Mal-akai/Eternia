@@ -280,6 +280,7 @@ public final class Crown {
         var order = new ArrayList<>(candidates(s)); order.sort((a, b) -> count.votes.get(b.getStringOr("id", "")) - count.votes.get(a.getStringOr("id", "")));
         var told = new StringBuilder();
         for (var c : order) { int n = count.votes.get(c.getStringOr("id", "")); told.append(told.isEmpty() ? "" : ", ").append("**").append(c.getStringOr("name", "?")).append("** ").append(n).append(" (").append(Math.round(100f * n / all)).append("%)"); }
+        if (order.isEmpty()) { t.remove("stage"); open(s); return; }   // both names of a second ballot started a new life: everybody votes afresh
         var first = order.getFirst(); int most = count.votes.get(first.getStringOr("id", ""));
         if (most * 2 <= all && order.size() > 1) {
             tell(s, "The votes of Veyr are counted: " + told + ". {-Nobody has more than half.}");

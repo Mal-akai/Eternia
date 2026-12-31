@@ -110,6 +110,10 @@ public final class CrownTest {
             check(Crown.RIVALS.containsKey(Crown.ruler(s)), "nobody won between Ilyan and Rhen: " + Crown.named(s)); String after = Crown.named(s);
             if (Crown.rules("rhen")) check(Cast.PEOPLE.get("rhen").name().equals("Queen Rhen"), "Rhen is no queen"); else check(Cast.PEOPLE.get("ilyan").name().equals("King Ilyan"), "Ilyan did not come back");
             Crown.wear(p); Civic.forget(p); check(!Crown.rules(p) && Crown.voting(s) && Crown.candidate(p) == null, "a new life still rules");
+
+            // The last two on the list can both start a new life in a second ballot: the city begins again instead of counting nobody.
+            Crown.of(s).put("who", new net.minecraft.nbt.ListTag()); Crown.of(s).putString("stage", "runoff"); Crown.close(s);
+            check(Crown.voting(s) && !Crown.runoff(s) && Crown.candidates(s).size() == Crown.RIVALS.size(), "an empty second ballot");
             return "elections OK (" + voters + " voters; a player with 300 Merit starts at " + lazy + "%, after a debate " + talked + "%, after asking a third of the city " + shares + " " + busy + "%; then " + after + ")";
         } catch (Exception e) {
             eternia.dev.Smoke.LOG.error("elections", e);
