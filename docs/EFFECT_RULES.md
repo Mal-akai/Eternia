@@ -83,14 +83,14 @@ GOD, 31 Dec 2026: effects need more saturation and brightness, "huge flashy visu
 - `eternia.vfx.Glow` draws every glowing effect and makes its colour stronger (`Glow.vivid`). The table above stays the source of each element's colour: a stronger colour keeps its hue. Pictures for it are white, with the light in the alpha channel.
 - `eternia.vfx.Flourish` adds the show: explosion, rays, shock rings, sparks, light on the ground. Only the plain effect in `SpellFxRenderer` tells how far a power reaches, so the show must never be the one thing that marks danger: with Effects on Low there is none.
 - `eternia.vfx.VisualSettings` holds the player's choices (Options, Eternia Visuals): effects Low to OVERDRIVE, brightness, colour, screen flashes, camera shake, view distance, and easing off by itself below about 30 frames a second. New screen flashes and shakes must go through `ImpactClient`, which obeys them.
-- Dragon breath, shooting stars, the sky and the weather keep their own look.
+- Dragon breath and shooting stars have sheets of their own, in the same drawn style. The sky and the weather keep their own look.
 
 ## Painted pictures
 
-GOD, 31 Dec 2026: the flames "look like a ps2 game", so effects need more detail.
+GOD, 31 Dec 2026: the flames "look like a ps2 game", so effects need more detail. Then, of a version made from simulated fire: "too realistic ... like real life photos imposed into the mod". So effects are **detailed but drawn**: clear shapes, a few flat tones, a dark outline in the element's own colour. GOD on that: "yea thats better". Never photographic.
 
-- `tools/generate_fx_art.py` paints everything in `textures/fx/art`: fire comes from a small fluid simulation (`tools/fx_fluid.py`), explosions and smoke from lumps with billows on them. Draw one again with its name, such as `python3 tools/generate_fx_art.py fire_0`.
-- In these pictures **grey is heat and alpha is thickness**. `shaders/core/glow_art.fsh` turns heat into the tones of the element: soot, deep tone, its own colour, white-hot. One picture serves all elements, so never paint colour into them.
+- `tools/generate_fx_art.py` paints everything in `textures/fx/art`: flames are curling tongues that nest inside each other, explosions and smoke are round billows, and everything is smoothed (`CALM`, `CRISP`) so its shapes stay large. Draw one again with its name, such as `python3 tools/generate_fx_art.py fire_0`.
+- In these pictures **grey is heat and alpha is thickness**. `shaders/core/glow_art.fsh` turns heat into flat tones of the element with clean borders: grey smoke, deep tone, its own colour, a hotter one (orange turns yellow, blue turns cyan), nearly white; and it draws the outline (`CEL`). Magic circles, seals and cracks are fine lines of light and have no outline. One picture serves all elements, so never paint colour into them.
 - `eternia.vfx.FxArt` lays them into the world: `flames`, `smoke`, `bolt`, `ring`, `wall`, `slash`, `crystal`, `rock`, `crowd`. Use these for a new effect before adding a picture.
 - `Glow.solid` is for thick things. It keeps the game's clouds from showing through them.
 - All of it is original. Other mods are looked at for ideas only; their pictures are never copied.

@@ -1,3 +1,12 @@
+# Effects drawn like a cartoon — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Every spell effect is redrawn** in a hand-drawn style: clear shapes, a few flat colours and a **dark outline**. Flames curl, explosions are round billows, water has solid drops, lightning is sharp. They no longer look like photos.
+- **Dragon breath of all 12 elements** has the same shape as before, but far finer art: strands in the fire, cracks in the ice, stones, bubbles, foam. Your own breath as a half-dragon too.
+- **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
+- Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
+
 # Change the land, and the world remembers — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.

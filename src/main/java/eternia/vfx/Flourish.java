@@ -181,7 +181,8 @@ final class Flourish {
         void blast(float x, float y, float z, float r, float age) {
             y += r * (low ? .45f : .32f); boolean big = r > 2.4f; float lasts = big ? 19 : 13; int frame = (int) (age / lasts * 24), pick = seed & 1;
             switch (theme) {
-                case WATER -> { for (int i = 0; i < 2; i++) FxArt.facing(out, pose, s, FxArt.SPLASH, (int) (age / (lasts + 3) * 16) + i, x, y + r * .55f, z, r * (1.15f - .3f * i), 0, i == 0 ? rgb : hot, .95f); mist(x, y, z, r, age, lasts, .3f); }
+                case WATER -> { float dx = s.ex - x, dz = s.ez - z, n = Math.max(.1f, (float) Math.hypot(dx, dz));      // a smaller, paler splash stands a step in front of the large one
+                    for (int i = 0; i < 2; i++) FxArt.facing(out, pose, s, FxArt.SPLASH, (int) (age / (lasts + 3) * 16) + i, x + dx / n * .4f * i, y + r * (.55f - .14f * i), z + dz / n * .4f * i, r * (1.15f - .4f * i), 0, i == 0 ? rgb : Glow.mix(rgb, 0xffffff, .35f), .95f); mist(x, y, z, r, age, lasts, .3f); }
                 case LIGHTNING -> { if (age < 10) for (int i = 0; i < 2; i++) FxArt.facing(out, pose, s, FxArt.ZAP, Math.min(7, (int) (age * .8f) + i), x, y, z, r * (1.5f - .45f * i), rnd((int) (age / 2) + i * 9, 101) * 6.283f, rgb, 1 - age / 10); mist(x, y, z, r, age, lasts, .25f); }
                 case EARTH -> { FxArt.smoke(out, pose, s, (int) (6 + 6 * amount), x, .3f + (low ? 0 : y - r * .3f), z, r * .1f, r * 1.3f, r * .34f, r * .3f, age, lasts + 6, false, FxArt.stone(rgb), .8f); chunks(x, y, z, r, age, (int) (9 + 9 * amount), FxArt.ROCK); }
                 case ICE -> { mist(x, y, z, r, age, lasts, .5f); chunks(x, y, z, r, age, (int) (8 + 9 * amount), FxArt.ICE); }
