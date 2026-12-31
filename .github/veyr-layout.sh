@@ -37,9 +37,12 @@ capture() {
 }
 capture &
 watcher=$!
-trap 'kill "$watcher" "$xvfb" 2>/dev/null || true' EXIT
+# Capture a diagnostic image even if Quick Play stops on an unexpected screen.
+( for i in $(seq 1 24); do sleep 25; import -display :99 -window root "veyr-screens/diagnostic.png" 2>/dev/null || true; done ) &
+diagnostic=$!
+trap 'kill "$watcher" "$diagnostic" "$xvfb" 2>/dev/null || true' EXIT
 if ! timeout --signal=TERM 720 ./gradlew runClient -Pworld=veyr-layout-ci -PveyrLayoutTour --no-daemon > veyr-client.log 2>&1; then
-  tail -100 veyr-client.log; exit 1
+  grep -i quickplay build/moddev/clientRunProgramArgs.txt || true; tail -100 veyr-client.log; exit 1
 fi
 grep -E 'Veyr layout|Eternia UI step' veyr-client.log
 grep -q 'Veyr layout WALK OK' veyr-client.log

@@ -29,6 +29,7 @@ public final class VeyrLayoutTour {
         if(mc.player==null||mc.level==null||server==null||!Capital.ready(server.overworld()))return;
         t++;
         int floor=Citizens.floor(server.overworld());
+        if(t==1)Smoke.LOG.info("Veyr layout: real client joined the normal city");
         if(t==20)server.execute(()->eternia.creation.Creation.complete(server.getPlayerList().getPlayers().getFirst(),0,"warrior"));
         if(t==60){op("gamemode creative");op("weather clear");op("time set 3500");op("gamerule spawn_mobs false");op("disaster natural false");}
         if(t==100){mc.gui.setScreen(null);op("execute in minecraft:overworld run tp @s 0.5 "+(floor+1)+" -8.5 180 0");}

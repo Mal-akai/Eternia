@@ -18,7 +18,14 @@ public final class VeyrLayoutCheck {
     private static int ticks;
     private static final Path ROSTER=Path.of("veyr-layout-roster.txt");
 
-    public static void install() { NeoForge.EVENT_BUS.addListener(VeyrLayoutCheck::tick); }
+    public static void install() {
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent event)->{
+            // As in Smoke.started: the disposable CI save must not stall on the
+            // vanilla experimental custom-dimension acknowledgement on client Quick Play.
+            if(event.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data)data.withConfirmedWarning(true);
+        });
+        NeoForge.EVENT_BUS.addListener(VeyrLayoutCheck::tick);
+    }
 
     private static void block(ServerLevel l,int x,int z,int h,String id){
         var at=new BlockPos(x,Capital.floor(l)+CityPlan.grade(x,z)+h,z);
