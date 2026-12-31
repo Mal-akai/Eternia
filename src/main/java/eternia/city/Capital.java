@@ -212,9 +212,9 @@ public final class Capital {
         l.getChunk(x>>4,z>>4);
         if(CityPlan.lot(logicalX,logicalZ)==CityPlan.Lot.OUTSIDE){Quarters.outskirts(new Quarters.Pen(l,x,y,z,logicalX,logicalZ));return;}
         int surface=l.getHeight(Heightmap.Types.WORLD_SURFACE,x,z);
-        int ground=l.getHeight(Heightmap.Types.OCEAN_FLOOR,x,z)-1;
         for(int h=y+1;h<surface;h++)if(!l.getBlockState(new BlockPos(x,h,z)).is(Blocks.BEDROCK))set(l,x,h,z,Blocks.AIR);
-        for(int h=Math.max(l.getMinY()+1,ground+1);h<y;h++)set(l,x,h,z,Blocks.STONE);
+        // Down to real ground: a felled tree or an overhang must not leave a hollow under the street.
+        for(int h=y-1;h>l.getMinY()&&!Quarters.ground(l,new BlockPos(x,h,z));h--)set(l,x,h,z,Blocks.STONE);
         var lot=CityPlan.lot(logicalX,logicalZ);int a=CityPlan.local(logicalX),b=CityPlan.local(logicalZ);   // plain plot coordinates; buildings turn them further down
         boolean road=CityPlan.road(logicalX,logicalZ);
         var pen=new Quarters.Pen(l,x,y,z,logicalX,logicalZ);

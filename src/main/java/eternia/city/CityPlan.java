@@ -111,6 +111,7 @@ public final class CityPlan {
             case OUTSIDE->false;
             case WALL,GATEHOUSE->depth(x,z)>=8||gate(x,z);
             case PALACE,ROYAL_GARDEN->x<-46||x>45||z<-110||z>-51;
+            case HARBOR->x<82||x>109||(z<-46||z>45||z>=-2&&z<=1);
             case MANOR->{int p=Math.floorMod(x-16,32),q=Math.floorMod(z-16,32);yield p<2||p>29||q<2||q>29;}
             default->{int a=local(x),b=local(z);yield a<2||a>13||b<2||b>13;}
         };

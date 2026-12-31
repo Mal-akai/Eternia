@@ -17,8 +17,8 @@ public final class PeopleShots {
     private record Shot(String name, String time, double x, double y, double z, float yaw, float pitch) {}
     private static final Shot[] SHOTS = {
         new Shot("crowd", "noon", 0, 0, 0, 0, 0),
-        new Shot("plaza", "3000", 0.5, 6, 40, 180, 18), new Shot("market", "6200", 0.5, 5, 49, 180, 22), new Shot("palace", "3500", -0.5, 5, -86, 180, 12),
-        new Shot("manors", "9000", -60, 7, -52, 150, 20), new Shot("homes", "1400", -54, 4, 0.5, 90, 14), new Shot("inn", "12500", -29.5, 1.2, 20, -40, 8), new Shot("evening", "11500", 12, 4, 12, 135, 12), new Shot("night", "16000", -56, 3, 8, 90, 15)};
+        new Shot("plaza", "3000", 0.5, 6, 40, 180, 18), new Shot("market", "6200", -0.5, 1.6, 47, 180, 4), new Shot("palace", "3500", -0.5, 2, -94, 180, 12),
+        new Shot("manors", "9000", -60, 7, -52, 150, 20), new Shot("homes", "1400", -54, 4, 0.5, 90, 14), new Shot("inn", "12500", -9, 2.2, 13, 200, 8), new Shot("evening", "11500", 12, 4, 12, 135, 12), new Shot("night", "16000", -56, 3, 8, 90, 15)};
     private static int t = -1, shot = Integer.getInteger("eternia.peopleshots.from", 0);
     private static final Map<Integer, net.minecraft.world.phys.Vec3> SEEN = new HashMap<>();
 

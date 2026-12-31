@@ -406,6 +406,10 @@ public final class Disasters {
                 var st = Seasons.state(c.getSource().getLevel().getServer().overworld());
                 st.wreckBuilds = com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "break"); st.setDirty();
                 c.getSource().sendSuccess(() -> Component.literal(st.wreckBuilds ? "Quakes and volcanoes now destroy builds too." : "Builds are safe from quakes and volcanoes."), true); return 1; })))
+            .then(literal("powers").requires(op).then(argument("allowed", com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(c -> {
+                var st = Seasons.state(c.getSource().getLevel().getServer().overworld());
+                st.powers = com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "allowed"); st.setDirty();
+                c.getSource().sendSuccess(() -> Component.literal(st.powers ? "Abilities can cause disasters and turn the seasons." : "Abilities can no longer cause disasters or turn the seasons."), true); return 1; })))
             .then(literal("volcano").requires(op).executes(c -> {
                 var p = c.getSource().getPlayerOrException();
                 ServerLevel l = p.level().getServer().overworld();

@@ -52,29 +52,32 @@ public final class Buffs {
         Kind(int least, int most, String text) { this.least = least; this.most = most; this.text = text; }
         /** At this rarity and level, in whole percent, so what the game says is exactly what it does. */
         int at(PowerRarity rarity, int level) {
+            return Buffs.at(least, most, rarity, level);
+        }
+        String text(int percent) { return text.formatted(percent); }
+    }
+    static int at(int least, int most, PowerRarity rarity, int level) {
             double rank = (rarity.ordinal() - PowerRarity.RARE.ordinal()) / (double) (PowerRarity.TRANSCENDENT.ordinal() - PowerRarity.RARE.ordinal());
             double part = Math.clamp(rank, 0, 1) / 2 + (Math.clamp(level, 1, AbilityLevel.MAX) - 1) / (2.0 * (AbilityLevel.MAX - 1));
             return (int) Math.round(least + (most - least) * part);
-        }
-        String text(int percent) { return text.formatted(percent); }
     }
 
     /** The level the second buff opens at. */
     public static final int SECOND = 25;
-    record Set(Kind first, Kind second, Passive full) {}
+    record Set(Kind first, Kind second, Passive full, Crafts.Kind craft) {}
     static final Map<String, Set> WORDS = new HashMap<>();
     static {
         var words = eternia.word.SpecPowers.readPublic("/eternia/registry/ability_buffs.json").getAsJsonObject("words");
         for (String w : words.keySet()) {
             var o = words.getAsJsonObject(w);
-            WORDS.put(w, new Set(Kind.valueOf(o.get("first").getAsString()), Kind.valueOf(o.get("second").getAsString()), Passive.valueOf(o.get("full").getAsString())));
+            WORDS.put(w, new Set(Kind.valueOf(o.get("first").getAsString()), Kind.valueOf(o.get("second").getAsString()), Passive.valueOf(o.get("full").getAsString()), Crafts.Kind.valueOf(o.get("craft").getAsString())));
         }
     }
 
     /** Launch tests about other things: a randomly rolled ability must not change their numbers. */
     public static boolean quiet;
 
-    private static Set set(Packages.Pack pack) { return pack == null ? null : WORDS.get(pack.word()); }
+    static Set set(Packages.Pack pack) { return pack == null ? null : WORDS.get(pack.word()); }
     private static PowerRarity rarity(Packages.Pack pack) {
         var r = PowerRarity.ability(pack.id().split("@")[0]);
         return r == null ? PowerRarity.RARE : r.rarity();
@@ -99,7 +102,7 @@ public final class Buffs {
         return set != null && level >= AbilityLevel.MAX && Packages.next(pack) == null ? set.full : null;
     }
 
-    private static boolean off(ServerPlayer p) { return quiet || Might.plain || eternia.science.Jammer.nulls(p); }
+    static boolean off(ServerPlayer p) { return quiet || Might.plain || eternia.science.Jammer.nulls(p); }
     static Map<Kind, Integer> of(ServerPlayer p) { return off(p) ? Map.of() : of(Packages.owned(p), Packages.level(p)); }
     /** One buff as a part of 1. */
     static double part(ServerPlayer p, Kind kind) { return of(p).getOrDefault(kind, 0) / 100.0; }
@@ -111,6 +114,8 @@ public final class Buffs {
     static List<String> now(Packages.Pack pack, int level) {
         var out = new ArrayList<String>();
         of(pack, level).forEach((kind, percent) -> out.add("{+" + kind.text(percent) + ".}"));
+        String craft = craft(pack, level);
+        if (!craft.isEmpty()) out.add("{+" + craft + ".}");
         var passive = passive(pack, level);
         if (passive != null) out.add("{+" + passive.text + "}");
         return out;
@@ -124,11 +129,14 @@ public final class Buffs {
         if (at < SECOND) out.add("**Level " + SECOND + ":** " + set.second.text(set.second.at(rarity(pack), SECOND)) + ".");
         if (at < AbilityLevel.MAX) {
             var full = of(pack, AbilityLevel.MAX);
-            out.add("**Level 100:** " + String.join(". ", full.entrySet().stream().map(e -> e.getKey().text(e.getValue())).toList()) + "."
+            out.add("**Level 100:** " + String.join(". ", full.entrySet().stream().map(e -> e.getKey().text(e.getValue())).toList()) + ". " + craft(pack, AbilityLevel.MAX) + "."
                 + (Packages.next(pack) == null ? " " + set.full.text : ""));
         }
         return out;
     }
+    /** What it gives beyond the fight, in words. */
+    private static String craft(Packages.Pack pack, int level) { var set = set(pack); return set == null ? "" : set.craft.text(craftAt(pack, level)); }
+    static int craftAt(Packages.Pack pack, int level) { var c = set(pack).craft; return at(c.least, c.most, rarity(pack), level(pack, level)); }
     /** For the cards a player chooses from. */
     static String preview(Packages.Pack pack) {
         return set(pack) == null ? "" : "**ALWAYS ON, no key needed**\n" + String.join("\n", now(pack, 1)) + "\n" + String.join("\n", later(pack, 1));
