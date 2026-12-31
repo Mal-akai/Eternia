@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:red_dye",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:keldran_banner",
+    "count": 2
+  }
+}

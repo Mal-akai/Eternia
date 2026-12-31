@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_trapdoor",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "id": "eternia:amber_shutters",
+    "count": 2
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:basalt_ashlar",
+    "eternia:shale_wall"
+  ],
+  "result": {
+    "id": "eternia:basalt_parapet",
+    "count": 3
+  }
+}

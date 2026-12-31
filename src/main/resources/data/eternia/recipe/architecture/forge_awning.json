@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:red_wool",
+    "minecraft:brown_wool",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:forge_awning",
+    "count": 2
+  }
+}

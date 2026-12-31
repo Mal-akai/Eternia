@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "eternia:miners_lamp",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "eternia:lamp_rack",
+    "count": 1
+  }
+}

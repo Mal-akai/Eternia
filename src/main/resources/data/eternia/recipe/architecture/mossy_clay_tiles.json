@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:clay_tiles",
+    "minecraft:moss_carpet",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "eternia:mossy_clay_tiles",
+    "count": 1
+  }
+}

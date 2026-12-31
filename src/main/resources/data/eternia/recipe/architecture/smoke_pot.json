@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:flower_pot",
+    "minecraft:charcoal",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "eternia:smoke_pot",
+    "count": 2
+  }
+}

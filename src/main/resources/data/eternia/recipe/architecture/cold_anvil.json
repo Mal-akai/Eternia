@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:iron_block",
+    "eternia:basalt_ashlar"
+  ],
+  "result": {
+    "id": "eternia:cold_anvil",
+    "count": 1
+  }
+}

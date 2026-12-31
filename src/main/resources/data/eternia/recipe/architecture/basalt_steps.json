@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:basalt_ashlar",
+    "eternia:basalt_ashlar",
+    "eternia:basalt_ashlar"
+  ],
+  "result": {
+    "id": "eternia:basalt_steps",
+    "count": 4
+  }
+}
