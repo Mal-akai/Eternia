@@ -111,10 +111,10 @@ public final class Ordel {
     /** The free spot here, or the nearest beside it on the same floor. */
     static BlockPos stand(ServerLevel l, int[] at) {
         var p = new BlockPos(x(l, at[0]), floor(l) + OrdelPlan.get().c.ground(at[0], at[1]) + 1, z(l, at[1]));
-        if (!l.hasChunkAt(p)) return p;
+        if (!eternia.world.Loaded.at(l, p)) return p;
         for (int r = 0; r <= 4; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
             if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
-            if (l.hasChunkAt(p.offset(dx, 0, dz)) && Citizen.clear(l, p.offset(dx, 0, dz)) instanceof BlockPos q && q.getY() <= p.getY() + 1) return q;
+            if (eternia.world.Loaded.at(l, p.offset(dx, 0, dz)) && Citizen.clear(l, p.offset(dx, 0, dz)) instanceof BlockPos q && q.getY() <= p.getY() + 1) return q;
         }
         return p;
     }

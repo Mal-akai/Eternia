@@ -198,7 +198,7 @@ final class Home {
     static void tick() {
         for (var c : List.copyOf(CLAIMS.values())) {
             long now = Uniques.now(c.level);
-            if (c.level.isLoaded(c.door) && doorAt(c.level, c.door) == null) { broken(c); continue; }
+            if (eternia.world.Loaded.at(c.level, c.door) && doorAt(c.level, c.door) == null) { broken(c); continue; }
             var here = c.level.getEntitiesOfClass(LivingEntity.class, c.box().inflate(4), e -> e.isAlive() && !e.isSpectator());
             if (c.shut > now) border(c, here);
             c.banned.values().removeIf(t -> t <= now);

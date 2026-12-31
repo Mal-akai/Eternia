@@ -91,7 +91,7 @@ final class Arrival {
     static boolean fits(ServerLevel w, BlockPos at) {
         for (int x = -6; x <= 6; x += 6) for (int z = -6; z <= 6; z += 6) {
             BlockPos q = at.offset(x, 0, z);
-            if (!w.isLoaded(q)) return false;
+            if (!eternia.world.Loaded.at(w, q)) return false;
             q = top(w, q);
             if (Math.abs(q.getY() - at.getY()) > 3 || !w.canSeeSky(q) || !w.getFluidState(q.below()).isEmpty() || !Seasons.natural(w, q)) return false;
         }

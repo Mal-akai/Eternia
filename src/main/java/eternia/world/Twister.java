@@ -91,7 +91,7 @@ public final class Twister {
     private static void spin(One o) {
         Vec3 c = o.from.add(path(o.age[0], o.yaw));
         BlockPos column = BlockPos.containing(c);
-        if (!o.level.isLoaded(column)) return;
+        if (!Loaded.at(o.level, column)) return;
         double ground = o.level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column.getX(), column.getZ());
         var maker = o.level.getServer().getPlayerList().getPlayer(o.maker);
         if (o.age[0] % 40 == 0) o.level.playSound(null, column.atY((int) ground), SoundEvents.BREEZE_WHIRL, SoundSource.WEATHER, 1.2f, .6f);
@@ -124,7 +124,7 @@ public final class Twister {
         for (int i = 0; i < picks; i++) {
             double r = WIDE * Math.sqrt(Seasons.RNG.nextDouble()), a = Seasons.RNG.nextDouble() * Math.PI * 2;
             BlockPos at = BlockPos.containing(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r);
-            if (!l.isLoaded(at)) continue;
+            if (!Loaded.at(l, at)) continue;
             BlockPos top = l.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, at).below(), q = top;
             BlockState s = l.getBlockState(q);
             boolean leaf = leaf(s), log = s.is(BlockTags.LOGS);

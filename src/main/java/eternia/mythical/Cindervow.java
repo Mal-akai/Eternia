@@ -80,7 +80,7 @@ public final class Cindervow extends MythicalBeast {
         if (at.subtract(before).horizontalDistance() < 2.0) return;
         last.put(foe.getUUID(), at);
         Vec3 root = ground(w, before);
-        if (Math.abs(root.y - before.y) > 2.5 || !w.isLoaded(net.minecraft.core.BlockPos.containing(root))) return;
+        if (Math.abs(root.y - before.y) > 2.5 || !eternia.world.Loaded.at(w, net.minecraft.core.BlockPos.containing(root))) return;
         if (traces.size() >= LIMIT) traces.removeFirst();
         traces.addLast(root);
         setEnergy(energy() + 8);

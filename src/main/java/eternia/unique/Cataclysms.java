@@ -236,7 +236,7 @@ final class Cataclysms {
     }
     private static boolean tornado(ServerPlayer p) {
         var q = BlockPos.containing(p.position().add(flat(p).scale(12)));
-        if (!p.level().isLoaded(q)) return false;
+        if (!eternia.world.Loaded.at(p.level(), q)) return false;
         q = p.level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, q);
         eternia.world.Twister.start(p, Vec3.atBottomCenterOf(q), false); return true;
     }
@@ -336,7 +336,7 @@ final class Cataclysms {
             fx(p, e.position(), SpellFx.BIND, LEAF, 1.8, 50, 0);
             if (Uniques.boss(e)) slow(e, Uniques.ticks(4, power), 1); else Laws.hold(e, Uniques.ticks(3, power));
         }
-        var mine = Laws.company(p, 12);
+        var mine = Laws.company(p, 12).stream().filter(e -> !all.contains(e)).toList();   // nobody who just paid for it
         for (var e : mine) e.heal((float) Math.min(p.getMaxHealth() * .3, taken * .5 / mine.size()));
         return true;
     }

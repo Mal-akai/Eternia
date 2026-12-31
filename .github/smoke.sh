@@ -100,6 +100,7 @@ echo "--- client (exit $code)"; show smoke-client.log
 check_crash smoke-client.log
 grep -q "\-atlas" smoke-client.log || fail "client never loaded textures (graphics did not start)" smoke-client.log
 grep -q "Eternia UI step done" smoke-client.log || fail "the client never finished its tour (exit $code; 124 = out of time)" smoke-client.log
+grep -q "Unable to bake .*'eternia" smoke-client.log && fail "a model of ours is broken and shows as a purple block: $(grep -o "Unable to bake .*'eternia.*" smoke-client.log | head -1)" smoke-client.log
 # Tests that run when the player joins: in both halves.
 grep -q "Eternia smoke: enchantment visuals OK" smoke-client.log || fail "enchantment visuals: $(grep -o "enchantment visuals FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: enchanting table OK" smoke-client.log || fail "enchanting table: $(grep -o "enchanting table FAILED.*" smoke-client.log | head -1)" smoke-client.log

@@ -49,10 +49,7 @@ final class Talk {
         if (p.isSpectator() || !v.isAlive()) return;
         var who = Persona.of(v);
         if (OPEN.get(p.getUUID()) instanceof Page old && old.with != v) close(p);
-        if (v instanceof Citizen c) {
-            if (c.talker != null && c.talker != p) { p.sendOverlayMessage(Emphasis.CHAT.of("**" + who.first() + "** is talking to someone.")); return; }
-            c.talkTo(p);
-        }
+        if (v instanceof Citizen c) c.talkTo(p);
         OPEN.put(p.getUUID(), new Page(v, List.of(), 0, 0, ""));
         String carried = delivered(p, who);
         if (carried == null) carried = Civic.delivered(p, who);
@@ -126,6 +123,7 @@ final class Talk {
         var v = page.with;
         if (id.isEmpty()) { close(p); return; }
         if (!page.can.contains(id) || !p.isAlive() || v.isRemoved() || v.level() != p.level() || v.distanceToSqr(p) > 64) return;
+        if (v instanceof Citizen c) c.talkTo(p);
         var who = Persona.of(v);
         var r = p.getRandom();
         if (id.startsWith("way:")) { way(p, v, id.substring(4)); return; }
@@ -146,7 +144,10 @@ final class Talk {
             case "favour_yes" -> accept(p, v, who, false);
             case "favour_swap" -> accept(p, v, who, true);
             case "favour_no" -> { Bonds.favour(p, null); show(p, v, "That's all right. Another time."); }
-            case "shop" -> { shut(p, v); ((Citizen) v).trade(p); }
+            case "shop" -> {
+                if (((Citizen) v).serving(p) instanceof net.minecraft.world.entity.player.Player other) { show(p, v, "One moment, {you}. **" + other.getGameProfile().name() + "** is at my counter. {-Ask again when they are done.}"); return; }
+                shut(p, v); ((Citizen) v).trade(p);
+            }
             case "bank" -> { shut(p, v); ((Citizen) v).goodbye(p); com.eternia.glory.shop.GloryShop.open(p); }
             case "meal", "night", "heal", "mend", "lesson" -> show(p, v, service(p, (Citizen) v, who, id));
             case "audience" -> show(p, v, audience(p, who));
@@ -247,9 +248,10 @@ final class Talk {
         t.putString("id", f.id()); t.putString("from", who.key()); t.putString("name", who.first());
         Bonds.favour(p, t);
         p.sendSystemMessage(Emphasis.CHAT.of("**Favour for " + who.name() + ":** " + (f.carries() ? "talk to **" + whom(f.to()) + "**. " + where(who, f.to()) : "bring **" + f.what() + "**, then talk to them again.")));
-        show(p, v, "Thank you, {you}! " + (f.carries() ? "**" + whom(f.to()) + "**, remember." : "**" + f.what() + "**. I'll be here, or at home at night."));
+        show(p, v, "Thank you, {you}! " + (f.carries() ? "**" + big(whom(f.to())) + "**, remember." : "**" + f.what() + "**. I'll be here, or at home at night."));
     }
     /** Who a favour leads to: a trade, or one person by their id. */
+    private static String big(String s) { return Character.toUpperCase(s.charAt(0)) + s.substring(1); }
     static String title(String to) { var c = Cast.PEOPLE.get(to); return c != null ? c.name() : Lines.text(Lines.role(to), "title"); }
     static String whom(String to) { var c = Cast.PEOPLE.get(to); return c != null ? c.name() + ", " + c.title() : "the " + title(to); }
     /** How to find them: a guard shows the way, and the wagon goes there first if they live in the other city. */

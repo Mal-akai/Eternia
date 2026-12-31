@@ -10,6 +10,7 @@ Everything they say, sell and ask for: `src/main/resources/eternia/registry/folk
 - **186 citizens in Veyr**, in human bodies: a family in every home, a Great House in every manor, King Ilyan and his court in the palace, someone behind every counter and stall, guards on every post and four on patrol.
 - Everyone has a **name, a temper** (8 of them), a job, a home, a family and a look of their own: 8 skins, 7 kinds of hair, 10 hair colours, 3 beards, 20 outfits in 12 colours. Some are **elves or halflings**.
 - The same place in the same world always gives the same person. Someone who goes missing is replaced by the same person.
+- **Several players can talk to the same person at once.** Each has their own page and friendship. A shop serves one customer at a time; a second one is asked to wait.
 - Every **villager** in the world has a name and a temper too. **Sneak and right-click** to talk; right-click still trades.
 
 ## The named people

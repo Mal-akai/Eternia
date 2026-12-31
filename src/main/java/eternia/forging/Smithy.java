@@ -149,7 +149,7 @@ public final class Smithy {
         if(!p.isAlive()||p.isSpectator()||!j.contains("smithTicket")||a.ticket!=j.getIntOr("smithTicket",0)
             ||!p.level().dimension().identifier().toString().equals(j.getStringOr("smithWorld","")))return;
         var pos=BlockPos.of(j.getLongOr("smithPos",0L));
-        if(p.distanceToSqr(Vec3.atCenterOf(pos))>36||!p.level().isLoaded(pos))return;
+        if(p.distanceToSqr(Vec3.atCenterOf(pos))>36||!eternia.world.Loaded.at(p.level(), pos))return;
         var block=p.level().getBlockState(pos).getBlock();
         boolean split=block!=Blocks.SMITHING_TABLE;
         String code=j.getStringOr("smithPlan","");

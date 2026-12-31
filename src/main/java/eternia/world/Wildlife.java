@@ -101,7 +101,7 @@ public final class Wildlife {
             var to=DefaultRandomPos.getPos(a,16,4);
             if(to==null)continue;
             BlockPos dest=BlockPos.containing(to);
-            if(l.isLoaded(dest)&&Seasons.natural(l,dest)&&comfort(l,dest)>here+.12f)a.getNavigation().moveTo(to.x,to.y,to.z,1.05);
+            if(Loaded.at(l, dest)&&Seasons.natural(l,dest)&&comfort(l,dest)>here+.12f)a.getNavigation().moveTo(to.x,to.y,to.z,1.05);
         }
     }
     static float comfort(ServerLevel l,BlockPos at){
@@ -116,7 +116,7 @@ public final class Wildlife {
         int count=0;
         for(int i=0;i<32&&count<(predators?3:6);i++){
             var q=p.blockPosition().offset(RNG.nextInt(33)-16,0,RNG.nextInt(33)-16);
-            if(!l.isLoaded(q))continue;
+            if(!Loaded.at(l, q))continue;
             q=l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,q);
             if(!l.getBlockState(q).isAir()||!l.getBlockState(q.below()).is(Blocks.GRASS_BLOCK)||!Seasons.natural(l,q))continue;
             var type=predators?EntityTypes.WOLF:count%2==0?EntityTypes.COW:EntityTypes.SHEEP;

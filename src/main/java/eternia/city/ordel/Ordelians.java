@@ -130,7 +130,7 @@ public final class Ordelians implements Citizen.Town {
                 if (l.getGameTime() - r.missing.computeIfAbsent(s.id, k -> l.getGameTime()) < PATIENCE) continue;
             }
             var at = Ordel.stand(l, s.home);
-            if (l.hasChunkAt(at) && l.areEntitiesLoaded(ChunkPos.containing(at).pack())) move(l, r, s, at);
+            if (eternia.world.Loaded.at(l, at) && l.areEntitiesLoaded(ChunkPos.containing(at).pack())) move(l, r, s, at);
         }
     }
     static Citizen move(ServerLevel l, Roster r, Slot s, BlockPos at) {

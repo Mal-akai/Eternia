@@ -56,7 +56,7 @@ final class Ring {
             }
             return 0;
         }
-        private static boolean pipe(ServerLevel l, BlockPos q) { return l.isLoaded(q) && l.getBlockState(q).is(Science.PIPE.get()); }
+        private static boolean pipe(ServerLevel l, BlockPos q) { return eternia.world.Loaded.at(l, q) && l.getBlockState(q).is(Science.PIPE.get()); }
         /** Billions of electron volts: 0.3 times the field in tesla times the radius in metres. */
         static double energy(int blocks) { return .3 * TESLA * blocks / (2 * Math.PI); }
         /** Motes out of one pinch: more energy, more pieces. */

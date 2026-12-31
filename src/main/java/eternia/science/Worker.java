@@ -129,7 +129,7 @@ public final class Worker extends AbstractGolem {
             if (pack != null) { status = "Charging at a **Mana Battery**"; near(pack, 2); return; }
             charging = false;   // none about, so it works on until it stops
         }
-        for (var q : orders.marks) if (!l.isLoaded(q)) { status = "Waiting: that place is too far away"; return; }
+        for (var q : orders.marks) if (!eternia.world.Loaded.at(l, q)) { status = "Waiting: that place is too far away"; return; }
         switch (orders.job) { case FARM -> farm(l); case GUARD -> guard(l); case CARRY -> carry(l); case BUILD -> build(l); }
         if (energy < Packs.FULL * LOW) status += " • {-low power}";
     }
@@ -150,7 +150,7 @@ public final class Worker extends AbstractGolem {
         BlockPos best = null;
         var from = blockPosition();
         for (var q : BlockPos.betweenClosed(from.offset(-SIDE, -4, -SIDE), from.offset(SIDE, 4, SIDE)))
-            if (l.isLoaded(q) && l.getBlockState(q).is(Science.BATTERY.get()) && Works.of(l).pack(q) > Packs.FULL * .05 && (best == null || q.distSqr(from) < best.distSqr(from))) best = q.immutable();
+            if (eternia.world.Loaded.at(l, q) && l.getBlockState(q).is(Science.BATTERY.get()) && Works.of(l).pack(q) > Packs.FULL * .05 && (best == null || q.distSqr(from) < best.distSqr(from))) best = q.immutable();
         return best;
     }
     /** Walks there. True once it is within reach. */

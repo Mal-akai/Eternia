@@ -225,7 +225,7 @@ public final class Disguise {
         LIDS.removeIf(l -> {
             if (!l.at().dimension().equals(w.dimension()) || now < l.when()) return false;
             var p = l.at().pos();
-            if (w.isLoaded(p) && w.getBlockState(p).is(Blocks.CHEST)) w.blockEvent(p, Blocks.CHEST, 1, 0);
+            if (eternia.world.Loaded.at(w, p) && w.getBlockState(p).is(Blocks.CHEST)) w.blockEvent(p, Blocks.CHEST, 1, 0);
             return true;
         });
         if (!awake(w)) return;
@@ -283,7 +283,7 @@ public final class Disguise {
         int beat = (int) (now % 160) / 5;
         if (beat >= Tune.NOTES.length || Tune.NOTES[beat] < 0) return;
         for (BlockPos p : SINGERS.getOrDefault(w.dimension(), List.of())) {
-            if (!w.isLoaded(p) || at(w, p) != Kind.EARWORM) continue;
+            if (!eternia.world.Loaded.at(w, p) || at(w, p) != Kind.EARWORM) continue;
             w.playSound(null, p, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.RECORDS, 1.6f, Tune.pitch(beat));
             w.sendParticles(ParticleTypes.NOTE, p.getX() + .5, p.getY() + 1.2, p.getZ() + .5, 0, beat / 8.0, 0, 0, 1);
         }
@@ -308,7 +308,7 @@ public final class Disguise {
         for (int i = 0; i < 12; i++) {
             BlockPos to = pos.offset(w.getRandom().nextInt(7) - 3, w.getRandom().nextInt(3) - 1, w.getRandom().nextInt(7) - 3);
             double d = Math.sqrt(prey.distanceToSqr(Vec3.atCenterOf(to)));
-            if (d > far - 1 || d < 6 || !w.isLoaded(to) || !fits(w, to) || players.stream().anyMatch(p -> sees(p, to))) continue;
+            if (d > far - 1 || d < 6 || !eternia.world.Loaded.at(w, to) || !fits(w, to) || players.stream().anyMatch(p -> sees(p, to))) continue;
             plant(w, to, k, Direction.getApproximateNearest(prey.getX() - to.getX(), 0, prey.getZ() - to.getZ()), take(w, pos, null));
             return to;
         }
@@ -319,7 +319,7 @@ public final class Disguise {
     static BlockPos hidingPlace(ServerLevel w, BlockPos from, RandomSource random) {
         BlockPos best = null; double score = -1;
         for (BlockPos p : BlockPos.betweenClosed(from.offset(-10, -3, -10), from.offset(10, 3, 10))) {
-            if (!w.isLoaded(p) || !fits(w, p)) continue;
+            if (!eternia.world.Loaded.at(w, p) || !fits(w, p)) continue;
             int boxes = 0, walls = 0;
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 var side = p.relative(d);
@@ -340,7 +340,7 @@ public final class Disguise {
         for (int i = 0; i < 30; i++) {
             double a = random.nextDouble() * Math.PI * 2; int far = 20 + random.nextInt(21);
             BlockPos p = near.blockPosition().offset((int) (Math.cos(a) * far), 10, (int) (Math.sin(a) * far));
-            if (!w.isLoaded(p)) continue;
+            if (!eternia.world.Loaded.at(w, p)) continue;
             for (int y = 0; y < 26 && !fits(w, p); y++) p = p.below();
             BlockPos at = p;
             if (!fits(w, at) || players.stream().anyMatch(q -> sees(q, at))) continue;

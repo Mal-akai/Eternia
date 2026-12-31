@@ -256,7 +256,7 @@ final class WingAbilities {
                 i++;budget[0]--;
                 if(!EarthDive.bowl(x,z,y,r))continue;
                 var pos=center.offset(x,-y,z);
-                if(w.isOutsideBuildHeight(pos)||!w.hasChunkAt(pos)||!w.getWorldBorder().isWithinBounds(pos)||!w.mayInteract(p,pos))continue;
+                if(w.isOutsideBuildHeight(pos)||!eternia.world.Loaded.column(w, pos)||!w.getWorldBorder().isWithinBounds(pos)||!w.mayInteract(p,pos))continue;
                 var state=w.getBlockState(pos);
                 if(state.hasBlockEntity()||!state.getFluidState().isEmpty()||state.getDestroySpeed(w,pos)<0
                     ||state.getDestroySpeed(w,pos)>5||!state.is(CRUMBLE)||!state.canEntityDestroy(w,pos,p))continue;
@@ -296,7 +296,7 @@ final class WingAbilities {
             s.origin=p.position();notice(p,a,"");
         }
         Vec3 o=s.origin;
-        if(o==null||p.position().distanceToSqr(o)>64*64||!p.level().hasChunkAt(net.minecraft.core.BlockPos.containing(o)))return;
+        if(o==null||p.position().distanceToSqr(o)>64*64||!eternia.world.Loaded.column(p.level(), net.minecraft.core.BlockPos.containing(o)))return;
         Impact.ascend(p.level(),o,a,finish);
         if(a==Ascension.GRACE){
             var allies=p.level().getEntitiesOfClass(LivingEntity.class,new AABB(o,o).inflate(a.radius),
