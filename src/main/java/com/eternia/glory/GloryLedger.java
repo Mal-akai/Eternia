@@ -44,6 +44,14 @@ public final class GloryLedger extends SavedData {
       return (GloryLedger)server.getDataStorage().computeIfAbsent(TYPE);
    }
 
+   /**
+    * The game saves a player's carried coins the moment they leave, but the bank only every few minutes. A crash in between
+    * would give back what was already taken out, or lose what was just put in, so the bank is written now too.
+    */
+   public static void onLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+      if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) p.level().getServer().getDataStorage().scheduleSave();
+   }
+
    public static GloryLedger load(CompoundTag tag, Provider registries) {
       GloryLedger ledger = new GloryLedger();
       ledger.flipHeads = Math.max(0L, tag.getLongOr("flip_heads",0L));

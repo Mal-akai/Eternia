@@ -135,6 +135,7 @@ public final class DungeonRuntime {
             DungeonRoomLibrary.ensureLoaded(player.level().getServer());
             DungeonContent.ensureLoaded(player.level().getServer());
          } catch (IOException var12) {
+            org.slf4j.LoggerFactory.getLogger("EterniaDungeons").error("Dungeon themes or rooms could not be read", var12);
             return "Dungeon content validation failed. Ask an admin to run /edungeon rooms reload and check the log.";
          }
 
@@ -215,6 +216,7 @@ public final class DungeonRuntime {
          DungeonRoomLibrary.ensureLoaded(server);
          DungeonContent.ensureLoaded(server);
       } catch (IOException var9) {
+         org.slf4j.LoggerFactory.getLogger("EterniaDungeons").error("Dungeon themes or rooms could not be read", var9);
          return "Dungeon content validation failed; see server log before starting new runs.";
       }
 

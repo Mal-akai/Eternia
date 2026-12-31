@@ -35,7 +35,7 @@ final class Den {
 
     /** The shop's action "den". The slot is the racer or, in a heist, 1 to leave; the target is the game; the item is the coin. */
     static String act(ServerPlayer p, ShopAct a) {
-        String problem = play(p, a.target(), a.item().equals("divine"), a.amount(), a.slot(), p.getRandom()::nextDouble);
+        String problem = play(p, a.target(), a.item().equals("divine"), a.amount(), a.slot(), com.eternia.glory.GloryMath.LUCK::nextDouble);
         if (!problem.isEmpty()) PacketDistributor.sendToPlayer(p, ShopPlay.REFUSED);
         return problem;
     }
@@ -46,6 +46,8 @@ final class Den {
         var rules = settings.gamble();
         var heist = settings.heist(p.getUUID());
         if (game.equals("heist") && heist.on()) return grab(p, settings, heist, pick == 1, roll);
+        // A second press on Leave, after the first one was paid, must not become a new bet.
+        if (game.equals("heist") && pick == 1) return "You already left with the loot.";
         if (!rules.open()) return "The Den is closed right now.";
         if (!List.of("derby", "heist", "reels").contains(game) || game.equals("derby") && (pick < 0 || pick >= Gamble.HOUSE)) return "Pick a racer first.";
         if (stake < 1 || stake > rules.max(divine)) return "Bets go from 1 to " + rules.max(divine) + ".";
@@ -143,6 +145,7 @@ final class Den {
             play(p, "heist", true, 0, 1, () -> .999);
             if (god.getAsLong() != 40 || settings.heist(id).on()) bad.add("heist leave " + god.getAsLong());
             settings.gamble(Gamble.DEFAULT);
+            if (play(p, "heist", true, 10, 1, () -> 0).isEmpty() || god.getAsLong() != 40) bad.add("leaving twice made a new bet");
             play(p, "heist", true, 10, 0, () -> .999);
             if (god.getAsLong() != 30 || settings.heist(id).on()) bad.add("heist caught");
             for (int i = 0; i < Gamble.POT.length; i++) play(p, "heist", true, 1, 0, () -> 0);

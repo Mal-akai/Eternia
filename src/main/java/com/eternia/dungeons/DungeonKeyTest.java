@@ -20,6 +20,13 @@ public final class DungeonKeyTest {
             java.nio.file.Files.writeString(edited, "{}");
             DungeonContent.seedDefaultExamples(dir);
             boolean ok = java.nio.file.Files.readString(old).equals(DungeonContent.defaultFile(0)) && java.nio.file.Files.readString(edited).equals("{}");
+            // A world from before 30 Dec 2026 names monsters that are gone: its own files are updated, an edited one still opens.
+            java.nio.file.Files.writeString(old, DungeonContent.defaultFile(0, "eternia:ghoul", "eternia:gelatinous_cube", "Ghouls • Gelatinous Cubes"));
+            DungeonContent.seedDefaultExamples(dir);
+            ok &= java.nio.file.Files.readString(old).equals(DungeonContent.defaultFile(0));
+            java.nio.file.Files.writeString(edited, DungeonContent.defaultFile(2, "eternia:ettercap", "minecraft:spider", "Mine"));
+            var theme = DungeonContent.parse(edited);
+            ok &= theme.boss() == DungeonTheme.values()[2].boss() && theme.minion() == net.minecraft.world.entity.EntityTypes.SPIDER;
             for (var f : new java.nio.file.Path[]{old, edited, dir}) java.nio.file.Files.delete(f);
             for (var t : DungeonTheme.values()) for (var type : java.util.List.of(t.boss(), t.minion())) {
                 var m = type.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
