@@ -109,27 +109,27 @@ public final class HuntTest {
         var d = Bounties.board(p);
         for (int i = 0; i < Bounties.SLOTS.length; i++) if (!Bounties.ALL.get(d.getStringOr("goal" + i, "")).slot().equals(Bounties.SLOTS[i])) bad.add("slot " + i + " drew the wrong goal");
         // A hunt: kills before accepting don't count, kills after do, and it pays exactly once.
-        Bounties.put(d, 0, Bounties.ALL.get("worg_trouble"), Bounties.OFFERED, 0);
-        kill(w, p, "worg", EntitySpawnReason.NATURAL);
+        Bounties.put(d, 0, Bounties.ALL.get("rakefox_trouble"), Bounties.OFFERED, 0);
+        kill(w, p, "rakefox", EntitySpawnReason.NATURAL);
         check(bad, "a hunt cannot be claimed before it is accepted", !Bounties.act(p, 0, BountyAction.CLAIM));
         check(bad, "accept", Bounties.act(p, 0, BountyAction.ACCEPT));
-        kill(w, p, "worg", EntitySpawnReason.NATURAL);
-        kill(w, p, "worg", EntitySpawnReason.SPAWNER);
-        kill(w, p, "owlbear", EntitySpawnReason.NATURAL);
+        kill(w, p, "rakefox", EntitySpawnReason.NATURAL);
+        kill(w, p, "rakefox", EntitySpawnReason.SPAWNER);
+        kill(w, p, "barkmaul", EntitySpawnReason.NATURAL);
         check(bad, "only the right kill counts (have " + d.getIntOr("have0", -1) + ")", d.getIntOr("have0", -1) == 1);
         check(bad, "an unfinished hunt is not paid", !Bounties.act(p, 0, BountyAction.CLAIM));
         // An accepted goal survives the next day; the others change.
         String before = d.getStringOr("goal1", "");
         d.putLong("day", Bounties.today(p) - 1);
         Bounties.board(p);
-        check(bad, "an accepted goal outlives the day", d.getStringOr("goal0", "").equals("worg_trouble") && d.getIntOr("have0", 0) == 1);
+        check(bad, "an accepted goal outlives the day", d.getStringOr("goal0", "").equals("rakefox_trouble") && d.getIntOr("have0", 0) == 1);
         check(bad, "an unaccepted goal changes each day", !d.getStringOr("goal1", "").equals(before));
-        kill(w, p, "worg", EntitySpawnReason.NATURAL);
+        kill(w, p, "rakefox", EntitySpawnReason.NATURAL);
         check(bad, "a finished hunt pays", Bounties.act(p, 0, BountyAction.CLAIM) && count(p, Rewards.satchel(Rewards.Tier.COMMON).getItem()) == 1);
         check(bad, "common bounty coins paid", eternia.economy.Money.balance(p)==20);
         check(bad, "a hunt pays once", !Bounties.act(p, 0, BountyAction.CLAIM) && !Bounties.act(p, 0, BountyAction.ACCEPT));
         // A delivery takes exactly what it asked for, across stacks.
-        Item hide = Parts.ITEMS.get("owlbear_hide").get();
+        Item hide = Parts.ITEMS.get("barkmaul_hide").get();
         Bounties.put(d, 2, Bounties.ALL.get("hide_order"), Bounties.OFFERED, 0);
         Bounties.act(p, 2, BountyAction.ACCEPT);
         p.getInventory().setItem(5, new ItemStack(hide, 2));
@@ -148,7 +148,7 @@ public final class HuntTest {
         try {
             p.getInventory().clearContent();
             var d = Bounties.board(p);
-            Bounties.put(d, 0, Bounties.ALL.get("worg_trouble"), Bounties.ACTIVE, 2);
+            Bounties.put(d, 0, Bounties.ALL.get("rakefox_trouble"), Bounties.ACTIVE, 2);
             check(bad, "nobody without a raven can send one", !Ravens.send(p, d, 0));
             Ravens.tick(p);
             check(bad, "a raven came unasked", Ravens.bird(p) == null);
@@ -178,7 +178,7 @@ public final class HuntTest {
             fly(p, bad, "with the reward");
             check(bad, "the raven pays once", count(p, Rewards.satchel(Rewards.Tier.UNCOMMON).getItem()) == 1 && d.getIntOr("state1", -1) == Bounties.PAID && Ravens.home(d));
             // A delivery only goes when it is sent, and takes its items along.
-            Item hide = Parts.ITEMS.get("owlbear_hide").get();
+            Item hide = Parts.ITEMS.get("barkmaul_hide").get();
             p.getInventory().add(new ItemStack(hide, 4));
             Ravens.bird(p).age = 100;
             Ravens.tick(p);
@@ -199,7 +199,7 @@ public final class HuntTest {
                 Bounties.pay(p, d, Bounties.STORY);
             }
             check(bad, "the tales stop at letter " + d.getIntOr("tale", 0), d.getIntOr("tale", 0) == Bounties.TALES.size());
-            check(bad, "a high rank pays more", Bounties.coins(d, Bounties.ALL.get("worg_trouble")) == 20 * (10 + Bounties.rank(d)) / 10 && Bounties.rank(d) > 3);
+            check(bad, "a high rank pays more", Bounties.coins(d, Bounties.ALL.get("rakefox_trouble")) == 20 * (10 + Bounties.rank(d)) / 10 && Bounties.rank(d) > 3);
             // Places and deeds.
             Bounties.put(d, 0, Bounties.ALL.get("deep_breath"), Bounties.ACTIVE, 0);
             Bounties.did(p, "explore", Bounties.ALL.get("deep_breath")::equals);

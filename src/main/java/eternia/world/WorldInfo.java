@@ -60,7 +60,7 @@ public final class WorldInfo {
         return "";
     }
 
-    /** Exhaustion level, 0 to 6. */
+    /** Exhaustion level, 0 to 5. */
     public static int exhaustion() { return SeasonClock.clientBody & 15; }
 
     public static String ground() {

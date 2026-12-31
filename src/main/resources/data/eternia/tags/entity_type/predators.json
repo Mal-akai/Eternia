@@ -53,67 +53,67 @@
       "required": false
     },
     {
-      "id": "eternia:cockatrice",
+      "id": "eternia:sunspine",
       "required": false
     },
     {
-      "id": "eternia:worg",
+      "id": "eternia:rakefox",
       "required": false
     },
     {
-      "id": "eternia:ankheg",
+      "id": "eternia:ploughback",
       "required": false
     },
     {
-      "id": "eternia:ettercap",
+      "id": "eternia:loomback",
       "required": false
     },
     {
-      "id": "eternia:death_dog",
+      "id": "eternia:dust_jackal",
       "required": false
     },
     {
-      "id": "eternia:griffon",
+      "id": "eternia:scree_hunter",
       "required": false
     },
     {
-      "id": "eternia:owlbear",
+      "id": "eternia:barkmaul",
       "required": false
     },
     {
-      "id": "eternia:basilisk",
+      "id": "eternia:sourglass",
       "required": false
     },
     {
-      "id": "eternia:manticore",
+      "id": "eternia:quillwing",
       "required": false
     },
     {
-      "id": "eternia:winter_wolf",
+      "id": "eternia:glacier_ram",
       "required": false
     },
     {
-      "id": "eternia:bulette",
+      "id": "eternia:slateback",
       "required": false
     },
     {
-      "id": "eternia:phase_spider",
+      "id": "eternia:gloam_spinner",
       "required": false
     },
     {
-      "id": "eternia:otyugh",
+      "id": "eternia:mud_bell",
       "required": false
     },
     {
-      "id": "eternia:troll",
+      "id": "eternia:sap_warden",
       "required": false
     },
     {
-      "id": "eternia:chimera",
+      "id": "eternia:pyre_antler",
       "required": false
     },
     {
-      "id": "eternia:behir",
+      "id": "eternia:storm_lattice",
       "required": false
     },
     {
@@ -121,7 +121,7 @@
       "required": false
     },
     {
-      "id": "eternia:roc",
+      "id": "eternia:sky_mantle",
       "required": false
     }
   ]

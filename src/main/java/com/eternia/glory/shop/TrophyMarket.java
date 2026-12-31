@@ -14,10 +14,10 @@ final class TrophyMarket {
         Item item() { return BuiltInRegistries.ITEM.getValue(Identifier.parse(id)); }
     }
     static final List<Offer> OFFERS = List.of(
-        new Offer("eternia:worg_pelt","Worg pelts",4,2),
-        new Offer("eternia:ooze_jelly","Ooze jelly",4,2),
+        new Offer("eternia:rakefox_pelt","Rakefox pelts",4,2),
+        new Offer("eternia:cave_glaze","Cave glaze",4,2),
         new Offer("eternia:heartwood","Heartwood",4,2),
-        new Offer("eternia:phase_silk","Phase silk",2,3),
+        new Offer("eternia:gloam_thread","Gloam thread",2,3),
         new Offer("eternia:living_stone","Living stone",2,3),
         new Offer("eternia:fire_mote","Fire motes",2,3)
     );

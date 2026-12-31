@@ -7,10 +7,10 @@ Realms|eternia:sanctum|Soul Sanctum|A pocket world made by one soul. The **Soul 
 Realms|eternia_dungeons:dungeon|The Dungeon|Opened by a **dungeon key**. Every key makes its own dungeon. {-It collapses when the time runs out.}
 Realms|eternia_dungeons:labyrinth|The Labyrinth|Opened only by a **Legendary key**. Ten floors, and the strongest guardian of any dungeon.
 Places||Monster Den|**Look for:** a hollow mound with a tunnel. **Inside:** monsters that fit the land, and a chest at the back. {+The easiest place to find.}
-Places||Watchtower|**Look for:** a broken stone tower. **Inside:** a ladder up three floors, a Gargoyle spawner and 2 chests.
+Places||Watchtower|**Look for:** a broken stone tower. **Inside:** a ladder up three floors, a Flint Sentinel spawner and 2 chests.
 Places||Crypt|**Look for:** a small stone tomb with stairs going down. **Inside:** burial rooms, spawners and a vault with 2 chests. {-The Crypt Keeper guards the treasure.}
-Places||Bandit Camp|**Look for:** three tents around a campfire. **Inside:** stolen goods. {-Pillagers, a vindicator and their Worg live here.}
-Places||Sealed Vault|**Look for:** a shrine over stairs. **Inside:** 4 chests, a Basilisk and a Manticore. {-You need a sealed dungeon key to open the door.}
+Places||Bandit Camp|**Look for:** three tents around a campfire. **Inside:** stolen goods. {-Pillagers, a vindicator and their Rakefox live here.}
+Places||Sealed Vault|**Look for:** a shrine over stairs. **Inside:** 4 chests, a Sourglass and a Quillwing. {-You need a sealed dungeon key to open the door.}
 Places||Labyrinth|**Look for:** a ruined arch with a ladder going down. **Inside:** a maze with dart traps, spawners and lost chests. {-A Basalt Warden waits at the heart.} {+The rarest place to find.}
 Places||Dragon Den|**Look for:** a round opening in a hillside. **Inside:** three heaps of treasure, and maybe eggs. {-The den itself fights for a grown dragon.}
 Dungeons||1. Get a key|**Craft** a Common key: 1 amethyst shard in the middle, 4 iron ingots around it. Or **find** keys in chests of dens, towers, camps, crypts, labyrinths and vaults.

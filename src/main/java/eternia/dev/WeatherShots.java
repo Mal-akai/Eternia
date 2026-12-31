@@ -100,7 +100,7 @@ final class WeatherShots {
             case 45 * SECOND -> { op("skillweather clear"); op("weather clear"); var server = mc.getSingleplayerServer(); server.execute(() -> { var p = server.getPlayerList().getPlayers().getFirst(); eternia.world.Twister.start(p, p.position().add(0, 0, 14), true); }); }
             case 48 * SECOND -> shot(mc, "show-dust");
             case 48 * SECOND + 1 -> { op("skillweather clear"); op("season set winter"); op("time set 18000"); }
-            case 52 * SECOND -> up(mc, "spell_lightning_bolt");
+            case 52 * SECOND -> up(mc, "spell_arc_needle");
             case 53 * SECOND -> op("tp @s ~ ~ ~ 180 -30");
             case 55 * SECOND -> { shot(mc, "show-aurora"); rate(mc, ""); }
             case 58 * SECOND -> { rate(mc, "northern lights"); op("skillweather clear"); up(mc, "spell_shadow_bind"); }
@@ -165,7 +165,7 @@ final class WeatherShots {
                 valley(mc);
             }
             case 14 * SECOND -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); op("kill @e[type=!player]"); mc.gui.hud.getChat().clearMessages(true); op("tp @s ~ ~ ~ 0 -12"); }
-            case 21 * SECOND -> up(mc, "spell_fire_bolt");
+            case 21 * SECOND -> up(mc, "spell_ember_pin");
             case 23 * SECOND -> op("tp @s ~ ~ ~ 0 -12");
             case 33 * SECOND -> { op("weather clear"); op("skillweather clear"); }
             case 38 * SECOND -> up(mc, "spell_water_jet");

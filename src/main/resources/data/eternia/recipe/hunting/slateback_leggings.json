@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "POP",
+    "C C",
+    "P P"
+  ],
+  "key": {
+    "C": "eternia:ploughback_chitin",
+    "O": "eternia:orichalcum_ingot",
+    "P": "eternia:slateback_plate"
+  },
+  "result": {
+    "id": "eternia:slateback_leggings",
+    "count": 1
+  }
+}

@@ -47,7 +47,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "eternia:phase_silk",
+     "name": "eternia:gloam_thread",
      "modifier": [
       {
        "type": "minecraft:set_count",

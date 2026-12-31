@@ -41,7 +41,7 @@ Settings are in `config/eternia_dragonkind/ecology.json`.
 One block in the Nether counts as eight. One in four Prime or older arrivals brings a mate. Players within 192 blocks hear a roar and learn its direction. A dragon lands at least 48 blocks from any player.
 
 ## Lair actions
-When a Prime or older dragon fights inside its finished den, the den acts every 6 seconds, never the same way twice in a row. The hint above the hotbar says how to dodge, two seconds before the blow. A blow takes at most about a third of your full health before armour, resistances and the dragon's rage. Lair actions never change blocks. Turn them off with `lairActions`. In its lair a dragon also gets one more Legendary Resistance and Legendary Action.
+When a Prime or older dragon fights inside its finished den, the den acts every 6 seconds, never the same way twice in a row. The hint above the hotbar says how to dodge, two seconds before the blow. A blow takes at most about a third of your full health before armour, resistances and the dragon's rage. Lair actions never change blocks. Turn them off with `lairActions`. In its lair a dragon also rebuilds its Tao Ward faster. Apex creatures counterpulse after taking three player hits, with a four-second recovery.
 
 | Element | Action | How to dodge |
 | --- | --- | --- |

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "T",
+    "F"
+  ],
+  "key": {
+    "S": "eternia:quillwing_quill",
+    "T": "minecraft:stick",
+    "F": "minecraft:feather"
+  },
+  "result": {
+    "id": "minecraft:arrow",
+    "count": 8
+  }
+}

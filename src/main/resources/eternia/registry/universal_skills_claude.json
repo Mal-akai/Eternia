@@ -360,8 +360,8 @@
    ]
   },
   {
-   "id": "spell_fire_bolt",
-   "name": "Fire Bolt",
+   "id": "spell_ember_pin",
+   "name": "Ember Pin",
    "desc": "A bolt of fire.",
    "fuel": "mana",
    "cost": 20,
@@ -406,8 +406,8 @@
    "mana": 20
   },
   {
-   "id": "spell_lightning_bolt",
-   "name": "Lightning Bolt",
+   "id": "spell_arc_needle",
+   "name": "Arc Needle",
    "desc": "A bolt of lightning that stuns for a moment.",
    "fuel": "mana",
    "cost": 28,
@@ -614,8 +614,8 @@
    "mana": 40
   },
   {
-   "id": "spell_blink",
-   "name": "Blink",
+   "id": "spell_foldstep",
+   "name": "Foldstep",
    "desc": "Teleport a short distance where you look.",
    "fuel": "mana",
    "cost": 25,
@@ -631,8 +631,8 @@
    "mana": 50
   },
   {
-   "id": "spell_haste",
-   "name": "Haste",
+   "id": "spell_quicken_circuit",
+   "name": "Quicken Circuit",
    "desc": "Quicken your body with mana.",
    "fuel": "mana",
    "cost": 20,
@@ -705,8 +705,8 @@
    "radius": 4
   },
   {
-   "id": "spell_chain_lightning",
-   "name": "Chain Lightning",
+   "id": "spell_static_bloom",
+   "name": "Static Bloom",
    "desc": "Lightning leaps between foes around you.",
    "fuel": "mana",
    "cost": 45,
@@ -871,8 +871,8 @@
    "mana": 20
   },
   {
-   "id": "spell_feather_fall",
-   "name": "Feather Fall",
+   "id": "spell_wind_cradle",
+   "name": "Wind Cradle",
    "desc": "Fall like a feather.",
    "fuel": "mana",
    "cost": 8,

@@ -152,7 +152,7 @@ public final class FateCache extends Block {
 
     /** A real Eternia creature of tier 3 or 4 rises from the cache. */
     static void beast(ServerLevel l, BlockPos at, ServerPlayer p) {
-        String[] pool = {"owlbear", "manticore", "troll", "basilisk", "bulette", "chimera", "winter_wolf", "griffon", "behir"};
+        String[] pool = {"barkmaul", "quillwing", "sap_warden", "sourglass", "slateback", "pyre_antler", "glacier_ram", "scree_hunter", "storm_lattice"};
         String id = pool[l.getRandom().nextInt(pool.length)];
         var h = eternia.creature.Creatures.BEASTS.get(id);
         if (h == null) { mob(l, EntityTypes.RAVAGER, ring(l, at, 1, 4).get(0)); return; }

@@ -190,7 +190,7 @@ public final class SmokeClient {
             case 39 -> log(mc, "29-world-mining");
             case 40 -> barriers(mc);
             case 41 -> log(mc, "30-element-barriers");
-            // The SRD bestiary (23 Dec): five more lineups of nine.
+            // The expanded Eternia bestiary: five more lineups of nine.
             case 42 -> { op(mc, "gamemode creative"); op(mc, "time set day"); op(mc, "tp @s ~ ~ ~ 0 8"); showcase(mc, 3); }
             case 43 -> log(mc, "31-bestiary-1");
             case 44 -> showcase(mc, 4);
@@ -212,7 +212,7 @@ public final class SmokeClient {
             case 59 -> {
                 op(mc, "gamemode creative"); op(mc, "tp @s ~ 200 ~ 180 10"); op(mc, "fill ~-4 199 ~-6 ~4 199 ~4 minecraft:smooth_stone");
                 op(mc, "setblock ~ 200 ~-2 eternia:bounty_board[facing=south]");
-                String[][] worn = {{"hunter", "-2"}, {"bulette", "2"}};
+                String[][] worn = {{"hunter", "-2"}, {"slateback", "2"}};
                 for (String[] g : worn) op(mc, "summon minecraft:armor_stand ~" + g[1] + " 200 ~-3 {ShowArms:1b,equipment:{head:{id:\"eternia:" + g[0] + "_helmet\"},chest:{id:\"eternia:" + g[0] + "_chestplate\"},legs:{id:\"eternia:" + g[0]
                     + "_leggings\"},feet:{id:\"eternia:" + g[0] + "_boots\"},mainhand:{id:\"eternia:" + (g[0].equals("hunter") ? "magisteel" : "orichalcum") + "_sword\"}}}");
                 // Someone wearing Dragonkind wings: the launch test fails if they are not drawn.

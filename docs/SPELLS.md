@@ -33,44 +33,44 @@ All balance numbers are playtest values. Maximum Mana is capacity. Cost and rech
 
 | Spell | Branch | Max Mana | Cost | Seconds | Add to paper | Effect |
 |---|---|---:|---:|---:|---|---|
-| Lesser Colonoscopy | General | 20 | 20 | 10 | spyglass, slime ball | A surprise checkup. 4 damage and your target **hops away yelping**. You see its **hearts and armour**, and may find something it swallowed. Roll a 1 on the d20 and you lose your appetite. |
-| Greater Colonoscopy | General | 100 | 60 | 40 | spyglass, slime block, goat horn | The whole waiting room gets one. 8 damage to everything **within 5 blocks** of where you aim, thrown high and **walking funny for 6 seconds**. Flushes out every good effect they had. |
-| Ray of Frost | General | 12 | 8 | 4 | snowball, quartz | Strike one target within 18 blocks for **4 ice damage** and slow it for 3 seconds. |
-| Longstrider | General | 20 | 16 | 45 | feather, sugar | Lengthen your stride. Gain Speed I for 30 seconds. |
-| Burning Hands | General | 24 | 20 | 10 | blaze powder, charcoal | Fan flames in a **5-block cone** for 6 fire damage. Targets burn for 2 seconds. |
-| Thunderwave | General | 32 | 24 | 14 | copper ingot, note block | Deal **6 sound damage** around you and shove targets away within 4 blocks. |
+| Lesser Colonoscopy | General | 20 | 20 | 10 | spyglass, slime ball | A surprise checkup. 4 damage and your target hops away yelping. You see its hearts and armour, and may find something it swallowed. Roll a 1 on the d20 and you lose your appetite. |
+| Greater Colonoscopy | General | 100 | 60 | 40 | spyglass, slime block, goat horn | The whole waiting room gets one. 8 damage to everything within 5 blocks of where you aim, thrown high and walking funny for 6 seconds. Flushes out every good effect they had. |
+| Rime Splinter | General | 12 | 8 | 4 | snowball, quartz | A shard of frozen Mana strikes within 14 blocks for 3 ice damage and briefly weakens the target. |
+| Wayfarer's Pulse | General | 20 | 16 | 45 | feather, sugar | A pulse through your legs grants Speed II for 12 seconds and Jump Boost I for 8. |
+| Campfire Spark | General | 24 | 20 | 10 | blaze powder, charcoal | Launch a 10-block spark that deals 5 fire damage and sets the target alight for 4 seconds. |
+| Hammer Echo | General | 32 | 24 | 14 | copper ingot, note block | Strike a narrow 9-block line for 5 sound damage and knock the targets aside. |
 | Aion's Tactical Withdrawal | General | 32 | 24 | 24 | ink sac, glow ink sac, sugar | Blind nearby foes within 4 blocks for 2 seconds. Gain Speed III for 5 seconds. You glow for 8 seconds. Everyone gets to watch you leave. |
 | Lesser Public Humiliation | General | 16 | 12 | 12 | glow ink sac, rabbit foot | Pop one target within 14 blocks into the air. It glows for 8 seconds and floats down slowly for 5. Plenty of time for applause. |
-| Darkvision | Fieldcraft | 16 | 12 | 45 | golden carrot, coal | Gain Night Vision for 60 seconds. |
-| Water Breathing | Fieldcraft | 20 | 16 | 45 | pufferfish, kelp | Breathe underwater for 60 seconds. |
+| Glimmer Sight | Fieldcraft | 16 | 12 | 45 | golden carrot, coal | See clearly in the dark for 45 seconds, with a faint glow for the first 5 seconds. |
+| River Gills | Fieldcraft | 20 | 16 | 45 | pufferfish, kelp | Shape water Mana into temporary gills: breathe for 45 seconds and swim with Dolphin's Grace for 8 seconds. |
 
 ### High Magik
 
 | Spell | Branch | Max Mana | Cost | Seconds | Add to paper | Effect |
 |---|---|---:|---:|---:|---|---|
-| Entangle | Elven | 200 | 65 | 18 | vine, moss block, emerald | Roots slow creatures within 5 blocks of your aim for 6 seconds. Players are spared. |
-| Regenerate | Elven | 240 | 95 | 35 | ghast tear, flowering azalea | Restore 8 health to a target within 12 blocks and grant Regeneration II for 10 seconds. |
-| Disintegrate | Human | 260 | 110 | 28 | amethyst shard, blaze rod, diamond | Pierce a narrow 22-block line for **24 light damage**. Leaves terrain intact. |
-| Greater Invisibility | Human | 200 | 80 | 35 | fermented spider eye, phantom membrane, amethyst shard | Become invisible for 15 seconds. Equipment remains visible. |
+| Root Tide | Elven | 200 | 65 | 18 | vine, moss block, emerald | A surge of roots sweeps a 4-block area around your aim, shoving foes and slowing them for 5 seconds. |
+| Sapbound Renewal | Elven | 240 | 95 | 35 | ghast tear, flowering azalea | Restore 10 health to a target within 10 blocks and wrap it in Resistance I for 8 seconds. |
+| Prism Shear | Human | 260 | 110 | 28 | amethyst shard, blaze rod, diamond | Focus three light circuits into a 16-block line for 18 light damage, blinding its targets for 3 seconds. |
+| Veiled Footfall | Human | 200 | 80 | 35 | fermented spider eye, phantom membrane, amethyst shard | Fold shadows around yourself: gain invisibility and Speed I for 8 seconds. Equipment remains visible. |
 
 ### Demonic Magic
 
 | Spell | Branch | Max Mana | Cost | Seconds | Add to paper | Effect |
 |---|---|---:|---:|---:|---|---|
-| Power Word Sit | Hex | 28 | 20 | 16 | oak stairs, clay ball | The floor has requested your presence. Inflict **Slowness VI** and **Weakness II** on one target within 12 blocks for 3 seconds. |
-| Bless | Blessing | 32 | 24 | 20 | honey bottle, gold nugget | Grant someone within 12 blocks Strength I and Luck I for 12 seconds. |
-| Bane | Hex | 32 | 24 | 20 | fermented spider eye, bone | Afflict a target within 12 blocks with Weakness and Unluck for 12 seconds. |
-| Mutual Aid | Contract | 60 | 48 | 45 | writable book, golden apple, string | Offer a player within 8 blocks **Resistance II and Regeneration I for both of you** for 10 seconds. Keep aiming. They have 15 seconds to accept. Only you pay. |
+| Floor Tax | Hex | 28 | 20 | 16 | oak stairs, clay ball | The floor has requested payment. Slowness IV for 4 seconds and glowing for 8 seconds on one target within 12 blocks. |
+| Favour of Cinders | Blessing | 32 | 24 | 20 | honey bottle, gold nugget | Bless a target within 12 blocks with Fire Resistance and Strength I for 10 seconds. |
+| Debt of Ashes | Hex | 32 | 24 | 20 | fermented spider eye, bone | Hex a target within 12 blocks with Mining Fatigue II and Weakness I for 8 seconds. |
+| Mutual Aid | Contract | 60 | 48 | 45 | writable book, golden apple, string | Offer a player within 8 blocks Resistance II and Regeneration I for both of you for 10 seconds. Keep aiming. They have 15 seconds to accept. Only you pay. |
 
 ### Draconic Magic
 
 | Spell | Branch | Max Mana | Cost | Seconds | Add to paper | Effect |
 |---|---|---:|---:|---:|---|---|
-| Recreational Sneezing | Destruction | 40 | 28 | 18 | feather, gunpowder, dried kelp | Blast targets away in a **7-block cone**. The recoil launches you backwards. Mind the cliff. |
-| Cone of Cold | Destruction | 80 | 64 | 18 | blue ice, dragon breath | Blast a 10-block cone for **16 ice damage**. Freeze targets and slow them for 4 seconds. |
+| Recreational Sneezing | Destruction | 40 | 28 | 18 | feather, gunpowder, dried kelp | Blast targets away in a 7-block cone. The recoil launches you backwards. Mind the cliff. |
+| Glacier Stamp | Destruction | 80 | 64 | 18 | blue ice, dragon breath | Release frozen Mana in a 6-block ring for 12 ice damage, freezing foes for 3 seconds and throwing them back. |
 | Mountain Hide | Reinforcement | 60 | 52 | 28 | obsidian, iron block, leather | Harden your scales for 10 seconds. Resistance III at the cost of Slowness IV. |
-| Stoneskin | Reinforcement | 48 | 36 | 22 | stone, diamond | Reinforce your own hide with Resistance I for 16 seconds. |
-| Indoor Voice | Destruction | 60 | 44 | 14 | goat horn, note block | Roar for **8 sound damage** and throw nearby foes away within 6 blocks. You were asked to whisper. |
+| Scaleweave | Reinforcement | 48 | 36 | 22 | stone, diamond | Knit your scales into a transient shield: gain Resistance I and Absorption I for 12 seconds. |
+| Indoor Voice | Destruction | 60 | 44 | 14 | goat horn, note block | Roar for 8 sound damage and throw nearby foes away within 6 blocks. You were asked to whisper. |
 | Overclocked Scales | Reinforcement | 72 | 56 | 24 | magma cream, rabbit foot, blaze powder | Flood your muscles with Mana for Strength II and Speed II for 8 seconds. |
 
 ### Round 2 additions
@@ -97,6 +97,6 @@ All new recipes also require paper. Existing spell IDs and traditions are unchan
 
 Give each spell a unique `spell_` ID, a tradition in `magic`, a branch for specialized spells, Mana costs, target, theme and steps supported by `SpecPowers`. Keep the scroll seal in `ScrollArt` and `tools/first_breath/scrolls.py` aligned with the recipe. Supply an advancement for the recipe. A contract needs explicit server consent handling in `SpellPacts` and `Progress` before registration. Never apply contract benefits as ordinary steps.
 
-Run `python tools/check_spells.py` from the repository root. The launch check in `SpellTest` exercises all four Mana combinations at and below each threshold. In a fresh test world, try a human at 199 and 200 maximum Mana with Entangle. Try revoking each external tag between learning and casting. For Mutual Aid, test a third player accepting, cancellation, expiry, switching slots, aiming away, a successful acceptance and replaying the number. Only the first valid acceptance should produce effects or payment.
+Run `python tools/check_spells.py` from the repository root. The launch check in `SpellTest` exercises all four Mana combinations at and below each threshold. In a fresh test world, try a human at 199 and 200 maximum Mana with Root Tide. Try revoking each external tag between learning and casting. For Mutual Aid, test a third player accepting, cancellation, expiry, switching slots, aiming away, a successful acceptance and replaying the number. Only the first valid acceptance should produce effects or payment.
 
-The D&D spell adaptations use the SRD 5.2.1 credited in the [README](../README.md). Names and concepts have been adapted to Eternia targeting, effects, Mana, cooldowns and balance. The design archive is broader than this playable set.
+The spellbook uses original Eternia Mana formulae and the four traditions. Historical releases carried licensed adaptations; those releases are credited in the README.

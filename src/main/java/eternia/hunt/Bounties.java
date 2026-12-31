@@ -67,11 +67,11 @@ public final class Bounties {
             return deliver() && (item.startsWith("#") ? s.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.parse(item.substring(1))))
                 : BuiltInRegistries.ITEM.getKey(s.getItem()).toString().equals(item));
         }
-        /** What to do, in words: "Slay 2: Harpy, Griffon" or "Deliver 3 Owlbear Hide". */
+        /** What to do, in words: "Slay 2: Cliff_Sail, Scree_Hunter" or "Deliver 3 Barkmaul Hide". */
         String task() {
             if (!words.isEmpty()) return words;
             if (hunt()) return "Slay " + count + ": " + String.join(", ", targets.stream().map(t -> BuiltInRegistries.ENTITY_TYPE.getValue(t).getDescription().getString()).toList());
-            String what = switch (item) { case "#eternia:motes" -> "elemental motes of any kind"; case "#eternia:apex_parts" -> "trophies (chimera, hydra, behir, purple worm or roc)";
+            String what = switch (item) { case "#eternia:motes" -> "elemental motes of any kind"; case "#eternia:apex_parts" -> "trophies (pyre_antler, delta_maw, storm_lattice, purple worm or sky_mantle)";
                 default -> new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(item))).getHoverName().getString(); };
             return "Deliver " + count + " " + what;
         }

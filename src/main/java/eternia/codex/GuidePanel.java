@@ -192,7 +192,7 @@ final class GuidePanel extends Screen {
     }
     private static final Map<String, ItemStack> STACKS = new java.util.HashMap<>();
     static ItemStack stack(String id) {
-        return STACKS.computeIfAbsent(id, i -> i.equals("eternia:skill_book") ? eternia.progress.Skills.book("spell_longstrider")
+        return STACKS.computeIfAbsent(id, i -> i.equals("eternia:skill_book") ? eternia.progress.Skills.book("spell_wayfarers_pulse")
             : new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(i))));
     }
 

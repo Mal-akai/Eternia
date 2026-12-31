@@ -81,7 +81,7 @@ public final class Undeath {
         bus.addListener((LivingBreatheEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && undead(Physiology.race(p))) e.setCanBreathe(true); });
         bus.addListener(Undeath::targeting);
         bus.addListener(Undeath::blow);
-        bus.addListener((LivingDamageEvent.Post e) -> { if (e.getHealthDamage() > 0 && clawing(e.getSource()) instanceof ServerPlayer p) eternia.creature.Ghoul.hold(p, e.getEntity()); });
+        bus.addListener((LivingDamageEvent.Post e) -> { if (e.getHealthDamage() > 0 && clawing(e.getSource()) instanceof ServerPlayer p) eternia.creature.Ghoul.graveChill(p, e.getEntity()); });
     }
 
     public static boolean undead(String race) { return race.equals(GHOUL) || race.equals(SKELETON); }
@@ -149,7 +149,7 @@ public final class Undeath {
         switch (race) {
             case GHOUL -> {
                 tell(p, was.equals(SKELETON) ? "Flesh closes over your bones. You are a **ghoul** again." : "The infection took you. You rise as a **ghoul**.");
-                p.sendSystemMessage(Emphasis.CHAT.of("{+Undead leave you alone}, and your bare claws {+paralyse}.\n{-Only meat and kills feed you.} " + (int) days() + " days without and you rot to bone.\n**Human again:** Weakness and a **golden apple**, or take " + needed(p) + " Tao from your kills and **sleep**.").withStyle(ChatFormatting.GRAY));
+                p.sendSystemMessage(Emphasis.CHAT.of("{+Undead leave you alone}, and your bare claws {+weaken living foes}.\n{-Only meat and kills feed you.} " + (int) days() + " days without and you rot to bone.\n**Human again:** Weakness and a **golden apple**, or take " + needed(p) + " Tao from your kills and **sleep**.").withStyle(ChatFormatting.GRAY));
             }
             case SKELETON -> {
                 tell(p, "The last of your flesh falls away. You are a **skeleton**.");

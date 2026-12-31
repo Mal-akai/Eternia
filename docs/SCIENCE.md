@@ -50,7 +50,7 @@ Everything on the tree follows from this table. A moving magnet pushes current t
 | Gunpowder Arms | 8 gunpowder, 8 iron, 2 parts | 8 min | survive a creeper blast | Rifle, Cannon, Iron and Copper Shot, Cannonballs |
 | Airships | 16 white wool, 8 coal, 4 parts | 8 min | climb above height 250 | Airship |
 | Precision Tools | 12 iron, 6 parts | 8 min | move 50 Mana with a pump | Lathe |
-| Steam Boiler | 16 coal, 8 iron, 8 copper | 8 min | kill a Steam Mephit | Steam Boiler |
+| Steam Boiler | 16 coal, 8 iron, 8 copper | 8 min | kill a Mistkite | Steam Boiler |
 | Iron Wards | 2 iron blocks, 4 copper | 6 min | be hit by a magic attack | 2 Iron Wards |
 | Mana Gauge | 1 compass, 8 iron | 6 min | fill iron with a magnet | Mana Gauge |
 | Arcana Generator | 24 copper, 12 iron, 16 redstone, 6 parts | 12 min | see lightning hit a lightning rod | Arcana Generator, 16 Copper Cable |
@@ -76,7 +76,7 @@ Everything on the tree follows from this table. A moving magnet pushes current t
 | Oversaturation Field | 2 Electromagnets, 6 iron blocks, 4 redstone blocks, 16 parts | 26 min | hold more Tao than your soul has room for | Oversaturation Field |
 | Soul Jar | 16 soul sand, 32 amethyst, 12 gold, 1 Mana Battery | 26 min | die, then get back to the spot where you fell | Soul Jar |
 | Neutrino Bomb | 4 Enriched Uranium, 4 Star Metal, 8 iron blocks, 24 parts | 36 min | set off an Atom Bomb | Neutrino Bomb |
-| Teleport Pads | 8 ender pearls, 32 amethyst, 16 gold, 20 parts | 30 min | kill a Phase Spider | 2 Teleport Pads |
+| Teleport Pads | 8 ender pearls, 32 amethyst, 16 gold, 20 parts | 30 min | kill a Gloam Spinner | 2 Teleport Pads |
 | Nth Forge | 1 Nth Metal Ingot, 4 Star Metal Ingot, 8 iron block, 24 parts | 30 min | hold an Nth Metal ingot | Nth Forge |
 | Garden Core | 1 Aetherium Ingot, 4 Star Metal Ingot, 2 gold block, 24 parts | 30 min | reach 200 maximum Tao | Garden Core |
 | Nullifying Field | 4 Electromagnet, 4 diamond, 4 redstone block, 24 parts | 30 min | stand on land with no Mana left in it | Nullifying Field |

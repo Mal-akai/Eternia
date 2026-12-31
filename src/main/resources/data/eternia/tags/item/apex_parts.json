@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    "eternia:chimera_horn",
-    "eternia:hydra_fang",
-    "eternia:behir_scale",
-    "eternia:purple_worm_tooth",
-    "eternia:roc_plume"
+    "eternia:pyre_antler_horn",
+    "eternia:delta_maw_fang",
+    "eternia:lattice_shard",
+    "eternia:dune_crown_tusk",
+    "eternia:sky_mantle_plume"
   ]
 }

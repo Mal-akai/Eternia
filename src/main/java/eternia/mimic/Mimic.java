@@ -197,11 +197,15 @@ public class Mimic extends PathfinderMob implements Animated {
     /** The moment every mimic lives for: the first bite, on somebody who thought it was furniture. */
     void surprise(ServerLevel w, Player p) {
         bite(w, p);
-        if (kind == Kind.LOCKJAW) { hold(p, 40); swallow(p); }
+        if (kind == Kind.LOCKJAW) { recoil(p); swallow(p); }
     }
 
-    /** The SRD mimic is sticky: whatever touches it has trouble leaving. */
-    private static void hold(LivingEntity t, int ticks) { t.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, ticks, 4)); }
+    /** The shell springs open and pushes a scavenged victim out of its way. */
+    private void recoil(LivingEntity t) {
+        Vec3 dir = t.position().subtract(position()).multiply(1, 0, 1).normalize();
+        t.setDeltaMovement(dir.x * .85, .28, dir.z * .85);
+        t.syncVelocity = true;
+    }
 
     boolean bite(ServerLevel w, LivingEntity t) {
         if (act() != Act.UNFOLD) act(Act.BITE);
@@ -235,14 +239,14 @@ public class Mimic extends PathfinderMob implements Animated {
         if (!hasLineOfSight(t)) return false;
         Vec3 to = t.position().subtract(position()), dir = to.normalize();
         switch (kind) {
-            case LOCKJAW -> {   // the tongue: caught and reeled in
+            case LOCKJAW -> {   // spring-shell pulse: throw the target away
                 if (far < 3 || far > 8) return false;
                 line(w, t, false);
                 if (t.hurtServer(w, damageSources().mobAttack(this), 2)) {
-                    t.setDeltaMovement(-dir.x * Math.min(1.6, far * .28), .28, -dir.z * Math.min(1.6, far * .28));
+                    t.setDeltaMovement(dir.x * .95, .32, dir.z * .95);
                     t.syncVelocity = true;
                 }
-                say(SoundEvents.FROG_TONGUE, 1.4f, .6f);
+                say(SoundEvents.PLAYER_ATTACK_SWEEP, 1.4f, .6f);
             }
             case CRACKPOT -> {  // a spinning leap
                 if (far < 3 || far > 8 || !onGround()) return false;

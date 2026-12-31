@@ -53,7 +53,7 @@ import java.util.function.Predicate;
 /**
  * What the Sacred Relics do. Powers cost a charge from the relic itself (kept on the stack), never mana or stamina.
  * Saving throws follow D&D: a d20 plus a bonus for the creature's might against DC 15. A creature that saves takes half
- * damage and no condition. Ordinary defences (armour, resistances, barriers, Legendary Resistance) still apply.
+ * damage and no condition. Ordinary defences (armour, resistances, barriers, Tao Ward) still apply.
  */
 public final class RelicPowers {
     private RelicPowers() {}

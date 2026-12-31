@@ -146,7 +146,7 @@ public final class Ascension {
             if (killed(p, net.minecraft.world.entity.EntityTypes.WITHER)) done.add(Deed.WITHER);
             if (killed(p, net.minecraft.world.entity.EntityTypes.ENDER_DRAGON)) done.add(Deed.ENDER);
             if (killed(p, eternia.dragonkind.Dragonkind.INFERNO.get())) done.add(Deed.DRAGON);
-            if (killed(p, eternia.mythical.Mythical.AURELITH.get()) || killed(p, eternia.mythical.Mythical.OHMEN.get())) done.add(Deed.MYTH);
+            if (killed(p, eternia.mythical.Mythical.AURELITH.get()) || killed(p, eternia.mythical.Mythical.OHMEN.get()) || killed(p, eternia.mythical.Mythical.CINDERVOW.get())) done.add(Deed.MYTH);
             if (raids > 0) done.add(Deed.RAID);
             save(p, done);
         }
