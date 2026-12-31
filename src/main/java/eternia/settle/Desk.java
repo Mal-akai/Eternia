@@ -51,7 +51,7 @@ final class Desk {
         s.stuff[Stuff.WOOD.ordinal()] = 220; s.stuff[Stuff.STONE.ordinal()] = 120; s.stuff[Stuff.FOOD.ordinal()] = 60; s.stuff[Stuff.METAL.ordinal()] = 10;
         Settlements.of(l).next++; Settlements.of(l).all.add(s);
         for (int i = 0; i < 4; i++) Life.arrive(l, s);
-        s.clock = 1; s.tell(s.ownerName + " planted the banner. **" + s.name + "** began.");
+        s.write(l, "**" + s.ownerName + "** planted the banner. It began with 4 people."); s.clock = 1; s.tell(s.ownerName + " planted the banner. **" + s.name + "** began.");
         Settlements.of(l).setDirty();
         p.getInventory().placeItemBackInInventory(new ItemStack(Settle.WAND.get()), net.minecraft.util.Prediction.SERVER_ONLY);
         eternia.fun.Fun.cheer(p, s.name.toUpperCase(java.util.Locale.ROOT), "**4 settlers** are here. {+They build by themselves!}", 0xffd75e);
@@ -87,11 +87,20 @@ final class Desk {
         return Ground.refuse(l, plan, at, turn);
     }
     private static Settlement.Site site(Settlement s, String id, BlockPos at, int turn) { var x = new Settlement.Site(); x.id = s.nextSite++; x.plan = id; x.at = at.immutable(); x.turn = turn; s.sites.add(x); return x; }
+    /** What a player still has to learn before this can be planned, or null. "tech:id:name" is a technology, "spells:n" is any n spells. */
+    static String lacks(ServerPlayer p, String id) {
+        var k = Rules.KINDS.get(id); if (k == null || k.asks().isEmpty() || p.isCreative()) return null;
+        var a = k.asks().split(":");
+        if (a[0].equals("tech")) return eternia.science.Science.knows(p, a[1]) ? null : "Research **" + a[2] + "** first (Codex, Science).";
+        long knows = eternia.artisans.PlayerPoints.skills(p).stream().filter(x -> x.startsWith("spell_")).count(), needs = Long.parseLong(a[1]);
+        return knows >= needs ? null : "Learn **" + needs + " spells** first. You know **" + knows + "**.";
+    }
     static String place(ServerPlayer p, Settlement s, String id, BlockPos at, int turn) {
         if (s.ruined || !s.friend(p.getUUID())) return "{-This is not your settlement.}";
         var k = Rules.KINDS.get(id);
         if (k == null && !s.designs.containsKey(id)) return "{-There is no such plan.}";
         if (k != null && k.stage() > s.stage) return "You need a **" + Rules.STAGES.get(k.stage()).title() + "** for that.";
+        if (lacks(p, id) instanceof String no) return no;
         if (id.equals("store") && s.sites.stream().anyMatch(x -> x.plan.equals("store"))) return "One **City Store** is enough. Build a **Storehouse** for more room.";
         if (Crew.open(s).size() >= 5) return "{-Five plans are waiting already.} Let your builders catch up.";
         String no = fits(p.level(), s, id, at, turn); if (no != null) return no;
@@ -132,11 +141,23 @@ final class Desk {
         t.put("sites", work);
         var own = new ListTag(); s.designs.forEach((k, d) -> { var o = new CompoundTag(); o.putString("id", k); o.putString("title", d.title()); o.putInt("beds", d.plan().beds().size()); for (var c : d.plan().cost().entrySet()) o.putInt(c.getKey().id(), c.getValue()); own.add(o); }); t.put("own", own);
         var news = new ListTag(); s.news.forEach(n -> news.add(StringTag.valueOf(n))); t.put("news", news);
+        var locked = new CompoundTag(); for (var k : Rules.KINDS.values()) if (lacks(p, k.id()) instanceof String no) locked.putString(k.id(), no); t.put("locked", locked);
+        var now = Perils.now(s); t.putString("now", now != null ? now.kind.title : s.peril == null ? "" : s.peril.title); t.putInt("nowIn", now != null || s.peril == null ? 0 : s.perilIn); t.putString("sky", s.sky); t.putInt("held", s.held);
+        var perils = new ListTag();
+        for (var k : Perils.Kind.values()) {
+            if (k == Perils.Kind.STORM) continue;   // the same buildings answer both
+            boolean both = k == Perils.Kind.QUAKE; var o = new CompoundTag(); o.putString("title", both ? "Earthquakes and storms" : k.title); o.putString("harm", both ? "Walls crack and roofs come down." : k.harm); o.putString("guard", k.guard); o.putInt("ready", Perils.answers(s, k.guard).size());
+            for (var x : s.sites) if (Rules.KINDS.get(x.plan) instanceof Rules.Kind b && b.guard().equals(k.guard)) o.putString("has_" + x.plan, !x.done ? "being built" : !x.works() ? "broken" : !Perils.staffed(s, x) ? "nobody works there" : "ready");
+            perils.add(o);
+        }
+        t.put("perils", perils);
+        var book = new ListTag(); long today = l0(p) / 24000; for (int i = s.book.size() - 1; i >= 0; i--) { String b = s.book.get(i); int cut = b.indexOf('|'); long ago = today - Long.parseLong(b.substring(0, cut)); book.add(StringTag.valueOf((ago <= 0 ? "**Today:** " : ago == 1 ? "**Yesterday:** " : "**" + ago + " days ago:** ") + b.substring(cut + 1))); } t.put("book", book);
         t.putBoolean("trade", s.first("trade") != null); t.putInt("left", sells(s) - today(p.level(), s)); t.putLong("coins", Money.balance(p) + Money.bank(p));
         int carries = 0; for (int i = 9; i < 36; i++) carries += Stuff.value(p.getInventory().getItem(i)) * p.getInventory().getItem(i).getCount(); t.putInt("carries", carries);
         t.putBoolean("mine", p.getUUID().equals(s.owner)); t.putBoolean("friend", s.friend(p.getUUID()));
         return t;
     }
+    private static long l0(ServerPlayer p) { return p.level().getOverworldClockTime(); }
     private static int today(ServerLevel l, Settlement s) { long day = l.getOverworldClockTime() / 24000; if (s.day != day) { s.day = day; s.sold = 0; } return s.sold; }
 
     /** A click on the page. Returns what to say. */
@@ -149,6 +170,7 @@ final class Desk {
                 var kind = Rules.KINDS.get(with); var own = s.designs.get(with);
                 if (kind == null && own == null) return "{-There is no such plan.}";
                 if (kind != null && kind.stage() > s.stage) return "You need a **" + Rules.STAGES.get(kind.stage()).title() + "** for that.";
+                if (lacks(p, with) instanceof String no) return no;
                 var wand = wand(p); if (wand.isEmpty()) { wand = new ItemStack(Settle.WAND.get()); Wand.hold(wand, with, s.title(with), s.land, own == null ? null : own.drawn()); p.getInventory().placeItemBackInInventory(wand, net.minecraft.util.Prediction.SERVER_ONLY); }
                 else Wand.hold(wand, with, s.title(with), s.land, own == null ? null : own.drawn());
                 return "";

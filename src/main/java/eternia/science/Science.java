@@ -315,4 +315,8 @@ public final class Science {
             tell(p, "**" + seen.getName().getString() + "** • **" + number(seen.getHealth()) + " of " + number(seen.getMaxHealth()) + " health** • " + seen.getArmorValue() + " armour");
         }
     }
+    /** An arc from a place to an enemy and on to the ones beside it, each a little weaker: what an Arc Tower does. */
+    public static void arc(ServerLevel l, net.minecraft.world.phys.Vec3 from, net.minecraft.world.entity.LivingEntity first, double damage, int most, java.util.function.Predicate<net.minecraft.world.entity.LivingEntity> next) { Arcs.strike(l, from, first, damage, Arcs.Tip.LIGHTNING, l.damageSources().lightningBolt(), most, next); }
+    /** Whether a player has researched something of the technology tree. */
+    public static boolean knows(ServerPlayer p, String id) { return Research.knows(p, id); }
 }

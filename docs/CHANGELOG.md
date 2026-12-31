@@ -1,3 +1,15 @@
+# Dangers for your city, and what stops them — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Raiders, earthquakes and storms** come for a Village, Town or City. You get **3 minutes of warning**, and they only come while you or a friend are there. A drought or a hard winter now costs your farms too.
+- **Every danger has an answer from science and one from magic:** Arc Tower or Ward Stone, Steadying Engine or Stone Circle, Glasshouse or Hearth Shrine. An engineer or a mage has to work there. Build both for the best protection.
+- **Science needs research, magic needs spells you know.**
+- New **Safety** page at the banner: what threatens you, what protects you, what is missing.
+- **The city's book** remembers the great days, and people talk about them, even in Veyr.
+- Broken blocks are mended by your builders. **Beating raiders pays coins** and makes everyone proud.
+- For testing: raiders, earthquake and storm buttons under World in the playtest menu (key U).
+
 # Pictures for 619 more skills — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.

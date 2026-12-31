@@ -19,7 +19,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 /** The city page: how the settlement is doing, what to build, what lies in the store and what to order from Veyr. */
 public final class SettleScreen extends Screen {
     private static final int INK = 0xff3a2a1c, FADED = 0xff7a6448, SHEET = 0xfff0e4c0, PAPER = 0xffe6d6ac, WOOD = 0xff4e3420, EDGE = 0xff2a1a0e, GOLD = 0xffeac27c, PALE = 0xffc8b48c, GREEN = 0xff3f7a34, RED = 0xffa8362a, LINE = 0xffb08a52, HEAD = 0xff8a4b00;
-    private static final String[][] TABS = {{"home", "City"}, {"build", "Build"}, {"store", "Store"}, {"trade", "Trade"}};
+    private static final String[][] TABS = {{"home", "City"}, {"build", "Build"}, {"store", "Store"}, {"trade", "Trade"}, {"safety", "Safety"}};
     private static final int TOP = 24, SIDE = 118;
     private CompoundTag data; private String tab, said = "";
     private int scroll, max, age; private long saidAt; private boolean sure;
@@ -60,18 +60,18 @@ public final class SettleScreen extends Screen {
         int tx = x + 4;
         for (var t : TABS) {
             if (ruin && !t[0].equals("home")) continue;
-            boolean on = t[0].equals(tab), over = mx >= tx && mx < tx + 62 && my >= y + 3 && my < y + TOP;
-            g.fill(tx, y + 3, tx + 62, y + TOP, on ? SHEET : over ? 0xff8a6540 : 0xff6a4a2e);
-            middle(g, bold(t[1]), tx, y + 9, 62, on ? INK : 0xfff4e6c2);
-            spots.add(new Spot(tx, y + 3, 62, TOP - 3, "tab", t[0], 0, "")); tx += 64;
+            boolean on = t[0].equals(tab), over = mx >= tx && mx < tx + 50 && my >= y + 3 && my < y + TOP;
+            g.fill(tx, y + 3, tx + 50, y + TOP, on ? SHEET : over ? 0xff8a6540 : 0xff6a4a2e);
+            middle(g, bold(t[1]), tx, y + 9, 50, on ? INK : 0xfff4e6c2);
+            spots.add(new Spot(tx, y + 3, 50, TOP - 3, "tab", t[0], 0, "")); tx += 52;
         }
-        String title = str("name"); g.text(font, bold(title), x + w - 8 - font.width(bold(title)), y + 9, GOLD, true);
+        String title = str("name"); int room_ = x + w - 8 - tx - 4; while (title.length() > 3 && font.width(bold(title)) > room_) title = title.substring(0, title.length() - 1); g.text(font, bold(title), x + w - 8 - font.width(bold(title)), y + 9, GOLD, true);
         side(g, x + 4, y + TOP, SIDE, h - TOP - 4, ruin);
         int sx = x + 4 + SIDE, sw = w - SIDE - 8, sy = y + TOP, foot = y + h - 4, bottom = said.isEmpty() || System.currentTimeMillis() - saidAt > 6000 ? foot : foot - 14;
         g.fill(sx, sy, sx + sw, foot, SHEET);
         clipTop = sy; clipBottom = bottom;
         g.enableScissor(sx, sy, sx + sw, bottom);
-        int at = ruin ? ruin(g, sx + 8, sy + 7, sw - 20) : switch (tab) { case "build" -> build(g, sx + 8, sy + 7 - scroll, sw - 20); case "store" -> store(g, sx + 8, sy + 7 - scroll, sw - 20); case "trade" -> trade(g, sx + 8, sy + 7 - scroll, sw - 20); default -> home(g, sx + 8, sy + 7 - scroll, sw - 20); };
+        int at = ruin ? ruin(g, sx + 8, sy + 7, sw - 20) : switch (tab) { case "build" -> build(g, sx + 8, sy + 7 - scroll, sw - 20); case "store" -> store(g, sx + 8, sy + 7 - scroll, sw - 20); case "trade" -> trade(g, sx + 8, sy + 7 - scroll, sw - 20); case "safety" -> safety(g, sx + 8, sy + 7 - scroll, sw - 20); default -> home(g, sx + 8, sy + 7 - scroll, sw - 20); };
         g.disableScissor();
         max = Math.max(0, at + scroll - bottom + 4); scroll = Math.min(scroll, max);
         if (max > 0) { int room = bottom - sy, bar = Math.max(12, room * room / (room + max)), by = sy + (room - bar) * scroll / max; g.fill(sx + sw - 4, by, sx + sw - 1, by + bar, LINE); }
@@ -152,13 +152,14 @@ public final class SettleScreen extends Screen {
         }
         if (any) y += 5;
         y = head(g, "Pick a building", x, y); int stage = num("stage");
+        var locked = data.getCompoundOrEmpty("locked");
         for (var k : Shown.kinds(str("land"))) {
-            boolean on = k.stage() <= stage; int from = y;
+            String no = k.stage() > stage ? "Needs a {-" + Shown.stage(k.stage()) + "}." : locked.getStringOr(k.id(), ""); boolean on = no.isEmpty(); int from = y;
             if (k.id().equals("store") && sites.stream().anyMatch(s -> s.getStringOr("plan", "").equals("store"))) continue;
             g.item(Shown.icon(k.icon()), x, y);
             int have = (int) sites.stream().filter(s -> s.getStringOr("plan", "").equals(k.id())).count();
             g.text(font, bold(k.title() + (have > 0 ? " (" + have + ")" : "")), x + 20, y, on ? INK : FADED, false);
-            y = wrap(g, on ? k.gives() : "Needs a {-" + Shown.stage(k.stage()) + "}.", x + 20, y + 10, w - 76, on ? INK : FADED);
+            y = wrap(g, on ? k.gives() : no, x + 20, y + 10, w - 76, on ? INK : FADED);
             if (on) y = cost(g, k.cost(), x + 20, y);
             button(g, x + w - 48, from + 3, 48, "Place", on, "plan", k.id(), 0, "Then **right-click the ground** with your wand.");
             y += 5; g.fill(x, y - 3, x + w, y - 2, 0x40b08a52);
@@ -195,6 +196,31 @@ public final class SettleScreen extends Screen {
         y += 4; button(g, x, y, w, num("carries") > 0 ? "Put in everything useful I carry (+" + num("carries") + ")" : "You carry nothing the store needs", num("carries") > 0, "put", "", 0, "Logs, planks, stone, iron, copper and food. {+Your hotbar is left alone.}"); y += 20;
         y = wrap(g, "**Your builders take what they need from here.** You can also right-click the store with a stack in your hand.", x, y, w, INK) + 4;
         return wrap(g, "**Builder's Wand:** hold a block in your other hand and click two corners to build walls and floors. The store pays.", x, y, w, INK);
+    }
+
+    /** What threatens the city, and for each the answer from science and the one from magic. */
+    private int safety(GuiGraphicsExtractor g, int x, int y, int w) {
+        String now = str("now"); int in = num("nowIn");
+        if (!now.isEmpty()) y = wrap(g, in > 0 ? "{-" + now + "} in **" + in / 60 + ":" + String.format(java.util.Locale.ROOT, "%02d", in % 60) + "**. " + (now.startsWith("Raid") ? "**Get ready to fight.**" : "**Fill the City Store** for repairs.") : "{-" + now + " now!}", x, y, w, INK) + 5;
+        else if (num("stage") == 0) y = wrap(g, "{+Nobody bothers a camp.} Once it is a **Village**, trouble comes about once an hour, always with **3 minutes of warning** and only while you are here.", x, y, w, INK) + 5;
+        var kinds = Shown.kinds(str("land")); var locked = data.getCompoundOrEmpty("locked"); int stage = num("stage");
+        for (var o : list("perils")) {
+            int ready = o.getIntOr("ready", 0); String guard = o.getStringOr("guard", ""), sky = guard.equals("harvest") ? str("sky") : "";
+            y = head(g, o.getStringOr("title", ""), x, y); String is = ready == 0 ? "not protected" : ready == 1 ? "protected" : "well protected"; right(g, is, x + w, y - 12, ready == 0 ? RED : GREEN);
+            y = wrap(g, (sky.isEmpty() ? "" : "{-Right now: " + sky + ".} ") + o.getStringOr("harm", ""), x, y, w, INK) + 2;
+            for (var k : kinds) {
+                if (!k.guard().equals(guard)) continue;
+                boolean magic = k.way().equals("magic"); String has = o.getStringOr("has_" + k.id(), ""), no = k.stage() > stage ? "Needs a **" + Shown.stage(k.stage()) + "**." : locked.getStringOr(k.id(), "");
+                g.fill(x, y, x + w, y + 18, magic ? 0x306a3f9a : 0x30c07030); g.item(Shown.icon(k.icon()), x + 1, y + 1);
+                g.text(font, bold(k.title()), x + 20, y + 1, INK, false); g.text(font, magic ? "Magic" : "Science", x + 20, y + 10, magic ? 0xff6a3f9a : 0xffa05a1a, false);
+                if (has.isEmpty()) button(g, x + w - 48, y + 3, 46, "Place", no.isEmpty(), "plan", k.id(), 0, k.gives() + (no.isEmpty() ? "" : "\n" + no)); else { right(g, has, x + w - 4, y + 5, has.equals("ready") ? GREEN : RED); spots.add(new Spot(x, Math.max(y, clipTop), w, Math.max(0, Math.min(y + 18, clipBottom) - Math.max(y, clipTop)), "", "", 0, k.gives())); }
+                y += 20;
+            }
+            y += 4;
+        }
+        y = head(g, "The city's book", x, y + 2); int held = num("held"); if (held > 0) right(g, held == 1 ? "1 danger held" : held + " dangers held", x + w, y - 12, GREEN);
+        for (var n : data.getListOrEmpty("book")) y = wrap(g, n.asString().orElse(""), x, y, w, INK) + 3;
+        return y;
     }
 
     private int trade(GuiGraphicsExtractor g, int x, int y, int w) {

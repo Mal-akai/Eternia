@@ -33,7 +33,7 @@ final class Rules {
     static final int APART = 220, CLAIM = 100;
 
     record Stage(String title, int radius, int people, int builders, int crew, Map<String, Integer> needs, String bring, int count) {}
-    record Kind(String id, String title, String icon, int stage, List<String> jobs, int mood, int room, String gives) {}
+    record Kind(String id, String title, String icon, int stage, List<String> jobs, int mood, int room, String gives, String guard, String way, String asks) {}
     static final List<Stage> STAGES = new ArrayList<>();
     static final Map<String, Kind> KINDS = new LinkedHashMap<>();
     static {
@@ -47,10 +47,11 @@ final class Rules {
             for (var e : all.getAsJsonObject("buildings").entrySet()) {
                 var o = e.getValue().getAsJsonObject(); var jobs = new ArrayList<String>();
                 if (o.has("jobs")) o.getAsJsonArray("jobs").forEach(j -> jobs.add(j.getAsString()));
-                KINDS.put(e.getKey(), new Kind(e.getKey(), o.get("title").getAsString(), o.get("icon").getAsString(), o.get("stage").getAsInt(), List.copyOf(jobs), num(o, "mood"), num(o, "room"), o.get("gives").getAsString()));
+                KINDS.put(e.getKey(), new Kind(e.getKey(), o.get("title").getAsString(), o.get("icon").getAsString(), o.get("stage").getAsInt(), List.copyOf(jobs), num(o, "mood"), num(o, "room"), o.get("gives").getAsString(), word(o, "guard"), word(o, "way"), word(o, "asks")));
             }
         } catch (Exception e) { throw new IllegalStateException("settlements.json", e); }
     }
     private static int num(JsonObject o, String key) { return o.has(key) ? o.get(key).getAsInt() : 0; }
+    private static String word(JsonObject o, String key) { return o.has(key) ? o.get(key).getAsString() : ""; }
     static Item item(String id) { return BuiltInRegistries.ITEM.getValue(Identifier.parse(id)); }
 }

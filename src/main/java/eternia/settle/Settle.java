@@ -57,6 +57,8 @@ public final class Settle {
         Settlers.register();
         var game = NeoForge.EVENT_BUS;
         game.addListener((LevelTickEvent.Post e) -> { if (e.getLevel() instanceof ServerLevel l && l.dimension() == Level.OVERWORLD) Life.tick(l); });
+        game.addListener((net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) -> { if (e.loadedFromDisk() && !e.getLevel().isClientSide() && Perils.stray(e.getEntity())) e.setCanceled(true); });
+        game.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> Perils.clear());
         game.addListener((BreakBlockEvent e) -> {
             if (!(e.getPlayer() instanceof ServerPlayer p) || p.level().dimension() != Level.OVERWORLD) return;
             var s = Settlements.at(p.level(), e.getPos(), 8); if (s == null) return;
@@ -69,9 +71,20 @@ public final class Settle {
         TestMenu.add("World", "Finish what is planned", "Every building on your list stands at once.", "settlement admin finish", TestMenu.CLOSE);
         TestMenu.add("World", "Grow my settlement", "The next stage, whatever is still missing, and people for it.", "settlement admin grow", TestMenu.CLOSE);
         TestMenu.add("World", "Damage my settlement", "Every tenth block goes. Watch them mend it.", "settlement admin hurt", TestMenu.CLOSE);
+        TestMenu.add("World", "Raiders for my settlement", "They come in 10 seconds. It has to be a Village.", "settlement admin peril raid", TestMenu.CLOSE);
+        TestMenu.add("World", "Earthquake for my settlement", "The ground shakes in 10 seconds.", "settlement admin peril quake", TestMenu.CLOSE);
+        TestMenu.add("World", "Storm for my settlement", "Thunder in 10 seconds.", "settlement admin peril storm", TestMenu.CLOSE);
         TestMenu.add("World", "Let it fall to ruin", "Everyone leaves. Click the banner to claim it back.", "settlement admin ruin", TestMenu.CLOSE | TestMenu.CONFIRM);
     }
 
+    /** The world's own earthquakes reach the settlements too. */
+    public static void quaked(ServerLevel l, BlockPos center, int magnitude) { Perils.quaked(l, center, magnitude); }
+    /** What people in other places tell about a settlement of players, or null when there is nothing to tell. */
+    public static String gossip(ServerLevel l, net.minecraft.util.RandomSource r) {
+        var all = Settlements.of(l).all.stream().filter(s -> !s.book.isEmpty()).toList(); if (all.isEmpty()) return null;
+        var s = all.get(r.nextInt(all.size())); String b = s.book.get(r.nextInt(3) > 0 ? s.book.size() - 1 : r.nextInt(s.book.size()));
+        return "Have you heard of **" + s.name + "**" + (s.ownerName.isEmpty() ? "" : ", where " + s.ownerName + " settled") + "? " + b.substring(b.indexOf('|') + 1);
+    }
     /** How far this player's own settlement has come: 0 a camp to 3 a city, or -1 without one. */
     public static int stage(ServerPlayer p) { var s = Settlements.owned(p.level(), p.getUUID()); return s == null ? -1 : s.stage; }
 
@@ -89,6 +102,7 @@ public final class Settle {
             .then(Commands.literal("finish").executes(c -> run(c, (p, l, s) -> { finish(l, s); return ""; })))
             .then(Commands.literal("grow").executes(c -> run(c, (p, l, s) -> { if (s.stage < Rules.STAGES.size() - 1) s.stage++; while (s.people.size() < Math.min(s.beds(), s.stage().people())) Life.arrive(l, s); Settlers.assign(l, s); return "**" + s.name + "** is a **" + s.stage().title() + "** now."; })))
             .then(Commands.literal("hurt").executes(c -> run(c, (p, l, s) -> { hurt(l, s, 10); return ""; })))
+            .then(Commands.literal("peril").then(Commands.argument("kind", StringArgumentType.word()).executes(c -> run(c, (p, l, s) -> { for (var k : Perils.Kind.values()) if (k != Perils.Kind.HARVEST && k.name().equalsIgnoreCase(StringArgumentType.getString(c, "kind"))) { if (s.stage == 0) return "It has to be a **Village** first."; if (Perils.now(s) != null) return "One thing at a time."; Perils.announce(l, s, k); s.perilIn = 11; return ""; } return "raid, quake or storm."; }))))
             .then(Commands.literal("ruin").executes(c -> run(c, (p, l, s) -> { Life.fall(l, s); return ""; })))
             .then(Commands.literal("roll").executes(c -> run(c, (p, l, s) -> Settlers.roll(l, s))))
             .then(Commands.literal("plan").then(Commands.argument("building", StringArgumentType.word()).executes(c -> run(c, (p, l, s) -> { String id = StringArgumentType.getString(c, "building"); return !Plans.has(id) ? "No such plan." : Desk.pitch(l, s, id) ? "Planned." : "{-No room.}"; }))))
