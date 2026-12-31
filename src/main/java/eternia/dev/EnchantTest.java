@@ -38,14 +38,13 @@ final class EnchantTest {
         ((Mob) foe).setNoAi(true);
         foe.getPersistentData().putInt("eternia_awakened", -1);   // one in a while would join as an elite, whose element can shrug off fire
         level.addFreshEntity(foe);
-        // Thousands of casts were played this same tick, and some of them move the player: what they left here is not from this blow.
-        level.getEntitiesOfClass(SpellFx.class, foe.getBoundingBox().inflate(3)).forEach(SpellFx::discard);
         ItemStack held = p.getMainHandItem();
         p.setItemSlot(EquipmentSlot.MAINHAND, weapon);
         foe.setItemSlot(EquipmentSlot.CHEST, armour);
+        var before = level.getEntitiesOfClass(SpellFx.class, foe.getBoundingBox().inflate(3));   // still fading from the thousands of casts tried here a moment ago
         foe.hurtServer(level, source, 2);
         p.setItemSlot(EquipmentSlot.MAINHAND, held);
-        var found = level.getEntitiesOfClass(SpellFx.class, foe.getBoundingBox().inflate(3));
+        var found = level.getEntitiesOfClass(SpellFx.class, foe.getBoundingBox().inflate(3), f -> !before.contains(f));
         var kinds = found.stream().map(SpellFx::kind).sorted().toList();
         found.forEach(SpellFx::discard);
         foe.discard();

@@ -15,6 +15,15 @@ Author: Claude. Decided by GOD/Noxys: running a city or a house would be boring 
 - The bonus from a ruler's two promises is gone too. Your own house's bonus stays.
 - In worlds where a player ruled, Ilyan is back on the throne by himself.
 
+# Pindrop, the giant of sculk and bone — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).
+
+- **A seventh Mythical Beast.** Pindrop comes at **night** to swamps, mangrove swamps and pale gardens. It has no eyes: **it strikes where it last heard you**. Sneak, or throw a snowball somewhere else.
+- **The Hush:** when it has heard too much, all sound is gone for 8 seconds. **Do not make a noise**, or ring enough bells to deafen it.
+- New items: **Inside Voice** (monsters do not notice you) and its heart, **Quiet, Please**.
+- Fixed: the launch test of Moltilda's Floor Plan failed on some world seeds, because it burned a golem that had already died.
+
 # Ordel, the second city — 31 Dec 2026
 
 Author: Claude, from Aristotle's Ordel lore. Requested by GOD/Noxys.

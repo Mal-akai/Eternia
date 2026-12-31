@@ -177,7 +177,6 @@ public final class Moltilda extends MythicalBeast {
         if (tickCount % 20 == 0 && getTarget() != null && now() != Move.LAVA) setEnergy(energy() + (molted >= 2 ? 1.5f : 1f));
     }
     private void warm(int foes) { setEnergy(energy() + 5 * Math.max(0, foes)); }
-    private int fighters(ServerLevel w) { return (int) Mth.clamp(w.players().stream().filter(p -> fair(p) && p.distanceToSqr(this) < 48 * 48).count(), 1, 8); }
     /** Cold. More fighters bring more of it, so each brings a little less. Below nothing she sets. */
     void chill(ServerLevel w, float much) {
         if (now() == Move.SET || now() == Move.ARRIVE || now() == Move.MOLT) return;
@@ -187,7 +186,6 @@ public final class Moltilda extends MythicalBeast {
         if (energy() <= 0 && tempered <= 0) set(w);
         else if (now() == Move.LAVA && moveTicks < POUR && energy() < SIMMER) { begin(Move.NONE); wait = 30; sound(SoundEvents.FIRE_EXTINGUISH, 6, .5f); tell(w, "{+Cooled down!} The floor stays a floor."); }
     }
-    private void tell(ServerLevel w, String line) { for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < SIGHT * SIGHT) p.sendSystemMessage(Emphasis.CHAT.of(line), true); }
 
     private void walk(ServerLevel w, LivingEntity t) {
         if (t == null) { chain = 0; roam(w); return; }
@@ -236,22 +234,8 @@ public final class Moltilda extends MythicalBeast {
             default -> { }
         }
     }
-    private int strike(ServerLevel w, double range, float times, double knock, double up, java.util.function.Predicate<LivingEntity> who) {
-        int n = 0;
-        for (LivingEntity e : foes(w, range)) if (who.test(e) && e.hurtServer(w, damageSources().mobAttack(this), (float) ATTACK * times)) { fling(e, position(), knock, up); n++; }
-        return n;
-    }
 
     // ---- the ground is only thick water ------------------------------------------------------------------------
-    /** Where the ground ends above or below a point, whatever is in the way. */
-    private double surface(Vec3 at) {
-        var p = BlockPos.containing(at.x, at.y + .3, at.z).mutable();
-        for (int i = 0; i < 40 && solid(p); i++) p.move(0, 1, 0);
-        for (int i = 0; i < 40 && !solid(p.below()); i++) p.move(0, -1, 0);
-        var top = level().getBlockState(p.below()).getCollisionShape(level(), p.below());
-        return top.isEmpty() ? at.y : p.getY() - 1 + top.max(net.minecraft.core.Direction.Axis.Y);
-    }
-    private boolean solid(BlockPos p) { return !level().getBlockState(p).getCollisionShape(level(), p).isEmpty(); }
 
     private void swim(ServerLevel w, LivingEntity t, int k) {
         fallDistance = 0;
