@@ -95,7 +95,7 @@ final class FxArt {
             int q = i + s.seed * 31; float d = (float) Math.sqrt((i + .3f) / n), at = d * full * .95f; if (at > spread) continue;
             double turn = i * 2.399963 + s.seed; float age = Math.clamp((spread - at) / Math.max(.5f, full * .25f), 0, 1), end = Math.clamp((s.life - s.t - 5 * rnd(q, 5)) / 6, 0, 1);
             float h = tall * (1.25f - .55f * d) * (.7f + .6f * rnd(q, 1)) * (.35f + .65f * age) * (.4f + .6f * end);
-            cards.add(new Card((float) Math.cos(turn) * at, -h * .04f, (float) Math.sin(turn) * at, h * .8f, h, i & 1, (int) (s.t * 1.15f + rnd(q, 2) * 32) % 32, rnd(q, 3) < .5f, (rnd(q, 4) - .5f) * .4f, a * age * end));
+            cards.add(new Card((float) Math.cos(turn) * at, -h * .04f, (float) Math.sin(turn) * at, h * .8f, h, i & 1, ((int) (s.t / 2) * 2 + (int) (rnd(q, 2) * 32)) % 32, rnd(q, 3) < .5f, (rnd(q, 4) - .5f) * .4f, a * age * end));
         }
         crowd(out, pose, s, FIRE, cards, rgb);
     }

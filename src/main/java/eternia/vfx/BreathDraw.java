@@ -12,7 +12,7 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Draws a breath attack like a hand-drawn cartoon: hard bands of colour inside an ink line, with flames, shards or
+ * Draws a breath attack like a hand-drawn cartoon: bands of colour inside an ink line, finely painted, with flames, shards or
  * bubbles tearing off it. Looks only; the server decides who is hit.
  *
  * <p>The stream is a set of nested tubes, ink on the outside and white-hot in the middle. Only the half of each tube
@@ -34,7 +34,8 @@ public final class BreathDraw {
     public static final float CHARGE = 16, REACH = 3.5f, FADE = 9;
     private static final float FLOW = 1.9f;                 // blocks per tick that the pattern rushes along
     private static final int PERIOD = 16;                   // blocks before the pattern repeats
-    private static final int BALL = 18;
+    /** Pictures on the sheet, in its own pixels: how large the sheet is, and where its small pictures and the flares begin. */
+    private static final int WIDE = 1024, HIGH = 2048, SMALL = 1280, FLARES = 1792;
 
     private static final Map<BreathStyle, Identifier> SHEETS = new EnumMap<>(BreathStyle.class);
     private static Identifier sheet(BreathStyle s) { return SHEETS.computeIfAbsent(s, k -> SpellFxRenderer.tex("breath/" + k.key())); }
@@ -45,7 +46,7 @@ public final class BreathDraw {
     public static void submit(SubmitNodeCollector out, PoseStack pose, Shot shot) {
         if (shot.over > FADE || shot.mouth.distanceToSqr(shot.end) < .04) return;
         out.submitCustomGeometry(pose, RenderTypes.entityCutout(sheet(shot.style), false), (p, b) -> new Pen(p, b, shot, false).all());
-        out.submitCustomGeometry(pose, RenderTypes.eyes(sheet(shot.style)), (p, b) -> new Pen(p, b, shot, true).halos());
+        out.submitCustomGeometry(pose, Glow.type(sheet(shot.style), shot.style == BreathStyle.DARKNESS ? 0 : 0xffffff), (p, b) -> new Pen(p, b, shot, true).halos());
     }
 
     private static final class Pen {
@@ -53,10 +54,15 @@ public final class BreathDraw {
         final Vec3 dir, side, up; final double length; final float t, twos;
         /** How far the front has got, and where the tail has let go of the mouth. */
         final double front, tail;
+        /** Smooth streams are rounder than crystal and rock. */
+        final int sides;
+        /** The player's brightness setting, when it is below normal. */
+        final int light;
 
         Pen(PoseStack.Pose pose, VertexConsumer out, Shot s, boolean soft) {
             this.pose = pose; this.out = out; this.s = s; st = s.style; this.soft = soft;
             Vec3 way = s.end.subtract(s.mouth);
+            sides = st.sides <= 10 ? st.sides : st.sides * 2; light = (int) (255 * Math.min(1, .4f + .6f * VisualSettings.brightness()));
             length = way.length(); dir = way.scale(1 / length);
             side = dir.cross(Math.abs(dir.y) > .98 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0)).normalize(); up = side.cross(dir);
             t = s.fire;
@@ -74,9 +80,9 @@ public final class BreathDraw {
                 double at = (i * length / st.rings + t * 1.25) % length;
                 if (at > tail && at < front) hoop(point(at), dir, radius(at) * 1.22, radius(at) * .13, st.bright);
             }
-            for (int i = 0; i < st.licks; i++) lick(i);
-            for (int i = 0; i < st.chunks; i++) chunk(i);
-            for (int i = 0; i < st.puffs; i++) puff(i);
+            for (int i = 0; i < VisualSettings.count(st.licks / 2, st.licks); i++) lick(i);
+            for (int i = 0; i < VisualSettings.count(st.chunks / 2, st.chunks); i++) chunk(i);
+            for (int i = 0; i < VisualSettings.count(st.puffs / 2, st.puffs); i++) puff(i);
             for (int i = 0; i < st.signs; i++) sign(i);
             muzzle();
             if (front >= length) impact(); else burst(point(front), radius(front) * 1.5, 11, 5);
@@ -101,7 +107,7 @@ public final class BreathDraw {
         void stream() {
             // Outermost first: ink, deep, mid, bright, hot. The hot heart narrows to a point.
             double[] near = {1, .93, .74, .54, .34}, far = {1, .95, .70, .34, .03};
-            int n = st.sides;
+            int n = sides;
             // Someone inside the stream looks out through gaps, up the tunnel to the mouth, instead of at a wall of colour.
             double along = -s.mouth.dot(dir), off = s.mouth.add(dir.scale(along)).length();
             boolean inside = along > 0 && along < length + 2 && off < radius(Math.min(along, length)) * 1.1;
@@ -123,15 +129,16 @@ public final class BreathDraw {
                     // The far end tears open so you can see out of it. The ink line keeps the shape a little longer.
                     double worn = q * 3.5 + layer * .12 - .35 + (s.over < 0 ? 0 : s.over * .35);
                     if (inside) worn += Math.max(0, 1 - Math.abs(along - (x0 + x1) * .5) / 11) * 2.6;
-                    int panel = Math.clamp((int) worn, 0, 3), row = Math.floorMod(j, PERIOD);
-                    float v0 = (row + (float) (x0 - j - shift)) * 8, v1 = (row + (float) (x1 - j - shift)) * 8;
+                    int panel = Math.clamp((int) worn, 0, 3), times = layer < 3 ? 2 : 1, period = PERIOD / times, row = Math.floorMod(j, period);   // the wide outer layers show it twice as fine
+                    float fine = 256f / period;
+                    float v0 = layer * 256 + Math.clamp((row + (float) (x0 - j - shift)) * fine, .5f, 255.5f), v1 = layer * 256 + Math.clamp((row + (float) (x1 - j - shift)) * fine, .5f, 255.5f);
                     for (int i = 0; i < n; i++) {
-                        float u0 = panel * 64 + 64f * i / n, u1 = panel * 64 + 64f * (i + 1) / n;
+                        float u0 = panel * 256 + Math.clamp(256f * (i * times % n) / n, .5f, 255.5f), u1 = panel * 256 + Math.clamp(256f * (i * times % n + times) / n, .5f, 255.5f);
                         Vec3 mid = a[i].add(b[i + 1]).scale(.5), normal = b[i].subtract(a[i]).cross(a[i + 1].subtract(a[i]));
                         Vec3 outward = a[i].add(a[i + 1]).scale(.5).subtract(point(x0));
                         if (normal.dot(outward) < 0) normal = normal.scale(-1);
                         if (normal.dot(mid) <= 0) continue;                      // only the half turned away from the viewer
-                        quad(a[i], a[i + 1], b[i + 1], b[i], u0, v0, u1, v0, u1, v1, u0, v1, st.tone(layer), 255);
+                        quad(a[i], a[i + 1], b[i + 1], b[i], u0, v0, u1, v0, u1, v1, u0, v1, 0xffffff, 255);
                     }
                     var swap = a; a = b; b = swap;
                 }
@@ -143,11 +150,18 @@ public final class BreathDraw {
             if (layer == 0) r += .05 + .03 * s.scale;
             Vec3 c = point(at);
             double turn = st.twist * at - t * st.twist * 1.6;
-            for (int i = 0; i <= st.sides; i++) {
-                int k = i % st.sides;
-                double lump = 1 + st.lump * (layer == 0 ? 1.15 : 1) * (wave(matter * .55, k, layer / 2) * 2 - 1) * Math.min(1, at / 3);
-                into[i] = c.add(around(turn + k * 2 * Math.PI / st.sides).scale(r * lump));
+            for (int i = 0; i <= sides; i++) {
+                int k = i % sides;
+                double lump = 1 + st.lump * (layer == 0 ? 1.15 : 1) * (lumps(matter * .55, k, layer / 2) * 2 - 1) * Math.min(1, at / 3);
+                into[i] = c.add(around(turn + k * 2 * Math.PI / sides).scale(r * lump));
             }
+        }
+
+        /** The lumps of the stream; on a rounder one they run smoothly from side to side. */
+        double lumps(double x, int k, int layer) {
+            if (sides == st.sides) return wave(x, k, layer);
+            double q = k * (double) st.sides / sides; int i = (int) q; double f = q - i; f = f * f * (3 - 2 * f);
+            return wave(x, i, layer) * (1 - f) + wave(x, (i + 1) % st.sides, layer) * f;
         }
 
         /** Smooth random numbers along the stream, one row for every side. */
@@ -166,7 +180,7 @@ public final class BreathDraw {
                 double r = radius(at), a = phase + at * wind - spin, gap = Math.sin(at * .8 + i * 2 - t * .9);
                 Vec3 c = point(at).add(around(a).scale(r * 1.1)), wide = dir.scale(gap < -.55 ? 0 : (.05 + .035 * r) * Math.min(1, gap + .55));
                 if (last != null) {
-                    flat(last.subtract(lastWide), last.add(lastWide), c.add(wide), c.subtract(wide), i % 2 == 0 ? st.bright : st.hot);
+                    strip(last.subtract(lastWide), last.add(lastWide), c.add(wide), c.subtract(wide), i % 2 == 0 ? 3 : 4, at * 24 + i * 60, at * 24 + 16.8 + i * 60);
                     Vec3 b0 = lastWide.scale(1.55), b1 = wide.scale(1.55);
                     flat(back(last.subtract(b0)), back(last.add(b0)), back(c.add(b1)), back(c.subtract(b1)), st.ink);
                 }
@@ -184,8 +198,13 @@ public final class BreathDraw {
                 a += (hash(k + (int) (at * 5), 2) - .5) * 1.5;
                 Vec3 c = point(at).add(around(a).scale(r * (.75 + .9 * hash(k + (int) (at * 5), 3))));
                 if (last != null) {
-                    double w = .05 + .035 * r;
-                    beam(last, c, w, st.hot); beamBack(last, c, w * 2.3, st.ink);
+                    double w = (.035 + .022 * r) * (.6 + .8 * hash(k + (int) (at * 5), 5));
+                    Vec3 from = last;                                              // each stretch is itself jagged
+                    for (int j = 1; j <= 4; j++) {
+                        Vec3 to = last.lerp(c, j / 4.);
+                        if (j < 4) to = to.add(around(6.283 * hash(k + (int) (at * 20) + j, 6)).scale(.16 + .07 * r));
+                        beam(from, to, w, st.hot); beamBack(from, to, w * 1.9, st.bright); beam(back(back(from)), back(back(to)), w * 3, st.ink); from = to;
+                    }
                     if (hash(k + (int) (at * 5), 4) > .78) {
                         Vec3 fork = c.add(around(a).scale(r * .9)).add(dir.scale(1.2));
                         spike(c, fork, w * 1.3, st.bright); beamBack(c, fork, w * 1.6, st.ink);
@@ -310,35 +329,17 @@ public final class BreathDraw {
 
         // ---- brushes ----------------------------------------------------------------------------------------------
 
-        /** A jagged cartoon star facing the viewer: ink, then colour, then white. It is redrawn on every "twos" step. */
+        /** The painted flare, facing the viewer. Another drawing of it on every "twos" step. */
         void burst(Vec3 c, double r, int points, int salt) {
             if (r < .02) return;
-            int k = (int) twos * 31 + salt;
-            Vec3 view = c.normalize(), x = view.cross(Math.abs(view.y) > .98 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0)).normalize(), y = x.cross(view);
-            double turn = hash(k, 71) * 2;
-            double[] size = {1.14, 1, .72, .44}; int[] tone = {st.ink, st.mid, st.bright, st.hot};
-            for (int layer = 0; layer < 4; layer++) {
-                Vec3 at = c.add(view.scale((.06 - .02 * layer) * r));
-                for (int i = 0; i < points; i++) {
-                    double a = turn + i * 2 * Math.PI / points, half = Math.PI / points, far = r * (.62 + .55 * hash(k + i, 72)) * size[layer] + (layer == 0 ? .05 * r : 0), in = r * .42 * size[layer];
-                    Vec3 tip = at.add(x.scale(Math.cos(a) * far)).add(y.scale(Math.sin(a) * far));
-                    Vec3 l = at.add(x.scale(Math.cos(a - half) * in)).add(y.scale(Math.sin(a - half) * in)), q = at.add(x.scale(Math.cos(a + half) * in)).add(y.scale(Math.sin(a + half) * in));
-                    flat(at, l, tip, q, tone[layer]);
-                }
-            }
+            int k = (int) twos * 31 + salt; double turn = hash(k, 71) * 6.283;
+            picture(c, r * 1.25, side.scale(Math.cos(turn)).add(up.scale(Math.sin(turn))).add(0, .01, 0), ((int) twos + salt & 3) * 256, FLARES, 256);
         }
 
+        /** A ball of gathered power in front of it. */
         void ball(Vec3 c, double r) {
-            Vec3 view = c.normalize(), x = view.cross(new Vec3(0, 1, 0.01)).normalize(), y = x.cross(view);
-            double[] size = {1.16, 1, .8, .58}; int[] tone = {st.ink, st.mid, st.bright, st.hot};
-            for (int layer = 0; layer < 4; layer++) {
-                Vec3 at = c.subtract(view.scale((.1 + .03 * layer) * r));
-                for (int i = 0; i < BALL; i += 2) {
-                    Vec3[] p = new Vec3[3];
-                    for (int j = 0; j < 3; j++) { double a = (i + j) * 2 * Math.PI / BALL; p[j] = at.add(x.scale(Math.cos(a) * r * size[layer])).add(y.scale(Math.sin(a) * r * size[layer])); }
-                    flat(at, p[0], p[1], p[2], tone[layer]);
-                }
-            }
+            double turn = twos * .35;
+            picture(c.scale(1 - .3 * r / Math.max(.5, c.length())), r * 1.16, side.scale(Math.cos(turn)).add(up.scale(Math.sin(turn))).add(0, .01, 0), 768 + ((int) twos & 1) * 128, SMALL + 384, 128);
         }
 
         void glint(Vec3 c, double r) {
@@ -360,7 +361,7 @@ public final class BreathDraw {
             double line = .03 + wide * .22;
             for (int i = 0; i < n; i++) {
                 Vec3 a = around(i * 2 * Math.PI / n), b = around((i + 1) * 2 * Math.PI / n), dish = axis.scale(-wide * .5), rim = axis.scale(line);
-                flat(c.add(a.scale(r - wide)), c.add(b.scale(r - wide)), c.add(b.scale(r)).add(dish), c.add(a.scale(r)).add(dish), color);
+                strip(c.add(b.scale(r - wide)), c.add(b.scale(r)).add(dish), c.add(a.scale(r)).add(dish), c.add(a.scale(r - wide)), color == st.hot ? 4 : color == st.bright ? 3 : 2, i * 27.43, (i + 1) * 27.43);
                 flat(back(c.add(a.scale(r - wide - line)).add(rim)), back(c.add(b.scale(r - wide - line)).add(rim)),
                     back(c.add(b.scale(r + line)).add(dish).subtract(rim)), back(c.add(a.scale(r + line)).add(dish).subtract(rim)), st.ink);
             }
@@ -383,21 +384,29 @@ public final class BreathDraw {
         void card(Vec3 c, double half, Vec3 top, int column, int row) {
             double away = c.length();
             if (away < .9) return;                                                // never slap one flat across the eyes
-            half = Math.min(half, away * .24);
+            picture(c, Math.min(half, away * .24), top, Math.clamp(column, 0, 7) * 128, SMALL + row * 128, 128);
+        }
+        void picture(Vec3 c, double half, Vec3 top, float u, float v, float size) {
+            double away = c.length(); if (away < .05) return;
             Vec3 view = c.scale(1 / away), y = top.subtract(view.scale(top.dot(view)));
             y = y.lengthSqr() < 1e-4 ? view.cross(new Vec3(1, 0, 0)).normalize() : y.normalize();
             Vec3 x = view.cross(y).scale(half); y = y.scale(half);
-            float u = Math.clamp(column, 0, 7) * 32 + .02f, v = 128 + row * 32 + .02f, e = 31.96f;
+            u += .5f; v += .5f; float e = size - 1;
             quad(c.subtract(x).add(y), c.add(x).add(y), c.add(x).subtract(y), c.subtract(x).subtract(y), u, v, u + e, v, u + e, v + e, u, v + e, 0xffffff, 255);
         }
 
         void halo(Vec3 c, double half, int color, int alpha) {
             double away = c.length(); if (away < 1.5 || alpha <= 0) return;
             Vec3 view = c.scale(1 / away), x = view.cross(new Vec3(0, 1, .01)).normalize().scale(half), y = x.cross(view);
-            quad(c.subtract(x).add(y), c.add(x).add(y), c.add(x).subtract(y), c.subtract(x).subtract(y), 32.1f, 224.1f, 63.9f, 224.1f, 63.9f, 255.9f, 32.1f, 255.9f, color, (int) (alpha * Math.min(1, (away - 1.5) / 4)));
+            quad(c.subtract(x).add(y), c.add(x).add(y), c.add(x).subtract(y), c.subtract(x).subtract(y), 128.5f, 1664.5f, 255.5f, 1664.5f, 255.5f, 1791.5f, 128.5f, 1791.5f, color, (int) (alpha * Math.min(1, (away - 1.5) / 4)));
         }
 
-        void flat(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int color) { quad(a, b, c, d, 16, 240, 16, 240, 16, 240, 16, 240, color, 255); }
+        /** A piece of a band, painted with the strands of one layer that run along it: a and b at one end, c and d at the other. */
+        void strip(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int layer, double from, double to) {
+            double lap = Math.floor(from / 256) * 256; float v0 = layer * 256 + Math.clamp((float) (from - lap), .5f, 255.5f), v1 = layer * 256 + Math.clamp((float) (to - lap), .5f, 255.5f);
+            quad(a, b, c, d, 20, v0, 76, v0, 76, v1, 20, v1, 0xffffff, 255);
+        }
+        void flat(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int color) { quad(a, b, c, d, 64, 1728, 64, 1728, 64, 1728, 64, 1728, color, 255); }
 
         /** Every quad is wound to face the viewer, or the game would shade it as an unlit back. */
         void quad(Vec3 a, Vec3 b, Vec3 c, Vec3 d, float ua, float va, float ub, float vb, float uc, float vc, float ud, float vd, int color, int alpha) {
@@ -406,8 +415,8 @@ public final class BreathDraw {
             else { put(d, ud, vd, color, alpha); put(c, uc, vc, color, alpha); put(b, ub, vb, color, alpha); put(a, ua, va, color, alpha); }
         }
         void put(Vec3 p, float u, float v, int color, int alpha) {
-            out.addVertex(pose, (float) p.x, (float) p.y, (float) p.z).setColor(color >> 16 & 255, color >> 8 & 255, color & 255, alpha)
-                .setUv(u / 256f, v / 256f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightCoordsUtil.FULL_BRIGHT).setNormal(pose, 0, 1, 0);
+            out.addVertex(pose, (float) p.x, (float) p.y, (float) p.z).setColor((color >> 16 & 255) * light / 255, (color >> 8 & 255) * light / 255, (color & 255) * light / 255, alpha)
+                .setUv(u / WIDE, v / HIGH).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightCoordsUtil.FULL_BRIGHT).setNormal(pose, 0, 1, 0);
         }
 
         double hash(int a, int b) {

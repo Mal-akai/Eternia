@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""Original cel-shaded dragon breath art, one 256x256 sheet per element. Writes assets/eternia/textures/fx/breath/.
+"""Original cartoon dragon breath art, one 1024x2048 sheet per element. Writes assets/eternia/textures/fx/breath/.
 
-Everything is drawn in five hard tones (ink, deep, mid, bright, hot) with an ink outline, like a cartoon cel.
+Everything is drawn in five tones (ink, deep, mid, bright, hot) with an ink outline, like a cartoon cel, but as finely as
+a painted film background: strands, facets, cracks, bubbles and foam inside every shape.
 Sheet layout (eternia.vfx.BreathDraw reads it by position):
-  top half     four panels of 64x128, the pattern that rushes along the breath, from solid to full of holes.
-               White and grey only: the game tints them with the tones. They tile along the flow and around the breath.
-  bottom half  32x32 pictures: a row of flames burning out, a row of smoke puffs breaking up, a row of flying
-               chunks, and a row with plain white, a stepped glow, a star, the element's own sign, and a ring.
-Usage: python3 tools/generate_breath_fx.py [preview.png]
+  0 to 1280     the pattern that rushes along the breath. Five rows of 256, one for each layer of the stream from ink to
+                hot; in each row four panels of 256, from solid to full of holes. They tile along the flow and around it.
+  1280 to 1792  128x128 pictures: a row of flames burning out, a row of smoke breaking up, a row of flying chunks, and a
+                row with plain white, a soft glow, a star, the element's own sign twice, a ring, and two orbs of power.
+  1792 to 2048  four 256x256 drawings of the flare at the mouth, shown in turn.
+Usage: python3 tools/generate_breath_fx.py [preview.png] [elements]      needs numpy, scipy, pillow
 """
 import math, os, sys
+from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw
+from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from generate_fx_art import S, tiled, OUT as ART
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'assets', 'eternia', 'textures', 'fx', 'breath')
 # ink, deep, mid, bright, hot. Keep in step with eternia.vfx.BreathStyle. Elements follow docs/EFFECT_RULES.md.
@@ -29,120 +35,155 @@ TONES = {
     'psychic':   '5a1060 d42aa8 ff6fd0 ffc0ec ffffff',
     'poison':    '1c0830 4b1670 8232b4 c585ec f6e4ff',
 }
-W, H = 64, 128
-C = 32
+P = 256                       # one panel
+C, U = 256, 8.                # one small picture while it is drawn (saved half as large), and its size in the units below: 32 across
 
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
+def ramp(tones, t, steps=3, soft=.16):
+    """Tones by number (0 ink to 4 hot), in clean bands with a thin soft seam between them."""
+    t = np.clip(t, 0, 4) * steps; i = np.floor(t); t = np.clip((i + S(t - i, .5 - soft, .5 + soft)) / steps, 0, 4); i = np.minimum(t.astype(int), 3); f = (t - i)[..., None]
+    q = np.array(tones, float); return q[i] * (1 - f) + q[i + 1] * f
+
 # --- the rushing pattern -------------------------------------------------------------------------------------------
-Y, X = np.mgrid[0:H, 0:W].astype(float)
+Y, X = np.mgrid[0:P, 0:P].astype(float)
 
-def noise(cx, cy, seed, x=X, y=Y):
-    """Smooth noise that repeats after one panel both ways: cx by cy cells."""
-    g = np.random.default_rng(seed).random((cy, cx))
-    u, v = (x / W * cx) % cx, (y / H * cy) % cy
-    i, j = u.astype(int), v.astype(int); fu, fv = u - i, v - j
-    fu, fv = fu * fu * (3 - 2 * fu), fv * fv * (3 - 2 * fv)
-    a = lambda dj, di: g[(j + dj) % cy, (i + di) % cx]
-    return (a(0, 0) * (1 - fu) + a(0, 1) * fu) * (1 - fv) + (a(1, 0) * (1 - fu) + a(1, 1) * fu) * fv
+def at(a, y, x): return map_coordinates(a, (y % P, x % P), order=1, mode='grid-wrap')
+def rank(f): return f.ravel().argsort().argsort().reshape(f.shape) / f.size          # 0..1, so every pattern has the same coverage
 
-def cells(n, seed, stretch=1.):
-    """Distances to the nearest and second nearest of n scattered points, wrapping round the panel."""
-    p = np.random.default_rng(seed).random((n, 2)) * (W, H)
-    d = []
-    for px, py in p:
-        dx = np.abs(X - px); dx = np.minimum(dx, W - dx)
-        dy = np.abs(Y - py); dy = np.minimum(dy, H - dy)
-        d.append(np.hypot(dx, dy / stretch))
-    d = np.sort(np.array(d), axis=0)
-    return d[0], d[1]
+def cells(n, g, stretch=1.):
+    """Nearest and second nearest of n scattered points, wrapping round the panel: distances, which one, and the way to it."""
+    pts = g.random((n, 2)) * P; best = np.full((P, P), 1e9); second = best.copy(); who = np.zeros((P, P), int); ox = np.zeros((P, P)); oy = ox.copy()
+    for i, (px, py) in enumerate(pts):
+        dx = (X - px + P / 2) % P - P / 2; dy = ((Y - py + P / 2) % P - P / 2) / stretch; d = np.hypot(dx, dy); near = d < best
+        second = np.where(near, best, np.minimum(second, d)); who = np.where(near, i, who); ox = np.where(near, dx, ox); oy = np.where(near, dy, oy); best = np.where(near, d, best)
+    return best, second, who, ox, oy
 
-def flow(e, seed):
-    warp = noise(4, 4, seed + 9) * 14
-    if e == 'fire':      return noise(8, 5, seed, X + warp) * .65 + noise(16, 9, seed + 1, X + warp) * .35
-    if e == 'ice':       a, b = cells(26, seed, 2.2); return b - a
-    if e == 'light':     return noise(16, 2, seed) * .7 + noise(32, 3, seed + 1) * .3
-    if e == 'darkness':  return noise(4, 4, seed, X + warp * 1.6, Y + warp) * .7 + noise(8, 8, seed + 1, X + warp) * .3
-    if e == 'air':       return noise(7, 2, seed, X + Y / H * W + 5 * np.sin(Y / H * 2 * np.pi))
-    if e == 'earth':     a, b = cells(34, seed, 1.3); return (b - a) + noise(16, 16, seed) * 2
-    if e == 'water':     return 1 - np.abs(noise(6, 4, seed, X + warp + 6 * np.sin(Y / H * 4 * np.pi)) - .5) * 2 + .4 * noise(5, 3, seed + 2)
-    if e == 'lightning': return -np.abs(((X + 9 * np.abs(((Y / 16) % 2) - 1) + 5 * noise(4, 16, seed) * 2) % 21.3333) - 10)
-    if e == 'thunder':   return np.sin((Y + 3 * np.sin(X / W * 4 * np.pi)) / H * 2 * np.pi * 5) + .35 * noise(8, 8, seed)
-    if e == 'acid':      a, b = cells(30, seed, 1.5); return -a + noise(8, 8, seed) * 3
-    if e == 'psychic':   return np.sin((Y + 9 * np.sin(X / W * 6 * np.pi)) / H * 2 * np.pi * 6) + .5 * np.sin(X / W * 2 * np.pi * 4)
-    if e == 'poison':    return noise(6, 6, seed, X + warp) * .6 + noise(12, 12, seed + 1) * .4
+def bubbles(n, g, small, large):
+    """Bubbles that tile: their light (-1 where there is none)."""
+    out = np.full((P, P), -1.)
+    for _ in range(n):
+        px, py, r = g.random() * P, g.random() * P, g.uniform(small, large); dx = (X - px + P / 2) % P - P / 2; dy = (Y - py + P / 2) % P - P / 2; d = np.hypot(dx, dy) / r
+        v = .15 + .85 * S(d, .72, .92) * (1 - S(d, .94, 1.02)) + .9 * (1 - S(np.hypot(dx / r + .36, dy / r + .36), .12, .22)); out = np.where(d < 1, v, out)
+    return out
 
-def panels(e):
-    f = flow(e, 40 + list(TONES).index(e))
-    rank = f.ravel().argsort().argsort().reshape(f.shape) / f.size      # 0..1, so every pattern has the same coverage
-    out = np.zeros((H, 256, 4), np.uint8)
-    for k, cover in enumerate((.94, .74, .5, .27)):
-        on = rank > 1 - cover
-        lit = rank > 1 - cover * .55
-        p = out[:, k * W:(k + 1) * W]
-        p[..., :3] = np.where(lit, 255, 205)[..., None]
-        p[..., 3] = on * 255
+def flow(e, g):
+    """What the stream is made of: where it is thick (torn open from the thin places), its light and dark (about -1 to 1), and fine bright lines (0 to 1)."""
+    big, mid, fine = tiled(P, P, 3, 4, g, 4), tiled(P, P, 6, 9, g, 4), tiled(P, P, 16, 22, g, 3)
+    if e in ('fire', 'water', 'acid', 'poison', 'darkness'):
+        long_ = {'fire': (3, 11), 'water': (2, 9), 'acid': (4, 7), 'poison': (4, 5), 'darkness': (3, 5)}[e]
+        a = tiled(P, P, *long_, g, 4); b = tiled(P, P, long_[0] * 2, long_[1] * 2, g, 3); wx, wy = {'fire': (16, 22), 'water': (24, 14), 'acid': (18, 18), 'poison': (30, 30), 'darkness': (38, 34)}[e]
+        a = at(a, Y + wy * mid, X + wx * big); b = at(b, Y + wy * mid, X + wx * big); vein = 1 - np.abs(b) * (2.4 if e == 'fire' else 1.7)      # bright seams where the noise turns over
+        if e == 'fire': return a + .35 * b, .75 * a + .5 * fine * .5, S(vein, .55, 1)
+        if e == 'water': foam = S(fine + .8 * a, .9, 1.4); return 1 - np.abs(a) + .3 * b, .5 * b - .6 * np.abs(a) + .25, np.maximum(S(vein, .62, .95), foam)
+        if e == 'darkness': return 1 - np.abs(a) * 1.4 + .25 * b, .8 - 1.7 * np.abs(a) + .3 * b, S(vein, .72, 1) * .8
+        bub = bubbles(46 if e == 'acid' else 26, g, 3, 15); return a + .3 * b + .5 * (bub > -.5), np.where(bub > -.5, bub * 1.1 - .2, .7 * a + .4 * b), np.where(bub > -.5, S(bub, .8, 1.2), S(vein, .7, 1) * .7)
+    if e in ('ice', 'earth'):
+        d, s, who, ox, oy = cells(46 if e == 'ice' else 60, g, 2.4 if e == 'ice' else 1.25); gap = s - d; tone = g.uniform(-1, 1, 70)[who]; tilt = g.uniform(-1, 1, (70, 2))[who]
+        if e == 'ice':
+            half = ox * tilt[..., 0] + oy * tilt[..., 1] * .6 > 0; scratch = 1 - S(np.abs((ox * tilt[..., 1] - oy * .4) % 11 - 5.5), 0, .8)
+            return rank(gap) * .5 + .5 * rank(tone + .3 * mid), .55 * tone + np.where(half, .35, -.25) + .15 * fine, np.maximum(1 - S(gap, .8, 2.6), .45 * scratch * (tone > .1))
+        lit = -(ox * .5 + oy * .8) / 16; grit = S(np.abs(fine), .9, 1.3); return rank(gap + 4 * mid) , .5 * tone + .8 * lit + .3 * fine - 1.6 * (1 - S(gap, 1.5, 5)) - .5 * grit, S(lit, .45, .8) * S(gap, 4, 6) * .8
+    if e == 'light':
+        a, b = tiled(P, P, 1, 14, g, 4), tiled(P, P, 1, 48, g, 2); return a + .4 * b, .6 * a + .5 * b, S(b + .4 * a, .7, 1.2)
+    if e == 'air':
+        turn = X + Y; a = at(tiled(P, P, 2, 9, g, 5), Y + 8 * big, turn + 14 * mid); b = at(tiled(P, P, 2, 34, g, 2), Y, turn + 10 * mid); return a + .3 * b, .5 * a + .5 * b, S(b + .5 * a, .7, 1.25)
+    if e == 'lightning':
+        wire = np.zeros((P, P))
+        for k in range(4): n = at(tiled(P, P, 3 + k, 5 + 2 * k, g, 5), Y, X + 6 * fine); wire = np.maximum(wire, 1 - S(np.abs(n), .015, .10 + .02 * k))
+        return gaussian_filter(wire, 9, mode='wrap') + .1 * big, .8 * gaussian_filter(wire, 5, mode='wrap') * 2 - .9 + .3 * mid, wire
+    if e == 'thunder':
+        w = np.sin((Y + 5 * big + 5 * np.sin(X / P * 4 * np.pi)) / P * 2 * np.pi * 5); w2 = np.sin((Y + 4 * mid) / P * 2 * np.pi * 25); return w + .3 * mid, .8 * w + .25 * w2, np.maximum(S(w, .9, .99), S(w2, .85, 1) * S(w, -.2, .5) * .7)
+    a = np.sin(2 * np.pi * (Y / P * 4 + 1.1 * big)); b = np.sin(2 * np.pi * (Y / P * 4 + 3 * at(big, Y + 8 * mid, X)) * 2); return a + .5 * mid, .7 * a + .3 * b, S(np.abs(b), .93, 1)   # psychic: hypnotic contour lines
+
+def panels(e, tones):
+    """Five rows for the layers, four panels each. Holes have a drawn edge: a dark line, then a lit one."""
+    out = np.zeros((5 * P, 4 * P, 4), np.uint8)
+    for layer in range(5):
+        g = np.random.default_rng(400 + 10 * list(TONES).index(e) + layer); thick, light, line = flow(e, g); r = rank(gaussian_filter(thick, 1, mode='wrap')); light = light / max(.4, np.abs(light).std() * 2)
+        for k, cover in enumerate((.95, .76, .52, .29)):
+            on = r - (1 - cover); wide = np.tile(on > 0, (3, 3)); d = distance_transform_edt(wide)[P:2 * P, P:2 * P]           # how far in from a hole
+            tone = min(layer, 3.5) + .62 * np.clip(light, -1.15, 1.25) + .95 * line
+            if layer == 0: tone = np.minimum(.35 * np.clip(light, 0, 1.3) + .5 * line, .9)                    # the outline stays dark, with a glint of the power inside
+            if layer == 0 and e == 'darkness': tone = np.where(d < 3.2, 0, 1.7 + .6 * np.clip(light, -1, 1) - .9 * line)      # inside out: black smoke with a pale rim
+            elif layer: tone = np.where(d < 2.6, max(0, layer - 1.6), np.where(d < 6, tone + .55, tone))
+            if layer: tone = np.clip(tone, max(0, layer - 1.7), layer + 1.4)
+            col = ramp(tones, tone); away, near = distance_transform_edt(~wide, return_indices=True); away = away[P:2 * P, P:2 * P]; near = near[:, P:2 * P, P:2 * P] % P; col = gaussian_filter(col, (.55, .55, 0), mode='wrap')
+            sl = out[layer * P:(layer + 1) * P, k * P:(k + 1) * P]; sl[..., :3] = np.where((on > 0)[..., None], col, col[near[0], near[1]]); sl[..., 3] = np.clip(.1 + (d - away) * .3, 0, 1) * 255          # the game cuts at a tenth: a slope there keeps the edge smooth up close
     return out
 
 # --- small pictures ------------------------------------------------------------------------------------------------
-yy, xx = np.mgrid[0:C, 0:C] + .5
+yy, xx = (np.mgrid[0:C, 0:C] + .5) / U
+GRAIN = [tiled(C, C, 9, 9, np.random.default_rng(70 + i), 4) for i in range(8)]
 
-def shrink(m):
-    p = np.pad(m, 1)
-    return m & p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+def cel(mask, tones, light=None, steps=None, detail=.10, line=.85, rim=True):
+    """Fills a shape with clean tones, lit from the upper left, inside an ink line that swells and thins, with a lit edge inside it."""
+    if not mask.any(): return np.zeros((C, C, 4))
+    d = distance_transform_edt(mask) / U; q = GRAIN[int(mask.sum()) % 8]
+    if light is None: light = d / max(.1, d.max()) * .75 + (1 - (xx + yy) / 64) * .5
+    inner = d > line; light = light + detail * q
+    if inner.any(): lo, hi = np.percentile(light[inner], (2, 98)); light = (light - lo) / max(1e-6, hi - lo)
+    if steps is None: tone = .75 + 3.3 * np.clip(light, 0, 1)
+    else: tone = np.interp(np.clip(light, 0, 1), (0, *steps, 1), (.8, 1.6, 2.6, 3.5, 4))
+    if rim: gy, gx = np.gradient(gaussian_filter(d, 3)); tone += .8 * S(gx * U + gy * U, .3, 1.1) * (1 - S(d, line + .5, line + 1.3))
+    tone = np.where(d < line * (1 + .25 * q), .15 * S(d, 0, line), tone); return np.dstack([ramp(tones, tone), mask * 255.])
 
-def cel(mask, tones, light=None, steps=(.3, .58, .82)):
-    """Fills a shape with hard tones, lit from the upper left, inside a one pixel ink line."""
-    out = np.zeros((C, C, 4), np.uint8)
-    if not mask.any(): return out
-    inner = shrink(mask)
-    if light is None:
-        depth, m = np.zeros((C, C)), mask
-        for _ in range(12): m = shrink(m); depth += m
-        light = depth / max(1, depth.max()) * .75 + (1 - (xx + yy) / (2 * C)) * .5
-    if inner.any():
-        lo, hi = light[inner].min(), light[inner].max(); light = (light - lo) / max(1e-6, hi - lo)
-    band = 1 + sum((light > s).astype(int) for s in steps)
-    out[..., :3] = np.array(tones)[np.where(inner, band, 0)]
-    out[..., 3] = mask * 255
-    return out
+def cut(a):
+    """Half as large, with clean edges and colour carried past them."""
+    m = a[..., 3] > 127; near = distance_transform_edt(~m, return_indices=True)[1] if m.any() else None; c = a[..., :3][near[0], near[1]] if m.any() else a[..., :3]; q = np.dstack([c, a[..., 3]])
+    q = q.reshape(C // 2, 2, C // 2, 2, 4).mean((1, 3)); q[[0, -1], :, 3] = 0; q[:, [0, -1], 3] = 0; return np.clip(q + .5, 0, 255).astype(np.uint8)
 
 def poly(*shapes):
     """A mask from polygons with points in 0..32."""
-    img = Image.new('L', (C * 4, C * 4)); d = ImageDraw.Draw(img)
-    for s in shapes: d.polygon([(x * 4, y * 4) for x, y in s], fill=255)
-    return np.asarray(img.resize((C, C), Image.BOX)) > 110
+    img = Image.new('L', (C, C)); d = ImageDraw.Draw(img)
+    for s in shapes: d.polygon([(x * U, y * U) for x, y in s], fill=255)
+    return np.asarray(img) > 110
 
 def disc(x, y, r): return np.hypot(xx - x, yy - y) < r
+
+_art = {}
+def art(name, frame, cols, rows, wide=0):
+    """One painted picture of the spell effects (heat, thickness), as large as ours are drawn."""
+    if name not in _art: _art[name] = np.asarray(Image.open(os.path.join(ART, name + '.png'))) / 255.
+    a = _art[name]; h, w = a.shape[0] // rows, a.shape[1] // cols; y, x = frame // cols * h, frame % cols * w
+    x += int(w * wide / 2); w -= 2 * int(w * wide / 2)
+    return [np.asarray(Image.fromarray(a[y:y + h, x:x + w, i].astype(np.float32)).resize((C, C), Image.BICUBIC)) for i in (0, 1)]
+
+def inked(heat, alpha, tones, cover=.35, line=.55, gain=1.):
+    """A painted picture turned into a cartoon drawing: clean tones, an ink line round it."""
+    m = gaussian_filter(alpha, 1.5) > cover; d = distance_transform_edt(m) / U; tone = .7 + 3.6 * np.clip(heat * gain, 0, 1); tone = np.where(d < line, .1, np.where(d < line * 2.1, np.minimum(tone, 1.6), tone)); return np.dstack([ramp(tones, tone, 4), m * 255.])
 
 def lick(e, k, tones):
     """A flame pointing up the picture, burning thinner and breaking apart from k = 0 to 7."""
     t = k / 7
-    n = np.random.default_rng(7 + k // 3).random(8)
-    straight = .25 if e in ('ice', 'light', 'lightning') else 1       # hard, straight tongues
-    sway = np.sin(yy / 5 + k * .9) * (32 - yy) / 32 * 4 * straight
-    def tongue(x, top, base, w):
-        b = (yy - top) / (base - top)
-        return (b > 0) & (b < 1.16) & (np.abs(xx - x - sway) < w * np.clip(b, 0, 1) ** .85 * np.sqrt(np.clip((1.16 - b) / .45, 0, 1)))
-    m = tongue(16, 2 + 5 * t, 26 - 3 * t, 9.5 * (1 - .45 * t))
-    m |= tongue(16 - 6 + 2 * t, 11 + 4 * n[0], 27 - 4 * t, 5 * (1 - .6 * t)) | tongue(16 + 6 - 2 * t, 8 + 5 * n[1], 27 - 4 * t, 5 * (1 - .6 * t))
-    for i in range(k - 1):                                            # holes as it burns out, from the root up
-        m &= ~disc(10 + n[i % 8] * 12, 31 - i * 3.6, 2 + 3 * t)
-    light = 1 - np.hypot((xx - 16 - sway * .7) / 9, (yy - 23) / 17) - .35 * t
-    return cel(m, tones, light, (.42, .66, .84))
+    if e not in ('ice', 'light', 'lightning', 'earth'):
+        heat, a = art('fire_0' if e in ('fire', 'darkness', 'psychic') else 'fire_1', (k * 3 + 2) % 32, 8, 4, .32); eat = .5 + .5 * np.clip(GRAIN[3] * .8, -1, 1)
+        return inked(heat, a - t * .7 * eat, tones, .3, .5, 1.12 - .3 * t)
+    n = np.random.default_rng(7).random(8)                               # hard, straight tongues
+    def tongue(x, top, base, w): b = (yy - top) / (base - top); return (b > 0) & (b < 1.1) & (np.abs(xx - x) < w * np.clip(b, 0, 1) ** .85 * np.sqrt(np.clip((1.1 - b) / .4, 0, 1)))
+    m = tongue(16, 1 + 5 * t, 27 - 3 * t, 7.5 * (1 - .5 * t))
+    for i in range(5): m |= tongue(6 + 5 * i, 9 + 9 * n[i] + 4 * t, 29 - 4 * t, 3.6 * (1 - .6 * t))
+    if t > .4: m &= GRAIN[5] < 1.5 - 1.5 * t
+    return cel(m, tones, 1 - np.hypot((xx - 16) / 9, (yy - 23) / 20) + .12 * np.sign(np.sin(xx * 1.4 + yy * .15)), (.36, .6, .8), .05)
 
 def puff(e, k, tones):
-    """A round cartoon cloud that opens and breaks into small balls from k = 0 to 7."""
-    t = k / 7; g = np.random.default_rng(31); m = np.zeros((C, C), bool); light = np.zeros((C, C)) - 9
-    for i in range(9):
-        a = i * 2.4 + .5; d = (4.5 + 4.5 * t) * (0 if i == 0 else 1) * (.75 + .5 * g.random())
-        r = (7.4 if i == 0 else 4.2 + 2 * g.random()) * (1 - max(0, t - .3) * 1.15) * (.72 + .28 * min(1, k / 2))
-        x, y = 16 + math.cos(a) * d, 16 + math.sin(a) * d
-        ball = disc(x, y, r)
-        m |= ball
-        light = np.where(ball, np.maximum(light, 1 - np.hypot(xx - x + r * .4, yy - y + r * .45) / max(.5, r * 1.5)), light)
-    if t > .45: m &= ~disc(17, 17, 3 + 9 * (t - .45))
-    return cel(m, tones, light, (.34, .6, .86))
+    """A round cartoon cloud that opens and breaks up from k = 0 to 7."""
+    if e == 'fire': heat, a = art('boom_1', 3 + int(k * 2), 6, 4); return inked(heat, a, tones, .4, .5, 1.05)
+    heat, a = art('puff', 1 + int(k * 1.7), 4, 4, .2); lo, hi = np.percentile(heat[a > .3], (3, 98)) if (a > .3).any() else (0, 1); return inked(np.clip((heat - lo) / (hi - lo), 0, 1) * .95, a, tones, .3, .6)
+
+def orb(k, tones):
+    """A ball of gathered power: a white heart, currents that wind round it, a drawn edge."""
+    r = np.hypot(xx - 16, yy - 16) / 15; th = np.arctan2(yy - 16, xx - 16); w = np.sin(3 * th + 9 * r + k * 2.1 + 1.2 * GRAIN[k]); w2 = np.sin(5 * th - 13 * r + k + GRAIN[k + 3]); m = r < 1
+    tone = 4.6 - 3.3 * r ** 1.5 + .55 * w * S(r, .1, .5) + .8 * S(w2, .8, 1) * S(r, .2, .6); tone = np.where(r > .94, .1, np.where(r > .88, 1., tone)); return np.dstack([ramp(tones, tone), m * 255.])
+
+def flare(e, k, tones):
+    """The flare at the mouth: long and short tongues round a white heart, split and streaked."""
+    g = np.random.default_rng(300 + k); n = 13; a = np.arctan2(yy - 16, xx - 16) / (2 * np.pi) % 1; r = np.hypot(xx - 16, yy - 16) / 15.4; reach = np.zeros((C, C)); hard = e in ('ice', 'light', 'lightning', 'earth', 'thunder')
+    bend = 0 if hard else .035 * np.sin(r * 5 + k * 1.7)
+    for many, size, low in ((n, 1., .38), (29, .62, .3)):
+        turn = g.random(); far = g.uniform(.55, 1, many); u = ((a + bend + turn) % 1) * many; i = u.astype(int) % many; s = 1 - np.abs(u % 1 * 2 - 1); reach = np.maximum(reach, low * size + (far[i] * size - low * size) * s ** (1.7 if hard else 1.35))
+    m = r < reach; q = r / np.maximum(reach, .01); streak = np.sin((a + bend) * 2 * np.pi * 47 + 3 * GRAIN[k]) * S(r, .2, .5); tone = 4.7 - 3.6 * q ** 1.25 + .35 * streak + .2 * GRAIN[k + 2]; d = distance_transform_edt(m) / U
+    tone = np.where(d < .42, .1, tone); return np.dstack([ramp(tones, tone), m * 255.])
 
 def star(points, outer, inner, turn=0., x=16, y=16):
     return [(x + math.sin(math.pi * i / points + turn) * (outer if i % 2 == 0 else inner), y - math.cos(math.pi * i / points + turn) * (outer if i % 2 == 0 else inner)) for i in range(points * 2)]
@@ -197,24 +238,21 @@ def sign(e, k, tones):
     return cel(poly(star(8 if k else 6, 15, 5.5, .2 * k)), tones)
 
 def extras(e, tones):
-    out = np.zeros((C, C * 8, 4), np.uint8)
-    out[:, 0:C] = 255
-    d = np.hypot(xx - 16, yy - 16) / 16
-    out[:, C:2 * C, :3] = 255
-    out[:, C:2 * C, 3] = np.clip(np.floor((1 - d) * 6) / 6, 0, 1) ** 1.4 * 255                    # stepped, not smooth
-    out[:, 2 * C:3 * C] = np.where(poly(star(4, 15.5, 2.4))[..., None], 255, 0)
-    out[:, 3 * C:4 * C] = sign(e, 0, tones); out[:, 4 * C:5 * C] = sign(e, 1, tones)
-    out[:, 5 * C:6 * C] = np.where((np.abs(d - .84) < .1)[..., None], 255, 0)
-    return out
+    d = np.hypot(xx - 16, yy - 16) / 16; white = np.full((C, C, 4), 255.); glow = white.copy(); glow[..., 3] = np.clip(1 - d, 0, 1) ** 2 * 255
+    spark = white.copy(); spark[..., 3] = poly(star(4, 15.5, 2.4)) * 255; ring = white.copy(); ring[..., 3] = (np.abs(d - .84) < .08) * 255
+    out = [cut(q) for q in (white, glow, spark, sign(e, 0, tones), sign(e, 1, tones), ring, orb(0, tones), orb(1, tones))]; out[0][..., 3] = 255
+    q = glow.reshape(C // 2, 2, C // 2, 2, 4).mean((1, 3)); out[1] = q.astype(np.uint8); return np.concatenate(out, 1)
 
 def sheet(e):
-    tones = [rgb(h) for h in TONES[e].split()]
-    row = lambda draw: np.concatenate([draw(e, k, tones) for k in range(8)], axis=1)
-    return Image.fromarray(np.concatenate([panels(e), row(lick), row(puff), row(chunk), extras(e, tones)]), 'RGBA')
+    tones = [rgb(h) for h in TONES[e].split()]; row = lambda draw: np.concatenate([cut(draw(e, k, tones)) for k in range(8)], axis=1)
+    flares = []
+    for k in range(4):
+        f = flare(e, k, tones); m = f[..., 3] > 0; near = distance_transform_edt(~m, return_indices=True)[1]; f[..., :3] = f[..., :3][near[0], near[1]]; f[[0, -1], :, 3] = 0; f[:, [0, -1], 3] = 0; flares.append(np.clip(f + .5, 0, 255).astype(np.uint8))
+    return Image.fromarray(np.concatenate([panels(e, tones), row(lick), row(puff), row(chunk), extras(e, tones), np.concatenate(flares, 1)]), 'RGBA')
 
-def speed_lines(k, size=256):
+def speed_lines(k, size=1024):
     """Black-and-white manga lines that rush in from the edge of the screen; the middle stays clear."""
-    g = np.random.default_rng(500 + k); big = size * 2
+    g = np.random.default_rng(500 + k); big = size
     img = Image.new('RGBA', (big, big)); d = ImageDraw.Draw(img); c = big / 2
     for i in range(64):
         a = (i + g.random() * .9) / 64 * 2 * math.pi; w = .008 + .026 * g.random() ** 2; r = c * (.62 + .42 * g.random())
@@ -224,24 +262,30 @@ def speed_lines(k, size=256):
     a[..., :3] = 255
     return Image.fromarray(a, 'RGBA')
 
-def edge(k, w=160, h=90):
-    """Cartoon tongues licking in from the edges of the screen, hard-edged; drawn once per tone at growing sizes."""
+def edge(k, w=640, h=360):
+    """Cartoon tongues licking in from the edges of the screen; drawn once per tone at growing sizes. Light and dark strands inside."""
     g = np.random.default_rng(900 + k); y, x = np.mgrid[0:h, 0:w] + .5
-    a = np.arctan2((y - h / 2) / h, (x - w / 2) / w) / (2 * math.pi) + .5
-    lick = np.zeros((h, w))
-    for n, size in ((9, .5), (17, .32), (31, .18)):
+    u, v = (x - w / 2) / (w / 2), (y - h / 2) / (h / 2); inward = np.maximum(np.abs(u), np.abs(v)) * .55 + np.hypot(u, v) * .45
+    a = (np.arctan2(v, u) / (2 * math.pi) + .5 + .012 * np.sin(inward * 11 + k * 1.6)) % 1; lick = np.zeros((h, w))
+    for n, size in ((9, .44), (17, .29), (31, .18), (67, .10)):
         r = g.random(n + 1); r[-1] = r[0]; p = a * n; i = np.clip(p.astype(int), 0, n - 1); f = p - i
         lick += size * np.maximum(r[i] * (1 - f) ** 1.6, r[i + 1] * f ** 1.6)
-    inward = np.maximum(np.abs(x - w / 2) / (w / 2), np.abs(y - h / 2) / (h / 2)) * .55 + np.hypot((x - w / 2) / (w / 2), (y - h / 2) / (h / 2)) * .45
-    out = np.zeros((h, w, 4), np.uint8); out[..., :3] = 255; out[..., 3] = (inward > 1.04 - .5 * lick) * 255
+    d = inward - 1.04 + .5 * lick; strand = map_coordinates(tiled(P, P, 3, 60, g, 4), (inward * 160 % P, a * P), order=1, mode='grid-wrap')
+    shade = .90 + .10 * S(strand, -.15, .05) - .16 * S(strand, .6, .75) - .14 * (1 - S(d, .012, .02))
+    out = np.zeros((h, w, 4), np.uint8); out[..., :3] = (np.clip(shade, 0, 1) * 255)[..., None]; out[..., 3] = np.clip(d * 160 + .5, 0, 1) * 255
     return Image.fromarray(out, 'RGBA')
 
+def save(img, name):
+    p = os.path.join(OUT, name + '.png'); img.save(p, optimize=True)
+    with open(p + '.mcmeta', 'w') as f: f.write('{ "texture": { "blur": true, "clamp": true } }\n')
+
+def make(e): img = sheet(e); save(img, e); return img
+
 if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True)
-    made = {e: sheet(e) for e in TONES}
-    for e, img in made.items(): img.save(os.path.join(OUT, e + '.png'))
-    for k in range(4): speed_lines(k).save(os.path.join(OUT, f'rush_{k}.png')); edge(k).save(os.path.join(OUT, f'edge_{k}.png'))
+    os.makedirs(OUT, exist_ok=True); names = sys.argv[2:] or list(TONES)
+    with Pool(4) as p: made = p.map(make, names, chunksize=1)
+    for k in range(4): save(speed_lines(k), f'rush_{k}'); save(edge(k), f'edge_{k}')
     if len(sys.argv) > 1:
-        board = Image.new('RGB', (256 * 4 + 50, 256 * 3 + 40), (96, 120, 100))
-        for i, img in enumerate(made.values()): board.paste(img, (10 + i % 4 * 266, 10 + i // 4 * 266), img)
-        board.resize((board.width * 3 // 2, board.height * 3 // 2), Image.NEAREST).save(sys.argv[1])
+        board = Image.new('RGB', (1034 * len(made), 2048), (96, 120, 100))
+        for i, img in enumerate(made): board.paste(img, (i * 1034, 0), img)
+        board.save(sys.argv[1])

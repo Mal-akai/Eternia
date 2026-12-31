@@ -48,29 +48,21 @@ TILES = ('beam', 'shock', 'surge')
 
 # ---- fire ----
 def fire(name, seed, wid):
-    """A flame that burns for 32 pictures and begins again."""
-    wind, buoy, cool, turb = 2.2, .09, .0115, .15
-    h, w, frames, warm = 320, 256, 40, 30
-    rng = np.random.default_rng(seed); f = Fluid(h, w, -wind); T = np.zeros((h, w), np.float32); D = np.zeros_like(T); out = []
-    big = noise(h * 4, w, 34, rng, 3); big -= big.mean(1, keepdims=True); fine = noise(h * 4, w, 12, rng, 2); vein = noise(h * 6, w, 15, rng, 3)
-    for i in range((warm + frames) * 4):
-        s1 = int(i * 1.3) % (h * 3); n = big[s1:s1 + h]; g = fine[int(i * 2.1) % (h * 3):][:h]
-        base = np.exp(-(np.abs((f.x - w / 2) / (w * wid)) ** 2.6 + ((f.y - (h - 18)) / 11) ** 2)) * (1 + .5 * n)
-        T = np.maximum(T, np.clip(base * 1.3, 0, 1.15))
-        m = S(base, .1, .5); D = D * (1 - m) + vein[int(i * 2.6) % (h * 5):][:h] * m          # cooler and hotter strands
-        k = np.clip((h - 10 - f.y) / 60, 0, 1); many = T.sum(1); mid = np.where(many > 1, (T * f.x).sum(1) / (many + 1e-3), w / 2)
-        f.step(1., fy=-buoy * T, fx=turb * (big[s1 + 40:s1 + 40 + h] + .5 * g) * k - (f.x - w / 2) / w * .12 * (T > .05) - ((mid - w / 2) * .004)[:, None], curl=.3, drag=.03, swell=.012 * np.clip(base - .4, 0, 1))
-        T = f.carry(T, 1.); D = f.carry(D, 1.)
-        T = np.clip(T - cool * (.6 + .8 * np.clip((h - f.y) / h, 0, 1) ** 1.5) - .004 * (1 - np.clip(T, 0, 1)), 0, 2)
-        if i % 4 == 3 and i >= warm * 4: out.append((T.copy(), D.copy()))
-    T = np.stack([o[0] for o in out]); D = np.stack([o[1] for o in out])
-    for A in (T, D):
-        for j in range(8): b = (j + 1) / 9; A[j] = A[j] * b + A[32 + j] * (1 - b)
-    pics = []
-    for t, d in zip(T[:32], D[:32]):
-        a = np.clip((t - .05 + .05 * d) * 8, 0, 1) * S(f.y, 0, 26) * S(h - 7 - f.y - ((f.x - w / 2) / (w * wid)) ** 2 * 13 + 5 * vein[:h], 0, 20)
-        heat = np.clip(t * .8 + .32 * d * S(t, .1, .6) + .03, .1, 1)
-        pics.append(small(heat, a, 160, 128))
+    """A cartoon flame that burns for 32 pictures and begins again: curling tongues in nested tones, and licks that tear off and rise."""
+    g = np.random.default_rng(seed); h, w = 320, 256; Y, X = np.mgrid[0:h, 0:w].astype(np.float32); y = (h - 14 - Y) / (h - 34); x = (X - w / 2) / (w / 2); T = 2 * np.pi; pics = []
+    tongues = [(0, .98, .44 * wid / .16, 0)] + [(sd * g.uniform(.26, .34) * wid / .16, g.uniform(.52, .74), g.uniform(.22, .30) * wid / .16, g.uniform(0, 1)) for sd in (-1, 1)] + [(sd * g.uniform(.44, .54) * wid / .16, g.uniform(.26, .40), .17 * wid / .16, g.uniform(0, 1)) for sd in (-1, 1)]
+    licks = [(g.uniform(-.24, .24), g.uniform(.45, .7), g.uniform(.05, .09), i / 4 + g.uniform(0, .1)) for i in range(4)]
+    for f in range(32):
+        q = f / 32; V = np.zeros((h, w), np.float32)
+        bend = lambda c, p: c * (1 - .45 * np.clip(y, 0, 1)) + np.clip(y, 0, 1.2) ** 1.25 * (.20 * np.sin(T * (y * 1.05 - 2 * q + p)) + .07 * np.sin(T * (y * 2.3 - 4 * q + p * 3)))
+        for c, tall, wide, p in tongues:
+            top = tall * (.86 + .10 * np.sin(T * (2 * q + p)) + .05 * np.sin(T * (5 * q + p * 2))); u = np.clip(y / top, -.2, 1.2)
+            half = wide * np.clip(1 - u, 0, 1) ** .72 * np.sqrt(np.clip((u + .06) / .42, 0, 1)) ; v = (1 - np.abs(x - bend(c, p)) / np.maximum(half, 1e-3)) * np.clip((1 - u) * 5, 0, 1); V = np.maximum(V, np.clip(v, 0, 1) * (1 - .35 * np.clip(u, 0, 1)))
+        for c, start, r, p in licks:
+            k = (2 * q + p) % 1; yy = start + .5 * k; rr = r * np.sin(np.pi * min(1, k * 1.15 + .12)) if k < .82 else 0
+            if rr > .004: u = (y - yy) / (rr * 2.4); half = rr * 1.5 * np.sqrt(np.clip(1 - u * u, 0, 1)) * np.clip(1 - u * .55, 0, 2); V = np.maximum(V, np.clip(1 - np.abs(x - bend(c, p)) / np.maximum(half, 1e-3), 0, 1) * .62)
+        a = np.clip(V * 5, 0, 1) * (np.abs(x) < .97); soft = gaussian_filter(V, 9) * .7 + V * .3; heat = .30 + .82 * soft - .34 * np.clip(y - .08, 0, 1) + .10 * np.exp(-((y - .16) / .16) ** 2) * S(soft, .3, .7)
+        pics.append(small(gaussian_filter(np.clip(heat, .31, 1), 1.5), gaussian_filter(a, 1.2), 160, 128))
     save(name, pics, 8)
 
 # ---- billows: explosions and smoke ----
@@ -116,12 +108,13 @@ def boom(name, seed):
         t = (f + 1) / frames; e = max(1 - (1 - t) ** 4.5, .2); puffs = []
         for v, d, rad, late, i in P:
             q = d * e; puffs.append((v[0] * q, v[1] * q - .06 * t * t, v[2] * q * .8, rad * min(1, .35 + 1.1 * e) * (1.12 if late == 0 else 1 - .6 * S(t, .3, .9)), t * 1.1 + late, i))
-        Z, C, Q = lumps(ss, puffs, cl); L = shade(Z, ss)
-        glow = np.clip(.75 * (1 - S(C, .08, .42)) + .5 * S(Q, .45, 1.), 0, 1)                     # hollows and seams glow, crowns cool first
-        heat = (1.14 - .84 * S(t, 0, .78)) * (.42 + .62 * glow) - .26 * S(t, .05, .6) * (1 - glow) + .22 * (L - .5) - .2 * S(r, .25, .95) * t ** .5
-        heat = np.maximum(heat, .03 + .3 * L * (.4 + .6 * S(C, .05, .5)))                         # cold smoke, lit from above
+        Z, C, Q = lumps(ss, puffs, cl, .16, 1.5); L = gaussian_filter(shade(Z, ss), 2)
+        ball = 1 - S(Q, .55, 1.)                                                                  # each billow a clean round shape with a darker seam round it
+        heat = 1.02 - .84 * S(t, .02, .85) + .42 * (L - .55) - (.10 + .16 * S(t, 0, .4)) * (1 - ball) - .26 * S(r, .15, .95) * S(t, 0, .3)
+        heat = np.maximum(heat, .02 + .30 * L * (.5 + .5 * ball))                                 # cold smoke, lit from above
         hole = cl(xx * 3.5 + seed, yy * 3.5 + 9, np.full((ss, ss), t * 1.5 + seed, np.float32))   # and it tears apart
-        gone = S(t, .38, 1.12) * 1.3; a = (Z > -8) * np.clip((hole * 1.1 + .25 * (1 - r) + .16 - gone) * (6 - 3.5 * t), 0, 1) * (1 - S(r, .93, 1.))
+        gone = S(t, .45, 1.25) * 1.2; a = (Z > -8) * np.clip((gaussian_filter(hole, 5) * 1.1 + .25 * (1 - r) + .16 - gone) * (6 - 3.5 * t), 0, 1) * (1 - S(r, .93, 1.))
+        heat = gaussian_filter(heat, 1.5); a = gaussian_filter(a, 3)
         pics.append(small(np.clip(heat, 0, 1), a, n, n))
     save(name, pics, 6)
 
@@ -134,9 +127,9 @@ def puff(name, seed):
     for f in range(frames):
         t = (f + .5) / frames; e = .6 + .4 * t ** .6
         Z, C, Q = lumps(ss, [(v[0] * d * e, v[1] * d * e - .05 * t, v[2] * d * e, q * (.75 + .3 * t), t * 1.4, i) for v, d, q, i in P], cl, .42, 2.2); L = shade(Z, ss)
-        L = gaussian_filter(L, 3); heat = .20 + .46 * L * (.6 + .4 * S(C, .05, .5)) + .10 * S(Q, .6, 1)
+        L = gaussian_filter(L, 5); heat = .20 + .46 * L * (.6 + .4 * S(C, .05, .5)) + .10 * S(Q, .6, 1)
         hole = cl(xx * 3 + 4, yy * 3 + 9, np.full((ss, ss), t * 1.6 + 2, np.float32)); a = (Z > -8) * np.clip((hole * 1.0 + .55 * (1 - r) + .16 - 1.2 * S(t, .3, 1.15)) * 2, 0, 1) * np.exp(-(r / .66) ** 4) * (1 - .6 * S(gaussian_filter(Q, 3), .5, 1.)) * (1 - S(r, .9, 1.))
-        pics.append(small(heat, a, n, n))
+        pics.append(small(gaussian_filter(heat, 3), gaussian_filter(a, 3), n, n))
     save(name, pics, 4)
 
 # ---- lightning ----
@@ -249,7 +242,7 @@ def surge(name, seed):
     n = tiled(h, w, 2, 22, g, 5); m = tiled(h, w, 3, 46, g, 4); Y, X = np.mgrid[0:h, 0:w]
     lick = map_coordinates(m, ((Y + 10 * n) % h, (X + 26 * n * y + 40 * y * y) % w), order=1, mode='grid-wrap')
     d = .62 + .28 * n + .3 * lick - y * 1.05; a = S(d, 0, .22) * (1 - S(y, .86, 1.)) * S(y - .05 - .035 * m, 0, .10)
-    save(name, [(np.clip(.16 + d * .95 + .22 * lick, 0, 1), a)], 1)
+    save(name, [(gaussian_filter(np.clip(.22 + d * .85 + .12 * lick, 0, 1), 5, mode=('nearest', 'wrap')), gaussian_filter(a, 3, mode=('nearest', 'wrap')))], 1)
 
 def beam(name, seed):
     """The inside of a beam: strands of energy that run along it (top to bottom) and repeat both ways."""
