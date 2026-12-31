@@ -10,6 +10,15 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - Four new four-letter Guild tales with Legendary finales, appended after all 93 old entries. Updated bounties registry and hunting guide. Validated JSON, unchanged prefix and unique IDs; rewards and ranks provisional, in-game pacing pending.
 
+# Dragons fixed: slimmer, alive, smoother — 30 Dec 2026
+
+Author: Claude. Reported by GOD/Noxys: "chubby laggy messes with no visuals".
+
+- **Fixed: a big dragon vanished when you stood close.** The game only looked at its middle, so a Titan's neck or wings over your head were never drawn. This held for every creature with an Eternia model.
+- **Less lag:** four dragons fighting a player they could not reach took **14.7 ms** of every server tick, now **5.7 ms**. The path search judged the same blocks hundreds of times (`Pathfinding`). Dragons are also cheaper to draw: **about 45% more frames** with four on screen in a test without a graphics card.
+- **Dragons move like living things again.** Lost in the move to 26.3 and now back: the head and neck **follow you**, the body **leans into turns**, feet find uneven ground, eyes blink, and sleeping dragons lower their heads. The tail sways.
+- **Tanks and Powerhouses are slimmer,** with longer necks. New dragons are Tanks **20%** of the time (was 30%).
+- **Fixed: a dragon that changed its model while in view** kept the joints of the old one and was pulled out of shape.
 # Shooting stars that light up the sky — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
