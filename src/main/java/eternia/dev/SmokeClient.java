@@ -75,10 +75,11 @@ public final class SmokeClient {
         if (WingShots.ACTIVE) { WingShots.tick(mc); return; }
         if (LawShots.ACTIVE) { LawShots.tick(mc); return; }
         if (StarShots.ACTIVE) { StarShots.tick(mc); return; }
+        if (FxShots.ACTIVE) { FxShots.tick(mc); return; }
         if (DisasterShots.ACTIVE) { DisasterShots.tick(mc); return; }
         if (BreathShots.ACTIVE) { BreathShots.tick(mc); return; }
         if (WeatherShots.ACTIVE) { WeatherShots.tick(mc); return; }
-        if (ticks < 0) { ticks = 0; LOG.info("Eternia smoke: key codes J={} K={} R={} mouse left={} right={}  character key bound to {}", InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_R, InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT,
+        if (ticks < 0) { ticks = 0; LOG.info("Eternia smoke: effect colours {}", eternia.vfx.Glow.test()); LOG.info("Eternia smoke: key codes J={} K={} R={} mouse left={} right={}  character key bound to {}", InputConstants.KEY_J, InputConstants.KEY_K, InputConstants.KEY_R, InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT,
             keyName("key.eternia.character")); }
         // Half a second into the skills page step, once it has been drawn: open what the ability always gives, for the screenshot.
         if (step == 15 && codexPage == 0 && ticks % 50 == 10) click(mc, eternia.codex.Codex.contentX() + 60, eternia.codex.Codex.contentY() + 66);

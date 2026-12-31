@@ -30,7 +30,7 @@ x and z count from Refuge Court, before turning; north is up the pass. The city 
 The **wagoners** in **Veyr** and in **Ordel** drive up. The first ride is free, then 1 silver. **Every ride out of Serevan is free.** As in the lore there is no direct road to Keldran, Harth or Thessa.
 
 ## People
-PEOPLECOUNT people, 25 of them named, with 28 favours, city news and stories of their own. They live by the rules in [PEOPLE.md](PEOPLE.md). Tallis Thornbury, Serevan's observer, lives in Veyr and is not here twice. Veyr's Merit and citizenship do not count here.
+153 people, 25 of them named, with 28 favours, city news and stories of their own. They live by the rules in [PEOPLE.md](PEOPLE.md). Tallis Thornbury, Serevan's observer, lives in Veyr and is not here twice. Veyr's Merit and citizenship do not count here.
 
 The council, the Winter Safeguard and the Court of Passage are talk and rooms for now, not a system.
 

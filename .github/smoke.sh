@@ -45,6 +45,7 @@ grep -q "Eternia smoke: thessa OK" smoke-server.log || fail "the city Thessa: $(
 grep -q "Eternia smoke: keldran OK" smoke-server.log || fail "the city Keldran: $(grep -o "keldran FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: harth OK" smoke-server.log || fail "the city Harth: $(grep -o "harth FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: serevan OK" smoke-server.log || fail "the city Serevan: $(grep -o "serevan FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: settlements OK" smoke-server.log || fail "settlements of players: $(grep -o "settlements FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: great houses OK" smoke-server.log || fail "citizens and Great Houses: $(grep -o "great houses FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "mimics FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls: $(grep -o "living souls FAILED.*" smoke-server.log | head -1)" smoke-server.log
@@ -108,6 +109,7 @@ grep -q "Eternia UI step done" smoke-client.log || fail "the client never finish
 grep -q "Unable to bake .*'eternia" smoke-client.log && fail "a model of ours is broken and shows as a purple block: $(grep -o "Unable to bake .*'eternia.*" smoke-client.log | head -1)" smoke-client.log
 # Tests that run when the player joins: in both halves.
 grep -q "Eternia smoke: enchantment visuals OK" smoke-client.log || fail "enchantment visuals: $(grep -o "enchantment visuals FAILED.*" smoke-client.log | head -1)" smoke-client.log
+grep -q "Eternia smoke: effect colours OK" smoke-client.log || fail "effect colours: $(grep -o "effect colours FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: enchanting table OK" smoke-client.log || fail "enchanting table: $(grep -o "enchanting table FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: skill weather OK" smoke-client.log || fail "skill weather: $(grep -o "skill weather FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep "Eternia smoke: keys:" smoke-client.log | grep -qv FAILED || fail "dungeon keys, stairs or monsters: $(grep -o "keys:.*" smoke-client.log | head -1)" smoke-client.log

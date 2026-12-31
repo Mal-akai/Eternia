@@ -6,7 +6,8 @@ import net.neoforged.neoforge.common.NeoForge;
 
 @Mod("eternia")
 public final class Eternia {
-    public Eternia(IEventBus bus) {
+    public Eternia(IEventBus bus, net.neoforged.fml.ModContainer mod) {
+        eternia.vfx.VisualSettings.register(bus, mod);
         new eternia.artisans.Artisans(bus);
         new com.eternia.glory.GloryMod(bus);
         new com.eternia.dungeons.EterniaDungeons(bus);
@@ -35,6 +36,7 @@ public final class Eternia {
         eternia.city.town.Town.ALL.add(new eternia.city.harth.Harth());
         eternia.city.town.Town.ALL.add(new eternia.city.serevan.Serevan());
         eternia.city.town.Town.register();
+        eternia.settle.Settle.register(bus);
         eternia.world.NatureControl.register(bus);
         eternia.world.Disasters.register(bus);
         eternia.world.SkillWeather.register(bus);

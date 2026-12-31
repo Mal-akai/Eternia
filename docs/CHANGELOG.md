@@ -1,3 +1,15 @@
+# Dangers for your city, and what stops them — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Raiders, earthquakes and storms** come for a Village, Town or City. You get **3 minutes of warning**, and they only come while you or a friend are there. A drought or a hard winter now costs your farms too.
+- **Every danger has an answer from science and one from magic:** Arc Tower or Ward Stone, Steadying Engine or Stone Circle, Glasshouse or Hearth Shrine. An engineer or a mage has to work there. Build both for the best protection.
+- **Science needs research, magic needs spells you know.**
+- New **Safety** page at the banner: what threatens you, what protects you, what is missing.
+- **The city's book** remembers the great days, and people talk about them, even in Veyr.
+- Broken blocks are mended by your builders. **Beating raiders pays coins** and makes everyone proud.
+- For testing: raiders, earthquake and storm buttons under World in the playtest menu (key U).
+
 # Pictures for 619 more skills — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
@@ -13,7 +25,7 @@ Author: Claude, from Aristotle's Serevan lore. Requested by GOD/Noxys.
 - **The sixth and last city.** An old wall closes a pass between two peaks, and behind it the city steps down the mountain in terraces. **Two dark towers and a lit window** over the gate: you can see it from far away.
 - **Ride there:** the **wagoner** in Veyr or Ordel. **The first ride is free**, later ones cost 1 silver. **Every ride out of Serevan is free.** `/serevan` says where it is.
 - **Walk on the wall:** the steps are behind the gate, left and right. The **High Walk** leads up to the beacon.
-- **PEOPLECOUNT people live there**, 25 of them with a name and a story, with **28 new favours**. Find four missing blankets, settle the Winter Safeguard, or bring Kett some blue for the sky.
+- **153 people live there**, 25 of them with a name and a story, with **28 new favours**. Find four missing blankets, settle the Winter Safeguard, or bring Kett some blue for the sky.
 - **Need a bed?** The Open Refuge costs nothing.
 - **74 new blocks to build with:** dark pass stone in three ages, slates with and without snow, painted beams, glowing windows, quilts, sleds, cairns, lamps and more.
 - **Nobody rules Serevan**, and no player can. It is only built on land nobody has ever been to.
@@ -36,6 +48,28 @@ Author: Claude, from Aristotle's Harth lore. Requested by GOD/Noxys.
 - **New shops:** rivets and chain, boots, a sharpener, a foundry that buys raw ore, charcoal, copper, a carpenter, and Bramble's, where nothing is scrap until it has been checked twice.
 - **72 new blocks to build with:** basalt, shale and clay tiles, framed plaster, shutters, miner's lamps, ore carts, forges and more. The mason and the carpenter sell them, or you craft them.
 - Keldran is only built on land nobody has ever been to. A world with no fitting hills goes without.
+
+# Brighter, flashier magic — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys ("huge flashy visuals").
+
+- **Every spell and ability effect is much brighter and more colourful.** They were drawn with a dark, dirty rim since the move to Minecraft 26.3; now they are made of light.
+- **Hits are big moments:** explosions, rays, shock rings, sparks and light on the ground, each in the colour of its element. Real flames, tall ice, lightning with branches, black smoke for Darkness.
+- **Bolts fly almost twice as fast**, so the hit shows closer to when it does its damage. Damage and reach are the same as before.
+- **New page: Options, Eternia Visuals.** Effects from Low to OVERDRIVE, brightness, colour, screen flashes, camera shake and view distance. **On a slow PC, press Slow PC.** Effects also ease off by themselves while the game runs slowly.
+- Not changed: dragon breath, shooting stars, weather, blocks and items.
+
+# Your own city: the settlers' camp — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Craft a City Banner** (2 gold ingots, 3 wool, a book, a log) and plant it on open, flat ground. **Four settlers** walk in, put up a City Store and two tents, and start gathering.
+- **They do the work.** They bring wood, stone, food and metal to the City Store and build block by block. You pick what and where with the **Builder's Wand**. It also fills walls and floors from the store, and copies something you built yourself.
+- **Camp, Village, Town, City:** 16 buildings, drawn in the wood and stone of six kinds of land, with trodden paths between them. Up to 36 people, each with a bed, a job and things to say.
+- **Trade Post:** order wood, stone, food and metal **from Veyr for coins**, and sell what you have too much of. It arrives at once.
+- **Mood:** food, beds, an inn, a garden. **Damage is mended by your builders.** With no food or no repairs people leave, and an empty city becomes a **ruin** that anyone can claim.
+- **Time only counts while you or a friend are playing.** `/settlement` opens the page; `/settlement name` and `/settlement friend` do what they say.
+- Two new steps in the guide. For testing: six buttons under World in the playtest menu (key U).
 
 # Veyr stays an NPC city — 31 Dec 2026
 

@@ -1,0 +1,33 @@
+{
+  "_doc": "Settlements that players found. Rules and how to extend: docs/SETTLEMENTS.md. The drawings are in eternia.settle.Plans; 'stage' is the stage a building needs (0 camp to 3 city), 'jobs' the trades that work there, 'gives' what the page says, 'guard' the danger it answers (raid, ground, harvest), 'way' science or magic, 'asks' what a player has to know first.",
+  "stages": [
+    {"title": "Camp", "radius": 40, "people": 8, "builders": 1, "homes": 0, "needs": {}, "bring": "", "count": 0},
+    {"title": "Village", "radius": 56, "people": 16, "builders": 2, "homes": 0, "crew": 6, "needs": {"cottage": 1, "lodge": 1, "quarry": 1, "farm": 1}, "bring": "", "count": 0},
+    {"title": "Town", "radius": 72, "people": 26, "builders": 3, "crew": 12, "needs": {"cottage": 3, "well": 1, "mine": 1, "inn": 1, "tower": 1}, "bring": "eternia:magisteel_ingot", "count": 4},
+    {"title": "City", "radius": 96, "people": 36, "builders": 4, "crew": 22, "needs": {"hall": 1, "townhouse": 3, "smithy": 1, "garden": 1, "storehouse": 1, "tower": 2}, "bring": "eternia:orichalcum_ingot", "count": 4}
+  ],
+  "buildings": {
+    "tent": {"title": "Tent", "icon": "minecraft:white_wool", "stage": 0, "gives": "**2 beds.** Quick and cheap."},
+    "cottage": {"title": "Cottage", "icon": "minecraft:red_bed", "stage": 0, "gives": "**4 beds**, and people like living in it."},
+    "store": {"title": "City Store", "icon": "eternia:city_store", "stage": 0, "gives": "Where everything your people gather is kept."},
+    "lodge": {"title": "Woodcutters' Lodge", "icon": "minecraft:iron_axe", "stage": 0, "jobs": ["woodcutter", "woodcutter"], "gives": "2 woodcutters bring {+wood}."},
+    "quarry": {"title": "Quarry", "icon": "minecraft:iron_pickaxe", "stage": 0, "jobs": ["quarrier", "quarrier"], "gives": "2 workers bring {+stone}."},
+    "farm": {"title": "Farm", "icon": "minecraft:wheat", "stage": 0, "jobs": ["farmer", "farmer"], "gives": "2 farmers bring {+food} for 16 people."},
+    "trade": {"title": "Trade Post", "icon": "minecraft:chest", "stage": 0, "jobs": ["trader"], "gives": "{+Order wood, stone, food and metal from Veyr} for coins, and sell what you have too much of."},
+    "well": {"title": "Well", "icon": "minecraft:water_bucket", "stage": 0, "mood": 6, "gives": "{+Mood +6.} A place to meet."},
+    "mine": {"title": "Mine", "icon": "minecraft:raw_iron", "stage": 1, "jobs": ["miner", "miner"], "gives": "2 miners bring {+metal}. Lanterns and tools need it."},
+    "inn": {"title": "Inn", "icon": "minecraft:mushroom_stew", "stage": 1, "jobs": ["innkeeper"], "mood": 10, "gives": "{+Mood +10}, 4 beds, and warm meals for you."},
+    "tower": {"title": "Watchtower", "icon": "minecraft:bow", "stage": 1, "jobs": ["guard"], "mood": 4, "gives": "A guard {+shoots monsters} within 32 blocks. {+Mood +4.}"},
+    "storehouse": {"title": "Storehouse", "icon": "minecraft:barrel", "stage": 1, "room": 1500, "gives": "The City Store holds {+1,500 more} of everything."},
+    "garden": {"title": "Garden", "icon": "minecraft:poppy", "stage": 1, "mood": 6, "gives": "{+Mood +6.} A tree, flowers and benches."},
+    "townhouse": {"title": "Town House", "icon": "minecraft:blue_bed", "stage": 2, "gives": "**6 beds** on two floors."},
+    "smithy": {"title": "Smithy", "icon": "minecraft:anvil", "stage": 2, "jobs": ["smith"], "gives": "A smith who {+mends your gear}. Everyone works {+15% faster} with good tools."},
+    "hall": {"title": "City Hall", "icon": "minecraft:bell", "stage": 2, "jobs": ["official"], "mood": 8, "gives": "{+Mood +8.} Needed to become a **City**."},
+    "arc": {"title": "Arc Tower", "icon": "minecraft:lightning_rod", "stage": 1, "jobs": ["engineer"], "guard": "raid", "way": "science", "asks": "tech:w3:Arc Weapons", "gives": "{+Lightning strikes monsters} within 28 blocks and jumps to the next. Uses a little **metal**."},
+    "ward": {"title": "Ward Stone", "icon": "minecraft:amethyst_cluster", "stage": 1, "jobs": ["mage"], "guard": "raid", "way": "magic", "asks": "spells:3", "gives": "{+Hurts and slows monsters} within 22 blocks. {+Raiders can't break buildings near it.} Uses a little **food**."},
+    "engine": {"title": "Steadying Engine", "icon": "minecraft:piston", "stage": 2, "jobs": ["engineer"], "guard": "ground", "way": "science", "asks": "tech:p3:Arcana Generator", "gives": "{+85% less damage} from **earthquakes and storms**. Its wheel swings against the ground, and lightning goes there."},
+    "circle": {"title": "Stone Circle", "icon": "minecraft:chiseled_stone_bricks", "stage": 2, "jobs": ["mage"], "guard": "ground", "way": "magic", "asks": "spells:5", "gives": "{+85% less damage} from **earthquakes and storms**. A mage asks the ground nicely."},
+    "glasshouse": {"title": "Glasshouse", "icon": "minecraft:glass", "stage": 1, "jobs": ["engineer", "farmer"], "guard": "harvest", "way": "science", "asks": "tech:p2:Steam Boiler", "gives": "{+Drought and frost can't touch your food.} One more farmer works in it."},
+    "shrine": {"title": "Hearth Shrine", "icon": "minecraft:campfire", "stage": 1, "jobs": ["mage"], "mood": 6, "guard": "harvest", "way": "magic", "asks": "spells:3", "gives": "{+Drought and frost can't touch your food.} {+Mood +6.}"}
+  }
+}

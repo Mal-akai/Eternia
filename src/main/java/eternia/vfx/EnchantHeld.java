@@ -261,7 +261,7 @@ public final class EnchantHeld {
         /** A glowing cube turned with the item, like one more of its own pixels. */
         void cube(Vector3f c, float size, int rgb, float alpha) {
             if (size <= 1e-5f || alpha <= .02f) return;
-            int color = (int) (Math.min(1, alpha) * 255) << 24 | rgb & 0xffffff;
+            int color = (int) (Math.min(1, alpha) * 255) << 24 | Glow.vivid(rgb & 0xffffff);
             float s = size / 2;
             face(c, x, y, z, s, color); face(c, y, x, z, -s, color);
             face(c, y, z, x, s, color); face(c, z, y, x, -s, color);
