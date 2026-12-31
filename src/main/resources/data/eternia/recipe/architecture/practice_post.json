@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:hay_block",
+    "minecraft:stick",
+    "minecraft:white_wool"
+  ],
+  "result": {
+    "id": "eternia:practice_post",
+    "count": 1
+  }
+}

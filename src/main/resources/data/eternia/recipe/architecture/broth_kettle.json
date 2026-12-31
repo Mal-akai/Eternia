@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cauldron",
+    "minecraft:campfire",
+    "minecraft:carrot"
+  ],
+  "result": {
+    "id": "eternia:broth_kettle",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:birch_log",
+    "minecraft:oak_log",
+    "minecraft:spruce_log"
+  ],
+  "result": {
+    "id": "eternia:timber_stack",
+    "count": 3
+  }
+}

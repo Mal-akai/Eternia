@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "eternia:wine_boards",
+    "count": 2
+  }
+}

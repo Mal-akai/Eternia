@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:birch_planks",
+    "minecraft:paper",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "eternia:dispatch_board",
+    "count": 2
+  }
+}

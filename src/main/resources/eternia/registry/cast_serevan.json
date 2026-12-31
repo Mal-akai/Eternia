@@ -1,0 +1,859 @@
+{
+ "_doc": "The named people of Serevan, from docs/lore/SEREVAN.md. Same rules as cast.json: ids never change, saves and friendships use the slots. Tallis Thornbury lives in Veyr and is not here twice.",
+ "city": "serevan",
+ "government": "held_pass_council",
+ "people": {
+  "teren": {
+   "slot": "serevan_teren",
+   "name": "Teren Oakhardt",
+   "title": "Marshal of the Held Pass",
+   "role": "official",
+   "temper": "brave",
+   "kin": "Kern",
+   "size": 1.06,
+   "look": "2 short 6 2 full winterwool 12",
+   "holds": "minecraft:brick",
+   "hello": [
+    "Are you warm? Good. Then we can talk. {-If you're not warm, we can't.}",
+    "Mind the draught. I've been meaning to fix that draught for nine years."
+   ],
+   "about": [
+    "My mother mended sheets and I mended doors. Then one day they gave me the biggest door in the mountains.",
+    "I can make loose things stay put. Slates, shutters, hats. {-Not people.} I've tried."
+   ],
+   "tip": [
+    "**The gate is never locked.** If you're caught in the snow, walk to the light over it. That's what it's for."
+   ],
+   "chat": [
+    "The stone can wait. Get the people warm first.",
+    "There are six seats in the hall and none of them is mine. I've got the chair at the side. It wobbles. I like it.",
+    "If I can't explain an order the day after, I had better think again the day before.",
+    "Vessa wants it fast, Lira wants it written down. They're both right. I've got a headache."
+   ],
+   "work": [
+    "Who's checked the north shutters? ...Again?",
+    "No, YOU sit down. I'll carry it."
+   ],
+   "ask": [
+    [
+     "Do you rule Serevan?",
+     "{-No.} I run the wall and the shovels. **Six people vote, and I'm not one of them.** If they send me home, I go home. I've got a leaking roof there anyway."
+    ],
+    [
+     "What is the Winter Safeguard?",
+     "A plan: mend the roofs, fill the stores, and do it **before** the snow. It says how much, and it says when it **stops**. Lira wrote that last part. In red. Twice."
+    ],
+    [
+     "What does the emblem mean?",
+     "Two peaks and a lit window. People think it's a fortress. {+It's somebody waiting up.}"
+    ]
+   ]
+  },
+  "vessa": {
+   "slot": "serevan_vessa",
+   "name": "Vessa Ridge",
+   "title": "Captain of the Pass Watch",
+   "role": "captain",
+   "temper": "brave",
+   "kin": "Darrin",
+   "size": 1.04,
+   "look": "3 tied 0 3 - passwatch 7",
+   "holds": "minecraft:spyglass",
+   "hello": [
+    "Stand easy. That's not an order. ...Fine, it's an order.",
+    "You came up the road in those shoes?"
+   ],
+   "about": [
+    "Twenty-two winters on this wall. I've drawn my sword twice. Once was to cut a cake."
+   ],
+   "tip": [
+    "**Lost? Ask me or anyone in slate blue** and we'll light the way.",
+    "One horn is supper. Three is wolves. Four is snow. {-If you hear five, somebody is showing off.}"
+   ],
+   "chat": [
+    "Hold the pass, not the person.",
+    "Clear orders save lives. I say that a lot. I'd like to say it less and be listened to more.",
+    "A hero is what you need when nobody did the list.",
+    "The best night on the wall is the one with nothing in the book."
+   ],
+   "work": [
+    "Tell the next watch.",
+    "Quiet. I like quiet."
+   ],
+   "ask": [
+    [
+     "Would you like more power?",
+     "For **one winter**, with the end date written on the first page. Lira says that's how it always starts. She's not wrong. That's why I want the date."
+    ],
+    [
+     "Who are you guarding against?",
+     "Mostly February."
+    ]
+   ]
+  },
+  "soren": {
+   "slot": "serevan_soren",
+   "name": "Soren Dell",
+   "title": "Commander of Relief",
+   "role": "official",
+   "temper": "shy",
+   "kin": "Hella",
+   "size": 1.0,
+   "look": "1 shaggy 0 2 whiskers sash 9",
+   "holds": "minecraft:red_dye",
+   "hello": [
+    "Oh. Hello. Sit there. No, the soft one. The other's for people I'm cross with.",
+    "Do you need something, or are you being polite?"
+   ],
+   "about": [
+    "I ran a clinic. Then somebody asked me to run toward an avalanche. I said yes before I'd heard the whole question."
+   ],
+   "tip": [
+    "**The sled at the Relief Service** goes out for anyone. We don't ask who. We ask where."
+   ],
+   "chat": [
+    "I ask people if I may help them. It takes two seconds. You'd be amazed how fast people forget it in a hurry.",
+    "We went to Ordel once, in the bad winter, with eleven sleds. They still send jars. I've got so many jars.",
+    "Hella Pines' boy drives my best sled. She voted against my budget and then she brought us soup."
+   ],
+   "work": [
+    "Rope, blanket, lantern, biscuit. Rope, blanket...",
+    "May I look at that? Thank you."
+   ],
+   "ask": [
+    [
+     "Who gets help first?",
+     "Whoever is coldest. **Not whoever is loudest, and not whoever has a uniform.** That's written on the sled. On both sides, in case it tips over."
+    ]
+   ]
+  },
+  "brask": {
+   "slot": "serevan_brask",
+   "name": "Brask Fen",
+   "title": "Master of Works",
+   "role": "mason",
+   "temper": "grumpy",
+   "kin": "Teren",
+   "size": 1.03,
+   "look": "3 balding 7 0 full aproned 10",
+   "holds": "minecraft:iron_pickaxe",
+   "hello": [
+    "Don't lean on that. Don't lean on THAT either.",
+    "If you hear a crack, it's the ice. If you hear two, it's me."
+   ],
+   "about": [
+    "Forty years I've been mending this wall. It's older than the city. It's older than everybody. It's the only one here who doesn't complain."
+   ],
+   "tip": [
+    "Look at the wall. **Dark and mossy, that's the first folk. Blue-grey, that's the first winters. Pale mortar, that's me.** Now you can read it."
+   ],
+   "chat": [
+    "You can't schedule a wall to heal itself.",
+    "Everyone wants a new tower. Nobody ever came to me and said: Brask, let's do the drains.",
+    "I marked every loose stone with chalk. Then it rained. I start again Monday.",
+    "I gave a boy a hammer and he asked where the enemy was. I showed him the gutter."
+   ],
+   "work": [
+    "Tap. Tap. ...No. Tap. There she is.",
+    "Who used the good mortar for a SNOWMAN?"
+   ],
+   "ask": [
+    [
+     "Will the wall hold?",
+     "It held yesterday. {-That's not the same thing.} It'll hold if they pay the masons. Put that in your Codex."
+    ]
+   ]
+  },
+  "lira": {
+   "slot": "serevan_lira",
+   "name": "Lira Sallow",
+   "title": "Delegate for the Court and the Lanterns",
+   "role": "official",
+   "temper": "proud",
+   "kin": "Kara",
+   "size": 0.98,
+   "look": "4 bob 3 1 - sash 1",
+   "holds": "minecraft:writable_book",
+   "hello": [
+    "Is it written down? No? Then it's a rumour with boots on.",
+    "You may ask me anything. I may ask for the receipt."
+   ],
+   "about": [
+    "My grandmother came over this pass with two children and a kettle. I've still got the kettle. It's the reason I'm difficult."
+   ],
+   "tip": [
+    "**Every sack in the Pass Stores has a number.** Go to the inspection counter and ask. You don't need a reason."
+   ],
+   "chat": [
+    "The people living here are not supplies.",
+    "An emergency with no end date isn't an emergency. It's a hobby.",
+    "I like Teren. That's exactly why I check his sums.",
+    "They call me the brake. Have you ever driven DOWN this road without one?"
+   ],
+   "work": [
+    "Page four. 'As necessary.' WHO says necessary?",
+    "No date. Back it goes."
+   ],
+   "ask": [
+    [
+     "What do you want?",
+     "For the winter plan to have a **price**, a **list** and a **last day**. Two out of three isn't a plan, it's a mood."
+    ]
+   ]
+  },
+  "hella": {
+   "slot": "serevan_hella",
+   "name": "Hella Pines",
+   "title": "Delegate for the Fold and the Barracks",
+   "role": "official",
+   "temper": "cheerful",
+   "kin": "Edda",
+   "size": 1.01,
+   "look": "0 tied 4 0 - aproned 7",
+   "holds": "minecraft:wheat",
+   "hello": [
+    "Have you eaten? That's not a greeting, that's a question.",
+    "Come in, come in. Don't mind the flour. It's on everyone eventually."
+   ],
+   "about": [
+    "They call it the Old Barracks. There's been no soldier in my kitchen for sixty years. There's been a goat, though."
+   ],
+   "tip": [
+    "**Homes are open to everyone** here. Come in and get warm. {-Nothing in Serevan can be broken or taken}, so don't look so guilty."
+   ],
+   "chat": [
+    "Everyone's got a plan for the wall. Who's got a plan for the porridge?",
+    "I raised a boy who drives a sled INTO snowstorms. I don't know where I went wrong. I'm terribly proud.",
+    "I count the bread and I ask who's hungry. Sometimes that's the same number. {-Not often enough.}"
+   ],
+   "work": [
+    "Pass me that. No, the other that.",
+    "More salt. More salt. ...Less salt."
+   ]
+  },
+  "orran_clay": {
+   "slot": "serevan_orran_clay",
+   "name": "Orran Clay",
+   "title": "Delegate for the Lower Roads",
+   "role": "official",
+   "temper": "greedy",
+   "kin": "Pella",
+   "size": 1.0,
+   "look": "5 shaggy 3 5 whiskers roadcoat 8",
+   "holds": "minecraft:lead",
+   "hello": [
+    "Buying, selling, or just out of breath?",
+    "You came up on foot? On PURPOSE?"
+   ],
+   "about": [
+    "I drove goats before I drove bargains. Goats are more honest and they smell better."
+   ],
+   "tip": [
+    "**Wagons go to Veyr and Ordel** from down here. {-There's no straight road to the others.} Ask in Ordel, they know everybody."
+   ],
+   "chat": [
+    "A closed road has a cost on both sides.",
+    "Vessa shut the pass for one day because of ice. She was right. I'm still out four cheeses.",
+    "Half our bread comes up this road. So be nice to anyone with a wagon. Even the boring ones."
+   ],
+   "work": [
+    "Who's paying for that wheel? Not me. ...Fine. Me.",
+    "Up with the tailgate!"
+   ]
+  },
+  "sava": {
+   "slot": "serevan_sava",
+   "name": "Sava Mere",
+   "title": "Senior Reviewer of the Court of Passage",
+   "role": "official",
+   "temper": "dreamy",
+   "kin": "Perrin",
+   "size": 0.96,
+   "look": "1 long 7 3 - robe 10",
+   "holds": "minecraft:book",
+   "hello": [
+    "Slowly, please. The truth isn't going anywhere.",
+    "Sit down. Yes, before the captain. {+You were here first.}"
+   ],
+   "about": [
+    "I'm sixty-two. I've stopped raising my voice. People lean in, and then they hear themselves."
+   ],
+   "tip": [
+    "Say sorry **once**, and say **what for**. It saves everyone an afternoon."
+   ],
+   "chat": [
+    "A captain asked if he could go first. I asked him if he was colder than the others. He sat down.",
+    "The Marshal can't choose us and he can't send us home. He finds that very restful, I think.",
+    "Most quarrels are two people who are both tired."
+   ],
+   "work": [
+    "Go on.",
+    "And then? ...And before that?",
+    "Hm. Read me that line again."
+   ],
+   "ask": [
+    [
+     "What is the Court of Passage?",
+     "Three chairs. If somebody with a badge treated you badly, you come here. **We listen to you, then to the badge.** Then we write it down where everyone can read it."
+    ],
+    [
+     "Do people ever win against the Watch?",
+     "Last month a goatherd did. {+He got his goat back, and an apology, and the goat got one too.}"
+    ]
+   ]
+  },
+  "perrin": {
+   "slot": "serevan_perrin",
+   "name": "Perrin Salt",
+   "title": "Reviewer of Accounts",
+   "role": "official",
+   "temper": "grumpy",
+   "kin": "Sava",
+   "size": 1.0,
+   "look": "2 parted 1 3 - clerk 7",
+   "holds": "minecraft:paper",
+   "hello": [
+    "Name? Purpose? Did anyone give you a present on the way in?",
+    "I used to work in the stores. That's why I'm in here and not in there."
+   ],
+   "about": [
+    "I know nine ways to lose a sack on paper. {-I've written them all down and nailed them to the door.}"
+   ],
+   "tip": [
+    "If a price is **round**, somebody guessed. If it's **very round**, somebody lied."
+   ],
+   "chat": [
+    "Hollin's honest. That's what makes his handwriting so frightening.",
+    "Somebody bought the city two hundred spoons from his own cousin. LOVELY spoons. Still no."
+   ],
+   "work": [
+    "Three, carry the one... whose cousin is this?",
+    "No signature. No spoons."
+   ]
+  },
+  "elow": {
+   "slot": "serevan_elow",
+   "name": "Elow Bren",
+   "title": "Reviewer for New Arrivals",
+   "role": "official",
+   "temper": "cheerful",
+   "kin": "Irena",
+   "size": 0.99,
+   "look": "6 short 3 1 - doublet 2",
+   "holds": "minecraft:feather",
+   "hello": [
+    "Hello! New here? You've got the same rights as me. {+I've got the paper, look!}",
+    "You don't need a reason to come in. I've always wanted somebody to come in without a reason."
+   ],
+   "about": [
+    "I slept in the Open Refuge for my first two years. Third bed from the stove. I still visit it."
+   ],
+   "tip": [
+    "Even if you're only here for **one night**, nobody may take your things, read your letters or push you about. {-If they do, come and see me.}"
+   ],
+   "chat": [
+    "I promised a woman I'd find her brother. I shouldn't have promised. So now I say: I promise to LOOK.",
+    "The Marshal said 'temporary guests'. I said, how temporary were YOUR grandparents?"
+   ],
+   "work": [
+    "I'll look into it. That one I can promise.",
+    "Fair. ...Nearly fair. Try again."
+   ]
+  },
+  "kara": {
+   "slot": "serevan_kara",
+   "name": "Kara East",
+   "title": "Refuge Voice",
+   "role": "storyteller",
+   "temper": "shy",
+   "kin": "Lira",
+   "size": 0.95,
+   "look": "3 bob 0 3 - winterwool 9",
+   "holds": "minecraft:writable_book",
+   "hello": [
+    "May I write that down? You can say no. People forget they can say no.",
+    "Hi. I'm not important. I just write down what everyone else says."
+   ],
+   "about": [
+    "When people arrive, everyone asks what they need. I ask **what happened**. And then I'm quiet. It's hard, being quiet."
+   ],
+   "tip": [
+    "Ask me for **a story**. They're all from here, and everyone in them said I could."
+   ],
+   "chat": [
+    "Vessa says I'm in the way. She's right. I'm in the way of forgetting it.",
+    "A man told me about his garden for an hour. He never said the word 'fire' once. I wrote down the garden."
+   ],
+   "work": [
+    "...and then what did the goat do?",
+    "How do you spell that? No, the sound."
+   ],
+   "ask": [
+    [
+     "What does the Refuge Voice do?",
+     "I sit in on the council and say what people told me. **I don't get a vote.** I get a cough. I'm very good at the cough."
+    ]
+   ]
+  },
+  "hollin": {
+   "slot": "serevan_hollin",
+   "name": "Hollin Ash",
+   "title": "Quartermaster of the Pass Stores",
+   "role": "archivist",
+   "temper": "greedy",
+   "kin": "Perrin",
+   "size": 1.0,
+   "look": "2 balding 7 5 whiskers clerk 8",
+   "holds": "minecraft:chest",
+   "hello": [
+    "Sign here. And here. And here, that one's for the pen.",
+    "Touch nothing. Smell anything you like."
+   ],
+   "about": [
+    "I've got eleven spare hammers at home. {-They're MINE.} I've got receipts. I sleep better near a hammer."
+   ],
+   "tip": [
+    "These stores belong to everybody. **That's why there's a list.** If it were mine, I'd just remember it."
+   ],
+   "chat": [
+    "I ordered four hundred blankets and got three hundred and ninety-six. FOUR. I've been awake since Tuesday.",
+    "Lira asked to see the books. I put a ribbon on them.",
+    "Never throw out a rope. A rope is just waiting to be needed."
+   ],
+   "work": [
+    "Two hundred and six. Two hundred and seven. ...Did that sack MOVE?",
+    "Put it back where it lives!"
+   ],
+   "ask": [
+    [
+     "Is anything missing?",
+     "Four blankets. I'd rather tell you now than have you find out. {-I looked under the goat.} I'll find them."
+    ]
+   ]
+  },
+  "nessa_pike": {
+   "slot": "serevan_nessa_pike",
+   "name": "Nessa Pike",
+   "title": "Relief Healer",
+   "role": "healer",
+   "temper": "cheerful",
+   "kin": "Soren",
+   "size": 0.97,
+   "look": "0 tied 2 2 - healer 2",
+   "holds": "minecraft:honey_bottle",
+   "hello": [
+    "Where does it hurt? You can whisper. The curtain's thick.",
+    "Frostbite, blisters or broken heart? I've got ointment for two of those."
+   ],
+   "about": [
+    "I learned this in Ordel, where it's flat. Nobody there ever fell off anything. I had SO much to learn."
+   ],
+   "tip": [
+    "I close any wound and clear any poison. {+Free for Guild rank F and E.}"
+   ],
+   "chat": [
+    "What you tell me stays behind this curtain. Even if the Marshal asks. ESPECIALLY if he asks nicely.",
+    "Heroes are my worst patients. They say 'it's nothing' and then they fall over.",
+    "I don't want a plaque on the door. I want a door that shuts."
+   ],
+   "work": [
+    "Deep breath. Deeper. That's a cough. That's a GOOD cough.",
+    "Can you feel this toe? And this one? And whose is this?"
+   ]
+  },
+  "darrin": {
+   "slot": "serevan_darrin",
+   "name": "Darrin Fenn",
+   "title": "New Watch Volunteer",
+   "role": "guard",
+   "temper": "dreamy",
+   "kin": "Vessa",
+   "size": 1.02,
+   "look": "1 shaggy 2 1 - passwatch 12",
+   "holds": "minecraft:iron_shovel",
+   "hello": [
+    "Halt! ...Sorry. I'm not supposed to say halt. Welcome!",
+    "Did you see anything out there? Anything BIG?"
+   ],
+   "about": [
+    "I joined the Watch to do something great. So far I've shovelled. {-I've shovelled a LOT.}"
+   ],
+   "tip": [
+    "If you're in trouble out there, **shout early**. I waited until I was very in trouble. They still tell it at supper."
+   ],
+   "chat": [
+    "Captain Ridge says the bravest thing you can say is 'I need help'. I said it. My voice went all high.",
+    "I've got my own horn now. I'm not allowed to blow it.",
+    "I had the second watch and I saw a light on the ridge! It was the moon."
+   ],
+   "work": [
+    "Left, right, left... why is my boot wet?",
+    "I've got it! I've got it! I haven't got it."
+   ],
+   "ask": [
+    [
+     "What do you want to be?",
+     "Somebody they sing about. Or, um. Somebody they're glad came. Kern says those are the same, only the second one's quieter."
+    ]
+   ]
+  },
+  "wera": {
+   "slot": "serevan_wera",
+   "name": "Wera Bracken",
+   "title": "Teacher of the Old Barracks",
+   "role": "teacher",
+   "temper": "proud",
+   "kin": "Kett",
+   "size": 0.99,
+   "look": "4 tied 4 0 - winterwool 4",
+   "holds": "minecraft:book",
+   "hello": [
+    "Wipe your feet, hang your coat, find a seat. That goes for heroes too.",
+    "If that's a frog, it stays outside. If it's a good frog, on the windowsill."
+   ],
+   "about": [
+    "This was a drill room. They used to teach boys to march in here. I teach them to read the sign that says 'thin ice'."
+   ],
+   "tip": [
+    "Every **skill** you use gets better by itself. {-So does every bad habit.}"
+   ],
+   "chat": [
+    "They ask me about battles. I tell them how many people it took to cook for one. That's the bit nobody draws.",
+    "Silas Bracken in Harth is a cousin. We don't talk about carts at Midwinter.",
+    "Kett drew a flag for a city that doesn't exist. It had a soup on it. I'd move there."
+   ],
+   "work": [
+    "Hands up who's been to the edge. Hands DOWN, that was a trick.",
+    "Read it again, slowly, as if it mattered."
+   ]
+  },
+  "edda_flint": {
+   "slot": "serevan_edda_flint",
+   "name": "Edda Flint",
+   "title": "Cook of the Refuge",
+   "role": "cook",
+   "temper": "cheerful",
+   "kin": "Hella",
+   "size": 1.02,
+   "look": "2 bob 4 0 - aproned 7",
+   "holds": "minecraft:bowl",
+   "hello": [
+    "You're thin. Sit. You're not thin. Sit anyway.",
+    "If you've got two bowls, one is for whoever's coming next."
+   ],
+   "about": [
+    "I've cooked for nine people and I've cooked for nine hundred. The trick's the same. **Start with onions.**"
+   ],
+   "tip": [
+    "A **hot meal** heals you for a while. **Warm first, count second.** That's the whole rule of this kitchen."
+   ],
+   "chat": [
+    "The pot over the fire in the court hasn't been empty since before I was born. {+I wash it at night. Don't tell the storyteller.}",
+    "The Marshal peels potatoes when he can't sleep. We've got a lot of potatoes.",
+    "Someone paid me in turnips once. ONCE."
+   ],
+   "work": [
+    "Stir from the bottom! The good bit's at the bottom!",
+    "Who's not had any? Hands! Don't be polite!"
+   ],
+   "ask": [
+    [
+     "What is shelter broth?",
+     "Barley, onion, goat bone, and whatever's left. It's never the same twice. {+It's always the same, though.} You'll see."
+    ]
+   ]
+  },
+  "kern": {
+   "slot": "serevan_kern",
+   "name": "Kern Larch",
+   "title": "Retired Wall Mender",
+   "role": "elder",
+   "temper": "cheerful",
+   "kin": "Brask",
+   "size": 0.97,
+   "look": "3 balding 7 2 long patched 8",
+   "holds": "minecraft:stick",
+   "hello": [
+    "Sit by me. This is the warm side. I've tested all of them.",
+    "I'm retired. I only come to look. ...That gutter's wrong."
+   ],
+   "about": [
+    "My parents came over the pass with nothing and a door. An actual DOOR. They'd saved it. It's on the bakery now."
+   ],
+   "tip": [
+    "Every stone in **Cairn Garden** has a name. Touch one going past. {+They like the company.}"
+   ],
+   "chat": [
+    "I remember the winter Veyr sent us bread. I was twenty-four. I cried on a loaf.",
+    "Brask was my apprentice. He was grumpy at nine.",
+    "People ask who won the pass. Nobody won it. We were cold and it had a roof."
+   ],
+   "work": [
+    "Ahh. That's the spot.",
+    "In my day this fire was... no, it was the same fire."
+   ],
+   "ask": [
+    [
+     "Was it hard, at the start?",
+     "My mother said the first winter they slept in the gate, all of them, in one heap. {+She said she never slept so well again.} That's what this city is, really. A heap."
+    ]
+   ]
+  },
+  "pella_birch": {
+   "slot": "serevan_pella_birch",
+   "name": "Pella Birch",
+   "title": "Cart Repairer",
+   "role": "wheelwright",
+   "temper": "grumpy",
+   "kin": "Dunn",
+   "size": 1.01,
+   "look": "5 tied 0 5 - smith 4",
+   "holds": "minecraft:iron_ingot",
+   "hello": [
+    "What did you do to it? Don't tell me. I can see what you did to it.",
+    "If it's urgent, it costs. If it's an emergency, it doesn't. {-Learn the difference.}"
+   ],
+   "about": [
+    "Everything that comes up this road comes up broken. It's a wonderful road. For me."
+   ],
+   "tip": [
+    "Going **down** the pass breaks more wheels than going up. {-Slow down.} Nobody ever does."
+   ],
+   "chat": [
+    "The council paid me for the spring repairs last week. SPRING. I framed the coin.",
+    "I let a family sleep under that wagon and the next day they'd swept my shop. They still come. I still say I don't need it.",
+    "Bren in Harth makes a good wheel. Tell nobody."
+   ],
+   "work": [
+    "Hold this. Not like that. Like a FRIEND.",
+    "Round! It was round yesterday!"
+   ]
+  },
+  "kett": {
+   "slot": "serevan_kett",
+   "name": "Kett Dove",
+   "title": "Kid with a Satchel",
+   "role": "child",
+   "temper": "dreamy",
+   "kin": "Wera",
+   "size": 0.62,
+   "look": "6 shaggy 3 1 - winterwool 3",
+   "holds": "minecraft:blue_dye",
+   "hello": [
+    "I'm drawing you. Don't move. You moved. I'll draw you moving.",
+    "Do you know any cities? I've done nine. Three of them are real."
+   ],
+   "about": [
+    "I'm eleven. I came here when I was four. I don't remember it. **I remember the soup.**"
+   ],
+   "tip": [
+    "If you stand on the **High Walk** and shout your name, it comes back. It sounds like it missed you."
+   ],
+   "chat": [
+    "Today I'm drawing Thessa. It's got a boat with a hat. I've never seen a boat.",
+    "Everybody asks what I'll be. I'll be TWELVE.",
+    "Irena let me ring the door bell. Four people came. It was the best day."
+   ],
+   "work": [
+    "Blue, blue, blue... oh no. I need more blue.",
+    "This one's a dragon. No, it's Hollin."
+   ],
+   "ask": [
+    [
+     "Will you join the Watch?",
+     "No. Maybe. I might be a baker who can fly. {+Wera says I'm allowed to not know.}"
+    ]
+   ]
+  },
+  "irena": {
+   "slot": "serevan_irena",
+   "name": "Irena Thorn",
+   "title": "Welcome Clerk",
+   "role": "keeper",
+   "temper": "cheerful",
+   "kin": "Elow",
+   "size": 0.98,
+   "look": "1 long 4 2 - merchant 7",
+   "holds": "minecraft:tripwire_hook",
+   "hello": [
+    "**Welcome to Serevan!** Boots there, coat there, you here. Broth?",
+    "Name? Only if you like. I've got a bed for people without names too."
+   ],
+   "about": [
+    "I've got forty-one keys and I know what forty of them open."
+   ],
+   "tip": [
+    "Never ask a new arrival what they can **do**. Ask them if they've **slept**.",
+    "The **Open Refuge** has a bed for you, down in the Old Barracks. {+It costs nothing.}"
+   ],
+   "chat": [
+    "A family came at midnight with a cat, a clock and a goose. We found room for all of them. The goose is on the council. {-That's a joke.} I think.",
+    "My sister does this same job for the Guild in Harth. We write to each other about shoes."
+   ],
+   "work": [
+    "There's a place by the hearth!",
+    "Key, key, key... THAT one's for the cheese."
+   ],
+   "ask": [
+    [
+     "What does the last key open?",
+     "I don't know! {+Nobody does!} Isn't that wonderful?"
+    ]
+   ]
+  },
+  "venn": {
+   "slot": "serevan_venn",
+   "name": "Venn Moss",
+   "title": "Keeper of the Stone Fold",
+   "role": "farmer",
+   "temper": "shy",
+   "kin": "Orran",
+   "size": 1.02,
+   "look": "4 shaggy 1 1 full farmer 1",
+   "holds": "minecraft:wheat_seeds",
+   "hello": [
+    "Shut the door. ...Thank you. The beans are sleeping.",
+    "Forty-one goats. That one's looking at you. That's Gate. She's the clever one."
+   ],
+   "about": [
+    "I grow cabbages above the tree line. Everyone said I couldn't. The cabbages didn't hear them."
+   ],
+   "tip": [
+    "Wild plants glow for a moment when they're ripe. **Pick them right then** for a little extra."
+   ],
+   "chat": [
+    "I can feed this city for nine weeks. Winter's sixteen. {-That's not a complaint. It's a sum.}",
+    "The glass house was a present from Ordel. One pane's got a thank-you scratched in it. That's where I put the lemon.",
+    "Goats don't fall off mountains. They just go down them very fast."
+   ],
+   "work": [
+    "Gate, no. Gate. GATE.",
+    "Morning, cabbages."
+   ]
+  },
+  "dunn": {
+   "slot": "serevan_dunn",
+   "name": "Dunn Harrow",
+   "title": "Wagoner of the Pass",
+   "role": "wagoner",
+   "temper": "cheerful",
+   "kin": "Pella",
+   "size": 1.02,
+   "look": "2 long 3 0 long roadcoat 0",
+   "holds": "minecraft:lead",
+   "hello": [
+    "Veyr or Ordel? Blankets are included. So is the singing.",
+    "Up you get! Hold on to the rail, or the goat. The goat's steadier."
+   ],
+   "about": [
+    "I've driven this pass four thousand times and I've closed my eyes for about half of them."
+   ],
+   "tip": [
+    "**I drive to Veyr and to Ordel, and going down never costs you anything.** We don't charge people for leaving.",
+    "For **Harth, Keldran or Thessa**, go to Ordel first. {-There's no straight road.}"
+   ],
+   "chat": [
+    "There are thirty-one bends. I've named them. That one's 'Oh No'.",
+    "Going down I pray. Going up I push.",
+    "A man in Veyr asked if we have summer. I said yes, I saw it."
+   ],
+   "work": [
+    "Brakes! Brakes! ...Good brakes.",
+    "Who's put a hot brick in my seat? Bless you."
+   ],
+   "ask": [
+    [
+     "Why is it free?",
+     "Because of the first folk. They walked. **Nobody who's cold or homesick should have to count coins first.** Also the goat needs the exercise."
+    ]
+   ]
+  },
+  "maud": {
+   "slot": "serevan_maud",
+   "name": "Maud Cinder",
+   "title": "Guild Registrar of Serevan",
+   "role": "registrar",
+   "temper": "grumpy",
+   "kin": "Osk",
+   "size": 1.03,
+   "look": "3 short 7 3 - hunter 10",
+   "holds": "minecraft:map",
+   "hello": [
+    "Rope? Light? Food for one more day than you think? Then you can have a quest.",
+    "You again. Alive. Good. That's paperwork I don't have to do."
+   ],
+   "about": [
+    "I climbed every peak you can see from here. My knees would like you to know that."
+   ],
+   "tip": [
+    "Take a quest from the **board** behind me. Same Guild, same **rank and raven** as in Veyr."
+   ],
+   "chat": [
+    "Mountains don't hate you. {-They just don't check whether you're there.}",
+    "Somebody asked for 'an easy one'. I gave him the goats. He came back with a limp and nine goats. There'd been seven."
+   ],
+   "work": [
+    "Next. Wipe your boots. Next.",
+    "'Big, with teeth.' That's not a report, that's my aunt."
+   ]
+  },
+  "osk": {
+   "slot": "serevan_osk",
+   "name": "Osk Vale",
+   "title": "Teller of the Counted Coin",
+   "role": "banker",
+   "temper": "greedy",
+   "kin": "Maud",
+   "size": 0.98,
+   "look": "5 parted 7 3 - clerk 12",
+   "holds": "minecraft:gold_nugget",
+   "hello": [
+    "In or out? The coins, I mean. And the door. In or OUT, it's freezing.",
+    "Your money's fine. It's the warmest thing in the building."
+   ],
+   "about": [
+    "I count everything twice. Once for you and once because I like it."
+   ],
+   "tip": [
+    "**Banked coins stay yours when you die.** {-The ones in your pocket become somebody's lucky day.}"
+   ],
+   "chat": [
+    "Same bank as in Veyr. Smaller windows. Better stove.",
+    "Somebody paid in a frozen coin. It stuck to my thumb. It's in the vault now. So was I, for an hour."
+   ],
+   "work": [
+    "Forty. Forty-one. ...Forty. Oh, that one's a button.",
+    "Lovely. Cold and lovely."
+   ]
+  },
+  "bettany": {
+   "slot": "serevan_bettany",
+   "name": "Bettany Loam",
+   "title": "Host of the Left-On Lantern",
+   "role": "innkeeper",
+   "temper": "cheerful",
+   "kin": "Orran",
+   "size": 1.03,
+   "look": "7 tied 3 0 - aproned 0",
+   "holds": "minecraft:lantern",
+   "hello": [
+    "Come in, shake off, sit down! The lantern's on, so there's a bed. The lantern's ALWAYS on.",
+    "You're late! Everyone's late. It's a mountain."
+   ],
+   "about": [
+    "My grandfather left a lantern on for his brother. He never came. {+Four hundred other people did.}"
+   ],
+   "tip": [
+    "A **night's rest** gives back all your Mana and Stamina. A quilt gives back the rest."
+   ],
+   "chat": [
+    "We've got two sorts of tea: watchman's tea, and tea.",
+    "A guest asked for a room with a view. I opened the shutter. He asked for a room without one."
+   ],
+   "work": [
+    "Mind the third stair! It bites!",
+    "Another log! It's only July!"
+   ]
+  }
+ }
+}

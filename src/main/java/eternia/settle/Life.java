@@ -72,7 +72,7 @@ final class Life {
 
     static void second(ServerLevel l, Settlement s) {
         double speed = near(l, s) ? 1 : Rules.AWAY;
-        var sky = eternia.world.Disasters.climate(l); s.harvest = Perils.harvest(s, sky); s.sky = Perils.called(sky); if (s.proud > 0) s.proud--;
+        var sky = eternia.world.Influences.felt(l, s.banner); s.harvest = Perils.harvest(s, sky); s.sky = Perils.called(sky); if (s.proud > 0) s.proud--;
         var in = brings(s); double eaten = eats(s);
         for (var k : Stuff.values()) { double net = in[k.ordinal()] - (k == Stuff.FOOD ? eaten : 0); s.rate[k.ordinal()] = net * 60; s.add(k, net * speed); }
         double want = wants(s);
@@ -186,7 +186,7 @@ final class Life {
             int left = next.count();
             for (int i = 0; i < p.getInventory().getContainerSize() && left > 0; i++) { var x = p.getInventory().getItem(i); if (x.is(item)) { int n = Math.min(left, x.getCount()); x.shrink(n); left -= n; } }
         }
-        s.stage++; if (s.stage == 1) s.quiet = Perils.FIRST; s.write(p.level(), "It became a **" + next.title() + "**, with " + s.people.size() + " people.");
+        s.stage++; if (s.stage == 1) s.quiet = Perils.FIRST; s.write(p.level(), "It became a **" + next.title() + "**, with " + s.people.size() + " people."); if (s.stage == Rules.STAGES.size() - 1) eternia.land.Chronicle.deed(p, "grown", "**" + s.name + "**, founded by **" + s.ownerName + "**, became a **" + next.title() + "**.", "built " + s.name);
         both(p.level(), s, "{+It is a " + next.title().toUpperCase(java.util.Locale.ROOT) + " now!}");
         for (var q : players(p.level(), s)) eternia.fun.Fun.cheer(q, s.name.toUpperCase(java.util.Locale.ROOT) + " IS A " + next.title().toUpperCase(java.util.Locale.ROOT) + "!", "Room for {+" + next.people() + " people}, more land and **new buildings**.", 0xffd75e);
         Settlers.assign(p.level(), s);

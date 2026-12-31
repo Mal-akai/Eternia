@@ -1,3 +1,15 @@
+# Change the land, and the world remembers — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Land Shaper** (technology Garden Core): turns land into **meadow, forest, desert, marsh or snowfield**, raises **hills**, digs **lakes**, levels ground and **heals** what bombs and volcanoes left, fallout and Mana voids too. Up to 96 blocks wide. It uses up to **800 kW**, so the great power plants finally have work.
+- **Weather Machine** (Fusion Reactor): warmer, colder, wetter or drier within **128 blocks**. It keeps drought and hard winters away from your city's farms. 300 kW.
+- **Volcano Tap** (Atomic Reactor): up to **1.5 MW** out of a volcano, and it **stays asleep** while the tap runs.
+- **Rite Stone:** the same with magic. It asks for **Mana, a gift and 3 spells you know**, and can lull a volcano. Friends can give Mana too.
+- **The world remembers.** Every land you make gets a **name** that visitors see. Great deeds go into the **Chronicle** (type **/chronicle**): cities founded, raiders beaten, dragons and mythical beasts defeated, bombs, volcanoes calmed, late technologies learned first. **People talk about them** and recognise you.
+- Builds, cities, lakes and dungeons are never changed. In someone's settlement only its own people can shape the land.
+- For testing: buttons under World in the playtest menu (key U), such as "Forest here".
+
 # Dangers for your city, and what stops them — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
@@ -34,6 +46,16 @@ Author: Claude. GOD left the choices to Claude.
 - Giving up a city in the middle of a raid ends the raid. Its bar and its raiders used to stay.
 - A bomb can't take the **City Banner** or the **City Store** away for good.
 
+# Real artwork for spells — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys ("better artwork", "those flame textures look like a ps2 game").
+
+- **Fire and explosions are animated now, picture by picture:** flames that lick and curl, fireballs that crack, cool down and turn to smoke.
+- **Every element hits in its own way:** water splashes up, lightning forks, ice grows real crystals and throws shards, earth splits the ground and hurls rock, Darkness bursts in black smoke.
+- **New magic circles**, finely drawn, with **the sign of the element** in the middle.
+- New sword slashes, shock waves, beams, whirlpools and poison clouds. Effects no longer show their pixels up close, and clouds in the sky no longer show through an explosion.
+- Damage and reach are the same as before. The settings under Options, Eternia Visuals still turn it all down.
+
 # Pictures for 619 more skills — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
@@ -41,6 +63,29 @@ Author: Claude. Requested by GOD/Noxys.
 - **619 skills have their own picture** instead of a star or a letter: the skills of 70 Words, the evolved forms, the element powers, the wishes, the named legends and the last spells. No two look alike.
 - Words that had no icon show the picture of their first skill.
 - They are shaded sculptures: `tools/skill_icons/icons.txt` says what each one is made of, `python3 tools/generate_skill_icons.py` draws them. Only Mythic and Transcendent abilities that are still remixes have no art yet.
+
+# Serevan, the city in the mountain pass — 31 Dec 2026
+
+Author: Claude, from Aristotle's Serevan lore. Requested by GOD/Noxys.
+
+- **The sixth and last city.** An old wall closes a pass between two peaks, and behind it the city steps down the mountain in terraces. **Two dark towers and a lit window** over the gate: you can see it from far away.
+- **Ride there:** the **wagoner** in Veyr or Ordel. **The first ride is free**, later ones cost 1 silver. **Every ride out of Serevan is free.** `/serevan` says where it is.
+- **Walk on the wall:** the steps are behind the gate, left and right. The **High Walk** leads up to the beacon.
+- **153 people live there**, 25 of them with a name and a story, with **28 new favours**. Find four missing blankets, settle the Winter Safeguard, or bring Kett some blue for the sky.
+- **Need a bed?** The Open Refuge costs nothing.
+- **74 new blocks to build with:** dark pass stone in three ages, slates with and without snow, painted beams, glowing windows, quilts, sleds, cairns, lamps and more.
+- **Nobody rules Serevan**, and no player can. It is only built on land nobody has ever been to.
+
+# Harth, the crossroads in the forest — 31 Dec 2026
+
+Author: Claude, from Aristotle's Harth lore. Requested by GOD/Noxys.
+
+- **A fifth city.** Three roads meet in the woods round a great **round hall with no doors**. Steep shingled roofs, winding lanes, a brook, a tree nursery, a sawmill and an orchard with beehives.
+- **Ride there:** the **wagoner** in Ordel or Keldran, or the **broker** in Thessa's Foreign Row. **The first ride is free**, later ones cost 1 silver. **Every ride out of Harth is free.** `/harth` says where the city is.
+- **148 people live there**, 23 of them with a name and a story, with **27 new favours**. Help settle the row about the Road Compact, find out about the missing wheel, or water a tree called Gerald.
+- **New shops:** saddler, joiner, sawyer, forester, courier, beekeeper, charcoal burner and preserver. Travel coats and Waykeeper uniforms are new too.
+- **58 new blocks to build with:** ash-framed plaster, wooden shingles, carved ash, road stones, wagon wheels, way lanterns, signs and more.
+- **Nobody rules Harth**, and no player can. It is only built on land nobody has ever been to.
 
 # Keldran, the forge city — 31 Dec 2026
 - **A fourth city.** Keldran lies in a bowl in the hills: three terraces round a square with the Common Anvil, smoking chimneys, a mine at the top and snow on the ridge.

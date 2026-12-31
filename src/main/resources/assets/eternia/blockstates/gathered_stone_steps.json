@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/gathered_stone_steps"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/gathered_stone_steps",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/gathered_stone_steps",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/gathered_stone_steps",
+      "y": 270
+    }
+  }
+}

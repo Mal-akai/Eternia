@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bread",
+    "minecraft:spruce_planks",
+    "minecraft:white_wool"
+  ],
+  "result": {
+    "id": "eternia:ration_shelf",
+    "count": 2
+  }
+}

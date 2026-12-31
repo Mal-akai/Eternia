@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:green_wool",
+    "minecraft:orange_wool",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:coat_hooks",
+    "count": 2
+  }
+}

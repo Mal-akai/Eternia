@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:pass_stone",
+    "eternia:pass_stone",
+    "minecraft:clay_ball"
+  ],
+  "result": {
+    "id": "eternia:mended_pass_stone",
+    "count": 2
+  }
+}

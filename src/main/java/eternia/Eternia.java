@@ -33,8 +33,11 @@ public final class Eternia {
         eternia.city.town.Town.ALL.add(new eternia.city.ordel.Ordel());
         eternia.city.town.Town.ALL.add(new eternia.city.thessa.Thessa());
         eternia.city.town.Town.ALL.add(new eternia.city.keldran.Keldran());
+        eternia.city.town.Town.ALL.add(new eternia.city.harth.Harth());
+        eternia.city.town.Town.ALL.add(new eternia.city.serevan.Serevan());
         eternia.city.town.Town.register();
         eternia.settle.Settle.register(bus);
+        eternia.land.Lands.register(bus);
         eternia.world.NatureControl.register(bus);
         eternia.world.Disasters.register(bus);
         eternia.world.SkillWeather.register(bus);

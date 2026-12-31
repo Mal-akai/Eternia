@@ -220,7 +220,7 @@
   "broker": {
    "title": "Far Road Broker",
    "about": ["I find a cart for your crate, or a crate for your cart. I've married two people that way."],
-   "tip": ["The road out of **Foreign Row** goes inland. Take water, take friends."],
+   "tip": ["**I find you a cart to Harth**, up in the forest. The first one is free, and so is every way back.", "The road out of **Foreign Row** goes inland. Take water, take friends."],
    "work": ["Two carts for Harth!", "What's that in hill tongue?"],
    "trades": ["1 silver > 4 minecraft:map x6", "2 silver > 1 minecraft:saddle x2", "1 silver > 2 minecraft:lead x4", "2 silver > 1 eternia:route_board x4", "1 silver > 2 eternia:sign_roads x4"]
   },

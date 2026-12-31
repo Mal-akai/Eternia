@@ -121,6 +121,23 @@ public final class Volcanoes {
         Seasons.state(l).setDirty();
     }
 
+    /** What a player's machine or rite can know of a volcano: where its summit is, how big it is, and what it does. */
+    public record Seen(BlockPos at, int size, boolean awake, boolean erupting) {}
+    public static Seen seen(ServerLevel l, BlockPos p, double within) {
+        Site s = nearest(l, p, within);
+        return s == null ? null : new Seen(s.at, s.size, s.active, ERUPTIONS.stream().anyMatch(e -> e.site == s));
+    }
+    /** Heat is being let out: a sleeping volcano sleeps on, a waking one does not erupt again and dozes off within 5 minutes. An eruption has to run its course. */
+    public static void vented(ServerLevel l, BlockPos p, double within) {
+        Site s = nearest(l, p, within); if (s == null) return; long now = l.getGameTime();
+        if (!s.active) s.until = Math.max(s.until, now + DAY); else { s.next = Math.max(s.next, now + 1200); s.until = Math.min(s.until, now + 6000); }
+        Seasons.state(l).setDirty();
+    }
+    /** It falls asleep at once, for at least this many days. */
+    public static void lull(ServerLevel l, BlockPos p, double within, int days) {
+        Site s = nearest(l, p, within); if (s == null) return; if (s.active) sleep(l, s); s.until = Math.max(s.until, l.getGameTime() + (long) days * DAY); Seasons.state(l).setDirty();
+    }
+
     static String describe(ServerLevel l, BlockPos p) {
         Site s = nearest(l, p, 2000);
         if (s == null) return "";

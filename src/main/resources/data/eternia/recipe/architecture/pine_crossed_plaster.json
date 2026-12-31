@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:hearth_plaster",
+    "minecraft:spruce_planks",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:pine_crossed_plaster",
+    "count": 2
+  }
+}

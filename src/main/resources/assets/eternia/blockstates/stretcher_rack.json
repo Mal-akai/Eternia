@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/stretcher_rack"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/stretcher_rack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/stretcher_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/stretcher_rack",
+      "y": 270
+    }
+  }
+}

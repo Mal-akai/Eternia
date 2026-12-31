@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:dirt",
+    "minecraft:lily_of_the_valley"
+  ],
+  "result": {
+    "id": "eternia:winter_flower_box",
+    "count": 2
+  }
+}

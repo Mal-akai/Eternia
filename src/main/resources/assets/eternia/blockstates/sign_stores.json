@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/sign_stores"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/sign_stores",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/sign_stores",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/sign_stores",
+      "y": 270
+    }
+  }
+}

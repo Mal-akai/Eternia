@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:birch_planks",
+    "minecraft:birch_planks",
+    "minecraft:brown_dye"
+  ],
+  "result": {
+    "id": "eternia:umber_boards",
+    "count": 2
+  }
+}

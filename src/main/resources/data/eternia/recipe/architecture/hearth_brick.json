@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:brick",
+    "minecraft:brick",
+    "minecraft:charcoal"
+  ],
+  "result": {
+    "id": "eternia:hearth_brick",
+    "count": 2
+  }
+}

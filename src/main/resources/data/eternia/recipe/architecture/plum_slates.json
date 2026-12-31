@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:deepslate_tiles",
+    "minecraft:deepslate_tiles",
+    "minecraft:purple_dye"
+  ],
+  "result": {
+    "id": "eternia:plum_slates",
+    "count": 2
+  }
+}

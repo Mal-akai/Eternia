@@ -87,5 +87,5 @@ Citizens pay **5% less** for services.
 - **Looks** are grey layers in `textures/entity/citizen`, coloured and stacked in the game by `Wardrobe`. They are made by `tools/generate_citizens.py`.
 - Test: `PEOPLE_ONLY=1 ./gradlew runServer -Psmoke` (30 seconds). Pictures of a day: a world with Veyr, then `runClient -Pworld=NAME` with `-Deternia.peopleshots=true`.
 - Operators: `/people admin crowd` (one of every job), `cast` (everyone with a name), `clear`, `friends`, `roll`. They are also in the playtest menu under World.
-- **Ordel** and **Thessa** have their own people: `cast_<city>.json`, `folk_<city>.json` and the `people` method of the city's class. See [ORDEL.md](ORDEL.md) and [THESSA.md](THESSA.md). Citizenship, Merit and the citizens' prices are Veyr's alone.
+- **Ordel** and **Thessa** have their own people: `cast_<city>.json`, `folk_<city>.json` and the `people` method of the city's class. See [ORDEL.md](ORDEL.md) and [THESSA.md](THESSA.md). [Harth](HARTH.md) and [Serevan](SEREVAN.md) work the same way. Citizenship, Merit and the citizens' prices are Veyr's alone.
 - Worlds with the first Veyr: the people there get names, bodies and the talk page, but stand at their place until `/capital rebuild confirm`.

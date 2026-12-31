@@ -152,6 +152,7 @@ final class Perils {
             case QUAKE -> "**The ground shook.** " + how; default -> "**A great storm** passed over. " + how; };
         s.write(l, line); s.tell(line); Life.tell(l, s, line + (n.smashed > 0 ? " Your builders start mending." : ""));
         if (won) { s.held++; s.proud = 1200; }
+        if (won && n.kind == Kind.RAID && !there(l, s).isEmpty()) eternia.land.Chronicle.deed(l, "raid", s.owner, s.ownerName, "**" + s.name + "** beat back the {-raiders}.", "leads " + s.name + ", where the raiders lost");
         int coins = n.kind == Kind.RAID && won ? 20 * s.stage : 0;
         for (var p : there(l, s)) {
             if (coins > 0) { eternia.economy.Money.reward(p, coins); p.sendSystemMessage(Emphasis.CHAT.of("Veyr pays {+" + eternia.economy.Money.format(coins) + "} for every raid that is beaten.")); }

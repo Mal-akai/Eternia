@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:white_wool",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:stretcher_rack",
+    "count": 2
+  }
+}

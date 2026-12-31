@@ -22,7 +22,9 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
 final class Flourish {
     private Flourish() {}
-    private static final Identifier GLOW = SpellFxRenderer.GLOW, STREAK = SpellFxRenderer.STREAK, STAR = SpellFxRenderer.tex("sparkle"), TONGUE = SpellFxRenderer.tex("tongue");
+    private static final Identifier GLOW = SpellFxRenderer.GLOW, STREAK = SpellFxRenderer.STREAK, STAR = SpellFxRenderer.tex("sparkle");
+    /** Smoke of a real fire. */
+    private static final int SOOT = 0x4b4340;
     private static int shown, second;
 
     /** A new frame: every effect may have a show again. */
@@ -121,11 +123,11 @@ final class Flourish {
                     float a = (float) Math.toRadians(s.yaw), fx = (float) -Math.sin(a), fz = (float) Math.cos(a), at = size * .55f;
                     if (kind == SpellFx.SCAN_FAN) return;
                     glow(fx * at, .8f, fz * at, size * .7f, deep, .4f * end * in);
-                    if (kind == SpellFx.FAN) spray(fx, fz, (int) (30 * amount)); else if (t < 9) star(fx * at, 1, fz * at, size * .4f, t * .2f, 1 - t / 9);
+                    if (kind == SpellFx.FAN) { if (t < 14) FxArt.smoke(out, pose, s, (int) (7 * amount + 2), fx * at, .5f, fz * at, 0, size * .4f, size * .11f, .5f, t, 14, false, rgb, .55f); } if (kind == SpellFx.FAN) spray(fx, fz, (int) (30 * amount));
                 }
                 case SpellFx.STRIKE -> { impact(0, .3f, 0, size * 2, t); }
-                case SpellFx.FLAME -> { glow(0, 1, 0, size * 1.3f, deep, .45f * end * in); ground(size * 1.15f, .8f); flames((int) (26 * amount + 8), end); impact(0, .5f, 0, size * .4f, t); motes(size, 4.5f, (int) (26 * amount), end); }
-                case SpellFx.FROST -> { ground(size * 1.15f, .6f); hoop(.1f, size * SpellFxRenderer.ease(Math.min(1, t / 8)), .8f * end); impact(0, .6f, 0, size * .4f, t); twinkles(size, 3, (int) (14 * amount), end); }
+                case SpellFx.FLAME -> { glow(0, 1, 0, size * 1.3f, deep, .45f * end * in); ground(size * 1.15f, .8f); FxArt.smoke(out, pose, s, (int) (8 * amount), 0, 2.2f + size * .25f, 0, 0, size * .7f, .6f + size * .12f, 2.4f, t, 30, true, SOOT, .5f * end * in); impact(0, .5f, 0, size * .26f, t); motes(size, 4.5f, (int) (26 * amount), end); }
+                case SpellFx.FROST -> { ground(size * 1.15f, .6f); hoop(.1f, size * SpellFxRenderer.ease(Math.min(1, t / 8)), .8f * end); impact(0, .6f, 0, size * .4f, t); twinkles(size, 3, (int) (14 * amount), end); FxArt.smoke(out, pose, s, (int) (9 * amount), 0, .3f, 0, size * .3f, size * 1.1f, .5f + size * .09f, .3f, t, 22, false, rgb, .4f); }
                 case SpellFx.STORM -> {
                     ground(size * 1.2f, .7f * flicker()); glow(0, 8, 0, size * 1.6f, deep, .5f * end * flicker());
                     for (int i = 0; i < 6; i++) { double a = i * 2.399963; float d = size * SpellFxRenderer.ease(Math.min(1, t / 10)) * (.24f + .73f * ((i * 7) % 6) / 5f); impact((float) Math.cos(a) * d, .2f, (float) Math.sin(a) * d, .9f, (t + i * 3) % 9); glow((float) Math.cos(a) * d, 4, (float) Math.sin(a) * d, 2.6f, deep, .3f * end * flicker()); }
@@ -152,7 +154,7 @@ final class Flourish {
                 case SpellFx.AURA, SpellFx.IMBUE, SpellFx.DISPEL, SpellFx.BIND -> {
                     float y = kind == SpellFx.IMBUE ? 0 : 1;
                     glow(0, y, 0, size * 1.9f, deep, .5f * end * in); burst(0, y, 0, size * 2.4f, t, 9); if (t < 7) star(0, y, 0, size * 1.6f, 0, 1 - t / 7); hoop(.1f, size * 2.4f * SpellFxRenderer.ease(Math.min(1, t / 9)), .9f * Math.max(0, 1 - t / 12));
-                    if (kind == SpellFx.AURA) { flames((int) (18 * amount + 4), .9f * end); ground(size * 1.6f, .8f); motes(size, 3.6f, (int) (14 * amount), end); }
+                    if (kind == SpellFx.AURA) { body(.95f * end * in); ground(size * 1.6f, .8f); motes(size, 3.6f, (int) (14 * amount), end); }
                     sparks(0, y, 0, (int) (12 * amount), size * .16f, t, 16, .5f);
                 }
                 case SpellFx.MARK -> { glow(0, 0, 0, size * 1.5f, deep, .4f * end * in); if (t < 7) star(0, 0, 0, size * 1.6f, 0, 1 - t / 7); }
@@ -168,28 +170,56 @@ final class Flourish {
             if (age < 0) return;
             float pop = SpellFxRenderer.ease(Math.min(1, (age + 1) / 4)), gone = Math.max(0, 1 - age / 11);
             glow(x, y, z, r * (1.2f + .8f * pop), deep, .85f * gone);
-            if (age < 7) { glow(x, y, z, r * .75f * pop, 0xffffff, 1 - age / 7); star(x, y, z, r * 1.9f * pop, seed, 1 - age / 7); star(x, y, z, r * 1.2f * pop, seed + .78f, .8f * (1 - age / 7)); }
-            if (theme != Theme.PHYSICAL && theme != Theme.SOUND && theme != Theme.LIGHTNING) blast(x, y, z, r * 1.25f, age);
+            if (age < 7) { glow(x, y, z, r * .6f * pop, 0xffffff, .8f * (1 - age / 7)); star(x, y, z, r * 1.9f * pop, seed, 1 - age / 7); star(x, y, z, r * 1.2f * pop, seed + .78f, .8f * (1 - age / 7)); }
+            if (kind != SpellFx.FIELD) blast(x, y, z, r * 1.35f, age);
             burst(x, y, z, r * 2.3f, age, 9);
-            if (low) hoop(.12f, r * 2.3f * SpellFxRenderer.ease(Math.min(1, (age + 1) / 9)), .9f * gone); else ring(x, y, z, r * 1.7f, age, 8, .9f);
+            if (low) hoop(.12f, r * 2.3f * SpellFxRenderer.ease(Math.min(1, (age + 1) / 9)), .9f * gone); else ring(x, y, z, r * 1.7f, age, 8, .7f);
             sparks(x, y, z, (int) (16 * amount), r * .3f, age, 14, theme == Theme.FIRE ? .8f : .35f);
         }
 
-        /** An explosion as anime draws it: a ragged flower of hard-edged tongues that bursts open and is gone. */
+        /** What comes of a hit, as its element would have it: an explosion, a splash, forked lightning, smoke, broken rock or ice. */
         void blast(float x, float y, float z, float r, float age) {
-            float k = age / 9, seen = near(x, y, z, r); if (k >= 1 || seen <= .01f) return;
-            float[] q = plane(x, y, z); int n = (int) (9 + 5 * amount);
-            for (int coat = 0; coat < 3; coat++) {
-                final int layer = coat, c = SpellFxRenderer.argb(layer == 0 ? deep : layer == 1 ? dark ? 0x24232a : rgb : hot, seen * Math.min(1, (1 - k) * 2.5f));
-                out.submitCustomGeometry(pose, Glow.type(TONGUE, c), (p, b) -> {
-                    for (int i = 0; i < n; i++) {
-                        double turn = Math.PI * 2 * (i + rnd(i, 3) * .6) / n + layer * .35; float cos = (float) Math.cos(turn), sin = (float) Math.sin(turn);
-                        float go = r * (1 - .27f * layer) * (.65f + .6f * rnd(i + layer * 20, 4)) * SpellFxRenderer.ease(Math.min(1, k * 1.6f + .3f)), foot = go * Math.max(0, k * 1.3f - .3f), w = go * .3f * (1 - k * .6f);
-                        float ox = q[0] * cos + q[3] * sin, oy = q[1] * cos + q[4] * sin, oz = q[2] * cos + q[5] * sin, sx = (q[3] * cos - q[0] * sin) * w, sy = (q[4] * cos - q[1] * sin) * w, sz = (q[5] * cos - q[2] * sin) * w;
-                        corners(b, p, new float[]{x + ox * foot - sx, y + oy * foot - sy, z + oz * foot - sz, 0, 1, x + ox * go - sx, y + oy * go - sy, z + oz * go - sz, 0, 0, x + ox * go + sx, y + oy * go + sy, z + oz * go + sz, 1, 0, x + ox * foot + sx, y + oy * foot + sy, z + oz * foot + sz, 1, 1}, c, c);
+            y += r * (low ? .45f : .32f); boolean big = r > 2.4f; float lasts = big ? 19 : 13; int frame = (int) (age / lasts * 24), pick = seed & 1;
+            switch (theme) {
+                case WATER -> { for (int i = 0; i < 2; i++) FxArt.facing(out, pose, s, FxArt.SPLASH, (int) (age / (lasts + 3) * 16) + i, x, y + r * .55f, z, r * (1.15f - .3f * i), 0, i == 0 ? rgb : hot, .95f); mist(x, y, z, r, age, lasts, .3f); }
+                case LIGHTNING -> { if (age < 10) for (int i = 0; i < 2; i++) FxArt.facing(out, pose, s, FxArt.ZAP, Math.min(7, (int) (age * .8f) + i), x, y, z, r * (1.5f - .45f * i), rnd((int) (age / 2) + i * 9, 101) * 6.283f, rgb, 1 - age / 10); mist(x, y, z, r, age, lasts, .25f); }
+                case EARTH -> { FxArt.smoke(out, pose, s, (int) (6 + 6 * amount), x, .3f + (low ? 0 : y - r * .3f), z, r * .1f, r * 1.3f, r * .34f, r * .3f, age, lasts + 6, false, FxArt.stone(rgb), .8f); chunks(x, y, z, r, age, (int) (9 + 9 * amount), FxArt.ROCK); }
+                case ICE -> { mist(x, y, z, r, age, lasts, .5f); chunks(x, y, z, r, age, (int) (8 + 9 * amount), FxArt.ICE); }
+                case PHYSICAL, SOUND, WIND, HEALING, NATURE -> mist(x, y, z, r, age, lasts, .55f);
+                default -> {
+                    FxArt.facing(out, pose, s, FxArt.BOOM[pick], frame, x, y, z, r * 1.25f, (seed & 7) * .785f * (big ? 0 : 1), dark ? 0x4a4850 : rgb, 1);
+                    if (big && amount >= 1) for (int i = 0; i < 4; i++) {   // smaller ones break out of it a moment later
+                        float late = age - 1.5f - i * 1.1f, turn = i * 1.7f + seed, d = r * .75f; if (late < 0) continue;
+                        FxArt.facing(out, pose, s, FxArt.BOOM[1 - pick], (int) (late / (lasts * .8f) * 24), x + (float) Math.cos(turn) * d, y + r * .22f * (i & 1), z + (float) Math.sin(turn) * d, r * (.5f + .12f * i), turn, dark ? 0x4a4850 : rgb, 1);
                     }
-                });
+                    if (age > 3) FxArt.smoke(out, pose, s, (int) (4 + 3 * amount), x, y + r * .3f, z, r * .2f, r * .85f, r * .3f, r * .7f, age - 3, lasts + 8, false, theme == Theme.FIRE ? SOOT : deep, .5f);
+                }
             }
+        }
+        /** Dust or spray rolling outward from a hit. */
+        void mist(float x, float y, float z, float r, float age, float lasts, float a) {
+            FxArt.smoke(out, pose, s, (int) (6 + 6 * amount), x, low ? .25f : y - r * .2f, z, r * .1f, r * 1.15f, r * .3f, r * .2f, age, lasts + 3, false, rgb, a);
+        }
+        /** Pieces thrown out of a hit, falling as they spin. */
+        void chunks(float x, float y, float z, float r, float age, int n, FxArt.Sheet what) {
+            float lasts = 18, k = age / lasts; if (k >= 1) return; float a = Math.min(1, (1 - k) * 3) * near(x, y, z, r); if (a <= .01f) return;
+            Glow.solid(out, pose, what.tex(), (p, b) -> {
+                for (int i = 0; i < n; i++) {
+                    double turn = rnd(i, 111) * 6.283; float go = r * (.4f + 1.1f * rnd(i, 112)) * SpellFxRenderer.ease(k), up = r * (.05f + .10f * rnd(i, 113)) * age - .026f * age * age, q = r * (.05f + .09f * rnd(i, 114)), cx = x + (float) Math.cos(turn) * go, cy = y + up, cz = z + (float) Math.sin(turn) * go, spin = age * (.2f + .4f * rnd(i, 115));
+                    if (low && cy < -.2f) continue; int c = SpellFxRenderer.argb(rgb, a);
+                    if (what == FxArt.ROCK) FxArt.rock(b, p, cx, cy, cz, q, spin + i, i * 8 + seed, SpellFxRenderer.argb(FxArt.stone(rgb), a)); else FxArt.crystal(b, p, cx, cy, cz, (float) Math.cos(spin + i), (float) Math.sin(spin * 1.3f + i), (float) Math.sin(i * 2.1f), q * .7f, q * 4.2f, i, c);
+                }
+            });
+        }
+        /** Power that burns round a body: tongues of it stand about it and stream upward. */
+        void body(float a) {
+            if (theme == Theme.LIGHTNING) { for (int i = 0; i < 5; i++) { double q = i * 1.257 + (int) (t / 2) * 2.1; float x = (float) Math.cos(q) * size * .55f, z = (float) Math.sin(q) * size * .55f; FxArt.bolt(out, pose, s, i, x, .05f, z, -z * .8f, 2.3f, x * .8f, 3, rgb, a); } return; }
+            var cards = new java.util.ArrayList<FxArt.Card>(); int n = (int) (7 + 5 * amount);
+            for (int i = 0; i < n; i++) {
+                double turn = Math.PI * 2 * i / n + t * .03; float d = size * (.38f + .22f * rnd(i, 121)), h = (1.9f + 1.1f * rnd(i, 122)) * (.8f + .2f * size);
+                cards.add(new FxArt.Card((float) Math.cos(turn) * d, -.1f, (float) Math.sin(turn) * d, h * .62f, h, i & 1, (int) (t * 1.3f + rnd(i, 123) * 32) % 32, rnd(i, 124) < .5f, 0, a * .85f));
+            }
+            FxArt.crowd(out, pose, s, FxArt.FIRE, cards, rgb);
         }
 
         /** Less of it the nearer the eye is, so nobody's own spell blinds them. */
@@ -198,8 +228,8 @@ final class Flourish {
             return Math.clamp((d - .5f - r * .25f) / (1 + r * .6f), 0, 1);
         }
 
-        void glow(float x, float y, float z, float r, int color, float a) { face(GLOW, x, y, z, r, 0, color, dark && color == 0xffffff ? a * .4f : a); }
-        void star(float x, float y, float z, float r, float roll, float a) { face(STAR, x, y, z, r, roll, rgb, a); }
+        void glow(float x, float y, float z, float r, int color, float a) { face(GLOW, x, y, z, r, 0, color, dark && color == 0xffffff ? a * .12f : a); }
+        void star(float x, float y, float z, float r, float roll, float a) { face(STAR, x, y, z, r, roll, rgb, dark ? a * .45f : a); }
 
         /** A picture that faces the viewer. */
         void face(Identifier tex, float x, float y, float z, float r, float roll, int color, float a) {
@@ -242,15 +272,7 @@ final class Flourish {
         /** A thin ring that lies flat. */
         void hoop(float y, float r, float a) { if (a > .01f) band(0, y, 0, 1, 0, 0, 0, 0, 1, r * .9f, r * 1.06f, a); }
         private void band(float x, float y, float z, float ax, float ay, float az, float bx, float by, float bz, float in, float o, float a) {
-            int c = SpellFxRenderer.argb(rgb, a);
-            out.submitCustomGeometry(pose, Glow.type(STREAK), (p, b) -> {
-                final int parts = 28;
-                for (int i = 0; i < parts; i++) {
-                    float c0 = (float) Math.cos(Math.PI * 2 * i / parts), s0 = (float) Math.sin(Math.PI * 2 * i / parts), c1 = (float) Math.cos(Math.PI * 2 * (i + 1) / parts), s1 = (float) Math.sin(Math.PI * 2 * (i + 1) / parts);
-                    float x0 = ax * c0 + bx * s0, y0 = ay * c0 + by * s0, z0 = az * c0 + bz * s0, x1 = ax * c1 + bx * s1, y1 = ay * c1 + by * s1, z1 = az * c1 + bz * s1;
-                    both(b, p, x + x0 * in, y + y0 * in, z + z0 * in, x + x1 * in, y + y1 * in, z + z1 * in, x + x1 * o, y + y1 * o, z + z1 * o, x + x0 * o, y + y0 * o, z + z0 * o, 0, 1, c, c);
-                }
-            });
+            FxArt.ring(out, pose, FxArt.SHOCK, x, y, z, new float[]{ax, ay, az}, new float[]{bx, by, bz}, Math.min(in, o * .55f), o * 1.05f, Math.max(1, Math.round(o / 3)), rnd(1, 131), rgb, a);
         }
 
         /** Light on the ground. */
@@ -309,45 +331,17 @@ final class Flourish {
         /** A low wall of light on the front of a shock wave. */
         void wall(float r, float high) {
             float k = Math.min(1, t / 11), at = r * SpellFxRenderer.ease(k), a = .75f * (1 - k); if (a <= .01f) return;
-            int c = SpellFxRenderer.argb(rgb, a), top = SpellFxRenderer.argb(deep, 0);
-            out.submitCustomGeometry(pose, Glow.type(STREAK), (p, b) -> {
-                final int parts = 32;
-                for (int i = 0; i < parts; i++) {
-                    double a0 = Math.PI * 2 * i / parts, a1 = Math.PI * 2 * (i + 1) / parts; float h0 = high * (.7f + .5f * rnd(i, 51)), h1 = high * (.7f + .5f * rnd((i + 1) % parts, 51));
-                    float x0 = (float) Math.cos(a0), z0 = (float) Math.sin(a0), x1 = (float) Math.cos(a1), z1 = (float) Math.sin(a1);
-                    // The same place across the picture all along, so it is one even sheet.
-                    int[] col = {c, top, top, c}; float[][] v = {{x0 * at, .05f, z0 * at}, {x0 * (at + high * .35f), h0, z0 * (at + high * .35f)}, {x1 * (at + high * .35f), h1, z1 * (at + high * .35f)}, {x1 * at, .05f, z1 * at}};
-                    for (int j = 0; j < 4; j++) SpellFxRenderer.v(b, p, v[j][0], v[j][1], v[j][2], .36f, j == 1 || j == 2 ? 1 : 0, col[j]);
-                    for (int j = 3; j >= 0; j--) SpellFxRenderer.v(b, p, v[j][0], v[j][1], v[j][2], .36f, j == 1 || j == 2 ? 1 : 0, col[j]);
-                }
-            });
+            FxArt.wall(out, pose, at, high * 1.5f, .3f, rnd(2, 132) + t * .003f, rgb, a);
         }
         /** Lumps of ground thrown up by a blow. */
         void debris(float r, int n) {
             float age = t - landing(kind), k = age / 18; if (k < 0 || k >= 1) return;
-            out.submitCustomGeometry(pose, Glow.type(STREAK), (p, b) -> {
+            Glow.solid(out, pose, FxArt.ROCK.tex(), (p, b) -> {
                 for (int i = 0; i < n; i++) {
                     double turn = rnd(i, 61) * 6.283; float from = r * (.2f + .6f * rnd(i, 62)), go = from + r * .4f * k, y = age * (.24f + .3f * rnd(i, 63)) - .024f * age * age; if (y < 0) continue;
-                    SpellFxRenderer.jewel(b, p, (float) Math.cos(turn) * go, y, (float) Math.sin(turn) * go, (.07f + .1f * rnd(i, 64)) * (1 - k * .5f), .16f + .16f * rnd(i, 65), SpellFxRenderer.argb(rgb, 1 - k * k), SpellFxRenderer.argb(hot, 1 - k * k));
+                    FxArt.rock(b, p, (float) Math.cos(turn) * go, y, (float) Math.sin(turn) * go, (.08f + .13f * rnd(i, 64)) * (1 + r * .05f), age * (.2f + .3f * rnd(i, 65)) + i, i * 8 + seed, SpellFxRenderer.argb(FxArt.stone(rgb), Math.min(1, (1 - k) * 3)));
                 }
             });
-        }
-        /** Anime flames: hard-edged tongues that lick, all facing the viewer. */
-        void flames(int n, float a) {
-            float spread = size * SpellFxRenderer.ease(Math.min(1, t / 9)); boolean body = kind == SpellFx.AURA;
-            for (int coat = 0; coat < 2; coat++) {
-                final int layer = coat, color = layer == 0 ? deep : Glow.mix(rgb, 0xffffff, .25f);
-                out.submitCustomGeometry(pose, Glow.type(TONGUE, color), (p, b) -> {
-                    for (int i = 0; i < n; i++) {
-                        float k = (t * (.05f + .03f * rnd(i, 71)) + rnd(i, 72)) % 1, d = body ? size * (.45f + .25f * rnd(i, 73)) : spread * (float) Math.sqrt(rnd(i, 73)), up = body ? k * 1.5f : 0; double turn = rnd(i, 74) * 6.283;
-                        float x = (float) Math.cos(turn) * d, z = (float) Math.sin(turn) * d; int c = SpellFxRenderer.argb(color, a * near(x, 1, z, 3.5f));
-                        float grow = (float) Math.sin(Math.PI * k), h = (body ? 1.35f : 1.1f + size * .28f) * (.6f + .7f * rnd(i, 75)) * grow, w = h * .3f; if (layer == 1) { h *= .62f; w *= .6f; }
-                        float ax = s.ex - x, az = s.ez - z, m = Math.max(.01f, (float) Math.sqrt(ax * ax + az * az)), sx = -az / m * w, sz = ax / m * w, lean = (float) Math.sin(t * .5 + i) * w * .5f, u0 = i % 2, u1 = 1 - u0, front = layer * .03f;
-                        x += ax / m * front; z += az / m * front;
-                        both(b, p, x - sx, up, z - sz, x - sx + lean, up + h, z - sz, x + sx + lean, up + h, z + sz, x + sx, up, z + sz, u0, u1, c, c, 1, 0);
-                    }
-                });
-            }
         }
         /** Threads wound round a beam. */
         void coil(float r, float a, int threads) {

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "id": "eternia:rust_shingles",
+    "count": 2
+  }
+}

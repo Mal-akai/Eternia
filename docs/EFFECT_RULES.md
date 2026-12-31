@@ -85,4 +85,14 @@ GOD, 31 Dec 2026: effects need more saturation and brightness, "huge flashy visu
 - `eternia.vfx.VisualSettings` holds the player's choices (Options, Eternia Visuals): effects Low to OVERDRIVE, brightness, colour, screen flashes, camera shake, view distance, and easing off by itself below about 30 frames a second. New screen flashes and shakes must go through `ImpactClient`, which obeys them.
 - Dragon breath, shooting stars, the sky and the weather keep their own look.
 
+## Painted pictures
+
+GOD, 31 Dec 2026: the flames "look like a ps2 game", so effects need more detail.
+
+- `tools/generate_fx_art.py` paints everything in `textures/fx/art`: fire comes from a small fluid simulation (`tools/fx_fluid.py`), explosions and smoke from lumps with billows on them. Draw one again with its name, such as `python3 tools/generate_fx_art.py fire_0`.
+- In these pictures **grey is heat and alpha is thickness**. `shaders/core/glow_art.fsh` turns heat into the tones of the element: soot, deep tone, its own colour, white-hot. One picture serves all elements, so never paint colour into them.
+- `eternia.vfx.FxArt` lays them into the world: `flames`, `smoke`, `bolt`, `ring`, `wall`, `slash`, `crystal`, `rock`, `crowd`. Use these for a new effect before adding a picture.
+- `Glow.solid` is for thick things. It keeps the game's clouds from showing through them.
+- All of it is original. Other mods are looked at for ideas only; their pictures are never copied.
+
 Pictures: launch test client with `-Deternia.smoke.fx=all` in `JAVA_TOOL_OPTIONS` (`menu` for the settings page, `bench` for frame rates): see `eternia.dev.FxShots`.

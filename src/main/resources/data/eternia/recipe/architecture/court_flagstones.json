@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stone",
+    "minecraft:stone",
+    "minecraft:gravel"
+  ],
+  "result": {
+    "id": "eternia:court_flagstones",
+    "count": 4
+  }
+}

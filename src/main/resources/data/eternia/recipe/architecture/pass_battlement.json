@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:pass_stone",
+    "eternia:pass_stone",
+    "minecraft:cobbled_deepslate_wall"
+  ],
+  "result": {
+    "id": "eternia:pass_battlement",
+    "count": 2
+  }
+}

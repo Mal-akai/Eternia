@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:mushroom_crate",
+    "count": 2
+  }
+}

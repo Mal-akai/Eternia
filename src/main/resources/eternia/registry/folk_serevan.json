@@ -1,0 +1,947 @@
+{
+ "_doc": "What Serevan says, sells and asks for, laid over folk.json: roles with the same id replace only the parts named here, for Serevanese. docs/PEOPLE.md explains the parts, docs/SEREVAN.md the city.",
+ "family": [
+  "Ashby",
+  "Bellward",
+  "Coldwell",
+  "Cragg",
+  "Doorward",
+  "Eaves",
+  "Fellgate",
+  "Firebrand",
+  "Frost",
+  "Gatesby",
+  "Granger",
+  "Hearthman",
+  "Highfield",
+  "Kettle",
+  "Lantern",
+  "Latch",
+  "Mantle",
+  "Pinewood",
+  "Quilter",
+  "Ridgeway",
+  "Scarfe",
+  "Shovel",
+  "Slater",
+  "Snowden",
+  "Stonefold",
+  "Tarn",
+  "Thaw",
+  "Winterbourne"
+ ],
+ "roles": {
+  "resident": {
+   "title": "Serevanese",
+   "about": [
+    "My house is part wall, part barn and part somebody's old ship. We don't know how the ship got here.",
+    "I shovel, I bake, I shovel. In summer I bake and wait.",
+    "My grandparents came for one night. The snow had other ideas."
+   ],
+   "tip": [
+    "**Homes are open to everyone.** Come in and get warm, but {-nothing in Serevan can be broken or taken}.",
+    "If you're cold, go to the **fire in Refuge Court**. If you're very cold, run."
+   ],
+   "work": [
+    "There is a place by the hearth.",
+    "Mind the step. All of them.",
+    "Is it snowing? It's always about to snow."
+   ]
+  },
+  "child": {
+   "about": [
+    "I live in a barrack! We've got ELEVEN windows and one of them opens!",
+    "I can name all the goats. Gate, Stairs, Tuesday, Gate Two...",
+    "My mum says I can't go on the wall. So I go on the wall with my dad."
+   ],
+   "tip": [
+    "Never lick a railing. {-I know why now.}"
+   ],
+   "work": [
+    "You're it! You're it and you're a yeti!",
+    "Snow! SNOW! ...That's flour.",
+    "Last one to the fire's a turnip!"
+   ]
+  },
+  "guard": {
+   "title": "Pass Watch",
+   "about": [
+    "We watch the weather, the road and the soup. In that order. Officially.",
+    "I've saved three people and a piano."
+   ],
+   "tip": [
+    "**No fighting in Serevan.** Nobody can hurt you here, and you can't hurt anyone either.",
+    "Lost? **Ask me for the way** and I'll light up the path.",
+    "The steps by the gate go **up on the wall**. Anyone may walk there. {+Go at sunset.}"
+   ],
+   "work": [
+    "All quiet. I've touched wood.",
+    "Tell the next watch.",
+    "Hold the pass, not the person."
+   ]
+  },
+  "farmer": {
+   "about": [
+    "The soil's this deep. Look. THIS deep. And we've got cabbages."
+   ],
+   "tip": [
+    "Wild plants glow for a moment when they're ripe. **Pick them right then** for a little extra."
+   ],
+   "work": [
+    "Grow, you stubborn thing.",
+    "That's not a stone. That's a potato. That's a stone."
+   ]
+  },
+  "gardener": {
+   "about": [
+    "I plant things that like being cold. They're a bit like us."
+   ],
+   "tip": [
+    "Berry bushes bite. {-Move slowly.}"
+   ],
+   "work": [
+    "There you go, little one.",
+    "Moss counts. Moss is a plant."
+   ]
+  },
+  "porter": {
+   "title": "Stores Carrier",
+   "about": [
+    "Up the steps with it, down the steps with it. I've got calves like a goat."
+   ],
+   "tip": [
+    "Carry less than you think you need. {-Everything in your bag can end up on the ground.}"
+   ],
+   "work": [
+    "Who built a city on a STAIRCASE?",
+    "Coming through! Heavy! Coming THROUGH!"
+   ]
+  },
+  "healer": {
+   "title": "Relief Nurse",
+   "about": [
+    "Toes, mostly. People forget they've got toes."
+   ],
+   "tip": [
+    "I close any wound and clear any poison. {+Free for Guild rank F and E.}"
+   ],
+   "work": [
+    "Wiggle. Good. Wiggle the other one."
+   ]
+  },
+  "smith": {
+   "title": "Pass Smith",
+   "about": [
+    "Hinges, horseshoes, stove doors. I made a sword once. It's holding up a shelf."
+   ],
+   "tip": [
+    "Use the **forge**, then the **anvil**, the **quench basin**, the **finishing wheel** and the **assembly table**."
+   ],
+   "work": [
+    "Best job in the city. Best WARMTH in the city.",
+    "Clang. Clang. Ow. Clang."
+   ]
+  },
+  "baker": {
+   "title": "Ridge Baker",
+   "about": [
+    "Ridge bread. You can eat it, or build with it. We've done both."
+   ],
+   "tip": [
+    "Ridge bread keeps for a month. {-After that it keeps you.}"
+   ],
+   "work": [
+    "Hot crust! Soft middle! Like the Marshal!",
+    "Oats, rye, patience."
+   ],
+   "trades": [
+    "16 minecraft:wheat > 1 silver x10",
+    "1 silver > 7 minecraft:bread x8",
+    "1 silver > 12 minecraft:cookie x6",
+    "2 silver > 3 minecraft:pumpkin_pie x4",
+    "1 silver > 2 eternia:bread_crate x4",
+    "1 silver > 2 eternia:ration_shelf x4"
+   ]
+  },
+  "greengrocer": {
+   "title": "Greens and Cheese",
+   "about": [
+    "Cabbage, turnip, goat cheese. If you want a peach, you want another mountain."
+   ],
+   "tip": [
+    "Never leave a city hungry. **Good food is the cheapest armour.**"
+   ],
+   "work": [
+    "This cheese won a prize! It fought the other cheeses!"
+   ],
+   "trades": [
+    "20 minecraft:potato > 1 silver x8",
+    "20 minecraft:carrot > 1 silver x8",
+    "1 silver > 5 minecraft:baked_potato x6",
+    "1 silver > 4 minecraft:cooked_mutton x6",
+    "1 silver > 2 eternia:cheese_rack x4",
+    "1 silver > 2 eternia:cold_frame x4",
+    "1 silver > 2 eternia:winter_flower_box x4"
+   ]
+  },
+  "tailor": {
+   "title": "Quilter",
+   "about": [
+    "Every quilt's got a square from somebody's old coat. That one's the Marshal's elbow."
+   ],
+   "tip": [
+    "Bring me wool, I pay for it. {+White, any amount.} It's always cold."
+   ],
+   "work": [
+    "Seven stitches to the inch. Six if I'm tired.",
+    "Whose sleeve was this? Never mind. It's a star now."
+   ],
+   "trades": [
+    "12 minecraft:white_wool > 1 silver x6",
+    "8 minecraft:leather > 1 silver x4",
+    "1 silver > 2 eternia:quilt_stack x4",
+    "1 silver > 2 eternia:wine_wall_quilt x4",
+    "1 silver > 2 eternia:night_wall_quilt x4",
+    "1 silver > 3 eternia:wine_awning x4",
+    "1 silver > 2 eternia:serevan_banner x4",
+    "1 silver > 2 eternia:cloak_hooks x4"
+   ]
+  },
+  "bookseller": {
+   "title": "Letter Reader",
+   "about": [
+    "People bring me letters they can't read, and letters they don't dare to."
+   ],
+   "tip": [
+    "Ink, paper and patience: that's all **enchanting** is."
+   ],
+   "work": [
+    "'Dear Mother, it is cold.' They all start like that."
+   ]
+  },
+  "lampmaker": {
+   "title": "Lamp Keeper",
+   "about": [
+    "I light three hundred lamps a night. I've got a little pole and very strong opinions."
+   ],
+   "tip": [
+    "{-Never carry only one light.}"
+   ],
+   "work": [
+    "You're lit. You're lit. YOU'RE not lit.",
+    "Goodnight, lamp."
+   ],
+   "trades": [
+    "1 silver > 3 eternia:refuge_lantern x8",
+    "1 silver > 3 eternia:hanging_refuge_lantern x8",
+    "1 silver > 3 eternia:wall_refuge_lantern x8",
+    "1 silver > 4 eternia:memory_lamp x6",
+    "2 silver > 2 eternia:refuge_window x6",
+    "2 silver > 1 eternia:signal_brazier x4",
+    "1 silver > 8 minecraft:lantern x6"
+   ]
+  },
+  "official": {
+   "title": "Council Clerk",
+   "about": [
+    "I write down what they say. Then I write down what they meant. Then we vote on which."
+   ],
+   "tip": [
+    "The council's books are **open to everyone**. The tea's cold, though."
+   ],
+   "work": [
+    "Three for, three against. Tea.",
+    "Has anyone got the page with the END DATE on it?"
+   ]
+  },
+  "archivist": {
+   "title": "Map Room Clerk",
+   "about": [
+    "The white bits on the map aren't snow. They're places nobody's come back from yet to tell us."
+   ],
+   "tip": [
+    "Open the **Codex** when you don't know something."
+   ],
+   "work": [
+    "North, north, north... ah. Wrong way up."
+   ]
+  },
+  "captain": {
+   "title": "Captain of the Watch",
+   "about": [
+    "Lists, lamps, ladders."
+   ],
+   "tip": [
+    "Follow the **light over the gate**."
+   ],
+   "work": [
+    "Who's on second watch?"
+   ]
+  },
+  "registrar": {
+   "title": "Guild Registrar",
+   "about": [
+    "One Guild, six cities. This is the one with the stairs."
+   ],
+   "tip": [
+    "Take a quest from the **board**."
+   ],
+   "work": [
+    "Next!"
+   ]
+  },
+  "innkeeper": {
+   "title": "Host",
+   "about": [
+    "Beds, broth, both late."
+   ],
+   "tip": [
+    "A **night's rest** gives back all your Mana and Stamina."
+   ],
+   "work": [
+    "Lantern's on!"
+   ]
+  },
+  "banker": {
+   "title": "Teller",
+   "about": [
+    "Twice counted, once locked."
+   ],
+   "tip": [
+    "**Banked coins stay yours when you die.**"
+   ],
+   "work": [
+    "And ten."
+   ]
+  },
+  "storyteller": {
+   "title": "Hearth Singer",
+   "about": [
+    "I play at the Second Bell. If they stop talking, it's a good night. If they sing, it's a better one."
+   ],
+   "tip": [
+    "Ask me for **a story**. The best ones are short, because the fire goes down."
+   ],
+   "work": [
+    "Ohhh, the goat went UP the mountain...",
+    "And everybody: 'IT WAS THE WRONG GOAT!'"
+   ]
+  },
+  "cook": {
+   "title": "Kitchen Hand",
+   "about": [
+    "Four hundred bowls. Then four hundred bowls to wash. Nobody sings about the second part."
+   ],
+   "tip": [
+    "A **hot meal** heals you for a while."
+   ],
+   "work": [
+    "Seconds? Of COURSE seconds.",
+    "Barley in. Barley in. Barley ON THE FLOOR."
+   ]
+  },
+  "teacher": {
+   "title": "Teacher",
+   "about": [
+    "Letters before lunch, lanterns after."
+   ],
+   "tip": [
+    "Every **skill** you use gets better by itself."
+   ],
+   "work": [
+    "Which way is the shelter? POINT. ...Other way."
+   ]
+  },
+  "weigher": {
+   "title": "Inspection Clerk",
+   "about": [
+    "You ask what's in the stores, I tell you. That's the job. People are always so surprised."
+   ],
+   "tip": [
+    "**Ask to see any sack.** You don't have to say why. That's written over my desk."
+   ],
+   "work": [
+    "Barley, two hundred. Beans, ninety. Mouse, one.",
+    "Would you like to count it yourself? People like that."
+   ]
+  },
+  "merchant": {
+   "title": "Pass Trader",
+   "about": [
+    "I carry warm things up and cheese down. Everybody's happy but my knees."
+   ],
+   "tip": [
+    "Up here, a **blanket** is worth more than a sword. Down there it's the other way round. That's trade."
+   ],
+   "work": [
+    "Socks! WOOL socks! Two to a pack, like feet!"
+   ]
+  },
+  "wheelwright": {
+   "title": "Cart Repairer",
+   "about": [
+    "Wheels, axles, sleds."
+   ],
+   "tip": [
+    "Brakes first. **Always brakes first.**"
+   ],
+   "work": [
+    "Squeak. There. Heard it."
+   ],
+   "trades": [
+    "24 minecraft:spruce_log > 1 silver x4",
+    "1 silver > 2 eternia:cart_wheel x6",
+    "2 silver > 1 eternia:rescue_sled x4",
+    "1 silver > 2 eternia:rope_and_hook x4",
+    "1 silver > 2 eternia:shovel_rack x4",
+    "1 silver > 2 eternia:firewood_rack x4"
+   ]
+  },
+  "wagoner": {
+   "tip": [
+    "**Rides from Serevan cost nothing.** Veyr and Ordel, whenever the ice lets us."
+   ],
+   "about": [
+    "Thirty-one bends, two brakes."
+   ],
+   "work": [
+    "Whoa. Whoa. WHOA."
+   ]
+  },
+  "mason": {
+   "title": "Wall Mender",
+   "about": [
+    "Somebody put this stone here a hundred years ago. I'm just pushing it back."
+   ],
+   "tip": [
+    "I sell **pass stone, slates and pine**, the same this city is built of."
+   ],
+   "work": [
+    "Tap tap. Still there.",
+    "You're a good stone. Yes you are."
+   ],
+   "trades": [
+    "1 silver > 16 eternia:pass_stone x12",
+    "1 silver > 16 eternia:mended_pass_stone x8",
+    "1 silver > 16 eternia:old_pass_stone x8",
+    "1 silver > 12 eternia:hewn_pass_stone x8",
+    "1 silver > 16 eternia:court_flagstones x12",
+    "1 silver > 16 eternia:night_slates x8",
+    "1 silver > 12 eternia:night_slate_slope x8",
+    "1 silver > 12 eternia:plum_slate_slope x8",
+    "1 silver > 16 eternia:gallery_pine x8",
+    "1 silver > 8 eternia:painted_beam x8",
+    "1 silver > 12 eternia:pine_framed_plaster x8"
+   ]
+  },
+  "keeper": {
+   "title": "Refuge Keeper",
+   "about": [
+    "Forty beds. I know which ones creak."
+   ],
+   "tip": [
+    "**The Open Refuge costs nothing.** Not one night, not ten."
+   ],
+   "work": [
+    "Fresh straw. Fresh sheets. Fresh start."
+   ]
+  },
+  "elder": {
+   "title": "Old Hand",
+   "about": [
+    "I've retired four times."
+   ],
+   "tip": [
+    "Sit by the **fire**. Listen. It's all free."
+   ],
+   "work": [
+    "Mm-hm."
+   ]
+  },
+  "apothecary": {
+   "title": "Herb Keeper",
+   "about": [
+    "Pine, thyme, honey, and something the goats found."
+   ],
+   "tip": [
+    "{-Never eat a berry you can't name.}"
+   ],
+   "work": [
+    "Pinch of this. PINCH, I said."
+   ]
+  }
+ },
+ "new_roles": {
+  "herder": {
+   "title": "Goatherd",
+   "about": [
+    "I follow them up. They follow me down. I don't know who's in charge."
+   ],
+   "tip": [
+    "If the goats come down early, **so should you**. {-Snow.}"
+   ],
+   "work": [
+    "Hup! Hup! Not THAT way, that's a cliff. ...Fine.",
+    "Thirty-nine, forty... Gate?"
+   ],
+   "trades": [
+    "12 minecraft:wheat > 1 silver x6",
+    "1 silver > 2 minecraft:milk_bucket x4",
+    "1 silver > 8 minecraft:white_wool x6",
+    "1 silver > 4 minecraft:leather x6",
+    "3 silver > 1 minecraft:goat_horn x1",
+    "1 silver > 3 eternia:hay_rack x4"
+   ]
+  },
+  "toolwright": {
+   "title": "Snow Outfitter",
+   "about": [
+    "If you come back, I sold you the right thing. If you don't, you should've bought the rope."
+   ],
+   "tip": [
+    "**Rope, light, food, a dry spare sock.** Then whatever you think you need."
+   ],
+   "work": [
+    "Snowshoes! Look like a duck, live like a king!",
+    "That boot's got a hole. That hole's got a boot."
+   ],
+   "trades": [
+    "2 silver > 1 minecraft:leather_boots x4",
+    "1 silver > 2 minecraft:lead x6",
+    "2 silver > 2 minecraft:campfire x4",
+    "1 silver > 24 minecraft:torch x8",
+    "2 silver > 1 minecraft:compass x3",
+    "1 silver > 2 eternia:snowshoes x4",
+    "1 silver > 2 eternia:drying_boots x4",
+    "1 silver > 2 eternia:winter_parcels x4"
+   ]
+  }
+ },
+ "news": {
+  "serevan": [
+   "The council's arguing about the **Winter Safeguard**. Everyone's for it. Nobody can agree on the last page.",
+   "**Four blankets** are missing from the Pass Stores. Hollin hasn't slept. He'd take a nap, but he'd need a blanket.",
+   "The **wagoner** drives to Veyr and Ordel. {+Going down is free.} Close your eyes at bend nineteen.",
+   "There's a new board by the gate. It says why the gate's shut. It isn't shut. It says that too.",
+   "You can walk **on top of the wall**. The steps are behind the gate, left and right. Take a scarf.",
+   "Somebody left flowers at every single cairn in **Cairn Garden**. Nobody saw who. In the SNOW.",
+   "A goat got into the council hall. She sat in seat four. The vote went fine.",
+   "**Darrin Fenn** rang the horn for snow. It was an echo. He's told everyone himself now. Twice.",
+   "Kett drew everybody in the queue for soup. It's hanging in the welcome house. You look tired in it.",
+   "The beacon on the **High Walk** can be seen from Ordel on a clear night. They light one back. Nobody planned it."
+  ],
+  "always": [
+   "The **Guild board** hangs in the Guild, by the road to Stone Fold. Same rank and same raven as in Veyr.",
+   "Put your coins in the **bank** before you leave. {-What you carry can be lost when you die.}",
+   "If you die out there, press **O**. The Guild's dogs fetch your things.",
+   "A bed and a bowl at **the Left-On Lantern** and you wake up like new.",
+   "If you see a chest where no chest should be, {-kick it first}. Some of them bite.",
+   "{-Outside the gate}, the path's marked with cairns. When there are no more cairns, there's no more path."
+  ],
+  "summer": [
+   "**Summer.** It'll be gone by Thursday. Everybody out on the galleries!"
+  ],
+  "winter": [
+   "**Winter.** The fire's lit, the stores are counted, the lantern's on. {+Now let it snow.}"
+  ],
+  "spring": [
+   "**Spring.** After the Thaw! We all go down the road together and pick up what the snow broke. Then we eat it. The cake, I mean."
+  ],
+  "night": [
+   "If you can see the window over the gate, you're not lost. {+You're just late.}",
+   "One horn. That's supper. If it's THREE horns, that's not supper."
+  ],
+  "veyr": [
+   "In **Serevan** they give you soup before they ask your name. I told them my name anyway. I was full.",
+   "**Serevan** has a wall you could hide behind for a year. They use it to hang the washing.",
+   "The Marshal of **Serevan** hasn't even got a vote. He showed me his chair. It wobbles."
+  ]
+ },
+ "bubbles": [
+  "There is a place by the hearth.",
+  "Warm first, count second.",
+  "Tell the next watch.",
+  "Is that snow?"
+ ],
+ "exchanges": [
+  [
+   "Cold today.",
+   "It was cold yesterday.",
+   "Yesterday was practice."
+  ],
+  [
+   "Have you eaten?",
+   "Yes.",
+   "Have you eaten HERE?"
+  ],
+  [
+   "Is that my shovel?",
+   "It's the city's shovel.",
+   "Why's it got my name on it?",
+   "You're very generous."
+  ],
+  [
+   "How many steps to the wall?",
+   "I always lose count.",
+   "At how many?",
+   "At the soup."
+  ],
+  [
+   "The goat's on the roof.",
+   "Which goat?",
+   "Which roof?"
+  ],
+  [
+   "What did the Marshal say?",
+   "That he'd have to ask.",
+   "And what did they say?",
+   "That they'd have to ask."
+  ],
+  [
+   "I heard five horns.",
+   "Nobody blows five horns.",
+   "Darrin's got a cold."
+  ],
+  [
+   "Nice scarf.",
+   "It was a curtain.",
+   "It was MY curtain."
+  ],
+  [
+   "Do you miss home?",
+   "Which one?",
+   "...This one's nicer in the evening."
+  ]
+ ],
+ "stories": [
+  [
+   "The Night in the Gate",
+   "In the year six a lot of cold people came up the pass, and there was a wall, and nobody in it.",
+   "They slept in the gate, all in one heap. Two hundred and four people, and a cow. In the middle was **Pera Vale** with a pot.",
+   "In the morning somebody said: 'We should go on.' And Pera said: 'After breakfast.'",
+   "{+It's been a very long breakfast.}"
+  ],
+  [
+   "Luthen's Chair",
+   "**Luthen Marrick** knew how to run a watch. So they carried in a big chair for him. It had lions on it.",
+   "He looked at it. He said: 'I'm keeping a door. I'm not getting a throne.' And he chopped it up for the stove.",
+   "It burned for two days. It was a VERY big chair.",
+   "The Marshal's had a plain one ever since. {+It wobbles so that nobody gets comfortable.}"
+  ],
+  [
+   "The Carrier Nobody Knew",
+   "In the Long Winter a woman came up from Veyr with a sled of bread. Alone. In the white.",
+   "She put it down. She wouldn't come in. She said: 'There's another one behind me who's slower,' and she went back to help.",
+   "The other one came, with a second sled. {-She didn't.}",
+   "We don't know her name. So on her stone in Cairn Garden we wrote what she did. It's better than a name. Go and read it."
+  ],
+  [
+   "The Wrong Goat",
+   "A boy went out at dusk to look for his goat. He found one and brought it home. It was the wrong goat.",
+   "So the next one went out to bring that goat back, and he found the FIRST goat, and lost the second.",
+   "By midnight eleven people were out in the snow with nine goats, and none of them was the right one.",
+   "And then the boy opened the stable. {+She'd never left.} She was eating the list."
+  ]
+ ],
+ "favours": [
+  {
+   "id": "s_safeguard",
+   "roles": [
+    "teren"
+   ],
+   "to": "lira",
+   "coins": 40,
+   "ask": "The Winter Safeguard. Nine pages. Take it to **Lira Sallow** and tell her I've put in an end date this time.",
+   "reply": "'Until the danger has passed.' That's not a DATE, that's a weather forecast! ...Tell him: **the first day of spring**. In numbers."
+  },
+  {
+   "id": "s_safeguard_back",
+   "roles": [
+    "lira"
+   ],
+   "to": "vessa",
+   "coins": 40,
+   "ask": "I crossed out four words and wrote a day in. Take it to **Captain Ridge**. If she can live with it, I can.",
+   "reply": "First day of spring. In ink. ...Good. Now I know when I can stop. Tell her that's the nicest thing anyone's done for me all year."
+  },
+  {
+   "id": "s_hearth_room",
+   "roles": [
+    "irena"
+   ],
+   "to": "bettany",
+   "coins": 30,
+   "ask": "Eleven people on their way up and I've got nine beds. Ask **Bettany Loam** at the Lantern if she's got two.",
+   "reply": "Two? I've got four, and a drawer that fits a baby. Tell her to send the ones with the cough. I've got honey."
+  },
+  {
+   "id": "s_quilts",
+   "roles": [
+    "irena",
+    "keeper"
+   ],
+   "item": "minecraft:white_wool",
+   "count": 12,
+   "coins": 50,
+   "ask": "New people tonight, and the quilts are still wet. **12 white wool**, and nobody shivers.",
+   "thanks": "Warm first, count second. ...Twelve. I counted second!"
+  },
+  {
+   "id": "s_four_blankets",
+   "roles": [
+    "hollin"
+   ],
+   "to": "edda_flint",
+   "coins": 35,
+   "ask": "Four blankets missing. I've checked everything. Ask **Edda Flint**. Don't say I think it's her. {-I think it's her.}",
+   "reply": "Oh! They're round the dough. It was COLD. ...They were his? Tell him the bread rose beautifully, and he can have them back with a loaf in each."
+  },
+  {
+   "id": "s_ledger",
+   "roles": [
+    "hollin"
+   ],
+   "to": "perrin",
+   "coins": 40,
+   "ask": "Barley. The ledger says two hundred, the shelf says one hundred and eighty. Take my book to **Perrin Salt** before I find somebody to shout at.",
+   "reply": "...That's not an eight. That's a **three with a hat**. A hundred and thirty came, a hundred and thirty's... no, wait. Nobody stole anything. He needs new glasses. Tell him gently."
+  },
+  {
+   "id": "s_second_bell",
+   "roles": [
+    "vessa"
+   ],
+   "to": "darrin",
+   "coins": 30,
+   "ask": "The second watch rang for snow. There wasn't any. I'm not angry, I'd just like to know. Ask **Darrin Fenn**. Kindly.",
+   "reply": "It was me. I thought it was four. It was three and an echo. ...She's not angry? I'll tell her myself. I'll tell her NOW. Before I stop being brave."
+  },
+  {
+   "id": "s_quiet_room",
+   "roles": [
+    "nessa_pike"
+   ],
+   "item": "minecraft:white_wool",
+   "count": 8,
+   "coins": 35,
+   "ask": "I need a curtain that people can cry behind. **8 white wool**. Thick.",
+   "thanks": "There. Now that's a room. Nobody will ever know what it's worth. {+That's rather the point.}"
+  },
+  {
+   "id": "s_door",
+   "roles": [
+    "nessa_pike"
+   ],
+   "to": "brask",
+   "coins": 30,
+   "ask": "My door doesn't shut. I've written to Works three times. Could you go and stand in front of **Brask Fen** until he sighs?",
+   "reply": "*sigh* ...Three letters? I thought they were about the DRAINS. Tell her it'll shut tonight. Softly. I know what that room's for."
+  },
+  {
+   "id": "s_roof",
+   "roles": [
+    "brask"
+   ],
+   "item": "minecraft:cobbled_deepslate",
+   "count": 16,
+   "coins": 40,
+   "ask": "The school roof. Before it snows IN there. **16 cobbled deepslate**, and I'll do the rest.",
+   "thanks": "Good, flat, ugly. Perfect. They'll never notice it. That's how you know it's a good roof."
+  },
+  {
+   "id": "s_rank",
+   "roles": [
+    "darrin"
+   ],
+   "to": "kern",
+   "coins": 25,
+   "ask": "I asked for the high post and they gave me the school roof. Can you ask **Kern Larch** if it was like that for him?",
+   "reply": "Hah! My first post was a bucket. I held it under a drip for a month. A whole family slept dry under that bucket. {+They named a goat after me.} Tell him that."
+  },
+  {
+   "id": "s_old_debt",
+   "roles": [
+    "sava"
+   ],
+   "to": "tallis",
+   "coins": 90,
+   "ask": "A gentleman says that because Veyr fed us in the Long Winter, Veyr may set our prices. I'd like that in writing, from Veyr. **Tallis Thornbury** is there.",
+   "reply": "They said WHAT? I've read the paper. It says **'bread, gladly'**. That's all it says. Two words and a stain. Tell Sava I'll have it framed."
+  },
+  {
+   "id": "s_with_thanks",
+   "roles": [
+    "nessa_pike",
+    "soren"
+   ],
+   "to": "vesna",
+   "coins": 70,
+   "ask": "Ordel sent medicine again, and a letter from a workshop we once dug out. Somebody should say thank you. In person. To **Vesna Coomb**, in Ordel.",
+   "reply": "They came with eleven sleds, you know. In the DARK. My father was under that roof. ...Tell them there'll be jars as long as I've got jars."
+  },
+  {
+   "id": "s_complaint",
+   "roles": [
+    "orran_clay"
+   ],
+   "to": "elow",
+   "coins": 30,
+   "ask": "They stopped my cheese at the gate. For ICE. I want it written down that I'm offended. Take it to **Elow Bren**.",
+   "reply": "He's offended. Noted. Was the ice real? It was. Was he told why? ...Hm. No. {+Then he's right about that half.} We'll put up a board. Tell him he won half a cheese."
+  },
+  {
+   "id": "s_cheese",
+   "roles": [
+    "elow"
+   ],
+   "item": "minecraft:oak_sign",
+   "count": 6,
+   "coins": 30,
+   "ask": "We're putting a board by the gate that says WHY it's shut. I need **6 oak signs**. I'll do the spelling.",
+   "thanks": "'Closed. Ice. Back at noon. Sorry.' Look at that. That's what fairness looks like. It's got a nail in it."
+  },
+  {
+   "id": "s_voice",
+   "roles": [
+    "kara"
+   ],
+   "to": "teren",
+   "coins": 35,
+   "ask": "I've written down what the new families told me. **Teren** should read it before he votes... no, he doesn't vote. Before he THINKS.",
+   "reply": "...The one with the garden. {-Yes.} Put it on top of the plan. No, take the plan off. Put it on the table by itself."
+  },
+  {
+   "id": "s_onions",
+   "roles": [
+    "edda_flint",
+    "cook"
+   ],
+   "item": "minecraft:potato",
+   "count": 24,
+   "coins": 40,
+   "ask": "The pot's low. **24 potatoes**. Peeled or not, I'm not proud.",
+   "thanks": "In they go! Skins and all! That's where the mountain is."
+  },
+  {
+   "id": "s_bowls",
+   "roles": [
+    "edda_flint"
+   ],
+   "item": "minecraft:bowl",
+   "count": 12,
+   "coins": 20,
+   "ask": "People keep the bowls. I don't mind, but now I've got soup and no bowls. **12 bowls**.",
+   "thanks": "Twelve bowls. That's twelve more people. You see how it works?"
+  },
+  {
+   "id": "s_firewood",
+   "roles": [
+    "resident",
+    "keeper"
+   ],
+   "item": "minecraft:spruce_log",
+   "count": 24,
+   "coins": 35,
+   "ask": "The woodpile's down to the spiders. **24 spruce logs** and I'll stop burning the bad chair.",
+   "thanks": "Listen to that crackle! Goodbye, bad chair. No, wait. Hello again, bad chair."
+  },
+  {
+   "id": "s_torches",
+   "roles": [
+    "guard",
+    "darrin"
+   ],
+   "item": "minecraft:torch",
+   "count": 16,
+   "coins": 30,
+   "ask": "The lamps on the north path blew out. **16 torches**, before anyone walks it.",
+   "thanks": "One at every bend. Even 'Oh No'. ESPECIALLY 'Oh No'."
+  },
+  {
+   "id": "s_hay",
+   "roles": [
+    "venn",
+    "herder"
+   ],
+   "item": "minecraft:hay_block",
+   "count": 4,
+   "coins": 35,
+   "ask": "The goats have finished the hay and they've started on the fence. **4 hay bales**.",
+   "thanks": "There, there. Chew. That's Stairs saying thank you. That's Tuesday biting your sleeve."
+  },
+  {
+   "id": "s_glass",
+   "roles": [
+    "venn"
+   ],
+   "item": "minecraft:glass",
+   "count": 6,
+   "coins": 25,
+   "ask": "A pane's gone in the glass house, and the lemon can feel it. **6 glass**.",
+   "thanks": "Shh. It's all right now. ...I was talking to the lemon."
+  },
+  {
+   "id": "s_brakes",
+   "roles": [
+    "pella_birch"
+   ],
+   "item": "minecraft:iron_ingot",
+   "count": 8,
+   "coins": 50,
+   "ask": "Brakes. Four wagons, and every one of them's going DOWN. **8 iron ingots**.",
+   "thanks": "Now they'll stop. Nobody ever thanks you for stopping. So I'm telling you: this is the good part."
+  },
+  {
+   "id": "s_paid_late",
+   "roles": [
+    "pella_birch"
+   ],
+   "to": "hella",
+   "coins": 30,
+   "ask": "The council owes me for six wheels. I'm not cross. I've written it in red. Take it to **Hella Pines**.",
+   "reply": "SIX? And she fixed the soup cart for nothing on Tuesday! Tell her it's paid by supper. And tell her to come TO supper."
+  },
+  {
+   "id": "s_blue",
+   "roles": [
+    "kett"
+   ],
+   "item": "minecraft:blue_dye",
+   "count": 3,
+   "coins": 12,
+   "ask": "I'm out of blue and I haven't done the sky. **3 blue dye**? Please? I can do it in green but it'll look sick.",
+   "thanks": "Sky! And a bit left over for a river. I'll put you in it. You're waving."
+  },
+  {
+   "id": "s_crest",
+   "roles": [
+    "kett"
+   ],
+   "to": "mira",
+   "coins": 60,
+   "ask": "I drew a crest for Harth. It's a wheel with a face. Can you take it to **Mira Fenbrook**? She lives there. She's in charge of the shouting.",
+   "reply": "It's got a FACE. Oh, it's perfect. I want it over the hall. ...It'll need eight votes. {+I'll get eight votes.} Tell Kett it's going to a vote!"
+  },
+  {
+   "id": "s_kerns_door",
+   "roles": [
+    "kern"
+   ],
+   "to": "edda_flint",
+   "coins": 20,
+   "ask": "My parents' door. It's on the bakery now. Would you give it a knock for me? And ask **Edda** for the heel of the loaf, she knows.",
+   "reply": "He asks every week. Every week I say 'the heel's gone'. Every week it's here in my apron. {+Off you go.} Quick, while it's warm."
+  },
+  {
+   "id": "s_snowballs",
+   "roles": [
+    "child"
+   ],
+   "item": "minecraft:coal",
+   "count": 2,
+   "coins": 10,
+   "ask": "We're making the BIGGEST snowman and it needs eyes. **2 coal**. It can't see where it's going!",
+   "thanks": "He can SEE! He's looking at you! He likes you!"
+  }
+ ]
+}
