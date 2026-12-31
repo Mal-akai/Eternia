@@ -26,11 +26,29 @@ Package `eternia.settle`. Numbers: `Rules` and `eternia/registry/settlements.jso
 - **Ruin:** when the last one leaves. Buildings stay. Anyone can claim it for 1 gold, and four people come back.
 - **Time** counts only while the founder or a friend plays, at half speed while nobody is near.
 
+## Dangers
+From **Village** on. Always announced **3 minutes** before, only while the founder or a friend is within 128 blocks, the first after 20 minutes and then every 35 to 65. People without a post go home. `Perils` holds the rules, `Guards` what the towers do.
+
+| Danger | What it does | Science | Magic |
+| --- | --- | --- | --- |
+| Raiders | 7, 12 or 18 from one side for up to 5 minutes. They smash up to 70, 140 or 220 blocks and steal. | **Arc Tower**: 7 damage every 2 seconds within 28 blocks, jumps to 3 more; uses metal | **Ward Stone**: 1.5 damage a second and slowness within 22 blocks, and no building within 26 is smashed; uses food |
+| Earthquake (from Town) | brings down 12 to 15% of the blocks | **Steadying Engine** | **Stone Circle** |
+| Storm | 4 to 8%, and lightning | the same two | the same two |
+| Drought, heatwave, frost, endless rain | the world's own weather (`Disasters.Climate`): farms bring 40 to 70% | **Glasshouse** | **Hearth Shrine** |
+
+- One answer leaves 15% of the damage of a quake or storm, two leave 3%. A building only protects while it stands (under half broken) and somebody works in it: an **engineer** or a **mage**.
+- Science asks the player for a technology (Arc Weapons, Arcana Generator, Steam Boiler), magic for 3 or 5 known spells.
+- A real earthquake of the world of magnitude 4 or more is felt in settlements near it. On Peaceful no raiders come.
+- Beaten raiders are worth 20 copper for each stage to every friend who is there. Coming through anything gives mood +8 for 20 minutes.
+- If every friend walks away, the raiders leave after 40 seconds with a tenth of the store.
+- The City Store block is never broken, and settlers can't be hurt.
+- **The city's book** keeps up to 60 great days: the founding, each stage, every danger, ruin and return. Settlers quote it, and so do people in Veyr and the other cities.
+
 ## The Builder's Wand
 Right-click for the page, pick a building, point at the ground up to 40 blocks away and right-click: its front looks at you, and an outline shows green or red whether it fits. Sneak and right-click empties the wand. With a block in the other hand, two corners fill a wall or floor; the store pays. It can also copy something the player built, up to 16 blocks each way, as a plan of their own.
 
 ## For developers
-- `Draft` is the drawing board (walls, roofs, windows, six palettes), `Plans` the 16 drawings. 0,0,0 is the ground at the middle of the front; the front is +z. A new building is one drawing and one entry in `settlements.json`.
+- `Draft` is the drawing board (walls, roofs, windows, six palettes), `Plans` and `GuardPlans` the 22 drawings. 0,0,0 is the ground at the middle of the front; the front is +z. A new building is one drawing and one entry in `settlements.json`.
 - `Settlers` answers for places that begin with `settle_` and hands every other question to the next `Citizen.Town`.
 - Test: `SETTLE_ONLY=1 ./gradlew runServer -Psmoke` prints `settlements OK`. It builds all drawings and runs one settlement from its banner to a ruin and back.
-- Operators: `/settlement admin found | fill | finish | grow | hurt | ruin | roll | plan <building> | show <land>`. `show` puts all 16 buildings side by side.
+- Operators: `/settlement admin found | fill | finish | grow | hurt | peril raid, quake or storm | ruin | roll | plan <building> | show <land>`. `show` puts all 22 buildings side by side.

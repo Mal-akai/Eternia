@@ -3,6 +3,7 @@ package eternia.settle;
 import eternia.dev.Mock;
 import eternia.economy.Money;
 import eternia.folk.Citizen;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -38,6 +39,15 @@ public final class SettleTest {
         check(bad.isEmpty(), String.join("; ", bad));
         return n + " drawings";
     }
+
+    /** Runs one danger from beginning to end and counts what it broke. */
+    private static int peril(ServerLevel l, Settlement s, Perils.Kind k) {
+        Perils.announce(l, s, k); check(s.peril == k, "no warning"); for (int i = 0; i < Perils.WARN; i++) Perils.second(l, s);
+        var n = Perils.now(s); check(n != null, k + " never came"); if (k == Perils.Kind.RAID) { check(n.all >= 5, "only " + n.all + " raiders"); for (var x : s.sites) if (x.done && !x.plan.equals("store") && n.smashed < 6) for (var id : n.foes) if (l.getEntity(id) instanceof net.minecraft.world.entity.Mob m) m.snapTo(x.at.getX() + .5, x.at.getY() + 1, x.at.getZ() + .5); }
+        for (int i = 0; i <= Perils.RAID && Perils.now(s) == n; i++) { if (k == Perils.Kind.RAID && i == 30) for (var id : List.copyOf(n.foes)) if (l.getEntity(id) instanceof net.minecraft.world.entity.LivingEntity e) e.kill(l); Perils.second(l, s); }
+        check(Perils.now(s) == null, k + " never ends"); if (k == Perils.Kind.RAID) check(n.smashed > 0 && n.foes.isEmpty(), n.foes.size() + " raiders broke " + n.smashed + " blocks"); return n.smashed;
+    }
+    private static void mend(ServerLevel l, Settlement s) { for (int i = 0; i < 20000 && Crew.busy(s) instanceof Settlement.Site x; i++) { for (var k : Stuff.values()) s.stuff[k.ordinal()] = 600; check(Crew.step(l, s, x), x.plan + " is stuck at " + (x.done ? "a repair" : "" + s.plan(x).cells().get(Math.min(x.cursor, s.plan(x).cells().size() - 1)))); } }
 
     public static String test(ServerLevel l) {
         ServerPlayer p = null, q = null; Settlement s = null; String stage = "drawings"; var mid = new BlockPos(2200, 170, 2200);
@@ -109,13 +119,28 @@ public final class SettleTest {
             stage = "growing"; check(Life.grow(p, s) != null, "it grew without what it needs"); s.stage = 1;
             stage = "speed"; long start = System.nanoTime(); for (int i = 0; i < 400; i++) { Crew.tick(l, s, 1); if (i % 20 == 0) Life.second(l, s); } double ms = (System.nanoTime() - start) / 4e8; check(ms < 1.5, "a tick takes " + ms + " ms");
 
+            stage = "learning"; s.stage = 2; Mock.leave(q); q = Mock.join(l, "heir", mid.getX() + 1.5, mid.getY(), mid.getZ() + 2.5);
+            for (var k : Rules.KINDS.values()) { check(k.guard().isEmpty() == k.asks().isEmpty(), k.id() + " protects but asks nothing"); if (!k.asks().isEmpty()) check(Desk.lacks(q, k.id()) != null, "anyone can build a " + k.id()); }
+            for (var k : Perils.Kind.values()) for (String way : new String[] {"science", "magic"}) check(Rules.KINDS.values().stream().anyMatch(x -> x.guard().equals(k.guard) && x.way().equals(way)), "no " + way + " against " + k.title);
+            stage = "a storm and an earthquake"; int bare = peril(l, s, Perils.Kind.QUAKE); check(bare >= 20, "an earthquake broke " + bare + " blocks"); mend(l, s);
+            int wind = peril(l, s, Perils.Kind.STORM); check(wind >= 8, "a storm broke " + wind + " blocks"); mend(l, s);
+            stage = "raiders"; s.stage = 1; int raid = peril(l, s, Perils.Kind.RAID); check(raid >= 0 && s.book.size() >= 3, "the raid was not written down"); mend(l, s);
+            stage = "the six that protect"; s.stage = 2; int put = s.sites.size(); for (String id : new String[] {"arc", "ward", "engine", "circle", "glasshouse", "shrine"}) check(Desk.pitch(l, s, id), "no room for the " + id); mend(l, s);
+            while (s.people.size() < 20) Life.arrive(l, s); Settlers.assign(l, s); for (var x : s.sites.subList(put, s.sites.size())) check(x.works() && Perils.staffed(s, x), "nobody works at the " + x.plan);
+            int held = peril(l, s, Perils.Kind.QUAKE); check(held * 5 < bare, "protected, and still " + held + " of " + bare + " blocks broke"); mend(l, s);
+            check(Perils.harvest(s, eternia.world.Disasters.Climate.DROUGHT) == 1, "a drought reaches the glasshouse"); s.sites.get(put + 4).damage = 1; s.sites.get(put + 5).damage = 1; check(Perils.harvest(s, eternia.world.Disasters.Climate.DROUGHT) < .5, "a drought harms nobody"); mend(l, s);
+            var arc = s.sites.get(put); var foe = net.minecraft.world.entity.EntityTypes.ZOMBIE.create(l, net.minecraft.world.entity.EntitySpawnReason.COMMAND); var by = arc.world(new BlockPos(0, 1, 3)); foe.snapTo(by.getX() + .5, by.getY(), by.getZ() + .5); foe.setNoAi(true); l.addFreshEntity(foe); s.add(Stuff.METAL, 50); s.add(Stuff.FOOD, 50); l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(by), 1);
+            Guards.work(l, s, arc); check(foe.getHealth() < foe.getMaxHealth() - 4, "a zombie stands under the Arc Tower with " + foe.getHealth() + " health"); foe.discard();
+            check(Desk.page(p, s, "safety", "").getListOrEmpty("perils").size() == 3, "no Safety page"); check(Settle.gossip(l, l.getRandom()) != null, "nobody talks about it"); var kept = s.save(); check(Settlement.load(kept).save().equals(kept), "the book changes when it is saved");
+            for (var x : List.copyOf(s.sites.subList(put, s.sites.size()))) { Crew.drop(s, x); } s.proud = 0; String perils = bare + " blocks fell in a quake, " + held + " when protected, " + wind + " in a storm, " + raid + " to raiders";
+
             stage = "hunger"; s.stage = 0; s.stuff[Stuff.FOOD.ordinal()] = 0; for (var x : s.sites) if (x.plan.equals("farm")) x.damage = 1; Settlers.assign(l, s); Settle.hurt(l, s, 2); s.stuff[0] = s.stuff[1] = s.stuff[3] = 0; int minutes = 0;
             for (; !s.ruined && minutes < 120; minutes++) for (int i = 0; i < 60; i++) { s.stuff[0] = s.stuff[1] = s.stuff[2] = 0; if (s.ruined) break; Life.second(l, s); }
             check(s.ruined && s.owner == null && s.people.isEmpty(), "still " + s.people.size() + " people after two hours of hunger, mood " + s.mood); check(minutes >= 8, "it fell in " + minutes + " minutes");
             stage = "ruin"; for (int i = 0; i < 300; i++) Life.ruin(l, s); check(!s.weeds.isEmpty(), "nothing grows in the ruin");
             Money.reward(q, 200); check(Desk.claim(q, s).startsWith("{+") && !s.ruined && s.people.size() == 4 && q.getUUID().equals(s.owner) && Money.balance(q) == 100, "nobody could claim it");
             Mock.leave(q); q = null; double food = s.has(Stuff.FOOD); for (int i = 0; i < 60; i++) Life.tick(l); check(s.has(Stuff.FOOD) == food, "time passes while its founder is away");
-            return "settlements OK: " + drawn + ", first camp stands after " + seconds + " s, " + blocks + " steps for three more, ruin after " + minutes + " min of hunger, " + String.format(java.util.Locale.ROOT, "%.2f", ms) + " ms a tick";
+            return "settlements OK: " + drawn + ", first camp stands after " + seconds + " s, " + blocks + " steps for three more, ruin after " + minutes + " min of hunger, " + String.format(java.util.Locale.ROOT, "%.2f", ms) + " ms a tick, " + perils;
         } catch (Exception e) {
             eternia.dev.Smoke.LOG.error("settlements", e);
             return "settlements FAILED: [" + stage + "] " + e.getMessage();

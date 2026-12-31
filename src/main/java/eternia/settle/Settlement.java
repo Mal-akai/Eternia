@@ -51,6 +51,12 @@ final class Settlement {
     final List<Site> sites = new ArrayList<>();
     final List<Person> people = new ArrayList<>();
     final Map<UUID, String> friends = new LinkedHashMap<>();
+    /** What was announced, in how many seconds it comes and from which side; seconds until the next one; and how many this place has come through. */
+    Perils.Kind peril; int perilIn, side, quiet = Perils.FIRST, held, proud;
+    /** The city's book: the great days, oldest first, each with its Minecraft day in front. */
+    final List<String> book = new ArrayList<>();
+    /** What the weather leaves of the harvest now. */
+    transient double harvest = 1; transient String sky = "";
     /** What happened here, newest first. */
     final List<String> news = new ArrayList<>();
     /** Weeds and webs in a ruin, for whoever clears it. */
@@ -78,6 +84,8 @@ final class Settlement {
     boolean near(BlockPos p, int more) { int r = stage().radius() + more; long dx = p.getX() - banner.getX(), dz = p.getZ() - banner.getZ(); return dx * dx + dz * dz <= (long) r * r && Math.abs(p.getY() - banner.getY()) < 90; }
     boolean friend(UUID p) { return p.equals(owner) || friends.containsKey(p); }
     void tell(String line) { news.addFirst(line); while (news.size() > 12) news.removeLast(); }
+    /** Writes a great day into the book. */
+    void write(net.minecraft.server.level.ServerLevel l, String line) { book.add(l.getOverworldClockTime() / 24000 + "|" + line); if (book.size() > 60) book.remove(1); }
     double damage() { double all = 0; int n = 0; for (var s : sites) if (s.done) { all += s.damage; n++; } return n == 0 ? 0 : all / n; }
 
     // ---- saving ----
@@ -100,6 +108,8 @@ final class Settlement {
         t.put("people", b);
         var c = new CompoundTag(); friends.forEach((k, v) -> c.putString(k.toString(), v)); t.put("friends", c);
         var d = new ListTag(); news.forEach(s -> d.add(StringTag.valueOf(s))); t.put("news", d);
+        t.putString("peril", peril == null ? "" : peril.name()); t.putInt("perilIn", perilIn); t.putInt("side", side); t.putInt("quiet", quiet); t.putInt("held", held); t.putInt("proud", proud);
+        var f = new ListTag(); book.forEach(s -> f.add(StringTag.valueOf(s))); t.put("book", f);
         t.putLongArray("weeds", weeds.stream().mapToLong(BlockPos::asLong).toArray());
         var e = new CompoundTag(); designs.forEach((k, v) -> { var o = v.drawn.copy(); o.putString("title", v.title); e.put(k, o); }); t.put("designs", e);
         return t;
@@ -126,6 +136,8 @@ final class Settlement {
         }
         var friends = t.getCompoundOrEmpty("friends"); for (String k : friends.keySet()) s.friends.put(UUID.fromString(k), friends.getStringOr(k, ""));
         for (var x : t.getListOrEmpty("news")) x.asString().ifPresent(s.news::add);
+        String peril = t.getStringOr("peril", ""); s.peril = peril.isEmpty() ? null : Perils.Kind.valueOf(peril); s.perilIn = t.getIntOr("perilIn", 0); s.side = t.getIntOr("side", 0); s.quiet = t.getIntOr("quiet", Perils.FIRST); s.held = t.getIntOr("held", 0); s.proud = t.getIntOr("proud", 0);
+        for (var x : t.getListOrEmpty("book")) x.asString().ifPresent(s.book::add);
         for (long n : t.getLongArray("weeds").orElse(new long[0])) s.weeds.add(BlockPos.of(n));
         return s;
     }

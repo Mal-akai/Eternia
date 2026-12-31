@@ -35,7 +35,7 @@ final class Settlers implements Citizen.Town {
     // ---- who does what ----
 
     /** Work in the order it is filled, one of each trade before the second. */
-    private static final List<String> FIRST = List.of("farmer", "woodcutter", "quarrier", "trader", "miner", "guard", "smith", "innkeeper", "official");
+    private static final List<String> FIRST = List.of("farmer", "woodcutter", "quarrier", "trader", "miner", "guard", "engineer", "mage", "smith", "innkeeper", "official");
     private record Job(String role, int site) {}
 
     /** Gives everyone a bed and work. Who has both keeps them. */
@@ -65,6 +65,8 @@ final class Settlers implements Citizen.Town {
         for (var p : s.people) if (l.getEntity(p.body) instanceof Citizen c) fit(l, s, p, c);
         Settlements.of(l).setDirty();
     }
+    /** Everybody thinks again about where to be. */
+    static void recall(ServerLevel l, Settlement s) { for (var p : s.people) if (l.getEntity(p.body) instanceof Citizen c) c.recall(); }
     private static void fit(ServerLevel l, Settlement s, Settlement.Person p, Citizen c) {
         if (!c.who().role().equals(p.role) || c.edition != Folks.EDITION) Folks.dress(c, l.getSeed(), c.slot, p.role, "", "", 0);
         c.home = home(l, s, p); c.work = work(l, s, p, 0); c.recall();
@@ -140,6 +142,7 @@ final class Settlers implements Citizen.Town {
         if (!c.slot.startsWith(OURS)) return others.place(l, c, kind, turn);
         var s = of(l, c.slot); if (s == null) return null;
         var p = person(s, c.slot); if (p == null) return null;
+        if (Perils.hide(s)) return java.util.Set.of("guard", "engineer", "mage").contains(p.role) ? work(l, s, p, turn) : home(l, s, p);
         int n = Math.floorMod(c.slot.hashCode() / 3 + turn * 7, 1 << 16);
         var fire = s.first("store"); BlockPos camp = fire == null ? out(l, around(s, n, 3, 5)) : stand(l, fire.world(new BlockPos(n % 5 - 2, 1, s.plan(fire).high().getZ() - n / 5 % 2)));
         return switch (kind) {
@@ -193,6 +196,8 @@ final class Settlers implements Citizen.Town {
         var s = of(p.level(), c.slot); if (s == null) return null;
         if (id.equals("trade") || id.equals("page")) { if (s.friend(p.getUUID())) Desk.open(p, s, id.equals("trade") ? "trade" : "home"); return null; }
         var who = person(s, c.slot); if (who == null) return "Hm?";
+        if (Perils.hide(s)) return "{-Not now, {you}!} **Get inside**, or go and fight!";
+        if (s.peril != null) return "I'm scared. {-Something is coming.} Is the **City Store** full?";
         if (s.has(Stuff.FOOD) < 1) return "I'm **hungry**, {you}. {-There is nothing to eat.} We need a **farm**, or bread from Veyr.";
         if (s.site(who.home) == null) return "I'd be happier with **a bed**. {-I sleep next to the fire.} Could you plan a **tent** or a **cottage**?";
         if (s.damage() > .04) return s.lacks != null ? "Look around! Things are {-broken}, and the builders have no **" + s.lacks.id() + "**." : "Something got {-broken}. The builders are on it, though.";
@@ -204,6 +209,7 @@ final class Settlers implements Citizen.Town {
     @Override public String news(ServerPlayer p, Citizen c) {
         if (!c.slot.startsWith(OURS)) return others.news(p, c);
         var s = of(p.level(), c.slot); if (s == null || s.news.isEmpty()) return null;
+        if (!s.book.isEmpty() && c.getRandom().nextInt(3) == 0) { String b = s.book.get(c.getRandom().nextInt(s.book.size())); return "They wrote it in the city's book: " + b.substring(b.indexOf('|') + 1); }
         return "Have you heard? " + s.news.get(c.getRandom().nextInt(Math.min(4, s.news.size())));
     }
 

@@ -27,8 +27,8 @@ public enum Stuff {
     /** What the store gives back for a click: the item, and how much of the store one of them is. */
     int worth() { return this == WOOD ? 4 : this == FOOD ? 3 : 1; }
 
-    private static final List<String> METALS = List.of("lantern", "iron_chain", "copper_chain", "iron_bars", "anvil", "cauldron", "bell", "rail", "hopper", "iron_door", "iron_trapdoor", "lightning_rod"),
-        STONES = List.of("stone", "cobble", "brick", "deepslate", "terracotta", "andesite", "diorite", "granite", "tuff", "calcite", "mud", "glass", "furnace", "smoker", "basalt", "flower_pot", "potted_", "concrete", "candle"),
+    private static final List<String> METALS = List.of("lantern", "iron_chain", "copper_chain", "iron_bars", "anvil", "cauldron", "bell", "rail", "hopper", "iron_door", "iron_trapdoor", "lightning_rod", "waxed_lightning_rod", "soul_lantern"),
+        STONES = List.of("stone", "cobble", "brick", "deepslate", "terracotta", "andesite", "diorite", "granite", "tuff", "calcite", "mud", "glass", "furnace", "smoker", "basalt", "flower_pot", "potted_", "concrete", "candle", "amethyst_block"),
         WOODS = List.of("planks", "_log", "_wood", "wool", "carpet", "bed", "_fence", "trapdoor", "_door", "barrel", "bookshelf", "crafting_table", "lectern", "composter", "loom", "ladder", "torch", "campfire", "hay_block", "chest", "_table", "beehive", "bamboo", "_sign", "banner", "scaffolding", "_shelf", "note_block",
             "oak_", "spruce_", "birch_", "acacia_", "jungle_", "mangrove_", "cherry_", "poplar_");
     /** Blocks that name a cheap kind and are not cheap, or that would hold something. */
@@ -40,6 +40,8 @@ public enum Stuff {
         if (BuiltInRegistries.BLOCK.getKey(s.getBlock()).equals(BuiltInRegistries.BLOCK.getKey(Settle.STORE.get()))) return WOOD;
         if (!BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace().equals("minecraft") || NEVER.stream().anyMatch(id::contains)) return null;
         if (METALS.stream().anyMatch(id::equals) || id.equals("copper_lantern") || id.equals("smithing_table")) return METAL;
+        // Copper that can't be melted back into ingots, so nobody mines a city for it.
+        if (id.startsWith("waxed_") && (id.contains("cut_copper") || id.endsWith("copper_grate") || id.endsWith("copper_bulb"))) return METAL;
         if (id.equals("stonecutter") || id.equals("grindstone") || id.equals("gravel") || STONES.stream().anyMatch(id::contains)) return STONE;
         return WOODS.stream().anyMatch(id::contains) ? WOOD : null;
     }

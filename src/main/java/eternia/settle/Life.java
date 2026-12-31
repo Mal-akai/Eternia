@@ -35,8 +35,8 @@ final class Life {
             boolean second = (now + s.id * 7L) % 20 == 0;
             if (s.ruined) { if (second) ruin(l, s); continue; }
             boolean awake = players(l, s).stream().findAny().isPresent();
-            Crew.tick(l, s, awake ? 1 : 0);
-            if (second) { if (awake) second(l, s); Settlers.tend(l, s); Settlements.of(l).setDirty(); }
+            if (Perils.now(s) == null) Crew.tick(l, s, awake ? 1 : 0);
+            if (second) { if (awake) { second(l, s); Perils.second(l, s); Guards.second(l, s); } Settlers.tend(l, s); Settlements.of(l).setDirty(); }
             if (now % 30 == 0) watch(l, s);
         }
     }
@@ -59,12 +59,14 @@ final class Life {
             else if (p.role.equals("resident")) { out[Stuff.WOOD.ordinal()] += Rules.HAND_WOOD; out[Stuff.STONE.ordinal()] += Rules.HAND_STONE; out[Stuff.FOOD.ordinal()] += Rules.HAND_FOOD; }
         }
         for (var k : Stuff.values()) out[k.ordinal()] *= tools * spirit / 60 * (s.focus == null ? 1 : s.focus == k ? Rules.FOCUS : k == Stuff.FOOD ? 1 : Rules.REST);
+        out[Stuff.FOOD.ordinal()] *= s.harvest;
         return out;
     }
     static double eats(Settlement s) { double n = 0; for (var p : s.people) n += p.child() ? .5 : 1; return n * Rules.EATS / 60; }
 
     static void second(ServerLevel l, Settlement s) {
         double speed = near(l, s) ? 1 : Rules.AWAY;
+        var sky = eternia.world.Disasters.climate(l); s.harvest = Perils.harvest(s, sky); s.sky = Perils.called(sky); if (s.proud > 0) s.proud--;
         var in = brings(s); double eaten = eats(s);
         for (var k : Stuff.values()) { double net = in[k.ordinal()] - (k == Stuff.FOOD ? eaten : 0); s.rate[k.ordinal()] = net * 60; s.add(k, net * speed); }
         double want = wants(s);
@@ -86,6 +88,8 @@ final class Life {
         if (all > 0 && good < 0 && s.count("tent") > 0) out.add(new Reason("People without a bed", Math.round(25f * good / all)));
         for (var k : Rules.KINDS.values()) if (k.mood() > 0) { int n = (int) Math.min(2, s.sites.stream().filter(x -> x.works() && x.plan.equals(k.id())).count()); if (n > 0) out.add(new Reason(k.title(), k.mood() * (n + 1) / 2)); }
         if (s.has(Stuff.FOOD) < 1) out.add(new Reason("Nothing to eat", -45));
+        if (s.proud > 0) out.add(new Reason("Proud of coming through", 8));
+        if (s.harvest < 1) out.add(new Reason("The " + s.sky + " ruins the harvest", -5));
         double gone = s.damage();
         if (gone > .01) out.add(new Reason("Broken buildings", -(int) Math.ceil(gone * 90)));
         if (gone > .01 && s.lacks != null) out.add(new Reason("Nothing to mend them with", -12));
@@ -113,6 +117,7 @@ final class Life {
     static void fall(ServerLevel l, Settlement s) {
         both(l, s, "{-The last one is gone. " + s.name + " is a ruin now.} Anyone can {+claim it} at the banner.");
         for (var p : s.people) Settlers.gone(l, p);
+        s.write(l, "{-The last one left. The city fell to ruin.}"); s.peril = null;
         s.people.clear(); s.ruined = true; s.owner = null; s.friends.clear(); s.trouble = 0;
     }
 
@@ -159,7 +164,7 @@ final class Life {
             int left = next.count();
             for (int i = 0; i < p.getInventory().getContainerSize() && left > 0; i++) { var x = p.getInventory().getItem(i); if (x.is(item)) { int n = Math.min(left, x.getCount()); x.shrink(n); left -= n; } }
         }
-        s.stage++;
+        s.stage++; if (s.stage == 1) s.quiet = Perils.FIRST; s.write(p.level(), "It became a **" + next.title() + "**, with " + s.people.size() + " people.");
         both(p.level(), s, "{+It is a " + next.title().toUpperCase(java.util.Locale.ROOT) + " now!}");
         for (var q : players(p.level(), s)) eternia.fun.Fun.cheer(q, s.name.toUpperCase(java.util.Locale.ROOT) + " IS A " + next.title().toUpperCase(java.util.Locale.ROOT) + "!", "Room for {+" + next.people() + " people}, more land and **new buildings**.", 0xffd75e);
         Settlers.assign(p.level(), s);
@@ -219,7 +224,7 @@ final class Life {
         s.owner = who; s.ownerName = name; s.ruined = false; s.mood = 60; s.trouble = 0; s.clock = 1; s.friends.clear();
         for (var k : new Stuff[] {Stuff.WOOD, Stuff.STONE, Stuff.FOOD}) s.stuff[k.ordinal()] = Math.max(s.has(k), 80);
         for (var at : s.weeds) if (Loaded.at(l, at) && (l.getBlockState(at).is(Blocks.COBWEB) || l.getBlockState(at).is(Blocks.MOSS_CARPET))) l.setBlock(at, Blocks.AIR.defaultBlockState(), 3);
-        s.weeds.clear();
+        s.weeds.clear(); s.quiet = Perils.FIRST; s.write(l, "**" + name + "** claimed the ruin. {+Life came back.}");
         for (int i = 0; i < 4; i++) { var p = new Settlement.Person(); p.n = s.nextPerson++; s.people.add(p); }
         Settlers.assign(l, s);
         both(l, s, "{+" + name + " brings it back to life.} Four people came along.");
