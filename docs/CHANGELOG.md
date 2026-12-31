@@ -4,6 +4,17 @@ Author: Claude. Requested by GOD/Noxys.
 
 - All 1,010 ability, skill and spell icons stand on the dark eight-sided plate of the evolved Lordship skills, with a rim in the icon's own colour. Skills without art get an empty plate in the colour of their fuel. Bare 16px glyphs are kept in tools/icon_glyphs; `python3 tools/icon_plates.py` makes the 20px game textures. The icon generators now write glyphs there. Skill list rows are 21px high.
 
+# Veyr rebuilt: walls, quarters, palace — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys: "the city needs walls and a better layout".
+
+- **The city has real walls:** 10 blocks high with a walkway you can patrol, 34 towers with ladders, and three gates.
+- **Every part has its own place:** shops and stalls in the **centre** round the tower, homes in the **west**, the harbour in the **east**, farms, windmill and stables in the **south**.
+- **New royal quarter in the north:** a palace with a throne hall, banquet hall, council room and royal chambers behind a garden with a fountain. **Eight noble manors** stand beside it.
+- **25 new building blocks,** craftable: royal marble, azure roofs, standards, market crates, coloured awnings, street lamps, hedges, knight statues, a throne and more.
+- **Old worlds keep their old city.** An operator can replace it with **/capital rebuild**. **Back up first.**
+- Fixed: hollow ground under the streets where trees had stood.
+
 # Four more Guild raven tales — 30 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.

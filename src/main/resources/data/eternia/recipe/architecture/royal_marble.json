@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:quartz",
+    "minecraft:calcite",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "eternia:royal_marble",
+    "count": 4
+  }
+}

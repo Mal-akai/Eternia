@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:bread"
+  ],
+  "result": {
+    "id": "eternia:bread_crate",
+    "count": 1
+  }
+}
