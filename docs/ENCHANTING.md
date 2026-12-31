@@ -27,3 +27,19 @@ Each line costs **1 ink and 20 Mana** (or all the Mana you can hold, if that is 
 Which ink each enchantment needs, its pattern and its description are in `eternia/registry/enchanting.json`; the rules are in `eternia.artisans.Enchanting`.
 
 **Older worlds:** enchanted items, grimoires, scrolls and charged blades keep working. Old Magic Ink is now Common Magic Ink.
+
+## Field materials and magic ink
+
+Alternative recipes preserve all original ink and scroll IDs, levels and unlocks. In addition to the original recipe, Common ink can now be made from cave glaze and coloured plants, or heartwood and restorative herbs. Uncommon, Rare and Epic batches each yield two inks from two bottles, one matching-grade mana dust, one matching cut gem and the listed hunting materials and herbs. Legendary and higher ink recipes are unchanged.
+
+| Batch | Hunting ingredients | Herb family |
+| --- | --- | --- |
+| Common pigment | Cave glaze | Pigments |
+| Common resin | Heartwood | Spring |
+| Uncommon | Air mote | Swift |
+| Rare | Warden resin | Mist |
+| Epic | Light dragon scale, lattice shard | Cold |
+
+Plant families accept the original herbs and the ten expanded flora species when installed. The recipes and guild deliveries use optional tag entries, so the integration can be loaded on a world that has not yet received the flora expansion.
+
+Ten existing spell scrolls have alternate field-component recipes, with exactly the same spell IDs, traditions, mana requirements and effects. The guild offers six new material orders for plants, cut gems, dragon scales and a monster lens. Existing Guild quests and progress are unchanged. Recipe source: `tools/generate_material_connections.py`.
