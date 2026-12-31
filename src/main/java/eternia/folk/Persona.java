@@ -20,7 +20,7 @@ public record Persona(String key, String name, String temper, String role, Strin
     /** The part they play in Veyr's story, or null. */
     Cast story() { return village ? null : Cast.at(key); }
     /** What they say of this kind: their own words if they have some, else those of their trade. */
-    List<String> lines(String kind) { var c = story(); var own = c == null ? List.<String>of() : c.own(kind); return own.isEmpty() ? Lines.strings(Lines.role(role), kind) : own; }
+    List<String> lines(String kind) { var c = story(); var own = c == null ? List.<String>of() : c.own(kind); return own.isEmpty() ? Crown.current(Lines.strings(Lines.role(role), kind)) : own; }
 
     static Persona of(AbstractVillager v) {
         if (v instanceof Citizen c) return c.who();
@@ -37,7 +37,7 @@ public record Persona(String key, String name, String temper, String role, Strin
             Lines.TEMPERS.get(r.nextInt(Lines.TEMPERS.size())), role, name(r, "human"), true);
     }
     static String name(RandomSource r, String people) { return Lines.pick(Lines.strings(Lines.at("names"), people), r); }
-    String first() { return name.startsWith("King ") ? name : name.split(" ")[0]; }
+    String first() { return name.startsWith("King ") || name.startsWith("Queen ") ? name : name.split(" ")[0]; }
 
     /** Fills in the names a line leaves open. */
     String say(String line, String you) { return line.replace("{you}", you).replace("{me}", first()).replace("{kin}", kin.isEmpty() ? "my neighbour" : kin); }
@@ -45,7 +45,7 @@ public record Persona(String key, String name, String temper, String role, Strin
     String line(String from, RandomSource r, String you) {
         var c = story(); var own = c == null ? List.<String>of() : c.own(from);
         if (!own.isEmpty() && (own.size() > 3 || from.equals("hello") || r.nextInt(3) > 0)) return say(Lines.pick(own, r), you);
-        return say(Lines.pick(Lines.strings(Lines.temper(temper), from), r), you);
+        return say(Lines.pick(Crown.current(Lines.strings(Lines.temper(temper), from)), r), you);
     }
     List<String> likes() { return Lines.strings(Lines.temper(temper), "gifts"); }
 }

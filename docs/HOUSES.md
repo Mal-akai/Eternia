@@ -58,7 +58,7 @@ Perks add to what skills give, through the same `Crafts`.
 
 - **Data:** `eternia/registry/houses.json`. Task ids are saved, so **never change one**. Add tasks freely.
 - **Rules:** `Civic`. **Talks:** `CivicTalk`. **Page:** `HouseSync` and `HouseScreen`. A new everyday deed is one line: `Civic.did(player, "id")` plus its worth in `houses.json`.
-- **Elections, offices and other cities:** everything is saved per city id (`veyr`). `Register` is the public list of citizens, also of players who are **offline**, with house, rank, Merit and since when. An office should be a fifth thing of its own, not a house rank. No player can become king yet.
+- **Elections, offices and other cities:** everything is saved per city id (`veyr`). `Register` is the public list of citizens, also of players who are **offline**, with house, rank, Merit and since when. The ruler is a fifth thing of its own, not a house rank: [ELECTIONS.md](ELECTIONS.md).
 - The state is kept through death. **Reincarnating** ends citizenship, house and friendships; the new life starts as a visitor.
 - **Operators:** `/people admin civic citizen`, `join <house>`, `service <n>`, `noble`, `day` (a new day of work), `forget`. They are also in the playtest menu under Me.
 - **Test:** `PEOPLE_ONLY=1 ./gradlew runServer -Psmoke` says "great houses OK".
