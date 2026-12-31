@@ -6,6 +6,18 @@ Author: Claude. Requested by GOD/Noxys.
 - Words that had no icon show the picture of their first skill.
 - They are shaded sculptures: `tools/skill_icons/icons.txt` says what each one is made of, `python3 tools/generate_skill_icons.py` draws them. Only Mythic and Transcendent abilities that are still remixes have no art yet.
 
+# Elections: become ruler of Veyr — 31 Dec 2026
+
+Author: Claude, from Aristotle's Veyr lore. Requested by GOD/Noxys.
+
+- **Become ruler of Veyr, by vote.** With 300 Merit, talk to Vera Fairweather in the palace, promise two things and win more than half.
+- **The whole city votes:** 157 people and every player who is a citizen, one vote each. Ask people for their vote and listen to what worries them, or win them over in a debate.
+- **King Ilyan and Rhen Ashdown stand against you.** If Ilyan loses, he goes back to House Lantern. Being strong doesn't help.
+- **A ruler's two promises help every citizen**, such as more crops or better forging. Nothing helps in a fight.
+- **Ruling:** a petition to decide every day, feasts, your own title, and a gold crown on your head.
+- `/crown` shows who rules and is the ballot box. It works alone (an election takes an hour of play) and on a server (24 hours).
+- Rules, numbers and data: `docs/ELECTIONS.md`.
+
 # Goldie's Den, the Gamble page of the shop — 31 Dec 2026
 
 Author: Claude. GOD/Noxys planned gambling when asking for the shop: "players love gambling and gachas".
@@ -15,6 +27,14 @@ Author: Claude. GOD/Noxys planned gambling when asking for the shop: "players lo
 - Admins set each game, the largest bets, or close the Den: `/glory gamble`. See `docs/GLORY_SHOP.md`.
 - New test: `gambleTest`, part of `check`.
 
+# Plain words for thirty top abilities — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys (important info in bold, easy to skim).
+
+- **Thirty Mythic and Transcendent abilities say what they do in plain words**, the important part in bold, the numbers taken from the code. Before: "Duration: 10s before power scaling".
+- When somebody opens one of these rings, everyone in it now reads **the rule they are standing in**, not only its name.
+- Only texts changed: ids, numbers and rules are the same.
+
 # Five sovereign city lore bibles — 31 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
@@ -23,6 +43,34 @@ Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
 - `docs/lore/REGIONAL_CITIES.md` links them to Veyr's existing 72 AF chronology, eight trade links, populations, visitor identities and future build order; no new road or allegiances were assumed.
 - These are reviewable authored consequences of the original regional simulation, not a second numeric simulation or an authorization to build cities or implement politics.
 - Validation: local cross-document links, six-city population total, document structure, chronology/route continuity and `git diff --check`. No gameplay files changed.
+
+# The last 24 mixed abilities have skills of their own — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **All 100 Mythic and Transcendent abilities now have five skills of their own, with icons.** The last 24: Rhythm Thief, Total Interference, Voiceless Dominion, Deafening Silence, Truth Bearer, Veil of Lies Broken, Scales of Judgment, Equilibrium, One Mind, Single Point, Silent Advance, Wind of Relief, Inviolable Threshold, Hallowed Ground, Unbroken Legion, Eternal Bastion, Wandering Haven, Mountain Sanctuary, Impact Sanctuary, Weightless World, Wellspring, Return to Grace, Breath of Peace and Bountiful Harvest.
+- They reach into ores, mimics, traps, forging, crops, food, exhaustion and skills themselves. Table: docs/LAST_LAWS.md.
+- **Playing together:** a player you aren't fighting counts as a friend for the rings of these 36, on a team or not. A duel or a blow in the last 30 seconds makes you rivals; group healing of all top abilities then skips them.
+- Whoever had one of them keeps the ability, gets the new skills on their keys and is told once. Numbers provisional; not hand-played, not tried with two real players.
+
+# Twelve more top abilities with skills of their own — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- Twelve Mythic and Transcendent abilities that were mixes of older skills have five skills of their own, with 72 icons: Fun Size, Event Horizon, Rise and Shine, Supernova, Rust in Peace, Sea of Acid, Fault Line, Tag You're It, Inevitable Hunt, Meteor Step, Unstoppable Force and Living Forge. 24 mixes are left.
+- They reach into other systems: gear repair and gear souls, smelting, mining, monster parts, spawning, the sun. Table: docs/LAST_LAWS.md.
+- Whoever had one of them keeps the ability, gets the new skills on their keys and is told once. Numbers provisional; not hand-played.
+
+# The rooms and streets of Veyr — 31 Dec 2026
+
+Author: Claude, from Aristotle's palace and House Bastion samples. Requested by GOD/Noxys.
+
+- **Every room in Veyr is furnished**, both floors: the palace, the eight Great Houses, every shop, every home, the inn and all public buildings. 70 rooms are drawn as small text floor plans.
+- **Each Great House is its own place**: its own wall colours, floor, roof line, garden and hall. Its crest hangs on both sides of the front door, outside and inside.
+- **The palace** has a throne hall with a woven Tower behind the thrones, a banquet hall, a council room, royal rooms and a gallery with labelled pieces.
+- **Streets**: kerbs, banners on lamp posts, crates and pots, four signposts at the plaza, name boards on shops and public buildings.
+- Noticeboards no longer hang in the air or over windows.
+- **Cities that already stand keep their rooms.** A new world has the new ones, or an operator uses `/capital rebuild confirm`.
 
 # New land no longer freezes the server, and fixes from two players — 31 Dec 2026
 

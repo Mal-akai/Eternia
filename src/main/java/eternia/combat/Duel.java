@@ -74,6 +74,8 @@ public final class Duel {
         int now = p.level().getServer().getTickCount();
         return fresh(p, o, now) && fresh(o, p, now);
     }
+    /** Every open quarrel is over: the server closes, or a check begins the next scene. */
+    public static void forgive() { WOUNDS.clear(); }
     private static boolean fresh(Player by, Player at, int now) { Integer t = WOUNDS.get(List.of(by.getUUID(), at.getUUID())); return t != null && now >= t && now - t < GRUDGE; }
     private static void wounded(LivingDamageEvent.Post e) {
         if (e.getHealthDamage() <= 0 || !(e.getEntity() instanceof ServerPlayer hit) || !(e.getSource().getEntity() instanceof ServerPlayer by) || by == hit) return;

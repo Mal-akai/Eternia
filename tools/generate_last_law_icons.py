@@ -1,0 +1,270 @@
+"""Original glyphs for the last Mythic and Transcendent abilities with skills of their own. Then run tools/icon_plates.py."""
+from pathlib import Path
+from last_law_glyphs import *
+R={}
+# ---- Sizes, light, rust, hunting, speed ----
+R['shrink_transcendent']=[
+ P().man(2,13,k=2).man(10,13,b=VIOD).arrow((13,2),(10,5),VIO,VIO),
+ P().man(7,14,b=VIOD).arrow((1,1),(5,6),VIO,VIO).arrow((14,1),(10,6),VIO,VIO),
+ P().box(NAVY,2,5,13,14).box(BLUE,3,6,12,13).line(NAVY,(3,8),(12,8)).box(SKIN,6,2,9,5).dots(K,(6,3),(9,3)).box(WOOD,6,1,9,1).dots(GOLD,(7,10),(8,10)),
+ P().shield(VIO,VIOD).box(W,6,4,7,8).box(W,6,10,7,11),
+ P().poly(WOOD,(4,1),(10,1),(10,6),(14,9),(14,11),(4,11)).line(SAND,(5,2),(5,9)).box(GOLD,3,11,14,11).box(VIO,4,13,6,14).dots(W,(1,13),(2,12),(9,13),(11,14)),
+ P().ring(VIOD,1,1,14,14).ring(VIO,4,4,11,11).box(W,7,7,8,8).line(VIO,(1,1),(3,3)).line(VIO,(14,1),(12,3)).line(VIO,(1,14),(3,12)).line(VIO,(14,14),(12,12))]
+R['absorb_transcendent']=[
+ P().oval(VIOD,0,5,15,10).oval(HOT,2,6,13,9).oval(VOID,4,3,11,12).ring(VIO,4,3,11,12).dots(W,(1,2),(13,13),(12,2)),
+ P().oval(VIOD,2,3,13,14).oval(VOID,4,6,11,13).box(W,5,6,6,7).box(W,9,6,10,7).arrow((8,0),(8,6),W,STEEL).dots(HOT,(3,1),(13,2)),
+ P().oval(ROCKL,1,3,14,8).oval(VOID,3,4,12,7).poly(ROCK,(1,6),(14,6),(12,14),(3,14)).dots(VIO,(5,5),(8,6),(10,5)).line(ROCKL,(4,10),(4,13)).dots(TEAL,(7,1),(9,2)),
+ P().box(RED,1,8,8,13).box(ROSE,2,9,7,10).oval(K,2,12,4,14).oval(K,6,12,8,14).line(AIRD,(8,9),(11,5),(13,8),w=2).poly(STEELD,(11,8),(15,8),(15,11),(11,11)).dots(GOLD,(12,13),(14,13),(13,14)).dots(ICE,(11,14)),
+ P().ring(VIO,1,1,14,14).heart(5,5).arrow((1,8),(4,8),PINK,PINK).arrow((14,8),(11,8),PINK,PINK),
+ P().ring(VIOD,0,0,15,15,2).oval(VOID,4,4,11,11).ring(HOT,3,3,12,12).man(7,9,k=1).dots(W,(1,8),(14,7),(8,1),(7,14))]
+R['emit_mythic']=[
+ P().rays(8,8).oval(GOLD,4,4,11,11).oval(HOT,5,5,10,10).box(EARTH,0,10,15,14).box(LEAFD,0,10,15,10),
+ P().oval(HOT,4,2,11,9).rays(8,6,W,6,5).box(K,5,5,6,5).box(K,9,5,10,5).box(K,6,7,9,7).ground(12),
+ P().shield(HOT,GOLD).oval(W,5,4,10,9).rays(8,7,LAVA,5,4),
+ P().oval(NAVY,1,1,14,14).oval(HOT,5,3,10,9).box(W,7,5,8,7).box(GOLD,6,9,9,10).box(WOOD,6,11,9,12).dots(W,(3,4),(12,5),(3,10)),
+ P().poly(HOT,(3,3),(10,3),(11,5),(11,14),(2,14),(2,5)).box(W,4,1,9,2).box(LAVA,2,7,11,10).oval(HOT,5,7,8,10).line(W,(13,2),(13,5)).line(W,(12,3),(14,3)),
+ P().oval(LAVA,3,0,12,9).oval(HOT,4,1,11,8).box(GOLD,7,10,8,14).box(HOT,2,9,2,13).box(HOT,13,9,13,13).box(W,5,10,5,12).box(W,10,10,10,12)]
+R['emit_transcendent']=[
+ P().rays(8,8,LAVA,7,4).star(8,8,7,HOT).oval(W,5,5,10,10).oval(HOT,6,6,9,9),
+ P().oval(HOT,3,1,12,10).box(K,3,4,7,6).box(K,9,4,13,6).box(K,7,4,9,4).dots(W,(4,5),(10,5)).box(LAVA,6,8,10,8).line(HOT,(2,13),(4,11)).line(HOT,(13,13),(11,11)).line(HOT,(8,14),(8,12)),
+ P().oval(LAVA,0,8,8,16).oval(HOT,1,9,7,15).line(LAVA,(6,9),(14,1),w=4).line(HOT,(6,9),(14,1),w=2).dots(W,(12,3),(9,6),(3,11)),
+ P().poly(NAVY,(3,6),(14,6),(12,13),(1,13)).line(BLUE,(2,9),(13,9)).line(BLUE,(7,6),(5,13)).line(BLUE,(11,6),(9,13)).oval(HOT,1,0,5,4).line(LAVA,(6,3),(8,4)).line(W,(8,14),(8,15)),
+ P().box(STEELD,1,4,14,13).box(K,2,5,13,12).box(STEELD,4,2,8,4).oval(AIR,5,5,11,11).oval(HOT,6,6,10,10).box(W,7,7,8,8).star(13,3,3,W),
+ P().poly(LAVA,(8,0),(10,5),(15,2),(12,7),(16,9),(11,10),(13,15),(8,12),(3,15),(5,10),(0,9),(4,7),(1,2),(6,5)).oval(HOT,4,4,11,11).oval(W,6,6,9,9)]
+R['corrode_mythic']=[
+ P().poly(STEELD,(3,2),(12,2),(12,9),(8,14),(7,14),(3,9)).poly(RUST,(7,2),(12,2),(12,9),(9,12),(10,8),(7,6)).dots(RUSTD,(10,4),(11,7),(9,9),(5,4)).dots(W,(4,3)).dots(RUST,(13,12),(12,14),(14,10)),
+ P().poly(RUST,(2,4),(13,4),(11,14),(4,14)).oval(RUSTD,2,2,13,6).arc(STEELD,3,0,12,8,180,360).line(SAND,(4,6),(5,13)).dots(RUSTD,(9,8),(7,11),(10,11)).dots(BLUE,(12,13),(13,14)),
+ P().poly(SAND,(1,5),(9,2),(14,9),(6,13)).line(WOOD,(6,13),(14,9),(14,11),(7,15)).dots(EARTH,(4,6),(6,5),(8,5),(6,8),(8,8),(10,7),(8,10),(11,9)),
+ P().box(BONE,2,2,13,14).box(RED,2,2,13,5).dots(W,(4,1),(11,1),(4,3),(11,3)).line(RED,(5,7),(10,12),w=2).line(RED,(10,7),(5,12),w=2),
+ P().box(ROCK,1,1,14,14).box(K,3,3,12,12).box(ROCKL,5,5,10,10).dots(GOLD,(6,6),(7,6),(9,7),(6,9),(8,8),(9,9)).dots(ROCKL,(2,13),(4,14),(12,13)),
+ P().poly(RUSTD,(1,13),(3,7),(8,3),(13,4),(14,7),(10,6),(9,9),(14,13)).poly(RUST,(2,13),(4,8),(8,5),(11,5),(8,7),(7,10),(9,13)).dots(SAND,(12,9),(13,11),(5,9),(4,11)).line(SAND,(1,14),(14,14))]
+R['corrode_transcendent']=[
+ P().box(ACIDD,0,8,15,14).poly(ACID,(0,8),(3,6),(6,8),(9,6),(12,8),(15,6),(15,10),(0,10)).skull(4,1).box(ACID,3,9,12,11).dots(W,(2,12),(12,12),(7,13)),
+ P().cloud(1,1,LEAF,ACIDD).line(ACID,(3,9),(2,12)).line(ACID,(7,9),(6,13)).line(ACID,(11,9),(10,12)).line(ACID,(13,8),(12,10)).dots(W,(6,3)),
+ P().box(SKIN,6,1,9,4).box(SKIN,4,5,11,9).box(SKIN,5,10,7,14).box(SKIN,8,10,10,14).box(BONE,4,9,11,11).dots(RED,(5,10),(8,9),(10,10)).dots(K,(6,2),(9,2)).box(SKIN,3,6,3,9).box(SKIN,12,6,12,9),
+ P().man(3,14,k=2,b=BLUE).flame(11,12,ACID,W).dots(ACID,(7,7),(8,6)),
+ P().poly(BONE,(2,3),(5,1),(10,1),(13,3),(12,6),(11,5),(11,13),(4,13),(4,5),(3,6)).oval(ACID,5,5,8,8).dots(ACIDD,(9,10),(6,11)).star(12,11,3,W),
+ P().box(ACIDD,0,9,15,14).line(ACID,(0,9),(4,8),(8,9),(12,8),(15,9)).box(ROCK,5,8,10,11).box(ROCKL,5,8,10,8).man(7,7).dots(W,(2,11),(13,12)).dots(ACID,(3,6),(12,5))]
+R['split_mythic']=[
+ P().box(EARTH,1,3,14,14).box(LEAFD,1,2,14,4).poly(K,(6,2),(10,2),(8,6),(11,9),(8,11),(9,14),(6,14),(6,10),(8,8),(5,6)).dots(SAND,(3,8),(12,11),(3,12)),
+ P().oval(ROCKL,2,2,13,13).line(K,(8,2),(6,6),(9,8),(7,13)).line(K,(9,8),(12,9)).line(K,(6,6),(3,7)).dots(W,(5,4)),
+ P().box(EARTH,0,6,4,14).box(EARTH,11,6,15,14).box(LEAFD,0,5,4,6).box(LEAFD,11,5,15,6).box(K,5,8,10,14).arrow((7,3),(2,3),W,SAND).arrow((8,3),(13,3),W,SAND),
+ P().poly(STEEL,(3,1),(9,2),(10,8),(5,7)).line(WOOD,(8,7),(13,14),w=2).line(W,(3,1),(5,7)).line(HOT,(1,4),(1,8)).line(HOT,(2,10),(4,12)).dots(HOT,(11,2),(12,4)),
+ P().poly(EARTH,(1,8),(5,6),(6,10),(2,11)).poly(SAND,(7,5),(12,4),(12,8),(8,9)).poly(EARTH,(9,10),(14,9),(13,13),(9,14)).poly(SAND,(2,12),(7,11),(7,14),(3,14)).line(RED,(4,1),(8,4)).line(RED,(8,1),(4,4)),
+ P().line(K,(1,1),(5,6),(4,9),(8,11),w=3).line(HOT,(1,1),(5,6),(4,9),(8,11)).line(LAVA,(8,11),(13,9)).line(LAVA,(8,11),(12,14)).line(LAVA,(8,11),(7,15)).line(SAND,(5,6),(10,4)).line(SAND,(10,4),(14,5)).line(SAND,(10,4),(12,1))]
+R['mark_mythic']=[
+ P().ring(RED,1,1,14,14,2).ring(ROSE,5,5,10,10).box(W,7,7,8,8).line(RED,(8,0),(8,4)).line(RED,(8,11),(8,15)).line(RED,(0,8),(4,8)).line(RED,(11,8),(15,8)),
+ P().poly(GOLD,(2,5),(9,1),(14,6),(7,13),(2,11)).oval(K,4,6,6,8).line(WOOD,(5,7),(1,1)).line(RED,(8,5),(11,8)).line(RED,(7,8),(9,10)),
+ P().man(9,13,b=RED,k=1).man(12,13,b=BLUE).arc(HOT,1,3,11,17,180,300).line(HOT,(1,10),(1,13)).line(AIR,(2,14),(5,14)).poly(HOT,(8,3),(11,6),(7,6)),
+ P().box(BONE,1,4,13,12).line(SAND,(1,4),(7,9),(13,4)).line(SAND,(1,12),(5,8)).line(SAND,(13,12),(9,8)).heart(4,5).dots(STEEL,(14,8),(15,8)),
+P().poly(GOLD,(4,2),(11,2),(10,8),(5,8)).box(GOLD,7,8,8,11).box(WOOD,4,12,11,14).arc(GOLD,1,2,6,7,90,270).arc(GOLD,9,2,14,7,270,90).line(W,(5,3),(6,6)),
+ P().poly(BONE,(1,7),(4,3),(11,2),(14,5),(12,6),(6,8),(4,11)).poly(WOOD,(1,7),(3,5),(4,8),(3,10)).line(GOLD,(8,2),(9,7)).line(HOT,(12,9),(14,11)).line(HOT,(9,10),(10,13)).line(HOT,(14,7),(15,7))]
+R['mark_transcendent']=[
+ P().poly(BONE,(3,1),(12,1),(8,7),(12,14),(3,14),(7,7)).box(WOOD,2,0,13,1).box(WOOD,2,14,13,15).poly(RED,(5,3),(10,3),(8,6),(7,6)).poly(RED,(4,13),(7,10),(8,10),(11,13)),
+ P().box(W,1,3,14,14).box(RED,1,3,14,6).line(K,(4,1),(4,4)).line(K,(11,1),(11,4)).heart(5,8,RED,PINK),
+ P().box(SAND,2,1,13,14).box(BONE,3,2,12,13).box(RED,4,3,11,4).box(SKIN,6,6,9,9).box(K,5,10,10,11).dots(K,(6,7),(9,7)).dots(WOOD,(3,2),(12,2)),
+ P().oval(WOOD,2,5,12,14).oval(SAND,3,5,9,10).dots(EARTH,(6,11),(9,9),(4,9)).line(LAVA,(5,1),(4,3)).line(LAVA,(8,0),(8,3)).line(LAVA,(11,1),(12,4)).dots(HOT,(13,2),(2,2)),
+ P().poly(BONE,(3,1),(12,1),(12,14),(10,12),(8,14),(6,12),(3,14)).line(AIRD,(5,3),(9,3)).line(AIRD,(5,5),(9,5)).line(AIRD,(5,7),(8,7)).line(RED,(5,9),(10,9)).line(RED,(5,10),(10,10)).dots(RED,(11,3),(11,5)),
+ P().skull(4,4).arc(RED,1,1,14,14,200,340,2).line(RED,(8,0),(8,3)).ring(ROSE,1,1,14,14).box(RED,7,13,8,15)]
+R['propel_mythic']=[
+ P().oval(ROCK,1,7,8,14).oval(LAVA,2,8,6,12).poly(HOT,(7,8),(14,1),(9,10)).poly(LAVA,(4,7),(10,1),(8,7)).poly(LAVA,(8,11),(14,6),(9,13)).dots(W,(3,9)),
+ P().line(STEELD,(3,14),(12,14),(3,12),(12,10),(3,8),(12,7)).box(RED,4,5,11,6).arrow((8,5),(8,0),W,HOT),
+ P().sword(9,1,8).line(AIR,(1,3),(6,3)).line(AIR,(3,6),(7,6)).line(AIR,(0,9),(6,9)).line(LAVA,(2,12),(7,12)),
+ P().oval(W,1,6,8,13).oval(RED,9,2,15,8).dots(PINK,(11,3),(12,3)).dots(AIRD,(6,11),(5,12)).line(HOT,(8,8),(9,7)).dots(HOT,(9,11),(11,10),(7,3)),
+ P().arrow((13,5),(3,5),W,STEEL).arc(BLUE,6,5,14,13,270,90,2).line(BLUE,(10,12),(3,12),w=2).poly(BLUE,(4,9),(1,12),(4,15)),
+ P().ground(12,ROCK,ROCKL).poly(LAVA,(6,11),(9,0),(14,2),(11,11)).poly(HOT,(7,11),(11,2),(10,11)).oval(ROCK,5,7,11,12).dots(HOT,(2,9),(3,7),(14,9),(13,7),(1,11))]
+R['propel_transcendent']=[
+ P().poly(AIRD,(1,4),(8,4),(8,1),(15,8),(8,15),(8,11),(1,11)).poly(AIR,(2,5),(9,5),(9,3),(14,8),(2,8)).line(HOT,(3,10),(7,10)),
+ P().man(7,13,b=RED,k=1).arrow((5,8),(1,8),W,AIR).arrow((10,8),(14,8),W,AIR).line(AIRD,(7,1),(7,5)).line(AIRD,(8,1),(8,5)),
+ P().box(BONE,2,4,4,14).poly(BONE,(6,5),(8,4),(11,13),(9,14)).poly(BONE,(9,8),(10,6),(15,11),(14,13)).dots(K,(3,6),(3,11),(8,7),(9,11),(12,9),(13,11)).line(HOT,(0,6),(0,9)),
+ P().ring(STEELD,2,1,13,12,2).ring(STEEL,5,4,10,9).line(ICE,(1,14),(14,14)).line(RED,(3,3),(12,11),w=2),
+ P().poly(AIR,(5,2),(13,4),(13,9),(5,12)).box(WOOD,3,1,4,14).line(AIRD,(7,5),(11,6)).line(AIRD,(7,8),(11,7)).line(BLUE,(0,4),(2,4)).line(BLUE,(0,8),(2,8)).line(BLUE,(0,12),(2,12)),
+ P().poly(ROCKL,(5,4),(11,2),(14,6),(13,11),(7,13),(4,9)).box(K,8,6,9,7).box(K,12,5,12,6).poly(BONE,(9,3),(9,0),(11,2)).poly(BONE,(12,3),(14,0),(14,4)).line(LAVA,(0,5),(3,5)).line(LAVA,(1,8),(3,8)).line(LAVA,(0,11),(4,11)).line(K,(9,10),(12,9))]
+R['temper_mythic']=[
+ P().poly(STEELD,(1,6),(12,6),(15,8),(10,9),(9,11),(12,14),(3,14),(6,11),(5,9)).line(STEEL,(1,6),(12,6)).box(HOT,4,4,9,5).flame(7,4,LAVA,HOT),
+ P().box(LAVA,2,9,13,11).box(HOT,3,9,12,9).box(STEELD,3,12,12,14).poly(ROCKL,(5,1),(12,1),(12,5),(5,5)).box(WOOD,8,5,9,8).dots(HOT,(1,7),(14,7),(3,6),(13,5)),
+ P().box(WOOD,2,9,13,14).box(EARTH,2,11,13,11).box(BLUE,3,8,12,9).box(LAVA,7,3,8,8).oval(W,2,2,5,5).oval(AIR,10,1,14,5).oval(W,4,0,7,3).dots(AIR,(9,6),(5,6)),
+ P().poly(RED,(1,7),(8,1),(15,7)).box(BONE,3,7,13,14).box(WOOD,7,10,9,14).line(STEELD,(11,8),(5,14),w=2).poly(STEEL,(10,6),(14,6),(14,9),(12,10)),
+ P().box(BLUE,2,5,13,14).box(NAVY,2,5,13,7).box(K,5,9,10,13).flame(8,13,LAVA,HOT).box(GOLD,7,6,8,7).dots(STEEL,(4,3),(8,2),(11,3)),
+ P().man(7,14,b=LAVA,k=2).line(LAVA,(3,12),(3,8)).line(HOT,(2,10),(2,7)).line(LAVA,(12,12),(12,8)).line(HOT,(13,10),(13,6)).dots(HOT,(4,4),(11,3),(8,0),(6,1))]
+# ---- rhythm, silence, truth, balance, focus, calm and wind ----
+def note(p,x,y,c=PINK):return p.box(c,x+2,y-6,x+2,y).oval(c,x-1,y-1,x+2,y+1).line(c,(x+3,y-6),(x+4,y-4))
+def lips(p,c=RED):return p.poly(c,(2,8),(5,5),(8,6),(11,5),(14,8),(11,11),(5,11)).line(K,(3,8),(13,8))
+def scales(p,l=0,r=0,c=GOLD):return p.box(c,8,2,8,13).box(c,5,14,11,14).line(c,(2,4+l),(14,4+r)).line(STEEL,(2,4+l),(1,8+l)).line(STEEL,(2,4+l),(4,8+l)).box(c,0,9+l,5,9+l).line(STEEL,(13,4+r),(12,8+r)).line(STEEL,(13,4+r),(15,8+r)).box(c,11,9+r,15,9+r)
+def eye(p,c=TEAL):return p.poly(W,(1,8),(5,4),(10,4),(14,8),(10,12),(5,12)).oval(c,5,5,10,11).box(K,7,7,8,9).dots(W,(6,6))
+def phone(p):return p.box(NAVY,4,1,11,14).box(ICE,5,3,10,11).dots(W,(7,13),(8,13))
+R['disrupt_mythic']=[
+ note(note(P().line(PINK,(6,3),(13,2),w=2),4,10),11,9,ROSE).arrow((1,14),(14,14),VIO,VIO),
+ P().oval(SKIN,2,3,12,13).dots(K,(5,7),(9,7)).oval(K,6,9,9,12).ring(ICE,11,1,14,4).dots(ICE,(14,7),(13,6)),
+ P().oval(RED,2,8,13,14).box(RED,2,7,13,11).oval(W,2,5,13,9).line(WOOD,(1,1),(7,6),w=2).line(WOOD,(14,1),(8,6),w=2).dots(GOLD,(3,11),(6,13),(9,13),(12,11)),
+ P().line(AIRD,(1,8),(4,8)).line(PINK,(4,8),(6,3)).line(PINK,(6,3),(8,13)).line(PINK,(8,13),(10,8)).line(AIRD,(10,8),(14,8)).dots(W,(6,2),(8,14)).ring(VIO,1,1,14,14),
+ P().heart(4,4).box(RED,3,6,11,9).poly(RED,(3,9),(11,9),(7,13)).line(K,(8,3),(6,7)).line(K,(6,7),(9,9)).line(K,(9,9),(7,13)).arrow((14,13),(14,4),W,W),
+ P().box(NAVY,3,1,12,14).box(STEELD,4,2,11,13).oval(K,5,2,10,6).oval(PINK,6,3,9,5).oval(K,4,7,11,13).oval(PINK,6,9,9,11).line(HOT,(0,6),(1,8)).line(HOT,(15,6),(14,8)).line(HOT,(0,12),(1,11)).line(HOT,(15,12),(14,11))]
+R['disrupt_transcendent']=[
+ P().box(NAVY,1,3,14,12).box(AIRD,2,4,13,11).dots(K,(3,5),(6,5),(9,5),(12,5),(4,7),(8,7),(11,7),(3,9),(6,9),(10,9),(13,9)).dots(W,(4,5),(8,5),(5,8),(9,8),(12,10),(7,10)).line(STEEL,(5,2),(3,0)).line(STEEL,(10,2),(12,0)).box(WOOD,4,13,5,14).box(WOOD,10,13,11,14),
+ P().poly(HOT,(8,0),(3,8),(7,8),(5,15),(13,6),(9,6),(12,0)).line(ICE,(1,3),(3,5)).line(ICE,(14,10),(12,12)).dots(W,(8,4),(8,7)),
+ P().poly(W,(8,0),(9,5),(15,9),(15,10),(9,9),(9,12),(11,14),(5,14),(7,12),(7,9),(1,10),(1,9),(7,5)).line(RED,(1,1),(14,14),w=2),
+ phone(P()).line(RED,(5,4),(10,10),w=2).line(RED,(10,4),(5,10),w=2),
+ P().poly(SKIN,(1,4),(6,1),(9,3),(10,7),(7,9),(2,8)).line(SKIN,(8,3),(13,4),w=2).line(SKIN,(8,6),(12,8),w=2).line(STEEL,(9,14),(14,9),w=2).line(GOLD,(7,12),(10,15)).dots(HOT,(5,11),(4,13),(13,1)),
+ P().ring(ICE,0,0,15,15,2).oval(NAVY,3,3,12,12).line(RED,(5,5),(10,10),w=2).line(RED,(10,5),(5,10),w=2).line(HOT,(8,0),(6,2)).line(HOT,(15,8),(13,6)).line(HOT,(0,8),(2,9))]
+R['silence_mythic']=[
+ lips(P()).line(W,(4,6),(4,10)).line(W,(7,6),(7,10)).line(W,(10,6),(10,10)).line(W,(12,7),(12,9)),
+ lips(P(),ROSE).box(SKIN,7,1,9,13).box(W,7,1,9,2).box(SKIN,6,12,11,15),
+ P().box(RED,1,2,4,14).box(BLUE,5,4,8,14).box(LEAFD,9,2,11,14).poly(GOLD,(12,4),(14,4),(15,14),(12,14)).box(W,2,4,3,5).box(W,6,6,7,7).box(W,10,4,10,6).box(WOOD,0,15,15,15),
+ P().poly(NAVY,(2,1),(6,4),(10,4),(14,1),(14,10),(10,14),(6,14),(2,10)).dots(HOT,(5,7),(6,7),(10,7),(11,7)).dots(PINK,(8,9)).box(PINK,7,11,9,14).line(AIRD,(0,9),(3,10)).line(AIRD,(15,9),(12,10)),
+ P().man(4,14,b=VIOD,k=1).box(AIR,8,2,14,7).poly(AIR,(8,7),(10,7),(7,10)).dots(NAVY,(9,5),(11,5),(13,5)),
+ P().oval(NAVY,1,1,14,14).oval(VIOD,3,3,12,12).poly(ROSE,(4,8),(6,6),(8,7),(9,6),(11,8),(9,10),(6,10)).line(K,(5,8),(10,8)).line(W,(1,1),(14,14))]
+R['silence_transcendent']=[
+ P().poly(GOLD,(8,1),(11,4),(12,10),(14,12),(2,12),(4,10),(5,4)).box(GOLD,7,13,9,14).line(HOT,(6,5),(6,10)).line(RED,(1,1),(14,14),w=2),
+ P().line(STEEL,(8,5),(8,13)).dots(STEELD,(8,14)).oval(RED,5,0,11,6).dots(W,(7,2)).ring(AIRD,3,11,13,15),
+ P().oval(NAVY,1,1,14,14).oval(HOT,4,3,11,10).oval(NAVY,7,2,13,8).dots(W,(11,4),(12,10),(3,11)).line(W,(9,12),(12,12)).line(W,(12,12),(9,14)).line(W,(9,14),(12,14)),
+ P().poly(STEELD,(2,6),(5,6),(9,2),(9,13),(5,10),(2,10)).line(RED,(11,5),(14,2)).line(RED,(11,8),(15,8)).line(RED,(11,11),(14,14)).dots(STEEL,(8,4),(8,5),(8,6)),
+ P().oval(GOLD,2,1,13,12).oval(W,3,2,12,11).line(K,(8,3),(8,7)).line(K,(8,7),(10,8)).box(VIOD,3,13,12,14).dots(RED,(8,2)),
+ P().oval(K,1,1,14,14).ring(AIRD,1,1,14,14).ring(AIRD,4,4,11,11).poly(SKIN,(6,4),(10,4),(11,8),(8,12),(6,11)).line(ROSE,(8,6),(9,8)).line(RED,(3,13),(13,3),w=2)]
+R['uncover_mythic']=[
+ P().oval(ICE,1,1,10,10).ring(GOLD,1,1,10,10,2).line(WOOD,(10,10),(14,14),w=3).box(K,5,4,6,7).dots(W,(3,4)),
+ P().box(WOOD,2,7,13,14).box(GOLD,7,8,8,10).poly(WOOD,(2,5),(12,1),(13,4),(3,7)).dots(W,(4,7),(6,7),(9,7),(11,7)).dots(HOT,(5,10),(10,10)).line(HOT,(1,1),(3,3)).line(HOT,(14,5),(15,6)),
+ P().box(ROCK,0,0,15,15).box(ROCKL,1,1,5,4).box(ROCKL,8,1,14,3).box(ROCKL,1,12,6,14).oval(NAVY,2,3,13,13).box(TEAL,5,5,7,7).box(TEAL,9,8,11,10).box(HOT,5,10,6,11).box(RED,9,5,10,6).dots(W,(5,5),(9,8)),
+ P().man(6,14,k=2,b=STEELD).ring(RED,4,4,11,11).line(RED,(8,2),(8,5)).line(RED,(8,10),(8,13)).line(RED,(2,8),(5,8)).line(RED,(10,8),(13,8)),
+ P().oval(LEAFD,1,1,14,14).ring(LEAF,1,1,14,14).ring(LEAF,4,4,11,11).poly(LEAF,(8,8),(13,3),(14,7)).dots(RED,(5,5),(10,11)).dots(HOT,(4,10)).dots(W,(8,8)),
+ P().rays(8,8,HOT,7,5).poly(STEELD,(5,5),(10,5),(11,12),(4,12)).box(HOT,6,6,9,10).box(W,7,7,8,9).ring(STEEL,5,1,10,5)]
+R['uncover_transcendent']=[
+ P().poly(VIOD,(1,1),(7,1),(5,14),(1,14)).poly(VIOD,(8,1),(14,1),(14,14),(10,14)).line(VIO,(3,2),(2,13)).line(VIO,(12,2),(13,13)).box(HOT,7,4,8,10).dots(W,(7,6),(8,7)),
+ P().box(W,1,4,6,12).box(RED,3,7,4,9).box(W,5,2,10,10).box(K,7,5,8,7).box(W,9,5,14,13).heart(9,7).box(WOOD,0,14,15,15),
+ P().poly(HOT,(8,0),(10,5),(15,5),(11,8),(13,14),(8,10),(3,14),(5,8),(1,5),(6,5)).box(RED,7,4,8,8).box(RED,7,10,8,11),
+ P().box(VIOD,1,5,8,11).box(W,8,4,9,12).box(SKIN,10,6,14,10).box(W,11,0,14,4).box(RED,12,1,13,2).line(RED,(9,1),(15,5)).line(VIO,(2,6),(7,6)),
+ P().poly(LEAFD,(5,1),(9,1),(9,4),(8,6),(8,13),(6,13),(6,6),(5,4)).box(LEAF,6,2,7,5).arrow((12,13),(12,4),HOT,HOT).arrow((2,4),(2,13),RED,RED),
+ P().oval(W,1,2,14,13).dots(K,(5,6),(10,6)).box(K,5,10,10,10).line(RED,(8,1),(6,6)).line(RED,(6,6),(9,9)).line(RED,(9,9),(7,14)).box(BLUE,4,7,5,8)]
+R['balance_mythic']=[
+ scales(P()),
+ P().man(1,14,b=RED,k=1).man(8,14,b=LEAFD,k=2).arrow((4,9),(7,6),HOT,HOT),
+ P().sword(3,1,7).sword(11,1,7).box(GOLD,6,5,9,5).box(GOLD,6,8,9,8),
+ P().man(1,13,b=RUST).man(5,13,b=RUST).man(11,14,b=GOLD,k=2).arrow((3,4),(3,1),RED,RED),
+ P().arrow((1,5),(13,5),LEAF,LEAFD,2).arrow((14,11),(2,11),VIO,VIOD,2),
+ P().poly(WOOD,(1,3),(5,0),(10,5),(6,9)).line(GOLD,(2,4),(6,8)).line(WOOD,(8,7),(14,13),w=2).box(STEELD,1,13,8,14).box(STEEL,2,12,7,12)]
+R['balance_transcendent']=[
+ P().oval(TEALD,1,1,14,14).box(TEAL,3,5,12,6).box(TEAL,3,9,12,10).dots(W,(4,5),(4,9)),
+ P().box(STEEL,3,1,12,14).box(ICE,4,2,11,13).man(7,12,b=LEAFD).line(W,(5,3),(5,8)).line(K,(9,3),(11,6)),
+ P().box(W,2,2,13,13).box(AIR,3,3,13,13).box(K,4,4,5,5).box(K,4,7,5,8).box(K,4,10,5,11).box(K,10,4,11,5).box(K,10,7,11,8).box(K,10,10,11,11),
+ P().poly(W,(3,0),(12,0),(12,14),(10,13),(8,14),(6,13),(3,14)).line(AIRD,(5,3),(10,3)).line(AIRD,(5,5),(10,5)).line(RED,(1,10),(14,7),w=2).box(LEAFD,8,10,10,11),
+ P().line(WOOD,(0,12),(15,5),w=2).poly(STEELD,(8,9),(11,14),(4,14)).man(11,4,b=RED).oval(ROCK,0,6,5,11).oval(ROCKL,1,7,3,9),
+ P().oval(AIR,1,1,14,14).poly(NAVY,(8,1),(12,2),(14,6),(14,10),(11,13),(8,14),(10,11),(8,8),(5,5),(6,2)).oval(NAVY,4,10,6,12).oval(AIR,10,4,12,6).ring(GOLD,1,1,14,14)]
+R['focus_mythic']=[
+ P().oval(PINK,2,2,13,10).line(ROSE,(8,2),(8,10)).line(ROSE,(4,5),(6,7)).line(ROSE,(11,5),(9,7)).box(ROSE,7,10,9,13).rays(8,6,HOT,8,8).dots(W,(5,3),(10,3)),
+ eye(P(),RED).box(HOT,7,7,8,9).dots(W,(7,7)).arrow((8,0),(8,3),HOT,HOT),
+ P().box(LEAFD,1,1,9,6).poly(LEAFD,(2,6),(5,6),(2,9)).box(BLUE,6,7,14,12).poly(BLUE,(10,12),(13,12),(13,15)).dots(W,(3,3),(5,3),(7,3),(8,9),(10,9),(12,9)),
+ P().poly(SKIN,(8,2),(13,4),(13,13),(6,13),(6,9),(4,8),(6,5)).dots(K,(9,6)).line(ICE,(0,7),(3,8)).line(ICE,(0,10),(4,10)).line(ICE,(1,13),(4,12)),
+ P().poly(STEELD,(2,8),(13,8),(11,11),(9,11),(9,13),(12,14),(3,14),(6,13),(6,11)).box(LAVA,4,6,10,7).box(STEEL,8,0,13,3).line(WOOD,(10,3),(8,6)).dots(HOT,(2,4),(4,3),(13,6)),
+ P().man(1,14,b=RED).man(6,14,b=BLUE).man(11,14,b=LEAFD).line(HOT,(2,7),(8,2)).line(HOT,(12,7),(8,2)).line(HOT,(7,7),(7,3)).oval(HOT,6,0,10,4).dots(W,(8,2))]
+R['focus_transcendent']=[
+ P().ring(GOLD,1,1,14,14).ring(GOLD,4,4,11,11).box(RED,7,7,8,8).line(HOT,(8,0),(8,3)).line(HOT,(8,12),(8,15)).line(HOT,(0,8),(3,8)).line(HOT,(12,8),(15,8)),
+ P().line(HOT,(1,14),(10,5),w=1).star(11,4,4,HOT).dots(W,(3,12),(6,9)),
+ P().box(K,0,0,15,15).oval(ROCK,2,2,13,13).oval(AIRD,4,4,11,11).oval(HOT,6,6,9,9).dots(W,(7,7)),
+ P().oval(ICE,0,0,9,9).ring(STEELD,0,0,9,9).line(WOOD,(0,13),(3,8),w=2).poly(HOT,(5,6),(9,3),(13,13)).flame(12,15),
+ P().box(STEELD,1,5,9,8).box(STEEL,1,5,9,5).box(WOOD,2,9,4,13).star(12,6,4,LAVA).box(K,9,6,9,7),
+ P().oval(LAVA,0,4,7,11).oval(HOT,1,5,6,10).box(W,3,7,15,8).line(HOT,(6,6),(15,6)).line(HOT,(6,9),(15,9)).dots(W,(3,6),(4,9))]
+R['still_mythic']=[
+ P().poly(ICE,(3,1),(7,1),(7,8),(13,10),(13,13),(3,13)).box(BLUE,3,12,13,14).line(W,(4,2),(4,10)).dots(NAVY,(8,9),(10,10)).line(AIRD,(0,5),(1,5)).line(AIRD,(0,9),(1,9)),
+ eye(P(),BLUE).line(K,(2,1),(13,14)),
+ P().box(ROCKL,5,1,10,5).box(ROCK,4,6,11,11).box(ROCKL,5,6,7,10).box(STEELD,2,12,13,14).dots(K,(6,3),(9,3)).line(LEAFD,(10,7),(11,11)),
+ P().oval(RUST,4,3,13,12).ring(RUSTD,4,3,13,12).ring(RUSTD,7,6,10,9).box(LEAF,1,11,12,13).box(LEAF,1,8,2,12).dots(K,(1,8)).line(LEAF,(3,7),(3,9)),
+ P().man(6,12,b=BLUE,k=1).ring(ICE,2,2,13,15).arrow((0,8),(4,8),RED,RED).line(RED,(0,6),(1,8)).box(AIRD,6,14,9,14),
+ P().oval(NAVY,0,0,15,15).man(7,12,k=1,b=W).line(ICE,(3,4),(3,11)).line(ICE,(1,6),(5,9)).line(ICE,(1,9),(5,6)).line(ICE,(12,4),(12,11)).line(ICE,(10,6),(14,9)).line(ICE,(10,9),(14,6))]
+R['disperse_mythic']=[
+ P().line(AIR,(1,5),(9,5),w=2).arc(AIR,7,1,12,6,200,90,2).line(ICE,(1,9),(12,9),w=2).arc(ICE,9,8,14,13,270,130,2).line(AIRD,(2,13),(7,13),w=2),
+ P().oval(SKIN,0,3,7,12).dots(K,(4,6)).oval(ROSE,5,8,7,10).line(AIR,(9,7),(14,4)).line(AIR,(9,9),(15,9)).line(AIR,(9,11),(14,14)),
+ P().box(WOOD,1,1,14,14).box(ICE,2,2,13,13).box(WOOD,7,1,8,14).box(WOOD,1,7,14,8).poly(W,(1,1),(5,1),(3,8),(1,10)).poly(W,(14,1),(10,1),(12,8),(14,10)),
+ P().poly(RED,(8,0),(13,5),(8,10),(3,5)).line(HOT,(8,0),(8,10)).line(HOT,(3,5),(13,5)).line(WOOD,(8,10),(5,13)).line(WOOD,(5,13),(9,15)).dots(PINK,(6,12),(7,14)),
+ P().box(WOOD,1,10,12,13).box(SAND,2,8,11,10).box(LAVA,3,8,10,8).line(STEEL,(4,1),(13,7),w=2).line(WOOD,(12,6),(15,9),w=2).dots(LAVA,(5,6),(7,7)),
+ P().ring(AIR,0,2,15,13,2).ring(ICE,3,5,12,10).heart(5,4).dots(LEAF,(1,2),(14,12),(13,2),(2,13))]
+# ---- lines, walls, roofs, springs and soft landings ----
+def house(p,x,y,c=RED,b=BONE):return p.poly(c,(x,y+5),(x+5,y),(x+10,y+5)).box(b,x+1,y+5,x+9,y+11).box(WOOD,x+4,y+7,x+6,y+11)
+def drop(p,x,y,c=BLUE):return p.poly(c,(x,y),(x+3,y+5),(x+3,y+7),(x+1,y+9),(x-1,y+9),(x-3,y+7),(x-3,y+5)).box(W,x-1,y+5,x-1,y+7)
+def wheat(p,x,y,c=HOT):return p.line(LEAFD,(x,y),(x,y-6)).oval(c,x-1,y-11,x+1,y-8).dots(c,(x-2,y-7),(x+2,y-7),(x-2,y-9),(x+2,y-9)).dots(GOLD,(x,y-9))
+def bed(p,c=PINK):return p.box(WOOD,1,6,2,14).box(WOOD,13,9,14,14).box(c,3,9,12,12).box(W,3,7,6,9)
+R['ward_mythic']=[
+ P().box(WOOD,3,1,12,14).box(EARTH,4,2,11,14).oval(HOT,9,7,10,9).ring(ICE,0,0,15,15).line(ICE,(1,14),(14,14)),
+ P().poly(RED,(4,1),(11,1),(14,3),(14,6),(12,8),(6,8),(3,6),(1,4)).line(WOOD,(8,0),(8,2)).box(W,3,9,12,14).line(RED,(5,11),(10,11)).line(RED,(5,13),(8,13)),
+ P().poly(EARTH,(3,5),(12,5),(15,13),(0,13)).poly(LEAFD,(4,6),(11,6),(13,12),(2,12)).line(W,(5,8),(10,8)).line(W,(4,10),(11,10)).box(WOOD,0,13,15,13),
+ P().box(GOLD,3,7,12,14).arc(STEEL,4,1,11,10,180,360,2).box(K,7,9,8,12).dots(W,(4,8),(5,8)),
+ P().line(GOLD,(2,3),(2,14),w=2).line(GOLD,(13,3),(13,14),w=2).arc(RED,2,-1,13,9,20,160,2).box(GOLD,1,1,3,2).box(GOLD,12,1,14,2).box(STEELD,1,14,3,15).box(STEELD,12,14,14,15),
+ P().shield(BLUE,NAVY).box(WOOD,5,4,10,11).box(SAND,6,5,9,11).dots(K,(8,8)).dots(W,(3,2),(12,2))]
+R['ward_transcendent']=[
+ P().box(BONE,2,6,13,14).poly(BONE,(5,6),(8,1),(11,6)).box(GOLD,7,0,8,4).box(GOLD,6,1,9,2).box(NAVY,6,9,9,14).box(HOT,3,8,4,10).box(HOT,11,8,12,10),
+ P().poly(ICE,(6,1),(9,1),(9,5),(13,10),(12,14),(3,14),(2,10),(6,5)).poly(BLUE,(4,9),(11,9),(12,11),(11,13),(4,13),(3,11)).box(GOLD,7,7,8,12).box(GOLD,6,8,9,9).box(WOOD,6,0,9,1),
+ P().oval(SKIN,2,2,13,14).dots(K,(5,6),(6,6)).line(K,(6,11),(9,11)).oval(ROSE,9,7,12,10).dots(RED,(10,8),(11,9)).arrow((15,2),(12,6),W,W),
+ P().man(3,14,b=STEELD).poly(SKIN,(7,8),(13,6),(14,8),(8,11)).box(RED,12,5,15,9).heart(5,1),
+ P().poly(SKIN,(6,2),(8,0),(8,12),(5,12),(4,7)).poly(SAND,(9,2),(8,0),(8,12),(10,12),(11,7)).box(BLUE,4,12,11,15).rays(8,5,HOT,8,7),
+ P().oval(HOT,2,0,13,4).oval(K,4,1,11,3).box(ROCKL,4,6,11,14).box(ROCKL,5,5,10,6).box(GOLD,7,7,8,12).box(GOLD,6,8,9,9).box(LEAFD,1,14,14,15)]
+R['fortify_mythic']=[
+ P().man(1,14,b=RED).man(6,14,b=RED).man(11,14,b=RED).box(GOLD,1,6,2,7).box(GOLD,6,6,7,7).box(GOLD,11,6,12,7).line(STEEL,(4,3),(4,14)).line(STEEL,(9,3),(9,14)).line(STEEL,(14,3),(14,14)),
+ P().shield(RED,LAVA,2,1).box(W,7,4,8,9).box(W,5,6,10,7),
+ P().line(GOLD,(0,10),(15,10),w=2).man(1,9,b=BLUE).man(5,9,b=LEAFD).man(9,9,b=RED).man(13,9,b=VIOD).arrow((8,15),(8,12),RED,RED),
+ P().box(WOOD,3,0,4,15).poly(RED,(5,1),(14,1),(12,4),(14,8),(5,8)).star(8,4,2,HOT),
+ P().man(9,14,b=LEAFD).box(STEEL,3,3,7,13).box(BLUE,4,4,6,12).arrow((0,6),(2,6),RED,RED).arrow((0,11),(2,11),RED,RED),
+ P().poly(GOLD,(1,3),(4,6),(8,1),(11,6),(14,3),(13,9),(2,9)).box(RED,2,10,13,12).box(GOLD,2,13,13,14).dots(W,(8,3),(5,11),(8,11),(11,11))]
+R['fortify_transcendent']=[
+ P().box(ROCKL,1,5,14,14).box(ROCKL,1,2,3,5).box(ROCKL,6,2,9,5).box(ROCKL,12,2,14,5).box(WOOD,6,9,9,14).line(ROCK,(1,8),(5,8)).line(ROCK,(10,8),(14,8)).line(ROCK,(2,11),(4,11)).line(ROCK,(11,11),(13,11)),
+ P().box(RUST,1,10,7,13).box(RUST,9,10,14,13).box(RUST,4,6,11,9).box(RED,6,1,12,4).line(SAND,(1,10),(7,10)).line(SAND,(4,6),(11,6)).line(PINK,(6,1),(12,1)),
+ P().box(NAVY,4,0,6,8).box(NAVY,9,0,11,8).poly(WOOD,(2,9),(6,8),(6,12),(1,12)).poly(WOOD,(9,8),(13,9),(14,12),(9,12)).box(EARTH,0,13,15,15).box(LEAFD,0,13,15,13),
+ P().line(WOOD,(2,14),(11,4),w=2).box(WOOD,1,12,12,14).oval(K,2,12,5,15).oval(K,9,12,12,15).oval(ROCK,9,0,15,6).oval(ROCKL,10,1,13,4),
+ P().box(ROCKL,0,2,4,15).box(ROCKL,11,2,15,15).poly(WOOD,(5,9),(10,9),(10,15),(5,15)).line(STEEL,(4,4),(6,9)).line(STEEL,(11,4),(9,9)).box(ROCK,0,0,1,2).box(ROCK,3,0,4,2).box(ROCK,11,0,12,2).box(ROCK,14,0,15,2),
+ P().box(ROCKL,1,3,14,14).line(ROCK,(1,6),(14,6)).line(ROCK,(1,10),(14,10)).line(ROCK,(5,3),(5,6)).line(ROCK,(10,6),(10,10)).line(ROCK,(5,10),(5,14)).line(LAVA,(9,1),(6,6),w=1).line(LAVA,(6,6),(10,9)).line(LAVA,(10,9),(7,14))]
+R['shelter_mythic']=[
+ house(P(),3,0).arrow((1,14),(14,14),LEAF,LEAFD),
+ P().poly(BLUE,(8,2),(15,14),(1,14)).poly(NAVY,(8,6),(11,14),(5,14)).line(W,(8,2),(3,11)).dots(HOT,(12,11),(11,8)).box(HOT,7,11,8,13),
+ P().poly(RED,(0,8),(8,1),(15,8)).line(PINK,(1,7),(8,1)).man(5,15,b=BLUE).man(9,15,b=LEAFD).dots(ICE,(1,12),(14,11),(13,14)),
+ P().box(WOOD,2,1,9,14).box(EARTH,3,2,8,13).dots(HOT,(7,8)).line(HOT,(11,4),(14,2)).line(HOT,(11,8),(15,8)).line(HOT,(11,12),(14,14)),
+ P().box(STEELD,6,0,9,1).box(K,4,2,11,4).box(HOT,5,5,10,11).box(LAVA,7,7,8,10).box(K,4,12,11,14).line(K,(4,4),(4,12)).line(K,(11,4),(11,12)).dots(HOT,(1,5),(14,5),(1,10),(14,10)),
+ P().ring(HOT,0,0,15,15).poly(RED,(3,7),(8,2),(13,7)).box(BONE,4,7,12,12).heart(5,7)]
+R['shelter_transcendent']=[
+ P().poly(ROCK,(0,14),(6,2),(9,6),(11,4),(15,14)).poly(W,(6,2),(8,6),(6,7),(4,6)).poly(W,(11,4),(12,7),(10,7)).box(HOT,7,11,8,14),
+ P().oval(ROCKL,1,0,7,6).oval(ROCK,8,3,14,9).oval(ROCKL,3,8,8,13).line(AIRD,(9,0),(9,1)).line(AIRD,(12,0),(12,1)).box(EARTH,0,14,15,15).dots(W,(3,2),(10,5),(5,9)),
+ P().poly(ROCK,(0,15),(0,4),(5,0),(11,0),(15,5),(15,15)).oval(K,3,5,12,18).dots(HOT,(6,9),(9,9)).poly(ROCKL,(6,5),(7,5),(7,8)).poly(ROCKL,(9,5),(10,5),(9,7)),
+ P().box(ROCKL,6,1,9,14).box(ROCK,6,4,9,4).box(ROCK,6,8,9,8).box(ROCK,6,12,9,12).arrow((0,7),(5,7),RED,RED).man(12,13,b=BLUE),
+ P().poly(K,(1,7),(14,7),(12,14),(3,14)).oval(LAVA,1,5,14,9).oval(ROCKL,4,5,7,8).oval(ROCKL,8,6,10,8).line(AIR,(5,3),(6,1)).line(AIR,(10,3),(11,1)),
+ P().poly(ROCKL,(1,9),(8,1),(15,9)).poly(W,(5,4),(8,1),(11,4),(8,6)).man(4,15,b=BLUE).man(10,15,b=RED).line(LAVA,(0,11),(2,13)).line(LAVA,(15,11),(13,13))]
+R['cushion_mythic']=[
+ P().poly(PINK,(1,3),(8,4),(14,3),(13,8),(14,13),(8,12),(1,13),(2,8)).line(W,(3,5),(6,5)).line(ROSE,(3,11),(12,11)).arrow((8,0),(8,7),HOT,HOT),
+ P().box(RED,1,9,14,14).box(HOT,1,3,3,9).box(BLUE,12,3,14,9).oval(HOT,1,1,3,3).oval(BLUE,12,1,14,3).line(W,(4,8),(11,8)).man(7,7,b=LEAFD),
+ P().oval(W,3,2,14,13).oval(AIR,5,4,12,11).box(STEELD,0,5,3,10).dots(RED,(8,7),(9,8)).line(HOT,(0,1),(2,3)).line(HOT,(0,14),(2,12)),
+ P().oval(NAVY,1,9,14,13).oval(BLUE,2,9,13,12).line(STEEL,(3,12),(3,15)).line(STEEL,(12,12),(12,15)).man(7,6,b=RED).arrow((3,8),(3,3),LEAF,LEAF).arrow((13,8),(13,3),LEAF,LEAF),
+ P().poly(W,(1,5),(6,2),(10,8),(5,12)).poly(PINK,(9,5),(14,3),(14,10),(9,11)).dots(AIR,(3,14),(7,14),(11,13),(12,1),(8,1)).line(AIRD,(3,6),(6,4)),
+ P().ring(PINK,0,0,15,15,2).poly(W,(4,6),(11,6),(12,11),(3,11)).arrow((8,2),(8,5),RED,RED).arrow((4,9),(1,6),LEAF,LEAF).arrow((11,9),(14,6),LEAF,LEAF)]
+R['cushion_transcendent']=[
+ P().poly(W,(7,1),(12,2),(13,5),(8,11),(4,13),(3,9)).line(AIRD,(12,3),(2,14)).line(AIRD,(7,3),(8,6)).line(AIRD,(5,6),(6,9)),
+ P().oval(RED,3,0,12,9).dots(W,(5,3),(5,4),(6,2)).dots(RED,(8,10),(7,10)).line(AIRD,(8,11),(6,13)).line(AIRD,(6,13),(9,15)),
+ P().oval(AIRD,1,7,14,20).dots(STEELD,(4,10),(9,9),(11,12),(6,13)).box(W,5,1,10,4).box(NAVY,6,2,9,3).box(W,5,5,10,7).dots(HOT,(1,2),(13,4)),
+ P().oval(RED,1,3,13,14).oval(PINK,3,5,8,9).arc(W,1,1,14,14,300,60).line(HOT,(14,1),(12,3)).line(HOT,(15,5),(13,6)),
+ P().cloud(1,7).man(7,8,b=GOLD).oval(HOT,5,0,10,2),
+ P().ring(ICE,0,0,15,15).man(3,8,b=RED).box(ROCK,9,2,12,5).poly(ROCKL,(9,9),(13,10),(11,13),(8,12)).arrow((8,8),(8,14),HOT,HOT).dots(W,(5,12),(13,7))]
+R['restore_mythic']=[
+ P().box(ROCKL,2,9,13,14).oval(BLUE,2,7,13,11).line(WOOD,(3,2),(3,8)).line(WOOD,(12,2),(12,8)).poly(RED,(1,3),(8,0),(14,3)).dots(W,(6,9),(9,9)).box(SAND,7,4,8,7),
+ drop(drop(P(),5,1),11,5,TEAL).line(LEAF,(11,1),(11,3)).line(LEAF,(10,2),(12,2)),
+ P().poly(SKIN,(1,4),(5,2),(7,5),(7,11),(2,12)).line(ICE,(8,5),(14,3),w=2).line(ICE,(8,8),(15,8),w=2).line(ICE,(8,11),(14,13),w=2).dots(K,(4,6)),
+ P().oval(ROCKL,1,8,14,15).oval(BLUE,3,9,12,13).oval(GOLD,6,1,10,5).dots(HOT,(8,3)).line(AIRD,(8,6),(8,8)).dots(W,(5,10),(10,12)),
+ P().box(W,1,3,14,12).poly(AIRD,(1,3),(8,8),(14,3)).heart(5,6),
+ P().poly(BLUE,(1,15),(3,8),(8,5),(12,8),(14,15)).line(ICE,(8,1),(8,12),w=2).arc(ICE,2,1,8,9,180,350).arc(ICE,8,1,14,9,190,360).dots(W,(5,12),(11,12))]
+R['restore_transcendent']=[
+ P().poly(W,(1,3),(6,5),(8,9),(10,5),(14,3),(13,8),(9,12),(6,12),(2,8)).oval(HOT,5,0,10,2).box(W,7,7,8,14).dots(GOLD,(8,8)),
+ P().box(NAVY,1,1,14,14).box(AIRD,4,1,11,5).box(NAVY,8,2,9,4).box(W,3,8,12,14).line(RED,(5,10),(10,10)).line(RED,(5,12),(8,12)),
+ P().arc(TEAL,2,2,13,13,300,230,2).poly(TEAL,(9,0),(15,3),(10,6)).box(STEELD,6,6,9,9).dots(W,(7,7)),
+ P().poly(LEAF,(7,4),(1,8),(7,12)).poly(LEAF,(14,4),(8,8),(14,12)).box(LEAFD,0,4,0,12),
+ P().box(W,1,3,8,13).box(W,7,2,14,12).box(RED,3,5,4,6).box(RED,5,9,6,10).box(K,9,4,10,5).box(K,11,8,12,9).line(AIRD,(7,3),(7,12)).arc(GOLD,3,0,12,6,180,360),
+ P().rays(8,8,HOT,7,6).oval(W,3,3,12,12).heart(5,5).arc(GOLD,2,2,13,13,20,320)]
+R['breathe_mythic']=[
+ P().poly(LEAFD,(8,1),(11,5),(8,9),(5,5)).poly(PINK,(8,6),(11,9),(8,13),(5,9)).poly(ROSE,(1,7),(6,9),(7,13),(3,12)).poly(ROSE,(15,7),(10,9),(9,13),(13,12)).line(BLUE,(1,14),(14,14)),
+ P().arrow((1,4),(9,4),'#a8f0c8','#a8f0c8',2).arrow((14,11),(6,11),AIR,AIR,2),
+ P().box(ROSE,2,5,6,13).box(ROSE,9,5,13,13).line(AIRD,(8,1),(8,6),w=2).line(AIRD,(7,6),(5,8)).line(AIRD,(8,6),(10,8)).box(PINK,3,6,4,9).box(PINK,11,6,12,9).dots(ICE,(1,2),(3,1),(13,2)),
+ P().oval(SKIN,1,3,11,14).line(K,(3,7),(4,7)).line(K,(8,7),(9,7)).oval(K,5,9,8,13).line(ICE,(11,1),(14,1)).line(ICE,(14,1),(11,4)).line(ICE,(11,4),(14,4)).dots(ICE,(12,6),(13,6),(12,8),(13,8)),
+ P().box(W,2,1,13,14).box(RED,2,1,13,3).line(K,(5,6),(5,12)).ring(K,8,6,11,12).dots(K,(4,7)),
+ P().poly(W,(1,6),(6,7),(8,2),(11,3),(10,8),(14,9),(10,12),(5,12)).dots(K,(12,9)).dots(HOT,(14,10)).line(LEAFD,(13,11),(15,14)).dots(LEAF,(13,13),(15,12)).line(AIRD,(7,5),(9,9))]
+R['nourish_mythic']=[
+ wheat(wheat(wheat(P(),4,14),8,15,GOLD),12,14).box(RED,5,10,11,11),
+ P().poly(SAND,(1,8),(14,8),(12,13),(3,13)).oval(W,2,3,13,9).oval(RED,7,1,9,3).line(PINK,(4,6),(6,5)).line(PINK,(9,6),(11,5)),
+ P().oval(AIRD,0,7,15,14).oval(W,1,7,14,12).oval(RUST,4,3,11,10).line(BONE,(10,4),(14,1),w=2).dots(SAND,(6,5),(7,4)),
+ wheat(P(),4,15).arc(STEEL,5,1,14,11,190,60,2).line(WOOD,(13,9),(9,15),w=2),
+ P().box(WOOD,1,6,14,13).box(SAND,2,7,13,7).oval(RED,3,2,7,6).oval(LEAFD,7,3,10,6).poly(HOT,(10,6),(14,1),(13,6)).dots(LEAF,(5,1)),
+ P().poly(GOLD,(1,4),(5,8),(12,8),(14,5),(14,11),(9,14),(4,11)).oval(RED,9,3,12,6).oval(VIO,12,5,15,8).oval(LEAF,7,5,10,8).oval(HOT,11,8,14,11).line(WOOD,(2,5),(5,10)).line(WOOD,(7,10),(8,12))]
+if __name__=='__main__':
+    save(R,Path(__file__).parent/'icon_glyphs/last_law_atlas.png')

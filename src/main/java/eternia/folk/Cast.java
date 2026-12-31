@@ -23,7 +23,7 @@ public record Cast(String id, String slot, String name, String title, String rol
     /** Everyone, by their own id. */
     public static final Map<String, Cast> PEOPLE = new LinkedHashMap<>();
     private static final Map<String, Cast> SLOTS = new HashMap<>();
-    /** Who wears the crown just now. */
+    /** Who wears the crown when the story starts. Who wears it now: {@link Crown}. */
     public static final String MONARCH = Lines.text(ALL, "monarch");
     static {
         for (var e : ALL.getAsJsonObject("houses").entrySet()) {
@@ -50,11 +50,19 @@ public record Cast(String id, String slot, String name, String title, String rol
     static String houseOf(String slot) { var c = at(slot); if (c != null) return c.house; var h = member(slot); return h == null ? "" : h.id; }
     static boolean named(String name) { return PEOPLE.values().stream().anyMatch(c -> c.name.equals(name)); }
 
-    List<String> own(String key) { return Lines.strings(lines, key); }
+    // Who wears the crown changes a name, a title, clothes and what they say. The office is no part of the person.
+    private String now(String key, String usual) { String other = Crown.part(id) + key; return !other.equals(key) && lines.has(other) ? Lines.text(lines, other) : usual; }
+    @Override public String name() { return now("name", name); }
+    @Override public String title() { return now("title", title); }
+    @Override public Look look() { String other = now("look", ""); return other.isEmpty() ? look : Look.read(other, badge(house), people.equals("elf")); }
+    /** Their name without any title of the Crown's. */
+    String spoken() { return name; }
+    List<String> own(String key) { String other = Crown.part(id) + key; return Crown.current(Lines.strings(lines, lines.has(other) ? other : key)); }
     /** What this person can be asked: question and answer. */
     List<List<String>> ask() {
         var out = new ArrayList<List<String>>();
-        if (lines.has("ask")) for (var q : lines.getAsJsonArray("ask")) out.add(q.getAsJsonArray().asList().stream().map(com.google.gson.JsonElement::getAsString).toList());
+        String mine = lines.has(Crown.part(id) + "ask") ? Crown.part(id) + "ask" : "ask";
+        if (lines.has(mine)) for (var q : lines.getAsJsonArray(mine)) { var both = q.getAsJsonArray().asList().stream().map(com.google.gson.JsonElement::getAsString).toList(); if (Crown.current(both.get(0))) out.add(both); }
         if (role.equals("househead") || role.equals("deputy")) {
             var h = HOUSES.get(house);
             out.addFirst(List.of("What is " + h.name + "?", "**\"" + h.motto + "\"** " + h.about));

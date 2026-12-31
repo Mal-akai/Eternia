@@ -108,7 +108,7 @@ final class FourthLaws {
         String no=Cataclysm.local(s.p,label,heat,wet,20,2);if(no!=null)Uniques.say(s.p,no);return no==null;
     }
     private static boolean cast(ServerPlayer p,int kind,int mode,double power){
-        if(safe(p))return Uniques.refuse(p,"This law is dormant in a safe place");
+        if(safe(p))return Uniques.refuse(p,"Nothing works in a safe place");
         State old=ACTIVE.get(p.getUUID());State s=new State(p,kind,mode);
         if(old!=null&&old.active()&&old.kind==kind){s.notes.putAll(old.notes);s.brand=old.brand;if(kind==5)s.budget=old.budget;}
         leave(p);ACTIVE.put(p.getUUID(),s);

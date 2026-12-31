@@ -41,10 +41,12 @@ grep -q "Eternia smoke: mythical beasts OK" smoke-server.log || fail "mythical b
 grep -q "Eternia smoke: dust jackals OK" smoke-server.log || fail "dust jackals: $(grep -o "dust jackals FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: people OK" smoke-server.log || fail "people of Veyr: $(grep -o "people FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: great houses OK" smoke-server.log || fail "citizens and Great Houses: $(grep -o "great houses FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: elections OK" smoke-server.log || fail "elections in Veyr: $(grep -o "elections FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "mimics FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls: $(grep -o "living souls FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: undead forms OK" smoke-server.log || fail "undead forms: $(grep -o "undead forms FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: fourth laws OK" smoke-server.log || fail "fourth native laws: $(grep -o "fourth laws FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: last laws OK" smoke-server.log || fail "last native laws: $(grep -o "last laws FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: abilities and the world OK" smoke-server.log || fail "abilities that act on the world: $(grep -o "abilities and the world FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: ability buffs OK" smoke-server.log || fail "passive buffs of abilities: $(grep -o "ability buffs FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: damage and duels OK" smoke-server.log || fail "damage and fights between players: $(grep -o "damage and duels FAILED.*" smoke-server.log | head -1)" smoke-server.log
