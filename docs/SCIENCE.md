@@ -55,12 +55,12 @@ Everything on the tree follows from this table. A moving magnet pushes current t
 | Mana Gauge | 1 compass, 8 iron | 6 min | fill iron with a magnet | Mana Gauge |
 | Arcana Generator | 24 copper, 12 iron, 16 redstone, 6 parts | 12 min | see lightning hit a lightning rod | Arcana Generator, 16 Copper Cable |
 | Electromagnets | 12 iron, 12 copper, 1 Bar Magnet | 10 min | fill a block of iron completely | Electromagnet |
-| Arcane Refining | 16 raw iron, 16 raw copper, 2 Mythril, 4 parts | 12 min | forge with Pure Mythril, then hold it | Arcane Refinery |
+| Arcane Refining | 16 raw iron, 16 raw copper, 2 Mythril, 4 parts | 12 min | forge with Pure Mythril, then hold it | Arcane Refinery, Blower, 8 Air Tubes |
 | Mind Scanner | 8 amethyst, 4 gold, 8 redstone | 10 min | look at 10 kinds of creature through a lens | Mind Scanner |
 | Arc Weapons | 16 copper, 2 iron blocks, 16 redstone, 4 amethyst | 12 min | kill a wet monster with lightning or a spell | Arc Gauntlet, Arc Coil |
 | Engines | 24 iron, 16 coal, 4 leather, 8 parts | 12 min | ride a horse for 1,000 blocks | Motorbike, Car, Motorboat |
 | Computers | 32 redstone, 8 gold, 16 amethyst, 8 parts | 16 min | write 10 different patterns at an enchanting table | Rune Computer |
-| Mana Batteries | 4 iron blocks, 16 copper, 2 Bar Magnets, 8 parts | 16 min | mine an Epic or rarer Mana Crystal deposit | Mana Battery, Power Drill |
+| Mana Batteries | 4 iron blocks, 16 copper, 2 Bar Magnets, 8 parts | 16 min | mine an Epic or rarer Mana Crystal deposit | Mana Battery, Power Drill, Drill Rig |
 | Spell Breaker | 24 copper, 16 amethyst, 16 redstone, 8 parts | 16 min | hurt a caster in the middle of a spell | Spell Breaker |
 | Golem Minds | 4 iron blocks, 32 redstone, 1 carved pumpkin, 12 parts | 18 min | build an Iron Golem | Rune Golem, Order Tablet |
 | Coilgun | 4 copper blocks, 16 iron, 16 Iron Shot, 8 parts | 18 min | pick up a shot you fired | Coilgun |
@@ -416,9 +416,12 @@ Built with the Fusion Reactor's technology. 300 kW for warmer, colder, wetter or
 ### Land Shaper
 Built with the Garden Core's technology. 40 kJ for each column of land, up to 20 columns a second (800 kW). Thin cable loses `P·R/V²` of its power, which is a fifth for every block at 800 kW. Solid copper blocks carry it with next to no loss. What it does: [LAND.md](LAND.md).
 
+### Drill Rig, Blower and Air Tubes
+Machines that mine and carry by themselves, with all their numbers and what may come after them: [AUTOMATION.md](AUTOMATION.md).
+
 ## For developers
 
-Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards, `Packs` batteries and the drill, `Coilgun`, `Jammer` the Spell Breaker, `Suit` the Exo-Suit, `Worker` golems, `Computer` the Rune Computer, `Atom` the reactor, the bomb and radiation, `Fields` the Pacifying Field and the foundry, `Reader` the Soul Reader, `Lab` the Gene Lab, `Ring` the smasher and fusion, `Pads` the Teleport Pads, `Neutrino` its bomb, `Voids` its wave and the Mana void it leaves, `SoulJar`, `Garden` everything of Age 7 (its reader is `Reader.Deep`), `Stars` Age 8's light, engine, field and bomb, `Second` the Second Self, `Starship`, `Xenari`; their world is `data/eternia/dimension/xenar.json`. The Oversaturation Field is in `Fields`. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
+Data: `eternia/registry/technologies.json` (a technology with `minutes` can be studied; the others are only shown). Code: `eternia.science`. Blocks and pictures: `tools/generate_science.py`. `Works` is turning power, `Shots` bullets and cannonballs, `Guns` the hand weapons, `Transport` the hoist and rails, `Craft` what all vehicles share, `Airship` the airship, `Motor` the car, motorbike and motorboat, `Grid` everything electric, `Arcs` the arc weapons, `Minds` the Mind Scanner, `Wards` the iron wards, `Packs` batteries and the drill, `Coilgun`, `Jammer` the Spell Breaker, `Suit` the Exo-Suit, `Worker` golems, `Computer` the Rune Computer, `Atom` the reactor, the bomb and radiation, `Fields` the Pacifying Field and the foundry, `Reader` the Soul Reader, `Lab` the Gene Lab, `Ring` the smasher and fusion, `Pads` the Teleport Pads, `Neutrino` its bomb, `Voids` its wave and the Mana void it leaves, `Automation` the Drill Rig, Blower and Air Tubes, `SoulJar`, `Garden` everything of Age 7 (its reader is `Reader.Deep`), `Stars` Age 8's light, engine, field and bomb, `Second` the Second Self, `Starship`, `Xenari`; their world is `data/eternia/dimension/xenar.json`. The Oversaturation Field is in `Fields`. `Research.grant` and `Research.clear` teach and forget technologies. Launch test: `ScienceTest`.
 
 Age 3 sources: resistivity of copper 1.72e-8 ohm metres (textbook); John Freau's rule for spark length is an empirical one from hobby Tesla coils; wood and coal gas cars of the 1940s.
 

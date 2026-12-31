@@ -150,12 +150,60 @@ public final class ScienceTest {
             particles(l, a, p);
             garden(l, a, p);
             stars(l, a, p);
+            automation(l, a);
             ManaField.of(l).step(l, l.getGameTime());
         } finally {
             Mock.leave(p);
             put(l, a.below(), Blocks.AIR); put(l, a.north(2), Blocks.AIR);
         }
         return "science OK: 48 technologies, leaks, poles, cube law, shielding, copper lines, 770 degrees, shafts, wheels, pump, steam, lathe, wards, crossbow, rifle, cannon, hoist, fast rails, airship, electricity, electromagnets, refining, minds, arcs, engines, research; " + many.cells().size() + " wired blocks take " + String.format("%.1f", ms) + " ms a second";
+    }
+
+    /** The Drill Rig takes ore and leaves rock, and the tubes put each thing where it belongs. */
+    private static void automation(ServerLevel l, BlockPos a) {
+        for (int x = -1; x < 2; x++) for (int z = -1; z < 2; z++) l.getChunk((a.getX() >> 4) + x, (a.getZ() >> 4) + z);
+        var rig = a.above(20); var ore = rig.offset(2, -9, 1); var works = new Works();
+        put(l, rig, Science.RIG.get()); put(l, ore, Blocks.DIAMOND_ORE);
+        check(Automation.Rig.stopped(l, rig, works).contains("chest"), "a rig needs a chest");
+        put(l, rig.east(), Blocks.BARREL);
+        var barrel = (net.minecraft.world.Container) l.getBlockEntity(rig.east());
+        check(Automation.Rig.stopped(l, rig, works) == null, "a rig that can work: " + Automation.Rig.stopped(l, rig, works));
+        check(Automation.Rig.run(l, rig, works) == 0 && works.watts(rig) == 0, "no power, no ore");
+        works.charge(rig, 4e5); check(Automation.Rig.run(l, rig, works) == 0 && near(works.cut(rig), 4e5, 1), "it saves up: " + works.cut(rig));
+        double spent = 4e5; for (int i = 0; i < 40 && barrel.isEmpty(); i++) { works.charge(rig, 4e5); Automation.Rig.run(l, rig, works); spent += 4e5 - works.stored(rig); }
+        check(barrel.countItem(Items.DIAMOND) == 1 && l.getBlockState(ore).is(Blocks.STONE) && spent >= 1e6 && spent < 1.5e6, "one diamond, no hole: " + barrel.getItem(0) + ", " + l.getBlockState(ore) + ", " + spent);
+        // A full chest stops it and costs nothing.
+        put(l, ore, Blocks.DIAMOND_ORE); works.program(rig, null); works.cut(rig, 0);
+        for (int i = 0; i < barrel.getContainerSize(); i++) barrel.setItem(i, new ItemStack(Items.DIRT, 64));
+        for (int i = 0; i < 5; i++) { works.charge(rig, 2e6); Automation.Rig.run(l, rig, works); }
+        check(l.getBlockState(ore).is(Blocks.DIAMOND_ORE) && works.stored(rig) == 2e6, "a full chest: " + works.stored(rig));
+        // Nothing left: it goes on below the bedrock, at ten times the price. How far it got is saved.
+        barrel.clearContent(); works.program(rig, new Works.Program((99999L << 12) + ",7", "")); works.cut(rig, 0); int came = 0;
+        for (int i = 0; i < 10; i++) { works.charge(rig, 2e6); came += Automation.Rig.run(l, rig, works); }
+        check(came == 2 && !barrel.isEmpty() && Automation.Rig.Way.of(works, rig).mined() == 9, "below the bedrock: " + came);
+        for (var x : java.util.List.of(ore, rig, rig.east())) put(l, x, Blocks.AIR);
+        l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(rig).inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
+
+        // A barrel, a blower, a line of tubes, and four ends: iron, an empty one, a hopper that knows nothing, and a labelled furnace.
+        var b = a.above(20); var from = b.west(); works = new Works();
+        put(l, from, Blocks.BARREL);
+        for (int i = 1; i < 6; i++) put(l, b.east(i), Science.TUBE.get());
+        var iron = b.offset(5, 1, 0); var empty = b.offset(2, 1, 0); var hopper = b.offset(3, -1, 0); var oven = b.offset(4, 0, 1);
+        l.setBlock(b, Science.BLOWER.get().defaultBlockState(), 3);
+        for (var q : java.util.List.of(iron, empty)) l.setBlock(q, Blocks.BARREL.defaultBlockState(), 3);
+        for (var q : java.util.List.of(hopper, oven)) l.setBlock(q, Blocks.DROPPER.defaultBlockState(), 3);
+        check(l.getBlockState(b.east(5)).getValue(net.minecraft.world.level.block.PipeBlock.UP) && l.getBlockState(b.east(1)).getValue(net.minecraft.world.level.block.PipeBlock.WEST) && !l.getBlockState(b.east(1)).getValue(net.minecraft.world.level.block.PipeBlock.UP), "tubes join what they feed");
+        var frame = new net.minecraft.world.entity.decoration.ItemFrame(l, oven.south(), Direction.SOUTH); frame.setItem(new ItemStack(Items.RAW_IRON), false); l.addFreshEntity(frame);
+        java.util.function.Function<BlockPos, net.minecraft.world.Container> box = q -> (net.minecraft.world.Container) l.getBlockEntity(q);
+        box.apply(iron).setItem(0, new ItemStack(Items.IRON_INGOT));
+        box.apply(from).setItem(0, new ItemStack(Items.IRON_INGOT, 20)); box.apply(from).setItem(1, new ItemStack(Items.RAW_IRON, 20)); box.apply(from).setItem(2, new ItemStack(Items.COBBLESTONE, 20));
+        check(Automation.Blower.ends(l, b).size() == 4 && Automation.Blower.run(l, b, works) == 0, "four ends, no power: " + Automation.Blower.ends(l, b).size());
+        int moved = 0; for (int i = 0; i < 3; i++) { works.charge(b, 8000); int n = Automation.Blower.run(l, b, works); check(n <= 32 && near(works.stored(b), 8000 - 250 * n, 1), "250 joules each"); moved += n; }
+        check(moved == 60 && box.apply(from).isEmpty() && box.apply(iron).countItem(Items.IRON_INGOT) == 21 && box.apply(oven).countItem(Items.RAW_IRON) == 20 && box.apply(empty).countItem(Items.COBBLESTONE) == 20 && box.apply(hopper).isEmpty(),
+            "sorted: " + moved + " moved, " + box.apply(iron).countItem(Items.IRON_INGOT) + " iron, " + box.apply(oven).countItem(Items.RAW_IRON) + " raw, " + box.apply(empty).countItem(Items.COBBLESTONE) + " stone");
+        frame.discard();
+        for (var q : java.util.List.of(iron, empty, hopper, oven, from)) { box.apply(q).clearContent(); put(l, q, Blocks.AIR); }
+        for (int i = 0; i < 6; i++) put(l, b.east(i), Blocks.AIR);
     }
 
     /** Shaft power, wheels, the pump, the lathe and the boiler. */
