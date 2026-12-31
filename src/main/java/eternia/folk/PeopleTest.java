@@ -34,9 +34,14 @@ public final class PeopleTest {
 
     private static String say(ServerPlayer p, Citizen c, String... ids) { for (String id : ids) Talk.pick(p, c.getId(), id); return Talk.said(p); }
 
+    private static void floor(ServerLevel l, BlockPos at, boolean there) {
+        for (int x = -3; x <= 12; x++) for (int z = -3; z <= 3; z++) l.setBlock(at.offset(x, -1, z), (there ? net.minecraft.world.level.block.Blocks.STONE : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState(), 2);
+    }
+
     public static String test(ServerLevel l) {
         ServerPlayer p = null; Villager v = null;
         var made = new HashSet<Citizen>();
+        var at = l.getRespawnData().pos().atY(300);
         try {
             int goods = 0;
             for (String role : Lines.at("roles").keySet()) {
@@ -49,9 +54,7 @@ public final class PeopleTest {
             }
             for (String t : Lines.TEMPERS) for (String w : Lines.strings(Lines.temper(t), "gifts")) check(w.startsWith("#") || Lines.item(w) != Items.AIR, t + " likes " + w);
 
-            var spawn = l.getRespawnData().pos();
-            var at = new BlockPos(spawn.getX(), 300, spawn.getZ());
-            for (int x = -3; x <= 12; x++) for (int z = -3; z <= 3; z++) l.setBlock(at.offset(x, -1, z), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+            floor(l, at, true);
             p = Mock.join(l, "people", at.getX() + .5, 300, at.getZ() + .5);
             var healer = stand(l, "healer", at.east(1), 90); made.add(healer);
             var smith = stand(l, "smith", at.east(2), 90); made.add(smith);
@@ -125,6 +128,7 @@ public final class PeopleTest {
             eternia.dev.Smoke.LOG.error("people", e);
             return "people FAILED: " + e.getMessage();
         } finally {
+            floor(l, at, false);   // later tests need the open sky
             made.forEach(Citizen::discard); if (v != null) v.discard();
             if (p != null) { Talk.forget(p); Mock.leave(p); }
         }
