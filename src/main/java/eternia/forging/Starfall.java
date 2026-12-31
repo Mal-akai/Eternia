@@ -69,6 +69,8 @@ public final class Starfall {
         }
         return false;
     }
+    /** A star called down by an ability. */
+    public static boolean call(net.minecraft.server.level.ServerPlayer p){return launch(p.level(),p);}
     /** Operator event: same flight, safety and impact path as a natural shooting star. */
     public static String admin(net.minecraft.server.level.ServerPlayer p){
         var l=p.level();

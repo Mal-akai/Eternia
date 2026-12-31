@@ -132,6 +132,11 @@ public final class Flora {
         }
         return null;
     }
+    /** A wild plant that can still grow. */
+    static boolean ripens(BlockState s) { return s.getBlock() instanceof WildPlant && s.getValue(AGE)<2; }
+    static boolean ripen(ServerLevel l,BlockPos p) { var s=l.getBlockState(p); return ripens(s) && l.setBlockAndUpdate(p,s.setValue(AGE,s.getValue(AGE)+1)); }
+    /** A ripe wild plant, the only kind that gives anything. */
+    public static boolean ripe(BlockState s) { return s.getBlock() instanceof WildPlant && s.getValue(AGE)==2; }
     static class WildPlant extends Block {
         final Kind kind;
         WildPlant(BlockBehaviour.Properties p,Kind kind){super(p);this.kind=kind;registerDefaultState(stateDefinition.any().setValue(AGE,0));}

@@ -65,6 +65,8 @@ public final class BuffTest {
             ((net.minecraft.world.entity.Mob) husk).setNoAi(true); husk.setNoGravity(true); husk.snapTo(p.getX(), p.getY(), p.getZ() + 2, 180, 0);
             husk.getPersistentData().putInt(Awakened.TAG, -1); husk.getAttribute(Attributes.ARMOR).setBaseValue(0); l.addFreshEntity(husk);
 
+            crafts(l);
+
             // Attributes, from nothing to a Transcendent ability at level 100 and back.
             none();
             float health = p.getMaxHealth(); double strike = p.getAttributeValue(Attributes.ATTACK_DAMAGE), swing = p.getAttributeValue(Attributes.ATTACK_SPEED), blade = Might.blade(p),
@@ -124,6 +126,41 @@ public final class BuffTest {
         } catch (Throwable t) { WRONG.add("stopped: " + t + " at " + Arrays.stream(t.getStackTrace()).limit(5).toList()); }
         finally { if (husk != null) husk.discard(); if (p != null) Mock.leave(p); if (other != null) Mock.leave(other); p = null; }
         return "ability buffs " + (WRONG.isEmpty() ? "OK: " + Buffs.WORDS.size() + " Words, " + Kind.values().length + " kinds" : "FAILED " + WRONG);
+    }
+    /** What abilities give beyond the fight. */
+    private static void crafts(ServerLevel l) {
+        var used = EnumSet.noneOf(Crafts.Kind.class);
+        Buffs.WORDS.forEach((word, s) -> { check(s.craft() != null, word + " has nothing beyond the fight"); if (s.craft() != null) used.add(s.craft()); });
+        check(used.equals(EnumSet.allOf(Crafts.Kind.class)), "never used beyond the fight: " + EnumSet.complementOf(used));
+        for (var k : Crafts.Kind.values()) {
+            String word = Buffs.WORDS.entrySet().stream().filter(e -> e.getValue().craft() == k && Packages.byId("path_" + e.getKey().toLowerCase(java.util.Locale.ROOT) + "_transcendent") != null).map(java.util.Map.Entry::getKey).findFirst().orElse(null);
+            if (word == null) { check(false, "no Transcendent ability with " + k); continue; }
+            var pack = be(word, "transcendent", 100);
+            check(Crafts.of(p, k) == k.most, k + " gives " + Crafts.of(p, k) + ", not " + k.most); check(Buffs.preview(pack).contains(k.text(k.least).substring(0, 12)), k + " is not on the card");
+            switch (k) {
+                case FORGE -> { check(Crafts.smith(p) == 4, "smith ranks: " + Crafts.smith(p)); Crafts.heat(p, 1); check(Crafts.smith(p) == 9, "a hot forge gives " + Crafts.smith(p)); Crafts.forged(p); check(Crafts.smith(p) == 4, "the forge stays hot"); }
+                case ORE -> {
+                    var ore = net.minecraft.world.level.block.Blocks.DIAMOND_ORE.defaultBlockState();
+                    check(Math.abs(extra(l, ore, net.minecraft.world.item.Items.DIAMOND) - .3) < .08, "ores give more too often or too rarely");
+                    check(extra(l, ore, net.minecraft.world.item.Items.DIAMOND_ORE) == 0, "Silk Touch doubles ores");
+                }
+                case HARVEST -> {
+                    var wheat = (net.minecraft.world.level.block.CropBlock) net.minecraft.world.level.block.Blocks.WHEAT;
+                    check(Math.abs(extra(l, wheat.getStateForAge(7), net.minecraft.world.item.Items.WHEAT) - .5) < .08, "ripe crops give more too often or too rarely");
+                    check(extra(l, wheat.getStateForAge(3), net.minecraft.world.item.Items.WHEAT_SEEDS) == 0, "unripe crops give more");
+                }
+                default -> { }
+            }
+        }
+    }
+    private static double extra(ServerLevel l, net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.item.Item drop) {
+        int more = 0, times = 1000;
+        for (int i = 0; i < times; i++) {
+            var drops = new ArrayList<>(List.of(new net.minecraft.world.entity.item.ItemEntity(l, p.getX(), p.getY(), p.getZ(), new net.minecraft.world.item.ItemStack(drop))));
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.level.BlockDropsEvent(l, p.blockPosition(), s, null, drops, p, net.minecraft.world.item.ItemStack.EMPTY));
+            more += drops.size() - 1;
+        }
+        return more / (double) times;
     }
     private static double Scaling() { return eternia.power.Scaling.rarity(PowerRarity.TRANSCENDENT); }
 }

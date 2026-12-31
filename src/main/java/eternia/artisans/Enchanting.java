@@ -151,13 +151,13 @@ public final class Enchanting {
             out=item.is(Items.BOOK)?new ItemStack(Items.ENCHANTED_BOOK):item.copy();
             out.enchant(h,level);
         }
-        boolean saved=RNG.nextDouble()<THRIFT[Soul.rank(d,2)];
+        boolean saved=RNG.nextDouble()<1-(1-THRIFT[Soul.rank(d,2)])*(1-eternia.progress.Crafts.part(p,eternia.progress.Crafts.Kind.INK));
         if(!free&&!saved)inks.shrink(1);
         p.awardStat(Stats.ENCHANT_ITEM);
         eternia.guide.Guide.mark(p,"enchant");
         eternia.science.Research.traced(p,key);
         CriteriaTriggers.ENCHANTED_ITEM.trigger(p,out,level);
-        tell(p,row.name.getString()+" written"+(saved&&!free?" • your craft saved the ink":""));
+        tell(p,row.name.getString()+" written"+(saved&&!free?" • the ink was saved":""));
         return out;
     }
 

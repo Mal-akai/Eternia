@@ -4,6 +4,13 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - Four new four-letter Guild tales with Legendary finales, appended after all 93 old entries. Updated bounties registry and hunting guide. Validated JSON, unchanged prefix and unique IDs; rewards and ranks provisional, in-game pacing pending.
 
+# Abilities shape the world — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- Six remixed Transcendents (Heat, Split, Cool, Disperse, Temper, Nourish) have five skills of their own, with icons: volcano, earthquake, winter, storm, called swords and falling stars, spring. Limits and the operator switch `/disaster powers`: docs/CATACLYSMS.md.
+- Every ability gives something beyond the fight by its Word: smith ranks, saved ink, more ore, monster parts or crops, faster plants, less exposure, faster gear souls: docs/ABILITY_BUFFS.md. Words need a `craft` line in ability_buffs.json. Numbers provisional; not hand-played.
+
 # Dust jackals steal, laugh and howl — 30 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
