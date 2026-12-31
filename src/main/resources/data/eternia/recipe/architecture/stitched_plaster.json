@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:pine_framed_plaster",
+    "minecraft:red_dye",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "eternia:stitched_plaster",
+    "count": 1
+  }
+}

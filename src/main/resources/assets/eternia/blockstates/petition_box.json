@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/petition_box"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/petition_box",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/petition_box",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/petition_box",
+      "y": 270
+    }
+  }
+}

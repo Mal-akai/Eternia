@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:sand",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "id": "eternia:hearth_plaster",
+    "count": 3
+  }
+}

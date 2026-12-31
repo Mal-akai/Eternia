@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:pass_stone",
+    "eternia:pass_stone",
+    "eternia:pass_stone",
+    "eternia:pass_stone"
+  ],
+  "result": {
+    "id": "eternia:hewn_pass_stone",
+    "count": 4
+  }
+}

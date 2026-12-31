@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:brick"
+  ],
+  "result": {
+    "id": "eternia:sign_works",
+    "count": 2
+  }
+}

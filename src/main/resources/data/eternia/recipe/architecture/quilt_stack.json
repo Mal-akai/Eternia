@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:blue_wool",
+    "minecraft:red_wool",
+    "minecraft:white_wool"
+  ],
+  "result": {
+    "id": "eternia:quilt_stack",
+    "count": 2
+  }
+}

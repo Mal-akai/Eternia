@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:spruce_planks",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "eternia:duty_board",
+    "count": 2
+  }
+}

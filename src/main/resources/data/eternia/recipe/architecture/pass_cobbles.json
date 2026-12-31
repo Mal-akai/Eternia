@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cobbled_deepslate",
+    "minecraft:gravel",
+    "minecraft:dirt"
+  ],
+  "result": {
+    "id": "eternia:pass_cobbles",
+    "count": 4
+  }
+}

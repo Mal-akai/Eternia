@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cobbled_deepslate",
+    "minecraft:cobblestone",
+    "minecraft:andesite"
+  ],
+  "result": {
+    "id": "eternia:cairn",
+    "count": 2
+  }
+}

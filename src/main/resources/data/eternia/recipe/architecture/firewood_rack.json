@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_log",
+    "minecraft:spruce_log",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:firewood_rack",
+    "count": 2
+  }
+}

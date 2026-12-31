@@ -3,17 +3,17 @@ package eternia.city.harth;
 import eternia.city.harth.Timber.Style;
 import eternia.city.town.Canvas;
 import eternia.city.town.Canvas.Frame;
-import eternia.city.town.Plan;
+import eternia.city.town.Lanes;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Harth, the Free Charter of the Crossroads, from docs/lore/HARTH.md. Nobody planned it: three roads from the north, the west and
  * the south-east meet under the round roof of the Exchange at 0, 0, and everything else stands wherever a road or a lane goes by.
- * So the plan names the roads and says roughly where a house belongs; {@link #near} finds the nearest spot that fits, levels it
+ * So the plan names the roads and says roughly where a house belongs; {@link Lanes}'s near finds the nearest spot that fits, levels it
  * and turns the house to its road. A brook crosses the west side, and woods close in from all sides. How to add to it: docs/HARTH.md.
  */
-public final class HarthPlan extends Plan {
+public final class HarthPlan extends Lanes {
     /** The top block of the brook, seen from the Exchange's floor at {@link #SQUARE}. */
     public static final int WATER = -2, SQUARE = 2;
     private static final int PLAZA = 24;
@@ -36,13 +36,12 @@ public final class HarthPlan extends Plan {
         new Road("grove", 1.4, 2, p(-22, 72), p(-28, 92), p(-4, 100), p(30, 94), p(44, 78), p(62, 68)),
         new Road("brookside", 1.4, 3, p(-31, 10), p(-29, 28), p(-22, 44), p(-3, 46)));
     private static final int[][] BROOK = {p(-60, -84), p(-44, -74), p(-36, -52), p(-44, -30), p(-37, -8), p(-43, 14), p(-38, 38), p(-46, 58), p(-44, 80)};
-    private static int[] p(int x, int z) { return new int[] {x, z}; }
 
-    private final boolean[] water = new boolean[SIDE * SIDE], flat = new boolean[SIDE * SIDE];
+    private final boolean[] water = new boolean[SIDE * SIDE];
     private final double[] stream = new double[SIDE * SIDE];
     private int count;
-    private static int i(int x, int z) { return (z - MIN) * SIDE + x - MIN; }
     @Override public boolean wet(int x, int z) { return c.in(x, z) && water[i(x, z)]; }
+    @Override protected boolean spare(int k) { return stream[k] >= 5.2; }
     @Override public int edge(int x, int z) { return c.ground(x, z); }
 
     private HarthPlan() {
@@ -53,15 +52,6 @@ public final class HarthPlan extends Plan {
 
     // ---- land and ways ----
 
-    /** Points along a curve through all of these, half a block apart. */
-    private static List<double[]> curve(int[]... at) {
-        var out = new ArrayList<double[]>();
-        for (int k = 0; k < at.length - 1; k++) {
-            int[] a = at[Math.max(0, k - 1)], b = at[k], d = at[k + 1], e = at[Math.min(at.length - 1, k + 2)]; int n = (int) Math.ceil(Math.hypot(d[0] - b[0], d[1] - b[1]) * 2.2);
-            for (int i = 0; i < n; i++) { double t = i / (double) n, u = t * t, v = u * t; double[] q = new double[2]; for (int j = 0; j < 2; j++) q[j] = .5 * (2 * b[j] + (d[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * u + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * v); out.add(q); }
-        }
-        return out;
-    }
     private void land() {
         java.util.Arrays.fill(stream, 99); var brook = curve(BROOK);
         for (int k = 0; k < brook.size(); k++) { double[] q = brook.get(k); double end = k < 14 || k > brook.size() - 18 ? -3.2 : 0; // a spring pool above, a pond below
@@ -106,48 +96,6 @@ public final class HarthPlan extends Plan {
     private final List<int[]> rails = new ArrayList<>();
     private void bridge(int x, int z, int kind) { int g = 0; c.ground(x, z, g); c.set(x, g, z, Timber.WALK); c.set(x, g - 1, z, "stripped_dark_oak_log[axis=x]"); if ((x + z) % 7 == 0 && Canvas.hash(x, z, 2) == 0) for (int y = g - 2; y >= WATER - 2; y--) c.set(x, y, z, Timber.STONE); c.street(x, z, true); }
 
-    // ---- finding a place for a house ----
-
-    /** Whether a house fits here with its front to a street; the height of that street, or -99. */
-    private int fits(int x0, int z0, int face, int w, int d, int from, int to) {
-        int sx = face % 2 == 0 ? w : d, sz = face % 2 == 0 ? d : w, low = 99, high = -99;
-        if (x0 < MIN + 5 || z0 < MIN + 5 || x0 + sx > MAX - 4 || z0 + sz > MAX - 4) return -99;
-        for (int x = x0 - 2; x < x0 + sx + 2; x++) for (int z = z0 - 2; z < z0 + sz + 2; z++) { int k = i(x, z); if (c.street(x, z) || taken[k] != null || stream[k] < 5.2 || flat[k]) return -99; low = Math.min(low, c.ground(x, z)); high = Math.max(high, c.ground(x, z)); }
-        if (high - low > 4) return -99;
-        var f = new Frame(c, x0, z0, face, w, d); int m = w / 2;
-        for (int b = -1; b >= -to; b--) {
-            boolean street = c.street(f.x(m, b), f.z(m, b)); if (street) return -b >= from && c.street(f.x(m - 1, b - 1), f.z(m - 1, b - 1)) && c.street(f.x(m + 1, b - 1), f.z(m + 1, b - 1)) ? c.ground(f.x(m, b), f.z(m, b)) : -99;
-            for (int a = -1; a <= w; a++) { int x = f.x(a, b), z = f.z(a, b); if (!c.in(x, z) || taken[i(x, z)] != null || flat[i(x, z)] || wet(x, z)) return -99; }
-        }
-        return -99;
-    }
-    /** The nearest spot to x, z where a house of this size can look at a street; levels it. */
-    private Frame near(String id, int x, int z, int w, int d) { var f = near(id, x, z, w, d, 40, 4, 8); if (f == null) { faults.add("no room for " + id); f = new Frame(new Canvas(MIN, SIDE), 0, 0, 0, w, d); } return f; }
-    private Frame near(String id, int x, int z, int w, int d, int reach, int from, int to) {
-        for (int r = 0; r <= reach; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz += Math.abs(dx) == r ? 1 : 2 * r) for (int k = 0; k < 4; k++) {
-            int face = (k + Canvas.hash(x, z, 4)) % 4, x0 = x + dx - (face % 2 == 0 ? w : d) / 2, z0 = z + dz - (face % 2 == 0 ? d : w) / 2, g = fits(x0, z0, face, w, d, from, to); if (g == -99) continue;
-            var f = new Frame(c, x0, z0, face, w, d);
-            for (int a = -1; a <= w; a++) for (int b = -to; b <= d; b++) { int px = f.x(a, b), pz = f.z(a, b); if (b < 0 && front(f, w / 2, b)) continue; if (c.in(px, pz) && !c.street(px, pz) && !wet(px, pz) && taken[i(px, pz)] == null && !flat[i(px, pz)]) { c.ground(px, pz, g); flat[i(px, pz)] = true; } }
-            return lot(id, x0, z0, face, w, d);
-        }
-        return null;
-    }
-    /** Whether this row lies on or behind the street in front of a house. */
-    private boolean front(Frame f, int m, int b) { for (int k = -1; k >= b; k--) if (c.street(f.x(m, k), f.z(m, k))) return true; return false; }
-    private void done(String id, Frame f, int a, int b) { if (f.c == c) place(id, f, f.w / 2, a, b); }
-    private void sign(int x, int z, int turn, String... lines) { int y = c.ground(x, z) + 1; c.set(x, y, z, "birch_sign[rotation=" + turn + "]"); c.signs.add(new Canvas.Sign(x, y, z, List.of(lines))); c.street(x, z, false); }
-    private void stand(int x, int z, String block) { if (!c.in(x, z)) return; c.set(x, c.ground(x, z) + 1, z, block); c.street(x, z, false); }
-    /** Goods along the back wall and the sides, with the middle left free. */
-    private static void goods(Frame f, int n, String... what) {
-        for (int a = 1; a < f.w - 1; a++) for (int b = 2; b < f.d - 1; b++) {
-            boolean back = b >= f.d - 3, side = a <= 2 || a >= f.w - 3; if (!back && !side || (a + b + n) % 5 == 0 || !f.free(a, 2, b)) continue; int k = f.hash(a * 3 + n, b * 5, what.length + 2); if (k >= what.length) continue;
-            f.put(a, 2, b, what[k], a <= 2 && !back ? 'R' : a >= f.w - 3 && !back ? 'L' : 'F', turns(what[k])); if (f.hash(a, b + n, 3) == 0 && !turns(what[k])) f.put(a, 3, b, what[(k + 1) % what.length], 'F', turns(what[(k + 1) % what.length]));
-        }
-    }
-    private static boolean turns(String s) { return !s.contains("[") && !List.of("e:gathered_stone", "e:ceramic_plate_stack", "e:cargo_crate", "e:salt_barrel", "e:apple_crate", "e:garden_crate", "e:bread_crate", "e:mushroom_crate", "e:wheel_stack", "e:clay_amphora", "e:open_grain_sack", "e:folded_linen", "e:harbour_rope_coil", "hay_block", "melon", "pumpkin").contains(s); }
-    private static void counter(Frame f, int a0, int a1, int b) { for (int a = a0; a <= a1; a++) f.put(a, 2, b, "e:cedar_counter", 'F'); }
-    private static void ladder(Frame f, int a, int b, int to, char way) { for (int h = 2; h <= to; h++) f.put(a, h, b, "ladder", way); }
-
     // ---- Three Ways ----
 
     /** The round roof over the crossing: twelve trunks outside, six inside, a ring of windows, and a hole in the middle that is never closed. */
@@ -184,7 +132,6 @@ public final class HarthPlan extends Plan {
     }
     private static int high(double r) { return 8 + (int) Math.round((16.5 - r) * .6); }
     private void put(int x, int y, int z, String block) { if (!block.isEmpty()) c.set(x, y, z, block); }
-    private static int side(int x, int z) { return Math.abs(x) >= Math.abs(z) ? x > 0 ? 1 : 3 : z > 0 ? 2 : 0; }
     private static String inward(int x, int z) { return Canvas.SIDE[side(-x, -z)]; }
     /** Four posts, green cloth and a counter towards the crossing. */
     private void stall(String id, int[] at, int face, int n) {
@@ -247,7 +194,6 @@ public final class HarthPlan extends Plan {
         }
         fields.add(at(8, -90));
     }
-    private boolean open(int x, int z) { return c.in(x, z) && !c.street(x, z) && taken(x, z) == null && !wet(x, z) && c.free(x, c.ground(x, z) + 1, z) && c.get(x, c.ground(x, z), z).isEmpty(); }
 
     // ---- Lantern Row ----
 
@@ -304,8 +250,6 @@ public final class HarthPlan extends Plan {
         places.put("apiary", new Place("apiary", at(-66, 68), at(-66, 68))); places.put("orchard", new Place("orchard", at(-74, 40), at(-74, 40)));
         greens.add(at(-74, 32)); greens.add(p(0, 20)); greens.add(at(14, 66)); greens.add(at(80, -10)); greens.add(at(-29, 26));
     }
-    /** The street nearest to this spot. */
-    private int[] at(int x, int z) { for (int r = 0; r < 40; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) if (Math.max(Math.abs(dx), Math.abs(dz)) == r && c.street(x + dx, z + dz) && c.free(x + dx, c.ground(x + dx, z + dz) + 1, z + dz)) return p(x + dx, z + dz); return p(0, 5); }
     private void patch(int x0, int z0, int x1, int z1, int kind) {
         for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) {
             if (!open(x, z)) continue; int g = c.ground(x, z), a = x - x0, b = z - z0;
