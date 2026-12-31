@@ -24,7 +24,7 @@ public final class MythicalTest {
         // On a used world the creatures of a chunk load in the background, and until then nothing in it can be hit.
         w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 1);
         for (int x = -34; x <= 34; x++) for (int z = -34; z <= 34; z++) w.setBlock(at.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
-        try { String gold = run(w, at); clear(w, at); String storm = ohmen(w, at); clear(w, at); String stag=cindervow(w,at); clear(w,at); return gold + "; " + storm + "; " + stag + "; " + nacreveil(w,at); }
+        try { String gold = run(w, at); clear(w, at); String storm = ohmen(w, at); clear(w, at); String stag=cindervow(w,at); clear(w,at); String prism = nacreveil(w, at); clear(w, at); return gold + "; " + storm + "; " + stag + "; " + prism + "; " + encore(w, at); }
         catch (Exception e) { return "mythical beasts FAILED: " + e; }
         finally {
             clear(w, at);
@@ -135,6 +135,87 @@ public final class MythicalTest {
             } finally {eternia.dev.Mock.leave(p);}
             return "Nacreveil: cold home, eight facets, split beams, safe lane, reload transient state, one heart, both item uses OK";
         } finally {b.discard();}
+    }
+
+    /** Every clip a move names, the glow sheets, something to hit in each zone, and art for its items. */
+    private static void art(String beast, Enum<?>[] moves, java.util.function.Function<Enum<?>, String> clip, java.util.List<String> more, java.util.List<Anatomy.Zone> zones, String... items) {
+        var clips = Assets.animations("eternia", "mythical/" + beast);
+        for (Enum<?> m : moves) check(clip.apply(m) == null || clips.containsKey(clip.apply(m)), beast + " has no clip " + clip.apply(m));
+        for (String c : more) check(clips.containsKey(c), beast + " has no clip " + c);
+        for (String t : new String[]{".png", "_glow_0.png", "_glow_1.png", "_glow_2.png", "_glow_3.png"}) check(exists("textures/entity/mythical/" + beast + t), "no texture " + beast + t);
+        for (var z : zones) check(Anatomy.centre("eternia", "mythical/" + beast, z) != null, beast + " cannot be hit in the " + z);
+        for (String i : items) check(exists("items/" + i + ".json") && exists("textures/item/mythical/" + i + ".png"), "no item art for " + i);
+    }
+    private static boolean lives(ServerLevel w, Arrival.Kind who, net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome> where) { return w.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME).getOrThrow(where).is(who.home()); }
+
+    private static String encore(ServerLevel w, BlockPos at) {
+        art("encore", Encore.Move.values(), m -> ((Encore.Move) m).clip, java.util.List.of("idle", "walk", "dash", "fly", "hover", "death", "whole", "egg"),
+            java.util.List.of(Anatomy.Zone.HEAD, Anatomy.Zone.NECK, Anatomy.Zone.TAIL, Anatomy.Zone.CRYSTAL, Anatomy.Zone.WING_L, Anatomy.Zone.WING_R, Anatomy.Zone.LEGS), "stage_plume", "last_word");
+        check(lives(w, Arrival.ENCORE, net.minecraft.world.level.biome.Biomes.SAVANNA) && !lives(w, Arrival.ENCORE, net.minecraft.world.level.biome.Biomes.FOREST), "Encore has the wrong home");
+        Encore b = (Encore) Arrival.arrive(Arrival.ENCORE, w, Vec3.atBottomCenterOf(at));
+        check(b != null && b.trueHealth() == MythicalBeast.HEALTH && b.getAttributeValue(Attributes.ATTACK_DAMAGE) == MythicalBeast.ATTACK, "Encore's tier");
+        try {
+            LivingEntity foe = dummy(w, at.offset(0, 0, 8)); var blade = w.damageSources().mobAttack(foe); var spell = w.damageSources().indirectMagic(foe, foe);
+            check(!b.hurtPart(w, Anatomy.Zone.HEAD, blade, 500), "Encore could be hurt while arriving");
+            // However hard the blow, it ends one act and no more.
+            b.begin(Encore.Move.NONE); b.hurtPart(w, Anatomy.Zone.HEAD, blade, 1_000_000);
+            check(b.isAlive() && b.act() == 2 && b.now() == Encore.Move.FALL && Math.abs(b.getHealth() - b.getMaxHealth() * .75f) < .1, "the first death ended as " + b.now() + " in act " + b.act() + " with " + b.getHealth());
+            for (int i = 0; i < 40 && b.now() != Encore.Move.ASH; i++) b.tick();
+            check(b.now() == Encore.Move.ASH, "no egg after the fall: " + b.now());
+            // Put out in time: helpless, and nothing learned.
+            float before = b.getHealth(); int blows = 0;
+            while (b.now() == Encore.Move.ASH && blows++ < 60) { b.hurtPart(w, Anatomy.Zone.CRYSTAL, blade, 1); check(b.now() != Encore.Move.ASH || !b.hurtPart(w, Anatomy.Zone.CRYSTAL, blade, 1), "two blows at once on the coals"); b.tickCount += 7; }
+            check(b.now() == Encore.Move.SNUFFED && blows >= Encore.COALS && blows <= 30 && b.learned() == Encore.Harm.NONE, blows + " blows on the coals left it " + b.now() + ", used to " + b.learned());
+            check(before - b.getHealth() > b.getMaxHealth() * .049, "being snuffed was free");
+            double open = lost(w, b, blade);
+            // Left alone: reborn, and used to what killed it.
+            b.begin(Encore.Move.NONE); b.damageCooldownTime = 0; b.hurtPart(w, Anatomy.Zone.HEAD, spell, 1_000_000);
+            check(b.act() == 3 && b.now() == Encore.Move.FALL, "the second death ended as " + b.now());
+            for (int i = 0; i < 260 && b.now() != Encore.Move.REBIRTH; i++) { b.setTarget(null); b.tick(); }
+            check(b.now() == Encore.Move.REBIRTH && b.learned() == Encore.Harm.MAGIC, "reborn as " + b.now() + ", used to " + b.learned());
+            for (int i = 0; i < 60 && b.now() != Encore.Move.NONE; i++) b.tick();
+            check(b.isNoGravity(), "a reborn phoenix does not fly");
+            b.setNoGravity(false); b.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5, 0, 0); b.begin(Encore.Move.SHOWSTOPPER); b.begin(Encore.Move.NONE);
+            double magic = lost(w, b, spell), steel = lost(w, b, blade);
+            check(magic > 0 && Math.abs(magic / steel - (1 - Encore.USED_TO)) < .06 && open > steel * 2.4, "magic took " + magic + ", blades " + steel + ", and " + open + " while snuffed");
+
+            var out = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, w.registryAccess()); b.addAdditionalSaveData(out);
+            var copy = Mythical.ENCORE.get().create(w, EntitySpawnReason.COMMAND);
+            copy.readAdditionalSaveData(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, w.registryAccess(), out.buildResult()));
+            check(copy.act() == 3 && copy.learned() == Encore.Harm.MAGIC, "a reload changed the act");
+
+            // Showstopper: safe in a spotlight, not outside.
+            foe.setHealth(1024); foe.damageCooldownTime = 0; LivingEntity safe = dummy(w, at.offset(9, 0, 0)); boolean moved = false;
+            b.begin(Encore.Move.SHOWSTOPPER); b.setEnergy(100);
+            for (int i = 0; i < 120 && b.now() == Encore.Move.SHOWSTOPPER; i++) {
+                b.tick();
+                if (!moved && b.lights().size() >= 3) { moved = true; Vec3 l = b.lights().getFirst(); safe.snapTo(l.x, l.y, l.z, 0, 0); Vec3 dark = null; for (int a = 0; a < 24 && dark == null; a++) { Vec3 c = b.position().add(new Vec3(0, 0, 15).yRot(a * .26f)); if (!b.lit(c)) dark = c; } foe.snapTo(dark.x, dark.y, dark.z, 0, 0); }
+            }
+            float burned = foe.getMaxHealth() - foe.getHealth(), spared = safe.getMaxHealth() - safe.getHealth();
+            check(moved && b.now() == Encore.Move.BOW && b.energy() < 5 && burned > 2 * MythicalBeast.ATTACK && spared == 0, "the Showstopper took " + burned + " outside the light and " + spared + " in it, then " + b.now());
+
+            for (int i = 0; i < 2 && b.act() < 4; i++) { b.begin(Encore.Move.NONE); b.damageCooldownTime = 0; b.hurtPart(w, Anatomy.Zone.HEAD, blade, 1_000_000); }
+            check(b.act() == 4 && b.isAlive(), "the last act began as " + b.act());
+            b.snuff(w); b.begin(Encore.Move.NONE); b.damageCooldownTime = 0; b.hurtPart(w, Anatomy.Zone.HEAD, blade, 1_000_000); check(b.isDeadOrDying(), "Encore would not die");
+            for (int i = 0; i < 140 && !b.isRemoved(); i++) b.tickDeath();
+            check(b.isRemoved() && Ledger.of(w).rest("encore", w.getGameTime()) > Mythical.REST - 100, "a defeated Encore does not rest");
+            int hearts = w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(at).inflate(40), i -> i.getItem().is(Mythical.LAST_WORD.get())).size(); check(hearts == 1, "it dropped " + hearts + " Last Words");
+
+            var p = eternia.dev.Mock.join(w, "understudy", at.getX() + .5, at.getY() + 1, at.getZ() + .5);
+            try {
+                var hand = net.minecraft.world.InteractionHand.MAIN_HAND; var heart = new net.minecraft.world.item.ItemStack(Mythical.LAST_WORD.get()); p.setItemInHand(hand, heart);
+                check(heart.getItem().use(w, p, hand).consumesAction() && heart.getCount() == 1 && !heart.getItem().use(w, p, hand).consumesAction(), "The Last Word's wait");
+                p.setHealth(1); var end = new net.neoforged.neoforge.event.entity.living.LivingDeathEvent(p, w.damageSources().generic()); net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(end);
+                check(end.isCanceled() && Math.abs(p.getHealth() - p.getMaxHealth() / 2) < .1, "The Last Word left " + p.getHealth() + " of " + p.getMaxHealth());
+                var plume = new net.minecraft.world.item.ItemStack(Mythical.STAGE_PLUME.get(), 2); p.setItemInHand(hand, plume);
+                check(plume.getItem().use(w, p, hand).consumesAction() && plume.getCount() == 1 && p.hasEffect(net.minecraft.world.effect.MobEffects.SLOW_FALLING), "Stage Plume");
+            } finally { eternia.dev.Mock.leave(p); }
+            return "Encore died " + 4 + " times, coals out in " + blows + " blows, learned magic, Showstopper " + (int) burned;
+        } finally { b.discard(); }
+    }
+    /** What a blow of 100 to the head takes, in true health. */
+    private static double lost(ServerLevel w, MythicalBeast b, net.minecraft.world.damagesource.DamageSource how) {
+        b.damageCooldownTime = 0; float before = b.getHealth(); b.hurtPart(w, Anatomy.Zone.HEAD, how, 100); return (before - b.getHealth()) / b.getMaxHealth() * b.trueHealth();
     }
 
     /** Empties the platform and forgets every beast. */

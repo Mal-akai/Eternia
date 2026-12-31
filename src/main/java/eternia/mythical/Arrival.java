@@ -28,16 +28,25 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * time, and a defeated one rests first ({@link Ledger}). PROVISIONAL BALANCE: chances, homes and distances.
  */
 final class Arrival {
-    /** @param storm it only comes in a thunderstorm; @param oneIn its chance each minute someone spends in its home */
-    record Kind(String beast, String name, Supplier<? extends EntityType<? extends MythicalBeast>> type, boolean storm, int oneIn, String sign, int arrival) {
+    /** The hours a beast keeps. Dawn is from the first light until the sun is clear of the ground. */
+    enum When {
+        ANY, STORM, DAWN;
+        boolean now(ServerLevel w) {
+            long hour = Math.floorMod(w.getOverworldClockTime(), 24000L);
+            return this == ANY || (this == STORM ? w.isThundering() : hour >= 22800 || hour < 1200);
+        }
+    }
+    /** @param oneIn its chance each minute someone spends in its home at the right time */
+    record Kind(String beast, String name, Supplier<? extends EntityType<? extends MythicalBeast>> type, When when, int oneIn, String sign, int arrival) {
         /** The biomes it comes to: data/eternia/tags/worldgen/biome/mythical/. */
         TagKey<Biome> home() { return TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("eternia", "mythical/" + beast)); }
     }
-    static final Kind AURELITH = new Kind("aurelith", "Aurelith", Mythical.AURELITH, false, 300, "The ground groans. **Something enormous** digs itself out to the **", Aurelith.Move.EMERGE.ordinal());
-    static final Kind OHMEN = new Kind("ohmen", "Ohmen", Mythical.OHMEN, true, 20, "That lightning had hooves. **Something enormous** landed to the **", Ohmen.Move.ARRIVE.ordinal());
-    static final Kind CINDERVOW = new Kind("cindervow", "Cindervow", Mythical.CINDERVOW, false, 300, "Amber runes awaken in the trees. **Something enormous** watches from the **", Cindervow.Move.ARRIVE.ordinal());
-    static final Kind NACREVEIL = new Kind("nacreveil", "Nacreveil", Mythical.NACREVEIL, false, 300, "The snow scatters into a thousand prisms. **Something enormous** refracts light to the **", Nacreveil.Move.ARRIVE.ordinal());
-    static final Kind[] ALL = {AURELITH, OHMEN, CINDERVOW, NACREVEIL};
+    static final Kind AURELITH = new Kind("aurelith", "Aurelith", Mythical.AURELITH, When.ANY, 300, "The ground groans. **Something enormous** digs itself out to the **", Aurelith.Move.EMERGE.ordinal());
+    static final Kind OHMEN = new Kind("ohmen", "Ohmen", Mythical.OHMEN, When.STORM, 20, "That lightning had hooves. **Something enormous** landed to the **", Ohmen.Move.ARRIVE.ordinal());
+    static final Kind CINDERVOW = new Kind("cindervow", "Cindervow", Mythical.CINDERVOW, When.ANY, 300, "Amber runes awaken in the trees. **Something enormous** watches from the **", Cindervow.Move.ARRIVE.ordinal());
+    static final Kind NACREVEIL = new Kind("nacreveil", "Nacreveil", Mythical.NACREVEIL, When.ANY, 300, "The snow scatters into a thousand prisms. **Something enormous** refracts light to the **", Nacreveil.Move.ARRIVE.ordinal());
+    static final Kind ENCORE = new Kind("encore", "Encore", Mythical.ENCORE, When.DAWN, 25, "The sun came up twice. **Something enormous** made its entrance to the **", Encore.Move.ARRIVE.ordinal());
+    static final Kind[] ALL = {AURELITH, OHMEN, CINDERVOW, NACREVEIL, ENCORE};
     /** A world this young is left alone; then ticks between tries, how far from the player it lands, who is told, and when an unseen one is given up. */
     static final long YOUNG = 5 * 24000L, TRY = 1200, LOST = 3 * 24000L; static final int NEAR = 56, FAR = 100, HEARD = 200;
     private Arrival() {}
@@ -52,7 +61,7 @@ final class Arrival {
         var players = w.players().stream().filter(p -> p.isAlive() && !p.isSpectator()).toList();
         if (players.isEmpty()) return false;
         RandomSource rng = w.getRandom(); ServerPlayer p = players.get(rng.nextInt(players.size()));
-        for (Kind k : ALL) if ((!k.storm || w.isThundering()) && rng.nextInt(k.oneIn) == 0 && w.getBiome(p.blockPosition()).is(k.home()) && free(w, k) && come(w, k, p, rng)) return true;
+        for (Kind k : ALL) if (k.when.now(w) && rng.nextInt(k.oneIn) == 0 && w.getBiome(p.blockPosition()).is(k.home()) && free(w, k) && come(w, k, p, rng)) return true;
         return false;
     }
 
