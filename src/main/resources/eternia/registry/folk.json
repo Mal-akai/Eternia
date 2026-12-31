@@ -77,6 +77,7 @@
   "rank": ["That's {you}, from the Guild!","Rank {rank}! In our street!","Look, it's one of the Guild's best!"],
   "noble": ["Make way! ...No? Don't make way? Good morning, {you}.","That's {you}. A **Noble of Veyr**. Earned it, too.","My lord! My lady! My... {you}!"],
   "house": ["{house}! Your people fixed my door.","Isn't that one of {house}?","How's work at {house}, {you}?"],
+  "ruler": ["{ruler}! In OUR street!","Stand up straight, it's {ruler}!","I voted for you! ...Probably.","{ruler}, about my roof..."],
   "housemate": ["{you}! Same badge, same bad soup.","There's one of ours!","For {house}, {you}!"],
   "weapon": ["Put that away, this is a city!","Careful where you swing that!"]
  },
