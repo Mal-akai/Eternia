@@ -29,8 +29,8 @@ public final class Eternia {
         if (Boolean.getBoolean("eternia.veyrLayoutCheck")) eternia.city.VeyrLayoutCheck.install();
         eternia.folk.People.register(bus);
         eternia.city.Citizens.register();
-        eternia.city.ordel.Ordel.register();
-        eternia.city.ordel.Ordelians.register();
+        eternia.city.town.Town.ALL.add(new eternia.city.ordel.Ordel());
+        eternia.city.town.Town.register();
         eternia.world.NatureControl.register(bus);
         eternia.world.Disasters.register(bus);
         eternia.world.SkillWeather.register(bus);

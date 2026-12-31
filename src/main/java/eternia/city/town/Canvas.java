@@ -1,4 +1,4 @@
-package eternia.city.ordel;
+package eternia.city.town;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -60,7 +60,7 @@ public final class Canvas {
 
     /** A building's own corner and directions: a runs along its front from left to right, b into the building, h up from the ground it stands on. */
     public static final class Frame {
-        final Canvas c; final int ox, oz, base; public final int face, w, d, x0, z0;
+        public final Canvas c; final int ox, oz; public final int base, face, w, d, x0, z0;
         /** @param face where the front looks: 0 north, 1 east, 2 south, 3 west. The building covers w along the front and d behind it, from the corner x0, z0. */
         public Frame(Canvas c, int x0, int z0, int face, int w, int d) {
             this.c = c; this.face = face; this.w = w; this.d = d; this.x0 = x0; this.z0 = z0;

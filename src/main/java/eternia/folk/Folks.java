@@ -15,6 +15,7 @@ public final class Folks {
     public static void dress(Citizen c, long seed, String slot, String role, String name, String family, int seat) {
         c.edition = edition(slot);
         if (Cast.at(slot) instanceof Cast s) { c.become(new Persona(slot, s.name(), s.temper(), s.role().equals("monarch") && !Crown.rules(s.id()) ? "elder" : s.role(), s.kin(), false), s.look(), s.size(), true); return; }
+        String city = Persona.city(slot);
         var r = RandomSource.create(seed ^ slot.hashCode() * 0x9E3779B97F4A7C15L);
         var home = RandomSource.create(seed ^ (family.isEmpty() ? slot : family).hashCode() * 0xC2B2AE3D27D4EB4FL);
         r.nextInt(); home.nextInt();
@@ -23,7 +24,7 @@ public final class Folks {
         String people = kind < 12 ? "elf" : kind < 24 ? "halfling" : "human";
         boolean child = role.equals("child"), elf = people.equals("elf"), guard = role.endsWith("guard") || role.equals("captain");
         if (guard && people.equals("halfling")) people = "human";
-        var families = slot.startsWith("ordel_") ? Lines.strings(Lines.ORDEL, "family") : Lines.strings(Lines.at("names"), "family");
+        var families = Lines.strings(city.equals("veyr") ? Lines.at("names") : Lines.CITIES.get(city), "family");
         String last = Lines.pick(families, home);
         var kin = new String[] {Persona.name(home, people), Persona.name(home, people), Persona.name(home, people)};
         for (int i = 0; i < 9 && (kin[1].equals(kin[0]) || kin[2].equals(kin[0]) || kin[2].equals(kin[1])); i++) { kin[1] = Persona.name(home, people); kin[2] = Persona.name(home, people); }
@@ -39,10 +40,10 @@ public final class Folks {
             case "courtmage", "archivist", "bookseller", "mapmaker" -> "scholar"; case "registrar", "banker", "jeweller" -> "clerk"; case "keeper", "trainer" -> "hunter"; case "smith", "armourer", "potter" -> "smith";
             case "innkeeper", "baker", "butcher", "greengrocer", "teaseller" -> "aproned"; case "healer", "apothecary" -> "healer"; case "farmer", "gardener" -> "farmer"; case "sailor", "fishmonger" -> "sailor";
             case "merchant", "tailor", "toymaker", "lampmaker" -> "merchant"; case "storyteller" -> "doublet"; case "florist" -> "gown"; default -> r.nextInt(5) < 2 ? "gown" : "tunic"; };
-        if (slot.startsWith("ordel_")) suit = river(role, suit, r);
+        if (city.equals("ordel")) suit = river(role, suit, r);
         // The city's guards wear its terracotta, the palace's its blue.
         int dye = role.equals("guard") ? 0 : role.equals("royalguard") ? 2 : role.equals("captain") ? 7 : role.equals("seneschal") ? 5 : Cast.member(slot) instanceof Cast.House h ? h.dye() : -1;
-        if (slot.startsWith("ordel_")) dye = role.equals("guard") ? 12 : RIVER[r.nextInt(RIVER.length)];
+        if (city.equals("ordel")) dye = role.equals("guard") ? 12 : RIVER[r.nextInt(RIVER.length)];
         var look = Look.roll(r, suit, dye, elf, child, !child && r.nextInt(6) == 0);
         if (suit.equals("ballgown") || suit.equals("gown")) look = new Look(look.skin(), new int[] {2, 3, 5}[r.nextInt(3)], look.colour(), look.eyes(), 0, look.suit(), look.dye(), look.ears(), 0);
         if (Cast.member(slot) instanceof Cast.House h) look = new Look(look.skin(), look.hair(), look.colour(), look.eyes(), look.beard(), look.suit(), look.dye(), look.ears(), Cast.badge(h.id()));
