@@ -42,6 +42,8 @@ public class SpellFx extends Entity {
     public static final int MOLTEN = 56;
     /** Client: the lie of the land under molten ground. */
     float[] ground;
+    /** Client: the camera has shaken for it. */
+    boolean felt;
     /** Where a shooting star is, seen from its landing place, this many ticks before it lands. */
     public static Vec3 starPath(float yaw, float left) {
         double a = Math.toRadians(yaw);

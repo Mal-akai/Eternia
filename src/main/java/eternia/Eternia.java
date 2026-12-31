@@ -6,7 +6,8 @@ import net.neoforged.neoforge.common.NeoForge;
 
 @Mod("eternia")
 public final class Eternia {
-    public Eternia(IEventBus bus) {
+    public Eternia(IEventBus bus, net.neoforged.fml.ModContainer mod) {
+        eternia.vfx.VisualSettings.register(bus, mod);
         new eternia.artisans.Artisans(bus);
         new com.eternia.glory.GloryMod(bus);
         new com.eternia.dungeons.EterniaDungeons(bus);

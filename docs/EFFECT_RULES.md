@@ -75,3 +75,14 @@ Enchantments follow the same rules: each has one element, and takes its colours 
 Breath follows the same rules. `eternia.vfx.BreathStyle` lists five tones for each element (ink line, deep, mid, bright, hot) and what its stream is made of; `tools/generate_breath_fx.py` paints the pictures from the same tones, so change both together. `eternia.vfx.BreathDraw` draws it and `eternia.dragonkind.BreathView` follows the dragons and runs the screen effects. Dragons' lightning is yellow (hot) and their fire orange.
 
 To film it, run the launch test with `-Deternia.smoke.breath=fire` (or `all`) in `JAVA_TOOL_OPTIONS`: see `eternia.dev.BreathShots`.
+
+## Brightness, colour and the show
+
+GOD, 31 Dec 2026: effects need more saturation and brightness, "huge flashy visuals", and settings to turn them down.
+
+- `eternia.vfx.Glow` draws every glowing effect and makes its colour stronger (`Glow.vivid`). The table above stays the source of each element's colour: a stronger colour keeps its hue. Pictures for it are white, with the light in the alpha channel.
+- `eternia.vfx.Flourish` adds the show: explosion, rays, shock rings, sparks, light on the ground. Only the plain effect in `SpellFxRenderer` tells how far a power reaches, so the show must never be the one thing that marks danger: with Effects on Low there is none.
+- `eternia.vfx.VisualSettings` holds the player's choices (Options, Eternia Visuals): effects Low to OVERDRIVE, brightness, colour, screen flashes, camera shake, view distance, and easing off by itself below about 30 frames a second. New screen flashes and shakes must go through `ImpactClient`, which obeys them.
+- Dragon breath, shooting stars, the sky and the weather keep their own look.
+
+Pictures: launch test client with `-Deternia.smoke.fx=all` in `JAVA_TOOL_OPTIONS` (`menu` for the settings page, `bench` for frame rates): see `eternia.dev.FxShots`.

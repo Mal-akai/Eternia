@@ -18,6 +18,16 @@ Author: Claude. Requested by GOD/Noxys.
 - Words that had no icon show the picture of their first skill.
 - They are shaded sculptures: `tools/skill_icons/icons.txt` says what each one is made of, `python3 tools/generate_skill_icons.py` draws them. Only Mythic and Transcendent abilities that are still remixes have no art yet.
 
+# Brighter, flashier magic — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys ("huge flashy visuals").
+
+- **Every spell and ability effect is much brighter and more colourful.** They were drawn with a dark, dirty rim since the move to Minecraft 26.3; now they are made of light.
+- **Hits are big moments:** explosions, rays, shock rings, sparks and light on the ground, each in the colour of its element. Real flames, tall ice, lightning with branches, black smoke for Darkness.
+- **Bolts fly almost twice as fast**, so the hit shows closer to when it does its damage. Damage and reach are the same as before.
+- **New page: Options, Eternia Visuals.** Effects from Low to OVERDRIVE, brightness, colour, screen flashes, camera shake and view distance. **On a slow PC, press Slow PC.** Effects also ease off by themselves while the game runs slowly.
+- Not changed: dragon breath, shooting stars, weather, blocks and items.
+
 # Your own city: the settlers' camp — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
