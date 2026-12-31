@@ -57,13 +57,18 @@ public final class VeyrLayoutCheck {
         if(!found.keySet().equals(expected))throw new IllegalStateException("Unexpected resident IDs: "+found.keySet());
         block(l,0,-106,3,"royal_throne");
         block(l,5,-89,1,"charter_lectern");
-        block(l,20,-104,1,"council_chair");
-        block(l,28,-102,1,"council_chair");
-        block(l,-25,-91,2,"copper_cookpot");
-        block(l,25,-105,8,"ceremonial_display_case");
-        block(l,-58,-105,1,"bastion_weapon_display");
-        block(l,-62,-107,1,"cartographers_table");
-        block(l,-72,-95,4,"house_bastion_banner");
+        block(l,27,-102,1,"council_chair");
+        // Every hall: the crests beside the doors and the Head's place free of furniture.
+        for(int x:new int[]{-112,-80,48,80})for(int z:new int[]{-112,-80}){
+            String house=CityPlan.court(x+16,z+16);
+            for(int i:new int[]{14,17}){block(l,x+i,z+17,2,"house_"+house+"_crest");block(l,x+i,z+15,2,"house_"+house+"_crest");}
+            for(int[] spot:new int[][]{{15,9},{13,12},{18,13}}){
+                var at=new BlockPos(x+spot[0],Capital.floor(l)+CityPlan.grade(x+16,z+16)+1,z+spot[1]);
+                if(!l.getBlockState(at).getCollisionShape(l,at).isEmpty()&&l.getBlockState(at).getCollisionShape(l,at).max(net.minecraft.core.Direction.Axis.Y)>.1)throw new IllegalStateException(house+": something stands where its people do, "+at);
+            }
+        }
+        int loose=l.getEntities(net.minecraft.world.entity.EntityTypes.ITEM,e->true).size();
+        if(loose>0)System.out.println("Veyr layout: "+loose+" loose items on the ground");
         try{
             var contents=found.toString();
             if(Files.exists(ROSTER)){

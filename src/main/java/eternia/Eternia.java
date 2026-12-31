@@ -59,7 +59,6 @@ public final class Eternia {
         if (Boolean.getBoolean("eternia.deathshots")) eternia.dev.DeathShots.install();
         if (Boolean.getBoolean("eternia.soulshots")) eternia.dev.SoulShots.install();
         if (Boolean.getBoolean("eternia.funshots")) eternia.dev.FunShots.install();
-        if (Boolean.getBoolean("eternia.veyrLayoutTour")) eternia.dev.VeyrLayoutTour.install();
         if (Boolean.getBoolean("eternia.peopleshots")) eternia.dev.PeopleShots.install();
         if (Boolean.getBoolean("eternia.ravenshots")) eternia.dev.RavenShots.install();
         eternia.dev.LegendaryProfiles.install();

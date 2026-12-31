@@ -26,7 +26,6 @@ neoForge {
             if (project.hasProperty('smoke')) { programArguments.addAll('--quickPlaySingleplayer', 'smoke'); systemProperty 'eternia.smoke', 'true' }
             // -Pworld=NAME opens a world without the test hooks.
             if (project.hasProperty('world')) programArguments.addAll('--quickPlaySingleplayer', project.property('world'))
-            if (project.hasProperty('veyrLayoutTour')) systemProperty 'eternia.veyrLayoutTour', 'true'
         }
         server {
             server(); programArgument '--nogui'
