@@ -36,6 +36,24 @@ public final class WorkshopTest {
         for(var item:Stations.ITEMS_BY_ID.values())
             world.setBlock(at.offset(n%6*2-5,n++/6*2,-7),item.get().getBlock().defaultBlockState(),2);
     }
+    private static void swingNewForms(ServerLevel world){
+        var y=world.getMaxY()-36;
+        var a=eternia.dev.Mock.join(world,"forger",8.5,y,6.5);
+        var b=eternia.dev.Mock.join(world,"forge_target",8.5,y,8.5);
+        try{
+            b.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
+            for(int form:new int[]{7,8}){
+                var weapon=Smithy.product(Plan.parse(form+"888800"),85,"Test","Nth Metal");
+                a.setItemSlot(EquipmentSlot.MAINHAND,weapon);
+                var at=a.position();
+                for(int i=0;i<30;i++){eternia.world.Exposure.set(a,0);a.doTick();a.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);}
+                a.setPos(at);a.setYRot(0);a.setOnGround(true);a.fallDistance=0;
+                b.setHealth(b.getMaxHealth());b.damageCooldownTime=0;b.setInvulnerableTime(0);
+                float had=b.getHealth();a.attack(b);float damage=had-b.getHealth();
+                check(damage>0&&damage<=b.getMaxHealth()*.45f+.01f,"actual "+TOOLS[form]+" duel hit: "+damage);
+            }
+        }finally{eternia.dev.Mock.leave(b);eternia.dev.Mock.leave(a);}
+    }
     public static String test(ServerLevel world){
         var recipes=world.getServer().getRecipeManager();
         for(String key:Stations.ITEMS_BY_ID.keySet())
@@ -160,6 +178,7 @@ public final class WorkshopTest {
         }
         for(var p:new net.minecraft.core.BlockPos[]{at,at.below(),at.east(2)})world.setBlock(p,Blocks.AIR.defaultBlockState(),2);
         check(String.join(" ",stars).equals("true true false false"),"stars land on open ground and grass, not on flowers or beside a house: "+String.join(" ",stars));
-        return "workshop OK: 11 recipes, 9 patterns, inventory conservation, salvage receipts, older gear, metal gifts and phasing";
+        swingNewForms(world);
+        return "workshop OK: 11 recipes, 9 patterns, actual dagger and warhammer duel hits, inventory conservation, salvage receipts, older gear, metal gifts and phasing";
     }
 }
