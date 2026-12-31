@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:leather",
+    "minecraft:oak_planks",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:great_bellows",
+    "count": 1
+  }
+}

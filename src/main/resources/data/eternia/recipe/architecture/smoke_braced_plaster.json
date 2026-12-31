@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:smoke_framed_plaster",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:smoke_braced_plaster",
+    "count": 1
+  }
+}

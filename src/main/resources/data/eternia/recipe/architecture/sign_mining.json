@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:iron_nugget",
+    "minecraft:charcoal"
+  ],
+  "result": {
+    "id": "eternia:sign_mining",
+    "count": 2
+  }
+}

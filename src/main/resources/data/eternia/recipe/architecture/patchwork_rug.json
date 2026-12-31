@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:red_wool",
+    "minecraft:yellow_wool",
+    "minecraft:gray_wool"
+  ],
+  "result": {
+    "id": "eternia:patchwork_rug",
+    "count": 3
+  }
+}

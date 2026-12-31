@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "t0": "eternia:block/architecture/fieldstone",
-    "t1": "eternia:block/architecture/fieldstone_mossy",
+    "t0": "eternia:block/architecture/gathered_stone",
+    "t1": "eternia:block/architecture/gathered_stone_mossy",
     "t2": "eternia:block/architecture/leaf_shutter_rust",
-    "particle": "eternia:block/architecture/fieldstone_mossy"
+    "particle": "eternia:block/architecture/gathered_stone_mossy"
   },
   "elements": [
     {

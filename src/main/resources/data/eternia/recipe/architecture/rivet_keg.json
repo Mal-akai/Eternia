@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:barrel",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:rivet_keg",
+    "count": 2
+  }
+}

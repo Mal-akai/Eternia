@@ -255,7 +255,7 @@ public final class Citizens implements Citizen.Town {
             case "patrol" -> { var all = List.copyOf(Streets.NODES.keySet()); long q = all.get(n * 31 % all.size()); yield new int[] {(int) (q >> 32), (int) q}; }
             case "guild" -> station(Lot.GUILD); case "infirmary" -> station(Lot.INFIRMARY); case "bank" -> station(Lot.BANK); case "forge" -> station(Lot.FORGE);
             case "library" -> station(Lot.LIBRARY); case "training" -> station(Lot.TRAINING); case "palace" -> station(Lot.PALACE);
-            case "wagons" -> eternia.city.town.Town.trip(l, "veyr", "wagoner") != null ? door(Lot.STABLE, 0) : null;
+            case "wagons" -> !eternia.city.town.Town.trips(l, "veyr", "wagoner").isEmpty() ? door(Lot.STABLE, 0) : null;
             default -> {
                 // A Great House by its id, or wherever the person with this id or trade works.
                 if (kind.startsWith("house_")) { for (var p : of(Lot.MANOR)) if (CityPlan.court(p[0], p[1]).equals(kind.substring(6))) yield CityPlan.station(p[0], p[1]); }

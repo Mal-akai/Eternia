@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:copper_ingot",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:bar_rack",
+    "count": 2
+  }
+}

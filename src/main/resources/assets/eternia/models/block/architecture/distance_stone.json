@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "t0": "eternia:block/architecture/fieldstone",
+    "t0": "eternia:block/architecture/gathered_stone",
     "t1": "eternia:block/architecture/ring_stone",
-    "particle": "eternia:block/architecture/fieldstone"
+    "particle": "eternia:block/architecture/gathered_stone"
   },
   "elements": [
     {

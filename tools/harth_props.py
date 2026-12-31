@@ -25,7 +25,7 @@ def add_props(add, B, noise, M, E, TEX, textures):
         for _ in range(moss):
             x,y=r.randrange(32),r.randrange(32);c=r.choice([(88,112,58),(108,132,72),(70,92,50)]);d.line((x,y,x+r.randrange(1,5),y),fill=c);d.point((x+1,(y+1)%32),fill=shade(c,-14))
         return keep(name,im)
-    field('fieldstone',71);field('fieldstone_mossy',72,60)
+    field('gathered_stone',71);field('gathered_stone_mossy',72,60)
     def upright(name,c,seed,grey,batten=False):
         """Boards that stand on end; the weather has taken the colour out of some."""
         r=random.Random(seed);im=noise(name,c,3);d=ImageDraw.Draw(im)
@@ -68,7 +68,8 @@ def add_props(add, B, noise, M, E, TEX, textures):
         return keep(name,im)
     panel('ash_panel',0);panel('ash_panel_brace',1);panel('ash_panel_arch',2)
     def leaf(d,x,y,s,c,dark):
-        d.polygon([(x,y-s),(x+s*.55,y-s*.2),(x+s*.4,y+s*.5),(x,y+s),(x-s*.4,y+s*.5),(x-s*.55,y-s*.2)],fill=c);d.line((x,y-s,x,y+s),fill=dark)
+        d.polygon([(x,y-s),(x+s*.7,y-s*.1),(x+s*.5,y+s*.5),(x,y+s*.8),(x-s*.5,y+s*.5),(x-s*.7,y-s*.1)],fill=c);d.line((x,y-s*.4,x,y+s),fill=dark)
+        if s<8:return
         for k in (-.3,.1,.5):d.line((x,y+s*k,x+s*.4,y+s*(k-.3)),fill=dark);d.line((x,y+s*k,x-s*.4,y+s*(k-.3)),fill=dark)
     im=noise('carved_ash',HONEY,5);d=ImageDraw.Draw(im)
     for y in (0,31):d.line((0,y,31,y),fill=(118,82,46))
@@ -155,9 +156,9 @@ def add_props(add, B, noise, M, E, TEX, textures):
     def cube(id,label,t,recipe,count=4,wood=False):add(id,label,[B(0,0,0,16,16,16,t)],recipe,count=count,wood=wood)
     def slope(id,label,t,of,wood=False):add(id,label,[B(0,0,0,16,8,16,t),B(0,8,0,16,16,8,t)],[E+of]*3,count=4,wood=wood,rotate=True)
     def ridge(id,label,t,of):add(id,label,[B(0,0,0,16,8,16,t),B(4,8,0,12,12,16,t),B(6,12,0,10,14,16,'carved_ash')],[E+of]*2,count=3,wood=True,rotate=True)
-    cube('fieldstone','Fieldstone','fieldstone',[M+'cobblestone',M+'cobblestone',M+'gravel'])
-    cube('mossy_fieldstone','Mossy Fieldstone','fieldstone_mossy',[E+'fieldstone',M+'moss_block'],1)
-    slope('fieldstone_steps','Fieldstone Steps','fieldstone','fieldstone')
+    cube('gathered_stone','Gathered Stone','gathered_stone',[M+'cobblestone',M+'cobblestone',M+'gravel'])
+    cube('mossy_gathered_stone','Mossy Gathered Stone','gathered_stone_mossy',[E+'gathered_stone',M+'moss_block'],1)
+    slope('gathered_stone_steps','Gathered Stone Steps','gathered_stone','gathered_stone')
     cube('weathered_boards','Weathered Boards','weathered_boards',[M+'birch_planks',M+'birch_planks',M+'gray_dye'],2,True)
     cube('honey_boards','Honey Boards','honey_boards',[M+'birch_planks',M+'birch_planks',M+'honeycomb'],2,True)
     cube('umber_boards','Umber Boards','umber_boards',[M+'birch_planks',M+'birch_planks',M+'brown_dye'],2,True)
@@ -170,7 +171,7 @@ def add_props(add, B, noise, M, E, TEX, textures):
     cube('moss_shingles','Mossy Wooden Shingles','moss_shingles',[M+'spruce_planks',M+'moss_block'],2,True);slope('moss_shingle_slope','Mossy Shingle Slope','moss_shingles','moss_shingles',True);ridge('moss_shingle_ridge','Mossy Shingle Ridge','moss_shingles','moss_shingles')
     cube('road_setts','Road Setts','road_setts',[M+'cobblestone',M+'dirt',M+'gravel'])
     cube('boardwalk','Boardwalk','boardwalk',[M+'oak_planks',M+'oak_planks',M+'gravel'],3,True)
-    cube('ring_stone','Stone of the Open Ring','ring_stone',[E+'fieldstone',M+'copper_ingot',M+'green_dye'],1)
+    cube('ring_stone','Stone of the Open Ring','ring_stone',[E+'gathered_stone',M+'copper_ingot',M+'green_dye'],1)
     for k,n in (('fern','Fern'),('rust','Rust')):add(k+'_leaf_shutters',n+' Carved Shutters',[B(0,0,13,4,16,16,'leaf_shutter_'+k),B(12,0,13,16,16,16,'leaf_shutter_'+k)],[M+'birch_trapdoor',M+{'fern':'green','rust':'orange'}[k]+'_dye'],count=2,wood=True,rotate=True)
     add('leaf_gable','Carved Leaf Gable',[B(7,0,12,9,16,15,'carved_ash'),B(4,6,13,12,12,15,'carved_ash'),B(2,8,14,14,10,15,'carved_ash'),B(6,2,13,10,5,15,'leaf_shutter_fern')],[E+'carved_ash',M+'stick'],count=2,wood=True,rotate=True)
     add('palisade','Low Palisade',[B(x,0,6,x+4,h,10,'bark') for x,h in ((0,14),(4,16),(8,13),(12,15))]+[B(0,8,5,16,10,6,'rope_wound')],[M+'birch_log',M+'birch_log',M+'string'],count=4,wood=True,rotate=True)
@@ -199,9 +200,9 @@ def add_props(add, B, noise, M, E, TEX, textures):
     add('parcel_stack','Parcels with String',[B(0,0,2,9,7,13,'sailcloth'),B(9,0,4,16,5,14,'crate_boards'),B(3,7,4,11,12,12,'leather'),B(4,0,1,5,8,14,'rope_wound'),B(6,7,3,7,13,13,'rope_wound')],[M+'paper',M+'paper',M+'string'],count=2,wood=True,rotate=True)
     # Things that show the way.
     add('finger_post','Finger Post',[B(7,0,7,9,16,9,'bark'),B(9,11,7,16,14,9,'honey_boards'),B(0,7,7,7,10,9,'honey_boards'),B(7,3,0,9,6,7,'honey_boards'),B(14,12,6,16,13,10,'leaf_shutter_rust'),B(0,8,6,2,9,10,'leaf_shutter_fern')],[M+'birch_slab',M+'birch_slab',M+'stick'],count=2,wood=True,rotate=True)
-    add('distance_stone','Distance Stone',[B(4,0,5,12,11,11,'fieldstone'),B(5,11,6,11,13,10,'fieldstone'),B(5,4,4,11,10,5,'ring_stone')],[E+'fieldstone',M+'stone_slab'],count=2,rotate=True)
-    add('warning_stone','Warning Stone',[B(3,0,4,13,7,12,'fieldstone_mossy'),B(5,7,5,11,14,11,'fieldstone'),B(5,9,4,11,12,5,'leaf_shutter_rust')],[E+'fieldstone',M+'orange_dye'],count=2,rotate=True)
-    add('open_ring','The Open Ring',[B(5,0,6,11,2,10,'fieldstone'),B(2,4,7,4,12,9,'ring_bronze'),B(12,4,7,14,12,9,'ring_bronze'),B(4,2,7,12,4,9,'ring_bronze'),B(4,12,7,6,14,9,'ring_bronze'),B(10,12,7,12,14,9,'ring_bronze'),B(7,6,7,9,11,9,'leaf_shutter_fern')],[M+'copper_ingot',M+'copper_ingot',M+'oak_leaves'],rotate=True)
+    add('distance_stone','Distance Stone',[B(4,0,5,12,11,11,'gathered_stone'),B(5,11,6,11,13,10,'gathered_stone'),B(5,4,4,11,10,5,'ring_stone')],[E+'gathered_stone',M+'stone_slab'],count=2,rotate=True)
+    add('warning_stone','Warning Stone',[B(3,0,4,13,7,12,'gathered_stone_mossy'),B(5,7,5,11,14,11,'gathered_stone'),B(5,9,4,11,12,5,'leaf_shutter_rust')],[E+'gathered_stone',M+'orange_dye'],count=2,rotate=True)
+    add('open_ring','The Open Ring',[B(5,0,6,11,2,10,'gathered_stone'),B(2,4,7,4,12,9,'ring_bronze'),B(12,4,7,14,12,9,'ring_bronze'),B(4,2,7,12,4,9,'ring_bronze'),B(4,12,7,6,14,9,'ring_bronze'),B(10,12,7,12,14,9,'ring_bronze'),B(7,6,7,9,11,9,'leaf_shutter_fern')],[M+'copper_ingot',M+'copper_ingot',M+'oak_leaves'],rotate=True)
     lamp=lambda y:[B(5,y+1,5,11,y+8,11,'embers')]+[B(x,y,z,x+1,y+9,z+1,'carved_ash') for x in (4,11) for z in (4,11)]+[B(4,y,4,12,y+1,12,'carved_ash'),B(3,y+8,3,13,y+10,13,'rust_shingles'),B(5,y+10,5,11,y+12,11,'rust_shingles')]
     add('way_lantern','Way Lantern',[B(7,0,7,9,2,9,'bark')]+lamp(2),[M+'lantern',M+'birch_planks',M+'stick'],light=15)
     add('hanging_way_lantern','Hanging Way Lantern',[B(7,13,7,9,16,9,'civic_iron')]+lamp(1),[M+'lantern',M+'birch_planks',M+'iron_nugget'],light=15)

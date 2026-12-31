@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cobblestone",
+    "minecraft:cobblestone",
+    "minecraft:gravel"
+  ],
+  "result": {
+    "id": "eternia:gathered_stone",
+    "count": 4
+  }
+}

@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "eternia:fieldstone",
+    "eternia:gathered_stone",
     "minecraft:copper_ingot",
     "minecraft:green_dye"
   ],

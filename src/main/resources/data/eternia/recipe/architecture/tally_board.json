@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_planks",
+    "minecraft:charcoal"
+  ],
+  "result": {
+    "id": "eternia:tally_board",
+    "count": 2
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_fence",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:iron_railing",
+    "count": 2
+  }
+}

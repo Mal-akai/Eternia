@@ -82,7 +82,7 @@ final class Talk {
             if (c.sells()) out.add(o("shop", "Show me your goods", "buy and sell"));
             switch (who.role()) {
                 case "cook" -> out.add(o("meal", "A hot meal, please", cost(p, who, MEAL) + ", heals over time"));
-                case "wagoner", "harbourmaster" -> { String to = Town.trip(p.level(), who.city(), who.role()); if (to != null) out.add(o("ride", "Take me to " + Town.called(to), Town.homeward(who.city(), to) ? "free, nobody is left behind" : rides(p, to) == 0 ? "the first ride is free" : cost(p, who, RIDE))); }
+                case "wagoner", "harbourmaster" -> { for (String to : Town.trips(p.level(), who.city(), who.role())) out.add(o("ride:" + to, "Take me to " + Town.called(to), Town.homeward(who.city(), to) ? "free, nobody is left behind" : rides(p, to) == 0 ? "the first ride is free" : cost(p, who, RIDE))); }
                 case "innkeeper" -> { out.add(o("meal", "A hot meal, please", cost(p, who, MEAL) + ", heals over time")); out.add(o("night", "A bed for a while", Bonds.done(p, "inn", "night") ? "tomorrow again" : cost(p, who, NIGHT) + ", full Mana and Stamina")); }
                 case "healer" -> out.add(o("heal", "Heal me", Bounties.rankOf(p) < AUDIENCE ? "free for you" : cost(p, who, HEAL)));
                 case "smith" -> out.add(o("mend", "Mend what I'm holding", mendable(p) ? cost(p, who, mendCost(p.getMainHandItem())) : "hold something worn"));
@@ -129,6 +129,7 @@ final class Talk {
         var who = Persona.of(v);
         var r = p.getRandom();
         if (id.startsWith("way:")) { way(p, v, id.substring(4)); return; }
+        if (id.startsWith("ride:")) { ride(p, v, who, id.substring(5)); return; }
         if (id.startsWith("civic:")) { CivicTalk.pick(p, v, who, id); return; }
         if (id.startsWith("crown:")) { CrownTalk.pick(p, v, who, id); return; }
         if (id.startsWith("ask")) { ask(p, v, who, id); return; }
@@ -154,7 +155,6 @@ final class Talk {
             case "bank" -> { shut(p, v); ((Citizen) v).goodbye(p); com.eternia.glory.shop.GloryShop.open(p); }
             case "meal", "night", "heal", "mend", "lesson" -> show(p, v, service(p, (Citizen) v, who, id));
             case "audience" -> show(p, v, audience(p, who));
-            case "ride" -> ride(p, v, who);
             case "story" -> {
                 var all = Lines.lists("stories", who.city());
                 var options = new ArrayList<TalkSync.Option>();
@@ -359,9 +359,9 @@ final class Talk {
     private static String ticket(String to) { return to.equals("ordel") ? "wagon" : "ride_" + to; }
     private static int rides(ServerPlayer p, String to) { return Bonds.with(p, ticket(to)).getIntOr("rides", 0); }
     /** The wagon and the barge between the cities. The first ride out is free, and so is every ride back: nobody is stranded without a coin. */
-    private static void ride(ServerPlayer p, AbstractVillager v, Persona who) {
-        String to = Town.trip(p.level(), who.city(), who.role()); boolean boat = !who.role().equals("wagoner");
-        if (to == null) { show(p, v, boat ? "Not today. {-The water is closed.}" : "Not today. {-The road is closed.}"); return; }
+    private static void ride(ServerPlayer p, AbstractVillager v, Persona who, String to) {
+        boolean boat = !who.role().equals("wagoner");
+        if (!Town.trips(p.level(), who.city(), who.role()).contains(to)) { show(p, v, boat ? "Not today. {-The water is closed.}" : "Not today. {-The road is closed.}"); return; }
         if (p.isPassenger() || p.getVehicle() != null) { show(p, v, "One thing at a time. **Get down from that** first."); return; }
         boolean home = Town.homeward(who.city(), to); int n = rides(p, to);
         if (n > 0 && !home && !pays(p, who, RIDE)) { show(p, v, "That's **" + cost(p, who, RIDE) + "**, and you haven't got it. " + (boat ? "{-The tide doesn't take promises.}" : "{-The horses don't take promises.}")); return; }
