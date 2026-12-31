@@ -50,7 +50,7 @@ final class Perils {
     /** How long raiders stay, a quake shakes and a storm rages, in seconds; how near a friend has to be. */
     static final int RAID = 300, SHAKE = 10, RAGE = 45, THERE = 128;
     /** Raiders, the most blocks they smash, and the part of all buildings that a quake and a storm bring down, by stage. */
-    private static final int[] RAIDERS = {0, 7, 12, 18}, SMASH = {0, 70, 140, 220};
+    private static final int[] RAIDERS = {0, 5, 12, 18}, SMASH = {0, 35, 140, 220}, SLOW = {1, 6, 3, 3};
     private static final double[] FALLS = {0, .08, .12, .15}, BLOWN = {0, .04, .06, .08};
     /** What is left of the harm with one answer, and with two or more. */
     static final double ONE = .15, TWO = .03;
@@ -174,7 +174,7 @@ final class Perils {
         }
         if (from == null) return false;
         for (int i = 0; i < count; i++) {
-            var type = i == 0 && s.stage == 3 ? EntityTypes.RAVAGER : i % 5 < 3 ? EntityTypes.PILLAGER : EntityTypes.VINDICATOR;
+            var type = i == 0 && s.stage == 3 ? EntityTypes.RAVAGER : s.stage == 1 || i % 5 < 3 ? EntityTypes.PILLAGER : EntityTypes.VINDICATOR;
             var foe = (Mob) type.create(l, EntitySpawnReason.EVENT); if (foe == null) continue;
             var at = Settlers.out(l, from.offset(r.nextInt(9) - 4, 0, r.nextInt(9) - 4));
             foe.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5, r.nextFloat() * 360, 0);
@@ -215,7 +215,7 @@ final class Perils {
             boolean kept = false; for (var w : wards) if (m.blockPosition().closerThan(w.at, Guards.WARD + 4)) kept = true;
             var x = near(l, s, m.blockPosition());
             if (x == null) { if (m.getTarget() == null || n.left % 5 == 0) { var goal = goal(s, m); if (goal != null) m.getNavigation().moveTo(goal.at.getX() + .5, goal.at.getY() + 1, goal.at.getZ() + .5, 1.1); } continue; }
-            if (kept || n.smashed >= SMASH[s.stage] || (m.getId() + n.left) % 3 != 0) continue;
+            if (kept || n.smashed >= SMASH[s.stage] || (m.getId() + n.left) % SLOW[s.stage] != 0) continue;
             if (smash(l, s, x, m.blockPosition().above(), 5, n)) {
                 m.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
                 var k = Stuff.values()[l.getRandom().nextInt(4)]; int took = (int) Math.min(3, s.has(k)); s.add(k, -took); n.stolen += took;

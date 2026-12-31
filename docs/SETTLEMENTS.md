@@ -6,7 +6,7 @@ Package `eternia.settle`. Numbers: `Rules` and `eternia/registry/settlements.jso
 
 ## Founding
 - Overworld, open and flat ground, 160 blocks from the cities and 220 from the next settlement. One settlement for each player; friends can be added with `/settlement friend`. The same command removes one, also while they are away.
-- It begins with 4 people, 220 wood, 120 stone, 60 food, 10 metal and a plan for a City Store and two tents. That camp stands after about 5 minutes.
+- It begins with 4 people, 400 wood, 120 stone, 60 food, 20 metal and a plan for a City Store and two tents. That camp stands after about 5 minutes.
 - The banner and the store can't be broken. Giving up is a button on the page. If a bomb or a spell takes them away anyway, they come back within a second (`Life.keep`).
 
 ## Stages
@@ -32,7 +32,7 @@ From **Village** on. Always announced **3 minutes** before, only while the found
 
 | Danger | What it does | Science | Magic |
 | --- | --- | --- | --- |
-| Raiders | 7, 12 or 18 from one side for up to 5 minutes. They smash up to 70, 140 or 220 blocks and steal. | **Arc Tower**: 7 damage every 2 seconds within 28 blocks, jumps to 3 more; uses metal | **Ward Stone**: 1.5 damage a second and slowness within 22 blocks, and no building within 26 is smashed; uses food |
+| Raiders | 5, 12 or 18 from one side for up to 5 minutes. They smash up to 35, 140 or 220 blocks and steal. A Village meets only Pillagers, who break things at half the speed; Vindicators come from a Town on. | **Arc Tower**: 7 damage every 2 seconds within 28 blocks, jumps to 3 more; uses metal | **Ward Stone**: 1.5 damage a second and slowness within 22 blocks, and no building within 26 is smashed; uses food |
 | Earthquake (from Town) | brings down 12 to 15% of the blocks | **Steadying Engine** | **Stone Circle** |
 | Storm | 4 to 8%, and lightning | the same two | the same two |
 | Drought, heatwave, frost, endless rain | the world's own weather (`Disasters.Climate`): farms bring 40 to 70% | **Glasshouse** | **Hearth Shrine** |
@@ -43,7 +43,7 @@ From **Village** on. Always announced **3 minutes** before, only while the found
 - Beaten raiders are worth 20 copper for each stage to every friend who is there. Coming through anything gives mood +8 for 20 minutes.
 - If every friend walks away or falls, the raiders leave after 40 seconds with a tenth of the store. Raiders whose land is asleep are never counted as beaten.
 - Raiders of a Village are always ordinary creatures; from a Town on they can be Awakened, Ascendant or Sovereign.
-- Measured from camp to Village: about 20 minutes with 200 logs, 280 cobblestone and 10 iron brought, well over an hour by waiting alone. A camp finds no metal, so the player brings or orders about 6 more.
+- Measured from camp to Village with the older start (220 wood, 10 metal): about 20 minutes with 200 logs, 280 cobblestone and 10 iron brought, well over an hour by waiting alone. A camp finds no metal, so it starts with enough for its first four buildings and a few repairs.
 - The City Store block is never broken, and settlers can't be hurt.
 - **The city's book** keeps up to 60 great days: the founding, each stage, every danger, ruin and return. Settlers quote it, and so do people in Veyr and the other cities.
 
