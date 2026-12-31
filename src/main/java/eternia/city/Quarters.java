@@ -60,15 +60,13 @@ final class Quarters {
 
     // ---- land outside -------------------------------------------------------------------------------------------
 
+    static boolean ground(ServerLevel l,BlockPos at){var s=l.getBlockState(at);return !s.is(BlockTags.LEAVES)&&!s.is(BlockTags.LOGS)&&s.isCollisionShapeFullBlock(l,at);}
     /** Lets the land outside climb or fall one block per step from the foot of the walls, so no gate opens onto a cliff. */
     static void outskirts(Pen p){
         int d=-CityPlan.depth(p.X,p.Z),room=d-1;
         var at=new BlockPos.MutableBlockPos();
         int surface=p.l.getHeight(Heightmap.Types.WORLD_SURFACE,p.wx,p.wz),ground=p.l.getHeight(Heightmap.Types.OCEAN_FLOOR,p.wx,p.wz)-1;
-        for(;ground>p.l.getMinY();ground--){
-            var s=p.l.getBlockState(at.set(p.wx,ground,p.wz));
-            if(!s.is(BlockTags.LEAVES)&&!s.is(BlockTags.LOGS)&&s.isCollisionShapeFullBlock(p.l,at))break;
-        }
+        while(ground>p.l.getMinY()&&!ground(p.l,at.set(p.wx,ground,p.wz)))ground--;
         boolean path=p.Z>=-4&&p.Z<=3||p.X>=-4&&p.X<=3&&p.Z>0;
         int top=Math.clamp(ground,p.y-room,p.y+room);
         if(top<ground||path){
@@ -161,14 +159,14 @@ final class Quarters {
             int h=height+1+d*2;
             if(d>0)p.fill(h-1,h,"azure_roof_tile");
             else p.put(h+1,((i+j)&1)==0?"veyr_limestone":"limestone_balustrade");
-            if(d==size/2){p.put(h+1,"gilded_marble");p.put(h+2,"bronze_lamp_post");p.put(h+3,"royal_banner",in);}
+            if(d==size/2){p.put(h+1,"gilded_marble");p.put(h+2,"bronze_pole");p.put(h+3,"royal_banner",in);}
         }
     }
     private static void cypress(Pen p,int height){
         p.put(0,Blocks.GRASS_BLOCK);p.put(1,Blocks.SPRUCE_LOG);
         for(int h=2;h<=height;h++)p.leaves(h,Blocks.SPRUCE_LEAVES);
     }
-    private static void lamp(Pen p,int h){p.put(h,"bronze_lamp_post");p.put(h+1,"bronze_lamp_post");p.put(h+2,"bronze_street_lamp");}
+    private static void lamp(Pen p,int h){p.put(h,"bronze_lamp_post");p.put(h+1,"bronze_pole");p.put(h+2,"bronze_street_lamp");}
 
     // ---- streets ------------------------------------------------------------------------------------------------
 
@@ -614,7 +612,7 @@ final class Quarters {
                 else if(u==38&&z==-96)p.put(1,"ivory_settee",N);
             }
             for(int k=0;k<=8;k++)if(r<=6.5-k*.78&&r>6.5-(k+1)*.78-.8)p.fill(SPIRE+1+k*2-(k==0?0:1),SPIRE+1+k*2,"azure_roof_tile");
-            if(u==37&&z==-98){p.put(SPIRE+18,"gilded_marble");p.put(SPIRE+19,"bronze_lamp_post");p.put(SPIRE+20,"royal_banner",S);}
+            if(u==37&&z==-98){p.put(SPIRE+18,"gilded_marble");p.put(SPIRE+19,"bronze_pole");p.put(SPIRE+20,"royal_banner",S);}
             return;
         }
         boolean central=u<=13&&z>=-108&&z<=-86,wing=u>=14&&u<=31&&z>=-106&&z<=-90;
@@ -660,7 +658,7 @@ final class Quarters {
             int side=14-u,deep=Math.min(z+109,-85-z),d=Math.min(side,deep),h=HALL+1+d/2;
             if(d>=11)p.put(h-1,"gilded_marble");
             else if(d%2==0)p.put(h,"azure_roof_slope",side<=deep?in:z<-97?S:N);else p.put(h,"azure_roof_tile");
-            if(u==0&&z==-97){p.fill(h,h+4,"royal_marble");p.put(h+5,"gilded_marble");p.put(h+6,"bronze_street_lamp");p.put(h+7,"bronze_lamp_post");p.put(h+8,"royal_banner",S);}
+            if(u==0&&z==-97){p.fill(h,h+4,"royal_marble");p.put(h+5,"gilded_marble");p.put(h+6,"bronze_street_lamp");p.put(h+7,"bronze_pole");p.put(h+8,"royal_banner",S);}
         }else if(u>=15&&u<=31&&z>=-107&&z<=-89){
             int deep=Math.min(z+107,-89-z),h=WING+1+deep/2;
             if(deep==9)p.put(h,"gilded_marble");
@@ -698,7 +696,7 @@ final class Quarters {
         if(z==-103&&u<=1){p.put(1,Blocks.SMOOTH_SANDSTONE_STAIRS,N);return;}
         if(u<=1)p.put(1,"royal_carpet",N);
         if(u==7&&Math.floorMod(z,4)==0){p.put(1,"limestone_column_base");p.fill(2,HALL-3,"limestone_column");p.put(HALL-2,"limestone_column_capital");}
-        if(u==0&&(z==-91||z==-96||z==-101)){p.fill(HALL-4,HALL-2,"bronze_lamp_post");p.put(HALL-5,"bronze_pendant");}
+        if(u==0&&(z==-91||z==-96||z==-101)){p.fill(HALL-4,HALL-2,"bronze_pole");p.put(HALL-5,"bronze_pendant");}
         if(u==12&&(z==-103||z==-93||z==-89)){p.put(1,"royal_marble");p.put(2,"marble_knight_base",in);p.put(3,"marble_knight",in);}
         if(u==12&&(z==-101||z==-91||z==-95))p.put(5,"royal_banner",in);
         if(u==10&&z==-87||u==4&&z==-87){p.put(1,"stone_planter");p.plant(2,"young_cypress");}

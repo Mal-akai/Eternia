@@ -586,5 +586,6 @@
   "block.eternia.washing_line": "Washing Line",
   "block.eternia.marble_knight_base": "Marble Knight (Lower Half)",
   "block.eternia.marble_knight": "Marble Knight (Upper Half)",
-  "block.eternia.harbor_barrels": "Stacked Cargo"
+  "block.eternia.harbor_barrels": "Stacked Cargo",
+  "block.eternia.bronze_pole": "Bronze Pole"
 }

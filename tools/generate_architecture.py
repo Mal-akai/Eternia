@@ -105,9 +105,9 @@ textures={'embers':embers(),'limestone':limestone(),'ashlar':ashlar(),'ivory_pla
 def marble():
  im=noise('marble',(232,229,222),4);d=ImageDraw.Draw(im)
  for pts in [[(0,7),(6,10),(11,9),(17,15),(25,14),(31,19)],[(4,31),(9,25),(16,26),(22,21)],[(20,0),(23,4),(31,6)]]:
-  d.line(pts,fill=(203,198,190));d.line([(x,y+1) for x,y in pts],fill=(243,241,236))
- d.line([(12,9),(16,14)],fill=(206,172,98))
- for y in (0,31):d.line((0,y,31,y),fill=(210,206,197))
+  d.line(pts,fill=(219,215,207));d.line([(x,y+1) for x,y in pts],fill=(239,237,231))
+ d.line([(13,10),(15,13)],fill=(219,194,140))
+ for y in (0,31):d.line((0,y,31,y),fill=(223,219,211))
  return im
 def gold():
  im=noise('gold',(203,158,66),6);d=ImageDraw.Draw(im)
@@ -213,6 +213,7 @@ add('royal_throne','High Throne',[B(1,0,2,15,7,15,'marble'),B(2,7,2,14,9,12,'car
 add('trimmed_hedge','Trimmed Hedge',full('hedge'),[M+'oak_leaves',M+'bone_meal'],count=2,wood=True)
 add('bronze_railing','Bronze Railing',[B(x,0,7,x+1,14,9,'bronze') for x in (1,5,10,14)]+[B(0,3,7,16,4,9,'bronze'),B(0,12,7,16,13,9,'bronze')],[M+'copper_ingot',M+'iron_bars'],count=4,rotate=True)
 add('bronze_lamp_post','Bronze Lamp Post',[B(5,0,5,11,3,11,'bronze'),B(7,3,7,9,16,9,'bronze')],[M+'copper_ingot',M+'stick'],count=2)
+add('bronze_pole','Bronze Pole',[B(7,0,7,9,16,9,'bronze')],[M+'copper_ingot',M+'stick',M+'stick'],count=4)
 add('bronze_street_lamp','Bronze Street Lamp',[B(7,0,7,9,3,9,'bronze'),B(5,3,5,11,4,11,'bronze'),B(6,4,6,10,10,10,'embers'),B(5,4,5,6,10,6,'bronze'),B(10,4,5,11,10,6,'bronze'),B(5,4,10,6,10,11,'bronze'),B(10,4,10,11,10,11,'bronze'),B(4,10,4,12,11,12,'bronze'),B(6,11,6,10,13,10,'bronze')],[M+'copper_ingot',M+'lantern',M+'stick'],light=15)
 for id,name,t,food in [('apple_crate','Crate of Apples','apples','apple'),('garden_crate','Crate of Vegetables','greens','carrot'),('bread_crate','Crate of Loaves','loaves','bread'),('fish_crate','Crate of Fish','catch','cod')]:
  add(id,name,[B(0,0,0,16,2,16,'cedar'),B(0,2,0,16,10,2,'cedar'),B(0,2,14,16,10,16,'cedar'),B(0,2,2,2,10,14,'cedar'),B(14,2,2,16,10,14,'cedar'),B(2,2,2,14,9,14,t),B(4,9,4,12,11,12,t)],[M+'spruce_planks',M+food],wood=True)
