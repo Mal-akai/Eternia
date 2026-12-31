@@ -75,9 +75,9 @@ public final class Folks {
     /** Harth owns two coats each: one for the rain and one for the hearing. */
     private static String road(String role, String usual, RandomSource r) {
         return switch (role) {
-            case "guard" -> "waykeeper"; case "wagoner", "courier", "merchant" -> "roadcoat"; case "porter" -> r.nextInt(3) == 0 ? "roadcoat" : "tunic"; case "official" -> "sash"; case "forester" -> r.nextInt(2) == 0 ? "hunter" : "farmer"; case "beekeeper" -> "farmer";
+            case "guard" -> "waykeeper"; case "wagoner", "courier", "merchant" -> "roadcoat"; case "porter" -> r.nextInt(3) == 0 ? "roadcoat" : "tunic"; case "official" -> "sash"; case "forester" -> "hunter"; case "beekeeper" -> "farmer"; case "farmer" -> r.nextInt(5) < 2 ? "farmer" : r.nextInt(2) == 0 ? "aproned" : "tunic";
             case "saddler", "joiner", "sawyer", "charburner", "wheelwright", "mason" -> "smith"; case "preserver", "cook", "lampmaker" -> "aproned"; case "teacher" -> "scholar"; case "weigher" -> "clerk";
-            case "resident", "gardener", "tailor" -> r.nextInt(5) < 2 ? "roadcoat" : usual; default -> usual;
+            case "gardener" -> r.nextInt(3) == 0 ? "farmer" : "tunic"; case "resident", "tailor" -> r.nextInt(5) < 2 ? "roadcoat" : usual; default -> usual;
         };
     }
     /** Members of a house dress for its work, not in a uniform. */
