@@ -29,6 +29,8 @@ public final class MimicTest {
     private MimicTest() {}
 
     private static void check(boolean ok, String what) { if (!ok) throw new IllegalStateException(what); }
+    /** For other launch tests: a chest here that is really a mimic. */
+    public static boolean hide(ServerLevel w, BlockPos at) { Disguise.plant(w, at, Kind.LOCKJAW, Direction.EAST, with()); return Disguise.at(w, at) != null; }
     private static Disguise.Contents with(ItemStack... s) { return new Disguise.Contents(List.of(s), PotDecorations.EMPTY, new CompoundTag()); }
     private static int count(List<ItemStack> l, net.minecraft.world.item.Item i) { return l.stream().filter(s -> s.is(i)).mapToInt(ItemStack::getCount).sum(); }
     private static List<ItemStack> dropped(ServerLevel w, AABB box) { return w.getEntitiesOfClass(ItemEntity.class, box).stream().map(ItemEntity::getItem).toList(); }

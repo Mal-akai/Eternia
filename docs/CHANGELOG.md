@@ -15,6 +15,14 @@ Author: Claude. GOD/Noxys planned gambling when asking for the shop: "players lo
 - Admins set each game, the largest bets, or close the Den: `/glory gamble`. See `docs/GLORY_SHOP.md`.
 - New test: `gambleTest`, part of `check`.
 
+# Plain words for thirty top abilities — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys (important info in bold, easy to skim).
+
+- **Thirty Mythic and Transcendent abilities say what they do in plain words**, the important part in bold, the numbers taken from the code. Before: "Duration: 10s before power scaling".
+- When somebody opens one of these rings, everyone in it now reads **the rule they are standing in**, not only its name.
+- Only texts changed: ids, numbers and rules are the same.
+
 # Five sovereign city lore bibles — 31 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
@@ -23,6 +31,23 @@ Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
 - `docs/lore/REGIONAL_CITIES.md` links them to Veyr's existing 72 AF chronology, eight trade links, populations, visitor identities and future build order; no new road or allegiances were assumed.
 - These are reviewable authored consequences of the original regional simulation, not a second numeric simulation or an authorization to build cities or implement politics.
 - Validation: local cross-document links, six-city population total, document structure, chronology/route continuity and `git diff --check`. No gameplay files changed.
+
+# The last 24 mixed abilities have skills of their own — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **All 100 Mythic and Transcendent abilities now have five skills of their own, with icons.** The last 24: Rhythm Thief, Total Interference, Voiceless Dominion, Deafening Silence, Truth Bearer, Veil of Lies Broken, Scales of Judgment, Equilibrium, One Mind, Single Point, Silent Advance, Wind of Relief, Inviolable Threshold, Hallowed Ground, Unbroken Legion, Eternal Bastion, Wandering Haven, Mountain Sanctuary, Impact Sanctuary, Weightless World, Wellspring, Return to Grace, Breath of Peace and Bountiful Harvest.
+- They reach into ores, mimics, traps, forging, crops, food, exhaustion and skills themselves. Table: docs/LAST_LAWS.md.
+- **Playing together:** a player you aren't fighting counts as a friend for the rings of these 36, on a team or not. A duel or a blow in the last 30 seconds makes you rivals; group healing of all top abilities then skips them.
+- Whoever had one of them keeps the ability, gets the new skills on their keys and is told once. Numbers provisional; not hand-played, not tried with two real players.
+
+# Twelve more top abilities with skills of their own — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- Twelve Mythic and Transcendent abilities that were mixes of older skills have five skills of their own, with 72 icons: Fun Size, Event Horizon, Rise and Shine, Supernova, Rust in Peace, Sea of Acid, Fault Line, Tag You're It, Inevitable Hunt, Meteor Step, Unstoppable Force and Living Forge. 24 mixes are left.
+- They reach into other systems: gear repair and gear souls, smelting, mining, monster parts, spawning, the sun. Table: docs/LAST_LAWS.md.
+- Whoever had one of them keeps the ability, gets the new skills on their keys and is told once. Numbers provisional; not hand-played.
 
 # The rooms and streets of Veyr — 31 Dec 2026
 

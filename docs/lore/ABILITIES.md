@@ -141,6 +141,8 @@ A Unique changes a fight and a Legendary changes a place. A **Mythic breaks one 
 | **The Floor Is Water** | Transcendent | BREATHE | Everyone here is under water. | Nothing to drown in water breathers and most undead; foes don't burn or fall there either. |
 | **Red Light, Green Light** | Transcendent | STILL | Nobody moves without permission. | It counts for you too, and standing still is safe. |
 
+More of them, with the same rule for the tiers: docs/NATIVE_LAWS_BATCH_2.md, docs/THIRD_LAWS.md, docs/FOURTH_NATIVE_LAWS.md, docs/CATACLYSMS.md and docs/LAST_LAWS.md.
+
 They use Mana, not charges and strain: the Mythic engine is switched off together with Time, Space and Reality until those are redesigned.
 
 ## Character creation
