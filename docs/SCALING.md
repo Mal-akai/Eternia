@@ -14,7 +14,7 @@ Every bonus is a part of the written number, and **they are added up, never mult
 | **Power circuit**, on Mana skills and magic | +8% a rank, +48% at most |
 | **The soul**, once Systemus' seal is gone | +1% for every 50 maximum Tao, **+200% at 10,000**, on strikes, skills, healing and shields. Half for Tao skills, which already grow with Tao |
 
-- **Players take 65% less from skills** than monsters do. Plain weapon blows are not lowered.
+- **Players take 65% less from skills** than monsters do. Plain weapon blows are not lowered, except that Eternia metal-weapon hits have a final 45%-of-maximum-health cap against players. This leaves their full power against monsters.
 - Not part of the sum, because they depend on the fight: what a build is strong or weak against, and elements.
 - A weapon adds its damage to a weapon skill without strength and soul, so they do not count twice.
 - Shatterpoint, Sever and Melting Point go through armour, as their texts always said. Data skills' shields hold for 30 seconds or until broken.

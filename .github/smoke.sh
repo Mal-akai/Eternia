@@ -34,6 +34,7 @@ grep -q "Eternia smoke: dragon builds OK" smoke-server.log || fail "dragon build
 grep -q "Eternia smoke: wild dragons and lairs OK" smoke-server.log || fail "wild dragons and lairs: $(grep -o "wild dragons and lairs FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: mythical beasts OK" smoke-server.log || fail "mythical beasts: $(grep -o "mythical beasts FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: dust jackals OK" smoke-server.log || fail "dust jackals: $(grep -o "dust jackals FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: people OK" smoke-server.log || fail "people of Veyr: $(grep -o "people FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "mimics FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls: $(grep -o "living souls FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: undead forms OK" smoke-server.log || fail "undead forms: $(grep -o "undead forms FAILED.*" smoke-server.log | head -1)" smoke-server.log
@@ -97,6 +98,7 @@ grep -q "Eternia smoke: drew eternia:textures/entity/rig_test" smoke-client.log 
 grep -q "Eternia smoke: undead players OK" smoke-client.log || fail "undead players: $(grep -o "undead players FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: appearance OK" smoke-client.log || fail "the Appearance menu did not save a choice" smoke-client.log
 grep -q "Eternia smoke: ascension tab OK" smoke-client.log || fail "the Soul page's Ascension tab ignores clicks" smoke-client.log
+grep -q "Eternia smoke: skill glyphs OK" smoke-client.log || fail "new skill glyph IDs or atlas missing" smoke-client.log
 grep -q "Eternia smoke: skill tabs OK" smoke-client.log || fail "the Ability, Tao and Physical tabs ignore clicks" smoke-client.log
 grep -q "Eternia smoke: soul tree cards OK" smoke-client.log || fail "soul tree: $(grep -o "soul tree cards FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep "Eternia smoke: bestiary" smoke-client.log | grep -q ", 0 missing" || fail "bestiary: $(grep -o "Eternia smoke: bestiary.*" smoke-client.log | head -1)" smoke-client.log

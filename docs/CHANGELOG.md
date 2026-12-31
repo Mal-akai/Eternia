@@ -4,6 +4,28 @@ Author: Claude. Requested by GOD/Noxys.
 
 - All 1,010 ability, skill and spell icons stand on the dark eight-sided plate of the evolved Lordship skills, with a rim in the icon's own colour. Skills without art get an empty plate in the colour of their fuel. Bare 16px glyphs are kept in tools/icon_glyphs; `python3 tools/icon_plates.py` makes the 20px game textures. The icon generators now write glyphs there. Skill list rows are 21px high.
 
+# The people of Veyr — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys: "flesh out the npcs way way more".
+
+- **172 people live in Veyr**, with human bodies, names, tempers, families, homes and jobs. They work, shop, sit in the inn, watch the theatre and go to bed. They talk to each other and notice who walks by.
+- **A talk page** with a portrait and a friendship bar: chats, news, presents, favours that pay coins, and stories. Friends give discounts and satchels.
+- **Useful services:** meals and beds, healing, mending, free daily lessons, guards who light the way, and the Crown's thanks for every Guild rank from D.
+- **Twelve kinds of shops and the market stalls are staffed**, each with their own goods.
+- **Every villager in the world** has a name and can be talked to: sneak and right-click.
+- Rules, numbers and how to add people: `docs/PEOPLE.md`.
+
+# Veyr rebuilt: walls, quarters, palace — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys: "the city needs walls and a better layout".
+
+- **The city has real walls:** 10 blocks high with a walkway you can patrol, 34 towers with ladders, and three gates.
+- **Every part has its own place:** shops and stalls in the **centre** round the tower, homes in the **west**, the harbour in the **east**, farms, windmill and stables in the **south**.
+- **New royal quarter in the north:** a palace with a throne hall, banquet hall, council room and royal chambers behind a garden with a fountain. **Eight noble manors** stand beside it.
+- **25 new building blocks,** craftable: royal marble, azure roofs, standards, market crates, coloured awnings, street lamps, hedges, knight statues, a throne and more.
+- **Old worlds keep their old city.** An operator can replace it with **/capital rebuild**. **Back up first.**
+- Fixed: hollow ground under the streets where trees had stood.
+
 # Four more Guild raven tales — 30 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.
@@ -2276,7 +2298,6 @@ Both ran locally. Repeating generation produced identical files. Check small inv
 - Herd, predator and shooting-star admin events; first local grazer migration.
 - Native biome paint is separate from surface landscaping. No donor-world imports or structural regeneration.
 
-
 # Veyr civic quarter and guild mews — 30 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.
@@ -2307,7 +2328,6 @@ Author: Aristotle. Requested by GOD/Noxys; first ten non-native Mythic/Transcend
 - Five personal exceptions (Unseen Rampart, Falling Star, Sky Reaver, Fleet of Foot, Heart of the Swarm) and five shared laws (Worldbreaker, Singularity, Sovereign Sky, Final Separation, Beyond Motion). Fifty native skills; all original path IDs retained. Uses existing saved-character migration.
 - Files: NextLaws.java, Laws.java, LawTest.java, gift_paths.json, tools/validate_native_laws.py, docs/NATIVE_LAWS_BATCH_2.md.
 - Static validation passes: 300 paths, 18 native top-tier paths, 82 remixes. Runtime tests added; full build and multiplayer balance pending. Provisional effect values, overlaps and visuals. Existing section, no version bump.
-
 
 # Fixes to Veyr and the ten new laws — 30 Dec 2026
 

@@ -1,25 +1,44 @@
-# The city above Avalon — terraced district
-Provisional city name: **Veyr**. The Tower to Heaven and Beacon survived Ragnar's destruction of Avalon. Magika-saturated magma beneath the ruins supplies geothermal warmth and humidity. This is the first playable fixed-coordinate settlement, not the planned full 500×500 city yet.
+# The city above Avalon — Veyr
+Provisional city name: **Veyr**. The Tower to Heaven and Beacon survived Ragnar's destruction of Avalon. Magika-saturated magma beneath the ruins supplies geothermal warmth and humidity.
+
+## Layout (since 0.24)
+North is -Z. The tower stands at 0,0; everyone arrives beside it, looking north at the palace. `CityPlan` decides what stands on each 16x16 plot, `Quarters` draws everything larger or stranger than one house, `Capital` draws the houses and runs the city.
+
+| Quarter | Where (x, z) | What is there |
+| --- | --- | --- |
+| **City walls** | outer face at -128 and 127 | 10 blocks high with a walkway, 34 towers with ladders, gates west (-128, 0), south (0, 128) and east (128, 0) |
+| **Royal quarter** | -48…47, -112…-49 | Palace with throne hall, banquet hall, council room, royal chambers, gallery; formal garden and fountain in front |
+| **Noble quarter** | both sides of the palace, z below -48 | Eight manors, each in its own hedged 32x32 garden |
+| **Centre** | -48…47, -48…47 | Guild, bank, forge, library, inn, bakery, infirmary, two merchants, twelve different shops, 32 open stalls on eight market plots |
+| **Homes** | x below -48, z above -48 | 35 homes in streets that face each other, two village greens with wells |
+| **Harbour** | x from 80 | One basin on each side of a causeway, piers, two ships; warehouses and the aquarium on the way there |
+| **South** | z from 48 | Farms, gardens, windmill, theatre, training yard, hot spring, stables at the gate |
+
+Two terraces climb north (+3, +6), one climbs west (+3), the harbour lies at -3. Stairs replace the jumps wherever a street changes height. Outside the walls the land is shaped for 16 blocks, one block per step, so every gate can be walked through.
+
+Who lives on the throne is **not decided**: that is lore for the owner.
 
 ## Generation and persistence
-- New ordinary Overworld saves (zero elapsed game ticks at server start) receive a one-time, 192×192 district spanning -96…95 on both horizontal axes, with the tower at 0,0. Existing played worlds are marked disabled, not modified. CI smoke worlds deliberately opt out of automatic placement.
-- Uses center terrain height with a minimum 65, cuts columns and fills foundations, grading west to +6 and east to -6 through the streets, builds one chunk's columns at a time with a column/time budget. This can still be slow on mountains or when a new chunk must be synchronously generated. Saved data records progress and resumes on ordinary restart; not a transactional crash rollback system.
-- World spawn is changed only on completion. Tutorial graduates wait in the White Room until completion and arrive in the plaza. First-time non-tutorial players are also directed to the new capital, once: the mark is kept through death, so afterwards everyone wakes up in their own bed.
-- /capital reports progress/locations; OP /capital visit goes to the plaza once ready. No destructive generate command for existing worlds.
-- City Plan uses separate layout logic; it is not yet a general WorldEdit/NBT import tool.
+- New ordinary Overworld saves (zero elapsed game ticks at server start) get the city once. Existing worlds without a capital are marked disabled, not modified. CI smoke worlds opt out.
+- Uses center terrain height with a minimum of 65, cuts columns and fills the ground solid, a chunk's columns at a time within 8 ms per tick: about 45 seconds. Progress is saved and resumes after a restart.
+- World spawn is changed only on completion. Tutorial graduates wait in the White Room until then. First-time players are sent to the city once; the mark is kept through death.
+- /capital reports progress and locations; OP /capital visit goes to the plaza.
+- **Worlds with the first Veyr (0.12 to 0.23, 192 blocks wide) keep it**, with its own bounds and heights (`CityPlan.First`). OP `/capital rebuild` explains, `/capital rebuild confirm` replaces it. It overwrites everything within 144 blocks of the tower, also outside the old walls. Players inside cannot be hurt while it runs and are put on the plaza afterwards. The old residents are removed. `Capital.modern(level)` tells the two apart.
+- A resident of the walled city carries the tag eternia_capital_v2 (added when it joins the world). One without it is from the first Veyr and is not loaded.
 
 ## Content
-73 residential lots (including eight hillside villas), ten service lots, 14 farms, 15 parks, 18 formal gardens, six waterfront plots, an aquarium gallery, an amphitheatre, four plaza tiles, a hot spring and a training yard. The initial population is 73 citizens, ten service staff, fourteen farmers and a storyteller, plus five aquarium fish. Residential villagers can wander within a home range; staff remain at their stations.
-The guild provides the existing bounty board. The bank opens the existing Eternia Currency UI. The market sells and buys ordinary goods in silver; Gribble sells the same irreversible mystery potions for ten silver. These two resident merchants restock once per Minecraft day. The public forge provides the existing modular workstations. The library gives Codex directions. Training targets are vanilla target blocks, not a new mastery exploit. Crops can be harvested/replanted.
-The guild mews (-24,-24) has a covered roost, two resting dogs and a keeper; the resident raven is visual only and is restored when its chunk is loaded, independent of player-owned quest ravens. The dogs are protected residents, not additional retrieval mechanics. The inn (-24,24) has an upper floor with beds; the bakery (24,-24) has ovens and provisions decor; the infirmary (24,24) offers a quiet place to rest, not a new healing mechanic. Homes have sleeping berths. The new buildings occupy former residential lots; existing ready capitals are intentionally not retrofitted. Use a new world to see the full layout.
+The guild provides the bounty board. The bank opens the Eternia Currency UI. The market sells and buys ordinary goods in silver; Gribble sells mystery potions for ten silver. Both restock once per Minecraft day. The public forge has the modular workstations. Crops can be harvested and replanted. No building holds free storage or loot.
+The guild mews (-24,-24) has a covered roost, two resting dogs and a keeper; the resident raven is visual only. The dogs are protected residents.
 
-No guaranteed invulnerability: the district blocks ordinary PvP/attacker damage, new hostile mob joins, most building placement/breaking and explosion block damage, and tectonic terrain edits in the protected zone. Fall, lava, status damage, Gribble's RP-death effect and direct custom mutations can still be dangerous. No prohibition on deeper exploration. All protection is server-side; operators in creative can edit.
+No guaranteed invulnerability: the city blocks ordinary PvP/attacker damage, new hostile mob joins, most building placement/breaking and explosion block damage, and tectonic terrain edits. Fall, lava, status damage, Gribble's RP-death effect and direct custom mutations can still be dangerous. Operators in creative can edit.
 
 ## Geothermal climate
 Local heat decays over 260 blocks. Within 140 blocks, temperature is floored at 0.8 (Eternia/vanilla temperature units), including winter. The living-world moisture target rises; capital crops skip the normal seasonal growth restriction. Coordinates are synced to the vanilla temperature hook via a capital-enabled flag on the existing season packet. The local warm climate is a mechanic, not merely a visual shader.
-The west terraces and eastern geothermal harbor are linked by graded streets. The harbor is an artificial enclosed basin, not an ocean on every seed. The tank gallery just south of it contains a glass enclosure with coral, kelp and tropical fish. Beneath the core library, a two-block-wide staircase descends into the old Avalon archive and connects to a geothermal grotto with a fenced boardwalk, contained water, a sealed lava vent, crystal masonry and hanging cave vines. These are public decorative areas, not new dungeons or loot sources. Their vertical footprint is included in city protection.
+The harbour is an artificial enclosed basin, not an ocean on every seed. The tank gallery contains a glass enclosure with coral, kelp and tropical fish. Beneath the core library, a two-block-wide staircase descends into the old Avalon archive and connects to a geothermal grotto with a fenced boardwalk, contained water, a sealed lava vent, crystal masonry and hanging cave vines. These are public decorative areas, not new dungeons or loot sources. Their vertical footprint is included in city protection.
 Deep natural magma caverns, buried Avalon dungeons, a natural tropical biome and forest transition, terrain-adaptive outskirts, dynamic jobs, additional guild progression, custom NPC models, player housing and the full 500×500 target are subsequent work. Existing played worlds are never retroactively overwritten; use a new test save for the expanded layout.
 
 ## Verification
 - java src/main/java/eternia/city/CityPlan.java: all 36,864 columns cover the plan once, service placement, arrival, radial heat decay, terrace grades, shoreline area, pier and archive access.
 - Minecraft smoke startup: checks save-data roundtrip and real block placement for a tower column, guild board and forge, aquarium water, pier deck, archive staircase and grotto boardwalk, plus the ordinary currency merchant stock in scratch chunks. The full city generation, client visuals, restarts and many-seed terrain adaptability require a dedicated world playtest.
+
+**The people:** who lives where follows from this plan, see [PEOPLE.md](PEOPLE.md) and `city/Citizens.java`.

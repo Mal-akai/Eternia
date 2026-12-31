@@ -75,6 +75,7 @@ public final class Stations {
             String wrong=running?trouble(p.level(),pos,block==BY_ID.get("power_hammer").get()):"";
             say(p,!running?"**Stopped.**":wrong.isEmpty()?"{+Running.}":"**Switched on, but waiting.** "+wrong);return;
         }
+        if(block==BY_ID.get("assembly_table").get()&&Heritage.plan(p.getMainHandItem())!=null&&!p.getOffhandItem().isEmpty()&&p.isShiftKeyDown()){Inlays.install(p);return;}
         if(block==BY_ID.get("casting_table").get()){pattern(p);return;}
         if(block==BY_ID.get("smith_forge").get()){repair(p);return;}
         if(block==BY_ID.get("dismantling_table").get()){salvage(p,pos);return;}

@@ -61,6 +61,10 @@ public final class Building {
         final VoxelShape form;
         Piece(Properties p,int[][] boxes){super(p);form=shape(boxes,0);}
         @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos at,CollisionContext c){return form;}
+        /** By default only full cubes are in the way of a path: creatures would walk into every counter, planter and table until they gave up. */
+        @Override protected boolean isPathfindable(BlockState s,net.minecraft.world.level.pathfinder.PathComputationType type){
+            return type==net.minecraft.world.level.pathfinder.PathComputationType.LAND?form.max(Direction.Axis.Y)<=.2:super.isPathfindable(s,type);
+        }
     }
     private static final class TurningPiece extends Piece{
         final Map<Direction,VoxelShape> forms;

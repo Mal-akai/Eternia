@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:cod"
+  ],
+  "result": {
+    "id": "eternia:fish_crate",
+    "count": 1
+  }
+}

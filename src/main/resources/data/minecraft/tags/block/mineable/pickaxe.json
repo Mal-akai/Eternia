@@ -83,6 +83,17 @@
     "eternia:star_engine",
     "eternia:anti_energy_field",
     "eternia:second_self",
-    "eternia:singularity_bomb"
+    "eternia:singularity_bomb",
+    "eternia:royal_marble",
+    "eternia:gilded_marble",
+    "eternia:azure_roof_tile",
+    "eternia:azure_roof_slope",
+    "eternia:royal_throne",
+    "eternia:bronze_railing",
+    "eternia:bronze_lamp_post",
+    "eternia:bronze_street_lamp",
+    "eternia:marble_knight_base",
+    "eternia:marble_knight",
+    "eternia:bronze_pole"
   ]
 }

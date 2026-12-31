@@ -21,6 +21,20 @@
     "eternia:research_desk",
     "eternia:striped_awning",
     "eternia:water_wheel",
-    "eternia:wind_wheel"
+    "eternia:wind_wheel",
+    "eternia:royal_banner",
+    "eternia:noble_banner",
+    "eternia:harbor_banner",
+    "eternia:royal_carpet",
+    "eternia:trimmed_hedge",
+    "eternia:apple_crate",
+    "eternia:garden_crate",
+    "eternia:bread_crate",
+    "eternia:fish_crate",
+    "eternia:crimson_awning",
+    "eternia:golden_awning",
+    "eternia:green_awning",
+    "eternia:washing_line",
+    "eternia:harbor_barrels"
   ]
 }

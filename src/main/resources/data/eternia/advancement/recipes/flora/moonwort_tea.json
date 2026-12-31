@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_plant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "eternia:moonwort"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "eternia:flora/moonwort_tea"
+    ]
+  }
+}
