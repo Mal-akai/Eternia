@@ -659,5 +659,11 @@
   "block.eternia.house_anvil_banner": "Anvil House Standard",
   "block.eternia.house_anvil_crest": "Anvil House Crest",
   "block.eternia.house_horizon_banner": "Horizon House Standard",
-  "block.eternia.house_horizon_crest": "Horizon House Crest"
+  "block.eternia.house_horizon_crest": "Horizon House Crest",
+  "entity.eternia.encore": "Encore, the Curtain Call",
+  "item.eternia.stage_plume": "Stage Plume",
+  "item.eternia.last_word": "The Last Word",
+  "entity.eternia.moltilda": "Moltilda, the Slow Burn",
+  "item.eternia.hot_take": "Hot Take",
+  "item.eternia.floor_plan": "Floor Plan"
 }
