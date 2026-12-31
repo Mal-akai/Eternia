@@ -17,6 +17,18 @@ Author: Claude, from Aristotle's Ordel lore. Requested by GOD/Noxys.
 - **Worlds that already exist get it too**, but only on land nobody has ever been to. Nothing players built or saw is changed. A world with no fitting land goes without.
 - Townspeople, also in Veyr, no longer stand on counters and tables.
 
+# Elections: become ruler of Veyr — 31 Dec 2026
+
+Author: Claude, from Aristotle's Veyr lore. Requested by GOD/Noxys.
+
+- **Become ruler of Veyr, by vote.** With 300 Merit, talk to Vera Fairweather in the palace, promise two things and win more than half.
+- **The whole city votes:** 158 people and every player who is a citizen, one vote each. Ask people for their vote and listen to what worries them, or win them over in a debate.
+- **King Ilyan and Rhen Ashdown stand against you.** If Ilyan loses, he goes back to House Lantern. Being strong doesn't help.
+- **A ruler's two promises help every citizen**, such as more crops or better forging. Nothing helps in a fight.
+- **Ruling:** a petition to decide every day, feasts, your own title, and a gold crown on your head.
+- `/crown` shows who rules and is the ballot box. It works alone (an election takes an hour of play) and on a server (24 hours).
+- Rules, numbers and data: `docs/ELECTIONS.md`.
+
 # Goldie's Den, the Gamble page of the shop — 31 Dec 2026
 
 Author: Claude. GOD/Noxys planned gambling when asking for the shop: "players love gambling and gachas".

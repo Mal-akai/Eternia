@@ -52,7 +52,7 @@ public final class Smoke {
         // it in singleplayer. Pre-confirm so the automated client can open the test world without a click.
         if (e.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
         if (Boolean.getBoolean("eternia.demonlook")) return;
-        if (PEOPLE) { LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CivicTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.city.ordel.OrdelTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
+        if (PEOPLE) { LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CivicTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CrownTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.city.ordel.OrdelTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (DEMONS || PLAYTEST || BODIES || ABILITIES) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
         if (JACKALS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); for (int i = Integer.parseInt(System.getenv("JACKAL_ONLY")); i > 0; i--) LOG.info("Eternia smoke: {}", eternia.creature.JackalTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         LOG.info("Eternia smoke: {}", eternia.rewards.LootTest.test(e.getServer().overworld()));
@@ -79,7 +79,7 @@ public final class Smoke {
         LOG.info("Eternia smoke: {}", eternia.life.LifeTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.life.TribeTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.life.FolkTest.test(e.getServer().overworld()));
-        LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CivicTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CivicTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CrownTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.city.ordel.OrdelTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.evolution.EvolutionTest.test(e.getServer().overworld()));
         // Well away from spawn, where the client half builds its own set.

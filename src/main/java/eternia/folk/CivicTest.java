@@ -81,7 +81,7 @@ public final class CivicTest {
                 else { say(p, head, "civic:house", "civic:hand"); check(Civic.house(p) == null, id + " was paid with nothing"); give(p, task); say(p, head, "civic:house", "civic:hand"); check(Talk.have(p, task) == 0, id + " did not take " + task.what()); }
                 check(Civic.house(p) == Cast.HOUSES.get(id) && Civic.rank(p) == 0 && Civic.title(p).equals("Member of " + Cast.HOUSES.get(id).name()), id + " did not take the player: " + Talk.said(p));
                 var kind = Houses.ALL.get(id).craft();
-                check(Civic.craft(p, kind) == Houses.ALL.get(id).perk()[0] && (kind.isEmpty() ? Civic.coins(p, 100) == 105 : Civic.coins(p, 100) == 100), id + " gives " + Civic.craft(p, kind));
+                check(Civic.perk(p, kind) == Houses.ALL.get(id).perk()[0] && (kind.isEmpty() ? Civic.coins(p, 100) == 105 : Civic.coins(p, 100) == 100), id + " gives " + Civic.perk(p, kind));
                 if (id.equals("horizon")) break;
                 var other = id.equals("hearth") ? maelis : nessa;
                 say(p, other, "civic:house", "civic:try"); check(Civic.of(p).getStringOr("trial", "").isEmpty(), "a member started at a second house");
