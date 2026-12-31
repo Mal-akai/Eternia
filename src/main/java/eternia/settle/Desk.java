@@ -53,7 +53,7 @@ final class Desk {
         for (int i = 0; i < 4; i++) Life.arrive(l, s);
         s.write(l, "**" + s.ownerName + "** planted the banner. It began with 4 people."); s.clock = 1; s.tell(s.ownerName + " planted the banner. **" + s.name + "** began.");
         Settlements.of(l).setDirty();
-        p.getInventory().placeItemBackInInventory(new ItemStack(Settle.WAND.get()), net.minecraft.util.Prediction.SERVER_ONLY);
+        if (wand(p).isEmpty()) p.getInventory().placeItemBackInInventory(new ItemStack(Settle.WAND.get()), net.minecraft.util.Prediction.SERVER_ONLY);
         eternia.fun.Fun.cheer(p, s.name.toUpperCase(java.util.Locale.ROOT), "**4 settlers** are here. {+They build by themselves!}", 0xffd75e);
         p.sendSystemMessage(Emphasis.CHAT.of("**Click the banner** for your city page. You got a **Builder's Wand**: right-click with it, pick a building and place it. Rename the place with **/settlement name**."));
         return null;
@@ -171,12 +171,12 @@ final class Desk {
                 if (kind == null && own == null) return "{-There is no such plan.}";
                 if (kind != null && kind.stage() > s.stage) return "You need a **" + Rules.STAGES.get(kind.stage()).title() + "** for that.";
                 if (lacks(p, with) instanceof String no) return no;
-                var wand = wand(p); if (wand.isEmpty()) { wand = new ItemStack(Settle.WAND.get()); Wand.hold(wand, with, s.title(with), s.land, own == null ? null : own.drawn()); p.getInventory().placeItemBackInInventory(wand, net.minecraft.util.Prediction.SERVER_ONLY); }
-                else Wand.hold(wand, with, s.title(with), s.land, own == null ? null : own.drawn());
+                Wand.hold(grab(p), with, s.title(with), s.land, own == null ? null : own.drawn());
+                Wand.say(p, "**Point at the ground** and **right-click** to place the **" + s.title(with) + "**.");
                 return "";
             }
-            case "copy" -> { var wand = wand(p); if (wand.isEmpty()) return "You need your **Builder's Wand** for that."; Wand.hold(wand, "copy", "copy a building", s.land, null); return ""; }
-            case "wand" -> { if (wand(p).isEmpty()) p.getInventory().placeItemBackInInventory(new ItemStack(Settle.WAND.get()), net.minecraft.util.Prediction.SERVER_ONLY); return "There it is."; }
+            case "copy" -> { Wand.hold(grab(p), "copy", "copy a building", s.land, null); Wand.say(p, "**Right-click** one **corner** of your building, then the **opposite corner** up at the roof."); return ""; }
+            case "wand" -> { grab(p); return "It is in your hand."; }
             case "forget" -> { if (s.sites.stream().anyMatch(x -> x.plan.equals(with))) return "One of them still stands. {-Take it off the list first.}"; s.designs.remove(with); return "Forgotten."; }
             case "drop" -> {
                 var x = s.site(n); if (x == null) return "";
@@ -207,6 +207,20 @@ final class Desk {
         if (p.getMainHandItem().is(Settle.WAND.get())) return p.getMainHandItem();
         for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (p.getInventory().getItem(i).is(Settle.WAND.get())) return p.getInventory().getItem(i);
         return ItemStack.EMPTY;
+    }
+    /** Puts the wand in the player's hand, a new one if they lost it: whoever closes the page can place at once. */
+    static ItemStack grab(ServerPlayer p) {
+        var bag = p.getInventory(); var wand = wand(p); int from = -1, to = bag.getSelectedSlot();
+        for (int i = 0; i < bag.getContainerSize() && !wand.isEmpty(); i++) if (bag.getItem(i) == wand) { from = i; break; }
+        if (from >= 0 && from < 9) to = from;
+        else {
+            for (int i = 0; i < 9 && !bag.getItem(to).isEmpty(); i++) if (bag.getItem(i).isEmpty()) to = i;
+            var other = bag.getItem(to);
+            if (from < 0) { wand = new ItemStack(Settle.WAND.get()); bag.setItem(to, wand); if (!other.isEmpty()) bag.placeItemBackInInventory(other, net.minecraft.util.Prediction.SERVER_ONLY); }
+            else { bag.setItem(to, wand); bag.setItem(from, other); }
+        }
+        bag.setSelectedSlot(to); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket(to));
+        return wand;
     }
     /** Puts as much of this stack in the store as there is room for. Returns how much that was. */
     static int put(Settlement s, ItemStack x) {

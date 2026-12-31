@@ -41,7 +41,9 @@ From **Village** on. Always announced **3 minutes** before, only while the found
 - Science asks the player for a technology (Arc Weapons, Arcana Generator, Steam Boiler), magic for 3 or 5 known spells.
 - A real earthquake of the world of magnitude 4 or more is felt in settlements near it. On Peaceful no raiders come.
 - Beaten raiders are worth 20 copper for each stage to every friend who is there. Coming through anything gives mood +8 for 20 minutes.
-- If every friend walks away, the raiders leave after 40 seconds with a tenth of the store.
+- If every friend walks away or falls, the raiders leave after 40 seconds with a tenth of the store. Raiders whose land is asleep are never counted as beaten.
+- Raiders of a Village are always ordinary creatures; from a Town on they can be Awakened, Ascendant or Sovereign.
+- Measured from camp to Village: about 20 minutes with 200 logs, 280 cobblestone and 10 iron brought, well over an hour by waiting alone. A camp finds no metal, so the player brings or orders about 6 more.
 - The City Store block is never broken, and settlers can't be hurt.
 - **The city's book** keeps up to 60 great days: the founding, each stage, every danger, ruin and return. Settlers quote it, and so do people in Veyr and the other cities.
 

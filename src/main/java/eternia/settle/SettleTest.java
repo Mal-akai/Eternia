@@ -44,6 +44,7 @@ public final class SettleTest {
     private static int peril(ServerLevel l, Settlement s, Perils.Kind k) {
         Perils.announce(l, s, k); check(s.peril == k, "no warning"); for (int i = 0; i < Perils.WARN; i++) Perils.second(l, s);
         var n = Perils.now(s); check(n != null, k + " never came"); if (k == Perils.Kind.RAID) { check(n.all >= 5, "only " + n.all + " raiders"); for (var x : s.sites) if (x.done && !x.plan.equals("store") && n.smashed < 6) for (var id : n.foes) if (l.getEntity(id) instanceof net.minecraft.world.entity.Mob m) m.snapTo(x.at.getX() + .5, x.at.getY() + 1, x.at.getZ() + .5); }
+        var away = java.util.UUID.randomUUID(); if (k == Perils.Kind.RAID) { n.foes.add(away); n.seen.put(away, s.banner.offset(9000, 0, 9000)); for (int i = 0; i < 12; i++) Perils.second(l, s); check(n.foes.remove(away), "a raider whose land is asleep counts as beaten"); }
         for (int i = 0; i <= Perils.RAID && Perils.now(s) == n; i++) { if (k == Perils.Kind.RAID && i == 30) for (var id : List.copyOf(n.foes)) if (l.getEntity(id) instanceof net.minecraft.world.entity.LivingEntity e) e.kill(l); Perils.second(l, s); }
         check(Perils.now(s) == null, k + " never ends"); if (k == Perils.Kind.RAID) check(n.smashed > 0 && n.foes.isEmpty(), n.foes.size() + " raiders broke " + n.smashed + " blocks"); return n.smashed;
     }

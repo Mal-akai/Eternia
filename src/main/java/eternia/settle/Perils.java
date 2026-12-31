@@ -59,7 +59,7 @@ final class Perils {
 
     /** What is going on right now. It is not saved: after a restart the worst is over. */
     static final class Now {
-        final Kind kind; int left; final List<UUID> foes = new ArrayList<>(); int smashed, stolen, all, alone; double owed; boolean called;
+        final Kind kind; int left; final List<UUID> foes = new ArrayList<>(); final Map<UUID, BlockPos> seen = new HashMap<>(); int smashed, stolen, all, alone; double owed; boolean called;
         final ServerBossEvent bar;
         Now(Kind kind, int left) {
             this.kind = kind; this.left = left;
@@ -135,8 +135,8 @@ final class Perils {
         n.left--;
         for (var p : List.copyOf(n.bar.getPlayers())) if (p.level() != l || !p.blockPosition().closerThan(s.banner, THERE)) n.bar.removePlayer(p);
         for (var p : l.players()) if (p.blockPosition().closerThan(s.banner, THERE)) n.bar.addPlayer(p);
-        // Nobody is robbed of a fight they could not see: when all friends leave, the raiders take what they can carry and go.
-        n.alone = there(l, s).isEmpty() ? n.alone + 1 : 0; if (n.alone >= 40) n.left = Math.min(n.left, 1);
+        // Nobody is robbed of a fight they could not see: when all friends leave or fall, the raiders take what they can carry and go.
+        n.alone = there(l, s).stream().noneMatch(ServerPlayer::isAlive) ? n.alone + 1 : 0; if (n.alone >= 40) n.left = Math.min(n.left, 1);
         boolean over = switch (n.kind) { case RAID -> raid(l, s, n); case QUAKE -> quake(l, s, n); default -> storm(l, s, n); };
         if (over || s.ruined) finish(l, s, n);
     }
@@ -179,19 +179,27 @@ final class Perils {
             foe.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5, r.nextFloat() * 360, 0);
             foe.finalizeSpawn(l, l.getCurrentDifficultyAt(at), EntitySpawnReason.EVENT, null);
             foe.setPersistenceRequired(); foe.addTag(RAIDER);
+            // A village has no walls or towers yet: no raider with five times the health comes for it.
+            if (s.stage == 1) eternia.progress.Awakened.ordinary(foe);
             if (i == (s.stage == 3 ? 1 : 0)) { foe.setCustomName(Component.literal(CHIEFS[r.nextInt(CHIEFS.length)])); foe.setCustomNameVisible(true); foe.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, RAID * 20, 0, true, false)); }
-            if (l.addFreshEntity(foe)) n.foes.add(foe.getUUID());
+            if (l.addFreshEntity(foe)) { n.foes.add(foe.getUUID()); n.seen.put(foe.getUUID(), at); }
         }
         n.all = n.foes.size();
         l.playSound(null, from, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 64, 1);
         return n.all > 0;
     }
+    /** Whether creatures there are loaded and move. */
+    private static boolean awake(ServerLevel l, BlockPos p) { return l.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.pack(p)) && l.isPositionEntityTicking(p); }
     /** A raider that outlived its raid, as after a restart, does not stay. */
     static boolean stray(net.minecraft.world.entity.Entity e) { return e.entityTags().contains(RAIDER) && NOW.values().stream().noneMatch(n -> n.foes.contains(e.getUUID())); }
 
     private static boolean raid(ServerLevel l, Settlement s, Now n) {
         var foes = new ArrayList<Mob>();
-        n.foes.removeIf(id -> { var e = l.getEntity(id); if (e instanceof Mob m && m.isAlive()) { foes.add(m); return false; } return e != null || n.left % 10 == 0 && n.alone == 0; });
+        n.foes.removeIf(id -> {
+            var e = l.getEntity(id); if (e instanceof Mob m && m.isAlive()) { foes.add(m); n.seen.put(id, m.blockPosition()); return false; }
+            // Gone with its land, as when the last defender falls, is not beaten: only one that is missing where the land is loaded.
+            return e != null || n.left % 10 == 0 && n.seen.get(id) instanceof BlockPos at && awake(l, at.offset(-16, 0, -16)) && awake(l, at.offset(16, 0, 16)) && awake(l, at.offset(-16, 0, 16)) && awake(l, at.offset(16, 0, -16));
+        });
         n.bar.setName(Emphasis.CHAT.of("**" + s.name + ":** " + n.foes.size() + " raiders left")); n.bar.setProgress(Math.clamp(n.foes.size() / (float) Math.max(1, n.all), 0, 1));
         if (n.foes.isEmpty()) return true;
         if (n.left <= 0 || s.people.isEmpty()) {

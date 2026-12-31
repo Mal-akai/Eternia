@@ -87,6 +87,9 @@ public final class Awakened {
         to.getPersistentData().putInt(TAG, -1);
     }
 
+    /** Keeps a creature that is about to appear an ordinary one: it gets no roll. */
+    public static void ordinary(Mob m) { m.getPersistentData().putInt(TAG, -1); }
+
     public static int rank(Mob m) { return m.getPersistentData().getIntOr(TAG, -1); }
 
     static void aura(ServerLevel level) {

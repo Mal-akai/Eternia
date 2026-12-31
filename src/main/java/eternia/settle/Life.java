@@ -80,7 +80,22 @@ final class Life {
         s.clock++;
         if (s.clock % Rules.ARRIVE == 0 && s.mood >= Rules.COME && s.people.size() < s.stage().people() && s.people.size() < s.beds() && s.has(Stuff.FOOD) >= 10 + s.people.size()) arrive(l, s);
         if (s.clock % Rules.LEAVE == 0 && s.mood < Rules.GO && !s.people.isEmpty()) leave(l, s);
-        if (!s.ruined) warn(l, s);
+        if (!s.ruined) { warn(l, s); idle(l, s); ready(l, s); }
+    }
+    /** Says it once when the list for the next stage is done. */
+    static void ready(ServerLevel l, Settlement s) {
+        if (s.ready > s.stage || s.stage + 1 >= Rules.STAGES.size() || !needs(s).stream().allMatch(Need::met)) return;
+        s.ready = s.stage + 1; var next = Rules.STAGES.get(s.ready); String bring = next.count() > 0 ? " Bring **" + next.count() + " " + new ItemStack(Rules.item(next.bring())).getHoverName().getString() + "**." : "";
+        both(l, s, "{+You can become a " + next.title() + " now!} **Right-click the banner**, then click **Become a " + next.title() + "**." + bring);
+    }
+    /** Says it when the builders stand about with nothing to build with: whoever is out in the woods can't see the page. */
+    static void idle(ServerLevel l, Settlement s) {
+        s.idle = s.lacks == null ? Math.max(0, s.idle - 3) : s.idle + 1;   // now and then one more log comes in and goes up at once
+        if (s.lacks == null || s.idle < 30 || s.lacks == s.asked && s.clock - s.askedAt < 900) return;
+        s.asked = s.lacks; s.askedAt = s.clock;
+        both(l, s, "{-Your builders ran out of " + s.lacks.id() + ".} " + switch (s.lacks) {
+            case WOOD -> "Put **logs** in the **City Store**: one log is **4 wood**."; case STONE -> "Put **cobblestone** in the **City Store**."; case FOOD -> "Put **food** in the **City Store**.";
+            case METAL -> (s.rate[Stuff.METAL.ordinal()] > 0 ? "" : "{-Nobody here can find any.} ") + "Put **iron or copper ingots** in the **City Store**."; });
     }
 
     /** The mood people are heading for, and why: a sum the page can show. */

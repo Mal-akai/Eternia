@@ -66,6 +66,8 @@ final class Settlement {
     record Design(String title, CompoundTag drawn, Plans.Plan plan) {}
 
     /** Not saved. */
+    /** Seconds the builders have been waiting for something, what was asked for last, and when. */
+    transient int idle, askedAt, ready; transient Stuff asked;
     transient double labour; transient int scan, stroke, homes; transient Stuff lacks; transient long told;
 
     static Rotation turn(int n) { return switch (n & 3) { case 1 -> Rotation.CLOCKWISE_90; case 2 -> Rotation.CLOCKWISE_180; case 3 -> Rotation.COUNTERCLOCKWISE_90; default -> Rotation.NONE; }; }

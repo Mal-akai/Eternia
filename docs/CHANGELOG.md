@@ -10,6 +10,19 @@ Author: Claude. Requested by GOD/Noxys.
 - Broken blocks are mended by your builders. **Beating raiders pays coins** and makes everyone proud.
 - For testing: raiders, earthquake and storm buttons under World in the playtest menu (key U).
 
+# A new player's first day — 31 Dec 2026
+
+Author: Claude. GOD left the choices to Claude.
+
+- Played a new world from the White Room to a Village and its first raids, and fixed what got in the way.
+- **Veyr no longer gives new players heatstroke.** The city keeps the cold out but never makes a warm place hotter.
+- Heat and cold say what to do: "Too hot! Get into the shade or water, or take off your metal chestplate."
+- A new skill tells you **its key**.
+- **Place** puts the **Builder's Wand in your hand** and says what to do next. A lost wand comes back.
+- **Builders that wait tell you what is missing**, and the city tells you when it can grow to the next stage.
+- **Falling in a raid no longer counts as beating it.** The raiders went to sleep with the land, and you were paid for it. They now get away with a tenth of the store.
+- No Awakened, Ascendant or Sovereign raiders come for a **Village**. One with five times the health could end a first raid in seconds.
+
 # Fairer cities with more than one player — 31 Dec 2026
 
 Author: Claude. GOD left the choices to Claude.
