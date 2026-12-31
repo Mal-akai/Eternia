@@ -4,6 +4,15 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - Four new four-letter Guild tales with Legendary finales, appended after all 93 old entries. Updated bounties registry and hunting guide. Validated JSON, unchanged prefix and unique IDs; rewards and ranks provisional, in-game pacing pending.
 
+# Neutrino Bomb: a smaller circle and a bigger show — 31 Dec 2026
+
+Author: Claude. Asked for by GOD/Noxys: 5,000 blocks was too much. Numbers: [SCIENCE.md](SCIENCE.md#neutrino-bomb).
+
+- **It reaches 128 blocks now, not 5,000.** Inside the circle almost nothing survives. Outside it **you are safe**, and the warning tells you which side you are on.
+- **The land outside the 64-block hole stays green.** Nothing is scorched any more.
+- **The Mana void fills the same circle** and closes in 7 Minecraft days. Voids from the last version shrink to this size by themselves. Land they already scorched stays as it is.
+- **New look:** the sky goes dark, light rushes in, then a dome, a pillar into the sky with halos, lightning, and a ring of light that runs to the edge.
+
 # Dust jackals steal, laugh and howl — 30 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
