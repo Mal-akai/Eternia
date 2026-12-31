@@ -153,7 +153,7 @@ public final class Civic {
 
     /** A favour done for someone in Veyr. Returns the Merit it gave: only the first few of a day count. */
     static int helped(ServerPlayer p, Persona who) {
-        if (who.village()) return 0;
+        if (who.village() || !who.city().equals("veyr")) return 0;
         var t = of(p); var d = today(p, t); int n = d.getIntOr("favours", 0);
         if (n >= FAVOURS_A_DAY) return 0;
         d.putInt("favours", n + 1); t.put("today", d);
@@ -215,7 +215,7 @@ public final class Civic {
     static int witnesses(ServerPlayer p) {
         String mine = of(p).getStringOr("house", ""); int n = 0;
         var who = Bonds.all(p).getCompoundOrEmpty("who");
-        for (String key : who.keySet()) if (!village(key) && Bonds.level(p, key) >= 2 && (mine.isEmpty() || !mine.equals(Cast.houseOf(key)))) n++;
+        for (String key : who.keySet()) if (!village(key) && Persona.city(key).equals("veyr") && Bonds.level(p, key) >= 2 && (mine.isEmpty() || !mine.equals(Cast.houseOf(key)))) n++;
         return n;
     }
     /** Villagers' friendships are kept under their id, those of Veyr's people under their place in the city. */

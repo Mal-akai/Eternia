@@ -15,7 +15,7 @@ final class CivicTalk {
 
     /** What this person can be asked for, on their first page. */
     static void menu(ServerPlayer p, Persona who, List<TalkSync.Option> out) {
-        var c = who.story(); if (c == null) return;
+        var c = who.story(); if (c == null || !c.city().equals("veyr")) return;
         if (c.id().equals("oswin") && !Civic.citizen(p)) out.add(o("oath", "Make me a citizen", Civic.trusted(p) ? "say the oath" : Civic.merit(p) / Civic.FAVOUR + " of 3 favours"));
         if (c.id().equals("thalen") && Civic.citizen(p) && !Civic.noble(p)) out.add(o("honour", "Name me a Noble of Veyr", Math.min(Civic.merit(p), Civic.HONOUR) + " of " + Civic.HONOUR + " Merit"));
         if (!speaks(c)) return;

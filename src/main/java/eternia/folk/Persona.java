@@ -15,12 +15,16 @@ import net.minecraft.world.entity.npc.villager.Villager;
 public record Persona(String key, String name, String temper, String role, String kin, boolean village) {
     static final String[] LEISURE = {"inn", "theatre", "garden", "plaza"};
 
-    String title() { var c = story(); if (c != null) return c.title(); var h = village ? null : Cast.member(key); if (h != null) return "Member of " + h.name(); return village ? switch (role) { case "resident" -> "Villager"; case "child" -> "Child"; default -> Lines.text(Lines.role(role), "title").replace("Master ", "").replace("Huntsman and Trainer", "Fletcher"); } : Lines.text(Lines.role(role), "title"); }
+    String title() { var c = story(); if (c != null) return c.title(); var h = village ? null : Cast.member(key); if (h != null) return "Member of " + h.name(); return village ? switch (role) { case "resident" -> "Villager"; case "child" -> "Child"; default -> Lines.text(Lines.role(role), "title").replace("Master ", "").replace("Huntsman and Trainer", "Fletcher"); } : Lines.text(Lines.role(this), "title"); }
 
     /** The part they play in Veyr's story, or null. */
     Cast story() { return village ? null : Cast.at(key); }
     /** What they say of this kind: their own words if they have some, else those of their trade. */
-    List<String> lines(String kind) { var c = story(); var own = c == null ? List.<String>of() : c.own(kind); return own.isEmpty() ? Crown.current(Lines.strings(Lines.role(role), kind)) : own; }
+    List<String> lines(String kind) { var c = story(); var own = c == null ? List.<String>of() : c.own(kind); return own.isEmpty() ? Crown.current(Lines.strings(village ? Lines.role(role) : Lines.role(this), kind)) : own; }
+    /** Where they live: "ordel", or "veyr" for everyone else. Everyone in Ordel has a place whose id begins with its name. */
+    String city() { return city(key); }
+    /** Which city the owner of this key lives in. Villagers count for Veyr here; ask {@link #village} first. */
+    static String city(String key) { return key.startsWith("ordel_") ? "ordel" : "veyr"; }
 
     static Persona of(AbstractVillager v) {
         if (v instanceof Citizen c) return c.who();

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/ordel_banner"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/ordel_banner",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/ordel_banner",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/ordel_banner",
+      "y": 270
+    }
+  }
+}

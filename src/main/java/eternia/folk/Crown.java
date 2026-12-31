@@ -229,7 +229,7 @@ public final class Crown {
             default -> List.copyOf(CAUSES.keySet()).get(Math.floorMod(slot.hashCode() * 31 >> 3, CAUSES.size()));
         };
     }
-    static boolean votes(Persona who) { return !who.village() && !NO_VOTE.contains(who.role()); }
+    static boolean votes(Persona who) { return !who.village() && who.city().equals("veyr") && !NO_VOTE.contains(who.role()); }
 
     /** How much this person likes a candidate. The highest gets their vote. */
     static double likes(MinecraftServer s, String slot, String role, CompoundTag c) {

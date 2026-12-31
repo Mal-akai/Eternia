@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:moss_framed_plaster",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:moss_braced_plaster",
+    "count": 1
+  }
+}

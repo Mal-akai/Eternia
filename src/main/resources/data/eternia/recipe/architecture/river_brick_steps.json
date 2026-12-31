@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:river_brick",
+    "eternia:river_brick",
+    "eternia:river_brick"
+  ],
+  "result": {
+    "id": "eternia:river_brick_steps",
+    "count": 4
+  }
+}

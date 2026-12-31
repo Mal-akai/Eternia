@@ -46,6 +46,7 @@ public final class CrownTest {
             check(Crown.voting(s) && Crown.candidates(s).size() == 3 && Crown.candidate(p) != null && !Crown.stand(p, "arch", "mercy"), "standing did not work: " + Talk.said(p));
 
             // The whole city votes, once each. Someone who does nothing for it does not win.
+            check(!Crown.votes(new Persona("ordel_damar", "D", "cheerful", "resident", "", false)) && Citizen.town.voters().stream().noneMatch(v -> v[0].startsWith("ordel_")), "Ordel votes for the ruler of Veyr");
             int voters = 0; var worries = new HashMap<String, Integer>();
             for (var v : Citizen.town.voters()) if (!v[1].equals("child") && !v[1].equals("envoy")) { voters++; worries.merge(Crown.worry(v[0], v[1]), 1, Integer::sum); }
             var first = Crown.count(s, false); check(first.all() == voters && voters > 120 && worries.size() == 8 && worries.values().stream().allMatch(n -> n >= 8), voters + " voters, " + first.all() + " votes, worries " + worries);

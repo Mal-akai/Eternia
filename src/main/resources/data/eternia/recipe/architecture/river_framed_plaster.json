@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:calcite",
+    "minecraft:oak_planks",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "eternia:river_framed_plaster",
+    "count": 3
+  }
+}

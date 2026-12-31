@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_slab",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "eternia:sign_water",
+    "count": 2
+  }
+}

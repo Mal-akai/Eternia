@@ -6,12 +6,23 @@ Author: Claude. Requested by GOD/Noxys.
 - Words that had no icon show the picture of their first skill.
 - They are shaded sculptures: `tools/skill_icons/icons.txt` says what each one is made of, `python3 tools/generate_skill_icons.py` draws them. Only Mythic and Transcendent abilities that are still remixes have no art yet.
 
+# Ordel, the second city — 31 Dec 2026
+
+Author: Claude, from Aristotle's Ordel lore. Requested by GOD/Noxys.
+
+- **A second city stands on a river**, 640 to 4,000 blocks from Veyr: red brick, slate roofs, painted timber, a bridge, a water mill, a market, a clinic and a college. It has no walls and no king.
+- **Take the wagon** from Veyr's stables by the south gate. **The first ride is free**, later ones cost 1 silver. The ride back is always free. `/ordel` says where the city is.
+- **177 people** live there, 22 of them with a story, and they have **25 favours** of their own.
+- **46 new blocks:** river brick, slate roofs, half-timber, awnings, lanterns, crates and more.
+- **Worlds that already exist get it too**, but only on land nobody has ever been to. Nothing players built or saw is changed. A world with no fitting land goes without.
+- Townspeople, also in Veyr, no longer stand on counters and tables.
+
 # Elections: become ruler of Veyr — 31 Dec 2026
 
 Author: Claude, from Aristotle's Veyr lore. Requested by GOD/Noxys.
 
 - **Become ruler of Veyr, by vote.** With 300 Merit, talk to Vera Fairweather in the palace, promise two things and win more than half.
-- **The whole city votes:** 157 people and every player who is a citizen, one vote each. Ask people for their vote and listen to what worries them, or win them over in a debate.
+- **The whole city votes:** 158 people and every player who is a citizen, one vote each. Ask people for their vote and listen to what worries them, or win them over in a debate.
 - **King Ilyan and Rhen Ashdown stand against you.** If Ilyan loses, he goes back to House Lantern. Being strong doesn't help.
 - **A ruler's two promises help every citizen**, such as more crops or better forging. Nothing helps in a fight.
 - **Ruling:** a petition to decide every day, feasts, your own title, and a gold crown on your head.

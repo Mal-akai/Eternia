@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/medicine_shelf"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/medicine_shelf",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/medicine_shelf",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/medicine_shelf",
+      "y": 270
+    }
+  }
+}

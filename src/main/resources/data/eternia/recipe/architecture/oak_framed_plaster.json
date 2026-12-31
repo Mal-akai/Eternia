@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:calcite",
+    "minecraft:oak_planks",
+    "minecraft:dark_oak_planks"
+  ],
+  "result": {
+    "id": "eternia:oak_framed_plaster",
+    "count": 3
+  }
+}

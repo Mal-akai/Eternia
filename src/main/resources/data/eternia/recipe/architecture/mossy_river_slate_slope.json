@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:mossy_river_slate",
+    "eternia:mossy_river_slate",
+    "eternia:mossy_river_slate"
+  ],
+  "result": {
+    "id": "eternia:mossy_river_slate_slope",
+    "count": 4
+  }
+}
