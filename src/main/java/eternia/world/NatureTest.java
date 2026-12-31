@@ -28,6 +28,7 @@ public final class NatureTest {
         for(String id:java.util.List.of("sunpetal_remedy","frostbell_tonic","rainreed_draught"))check(l.getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,Identifier.fromNamespaceAndPath("eternia","flora/"+id))).isPresent(),"remedy recipe "+id);
         BlockPos pos=new BlockPos(8,l.getMaxY()-12,8);l.getChunk(0,0);
         var ground=l.getBlockState(pos.below());var old=l.getBlockState(pos);var side=l.getBlockState(pos.east());
+        var herbalist=eternia.dev.Mock.join(l,"herbalist",pos.getX()+.5,pos.getY(),pos.getZ()-2.5);
         try{
             l.setBlockAndUpdate(pos.below(),Blocks.GRASS_BLOCK.defaultBlockState());
             l.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());l.setBlockAndUpdate(pos.east(),Blocks.AIR.defaultBlockState());
@@ -41,6 +42,32 @@ public final class NatureTest {
                 check(eternia.forage.Foraging.plantFor(mature)!=null&&eternia.forage.Foraging.plantFor(seed)==null,"mature-only foraging "+k.id);
                 check(l.getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,Identifier.fromNamespaceAndPath("eternia","flora/"+k.id+"_dye"))).isPresent(),"recipe "+k.id);
                 l.setBlockAndUpdate(pos,mature);check(l.getBlockState(pos).equals(mature),"placement "+k.id);
+                eternia.forage.Foraging.testNative(herbalist,pos);
+            }
+            // Consume each product through the actual Item finish-use path.
+            var journal=eternia.artisans.PlayerPoints.journal(herbalist);
+            journal.putBoolean("sealed",false);journal.putBoolean("monarch",true);
+            journal.putInt("tao",1000);journal.putInt("taoBonus",0);journal.putInt("taoLeft",100);
+            journal.putInt("manaBalance",0);journal.putInt("stamina",0);
+            for(var prep:Flora.Preparation.values()){
+                check(l.getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,Identifier.fromNamespaceAndPath("eternia","flora/"+prep.id))).isPresent(),"preparation recipe "+prep.id);
+                var stack=Flora.prepared(prep);
+                if(prep==Flora.Preparation.BITTERLEAF_SALVE)herbalist.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,100,0));
+                if(prep==Flora.Preparation.SILVERFERN_SALVE)herbalist.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER,100,0));
+                var container=prep.drink?net.minecraft.world.item.Items.GLASS_BOTTLE:prep==Flora.Preparation.MISTCAP_STEW?net.minecraft.world.item.Items.BOWL:null;
+                int prior=container==null?0:herbalist.getInventory().countItem(container);
+                // The stack-level finish path applies USE_REMAINDER; calling the raw Item hook bypasses it.
+                var result=stack.finishUsingItem(l,herbalist);
+                int returned=container==null?0:herbalist.getInventory().countItem(container)-prior+(result.is(container)?result.getCount():0);
+                check(container==null?result.isEmpty():returned==1&&!result.is(Flora.prepared(prep).getItem()),"consumed "+prep.id+": result "+result+", returned containers "+returned);
+
+                var effect=prep.effect();
+                if(effect!=null){check(herbalist.hasEffect(effect.getEffect()),"effect "+prep.id);herbalist.removeEffect(effect.getEffect());}
+                if(prep==Flora.Preparation.BITTERLEAF_SALVE)check(!herbalist.hasEffect(net.minecraft.world.effect.MobEffects.POISON),"cleansed poison");
+                if(prep==Flora.Preparation.SILVERFERN_SALVE)check(!herbalist.hasEffect(net.minecraft.world.effect.MobEffects.WITHER),"cleansed wither");
+                if(prep==Flora.Preparation.SILTBULB_ROAST)check(eternia.artisans.PlayerPoints.stamina(herbalist)>0,"stamina restored");
+                if(prep==Flora.Preparation.AZUREBLOOM_ESSENCE)check(eternia.artisans.PlayerPoints.mana(herbalist)>0,"mana restored");
+                if(prep==Flora.Preparation.SOULCLOVER_ELIXIR)check(journal.getIntOr("taoLeft",0)==105&&eternia.artisans.PlayerPoints.taoBase(herbalist)==1000,"Tao restored, never grown");
             }
             l.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());l.setBlockAndUpdate(pos.east(),Blocks.OAK_PLANKS.defaultBlockState());
             check(!Flora.fits(l,pos,Flora.Kind.SUNPETAL),"structure protection");
@@ -57,8 +84,9 @@ public final class NatureTest {
             try{check(GenesisBrush.paint(l,quart,other),"Genesis biome palette write");}
             finally{if(!biome.isEmpty())check(GenesisBrush.paint(l,quart,biome),"Genesis biome palette restore");}
         }finally{
+            eternia.dev.Mock.leave(herbalist);
             l.setBlockAndUpdate(pos,old);l.setBlockAndUpdate(pos.east(),side);l.setBlockAndUpdate(pos.below(),ground);
         }
-        return "nature OK: six plants, recipes, maturity, soil persistence, climate habitats, structure guard and Genesis brush/biome";
+        return "nature OK: 16 plants harvested, 13 preparations consumed, no repeat payout, soil persistence, climate habitats, structure guard and Genesis brush/biome";
     }
 }

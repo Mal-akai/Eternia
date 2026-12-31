@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:siltbulb",
+    "minecraft:baked_potato"
+  ],
+  "result": {
+    "id": "eternia:siltbulb_roast",
+    "count": 1
+  }
+}

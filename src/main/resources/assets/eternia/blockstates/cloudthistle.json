@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "eternia:block/flora/cloudthistle_0"
+    },
+    "age=1": {
+      "model": "eternia:block/flora/cloudthistle_1"
+    },
+    "age=2": {
+      "model": "eternia:block/flora/cloudthistle_2"
+    }
+  }
+}

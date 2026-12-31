@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:ironroot",
+    "minecraft:carrot",
+    "minecraft:glass_bottle",
+    "eternia:ironroot"
+  ],
+  "result": {
+    "id": "eternia:ironroot_broth",
+    "count": 1
+  }
+}

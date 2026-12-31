@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:cloudthistle"
+  ],
+  "result": {
+    "id": "minecraft:white_dye",
+    "count": 2
+  }
+}

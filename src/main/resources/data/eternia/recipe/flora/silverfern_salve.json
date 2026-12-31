@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:silverfern",
+    "minecraft:honeycomb",
+    "minecraft:glass_bottle",
+    "eternia:silverfern"
+  ],
+  "result": {
+    "id": "eternia:silverfern_salve",
+    "count": 1
+  }
+}

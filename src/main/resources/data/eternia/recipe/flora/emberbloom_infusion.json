@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:emberbloom",
+    "minecraft:honeycomb",
+    "minecraft:glass_bottle",
+    "eternia:emberbloom"
+  ],
+  "result": {
+    "id": "eternia:emberbloom_infusion",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:moonwort",
+    "minecraft:honeycomb",
+    "minecraft:glass_bottle",
+    "eternia:moonwort"
+  ],
+  "result": {
+    "id": "eternia:moonwort_tea",
+    "count": 1
+  }
+}
