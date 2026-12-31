@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:terracotta_roof_tile",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "eternia:azure_roof_tile",
+    "count": 1
+  }
+}

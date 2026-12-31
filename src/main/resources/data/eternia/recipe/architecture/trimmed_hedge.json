@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_leaves",
+    "minecraft:bone_meal"
+  ],
+  "result": {
+    "id": "eternia:trimmed_hedge",
+    "count": 2
+  }
+}

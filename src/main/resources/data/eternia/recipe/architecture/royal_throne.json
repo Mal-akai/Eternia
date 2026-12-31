@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:royal_marble",
+    "minecraft:gold_ingot",
+    "minecraft:red_wool"
+  ],
+  "result": {
+    "id": "eternia:royal_throne",
+    "count": 1
+  }
+}

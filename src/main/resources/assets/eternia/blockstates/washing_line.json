@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/washing_line"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/washing_line",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/washing_line",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/washing_line",
+      "y": 270
+    }
+  }
+}

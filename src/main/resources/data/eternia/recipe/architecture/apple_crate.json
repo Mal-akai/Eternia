@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:apple"
+  ],
+  "result": {
+    "id": "eternia:apple_crate",
+    "count": 1
+  }
+}

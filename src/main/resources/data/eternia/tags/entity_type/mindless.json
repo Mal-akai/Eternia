@@ -124,6 +124,10 @@
     {
       "id": "eternia:rootlurker",
       "required": false
+    },
+    {
+      "id": "eternia:citizen",
+      "required": false
     }
   ]
 }
