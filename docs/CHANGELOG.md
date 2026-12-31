@@ -39,6 +39,25 @@ Author: Claude. Requested by GOD/Noxys.
 - Twelve Mythic and Transcendent abilities that were mixes of older skills have five skills of their own, with 72 icons: Fun Size, Event Horizon, Rise and Shine, Supernova, Rust in Peace, Sea of Acid, Fault Line, Tag You're It, Inevitable Hunt, Meteor Step, Unstoppable Force and Living Forge. 24 mixes are left.
 - They reach into other systems: gear repair and gear souls, smelting, mining, monster parts, spawning, the sun. Table: docs/LAST_LAWS.md.
 - Whoever had one of them keeps the ability, gets the new skills on their keys and is told once. Numbers provisional; not hand-played.
+# Moltilda, the lava salamander — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).
+
+- **A sixth Mythical Beast.** Moltilda lives in deserts and badlands and **swims through solid ground**. No block is changed.
+- **Fire feeds her, cold stops her.** Ice, water, rain and even snowballs cool her until she sets solid and cannot move.
+- **The Floor Is Lava:** when she is hot enough, it is. Stand on a block.
+- New items: **Hot Take** and her heart, the **Floor Plan**.
+- New effect for skills to use: lava that flows over the real ground and down its steps (`SpellFx.MOLTEN`).
+
+# Encore, the phoenix — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).
+
+- **A fifth Mythical Beast.** Encore comes by itself, only at sunrise, over savannas, meadows and other sunny land. Same strength as the other four.
+- **It dies four times.** Put its coals out in time and it wakes helpless. Fail, and it is reborn used to whatever hurt it most. The colour of its fire tells you what.
+- **Showstopper:** the whole stage burns except in the spotlights. Get into one.
+- New items: **Stage Plume** and its heart, **The Last Word**, which refuses death once.
+- Beasts can now have an hour of their own (`Arrival.When`), and Ascension counts new beasts by itself.
 
 # Citizens and Great Houses — 31 Dec 2026
 
