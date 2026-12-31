@@ -90,6 +90,8 @@ public final class Guide {
         CHECKS.put("mythril", p -> has(p, s -> item(s, "eternia:magisteel_ingot")));
         CHECKS.put("harder", p -> clears(p, 1) > 0);
         CHECKS.put("boss", p -> has(p, s -> item(s, "eternia:mobile_home")));
+        CHECKS.put("camp", p -> eternia.settle.Settle.stage(p) >= 0);
+        CHECKS.put("village", p -> eternia.settle.Settle.stage(p) >= 1);
         CHECKS.put("nether", p -> p.level().dimension() == net.minecraft.world.level.Level.NETHER);
         CHECKS.put("end", p -> p.level().dimension() == net.minecraft.world.level.Level.END);
         CHECKS.put("ascend", PlayerPoints::ascended);

@@ -6,6 +6,18 @@ Author: Claude. Requested by GOD/Noxys.
 - Words that had no icon show the picture of their first skill.
 - They are shaded sculptures: `tools/skill_icons/icons.txt` says what each one is made of, `python3 tools/generate_skill_icons.py` draws them. Only Mythic and Transcendent abilities that are still remixes have no art yet.
 
+# Your own city: the settlers' camp — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Craft a City Banner** (2 gold ingots, 3 wool, a book, a log) and plant it on open, flat ground. **Four settlers** walk in, put up a City Store and two tents, and start gathering.
+- **They do the work.** They bring wood, stone, food and metal to the City Store and build block by block. You pick what and where with the **Builder's Wand**. It also fills walls and floors from the store, and copies something you built yourself.
+- **Camp, Village, Town, City:** 16 buildings, drawn in the wood and stone of six kinds of land, with trodden paths between them. Up to 36 people, each with a bed, a job and things to say.
+- **Trade Post:** order wood, stone, food and metal **from Veyr for coins**, and sell what you have too much of. It arrives at once.
+- **Mood:** food, beds, an inn, a garden. **Damage is mended by your builders.** With no food or no repairs people leave, and an empty city becomes a **ruin** that anyone can claim.
+- **Time only counts while you or a friend are playing.** `/settlement` opens the page; `/settlement name` and `/settlement friend` do what they say.
+- Two new steps in the guide. For testing: six buttons under World in the playtest menu (key U).
+
 # Thessa, the harbour city — 31 Dec 2026
 
 Author: Claude, from Aristotle's Thessa lore. Requested by GOD/Noxys.
