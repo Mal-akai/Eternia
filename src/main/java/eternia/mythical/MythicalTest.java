@@ -24,7 +24,7 @@ public final class MythicalTest {
         // On a used world the creatures of a chunk load in the background, and until then nothing in it can be hit.
         w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 1);
         for (int x = -34; x <= 34; x++) for (int z = -34; z <= 34; z++) w.setBlock(at.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
-        try { String gold = run(w, at); clear(w, at); String storm = ohmen(w, at); clear(w, at); return gold + "; " + storm + "; " + cindervow(w, at); }
+        try { String gold = run(w, at); clear(w, at); String storm = ohmen(w, at); clear(w, at); String stag=cindervow(w,at); clear(w,at); return gold + "; " + storm + "; " + stag + "; " + nacreveil(w,at); }
         catch (Exception e) { return "mythical beasts FAILED: " + e; }
         finally {
             clear(w, at);
@@ -73,6 +73,68 @@ public final class MythicalTest {
             check(hearts==1,"stag dropped "+hearts+" hearts");
             return "Cindervow: forest home, bounded footprints, two attacks, duplicate guard, crown, single heart and rest OK";
         } finally { b.discard(); }
+    }
+
+
+    private static String nacreveil(ServerLevel w,BlockPos at) {
+        var clips=Assets.animations("eternia","mythical/nacreveil");
+        for(var move:Nacreveil.Move.values())check(move.clip==null||clips.containsKey(move.clip),"missing prism clip "+move.clip);
+        for(var zone:new Anatomy.Zone[]{Anatomy.Zone.HEAD,Anatomy.Zone.NECK,Anatomy.Zone.LEGS,Anatomy.Zone.CRYSTAL})
+            check(Anatomy.centre("eternia","mythical/nacreveil",zone)!=null,"missing prism anatomy "+zone);
+        for(String i:new String[]{"prism_shard","prismheart"})check(exists("items/"+i+".json")&&exists("textures/item/mythical/"+i+".png"),"missing item art "+i);
+        var biomes=w.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME);
+        check(biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.SNOWY_PLAINS).is(Arrival.NACREVEIL.home())&&!biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.DESERT).is(Arrival.NACREVEIL.home()),"wrong prism home");
+        Nacreveil b=(Nacreveil)Arrival.arrive(Arrival.NACREVEIL,w,Vec3.atBottomCenterOf(at));
+        check(b!=null&&b.trueHealth()==MythicalBeast.HEALTH&&b.getAttributeValue(Attributes.ATTACK_DAMAGE)==MythicalBeast.ATTACK,"prism tier");
+        try {
+            check(Arrival.arrive(Arrival.NACREVEIL,w,b.position().add(10,0,0))==null,"duplicate arrival");
+            var mark=dummy(w,at.offset(0,0,8)); var evade=dummy(w,at.offset(0,0,-12));
+            b.tickCount=1;b.setYRot(0);b.setTarget(mark);
+            mark.snapTo(b.getX(),b.getY(),b.getZ()+5,0,0);
+            b.begin(Nacreveil.Move.BITE);b.moveTicks=16;b.think(w);
+            check(mark.getHealth()<mark.getMaxHealth(),"bite did not hit");
+            mark.setHealth(1024);mark.damageCooldownTime=0;mark.setOnGround(true);
+            b.begin(Nacreveil.Move.PINCER);b.moveTicks=22;b.think(w);
+            check(mark.getHealth()<mark.getMaxHealth(),"pincer did not hit");
+            mark.setHealth(1024);mark.damageCooldownTime=0;
+            mark.snapTo(b.getX(),b.getY(),b.getZ()+8,0,0);
+            b.begin(Nacreveil.Move.NONE);b.setEnergy(0);
+            b.hurtPart(w,Anatomy.Zone.HEAD,w.damageSources().mobAttack(mark),60);
+            b.damageCooldownTime=0;b.hurtPart(w,Anatomy.Zone.HEAD,w.damageSources().mobAttack(mark),60);
+            check(b.facetCount()==1&&b.energy()==12.5f,"repeat angle fed facets or failed to engrave");
+            Vec3 lane=b.position().add(new Vec3(0,0,1).yRot((float)Math.toRadians(23)).scale(12));
+            mark.snapTo(lane.x,lane.y,lane.z,0,0);
+            b.arm(w,false,mark.position());check(b.rayCount()==2,"one facet did not split");
+            b.release(w,false);check(mark.getHealth()<mark.getMaxHealth()&&evade.getHealth()==evade.getMaxHealth()&&b.facetCount()==0,"refracted lane missed or hit safe area");
+            mark.damageCooldownTime=0;mark.setHealth(1024);
+            for(int i=0;i<8;i++)b.engrave(b.position().add(new Vec3(0,0,1).yRot((float)(i*Math.PI/4)).scale(8)));
+            check(b.facetCount()==8&&b.energy()==100,"eight directions did not fill prism");
+            var output=net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING,w.registryAccess());
+            b.addAdditionalSaveData(output);
+            var copy=Mythical.NACREVEIL.get().create(w,EntitySpawnReason.COMMAND);
+            copy.readAdditionalSaveData(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING,w.registryAccess(),output.buildResult()));
+            check(copy.facetCount()==0&&copy.rayCount()==0&&copy.energy()==0,"reload retained transient attacks");
+            b.arm(w,true,mark.position());check(b.rayCount()==16,"full prism did not split 8 angles");
+            b.release(w,true);
+            check(b.facetCount()==0&&b.rayCount()==0&&b.energy()==0&&b.now()==Nacreveil.Move.WINDED&&mark.getHealth()<mark.getMaxHealth(),"Kaleidoscope failed");
+            float hp=b.getHealth();b.breakOpen(w);check(b.now()==Nacreveil.Move.CRACKED&&hp-b.getHealth()>=b.getMaxHealth()*.049,"prism did not fracture");
+            b.setHealth(1);b.damageCooldownTime=0;b.hurtPart(w,Anatomy.Zone.HEAD,w.damageSources().mobAttack(mark),100000);
+            check(b.isDeadOrDying(),"Nacreveil would not die");
+            for(int i=0;i<140&&!b.isRemoved();i++)b.tickDeath();
+            check(b.isRemoved()&&Ledger.of(w).rest("nacreveil",w.getGameTime())>Mythical.REST-100,"prism rest failed");
+            int hearts=w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new AABB(at).inflate(18),e->e.getItem().is(Mythical.PRISMHEART.get())).size();
+            check(hearts==1,"incorrect heart payout "+hearts);
+            var p=eternia.dev.Mock.join(w,"prism",at.getX()+.5,at.getY()+1,at.getZ()+.5);
+            try {
+                var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+                var shard=new net.minecraft.world.item.ItemStack(Mythical.PRISM_SHARD.get(),2);p.setItemInHand(hand,shard);
+                check(Mythical.PRISM_SHARD.get().use(w,p,hand).consumesAction()&&shard.getCount()==1&&p.hasEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY)&&p.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION),"shard use");
+                var heart=new net.minecraft.world.item.ItemStack(Mythical.PRISMHEART.get());p.setItemInHand(hand,heart);
+                check(Mythical.PRISMHEART.get().use(w,p,hand).consumesAction()&&heart.getCount()==1&&p.hasEffect(net.minecraft.world.effect.MobEffects.RESISTANCE)&&p.hasEffect(net.minecraft.world.effect.MobEffects.ABSORPTION),"heart use");
+                check(!Mythical.PRISMHEART.get().use(w,p,hand).consumesAction(),"heart cooldown");
+            } finally {eternia.dev.Mock.leave(p);}
+            return "Nacreveil: cold home, eight facets, split beams, safe lane, reload transient state, one heart, both item uses OK";
+        } finally {b.discard();}
     }
 
     /** Empties the platform and forgets every beast. */

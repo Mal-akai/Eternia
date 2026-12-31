@@ -13,13 +13,14 @@ Everything marked *provisional* below is Claude's first draft and waits for the 
 | Aurelith | Mountains and badlands | Any time | 1 in 300 for each minute a player spends there, about five hours of play |
 | Ohmen | Plains, savannas, windswept hills | Only in a thunderstorm | 1 in 20 for each minute of storm |
 | Cindervow | Forests, birch forests, dark forests, taigas | Any time | 1 in 300 for each minute a player spends there |
+| Nacreveil | Snowy plains, ice spikes, snowy taiga, frozen peaks | Any time | 1 in 300 for each minute a player spends there |
 
 - It arrives 56 to 100 blocks from a player, on open, fairly level, dry ground with nothing built on it. Everyone within 200 blocks is told which way.
 - Only one of each lives at a time. A defeated one rests for seven Minecraft days.
 - **It is calm.** It wanders about, without a boss bar, until someone comes within 20 blocks or hurts it. Then it hunts them for up to 72 blocks, and calms down a minute after it loses them.
 - It leaves after five minutes with nobody within 72 blocks. If its land is unloaded for three Minecraft days, another may come and the old one is gone.
 - None come in the first five days of a world, in Peaceful, or outside the Overworld.
-- Homes are the biome tags `eternia:mythical/aurelith`  and `eternia:mythical/ohmen`, plus `eternia:mythical/cindervow`; everything else is at the top of `Arrival`.
+- Homes are the biome tags `eternia:mythical/aurelith`  and `eternia:mythical/ohmen`, plus `eternia:mythical/cindervow` and `eternia:mythical/nacreveil`; everything else is at the top of `Arrival`.
 
 *Provisional:* every number and both homes.
 
@@ -113,9 +114,27 @@ Like every other beast of its tier: 40,000 health, 60 attack, seven-day rest, on
 
 *Provisional:* name, moves, counterplay, loot and numerical balance. No ritual exists.
 
+## Nacreveil, the Prism Weaver
+
+A white and midnight-blue creature with a long snout, eight articulated spider legs, and a crown of refracting crystals. Its unique power is to record the **direction of an attack after it actually takes damage**. Distinct directions engrave facets; eight facets fill its Refraction bar. Repeated attacks from one direction do not add another facet.
+
+| Move | What it does |
+| --- | --- |
+| Bite | A forward jaw sweep. |
+| Pincer | A ground pulse; jump clear. |
+| Prism | The most recent facet splits into two fixed light lanes. The warning lasts 1.6 seconds. Move between the beams or behind solid cover. |
+| Kaleidoscope | Full Refraction splits eight facets into sixteen lanes; a 3.4-second warning, one hit maximum per creature even where lanes overlap. Empties Refraction and leaves it winded. |
+| Prism fractured | Eighteen crystal hits (double during Kaleidoscope) fracture its prism, cancel the warning, cost 5% of its life, and expose it to additional damage for eight seconds. It must recover before fracturing again. |
+
+No terrain is broken or placed. Directions and warnings are transient and safely clear when saved and reloaded; fracture cooldown persists. There is only one Nacreveil per world, no ritual, and it shares the 40,000 health, 60 attack and seven-day rest of its peers.
+
+**Prism Shard:** Night Vision and Invisibility for 15 seconds; consumed on use. **Prismheart:** Resistance II and Absorption II for 10 seconds, once a minute, reusable. One heart per victory, 12–20 shards, 12–24 amethyst blocks and 12–24 quartz blocks.
+
+*Provisional:* name, loot, move tuning and habitat.
+
 ## Commands (operators)
 
-- `/mythical summon aurelith` or `ohmen` or `cindervow`
+- `/mythical summon aurelith` or `ohmen` or `cindervow` or `nacreveil`
 - `/mythical energy <0-100>`, `/mythical break` (Bankrupt or Grounded at once), `/mythical move <name>`: for every beast that is awake.
 - `/mythical wake` ends their rest, so they can come again at once.
 
