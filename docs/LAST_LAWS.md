@@ -62,6 +62,7 @@ Asked for by GOD/Noxys, 31 Dec 2026: "get to work and do as much as possible". T
 
 - `eternia.unique.Rule`: something a skill keeps true for a while, for its holder or a ring. It ends with its time, and when its holder dies, leaves, changes dimension or ability. It never reaches into a safe place. What it lends to a body (`lend`, `part`) goes back by itself.
 - `eternia.unique.LastLaws` lists the classes and holds what they share. Skills never strike animals and villagers that mind their own business (`Rule.foe`).
+- **Players:** someone you aren't fighting counts as a friend: rings heal them and don't burn them, team or no team. A duel, or a blow in the last 30 seconds, makes you two rivals (`Laws.rivals`); magic rings can't keep a quarrel going by themselves. Aimed skills still hit whoever you aim at.
 - What a rule costs its own holder (`price`) never kills them.
 - `Rule.mutes` is why somebody can't use skills now; `Progress.cast` asks it. `Progress.hurry` moves recharge times.
 - Bosses keep their size, are not thrown or held, and may leave a ring that holds everyone else.

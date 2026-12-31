@@ -41,7 +41,7 @@ public final class LastLawTest {
         var at = level.getRespawnData().pos();
         var p = Mock.join(level, "last_laws", at.getX() + .5, level.getMaxY() - 40, at.getZ() + .5);
         try {
-            var wrong = alone(p, () -> { every(); each(); more(); rest(); });
+            var wrong = alone(p, () -> { every(); each(); more(); rest(); two(level); });
             return "last laws " + (wrong.isEmpty() ? "OK: " + HARM.size() + " abilities" : "FAILED " + wrong);
         } catch (Throwable t) { return "last laws FAILED stopped: " + t + " at " + List.of(t.getStackTrace()).stream().limit(5).toList(); }
         finally { Mock.leave(p); }
@@ -215,5 +215,21 @@ public final class LastLawTest {
             boolean ok = cast(Springs.FEAST, 3) && p.getInventory().countItem(Items.WHEAT) >= 1 && l.getBlockState(q).is(Blocks.WHEAT) && !((net.minecraft.world.level.block.CropBlock) Blocks.WHEAT).isMaxAge(l.getBlockState(q)) && refused(Springs.FEAST, 3);
             l.setBlock(q, Blocks.AIR.defaultBlockState(), 2); floor(); p.getInventory().clearContent(); return ok; });
         check("leftovers feed you", () -> { be(Springs.FEAST, 1000); var a = foe(0, 3); cast(Springs.FEAST, 4); p.setHealth(5); a.setHealth(1); hit(p, a, 9); return p.getHealth() >= 7.9; });
+    }
+
+    // ---- two players ----
+
+    private static void two(ServerLevel level) {
+        var o = Mock.join(level, "last_laws_friend", home.x + 1, home.y, home.z + 3);
+        o.getAttribute(eternia.power.Stats.DODGE).setBaseValue(-100); o.getAttribute(Attributes.MAX_HEALTH).setBaseValue(400);
+        try {
+            check("a ring spares and heals the player next to you", () -> { be(Springs.WELL, 1000); var a = foe(0, 3); o.teleportTo(home.x + 1, home.y, home.z + 3); o.setHealth(10); cast(Springs.WELL, 5); pass(41); return o.getHealth() > 12 && a.getHealth() < 90; });
+            check("a foe's ring silences you, a friend's doesn't", () -> { be(Hushes.HUSH, 1000); o.setHealth(o.getMaxHealth()); cast(Hushes.HUSH, 5); boolean free = Uniques.muted(o) == null; hit(o, p, 1); return free && Uniques.muted(o) != null; });
+            check("once you two fight, it burns them and heals you alone", () -> { be(Springs.WELL, 1000); Laws.forgetAll(); o.setHealth(o.getMaxHealth()); hit(o, p, 2); cast(Springs.WELL, 5); float was = o.getHealth(); pass(41); return Rule.foe(p, o) && o.getHealth() < was; });
+            check("a grudge is over after half a minute, ring or no ring", () -> { be(Springs.WELL, 1000); Laws.forgetAll(); hit(o, p, 2); o.setHealth(o.getMaxHealth()); cast(Springs.WELL, 5); pass(601); return !Rule.foe(p, o); });
+            check("airplane mode holds for both", () -> { be(Hushes.NOISE, 1000); Laws.forgetAll(); cast(Hushes.NOISE, 2); return Uniques.muted(o) != null && Uniques.muted(p) != null; });
+            check("friends of a haven can't be hurt", () -> { be(Havens.HAVEN, 1000); Laws.forgetAll(); var a = foe(0, 3); o.setHealth(o.getMaxHealth()); cast(Havens.HAVEN, 5); return hit(a, o, 5) == 0; });
+            check("covering a friend costs you", () -> { be(Havens.LEGION, 1000); Laws.forgetAll(); var a = foe(0, 3); o.setHealth(o.getMaxHealth()); float was = hit(a, o, 6); o.setHealth(o.getMaxHealth()); cast(Havens.LEGION, 4); float now = hit(a, o, 6); pass(2); return about(now, was * .4) && p.getHealth() < p.getMaxHealth(); });
+        } finally { Mock.leave(o); }
     }
 }

@@ -74,7 +74,7 @@ final class Laws {
         bus.addListener(EventPriority.LOWEST, (LivingDamageEvent.Pre e) -> { if (e.getEntity().level() instanceof ServerLevel && !e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) Rule.soakAll(e); });
         bus.addListener((LivingDamageEvent.Post e) -> {
             if (!(e.getEntity().level() instanceof ServerLevel)) return;
-            Encore.dealt(e); Even.dealt(e); Snip.dealt(e); No.dealt(e); NextLaws.dealt(e); ThirdLaws.dealt(e); Rule.dealtAll(e);
+            quarrel(e); Encore.dealt(e); Even.dealt(e); Snip.dealt(e); No.dealt(e); NextLaws.dealt(e); ThirdLaws.dealt(e); Rule.dealtAll(e);
         });
         bus.addListener(EventPriority.LOW, (LivingHealEvent e) -> {
             if (e.getEntity().level() instanceof ServerLevel && (No.unhealed(e.getEntity()) || Snip.unhealed(e.getEntity()) || NextLaws.unhealed(e.getEntity()))) e.setCanceled(true);
@@ -140,7 +140,7 @@ final class Laws {
         Borrow.leave(p); Encore.leave(p); Simon.leave(p); Snip.leave(p); No.leave(p); Even.leave(p); Sea.leave(p); Lights.leave(p); NextLaws.leave(p); ThirdLaws.leave(p); FourthLaws.leave(p); Rule.leave(p);
     }
     /** Launch test only. */
-    static void forgetAll() { QUEUE.clear(); Borrow.forgetAll(); Encore.forgetAll(); Simon.forgetAll(); Snip.forgetAll(); No.forgetAll(); Even.forgetAll(); Sea.forgetAll(); Lights.forgetAll(); NextLaws.forgetAll(); ThirdLaws.forgetAll(); FourthLaws.forgetAll(); Rule.forgetAll(); }
+    static void forgetAll() { QUEUE.clear(); FEUDS.clear(); Borrow.forgetAll(); Encore.forgetAll(); Simon.forgetAll(); Snip.forgetAll(); No.forgetAll(); Even.forgetAll(); Sea.forgetAll(); Lights.forgetAll(); NextLaws.forgetAll(); ThirdLaws.forgetAll(); FourthLaws.forgetAll(); Rule.forgetAll(); }
 
     // ---- what they share ----
 
@@ -159,8 +159,24 @@ final class Laws {
     static boolean friend(ServerPlayer p, LivingEntity e) { return e == p || p.isAlliedTo(e) || pet(p, e) || e instanceof ServerPlayer o && !p.canHarmPlayer(o); }
     static List<LivingEntity> foes(ServerPlayer p, double r) { return Abilities.foes(p, r).stream().filter(e -> !Doubles.is(e) && !friend(p, e)).toList(); }
     static LivingEntity foe(ServerPlayer p, double range) { var t = Abilities.target(p, range); return t == null || Doubles.is(t) || friend(p, t) ? null : t; }
-    /** The player, every player near them and their own animals. */
-    static List<LivingEntity> company(ServerPlayer p, double r) { return around(p.level(), p.position(), r).stream().filter(e -> e == p || e instanceof ServerPlayer || p.isAlliedTo(e) || pet(p, e)).toList(); }
+    /** Two players who are fighting: in a duel, or one has struck the other in the last 30 seconds. */
+    private static final int GRUDGE = 600;
+    private static final Map<java.util.Set<java.util.UUID>, Long> FEUDS = new java.util.HashMap<>();
+    static boolean rivals(ServerPlayer p, ServerPlayer o) {
+        if (p == o) return false;
+        if (eternia.combat.Duel.between(p, o)) return true;
+        Long last = FEUDS.get(java.util.Set.of(p.getUUID(), o.getUUID()));
+        return last != null && Uniques.now(p.level()) - last < GRUDGE && p.canHarmPlayer(o);
+    }
+    /** A ring that burns both of them must not keep a quarrel alive for ever: magic starts one, but only blows and shots make it last. */
+    private static void quarrel(LivingDamageEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer v) || !(e.getSource().getEntity() instanceof ServerPlayer by) || v == by || e.getInflictedDamage() <= 0) return;
+        if (rivals(by, v) && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC)) return;
+        FEUDS.values().removeIf(at -> Uniques.now(v.level()) - at >= GRUDGE);
+        FEUDS.put(java.util.Set.of(v.getUUID(), by.getUUID()), Uniques.now(v.level()));
+    }
+    /** The player, every player near them who isn't fighting them, and their own animals. */
+    static List<LivingEntity> company(ServerPlayer p, double r) { return around(p.level(), p.position(), r).stream().filter(e -> e == p || e instanceof ServerPlayer o && !rivals(p, o) || p.isAlliedTo(e) || pet(p, e)).toList(); }
     static List<LivingEntity> around(ServerLevel l, Vec3 at, double r) {
         return l.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r + 1), e -> e.isAlive() && !(e instanceof ArmorStand) && !eternia.death.Fallen.figure(e) && !Doubles.is(e) && e.position().distanceToSqr(at) <= r * r
             && !(e instanceof ServerPlayer o && (o.isSpectator() || o.isCreative())));

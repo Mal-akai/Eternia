@@ -78,6 +78,7 @@ public final class Duel {
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { var f = FIGHTS.get(e.getEntity().getUUID()); if (f != null) finish(f, f.other(e.getEntity()), " left"); });
     }
 
+    public static boolean between(Player a, Player b) { var f = FIGHTS.get(a.getUUID()); return f != null && f == FIGHTS.get(b.getUUID()); }
     public static boolean fighting(Player p) { return FIGHTS.containsKey(p.getUUID()); }
 
     private static int no(CommandSourceStack s, String why) { s.sendFailure(Component.literal(why)); return 0; }

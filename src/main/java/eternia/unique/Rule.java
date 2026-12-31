@@ -85,10 +85,11 @@ abstract class Rule {
     }
 
     static boolean quiet(LivingEntity e) { return !(e.level() instanceof ServerLevel l) || Zones.at(l, e.position()) == Zones.Zone.SAFE; }
-    /** Someone these skills may strike without being aimed at: never a friend, a cow or a villager minding their own business. */
+    /** Someone these skills may strike without being aimed at: never a friend, a player you are not fighting, a cow or a villager minding their own business. */
     static boolean foe(ServerPlayer p, LivingEntity e) {
         if (Laws.friend(p, e)) return false;
-        if (e instanceof ServerPlayer || e instanceof Enemy || !(e instanceof Mob m)) return true;
+        if (e instanceof ServerPlayer o) return Laws.rivals(p, o);   // someone you travel with, unless you two are fighting
+        if (e instanceof Enemy || !(e instanceof Mob m)) return true;
         return m.getTarget() != null || m.getLastHurtByMob() == p || !(m instanceof AgeableMob || m instanceof AmbientCreature || m instanceof WaterAnimal);
     }
     static List<LivingEntity> foes(ServerPlayer p, Vec3 at, double r) { return Laws.around(p.level(), at, r).stream().filter(e -> foe(p, e) && !quiet(e)).toList(); }
