@@ -1496,6 +1496,18 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     private boolean haveYaw;
     private int airFrames;
     private boolean running,descending;
+    /** Client only: a dragon for a picture on a page, asleep. It is never put in the world; {@link #act} moves it. */
+    public static InfernoDragon actor(Level level){
+        var d=new InfernoDragon(Dragonkind.INFERNO.get(),level);
+        d.setOnGround(true);d.entityData.set(MOOD,6);d.dream=d.priorDream=1;
+        return d;
+    }
+    /** One tick of the actor: sound asleep, or up and breathing fire at whoever woke it. */
+    public void act(boolean awake){
+        tickCount++;
+        entityData.set(MOOD,awake?0:6);entityData.set(ACTION,awake?2:0);
+        priorDream=dream;dream=Roost.sleep(dream,!awake);
+    }
     private void observeMotion(){
         if(!haveYaw){renderYaw=yBodyRot;haveYaw=true;}
         priorYaw=renderYaw;

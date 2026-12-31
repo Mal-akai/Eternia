@@ -222,6 +222,7 @@ public final class Fun {
     }
 
     /** Big words on the player's screen. */
+    public static Item minikin(String kind) { return MINIKIN_ITEMS.get(kind).get(); }
     public static void cheer(ServerPlayer p, String title, String line, int color) { if (p.connection != null) PacketDistributor.sendToPlayer(p, new Cheer(title, line, color)); }
 
     // ---- commands ---------------------------------------------------------------------------------------------------
