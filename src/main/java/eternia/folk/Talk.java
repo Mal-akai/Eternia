@@ -82,7 +82,7 @@ final class Talk {
             if (c.sells()) out.add(o("shop", "Show me your goods", "buy and sell"));
             switch (who.role()) {
                 case "cook" -> out.add(o("meal", "A hot meal, please", cost(p, who, MEAL) + ", heals over time"));
-                case "wagoner", "harbourmaster" -> { for (String to : Town.trips(p.level(), who.city(), who.role())) out.add(o("ride:" + to, "Take me to " + Town.called(to), Town.homeward(who.city(), to) ? "free, nobody is left behind" : rides(p, to) == 0 ? "the first ride is free" : cost(p, who, RIDE))); }
+                case "wagoner", "harbourmaster", "broker" -> { for (String to : Town.trips(p.level(), who.city(), who.role())) out.add(o("ride:" + to, "Take me to " + Town.called(to), Town.homeward(who.city(), to) ? "free, nobody is left behind" : rides(p, to) == 0 ? "the first ride is free" : cost(p, who, RIDE))); }
                 case "innkeeper" -> { out.add(o("meal", "A hot meal, please", cost(p, who, MEAL) + ", heals over time")); out.add(o("night", "A bed for a while", Bonds.done(p, "inn", "night") ? "tomorrow again" : cost(p, who, NIGHT) + ", full Mana and Stamina")); }
                 case "healer" -> out.add(o("heal", "Heal me", Bounties.rankOf(p) < AUDIENCE ? "free for you" : cost(p, who, HEAL)));
                 case "smith" -> out.add(o("mend", "Mend what I'm holding", mendable(p) ? cost(p, who, mendCost(p.getMainHandItem())) : "hold something worn"));
@@ -360,7 +360,7 @@ final class Talk {
     private static int rides(ServerPlayer p, String to) { return Bonds.with(p, ticket(to)).getIntOr("rides", 0); }
     /** The wagon and the barge between the cities. The first ride out is free, and so is every ride back: nobody is stranded without a coin. */
     private static void ride(ServerPlayer p, AbstractVillager v, Persona who, String to) {
-        boolean boat = !who.role().equals("wagoner");
+        boolean boat = who.role().equals("harbourmaster");
         if (!Town.trips(p.level(), who.city(), who.role()).contains(to)) { show(p, v, boat ? "Not today. {-The water is closed.}" : "Not today. {-The road is closed.}"); return; }
         if (p.isPassenger() || p.getVehicle() != null) { show(p, v, "One thing at a time. **Get down from that** first."); return; }
         boolean home = Town.homeward(who.city(), to); int n = rides(p, to);
@@ -416,10 +416,11 @@ final class Talk {
     static final Map<String, Map<String, String>> WAYS = new HashMap<>();
     private static void ways(String city, String... all) { var to = new java.util.LinkedHashMap<String, String>(); for (int i = 0; i < all.length; i += 2) to.put(all[i], all[i + 1]); WAYS.put(city, to); }
     static {
-        ways("ordel", "commons", "The Commons Hall", "clinic", "The clinic", "inn", "The inn", "guild", "The Guild", "bank", "The bank", "market", "The market", "smithy", "The smithy", "mason", "Bricks and slates", "dispensary", "The dispensary", "kitchen", "The public kitchen", "seedhouse", "The seed house", "mill", "The mill", "quay", "The boats", "wagons", "The wagons to Veyr");
-        ways("thessa", "exchange", "The Exchange", "berths", "The ferry", "clinic", "The clinic", "inn", "The inn", "guild", "The Guild", "bank", "The bank", "market", "The market", "smithy", "The smithy", "court", "The bricklayer", "chandler", "The chandlery", "glassworks", "The glassworks", "shipyard", "The ships on the slips", "highstore", "The High Store", "gardens", "The Wind Gardens", "light", "The light");
+        ways("ordel", "commons", "The Commons Hall", "clinic", "The clinic", "inn", "The inn", "guild", "The Guild", "bank", "The bank", "market", "The market", "smithy", "The smithy", "mason", "Bricks and slates", "dispensary", "The dispensary", "kitchen", "The public kitchen", "seedhouse", "The seed house", "mill", "The mill", "quay", "The boats", "wagons", "The wagons");
+        ways("thessa", "exchange", "The Exchange", "berths", "The ferry", "clinic", "The clinic", "inn", "The inn", "guild", "The Guild", "bank", "The bank", "market", "The market", "smithy", "The smithy", "court", "The bricklayer", "chandler", "The chandlery", "glassworks", "The glassworks", "shipyard", "The ships on the slips", "highstore", "The High Store", "gardens", "The Wind Gardens", "light", "The light", "brokers", "The carts to Harth");
+        ways("harth", "exchange", "The Exchange", "wagons", "The wagons", "clinic", "The clinic", "inn", "The inn", "guild", "The Guild", "bank", "The bank", "market", "The market", "smithy", "The smithy", "joiner", "Boards and beams", "roadstore", "Stones and shingles", "sawmill", "The sawmill", "wheelwright", "The cartwright", "saddler", "The saddler", "wayhouse", "The Wayhouse", "courier", "The courier", "court", "The Bound Stones");
         ways("veyr", "guild", "The Guild", "infirmary", "The infirmary", "inn", "The inn", "bank", "The bank", "forge", "The forge", "market", "The market", "library", "The library", "training", "The training yard", "theatre", "The theatre", "palace", "The palace", "wagons", "The wagons to Ordel and Keldran");
-        ways("keldran", "assembly", "The Assembly Forge", "kitchen", "The Kitchen of Moss", "clinic", "The clinic", "inn", "The inn", "guild", "The Guild", "bank", "The bank", "market", "The market", "smithy", "The smithy", "mason", "Basalt and clay tiles", "bramble", "Bramble's", "assay", "The Assay Hall", "seeds", "The Seed House", "mine", "The mine", "memorial", "The memorial", "lookout", "The lookout", "wagons", "The wagons to Veyr");
+        ways("keldran", "assembly", "The Assembly Forge", "kitchen", "The Kitchen of Moss", "clinic", "The clinic", "inn", "The inn", "guild", "The Guild", "bank", "The bank", "market", "The market", "smithy", "The smithy", "mason", "Basalt and clay tiles", "bramble", "Bramble's", "assay", "The Assay Hall", "seeds", "The Seed House", "mine", "The mine", "memorial", "The memorial", "lookout", "The lookout", "wagons", "The wagons");
     }
     private record Trail(List<Vec3> dots, long until) {}
     private static final Map<UUID, Trail> TRAILS = new HashMap<>();

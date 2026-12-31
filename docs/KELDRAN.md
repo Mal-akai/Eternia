@@ -24,7 +24,7 @@ x and z count from the Common Anvil, before turning. The city is a bowl that ope
 48 homes stand in rows along the streets.
 
 ## Getting there
-The **wagoner** at Veyr's stables, by the south gate, drives to Ordel and to Keldran. The first ride to each is free, then 1 silver; the way back is always free. The road to Harth is only talked about until Harth stands.
+The **wagoner** at Veyr's stables, by the south gate, drives to Ordel and to Keldran. The first ride to each is free, then 1 silver; the way back is always free. From Keldran the wagoner also goes to [Harth](HARTH.md).
 
 ## People
 198 people, 19 of them named, with 29 favours, city news and stories of their own. They live by the rules in [PEOPLE.md](PEOPLE.md). Tavren Underhill, Keldran's envoy, lives in Veyr and carries messages between the two. Players can't rule Keldran, and Veyr's Merit does not count here.

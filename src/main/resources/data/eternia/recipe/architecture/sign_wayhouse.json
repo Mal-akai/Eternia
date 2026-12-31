@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:birch_slab",
+    "minecraft:white_wool"
+  ],
+  "result": {
+    "id": "eternia:sign_wayhouse",
+    "count": 2
+  }
+}

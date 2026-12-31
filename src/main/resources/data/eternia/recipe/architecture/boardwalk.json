@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_planks",
+    "minecraft:oak_planks",
+    "minecraft:gravel"
+  ],
+  "result": {
+    "id": "eternia:boardwalk",
+    "count": 3
+  }
+}

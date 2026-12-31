@@ -100,7 +100,7 @@
   "wagoner": {
    "title": "Wagoner",
    "about": ["Keldran to Veyr, Veyr to Keldran. Down is quick. Up is a conversation with a horse."],
-   "tip": ["**The ride to Veyr is always free.** Coming up here costs **1 silver** after the first time."],
+   "tip": ["**The ride to Veyr is always free.** Coming up here costs **1 silver** after the first time.", "I go to **Harth** too, down in the forest. First ride free."],
    "work": ["Brakes! BRAKES!", "Easy. It's only a hill."]
   },
   "wheelwright": {

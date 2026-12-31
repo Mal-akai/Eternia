@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/palisade"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/palisade",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/palisade",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/palisade",
+      "y": 270
+    }
+  }
+}

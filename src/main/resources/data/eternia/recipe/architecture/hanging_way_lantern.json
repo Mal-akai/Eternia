@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:birch_planks",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:hanging_way_lantern",
+    "count": 1
+  }
+}

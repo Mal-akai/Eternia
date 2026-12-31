@@ -1,0 +1,825 @@
+{
+ "_doc": "The named people of Harth, from docs/lore/HARTH.md. Same rules as cast.json: ids never change, saves and friendships use the slots. Jessa Whitlock lives in Veyr and is not here twice.",
+ "city": "harth",
+ "government": "free_charter",
+ "people": {
+  "mira": {
+   "slot": "harth_mira",
+   "name": "Mira Fenbrook",
+   "title": "Convener of the Road Council",
+   "role": "official",
+   "temper": "cheerful",
+   "kin": "Rennet",
+   "size": 1.0,
+   "look": "2 tied 0 1 - roadcoat 1",
+   "holds": "minecraft:book",
+   "hello": [
+    "Which way are you going? No wrong answers. Two bad ones.",
+    "Come in! There's no door. We argued about the door for a year and then we didn't build one."
+   ],
+   "about": [
+    "Fourteen delegates picked me, for one year. I schedule the shouting.",
+    "My gift tells me which way things point, if they're close. I can find a crooked wheel. I cannot find my keys."
+   ],
+   "tip": [
+    "**All three roads meet here**, and none of them has a lock. The **distance stone** in the middle tells you how far you've come.",
+    "The road is yours. {-The loading yard isn't.} Ask first."
+   ],
+   "chat": [
+    "A signature isn't worth much if people can't afford to refuse.",
+    "A broken bridge settles an argument faster than any arbiter.",
+    "I got eight votes for a new plank last week. EIGHT. I framed the plank.",
+    "Silas wants to pay more so he can say more. Lena wants him to pay more and say less. I'd like a sandwich."
+   ],
+   "work": [
+    "One at a time! In any order! But ONE!",
+    "Is that a yes, or is that a cough?",
+    "Eight votes. I need eight votes."
+   ],
+   "ask": [
+    [
+     "Who rules Harth?",
+     "{-Nobody.} Seven wards lend us a job at a time, and they can take it back. There are **fourteen seats** here and they're all equally uncomfortable. I checked."
+    ],
+    [
+     "What is the Road Compact?",
+     "A paper that says who mends the roads. **Every ward pays in, everyone can read the bill.** Half of them say it's too much. The other half say it's too little. That's how I know it's nearly right."
+    ],
+    [
+     "Why is the ring on your flag open?",
+     "So you can leave. A good agreement has room for goodbye."
+    ]
+   ]
+  },
+  "bracken": {
+   "slot": "harth_bracken",
+   "name": "Silas Bracken",
+   "title": "Carrier of the Long Yard",
+   "role": "merchant",
+   "temper": "proud",
+   "kin": "Hob",
+   "size": 1.03,
+   "look": "1 parted 6 0 full merchant 8",
+   "holds": "minecraft:clock",
+   "hello": [
+    "Forty wagons. I know every one by the squeak.",
+    "You're standing where a cart was supposed to be. It's late. You're lucky."
+   ],
+   "about": [
+    "My father had one cart and a cough. I have forty carts and his cough."
+   ],
+   "tip": [
+    "Buy the **good axle**. You'll cry once instead of every week.",
+    "I buy and sell for the road. {+Fair scale.} Lena checks it. Twice."
+   ],
+   "chat": [
+    "The road can't be repaired with speeches.",
+    "If I pay for half the bridge, I'd like half a say. People act as if I'd asked for half the river.",
+    "When the winter came, whose wagons ran? I'm not bragging. I'm billing.",
+    "Lena Ashford called me a monopoly. I had to look it up. I was hurt, and then I was a bit flattered."
+   ],
+   "work": [
+    "Wheels don't turn on opinions!",
+    "Who loaded this? A POET?"
+   ],
+   "ask": [
+    [
+     "Do you want to own the road?",
+     "No! I want it **mended**. If my name were on a very small sign, that would be nice. Tasteful. Bronze."
+    ]
+   ]
+  },
+  "lena": {
+   "slot": "harth_lena",
+   "name": "Lena Ashford",
+   "title": "Secretary of the Small Wheels",
+   "role": "official",
+   "temper": "brave",
+   "kin": "Tavi",
+   "size": 0.97,
+   "look": "3 short 3 1 - tunic 1",
+   "holds": "minecraft:writable_book",
+   "hello": [
+    "One cart or forty, same road. What do you need?",
+    "If that's from Silas, put it on the pile. The other pile. The one by the fire."
+   ],
+   "about": [
+    "There are thirty-one carters in my union and we own twenty-eight carts between us. Don't do the maths."
+   ],
+   "tip": [
+    "**Read the rate before you load.** If it isn't on the board, it isn't a rate, it's a mood.",
+    "Three small carts carry as much as a big one, and {+only one of them can break}."
+   ],
+   "chat": [
+    "The public road isn't your loading yard.",
+    "Silas isn't a bad man. He's a big man in a small lane.",
+    "I know what I'm against. Mira keeps asking what I'm FOR. It's very unfair of her.",
+    "We carried a mill wheel once. Nine of us. It took a week and we're still not allowed to say who dropped it."
+   ],
+   "work": [
+    "Who's next on the board?",
+    "Same pay, same day!"
+   ],
+   "ask": [
+    [
+     "What do you want?",
+     "**No gate on the road and no price on asking.** Charge for the crane, charge for the shed. Never for walking."
+    ],
+    [
+     "And who pays for the big bridge?",
+     "...I'm working on that. Don't tell Silas I said that."
+    ]
+   ]
+  },
+  "rook": {
+   "slot": "harth_rook",
+   "name": "Rook Vell",
+   "title": "Delegate of Mossgate",
+   "role": "official",
+   "temper": "grumpy",
+   "kin": "Nila",
+   "size": 1.04,
+   "look": "4 shaggy 1 5 full hunter 8",
+   "holds": "minecraft:stick",
+   "hello": [
+    "Wipe your feet. On the way OUT. That's good soil.",
+    "Shh. ...No, nothing. I just like it quiet."
+   ],
+   "about": [
+    "I count trees for a living. People think it's restful. {-They come back with fewer.}"
+   ],
+   "tip": [
+    "Cut a tree, **plant two**. One's for the deer. The deer have no manners.",
+    "A coppiced ash comes back for a hundred years. Cut it right and it forgives you."
+   ],
+   "chat": [
+    "Count leaves as well as loads.",
+    "Everyone wants a bridge. Nobody asks the oak.",
+    "They say I care more for trees than for roads. What do they think the road is MADE of?",
+    "That stump has a number. They all have numbers. Some have names. Don't tell the council."
+   ],
+   "work": [
+    "Four hundred and six. Four hundred and sev... who moved?",
+    "That one's not ready. Come back in nine years."
+   ],
+   "ask": [
+    [
+     "What is the Green Mark?",
+     "A stamp on the log. It says **where it grew and who planted the next one**. No mark, no sale. Two men tried to paint it on. It was the wrong green."
+    ]
+   ]
+  },
+  "anwen": {
+   "slot": "harth_anwen",
+   "name": "Anwen Heddle",
+   "title": "Senior Arbiter",
+   "role": "official",
+   "temper": "proud",
+   "kin": "Merric",
+   "size": 0.98,
+   "look": "0 bob 7 3 - robe 10",
+   "holds": "minecraft:book",
+   "hello": [
+    "Sit. You will both be heard. Yes, there's only one of you. We'll wait.",
+    "I have heard every excuse. I am hoping for a new one."
+   ],
+   "about": [
+    "Thirty years on this bench. I have never once raised my voice. {-People find that worse.}"
+   ],
+   "tip": [
+    "**Keep a copy.** Of everything. If you remember one thing about Harth, keep a copy of it."
+   ],
+   "chat": [
+    "A rich man told me his time was valuable. I gave him the slow chair.",
+    "The poor man speaks to the end. So does the merchant. Then we have lunch, and then I decide.",
+    "I don't guess. I read."
+   ],
+   "work": [
+    "Continue.",
+    "And where is the second copy?",
+    "That is not an answer, that is a sigh."
+   ],
+   "ask": [
+    [
+     "What happens here?",
+     "Two people come in angry. **Three of us listen.** They go out just as angry, but at the paper. It's a great improvement."
+    ],
+    [
+     "What are the Bound Stones?",
+     "The two old stones by the door. The first bargain in Harth was made on them, before anyone had paper. They have never been wrong, but they are {-very} brief."
+    ]
+   ]
+  },
+  "merric": {
+   "slot": "harth_merric",
+   "name": "Merric Lark",
+   "title": "Arbiter of Loads",
+   "role": "official",
+   "temper": "grumpy",
+   "kin": "Yara",
+   "size": 1.02,
+   "look": "5 short 4 2 whiskers sash 4",
+   "holds": "minecraft:paper",
+   "hello": [
+    "How many? Don't say 'some'. SOME is not a number.",
+    "You said 'about a week'. Which week?"
+   ],
+   "about": [
+    "I drove a wagon for twelve years. I know exactly how a sack goes missing. It has legs. They're usually the driver's."
+   ],
+   "tip": [
+    "Say **'I was wrong'** in this room and it costs you half. Nobody ever believes me."
+   ],
+   "chat": [
+    "I was wrong in the spring. I wrote it on the board myself. In large letters. I felt marvellous.",
+    "'It fell off the wagon.' UP, madam? It fell UP?",
+    "Vague people make my ears ring."
+   ],
+   "work": [
+    "A number! Give me a number!",
+    "Half a barrel of WHAT?"
+   ]
+  },
+  "yara": {
+   "slot": "harth_yara",
+   "name": "Yara Flood",
+   "title": "Arbiter of Plain Words",
+   "role": "official",
+   "temper": "cheerful",
+   "kin": "Vellin",
+   "size": 1.0,
+   "look": "6 long 3 0 - gown 9",
+   "holds": "minecraft:feather",
+   "hello": [
+    "Hello! Do you want the long version or the one people read?",
+    "Come in, come in. We don't bite. Merric snaps a little."
+   ],
+   "about": [
+    "I taught school for ten years. This is the same, but the children are fifty and own mules."
+   ],
+   "tip": [
+    "If you can't explain a paper to a child, {-don't sign it}. If the child laughs, {-run}."
+   ],
+   "chat": [
+    "I crossed out 'heretofore'. Anwen put it back. I crossed it out again. This is our love language.",
+    "The best verdict I ever wrote was four words: 'Give back the goat.'"
+   ],
+   "work": [
+    "In plain words, please.",
+    "No, 'whereas' is not a word. It's a cough."
+   ]
+  },
+  "rennet": {
+   "slot": "harth_rennet",
+   "name": "Rennet Wold",
+   "title": "Chief of the Waykeepers",
+   "role": "captain",
+   "temper": "brave",
+   "kin": "Mira",
+   "size": 1.05,
+   "look": "3 shaggy 0 1 full waykeeper 1",
+   "holds": "minecraft:compass",
+   "hello": [
+    "Dry boots? Water? Somebody who knows where you are? Good. Off you go.",
+    "You came by the wood road. I can tell. You've got wood in your hair."
+   ],
+   "about": [
+    "I've found sixty-two lost people. Sixty-one were glad. One was hiding from his wedding."
+   ],
+   "tip": [
+    "**Lost? Ask me or any of the watch** and we'll light the way.",
+    "{-The marked road ends at the last stone.} After that it's the forest's road, and the forest doesn't do signs."
+   ],
+   "chat": [
+    "I don't want heroes. I want spare blankets.",
+    "Every shelter on my map has a roof, a pot and a dry match. Somebody keeps stealing the match.",
+    "The palisade's only shoulder high. It isn't there to keep people out. It's there so you know when you've left."
+   ],
+   "work": [
+    "Bridge is good. Next bridge.",
+    "Who's got the spare lantern?"
+   ],
+   "ask": [
+    [
+     "Who do you work for?",
+     "The council, in writing. **Not the carriers.** A yard owner told me to arrest a man for owing him six copper. I lent the man six copper."
+    ],
+    [
+     "What does the open ring mean?",
+     "It's on every shelter we keep. **Ring on the door, bed behind it.** It's open so you can get out again."
+    ]
+   ]
+  },
+  "quillt": {
+   "slot": "harth_quillt",
+   "name": "Tavi Quill",
+   "title": "Clerk of the Free Hands",
+   "role": "official",
+   "temper": "shy",
+   "kin": "Lena",
+   "size": 0.96,
+   "look": "2 shaggy 1 3 - patched 4",
+   "holds": "minecraft:feather",
+   "hello": [
+    "Oh! Hello! Is it a long paper? I love a long paper. Sorry. Is it a BAD paper?",
+    "Mind the ink. It's on the chair. It's on me. Mind me."
+   ],
+   "about": [
+    "I read contracts out loud for people who can't. I do voices. I was asked to stop doing voices."
+   ],
+   "tip": [
+    "**Reading is free here.** Bring any paper. {-Bring it BEFORE you sign it.} People always bring it after."
+   ],
+   "chat": [
+    "I know the whole Freight Covenant by heart. Nobody has ever asked. You could ask.",
+    "I explained a contract for an hour and the man said, 'So, no?' And I said, 'So, no.' I should've started there.",
+    "There's a clause in there about geese. Nobody knows why. We're scared to take it out."
+   ],
+   "work": [
+    "...'and the party of the second part'... that's you. I think.",
+    "Smudge. That's a smudge. Or a comma. Oh no."
+   ],
+   "ask": [
+    [
+     "What's in my contract?",
+     "Three questions! **Who pays? When? And how do I get out?** If one's missing, it isn't a contract, it's a trap with nice handwriting."
+    ]
+   ]
+  },
+  "alder": {
+   "slot": "harth_alder",
+   "name": "Bren Aldertree",
+   "title": "Cartwright",
+   "role": "wheelwright",
+   "temper": "cheerful",
+   "kin": "Hob",
+   "size": 1.03,
+   "look": "5 short 8 0 full smith 0",
+   "holds": "minecraft:iron_axe",
+   "hello": [
+    "Bring her in! What's she doing? Wobbling? Aww.",
+    "Don't tell me it's fine. I can hear that it isn't fine."
+   ],
+   "about": [
+    "Other people's wheels, all day long. My own cart's been broken since spring."
+   ],
+   "tip": [
+    "**Grease** is cheaper than an axle. {-Everybody learns that once.}",
+    "Any wheel you see leaning on a wall in this town, I've met it."
+   ],
+   "chat": [
+    "My cousin had a workshop. He's got the debts and they've got the workshop. We're reading the paper again. Slowly.",
+    "A wheel's just a lot of wood that agreed on something.",
+    "Ordel says they make the best wheels. That's lovely for them."
+   ],
+   "work": [
+    "Round and round and... there. THERE's the wobble.",
+    "Hammer! No, the kind one!"
+   ],
+   "ask": [
+    [
+     "Whose wheel is missing?",
+     "A blue cart, three days ago, **one wheel short**. Silas says I took it off. I say it came in like that. Somewhere in this town there's a very honest wheel."
+    ]
+   ]
+  },
+  "emere": {
+   "slot": "harth_emere",
+   "name": "Elsi Mere",
+   "title": "Keeper of the Registry",
+   "role": "archivist",
+   "temper": "gossip",
+   "kin": "Anwen",
+   "size": 0.95,
+   "look": "1 tied 7 2 - clerk 10",
+   "holds": "minecraft:book",
+   "hello": [
+    "Quietly, dear. The papers are asleep.",
+    "You want an old one? I've got some VERY old ones. They're a bit rude."
+   ],
+   "about": [
+    "I've kept the Registry for forty years. Hollis Mere was my great-uncle. No, you don't get anything for it."
+   ],
+   "tip": [
+    "**Two copies of everything**: one here, one with you. If they disagree, {-somebody's been creative}."
+   ],
+   "chat": [
+    "They say the first agreement was made by three honest people. My grandmother said two. She never said which two.",
+    "I wasn't at the Fall, dear. I'm old, I'm not a monument.",
+    "Somebody spilled soup on the Bridge Accord. We kept the soup. It's evidence."
+   ],
+   "work": [
+    "Nineteen... twenty... where's twenty-one?",
+    "Lick your finger again and I'll scream."
+   ],
+   "ask": [
+    [
+     "What is the First Ledger?",
+     "Our first agreement: who carries, who pays, and **who may cross the bridge** (everyone). It's a copy. The real one was used to light a stove, in the first winter. By the man who wrote it. He said that's what it was FOR."
+    ]
+   ]
+  },
+  "nila": {
+   "slot": "harth_nila",
+   "name": "Nila Cedar",
+   "title": "Keeper of the Nursery",
+   "role": "forester",
+   "temper": "dreamy",
+   "kin": "Rook",
+   "size": 0.97,
+   "look": "3 tied 4 1 - farmer 1",
+   "holds": "minecraft:wooden_shovel",
+   "hello": [
+    "Careful! You nearly stepped on an oak. That one. The one that looks like a salad.",
+    "Hello! Do you want to meet two hundred trees? They're very small. It won't take long."
+   ],
+   "about": [
+    "I plant them, Rook counts them, and in eighty years somebody else sits under them. Best job in the world."
+   ],
+   "tip": [
+    "**Leave the little ones.** A forest is just patience with leaves on.",
+    "I sell **saplings** of nearly everything. Two for the price of being nice to them."
+   ],
+   "chat": [
+    "There's a man who can grow a tree in a breath. It's lovely. It has no rings. {-The beetles won't go near it.}",
+    "At Leaf Return the children put name tags on the trees they helped. We've got nine called Gerald."
+   ],
+   "work": [
+    "Drink up, everybody.",
+    "Who's a tall one? You are! A whole hand!"
+   ],
+   "ask": [
+    [
+     "Why not just let magic do it?",
+     "It helps! I'd never say no. But a forest is also moss, and worms, and a very cross owl. **Nobody's got a gift for owls.**"
+    ]
+   ]
+  },
+  "raddock": {
+   "slot": "harth_raddock",
+   "name": "Raddock Fin",
+   "title": "Host of the Three Lanterns",
+   "role": "innkeeper",
+   "temper": "grumpy",
+   "kin": "Brina",
+   "size": 1.02,
+   "look": "2 balding 6 0 whiskers aproned 7",
+   "holds": "minecraft:lantern",
+   "hello": [
+    "Bed? Stew? Don't answer, I can see it. Both. SIT.",
+    "Another one. Wet, too. Give me the coat. Give me the COAT."
+   ],
+   "about": [
+    "I gave away eleven blankets in the big rain. Nobody asked for the bill. {-I've been waiting for somebody to ask.}"
+   ],
+   "tip": [
+    "A **hot meal** heals you for a while. A **night's rest** gives back all your Mana and Stamina.",
+    "No coin? Go to the **Wayhouse** down the road. Tell Brina I'm still cross about the pillows."
+   ],
+   "chat": [
+    "I'm not generous. I'm bad at saying no. It's a medical thing.",
+    "A man slept nine days in room four. NINE. I got worried. He was on holiday.",
+    "I count the blankets every night. It's how I fall asleep. Then I wake up angry."
+   ],
+   "work": [
+    "Who took the good ladle?",
+    "Boots OFF the bench!",
+    "Eleven blankets..."
+   ],
+   "ask": [
+    [
+     "Why three lanterns?",
+     "One for each road. My grandfather lit all three every night so that nobody would have to guess. I tried to save oil once. **Four people came to check if I was dead.**"
+    ]
+   ]
+  },
+  "preed": {
+   "slot": "harth_preed",
+   "name": "Petra Reed",
+   "title": "Grower of Orchard End",
+   "role": "greengrocer",
+   "temper": "proud",
+   "kin": "Joren",
+   "size": 1.0,
+   "look": "0 long 4 1 - farmer 4",
+   "holds": "minecraft:apple",
+   "hello": [
+    "Pick one. Not that one. THAT one. See? Now you know apples.",
+    "If you're here about the road money, I'm a tree."
+   ],
+   "about": [
+    "Sixty trees, two bad knees and one opinion."
+   ],
+   "tip": [
+    "An **apple** in the bag weighs nothing and has saved more people than any sword."
+   ],
+   "chat": [
+    "My apples walk two hundred steps to the market. Why should I pay for a road to the SEA?",
+    "...All right. The jars come by that road. And the salt. Don't tell Mira I said it.",
+    "A crooked tree gives the sweetest fruit. A crooked man just gives you a crooked man."
+   ],
+   "work": [
+    "Red ones! Yellow ones! Ones with character!",
+    "Hands off, I polished that."
+   ]
+  },
+  "cenn": {
+   "slot": "harth_cenn",
+   "name": "Cenn Fox",
+   "title": "Courier of the Free Road",
+   "role": "courier",
+   "temper": "brave",
+   "kin": "Lena",
+   "size": 0.98,
+   "look": "4 short 4 5 - roadcoat 0",
+   "holds": "minecraft:paper",
+   "hello": [
+    "Letter? Parcel? Love note? I don't read them. I GUESS them.",
+    "Talk fast, I'm on my way. I'm always on my way."
+   ],
+   "about": [
+    "I've worn out nineteen pairs of boots. I name them. This is Left and this is Trouble."
+   ],
+   "tip": [
+    "If the pay on the board is **real**, I'll carry it. {-If it says 'to be discussed', it's a trap.}",
+    "Want coins and a walk? **Half this city has a message for somebody.** Just ask them."
+   ],
+   "chat": [
+    "Jessa got the job in Veyr. A CITY job. She's got a chair now. I'm not jealous. ...What kind of chair?",
+    "Four days to Veyr, if you go by Ordel and don't stop for soup. So, five.",
+    "I raced the wagon to Keldran. I won. I also couldn't walk until Thursday."
+   ],
+   "work": [
+    "Coming through!",
+    "Left, right, Trouble, right..."
+   ],
+   "ask": [
+    [
+     "Do you know Jessa Whitlock?",
+     "Everybody knows Jessa. She once walked back **two days** because she'd given a man one copper too much. No. Too LITTLE. That's why everybody knows her."
+    ]
+   ]
+  },
+  "mara": {
+   "slot": "harth_mara",
+   "name": "Mara Gull",
+   "title": "Keeper of the Wash House",
+   "role": "resident",
+   "temper": "gossip",
+   "kin": "Brina",
+   "size": 1.02,
+   "look": "1 tied 6 2 - aproned 9",
+   "holds": "minecraft:bucket",
+   "hello": [
+    "Whose shirt is this? It's got jam on it. It's ALWAYS jam.",
+    "Mind the wet bit. It's all the wet bit."
+   ],
+   "about": [
+    "I've washed for every house in this town. {-I know everything.} Socks talk."
+   ],
+   "tip": [
+    "The **clinic** is up the lane. The water's hot here on odd days. On even days it's an adventure."
+   ],
+   "chat": [
+    "The big yards say there's no money for housing. I wash their tablecloths. There's money.",
+    "Three families in one house in Flint Lane, and one man in three houses by the brook. I can count, too.",
+    "The council came to inspect the wash house. I handed them each a basket."
+   ],
+   "work": [
+    "Rinse! Rinse! Never mind who's looking!",
+    "That's not a stain, that's a MAP."
+   ],
+   "ask": [
+    [
+     "What would you change?",
+     "One pot, all seven wards, **so nobody sleeps under a cart**. They call it a 'housing fund'. I call it Tuesday."
+    ]
+   ]
+  },
+  "vellin": {
+   "slot": "harth_vellin",
+   "name": "Vellin Ash",
+   "title": "Student at the Free Hands",
+   "role": "teacher",
+   "temper": "dreamy",
+   "kin": "Tavi",
+   "size": 0.88,
+   "look": "5 long 0 4 - roadcoat 4",
+   "holds": "minecraft:book",
+   "hello": [
+    "Have you read anything good? Have you read anything BAD? I'll take bad.",
+    "Shh, I'm at the exciting part. The goose clause."
+   ],
+   "about": [
+    "I'm fifteen. I've read everything in Harth. I'm starting on the labels."
+   ],
+   "tip": [
+    "Every **skill** you use gets better by itself. Reading too. That's why I do it on the stairs."
+   ],
+   "chat": [
+    "One day I'll have a cart with nothing in it but books, and I'll go to every hamlet. Bren says books are heavy. Bren's never carried a mean one.",
+    "People say I should have a gift by now. Maybe it's a slow one. Maybe it's this."
+   ],
+   "work": [
+    "...and THEN he signed it! No! Don't sign it!",
+    "Just one more page."
+   ],
+   "ask": [
+    [
+     "A cart full of books?",
+     "A **reading room on wheels**! You'd hear a bell, and it's me. I've already got the bell."
+    ]
+   ]
+  },
+  "brinak": {
+   "slot": "harth_brinak",
+   "name": "Brina Knot",
+   "title": "Cook of the Wayhouse",
+   "role": "cook",
+   "temper": "cheerful",
+   "kin": "Raddock",
+   "size": 1.0,
+   "look": "6 bob 6 0 - aproned 2",
+   "holds": "minecraft:bowl",
+   "hello": [
+    "Sit where there's room. If there's no room, sit on Joren.",
+    "No money? I didn't ask. Did I ask? Here's a spoon."
+   ],
+   "about": [
+    "Thirty beds, one pot, and a door that sticks so it can't be locked. I've told them NOT to fix it."
+   ],
+   "tip": [
+    "A **hot meal** heals you for a while. **Beds upstairs are for whoever needs one.**"
+   ],
+   "chat": [
+    "A little shelter goes a long way. A little soup goes further.",
+    "I don't need a statue. I need forty blankets and somebody to say so in writing.",
+    "Raddock sends people here and says it's because he's full. He's never full. He's a big soft fool, and I'll deny it."
+   ],
+   "work": [
+    "Stir. Taste. Oh dear. Stir.",
+    "More beans! ALWAYS more beans!"
+   ],
+   "ask": [
+    [
+     "Who pays for all this?",
+     "Whoever has a good week. That's the trouble. **Rain doesn't wait for a good week.** I'd like it in the road budget, one line. A short one."
+    ]
+   ]
+  },
+  "joren": {
+   "slot": "harth_joren",
+   "name": "Joren Bee",
+   "title": "Keeper of the Hives",
+   "role": "beekeeper",
+   "temper": "shy",
+   "kin": "Petra",
+   "size": 1.0,
+   "look": "2 parted 2 1 full farmer 9",
+   "holds": "minecraft:honeycomb",
+   "hello": [
+    "Slowly. They like slow people. ...Slower.",
+    "You're not wearing perfume, are you? Good. The last one still visits. By running past."
+   ],
+   "about": [
+    "Yes, it's my real name. My father was a Bee and his father was a Bee. {+Nobody has ever let me finish that sentence.}"
+   ],
+   "tip": [
+    "**Smoke under the hive** and the bees stay calm. A campfire does it.",
+    "Honey keeps for a thousand years. **It also clears poison.** In that order."
+   ],
+   "chat": [
+    "If they cut the lime trees by the orchard, the bees go. Then the apples go. Then Petra goes, and she takes the pies.",
+    "The wax went up two copper. I didn't put it up. I'd like to meet who did. Politely. With bees."
+   ],
+   "work": [
+    "Easy, girls.",
+    "Mmm. They're in a good mood. They're humming in tune."
+   ]
+  },
+  "hob": {
+   "slot": "harth_hob",
+   "name": "Hob Larch",
+   "title": "Wagoner of the Three Roads",
+   "role": "wagoner",
+   "temper": "cheerful",
+   "kin": "Bren",
+   "size": 1.01,
+   "look": "3 balding 6 0 long roadcoat 8",
+   "holds": "minecraft:lead",
+   "hello": [
+    "Ordel, Thessa or Keldran? River, sea or snow? Come on, the horses are voting.",
+    "Hop up! Not there. That's Margaret's seat. Margaret's a hen."
+   ],
+   "about": [
+    "Three roads, two horses, one hat. I've lost the hat on all three roads."
+   ],
+   "tip": [
+    "**I drive to Ordel, Thessa and Keldran, and it never costs you anything.** A road is free when it leads both ways. It says so on the hall.",
+    "For **Veyr**, go to Ordel and ask the wagoner there. {-There's no straight road.} We've looked."
+   ],
+   "chat": [
+    "The road to Keldran goes up. Then it goes up. Then you're there and your ears pop.",
+    "I drove a bride to Thessa and a different groom back. I don't ask.",
+    "Margaret has laid an egg in every city but Veyr. She's working on it."
+   ],
+   "work": [
+    "Whoa! ...That means stop. No? STOP!",
+    "Who fed the horses pie?"
+   ],
+   "ask": [
+    [
+     "Why is it free?",
+     "The ward pays me a wage and I'd only be talking to the horses. Also, if you're stuck here without a coin, **that's a locked road**. We don't do those."
+    ]
+   ]
+  },
+  "sanna": {
+   "slot": "harth_sanna",
+   "name": "Sanna Thorn",
+   "title": "Guild Registrar of Harth",
+   "role": "registrar",
+   "temper": "proud",
+   "kin": "Cenn",
+   "size": 1.01,
+   "look": "0 short 3 5 - hunter 7",
+   "holds": "minecraft:map",
+   "hello": [
+    "Name, rank, next of kin. I'm joking. Name and rank.",
+    "You're not dead! Good. That's a third of the job."
+   ],
+   "about": [
+    "The Guild has one rule and Harth has four hundred. I work for the Guild because I like the short one."
+   ],
+   "tip": [
+    "Take a quest from the **board** behind me. Same Guild, same **rank and raven** as in Veyr."
+   ],
+   "chat": [
+    "The forest's fine until the last marker. {-After that, it's hungry.}",
+    "A party came back from the woods with nine people. They'd left with eight. We're still being polite about it."
+   ],
+   "work": [
+    "Next!",
+    "No, 'a big one' is not a species."
+   ]
+  },
+  "ivy": {
+   "slot": "harth_ivy",
+   "name": "Ivy Marsh",
+   "title": "Healer of Brookside",
+   "role": "healer",
+   "temper": "cheerful",
+   "kin": "Mara",
+   "size": 0.98,
+   "look": "7 bob 3 1 - healer 1",
+   "holds": "minecraft:honey_bottle",
+   "hello": [
+    "Where does it hurt? Everywhere? Oh good, that's nothing.",
+    "Splinter? It's a splinter. This is Harth. It's always a splinter."
+   ],
+   "about": [
+    "I've pulled enough splinters out of this town to build it again."
+   ],
+   "tip": [
+    "I close any wound and clear any poison. {+Free for Guild rank F and E.}"
+   ],
+   "chat": [
+    "Ordel sends me medicine in jars from Thessa on a cart from here. **Three cities to cure one cough.** I think that's beautiful.",
+    "A tree fell on Rook once. He apologised to it."
+   ],
+   "work": [
+    "Tongue out. Further. That's... impressive.",
+    "And how did the hedgehog get up there?"
+   ]
+  },
+  "corl": {
+   "slot": "harth_corl",
+   "name": "Corl Penn",
+   "title": "Teller of the Open Account",
+   "role": "banker",
+   "temper": "greedy",
+   "kin": "Silas",
+   "size": 1.0,
+   "look": "1 balding 7 3 - clerk 8",
+   "holds": "minecraft:gold_nugget",
+   "hello": [
+    "In, out, or just looking? You can look. {-Don't breathe on it.}",
+    "Your coins are fine. I say goodnight to them."
+   ],
+   "about": [
+    "Every account in Harth has two books: mine and yours. **If they don't match, I don't sleep.**"
+   ],
+   "tip": [
+    "**Banked coins stay yours when you die.** The ones in your pocket become somebody's lucky day."
+   ],
+   "chat": [
+    "I found a copper on the road and I've been looking for the owner for six years.",
+    "Same bank as in Veyr. Nicer roof."
+   ],
+   "work": [
+    "And seven. And eight. And... who said nine?",
+    "Lovely. Crisp."
+   ]
+  }
+ }
+}

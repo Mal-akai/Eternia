@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "eternia:wattle_fence",
+    "count": 4
+  }
+}
