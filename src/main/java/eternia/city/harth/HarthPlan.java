@@ -144,7 +144,7 @@ public final class HarthPlan extends Plan {
             f.put(a, 2, b, what[k], a <= 2 && !back ? 'R' : a >= f.w - 3 && !back ? 'L' : 'F', turns(what[k])); if (f.hash(a, b + n, 3) == 0 && !turns(what[k])) f.put(a, 3, b, what[(k + 1) % what.length], 'F', turns(what[(k + 1) % what.length]));
         }
     }
-    private static boolean turns(String s) { return !s.contains("[") && !List.of("e:cargo_crate", "e:salt_barrel", "e:apple_crate", "e:garden_crate", "e:bread_crate", "e:mushroom_crate", "e:wheel_stack", "e:clay_amphora", "e:open_grain_sack", "e:folded_linen", "e:harbour_rope_coil", "hay_block", "melon", "pumpkin").contains(s); }
+    private static boolean turns(String s) { return !s.contains("[") && !List.of("e:gathered_stone", "e:ceramic_plate_stack", "e:cargo_crate", "e:salt_barrel", "e:apple_crate", "e:garden_crate", "e:bread_crate", "e:mushroom_crate", "e:wheel_stack", "e:clay_amphora", "e:open_grain_sack", "e:folded_linen", "e:harbour_rope_coil", "hay_block", "melon", "pumpkin").contains(s); }
     private static void counter(Frame f, int a0, int a1, int b) { for (int a = a0; a <= a1; a++) f.put(a, 2, b, "e:cedar_counter", 'F'); }
     private static void ladder(Frame f, int a, int b, int to, char way) { for (int h = 2; h <= to; h++) f.put(a, h, b, "ladder", way); }
 
