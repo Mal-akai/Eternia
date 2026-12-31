@@ -55,7 +55,7 @@ public final class Progress {
         Might.register();
         Ascension.register(bus);
         Passive.register();
-        Buffs.register();
+        Buffs.register(); Crafts.register();
         eternia.power.KeptHealth.register();
         eternia.unique.Uniques.register();
         ATTACHMENTS.register(bus);
