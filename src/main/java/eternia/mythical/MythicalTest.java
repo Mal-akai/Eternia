@@ -89,6 +89,15 @@ public final class MythicalTest {
         try {
             check(Arrival.arrive(Arrival.NACREVEIL,w,b.position().add(10,0,0))==null,"duplicate arrival");
             var mark=dummy(w,at.offset(0,0,8)); var evade=dummy(w,at.offset(0,0,-12));
+            b.tickCount=1;b.setYRot(0);b.setTarget(mark);
+            mark.snapTo(b.getX(),b.getY(),b.getZ()+5,0,0);
+            b.begin(Nacreveil.Move.BITE);b.moveTicks=16;b.think(w);
+            check(mark.getHealth()<mark.getMaxHealth(),"bite did not hit");
+            mark.setHealth(1024);mark.damageCooldownTime=0;mark.setOnGround(true);
+            b.begin(Nacreveil.Move.PINCER);b.moveTicks=22;b.think(w);
+            check(mark.getHealth()<mark.getMaxHealth(),"pincer did not hit");
+            mark.setHealth(1024);mark.damageCooldownTime=0;
+            mark.snapTo(b.getX(),b.getY(),b.getZ()+8,0,0);
             b.begin(Nacreveil.Move.NONE);b.setEnergy(0);
             b.hurtPart(w,Anatomy.Zone.HEAD,w.damageSources().mobAttack(mark),60);
             b.damageCooldownTime=0;b.hurtPart(w,Anatomy.Zone.HEAD,w.damageSources().mobAttack(mark),60);
@@ -123,7 +132,7 @@ public final class MythicalTest {
                 var heart=new net.minecraft.world.item.ItemStack(Mythical.PRISMHEART.get());p.setItemInHand(hand,heart);
                 check(Mythical.PRISMHEART.get().use(w,p,hand).consumesAction()&&heart.getCount()==1&&p.hasEffect(net.minecraft.world.effect.MobEffects.RESISTANCE)&&p.hasEffect(net.minecraft.world.effect.MobEffects.ABSORPTION),"heart use");
                 check(!Mythical.PRISMHEART.get().use(w,p,hand).consumesAction(),"heart cooldown");
-            } finally {eternia.dev.Mock.out(p);}
+            } finally {eternia.dev.Mock.leave(p);}
             return "Nacreveil: cold home, eight facets, split beams, safe lane, reload transient state, one heart, both item uses OK";
         } finally {b.discard();}
     }
