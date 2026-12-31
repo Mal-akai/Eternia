@@ -705,5 +705,11 @@
   "block.eternia.sign_water": "Sign of the Waterwright Fellowship",
   "block.eternia.sign_quiet": "Sign of the Quietbank College",
   "block.eternia.sign_oars": "Sign of the Carriers’ Exchange",
-  "block.eternia.sign_repair": "Sign of the Repair Mutual"
+  "block.eternia.sign_repair": "Sign of the Repair Mutual",
+  "entity.eternia.encore": "Encore, the Curtain Call",
+  "item.eternia.stage_plume": "Stage Plume",
+  "item.eternia.last_word": "The Last Word",
+  "entity.eternia.moltilda": "Moltilda, the Slow Burn",
+  "item.eternia.hot_take": "Hot Take",
+  "item.eternia.floor_plan": "Floor Plan"
 }

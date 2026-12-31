@@ -12,5 +12,7 @@ public final class ShopShots {
         if (section == 2) shop.wheel.demo(shop);
     }
 
+    public static void den(Minecraft mc, int game) { if (mc.gui.screen() instanceof ShopScreen shop) { shop.show(4); shop.den.demo(shop, game); } }
+
     public static void spin(Minecraft mc) { if (mc.gui.screen() instanceof ShopScreen shop) shop.wheel.start(shop); }
 }

@@ -17,6 +17,15 @@ Author: Claude, from Aristotle's Ordel lore. Requested by GOD/Noxys.
 - **Worlds that already exist get it too**, but only on land nobody has ever been to. Nothing players built or saw is changed. A world with no fitting land goes without.
 - Townspeople, also in Veyr, no longer stand on counters and tables.
 
+# Goldie's Den, the Gamble page of the shop — 31 Dec 2026
+
+Author: Claude. GOD/Noxys planned gambling when asking for the shop: "players love gambling and gachas".
+
+- **Three games in `/glory shop` > Gamble** (or `/glory gamble`): Critter Derby, Dragon Heist and Lucky Reels, for God Coins or ordinary coins earned in the game. Real creatures act in them.
+- **Every chance is shown and is the one that is rolled.** 95 of every 100 coins come back in the long run, never more than 100.
+- Admins set each game, the largest bets, or close the Den: `/glory gamble`. See `docs/GLORY_SHOP.md`.
+- New test: `gambleTest`, part of `check`.
+
 # Five sovereign city lore bibles — 31 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
@@ -25,6 +34,26 @@ Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
 - `docs/lore/REGIONAL_CITIES.md` links them to Veyr's existing 72 AF chronology, eight trade links, populations, visitor identities and future build order; no new road or allegiances were assumed.
 - These are reviewable authored consequences of the original regional simulation, not a second numeric simulation or an authorization to build cities or implement politics.
 - Validation: local cross-document links, six-city population total, document structure, chronology/route continuity and `git diff --check`. No gameplay files changed.
+
+# Moltilda, the lava salamander — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).
+
+- **A sixth Mythical Beast.** Moltilda lives in deserts and badlands and **swims through solid ground**. No block is changed.
+- **Fire feeds her, cold stops her.** Ice, water, rain and even snowballs cool her until she sets solid and cannot move.
+- **The Floor Is Lava:** when she is hot enough, it is. Stand on a block.
+- New items: **Hot Take** and her heart, the **Floor Plan**.
+- New effect for skills to use: lava that flows over the real ground and down its steps (`SpellFx.MOLTEN`).
+
+# Encore, the phoenix — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).
+
+- **A fifth Mythical Beast.** Encore comes by itself, only at sunrise, over savannas, meadows and other sunny land. Same strength as the other four.
+- **It dies four times.** Put its coals out in time and it wakes helpless. Fail, and it is reborn used to whatever hurt it most. The colour of its fire tells you what.
+- **Showstopper:** the whole stage burns except in the spotlights. Get into one.
+- New items: **Stage Plume** and its heart, **The Last Word**, which refuses death once.
+- Beasts can now have an hour of their own (`Arrival.When`), and Ascension counts new beasts by itself.
 
 # Citizens and Great Houses — 31 Dec 2026
 
