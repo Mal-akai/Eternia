@@ -97,6 +97,11 @@ public final class CityPlan {
     public static final int[][] POSTS={{-119,-5},{-119,4},{118,-5},{118,4},{-6,118},{5,118},{-6,-52},{5,-52},{-7,-83},{6,-83}};
     /** North-west corner {x,z} of the 32x32 estate that holds this column. */
     public static int[] manor(int x,int z){return new int[]{Math.floorDiv(x-16,32)*32+16,Math.floorDiv(z-16,32)*32+16};}
+    /** The Great House that has the estate which holds this column: Bastion and Measure beside the Crown, Hearth and Horizon next to the streets they serve. Ids are those of cast.json. */
+    public static String court(int x,int z){
+        int[] m=manor(x,z);boolean west=m[0]<0,inner=west?m[0]>=-80:m[0]<80,north=m[1]<-80;
+        return north?inner?west?"bastion":"measure":west?"lantern":"arch":inner?west?"hearth":"anvil":west?"mercy":"horizon";
+    }
     /** One plot of every building, for things that exist once per building: false on the other plots of the palace and the manors. */
     public static boolean anchor(int x,int z){
         int a=Math.floorDiv(x,16),b=Math.floorDiv(z,16);

@@ -34,6 +34,7 @@ final class Lines {
 
     /** Something a person asks for: things to bring, or words to carry to someone with the role {@code to}. */
     record Favour(String id, List<String> roles, String item, int count, String to, int coins, String ask, String thanks, String reply) {
+        boolean isTo(Persona who) { return carries() && (to.equals(who.role()) || who.story() != null && to.equals(who.story().id())); }
         boolean carries() { return !to.isEmpty(); }
         boolean wants(ItemStack s) { return !carries() && matches(item, s); }
         String what() { return count + " " + (item.startsWith("#") ? item.substring(item.indexOf(':') + 1).replace('_', ' ') : new ItemStack(Lines.item(item)).getHoverName().getString()); }

@@ -33,6 +33,7 @@ final class Wardrobe {
         put(out, "hair_" + Look.HAIR[look.hair()], hair);
         if (look.beard() > 0) put(out, "beard_" + Look.BEARDS[look.beard()], hair);
         put(out, "dye_" + suit, Look.DYES[look.dye()]); put(out, "cloth_" + suit, WHITE);
+        if (look.badge() > 0) put(out, "badge_" + Look.BADGES[look.badge()], WHITE);
         var img = new NativeImage(W, H, true);
         for (int i = 0; i < out.length; i++) img.setPixel(i % W, i / W, out[i]);
         var id = Identifier.fromNamespaceAndPath("eternia", "citizen/" + Integer.toHexString(packed));

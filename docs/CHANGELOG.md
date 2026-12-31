@@ -4,6 +4,17 @@ Author: Claude. Requested by GOD/Noxys.
 
 - All 1,010 ability, skill and spell icons stand on the dark eight-sided plate of the evolved Lordship skills, with a rim in the icon's own colour. Skills without art get an empty plate in the colour of their fuel. Bare 16px glyphs are kept in tools/icon_glyphs; `python3 tools/icon_plates.py` makes the 20px game textures. The icon generators now write glyphs there. Skill list rows are 21px high.
 
+# King Ilyan, the Great Houses and the court — 31 Dec 2026
+
+Author: Claude, from Aristotle's Veyr lore. Requested by GOD/Noxys.
+
+- **King Ilyan sits on the throne.** Walk up and talk to him: how he was elected, what his gift can do, what Rhen thinks of him.
+- **Eight Great Houses** moved into the manors, each with its Head, its badge and its opinions. They are halls people join, not noble families.
+- **41 named people** with their own look and lines: Rhen Ashdown, the court, envoys from the five other cities, old King Marek, and names for everyone behind an important counter. Sera, Garran, Oswin and all services stay as they were.
+- **Ask them things**, and do **26 new favours** about the opening story. Guards show the way to every house and to whoever your message is for.
+- Lines, city news and three new stories fit the new date: **72 years** after Avalon fell.
+- Cities that already stand get their new people by themselves. Nothing is rebuilt.
+
 # The people of Veyr — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys: "flesh out the npcs way way more".
