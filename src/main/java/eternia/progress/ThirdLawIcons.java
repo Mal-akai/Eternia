@@ -1,6 +1,5 @@
 package eternia.progress;
 
-import eternia.port.PortGui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 
@@ -36,7 +35,7 @@ final class ThirdLawIcons {
             if(col<0&&id.startsWith(path+"_")&&id.length()==path.length()+2){
                 int n=id.charAt(id.length()-1)-'0';if(n>=1&&n<=5)col=n;
             }
-            if(col>=0){PortGui.blit(g,ATLAS,x,y,size,size,col*16,row*16,16,16,96,320);return true;}
+            if(col>=0){AbilityIcons.plate(g,ATLAS,x,y,size,col,row,6,20);return true;}
         }
         return false;
     }

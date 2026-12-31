@@ -29,6 +29,10 @@ public interface Animated {
     void animate(Animator.Layer body, float ageInTicks);
     /** Optional second layer played over the body (head, jaw, attacks); it overrides only the bones its animation drives. */
     default void animateHead(Animator.Layer head, float ageInTicks) {}
+    /** Changes the pose after the animations, before it is drawn: a neck that follows the eyes, a body leaning into a turn. */
+    default void bend(Pose pose, float partialTicks) {}
+    /** Which way the body faces as drawn, in degrees; {@code turned} is where the game has it. */
+    default float facing(float turned, float partialTicks) { return turned; }
     /** Called on the client after this frame's pose is worked out, for effects that must start at a moving bone. */
     default void posed(GeoModel model, Rig rig, float partialTicks) {}
 }

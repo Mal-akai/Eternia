@@ -34,7 +34,7 @@ public final class GeoPuppet {
         rig.solve(pose);
         var state = new GeoRenderer.State();
         state.pose(ns, name, model, rig);
-        state.texture = texture; state.glow = glow; state.modelScale = scale;
+        state.texture = texture; state.glow = glow; state.shine = glow == null ? null : GeoRenderer.shine(ns + ":" + name, state.mesh, glow); state.modelScale = scale;
         state.bodyRot = like.bodyRot; state.deathTime = like.deathTime; state.hasRedOverlay = like.hasRedOverlay; state.lightCoords = like.lightCoords;
         return state;
     }

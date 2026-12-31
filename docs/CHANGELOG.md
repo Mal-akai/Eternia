@@ -1,8 +1,39 @@
+# Every ability icon on a dark plate — 30 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- All 1,010 ability, skill and spell icons stand on the dark eight-sided plate of the evolved Lordship skills, with a rim in the icon's own colour. Skills without art get an empty plate in the colour of their fuel. Bare 16px glyphs are kept in tools/icon_glyphs; `python3 tools/icon_plates.py` makes the 20px game textures. The icon generators now write glyphs there. Skill list rows are 21px high.
+
 # Four more Guild raven tales — 30 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.
 
 - Four new four-letter Guild tales with Legendary finales, appended after all 93 old entries. Updated bounties registry and hunting guide. Validated JSON, unchanged prefix and unique IDs; rewards and ranks provisional, in-game pacing pending.
+
+# Dragons fixed: slimmer, alive, smoother — 30 Dec 2026
+
+Author: Claude. Reported by GOD/Noxys: "chubby laggy messes with no visuals".
+
+- **Fixed: a big dragon vanished when you stood close.** The game only looked at its middle, so a Titan's neck or wings over your head were never drawn. This held for every creature with an Eternia model.
+- **Less lag:** four dragons fighting a player they could not reach took **14.7 ms** of every server tick, now **5.7 ms**. The path search judged the same blocks hundreds of times (`Pathfinding`). Dragons are also cheaper to draw: **about 45% more frames** with four on screen in a test without a graphics card.
+- **Dragons move like living things again.** Lost in the move to 26.3 and now back: the head and neck **follow you**, the body **leans into turns**, feet find uneven ground, eyes blink, and sleeping dragons lower their heads. The tail sways.
+- **Tanks and Powerhouses are slimmer,** with longer necks. New dragons are Tanks **20%** of the time (was 30%).
+- **Fixed: a dragon that changed its model while in view** kept the joints of the old one and was pulled out of shape.
+# Shooting stars that light up the sky — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- `StarfallFx` draws the falling star and its landing as pixel art instead of particles: a white-hot head, a banded tail from cyan to violet, wound ribbons, rings, then a column of fire, a crown of light, shock rings, smoke and splinters. It comes in flatter and from any direction; landing shakes the view within 72 blocks. A thin shaft of light marks the stone while it is hot. Smoke and small stars follow the Particles setting and the frame rate. Damage, drops and how often stars fall are unchanged.
+- The fallen star block is a new 3D model: cracked crust over a shimmering core, with crystals, in three heats, and it now gives light. Art: `tools/generate_starfall.py`. Pictures: `-Deternia.smoke.star=true`.
+
+# Neutrino Bomb: a smaller circle and a bigger show — 31 Dec 2026
+
+Author: Claude. Asked for by GOD/Noxys: 5,000 blocks was too much. Numbers: [SCIENCE.md](SCIENCE.md#neutrino-bomb).
+
+- **It reaches 128 blocks now, not 5,000.** Inside the circle almost nothing survives. Outside it **you are safe**, and the warning tells you which side you are on.
+- **The land outside the 64-block hole stays green.** Nothing is scorched any more.
+- **The Mana void fills the same circle** and closes in 7 Minecraft days. Voids from the last version shrink to this size by themselves. Land they already scorched stays as it is.
+- **New look:** the sky goes dark, light rushes in, then a dome, a pillar into the sky with halos, lightning, and a ring of light that runs to the edge.
 
 # Dust jackals steal, laugh and howl — 30 Dec 2026
 

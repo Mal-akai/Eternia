@@ -11,9 +11,9 @@ import net.minecraft.world.entity.EntityDimensions;
  */
 enum Body {
     //         odds  size   tough  attack speed  wait   hitbox      head: forward, up
-    TANK      (30,   1.07f, 1.6f,  .90f,  .80f,  1.15f, 3.6f, 2.8f, 2.5f, 1.9f),
-    BLITZER   (30,   .87f,  .7f,   .90f,  1.35f, .75f,  3.0f, 3.0f, 3.0f, 2.5f),
-    REAVER    (30,   1f,    1f,    1.30f, 1f,    1f,    3.4f, 3.0f, 2.85f, 2.35f),
+    TANK      (20,   1.07f, 1.6f,  .90f,  .80f,  1.15f, 3.6f, 2.8f, 2.5f, 1.9f),
+    BLITZER   (35,   .87f,  .7f,   .90f,  1.35f, .75f,  3.0f, 3.0f, 3.0f, 2.5f),
+    REAVER    (35,   1f,    1f,    1.30f, 1f,    1f,    3.4f, 3.0f, 2.85f, 2.35f),
     POWERHOUSE(10,   1.45f, 1.4f,  1.20f, 1.05f, 1f,    3.0f, 3.0f, 2.95f, 2.7f);
 
     /** Chance out of 100 that a new dragon has this build. */
