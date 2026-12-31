@@ -232,3 +232,26 @@ def limbs(a, front, back, mats, paw, claws=3, claw='claw', wide=1.25, long=.62):
 def eyes(a, bone, x, y, z, size=1.6, mat='eye', socket='nose', yaw=-10):
     """An eye on each side of a head whose half width is x, in a dark socket."""
     a.box(bone, [x - 1.1, y, z], [1.5, size, size], mat, [0, yaw, 0], both=True, slit=0 if size < 2.5 else 1); m = .25 if size < 1.6 else .5; a.box(bone, [x - 1.1, y - m, z - .2], [1.2, size + 2 * m, size + .2 + m], socket, [0, yaw, 0], both=True)
+def spider_legs(a, body, spots, reach, knee, w, mats, spike=None):
+    """Arched legs. spots: (name, x, y, z, aim -1 forward .. 1 back, phase). Returns the feet for crawl_moves."""
+    feet = []
+    for n, x, y, z, aim, ph in spots:
+        k = (x + reach * .5, knee, z + reach * .45 * aim); m = (x + reach * .85, knee * .45, z + reach * .8 * aim); f = (x + reach, .3, z + reach * 1.05 * aim)
+        a.bone(n, body, (x, y, z)); a.bone(n + '_low', n, k); a.bar(n, (x, y, z), k, w, w, mats[0], .5); a.bar(n, (x, y, z), k, w * 1.4, w * .7, mats[0], .1, t=.4); a.horn(n + '_low', [k, m, f], w * .95, w * .5, mats[1])
+        if spike: a.horn(n + '_low', arc(k, (.6, 1, aim * .4), (.4, 1, aim), 2, w * .8), w * .6, w * .3, spike)
+        feet += [(n.format(s='l'), ph, 1), (n.format(s='r'), ph + .5, -1)]
+    return feet
+def biped_moves(stride=26, pace=1., breath=3., arms=20, lean=4, extra=None):
+    """Two legs and two arms: arm_{s}, arm_{s}_low, leg_{s}, leg_{s}_low, body, head. It strikes with both arms."""
+    w, u = math.tau / pace, math.tau / breath; walk, idle = {}, {}
+    for s, ph, m in (('l', 0, 1), ('r', math.pi, -1)):
+        walk['leg_' + s, R] = lambda t, ph=ph: (stride * S(w * t + ph), 0, 0); walk['leg_' + s + '_low', R] = lambda t, ph=ph: (stride * 1.2 * max(0, -C(w * t + ph)), 0, 0)
+        walk['arm_' + s, R] = lambda t, ph=ph: (-arms * S(w * t + ph), 0, 0); walk['arm_' + s + '_low', R] = lambda t, ph=ph: (-arms * .5 - arms * .4 * S(w * t + ph), 0, 0)
+        idle['arm_' + s, R] = lambda t, m=m: (2 * S(u * t), 0, m * (2 + 2 * S(u * t))); idle['arm_' + s + '_low', R] = lambda t: (-6 - 3 * S(u * t), 0, 0)
+    walk['body', R] = lambda t: (lean + S(2 * w * t), 4 * S(w * t), 0); walk['body', P] = lambda t: (0, .6 * S(2 * w * t), 0); walk['head', R] = lambda t: (-lean, -3 * S(w * t), 0)
+    idle['body', R] = lambda t: (1.2 * S(u * t), 0, 0); idle['head', R] = lambda t: (1.5 * S(u * t + 1), 5 * S(u * t), 0)
+    strike = {('arm_{s}', R): lambda t: (-150 * hump(t, 0, .22, .42) + 10 * hump(t, .3, .42, .6), 0, 10 * hump(t, 0, .22, .4)), ('arm_{s}_low', R): lambda t: (-30 * hump(t, 0, .18, .34), 0, 0),
+              ('body', R): lambda t: (-12 * hump(t, 0, .2, .36) + 22 * hump(t, .22, .4, .6), 0, 0), ('head', R): lambda t: (8 * hump(t, 0, .2, .4), 0, 0)}
+    moves = {'idle': (breath, True, idle), 'walk': (pace, True, walk), 'attack': (.6, False, strike)}
+    for k, v in (extra or {}).items(): moves[k][2].update(v)
+    return {k: clip(l, loop, tr, .05 if k == 'attack' else l / 10 if k == 'walk' else .15) for k, (l, loop, tr) in moves.items()}
