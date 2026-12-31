@@ -30,4 +30,21 @@ Asked for by GOD/Noxys, 30 Dec 2026: "abilities should give some passive buffs a
 | Skills cost less | 5% | 20% | | Moving in water / breath | 20% / 50% | 80% / 300% |
 | Mining speed | 10% | 40% | | | | |
 
+## Beyond the fight
+
+Asked for by GOD/Noxys, 30 Dec 2026: "abilitys should tie into other systems we make ... being better at forging or enchanting like everything should work together". Every ability also gives **one of these from level 1**, chosen by its Word (`"craft"` in the same file). They grow like the buffs. Code: `eternia.progress.Crafts`. **First draft by Claude, every number too.**
+
+| Gives | Least | Most | Words |
+|---|---|---|---|
+| **Forging is easier**, as if your smith rank were higher | 1 rank | 4 ranks | Fortify, Heat, Kindle, Pierce, Push, Repel, Shape, Split, Temper |
+| **Enchanting leaves the magic ink unused** | 10% | 40% | Echo, Emit, Focus, Guide, Mark, Radiate, Reflect, Seal, Silence, Thunder |
+| **One more from ores and fallen stars** | 6% | 30% | Corrode, Dissolve, Gather, Pull, Quake, Resonate, Shrink, Uncover |
+| **One more monster part** | 8% | 35% | Disrupt, Hide, Hunt, Lure, Propel, Reveal, Roar, Sense, Sever, Weaken |
+| **One more from ripe crops and wild plants** | 10% | 50% | Absorb, Hasten, Mend, Nourish, Release, Surge |
+| **Plants near you grow faster** | 40% | 200% | Bloom, Breathe, Grow, Purify, Restore |
+| **Extreme heat and cold tire you slower** | 15% | 60% | Cool, Cushion, Disperse, Exhale, Freeze, Glide, Insulate, Lift, Shelter, Slow |
+| **Gear you use grows its soul faster** | 15% | 75% | Balance, Bind, Endure, Guard, Pivot, Still, Ward |
+
+An ore picked up whole with Silk Touch never gives a second one. A forged piece keeps the rank it was begun with.
+
 A new Word needs a line in `ability_buffs.json`, or its abilities give nothing and the launch check fails.

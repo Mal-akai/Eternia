@@ -47,7 +47,7 @@ final class Laws {
 
     static void skills(Map<String, Uniques.Skill> out) {
         Borrow.skills(out); Encore.skills(out); Simon.skills(out); Snip.skills(out);
-        No.skills(out); Even.skills(out); Sea.skills(out); Lights.skills(out); NextLaws.skills(out); ThirdLaws.skills(out);
+        No.skills(out); Even.skills(out); Sea.skills(out); Lights.skills(out); NextLaws.skills(out); ThirdLaws.skills(out); Cataclysms.skills(out);
     }
 
     static void register() {
@@ -86,6 +86,7 @@ final class Laws {
             if (!e.isCanceled()) ThirdLaws.target(e);
         });
         bus.addListener((ExplosionEvent.Start e) -> { if (e.getLevel() instanceof ServerLevel l && No.still(l, e.getExplosion().center())) e.setCanceled(true); });
+        Conjured.register();
         bus.addListener(EventPriority.HIGH, (LivingDeathEvent e) -> ThirdLaws.dies(e));
         bus.addListener(EventPriority.LOWEST, (LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) leave(p); });
     }

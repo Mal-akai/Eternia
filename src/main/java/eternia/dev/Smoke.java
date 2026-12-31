@@ -42,12 +42,15 @@ public final class Smoke {
     /** The same for dust jackals: {@code JACKAL_ONLY=5 ./gradlew runServer -Psmoke} runs it five times, because they are unpredictable. */
     private static final boolean JACKALS = System.getenv("JACKAL_ONLY") != null;
 
+    /** The same for what abilities do beyond the fight: {@code ABILITY_ONLY=1 ./gradlew runServer -Psmoke}. */
+    private static final boolean ABILITIES = System.getenv("ABILITY_ONLY") != null;
+
     private static void started(ServerStartedEvent e) {
         // Eternia's custom dimensions make vanilla flag the world as "experimental" and ask once before opening
         // it in singleplayer. Pre-confirm so the automated client can open the test world without a click.
         if (e.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
         if (Boolean.getBoolean("eternia.demonlook")) return;
-        if (DEMONS || PLAYTEST || BODIES) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
+        if (DEMONS || PLAYTEST || BODIES || ABILITIES) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
         if (JACKALS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); for (int i = Integer.parseInt(System.getenv("JACKAL_ONLY")); i > 0; i--) LOG.info("Eternia smoke: {}", eternia.creature.JackalTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         LOG.info("Eternia smoke: {}", eternia.rewards.LootTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.dailyTest(e.getServer().overworld()));
@@ -264,6 +267,8 @@ public final class Smoke {
     private static void tick(ServerTickEvent.Post e) {
         if (!demonsTested && e.getServer().isDedicatedServer() && eternia.dragonkind.LairTest.ready(e.getServer().overworld())) {
             demonsTested = true;
+            LOG.info("Eternia smoke: {}", eternia.unique.CataclysmTest.test(e.getServer().overworld()));
+            if (ABILITIES) { LOG.info("Eternia smoke: {}", eternia.progress.BuffTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.progress.MightTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
             LOG.info("Eternia smoke: {}", eternia.playtest.PlaytestTest.test(e.getServer().overworld()));
             if (PLAYTEST) { LOG.info("Eternia smoke: {}", eternia.playtest.PlaytestTest.sweep(e.getServer().overworld())); e.getServer().halt(false); return; }
             LOG.info("Eternia smoke: {}", eternia.death.DeathTest.test(e.getServer().overworld()));
