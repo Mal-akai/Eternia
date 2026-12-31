@@ -72,6 +72,7 @@ public final class SmokeClient {
         if (RavenShots.ACTIVE) return;
         if (WingShots.ACTIVE) { WingShots.tick(mc); return; }
         if (LawShots.ACTIVE) { LawShots.tick(mc); return; }
+        if (StarShots.ACTIVE) { StarShots.tick(mc); return; }
         if (DisasterShots.ACTIVE) { DisasterShots.tick(mc); return; }
         if (BreathShots.ACTIVE) { BreathShots.tick(mc); return; }
         if (WeatherShots.ACTIVE) { WeatherShots.tick(mc); return; }
