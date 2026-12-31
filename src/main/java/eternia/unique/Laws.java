@@ -47,7 +47,7 @@ final class Laws {
 
     static void skills(Map<String, Uniques.Skill> out) {
         Borrow.skills(out); Encore.skills(out); Simon.skills(out); Snip.skills(out);
-        No.skills(out); Even.skills(out); Sea.skills(out); Lights.skills(out); NextLaws.skills(out); ThirdLaws.skills(out); Cataclysms.skills(out);
+        No.skills(out); Even.skills(out); Sea.skills(out); Lights.skills(out); NextLaws.skills(out); ThirdLaws.skills(out); Cataclysms.skills(out); FourthLaws.skills(out);
     }
 
     static void register() {
@@ -67,6 +67,7 @@ final class Laws {
             if (!e.isCanceled()) Borrow.incoming(e);
             if (!e.isCanceled()) NextLaws.incoming(e);
             if (!e.isCanceled()) ThirdLaws.incoming(e);
+            if (!e.isCanceled()) FourthLaws.incoming(e);
         });
         bus.addListener((LivingDamageEvent.Post e) -> {
             if (!(e.getEntity().level() instanceof ServerLevel)) return;
@@ -77,13 +78,14 @@ final class Laws {
             if (!e.isCanceled()) ThirdLaws.heal(e);
         });
         bus.addListener((MobEffectEvent.Applicable e) -> {
-            if (e.getEntity().level() instanceof ServerLevel && (No.refuses(e) || Snip.refuses(e) || ThirdLaws.refuses(e))) e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+            if (e.getEntity().level() instanceof ServerLevel && (No.refuses(e) || Snip.refuses(e) || ThirdLaws.refuses(e) || FourthLaws.refuses(e))) e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
         });
         bus.addListener((LivingChangeTargetEvent e) -> {
             var t = e.getNewAboutToBeSetTarget();
             if (t != null && t.level() instanceof ServerLevel && (Snip.unknown(e.getEntity(), t) || No.muted(e.getEntity()) || Simon.spares(e.getEntity(), t))) e.setCanceled(true);
             if (!e.isCanceled()) NextLaws.target(e);
             if (!e.isCanceled()) ThirdLaws.target(e);
+            if (!e.isCanceled()) FourthLaws.target(e);
         });
         bus.addListener((ExplosionEvent.Start e) -> { if (e.getLevel() instanceof ServerLevel l && No.still(l, e.getExplosion().center())) e.setCanceled(true); });
         Conjured.register();
@@ -122,16 +124,16 @@ final class Laws {
             QUEUE.removeIf(x -> x.at <= Uniques.now(x.by.level()) && due.add(x));
             for (var x : due) if (x.by.isAlive() && !x.by.isRemoved()) x.what.run();
         }
-        Simon.tick(); Snip.tick(); No.tick(); Even.tick(); Sea.tick(); Lights.tick(); NextLaws.tick(); ThirdLaws.tick();
+        Simon.tick(); Snip.tick(); No.tick(); Even.tick(); Sea.tick(); Lights.tick(); NextLaws.tick(); ThirdLaws.tick(); FourthLaws.tick();
     }
     static void tick(ServerPlayer p) { Borrow.tick(p); Sea.tick(p); Lights.tick(p); NextLaws.tick(p); ThirdLaws.tick(p); }
 
     static void leave(ServerPlayer p) {
         QUEUE.removeIf(x -> x.by == p);
-        Borrow.leave(p); Encore.leave(p); Simon.leave(p); Snip.leave(p); No.leave(p); Even.leave(p); Sea.leave(p); Lights.leave(p); NextLaws.leave(p); ThirdLaws.leave(p);
+        Borrow.leave(p); Encore.leave(p); Simon.leave(p); Snip.leave(p); No.leave(p); Even.leave(p); Sea.leave(p); Lights.leave(p); NextLaws.leave(p); ThirdLaws.leave(p); FourthLaws.leave(p);
     }
     /** Launch test only. */
-    static void forgetAll() { QUEUE.clear(); Borrow.forgetAll(); Encore.forgetAll(); Simon.forgetAll(); Snip.forgetAll(); No.forgetAll(); Even.forgetAll(); Sea.forgetAll(); Lights.forgetAll(); NextLaws.forgetAll(); ThirdLaws.forgetAll(); }
+    static void forgetAll() { QUEUE.clear(); Borrow.forgetAll(); Encore.forgetAll(); Simon.forgetAll(); Snip.forgetAll(); No.forgetAll(); Even.forgetAll(); Sea.forgetAll(); Lights.forgetAll(); NextLaws.forgetAll(); ThirdLaws.forgetAll(); FourthLaws.forgetAll(); }
 
     // ---- what they share ----
 

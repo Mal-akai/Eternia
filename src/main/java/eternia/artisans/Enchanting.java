@@ -152,6 +152,7 @@ public final class Enchanting {
             out.enchant(h,level);
         }
         boolean saved=RNG.nextDouble()<1-(1-THRIFT[Soul.rank(d,2)])*(1-eternia.progress.Crafts.part(p,eternia.progress.Crafts.Kind.INK));
+        if(!free&&!saved)saved=eternia.progress.Crafts.consumeInkGift(p);
         if(!free&&!saved)inks.shrink(1);
         p.awardStat(Stats.ENCHANT_ITEM);
         eternia.guide.Guide.mark(p,"enchant");
@@ -251,6 +252,17 @@ public final class Enchanting {
             p.setGameMode(mode);Meditation.replaceJournal(p,was);Energy.sync(p);
         }
         return "enchanting table "+(bad.isEmpty()?"OK":"FAILED "+bad);
+    }
+    /** Used by the native-law launch check: a real traced enchant consumes the one-use opportunity, not ink. */
+    public static boolean testInkGift(ServerPlayer p){
+        var d=Meditation.journal(p);d.putBoolean("monarch",true);d.putInt("allocation",0);d.putInt("workers",200);
+        for(int n=0;n<12;n++){
+            PlayerPoints.fill(p);var ink=new ItemStack(Ink.ALL.get(0).get(),2);
+            var out=attempt(p,new ItemStack(Items.DIAMOND_SWORD),ink,"minecraft:sharpness",true);
+            if(!out.isEnchanted()||ink.getCount()!=2)return false;
+            if(!eternia.progress.Crafts.hasInkGift(p))return !eternia.progress.Crafts.consumeInkGift(p);
+        }
+        return false;
     }
     private static ItemStack attempt(ServerPlayer p,ItemStack item,ItemStack ink,String key,boolean well){
         var menu=new EnchantingMenu(0,p.getInventory(),net.minecraft.world.inventory.ContainerLevelAccess.NULL);

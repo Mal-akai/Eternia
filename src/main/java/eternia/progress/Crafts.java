@@ -54,6 +54,12 @@ public final class Crafts {
     public static void heat(ServerPlayer p, int minutes) { PlayerPoints.journal(p).putLong(HOT, System.currentTimeMillis() + minutes * 60_000L); PlayerPoints.save(p); }
     public static void forged(ServerPlayer p) { PlayerPoints.journal(p).remove(HOT); }
 
+    /** Perfect Form: a single non-stackable opportunity. Failed writes and creative writes do not spend it. */
+    private static final String INK_GIFT="formInkUntil";
+    public static void grantInk(ServerPlayer p){PlayerPoints.journal(p).putLong(INK_GIFT,System.currentTimeMillis()+300_000L);PlayerPoints.save(p);}
+    public static boolean hasInkGift(ServerPlayer p){var path=Packages.owned(p);return path!=null&&path.id().split("@")[0].equals("path_shape_transcendent")&&PlayerPoints.journal(p).getLongOr(INK_GIFT,0L)>System.currentTimeMillis();}
+    public static boolean consumeInkGift(ServerPlayer p){if(!hasInkGift(p))return false;PlayerPoints.journal(p).remove(INK_GIFT);PlayerPoints.save(p);return true;}
+
     /** Half of the drops in a pile would be lost to rounding, so the chance is rolled for each pile on its own. */
     private static void more(ServerLevel l, ServerPlayer p, java.util.Collection<ItemEntity> drops, double chance, java.util.function.Predicate<ItemStack> which) {
         if (chance <= 0 || p.isCreative()) return;
