@@ -22,10 +22,10 @@ Author: Claude. GOD left the choices to Claude.
 - **Travelling into new land no longer freezes everybody.** Seasons, weather and presents looked at land that was not made yet, and the server stood still until it was, for several seconds after a long teleport (8 in the worst case, on a busy test machine). They now skip it (`eternia.world.Loaded`).
 - **Several players can talk to the same citizen.** Each has a page and a friendship of their own. A shop serves **one customer at a time**; the next one is asked to wait.
 - **Healing and shields "for everyone near" leave out the player you are fighting:** your opponent in a duel, or someone you wounded who wounded you, both within 10 seconds.
-- **The forged warhammer has its look back.** It was a purple block.
+- **The forged warhammer has its look back.** It was a purple block. It also fits the hand and the slot now.
 - **Rune puzzle in dungeons:** only stepping onto a rune counts, so a friend who waits on one no longer resets the order.
 - A demon can't wear a citizen of Veyr. The talk page shows a seated king whole and without the tool someone holds in front of their face.
-- Tried with two real players: worlds from six older versions, rebuilding an old city, 46 Mythic and Transcendent abilities, a jackal pack, 65 creatures and forged armour. The full city takes about 20 of the 50 ms a tick may take.
+- Tried with two real players: joining a Great House at the same moment, worlds from six older versions, rebuilding an old city, 46 Mythic and Transcendent abilities, a jackal pack, 65 creatures and forged armour. The full city takes about 20 of the 50 ms a tick may take.
 
 # Citizens and Great Houses — 31 Dec 2026
 
