@@ -69,7 +69,8 @@ final class Quarters {
         while(ground>p.l.getMinY()&&!ground(p.l,at.set(p.wx,ground,p.wz)))ground--;
         boolean path=p.Z>=-4&&p.Z<=3||p.X>=-4&&p.X<=3&&p.Z>0;
         int top=Math.clamp(ground,p.y-room,p.y+room);
-        if(top<ground||path){
+        boolean open=p.Z>=-10&&p.Z<=9||p.X>=-10&&p.X<=9&&p.Z>0;               // no trees right before a gate
+        if(top<ground||open){
             for(int h=top+1;h<surface;h++)if(!p.l.getBlockState(at.set(p.wx,h,p.wz)).is(Blocks.WATER)||top<ground)p.put(h-p.y,Blocks.AIR);
         }
         for(int h=ground+1;h<top;h++)p.put(h-p.y,h<top-3?Blocks.STONE:Blocks.DIRT);
