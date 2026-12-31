@@ -207,13 +207,13 @@ public final class Smithy {
         return product(p,new Work(plan,3,0));
     }
     /** Raise when the numbers below change: older gear picks up the new ones the next time it is worn or held. */
-    static final int REVISION=2;
+    static final int REVISION=3;
     static void refresh(ItemStack stack,Plan plan){
         if(plan.armour())mythrilLook(stack,plan);
         var tag=Heritage.read(stack);
         if(tag.getIntOr("forgeRev",1)>=REVISION)return;
         int q=tag.getIntOr("quality",60),rank=Heritage.rank(Heritage.growth(stack).xp());
-        stack.set(DataComponents.ATTRIBUTE_MODIFIERS,stats(plan,q,rank,stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,ItemAttributeModifiers.EMPTY)));
+        stack.set(DataComponents.ATTRIBUTE_MODIFIERS,Inlays.stats(stack,plan,stats(plan,q,rank,stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,ItemAttributeModifiers.EMPTY))));
         stack.set(DataComponents.MAX_DAMAGE,Math.max(stack.getMaxDamage(),plan.life(q)+50*rank));
         tag.putInt("forgeRev",REVISION);
         stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
@@ -244,9 +244,9 @@ public final class Smithy {
             .withModifierAdded(Attributes.MOVEMENT_SPEED,new AttributeModifier(id(key+"_lining"),plan.mobility(),times),slot);
         double base=kept.compute(Attributes.ATTACK_DAMAGE,1,EquipmentSlot.MAINHAND);
         var out=kept
-            .withModifierAdded(Attributes.ATTACK_DAMAGE,new AttributeModifier(id("forged_edge"),plan.hit(q)*(1+.1*rank)-base,add),slot)
-            .withModifierAdded(Attributes.ATTACK_SPEED,new AttributeModifier(id("forged_grip"),plan.speed(),add),slot);
-        if(tool==0)return out.withModifierAdded(Attributes.ARMOR,new AttributeModifier(id("forged_guard"),plan.support().tough*.18,add),slot);
+            .withModifierAdded(Attributes.ATTACK_DAMAGE,new AttributeModifier(id("forged_edge"),plan.hit(q,rank)-base,add),slot)
+            .withModifierAdded(Attributes.ATTACK_SPEED,new AttributeModifier(id("forged_grip"),plan.swing()-kept.compute(Attributes.ATTACK_SPEED,4,EquipmentSlot.MAINHAND),add),slot);
+        if(plan.sword())return out.withModifierAdded(Attributes.ARMOR,new AttributeModifier(id("forged_guard"),plan.support().tough*.18,add),slot);
         out=out.withModifierAdded(Attributes.BLOCK_BREAK_SPEED,new AttributeModifier(id("forged_head"),(plan.hardness()-20)*.015+(factor(q)-1)*.55,times),slot);
         return tool==1&&rank>0?out.withModifierAdded(Attributes.MINING_EFFICIENCY,new AttributeModifier(id("evolution_dig"),rank*2,add),slot):out;
     }
@@ -257,9 +257,9 @@ public final class Smithy {
         int tool=plan.tool();
         boolean high=plan.high();
         var stack=new ItemStack(switch(tool){
-            case 0->high?Items.DIAMOND_SWORD:Items.IRON_SWORD;
+            case 0,7->high?Items.DIAMOND_SWORD:Items.IRON_SWORD;
             case 1->high?Items.DIAMOND_PICKAXE:Items.IRON_PICKAXE;
-            case 2->high?Items.DIAMOND_AXE:Items.IRON_AXE;
+            case 2,8->high?Items.DIAMOND_AXE:Items.IRON_AXE;
             case 3->Items.LEATHER_HELMET;case 4->Items.LEATHER_CHESTPLATE;
             case 5->Items.LEATHER_LEGGINGS;case 6->Items.LEATHER_BOOTS;
             default->throw new IllegalArgumentException();

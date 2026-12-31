@@ -68,8 +68,8 @@ public final class Hunts {
             15, SoundEvents.ARMOR_EQUIP_LEATHER, 1f, 0f, repairs("hunter"), asset("hunter")), .02, Rarity.UNCOMMON);
         armour("slateback", new ArmorMaterial(35, Map.of(ArmorType.BOOTS, 3, ArmorType.LEGGINGS, 6, ArmorType.CHESTPLATE, 8, ArmorType.HELMET, 3, ArmorType.BODY, 11),
             12, SoundEvents.ARMOR_EQUIP_IRON, 2.5f, .05f, repairs("slateback"), asset("slateback")), 0, Rarity.RARE);
-        gear("magisteel_sword", () -> new Item.Properties().sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 750, 7f, 2.5f, 16, repairs("magisteel")), 3f, -2.4f).rarity(Rarity.UNCOMMON));
-        gear("orichalcum_sword", () -> new Item.Properties().sword(new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1800, 8.5f, 3.5f, 18, repairs("orichalcum")), 3f, -2.4f).rarity(Rarity.RARE));
+        gear("magisteel_sword", () -> new Item.Properties().sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 750, 7f, 2.5f, 16, repairs("magisteel")), 10f, -2.15f).rarity(Rarity.UNCOMMON));
+        gear("orichalcum_sword", () -> new Item.Properties().sword(new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1800, 8.5f, 3.5f, 18, repairs("orichalcum")), 14f, -2.4f).rarity(Rarity.RARE));
         drink("resin_draught", "Regeneration for 45 seconds", () -> new MobEffectInstance(MobEffects.REGENERATION, 900, 0));
         drink("stoneward_tonic", "Resistance for 60 seconds", () -> new MobEffectInstance(MobEffects.RESISTANCE, 1200, 0));
     }

@@ -23,11 +23,12 @@ public final class Forging {
     public static final DeferredItem<Item> STARDUST=ITEMS.registerSimpleItem("stardust");
     public static final DeferredItem<Item> AETHERIUM=ITEMS.registerSimpleItem("aetherium_ingot");
     public static final DeferredItem<Item> HILT=ITEMS.registerSimpleItem("relic_hilt");
-    // Initial playtest damage/attack speed only. Engravings and unique relic authorities are a separate system.
+    // Legacy registry weapons retain their IDs. Match a standard native-metal sword.
     public static final DeferredItem<Item> ADAMANTITE_BLADE=ITEMS.registerSimpleItem("adamantite_blade",
-        ()->new Item.Properties().sword(ToolMaterial.NETHERITE,4.0f,-2.4f).fireResistant());
+        ()->new Item.Properties().sword(ToolMaterial.NETHERITE,20.5f,-2.4f).fireResistant());
     public static final DeferredItem<Item> HIIHIIROKANE_BLADE=ITEMS.registerSimpleItem("hihiirokane_blade",
-        ()->new Item.Properties().sword(ToolMaterial.NETHERITE,5.0f,-2.4f).fireResistant());
+        ()->new Item.Properties().sword(ToolMaterial.NETHERITE,32.5f,-2.4f).fireResistant()
+            .component(net.minecraft.core.component.DataComponents.UNBREAKABLE,net.minecraft.util.Unit.INSTANCE));
     /** Whether this was forged with any Pure Mythril in it. */
     public static boolean pure(ItemStack stack){
         var plan=stack.isEmpty()?null:Heritage.plan(stack);
