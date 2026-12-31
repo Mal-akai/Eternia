@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:copper_ingot",
+    "minecraft:spruce_slab",
+    "minecraft:iron_nugget",
+    "minecraft:iron_bars"
+  ],
+  "result": {
+    "id": "eternia:kitchen_pot_rack",
+    "count": 1
+  }
+}

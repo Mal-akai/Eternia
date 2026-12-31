@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:fern",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "eternia:hanging_herb_bundle",
+    "count": 1
+  }
+}

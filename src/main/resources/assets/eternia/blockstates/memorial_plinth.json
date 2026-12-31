@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/memorial_plinth"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/memorial_plinth",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/memorial_plinth",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/memorial_plinth",
+      "y": 270
+    }
+  }
+}

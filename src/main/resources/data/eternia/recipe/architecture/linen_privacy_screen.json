@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:white_wool",
+    "minecraft:spruce_planks",
+    "minecraft:white_wool",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:linen_privacy_screen",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/house_arch_crest"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/house_arch_crest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/house_arch_crest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/house_arch_crest",
+      "y": 270
+    }
+  }
+}

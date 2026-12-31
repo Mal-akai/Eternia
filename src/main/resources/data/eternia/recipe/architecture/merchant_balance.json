@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:copper_ingot",
+    "minecraft:copper_ingot",
+    "minecraft:iron_bars",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "eternia:merchant_balance",
+    "count": 1
+  }
+}

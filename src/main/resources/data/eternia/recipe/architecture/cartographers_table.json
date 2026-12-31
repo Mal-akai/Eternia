@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:map"
+  ],
+  "result": {
+    "id": "eternia:cartographers_table",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:brick",
+    "minecraft:brick",
+    "minecraft:cyan_dye"
+  ],
+  "result": {
+    "id": "eternia:ceramic_plate_stack",
+    "count": 2
+  }
+}

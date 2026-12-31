@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:brick",
+    "minecraft:glass_bottle",
+    "minecraft:spruce_slab"
+  ],
+  "result": {
+    "id": "eternia:spice_jar_tray",
+    "count": 1
+  }
+}

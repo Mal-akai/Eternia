@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/bronze_wall_mirror"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/bronze_wall_mirror",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/bronze_wall_mirror",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/bronze_wall_mirror",
+      "y": 270
+    }
+  }
+}

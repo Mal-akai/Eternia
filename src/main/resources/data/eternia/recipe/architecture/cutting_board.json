@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:cutting_board",
+    "count": 1
+  }
+}

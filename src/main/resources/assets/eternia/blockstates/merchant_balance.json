@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/merchant_balance"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/merchant_balance",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/merchant_balance",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/merchant_balance",
+      "y": 270
+    }
+  }
+}

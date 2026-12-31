@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:paper",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "eternia:civic_noticeboard",
+    "count": 1
+  }
+}

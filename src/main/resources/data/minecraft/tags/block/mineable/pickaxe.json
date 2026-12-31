@@ -94,6 +94,14 @@
     "eternia:bronze_street_lamp",
     "eternia:marble_knight_base",
     "eternia:marble_knight",
-    "eternia:bronze_pole"
+    "eternia:bronze_pole",
+    "eternia:bronze_wall_mirror",
+    "eternia:copper_cookpot",
+    "eternia:copper_pan",
+    "eternia:ceramic_plate_stack",
+    "eternia:merchant_balance",
+    "eternia:memorial_plinth",
+    "eternia:royal_chandelier",
+    "eternia:ceremonial_display_case"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:lime_dye",
+    "minecraft:gold_nugget",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "eternia:house_horizon_crest",
+    "count": 2
+  }
+}

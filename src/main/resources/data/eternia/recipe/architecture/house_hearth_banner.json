@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:yellow_dye",
+    "minecraft:gold_nugget",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "eternia:house_hearth_banner",
+    "count": 2
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:copper_ingot",
+    "minecraft:copper_ingot",
+    "minecraft:copper_ingot",
+    "minecraft:lantern",
+    "minecraft:lantern"
+  ],
+  "result": {
+    "id": "eternia:royal_chandelier",
+    "count": 1
+  }
+}

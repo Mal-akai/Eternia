@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:brick",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "id": "eternia:porcelain_washstand",
+    "count": 1
+  }
+}

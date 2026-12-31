@@ -223,6 +223,8 @@ add('washing_line','Washing Line',[B(0,14,7,16,15,8,'cedar'),B(1,4,7,6,14,8,'was
 add('marble_knight_base','Marble Knight (Lower Half)',[B(1,0,1,15,4,15,'marble'),B(4,4,5,7,16,11,'marble'),B(9,4,5,12,16,11,'marble'),B(7,4,2,9,16,4,'gold')],[E+'royal_marble',M+'iron_sword'],rotate=True)
 add('marble_knight','Marble Knight (Upper Half)',[B(4,0,5,12,8,11,'marble'),B(1,1,5,4,8,10,'marble'),B(12,1,5,15,8,10,'marble'),B(3,0,2,13,2,5,'marble'),B(7,2,2,9,4,4,'gold'),B(5,9,5,11,15,11,'marble'),B(7,8,6,9,9,10,'marble'),B(7,14,3,9,16,12,'gold')],[E+'royal_marble',M+'iron_helmet'],rotate=True)
 add('harbor_barrels','Stacked Cargo',[B(0,0,0,8,9,8,'cedar'),B(8,0,1,15,8,8,'clay'),B(1,0,9,12,7,16,'cedar'),B(3,7,9,11,13,16,'cedar'),B(0,9,1,6,12,7,'cloth')],[M+'barrel',M+'string'],count=2,wood=True,rotate=True)
+from veyr_props import add_props
+add_props(add, B, noise, M, E, TEX, textures)
 faces=('north','south','east','west','up','down')
 def texref(t):return t if ':' in t else 'eternia:block/architecture/'+t
 for id,s in specs.items():
@@ -231,7 +233,7 @@ for id,s in specs.items():
  if len(boxes)==1 and boxes[0][:6]==(0,0,0,16,16,16):
   model={'parent':'minecraft:block/cube_all','textures':{'all':texref(boxes[0][-1])}}
  else:
-  model={'parent':'minecraft:block/block','textures':textures_map,'elements':[{'from':list(b[:3]),'to':list(b[3:6]),'faces':{f:{'texture':'#'+lookup[texref(b[-1])]} for f in faces}} for b in boxes]}
+  model={'parent':'minecraft:block/block','textures':textures_map,'elements':[{'from':list(b[:3]),'to':list(b[3:6]),'faces':{f:{'texture':'#'+lookup[texref(b[-1])],**({'uv':[0,0,16,16]} if b[-1].startswith('house_') and f in ('north','south') else {})} for f in faces}} for b in boxes]}
  save(AS/'models/block/architecture'/f'{id}.json',model)
  path='eternia:block/architecture/'+id
  variants={f'facing={d}':{'model':path,**({'y':a} if a else {})} for d,a in [('north',0),('east',90),('south',180),('west',270)]} if s['rotate'] else {'':{'model':path}}

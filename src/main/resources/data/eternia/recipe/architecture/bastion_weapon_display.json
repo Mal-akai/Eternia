@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:iron_sword"
+  ],
+  "result": {
+    "id": "eternia:bastion_weapon_display",
+    "count": 1
+  }
+}

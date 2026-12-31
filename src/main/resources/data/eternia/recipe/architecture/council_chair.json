@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:white_wool",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "eternia:council_chair",
+    "count": 1
+  }
+}
