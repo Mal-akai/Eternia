@@ -112,6 +112,15 @@ tasks.register('upgradeTest', JavaExec) {
 }
 tasks.named('check') { dependsOn 'upgradeTest' }
 
+// The odds of Goldie's Den; part of `check`.
+tasks.register('gambleTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.eternia.glory.shop.GambleTest'
+    enableAssertions = true
+}
+tasks.named('check') { dependsOn 'gambleTest' }
+
 // Eternia's tests are runnable programs (taoTest, modelTest, flightTest, mythicTest, masteryTest), not JUnit classes.
 tasks.named('test') { failOnNoDiscoveredTests = false }
 

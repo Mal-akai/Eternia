@@ -35,21 +35,32 @@ public final class ShopScreen extends Screen {
     private record Hit(int x, int y, int w, int h, Runnable run) {}
 
     final UpgradeSection wheel = new UpgradeSection();
-    final List<Section> sections = List.of(new BankSection(), new AbilitySection(), wheel, new TrophySection(), new OrdinaryBankSection());
+    final DenSection den = new DenSection();
+    final List<Section> sections = List.of(new BankSection(), new AbilitySection(), wheel, new TrophySection(), den, new OrdinaryBankSection());
     private final List<Hit> hits = new ArrayList<>();
     final Map<Item, Double> values = new HashMap<>();
     UpgradeOdds odds = UpgradeOdds.DEFAULT;
     long bank, carried, ordinaryBank, ordinaryCarried;
+    Gamble gamble = Gamble.DEFAULT;
+    Heist heist = Heist.NONE;
+    /** What the server said while a game was still playing out: shown when it is over, so the purse does not give it away. */
+    private ShopOpen later;
     String notice = "";
     private Section open = sections.getLast();
 
     ShopScreen(ShopOpen o) {
         super(Component.literal("Eternia Currency"));
         update(o);
+        for (Section s : sections) if (s.name().equals(o.page())) open = s;
     }
 
     void update(ShopOpen o) {
-        odds = o.odds(); bank = o.bank(); carried = o.carried(); ordinaryBank = o.ordinaryBank(); ordinaryCarried = o.ordinaryCarried(); notice = o.notice();
+        if (!den.idle()) {
+            // An admin's new prices may come first; the last message has the balances.
+            later = later == null || !o.values().isEmpty() ? o : new ShopOpen(o.open(), o.odds(), o.bank(), o.carried(), o.ordinaryBank(), o.ordinaryCarried(), later.values(), o.notice(), o.gamble(), o.heist(), o.page());
+            return;
+        }
+        odds = o.odds(); bank = o.bank(); carried = o.carried(); ordinaryBank = o.ordinaryBank(); ordinaryCarried = o.ordinaryCarried(); notice = o.notice(); gamble = o.gamble(); heist = o.heist();
         if (!o.values().isEmpty()) { values.clear(); values.putAll(o.values()); wheel.repriced(); }
     }
 
@@ -61,7 +72,10 @@ public final class ShopScreen extends Screen {
     @Override protected void init() { for (Section s : sections) s.init(this); }
     <T extends net.minecraft.client.gui.components.AbstractWidget> T widget(T w) { return addRenderableWidget(w); }
     net.minecraft.client.gui.Font font() { return font; }
-    @Override public void tick() { for (Section s : sections) s.tick(this); }
+    @Override public void tick() {
+        for (Section s : sections) s.tick(this);
+        if (later != null && den.idle()) { var o = later; later = null; update(o); }
+    }
     @Override public boolean isPauseScreen() { return false; }
 
     private int panelW() { return Math.min(440, width - 8); }

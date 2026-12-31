@@ -33,27 +33,35 @@ public final class GloryShop {
         ACTIONS.put("gifts", (p, a) -> { eternia.creation.Creation.shop(p); return ""; });
         ACTIONS.put("upgrade", GloryShop::upgrade);
         ACTIONS.put("materials_buy", TrophyMarket::buy);
+        ACTIONS.put("den", Den::act);
     }
 
     public static void register(IEventBus bus) {
+        Den.register();
         bus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
             r.playToServer(ShopAct.TYPE, ShopAct.CODEC, (a, c) -> { if (c.player() instanceof ServerPlayer p) act(p, a); });
             r.playToClient(ShopOpen.TYPE, ShopOpen.CODEC, (o, c) -> ShopClient.open(o));
+            r.playToClient(ShopPlay.TYPE, ShopPlay.CODEC, (s, c) -> ShopClient.play(s));
             r.playToClient(ShopSpin.TYPE, ShopSpin.CODEC, (s, c) -> ShopClient.spin(s));
         });
     }
 
     private static boolean allowed(ServerPlayer p) { return p.isAlive() && !p.isSpectator() && !eternia.creation.Creation.pending(p); }
 
-    public static boolean open(ServerPlayer p) {
+    public static boolean open(ServerPlayer p) { return open(p, ""); }
+
+    /** Opens at the page with this name, or at the first one. */
+    public static boolean open(ServerPlayer p, String page) {
         if (!allowed(p)) return false;
-        PacketDistributor.sendToPlayer(p, state(p, true, ItemValues.of(p.level().getServer()), ""));
+        PacketDistributor.sendToPlayer(p, state(p, true, ItemValues.of(p.level().getServer()), "", page));
         return true;
     }
 
-    private static ShopOpen state(ServerPlayer p, boolean open, Map<Item, Double> values, String notice) {
-        return new ShopOpen(open, ShopSettings.get(p.level().getServer()).odds(), Purse.bank(p), GloryInventory.count(p), Money.bank(p), Money.balance(p), values, notice);
+    private static ShopOpen state(ServerPlayer p, boolean open, Map<Item, Double> values, String notice) { return state(p, open, values, notice, ""); }
+    private static ShopOpen state(ServerPlayer p, boolean open, Map<Item, Double> values, String notice, String page) {
+        var settings = ShopSettings.get(p.level().getServer());
+        return new ShopOpen(open, settings.odds(), Purse.bank(p), GloryInventory.count(p), Money.bank(p), Money.balance(p), values, notice, settings.gamble(), settings.heist(p.getUUID()), page);
     }
 
     /** After an admin's change: everyone with the shop open sees the new odds and prices at once. */
@@ -163,6 +171,7 @@ public final class GloryShop {
             if (settings.odds().base() != .20) bad.add("a player without rights changed the odds");
             run.accept("glory price minecraft:diamond reset"); run.accept("glory price eternia_dragonkind:inferno_scale reset"); run.accept("glory odds reset");
             if (now.applyAsDouble("minecraft:diamond") != 1024 || !settings.odds().equals(UpgradeOdds.DEFAULT) || !settings.prices().isEmpty()) bad.add("reset");
+            Den.smoke(p, bad);
             return (bad.isEmpty() ? "glory shop OK: " : "glory shop FAILED " + bad + ": ") + v.size() + " items priced";
         } catch (RuntimeException e) {
             GloryMod.LOGGER.error("glory shop test failed", e);
