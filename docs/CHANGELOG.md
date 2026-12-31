@@ -48,6 +48,18 @@ Author: Claude. Requested by GOD/Noxys.
 - Twelve Mythic and Transcendent abilities that were mixes of older skills have five skills of their own, with 72 icons: Fun Size, Event Horizon, Rise and Shine, Supernova, Rust in Peace, Sea of Acid, Fault Line, Tag You're It, Inevitable Hunt, Meteor Step, Unstoppable Force and Living Forge. 24 mixes are left.
 - They reach into other systems: gear repair and gear souls, smelting, mining, monster parts, spawning, the sun. Table: docs/LAST_LAWS.md.
 - Whoever had one of them keeps the ability, gets the new skills on their keys and is told once. Numbers provisional; not hand-played.
+
+# The rooms and streets of Veyr — 31 Dec 2026
+
+Author: Claude, from Aristotle's palace and House Bastion samples. Requested by GOD/Noxys.
+
+- **Every room in Veyr is furnished**, both floors: the palace, the eight Great Houses, every shop, every home, the inn and all public buildings. 70 rooms are drawn as small text floor plans.
+- **Each Great House is its own place**: its own wall colours, floor, roof line, garden and hall. Its crest hangs on both sides of the front door, outside and inside.
+- **The palace** has a throne hall with a woven Tower behind the thrones, a banquet hall, a council room, royal rooms and a gallery with labelled pieces.
+- **Streets**: kerbs, banners on lamp posts, crates and pots, four signposts at the plaza, name boards on shops and public buildings.
+- Noticeboards no longer hang in the air or over windows.
+- **Cities that already stand keep their rooms.** A new world has the new ones, or an operator uses `/capital rebuild confirm`.
+
 # New land no longer freezes the server, and fixes from two players — 31 Dec 2026
 
 Author: Claude. GOD left the choices to Claude.

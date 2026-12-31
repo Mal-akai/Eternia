@@ -262,6 +262,10 @@ public final class Capital {
             }else if(b>=11&&a>=4&&a<=11)set(l,x,y+1,z,Building.block("veyr_limestone"));
             if(b==13&&(a==3||a==12)){for(int h=1;h<=3;h++)set(l,x,y+h,z,Building.block("limestone_column"));set(l,x,y+4,z,Building.block("limestone_column_capital"));}
             if(b==13&&a>=3&&a<=12)set(l,x,y+5,z,Building.block("veyr_frieze"));
+            if(b==13&&a>=4&&a<=11)for(int h=2;h<=4;h++)set(l,x,y+h,z,Rooms.block(h==4?"yellow_wool":a==4||a==5||a==10||a==11?"red_wool":h==3?"light_blue_wool":"lime_wool"));   // the curtain is open on a painted hillside
+            String prop=b==12?switch(a){case 4->"=bronze_brazier";case 5->"Yv";case 10->"=Orr";case 11->"=bronze_brazier";default->".";}:".";
+            Rooms.place(pen,prop,1,Direction.NORTH,Direction.EAST,Rooms.CROWN);
+            if(a==13&&b==9)Rooms.place(pen,"N^",0,Direction.SOUTH,Direction.EAST,Rooms.CROWN);
             return;
         }
         if(lot==CityPlan.Lot.TRAINING){
@@ -280,6 +284,12 @@ public final class Capital {
                 set(l,x,y,z,rim?Building.block("veyr_mosaic"):Blocks.WATER);
                 set(l,x,y-1,z,Blocks.SMOOTH_BASALT);
                 if(!rim&&(a+b)%5==0)set(l,x,y-2,z,Blocks.MAGMA_BLOCK);
+            }else{                                                           // towels, benches and a little privacy round the baths
+                set(l,x,y,z,Building.block("veyr_limestone"));
+                boolean side=a<4||a>11;int k=side?b:a;Direction in=side?(a<4?Direction.EAST:Direction.WEST):(b<4?Direction.SOUTH:Direction.NORTH);
+                boolean corner=(a==2||a==13)&&(b==2||b==13),outer=a==2||a==13||b==2||b==13;
+                if(corner)Rooms.place(pen,"*parlor_palm",0,in,in.getClockWise(),Rooms.CROWN);
+                else if(outer&&k!=7&&k!=8)Rooms.place(pen,switch(k){case 3,12->"Q";case 4,11->"B";case 5->"Rt";case 10->"Y";default->"*white_jasmine";},0,in,in.getClockWise(),Rooms.CROWN);
             }
             return;
         }
@@ -371,41 +381,13 @@ public final class Capital {
             else set(l,x,y+ridge,z,Building.block("terracotta_roof_tile"));
             if((b==4||b==12)&&a>=3&&a<=12)for(int h=top;h<ridge;h++)set(l,x,y+h,z,plaster);
         }
-        // Usable interiors and distinct merchant frontage, no free storage inventories.
-        if(a==5&&b==5)set(l,x,y+1,z,Building.block("bronze_brazier"));
-        if(a==10&&b==9)set(l,x,y+1,z,Building.block("bronze_brazier"));
+        // Rooms are drawn in RoomPlans; what players use is put in afterwards, where it has always been.
+        Quarters.furnish(pen,lot,a,b,tall,top);
         if(home){
-            if(a>=6&&a<=9&&b>=7&&b<=10)set(l,x,y+1,z,Building.block("woven_rug"));
-            if(a==4&&b>=7&&b<=9)l.setBlock(new BlockPos(x,y+1,z),Building.facing("ivory_settee",pen.dir(Direction.WEST)),FLAGS);
-            if(a==10&&b==10)set(l,x,y+1,z,Building.block("stone_planter"));
-            if(a==10&&b==10)plant(l,x,y+2,z,"garden_hosta");
-            if(a==4&&b==11)set(l,x,y+1,z,Blocks.BOOKSHELF);
-            if(a==5&&b==8)set(l,x,y+2,z,Building.block("stacked_books"));
             if(a==8&&b==8){
                 set(l,x,y+(tall?4:5),z,Building.block("bronze_pendant"));
                 for(int h=top;h<top+2;h++)set(l,x,y+h,z,Blocks.STRIPPED_SPRUCE_LOG);
             }
-            // Furnish the rear nook according to the household. Keep the central aisle clear.
-            int room=y+(tall?6:1);
-            int style=CityPlan.homeStyle(logicalX,logicalZ);
-            if(b==11&&a>=6&&a<=9){
-                if(style==0){set(l,x,room,z,Building.block("cedar_counter"));set(l,x,room+1,z,Building.block(a==7?"clay_amphora":"stacked_books"));}
-                if(style==1){for(int h=0;h<=2;h++)set(l,x,room+h,z,Blocks.BOOKSHELF);}
-                if(style==2){set(l,x,room,z,Building.block("ceramic_flower_box"));plant(l,x,room+1,z,gardenPlant(logicalX,logicalZ));}
-                if(style==3)l.setBlock(new BlockPos(x,room,z),Building.facing("ivory_settee",pen.dir(Direction.SOUTH)),FLAGS);
-            }
-            if(tall){
-                if(a==4&&b>=7&&b<=9)set(l,x,y+6,z,Building.block("ivory_settee"));
-                if(a==6&&b==8)set(l,x,y+6,z,Building.block("cedar_table"));
-                if(a==6&&b==8)set(l,x,y+7,z,Building.block("stacked_books"));
-                if(a==10&&b==11)set(l,x,y+6,z,Building.block("stone_planter"));
-                if(a==10&&b==11)plant(l,x,y+7,z,"monstera");
-                if(a==8&&b==8)set(l,x,y+9,z,Building.block("bronze_pendant"));
-            }
-            if(a==10&&(b==6||b==7))bed(l,x,y+(tall?6:1),z,"brown",b==7,pen.dir(Direction.SOUTH));
-            if(a==5&&b==8)set(l,x,y+1,z,Building.block("cedar_table"));
-            if(a==5&&b==9)set(l,x,y+1,z,Building.block("cedar_stool"));
-            if(a==10&&b==5)set(l,x,y+1,z,Building.block("clay_amphora"));
             if(tall&&(a==4||a==11)&&b==3){set(l,x,y+6,z,Building.block("ceramic_flower_box"));plant(l,x,y+7,z,a==4?"bougainvillea":"white_jasmine");}
             if((a==5||a==10)&&b==3){set(l,x,y+1,z,Building.block("ceramic_flower_box"));plant(l,x,y+2,z,gardenPlant(logicalX,logicalZ));}
             if(b==3&&(a==6||a==9))l.setBlock(new BlockPos(x,y+3,z),Building.facing("cedar_shutter",pen.dir(Direction.NORTH)),FLAGS);
@@ -424,56 +406,17 @@ public final class Capital {
             if(b==6&&a==11)set(l,x,y+1,z,Building.block("clay_amphora"));
             if(a==8&&b==7)set(l,x,y+5,z,Building.block("bronze_pendant"));
         }
-        if(lot==CityPlan.Lot.INN){
-            if(b==11&&a>=4&&a<=7)set(l,x,y+1,z,Building.block("cedar_counter"));
-            if((a==5||a==10)&&(b==7||b==9)){set(l,x,y+1,z,Building.block("cedar_table"));set(l,x,y+2,z,Building.block("clay_amphora"));}
-            if((a==5||a==10)&&b==8)set(l,x,y+1,z,Building.block("cedar_stool"));
-            if(a>=7&&a<=8&&b>=6&&b<=10)set(l,x,y+1,z,Building.block("woven_rug"));
-            // Decorative sleeping berths built from vanilla beds with correct head/foot states.
-            if((a==5||a==10)&&(b==9||b==10))bed(l,x,y+6,z,"red",b==10,pen.dir(Direction.SOUTH));
-            if(a==8&&b==11)set(l,x,y+6,z,Blocks.BOOKSHELF);
-            if(a==8&&b==8){set(l,x,y+4,z,Building.block("bronze_pendant"));set(l,x,y+9,z,Building.block("bronze_pendant"));}
-        }
-        if(lot==CityPlan.Lot.BAKERY){
-            if(b==11&&a>=4&&a<=7)set(l,x,y+1,z,a==5?Blocks.SMOKER:a==6?Blocks.FURNACE:Building.block("cedar_counter"));
-            if(b==11&&a>=8&&a<=11)set(l,x,y+1,z,Blocks.HAY_BLOCK);
-            if(b==7&&a>=4&&a<=6)set(l,x,y+1,z,Building.block("cedar_counter"));
-            if(a==5&&b==6)set(l,x,y+1,z,Building.block("clay_amphora"));
-            if(a==10&&b==7)set(l,x,y+1,z,Building.block("cedar_table"));
-            if(b==3&&a>=4&&a<=11)l.setBlock(new BlockPos(x,y+4,z),Building.facing("striped_awning",pen.dir(Direction.NORTH)),FLAGS);
-        }
-        if(lot==CityPlan.Lot.INFIRMARY){
-            if((a==5||a==10)&&(b==9||b==10))bed(l,x,y+1,z,"white",b==10,pen.dir(Direction.SOUTH));
-            if(b==11&&a>=4&&a<=7){set(l,x,y+1,z,Building.block("cedar_counter"));set(l,x,y+2,z,Building.block("clay_amphora"));}
-            if((a==4||a==11)&&b==7){set(l,x,y+1,z,Building.block("stone_planter"));plant(l,x,y+2,z,"lavender");}
-            if(a==8&&b==7)set(l,x,y+5,z,Building.block("bronze_pendant"));
-        }
-        if(lot==CityPlan.Lot.MARKET||lot==CityPlan.Lot.GRIBBLE){
-            if(b==3&&a>=4&&a<=11)l.setBlock(new BlockPos(x,y+4,z),Building.facing("striped_awning",pen.dir(Direction.NORTH)),FLAGS);
-            if(a==5&&b==8)set(l,x,y+1,z,Building.block("cedar_table"));
-            if(a==10&&b==6)set(l,x,y+1,z,Building.block("clay_amphora"));
-        }
+        if((lot==CityPlan.Lot.BAKERY||lot==CityPlan.Lot.MARKET||lot==CityPlan.Lot.GRIBBLE)&&b==3&&a>=4&&a<=11)l.setBlock(new BlockPos(x,y+4,z),Building.facing("striped_awning",pen.dir(Direction.NORTH)),FLAGS);
         if(lot==CityPlan.Lot.GRIBBLE){
-            if(a>=4&&a<=6&&b==7)set(l,x,y+1,z,Building.block("cedar_counter"));
-            if(a==4&&b==11){set(l,x,y+1,z,Blocks.BREWING_STAND);set(l,x,y+2,z,Building.block("cedar_wall_shelf"));}
-            if(a>=5&&a<=10&&b==11)set(l,x,y+2,z,Blocks.BOOKSHELF);
-            if((a==4||a==11)&&b==9){set(l,x,y+1,z,Building.block("stone_planter"));plant(l,x,y+2,z,a==4?"monstera":"lavender");}
             if(a==8&&b==8){set(l,x,y+4,z,Building.block("bronze_pendant"));for(int h=5;h<=7;h++)set(l,x,y+h,z,Blocks.SPRUCE_FENCE);}
             if(a>=6&&a<=9&&b>=6&&b<=9){int ridge=top+Math.min(a-2,13-a)/2;set(l,x,y+ridge,z,Blocks.GLASS);}
         }
-        if(lot==CityPlan.Lot.BANK&&b==9&&a>=4&&a<=7)set(l,x,y+1,z,Building.block("cedar_counter"));
         if(lot==CityPlan.Lot.GUILD&&a==6&&b==10)set(l,x,y+1,z,eternia.hunt.Hunts.BOARD.get());
-        if(lot==CityPlan.Lot.LIBRARY){
-            if(b==11&&a>=4&&a<=9)for(int h=1;h<=3;h++)set(l,x,y+h,z,Blocks.BOOKSHELF);
-            if(a==5&&b==7){set(l,x,y+1,z,Building.block("cedar_table"));set(l,x,y+2,z,Building.block("stacked_books"));}
-            if(a==5&&b==8)set(l,x,y+1,z,Building.block("cedar_stool"));
-            if(a==4&&b==5){set(l,x,y+1,z,Building.block("stone_planter"));plant(l,x,y+2,z,"white_jasmine");}
-        }
         if(lot==CityPlan.Lot.FORGE){
             String id=b==11?switch(a){case 4->"alloy_crucible";case 5->"smith_anvil";case 6->"quench_basin";case 7->"finishing_wheel";case 8->"assembly_table";case 9->"casting_table";case 10->"smith_forge";case 11->"engraving_table";default->""; }:"";
             if(!id.isEmpty())BuiltInRegistries.BLOCK.getOptional(Identifier.fromNamespaceAndPath("eternia",id)).ifPresent(block->set(l,x,y+1,z,block));
         }
-            Quarters.trim(pen,lot,a,b,tall,top);
+        Quarters.trim(pen,lot,a,b,tall,top);
     }
     /** 26.3 has changed the static names of dyed blocks. Resolve the registered bed if it exists,
      * not a version-specific Blocks constant; otherwise provide a decorative sleeping berth. */
@@ -580,7 +523,7 @@ public final class Capital {
     }
     /** The normal CI world is not replaced; exercise real blocks in a remote scratch chunk. */
     static void smoke(ServerLevel l){
-        String plan=CityPlan.test();
+        String plan=CityPlan.test()+"; "+Rooms.test();
         State sample=new State();sample.decided=true;sample.enabled=true;sample.neighborhood=true;sample.cursor=257;sample.floor=85;sample.residents=2;
         State copy=State.load(sample.save());
         if(!copy.decided||!copy.enabled||!copy.neighborhood||copy.ready||copy.cursor!=257||copy.floor!=85||copy.residents!=2)throw new IllegalStateException("capital save roundtrip");
@@ -622,7 +565,7 @@ public final class Capital {
         column(l,y,21,26,o,o);
         if(!l.getBlockState(new BlockPos(o-24,y+2,o-21)).is(Building.block("cedar_table"))
             ||!l.getBlockState(new BlockPos(o+26,y+1,o-28)).is(Blocks.SMOKER)
-            ||!l.getBlockState(new BlockPos(o+21,y+1,o+25)).is(bedBlock("white")==null?Building.block("ivory_settee"):bedBlock("white")))throw new IllegalStateException("capital civic buildings");
+            ||!l.getBlockState(new BlockPos(o+21,y+1,o+26)).is(bedBlock("white")==null?Building.block("ivory_settee"):bedBlock("white")))throw new IllegalStateException("capital civic buildings");
         var merchant=EntityTypes.WANDERING_TRADER.create(l,EntitySpawnReason.COMMAND);
         if(merchant==null)throw new IllegalStateException("capital merchant creation");
         eternia.economy.Market.capitalShop(merchant);
