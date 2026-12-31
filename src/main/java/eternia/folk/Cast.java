@@ -47,6 +47,8 @@ public record Cast(String id, String slot, String name, String title, String rol
     static int badge(String house) { return new ArrayList<>(HOUSES.keySet()).indexOf(house) + 1; }
     /** The house of someone who is only one of its many members, such as "bastion_1", or null. */
     static House member(String slot) { int i = slot.lastIndexOf('_'); return i < 0 ? null : HOUSES.get(slot.substring(0, i)); }
+    /** The house of whoever fills this place in the city, by its id, or "". */
+    static String houseOf(String slot) { var c = at(slot); if (c != null) return c.house; var h = member(slot); return h == null ? "" : h.id; }
     static boolean named(String name) { return PEOPLE.values().stream().anyMatch(c -> c.name.equals(name)); }
 
     List<String> own(String key) { return Lines.strings(lines, key); }
@@ -57,7 +59,6 @@ public record Cast(String id, String slot, String name, String title, String rol
         if (role.equals("househead") || role.equals("deputy")) {
             var h = HOUSES.get(house);
             out.addFirst(List.of("What is " + h.name + "?", "**\"" + h.motto + "\"** " + h.about));
-            if (role.equals("househead")) out.add(List.of("Can I join you?", "Anyone may, whatever their gift or their family. {-The rolls are closed until the new King's first council has met.} Until then: **do us a favour**, and we'll remember your name."));
         }
         return out;
     }

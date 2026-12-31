@@ -54,8 +54,11 @@ final class Lines {
     }
     /** Those of Veyr and the villages first, then those of Ordel. */
     static final List<Favour> FAVOURS = java.util.stream.Stream.concat(favours(ALL, "veyr").stream(), favours(ORDEL, "ordel").stream()).toList();
-    private static List<Favour> favours(JsonObject from, String city) { return array(from, "favours").asList().stream().map(JsonElement::getAsJsonObject).map(o -> new Favour(text(o, "id"), strings(o, "roles"), text(o, "item"),
-        o.has("count") ? o.get("count").getAsInt() : 0, text(o, "to"), o.get("coins").getAsInt(), text(o, "ask"), text(o, "thanks"), text(o, "reply"), city)).toList(); }
+    private static List<Favour> favours(JsonObject from, String city) { return array(from, "favours").asList().stream().map(JsonElement::getAsJsonObject).map(o -> favour(o, city)).toList(); }
+    static Favour favour(JsonObject o) { return favour(o, "veyr"); }
+    private static Favour favour(JsonObject o, String city) {
+        return new Favour(text(o, "id"), strings(o, "roles"), text(o, "item"), o.has("count") ? o.get("count").getAsInt() : 0, text(o, "to"), o.get("coins").getAsInt(), text(o, "ask"), text(o, "thanks"), text(o, "reply"), city);
+    }
     static Favour favour(String id) { return FAVOURS.stream().filter(f -> f.id.equals(id)).findFirst().orElse(null); }
 
     private static JsonObject read(String file) {
