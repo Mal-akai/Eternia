@@ -15,6 +15,10 @@ public interface Animated {
     default String glowPath() { return null; }
     /** Optional full texture id ("minecraft:textures/...") for one bone, in place of the entity's own; null for its own. */
     default String boneTexture(String bone) { return null; }
+    /** True while only its glowing parts can be seen, such as eyes in the dust. */
+    default boolean veiled() { return false; }
+    /** What it carries, drawn at the end of its "jaw" bone; empty for nothing. */
+    default net.minecraft.world.item.ItemStack held() { return net.minecraft.world.item.ItemStack.EMPTY; }
     /** Overall size multiplier applied when drawing (growth stages, variants). */
     default float modelScale() { return 1f; }
     /** True when the creature has its own death animation, so it should not tip over like vanilla mobs. */

@@ -4,6 +4,12 @@ Author: Aristotle. Requested by GOD/Noxys.
 
 - Four new four-letter Guild tales with Legendary finales, appended after all 93 old entries. Updated bounties registry and hunting guide. Validated JSON, unchanged prefix and unique IDs; rewards and ranks provisional, in-game pacing pending.
 
+# Dust jackals steal, laugh and howl — 30 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- Dust Jackal has a class of its own: warning howl, dust cloak, theft from the bag, false jackals, mirage step, sand whirlwind, laughing at robbed and dead players. Health 19 to 40, packs of 2 or 3. Stolen items always come back. New howl sound, howl and laugh moves. `Animated` creatures can now be veiled (only the glow shows) and carry an item at the jaw. Launch test "dust jackals OK". See DUST_JACKALS.md.
+
 # Thirteen new scroll spells — 30 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys.

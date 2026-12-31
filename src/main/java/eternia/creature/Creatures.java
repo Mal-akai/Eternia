@@ -33,7 +33,7 @@ public final class Creatures {
     public static final Map<String, DeferredHolder<EntityType<?>, EntityType<Beast>>> BEASTS = new LinkedHashMap<>();
     static {
         for (Roster.Def d : Roster.ALL.values()) {
-            var holder = ENTITIES.<Beast>registerEntityType(d.id(), d.id().equals("ghoul") ? Ghoul::new : Beast::new, MobCategory.valueOf(d.category()), b -> {
+            var holder = ENTITIES.<Beast>registerEntityType(d.id(), maker(d.id()), MobCategory.valueOf(d.category()), b -> {
                 b.sized(d.width(), d.height()).clientTrackingRange(d.tier() >= 4 ? 12 : 8);
                 if (!d.realm().equals("overworld") || d.has("hit:fire") || d.has("burn")) b.fireImmune();
                 return b;
@@ -41,6 +41,11 @@ public final class Creatures {
             BEASTS.put(d.id(), holder);
             EGG_ITEMS.add(EGGS.registerItem(d.id() + "_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(holder.get()))));
         }
+    }
+
+    /** Most species are a plain Beast; these have a mind of their own. */
+    private static EntityType.EntityFactory<Beast> maker(String id) {
+        return switch (id) { case "ghoul" -> Ghoul::new; case "dust_jackal" -> DustJackal::new; default -> Beast::new; };
     }
 
     public Creatures(IEventBus bus) {

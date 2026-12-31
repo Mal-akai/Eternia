@@ -239,5 +239,35 @@
       }
     ],
     "subtitle": "subtitles.eternia.ascension.complete"
+  },
+  "dust_jackal.howl": {
+    "sounds": [
+      {
+        "name": "eternia:creature/dust_jackal_howl",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.eternia.dust_jackal.howl"
+  },
+  "dust_jackal.laugh": {
+    "sounds": [
+      {
+        "name": "minecraft:entity/witch/celebrate",
+        "pitch": 1.55
+      },
+      {
+        "name": "minecraft:entity/witch/celebrate",
+        "pitch": 1.75
+      },
+      {
+        "name": "minecraft:entity/witch/ambient1",
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:entity/witch/ambient4",
+        "pitch": 1.7
+      }
+    ],
+    "subtitle": "subtitles.eternia.dust_jackal.laugh"
   }
 }

@@ -37,6 +37,10 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
         Map<Identifier, boolean[]> borrowed = Map.of();   // bones drawn with another texture, by texture
         boolean[] own;          // bones drawn with the entity's texture; null for all
 
+        boolean veiled;         // only the glow texture is drawn
+        final net.minecraft.client.renderer.item.ItemStackRenderState held = new net.minecraft.client.renderer.item.ItemStackRenderState();
+        final float[] mouth = new float[3];
+
         void pose(String ns, String name, GeoModel model, Rig rig) {
             int n = model.bones.size();
             bones = new float[n * 12];
@@ -56,10 +60,12 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
     /** For each model with borrowed textures: which bones use which. The null key holds the bones left over. */
     private final Map<String, Map<Identifier, boolean[]>> skins = new java.util.HashMap<>();
     private int smokeFrames;
+    private final net.minecraft.client.renderer.item.ItemModelResolver items;
 
     public GeoRenderer(EntityRendererProvider.Context context, float shadowRadius) {
         super(context);
         this.shadowRadius = shadowRadius;
+        items = context.getItemModelResolver();
     }
 
     @Override
@@ -84,6 +90,13 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
         state.own = skin.isEmpty() ? null : skin.get(null);
         state.borrowed = skin;
         state.modelScale = entity.modelScale();
+        state.veiled = entity.veiled() && state.glow != null;
+        int jaw = entity.held().isEmpty() ? -1 : model.indexOf("jaw");
+        if (jaw < 0) state.held.clear();
+        else {
+            items.updateForNonLiving(state.held, entity.held(), net.minecraft.world.item.ItemDisplayContext.GROUND, entity);
+            float[] at = model.bones.get(jaw).pivot(); in.rig.locate(jaw, at[0], at[1] - 1, at[2] - 5.5f, state.mouth);
+        }
         if (entity instanceof LivingEntity l) {
             state.bodyRot = Mth.rotLerp(partialTicks, l.yBodyRotO, l.yBodyRot);
             state.deathTime = l.deathTime > 0 && !entity.ownDeath() ? l.deathTime + partialTicks : 0;
@@ -125,10 +138,17 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
         final boolean[] own = state.own;
         final int light = state.lightCoords;
         final int overlay = OverlayTexture.pack(0f, state.hasRedOverlay);
-        collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(state.texture), (pose, buffer) -> draw(mesh, m, own, pose, buffer, light, overlay));
+        if (!state.veiled) collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(state.texture), (pose, buffer) -> draw(mesh, m, own, pose, buffer, light, overlay));
         state.borrowed.forEach((texture, bones) -> {
-            if (texture != null) collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(texture), (pose, buffer) -> draw(mesh, m, bones, pose, buffer, light, overlay));
+            if (texture != null && !state.veiled) collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(texture), (pose, buffer) -> draw(mesh, m, bones, pose, buffer, light, overlay));
         });
+        if (!state.held.isEmpty()) {
+            poseStack.pushPose();
+            poseStack.translate(state.mouth[0], state.mouth[1] - .15f, state.mouth[2]);
+            poseStack.scale(1.3f, 1.3f, 1.3f);
+            state.held.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
+            poseStack.popPose();
+        }
         if (state.glow != null)
             collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(state.glow), (pose, buffer) -> draw(mesh, m, own, pose, buffer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY));
         poseStack.popPose();
