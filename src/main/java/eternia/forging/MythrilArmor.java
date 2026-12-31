@@ -38,11 +38,16 @@ public final class MythrilArmor extends Model<HumanoidRenderState> {
     }
     private static void register(RegisterClientExtensionsEvent event, Item item, EquipmentSlot slot, String path) {
         var id=Identifier.fromNamespaceAndPath("eternia",path);
+        var adamant=Identifier.fromNamespaceAndPath("eternia",path.replace("mythril_","adamantite_"));
         var cache=new WeakHashMap<Model<?>, MythrilArmor>();
+        var adamantCache=new WeakHashMap<Model<?>, MythrilArmor>();
         event.registerItem(new IClientItemExtensions() {
             @Override public Model getGenericArmorModel(ItemStack stack, EquipmentClientInfo.LayerType type, Model original) {
                 boolean correct=slot==EquipmentSlot.LEGS ? type==EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS : type==EquipmentClientInfo.LayerType.HUMANOID;
-                if (!correct || !id.equals(stack.get(DataComponents.ITEM_MODEL)) || !(original instanceof HumanoidModel<?> worn)) return original;
+                if (!correct || !(original instanceof HumanoidModel<?> worn)) return original;
+                var selected=stack.get(DataComponents.ITEM_MODEL);
+                if(adamant.equals(selected))return adamantCache.computeIfAbsent(worn,key->new MythrilArmor(worn,AdamantiteArmor.shape(slot).bakeRoot()));
+                if(!id.equals(selected))return original;
                 return cache.computeIfAbsent(worn, key -> new MythrilArmor(worn,shape(slot).bakeRoot()));
             }
         },item);
