@@ -1,3 +1,11 @@
+# Pictures for 619 more skills — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **619 skills have their own picture** instead of a star or a letter: the skills of 70 Words, the evolved forms, the element powers, the wishes, the named legends and the last spells. No two look alike.
+- Words that had no icon show the picture of their first skill.
+- They are shaded sculptures: `tools/skill_icons/icons.txt` says what each one is made of, `python3 tools/generate_skill_icons.py` draws them. Only Mythic and Transcendent abilities that are still remixes have no art yet.
+
 # Five sovereign city lore bibles — 31 Dec 2026
 
 Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
@@ -26,6 +34,26 @@ Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used 
 - **Showstopper:** the whole stage burns except in the spotlights. Get into one.
 - New items: **Stage Plume** and its heart, **The Last Word**, which refuses death once.
 - Beasts can now have an hour of their own (`Arrival.When`), and Ascension counts new beasts by itself.
+
+# Citizens and Great Houses — 31 Dec 2026
+
+Author: Claude, from Aristotle's Veyr lore. Requested by GOD/Noxys.
+
+- **Become a citizen of Veyr:** do 3 favours in the city or reach Guild rank D, then swear the oath with Oswin Vale in the palace.
+- **Join one of the eight Great Houses:** talk to its Head and do a first task. Three pieces of house work a day, plus everyday deeds that count by themselves.
+- **Rise from Member to Fellow to Steward.** Each house helps with its own craft: more crops, ore, coins or monster parts, saved ink, faster plants, better forging, less heat and cold. Nothing helps in a fight.
+- **Noble of Veyr** is an honour for great service, with friends to speak for you. It is not inherited and not a house rank.
+- `/veyr`, or a click on a house crest, opens the house book.
+- Joining is a choice. You can stay independent, leave a house and join another the next day.
+- Voting and becoming king are not in the game yet. Rules, numbers and data: `docs/HOUSES.md`.
+
+# Faster checks on GitHub — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys: "i want things to be added to the mod faster".
+
+- The launch tests close the game when their tests are over, instead of waiting for a fixed time limit (`SMOKE_STOP`, set by `.github/smoke.sh`). A client that does not reach the end of its tour now fails; before, its last steps were sometimes cut off unnoticed.
+- The client's tour runs in two halves at the same time, `smoke (client-1)` and `smoke (client-2)`. **A new check in `.github/smoke.sh` goes with the half that has its step** (the second half begins at step 94, which is `case 89` in `SmokeClient`). `smoke.sh client` still runs the whole tour.
+- The launch tests start together with the build. A newer push to a branch cancels that branch's older run; runs on `main` are never cancelled.
 
 # Every ability icon on a dark plate — 30 Dec 2026
 

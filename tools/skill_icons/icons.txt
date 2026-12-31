@@ -1,0 +1,622 @@
+# skill id, then its layers from back to front: motif:material@dx,dy*size<turn (~ mirrored, ! no dark seam)
+birth_human pick:steel@-1,1*.85 bone:bone@3,-3*.5 fast:wind@4,4*.45
+birth_demon grip:dark smoke:ink@3,4*.6
+birth_dragon wings:blood leaper:gold@0,1*.75
+field_tuck halo:wind*1 man:cloth@0,0*.75<120
+field_knock boom:light*1.1 bell:gold*.85
+field_switchback saw:earth@-3,0 leaper:cloth@3,0*.8
+field_trail dots:tao shroom:acid@-3,-3*.65 shroom:tao@4,4*.5
+field_rally man:cloth@-4.6,1*.7 man:cloth@4.6,1*.7 man:gold*.95
+field_rime jaws:ice@0,1 snow:ice@0,-1*.5
+field_quarry rock:stone@-2,3*.75 pick:steel@1,-1*.9
+field_veil smoke:stone runner:cloth@3,2*.65
+field_break burst:light bolt:bolt*.75
+field_kiln lowfire:fire@0,2 boot:wood@0,-3*.75
+field_dive waves:water@0,-4*.9 orb:bone@0,4*.6 bubbles:ice@5,2*.5
+field_catch wind:wind feather:bone@2,1*.75
+wish_quick_getaway smoke:bone@-3,2*.8 boot:wood@3,-1*.8
+wish_pocket_lantern glow:light lantern:light*.85
+wish_second_wind lungs:rose wind:wind@3,-3*.55
+wish_featherfall feather:bone@0,-1<20 ripple:wind@0,3*.7
+wish_hop_scotch spring:steel@0,3*.7 boot:rose@0,-3*.75
+wish_mighty_sneeze face:gold@-4,-1*.75 cone:wind@4,2*.6 drops:acid@4,2*.4
+wish_hold_my_breath face:skin@-1,1*.9 bubbles:ice@5,-4*.55
+wish_spicy pepper:blood@-2,0 lowfire:fire@4,4*.5
+wish_dad_joke face:gold@-3,2*.75 dizzy:rose@4,-3*.6
+wish_lucky_day clover:leaf spark:light@4,-4*.5
+wish_otter_mode waves:water@0,4*.95 fish:earth@0,-2*.9
+wish_hasty_hands palm:skin@-2,1*.85 fast:gold@4,-2*.6
+wish_power_nap moon:light@-1,1*.95 zz:ice@4,-3*.6
+wish_magnet_hands magnet:blood@0,2*.85 coin:gold@-3,-5*.4 gem:space@4,-5*.4
+wish_stink_cloud cloud:acid@0,2 fish:bone@0,-2*.7
+wish_glow_up mirror:rose@-2,0*.95 stars:light@4,1*.75
+wish_leap_of_faith cloud:wind@-3,5*.7 cloud:wind@5,5*.5 leaper:gold@1,-2*.85
+wish_hype_man man:gold@-3,1*.9 sonic:rose@4,-1*.6
+wish_battle_cry horn:bone@-1,1*.95 sword:steel@4,-3*.55
+wish_group_hug man:rose@-3.4,1*.85 man:wind@3.4,1*.85 heart:heal@0,-3*.55
+wish_blink_step portal:space@-3,0*.85 boot:gold@4,1*.65
+wish_fire_fingers point:skin@-1,3*.9 flame:fire@4,-2*.65
+wish_frost_breath face:skin@-4,-2*.7 cone:ice@3,1*.7 snow:ice@4,2*.45
+wish_fresh_start dawn:light leaf:leaf@-3,4*.5
+wish_bulk_up arm:skin chevrons:gold@-4,-4*.5
+wish_sprint_burst gusts:wind@-3,0*.9 runner:rose@2,0*.95
+spell_mountain_hide mountain:earth@0,1 torso:stone@0,2*.6
+spell_scaleweave petals:tao@-3,-2*.8 shield:tao@1,1*.8 petals:ice@1,1*.6
+spell_indoor_voice house:cloth@-3,1*.8 sonic:sound@4,0*.85
+spell_overclocked_scales gear:gold muscle:tao*.6
+spell_dreadful_manners cup:gold@-3,1*.8 bang:rose@4,-1*.75
+spell_infernal_itch lowfire:black@0,3 paw:skin@0,-2*.75
+spell_power_word_trip man:cloth@0,-2*.9<65 links:gold@0,4*.95
+spell_emotional_damage heart:rose@0,0 cut:mind*.8 drops:water@4,3*.45
+spell_curse_of_the_squeaky_boots boot:gold@-2,2*.85 note:mind@4,-3*.6
+spell_infernal_sanctuary lowfire:black@0,3 tower:stone@0,-1*.8
+spell_borrowed_breath lungs:ice@-3,1*.75 palm:skin@4,1*.6 bubbles:water@0,-5*.45
+spell_a_favour_from_below grip:blood@0,3*.85 heart:heal@0,-4*.6
+spell_hex_of_heavy_pockets cloth:wood@0,-1*.85 weight:steel@0,3*.65
+spell_blessing_of_the_bold rays:light sword:gold*.8 halo:light@4,-4*.35
+spell_pocket_lighthouse waves:water@0,5*.8 tower:bone@0,0*.8 sun:light@0,-5*.45
+spell_verdant_bulwark shield:wood leaf:leaf*.7
+spell_wingbeat wing:blood@-2,-1*.95 gusts:wind@4,4*.6
+gift_create_0 hexes:tao orb:light*.6
+gift_create_1 halo:tao sword:tao*.85
+gift_create_2 rays:light orb:tao*.8 sprout:leaf@0,-1*.6
+gift_erase_0 man:ink*.95 cross:space*.95
+gift_erase_1 dots:mind@-2,1 plus:bone@3,3*.55 x:space@-3,-3*.5
+gift_erase_2 smoke:space page:bone@0,0*.8
+gift_revise_0 page:bone@-1,-1*.9 heart:heal@3,3*.55
+gift_revise_1 scroll:wood@-1,0*.95 quill:mind@3,-1*.75
+gift_revise_2 page:bone@-3,-2*.75 page:gold@3,2*.75 cycle:tao*.6
+gift_overcome_0 fist:skin@0,0*.9 drops:blood@4,4*.5
+gift_overcome_1 wall:stone@2,0*.9 boom:gold@-2,0*.8 fist:skin@-2,0*.75
+gift_overcome_2 rays:gold man:gold@0,1*.85 crown:gold@0,-5*.35
+gift_nurture_0 palm:skin@0,3*.85 sprout:leaf@0,-3*.65
+gift_nurture_1 apple:blood@-1,1*.9 up:leaf@4,-3*.5
+gift_nurture_2 tree:leaf@0,-2*.75 flower:rose@-5,4*.45 flower:gold@5,4*.45
+gift_simulate_0 eye:mind@0,2*.85 hourglass:light@0,-4*.5
+gift_simulate_1 man:ink@3,0*.85 man:mind@-3,1*.85
+gift_simulate_2 net:mind eye:gold*.75
+gift_flourish_0 flower:rose@0,-2*.8 leaf:leaf@4,4*.5 leaf:leaf@-4,4*.5~
+gift_flourish_1 vines:leaf boom:acid*.8
+gift_flourish_2 sun:gold flower:rose*.65
+gift_space_0 pane:space@-3,0*.8 pane:space@4,0*.8~
+gift_space_1 out:space orb:space*.45
+gift_space_2 cut:ink*1 galaxy:space*.85 cut:space*.95
+gift_moment_0 palm:skin@-1,2*.9 clock:time@3,-3*.55
+gift_moment_1 clock:time pin:blood@1,-1*.9
+gift_moment_2 rays:time hourglass:light*.85
+gift_discern_0 aim:mind eye:tao*.65
+gift_discern_1 glow:light eye:gold*.95
+gift_discern_2 eye:tao@0,-3*.75 scales:gold@0,3*.8
+gift_destroy_0 boom:ember*1.05 rock:stone*.85 cracks:ink*.75!
+gift_destroy_1 shield:steel shards:ember@1,1*.8
+gift_destroy_2 burst:dark skull:bone*.6
+gift_understand_0 book:mind@0,1*.9 shield:tao@4,-3*.5
+gift_understand_1 head:skin@-1,1*.9 lantern:light@4,-3*.5
+gift_understand_2 rays:gold lotus:mind@0,2*.8 star:light@0,-4*.5
+gift_hold_0 links:steel@0,3*.9 grip:skin@0,-1*.8
+gift_hold_1 slab:stone@0,1 boot:steel@0,-2*.8
+gift_hold_2 halo:steel fist:steel*.75
+gift_anchor_0 anchor:steel
+gift_anchor_1 man:cloth@0,-3*.65 chain:steel@-3,2*.6 anchor:steel@2,4*.55
+gift_anchor_2 well:space weight:steel@0,-2*.55
+gift_persevere_0 heart:blood shield:steel*.6
+gift_persevere_1 lungs:tao up:gold@0,1*.5
+gift_persevere_2 mountain:stone@0,1 heart:gold@0,2*.55
+gift_defy_0 chain:steel@-1,1*.95 cross:gold*.8
+gift_defy_1 shield:ink@1,1*.95 fist:skin@-1,-1*.7
+gift_defy_2 hourglass:blood@0,0 x:gold*.75
+gift_break_0 shield:steel cracks:ink*.9! fist:skin@-3,3*.55
+gift_break_1 cracks:ink@0,4*.95! boot:steel@0,-2*.8 debris:earth@4,1*.6
+gift_break_2 arm:skin*.9 boom:ember*1.05
+gift_shatter_0 glass:ice shards:ice@1,1*.7
+gift_shatter_1 rays:ice shards:ice*.9
+gift_shatter_2 orb:space*1.15 cracks:ice*.7! debris:ice@3,-3*.7
+gift_freedom_0 links:steel@0,4*.9 palm:gold@0,-2*.75
+gift_freedom_1 wings:wind@0,0 man:gold@0,1*.6
+gift_freedom_2 cage:steel@0,3*.75 wing:light@2,-3*.65
+gift_ignite_0 aim:ember flame:fire*.65
+gift_ignite_1 halo:fire embers:fire*.9
+gift_ignite_2 tree:ember@-2,-1*.8 lowfire:fire@0,3
+gift_fire_0 comet:fire
+gift_fire_1 cape:ember flame:fire@0,-1*.65
+gift_fire_2 pillar:fire*.95 lowfire:ember@0,4*.95
+gift_combust_0 man:ember flame:fire@0,1*.6
+gift_combust_1 burst:fire@-3,3*.75 boot:wood@3,-2*.7
+gift_combust_2 burst:light*1.05 orb:fire*.7
+gift_scorch_0 aim:black embers:black*.75
+gift_scorch_1 waves:fire@1,0*.95 lowfire:ember@0,5*.8
+gift_scorch_2 cracks:ember@0,1! lowfire:black@0,-1*.8
+gift_burn_0 flame:black@0,-1*.95 grip:ink@0,5*.6
+gift_burn_1 heart:ember flame:black@0,-1*.7
+gift_burn_2 tower:ink@0,2*.75 flame:black@-4,2*.65 flame:black@4,2*.65
+gift_enlighten_0 rays:light brain:mind*.75
+gift_enlighten_1 book:gold@0,3*.8 sun:light@0,-3*.65
+gift_enlighten_2 dawn:light@0,2 eye:gold@0,-2*.7
+gift_illuminate_0 glow:light lens:steel*.85
+gift_illuminate_1 cut:light*1.1 spark:light@3,-3*.7
+gift_illuminate_2 dawn:light rays:gold@0,-1*.9
+gift_obscure_0 veil:ink*.95 mist:dark@0,4*.7
+gift_obscure_1 smoke:dark@0,-1 eye:ink@0,2*.7
+gift_obscure_2 eclipse:dark
+gift_power_0 arm:skin fork:gold@-4,-3*.55
+gift_power_1 fist:skin@-3,0*.75 sonic:gold@4,0*.95
+gift_power_2 burst:gold arm:skin*.75
+gift_confuse_0 dizzy:mind ask:light@4,-4*.5
+gift_confuse_1 spiral:mind face:gold@-4,3*.5 face:rose@4,-3*.5
+gift_confuse_2 brain:mind@0,1*.95 cracks:ink*.65! bang:blood@5,-4*.4
+gift_replicate_0 boot:ink@-3,1*.75 boot:rose@3,-1*.75
+gift_replicate_1 fist:ink@3,-2*.75 fist:rose@-2,1*.8
+gift_replicate_2 man:ink@-5,0*.7 man:ink@5,0*.7 man:mind@-2.4,1*.8 man:mind@2.4,1*.8
+gift_transfer_0 heart:blood@-3,-3*.65 drops:blood@1,1*.5 cup:gold@4,4*.6
+gift_transfer_1 palm:skin@-3,2*.7 heart:heal@3,-2*.7
+gift_transfer_2 cycle:mind skull:bone@-3,-3*.45 heart:heal@3,3*.5
+gift_actualize_0 rays:light*1.05 torso:gold*.85
+gift_actualize_1 head:mind@-4,0*.7 fist:gold@3,0*.75
+gift_actualize_2 halo:gold man:light@0,0*.95 star:gold@0,-5*.4
+gift_reverse_0 heart:heal back:gold@1,0*.75
+gift_reverse_1 runner:cloth@-2,1*.8~ back:mind@4,-3*.6
+gift_reverse_2 clock:time back:gold@0,0*.75
+gift_inverse_0 arm:blood<180
+gift_inverse_1 man:mind@-3,0*.85<180 up:gold@4,0*.65
+gift_inverse_2 cycle:dark star:light@-3,-3*.45 star:ink@3,3*.45 skull:bone*.5
+gift_chronate_0 clock:time@-2,1*.85 fast:gold@4,-2*.7
+gift_chronate_1 clock:ink@2,-1*.85 weight:steel@-3,4*.6
+gift_chronate_2 clock:time*1.05 lock:steel@0,1*.7
+gift_fuse_0 sword:steel flame:tao@2,-3*.65
+gift_fuse_1 in:gold@0,0 core:fire@-3,-4*.8 core:ice@3,4*.8 links:steel*.5
+gift_fuse_2 orb:fire@-2.4,0*.95 orb:ice@2.4,0*.95 star:light*.6
+gift_devour_0 jaws:blood*.95
+gift_devour_1 meat:blood@-1,0*.95 jaws:bone@4,4*.5
+gift_devour_2 inward:dark jaws:dark*.8
+gift_consume_0 arm:skin@3,-2*.7 jaws:dark@-2,2*.8
+gift_consume_1 hole:dark shield:tao@0,0*.5
+gift_consume_2 whirl:dark leaf:earth@-4,-4*.4 skull:bone*.55
+gift_remember_0 head:skin@-1,1*.9 back:gold@3,-3*.55
+gift_remember_1 arm:skin@0,1*.9 brain:mind@4,-3*.5
+gift_remember_2 book:tao@0,2*.9 stars:light@0,-3*.7
+gift_limitless_0 links:gold@0,0 up:light@0,0*.8
+gift_limitless_1 burst:space fist:gold*.7
+gift_limitless_2 halo:light*1.1 infinity:space*.8
+gift_open_0 door:wood@-2,0*.95 boot:gold@4,3*.55
+gift_open_1 torso:steel cut:blood*.8 drops:blood@3,3*.5
+gift_open_2 gate:space@0,0 in:gold@0,3*.8
+gift_protect_0 shield:tao shield:space@1,1*.55
+gift_protect_1 man:rose@-3,2*.7 shield:gold@3,0*.8
+gift_protect_2 halo:gold shield:gold*.85 star:light*.5
+gift_heal_0 heart:heal plus:bone*.55
+gift_heal_1 palm:skin@0,2*.85 plus:heal@0,-3*.65
+gift_heal_2 rays:heal plus:gold*.8 heart:heal*.45
+gift_trace_0 steps:tao@-2,0*.9 aim:gold@4,-3*.55
+gift_trace_1 dots:gold eye:tao@-3,-3*.55
+gift_trace_2 paw:blood*.75 aim:gold*1.05
+gift_listen_0 ear:skin@-2,0*.9 heart:heal@4,2*.5
+gift_listen_1 ear:skin@-3,0*.85 note:sound@4,0*.65
+gift_listen_2 rings:sound*1.1 ear:skin*.65
+gift_thaw_0 snow:ice@-2,-2*.8 sun:light@4,-4*.45 drop:water@3,4*.55
+gift_thaw_1 icicles:ice@0,-3*.9 wave:water@0,3*.75
+gift_thaw_2 snow:ice@0,-4*.6 flower:rose@0,3*.7
+gift_spread_0 orb:acid*.5 out:acid
+gift_spread_1 man:acid@-3,0*.85 bubbles:acid@4,-1*.7
+gift_spread_2 cloud:acid@0,2*1.05 skull:bone@0,1*.6
+gift_mold_0 torso:earth rocks:stone@0,3*.55
+gift_mold_1 fist:earth*.95 debris:earth@-4,4*.6
+gift_mold_2 rocks:earth@0,-2 slab:earth@0,1 up:gold@0,-2*.45
+gift_weave_0 net:tao*1.05 needle:gold@1,1*.7
+gift_weave_1 cape:tao@0,0 needle:gold@4,3*.55
+gift_weave_2 web:tao*1.1 core:gold*.9
+gift_carve_0 log:wood slash:steel@1,0*.85
+gift_carve_1 slash:steel*1.05 dagger:steel@-3,-3*.65
+gift_carve_2 cross:steel*1.05 man:bone*.6
+gift_adapt_0 paw:earth@-2,1*.85 flame:fire@4,-3*.5
+gift_adapt_1 fish:tao@0,-2*.85 paw:earth@0,4*.55
+gift_adapt_2 dragon:tao@0,1*.9 up:gold@-4,-3*.55
+gift_condense_0 inward:tao core:light*1.2
+gift_condense_1 weight:steel@0,4*.6 man:stone@0,-1*.95
+gift_condense_2 hole:space inward:light*1
+gift_connect_0 links:gold@0,0 man:tao@-4,1*.65 man:wind@4,1*.65
+gift_connect_1 rope:tao@0,0<45 hook:steel@3,3*.6
+gift_connect_2 heart:heal@-3,-1*.7 heart:tao@3,1*.7 chain:gold*.55
+gift_track_0 paw:earth@-3,2*.75 lens:gold@2,-1*.8
+gift_track_1 runner:leaf@1,0*.9 paw:earth@-4,3*.5
+gift_track_2 jaws:bone@0,2*.9 eye:gold@0,-3*.7
+gift_copy_0 mirror:ice@-3,0*.85 arm:skin@4,2*.65
+gift_copy_1 mirror:ice@3,0*.8 boot:wood@-3,2*.7
+gift_copy_2 pane:ice@0,0 man:mind@-4,0*.7 man:mind@4,0*.7
+gift_forge_0 anvil:steel@0,4*.8 sword:ember@0,-3*.8
+gift_forge_1 hammer:steel@-1,-1*.9 boom:fire@4,4*.5
+gift_forge_2 man:ember@0,-1*.85 anvil:steel@0,4*.7 embers:fire@4,-3*.5
+gift_repair_0 torso:skin needle:steel@2,1*.7
+gift_repair_1 torso:steel hammer:steel@3,3*.6
+gift_repair_2 gear:gold plus:heal*.55
+gift_stabilize_0 slab:tao scales:gold@0,-2*.85
+gift_stabilize_1 man:cloth@0,1*.8 pin:blood@0,-2
+gift_stabilize_2 halo:tao scales:light*.75
+gift_translate_0 scroll:wood@-2,1*.85 paw:earth@4,-3*.5
+gift_translate_1 man:ink@-4,0*.7 fast:space*.6 man:tao@4,0*.7
+gift_translate_2 mouth:rose@-3,-2*.65 mouth:mind@4,2*.6 ask:light@4,-4*.45
+gift_forget_0 man:ink@0,1*.9 ask:mind@4,-3*.6
+gift_forget_1 head:skin*.95 smoke:mind@1,-3*.65
+gift_forget_2 hole:ink*1.05 dots:mind@-2,1*.8
+gift_imbue_0 sword:steel*.95 whirl:tao@2,-2*.6
+gift_imbue_1 sword:steel@-3,0*.75 sword:steel@3,0*.75~ orb:tao@0,3*.5
+gift_imbue_2 rays:tao greatsword:tao*.95
+gift_surge_0 drop:water@-2,-1*.85 fast:ice@3,2*.65
+gift_surge_1 waves:water@-1,2*.95 boot:wood@3,-3*.7
+gift_surge_2 wave:water*1.05
+gift_roar_0 mouth:blood*.95
+gift_roar_1 mouth:blood@-3,1*.75 sword:gold@4,-1*.65
+gift_roar_2 mouth:ink@-4,0*.7 sonic:sound@3,0
+gift_pierce_0 aim:stone spear:steel*.9
+gift_pierce_1 torso:steel arrow:steel*.8
+gift_pierce_2 man:bone@3,-3*.55 man:bone@-2,2*.55 spear:tao*1.1
+gift_thunder_0 cloud:ink@0,-3*.8 bolt:bolt@0,3*.7
+gift_thunder_1 halo:bolt arcs:light*.7
+gift_thunder_2 cloud:dark@0,-4 fork:bolt@-3,3*.65 fork:bolt@4,3*.65 crown:gold@0,-4*.4
+gift_quake_0 slab:earth@0,1 waves:earth@0,-1*.7
+gift_quake_1 slab:earth@0,1 boot:steel@0,-3*.8 boom:gold@0,3*.5
+gift_quake_2 rift:earth*1.05
+gift_bloom_0 flower:rose*.95
+gift_bloom_1 boom:leaf*1.1 flower:rose*.65
+gift_bloom_2 lotus:rose@0,1*.95 rays:gold*.9
+gift_glide_0 feather:bone@2,-2*.7 man:cloth@-3,3*.5<60 wind:wind@0,3*.8
+gift_glide_1 tornado:wind@0,2*.9 up:gold@0,-2*.6
+gift_glide_2 wind:wind@0,3*.95 runner:gold@0,-2*.8
+gift_hunt_0 aim:blood paw:earth*.6
+gift_hunt_1 claws:bone@3,-1*.8 paw:earth@-3,3*.6
+gift_hunt_2 skull:bone@2,1*.8 dagger:steel*.95
+gift_radiate_0 sun:light*.95
+gift_radiate_1 man:bone@0,2*.8 ground:light@0,-9*.7
+gift_radiate_2 rays:gold star:light*.95
+power_echolocation_1 mouth:rose@-4,0*.55 sonic:sound@3,0*.95
+power_echolocation_2 ear:skin@-3,0*.8 eye:sound@3,1*.65
+power_echolocation_3 rings:sound core:blood@3,-3
+power_echolocation_4 ear:skin@-3,1*.75 ear:skin@4,1*.75~ note:sound@0,-4*.45
+power_echolocation_5 rings:water*1.1 weight:steel@0,1*.5
+power_kindle_form1_1 flame:fire man:light@0,2*.6
+power_kindle_form1_2 cycle:gold*1.05 flame:fire*.65
+power_emit_form1_1 rays:light man:light*.95
+power_emit_form1_2 burst:light dawn:gold*.7
+power_ward_form1_1 wall:tao@0,1 man:gold@0,1*.8
+power_ward_form1_2 hexes:tao*.8 boom:light*1.1
+power_roar_form1_1 burst:sound mouth:rose*.6
+power_roar_form1_2 ear:skin*.95 x:blood@3,2*.6
+power_roar_form2_1 mouth:dark@-3,0*.8 cone:dark@4,0*.6 debris:stone@4,2*.7
+power_roar_form2_2 note:dark*.95 skull:bone@-2,3*.45
+power_exhale_form1_1 wall:wind@2,0*.9 wind:wind@-2,0*.8
+power_exhale_form1_2 wind:wind@-2,0*.9 boot:leaf@4,1*.65
+power_exhale_form2_1 wind:wind man:wind@2,0*.8
+power_exhale_form2_2 tornado:wind*1.05 debris:earth@0,1*.9
+power_surge_form1_1 waves:water@0,2 house:wood@0,-3*.6
+power_surge_form1_2 aim:water@4,-3*.6 cut:water*1.05 drops:ice@-3,1*.6
+power_surge_form2_1 wave:water@0,0 man:ice@3,1*.7
+power_surge_form2_2 cloud:ink@0,-4*.8 rain:ice@-1,3*.8 wave:water@0,4*.7
+power_quake_form1_1 orb:leaf@0,0*1.1 cracks:ink*.75! waves:earth@0,5*.7
+power_quake_form1_2 rift:stone@0,0*1.05 debris:earth@0,-3*.8
+power_shelter_form1_1 rock:earth*.95 gusts:stone@-4,3*.5
+power_shelter_form1_2 dome:stone@0,0 man:bone@0,3*.55
+power_shelter_form2_1 man:stone*.95 rocks:earth@0,4*.65
+power_shelter_form2_2 mountain:stone@0,-3*.8<180 boom:earth@0,5*.7
+power_freeze_form1_1 snow:ice*1.05 man:ice@0,1*.7
+power_freeze_form1_2 mountain:ice@0,1 crystal:ice@-4,3*.6 crystal:ice@4,3*.55
+power_breathe_form1_1 lungs:leaf wind:wind@0,4*.6
+power_breathe_form1_2 lungs:dark weight:steel@0,3*.55
+power_breathe_form2_1 lungs:gold heart:heal@0,2*.5
+power_breathe_form2_2 lungs:ink no:blood*.8
+power_corrode_form1_1 cloud:acid@0,-3*.9 drops:acid@0,3*.8
+power_corrode_form1_2 torso:steel@0,-1*.9 drops:acid@1,3*.7
+power_corrode_form2_1 man:acid*.95 bubbles:acid@4,3*.6
+power_corrode_form2_2 palm:acid drops:acid@0,4*.6
+power_bloom_form1_1 whirl:rose petals:rose*.9
+power_bloom_form1_2 sprout:leaf@0,1*.85 plus:heal@4,-4*.5
+power_bloom_form2_1 man:leaf@0,1*.9 flower:rose@0,-4*.45 flower:gold@4,2*.4
+power_bloom_form2_2 burst:rose flower:gold*.6
+power_propel_form1_1 cannon:ink orb:steel@5,-4*.5
+power_propel_form1_2 out:gold*1.05 fist:skin*.55
+power_propel_form2_1 wall:stone@3,0*.8 runner:gold@-1,0*.95
+power_propel_form2_2 burst:ember@2,2*.85 comet:gold@1,-1*.85
+power_repel_form1_1 hexes:space man:gold*.65
+power_repel_form1_2 palm:skin*.85 no:blood*1.05
+power_thunder_form1_1 cloud:dark@0,-3*.9 grip:bolt@0,4*.7
+power_thunder_form1_2 gear:bolt bolt:light*.6
+power_echo_form1_1 cage:sound*.95 sonic:light@2,2*.5
+power_echo_form1_2 cannon:sound@-2,1*.85 sonic:light@5,-3*.55
+power_echo_form2_1 mute:ink@-3,0*.7 note:gold@4,0*.7
+power_echo_form2_2 rings:sound*1.05 stars:light*.9
+power_cool_form1_1 palm:skin@-2,2*.7 snow:ice@3,-2*.7
+power_cool_form1_2 drop:blood snow:ice@1,2*.6
+power_cool_form2_1 burst:ice snow:water*.7
+power_cool_form2_2 heart:ice spikes:ice@0,3*.6
+power_glide_form1_1 wind:wind@0,-3*.8 up:wind@0,3*.7<180
+power_glide_form1_2 feather:bone@-3,1*.8 chevrons:wind@4,-1*.7
+power_glide_form2_1 wings:gold crown:gold@0,0*.6
+power_glide_form2_2 whirl:wind*1.05 eye:light*.6
+power_grow_form1_1 man:bone@0,0*.85 vines:leaf*.9
+power_grow_form1_2 tree:leaf@0,0*.85 back:gold@4,3*.5
+power_grow_form2_1 pine:leaf@-4,1*.8 pine:leaf@4,1*.8 eye:gold@0,2*.6
+power_grow_form2_2 pine:leaf stars:gold@0,1*.7
+power_push_form1_1 palm:space@0,0*.95 up:light@5,-3*.45
+power_push_form1_2 palm:space@0,-2*.8<180 slab:earth@0,1
+power_pivot_form1_1 orb:leaf*.9 cycle:gold*1.05
+power_pivot_form1_2 arrow:steel@-2,2*.8 back:mind@3,-3*.65
+power_guide_form1_1 aim:gold@3,-3*.7 comet:tao@-2,2*.75<180
+power_guide_form1_2 orb:bone@3,-3*.6 back:tao@-1,2*.8
+power_guide_form2_1 out:tao*1.05 compass:gold*.6
+power_guide_form2_2 aim:gold*1.05 arrow:tao*.75
+power_hasten_form1_1 fast:gold@-3,-1*.75 runner:cloth@3,1*.75
+power_hasten_form1_2 palm:skin@-3,3*.7 rock:stone@4,-3*.6 gusts:wind@0,-1*.4
+power_hasten_form2_1 ghost:ink@-4,1*.7 runner:gold@3,0*.85
+power_hasten_form2_2 gusts:light@-4,1*.7 comet:gold@1,0*.95
+power_slow_form1_1 weight:ink*.95 skull:bone@0,1*.45
+power_slow_form1_2 fist:skin@3,-1*.7 mist:stone@-3,2*.7
+power_slow_form2_1 hourglass:ink no:blood*.7
+power_slow_form2_2 weight:steel@-3,1*.75 weight:gold@4,2*.6
+power_still_form1_1 halo:ice lotus:ice*.8
+power_still_form1_2 face:ice@0,0*.95 mist:wind@4,4*.45
+power_lift_form1_1 man:gold@0,-2*.75<20 cloud:wind@0,5*.7
+power_lift_form1_2 well:dark rocks:earth@0,-3*.6
+power_gather_form1_1 inward:earth*1.05 rocks:earth*.6
+power_gather_form1_2 rock:steel*.95 fist:steel*.55
+power_shape_form1_1 torso:gold star:light@0,0*.6
+power_shape_form1_2 man:earth cut:ink*.8 debris:earth@3,3*.7
+power_shrink_form1_1 door:wood@-3,-1*.75 man:tao@4,4*.45
+power_shrink_form1_2 point:skin@1,-3*.8<90 man:cloth@-3,4*.45
+power_shrink_form2_1 halo:mind*.95 man:gold*.35
+power_shrink_form2_2 boot:steel@0,-2*.9 man:cloth@0,5*.35
+power_temper_form1_1 palm:skin@-3,2*.7 glass:ice@3,-2*.65
+power_temper_form1_2 arm:steel
+power_temper_form2_1 gem:steel*.95 sword:ember@3,3*.5
+power_temper_form2_2 crystal:earth*1 cross:gold*.7
+power_resonate_form1_1 note:gold spark:light@-3,-3*.6
+power_resonate_form1_2 heart:heal@-3,0*.75 note:sound@4,0*.75
+power_silence_form1_1 face:ink point:skin@0,3*.6<-90
+power_silence_form1_2 boot:ink@0,-2*.8 feather:bone@0,5*.6<40
+power_silence_form2_1 orb:ink*1.2 mute:sound*.7
+power_silence_form2_2 dagger:ink*1.05 mute:sound@-3,-4*.45
+power_reflect_form1_1 mirror:light@0,0 rays:light@0,-1.6
+power_reflect_form1_2 shield:ice mirror:ice@0,0*.6
+power_reflect_form2_1 mirror:ice@-5,0*.65 mirror:ice@5,0*.65 mirror:mind@0,1*.8
+power_reflect_form2_2 mirror:gold@-3,0*.8 back:blood@4,0*.75
+power_dissolve_form1_1 man:water@0,-1*.9 drops:water@0,4*.7
+power_dissolve_form1_2 net:water*.85 bubbles:acid*.9
+power_sever_form1_1 rope:cloth<90 slash:steel@0,0*.8
+power_sever_form1_2 bone:bone cut:steel*1<90
+power_seal_form1_1 chain:steel*1.05 lock:gold*.75
+power_seal_form1_2 slab:stone@0,2 lock:dark@0,-1*.75
+power_guard_form1_1 shield:gold@0,-1*.95 man:cloth@-3,3*.5 man:cloth@3,3*.5
+power_guard_form1_2 shield:steel@-3,0*.8 fist:skin@4,0*.65
+power_balance_form1_1 tilted:gold@0,0
+power_balance_form1_2 rope:wood@0,5*.6 man:tao@0,-1*.85
+power_balance_form2_1 tilted:ember orb:ember@4,-4*.4 boom:light@-4,4*.5
+power_balance_form2_2 halo:gold scales:gold*.8 core:light@0,-3*.6
+power_insulate_form1_1 bubble:tao*1.05 lock:gold*.55
+power_insulate_form1_2 bubble:tao*1.1 man:cloth@-3,1*.5 man:cloth@3,1*.5
+power_insulate_form2_1 wall:tao fork:bolt@-4,-1*.55 flame:fire@4,-1*.45
+power_insulate_form2_2 rope:bolt<45 cut:steel*.95
+power_lure_form1_1 bell:gold@-3,1*.75 eye:mind@4,-3*.6
+power_lure_form1_2 steps:mind@-3,1*.8 ask:light@4,-1*.7
+power_lure_form2_1 inward:mind*1.05 star:gold*.7
+power_lure_form2_2 veil:ink*.95 dots:mind@2,3*.6
+power_cushion_form1_1 spring:steel@-3,0*.8 fist:skin@4,0*.65
+power_cushion_form1_2 cloud:bone@0,4 man:cloth@0,-3*.6<80
+power_heat_form1_1 rocks:ink@0,1 embers:fire@0,1*.6
+power_heat_form1_2 anvil:ember@0,-1*.9 drops:fire@0,5*.6
+power_radiate_form1_1 potion:light*.95 sun:light@4,-4*.45
+power_radiate_form1_2 sun:light@-3,3*.95 cone:fire@4,-3*.5<-45
+power_absorb_form1_1 cup:tao@0,2*.9 inward:light@0,-3*.6
+power_absorb_form1_2 cup:gold@0,2*.85 drops:tao@4,1*.6 drops:tao@-4,1*.6
+power_release_form1_1 gate:stone rays:gold@0,2*.75
+power_release_form1_2 waves:tao@0,1*.95 heart:heal@0,-2*.55
+power_nourish_form1_1 apple:heal@-3,1*.75 apple:heal@4,1*.65 plus:light@0,-4*.45
+power_nourish_form1_2 jaws:leaf@0,1*.95 leaf:earth@0,0*.5
+power_fire_manipulation_1 whip:fire flame:fire@4,-4*.5
+power_fire_manipulation_2 flame:fire@-5,1*.8 flame:fire@5,1*.8 man:bone@0,2*.7
+power_fire_manipulation_3 lowfire:fire@0,1*1.05 fast:light@2,-4*.5
+power_fire_manipulation_4 halo:ember*1.05 flame:fire@-5,3*.4 flame:fire@5,3*.4 flame:fire@0,-4*.4 flame:fire@0,5*.4
+power_fire_manipulation_5 tornado:fire*1.05
+power_fire_manipulation_form1_1 crown:gold@0,3*.8 flame:fire@0,-3*.7
+power_fire_manipulation_form1_2 flame:ink*.95 smoke:stone@2,-3*.6
+power_heat_generation_1 palm:skin sun:ember@0,2*.5
+power_heat_generation_2 drop:blood lowfire:fire@0,3*.6
+power_heat_generation_3 sun:ember@0,-3*.7 waves:earth@0,4*.85
+power_heat_generation_4 rings:fire*1.1
+power_heat_generation_5 aim:light flame:light*.65
+power_heat_generation_form1_1 torso:ink flame:fire@0,1*.65
+power_heat_generation_form1_2 sun:fire@0,-3*.85 dizzy:skin@0,5*.55
+power_heat_manipulation_1 flame:fire@-4,-1*.7 fast:light*.45 heart:heal@4,2*.6
+power_heat_manipulation_2 scales:gold flame:fire@-5,-1*.4 snow:ice@5,-1*.4
+power_heat_manipulation_3 ripple:ice snow:ice@0,-2*.7
+power_heat_manipulation_4 ripple:ember@0,1 flame:fire@0,-2*.75
+power_heat_manipulation_5 skull:bone flame:fire@-4,-3*.5 snow:ice@4,-3*.5
+power_heat_manipulation_form1_1 grip:skin@0,1*.9 embers:fire@0,-3*.55
+power_heat_manipulation_form1_2 face:blood*.95 drops:water@4,-3*.5
+power_ice_manipulation_1 crystal:ice@1,-1*.9<45 gusts:wind@-4,4*.4
+power_ice_manipulation_2 torso:ice
+power_ice_manipulation_3 slab:ice@0,1 boot:steel@0,-2*.8 gusts:ice@-5,0*.5
+power_ice_manipulation_4 grip:ice@0,0 snow:ice@0,-5*.4
+power_ice_manipulation_5 crystal:ice@-2,0*1.05 crystal:water@4,3*.65<25 shards:ice@3,-3*.6
+power_ice_manipulation_form1_1 pillar:ice@0,1 crown:gold@0,-2*.65
+power_ice_manipulation_form1_2 mountain:ice@-2,-1*.9 orb:ice@4,3*.7 orb:ice@-3,5*.5
+power_light_manipulation_1 lens:light@-3,-3*.7 cut:light@3,3*.7<90
+power_light_manipulation_2 cut:light@-2,0*.9 back:ink@3,1*.7
+power_light_manipulation_3 eye:light*.9 rays:light*1.05
+power_light_manipulation_4 sun:light@-3,-2*.75 sun:fire@4,3*.65
+power_light_manipulation_5 prism:ice
+power_light_manipulation_form1_1 sun:light@-3,-2*.8 moon:space@4,2*.75
+power_light_manipulation_form1_2 lens:gold@0,-1*.9 flame:fire@-3,4*.5
+power_water_manipulation_1 whip:water drop:ice@4,-4*.45
+power_water_manipulation_2 whirl:water boot:wood@0,-1*.55
+power_water_manipulation_3 waves:water fish:gold@1,0*.65
+power_water_manipulation_4 bubble:water*1.1 man:bone*.65
+power_water_manipulation_5 wall:water waves:ice@0,-3*.5
+power_water_manipulation_form1_1 wave:water@-4,0*.75 wave:water@4,0*.75~
+power_water_manipulation_form1_2 waves:water@0,-4*.85 up:water@0,3*.6<180 skull:bone@4,4*.45
+power_electricity_generation_1 bolt:bolt
+power_electricity_generation_2 whip:bolt spark:light@4,-4*.55
+power_electricity_generation_3 fast:bolt gear:light@-4,-4*.4
+power_electricity_generation_4 fork:bolt*1.1
+power_electricity_generation_5 burst:bolt bolt:light*.65
+power_electricity_generation_form1_1 man:bolt fork:light@4,1*.6 fork:light@-4,1*.6
+power_electricity_generation_form1_2 cloud:dark@0,-3 bolt:bolt@-3,4*.55 bolt:bolt@4,3*.65
+power_electric_capacitor_1 point:skin@-1,2*.9 boom:bolt@5,1*.5
+power_electric_capacitor_2 head:skin@0,0*.95 fork:bolt@1,-2*.55
+power_electric_capacitor_3 slab:earth@0,1 bolt:bolt@0,-2*.75 ripple:bolt@0,2*.8
+power_electric_capacitor_4 spear:bolt*1.05 arcs:bolt@-3,-3*.45
+power_electric_capacitor_5 bubble:bolt*.95 fork:light*.8 boom:bolt*1.05
+power_electric_capacitor_form1_1 torso:bolt bolt:light@0,1*.6
+power_electric_capacitor_form1_2 orb:bolt arcs:light*.7 rays:bolt
+power_earth_manipulation_1 fist:stone@0,-1*.9 up:gold@5,3*.4
+power_earth_manipulation_2 boot:stone@0,-2*.8 vines:wood@0,5*.6
+power_earth_manipulation_3 ripple:earth@0,1*1.05 palm:skin@0,-1*.65
+power_earth_manipulation_4 spikes:earth
+power_earth_manipulation_5 mountain:earth@-3,-1*.9 rocks:earth@3,4*.65
+power_earth_manipulation_form1_1 mountain:stone@0,0 fist:gold@0,3*.5
+power_earth_manipulation_form1_2 jaws:earth*1.05
+power_flower_control_1 thorns:leaf@0,0 man:bone@-3,-2*.5
+power_flower_control_2 flower:mind@-3,2*.7 wind:rose@3,-2*.65
+power_flower_control_3 flower:gold@0,-3*.65 drop:light@0,4*.55
+power_flower_control_4 flower:acid@-3,-1*.75 bubbles:acid@4,2*.65
+power_flower_control_5 thorns:leaf@0,-3*.85 thorns:leaf@0,4*.85
+power_flower_control_form1_1 flower:mind@-2,2*.8 zz:light@4,-4*.55
+power_flower_control_form1_2 aim:leaf@4,-4*.5 arrow:leaf@-1,1*.85
+power_flower_control_form2_1 thorns:wood*1.05 crown:rose@0,1*.65
+power_flower_control_form2_2 house:rose@0,-1*.8 flower:rose@-5,4*.4 flower:gold@5,4*.4
+power_force_field_manipulation_1 pane:tao@2,0*.95 fast:light@-4,0*.45
+power_force_field_manipulation_2 pane:tao@-3,0*.85 man:cloth@4,1*.75
+power_force_field_manipulation_3 wall:space@-1,0*.85 fast:light@4,0*.75
+power_force_field_manipulation_4 cage:space*1.05 man:bone@0,2*.55
+power_force_field_manipulation_5 hexes:space*.8 inward:light*1.1
+power_force_field_manipulation_form1_1 tower:space@-4,1*.75 tower:space@4,1*.75 shield:gold@0,2*.55
+power_force_field_manipulation_form1_2 wall:space@-6,0*.7 wall:space@6,0*.7 in:gold*.7
+power_flesh_control_1 muscle:blood@-1,0*.95 fork:light@4,-3*.5
+power_flesh_control_2 torso:skin shield:skin@0,1*.45
+power_flesh_control_3 arm:skin@0,-2*.85 weight:steel@3,4*.5
+power_flesh_control_4 muscle:heal@-2,1*.85 wind:wind@4,-3*.55
+power_flesh_control_5 muscle:blood*.95 links:steel*.95
+power_flesh_control_form1_1 arm:skin@-3,0*.75 arm:blood@4,1*.7~
+power_flesh_control_form1_2 heart:blood burst:blood@1,1*.5 drops:blood@4,4*.5
+power_flesh_control_form2_1 puppet:skin
+power_flesh_control_form2_2 man:skin rays:gold
+power_bio_organic_manipulation_1 claws:bone
+power_bio_organic_manipulation_2 eye:leaf@0,-3*.75 lungs:water@0,4*.6
+power_bio_organic_manipulation_3 torso:bone bone:bone@0,1*.55
+power_bio_organic_manipulation_4 shroom:mind@-1,2*.8 bubbles:acid@3,-3*.65
+power_bio_organic_manipulation_5 muscle:leaf vines:leaf*.7
+power_bio_organic_manipulation_form1_1 dragon:leaf@2,-2*.75 paw:earth@-4,4*.5 wing:blood@-4,-2*.5~
+power_bio_organic_manipulation_form1_2 helix:leaf quill:gold@3,-1*.65
+power_heavyweight_form1_1 weight:steel@0,3*.75 crown:gold@0,-3*.75
+power_heavyweight_form1_2 cloud:wind@0,-4*.8 rock:space@0,2*.7 gusts:light@0,-2*.35<90
+power_lights_out_form1_1 door:wood@-1,0 eye:gold@0,1*.5 bang:blood@6,-3*.4
+power_lights_out_form1_2 moon:light@-3,-2*.7 zz:space@4,-3*.5 slab:cloth@0,1
+legend_the_one_i_create_light halo:gold@0,0*1.05 sun:light*.8
+legend_the_one_i_create_flame halo:gold*1.05 flame:fire*.75
+legend_the_one_i_create_force halo:gold*1.05 fist:light*.65
+legend_the_one_i_create_life halo:gold*1.05 sprout:leaf*.75
+legend_the_one_i_create_shelter halo:gold*1.05 house:wood*.65
+legend_the_one_i_create_motion halo:gold*1.05 runner:wind*.75
+legend_the_one_i_create_space halo:gold*1.05 galaxy:space*.75
+legend_the_one_i_create_a_path halo:gold*1.05 steps:light*.7
+legend_the_one_i_did_not_create_this_affliction halo:gold*1.05 skull:acid*.6 cut:light*.8
+legend_the_one_i_create_renewal halo:gold*1.05 cycle:heal*.7
+legend_the_one_i_create_a_boundary halo:gold*1.05 wall:light*.6
+legend_the_one_white_room_echo door:bone man:space@0,1*.75 stars:light@0,1*.4
+legend_noxys_devour_reserve jaws:dark orb:tao@0,0*.55
+legend_noxys_devour_vitality jaws:dark heart:heal*.5
+legend_noxys_devouring_grip grip:dark jaws:blood@0,3*.5
+legend_noxys_hunger_pulse rings:dark*1.1 jaws:blood*.5
+legend_noxys_ravenous_maw mouth:dark*1.1
+legend_noxys_devouring_vortex whirl:dark*1.1 mouth:blood*.5
+legend_noxys_borrowed_vitality grip:dark@0,3*.85 heart:heal@0,-3*.6
+legend_noxys_hunger_shroud veil:dark jaws:blood@0,0*.45
+legend_noxys_abyssal_release hole:dark@0,2 cone:dark@0,-3*.65<-90
+legend_maho_energy_absorption hexes:mind inward:ice*.85
+legend_maho_recharge gem:mind*.85 bolt:light@3,2*.6
+legend_maho_refraction prism:mind@0,0 spark:mind@-3,-4*.5
+legend_maho_overclock clock:mind boom:ice*1.1
+legend_maho_quantum_rain star:mind@0,-4*.65 drops:ice@-2,3*.8 drops:mind@4,2*.6
+legend_maho_aethernexus_aura whirl:ice man:mind*.8
+legend_maho_receive_tao palm:skin@0,4*.8 orb:tao@0,-3*.6
+legend_maho_bestow_tao palm:skin@-3,3*.7 orb:tao@1,-2*.5 fast:tao@5,-3*.4
+legend_maho_greater_exchange cycle:tao*1.05 orb:light*.7
+legend_maho_receive_vitality palm:skin@0,4*.8 heart:heal@0,-3*.65
+legend_maho_bestow_vitality palm:skin@-3,3*.7 heart:heal@1,-2*.55 fast:heal@5,-4*.4
+legend_maho_greater_bestowal rays:heal palm:gold@0,2*.7 heart:heal@0,-2*.6
+legend_maho_transfer_impulse palm:mind@-3,0*.8 fast:ice@4,0*.75
+legend_maho_transfer_lift palm:mind@0,4*.75 up:ice@0,-3*.65
+legend_maho_transfer_momentum gusts:ice@-3,0*.8 comet:mind@2,0*.85
+legend_origin_ketsu_break_guard shield:gold fist:blood*.65
+legend_origin_ketsu_break_enhancement chevrons:gold@0,-1 x:blood@0,1*.7
+legend_origin_ketsu_break_force fist:blood@-2,0*.8 cone:light@5,0*.5
+legend_origin_ketsu_break_affliction skull:acid*.95 cross:blood*.85
+legend_origin_ketsu_break_restraint chain:steel*1.05 boom:blood*.9 fist:blood*.45
+legend_origin_ketsu_break_pursuit steps:earth@-2,0*.95 cut:blood*.95
+legend_origin_ketsu_break_strike burst:light fist:blood*.75
+legend_origin_ketsu_break_formation man:stone@-5,1*.6 man:stone@5,1*.6 fist:blood*.65
+legend_origin_ketsu_breaking_point slab:stone@0,1 cracks:ember@0,2*.9! fist:blood@0,-2*.7
+legend_jinrui_actualize_motion runner:light glow:gold@-5,4*.3
+legend_jinrui_actualize_protection shield:light@0,0 man:gold@0,0*.6
+legend_jinrui_actualize_recovery man:light@-2,0*.95 heart:heal@4,2*.55
+legend_jinrui_actualize_impulse palm:light@-3,0*.85 sonic:space@4,0*.7
+legend_jinrui_actualize_impact aim:space star:light*.6
+legend_jinrui_actualize_a_field dome:space*1 star:light@0,2*.45
+legend_jinrui_actualize_clarity gem:light@0,0*.9 eye:space@0,-1*.6
+legend_jinrui_actualize_strength arm:light star:gold@-4,-4*.5
+legend_jinrui_actualize_renewal cycle:light man:heal*.65
+legend_raphael_illuminate_presence rays:light ghost:light*.8
+legend_raphael_illuminate_the_hidden veil:ink*.95 lantern:light@0,1*.65
+legend_raphael_illuminate_the_path steps:gold@3,1*.8 lantern:light@-3,-1*.75
+legend_raphael_ray_of_illumination wing:bone@-3,-2*.75 cut:light@2,2*.95
+legend_raphael_radiant_circle halo:light*1.1 rays:gold*.7 core:light
+legend_raphael_pillar_of_light pillar:light rays:light@0,4*.8
+legend_raphael_restorative_light wings:bone*1.05 plus:light*.65
+legend_raphael_light_of_clarity drop:light*.95 eye:gold@0,2*.55
+legend_raphael_benediction_of_light palm:light@0,1*.85 ground:gold@0,-10*.7
+legend_cain_ketsu_shattering_strike fist:earth@-2,0*.85 glass:stone@4,-1*.65
+legend_cain_ketsu_shard_burst burst:earth shards:stone*.9
+legend_cain_ketsu_shattering_field glass:earth*1.05 out:stone*.8
+legend_cain_ketsu_crack_guard round:steel cracks:ember*.9!
+legend_cain_ketsu_fracture_stance man:earth cracks:ember*.6! slab:stone@0,3*.9
+legend_cain_ketsu_fragmenting_wave wave:earth debris:stone@2,-1*.8
+legend_fatebreaker_ketsu_release_burden weight:steel@0,4*.65 wings:wind@0,-2*.8
+legend_fatebreaker_ketsu_free_passage gate:stone@-1,0 runner:wind@1,2*.65
+legend_fatebreaker_ketsu_shared_liberation man:wind@-3,1*.8 man:wind@3,1*.8 chain:steel@0,-1*.5 cut:gold*.6
+legend_fatebreaker_ketsu_open_step door:wind@2,0*.95 back:gold@-3,1*.65
+legend_fatebreaker_ketsu_unbound_flight wing:wind@1,-2*.9 links:steel@-1,5*.6
+legend_fatebreaker_ketsu_freedoms_wake waves:wind@0,2 feather:gold@0,-3*.7
+legend_original_cain_ruin_strike greatsword:blood@0,-1*.95<180 debris:stone@0,4*.8
+legend_original_cain_destructive_arc slash:blood*1.1 debris:stone@-2,-2*.8
+legend_original_cain_ruin_field pillar:stone@-4,1*.75 pillar:stone@4,3*.65<25 cracks:blood@0,3*.7!
+legend_original_cain_destroy_guard round:gold cross:blood*.9
+legend_original_cain_ruinous_advance gusts:blood@-4,0*.7 greatsword:steel@2,0*.95<90
+legend_original_cain_destructive_pressure inward:blood*1.1 rock:stone*.55
+legend_abel_read_presence book:tao@0,3*.85 ghost:light@0,-3*.6
+legend_abel_understand_soul head:skin*.95 orb:tao@1,-1*.55
+legend_abel_focused_understanding lens:tao brain:mind@-1.6,-1.6*.5
+legend_abel_read_the_battlefield book:earth@0,2*.95 sword:steel@-3,-2*.55 sword:steel@3,-2*.55~
+legend_abel_recognize_harm eye:tao@0,-2*.8 drop:blood@0,4*.55
+legend_abel_share_clarity eye:tao@-3,-3*.65 eye:gold@3,3*.65
+legend_orpheus_burn_touch palm:ember flame:fire@0,1*.55
+legend_orpheus_burning_arc slash:fire*1.1 embers:fire@-3,-3*.6
+legend_orpheus_consuming_flame flame:fire*1.05 jaws:ember@0,3*.55
+legend_orpheus_mark_to_burn aim:blood*.95 lowfire:fire@0,4*.7
+legend_orpheus_burning_pressure cone:fire weight:ink@-3,0*.55
+legend_orpheus_blazing_boundary ground:ember@0,0*1.05 flame:fire@-5,0*.6 flame:fire@5,0*.6 flame:fire@0,-2*.75
+legend_uriel_obscure_self veil:space
+legend_uriel_obscure_pursuit paw:earth@-2,-1*.85 smoke:space@2,2*.85
+legend_uriel_shared_obscurity veil:space@-4,1*.75 veil:dark@4,1*.75
+legend_uriel_cloud_sight eye:gold@0,1*.85 cloud:space@0,-2*.8
+legend_uriel_obscuring_field ripple:space@0,1 smoke:space@0,-2*.95
+legend_uriel_fade_from_view man:space@-3,0*.85 mist:dark@3,1*.8
+legend_sol_helios_ignite_target sun:light@-3,-3*.7 cut:gold@1,1*.7<90 flame:fire@4,3*.55
+legend_sol_helios_ignition_wave sun:light@-4,0*.75 sonic:fire@4,0*.85
+legend_sol_helios_mass_ignition sun:light*.75 flame:fire@-5,-4*.45 flame:fire@5,-4*.45 flame:fire@-5,4*.45 flame:fire@5,4*.45
+legend_sol_helios_solar_spark sun:fire*.95 spark:light*.9
+legend_sol_helios_kindled_body man:ember sun:light@0,1*.5
+legend_sol_helios_ignition_crown sun:light@0,-3*.75 crown:gold@0,3*.85
+legend_prometheus_shape_existing_fire flame:fire@0,-3*.75 palm:skin@-4,4*.55 palm:skin@4,4*.55~
+legend_prometheus_draw_heat_from_flame flame:ember@-3,0*.85 back:fire@3,1*.75
+legend_prometheus_command_existing_flame flame:fire@-4,-2*.6 flame:fire@4,-2*.6 point:skin@0,3*.8
+legend_prometheus_thermal_guard shield:ember flame:fire*.65
+legend_prometheus_shared_heat_guard dome:ember*1.05 man:bone@-3,3*.45 man:bone@3,3*.45
+legend_prometheus_end_existing_flame flame:fire*.95 no:steel*1
+buffs: halo:gold*1.05 shield:tao*.7
+evolve: orb:tao@0,3*.65 wings:gold@0,-2*.85 up:light@0,-2*.5

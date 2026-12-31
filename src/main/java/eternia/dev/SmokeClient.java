@@ -21,6 +21,8 @@ public final class SmokeClient {
     private static int codexPage;
     /** -Deternia.smoke.step=N starts the script at step N, to look at one thing quickly. */
     private static int step = Integer.getInteger("eternia.smoke.step", 0);
+    /** -Deternia.smoke.until=N ends the script just before step N: GitHub runs it in two halves at the same time (.github/smoke.sh). */
+    private static final int UNTIL = Integer.getInteger("eternia.smoke.until", -1);
     private static final int SCALE = 2, GW = 427, GH = 240;
 
     private static net.minecraft.world.phys.Vec3 home; private static float homeYaw;
@@ -88,6 +90,7 @@ public final class SmokeClient {
         double ox = cx + (cw - 358 * cs) / 2, oy = cy + (ch - 230 * cs) / 2;
         int[] vigor = eternia.progress.ProgressClient.nodeCentre("hale_vessel", cw);
         int s = step++;
+        if (UNTIL >= 0 && s >= UNTIL) { if (s == UNTIL) done(mc); return; }
         // The White Room, in preview (the server already made this test character): each of its five steps.
         if (s < 5) {
             if (s == 0) eternia.creation.WhiteRoomScreen.preview(0, -1, -1);
@@ -464,9 +467,14 @@ public final class SmokeClient {
             case 219 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::brink));
             case 224 -> { log(mc, "95-hole"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> LOG.info("Eternia smoke: {}", eternia.science.ScienceTest.aftermath(p)))); }
             case 225 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> eternia.science.ScienceTest.calm(p)));
-            case 226 -> LOG.info("Eternia UI step done");
+            case 226 -> done(mc);
             default -> {}
         }
+    }
+
+    private static void done(Minecraft mc) {
+        LOG.info("Eternia UI step done");
+        if (Smoke.STOP) mc.stop();
     }
 
     /** Clicks a technology on the tree, or a button at the foot of its page. */

@@ -39,8 +39,10 @@ final class Lines {
         boolean wants(ItemStack s) { return !carries() && matches(item, s); }
         String what() { return count + " " + (item.startsWith("#") ? item.substring(item.indexOf(':') + 1).replace('_', ' ') : new ItemStack(Lines.item(item)).getHoverName().getString()); }
     }
-    static final List<Favour> FAVOURS = array(ALL, "favours").asList().stream().map(JsonElement::getAsJsonObject).map(o -> new Favour(text(o, "id"), strings(o, "roles"), text(o, "item"),
-        o.has("count") ? o.get("count").getAsInt() : 0, text(o, "to"), o.get("coins").getAsInt(), text(o, "ask"), text(o, "thanks"), text(o, "reply"))).toList();
+    static final List<Favour> FAVOURS = array(ALL, "favours").asList().stream().map(JsonElement::getAsJsonObject).map(Lines::favour).toList();
+    static Favour favour(JsonObject o) {
+        return new Favour(text(o, "id"), strings(o, "roles"), text(o, "item"), o.has("count") ? o.get("count").getAsInt() : 0, text(o, "to"), o.get("coins").getAsInt(), text(o, "ask"), text(o, "thanks"), text(o, "reply"));
+    }
     static Favour favour(String id) { return FAVOURS.stream().filter(f -> f.id.equals(id)).findFirst().orElse(null); }
 
     private static JsonObject read() {
