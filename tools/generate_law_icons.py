@@ -4,7 +4,7 @@ The six columns are ability, then its five skills; row order matches AbilityIcon
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-OUT = Path("src/main/resources/assets/eternia/textures/gui/law_atlas.png")
+OUT = Path("tools/icon_glyphs/law_atlas.png")
 # Each family has its own visual vocabulary and accent, each skill has its own silhouette.
 ROWS = [
     ("Don't Mind If I Do", "#eab15c", "#996138", ["hand", "fist", "armour", "catch", "bite", "take_all"]),
@@ -139,3 +139,4 @@ for r,(name,_,_,_) in enumerate(ROWS):
         tile=atlas.crop((c*16,r*16,c*16+16,r*16+16)).resize((48,48),Image.Resampling.NEAREST);preview.paste(tile,(x+9,y+9),tile)
 path=Path("docs/art/law_icons_preview.png");path.parent.mkdir(parents=True,exist_ok=True);preview.save(path,optimize=True)
 print("48 unique original icons generated:",OUT)
+import icon_plates; icon_plates.build('law_atlas')   # the game's texture: the same glyphs on their plates

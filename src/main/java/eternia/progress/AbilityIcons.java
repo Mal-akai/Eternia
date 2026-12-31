@@ -5,10 +5,10 @@ import java.util.Map;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 
-/** Original 16px pixel-art glyphs. Shared by the HUD and Arts tree; unknown future IDs keep their text fallback. */
+/** Original 16px pixel-art glyphs, each on a 20px plate (tools/icon_plates.py). Shared by the HUD and Arts tree; unknown future IDs keep their text fallback. */
 final class AbilityIcons {
     private static final Identifier ATLAS = Identifier.fromNamespaceAndPath("eternia", "textures/gui/ability_atlas.png");
-    private static final int COLS = 8, TILE = 16, WIDTH = 128, HEIGHT = 1664;
+    private static final int COLS = 8;
     /** id=tile pairs, parsed once (a single huge Map.ofEntries made javac take minutes). */
     private static final String TILE_TABLE =
         "spell_fireball=134 spell_great_ball_of_fire=135 spell_incineration_beam=136 " +   // borrowed fire icons until they have their own
@@ -142,12 +142,19 @@ final class AbilityIcons {
             if(col<0&&id.startsWith(path+"_")&&id.length()==path.length()+2){
                 int n=id.charAt(id.length()-1)-'0';if(n>=1&&n<=5)col=n;
             }
-            if(col>=0){PortGui.blit(g,LAW_ATLAS,x,y,size,size,col*TILE,row*TILE,TILE,TILE,96,128);return true;}
+            if(col>=0){plate(g,LAW_ATLAS,x,y,size,col,row,6,8);return true;}
         }
         return false;
     }
 
     private AbilityIcons() {}
+
+    private static final int PLATE = 20, ROWS = 104;
+    /** Draws one tile of an atlas so that its glyph covers size pixels at x, y; the plate reaches an eighth of that further on every side. */
+    static void plate(GuiGraphicsExtractor g, Identifier atlas, int x, int y, int size, int col, int row, int cols, int rows) {
+        int rim = size / 8, full = size + 2 * rim;
+        PortGui.blit(g, atlas, x - rim, y - rim, full, full, col * PLATE, row * PLATE, PLATE, PLATE, cols * PLATE, rows * PLATE);
+    }
 
     /** A spell's own picture, textures/gui/spell/ID.png, or empty if nobody has drawn it yet. */
     private static final Map<String, java.util.Optional<Identifier>> SPELLS = new java.util.HashMap<>();
@@ -157,15 +164,25 @@ final class AbilityIcons {
             var file = Identifier.fromNamespaceAndPath("eternia", "textures/gui/spell/" + k + ".png");
             return net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(file).map(r -> file);
         });
-        art.ifPresent(file -> PortGui.blit(g, file, x, y, size, size, 0, 0, TILE, TILE, TILE, TILE));
+        art.ifPresent(file -> plate(g, file, x, y, size, 0, 0, 1, 1));
         return art.isPresent();
+    }
+
+    private static final Identifier BARE = Identifier.fromNamespaceAndPath("eternia", "textures/gui/bare_plates.png");
+    /** The icon, or for a skill nobody has drawn yet an empty plate in the colour of its fuel with the given sign on it. */
+    static void drawOr(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, String id, String sign, int color, int x, int y) {
+        if (draw(g, id, x, y, 16)) return;
+        var a = Abilities.ALL.get(id);
+        int tile = a == null ? id.startsWith("locked:") || id.startsWith("sealed:") ? 4 : 0 : switch (a.fuel()) { case STAMINA -> 1; case MANA -> 2; case TAO -> 3; };
+        plate(g, BARE, x, y, 16, tile, 0, 5, 1);
+        g.text(font, sign, x + 9 - (font.width(sign) + 1) / 2, y + 4, color, false);
     }
 
     static boolean draw(GuiGraphicsExtractor g, String id, int x, int y, int size) {
         if (law(g,id,x,y,size) || LordshipIcons.draw(g,id,x,y,size) || ThirdLawIcons.draw(g,id,x,y,size)) return true;
         Integer tile = TILES.get(id);
         if (tile == null) return spell(g, id, x, y, size);
-        PortGui.blit(g, ATLAS, x, y, size, size, (tile % COLS) * TILE, (tile / COLS) * TILE, TILE, TILE, WIDTH, HEIGHT);
+        plate(g, ATLAS, x, y, size, tile % COLS, tile / COLS, COLS, ROWS);
         return true;
     }
 }
