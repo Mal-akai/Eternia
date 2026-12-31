@@ -35,7 +35,7 @@ final class CivicTalk {
                 if (!Civic.trusted(p)) show(p, v, "A citizen is somebody the city can count on. So far it can't count very high. {-Do favours for three people in Veyr} (" + Civic.merit(p) / Civic.FAVOUR + " of 3), then ask me again. **Anyone who lives here** will have something for you to do.");
                 else show(p, v, "Hand on the Charter. No, that's my lunch. THAT is the Charter. Say: **\"I will keep the law, help my neighbours, and answer for what I do.\"** It is the same oath for bakers, dragons and kings.", o("swear", "I swear it", "become a citizen"), BACK);
             }
-            case "swear" -> { if (Civic.swear(p)) show(p, v, "Then it is written, {you}: {+citizen of Veyr}. You may join a **Great House**, or none. You pay a little less in the city. And one day **you will have a vote, the same as everyone's**. Mind the ink."); }
+            case "swear" -> { if (Civic.swear(p)) show(p, v, "Then it is written, {you}: {+citizen of Veyr}. You may join a **Great House**, or none. You pay a little less in the city. Mind the ink."); }
             case "honour" -> honour(p, v);
             case "house" -> { if (speaks(c)) house(p, v, c); }
             case "try" -> {

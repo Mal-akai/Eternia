@@ -158,12 +158,6 @@ public final class Citizens implements Citizen.Town {
     }
     private static List<int[]> join(Lot... lots) { var out = new ArrayList<int[]>(); for (var l : lots) out.addAll(of(l)); return out; }
     static List<Slot> all() { plan(); return order; }
-    /** The throne is for whoever rules. Without the crown Ilyan is back at House Lantern. */
-    private static int[] now(Slot s, int[] usual) {
-        if (s.id.equals(Cast.MONARCH) && !eternia.folk.Crown.rules(s.id)) for (var p : of(Lot.MANOR)) if (CityPlan.court(p[0], p[1]).equals("lantern")) return CityPlan.station(p[0], p[1]);
-        return usual;
-    }
-    @Override public List<String[]> voters() { return all().stream().map(s -> new String[] {s.id, s.role}).toList(); }
 
     // ---- keeping them there ----
 
@@ -182,7 +176,7 @@ public final class Citizens implements Citizen.Town {
                 long since = r.missing.computeIfAbsent(s.id, k -> l.getGameTime());
                 if (l.getGameTime() - since < PATIENCE) continue;
             }
-            var at = ground(l, now(s, s.home));
+            var at = ground(l, s.home);
             if (l.hasChunkAt(at) && l.areEntitiesLoaded(ChunkPos.containing(at).pack())) move(l, r, s, at);
         }
     }
@@ -190,7 +184,7 @@ public final class Citizens implements Citizen.Town {
         var c = People.CITIZEN.get().create(l, EntitySpawnReason.EVENT);
         if (c == null) return null;
         Folks.dress(c, l.getSeed(), s.id, s.role, s.name, s.family, s.seat);
-        c.slot = s.id; c.home = at; c.work = ground(l, now(s, s.work));
+        c.slot = s.id; c.home = at; c.work = ground(l, s.work);
         c.addTag(Capital.RESIDENT); c.addTag("eternia_coin_market");
         c.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5, 180, 0);
         if (!l.addFreshEntity(c)) return null;
@@ -203,7 +197,7 @@ public final class Citizens implements Citizen.Town {
         var r = roster(l); var s = slots.get(c.slot); var e = r.all.get(c.slot);
         if (s == null || e == null || !e.id.equals(c.getUUID())) return false;
         // A city from before its people had a story: the same places, but not all of the same people.
-        if (c.edition != Folks.edition(c.slot)) { Folks.dress(c, l.getSeed(), s.id, s.role, s.name, s.family, s.seat); c.home = ground(l, now(s, s.home)); c.work = ground(l, now(s, s.work)); }
+        if (c.edition != Folks.EDITION) { Folks.dress(c, l.getSeed(), s.id, s.role, s.name, s.family, s.seat); c.home = ground(l, s.home); c.work = ground(l, s.work); }
         if (!e.at.closerThan(c.blockPosition(), 8)) { r.all.put(c.slot, new Roster.Entry(e.id, c.blockPosition())); r.setDirty(); }
         return true;
     }
@@ -244,8 +238,8 @@ public final class Citizens implements Citizen.Town {
         var s = slots.get(c.slot);
         int n = Math.floorMod(c.slot.hashCode() / 3 + turn * 7, 1 << 20);
         int[] at = switch (kind) {
-            case "home" -> s == null ? null : now(s, s.home);
-            case "work" -> s == null ? null : now(s, s.work);
+            case "home" -> s == null ? null : s.home;
+            case "work" -> s == null ? null : s.work;
             case "market" -> { var p = pick(of(Lot.STALLS), n); yield around(CityPlan.at(p[0], p[1], 8, 8), n, 3); }
             case "inn" -> around(station(Lot.INN), n, 3);
             case "theatre" -> { var p = of(Lot.THEATRE).getFirst(); yield around(CityPlan.at(p[0], p[1], 8, 9), n, 3); }
@@ -262,7 +256,7 @@ public final class Citizens implements Citizen.Town {
                 if (kind.startsWith("to_")) {
                     var who = Cast.PEOPLE.get(kind.substring(3));
                     if (who != null && !who.city().equals("veyr")) yield null;
-                    if (who != null) yield now(slots.get(who.slot()), slots.get(who.slot()).work);
+                    if (who != null) yield slots.get(who.slot()).work;
                     for (var x : order) if (x.role.equals(kind.substring(3))) yield x.work;
                 }
                 yield null;
