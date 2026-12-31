@@ -95,7 +95,13 @@ public final class DustJackal extends Beast {
     private void veil(boolean on) { if (entityData.get(VEIL) != on) { entityData.set(VEIL, on); if (level() instanceof ServerLevel w) dust(w, position(), 14); } }
 
     // ---- looks and voice --------------------------------------------------------------------------------------
-    @Override public boolean veiled() { return entityData.get(VEIL); }
+    boolean veiled() { return entityData.get(VEIL); }
+    /** Client only: ticks the cloud has been gathering, so that it swells up and blows away. */
+    private int cloud, cloudBefore;
+    private static final int GATHER = 8;
+    private static final float[] EYE = {3, 17, -13.4f};
+    @Override public float veil(float partial) { return net.minecraft.util.Mth.lerp(partial, cloudBefore, cloud) / GATHER; }
+    @Override public float[] eye() { return EYE; }
     @Override public ItemStack held() { return entityData.get(MOUTH); }
     @Override public void animate(Animator.Layer body, float ticks) {
         if (act() == NONE) { super.animate(body, ticks); return; }
@@ -103,9 +109,10 @@ public final class DustJackal extends Beast {
     }
     @Override public void tick() {
         super.tick();
-        if (!level().isClientSide() || !isAlive()) return;
-        // The only signs of a hidden one are its eyes and a little sand kicked up by its feet.
-        if (veiled() && random.nextInt(5) == 0) level().addParticle(new BlockParticleOption(ParticleTypes.FALLING_DUST, Blocks.SAND.defaultBlockState()), getRandomX(.6), getY() + .3, getRandomZ(.6), 0, 0, 0);
+        if (!level().isClientSide()) return;
+        cloudBefore = cloud; cloud = Math.clamp(cloud + (veiled() && isAlive() ? 1 : -1), 0, GATHER);
+        // The only signs of a hidden one are a low cloud of dust, its eyes and the sand it leaves behind.
+        if (veiled() && random.nextInt(3) == 0) level().addParticle(new BlockParticleOption(ParticleTypes.FALLING_DUST, Blocks.SAND.defaultBlockState()), getRandomX(.6), getY() + .3, getRandomZ(.6), 0, 0, 0);
     }
     @Override protected SoundEvent getAmbientSound() { return veiled() || random.nextInt(3) != 0 ? null : SoundEvents.FOX_SNIFF; }
     @Override protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.FOX_HURT; }
