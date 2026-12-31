@@ -136,7 +136,7 @@ public final class MightTest {
             eternia.artisans.PlayerWord.become(p, "BURN"); eternia.artisans.PlayerWord.become(other, "BURN");   // a random Word could double or halve sound
             String song = "path_resonate_transcendent";
             // Worldsong now starts with a restorative chord. Test the original Shatterpoint on a path that still owns it.
-            String harmonic = "path_resonate_legendary", shatter = "ability_resonate_foundation_skill_3";
+            String harmonic = "path_resonate_legendary", shatter = Packages.byId(harmonic).skills().stream().filter(x -> x.name().equals("Shatterpoint")).findFirst().orElseThrow().cast();
             // Two equal players in iron armour, with iron swords.
             for (var s : STAGES) {
                 stage(p, s, song); stage(other, s, song);
