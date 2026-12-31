@@ -175,7 +175,7 @@ public final class ThessaPlan extends Plan {
                 f.sign(5, 3, -1, 'F', "COATS &", "STRIPES", "mended while", "you shiver");
             }
             case "tavern" -> {
-                for (int a = 1; a <= 3; a++) { f.put(a, 2, 8, "barrel[facing=" + Canvas.SIDE[f.side('F')] + "]"); f.put(a, 3, 8, "barrel[facing=" + Canvas.SIDE[f.side('F')] + "]"); } f.put(2, 3, 6, "e:ceramic_plate_stack"); f.put(1, 2, 2, "e:cedar_table"); f.put(1, 2, 1, "e:cedar_stool"); f.put(1, 2, 3, "e:cedar_stool"); f.put(5, 2, 1, "e:cedar_table"); f.put(5, 3, 1, "candle[candles=2,lit=true]"); f.put(5, 2, 2, "e:cedar_stool"); f.put(1, 4, 5, "e:draped_net", 'R');
+                for (int a = 1; a <= 3; a++) { f.put(a, 2, 8, "barrel[facing=" + Canvas.SIDE[f.side('F')] + "]"); f.put(a, 3, 8, "barrel[facing=" + Canvas.SIDE[f.side('F')] + "]"); } f.put(2, 3, 6, "e:ceramic_plate_stack"); f.put(1, 2, 2, "e:cedar_table"); f.put(1, 2, 1, "e:cedar_stool"); f.put(1, 2, 3, "e:cedar_stool"); f.put(5, 2, 1, "e:cedar_table"); f.put(5, 3, 1, "e:harbour_lamp"); f.put(5, 2, 2, "e:cedar_stool"); f.put(1, 4, 5, "e:draped_net", 'R');
                 f.sign(5, 3, -1, 'F', "THE EMPTY", "BERTH", "food, dice", "bad singing");
             }
             default -> {
@@ -190,7 +190,7 @@ public final class ThessaPlan extends Plan {
 
     private void clinic() {
         var f = lot("clinic", -34, -97, 2, 15, 11); Port.hall(f, 2, new Style(Port.CHALK, Port.WHITE, "seaglass", "birch", Port.SIDE, Port.TILE), "smooth_quartz", 2, true);
-        for (int a : new int[] {1, 3, 5}) { f.bed(a, 2, 8, "white", 'B'); f.put(a + 1, 2, 9, "e:cedar_drawer_cabinet", 'F'); f.put(a + 1, 3, 9, a == 3 ? "candle[candles=3,lit=true]" : "potted_blue_orchid"); }
+        for (int a : new int[] {1, 3, 5}) { f.bed(a, 2, 8, "white", 'B'); f.put(a + 1, 2, 9, "e:cedar_drawer_cabinet", 'F'); f.put(a + 1, 3, 9, a == 3 ? "e:harbour_lamp" : "potted_blue_orchid"); }
         for (int h = 2; h <= 4; h++) f.put(7, h, 7, "e:linen_privacy_screen", 'R'); f.put(9, 2, 6, "e:cedar_counter", 'F'); f.put(10, 2, 6, "e:cedar_counter", 'F'); f.put(11, 2, 6, "e:cedar_counter", 'F'); f.put(10, 3, 6, "e:physicians_tray", 'F'); f.put(11, 3, 6, "e:sealed_jars", 'F');
         for (int a = 9; a <= 12; a++) { f.put(a, 2, 9, a % 2 == 0 ? "e:vessel_shelf" : "e:medicine_shelf", 'F'); f.put(a, 3, 9, "e:vessel_shelf", 'F'); } f.put(13, 2, 8, "brewing_stand"); f.put(13, 2, 7, "e:porcelain_washstand", 'L');
         f.put(1, 2, 2, "e:cedar_bench", 'R'); f.put(1, 2, 3, "e:cedar_bench", 'R'); f.put(13, 2, 2, "potted_azalea_bush"); for (int h = 2; h < 7; h++) f.put(13, h, 1, "ladder", 'L');
@@ -223,7 +223,7 @@ public final class ThessaPlan extends Plan {
         }
         // The harbour master, under the clock that everybody quarrels with.
         var f = lot("berths", -19, -4, 2, 9, 9); Port.hall(f, 2, new Style(Port.CHALK, Port.SEA, "chalk", "warped", Port.GABLE, Port.TILE), "spruce_planks", 1, true);
-        for (int a = 2; a <= 6; a++) f.put(a, 2, 5, "e:cedar_counter", 'F'); f.put(3, 3, 5, "e:stacked_books"); f.put(5, 3, 5, "bell"); f.put(4, 2, 5, "e:cedar_counter", 'F'); f.put(4, 3, 7, "e:route_board", 'F'); f.put(3, 3, 7, "e:route_board", 'F'); f.put(5, 3, 7, "e:tide_clock", 'F'); f.put(1, 2, 7, "e:cartographers_table", 'F'); f.put(7, 2, 1, "e:harbour_rope_coil"); f.put(1, 2, 1, "e:cedar_bench", 'R'); f.put(1, 2, 2, "e:cedar_bench", 'R');
+        for (int a = 2; a <= 6; a++) f.put(a, 2, 5, "e:cedar_counter", 'F'); f.put(3, 3, 5, "e:stacked_books"); f.put(5, 3, 5, "e:ceramic_plate_stack"); f.put(4, 2, 5, "e:cedar_counter", 'F'); f.put(4, 3, 7, "e:route_board", 'F'); f.put(3, 3, 7, "e:route_board", 'F'); f.put(5, 3, 7, "e:tide_clock", 'F'); f.put(1, 2, 7, "e:cartographers_table", 'F'); f.put(7, 2, 1, "e:harbour_rope_coil"); f.put(1, 2, 1, "e:cedar_bench", 'R'); f.put(1, 2, 2, "e:cedar_bench", 'R');
         for (int h = 2; h < 7; h++) f.put(7, h, 7, "ladder", 'F'); f.put(4, 9, -1, "e:tide_clock", 'F'); f.put(4, 9, 0, Port.TAR); f.put(2, 7, 5, "e:writing_desk", 'F'); f.put(5, 7, 5, "e:ships_wheel", 'F'); f.sign(6, 4, -1, 'F', "BERTHS &", "MANIFESTS", "ferry to", "Ordel");
         f.put(2, 5, -1, "e:thessa_banner", 'F'); f.put(6, 5, -1, "e:thessa_banner", 'F'); place("berths", f, 4, 4, 6);
         var w = lot("weigh", 11, -4, 2, 9, 9); Port.hall(w, 1, new Style(Port.OCHRE, Port.OCHRE, "indigo", "dark_oak", Port.FLAT, Port.SHINGLE), "stone_bricks", 3, false);
@@ -237,7 +237,7 @@ public final class ThessaPlan extends Plan {
         for (int i = 0; i < goods.length; i++) stall("stall" + i, new int[] {-29, -23, -17, 13, 19, 25}[i], 8, goods[i], i);
         places.put("market", new Place("market", new int[] {0, 9}, new int[] {0, 7}));
         // The plaza: a compass in the paving, the articles of the harbour, and the map.
-        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) { double r = Math.hypot(x, z); if (r < 3.6) c.set(x, 0, z, x == 0 && z == 0 ? "e:compass_stone" : r > 2.7 ? "waxed_cut_copper" : x == 0 || z == 0 ? "smooth_quartz" : "blue_terracotta"); }
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) { double r = Math.hypot(x, z); if (r < 3.6) c.set(x, 0, z, x == 0 && z == 0 ? "e:compass_stone" : r > 2.7 ? "waxed_exposed_cut_copper" : x == 0 || z == 0 ? "smooth_quartz" : "blue_terracotta"); }
         for (int[] p : new int[][] {{-8, 3}, {8, 3}, {-8, -7}, {8, -7}}) { c.set(p[0], 1, p[1], "e:harbour_stone"); c.set(p[0], 2, p[1], "e:bronze_pole"); c.set(p[0], 3, p[1], "e:bronze_pole"); c.set(p[0], 4, p[1], "e:harbour_lamp"); }
         c.set(-7, 1, 0, "e:route_board[facing=east]"); c.set(-7, 1, 1, "e:route_board[facing=east]"); c.set(7, 1, 0, "e:civic_noticeboard[facing=west]"); c.set(7, 1, 1, "e:civic_noticeboard[facing=west]");
         sign(-6, 1, 3, 10, "OPEN HARBOUR", "Exchange: up", "Inn, Guild: E", "Repairs: W"); sign(6, 1, 3, 6, "This quay", "belongs to", "nobody. That", "is the point");
@@ -272,7 +272,7 @@ public final class ThessaPlan extends Plan {
                 boolean arch = (front || b == 4) && (h == 6 || h == 5 && (a % 4 == 1 || a % 4 == 3));
                 f.put(a, h, b, edge && !(b > 0 && b < 4) || edge && h == 6 ? h == 2 ? Port.STONE : Port.wall(f, a, h, b, Port.CHALK, false) : pillar ? h == 2 ? Port.STONE : Port.CHALK : arch ? h == 6 ? Port.CHALK : "smooth_quartz_stairs[half=top,facing=" + Canvas.SIDE[f.side(a % 4 == 1 ? 'R' : 'L')] + "]" : "air");
             }
-            f.put(a, 7, b, edge || front ? "waxed_cut_copper" : "spruce_planks");
+            f.put(a, 7, b, edge || front ? "waxed_exposed_cut_copper" : "spruce_planks");
             for (int h = 8; h <= 11; h++) f.put(a, h, b, edge || front ? h == 11 ? Port.CHALK : (front || b == D - 1 ? a : b) % 4 == 2 ? Port.CHALK : Port.wall(f, a, h, b, Port.INDIGO, false) : "air");
             if (front && a % 4 == 0 && a > 0 && a < W - 1) Port.window(f, a, 9, 0, 'F', "chalk", 2);
             if (b == D - 1 && a % 4 == 0 && a > 0 && a < W - 1) { Port.window(f, a, 9, b, 'B', "chalk", 1); Port.window(f, a, 4, b, 'B', "chalk", 1); }
@@ -281,11 +281,11 @@ public final class ThessaPlan extends Plan {
         Port.top(f, 13, s, Port.SIDE);
         // The clock tower stands in the middle of the front, with a bell under an open roof.
         for (int a = m - 3; a <= m + 3; a++) for (int b = -1; b <= 4; b++) { boolean e = a == m - 3 || a == m + 3 || b == -1 || b == 4, corner = (a == m - 3 || a == m + 3) && (b == -1 || b == 4); if (b == -1) for (int h = 0; h < 7; h++) if (corner) f.put(a, h, b, h < 3 ? Port.STONE : Port.CHALK);
-            for (int h = 7; h <= 22; h++) { if (b == -1 && h == 7) { f.put(a, h, b, "waxed_cut_copper"); continue; } if (h < 12 && b >= 0) continue; f.put(a, h, b, e ? corner ? h % 3 == 0 ? Port.STONE : Port.CHALK : h == 12 || h == 18 ? "waxed_cut_copper" : Port.wall(f, a, h, b, Port.CHALK, false) : h == 12 || h == 18 ? "spruce_planks" : "air"); }
+            for (int h = 7; h <= 22; h++) { if (b == -1 && h == 7) { f.put(a, h, b, "waxed_exposed_cut_copper"); continue; } if (h < 12 && b >= 0) continue; f.put(a, h, b, e ? corner ? h % 3 == 0 ? Port.STONE : Port.CHALK : h == 12 || h == 18 ? "waxed_exposed_cut_copper" : Port.wall(f, a, h, b, Port.CHALK, false) : h == 12 || h == 18 ? "spruce_planks" : "air"); }
             for (int h = 23; h <= 25; h++) if (corner) f.put(a, h, b, "stripped_dark_oak_log"); else if (e && h == 23) f.put(a, h, b, "e:bronze_railing", b == -1 ? 'F' : b == 4 ? 'B' : a == m - 3 ? 'L' : 'R'); 
         }
         for (int i = 0; i < 4; i++) for (int a = m - 4 + i; a <= m + 4 - i; a++) for (int b = -2 + i; b <= 5 - i; b++) { boolean l = a == m - 4 + i, r = a == m + 4 - i, fr = b == -2 + i, bk = b == 5 - i; if (l || r || fr || bk) f.put(a, 26 + i, b, "e:indigo_tile_slope", fr ? 'B' : bk ? 'F' : l ? 'R' : 'L'); else if (i == 0) f.put(a, 26, b, Port.TAR); }
-        for (int b = 1; b <= 2; b++) f.put(m, 30, b, "waxed_cut_copper"); f.put(m, 31, 1, "lightning_rod"); f.put(m, 25, 1, "bell[attachment=ceiling]"); f.put(m, 25, 2, Port.LAMP);
+        for (int b = 1; b <= 2; b++) f.put(m, 30, b, "waxed_exposed_cut_copper"); f.put(m, 31, 1, "lightning_rod"); f.put(m, 25, 1, "bell[attachment=ceiling]"); f.put(m, 25, 2, Port.LAMP);
         for (int a = m - 1; a <= m + 1; a++) for (int h = 14; h <= 16; h++) f.put(a, h, -1, a == m && h == 15 ? "e:compass_stone" : "smooth_quartz"); f.put(m, 15, -2, "e:tide_clock", 'F'); f.put(m, 9, -1, "glass_pane"); f.put(m, 10, -1, "glass_pane"); f.put(m - 2, 9, -2, "e:thessa_banner", 'F'); f.put(m + 2, 9, -2, "e:thessa_banner", 'F');
         for (int a : new int[] {8, 16, 28, 36}) f.put(a, 6, -1, "e:thessa_banner", 'F');
         // Below: desks of the trade, the bank's rival boards, the public slate.
@@ -304,6 +304,14 @@ public final class ThessaPlan extends Plan {
         for (int a = 3; a <= 8; a++) f.put(a, 8, 6, "e:cedar_counter", 'R'); f.put(5, 9, 6, "e:merchant_balance", 'F'); f.put(3, 8, 9, "e:council_chair", 'F'); f.put(5, 8, 9, "e:council_chair", 'F'); f.put(7, 8, 9, "e:council_chair", 'F'); f.sign(5, 10, 13, 'F', "CONTRACT", "BENCH", "", "");
         for (int a = 8; a < 14; a++) for (int h = 8; h <= 10; h++) f.put(a + 2, h, 13, "bookshelf"); for (int a = 6; a < W - 3; a += 8) { f.put(a, 11, 6, Port.LAMP); }
         for (int a = 33; a <= 35; a++) f.put(a, 8, 3, "e:cedar_counter", 'F'); f.put(34, 9, 3, "e:stacked_books"); f.put(m, 10, 13, "e:thessa_banner", 'F');
+        // Samples of what is for sale between the desks, and a way through on both sides.
+        String[] wares = {"e:cargo_stack", "e:sail_bolts", "e:rope_spool", "e:vessel_shelf", "e:cargo_stack", "e:grain_sacks"}; int k = 0;
+        for (int a = 3; a <= 41; a += 4) { if (Math.abs(a - m) < 5) continue; f.add(a, 2, 6, wares[k % wares.length], 'F'); f.add(a + 1, 2, 6, k % 2 == 0 ? "e:cargo_crate" : "e:salt_barrel"); f.add(a, 2, 11, k % 3 == 0 ? "e:sealed_jars" : k % 3 == 1 ? "e:freight_scale" : "e:cargo_stack", 'F'); k++; }
+        for (int a = m - 3; a <= m + 3; a++) for (int b = 6; b <= 8; b++) f.add(a, 2, b, a == m - 3 || a == m + 3 || b != 7 ? "blue_carpet" : "white_carpet");
+        // Upstairs, east of the ring: the drawing office of the harbour.
+        for (int a = 30; a <= 34; a++) { f.add(a, 8, 9, "e:cedar_table"); if (a % 2 == 0) f.add(a, 8, 10, "e:council_chair", 'F'); } f.add(32, 9, 9, "e:model_boat", 'F'); f.add(30, 9, 9, "e:stacked_books"); f.add(34, 9, 9, "e:harbour_lamp");
+        for (int a = 30; a <= 35; a++) { f.add(a, 8, 13, a % 2 == 0 ? "e:architects_drafting_table" : "e:cartographers_table", 'F'); f.add(a, 10, 13, "e:route_board", 'F'); } for (int b = 3; b <= 7; b += 2) { f.add(43, 8, b, "e:cedar_drawer_cabinet", 'L'); f.add(43, 9, b, "e:stacked_books"); f.add(43, 8, b + 1, "bookshelf"); f.add(1, 8, b, "bookshelf"); f.add(1, 9, b, "bookshelf"); f.add(1, 8, b + 1, "e:sealed_bin", 'R'); }
+        for (int a = 28; a <= 40; a += 4) f.add(a, 8, 5, "e:cedar_bench", 'B'); for (int a = m - 6; a <= m + 6; a++) for (int b = 6; b <= 7; b++) f.add(a, 8, b, b == 6 ? "blue_carpet" : "light_gray_carpet");
         place("exchange", f, m, m, 7);
         int x0 = f.x0, z0 = f.z0;   // rooms of their own for those who work here
         for (Object[] p : new Object[][] {{"factor", 24, 5}, {"accounts", 34, 5}, {"registry", 7, 10}, {"contracts", 15, 10}}) places.put((String) p[0], new Place((String) p[0], places.get("exchange") == null ? new int[] {0, -24} : places.get("exchange").door(), new int[] {f.x((int) p[1], (int) p[2]), f.z((int) p[1], (int) p[2])}));
@@ -319,10 +327,10 @@ public final class ThessaPlan extends Plan {
         var b = lot("pottery", -43, -37, 2, 8, 11); Port.hall(b, 1, new Style(Port.OCHRE, Port.OCHRE, "indigo", "spruce", Port.FLAT, Port.SHINGLE), "bricks", 2, false);
         b.put(1, 2, 9, "furnace", 'F'); b.put(2, 2, 9, "furnace", 'F'); b.put(3, 2, 9, "bricks"); b.put(6, 2, 9, "clay"); b.put(6, 2, 8, "clay"); b.put(1, 2, 4, "e:cedar_counter", 'R'); b.put(1, 2, 5, "e:cedar_counter", 'R'); b.put(1, 3, 4, "e:clay_amphora"); b.put(1, 3, 5, "decorated_pot"); b.put(6, 2, 3, "decorated_pot"); b.put(6, 2, 4, "e:clay_amphora"); b.put(6, 2, 5, "stonecutter", 'L'); b.sign(6, 4, -1, 'F', "POTTERY", "jars that", "hold", ""); place("pottery", b, 4, 4, 6);
         var d = lot("lamps", -33, -36, 2, 7, 10); Port.shell(d, 2, new Style(Port.CHALK, Port.SEA, "chalk", "warped", Port.GABLE, Port.SHINGLE), "oak_planks", true, true);
-        for (int i = 1; i <= 3; i++) { d.put(i, 2, 6, "e:cedar_counter", 'F'); d.put(i, 3, 6, i == 2 ? "e:tide_clock" : "e:harbour_lamp", 'F', i == 2); d.put(i, 2, 8, "e:vessel_shelf", 'F'); } d.put(2, 3, 6, "lantern"); d.put(1, 2, 1, "e:bronze_brazier"); d.put(5, 2, 1, "e:harbour_lamp"); d.put(3, 4, 4, Port.LAMP); d.bed(1, 6, 2, "light_gray", 'F'); d.put(3, 6, 8, "e:writing_desk", 'F'); d.put(3, 8, 5, Port.LAMP); d.sign(5, 4, -1, 'F', "LAMPS &", "INSTRUMENTS", "", ""); place("lamps", d, 3, 3, 7);
+        for (int i = 1; i <= 3; i++) { d.put(i, 2, 6, "e:cedar_counter", 'F'); d.put(i, 3, 6, i == 2 ? "e:tide_clock" : "e:harbour_lamp", 'F', i == 2); d.put(i, 2, 8, "e:vessel_shelf", 'F'); }  d.put(1, 2, 1, "e:bronze_brazier"); d.put(5, 2, 1, "e:harbour_lamp"); d.put(3, 4, 4, Port.LAMP); d.bed(1, 6, 2, "light_gray", 'F'); d.put(3, 6, 8, "e:writing_desk", 'F'); d.put(3, 8, 5, Port.LAMP); d.sign(5, 4, -1, 'F', "LAMPS &", "INSTRUMENTS", "", ""); place("lamps", d, 3, 3, 7);
         // The courts between the workshops are empty on purpose: fire can't jump over them.
         area(-46, -39, -44, -25, 1); area(-35, -39, -34, -25, 1);
-        c.set(-45, 5, -34, "e:memorial_plinth"); c.set(-45, 6, -34, "bell[attachment=floor,facing=south]"); sign(-45, 5, -32, 0, "12 AF", "The Empty", "Berth. Keep", "this court free"); for (int x : new int[] {-46, -44}) { c.set(x, 5, -37, "water_cauldron[level=3]"); c.set(x, 5, -38, "water_cauldron[level=3]"); }
+        c.set(-45, 5, -34, Port.STONE); c.set(-45, 6, -34, "bell[attachment=floor,facing=south]"); sign(-45, 5, -32, 0, "12 AF", "The Empty", "Berth. Keep", "this court free"); for (int x : new int[] {-46, -44}) { c.set(x, 5, -37, "water_cauldron[level=3]"); c.set(x, 5, -38, "water_cauldron[level=3]"); }
         for (int x = -56; x <= -27; x++) for (int z = -44; z <= -39; z++) if (!c.street(x, z) && c.ground(x, z) == 4 && c.free(x, 5, z)) { int k = Canvas.hash(x, z, 17); c.set(x, 4, z, k % 2 == 0 ? "gravel" : "cobblestone"); if (z < -41 && k < 6) c.set(x, 5, z, new String[] {"sand", "e:cargo_crate", "clay", "bricks", "barrel[facing=up]", "coal_block"}[k]); }
         places.put("court", new Place("court", new int[] {-45, -28}, new int[] {-45, -29}));
     }
@@ -342,13 +350,13 @@ public final class ThessaPlan extends Plan {
 
     private void foreignRow() {
         var f = lot("inn", 62, -40, 2, 15, 14); Port.hall(f, 2, new Style(Port.RED, Port.WHITE, "seaglass", "warped", Port.SIDE, Port.SHINGLE), "spruce_planks", 2, true);
-        for (int a = 9; a <= 12; a++) f.put(a, 2, 9, "e:cedar_counter", 'F'); f.put(10, 3, 9, "e:ceramic_plate_stack"); f.put(12, 3, 9, "bell"); for (int a = 9; a <= 13; a++) { f.put(a, 2, 12, "barrel[facing=" + Canvas.SIDE[f.side('F')] + "]"); if (a % 2 == 1) f.put(a, 3, 12, "barrel[facing=" + Canvas.SIDE[f.side('F')] + "]"); }
-        for (int b : new int[] {3, 7}) { f.put(3, 2, b, "e:cedar_table"); f.put(4, 2, b, "e:cedar_table"); f.put(2, 2, b, "e:cedar_stool"); f.put(5, 2, b, "e:cedar_stool"); f.put(3, 3, b, b == 3 ? "e:ceramic_plate_stack" : "candle[candles=3,lit=true]"); } f.put(2, 2, 12, "campfire"); f.put(1, 2, 12, "bricks"); f.put(3, 2, 12, "bricks"); f.put(1, 2, 10, "e:ivory_settee", 'R'); f.put(4, 4, 12, "e:draped_net", 'F'); f.put(13, 2, 2, "e:route_board", 'L'); f.put(13, 2, 3, "e:route_board", 'L');
+        for (int a = 9; a <= 12; a++) f.put(a, 2, 9, "e:cedar_counter", 'F'); f.put(10, 3, 9, "e:ceramic_plate_stack"); f.put(12, 3, 9, "e:ceramic_plate_stack"); for (int a = 9; a <= 13; a++) { f.put(a, 2, 12, "barrel[facing=" + Canvas.SIDE[f.side('F')] + "]"); if (a % 2 == 1) f.put(a, 3, 12, "barrel[facing=" + Canvas.SIDE[f.side('F')] + "]"); }
+        for (int b : new int[] {3, 7}) { f.put(3, 2, b, "e:cedar_table"); f.put(4, 2, b, "e:cedar_table"); f.put(2, 2, b, "e:cedar_stool"); f.put(5, 2, b, "e:cedar_stool"); f.put(3, 3, b, b == 3 ? "e:ceramic_plate_stack" : "e:harbour_lamp"); } f.put(2, 2, 12, "campfire"); f.put(1, 2, 12, "bricks"); f.put(3, 2, 12, "bricks"); f.put(1, 2, 10, "e:ivory_settee", 'R'); f.put(4, 4, 12, "e:draped_net", 'F'); f.put(13, 2, 2, "e:route_board", 'L'); f.put(13, 2, 3, "e:route_board", 'L');
         for (int i = 0; i < 5; i++) { int b = 8 - i; for (int h = 3 + i; h <= 6; h++) f.put(13, h, b, "air"); f.put(13, 2 + i, b, "spruce_stairs", 'F'); if (i > 0) f.put(13, 1 + i, b, "spruce_slab[type=top]"); f.put(12, 7, b, "spruce_fence"); }
-        for (int a : new int[] {1, 5, 9}) { f.bed(a, 7, 11, a == 5 ? "cyan" : "red", 'B'); f.put(a + 1, 7, 12, "e:cedar_drawer_cabinet", 'F'); f.put(a + 1, 8, 12, "candle[candles=1,lit=true]"); for (int h = 7; h <= 9; h++) for (int b = 9; b <= 12; b++) if (a > 1) f.put(a - 1, h, b, "e:linen_privacy_screen", 'R'); } for (int a : new int[] {2, 6}) f.bed(a, 7, 2, "white", 'F');
+        for (int a : new int[] {1, 5, 9}) { f.bed(a, 7, 11, a == 5 ? "cyan" : "red", 'B'); f.put(a + 1, 7, 12, "e:cedar_drawer_cabinet", 'F'); f.put(a + 1, 8, 12, "e:harbour_lamp"); for (int h = 7; h <= 9; h++) for (int b = 9; b <= 12; b++) if (a > 1) f.put(a - 1, h, b, "e:linen_privacy_screen", 'R'); } for (int a : new int[] {2, 6}) f.bed(a, 7, 2, "white", 'F');
         f.sign(4, 4, -1, 'F', "THE LATE", "ARRIVAL", "room or stew", "or both"); f.put(11, 5, -1, "e:sign_roads", 'L'); place("inn", f, 7, 10, 11);
         var g = lot("guild", 79, -39, 2, 13, 13); Port.hall(g, 1, new Style(Port.STONE, Port.STONE, "indigo", "dark_oak", Port.STEPS, Port.TILE), "dark_oak_planks", 2, false);
-        for (int a = 4; a <= 8; a++) g.put(a, 2, 8, "e:cedar_counter", 'F'); g.put(5, 3, 8, "e:stacked_books"); g.put(8, 3, 8, "bell"); for (int a = 2; a <= 10; a += 2) g.put(a, 3, 11, "e:civic_noticeboard", 'F'); g.put(1, 2, 3, "e:cartographers_table", 'R'); g.put(1, 2, 5, "e:bastion_weapon_display", 'R'); g.put(11, 2, 3, "e:cedar_table"); g.put(11, 2, 2, "e:cedar_stool"); g.put(11, 2, 4, "e:cedar_stool"); g.put(11, 2, 6, "target"); g.sign(3, 4, -1, 'F', "ADVENTURERS'", "GUILD", "safe work", "first"); place("guild", g, 6, 6, 10);
+        for (int a = 4; a <= 8; a++) g.put(a, 2, 8, "e:cedar_counter", 'F'); g.put(5, 3, 8, "e:stacked_books"); g.put(8, 3, 8, "e:ceramic_plate_stack"); for (int a = 2; a <= 10; a += 2) g.put(a, 3, 11, "e:civic_noticeboard", 'F'); g.put(1, 2, 3, "e:cartographers_table", 'R'); g.put(1, 2, 5, "e:bastion_weapon_display", 'R'); g.put(11, 2, 3, "e:cedar_table"); g.put(11, 2, 2, "e:cedar_stool"); g.put(11, 2, 4, "e:cedar_stool"); g.put(11, 2, 6, "target"); g.sign(3, 4, -1, 'F', "ADVENTURERS'", "GUILD", "safe work", "first"); place("guild", g, 6, 6, 10);
         var r = lot("brokers", 94, -37, 2, 11, 11); Port.hall(r, 1, new Style(Port.OCHRE, Port.OCHRE, "seaglass", "spruce", Port.GABLE, Port.SHINGLE), "spruce_planks", 3, false);
         r.put(2, 2, 6, "e:cedar_counter", 'F'); r.put(3, 2, 6, "e:cedar_counter", 'F'); r.put(3, 3, 6, "e:merchant_balance", 'F'); r.put(2, 2, 9, "e:cartographers_table", 'F'); r.put(3, 3, 9, "e:route_board", 'F'); r.put(4, 3, 9, "e:route_board", 'F'); for (int[] p : new int[][] {{8, 9}, {9, 9}, {9, 8}, {9, 6}}) r.put(p[0], 2, p[1], "e:cargo_stack", 'F'); r.put(8, 2, 7, "e:cargo_crate"); r.put(9, 2, 2, "hay_block"); r.sign(8, 4, -1, 'F', "FAR ROAD", "BROKERS", "carts inland", "words turned"); r.put(2, 5, -1, "e:sign_roads", 'L'); place("brokers", r, 5, 4, 8);
         // A yard for the carts, and a terrace from which one sees the ships.
@@ -378,7 +386,7 @@ public final class ThessaPlan extends Plan {
         var r = lot("ropewalk", -107, -18, 0, 39, 6); for (int a = 0; a < 39; a++) for (int b = 0; b < 6; b++) { boolean end = a == 0 || a == 38, side = b == 0 || b == 5; r.put(a, 0, b, Port.STONE); r.put(a, 1, b, "spruce_planks"); for (int h = 2; h <= 4; h++) r.put(a, h, b, side && a % 4 == 2 || end && side ? "stripped_dark_oak_log" : b == 0 && h == 2 || end ? Port.SEA : "air"); r.put(a, 5, b, side || end ? Port.TAR : "air"); }
         for (int a = 0; a < 39; a++) for (int b = -1; b <= 6; b++) { int up = Math.min(b + 1, 6 - b); r.put(a, 5 + up, b, "e:silver_shingle_slope", b < 3 ? 'B' : 'F'); if ((a == 0 || a == 38) && b >= 0 && b <= 5) for (int h = 5; h < 5 + up; h++) r.put(a, h, b, Port.SEA); }
         for (int a = 4; a <= 34; a++) r.put(a, 3, 3, a % 10 == 4 ? "e:rope_spool" : "e:harbour_rope_coil", 'R', a % 10 == 4); for (int a = 4; a <= 34; a++) r.put(a, 3, 3, "air"); for (int a = 3; a <= 35; a += 8) { r.put(a, 2, 3, "e:rope_spool", 'R'); r.put(a, 4, 3, Port.LAMP); } for (int a = 4; a < 35; a++) if (a % 8 != 3) r.put(a, 2, 3, a % 4 == 1 ? "oak_fence" : "tripwire"); r.put(2, 2, 4, "e:harbour_rope_coil"); r.put(36, 2, 4, "e:harbour_rope_coil");
-        for (int h = 2; h <= 3; h++) r.put(19, h, 0, "air"); r.sign(16, 4, -1, 'F', "ROPE WALK", "forty paces", "no stopping", ""); place("ropewalk", r, 19, 19, 1);
+        for (int h = 2; h <= 3; h++) r.put(19, h, 0, "air"); r.sign(14, 4, -1, 'F', "ROPE WALK", "forty paces", "no stopping", ""); place("ropewalk", r, 19, 19, 1);
         // Two slips: a new ship in its ribs, and an old one that gets a new plank.
         for (int[] p : new int[][] {{-104, -92}, {-84, -73}}) for (int x = p[0]; x <= p[1]; x++) for (int z = 10; z <= 40; z++) { int g = c.ground(x, z); if (z % 3 == 0) c.set(x, Math.max(g, g), z, "stripped_dark_oak_log[axis=x]"); else if (g > WATER) c.set(x, g, z, x == p[0] || x == p[1] ? Port.STONE : "gravel"); }
         Port.ship(c, -98, 11, 24, 4, 6, Port.INDIGO, 2, true); Port.ship(c, -78, 12, 19, 3, 5, "e:quay_red_brick".isEmpty() ? "" : Port.SEA, 1, false);
@@ -429,13 +437,13 @@ public final class ThessaPlan extends Plan {
                 double out = y <= 2 ? 4.4 : 3.6 - y * .025, in = out - 1.05; int h = g + y;
                 if (y > 23) out = 2.5;
                 if (r <= out && y <= 23) c.set(x + dx, h, z + dz, r > in ? y <= 2 ? Port.STONE : (y / 5) % 2 == 1 ? Port.INDIGO : Port.CHALK : y == 0 || y == 23 ? "spruce_planks" : "air");
-                else if (y == 23 && r <= 4.6) c.set(x + dx, h, z + dz, "waxed_cut_copper"); else if (y == 24 && r <= 4.6 && r > 3.6) c.set(x + dx, h, z + dz, "e:bronze_railing[facing=" + Canvas.SIDE[Math.abs(dx) > Math.abs(dz) ? dx > 0 ? 1 : 3 : dz > 0 ? 2 : 0] + "]");
+                else if (y == 23 && r <= 4.6) c.set(x + dx, h, z + dz, "waxed_exposed_cut_copper"); else if (y == 24 && r <= 4.6 && r > 3.6) c.set(x + dx, h, z + dz, "e:bronze_railing[facing=" + Canvas.SIDE[Math.abs(dx) > Math.abs(dz) ? dx > 0 ? 1 : 3 : dz > 0 ? 2 : 0] + "]");
                 if (y > 23 && y < 27 && r <= 2.5) c.set(x + dx, h, z + dz, r > 1.6 ? "glass" : r < .5 ? y == 24 ? Port.STONE : "ochre_froglight" : "air");
-                if (y == 27 && r <= 3.2) c.set(x + dx, h, z + dz, r < 2.2 ? "waxed_cut_copper" : "waxed_cut_copper_slab[type=bottom]");
+                if (y == 27 && r <= 3.2) c.set(x + dx, h, z + dz, r < 2.2 ? "waxed_exposed_cut_copper" : "waxed_exposed_cut_copper_slab[type=bottom]");
             }
         }
-        c.set(x, g + 28, z, "waxed_cut_copper_slab[type=bottom]"); c.set(x, g + 29, z, "lightning_rod");
-        for (int y = 1; y <= 24; y++) c.set(x + 2, g + y, z, "ladder[facing=west]"); c.set(x + 2, g + 23, z, "ladder[facing=west]"); c.set(x + 3, g + 23, z, Port.STONE); c.set(x + 2, g + 24, z, "air"); 
+        c.set(x, g + 28, z, "waxed_exposed_cut_copper_slab[type=bottom]"); c.set(x, g + 29, z, "lightning_rod");
+        for (int y = 1; y <= 2; y++) c.set(x + 3, g + y, z, Port.STONE); for (int y = 1; y <= 24; y++) c.set(x + 2, g + y, z, "ladder[facing=west]"); c.set(x + 2, g + 23, z, "ladder[facing=west]"); c.set(x + 3, g + 23, z, Port.STONE); c.set(x + 2, g + 24, z, "air"); 
         for (int zz = z - 5; zz <= z - 3; zz++) for (int y = 1; y <= 2; y++) c.set(x, g + y, zz, "air"); for (int y = 1; y <= 2; y++) c.set(x, g + y, z - 4, "dark_oak_door[facing=south,half=" + (y == 1 ? "lower" : "upper") + "]"); c.set(x, g, z - 4, Port.STONE);
         c.set(x - 1, g + 1, z + 1, "e:cedar_table"); c.set(x - 1, g + 2, z + 1, "e:harbour_lamp"); c.set(x, g + 1, z + 2, "barrel[facing=up]"); c.set(x - 1, g + 4, z - 4, "e:wall_harbour_lamp[facing=north]");
         for (int zz = z - 6; zz <= z - 5; zz++) for (int dx = -1; dx <= 1; dx++) pave(x + dx, zz, 1);
@@ -485,8 +493,8 @@ public final class ThessaPlan extends Plan {
         }
         crane(-24, 17, 2); crane(20, 17, 2); crane(45, 17, 2);
         // The small light at the end of the breakwater, and a wall against the waves on its outer side.
-        for (int y = 1; y <= 7; y++) for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) c.set(-29 + dx, y, 93 + dz, y > 5 ? dx == 0 && dz == 0 ? y == 6 ? "ochre_froglight" : "air" : y == 6 && dx * dz != 0 ? "e:bronze_pole" : "air" : y == 5 ? "waxed_cut_copper" : y == 1 ? Port.STONE : y == 3 ? Port.RED : Port.CHALK);
-        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) { c.set(-29 + dx, 7, 93 + dz, "waxed_cut_copper_slab[type=bottom]"); c.street(-29 + dx, 93 + dz, false); }
+        for (int y = 1; y <= 7; y++) for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) c.set(-29 + dx, y, 93 + dz, y > 5 ? dx == 0 && dz == 0 ? y == 6 ? "ochre_froglight" : "air" : y == 6 && dx * dz != 0 ? "e:bronze_pole" : "air" : y == 5 ? "waxed_exposed_cut_copper" : y == 1 ? Port.STONE : y == 3 ? Port.RED : Port.CHALK);
+        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) { c.set(-29 + dx, 7, 93 + dz, "waxed_exposed_cut_copper_slab[type=bottom]"); c.street(-29 + dx, 93 + dz, false); }
         for (int x = MIN; x <= MAX; x++) for (int z = 67; z <= MAX; z++) if (c.street(x, z) && !c.street(x, z + 1) && c.ground(x, z) == 0 && Math.abs(x + 29) > 2 && x < 55) c.add(x, 1, z, "e:harbour_parapet[facing=south]");
         for (int x = MIN; x <= MAX; x++) for (int z = 67; z <= MAX; z++) if (c.get(x, 1, z).contains("harbour_parapet")) c.street(x, z, false);
         for (int[] p : new int[][] {{57, 72}, {36, 85}, {12, 91}, {-10, 90}}) for (int dz = -4; dz <= 4; dz++) if (c.street(p[0], p[1] + dz)) { Port.lamp(c, p[0], p[1] + dz); c.street(p[0], p[1] + dz, false); break; }
@@ -497,7 +505,7 @@ public final class ThessaPlan extends Plan {
     private void streetFurniture() {
         for (int x = -52; x <= 52; x += 13) { lamp(x, 19); lamp(x + 5, 5); }
         for (int x = -50; x <= 54; x += 12) for (int z : new int[] {-46, -64, -82}) lamp(x + (z == -64 ? 5 : 0), z);
-        for (int x = -106; x <= 108; x += 13) lamp(x, -21); for (int x = -100; x <= -66; x += 11) lamp(x, 9);
+        for (int x = -106; x <= 108; x += 13) if (Math.abs(x) > 7) lamp(x, -21); for (int x = -100; x <= -66; x += 11) lamp(x, 9);
         for (int z = 24; z <= 64; z += 10) lamp(55, z); for (int z = -8; z <= 36; z += 11) { lamp(84, z); lamp(87, z + 5); }
         for (int x : new int[] {-54, -38, -14, 9, 30, 49}) lamp(x, -9);
         // Freight on the quay, always with room to walk round it.
