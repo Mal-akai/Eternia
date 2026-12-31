@@ -43,7 +43,7 @@ public final class Starfall {
         NeoForge.EVENT_BUS.addListener(Starfall::tick);
     }
     static boolean safe(ServerLevel l,BlockPos p){
-        if(!l.isLoaded(p)||p.getY()>=l.getMaxY()-1)return false;
+        if(!eternia.world.Loaded.at(l, p)||p.getY()>=l.getMaxY()-1)return false;
         BlockState at=l.getBlockState(p),ground=l.getBlockState(p.below());
         if(!at.canBeReplaced()||!at.getFluidState().isEmpty())return false;   // grass and thin snow give way, flowers and torches do not
         return (ground.is(BlockTags.SUBSTRATE_OVERWORLD)||ground.is(BlockTags.SAND)||ground.is(BlockTags.BASE_STONE_OVERWORLD)
@@ -77,7 +77,7 @@ public final class Starfall {
             int dx=rng.nextInt(97)-48,dz=rng.nextInt(97)-48;
             if(dx*dx+dz*dz<24*24||dx*dx+dz*dz>48*48)continue;
             var at=player.blockPosition().offset(dx,0,dz);
-            if(!l.isLoaded(at))continue;
+            if(!eternia.world.Loaded.at(l, at))continue;
             at=at.atY(l.getHeight(Heightmap.Types.MOTION_BLOCKING,at.getX(),at.getZ()));
             if(!safe(l,at))continue;
             fall(l,at);
@@ -99,7 +99,7 @@ public final class Starfall {
             int dx=rng.nextInt(65)-32,dz=rng.nextInt(65)-32;
             if(dx*dx+dz*dz<16*16||dx*dx+dz*dz>32*32)continue;
             var target=p.blockPosition().offset(dx,0,dz);
-            if(!l.isLoaded(target))continue;
+            if(!eternia.world.Loaded.at(l, target))continue;
             target=l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING,target);
             if(!safe(l,target))continue;
             fall(l,target);

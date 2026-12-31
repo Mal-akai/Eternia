@@ -20,7 +20,7 @@ final class Nest {
             int squared=x*x+z*z;
             if(squared>radius*radius)continue;
             var pos=center.offset(x,0,z);
-            if(!world.hasChunkAt(pos)||!world.getWorldBorder().isWithinBounds(pos)||world.isOutsideBuildHeight(pos))return "ERROR: Nest area not loaded or outside bounds";
+            if(!eternia.world.Loaded.column(world, pos)||!world.getWorldBorder().isWithinBounds(pos)||world.isOutsideBuildHeight(pos))return "ERROR: Nest area not loaded or outside bounds";
             // Leave two opposing gates. The centre and approach lane stay clear.
             if(Math.abs(x)<3||squared<25)continue;
             double distance=Math.sqrt(squared);

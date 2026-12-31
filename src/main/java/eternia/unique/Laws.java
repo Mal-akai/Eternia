@@ -140,7 +140,7 @@ final class Laws {
         Borrow.leave(p); Encore.leave(p); Simon.leave(p); Snip.leave(p); No.leave(p); Even.leave(p); Sea.leave(p); Lights.leave(p); NextLaws.leave(p); ThirdLaws.leave(p); FourthLaws.leave(p); Rule.leave(p);
     }
     /** Launch test only. */
-    static void forgetAll() { QUEUE.clear(); FEUDS.clear(); Borrow.forgetAll(); Encore.forgetAll(); Simon.forgetAll(); Snip.forgetAll(); No.forgetAll(); Even.forgetAll(); Sea.forgetAll(); Lights.forgetAll(); NextLaws.forgetAll(); ThirdLaws.forgetAll(); FourthLaws.forgetAll(); Rule.forgetAll(); }
+    static void forgetAll() { QUEUE.clear(); FEUDS.clear(); eternia.combat.Duel.forgive(); Borrow.forgetAll(); Encore.forgetAll(); Simon.forgetAll(); Snip.forgetAll(); No.forgetAll(); Even.forgetAll(); Sea.forgetAll(); Lights.forgetAll(); NextLaws.forgetAll(); ThirdLaws.forgetAll(); FourthLaws.forgetAll(); Rule.forgetAll(); }
 
     // ---- what they share ----
 
@@ -159,12 +159,12 @@ final class Laws {
     static boolean friend(ServerPlayer p, LivingEntity e) { return e == p || p.isAlliedTo(e) || pet(p, e) || e instanceof ServerPlayer o && !p.canHarmPlayer(o); }
     static List<LivingEntity> foes(ServerPlayer p, double r) { return Abilities.foes(p, r).stream().filter(e -> !Doubles.is(e) && !friend(p, e)).toList(); }
     static LivingEntity foe(ServerPlayer p, double range) { var t = Abilities.target(p, range); return t == null || Doubles.is(t) || friend(p, t) ? null : t; }
-    /** Two players who are fighting: in a duel, or one has struck the other in the last 30 seconds. */
+    /** For rings that burn and heal at once: Duel.rivals, or one has struck the other in the last 30 seconds. Wider, so that nobody is burned and healed by the same ring. */
     private static final int GRUDGE = 600;
     private static final Map<java.util.Set<java.util.UUID>, Long> FEUDS = new java.util.HashMap<>();
     static boolean rivals(ServerPlayer p, ServerPlayer o) {
         if (p == o) return false;
-        if (eternia.combat.Duel.between(p, o)) return true;
+        if (eternia.combat.Duel.rivals(p, o)) return true;
         Long last = FEUDS.get(java.util.Set.of(p.getUUID(), o.getUUID()));
         return last != null && Uniques.now(p.level()) - last < GRUDGE && p.canHarmPlayer(o);
     }

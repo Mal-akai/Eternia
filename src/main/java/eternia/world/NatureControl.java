@@ -117,7 +117,7 @@ public final class NatureControl {
             case GEN_MEADOW,GEN_DESERT,GEN_MARSH,GEN_TUNDRA,GEN_FOREST,GEN_RAISE,GEN_LOWER,GEN_LEVEL,GEN_BIOME_PLAINS,GEN_BIOME_FOREST,GEN_BIOME_DESERT,GEN_BIOME_SWAMP,GEN_BIOME_SNOWY_PLAINS:
                 Target target=TARGETS.get(p.getUUID());
                 if(target==null||target.radius()!=Math.min(radius,64))return "Preview this radius first to lock the target.";
-                if(!l.isLoaded(target.at())||p.distanceToSqr(Vec3.atCenterOf(target.at()))>128*128)return "Return near the previewed area.";
+                if(!Loaded.at(l, target.at())||p.distanceToSqr(Vec3.atCenterOf(target.at()))>128*128)return "Return near the previewed area.";
                 return GenesisBrush.start(p,target.at(),GenesisBrush.Brush.valueOf(a.name().substring(4)),radius,magnitude);
             case GEN_PAUSE,GEN_RESUME,GEN_CANCEL,GEN_UNDO,GEN_DISCARD:
                 return GenesisBrush.control(p,a);
@@ -155,7 +155,7 @@ public final class NatureControl {
                 return Volcanoes.wake(l,old!=null?peak:peak.below(),Math.max(3,magnitude),20,true)!=null?"Volcano waking.":"Volcano could not be woken.";
             case TORNADO,DUST:
                 Vec3 ahead=p.position().add(p.getLookAngle().multiply(1,0,1).normalize().scale(12));BlockPos q=BlockPos.containing(ahead);
-                if(!l.isLoaded(q))return "The target column is not loaded.";
+                if(!Loaded.at(l, q))return "The target column is not loaded.";
                 q=l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,q);
                 Twister.start(p,Vec3.atBottomCenterOf(q),a==Action.DUST);return "Whirlwind requested ahead of you.";
             case SUNPETAL,FROSTBELL,RAINREED,EMBERBLOOM,MOONWORT,SILVERFERN:
@@ -167,7 +167,7 @@ public final class NatureControl {
             case GROW:
                 int tested=0;
                 for(int dx=-8;dx<=8&&tested<32;dx++)for(int dz=-8;dz<=8&&tested<32;dz++){
-                    var col=at.offset(dx,0,dz);if(!l.isLoaded(col))continue;
+                    var col=at.offset(dx,0,dz);if(!Loaded.at(l, col))continue;
                     var top=l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,col);
                     var plant=l.getBlockState(top);
                     if(plant.getBlock() instanceof Flora.WildPlant wild){

@@ -120,7 +120,7 @@ public final class Cataclysm {
     public static int grow(ServerPlayer p, int radius, int most) {
         ServerLevel l = p.level(); var found = new ArrayList<BlockPos>();
         for (BlockPos q : BlockPos.betweenClosed(p.blockPosition().offset(-radius, -3, -radius), p.blockPosition().offset(radius, 3, radius)))
-            if (l.isLoaded(q) && plant(l, q) && l.mayInteract(p, q)) found.add(q.immutable());
+            if (Loaded.at(l, q) && plant(l, q) && l.mayInteract(p, q)) found.add(q.immutable());
         java.util.Collections.shuffle(found, Seasons.RNG);
         List<BlockPos> some = found.subList(0, Math.min(most, found.size()));
         for (BlockPos q : some) {
@@ -140,7 +140,7 @@ public final class Cataclysm {
         double picks = 11 * 11 * 3 * 3 / 4096.0 * 20 * more;
         for (int i = (int) picks + (r.nextDouble() < picks % 1 ? 1 : 0); i > 0; i--) {
             BlockPos q = p.blockPosition().offset(r.nextInt(11) - 5, r.nextInt(3) - 1, r.nextInt(11) - 5);
-            if (l.isLoaded(q) && plant(l, q)) l.getBlockState(q).randomTick(l, q, r);
+            if (Loaded.at(l, q) && plant(l, q)) l.getBlockState(q).randomTick(l, q, r);
         }
     }
     /** One ripe wild plant of a random kind that finds a place here. */

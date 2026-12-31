@@ -85,7 +85,7 @@ final class Garden {
         /** A Fusion Reactor within 3 blocks that burns by itself. */
         static BlockPos star(ServerLevel l, BlockPos at, Atom a) {
             for (var q : BlockPos.betweenClosed(at.offset(-REACH, -REACH, -REACH), at.offset(REACH, REACH, REACH)))
-                if (l.isLoaded(q) && l.getBlockState(q).is(Science.FUSION.get()) && a.core(q).temp >= Ring.Fusion.LIT) return q.immutable();
+                if (eternia.world.Loaded.at(l, q) && l.getBlockState(q).is(Science.FUSION.get()) && a.core(q).temp >= Ring.Fusion.LIT) return q.immutable();
             return null;
         }
         private static boolean stock(Container in) { return in.countItem(Forging.HIIHIIROKANE.get()) > 0 && in.countItem(Forging.ORICHALCUM.get()) >= STAR; }

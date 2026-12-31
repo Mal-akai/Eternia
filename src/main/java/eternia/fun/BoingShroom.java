@@ -29,7 +29,7 @@ final class BoingShroom extends Block {
 
     BoingShroom(Properties p) { super(p); }
 
-    static boolean under(Entity e, double reach) { return e.level().getBlockState(BlockPos.containing(e.getX(), e.getY() - reach, e.getZ())).getBlock() instanceof BoingShroom; }
+    static boolean under(Entity e, double reach) { return eternia.world.Loaded.column(e.level(), e.blockPosition()) && e.level().getBlockState(BlockPos.containing(e.getX(), e.getY() - reach, e.getZ())).getBlock() instanceof BoingShroom; }
 
     @Override public void fallOn(Level level, BlockState state, BlockPos pos, Entity e, double distance) {
         if (!(level instanceof ServerLevel l) || !(e instanceof LivingEntity)) return;

@@ -150,11 +150,17 @@ public final class GuardTest {
             ready(Items.IRON_SWORD); b.setHealth(30);
             Duel.begin(a, b);
             check("no blows during the count", blow() == 0, b.getHealth());
+            check("two in a duel help each other", Duel.rivals(a, b) && Duel.rivals(b, a), Duel.FIGHTS);
             var fight = Duel.FIGHTS.get(a.getUUID()); fight.age = Duel.COUNT;
             check("blows count after it", blow() > 0, b.getHealth());
             b.damageCooldownTime = 0; b.hurtServer(l, b.damageSources().playerAttack(a), 5000);
             check("nobody dies in a duel", b.isAlive() && b.getHealth() == 30 && !Duel.fighting(a) && !Duel.fighting(b), b.getHealth());
             check("the winner's next swing hurts", blow() == 0, b.getHealth()); Duel.TRUCES.clear(); check("the truce never ends", blow() > 0, b.getHealth());
+            // One stray blast between friends is no fight; wounds both ways are.
+            Duel.WOUNDS.clear(); boolean before = Duel.rivals(a, b); float struck = blow(); boolean one = Duel.rivals(a, b);
+            a.damageCooldownTime = 0; a.hurtServer(l, a.damageSources().playerAttack(b), 4);
+            check("who counts as a rival", struck > 0 && !before && !one && Duel.rivals(a, b), before + " " + one + " " + Duel.WOUNDS);
+            Duel.WOUNDS.clear();
             check("the win is kept", a.getPersistentData().getCompoundOrEmpty("PlayerPersisted").getIntOr("eternia_duel_wins", 0) == 1, a.getPersistentData());
         } catch (Exception x) { bad.add(x.toString()); eternia.dev.Smoke.LOG.error("guards and duels", x); }
         Mock.leave(a); Mock.leave(b);

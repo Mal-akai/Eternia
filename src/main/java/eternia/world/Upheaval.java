@@ -430,7 +430,7 @@ final class Upheaval {
         // Water and lava standing beside the hole start to pour in.
         for (Direction s : Direction.Plane.HORIZONTAL) for (int y = floor + 1; y <= g + Math.min(water, 4); y++) {
             BlockPos n = new BlockPos(x + s.getStepX(), y, z + s.getStepZ());
-            if (!j.level.isLoaded(n)) break;
+            if (!Loaded.at(j.level, n)) break;
             var fluid = j.level.getFluidState(n);
             if (!fluid.isEmpty() && fill == AIR) j.level.scheduleTick(n, fluid.getType(), fluid.getType().getTickDelay(j.level));
         }
@@ -454,7 +454,7 @@ final class Upheaval {
         if (++j.ticks < 80) return false;
         for (int i = 0; i < 1500 && !j.leaves.isEmpty(); i++) {
             BlockPos p = BlockPos.of(j.leaves.removeLong(j.leaves.size() - 1));
-            if (!j.level.isLoaded(p)) continue;
+            if (!Loaded.at(j.level, p)) continue;
             BlockState s = j.level.getBlockState(p);
             if (s.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock && s.getValue(net.minecraft.world.level.block.LeavesBlock.DISTANCE) == 7 && !s.getValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT)) j.level.setBlock(p, AIR, FLAGS);
         }

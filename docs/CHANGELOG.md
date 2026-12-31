@@ -1,11 +1,3 @@
-# Plain words for thirty top abilities — 31 Dec 2026
-
-Author: Claude. Requested by GOD/Noxys (important info in bold, easy to skim).
-
-- **Thirty Mythic and Transcendent abilities say what they do in plain words**, the important part in bold, the numbers taken from the code. Before: "Duration: 10s before power scaling".
-- When somebody opens one of these rings, everyone in it now reads **the rule they are standing in**, not only its name.
-- Only texts changed: ids, numbers and rules are the same.
-
 # Pictures for 619 more skills — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
@@ -13,6 +5,23 @@ Author: Claude. Requested by GOD/Noxys.
 - **619 skills have their own picture** instead of a star or a letter: the skills of 70 Words, the evolved forms, the element powers, the wishes, the named legends and the last spells. No two look alike.
 - Words that had no icon show the picture of their first skill.
 - They are shaded sculptures: `tools/skill_icons/icons.txt` says what each one is made of, `python3 tools/generate_skill_icons.py` draws them. Only Mythic and Transcendent abilities that are still remixes have no art yet.
+
+# Goldie's Den, the Gamble page of the shop — 31 Dec 2026
+
+Author: Claude. GOD/Noxys planned gambling when asking for the shop: "players love gambling and gachas".
+
+- **Three games in `/glory shop` > Gamble** (or `/glory gamble`): Critter Derby, Dragon Heist and Lucky Reels, for God Coins or ordinary coins earned in the game. Real creatures act in them.
+- **Every chance is shown and is the one that is rolled.** 95 of every 100 coins come back in the long run, never more than 100.
+- Admins set each game, the largest bets, or close the Den: `/glory gamble`. See `docs/GLORY_SHOP.md`.
+- New test: `gambleTest`, part of `check`.
+
+# Plain words for thirty top abilities — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys (important info in bold, easy to skim).
+
+- **Thirty Mythic and Transcendent abilities say what they do in plain words**, the important part in bold, the numbers taken from the code. Before: "Duration: 10s before power scaling".
+- When somebody opens one of these rings, everyone in it now reads **the rule they are standing in**, not only its name.
+- Only texts changed: ids, numbers and rules are the same.
 
 # Five sovereign city lore bibles — 31 Dec 2026
 
@@ -39,6 +48,18 @@ Author: Claude. Requested by GOD/Noxys.
 - Twelve Mythic and Transcendent abilities that were mixes of older skills have five skills of their own, with 72 icons: Fun Size, Event Horizon, Rise and Shine, Supernova, Rust in Peace, Sea of Acid, Fault Line, Tag You're It, Inevitable Hunt, Meteor Step, Unstoppable Force and Living Forge. 24 mixes are left.
 - They reach into other systems: gear repair and gear souls, smelting, mining, monster parts, spawning, the sun. Table: docs/LAST_LAWS.md.
 - Whoever had one of them keeps the ability, gets the new skills on their keys and is told once. Numbers provisional; not hand-played.
+# New land no longer freezes the server, and fixes from two players — 31 Dec 2026
+
+Author: Claude. GOD left the choices to Claude.
+
+- **Travelling into new land no longer freezes everybody.** Seasons, weather and presents looked at land that was not made yet, and the server stood still until it was, for several seconds after a long teleport (8 in the worst case, on a busy test machine). They now skip it (`eternia.world.Loaded`).
+- **Several players can talk to the same citizen.** Each has a page and a friendship of their own. A shop serves **one customer at a time**; the next one is asked to wait.
+- **Healing and shields "for everyone near" leave out the player you are fighting:** your opponent in a duel, or someone you wounded who wounded you, both within 10 seconds.
+- **The forged warhammer has its look back.** It was a purple block. It also fits the hand and the slot now.
+- **Rune puzzle in dungeons:** only stepping onto a rune counts, so a friend who waits on one no longer resets the order.
+- A demon can't wear a citizen of Veyr. The talk page shows a seated king whole and without the tool someone holds in front of their face.
+- Tried with two real players: joining a Great House at the same moment, worlds from six older versions, rebuilding an old city, 46 Mythic and Transcendent abilities, a jackal pack, 65 creatures and forged armour. The full city takes about 20 of the 50 ms a tick may take.
+
 # Moltilda, the lava salamander — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).

@@ -12,6 +12,10 @@ final class ShopClient {
         else if (o.open()) mc.gui.setScreen(new ShopScreen(o));
     }
 
+    static void play(ShopPlay p) {
+        if (Minecraft.getInstance().gui.screen() instanceof ShopScreen shop) shop.den.play(p);
+    }
+
     static void spin(ShopSpin s) {
         if (Minecraft.getInstance().gui.screen() instanceof ShopScreen shop) shop.wheel.spin(s);
     }
