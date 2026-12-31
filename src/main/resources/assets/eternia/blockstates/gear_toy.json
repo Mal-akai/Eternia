@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/gear_toy"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/gear_toy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/gear_toy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/gear_toy",
+      "y": 270
+    }
+  }
+}

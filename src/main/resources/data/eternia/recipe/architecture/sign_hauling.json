@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:stick",
+    "minecraft:charcoal"
+  ],
+  "result": {
+    "id": "eternia:sign_hauling",
+    "count": 2
+  }
+}

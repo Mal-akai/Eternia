@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:copper_ingot",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "eternia:miners_lamp",
+    "count": 1
+  }
+}

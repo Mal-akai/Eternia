@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:clay_tiles",
+    "eternia:clay_tiles",
+    "eternia:clay_tiles"
+  ],
+  "result": {
+    "id": "eternia:clay_tile_slope",
+    "count": 4
+  }
+}

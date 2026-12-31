@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:charcoal"
+  ],
+  "result": {
+    "id": "eternia:smoked_planks",
+    "count": 2
+  }
+}

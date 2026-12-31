@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_trapdoor",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "eternia:oxide_shutters",
+    "count": 2
+  }
+}

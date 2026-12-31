@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:raw_copper"
+  ],
+  "result": {
+    "id": "eternia:copper_ore_bin",
+    "count": 2
+  }
+}

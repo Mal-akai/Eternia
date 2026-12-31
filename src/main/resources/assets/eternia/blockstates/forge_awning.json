@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/forge_awning"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/forge_awning",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/forge_awning",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/forge_awning",
+      "y": 270
+    }
+  }
+}

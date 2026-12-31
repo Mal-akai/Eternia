@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/quench_trough"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/quench_trough",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/quench_trough",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/quench_trough",
+      "y": 270
+    }
+  }
+}

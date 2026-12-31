@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cobbled_deepslate",
+    "minecraft:clay_ball",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "eternia:shale_wall",
+    "count": 2
+  }
+}
