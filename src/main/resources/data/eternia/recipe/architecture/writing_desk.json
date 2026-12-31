@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:paper",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "eternia:writing_desk",
+    "count": 1
+  }
+}

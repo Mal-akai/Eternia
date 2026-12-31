@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:light_blue_dye",
+    "minecraft:gold_nugget",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "eternia:house_bastion_crest",
+    "count": 2
+  }
+}

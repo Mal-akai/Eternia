@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/cartographers_table"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/cartographers_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/cartographers_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/cartographers_table",
+      "y": 270
+    }
+  }
+}

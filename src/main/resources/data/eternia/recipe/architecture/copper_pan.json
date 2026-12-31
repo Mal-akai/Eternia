@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:copper_ingot",
+    "minecraft:copper_ingot",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:copper_pan",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/wicker_basket"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/wicker_basket",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/wicker_basket",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/wicker_basket",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:copper_ingot",
+    "minecraft:spruce_slab"
+  ],
+  "result": {
+    "id": "eternia:cedar_drawer_cabinet",
+    "count": 1
+  }
+}

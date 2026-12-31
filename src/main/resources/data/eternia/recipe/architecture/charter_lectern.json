@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:paper",
+    "minecraft:book"
+  ],
+  "result": {
+    "id": "eternia:charter_lectern",
+    "count": 1
+  }
+}

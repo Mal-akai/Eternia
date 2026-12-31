@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:paper",
+    "minecraft:blue_dye",
+    "minecraft:calcite"
+  ],
+  "result": {
+    "id": "eternia:architects_drafting_table",
+    "count": 1
+  }
+}

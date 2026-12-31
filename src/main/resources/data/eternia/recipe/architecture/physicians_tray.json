@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:white_wool",
+    "minecraft:iron_nugget",
+    "minecraft:spruce_slab"
+  ],
+  "result": {
+    "id": "eternia:physicians_tray",
+    "count": 1
+  }
+}
