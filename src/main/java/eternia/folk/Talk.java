@@ -90,10 +90,11 @@ final class Talk {
                 case "courtmage" -> out.add(o("lesson", "Teach me magic", Bonds.done(p, "courtmage", "lesson") ? "tomorrow again" : "free, once a day"));
                 case "storyteller" -> out.add(o("story", "Tell me a story", ""));
                 case "banker" -> out.add(o("bank", "Open my account", ""));
-                case "guard", "captain" -> out.add(o("ways", "Which way is...?", "lights the path"));
+                case "guard", "captain" -> { if (!who.city().equals("settle")) out.add(o("ways", "Which way is...?", "lights the path")); }
                 case "seneschal" -> out.add(o("audience", "I ask for an audience", "Guild rank " + Bounties.rankName(AUDIENCE) + " and up"));
                 default -> { }
             }
+            for (var a : Citizen.town.asks(p, c)) out.add(o("town:" + a[0], a[1], a[2]));
             CivicTalk.menu(p, who, out);
             if (who.story() != null && !who.story().ask().isEmpty()) out.add(o("ask", "May I ask you something?", ""));
         }
@@ -129,6 +130,7 @@ final class Talk {
         var r = p.getRandom();
         if (id.startsWith("way:")) { way(p, v, id.substring(4)); return; }
         if (id.startsWith("ride:")) { ride(p, v, who, id.substring(5)); return; }
+        if (id.startsWith("town:")) { String said = Citizen.town.answer(p, (Citizen) v, id.substring(5)); if (said != null) show(p, v, said); else { shut(p, v); ((Citizen) v).goodbye(p); } return; }
         if (id.startsWith("civic:")) { CivicTalk.pick(p, v, who, id); return; }
         if (id.startsWith("ask")) { ask(p, v, who, id); return; }
         switch (id) {
@@ -140,7 +142,7 @@ final class Talk {
                 show(p, v, line);
             }
             case "work" -> show(p, v, r.nextInt(2) == 0 || who.village() && r.nextBoolean() ? Lines.pick(about(who, "about"), r) : Lines.pick(about(who, "tip").isEmpty() ? about(who, "about") : about(who, "tip"), r));
-            case "news" -> show(p, v, news(p, who, r));
+            case "news" -> { String here = v instanceof Citizen c && r.nextInt(3) > 0 ? Citizen.town.news(p, c) : null; show(p, v, here != null ? here : news(p, who, r)); }
             case "gift" -> gift(p, v, who);
             case "favour" -> favour(p, v, who);
             case "favour_yes" -> accept(p, v, who, false);
@@ -468,6 +470,7 @@ final class Talk {
         int kind = r.nextInt(3);
         if (kind == 1 && there != null) return Lines.pick(Lines.strings(here, who.city()), r);
         if (kind == 1 && !who.village() && r.nextInt(5) == 0) { var known = Town.ALL.stream().filter(t -> t.ready(l)).toList(); if (!known.isEmpty()) return Lines.pick(Lines.strings(Lines.CITIES.get(known.get(r.nextInt(known.size())).id).getAsJsonObject("news"), "veyr"), r); }
+        if (r.nextInt(6) == 0 && eternia.settle.Settle.gossip(l, r) instanceof String told) return told;
         if (kind == 1 && !who.village()) return Lines.pick(Lines.strings(from, "veyr"), r);
         return kind == 0 ? Lines.pick(all, r) : Lines.pick(Lines.strings(here, "always"), r);
     }
@@ -491,7 +494,7 @@ final class Talk {
             if (p.getMainHandItem().is(net.minecraft.tags.ItemTags.SWORDS) || p.getMainHandItem().is(net.minecraft.tags.ItemTags.AXES)) can.add("weapon");
         }
         String key = can.isEmpty() ? "" : can.get(r.nextInt(can.size()));
-        if (key.isEmpty() || !key.equals("hurt") && r.nextInt(3) == 0) return who.say(Lines.CITIES.containsKey(who.city()) && r.nextInt(4) == 0 ? Lines.pick(Lines.strings(Lines.CITIES.get(who.city()), "bubbles"), r) : Lines.pick(Lines.strings(Lines.temper(who.temper()), "bubble").stream().filter(s -> !s.contains("{you}") || level > 0).toList(), r), you(p));
+        if (key.isEmpty() || !key.equals("hurt") && r.nextInt(3) == 0) return who.say(Lines.CITIES.containsKey(who.city()) && r.nextInt(4) == 0 ? Lines.pick(Lines.strings(Lines.CITIES.get(who.city()), "bubbles"), r) : Lines.pick(Lines.strings(Lines.temper(who.temper()), "bubble").stream().filter(s -> (!s.contains("{you}") || level > 0) && (!s.contains("Veyr") || who.city().equals("veyr"))).toList(), r), you(p));
         return Lines.pick(Lines.strings(see, key), r).replace("{you}", you(p)).replace("{rank}", Bounties.rankName(rank)).replace("{house}", Civic.house(p) == null ? "" : Civic.house(p).name());
     }
     static void forget(ServerPlayer p) { close(p); TRAILS.remove(p.getUUID()); Citizen.forget(p.getUUID()); }

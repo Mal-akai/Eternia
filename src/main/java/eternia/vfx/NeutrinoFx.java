@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import java.util.Random;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -68,7 +67,7 @@ final class NeutrinoFx {
 
     /** Before it goes off: streaks and rings of light fall into a point that swells, and at the last moment shrinks to nothing. */
     private static void gather(SubmitNodeCollector out, PoseStack pose, SpellFxRenderer.State s, int rgb, float k) {
-        out.submitCustomGeometry(pose, RenderTypes.eyes(BEAM), (p, b) -> {
+        out.submitCustomGeometry(pose, Glow.type(BEAM), (p, b) -> {
             var dice = new Random(s.life);
             for (int i = 0; i < 70; i++) {
                 double turn = dice.nextDouble() * Math.PI * 2, up = dice.nextDouble() * 1.3;
@@ -93,7 +92,7 @@ final class NeutrinoFx {
         for (int sheet = 0; sheet < 3; sheet++) {
             final float in = Math.max(.5f, r - sheet * 4), strong = a * (1 - sheet * .25f), drift = t * (.02f + sheet * .013f) + sheet * .37f;
             final int color = sheet == 1 ? 0xffffff : rgb;
-            out.submitCustomGeometry(pose, RenderTypes.eyes(BEAM), (p, b) -> {
+            out.submitCustomGeometry(pose, Glow.type(BEAM), (p, b) -> {
                 for (int i = 0; i < SIDES; i++) for (int k = 0; k < 3; k++) {
                     double a0 = Math.PI * 2 * i / SIDES, a1 = Math.PI * 2 * (i + 1) / SIDES;
                     float x0 = in * (float) Math.cos(a0), z0 = in * (float) Math.sin(a0), x1 = in * (float) Math.cos(a1), z1 = in * (float) Math.sin(a1), u0 = i * .5f + drift, u1 = u0 + .5f, v0 = at[k] / 40, v1 = at[k + 1] / 40;
@@ -106,7 +105,7 @@ final class NeutrinoFx {
 
     private static void ribbon(SubmitNodeCollector out, PoseStack pose, float r, double turn, float high, int rgb, float a) {
         final int STEPS = 60;
-        out.submitCustomGeometry(pose, RenderTypes.eyes(BEAM), (p, b) -> {
+        out.submitCustomGeometry(pose, Glow.type(BEAM), (p, b) -> {
             for (int i = 0; i < STEPS; i++) {
                 float k0 = (float) i / STEPS, k1 = (float) (i + 1) / STEPS;
                 double a0 = turn + k0 * 14, a1 = turn + k1 * 14;
@@ -128,7 +127,7 @@ final class NeutrinoFx {
             float k = (float) i / PARTS, off = i == 0 || i == PARTS ? 0 : 7;
             at[i] = new float[]{x + (tx - x) * k + (dice.nextFloat() - .5f) * 2 * off, y + (-6 - y) * k + (float) Math.sin(k * Math.PI) * 14 + (dice.nextFloat() - .5f) * off, z + (tz - z) * k + (dice.nextFloat() - .5f) * 2 * off};
         }
-        out.submitCustomGeometry(pose, RenderTypes.eyes(GLOW), (p, b) -> {
+        out.submitCustomGeometry(pose, Glow.type(GLOW), (p, b) -> {
             for (int i = 0; i < PARTS; i++) {
                 strip(b, p, at[i][0], at[i][1], at[i][2], at[i + 1][0], at[i + 1][1], at[i + 1][2], 2.2f, 2.2f, SpellFxRenderer.argb(0xb58cff, .85f * a));
                 strip(b, p, at[i][0], at[i][1], at[i][2], at[i + 1][0], at[i + 1][1], at[i + 1][2], .7f, .7f, SpellFxRenderer.argb(0xffffff, a));

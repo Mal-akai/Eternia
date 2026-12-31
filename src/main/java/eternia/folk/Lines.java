@@ -23,7 +23,7 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 
-/** Everything people say, sell and ask for: eternia/registry/folk.json, and what is different in another city: folk_ordel.json and its like. */
+/** Everything people say, sell and ask for: eternia/registry/folk.json, and what is different in another city: folk_ordel.json and its like. The settlements of players are the city "settle". */
 final class Lines {
     private Lines() {}
     static final JsonObject ALL = read("folk.json");
@@ -32,7 +32,7 @@ final class Lines {
     /** Their trades, as "ordel smith": what folk.json says, with the parts that the city tells differently on top. */
     private static final Map<String, JsonObject> THERE = new HashMap<>();
     static {
-        for (String city : new String[] {"ordel", "thessa", "keldran", "harth"}) CITIES.put(city, read("folk_" + city + ".json"));
+        for (String city : new String[] {"ordel", "thessa", "keldran", "harth", "settle"}) CITIES.put(city, read("folk_" + city + ".json"));
         for (var c : CITIES.values()) for (var e : c.getAsJsonObject("new_roles").entrySet()) ALL.getAsJsonObject("roles").add(e.getKey(), e.getValue());   // trades that began there, known everywhere
         CITIES.forEach((city, c) -> { for (var e : c.getAsJsonObject("roles").entrySet()) { var o = at("roles", e.getKey()).deepCopy(); for (var part : e.getValue().getAsJsonObject().entrySet()) o.add(part.getKey(), part.getValue()); THERE.put(city + " " + e.getKey(), o); } });
     }

@@ -192,6 +192,18 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "Press **%key.sneak%** when the lights **touch**. Do it **5 times**.")
             .grid("- stick - stick soul_sand stick oak_log oak_log oak_log", "soul_campfire"),
 
+        q(HERO, "camp", "eternia:city_banner", "Start your own town", "{+They gather wood, stone and food by themselves.} You only pick **what** and **where**.",
+            "Make a **City Banner**. Any colour of wool works.",
+            "Find a big, **flat, open** place **far from the cities**. Put the banner down.",
+            "**4 settlers** walk in and build a camp. **Right-click the banner** to see your page.",
+            "**Right-click** your **Builder's Wand**, pick a building and **place** it. {+They build it for you!}")
+            .grid("gold_ingot white_wool gold_ingot white_wool book white_wool - oak_log -", "eternia:city_banner"),
+        q(HERO, "village", "red_bed", "Grow your camp into a village", "Not enough wood? Build a **Trade Post** and **order it from Veyr** for coins.",
+            "**Beds bring people.** Build a **Cottage**.",
+            "Build a **Woodcutters' Lodge**, a **Quarry** and a **Farm**.",
+            "Click the banner, then **Become a Village**. {+New buildings unlock!}",
+            "{-No food, or broken houses nobody mends? People leave.} Keep the **City Store** filled."),
+
         q(LEGEND, "evolve", "dragon_egg", "Evolve your power", "Your level starts again at **1**, but you **keep all your skills**.",
             "Get your power to **level 100**.",
             "Press **%key.eternia.character%**, click **Skills**, click **Evolve now**, then click **Evolve**."),

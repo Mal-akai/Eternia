@@ -121,15 +121,15 @@
    "tip": ["I sell **basalt, shale and clay tiles**, the same this city is built of."],
    "work": ["Level. LEVEL.", "That'll see us both out."],
    "trades": ["1 silver > 16 eternia:basalt_ashlar x12", "1 silver > 16 eternia:shale_wall x12", "1 silver > 16 eternia:fieldstone x12", "1 silver > 12 eternia:basalt_steps x8", "1 silver > 8 eternia:basalt_parapet x8", "1 silver > 16 eternia:clay_tiles x12", "1 silver > 12 eternia:clay_tile_slope x12", "1 silver > 8 eternia:clay_tile_ridge x6", "1 silver > 8 eternia:copper_gutter x6", "1 silver > 16 eternia:kiln_brick x8"]
-  }
- },
- "new_roles": {
+  },
   "miner": {
    "title": "Miner",
    "about": ["Eight hours down, one hour washing. The hour's the best bit.", "It's quiet down there. Then it isn't. Then it's quiet again."],
    "tip": ["The way in is behind **the bars**. {-Visitors stay outside.} Good. One less to count."],
    "work": ["Lamp on, hat on.", "Cart coming!", "Lovely bit of rock, that."]
-  },
+  }
+ },
+ "new_roles": {
   "apprentice": {
    "title": "Apprentice",
    "about": ["Year two. I'm allowed to hold the tongs now."],
