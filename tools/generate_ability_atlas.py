@@ -298,7 +298,7 @@ for i,(key,shape,pal) in enumerate(entries):
    badge.line((1+n*3,13,1+n*3,14),fill="#eac27c")
  if key in new_badges: overlay_badge(sprite,*new_badges[key])
  atlas.alpha_composite(sprite,(i%cols*16,i//cols*16))
-atlas.save(root/"ability_atlas.png",optimize=True)
+atlas.save(Path("tools/icon_glyphs/ability_atlas.png"),optimize=True)
 # Rebuild only the generated portion; preserve every legacy ID and its old index.
 stem=re.sub(r"(WIDTH = )\d+(, HEIGHT = )\d+",rf"\g<1>{atlas.width}\g<2>{atlas.height}",stem,count=1)
 if generated:

@@ -30,26 +30,27 @@ final class Neutrino {
 
     static final class Bomb extends Atom.Bomb {
         Bomb(Properties p) { super(p); }
-        @Override String warning() { return "**Neutrino Bomb.** {-Everything within 5,000 blocks.} No wall helps. **Only land drained of Mana is safe.**"; }
-        @Override double hears() { return Voids.RANGE; }
+        @Override String warning() { return "**Neutrino Bomb.** {-Everything alive within 128 blocks.} No wall helps. **Only land drained of Mana is safe.**"; }
+        @Override double hears() { return Voids.SEEN; }
         @Override String advice(ServerPlayer p, BlockPos at) {
             double d = Math.hypot(p.getX() - at.getX(), p.getZ() - at.getZ());
-            return "You are **" + Math.round(d) + " blocks** away: the wave reaches you **" + Math.round(d / Voids.SPEED / 20) + " seconds** after it goes off. {+Stop it, leave this world, or stand on land drained of Mana.}";
+            return d < Voids.RANGE ? "{-You are inside the circle!} **Run " + Math.max(1, Math.round(Voids.RANGE - d) + 4) + " more blocks**, or stop it by hand." : "{+You are outside the circle.} Stay **" + (int) Voids.RANGE + " blocks** away and enjoy the view.";
         }
-        @Override void go(ServerLevel l, BlockPos at) { Research.nearby(l, at, "w7", 512); blow(l, at); }
+        @Override void go(ServerLevel l, BlockPos at) { Research.nearby(l, at, "w7", 512); blow(l, at, GATHERS); }
     }
 
     /** How full of Mana the land is here, from 0 to 1. It is what neutrinos hit. */
     static double share(ServerLevel l, BlockPos at) { return Math.clamp(Ambient.land(l, at) / (double) Ambient.landCap(), 0, 1); }
 
-    static Voids.Hole blow(ServerLevel l, BlockPos at) {
+    /** Ticks it draws light in before it goes off, and how long the whole show lasts: until the middle has come apart. */
+    static final int GATHERS = 30, SHOW = 430;
+    static Voids.Hole blow(ServerLevel l, BlockPos at, int wait) {
         var c = Vec3.atCenterOf(at);
-        l.playSound(null, at, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.BLOCKS, 16, .5f);
-        SpellFx.spawn(l, c, SpellFx.SPHERE, 0xbfe9ff, (float) SPHERE, 60, null, 0);
-        SpellFx.spawn(l, c, SpellFx.PILLAR, 0xdff4ff, 14, 160, new Vec3(0, 1, 0), 256);
-        SpellFx.spawn(l, c, SpellFx.RING, 0xdff4ff, 120, 40, new Vec3(0, 1, 0), 0);
+        l.playSound(null, at, SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.BLOCKS, 16, .5f);
+        l.playSound(null, at, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 16, .5f);
+        SpellFx.spawn(l, c, SpellFx.FRONT, 0x8fd0ff, (float) Voids.RANGE, wait + SHOW, null, (float) Voids.SPEED, wait);
         ManaField.of(l).scorch(l, at, SPHERE);
-        var h = Voids.open(l, at);
+        var h = Voids.open(l, at, wait);
         FADING.computeIfAbsent(l, k -> new ArrayList<>()).add(new Fade(at.immutable(), l.getRandom().nextLong(), h));
         return h;
     }
@@ -86,6 +87,7 @@ final class Neutrino {
         // The middle stays loaded until it is done, also when everybody has run.
         eternia.world.Disasters.hold(l, f.at, (int) Math.ceil(f.size / 16) + 1);
         if (!l.isLoaded(f.at)) return true;
+        if (f.hole != null && l.getServer().overworld().getGameTime() < f.hole.born) return true;
         double from = f.r, to = f.r += Math.min(.5, EACH / (4 * Math.PI * Math.max(1, f.r * f.r)));
         boolean edge = to >= f.size;
         double out = edge ? to + 1 : to;

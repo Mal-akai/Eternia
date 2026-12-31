@@ -18,6 +18,7 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -30,7 +31,7 @@ import net.minecraft.world.phys.Vec3;
 public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, GeoRenderer.State> {
 
     public static class State extends LivingEntityRenderState {
-        Mesh mesh;
+        Mesh mesh, shine;       // the whole model, and the quads that glow
         float[] bones;          // 12 floats per bone, copied this frame (rendering may run later)
         Identifier texture;
         Identifier glow;        // null unless the entity has a glow texture
@@ -53,8 +54,10 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
     }
 
     private static final class Instance {
+        final GeoModel model;
         final Animator animator; final Animator.Layer body, head; final Pose pose; final Rig rig;
         Instance(GeoModel model, Map<String, GeoAnimation> anims) {
+            this.model = model;
             animator = new Animator(model, anims); body = animator.layer("body", 5); head = animator.layer("head", 5); pose = new Pose(model); rig = new Rig(model);
         }
     }
@@ -79,16 +82,20 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
         super.extractRenderState(entity, state, partialTicks);
         String ns = entity.modelNamespace(), name = entity.modelName();
         GeoModel model = Assets.model(ns, name);
-        Instance in = instances.computeIfAbsent(entity, e -> new Instance(model, Assets.animations(ns, entity.animationName())));
+        Instance in = instances.get(entity);
+        // A creature can change its model while you watch, and bones of the old one would pull the new one out of shape.
+        if (in == null || in.model != model) instances.put(entity, in = new Instance(model, Assets.animations(ns, entity.animationName())));
         float ticks = entity.tickCount + partialTicks;
         entity.animate(in.body, ticks);
         entity.animateHead(in.head, ticks);
         in.animator.pose(in.pose, ticks);
+        entity.bend(in.pose, partialTicks);
         in.rig.solve(in.pose);
         entity.posed(model, in.rig, partialTicks);
         state.pose(ns, name, model, in.rig);
         state.texture = Identifier.fromNamespaceAndPath(ns, entity.texturePath());
         state.glow = entity.glowPath() == null ? null : Identifier.fromNamespaceAndPath(ns, entity.glowPath());
+        state.shine = state.glow == null ? null : shine(ns + ":" + name, state.mesh, state.glow);
         var skin = skins.computeIfAbsent(name, k -> skins(entity, model));
         state.own = skin.isEmpty() ? null : skin.get(null);
         state.borrowed = skin;
@@ -106,7 +113,35 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
             state.deathTime = l.deathTime > 0 && !entity.ownDeath() ? l.deathTime + partialTicks : 0;
             state.hasRedOverlay = l.hurtTime > 0 || l.deathTime > 0 && !entity.ownDeath();
         } else state.bodyRot = Mth.rotLerp(partialTicks, entity.yRotO, entity.getYRot());
+        state.bodyRot = entity.facing(state.bodyRot, partialTicks);
     }
+
+    /** Wings, necks and tails reach far past the hit box, so a big creature must not vanish when only those are on screen. */
+    @Override
+    protected AABB getBoundingBoxForCulling(E entity, float partialTicks) {
+        float far = REACH.computeIfAbsent(entity.modelNamespace() + ":" + entity.modelName(), k -> Assets.mesh(entity.modelNamespace(), entity.modelName()).reach()) * entity.modelScale();
+        var box = super.getBoundingBoxForCulling(entity, partialTicks);
+        return box.minmax(AABB.ofSize(box.getBottomCenter(), far * 2, far * 2, far * 2));
+    }
+    private static final Map<String, Float> REACH = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** The few quads with shining pixels. The glow is drawn sorted by distance, which is slow for a whole dragon. */
+    static Mesh shine(String model, Mesh mesh, Identifier glow) {
+        return SHINE.computeIfAbsent(model + " " + glow, k -> {
+            try (var in = net.minecraft.client.Minecraft.getInstance().getResourceManager().open(glow); var art = com.mojang.blaze3d.platform.NativeImage.read(in)) {
+                int w = art.getWidth(), h = art.getHeight();
+                return mesh.only(uv -> {
+                    float u0 = Math.min(uv[0], uv[4]) * w, u1 = Math.max(uv[0], uv[4]) * w, v0 = Math.min(uv[1], uv[5]) * h, v1 = Math.max(uv[1], uv[5]) * h;
+                    for (int y = Math.max(0, (int) v0); y < Math.min(h, Math.ceil(v1)); y++) for (int x = Math.max(0, (int) u0); x < Math.min(w, Math.ceil(u1)); x++)
+                        if (art.getPixel(x, y) >>> 24 != 0) return true;
+                    return false;
+                });
+            } catch (java.io.IOException missing) { return mesh; }
+        });
+    }
+    private static final Map<String, Mesh> SHINE = new java.util.concurrent.ConcurrentHashMap<>();
+    /** A resource pack may light other pixels. */
+    public static void forget() { SHINE.clear(); }
 
     /** Empty when the whole model wears the entity's own texture, as nearly all do. */
     private static Map<Identifier, boolean[]> skins(Animated entity, GeoModel model) {
@@ -153,7 +188,7 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
             poseStack.rotate(Axis.ZP, (float) Math.toRadians(fall * 90f));
         }
         poseStack.scale(state.modelScale, state.modelScale, state.modelScale);
-        final Mesh mesh = state.mesh;
+        final Mesh mesh = state.mesh, shine = state.shine;
         final float[] m = state.bones;
         final boolean[] own = state.own;
         final int light = state.lightCoords;
@@ -171,7 +206,7 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
             poseStack.popPose();
         }
         if (state.glow != null && !hidden)
-            collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(state.glow), (pose, buffer) -> draw(mesh, m, own, pose, buffer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY));
+            collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(state.glow), (pose, buffer) -> draw(shine, m, own, pose, buffer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY));
         poseStack.popPose();
     }
 

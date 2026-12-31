@@ -66,11 +66,3 @@ for a,b,w,h,t in [(1,3,14,7,1),(2,4,12,7,0),(4,5,8,7,-1),(2,3,3,2,1),(8,5,3,2,0)
     strip(a,b,w,h,6+(a+b)*.2,t,'silver' if t>=0 else 'shine')
 save('models/item/star_ingot',{'textures':tex,'elements':elements,'display':{'gui':{'rotation':[20,28,0],'scale':[.86,.86,.86]}}})
 save('items/orichalcum_ingot',{'model':{'type':'minecraft:model','model':'eternia:item/star_ingot','tints':tints}})
-elements=[]
-box(0,0,0,16,16,16,-1,'rock')
-for i,(a,b,h) in enumerate([(3,3,6),(6,8,5),(9,6,4),(11,3,5),(2,10,4),(7,3,3)]):
-    t=['vein','pale','violet'][i%3]
-    box(a,b,-.05,2,h,16.1,-1,t)
-    box(-.05,b,a,16.1,h,2,-1,t)
-    box(a,-.05,b,2,16.1,h,-1,t)
-save('models/block/star_fragment',{'parent':'minecraft:block/block','textures':{'rock':'minecraft:block/obsidian','particle':'minecraft:block/obsidian','vein':'minecraft:block/diamond_block','pale':'minecraft:block/calcite','violet':'minecraft:block/amethyst_block'},'elements':elements})
