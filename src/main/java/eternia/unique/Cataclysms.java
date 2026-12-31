@@ -51,7 +51,7 @@ final class Cataclysms {
         put(out, STAR, Theme.LIGHT, Cataclysms::sword, Cataclysms::strikeHot, Cataclysms::swords, Cataclysms::jacket, Cataclysms::wish);
         put(out, SPRING, Theme.HEALING, Cataclysms::snack, Cataclysms::thumb, Cataclysms::springHere, Cataclysms::roots, Cataclysms::springBreak);
     }
-    private static void put(Map<String, Uniques.Skill> out, String id, Theme theme, Uniques.Effect... all) {
+    static void put(Map<String, Uniques.Skill> out, String id, Theme theme, Uniques.Effect... all) {
         for (int i = 0; i < all.length; i++) {
             var effect = all[i];
             out.put(id + "_" + (i + 1), new Uniques.Skill(theme, (p, power) -> quiet(p) ? Uniques.refuse(p, "This is a safe place") : effect.apply(p, power)));
@@ -62,45 +62,45 @@ final class Cataclysms {
     // ---- what they share ----
 
     /** Harm of an element to everyone hostile to p within r of a place. */
-    private static List<LivingEntity> burst(ServerPlayer p, Vec3 at, double r, double damage, Element el, Consumer<LivingEntity> also) {
+    static List<LivingEntity> burst(ServerPlayer p, Vec3 at, double r, double damage, Element el, Consumer<LivingEntity> also) {
         var hit = Laws.around(p.level(), at, r).stream().filter(e -> !Laws.friend(p, e)).toList();
         for (var e : hit) { blow(p, e, damage, el); if (e.isAlive()) also.accept(e); }
         return hit;
     }
-    private static void blow(ServerPlayer p, LivingEntity e, double damage, Element el) {
+    static void blow(ServerPlayer p, LivingEntity e, double damage, Element el) {
         var s = p.damageSources().indirectMagic(p, p);
         Hit.of(s).element(el);
         e.damageCooldownTime = 0;
         e.hurtServer(p.level(), s, eternia.progress.Might.later(p, e, (float) damage));
         Laws.angers(p, e);
     }
-    private static void toss(LivingEntity e, double x, double y, double z) {
+    static void toss(LivingEntity e, double x, double y, double z) {
         double hold = 1 - e.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
         e.setDeltaMovement(e.getDeltaMovement().add(x * hold, y * hold, z * hold)); Weight.moved(e);
     }
-    private static void away(LivingEntity e, Vec3 from, double out, double up) {
+    static void away(LivingEntity e, Vec3 from, double out, double up) {
         var d = e.position().subtract(from).multiply(1, 0, 1); d = d.lengthSqr() < .01 ? new Vec3(0, 0, 1) : d.normalize();
         toss(e, d.x * out, up, d.z * out);
     }
-    private static void slow(LivingEntity e, int ticks, int amp) { Uniques.effect(e, MobEffects.SLOWNESS, ticks, amp); }
-    private static void chill(LivingEntity e, int ticks) { e.setTicksFrozen(Math.min(300, e.getTicksFrozen() + ticks)); }
-    private static void fx(ServerPlayer p, Vec3 at, int kind, int rgb, double size, int life, double length) { SpellFx.spawn(p.level(), at, kind, rgb, (float) size, life, UP, (float) length); }
-    private static void sound(ServerPlayer p, Vec3 at, SoundEvent what, float loud, float pitch) { p.level().playSound(null, BlockPos.containing(at), what, SoundSource.PLAYERS, loud, pitch); }
+    static void slow(LivingEntity e, int ticks, int amp) { Uniques.effect(e, MobEffects.SLOWNESS, ticks, amp); }
+    static void chill(LivingEntity e, int ticks) { e.setTicksFrozen(Math.min(300, e.getTicksFrozen() + ticks)); }
+    static void fx(ServerPlayer p, Vec3 at, int kind, int rgb, double size, int life, double length) { SpellFx.spawn(p.level(), at, kind, rgb, (float) size, life, UP, (float) length); }
+    static void sound(ServerPlayer p, Vec3 at, SoundEvent what, float loud, float pitch) { p.level().playSound(null, BlockPos.containing(at), what, SoundSource.PLAYERS, loud, pitch); }
     /** The view of everyone near shakes, less with distance. */
-    private static void shake(ServerPlayer p, Vec3 at, double r, double strength, int ticks) {
+    static void shake(ServerPlayer p, Vec3 at, double r, double strength, int ticks) {
         for (var o : p.level().players()) { double d = o.position().distanceTo(at); if (d < r) Disasters.shake(o, (float) (strength * (1 - .7 * d / r)), ticks); }
     }
     /** What a player looks at: a foe, or the ground within range. */
-    private static Vec3 aim(ServerPlayer p, double range) {
+    static Vec3 aim(ServerPlayer p, double range) {
         var t = Laws.foe(p, range);
         if (t != null) return t.position();
         var eye = p.getEyePosition();
         var hit = p.level().clip(new net.minecraft.world.level.ClipContext(eye, eye.add(p.getLookAngle().scale(range)), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
         return hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK ? hit.getLocation() : null;
     }
-    private static Vec3 flat(ServerPlayer p) { return Vec3.directionFromRotation(0, p.getYRot()); }
+    static Vec3 flat(ServerPlayer p) { return Vec3.directionFromRotation(0, p.getYRot()); }
     /** Somewhere random within r, on foes first, so that a rain of anything is worth casting. */
-    private static Vec3 somewhere(ServerPlayer p, double r) {
+    static Vec3 somewhere(ServerPlayer p, double r) {
         var foes = Laws.foes(p, r); var rnd = p.getRandom();
         if (!foes.isEmpty() && rnd.nextInt(3) > 0) return foes.get(rnd.nextInt(foes.size())).position();
         double a = rnd.nextDouble() * Math.PI * 2, d = 3 + (r - 3) * Math.sqrt(rnd.nextDouble());
@@ -108,9 +108,9 @@ final class Cataclysms {
         int y = p.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, q.getX(), q.getZ());
         return new Vec3(q.getX() + .5, Math.abs(y - p.getY()) > 8 ? p.getY() : y, q.getZ() + .5);
     }
-    private static void repeat(ServerPlayer p, int first, int every, int times, Runnable what) { for (int i = 0; i < times; i++) Laws.later(p, first + i * every, () -> { if (!quiet(p)) what.run(); }); }
+    static void repeat(ServerPlayer p, int first, int every, int times, Runnable what) { for (int i = 0; i < times; i++) Laws.later(p, first + i * every, () -> { if (!quiet(p)) what.run(); }); }
     /** Says what became of the great work. The blow itself has landed either way. */
-    private static boolean work(ServerPlayer p, String refused, String begun) {
+    static boolean work(ServerPlayer p, String refused, String begun) {
         if (refused == null) Laws.tell(p.level(), p.position(), 64, begun);
         else Uniques.say(p, "The land stays as it is: " + refused);
         return true;

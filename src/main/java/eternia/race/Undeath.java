@@ -240,6 +240,7 @@ public final class Undeath {
 
     /** Burns like a skeleton: under open sky by day, unless something covers its head. */
     static void sun(ServerPlayer p) {
+        if (eternia.unique.Uniques.shaded(p)) return;
         var l = p.level();
         if (!l.environmentAttributes().getValue(EnvironmentAttributes.MONSTERS_BURN, p.position())) return;
         float light = p.getLightLevelDependentMagicValue();

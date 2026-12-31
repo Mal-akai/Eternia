@@ -85,6 +85,16 @@ public final class Cataclysm {
         for (ServerPlayer o : l.getServer().getPlayerList().getPlayers()) o.sendSystemMessage(Component.literal(p.getName().getString() + " has turned the world to " + Seasons.name(want).toLowerCase() + ".").withColor(Seasons.color(want)));
         done(p); return null;
     }
+    /** Night turns into morning, as if everyone had slept. */
+    public static String morning(ServerPlayer p) {
+        ServerLevel l = p.level(); String no = refusal(p, p.blockPosition(), 0);
+        if (no != null) return no;
+        var clock = l.dimensionType().defaultClock();
+        if (l.isBrightOutside() || clock.isEmpty()) return "it is day already";
+        l.getServer().clockManager().moveToTimeMarker(clock.get(), net.minecraft.world.clock.ClockTimeMarkers.WAKE_UP_FROM_SLEEP);
+        for (ServerPlayer o : l.getServer().getPlayerList().getPlayers()) o.sendSystemMessage(Component.literal(p.getName().getString() + " has made the sun come up early.").withColor(0xffe27a));
+        done(p); return null;
+    }
     /** A star that really falls near this player, as the ones at night do. */
     public static String star(ServerPlayer p) {
         String no = refusal(p, p.blockPosition(), 48);

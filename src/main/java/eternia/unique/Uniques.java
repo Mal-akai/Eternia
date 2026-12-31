@@ -82,6 +82,9 @@ public final class Uniques {
     /** Weather doesn't touch someone who moves it. */
     public static boolean weatherproof(ServerPlayer p) { return holds(p, Forecast.ID); }
 
+    /** The sun can't burn this one now (Dawn Shield's Sunscreen). */
+    public static boolean shaded(LivingEntity e) { return Glows.shaded(e); }
+
     /** Lets the launch test move time forward. */
     static long skipped;
     static long now(Level l) { return l.getGameTime() + skipped; }

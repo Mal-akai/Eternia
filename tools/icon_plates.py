@@ -69,4 +69,4 @@ def bare():
     out.save(GUI / 'bare_plates.png', optimize=True)
 
 if __name__ == '__main__':
-    n = sum(build(k) for k in ('ability_atlas', 'law_atlas', 'third_law_atlas', 'cataclysm_atlas', 'fourth_law_atlas', 'lordship_atlas')); n += sum(build(f.stem, f'spell/{f.name}') for f in sorted(GLYPHS.glob('spell_*.png'))); n += sum(build(f.stem) for f in sorted(GLYPHS.glob('skill_batch_*.png'))); bare(); print(n, 'icons on plates')
+    n = sum(build(k) for k in ('ability_atlas', 'law_atlas', 'third_law_atlas', 'cataclysm_atlas', 'fourth_law_atlas', 'last_law_atlas', 'lordship_atlas')); n += sum(build(f.stem, f'spell/{f.name}') for f in sorted(GLYPHS.glob('spell_*.png'))); n += sum(build(f.stem) for f in sorted(GLYPHS.glob('skill_batch_*.png'))); bare(); print(n, 'icons on plates')

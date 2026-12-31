@@ -7,6 +7,14 @@ Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
 - These are reviewable authored consequences of the original regional simulation, not a second numeric simulation or an authorization to build cities or implement politics.
 - Validation: local cross-document links, six-city population total, document structure, chronology/route continuity and `git diff --check`. No gameplay files changed.
 
+# Twelve more top abilities with skills of their own — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- Twelve Mythic and Transcendent abilities that were mixes of older skills have five skills of their own, with 72 icons: Fun Size, Event Horizon, Rise and Shine, Supernova, Rust in Peace, Sea of Acid, Fault Line, Tag You're It, Inevitable Hunt, Meteor Step, Unstoppable Force and Living Forge. 24 mixes are left.
+- They reach into other systems: gear repair and gear souls, smelting, mining, monster parts, spawning, the sun. Table: docs/LAST_LAWS.md.
+- Whoever had one of them keeps the ability, gets the new skills on their keys and is told once. Numbers provisional; not hand-played.
+
 # Every ability icon on a dark plate — 30 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
