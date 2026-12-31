@@ -47,7 +47,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         airPath=navigation;
         moveControl=airControl;
         landControl=new net.minecraft.world.entity.ai.control.MoveControl(this);
-        landPath=new net.minecraft.world.entity.ai.navigation.GroundPathNavigation(this,level);
+        landPath=Pathfinding.land(this,level);
         setNoGravity(true);
         xpReward = 50;
     }
@@ -57,7 +57,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             .add(Attributes.MOVEMENT_SPEED, .28).add(Attributes.FLYING_SPEED, .45).add(Attributes.FOLLOW_RANGE, 64);
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(MOOD,0);b.define(CARGO,0);b.define(FEMALE,false);b.define(ACTION, 0);b.define(PACE,0);b.define(BEAM,new org.joml.Vector3f());b.define(COLOR,0); b.define(ART,"inferno"); b.define(TIER,0); b.define(RARE,false); b.define(BODY,Body.REAVER.ordinal()); }
-    @Override protected PathNavigation createNavigation(Level level) { return new FlyingPathNavigation(this, level); }
+    @Override protected PathNavigation createNavigation(Level level) { return Pathfinding.air(this, level); }
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         // A recent hit contributes evidence. Vanilla retaliation would overwrite the selected healer.
@@ -504,8 +504,33 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     private void steer(ServerLevel w,Vec3 dest,double speed){
         var block=net.minecraft.core.BlockPos.containing(dest);
         if(!w.hasChunkAt(block)||!w.getWorldBorder().isWithinBounds(block)||w.isOutsideBuildHeight(block))return;
-        if(!getNavigation().moveTo(dest.x,dest.y,dest.z,speed)&&isNoGravity())
-            getMoveControl().setWantedPosition(dest.x,dest.y,dest.z,speed);
+        if(isNoGravity()&&navigation==airPath&&straight(w,dest,speed))return;
+        // The search for a way round is slow for something this big, above all when there is none. Then follow what was found for a while.
+        if(tickCount<nextSearch){
+            if(navigation.isDone()&&isNoGravity())getMoveControl().setWantedPosition(dest.x,dest.y,dest.z,speed);
+            return;
+        }
+        boolean moves=getNavigation().moveTo(dest.x,dest.y,dest.z,speed);
+        var path=getNavigation().getPath();
+        nextSearch=tickCount+(path!=null&&path.canReach()?10:40);
+        if(!moves&&isNoGravity())getMoveControl().setWantedPosition(dest.x,dest.y,dest.z,speed);
+    }
+    private int nextSearch;
+    /** Flies straight there when nothing is in the way, without searching for a path. */
+    private boolean straight(ServerLevel w,Vec3 dest,double speed){
+        Vec3 way=dest.subtract(position());
+        double length=way.length();
+        if(length<1||length>48)return false;
+        var box=getBoundingBox().deflate(.01);
+        int steps=(int)Math.ceil(length/Math.max(1,Math.min(box.getXsize(),box.getYsize())));
+        Vec3 step=way.scale(1.0/steps);
+        for(int i=0;i<steps;i++){
+            var part=box.move(step.scale(i)).expandTowards(step);
+            if(!w.hasChunksAt(BlockPos.containing(part.minX,part.minY,part.minZ),BlockPos.containing(part.maxX,part.maxY,part.maxZ))||!w.noBlockCollision(this,part))return false;
+        }
+        double half=(int)(getBbWidth()+1)*.5;
+        var node=new net.minecraft.world.level.pathfinder.Node((int)Math.floor(dest.x-half+.5),(int)Math.floor(dest.y),(int)Math.floor(dest.z-half+.5));
+        return navigation.moveTo(new net.minecraft.world.level.pathfinder.Path(java.util.List.of(node),BlockPos.containing(dest),true),speed);
     }
     private int foodRoute;
     private static final float[] EXITS={0,.55f,-.55f,1.15f,-1.15f,2.2f,-2.2f};
@@ -1678,6 +1703,49 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         double turn=Math.toRadians(180-net.minecraft.util.Mth.rotLerp(partial,yBodyRotO,yBodyRot)),k=modelScale();
         double mx=(m[1]*y+m[2]*z+m[3])*k,my=(m[5]*y+m[6]*z+m[7])*k,mz=(m[9]*y+m[10]*z+m[11])*k;
         mouth=new Vec3(mx*Math.cos(turn)+mz*Math.sin(turn),my,mz*Math.cos(turn)-mx*Math.sin(turn));mouthTick=tickCount;
+    }
+    private static final String[] NECK={"neck1","neck2","neck3","neck4","head"},TAIL={"tail1","tail2","tail3","tail4"},
+        FEET={"leftfrontfoot","rightfrontfoot","leftbackfoot","rightbackfoot"};
+    /** Everything that follows the world and not a fixed animation: eyes, turns, the ground underfoot, sleep. */
+    @Override public void bend(eternia.model.Pose pose,float partial){
+        if(isDeadOrDying()||!SPECIES.contains(art()))return;
+        float rad=net.minecraft.util.Mth.DEG_TO_RAD,rest=net.minecraft.util.Mth.lerp(partial,(float)priorDream,(float)dream);
+        rest=rest*rest*(3-2*rest);
+        double clock=tickCount+partial+getId()*37;
+        for(int j=0;j<5;j++){
+            int b=pose.bone(NECK[j]),at=Math.min(3,j);
+            if(b<0)continue;
+            float f=(j==4?.34f:.165f)*rad*(1-rest);
+            float turn=net.minecraft.util.Mth.lerp(partial,oldGaze[at],gaze[at])*f,nod=net.minecraft.util.Mth.lerp(partial,oldGaze[at+4],gaze[at+4])*f;
+            pose.setRotY(b,pose.rotY(b)-turn);
+            pose.setRotX(b,pose.rotX(b)-nod-(float)Roost.curl(NECK[j])*rad*rest);
+            pose.setRotZ(b,pose.rotZ(b)-turn*(j==4?-.18f:.09f));
+        }
+        // The tail sways by itself and trails behind in a turn.
+        if(action()==0)for(int j=0;j<4;j++){
+            int b=pose.bone(TAIL[j]);
+            if(b<0)continue;
+            double sway=(1-.8*rest)*(2.2+j)*Math.sin(clock*.055-j*.7);
+            pose.setRotY(b,pose.rotY(b)+(float)(sway*rad)-net.minecraft.util.Mth.lerp(partial,oldLean,lean)*.35f+(float)Roost.curl(TAIL[j])*rad*rest);
+        }
+        int body=pose.bone("body"),root=pose.bone("root"),eyes=pose.bone("eyes");
+        if(body>=0){
+            pose.setRotZ(body,pose.rotZ(body)-net.minecraft.util.Mth.lerp(partial,oldLean,lean)-net.minecraft.util.Mth.lerp(partial,oldGroundRoll,groundRoll));
+            pose.setRotX(body,pose.rotX(body)+net.minecraft.util.Mth.lerp(partial,oldAttitude,attitude));
+        }
+        if(root>=0)pose.setPosY(root,pose.posY(root)+net.minecraft.util.Mth.lerp(partial,previousSupport[4],support[4]));
+        for(int j=0;j<4;j++){
+            int b=pose.bone(FEET[j]);
+            if(b>=0)pose.setPosY(b,pose.posY(b)+Math.clamp(net.minecraft.util.Mth.lerp(partial,previousSupport[j],support[j]),-3f,4f)*(1-rest));
+        }
+        if(eyes>=0){
+            double blink=Math.max(rest,Math.max(0,1-Math.abs(clock%(98+getId()%47)-3)/3));
+            pose.setScale(eyes,pose.scaleX(eyes),pose.scaleY(eyes)*(float)(1-.88*blink)*(mood()==4?.4f:1),pose.scaleZ(eyes));
+        }
+    }
+    /** The oldest are heavy: their body follows a turn slowly. */
+    @Override public float facing(float turned,float partial){
+        return tickCount>2&&haveYaw&&isAlive()&&action()==0&&renderTier()>=3?net.minecraft.util.Mth.rotLerp(partial,priorYaw,renderYaw):turned;
     }
     @Override public void animateHead(eternia.model.Animator.Layer head,float ticks){
         int action=entityData.get(ACTION);

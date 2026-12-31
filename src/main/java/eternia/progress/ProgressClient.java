@@ -104,13 +104,14 @@ public final class ProgressClient {
         double elapsed = (System.currentTimeMillis() - receivedAt) / 50.0;
         for (int i = 0; i < s.slots().size(); i++) {
             int bx = x + i * 22;
-            g.fill(bx, y, bx + 20, y + 20, 0xcc0b1722);
-            g.outline(bx, y, 20, 20, 0xffbb986c);
             var a = Abilities.ALL.get(s.slots().get(i));
+            if (a == null) {   // a filled slot is its icon's own plate
+                g.fill(bx, y, bx + 20, y + 20, 0xcc0b1722);
+                g.outline(bx, y, 20, 20, 0xffbb986c);
+            }
             if (a != null) {
                 int color = eternia.mythic.Mythic.is(a.id()) ? 0xff000000 | eternia.mythic.Mythic.powerOf(a.id()).color() : switch (a.fuel()) { case STAMINA -> 0xffddae59; case MANA -> 0xff8aa6ff; case TAO -> 0xff4cbcb0; };
-                if (!AbilityIcons.draw(g, a.id(), bx + 2, y + 2, 16))
-                    g.centeredText(mc.font, a.name().substring(0, 1), bx + 10, y + 6, color);
+                AbilityIcons.drawOr(g, mc.font, a.id(), a.name().substring(0, 1), color, bx + 2, y + 2);
                 int total = s.cooldownTotal().get(i), left = (int) Math.max(0, s.cooldownLeft().get(i) - elapsed);
                 if (total > 0 && left > 0) {
                     int h = (int) (20L * left / total);
@@ -123,12 +124,13 @@ public final class ProgressClient {
         // The Word slot, once awakened: gold edge, the verb's initial.
         if (!s.word().isEmpty()) {
             int bx = x + s.slots().size() * 22 + 4;
-            g.fill(bx, y, bx + 20, y + 20, 0xcc1d1608);
-            g.outline(bx, y, 20, 20, 0xffeac27c);
             var kit = eternia.word.WordPowers.ALL.get(s.word());
             var sel = kit != null && s.wordSelected() >= 0 && s.wordSelected() < kit.expressions().size() ? kit.expressions().get(s.wordSelected()) : null;
-            if (!AbilityIcons.draw(g, s.word(), bx + 2, y + 2, 16))
+            if (!AbilityIcons.draw(g, s.word(), bx + 2, y + 2, 16)) {
+                g.fill(bx, y, bx + 20, y + 20, 0xcc1d1608);
+                g.outline(bx, y, 20, 20, 0xffeac27c);
                 g.centeredText(mc.font, (sel != null ? sel.name() : s.word()).substring(0, 1), bx + 10, y + 6, 0xffeac27c);
+            }
             if (sel != null) g.text(mc.font, sel.name(), bx + 24, y + 6, 0xffeac27c, true);
             int left = (int) Math.max(0, s.wordLeft() - elapsed);
             if (s.wordTotal() > 0 && left > 0) g.fill(bx, y + 20 - (int) (20L * left / s.wordTotal()), bx + 20, y + 20, 0xaa000000);

@@ -56,7 +56,8 @@ public final class NatureTest {
                 if(prep==Flora.Preparation.SILVERFERN_SALVE)herbalist.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER,100,0));
                 var container=prep.drink?net.minecraft.world.item.Items.GLASS_BOTTLE:prep==Flora.Preparation.MISTCAP_STEW?net.minecraft.world.item.Items.BOWL:null;
                 int prior=container==null?0:herbalist.getInventory().countItem(container);
-                var result=stack.getItem().finishUsingItem(stack,l,herbalist);
+                // The stack-level finish path applies USE_REMAINDER; calling the raw Item hook bypasses it.
+                var result=stack.finishUsingItem(l,herbalist);
                 int returned=container==null?0:herbalist.getInventory().countItem(container)-prior+(result.is(container)?result.getCount():0);
                 check(container==null?result.isEmpty():returned==1&&!result.is(Flora.prepared(prep).getItem()),"consumed "+prep.id+": result "+result+", returned containers "+returned);
 

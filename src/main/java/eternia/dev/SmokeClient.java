@@ -72,6 +72,7 @@ public final class SmokeClient {
         if (RavenShots.ACTIVE) return;
         if (WingShots.ACTIVE) { WingShots.tick(mc); return; }
         if (LawShots.ACTIVE) { LawShots.tick(mc); return; }
+        if (StarShots.ACTIVE) { StarShots.tick(mc); return; }
         if (DisasterShots.ACTIVE) { DisasterShots.tick(mc); return; }
         if (BreathShots.ACTIVE) { BreathShots.tick(mc); return; }
         if (WeatherShots.ACTIVE) { WeatherShots.tick(mc); return; }
@@ -457,7 +458,7 @@ public final class SmokeClient {
             // A Neutrino Bomb in real land: before, the wave coming, what it leaves, and the hole in the middle.
             case 206 -> { if (mc.gui.screen() != null) mc.gui.screen().onClose(); op(mc, "gamemode creative"); op(mc, "time set noon"); op(mc, "weather clear"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::woods)); }
             case 210 -> log(mc, "92-before");
-            case 211 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> eternia.science.ScienceTest.wave(p, 420)));
+            case 211 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> eternia.science.ScienceTest.wave(p, 120)));
             case 212 -> log(mc, "93-wave");
             case 218 -> { log(mc, "94-void"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> LOG.info("Eternia smoke: {}", eternia.science.ScienceTest.aftermath(p)))); }
             case 219 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::brink));
