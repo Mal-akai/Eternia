@@ -41,6 +41,7 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
         String said = c.bubble();
         s.bubble = said.isEmpty() || s.distanceToCameraSq > HEARD ? java.util.List.of() : getFont().split(Component.literal(said), WIDE);
         s.isDiscrete = true;
+        if (net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof TalkScreen) { s.nameTag = null; s.bubble = java.util.List.of(); }   // the page says it all
         if (c.isSleeping()) { s.packed |= Wardrobe.ASLEEP; s.rightHandItemState.clear(); s.leftHandItemState.clear(); }
         if (!s.bubble.isEmpty()) s.nameTag = null;   // one thing at a time over their head
     }

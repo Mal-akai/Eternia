@@ -17,7 +17,7 @@ public final class PeopleShots {
     private record Shot(String name, String time, double x, double y, double z, float yaw, float pitch) {}
     private static final Shot[] SHOTS = {
         new Shot("crowd", "noon", 0, 0, 0, 0, 0),
-        new Shot("plaza", "3000", 0.5, 6, 40, 180, 18), new Shot("market", "6200", -0.5, 1.6, 47, 180, 4), new Shot("palace", "3500", -0.5, 2, -94, 180, 12),
+        new Shot("plaza", "11300", -13, 1.5, 16, 215, 6), new Shot("market", "6200", -0.5, 1.6, 47, 180, 4), new Shot("palace", "3500", -0.5, 2, -94, 180, 12),
         new Shot("manors", "9000", -60, 7, -52, 150, 20), new Shot("homes", "1400", -54, 4, 0.5, 90, 14), new Shot("inn", "12500", -9, 2.2, 13, 200, 8), new Shot("evening", "11500", 12, 4, 12, 135, 12), new Shot("night", "16000", -56, 3, 8, 90, 15)};
     private static int t = -1, shot = Integer.getInteger("eternia.peopleshots.from", 0);
     private static final Map<Integer, net.minecraft.world.phys.Vec3> SEEN = new HashMap<>();
@@ -86,8 +86,8 @@ public final class PeopleShots {
             case 155 -> { step("crowd-b"); op("tp @s -4.5 201 2.8 0 6"); }
             case 175 -> { Citizen c = null; for (var x : mc.level.entitiesForRendering()) if (x instanceof Citizen o && (c == null || o.distanceTo(mc.player) < c.distanceTo(mc.player))) c = o; if (c != null) { mc.gameMode.interact(mc.player, c, new net.minecraft.world.phys.EntityHitResult(c), net.minecraft.world.InteractionHand.MAIN_HAND); } }
             case 205 -> { step("talk"); if (mc.gui.screen() instanceof TalkScreen s && s.spot("chat") instanceof int[] at) SmokeClient.click(mc, at[0], at[1]); }
-            case 232 -> step("talk-2");
-            case 236 -> { mc.gui.setScreen(null); }
+            case 222 -> step("talk-2");
+            case 250 -> { mc.gui.setScreen(null); }
             case 275 -> op("people admin clear");
             default -> { }
         }
