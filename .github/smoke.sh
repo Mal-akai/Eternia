@@ -36,6 +36,7 @@ grep -q "Eternia smoke: dust jackals OK" smoke-server.log || fail "dust jackals:
 grep -q "Eternia smoke: mimics OK" smoke-server.log || fail "mimics: $(grep -o "mimics FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: living souls OK" smoke-server.log || fail "living souls: $(grep -o "living souls FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: undead forms OK" smoke-server.log || fail "undead forms: $(grep -o "undead forms FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: abilities and the world OK" smoke-server.log || fail "abilities that act on the world: $(grep -o "abilities and the world FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: ability buffs OK" smoke-server.log || fail "passive buffs of abilities: $(grep -o "ability buffs FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: damage and duels OK" smoke-server.log || fail "damage and fights between players: $(grep -o "damage and duels FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: ascension OK" smoke-server.log || fail "outgrowing Systemus: $(grep -o "ascension FAILED.*" smoke-server.log | head -1)" smoke-server.log
