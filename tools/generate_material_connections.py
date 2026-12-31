@@ -25,7 +25,7 @@ def recipe(name,ingredients,result):
     write(DATA/f'recipe/connections/{name}.json',obj)
     # Unlock by a thematic item, not a special recipe-specific advancement chain.
     key=next(x for x in ingredients if isinstance(x,str) and x.startswith(E) and not x.startswith('#')) if any(isinstance(x,str) and x.startswith(E) for x in ingredients) else next(x for x in ingredients if isinstance(x,str) and x.startswith(DR)) if any(isinstance(x,str) and x.startswith(DR) for x in ingredients) else M+'glass_bottle'
-    write(DATA/f'advancement/recipes/connections/{name}.json',{'parent':M+'recipes/root','criteria':{'has_material':{'trigger':M+'inventory_changed','conditions':{'items':[{'items':key}]}},'has_the_recipe':{'trigger':M+'recipe_unlocked','conditions':{'recipe':E+'connections/'+name}}},'requirements':[['has_material','has_the_recipe']],'rewards':{'recipes':[E+'connections/'+name]}})
+    write(DATA/f'advancement/recipes/connections/{name}.json',{'parent':M+'recipes/root','criteria':{'has_material':{'trigger':M+'inventory_changed','conditions':{'items':[{'items':key}]}}},'rewards':{'recipes':[E+'connections/'+name]}})
 def main():
     for name,(old,new) in TAGS.items():
         write(DATA/f'tags/item/connections/{name}.json',{'replace':False,'values':[E+x for x in old]+[{'id':E+x,'required':False} for x in new]})

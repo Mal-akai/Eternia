@@ -10,20 +10,8 @@
           }
         ]
       }
-    },
-    "has_the_recipe": {
-      "trigger": "minecraft:recipe_unlocked",
-      "conditions": {
-        "recipe": "eternia:connections/spell_veiled_footfall"
-      }
     }
   },
-  "requirements": [
-    [
-      "has_material",
-      "has_the_recipe"
-    ]
-  ],
   "rewards": {
     "recipes": [
       "eternia:connections/spell_veiled_footfall"
