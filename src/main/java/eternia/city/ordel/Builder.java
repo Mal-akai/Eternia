@@ -136,7 +136,7 @@ final class Builder {
             int h = 2 + 4 * k; String bed = beds[(n + k) % beds.length];
             f.bed(1, h, 1, bed, 'F'); f.put(1, h, 0, f.c.get(f.x(1, 0), f.base + h, f.z(1, 0)).equals("air") ? "air" : f.c.get(f.x(1, 0), f.base + h, f.z(1, 0)));
             if (w > 6) f.bed(3, h, 1, bed, 'F');
-            f.put(2, h, 1, "e:cedar_drawer_cabinet", 'B'); f.put(2, h + 1, 1, n % 2 == 0 ? "potted_oxeye_daisy" : "candle[candles=2,lit=true]");
+            f.put(2, h, 1, "e:cedar_drawer_cabinet", 'B'); f.put(2, h + 1, 1, n % 2 == 0 ? "potted_oxeye_daisy" : "potted_cornflower");
             f.put(1, h, d - 2, "e:cedar_wardrobe", 'F'); f.put(2, h, d - 2, "e:porcelain_washstand", 'F'); f.put(m, h, d - 2, n % 2 == 0 ? "e:writing_desk" : "bookshelf"); 
             if (n % 2 == 0) f.put(m, h, d - 2, "e:writing_desk", 'F');
             f.put(1, h, d / 2, n % 3 == 0 ? "e:wicker_basket" : "e:folded_linen"); f.put(m, h, d / 2, k % 2 == 0 ? "green_carpet" : "light_gray_carpet"); f.put(m, h, d / 2 - 1, k % 2 == 0 ? "green_carpet" : "light_gray_carpet");

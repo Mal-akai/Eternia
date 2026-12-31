@@ -57,6 +57,8 @@ public final class Building {
         }
         return result;
     }
+    /** Tables, counters, crates and the like: solid, but nobody should stand on one. */
+    public static boolean furniture(BlockState s,BlockGetter l,BlockPos at){return s.getBlock() instanceof Piece p&&p.form.max(Direction.Axis.Y)>.2&&!s.isCollisionShapeFullBlock(l,at);}
     private static class Piece extends Block{
         final VoxelShape form;
         Piece(Properties p,int[][] boxes){super(p);form=shape(boxes,0);}

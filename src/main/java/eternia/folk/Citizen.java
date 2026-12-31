@@ -267,11 +267,12 @@ public final class Citizen extends AbstractVillager {
         var to = clear(l, at.offset(getRandom().nextInt(reach * 2 + 1) - reach, 0, getRandom().nextInt(reach * 2 + 1) - reach));
         if (to != null) getNavigation().moveTo(to.getX() + .5, to.getY(), to.getZ() + .5, speed);
     }
-    /** The spot itself, or one a step higher or lower, with ground below and room to stand; or null. */
+    /** The spot itself, or one a step higher or lower, with ground below (no table or counter) and room to stand; or null. */
     public static BlockPos clear(ServerLevel l, BlockPos p) {
         for (int dy : new int[] {0, 1, -1}) {
             var q = p.above(dy);
-            if (l.getBlockState(q).getCollisionShape(l, q).isEmpty() && l.getFluidState(q).isEmpty() && l.getBlockState(q.above()).getCollisionShape(l, q.above()).isEmpty() && !l.getBlockState(q.below()).getCollisionShape(l, q.below()).isEmpty()) return q;
+            if (l.getBlockState(q).getCollisionShape(l, q).isEmpty() && l.getFluidState(q).isEmpty() && l.getBlockState(q.above()).getCollisionShape(l, q.above()).isEmpty() && !l.getBlockState(q.below()).getCollisionShape(l, q.below()).isEmpty()
+                && !eternia.building.Building.furniture(l.getBlockState(q.below()), l, q.below())) return q;
         }
         return null;
     }

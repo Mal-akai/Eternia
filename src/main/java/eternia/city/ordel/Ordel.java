@@ -133,6 +133,7 @@ public final class Ordel {
 
     private static final String SEEN = "eternia_ordel_seen";
     public static void register() {
+        eternia.playtest.TestMenu.add("World", "Visit Ordel", "The river city. A new world needs a few minutes to build it.", "ordel visit", eternia.playtest.TestMenu.CLOSE);
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> tick(e.getServer().overworld()));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 0 || p.isSpectator() || !ready(p.level()) || !zone(p.level(), p.blockPosition())) return;
@@ -143,7 +144,8 @@ public final class Ordel {
         });
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(Commands.literal("ordel")
             .executes(c -> { var l = c.getSource().getServer().overworld(); c.getSource().sendSuccess(() -> Emphasis.CHAT.of(status(l)), false); return 1; })
-            .then(Commands.literal("visit").requires(c -> c.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).executes(c -> arrive(c.getSource().getPlayerOrException(), "wagons") ? 1 : 0))));
+            .then(Commands.literal("visit").requires(c -> c.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).executes(c -> arrive(c.getSource().getPlayerOrException(), "wagons") ? 1 : 0))
+            .then(Commands.literal("check").requires(c -> c.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).executes(c -> { var l = c.getSource().getServer().overworld(); String said = check(l) + "\n" + Ordelians.roll(l); c.getSource().sendSuccess(() -> Component.literal(said), false); return 1; }))));
     }
     static String status(ServerLevel l) {
         var s = state(l);
@@ -295,6 +297,23 @@ public final class Ordel {
         }
     }
 
+    /** Compares the drawing with what stands there now: blocks that are missing, and those that would fall off at a touch. */
+    static String check(ServerLevel l) {
+        var s = state(l); if (s.phase != Phase.READY) return "Ordel is not finished.";
+        var c = OrdelPlan.get().c; var blocks = palette(); int all = 0, gone = 0, loose = 0; var worst = new HashMap<String, Integer>(); var where = new HashMap<String, String>();
+        for (int x = c.min; x < c.min + c.side; x++) for (int z = c.min; z < c.min + c.side; z++) {
+            l.getChunk(s.x + x >> 4, s.z + z >> 4);
+            for (int h = Canvas.LOW; h <= Canvas.HIGH; h++) {
+                int k = c.code(x, h, z); if (k <= Canvas.AIR) continue;
+                var p = new BlockPos(s.x + x, s.floor + h, s.z + z); var is = l.getBlockState(p); all++;
+                if (!is.is(blocks[k].getBlock())) { gone++; worst.merge("no " + c.palette().get(k) + " but " + BuiltInRegistries.BLOCK.getKey(is.getBlock()).getPath(), 1, Integer::sum); where.putIfAbsent(c.palette().get(k), x + "," + h + "," + z); }
+                else if (!is.canSurvive(l, p)) { loose++; worst.merge("loose " + c.palette().get(k), 1, Integer::sum); where.putIfAbsent(c.palette().get(k), x + "," + h + "," + z); }
+            }
+        }
+        var top = worst.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(24).map(e -> e.getValue() + " " + e.getKey() + " at " + where.get(e.getKey().replaceAll("^(no|loose) | but .*", ""))).toList();
+        return all + " blocks, " + gone + " missing, " + loose + " loose; unknown names: " + UNKNOWN + (top.isEmpty() ? "" : "\n" + String.join("\n", top));
+    }
+
     // ---- where ----
 
     /** Reads the land the world would make at points 40 blocks apart, and weighs every place the city could stand. */
@@ -370,7 +389,7 @@ public final class Ordel {
             land.put(k, h); return h;
         }
         /** Whether anything was ever saved or is loaded there: someone may have built on it. */
-        private boolean seen(int cx, int cz) {
+        boolean seen(int cx, int cz) {
             if (l.getChunkSource().chunkMap.getVisibleChunkIfPresent(ChunkPos.pack(cx, cz)) != null) return true;
             var head = regions.computeIfAbsent(ChunkPos.pack(cx >> 5, cz >> 5), k -> {
                 var file = folder.resolve("r." + (cx >> 5) + "." + (cz >> 5) + ".mca");

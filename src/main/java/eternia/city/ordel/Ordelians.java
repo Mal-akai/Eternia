@@ -99,12 +99,21 @@ public final class Ordelians implements Citizen.Town {
         slots = map;
         return order;
     }
+    /** A few steps from the others who go to the same place, still on the street. */
     private static int[] job(String role, int n) {
+        var c = OrdelPlan.get().c; int[] at = spot(role, n); int turn = n * 5 % 8;
+        for (int i = 0; i < 8; i++) {
+            int a = (turn + i) % 8, x = at[0] + new int[] {2, 1, 0, -1, -2, -1, 0, 1}[a], z = at[1] + new int[] {0, 1, 2, 1, 0, -1, -2, -1}[a];
+            if (c.street(x, z) && c.free(x, c.ground(x, z) + 1, z) && c.ground(x, z) == c.ground(at[0], at[1])) return new int[] {x, z};
+        }
+        return at;
+    }
+    private static int[] spot(String role, int n) {
         var plan = OrdelPlan.get();
         String[] shops = {"market", "bakery", "washhouse", "mutual", "books", "carriers", "stall3", "seedhouse", "wheelwright"}, loads = {"carriers", "granary", "weigh", "warehouse0", "warehouse1", "mill"};
         return switch (role) {
             case "farmer" -> plan.fields.get(n * 7 % plan.fields.size()); case "gardener" -> n % 3 == 0 ? door("ward") : n % 3 == 1 ? door("clinic") : plan.greens.get(n % plan.greens.size());
-            case "sailor" -> n % 2 == 0 ? door("boathouse") : in("quay"); case "porter" -> door(loads[n % loads.length]); default -> door(shops[n % shops.length]);
+            case "sailor" -> switch (n / 10 % 4) { case 0 -> door("boathouse"); case 1 -> in("quay"); case 2 -> door("fish0"); default -> door("weigh"); }; case "porter" -> door(loads[n % loads.length]); default -> door(shops[n % shops.length]);
         };
     }
 

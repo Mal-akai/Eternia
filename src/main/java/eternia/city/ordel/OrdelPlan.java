@@ -271,7 +271,7 @@ public final class OrdelPlan {
         // The delegates sit facing one another; nine seats, and the table of the Compact between them.
         for (int i = 0; i < 9; i++) { int a = 5 + i * 2 - (i > 4 ? 10 : 0); f.put(i < 5 ? 5 + i * 3 : 6 + (i - 5) * 4, 2, i < 5 ? 11 : 6, "e:council_chair", i < 5 ? 'F' : 'B'); }
         for (int a = 8; a <= 16; a++) f.put(a, 2, 8, "e:cedar_table");
-        f.put(9, 3, 8, "e:stacked_books"); f.put(15, 3, 8, "e:stacked_books"); f.put(11, 3, 8, "e:civic_noticeboard", 'F'); f.put(11, 3, 8, "candle[candles=3,lit=true]"); f.put(13, 3, 8, "e:merchant_balance", 'F');
+        f.put(9, 3, 8, "e:stacked_books"); f.put(15, 3, 8, "e:stacked_books"); f.put(11, 3, 8, "e:civic_noticeboard", 'F'); f.put(11, 3, 8, "potted_fern"); f.put(13, 3, 8, "e:merchant_balance", 'F');
         f.put(10, 2, 14, "e:charter_lectern", 'F'); f.put(14, 2, 14, "e:charter_lectern", 'F'); f.sign(12, 4, 14, 'F', "THE RIVER", "COMPACT", "one copy for", "each bank");
         f.put(12, 2, 14, "e:ceremonial_display_case");
         for (int a : new int[] {8, 16}) f.put(a, 5, 14, "e:ordel_banner", 'F');
@@ -313,7 +313,7 @@ public final class OrdelPlan {
             if (h == 17) { continue; }
             if (!edge) { if (a == 2 && b == 3 && h < 12) f.put(a, h, b, "ladder", 'F'); continue; }
             if (b == 0 && a == 2 && h <= 2) { if (h == 1) f.door(a, b, 1, "dark_oak", false); continue; }
-            f.put(a, h, b, h == 5 || h == 11 ? Builder.BAND : mid && !corner && (h == 7 || h == 8) ? "glass_pane" : h < 3 || corner ? Builder.OLD : Builder.BRICK);
+            f.put(a, h, b, h == 5 || h == 11 ? Builder.BAND : mid && !corner && b != 4 && (h == 7 || h == 8) ? "glass_pane" : h < 3 || corner ? Builder.OLD : Builder.BRICK);
         }
         f.put(2, 12, 3, "ladder", 'F'); f.put(2, 15, 2, "bell[attachment=ceiling,facing=north]");
         for (int i = 0; i <= 3; i++) for (int a = -1 + i; a <= 5 - i; a++) for (int b = -1 + i; b <= 5 - i; b++) {
@@ -403,7 +403,7 @@ public final class OrdelPlan {
         for (int i = 1; i < 12; i++) r.put(i, i < 7 ? 1 + i / 2 : 4, 7, "e:charred_beam");
         r.put(2, 1, 9, "e:charred_beam"); r.put(2, 2, 9, "e:charred_beam"); r.put(10, 1, 3, "e:charred_beam"); r.put(9, 1, 3, "e:charred_beam");
         for (int i = 2; i <= 10; i += 2) { r.put(i, 1, -2, "e:river_brick"); r.put(i, 2, -2, "e:ferry_lantern_top"); }
-        r.put(6, 1, 4, "e:memorial_plinth"); r.put(6, 2, 4, "candle[candles=4,lit=true]"); r.sign(3, 2, -1, 'F', "REPAIR ROW", "66 AF", "eleven shops,", "every name kept");
+        r.put(6, 1, 4, "e:memorial_plinth"); r.put(6, 2, 4, "e:ferry_lantern_top"); r.put(3, 2, 0, "e:old_river_brick"); r.put(3, 1, 0, "e:scorched_river_brick"); r.sign(3, 2, -1, 'F', "REPAIR ROW", "66 AF", "eleven shops,", "every name kept");
         place("memorial", r, 6, 6, 3);
         // Canvas over the trades that still wait for a wall.
         for (int i = 0; i < 2; i++) for (int x = -74; x <= -66; x++) for (int z = 21 + i * 6; z <= 24 + i * 6; z++) {
@@ -516,7 +516,7 @@ public final class OrdelPlan {
         var t = lot("watch", 93, -62, 2, 7, 7);
         for (int a = 0; a < 7; a++) for (int b = 0; b < 7; b++) for (int h = 0; h <= 16; h++) {
             boolean e = a == 0 || b == 0 || a == 6 || b == 6, corner = (a == 0 || a == 6) && (b == 0 || b == 6), mid = a == 3 || b == 3;
-            if (h == 0) t.put(a, h, b, Builder.OLD); else if (h == 6 || h == 11) t.put(a, h, b, e ? Builder.BAND : "spruce_planks"); else if (e && h < 12) t.put(a, h, b, mid && !corner && (h == 8 || h == 9 || h == 3) && !(b == 0) ? "glass_pane" : corner || h < 3 ? Builder.OLD : Builder.BRICK); else if (e && h == 12) t.put(a, h, b, corner ? "stripped_dark_oak_log" : "spruce_fence"); else if (corner && h < 15) t.put(a, h, b, "stripped_dark_oak_log");
+            if (h == 0) t.put(a, h, b, Builder.OLD); else if (h == 6 || h == 11) t.put(a, h, b, e ? Builder.BAND : "spruce_planks"); else if (e && h < 12) t.put(a, h, b, mid && !corner && (h == 8 || h == 9 || h == 3) && b != 0 && b != 6 ? "glass_pane" : corner || h < 3 ? Builder.OLD : Builder.BRICK); else if (e && h == 12) t.put(a, h, b, corner ? "stripped_dark_oak_log" : "spruce_fence"); else if (corner && h < 15) t.put(a, h, b, "stripped_dark_oak_log");
         }
         t.door(3, 0, 1, "dark_oak", false); for (int h = 1; h <= 11; h++) t.put(3, h, 5, "ladder", 'F'); t.put(1, 1, 5, "e:bastion_weapon_display", 'F'); t.put(5, 1, 5, "e:harbour_rope_coil"); t.put(5, 1, 1, "e:cedar_table"); t.put(3, 12, 3, "e:bronze_brazier"); t.sign(1, 3, -1, 'F', "", "WATCH", "ring for help", "");
         Builder.roof(t, 15, true, -1, -1, 7, 7); Builder.gable(t, 15, 0, 6, 0, new Style("oak", "moss", "", ""), true); Builder.gable(t, 15, 0, 6, 6, new Style("oak", "moss", "", ""), false);
@@ -535,9 +535,9 @@ public final class OrdelPlan {
     private void sedgeward() {
         var f = lot("inn", 14, -17, 2, 17, 12); Builder.shell(f, 2, new Style("oak", "russet", "e:ivory_plaster", Builder.BRICK), false, "spruce_planks");
         for (int a = 2; a <= 6; a++) f.put(a, 2, 8, "e:cedar_counter", 'F'); f.put(3, 3, 8, "e:ceramic_plate_stack"); f.put(5, 3, 8, "e:clay_amphora"); f.put(1, 2, 10, "barrel[facing=up]"); f.put(2, 2, 10, "barrel[facing=up]"); f.put(3, 2, 10, "smoker", 'F'); f.put(4, 2, 10, "e:copper_cookpot"); f.put(1, 3, 10, "barrel[facing=up]"); f.put(2, 4, 10, "e:kitchen_pot_rack", 'F');
-        for (int[] t : new int[][] {{3, 3}, {11, 3}, {11, 6}, {6, 5}}) { f.put(t[0], 2, t[1], "e:cedar_table"); f.put(t[0], 3, t[1], "candle[candles=2,lit=true]"); f.put(t[0] - 1, 2, t[1], "e:cedar_stool"); f.put(t[0] + 1, 2, t[1], "e:cedar_stool"); }
+        for (int[] t : new int[][] {{3, 3}, {11, 3}, {11, 6}, {6, 5}}) { f.put(t[0], 2, t[1], "e:cedar_table"); f.put(t[0], 3, t[1], t[0] == 11 ? "potted_red_tulip" : "potted_cornflower"); f.put(t[0] - 1, 2, t[1], "e:cedar_stool"); f.put(t[0] + 1, 2, t[1], "e:cedar_stool"); }
         f.put(12, 2, 10, "campfire[lit=true,facing=north]"); f.put(12, 1, 10, "bricks"); f.put(11, 2, 10, "bricks"); f.put(13, 2, 10, "bricks"); f.put(12, 2, 8, "e:ivory_settee", 'B'); f.put(8, 4, 5, "e:royal_chandelier"); f.put(4, 4, 4, "e:hanging_ferry_lantern"); f.put(1, 2, 3, "e:cedar_wardrobe", 'R');
-        for (int a : new int[] {1, 4, 7, 10}) { f.bed(a, 6, 2, a % 2 == 0 ? "blue" : "green", 'F'); f.put(a + 1, 6, 1, "e:cedar_drawer_cabinet", 'B'); f.put(a + 1, 7, 1, "candle[lit=true]"); if (a > 1) for (int b = 1; b <= 3; b++) for (int h = 6; h <= 7; h++) f.put(a - 1, h, b, "spruce_planks"); f.bed(a, 6, 9, a % 2 == 0 ? "green" : "blue", 'B'); }
+        for (int a : new int[] {1, 4, 7, 10}) { f.bed(a, 6, 2, a % 2 == 0 ? "blue" : "green", 'F'); f.put(a + 1, 6, 1, "e:cedar_drawer_cabinet", 'B'); f.put(a + 1, 7, 1, "potted_blue_orchid"); if (a > 1) for (int b = 1; b <= 3; b++) for (int h = 6; h <= 7; h++) f.put(a - 1, h, b, "spruce_planks"); f.bed(a, 6, 9, a % 2 == 0 ? "green" : "blue", 'B'); }
         f.put(8, 8, 5, "e:hanging_ferry_lantern"); f.sign(6, 4, -1, 'F', "", "THE DRY COAT", "Una Spindle", ""); f.put(10, 5, -1, "e:sign_oars", 'L'); Builder.chimney(f, 12, 11, 2, 17); place("inn", f, 8, 5, 9);
         var st = lot("wagon house", 14, -30, 1, 11, 12); Builder.hall(st, 5, true, Style.of(4), "packed_mud", 5, false);
         for (int b = 7; b <= 10; b++) for (int a = 1; a <= 9; a++) { if (a % 3 == 0) st.put(a, 2, b, "spruce_fence"); else if (b == 10) st.put(a, 2, b, "hay_block"); } st.put(1, 2, 3, "water_cauldron[level=3]"); st.put(9, 2, 3, "e:grain_sacks", 'L'); st.sign(1, 4, -1, 'F', "", "WAGONS", "to Veyr", ""); place("wagons", st, 5, 5, 4);
