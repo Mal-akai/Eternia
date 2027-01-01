@@ -12,6 +12,8 @@ final class BossClient {
     static void install(IEventBus bus) {
         bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerEntityRenderer(Bosses.RENTFREE.get(), ctx -> new GeoRenderer<>(ctx, 1.8f));
+            BossSpec.each(b -> e.registerEntityRenderer(b.type.get(), ctx -> new GeoRenderer<>(ctx, b.shadow)));
+            BossSpec.PROPS.values().forEach(p -> e.registerEntityRenderer(p.type().get(), ctx -> new GeoRenderer<>(ctx, .6f)));
             // Whoever is inside a Mobile Home still has to see out.
             e.registerEntityRenderer(Bosses.VACANCY.get(), ctx -> new GeoRenderer<Vacancy>(ctx, 1.4f) {
                 @Override public boolean shouldRender(Vacancy v, Frustum f, double x, double y, double z, float partial) {

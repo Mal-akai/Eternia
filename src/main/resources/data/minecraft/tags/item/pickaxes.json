@@ -24,6 +24,22 @@
   {
    "id": "eternia_dragonkind:earth_pickaxe",
    "required": false
+  },
+  {
+   "id": "#eternia:bosses/land_pickaxes",
+   "required": false
+  },
+  {
+   "id": "#eternia:bosses/sea_pickaxes",
+   "required": false
+  },
+  {
+   "id": "#eternia:bosses/deep_pickaxes",
+   "required": false
+  },
+  {
+   "id": "#eternia:bosses/high_pickaxes",
+   "required": false
   }
  ]
 }
