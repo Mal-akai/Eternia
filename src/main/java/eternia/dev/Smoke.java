@@ -70,6 +70,8 @@ public final class Smoke {
         if (PEOPLE) { LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CivicTest.test(e.getServer().overworld())); for (String line : eternia.city.town.TownTest.test(e.getServer().overworld()).split("\n")) LOG.info("Eternia smoke: {}", line); e.getServer().halt(false); return; }
         if (DEMONS || PLAYTEST || BODIES || ABILITIES || FIGHTS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
         if (JACKALS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); for (int i = Integer.parseInt(System.getenv("JACKAL_ONLY")); i > 0; i--) LOG.info("Eternia smoke: {}", eternia.creature.JackalTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
+        // The bosses of the dungeons, the cities and the sky alone: BOSS_ONLY=1 ./gradlew runServer -Psmoke
+        if (System.getenv("BOSS_ONLY") != null) { run(e.getServer(), "forceload add ~-32 ~-32 ~32 ~32"); LOG.info("Eternia smoke: {}", eternia.boss.HighTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(e.getServer().overworld(), e.getServer().overworld().getRespawnData().pos())); e.getServer().halt(false); return; }
         MessageTest.listen();
         LOG.info("Eternia smoke: {}", eternia.rewards.LootTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.dailyTest(e.getServer().overworld()));
@@ -90,6 +92,7 @@ public final class Smoke {
         run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16");   // the lair test below needs these chunks awake
         LOG.info("Eternia smoke: {}", eternia.mythical.MythicalTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.boss.BossTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.boss.HighTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.creature.JackalTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.mimic.MimicTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.life.LifeTest.test(e.getServer().overworld()));
