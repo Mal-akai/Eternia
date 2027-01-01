@@ -33,10 +33,11 @@ public final class Glow {
     private Glow() {}
     private static final float COVER = .6f;
 
-    private static final RenderPipeline PIPELINE = pipeline("glow", COVER, false), ART = pipeline("glow_art", .5f, false), SOLID = pipeline("glow_art", .5f, true), CEL = pipeline("glow_art", .5f, false, true), CEL_SOLID = pipeline("glow_art", .5f, true, true);
-    private static RenderPipeline pipeline(String name, float cover, boolean solid) { return pipeline(name, cover, solid, false); }
-    private static RenderPipeline pipeline(String name, float cover, boolean solid, boolean cel) { var made = RenderPipeline.builder()
-        .withLocation(Identifier.fromNamespaceAndPath("eternia", "pipeline/" + name + (cel ? "_cel" : "") + (solid ? "_solid" : "")))
+    private static final RenderPipeline PIPELINE = pipeline("glow", COVER, false), ART = pipeline("glow_art", .5f, false), SOLID = pipeline("glow_art", .5f, true), CEL = pipeline("glow_art", .5f, false, true), CEL_SOLID = pipeline("glow_art", .5f, true, true), PIXELS = pipeline("glow_art", .5f, false, "PIXEL"), PIXELS_SOLID = pipeline("glow_art", .5f, true, "PIXEL");
+    private static RenderPipeline pipeline(String name, float cover, boolean solid) { return pipeline(name, cover, solid, null); }
+    private static RenderPipeline pipeline(String name, float cover, boolean solid, boolean cel) { return pipeline(name, cover, solid, cel ? "CEL" : null); }
+    private static RenderPipeline pipeline(String name, float cover, boolean solid, String style) { var made = RenderPipeline.builder()
+        .withLocation(Identifier.fromNamespaceAndPath("eternia", "pipeline/" + name + (style == null ? "" : "_" + style.toLowerCase(java.util.Locale.ROOT)) + (solid ? "_solid" : "")))
         .withBindGroupLayout(BindGroupLayouts.GLOBALS).withBindGroupLayout(BindGroupLayouts.PROJECTION)
         .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS).withBindGroupLayout(BindGroupLayouts.FOG)
         .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
@@ -45,10 +46,13 @@ public final class Glow {
         .withVertexBinding(0, DefaultVertexFormat.ENTITY).withPrimitiveTopology(PrimitiveTopology.QUADS)
         .withColorTargetState(solid ? new ColorTargetState(java.util.Optional.empty(), com.mojang.renderpearl.api.GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_NONE) : new ColorTargetState(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA))
         .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, solid));
-        if (cel) made = made.withShaderDefine("CEL");
+        if (style != null) made = made.withShaderDefine(style);
         return (solid ? made.withShaderDefine("SOLID") : made).build(); }
 
-    private static final Function<Identifier, RenderType> TYPES = types("eternia_glow", PIPELINE), ARTS = types("eternia_glow_art", ART), SOLIDS = types("eternia_glow_solid", SOLID), CELS = types("eternia_glow_cel", CEL), CEL_SOLIDS = types("eternia_glow_cel_solid", CEL_SOLID);
+    private static final Function<Identifier, RenderType> TYPES = types("eternia_glow", PIPELINE), ARTS = types("eternia_glow_art", ART), SOLIDS = types("eternia_glow_solid", SOLID), CELS = types("eternia_glow_cel", CEL), CEL_SOLIDS = types("eternia_glow_cel_solid", CEL_SOLID), PIXEL_ARTS = types("eternia_glow_pixel", PIXELS), PIXEL_SOLIDS = types("eternia_glow_pixel_solid", PIXELS_SOLID);
+    /** Pictures in true pixels, a tone to each ({@code tools/pixel_art.py}). */
+    private static final java.util.Set<String> PIXEL = java.util.stream.Stream.of("fire_0", "fire_1", "boom_0", "boom_1", "splash", "shock", "beam", "rock", "surge", "dust", "spray", "wisp").map(n -> "textures/fx/art/" + n + ".png").collect(java.util.stream.Collectors.toSet());
+    private static boolean pixel(Identifier tex) { return PIXEL.contains(tex.getPath()); }
     /** The painted pictures are drawn like a cartoon, in flat tones with an outline; only the fine lines of magic circles, seals and cracks are pure light. */
     private static boolean cel(Identifier tex) { String p = tex.getPath(); return p.contains("fx/art/") && !p.contains("art/circle") && !p.contains("art/seals") && !p.contains("art/cracks"); }
     private static Function<Identifier, RenderType> types(String name, RenderPipeline pipeline) { return Util.memoize(tex -> RenderType.create(name,
@@ -56,21 +60,21 @@ public final class Glow {
     /** Shader packs swap out the game's own drawing and may not know ours, so with one of their loaders the game's is used. */
     private static final boolean PLAIN = ModList.get().isLoaded("iris") || ModList.get().isLoaded("oculus");
 
-    @SubscribeEvent static void register(RegisterRenderPipelinesEvent e) { e.registerPipeline(PIPELINE); e.registerPipeline(ART); e.registerPipeline(SOLID); e.registerPipeline(CEL); e.registerPipeline(CEL_SOLID); }
+    @SubscribeEvent static void register(RegisterRenderPipelinesEvent e) { e.registerPipeline(PIPELINE); e.registerPipeline(ART); e.registerPipeline(SOLID); e.registerPipeline(CEL); e.registerPipeline(CEL_SOLID); e.registerPipeline(PIXELS); e.registerPipeline(PIXELS_SOLID); }
 
     /** The way to draw this picture in this colour. Dark colours cannot be made of light, so those are painted. */
     static RenderType type(Identifier tex, int rgb) {
         return PLAIN || Math.max(Math.max(rgb >> 16 & 255, rgb >> 8 & 255), rgb & 255) < 0x70 ? RenderTypes.eyes(tex) : TYPES.apply(tex);
     }
     /** The way to draw a painted picture ({@link FxArt}), in which grey is heat; it paints dark tones by itself. */
-    static RenderType art(Identifier tex) { return PLAIN ? RenderTypes.eyes(tex) : cel(tex) ? CELS.apply(tex) : ARTS.apply(tex); }
+    static RenderType art(Identifier tex) { return PLAIN ? RenderTypes.eyes(tex) : pixel(tex) ? PIXEL_ARTS.apply(tex) : cel(tex) ? CELS.apply(tex) : ARTS.apply(tex); }
     /**
      * Draws a painted picture, then marks its thick parts as standing in front of what comes after it: the game draws its
      * clouds last, and they would show through fire and rock. Improved Transparency sorts that out by itself.
      */
     static void solid(net.minecraft.client.renderer.SubmitNodeCollector out, com.mojang.blaze3d.vertex.PoseStack pose, Identifier tex, net.minecraft.client.renderer.SubmitNodeCollector.CustomGeometryRenderer draw) {
         out.submitCustomGeometry(pose, art(tex), draw);
-        if (!PLAIN && !net.minecraft.client.Minecraft.getInstance().options.improvedTransparency().get()) out.order(1).submitCustomGeometry(pose, (cel(tex) ? CEL_SOLIDS : SOLIDS).apply(tex), draw);
+        if (!PLAIN && !net.minecraft.client.Minecraft.getInstance().options.improvedTransparency().get()) out.order(1).submitCustomGeometry(pose, (pixel(tex) ? PIXEL_SOLIDS : cel(tex) ? CEL_SOLIDS : SOLIDS).apply(tex), draw);
     }
     static RenderType type(Identifier tex) { return type(tex, 0xffffff); }
 

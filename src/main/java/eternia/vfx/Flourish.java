@@ -187,16 +187,16 @@ final class Flourish {
                 case ICE -> { mist(x, y, z, r, age, lasts, .5f); chunks(x, y, z, r, age, (int) (8 + 9 * amount), FxArt.ICE); }
                 case SOUND, WIND, HEALING, NATURE -> mist(x, y, z, r, age, lasts, .55f);
                 case FIRE -> {
-                    FxArt.facing(out, pose, s, FxArt.BOOM[pick], frame, x, y, z, r * 1.25f, (seed & 7) * .785f * (big ? 0 : 1), rgb, 1);
+                    FxArt.facing(out, pose, s, FxArt.BOOM[pick], frame, x, y, z, r * 1.25f, 0, rgb, 1);
                     if (big && amount >= 1) for (int i = 0; i < 4; i++) {   // smaller ones break out of it a moment later
                         float late = age - 1.5f - i * 1.1f, turn = i * 1.7f + seed, d = r * .75f; if (late < 0) continue;
-                        FxArt.facing(out, pose, s, FxArt.BOOM[1 - pick], (int) (late / (lasts * .8f) * 24), x + (float) Math.cos(turn) * d, y + r * .22f * (i & 1), z + (float) Math.sin(turn) * d, r * (.5f + .12f * i), turn, rgb, 1);
+                        FxArt.facing(out, pose, s, FxArt.BOOM[1 - pick], (int) (late / (lasts * .8f) * 24), x + (float) Math.cos(turn) * d, y + r * .22f * (i & 1), z + (float) Math.sin(turn) * d, r * (.5f + .12f * i), 0, rgb, 1);
                     }
                     if (age > 3) FxArt.smoke(out, pose, s, (int) (4 + 3 * amount), x, y + r * .3f, z, r * .2f, r * .85f, r * .3f, r * .7f, age - 3, lasts + 8, false, rgb, .5f);
                 }
                 default -> {                                                // one large picture of the element itself, smaller ones thrown out of it
                     var air = FxArt.air(theme); float k = age / (lasts + 2); int tone = FxArt.airTone(theme, rgb);
-                    if (k < 1) FxArt.facing(out, pose, s, air.sheet(), (int) (k * 16), x, y + r * .15f, z, r * (1 + .25f * k), air.rolls() ? (seed & 7) * .785f : 0, tone, 1);
+                    if (k < 1) FxArt.facing(out, pose, s, air.sheet(), (int) (k * 16), x, low ? r * air.foot() : y + r * (air.foot() - .45f), z, r * (1 + .25f * k), air.rolls() ? (seed & 7) * .785f : 0, tone, 1);
                     mist(x, y, z, r, age, lasts, .55f);
                 }
             }
