@@ -40,6 +40,14 @@ Voice.WORLD.say("A mountain smokes", "The volcano to the **south** is awake.").t
 - A STORY message without a title, under its own sender, says **what to do now**. It goes ahead of everything that waits, and
   takes the place of the one before.
 
+## Who goes first
+
+Cards wait in a line, and an urgent one goes ahead: DANGER first, then what to do now in a story, then STAFF and every card with
+a button, then the rest. One of these also takes the place of ordinary news that had its first seconds. A card that was hardly
+read comes back later. An invitation to a hunt goes away when the hunt is over.
+
+On a small screen the cards make room for big words in the middle, and stay above the key tips.
+
 ## What stays where it was
 
 - Replies to a command (`sendSuccess`) stay in the chat: whoever types there reads there.
