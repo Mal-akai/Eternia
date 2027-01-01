@@ -30,7 +30,7 @@ public final class SeaTest {
     public static String test(ServerLevel w) {
         BlockPos at = w.getRespawnData().pos().atY(200); w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 2);
         var said = new java.util.ArrayList<String>();
-        for (var one : List.<java.util.function.Function<Arena, String>>of(SeaTest::gulpepper, SeaTest::voltaire, SeaTest::southpaw, SeaTest::brrtha, SeaTest::finn, SeaTest::waddlesworth, SeaTest::octavian, SeaTest::chip, SeaTest::meltdown, SeaTest::nightcap, SeaTest::buster, SeaTest::atoll, SeaTest::tuskwell, SeaTest::thermidor, SeaTest::plie, SeaTest::loot, SeaTest::wardrobe, SeaTest::gear, SeaTest::toys)) {
+        for (var one : List.<java.util.function.Function<Arena, String>>of(SeaTest::gulpepper, SeaTest::voltaire, SeaTest::southpaw, SeaTest::brrtha, SeaTest::finn, SeaTest::waddlesworth, SeaTest::octavian, SeaTest::chip, SeaTest::meltdown, SeaTest::nightcap, SeaTest::buster, SeaTest::atoll, SeaTest::tuskwell, SeaTest::thermidor, SeaTest::plie, SeaTest::beamer, SeaTest::aurora, SeaTest::woolworth, SeaTest::jormungarry, SeaTest::kraig, SeaTest::finds, SeaTest::loot, SeaTest::wardrobe, SeaTest::gear, SeaTest::toys)) {
             var a = new Arena(w, at);
             try { a.build(Blocks.SNOW_BLOCK); said.add(one.apply(a)); }
             catch (Exception e) { e.printStackTrace(); said.add("FAILED: " + e); }
@@ -195,6 +195,62 @@ public final class SeaTest {
         Plie b = a.boss("plie"); var foe = a.golem(0, 4); hate(b, foe); step(b); check(b.light() != null, "no light"); foe.snapTo(b.light().add(8, 0, 0)); near(a.blow(b, foe, 20), 5, "a blow from the dark"); foe.snapTo(b.light()); near(a.blow(b, foe, 10), 12, "a blow from the light");
         for (int i = 1; i < Plie.CURTAIN; i++) a.blow(b, foe, 5); step(b); step(b); check(b.stunned(), "the curtain left her " + b.now());
         a.run(b, 120, () -> !b.stunned()); foe.snapTo(a.spot(18, 18)); a.blow(b, foe, 40); float low = b.getHealth(); b.begin(b.moves().get(4)); for (int i = 0; i < 38; i++) { hate(b, foe); step(b); } check(b.getHealth() > low, "her bow gave nothing back"); return "Plie lost the audience";
+    }
+    /** Its helpers too; the world does not tick them while a test runs. */
+    private static void both(Arena a, Boss b) { step(b); for (Minion m : Minion.of(a.w, b)) { m.tickCount++; m.tick(); } }
+    private static void cut(Arena a, Minion m, LivingEntity by, float amount) { m.damageCooldownTime = 0; m.hurtServer(a.w, a.w.damageSources().mobAttack(by), amount); }
+    /** At half its health a boss of high level changes its ways. */
+    private static void fury(Arena a, Elder b, LivingEntity foe) { b.calm(); b.begin(Boss.NONE); hate(b, foe); b.setHealth(b.getMaxHealth() * .4f); b.wait = 9; step(b); check(b.furious(), b.spec().id + " stays calm at half its health"); }
+    private static String beamer(Arena a) {
+        Beamer b = a.boss("beamer"); var foe = a.golem(0, 8); hate(b, foe); near(a.blow(b, foe, 20), 10, "a blow on his stone"); rest(foe); b.begin(b.moves().get(2)); a.run(b, 118, () -> { hate(b, foe); return foe.getHealth() < 1000; }); check(foe.getHealth() < 1000 && foe.isOnFire(), "the beam missed"); foe.clearFire();
+        b.reflect(foe, Beamer.GUARD); step(b); check(!b.stunned(), "one guard dazzled him"); b.reflect(foe, Beamer.PARRY); step(b); step(b); check(b.stunned(), "three did not dazzle him"); near(a.blow(b, foe, 10), 20, "a blow while he is dazzled"); fury(a, b, foe); return "Old Beamer was dazzled";
+    }
+    private static String aurora(Arena a) {
+        Aurora b = a.boss("aurora"); var foe = a.golem(0, 5); hate(b, foe); both(a, b); var m = b.boris(); check(m != null, "she has no brother"); boolean his = b.his(); Runnable swap = () -> { };
+        float was = b.getHealth(); b.damageCooldownTime = 0; cut(a, m, foe, 10); float viaHim = was - b.getHealth(); float viaHer = a.blow(b, foe, 10); near(his ? viaHim : viaHer, 10, "the one who shines"); check((his ? viaHer : viaHim) == 0, "the dull one lost " + (his ? viaHer : viaHim));
+        for (int i = 0; i < 200 && b.his() == his; i++) { hate(b, foe); both(a, b); foe.setHealth(1000); foe.snapTo(a.spot(0, 5)); } check(b.his() != his, "the light stays where it is");
+        // They wait on both sides; whoever stays is hit, whoever steps out sees them meet.
+        for (boolean stays : new boolean[]{true, false}) {
+            b.calm(); b.begin(Boss.NONE); rest(foe); foe.snapTo(a.spot(0, 0)); b.snapTo(a.spot(0, 7)); m.snapTo(a.spot(0, -7)); hate(b, foe); b.begin(b.moves().get(3));
+            for (int i = 0; i < 60 && !b.stunned() && foe.getHealth() == 1000; i++) { hate(b, foe); both(a, b); if (!stays && b.now() == b.moves().get(3) && b.ticksIn() == 16) foe.snapTo(a.spot(6, 0)); foe.damageCooldownTime = 0; }
+            check(stays ? foe.getHealth() < 1000 && !b.stunned() : b.stunned() && foe.getHealth() == 1000, (stays ? "he stayed: " : "he stepped aside: ") + b.now() + ", he has " + foe.getHealth() + ", they are " + b.position().distanceTo(m.position()) + " apart");
+        }
+        was = b.getHealth(); b.damageCooldownTime = 0; cut(a, m, foe, 10); near(was - b.getHealth(), 15, "the brother, stunned"); fury(a, b, foe); m.tick(); b.discard(); m.tick(); check(m.isRemoved(), "the brother stayed"); return "Aurora and Boris bumped heads";
+    }
+    private static String woolworth(Arena a) {
+        Woolworth b = a.boss("woolworth"); var foe = a.golem(0, 12); hate(b, foe); near(a.blow(b, foe, 20), 12, "a blow on his wool"); b.face(foe.position(), 360); var p = b.prop(a.w, SeaBosses.ICE_PILLAR, a.spot(0, 8)); check(b.sheltered(a.w, foe), "no shelter behind a pillar"); foe.snapTo(a.spot(8, 8)); check(!b.sheltered(a.w, foe), "shelter beside a pillar");
+        rest(foe); foe.snapTo(a.spot(0, 10)); b.begin(b.moves().get(2)); for (int i = 0; i < 60; i++) { hate(b, foe); step(b); foe.snapTo(a.spot(0, 10)); } check(foe.getHealth() == 1000, "the blizzard went through the ice: " + foe.getHealth());
+        for (var q : b.props(a.w)) q.discard(); for (int i = 0; i < 40; i++) { hate(b, foe); step(b); foe.damageCooldownTime = 0; } check(foe.getHealth() < 1000, "a calm blizzard");
+        b.calm(); b.begin(Boss.NONE); rest(foe); foe.snapTo(a.spot(0, 14)); b.snapTo(a.spot(0, -6)); b.face(foe.position(), 360); b.prop(a.w, SeaBosses.ICE_PILLAR, a.spot(0, 4)); b.begin(b.moves().get(3)); a.run(b, 90, () -> { hate(b, foe); return b.stunned(); }); check(b.stunned() && foe.getHealth() == 1000, "the pillar left him " + b.now()); fury(a, b, foe); return "Woolworth ran into his own ice";
+    }
+    private static String jormungarry(Arena a) {
+        for (int x = -14; x <= 14; x++) for (int z = -14; z <= 14; z++) for (int y = 0; y < 5; y++) a.w.setBlock(a.at.offset(x, y, z), Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS);
+        Jormungarry b = a.boss("jormungarry"); var foe = a.golem(0, 5); hate(b, foe); both(a, b); check(b.parts().size() == Jormungarry.PARTS, b.parts().size() + " pieces of body"); near(a.blow(b, foe, 10), 10, "a blow"); float had = b.getHealth(); b.damageCooldownTime = 0; cut(a, b.parts().get(2), foe, 10); near(had - b.getHealth(), 10, "a blow on his body");
+        for (boolean fights : new boolean[]{false, true}) {
+            b.calm(); b.begin(Boss.NONE); rest(foe); foe.snapTo(a.spot(0, 0)); b.snapTo(a.spot(0, 5)); hate(b, foe); b.begin(b.moves().get(1)); double off = 0;
+            for (int i = 0; i < 116 && !b.stunned(); i++) { hate(b, foe); both(a, b); foe.snapTo(a.spot(0, 0)); foe.damageCooldownTime = 0; if (i > 30 && b.now() == b.moves().get(1)) off = Math.max(off, Math.abs(b.position().subtract(b.middle()).horizontalDistance() - Jormungarry.ring(b.ticksIn()))); if (fights && i >= 40 && i % 4 == 0) near(a.blow(b, foe, 10), 10, "from the inside"); }
+            check(off < .8, "he leaves his ring by " + off); check(fights == b.stunned(), (fights ? "five blows from the inside" : "nothing") + " left him " + b.now()); if (!fights) check(foe.getHealth() < 1000 - b.spec().attack() * 2, "the ring only took " + (1000 - foe.getHealth()));
+        }
+        fury(a, b, foe); return "Jormungarry choked on his own tail";
+    }
+    private static String kraig(Arena a) {
+        Kraig b = a.boss("kraig"); var foe = a.golem(0, 9); hate(b, foe); b.begin(b.moves().get(0)); for (int i = 0; i < 20; i++) { hate(b, foe); both(a, b); } check(b.arms().size() == Kraig.ARMS, b.arms().size() + " arms"); near(a.blow(b, foe, 50), 5, "a blow on his head past six arms");
+        rest(foe); int n = 0; while (n++ < 300 && foe.getHealth() == 1000) { hate(b, foe); both(a, b); foe.snapTo(a.spot(0, 9)); } check(foe.getHealth() < 1000, "no arm came down");
+        fury(a, b, foe); boolean held = false; for (n = 0; n < 600 && !held; n++) { hate(b, foe); both(a, b); foe.snapTo(a.spot(0, 9)); foe.setHealth(1000); for (var m : b.arms()) held |= b.held(m) == foe; } check(held, "no arm took hold"); var it = b.arms().stream().filter(m -> b.held(m) == foe).findFirst().orElseThrow(); cut(a, it, foe, 9); check(b.held(it) == null, "a struck arm holds on");
+        b.calm(); for (var m : List.copyOf(b.arms())) for (int i = 0; i < 9 && m.isAlive() && !m.isRemoved(); i++) cut(a, m, foe, 9); check(b.arms().isEmpty(), b.arms().size() + " arms left"); hate(b, foe); step(b); step(b); check(b.stunned(), "without arms he is " + b.now()); near(a.blow(b, foe, 10), 15, "a blow on his head"); return "Kraig ran out of arms";
+    }
+    private static String finds(Arena a) {
+        var p = Mock.join(a.w, "collector", a.at.getX() + .5, a.at.getY(), a.at.getZ() + .5); int done = 0;
+        try {
+            for (var h : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(h).setBaseValue(0); p.setOnGround(true); LivingEntity one = a.golem(0, 4); p.setLastHurtMob(one);
+            for (Object[] o : new Object[][]{{"high_beam", 42, SeaFinds.BEAM * 5, 4, 0f}, {"northern_lights", 24, SeaFinds.FOX * 2, 4, 20f}, {"foxfire", 101, 12.0, 4, 20f}, {"cold_snap", 100, 20.0, 4, 0f}, {"instant_pillar", 12, 16.0, 4, 20f}, {"full_circle", 41, SeaFinds.CRUSH, 4, 20f}, {"bottled_tide", 18, 12.0, 4, 0f}, {"seventh_arm", 60, SeaFinds.ARM * 1.3, 5, 30f}, {"angry_bottle", 12, 14.0, 4, 20f}}) {
+                rest(one); one.snapTo(a.spot(0, (int) o[3])); one.setDeltaMovement(Vec3.ZERO); p.snapTo(a.spot(0, 0)); p.setYRot(0); p.setYHeadRot(0); p.setXRot((float) o[4]); use(a, p, (String) o[0]);
+                for (int i = 0; i < (int) o[1]; i++) { SeaGear.pass(); one.damageCooldownTime = 0; one.setDeltaMovement(Vec3.ZERO); for (Minion m : a.w.getEntitiesOfClass(Minion.class, new AABB(a.at).inflate(30))) m.tick(); } double did = 1000 - one.getHealth(), want = (double) o[2]; check(did > want * .7 && did < want * 2.2, o[0] + " did " + did + " instead of " + want); done++; for (int i = 0; i < 180; i++) SeaGear.pass();
+            }
+            rest(one); p.snapTo(a.spot(0, 2)); use(a, p, "fog_in_a_jar"); pass(3); check(one.hasEffect(MobEffects.BLINDNESS) && p.hasEffect(MobEffects.INVISIBILITY), "no fog"); done++; pass(130);
+            var armour = java.util.Map.of(SeaBosses.KEEPERS_CAP.get(), MobEffects.NIGHT_VISION, SeaBosses.TWO_SCARF.get(), MobEffects.JUMP_BOOST); for (var e : armour.entrySet()) { p.removeAllEffects(); var i = new ItemStack(e.getKey()); p.setItemSlot(p.getEquipmentSlotForItem(i), i); SeaFinds.worn(p, a.w); check(p.hasEffect(e.getValue()), i + " does nothing"); done++; }
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(SeaBosses.WOOLLY_HAT.get())); p.setTicksFrozen(100); SeaFinds.worn(p, a.w); check(p.getTicksFrozen() == 0, "cold under the hat"); done++; return done + " finds of theirs work";
+        } finally { Mock.leave(p); }
     }
     /** What each full set does for its wearer. */
     private static String wardrobe(Arena a) {
