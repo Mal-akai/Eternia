@@ -48,6 +48,8 @@ final class FunClient {
         CHEERS.add(c);
     }
     static boolean cheering() { return !CHEERS.isEmpty(); }
+    static boolean seen() { return !CHEERS.isEmpty() && cheerAt > 0; }
+    static int tip() { return hint == null ? -1 : Minecraft.getInstance().getWindow().getGuiScaledHeight() - 100; }
     static void hint(Coach.Hint h) { hint = h; hintAt = System.currentTimeMillis(); }
 
     private static void draw(GuiGraphicsExtractor g, DeltaTracker partial) {

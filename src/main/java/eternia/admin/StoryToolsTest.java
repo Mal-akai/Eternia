@@ -114,8 +114,24 @@ public final class StoryToolsTest {
             stand(amy, o.getX() + 10.5, o.getY(), o.getZ() + 6.5); amy.setShiftKeyDown(true); for (int i = 0; i < 3; i++) Quests.tick(amy); amy.setShiftKeyDown(false);
             Quests.tick(bob); check(Quests.running(amy).isEmpty() && Quests.running(bob).isEmpty() && Quests.over(made.quest(hunt)), "two winners"); check(Quests.barred(bob, hunt) != null, "the hunt goes on");
 
+            // Two hunts at once: both can be dug up, one after the other.
+            var hunts = new ArrayList<String>();
+            for (int i = 0; i < 2; i++) { stand(op, o.getX() + 10.5 - i * 8, o.getY(), o.getZ() + 6.5); make(op, "quest hunt"); hunts.add(page.substring(6)); make(op, "quest " + hunts.get(i) + " open"); Quests.start(bob, hunts.get(i)); }
+            check(Quests.running(bob).containsAll(hunts), "can't be on two hunts"); bob.setShiftKeyDown(true);
+            for (int i = 0; i < 2; i++) { stand(bob, o.getX() + 10.5 - i * 8, o.getY(), o.getZ() + 6.5); for (int n = 0; n < 3; n++) Quests.tick(bob); check(!Quests.running(bob).contains(hunts.get(i)), "could not dig up hunt " + (i + 1) + " of two"); }
+            bob.setShiftKeyDown(false);
+
+            // Two fight side by side and only the first may win: it is the one who struck the last blow.
+            stand(op, o.getX() + .5, o.getY(), o.getZ() + 9.5); make(op, "quest new " + who); String race = page.substring(6); make(op, "quest " + race + " title The last rat"); make(op, "quest " + race + " winners");
+            make(op, "step new " + race + " fight"); String rat = "step " + race + " " + page.substring(page.lastIndexOf('/') + 1) + " "; make(op, rat + "foe minecraft:zombie"); make(op, rat + "count 1"); make(op, "quest " + race + " open");
+            for (var p : List.of(bob, amy)) { stand(p, o.getX() + 2.5, o.getY(), o.getZ() + 9.5); Quests.start(p, race); }
+            Quests.fights(s); var rats = Quests.foes(l, Made.steps(made.quest(race)).getFirst()); check(!rats.isEmpty(), "no rat came");
+            if (!rats.isEmpty()) rats.getFirst().hurtServer(l, l.damageSources().playerAttack(amy), 9999);
+            var won = made.quest(race).getCompoundOrEmpty("done").keySet(); check(won.equals(java.util.Set.of(amy.getStringUUID())), "a shared fight has the wrong winner: " + won); check(Quests.running(bob).isEmpty() && Quests.running(amy).isEmpty(), "the race goes on");
+
             // Gone is gone.
             make(op, "char " + who + " remove"); check(MadeFolk.body(s, who) == null && made.missing(made.quest(quest)) != null, "she is still there"); MadeFolk.look(s);
+            Quests.start(amy, quest); check(Quests.views(amy).stream().anyMatch(v -> v.goal().contains("being changed")), "Amy is sent to nobody"); Quests.drop(amy, quest);
             check(StoryPages.run(op, "char 99999 name x").startsWith("!") && StoryPages.run(op, "nonsense").startsWith("!") && StoryPages.run(op, "step " + quest).startsWith("!"), "nonsense was accepted");
         } catch (Exception e) { BAD.add(e.toString()); org.slf4j.LoggerFactory.getLogger("EterniaAdmin").error("story tools test", e); }
         finally {

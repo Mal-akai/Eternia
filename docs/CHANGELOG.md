@@ -8,6 +8,17 @@ Author: Claude. Requested by GOD/Noxys. [STORY.md](STORY.md).
 - It **replaces A Cold Morning** and the Ember Rose. The Empty Box in Ordel stays.
 - **What to do next in a story** no longer waits behind other messages: it comes first, and only the newest one shows.
 
+# Stories, hunts and messages with several players — 1 Jan 2027
+
+Author: Claude. GOD left the choices to Claude. Found by playing them with three players at once.
+
+- **Two treasure hunts at once** can both be dug up. Before, nobody could finish either one.
+- **Only the first one wins** now really means one winner, also when two people fight side by side.
+- **Invitations to a hunt or an event** show right away. They could come minutes late, after the hunt was over.
+- **Messages no longer cover** the key tips or the big words in the middle of a small screen.
+- When the staff take out a character you had to talk to, your quest **says so**, and no longer sends you to "?".
+- New players arrive in Veyr **side by side**, not inside each other.
+
 # Effects drawn like a cartoon — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
