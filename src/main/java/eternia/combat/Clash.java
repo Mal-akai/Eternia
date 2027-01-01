@@ -104,7 +104,7 @@ public final class Clash {
         bus.addListener(EventPriority.LOWEST, Clash::soften);
         bus.addListener(EventPriority.LOWEST, Clash::coming);
         bus.addListener(Clash::hurt);
-        bus.addListener(EventPriority.LOWEST, (LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) died(p); });
+        bus.addListener(EventPriority.LOWEST, (LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) died(p, e.getSource()); });
         bus.addListener(EventPriority.HIGHEST, (PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) left(p); });
         bus.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) returned(p); });
         bus.addListener(EventPriority.LOW, Clash::held);
@@ -160,7 +160,7 @@ public final class Clash {
     }
     static void practised(ServerPlayer p) { var f = fight(p); if (f != null && f.foe == net.minecraft.util.Util.NIL_UUID) over(p); p.setData(practising, false); }
     /** Known to the player's own client: this fight is only practice. */
-    static boolean practising(Player p) { return p.getExistingData(practising).orElse(false); }
+    public static boolean practising(Player p) { return p.getExistingData(practising).orElse(false); }
     /** For launch tests that measure one blow after the other: breath back, and no fight remembered. */
     public static void fresh(ServerPlayer p) { Guard.forget(p); }
 
@@ -168,7 +168,7 @@ public final class Clash {
 
     private static void swing(AttackEntityEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || Moves.striking() == p) return;
-        boolean player = e.getTarget() instanceof ServerPlayer o && o != p && p.canHarmPlayer(o) && !o.isCreative();
+        boolean player = e.getTarget() instanceof ServerPlayer o && o != p && p.canHarmPlayer(o) && !o.isCreative() && eternia.death.Zones.fair(p, o);   // a friend in the way, where nobody can be hurt, costs nothing
         var f = fight(p);
         if (!player && f == null) return;
         float full = p.getAttackStrengthScale(.5f);
@@ -274,8 +274,19 @@ public final class Clash {
 
     // ---- how it ended ----------------------------------------------------------------------------------------------
 
-    private static void died(ServerPlayer p) {
+    /** Killed by a monster while a friend's blade had only grazed them: nobody won that, and nobody may loot them. */
+    private static final java.util.Set<ServerPlayer> GRAZED = java.util.Collections.newSetFromMap(new WeakHashMap<>());
+    static final float GRAZE = .4f;
+    public static boolean grazed(ServerPlayer p) { return GRAZED.contains(p); }
+    private static void died(ServerPlayer p, DamageSource src) {
         var f = fight(p);
+        if (f != null && src.getEntity() instanceof LivingEntity m && !(m instanceof Player) && (float) f.took.values().stream().mapToDouble(x -> x).sum() < p.getMaxHealth() * GRAZE) {
+            GRAZED.add(p);
+            if (p.connection != null) PacketDistributor.sendToPlayer(p, new Recap(List.of()));
+            for (var id : List.copyOf(f.foes.keySet())) if (p.level().getServer().getPlayerList().getPlayer(id) instanceof ServerPlayer o) done(o, p);
+            over(p);
+            return;
+        }
         var by = f == null ? null : p.level().getServer().getPlayerList().getPlayer(f.foe);
         if (f != null && !f.coming.isEmpty()) {
             f.took.merge(f.coming, f.amount, Float::sum); f.struck++; f.coming = "";
@@ -361,11 +372,15 @@ public final class Clash {
         for (var id : all) if (p.level().getServer().getPlayerList().getPlayer(id) instanceof ServerPlayer by && by.isAlive() && by.level() == p.level() && by.distanceTo(p) <= NEAR) return by;
         return null;
     }
+    private static ServerPlayer fleeing;
+    /** Whether this player dies because they leave a fight right now: their things drop, there will be no body. */
+    public static boolean fleeing(ServerPlayer p) { return fleeing == p; }
     static void flee(ServerPlayer p, Fight f) {
         var by = close(p, f);
         if (by == null) return;
         p.setHealth(0);
-        p.die(p.damageSources().playerAttack(by));
+        fleeing = p;
+        try { p.die(p.damageSources().playerAttack(by)); } finally { fleeing = null; }
         saved(p).putString(FLED, by.getScoreboardName());
     }
     static Fight now(ServerPlayer p, ServerPlayer foe) { meet(p, foe); return fight(p); }
@@ -379,5 +394,6 @@ public final class Clash {
         if (who.isEmpty()) return;
         saved(p).remove(FLED);
         Voice.DANGER.say("You left in the middle of a fight", "That counts as **giving up**, so **" + who + "** won. Wait **10 seconds** after the last hit before you leave.").to(p);
+        if (!p.isAlive()) eternia.death.Fallen.gaveUp(p);
     }
 }

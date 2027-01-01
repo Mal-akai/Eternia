@@ -85,7 +85,7 @@ public final class Quests {
         });
         game.addListener(EventPriority.LOWEST, (LivingDeathEvent e) -> { if (e.getEntity().level() instanceof ServerLevel l) beaten(l, e.getEntity(), e.getSource().getEntity()); });
         game.addListener((EntityJoinLevelEvent e) -> { if (e.loadedFromDisk() && e.getEntity().entityTags().contains(FOE)) e.setCanceled(true); });
-        game.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { String id = e.getEntity().getStringUUID(); DIGGING.keySet().removeIf(k -> k.startsWith(id)); FAR.keySet().removeIf(k -> k.startsWith(id)); });
+        game.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { String id = e.getEntity().getStringUUID(); DIGGING.keySet().removeIf(k -> k.startsWith(id)); FAR.keySet().removeIf(k -> k.startsWith(id)); FELL.keySet().removeIf(k -> k.startsWith(id)); });
         game.addListener(Quests::commands);
     }
 
@@ -120,6 +120,8 @@ public final class Quests {
 
     // ---- where a player is ----
 
+    /** Who was beaten in a fight that has a place, and where: while the others fight on there, it counts for them too. */
+    private static final Map<String, net.minecraft.world.phys.Vec3> FELL = new HashMap<>();
     private static String key(ServerPlayer p, String q) { return p.getStringUUID() + q; }
     private static MinecraftServer server(ServerPlayer p) { return p.level().getServer(); }
     public static List<String> running(ServerPlayer p) { return List.copyOf(p.getData(DATA).getCompoundOrEmpty("on").keySet()); }
@@ -220,6 +222,7 @@ public final class Quests {
         Voice.STORY.say("Somebody was faster", "**" + quest.getStringOr("title", "?") + "** is over.").to(p); drop(p, q); return true;
     }
     private static void reward(ServerPlayer p, String q, CompoundTag quest) {
+        FELL.remove(key(p, q));
         var s = server(p); var made = Made.of(s); String title = quest.getStringOr("title", "?"), name = p.getGameProfile().name();
         // Whoever tries their own closed quest does not count, and wins nothing from the others.
         boolean counts = quest.getBooleanOr("open", false);
@@ -236,13 +239,14 @@ public final class Quests {
         Fun.cheer(p, "DONE!", "**" + title + "**", GOLD);
         Fun.confetti(p.level(), p.position().add(0, 1.5, 0), 40);
         sound(p, SoundEvents.PLAYER_LEVELUP, .7f, 1.1f);
-        Voice.STORY.say(title, got.isEmpty() ? "You finished it." : "{+You got " + String.join(", ", got) + ".}").from("The end").to(p);
+        int place = quest.getIntOr("won", 0); String came = counts && quest.getIntOr("winners", 0) > 1 ? "**You came " + place + (place == 1 ? "st" : place == 2 ? "nd" : place == 3 ? "rd" : "th") + ".** " : "";
+        Voice.STORY.say(title, came + (got.isEmpty() ? "You finished it." : "{+You got " + String.join(", ", got) + ".}")).from("The end").to(p);
         if (!counts || !over(quest)) return;
         int most = quest.getIntOr("winners", 0);
         for (var o : s.getPlayerList().getPlayers()) if (o != p) { if (running(o).contains(q)) drop(o, q); Voice.STAFF.say(title, "**" + name + "** " + (most == 1 ? "was first." : "took the last prize.") + " It is over.").from("The hunt is over").to(o); }
     }
     /** Ends a quest for one player without a reward. */
-    public static void drop(ServerPlayer p, String q) { save(p, q, null); refresh(p); }
+    public static void drop(ServerPlayer p, String q) { FELL.remove(key(p, q)); save(p, q, null); refresh(p); }
 
     // ---- things to bring ----
 
@@ -271,6 +275,7 @@ public final class Quests {
             if (late(p, q)) continue;
             var step = step(p, q); int id = step.getIntOr("id", 0);
             if (on(p, q).getIntOr("step", 0) != id) { begin(p, q, Made.find(Made.steps(quest), id)); tell(p, q, ""); continue; }   // theirs was taken out
+            if (fighting(p, step) && on(p, q).getIntOr("n", 0) >= step.getIntOr("count", 1)) { finish(p, q, id); continue; }   // the others won it while they lay there
             if (!Made.placed(step) || Made.level(server(p), step) != p.level()) continue;
             var at = Made.at(step); double flat = Math.hypot(at.x - p.getX(), at.z - p.getZ()), high = Math.abs(at.y - p.getY());
             switch (step.getStringOr("kind", "")) {
@@ -333,7 +338,8 @@ public final class Quests {
     private static void send(ServerPlayer p, CompoundTag s) {
         var l = p.level(); var kind = Made.foe(s.getStringOr("foe", "")); if (kind == null) return;
         if (!(kind.create(l, EntitySpawnReason.EVENT) instanceof Mob m)) return;
-        m.addTag(FOE); m.addTag(tag(s.getIntOr("id", 0))); var r = l.getRandom(); var middle = Made.block(s);
+        // As strong as whoever made the quest meant it to be.
+        m.addTag(FOE); m.addTag(tag(s.getIntOr("id", 0))); eternia.progress.Awakened.ordinary(m); var r = l.getRandom(); var middle = Made.block(s);
         for (int i = 0; i < 40; i++) {
             var q = middle.offset(r.nextInt(13) - 6, 0, r.nextInt(13) - 6);
             for (int dy = 2; dy >= -3; dy--) {
@@ -349,7 +355,7 @@ public final class Quests {
         m.discard();
     }
     private static void beaten(ServerLevel l, LivingEntity dead, Entity by) {
-        if (dead instanceof Player) return;
+        if (dead instanceof Player) { if (dead instanceof ServerPlayer p) fell(p); return; }
         String kind = Made.key(dead.getType());
         var all = new ArrayList<>(l.players());
         if (by instanceof ServerPlayer first && all.remove(first)) all.addFirst(first);   // where only one can win, it is the one who struck
@@ -357,9 +363,24 @@ public final class Quests {
             var s = step(p, q); if (!fighting(p, s)) continue;
             if (Made.placed(s) ? dead.entityTags().contains(tag(s.getIntOr("id", 0))) && p.distanceToSqr(dead) < CREDIT * CREDIT : by == p && kind.equals(s.getStringOr("foe", ""))) count(p, q, s);
         }
+        if (!FELL.isEmpty() && dead.entityTags().contains(FOE)) for (var p : List.copyOf(l.getServer().getPlayerList().getPlayers())) for (String q : running(p)) {
+            var s = step(p, q); if (!fighting(p, s) || !Made.placed(s) || !dead.entityTags().contains(tag(s.getIntOr("id", 0))) || !(FELL.get(key(p, q)) instanceof net.minecraft.world.phys.Vec3 at) || at.distanceTo(Made.at(s)) > GONE) continue;
+            if (p.level() != l || !p.isAlive() || p.distanceToSqr(dead) >= CREDIT * CREDIT) count(p, q, s);   // whoever is back was counted above
+        }
     }
+    private static void fell(ServerPlayer p) {
+        for (String q : running(p)) {
+            var s = step(p, q); if (!fighting(p, s) || !Made.placed(s) || Made.level(server(p), s) != p.level() || p.position().distanceTo(Made.at(s)) > GONE) continue;
+            FELL.put(key(p, q), Made.at(s));
+            boolean more = p.level().players().stream().anyMatch(o -> o != p && o.isAlive() && running(o).contains(q) && fighting(o, step(o, q)) && o.position().distanceTo(Made.at(s)) <= GONE);
+            if (more) Voice.STORY.say("The others fight on", "{+It counts for you too}, until they win or fall.").from(Made.of(server(p)).quest(q).getStringOr("title", "?")).to(p);
+        }
+    }
+    /** Whether something is handed over at the end of this step. */
+    private static boolean keeps(ServerPlayer p, String q, CompoundTag s) { return s.contains("give") || Made.steps(Made.of(server(p)).quest(q)).getLast().getIntOr("id", 0) == s.getIntOr("id", 0); }
     private static void count(ServerPlayer p, String q, CompoundTag s) {
         var t = on(p, q).copy(); int n = t.getIntOr("n", 0) + 1, of = s.getIntOr("count", 1); t.putInt("n", n); save(p, q, t);
+        if (n >= of && !p.isAlive() && keeps(p, q, s)) return;   // whoever wakes up first has hands to take it
         if (n >= of) finish(p, q, s.getIntOr("id", 0)); else { p.sendOverlayMessage(Emphasis.CHAT.of("**" + n + " of " + of + "** beaten")); refresh(p); }
     }
 

@@ -154,6 +154,8 @@ public final class Fallen {
         tellScreen(p, DeathNet.NO_BODY);   // until there is one
     }
     /** What the line on the death screen goes by. */
+    /** For the death screen of somebody who left in the middle of a fight and comes back. */
+    public static void gaveUp(ServerPlayer p) { tellScreen(p, DeathNet.GAVE_UP); }
     private static void tellScreen(ServerPlayer p, int zone) { if (p.connection != null) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new DeathNet.Here(zone)); }
     /** How fast the Reaper is: 0 for a first death, up to {@link #WORST}. */
     static int streak(ServerPlayer p) { var d = data(p); return p.level().getGameTime() - d.getLongOr("last", -MEMORY) < MEMORY ? d.getIntOr("streak", 0) : 0; }

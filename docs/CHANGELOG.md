@@ -9,6 +9,20 @@ Author: Claude. Claude's own idea, not confirmed by GOD. Everything about it: [S
 - **Lay a flower** at a hero's feet for a little luck. The hero hears of it.
 - **/statues** shows where they stand. Operators can honour anybody, or turn all of it off with **/statues off**.
 
+# The newest version, played by three new players — 1 Jan 2027
+
+Author: Claude. GOD left the choices to Claude. Found by playing a new world with three players at once.
+
+- **Garran has time for everybody.** While one player had a practice fight with him, nobody else could start or finish the first story.
+- **The first story teaches the dodge,** and Garran offers practice at the end.
+- **Fall in a quest's fight and your part still counts:** when the others win, you get the prize too.
+- **No surprise bosses in quests.** The creatures of a story or quest are as strong as they were meant to be.
+- **"You beat ..." only when you did.** If a monster kills your friend, you didn't win, and you can't loot them.
+- **Hitting a friend by accident in a city** no longer takes your breath.
+- **Races tell you your place:** 1st, 2nd or 3rd.
+- **If you left a fight and lost,** the game no longer says your things are safe.
+- New players who come in at the same second **stand side by side**, also in a brand-new world.
+
 # Practise fighting: "Fight me!" — 1 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys (the sparring partner is Claude's idea). Rules: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#practising-alone-a-sparring-partner).

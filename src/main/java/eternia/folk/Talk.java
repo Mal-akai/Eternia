@@ -47,7 +47,7 @@ final class Talk {
     private static final Map<UUID, Page> OPEN = new HashMap<>();
 
     static void open(ServerPlayer p, AbstractVillager v) {
-        if (p.isSpectator() || !v.isAlive() || eternia.combat.Spar.on(v)) return;
+        if (p.isSpectator() || !v.isAlive() || eternia.combat.Spar.with(p, v)) return;
         var who = Persona.of(v);
         if (OPEN.get(p.getUUID()) instanceof Page old && old.with != v) close(p);
         if (v instanceof Citizen c) c.talkTo(p);

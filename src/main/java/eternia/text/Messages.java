@@ -74,7 +74,7 @@ public final class Messages {
             life = Mth.clamp(2600 + letters * 62, 4200, 14000);
             if (!acts.isEmpty()) life = Math.max(life, 20000);
         }
-        boolean urgent() { return voice == Voice.DANGER || !acts.isEmpty(); }
+        boolean urgent() { return voice == Voice.DANGER || voice != Voice.STORY && !acts.isEmpty(); }
         boolean same(Card c) { return voice == c.voice && title.equals(c.title) && sender.equals(c.sender) && text.getString().equals(c.text.getString()); }
         /** What to do now in a story: only the newest counts, and it doesn't wait behind other news. */
         boolean goal() { return voice == Voice.STORY && title.isEmpty() && sender.equals(voice.sender); }
@@ -204,7 +204,7 @@ public final class Messages {
         boolean wait = mc.gui.screen() != null && !(mc.gui.screen() instanceof ChatScreen);
         // Nobody can read a letter with a sword at their throat: in a fight with a player only danger and questions show.
         boolean fight = eternia.combat.Clash.known(mc.player);
-        if (fight) for (int i = SHOWN.size() - 1; i >= 0; i--) if (!SHOWN.get(i).urgent()) { var c = SHOWN.remove(i); if (c.age < c.life * .6f) { c.age = 0; c.y = -1; WAITING.addFirst(c); } }
+        if (fight) for (int i = SHOWN.size() - 1; i >= 0; i--) if (!SHOWN.get(i).urgent()) { var c = SHOWN.remove(i); if (c.age < c.life * .6f) { c.age = 0; c.y = -1; queue(c, true); } }
         if (fight && !OMENS.isEmpty()) OMENS.peek().age = 0;   // told again when it is over
         else if (!wait) omen(g, mc, step);
         // On a large interface the messages are one step smaller than the rest: still whole pixels, and the view stays open.

@@ -16,7 +16,7 @@
      "pages": ["A flame? You want one of my **roses**. The ground is warm here, and some of them drink too much of it. {+They burn. They don't mind.}", "But I can't get to them! A cart of snow tipped over, and now there are **Rime Buds** in my flowers. They're ice, and they bite. I have a rake. {-The rake lost.}"],
      "done": "I'll get rid of them", "reply": "You will? They're **right here in the garden**. Use your power! And mind the tulips.",
      "note": "**Willa** grows roses that burn. Ice got into her garden."},
-    {"id": "buds", "kind": "fight", "at": "garden", "foe": "rime_bud", "count": 4, "goal": "Smash **4 Rime Buds**. Hit them with your **sword**, and press <key.eternia.ability_1> to use your **power**. {-Hurt?} Step back and eat something.",
+    {"id": "buds", "kind": "fight", "at": "garden", "foe": "rime_bud", "count": 4, "goal": "Smash **4 Rime Buds** with your **sword**. <key.eternia.ability_1> is your **power**. <key.eternia.dodge> is a **dodge**: for a moment {+nothing can hit you}. {-Hurt?} Step back and eat.",
      "note": "Your first fight. You smashed the **Rime Buds** with your sword and your power."},
     {"id": "flame", "kind": "talk", "to": "willa", "goal": "Go back to **Willa**.", "option": "They're gone",
      "pages": ["You did it! And you only stepped on two tulips.", "Here. This one has burned since spring and it's still in a good mood. {+That's your flame.}"],
@@ -42,7 +42,7 @@
      "choices": [
       {"id": "explore", "label": "See the world", "reply": "Good. There are **five more cities**, and wagons that go there. Bring a **bed** and something to eat. {+Now go on, {you}. You're ready.}"},
       {"id": "build", "label": "Build a home", "reply": "Good. Go **past the wall** first, you can't dig in here. Wood, then a roof, then a **bed**, before it gets dark. One day you may even build a city. {+Go on, {you}. You're ready.}"},
-      {"id": "fight", "label": "Fight something big", "reply": "Ha! Good. Start with something **small**, and eat when you're low. Running away is a skill too. {+Go on, {you}. You're ready.}"}],
+      {"id": "fight", "label": "Fight something big", "reply": "Ha! Good. Start with something **small**, and eat when you're low. Want to **practise** first? Say **Fight me!** and I'll show you. {+Nobody gets hurt.} {+Go on, {you}. You're ready.}"}],
      "gives": "eternia:homelight",
      "note": "Garran put it together: your **Homelight**. Wherever you are, it brings you home."}
    ]

@@ -151,6 +151,10 @@ public final class ClashTest {
             var c = Mock.join(l, "third", at.getX() + 3.5, at.getY(), at.getZ() + .5);
             Clash.meet(a, c); hit(a, b); check("two foes", Clash.foes(a, Clash.now(a, b)) == 2, Clash.foes(a, Clash.now(a, b)));
             Clash.done(a, b); check("one fell, one is left", Clash.fighting(a), ""); Clash.done(a, c); check("both fell", !Clash.fighting(a), "");
+            // A friend's blade grazed them, a monster killed them: nobody won that.
+            Clash.meet(a, c); c.getInventory().setItem(5, new ItemStack(Items.DIAMOND, 3)); var beast = net.minecraft.world.entity.EntityTypes.ZOMBIE.create(l, net.minecraft.world.entity.EntitySpawnReason.EVENT);
+            c.setInvulnerableTime(0); c.damageCooldownTime = 0; c.hurtServer(l, c.damageSources().mobAttack(beast), 1000);
+            check("a graze is no victory", !c.isAlive() && Clash.grazed(c) && !Clash.fighting(a), c.getHealth());
             Mock.leave(c);
             sparring(l, at);
             // What the loser is told fits what they did.
