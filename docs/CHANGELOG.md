@@ -14,6 +14,9 @@ Author: Claude. Requested by GOD/Noxys.
 - **Spell effects are now pixel art**, drawn pixel by pixel with many shades instead of flat cartoon shapes.
 - **Gravity** opens a black hole, **space** tears the sky open, **acid** pools and eats itself away, **darkness** burns as black fire, **light** bursts into fine rays, **sound** jumps like a loud note, **healing** climbs in ribbons and leaves, **poison** boils and bubbles.
 - **Fire, water and earth** have new flames, splashes, dust and stone. Punches throw hard slivers of light and grit.
+- **Ice, lightning and wind** keep their designs, now in the same pixels.
+- **Dragon breath**, all 12 elements, and what you see when **you** breathe it. Eyes, moons and triangles are gone from the stream; torn scraps of the element fly in it instead.
+- **Shooting stars**: pixel fire, finer flashes and real billows of smoke where they land.
 
 # Messages that feel real — 1 Jan 2027
 

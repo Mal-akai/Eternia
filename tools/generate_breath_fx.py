@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Original cartoon dragon breath art, one 1024x2048 sheet per element. Writes assets/eternia/textures/fx/breath/.
+"""Original cartoon dragon breath art, one 512x1024 sheet of pixel art per element (the places below are in halves of a pixel). Writes assets/eternia/textures/fx/breath/.
 
 Everything is drawn in five tones (ink, deep, mid, bright, hot) with an ink outline, like a cartoon cel, but as finely as
 a painted film background: strands, facets, cracks, bubbles and foam inside every shape.
@@ -17,7 +17,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from generate_fx_art import S, tiled, OUT as ART
+import generate_fx_art as fx, pixel_art as pixel
+from generate_fx_art import S, tiled
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'assets', 'eternia', 'textures', 'fx', 'breath')
 # ink, deep, mid, bright, hot. Keep in step with eternia.vfx.BreathStyle. Elements follow docs/EFFECT_RULES.md.
@@ -142,12 +143,29 @@ def poly(*shapes):
 def disc(x, y, r): return np.hypot(xx - x, yy - y) < r
 
 _art = {}
-def art(name, frame, cols, rows, wide=0):
-    """One painted picture of the spell effects (heat, thickness), as large as ours are drawn."""
-    if name not in _art: _art[name] = np.asarray(Image.open(os.path.join(ART, name + '.png'))) / 255.
-    a = _art[name]; h, w = a.shape[0] // rows, a.shape[1] // cols; y, x = frame // cols * h, frame % cols * w
-    x += int(w * wide / 2); w -= 2 * int(w * wide / 2)
-    return [np.asarray(Image.fromarray(a[y:y + h, x:x + w, i].astype(np.float32)).resize((C, C), Image.BICUBIC)) for i in (0, 1)]
+def painted(name):
+    """The pictures of a spell effect in tones (tools/pixel_art.py), made 64 pixels wide for this sheet."""
+    if name not in _art:
+        own = {'spray': pixel.spray, 'dust': pixel.dust, 'wisp': pixel.dark, 'flare': pixel.flare, 'pulse': pixel.pulse, 'spiral': pixel.mind, 'splat': pixel.burn, 'puff': pixel.gas}; was, pixel.M = pixel.M, 64
+        if name in own: _art[name] = own[name]()
+        else:
+            got, save_ = [], fx.save; fx.save = lambda n, frames, cols: got.extend(frames); fx.ALL[name](); fx.save = save_
+            _art[name] = pixel.fire(got) if name.startswith('fire') else pixel.blast(got) if name.startswith('boom') else pixel.plain(got, 64, 64, .6 if name == 'static' else .4)
+        pixel.M = was
+    return _art[name]
+def coloured(t, m, tones, e):
+    """Tones of a spell picture in the five colours of a breath. Smoke is the darkest two, and for darkness, which is inside out, the other way round."""
+    k = np.where(t > 7, (t - 8) / 7 * 4, t / 7 * 4); k = 4 - k if e == 'darkness' else np.where(t > 7, k * .33, k); return np.dstack([shades(tones)[np.clip(np.round(k * 2), 0, 8).astype(int)], m * 255]).astype(np.uint8)
+def shades(tones):
+    """The five colours and four between them. Two that would mix to mud (the purple and gold of lightning) keep the darker one instead."""
+    q = np.array(tones, float); wide = lambda c: c.max() - c.min(); out = [q[0]]
+    for a, b in zip(q, q[1:]): mid = (a + b) / 2; out += [a if wide(mid) < .97 * min(wide(a), wide(b)) else mid, b]
+    return np.array(out)
+def crisp(a, tones, cut=.5):
+    """A drawing at half its size in true pixels: nine colours, a little dither where two meet, hard edges."""
+    h, w = a.shape[0] // 2, a.shape[1] // 2; q = a.astype(float).reshape(h, 2, w, 2, 4); k = q[..., 3:] + 1e-3; c = (q[..., :3] * k).sum((1, 3)) / k.sum((1, 3)); al = q[..., 3].mean((1, 3)) / 255; m = al > cut; pal = shades(tones)
+    d = ((c[:, :, None] - pal) ** 2).sum(-1); two = np.argsort(d, -1)[..., :2]; near = np.take_along_axis(d, two, -1); share = near[..., 0] / np.maximum(near.sum(-1), 1e-6); pick = np.where(share > .5 - .22 * (pixel.dither((h, w)) + .5), two[..., 1], two[..., 0])
+    return np.dstack([pal[pick], m * 255]).astype(np.uint8)
 
 def inked(heat, alpha, tones, cover=.35, line=.55, gain=1.):
     """A painted picture turned into a cartoon drawing: clean tones, an ink line round it."""
@@ -156,21 +174,20 @@ def inked(heat, alpha, tones, cover=.35, line=.55, gain=1.):
 def lick(e, k, tones):
     """A flame pointing up the picture, burning thinner and breaking apart from k = 0 to 7."""
     t = k / 7
+    if e == 'darkness': return coloured(*painted('wisp')[3 + int(k * 1.5)], tones, e)
     if e not in ('ice', 'light', 'lightning', 'earth'):
-        heat, a = art('fire_0' if e in ('fire', 'darkness', 'psychic') else 'fire_1', (k * 3 + 2) % 32, 8, 4); eat = .5 + .5 * np.clip(GRAIN[3] * .8, -1, 1)
-        return inked(heat, a - t * .7 * eat, tones, .3, .5, 1.12 - .3 * t)
+        q, m = painted('fire_0' if e in ('fire', 'psychic') else 'fire_1')[(k * 3 + 2) % 32]; return coloured(q, m & (pixel.at(pixel.noise(77, 4), pixel.Y * 1.5, pixel.X * 1.5) > -2.6 + 3.4 * t), tones, e)
     n = np.random.default_rng(7).random(8)                               # hard, straight tongues
     def tongue(x, top, base, w): b = (yy - top) / (base - top); return (b > 0) & (b < 1.1) & (np.abs(xx - x) < w * np.clip(b, 0, 1) ** .85 * np.sqrt(np.clip((1.1 - b) / .4, 0, 1)))
     m = tongue(16, 1 + 5 * t, 27 - 3 * t, 7.5 * (1 - .5 * t))
     for i in range(5): m |= tongue(6 + 5 * i, 9 + 9 * n[i] + 4 * t, 29 - 4 * t, 3.6 * (1 - .6 * t))
     if t > .4: m &= GRAIN[5] < 1.5 - 1.5 * t
-    return cel(m, tones, 1 - np.hypot((xx - 16) / 9, (yy - 23) / 20) + .12 * np.sign(np.sin(xx * 1.4 + yy * .15)), (.36, .6, .8), .05)
+    return crisp(cut(cel(m, tones, 1 - np.hypot((xx - 16) / 9, (yy - 23) / 20) + .12 * np.sign(np.sin(xx * 1.4 + yy * .15)), (.36, .6, .8), .05, .5)), tones)
 
 AIR = {'ice': 'frost', 'light': 'flare', 'darkness': 'wisp', 'air': 'gust', 'earth': 'dust', 'water': 'spray', 'lightning': 'static', 'thunder': 'pulse', 'acid': 'splat', 'psychic': 'spiral', 'poison': 'puff'}
 def puff(e, k, tones):
     """What this breath leaves in the air, from k = 0 to 7: bubbles for poison, something else for every other one."""
-    if e == 'fire': heat, a = art('boom_1', 3 + int(k * 2), 6, 4); return inked(heat, a, tones, .4, .5, 1.05)
-    heat, a = art(AIR[e], 1 + int(k * 1.7), 4, 4, .2 if e == 'poison' else 0); lo, hi = np.percentile(heat[a > .3], (3, 98)) if (a > .3).any() else (0, 1); return inked(np.clip((heat - lo) / (hi - lo), 0, 1) * .95, a, tones, .3, .6)
+    q, m = painted('boom_1')[3 + int(k * 2)] if e == 'fire' else painted(AIR[e])[2 + int(k * 1.7)]; return coloured(q, m, tones, e)
 
 def orb(k, tones):
     """A ball of gathered power: a white heart, currents that wind round it, a drawn edge."""
@@ -183,13 +200,16 @@ def flare(e, k, tones):
     bend = 0 if hard else .035 * np.sin(r * 5 + k * 1.7)
     for many, size, low in ((n, 1., .38), (29, .62, .3)):
         turn = g.random(); far = g.uniform(.55, 1, many); u = ((a + bend + turn) % 1) * many; i = u.astype(int) % many; s = 1 - np.abs(u % 1 * 2 - 1); reach = np.maximum(reach, low * size + (far[i] * size - low * size) * s ** (1.7 if hard else 1.35))
-    m = r < reach; q = r / np.maximum(reach, .01); streak = np.sin((a + bend) * 2 * np.pi * 47 + 3 * GRAIN[k]) * S(r, .2, .5); tone = 4.7 - 3.6 * q ** 1.25 + .35 * streak + .2 * GRAIN[k + 2]; d = distance_transform_edt(m) / U
-    tone = np.where(d < .42, .1, tone); return np.dstack([ramp(tones, tone), m * 255.])
+    m = r + .05 * GRAIN[k + 1] * S(r, .25, .6) + .035 * np.sin(r * 60 + 5 * GRAIN[k]) < reach; q = r / np.maximum(reach, .01); streak = np.sin((a + bend) * 2 * np.pi * 47 + 3 * GRAIN[k]) * S(r, .2, .5); tone = 4.7 - 3.6 * q ** 1.25 + .35 * streak + .2 * GRAIN[k + 2]; d = distance_transform_edt(m) / U
+    return np.dstack([ramp(tones, np.maximum(tone, .7)), m * 255.])
 
 def star(points, outer, inner, turn=0., x=16, y=16):
     return [(x + math.sin(math.pi * i / points + turn) * (outer if i % 2 == 0 else inner), y - math.cos(math.pi * i / points + turn) * (outer if i % 2 == 0 else inner)) for i in range(points * 2)]
 
 def chunk(e, k, tones):
+    if e in ('fire', 'darkness', 'psychic', 'light', 'air', 'poison', 'thunder'):   # a scrap torn from the stream, every one another shape
+        g = np.random.default_rng(600 + k); a = g.uniform(0, 6.283); u = (pixel.X - 32) * np.cos(a) + (pixel.Y - 32) * np.sin(a); v = (pixel.Y - 32) * np.cos(a) - (pixel.X - 32) * np.sin(a); n1, n2 = pixel.at(pixel.noise(610 + k, 6), pixel.Y * 1.3, pixel.X * 1.3), pixel.at(pixel.noise(620 + k, 2.2), pixel.Y, pixel.X)
+        thin = {'light': .30, 'air': .34, 'thunder': .42}.get(e, .58); f = 1 - np.hypot(u / 25, (v + 5 * np.sin(u / 8 + k)) / (25 * thin)) + .26 * n1 + .10 * n2; m = (f > .12) & (np.hypot(pixel.X - 32, pixel.Y - 32) < 30); return coloured(pixel.tones(f + .1 * n2 - .008 * v, m, .4), m, tones, e)
     g = np.random.default_rng(100 + k); s = .8 + .4 * g.random()
     turn = lambda pts, a: [(16 + (x - 16) * math.cos(a) - (y - 16) * math.sin(a), 16 + (x - 16) * math.sin(a) + (y - 16) * math.cos(a)) for x, y in pts]
     if e == 'ice':                                                    # long split crystals
@@ -217,39 +237,24 @@ def chunk(e, k, tones):
     r = 6.5 * s; return cel(disc(16, 20, r) | poly([(16, 20 - r * 2.5), (16 - r * .95, 20 - r * .2), (16 + r * .95, 20 - r * .2)]), tones)
 
 def sign(e, k, tones):
-    if e == 'poison':                                                 # a cartoon skull
-        m = disc(16, 13, 10.5) | poly([(10, 20), (22, 20), (21, 28), (11, 28)])
-        out = cel(m, tones, 1 - (xx + yy) / 60, (.2, .45, .62))
-        eyes = disc(11.7, 14, 3) | disc(20.3, 14, 3) | poly([(16, 17), (14.4, 20.4), (17.6, 20.4)])
-        for x in (13, 16, 19): eyes |= (np.abs(xx - x) < .6) & (yy > 24) & (yy < 28)
-        out[eyes] = (*tones[0], 255); return out
-    if e == 'psychic':                                                # an open eye
-        m = disc(16, 26, 17) & disc(16, 6, 17); out = cel(m, tones, np.ones((C, C)) * .5 - yy * .001, (.1, .2, .3))
-        out[disc(16, 16, 5.5)] = (*tones[1], 255); out[disc(16, 16, 2.7) | (disc(16, 16, 5.5) & ~disc(16, 16, 4.6))] = (*tones[0], 255); out[disc(14, 14, 1.4)] = (*tones[4], 255); return out
-    if e == 'ice':                                                    # a snowflake
-        m = np.zeros((C, C), bool)
-        for i in range(6):
-            a = i * math.pi / 3; ux, uy = math.sin(a), -math.cos(a); along = (xx - 16) * ux + (yy - 16) * uy; off = np.abs((xx - 16) * uy - (yy - 16) * ux)
-            m |= (along > 0) & (along < 14) & (off < 1.7) | (along > 5) & (along < 12) & (np.abs(off - (along - 5) * .8) < 1.3) & (along < 10)
-        return cel(m, tones, np.ones((C, C)) - yy * .01)
-    if e == 'water':                                                  # a curling crest
-        m = disc(15, 17, 13) & ~disc(19, 19, 8.5) | disc(22, 9, 4); return cel(m, tones, 1 - yy / 32 + .3 * (np.hypot(xx - 15, yy - 17) > 10))
-    if e == 'darkness':
-        m = disc(16, 16, 13); return cel(m, tones, np.hypot(xx - 16, yy - 16), (.3, .5, .99))
-    return cel(poly(star(8 if k else 6, 15, 5.5, .2 * k)), tones)
+    return coloured(*painted({'fire': 'flare'}.get(e, AIR.get(e)))[5 + 2 * k], tones, e)
 
 def extras(e, tones):
     d = np.hypot(xx - 16, yy - 16) / 16; white = np.full((C, C, 4), 255.); glow = white.copy(); glow[..., 3] = np.clip(1 - d, 0, 1) ** 2 * 255
     spark = white.copy(); spark[..., 3] = poly(star(4, 15.5, 2.4)) * 255; ring = white.copy(); ring[..., 3] = (np.abs(d - .84) < .08) * 255
-    out = [cut(q) for q in (white, glow, spark, sign(e, 0, tones), sign(e, 1, tones), ring, orb(0, tones), orb(1, tones))]; out[0][..., 3] = 255
-    q = glow.reshape(C // 2, 2, C // 2, 2, 4).mean((1, 3)); out[1] = q.astype(np.uint8); return np.concatenate(out, 1)
+    out = [q if q.shape[0] == 64 else cut(q) for q in (white, glow, spark, sign(e, 0, tones), sign(e, 1, tones), ring, orb(0, tones), orb(1, tones))]; out[0][..., 3] = 255
+    q = glow.reshape(C // 2, 2, C // 2, 2, 4).mean((1, 3)); out[1] = q.astype(np.uint8); half = lambda a: a.reshape(64, 2, 64, 2, 4).mean((1, 3)).astype(np.uint8)
+    for i in range(8): out[i] = crisp(out[i], tones) if i in (6, 7) else out[i] if i in (3, 4) else half(out[i]) if i == 1 else np.dstack([half(out[i])[..., :3] * 0 + 255, (half(out[i])[..., 3] > 127) * 255]).astype(np.uint8)
+    return np.concatenate(out, 1)
 
 def sheet(e):
-    tones = [rgb(h) for h in TONES[e].split()]; row = lambda draw: np.concatenate([cut(draw(e, k, tones)) for k in range(8)], axis=1)
+    tones = [rgb(h) for h in TONES[e].split()]; row = lambda draw: np.concatenate([q if q.shape[0] == 64 else crisp(cut(q), tones) for q in (draw(e, k, tones) for k in range(8))], axis=1)
     flares = []
     for k in range(4):
-        f = flare(e, k, tones); m = f[..., 3] > 0; near = distance_transform_edt(~m, return_indices=True)[1]; f[..., :3] = f[..., :3][near[0], near[1]]; f[[0, -1], :, 3] = 0; f[:, [0, -1], 3] = 0; flares.append(np.clip(f + .5, 0, 255).astype(np.uint8))
-    return Image.fromarray(np.concatenate([panels(e, tones), row(lick), row(puff), row(chunk), extras(e, tones), np.concatenate(flares, 1)]), 'RGBA')
+        if e in ('ice', 'light', 'lightning', 'earth', 'thunder'):
+            pixel.M = 128; q, m = pixel.flare(k + 2)[5]; pixel.M = 96; m[[0, -1]] = False; m[:, [0, -1]] = False; flares.append(coloured(q, m, tones, e)); continue
+        f = flare(e, k, tones); m = f[..., 3] > 0; near = distance_transform_edt(~m, return_indices=True)[1]; f[..., :3] = f[..., :3][near[0], near[1]]; f[[0, -1], :, 3] = 0; f[:, [0, -1], 3] = 0; flares.append(crisp(np.clip(f + .5, 0, 255).astype(np.uint8), tones))
+    return Image.fromarray(np.concatenate([crisp(panels(e, tones), tones, .3), row(lick), row(puff), row(chunk), extras(e, tones), np.concatenate(flares, 1)]), 'RGBA')
 
 def speed_lines(k, size=1024):
     """Black-and-white manga lines that rush in from the edge of the screen; the middle stays clear."""
@@ -259,28 +264,28 @@ def speed_lines(k, size=1024):
         a = (i + g.random() * .9) / 64 * 2 * math.pi; w = .008 + .026 * g.random() ** 2; r = c * (.62 + .42 * g.random())
         far = c * 1.6
         d.polygon([(c + math.cos(a) * r, c + math.sin(a) * r)] + [(c + math.cos(a + s * w) * far, c + math.sin(a + s * w) * far) for s in (-1, 1)], fill=(255, 255, 255, 255))
-    a = np.asarray(img.resize((size, size), Image.BOX)).copy()
-    a[..., :3] = 255
+    a = np.asarray(img.resize((320, 320), Image.BOX)).copy()   # pixels, like everything else
+    a[..., :3] = 255; a[..., 3] = (a[..., 3] > 110) * 255
     return Image.fromarray(a, 'RGBA')
 
-def edge(k, w=640, h=360):
-    """Cartoon tongues licking in from the edges of the screen; drawn once per tone at growing sizes. Light and dark strands inside."""
+def edge(k, w=320, h=180):
+    """Pixel tongues licking in from the edges of the screen; drawn once per tone at growing sizes. Light and dark strands inside."""
     g = np.random.default_rng(900 + k); y, x = np.mgrid[0:h, 0:w] + .5
     u, v = (x - w / 2) / (w / 2), (y - h / 2) / (h / 2); inward = np.maximum(np.abs(u), np.abs(v)) * .55 + np.hypot(u, v) * .45
     a = (np.arctan2(v, u) / (2 * math.pi) + .5 + .012 * np.sin(inward * 11 + k * 1.6)) % 1; lick = np.zeros((h, w))
     for n, size in ((9, .44), (17, .29), (31, .18), (67, .10)):
         r = g.random(n + 1); r[-1] = r[0]; p = a * n; i = np.clip(p.astype(int), 0, n - 1); f = p - i
         lick += size * np.maximum(r[i] * (1 - f) ** 1.6, r[i + 1] * f ** 1.6)
-    d = inward - 1.04 + .5 * lick; strand = map_coordinates(tiled(P, P, 3, 60, g, 4), (inward * 160 % P, a * P), order=1, mode='grid-wrap')
+    d = inward - 1.04 + .5 * lick + .03 * np.tile(tiled(P, P, 20, 20, g, 3), (1, 2))[:h, :w]; strand = map_coordinates(tiled(P, P, 3, 60, g, 4), (inward * 160 % P, a * P), order=1, mode='grid-wrap')
     shade = .90 + .10 * S(strand, -.15, .05) - .16 * S(strand, .6, .75) - .14 * (1 - S(d, .012, .02))
-    out = np.zeros((h, w, 4), np.uint8); out[..., :3] = (np.clip(shade, 0, 1) * 255)[..., None]; out[..., 3] = np.clip(d * 160 + .5, 0, 1) * 255
+    out = np.zeros((h, w, 4), np.uint8); out[..., :3] = (np.clip(np.round(shade * 12 + pixel.dither((h, w)) * .8) / 12, 0, 1) * 255)[..., None]; out[..., 3] = (d > 0) * 255
     return Image.fromarray(out, 'RGBA')
 
 def save(img, name):
     p = os.path.join(OUT, name + '.png')
     if name in TONES: img = img.quantize(256, Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)      # few tones, so a palette costs nothing but saves most of the size
     img.save(p, optimize=True)
-    with open(p + '.mcmeta', 'w') as f: f.write('{ "texture": { "blur": true, "clamp": true } }\n')
+    with open(p + '.mcmeta', 'w') as f: f.write('{ "texture": { "blur": false, "clamp": true } }\n')
 
 def make(e): img = sheet(e); save(img, e); return img
 
@@ -289,6 +294,6 @@ if __name__ == '__main__':
     with Pool(4) as p: made = p.map(make, names, chunksize=1)
     for k in range(4): save(speed_lines(k), f'rush_{k}'); save(edge(k), f'edge_{k}')
     if len(sys.argv) > 1:
-        board = Image.new('RGB', (1034 * len(made), 2048), (96, 120, 100))
-        for i, img in enumerate(made): board.paste(img, (i * 1034, 0), img)
+        board = Image.new('RGB', (522 * len(made), 1024), (96, 120, 100))
+        for i, img in enumerate(made): board.paste(img, (i * 522, 0), img)
         board.save(sys.argv[1])
