@@ -5,6 +5,7 @@ import eternia.economy.Money;
 import eternia.folk.Look;
 import eternia.folk.MadeFolk;
 import eternia.maker.Made;
+import eternia.maker.Pack;
 import eternia.maker.Quests;
 import eternia.maker.Things;
 import java.util.HashMap;
@@ -24,7 +25,7 @@ import net.minecraft.world.item.ItemStack;
  */
 final class StoryPages {
     private StoryPages() {}
-    static final List<String> PARTS = List.of("stories", "char", "look", "clothes", "quest", "giver", "hand", "step", "who", "foe", "item", "thing");
+    static final List<String> PARTS = List.of("stories", "char", "look", "clothes", "quest", "giver", "hand", "step", "who", "foe", "item", "thing", "pack");
     /** How much fits: a name, a title, what a player reads, and one page of talk. */
     private static final int NAME = 30, TITLE = 40, GOAL = 160, TALK = 280, PAGES = 8, MOST = 999;
     private static final Object[][] SIZES = {{"Tiny", .5}, {"Small", .72}, {"Normal", 1.0}, {"Tall", 1.15}, {"Giant", 1.6}, {"Huge", 2.6}};
@@ -69,6 +70,7 @@ final class StoryPages {
             case "foe" -> { if (w.length > 1 && step(made, id, w[1]) != null) { foes(rows, "step " + id + " " + w[1] + " foe "); return new Page(here, "Which creature?", "Eternia's own come first. Scroll for more.", -1); } }
             case "item" -> { if (w.length > 1) { items(p, made, rest, rows); return new Page(here, "Which item?", "**Hold** anything in your hand, or take a special item.", -1); } }
             case "thing" -> { var t = made.thing(id); if (t != null) return new Page(here, t.getStringOr("name", "?"), thing(s, id, t, rows), -1); }
+            case "pack" -> { return new Page(here, "Ready-made hunts and items", pack(made, rows), -1); }
             default -> { }
         }
         rows.clear();
@@ -81,6 +83,7 @@ final class StoryPages {
         row(rows, "A quest", "", "Talk, bring, fight, go and find, in any order, with a reward.", make("quest new"), 0);
         row(rows, "A treasure hunt, hidden where I stand", "", "Only a riddle leads here. **The first one to find it wins.**", make("quest hunt"), 0);
         row(rows, "A special item, from what I hold", "", "Give it a name, a story and powers of its own.", make("thing new"), 0);
+        row(rows, "Something ready-made...", Pack.HUNTS.size() + " hunts, " + Pack.THINGS.size() + " items", "Use them as they are, or change every word.", open("pack"), 0);
         var people = made.ids(Made.PEOPLE); var quests = made.ids(Made.QUESTS); var things = made.ids(Made.THINGS);
         if (!quests.isEmpty()) head(rows, "Quests");
         for (String q : quests) {
@@ -92,6 +95,17 @@ final class StoryPages {
         if (!things.isEmpty()) head(rows, "Special items");
         for (String i : things) row(rows, made.thing(i).getStringOr("name", "?"), "", "Click to change it or hand it out.", open("thing/" + i), 0);
         return "Everything here is **yours to write**, and nobody sees a quest before you open it.";
+    }
+
+    private static String pack(Made made, List<Row> rows) {
+        row(rows, "Back to all stories", "", "", open("stories"), 0);
+        head(rows, "Put it where I stand");
+        for (var h : Pack.HUNTS) if (!h.veyr()) row(rows, h.title(), "", h.hint(), make("pack hunt " + h.id()), 0);
+        head(rows, "Put it in the city of Veyr");
+        for (var h : Pack.HUNTS) if (h.veyr()) row(rows, h.title(), Pack.find(made, Made.QUESTS, h.id()).isEmpty() ? "" : "is there", h.hint(), make("pack hunt " + h.id()), 0);
+        head(rows, "Special items");
+        for (var t : Pack.THINGS.entrySet()) row(rows, t.getValue().getStringOr("name", "?"), Pack.find(made, Made.THINGS, t.getKey()).isEmpty() ? "" : "you have it", t.getValue().getStringOr("lore", ""), make("pack thing " + t.getKey()), 0);
+        return "One click adds it, **closed**. {+Nothing starts before you open it or invite players.}";
     }
 
     private static String character(Made made, MinecraftServer s, String id, CompoundTag t, List<Row> rows) {
@@ -172,7 +186,7 @@ final class StoryPages {
         if (missing == null) row(rows, "Invite everyone now", "", "Opens it and sends all players a button to begin.", make(c + "invite"), PanelNet.CONFIRM);
         row(rows, "One player", "", "Start it for somebody, or help them past a step.", open("hand/" + id), 0);
         row(rows, "A new round", n(q.getCompoundOrEmpty("done").size(), "has", "have") + " finished", "Forgets who finished and who won. Everybody can do it again.", make(c + "round"), PanelNet.CONFIRM);
-        row(rows, "Delete this quest", "", "{-Gone for good.}", make(c + "remove"), PanelNet.CONFIRM);
+        row(rows, "Delete this quest", "", q.contains("cast") ? "{-Gone for good,} with the characters that came with it." : "{-Gone for good.}", make(c + "remove"), PanelNet.CONFIRM);
         int busy = 0; for (var o : Staff.online(s)) if (Quests.running(o).contains(id)) busy++;
         return (missing != null ? "{-Not ready:} " + missing : on ? "{+Open.}" : "Ready. **Switch it on** when you like it.") + "  •  **" + busy + "** doing it now.";
     }
@@ -267,10 +281,19 @@ final class StoryPages {
             case "step" -> w[1].equals("new") ? newStep(p, made, w) : step(p, made, w);
             case "item" -> item(p, made, w);
             case "thing" -> w[1].equals("new") ? newThing(p, made) : thing(p, made, w);
+            case "pack" -> w.length == 3 ? pack(p, w) : null;
             default -> null;
         };
         made.setDirty();
         return said != null ? said : "!There is nothing like that: " + line + ". Use the buttons under Stories.";
+    }
+    private static String pack(ServerPlayer p, String[] w) {
+        if (w[1].equals("thing") && Pack.THINGS.containsKey(w[2])) { go(p, "thing/" + Pack.thing(server(p), w[2])); return "It is yours to change or to hand out."; }
+        var hunt = Pack.HUNTS.stream().filter(h -> w[1].equals("hunt") && h.id().equals(w[2])).findFirst(); if (hunt.isEmpty()) return null;
+        String there = hunt.get().veyr() ? Pack.find(Made.of(server(p)), Made.QUESTS, w[2]) : "";
+        String id = there.isEmpty() ? Pack.add(p, hunt.get()) : there; if (id.startsWith("!")) return id;
+        go(p, "quest/" + id);
+        return !there.isEmpty() ? "This one is in Veyr already." : hunt.get().giver().isEmpty() ? "It is there, and **closed**. Start it with **Invite everyone now**." : "It is there, and **closed**. Switch it on when you like it.";
     }
     private static void go(ServerPlayer p, String page) { NEXT.put(p.getUUID(), page); }
     private static String travel(ServerPlayer p, CompoundTag to) { var staff = Staff.of(server(p)); boolean was = staff.away(p); staff.leave(p); if (Snapshot.go(p, to)) return "**/admin back** returns you."; if (!was) staff.person(p.getStringUUID()).remove("back"); return "!That place is gone."; }
@@ -350,7 +373,7 @@ final class StoryPages {
                 return "Done for **" + text + "**.";
             }
             case "round" -> { q.remove("done"); q.remove("won"); return "Everybody can do it again."; }
-            case "remove" -> { made.remove(Made.QUESTS, id); go(p, "stories"); return "**" + q.getStringOr("title", "?") + "** is gone."; }
+            case "remove" -> { made.remove(Made.QUESTS, id); Pack.away(s, q); go(p, "stories"); return "**" + q.getStringOr("title", "?") + "** is gone."; }
             default -> { return null; }
         }
     }
