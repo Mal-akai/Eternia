@@ -13,7 +13,9 @@ half=94   # the client step (eternia.dev.SmokeClient, counted with the 5 White R
 part() { [ "$side" = client ] || [ "$side" = "client-$1" ]; }   # does this run include that half?
 mkdir -p run
 echo "eula=true" > run/eula.txt   # CI-only test environment; the developer owns Minecraft.
-printf 'online-mode=false\nlevel-seed=eternia\nspawn-protection=0\n' > run/server.properties
+# The launch tests all run inside one tick. On a slow machine that passes Minecraft's 60 s limit, which then stops the server.
+# Three minutes still catches a real hang.
+printf 'online-mode=false\nlevel-seed=eternia\nspawn-protection=0\nmax-tick-time=180000\n' > run/server.properties
 
 show() { grep -E "Mod List|Eternia [0-9]|Done \(|Eternia smoke|FATAL|ERROR|Exception|Caused by|crash report|blocks.png-atlas|Using graphics backend|integrated|quick|Quick|ignored arguments|Setting user|Loading|Preparing|joined|logged in|Saving|Stopping|Screen" "$1" | grep -v DEBUG | grep -v "Eternia smoke" | cut -c1-220 | head -60; echo "--- Eternia test lines"; grep -E "Eternia smoke|Eternia UI step" "$1" | cut -c1-240; }
 fail() { echo "SMOKE $side FAILED: $1"; grep -v "ALSA lib" "$2" | tail -80 | cut -c1-220; exit 1; }
