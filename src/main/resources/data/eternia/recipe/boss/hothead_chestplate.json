@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:cooled_temper",
+    "S": "eternia:toad_bellows",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:hothead_chestplate",
+    "count": 1
+  }
+}

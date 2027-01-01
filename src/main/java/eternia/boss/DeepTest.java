@@ -27,10 +27,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-/** Launch test, high above spawn: the five bosses of the deep, the one thing each does that no other does, and what their items do. */
+/** Launch test, high above spawn: the bosses of the deep, the one thing each does that no other does, and what their items do. */
 public final class DeepTest {
     private DeepTest() {}
-    private static final int R = 24; private static final String[] ALL = {"motherlode", "peekaboo", "hothead", "loan_shark", "deja_vu"};
+    private static final int R = 24; private static final String[] ALL = {"motherlode", "peekaboo", "hothead", "loan_shark", "deja_vu", "second_opinion", "soul_mate", "florence", "escargone"};
     private static void check(boolean ok, String what) { if (!ok) throw new IllegalStateException(what); }
     public static String test(ServerLevel w) {
         BlockPos at = w.getRespawnData().pos().atY(230); w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 1); var out = new StringBuilder();
@@ -39,6 +39,7 @@ public final class DeepTest {
             p = Mock.join(w, "deep", at.getX() + .5, at.getY(), at.getZ() + 5.5); p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
             for (String id : ALL) { clear(w, at); home(p, at, 5); fight(w, at, p, id, out); }
             clear(w, at); home(p, at, 5); mole(w, at, p); clear(w, at); home(p, at, 5); statue(w, at, p); clear(w, at); home(p, at, 5); toad(w, at, p); clear(w, at); home(p, at, 5); shark(w, at, p); clear(w, at); home(p, at, 5); cat(w, at, p);
+            for (Case c : List.<Case>of(DeepTest::ettin, DeepTest::bride, DeepTest::nurse, DeepTest::snail, DeepTest::more, DeepTest::wardrobe)) { clear(w, at); home(p, at, 5); c.run(w, at, p); }
             clear(w, at); home(p, at, 5); items(w, at, p);
             return "deep bosses OK (" + out + ")";
         } catch (Exception e) { return "deep bosses FAILED: " + e + " at " + List.of(e.getStackTrace()).subList(0, Math.min(4, e.getStackTrace().length)) + " after " + out; }
@@ -138,5 +139,74 @@ public final class DeepTest {
     private static double adds(ServerLevel w, ServerPlayer p, String id, int hits, int wait, float turned) {
         Mob m = dummy(w, p.position().add(0, 0, -2)); m.setYHeadRot(turned); m.setYRot(turned); ItemStack s = new ItemStack(item(id)); p.setItemInHand(InteractionHand.MAIN_HAND, s); double more = 0;
         for (int i = 0; i < hits; i++) { float h = m.getHealth(); switch (id) { case "turn_around" -> DeepGear.backstab(p, w, m, true); case "boiling_point" -> DeepGear.boil(p, w, m, true); default -> DeepGear.interest(p, w, m, true); } more += h - m.getHealth(); } m.discard(); return more;
+    }
+
+    // ---- the second wave --------------------------------------------------------------------------------------
+    private interface Case { void run(ServerLevel w, BlockPos at, ServerPlayer p); }
+    /** Aims at the left or right half of something that looks south, from in front of it, and strikes. */
+    private static void poke(ServerLevel w, Boss b, ServerPlayer p, double x, float amount) { Vec3 to = b.position().add(x, 1.6, 0); p.setPos(b.getX(), b.getY(), b.getZ() + 4); b.setYRot(0); Vec3 d = to.subtract(p.getEyePosition()); float yaw = (float) Math.toDegrees(Math.atan2(d.z, d.x)) - 90; p.setYRot(yaw); p.setYHeadRot(yaw); p.setXRot(0); blow(w, b, p, amount); }
+    private static void ettin(ServerLevel w, BlockPos at, ServerPlayer p) {
+        SecondOpinion b = boss(w, at, "second_opinion"); for (int i = 0; i < 4; i++) poke(w, b, p, .8, 10); check(b.state() == 1, "its left, the red side, took 40 and the bucket is on " + b.state() + ", lead " + b.lead());
+        float h = b.getHealth(); poke(w, b, p, .8, 10); check(h - b.getHealth() < 3, "a bucket let through " + (h - b.getHealth())); h = b.getHealth(); poke(w, b, p, -.8, 10); check(h - b.getHealth() > 9, "the other side took " + (h - b.getHealth()));
+        for (int i = 0; i < 4; i++) poke(w, b, p, -.8, 10); tick(b); tick(b); check(b.stunned() && b.state() == 0, "even, and the heads did not meet: " + b.now() + " " + b.lead()); kill(w, at, b, p, "spare_head", "final_say", "stubborn_hide", "split_horn", "humble_pie");
+    }
+    private static void bride(ServerLevel w, BlockPos at, ServerPlayer p) {
+        SoulMate b = boss(w, at, "soul_mate"); blow(w, b, p, 10); check(p.getHealth() == p.getMaxHealth(), "it hurt before the wedding"); b.bind(w, p); p.setHealth(500); blow(w, b, p, 10); check(Math.abs(500 - p.getHealth() - 10 * SoulMate.SHARED) < .1, "a shared blow took " + (500 - p.getHealth()));
+        p.setHealth(1.5f); blow(w, b, p, 10); check(p.isAlive() && p.getHealth() == 1, "her pain may not kill: " + p.getHealth()); stand(p, b.position().add(0, 0, 12), 180); tick(b); check(b.stunned() && !b.bound(p), "the chain held at 12 blocks"); kill(w, at, b, p, "till_death", "cold_bouquet", "soul_lace", "tarnished_vow");
+    }
+    private static void nurse(ServerLevel w, BlockPos at, ServerPlayer p) {
+        Florence b = boss(w, at, "florence"); blow(w, b, p, 10); check(Math.abs(b.getMaxHealth() - b.getHealth() - 5.5) < .1, "her petals let through " + (b.getMaxHealth() - b.getHealth()));
+        for (int round = 0; round < 2; round++) {
+            p.setHealth(1000); int n = 0; while ((b.bells().isEmpty() || b.now() == Florence.ROUNDS) && n++ < 900) { tick(b); if (b.getTarget() == null) blow(w, b, p, 1); } var bells = List.copyOf(b.bells()); check(bells.size() == 4, "she called " + bells.size() + " flowers after " + n); p.damageCooldownTime = 0; p.setHealth(1000);
+            if (round == 0) { b.setHealth(200); smash(w, bells.get(2), p); tick(b); tick(b); check(b.getHealth() > 205 && p.getHealth() < 1000 && b.bells().isEmpty(), "the wrong flower did nothing: " + b.getHealth() + " " + p.getHealth()); }
+            else { for (Prop x : bells) { check(!b.stunned(), "stunned too soon"); smash(w, x, p); } check(b.stunned(), "the right order did nothing"); float h = b.getHealth(); blow(w, b, p, 10); check(h - b.getHealth() > 19, "wilted, a blow of 10 took " + (h - b.getHealth())); }
+        }
+        kill(w, at, b, p, "second_aid_kit", "clean_bill", "nightshade_petal", "bandage_vine", "placebo");
+    }
+    private static void smash(ServerLevel w, Prop x, ServerPlayer p) { x.damageCooldownTime = 0; x.hurtServer(w, w.damageSources().playerAttack(p), 5); }
+    private static void snail(ServerLevel w, BlockPos at, ServerPlayer p) {
+        Escargone b = boss(w, at, "escargone"); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD)); b.slime(w, p); check(b.slimy(p), "its tongue leaves nothing"); float h = b.getHealth(); blow(w, b, p, 10); check(h - b.getHealth() < 2, "a slimy sword took " + (h - b.getHealth()));
+        p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY); h = b.getHealth(); for (int i = 0; i < 3; i++) blow(w, b, p, 1); check(h - b.getHealth() > 8 && !b.slimy(p), "three fists took " + (h - b.getHealth())); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD)); h = b.getHealth(); blow(w, b, p, 10); check(h - b.getHealth() > 9, "the clean sword took " + (h - b.getHealth()));
+        b.begin(Escargone.LICK); b.answered(p, "dodge"); tick(b); tick(b); check(b.stunned(), "a dodge did not stick its tongue"); p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY); kill(w, at, b, p, "snail_mail", "house_key", "void_slime", "half_eaten_blade");
+    }
+    private static double hurts(ServerLevel w, ServerPlayer p, Mob by) { p.setHealth(500); p.damageCooldownTime = 0; p.hurtServer(w, w.damageSources().mobAttack(by), 20); return 500 - p.getHealth(); }
+    /** What each full set does for its wearer, who looks north. */
+    private static void wardrobe(ServerLevel w, BlockPos at, ServerPlayer p) {
+        Mob front = dummy(w, p.position().add(0, 0, -2)), back = dummy(w, p.position().add(0, 0, 2)); var src = w.damageSources(); var hand = src.mobAttack(front);
+        for (String set : ALL) {
+            for (var t : BossArmour.SLOTS) {
+                String id = set + "_" + t.getName(); ItemStack i = new ItemStack(item(id)); check(i.getItem() instanceof BossArmour.Piece, id + " is no piece"); p.setItemSlot(t.getSlot(), i);
+                check(DeepTest.class.getResource("/data/eternia/recipe/boss/" + id + ".json") != null, id + " has no recipe"); check(i.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.withDefaultNamespace(new String[]{"head", "chest", "leg", "foot"}[t.ordinal()] + "_armor"))), id + " is no armour");
+            }
+            check(DeepTest.class.getResource("/assets/eternia/geo/armour/" + set + ".geo.json") != null && DeepTest.class.getResource("/data/eternia/tags/item/repairs/" + set + ".json") != null, set + " has no shape or repairs");
+            var trick = BossArmour.of(p); check(trick != null, set + " is no set"); p.setHealth(500); front.setHealth(400); back.setHealth(400); front.damageCooldownTime = back.damageCooldownTime = 0; trick.worn(p, w);
+            switch (set) {
+                case "motherlode" -> check(p.hasEffect(MobEffects.HASTE) && near(trick.hurt(p, w, src.explosion(front, front), 10), 5) && near(trick.hurt(p, w, hand, 10), 10), "no mole");
+                case "peekaboo" -> { check(near(trick.hit(p, w, front, 10, true), 12) && near(trick.hit(p, w, front, 10, false), 10), "nobody looked away"); back.setYHeadRot(180); check(near(trick.hit(p, w, back, 10, true), 10), "it was looking"); }
+                case "hothead" -> { check(trick.hurt(p, w, src.lava(), 4) == 0, "lava burns"); for (int i = 0; i < 5; i++) { check(front.getHealth() == 400, "boiled over early"); trick.hurt(p, w, hand, 3); } turns(2); check(front.getHealth() < 400, "never boils over"); }
+                case "loan_shark" -> { trick.hurt(p, w, hand, 10); check(near(trick.hit(p, w, front, 7, false), 7) && near(trick.hit(p, w, front, 7, true), 12) && near(trick.hit(p, w, front, 7, true), 7), "bad interest"); trick.hurt(p, w, hand, 90); check(near(trick.hit(p, w, front, 7, true), 15), "no limit"); }
+                case "deja_vu" -> { trick.hit(p, w, front, 10, true); check(front.getHealth() == 400, "too early"); turns(14); float h = front.getHealth(); check(h < 397 && h > 390, "the second time did " + (400 - h)); trick.hit(p, w, front, 10, true); turns(14); check(front.getHealth() == h, "a third time"); }
+                case "second_opinion" -> check(near(trick.hit(p, w, front, 10, true), 11.5) ^ near(trick.hurt(p, w, hand, 10), 8.5), "both or neither");
+                case "soul_mate" -> { check(near(trick.hit(p, w, front, 10, true), 11) && near(trick.hurt(p, w, hand, 10), 10), "not alone"); var dog = EntityTypes.WOLF.create(w, EntitySpawnReason.COMMAND); dog.snapTo(p.position()); dog.tame(p); w.addFreshEntity(dog); check(near(trick.hit(p, w, front, 10, true), 10) && near(trick.hurt(p, w, hand, 10), 8.5), "no good dog"); dog.discard(); }
+                case "florence" -> { p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.POISON, 200)); trick.hurt(p, w, hand, 1); p.setHealth(500); trick.worn(p, w); check(!p.hasEffect(MobEffects.POISON) && p.getHealth() == 500, "a bad nurse"); p.getPersistentData().putLong("eternia_wear_hit", w.getGameTime() - 130); p.getPersistentData().remove("eternia_wear_nurse"); trick.worn(p, w); check(p.getHealth() == 501, "no nurse"); }
+                default -> check(near(trick.hurt(p, w, src.mobAttack(back), 10), 5) && near(trick.hurt(p, w, hand, 10), 10), "no shell");
+            }
+            p.removeAllEffects();
+        }
+        for (var t : BossArmour.SLOTS) p.setItemSlot(t.getSlot(), ItemStack.EMPTY); front.discard(); back.discard();
+    }
+    private static void turns(int n) { for (int i = 0; i < n; i++) DeepGear.turn(); }
+    private static boolean near(double a, double b) { return Math.abs(a - b) < .02; }
+    private static void more(ServerLevel w, BlockPos at, ServerPlayer p) {
+        Mob m = dummy(w, p.position().add(0, 0, 2)); double open = hurts(w, p, m); check(use(p, w, "spare_head"), "the head sleeps"); double less = hurts(w, p, m); check(less < open * .6, "from behind " + open + ", with the head " + less); m.discard();
+        m = dummy(w, p.position().add(0, 0, -5)); p.setXRot(0); check(use(p, w, "till_death"), "nobody to marry"); float h = m.getHealth(); hurts(w, p, m); check(h - m.getHealth() > 3, "it shares " + (h - m.getHealth())); m.discard(); check(!use(p, w, "till_death"), "married to nobody");
+        int hits = 0; for (int i = 0; i < 60; i++) { m = dummy(w, p.position().add(0, 0, -2)); h = m.getHealth(); DeeperGear.toss(p, w, m, true); if (m.getHealth() < h - 2) hits++; m.discard(); } check(hits > 14 && hits < 46, "the coin fell " + hits + " of 60 times");
+        m = dummy(w, p.position().add(0, 0, -2)); h = m.getHealth(); DeeperGear.first(p, w, m, true); float once = h - m.getHealth(); h = m.getHealth(); DeeperGear.first(p, w, m, true); check(once > 4 && h == m.getHealth(), "the heart broke for " + once + ", then " + (h - m.getHealth()));
+        DeeperGear.nurse(p, w, m, true); check(m.hasEffect(MobEffects.POISON) || m.isInvertedHealAndHarm(), "no poison"); DeeperGear.stick(p, w, m, true); check(m.hasEffect(MobEffects.SLOWNESS), "it is not sticky"); m.discard();
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.SLOWNESS, 200)); check(use(p, w, "runaway_veil") && p.hasEffect(MobEffects.SPEED) && !p.hasEffect(MobEffects.SLOWNESS), "the veil is slow"); p.removeAllEffects();
+        p.setHealth(500); check(use(p, w, "second_aid_kit") && p.getHealth() == 506, "the kit healed " + (p.getHealth() - 500)); p.removeAllEffects(); check(!use(p, w, "placebo"), "a pill for the healthy"); p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.POISON, 200)); check(use(p, w, "placebo") && !p.hasEffect(MobEffects.POISON), "the pill cures nothing");
+        p.getEnderChestInventory().clearContent(); check(!use(p, w, "snail_mail"), "it sent nothing"); p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.DIAMOND, 7)); check(use(p, w, "snail_mail") && p.getOffhandItem().isEmpty() && p.getEnderChestInventory().countItem(Items.DIAMOND) == 7, "the mail got lost"); p.getEnderChestInventory().clearContent();
+        ItemEntity lost = new ItemEntity(w, p.getX() + 9, p.getY(), p.getZ(), new ItemStack(Items.APPLE)); lost.setNoPickUpDelay(); w.addFreshEntity(lost); check(use(p, w, "lost_and_found") && lost.distanceTo(p) < 1, "it lies " + lost.distanceTo(p) + " away"); lost.discard();
+        new ItemStack(item("humble_pie")).finishUsingItem(w, p); check(p.hasEffect(MobEffects.RESISTANCE), "the pie is proud"); p.removeAllEffects(); p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
     }
 }

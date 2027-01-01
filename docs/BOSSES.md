@@ -77,13 +77,17 @@ Caves, volcanoes, the Nether and the End. The same rules as above, and **each as
 
 | Boss | Where | What only this one does | What beats it | Prize |
 | --- | --- | --- | --- | --- |
-| **Motherlode**, the Walking Vein | caves below height 45 | Wears three seams of ore. Each soaks up 18% of every blow and gives it a move: coal a sneeze of fire, redstone a charge, diamond a row of crystals | **Mine it**: 4 strokes of a pickaxe (or blows of 14 and more) take a seam off and stun it. Where you stand picks the seam: front coal, side redstone, back diamond. A wall stops its charge | **The Nose That Knows**: the nearest ores within 20 blocks shine through rock for 10 seconds |
+| **Motherlode**, the Walking Vein | caves below height 45 | Wears three seams of ore. Each soaks up 18% of every blow and gives it a move: coal a sneeze of fire, redstone a charge, diamond a row of crystals | **Mine it**: 4 strokes of a pickaxe (or blows that take 4.4% of its health) take a seam off and stun it. Where you stand picks the seam: front coal, side redstone, back diamond. A wall stops its charge | **The Nose That Knows**: the nearest ores within 20 blocks shine through rock for 10 seconds |
 | **Peekaboo**, the Statue That Was Over There | caves below height 8 | Moves only while nobody looks. Looked at, it is stone and blows do 75% less | **Turn your back, listen for the scrape, turn round**: caught, it is helpless for 4.5 seconds and takes twice the damage. At half health it hides among two hollow copies | **Peekaboo Hands**: blind and invisible for 4 seconds, and monsters forget you |
 | **Hothead**, the Boiling Toad | within 260 blocks of a volcano, and beside lava in caves | Every blow heats it by 11%. Cold it takes 60% of a blow, at the boil 190%, and at 100% it blows up, 8 blocks wide | **Stop in time**, and let it cool. Dodge or parry the blast and it is stunned | **Bottled Temper**: fills with the damage you take, and throws it at everyone within 6 blocks |
 | **Loan Shark**, He Knows Where You Live | the Nether | Swims through solid ground, where nothing reaches it. Health it bites off is a loan | **Hit it within 10 seconds** to get the health back; too late, and it heals 2.5 times as much. **Guard or parry** its bite and it is beached | **Shady Contract**: 6 hearts now, 7 back over time. Hits pay it off |
 | **Déjà Vu**, the Cat That Walked Past Twice | the End, 600 blocks and more from the middle | Every attack happens again 3 seconds later in the same place, at 70%. So do your blows, at 30% | **Remember where it struck.** Meet an attack and its echo with a guard, parry or dodge, and it is stunned | **Yesterday's Collar**: back to where you were 5 seconds ago, with the health you had |
+| **Second Opinion**, the Ettin That Disagrees | crimson and warped forests | Two heads, two halves. A half that is 40 damage ahead puts a **bucket** on its head and takes 75% less | **Hurt both halves evenly**: aim left, then right. Level again, the heads knock together: stunned for 3.8 seconds. A head in a bucket leaves its arm alone too | **Spare Head**: hits from behind do 60% less for 10 seconds |
+| **Soul Mate**, the Bride Who Said Yes For You | soul sand valleys | Her **chain** binds you for 13 seconds, and 30% of each blow you land on her is yours too (8% of your health at most, and it never kills) | Dodge or guard the chain. Caught: stop hitting and **run 11 blocks**, it snaps and she is stunned for 4.2 seconds | **Till Death**: an enemy takes half of what you take for 8 seconds |
+| **Florence Nightshade**, the Nurse Who Makes It Worse | lush caves | Petals soak up 45% of every blow. She calls 4 flowers (5 below half health) that **ring one after the other** | **Hit them in the order they rang**: wilted for 5.6 seconds, twice the damage. A wrong one poisons you and mends her | **Second Aid Kit**: heals you and everyone near who is not fighting you |
+| **Snailed It**, the Snail That Ate the Armory | the End, 600 blocks and more from the middle | **Licks the weapon in your hand**: slimy, it does 90% less to it. It never takes the weapon away | **3 hits with anything else**, fists too (they count for 7), clean it. Dodge or parry the tongue and it sticks to the floor: stunned | **Snail Mail**: your other hand goes to your Ender Chest |
 
-Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come five weapons and tools and five other things:
+Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life, Final Say, Cold Bouquet, Clean Bill of Health, House Key), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come nine weapons and tools and five other things:
 
 | Made from | Weapon or tool | And |
 | --- | --- | --- |
@@ -92,8 +96,28 @@ Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, B
 | Cooled Temper, Toad Bellows | **Boiling Point**, an axe: every 5th full hit in a row bursts into flames | **Hothead Chili**: Fire Resistance for 6 minutes, Strength for 1 |
 | Gold Tooth, Repossessed Hide | **Interest Rate**, a sword: half a heart for each full hit | **Debt Collector**: a hook that pulls a foe to you, or you to something heavy |
 | Echo Fur, Twice Pearl | **Double Take**, a sword: full hits land again a second later for 3.5 | **Leftovers**: half of the time still there after you ate them |
+| Stubborn Hide, Split Horn | **Yea or Nay**, an axe: half of the full hits do 7 more | **Humble Pie**: Resistance for 1 minute |
+| Soul Lace, Tarnished Vow | **Heartbreaker**, a sword: 7 more to anyone you have not hit for 10 seconds | **Runaway Veil**: no more Slowness, Speed III for 5 seconds |
+| Nightshade Petal, Bandage Vine | **Bedside Manner**, a sword: poisons, and does 3.5 more to the poisoned | **Placebo**: cures every bad effect, used up |
+| Void Slime, Half-Eaten Blade | **Sticky Fingers**, a sword: slows for 2 seconds | **Lost and Found**: every item and all experience lying within 24 blocks comes to you |
 
-Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_items.py`, `icon_kit.py`.
+### Armour from the bosses of the deep
+
+Same guard as every other boss set, one trick for **all four pieces**. Shapes: `tools/armour_deep.py`, tricks: `DeepArmour`.
+
+| Set | Looks like | All four pieces |
+| --- | --- | --- |
+| **Motherlode** | star nose, miner's lamp, ore on the back | Dig 40% faster, explosions do half as much |
+| **Peekaboo** | stone hands over a hood, folded wings | Full hits do 20% more to whoever isn't looking at you |
+| **Hothead** | toad eyes under a small volcano, cracked crust | Fire can't hurt you; every fifth hit you take does 6 damage to foes within 4 blocks |
+| **Loan Shark** | top hat with a fin, tooth necklace, gold belt | Within 5 seconds of a hit on you, your next full hit does half of it more (8 at most) |
+| **Déjà Vu** | four cat ears, two tails | Every 10 seconds a full hit lands a second time, half as hard |
+| **Second Opinion** | a bucket with horns, one red and one teal half | Changes every 10 seconds: red, your hits do 15% more; teal, hits on you do 15% less |
+| **Soul Mate** | wilted crown, veil, ribs and lace | With a friend or pet within 10 blocks, hits on you do 15% less; alone, yours do 10% more |
+| **Florence Nightshade** | nurse's cap, petal collar, apron | No poison or withering; half a heart a second after 6 seconds without a hit |
+| **Snailed It** | eyes on stalks, a shell full of blades | Hits from behind do half as much |
+
+Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_more.py`, their two `_items.py` and `icon_kit.py`.
 
 ## Bosses of water and ice
 

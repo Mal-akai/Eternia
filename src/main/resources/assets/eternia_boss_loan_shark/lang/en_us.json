@@ -5,5 +5,9 @@
   "item.eternia.gold_tooth": "Gold Tooth",
   "item.eternia.repossessed_hide": "Repossessed Hide",
   "item.eternia.interest_rate": "Interest Rate",
-  "item.eternia.debt_collector": "Debt Collector"
+  "item.eternia.debt_collector": "Debt Collector",
+  "item.eternia.loan_shark_helmet": "Lending Hat",
+  "item.eternia.loan_shark_chestplate": "Collection Coat",
+  "item.eternia.loan_shark_leggings": "Pinstripe Breeches",
+  "item.eternia.loan_shark_boots": "Sharkskin Shoes"
 }

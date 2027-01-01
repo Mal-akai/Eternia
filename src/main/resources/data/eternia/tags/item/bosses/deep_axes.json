@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "eternia:boiling_point"
+    "eternia:boiling_point",
+    "eternia:yea_or_nay"
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:mole_velvet",
+    "S": "eternia:living_ore"
+  },
+  "result": {
+    "id": "eternia:motherlode_boots",
+    "count": 1
+  }
+}

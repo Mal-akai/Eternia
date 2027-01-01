@@ -50,8 +50,9 @@ final class DeepGear {
     private static final class Job { final int end; final Runnable what; final java.util.function.BooleanSupplier on; Job(int end, java.util.function.BooleanSupplier on, Runnable what) { this.end = end; this.on = on; this.what = what; } }
     private static final List<Job> JOBS = new ArrayList<>(); private static int clock;
     /** Runs {@code on} each tick until the time is up or it says no, then {@code what} if it never did. */
-    private static void during(int ticks, java.util.function.BooleanSupplier on, Runnable what) { JOBS.add(new Job(clock + ticks, on, what)); }
+    static void during(int ticks, java.util.function.BooleanSupplier on, Runnable what) { JOBS.add(new Job(clock + ticks, on, what)); }
 
+    static int clock() { return clock; }
     static void turn() { clock++; for (Job j : List.copyOf(JOBS)) { boolean go = j.on.getAsBoolean(); if (!go || clock >= j.end) { JOBS.remove(j); if (go) j.what.run(); } } }
 
     static void register() {
@@ -69,11 +70,11 @@ final class DeepGear {
         return BossItem.foe(p, e) && !(e instanceof Prop);
     }
     private static boolean enemy(ServerPlayer p, LivingEntity e) { return fair(p, e) && (e instanceof net.minecraft.world.entity.monster.Enemy || e instanceof Player || e == p.getLastHurtByMob() || e == p.getLastHurtMob() || e instanceof Mob m && m.getTarget() == p); }
-    private static boolean extra(ServerPlayer p, ServerLevel w, LivingEntity e, double amount, Element element) {
+    static boolean extra(ServerPlayer p, ServerLevel w, LivingEntity e, double amount, Element element) {
         if (!e.isAlive()) return false; var s = w.damageSources().indirectMagic(p, p); if (element != null) Hit.of(s).element(element);
         int was = e.damageCooldownTime; e.damageCooldownTime = 0; boolean hit = e.hurtServer(w, s, Might.later(p, e, (float) amount)); if (!hit) e.damageCooldownTime = was; return hit;
     }
-    private static void sound(ServerLevel w, LivingEntity at, net.minecraft.sounds.SoundEvent s, float volume, float pitch) { w.playSound(null, at.blockPosition(), s, SoundSource.PLAYERS, volume, pitch); }
+    static void sound(ServerLevel w, LivingEntity at, net.minecraft.sounds.SoundEvent s, float volume, float pitch) { w.playSound(null, at.blockPosition(), s, SoundSource.PLAYERS, volume, pitch); }
 
     // ---- Motherlode -------------------------------------------------------------------------------------------
     static final int SMELLS = 20, FINDS = 10;

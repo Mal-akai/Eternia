@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:mole_velvet",
+    "S": "eternia:living_ore",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:motherlode_chestplate",
+    "count": 1
+  }
+}

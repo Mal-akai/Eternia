@@ -7,23 +7,12 @@ import math
 from PIL import Image
 from boss_kit import ASSETS, Group, cooked, shaped, shapeless
 from bosses_deep_items import ICONS
+from bosses_deep_more import night_bell, escargone, florence, second_opinion, soul_mate
+from bosses_deep_more_items import ICONS as MORE
+ICONS = {**ICONS, **MORE}
 from sculpt import R, P, Sculpt, arc, beast_moves, biped_moves, clip, eyes, hump, lerp, limbs, ramp, CLAW, IVORY, MOSS, NOSE
 from creatures_deep import shard
-S, C, TAU, Z = math.sin, math.cos, math.tau, 'scale'
-
-def ease(t, a, b): x = max(0, min(1, (t - a) / (b - a))); return x * x * (3 - 2 * x)
-def hold(t, a, b, c, d): return ease(t, a, b) * (1 - ease(t, c, d))
-def flip(sides, fn): return {k: fn for k in sides}
-def act(length, tracks, step=.05): return clip(length, False, tracks, step)
-def shown(bones, worn):
-    """A still pose over the body that hides every one of these bones that is not worn."""
-    return clip(1, True, {(b, Z): (lambda v: lambda t: (v, v, v))(1 if b in worn else .001) for b in bones}, 1)
-def ring(a, bone, c, r, w, mat, n=12, axis='y', gap=(), **info):
-    """A hoop of n bars round c. gap: the pieces left out."""
-    at = lambda g: (c[0] + r * S(g), c[1], c[2] + r * C(g)) if axis == 'y' else (c[0] + r * S(g), c[1] + r * C(g), c[2]) if axis == 'z' else (c[0], c[1] + r * S(g), c[2] + r * C(g))
-    for i in range(n):
-        if i not in gap: a.bar(bone, at(i * TAU / n), at((i + 1) * TAU / n), w, w, mat, w * .2, **info)
-
+from deep_kit import S, C, TAU, Z, act, ease, hold, ring, shown
 # ---------------------------------------------------------------- Motherlode: a mole as big as a cart, wearing the seam it dug through
 def motherlode():
     a = Sculpt({'fur': ('fur', ramp('0f0d14 1c1924 2d2937 433d50 5c556b 7a7289 9f97ac')), 'skin': ('plate', ramp('4a1c26 74303a a04b50 c86f6c e69c90 f8c8b8')), 'pink': ('glow', ramp('a03048 d4526a f48090 ffb0b0 ffe0d8')),
@@ -312,5 +301,27 @@ G.boss('deja_vu', 'Déjà Vu', with_clips(deja_vu, {'arrive': 'yowl', 'stunned':
     [('yesterdays_collar', 1, 1), ('tenth_life', 1, 1), ('echo_fur', 2, 4), ('twice_pearl', 2, 4), ('leftovers', 2, 4), ('minecraft:ender_pearl', 2, 6), ('minecraft:chorus_fruit', 4, 10), ('minecraft:phantom_membrane', 1, 3), ('minecraft:shulker_shell', 1, 2, .5), ('double_take', 1, 1, .15)],
     [shaped('double_take', ['P ', 'PP', 'FS'], P='twice_pearl', F='echo_fur', S='minecraft:end_rod'), shapeless('leftovers', 'echo_fur', 'minecraft:chorus_fruit', 'minecraft:cooked_salmon', 'minecraft:cooked_cod', count=4)],
     repairs={'twice_pearl': ['twice_pearl']})
+G.boss('second_opinion', 'Second Opinion', second_opinion,
+    items(spare_head=('Spare Head', 'hand'), final_say=('Final Say', 'trophy'), stubborn_hide=('Stubborn Hide', ''), split_horn=('Split Horn', ''), yea_or_nay=('Yea or Nay', 'axes'), humble_pie=('Humble Pie', '')),
+    [('spare_head', 1, 1), ('final_say', 1, 1), ('stubborn_hide', 2, 4), ('split_horn', 2, 4), ('humble_pie', 1, 2), ('minecraft:crimson_fungus', 2, 6), ('minecraft:warped_fungus', 2, 6), ('minecraft:gold_ingot', 3, 9), ('minecraft:shroomlight', 2, 5), ('minecraft:ancient_debris', 1, 1, .35), ('yea_or_nay', 1, 1, .15)],
+    [shaped('yea_or_nay', ['HSH', 'HS ', ' S '], H='split_horn', S='minecraft:stick'), shapeless('humble_pie', 'stubborn_hide', 'minecraft:crimson_fungus', 'minecraft:warped_fungus', 'minecraft:sugar', 'minecraft:egg', count=2)],
+    repairs={'split_horn': ['split_horn']})
+G.boss('soul_mate', 'Soul Mate', soul_mate,
+    items(till_death=('Till Death', 'hand'), cold_bouquet=('Cold Bouquet', 'trophy'), soul_lace=('Soul Lace', ''), tarnished_vow=('Tarnished Vow', ''), heartbreaker=('Heartbreaker', 'swords'), runaway_veil=('Runaway Veil', '')),
+    [('till_death', 1, 1), ('cold_bouquet', 1, 1), ('soul_lace', 3, 5), ('tarnished_vow', 1, 3), ('minecraft:soul_sand', 6, 14), ('minecraft:bone_block', 3, 8), ('minecraft:ghast_tear', 1, 3), ('minecraft:iron_chain', 2, 6), ('minecraft:wither_skeleton_skull', 1, 1, .2), ('heartbreaker', 1, 1, .15)],
+    [shaped('heartbreaker', ['V', 'V', 'S'], V='tarnished_vow', S='minecraft:blaze_rod'), shaped('runaway_veil', ['LLL', 'LGL', 'L L'], L='soul_lace', G='minecraft:ghast_tear')],
+    repairs={'tarnished_vow': ['tarnished_vow']})
+G.boss('florence', 'Florence Nightshade', florence,
+    items(second_aid_kit=('Second Aid Kit', 'hand'), clean_bill=('Clean Bill of Health', 'trophy'), nightshade_petal=('Nightshade Petal', ''), bandage_vine=('Bandage Vine', ''), bedside_manner=('Bedside Manner', 'swords'), placebo=('Placebo', '')),
+    [('second_aid_kit', 1, 1), ('clean_bill', 1, 1), ('nightshade_petal', 3, 5), ('bandage_vine', 2, 4), ('placebo', 2, 5), ('minecraft:glow_berries', 6, 14), ('minecraft:flowering_azalea', 1, 3), ('minecraft:spore_blossom', 1, 1, .5), ('minecraft:golden_apple', 1, 2), ('minecraft:axolotl_bucket', 1, 1, .1), ('bedside_manner', 1, 1, .15)],
+    [shaped('bedside_manner', ['N', 'P', 'V'], N='minecraft:iron_ingot', P='nightshade_petal', V='bandage_vine'), shapeless('placebo', 'nightshade_petal', 'bandage_vine', 'minecraft:sugar', 'minecraft:sugar', count=6)],
+    props={'night_bell': ('Night Bell', night_bell)}, repairs={'nightshade_petal': ['nightshade_petal']})
+G.boss('escargone', 'Snailed It', escargone,
+    items(snail_mail=('Snail Mail', 'hand'), house_key=('House Key', 'trophy'), void_slime=('Void Slime', ''), half_eaten_blade=('Half-Eaten Blade', ''), sticky_fingers=('Sticky Fingers', 'swords'), lost_and_found=('Lost and Found', '')),
+    [('snail_mail', 1, 1), ('house_key', 1, 1), ('void_slime', 3, 6), ('half_eaten_blade', 2, 4), ('minecraft:slime_ball', 4, 10), ('minecraft:iron_ingot', 4, 10), ('minecraft:chorus_fruit', 4, 10), ('minecraft:diamond', 1, 3), ('minecraft:shulker_shell', 1, 2, .5), ('sticky_fingers', 1, 1, .15)],
+    [shaped('sticky_fingers', ['B', 'B', 'V'], B='half_eaten_blade', V='void_slime'), shaped('lost_and_found', ['VBV', 'VCV', 'VVV'], V='void_slime', B='half_eaten_blade', C='minecraft:chest')],
+    repairs={'half_eaten_blade': ['half_eaten_blade']})
+
+import armour_deep; armour_deep.wardrobe(G)
 
 if __name__ == '__main__': G.main(); ghost()

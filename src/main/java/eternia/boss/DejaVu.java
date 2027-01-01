@@ -32,7 +32,7 @@ import net.minecraft.world.phys.Vec3;
  * an echo of it makes the same one in the same place, and your blows land on it a second time as well. Meet both halves of
  * one attack, the real and the echo, and it trips over the difference. PROVISIONAL BALANCE.
  */
-public final class DejaVu extends Boss {
+public final class DejaVu extends Islander {
     static final Move SWIPE = new Move("swipe", 20), POUNCE = new Move("pounce", 30), TAILS = new Move("tails", 24), YOWL = new Move("yowl", 36), DASH = new Move("dash", 22);
     private static final List<Move> MOVES = List.of(SWIPE, POUNCE, TAILS, YOWL, DASH);
     /** Ticks between a thing and its echo, how hard the echo hits, and how much of your blow lands again. */
@@ -43,7 +43,7 @@ public final class DejaVu extends Boss {
     private final List<Blow> owed = new ArrayList<>();
     private final Map<UUID, Integer> met = new HashMap<>();
     private final Set<UUID> run = new HashSet<>();
-    private Echo echo; private Vec3 to = Vec3.ZERO, heading = Vec3.ZERO; private int landed, serial, echoing = -1, falling;
+    private Echo echo; private Vec3 to = Vec3.ZERO, heading = Vec3.ZERO; private int landed, serial, echoing = -1;
 
     public DejaVu(EntityType<? extends Boss> type, Level level) { super(type, level); }
     /** The voice of a grown cat. */
@@ -72,8 +72,7 @@ public final class DejaVu extends Boss {
         boolean on = getTarget() != null;
         if (on) { past.add(new Frame(position(), getYRot(), stunned() || now() == ARRIVE ? 0 : 1 + MOVES.indexOf(now()))); if (past.size() > AGAIN) follow(w, past.poll()); } else { past.clear(); vanish(); }
         int next = owed.size(); gauge(!on ? null : stunned() ? null : next > 0 ? "Your hits land again after 3 seconds" : "Everything it does happens twice. Dodge both!", next > 0 ? Math.max(0, (owed.getFirst().at - tickCount) / (double) AGAIN) : 1, BossEvent.BossBarColor.PURPLE);
-        // The End is full of edges.
-        falling = onGround() ? 0 : falling + 1; if (den != null && (getY() < den.y - 14 || falling > 30 && Double.isNaN(Place.search(w, position(), 1, 20)))) { falling = 0; setDeltaMovement(Vec3.ZERO); teleportTo(den.x, den.y, den.z); playSound(SoundEvents.ENDERMAN_TELEPORT, 2, .7f); }
+        comeBack(w);
     }
     private void follow(ServerLevel w, Frame f) {
         if (echo == null || echo.isRemoved()) { echo = DeepBosses.ECHO.get().create(w, EntitySpawnReason.EVENT); if (echo == null) return; echo.snapTo(f.at.x, f.at.y, f.at.z, f.yaw, 0); w.addFreshEntity(echo); }
@@ -84,8 +83,6 @@ public final class DejaVu extends Boss {
     @Override public void remove(RemovalReason why) { super.remove(why); vanish(); }
     @Override protected void tickDeath() { if (deathTime == 0) vanish(); super.tickDeath(); }
 
-    private boolean solid(ServerLevel w, Vec3 at) { return !Double.isNaN(Place.search(w, at, 3, 6)); }
-    @Override protected boolean step(ServerLevel w, Vec3 at, double speed) { if (onGround() && !solid(w, position().add(at.subtract(position()).multiply(1, 0, 1).normalize().scale(1.6)))) { face(at, turn()); halt(); return false; } return super.step(w, at, speed); }
     @Override protected Move pick(ServerLevel w, LivingEntity t, double dist, double up) {
         serial++; int roll = random.nextInt(100); boolean firm = solid(w, t.position());
         if (up > 3 || dist > 12) return firm && dist < 14 && up < 5 ? POUNCE : dist < 16 ? YOWL : null;

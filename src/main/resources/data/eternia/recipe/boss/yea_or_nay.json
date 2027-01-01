@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HSH",
+    "HS ",
+    " S "
+  ],
+  "key": {
+    "H": "eternia:split_horn",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:yea_or_nay",
+    "count": 1
+  }
+}
