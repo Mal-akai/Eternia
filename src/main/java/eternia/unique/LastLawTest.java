@@ -128,7 +128,7 @@ public final class LastLawTest {
 
     // ---- the second twelve ----
 
-    private static float magic(LivingEntity by, LivingEntity at, float n) { float was = at.getHealth(); at.damageCooldownTime = 0; at.hurtServer(l, l.damageSources().indirectMagic(by, by), n); return was - at.getHealth(); }
+    private static float magic(LivingEntity by, LivingEntity at, float n) { if (at instanceof net.minecraft.server.level.ServerPlayer one) eternia.combat.Clash.fresh(one); float was = at.getHealth(); at.damageCooldownTime = 0; at.hurtServer(l, l.damageSources().indirectMagic(by, by), n); return was - at.getHealth(); }
     private static void more() {
         check("a hiccup swallows one blow", () -> { be(Hushes.BEAT, 1000); var a = foe(0, 3); cast(Hushes.BEAT, 1); return hit(a, p, 6) == 0 && hit(a, p, 6) > 0; });
         check("a drum solo grows and being hit costs beats", () -> {

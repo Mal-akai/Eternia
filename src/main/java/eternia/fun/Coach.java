@@ -57,7 +57,7 @@ public final class Coach {
         new Tip("block", "key.use", "Press **JUST BEFORE** the hit to {+BLOCK}!", "", p -> blocker(p) && !shield(p) && fighter(p)),
         new Tip("parry", "key.use", "Press at the **LAST MOMENT** to {+PARRY}!", "", p -> blocker(p) && done(p, shield(p) ? "guard" : "block") && fighter(p)),
         new Tip("dodge", eternia.combat.Moves.KEY, "**DODGE!** For a moment {+nothing can hit you}.", "", p -> eternia.combat.Clash.fighting(p) || done(p, "parry") && threat(p, true)),
-        new Tip("heavy", "key.attack", "**HOLD**, then let go: a {+HEAVY STRIKE} breaks guards!", "", p -> sword(p) && eternia.combat.Clash.fighting(p)),
+        new Tip("heavy", "key.attack", "**HOLD**, let go on **GOLD**: a {+HEAVY STRIKE}!", "", p -> sword(p) && (eternia.combat.Clash.fighting(p) || done(p, "dodge") && fighter(p))),
         new Tip("power", "key.eternia.ability_1", "Use your {+SUPER POWER}!", "power", p -> threat(p, true)),
         new Tip("cache", "key.attack", "**BREAK IT!** Treasure... or {-trouble}?", "", Coach::seesCache),
         new Tip("body", "key.eternia.body", "**GET YOUR STUFF BACK!** Become a {+ghost}!", "", eternia.death.Fallen::waiting),

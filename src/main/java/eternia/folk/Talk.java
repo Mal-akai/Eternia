@@ -177,7 +177,7 @@ final class Talk {
                 var options = new ArrayList<TalkSync.Option>();
                 for (var x : eternia.combat.Spar.Level.values()) options.add(o("spar:" + x.ordinal(), x.label, x.hint + (eternia.combat.Spar.beaten(p, x) ? ", won" : ", a prize to win")));
                 options.add(o("back", "Not now", ""));
-                show(p, v, "A practice fight, just like against another player. **First to " + eternia.combat.Spar.TOUCHES + " touches.** How do you want it?", options, 0, 0);
+                show(p, v, "A practice fight, with **the rules of every fight**. **First to " + eternia.combat.Spar.TOUCHES + " touches.** How do you want it?", options, 0, 0);
             }
             case "audience" -> show(p, v, audience(p, who));
             case "story" -> {

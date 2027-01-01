@@ -2,9 +2,9 @@
 
 How fighting works for players, apart from abilities and items with their own pages. All numbers are provisional.
 
-## Fights between players
+## One way to fight, whoever the foe is
 
-Asked for by GOD (1 Jan 2027): "i want players to battle and not just feel like button mashing i want there to be skill needed". Code: `eternia.combat.Clash` (the fight) and `Moves` (dodge and heavy strike).
+Asked for by GOD (1 Jan 2027): "i want players to battle and not just feel like button mashing i want there to be skill needed", and "We want a combat system that is universal". **Every rule here holds against players, monsters and bosses alike,** unless it says so. Code: `eternia.combat.Clash` (the fight) and `Moves` (dodge and heavy strike).
 
 **The idea in one line: quick beats heavy, heavy beats guard, guard beats quick. A dodge in time beats all three, and a fake beats a dodge.**
 
@@ -16,21 +16,24 @@ Asked for by GOD (1 Jan 2027): "i want players to battle and not just feel like 
 | **Dodge** | **Left Alt**, the way you walk, or backwards | Everything, for 0.35 seconds | A fake: it can't be used again for 0.7 seconds |
 | **Fake** | Start a heavy strike, then guard, dodge or let go early | Whoever dodges or parries too early | A quick hit |
 
-### One bar pays for everything
+### Stamina pays for it
 
-The guard bar under the crosshair is the fighter's **breath**. Against another player every move is paid from it:
+There is no bar of its own for fights. Moves are paid from the **Stamina** every player has anyway, as a **share of the whole**, so a new player and a veteran can do equally much.
 
-| | Cost of 100 |
+| | Share of full Stamina |
 | --- | --- |
-| A full swing / a rushed one / one at thin air | 5 / up to 15 / 6 |
-| A skill, a relic's power, a spell scroll, a dragon sword's power | 16 |
-| A heavy strike / one that misses / a fake | 14 / 20 / 6 |
-| A dodge (also outside fights) | 28, of which 20 come back if something would have hit |
-| Guarded blows | as below, under "Guards break" |
+| A swing that waited for the weapon | nothing |
+| A rushed swing | up to 5%, the sooner the more |
+| A heavy strike, hit or miss / a fake | 6% / 2% |
+| A dodge | 10%, of which 6% come back if something would have hit |
+| A guarded blow | 5% to 20%, see "Guards break" |
+| A parry | gives 5% back |
+| Skills, relics, scrolls | what they cost anyway, in Stamina, Mana or charges |
 
-- It comes back at 30 a second once you do nothing for half a second. **Patient swings never empty it; hammering empties it in 6 to 12 clicks.**
-- At 0 you are **out of breath** for 2 seconds: no guard, dodge, heavy strike or skills, and your blows on players do half.
-- **Monsters cost nothing.** Swings and skills are only paid while you fight a player: from the first blow until 10 seconds after the last.
+- It comes back at **5% a second** once you have not run or done any of these for 1.5 seconds: 20 seconds from empty to full. Patient swings don't interrupt that.
+- **Hammering the button empties it in about 20 clicks.** With too little left there is no dodge and no heavy strike, and a guard breaks at the next blow.
+- Fight moves don't train the body, so nobody earns points by dodging on the spot. Blows that land still do.
+- Running costs 2 a second as before: whoever runs into a fight starts it with less.
 
 ### Dodge
 
@@ -42,25 +45,25 @@ The guard bar under the crosshair is the fighter's **breath**. Against another p
 ### Heavy strike
 
 - Winding up takes 12 ticks after the first 4 of holding, longer for slow weapons (30 at most). Everybody sees and hears it: the pose, a glint at the blade, a chime when it is ready. You walk 35% slower. Held for 2 seconds after that, it is lowered.
-- Against a player the button waits up to 4 ticks: let go and it is a quick hit, keep it down and it is a heavy strike. Against monsters the quick hit lands at once and the heavy one follows.
+- With a foe ahead the button waits up to 4 ticks: let go and it is a quick hit, keep it down and it is a heavy strike.
 - Only a **full** quick hit stops a wind-up, a rushed one does not.
-- Every weapon but spears can do it. It is never a critical hit. Outside fights the button still digs when it was pressed on a block.
+- Every weapon but spears can do it. It is never a critical hit. Pressed on a block with no foe ahead, or with the right tool for that block, the button still digs.
 
 ### Nobody falls to one burst
 
-Within 2 seconds one player can take **half of another's full health**. Whatever goes beyond that counts a quarter. Bombs that somebody placed are left out, they are meant to be deadly. Explosions made by skills are not.
+Within 2 seconds one foe can take **half of a player's full health**. Whatever goes beyond that counts a quarter, so something far too strong still kills. Several players count as one foe; every monster counts by itself. Bombs that a player placed are left out, they are meant to be deadly. Explosions made by skills are not.
 
 ### Nobody stands helpless
 
-- **Paralysis** from a player holds for 1.5 seconds at most, and not again for 5 seconds after. A dodge breaks it, as long as there is breath for one.
-- **Slowness** from a player goes no further than level 3, so there is always a way out.
+- **Paralysis** from a foe holds for 1.5 seconds at most, and not again for 5 seconds after. A dodge breaks it.
+- **Slowness** from a foe goes no further than level 3, so there is always a way out.
 - A dodge in time slips curses and other harmful effects as well as blows.
 
 ### More than two
 
-Everybody you trade blows with is in your fight. When one of them falls or leaves, the fight goes on with the others. One bar has to last for all of them, so several who take turns are dangerous, and the death screen says so.
+Everybody you trade blows with is in your fight. When one of them falls or leaves, the fight goes on with the others. Your Stamina has to last for all of them, so several who take turns are dangerous, and the death screen says so.
 
-**In a safe zone** nobody can be hurt, so a blow at a friend there costs no breath and starts no fight.
+**In a safe zone** nobody can be hurt, so a blow at a friend there costs nothing and starts no fight.
 
 **A monster's kill stays a monster's kill.** If other players took less than 40% of the hearts of somebody a monster killed, nobody won, and nobody may loot them: friends who fight side by side graze each other.
 
@@ -72,7 +75,7 @@ During a fight with a player, letters, news and other messages wait until it is 
 
 **Trainers and watch captains** (one in every city, Garran and Garrick in Veyr) have the answer **"Fight me!"**: a practice fight, **first to 5 touches**. Code: `eternia.combat.Spar`.
 
-- The rules are those of a fight between players, breath included. **Nobody loses a heart**, armour does not wear, and leaving costs nothing.
+- The rules are those of every fight, Stamina included. **Nobody loses a heart**, armour does not wear, and leaving costs nothing.
 - Each of their moves can be told apart before it lands: sword **out to the side** is a quick hit, **both hands over the head** a heavy strike, **across the chest** a guard, **arms thrown open** means hit them now.
 - A swing that has not recharged, or one on a raised guard, is no touch.
 
@@ -88,7 +91,7 @@ During a fight with a player, letters, news and other messages wait until it is 
 
 ### How it ends
 
-- **The death screen says what beat you:** who, with how much health left, what took most hearts, how many hits you stopped, and **the one thing that would have helped most**. A duel tells the loser the same in a message.
+- **The death screen says what beat you:** who, with how much health left, what took most hearts, how many hits you stopped, and **the one thing that would have helped most**. Monsters and bosses too. A duel tells the loser the same in a message.
 - **Leaving the game within 10 seconds of the last blow loses the fight,** if the other one is alive and within 64 blocks: you die there, and they can loot you. The pause screen warns you. A lost connection, a kick and a server stop do not count; a game that crashes can't be told from one that was closed.
 - **Whoever was killed by a player can't be hurt for 10 seconds** after waking up, until they attack.
 
@@ -124,7 +127,7 @@ Asked for by GOD (29 Dec 2026): "holding guard shouldnt block a sword attack", w
 
 - A raise in the last 6 ticks (0.3 seconds) before a blow **parries**, one in the last 15 ticks (0.75 seconds) **blocks**. Older raises stop shots only.
 - A raise that caught nothing has to be waited out: a new one within 30 ticks of it does not count. After a block or parry the next raise counts at once.
-- The strip under the guard bar runs out with the time: gold parries, white blocks, grey means shots only or not ready yet.
+- The strip under the crosshair runs out with the time: gold parries, white blocks, grey means shots only or not ready yet.
 - **Player lag.** Once a second the server asks the client of a player holding a sword for an answer and counts the ticks until it comes. That delay is taken off: the windows are judged by what the defender saw. A raise that arrives after the blow, but within the delay, undoes it: the health comes back and it counts as the block or parry it was. The window moves, it does not get wider.
 - At most 6 ticks (300 ms there and back) are made up for. Somebody who fakes a delay gains at most those 0.3 seconds. With a worse connection than that, blocks have to come earlier.
 - A blow that has already killed cannot be undone, and neither can its knockback.
@@ -134,16 +137,14 @@ Asked for by GOD (29 Dec 2026): "holding guard shouldnt block a sword attack", w
 
 Asked for by GOD (29 Dec 2026): flesh the parry out for fights between players. The same rules hold against monsters. Code: `eternia.combat.Guard`.
 
-- A sword's guard is a bar of 100 under the crosshair, shown while it is in use. It does not depend on Stamina, armour or ranks, so a new player and a veteran guard equally long.
-- A blow costs 15, plus 30 for each full health bar of damage it would have done, up to 45 more. An iron sword needs about 5 blows against 20 health; the strongest forged weapon needs 2. Weak, hurried clicks cost a seventh as much. A shot costs 8.
+- A blow on a sword's guard costs 5% of your Stamina, plus 10% for each full health bar of damage it would have done, up to 15% more. Weak, hurried clicks cost a seventh as much. A shot costs 2%.
 - **Axes, and any blow struck while falling, cost double.** They are the answer to somebody who only guards.
-- At 0 the guard breaks: the fighter reels, cannot raise the sword for 2.5 seconds, and starts again at 50.
-- It comes back at 30 a second, one second after the last blocked blow, and not while the sword is up.
-- Shields have no bar. They keep vanilla's rules, including being knocked down by axes.
+- With no Stamina left the guard breaks: the fighter reels and cannot raise the sword for 2.5 seconds. A heavy strike or a plunge breaks it at once and takes 15%.
+- Shields cost no Stamina. They keep vanilla's rules, including being knocked down by axes.
 
 ### Parry and riposte
 
-- A parry costs no guard, gives 20 back, and grants Haste II for two seconds. It works with shields too.
+- A parry costs nothing, gives 5% of your Stamina back, and grants Haste II for two seconds. It works with shields too.
 - There are 30 ticks between parries. A well-timed raise sooner than that still blocks.
 - The attacker **reels** for 1.25 seconds: slowed, and unable to strike or guard. They cannot be made to reel again for 2 seconds after that.
 - The one who parried has that long for one **riposte**, half as strong again. It needs a half-charged swing or better.
@@ -159,7 +160,7 @@ Asked for by GOD (29 Dec 2026): flesh the parry out for fights between players. 
 ### Friendly duels
 
 - `/duel NAME`, within 24 blocks. The other player clicks **ACCEPT** within 30 seconds, then there is a 3-second count. Code: `eternia.combat.Duel`.
-- Whoever would have died loses instead and stays alive with their items. Both get back at least the health they came with, and lose harmful effects.
+- Whoever would have died loses instead and stays alive with their items. Both get back at least the health they came with and full Stamina, and lose harmful effects.
 - Heals and shields "for everyone near" leave out your opponent. Outside a duel the same goes for two players who both wounded each other within the last 10 seconds (`Duel.rivals`).
 - Other players cannot hurt a duellist, and a duellist cannot hurt them. Every ability and item is allowed.
 - Leaving the 48-block circle, logging off or `/duel giveup` loses. After 5 minutes it is a draw. Wins are counted. **For 10 seconds afterwards the two can't hurt each other**, so a last swing never really kills.
