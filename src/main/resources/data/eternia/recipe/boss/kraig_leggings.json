@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:clingy_sucker",
+    "S": "eternia:deep_ink",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:kraig_leggings",
+    "count": 1
+  }
+}

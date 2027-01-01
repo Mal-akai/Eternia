@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A",
+    "B",
+    "S"
+  ],
+  "key": {
+    "A": "eternia:aurora_fur",
+    "B": "eternia:boris_fur",
+    "S": "minecraft:diamond_sword"
+  },
+  "result": {
+    "id": "eternia:dusk_and_dawn",
+    "count": 1
+  }
+}
