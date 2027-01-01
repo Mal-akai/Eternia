@@ -37,10 +37,10 @@ final class LandBosses {
     private LandBosses() {}
     private static Predicate<Holder<Biome>> is(net.minecraft.tags.TagKey<Biome> tag) { return b -> b.is(tag); }
 
-    static BossSpec.PropType strawMan, truffle, sprout, clayBall, sunHedge, swarm, lantern, briarRing;
+    static BossSpec.PropType strawMan, truffle, sprout, clayBall, sunHedge, swarm, lantern, briarRing, gardenGnome, tablet, pumpkinHead;
 
     /** Called before the registries close. */
-    static void all() { fields(); forests(); swamps(); deserts(); mountains(); savannas(); taigas(); groves(); jungles(); mushrooms(); LandMore.all(); LandHigh.all(); wardrobe(); LandMore.wardrobe(); LandHigh.wardrobe(); }
+    static void all() { fields(); forests(); swamps(); deserts(); mountains(); savannas(); taigas(); groves(); jungles(); mushrooms(); LandMore.all(); LandHigh.all(); LandTop.all(); wardrobe(); LandMore.wardrobe(); LandHigh.wardrobe(); LandTop.wardrobe(); }
 
     private static void fields() {
         var b = BossSpec.of("hayfever", "Hayfever", "The Scarecrow King").level(1).body(Hayfever::new, 1.5f, 3.6f).color(0xffc94f)

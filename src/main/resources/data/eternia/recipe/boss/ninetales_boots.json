@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:sphinx_plush",
+    "S": "eternia:ancient_tale"
+  },
+  "result": {
+    "id": "eternia:ninetales_boots",
+    "count": 1
+  }
+}

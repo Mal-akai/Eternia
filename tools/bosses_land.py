@@ -842,5 +842,6 @@ G.boss('morel', 'Maestro Morel, the Fungus Symphony', morel, {
 import armour_land; armour_land.add(G)
 import land_third_items; land_third_items.add(G)
 import land_fourth_items; land_fourth_items.add(G)
+import land_fifth_items; land_fifth_items.add(G)
 
 if __name__ == '__main__': G.main()
