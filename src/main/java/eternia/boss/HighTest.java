@@ -28,18 +28,18 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** Launch test, high above spawn: what makes each boss of {@link HighBosses} different from the others, and what its items do. */
-public final class HighTest {
+final class HighTest {
     private HighTest() {}
     private static final int R = 20;
     private static void check(boolean ok, String what) { if (!ok) throw new IllegalStateException(what); }
 
-    public static String test(ServerLevel w) {
+    static String test(ServerLevel w) {
         BlockPos at = w.getRespawnData().pos().atY(200); w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 2);
         floor(w, at, Blocks.SMOOTH_STONE); clear(w, at); var out = new StringBuilder();
         boolean ok = true;
         try {
             for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> gear(w, at))) {
-                try { out.append(' ').append(s.get()).append(';'); } catch (Exception e) { ok = false; out.append(" [").append(e.getMessage() == null ? e.toString() : e.getMessage()).append("];"); }
+                try { out.append(' ').append(s.get()).append(','); } catch (Exception e) { ok = false; out.append(" [").append(e.getMessage() == null ? e.toString() : e.getMessage()).append("],"); }
                 clear(w, at);
             }
             return "high bosses " + (ok ? "OK:" : "FAILED:") + out;
@@ -67,7 +67,7 @@ public final class HighTest {
     }
     private static void blow(ServerLevel w, Boss b, LivingEntity by, float much) { b.damageCooldownTime = 0; b.hurtServer(w, w.damageSources().mobAttack(by), much); }
     /** Lets it fight until this is so. */
-    private static int until(Boss b, LivingEntity foe, int most, java.util.function.BooleanSupplier so) { int n = 0; while (!so.getAsBoolean() && n++ < most) { b.setLastHurtByMob(foe); run(b); foe.damageCooldownTime = 0; if (foe.getHealth() < 500) foe.setHealth(1000); } return n > most ? -1 : n; }
+    private static int until(Boss b, LivingEntity foe, int most, java.util.function.BooleanSupplier so) { int n = 0; while (!so.getAsBoolean() && n++ < most) { b.setLastHurtByMob(foe); foe.tickCount++; run(b); foe.damageCooldownTime = 0; if (foe.getHealth() < 500) foe.setHealth(1000); } return n > most ? -1 : n; }
     /** Plays for a while and says which of its moves it used, and that none of them did too much. */
     private static String spar(ServerLevel w, Boss b, LivingEntity foe, int ticks) {
         var used = new java.util.TreeSet<String>(); float worst = 0;

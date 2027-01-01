@@ -40,7 +40,7 @@ public final class HighBosses {
                 "The **last room of a crypt**. It waits there and never leaves.",
                 "**Grave Concern** gives back half the health you lost in the last 5 seconds.", "Crypts");
         GRAVE = b.prop("pallbearer_grave", 1.3f, 1.5f, 3, () -> Blocks.ROOTED_DIRT, true);
-        GRAVE_CONCERN = b.special("grave_concern", "Rest in pieces. Your pieces, please.", List.of("Use: dig up half the health you lost", "in the last 5 seconds. Every 60 seconds."), 1200, HighGear::dig);
+        GRAVE_CONCERN = b.special("grave_concern", "Rest in pieces. Your pieces, please.", List.of("Use: dig up half the health you lost", "in the last 5 seconds, and at least a heart.", "Every 60 seconds."), 1200, HighGear::dig);
         b.weapon("undertakers_spade", 9, 1.3, 1300, Rarity.RARE, BossSpec.mends("grave_chitin"), "Business is always good.", List.of("Every kill with it heals 10% of your health."), HighGear::bury);
         b.charge("wake_candle", "It is called a wake for a reason.", List.of("Use: every monster within 24 blocks glows", "through walls for 15 seconds."), 100, HighGear::wake);
         b.material("grave_chitin", Rarity.UNCOMMON, "Black, orange, and very formal.");

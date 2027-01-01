@@ -98,8 +98,8 @@ final class HighGear {
     // ---- the Pallbearer ---------------------------------------------------------------------------------------
     static boolean dig(ServerPlayer p, ServerLevel w, ItemStack stack) {
         float sum = 0; for (Wound x : kit(p).wounds) if (p.tickCount - x.at < DEPTH) sum += x.much;
-        if (sum < 1 || p.getHealth() >= p.getMaxHealth()) { tell(p, "Nothing to dig up yet"); return false; }
-        kit(p).wounds.clear(); p.heal(sum * .5f); sound(p, SoundEvents.SOUL_ESCAPE.value(), 2, .8f); sound(p, SoundEvents.SHOVEL_FLATTEN.value(), 1, .7f); w.sendParticles(ParticleTypes.SOUL, p.getX(), p.getY() + .6, p.getZ(), 24, .5, .5, .5, .04); return true;
+        if (p.getHealth() >= p.getMaxHealth()) { tell(p, "You are not hurt"); return false; }
+        kit(p).wounds.clear(); p.heal(Math.max(2, sum * .5f)); sound(p, SoundEvents.SOUL_ESCAPE.value(), 2, .8f); sound(p, SoundEvents.SHOVEL_FLATTEN.value(), 1, .7f); w.sendParticles(ParticleTypes.SOUL, p.getX(), p.getY() + .6, p.getZ(), 24, .5, .5, .5, .04); return true;
     }
     static void bury(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
         if (!foe.isDeadOrDying() || foe.getMaxHealth() < 10) return;
@@ -124,7 +124,7 @@ final class HighGear {
 
     // ---- Deadbolt ---------------------------------------------------------------------------------------------
     static boolean chain(ServerPlayer p, ServerLevel w, ItemStack stack) {
-        var all = foes(p, p.position(), 5); if (all.isEmpty()) { tell(p, "Nobody near enough"); return false; }
+        var all = w.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(5, 3, 5), e -> e != p && e.isAlive() && !e.isAlliedTo(p) && !(e instanceof net.minecraft.world.entity.animal.Animal) && !(e instanceof net.minecraft.world.entity.npc.villager.AbstractVillager) && !(e instanceof ServerPlayer o && (!p.canHarmPlayer(o) || o.isCreative() || o.isSpectator()))); if (all.isEmpty()) { tell(p, "Nobody near enough"); return false; }
         for (LivingEntity e : all) {
             e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, e instanceof ServerPlayer ? 30 : 60, 6, false, false), p); e.setDeltaMovement(0, Math.min(0, e.getDeltaMovement().y), 0);
             w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.IRON_CHAIN.defaultBlockState()), e.getX(), e.getY(.5), e.getZ(), 30, e.getBbWidth() * .6, e.getBbHeight() * .3, e.getBbWidth() * .6, .02);

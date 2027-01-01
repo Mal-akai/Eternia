@@ -40,6 +40,7 @@ public final class PigeonKing extends Boss {
         if (stunned()) return amount;
         if (now() == FEAST) return amount * 1.5f;
         if (state() <= 0 || amount < 1) return amount;
+        if (source.getEntity() instanceof LivingEntity by) setLastHurtByMob(by);
         state(state() - 1); recruit = tickCount + RECRUIT; playSound(SoundEvents.PARROT_HURT, 1.6f, 1.2f);
         w.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(new ItemStack(Items.FEATHER))), getX(), getY() + 2.4, getZ(), 12, .8, .5, .8, .1);
         return 0;

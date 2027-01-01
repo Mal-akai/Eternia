@@ -66,12 +66,12 @@ public final class Copycat extends Boss {
     }
     private Move start(Move m) { began = tickCount; return m; }
     private Move copy(int i) { step = i + 1; return start(COPIES.get(sign(i) - 1)); }
-    @Override protected int rest() { return 12; }
+    @Override protected int rest() { return 16; }
 
     @Override protected void act(ServerLevel w, Move m, int k, LivingEntity t) {
         if (k == 1) began = tickCount - 1;
         halt(); double more = plays() ? force : 1;
-        if (m == QUICK) { if (t != null && k < 6) { face(t.position(), 14); if (t.position().subtract(position()).horizontalDistance() > near()) rush(look(), .45); } if (k == 7) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.4f, .8f); sweep(w, 4.2, 60, .9 * more, .3); } }
+        if (m == QUICK) { if (t != null && k < 6) { face(t.position(), 14); if (t.position().subtract(position()).horizontalDistance() > near()) rush(look(), .45); } if (k == 7) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.4f, .8f); sweep(w, 4.2, 60, .8 * more, .3); } }
         else if (m == HEAVY) {
             if (t != null && k < 14) { face(t.position(), 10); if (t.position().subtract(position()).horizontalDistance() > near() + 1) rush(look(), .3); }
             if (k == 2) w.sendParticles(ParticleTypes.ENCHANTED_HIT, getX(), getY() + 3, getZ(), 20, .8, .5, .8, .1);

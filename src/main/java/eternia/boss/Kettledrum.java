@@ -27,7 +27,7 @@ public final class Kettledrum extends Boss {
     private static final Move BEAT_L = new Move("beat_l", 6), BEAT_R = new Move("beat_r", 6), READY = new Move("ready", 20), SWAT = new Move("swat", 26), SLAM = new Move("slam", 34), LEAP = new Move("leap", 32), HURL = new Move("hurl", 30);
     private static final List<Move> MOVES = List.of(BEAT_L, BEAT_R, READY, SWAT, SLAM, LEAP, HURL);
     /** Ticks between two beats, short and long, and ticks from one tune to the next. */
-    static final int SHORT = 10, LONG = 20, NEXT = 300;
+    static final int SHORT = 10, LONG = 20, NEXT = 240;
 
     private int tune, sings, phase; private double most = 1; private Vec3 to = Vec3.ZERO; private final Map<UUID, Integer> since = new HashMap<>();
 
@@ -62,7 +62,7 @@ public final class Kettledrum extends Boss {
         if (near && clean) { stun(110); playSound(SoundEvents.NOTE_BLOCK_BANJO.value(), 3, .5f); }
     }
     @Override protected void fight(ServerLevel w, LivingEntity t) { if (singing()) { halt(); face(t.position(), 5); } else super.fight(w, t); }
-    @Override protected int rest() { return singing() ? 1 : 16; }
+    @Override protected int rest() { return singing() ? 1 : 12; }
 
     @Override protected void act(ServerLevel w, Move m, int k, LivingEntity t) {
         if (m != LEAP) halt();
