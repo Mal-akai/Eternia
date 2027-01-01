@@ -108,6 +108,7 @@ public final class Swordplay {
         Duel.register();
         Clash.register(ATTACHMENTS);
         Moves.register();
+        Spar.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Swordplay::components);
         bus.addListener(Guard::payloads);

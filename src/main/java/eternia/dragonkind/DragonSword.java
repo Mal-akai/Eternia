@@ -55,6 +55,11 @@ final class DragonSword extends Item implements eternia.combat.SwordPower {
             p.sendOverlayMessage(Component.literal("Requires "+Combat.cost(full)+" MP"));
             return InteractionResult.FAIL;
         }
+        if(p instanceof net.minecraft.server.level.ServerPlayer fighter){
+            String tired=eternia.combat.Clash.tired(fighter);
+            if(tired!=null){p.sendOverlayMessage(Component.literal(tired));return InteractionResult.FAIL;}
+            eternia.combat.Clash.cast(fighter);
+        }
         boolean sun=species.equals("light"),rock=species.equals("earth");
         boolean fire=species.equals("inferno"),storm=species.equals("tempest"),ice=species.equals("glacial");
         int range=sun?22:rock?10:ice?9:storm?20:fire?16:14;

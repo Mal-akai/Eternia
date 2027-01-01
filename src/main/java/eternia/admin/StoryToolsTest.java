@@ -5,6 +5,7 @@ import eternia.economy.Money;
 import eternia.folk.MadeFolk;
 import eternia.hunt.Bounties;
 import eternia.maker.Made;
+import eternia.maker.Pack;
 import eternia.maker.Quests;
 import eternia.maker.Things;
 import java.util.ArrayList;
@@ -129,6 +130,8 @@ public final class StoryToolsTest {
             if (!rats.isEmpty()) rats.getFirst().hurtServer(l, l.damageSources().playerAttack(amy), 9999);
             var won = made.quest(race).getCompoundOrEmpty("done").keySet(); check(won.equals(java.util.Set.of(amy.getStringUUID())), "a shared fight has the wrong winner: " + won); check(Quests.running(bob).isEmpty() && Quests.running(amy).isEmpty(), "the race goes on");
 
+            pack(op, amy, o);
+
             // Gone is gone.
             make(op, "char " + who + " remove"); check(MadeFolk.body(s, who) == null && made.missing(made.quest(quest)) != null, "she is still there"); MadeFolk.look(s);
             Quests.start(amy, quest); check(Quests.views(amy).stream().anyMatch(v -> v.goal().contains("being changed")), "Amy is sent to nobody"); Quests.drop(amy, quest);
@@ -141,6 +144,27 @@ public final class StoryToolsTest {
             for (var e : l.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new net.minecraft.world.phys.AABB(o).inflate(40, 20, 30), x -> !(x instanceof ServerPlayer))) e.discard();
         }
         return "story tools " + (BAD.isEmpty() ? "OK" : "FAILED: " + String.join("; ", BAD));
+    }
+    /** The starter pack: everything in it can be added, fits the boxes, starts closed, can be played to the end, and goes away again. */
+    private static void pack(ServerPlayer op, ServerPlayer amy, BlockPos o) {
+        var l = op.level(); var s = l.getServer(); var made = Made.of(s); BAD.addAll(Pack.wrong());
+        var far = List.copyOf(BlockPos.betweenClosedStream(o.offset(-52, -1, -52), o.offset(52, -1, 52)).map(BlockPos::immutable).filter(q -> l.getBlockState(q).isAir()).toList());
+        for (var q : far) l.setBlock(q, Blocks.STONE.defaultBlockState(), 2);
+        try {
+            stand(op, o.getX() + .5, o.getY(), o.getZ() + .5); buttons(op, "pack");
+            for (String t : Pack.THINGS.keySet()) { make(op, "pack thing " + t); String id = page.substring(6); buttons(op, page); check(Things.make(s, id, 1).getHoverName().getString().equals(Pack.THINGS.get(t).getStringOr("name", "")), t + " has no name"); make(op, "pack thing " + t); check(page.equals("thing/" + id), t + " is there twice"); }
+            for (var h : Pack.HUNTS) {
+                int people = made.ids(Made.PEOPLE).size(), things = made.ids(Made.THINGS).size();
+                if (h.veyr()) { check(StoryPages.run(op, "pack hunt " + h.id()).startsWith("!") && made.ids(Made.PEOPLE).size() == people, h.id() + " without a Veyr"); continue; }
+                make(op, "pack hunt " + h.id()); String id = page.substring(6); var q = made.quest(id); buttons(op, page); check(things == made.ids(Made.THINGS).size(), h.id() + " made its items again");
+                check(made.missing(q) == null, h.id() + ": " + made.missing(q)); check(!q.getBooleanOr("open", false) && Quests.barred(amy, id) != null && Quests.running(amy).isEmpty(), h.id() + " started by itself");
+                for (String c : Made.words(q, "cast")) { buttons(op, "char/" + c); check(MadeFolk.body(s, c) != null, h.id() + ": nobody came"); }
+                for (var t : Made.steps(q)) { buttons(op, "step/" + id + "/" + t.getIntOr("id", 0)); check(!t.toString().contains("{way}") && !t.toString().contains("{next}"), h.id() + " does not say the way"); }
+                make(op, "quest " + id + " open"); Quests.start(amy, id); for (var t : Made.steps(q)) Quests.finish(amy, id, t.getIntOr("id", 0));
+                String prize = Made.tags(q, "reward").getFirst().getStringOr("thing", "?"); check(Quests.running(amy).isEmpty() && amy.getInventory().hasAnyMatching(x -> Things.id(x).equals(prize)), h.id() + " has no prize");
+                make(op, "quest " + id + " remove"); check(made.ids(Made.PEOPLE).size() == people, h.id() + " left somebody behind");
+            }
+        } finally { for (var q : far) l.setBlock(q, Blocks.AIR.defaultBlockState(), 2); }
     }
     private static String step(ServerPlayer p, String quest) { var t = Quests.step(p, quest); return t == null ? "nothing" : t.getStringOr("kind", ""); }
 }

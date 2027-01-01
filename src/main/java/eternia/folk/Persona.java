@@ -41,7 +41,7 @@ public record Persona(String key, String name, String temper, String role, Strin
             Lines.TEMPERS.get(r.nextInt(Lines.TEMPERS.size())), role, name(r, "human"), true);
     }
     static String name(RandomSource r, String people) { return Lines.pick(Lines.strings(Lines.at("names"), people), r); }
-    String first() { return name.startsWith("King ") ? name : name.split(" ")[0]; }
+    public String first() { return name.startsWith("King ") ? name : name.split(" ")[0]; }
 
     /** Fills in the names a line leaves open. */
     String say(String line, String you) { return line.replace("{you}", you).replace("{me}", first()).replace("{kin}", kin.isEmpty() ? "my neighbour" : kin); }

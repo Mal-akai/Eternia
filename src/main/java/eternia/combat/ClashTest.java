@@ -135,6 +135,24 @@ public final class ClashTest {
             for (int i = 0; i < 5; i++) { b.damageCooldownTime = 0; b.hurtServer(l, b.damageSources().indirectMagic(a, a), 10); }
             check("a burst is softened", b.getHealth() > 10 && b.getHealth() < 20, b.getHealth());
             check("the sum", Clash.softened(10, 0, 40) == 10 && Clash.softened(10, 15, 40) == 6.25f && Clash.softened(8, 20, 40) == 2, Clash.softened(10, 15, 40));
+            // Holds are short, don't follow one another, and a dodge slips them or breaks them.
+            var held = eternia.power.Status.PARALYSIS;
+            ready(Items.IRON_SWORD, Items.IRON_SWORD); hit(a, b);
+            b.addEffect(new net.minecraft.world.effect.MobEffectInstance(held, 100), a);
+            check("a hold is cut short", b.hasEffect(held) && b.getEffect(held).getDuration() == Clash.HOLD, b.getEffect(held));
+            check("a dodge breaks it", Moves.dash(b) && !b.hasEffect(held), b.getEffect(held)); b.tickCount += Moves.SAFE;
+            b.addEffect(new net.minecraft.world.effect.MobEffectInstance(held, 20), a); check("no second hold at once", !b.hasEffect(held), b.getEffect(held));
+            b.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 100, 5), a);
+            check("nobody is slowed to a stop", b.getEffect(net.minecraft.world.effect.MobEffects.SLOWNESS).getAmplifier() == Clash.SLOWEST, b.getEffect(net.minecraft.world.effect.MobEffects.SLOWNESS));
+            ready(Items.IRON_SWORD, Items.IRON_SWORD); Moves.dash(b); b.tickCount += 2; b.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 100), a);
+            check("a dodge slips a curse", !b.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS) && Guard.poise(b) == 100 - Moves.DASH + Moves.GAIN, Guard.poise(b));
+            // Three in a fight: it goes on with the one who is left.
+            ready(Items.IRON_SWORD, Items.IRON_SWORD);
+            var c = Mock.join(l, "third", at.getX() + 3.5, at.getY(), at.getZ() + .5);
+            Clash.meet(a, c); hit(a, b); check("two foes", Clash.foes(a, Clash.now(a, b)) == 2, Clash.foes(a, Clash.now(a, b)));
+            Clash.done(a, b); check("one fell, one is left", Clash.fighting(a), ""); Clash.done(a, c); check("both fell", !Clash.fighting(a), "");
+            Mock.leave(c);
+            sparring(l, at);
             // What the loser is told fits what they did.
             var f = new Clash.Fight(); f.foe = a.getUUID(); f.struck = 5; f.took.put("quick blows", 20f);
             check("advice for somebody who never guards", Clash.advice(f).contains("just before"), Clash.advice(f));
@@ -155,6 +173,38 @@ public final class ClashTest {
         for (var x : l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(at).inflate(30))) x.discard();
         Mock.leave(a); Mock.leave(b);
         return "player fights " + (bad.isEmpty() ? "OK, " + cost : "FAILED " + bad);
+    }
+    /** A whole practice fight: what stops whom, that nobody is hurt, and the prize once. */
+    private static void sparring(ServerLevel l, BlockPos at) {
+        ready(Items.IRON_SWORD, Items.IRON_SWORD); a.getInventory().clearContent(); a.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
+        var c = eternia.folk.PeopleTest.stand(l, "trainer", at, 0); var had = c.getMainHandItem().getItem();
+        try {
+            c.setPos(b.position()); c.setOnGround(true); b.setPos(b.position().add(6, 0, 0));
+            check("nothing in the way of a bout", Spar.refuse(a, c) == null, Spar.refuse(a, c));
+            Spar.start(a, c, Spar.Level.EASY);
+            var x = Spar.bout(c); x.age = Spar.START + 1;
+            check("the player fights", Clash.fighting(a) && Clash.practising(a) && Spar.refuse(b, c) != null, "");
+            x.state = Spar.QUICK; Spar.land(c, x);
+            check("a touch hurts nobody", x.theirs == 1 && a.getHealth() == a.getMaxHealth(), x.theirs + " " + a.getHealth());
+            a.tickCount += 20; Moves.wind(a); a.tickCount += 3; Spar.land(c, x); check("they stop a wind-up", x.theirs == 2 && !Moves.winding(a), x.theirs); 
+            a.tickCount += 100; a.gameMode.useItem(a, l, a.getMainHandItem(), InteractionHand.MAIN_HAND); a.tickCount += 2; Spar.land(c, x);
+            check("a parry opens them", x.theirs == 2 && x.state == Spar.REEL, x.theirs + " " + x.state); a.stopUsingItem();
+            rest(a); a.attack(c); check("a riposte counts", x.yours == 1, x.yours); x.safe = 0;
+            x.state = Spar.GUARD; rest(a); a.attack(c); check("a guard holds", x.yours == 1 && x.clanged == 1, x.yours);
+            a.attack(c); check("a rushed blow is nothing", x.yours == 1 && x.rushed == 1, x.yours + " " + x.rushed);
+            Guard.forget(a); Clash.practice(a, ""); rest(a); Moves.wind(a); a.tickCount += 30; Moves.strike(a, c); check("a heavy strike opens a guard", x.yours == 2 && x.state == Spar.REEL, x.yours + " " + x.state); x.safe = 0;
+            a.tickCount += 100; c.tickCount += 100; x.state = Spar.HEAVY; Moves.dash(a); a.tickCount += 2; Spar.land(c, x); check("a dodge slips a heavy strike", x.theirs == 2 && x.state == Spar.REEL, x.theirs + " " + x.state);
+            a.tickCount += 100; c.tickCount += 100; x.state = Spar.HEAVY; a.gameMode.useItem(a, l, a.getMainHandItem(), InteractionHand.MAIN_HAND); a.tickCount += 12; Spar.land(c, x); check("their heavy strike breaks a guard", Guard.down(a) && x.theirs == 2, Guard.poise(a) + " " + x.theirs);
+            while (x.yours < Spar.TOUCHES) { Guard.forget(a); Clash.practice(a, ""); rest(a); x.safe = 0; x.state = Spar.QUICK; a.attack(c); }
+            check("won", !Spar.on(c) && Spar.beaten(a, Spar.Level.EASY) && !Spar.beaten(a, Spar.Level.HARD) && a.getInventory().countItem(eternia.rewards.Rewards.satchel(eternia.rewards.Rewards.Tier.COMMON).getItem()) == 1, a.getInventory().countItem(eternia.rewards.Rewards.satchel(eternia.rewards.Rewards.Tier.COMMON).getItem()));
+            check("all as it was", !Clash.fighting(a) && !Clash.practising(a) && c.getMainHandItem().is(had) && a.getHealth() == a.getMaxHealth(), c.getMainHandItem());
+            // Left to themselves they come, strike and win against somebody who only stands there.
+            for (var level : Spar.Level.values()) {
+                Guard.forget(a); Spar.start(a, c, level); x = Spar.bout(c); int n = 0;
+                while (Spar.on(c) && ++n < 3000) { a.tickCount++; c.tickCount++; Spar.tick(c); Spar.settle(c); c.setPos(a.position().add(0, 0, 1.8)); c.setOnGround(true); }
+                check(level + " wins against a post", x.theirs == Spar.TOUCHES && n < 2400 && a.getHealth() == a.getMaxHealth(), x.theirs + " after " + n);
+            }
+        } finally { c.discard(); }
     }
     private static void forgetBurst() { var f = Clash.now(b, a); f.burst.clear(); }
     /** Lets the bar fill up as it would in this many ticks. */

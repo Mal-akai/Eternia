@@ -47,7 +47,7 @@ final class Talk {
     private static final Map<UUID, Page> OPEN = new HashMap<>();
 
     static void open(ServerPlayer p, AbstractVillager v) {
-        if (p.isSpectator() || !v.isAlive()) return;
+        if (p.isSpectator() || !v.isAlive() || eternia.combat.Spar.on(v)) return;
         var who = Persona.of(v);
         if (OPEN.get(p.getUUID()) instanceof Page old && old.with != v) close(p);
         if (v instanceof Citizen c) c.talkTo(p);
@@ -96,6 +96,7 @@ final class Talk {
                 case "seneschal" -> out.add(o("audience", "I ask for an audience", "Guild rank " + Bounties.rankName(AUDIENCE) + " and up"));
                 default -> { }
             }
+            if (who.role().equals("trainer") || who.role().equals("captain")) out.add(o("spar", "Fight me!", "practice, nobody gets hurt"));
             for (var a : Citizen.town.asks(p, c)) out.add(o("town:" + a[0], a[1], a[2]));
             CivicTalk.menu(p, who, out);
             if (who.story() != null && !who.story().ask().isEmpty()) out.add(o("ask", "May I ask you something?", ""));
@@ -140,6 +141,13 @@ final class Talk {
         if (id.startsWith("way:")) { way(p, v, id.substring(4)); return; }
         if (id.startsWith("ride:")) { ride(p, v, who, id.substring(5)); return; }
         if (id.startsWith("town:")) { String said = Citizen.town.answer(p, (Citizen) v, id.substring(5)); if (said != null) show(p, v, said); else { shut(p, v); ((Citizen) v).goodbye(p); } return; }
+        if (id.startsWith("spar:")) {
+            String no = eternia.combat.Spar.refuse(p, (Citizen) v);
+            if (no != null) { show(p, v, no); return; }
+            shut(p, v); ((Citizen) v).goodbye(p);
+            eternia.combat.Spar.start(p, (Citizen) v, eternia.combat.Spar.Level.values()[Integer.parseInt(id.substring(5))]);
+            return;
+        }
         if (id.startsWith("civic:")) { CivicTalk.pick(p, v, who, id); return; }
         if (id.startsWith("plot")) { StoryTalk.pick(p, v, who, id); return; }
         if (id.startsWith("ask")) { ask(p, v, who, id); return; }
@@ -165,6 +173,12 @@ final class Talk {
             }
             case "bank" -> { shut(p, v); ((Citizen) v).goodbye(p); com.eternia.glory.shop.GloryShop.open(p); }
             case "meal", "night", "heal", "mend", "lesson" -> show(p, v, service(p, (Citizen) v, who, id));
+            case "spar" -> {
+                var options = new ArrayList<TalkSync.Option>();
+                for (var x : eternia.combat.Spar.Level.values()) options.add(o("spar:" + x.ordinal(), x.label, x.hint + (eternia.combat.Spar.beaten(p, x) ? ", won" : ", a prize to win")));
+                options.add(o("back", "Not now", ""));
+                show(p, v, "A practice fight, just like against another player. **First to " + eternia.combat.Spar.TOUCHES + " touches.** How do you want it?", options, 0, 0);
+            }
             case "audience" -> show(p, v, audience(p, who));
             case "story" -> {
                 var all = Lines.lists("stories", who.city());

@@ -65,7 +65,7 @@ public final class MovesClient {
                 g.fill(mid - wide - 1, 0, mid + wide + 1, high + 9, 0xff8a2a2a); g.fill(mid - wide, 0, mid + wide, high + 8, 0xf0140a10);
                 int y = 4;
                 for (var part : all) { g.centeredText(mc.font, part, mid, y, 0xffffffff); y += 10; }
-            } else if (e.getScreen() instanceof PauseScreen s && mc.player != null && Clash.known(mc.player))
+            } else if (e.getScreen() instanceof PauseScreen s && mc.player != null && Clash.known(mc.player) && !Clash.practising(mc.player))
                 g.centeredText(mc.font, eternia.text.Emphasis.CHAT.of("{-You are in a fight!} **If you leave now, you lose it.**"), s.width / 2, 8, 0xffffffff);
         });
     }
