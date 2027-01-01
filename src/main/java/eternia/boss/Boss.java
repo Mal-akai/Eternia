@@ -130,9 +130,13 @@ public abstract class Boss extends Monster implements Animated {
     // ---- state ------------------------------------------------------------------------------------------------
     public final BossSpec spec() { return spec; }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(MOVE, 0); b.define(STATE, 0); }
+    /** A boss whose size hangs on its state gets its new size on both sides. */
+    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) { super.onSyncedDataUpdated(key); if (STATE.equals(key)) refreshDimensions(); }
     private Move move(int i) { return switch (i) { case 0 -> NONE; case 1 -> ARRIVE; case 2 -> STUNNED; default -> i - 3 < moves().size() ? moves().get(i - 3) : NONE; }; }
     public final Move now() { return move(entityData.get(MOVE)); }
     public final boolean stunned() { return now() == STUNNED; }
+    /** How many ticks into its move it is. */
+    protected final int ticksIn() { return moveTicks; }
     public void begin(Move m) { begin(m, m.ticks); }
     /** The same move, but shorter or longer. */
     public void begin(Move m, int ticks) {
@@ -180,7 +184,7 @@ public abstract class Boss extends Monster implements Animated {
     // ---- being hurt -------------------------------------------------------------------------------------------
     @Override public boolean hurtServer(ServerLevel w, DamageSource source, float amount) {
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurtServer(w, source, amount);
-        if (now() == ARRIVE || isDeadOrDying() || source.getEntity() == this || source.is(DamageTypes.IN_WALL) || source.is(DamageTypes.CACTUS) || source.is(DamageTypes.SWEET_BERRY_BUSH) || source.is(DamageTypeTags.IS_DROWNING)) return false;
+        if (now() == ARRIVE || isDeadOrDying() || source.getEntity() == this || source.is(DamageTypes.IN_WALL) || source.is(DamageTypes.CACTUS) || source.is(DamageTypes.SWEET_BERRY_BUSH) || source.is(DamageTypeTags.IS_DROWNING) || source.is(DamageTypeTags.IS_FALL)) return false;
         if (source.getEntity() instanceof LivingEntity by) provoke(by);
         float does = struck(w, source, amount); if (does <= 0) return false;
         return super.hurtServer(w, source, (float) (stunned() ? does * soft : does));
@@ -241,7 +245,7 @@ public abstract class Boss extends Monster implements Animated {
             if (best != null && best.distanceToSqr(this) < 24 * 24) angry = GRUDGE;
         }
         setTarget(best); calm = best == null ? calm + 10 : 0;
-        if (calm == FORGET) settle(w);
+        if (calm == FORGET || calm > FORGET && calm % FORGET == 0 && share() < 1) settle(w);
     }
     private boolean wanted(LivingEntity e) { return fair(e) && (leash <= 0 || den == null || e.position().distanceToSqr(den) < leash * leash); }
     /** Left alone, it mends itself, so a lost fight starts over. */

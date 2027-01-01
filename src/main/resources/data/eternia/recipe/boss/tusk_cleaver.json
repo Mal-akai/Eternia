@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IT",
+    "IH",
+    " H"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "T": "eternia:baron_tusk",
+    "H": "eternia:bristle_hide"
+  },
+  "result": {
+    "id": "eternia:tusk_cleaver",
+    "count": 1
+  }
+}
