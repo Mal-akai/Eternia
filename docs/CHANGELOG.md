@@ -1,12 +1,3 @@
-# Effects drawn like a cartoon — 31 Dec 2026
-
-Author: Claude. Requested by GOD/Noxys.
-
-- **Every spell effect is redrawn** in a hand-drawn style: clear shapes, a few flat colours and a **dark outline**. Flames curl, explosions are round billows, water has solid drops, lightning is sharp. They no longer look like photos.
-- **Dragon breath of all 12 elements** has the same shape as before, but far finer art: strands in the fire, cracks in the ice, stones, bubbles, foam. Your own breath as a half-dragon too.
-- **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
-- Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
-
 # Fights that need skill — 1 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys. Rules and numbers: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#fights-between-players).
@@ -20,6 +11,36 @@ Author: Claude. Requested by GOD/Noxys. Rules and numbers: [COMBAT_MECHANICS.md]
 - **Messages wait until the fight is over**, so nothing covers your opponent.
 - **Leaving in the middle of a fight counts as losing it.** A lost connection does not.
 - **No more waiting at somebody's bed:** 10 safe seconds after a player killed you.
+
+# A first story for new players: A Light to Carry — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. [STORY.md](STORY.md).
+
+- **New players start with a short story** that shows them around Veyr, about 10 minutes. Nobody leaves the city without a light, so you make your own lantern. Each of the **10 steps teaches one thing**: armour, your power, healing, what happens when you die, the smith, Guild quests.
+- **Homelight, the reward:** hold it up for 5 seconds and it **brings you home to Veyr**, once a day. You never lose it when you die, and it keeps the cold away. Not in a dead zone, and not while something bites you.
+- At the end Garran asks what you want to do first, gives you a tip for it, and **leaves you to it**.
+- It **replaces A Cold Morning** and the Ember Rose. The Empty Box in Ordel stays.
+- **What to do next in a story** no longer waits behind other messages: it comes first, and only the newest one shows.
+
+# Stories, hunts and messages with several players — 1 Jan 2027
+
+Author: Claude. GOD left the choices to Claude. Found by playing them with three players at once.
+
+- **Two treasure hunts at once** can both be dug up. Before, nobody could finish either one.
+- **Only the first one wins** now really means one winner, also when two people fight side by side.
+- **Invitations to a hunt or an event** show right away. They could come minutes late, after the hunt was over.
+- **Messages no longer cover** the key tips or the big words in the middle of a small screen.
+- When the staff take out a character you had to talk to, your quest **says so**, and no longer sends you to "?".
+- New players arrive in Veyr **side by side**, not inside each other.
+
+# Effects drawn like a cartoon — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Every spell effect is redrawn** in a hand-drawn style: clear shapes, a few flat colours and a **dark outline**. Flames curl, explosions are round billows, water has solid drops, lightning is sharp. They no longer look like photos.
+- **Dragon breath of all 12 elements** has the same shape as before, but far finer art: strands in the fire, cracks in the ice, stones, bubbles, foam. Your own breath as a half-dragon too.
+- **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
+- Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
 
 # Make your own stories and treasure hunts — 1 Jan 2027
 

@@ -11,7 +11,7 @@ Author: Claude. GOD asked for tools to run stories in the game, "for treasure hu
 3. Write the riddle under **What it is about**, and choose the treasure under **Add an item**.
 4. **Invite everyone now.** Every player gets a button. **The first one to find it wins**, and the others are told who it was.
 
-Players read the riddle, hear **warmer** and **colder** within 40 blocks, and **hold sneak** on the spot to dig it up. The land is not changed, so it works in a city too. Add more steps for a longer hunt: the last clue can lie anywhere.
+Players read the riddle, hear **warmer** and **colder** within 40 blocks, and **hold sneak** on the spot to dig it up. The land is not changed, so it works in a city too. Add more steps for a longer hunt: the last clue can lie anywhere. Whoever is on two hunts hears warmer and colder for the nearest one.
 
 ## Characters
 
@@ -38,7 +38,7 @@ Up to 30 steps, in any order:
 
 - Each step can **give an item** and have words of its own. **Lights show the way** unless you switch them off.
 - **Reward:** coins, Guild points and up to 9 items.
-- **How often:** once, once a day, or always. **Who wins:** everyone, or only the first 1, 3 or 10.
+- **How often:** once, once a day, or always. **Who wins:** everyone, or only the first 1, 3 or 10. When two people finish at the same moment, one wins: in a fight, whoever struck the last blow.
 - **Beginning it:** from a character (a gold **!** stands over them), by inviting everyone, or for one player.
 - **Try it myself** works while it is closed. **One player** helps somebody past a step.
 - You can change a quest while players are doing it.

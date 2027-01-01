@@ -70,8 +70,9 @@ public final class Quests {
     private static final Supplier<AttachmentType<CompoundTag>> DATA = ATTACHMENTS.register("made_quests",
         () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC.fieldOf("quests")).copyOnDeath().sync((holder, to) -> holder == to, ByteBufCodecs.COMPOUND_TAG).build());
 
-    private static final Map<UUID, Integer> DIGGING = new HashMap<>();
-    private static final Map<UUID, Double> FAR = new HashMap<>();
+    /** By player and quest: somebody can look for two things at once. */
+    private static final Map<String, Integer> DIGGING = new HashMap<>();
+    private static final Map<String, Double> FAR = new HashMap<>();
 
     public static void register(IEventBus bus) {
         ATTACHMENTS.register(bus);
@@ -84,7 +85,7 @@ public final class Quests {
         });
         game.addListener(EventPriority.LOWEST, (LivingDeathEvent e) -> { if (e.getEntity().level() instanceof ServerLevel l) beaten(l, e.getEntity(), e.getSource().getEntity()); });
         game.addListener((EntityJoinLevelEvent e) -> { if (e.loadedFromDisk() && e.getEntity().entityTags().contains(FOE)) e.setCanceled(true); });
-        game.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { DIGGING.remove(e.getEntity().getUUID()); FAR.remove(e.getEntity().getUUID()); });
+        game.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { String id = e.getEntity().getStringUUID(); DIGGING.keySet().removeIf(k -> k.startsWith(id)); FAR.keySet().removeIf(k -> k.startsWith(id)); });
         game.addListener(Quests::commands);
     }
 
@@ -119,6 +120,7 @@ public final class Quests {
 
     // ---- where a player is ----
 
+    private static String key(ServerPlayer p, String q) { return p.getStringUUID() + q; }
     private static MinecraftServer server(ServerPlayer p) { return p.level().getServer(); }
     public static List<String> running(ServerPlayer p) { return List.copyOf(p.getData(DATA).getCompoundOrEmpty("on").keySet()); }
     private static CompoundTag on(ServerPlayer p, String q) { return p.getData(DATA).getCompoundOrEmpty("on").getCompoundOrEmpty(q); }
@@ -135,6 +137,7 @@ public final class Quests {
         return steps.get(i >= 0 ? i : Math.clamp(now.getIntOr("at", 0), 0, steps.size() - 1));
     }
     private static String told(ServerPlayer p, String q, CompoundTag step) {
+        if (Made.of(server(p)).lacks(step) != null) return "This part is **being changed**. Look again in a while.";   // whoever they had to talk to was taken out
         int n = on(p, q).getIntOr("n", 0), of = step.getIntOr("count", 1);
         return Made.of(server(p)).goal(server(p), step) + (step.getStringOr("kind", "").equals("fight") && of > 1 ? " (" + n + " of " + of + ")" : "");
     }
@@ -181,7 +184,7 @@ public final class Quests {
     private static void begin(ServerPlayer p, String q, int at) {
         var step = Made.steps(Made.of(server(p)).quest(q)).get(at);
         var t = new CompoundTag(); t.putInt("step", step.getIntOr("id", 0)); t.putInt("at", at); save(p, q, t);
-        DIGGING.remove(p.getUUID()); FAR.remove(p.getUUID());
+        DIGGING.remove(key(p, q)); FAR.remove(key(p, q));
         refresh(p);
     }
     /** What to do now. */
@@ -198,7 +201,7 @@ public final class Quests {
     /** Finishes the step with this number, if the player is on it. */
     public static void finish(ServerPlayer p, String q, int id) {
         var s = server(p); var made = Made.of(s); var quest = made.quest(q); var step = step(p, q);
-        if (step == null || step.getIntOr("id", 0) != id) return;
+        if (step == null || step.getIntOr("id", 0) != id || late(p, q)) return;
         var steps = Made.steps(quest); int at = Made.find(steps, id);
         var gift = Made.read(s, step, "give");
         if (!gift.isEmpty()) Rewards.give(p, gift);
@@ -210,6 +213,11 @@ public final class Quests {
         save(p, q, null);
         reward(p, q, quest);
         refresh(p);
+    }
+    /** Takes a quest that others have won off the list, and says so. Two can do the last step in the same moment: only the first one wins. */
+    public static boolean late(ServerPlayer p, String q) {
+        var quest = Made.of(server(p)).quest(q); if (quest == null || !over(quest)) return false;
+        Voice.STORY.say("Somebody was faster", "**" + quest.getStringOr("title", "?") + "** is over.").to(p); drop(p, q); return true;
     }
     private static void reward(ServerPlayer p, String q, CompoundTag quest) {
         var s = server(p); var made = Made.of(s); String title = quest.getStringOr("title", "?"), name = p.getGameProfile().name();
@@ -231,7 +239,7 @@ public final class Quests {
         Voice.STORY.say(title, got.isEmpty() ? "You finished it." : "{+You got " + String.join(", ", got) + ".}").from("The end").to(p);
         if (!counts || !over(quest)) return;
         int most = quest.getIntOr("winners", 0);
-        for (var o : s.getPlayerList().getPlayers()) if (o != p) Voice.STAFF.say(title, "**" + name + "** " + (most == 1 ? "was first." : "took the last prize.") + " It is over.").from("The hunt is over").to(o);
+        for (var o : s.getPlayerList().getPlayers()) if (o != p) { if (running(o).contains(q)) drop(o, q); Voice.STAFF.say(title, "**" + name + "** " + (most == 1 ? "was first." : "took the last prize.") + " It is over.").from("The hunt is over").to(o); }
     }
     /** Ends a quest for one player without a reward. */
     public static void drop(ServerPlayer p, String q) { save(p, q, null); refresh(p); }
@@ -256,39 +264,48 @@ public final class Quests {
     /** Also for the launch test: what half a second of play does. */
     public static void tick(ServerPlayer p) {
         if (p.isSpectator() || !p.isAlive()) return;
-        var made = Made.of(server(p));
+        var made = Made.of(server(p)); String near = nearest(p);
         for (String q : running(p)) {
             var quest = made.quest(q);
             if (quest == null || Made.steps(quest).isEmpty()) { drop(p, q); continue; }
-            if (over(quest)) { Voice.STORY.say("Somebody was faster", "**" + quest.getStringOr("title", "?") + "** is over.").to(p); drop(p, q); continue; }
+            if (late(p, q)) continue;
             var step = step(p, q); int id = step.getIntOr("id", 0);
             if (on(p, q).getIntOr("step", 0) != id) { begin(p, q, Made.find(Made.steps(quest), id)); tell(p, q, ""); continue; }   // theirs was taken out
             if (!Made.placed(step) || Made.level(server(p), step) != p.level()) continue;
             var at = Made.at(step); double flat = Math.hypot(at.x - p.getX(), at.z - p.getZ()), high = Math.abs(at.y - p.getY());
             switch (step.getStringOr("kind", "")) {
                 case "go" -> { if (flat < PLACE && high < 4) finish(p, q, id); }
-                case "search" -> search(p, q, step, flat, high);
+                case "search" -> search(p, q, step, flat, high, q.equals(near));
                 default -> { }
             }
         }
         if (p.tickCount % 20 < 10 && (!running(p).isEmpty() || !made.ids(Made.QUESTS).isEmpty() || p.hasData(DATA))) refresh(p);
     }
-    private static void search(ServerPlayer p, String q, CompoundTag step, double flat, double high) {
+    /** Of everything this player looks for, the quest whose spot is closest: only that one says warmer and colder. */
+    private static String nearest(ServerPlayer p) {
+        String best = ""; double least = Double.MAX_VALUE;
+        for (String q : running(p)) {
+            var step = step(p, q); if (step == null || !step.getStringOr("kind", "").equals("search") || !Made.placed(step) || Made.level(server(p), step) != p.level()) continue;
+            double d = Made.at(step).distanceToSqr(p.position()); if (d < least) { least = d; best = q; }
+        }
+        return best;
+    }
+    private static void search(ServerPlayer p, String q, CompoundTag step, double flat, double high, boolean near) {
         var at = Made.at(step); var l = p.level(); double far = Math.hypot(flat, high);
         if (flat < SPOT && high < 3) {
             l.sendParticles(p, ParticleTypes.HAPPY_VILLAGER, true, true, at.x, at.y + .4, at.z, 2, .5, .2, .5, 0);
-            if (!p.isShiftKeyDown()) { DIGGING.remove(p.getUUID()); p.sendOverlayMessage(Emphasis.CHAT.of("{+Something is here!} Hold **sneak**.")); return; }
-            int n = DIGGING.merge(p.getUUID(), 1, Integer::sum);
+            if (!p.isShiftKeyDown()) { DIGGING.remove(key(p, q)); p.sendOverlayMessage(Emphasis.CHAT.of("{+Something is here!} Hold **sneak**.")); return; }
+            int n = DIGGING.merge(key(p, q), 1, Integer::sum);
             l.sendParticles(ParticleTypes.CRIT, at.x, at.y + .2, at.z, 12, .3, .1, .3, .1); sound(p, SoundEvents.BRUSH_GENERIC, .8f, 1);
             p.sendOverlayMessage(Emphasis.CHAT.of("**Searching" + ".".repeat(n) + "**"));
             if (n < SEARCH) return;
             l.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, at.x, at.y + .5, at.z, 40, .3, .4, .3, .25); sound(p, SoundEvents.CHEST_OPEN, .8f, 1);
             finish(p, q, step.getIntOr("id", 0)); return;
         }
-        DIGGING.remove(p.getUUID());
-        if (!step.getBooleanOr("warm", true) || far > WARM) { FAR.remove(p.getUUID()); return; }
+        DIGGING.remove(key(p, q));
+        if (!near || !step.getBooleanOr("warm", true) || far > WARM) { FAR.remove(key(p, q)); return; }
         if (p.tickCount % 20 >= 10) return;
-        var was = FAR.put(p.getUUID(), far);
+        var was = FAR.put(key(p, q), far);
         if (was == null || Math.abs(was - far) < .3) return;
         boolean closer = far < was;
         p.sendOverlayMessage(Emphasis.CHAT.of(closer ? far < 8 ? "{+Hot!}" : "{+Warmer...}" : "{-Colder...}"));
@@ -334,7 +351,9 @@ public final class Quests {
     private static void beaten(ServerLevel l, LivingEntity dead, Entity by) {
         if (dead instanceof Player) return;
         String kind = Made.key(dead.getType());
-        for (var p : List.copyOf(l.players())) for (String q : running(p)) {
+        var all = new ArrayList<>(l.players());
+        if (by instanceof ServerPlayer first && all.remove(first)) all.addFirst(first);   // where only one can win, it is the one who struck
+        for (var p : all) for (String q : running(p)) {
             var s = step(p, q); if (!fighting(p, s)) continue;
             if (Made.placed(s) ? dead.entityTags().contains(tag(s.getIntOr("id", 0))) && p.distanceToSqr(dead) < CREDIT * CREDIT : by == p && kind.equals(s.getStringOr("foe", ""))) count(p, q, s);
         }

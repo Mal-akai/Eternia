@@ -3,6 +3,7 @@ package eternia.text;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -46,13 +47,13 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class Messages {
     private Messages() {}
     private static final KeyMapping ANSWER = new KeyMapping("key.eternia.answer", InputConstants.KEY_X, eternia.codex.Keys.CATEGORY);
-    private static final int PAD = 13, CREST = 32, GAP = 4, MOST = 3;
+    private static final int PAD = 13, CREST = 32, GAP = 4, MOST = 3, NOTICED = 2500;
     /** Marks the chat's copy of a message, which only shows while the chat is open. */
     private static final String LOG = "Eternia";
 
     private record Act(String label, String command) {}
     private static final class Card {
-        final Voice voice; final String sender, title, face; final Component text; final List<Act> acts;
+        final MessageNet.Message from; final Voice voice; final String sender, title, face; final Component text; final List<Act> acts;
         /** Milliseconds it has been on the screen, and may be. */
         float age, life;
         /** Where it stands now, on its way to where it belongs; and where its buttons were drawn last. */
@@ -61,7 +62,7 @@ public final class Messages {
         int laid, width, height, button; List<FormattedCharSequence> lines, heads;
 
         Card(Voice voice, MessageNet.Message m) {
-            this.voice = voice; sender = m.sender(); title = m.title(); face = m.face(); acts = new ArrayList<>();
+            from = m; this.voice = voice; sender = m.sender(); title = m.title(); face = m.face(); acts = new ArrayList<>();
             MutableComponent rest = Component.empty();
             m.text().visit((style, s) -> {
                 if (style.getClickEvent() instanceof ClickEvent.RunCommand run) acts.add(new Act(s.strip().replaceAll("^\\[|]$", ""), run.command()));
@@ -75,7 +76,11 @@ public final class Messages {
         }
         boolean urgent() { return voice == Voice.DANGER || !acts.isEmpty(); }
         boolean same(Card c) { return voice == c.voice && title.equals(c.title) && sender.equals(c.sender) && text.getString().equals(c.text.getString()); }
-        boolean follows(Card next) { return voice == Voice.STORY && next.voice == voice && !acts.isEmpty() && !same(next) && (sender.equals(next.sender) || sender.equals(next.title) || !next.acts.isEmpty() && acts.getFirst().command.equals(next.acts.getFirst().command)); }
+        /** What to do now in a story: only the newest counts, and it doesn't wait behind other news. */
+        boolean goal() { return voice == Voice.STORY && title.isEmpty() && sender.equals(voice.sender); }
+        boolean follows(Card next) { return voice == Voice.STAFF && !acts.isEmpty() && next.acts.stream().noneMatch(a -> a.command.startsWith("/quest join")) && !title.isEmpty() && title.equals(next.title) || voice == Voice.STORY && next.voice == voice && !acts.isEmpty() && !same(next) && (sender.equals(next.sender) || sender.equals(next.title) || !next.acts.isEmpty() && acts.getFirst().command.equals(next.acts.getFirst().command)); }
+        /** Who goes first when several wait: what hurts, what to do now, what wants an answer or comes from the staff, and then the rest. */
+        int rank() { return voice == Voice.DANGER ? 0 : goal() ? 1 : voice == Voice.STAFF || !acts.isEmpty() ? 2 : 3; }
         void lay(Font font, int most) {
             if (laid == most) return;
             laid = most;
@@ -93,12 +98,14 @@ public final class Messages {
         int head() { return (sender.isEmpty() ? 0 : 11) + (heads.isEmpty() ? 0 : heads.size() * 10 + 2); }
     }
 
-    private static final ArrayDeque<Card> WAITING = new ArrayDeque<>();
+    private static final LinkedList<Card> WAITING = new LinkedList<>();
     private static final List<Card> SHOWN = new ArrayList<>();
     private static final ArrayDeque<Card> OMENS = new ArrayDeque<>();
     private static long last, rang;
     /** How large the cards are drawn against the rest of the screen. */
     private static float small = 1;
+    /** How far the cards have slid out of the way of big words in the middle of the screen, 0 to 1. */
+    private static float cover;
     private static boolean chatting;
 
     static void install(IEventBus bus) {
@@ -154,7 +161,20 @@ public final class Messages {
         WAITING.removeIf(c -> c.follows(card));
         for (var c : SHOWN) if (c.same(card) && c.age < c.life) { c.times++; c.age = Math.min(c.age, 400 + c.text.getString().length() * 14f); return; }
         for (var c : WAITING) if (c.same(card)) { c.times++; return; }
-        WAITING.add(card);
+        if (card.goal()) { WAITING.removeIf(Card::goal); for (var c : SHOWN) if (c.goal()) c.life = Math.min(c.life, c.age); }
+        queue(card, false);
+    }
+    /** Behind everything that matters as much, or in front of it. */
+    private static void queue(Card card, boolean first) {
+        int i = 0;
+        for (var c : WAITING) { if (first ? c.rank() >= card.rank() : c.rank() > card.rank()) break; i++; }
+        WAITING.add(i, card);
+    }
+    /** Makes room for something else. Whatever could not be read yet comes back later. */
+    private static void aside(Card c) {
+        if (c.age >= c.life) return;
+        if (c.age * 2 < c.life) { var again = new Card(c.voice, c.from); again.times = c.times; queue(again, true); }
+        c.life = c.age;
     }
 
     /** The chat keeps a copy, with the sender in front and a bar in their colour. Who has the chat closed doesn't see it. */
@@ -193,14 +213,23 @@ public final class Messages {
         int across = (int) (g.guiWidth() / small), most = Math.min(232, (int) (across * .46f));
         int top = mc.player.getActiveEffects().isEmpty() ? 6 : mc.player.getActiveEffects().stream().anyMatch(x -> !x.getEffect().value().isBeneficial()) ? 56 : 30, end = (int) (g.guiHeight() / small) - 54;
         top = (int) (top / small);
+        // Big words and key tips stand in the middle, where a small screen has no room beside the messages.
+        boolean narrow = g.guiWidth() < 740; int tip = narrow ? eternia.fun.Cheer.tip() : -1;
+        if (tip >= 0) end = Math.min(end, (int) (tip / small) - 4);
+        boolean loud = narrow && eternia.fun.Cheer.up();
+        cover = Mth.clamp(cover + (loud ? step : -step) / 180f, 0, 1);
+        if (loud || cover > 0) wait = true;
         int y = top;
-        for (var c : SHOWN) { c.lay(mc.font, most); y += c.height + GAP; }
+        for (int i = 0; i < SHOWN.size(); i++) { var c = SHOWN.get(i); c.lay(mc.font, most); y += c.height + GAP; if (i > 0 && tip >= 0 && y > end + GAP && c.y >= 0) aside(c); }
         while (!wait && (OMENS.isEmpty() || fight) && SHOWN.size() < MOST && !WAITING.isEmpty()) {
             Card c = null;
             for (var x : WAITING) if (!fight || x.urgent()) { c = x; break; }
             if (c == null) break;
             c.lay(mc.font, most);
-            if (!SHOWN.isEmpty() && y + c.height > end) break;
+            if (!SHOWN.isEmpty() && y + c.height > end) {
+                for (var o : List.copyOf(SHOWN)) if (o.rank() > c.rank() && o.rank() > 1 && o.age > NOTICED) aside(o);   // less than this waits for more
+                break;
+            }
             WAITING.remove(c); SHOWN.add(c); y += c.height + GAP;
             if (now - rang > 250) { rang = now; ring(mc, c.voice); }
         }
@@ -221,7 +250,7 @@ public final class Messages {
         var font = mc.font; var v = c.voice;
         int w = c.width, h = c.height;
         float in = 1 - Mth.clamp(c.age / 240f, 0, 1), out = Mth.clamp((c.age - c.life) / 240f, 0, 1);
-        float away = in * in * in + out * out;
+        float away = Math.min(1, in * in * in + out * out + cover * cover);
         int x = across - w - 4 + Math.round(away * (w + 12)), y = Math.round(c.y);
         g.nextStratum();
         frame(g, art(v.art), x, y, w, h);
@@ -319,7 +348,7 @@ public final class Messages {
 
     /** The world speaks: a line in large letters, one below it, and the eye between two thorns. */
     private static void omen(GuiGraphicsExtractor g, Minecraft mc, float step) {
-        if (OMENS.isEmpty() || mc.gui.hud.titleTime > 0) return;
+        if (OMENS.isEmpty() || mc.gui.hud.titleTime > 0 || OMENS.peek().age > 0 && eternia.fun.Cheer.up()) return;   // big words over it: it goes on after them
         var c = OMENS.peek();
         if (c.age == 0 && (!SHOWN.isEmpty() && (c.waited += step) < 6000 || eternia.fun.Cheer.now())) return;   // one thing at a time
         if (c.age == 0) ring(mc, c.voice);

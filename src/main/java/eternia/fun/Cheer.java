@@ -11,5 +11,9 @@ public record Cheer(String title, String line, int color) implements CustomPacke
     static final StreamCodec<RegistryFriendlyByteBuf, Cheer> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Cheer::title, ByteBufCodecs.STRING_UTF8, Cheer::line, ByteBufCodecs.INT, Cheer::color, Cheer::new);
     /** Client only: one is on the screen. */
     public static boolean now() { return FunClient.cheering(); }
+    /** Client only: one can be seen just now. */
+    public static boolean up() { return FunClient.seen(); }
+    /** Client only: how high the key tip on the screen stands, or -1. */
+    public static int tip() { return FunClient.tip(); }
     @Override public Type<Cheer> type() { return TYPE; }
 }
