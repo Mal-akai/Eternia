@@ -90,6 +90,8 @@ public final class Raccoonteur extends Boss {
         set(kegs.get(a), mid.add(off)); set(kegs.get(b), mid.subtract(off));
         if (k == SWAP - 1) { set(kegs.get(a), q); set(kegs.get(b), p); Prop one = kegs.get(a); kegs.set(a, kegs.get(b)); kegs.set(b, one); if (mine == a) mine = b; else if (mine == b) mine = a; }
     }
+    /** Whatever stuns him in the middle of a game knocks him out of his barrel: hidden, nothing could hurt him. */
+    @Override public void stun(int ticks) { if (hidden()) { clear(); moving = false; state(0); game = tickCount + NEXT; } super.stun(ticks); }
     private static void set(Prop p, Vec3 at) { p.setPos(at.x, at.y, at.z); p.needsSync = true; }
     /** Out he comes: pulled out, or at somebody's throat. */
     private void out(ServerLevel w, boolean caught) {

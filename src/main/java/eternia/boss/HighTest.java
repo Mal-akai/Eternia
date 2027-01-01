@@ -163,6 +163,8 @@ final class HighTest {
             else { Prop no = b.keg(false); foe.setHealth(1000); foe.damageCooldownTime = 0; near(foe, no.position().add(.8, 0, 0)); tap(w, no, foe); check(foe.getHealth() < 1000 && b.hidden(), "a wrong barrel did nothing"); check(until(b, foe, 200, () -> !b.hidden()) > 0 && b.now().id().equals("pop"), "he did not jump out"); }
             check(b.props(w).isEmpty(), "barrels were left");
         }
+        check(until(b, foe, 1200, b::hidden) > 0, "he never hides again"); b.stun(60); float whole = b.getHealth(); blow(w, b, foe, 10);
+        check(b.stunned() && !b.hidden() && b.props(w).isEmpty() && b.getHealth() < whole, "stunned in his barrel, he can't be hurt"); until(b, foe, 200, () -> !b.stunned());
         String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.SHELLS::get); return "Raccoonteur" + s;
     }
     private static String dejaMoo(ServerLevel w, BlockPos at) {
