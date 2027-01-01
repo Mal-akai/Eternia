@@ -224,6 +224,17 @@ The same rules as the sets of the land (`tools/armour_high.py`).
 | **Knightmare** | a horse's head, one half white and one half black, and a chessboard on the chest | Full hits do 12% more to foes with more health than you |
 | **Ding Bat** | his glasses, his ears and his bell | Sneak, and foes within 20 blocks glow through walls |
 | **Gustav** | a bowler, a tailcoat, a monocle and a moustache | Items and experience within 12 blocks fly to you |
+| **Pallbearer** | a top hat, a beetle's back and a soul lantern on the belt | Each foe you defeat buries a blow: the next one on you does half. Three at most |
+| **Copycat** | a striped headcloth with cat's ears and a mirror on the chest | Full hits do 20% more to whoever struck you last |
+| **Deadbolt** | a vault door with a wheel on top and a dial on the chest | No single blow can take more than 30% of your health |
+| **Coo d'État** | a crowned pigeon's head, a red cloak with ermine and pink feet | Full hits do 5% more for every foe within 8 blocks, up to 25% |
+| **Kettledrum** | blue storm fur, a drum on the chest and lightning rods on the shoulders | Full hits do 20% more while your feet are off the ground |
+| **Weathercock** | a red comb, copper feathers gone green and a weathervane's arrow | Full hits do 1% more for every 10 blocks you stand above the sea, up to 20% |
+| **Curfew** | feathered feelers, a pale ruff and folded wings with lit eyes | Near a lamp or a fire you heal half a heart every 3 seconds |
+| **Cumulonimbaa** | curled horns and a whole cloud to wear | After 10 seconds without a blow, 3 extra hearts |
+| **The Raccoonteur** | a green hat, a black mask, a long coat, a full sack and a striped tail | Monsters lose track of you from 8 blocks away. Bosses don't |
+| **Moomentum** | cow's horns, a clock on the forehead and an hourglass on the back | Sprint for 3 seconds and you run 40% faster, until you stop |
+| **Bill** | a postman's cap with a pelican's beak, a mail bag and webbed boots | Poison, slowness and weakness are gone within half a second |
 
 ## Where bosses turn up
 

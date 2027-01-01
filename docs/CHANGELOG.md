@@ -139,6 +139,13 @@ Author: Claude. Requested by GOD: a ton of bosses, tough, and each stronger than
 - **12 new items**: a bell that calls monsters together and goes off, a storm that turns round you, a chair to hit people with, and more.
 - **Two armour sets**: one lets you **see foes through walls while you sneak**, one makes **items and experience fly to you**.
 
+# Eleven more armour sets: dungeons, cities and storms — 1 Jan 2027
+
+Author: Claude. Requested by GOD: lots of items made from what bosses drop. All tricks: [BOSSES.md](BOSSES.md#armour-from-the-bosses-of-dungeons-cities-and-storms).
+
+- **44 new pieces.** Every boss of this group now has a set, made from what it drops: a vault door, a cloud with horns, a pigeon's crown and cloak, a bandit's coat, a postman's cap and more.
+- **All four pieces together do something of their own.** The vault door lets **no blow take more than 30%** of your health. The bandit's coat makes **monsters lose track of you**. The cow's horns make you **40% faster** once you have sprinted for 3 seconds.
+
 # One way to fight, against anything — 1 Jan 2027
 
 Author: Claude. Requested by GOD: no breath on top of Stamina and Mana, and no separate system for fights between players. Rules and numbers: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#one-way-to-fight-whoever-the-foe-is).
