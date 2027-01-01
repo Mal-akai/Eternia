@@ -38,7 +38,7 @@ final class HighTest {
         floor(w, at, Blocks.SMOOTH_STONE); clear(w, at); var out = new StringBuilder();
         boolean ok = true;
         try {
-            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> gear(w, at))) {
+            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> weathercock(w, at), () -> curfew(w, at), () -> cumulonimbaa(w, at), () -> gear(w, at))) {
                 try { out.append(' ').append(s.get()).append(','); } catch (Exception e) { ok = false; out.append(" [").append(e.getMessage() == null ? e.toString() : e.getMessage()).append("],"); }
                 clear(w, at);
             }
@@ -79,6 +79,7 @@ final class HighTest {
         check(worst > 3 && worst < 14, b.spec().id + "'s worst blow took " + worst); return never.isEmpty() ? "" : " (not seen: " + never + ")";
     }
     private static void slay(ServerLevel w, BlockPos at, Boss b, LivingEntity foe, Item1 special) {
+        Vec3 mid = Vec3.atBottomCenterOf(at); b.teleportTo(mid.x, mid.y, mid.z); b.setDeltaMovement(Vec3.ZERO);
         b.hurtServer(w, w.damageSources().genericKill(), Float.MAX_VALUE); for (int i = 0; i < 70 && !b.isRemoved(); i++) run(b);
         int n = w.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(24), e -> e.getItem().is(special.get())).size(), kinds = w.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(24)).size();
         check(b.isRemoved() && n == 1 && kinds >= 6, b.spec().id + " left " + n + " of its special item and " + kinds + " things in all");
@@ -123,8 +124,37 @@ final class HighTest {
         check(got[0] > 3 && !b.stunned(), "its rings took " + got[0] + " of somebody who stood still"); String s = spar(w, b, foe, 1800); slay(w, at, b, foe, HighBosses.METRONOME::get); return "Kettledrum" + s;
     }
 
+    private static void near(LivingEntity foe, Vec3 at) { foe.snapTo(at.x, at.y, at.z); }
+    private static String weathercock(ServerLevel w, BlockPos at) {
+        Weathercock b = start(w, at, HighBosses.WEATHERCOCK, Weathercock.class); LivingEntity foe = dummy(w, at, 3); blow(w, b, foe, 5);
+        for (int side : new int[]{-4, 4}) {
+            check(until(b, foe, 900, () -> b.points() != null) > 0, "the arrow never stops"); foe.setHealth(1000); near(foe, b.position().add(Vec3.atLowerCornerOf(b.points().getUnitVec3i()).scale(side))); float[] got = {0};
+            until(b, foe, 60, () -> { got[0] = Math.max(got[0], 1000 - foe.getHealth()); return b.points() == null; }); check(side < 0 ? got[0] == 0 && b.stunned() : got[0] > 5 && !b.stunned(), "at " + side + " of the arrow the storm took " + got[0] + ", stunned " + b.stunned());
+            until(b, foe, 200, () -> !b.stunned());
+        }
+        String s = spar(w, b, foe, 2000); slay(w, at, b, foe, HighBosses.CHANGE::get); return "Weathercock" + s;
+    }
+    private static String curfew(ServerLevel w, BlockPos at) {
+        Curfew b = start(w, at, HighBosses.CURFEW, Curfew.class); LivingEntity foe = dummy(w, at, 3); blow(w, b, foe, 5); check(b.burning(w).size() == Curfew.LAMPS, b.burning(w).size() + " lanterns");
+        check(until(b, foe, 1200, () -> b.burning(w).size() < 4 || b.stunned()) > 0, "she leaves the lanterns alone"); for (Prop p : b.burning(w)) { p.damageCooldownTime = 0; p.hurtServer(w, w.damageSources().mobAttack(foe), 4); }
+        check(b.burning(w).isEmpty() && b.props(w).size() == 4, "a tap did not put them out"); check(until(b, foe, 900, () -> b.now().id().equals("blackout")) > 0, "no night fell with every lantern dark");
+        Prop p = b.props(w).getFirst(); p.damageCooldownTime = 0; p.hurtServer(w, w.damageSources().mobAttack(foe), 4); check(b.stunned() && b.burning(w).size() == 1, "a light in the last moment did not stop her"); until(b, foe, 200, () -> !b.stunned());
+        Vec3 lamp = b.burning(w).getFirst().position(), from = lamp.subtract(b.den).normalize(); b.teleportTo(lamp.x - from.x * 4, lamp.y, lamp.z - from.z * 4); near(foe, lamp.add(from.scale(2))); b.begin(b.moves().getFirst()); check(until(b, foe, 24, b::stunned) > 0, "she flew past a burning lantern"); until(b, foe, 200, () -> !b.stunned());
+        String s = spar(w, b, foe, 2600); slay(w, at, b, foe, HighBosses.STORY::get); check(b.props(w).isEmpty() || until(b, foe, 1, () -> false) < 0, "her lanterns stayed"); return "Curfew" + s;
+    }
+    private static String cumulonimbaa(ServerLevel w, BlockPos at) {
+        Cumulonimbaa b = start(w, at, HighBosses.CUMULONIMBAA, Cumulonimbaa.class); LivingEntity foe = dummy(w, at, 3); float full = b.getHealth(); blow(w, b, foe, 10); check(Math.abs(full - b.getHealth() - 6) < .1, "through her wool a blow of 10 did " + (full - b.getHealth()));
+        blow(w, b, foe, full * .25f); run(b); check(b.wool() == 4 && b.props(w).size() == 1, b.wool() + " banks left and " + b.props(w).size() + " tufts");
+        for (boolean beside : new boolean[]{false, true}) {
+            check(until(b, foe, 1200, () -> b.now().id().equals("bleat")) > 0, "she does not bleat"); run(b); Vec3 t = b.props(w).getFirst().position(); near(foe, beside ? t.add(1, 0, 0) : b.position().subtract(t.subtract(b.position()).normalize().scale(4))); foe.setHealth(1000); float[] got = {0};
+            until(b, foe, 64, () -> { got[0] = Math.max(got[0], 1000 - foe.getHealth()); return b.stunned() || !b.now().id().equals("bleat"); }); check(beside ? got[0] == 0 && b.stunned() : got[0] > 5 && !b.stunned(), (beside ? "beside" : "away from") + " the wool the ground took " + got[0] + ", stunned " + b.stunned());
+            if (!beside) { until(b, foe, 60, () -> b.now() == Boss.NONE); check(b.wool() == 5, "she did not eat her wool: " + b.wool()); } else until(b, foe, 200, () -> !b.stunned());
+        }
+        String s = spar(w, b, foe, 2200); slay(w, at, b, foe, HighBosses.NINE::get); return "Cumulonimbaa" + s;
+    }
+
     private static String gear(ServerLevel w, BlockPos at) {
-        for (BossSpec b : List.of(HighBosses.PALLBEARER, HighBosses.COPYCAT, HighBosses.DEADBOLT, HighBosses.COO, HighBosses.KETTLEDRUM)) for (var i : b.items) {
+        for (BossSpec b : List.of(HighBosses.PALLBEARER, HighBosses.COPYCAT, HighBosses.DEADBOLT, HighBosses.COO, HighBosses.KETTLEDRUM, HighBosses.WEATHERCOCK, HighBosses.CURFEW, HighBosses.CUMULONIMBAA)) for (var i : b.items) {
             var id = BuiltInRegistries.ITEM.getKey(i.get()); check(HighTest.class.getResource("/assets/eternia/items/" + id.getPath() + ".json") != null, "no picture for " + id);
         }
         ServerPlayer p = Mock.join(w, "high", at.getX() + .5, at.getY(), at.getZ() + .5);
@@ -137,7 +167,9 @@ final class HighTest {
             use(p, HighBosses.GRAVE_CONCERN.get()); check(Math.abs(200 - p.getHealth() - lost / 2) < .6, "Grave Concern left " + p.getHealth() + " after a loss of " + lost);
             use(p, HighBosses.MIRROR.get()); float his = foe.getHealth(); foe.damageCooldownTime = 0; p.damageCooldownTime = 0; p.hurtServer(w, blow, 10); check(foe.getHealth() < his, "Hindsight sent nothing back");
             LivingEntity husk = EntityTypes.HUSK.create(w, EntitySpawnReason.COMMAND); ((Mob) husk).setNoAi(true); husk.snapTo(at.getX() + 3.5, at.getY(), at.getZ() + .5); w.addFreshEntity(husk);
-            use(p, HighBosses.LOCKDOWN.get()); check(husk.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS), "Lockdown let a husk go"); use(p, HighBosses.METRONOME.get()); return "15 items";
+            use(p, HighBosses.LOCKDOWN.get()); check(husk.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS), "Lockdown let a husk go"); use(p, HighBosses.METRONOME.get());
+            use(p, HighBosses.STORY.get()); husk.setHealth(husk.getMaxHealth()); husk.damageCooldownTime = 0; husk.hurtServer(w, w.damageSources().playerAttack(p), 4); float rude = husk.getMaxHealth() - husk.getHealth(); husk.setHealth(husk.getMaxHealth()); husk.damageCooldownTime = 0; husk.hurtServer(w, w.damageSources().playerAttack(p), 4); float plain = husk.getMaxHealth() - husk.getHealth(); check(rude > plain * 1.3, "waking a husk did " + rude + ", hitting it awake " + plain);
+            p.setYRot(0); husk.setDeltaMovement(Vec3.ZERO); use(p, HighBosses.CHANGE.get()); check(husk.getDeltaMovement().z > .5, "Wind of Change left a husk standing"); use(p, HighBosses.NINE.get()); check(p.hasEffect(net.minecraft.world.effect.MobEffects.ABSORPTION), "Cloud Nine gave nothing"); return "24 items";
         } finally { Mock.leave(p); }
     }
     private static void use(ServerPlayer p, net.minecraft.world.item.Item i) { var s = new ItemStack(i); p.setItemInHand(InteractionHand.MAIN_HAND, s); check(s.use(p.level(), p, InteractionHand.MAIN_HAND).consumesAction(), i + " did nothing"); }

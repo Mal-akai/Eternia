@@ -35,6 +35,16 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **30 new items**: five special ones that are never used up, five weapons, five things to use, and materials with recipes.
 - The first three wait in **new** crypts, labyrinths and vaults, next to the treasure. The Crypt Keeper, the warden of the labyrinth and the two guards of the vault are gone.
 
+# Three more: a rooster, a moth and a ram — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Weathercock** (on top of ruined watchtowers). Lightning goes where his **arrow** points. **Run behind its feathers.**
+- **Curfew** (outside cities, at night). A giant moth who eats lamplight. **Tap the lanterns** to keep them burning, and **look away** from her wings.
+- **Cumulonimbaa** (high hills and mountains). A ram who wears a thundercloud. Her fallen wool is your **shelter**: don't smash it.
+- **18 new items**: a gale you aim, a story that puts foes to sleep, a cloud that soaks up blows, three weapons, three things to use, and materials with recipes.
+- The Weathercock waits on **new** watchtowers only.
+
 # One way to fight, against anything — 1 Jan 2027
 
 Author: Claude. Requested by GOD: no breath on top of Stamina and Mana, and no separate system for fights between players. Rules and numbers: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#one-way-to-fight-whoever-the-foe-is).

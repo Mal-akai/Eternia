@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:sky_lanolin",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "minecraft:candle",
+    "count": 3
+  }
+}
