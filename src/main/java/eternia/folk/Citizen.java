@@ -204,7 +204,7 @@ public final class Citizen extends AbstractVillager {
     }
     boolean talking() { return !talkers.isEmpty(); }
     void talkTo(ServerPlayer p) { talkers.put(p, 1200); facing = p; script = List.of(); entityData.set(BUBBLE, ""); }
-    void goodbye(ServerPlayer p) { if (talkers.remove(p) != null && !talking() && act() != SIT && !isSleeping()) { act(WAVE); waveLeft = 30; } }
+    void goodbye(ServerPlayer p) { if (talkers.remove(p) != null && !talking() && act() != SIT && act() < eternia.combat.Spar.READY && !isSleeping()) { act(WAVE); waveLeft = 30; } }
 
     /** What they are doing at this hour. The offset keeps the whole street from moving at once. */
     static String plan(String role, long clock, int offset, boolean rain) {
@@ -395,7 +395,7 @@ public final class Citizen extends AbstractVillager {
     static void forget(UUID p) { GREETED.remove(p); }
 
     @Override public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (hand != InteractionHand.MAIN_HAND || act() >= eternia.combat.Spar.READY) return InteractionResult.PASS;   // in a practice fight the button raises the guard
+        if (hand != InteractionHand.MAIN_HAND || act() >= eternia.combat.Spar.READY && eternia.combat.Clash.practising(player)) return InteractionResult.PASS;   // in a practice fight the button raises the guard. Everybody else can still talk to them
         if (player instanceof ServerPlayer p) Talk.open(p, this);
         return InteractionResult.SUCCESS;
     }

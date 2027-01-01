@@ -60,9 +60,13 @@ Within 2 seconds one player can take **half of another's full health**. Whatever
 
 Everybody you trade blows with is in your fight. When one of them falls or leaves, the fight goes on with the others. One bar has to last for all of them, so several who take turns are dangerous, and the death screen says so.
 
+**In a safe zone** nobody can be hurt, so a blow at a friend there costs no breath and starts no fight.
+
+**A monster's kill stays a monster's kill.** If other players took less than 40% of the hearts of somebody a monster killed, nobody won, and nobody may loot them: friends who fight side by side graze each other.
+
 ### Nothing in the way
 
-During a fight with a player, letters, news and other messages wait until it is over. Only danger and questions (somebody offers a deal) still show.
+During a fight with a player, letters, news and other messages wait until it is over. Only danger and questions (somebody offers a deal) still show. What to do next in a story waits too.
 
 ### Practising alone: a sparring partner
 
@@ -79,6 +83,7 @@ During a fight with a player, letters, news and other messages wait until it is 
 | **Don't hold back** | 8 | 20 | 70%, follows up, fakes heavy strikes |
 
 - The **first win** of each gives a Common, Uncommon or Rare satchel, once per player. Whoever loses hears the one thing that would have helped most.
+- **Others can talk to them meanwhile,** so nobody has to wait with their story. Only the next fight waits its turn.
 - It ends without a winner after 4 minutes, 16 blocks away from where it began, or when a real player joins in. It needs a difficulty above Peaceful.
 
 ### How it ends

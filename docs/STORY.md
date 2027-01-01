@@ -13,7 +13,7 @@ It starts by itself, about 20 seconds after a new character arrives in **Veyr**.
 | Hello | Talk to **Garran**, the trainer | the gold **!**, talking to people |
 | A hat | Open the Starter Satchel, put on a helmet and chestplate | satchels, armour |
 | The flame | Talk to **Willa**, the gardener | the lights that show the way |
-| Buds | Smash **4 Rime Buds** in her garden | sword, power, stepping back to eat |
+| Buds | Smash **4 Rime Buds** in her garden | sword, power, dodge, stepping back to eat |
 | | Back to Willa: a rose that burns | |
 | The glass | Talk to **Sera**, the healer | dying is not the end; safe, wild and dead zones; free healing |
 | The frame | Talk to **Marten**, the smith | iron, mending |

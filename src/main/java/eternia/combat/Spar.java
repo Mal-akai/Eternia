@@ -94,6 +94,8 @@ public final class Spar {
     }
 
     public static boolean on(Object who) { return who instanceof Citizen c && BOUTS.containsKey(c); }
+    /** Whether this player is the one they practise with. */
+    public static boolean with(ServerPlayer p, Object who) { return who instanceof Citizen c && BOUTS.get(c) instanceof Bout b && b.p == p; }
     /** Whether this is a practice blow, which weighs nothing but counts for dodges and wind-ups. */
     static boolean practice(DamageSource s) { return landing != null && s.getEntity() == striking; }
     static boolean heavy(DamageSource s) { return practice(s) && landing.state == HEAVY; }

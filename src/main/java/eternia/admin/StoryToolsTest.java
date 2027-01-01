@@ -130,6 +130,18 @@ public final class StoryToolsTest {
             if (!rats.isEmpty()) rats.getFirst().hurtServer(l, l.damageSources().playerAttack(amy), 9999);
             var won = made.quest(race).getCompoundOrEmpty("done").keySet(); check(won.equals(java.util.Set.of(amy.getStringUUID())), "a shared fight has the wrong winner: " + won); check(Quests.running(bob).isEmpty() && Quests.running(amy).isEmpty(), "the race goes on");
 
+            // Whoever falls in a fight has a part in it while the others go on, and gets the prize with their hands free.
+            stand(op, o.getX() + .5, o.getY(), o.getZ() + 9.5); make(op, "quest new " + who); String wall = page.substring(6); make(op, "quest " + wall + " title The wall"); make(op, "quest " + wall + " coins 7");
+            make(op, "step new " + wall + " fight"); String foe = "step " + wall + " " + page.substring(page.lastIndexOf('/') + 1) + " "; make(op, foe + "foe minecraft:zombie"); make(op, foe + "count 1"); make(op, "quest " + wall + " open");
+            for (var p : List.of(bob, amy)) { stand(p, o.getX() + 2.5, o.getY(), o.getZ() + 9.5); Quests.start(p, wall); }
+            Quests.fights(s); var wave = Quests.foes(l, Made.steps(made.quest(wall)).getFirst()); check(!wave.isEmpty(), "nothing came to the wall");
+            if (!wave.isEmpty()) {
+                check(eternia.progress.Awakened.rank(wave.getFirst()) < 0, "a quest sent a " + wave.getFirst().getName().getString());
+                bob.setInvulnerableTime(0); bob.damageCooldownTime = 0; bob.hurtServer(l, l.damageSources().genericKill(), 9999); check(!bob.isAlive(), "Bob did not fall"); bob.setPos(o.getX() + 200, o.getY(), o.getZ());
+                wave.getFirst().hurtServer(l, l.damageSources().playerAttack(amy), 9999); check(Quests.running(amy).isEmpty() && Quests.running(bob).contains(wall), "the wall fell wrong");
+                bob.setHealth(bob.getMaxHealth()); Quests.tick(bob); check(Quests.running(bob).isEmpty() && made.quest(wall).getCompoundOrEmpty("done").keySet().contains(bob.getStringUUID()), "Bob fell for nothing");
+            }
+
             pack(op, amy, o);
 
             // Gone is gone.

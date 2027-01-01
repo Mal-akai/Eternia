@@ -213,7 +213,7 @@ public final class Moves {
         if (!ripe || Guard.reeling(p) || !w.held(p)) return false;
         boolean hits = at != null && at != p && at.isAttackable() && at.isAlive() && (at instanceof LivingEntity || at.isPickable()) && !(at instanceof net.minecraft.world.entity.item.ItemEntity)
             && !(at instanceof net.minecraft.world.entity.projectile.arrow.AbstractArrow) && p.isWithinAttackRange(w.with, at.getBoundingBox(), 3) && p.hasLineOfSight(at);
-        if (Clash.fighting(p) || hits && at instanceof ServerPlayer) Guard.spend(p, hits ? COST : COST + Clash.WHIFF);
+        if (Clash.fighting(p) || hits && at instanceof ServerPlayer o && eternia.death.Zones.fair(p, o)) Guard.spend(p, hits ? COST : COST + Clash.WHIFF);
         p.swing(InteractionHand.MAIN_HAND, w.with.getAttackAnimation(), false);
         var from = p.getEyePosition().add(0, -.35, 0).add(p.getLookAngle().scale(.5));
         eternia.vfx.SpellFx.spawn(p.level(), from, eternia.vfx.SpellFx.SLASH_FAN, 0xffe2a8, 1.7f, 7, p.getLookAngle(), 0, eternia.power.Vfx.Theme.PHYSICAL.ordinal());

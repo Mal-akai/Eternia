@@ -453,7 +453,8 @@ public final class Story {
     public static List<Mob> foes(ServerLevel l, BlockPos at, String step) { return l.getEntitiesOfClass(Mob.class, new AABB(at).inflate(GONE), m -> m.isAlive() && m.entityTags().contains(tag(step))); }
     private static void send(ServerLevel l, Plot.Step s, BlockPos centre, ServerPlayer at) {
         if (!(Creatures.BEASTS.get(s.foe()).get().create(l, EntitySpawnReason.EVENT) instanceof Mob m)) return;
-        m.addTag(FOE); m.addTag(tag(s.id()));
+        // No first fight against a Sovereign.
+        m.addTag(FOE); m.addTag(tag(s.id())); eternia.progress.Awakened.ordinary(m);
         var r = l.getRandom();
         for (int i = 0; i < 30; i++) {
             if (!fits(l, m, centre, r.nextInt(11) - 5, r.nextInt(11) - 5) || m.distanceToSqr(at) < 4) continue;

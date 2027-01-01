@@ -78,6 +78,7 @@ public final class Capital {
     private static final int[][] STAND={{0,0},{2,0},{-2,0},{4,0},{-4,0},{1,-2},{-1,-2},{3,-2},{-3,-2},{0,-4},{2,-4},{-2,-4},{4,-4},{-4,-4}};
     private static void stand(ServerPlayer p,ServerLevel l){
         double x=.5,y=state(l).floor+1,z=-7.5;
+        l.getChunk(-1,-1);l.getChunk(0,-1);   // in land that is not there yet every spot looks like a hole, and everybody got the first one
         for(int[] s:STAND){
             var box=p.getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(.5+s[0],y,-7.5+s[1]);
             if(l.players().stream().anyMatch(o->o!=p&&!o.isSpectator()&&o.getBoundingBox().intersects(box.inflate(.4)))||!l.noBlockCollision(p,box)||l.noBlockCollision(p,box.move(0,-.2,0)))continue;

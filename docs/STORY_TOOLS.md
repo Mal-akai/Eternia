@@ -51,13 +51,13 @@ Up to 30 steps, in any order:
 | --- | --- |
 | **Talk** | Talks to a character: up to 8 pages, and an answer you write |
 | **Bring** | Brings them any item you held, or a special item |
-| **Fight** | Beats creatures at a place, where they come when somebody is near, or anywhere in the world |
+| **Fight** | Beats creatures at a place, where they come when somebody is near, or anywhere in the world. They are never awakened ones. Whoever falls at that place still has their part when the others win |
 | **Go** | Reaches a place |
 | **Find** | Searches for a hidden spot |
 
 - Each step can **give an item** and have words of its own. **Lights show the way** unless you switch them off.
 - **Reward:** coins, Guild points and up to 9 items.
-- **How often:** once, once a day, or always. **Who wins:** everyone, or only the first 1, 3 or 10. When two people finish at the same moment, one wins: in a fight, whoever struck the last blow.
+- **How often:** once, once a day, or always. **Who wins:** everyone, or only the first 1, 3 or 10. When two people finish at the same moment, one wins: in a fight, whoever struck the last blow. With 3 or 10 winners, everybody hears which place they took.
 - **Beginning it:** from a character (a gold **!** stands over them), by inviting everyone, or for one player.
 - **Try it myself** works while it is closed. **One player** helps somebody past a step.
 - You can change a quest while players are doing it.
