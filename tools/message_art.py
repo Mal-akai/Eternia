@@ -159,10 +159,10 @@ def story():
     rail(a, 'brass', [1, 4, 2], 5)
     for y in range(N):   # a vine of ink inside the gilt line
         for x in range(N):
-            if edge(x, y) in (9, 10, 11, 12) and min(corner(x, y)) < 13:
+            if edge(x, y) in (8, 9, 10) and min(corner(x, y)) < 11:
                 t = side(x, y) % 16; d = edge(x, y)
-                if d == (10 if t < 8 else 11) and t not in (7, 15): a.put(x, y, 0x86714f)
-                if t in (3, 4) and d == 9 or t in (11, 12) and d == 12 or t == 4 and d == 11: a.put(x, y, 0x6a7a4c)
+                if d == (9 if t < 8 else 10) and t not in (7, 15): a.put(x, y, 0x86714f)
+                if t in (3, 4) and d == 8 or t in (11, 12) and d == 9 or t == 4 and d == 10: a.put(x, y, 0x6a7a4c)
     mirror(a, rows('..0000..\n.0246420\n024653210\n046530\n0453\n0220\n.020\n..0', 'brass', 3, 3)); mirror(a, gem('wax', 7, 7, 3))
     a.save('story')
 
@@ -195,8 +195,8 @@ def city():
     for y in range(N):   # gold thread: a chain between two lines
         for x in range(N):
             e, t = edge(x, y), side(x, y) % 8
-            if e == 7 and t in (0, 1, 2) or e == 8 and t in (3, 7) or e == 9 and t in (4, 5, 6): a.put(x, y, tone('brass', 4 if e < 9 else 3))
-            if e == 8 and t in (1, 5): a.put(x, y, tone('brass', 5))
+            if e == 6 and t in (0, 1, 2) or e == 7 and t in (3, 7) or e == 8 and t in (4, 5, 6): a.put(x, y, tone('brass', 4 if e < 8 else 3))
+            if e == 7 and t in (1, 5): a.put(x, y, tone('brass', 5))
     mirror(a, rows('..00000000000.\n.0246665543210\n024665432210000\n046543220000\n06530000\n0653010\n0542000\n043200\n04320\n03220\n0322\n0210\n0100\n.00', 'brass', 0, 0)); mirror(a, gem('wax', 7, 7, 4))
     a.save('city')
 
@@ -220,15 +220,15 @@ def soul():
 
 def danger():
     a = Art(N, N); fill(a, 'iron', 61, .8, 1.9, 2, 8, .6)
-    rail(a, 'iron', [0, 5, 4, 3, 3, 2, 1, 0], 0); n = noise(62, 32, 16)
+    rail(a, 'iron', [0, 5, 4, 3, 2, 0], 0); n = noise(62, 32, 16)
     for y in range(N):
         for x in range(N):
             e, t = edge(x, y), side(x, y)
-            if 1 < e < 7 and n(x, y) > .74: a.put(x, y, tone('iron', 1.5 + 2 * n(y, x)))   # pits
-            c = 9 + 1.7 * math.sin(t / 32 * math.tau * 2) + .9 * math.sin(t / 32 * math.tau * 5)   # fire behind a crack
-            if e > 7 and abs(e - c) < .6: a.put(x, y, tone('ember', 4 if t % 8 in (2, 3, 4) else 3))
-            elif e > 7 and abs(e - c) < 1.6: a.put(x, y, tone('ember', 1))
-            elif e > 7 and abs(e - c) < 2.6: a.put(x, y, tone('ember', 0))
+            if 1 < e < 5 and n(x, y) > .74: a.put(x, y, tone('iron', 1.5 + 2 * n(y, x)))   # pits
+            c = 7.2 + 1.2 * math.sin(t / 32 * math.tau * 2) + .7 * math.sin(t / 32 * math.tau * 5)   # fire behind a crack
+            if e > 5 and abs(e - c) < .6: a.put(x, y, tone('ember', 4 if t % 8 in (2, 3, 4) else 3))
+            elif e > 5 and abs(e - c) < 1.6: a.put(x, y, tone('ember', 1))
+            elif e > 5 and abs(e - c) < 2.6: a.put(x, y, tone('ember', 0))
     mirror(a, rows('0000000000000\n0566554432100\n0654433210\n05432210\n0543210\n0443100\n0332010\n043210\n03210\n0210\n0100\n000', 'iron', 0, 0))
     mirror(a, rows('.00.\n0650\n0420\n.00.', 'iron', 3, 3)); mirror(a, rows('.00.\n0430\n0320\n.00.', 'iron', 26, 2)); mirror(a, rows('.00.\n0430\n0320\n.00.', 'iron', 2, 26))
     a.save('danger')

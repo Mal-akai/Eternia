@@ -57,6 +57,9 @@ public final class VisualScreen extends OptionsSubScreen {
         list.addSmall(new OptionInstance<>(KEY + ".distance", tip("distance"), (caption, v) -> Component.translatable(KEY + ".distance.value", v * 16),
             new OptionInstance.IntRange(2, 16, false), VisualSettings.DISTANCE.get() / 16, v -> set(VisualSettings.DISTANCE, v * 16)),
             OptionInstance.createBoolean(KEY + ".auto", tip("auto"), VisualSettings.AUTO.get(), v -> set(VisualSettings.AUTO, v)));
+        list.addBig(new OptionInstance<>(KEY + ".messages", tip("messages"), (caption, v) -> Component.translatable(KEY + ".messages." + v.name().toLowerCase(java.util.Locale.ROOT)),
+            new OptionInstance.Enum<>(List.of(VisualSettings.Size.values()), com.mojang.serialization.Codec.STRING.xmap(VisualSettings.Size::valueOf, Enum::name)),
+            VisualSettings.MESSAGES.get(), v -> set(VisualSettings.MESSAGES, v)));
     }
 
     /** Two buttons for people who do not want to read any of the above. */
@@ -72,7 +75,7 @@ public final class VisualScreen extends OptionsSubScreen {
         for (var v : List.of(VisualSettings.BRIGHTNESS, VisualSettings.COLOR, VisualSettings.FLASH, VisualSettings.SHAKE, VisualSettings.DISTANCE)) v.set(v.getDefault());
         VisualSettings.AUTO.set(true);
         VisualSettings.QUALITY.set(slow ? VisualSettings.Quality.LOW : VisualSettings.Quality.HIGH);
-        if (slow) VisualSettings.DISTANCE.set(48);
+        if (slow) VisualSettings.DISTANCE.set(48); else VisualSettings.MESSAGES.set(VisualSettings.Size.SMALL);
         VisualSettings.SPEC.save();
         minecraft.gui.setScreen(new VisualScreen(lastScreen));
     }

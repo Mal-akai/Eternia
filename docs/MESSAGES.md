@@ -54,6 +54,13 @@ On a small screen the cards make room for big words in the middle, and stay abov
 - Quick words over the hotbar (no Mana, not ready yet) stay there.
 - The chat keeps a copy of each message, seen only while the chat is open.
 
+## Size
+
+- Two messages at most stand on the screen. Danger, and what to do now in a story, may be the third.
+- Their size follows the height of the screen, not the interface scale. **Options > Eternia Visuals > Message Size** makes
+  them Medium or Large.
+- Keep the ornaments of a frame within the outer 10 pixels: the text starts at the 11th.
+
 ## Art and tests
 
 - Frames, crests and buttons are drawn by `python3 tools/message_art.py`. Change them there, not in the textures.

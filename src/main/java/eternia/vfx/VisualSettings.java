@@ -20,8 +20,12 @@ public final class VisualSettings {
         Quality(float amount, int shows) { this.amount = amount; this.shows = shows; }
     }
 
+    /** How large the messages at the side of the screen are. */
+    public enum Size { SMALL, MEDIUM, LARGE }
+
     static final ModConfigSpec SPEC;
     static final ModConfigSpec.EnumValue<Quality> QUALITY;
+    static final ModConfigSpec.EnumValue<Size> MESSAGES;
     static final ModConfigSpec.IntValue BRIGHTNESS, COLOR, FLASH, SHAKE, DISTANCE;
     static final ModConfigSpec.BooleanValue AUTO;
     static {
@@ -33,6 +37,7 @@ public final class VisualSettings {
         FLASH = b.comment("Percent. 0 turns full-screen flashes off.").defineInRange("flash", 100, 0, 100);
         SHAKE = b.comment("Percent. 0 turns camera shake off.").defineInRange("shake", 100, 0, 100);
         DISTANCE = b.comment("How many blocks away effects are drawn.").defineInRange("distance", 160, 32, 256);
+        MESSAGES = b.comment("How large messages at the side of the screen are.").defineEnum("messages", Size.SMALL);
         SPEC = b.build();
     }
 
@@ -47,6 +52,8 @@ public final class VisualSettings {
     static float color() { return get(COLOR) / 100f; }
     static float flash() { return get(FLASH) / 100f; }
     static float shake() { return get(SHAKE) / 100f; }
+    /** 0 for small, 2 for large. */
+    public static int messages() { return SPEC.isLoaded() ? MESSAGES.get().ordinal() : 0; }
     static int distance() { return get(DISTANCE); }
 
     /** For the launch test: a quality by its number, not written down. */
