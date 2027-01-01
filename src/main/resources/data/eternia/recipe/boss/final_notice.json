@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:golden_stamp",
+    "eternia:red_tape",
+    "minecraft:paper",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "eternia:final_notice",
+    "count": 4
+  }
+}

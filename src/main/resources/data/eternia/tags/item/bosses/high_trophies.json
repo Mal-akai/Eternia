@@ -8,6 +8,9 @@
     "eternia:thunder_core",
     "eternia:wind_rose",
     "eternia:lamp_heart",
-    "eternia:static_heart"
+    "eternia:static_heart",
+    "eternia:loaded_dice",
+    "eternia:spare_second",
+    "eternia:golden_stamp"
   ]
 }

@@ -266,4 +266,96 @@ G.boss('cumulonimbaa', 'Cumulonimbaa', M.cumulonimbaa, {
      shapeless('minecraft:candle', 'sky_lanolin', 'minecraft:string', count=3)],
     {'cumulonimbaa_tuft': ('Tuft of Storm', M.tuft)}, {'storm_wool': ['storm_wool']})
 
+# ---------------------------------------------------------------- the Raccoonteur
+FUR = ramp('1e1e24 34343c 505058 74747e 9c9ca4 d0d0d6'); FELT = ramp('14180f 24301c 384a2c 50663e 6e8456 9cb080'); SACKC = ramp('54442c 7a6642 a28a5c c4ae7e e0cea4 f8f0da'); EMER = ramp('0a4c2a 14743e 28a85c 58d88c a4f4c4 eafff2'); HOUR = ramp('1a1230 2c2048 463468 64508c 8c74b4 c4b0e0'); PINK = ramp('5c2c40 8c4a60 b87088 dc9cac f6ccd4 fff0f2')
+def cup(a, x, y, s, tones, t=0.):
+    a.poly([(x - 5 * s, y + 6 * s), (x - 3.4 * s, y - 6 * s), (x + 3.4 * s, y - 6 * s), (x + 5 * s, y + 6 * s)], tones, bulge=3.4 * s, t=t, contrast=4); a.limb([(x - 4.4 * s, y + 3 * s), (x + 4.4 * s, y + 3 * s)], 1.4, GOLD, edge=0); a.ball(x, y - 6 * s, 3.4 * s, 1.4 * s, tones, t=t + .8); return a
+def shells(): a = Icon(); cup(a, 9, 11, .95, RED, -.2); cup(a, 23, 11, .95, RED, -.2); a.ball(16, 27.4, 3, 3, EMER, t=.6); cup(a, 16, 18, 1.05, RED, .3); a.limb([(3, 24), (8, 28), (13, 28)], 1.4, GOLD, edge=0); a.limb([(29, 24), (24, 28), (19, 28)], 1.4, GOLD, edge=0); return spark(a, 27, 4, 5, GOLD)
+def discount():
+    a = Icon(); a.limb([(3, 30), (10, 22)], 3.4, LEATHER, grain=lambda i, j: -1.2 if (i + j) % 3 == 0 else .3); a.ball(3.4, 29.4, 2.6, 2.6, EMER, t=.4); a.limb([(5.6, 18.6), (14, 26.6)], 3, GOLD); a.poly([(9, 20), (19, 6), (30, 1), (27, 12), (13, 24)], IRON, bulge=3, contrast=4.6)
+    a.limb([(12, 21), (27, 4)], 1.2, IRON, t=-1.6, edge=0); a.poly([(8, 27), (15, 28), (17, 31), (12, 31)], PAPER, bulge=1); return a.dots([(13, 29), (14, 30)], RED, 3)
+def getaway():
+    a = Icon(); a.ball(15, 20, 11, 10, SACKC, contrast=4); a.poly([(11, 11), (9, 4), (14, 6), (17, 2), (20, 6), (24, 5), (20, 12)], SACKC, bulge=2.4, t=.3); a.limb([(10.4, 11), (20.6, 11.4)], 2.4, RED); a.poly([(10, 18), (20, 17), (20, 24), (11, 25)], FUR, bulge=1.4, t=-.6); a.limb([(12, 20), (18, 19.4)], 1, FUR, t=1.4, edge=0)
+    [a.limb([(x, y), (x + l, y)], 1.2, GLASS, edge=0) for x, y, l in ((24, 18, 6), (25, 22, 5), (23, 26, 7))]; return a.dots([(8, 15), (7, 17), (8, 16)], SACKC, 5)
+def bfur():
+    a = Icon(); pts = [(5, 28), (7, 20), (13, 13), (21, 9), (27, 4)]
+    for k in range(8): u = k / 7; q = u * 4; j = min(3, int(q)); x = pts[j][0] + (pts[j + 1][0] - pts[j][0]) * (q - j); y = pts[j][1] + (pts[j + 1][1] - pts[j][1]) * (q - j); r = (3, 4.6, 5.6, 6.2, 6.2, 5.4, 4.2, 2.8)[k]; a.ball(x, y, r, r, CHITIN if k % 2 else FUR, grain=1.4, t=.3)
+    return a
+def dice():
+    a = Icon()
+    for x, y, t, n in ((11, 20, 0, 6), (22, 11, .2, 6)):
+        a.poly([(x - 7, y - 3), (x + 2, y - 7), (x + 7, y + 1), (x - 1, y + 7)], PAPER, bulge=2, t=t + .6, contrast=3); a.poly([(x - 7, y - 3), (x - 1, y + 7), (x - 2, y + 10), (x - 8, y + 1)], PAPER, bulge=1, t=-.8); a.poly([(x + 7, y + 1), (x + 7, y + 5), (x - 2, y + 10), (x - 1, y + 7)], PAPER, bulge=1, t=-1.2)
+        a.dots([(x - 4, y - 2), (x - 1, y - 3), (x + 2, y - 5), (x - 2, y + 3), (x + 1, y + 2), (x + 4, y)], RED, 1)
+    return spark(a, 28, 25, 5, GOLD)
+def goods():
+    a = Icon(); a.ball(11, 21, 7.4, 7.4, GOLD, contrast=4); a.ball(11, 21, 5, 5, PAPER, t=.2, bulge=1); a.limb([(11, 21), (11, 17.6)], 1, CHITIN, edge=0); a.limb([(11, 21), (13.6, 22)], 1, CHITIN, edge=0); a.ball(11, 12.6, 2, 2, GOLD); a.limb([(11, 11), (15, 5), (22, 4), (28, 8)], 1.4, GOLD, grain=lambda i, j: -1.4 if (i + j) % 3 == 0 else .4)
+    a.poly([(20, 13), (28, 12), (30, 18), (25, 27), (19, 19)], EMER, bulge=3, contrast=4); return a.dots([(22, 15), (23, 14)], EMER, 5)
+
+G.boss('raccoonteur', 'The Raccoonteur', M.raccoonteur, {
+    'shell_game': ('Shell Game', shells(), ''), 'five_finger_discount': ('Five Finger Discount', discount(), 'swords'), 'getaway_bag': ('Getaway Bag', getaway(), ''),
+    'bandit_fur': ('Bandit Fur', bfur(), ''), 'loaded_dice': ('Loaded Dice', dice(), 'trophy'), 'hot_goods': ('Hot Goods', goods(), '')},
+    [('shell_game', 1, 1), ('five_finger_discount', 1, 1, .15), ('bandit_fur', 5, 8), ('loaded_dice', 1, 2), ('hot_goods', 4, 8), ('minecraft:emerald', 6, 12), ('minecraft:gold_ingot', 6, 12), ('minecraft:diamond', 1, 3), ('minecraft:ender_pearl', 1, 3)],
+    [shaped('five_finger_discount', ['  I', 'FD ', 'SF '], I='minecraft:iron_ingot', F='bandit_fur', D='loaded_dice', S='minecraft:stick'),
+     shapeless('getaway_bag', 'loaded_dice', 'bandit_fur', 'minecraft:sugar', 'minecraft:leather', count=4),
+     shapeless('minecraft:emerald', 'hot_goods', 'hot_goods'),
+     shaped('minecraft:bundle', ['S', 'F', 'F'], S='minecraft:string', F='bandit_fur')],
+    {'raccoonteur_barrel': ('Somebody\'s Barrel', M.barrel)}, {'bandit_fur': ['bandit_fur']})
+
+# ---------------------------------------------------------------- Deja Moo
+def take():
+    a = Icon(); a.poly([(2, 13), (28, 13), (29, 29), (3, 29)], CHITIN, bulge=3, t=.3); a.poly([(2, 12), (1, 7), (27, 1), (28, 6)], CHITIN, bulge=1.4, t=.3)
+    for k in range(4): a.poly([(4 + k * 7, 11.4 - k * 1.6), (7 + k * 7, 5.4 - k * 1.5), (10 + k * 7, 4.8 - k * 1.5), (7 + k * 7, 10.8 - k * 1.6)], PAPER, bulge=.8, t=.6, edge=0)
+    a.ball(16, 21, 6, 6, HOUR, t=1); a.limb([(20, 18), (16, 16), (12, 19), (13, 24), (18, 25)], 1.8, VOLT, t=.4, edge=0); a.poly([(18, 14.6), (23, 18), (18, 21)], VOLT, bulge=1, t=.6, edge=0); return a.dots([(5, 27), (7, 27), (9, 27), (25, 15), (26, 15)], PAPER, 4)
+def helping():
+    a = Icon(); a.limb([(3, 30), (20, 13)], 3, WOOD, grain=lambda i, j: -1 if (i - j) % 6 == 0 else .2); a.poly([(13, 10), (21, 1), (31, 11), (22, 20)], HOUR, bulge=4, contrast=4, grain=1); a.poly([(15, 12), (18, 15), (16, 20), (12, 16)], GOLD, bulge=2); a.ball(22, 10.6, 4, 4, PAPER, t=.4); a.limb([(22, 10.6), (22, 7.6)], 1, CHITIN, edge=0); a.limb([(22, 10.6), (24.4, 12)], 1, CHITIN, edge=0)
+    a.limb([(8, 9), (6, 14), (9, 18)], 1.4, VOLT, edge=0); return a.limb([(4, 8), (2, 14), (5, 20)], 1.2, VOLT, t=-1, edge=0)
+def milk():
+    a = Icon(); a.poly([(8, 30), (7, 15), (12, 10), (12, 4), (20, 4), (20, 10), (25, 15), (24, 30)], GLASS, bulge=4, t=-.4); a.poly([(9, 28.6), (8.6, 17), (12, 13), (20, 13), (23.4, 17), (23, 28.6)], WAX, bulge=4, t=1.2); a.poly([(11, 5), (11, 1.4), (21, 1.4), (21, 5)], GOLD, bulge=1.6); a.ball(16, 22, 4.4, 4.4, HOUR, t=.8, edge=0); a.limb([(16, 22), (16, 19)], 1, PAPER, t=1, edge=0); a.limb([(16, 22), (18.6, 23)], 1, PAPER, t=1, edge=0); return a.dots([(10, 16), (10, 17), (10, 18)], GLASS, 5)
+def yhide():
+    a = Icon(); a.poly([(4, 7), (10, 9), (12, 3), (20, 3), (22, 9), (28, 7), (27, 15), (30, 24), (23, 23), (21, 29), (11, 29), (9, 23), (2, 24), (5, 15)], HOUR, bulge=4, grain=1.3, contrast=3.6); a.ball(12, 12, 3.4, 3, PAPER, t=.5, edge=0); a.ball(20, 20, 4, 3.4, PAPER, t=.5, edge=0); a.ball(21, 10, 2, 2.4, PAPER, t=.4, edge=0); return a
+def second():
+    a = Icon(); a.limb([(16, 7), (16, 2)], 3, GOLD); a.ball(16, 2.6, 3, 1.8, GOLD, t=.6); a.ball(16, 18, 12, 12, GOLD, contrast=4); a.ball(16, 18, 9, 9, PAPER, bulge=2, t=.4); a.poly([(16, 18), (16, 10), (22, 13)], VOLT, bulge=1, t=.2, edge=0); a.limb([(16, 18), (16, 10.4)], 1.4, RED, edge=0); a.ball(16, 18, 1.6, 1.6, CHITIN)
+    return a.dots([(8, 18), (24, 18), (16, 26), (10, 12), (10, 24), (22, 24)], CHITIN, 1)
+def curd():
+    a = Icon()
+    for x, y, r, t in ((10, 21, 6.6, 0), (21, 22, 6.8, .1), (16, 12, 7, .4)): a.ball(x, y, r, r * .86, WAX, t=t + .5, grain=.8)
+    a.ball(16, 12, 3.4, 3, HOUR, t=1, edge=0); a.limb([(16, 12), (16, 10)], 1, PAPER, t=1, edge=0); a.limb([(8, 22), (11, 20)], 1.4, HOUR, t=1.4, edge=0); a.limb([(20, 24), (24, 22)], 1.4, HOUR, t=1.4, edge=0); return spark(a, 27, 7, 4, VOLT)
+
+G.boss('deja_moo', 'Déjà Moo', M.deja_moo, {
+    'take_two': ('Take Two', take(), ''), 'second_helping': ('Second Helping', helping(), 'axes'), 'instant_milk': ('Instant Milk', milk(), ''),
+    'yesterhide': ('Yesterhide', yhide(), ''), 'spare_second': ('Spare Second', second(), 'trophy'), 'curdled_time': ('Curdled Time', curd(), '')},
+    [('take_two', 1, 1), ('second_helping', 1, 1, .15), ('yesterhide', 5, 8), ('spare_second', 1, 2), ('curdled_time', 4, 8), ('minecraft:leather', 6, 12), ('minecraft:beef', 4, 8), ('minecraft:gold_ingot', 5, 9), ('minecraft:diamond', 1, 3), ('minecraft:clock', 1, 1, .5)],
+    [shaped('second_helping', ['HHH', 'HTH', ' S '], H='yesterhide', T='spare_second', S='minecraft:stick'),
+     shapeless('instant_milk', 'spare_second', 'curdled_time', 'minecraft:milk_bucket', count=4),
+     shapeless('minecraft:clock', 'spare_second', 'minecraft:gold_ingot', count=2),
+     shapeless('minecraft:leather', 'yesterhide', count=3),
+     shapeless('minecraft:bone_meal', 'curdled_time', count=4)],
+    repairs={'yesterhide': ['yesterhide']})
+
+# ---------------------------------------------------------------- Bill
+def envelope(a, x0, y0, x1, y1, t=0.):
+    a.poly([(x0, y0 + 1), (x1, y0 - 1), (x1 + 1, y1 - 1), (x0 + 1, y1 + 1)], PAPER, bulge=2, t=t); m = (x0 + x1) / 2; a.limb([(x0 + .6, y0 + 2), (m, (y0 + y1) / 2 + 1), (x1 - .2, y0)], 1.3, PAPER, t=t - 1.8, edge=0); return a
+def sender():
+    a = Icon(); envelope(a, 3, 10, 26, 27, .2); a.poly([(16, 8), (23, 1.4), (23, 5), (29, 6), (31, 13), (30, 18), (27, 11), (23, 10.4), (23, 14)], RED, bulge=2, contrast=4); a.ball(14.6, 20, 3.4, 3.4, RED, t=.4); return a.dots([(14, 19), (15, 20), (14, 21)], RED, 5)
+def opener():
+    a = Icon(); a.limb([(3, 30), (9, 23)], 3, RED, t=.2); a.ball(3.4, 29.4, 2.4, 2.4, GOLD); a.limb([(6, 20), (12, 26)], 2.8, GOLD); a.poly([(8, 21), (20, 8), (31, 1), (24, 12), (11, 24)], GOLD, bulge=2.6, contrast=4.6, t=.3); a.limb([(11, 22), (28, 4)], 1, GOLD, t=-1.6, edge=0); envelope(a, 17, 18, 30, 27); a.limb([(17, 19), (30, 16)], 1.2, CHITIN, t=-.4, edge=0); return a
+def notice():
+    a = Icon(); a.poly([(5, 3), (24, 2), (26, 27), (7, 29)], PAPER, bulge=1.6, t=.3); [a.limb([(9, y), (21 - (y % 3) * 2, y - .6)], 1.2, CHITIN, t=.6, edge=0) for y in (12, 15, 18)]; a.poly([(8, 5), (22, 4.4), (22.4, 9), (8.4, 9.6)], RED, bulge=1, t=.2); a.limb([(20, 24), (25, 20), (29, 21)], 1.4, CHITIN); a.ball(19, 25, 4, 4, RED, t=.4); return spark(a, 29, 20, 5, LAMP)
+def pfeather(): a = Icon(); feather(a, 4, 29, 27, 3, 6.4, ramp('5c6674 848e9c acb6c2 d0d8e0 eceff4 ffffff')); a.limb([(4, 29), (9, 23)], 2.6, ORANGE); a.poly([(17, 9), (22, 5), (26, 9), (21, 14)], PLUM, bulge=1, t=-1, edge=0); return a.limb([(9, 18), (15, 22)], 1.8, RED, edge=0)
+def stamp():
+    a = Icon(); a.poly([(5, 4), (27, 4), (27, 28), (5, 28)], GOLD, bulge=3, contrast=4)
+    for k in range(5): a.dots([(5, 6 + k * 5), (27, 6 + k * 5), (7 + k * 4 + k // 2, 4), (7 + k * 4 + k // 2, 28)], GOLD, 0)
+    a.poly([(9, 8), (23, 8), (23, 24), (9, 24)], RED, bulge=1.4, t=-.2); a.ball(15, 13, 3, 3, PAPER, t=.5); a.limb([(17, 13), (22, 15)], 1.8, ORANGE, t=.6, edge=0); a.poly([(11, 23), (12, 17), (17, 15.6), (19, 23)], PAPER, bulge=2, t=.3); return spark(a, 26, 5, 5, GOLD)
+def tape():
+    a = Icon(); a.ball(14, 15, 12, 11, RED, contrast=4); a.ball(14, 15, 5, 4.6, CHITIN, t=-.6, bulge=1); a.ball(14, 15, 8.6, 7.8, RED, t=-.2, bulge=1, edge=0); a.ball(14, 15, 5, 4.6, PAPER, t=-1.2, bulge=1); a.poly([(20, 23), (25, 20), (31, 28), (29, 28), (28, 31), (26, 29), (24, 31)], RED, bulge=1.4, t=.5); return a.dots([(8, 8), (9, 7), (10, 6)], RED, 5)
+
+G.boss('bill', 'Bill', M.bill, {
+    'return_to_sender': ('Return to Sender', sender(), ''), 'letter_opener': ('Letter Opener', opener(), 'swords'), 'final_notice': ('Final Notice', notice(), ''),
+    'postage_feather': ('Postage Feather', pfeather(), ''), 'golden_stamp': ('Golden Stamp', stamp(), 'trophy'), 'red_tape': ('Red Tape', tape(), '')},
+    [('return_to_sender', 1, 1), ('letter_opener', 1, 1, .15), ('postage_feather', 6, 10), ('golden_stamp', 1, 2), ('red_tape', 4, 8), ('minecraft:paper', 8, 16), ('minecraft:cod', 3, 8), ('minecraft:gold_ingot', 5, 9), ('minecraft:diamond', 1, 3), ('minecraft:emerald', 3, 6)],
+    [shaped('letter_opener', [' FI', 'TGF', 'ST '], F='postage_feather', I='minecraft:gold_ingot', T='red_tape', G='golden_stamp', S='minecraft:stick'),
+     shapeless('final_notice', 'golden_stamp', 'red_tape', 'minecraft:paper', 'minecraft:gunpowder', count=4),
+     shapeless('minecraft:name_tag', 'golden_stamp', 'red_tape')],
+    {'bill_parcel': ('Parcel', M.parcel)}, {'postage_feather': ['postage_feather']})
+
 if __name__ == '__main__': G.main()

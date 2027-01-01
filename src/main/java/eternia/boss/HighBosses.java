@@ -19,14 +19,14 @@ public final class HighBosses {
     static final int HIGH = 110;
     private static final Place.Test SUBURBS = (w, p, at) -> Capital.intersects(w, at, SUBURB) && !Capital.intersects(w, at, 8);
 
-    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA;
-    static BossSpec.PropType GRAVE, LIT, DARK, TUFT;
-    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE;
+    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, DEJA_MOO, BILL;
+    static BossSpec.PropType GRAVE, LIT, DARK, TUFT, BARREL, PARCEL;
+    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TAKE, SENDER;
 
     /** Called before the registries close. */
     static void all() {
         HighGear.listen();
-        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa();
+        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); dejaMoo(); bill();
     }
 
     /** Puts a boss in the room of a site that is being built: it waits there for good, facing {@code yaw}, and lets go of whoever is further than {@code leash} from its spot. */
@@ -152,5 +152,53 @@ public final class HighBosses {
         b.material("storm_wool", Rarity.UNCOMMON, "Do not rub it on a balloon.");
         b.material("static_heart", Rarity.RARE, "It skips a beat. Then it catches up.");
         b.material("sky_lanolin", Rarity.COMMON, "Very soft hands, very wild hair.");
+    }
+
+    private static void raccoonteur() {
+        var b = RACCOONTEUR = BossSpec.of("raccoonteur", "The Raccoonteur", "Keep your eye on the barrel").body(Raccoonteur::new, 1.8f, 3.4f).color(0xffb84a)
+            .codex("The boss of every bandit camp, in a coat full of other people's things. He can't resist a **shell game**.",
+                "He **hides in one of three barrels** and the barrels change places. **Watch his**, then **smash it** and he is **stunned for 5 seconds**. A **wrong barrel blows up**. Two wrong ones, or too slow, and he jumps out at you.",
+                "**By the fire of a bandit camp.** He leaves you alone until you hit him. His friends don't.",
+                "**Shell Game** swaps your place with a foe's.", "Bandit camps");
+        BARREL = b.prop("raccoonteur_barrel", 1.1f, 1.3f, 1, () -> Blocks.BARREL, false);
+        SHELLS = b.special("shell_game", "Now you are under this one.", List.of("Use: change places with the foe you look at,", "up to 20 blocks away. It is slowed for", "2 seconds. Every 30 seconds."), 600, HighGear::swap);
+        b.weapon("five_finger_discount", 6.5, 2.2, 1300, Rarity.RARE, BossSpec.mends("bandit_fur"), "Everything must go.", List.of("Full swings at a foe that isn't looking", "at you do 5 more damage."), HighGear::behind);
+        b.charge("getaway_bag", "Packed for exactly this.", List.of("Use: run 60% faster for 6 seconds.", "Shakes off slowness."), 100, HighGear::away);
+        b.material("bandit_fur", Rarity.UNCOMMON, "Grey, black, and wanted.");
+        b.material("loaded_dice", Rarity.RARE, "Six. Six. Six. What are the odds?");
+        b.material("hot_goods", Rarity.COMMON, "It fell off a cart. So did the cart.");
+    }
+
+    private static void dejaMoo() {
+        var b = DEJA_MOO = BossSpec.of("deja_moo", "Déjà Moo", "You have met her before").body(DejaMoo::new, 2.6f, 3.4f).color(0xa98cff)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when((w, p, at) -> twilight(w.getOverworldClockTime())), "Have you read this before?", "**Déjà Moo** grazes between two moments, to the **{way}**.")
+            .codex("A cow with an hourglass on her back. She **remembers where you have been**.",
+                "When her **bell rings** and her clock runs backwards, **every spot you stood on blows up**, one after the other, **2 seconds after you left it**. **Keep moving and never cross your own path.** If **nobody is hit**, she loses track of time and is **stunned for 5 seconds**.",
+                "**On land, at dawn and at dusk.**",
+                "**Take Two** puts you back where you were 5 seconds ago.", "Land, at dawn and dusk");
+        TAKE = b.special("take_two", "That never happened.", List.of("Use: go back to where you were 5 seconds", "ago, and to the health you had there, at most", "5 hearts more. Every 75 seconds."), 1500, HighGear::again);
+        b.weapon("second_helping", 9, 1.3, 1300, Rarity.RARE, BossSpec.mends("yesterhide"), "There is always more where that came from.", List.of("Full swings land again a second later", "for 3 damage."), HighGear::later);
+        b.charge("instant_milk", "Ready before you are.", List.of("Use: heal 2 hearts and lose every", "harmful effect at once."), 60, HighGear::milk);
+        b.material("yesterhide", Rarity.UNCOMMON, "Still warm from tomorrow.");
+        b.material("spare_second", Rarity.RARE, "Everybody asks for one. Here it is.");
+        b.material("curdled_time", Rarity.COMMON, "Best before.");
+    }
+    /** The hour around sunrise and sunset. */
+    static boolean twilight(long clock) { long t = Math.floorMod(clock, 24000L); return t > 11500 && t < 13800 || t > 22300 || t < 700; }
+
+    private static void bill() {
+        var b = BILL = BossSpec.of("bill", "Bill", "He is overdue").body(PostBill::new, 2.1f, 4).color(0xff8a4a)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when(SUBURBS).when(Place.RAIN), "You have mail", "**Bill** delivers outside the city, to the **{way}**. **He won't take no for an answer.**")
+            .codex("A pelican in a postman's cap. Neither rain nor storm stops him, and everything he brings **explodes**.",
+                "He spits **three parcels** and each one follows you. **Hit a parcel** and it goes **back to him**. Send **all three back** and he is **stunned for 5 seconds**. His **scoop** throws you far, so step to his side.",
+                "**Outside the walls of a city**, in the rain.",
+                "**Return to Sender** turns arrows round in the air.", "Near cities, in the rain");
+        PARCEL = b.prop("bill_parcel", 1.1f, 1.1f, 1, () -> Blocks.BARREL, true);
+        SENDER = b.special("return_to_sender", "Not at this address.", List.of("Use: for 5 seconds, arrows and other shots", "fly back to whoever sent them. Every 40 seconds."), 800, HighGear::refuse);
+        b.weapon("letter_opener", 7, 2, 1300, Rarity.RARE, BossSpec.mends("postage_feather"), "Bills, mostly.", List.of("Each full swing in a row at the same foe", "does 1 more damage than the last, up to 4."), HighGear::open);
+        b.charge("final_notice", "There will not be another.", List.of("Use: serve it to the foe you look at, up to", "24 blocks away. 2 seconds later it blows up", "for 9 damage."), 60, HighGear::notice);
+        b.material("postage_feather", Rarity.UNCOMMON, "Weatherproof. He had to be.");
+        b.material("golden_stamp", Rarity.RARE, "Worth a fortune. Do not lick it.");
+        b.material("red_tape", Rarity.COMMON, "Holds everything together, and everyone up.");
     }
 }

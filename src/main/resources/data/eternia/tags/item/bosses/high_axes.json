@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "eternia:bolt_cutter"
+    "eternia:bolt_cutter",
+    "eternia:second_helping"
   ]
 }

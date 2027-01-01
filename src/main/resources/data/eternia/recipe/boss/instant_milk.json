@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:spare_second",
+    "eternia:curdled_time",
+    "minecraft:milk_bucket"
+  ],
+  "result": {
+    "id": "eternia:instant_milk",
+    "count": 4
+  }
+}

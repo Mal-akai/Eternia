@@ -92,7 +92,7 @@ Each leaves two materials, a trophy (an apex part in smithing), things from its 
 
 ## Bosses of dungeons, cities and storms
 
-The same rules, the same strength. The first three **never leave their room**, and the Weathercock never leaves his tower. They wait in every new crypt, labyrinth, sealed vault and watchtower. Names, numbers and items are Claude's and *provisional*.
+The same rules, the same strength. The first three **never leave their room**, and the Weathercock and the Raccoonteur never go far from home. They wait in every new crypt, labyrinth, sealed vault, watchtower and bandit camp. Names, numbers and items are Claude's and *provisional*.
 
 | Boss | Where | What only this one does | What beats it | Prize |
 | --- | --- | --- | --- | --- |
@@ -104,8 +104,11 @@ The same rules, the same strength. The first three **never leave their room**, a
 | **Weathercock** | on top of a new ruined watchtower, like a weathervane | The arrow through him spins and stops at north, east, south or west: lightning takes everything but the far end of it | **Run behind the feathers of the arrow** (the green ground). Everyone safe: stunned for 5 seconds | **Wind of Change**: throws everyone within 8 blocks the way you look |
 | **Curfew** | outside the walls of a city, at night | Puts out four lanterns. All dark: the night hits everyone within 20 blocks | **Tap a dark lantern** to light it. Light one in the last moment, or stand behind a burning one when she lunges: stunned for 5 seconds. **Look away** from her open wings | **Bedtime Story**: everyone within 8 blocks falls asleep |
 | **Cumulonimbaa** | on land above height 110 | Five banks of wool, each softens blows by 8%. What falls off stays as tufts, and she charges the ground | **Stand beside a tuft** when she bleats. Everyone safe: stunned for 5 seconds. Somebody hit: she eats a tuft and heals 5% | **Cloud Nine**: soaks up 4 hearts, then shocks everyone within 5 blocks |
+| **The Raccoonteur** | by the fire of a new bandit camp | Hides in one of three barrels, and they change places 4 times (6 below half health) | **Watch his barrel and smash it**: stunned for 5 seconds. A wrong one blows up. Two wrong ones, or 4.5 seconds gone: he jumps out at you | **Shell Game**: change places with a foe, 20 blocks |
+| **Déjà Moo** | on land, at dawn and dusk | Every spot you stood on blows up 2 seconds later, for almost 4 seconds of steps | **Keep moving and never cross your own path.** Nobody hit: stunned for 5 seconds | **Take Two**: back to where you were 5 seconds ago, with up to 5 hearts |
+| **Bill** | outside the walls of a city, in the rain | Three parcels that follow you | **Hit them back.** All three: stunned for 5 seconds, and each one hurts him | **Return to Sender**: arrows turn round for 5 seconds |
 
-Weapons (15 in 100 fights, or made from the materials): Undertaker's Spade, Double Entendre, Bolt Cutter, Coup de Grâce, Thunderstick, Pecking Order, Night Shift, Battering Lamb. Things to use up: Wake Candle, Smoke and Mirrors, Pocket Spring, Breadcrumbs, Bottled Thunder, Sunny Side Up, Glow Syrup, Silver Lining. The materials also make soul lanterns, spyglasses, pistons, arrows, paper, leads, lightning rods, cyan dye, glowstone, beds, wool and candles.
+Weapons (15 in 100 fights, or made from the materials): Undertaker's Spade, Double Entendre, Bolt Cutter, Coup de Grâce, Thunderstick, Pecking Order, Night Shift, Battering Lamb, Five Finger Discount, Second Helping, Letter Opener. Things to use up: Wake Candle, Smoke and Mirrors, Pocket Spring, Breadcrumbs, Bottled Thunder, Sunny Side Up, Glow Syrup, Silver Lining, Getaway Bag, Instant Milk, Final Notice. The materials also make soul lanterns, spyglasses, pistons, arrows, paper, leads, lightning rods, cyan dye, glowstone, beds, wool, candles, emeralds, bundles, clocks, leather, bone meal and name tags.
 
 The vault's treasury is bigger than it was (13 by 17 blocks) and the heart of a labyrinth is 7 blocks high, so there is room to fight. `HighBosses.keep` puts a boss into a room while the world is made.
 
