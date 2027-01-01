@@ -1,5 +1,7 @@
 # Running a server
 
+**No server yet?** [SERVER_SETUP.md](SERVER_SETUP.md) takes you there step by step.
+
 Author: Claude. GOD asked for "frameworks for me to be a server admin better". Which tools came first was Claude's pick.
 
 **Press I, or type `/admin`.** Operators only. Everything is a button: rest the mouse on one and the line below says what it does. Anything that can hurt asks for a second click.
