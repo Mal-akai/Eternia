@@ -86,8 +86,13 @@ Caves, volcanoes, the Nether and the End. The same rules as above, and **each as
 | **Soul Mate**, the Bride Who Said Yes For You | soul sand valleys | Her **chain** binds you for 13 seconds, and 30% of each blow you land on her is yours too (8% of your health at most, and it never kills) | Dodge or guard the chain. Caught: stop hitting and **run 11 blocks**, it snaps and she is stunned for 4.2 seconds | **Till Death**: an enemy takes half of what you take for 8 seconds |
 | **Florence Nightshade**, the Nurse Who Makes It Worse | lush caves | Petals soak up 45% of every blow. She calls 4 flowers (5 below half health) that **ring one after the other** | **Hit them in the order they rang**: wilted for 5.6 seconds, twice the damage. A wrong one poisons you and mends her | **Second Aid Kit**: heals you and everyone near who is not fighting you |
 | **Snailed It**, the Snail That Ate the Armory | the End, 600 blocks and more from the middle | **Licks the weapon in your hand**: slimy, it does 90% less to it. It never takes the weapon away | **3 hits with anything else**, fists too (they count for 7), clean it. Dodge or parry the tongue and it sticks to the floor: stunned | **Snail Mail**: your other hand goes to your Ender Chest |
+| **Hangover**, Please Don't Shout | dripstone caves | **Hangs itself up under the ceiling**, out of reach, and sleeps back 0.8% of its health a second while stalactites fall | **Anything that flies** knocks it down, stunned for 5.5 seconds. Nothing to throw: hit one of its bottles, it flies where you look | **Hair of the Bat**: about 9 blocks up, and slowly down |
+| **Smelvin**, He Who Smelt It | within reach of lava in caves below height 40 | **Forges himself a new weapon** in 5 seconds: great sword, star or spears, for 21 seconds | **Hit him 4 times while he works** (once more for each friend), jumping over the rings of fire: stunned | **Strike While Hot**: 30% more damage and fire for 12 seconds |
+| **Hot Potato**, You Have It Now | basalt deltas | A **bomb that changes hands with every hit**. Whoever has it after 10 seconds gets it all | **Hit him** to hand it over, then don't let him touch you. In his hands it costs him 7% of his health and stuns him | **Pass It On**: a ticking potato for an enemy |
+| **Deadline**, He Is Never Late | Nether wastes | 35 seconds of sand in his chest, and **every hit costs 1.1 of them**. At the end he strikes down everything within 9.5 blocks | **Choose the moment** and be away: his scythe is stuck for 5 seconds, 80% more damage | **Five More Minutes**: no damage for 6 seconds, then half of it at once |
+| **Checkmate**, the Queen Who Plays Both Sides | the End, 600 blocks and more from the middle | Shows a **chess piece** and strikes every 3 by 3 square it could take, 4 squares far. Trades places with you | **Know how the piece moves** and stand where it can't go: nobody hit, and she is stunned for 5 seconds | **Castling**: trade places with whoever you look at |
 
-Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life, Final Say, Cold Bouquet, Clean Bill of Health, House Key), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come nine weapons and tools and five other things:
+Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life, Final Say, Cold Bouquet, Clean Bill of Health, House Key, Ice Bag, Seal of Approval, Last Fuse, Stopped Watch, Fallen Crown), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come 14 weapons and tools and 14 other things:
 
 | Made from | Weapon or tool | And |
 | --- | --- | --- |
@@ -100,10 +105,15 @@ Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, B
 | Soul Lace, Tarnished Vow | **Heartbreaker**, a sword: 7 more to anyone you have not hit for 10 seconds | **Runaway Veil**: no more Slowness, Speed III for 5 seconds |
 | Nightshade Petal, Bandage Vine | **Bedside Manner**, a sword: poisons, and does 3.5 more to the poisoned | **Placebo**: cures every bad effect, used up |
 | Void Slime, Half-Eaten Blade | **Sticky Fingers**, a sword: slows for 2 seconds | **Lost and Found**: every item and all experience lying within 24 blocks comes to you |
+| Night Fluff, Sore Tooth | **Last Call**, a broken bottle: 50% more while you are in the air | **One for the Road**: 20% weaker hits and double vision for everyone within 3 blocks of a foe |
+| Undying Ember, Star Slag | **Anvil Dropper**, a hammer: every 4th full hit drops an anvil, 80% of a hit within 3 blocks | **Pocket Forge**: mends what your other hand holds by a quarter |
+| Fireproof Peel, Magma Starch | **Masher**, a hammer: sets on fire, 35% more to whoever burns | **Twice Baked**: Fire Resistance for 5 minutes, Strength for 1 |
+| Grave Silk, Hour Sand | **Overtime**, a scythe: up to 60% more the less health a foe has | **Snooze Button**: freezes foes within 8 blocks for 3.5 seconds, never bosses |
+| Chequered Ivory, Royal Void | **Queen's Gambit**, a sword: every 3rd full hit strikes along eight lines for 60% of a hit | **Promotion**: 40% of your health, Strength II and Speed II for 30 seconds |
 
 ### Armour from the bosses of the deep
 
-Same guard as every other boss set, one trick for **all four pieces**. Shapes: `tools/armour_deep.py`, tricks: `DeepArmour`.
+Same guard as every other boss set, one trick for **all four pieces**. Shapes: `tools/armour_deep.py` and `armour_deep_high.py`, tricks: `DeepArmour`.
 
 | Set | Looks like | All four pieces |
 | --- | --- | --- |
@@ -116,8 +126,13 @@ Same guard as every other boss set, one trick for **all four pieces**. Shapes: `
 | **Soul Mate** | wilted crown, veil, ribs and lace | With a friend or pet within 10 blocks, hits on you do 15% less; alone, yours do 10% more |
 | **Florence Nightshade** | nurse's cap, petal collar, apron | No poison or withering; half a heart a second after 6 seconds without a hit |
 | **Snailed It** | eyes on stalks, a shell full of blades | Hits from behind do half as much |
+| **Hangover** | bat ears, ice bag, folded wings | No harm from falls, and 20% harder hits in the air |
+| **Smelvin** | a furnace with a chimney | Everything you wear and hold mends itself; after a hit on you, your next full hit does 25% more |
+| **Hot Potato** | a potato cut open, with a fuse | Every 12 seconds whoever hits you by hand gets a hot potato |
+| **Deadline** | a deep hood, a clock on the chest | Below 40% health, hits on you do 25% less and foes within 6 blocks are slow |
+| **Checkmate** | crown, chequered plate, two towers | Take turns: after a hit on you your next full hit does 25% more; after yours the next on you does 20% less |
 
-Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_more.py`, their two `_items.py` and `icon_kit.py`.
+Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_more.py`, `bosses_deep_high.py`, their `_items.py` and `icon_kit.py`.
 
 ## Bosses of water and ice
 

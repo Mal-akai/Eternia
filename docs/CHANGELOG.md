@@ -11,7 +11,7 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **Ten sets of armour**, one from each boss of the land: 40 pieces with hats, collars and shoulders you can see. **All four pieces** of a set give you its trick: straw that takes a hit for you, a frog's jump, spines that prick back, a hood that sees in the dark, and more.
 - **Hayfever hits a little harder now, and Hogwash charges less often** when you keep your distance.
 
-# Nine bosses of the deep — 1 Jan 2027
+# Fourteen bosses of the deep — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-the-deep).
 
@@ -24,9 +24,14 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **Soul Mate** (soul sand valleys). She **chains you to her**, and your hits hurt you too. **Run** until the chain snaps.
 - **Florence Nightshade** (lush caves). Her flowers ring one by one. **Hit them in the same order.**
 - **Snailed It** (the End). A snail that **slimes your weapon**. Hit it with **something else** until yours is clean.
-- **Nine special items**, never used up: see ores through rock, hide from monsters, throw back the damage you took, borrow 6 hearts, go back 5 seconds, a head that watches your back, share your pain, heal your friends, send things to your Ender Chest.
-- **45 more items**: materials, trophies, a pickaxe that digs up whole veins, eight weapons, and ten things to use or eat.
-- **Nine sets of armour**, one from each: 36 pieces with two tails, a shell full of swords, a top hat with a fin and more. Each set has **a trick for wearing all four pieces**.
+- **Hangover** (dripstone caves). A bat that hides **under the ceiling**. **Throw something** at it.
+- **Smelvin** (beside lava, deep down). A smith who **makes a new weapon in the middle of the fight**. Hit him while he works.
+- **Hot Potato** (basalt deltas). A **bomb that changes hands** with every hit. Don't be the one who has it.
+- **Deadline** (Nether wastes). **Every hit costs time.** When the sand is out, **be 10 blocks away**.
+- **Checkmate** (the End). She plays **chess**, and you stand on the board.
+- **14 special items**, never used up: see ores through rock, hide from monsters, throw back the damage you took, borrow 6 hearts, go back 5 seconds, a head that watches your back, share your pain, heal your friends, send things to your Ender Chest, leap over houses, heat your weapon, pass on a bomb, put off damage, trade places with a foe.
+- **70 more items**: materials, trophies, a pickaxe that digs up whole veins, 13 weapons, and 15 things to use or eat.
+- **14 sets of armour**, one from each: 56 pieces with two tails, a shell full of swords, a top hat with a fin and more. Each set has **a trick for wearing all four pieces**.
 
 # Five bosses of the land — 1 Jan 2027
 
