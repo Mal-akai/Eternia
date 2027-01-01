@@ -106,7 +106,7 @@ final class LandTop {
     }
 
     private static void highlands() {
-        var b = BossSpec.of("terry", "Terry Rasque", "The Final Exam").level(97).body(Terry::new, 4f, 5.4f).color(0xffa050)
+        var b = BossSpec.of("terry", "Terry Rasque", "The Final Exam").level(97).body(Terry::new, 4.8f, 6.8f).color(0xffa050)
             .arrives(Place.land(x -> x.is(Biomes.WOODED_BADLANDS) || x.is(Biomes.ERODED_BADLANDS) || x.is(Biomes.SAVANNA_PLATEAU) || x.is(Biomes.WINDSWEPT_SAVANNA) || x.is(Biomes.SNOWY_SLOPES)), "The ground takes a deep breath", "**Something with a graduation cap** and no patience has climbed out of the ground to the **{way}**. {-Nothing on land is stronger.}")
             .codex("The end of the land's own ladder. He wears **four plates**, and each one stops 18% of every blow. Each breaks to **one combat move** and to nothing else.",
                 "**Red**: {+a heavy strike}, twice. **Blue**: {+parry him once, or guard twice}. **Gold**: {+dodge two of his blows}. **Purple**: {+plunge on him} from above. The bar asks for one after the other, and any order counts. {+All four gone} and he is stunned for 9 seconds and stays bare for 25 more. {-His bite, his quake and his charge} are the ones to dodge. Bring friends.",

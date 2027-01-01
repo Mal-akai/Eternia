@@ -129,8 +129,9 @@ def tablet():
     """One answer to her riddle, cut in stone."""
     a = Sculpt(mats(**SAND)); a.bone('root'); a.box('root', [-11, 0, -7], [22, 4, 14], 'stone', t=-.4); a.box('root', [-9, 3.6, -5], [18, 3, 10], 'stone'); a.box('root', [-8, 6, -3], [16, 22, 6], 'stone', t=.2); a.round(a.bar, 'root', (0, 27, -3), (0, 27, 3), 16, 12, 'stone', 0, t=.3); a.box('root', [-9, 24, -3.8], [18, 2.2, 7.6], 'gold'); a.box('root', [-9, 7, -3.8], [18, 1.8, 7.6], 'gold')
     a.round(a.bar, 'root', (0, 28.6, -3.6), (0, 28.6, -4.4), 5, 3.4, 'turq', 0)
-    for k in range(4): a.box('root', [-5.6, 20.6 - 3 * k, -3.5], [11.2 - 3 * (k % 2), 1.3, .8], 'ink', t=-.3)
-    for x in (-7, 5.8): a.box('root', [x, 9.6, -3.5], [1.2, 13.4, .8], 'red')
+    for z in (-3.5, 2.7):
+        for k in range(4): a.box('root', [-5.6, 20.6 - 3 * k, z], [11.2 - 3 * (k % 2), 1.3, .8], 'ink', t=-.3)
+        for x in (-7, 5.8): a.box('root', [x, 9.6, z], [1.2, 13.4, .8], 'red')
     return a, {'idle': clip(3, True, {('root', P): lambda t: (0, .3 * S(w * t / 3), 0)})}
 
 # ---------------------------------------------------------------- Headless Horace, the Night Rider

@@ -30,7 +30,9 @@ public final class Terry extends Boss {
     @Override protected List<Move> moves() { return MOVES; }
     @Override protected double pace() { return .24; }
     @Override protected float turn() { return 6; }
-    @Override protected double near() { return 4; }
+    @Override protected double near() { return 4.8; }
+    /** Bigger than his bones: nothing on land stands over him. */
+    @Override public float modelScale() { return 1.3f; }
     @Override protected int rest() { return 22; }
     @Override public float maxUpStep() { return 2.5f; }
     /** Plates he still wears. */
@@ -66,12 +68,12 @@ public final class Terry extends Boss {
     }
     @Override protected void act(ServerLevel w, Move m, int k, LivingEntity t) {
         if (m != CHARGE) halt(); if (t != null && k < 12 && m != CHARGE) face(t.position(), 8);
-        if (m == CLAW) { if (k == 5) mark(w, ahead(4), 3.2, 12); if (k == 17) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 3, .4f); dust(w, ahead(4), 50, 1.6); sweep(w, 7.4, 62, 1.3, .9); } }
+        if (m == CLAW) { if (k == 5) mark(w, ahead(4.6), 3.6, 12); if (k == 17) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 3, .4f); dust(w, ahead(4.6), 50, 1.6); sweep(w, 8.4, 62, 1.3, .9); } }
         else if (m == BITE) { if (k == 3) { line(w, position(), look(), 8, 12); playSound(SoundEvents.RAVAGER_ROAR, 2, .6f); } if (k == 15) { playSound(SoundEvents.EVOKER_FANGS_ATTACK, 3, .4f); for (LivingEntity e : along(w, position(), look(), 8, 1.9)) crush(w, e, 1.5, .7); } }
         else if (m == TAIL) { if (k == 4) mark(w, position(), 8, 15); if (k == 19) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 3, .3f); dust(w, ahead(-3), 90, 3); for (LivingEntity e : foes(w, 10)) if (e.position().subtract(position()).horizontalDistance() < 8.2 && e.getY() - getY() < 2 && hit(w, e, 1.2, 1.2)) shove(e, new Vec3(0, .4, 0)); } }
         else if (m == QUAKE) { if (k == 5) mark(w, ahead(2.5), 5.5, 17); if (k == 23) { playSound(SoundEvents.MACE_SMASH_GROUND_HEAVY, 4, .4f); shake(w, 2, 0xffa050); dust(w, ahead(2.5), 140, 3); for (LivingEntity e : foes(w, 9)) if (e.position().subtract(ahead(2.5)).horizontalDistance() < 5.6 && e.getY() - getY() < 1) crush(w, e, 1.6, 1); for (int i = 0; i < (share() < .5f ? 3 : 2); i++) later(1 + 12 * i, () -> ring(position(), .55, 18, .9, ParticleTypes.LAVA)); } }
         else if (m == BREATH) {
-            if (k == 3) playSound(SoundEvents.ENDER_DRAGON_GROWL, 3, .5f); if (k < 21 || k > 42) return; if (t != null) face(t.position(), 1.8f); if (k % 4 == 1) playSound(SoundEvents.BLAZE_SHOOT, 2, .4f); Vec3 q = position().add(look().scale(3.4)).add(0, 3.2, 0);
+            if (k == 3) playSound(SoundEvents.ENDER_DRAGON_GROWL, 3, .5f); if (k < 21 || k > 42) return; if (t != null) face(t.position(), 1.8f); if (k % 4 == 1) playSound(SoundEvents.BLAZE_SHOOT, 2, .4f); Vec3 q = position().add(look().scale(4.4)).add(0, 4.2, 0);
             for (int i = 0; i < 20; i++) { Vec3 v = look().yRot((random.nextFloat() - .5f) * .9f).add(0, -.2 + random.nextDouble() * .12, 0); w.sendParticles(i % 5 == 0 ? ParticleTypes.LAVA : ParticleTypes.FLAME, q.x, q.y, q.z, 0, v.x, v.y, v.z, .9 + random.nextDouble() * .5); }
             if (k % 7 == 0) for (LivingEntity e : foes(w, 18)) { Vec3 d = e.position().subtract(position()).multiply(1, 0, 1); if (d.length() < 16 && d.normalize().dot(look()) > .88 && hasLineOfSight(e) && harm(w, e, .7, Element.FIRE)) e.igniteForSeconds(4); }
         }

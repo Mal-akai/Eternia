@@ -1,3 +1,14 @@
+# The last five bosses of the land, and the hardest — 1 Jan 2027
+
+Author: Claude. Requested by GOD: bosses must be tough, each one stronger than the last, and worth it. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Gnorman, the Lawn Ornament** (level 81, plains). A statue while you look at him. **Look away, then hit him when he strikes.**
+- **Hydrangea, the Cutting Garden** (level 85, flower forests). Cut a head and two grow back. **Burn the stump.**
+- **Cat o' Nine Tales, the Sphinx** (level 89, deserts). She asks a riddle. **Hit the stone with the right answer.**
+- **Headless Horace, the Night Rider** (level 93, forests by night). He throws his head. **Smash it.**
+- **Terry Rasque, the Final Exam** (level 97, high badlands). Four plates, and **each breaks to another combat move**.
+- **30 new items** and **five more sets of armour**, 20 pieces.
+
 # Ten more bosses of the land, the last five for the strong — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
