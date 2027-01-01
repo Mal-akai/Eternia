@@ -46,7 +46,7 @@ public final class Gustav extends Boss {
         else if (m == HURL) {
             if (t != null) face(t.position(), 9);
             // A chair, a wheel and a barrel, each where somebody stands right now.
-            for (int i = 0; i < 3; i++) if (k == 8 + i * 10) { playSound(SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), 1.5f, .7f + i * .1f); int j = i; for (LivingEntity e : foes(w, 20)) { Vec3 q = e.position(); lob(w, new Vec3(q.x, floor(w, q), q.z), 2.4, 17, 1, ParticleTypes.CLOUD, at -> w.playSound(null, net.minecraft.core.BlockPos.containing(at), j == 1 ? SoundEvents.SHIELD_BREAK.value() : SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, getSoundSource(), .8f, 1.2f)); } }
+            for (int i = 0; i < 3; i++) if (k == 8 + i * 10) { playSound(SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), 1.5f, .7f + i * .1f); int j = i; for (LivingEntity e : foes(w, 20)) { Vec3 q = e.position(); lob(w, new Vec3(q.x, floor(w, q), q.z), 2.4, 17, .8, ParticleTypes.CLOUD, at -> w.playSound(null, net.minecraft.core.BlockPos.containing(at), j == 1 ? SoundEvents.SHIELD_BREAK.value() : SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, getSoundSource(), .8f, 1.2f)); } }
         } else storm(w, k);
     }
     /** Two turns across the floor, the second wherever his partner went. */
