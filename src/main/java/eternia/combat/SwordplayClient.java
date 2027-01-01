@@ -29,6 +29,7 @@ public final class SwordplayClient {
 
     static void install(IEventBus bus) {
         bus.addListener((RegisterKeyMappingsEvent e) -> e.register(STAB));
+        MovesClient.install(bus);
         NeoForge.EVENT_BUS.addListener(SwordplayClient::tick);
         NeoForge.EVENT_BUS.addListener(SwordplayClient::bar);
         if (!ModList.get().isLoaded("entity_model_features")) return;
@@ -63,13 +64,18 @@ public final class SwordplayClient {
         if (!e.getName().equals(VanillaGuiLayers.CROSSHAIR) || mc.player == null || mc.player.isSpectator()) return;
         int now = Guard.bar(mc.player);
         boolean up = guarding(mc.player);
-        if (now >= Guard.FULL && !up && Guard.ready(mc.player)) return;
+        float wound = MovesClient.wound();
+        if (now >= Guard.FULL && !up && wound < 0 && Guard.ready(mc.player)) return;
         var g = e.getGuiGraphics();
         int x = (g.guiWidth() - BAR) / 2, y = g.guiHeight() / 2 + 14;
         g.fill(x - 1, y - 1, x + BAR + 1, y + 4, 0xc0101014);
         if (now < 0) { g.fill(x, y, x + BAR, y + 3, mc.player.tickCount / 4 % 2 == 0 ? 0xffd04030 : 0xff702018); return; }
         g.fill(x, y, x + BAR * now / Guard.FULL, y + 3, now <= 35 ? 0xffe07040 : 0xffeac27c);
         g.fill(x - 1, y + 4, x + BAR + 1, y + 7, 0xc0101014);
+        if (wound >= 0) {   // a heavy strike being wound up: let go once it is gold
+            g.fill(x, y + 4, x + (int) (BAR * wound), y + 6, wound >= 1 ? 0xffffd84a : 0xffc06a3a);
+            return;
+        }
         int age = mc.player.getTicksUsingItem(), left = !up || !timed ? 0 : Guard.BLOCK - age;
         if (left > 0) g.fill(x, y + 4, x + BAR * left / Guard.BLOCK, y + 6, age < Guard.WINDOW ? 0xffffd84a : 0xffffffff);
         else g.fill(x, y + 4, x + BAR, y + 6, 0xff50505a);

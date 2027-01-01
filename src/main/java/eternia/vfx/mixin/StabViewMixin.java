@@ -19,8 +19,14 @@ public abstract class StabViewMixin {
     @Inject(method = "submitArmWithItem", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;pushPose()V", ordinal = 0, shift = At.Shift.AFTER), require = 0)
     private void eternia$pointDown(CallbackInfo ci, @Local(argsOnly = true) InteractionHand hand, @Local(argsOnly = true) PoseStack pose) {
         var p = Minecraft.getInstance().player;
-        if (hand != InteractionHand.MAIN_HAND || p == null || Swordplay.stance(p) == Swordplay.Stance.NONE) return;
+        if (hand != InteractionHand.MAIN_HAND || p == null || Swordplay.stance(p) == Swordplay.Stance.NONE || Swordplay.stance(p) == Swordplay.Stance.DASH) return;
         float side = p.getMainArm() == HumanoidArm.RIGHT ? 1 : -1;
+        if (Swordplay.stance(p) == Swordplay.Stance.WIND) {   // drawn back beside the head, ready to come down
+            pose.translate(side * .12f, .28f, .1f);
+            pose.rotateDegrees(Axis.XP, 38);
+            pose.rotateDegrees(Axis.ZP, side * -14);
+            return;
+        }
         pose.translate(side * .45f, -.3f, -.8f);
         pose.rotateDegrees(Axis.XP, 180);
         pose.translate(side * -.56f, .52f, .72f);

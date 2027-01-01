@@ -1,3 +1,17 @@
+# Fights that need skill — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. Rules and numbers: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#fights-between-players).
+
+- **Hammering the buttons loses fights.** Every hit, skill and dodge against a player costs breath. Run out, and you can't guard, dodge or use skills for 2 seconds.
+- **Dodge (Left Alt):** for a moment nothing can hit you. Right on time, and your next hit is **half as strong again**.
+- **Heavy strike (hold attack):** breaks any guard and knocks shields down. A quick hit stops it.
+- **Fake it:** start a heavy strike, then guard instead.
+- **No more one-burst kills:** nobody loses much more than half their health in 2 seconds.
+- **The death screen tells you what beat you** and how to do better next time.
+- **Messages wait until the fight is over**, so nothing covers your opponent.
+- **Leaving in the middle of a fight counts as losing it.** A lost connection does not.
+- **No more waiting at somebody's bed:** 10 safe seconds after a player killed you.
+
 # A first story for new players: A Light to Carry — 1 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys. [STORY.md](STORY.md).
