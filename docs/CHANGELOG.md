@@ -9,6 +9,13 @@ Author: Claude. Claude's own idea, not confirmed by GOD. Everything about it: [S
 - **Lay a flower** at a hero's feet for a little luck. The hero hears of it.
 - **/statues** shows where they stand. Operators can honour anybody, or turn all of it off with **/statues off**.
 
+# Smaller messages — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Messages take much less of your screen**, and only **two** show at once.
+- Want them bigger? **Options > Eternia Visuals > Message Size**: Small, Medium or Large.
+
 # The newest version, played by three new players — 1 Jan 2027
 
 Author: Claude. GOD left the choices to Claude. Found by playing a new world with three players at once.

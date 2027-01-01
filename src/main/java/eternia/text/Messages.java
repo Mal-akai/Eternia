@@ -47,7 +47,7 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class Messages {
     private Messages() {}
     private static final KeyMapping ANSWER = new KeyMapping("key.eternia.answer", InputConstants.KEY_X, eternia.codex.Keys.CATEGORY);
-    private static final int PAD = 13, CREST = 32, GAP = 4, MOST = 3, NOTICED = 2500;
+    private static final int PAD = 11, CREST = 32, GAP = 3, MOST = 2, WIDE = 200, NOTICED = 2500;
     /** Marks the chat's copy of a message, which only shows while the chat is open. */
     private static final String LOG = "Eternia";
 
@@ -82,18 +82,19 @@ public final class Messages {
         /** Who goes first when several wait: what hurts, what to do now, what wants an answer or comes from the staff, and then the rest. */
         int rank() { return voice == Voice.DANGER ? 0 : goal() ? 1 : voice == Voice.STAFF || !acts.isEmpty() ? 2 : 3; }
         void lay(Font font, int most) {
-            if (laid == most) return;
-            laid = most;
-            int room = most - PAD * 2 - CREST - 7, wide = font.width(sender);
+            if (laid == most * 64 + crest) return;
+            laid = most * 64 + crest;
+            int room = most - PAD * 2 - crest - 7, wide = font.width(sender);
             heads = title.isEmpty() ? List.of() : font.split(bold(title), room);
             for (var l : heads) wide = Math.max(wide, font.width(l));
             lines = text.getString().isBlank() ? List.of() : font.split(text, room);
             for (var l : lines) wide = Math.max(wide, font.width(l));
             int row = acts.isEmpty() ? 0 : -4;
             for (int i = 0; i < acts.size(); i++) row += buttonWidth(font, i, acts.get(i)) + 4;
-            width = Math.min(most, Math.max(112, PAD * 2 + CREST + 7 + Math.max(wide, row)));
+            int side = PAD * 2 + crest + 7;
+            width = Math.max(Math.min(most, Math.max(80, side + wide)), side + row);
             button = PAD - 1 + head() + lines.size() * 10 + 2;
-            height = Math.max(PAD * 2 + CREST - 4, button + (acts.isEmpty() ? 0 : 17) + PAD - 3);
+            height = Math.max(PAD * 2 + crest - 4, button + (acts.isEmpty() ? 0 : 17) + PAD - 3);
         }
         int head() { return (sender.isEmpty() ? 0 : 11) + (heads.isEmpty() ? 0 : heads.size() * 10 + 2); }
     }
@@ -104,6 +105,8 @@ public final class Messages {
     private static long last, rang;
     /** How large the cards are drawn against the rest of the screen. */
     private static float small = 1;
+    /** How wide a crest or a face is: one real pixel finer than the letters, so it takes little room and stays sharp. */
+    private static int crest = CREST;
     /** How far the cards have slid out of the way of big words in the middle of the screen, 0 to 1. */
     private static float cover;
     private static boolean chatting;
@@ -207,10 +210,10 @@ public final class Messages {
         if (fight) for (int i = SHOWN.size() - 1; i >= 0; i--) if (!SHOWN.get(i).urgent()) { var c = SHOWN.remove(i); if (c.age < c.life * .6f) { c.age = 0; c.y = -1; queue(c, true); } }
         if (fight && !OMENS.isEmpty()) OMENS.peek().age = 0;   // told again when it is over
         else if (!wait) omen(g, mc, step);
-        // On a large interface the messages are one step smaller than the rest: still whole pixels, and the view stays open.
-        int gui = mc.getWindow().getGuiScale();
-        small = gui >= 3 ? (gui - 1f) / gui : 1;
-        int across = (int) (g.guiWidth() / small), most = Math.min(232, (int) (across * .46f));
+        // Their size follows the screen, not the interface: a large interface would fill the view with them.
+        int gui = Math.max(1, mc.getWindow().getGuiScale()), dots = Math.min(gui, Math.max(2, Math.round(mc.getWindow().getHeight() / 540f)) + eternia.vfx.VisualSettings.messages());
+        small = dots / (float) gui; crest = CREST * Math.max(1, dots - 1) / dots;
+        int across = (int) (g.guiWidth() / small), most = Math.min(WIDE, (int) (across * .46f));
         int top = mc.player.getActiveEffects().isEmpty() ? 6 : mc.player.getActiveEffects().stream().anyMatch(x -> !x.getEffect().value().isBeneficial()) ? 56 : 30, end = (int) (g.guiHeight() / small) - 54;
         top = (int) (top / small);
         // Big words and key tips stand in the middle, where a small screen has no room beside the messages.
@@ -221,10 +224,10 @@ public final class Messages {
         if (loud || cover > 0) wait = true;
         int y = top;
         for (int i = 0; i < SHOWN.size(); i++) { var c = SHOWN.get(i); c.lay(mc.font, most); y += c.height + GAP; if (i > 0 && tip >= 0 && y > end + GAP && c.y >= 0) aside(c); }
-        while (!wait && (OMENS.isEmpty() || fight) && SHOWN.size() < MOST && !WAITING.isEmpty()) {
+        while (!wait && (OMENS.isEmpty() || fight) && SHOWN.size() <= MOST && !WAITING.isEmpty()) {
             Card c = null;
             for (var x : WAITING) if (!fight || x.urgent()) { c = x; break; }
-            if (c == null) break;
+            if (c == null || SHOWN.size() == MOST && c.rank() > 1) break;   // two are enough to read; danger and what to do now may be the third
             c.lay(mc.font, most);
             if (!SHOWN.isEmpty() && y + c.height > end) {
                 for (var o : List.copyOf(SHOWN)) if (o.rank() > c.rank() && o.rank() > 1 && o.age > NOTICED) aside(o);   // less than this waits for more
@@ -254,9 +257,9 @@ public final class Messages {
         int x = across - w - 4 + Math.round(away * (w + 12)), y = Math.round(c.y);
         g.nextStratum();
         frame(g, art(v.art), x, y, w, h);
-        int cx = x + PAD - 1, cy = y + Math.min(PAD - 2, (h - CREST) / 2);
+        int cx = x + PAD - 1, cy = y + Math.min(PAD - 2, (h - crest) / 2);
         face(g, mc, c, cx, cy);
-        int tx = cx + CREST + 8, ty = y + PAD - 1;
+        int tx = cx + crest + 7, ty = y + PAD - 1;
         boolean shade = !v.paper;
         if (!c.sender.isEmpty()) {
             g.text(font, c.sender, tx, ty, 0xff000000 | v.color, shade);
@@ -301,6 +304,11 @@ public final class Messages {
     private static Component bold(String s) { return Component.literal(s).withStyle(x -> x.withBold(true)); }
 
     private static void face(GuiGraphicsExtractor g, Minecraft mc, Card c, int x, int y) {
+        g.pose().pushMatrix(); g.pose().translate(x, y); g.pose().scale(crest / (float) CREST, crest / (float) CREST);
+        emblem(g, mc, c, 0, 0);
+        g.pose().popMatrix();
+    }
+    private static void emblem(GuiGraphicsExtractor g, Minecraft mc, Card c, int x, int y) {
         String[] f = c.face.split(":", 2);
         switch (f[0]) {
             case "look" -> { niche(g, x, y); eternia.folk.client.Face.draw(g, Integer.parseInt(f[1]), x + 4, y + 4, 24); }
