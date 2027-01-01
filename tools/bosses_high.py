@@ -47,7 +47,7 @@ def nail():
 G.boss('pallbearer', 'The Pallbearer', M.pallbearer, {
     'grave_concern': ('Grave Concern', grave_concern(), ''), 'undertakers_spade': ("Undertaker's Spade", spade(), 'swords'), 'wake_candle': ('Wake Candle', candle(), ''),
     'grave_chitin': ('Grave Chitin', chitin(), ''), 'soul_wick': ('Soul Wick', wick(), 'trophy'), 'coffin_nail': ('Coffin Nail', nail(), '')},
-    [('grave_concern', 1, 1), ('grave_chitin', 5, 8), ('soul_wick', 1, 2), ('coffin_nail', 8, 14), ('minecraft:bone', 6, 12), ('minecraft:gold_ingot', 5, 9), ('minecraft:diamond', 1, 3), ('minecraft:soul_lantern', 1, 3, .6)],
+    [('grave_concern', 1, 1), ('undertakers_spade', 1, 1, .15), ('grave_chitin', 5, 8), ('soul_wick', 1, 2), ('coffin_nail', 8, 14), ('minecraft:bone', 6, 12), ('minecraft:gold_ingot', 5, 9), ('minecraft:diamond', 1, 3), ('minecraft:soul_lantern', 1, 3, .6)],
     [shaped('undertakers_spade', ['CCN', ' WN', 'S  '], C='grave_chitin', N='coffin_nail', W='soul_wick', S='minecraft:stick'),
      shapeless('wake_candle', 'soul_wick', 'minecraft:honeycomb', 'minecraft:string', count=4),
      shaped('minecraft:soul_lantern', ['NNN', 'NWN', 'NNN'], 8, N='coffin_nail', W='soul_wick')],
@@ -77,7 +77,7 @@ def whisker():
 G.boss('copycat', 'Copycat', M.copycat, {
     'hindsight': ('Hindsight', hindsight(), ''), 'double_entendre': ('Double Entendre', entendre(), 'swords'), 'smoke_and_mirrors': ('Smoke and Mirrors', smoke(), ''),
     'riddle_stone': ('Riddle Stone', riddle(), ''), 'mirror_shard': ('Late Mirror Shard', shard(), 'trophy'), 'stone_whisker': ('Stone Whisker', whisker(), '')},
-    [('hindsight', 1, 1), ('riddle_stone', 5, 8), ('mirror_shard', 1, 2), ('stone_whisker', 6, 10), ('minecraft:lapis_lazuli', 8, 16), ('minecraft:gold_ingot', 5, 9), ('minecraft:diamond', 1, 3), ('minecraft:name_tag', 1, 1, .4)],
+    [('hindsight', 1, 1), ('double_entendre', 1, 1, .15), ('riddle_stone', 5, 8), ('mirror_shard', 1, 2), ('stone_whisker', 6, 10), ('minecraft:lapis_lazuli', 8, 16), ('minecraft:gold_ingot', 5, 9), ('minecraft:diamond', 1, 3), ('minecraft:name_tag', 1, 1, .4)],
     [shaped('double_entendre', [' RW', 'RMR', 'SR '], R='riddle_stone', W='stone_whisker', M='mirror_shard', S='minecraft:stick'),
      shapeless('smoke_and_mirrors', 'mirror_shard', 'minecraft:gunpowder', 'minecraft:gunpowder', 'stone_whisker', count=4),
      shaped('minecraft:spyglass', ['G', 'C', 'C'], G='mirror_shard', C='minecraft:copper_ingot')],
@@ -112,7 +112,7 @@ def vspring(): a = Icon(); coil(a, 7, 26, 25, 6, 8, 2.6, IRON, 6); a.ball(6.4, 2
 G.boss('deadbolt', 'Deadbolt', M.deadbolt, {
     'lockdown': ('Lockdown', lockdown(), ''), 'bolt_cutter': ('Bolt Cutter', cutter(), 'axes'), 'pocket_spring': ('Pocket Spring', pocket(), ''),
     'vault_plate': ('Vault Plate', plate(), ''), 'brass_tumbler': ('Brass Tumbler', tumbler(), 'trophy'), 'vault_spring': ('Vault Spring', vspring(), '')},
-    [('lockdown', 1, 1), ('vault_plate', 5, 8), ('brass_tumbler', 1, 2), ('vault_spring', 6, 10), ('minecraft:iron_ingot', 8, 14), ('minecraft:gold_ingot', 8, 14), ('minecraft:diamond', 2, 4), ('minecraft:emerald', 4, 8)],
+    [('lockdown', 1, 1), ('bolt_cutter', 1, 1, .15), ('vault_plate', 5, 8), ('brass_tumbler', 1, 2), ('vault_spring', 6, 10), ('minecraft:iron_ingot', 8, 14), ('minecraft:gold_ingot', 8, 14), ('minecraft:diamond', 2, 4), ('minecraft:emerald', 4, 8)],
     [shaped('bolt_cutter', ['P P', ' T ', 'V V'], P='vault_plate', T='brass_tumbler', V='vault_spring'),
      shaped('pocket_spring', ['I', 'V', 'B'], 4, I='minecraft:iron_ingot', V='vault_spring', B='minecraft:leather'),
      shaped('minecraft:piston', ['WWW', 'CVC', 'CRC'], 4, W='#minecraft:planks', C='minecraft:cobblestone', V='vault_spring', R='minecraft:redstone')],
@@ -142,7 +142,7 @@ def post():
 G.boss('coo_detat', "Coo d'État", M.coo_detat, {
     'court_of_coos': ('Court of Coos', court(), ''), 'coup_de_grace': ('Coup de Grâce', coup(), 'swords'), 'breadcrumbs': ('Breadcrumbs', crumbs(), ''),
     'royal_feather': ('Royal Feather', rfeather(), ''), 'crown_gilt': ('Crown Gilt', gilt(), 'trophy'), 'pigeon_post': ('Pigeon Post', post(), '')},
-    [('court_of_coos', 1, 1), ('royal_feather', 6, 10), ('crown_gilt', 1, 2), ('pigeon_post', 3, 6), ('minecraft:feather', 8, 16), ('minecraft:gold_ingot', 8, 14), ('minecraft:diamond', 1, 3), ('minecraft:emerald', 3, 6)],
+    [('court_of_coos', 1, 1), ('coup_de_grace', 1, 1, .15), ('royal_feather', 6, 10), ('crown_gilt', 1, 2), ('pigeon_post', 3, 6), ('minecraft:feather', 8, 16), ('minecraft:gold_ingot', 8, 14), ('minecraft:diamond', 1, 3), ('minecraft:emerald', 3, 6)],
     [shaped('coup_de_grace', [' FI', 'FG ', 'SF '], F='royal_feather', I='minecraft:iron_ingot', G='crown_gilt', S='minecraft:stick'),
      shapeless('breadcrumbs', 'minecraft:bread', 'pigeon_post', count=4),
      shaped('minecraft:arrow', ['K', 'S', 'F'], 12, K='minecraft:flint', S='minecraft:stick', F='royal_feather'),
@@ -173,7 +173,7 @@ def cord():
 G.boss('kettledrum', 'Kettledrum', M.kettledrum, {
     'heart_metronome': ('Heart Metronome', metronome(), ''), 'thunderstick': ('Thunderstick', stick(), 'swords'), 'bottled_thunder': ('Bottled Thunder', bottled(), ''),
     'storm_hide': ('Storm Hide', hide(), ''), 'thunder_core': ('Thunder Core', core(), 'trophy'), 'drum_cord': ('Drum Cord', cord(), '')},
-    [('heart_metronome', 1, 1), ('storm_hide', 5, 8), ('thunder_core', 1, 2), ('drum_cord', 5, 9), ('minecraft:copper_ingot', 12, 20), ('minecraft:gold_ingot', 5, 9), ('minecraft:diamond', 1, 3), ('minecraft:lightning_rod', 1, 2)],
+    [('heart_metronome', 1, 1), ('thunderstick', 1, 1, .15), ('storm_hide', 5, 8), ('thunder_core', 1, 2), ('drum_cord', 5, 9), ('minecraft:copper_ingot', 12, 20), ('minecraft:gold_ingot', 5, 9), ('minecraft:diamond', 1, 3), ('minecraft:lightning_rod', 1, 2)],
     [shaped('thunderstick', [' HT', ' BH', 'B  '], H='storm_hide', T='thunder_core', B='minecraft:stick'),
      shapeless('bottled_thunder', 'thunder_core', *['minecraft:glass_bottle'] * 4, 'minecraft:gunpowder', count=4),
      shapeless('minecraft:lead', 'drum_cord', 'drum_cord', 'minecraft:slime_ball', count=2)],

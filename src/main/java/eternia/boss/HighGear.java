@@ -63,7 +63,7 @@ final class HighGear {
     private static void sound(ServerPlayer p, SoundEvent s, float loud, float pitch) { p.level().playSound(null, p.blockPosition(), s, SoundSource.PLAYERS, loud, pitch); }
     private static void tell(ServerPlayer p, String text) { p.sendOverlayMessage(Component.literal(text).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)); }
     /** Whoever this player's gear may harm. */
-    private static List<LivingEntity> foes(ServerPlayer p, Vec3 at, double r) { return p.level().getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r), e -> e != p && e.isAlive() && !e.isAlliedTo(p) && e.position().distanceTo(at) < r + e.getBbWidth() * .5 && (e instanceof Enemy || e instanceof ServerPlayer o && p.canHarmPlayer(o) && !o.isCreative() && !o.isSpectator() || e == p.getLastHurtMob() || e instanceof Mob m && m.getTarget() == p)); }
+    private static List<LivingEntity> foes(ServerPlayer p, Vec3 at, double r) { return p.level().getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r), e -> BossItem.foe(p, e) && e.position().distanceTo(at) < r + e.getBbWidth() * .5 && (e instanceof Enemy || e instanceof ServerPlayer || e == p.getLastHurtMob() || e instanceof Mob m && m.getTarget() == p)); }
     /** A little more harm right after a blow, as it is written. */
     private static void extra(ServerPlayer p, ServerLevel w, LivingEntity foe, float much, Element element) {
         if (busy || !foe.isAlive()) return;
@@ -124,7 +124,7 @@ final class HighGear {
 
     // ---- Deadbolt ---------------------------------------------------------------------------------------------
     static boolean chain(ServerPlayer p, ServerLevel w, ItemStack stack) {
-        var all = w.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(5, 3, 5), e -> e != p && e.isAlive() && !e.isAlliedTo(p) && !(e instanceof net.minecraft.world.entity.animal.Animal) && !(e instanceof net.minecraft.world.entity.npc.villager.AbstractVillager) && !(e instanceof ServerPlayer o && (!p.canHarmPlayer(o) || o.isCreative() || o.isSpectator()))); if (all.isEmpty()) { tell(p, "Nobody near enough"); return false; }
+        var all = BossItem.foes(p, 5); all.removeIf(e -> e instanceof net.minecraft.world.entity.animal.Animal); if (all.isEmpty()) { tell(p, "Nobody near enough"); return false; }
         for (LivingEntity e : all) {
             e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, e instanceof ServerPlayer ? 30 : 60, 6, false, false), p); e.setDeltaMovement(0, Math.min(0, e.getDeltaMovement().y), 0);
             w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.IRON_CHAIN.defaultBlockState()), e.getX(), e.getY(.5), e.getZ(), 30, e.getBbWidth() * .6, e.getBbHeight() * .3, e.getBbWidth() * .6, .02);
@@ -161,7 +161,7 @@ final class HighGear {
     }
     static boolean strike(ServerPlayer p, ServerLevel w, ItemStack stack) {
         Vec3 at = p.pick(24, 1, false).getLocation(); Kettledrum.bolt(w, at); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.RING, 0x9fe8ff, 3, 10, null, 0);
-        for (LivingEntity e : foes(p, at, 3)) extra(p, w, e, 8, Element.LIGHTNING); return true;
+        for (LivingEntity e : foes(p, at, 3)) BossItem.harm(p, e, 8, Element.LIGHTNING); return true;
     }
     /** For the launch test. */
     static int pigeons(ServerPlayer p) { return kit(p).pigeons; }
