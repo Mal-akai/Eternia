@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "W W"
+  ],
+  "key": {
+    "W": "eternia:mammoth_wool"
+  },
+  "result": {
+    "id": "eternia:woolly_hat",
+    "count": 1
+  }
+}

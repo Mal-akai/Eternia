@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:clingy_sucker",
+    "S": "eternia:deep_ink",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:kraig_helmet",
+    "count": 1
+  }
+}

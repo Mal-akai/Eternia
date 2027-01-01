@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:aurora_fur",
+    "S": "eternia:boris_fur",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:aurora_helmet",
+    "count": 1
+  }
+}
