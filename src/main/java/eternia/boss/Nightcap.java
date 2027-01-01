@@ -83,9 +83,12 @@ final class Nightcap extends Boss {
     @Override protected void always(ServerLevel w) {
         if (now() != HIDE && now() != FLASH) { gauge(null, 0, BossEvent.BossBarColor.YELLOW); if (real != null) dark(w); }
         if (now() == HIDE) return;
-        // It swims at the height of whoever it hunts, but not out of the water by itself.
-        LivingEntity t = getTarget(); double want = t != null ? t.getY() - .6 : den == null ? getY() : den.y; if (w.getFluidState(BlockPos.containing(getX(), want + 1, getZ())).isEmpty()) want = Math.min(want, floor(w, position()) + .2);
-        Vec3 v = getDeltaMovement(); setDeltaMovement(v.x, net.minecraft.util.Mth.clamp((want - getY()) * .12, -.25, .25), v.z);
+        level(w, this, getTarget(), den);
+    }
+    /** It swims at the height of whoever it hunts, but not out of the water by itself. */
+    static void level(ServerLevel w, Boss b, LivingEntity t, Vec3 den) {
+        double want = t != null ? t.getY() - .6 : den == null ? b.getY() : den.y; if (w.getFluidState(BlockPos.containing(b.getX(), want + 1, b.getZ())).isEmpty()) want = Math.min(want, b.floor(w, b.position()) + .2);
+        Vec3 v = b.getDeltaMovement(); b.setDeltaMovement(v.x, net.minecraft.util.Mth.clamp((want - b.getY()) * .12, -.25, .25), v.z);
     }
     @Override protected double floor(ServerLevel w, Vec3 at) { return w.getFluidState(BlockPos.containing(at)).isEmpty() ? super.floor(w, at) : at.y; }
     @Override protected void arriving(ServerLevel w, int k) { if (k % 3 == 0) w.sendParticles(ParticleTypes.GLOW, getX(), getY() + 2, getZ(), 10, 1, 1, 1, .02); if (k == 20) playSound(SoundEvents.ELDER_GUARDIAN_AMBIENT, 2, .6f); }

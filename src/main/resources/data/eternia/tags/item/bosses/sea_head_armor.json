@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "eternia:headlamp"
+    "eternia:headlamp",
+    "eternia:plumed_helm"
   ]
 }

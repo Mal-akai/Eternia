@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RR",
+    "RS",
+    " S"
+  ],
+  "key": {
+    "R": "eternia:red_shell",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:claw_cracker",
+    "count": 1
+  }
+}

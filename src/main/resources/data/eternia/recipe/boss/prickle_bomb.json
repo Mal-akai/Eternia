@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:rude_quill",
+    "eternia:rude_quill",
+    "minecraft:gunpowder",
+    "minecraft:clay_ball"
+  ],
+  "result": {
+    "id": "eternia:prickle_bomb",
+    "count": 3
+  }
+}

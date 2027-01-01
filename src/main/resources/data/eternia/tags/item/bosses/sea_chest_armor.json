@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "eternia:tuxedo"
+    "eternia:tuxedo",
+    "eternia:shellback"
   ]
 }
